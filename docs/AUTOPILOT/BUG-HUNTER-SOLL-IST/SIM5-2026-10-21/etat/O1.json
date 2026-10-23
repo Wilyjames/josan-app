@@ -819,7 +819,7 @@
     "troisieme_fois": "Mon premier balayage portait sur head -20 des 47 branches et s arretait alphabetiquement JUSTE AVANT les korrektur-* — les seules lignes qui posent des cles. Il rendait « aucune branche » : fausse tranquillite. Troisieme liste tronquee de la nuit apres le head -5 (trois au lieu de onze) et le comptage a l oeil (sept au lieu de huit) ; la premiere des trois que j attrape AVANT de l annoncer.",
     "regle": "Un head dans une mesure est un resultat partiel, jamais un compte. Un balayage qui rend RIEN doit d abord demontrer qu il sait rendre QUELQUE CHOSE."
   },
-  "quand": "2026-10-23T05:05:00+02:00",
+  "quand": "2026-10-23T05:20:00+02:00",
   "gate_sweep": {
     "gruen": 4267,
     "rot": 0,
@@ -829,15 +829,14 @@
     "note": "invariant SUR LA BASE FUSIONNEE. Il etait 4206/0/3197/68 sur ma branche seule ; ohneTor ne bouge pas."
   },
   "i18n": {
-    "cles_par_langue": 13269,
-    "pose_ce_tour": 20,
-    "phrases": [
-      "Keine Berechtigung — die Verwaltung entscheidet über die Sperrregel",
-      "Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen.",
-      "QM hat nachgefasst",
-      "Einsatzfreigabe entfallen"
+    "cles_par_langue": 13277,
+    "pose_ce_tour": 60,
+    "familles": [
+      "les 2 refus constants de stammdatenSchreiben",
+      "les 2 muets du Verlauf (qm_nachgefasst, einsatz_freigabe_entfallen)",
+      "les 8 refus du Lohn (AZK/Sonderfall), textes d Istzeiten 5bfd57200, citations verifiees par moi"
     ],
-    "ou": "en FIN de chacun des cinq blocs, blocs traites du DERNIER au PREMIER"
+    "ou": "en FIN de chacun des cinq blocs de src/i18n.auto.js (PAS i18n.js — note 273), blocs traites du DERNIER au PREMIER"
   },
   "app_jsx": {
     "lignes": 22593,
@@ -875,7 +874,7 @@
     "ma RECETTE remise a O5 (ROUTAGE l.126) portait « le domaine nachfassen n existe pas et ne doit pas etre cree » : faux, 51 domaines sur le train et nachfassen en fait partie. Suivre ma recette aurait fait ecrire une seconde autorite — la faute n°97 que je pretendais eviter. Correction ecrite et adressee a O5."
   ],
   "pas_2": "reassigne a O6 (bouton Nachfassen, §9). Je ne pose que les cles i18n qu il nomme.",
-  "a4_sap_share": "toujours CLOS en attente de la preuve ecran (S1-bureau) ; la question du sap a la copie de semaine est chez Wilfrid et ne bloque que A4.",
+  "a4_sap_share": "question SAP CLOSE par le mot de Wilfrid (0ce925389) : le numero ne doit pas etre efface ; App.jsx:2695 ne l efface pas, AUCUNE ligne ne change. A4 reste suspendu a la preuve d ecran.",
   "rendu": "O1 : STAMM-REFUS-MUET rendu (e0704a0b3, pousse)",
   "verlauf_muets": {
     "codes_dans_AKTION_LABEL": 677,
@@ -906,5 +905,20 @@
     "ma_moitie": "les cinq lignes du cadre sont redigees et attendent dans ROUTAGE.jsonl ; je les pose le jour ou le composeur existe, pas avant",
     "pas_de_second_cran": "sim5-a14 ⑥ tient deja ce cliquet ; en ecrire un autre serait la faute n°97",
     "route": "TORWACHE-MOTIF-INTERPOLE-INTRADUISIBLE-01"
-  }
+  },
+  "constat_03_04": {
+    "statut": "RENDU",
+    "03": "8 refus du Lohn poses en 5 langues ; l ecran les passait deja par tt()",
+    "04": "App.jsx:16930 passe son refus par tt() — remplacement 1:1, @@ -16930 +16930 @@",
+    "banc": "src/__tests__/sim5-constat-03-04-die-absagen-des-lohns-sprechen-fuenf-sprachen.test.js 5/5, rouge d abord sur les deux",
+    "textes": "d Istzeiten (5bfd57200) ; j ai verifie ses cinq citations de registre avant de poser, je ne les ai pas prises sur la foi du relais"
+  },
+  "extension_perimetre": "RECUE : 8aff7d93a ouvre src/modules/audit/components/QmUebersicht.jsx pour le SEUL bouton Nachfassen, au train 4",
+  "file": [
+    "FAIT : STAMM-REFUS-MUET (e0704a0b3)",
+    "FAIT : les 2 muets du Verlauf (fb8e37bdf)",
+    "FAIT : CONSTAT-03/04",
+    "A VENIR : bouton Nachfassen (train 4, extension recue ; son MOTIF bute sur TORWACHE-MOTIF-INTERPOLE-INTRADUISIBLE-01)",
+    "A VENIR : DOKUMENTREGEL-ROLLEN — figer AVANT toute la matrice porte x profil, prouver l identite APRES, m ARRETER si une seule paire change"
+  ]
 }

@@ -13822,7 +13822,15 @@ export default {
     "Keine Berechtigung — die Verwaltung entscheidet über die Sperrregel": "Pas d'autorisation — c'est l'administration qui décide de la règle de blocage",
     "Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen.": "Taux horaires non enregistrés — données de base laissées inchangées.",
     "QM hat nachgefasst": "Le QM a relancé",
-    "Einsatzfreigabe entfallen": "Validation de mission caduque"
+    "Einsatzfreigabe entfallen": "Validation de mission caduque",
+    "Eine AZK-Korrektur braucht einen Grund": "Une correction AZK a besoin d'un motif",
+    "Eine AZK-Korrektur braucht Mitarbeiter und Monat": "Une correction AZK a besoin d'un employé et d'un mois",
+    "Eine AZK-Korrektur braucht Stunden (nicht 0)": "Une correction AZK a besoin d'heures (pas 0)",
+    "Mehr als 744 h in einem Monat gibt es nicht": "Plus de 744 h dans un mois, ça n'existe pas",
+    "Diese Korrektur ist bereits zurückgenommen": "Cette correction est déjà retirée",
+    "Korrektur nicht gefunden": "Correction introuvable",
+    "Ein Sonderfall braucht einen Grund": "Un cas particulier a besoin d'un motif",
+    "Ein Sonderfall braucht Mitarbeiter und Tag": "Un cas particulier a besoin d'un employé et d'un jour"
   },
   "en": {
     "J-30 · J-7": "J-30 · J-7",
@@ -27625,7 +27633,15 @@ export default {
     "Keine Berechtigung — die Verwaltung entscheidet über die Sperrregel": "No permission — the administration decides the blocking rule",
     "Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen.": "Wage rates not saved — master data left unchanged.",
     "QM hat nachgefasst": "QM followed up",
-    "Einsatzfreigabe entfallen": "Assignment release lapsed"
+    "Einsatzfreigabe entfallen": "Assignment release lapsed",
+    "Eine AZK-Korrektur braucht einen Grund": "An AZK correction needs a reason",
+    "Eine AZK-Korrektur braucht Mitarbeiter und Monat": "An AZK correction needs an employee and a month",
+    "Eine AZK-Korrektur braucht Stunden (nicht 0)": "An AZK correction needs hours (not 0)",
+    "Mehr als 744 h in einem Monat gibt es nicht": "More than 744 h in one month does not exist",
+    "Diese Korrektur ist bereits zurückgenommen": "This correction is already withdrawn",
+    "Korrektur nicht gefunden": "Correction not found",
+    "Ein Sonderfall braucht einen Grund": "A special case needs a reason",
+    "Ein Sonderfall braucht Mitarbeiter und Tag": "A special case needs an employee and a day"
   },
   "tr": {
     "J-30 · J-7": "J-30 · J-7",
@@ -41428,7 +41444,15 @@ export default {
     "Keine Berechtigung — die Verwaltung entscheidet über die Sperrregel": "Yetki yok — engelleme kuralına yönetim karar verir",
     "Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen.": "Ücret tarifeleri kaydedilmedi — ana veriler değiştirilmeden bırakıldı.",
     "QM hat nachgefasst": "QM takip etti",
-    "Einsatzfreigabe entfallen": "Görev onayı geçersiz kaldı"
+    "Einsatzfreigabe entfallen": "Görev onayı geçersiz kaldı",
+    "Eine AZK-Korrektur braucht einen Grund": "Bir AZK düzeltmesi bir gerekçe gerektirir",
+    "Eine AZK-Korrektur braucht Mitarbeiter und Monat": "Bir AZK düzeltmesi çalışan ve ay gerektirir",
+    "Eine AZK-Korrektur braucht Stunden (nicht 0)": "Bir AZK düzeltmesi saat gerektirir (0 olamaz)",
+    "Mehr als 744 h in einem Monat gibt es nicht": "Bir ayda 744 saatten fazlası olmaz",
+    "Diese Korrektur ist bereits zurückgenommen": "Bu düzeltme zaten geri alındı",
+    "Korrektur nicht gefunden": "Düzeltme bulunamadı",
+    "Ein Sonderfall braucht einen Grund": "Bir özel durum bir gerekçe gerektirir",
+    "Ein Sonderfall braucht Mitarbeiter und Tag": "Bir özel durum çalışan ve gün gerektirir"
   },
   "pl": {
     "J-30 · J-7": "J-30 · J-7",
@@ -55237,7 +55261,15 @@ export default {
     "Keine Berechtigung — die Verwaltung entscheidet über die Sperrregel": "Brak uprawnień — o regule blokowania decyduje administracja",
     "Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen.": "Nie zapisano stawek płac — dane podstawowe pozostawiono bez zmian.",
     "QM hat nachgefasst": "QM ponowił",
-    "Einsatzfreigabe entfallen": "Zwolnienie do misji wygasło"
+    "Einsatzfreigabe entfallen": "Zwolnienie do misji wygasło",
+    "Eine AZK-Korrektur braucht einen Grund": "Korekta AZK wymaga powodu",
+    "Eine AZK-Korrektur braucht Mitarbeiter und Monat": "Korekta AZK wymaga pracownika i miesiąca",
+    "Eine AZK-Korrektur braucht Stunden (nicht 0)": "Korekta AZK wymaga godzin (nie 0)",
+    "Mehr als 744 h in einem Monat gibt es nicht": "Więcej niż 744 h w miesiącu nie istnieje",
+    "Diese Korrektur ist bereits zurückgenommen": "Ta korekta jest już wycofana",
+    "Korrektur nicht gefunden": "Nie znaleziono korekty",
+    "Ein Sonderfall braucht einen Grund": "Przypadek szczególny wymaga powodu",
+    "Ein Sonderfall braucht Mitarbeiter und Tag": "Przypadek szczególny wymaga pracownika i dnia"
   },
   "ro": {
     "J-30 · J-7": "J-30 · J-7",
@@ -69041,6 +69073,14 @@ export default {
     "Keine Berechtigung — die Verwaltung entscheidet über die Sperrregel": "Fără permisiune — administrația decide regula de blocare",
     "Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen.": "Tarifele salariale nu au fost salvate — datele de bază au rămas neschimbate.",
     "QM hat nachgefasst": "QM a revenit",
-    "Einsatzfreigabe entfallen": "Aprobare de misiune caducă"
+    "Einsatzfreigabe entfallen": "Aprobare de misiune caducă",
+    "Eine AZK-Korrektur braucht einen Grund": "O corecție AZK are nevoie de un motiv",
+    "Eine AZK-Korrektur braucht Mitarbeiter und Monat": "O corecție AZK are nevoie de un angajat și o lună",
+    "Eine AZK-Korrektur braucht Stunden (nicht 0)": "O corecție AZK are nevoie de ore (nu 0)",
+    "Mehr als 744 h in einem Monat gibt es nicht": "Mai mult de 744 h într-o lună nu există",
+    "Diese Korrektur ist bereits zurückgenommen": "Această corecție este deja retrasă",
+    "Korrektur nicht gefunden": "Corecția nu a fost găsită",
+    "Ein Sonderfall braucht einen Grund": "Un caz special are nevoie de un motiv",
+    "Ein Sonderfall braucht Mitarbeiter und Tag": "Un caz special are nevoie de un angajat și o zi"
   }
 };

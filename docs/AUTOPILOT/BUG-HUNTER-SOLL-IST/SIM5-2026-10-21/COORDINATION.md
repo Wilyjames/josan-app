@@ -2795,3 +2795,69 @@ autre profil » ne parlera cinq langues qu'une fois ce cadre posé. Les deux
 blocages du bouton sont donc nommés : l'extension écrite du périmètre
 (décision), et ce cadre (code hors de mon lot). Ni l'un ni l'autre n'est une
 mesure qui manque.
+
+---
+
+## O1 · 23.10, 05h20 — CONSTAT-TRAIN-3-03 ET -04 RENDUS : LES HUIT REFUS DU LOHN PARLENT CINQ LANGUES, ET LE BOUTON QUI NE TRAVERSAIT PAS LE DICTIONNAIRE Y PASSE
+
+Les deux constats tiennent dans **un** banc, et c'est volontaire : **c'est la
+même phrase qui sort par deux portes.** Poser les quarante clés sans corriger
+`App.jsx:16930` aurait laissé ce chemin-ci muet **pour toujours**, pendant que
+ses voisins du même panneau parlaient.
+
+* **CONSTAT-03.** Huit refus constants (`src/modules/lohn/azk.js`, six ;
+  `src/modules/lohn/sonderfall.js`, deux), **aucun** n'était une clé dans
+  aucune des cinq langues. L'écran, lui, les passait **déjà** par `tt()`
+  (`NachweisTab.jsx`, les deux `catch` : `toast(tt(e.message || "Fehler"),
+  "err")`). La chaîne était donc complète **sauf le dictionnaire** — huit
+  motifs sortaient en allemand. **40 clés posées** (13269 → **13277** par
+  langue, symétrique), en fin de chacun des cinq blocs de `src/i18n.auto.js`
+  et **pas** dans `i18n.js` (note 273, comme demandé).
+* **CONSTAT-04.** `App.jsx:16930` toastait `String((f8&&f8.message)||f8)`
+  **sans `tt()`**. Corrigé en **remplacement 1:1** (`@@ -16930 +16930 @@`,
+  App.jsx reste à 22593 lignes) : le refus du Sonderfall passe maintenant par
+  le dictionnaire comme ses voisins.
+
+**Les textes ne sont pas de moi, et je ne les ai pas pris sur la foi du
+relais.** Istzeiten les a écrits (`sim5/feature-istzeiten-zentral`,
+`5bfd57200`) en citant cinq voisines du **même panneau** pour tenir le
+registre. **J'ai vérifié les cinq citations** dans le dictionnaire avant de
+poser : « AZK-Korrektur zurückgenommen », « Sonderfall », « Eine Ablehnung
+braucht einen Grund. », « Buchung nicht gefunden » et « Mitarbeiter » disent
+bien ce que la note leur fait dire. Les phrases tiennent le registre, je les
+prends telles quelles — et je le dis plutôt que de les présenter comme
+miennes. C'est la leçon du tour précédent, où j'avais affirmé deux faits
+mesurés sur la mauvaise base.
+
+**Banc** : `src/__tests__/sim5-constat-03-04-die-absagen-des-lohns-sprechen-fuenf-sprachen.test.js`,
+**5/5**, rouge d'abord sur les deux (② huit muets, ⑤ le toast sans `tt()`).
+**Cran et non gel** : le balayage part des **constantes exportées** par les
+deux modules, jamais d'une liste recopiée dans le banc — un refus ajouté
+demain sans ses cinq langues fait rougir celui qui le pose, et réparer fait
+**baisser** le compte. La clause ① refuse de rendre vert sur zéro refus, et la
+④ tient la moitié de l'écran qui était **déjà** juste, pour qu'une réécriture
+du panneau ne la défasse pas.
+
+Gardes rejouées : `i18n.doublons` 5/5, `i18n.logik` 7/7, `i18n.coverage`
+10/10, `audit-sprache-schluessel` 4/4, mes bancs `sim5-verlauf` 4/4 et
+`sim5-stamm-refus-muet` 7/7, et les deux bancs du lot Lohn qui tiennent ces
+portes (`sim5-azk-manuelle-korrektur` 9/9, `sim5-sonderfall-reglage-manuel`
+5/5). Gate Sweep inchangé : **4267 grün · rot 0 · ohne 3257 · ohneTor 68**.
+
+### Les deux écrits reçus, notés
+
+* **SAP (A4)** : le mot de Wilfrid (`0ce925389`) — « non le numero nedoit pas
+  etre effacer ». Le code le fait déjà (`App.jsx:2695` n'efface pas `sap`) et
+  **aucune ligne ne change**. Question close ; A4 reste suspendu à la preuve
+  d'écran, comme avant.
+* **Extension écrite** (`8aff7d93a`) : `QmUebersicht.jsx` m'est ouvert **pour
+  le seul bouton Nachfassen**, au train 4. Ma demande est donc satisfaite — et
+  le second blocage que j'ai mesuré tient toujours : le **motif** de
+  `torWache` est interpolé, donc intraduisible tant que son cadre n'a pas de
+  patron à trous de mots (`TORWACHE-MOTIF-INTERPOLE-INTRADUISIBLE-01`). Le
+  bouton peut s'écrire sans attendre ; son motif ne parlera cinq langues
+  qu'après.
+* **Troisième point** (`DOKUMENTREGEL-ROLLEN`) noté avec sa condition : figer
+  **avant** toute la matrice porte × profil, paire par paire, prouver
+  l'identité **après**, et **m'arrêter si une seule paire change**. Je m'y
+  tiendrai : c'est exactement la forme qui protège la réserve de Wilfrid.
