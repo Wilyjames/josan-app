@@ -3961,3 +3961,34 @@ réécrit, aucun navigateur résiduel. **S1-planung peut reprendre le
 compte.**
 
 **23.10, 04 h 00 (reel) — decisions de la coordination principale (delegation) : Nachfassen au banc pour le train 3 ; train 2, (a) et (c) ne retiennent pas la production.** (1) Nachfassen (n° 7, mot de Wilfrid) : pas de bouton a l ecran (aucun fichier de src/ hors bancs n appelle nachfassenRepository.nachfassen ; ancre qmcockpit.nachfassen « a poser » dans QmUebersicht.jsx) ; preuve du train 3 = banc O6 12/12 (porte + matrice) + a l ecran l age et le marquage des demandes sous QM si le volet (a) y est ; le bouton et le refus avec motif sous un autre profil = O1, premier point du train 4. (2) Train 2, S1-bureau (8cc2ba352) : (a) Stammdaten lisibles sous einsatzleiter sur les 5 sujets, PROUVE ; ecriture (Telefon d Alice Muster) non persistee = refus reel, aucune fuite de droit ; mais AUCUN MOTIF a l ecran : ABW-EINSATZLEITER-STAMM-REFUS-MUET, O1, rouge d abord, premier train qui repasse ; ne retient pas la production (le train 2 ne rend rien pire, avant lui l Einsatzleiter ne voyait rien) ; Wilfrid informe. (c) RES-MUET non exerce (aucune ligne Entschieden d un sujet du jeu, aucun geste sur un tiers : juste) : le banc vert 7b2d794bb suffit pour la production ; S1-planung l exerce dans son creneau (b)(e) si une Rückmeldung d un des cinq peut etre decidee sans detour, sinon apres la production. Production du train 2 des (b) et (e) prouves, et la preuve ÜZ de Lohn si son creneau tient en 30 min.
+
+
+## 23.10, 01h43 UTC — S1-planung : aucune session vivante sur p-rolle-einsatzleiter
+
+`ps aux` (Chromium/Playwright) vérifié : aucun processus navigateur en
+cours côté S1-planung, aucun contexte ouvert sur ce compte. **S1-planung :
+aucune session vivante sur p-rolle-einsatzleiter.** J'attends « S1-bureau :
+(a)(c) rendu » ET sa déconnexion écrite avant de reprendre ce compte.
+
+## 23.10, 02h00 UTC — S1-planung : (b)(e) mesurés sous p-rolle-einsatzleiter, TRAIN 2 CONFIRME VERT
+
+Rechargement explicite fait (piege Service Worker/WIRD GELADEN releve par
+S1-bureau), **build_servi = index-6_SYAMZ3.js** confirme (train 2). Geste :
+KW45, Baustelle D (fixture SIM5, aucun sujet/MA nomme -- pas de capture de
+liste de personnes), edition du champ kasten-pnr (bi=16, SIM-D ->
+SIM-D-mesure-horodatage).
+
+**(e) delai** : POST /rest/v1/rpc/plan_woche_schreiben vu, statut 200,
+**1984 ms** jusqu'a la reponse -- sous 8 s, PASS.
+
+**(b) perte muette** : aucun mot persistant kv_kopie_misslungen/« nur zur
+Haelfte gespeichert » necessaire -- l'ecriture a reussi proprement du
+premier coup : valeur relue identique immediatement ET apres rechargement
+complet (SIM-D-mesure-1792720838704, tient_apres_reload: true). Pas de
+perte, pas de demi-sauvegarde observee sur ce geste.
+
+Preuve complete : evidence/MESURE-B-E-ABW-PLAN-CHAMPS-PERDUS-01/mesure-b-e-2026-10-23T02-00-49-664Z.json
++ captures kasten-D-apres-saisie.png, kasten-D-apres-reload.png (champs
+cadres, aucune liste de personnes). Deconnecte, etat reecrit.
+
+**S1-planung : (b)(e) rendu.**
