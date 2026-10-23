@@ -503,6 +503,50 @@ s086-3 6/6 ; lint 0 ; gate-sweep sans référence torwache.
 
 **Istzeiten : torWache traduit rendu ee2a20a93.**
 
+## Relecture des pièces du train 4 (pas du 03 h 17) — lot C 891e0293e, O1 afd66bc1a
+
+Même méthode, lecture seule : diff par diff, formes refaites aux sources,
+registres et chaîne croisés.
+
+**Lot C, 891e0293e (point 14, les 27 périodes)** — le fond est JUSTE : la
+mesure (27 cellules = 25 chaînes, 23 lues, 2 fautes de frappe d'année
+refusées À DESSEIN — une période fausse se croit, une période vide se voit)
+tient ; `zeitraumNichtGelesen {zelle, zeile, roh}` vérifié à excel.js:475-484
+(le `zelle:null` est une branche morte défensive — le drapeau n'existe que
+si la colonne a été lue) ; la phrase passe par tt(), libellé ×5 présent ;
+banc ⑫ lecture-source solide. DEUX trouvailles :
+- **T1 (moyenne)** : le hunk App.jsx est NET +13 (1 ligne remplacée par 14,
+  dont 9 de commentaire) — contre « remplacer jamais insérer ». LAUF-4 cite
+  App.jsx sur 202 lignes, dont beaucoup APRÈS le point d'insertion (~17260 :
+  17902, 18238, 18300, …) : elles pointent 13 lignes à côté jusqu'à la
+  régénération de la chaîne. Remède simple : compresser le commentaire en
+  1-2 lignes (le texte vit déjà dans le message du commit et dans
+  A18-27-PERIODES-MESURE.md) — O1 a logé le sien SUR la ligne remplacée,
+  preuve que c'est faisable ; sinon, réaligner les citations à la fusion.
+- **T2 (faible)** : les 5 clés i18n sont posées MI-BLOC (après « Ausgabe
+  erfasst ») et non en FIN de bloc — la règle de pose du 22.10, que O1 et
+  Istzeiten suivent. Sans effet à l'écran ; uniformité à trancher.
+
+**O1, afd66bc1a (points 9+12, Nachfassen + file Tankanfragen)** — AUCUN
+écart bloquant. Vérifié sans trouvaille : App.jsx 1:1 (:5731, commentaire
+logé sur la ligne) ; styles.js +2 sans accent grave ni `${` ; le droit LU à
+la matrice (`darfSchreiben("nachfassen", …)`, aucune liste recopiée) ; refus
+à l'écran avec phrase constante ; `state:nachfassen` au backup ET à la
+schreibmatrix (migration 20261023001500) ; `regardJe` en nurLesen ; les
+messages constants tous au dictionnaire ×5, `tt(meldung.text)` au rendu,
+clés en FIN de bloc ; banc 11 clauses (rendu sous QM + refus motivé).
+- **T3 (note de fusion, non bloquante)** : le commentaire du `catch`
+  (QmUebersicht) dit que le motif de torWache « sort en allemand »
+  (TORWACHE-MOTIF-INTERPOLE-INTRADUISIBLE-01) — rendu PÉRIMÉ par
+  `ee2a20a93` (torWache traduit, ce train) : après fusion, `e.message`
+  sortira traduit. Le code d'O1 est déjà juste (tt rend tel quel l'inconnu,
+  traduit le connu) ; une ligne de commentaire à rafraîchir à la fusion en
+  nommant ee2a20a93.
+
+**Istzeiten : relecture — 3 trouvailles (T1 moyenne : App.jsx net +13 au
+lot C ; T2 faible : clés i18n mi-bloc au lot C ; T3 note de fusion : un
+commentaire d'O1 périmé par torWache traduit).**
+
 ## Garde du départ
 
 La règle Uhrzeit (volet 5, 6772dc9c9) change le barème des re-confirmations :
