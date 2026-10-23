@@ -1353,7 +1353,7 @@ const _vertraege = {
     if (fehler) throw new Error(fehler);
     if (!(await _roh.liste()).some((u) => u.id === daten.unterkunftId))
       throw new Error("Unterkunft nicht gefunden.");
-    const v = { id: rid(), unterkunftId: daten.unterkunftId,
+    for (const m of anlegenMonate({ von: daten.von, bis: daten.bis })) await monatSperrePruefen(m, "Vertrag anlegen", ZEITRAUM_RAT); const v = { id: rid(), unterkunftId: daten.unterkunftId, // TRAIN 5 · famille de la porte ⑩ : monatsKostenAm lit betrag+nebenkosten DU CONTRAT ACTIF, le repli kostenMonat seulement sans contrat — un bail qui NAÎT change le coût de chaque mois recouvert, même à 0 €
       partner: daten.partner || "", von: daten.von, bis: daten.bis || "",
       betrag: +daten.betrag || 0, nebenkosten: +daten.nebenkosten || 0,
       kaution: +daten.kaution || 0,

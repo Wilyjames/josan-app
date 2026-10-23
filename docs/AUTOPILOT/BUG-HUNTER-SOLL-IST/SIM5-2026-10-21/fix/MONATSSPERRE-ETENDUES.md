@@ -730,3 +730,26 @@ un seul libellé, une seule autorité.
   Q24) → **⑦ seule** — la clause fixe l'endroit : chaque refus nomme SA faute.
 * **Gate Sweep** : `CLOSED MONTH` `ohne` → **`gruen 1206`** ; `DOUBLE CLICK
   1193`, `STALE VERSION/CAS 1208`, `IDEMPOTENCE 1192`, `AUDIT 1209` inchangés.
+
+---
+
+# PORTE ⑬ — `vertrag.anlegen` : le bail qui naît (train 5)
+
+**Train 5 · 23.10.2026.** `numstat 1 1`, la **l.1356** (0 citation), derrière
+le garde de forme et `Unterkunft nicht gefunden.` (l.1355, citée par le Gate
+Sweep `DOUBLE CLICK` : non touchée). Famille de la porte ⑩ (`vertrag.aendern`),
+mesurée à la source : `monatsKostenAm` rend `betrag + nebenkosten` du contrat
+actif et le repli `kostenMonat` **seulement** sans contrat — un bail qui naît
+change le coût de **chaque** mois qu'il recouvre, **même à 0 €** (900 → 0,
+clause ③). Le cas du relevé (l.433) qui **passait** refuse. Calcul et conseil de
+la porte ⑪ (`anlegenMonate`, `ZEITRAUM_RAT`) : aucun libellé neuf.
+
+* **Rouge d'abord** : 4 rouges / 3 verts. **Vert après** : **7/7**.
+* **Trois sondes** (assertion d'applicabilité comprise) : **A** (verrou retiré) →
+  ①②③④ ; **B** (verrou devant la forme) → **⑥⑦** ; **C** (après la forme, devant
+  la maison) → **⑦ seule**.
+* **Gate Sweep** : `CLOSED MONTH` `ohne` → **`gruen 1356`** ; `DOUBLE CLICK
+  1355`, `STALE VERSION/CAS 1365`, `IDEMPOTENCE 1354`, `AUDIT 1366`, `GOOD ACTOR
+  1470` inchangés.
+* **Voisins** (un fichier à la fois) : les 8 bancs qui posent un Vertrag près
+  d'un mois clos — **103 clauses / 0 rouge**.
