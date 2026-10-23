@@ -18,9 +18,6 @@ import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { DAYS_S, dateLabel, revDate, heuteIso } from "../../../lib/dates.js";
-import { darfSchreiben } from "../../../lib/roles.js";
-import { queryClient } from "../../../data/queryClient.js";
-import { kraftstoffRepository } from "../repository.js";
 import { notificationsRepository } from "../../notifications/repository.js";
 import { useVerbrauchsWochen } from "../hooks.js";
 import {
@@ -68,40 +65,21 @@ export function Rest({ z }) {
   return <b className={"tnum" + (z.rest < 0 ? " kfv-neg" : "")}>{euro(z.rest)}</b>;
 }
 
-/** Le seuil, reglable par le Kraftstoff-Manager. */
-function Schwelle({ regeln, drole, schreibRechte, wer, toast }) {
-  const darf = darfSchreiben("kraftstoff", drole, schreibRechte);
-  const [wert, setWert] = useState("");
-  const [busy, setBusy] = useState(false);
-  const jetzt = regeln ? regeln.schwelleProzent : null;
-  const speichern = async () => {
-    setBusy(true);
-    try {
-      const r = await kraftstoffRepository.verbrauchRegelnSpeichern({ schwelleProzent: wert || jetzt,
-        akteur: wer, rolle: drole, schreibRechte });
-      queryClient.invalidateQueries({ queryKey: ["kraftstoff"] });
-      toast && toast(r && r.unveraendert ? tt("Schwelle unverändert") : tt("Schwelle gespeichert"));
-      setWert("");
-    } catch (e) { toast && toast(tt(e.message), "err"); }
-    setBusy(false);
-  };
+/** Lecture seule : le reglage vit desormais dans Einstellungen (NOUVEL
+ *  ORDRE DE WILFRID 23.10, §0 bis -- « un endroit ou on met einstellen la
+ *  tolerance »). Meme regle, meme cle de cache (VERBRAUCH_REGELN_QK) ;
+ *  ce bloc ne fait que LIRE et proposer le lien, jamais une seconde
+ *  ecriture sur la meme valeur. */
+function ToleranzInfo({ regeln, onEinstellungenOeffnen }) {
+  if (!regeln) return null;
   return (
-    <div className="kfv-schwelle" data-anker="kraftstoff.verbrauch-schwelle">
-      <label className="lbl" htmlFor="kfv-schwelle-feld">{tt("Alarmschwelle über der Wochenschätzung")}</label>
-      <div className="kfv-schwelle-zeile">
-        <input id="kfv-schwelle-feld" className="inp kfv-schwelle-feld" type="number" min="1" max="500" step="1"
-          inputMode="decimal" disabled={!darf || busy} value={wert}
-          placeholder={jetzt == null ? "" : String(jetzt)} onChange={(e) => setWert(e.target.value)} />
-        <span className="kfv-klein">%</span>
-        <button type="button" className="btn-ghost sm" data-anker="kraftstoff.verbrauch-schwelle-speichern"
-          disabled={!darf || busy || !String(wert).trim()} onClick={speichern}
-          title={!darf ? tt("Keine Berechtigung") : busy ? tt("Wird geladen …") : !String(wert).trim() ? tt("Nicht verfügbar") : ""}>{tt("Speichern")}</button>
-      </div>
-      <div className="fns">
-        {tt("Nichts wird gesperrt: über der Schwelle erscheint eine Warnung hier und eine Zeile im Prüfassistenten des Lohns.")}
-        {regeln && regeln.gesetztVon ? ` ${tt("Zuletzt gesetzt von")} ${regeln.gesetztVon}.` : ""}
-      </div>
-      {!darf && <div className="fns">{tt("Nur der Kraftstoff-Manager ändert die Schwelle.")}</div>}
+    <div className="fns" data-anker="kraftstoff.verbrauch-schwelle">
+      {tt("Alarmschwelle über der Wochenschätzung")}: {zahl(regeln.schwelleProzent)} %
+      {regeln.gesetztVon ? ` (${tt("Zuletzt gesetzt von")} ${regeln.gesetztVon})` : ""}
+      {onEinstellungenOeffnen && (
+        <button type="button" className="linkbtn" style={{ marginLeft: 8 }}
+          onClick={onEinstellungenOeffnen}>→ {tt("Einstellungen")}</button>
+      )}
     </div>
   );
 }
@@ -110,7 +88,7 @@ function Schwelle({ regeln, drole, schreibRechte, wer, toast }) {
 //  LE VOLET DU LEITSTAND : une table par semaine.
 // ------------------------------------------------------------
 export default function VerbrauchWoche({ lt, weeks = [], mitarbeiter = [], preisEurL = null,
-  drole = null, schreibRechte = null, wer = "", toast = null }) {
+  drole = null, schreibRechte = null, wer = "", toast = null, onEinstellungenOeffnen = null }) {
   const sortiert = useMemo(() => sortiertNachLundi(weeks), [weeks]);
   const [wahl, setWahl] = useState(() => {
     const j = aktuelleWoche(sortiert, heuteIso()) || sortiert[sortiert.length - 1];
@@ -194,8 +172,7 @@ export default function VerbrauchWoche({ lt, weeks = [], mitarbeiter = [], preis
             </table>
           </div>
         )}
-        {w && <div className="fns">{tt("Alarmschwelle")}: {zahl(w.schwelle)} %</div>}
-        <Schwelle regeln={regeln} drole={drole} schreibRechte={schreibRechte} wer={wer} toast={toast} />
+        <ToleranzInfo regeln={regeln} onEinstellungenOeffnen={onEinstellungenOeffnen} />
       </div>
     </section>
   );
