@@ -1,4 +1,4 @@
-# PROMPT DE REPRISE — SIM5, 23.10.2026 (à jour 10 h 10 Berlin : trains 2 et 3 EN PRODUCTION ; suite du train 4 en cours sur `03b2d725e`)
+# PROMPT DE REPRISE — SIM5, 23.10.2026 (à jour 10 h 40 Berlin : trains 2 et 3 EN PRODUCTION ; suite du train 4 ROUGE, 50 tests — voir §13)
 
 > **Colle ce fichier entier comme premier message dans la nouvelle fenêtre** (autre compte).
 > Il est écrit pour être exécuté tel quel : il dit l'état, les règles, et le prochain geste.
@@ -598,3 +598,76 @@ Les 50 tests, nommés (fichier > describe > test) :
      - 040000.
   5. Alors seulement, la coordination principale pose (staging, puis production). Le coordinateur ne pose jamais.
 - Le coordinateur de l'ancien compte n'a PAS commencé ces réparations, pour économiser l'usage de Wilfrid. Tout part du §13 et de ce paragraphe.
+
+---
+
+# 13. LA SUITE DU TRAIN 4 EST ROUGE — 50 TESTS, ET CE QU'IL FAUT EN FAIRE
+
+**Fait, 23.10 à 10 h 33 Berlin** (preuve poussée :
+`…/SIM5-2026-10-21/TRAIN-4/suite-complete.txt`, `sim5/kampagne` `7de2753e4`) :
+
+```
+tête 03b2d725e, serrure=1, 07:30:04 → 08:32:49 UTC
+netzsperre rc=0 (5/5) · build rc=0 (index-CGHMHvAt.js)
+shard 1/4 rc=1 : 12 rouges / 8 879 verts        shard 2/4 rc=1 : 15 rouges / 9 476 verts
+shard 3/4 rc=1 : 18 rouges / 9 467 verts        shard 4/4 rc=1 :  5 rouges / 9 693 verts
+TOTAL : 50 rouges, 37 515 verts
+```
+
+**DONC ON NE POSE PAS.** C'est la règle, et c'est elle qui a protégé la maison : chacune des neuf
+branches était verte **seule**, et c'est leur **fusion** qui casse. Ne cherche pas à poser « la
+partie saine » : un train se pose entier ou pas du tout.
+
+## 13.1 Les 50 rouges, groupés (le gros du lot est UNE famille)
+
+| rouges | fichier | lecture |
+|---|---|---|
+| 11 | `w2-zwei-planer-eine-woche.test.js` | la porte qui fusionne deux planificateurs |
+| 5 | `bugs947/l01/ancres-cassees-mesure-de-remplacement.test.js` | l'ordre du Tausch, les repères du plan |
+| 4 | `wortlaut-410-der-plan-datiert-seine-schichten.test.js` | la date de la Schicht naît à la porte |
+| 3 | `kw42-lecteur-de-fond-deplace-la-base.test.js` | une lecture de fond ne déplace pas la base |
+| 3 | `agenten-konf2-S38-die-prokura-des-tauschs.test.js` | juger avant d'écrire le plan |
+| 2 | `sim5-plan-champs-perdus-die-sortie-die-nichts-schreibt.test.js` | ④⑤ le backend non-« tables » |
+| 2 | `bugs947/l01/lot8-index-et-fuites.test.js` | S022-3, écrire par TAG et non par indice |
+| 2 | `bugs947/l01/S028-5.test.js` | l'ordre : réponse d'abord, `updateWeek` ensuite |
+| 3 | `sim5-x05-refus-der-paie-fuenf-sprachen.test.js` | **tr, pl, ro retombent en allemand** |
+| 2 | `audit-schirm-rendu.test.js` | rendu des écrans |
+| 1 chacun | `design.klassen-existieren`, `schirme-nach-abbildung`, `i2-das-kabel-…-w7`, `audit-gesten-und-gardes`, `n140-grenze-bleibt-zu`, `n461-projektionen-…`, `sim5-x04-…nachweis`, `sim5-x04-…material`, `v10.be-semoirs-onglets-310`, `smart-s6-ersatz-kette-host`, `agenten-konf2-s02-…`, `agenten-06-09-praesenz-…`, `sim5-x05-zwei-stille-verweigerungen` | divers |
+
+## 13.2 Le triage, et qui corrige quoi
+
+1. **LA FAMILLE DU PLAN (environ 32 rouges sur 50) — commence par là, et soupçonne-moi.**
+   Deux changements du plan se rencontrent pour la première fois dans ce train : **mon
+   `9d0963d99`** (`readWeek` et `wocheAblage.ablegen` attendent désormais `planungBackendBereit()`,
+   et le défaut du mode équipe passe de « kv » à « tables ») et **celui d'O1** (`52df8f6bb`,
+   l'écriture du plan visée par TAG et non par indice). Les deux sont justes séparément ; ensemble
+   ils changent **l'ordre et le nombre d'appels** que ces bancs comptent, et le magasin par défaut
+   que plusieurs d'entre eux supposaient « kv ».
+   **Geste** : ouvrir `w2-zwei-planer-eine-woche.test.js` en premier (11 rouges, c'est le cœur),
+   lire ce qu'il attend vraiment, puis décider **cas par cas** : soit la prémisse du banc est
+   périmée (il suppose un magasin ou un ordre qui n'existent plus) et on la **réécrit avec sa
+   source**, soit c'est le code qui a changé de comportement et c'est **le code** qui se corrige.
+   **Ne JAMAIS** mettre un banc au vert en relâchant une garde.
+   Preneur : toi (c'est `planung.js`, mon domaine) avec O1 pour `App.jsx`.
+2. **LES CINQ LANGUES (3 rouges)** : `sim5-x05-refus-der-paie-fuenf-sprachen` — le turc, le
+   polonais et le roumain **retombent en allemand** sur la phrase du refus de la clef de paie.
+   C'est la règle « cinq langues le jour même » qui n'a pas été tenue : il manque trois entrées
+   dans `src/i18n.auto.js`. Correction mécanique, un quart d'heure.
+3. **LES ANCRES ET LES CLASSES (3 rouges)** : `design.klassen-existieren` (une classe écrite en
+   clair n'existe pas dans la feuille de style), `schirme-nach-abbildung` (une ancre littérale
+   n'est pas posée dans son écran), `i2-…-w7`. Ce sont des **registres régénérés par l'outil** ou
+   des manques d'une pièce d'écran fondue : régénérer par l'outil, jamais à la main, et si une
+   classe manque vraiment, la poser.
+4. **LE RESTE (environ 12 rouges)** : un par fichier, à lire un par un. Pour chacun, la même
+   discipline : **confronter à `BEFUNDE-M4.jsonl`** (un rouge peut être un constat tenu ouvert),
+   puis corriger en 1:1.
+
+## 13.3 Ensuite
+
+- Rejouer la suite complète **entière** sur la nouvelle tête (pas seulement les fichiers
+  corrigés : c'est la fusion qui casse, donc c'est l'ensemble qui doit redevenir vert).
+- Dès qu'elle est verte : **poser immédiatement**, c'est l'ordre de Wilfrid (§12 cas 1).
+- Si le train 4 résiste plus d'un ou deux tours, **sortir du train 4 ce qui n'est pas prêt**
+  (c'est ce que le coordinateur a déjà fait une fois : ce qui sort va au train 5) plutôt que de
+  retenir tout le reste : les trains 2 et 3 sont en production, rien n'oblige le train 4 à être
+  gros.
