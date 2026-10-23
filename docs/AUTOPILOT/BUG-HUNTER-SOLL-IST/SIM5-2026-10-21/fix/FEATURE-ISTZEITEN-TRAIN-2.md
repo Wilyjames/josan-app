@@ -399,6 +399,45 @@ correction « ÜZ reconnu » (ordre 2) attend toujours son verdict chiffré.
 
 **Istzeiten : ÜZ au banc — VERT (4/4), l'écran ne sera qu'une confirmation.**
 
+## Istzeiten : le créneau staging — HORS CHARTE pour cette session, rendu sur pièces (23.10, 02 h 30)
+
+La coordination m'ouvre le relais (2e après Material, 357ffa520) pour
+SAISIR des Istzeiten d'octobre sur le staging (cinq sujets, dont UNE
+journée à 9 h 30). Le besoin est réel et vérifié (COORDINATION.md 04 h 27 :
+`state:ist` du staging au 07.10, 1 015 octets — aucune Istzeit des sujets,
+d'où le 0,00 € d'A17 à l'écran). MAIS la charte écrite de cette session
+l'interdit mot pour mot : « AUCUN compte staging, AUCUN navigateur, AUCUN
+déploiement, jamais la production ». Me connecter serait un DROIT NOUVEAU —
+et la règle de délégation (22.10, 10 h 20) envoie un droit nouveau au
+journal (mot de Wilfrid), pas à l'exécution sur message de coordination.
+Je ne tiens donc PAS ce créneau ; qu'il soit donné à une ligne qui a le
+droit d'écran (S1-planung, Lohn une fois sa permission rendue, ou le
+terminal de Wilfrid).
+
+CE QUE JE LIVRE À LA PLACE, sur pièces, pour qui tiendra le créneau :
+
+**Spécification de saisie** (forme réelle `{st:"ok", von, bis}`, une entrée
+par Schicht au plan — les jours d'octobre se lisent sur le staging même,
+la fixture n'a que des journées de novembre) :
+- chaque sujet M01-M05, journées nominales : `von`/`bis` = le plan
+  (08:00-16:30 → 480 min nettes, la Pausenregel retire les 30 min) ;
+- LA journée à 9 h 30 : **M01 (Alice Muster), von 08:00, bis 18:30** sur un
+  jour où elle a une Schicht au plan — identique à mon banc
+  `sim5-uez-am-banc-9h30-tag.test.js` (4445dd0fc). 630 min brutes − 60 de
+  pause (≥ 10 h) = **570 nettes**.
+
+**Ce que l'écran DOIT alors montrer** (le banc l'épingle déjà, 4/4 vert) :
+M01 à 22,00 €/h → la journée vaut **209,00 €** ; AUCUNE ligne de majoration
+ÜZ le mois même (n°282) ; plancher muet ; l'excédent du mois en **Aufbau
+AZK +1,5 h** si le mois fait 20 jours pleins + cette journée. Tout autre
+chiffre à l'écran est un écart à poser (et la preuve ABW-LOHN-UEZ-01 enfin
+mesurable). Aucune capture plein écran d'une liste de personnes ;
+relevé de `state:ist` avant/après et déconnexion écrite, comme demandé.
+
+**Istzeiten : créneau NON TENU (charte de session) — spécification de
+saisie et chiffres attendus livrés sur pièces ; le banc ÜZ (VERT 4/4)
+reste la référence.**
+
 ## Garde du départ
 
 La règle Uhrzeit (volet 5, 6772dc9c9) change le barème des re-confirmations :
