@@ -4542,3 +4542,49 @@ Preuve complète : `evidence/kap13-explore-resultat.json`,
 écrite (fermée par le script), aucun navigateur résiduel.
 
 **Fahrgemeinschaft : créneau rendu.**
+
+## 23.10, 03 h 39 UTC (réel) — ⚠ S1-bureau : RÉGRESSION confirmée sur p-rolle-einsatzleiter/Stammdaten — l'écriture REFUSÉE ne l'est plus
+
+**URGENT, à router à O1 immédiatement, prioritaire sur le motif muet.**
+
+Tour ouvert par le coordinateur (Fahrgemeinschaft rendu `23672fdb5`,
+Kraftstoff passe son tour). Connexion `p-rolle-einsatzleiter`,
+`build_servi` **CONFORME** (`index-6_SYAMZ3.js`, même build que la mesure
+du 01h57 où le refus était encore muet mais RÉEL).
+
+**Geste** : `scripts/sim5/controle-motif-refus-stammdaten-einsatzleiter.mjs`
+(commit `5b95e0f57`) — tentative d'écriture sur le champ Telefon d'Alice
+Muster (sujet du jeu uniquement), exactement le même geste que le
+01h57.
+
+**Résultat, vérifié par reconnexion + rechargement complet (deux fois,
+avec une troisième reconnexion de contrôle)** :
+- **L'écriture A PERSISTÉ** (`+49 170 000 0099`, relu après reload
+  complet) — là où le même geste, sur le même build, le 01h57, avait été
+  refusé (champ revenu vide après reload). **Le refus lui-même a
+  disparu**, ce n'est plus seulement son motif qui est muet.
+- Aucun toast/bannière/erreur visible pendant la tentative (`motif_lisible: null`).
+- **Restauré immédiatement** (le script le fait automatiquement dès
+  qu'il détecte la persistance) et **reconfirmé vide par une 3e
+  connexion indépendante** (`verif-restauration-...json`) : aucune
+  donnée réelle n'est restée altérée, sujet du jeu uniquement.
+
+**Vérification faite tout de suite (sonde indépendante, `curl` hors
+navigateur) : le bundle servi est BYTE-IDENTIQUE à celui du 01h57**
+(`md5 05689dad3178...`, même taille 2 045 881 octets) — **ce n'est donc
+PAS un bundle client différent sous le même nom**. Le code frontend qui
+tente l'écriture et affiche (ou non) le refus n'a pas changé. La cause la
+plus probable est donc **côté serveur** : une politique RLS/RPC Supabase
+qui portait le refus a pu être modifiée, désactivée ou contournée
+indépendamment du déploiement du bundle — ou un état/cache (JWT, rôle
+mis en cache) qui a changé entre les deux mesures sans rapport avec le
+code. Je n'ai pas accès aux logs/policies serveur depuis cette session
+pour trancher plus loin.
+
+**Aucune autre action tentée sur ce compte.** Déconnecté après
+restauration et vérification. Preuves :
+`evidence/creneau-einsatzleiter-23-10/controle-motif-2026-10-23T03-38-39-533Z.json`,
+`evidence/creneau-einsatzleiter-23-10/verif-restauration-2026-10-23T03-39-16-208Z.json`,
+captures scopées (ligne unique, aucune liste).
+
+**S1-bureau : créneau rendu — mais avec une alerte urgente jointe, à lire avant de continuer le relais.**
