@@ -175,10 +175,46 @@ async function main() {
             out.toast_apres_einsteigen = await c.page.locator('[data-testid="toast"]').first().innerText().catch(() => null);
             await carteFahrt.screenshot({ path: join(dossierPreuve("S065"), "fahrt-avec-mitfahrer.png") }).catch(() => {});
 
+            // Relecture demandee par le coordinateur (23.10 05h08 UTC reel) :
+            // ne jamais se fier a l'ecran optimiste apres une ecriture --
+            // meme discipline que controle-motif-refus-stammdaten-einsatzleiter.mjs
+            // (reconnexion/rechargement complet avant de conclure a une
+            // persistance reelle). Rechargement complet de la page, puis
+            // re-navigation (onglet Fahrten + date), puis relecture du
+            // trajet DEPUIS LE SERVEUR (pas depuis l'etat React optimiste).
+            await c.page.reload({ waitUntil: "domcontentloaded", timeout: 30000 }).catch((e) => { out.relecture_erreur_reload = String(e.message || e); });
+            await wiederholtPruefen(async () => {
+              const h = await c.page.evaluate(hausInDerSeite).catch(() => ({}));
+              return { ok: !!h.haus, ...h };
+            }, { timeoutMs: 60000, taktMs: 1000 });
+            await c.page.locator('[data-anker="fg.reiter-fahrten"]').click();
+            await c.page.waitForTimeout(800);
+            const dateInputApresReload = c.page.locator('input[type="date"]').first();
+            if (await dateInputApresReload.count()) {
+              await dateInputApresReload.fill(TRAJET.date);
+              await dateInputApresReload.dispatchEvent("change").catch(() => {});
+              await c.page.waitForTimeout(1200);
+            }
+            const carteFahrtRelue = c.page.locator(".uk-karte", { hasText: TRAJET.baustelle }).filter({ hasNot: c.page.locator("label", { hasText: "Neue Fahrt" }) }).first();
+            out.carte_fahrt_presente_apres_reload = await carteFahrtRelue.count();
+            if (out.carte_fahrt_presente_apres_reload) {
+              out.releture_apres_ecriture = {
+                fakten_texte: await carteFahrtRelue.locator(".uk-fakten").innerText().catch(() => null),
+                mitfahrer_present: (await carteFahrtRelue.locator("span", { hasText: TRAJET.mitfahrerNom }).count()) > 0,
+                fahrer_present: (await carteFahrtRelue.locator("span", { hasText: TRAJET.fahrerNom }).count()) > 0,
+              };
+              await carteFahrtRelue.screenshot({ path: join(dossierPreuve("S065"), "fahrt-relue-apres-reload.png") }).catch(() => {});
+            } else {
+              out.releture_apres_ecriture = { arret: "carte introuvable apres rechargement complet -- l'ecriture n'a peut-etre pas persiste, ou le filtre date/Baustelle ne correspond plus." };
+            }
+            // La suite (nettoyage) agit desormais sur la carte RELUE après
+            // rechargement, jamais sur la reference pre-reload.
+            const carteFahrtPourNettoyage = out.carte_fahrt_presente_apres_reload ? carteFahrtRelue : carteFahrt;
+
             // Nettoyage demande par le coordinateur (decision deleguee,
             // 23.10 03h59 UTC reel) : a la fin, la Fahrt part au Papierkorb
             // (reversible -- jamais une suppression definitive).
-            const boutonSupprimer = carteFahrt.locator("button", { hasText: "🗑" }).first();
+            const boutonSupprimer = carteFahrtPourNettoyage.locator("button", { hasText: "🗑" }).first();
             out.bouton_supprimer_present = await boutonSupprimer.count();
             if (out.bouton_supprimer_present) {
               await boutonSupprimer.click();
