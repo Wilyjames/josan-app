@@ -121,3 +121,88 @@ Les cinq mordent : l'échappée → les 5 langues ; la vue fantôme → la cible
 inexistante ; `qm_nachgefasst` retiré → ② ; `aus_schicht_behalten` retiré → ②
 **aussi**, donc les deux sont nécessaires ; `nachfassen` retiré de la prémisse → la
 clause des domaines.
+
+---
+
+## Addendum — ce que la fusion matérialisée a appris, et deux erreurs de ma part
+
+### 1. Ma pose des clefs i18n cassait un autre banc, et je ne l'avais pas joué
+
+J'avais posé les vingt entrées **en bout de la ligne ouvrante** de chaque bloc de
+langue, pour ne déplacer aucune ligne citée. J'ai vérifié les 7 citations, vérifié
+que les clefs se lisent par `ttFor` dans les cinq langues, vérifié `i18n.logik` —
+et je n'ai **pas** joué `i18n.doublons`.
+
+Ce banc lit `i18n.auto.js` comme du **texte**, ligne par ligne, et sa règle de
+langue est **ancrée en fin de ligne** :
+`RE_LANG = /^\s{2}"([a-z]{2})":\s*\{\s*$/` (`i18n.doublons.test.js:31`). Ma ligne
+portait du texte après le `{` : **aucune langue n'était plus reconnue** — « cinq
+langues attendues : 0 ». Le diagnostic du relais était exact, et je l'ai vérifié
+en lisant la règle plutôt qu'en le croyant.
+
+**Le prix mesuré de la bonne pose** (une clef par ligne, en fin de bloc) :
+68726 → 68746 lignes ; **cinq des sept citations tenues** (1, 5575, 8199, 8221,
+11503), **deux déplacées** — 35367 → 35375 (+8) et 62455 → 62471 (+16) — aucun
+contenu perdu.
+
+**C'est la preuve de ce que j'avais routé comme hypothèse**
+(`I18N-AUTO-GENERE-ET-CITE-01`) : pour ce fichier, **les deux contraintes sont
+incompatibles**. Le banc exige une clef par ligne ; l'inventaire des citations
+exige qu'aucune ligne ne bouge. J'ai choisi le banc, parce qu'il mesure une
+garantie **vivante** — les cinq langues portent le même jeu de clefs, ce qui
+protège un lecteur réel — là où le numéro de ligne d'un fichier **généré** est une
+écriture comptable.
+
+### 2. « Fusion propre » : j'avais mesuré autre chose que ce que je prétendais
+
+J'ai écrit, à Wilfrid et dans un commit, que la fusion à blanc était **propre**.
+Pour le vérifier, j'avais lancé `git merge-tree --write-tree` et constaté que
+l'objet rendu **était un arbre**. **Cela ne teste rien** : `merge-tree` écrit un
+arbre **même en conflit**, avec les marqueurs dedans, et signale le conflit par son
+**code de sortie**.
+
+La bonne mesure donnait **1**, et un conflit : `src/i18n.auto.js`. Je ne l'ai vu
+que parce que j'ai **matérialisé** la fusion et essayé d'y jouer les bancs : ils
+sont tombés sur « Encountered diff marker » à `src/i18n.auto.js:13770`. **« no
+tests » n'est pas une mesure** — c'est ce qui m'a fait regarder.
+
+**La cause** : la coordination avait **déjà** reporté mes quatre clefs en fin de
+bloc sur le train (`a02a72b49`), mot pour mot ; j'ai fait le même geste de mon
+côté. Deux ajouts identiques au même endroit.
+
+**La résolution, vérifiée avant d'être choisie** : la version du train porte mes
+**vingt** entrées avec des textes **identiques** (0 écart, comparé clef par clef et
+langue par langue), plus 55 clefs d'autres lots — un sur-ensemble strict de la
+mienne. J'ai donc pris la sienne. Ce n'est pas céder un contenu : c'est refuser de
+faire diverger un fichier **partagé et généré** pour un geste que quelqu'un avait
+déjà fait à ma place.
+
+### 3. Mon libellé en double, rendu à qui le dit mieux
+
+Le train porte désormais `aus_schicht_behalten: "Beim Austritt in der Schicht
+behalten"` (l.1294), posé par une autre ligne — et **mieux dit que mon** « Aus der
+Schicht behalten » : il nomme la **sortie** du salarié, qui est tout le sens du
+geste. Garder le mien ferait un **doublon de clef** pour un seul fait. Je l'ai
+retiré et je garde `qm_nachgefasst`, que le train n'a pas.
+
+**Ce que ça coûte, dit d'avance :** sur **ma branche seule**, `k1676 ②` redevient
+rouge. Ce n'est pas un masquage, c'est le bon partage — et c'est vert sur l'unité
+qui compte.
+
+### Verdict final, mesuré sur la fusion matérialisée
+
+- **Fusion à blanc : code de sortie 0**, aucun conflit, aucun marqueur dans l'arbre.
+- Arbre matérialisé en worktree détaché (jamais poussé), puis **retiré**.
+- **Les cinq fichiers rejoués dessus : 5 fichiers, 65 clauses, VERTES**, `k1676 ②`
+  comprise.
+- Sur ma branche seule : la famille i18n complète + `interaktion.notif-ziele` +
+  `lauf500.familie17` + `modules/verlauf` → 20 fichiers, 269 clauses, un seul
+  rouge, `k1676 ②`, celui que j'ai rendu.
+
+### Deux leçons que je porte à l'état
+
+1. **Une fusion ne se déclare propre que par le code de sortie de `merge-tree`**,
+   jamais par le type de l'objet rendu. J'avais la bonne méthode au premier essai
+   de la soirée et je l'ai perdue au second.
+2. **« File vide » ne se dit qu'après la suite complète.** Un voisinage, même
+   large, ne voit pas les bancs transversaux.
