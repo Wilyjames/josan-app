@@ -619,3 +619,68 @@ schéma**, `fehlendeFakten` **0**. `kontrollen.test.js` **22/22**.
 fichier de pose est bien dans l'arbre de l'écran. `leser-anker-uebertragen`
 **12/13**, le seul rouge est le nom du lot C. **Aucun artefact poussé** :
 seuls `kontrollen.mjs` et `ANKER-LECTEUR-KONTROLLE.json`.
+
+---
+
+## 23.10.2026, 04 h 05 — LE MOT DE WILFRID, ET LA PREUVE QU'IL DEMANDE N'EST PAS JOUABLE
+
+**Authentifié à la source primaire, et c'est bien lui.** `origin/sim5/kampagne`,
+`CONSIGNES-SIM5.md`, commit **`7e3542f45` signé Wilfrid** (23.10, 03 h 58) — ses
+mots, pas une délégation du coordinateur, et je l'ai vérifié avant de l'inscrire :
+
+> « Oui, le QM peut écrire un Nachfassen pour pointer une demande qui traîne :
+> pose la migration n° 7 avec le train 3. »
+
+Ma migration `20261023001500` rentre donc dans la pose, **staging d'abord**, avec
+les six autres et `notify`. La pose n'est pas de moi : mes interdits excluent
+tout compte staging, tout navigateur, tout déploiement.
+
+### Il demande aussi une preuve d'écran, et elle ne peut pas se jouer aujourd'hui
+
+Ses mots : « sous QM, le geste Nachfassen écrit et se voit (âge de la demande,
+pointage visible par le décideur), un autre profil sans ce domaine est refusé
+avec motif ».
+
+**Mesuré, hors bancs :**
+
+| ce que la preuve suppose | ce que la mesure donne |
+| --- | --- |
+| un bouton qui appelle la porte | les **trois** portes de `nachfassenRepository` ont **zéro appelant** dans `src/` hors du fichier lui-même |
+| l'âge de la demande affiché | `antwortLage` (`lib/antwortzeit.js:206`) n'est rendu par **aucun** composant |
+| les deux files sous les yeux du QM | `QmUebersicht.jsx` (249 lignes, lues) ne les montre **pas** — aucune occurrence de `Tankanfrage`, `antraege`, `Urlaub` |
+
+L'écran du QM n'a donc **ni la file, ni l'âge, ni le bouton, ni l'ancre**.
+
+**Ce n'est pas une raison de retenir la migration**, et je ne le demande pas : le
+droit de profil est tranché par Wilfrid, et la migration ne propose aucun droit
+que `roles.js:1608` ne tienne déjà (`master`, `chefin`, `qm` — recopiés mot pour
+mot). Ce qui manque est le **rendu**, pas le droit. Je le dis pour qu'on ne
+croie pas la preuve faite.
+
+### Ce qu'il faut construire, relevé — `QM-NACHFASSEN-PREUVE-ECRAN-01`
+
+Dans `src/modules/audit/components/QmUebersicht.jsx` : les deux files ouvertes
+avec, par ligne, l'âge rendu par `antwortLage` nourri du `nachgefasstAm` que rend
+`letzterRegard` (ou **`regardJe` pour toute la file en une lecture** — elle est
+écrite pour ça), puis le bouton portant son ancre.
+
+**L'ancre est déjà décidée par moi** (`a978351dc`) : `qmcockpit.nachfassen`,
+`ancre-a-poser`, `poser.datei` = ce fichier. Avec l'avertissement que j'y ai
+écrit : par le vocabulaire de cet écran le nom serait plutôt `qm.nachfassen`, et
+alors le champ `anker` de ma fiche doit suivre **dans le même commit**.
+
+**Le refus avec motif n'est pas à écrire** : la garde existe —
+`torWache("nachfassen")` au repository, donc `darfSchreiben`, donc `roles.js`.
+L'écran n'a qu'à l'afficher.
+
+Et **ce que le geste ne doit pas faire** reste l'ordre du 22.10 21 h 05 : aucun
+accord, refus ni validation par le QM. Le magasin est à part exprès — écrire
+`nachgefasstAm` *dans* un Antrag toucherait `state:antraege`, dont la porte est
+fermée au QM, et la lui ouvrir pour un seul champ lui donnerait la file entière.
+
+### Est-ce à moi ?
+
+**Je ne me l'attribue pas sans qu'on me le dise, et je ne le refuse pas.**
+`src/modules/audit/` n'est dans aucun de mes cinq modules ; le *repository* m'a
+été confié, l'**écran** ne m'a jamais été assigné. Qu'on me le donne et je le
+construis — rouge d'abord, avec la preuve d'écran que Wilfrid nomme.
