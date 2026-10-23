@@ -731,6 +731,57 @@ touché par ①. Lignes citées dans les zones remplacées : 44/454/460/684/687/
 repository.js:454 change sous deux cartes HTML figées ; 0 décalage). Les
 mois : COMPLETS aux trois portes, l'erreur ne peut être que sur-demande.**
 
+## Relecture adverse : la garde schreibrechte d'Essai cloud (pas du 04 h 19) — 1ced00468, migration 20261023040000
+
+**Les voies de contournement, chacune vérifiée aux sources — FERMÉES :**
+- **INSERT au lieu d'UPDATE** : le déclencheur est `before insert or update` ;
+  sur INSERT, `v_recht_alt` reste null et un `schreibrechte` posé est
+  `distinct from null` → refusé. Le banc passe par l'upsert (helper :79).
+- **schreibrechte mis à null ou RETIRÉ** : clé absente → `v_recht_neu` SQL
+  null ; JSON null → jsonb 'null' ; les deux sont `is distinct from`
+  l'ancien → refusés. LU et juste dans la SQL — mais voir T1.
+- **Autre chemin d'écriture** : `app_state_bereich_override` (la matrice
+  effective) est RLS + `revoke all from authenticated, anon`
+  (20261016090000:700-712) — aucune écriture cliente directe ; le DELETE
+  d'`app_state` (vider le blob pour retomber au standard) est IMPOSSIBLE aux
+  clients : AUCUNE policy `for delete` n'existe sur app_state (vérifié sur
+  toutes les migrations) et RLS est active.
+- **Rôle en cache** : la garde lit `app_state_drole()` = `profiles.drole`
+  par `auth.uid()` À L'INSTANT de l'écriture (fonction stable, table), pas
+  le claim JWT ; et `profiles` est fermée aux écritures clientes (RLS prise
+  en flagrant délit de refus le 27.08, aucune policy d'écriture) — un
+  einsatzleiter ne peut pas se vider son `drole` pour faire taire la garde.
+  Le chemin d'escalade exige une session Dispo nommée : la branche
+  « hors session se tait » (clause ⑧) n'est pas atteignable du client.
+- **Une écriture d'adresse passe toujours** : comparaison `jsonb` (ordre
+  des clés indifférent), clause ④ du banc ; master/chefin passent (⑤⑥).
+- **Rejouable** : `create or replace` + `drop trigger if exists`, clause ⑦
+  (3e rejeu). Un refus du déclencheur ABORT la transaction entière : même
+  si la recopie d'override courait avant, rien ne fuit.
+
+**TROUVAILLES — 3 (1 faible, 2 notes) :**
+- **T1 (faible, couverture)** : le cas « schreibrechte RETIRÉ / mis à null
+  par un einsatzleiter » n'a AUCUNE clause au banc — la SQL le refuse (lu),
+  mais rien ne l'épingle contre une régression future du `is distinct from`.
+  Une clause de plus suffirait.
+- **T2 (note, formulation)** : l'en-tête jure « AUCUN GRANT … NE CHANGE
+  ICI » et le fichier se clôt par `grant execute` sur sa propre fonction.
+  Sans surface (une fonction `returns trigger` ne s'appelle pas
+  directement — Postgres le refuse), même patron que les grants voisins ;
+  la phrase devrait dire « aucun grant de table ni policy ».
+- **T3 (note, écran/i18n)** : une sauvegarde d'adresse portant une matrice
+  PÉRIMÉE dans le blob sera désormais refusée en 42501 au lieu d'écraser
+  silencieusement les droits — c'est MIEUX (l'écrasement muet était le
+  défaut jumeau) — mais l'écran doit s'attendre à ce 42501 sur un geste
+  d'adresse, et le motif allemand constant (« Schreibrechte ändert nur
+  Geschäftsführung oder Administrator ») n'est pas encore au dictionnaire
+  ×5 (clé constante → une entrée par bloc suffit, pose O1).
+
+**Istzeiten : relecture garde — 3 trouvailles (T1 faible : le retrait/null
+sans clause au banc ; T2 note : la phrase « aucun grant » ; T3 note : le
+42501 sur une adresse à matrice périmée, motif sans les 5 langues). Les
+contournements : TOUS fermés, vérifiés aux sources.**
+
 ## Garde du départ
 
 La règle Uhrzeit (volet 5, 6772dc9c9) change le barème des re-confirmations :
