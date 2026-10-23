@@ -538,3 +538,39 @@ en local, et restauré tout sauf la décision. Aucun artefact poussé.
   sinon chaque lot qui ajoute une porte verra une fausse faute sur sa propre
   décision. C'est la troisième fois de la session que ce fichier périmé produit
   un diagnostic faux.
+
+---
+
+## Rendus du lot C le 23.10, avec leurs sha
+
+La coordination relance faute de pouvoir me lire : `send_message` est refusé
+depuis cette session (`elevated_session_untrusted_device`, rien n'est envoyé).
+Le seul canal qui sort d'ici est git, et c'est pourquoi chaque rendu part dans
+un commit dont le sujet commence par `→ COORDINATEUR :`. Un commit ne peut pas
+porter son propre sha : les voici, dans la forme exacte demandée.
+
+| rendu, mot pour mot | sha |
+|---|---|
+| lot C : relecture train 4 — 8 trouvailles | **`6296f85e0`** |
+| lot C : (14) 1:1 rendu | **`f5e46a6c2`** |
+| lot C : relecture Freigabe — 6 trouvailles | **`1bc9b995a`** |
+| lot C : GMSR cross-Baustelle — CONFIRMÉ | **`402043ee0`** |
+
+Où lire chacun :
+
+- `6296f85e0` → `etat/LOT-C-RELECTURE-TRAIN-4.md` (addendum : O1 `afd66bc1a`,
+  lot A `456df84a0`, lot B `5c5c524c2`) ;
+- `f5e46a6c2` → `fix/A18-27-PERIODES-MESURE.md` §« Reposée en 1:1 » : App.jsx à
+  **22 593** lignes, deux lignes remplacées, zéro insérée, et l'invariant gardé
+  par une clause ;
+- `1bc9b995a` → `etat/LOT-C-RELECTURE-FREIGABE.md` (6 trouvailles sur
+  `1118f8284`) ;
+- `402043ee0` → `fix/ABW-MATERIAL-LAGERABGLEICH-GMSR-CROSS-BAUSTELLE-01.md` :
+  candidat **confirmé**, cause à `material/logic.js:317` (le titre d'un bloc est
+  un titre **par jour**), rouge d'abord 5 clauses sur 8, correction 1:1
+  (2895 lignes avant comme après), 652 bancs rejoués.
+
+Un rouge traverse ces rejeux sans être le mien et sans être masqué :
+`agenten-11-09-rezepte-dokumentation`, clause X05 d'O4 contre
+`src/modules/dokumentation/repository.js` — antériorité prouvée (identique avec
+mes fichiers remisés de côté). Le module est à O4.
