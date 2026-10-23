@@ -18,7 +18,10 @@ import { join } from "node:path";
 import { ouvrirCompte, fermerCompte, resoudreCheminChromium } from "./comptes.mjs";
 import { navigieren, dossierPreuve, toastsHolen, refusGelesen, wiederholtPruefen } from "./aides.mjs";
 
-const BUILD_ATTENDU = "index-Bm9QYjqY.js";
+// Mis à jour après la pose du train 2 (23.10, 04h18 réel, commit 0c81b6260) :
+// build_servi attendu est passé de index-Bm9QYjqY.js à index-6_SYAMZ3.js sur
+// les deux mondes (staging et production).
+const BUILD_ATTENDU = "index-6_SYAMZ3.js";
 const BUDGET_MS = 8 * 60 * 1000; // 8 min de connexion max, marge avant la fin du créneau de 10 min
 const DEBUT = Date.now();
 const tempsRestantMs = () => BUDGET_MS - (Date.now() - DEBUT);
