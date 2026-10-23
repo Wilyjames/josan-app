@@ -185,14 +185,54 @@ export function vertragPatchMonate({ alt = null, neu = null, patch = null, jetzt
   const j = clean(jetzt).slice(0, 7);
   const bisOffen = MONAT_RE.test(j) ? `${j}-01` : `${heuteMonat()}-01`;
   // LES CHAMPS QUI DÉCIDENT LE COÛT D'UN MOIS, et eux seuls — relevés dans
-  // `monatsKostenAm`, jamais devinés.
+  // `monatsKostenAm`, jamais devinés. LOT C ⑨⑩ (cfcdf67e1, train 5) : la
+  // comparaison LIT la virgule — `Number("900,00")` valait NaN, et
+  // NaN !== NaN faisait d'un montant IDENTIQUE un changement : tout crayon
+  // devenait impossible dès qu'un mois recouvert était clos.
   const GELD = ["betrag", "nebenkosten"];
-  if (GELD.some((f) => patch[f] !== undefined
-      && Number(neu[f] || 0) !== Number(alt[f] || 0))) {
+  const geldGeaendert = GELD.some((f) => patch[f] !== undefined && !geldGleich(neu[f], alt[f]));
+  // LOT C ⑨⑩, l'autre trouvaille : le `status` décide AUSSI le coût, en
+  // AMONT des deux champs — `vertragAktivAm` (logic.js:1324) filtre
+  // « Beendet », donc traverser cette frontière éteint (ou rallume) le loyer
+  // de CHAQUE mois recouvert : 900 € → 0 € au 15.08, zéro mois demandé.
+  // Un status qui ne la traverse pas ne demande rien (pas de sur-appel,
+  // leçon de la porte ⑤). Les jumelles `beenden`/`wiederOeffnen` demandent
+  // déjà leurs mois ; le crayon demande désormais les siens.
+  const beendet = (p) => clean(p && p.status) === "Beendet";
+  const statusGeaendert = patch.status !== undefined && beendet(neu) !== beendet(alt);
+  if (geldGeaendert || statusGeaendert) {
     for (const p of [alt, neu])
       setzeSpanne(monate, p.von, monatVon(p.bis) ? p.bis : bisOffen);
   }
   return [...monate].sort();
+}
+
+/** LOT C ⑨⑩ (train 5) : l'argent se LIT avec la virgule tolérée, comme les
+ *  écrans le lisent déjà (`String(a.text).replace(",", ".")`,
+ *  UnterkunftVertraege.jsx). Vide → 0 (le sens de `+x || 0` chez `anlegen`).
+ *  Illisible → NaN, jamais un nombre inventé. */
+export function geldZahl(x) {
+  const s = String(x == null ? "" : x).trim().replace(",", ".");
+  return s === "" ? 0 : Number(s);
+}
+
+/** Deux montants sont ÉGAUX quand leurs nombres le sont ; deux illisibles se
+ *  comparent par leur texte — l'identique ne demande rien, le différent
+ *  demande toujours : la garde ne se relâche pas. */
+function geldGleich(a, b) {
+  const za = geldZahl(a), zb = geldZahl(b);
+  if (Number.isFinite(za) && Number.isFinite(zb)) return za === zb;
+  return String(a == null ? "" : a).trim() === String(b == null ? "" : b).trim();
+}
+
+/** LOT C ⑨⑩ : le crayon RANGE l'argent comme `anlegen` le range
+ *  (repository.js, `+daten.betrag || 0`) — en NOMBRE, virgule lue. Sans cela,
+ *  une virgule acceptée aurait rangé une CHAÎNE dans le magasin d'argent.
+ *  Illisible → 0, exactement comme chez `anlegen` ; le verrou a déjà demandé
+ *  ses mois si le montant changeait vraiment. */
+export function vertragGeldNorm(v) {
+  const zahl = (x) => { const n = geldZahl(x); return Number.isFinite(n) ? n : 0; };
+  return { ...v, betrag: zahl(v.betrag), nebenkosten: zahl(v.nebenkosten), kaution: zahl(v.kaution) };
 }
 
 /** Les mois dont les nuits changent quand une porte de RETOUR rend un séjour,
