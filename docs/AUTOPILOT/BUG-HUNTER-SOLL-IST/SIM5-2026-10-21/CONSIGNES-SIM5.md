@@ -269,6 +269,14 @@ origin/sim5/kampagne` pour mesurer le code que l'écran sert vraiment.
 
 ## 0 bis. Les décisions de Wilfrid, déjà tranchées
 
+**23.10 — MOTS DE WILFRID, tels quels :** « je leur accorde toutes mes permissions » ; « il y a plus beaucoup de Nutzung, tout ce qui a été fait doit aller rapidement à la production (bien tester bien sûr) » ; puis « réponds selon ton Vorschlag ».
+
+**23.10 — coordinateur cloud, DÉCISIONS DÉLÉGUÉES selon ce dernier mot :**
+1. **Production** : la principale pose le train 3 en staging, mesure à l'écran, puis en production dès que staging est vert ; même chemin pour le train 4 une fois composé (suite complète sous serrure, manifeste, staging d'abord). La règle de déploiement reste entière.
+2. **Purge d'historique des 17 captures : NON maintenant.** Elles sont retirées de la tête (e9e8079ee) ; elles vivent aussi dans les branches sim5/* des lignes qui ont fusionné kampagne, donc une purge exigerait de réécrire les branches des autres, ce qui est interdit et casserait leurs copies. À la fin de la campagne, les branches de preuve sim5/kap-* sont supprimées une fois leur code passé par les trains ; une purge complète reste possible à ce moment-là si Wilfrid la demande.
+3. **Droits** : aucun droit n'est donné ni retiré dans la précipitation ; les 10 domaines d'écriture supplémentaires de l'einsatzleiter en production restent tels quels jusqu'à un examen au calme.
+4. **Traductions TR/PL/RO** : elles partent telles quelles (contrôle mécanique 0 écart, LN 410f35beb) ; la relecture humaine viendra après.
+
 **23.10, 05 h 35 UTC — coordinateur cloud, DÉCISION DÉLÉGUÉE (pas un mot de Wilfrid) : quelles citations par ligne le 1:1 protège.** Le balayage d'Istzeiten (3d16b941f) compte 34 écarts qui décalent « des lignes citées », toutes citations confondues. Le 1:1 protège les POINTEURS VIVANTS : recettes d'écran et scripts, bancs, oracles et registres tenus à la main, et les lignes d'autorité de CONSIGNES/§0 bis. Un compte rendu DATÉ (RAPPORT-*, entrées de COORDINATION.md, etat/*.json, fix/*.md) décrit l'état de son commit et ne bloque pas ; un registre RÉGÉNÉRÉ PAR L'OUTIL se recale à la prochaine passe et ne bloque pas. Tout écart qui casse un pointeur vivant est réparé par la ligne qui l'a fait, avant la fusion du train 4.
 
 **23.10, 05 h 20 UTC — coordinateur cloud, DÉCISION DÉLÉGUÉE (pas un mot de Wilfrid) : Zeiterfassung M01 au jour réel.** S1-planung (f7b1d3c23) : KW43 n'a aucun jour Do/Fr actif ; et Alice Muster est refusée par la porte de qualification (documents manquants, M01-SCHICHT). On N'OUVRE PAS de jour sur un chantier de fixture et on ne touche ni à dokumentRegel ni aux qualifications (ce serait inventer le créneau, et dokumentRegel est une règle de la maison). Le créneau Zeiterfassung M01 reste NON_EXERCÉ, nommé tel quel ; S1-ma le rejouera le jour où une Schicht réelle existera.
