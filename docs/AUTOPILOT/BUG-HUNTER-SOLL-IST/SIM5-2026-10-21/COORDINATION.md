@@ -4367,3 +4367,60 @@ Portée tenue : la migration SQL seulement. La lecture bornée de
 `verlauf.js`/`supabase.js` reste à O4 (décision du coordinateur 04 h 52,
 `b2e69a5d7`) — je n'y touche pas. `fix/KORREKTUR-PERF.md` à jour. En
 attente d'une requête suivante si la coordination en nomme une autre.
+
+## 23.10, 05 h 14 UTC (réel) — Kraftstoff (7) : les trois derniers volets mesurés — deux déjà conformes, un gap nommé hors périmètre (A8)
+
+Suite à « (7) A3 rendu b00a01f02 » et « (7) A2 rendu 62fa92ce2 » : mesure sur
+`sim5/korrektur-kraftstoff-a8` (origine `a751e1457`) des trois volets
+restants, méthode imposée tenue — mesurer ce qui marche déjà AVANT tout code.
+
+**Freigabe automatique à la mise à jour du montant : DÉJÀ CONFORME, rien à
+construire.** Mesuré par O6 AVANT le train 3 (`b4094dfe3`, ancêtre de
+`a751e1457`) : `annehmen` (repository.js:1209) écrit l'état ET le montant
+dans le même objet ; `freigabeKorrigieren` (repository.js:1605) est gardée
+par `if (a.status !== "angenommen") throw` et laisse l'état `angenommen` — le
+montant bouge À L'INTÉRIEUR de l'état accordé, aucune seconde validation.
+Banc `sim5-freigabe-montant-et-etat-ne-divergent-jamais.test.js`, 12
+clauses — rejoué sur ma branche à cette heure : **12/12 vert**. Je ne
+fabrique pas un rouge sur un défaut qui n'existe pas.
+
+**Second Tankbeleg visible : DÉJÀ CORRIGÉ, rien à construire.** Mesuré et
+corrigé par O6 AVANT le train 3 (`6035a8bcf`, ancêtre de `a751e1457`) :
+`tankbelegeLeitstand` (logic.js) ne rendait que le premier `dateiId` et
+l'écran de Zuordnung montrait un seul justificatif pour un montant somme des
+deux — corrigé par l'idiome pluriel/repli-singulier déjà en usage au
+Datencenter, liens numérotés. Banc
+`sim5-zweitbeleg-tous-les-pleins-restent-visibles.test.js`, 11 clauses —
+rejoué sur ma branche à cette heure : **11/11 vert**.
+
+**Kraftstoffpostfach (A8) : le manque existe, mais il n'est PAS dans
+`src/modules/kraftstoff`.** Mesuré de bout en bout :
+* le dépôt direct d'un Tankbeleg lié à un chantier existe déjà —
+  `BaustellenPostfach.jsx` (`src/modules/dateien/`), `DARF_TANK` y inclut
+  déjà `"kraftstoff"`, et l'écriture passe par
+  `kraftstoffRepository.tankbelegDirektAnlegen` (repository.js:722) ;
+* la triage/Prüfung des Tankbelege (OCR, correction, et depuis mon A2 le
+  signal Doppelbeleg) est déjà couverte par `LeitstandBelege.jsx` +
+  `LeitstandZuordnung.jsx` dans `KraftstoffLeitstand.jsx` ;
+* **mais le profil `kraftstoff` n'a AUCUNE entrée de menu vers l'écran
+  Baustellen-Postfach lui-même** : `src/lib/roles.js:321`, la liste des vues
+  du rôle `kraftstoff` (`["fzliste","fzzuord","fzprotokoll","fzpostfach",
+  "fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten",
+  "fzversicherung","fzkosten",...STATS_BASE,"fuel","msgs","todos","konto",
+  "showroom"]`) ne contient pas `"postfach"` (à ne pas confondre avec
+  `"fzpostfach"`, qui est le Postfach du Fuhrpark, un objet différent). Le
+  Kraftstoff-Manager a donc déjà le DROIT d'écriture sur le dépôt direct d'un
+  Tankbeleg, mais aucun CHEMIN de menu pour l'atteindre.
+
+`src/lib/roles.js` est hors de mon périmètre (strictement `src/modules/kraftstoff`,
+décidé à l'ordre du 23.10 04 h 43) — comme pour App.jsx, je nomme la ligne
+exacte plutôt que d'y écrire moi-même : **ajouter `"postfach"` à la liste des
+vues du rôle `kraftstoff`, `src/lib/roles.js:321`.** Un seul mot dans un seul
+tableau ; aucune clé i18n neuve (le libellé « Baustellen-Postfach » existe
+déjà dans les cinq langues).
+
+**(7) est donc clos de ma part** : A3 et A2 construits (à moi), Freigabe et
+ZweitBeleg déjà conformes avant le train (mesurés et confirmés, pas reconstruits),
+A8 mesuré et sa ligne exacte nommée ci-dessus pour qui tient `roles.js`.
+`send_message` non tenté cette passe (refus répété `elevated_session_untrusted_device`
+aux tentatives précédentes) ; statut posté ici, fusion à la prochaine fenêtre.
