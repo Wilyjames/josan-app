@@ -216,3 +216,81 @@ change pas de verdict selon le jour où on la joue.
 `zuordnungWiederOeffnen` (l.1306), `vertragWiederOeffnen` (l.1412) — elles ne
 demandent qu'**un** mois. Les paiements portent un mois **en propre** : un seul
 appel y est juste.
+
+---
+
+# PORTE ④ — `unterkunftRepository.belegungWiederOeffnen` : le retour
+
+**O6 · 23.10.2026, 06 h 10.** Quatrième porte du lot.
+
+## Ce que la porte fait, dit par son propre en-tête
+
+> Rouvrir un séjour n'est pas « corriger une date » : c'est décider que l'homme
+> dort encore là — donc que les nuits comptent, donc que l'argent se répartit
+> autrement.
+
+Elle demandait **un** mois, celui de la fin qu'elle efface (l.731). **Le bon
+mois, mais pas le seul** : effacer `bis` ne rend pas une nuit, il en rend
+**toutes**, de la fin effacée jusqu'à **maintenant**. Un séjour clos au 10.07 et
+rouvert aujourd'hui fait **naître** les nuits de fin juillet, d'août, de
+septembre et d'octobre — et août, septembre, octobre peuvent être clos **et
+payés**.
+
+## Un seul calcul pour les trois portes de retour
+
+`wiederOeffnenMonate({ bis, neuBis, jetzt })` dans `monatsTore.js` sert les
+**deux formes** de retour, et c'est voulu :
+
+* `belegungWiederOeffnen` **vide** la fin → `neuBis` vide → l'étendue va jusqu'au
+  mois courant ;
+* `zuordnungWiederOeffnen` (l.1306) et `vertragWiederOeffnen` (l.1412)
+  **reposent** la fin d'avant la clôture (`beendetVorherBis`) → l'étendue
+  s'arrête **à elle**. Demander au-delà serait un **sur-appel**, et un sur-appel
+  rendrait le geste impossible dans tout mois clos ultérieur — aussi faux, dans
+  l'autre sens, qu'un mois manquant. La clause ② le fige **avant** que ces deux
+  portes soient câblées.
+
+## La ligne citée, et ce que la citation dit vraiment
+
+La **l.731** porte une citation : le contrôle **CLOSED MONTH** du Drehbuch du
+**03.12** (`gesten[206].pruefungen[0].zeile`), dont l'attente est « après la
+clôture de novembre, une écriture datée de novembre est refusée ». La ligne est
+**remplacée, jamais doublée**, et elle **garde l'appel au verrou sous le même
+nom** : l'acte cité reste vrai à sa ligne, et le Gate Sweep le confirme —
+`CLOSED MONTH gruen 731`. `numstat 2 2`.
+
+## UN ROUGE QUE MA PORTE A FAIT, ET CE QUE J'EN AI FAIT
+
+`src/__tests__/lauf4/befunde-01-auszug-monat-geschlossen.test.js` (lot M4,
+constat ①) **figeait au caractère** l'expression
+`monatSperrePruefen(String(b.bis).slice(0, 7), "Auszug zurücknehmen")`, comme
+**témoin** que la porte voisine applique le verrou « dans l'autre sens ».
+
+J'avais deux chemins. **Garder l'ancien appel en plus du nouveau** aurait fait
+passer le témoin — c'est écrire du code pour satisfaire une expression
+régulière, et un appel en double pour le même mois. **Ou réécrire le témoin pour
+qu'il juge l'acte** : le verrou demandé, sous le bon nom, sur le mois de la fin
+effacée — **et l'étendue par-dessus**, que l'ancien ne voyait pas. J'ai pris le
+second, et je le dis plutôt que de le glisser : l'expression a changé, **la
+garantie du témoin est plus forte qu'avant** (12/12).
+
+## Les mesures
+
+* **Rouge d'abord** : 4 rouges / 3 verts. La clause ④ chiffre le dégât : avant le
+  correctif, `bis` passe à vide — le séjour est bien revenu à travers un août
+  clos.
+* **Vert après** : **7/7**.
+* **Sonde de mutation** (assertion d'applicabilité comprise) : la seule ligne de
+  l'étendue retirée, **les quatre clauses rougissent, les trois gardes restent
+  vertes**.
+* **Voisinage** : module entier — **87 fichiers / 1 151 clauses / 0 rouge** ; les
+  **7 bancs hors module** qui nomment une porte de retour — **73 clauses / 0
+  rouge** (après la réécriture du témoin).
+* **Gate Sweep** : `CLOSED MONTH gruen 731`, `MISSING REASON gruen 730`,
+  `IDEMPOTENCE gruen 726`, `AUDIT gruen 735`, `GOOD ACTOR gruen 867` — inchangés.
+
+## Les gardes, et pourquoi elles comptent ici
+
+Le **non-geste reste un non-geste** : un séjour déjà ouvert est rendu **avant**
+le verrou (l.729), sinon rouvrir deux fois échouerait la seconde. Et le **motif
+reste obligatoire**, demandé **avant** le verrou. Les deux sont figées (⑤, ⑥).

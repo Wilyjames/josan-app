@@ -150,6 +150,41 @@ export function belegungPatchMonate({ alt = null, neu = null, patch = null, jetz
   return [...monate].sort();
 }
 
+/** Les mois dont les nuits changent quand une porte de RETOUR rend un séjour,
+ *  une affectation ou un contrat à la vie. La liste des mois, triée. Rien n'est
+ *  lu d'un magasin et rien n'est refusé : le refus reste dans
+ *  `monatSperrePruefen`.
+ *
+ *  CE QU'UN RETOUR FAIT VRAIMENT, ET C'EST L'INVERSE D'UNE CORRECTION DE DATE.
+ *  L'en-tête de `belegungWiederOeffnen` le dit mieux que moi : « ce n'est pas
+ *  corriger une date, c'est décider que les nuits comptent, donc que l'argent
+ *  se répartit autrement ». Effacer un `bis` ne rend donc pas UNE nuit : il en
+ *  rend TOUTES, de la fin effacée jusqu'à maintenant. Les trois portes de
+ *  retour ne demandaient qu'un mois, celui de la fin effacée — le bon mois,
+ *  mais pas le seul. §0 bis du 23.10.2026 à 02 h 37 (coordinateur cloud par
+ *  délégation) : tout mois dont une nuit change se demande.
+ *
+ *  DEUX FORMES DE RETOUR, UN SEUL CALCUL. `belegungWiederOeffnen` (l.731)
+ *  VIDE la fin : les nuits reviennent jusqu'à maintenant, et `neuBis` reste
+ *  vide. `zuordnungWiederOeffnen` (l.1306) et `vertragWiederOeffnen` (l.1412)
+ *  REPOSENT la fin d'avant la clôture (`beendetVorherBis`) : l'étendue
+ *  s'arrête à ELLE. Demander au-delà serait un sur-appel, et un sur-appel
+ *  rendrait le geste impossible dans tout mois clos ultérieur — aussi faux,
+ *  dans l'autre sens, qu'un mois manquant.
+ *
+ *  Le mois courant est EMPRUNTÉ à `heuteMonat()` (lib/dates.js:268), jamais
+ *  recalculé ici, et `jetzt` permet au banc de le fixer. */
+export function wiederOeffnenMonate({ bis = "", neuBis = "", jetzt = "" } = {}) {
+  if (!monatVon(bis)) return [];
+  const j = clean(jetzt).slice(0, 7);
+  const bisOffen = MONAT_RE.test(j) ? `${j}-01` : `${heuteMonat()}-01`;
+  const monate = new Set();
+  // LA FIN EFFACÉE RESTE NOMMÉE — aucun ancien appel ne se perd (§9).
+  setze(monate, bis, neuBis);
+  setzeSpanneZwischen(monate, bis, neuBis, bisOffen);
+  return [...monate].sort();
+}
+
 /** Les mois dont les nuits changent quand l'Auszug (`freigeben`) écrit une
  *  nouvelle fin de séjour. La liste des mois, triée. Rien n'est lu d'un
  *  magasin et rien n'est refusé : le refus reste dans `monatSperrePruefen`.

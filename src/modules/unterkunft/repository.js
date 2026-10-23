@@ -40,7 +40,7 @@ import { darfSchreiben, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT } from "../.
 // ENTSCHEIDUNGEN-OHNE-RUECKWEG (§« LE MOIS CLOS ») a compté « unterkunft »
 // parmi les domaines qui écrivent sur un mois payé sans le savoir. Une
 // Zahlung de loyer d'un mois CLOS ne se retire plus en silence.
-import { abschlussRepository } from "../abschluss/repository.js"; import { tagSetzenMonate, belegungPatchMonate, auszugMonate } from "./monatsTore.js";
+import { abschlussRepository } from "../abschluss/repository.js"; import { tagSetzenMonate, belegungPatchMonate, auszugMonate, wiederOeffnenMonate } from "./monatsTore.js";
 
 export const UNTERKUNFT_KEY = "state:unterkunft";
 export const UNTERKUNFT_QK = ["unterkunft"];
@@ -728,7 +728,7 @@ const _roh = {
     if (!b) throw new Error("Belegung nicht gefunden.");
     if (!b.bis) return b; // déjà ouverte — idempotent, on ne trace pas un non-geste
     if (!clean(grund)) throw new Error("Grund der Wiedereröffnung ist Pflicht.");
-    await monatSperrePruefen(String(b.bis).slice(0, 7), "Auszug zurücknehmen");
+    for (const m of wiederOeffnenMonate({ bis: b.bis })) await monatSperrePruefen(m, "Auszug zurücknehmen"); // ÉTENDUES 23.10 : effacer la fin rend TOUTES les nuits jusqu'à maintenant, pas une (le calcul : monatsTore.js)
     const nb = { ...b, bis: "" };
     const neu = { ...u, belegungen: u.belegungen.map((x) => (x.id === belegungId ? nb : x)) };
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.map((x) => (x.id === u.id ? neu : x)) });
