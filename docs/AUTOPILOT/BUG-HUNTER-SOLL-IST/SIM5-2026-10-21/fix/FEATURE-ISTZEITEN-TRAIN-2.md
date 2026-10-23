@@ -374,6 +374,31 @@ restent au lot C / train 3, non touchés, comme consigné.
 
 **Istzeiten : 18 verts rendu.**
 
+## ÜZ au banc — la journée de 9 h 30 que le jeu n'avait pas (23.10, 02 h 24)
+
+POURQUOI LA TÊTE BOUGE : demande de la coordination — au train 2 posé, la
+ligne Lohn n'a trouvé AUCUNE instance d'ÜZ (aucun sujet du jeu n'a de journée
+de plus de 8 h) ; écrire sur ma branche un banc qui en fabrique une (forme
+réelle) et vérifie l'ÜZ et l'AZK que la paie doit en tirer.
+
+LIVRÉ : `sim5-uez-am-banc-9h30-tag.test.js` — sujet M01 de la fixture de
+campagne, plan 08:00-16:30, Ist CONSTATÉ de la forme réelle
+(`{st:"ok", von:"08:00", bis:"18:30"}` → 630 − 60 de pause = 570 min).
+**VERDICT : VERT 4/4, du premier coup** — la paie tire déjà de cette journée
+exactement ce que les règles écrites exigent :
+① 9 h 30 payées 9 h 30 (209,00 € — le réel au-delà de 8 h, n°275) ;
+② AUCUNE majoration ÜZ le mois même (liste vide, n°282 — la clause rougira
+   et se mettra à jour EN NOMMANT l'ordre 2 quand il partira) ;
+③ plancher muet (9 h 30 > 8 h, Lohnart 1006 sans ligne — ordre 15 h 05) ;
+④ l'excédent au COMPTEUR : mois de 169,5 h pour 168 de soll → Aufbau +1,5 h,
+   la chaîne azkKette le reprend le mois d'après, pas un centime d'ÜZ dans
+   le Brutto (169,5 × 22,00).
+Lint 0 ; aucune source touchée (banc seul) — Gate Sweep inchangé (679/4245/
+rot 0). La preuve d'écran de Lohn ne sera donc qu'une CONFIRMATION ; la
+correction « ÜZ reconnu » (ordre 2) attend toujours son verdict chiffré.
+
+**Istzeiten : ÜZ au banc — VERT (4/4), l'écran ne sera qu'une confirmation.**
+
 ## Garde du départ
 
 La règle Uhrzeit (volet 5, 6772dc9c9) change le barème des re-confirmations :
