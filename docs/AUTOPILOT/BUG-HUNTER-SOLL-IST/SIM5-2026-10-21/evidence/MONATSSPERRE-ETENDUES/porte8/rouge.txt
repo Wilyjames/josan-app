@@ -1,0 +1,12 @@
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-8-la-cloture-d-un-vertrag.test.js (6 tests | 4 failed) 9598ms
+     × ① RACCOURCIR : un AOÛT clos refuse la clôture, et le refus nomme août 7779ms
+     × ② et RIEN n'est écrit : le bail est toujours « Aktiv » et son terme n'a pas bougé 367ms
+     × ③ ALLONGER : un AOÛT clos refuse aussi — la clôture peut faire NAÎTRE du loyer 360ms
+     × ④ LE TERME OUVERT : l'extinction va jusqu'à MAINTENANT, et un AOÛT clos refuse 361ms
+AssertionError: le loyer d'aout s'eteignait : la cloture doit etre refusee: expected null to be truthy
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-8-la-cloture-d-un-vertrag.test.js:92:77
+AssertionError: il n'est pas clos: expected 'Beendet' to be 'Aktiv' // Object.is equality
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-8-la-cloture-d-un-vertrag.test.js:103:57
+AssertionError: du loyer naissait en aout : la cloture doit etre refusee: expected null to be truthy
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-8-la-cloture-d-un-vertrag.test.js:114:75
+AssertionError: un bail sans terme s'eteint jusqu'a aujourd'hui: expected null to be truthy

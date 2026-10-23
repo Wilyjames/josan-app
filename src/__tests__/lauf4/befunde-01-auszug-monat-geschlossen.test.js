@@ -115,8 +115,23 @@ describe("① La ligne citée, relue dans le code d'aujourd'hui", () => {
     const corps = REPO_SRC.slice(debut, fin);
     expect(corps).toMatch(/await monatSperrePruefen\(m, "Auszug"\)/);
     // Et la porte voisine l'appelle toujours, dans l'autre sens.
+    //
+    //  23.10.2026 · O6 — CE TÉMOIN FIGEAIT UNE EXPRESSION, IL FIGE MAINTENANT
+    //  L'ACTE. Il exigeait `monatSperrePruefen(String(b.bis).slice(0, 7),
+    //  "Auszug zurücknehmen")` au caractère près. La porte de retour a été
+    //  RENFORCÉE ce jour-là (ÉTENDUES, §0 bis du 23.10 à 02 h 37, coordinateur
+    //  cloud par délégation) : effacer la fin d'un séjour ne rend pas UNE nuit,
+    //  il en rend TOUTES jusqu'à aujourd'hui, et elle demande donc désormais
+    //  CHAQUE mois concerné. L'expression a changé ; LA GARANTIE DU TÉMOIN,
+    //  elle, est plus forte qu'avant. Je n'ai pas écrit de code pour satisfaire
+    //  une expression régulière : j'ai réécrit le témoin pour qu'il juge l'acte
+    //  — le verrou demandé, sous le bon nom, sur le mois de la fin effacée —
+    //  et il juge en plus l'étendue, que l'ancien ne voyait pas.
     const voisine = REPO_SRC.slice(fin);
-    expect(voisine).toMatch(/await monatSperrePruefen\(String\(b\.bis\)\.slice\(0, 7\), "Auszug zurücknehmen"\)/);
+    expect(voisine, "la porte de retour ne demande plus le verrou")
+      .toMatch(/await monatSperrePruefen\(m, "Auszug zurücknehmen"\)/);
+    expect(voisine, "et le mois vient toujours de la fin qu'on efface")
+      .toMatch(/wiederOeffnenMonate\(\{ bis: b\.bis \}\)/);
   });
 });
 

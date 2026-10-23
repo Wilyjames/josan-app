@@ -1,0 +1,20 @@
+=== SONDE A : le montage retire de l'ecran ===
+sonde A appliquee
+      Tests  5 passed (5)
+
+=== SONDE B : le champ `wer` retire de la tache ===
+sonde B appliquee
+ ❯ src/modules/unterkunft/__tests__/sim5-a15-la-tache-du-manager-se-voit-a-l-ecran.test.js (5 tests | 1 failed) 2431ms
+     × ② le panneau existe et rend la tache avec son ancre 2425ms
+ ❯ src/modules/unterkunft/__tests__/sim5-a15-la-tache-du-manager-se-voit-a-l-ecran.test.js:77:18
+      Tests  1 failed | 4 passed (5)
+
+=== RENDU A SON ETAT, et le vert revient ===
+      Tests  5 passed (5)
+=== SONDE A, REJOUEE : le montage retire, l'import laisse ===
+sonde A appliquee (import intact)
+     × ① l'ECRAN du module monte la tache — aujourd'hui il ne montre rien 8ms
+      Tests  1 failed | 4 passed (5)
+
+=== RENDU A SON ETAT ===
+      Tests  5 passed (5)

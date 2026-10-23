@@ -1,0 +1,14 @@
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-10-le-patch-d-un-vertrag.test.js (8 tests | 5 failed) 5948ms
+     × ① la fonction pure : un changement de MONTANT nomme tous les mois du bail 7ms
+     × ② RACCOURCIR une date : un AOÛT clos refuse le patch, et le refus nomme août 3887ms
+     × ③ LE MONTANT, SANS AUCUNE DATE : un AOÛT clos refuse le changement de loyer 347ms
+     × ④ LES CHARGES comptent comme le loyer : `nebenkosten` aussi 367ms
+     × ⑤ et RIEN n'est écrit quand le verrou refuse 343ms
+TypeError: vertragPatchMonate is not a function
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-10-le-patch-d-un-vertrag.test.js:92:20
+AssertionError: aout se vidait : le patch doit etre refuse: expected null to be truthy
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-10-le-patch-d-un-vertrag.test.js:106:61
+AssertionError: le loyer d'aout changeait : le patch doit etre refuse: expected null to be truthy
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-10-le-patch-d-un-vertrag.test.js:120:72
+AssertionError: monatsKostenAm additionne betrag ET nebenkosten: expected null to be truthy
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-10-le-patch-d-un-vertrag.test.js:130:66

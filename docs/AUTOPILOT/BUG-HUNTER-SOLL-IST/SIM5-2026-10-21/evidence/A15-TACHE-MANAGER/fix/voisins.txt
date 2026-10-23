@@ -1,0 +1,37 @@
+=== LE MODULE ENTIER, APRES LE BON ETAGE ===
+
+
+ Test Files  85 passed (85)
+      Tests  1137 passed (1137)
+   Start at  05:09:29
+   Duration  89.18s (transform 13.05s, setup 31.78s, import 26.97s, tests 17.61s, environment 8ms)
+
+
+=== LES BANCS HORS MODULE QUI NOMMENT CE QUE J'AI TOUCHE ===
+src/__tests__/bugs947/l13/RESIDU-reponse-perdue.test.js
+src/__tests__/bugs947/l13/S197-S200-lows.test.js
+src/__tests__/interaktion.cloche-tous-profils.test.js
+src/__tests__/n185-kein-bett-fuer-einen-tag-ohne-einsatz.test.js
+src/__tests__/v10.be-semoirs-onglets-310.test.js
+src/modules/fuhrpark/__tests__/agenten-responsive-fahrten.test.jsx
+src/modules/koordination/__tests__/n337-das-woerterbuch-nahm-den-woertern-ihre-zeichen.test.js
+src/modules/lohn/__tests__/agenten-fix-r01-instrument-trois-sondes-2026-09-03-soir.test.js
+src/modules/notifications/__tests__/n453-die-mahnung-wurde-jeden-morgen-neu-geboren.test.js
+
+ Test Files  9 passed (9)
+      Tests  147 passed (147)
+   Start at  05:11:07
+   Duration  18.39s (transform 7.76s, setup 5.96s, import 7.81s, tests 3.23s, environment 1ms)
+
+
+=== LES INVENTAIRES D'ANCRES ET D'ECRANS (LAUF 4) : une ancre neuve ne doit pas les casser ===
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/13]⎯
+
+
+ Test Files  5 failed | 138 passed (143)
+      Tests  13 failed | 1579 passed | 2 skipped (1594)
+   Start at  05:11:47
+   Duration  699.31s (transform 23.94s, setup 51.21s, import 44.82s, tests 581.94s, environment 14ms)
+
+ Test Files  5 failed | 138 passed (143)
+      Tests  13 failed | 1579 passed | 2 skipped (1594)

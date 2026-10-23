@@ -40,7 +40,7 @@ import { darfSchreiben, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT } from "../.
 // ENTSCHEIDUNGEN-OHNE-RUECKWEG (§« LE MOIS CLOS ») a compté « unterkunft »
 // parmi les domaines qui écrivent sur un mois payé sans le savoir. Une
 // Zahlung de loyer d'un mois CLOS ne se retire plus en silence.
-import { abschlussRepository } from "../abschluss/repository.js"; import { tagSetzenMonate } from "./monatsTore.js";
+import { abschlussRepository } from "../abschluss/repository.js"; import { tagSetzenMonate, belegungPatchMonate, auszugMonate, wiederOeffnenMonate, vertragPatchMonate } from "./monatsTore.js";
 
 export const UNTERKUNFT_KEY = "state:unterkunft";
 export const UNTERKUNFT_QK = ["unterkunft"];
@@ -448,15 +448,15 @@ const _roh = {
     // l'ancienne borne comme la nouvelle — et un patch qui ne touche pas aux
     // dates (un lit, un nom) passe comme hier : il ne déplace aucun euro.
     {
-      const monate = new Set();
-      if (patch && patch.von !== undefined && String(nb.von || "") !== String(b.von || "")) {
-        if (b.von) monate.add(String(b.von).slice(0, 7));
-        if (nb.von) monate.add(String(nb.von).slice(0, 7));
-      }
-      if (patch && patch.bis !== undefined && String(nb.bis || "") !== String(b.bis || "")) {
-        if (b.bis) monate.add(String(b.bis).slice(0, 7));
-        if (nb.bis) monate.add(String(nb.bis).slice(0, 7));
-      }
+      const monate = belegungPatchMonate({ alt: b, neu: nb, patch });
+      // SIM5 O6 · ETENDUES (porte ②) — 23.10.2026, decision du §0 bis (02 h 37) :
+      // la regle des BORNES que ce bloc enoncait, et que monatsTore.js avait suivie
+      // au mot, laissait passer les mois DU MILIEU. Un sejour 25.05 -> 10.09 ramene
+      // au 27.05 vide juin, juillet et aout — qu'aucune borne ne nomme ; et le meme
+      // sejour allonge y FAIT NAITRE des loyers, ce qui fausse un mois arrete tout
+      // autant. Le calcul vit desormais dans monatsTore.js : ce fichier est cite par
+      // ligne (373 lignes, 1751 citations), on y REMPLACE et on n'y insere jamais —
+      // et un patch qui ne touche aucune date n'y entre pas, il ne deplace aucun euro.
       for (const m of [...monate].sort()) await monatSperrePruefen(m, "Belegung ändern");
     }
     const neu = { ...u, belegungen: u.belegungen.map((x) => (x.id === belegungId ? nb : x)) };
@@ -682,8 +682,8 @@ const _roh = {
     // être payé. Les DEUX mois comptent : celui de la fin qu'on écrit, et
     // celui de la fin qu'elle remplace (déplacer une borne HORS d'un mois clos
     // change ce mois-là autant qu'y entrer).
-    for (const m of new Set([String(ende).slice(0, 7),
-      ...(b.bis ? [String(b.bis).slice(0, 7)] : [])]))
+    // 23.10.2026 · ÉTENDUES (§0 bis, 02 h 37, par délégation) — LES DEUX BORNES NE NOMMENT PAS LES MOIS ENTIERS QUI SONT ENTRE ELLES, et allonger fait naître des nuits comme raccourcir les emporte. Le calcul, son pourquoi et la fin ouverte : monatsTore.js. Le refus reste ici, seule autorité.
+    for (const m of auszugMonate({ alt: b, ende }))
       await monatSperrePruefen(m, "Auszug");
     const neu = { ...u, belegungen: u.belegungen.map((x) => (x.id === belegungId ? { ...x, bis: ende } : x)) };
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.map((x) => (x.id === u.id ? neu : x)) });
@@ -728,7 +728,7 @@ const _roh = {
     if (!b) throw new Error("Belegung nicht gefunden.");
     if (!b.bis) return b; // déjà ouverte — idempotent, on ne trace pas un non-geste
     if (!clean(grund)) throw new Error("Grund der Wiedereröffnung ist Pflicht.");
-    await monatSperrePruefen(String(b.bis).slice(0, 7), "Auszug zurücknehmen");
+    for (const m of wiederOeffnenMonate({ bis: b.bis })) await monatSperrePruefen(m, "Auszug zurücknehmen"); // ÉTENDUES 23.10 : effacer la fin rend TOUTES les nuits jusqu'à maintenant, pas une (le calcul : monatsTore.js)
     const nb = { ...b, bis: "" };
     const neu = { ...u, belegungen: u.belegungen.map((x) => (x.id === belegungId ? nb : x)) };
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.map((x) => (x.id === u.id ? neu : x)) });
@@ -1228,7 +1228,7 @@ const _zuordnungen = {
     // Q24 (02.09.2026, agents) — même règle qu'à la création : la somme des
     // parts manuelles de la maison doit faire 100 %, sinon rien ne s'écrit.
     const anteilFehler = anteilSummeFehler(alt, nz);
-    if (anteilFehler) throw new Error(anteilFehler);
+    if (anteilFehler) throw new Error(anteilFehler); for (const m of belegungPatchMonate({ alt: z, neu: nz, patch })) await monatSperrePruefen(m, "Zuordnung ändern"); // VERROU ABSENT 23.10 : ce crayon deplace des nuits donc la cle de repartition du loyer, et ne demandait AUCUN mois — alors que son voisin belegungAendern (l.460) le demande depuis le train 4. Meme geste, meme calcul
     const neu = alt.map((x) => (x.id === id ? nz : x));
     await sSet(UNTERKUNFT_ZUORDNUNG_KEY, { zuordnungen: neu });
     await logEreignis({ domaene: "unterkunft", aktion: "zuordnung_geaendert", akteur, ref: id,
@@ -1255,7 +1255,7 @@ const _zuordnungen = {
     // sans qu'aucun geste ne l'ait dit. Le garde du module tranche, une
     // seule fois ecrit.
     const zFehler = zuordnungFehler({ ...z, bis: ende });
-    if (zFehler) throw new Error(zFehler);
+    if (zFehler) throw new Error(zFehler); for (const m of auszugMonate({ alt: z, ende })) await monatSperrePruefen(m, "Zuordnung beenden"); // VERROU ABSENT 23.10 : cette porte ne demandait AUCUN mois, alors que sa jumelle wiederOeffnen (l.1306) le demande — on vidait un mois clos librement sans pouvoir le remplir
     // 04.09.2026, ronde ABC : le terme d'AVANT est gardé sur la pièce — sans
     // lui, `wiederOeffnen` devrait deviner ce que la clôture a écrasé
     // (modèle `_vertraege.beenden`, ronde 7).
@@ -1303,7 +1303,7 @@ const _zuordnungen = {
     if (!z.beendet) return z; // non-geste : aucune trace, aucune cloche
     if (!clean(grund))
       throw new Error("Grund der Wiedereröffnung ist Pflicht — eine Zuordnung entscheidet über die Miete der Baustelle.");
-    await monatSperrePruefen(String(z.bis || "").slice(0, 7), "Zuordnung wieder öffnen");
+    for (const m of wiederOeffnenMonate({ bis: z.bis, neuBis: z.beendetVorherBis })) await monatSperrePruefen(m, "Zuordnung wieder öffnen"); // ÉTENDUES 23.10 : le terme EFFACÉ ET le terme REPOSÉ, et tous les mois entre eux
     const nz = { ...z, beendet: false,
       bis: z.beendetVorherBis != null ? z.beendetVorherBis : "",
       wiederGeoeffnetVon: akteur || null, wiederGeoeffnetGrund: clean(grund),
@@ -1375,7 +1375,7 @@ const _vertraege = {
     if (!v) throw new Error("Vertrag nicht gefunden.");
     const nv = { ...v, ...patch, id: v.id, unterkunftId: v.unterkunftId };
     const fehler = vertragFehler(nv);
-    if (fehler) throw new Error(fehler);
+    if (fehler) throw new Error(fehler); for (const m of vertragPatchMonate({ alt: v, neu: nv, patch })) await monatSperrePruefen(m, "Vertrag ändern"); // VERROU ABSENT 23.10 : ce crayon change les DATES mais aussi le MONTANT, et `monatsKostenAm` lit betrag+nebenkosten pour CHAQUE mois recouvert — le coût d'un mois clos changeait sans que rien ne le demande
     await sSet(UNTERKUNFT_VERTRAG_KEY, { vertraege: alt.map((x) => (x.id === id ? nv : x)) });
     await logEreignis({ domaene: "unterkunft", aktion: "vertrag_geaendert", akteur, ref: id,
       vorher: `${euro(v.betrag)} · ${v.von}→${v.bis || "offen"}`,
@@ -1409,7 +1409,7 @@ const _vertraege = {
     if (!v) throw new Error("Vertrag nicht gefunden.");
     if ((v.status || "Aktiv") !== "Beendet") return v; // non-geste : aucune trace
     if (!clean(grund)) throw new Error("Grund der Wiedereröffnung ist Pflicht — ein Vertrag entscheidet über die Miete.");
-    await monatSperrePruefen(String(v.bis || "").slice(0, 7), "Vertrag wieder öffnen");
+    for (const m of wiederOeffnenMonate({ bis: v.bis, neuBis: v.beendetVorherBis })) await monatSperrePruefen(m, "Vertrag wieder öffnen"); // ÉTENDUES 23.10 : le terme fait autorité sur le montant (n°253), donc chaque mois recouvert se demande — et aucun au-delà
     const nv = { ...v, status: "Aktiv",
       bis: v.beendetVorherBis != null ? v.beendetVorherBis : "",
       wiederGeoeffnetVon: akteur || null, wiederGeoeffnetGrund: clean(grund),
@@ -1447,7 +1447,7 @@ const _vertraege = {
     // a 0 pour tous ses mois, et la dette deja planifiee cesse d'etre
     // reclamee. Un loyer ne s'efface pas parce qu'on ferme mal un contrat.
     const vFehler = vertragFehler({ ...v, bis: ende });
-    if (vFehler) throw new Error(vFehler);
+    if (vFehler) throw new Error(vFehler); for (const m of auszugMonate({ alt: v, ende })) await monatSperrePruefen(m, "Vertrag beenden"); // VERROU ABSENT 23.10 : cette porte ETEIGNAIT du loyer dans un mois clos sans rien demander, alors que sa jumelle wiederOeffnen (l.1412) refuse de le RALLUMER — le terme fait autorite sur le montant (n°253)
     // 04.09.2026, constructeur R7 : le terme d'AVANT est gardé sur la pièce —
     // sans lui, `wiederOeffnen` devrait deviner ce que la clôture a écrasé.
     const nv = { ...v, status: "Beendet", bis: ende, beendetVorherBis: v.bis || "" };

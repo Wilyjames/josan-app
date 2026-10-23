@@ -1,0 +1,22 @@
+=== LE MODULE ENTIER ===
+ Test Files  89 passed (89)
+      Tests  1166 passed (1166)
+
+=== LES 6 BANCS HORS MODULE QUI NOMMENT LE VERTRAG OU UN RETOUR ===
+src/__tests__/lauf4/befunde-01-auszug-monat-geschlossen.test.js
+src/__tests__/vt10f/g5/vt10f-g5-unterkunft.test.js
+src/__tests__/werksreset.rien-ne-casse.test.js
+src/modules/fahrgemeinschaft/__tests__/agenten-bau-r6-die-vier-rueckwege.test.js
+src/modules/kraftstoff/__tests__/agenten-bauE-frage-anfrage.test.js
+src/modules/smart/__tests__/smart-f3-dossier-tor.test.js
+ Test Files  6 passed (6)
+      Tests  106 passed (106)
+
+=== GATE SWEEP (--tor unterkunftVertragRepository.wiederOeffnen) ===
+  GOOD ACTOR          gruen  1470  wache: torWache("unterkunft"),
+  CLOSED MONTH        gruen  1412  for (const m of wiederOeffnenMonate({ bis: v.bis, neuBis: v.beendetVorherBis })) await mon
+  MISSING REASON      gruen  1411  if (!clean(grund)) throw new Error("Grund der Wiedereröffnung ist Pflicht — ein Vertrag en
+  STALE VERSION/CAS   gruen  1420  await sSet(UNTERKUNFT_VERTRAG_KEY, { vertraege: alt.map((x) => (x.id === id ? nv : x)) });
+  IDEMPOTENCE         gruen  1408  const v = alt.find((x) => x.id === id);
+  AUDIT               gruen  1421  await logEreignis({ domaene: "unterkunft", aktion: "vertrag_wieder_geoeffnet", akteur,
+  -> la ligne CITEE (deux citations) porte toujours le refus, a sa ligne.

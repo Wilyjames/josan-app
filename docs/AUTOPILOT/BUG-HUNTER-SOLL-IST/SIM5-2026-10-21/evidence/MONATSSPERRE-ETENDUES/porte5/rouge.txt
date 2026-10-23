@@ -1,0 +1,14 @@
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-5-le-retour-de-la-zuordnung.test.js (7 tests | 4 failed) 3880ms
+     × ① LE MOIS DU MILIEU : un AOÛT clos refuse le retour, et le refus nomme août 2824ms
+     × ② et RIEN n'est écrit quand le verrou refuse : l'affectation reste close 220ms
+     × ③ LE TERME REPOSÉ EST UNE BORNE, ET IL MANQUE AUSSI : un SEPTEMBRE clos refuse 224ms
+     × ④ LA FIN RENDUE VIDE : les nuits renaissent jusqu'à MAINTENANT, et un AOÛT clos refuse 195ms
+AssertionError: les nuits d'aout renaissaient : le retour doit etre refuse: expected null to be truthy
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-5-le-retour-de-la-zuordnung.test.js:109:77
+AssertionError: elle est toujours close: expected false to be true // Object.is equality
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-5-le-retour-de-la-zuordnung.test.js:120:53
+AssertionError: septembre revient entierement : le retour doit etre refuse: expected null to be truthy
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-5-le-retour-de-la-zuordnung.test.js:135:77
+AssertionError: une affectation sans terme revient jusqu'a aujourd'hui: expected null to be truthy
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-5-le-retour-de-la-zuordnung.test.js:145:73
+      Tests  4 failed | 3 passed (7)

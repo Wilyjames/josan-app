@@ -619,3 +619,223 @@ schéma**, `fehlendeFakten` **0**. `kontrollen.test.js` **22/22**.
 fichier de pose est bien dans l'arbre de l'écran. `leser-anker-uebertragen`
 **12/13**, le seul rouge est le nom du lot C. **Aucun artefact poussé** :
 seuls `kontrollen.mjs` et `ANKER-LECTEUR-KONTROLLE.json`.
+
+---
+
+## 23.10.2026, 04 h 05 — LE MOT DE WILFRID, ET LA PREUVE QU'IL DEMANDE N'EST PAS JOUABLE
+
+**Authentifié à la source primaire, et c'est bien lui.** `origin/sim5/kampagne`,
+`CONSIGNES-SIM5.md`, commit **`7e3542f45` signé Wilfrid** (23.10, 03 h 58) — ses
+mots, pas une délégation du coordinateur, et je l'ai vérifié avant de l'inscrire :
+
+> « Oui, le QM peut écrire un Nachfassen pour pointer une demande qui traîne :
+> pose la migration n° 7 avec le train 3. »
+
+Ma migration `20261023001500` rentre donc dans la pose, **staging d'abord**, avec
+les six autres et `notify`. La pose n'est pas de moi : mes interdits excluent
+tout compte staging, tout navigateur, tout déploiement.
+
+### Il demande aussi une preuve d'écran, et elle ne peut pas se jouer aujourd'hui
+
+Ses mots : « sous QM, le geste Nachfassen écrit et se voit (âge de la demande,
+pointage visible par le décideur), un autre profil sans ce domaine est refusé
+avec motif ».
+
+**Mesuré, hors bancs :**
+
+| ce que la preuve suppose | ce que la mesure donne |
+| --- | --- |
+| un bouton qui appelle la porte | les **trois** portes de `nachfassenRepository` ont **zéro appelant** dans `src/` hors du fichier lui-même |
+| l'âge de la demande affiché | `antwortLage` (`lib/antwortzeit.js:206`) n'est rendu par **aucun** composant |
+| les deux files sous les yeux du QM | `QmUebersicht.jsx` (249 lignes, lues) ne les montre **pas** — aucune occurrence de `Tankanfrage`, `antraege`, `Urlaub` |
+
+L'écran du QM n'a donc **ni la file, ni l'âge, ni le bouton, ni l'ancre**.
+
+**Ce n'est pas une raison de retenir la migration**, et je ne le demande pas : le
+droit de profil est tranché par Wilfrid, et la migration ne propose aucun droit
+que `roles.js:1608` ne tienne déjà (`master`, `chefin`, `qm` — recopiés mot pour
+mot). Ce qui manque est le **rendu**, pas le droit. Je le dis pour qu'on ne
+croie pas la preuve faite.
+
+### Ce qu'il faut construire, relevé — `QM-NACHFASSEN-PREUVE-ECRAN-01`
+
+Dans `src/modules/audit/components/QmUebersicht.jsx` : les deux files ouvertes
+avec, par ligne, l'âge rendu par `antwortLage` nourri du `nachgefasstAm` que rend
+`letzterRegard` (ou **`regardJe` pour toute la file en une lecture** — elle est
+écrite pour ça), puis le bouton portant son ancre.
+
+**L'ancre est déjà décidée par moi** (`a978351dc`) : `qmcockpit.nachfassen`,
+`ancre-a-poser`, `poser.datei` = ce fichier. Avec l'avertissement que j'y ai
+écrit : par le vocabulaire de cet écran le nom serait plutôt `qm.nachfassen`, et
+alors le champ `anker` de ma fiche doit suivre **dans le même commit**.
+
+**Le refus avec motif n'est pas à écrire** : la garde existe —
+`torWache("nachfassen")` au repository, donc `darfSchreiben`, donc `roles.js`.
+L'écran n'a qu'à l'afficher.
+
+Et **ce que le geste ne doit pas faire** reste l'ordre du 22.10 21 h 05 : aucun
+accord, refus ni validation par le QM. Le magasin est à part exprès — écrire
+`nachgefasstAm` *dans* un Antrag toucherait `state:antraege`, dont la porte est
+fermée au QM, et la lui ouvrir pour un seul champ lui donnerait la file entière.
+
+### Est-ce à moi ?
+
+**Je ne me l'attribue pas sans qu'on me le dise, et je ne le refuse pas.**
+`src/modules/audit/` n'est dans aucun de mes cinq modules ; le *repository* m'a
+été confié, l'**écran** ne m'a jamais été assigné. Qu'on me le donne et je le
+construis — rouge d'abord, avec la preuve d'écran que Wilfrid nomme.
+
+---
+
+## 23.10.2026, 05 h 20 — A15 ②, LA TÂCHE DU MANAGER EST À L'ÉCRAN
+
+**Ordre servi** : Wilfrid, 23.10 à 04 h 43 (`38267cb2f`, **ses mots** — le texte
+le dit de lui-même), point **(1)**.
+
+**Ce que la mesure a trouvé avant toute écriture.** `planFreigabe.js` portait
+**déjà** les trois faits d'A15, avec son banc. Mais **aucun fichier de production
+ne les appelait** : seul le banc les importait. Des faits sans écran — la forme
+exacte que j'avais nommée pour la porte Nachfassen du QM. Le défaut n'était pas
+dans le calcul, il était dans l'absence d'écran.
+
+**Rendu** (`evidence/A15-TACHE-MANAGER/fix/`, note `fix/A15-TACHE-MANAGER.md`) :
+
+* panneau **pur** `SucheAufgabenTafel` dans un fichier **neuf** ;
+* monté dans `UnterkunftUebersicht.jsx` — **cité 25 fois, la plus haute l.794** —
+  **sans décaler une seule ligne** (`3 3`, 806 lignes avant comme après, l.794
+  intacte à l'octet) ;
+* la **lecture** et la composition au cockpit `UnterkunftBereich.jsx` — **cité 15
+  fois** — également **neutre en lignes** (`3 3`, 362 avant comme après) ;
+* **6/6** ; module **85 fichiers / 1 137 clauses / 0 rouge** ; **9 bancs hors
+  module / 147 clauses / 0 rouge**.
+
+### JE ME SUIS TROMPÉ EN CHEMIN, DEUX FOIS, ET C'EST LA MESURE QUI L'A DIT
+
+1. **Un enfant lecteur greffé dans un écran pur : 17 clauses existantes rouges**,
+   dans **trois fichiers que je n'ai pas écrits** (« No QueryClient set »). Mon
+   premier panneau faisait la lecture lui-même, par `useQuery`. Or cet écran est
+   **pur** : il prend tout en props, et c'est le **cockpit** qui lit — ce que
+   `anker.js:7` énonce noir sur blanc, et ses bancs le rendent donc **sans
+   fournisseur**. La lecture est remontée à l'étage qui lit. **La clause ⑥ rend
+   ce retour impossible sans bruit** : elle rend l'écran nu et exige qu'il ne
+   jette pas. *Leçon : avant de greffer un enfant dans un écran, mesurer QUI LIT
+   dans ce module.*
+2. **Ma clause ① ne prouvait rien, et c'est la sonde qui l'a dit.** Elle
+   cherchait le *mot* « UnterkunftSucheAufgaben » dans l'écran — que la ligne
+   d'import porte. Retirer le **montage** la laissait verte. Un import sans
+   montage, c'est le défaut même qu'on corrige. Import et montage se jugent
+   désormais **séparément**.
+
+Et deux corrections de mesure : le nom sortait **deux** fois et les nuits
+**trois** (`sucheAufgabe` découpe maintenant une fois et **recompose** `text` au
+caractère près pour la cloche) ; ma clause disait **sept** nuits, il y en a
+**six** du 02 au 08 novembre — la maison compte les **nuits**, pas les jours.
+
+### CE QUI N'EST PAS À MOI : NOMMÉ, PAS TOUCHÉ (ROUTAGE.jsonl, 137 lignes)
+
+| écart | à qui | ce qui est déjà prêt |
+| --- | --- | --- |
+| `A15-WOCHENPLAN-KASTEN-01` | **coordination principale** (`einsatzsteuerung`, où elle fait la Doppelbelegung) | `sucheOffen`, `gewaehlteUnterkunft`, `naechteDesDossiers` — pures, avec banc |
+| `A15-SALARIE-FREIGEGEBEN-01` | **O1** (`App.jsx`, interdit d'écriture pour moi) | **`freigabeHinweis`**, déjà écrit et mesuré : un appel, un rendu |
+| `A15-I18N-CINQ-LANGUES-01` | **O1** | quatre mots neufs par `tt()` ; l'allemand s'affiche en attendant — **mot non traduit, pas rouge masqué** |
+
+**Ensuite, pour moi** : MONATSSPERRE étendues, porte **`freigeben`/Auszug**
+(l.687), une porte par commit, rouge d'abord.
+
+---
+
+## 23.10.2026, 05 h 55 — QUATRE ROUGES ÉTAIENT À MOI, ET JE LES AI TROUVÉS EN REJOUANT LES INVENTAIRES
+
+En rejouant les inventaires d'ancres du LAUF 4 après l'A15, j'ai compté **13
+rouges**. Mesure de référence dans un **arbre de travail séparé sur `e7ccca3b1`**
+— l'état d'**avant** mes commits de ce lot — : **9**.
+
+**Les quatre autres étaient à moi**, et ils ne venaient pas de l'A15 mais de ma
+**décision d'ancre** du commit `a978351dc` : `leser-anker` ⑱ et
+`leser-anker-uebertragen` ⑤/⑨/⑫ — « décision *ancre à poser* dont le nom a quitté
+le tas sans être résolu ». **Je ne les avais jamais rejoués sur ce fichier.**
+
+**La cause, mesurée.** Aucune ligne du Drehbuch ne joue
+`nachfassenRepository.nachfassen` — **ma propre fiche FAKTEN le disait** en
+`zweifel`. Son ancre n'entre donc **jamais** au tas (0 fichier de jour la porte,
+vérifié **après régénération locale** : ce n'est **pas** la péremption des
+artefacts), et cette table ne décide **que des noms du tas**. Ma décision était
+juste sur le **fond** et fausse de **place**.
+
+**Ce que j'ai fait** : décision **retirée** (264 décisions, juge à **0 faute**,
+`leser-anker` + `leser-anker-uebertragen` **41/41**). Le libellé
+`ce_qui_reste.decide` **dit le retrait et sa raison** plutôt que de revenir en
+silence à 264. **Le texte entier de la décision est dans `ROUTAGE.jsonl`**
+(`QM-NACHFASSEN-ANCRE-01`) : O1 l'y trouvera avec le bouton, et le jour où l'ancre
+est posée, `leser-anker.mjs --resigner` la passe à « resolu » **toute seule**.
+
+**Les neuf autres ne sont pas à moi, et je l'ai vérifié au lieu de le supposer** :
+identiques avant et après (`kontrollen` ①/③/⑦, `leser-anker-poser` ⑬, `liens`
+④/⑦/⑧/⑨/⑩). Ce sont les artefacts périmés que la coordination a tranchés —
+régénérés par la passe unique du train. **Rien de régénéré n'est poussé.**
+
+**Ma leçon, et elle est à moi** : j'avais vérifié **mes compteurs** et le
+round-trip d'octets du fichier ; **je n'avais pas fait jouer son juge**. Un
+artefact signé a un banc qui le juge, et le rejouer coûte dix minutes. Désormais
+toute écriture dans un artefact du LAUF 4 se termine par son propre inventaire —
+et par une mesure de référence sur l'état d'avant mes commits quand le compte ne
+retombe pas à zéro.
+
+---
+
+## 23.10.2026, 07 h 00 — SEPT PORTES POSÉES, ET UN CONSTAT PLUS LOURD QUE LES ÉTENDUES
+
+**Les sept portes**, une par commit, rouge d'abord, sonde à chaque fois :
+① `tagSetzen` · ② `belegungAendern` · ③ `freigeben`/Auszug · ④
+`belegungWiederOeffnen` · ⑤ `zuordnungWiederOeffnen` · ⑥ `vertragWiederOeffnen`
+· ⑦ `zuordnungBeenden`.
+
+**La famille des trois retours est complète** et partage **un seul** calcul
+(`wiederOeffnenMonate`) ; les deux troncatures partagent `auszugMonate`. **Aucune
+ligne n'a été ajoutée à `repository.js`** : chaque ligne de verrou est
+**remplacée**, ou le verrou vient **derrière** un acte cité, sur sa propre ligne.
+
+### LE CONSTAT NEUF : `MONATSSPERRE-VERROU-ABSENT-01`
+
+**Huit** portes de ce fichier écrivent ou déplacent une **période** dans un mois
+**clos** et ne demandaient **aucun** verrou. Mesuré **en jouant les portes**
+(août 2026 clos, `evidence/VERROU-ABSENT/releve.txt`) : `belegen` (à travers août
+**et entièrement dans** août), `zuordnung.anlegen`, `vertrag.anlegen`,
+`zuordnung.aendern` / `.beenden`, `vertrag.aendern` / `.beenden`.
+
+**L'asymétrie est le cœur** : les trois `wiederOeffnen` demandent le verrou,
+leurs jumelles `beenden` non. **On vidait un mois clos librement, sans pouvoir le
+remplir.** `BEFUNDE-M4` relu : sa ligne 5 est la même famille (n°466, « le verrou
+ne juge que le début de la période ») mais pour le module **`ln`**, pas à moi.
+
+**Posé et non touché** : **`belegen` est une décision de politique**, pas une
+mesure. Refuser de **loger un homme** sur une période qui touche un mois clos
+arrête un geste du quotidien. Je mesure, je nomme, je ne l'impose pas. Mon ordre
+de passage recommandé est dans le routage ; porte ⑦ faite, **restent**
+`vertragBeenden`, les deux `aendern`, les deux `anlegen`.
+
+### DEUX FOIS LA SONDE M'A APPRIS CE QUE LA RELECTURE NE DIT PAS
+
+* **Porte ⑤** : ma clause ③ ne distinguait **rien** — sans le terme reposé, le
+  calcul court jusqu'à *maintenant* et demande **davantage** de mois. **Le
+  demi-correctif n'est pas moins strict, il est trop strict**, et un mois demandé
+  en trop est une faute à part entière. D'où la clause ⑧, et la même clause
+  écrite **d'emblée** à la porte ⑥.
+* **Porte ⑦** : une sonde de **position** (le verrou placé avant le garde de
+  forme) prouve que ma clause ⑥ **fixe l'endroit** de l'appel — une date à
+  l'envers doit nommer **sa** faute, pas celle du mois.
+
+### ET UN ROUGE DE MON A15 QUE MON FILET NE POUVAIT PAS VOIR
+
+`src/__tests__/audit-schirm-rendu.test.js` **balaie** tous les composants de
+`src/modules/.../components` : il ne nomme aucun de mes identifiants, donc **mon
+grep de voisins ne pouvait pas le trouver**. Trois choses corrigées : l'export
+par défaut (plutôt qu'une dispense dans `SANS_DEFAUT`), l'inscription du panneau
+dans la liste figée des écrans qui se taisent **avec sa raison** — et un
+commentaire **en bloc** qui citait un chemin à jokers dont la suite *étoile,
+barre oblique* **ferme le bloc** : la fin de ma phrase était devenue du code, le
+fichier ne s'importait plus, **quatre** clauses rouges. 186/186 maintenant.
+
+**Désormais** : un fichier **neuf** dans un dossier surveillé demande qu'on joue
+l'**inventaire du dossier**, et tout commentaire qui cite un chemin à jokers est
+un commentaire **de ligne**.

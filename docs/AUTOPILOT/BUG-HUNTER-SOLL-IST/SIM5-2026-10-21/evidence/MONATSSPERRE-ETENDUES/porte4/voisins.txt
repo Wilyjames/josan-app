@@ -1,0 +1,31 @@
+=== LE MODULE ENTIER ===
+ Test Files  87 passed (87)
+      Tests  1151 passed (1151)
+
+=== LES 7 BANCS HORS MODULE QUI NOMMENT UNE PORTE DE RETOUR ===
+src/__tests__/lauf4/banc-befunde.test.js
+src/__tests__/lauf4/befunde-01-auszug-monat-geschlossen.test.js
+src/__tests__/lauf4/train4-verrous-du-mois-unterkunft-notation.test.js
+src/__tests__/vt10f/g5/vt10f-g5-unterkunft.test.js
+src/modules/fahrgemeinschaft/__tests__/agenten-bau-r6-die-vier-rueckwege.test.js
+src/modules/kraftstoff/__tests__/agenten-bauE-frage-anfrage.test.js
+src/modules/smart/__tests__/smart-f3-dossier-tor.test.js
+ FAIL  src/__tests__/lauf4/befunde-01-auszug-monat-geschlossen.test.js
+ Test Files  1 failed | 6 passed (7)
+      Tests  1 failed | 72 passed (73)
+
+=== GATE SWEEP DE LA PORTE (--tor unterkunftRepository.belegungWiederOeffnen) ===
+CLOSED MONTH   gruen   731  for (const m of wiederOeffnenMonate({ bis: b.bis })) await monatSperrePruefen(m, "Auszug zurücknehmen");
+  -> la ligne CITEE (controle CLOSED MONTH, Drehbuch du 03.12) porte toujours le refus, a sa ligne.
+MISSING REASON gruen   730 | IDEMPOTENCE gruen 726 | AUDIT gruen 735 | GOOD ACTOR gruen 867 — inchanges.
+
+=== LE ROUGE QUE MA PORTE A FAIT, ET CE QUE J EN AI FAIT ===
+src/__tests__/lauf4/befunde-01-auszug-monat-geschlossen.test.js :: clause ① (temoin)
+Il figeait AU CARACTERE l'expression monatSperrePruefen(String(b.bis).slice(0,7), "Auszug zurücknehmen").
+Reecrit pour juger L'ACTE (verrou demande, bon nom, mois venant de la fin effacee) PLUS l'etendue.
+Je n ai pas ecrit de code pour satisfaire une expression reguliere.
+      Tests  12 passed (12)
+
+=== LES 7 BANCS HORS MODULE, REJOUES ===
+ Test Files  7 passed (7)
+      Tests  73 passed (73)

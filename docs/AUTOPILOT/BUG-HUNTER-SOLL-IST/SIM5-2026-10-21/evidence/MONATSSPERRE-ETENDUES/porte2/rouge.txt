@@ -1,0 +1,73 @@
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-2-le-patch-des-dates.test.js (5 tests | 3 failed) 5812ms
+     × ① RACCOURCIR : un JUIN clos refuse, et le refus nomme juin 4853ms
+     × ② ALLONGER : un JUILLET clos refuse — un loyer qui naît dans un mois arrêté le fausse aussi 230ms
+     × ③ DÉPLACER LE DÉBUT : un JUIN clos refuse quand le séjour commence plus tard 237ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-2-le-patch-des-dates.test.js > SIM5 O6 — étendues porte ② : le ✎ des dates demande tous les mois qu'il déplace > ① RACCOURCIR : un JUIN clos refuse, et le refus nomme juin
+AssertionError: juin se vidait : le patch doit etre refuse: expected null to be truthy
+
+- Expected:
+true
+
++ Received:
+null
+
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-2-le-patch-des-dates.test.js:98:61
+     96|     await ouverts("2026-05", "2026-07", "2026-08", "2026-09");
+     97|     const f = await refus(() => U.belegungAendern(u.id, bId, { bis: "2…
+     98|     expect(f, "juin se vidait : le patch doit etre refuse").toBeTruthy…
+       |                                                             ^
+     99|     expect(String(f && f.message)).toContain("2026-06");
+    100|     expect(String(f && f.message)).toContain("Belegung ändern");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-2-le-patch-des-dates.test.js > SIM5 O6 — étendues porte ② : le ✎ des dates demande tous les mois qu'il déplace > ② ALLONGER : un JUILLET clos refuse — un loyer qui naît dans un mois arrêté le fausse aussi
+AssertionError: des nuits naissaient en juillet : le patch doit etre refuse: expected null to be truthy
+
+- Expected:
+true
+
++ Received:
+null
+
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-2-le-patch-des-dates.test.js:111:78
+    109|     await ouverts("2026-05", "2026-06", "2026-08", "2026-09");
+    110|     const f = await refus(() => U.belegungAendern(u.id, bId, { bis: "2…
+    111|     expect(f, "des nuits naissaient en juillet : le patch doit etre re…
+       |                                                                              ^
+    112|     expect(String(f && f.message)).toContain("2026-07");
+    113|     expect((await belegungen(u.id))[0].bis, "la borne n'a pas bouge").…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-2-le-patch-des-dates.test.js > SIM5 O6 — étendues porte ② : le ✎ des dates demande tous les mois qu'il déplace > ③ DÉPLACER LE DÉBUT : un JUIN clos refuse quand le séjour commence plus tard
+AssertionError: juin se vidait : le patch doit etre refuse: expected null to be truthy
+
+- Expected:
+true
+
++ Received:
+null
+
+ ❯ src/modules/unterkunft/__tests__/sim5-monatssperre-etendues-porte-2-le-patch-des-dates.test.js:122:61
+    120|     await ouverts("2026-05", "2026-07", "2026-08", "2026-09");
+    121|     const f = await refus(() => U.belegungAendern(u.id, bId, { von: "2…
+    122|     expect(f, "juin se vidait : le patch doit etre refuse").toBeTruthy…
+       |                                                             ^
+    123|     expect(String(f && f.message)).toContain("2026-06");
+    124|     expect((await belegungen(u.id))[0].von, "le debut n'a pas bouge").…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 2 passed (5)
+   Start at  04:42:52
+   Duration  11.44s (transform 15.68s, setup 3.42s, import 2.03s, tests 5.81s, environment 0ms)
+

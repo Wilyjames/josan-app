@@ -14,30 +14,61 @@
 //  logement pour cet homme. Le refus reste où il a toujours été, dans
 //  `monatSperrePruefen`, seule autorité du verrou.
 //
-//  LA RÈGLE EST CELLE DE LA MAISON, PAS UNE AUTRE. `belegungPatchen`
-//  (repository.js l.445, train 4 du 18.10.2026) l'énonce : « les mois
-//  CHANGÉS se demandent au verrou — l'ancienne borne comme la nouvelle ».
-//  Des BORNES, pas des étendues. On la suit au mot : pour chaque séjour que
-//  le geste déplace, le mois de ses anciennes bornes et celui des nouvelles.
+//  ─── 23.10.2026 · LES BORNES SONT DEVENUES DES ÉTENDUES ───
 //
-//  LIMITE CONNUE, ET DITE PLUTÔT QUE CACHÉE. Un séjour 25.09 → 10.12
-//  raccourci au 27.09 fait aussi changer OCTOBRE et NOVEMBRE, que la règle
-//  des bornes ne regarde pas. C'est vrai de `belegungPatchen` depuis le
-//  train 4 : la convention de la maison est celle des bornes. Rendre CETTE
-//  porte plus stricte que sa voisine créerait deux vocabulaires pour un
-//  seul fait — exactement ce que la maison se reproche ailleurs
-//  (`logic.js:belegverlustErlaubt`). La question « bornes ou étendues »
-//  porte sur une vingtaine d'appels : elle est ROUTÉE, pas tranchée ici.
+//  Ce fichier portait, depuis sa naissance, la règle des BORNES : « pour
+//  chaque séjour que le geste déplace, le mois de ses anciennes bornes et
+//  celui des nouvelles », empruntée mot pour mot à `belegungPatchen`
+//  (repository.js l.445, train 4). Et il portait sa propre limite, écrite
+//  plutôt que cachée : un séjour 25.09 → 10.12 raccourci au 27.09 fait aussi
+//  changer octobre et novembre, que les bornes ne regardent pas. J'avais
+//  ROUTÉ la question au lieu de la trancher seul
+//  (MONATSSPERRE-BORNES-OU-ETENDUES-01).
+//
+//  ELLE EST TRANCHÉE — consignes §0 bis, 23.10.2026 à 02 h 37 (coordinateur
+//  cloud, par délégation) : **tout mois dont une NUIT, un LOYER ou un MONTANT
+//  change se demande au verrou**, pas seulement les mois de l'ancienne et de
+//  la nouvelle borne. Ce fichier dit donc maintenant l'étendue.
+//
+//  CE QUE LA MESURE A APPRIS, ET QUI N'ÉTAIT PAS DEVINABLE. La porte a DEUX
+//  branches, et une seule déplace une étendue :
+//    • `von !== datum` — elle BORNE LE SÉJOUR À LA VEILLE
+//      (`{ ...b, bis: tagVorher(datum) }`) : toutes les nuits du jour cliqué
+//      jusqu'à l'ANCIEN `bis` s'en vont. C'est une étendue, et c'est ici que
+//      les bornes mentaient.
+//    • `von === datum` — elle fait REPARTIR LE SÉJOUR AU LENDEMAIN
+//      (`{ ...b, von: morgen }`, après le garde de BUGS-947 · JOSAN-V2-L10,
+//      « retirer le premier jour d'un séjour ouvert effaçait tout le
+//      séjour »). UNE SEULE nuit s'en va ; les mois suivants gardent les
+//      leurs. La question des étendues ne s'y pose pas, et la supposer
+//      aurait fait refuser des gestes licites.
+//
+//  LA FIN OUVERTE, ET POURQUOI UNE HORLOGE ENTRE ICI. `bis` vide veut dire
+//  « le séjour court toujours ». La troncature le FERME : les nuits perdues
+//  vont du jour cliqué jusqu'à maintenant, et une étendue ne peut pas
+//  s'arrêter à une borne qui n'existe pas. Elle s'arrête donc au mois
+//  COURANT — le dernier mois qu'un verrou puisse encore fermer (la maison
+//  refuse de clore un mois à venir, `abschluss/repository.js:93`). Le mois
+//  courant est emprunté à `heuteMonat()` (lib/dates.js:268), jamais recalculé
+//  ici, et `jetzt` permet au banc de le fixer : c'est l'usage de la maison
+//  (`antwortLage(eintrag, { jetzt })`).
+//
+//  AUCUN ANCIEN APPEL NE SE PERD. Les mois que la règle des bornes nommait
+//  sont toujours nommés ; l'étendue s'AJOUTE. Un verrou qui refuse trop rend
+//  la colonne inutilisable, et le banc garde ce bord-là aussi.
 //
 //  Toutes les autorités sont empruntées : `deckt` et `tagVorher`
-//  (./logic.js), `gleicherName` (lib/format.js), `berlinTagPlus`
-//  (lib/dates.js) — aucune seconde autorité de mot.
+//  (./logic.js), `gleicherName` (lib/format.js), `berlinTagPlus` et
+//  `heuteMonat` (lib/dates.js) — aucune seconde autorité de mot.
+//  Banc : src/modules/unterkunft/__tests__/
+//         sim5-monatssperre-etendues-un-mois-du-milieu-se-vide-aussi.test.js
 // ============================================================
 import { clean, gleicherName } from "../../lib/format.js";
-import { berlinTagPlus } from "../../lib/dates.js";
+import { berlinTagPlus, heuteMonat } from "../../lib/dates.js";
 import { deckt, tagVorher } from "./logic.js";
 
 const TAG_RE = /^\d{4}-\d{2}-\d{2}$/;
+const MONAT_RE = /^\d{4}-\d{2}$/;
 
 /** Le mois d'une date, ou rien. Une date absente n'est pas un mois : une
  *  borne ouverte (`bis` vide) n'a rien à demander au verrou. */
@@ -50,8 +81,195 @@ const setze = (menge, ...daten) => {
   for (const d of daten) { const m = monatVon(d); if (m) menge.add(m); }
 };
 
+/** Le mois suivant. Arithmétique de calendrier seule (année et mois), donc
+ *  aucun piège de fuseau : `Date.UTC` ne sert qu'à passer décembre. */
+const monatPlus = (m) => {
+  const [j, mo] = m.split("-").map(Number);
+  const d = new Date(Date.UTC(j, mo, 1));
+  return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
+};
+
+/** TOUS les mois de `vonDatum` à `bisDatum` inclus — l'étendue, pas les deux
+ *  bornes. Une fin manquante ou antérieure au début ne rend que le premier
+ *  mois : on n'invente pas une étendue qu'on ne connaît pas. Le plafond de
+ *  tours (600 mois, cinquante ans) n'est pas une limite métier, c'est la
+ *  promesse qu'une donnée aberrante ne fait pas tourner la porte sans fin. */
+const setzeSpanne = (menge, vonDatum, bisDatum) => {
+  const a = monatVon(vonDatum);
+  if (!a) return;
+  const b = monatVon(bisDatum);
+  if (!b || b < a) { menge.add(a); return; }
+  let m = a;
+  for (let i = 0; i < 600 && m <= b; i++) { menge.add(m); m = monatPlus(m); }
+};
+
+/** L'étendue ENTRE deux positions d'une même borne, dans n'importe quel ordre.
+ *  Une borne ABSENTE est le présent, pas rien : `bis` vide veut dire « le
+ *  séjour court toujours », donc fermer ou ouvrir cette fin déplace les nuits
+ *  jusqu'à maintenant. C'est la même lecture qu'au-dessus, et le mois courant
+ *  vient de la même autorité. */
+const setzeSpanneZwischen = (menge, a, b, bisOffen) => {
+  const x = monatVon(a) || monatVon(bisOffen);
+  const y = monatVon(b) || monatVon(bisOffen);
+  if (!x || !y) return;
+  setzeSpanne(menge, x <= y ? `${x}-01` : `${y}-01`, x <= y ? `${y}-01` : `${x}-01`);
+};
+
+/** Les mois qu'un ✎ de dates fait changer sur une Belegung : pour CHAQUE borne
+ *  qui bouge, toute l'étendue entre son ancienne et sa nouvelle position.
+ *
+ *  POURQUOI L'ÉTENDUE DES DEUX CÔTÉS. Raccourcir un séjour en retire des
+ *  nuits ; l'allonger en fait NAÎTRE. Un loyer qui apparaît dans un mois
+ *  arrêté le fausse autant qu'un loyer qui en part — la porte ① le disait
+ *  déjà de la maison cible, et c'est le même fait ici.
+ *
+ *  UN PATCH QUI NE TOUCHE AUCUNE DATE NE DEMANDE RIEN, et c'est le mot du
+ *  train 4 lui-même (repository.js l.449) : « un patch qui ne touche pas aux
+ *  dates (un lit, un nom) passe comme hier : il ne déplace aucun euro ». La
+ *  condition est donc `patch.<borne> !== undefined` ET la valeur a changé,
+ *  exactement comme le bloc qu'il remplace.
+ *
+ *  @param {object} p
+ *  @param {object} p.alt    la Belegung telle qu'elle est
+ *  @param {object} p.neu    la Belegung telle qu'elle deviendrait
+ *  @param {object} p.patch  le patch demandé (ses clefs décident, pas les valeurs)
+ *  @param {string} p.jetzt  le mois tenu pour courant ; vide = `heuteMonat()`
+ */
+export function belegungPatchMonate({ alt = null, neu = null, patch = null, jetzt = "" } = {}) {
+  if (!alt || !neu || !patch) return [];
+  const j = clean(jetzt).slice(0, 7);
+  const bisOffen = MONAT_RE.test(j) ? `${j}-01` : `${heuteMonat()}-01`;
+  const monate = new Set();
+  for (const borne of ["von", "bis"]) {
+    if (patch[borne] === undefined) continue;
+    if (String(neu[borne] || "") === String(alt[borne] || "")) continue;
+    // Les deux bornes restent nommées — aucun ancien appel ne se perd.
+    setze(monate, alt[borne], neu[borne]);
+    setzeSpanneZwischen(monate, alt[borne], neu[borne], bisOffen);
+  }
+  return [...monate].sort();
+}
+
+/** Les mois dont le contenu change quand le crayon du BAIL écrit
+ *  (`vertragAendern`). La liste des mois, triée. Rien n'est lu d'un magasin et
+ *  rien n'est refusé : le refus reste dans `monatSperrePruefen`.
+ *
+ *  DEUX FAITS DIFFÉRENTS VIVENT DANS CETTE PORTE, et un seul des deux est une
+ *  histoire de dates.
+ *
+ *  ① LES DATES. Une borne qui bouge déplace des mois entiers : c'est le geste
+ *     des neuf portes d'avant, et le calcul est EMPRUNTÉ à `belegungPatchMonate`
+ *     — même geste, même autorité de mot.
+ *
+ *  ② LE MONTANT, ET IL NE DÉPLACE AUCUNE DATE. Mesuré à la source : le coût
+ *     d'un mois est `betrag + nebenkosten` DU CONTRAT ACTIF
+ *     (`monatsKostenAm`, logic.js — « le TERME vient de la même autorité que le
+ *     montant », n°253). Changer l'un des deux change donc le coût de CHAQUE
+ *     MOIS QUE LE CONTRAT RECOUVRE, y compris un mois arrêté dont l'Abrechnung
+ *     a déjà été lue et payée. La décision du 23.10 (§0 bis, 02 h 37,
+ *     coordinateur cloud par délégation) ne dit pas « toute nuit » : elle dit
+ *     « toute nuit, tout loyer OU TOUT MONTANT ». C'est ici que le troisième
+ *     mot compte, et il n'a de conséquence dans aucune autre porte du lot.
+ *
+ *  ET `kaution` N'EN FAIT PAS PARTIE, mesuré aussi : `monatsKostenAm` ne la lit
+ *  pas. Une caution n'est pas un loyer mensuel. La demander au verrou serait un
+ *  SUR-APPEL — un mois demandé en trop rend le geste impossible alors que rien
+ *  n'y change, et c'est une faute à part entière (leçon de la porte ⑤).
+ *
+ *  LES DEUX ÉTENDUES DU MONTANT : l'ancienne et la nouvelle. Si le patch change
+ *  AUSSI une borne, le loyer change sur l'union des deux périodes — celle qu'on
+ *  quitte comme celle où l'on entre. */
+export function vertragPatchMonate({ alt = null, neu = null, patch = null, jetzt = "" } = {}) {
+  if (!alt || !neu || !patch) return [];
+  const monate = new Set(belegungPatchMonate({ alt, neu, patch, jetzt }));
+  const j = clean(jetzt).slice(0, 7);
+  const bisOffen = MONAT_RE.test(j) ? `${j}-01` : `${heuteMonat()}-01`;
+  // LES CHAMPS QUI DÉCIDENT LE COÛT D'UN MOIS, et eux seuls — relevés dans
+  // `monatsKostenAm`, jamais devinés.
+  const GELD = ["betrag", "nebenkosten"];
+  if (GELD.some((f) => patch[f] !== undefined
+      && Number(neu[f] || 0) !== Number(alt[f] || 0))) {
+    for (const p of [alt, neu])
+      setzeSpanne(monate, p.von, monatVon(p.bis) ? p.bis : bisOffen);
+  }
+  return [...monate].sort();
+}
+
+/** Les mois dont les nuits changent quand une porte de RETOUR rend un séjour,
+ *  une affectation ou un contrat à la vie. La liste des mois, triée. Rien n'est
+ *  lu d'un magasin et rien n'est refusé : le refus reste dans
+ *  `monatSperrePruefen`.
+ *
+ *  CE QU'UN RETOUR FAIT VRAIMENT, ET C'EST L'INVERSE D'UNE CORRECTION DE DATE.
+ *  L'en-tête de `belegungWiederOeffnen` le dit mieux que moi : « ce n'est pas
+ *  corriger une date, c'est décider que les nuits comptent, donc que l'argent
+ *  se répartit autrement ». Effacer un `bis` ne rend donc pas UNE nuit : il en
+ *  rend TOUTES, de la fin effacée jusqu'à maintenant. Les trois portes de
+ *  retour ne demandaient qu'un mois, celui de la fin effacée — le bon mois,
+ *  mais pas le seul. §0 bis du 23.10.2026 à 02 h 37 (coordinateur cloud par
+ *  délégation) : tout mois dont une nuit change se demande.
+ *
+ *  DEUX FORMES DE RETOUR, UN SEUL CALCUL. `belegungWiederOeffnen` (l.731)
+ *  VIDE la fin : les nuits reviennent jusqu'à maintenant, et `neuBis` reste
+ *  vide. `zuordnungWiederOeffnen` (l.1306) et `vertragWiederOeffnen` (l.1412)
+ *  REPOSENT la fin d'avant la clôture (`beendetVorherBis`) : l'étendue
+ *  s'arrête à ELLE. Demander au-delà serait un sur-appel, et un sur-appel
+ *  rendrait le geste impossible dans tout mois clos ultérieur — aussi faux,
+ *  dans l'autre sens, qu'un mois manquant.
+ *
+ *  Le mois courant est EMPRUNTÉ à `heuteMonat()` (lib/dates.js:268), jamais
+ *  recalculé ici, et `jetzt` permet au banc de le fixer. */
+export function wiederOeffnenMonate({ bis = "", neuBis = "", jetzt = "" } = {}) {
+  if (!monatVon(bis)) return [];
+  const j = clean(jetzt).slice(0, 7);
+  const bisOffen = MONAT_RE.test(j) ? `${j}-01` : `${heuteMonat()}-01`;
+  const monate = new Set();
+  // LA FIN EFFACÉE RESTE NOMMÉE — aucun ancien appel ne se perd (§9).
+  setze(monate, bis, neuBis);
+  setzeSpanneZwischen(monate, bis, neuBis, bisOffen);
+  return [...monate].sort();
+}
+
+/** Les mois dont les nuits changent quand l'Auszug (`freigeben`) écrit une
+ *  nouvelle fin de séjour. La liste des mois, triée. Rien n'est lu d'un
+ *  magasin et rien n'est refusé : le refus reste dans `monatSperrePruefen`.
+ *
+ *  LA RÈGLE D'AVANT ÉTAIT CELLE DES DEUX BORNES, et elle est dépassée. Le
+ *  commentaire du train 4 (repository.js:681-684, 18.10.2026) demandait « la
+ *  fin qu'on écrit, et la fin qu'elle remplace » : les deux bornes, et c'était
+ *  déjà plus que chez la plupart de ses voisines. Mais entre elles il peut y
+ *  avoir des mois ENTIERS dont toutes les nuits changent, et aucune borne ne
+ *  les nomme. §0 bis du 23.10.2026 à 02 h 37 (coordinateur cloud par
+ *  délégation) : tout mois dont une nuit change se demande au verrou.
+ *
+ *  ALLONGER COMPTE AUTANT QUE RACCOURCIR : une fin repoussée fait NAÎTRE des
+ *  nuits dans les mois traversés, et un loyer qui naît dans un mois arrêté le
+ *  fausse autant qu'un loyer qui en part. Un seul calcul sert les deux sens —
+ *  `setzeSpanneZwischen` prend les deux bornes dans l'ordre où elles viennent.
+ *
+ *  ET LA FIN OUVERTE ENTRE ICI AUSSI. `bis` vide veut dire « le séjour court
+ *  toujours » : la sortie lui donne une fin, et toutes les nuits du jour écrit
+ *  jusqu'à MAINTENANT s'en vont. L'étendue ne peut pas s'arrêter à une borne
+ *  qui n'existe pas : elle s'arrête au mois courant, le dernier qu'un verrou
+ *  puisse encore fermer. Le mois courant est EMPRUNTÉ à `heuteMonat()`
+ *  (lib/dates.js:268), jamais recalculé — une seule autorité de mot pour un
+ *  seul fait — et `jetzt` permet au banc de le fixer, comme la maison le fait
+ *  déjà ailleurs (`antwortLage(eintrag, { jetzt })`). */
+export function auszugMonate({ alt = null, ende = "", jetzt = "" } = {}) {
+  const neuEnde = monatVon(ende);
+  if (!alt || !neuEnde) return [];
+  const j = clean(jetzt).slice(0, 7);
+  const bisOffen = MONAT_RE.test(j) ? `${j}-01` : `${heuteMonat()}-01`;
+  const monate = new Set();
+  // LES DEUX BORNES RESTENT NOMMÉES — aucun ancien appel ne se perd, et c'est
+  // l'interdit du §9 pris au mot (« aucun ancien vert ne se perd »).
+  setze(monate, ende, alt.bis);
+  setzeSpanneZwischen(monate, ende, alt.bis, bisOffen);
+  return [...monate].sort();
+}
+
 /** Les mois dont le contenu change si `tagSetzen` pose (ou vide) ce jour-là.
- *  PUR : aucune lecture de magasin, aucun refus — la liste des mois, triée.
+ *  La liste des mois, triée. Rien n'est lu d'un magasin et rien n'est refusé.
  *
  *  @param {object} p
  *  @param {Array}  p.liste         les logements, tels que `liste()` les rend
@@ -59,11 +277,16 @@ const setze = (menge, ...daten) => {
  *  @param {string} p.name          son nom, sinon (même autorité que la porte)
  *  @param {string} p.datum         le jour touché
  *  @param {string|null} p.unterkunftId  le logement choisi ; vide = auszug
+ *  @param {string} p.jetzt         le jour (ou le mois) tenu pour aujourd'hui ;
+ *                                  vide = `heuteMonat()`. Ne sert qu'aux
+ *                                  séjours à fin ouverte.
  */
 export function tagSetzenMonate({ liste = [], maId = null, name = "",
-  datum = "", unterkunftId = null } = {}) {
+  datum = "", unterkunftId = null, jetzt = "" } = {}) {
   const tag = clean(datum).slice(0, 10);
   if (!TAG_RE.test(tag)) return [];
+  const j = clean(jetzt).slice(0, 7);
+  const bisOffen = MONAT_RE.test(j) ? `${j}-01` : `${heuteMonat()}-01`;
   // La MÊME reconnaissance de la tête que `tagSetzen` et `belegen` (n°319) :
   // `maId` quand les deux l'ont, sinon le nom normalisé.
   const wer = (b) => !!b && ((maId && b.maId === maId) || (!!clean(name) && gleicherName(b.name, name)));
@@ -74,7 +297,8 @@ export function tagSetzenMonate({ liste = [], maId = null, name = "",
     if (u.id !== unterkunftId) {
       // Les AUTRES maisons : la journée s'en va. Le séjour d'un seul jour
       // disparaît (ses deux bornes changent) ; celui qui commençait ce
-      // jour-là repart au lendemain ; les autres sont bornés à la veille.
+      // jour-là repart au lendemain ; les autres sont bornés à la veille —
+      // et perdent alors TOUTES leurs nuits jusqu'à l'ancienne fin.
       for (const b of belegungen) {
         if (!wer(b) || !deckt(b, tag)) continue;
         setze(monate, b.von, b.bis);
@@ -83,6 +307,9 @@ export function tagSetzenMonate({ liste = [], maId = null, name = "",
           setze(monate, berlinTagPlus(tag, 1));
         } else {
           setze(monate, tagVorher(tag));
+          // L'ÉTENDUE : du jour cliqué à l'ancienne fin — ou à maintenant,
+          // quand le séjour n'en avait pas.
+          setzeSpanne(monate, tag, monatVon(b.bis) ? b.bis : bisOffen);
         }
       }
     } else if (!belegungen.some((b) => wer(b) && deckt(b, tag))) {

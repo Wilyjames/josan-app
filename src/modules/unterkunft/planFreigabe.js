@@ -19,7 +19,7 @@
 //  testing-library, et une copie qui derive rend un PASS qui commente le
 //  desastre (KraftstoffWaechter.jsx l.30-33).
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { clean, gleicherName } from "../../lib/format.js";
 import { UNTERKUNFT_SCHRITTE, naechteRechnen, tageZwischen } from "./entscheidung.js";
 
 /** LE PAS QUE LE PLAN POSE : le PREMIER de la liste de la maison. Le plan
@@ -114,13 +114,27 @@ export function sucheAufgabe(eintrag, { tt = (x) => x } = {}) {
   if (!ref) return null;
   const wer = clean(e.mitarbeiterName) || clean(e.mitarbeiterId);
   const naechte = naechteDesDossiers(e);
+  // 23.10.2026 · A15 ② — LE TEXTE EST DECOUPE, IL N'EST PAS RECALCULE.
+  // L'ecran du manager a besoin des morceaux separement : le NOM en tete de
+  // ligne (sans quoi toutes ses taches portent le meme libelle en gras,
+  // « Unterkunft suchen », et la seule chose qui les distingue — qui — passe
+  // en petit), le LIEU et la PERIODE en detail, les NUITS dans leur colonne.
+  // Mon premier panneau rendait `wer` PUIS `text` en entier : le nom sortait
+  // deux fois et les nuits trois. Le decoupage se fait donc ICI, une seule
+  // fois, et `text` se RECOMPOSE a partir des morceaux — au caractere pres ce
+  // qu'il valait hier, pour les lecteurs qui l'affichent tel quel (cloche de
+  // notification). Une seule autorite de mot pour un seul fait ; aucun second
+  // vocabulaire dans la vue.
+  const ort = `${clean(e.baustelle)} · ${zeitraum(e)}`;
+  const naechteWort = naechte == null ? "" : ` · ${naechte} ${tt("Nächte")}`;
   return {
     id: ukSucheId(ref), ref,
     an: "dispo:" + UK_SUCHE_LESER[0],
     typ: UK_SUCHE_TYP, prioritaet: "warnung",
     titel: tt("Unterkunft suchen"),
-    text: `${wer} · ${clean(e.baustelle)} · ${zeitraum(e)}`
-      + (naechte == null ? "" : ` · ${naechte} ${tt("Nächte")}`),
+    text: `${wer} · ${ort}${naechteWort}`,
+    wer,
+    ort,
     naechte,
     ziel: { view: "unterkunft" },
   };
@@ -168,4 +182,66 @@ export function planFreigaben({ entscheidungen = [], tt = (x) => x } = {}) {
     if (h) { hinweise.push(h); sollIds.push(h.id); }
   }
   return { aufgaben, hinweise, sollIds };
+}
+
+// ============================================================
+//  23.10.2026 · TRAIN 5 · A15 ② — L'AVIS « FREIGEGEBEN » A SON EMETTEUR.
+//
+//  La relecture du lot B (9566e33a9) l'a mesure : `hinweise` etait calcule
+//  puis jete, et `UK_FREIGABE_TYP` n'etait emis par aucun veilleur. Cette
+//  fonction rend ce que `UnterkunftWaechter` poste et la liste de survie que
+//  son balayage relit — le motif de `bedarfGlocken` / `leerstandGlocken`.
+//
+//  LE LOT NE PORTE QUE L'AVIS AU MA. La tache du manager a deja son panneau
+//  (`SucheAufgabenTafel`) ; la doubler d'une cloche serait un second fait
+//  que personne n'a demande.
+//
+//  UNE CLOCHE NE PART PAS DANS LE VIDE. `freigabeHinweis` replie l'adresse
+//  sur le NOM quand le dossier n'a pas d'identifiant ; or `passtZuWho` ne
+//  livre `ma:<x>` qu'a `who.id === x`, et `pruefeEmpfaenger` laisse passer
+//  tout `ma:` sans un mot. Le nom se resout donc par la liste des salaries —
+//  un SEUL homonyme, sinon rien — et ce qui ne se resout pas est rendu dans
+//  `ohneKonto` au lieu d'etre poste a personne.
+// ============================================================
+function maIdDesDossiers(e, mitarbeiter) {
+  const id = clean(e && e.mitarbeiterId);
+  if (id) return id;
+  const name = clean(e && e.mitarbeiterName);
+  if (!name) return null;
+  const treffer = (mitarbeiter || []).filter((m) => m && clean(m.id) && gleicherName(m.name, name));
+  return treffer.length === 1 ? clean(treffer[0].id) : null;
+}
+
+/** @returns {{ lot, sollIds, ohneKonto }} — `ohneKonto` : les `ref` des
+ *  dossiers dont la personne n'a pu etre nommee par un identifiant. */
+export function freigabeGlocken({ entscheidungen = [], mitarbeiter = [], tt = (x) => x } = {}) {
+  const lot = [], sollIds = [], ohneKonto = [];
+  for (const e of entscheidungen || []) {
+    const h = freigabeHinweis(e, { tt });
+    if (!h) continue;
+    const maId = maIdDesDossiers(e, mitarbeiter);
+    if (!maId) { ohneKonto.push(h.ref); continue; }
+    if (sollIds.includes(h.id)) continue;
+    lot.push({ ...h, an: "ma:" + maId });
+    sollIds.push(h.id);
+  }
+  return { lot, sollIds, ohneKonto };
+}
+
+// ============================================================
+//  23.10.2026 · TRAIN 5 · A15 ③ — LE PANNEAU AU SEUL LECTEUR DECLARE.
+//
+//  La relecture du lot B (9566e33a9, trouvaille 3) l'a mesure : la tache est
+//  adressee a `UK_SUCHE_LESER`, mais l'ecran ne portait aucune garde de
+//  profil, et la vue « unterkunft » est tenue par HUIT profils. La
+//  coordination a tranche : le panneau n'est montre qu'au lecteur declare.
+//
+//  LA GARDE LIT LA DECLARATION, ELLE NE LA RECOPIE PAS : le jour ou un
+//  second lecteur entre dans `UK_SUCHE_LESER`, le panneau s'ouvre chez lui
+//  sans qu'une ligne d'ecran change. Un profil absent ou inconnu ne voit
+//  rien — on ne devine pas.
+// ============================================================
+export function sucheSichtbarFuer(drole) {
+  const p = clean(drole);
+  return !!p && UK_SUCHE_LESER.includes(p);
 }

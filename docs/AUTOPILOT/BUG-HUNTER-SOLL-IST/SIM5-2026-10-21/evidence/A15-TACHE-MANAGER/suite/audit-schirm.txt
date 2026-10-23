@@ -1,0 +1,18 @@
+=== LE ROUGE QUE MON A15 AVAIT LAISSE, TROUVE EN ELARGISSANT LE BALAYAGE ===
+src/__tests__/audit-schirm-rendu.test.js : il BALAIE src/modules/*/components/*.jsx
+-> aucun grep de MES identifiants ne pouvait le trouver : il ne nomme pas mon fichier, il balaie son dossier.
+
+① « aucun composant par defaut » : mon panneau n'exportait que son nom. Corrige par un export
+   par defaut (le MEME composant, deux noms) plutot que par une dispense dans SANS_DEFAUT.
+② Mon commentaire d'explication etait un BLOC et citait le motif de fichiers du banc, qui
+   contient « etoile barre-oblique » : elle FERME le bloc. La fin de ma phrase est devenue du
+   code et le fichier ne s'importait plus (« components is not defined », l.72) — quatre
+   clauses rouges, dont celles de DEUX ECRANS qui m'importent. Reecrit en commentaires de ligne.
+③ Clause ⑨ : le panneau se tait quand il n'a rien a montrer, et cette liste est FIGEE avec une
+   raison par ecran. Inscrit, avec sa raison et le renvoi a sa contrepartie qui le rend nourri.
+
+=== APRES ===
+ Test Files  1 passed (1)
+      Tests  186 passed (186)
+ Test Files  90 passed (90)
+      Tests  1172 passed (1172)
