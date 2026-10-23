@@ -1,0 +1,109 @@
+SIM5 · TRAIN 5 · SUITE COMPLÈTE SOUS SERRURE — PREUVE
+======================================================
+
+Session de vérification (cloud). Début UTC : 2026-10-23T15:03:59Z. Fin UTC : 2026-10-23T15:14:00Z.
+
+TÊTE
+  branche : train5-compo
+  tête    : f3741ec53b61a02c42b114bd051b4d7e2c6ea1f0 (f3741ec53)
+            « Merge branch 't5-features-c' into train5-compo »
+  arbre   : propre au départ (git status --porcelain vide)
+
+SERRURE
+  grep -c setup-netzsperre vite.config.js = 1 — réseau verrouillé pendant les tests.
+  Réglage non touché.
+
+DÉPENDANCES
+  npm ci joué au démarrage de session (TZ=Europe/Berlin), 452 paquets.
+
+DÉROULÉ (§13.1), DANS L'ORDRE
+  a. npx vitest run src/__tests__/gate-sweep.test.js
+     rc=0 — Test Files 1 passed (1) ; Tests 38 passed (38).
+     (Joué AVANT kontrollen : il réécrit src/diagnose/gate-sweep.json.)
+
+  b. node scripts/v10/lauf4/kontrollen.mjs — boucle au point fixe
+     passe 1 : rc=0, empreinte *.kontrolle.json = 00072084e65e…28bb0
+     passe 2 : rc=0, empreinte identique → POINT FIXE EN 2 PASSES.
+
+  c. LA CHAÎNE — chaque commande rc=0 :
+     [1]  liens.mjs                                rc=0
+     [2]  liens.mjs --plan                         rc=0
+     [3]  liens.mjs --tabellen                     rc=0
+     [4]  liens.mjs --ancres                       rc=0
+     [5]  profil-tage.mjs                          rc=0
+     [6]  joubar.mjs                               rc=0
+     [7]  ecran/leseplan.mjs                       rc=0
+     [8]  leser-anker.mjs --tabelle                rc=0
+     [9]  leser-anker.mjs --lots v3 --tabelle      rc=0
+     [10] leser-anker.mjs --lots kontrolle --tabelle rc=0
+     [11] leser-anker-poser.mjs                    rc=0
+
+  d. LES DEUX PORTES — lues en clair :
+     liens.mjs --plan --controle : rc=0 — « la table écrite est celle du code
+       d'aujourd'hui (7336 gestes, 2146 liens ouverts). Rien à relancer. »
+     refus-motif-leer.mjs : rc=0 — « 0 violation sur 7336 gestes ».
+
+  e. LE BANC LAUF-4 (13 fichiers : ecran-schirmnamen, kontrollen,
+     kontrollen-motif, liens, ecran-befehle, invarianten-register,
+     code-anker-register, leser-anker, leser-anker-tragen,
+     leser-anker-uebertragen, leser-anker-poser, ecran-p5, gate-sweep)
+     rc=1 — Test Files 1 failed | 12 passed (13) ; Tests 2 failed | 190 passed (192).
+
+     *** VRAI ROUGE — ARRÊT DE LA SUITE ICI (consigne §5) ***
+
+DIAGNOSTIC DU ROUGE
+  Fichier : src/__tests__/lauf4/kontrollen.test.js (2 clauses rouges sur 9).
+  Pas un timeout : rejoué SEUL (npx vitest run …/kontrollen.test.js),
+  mêmes 2 rouges à l'identique (rc=1, 2 failed | 7 passed) — déterministe,
+  indépendant de la composition du passage.
+
+  Clause ② bis (« ce que le générateur n'a pas pu engendrer est nommé, et la
+  liste ne grandit pas », :180) :
+    ERZ.bericht.kontrollFaktenFehlen porte 9 entrées NEUVES, absentes de
+    KONTROLL_FAKTEN_BEKANNT — « controle(s) vert(s) NEUF(s) sans leur bloc de
+    faits », toutes « (fiche sans bloc monat) » :
+      unterkunftRepository.aendern#CLOSED MONTH
+      unterkunftRepository.belegen#CLOSED MONTH
+      unterkunftRepository.loeschen#CLOSED MONTH
+      unterkunftVertragRepository.aendern#CLOSED MONTH
+      unterkunftVertragRepository.anlegen#CLOSED MONTH
+      unterkunftVertragRepository.beenden#CLOSED MONTH
+      unterkunftZuordnungRepository.aendern#CLOSED MONTH
+      unterkunftZuordnungRepository.anlegen#CLOSED MONTH
+      unterkunftZuordnungRepository.beenden#CLOSED MONTH
+
+  Clause ③ (« chacun des contrôles est couvert exactement une fois », :227) :
+    les 9 mêmes clefs sont dans soll (registre des portes écrivantes ×
+    contrôles) mais absentes de ist (essais du sweep) — non couvertes.
+
+  Ma lecture : les portes CLOSED MONTH ⑪–⑯ du train 5 (branche
+  t5-monatssperre-fix fondue dans train5-compo, commits ac344572…3d57a502)
+  ont posé la garde mois-clos sur les 9 portes d'écriture unterkunft* — le
+  registre les marque donc « gruen » pour CLOSED MONTH — mais les FICHES de
+  ces portes n'ont pas reçu leur BLOC MONAT : le générateur du gate-sweep ne
+  peut pas engendrer leurs essais (②bis), donc le contrôle n'est couvert par
+  aucun essai (③). Le rouge appartient au lot qui a posé les gardes
+  unterkunft* sans livrer les blocs de faits correspondants. Remède attendu :
+  poser les 9 blocs monat dans les fiches (la liste BEKANNT ne doit pas
+  grandir — c'est la clause elle-même qui le dit). Aucun test ni source
+  modifié ici ; rien régénéré à la main.
+
+NON JOUÉ (arrêt sur vrai rouge) :
+  f. netzsperre.test.js
+  g. npm run build (le build du crochet de démarrage, joué avant la suite,
+     était rc=0 ; bundle non consigné comme preuve de l'étape g puisque
+     l'étape n'a pas été jouée dans l'ordre)
+  h. les 4 shards
+
+TOTAL JOUÉ : 230 essais verts (38 gate-sweep + 190 banc + 2 rejeux non
+comptés en double), 2 rouges, 0 sauté. Les 2 rouges = minorant (les
+assertions tombent dans l'ordre).
+
+SORTIES D'OUTILS RÉGÉNÉRÉES PAR LA CHAÎNE (committées telles quelles, jamais
+éditées à la main) : ANCRES-PAR-VUE-LAUF-4.json, ANKER-APP-A-POSER.md,
+ANKER-LECTEUR-{K7,KONTROLLE,V3}-TABLE.json, JOUBAR-TABELLE.json,
+LESEPLAN-P5.json, LIENS-LAUF-4.json, LIENS-PLAN.json,
+PORTES-TABLES-LAUF-4.json, PROFIL-TAGE.json,
+drehbuch/2026-12-{01,04,07}.kontrolle.json, src/diagnose/gate-sweep.json.
+
+INCIDENTS : aucun autre. Serrure intacte, aucune source ni aucun test touché.
