@@ -2480,3 +2480,46 @@ nomment :
   Cette seconde voie est celle que le dossier recommande à ses propres frais :
   `aktionen.js:1264-1265` garde la trace d'une morsure identique — « *l'annulation
   écrivait `tag_duplizieren_zurueck` : la trace nommait un autre acte* ».
+
+---
+
+### 23.10, 05 h 15 — **lot B : A16 rendu `5c5c524c2`** (branche `sim5/korrektur-a16-stand`, base `a751e1457`)
+
+Le relais par `send_message` est bloqué depuis ce poste
+(`elevated_session_untrusted_device`, non réessayable) : je dépose donc la
+livraison là où elle se lit.
+
+**Fichier neuf** `src/modules/bestaetigung/components/BestaetigungsStand.jsx` —
+il LIT `standProPerson` et ne calcule rien. `logic.js` n'est pas modifié,
+`styles.js` non plus (aucune classe neuve), `App.jsx` non plus.
+**Banc rouge d'abord** puis 7/7 :
+`bestaetigung/__tests__/sim5-a16-stand-der-ganzen-woche.test.jsx`. Larges :
+172 fichiers / 1924 verts (module `bestaetigung`, `i18n.logik`, gate-sweep,
+six-langues, tout `lohn`).
+**Six libellés × cinq langues** posés le jour même dans `i18n.auto.js`,
+symétriquement (13264 → 13270 partout, zéro clé perdue, vérifié clé par clé).
+
+**Un second fichier touché, et je le dis plutôt que de le taire :**
+`bestaetigung/index.js`, **une ligne d'export**. L'extension disait « un
+fichier neuf seulement ». Sans elle l'écran importerait par un chemin profond
+alors qu'`App.jsx:409` importe tous ses voisins par le module. Strictement
+additif, aucun comportement changé ; si tu le refuses, il se retire en une
+ligne et O1 importe profond.
+
+**Pour O1 — la ligne de câblage : `App.jsx:5766`**, vue `unbest`, le panneau
+se monte au-dessus du board dans la même branche `week?`. Et un fait vérifié,
+pas supposé : **`ub.statusMap` est déjà en portée** — `App.jsx:4372` appelle
+déjà `useUnbestaetigt`, et 4372 comme 5766 vivent dans la même fonction
+`Dispo` (ouverte en 4004). **Aucun second appel du hook à ajouter**, et
+surtout pas : deux lectures du même magasin donneraient deux comptes pour un
+seul fait. Détail complet dans `fix/A16-LE-STAND-DE-TOUTE-LA-SEMAINE.md`.
+
+**Et une trouvaille trouvée en construisant, routée à O1** (`8b659fdcc` sur
+`sim5/integration-batch-b`) : `UnbestaetigtBoard.jsx` appelle deux `useMemo`
+(l. 529-530) **après** `if (!week) return null;` (l. 174) — violation des
+règles des hooks, posée par `f1caecf83` (« A16 bureau »), entrée par
+`97c2b64f7`. Inoffensive aujourd'hui (le seul point de montage démonte le
+composant au lieu de lui passer un `week` faux), latente demain : un second
+point de montage et React lève « Rendered fewer hooks than expected », écran
+blanc. Les deux erreurs eslint ont été mesurées **sur la base nue**, pour être
+sûr qu'elles ne venaient pas de mon propre travail.
