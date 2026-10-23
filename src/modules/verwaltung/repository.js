@@ -1762,7 +1762,7 @@ const kv = {
   // ---------- Schulungen ----------
   async schulungSpeichern(s) {
     const S = norm(await sGet(VERWALTUNG_KEY, null));
-    const fehler = schulungFehler(s);
+    const fehler = schulungFehler(s, s.id && S.schulungen.find((x) => x && x.id === s.id)); // 23.10 (lot C ⑤) : `S` est deja lu a la ligne du dessus, donc l'ancien se trouve ICI sans rien deplacer. Le `alt` de la l.1833 reste le sien (verrou du mois, fusion) : deux lectures du meme tableau, aucune seconde autorite.
     if (fehler) throw new Error(fehler);
     // 17.09.2026 (Gate Sweep ④) — une Schulung porte son coût (`kosten`) : il
     // appartient au mois de sa date, et un mois clos ne le reprend plus.

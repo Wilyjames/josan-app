@@ -223,8 +223,19 @@ describe("SIM5 · Schulung — les acquis de ma mesure ne bougent pas", () => {
     expect(ECRAN, "le champ importe").toContain('import SchulungOrtFeld from "./SchulungOrtFeld.jsx";');
     expect(ECRAN, "le champ pose dans le formulaire").toContain("<SchulungOrtFeld form={form} setForm={setForm} />");
     expect(ECRAN, "la porte rend un avis : il est retenu").toContain("const gespeichert = await vw.schulungSpeichern(");
-    expect(ECRAN, "un avis tombe est DIT").toContain('tt("Hinweis an den Mitarbeiter ist nicht rausgegangen")');
-    expect(ECRAN, "ecrit mais pas previenu = `warn`, pas `err`").toMatch(/avisWeg \? "warn" : ""/);
+    // 23.10 : le libelle ne vit plus EN CLAIR dans l'ecran — il vient de
+    // `AVIS_WEG_TEXT` (schulungAvis.js), parce que l'ecran le dit maintenant a
+    // QUATRE endroits et qu'une phrase recopiee quatre fois divergerait. Ce que
+    // ce cas garde est inchange : un avis tombe EST DIT, et le mot est celui du
+    // module, pas une copie. Il rougirait encore si l'ecran se taisait.
+    expect(ECRAN, "un avis tombe est DIT").toMatch(/tt\(AVIS_WEG_TEXT\)/);
+    expect(ECRAN, "et le mot vient du module, pas d'une copie en clair").not.toContain('tt("Hinweis an den Mitarbeiter');
+    // Meme realignement : `avisWeg` est devenu le nom de l'AIDE importee, et la
+    // variable locale s'appelle `weg`. L'intention tient par son ACTE et non par
+    // un nom — un avis tombe se dit en `warn`, JAMAIS en `err`, parce que la
+    // Schulung EST ecrite. Ce que ce cas interdit vraiment est la seconde ligne.
+    expect(ECRAN, "ecrit mais pas previenu = `warn`").toMatch(/\?\s*"warn"\s*:\s*""/);
+    expect(ECRAN, "et JAMAIS `err` pour un avis tombe").not.toMatch(/tt\(AVIS_WEG_TEXT\)[^)]*\)\s*,\s*"err"/);
     const CHAMP = readFileSync(new URL("../components/SchulungOrtFeld.jsx", import.meta.url), "utf8");
     expect(CHAMP, "un ancre pour que l'ecran soit citable").toContain('data-anker="verwaltung.schulung-ort"');
     expect(CHAMP, "facultatif : jamais de valeur inventee").toContain("form.ort || \"\"");

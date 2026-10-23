@@ -36,6 +36,18 @@ export const SCHULUNG_AVIS_TEXT = Object.freeze({
   wieder: "Schulung wieder angesetzt",
 });
 
+/** LE SORT D'UN AVIS, EN UN SEUL MOT — et un seul libelle pour le dire.
+ *  Les trois portes rendent `{ ok, grund }`, ou `null` quand il n'y avait rien
+ *  a envoyer (le rappel idempotent `clientRequestId`). L'ecran pose la MEME
+ *  question aux QUATRE endroits ou il appelle une porte ; elle est donc ecrite
+ *  ICI une fois, plutot que recopiee quatre fois a quatre endroits qui
+ *  divergeraient (lecon n°275 : une seule question, posee une fois).
+ *
+ *  `null` N'EST PAS UN ECHEC : un rappel qui ne resonne pas n'a rien a dire, et
+ *  un « avis non parti » sur un doublon serait une fausse alarme. */
+export const AVIS_WEG_TEXT = "Hinweis an den Mitarbeiter ist nicht rausgegangen";
+export const avisWeg = (r) => !!(r && r.avis && r.avis.ok === false);
+
 /** « 2026-11-03 » → « 03.11.2026 ». Même règle que l'annonce
  *  (`ereignisse.js`) : un morceau `{ v }` se recopie tel quel, il ne doit donc
  *  dépendre d'aucune locale active au moment de l'ÉMISSION — c'est le lecteur
@@ -85,6 +97,7 @@ export function schulungAbgesagtNotif(schulung, grund = "") {
   const von = tagDe(s.von || s.datum);
   if (!id || !thema) return null;
   const g = clean(grund);
+  const ort = clean(s.ort); // 23.10 (lot C ②) : le plat le porte aussi, pas seulement les morceaux
   const teile = [{ v: thema }];
   if (von) teile.push({ t: "von" }, { v: von });
   teile.push(...ortTeile(s));
@@ -100,7 +113,11 @@ export function schulungAbgesagtNotif(schulung, grund = "") {
     titel: SCHULUNG_AVIS_TEXT.abgesagt,
     // Le plat reste allemand — c'est la retombée de tout ce qui ne connaît pas
     // `textTeile` (push, exports). `textTeile` est ce que la cloche lit.
-    text: `${thema}${von ? ` · ${von}` : ""}${g ? ` — ${g}` : ""}`,
+    // 23.10 (relecture lot C, decision ②) : LE LIEU AUSSI, comme l'annonce le
+    // fait a la l.74. Le plat est ce que lisent le push et les exports : un avis
+    // d'annulation qui tait le lieu laisse l'homme deviner QUELLE seance tombe
+    // quand deux portent le meme theme. Vide = rien, pas de separateur orphelin.
+    text: `${thema}${von ? ` · ${von}` : ""}${ort ? ` · ${ort}` : ""}${g ? ` — ${g}` : ""}`,
     textTeile: teile,
     ziel: { tab: "profil" },
   };
