@@ -41,10 +41,51 @@ boucle grâce à `STABLE`, etc.), pas un gain en millisecondes réel — celui-l
 reste mesuré au staging par `pg_stat_statements`, relayé par la
 coordination et nommé comme tel, jamais remplacé par ce banc.
 
+## Premier correctif : ABW-PERF-APP-STATE-LIKE-01 (point 15)
+
+La coordination principale a nommé la requête avant même que ce banc ne
+reçoive sa première commande (`pg_stat_statements` du staging, lecture
+seule faite par elle, jamais par cette ligne) : `select key,value from
+app_state where key like $1 order by key asc` (`getPraefix`,
+`src/supabase.js:267-271`) — 213 appels, 274 ms moy, 737 ms max. Seul index
+avant correctif : la clé primaire, inutile à ce `LIKE` sous une collation
+non-`C`.
+
+- **Migration** : `supabase/migrations/20261023030000_sim5_app_state_key_pattern_idx.sql`
+  — `create index concurrently if not exists app_state_key_pattern_idx on
+  public.app_state (key text_pattern_ops)`. `CONCURRENTLY` ne peut pas
+  s'exécuter dans un bloc de transaction : à poser À LA MAIN (terminal de
+  Wilfrid / SQL editor Supabase), pas par un lanceur automatique qui
+  envelopperait le fichier dans `BEGIN`/`COMMIT`. `IF NOT EXISTS` la rend
+  rejouable deux fois.
+- **Banc** : `src/__tests__/sim5-korrektur-perf/app-state-key-pattern-idx-pglite.test.js`,
+  10/10 vert. **Trouvaille en écrivant ce banc, vérifiée avant d'écrire le
+  test (pas supposée)** : la base PGlite est en collation `C`
+  (`pg_database.datcollate = 'C'`) — sous `C`, Postgres sait déjà réécrire
+  ce `LIKE` en plage sur N'IMPORTE QUEL btree, y compris la clé primaire de
+  `app_state` *dans PGlite*. Un banc qui comparerait juste « avec / sans
+  l'index » sur `app_state` telle quelle n'aurait donc rien prouvé (la clé
+  primaire aurait suffi, par un hasard de ce moteur, pas par une qualité du
+  correctif). Le banc prouve donc la vraie cause — la collation — sur une
+  table jumelle déclarée `collate "en_US"` (une collation réellement
+  non-`C`, reconnue par PGlite) : forcée (`enable_seqscan`/
+  `enable_bitmapscan` à off, pour lire ce qu'un Index Scan PEUT faire, pas
+  ce que le coût estimé choisirait), la clé primaire seule rend un Index
+  Scan SANS plage (`Filter`, pas `Index Cond` — équivalent à tout
+  parcourir, le trou mesuré) ; avec l'index `text_pattern_ops`, le même
+  Index Scan porte une vraie plage (`~>=~`/`~<~`). Et, sur la vraie
+  `app_state` (collation `C`) : la migration rejoue deux fois sans erreur,
+  l'index existe avec la bonne opclass — mais PGlite ne le choisit jamais
+  de lui-même ici (biais de coût d'un moteur en mémoire), documenté comme
+  tel, pas caché.
+
+**Portée exacte de cette ligne pour ce point** : la migration SQL
+(ci-dessus) seulement. La lecture bornée (`gte`/`lte` au lieu de `LIKE`
+pour ne relire que la plage de jours affichée) dans `src/lib/verlauf.js`
+et `src/supabase.js` est à O4 (extension écrite, décision du coordinateur
+23.10 04 h 52, `b2e69a5d7`) — hors de mon périmètre, je n'y touche pas.
+
 ## Prochaine étape
 
-Dès qu'une requête `> 100 ms` est passée par la coordination : écrire la
-migration correctrice (horodatée après `20261023002000`), un test PGlite
-rouge-avant (plan fautif constaté sur l'état `jusquA` = la dernière
-migration avant le correctif) puis vert-après (plan corrigé), rejouable
-deux fois, aucune assertion affaiblie.
+En attente de la requête suivante (s'il y en a une autre) passée par la
+coordination.

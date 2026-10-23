@@ -27,7 +27,7 @@ import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import { DECOR, ohneSupabaseExtension, migrationsListe, spielen, supabaseTischrechte, MIG } from "../bugs947/l15/_pglite-dekor.js";
 
-export { MIG, migrationsListe };
+export { MIG, migrationsListe, spielen };
 
 /** Charge une base PGlite avec le décor + les migrations JUSQU'À (incluse)
  *  `jusquA` si fourni, sinon toutes. `jusquA` est un nom de fichier exact de
