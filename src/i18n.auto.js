@@ -13887,6 +13887,11 @@ export default {
     "Keine Schätzung — Freigabe von Hand": "Aucune estimation — libération manuelle",
     "Toleranz wird geladen — Freigabe von Hand": "Tolérance en cours de chargement — libération manuelle",
     "Keine Berechtigung: Rolle „{rolle}“ darf im Bereich „{bereich}“ nicht schreiben": "Pas d'autorisation : le rôle « {rolle} » ne peut pas écrire dans le domaine « {bereich} »",
+    "Offene Urlaubsanträge": "Demandes de congé ouvertes",
+    "Kein offener Urlaubsantrag gelesen — ob die Liste leer ist oder nicht antwortet, sagt diese Ansicht noch nicht.": "Aucune demande de congé ouverte lue — si la liste est vide ou ne répond pas, cette vue ne le dit pas encore.",
+    "Nachgefasst": "Relancé",
+    "Nachgefasst — die Erinnerung ist nicht zugestellt.": "Relancé — le rappel n'a pas été remis.",
+    "Nachfassen: Anfrage wartet auf Antwort": "Relance : une demande attend une réponse",
   },
   "en": {
     "J-30 · J-7": "J-30 · J-7",
@@ -27754,6 +27759,11 @@ export default {
     "Keine Schätzung — Freigabe von Hand": "No estimate — manual release",
     "Toleranz wird geladen — Freigabe von Hand": "Tolerance loading — manual release",
     "Keine Berechtigung: Rolle „{rolle}“ darf im Bereich „{bereich}“ nicht schreiben": "No permission: role “{rolle}” may not write in the “{bereich}” area",
+    "Offene Urlaubsanträge": "Open leave requests",
+    "Kein offener Urlaubsantrag gelesen — ob die Liste leer ist oder nicht antwortet, sagt diese Ansicht noch nicht.": "No open leave request read — whether the list is empty or not responding, this view cannot tell yet.",
+    "Nachgefasst": "Followed up",
+    "Nachgefasst — die Erinnerung ist nicht zugestellt.": "Followed up — the reminder was not delivered.",
+    "Nachfassen: Anfrage wartet auf Antwort": "Follow-up: request awaiting an answer",
   },
   "tr": {
     "J-30 · J-7": "J-30 · J-7",
@@ -41621,6 +41631,11 @@ export default {
     "Keine Schätzung — Freigabe von Hand": "Tahmin yok — elle onay",
     "Toleranz wird geladen — Freigabe von Hand": "Tolerans yükleniyor — elle onay",
     "Keine Berechtigung: Rolle „{rolle}“ darf im Bereich „{bereich}“ nicht schreiben": "Yetki yok: „{rolle}“ rolü „{bereich}“ alanında yazamaz",
+    "Offene Urlaubsanträge": "Açık izin talepleri",
+    "Kein offener Urlaubsantrag gelesen — ob die Liste leer ist oder nicht antwortet, sagt diese Ansicht noch nicht.": "Açık izin talebi okunmadı — listenin boş mu yoksa yanıt vermiyor mu olduğunu bu görünüm henüz söyleyemiyor.",
+    "Nachgefasst": "Takip edildi",
+    "Nachgefasst — die Erinnerung ist nicht zugestellt.": "Takip edildi — hatırlatma iletilemedi.",
+    "Nachfassen: Anfrage wartet auf Antwort": "Takip: talep yanıt bekliyor",
   },
   "pl": {
     "J-30 · J-7": "J-30 · J-7",
@@ -55494,6 +55509,11 @@ export default {
     "Keine Schätzung — Freigabe von Hand": "Brak szacunku — zatwierdzenie ręczne",
     "Toleranz wird geladen — Freigabe von Hand": "Tolerancja się wczytuje — zatwierdzenie ręczne",
     "Keine Berechtigung: Rolle „{rolle}“ darf im Bereich „{bereich}“ nicht schreiben": "Brak uprawnień: rola „{rolle}” nie może pisać w obszarze „{bereich}”",
+    "Offene Urlaubsanträge": "Otwarte wnioski urlopowe",
+    "Kein offener Urlaubsantrag gelesen — ob die Liste leer ist oder nicht antwortet, sagt diese Ansicht noch nicht.": "Nie odczytano otwartego wniosku urlopowego — czy lista jest pusta, czy nie odpowiada, ten widok jeszcze nie mówi.",
+    "Nachgefasst": "Ponowiono",
+    "Nachgefasst — die Erinnerung ist nicht zugestellt.": "Ponowiono — przypomnienie nie zostało dostarczone.",
+    "Nachfassen: Anfrage wartet auf Antwort": "Przypomnienie: wniosek czeka na odpowiedź",
   },
   "ro": {
     "J-30 · J-7": "J-30 · J-7",
@@ -69362,5 +69382,10 @@ export default {
     "Keine Schätzung — Freigabe von Hand": "Fără estimare — eliberare manuală",
     "Toleranz wird geladen — Freigabe von Hand": "Toleranța se încarcă — eliberare manuală",
     "Keine Berechtigung: Rolle „{rolle}“ darf im Bereich „{bereich}“ nicht schreiben": "Fără permisiune: rolul „{rolle}” nu poate scrie în zona „{bereich}”",
+    "Offene Urlaubsanträge": "Cereri de concediu deschise",
+    "Kein offener Urlaubsantrag gelesen — ob die Liste leer ist oder nicht antwortet, sagt diese Ansicht noch nicht.": "Nicio cerere de concediu deschisă citită — dacă lista e goală sau nu răspunde, această vedere nu spune încă.",
+    "Nachgefasst": "Revenit",
+    "Nachgefasst — die Erinnerung ist nicht zugestellt.": "Revenit — reamintirea nu a fost livrată.",
+    "Nachfassen: Anfrage wartet auf Antwort": "Revenire: cererea așteaptă un răspuns",
   }
 };

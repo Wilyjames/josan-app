@@ -31,7 +31,8 @@ import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { logEreignis, ohneWarten, verlaufAkteur } from "../../lib/verlauf.js";
 import { QM_BEREICH } from "./rechte.js";
-import { nachfassId, nachfassMeldung } from "./nachfassen.js";
+import { nachfassId, nachfassMeldung, nachfassGlocken } from "./nachfassen.js";
+import { notificationsRepository } from "../notifications/repository.js";
 
 export const NACHFASSEN_KEY = "state:nachfassen";
 
@@ -132,3 +133,26 @@ export const nachfassenRepository = seriellesRepository(NACHFASSEN_KEY, _roh, {
   // banc vérifie que ce littéral et `QM_BEREICH.nachfassen` ne divergent pas.
   wache: torWache("nachfassen"),
 });
+
+// ============================================================
+//  TRAIN 5 (23.10.2026) — LA CLOCHE EST REMISE, PAR LA PORTE DE LA CLOCHE.
+//
+//  `nachfassen()` rend la cloche « à envoyer » et n'envoie rien : c'est
+//  voulu (ce magasin n'écrit que le regard). Mais aucun appelant ne
+//  l'envoyait, et le décideur ne l'apprenait jamais. Les écrans appellent
+//  donc ceci APRÈS la porte : la cloche part par `notificationsRepository`
+//  (domaine `meldungen`, ouvert à tous les profils), une par destinataire
+//  (`nachfassGlocken`).
+//
+//  BEST-EFFORT, ET DIT. Une cloche ratée ne défait pas la relance déjà
+//  écrite (doctrine B, notifications/repository.js) : on rend `false`, et
+//  l'écran le DIT au lieu d'annoncer « Nachgefasst ✓ » sur un silence.
+//  Le second clic (`wiederholung`) n'a rien écrit : il ne sonne pas.
+// ============================================================
+export async function nachfassGlockeLaeuten(ergebnis) {
+  if (!ergebnis || ergebnis.wiederholung) return false;
+  const lot = nachfassGlocken(ergebnis.meldung);
+  if (!lot.length) return false;
+  try { await notificationsRepository.sendeAlle(lot); return true; }
+  catch (err) { console.warn("[nachfassen] Glocke", err); return false; }
+}

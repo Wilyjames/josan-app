@@ -48,7 +48,9 @@ import { qmLage } from "../qmLage.js";
 //  Sans la propriete, la section dit honnetement qu elle n a rien lu.
 import { antwortLage } from "../../../lib/antwortzeit.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../../lib/roles.js";
-import { nachfassenRepository } from "../nachfassenRepository.js";
+import { nachfassenRepository, nachfassGlockeLaeuten } from "../nachfassenRepository.js";
+//  TRAIN 5 (23.10) — « non decide » se demande au module des absences.
+import { abwesenheitUnentschieden } from "../../abwesenheit/logic.js";
 
 /** Une ligne de fait, sous un espace. Elle NOMME, elle ne juge pas : la
  *  sévérité et la phrase viennent de la règle, comme partout ailleurs. */
@@ -124,7 +126,11 @@ function NachfassTankanfragen({ profil, anfragen = null }) {
         ts: a && a.createdAt,
         //  L AGE SE COMPTE DEPUIS LE DERNIER REGARD, et le dernier regard est
         //  celui que la porte a ECRIT — jamais un champ devine sur la demande.
-        nachgefasstAm: (regards && a && regards[String(a.id)]) || null }),
+        nachgefasstAm: (regards && a && regards[String(a.id)]) || null },
+        //  TRAIN 5 — L AGE SE COMPTE JUSQU A MAINTENANT. Sans `jetzt`,
+        //  `werkStundenZwischen(ts, undefined)` rend null : la pastille
+        //  disait toujours « — » et « Überfällig » ne paraissait jamais.
+        { jetzt: new Date() }),
     }))
     .filter((x) => x.lage.offen && x.lage.wartetAuf === "haus")
     .sort((x, y) => (y.lage.werkstunden || 0) - (x.lage.werkstunden || 0)),
@@ -136,12 +142,15 @@ function NachfassTankanfragen({ profil, anfragen = null }) {
     try {
       const r = await nachfassenRepository.nachfassen({
         art: "tankanfrage", refId: anfrage.id, werkstunden: lage.werkstunden });
+      //  TRAIN 5 — LA CLOCHE PART VERS LE DECIDEUR. La porte rendait la
+      //  cloche « a envoyer » et personne ne l envoyait.
+      const gelaeutet = await nachfassGlockeLaeuten(r);
       //  LE SECOND CLIC EST RECONNU ET RENDU SANS RIEN ECRIRE (la porte le
       //  dit : `wiederholung: true`). On ne le fait pas passer pour un geste
       //  neuf, et on ne l annonce pas comme une erreur non plus.
       setMeldung({ ok: true, text: r && r.wiederholung
         ? "Schon nachgefasst — nichts Neues geschickt."
-        : "Nachgefasst ✓" });
+        : gelaeutet ? "Nachgefasst ✓" : "Nachgefasst — die Erinnerung ist nicht zugestellt." });
     } catch (e) {
       //  ON NE MASQUE PAS LE MOTIF DE LA PORTE. Il sort en allemand quand il
       //  est fabrique par interpolation (ecart
@@ -180,7 +189,7 @@ function NachfassTankanfragen({ profil, anfragen = null }) {
                 <span className="qmu-f-n">{a.maName || a.name || a.maId}</span>
                 <span>{tt("Werkstunden")}</span>
                 <span className="qmu-z" data-anker="qm.nachfassen.alter">
-                  {lage.werkstunden == null ? "—" : lage.werkstunden}</span>
+                  {lage.werkstunden == null ? "—" : Math.round(lage.werkstunden)}</span>
                 {lage.ueberfaellig
                   ? <span className="qmu-z qmu-z-stumm" data-anker="qm.nachfassen.ueberfaellig">
                     {tt("Überfällig")}</span>
@@ -209,8 +218,111 @@ function NachfassTankanfragen({ profil, anfragen = null }) {
   );
 }
 
+/*  TRAIN 5 · 23.10.2026 — LES URLAUB QUI TRAINENT, ET LE MEME BOUTON.
+ *
+ *  L ORDRE DE WILFRID : « le QM lit les Tankanfragen et les Urlaub et ne
+ *  decide RIEN, il POINTE ce qui traine ». La section des Tank existait ;
+ *  celle des Urlaub manquait. Elle suit le MEME patron, et ses trois
+ *  autorites sont les memes :
+ *  · « non decide » — `abwesenheitUnentschieden` (le module des absences),
+ *    parce que `antragOffen` tient un Urlaub `genehmigt` pour ouvert ;
+ *  · « qui doit agir » et l age — `antwortLage` (art « antrag ») : une
+ *    Rueckfrage attend le salarie, la maison ne traine pas ;
+ *  · le droit — `darfSchreiben("nachfassen", …)`, la porte de `torWache`.
+ *  La file arrive par la coque (App.jsx, `props.antraege`), comme celle des
+ *  Tank : cet ecran ne lit aucun magasin de demande.
+ *
+ *  `erstellt` est la date de l Antrag dans `state:antraege` ; un instant
+ *  numerique (Date.now()) se lit aussi — sans cela il ne vieillirait pas. */
+const antragZeit = (a) => {
+  const x = a && (a.erstellt != null ? a.erstellt : a.createdAt);
+  return typeof x === "number" ? new Date(x) : x;
+};
+
+function NachfassUrlaub({ profil, antraege = null }) {
+  const [meldung, setMeldung] = useState(null);
+  const [laeuft, setLaeuft] = useState("");
+  const [regards, setRegards] = useState(null);
+  useEffect(() => {
+    let vivant = true;
+    nachfassenRepository.regardJe("antrag")
+      .then((r) => { if (vivant) setRegards(r || {}); })
+      .catch(() => { if (vivant) setRegards({}); });
+    return () => { vivant = false; };
+  }, [meldung]);
+  const darf = darfSchreiben("nachfassen", profil || "", schreibRechteAktuell());
+  const offene = useMemo(() => (antraege || [])
+    .filter((a) => a && a.typ === "urlaub" && abwesenheitUnentschieden(a.status))
+    .map((a) => ({
+      a,
+      lage: antwortLage({ art: "antrag", status: a.status, ts: antragZeit(a),
+        nachgefasstAm: (regards && regards[String(a.id)]) || null },
+        { jetzt: new Date() }),
+    }))
+    .filter((x) => x.lage.offen && x.lage.wartetAuf === "haus")
+    .sort((x, y) => (y.lage.werkstunden || 0) - (x.lage.werkstunden || 0)),
+  [antraege, regards]);
+
+  const relancer = async (antrag, lage) => {
+    setMeldung(null);
+    setLaeuft(String(antrag.id));
+    try {
+      const r = await nachfassenRepository.nachfassen({
+        art: "antrag", refId: antrag.id, werkstunden: lage.werkstunden });
+      const gelaeutet = await nachfassGlockeLaeuten(r);
+      setMeldung({ ok: true, text: r && r.wiederholung
+        ? "Schon nachgefasst — nichts Neues geschickt."
+        : gelaeutet ? "Nachgefasst ✓" : "Nachgefasst — die Erinnerung ist nicht zugestellt." });
+    } catch (e) {
+      setMeldung({ ok: false, text: (e && e.message) || "Nachfassen fehlgeschlagen" });
+    } finally { setLaeuft(""); }
+  };
+
+  return (
+    <section className="qmu-rest" data-anker="qm.nachfassen-urlaub">
+      <b className="qmu-rest-t">{tt("Offene Urlaubsanträge")}</b>
+      <p className="qmu-rest-s" data-anker="qm.nachfassen-urlaub.grenze">
+        {tt("Nachfassen erinnert — es entscheidet nicht.")}</p>
+      {darf ? null
+        : <p className="qmu-leer" data-anker="qm.nachfassen-urlaub.verweigert">
+          {tt("Keine Berechtigung: eine Erinnerung schickt nur, wer das Nachfassen schreiben darf.")}</p>}
+      {antraege == null
+        ? <p className="qmu-leer" data-anker="qm.nachfassen-urlaub.laedt">{tt("Wird gelesen …")}</p>
+        : offene.length
+          ? <ul className="qmu-liste" data-anker="qm.nachfassen-urlaub.liste">
+            {offene.map(({ a, lage }) => (
+              <li key={a.id} className="qmu-f qmu-info" data-anker="qm.nachfassen-urlaub.zeile"
+                data-anfrage={a.id}>
+                <span className="qmu-f-n">{a.name || a.maName || a.maId}</span>
+                {a.von ? <span className="qmu-f-n">{a.von}{a.bis && a.bis !== a.von ? ` → ${a.bis}` : ""}</span> : null}
+                <span>{tt("Werkstunden")}</span>
+                <span className="qmu-z" data-anker="qm.nachfassen-urlaub.alter">
+                  {lage.werkstunden == null ? "—" : Math.round(lage.werkstunden)}</span>
+                {lage.ueberfaellig
+                  ? <span className="qmu-z qmu-z-stumm" data-anker="qm.nachfassen-urlaub.ueberfaellig">
+                    {tt("Überfällig")}</span>
+                  : null}
+                {darf
+                  ? <button type="button" className="qmu-btn"
+                    data-anker="qm.nachfassen-urlaub.knopf" data-anfrage={a.id}
+                    disabled={laeuft === String(a.id)}
+                    onClick={() => relancer(a, lage)}>{tt("Nachfassen")}</button>
+                  : null}
+              </li>
+            ))}
+          </ul>
+          : <p className="qmu-leer" data-anker="qm.nachfassen-urlaub.leer">
+            {tt("Kein offener Urlaubsantrag gelesen — ob die Liste leer ist oder nicht antwortet, sagt diese Ansicht noch nicht.")}</p>}
+      {meldung
+        ? <p className={meldung.ok ? "qmu-leer" : "qmu-f-t"} data-anker="qm.nachfassen-urlaub.meldung">
+          {tt(meldung.text)}</p>
+        : null}
+    </section>
+  );
+}
+
 export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = null,
-  anfragen = null }) {
+  anfragen = null, antraege = null }) {
   const lage = useMemo(() => qmLage(welt, { profil }), [welt, profil]);
 
   return (
@@ -407,6 +519,8 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
            disent pas avec la meme phrase »). Mes deux clauses de RENDU l ont
            attrape : sans elles, un banc de texte serait reste vert. */}
       <NachfassTankanfragen profil={profil} anfragen={anfragen} />
+      {/* TRAIN 5 — les Urlaub non decides, meme patron, meme limite. */}
+      <NachfassUrlaub profil={profil} antraege={antraege} />
     </div>
   );
 }
