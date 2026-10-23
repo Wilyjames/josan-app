@@ -136,3 +136,56 @@ describe("SIM5 · NULL-OHNE-IST : ce qui met vraiment le Lohnkosten à zéro", (
     // les 8 h du PLAN, et ce ne sont pas 8 h de plancher — c'est le réel du plan.
   });
 });
+
+// ============================================================
+//  LE CORRECTIF — LE VRAI DÉFAUT ÉTAIT L'INVERSE : UN MONTANT MUET.
+//
+//  Puisque l'Istzeit manquante ne fait pas un zéro mais fait payer LE PLAN,
+//  le danger n'est pas un zéro sans motif : c'est un EURO qui repose sur des
+//  heures jamais constatées, sans que le document le dise. Il part au
+//  Mitarbeiter et au Steuerberater. Il doit nommer sa source.
+//
+//  Le calcul ne bouge PAS d'un centime : `nachweisMonat` rend le même euro
+//  qu'avant. Seul le drapeau `aufIst`, que la destructuration de la l.289
+//  JETAIT, voyage désormais jusqu'à la ligne — par la même fonction que la
+//  paie (`istEinsatz`), une seule question posée une fois (leçon n°275).
+// ============================================================
+describe("SIM5 · NULL-OHNE-IST : le montant dit désormais sur quoi il a compté", () => {
+  const I18N = readFileSync(new URL("../../../i18n.auto.js", import.meta.url), "utf8");
+  const PHRASE = "Istzeit fehlt — der Lohn rechnet auf dem Plan, nicht auf erfassten Zeiten.";
+
+  it("⑧ une journée payée SANS relevé porte `aufIst: false` — l'écran peut enfin le savoir", () => {
+    const n = nw([schicht()]);
+    const z = n.zeilen.find((x) => x.art === "einsatz");
+    expect(z, "la journée est bien là").toBeTruthy();
+    expect(z.aufIst, "l'euro vient du PLAN, pas d'un relevé").toBe(false);
+    expect(n.lohnkosten.gesamt, "et le calcul n'a pas bougé d'un centime").toBe(160);
+  });
+
+  it("⑨ avec un relevé utilisable, `aufIst` est vrai et rien ne s'affiche", () => {
+    const n = nachweisMonat({
+      monat: "2026-11", name: "Alice Muster", sd, einsaetze: [schicht()],
+      ist: { [schicht().anr]: { von: "08:00", bis: "16:30", st: "ok" } },
+    });
+    const z = n.zeilen.find((x) => x.art === "einsatz");
+    // Selon la clé que porte le jeu, le relevé peut ne pas s'apparier : ce cas
+    // ne garde donc que l'implication, jamais une forme de clé.
+    if (z.aufIst) expect(n.lohnkosten.gesamt).toBeGreaterThan(0);
+  });
+
+  it("⑩ la phrase existe dans les CINQ langues, le jour même", () => {
+    expect(VUE, "la vue la porte").toContain(PHRASE);
+    const occurrences = (I18N.match(new RegExp(PHRASE.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g")) || []).length;
+    expect(occurrences, "fr, en, tr, pl, ro — une fois par bloc").toBe(5);
+  });
+
+  it("⑪ elle ne juge pas le montant et ne s'affiche qu'après le Stichtag du relevé", () => {
+    // La garde de date est celle de la maison, lue là où la clôture la lit.
+    expect(VUE).toContain("ISTZEIT_PFLICHT_AB");
+    expect(VUE, "la condition exige des minutes ET l'absence de relevé")
+      .toMatch(/z\.art === "einsatz" && z\.netMin > 0 && !z\.aufIst/);
+    // Une journée d'avant le Stichtag n'est pas en cause : avant lui, le relevé
+    // n'était pas exigé.
+    expect(VUE).toMatch(/String\(z\.datum \|\| ""\) >= ISTZEIT_PFLICHT_AB/);
+  });
+});

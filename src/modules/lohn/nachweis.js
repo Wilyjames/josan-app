@@ -286,7 +286,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     // le plan sinon. Toute la ligne (plage, pause, heures, Zuschläge, VMA) se
     // bâtit sur LUI : une heure qui n'a pas été travaillée ne s'imprime pas,
     // et une fenêtre de nuit qu'on n'a pas atteinte ne se majore pas.
-    const { e: eff } = istEinsatz(e, karte.istFuer(e));
+    const { e: eff, ist: aufIst } = istEinsatz(e, karte.istFuer(e));   // ABW-LOHNKOSTEN-NULL-OHNE-IST-01 : le drapeau etait JETE par la destructuration — l'ecran ne pouvait pas savoir que l'euro reposait sur le PLAN
     // 29.09.2026 — WORTLAUT 229 : le code sous lequel la paie compte est celui
     // de la PREMIÈRE fonction, quelle que soit l'écriture (« 300 SAS »,
     // « 300 SAS / 250 BE », « SAS/BE », « 302 SAS/BE ») : `abrechnungsCode`.
@@ -327,7 +327,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
       // « gültig ab » garde l'ancien — elle s'imprime, elle ne se verse pas.
       vmaZahlt: vmaTagesSatz(eff.net, vma) > 0
         && vmaRegelAm(sd, d).modus === "auszahlung",
-      ausfall: /Ausfall/.test(e.wirk.label || ""), // documentée comme telle, jamais comme prestation
+      ausfall: /Ausfall/.test(e.wirk.label || ""), aufIst,   // documentée comme telle ; `aufIst` true = l'euro vient du RELEVÉ, false = du PLAN (istEinsatz, lib/lohn.js l.761)
     });
   }
   // ---------- …plus les catégories sans code (UP, Krank, Urlaub, Feiertag) ----------

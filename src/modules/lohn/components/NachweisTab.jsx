@@ -19,6 +19,11 @@ import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.j
 // n°71 : les jours Büro VALIDÉS remontent dans le Nachweis.
 import { bueroRepository } from "../buero.js";
 import { nachweisMonat, kategorienAusDaten, azkVormonatAuto, azkJournalFuer, azkMerkKey, azkMerkSchreiben, ohneEigenenSollFuer, istBueroKategorie, nachweisAufteilung } from "../nachweis.js";
+// 23.10.2026 · ABW-LOHNKOSTEN-NULL-OHNE-IST-01 — LA DATE À PARTIR DE LAQUELLE
+// LE RELEVÉ EST DÛ. Elle vit à UN endroit, celui que la porte de la clôture
+// interroge déjà (`abschluss.js` l.38) : le Stundenzettel ne s'en invente pas
+// une seconde.
+import { ISTZEIT_PFLICHT_AB } from "../../durchfuehrung/abschluss.js";
 // 22.10, ordre de Wilfrid (23 h) : la porte du réglage manuel de l'AZK.
 import { azkKorrekturRepository, azkKorrekturenFuer, AZK_KORREKTUR_KEY } from "../azk.js";
 // BEFUND LNS-005 : l'étiquette de la ligne VMA vit à UN endroit — le PDF et cet
@@ -34,6 +39,18 @@ const fs = (h) => (Math.round((+h || 0) * 100) / 100).toLocaleString("de-DE");
  *  imprime une PLAGE HORAIRE à côté d'un EURO ; les deux doivent venir de la
  *  même durée. La porte de paie lisait déjà le réel, ce Nachweis lisait le
  *  plan : 4 h · 88,00 € contre 7,5 h · 165,00 € pour la même Schicht. */
+/** ABW-LOHNKOSTEN-NULL-OHNE-IST-01 — les journées dont l'euro repose sur le
+ *  PLAN alors que le relevé était dû. `aufIst` vient de `nachweisMonat`, qui le
+ *  tient de la MÊME fonction que la paie (`istEinsatz`) : une seule question,
+ *  posée une fois (leçon n°275). Une journée d'avant le Stichtag n'est pas en
+ *  cause — avant lui, le relevé n'était pas exigé. */
+function tageOhneIstzeit(n) {
+  return ((n && n.zeilen) || [])
+    .filter((z) => z.art === "einsatz" && z.netMin > 0 && !z.aufIst
+      && String(z.datum || "") >= ISTZEIT_PFLICHT_AB)
+    .map((z) => z.datum);
+}
+
 export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, befund = null }) {
   const [name, setName] = useState("");
   const [monat, setMonat] = useState(monthKey(new Date()));
@@ -462,6 +479,30 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
                     ============================================================ */}
                 {n.lohnkosten.grundlohn.stunden > 0 && !n.lohnkosten.gesamt &&
                   <div className="hint">{tt("Kein Stundensatz hinterlegt — die Stunden stehen, der Lohn rechnet erst, wenn der Grundlohn (Stundenlöhne) gesetzt ist.")}</div>}
+                {/* ============================================================
+                    23.10.2026 · ABW-LOHNKOSTEN-NULL-OHNE-IST-01 — UNE SOURCE
+                    ABSENTE ET UN CHIFFRE DISENT DEUX CHOSES.
+
+                    Routé comme « un 0,00 € quand l'Istzeit manque ». MESURÉ au
+                    banc : l'Istzeit manquante ne donne PAS zéro — `istEinsatz`
+                    (lib/lohn.js l.753-761) retombe sur la Schicht et la paie
+                    reprend les minutes du PLAN. Le zéro vient d'ailleurs (un
+                    statut qui ne paie pas, une ligne sans minutes), et le cas
+                    « des heures, pas de taux » est déjà dit juste au-dessus.
+
+                    Le vrai défaut était donc l'INVERSE d'un zéro muet : un
+                    MONTANT muet. Depuis `ISTZEIT_PFLICHT_AB`, l'euro affiché
+                    peut reposer sur des heures JAMAIS CONSTATÉES, et rien ne le
+                    disait. Le document part au Mitarbeiter et au Steuerberater :
+                    il doit dire sur quoi il a compté.
+
+                    La phrase ne juge pas le montant et ne le change pas — le
+                    calcul n'a pas bougé d'un centime. Elle nomme sa SOURCE.
+                    Banc : sim5-null-ohne-ist-was-wirklich-null-macht.test.js
+                    ============================================================ */}
+                {!!tageOhneIstzeit(n).length &&
+                  <div className="hint">{tt("Istzeit fehlt — der Lohn rechnet auf dem Plan, nicht auf erfassten Zeiten.")}{" "}
+                    <b>{tageOhneIstzeit(n).join(", ")}</b></div>}
                 {/* ============================================================
                     UPDATE 1 · 29.09.2026 (clause 219) — LA RÈGLE DE LA
                     COMBINAISON, SUR LE NACHWEIS.
