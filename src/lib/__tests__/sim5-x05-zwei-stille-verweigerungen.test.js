@@ -88,11 +88,24 @@ describe("① un refus de la clef de paie ne se tait plus", () => {
     expect(LOHN, "la ligne d O1 est nommee").toContain("App.jsx:1928");
   });
 
-  it("la premisse etait bien fausse : spiegelSchreiben ne toaste QUE la collision", () => {
-    // Mesure sur le fichier d O1, en LECTURE seule : c est le fait qui rendait
-    // l affirmation fausse, et il ne faut pas qu il se perde.
-    expect(APP, "hors collision : un console.warn, et rien de plus")
-      .toContain('if(!istKollision(e)){console.warn("[storage]",key,e);return false;}');
+  it("la premisse etait fausse au 23.10 — et la source l a reparee depuis (2b34c7817)", () => {
+    // Mesure sur le fichier d O1, en LECTURE seule. Au 23.10 (d3af3988a), la
+    // ligne de spiegelSchreiben etait, mot pour mot :
+    //   if(!istKollision(e)){console.warn("[storage]",key,e);return false;}
+    // — hors collision, un console.warn et rien de plus : c est le fait qui
+    // rendait l affirmation `bereitsGemeldet` fausse.
+    //
+    // SIM5 train 5 : CETTE CLAUSE ETAIT DEVENUE UN GEL, ROUGE SUR LA TETE DU
+    // TRAIN 4 (7334b6b6e). O1 a fait parler ce chemin, a la source, comme ce
+    // banc le lui demandait (2b34c7817, « le miroir dit AUSSI les refus qui ne
+    // sont pas des collisions ») ; le banc du train 3 (sim5-stamm-refus-muet-…,
+    // clause ⑦) l avait deja pris en compte. On mesure donc la reparation au
+    // lieu de figer le defaut : plus de `return false` nu hors collision, et le
+    // miroir toaste.
+    expect(APP, "l ancienne ligne muette a disparu")
+      .not.toContain('if(!istKollision(e)){console.warn("[storage]",key,e);return false;}');
+    expect(APP, "hors collision, le miroir parle desormais")
+      .toMatch(/if\(!istKollision\(e\)\)\{console\.warn\("\[storage\]",key,e\);if\(!istProjektion\(key\)&&!e\?\.bereitsGemeldet\)toast\(/);
     expect(APP, "et App.jsx se fie toujours a la marque").toContain("if(!e?.bereitsGemeldet)");
   });
 });
