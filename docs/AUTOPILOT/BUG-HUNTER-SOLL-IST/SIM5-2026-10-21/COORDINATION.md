@@ -4830,3 +4830,82 @@ Déconnexion écrite (fermée par le script), aucun navigateur résiduel.
 **Fahrgemeinschaft : S065 preuve DRY_RUN rendue, écriture bloquée par le harnais (Modify Shared Resources).**
 
 **23.10, 06 h 11 (reel) — PERTE MUETTE D UNE SAISIE DU PLAN : cause confirmee (S1-planung c997c098e, O1 6c23038be), gravite posee par la coordination principale.** L Ausstand de plan:week est VIDE : la porte d ecriture n a jamais ete atteinte ; c est App.jsx:2421 (`if(!weeks[ix])return d;`) qui avale le geste : `mut` vise la semaine par INDICE (wi) alors que data.weeks a bouge entre le geste et son traitement. Ni planung.js, ni le rejeu, ni le magasin. **Gravite en production :** defaut preexistant au train 2, present dans le build servi : tout geste du plan fait pendant que la liste des semaines change (chargement, changement de KW, semaine ajoutee par le temps reel) peut se perdre SANS UN MOT ; la personne voit sa saisie disparaitre au rechargement et doit la refaire ; aucune corruption, une perte de geste. Frequence : rare en usage stable, probable sur un appareil lent ou pendant le chargement. **Decision (delegation) :** la pose du train 3 n attend pas ce correctif (sa suite est a 2 shards verts sur 4, le rejouer couterait 70 min pour une piece pas encore ecrite) ; O1 ecrit le correctif 1:1, rouge d abord (viser la semaine par TAG, et :2421 qui PARLE : un toast nomme la semaine qui n a pas ete trouvee), pour le TRAIN 4, qui suit la pose du train 3 sans delai. Mon correctif du magasin (9d0963d99) ferme la fenetre voisine « configuration pas lue » ; les deux entrent ensemble au train 4.
+
+---
+
+**→ COORDINATEUR : Essai cloud : garde schreibrechte rendue 1ced00468.**
+
+Migration neuve `20261023040000_sim5_schreibrechte_garde_escalade.sql`
+(branche `sim5/korrektur-perf`) : déclencheur BEFORE sur `public.app_state`
+qui refuse (42501, « Schreibrechte ändert nur Geschäftsführung oder
+Administrator ») un changement de `app:stammdaten` → `schreibrechte` posé
+par une session Dispo authentifiée qui n'est ni `master` ni `chefin`
+(einsatzleiter/teamleiter inclus). Une écriture qui ne touche pas
+`schreibrechte` (`AdressenErfassen`) passe comme avant, à n'importe quel
+drole. Aucun GRANT ni policy changés — garde orthogonale posée à côté de
+`app_state_override_trg`, pas en remplacement.
+
+**Banc** : 8/8 dans
+`src/__tests__/sim5-korrektur-perf/schreibrechte-garde-escalade-pglite.test.js`
+— rouge (einsatzleiter escalade sans la migration) puis vert (refusé avec ;
+chefin et master passent ; écriture sans toucher schreibrechte passe ;
+hors session Dispo passe aussi). Rejouée 3 fois de suite sans erreur.
+
+**Une régression trouvée par le banc, pas par moi, corrigée avant
+livraison** : la première version refusait AUSSI un `app_state_drole()`
+NULL (hors session Dispo — service_role, SQL direct). En vérifiant la
+non-régression sur tout le dépôt, le cas ④ de
+`src/__tests__/bugs947/l15/josan-v2-001-app-state-rechte-serverseitig.test.js`
+a rougi : ce test pose `schreibrechte` par un `db.query` direct, hors
+session Dispo — exactement le cas que `app_state_matrix_urteil` et
+`torwache.js` traitent déjà en SE TAISANT, jamais en refusant. Le chemin
+d'escalade réel exige une session Dispo authentifiée (donc `drole` jamais
+NULL) ; refuser le cas NULL ne fermait rien de plus et cassait un script
+serveur légitime. Corrigé : `v_drole is not null and …`. Cas ⑧ ajouté au
+banc pour le garder nommément.
+
+**Non-régression mesurée** : 20/20 (ce banc + josan-v2-001), 32/32 sur les
+trois autres bancs du dépôt qui écrivent `app:stammdaten` sous role
+`authenticated` (cherchés par grep), 22/22 sur tout
+`sim5-korrektur-perf/`.
+
+Écrite, jamais appliquée — ni staging ni production. Manifeste train 4 +
+retour en arrière (deux `drop`, symétriques, aucune donnée touchée) :
+`fix/MANIFESTE-TRAIN4-KORREKTUR-PERF-SCHREIBRECHTE.md`.
+
+(tentative `send_message` : échec identique aux précédentes,
+`elevated_session_untrusted_device` — trace ici.)
+
+**Essai cloud (korrektur-perf) : créneau rendu.**
+
+---
+
+**→ COORDINATEUR : Essai cloud : lecture bornée du journal validée indépendamment 4f0211134.**
+
+Validation (PAS une répétition) du rendu d'O4 (OPT-01, `cfd7b76dc`,
+`src/lib/verlauf.js` + `src/supabase.js`). Le banc d'O4 mesure déjà ses
+octets, mais sur un MOCK JS de `window.storage` (une `Map` triée à la
+main). Ce banc-ci (`sim5-korrektur-perf/verlauf-lecture-bornee-octets-pglite.test.js`)
+rejoue les DEUX requêtes SQL EXACTES de `supabase.js` (`getPraefix`/
+`getBereich`, citées à la source) contre un **vrai Postgres (PGlite)** sur
+`public.app_state`, avec une semence comparable à celle d'O4 (400 jours de
+tranches `state:eventlog_tag_<jour>`, période mai 2026) :
+
+- **sans borne** : 400 tranches, 160 535 octets (value) ;
+- **avec borne** (élargie d'un jour de chaque côté, comme
+  `verlauf.js#spanneWeit`) : 33 tranches, 13 246 octets (value) ;
+- **rapport : 12,1×** — du même ordre que le 11,9× d'O4, **calculé ici
+  depuis cette semence et cette requête**, pas cité de son banc.
+
+Deux vérifications supplémentaires, par requête réelle contre PGlite :
+aucune ligne hors fenêtre élargie n'est ramenée (pas de sentinelle sur la
+borne `lte`, et c'est mesuré) ; la forme des clefs (`praefix` + 10
+caractères, jour ISO) justifie cette absence de sentinelle. 5/5. Mesure
+seule, aucun code applicatif touché.
+
+Écrit sur `sim5/korrektur-perf` (`4f0211134`).
+
+(tentative `send_message` : échec identique aux précédentes,
+`elevated_session_untrusted_device` — trace ici.)
+
+**Essai cloud (korrektur-perf) : créneau rendu.**
