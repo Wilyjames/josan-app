@@ -614,7 +614,7 @@ button.btn-wa:disabled{opacity:.55;cursor:default}
 .wm-prow{display:flex;align-items:center;gap:6px;font-size:var(--fs-xs);line-height:1.25}
 .wm-fn{font-weight:900;color:var(--tx-gold);background:${C.primPale};padding:1px 6px;border-radius:6px;font-size:var(--fs-3xs);white-space:nowrap;flex-shrink:0}
 .wm-nm{color:var(--tx-body);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1}
-.wm-car{font-size:var(--fs-xs);flex-shrink:0}
+.wm-car{font-size:var(--fs-xs);flex-shrink:0} /* T7 23.10 (Wilfrid : « ca doit etre bien visuel ») : le jeton 🏠 de la ligne d equipe de la mosaique, a cote du 🚗 — compact, la grille est dense au telephone. Jetons de statut seuls, aucune couleur en dur. */ .wm-zusatz{display:inline-flex;align-items:center;gap:2px;flex-shrink:0;white-space:nowrap} .wm-uk{display:inline-block;flex-shrink:0;font-size:var(--fs-3xs);line-height:1;padding:1px 3px;border-radius:5px;font-weight:900} .wm-uk.ok{background:var(--st-ok-fl);box-shadow:inset 0 0 0 1px var(--st-ok)} .wm-uk.warn{background:var(--st-warn-fl);box-shadow:inset 0 0 0 1px var(--st-warn)} .wm-uk.gefahr{background:var(--st-gefahr-fl);color:var(--st-gefahr);box-shadow:inset 0 0 0 1px var(--st-gefahr)}
 .wm-more{font-size:var(--fs-xxs);font-weight:800;color:${C.slate2};margin-top:1px}
 .wm-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto;padding-top:6px;border-top:1px solid ${C.lineSoft}}
 .wm-conf{font-size:var(--fs-xs);font-weight:800;color:${C.green}}.wm-conf.muted{color:${C.slate2}}
@@ -5264,7 +5264,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 /* les largeurs nommees qui remplacent les px du JSX */
 .row2.row2-eng{max-width:380px;margin:0 auto}
 @media(max-width:560px){.row2.row2-eng{max-width:100%}}
-.k2-in.k2-in-uk{min-width:78px}
+.k2-in.k2-in-uk{min-width:78px} /* T7 23.10 (Wilfrid : « ca doit etre bien visuel ») : JosanWahl pose style et classe sur l ENVELOPPE ; le cadre que l oeil voit est le bouton .jw-knopf. L etat 🏠 descend jusqu a lui par CLASSE (App.jsx:10913), et s ecrit en clair dans la puce .uk-chip. */ .jw.k2-in-uk.k2-uk-vorhanden .jw-knopf{border-color:var(--st-ok);box-shadow:inset 4px 0 0 var(--st-ok)} .jw.k2-in-uk.k2-uk-andere .jw-knopf{border-color:var(--st-warn);box-shadow:inset 4px 0 0 var(--st-warn)} .jw.k2-in-uk.k2-uk-fehlt .jw-knopf{border-color:var(--st-gefahr);background:var(--st-gefahr-fl);box-shadow:0 0 0 1px var(--st-gefahr)} .uk-chip{display:block;width:max-content;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-transform:none;letter-spacing:0} .k2-team td .uk-chip{margin:3px auto 0} .uk-chip.ok{background:var(--st-ok-fl);color:var(--st-ok)} .uk-chip.warn{background:var(--st-warn-fl);color:var(--st-warn)} .uk-chip.gefahr{background:var(--st-gefahr-fl);color:var(--st-gefahr)}
 @media(max-width:560px){.k2-in.k2-in-uk{min-width:0;width:100%}}
 .inp.w-vertrag{min-width:150px}
 @media(max-width:620px){.inp.w-vertrag{min-width:0;width:100%}}

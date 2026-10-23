@@ -457,7 +457,7 @@ import { unterkunftRepository, UNTERKUNFT_QK, maUnterkunftAm, maHausStatus,
 // la route tous les jours coûte ou fatigue trop ; le même jugement que
 // l'onglet Unterkunft → Entscheidung, lu par ses fonctions, sans copie.
 import { wochenplanSignal } from "../modules/unterkunft/tankgeld.js";
-import { regelMitKraftstoff } from "../modules/unterkunft/entscheidung.js";
+import { regelMitKraftstoff } from "../modules/unterkunft/entscheidung.js"; import { ukPlanAnzeige } from "../modules/unterkunft/planAnzeige.js"; // T7 23.10 : la 🏠 mise en mot et en classe pour le plan (import posé sur une ligne existante — App.jsx est cité par numéro de ligne)
 import { unterkunftEntscheidungRegelnRepository } from "../modules/unterkunft/repository.js";
 import { kraftstoffRepository } from "../modules/kraftstoff/repository.js";
 // 01.10.2026 · clause 305 — les producteurs des trois sources du menu de la
@@ -6503,7 +6503,7 @@ function wbStatus(D){
 // que le catalogue STATUS, pour qu'ils ne puissent plus diverger), jamais de la
 // classe de couleur. Le drapeau `kritisch` garde sa couleur et son ⚠ : ce n'est
 // pas un statut, il ne s'affiche donc pas comme tel.
-function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onOpen,onAddDay,onDelSchicht,onTagAktivieren,onDuplizieren,onSpuren,onSoll,vorwoche=null,onVerschieben=null,onLoeschen,onZwilling=null,zwillingLage=null}){
+function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onOpen,onAddDay,onDelSchicht,onTagAktivieren,onDuplizieren,onSpuren,onSoll,vorwoche=null,onVerschieben=null,onLoeschen,onZwilling=null,zwillingLage=null,ukVon=null}){
   // Wortlaut 374 : l'état du compteur de l'incomplet (filtre et saut). Posé
   // AVANT le retour anticipé : un hook ne vit jamais derrière une condition.
   const [nurLuecken,setNurLuecken]=useState(false);
@@ -6564,7 +6564,7 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
         // portaient l ordre INVERSE — la carte du Kasten montrait le remplace
         // et la pastille de Bestatigung se lisait sur lui.
         maId:effektiveZelle(pd).maId,   // n155 : l identifiant voyage avec le nom
-        farbe:bestVon?bestVon(bi,d,pi):null}));
+        farbe:bestVon?bestVon(bi,d,pi):null, /* T7 23.10 (Wilfrid : « ça doit être bien visuel ») : le jeton 🏠 du jour, règle unique du parent (ukVon) */ uk:ukVon&&effektiveZelle(pd).name?ukVon(effektiveZelle(pd).name,dayDate(week.monday,d),b.addr,clean(b.titles&&b.titles[d])):null}));
     const names=team.map(t=>t.nm).filter(Boolean);const dd=dayDate(week.monday,d);
     const warn=team.some(t=>t.nm&&((qualis?expiredCerts(qualis,t.nm,dd,t.maId).length:0)||arbzgHinweise(arbzg,t.nm,d).length));
     // Wortlaut 374/375 : ce qui manque à la Schicht, NOMMÉ (lib/schichtVollstaendig.js).
@@ -6742,7 +6742,7 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
               {c.team.length>0
                 ?<div className="wm-crew" data-anker="wochenplan.besetzung">{c.team.map((t,i)=>(
                   <div key={i} className={"wm-crow"+(t.nm?"":" offen")}><em className="wm-fn" title={t.fn||""}>{t.fn?t.fn.replace(/\b\d+\s+/g,""):"—"}</em>
-                    <b className={t.nm&&t.farbe?"bst-nm-"+t.farbe:""}>{t.nm||tt("offen")}</b>{t.auto&&<span className="wm-car" title={tt("mit Fahrzeug")}>🚗</span>}</div>))}</div>
+                    <b className={t.nm&&t.farbe?"bst-nm-"+t.farbe:""}>{t.nm||tt("offen")}</b>{(t.auto||t.uk)&&<span className="wm-zusatz">{t.auto&&<span className="wm-car" title={tt("mit Fahrzeug")}>🚗</span>}{t.uk&&<span className={"wm-uk "+t.uk.ton} role="img" aria-label={t.uk.title} title={t.uk.title}>{t.uk.zeichen}</span>}</span>}</div>))}</div>
                 :<div className="wm-crew wm-crew-leer">{tt("Noch niemand eingeplant")}</div>}
               {/* Les puces ne portent aucune classe : la seule règle neuve de
                   cette session est celle du conteneur, et `design.klassen-
@@ -10910,7 +10910,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                       // Il est dit maintenant, en clair et en couleur.
                       +(stufe==="andere_baustelle"?` · ⚠ ${stufeText}`:"")
                       +(problem?` · ⚠ ${problem}`:"");})();
-                  return(<JosanWahl className="k2-in cell k2-in-uk"
+                  /* T7 23.10 : l état atteint le CADRE (classe → .jw-knopf, styles.js) et s écrit en clair (puce) */ const ua=ukPlanAnzeige(stufe,uh);return(<><JosanWahl className={"k2-in cell k2-in-uk"+(ua.klasse?" "+ua.klasse:"")}
                     style={{...(stufe&&stufe!=="nicht_notwendig"
                       ?{borderColor:HAUS_FARBE[stufe],boxShadow:stufe==="fehlt"?`0 0 0 1px ${HAUS_FARBE.fehlt}55`:undefined}
                       :{})}} disabled={nurLesen||!nmw||!dd}
@@ -10925,7 +10925,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                     }catch(err){toast(err.message,"err");}}}>
                     <option value="">{tt("—")}</option>
                     {unterkuenfte.map(u=><option key={u.id} value={u.id}>🏠 {u.name}</option>)}
-                  </JosanWahl>);})()}
+                  </JosanWahl>{ua.chip&&<span className={"wchip uk-chip "+ua.chip.ton} title={ua.chip.title}>{ua.chip.text}</span>}</>);})()}
                   {/* n°149 : la couleur ne suffit pas — elle disparaît à
                       l'impression et n'existe pas pour un daltonien. Le fait
                       se lit aussi en toutes lettres. */}
@@ -11974,7 +11974,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       zwillingLage={zwillingBlase&&week&&zwillingBlase.tag===week.tag?zwillingBlase:null}
       onDuplizieren={nurLesen?null:dupOeffnen} onSpuren={nurLesen?null:spurenOeffnen} onSoll={nurLesen?null:sollOeffnen}
       onLoeschen={nurLesen?null:(bi,nurZeile)=>{delB(bi,{nurZeile:!!nurZeile}).catch(e=>console.warn("[plan] loeschen",e));}}
-      vorwoche={vorwocheVon(data.weeks,week)} onVerschieben={nurLesen?null:zeileVerschiebenTun}/>
+      vorwoche={vorwocheVon(data.weeks,week)} onVerschieben={nurLesen?null:zeileVerschiebenTun} ukVon={(nm,dd,bAdr,bName)=>{const uh=maUnterkunftAm(unterkuenfte,nm,dd);return ukPlanAnzeige(hausStufeVon(nm,uh,bAdr,bName),uh).jeton;}}/>
     {sollBogen&&week.blocks[sollBogen.bi]&&(()=>{const bg=sollBogen;const b=week.blocks[bg.bi];
       const titel=clean((b.titles||[]).find(Boolean))||tt("Baustelle");
       const setZ=(i,patch)=>setSollBogen(x=>({...x,zeilen:x.zeilen.map((z,j)=>j===i?{...z,...patch}:z)}));

@@ -1,6 +1,8 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 23.10.2026 - TRAIN 7 lot unterkunft-sichtbar : la puce rouge de la cellule 🏠 (planAnzeige.js)
+    "Unterkunft fehlt": "Logement manquant",
     "J-30 · J-7": "J-30 · J-7",
     "J-30": "J-30",
     "J-7": "J-7",
@@ -13907,6 +13909,8 @@ export default {
     "Prüfungsschein für Hausfunktion angelegt": "Prüfungsschein créé pour une fonction maison",
   },
   "en": {
+    // 23.10.2026 - TRAIN 7 lot unterkunft-sichtbar : la puce rouge de la cellule 🏠 (planAnzeige.js)
+    "Unterkunft fehlt": "Accommodation missing",
     "J-30 · J-7": "J-30 · J-7",
     "J-30": "J-30",
     "J-7": "J-7",
@@ -27792,6 +27796,8 @@ export default {
     "Prüfungsschein für Hausfunktion angelegt": "Prüfungsschein created for a custom function",
   },
   "tr": {
+    // 23.10.2026 - TRAIN 7 lot unterkunft-sichtbar : la puce rouge de la cellule 🏠 (planAnzeige.js)
+    "Unterkunft fehlt": "Konaklama eksik",
     "J-30 · J-7": "J-30 · J-7",
     "J-30": "J-30",
     "J-7": "J-7",
@@ -41677,6 +41683,8 @@ export default {
     "Prüfungsschein für Hausfunktion angelegt": "Ev fonksiyonu için Prüfungsschein oluşturuldu",
   },
   "pl": {
+    // 23.10.2026 - TRAIN 7 lot unterkunft-sichtbar : la puce rouge de la cellule 🏠 (planAnzeige.js)
+    "Unterkunft fehlt": "Brak zakwaterowania",
     "J-30 · J-7": "J-30 · J-7",
     "J-30": "J-30",
     "J-7": "J-7",
@@ -55568,6 +55576,8 @@ export default {
     "Prüfungsschein für Hausfunktion angelegt": "Utworzono Prüfungsschein dla funkcji własnej",
   },
   "ro": {
+    // 23.10.2026 - TRAIN 7 lot unterkunft-sichtbar : la puce rouge de la cellule 🏠 (planAnzeige.js)
+    "Unterkunft fehlt": "Lipsește cazarea",
     "J-30 · J-7": "J-30 · J-7",
     "J-30": "J-30",
     "J-7": "J-7",
