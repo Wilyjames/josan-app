@@ -5938,3 +5938,81 @@ produit avec les têtes actuelles. Rien poussé, rien appliqué ; worktree
 détruit.
 
 **Essai cloud (korrektur-perf) : créneau rendu.**
+
+## 23.10, 06 h 43 UTC (réel) — S1-bureau : balayage JSON — INTERROMPU SUR GEL (mot de Wilfrid), rendu tel quel
+
+**Mandat reçu** : balayer `evidence/**/*.json` de `sim5/kampagne` (lecture
+seule) pour tout nom de personne HORS des cinq sujets du jeu (Alice/Benoit/
+Cem/Daria Muster, Elena Beispiel) accompagné d'une donnée d'absence/
+maladie/paie — nommer fichier + clé, rien effacer.
+
+**GEL reçu du coordinateur (mot de Wilfrid, peu d'usage restant)** : pousser
+ce qui est fait tel quel, puis m'arrêter. Ce qui suit est donc **partiel,
+pas un balayage complet des 286 fichiers**.
+
+**Méthode** : extraction automatique de tout motif « Prénom Nom » dans les
+286 fichiers `evidence/**/*.json`, filtrage du bruit d'intitulés d'écran
+(deux mots capitalisés qui ne sont pas un nom), puis lecture du contexte
+autour de chaque nom retenu pour juger s'il porte vraiment une donnée
+d'absence/maladie/paie (pas seulement une présence incidente dans un dump
+réseau brut).
+
+**CONFIRMÉS (4 fichiers, donnée d'absence/maladie/paie avérée)** :
+
+1. `evidence/chap3-journal/chap8-verlauf-bonus-2026-10-22T12-21-41-402Z.json`
+   — clé `s037_urlaub_verwaltung.dossier_texte` : texte verbatim
+   « Urlaubs-Dossier je Mitarbeiter — Antrag, Formular, Entscheidung /
+   **Abdel Rahman Karche** / Anspruch: — / Genommen: 0 / … ». Dossier de
+   congés nommé, hors jeu.
+2. `evidence/chap3-journal/chap3-reprise-droits-2026-10-22T12-12-18-524Z.json`
+   (et très probablement sa jumelle `chap3-reprise-droits-seule-…json`, même
+   contenu apparent, **pas encore confirmée faute de temps**) — file de
+   messages `dispo` brute : `{"typ":"au_fehlt","titel":"AU-Bescheinigung
+   seit zwei Wochen offen","text":"**Andrei Popescu**: 25.09.2026 –
+   25.09.2026 — seit über 14 Tagen ohne AU. Bitte klären.","ziel":{"view":
+   "abwesenheiten"}}` — AU-Bescheinigung = arrêt maladie. Donnée médicale
+   nommée, hors jeu, 24 occurrences dans ce seul fichier.
+3. `evidence/CATALOGUE-100SI-RELEVE/CATALOGUE-100SI-RELEVE-2026-10-22T12-07-39-044Z.json`
+   — konto `p-rolle-master`, `pathname:"/loehne"` (écran Lohn) — clé
+   `ecritures` : corps RPC bruts capturés sur l'écran de paie, contenant des
+   noms réels hors jeu (Camille Perrin, Andrei Popescu, Emre Kaya, Jonas
+   Weber, Kamil Nowak, Lukas Brandt, Oliver Grant, Reza Ansari, Salim
+   Hamdaoui, etc.) dans un contexte de paie.
+4. `evidence/S008-P03-konditionen-v2/RESULTATS.json` — konto `p-rolle-lohn`,
+   écran `/loehne` — clés `series_avant` / `series_apres_reload` :
+   littéralement `"Camille Perrin · Grundlohn 2"`, `"Léa Martin ·
+   Grundlohn 2"` — Grundlohn = taux de salaire de base, nommé, hors jeu.
+
+**IDENTIFIÉS MAIS CLASSIFICATION NON TERMINÉE (gel avant d'en juger la
+nature — ni confirmés absence/paie, ni écartés)** :
+
+- `evidence/M01-SCHICHT-FROID/` et `M01-SCHICHT-FROID-V2/*.json` — captures
+  `ecritures`/console contenant des tableaux d'affectation chantier
+  (« 400 ATWS BED », nom, poste) avec des noms hors jeu (Camille Perrin,
+  Lukas Brandt, …) — ressemble à une affectation de poste, pas clairement
+  de l'absence/paie.
+- `evidence/S029-S030-sans-nom/*.json` et
+  `evidence/chap14-explore/EXPLORE4-*.json` — très grande liste de noms hors
+  jeu (~100) liée à des textes « Prüfungsschein … (fehlt) » / « Aufenthaltstitel
+  und Arbeitserlaubnis (fehlt) » — qualifications/permis manquants, pas
+  clairement absence/maladie/paie au sens strict.
+- `evidence/chap6-7-25-creneau-chefin/creneau-chefin-…json` et les fichiers
+  `URGENCE-*` du même dossier — dump brut d'un sélecteur MITARBEITER-ANSICHT
+  (liste complète de noms hors jeu) sous le compte chefin — nature exacte
+  (paie/statistique vs. simple sélecteur) pas vérifiée.
+
+**ÉCARTÉ, DÉJÀ TRAITÉ** : `evidence/CRENEAU-UNTERKUNFT-22-10/PASSE-…json`
+porte sa propre note `ASSAINI_22_10` : un dump de noms réels y avait déjà
+été repéré et retiré le 22.10, avant tout commit/push — rien à signaler ici,
+ce n'est pas une fuite actuelle.
+
+**Rien n'a été effacé** (mandat : nommer seulement). Le reste des 286
+fichiers n'a pas été passé en revue au-delà du filtre automatique
+ci-dessus.
+
+**S1-bureau : balayage JSON — 4 fichiers confirmés (+ 3 non classés,
+balayage incomplet, arrêté sur GEL coordinateur).**
+
+---
+
+**S1-bureau : GEL reçu et respecté — je m'arrête ici.**
