@@ -262,5 +262,185 @@
     "gate_sweep_apres_les_deux": "679 portes, gruen 4245, rot 0, ohne 3224, ohneTor 68 — identique a avant, registre `src/diagnose/gate-sweep.json` non touche d'un octet.",
     "preuve": "fix/DEUX-ROUGES-A-MOI.md",
     "pour_LN_Statistik_et_S1_bureau_qui_mesureront_a_l_ecran": "LE BALISAGE DE CE BLOC A CHANGE avec le correctif ① : le conteneur `<div className=\"st-seaue\">` n'existe plus, c'est un fragment. RIEN ne s'y accrochait (verifie : aucun banc, aucune sonde d'ecran, aucun selecteur ne nomme `st-seaue` — seuls mes propres documents). Par quoi prendre le bloc : chaque seau est une ligne `.hint` portant 💠 puis le libelle traduit, et la phrase d'explication est une `.hint.muted`. Les trois libelles sont au dictionnaire dans les cinq langues : « Bezahlte Abwesenheiten (ohne Baustelle) », « Mindestlohn-Aufstockung (ohne Baustelle) » et « Bezahlt, aber keiner Baustelle zugeordnet — im Unternehmens-Gesamt, in keiner Baustellen-Marge. ». SI VOUS VOULEZ UNE ANCRE DE CLASSE, je la pose en un mot : `hint st-seaue` sur chaque ligne passe le banc `design.klassen-existieren` sans rien inventer, puisqu'il ne juge que les classes SEULES sur leur element et tient pour legitime un modificateur pose a cote d'une classe definie. Je ne l'ai PAS posee de moi-meme : personne ne l'a demandee, et construire pour un besoin non enonce n'est pas mon role."
+  },
+  "A17_au_banc_le_null_euro_d_octobre": {
+    "demande": "la coordination (23.10, 02:24Z) : reproduire au banc, hors ligne, le calcul A17 sur la forme des donnees des 5 sujets, pour trancher entre CALCUL FAUX et DONNEE ABSENTE.",
+    "verdict": "DONNEE ABSENTE — le mois mesure (octobre) ne porte aucune ecriture financiere, par construction de la fixture. CALCUL FAUX est EXCLU par mesure : en novembre, l'euro tombe au centime sur l'oracle.",
+    "banc": "src/modules/lohn/__tests__/sim5-a17-nachweis-null-euro-im-oktober.test.js — 7/7 vert, oracle lu tel quel, aucun code de production touche. Voisins rejoues : src/modules/lohn = 166 fichiers, 1797 tests verts.",
+    "ce_que_Lohn_peut_lire_sans_nouvelle_connexion": "0,00 € AVEC la phrase du n°138 -> taux manquant ; 0,00 € SANS la phrase -> mois sans heure facturable, zero exact. Condition : `n.lohnkosten.grundlohn.stunden > 0 && !n.lohnkosten.gesamt`.",
+    "garde_fou": "NE PAS refaire SOLL-RECALCUL.json contre l'etat actuel : il decrit novembre, pas octobre. Le regenerer detruirait l'oracle de la mesure a venir.",
+    "preuve": "fix/A17-NULL-EURO-OCTOBRE.md"
+  },
+  "NULL_OHNE_IST": {
+    "verdict": "L'ECART NE SE REPRODUIT PAS. Sans aucune Istzeit, le Nachweis paie LE PLAN (160,00 € pour 8 h a 20,00 €/h), pas zero — `istEinsatz` retombe sur la Schicht (lib/lohn.js l.753-761) et `NachweisTab.jsx` ne filtre rien.",
+    "ce_qui_met_a_zero": "un statut qui ne paie pas (storniert, w.lohn false) ; une ligne sans minutes ; aucune ligne du mois ; des heures sans taux — ce dernier cas etant DEJA dit par l'ecran (n°138).",
+    "plancher_8h": "REGLE CITEE (fix/FEATURE-ISTZEITEN-VOLET4-PLANCHER.md, ordre 22.10 15 h 05) : la journee compte par ses MINUTES PAYEES, et la regle est datee au 22.10. Elle ne couvre PAS « journee au plan sans Istzeit ». AUCUN PLANCHER APPLIQUE, et c'est dit.",
+    "pourquoi_pas_la_phrase": "Un message faux est pire qu'un silence, et cinq langues sur un message faux c'est cinq fois la meme erreur. La phrase est prete, par cause, des que la cause est tranchee.",
+    "decision_qui_n_est_pas_a_moi": "Apres ISTZEIT_PFLICHT_AB (2026-09-01), faut-il encore payer sur le plan quand le releve obligatoire manque ? Doctrine du lot Istzeiten.",
+    "banc": "src/modules/lohn/__tests__/sim5-null-ohne-ist-was-wirklich-null-macht.test.js — 7/7 vert",
+    "preuve": "fix/NULL-OHNE-IST.md"
+  },
+  "cause_du_zero_sur_pieces": {
+    "etape": "cause du zero A17 par sujet, sur les pieces du rendu de Lohn (9982955d7) — rendu",
+    "mois_a_l_ecran": "octobre 2026 (piece : ist/paie-uez-a17-clause143-creneau-lohn-3.json)",
+    "mois_a_l_oracle": "novembre 2026 — la trouvaille de Lohn (a1515cc38) CONFIRMEE, avec les citations de la fixture ; c'etait deja mon verdict en 0c0cbd4a4",
+    "ecarte_par_mesure": [
+      "CALCUL FAUX (banc : 17 600 ct au centime)",
+      "ISTZEIT ABSENTE comme cause du zero (banc : elle fait payer le plan, 160,00 €)"
+    ],
+    "verdict_par_sujet": "identique pour les cinq : l'une de ces trois — ligne sans minutes, statut non payant, ou ligne de categorie et non `einsatz`. NON DISCRIMINABLE sur les pieces existantes : le contenu brut (Std., statut, als) de l'unique ligne d'octobre n'a jamais ete capture, Lohn le dit lui-meme.",
+    "champ_unique_qui_tranche": "les `Std.`, le statut et la colonne `als` de l'unique ligne d'octobre, plus la presence du texte « Kein Stundensatz hinterlegt … » a l'ecran — une seule lecture sur le panneau deja ouvert",
+    "deux_corrections_posees": [
+      "le MECANISME invoque par Lohn (« aucune Istzeit => einsatzStd=0 ») est faux : `istEinsatz` (lib/lohn.js l.753-761) retombe sur `e.net`, les minutes du PLAN. Sa conclusion tient, son mecanisme non.",
+      "MON propre rapport : l'absence de mention de la phrase du n°138 n'etait pas une preuve de son absence — la recherche du texte etait « actuellement absente du script ». Inference retiree dans fix/A17-NULL-EURO-OCTOBRE.md."
+    ],
+    "correctif_d_ecran": "RETIRE (`git revert 3c627ae95`) : la principale a retire l'ABW et pose « aucun message n'est pose tant que la cause du zero n'est pas lue » ; son message etait en file AVANT mon push. nachweis.js revenu a 1373 lignes, cinq cles i18n retirees, NachweisTab.jsx intact. La mesure reste, dans deux bancs verts.",
+    "bancs": "src/modules/lohn/__tests__/sim5-a17-nachweis-null-euro-im-oktober.test.js (7/7) et sim5-null-ohne-ist-was-wirklich-null-macht.test.js (7/7) — Test Files 2 passed, Tests 14 passed apres le revert",
+    "preuves": "fix/CAUSE-DU-ZERO-SUR-PIECES.md, fix/A17-NULL-EURO-OCTOBRE.md, fix/NULL-OHNE-IST.md, ROUTAGE.jsonl ligne 56"
+  },
+  "provenance_1a1": {
+    "etape": "« Istzeit fehlt » repose en 1:1 — rendu pour le train 4",
+    "branche": "sim5/provenance-1a1, partie de origin/sim5/train-3-compo (a751e1457)",
+    "doctrine": "FERMEE par Wilfrid : sans Istzeit la journee se paie sur le plan, AVEC l'avertissement. Le calcul ne bouge pas d'un centime.",
+    "mon_erreur_corrigee": "3c627ae95 INSERAIT 41 lignes dans NachweisTab.jsx, cite par numero de ligne 202 fois dans docs/AUTOPILOT/VT2609 (159 sur la seule l.309). « REMPLACER, JAMAIS INSERER » valait aussi pour cet ecran ; je n'avais verifie que nachweis.js.",
+    "forme": {
+      "fichier_neuf": "src/modules/lohn/components/IstzeitFehltHinweis.jsx, 61 lignes — le helper et le rendu",
+      "NachweisTab_jsx": "644 -> 644 : import en fin de la ligne 21, composant en fin de la ligne 464",
+      "nachweis_js": "1373 -> 1373 : deux lignes remplacees sur place (l.289, l.330)",
+      "i18n_auto_js": "69022 -> 69027, cinq langues le jour meme, 13265 cles par langue"
+    },
+    "ancres_verifiees_par_leur_acte": "l.309 `data-anker=\"lohn-nachweis-azk\"` et l.617 `data-anker=\"lohn-nachweis-azk-korrektur\"` — inchangees",
+    "rouge_d_abord": "⑧ ⑩ ⑪ ⑫ rouges (8 passed / 12) AVANT la pose ; 19/19 vert apres. Le rouge a d'abord emporte tout le describe : lecture du fichier neuf rendue tolerante pour qu'il redevienne specifique.",
+    "nouveaute_⑫": "le cas ⑫ garde l'invariant du fichier (645 elements, les deux ancres, la forme « en fin de ligne »), pas mon correctif. Les 202 citations ne se gardaient nulle part.",
+    "voisins": "lohn + durchfuehrung + u5-4 : 206 fichiers, 2327 tests, tout vert. n°337 : 25/25 vert sur la base ET avec ma cle (mesure des deux cotes).",
+    "non_joue": "la chaine complete (Gate Sweep, portes, kontrollen) — la chaine finale du train 3 tourne chez la coordination. Aucune classe CSS neuve : `hint`, celle du n°138.",
+    "preuves": "fix/PROVENANCE-1A1.md, evidence/PROVENANCE-1A1/*, ROUTAGE.jsonl derniere ligne"
+  },
+  "ln_garder": {
+    "etape": "(6) « LN garder » — rendu pour le train 4",
+    "aucune_spec_ecrite": "« LN garder » n'apparait nulle part dans docs/ : instruction appliquee telle quelle, mesure d'abord sur a751e1457, puis rouge d'abord.",
+    "ce_qui_existait_deja": "la marque `geplant` et les heures du plan ; la correction par `istEinsatz` des qu'un releve est exploitable ; Wortlaut 514 (avertir, jamais refuser) ; Wortlaut 410/452 (le plan qui bouge apres le depot). 4 cas verts.",
+    "le_trou": "la maison PROMET a l'ecran « Sobald die Sakra die Ist-Zeiten bestaetigt hat, stehen sie im Nachweis. » — et pour une piece DEJA DEPOSEE la promesse ne tient pas : STAND_QUELLE ignore l'arrivee d'un releve (3 sources), et la ligne figee ne porte ni `geplant` ni `marke`. Le LN garde, mais en silence.",
+    "pose": {
+      "src/modules/ln/planzeitStand.js": "neuf, 141 l. — `istNachAblage` et `istNachAblageHinweis`, purs",
+      "src/modules/ln/components/IstNachAblageHinweis.jsx": "neuf, 37 l. — le rendu seul",
+      "src/modules/ln/components/LnwVorbereitung.jsx": "527 -> 527 : l.44 l'import, l.447 le composant, en fin de ligne existante",
+      "src/i18n.auto.js": "69027 -> 69047 : 4 cles x 5 langues, 13269 cles par langue"
+    },
+    "piece_la_plus_forte_du_1a1": "ANKER-LECTEUR-V3-TABLE.json stocke `\"lnw.planzeiten@...LnwVorbereitung.jsx:444\"` — l'ancre porte son NUMERO DE LIGNE dans sa cle. Inserer une ligne perime des entrees de table, en silence. Trouve en verifiant mon ancre neuve (qui, elle, n'est pas a enregistrer : le generateur dit « pas une porte »).",
+    "banc": "sim5-ln-garder-die-planzeiten-die-niemand-nachzog.test.js — 16/16 vert ; rouge d'abord 7 failed | 7 passed ; deux instruments a MOI corriges en route",
+    "voisins": "src/modules/ln au complet + n°337 : 65 fichiers, 1033 tests, tout vert",
+    "a_trancher_et_pas_a_moi": "une 4e source `ist` dans STAND_QUELLE (`src/lib/lnwStand.js`, 0 citation par ligne) serait le remede le plus propre, mais elle est hors de mon mandat et y verser un releve sans sa source ferait dire a l'ecran que le Wochenplan a change — ce serait FAUX.",
+    "preuves": "fix/LN-GARDER.md, evidence/LN-GARDER/*, ROUTAGE.jsonl derniere ligne"
+  },
+  "relecture_tolerance_kraftstoff": {
+    "etape": "relecture de bcdf94f76 (sim5/korrektur-kraftstoff-a8) — LECTURE SEULE, rien corrige",
+    "trouvailles": 7,
+    "le_coeur_est_bon": "une seule valeur, une seule cle de cache, une seule porte ; Verlauf complet (qui/quand/vorher/nachher) ; cinq langues 5/5 ; banc qui REND l'ecran ; refus motive a l'ecran",
+    "le_fait_le_plus_utile": "suite rejouee AU COMMIT : 88 fichiers, 991 tests, tout vert — aucune des sept trouvailles ne rougit nulle part",
+    "liste": [
+      "① 1:1 rompu : VerbrauchWoche.jsx 246->223 (1453 citations), KraftstoffLeitstand.jsx 126->138 (519)",
+      "② l'ecran promet au PRESENT la Freigabe automatique, que le commit lui-meme dit etre le volet SUIVANT — en cinq langues",
+      "③ et pour la poser, une phrase VRAIE a ete supprimee (la ligne au Pruefassistenten du Lohn, verifiee encore vraie)",
+      "④ le scenario enregistre kfv-r3 devient injouable : l'ancre d'ecriture n'existe plus, l'autre est un div en lecture seule",
+      "⑤ le rouge d'abord etait un rouge de CHARGEMENT, et le cas ③ du banc VERROUILLE la phrase fausse de ②",
+      "⑥ le refus qui atteint le toast parle de la Freigabe et non de la tolerance, et il est traduit 0/5 — PREEXISTANT, pas une regression",
+      "⑦ le Verlauf est complet mais `logEreignis` n'est pas protege, contre l'idiome ecrit de la maison"
+    ],
+    "deux_hypotheses_a_moi_refutees": "le repli silencieux sur 20 % pendant le chargement (refute : `bereit` exige regelnQ.isSuccess) ; « → Einstellungen » non traduit (refute : la cle est `Einstellungen`, 5 fois — mon sondage cherchait la mauvaise chaine)",
+    "note_de_contexte": "plausibilitaet.js:27 `toleranzBeleg: 0.1`, figee de fait, MAIS autre comparaison (verse vs prouve) — pas une seconde valeur de la meme regle",
+    "preuves": "fix/RELECTURE-TOLERANCE-KRAFTSTOFF.md, evidence/RELECTURE-TOLERANCE/mesures.txt, ROUTAGE.jsonl derniere ligne"
+  },
+  "schulung_verwaltung_mesuree": {
+    "etape": "Schulung cote Verwaltung — MESURE en lecture seule sur origin/sim5/kampagne (ordre Wilfrid §0 bis, 780b40e76)",
+    "trous": 5,
+    "suite_de_reference": "src/modules/verwaltung : 75 fichiers, 946 tests, tout vert — les cinq trous sont des trous d'EXIGENCE, pas des regressions",
+    "reponses_aux_trois_questions": {
+      "modification": "OUI (s.id -> alt -> fusion -> map), et l'avis part aussi sur une modification",
+      "annulation": "NON — porte distincte schulungLoeschen, et une TROISIEME schulungWiederherstellen. TROIS portes a brancher, pas une.",
+      "cle_dans_schulungsSperren": "oui pour toute Schulung DATEE, jour par jour, deux graphies ramenees a une verite, periode a l'envers refusee, suppression qui demenage en Papierkorb. NON sans date (trou ⑤).",
+      "gruppenschulung_etoile": "OUI, couverte dans QUATRE lecteurs : schulungsSperren l.745, inSchulung l.801 (nominative d'abord, n°425), kommendeSchulungen l.825 (decision 19), et l'avis (ma:* + morceau `alle`)"
+    },
+    "les_cinq_trous": [
+      "① schulungLoeschen ne previent PERSONNE — spure seulement, alors que l'ordre nomme l'annulation",
+      "② schulungWiederherstellen previent dispo:verwaltung, pas l'homme, alors qu'il RE-VERROUILLE ses journees (son propre commentaire le dit)",
+      "③ ni LIEU ni HEURE dans le modele — l'ordre exige « la date, le lieu et l'intitule » ; baustelle est l'imputation du cout, pas un lieu",
+      "④ l'emetteur ne voit JAMAIS si l'avis est parti — melde avale l'erreur et ne rend rien (ici le try/catch est juste, c'est LE RETOUR qui manque)",
+      "⑤ une Schulung SANS DATE s'enregistre depuis l'ecran : aucun verrou, aucun avis, aucun push — mais elle s'affiche et elle coute"
+    ],
+    "deja_la_et_non_compte_comme_trou": "l'avis au MA (creation ET modification, garde de repetition, textTeile, ziel profil) ; le PUSH (pushSpiegeln, notifications/repository.js:1615 et 1640) ; l'ecran qui annonce deja la regle de non-planifiabilite",
+    "trois_hypotheses_a_moi_refutees": "le Mitarbeiter oublie (l'ecran NOMME le cas vide) ; le push manquant (pushSpiegeln) ; la demi-journee (la maison porte une DUREE, pas une heure — le repli « sinon la journee » de l'ordre est exactement le code)",
+    "limite_de_perimetre_dite": "l'exigence (2), la serrure du plan, ne vit pas dans modules/verwaltung mais dans darfEingeplantWerden / abwesenheit / App.jsx / einsatzsteuerung. Je n'affirme pas que toutes les portes d'ecriture du plan passent par la.",
+    "preuves": "fix/SCHULUNG-COTE-VERWALTUNG-MESUREE.md, evidence/SCHULUNG-VERWALTUNG/mesures.txt, ROUTAGE.jsonl derniere ligne"
+  },
+  "stundenprotag_zero": {
+    "etape": "decision deleguee : `stundenProTag: 0` est une saisie, pas une absence — rendu pour le train 4",
+    "le_trou": "nachweis.js l.1183 `+s.stundenProTag || stundenProTag` : `||` ne distingue pas 0 de rien, donc une formation saisie a 0 h/jour se payait 8 h (le defaut de kategorienAusDaten, l.1153)",
+    "ce_n_est_pas_une_ambiguite_de_la_maison": "la PORTE autorise 0 (verwaltung/logic.js:700-701, borne `>= 0`, n°469 « entre RIEN et vingt-quatre heures ») et le MAGASIN distingue vide de zero (verwaltung/repository.js:1798, `null` vs `0`, « saisie = ce que la formation dure, et la paie la suit »). Les deux producteurs tiennent la difference ; le consommateur la perdait.",
+    "le_remede": "le test DU MAGASIN repris tel quel, plus `Number.isFinite` : une seule question posee une fois, et pas un troisieme dialecte de « vide »",
+    "pourquoi_Number_isFinite": "l'ancien `||` etait juste PAR ACCIDENT sur \"\" et sur une saisie non numerique ; un remede naif aurait rendu 0 pour \"\" et NaN pour \"abc\". Les gardes ⑤ et ⑥ etaient VERTES AVANT — c'est ce qu'il fallait prouver.",
+    "interaction_verifiee": "le plancher de 8 h ne peut PAS rattraper une journee UP a 0 h : nachweis.js:640 ne filtre que `art === \"einsatz\"`, et la regle ecrite dit « categories et Buero n'entrent pas ». Aucune division par les heures d'une categorie non plus.",
+    "rouge_d_abord": "① ⑦ ⑧ ⑨ rouges (4 failed | 6 passed), puis 10/10 vert",
+    "le_1a1": "nachweis.js 1373 -> 1373 ; cite 149 fois par ligne dans docs, dont 20 fois la seule l.211 ; cas ⑩ qui relit les trois lignes les plus citees",
+    "aucune_langue": "le correctif change un nombre d'heures, il ne pose aucun texte",
+    "note": "acb92faff (le rapport de Lohn) n'est joignable depuis aucune de mes branches : verifie sur la source primaire, et son constat se confirme mot pour mot",
+    "preuves": "fix/STUNDENPROTAG-ZERO.md, evidence/STUNDENPROTAG-ZERO/rouge-et-vert.txt, ROUTAGE.jsonl derniere ligne",
+    "voisins": "suite voisine REVENUE VERTE apres le commit : src/modules/lohn + verwaltung + durchfuehrung = 285 fichiers, 3333 tests, tout vert. Ce sont les CONSOMMATEURS de kategorienAusDaten et les DEUX PRODUCTEURS du champ. La reserve posee dans a0a535e20 est levee : aucune journee de categorie ailleurs ne comptait sur le 8 h que `||` posait."
+  },
+  "schulung_verwaltung_rendue": {
+    "etape": "decision deleguee : les CINQ trous de ma mesure e8e323d2d, bouches — rendu pour le train 4",
+    "les_cinq_remedes": [
+      "① `schulungAbgesagtNotif` — l'annulation previent enfin l'homme, avec thema, date, lieu et motif",
+      "② `schulungZurueckNotif` — le retour previent l'homme ET LE BUREAU GARDE SON AVIS (je n'ai pas deplace une cloche, j'en ai ajoute une)",
+      "③ champ `ort` FACULTATIF, porte jusqu'a l'avis comme jeton traduisible `{t:\"Ort\"}` ; un lieu vide ne pose RIEN (ni magasin, ni morceau d'avis)",
+      "④ `melde` rend `{ok, grund}` — ou `null` quand il n'y avait rien a envoyer ; les TROIS portes le remontent ; l'ecran le dit",
+      "⑤ `schulungFehler` refuse une Schulung sans date, et le motif DIT LA CONSEQUENCE au lieu de reciter la regle"
+    ],
+    "le_1a1_mesure_contre_la_base": "repository.js 3900 -> 3900 (2605 citations), VerwaltungBereich.jsx 3113 -> 3113 (6291), logic.js 1472 -> 1472 (85), notifications/ereignisse.js 2081 -> 2081 (67) et ZERO ligne de diff. numstat : 10/10, 4/4, 1/1 — autant d'ajoutees que de retirees = remplacement sur place. Le neuf vit dans schulungAvis.js (119 l.) et SchulungOrtFeld.jsx (32 l.). Cas ⑫ : il MESURE les quatre nombres.",
+    "pourquoi_une_enveloppe_et_pas_une_reecriture": "`schulungAngekuendigtMitOrt` enveloppe `schulungAngekuendigtNotif` : l'annonce existante garde son texte, son `an`, son `typ` et ses 67 citations ; le lieu s'ajoute en morceaux derriere.",
+    "ecrit_mais_pas_previenu": "a l'echec de la cloche L'ECRITURE TIENT (cas ⑦) et l'ecran dit « ⚠ Schulung gespeichert — Hinweis an den Mitarbeiter ist nicht rausgegangen » au niveau `warn` et NON `err` : la Schulung EST ecrite. Pas d'avis rendu (rappel idempotent `clientRequestId`) = rien a dire, le `✓` reste.",
+    "non_construit_et_ecrit": "L'HEURE d'une Schulung : trouvee manquante par ma mesure, mais l'ordre nomme « la date, le lieu et l'intitule » — pas l'heure. Trou laisse OUVERT ET ECRIT (§2 et §8 du document), pas referme en silence. La serrure du plan reste hors perimetre, comme deja dit.",
+    "les_cinq_fixtures_datees": "3 rouges, 5 lignes, 3 fichiers : agenten-axe-r07-a11:53 (nomme le COUT NEGATIF, que mon refus de date devancait), logic.test.js:259 et :261, repository.test.js:118 et :120. Ajouter une date n'affaiblit aucune assertion : elle la rend ATTEIGNABLE, et mes cas ⑨ ⑩ prouvent le refus. Chaque ligne porte un commentaire date. Mon grep en craignait une dizaine ; la mesure en a trouve cinq.",
+    "ce_que_j_ai_casse_et_qui_etait_de_moi": "MON BANC FUYAIT : `notifications/repository.js` garde son backend demo dans un `let demoStore` de MODULE (l.71), hors de MEM — les avis d'un cas comptaient dans le suivant (3 annulations pour 1, 4 annonces pour 1). La maison exporte `_resetDemo()` pour cela ; mon beforeEach ne l'appelait pas. Plus deux rouges de forme : un `\\n` qui avait ajoute une ligne a repository.js, et ma correction de ce `\\n` qui a echoue sur sa propre assertion (`.strip()` compare a une chaine non strippee). Attrapes en comparant `wc -l` A LA BASE.",
+    "une_hypothese_a_moi_refutee": "`\"Thema ist Pflicht\"`, le motif VOISIN du mien dans la meme fonction, n'est traduit 0 FOIS SUR 5. Trou anterieur a ce lot, non bouche ici, mais ecrit pour qui prendra l'i18n.",
+    "i18n": "i18n.auto.js 69046 -> 69071 (+25, 0 retiree), 13274 cles dans chacune des cinq langues. « Ort » etait deja 5/5. Cas ⑬.",
+    "banc": "sim5-schulung-avis-ort-und-datum.test.js — 14/14 vert. Rouge d'abord 10/3, les 3 verts etant les ACQUIS (⑩ ⑪ ⑫). Cas ⑭ : le cablage de l'ecran, et il dit lui-meme qu'il prouve le cablage et pas le pixel.",
+    "voisins": "src/modules/verwaltung : 80 fichiers, 1018 tests, TOUT VERT. RESERVE : la suite complete tourne au moment du commit ; son resultat sera rapporte dans un commit suivant, vert ou rouge.",
+    "preuves": "fix/SCHULUNG-VERWALTUNG-RENDUE.md, evidence/SCHULUNG-RENDUE/mesures.txt, ROUTAGE.jsonl derniere ligne"
+  },
+  "kraftstoff_reprise_relue": {
+    "etape": "reprise 4743e0e79 relue en lecture seule : 4 de mes 7 points tenus, 3 non tenus",
+    "tenus": "② la promesse au present est devenue vraie (korrekturBrauchtHand lit LA MEME valeur ; dans la tolerance, pas de geste de plus ; hors tolerance, une main) ; ③ la phrase vraie est revenue (VerbrauchWoche.jsx:104) ; ⑤ resolu par ② — le banc ne verrouille plus un mensonge ; ⑦ le Verlauf est best-effort, avec la reference ln/repository.js:34 que je citais",
+    "non_tenus": "① le 1:1 ; ④ le scenario enregistre ; ⑥ le motif de refus 0/5 (preexistant, imputation inchangee)",
+    "le_fait_le_plus_utile": "« restaure 1:1 (246/246) » est vrai de la LONGUEUR et faux des NUMEROS DE LIGNE : 5 entrees de table d'ancres decalees (631 citations) + 1 ancre disparue (131) = 762. Les deux hunks de VerbrauchWoche se compensent en NOMBRE (+8 l.71, -8 l.89) et deplacent quand meme ce qui est entre eux. KraftstoffLeitstand 126 -> 138 -> 139 : UNE LIGNE PIRE qu'au commit relu.",
+    "leur_position_que_je_soutiens": "ils refusent le padding — « fabriquer un remplacement en supprimant du code existant aurait casse la fonctionnalite ou rendu le code obscur ». C'est juste. Le remede pour un fichier qui doit GRANDIR n'est pas le coussin : c'est la table d'ancres mise a jour, par l'outil.",
+    "un_nombre_contredit": "ils ecrivent KraftstoffAnfrage.jsx « 910 -> 959 » : mesure 925 / 925 / 959 / 967, aucune paire ne donne cela. bcdf94f76 NE TOUCHAIT PAS ce fichier, il etait donc CORRECTEMENT hors de mes 7 points ; mais le commit « 1:1 rendue » lui ajoute 8 lignes, sur le fichier LE PLUS CITE des trois (1117 citations, l.471 x164).",
+    "une_erreur_de_moi_ecrite": "ma premiere requete sur le motif de refus cherchait la chaine AVEC un point final que la source ne porte pas : 0/5 pour la mauvaise raison. Refait sur la chaine exacte, le 0/5 se confirme — mais il ne se confirmait pas quand je l'ai cru. 2e fois dans ce dossier ; la 1re etait une fausse trouvaille.",
+    "lecture_seule": "git show sur leur branche, SANS la sortir. Leur suite non rejouee, et je le dis.",
+    "preuves": "fix/RELECTURE-TOLERANCE-KRAFTSTOFF-REPRISE.md, evidence/KRAFTSTOFF-REPRISE/mesures.txt, ROUTAGE.jsonl derniere ligne"
+  },
+  "suite_complete_six_rouges": {
+    "etape": "la suite COMPLETE jouee a c010089bc : six rouges, chacun tranche par contrefactuel sur c042973c0",
+    "de_moi_et_corrige": "audit-schirm-rendu ⑨ : trois ecrans muets A MOI jamais declares — IstzeitFehltHinweis (456df84a0), IstNachAblageHinweis (f6ab31974) et SchulungOrtFeld. POUSSES SANS QUE JE VOIE LE ROUGE : ce banc vit hors du perimetre que chaque lot rejouait. Nommes avec leur raison, 188/188. Les onze lignes citees du fichier sont identiques a l'octet pres.",
+    "de_moi_mais_a_la_chaine": "lauf4/liens.test.js ⑧ : deux liens inter-modules NEUFS (schulungLoeschen -> kv:state:notifv2, tabelle:notifications), voulus par l'ordre. L'artefact est « fonction de l'arbre entier et non du lot : la chaine tourne une fois par train, chez le poseur ». Non reecrit — mais PROUVE : le recalcul EN MEMOIRE montre qu'un geste existant ouvre les CINQ liens, donc la prochaine course passe au vert.",
+    "pas_de_moi": "leser-anker-poser ⑬, m4-rejeu-des-presumes, wortlaut-507, agenten-11-09-rezepte : rouges sur la base aussi. Mon effet exact sur ⑬ est dit quand meme : +1 ancre de production (2364 -> 2365).",
+    "deux_erreurs_de_mesure_de_moi": "(a) +2 ancres annoncees au lieu de +1 : avec `grep -rh` le filtre `__tests__` s'appliquait au texte et non au chemin. (b) le message de ⑨ annoncait « vingt-cinq » pour 33 entrees — corrige, avec la raison sur place.",
+    "la_course_n_a_rendu_aucun_total": "ARRETEE par moi pour liberer le pas delegue : elle n'a jamais imprime son `Test Files` final, et je n'affirme AUCUN total vert. Ses artefacts a moitie ecrits ont ete RENDUS a l'etat de 90292ae48 plutot que gardes.",
+    "preuves": "fix/SUITE-COMPLETE-SIX-ROUGES.md, ROUTAGE.jsonl"
+  },
+  "schulung_suites_lot_c": {
+    "etape": "les quatre suites de la relecture du lot C (62de2be1a) : ①②④⑤ — rendu 06e30e0db",
+    "⑤_une_correction_de_MOI": "ma garde de date etait TROP STRICTE : « Als bezahlt markieren » renvoie `{...s}` d'un ancien sans date, et je le refusais. Le lot C a raison. Defaut que MON PROPRE BANC ne pouvait pas voir : il creait tout PAR LA PORTE, donc tout avec une date. Regle : la date est exigee du NEUF ou quand von/bis/datum CHANGENT — effacer EST un changement, donc refuse.",
+    "la_paire_⑥+⑦": "elle epingle la regle ; un seul des deux se satisferait d'une regle fausse. Et ⑦ etait VERT AVANT le correctif, pour la mauvaise raison : ecrit comme tel dans le banc, ④ aussi.",
+    "①_l_ecran_aux_quatre_endroits": "l.1529 (deja), l.1553+1557, l.1683, l.1721 — chacun 1:1 ; les trois derniers JETAIENT le retour. Le mot est ecrit UNE FOIS (`avisWeg`, `AVIS_WEG_TEXT`) au lieu de quatre copies (n°275).",
+    "RueckwegKnopf_pas_touche": "choix MESURE : cite 18 fois (19 depuis que mon dossier le cite, et je le dis), utilise par le SEUL VerwaltungBereich (donc l'etendre serait permis), MAIS les toasts S'EMPILENT (App.jsx:1210) — donc l'appelant peut dire l'avis tombe sans changer son contrat. ZERO ligne de diff, mieux qu'un 1:1. `warn` et jamais `err`.",
+    "②_le_plat_porte_le_lieu": "le plat sert au push et aux exports, les morceaux a la cloche. L'annonce le portait dans les deux ; l'annulation et le retour seulement dans les morceaux. Trois formes mesurees, aucun separateur orphelin.",
+    "④_la_liste": "le lieu DANS la cellule de la date — pas de colonne neuve : la maison l'a deja tranche (« S23 — une huitieme colonne ne tiendrait pas dans 360 px »).",
+    "③": "acceptee telle quelle, et ce tour n'ajoute AUCUNE ligne d'i18n : zero diff.",
+    "le_1a1": "3900/1472/3113 inchanges ; RueckwegKnopf.jsx et notifications/ereignisse.js a ZERO diff. Cas ⑪.",
+    "trois_assertions_a_moi_perimees": "elles visaient une FORME que mon correctif a amelioree. Realignees sur l'ACTE, avec contre-assertions, et chacune rougit encore si le retour etait jete, si l'avertissement passait en `err` ou si l'ecran se taisait.",
+    "rouge_d_abord": "6 echecs / 5 reussites, puis 11/11 — 25/25 avec le banc du 1er tour",
+    "voisins": "verwaltung 81/1029 VERT ; notifications + lohn + ln 272/3331 VERT",
+    "preuves": "fix/SCHULUNG-SUITES-LOT-C.md, evidence/SCHULUNG-LOT-C/mesures.txt"
   }
 }

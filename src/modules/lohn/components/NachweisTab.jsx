@@ -18,7 +18,7 @@ import { queryClient } from "../../../data/queryClient.js";
 import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.js";
 // n°71 : les jours Büro VALIDÉS remontent dans le Nachweis.
 import { bueroRepository } from "../buero.js";
-import { nachweisMonat, kategorienAusDaten, azkVormonatAuto, azkJournalFuer, azkMerkKey, azkMerkSchreiben, ohneEigenenSollFuer, istBueroKategorie, nachweisAufteilung } from "../nachweis.js";
+import { nachweisMonat, kategorienAusDaten, azkVormonatAuto, azkJournalFuer, azkMerkKey, azkMerkSchreiben, ohneEigenenSollFuer, istBueroKategorie, nachweisAufteilung } from "../nachweis.js"; import IstzeitFehltHinweis from "./IstzeitFehltHinweis.jsx"; // ABW-NULL-OHNE-IST-01 — pose EN FIN DE LIGNE : ce fichier est cite par numero de ligne dans docs/AUTOPILOT/VT2609 (159 citations sur la seule l.309), rien ne doit se decaler
 // 22.10, ordre de Wilfrid (23 h) : la porte du réglage manuel de l'AZK.
 import { azkKorrekturRepository, azkKorrekturenFuer, AZK_KORREKTUR_KEY } from "../azk.js";
 // BEFUND LNS-005 : l'étiquette de la ligne VMA vit à UN endroit — le PDF et cet
@@ -461,7 +461,7 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
                     cela quand il lui manque un contrat. Le Lohn se taisait.
                     ============================================================ */}
                 {n.lohnkosten.grundlohn.stunden > 0 && !n.lohnkosten.gesamt &&
-                  <div className="hint">{tt("Kein Stundensatz hinterlegt — die Stunden stehen, der Lohn rechnet erst, wenn der Grundlohn (Stundenlöhne) gesetzt ist.")}</div>}
+                  <div className="hint">{tt("Kein Stundensatz hinterlegt — die Stunden stehen, der Lohn rechnet erst, wenn der Grundlohn (Stundenlöhne) gesetzt ist.")}</div>}<IstzeitFehltHinweis n={n} />{/* ABW-NULL-OHNE-IST-01 — la provenance, a cote du n°138 ; EN FIN DE LIGNE, pour la meme raison */}
                 {/* ============================================================
                     UPDATE 1 · 29.09.2026 (clause 219) — LA RÈGLE DE LA
                     COMBINAISON, SUR LE NACHWEIS.

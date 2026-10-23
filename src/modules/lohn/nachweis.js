@@ -286,7 +286,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     // le plan sinon. Toute la ligne (plage, pause, heures, Zuschläge, VMA) se
     // bâtit sur LUI : une heure qui n'a pas été travaillée ne s'imprime pas,
     // et une fenêtre de nuit qu'on n'a pas atteinte ne se majore pas.
-    const { e: eff } = istEinsatz(e, karte.istFuer(e));
+    const { e: eff, ist: aufIst } = istEinsatz(e, karte.istFuer(e)); // `ist` etait JETE : l'ecran ne pouvait pas savoir que l'euro reposait sur le plan (ABW-NULL-OHNE-IST-01)
     // 29.09.2026 — WORTLAUT 229 : le code sous lequel la paie compte est celui
     // de la PREMIÈRE fonction, quelle que soit l'écriture (« 300 SAS »,
     // « 300 SAS / 250 BE », « SAS/BE », « 302 SAS/BE ») : `abrechnungsCode`.
@@ -327,7 +327,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
       // « gültig ab » garde l'ancien — elle s'imprime, elle ne se verse pas.
       vmaZahlt: vmaTagesSatz(eff.net, vma) > 0
         && vmaRegelAm(sd, d).modus === "auszahlung",
-      ausfall: /Ausfall/.test(e.wirk.label || ""), // documentée comme telle, jamais comme prestation
+      aufIst, ausfall: /Ausfall/.test(e.wirk.label || ""), // documentée comme telle, jamais comme prestation
     });
   }
   // ---------- …plus les catégories sans code (UP, Krank, Urlaub, Feiertag) ----------
@@ -1180,7 +1180,7 @@ export function kategorienAusDaten({ monat, ma, antraege = [], schulungen = [], 
   }
   for (const s of schulungen) {
     if (s.mitarbeiterId !== (ma && ma.id)) continue;
-    jeTag(s.von, s.bis, (iso) => out.push({ datum: iso, kuerzel: "UP", stunden: +s.stundenProTag || stundenProTag }));
+    jeTag(s.von, s.bis, (iso) => out.push({ datum: iso, kuerzel: "UP", stunden: s.stundenProTag == null || String(s.stundenProTag).trim() === "" || !Number.isFinite(+s.stundenProTag) ? stundenProTag : +s.stundenProTag })); // 23.10 : `||` avalait un 0 SAISI (paye 8 h) ; le magasin distingue vide de zero (verwaltung/repository.js l.1798) et la porte autorise 0 (verwaltung/logic.js l.700) — ce test est le LEUR, repris tel quel ; `Number.isFinite` garde le repli NaN que l ancien `||` avait par accident
   }
   // ── DÉFAUT n°272 (19.08) — LE FÉRIÉ NE SE PAIE QU'AU TRAVAIL RÉELLEMENT FAIT.
   //  Wortlaut 152, correction de Wilfrid, qui PRIME sur le défaut de la grille

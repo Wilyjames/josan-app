@@ -691,9 +691,9 @@ export function dokumentTypFehler(t, vorhandene = []) {
 // ============================================================
 //  2) Ausbildung / Schulungen (§2.5) — kosten → Statistiker (P7)
 // ============================================================
-export function schulungFehler(s) {
+export function schulungFehler(s, alt = null) { // 23.10 (lot C ⑤) : `alt` = l'enregistrement DEJA en magasin, ou null pour du neuf. Second argument OPTIONNEL : l'unique appelant reel est repository.js:1765, et `schulungFehler(x)` garde exactement le sens d'avant pour qui ne le passe pas (du neuf).
   const x = s || {};
-  if (!clean(x.thema)) return "Thema ist Pflicht";
+  if (!clean(x.thema)) return "Thema ist Pflicht"; const datumGleich = (k) => clean(x[k]) === clean((alt || {})[k]); if (!clean(x.von) && !clean(x.datum) && (!alt || !(datumGleich("von") && datumGleich("bis") && datumGleich("datum")))) return "Datum ist Pflicht — ohne Datum sperrt die Schulung keinen Tag und niemand wird benachrichtigt"; // 23.10, trou ⑤ de ma mesure : SEUL `thema` etait exige. ET MA GARDE ETAIT TROP STRICTE (relecture lot C) : elle refusait « Als bezahlt markieren » sur un enregistrement ANCIEN sans date, qui renvoie `{ ...s }` a la porte. La date n'est donc exigee que du NEUF (`!alt`) ou quand von/bis/datum CHANGENT — effacer une date EST un changement, et reste refuse.
   if (x.kosten != null && String(x.kosten) !== "" && !(+x.kosten >= 0)) return "Kosten dürfen nicht negativ sein";
   // n°469 : une journée de formation dure entre rien et vingt-quatre heures.
   // Vide reste permis : c'est « la journée du contrat ».

@@ -19,7 +19,7 @@ import { clean, euro, prozent } from "../../../lib/format.js";
 import { prepFile, saveFile, getFile, downloadDataUrl } from "../../../lib/files.js";
 import { sGet, ausstehendeSchreibungen } from "../../../lib/storage.js";
 import { useFuhrpark } from "../../fuhrpark/hooks.js";
-import { useVerwaltung } from "../hooks.js"; import { medizinischZugriffMeldung } from "../meldungen.js"; import { werWort } from "../../datencenter/hausWorte.js";
+import { useVerwaltung } from "../hooks.js"; import { medizinischZugriffMeldung } from "../meldungen.js"; import { werWort } from "../../datencenter/hausWorte.js"; import SchulungOrtFeld from "./SchulungOrtFeld.jsx"; import { avisWeg, AVIS_WEG_TEXT } from "../schulungAvis.js";
 // 04.09.2026, ronde 7 — le bouton de retour (motif obligatoire) et la liste
 // des rôles qui l'obtiennent, LUE à côté de la porte qu'elle garde plutôt que
 // recopiée ici (modèle `EINSATZ_FREIGABE_ROLLEN` de la ronde 6).
@@ -1519,14 +1519,14 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
   const speichern = async () => {
     const vorher = stempelNehmen();
     try {
-      await vw.schulungSpeichern({ ...form, kosten: zahl(form.kosten), clientRequestId: schulRuf() });
+      const gespeichert = await vw.schulungSpeichern({ ...form, kosten: zahl(form.kosten), clientRequestId: schulRuf() });
       // …ET LA SAISIE RETENUE NE DIT PLUS « gespeichert » (S41). Une écriture
       // restée dans la file n'a rien écrit : elle partira, et l'écran le dit au
       // lieu de promettre un coût déjà compté. Même mot que `speichernDok`.
       const wort = zurueckgehalten(vorher);
       if (wort) { toast && toast("⛔ " + wort, "err"); return; }
       schulRufRef.current = null;
-      toast && toast("✓ " + tt("Schulung gespeichert"));
+      const weg = avisWeg(gespeichert); toast && toast(weg ? "⚠ " + tt("Schulung gespeichert") + " — " + tt(AVIS_WEG_TEXT) : "✓ " + tt("Schulung gespeichert"), weg ? "warn" : ""); // 23.10 : l'avis au MA est un SECOND effet — ecrit mais pas previenu, l'ecran le dit ; `warn` et non `err` : la Schulung EST ecrite. Pas d'avis rendu (rappel idempotent) = rien a dire. Le mot vient de `avisWeg`/`AVIS_WEG_TEXT` (lot C ①) : quatre endroits, une seule question.
       setForm(null);
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
@@ -1550,11 +1550,11 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
     // l'utilisateur. Et une écriture RETENUE affichait « entfernt » pour une
     // formation toujours là, avec son coût toujours compté.
     const vorher = stempelNehmen();
-    try { await vw.schulungLoeschen(id, { grund: (a.text || "").trim(), akteur }); }
+    let weg = false; try { weg = avisWeg(await vw.schulungLoeschen(id, { grund: (a.text || "").trim(), akteur })); } // 23.10 (lot C ①) : le retour de la porte etait JETE. Une formation annulee dont l'avis est tombe laissait l'homme croire qu'il est prevenu.
     catch (e) { toast && toast(tt(e.message), "err"); return; }
     const wort = zurueckgehalten(vorher);
     if (wort) { toast && toast("⛔ " + wort, "err"); return; }
-    toast && toast(tt("Schulung entfernt — im Papierkorb"));
+    toast && toast(tt("Schulung entfernt — im Papierkorb")); if (weg) toast && toast("⚠ " + tt(AVIS_WEG_TEXT), "warn"); // 23.10 (lot C ①) : apres le mot de succes, pas a sa place — le retrait A EU LIEU, seule la cloche est tombee. Les toasts s'empilent (App.jsx:1210), donc l'avertissement ne masque rien et n'est pas masque.
   };
 
   return (
@@ -1595,7 +1595,7 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
               <label className="lbl">{tt("Von")} *
                 <DatumFeld className="inp" value={form.von || form.datum || ""} onChange={(e) => setForm({ ...form, von: e.target.value })} /></label>
               <label className="lbl">{tt("Bis")}
-                <DatumFeld className="inp" value={form.bis || ""} onChange={(e) => setForm({ ...form, bis: e.target.value })} /></label>
+                <DatumFeld className="inp" value={form.bis || ""} onChange={(e) => setForm({ ...form, bis: e.target.value })} /></label><SchulungOrtFeld form={form} setForm={setForm} />
               {/* 12.10.2026 · n°469 — LES HEURES D'UNE JOURNÉE DE FORMATION.
                   Une Schulung était une période sans durée : le Nachweis
                   lisait un `stundenProTag` que rien n'écrivait, et payait
@@ -1670,7 +1670,7 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
                   <td className="b" data-lbl={tt("Thema")}>🎓 {s.thema}{s.notiz ? <span className="kf-item-g"> · {s.notiz}</span> : ""}</td>
                   {/* n°218 : un id sans nom se dit — comme la Baustelle disparue. */}
                   <td data-lbl={tt("Mitarbeiter")}>{s.maName ? s.maName + (s.maFehlt ? " · " + tt("nicht mehr vorhanden") : "") : tt("alle")}</td>
-                  <td className="kos-datum" data-lbl={tt("Zeitraum (von – bis)")}>{tag(von)} – {tag(bis)}</td>
+                  <td className="kos-datum" data-lbl={tt("Zeitraum (von – bis)")}>{tag(von)} – {tag(bis)}{s.ort ? <span className="kf-item-g"> · 📍 {s.ort}</span> : ""}</td>{/* 23.10 (lot C ④) : le lieu se lit DANS la cellule de la date — « la date, le lieu et l'intitule » voyagent ensemble dans l'avis, ils se lisent ensemble ici. Pas de huitieme colonne : la maison l'a deja tranche a la ligne du dessous. */}
                   <td data-lbl={tt("Status")}><span className={"kf-chip " + (phase === tt("läuft — MA nicht planbar") ? "orange" : "grau")}>{phase}</span></td>
                   {/* S23 — l'imputation se lit DANS la cellule d'argent : une
                       huitième colonne ne tiendrait pas dans 360 px. */}
@@ -1680,7 +1680,7 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
                   <td data-lbl={tt("Bezahlt")}>{s.bezahlt === "bezahlt"
                     ? <span className="kf-chip gruen">✓ {tt("bezahlt")}</span>
                     : <button className="btn-ghost sm no-print" title={tt("Als bezahlt markieren")}
-                        onClick={async () => { try { await vw.schulungSpeichern({ ...s, bezahlt: "bezahlt" }); toast && toast(tt("Schulung als bezahlt markiert ✓")); } catch (e) { toast && toast(tt(e.message), "err"); } }}>
+                        onClick={async () => { try { const r = await vw.schulungSpeichern({ ...s, bezahlt: "bezahlt" }); toast && toast(tt("Schulung als bezahlt markiert ✓")); if (avisWeg(r)) toast && toast("⚠ " + tt(AVIS_WEG_TEXT), "warn"); } catch (e) { toast && toast(tt(e.message), "err"); } }}>
                         ⏳ {tt("offen — bezahlt?")}</button>}</td>
                   <td className="no-print"><button className="linkbtn" data-anker="verwaltung.schulung-bearbeiten" data-id={s.id} onClick={() => formSetzen({ ...s, kosten: s.kosten })}>✎</button> <button className="linkbtn" data-anker="verwaltung.schulung-loeschen" data-id={s.id} onClick={() => loeschen(s.id)}>🗑</button></td>
                 </tr>);
@@ -1718,7 +1718,7 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
                       okLabel="Wiederherstellen"
                       erfolg="Schulung wiederhergestellt — im Verlauf dokumentiert"
                       toast={toast}
-                      onGrund={(g) => vw.schulungWiederherstellen({ id: s.id, grund: g, akteur, drole: rolle })} />
+                      onGrund={async (g) => { if (avisWeg(await vw.schulungWiederherstellen({ id: s.id, grund: g, akteur, drole: rolle }))) toast && toast("⚠ " + tt(AVIS_WEG_TEXT), "warn"); }} /> {/* 23.10 (lot C ①) : `RueckwegKnopf` n'est PAS touche — il est cite 18 fois par ligne et son contrat reste le sien. C'est l'appelant qui dit l'avis tombe ; le composant garde son toast de succes, et les deux s'empilent. */}
                   </div>
                   <div className="kf-item-z">
                     <span>{tag(s.von)} – {tag(s.bis || s.von)}</span>

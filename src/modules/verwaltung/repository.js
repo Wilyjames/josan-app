@@ -42,7 +42,7 @@ import { normCodes } from "../../lib/funktionsliste.js";
 // ici : la Verwaltung décide, la cloche formule. (`notificationsRepository`
 // est déjà importé plus bas dans ce même fichier — une seconde déclaration
 // du même nom casse le module entier ; corrigé le 05.09 pendant S22.)
-import { schulungAngekuendigtNotif } from "../notifications/ereignisse.js";
+import { schulungAngekuendigtNotif } from "../notifications/ereignisse.js"; import { schulungAngekuendigtMitOrt, schulungAbgesagtNotif, schulungZurueckNotif } from "./schulungAvis.js"; // 23.10 : les avis d annulation et de retour, et le lieu — dans un fichier NEUF, ce fichier etant cite 2605 fois par numero de ligne
 
 /** Trace best-effort (Bloc 2, mission 48) — jamais bloquante. */
 async function spure(e) {
@@ -51,11 +51,11 @@ async function spure(e) {
 }
 
 /** Notification best-effort — une cloche muette ne fait JAMAIS échouer
- *  l'action métier (miroir de `melde` chez antraege). */
+ *  l'action métier (miroir de `melde` chez antraege). */ /** 23.10 — ET ELLE REND LE SORT DE L AVIS. Le try/catch etait JUSTE (un avis muet ne doit jamais faire echouer l inscription) ; ce qui manquait, c est le RETOUR : l emetteur ne pouvait pas savoir si l avis etait parti. Rend `{ ok, grund }`, ou `null` quand il n y avait rien a envoyer. */
 async function melde(n) {
-  if (!n) return;
-  try { await notificationsRepository.sende(n); }
-  catch (e) { console.warn("[verwaltung] notification", e); }
+  if (!n) return null;
+  try { await notificationsRepository.sende(n); return { ok: true, grund: null }; }
+  catch (e) { console.warn("[verwaltung] notification", e); return { ok: false, grund: (e && e.message) || "unbekannt" }; }
 }
 
 /** Les Nachweise (« Dokumente & Scheine ») que ZertPflege et le Mitarbeiter
@@ -1762,7 +1762,7 @@ const kv = {
   // ---------- Schulungen ----------
   async schulungSpeichern(s) {
     const S = norm(await sGet(VERWALTUNG_KEY, null));
-    const fehler = schulungFehler(s);
+    const fehler = schulungFehler(s, s.id && S.schulungen.find((x) => x && x.id === s.id)); // 23.10 (lot C ⑤) : `S` est deja lu a la ligne du dessus, donc l'ancien se trouve ICI sans rien deplacer. Le `alt` de la l.1833 reste le sien (verrou du mois, fusion) : deux lectures du meme tableau, aucune seconde autorite.
     if (fehler) throw new Error(fehler);
     // 17.09.2026 (Gate Sweep ④) — une Schulung porte son coût (`kosten`) : il
     // appartient au mois de sa date, et un mois clos ne le reprend plus.
@@ -1800,7 +1800,7 @@ const kv = {
       // n°72 : le statut de paiement se vérifie — offen tant que personne
       // n'a confirmé le règlement.
       bezahlt: s.bezahlt === "bezahlt" || s.bezahlt === true ? "bezahlt" : "offen",
-      notiz: clean(s.notiz) || null,
+      notiz: clean(s.notiz) || null, ort: clean(s.ort) || null, // 23.10, ordre §0 bis : l avis doit porter « la date, LE LIEU et l intitule ». Facultatif, et des blancs valent une absence — comme `notiz` juste a cote.
     };
     // 15.10.2026 · D-IDEM, forme (a) tranchée par Wilfrid le 14.10.2026 — UNE
     //  FORMATION ENVOYÉE DEUX FOIS EST UNE SEULE FORMATION.
@@ -1881,8 +1881,8 @@ const kv = {
     // d'origine quand rien du message n'a bougé — passer la fiche à
     // « bezahlt » ne refait donc sonner personne, tandis qu'une période
     // DÉPLACÉE, elle, prévient à nouveau : c'est le même fait, changé.
-    await melde(schulungAngekuendigtNotif(neu));
-    return neu;
+    const avis = await melde(schulungAngekuendigtMitOrt(neu)); // 23.10 : `schulungAngekuendigtNotif` n est pas reecrite — elle est ENVELOPPEE pour y ajouter le lieu (schulungAvis.js)
+    return { ...neu, avis }; // 23.10 : l emetteur voit si l avis est parti (ou pourquoi pas). `felder` etant un litteral explicite, ce champ ne retourne JAMAIS au magasin.
   },
 
   // ------------------------------------------------------------
@@ -1928,7 +1928,7 @@ const kv = {
       vorher: alt ? alt.thema : null, nachher: null, grund: g,
       details: alt ? { thema: alt.thema, von: alt.von, kosten: alt.kosten,
         papierkorb: true } : null });
-    return { id };
+    const avis = await melde(schulungAbgesagtNotif(alt, g)); return { id, avis }; // 23.10, trou ① de ma mesure : l annulation ne prevenait PERSONNE, alors que l ordre la nomme expressement
   },
 
   /** 04.09.2026, ronde 7 — LE RETOUR DE LA SCHULUNG (et de son coût).
@@ -1966,7 +1966,7 @@ const kv = {
         text: (neu.thema || "") + " · " + g, ziel: { view: "schulungen" } });
     } catch (err) { console.warn("[verwaltung] Glocke Schulung-Rückweg", err); }
     try { queryClient.invalidateQueries({ queryKey: ["verwaltung"] }); } catch { /* hors React */ }
-    return neu;
+    const avis = await melde(schulungZurueckNotif(neu, g)); return { ...neu, avis }; // 23.10, trou ② : la cloche du bureau (ci-dessus) reste, et l HOMME est prevenu lui aussi — ses journees se referment
   },
 
   // ---------- Urlaub-Verwaltung (par MA) ----------

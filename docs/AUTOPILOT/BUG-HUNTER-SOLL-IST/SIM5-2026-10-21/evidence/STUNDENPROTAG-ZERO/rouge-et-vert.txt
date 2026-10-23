@@ -1,0 +1,86 @@
+# stundenProTag 0 — ROUGE D'ABORD, puis VERT
+
+## AVANT le correctif — le trou rougit, et LES SIX GARDES SONT DEJA VERTES
+     × ① LE TROU : une duree saisie a 0 h/jour ne doit pas se payer la journee du contrat
+     × ⑦ une saisie en TEXTE numerique est une duree — le magasin en ecrit
+     × ⑧ `kategorienVerlauf` herite du meme jugement — il delegue, il ne recopie pas
+     × ⑨ LA MAISON DISTINGUE DEJA LES DEUX CAS — prouve sur ses deux producteurs
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 6 passed (10)
+
+  AssertionError: 0 saisi vaut 0 — c'est ce que la formation dure: expected 8 to be +0
+  AssertionError: « 0 » est un zero saisi: expected 8 to be +0
+  AssertionError: et son 0 a survecu au passage: expected 8 to be +0
+  AssertionError: et plus jamais le `||` qui avalait le zero: expected ... not to contain
+                  '+s.stundenProTag || stundenProTag'
+
+# Les gardes ⑤ (chaine vide) et ⑥ (saisie non numerique) etaient VERTES AVANT :
+# c'est exactement ce qu'il fallait prouver, parce qu'un remede naif les casse.
+
+## APRES le correctif
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+
+## LA LIGNE, AVANT ET APRES — UNE POUR UNE
+avant  (nachweis.js:1183)
+  jeTag(s.von, s.bis, (iso) => out.push({ datum: iso, kuerzel: "UP", stunden: +s.stundenProTag || stundenProTag }));
+apres
+  jeTag(s.von, s.bis, (iso) => out.push({ datum: iso, kuerzel: "UP", stunden: s.stundenProTag == null || String(s.stundenProTag).trim() === "" || !Number.isFinite(+s.stundenProTag) ? stundenProTag : +s.stundenProTag })); // ...
+
+  nachweis.js : 1373 lignes AVANT, 1373 APRES
+  citations par numero de ligne dans docs/ : 149, dont 20 sur la SEULE l.211
+
+## LA TABLE QUI JUSTIFIE `Number.isFinite` — l'ancien `||` etait juste PAR ACCIDENT
+  saisie      ancien (+s || 8)    remede NAIF (== null ? 8 : +s)    remede POSE
+  0           8        FAUX       0        juste                    0      juste
+  ""          8        juste      0        FAUX                     8      juste
+  "   "       8        juste      0        FAUX                     8      juste
+  "abc"       8        juste      NaN      FAUX                     8      juste
+  null        8        juste      8        juste                    8      juste
+  absent      8        juste      8        juste                    8      juste
+  4 / "6"     4 / 6    juste      juste                             juste
+
+## LES DEUX PRODUCTEURS, CITES SUR LEUR SOURCE (le banc les lit, il ne les resume pas)
+  verwaltung/logic.js:700-701      !(+x.stundenProTag >= 0 && +x.stundenProTag <= 24)
+                                   -> la borne basse autorise ZERO
+                                   n°469 : « une journee de formation dure entre RIEN
+                                            et vingt-quatre heures »
+  verwaltung/repository.js:1798    stundenProTag: s.stundenProTag == null
+                                     || String(s.stundenProTag).trim() === "" ? null : +s.stundenProTag
+                                   -> `null` pour vide, `0` pour un zero saisi
+                                   commentaire : « Vide = la journee du contrat [...] ;
+                                            saisie = ce que la formation dure, ET LA PAIE LA SUIT. »
+
+## INTERACTION VERIFIEE PLUTOT QUE SUPPOSEE : LE PLANCHER DE 8 H
+  nachweis.js:640  mindestJeTag(zeilen.filter((z) => z.art === "einsatz") ...)
+  -> le plancher ne regarde QUE les lignes `einsatz`. Une ligne de categorie n'en
+     est pas une, donc une journee UP a 0 h n'est PAS rattrapee a 8 h.
+  et la regle ecrite dit la meme chose :
+     fix/FEATURE-ISTZEITEN-VOLET4-PLANCHER.md — « categories (Urlaub/Krank) et Buero
+     n'entrent pas »
+
+## AUCUNE DIVISION PAR LES HEURES D'UNE CATEGORIE
+  verifie : que des multiplications (heures x taux). 0 h donne donc 0 €, ce qui est
+  exactement ce qu'une formation de 0 h coute en paie.
+
+## AUCUN LIBELLE, DONC AUCUNE LANGUE
+  le correctif change un NOMBRE D'HEURES, il ne pose aucun texte : rien a traduire.
+
+## NOTE SUR LE COMMIT DE LOHN
+  acb92faff n'est joignable depuis AUCUNE de mes branches (git cat-file : « Not a
+  valid object name », apres fetch de kampagne et korrektur-kosten). Je n'ai donc
+  pas pu lire son rapport, et j'ai verifie la ligne sur la SOURCE PRIMAIRE au lieu
+  de reprendre un constat que je ne peux pas relire. Le constat se confirme mot
+  pour mot.
+
+## LA RESERVE DU COMMIT a0a535e20 EST LEVEE — la suite voisine est VERTE
+  src/modules/lohn + src/modules/verwaltung + src/modules/durchfuehrung
+  (les CONSOMMATEURS de kategorienAusDaten et les DEUX PRODUCTEURS du champ) :
+
+ Test Files  285 passed (285)
+      Tests  3333 passed (3333)
+
+  Le commit disait : « la suite voisine tournait encore au moment de ce commit
+  [...] si elle revele quoi que ce soit, c'est a moi ». Elle ne revele rien.
+  Aucune journee de categorie ailleurs ne comptait sur le 8 h que `||` posait.
