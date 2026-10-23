@@ -879,6 +879,25 @@ seulement rebasé.
 **Istzeiten : pré-scan T4 — 16 fichiers partagés, 12 chevauchements (37
 paires sur 66).**
 
+## Contrôle 1:1 indépendant — reprise O1 `0c3febb74` (étape coordinateur 05 h 01, 23.10)
+
+Contrôlé contre `0e2412f2c` (le parent sur sim5/korrektur-o1), au `diff -U0`,
+chaque hunk mesuré (plages avant/après) :
+
+- **`src/legacy/App.jsx`** — 17 hunks, **TOUS strictement 1:1** (N lignes
+  remplacées par N lignes, à : 525, 2421, 5233, 8723, 12201, 12254, 14339,
+  14345, 14426, 14528, 14569, 14575, 14583, 14611, 14662, 15446, 15622).
+  Aucun `@@ -N,0` (aucune insertion), aucun morceau déséquilibré : les
+  22 593 lignes du fichier gardent leur numéro, aucune citation LAUF-4 ne
+  bouge.
+- **`src/modules/schale/wochenziel.js`** — fichier **NEUF** (39 lignes,
+  `@@ -0,0 +1,39` est la naissance du fichier, pas une insertion dans un
+  fichier cité) : rien à décaler.
+- Les deux bancs du commit sont des tests (pas de lignes citées par
+  LAUF-4) ; hors périmètre du contrôle demandé.
+
+**Istzeiten : 1:1 O1 0c3febb74 — tenu.**
+
 ## Garde du départ
 
 La règle Uhrzeit (volet 5, 6772dc9c9) change le barème des re-confirmations :
