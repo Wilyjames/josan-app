@@ -4890,3 +4890,47 @@ jour sur `sim5/korrektur-perf` (`226fcbb98`).
 `elevated_session_untrusted_device` — trace ici.)
 
 **Essai cloud (korrektur-perf) : créneau rendu.**
+
+---
+
+**→ COORDINATEUR : Essai cloud : brouillon manifeste T4 rendu b67286342.**
+
+`fix/MANIFESTE-MIGRATIONS-TRAIN4-BROUILLON.md`, sur `sim5/korrektur-perf`,
+sur le modèle de `TRAIN-3/MANIFESTE-MIGRATIONS.md`.
+
+**Relevé** par `git diff --name-status` contre le **merge-base** de
+`d509bfd07` (un diff direct aurait montré à tort les migrations du train
+3 comme « supprimées » sur les branches qui ne les ont pas encore
+fusionnées) sur les dix branches dispatchées (`sim5/korrektur`, `-o1`,
+`-o3` à `-o8`, `-korrektur-perf`, `sim5/feature-istzeiten-zentral`) et,
+par prudence, sur les quatorze branches `sim5/korrektur-*` plus
+anciennes encore présentes au dépôt (`a16-stand`, `adresse-aus-text`,
+`chat-203`, `checkliste-a14`, `dokumentregel`, `harnais-navigieren`,
+`kosten`, `kraftstoff-a8`, `kraftstoff-ohne-auto`, `liens`,
+`plan-magazin-standard`, `r26`, `rechnungsausgang`, `s010`) — **zéro
+migration sur ces quatorze-là**, confirmé d'un train antérieur.
+
+**Résultat : exactement trois migrations neuves**, celles que le
+coordinateur avait nommées, rien de plus :
+1. `20261023002000` (O4, `glocke_senden` : plus de `quelle_id` inventé)
+2. `20261023030000` (korrektur-perf, index `text_pattern_ops`)
+3. `20261023040000` (korrektur-perf, garde `schreibrechte`)
+
+**Aucune dépendance d'ordre entre elles** (objets disjoints : la 1 touche
+`notifications`, les 2 et 3 touchent `app_state` mais par des objets
+différents — un index, un déclencheur à côté de l'existant). Toutes
+rejouables, mesuré par leurs auteurs. **Aucune ne touche un GRANT, une
+policy ni un droit de profil** — tableau détaillé par migration dans le
+brouillon, avec la mention explicite que la garde (T2, Istzeiten) a eu
+son `grant` superflu retiré avant cette mesure. Retour en arrière par
+migration (deux simples `drop`, un rejeu de la définition antérieure).
+Vérifié aussi : **zéro fonction Edge** à déployer avec ce train sur les
+dix branches dispatchées.
+
+Brouillon seulement — l'intégration et la version définitive restent au
+coordinateur, comme demandé.
+
+(tentative `send_message` : échec identique aux précédentes,
+`elevated_session_untrusted_device` — trace ici.)
+
+**Essai cloud (korrektur-perf) : créneau rendu.**
