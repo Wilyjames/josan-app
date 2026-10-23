@@ -1447,7 +1447,7 @@ const _vertraege = {
     // a 0 pour tous ses mois, et la dette deja planifiee cesse d'etre
     // reclamee. Un loyer ne s'efface pas parce qu'on ferme mal un contrat.
     const vFehler = vertragFehler({ ...v, bis: ende });
-    if (vFehler) throw new Error(vFehler);
+    if (vFehler) throw new Error(vFehler); for (const m of auszugMonate({ alt: v, ende })) await monatSperrePruefen(m, "Vertrag beenden"); // VERROU ABSENT 23.10 : cette porte ETEIGNAIT du loyer dans un mois clos sans rien demander, alors que sa jumelle wiederOeffnen (l.1412) refuse de le RALLUMER — le terme fait autorite sur le montant (n°253)
     // 04.09.2026, constructeur R7 : le terme d'AVANT est gardé sur la pièce —
     // sans lui, `wiederOeffnen` devrait deviner ce que la clôture a écrasé.
     const nv = { ...v, status: "Beendet", bis: ende, beendetVorherBis: v.bis || "" };

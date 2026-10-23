@@ -481,3 +481,57 @@ Sweep donne maintenant **deux** contrôles à cette ligne : `DOUBLE CLICK gruen
 * **Gate Sweep** : `CLOSED MONTH gruen 1258`, `DOUBLE CLICK gruen 1258`,
   `IDEMPOTENCE gruen 1247`, `AUDIT gruen 1265`, `GOOD ACTOR gruen 1338` ;
   `MISSING REASON` reste `ohne` avec son motif (la porte ne défait rien).
+
+---
+
+# PORTE ⑧ — `vertragBeenden` : la dernière asymétrie de la paire
+
+**O6 · 23.10.2026, 07 h 15.** Huitième porte.
+
+## Le loyer s'éteignait en silence — et sa jumelle refuse de le rallumer
+
+`unterkunftVertragRepository.beenden` (l.1438) écrit `status: "Beendet"` et
+`bis: ende` sans consulter **aucun** verrou. `vertragWiederOeffnen` (l.1412), si
+— et son en-tête écrit « **le loyer d'un mois clos ne se rallume pas en
+silence** ». Or il **s'éteignait** en silence. La même paire, les deux sens, deux
+règles.
+
+**La porte le dit elle-même**, l.1445-1448, à propos d'un garde de **forme** :
+
+> le TERME fait autorité sur le MONTANT depuis le n°253 : un contrat terminé
+> AVANT son propre début rend `monatsKostenAm` à 0 pour tous ses mois, et la
+> dette déjà planifiée cesse d'être réclamée. **Un loyer ne s'efface pas parce
+> qu'on ferme mal un contrat.**
+
+La même phrase vaut mot pour mot pour le verrou du **mois**, qui manquait.
+
+## Le correctif
+
+Le calcul est **celui de `freigeben` et de `zuordnungBeenden`**
+(`auszugMonate`) : même geste, même autorité de mot. **Aucune ligne n'est
+ajoutée** : la l.1450 porte une citation sur
+`if (vFehler) throw new Error(vFehler);` — cet acte reste **en tête** de sa
+ligne, le verrou vient derrière (`numstat 1 1`). Le Gate Sweep donne maintenant
+**deux** contrôles à cette ligne : `DOUBLE CLICK gruen 1450` **et**
+`CLOSED MONTH gruen 1450`.
+
+## Les mesures
+
+* **Rouge d'abord** : 4 rouges / 2 verts. La clause ② chiffre le dégât : avant le
+  correctif, `status` passe à `"Beendet"` **à travers un août clos**.
+* **Vert après** : **6/6**.
+* **Deux sondes, chacune avec son assertion d'applicabilité** : **A** (verrou
+  retiré) → ①②③④ rougissent ; **B** (verrou placé **avant** le garde de forme) →
+  **⑥ seule** rougit — la clause **fixe l'endroit** de l'appel.
+* **Voisinage** : module entier — **91 fichiers / 1 178 clauses / 0 rouge** ; les
+  **37 bancs hors module** qui nomment le Vertrag — **705 clauses / 0 rouge**.
+* **Gate Sweep** : `CLOSED MONTH 1450`, `DOUBLE CLICK 1450`, `STALE VERSION/CAS
+  1454`, `IDEMPOTENCE 1440`, `AUDIT 1455`, `GOOD ACTOR 1470` verts ;
+  `MISSING REASON` reste `ohne` avec son motif.
+
+## Les deux asymétries de paire sont fermées
+
+`zuordnungBeenden` ⇄ `zuordnungWiederOeffnen` et `vertragBeenden` ⇄
+`vertragWiederOeffnen` demandent désormais le verrou **dans les deux sens**.
+Restent du constat : `zuordnung.aendern`, `vertrag.aendern`, les deux `anlegen`,
+et **`belegen` — en attente de décision**.
