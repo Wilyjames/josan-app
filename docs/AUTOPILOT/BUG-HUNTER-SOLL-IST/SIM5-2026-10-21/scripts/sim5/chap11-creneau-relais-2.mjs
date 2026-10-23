@@ -24,8 +24,8 @@ async function main() {
       const idx = s.find((x) => /index-.*\.js/.test(x || ""));
       return idx ? idx.split("/").pop() : null;
     });
-    noter("build_servi", build_servi === "index-Bm9QYjqY.js", build_servi);
-    if (build_servi !== "index-Bm9QYjqY.js") { noter("ARRET", false, "build inattendu"); return; }
+    noter("build_servi", build_servi === "index-6_SYAMZ3.js", build_servi);
+    if (build_servi !== "index-6_SYAMZ3.js") { noter("ARRET", false, "build inattendu"); return; }
 
     await navigieren(page, "/fzprotokoll");
     await wiederholtPruefen(async () => {

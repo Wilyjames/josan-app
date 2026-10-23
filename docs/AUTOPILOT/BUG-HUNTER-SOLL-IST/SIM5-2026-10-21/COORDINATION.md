@@ -4121,6 +4121,24 @@ Chemin : `docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/ist/a17-sur-pieces-
 
 **Ce que le train 2 met en ligne :** les trois droits de Wilfrid (QM lit Urlaub ; QM → Tankanfragen encore sans la file, O1 train 3 ; Einsatzleiter lit Stammdaten, ecriture refusee, motif muet → O1), le Wochenplan qui ne perd plus une saisie sans un mot, le retour deja decide dit a l Einsatzleitung (banc), les ecritures muettes qui ne tiennent plus leur cle, l ecriture de semaine allegee (plan_woche en une requete, 1 984 ms a l ecran du staging), la serrure reseau des bancs, les artefacts LAUF 4 au niveau des droits. **Restes connus, routes :** refus muet des Stammdaten (O1), file Tank du QM (O1, train 3), RES-MUET a exercer a l ecran (S1-planung, au prochain creneau), ÜZ sans instance (Lohn cree une journee > 8 h), A17 Lohnkosten a 0,00 € sur le staging (Lohn rapproche ; zero reel = bloquant pour le train 3). Les lignes de mesure rejouent leurs chapitres sur la tete posee ; recharger une fois (Service Worker, 4 min).
 
+## 23.10, 02 h 25 UTC (réel) — Fuhrpark : prêt
+
+Préparation faite sur consigne du coordinateur (2e au relais normal, juste
+après Material) : `BUILD_ATTENDU` mis à `index-6_SYAMZ3.js` dans mes deux
+scripts de créneau (`chap11-creneau-relais.mjs`,
+`chap11-creneau-relais-2.mjs`, `kap-11-fuhrpark`), `node --check` propre sur
+les deux. Relu mon créneau `65c9c2549` (20 h 08, build précédent) : reste à
+rejouer sur le nouveau build — A12 (champ « Fahrer » dépôt papier, toujours
+absent au dernier test), ABW-FUHRPARK-03 (SIM5-VA « NIEMAND ZUGEORDNET »,
+dépend de `App.jsx:20415` côté O1, pas confirmé remplacé), ABW-FUHRPARK-02
+(overflow Übernahme/Rückgabe, 533 px mesurés, geste de signature Rückgabe
+toujours pas rejoué tant que le fix n'est pas confirmé servi) ; plus le
+balayage Soll jamais complété (Fahrzeuge/Protokolle/Schaden/Versicherung/
+Kfz-Kosten/Termine-TÜV sur VA/VB/VC, S057). Règle sujet-du-jeu (9129ea56c)
+appliquée avant tout geste d'écriture. Je ne me connecte pas avant
+l'ouverture explicite du tour.
+
+**Fuhrpark : prêt.**
 ## 23.10, 02 h 25 UTC (réel) — S1-bureau : contrôle du motif prêt (ABW-EINSATZLEITER-STAMM-REFUS-MUET)
 
 Sur demande du coordinateur : `scripts/sim5/controle-motif-refus-stammdaten-einsatzleiter.mjs`
@@ -4387,3 +4405,44 @@ transaction si besoin. Banc mis à jour avec le nouveau nom ; la clause
 « rejouable deux fois » porte maintenant sur ce que le lanceur jouera
 vraiment. 14/14 vert sur les trois fichiers du dossier
 (`sim5-korrektur-perf/`). `fix/KORREKTUR-PERF.md` à jour.
+
+## 23.10, 03 h 26 UTC (réel) — Fuhrpark : créneau rendu
+
+Tour ouvert par le coordinateur (« À TOI »), joué sur la tête posée du
+train 2. `build_servi` lu en premier, les deux fois : **`index-6_SYAMZ3.js`**
+— CONFORME. Mandat (liste de `65c9c2549`) : rejouer A12, ABW-FUHRPARK-02,
+ABW-FUHRPARK-03 sur le nouveau build. Deux connexions courtes (scripts
+`chap11-creneau-relais.mjs` puis `chap11-creneau-relais-2.mjs`), règle
+sujet-du-jeu appliquée (aucun sujet hors Alice/Benoit/Cem/Daria
+Muster/Elena Beispiel touché — ces trois mesures sont en lecture seule
+pure, aucune écriture tentée).
+
+**A12** (champ « Fahrer » au dépôt papier) : formulaire ouvert sur
+AB-VT 2608 (Fahrzeugpostfach) — champ TOUJOURS ABSENT. Capture
+élément-scopée seulement (jamais `fullPage`, correction de l'incident du
+tour précédent vérifiée en place), relue avant commit : propre, aucun nom
+hors des cinq employés du jeu.
+
+**ABW-FUHRPARK-03** : `/fzzuord` relu, SIM5-VA porte toujours « NIEMAND
+ZUGEORDNET ». Inchangé par rapport au tour précédent — cohérent, la ligne
+`App.jsx:20415` (routée à O1) n'était pas donnée comme posée.
+
+**ABW-FUHRPARK-02** : sonde géométrique pure (aucune écriture) sur le
+volet Übernahme de SIM5-VC — `overflowRisk=533px`, chiffres identiques au
+tour précédent. Le correctif `0c0729ded` n'est toujours pas servi. Geste
+de signature Rückgabe toujours pas rejoué (risque de perte silencieuse
+tant que le fix n'est pas confirmé servi).
+
+**Rien n'a tenu ou cédé à rejouer** : les trois écarts sont dans le même
+état qu'avant le train 2 — aucune régression, aucune correction détectée
+sur ce périmètre. Pas de requête réseau à signaler (aucune écriture
+tentée cette passe, contrairement au cas S1-planung évoqué par le
+coordinateur).
+
+Détail complet : `ist/kapitel-11.json` (`verif_creneau_relais_23-10-03h26utc`
+sur ABW-FUHRPARK-02/03 et `a12_fahrer_depot_papier`), `evidence/chap11-journal/
+creneau-relais.json`, `creneau-relais-2-sonde-abw02.json`, `evidence/
+creneau-relais-A12/01-formulaire-depot.png`. Déconnexion écrite, aucun
+navigateur résiduel.
+
+**Fuhrpark : créneau rendu.**
