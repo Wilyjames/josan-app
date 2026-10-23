@@ -3634,3 +3634,55 @@ Gardes : App.jsx **1 ligne remplacée par 1** ; eslint sans un mot ;
 `i18n.coverage` 10/10 ; collision/récupération **18/18** ;
 `interaktion.kollision-cas` **7/7** ; gate sweep **4267 grün · rot 0 ·
 ohne 3257 · ohneTor 68** — inchangé.
+
+
+## O1 : 1928 rendu — la raison remonte à l'appelant (23.10, 06 h 50)
+
+**J'ai lu la consigne avant d'agir** (`77162aeb3`, §0 bis, 23.10 06 h 16, après
+un `git fetch` — elle n'était pas dans mon clone) : « App.jsx:1928 **cesse de
+jeter la raison** (`console.warn` + `false` nu) — **la raison remonte à
+l'appelant**, remplacement 1:1 ».
+
+**Ce que « remonter » ne peut PAS vouloir dire, et je le prouve.** Le verdict
+de n°119 est un `Promise<boolean>`, et un consommateur le teste par sa
+**fausseté** — `modules/abwesenheit/components/AbwesenheitenView.jsx:365-368` :
+`const ok = await setAntraege(…); if (!ok) { setBusy(""); return; }`. Un objet
+`{ok:false, grund}` serait **vrai** : l'écriture refusée passerait pour tenue,
+et la trace, la notification et le message de succès partiraient quand même —
+le contraire exact du but. **Le contrat de retour ne bouge donc pas.**
+
+**Alors la raison remonte par le seul chemin que cette maison autorise, et il
+est écrit deux fois dans le fichier.** `zbFehlschlag` (`App.jsx:2049-2051`) :
+« le refus d'une porte : **l'écran reprend ce que le magasin porte VRAIMENT**,
+et la phrase de la porte est celle qu'on montre — jamais une phrase de la
+maison posée par-dessus, qui effacerait le motif ». Et n°460
+(`App.jsx:1943-1948`) : « **sans les deux lignes qui suivent**, la clé refusée
+restait fermée jusqu'au filet des deux minutes ». La branche non-collision fait
+désormais **les mêmes deux actes** que le chemin collision :
+`schreibMarkeVergessen(key)` puis la relecture ciblée `frischLesen.current({key})`.
+La phrase du refus, elle, était déjà partie au commit précédent (`2b34c7817`).
+
+**Mais jamais sur un tunnel** — et c'est la moitié qui m'aurait fait casser
+quelque chose. Un refus **définitif** (le serveur a dit non) et un **tunnel**
+(rien n'est revenu) ne se traitent pas pareil : la saisie du tunnel **part
+toute seule plus tard**, et reprendre la valeur du magasin l'effacerait de
+l'écran alors qu'elle **n'est pas perdue**. La distinction vient de l'autorité
+— `istVerweigert` (`src/lib/storage.js:13`, « un refus que le temps ne guérira
+pas … un 408/429 reste un réessaie, donc un tunnel ») — et **aucun code HTTP
+n'est écrit dans App.jsx** : la clause ⑩ l'interdit nommément (faute n°97).
+
+Mesure de l'autorité, au banc : 403 → définitif ; 429, 408 et 500 → réessaie.
+
+**Rouge d'abord, et revérifié sur la bonne branche** : geste retiré exprès → ⑨
+et ⑩ tombent, les dix autres restent vertes ; geste remis → **12/12**.
+
+**Et une correction à votre relevé de `52df8f6bb`** : sur App.jsx c'est **5
+lignes remplacées par 5**, pas 9 — `git show --numstat 52df8f6bb -- src/legacy/App.jsx`
+donne `5 5` (le `9 3` de ce commit est mon **banc de mesure**, pas App.jsx).
+Votre compte de lignes, lui, est juste : 22593 (`wc -l`), avant comme après.
+
+Gardes : App.jsx **2 lignes remplacées par 2** (la liste d'imports et la
+branche), 22593 lignes inchangées ; eslint sans un mot ; `i18n.coverage` 10/10 ;
+collision/récupération **18/18** ; `interaktion.kollision-cas` **7/7** ; gate
+sweep **4267 grün · rot 0 · ohne 3257 · ohneTor 68** — inchangé. Aucune clef
+i18n ajoutée.

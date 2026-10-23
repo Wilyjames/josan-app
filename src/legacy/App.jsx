@@ -84,7 +84,7 @@ import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren, u
 // 04.09.2026 — S86/S97 : `ausstehendeSchreibungen` / `ausstehendeFremdeKonten`
 // existaient depuis R24 et n'étaient importées par AUCUN écran de la Dispo :
 // la file hors ligne se DIT maintenant ici (compteur, déconnexion, comptes garés).
-import { istTeamModus, DEMO, setDemo, sGet, sSet, sSeriell, istKollision, modus, schreibFehlerText, ausstehendeSchreibungen, ausstehendeFremdeKonten, ausstandVerwerfen, verworfeneSchreibungen, schreibMarkeVergessen, ausstandWiederherstellen, aufSchreiben } from "../lib/storage.js";
+import { istTeamModus, DEMO, setDemo, sGet, sSet, sSeriell, istKollision, istVerweigert, modus, schreibFehlerText, ausstehendeSchreibungen, ausstehendeFremdeKonten, ausstandVerwerfen, verworfeneSchreibungen, schreibMarkeVergessen, ausstandWiederherstellen, aufSchreiben } from "../lib/storage.js";
 // 05.09.2026 · S97 — les phrases du conflit et de la file d'attente (module pur).
 // 28.09.2026 · n°461 (c) — `kollisionsMeldung` entre EN TÊTE de cette liste :
 // le banc S97 (agenten-konf2-S97, l. 207) épingle la fin de cette ligne mot
@@ -1925,7 +1925,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   },[]);
   const spiegelSchreiben=useCallback((key,v,opt)=>
     Promise.resolve(sSet(key,v)).then(()=>true).catch(e=>{
-      if(!istKollision(e)){console.warn("[storage]",key,e);if(!istProjektion(key)&&!e?.bereitsGemeldet)toast(kollisionsMeldung(key,schreibFehlerSatz(e,tt(schreibFehlerText(e))),opt&&opt.zeile),"err");return false;}
+      if(!istKollision(e)){console.warn("[storage]",key,e);if(!istProjektion(key)&&!e?.bereitsGemeldet)toast(kollisionsMeldung(key,schreibFehlerSatz(e,tt(schreibFehlerText(e))),opt&&opt.zeile),"err");if(!istProjektion(key)&&istVerweigert(e)){schreibMarkeVergessen(key);try{if(frischLesen.current)frischLesen.current({key});}catch{/* le filet des deux minutes reste */}}return false;}
       // n°461 (a) — une projection ne perd aucune saisie : elle se refait en
       // silence, et la personne n'apprend pas une perte qui n'existe pas.
       // Le `.catch` n'est pas décoratif : la réparation part sans être

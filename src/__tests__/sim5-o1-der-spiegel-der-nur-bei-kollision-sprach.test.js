@@ -49,9 +49,11 @@ import fs from "node:fs";
 import path from "node:path";
 import { PROJEKTIONEN, istProjektion } from "../lib/projektionen.js";
 import { schluesselText } from "../lib/kollisionsText.js";
+import { istVerweigert } from "../lib/storage.js";
 
 const APP = fs.readFileSync(path.resolve("src/legacy/App.jsx"), "utf8");
 const PROJ = fs.readFileSync(path.resolve("src/lib/projektionen.js"), "utf8");
+const ABW = fs.readFileSync(path.resolve("src/modules/abwesenheit/components/AbwesenheitenView.jsx"), "utf8");
 
 /** La branche « pas une collision » DU MIROIR, bornee par son accolade
  *  fermante — jamais une fenetre de taille fixe.
@@ -135,5 +137,46 @@ describe("le miroir dit AUSSI les refus qui ne sont pas des collisions", () => {
     const inconnue = schluesselText("state:zzz-unbekannt");
     expect(inconnue.text, "une clef inconnue se dit par elle-meme, jamais par un faux nom")
       .toBe("state:zzz-unbekannt");
+  });
+  it("⑧ LE CONTRAT DU VERDICT NE PEUT PAS PORTER LA RAISON — et je le prouve", () => {
+    //  « La raison remonte a l appelant » (consigne §0 bis, 23.10 06h16) ne peut
+    //  PAS vouloir dire « la valeur rendue porte la raison » : le verdict de
+    //  n°119 est un `Promise<boolean>`, et un consommateur le teste par sa
+    //  FAUSSETE. Un objet `{ok:false, grund}` serait VRAI, et l ecriture
+    //  refusee passerait pour tenue — le contraire exact du but.
+    expect(ABW, "le consommateur teste la faussete").toContain("const ok = await setAntraege(");
+    expect(ABW, "et il s arrete sur un faux").toContain("if (!ok) { setBusy(\"\"); return; }");
+    expect(brancheNichtKollision(), "donc la branche rend toujours un faux nu")
+      .toContain("return false;");
+  });
+
+  it("⑨ LA RAISON REMONTE PAR LE SEUL CHEMIN QUE CETTE MAISON AUTORISE", () => {
+    //  Doctrine ecrite deux fois dans le fichier : `zbFehlschlag` (App.jsx:2049
+    //  a 2051) « l ecran reprend ce que le magasin porte VRAIMENT, et la phrase
+    //  de la porte est celle qu on montre » ; et n°460 (App.jsx:1943 a 1948)
+    //  « sans les deux lignes qui suivent, la cle refusee restait fermee
+    //  jusqu au filet des deux minutes ». La branche non-collision doit donc
+    //  faire LES MEMES DEUX ACTES que le chemin collision.
+    const b = brancheNichtKollision();
+    expect(b, "la garde anti-echo lache prise").toContain("schreibMarkeVergessen(key)");
+    expect(b, "et la cle est relue, ciblee").toContain("frischLesen.current({key})");
+  });
+
+  it("⑩ MAIS JAMAIS SUR UN TUNNEL — une saisie en file ne s efface pas de l ecran", () => {
+    //  Un refus DEFINITIF (le serveur a dit non) et un TUNNEL (rien n est
+    //  revenu) ne se traitent pas pareil : la saisie du tunnel part toute
+    //  seule plus tard, et reprendre la valeur du magasin l effacerait de
+    //  l ecran alors qu elle n est PAS perdue. La distinction vient de
+    //  l autorite (`istVerweigert`, storage.js:13), jamais d une liste de
+    //  codes recopiee ici — faute n°97.
+    const b = brancheNichtKollision();
+    expect(b, "la distinction est LUE, pas refaite").toContain("istVerweigert(e)");
+    expect(/[^a-zA-Z]4\d\d[^a-zA-Z]/.test(b), "aucun code HTTP ecrit dans cette branche").toBe(false);
+    //  Et l autorite dit bien ce qu on croit : 403 est definitif, 408/429 et
+    //  500 sont des « reessaie ».
+    expect(istVerweigert({ status: 403 }), "403 : le serveur a dit non").toBe(true);
+    expect(istVerweigert({ status: 429 }), "429 : reessaie").toBe(false);
+    expect(istVerweigert({ status: 408 }), "408 : reessaie").toBe(false);
+    expect(istVerweigert({ status: 500 }), "500 : pas un refus de droit").toBe(false);
   });
 });

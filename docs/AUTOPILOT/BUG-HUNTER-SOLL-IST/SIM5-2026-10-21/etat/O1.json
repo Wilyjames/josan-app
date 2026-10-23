@@ -3,7 +3,7 @@
  "titre": "la coque",
  "modele": "claude-opus-5",
  "branche": "sim5/korrektur-o1",
- "maj_le": "2026-10-23 (06h35) · O1",
+ "maj_le": "2026-10-23 (06h50) · O1",
  "etat": "LOT X04 RENDU, POUSSE EN CINQ GESTES. L'ecart X04 prouve a l'ecran (ABW-X04-LOHNMONAT-LO-SETZEN) est corrige A LA CAUSE, et pas seulement au bouton que la mesure a clique : la cloture CENTRALE du mois entre dans la coque par l'autorite DEJA unique de la maison (ersterGesperrterMonat, src/lib/bugs947/monatsgarde.js), avec le mot du Wochenplan et le bouton qui le dit avant le clic. Le recensement demande par la coordination (10 h 40, « pas ce seul bouton ») est fait sur tout App.jsx : neuf chemins de la meme famille, CINQ fermes (le plus prouve, le plus large, le plus grave, le mieux justifie, et les trois qui visent une AUTRE semaine), QUATRE restent nommes avec leur ligne et leur recette, QUATRE sont routes hors perimetre. src/lib n'est pas touche. Rien n'est deploye, rien n'est relu a l'ecran : les deux appartiennent a d'autres.",
  "base": {
   "branche": "sim5/korrektur-o1",
@@ -147,7 +147,7 @@
   "lignes": "AuthGate.jsx, App.jsx, NavFaden.jsx et schale/gruppen.js gardent leur compte de lignes exact a chaque geste (numstat n pour n). gruppen.js est le premier de mes fichiers cite par le LAUF 4 par un numero de ligne INTERIEUR a une fonction (zeile 98, einheit gruppenSchreiben) : le compte de lignes ne suffisait pas, il a fallu que la l.98 porte encore l'ACTE cite.",
   "interdits": "aucun skip, aucun todo, aucune assertion affaiblie, aucun timeout hausse, aucun oracle ni registre regenere, aucune exemption du Gate Sweep, aucune migration, aucun compte staging, aucun navigateur, aucun deploiement"
  },
- "prochaine_action_exacte": "Rien en cours. Rendus ce tour : constat Schulung, styles 1:1, A16 prouve, clauses ⑥⑦, declencheur du plan mesure, plan vise par tag, miroir 1928. Reste nomme non corrige : les deux ecritures par position de MaterialView (App.jsx:15622, cliquet). En attente d autrui : befundAnsicht (logic.js:1180) chez O3, TORWACHE, FAKTEN-NACHFASSEN chez O6, preuve d ecran A4/SAP.",
+ "prochaine_action_exacte": "1928 rendu en entier (la parole au commit precedent, la remontee a l appelant dans celui-ci). Rien en cours. Reste nomme non corrige : les deux ecritures par position de MaterialView (App.jsx:15622, cliquet). En attente d autrui : befundAnsicht (logic.js:1180) chez O3, TORWACHE, FAKTEN-NACHFASSEN chez O6, preuve d ecran A4/SAP.",
  "session": "SESSION CLOUD (la premiere d'O1 en cloud, ouverte apres que Wilfrid a autorise le cloud le 22.10 vers 13 h 20). La session LOCALE d'O1 avait rendu le lot X12/X14 le matin ; ce qui suit est un lot NEUF, sur la meme branche, fondu sur origin/sim5/kampagne.",
  "lot_x04_cloud_22_10": {
   "abw": "ABW-X04-LOHNMONAT-LO-SETZEN",
@@ -819,7 +819,7 @@
   "troisieme_fois": "Mon premier balayage portait sur head -20 des 47 branches et s arretait alphabetiquement JUSTE AVANT les korrektur-* — les seules lignes qui posent des cles. Il rendait « aucune branche » : fausse tranquillite. Troisieme liste tronquee de la nuit apres le head -5 (trois au lieu de onze) et le comptage a l oeil (sept au lieu de huit) ; la premiere des trois que j attrape AVANT de l annoncer.",
   "regle": "Un head dans une mesure est un resultat partiel, jamais un compte. Un balayage qui rend RIEN doit d abord demontrer qu il sait rendre QUELQUE CHOSE."
  },
- "quand": "2026-10-23T06:35:00+02:00",
+ "quand": "2026-10-23T06:50:00+02:00",
  "gate_sweep": {
   "gruen": 4267,
   "rot": 0,
@@ -869,7 +869,7 @@
  ],
  "pas_2": "reassigne a O6 (bouton Nachfassen, §9). Je ne pose que les cles i18n qu il nomme.",
  "a4_sap_share": "question SAP CLOSE par le mot de Wilfrid (0ce925389) : le numero ne doit pas etre efface ; App.jsx:2695 ne l efface pas, AUCUNE ligne ne change. A4 reste suspendu a la preuve d ecran.",
- "rendu": "O1 : le miroir dit aussi les refus qui ne sont pas des collisions — une ligne a la source, zero mot neuf",
+ "rendu": "O1 : 1928 rendu — la raison remonte a l appelant par la doctrine de la maison (l ecran reprend ce que le magasin porte vraiment), gardee par istVerweigert ; le contrat du verdict n°119 ne bouge pas, preuve a l appui",
  "verlauf_muets": {
   "codes_dans_AKTION_LABEL": 677,
   "muets_avant": 2,
@@ -1006,6 +1006,14 @@
   "mon_erreur": "ancre de banc sur un motif present DEUX fois ; lisait le chemin projection. Corrigee, plus une clause ⓿ qui prouve la bonne branche",
   "correction_de_ligne": "la sortie muette du plan est App.jsx:2422, pas 2421",
   "bancs": "9/9 ; voisins 18/18 et 7/7 ; i18n.coverage 10/10 ; eslint muet",
-  "gate_sweep": "4267 · 0 · 3257 · 68 inchange"
+  "gate_sweep": "4267 · 0 · 3257 · 68 inchange",
+  "seconde_moitie_la_raison_remonte": {
+   "consigne": "77162aeb3 §0 bis, lue apres fetch : la raison remonte a l appelant, 1:1",
+   "preuve_que_le_retour_ne_peut_pas_la_porter": "AbwesenheitenView.jsx:365-368 teste la FAUSSETE du verdict ; un objet serait vrai et l ecriture refusee passerait pour tenue",
+   "chemin_retenu": "la doctrine ecrite deux fois : zbFehlschlag (2049-2051) et n°460 (1943-1948) — schreibMarkeVergessen(key) + frischLesen.current({key})",
+   "garde": "istVerweigert (storage.js:13) : seulement sur un refus DEFINITIF, jamais sur un tunnel dont la saisie part toute seule ; aucun code HTTP ecrit dans App.jsx",
+   "banc": "12/12, rouge reverifie sur la bonne branche",
+   "app_jsx": "2 lignes remplacees par 2"
+  }
  }
 }
