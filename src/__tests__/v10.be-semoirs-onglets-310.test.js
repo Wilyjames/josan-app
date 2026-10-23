@@ -172,7 +172,10 @@ describe("② la suppression d une box attend la FIN de la cascade avant la pose
 
   it("l app ferme le detail APRES ses attentes : c est pour cela que la recette attend le toast de fin", () => {
     const delB = APP.slice(APP.indexOf("const delB=async(bi,{nurZeile=false}={})=>{"), APP.indexOf("const setTitle=(bi,val)=>{"));
-    const filtre = delB.indexOf("updateWeek(i,nw=>{nw.blocks=nw.blocks.filter(");
+    // PRÉMISSE RÉÉCRITE AVEC SA SOURCE (train 4) : 0c3febb74 (O1, « les treize
+    // écritures visent l'identité de la semaine ») a fait viser la boucle de
+    // PlanEdit (App.jsx:8723) par `w.tag` au lieu de la place `i`.
+    const filtre = delB.indexOf("updateWeek(w.tag,nw=>{nw.blocks=nw.blocks.filter(");
     const zu = delB.indexOf("setOpenBi(null);setPostfachBi(null);");
     const fin = delB.indexOf("Kasten vollständig gelöscht");
     expect(filtre).toBeGreaterThan(0);

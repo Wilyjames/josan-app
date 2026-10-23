@@ -2078,7 +2078,6 @@
     "kraftstoff.verbrauch-quelle",
     "kraftstoff.verbrauch-ueber",
     "kraftstoff.verbrauch-schwelle",
-    "kraftstoff.verbrauch-schwelle-speichern",
     "kraftstoff.verbrauch-alarm"
    ],
    "rezepte": [
@@ -2106,10 +2105,10 @@
      "id": "kfv-r3",
      "titel": "Au-delà du seuil, l'alerte se lit, rien n'est bloqué",
      "gesten": [
-      "Régler kraftstoff.verbrauch-schwelle à 10 et toucher kraftstoff.verbrauch-schwelle-speichern, sur une semaine payée 15 % au-dessus de son estimation."
+      "Ouvrir kraftstoff.reiter-einstellungen, régler kraftstoff.einstellungen-toleranz à 10 et toucher kraftstoff.einstellungen-toleranz-speichern, puis rouvrir kraftstoff.reiter-verbrauch, sur une semaine payée 15 % au-dessus de son estimation."
      ],
      "lesen": [
-      "kraftstoff.verbrauch-ueber paraît sur la ligne, kraftstoff.verbrauch-alarm en tête du Leitstand nomme le Mitarbeiter ; le Verlauf porte verbrauch_schwelle_gespeichert ; le Prüfassistent du Lohn porte « Kraftstoff über der Wochenschätzung » sans bloquer la clôture."
+      "kraftstoff.verbrauch-schwelle lit 10 % (lecture seule) ; kraftstoff.verbrauch-ueber paraît sur la ligne, kraftstoff.verbrauch-alarm en tête du Leitstand nomme le Mitarbeiter ; le Verlauf porte verbrauch_schwelle_gespeichert ; le Prüfassistent du Lohn porte « Kraftstoff über der Wochenschätzung » sans bloquer la clôture."
      ]
     }
    ]

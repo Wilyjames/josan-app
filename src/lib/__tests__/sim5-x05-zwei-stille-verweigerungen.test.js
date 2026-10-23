@@ -88,11 +88,22 @@ describe("① un refus de la clef de paie ne se tait plus", () => {
     expect(LOHN, "la ligne d O1 est nommee").toContain("App.jsx:1928");
   });
 
-  it("la premisse etait bien fausse : spiegelSchreiben ne toaste QUE la collision", () => {
-    // Mesure sur le fichier d O1, en LECTURE seule : c est le fait qui rendait
-    // l affirmation fausse, et il ne faut pas qu il se perde.
-    expect(APP, "hors collision : un console.warn, et rien de plus")
-      .toContain('if(!istKollision(e)){console.warn("[storage]",key,e);return false;}');
+  it("la premisse etait bien fausse — et O1 a pose la cure a App.jsx:1928 : hors collision, le miroir toaste aussi", () => {
+    // Mesure sur le fichier d O1, en LECTURE seule. PREMISSE REECRITE AVEC SA
+    // SOURCE (train 4) : au moment de ce banc, la branche hors collision
+    // faisait `console.warn` puis `return false;` sans un mot — c etait le
+    // fait qui rendait l affirmation fausse. O1 a depuis pose la « cure
+    // complete » nommee plus haut, a la ligne meme :
+    //   2b34c7817 — « le miroir dit AUSSI les refus qui ne sont pas des
+    //               collisions » : toast par `kollisionsMeldung`, sauf
+    //               projection et sauf `e.bereitsGemeldet` ;
+    //   8494f64af — la raison remonte : `schreibMarkeVergessen` + relecture
+    //               ciblee sur un refus (`istVerweigert`).
+    // L ancienne forme muette ne doit pas revenir, et la nouvelle doit tenir.
+    expect(APP, "l ancienne branche muette a disparu")
+      .not.toContain('if(!istKollision(e)){console.warn("[storage]",key,e);return false;}');
+    expect(APP, "hors collision : le refus se DIT, sauf projection et sauf deja-dit")
+      .toContain('if(!istKollision(e)){console.warn("[storage]",key,e);if(!istProjektion(key)&&!e?.bereitsGemeldet)toast(kollisionsMeldung(key,');
     expect(APP, "et App.jsx se fie toujours a la marque").toContain("if(!e?.bereitsGemeldet)");
   });
 });

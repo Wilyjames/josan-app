@@ -126,7 +126,9 @@ describe("SIM5 · X04/Material — le matériel d'un mois clos ne déménage pas
     });
     it("et il refuse AVANT d'écrire, en ERREUR, au MOT du Wochenplan", () => {
       const refus = MUT.indexOf("matMonatUrteil");
-      const ecriture = MUT.indexOf("updateWeek(wi,fn)");
+      // PRÉMISSE RÉÉCRITE AVEC SA SOURCE (train 4) : 0c3febb74 (O1) — MaterialView
+      // écrit sa semaine par son identité (`weekTag`), plus par sa place `wi`.
+      const ecriture = MUT.indexOf("updateWeek(weekTag,fn)");
       expect(refus).toBeGreaterThan(-1);
       expect(ecriture).toBeGreaterThan(refus);
       expect(MUT).toMatch(/toast\([A-Za-z]+,"err"\)/);

@@ -211,7 +211,11 @@ const SAC = {
   zahlungen: [], vertraege: [], vorschuesse: [], bewegungen: [], positionen: [], bestand: [],
   artikel: [], inventar: [], kaesten: [], anfragen: [], chats: [], msgs: [], regeln: [],
   leer: [], doppel: [], zusammen: [], erkannt: [], konflikte: [], qualis: [],
-  statusMap: {}, matrix: {}, zuordnung: {}, einstellungen: {}, quittiert: {}, lnState: {},
+  // `statusMap` est une Map dans toute la maison : son seul producteur,
+  // `wochenStatus` (bestaetigung/logic.js:228), rend `new Map()`, et son
+  // premier écran-consommateur, BestaetigungsStand (5c5c524c2, fondu au train 4
+  // par 37d0a8c56), lit `.get`. Un `{}` n'était pas « la valeur du monde ».
+  statusMap: new Map(), matrix: {}, zuordnung: {}, einstellungen: {}, quittiert: {}, lnState: {},
   label: "Test", titel: "Test", text: "Test", details: "", okLabel: "OK",
   eingabeLabel: "", platzhalter: "", className: "", testId: "t", status: "offen",
   stunden: 8, anzahl: 1, stundensatz: 17, preisEurL: 1.75, vormonatBrutto: 0,

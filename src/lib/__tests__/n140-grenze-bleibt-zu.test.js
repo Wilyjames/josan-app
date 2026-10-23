@@ -51,8 +51,18 @@ describe("n°140 · le repli de geocode ne franchit plus la frontière", () => {
     // correction cite lui aussi `countrycodes=de`.
     const n = (GEO.match(/nominatim\.openstreetmap\.org\/search\?format=json&limit=1&countrycodes=de/g) || []).length;
     expect(n, "Nominatim direct + Nominatim après simplifyAddr").toBe(2);
+    // PRÉMISSE RÉÉCRITE AVEC SA SOURCE (train 4) : ced4a6a73 (ordre de
+    // Wilfrid du 23.10, `adresseAusText`) a fait naître une TROISIÈME porte
+    // Nominatim, qui demande en plus le détail de l'adresse
+    // (`addressdetails=1`). Elle porte la même frontière (`countrycodes=de`,
+    // puis `adresseAusNominatim` refuse tout `country_code` autre que « de »).
+    // Elle est comptée à part, par sa forme exacte : le total doit rester la
+    // somme des portes filtrées, pas un appel de plus.
+    const n3 = (GEO.match(/nominatim\.openstreetmap\.org\/search\?format=json&addressdetails=1&limit=1&countrycodes=de&q=/g) || []).length;
+    expect(n3, "la porte de adresseAusText (ced4a6a73)").toBe(1);
+    expect(GEO).toMatch(/if\(String\(a\.country_code\|\|""\)\.toLowerCase\(\)!=="de"\)return null;/);
     const total = (GEO.match(/nominatim\.openstreetmap\.org\/search/g) || []).length;
-    expect(total, "aucun appel Nominatim sans filtre pays").toBe(n);
+    expect(total, "aucun appel Nominatim sans filtre pays").toBe(n + n3);
   });
 
   it("④ les DEUX appels Nominatim sont filtrés, y compris celui du repli simplifié", () => {

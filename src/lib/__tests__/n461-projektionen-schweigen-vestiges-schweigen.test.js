@@ -267,12 +267,18 @@ describe("n°461 ÉCRAN — le câblage est dans App.jsx, pas dans ce banc", () 
     // L'ordre compte : le test de projection est AVANT le toast, sinon la
     // personne verrait quand même la phrase.
     const fang = APP.slice(APP.indexOf("const spiegelSchreiben=useCallback"));
+    // PRÉMISSE RÉÉCRITE AVEC SA SOURCE (train 4) : depuis 2b34c7817 (O1,
+    // App.jsx:1928) le miroir porte DEUX toasts `kollisionsMeldung` — celui
+    // du refus hors collision, puis celui de la collision. Ce banc mesure la
+    // collision : l'ancre est donc SA phrase, et non plus le premier toast.
     const iProj = fang.indexOf("istProjektion(key)");
-    const iToast = fang.indexOf("toast(kollisionsMeldung(key");
+    const iToast = fang.indexOf('toast(kollisionsMeldung(key,tt("Ein anderes Gerät war schneller');
     expect(iProj, "la porte des projections existe").toBeGreaterThan(-1);
     expect(iToast, "le toast nomme la donnée").toBeGreaterThan(-1);
     expect(iProj, "la projection sort AVANT le toast").toBeLessThan(iToast);
     expect(fang.slice(0, iToast)).toMatch(/projektionStillNeuLegen\(key,v,opt\)\.catch\(/);
+    // …et le toast hors collision (2b34c7817) est lui aussi fermé aux projections.
+    expect(fang.slice(0, iToast)).toContain("if(!istProjektion(key)&&!e?.bereitsGemeldet)toast(kollisionsMeldung(key,");
   });
 
   it("⑪ la réparation silencieuse relit, recalcule, redépose — et ne pose aucun toast", () => {
