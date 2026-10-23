@@ -19,7 +19,7 @@
 //  testing-library, et une copie qui derive rend un PASS qui commente le
 //  desastre (KraftstoffWaechter.jsx l.30-33).
 // ============================================================
-import { clean } from "../../lib/format.js";
+import { clean, gleicherName } from "../../lib/format.js";
 import { UNTERKUNFT_SCHRITTE, naechteRechnen, tageZwischen } from "./entscheidung.js";
 
 /** LE PAS QUE LE PLAN POSE : le PREMIER de la liste de la maison. Le plan
@@ -182,4 +182,48 @@ export function planFreigaben({ entscheidungen = [], tt = (x) => x } = {}) {
     if (h) { hinweise.push(h); sollIds.push(h.id); }
   }
   return { aufgaben, hinweise, sollIds };
+}
+
+// ============================================================
+//  23.10.2026 · TRAIN 5 · A15 ② — L'AVIS « FREIGEGEBEN » A SON EMETTEUR.
+//
+//  La relecture du lot B (9566e33a9) l'a mesure : `hinweise` etait calcule
+//  puis jete, et `UK_FREIGABE_TYP` n'etait emis par aucun veilleur. Cette
+//  fonction rend ce que `UnterkunftWaechter` poste et la liste de survie que
+//  son balayage relit — le motif de `bedarfGlocken` / `leerstandGlocken`.
+//
+//  LE LOT NE PORTE QUE L'AVIS AU MA. La tache du manager a deja son panneau
+//  (`SucheAufgabenTafel`) ; la doubler d'une cloche serait un second fait
+//  que personne n'a demande.
+//
+//  UNE CLOCHE NE PART PAS DANS LE VIDE. `freigabeHinweis` replie l'adresse
+//  sur le NOM quand le dossier n'a pas d'identifiant ; or `passtZuWho` ne
+//  livre `ma:<x>` qu'a `who.id === x`, et `pruefeEmpfaenger` laisse passer
+//  tout `ma:` sans un mot. Le nom se resout donc par la liste des salaries —
+//  un SEUL homonyme, sinon rien — et ce qui ne se resout pas est rendu dans
+//  `ohneKonto` au lieu d'etre poste a personne.
+// ============================================================
+function maIdDesDossiers(e, mitarbeiter) {
+  const id = clean(e && e.mitarbeiterId);
+  if (id) return id;
+  const name = clean(e && e.mitarbeiterName);
+  if (!name) return null;
+  const treffer = (mitarbeiter || []).filter((m) => m && clean(m.id) && gleicherName(m.name, name));
+  return treffer.length === 1 ? clean(treffer[0].id) : null;
+}
+
+/** @returns {{ lot, sollIds, ohneKonto }} — `ohneKonto` : les `ref` des
+ *  dossiers dont la personne n'a pu etre nommee par un identifiant. */
+export function freigabeGlocken({ entscheidungen = [], mitarbeiter = [], tt = (x) => x } = {}) {
+  const lot = [], sollIds = [], ohneKonto = [];
+  for (const e of entscheidungen || []) {
+    const h = freigabeHinweis(e, { tt });
+    if (!h) continue;
+    const maId = maIdDesDossiers(e, mitarbeiter);
+    if (!maId) { ohneKonto.push(h.ref); continue; }
+    if (sollIds.includes(h.id)) continue;
+    lot.push({ ...h, an: "ma:" + maId });
+    sollIds.push(h.id);
+  }
+  return { lot, sollIds, ohneKonto };
 }

@@ -51,7 +51,7 @@ import { distanzRepository, DISTANZ_QK } from "../../einsatzsteuerung/repository
 import { notificationsRepository } from "../../notifications/repository.js";
 import { pruefungLauf, kandidatSchluessel, PRUEFUNG_AKTEUR,
   laufFassen, UNTERKUNFT_LAUF_QK } from "../pruefung.js";
-import { regelMitKraftstoff } from "../entscheidung.js";
+import { regelMitKraftstoff } from "../entscheidung.js"; import { freigabeGlocken, UK_FREIGABE_PRAEFIX, UK_FREIGABE_TYP } from "../planFreigabe.js";
 import { bedarfGlocken, leerstandGlocken, planEintraegeAb, UK_BEDARF_PRAEFIX, UK_BEDARF_TYP,
   UK_LEERSTAND_PRAEFIX, UK_LEERSTAND_TYP } from "../glocken.js";
 import { REGELN_STANDARD } from "../logic.js";
@@ -233,6 +233,35 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
     })().catch((e) => console.warn("[unterkunft] Bedarf und Leerstand", e));
   }, [aktiv, weeks, mitarbeiter, baustellenAdr, qU.isSuccess, qU.data, qZ.isSuccess, qZ.data,
     qVt.isSuccess, qVt.data, qRg.isSuccess, qRg.data]);
+
+  // ============================================================
+  //  23.10.2026 · TRAIN 5 · A15 ② — « UNTERKUNFT FREIGEGEBEN » CHEZ LE MA.
+  //
+  //  Wilfrid, 22.10 a 21 h 00 : « la personne concerner voit sur ces info q
+  //  un unterkunft a ete freigegeben ». L'avis etait calcule puis jete
+  //  (relecture lot B, 9566e33a9 : 0 veilleur l'emettait). Il part d'ici, au
+  //  SEUL salarie concerne (`ma:<id>`), et s'en va quand la decision est
+  //  reprise — sous SON prefixe, sans toucher a aucun autre avis.
+  //
+  //  LA CLE EST CELLE DE L'ECRAN (UnterkunftBereich) : aucune seconde lecture
+  //  du meme magasin. Et RIEN tant qu'elle n'a pas abouti : une liste vide
+  //  inventee se lirait « tout est regle » et balaierait les avis de tous.
+  // ============================================================
+  const qEnt = useQuery({ queryKey: ["unterkunft", "entscheidungen"],
+    queryFn: () => unterkunftEntscheidungRepository.liste(), enabled: !!aktiv });
+  useEffect(() => {
+    if (!aktiv) return;
+    if (!qEnt.isSuccess || !Array.isArray(qEnt.data)) return;
+    const f = freigabeGlocken({ entscheidungen: qEnt.data,
+      mitarbeiter: Array.isArray(mitarbeiter) ? mitarbeiter : [], tt });
+    if (f.ohneKonto.length)
+      console.warn("[unterkunft] freigegeben ohne Mitarbeiter-ID — kein Empfänger:", f.ohneKonto);
+    (async () => {
+      if (f.lot.length) await notificationsRepository.sendeAlle(f.lot);
+      await notificationsRepository.raeumeAuf({ praefix: UK_FREIGABE_PRAEFIX,
+        typen: [UK_FREIGABE_TYP], sollIds: f.sollIds });
+    })().catch((e) => console.warn("[unterkunft] Unterkunft freigegeben", e));
+  }, [aktiv, mitarbeiter, qEnt.isSuccess, qEnt.data]);
 
   return null;
 }
