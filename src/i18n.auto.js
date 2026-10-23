@@ -13904,6 +13904,7 @@ export default {
     "Plan nicht lesbar — ob am Schulungstag schon Schichten stehen, ist nicht geprüft": "Plan illisible — la présence de missions le jour de la formation n'a pas été vérifiée",
     "Kein Schreibrecht „Kraftstoff“ — die Freigabe wurde entzogen": "Pas de droit d'écriture « Kraftstoff » — l'autorisation a été retirée",
     "Keine Berechtigung: der Server hat diese Änderung abgelehnt — dieses Profil darf die Daten lesen, aber nicht ändern.": "Pas d'autorisation : le serveur a refusé cette modification — ce profil peut lire les données, mais pas les modifier.",
+    "Prüfungsschein für Hausfunktion angelegt": "Prüfungsschein créé pour une fonction maison",
   },
   "en": {
     "J-30 · J-7": "J-30 · J-7",
@@ -27788,6 +27789,7 @@ export default {
     "Plan nicht lesbar — ob am Schulungstag schon Schichten stehen, ist nicht geprüft": "Plan not readable — whether shifts are already scheduled on the training day was not checked",
     "Kein Schreibrecht „Kraftstoff“ — die Freigabe wurde entzogen": "No “Kraftstoff” write permission — the authorization was revoked",
     "Keine Berechtigung: der Server hat diese Änderung abgelehnt — dieses Profil darf die Daten lesen, aber nicht ändern.": "No permission: the server rejected this change — this profile may read the data, but not change it.",
+    "Prüfungsschein für Hausfunktion angelegt": "Prüfungsschein created for a custom function",
   },
   "tr": {
     "J-30 · J-7": "J-30 · J-7",
@@ -41672,6 +41674,7 @@ export default {
     "Plan nicht lesbar — ob am Schulungstag schon Schichten stehen, ist nicht geprüft": "Plan okunamadı — eğitim gününde planlanmış vardiya olup olmadığı kontrol edilmedi",
     "Kein Schreibrecht „Kraftstoff“ — die Freigabe wurde entzogen": "„Kraftstoff“ yazma yetkisi yok — onay geri alındı",
     "Keine Berechtigung: der Server hat diese Änderung abgelehnt — dieses Profil darf die Daten lesen, aber nicht ändern.": "Yetki yok: sunucu bu değişikliği reddetti — bu profil verileri okuyabilir ama değiştiremez.",
+    "Prüfungsschein für Hausfunktion angelegt": "Ev fonksiyonu için Prüfungsschein oluşturuldu",
   },
   "pl": {
     "J-30 · J-7": "J-30 · J-7",
@@ -55562,6 +55565,7 @@ export default {
     "Plan nicht lesbar — ob am Schulungstag schon Schichten stehen, ist nicht geprüft": "Plan nieczytelny — nie sprawdzono, czy w dniu szkolenia są już zaplanowane zmiany",
     "Kein Schreibrecht „Kraftstoff“ — die Freigabe wurde entzogen": "Brak prawa zapisu „Kraftstoff” — zgoda została cofnięta",
     "Keine Berechtigung: der Server hat diese Änderung abgelehnt — dieses Profil darf die Daten lesen, aber nicht ändern.": "Brak uprawnień: serwer odrzucił tę zmianę — ten profil może odczytywać dane, ale nie może ich zmieniać.",
+    "Prüfungsschein für Hausfunktion angelegt": "Utworzono Prüfungsschein dla funkcji własnej",
   },
   "ro": {
     "J-30 · J-7": "J-30 · J-7",
@@ -69447,5 +69451,6 @@ export default {
     "Plan nicht lesbar — ob am Schulungstag schon Schichten stehen, ist nicht geprüft": "Plan ilizibil — nu s-a verificat dacă există deja ture planificate în ziua instruirii",
     "Kein Schreibrecht „Kraftstoff“ — die Freigabe wurde entzogen": "Fără drept de scriere „Kraftstoff” — aprobarea a fost retrasă",
     "Keine Berechtigung: der Server hat diese Änderung abgelehnt — dieses Profil darf die Daten lesen, aber nicht ändern.": "Fără permisiune: serverul a respins această modificare — acest profil poate citi datele, dar nu le poate modifica.",
+    "Prüfungsschein für Hausfunktion angelegt": "Prüfungsschein creat pentru o funcție proprie",
   }
 };
