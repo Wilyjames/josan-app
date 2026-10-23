@@ -1,109 +1,225 @@
 SIM5 · TRAIN 5 · SUITE COMPLÈTE SOUS SERRURE — PREUVE
 ======================================================
 
-Session de vérification (cloud). Début UTC : 2026-10-23T15:03:59Z. Fin UTC : 2026-10-23T15:14:00Z.
+Session de vérification (cloud), 23.10.2026. Cette preuve REMPLACE la version
+écrite sur f3741ec53 et porte DEUX courses : la première sur 64c8e99bc, menée
+jusqu'au bout et documentée pour ses incidents ; la seconde sur f2f13d4dd, la
+tête posée, qui est la MESURE FAISANT FOI.
 
-TÊTE
-  branche : train5-compo
-  tête    : f3741ec53b61a02c42b114bd051b4d7e2c6ea1f0 (f3741ec53)
-            « Merge branch 't5-features-c' into train5-compo »
-  arbre   : propre au départ (git status --porcelain vide)
+Serrure, aux deux courses : grep -c setup-netzsperre vite.config.js = 1.
+Réseau verrouillé pendant les essais. Réglage jamais touché. Arbre propre au
+départ de chaque course. Aucune source, aucun test, aucun oracle modifié par
+cette session.
 
-SERRURE
-  grep -c setup-netzsperre vite.config.js = 1 — réseau verrouillé pendant les tests.
-  Réglage non touché.
 
-DÉPENDANCES
-  npm ci joué au démarrage de session (TZ=Europe/Berlin), 452 paquets.
+====================================================================
+COURSE FAISANT FOI — tête f2f13d4dd
+====================================================================
+  f2f13d4ddbc5f8db82f1f9b616d4e073f3365e91
+  « VT2609 · mise à jour DÉLIBÉRÉE des oracles intermédiaires par leur outil »
+  Début UTC 2026-10-23T17:23:25Z. Fin UTC 2026-10-23T18:58:49Z.
 
-DÉROULÉ (§13.1), DANS L'ORDRE
   a. npx vitest run src/__tests__/gate-sweep.test.js
-     rc=0 — Test Files 1 passed (1) ; Tests 38 passed (38).
-     (Joué AVANT kontrollen : il réécrit src/diagnose/gate-sweep.json.)
+     rc=0 — 1 fichier, 38/38 essais. (Joué AVANT kontrollen : il réécrit
+     src/diagnose/gate-sweep.json.)
 
   b. node scripts/v10/lauf4/kontrollen.mjs — boucle au point fixe
-     passe 1 : rc=0, empreinte *.kontrolle.json = 00072084e65e…28bb0
-     passe 2 : rc=0, empreinte identique → POINT FIXE EN 2 PASSES.
+     passe 1 rc=0, empreinte des *.kontrolle.json = fab90be24ded…
+     passe 2 rc=0, empreinte identique → POINT FIXE EN 2 PASSES.
+     (Même empreinte qu'à la course sur 64c8e99bc : la régénération est
+     déterministe d'une tête à l'autre.)
 
-  c. LA CHAÎNE — chaque commande rc=0 :
-     [1]  liens.mjs                                rc=0
-     [2]  liens.mjs --plan                         rc=0
-     [3]  liens.mjs --tabellen                     rc=0
-     [4]  liens.mjs --ancres                       rc=0
-     [5]  profil-tage.mjs                          rc=0
-     [6]  joubar.mjs                               rc=0
-     [7]  ecran/leseplan.mjs                       rc=0
-     [8]  leser-anker.mjs --tabelle                rc=0
-     [9]  leser-anker.mjs --lots v3 --tabelle      rc=0
-     [10] leser-anker.mjs --lots kontrolle --tabelle rc=0
-     [11] leser-anker-poser.mjs                    rc=0
+  c. LA CHAÎNE — 11 commandes, chacune rc=0 :
+     [1] liens.mjs · [2] --plan · [3] --tabellen · [4] --ancres ·
+     [5] profil-tage.mjs · [6] joubar.mjs · [7] ecran/leseplan.mjs ·
+     [8] leser-anker.mjs --tabelle · [9] --lots v3 --tabelle ·
+     [10] --lots kontrolle --tabelle · [11] leser-anker-poser.mjs
 
-  d. LES DEUX PORTES — lues en clair :
+  d. LES DEUX PORTES, lues en clair :
      liens.mjs --plan --controle : rc=0 — « la table écrite est celle du code
-       d'aujourd'hui (7336 gestes, 2146 liens ouverts). Rien à relancer. »
-     refus-motif-leer.mjs : rc=0 — « 0 violation sur 7336 gestes ».
+       d'aujourd'hui (7345 gestes, 2146 liens ouverts). Rien à relancer. »
+     refus-motif-leer.mjs : rc=0 — « 0 violation sur 7345 gestes ».
 
-  e. LE BANC LAUF-4 (13 fichiers : ecran-schirmnamen, kontrollen,
+  e. LE BANC LAUF-4, 13 fichiers (ecran-schirmnamen, kontrollen,
      kontrollen-motif, liens, ecran-befehle, invarianten-register,
      code-anker-register, leser-anker, leser-anker-tragen,
      leser-anker-uebertragen, leser-anker-poser, ecran-p5, gate-sweep)
-     rc=1 — Test Files 1 failed | 12 passed (13) ; Tests 2 failed | 190 passed (192).
+     rc=0 — 13/13 fichiers, 192/192 essais.
 
-     *** VRAI ROUGE — ARRÊT DE LA SUITE ICI (consigne §5) ***
+  f. npx vitest run src/__tests__/netzsperre.test.js
+     rc=0 — 5/5.
 
-DIAGNOSTIC DU ROUGE
-  Fichier : src/__tests__/lauf4/kontrollen.test.js (2 clauses rouges sur 9).
-  Pas un timeout : rejoué SEUL (npx vitest run …/kontrollen.test.js),
-  mêmes 2 rouges à l'identique (rc=1, 2 failed | 7 passed) — déterministe,
-  indépendant de la composition du passage.
+  g. npm run build
+     rc=0 — bundle dist/assets/index-CFU45IwK.js (bâti en 5,91 s).
 
-  Clause ② bis (« ce que le générateur n'a pas pu engendrer est nommé, et la
-  liste ne grandit pas », :180) :
-    ERZ.bericht.kontrollFaktenFehlen porte 9 entrées NEUVES, absentes de
-    KONTROLL_FAKTEN_BEKANNT — « controle(s) vert(s) NEUF(s) sans leur bloc de
-    faits », toutes « (fiche sans bloc monat) » :
-      unterkunftRepository.aendern#CLOSED MONTH
-      unterkunftRepository.belegen#CLOSED MONTH
-      unterkunftRepository.loeschen#CLOSED MONTH
-      unterkunftVertragRepository.aendern#CLOSED MONTH
-      unterkunftVertragRepository.anlegen#CLOSED MONTH
-      unterkunftVertragRepository.beenden#CLOSED MONTH
-      unterkunftZuordnungRepository.aendern#CLOSED MONTH
-      unterkunftZuordnungRepository.anlegen#CLOSED MONTH
-      unterkunftZuordnungRepository.beenden#CLOSED MONTH
+  h. LES 4 SHARDS, npx vitest run --shard=n/4 --maxWorkers=1, séquentiels,
+     un journal par shard :
+     shard 1 : 9000 verts / 0 ROUGE / 2 sautés — 730 fichiers (729 passés,
+               1 sauté) — 23 min 00 s
+     shard 2 : 9512 / 0 / 2 — 730 fichiers tous passés — 19 min 24 s
+     shard 3 : 9555 / 0 / 4 — 730 fichiers tous passés — 24 min 48 s
+     shard 4 : 9764 / 0 / 2 — 729 fichiers tous passés — 21 min 57 s
+     TOTAL : 37 831 verts, ZÉRO ROUGE, 10 sautés ; 2919 fichiers, aucun en
+     échec. Aucune ligne « FAIL » dans les quatre journaux. rc=0 aux quatre.
 
-  Clause ③ (« chacun des contrôles est couvert exactement une fois », :227) :
-    les 9 mêmes clefs sont dans soll (registre des portes écrivantes ×
-    contrôles) mais absentes de ist (essais du sweep) — non couvertes.
+     ARBRE EXACT SUR LEQUEL LES SHARDS ONT TOURNÉ : dfc4fbd1d, c'est-à-dire
+     f2f13d4dd plus les sorties d'outils réestampillées (12 lignes
+     d'horodatage et d'empreinte du socle dans des artefacts engendrés). Le
+     commit a été posé pendant le shard 1, donc la tête a changé en cours de
+     shard ; shard 1 est revenu vert malgré cela. Dit ici plutôt que tu, parce
+     qu'une mesure se décrit avec l'arbre sur lequel elle a tourné.
 
-  Ma lecture : les portes CLOSED MONTH ⑪–⑯ du train 5 (branche
-  t5-monatssperre-fix fondue dans train5-compo, commits ac344572…3d57a502)
-  ont posé la garde mois-clos sur les 9 portes d'écriture unterkunft* — le
-  registre les marque donc « gruen » pour CLOSED MONTH — mais les FICHES de
-  ces portes n'ont pas reçu leur BLOC MONAT : le générateur du gate-sweep ne
-  peut pas engendrer leurs essais (②bis), donc le contrôle n'est couvert par
-  aucun essai (③). Le rouge appartient au lot qui a posé les gardes
-  unterkunft* sans livrer les blocs de faits correspondants. Remède attendu :
-  poser les 9 blocs monat dans les fiches (la liste BEKANNT ne doit pas
-  grandir — c'est la clause elle-même qui le dit). Aucun test ni source
-  modifié ici ; rien régénéré à la main.
+     LA PROMESSE DE POINT FIXE DES ORACLES EST TENUE, AU SENS FORT :
+     _orakel-zwischenstand a bien tourné (ORAKEL-2026-11-30.json réécrit à
+     17:59 UTC, dans le shard 2, comme à la course précédente) mais À L'OCTET
+     IDENTIQUE — git status ne le voit pas. À la course sur 64c8e99bc, le même
+     essai, dans le même shard, déplaçait 30 valeurs de +4,5 %.
 
-NON JOUÉ (arrêt sur vrai rouge) :
-  f. netzsperre.test.js
-  g. npm run build (le build du crochet de démarrage, joué avant la suite,
-     était rc=0 ; bundle non consigné comme preuve de l'étape g puisque
-     l'étape n'a pas été jouée dans l'ordre)
-  h. les 4 shards
+     Artefacts tout de même réécrits pendant la course, tous REMIS à la tête,
+     aucun commité, diffs gardés hors dépôt : src/diagnose/flex-zeilen.json
+     (shard 1, 222 → 225 — même écart qu'à la course précédente, donc dérive
+     déterministe), WORTLAUT-ABDECKUNG.md et k3-datencenter-messung.json
+     (shard 3), VT10F/WELT-DUMP.json (shard 4).
 
-TOTAL JOUÉ : 230 essais verts (38 gate-sweep + 190 banc + 2 rejeux non
-comptés en double), 2 rouges, 0 sauté. Les 2 rouges = minorant (les
-assertions tombent dans l'ordre).
+  THERMOMÈTRE : JOUBAR 4383/7345 (59,7 %) ; tête : ce commit (socle mesuré
+  f2f13d4ddbc5f8db82f1f9b616d4e073f3365e91) ; instrument
+  scripts/v10/lauf4/joubar.mjs.
 
-SORTIES D'OUTILS RÉGÉNÉRÉES PAR LA CHAÎNE (committées telles quelles, jamais
-éditées à la main) : ANCRES-PAR-VUE-LAUF-4.json, ANKER-APP-A-POSER.md,
-ANKER-LECTEUR-{K7,KONTROLLE,V3}-TABLE.json, JOUBAR-TABELLE.json,
-LESEPLAN-P5.json, LIENS-LAUF-4.json, LIENS-PLAN.json,
-PORTES-TABLES-LAUF-4.json, PROFIL-TAGE.json,
-drehbuch/2026-12-{01,04,07}.kontrolle.json, src/diagnose/gate-sweep.json.
 
-INCIDENTS : aucun autre. Serrure intacte, aucune source ni aucun test touché.
+====================================================================
+COURSE PRÉCÉDENTE — tête 64c8e99bc, menée jusqu'au bout
+====================================================================
+  Début UTC 15:40:21Z, fin UTC 17:17:36Z. Étapes a à g toutes rc=0 :
+  gate-sweep 38/38 ; kontrollen point fixe en 2 passes ; chaîne 11/11 ;
+  deux portes rc=0 (7345 gestes, 0 violation) ; banc LAUF-4 13/13 fichiers
+  192/192 ; netzsperre 5/5 ; build rc=0, bundle dist/assets/index-BfOTqAYy.js.
+
+  LES 4 SHARDS (--maxWorkers=1, séquentiels) :
+     shard 1 : 8981 verts / 19 rouges / 2 sautés — 730 fichiers, 4 rouges
+     shard 2 : 9492 / 20 / 2 — 730 fichiers, 7 rouges
+     shard 3 : 9529 / 26 / 4 — 730 fichiers, 6 rouges
+     shard 4 : 9754 / 10 / 2 — 729 fichiers, 2 rouges
+     TOTAL : 37 756 verts, 75 rouges, 10 sautés ; 2919 fichiers dont 19 rouges.
+
+  DÉCOMPOSITION DES 75 ROUGES, et elle est entière :
+     70 · « la feuille d'avant est introuvable à « <sha> » »
+      2 · « Command failed: git show <sha>:<fichier> »
+      1 · harmonie-instrument « la feuille d'une révision s'ÉVALUE »
+          (expected 'object' to be 'string' — même famille)
+      1 · modelle-im-journal « le commit Wortlaut 548 doit se trouver au
+          journal » (expected null to be truthy)
+      1 · k1676-aktionen-sprechen-sechs-sprachen ② « sans libellé :
+          dokumenttypen_hausfunktion_angelegt » — LE SEUL VRAI ROUGE.
+
+  LE VRAI ROUGE, ET SON PROPRIÉTAIRE. Qualifié hors banc, par lecture directe
+  des sources, donc indépendamment de l'ordre des essais : le code est émis en
+  src/modules/verwaltung/repository.js:1386 et était ABSENT de AKTION_LABEL
+  (src/modules/verlauf/aktionen.js), où tous ses voisins dokumenttypen_* sont
+  étiquetés (:417 à :434). Introduit par 1330397f, lot Scheibensteller T5 ;
+  invisible à la première vérification (arrêt au banc, shards non joués).
+  Réparé par la coordination en d666dc35, purement additif — 9 insertions,
+  0 suppression : le libellé plus ses cinq traductions dans src/i18n.auto.js.
+  Vérifié ; k1676 est vert au rejeu.
+
+  LES 74 AUTRES SONT UN ARTEFACT DE CE CONTENEUR, PAS UNE RÉGRESSION. Le clone
+  de la session est SUPERFICIEL (.git/shallow, 564 commits) et les essais
+  harmonie-* lisent la feuille de style « d'avant » dans une révision
+  historique ; sans l'objet, ils ne peuvent pas mesurer. Les 17 révisions
+  réclamées étaient toutes absentes.
+  MESURE DU VERDICT : la pêche par SHA est refusée par le serveur
+  (« couldn't find remote ref ») ; un seul palier git fetch --deepen=800 a
+  porté le clone de 564 à 7293 commits (.git 539M → 833M) et rendu les 17
+  révisions présentes. Les 19 fichiers concernés rejoués ENSEMBLE sur
+  f2f13d4dd : rc=0, 19/19 fichiers, 146/146 essais VERTS.
+  Donc : zéro régression derrière ces 74 chutes.
+  ET UNE HYPOTHÈSE CORRIGÉE : le rouge d'imports-pass.test.js n'était PAS
+  l'effet de composition documenté le 15.10 par la loi du train (« rouge en
+  tranches mêlées, vert sur le dossier lauf4 seul ») ; sa chute unique était
+  un « git show ab3ce97d6:…kontrollen-motif.test.js », donc le clone. Idem
+  compteurs-neufs.test.js (« git show c9a0a2310:…ecran-befehle.test.js »).
+  Une cause vraisemblable et déjà écrite n'est pas la cause mesurée.
+
+
+====================================================================
+INCIDENTS
+====================================================================
+① LA SUITE ÉCRIT DANS CINQ FICHIERS SUIVIS PENDANT QU'ELLE TOURNE, ET LES
+   SHARDS SE PARLENT PAR LE DISQUE.
+   Relevé pendant la course sur 64c8e99bc :
+     docs/AUTOPILOT/VT2609/ORAKEL-2026-11-30.json  (écrit au shard 2)
+     src/diagnose/flex-zeilen.json                 (shard 1)
+     docs/AUTOPILOT/REPRISE-2026-10-01/mesures/k3-datencenter-messung.json (shard 3)
+     docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md      (shard 3)
+     docs/AUTOPILOT/VT10F/WELT-DUMP.json           (shard 4)
+   Tous REMIS à l'état de la tête, aucun commité, aucun régénéré à la main ;
+   les diffs sont gardés HORS DÉPÔT (scratchpad de la session).
+   Le cas gênant n'est pas l'oracle, c'est WORTLAUT-ABDECKUNG.md : DEUX essais
+   y touchent (messung-wortlaut-8-rueckzahlung et v10.loi), donc un essai d'un
+   shard peut lire ce qu'un essai d'un AUTRE shard a écrit, alors que les
+   quatre shards sont censés être indépendants. C'est la version inter-shards
+   du piège que la loi du train nomme pour les tranches mêlées. Non tranché
+   ici : ce n'est pas le mandat de cette session.
+   Méthode employée pour remettre sans fausser la mesure : un fichier d'essai
+   n'appartient qu'à UN shard, donc un fichier dont l'écrivain unique a déjà
+   tourné peut être remis sans risque ; WORTLAUT-ABDECKUNG.md, qui a deux
+   écrivains possibles dont un pouvait tomber dans le shard en cours, a été
+   laissé sale jusqu'à la fin des quatre shards plutôt que de fabriquer
+   moi-même le verdict du dernier.
+
+② L'ORACLE DE PAIE DÉPLACÉ — RÉSOLU, ET LA DÉRIVE ÉTAIT ORDONNÉE.
+   Pendant la course sur 64c8e99bc, _orakel-zwischenstand.test.js a réécrit 30
+   valeurs du mois 2026-11 de ORAKEL-2026-11-30.json, clefs auszahlung et
+   bruttoJeMitarbeiter (3275,2 → 3422,2 ; 2856 → 2991 ; 2924,08 → 3056,08 ;
+   3423,48 → 3576,48 … ≈ +4,5 %). Ni commité ni régénéré : interdit.
+   Tranché depuis par la coordination : la dérive est ORDONNÉE — plancher de
+   paie de 8 h, ordre de Wilfrid du 22.10 15h05 (CONSIGNES-SIM5.md l.274),
+   code 5e1e25bc6 déjà dans le train 3 ; le fichier était périmé depuis
+   56874f503 (08.10). Les oracles ont été mis à jour PAR LEUR OUTIL en
+   f2f13d4dd, avec citations.
+   CONTRE-VÉRIFICATION INDÉPENDANTE, et c'est le point qui compte :
+   f2f13d4dd:ORAKEL-2026-11-30.json porte EXACTEMENT les valeurs que ma course
+   avait écrites — 3422,2 / 2991 / 3056,08 / 3576,48, au centime. Mon
+   instrument et le leur tombent sur le même chiffre ; la dérive était donc
+   réelle et reproductible, et le fichier commité est au point fixe de la
+   suite.
+
+③ UN SHA ANNONCÉ QUI N'EXISTE PAS. La coordination a annoncé le commit
+   d'oracles sous b3426e3e1 ; cette révision est introuvable dans le dépôt.
+   C'est f2f13d4dd qui porte ce travail (vraisemblablement un amend). Signalé,
+   sans conséquence sur la mesure.
+
+CONTRÔLE DU CORRECTIF DU ROUGE ②bis/③ DE LA PREMIÈRE PREUVE (f3741ec53) :
+   les 9 fiches unterkunft* gagnent chacune leur bloc `monat` dans FAKTEN de
+   kontrollen.mjs, aucune autre fiche touchée ; et la seule modification de
+   test, befunde-01-auszug-monat-geschlossen, DURCIT l'oracle au lieu de
+   l'affaiblir (« UNE porte sur quarante-trois reste verte sur la DÉFINITION »
+   devient « AUCUNE », et les numéros de ligne sont dérivés du contenu de la
+   source au lieu du 56 figé). Le banc LAUF-4 est passé de 190/192 à 192/192.
+
+
+====================================================================
+VERDICT
+====================================================================
+Sur la tête posée f2f13d4dd, la suite ENTIÈRE est verte : étapes a à g à
+rc=0, et les quatre shards à rc=0 sans une seule ligne « FAIL » —
+37 831 essais verts, zéro rouge, 10 sautés, 2919 fichiers.
+
+Deux défauts RÉELS ont été trouvés par cette vérification dans la journée, et
+tous deux sont réparés et vérifiés :
+  · les neuf portes unterkunft* déclarées vertes au contrôle « mois clos »
+    dont les fiches n'avaient pas le bloc `monat` — neuf contrôles que
+    personne ne jouait (trouvé sur f3741ec53, réparé en 64c8e99bc) ;
+  · l'action dokumenttypen_hausfunktion_angelegt émise sans libellé, en
+    infraction à K-1676 — invisible au banc, visible aux seuls shards
+    (trouvé sur 64c8e99bc, réparé en d666dc35).
+
+Les 74 autres chutes de la course précédente ne venaient pas du code mais du
+clone superficiel de cette session, et le rejeu sur clone approfondi l'a
+établi (19 fichiers, 146 essais, tous verts) avant que les quatre shards de
+cette course le confirment à grande échelle.
+
+Ce que cette preuve NE dit pas : rien sur la pose dans v2-socle, qui n'est
+pas le geste de cette session, et rien sur la production. Les deux migrations
+du train 4 (20261023002000, 20261023030000) ne sont PAS posées : ce conteneur
+n'a ni le CLI supabase ni aucun identifiant de base, et scripts/db-apply.mjs
+n'est pas un poseur mais une vérification sur Postgres en mémoire.
