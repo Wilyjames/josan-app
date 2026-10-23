@@ -561,6 +561,7 @@ porter son propre sha : les voici, dans la forme exacte demandée.
 | lot C : Kraftstoff final — 3 trouvailles | **`9ad9c8a3e`** |
 | lot C : ⑥ Kraftstoff — tenu | **`bb21e94f5`** |
 | lot C : relecture MONATSSPERRE ①-⑧ — 4 trouvailles | **`c77233f1d`** |
+| lot C : relecture Schulung reprise — 3 trouvailles | **`26e8f5669`** |
 
 Où lire chacun :
 
@@ -637,6 +638,21 @@ correction du GMSR n'a pas bougé d'un caractère.
   porte ne refuse trop ; 92 fichiers / 1 190 tests verts. Post-scriptum : ma
   trouvaille ① de Kraftstoff est bouchée (recette `78df4873d`, cinq ancres pour
   cinq).
+
+- `26e8f5669` → `etat/LOT-C-RELECTURE-SCHULUNG-REPRISE.md` : relecture **adverse**
+  de la reprise du lot A (`06e30e0db`). **Mes quatre points sont tenus** — les
+  quatre appels lisent l'avis en 1:1 (3 113 → 3 113, 1 472 → 1 472,
+  3 900 → 3 900, tous hunks équilibrés), le plat de l'annulation et du retour
+  porte le lieu (exécuté), le lieu se relit dans la cellule de la période, et le
+  lot A a dit lui-même, en tête, que sa garde de date était trop stricte.
+  **Trois trouvailles** : la garde i18n de l'avertissement a disparu avec la
+  centralisation (le littéral n'est plus dans `src/`, et `i18n.coverage` ne
+  moissonne que les `StringLiteral` — les cinq traductions existent encore mais
+  plus rien ne les tient) ; le relâchement du ⑤ est plus large que le défaut
+  signalé (un ancien sans date passe aussi quand le thema, le lieu ou les
+  kosten changent) ; et l'avertissement arrive **avant** le mot de succès sur le
+  retour du Papierkorb, contre le principe écrit deux hunks plus haut.
+  82 fichiers / 1 039 tests verts.
 
 Un rouge traverse ces rejeux sans être le mien et sans être masqué :
 `agenten-11-09-rezepte-dokumentation`, clause X05 d'O4 contre
