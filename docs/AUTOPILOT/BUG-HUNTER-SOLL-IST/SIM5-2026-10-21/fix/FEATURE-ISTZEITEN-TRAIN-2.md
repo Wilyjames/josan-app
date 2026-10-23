@@ -962,6 +962,55 @@ après que batch-b a rejoint une base fraîche.
 
 **Istzeiten : balayage 1:1 T4 — 42 écarts.**
 
+## Tri vivant/daté des 34 écarts (critère §0 bis `a8b04343a`, étape 05 h 25 ; rendu sous le GEL)
+
+Chaque écart confronté à ses citeurs EXACTS (grep des citations, chemin
+compatible), classés : VIVANT (recettes/scripts v10, bancs, oracles et
+registres tenus à la main, autorité CONSIGNES) / DATÉ (RAPPORT-*,
+COORDINATION, etat/*.json, fix/*.md, ist/, evidence/) / OUTIL (registres
+régénérés : ANKER-LECTEUR-*, drehbuch, gate-sweep).
+
+**25 à réparer** (au moins un citeur vivant décalé), **9 ne bloquent pas** :
+
+- **o1 — 2 à réparer** : `UnbestaetigtBoard.jsx:147` et `:529` — cités par
+  `scripts/v10/lauf4/ecran/rezepte/SOURCES-DES-GABARITS.md`,
+  `PORTES-SANS-GABARIT.md`, `tor-rueckRepository-erinnern.json`,
+  `kontrollen.mjs`, les probes `be/einsatzleiter-2/-3.mjs`, `be/gf-2.mjs`
+  et le banc `agenten-bauD-verwerfen-und-grundfeld.test.jsx`.
+  `QmUebersicht.jsx:36/:62` NE bloquent PAS : citeurs = registres
+  ANKER-LECTEUR-* et drehbuch (outil) + rapports datés seulement.
+- **plan-magazin-standard `9d0963d99` — 7 à réparer** : `planung.js`
+  `:59/:68/:70/:75/:86/:88/:756` — cités par le banc LAUF-4 entier
+  (`scripts/v10/lauf4/banc/{aufrufer,ergebnis,sandkasten,spieler}.mjs`,
+  `basis-tabelle.mjs`, `invarianten/gesetze.mjs`, `kontrollen.mjs`,
+  `liens.mjs`) et 4 bancs `src/__tests__/lauf4/*`. `planung.test.js:39` ne
+  bloque pas (citeurs datés).
+- **integration-batch-b — 5 à réparer** : `planung.js`
+  `:485/:487/:492/:495/:519` — mêmes citeurs LAUF-4.
+  `CONSIGNES-SIM5.md:271` ne bloque pas (la :290 citée l'est par des
+  rapports datés) ; `agenten-11-09…:808` : aucun citeur compatible chemin.
+- **kraftstoff-a8 — 11 à réparer** : `AdressenErfassen.jsx:23/:60` (bancs
+  `agenten-bauD-purge-feld-und-rahmen.test.jsx`,
+  `harmonie-m3-jeton-au-lieu-du-hex.test.jsx`) ;
+  `KraftstoffAnfrage.jsx:14/:17/:89/:145` (`PORTES-SANS-GABARIT.md`,
+  `aufrufer.mjs`, et `kraftstoff/repository.js` — un pointeur dans la
+  SOURCE) ; `LeitstandBelege.jsx:13/:55/:69/:114` (recettes
+  `tor-kraftstoffRepository-{lohnabzugVorschlagen,rueckzahlungAnfordern}.json`,
+  probe `rz-ks-beleg-pruefen.schirm.mjs`) ; `hooks.js:360` (recettes
+  tor-kanal/tor-rechnung/tor-lnAnfrage, `kontrollen.mjs`, `be/lnb-1.mjs`,
+  banc d2-sakra — citations en NOM NU, koordination/hooks.js existe aussi :
+  à confirmer par le lot, compté). `KraftstoffAnfrage.jsx:651/:669/:681`
+  ne bloquent pas (citeurs datés/outil).
+- **o4, provenance, checkliste, perf — 0 à réparer** (`lohnsaetze.js:591`
+  en aval de toute citation ; `audit-schirm-rendu.test.js:584` : citeurs
+  datés seulement).
+
+Détail brut complet (chaque citeur fichier:ligne) conservé hors dépôt dans
+la session ; les listes ci-dessus nomment tous les citeurs vivants uniques
+par écart.
+
+**Istzeiten : 1:1 T4 vivants — 25 à réparer.**
+
 ## Garde du départ
 
 La règle Uhrzeit (volet 5, 6772dc9c9) change le barème des re-confirmations :
