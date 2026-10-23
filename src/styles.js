@@ -4902,7 +4902,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .dist-korr-s{flex:1 1 220px;min-width:0;overflow-wrap:break-word}
 .dist-korr-km{width:80px;text-align:right}
 .dist-korr-g{flex:1;min-width:150px}
-.off-fremd{margin-left:8px;opacity:.9}
+.off-fremd{margin-left:8px;opacity:.9} .off-halt{margin-left:8px;display:inline-flex;align-items:center;gap:7px} /* hotfix J-LOHN-BLOCK ② : la retenue et son « Verwerfen », dits ensemble */
 .fuss-halt{margin:4px 0;padding:5px 8px;border-radius:8px;font-size:var(--fs-xs);display:flex;align-items:center;gap:6px;flex-wrap:wrap;background:color-mix(in srgb,${C.red} 12%,transparent)}
 .fuss-verwerfen{margin-left:auto;padding:3px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:transparent;color:inherit;font-size:var(--fs-3xs);cursor:pointer}
 .fuss-korb{margin:4px 0}
