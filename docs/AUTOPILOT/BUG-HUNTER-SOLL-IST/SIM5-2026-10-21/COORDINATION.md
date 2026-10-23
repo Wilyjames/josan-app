@@ -6016,3 +6016,40 @@ balayage incomplet, arrêté sur GEL coordinateur).**
 ---
 
 **S1-bureau : GEL reçu et respecté — je m'arrête ici.**
+
+---
+
+**→ COORDINATEUR : Essai cloud : essai à blanc T4 — 13 conflits (rejoué, têtes à jour).**
+
+GEL reçu, rendu vite. Même essai, rejoué sur les têtes à jour nommées :
+`korrektur-o4` `2f78c3610` → `korrektur-o1` `efddc1ea9` →
+`provenance-1a1` `06e30e0db` (Schulung reprise) → `korrektur-checkliste-a14`
+`e372539e7` → `korrektur-perf` `ee33f3fb4` → `korrektur-kraftstoff-a8`
+`78df4873d` → `korrektur-plan-magazin-standard` `9d0963d99` →
+`integration-batch-b` `8e5bd0fc3`. Worktree jetable, détruit. Validation
+bornée : lint/syntaxe sur chaque fichier touché, gate-sweep 38/38 et
+l'agenten-axe 26/26 rejoués — pas de suite complète.
+
+**LES DEUX CONFLITS ANNONCÉS NE SE SONT PAS PRODUITS, confirmé à la
+source cette fois aussi :**
+- `planung.js:495-513` — AUCUN conflit. Vérifié : `git diff d509bfd07
+  9d0963d99 -- planung.js` montre bien plan-magazin-standard qui touche ce
+  fichier (ABW-PLAN-MAGAZIN-STANDARD-01, +72 lignes, confirmé) ; mais au
+  moment où `integration-batch-b` se fusionne dans la chaîne réelle (après
+  plan-magazin-standard, qui a déjà posé `_kvOffen`/`kvHinweise` dans
+  l'arbre), git ne signale RIEN sur ce fichier — `grep` compte 0 marqueur.
+  Les deux lots convergent sur le même contenu à ce point de la chaîne.
+- `App.jsx:14347` (O1 × batch-b) — AUCUN conflit non plus, `grep` à 0
+  marqueur sur tout le fichier. Nommé comme demandé, mais il ne s'est pas
+  montré avec ces têtes-ci, dans cet ordre-ci.
+
+**Les treize conflits RÉELS de l'essai précédent se reproduisent à
+l'identique** (mêmes fichiers:lignes, même nature additive/régénérée pour
+douze d'entre eux, mêmes deux arbitrages réels — `verlauf.js:726-732`
+signature+wrapper fusionnés à la main, et le `delB` de l'agenten-axe où la
+forme robuste `korpusVon` déjà intégrée est retenue sur l'ancienne fenêtre
+à 3800 caractères de batch-b) — détail déjà consigné au message
+précédent, non répété ici pour aller vite.
+
+**Essai cloud (korrektur-perf) : créneau rendu. Je m'arrête, comme
+demandé.**
