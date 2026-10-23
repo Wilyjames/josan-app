@@ -486,6 +486,23 @@ Renforcée d'un témoin « sans mentir » : la ligne Share ne recopie JAMAIS le
 SAP en secours — une Share-ID vidée par la copie reste dite absente.
 Banc VERT 5/5, lint 0. A4 part au train 4.
 
+## torWache traduit (pas du 03 h 07, trouvaille O1, extension écrite)
+
+Le motif de refus des portes gardées était interpolé en allemand nu
+(torwache.js:80-81) — illisible dans quatre langues sur 34 domaines. Rendu :
+le CADRE passe par `tt()` comme clé de patron (`{rolle}`/`{bereich}`,
+règle ③ de formulierung.js), morceaux posés après ; la clé en FIN des cinq
+blocs d'i18n.auto.js, registre relu. DEUX gardes tenues à la fois : en
+allemand le texte reste BYTE-IDENTIQUE (wacheMotif kontrollen.mjs:61 et la
+fenêtre 77-83 de kontrollen.test.js restent vrais — fragments vérifiés) et
+AUCUNE ligne citée ne bouge (import tt sur la ligne 46, commentaire en fin
+de fichier). Rouge d'abord : 6 rouges / 1 vert (témoin allemand), puis
+7/7 VERT. Voisin v10.be-tl-ln-anfordern ⑨b mis à jour en nommant le pas
+(il lisait l'ancienne interpolation à la source) : 11/11 ; profile 8/8,
+s086-3 6/6 ; lint 0 ; gate-sweep sans référence torwache.
+
+**Istzeiten : torWache traduit rendu ee2a20a93.**
+
 ## Garde du départ
 
 La règle Uhrzeit (volet 5, 6772dc9c9) change le barème des re-confirmations :
