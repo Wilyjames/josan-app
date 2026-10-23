@@ -78,6 +78,24 @@ export function treffpunktAdresse(tp) {
     grund: TREFFPUNKT_GRUND.ohneStrasse };
 }
 
+/** LA PROPOSITION A L'ECRAN DE L'ANFRAGE (ordre de Wilfrid, 23.10, §0 bis
+ *  point 7, A3) : « ca doit proposer le treffpunkt qui est lier au
+ *  chantier », et « ubernehmen » reste un GESTE du Mitarbeiter, jamais un
+ *  remplissage automatique. AUCUNE AUTORITE NEUVE : ceci appelle
+ *  `treffpunktFuerBaustelle` ci-dessous, rien de plus — pas un second juge.
+ *
+ *  Rend `null` quand il n'y a RIEN A PROPOSER : pas de Treffpunkt lisible
+ *  pour ce chantier, un desaccord entre deux Treffpunkte differents (on ne
+ *  choisit pas a la place du demandeur), ou la Ziel-Adresse courante est
+ *  DEJA ce Treffpunkt (rien de neuf). Sinon, rend `{ adresse, url, host,
+ *  plz }`, pret pour un bouton « Treffpunkt ubernehmen ». */
+export function treffpunktVorschlag({ baustelle = "", schichten = [], aktuelleAdresse = "" } = {}) {
+  const r = treffpunktFuerBaustelle({ baustelle, eintraege: schichten });
+  if (!r || !r.adresse) return null;
+  if (clean(r.adresse) === clean(aktuelleAdresse)) return null;
+  return r;
+}
+
 /** LE TREFFPUNKT LIE A UN CHANTIER, lu dans les cellules du plan.
  *
  *  « ca doit proposer le treffpunkt qui est lier au chantier » : on rassemble

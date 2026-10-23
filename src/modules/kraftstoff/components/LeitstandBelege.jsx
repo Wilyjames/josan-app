@@ -10,7 +10,8 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { euro, tsLabel } from "../../../lib/format.js";
 import { nachPhasen, belegFehltSeitTagen, ocrAbweichung, ocrLuecken, saldenListe,
-  echterVerbrauch, verbrauchAbweichung } from "../logic.js";
+  echterVerbrauch, verbrauchAbweichung, doppelbelegSignale } from "../logic.js";
+import { doppelSignal } from "../doppelbeleg.js";
 import DateiLink from "./DateiLink.jsx";
 // LOT 523 : la Schicht de la demande, lue sur son instantane.
 import { belegSchichtAngabe } from "../belegSchicht.js";
@@ -53,8 +54,23 @@ function RevisionsVerlauf({ beleg }) {
     </div>));
 }
 
+// RELECTURE C (23.10) : EXTRAIT en feuille nommée, testable sans monter
+// tout l'écran de Prüfung — avant, seule la collecte pure
+// (doppelbelegSignale) était testée ; la puce, son ancre et le motif
+// (title=, qui sortait en français brut hors tt()) pouvaient disparaître
+// ou rester mal traduits sans qu'aucun banc ne le voie.
+export function DoppelbelegChip({ doppelSig }) {
+  if (!doppelSig) return null;
+  return (
+    <div className={"kf-chip " + (doppelSig.sicher ? "rot" : "amber")}
+      data-anker="kraftstoff.doppelbeleg-signal" title={doppelSig.grund}>
+      ⚠ {doppelSig.titel} — {doppelSig.text}
+    </div>
+  );
+}
+
 // ---------- Prüfung : saisie MA vs OCR côte à côte ----------
-function BelegPruefung({ a, belegPruefen, toast, drole, schreibRechte }) {
+function BelegPruefung({ a, belegPruefen, toast, drole, schreibRechte, anfragen }) {
   // BUGS-947 S147-1 : les boutons de Prüfung ne regardaient que `busy`. Un
   // homme a qui la surcharge des Stammdaten venait de retirer le droit
   // « Kraftstoff » pouvait encore corriger des montants et porter des dettes
@@ -67,6 +83,11 @@ function BelegPruefung({ a, belegPruefen, toast, drole, schreibRechte }) {
   const abw = ocrAbweichung(b);
   // n°242 : ce que l'OCR n'a pas su trancher — lu ici, devant la décision.
   const luecken = ocrLuecken(b);
+  // Ordre de Wilfrid, 23.10 (§0 bis point 7, A2) : « si un tankbeleg est
+  // doppel ca doit signaler » — le plus sûr d'abord, celui que le
+  // gestionnaire doit voir avant de trancher.
+  const doppel = doppelbelegSignale(b, anfragen)[0] || null;
+  const doppelSig = doppel ? doppelSignal(doppel, { tt }) : null;
   const [korrektur, setKorrektur] = useState("");
   const [korrOffen, setKorrOffen] = useState(false);
   const [busy, setBusy] = useState(false);
@@ -112,6 +133,9 @@ function BelegPruefung({ a, belegPruefen, toast, drole, schreibRechte }) {
           {": "}{luecken.dateien
             .map((d) => d.datei + (d.ticket ? "" : ` (${tt("nichts erkannt")})`)).join(" · ")}
         </span>)}
+      {/* A2 : le constat avertit, il ne bloque jamais (`blockiert` toujours
+          faux) — « ca doit signaler », pas refuser. */}
+      <DoppelbelegChip doppelSig={doppelSig} />
       {/* CORRECTION 25.07 : le Mitarbeiter saisissait le TRAJET RÉEL et le
           COMPTEUR à chaque plein — et personne ne les relisait jamais. Deux
           gestes demandés pour rien. Ce sont pourtant les deux seules choses
@@ -352,7 +376,7 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
         <RevisionsVerlauf beleg={a.beleg} />}
       {phase === "beleg_erhalten" && a.beleg &&
         <BelegPruefung a={a} belegPruefen={lt.belegPruefen} toast={toast}
-          drole={drole} schreibRechte={(lt && lt.schreibRechte) || null} />}
+          drole={drole} schreibRechte={(lt && lt.schreibRechte) || null} anfragen={lt.anfragen} />}
       {phase === "abgeschlossen" && a.beleg && (
         <div className="kf-belegok">
           ✓ {tt("geprüft")}{a.beleg.geprueftAm ? " · " + tsLabel(a.beleg.geprueftAm) : ""}

@@ -14,7 +14,7 @@ import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { sGet } from "../../../lib/storage.js";
 import { DURCH_KEY, DURCH_QK } from "../../durchfuehrung/logic.js";
-import { useLeitstand, useFahrzeuge } from "../hooks.js";
+import { useLeitstand, useFahrzeuge, VERBRAUCH_REGELN_QK } from "../hooks.js";
 import LeitstandAnfragen from "./LeitstandAnfragen.jsx";
 import LeitstandBelege from "./LeitstandBelege.jsx";
 import LeitstandRueckzahlungen from "./LeitstandRueckzahlungen.jsx";
@@ -28,7 +28,7 @@ import { tankbelegeLeitstand, rueckzahlungsFaelle, belegFehlt } from "../logic.j
 // fait ?) et les seuils confirmés par JOSAN. Trois lectures du module
 // Unterkunft, par ses portes, sans copie.
 import { unterkunftRepository, unterkunftEntscheidungRepository,
-  unterkunftEntscheidungRegelnRepository, UNTERKUNFT_QK } from "../../unterkunft/repository.js";
+  unterkunftEntscheidungRegelnRepository, UNTERKUNFT_QK } from "../../unterkunft/repository.js"; import KraftstoffEinstellungen from "./KraftstoffEinstellungen.jsx"; import { kraftstoffRepository } from "../repository.js"; // RELECTURE LOT C : collee, aucune ligne ne bouge
 
 export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordnung, onZuordnen, onAufheben, weeks = [], preisEurL = null, schreibRechte = null, mitarbeiter = [] }) {
   // 04.09.2026 — le PROFIL descend jusqu'au magasin : les portes de révision
@@ -38,7 +38,7 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
   // standard : un droit retiré à l'écran des droits ne changeait rien ici.
   const lt = useLeitstand({ bearbeiter: wer || "Kraftstoff", rolle: drole, schreibRechte });
   const { fahrzeuge } = useFahrzeuge();
-  const [seg, setSeg] = useState("anfragen");
+  const [seg, setSeg] = useState("anfragen"); const qRegeln = useQuery({ queryKey: VERBRAUCH_REGELN_QK, queryFn: () => kraftstoffRepository.verbrauchRegeln() }); // RELECTURE LOT C : meme cle que VerbrauchWoche, collee, rien ne bouge
   const qUk = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste() });
   const qUkE = useQuery({ queryKey: ["unterkunft", "entscheidungen"],
     queryFn: () => unterkunftEntscheidungRepository.liste() });
@@ -104,10 +104,10 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
         <button className={seg === "verbrauch" ? "on" : ""} role="tab" data-anker="kraftstoff.reiter-verbrauch"
           aria-selected={seg === "verbrauch"} onClick={() => setSeg("verbrauch")}>📈 {tt("Verbrauch")}</button>
         <button className={seg === "bericht" ? "on" : ""} role="tab" aria-selected={seg === "bericht"}
-          onClick={() => setSeg("bericht")}>Σ {tt("Bericht")}</button>
+          onClick={() => setSeg("bericht")}>Σ {tt("Bericht")}</button><button className={seg === "einstellungen" ? "on" : ""} role="tab" data-anker="kraftstoff.reiter-einstellungen" aria-selected={seg === "einstellungen"} onClick={() => setSeg("einstellungen")}>⚙ {tt("Einstellungen")}</button>
       </div>
       {seg === "anfragen" && <LeitstandAnfragen lt={lt} fahrzeuge={fahrzeuge} toast={toast} weeks={weeks} drole={drole}
-        schreibRechte={schreibRechte} unterkunftKontext={unterkunftKontext} />}
+        schreibRechte={schreibRechte} unterkunftKontext={unterkunftKontext} schwelleProzent={qRegeln.data ? qRegeln.data.schwelleProzent : null} schwelleBereit={qRegeln.isSuccess} />}
       {seg === "belege" && <LeitstandBelege lt={lt} wer={wer} toast={toast}
         fahrzeuge={fahrzeuge} preisEurL={preisEurL} drole={drole} />}
       {/* BUGS-947 S147-7 / S147-5 : la trace nomme l homme courant, et le
@@ -119,8 +119,8 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
         <LeitstandZuordnung lt={lt} kaesten={kaesten || []} zuordnung={zuordnung || {}}
           onZuordnen={onZuordnen} onAufheben={onAufheben} toast={toast} />}
       {seg === "verbrauch" && <VerbrauchWoche lt={lt} weeks={weeks} mitarbeiter={mitarbeiter}
-        preisEurL={preisEurL} drole={drole} schreibRechte={schreibRechte} wer={wer} toast={toast} />}
-      {seg === "bericht" && <LeitstandBericht lt={lt} />}
+        preisEurL={preisEurL} drole={drole} schreibRechte={schreibRechte} wer={wer} toast={toast} onEinstellungenOeffnen={() => setSeg("einstellungen")} />}
+      {seg === "bericht" && <LeitstandBericht lt={lt} />}{seg === "einstellungen" && <KraftstoffEinstellungen regeln={qRegeln.data || null} drole={drole} schreibRechte={schreibRechte} wer={wer} toast={toast} />}
     </div>
   );
 }

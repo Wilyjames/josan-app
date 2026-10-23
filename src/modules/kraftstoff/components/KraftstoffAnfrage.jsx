@@ -12,9 +12,16 @@ import { euro, clean, uid } from "../../../lib/format.js";
 import { DAYS, dateLabel } from "../../../lib/dates.js";
 import { prepFile, saveFile } from "../../../lib/files.js";
 import { stufeFehler } from "../stufeFehler.js";
+import { treffpunktVorschlag } from "../treffpunkt.js";
 import { ersteOffeneStufe, verbrauchFuer, betragVorschlag, routenPunkte, umwegGueltig } from "../logic.js";
 // Bloc 17 : validation d'adresse réelle (Nominatim/OSM, Allemagne).
-import { adressePruefen } from "../../../lib/geo.js";
+import { adressePruefen, adresseAusText } from "../../../lib/geo.js";
+// ORDRE DE WILFRID (23.10, §0 bis) : « le systeme doit etre capable de tirer
+// l adresse de ce qui est ecrit ». AUCUNE AUTORITE NEUVE — la proposition
+// (recherche a la sortie du champ/Entrée, jamais à chaque frappe ; le
+// remplacement n'est qu'un geste) est déjà construite et déjà testée par
+// AdressenErfassen.jsx (einsatzsteuerung) ; on la COMPOSE, pas on la refait.
+import { AdressVorschlag } from "../../einsatzsteuerung/components/AdressenErfassen.jsx";
 import { schaetzeRoute } from "../km.js";
 import { useKraftstoff, useFahrzeuge, useMeineSchichten } from "../hooks.js";
 import { useVerbrauchEinstellungen } from "../../fuhrpark/hooks.js";
@@ -86,7 +93,22 @@ function ladeEntwurf(maId) {
   return mitClientRequestId({ ...LEERER_ENTWURF });
 }
 
-export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZurBestaetigung }) {
+// RELECTURE C (23.10) : EXTRAIT en feuille nommée, testable sans monter
+// tout le Stepper (renderToStaticMarkup) — avant, seule la décision pure
+// (treffpunktVorschlag) était testée ; le bouton, son ancre et tt()
+// pouvaient disparaître sans qu'aucun banc ne le voie.
+export function TreffpunktUebernehmenKnopf({ vorschlag, onUebernehmen }) {
+  if (!vorschlag) return null;
+  return (
+    <button type="button" className="linkbtn mt" data-anker="kraftstoff.treffpunkt-uebernehmen"
+      onClick={() => onUebernehmen(vorschlag.adresse)}>
+      ↩ {tt("Treffpunkt der Baustelle übernehmen")}
+    </button>
+  );
+}
+
+export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZurBestaetigung,
+  adresseSuchen = adresseAusText }) {
   const maId = me && me.id;
   const [entwurf, setEntwurf] = useState(() => ladeEntwurf(maId));
   const [schritt, setSchritt] = useState(() => Math.min(4, ersteOffeneStufe(ladeEntwurf(maId))));
@@ -143,6 +165,22 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
   // autocomplétion (datalist photon, deutsch). L'incorrect BLOQUE l'envoi.
   const [adressStatus, setAdressStatus] = useState({});
   const [vorschlaege, setVorschlaege] = useState([]);
+  // La proposition postale tirée du texte (Nominatim/Photon) part SEULEMENT
+  // à la sortie du champ ou sur Entrée — le signal change alors, jamais à
+  // chaque frappe (cadence Nominatim, geoPause).
+  // RELECTURE (23.10) : « Ziel-Adresse » apparaît à DEUX endroits du
+  // formulaire (Besonderheit à l'étape 1, Schicht à l'étape 2) — un seul
+  // champ logique, mais deux montages DIFFÉRENTS de <AdressVorschlag>. Un
+  // signal partagé par NOM de champ ferait hériter au second montage la
+  // valeur déjà non-nulle laissée par le premier, et JOSAN chercherait au
+  // montage — exactement ce qui est interdit. Même carte que `verlassen`
+  // dans AdressenErfassen.jsx : une clé par EMPLACEMENT de montage, jamais
+  // par nom de champ seul.
+  const [adrSuchSignal, setAdrSuchSignal] = useState({});
+  const adrAbgeschlossen = (sitz) => (e) => {
+    if (e && e.type === "keydown" && e.key !== "Enter") return;
+    setAdrSuchSignal((s) => ({ ...s, [sitz]: (s[sitz] || 0) + 1 }));
+  };
   const sucheTimer = useRef();
   const adresseTippen = (txt) => {
     clearTimeout(sucheTimer.current);
@@ -648,7 +686,10 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
                 placeholder={tt("Wohin ging die Fahrt?")}
                 onChange={(e) => { patch({ zielAdresse: e.target.value }); adresseTippen(e.target.value);
                   setAdressStatus((s) => ({ ...s, ziel: null })); }}
-                onBlur={() => feldPruefen("ziel", entwurf.zielAdresse)} />
+                onBlur={(e) => { feldPruefen("ziel", entwurf.zielAdresse); adrAbgeschlossen("besonderheit-ziel")(e); }}
+                onKeyDown={adrAbgeschlossen("besonderheit-ziel")} />
+              <AdressVorschlag wert={entwurf.zielAdresse} signal={adrSuchSignal["besonderheit-ziel"] || 0} tt={tt}
+                suchen={adresseSuchen} onUebernehmen={(a) => patch({ zielAdresse: a })} />
             </>
           )}
         </div>
@@ -666,7 +707,10 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
             placeholder={tt("Straße Nr., PLZ Ort")}
             onChange={(e) => { patch({ startAdresse: e.target.value }); adresseTippen(e.target.value);
               setAdressStatus((s) => ({ ...s, start: null })); }}
-            onBlur={() => feldPruefen("start", entwurf.startAdresse)} />
+            onBlur={(e) => { feldPruefen("start", entwurf.startAdresse); adrAbgeschlossen("start")(e); }}
+            onKeyDown={adrAbgeschlossen("start")} />
+          <AdressVorschlag wert={entwurf.startAdresse} signal={adrSuchSignal.start || 0} tt={tt}
+            suchen={adresseSuchen} onUebernehmen={(a) => patch({ startAdresse: a })} />
           {me && me.start && clean(entwurf.startAdresse) !== clean(me.start) &&
             <button className="linkbtn mt" onClick={() => patch({ startAdresse: me.start })}>
               ↩ {tt("Adresse aus dem Profil übernehmen")}
@@ -678,7 +722,20 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
             placeholder={tt("z. B. Bahnhofstr. 5, 67346 Speyer")}
             onChange={(e) => { patch({ zielAdresse: e.target.value }); adresseTippen(e.target.value);
               setAdressStatus((s) => ({ ...s, ziel: null })); }}
-            onBlur={() => feldPruefen("ziel", entwurf.zielAdresse)} />
+            onBlur={(e) => { feldPruefen("ziel", entwurf.zielAdresse); adrAbgeschlossen("schicht-ziel")(e); }}
+            onKeyDown={adrAbgeschlossen("schicht-ziel")} />
+          <AdressVorschlag wert={entwurf.zielAdresse} signal={adrSuchSignal["schicht-ziel"] || 0} tt={tt}
+            suchen={adresseSuchen} onUebernehmen={(a) => patch({ zielAdresse: a })} />
+          {/* Ordre de Wilfrid, 23.10 (§0 bis point 7, A3) : « ca doit proposer
+              le treffpunkt qui est lier au chantier ». Un GESTE, jamais un
+              remplissage silencieux — comme le bouton « Adresse aus dem
+              Profil übernehmen » juste au-dessus. */}
+          {!entwurf.besonderheit && entwurf.schichtInfo && (
+            <TreffpunktUebernehmenKnopf
+              vorschlag={treffpunktVorschlag({ baustelle: entwurf.schichtInfo.baustelle,
+                schichten, aktuelleAdresse: entwurf.zielAdresse })}
+              onUebernehmen={(a) => patch({ zielAdresse: a })} />
+          )}
           <div className="hint">{tt("Vorausgefüllt aus deinem Profil bzw. der Baustelle — Straße UND Ort sind Pflicht (n°76), sonst kann die Anfrage nicht gesendet werden.")}</div>
         </div>
       )}

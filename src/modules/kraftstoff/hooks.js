@@ -358,6 +358,10 @@ export function useMeineSchichten(name, sd) {
             // l'étape — la semaine et le bloc du plan, pas seulement un id.
             weekTag: week.tag, block: e.block,
             zielAdresse: zielAdresseVon(week, e, sd),
+            // Ordre de Wilfrid, 23.10 (A3) : le Treffpunkt de la cellule de
+            // plan, lu ici (deja porte par weekEinsaetze), pour que
+            // KraftstoffAnfrage.jsx puisse le PROPOSER (treffpunktVorschlag).
+            tp: e.tp || "",
             // Bloc 17 : seule une Schicht CONFIRMÉE ouvre la Tank-Anfrage.
             bestaetigt: bst === "bestaetigt", bestaetigungSt: bst,
           });
