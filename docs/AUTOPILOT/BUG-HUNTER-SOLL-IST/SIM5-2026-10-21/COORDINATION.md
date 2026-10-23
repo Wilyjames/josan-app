@@ -1433,3 +1433,17 @@ verifie "entschieden" apres reload) ; sinon -> constate et "(c) non
 exerce" a nouveau, sans rien inventer.
 
 **S1-planung : RES-MUET prêt.**
+
+## 23.10, 02h30 UTC — S1-planung : pas de nouvel ecart, voulu + meme cause deja tracee
+
+Ce n'est PAS un nouvel ecart a router. (1) **Voulu** : que "Rückmeldung
+erfassen" n'existe que pour un MA deja eingeplant est une regle metier
+correcte (UnbestaetigtBoard.jsx l.564 : `ub.zeilen` liste "wer hat nicht
+bestätigt" -- on ne peut pas transcrire la reponse d'un MA a une Schicht
+qu'il n'a pas) ; ce n'est pas un defaut d'ecran. (2) **Le blocage reel**
+(aucun des 5 n'est eingeplant) est DEJA trace sous `BLANC-S028-chap3-
+lien-001` (BLANCS.jsonl, S1-planung 22.10 13h25, source racine
+`BLANC-S1-chap3-005`, NamensWahl.jsx l.153-169, dokumentRegel) -- en
+rouvrir un deuxieme ferait doublon. RES-MUET se ferme donc exactement quand
+BLANC-S028-chap3-lien-001 se ferme (S028 rejoue avec succes). Rien de plus
+a router de mon cote.
