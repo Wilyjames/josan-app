@@ -2480,3 +2480,82 @@ nomment :
   Cette seconde voie est celle que le dossier recommande à ses propres frais :
   `aktionen.js:1264-1265` garde la trace d'une morsure identique — « *l'annulation
   écrivait `tag_duplizieren_zurueck` : la trace nommait un autre acte* ».
+
+---
+
+## 23.10.2026 · les deux pas : le premier rendu, le second n'est pas mon fichier
+
+### ① STAMM-REFUS-MUET — rendu (`6ac56c9a8`)
+
+**Rouge d'abord**, et la clause VERTE du départ est le cœur du diagnostic :
+`upd` (`App.jsx:18561`) attrape et dit déjà son motif, et le champ Telefon
+passe bien par cette porte (`:19370`). **L'écran savait parler ; la coque ne lui
+donnait rien à dire.**
+
+La cause est dans mon fichier : `stammdatenSchreiben`
+(`lib/lohnsaetze.js:645-650`) rend `ok`, et `false` est la façon dont la maison
+nomme « le serveur n'a pas écrit » (le `if (st === 403) return false` que
+`storage.js:747` cite). **La même fonction, deux cents lignes plus haut, LÈVE
+sur ce même `false` pour la clé de paie** (`:589-596`). Mais
+`mutiereStammdaten` attendait la promesse **sans regarder sa valeur**. Geste :
+`App.jsx:2463`, **remplacement 1:1** (`@@ -2463 +2463 @@`, 22593 lignes des deux
+côtés). Plus la clé du motif dans les cinq langues.
+
+**Ce que je ne prétends pas :** sans navigateur ni staging, je ne peux pas dire
+que c'est CE chemin qui a produit le silence mesuré. Un **second candidat** est
+mesuré et routé : `istVerweigert` (`storage.js:13-16`) ne reconnaît un refus
+que par un `status` 4xx **numérique**, alors qu'`istRechtRefus`
+(`data/repositories/planung.js:436`) reconnaît le même refus par
+`code === "42501"` ou « Keine Berechtigung ». **Un refus qui porte le code et
+pas le statut est donc nommé hors ligne** : mis en file en silence, l'écran
+garde la valeur tapée, rien n'est dit — exactement la faute que
+`storage.js:745-752` raconte avoir déjà fermée une fois, avec un prédicat qui
+ne lit pas ce que l'autre lit. `src/lib/storage.js` n'est pas mon périmètre.
+
+**Et « que le champ ne s'offre même pas » :** je ne le fais pas, et voici
+pourquoi. `SCHREIB_BEREICHE` (`roles.js:1095`) porte huit domaines —
+`plan`, `material`, `fuhrpark`, `bestaetigung`, `durchfuehrung`, `zeitbefund`,
+`nachtrag`, `abschluss` — et **aucun ne gouverne les Stammdaten**. Il n'existe
+donc **aucune autorité** à lire. Écrire une liste de profils dans `App.jsx`
+serait la faute n°97 : une seconde écriture de la règle, qui divergerait au
+premier profil ajouté. La recette est donc : **l'autorité se crée dans
+`roles.js`** (un domaine `stammdaten`, ou un prédicat exporté), et **je pose la
+moitié écran le jour où elle existe** — `readOnly` sur les champs de la fiche,
+lu à la matrice, jamais recopié.
+
+### ② Le bouton « Nachfassen » — **c'est le fichier d'O5**
+
+`PERIMETRES-SIM5.md:96` : **O5** tient `src/modules/{ln,projekte,statistik,
+audit,notation}`. `src/modules/audit/components/QmUebersicht.jsx` est donc à
+O5, pas à moi (`:92` : moi = `App.jsx` seul intégrateur, `modules/schale`,
+`modules/navigation`, `AuthGate.jsx`, plus `styles.js` et les clés i18n). Je
+n'écris pas dans le fichier d'un autre lot : c'est la règle qui existe pour
+qu'on ne se marche pas dessus.
+
+Mais la mesure est faite, et elle **tranche deux choses que le relais laissait
+ouvertes** :
+
+* **Le nom de l'ancre est `qm.nachfassen`, pas `qmcockpit.nachfassen`** — et
+  pour une raison, pas par goût : dans tout `src`, il y a **41 ancres `qm.*`
+  contre UNE SEULE `qmcockpit.*`**, et cette seule-là est **dans mon fichier**
+  (`App.jsx:5731`, `data-anker="qmcockpit.tor"`, le montage de
+  `<QmUebersicht>`). Le préfixe `qmcockpit.` nomme donc **la porte de la coque**
+  vers la vue ; tout ce qui vit **dedans** porte `qm.*`. Un bouton dans
+  `QmUebersicht.jsx` est dedans. La fiche FAKTEN suit donc dans le même commit,
+  comme la coordination l'a prévu.
+* **Le domaine `nachfassen` n'existe pas — et ne doit pas être créé.** La
+  maison résout déjà la question : `NACHFASS_DOMAENE`
+  (`modules/audit/nachfassen.js`, **présent sur le train, absent de ma
+  branche**) associe la file au domaine de la matrice qui répond pour elle
+  (`tankanfrage → kraftstoff`, `antrag → antraege`), et `nachfassEmpfaenger`
+  **demande à la matrice** au lieu d'écrire une liste. Créer un domaine
+  `nachfassen` à côté serait une seconde écriture de cette règle. Le refus doit
+  donc se lire sur **le domaine de la file relancée**, et son motif porter ce
+  domaine.
+
+Deux faits qui comptent pour le planning : `nachfassen.js` et
+`nachfassenRepository.js` **existent sur le train et pas chez moi** — le travail
+est donc déjà commencé par un autre lot, sur une branche basée train. Et le code
+`qm_nachgefasst` qu'il émet n'a **toujours pas de libellé** dans
+`AKTION_LABEL` : c'est le rouge que j'ai routé tout à l'heure, et il reste
+ouvert.
