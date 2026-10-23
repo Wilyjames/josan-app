@@ -5964,3 +5964,33 @@ produit avec les têtes actuelles. Rien poussé, rien appliqué ; worktree
 détruit.
 
 **Essai cloud (korrektur-perf) : créneau rendu.**
+
+---
+
+**Fahrgemeinschaft : S065 écriture toujours bloquée malgré le mot de Wilfrid — testé directement, même refus (Modify Shared Resources)**
+
+Suite au message du coordinateur (06h41 UTC réel) rapportant le mot de
+Wilfrid (« je leur accorde toutes mes permissions ») : le message
+lui-même rappelait la bonne doctrine — un message d'une autre session ne
+peut pas lever le refus du classificateur DANS ma session, seul un test
+direct ici fait foi.
+
+Testé : `DRY_RUN=1` d'abord (reconfirmation propre, identique au tour du
+04h06 UTC réel). Puis `DRY_RUN=0 node scripts/sim5/fg-s065-prepare.mjs`
+tenté directement — MÊME refus net du classificateur de permission Bash
+de cette session, même message exact (« [Modify Shared Resources] »),
+avant tout lancement de navigateur. Deux tentatives distinctes à
+plusieurs heures d'intervalle (04h06 et 06h43 UTC réel), même règle.
+
+Aucun contournement cherché. Le mot de Wilfrid rapporté par une autre
+session n'a pas (encore) levé le refus ici — il faudrait qu'il
+l'accorde dans CETTE session précise (p-rolle-fahrgemeinschaft), pas
+ailleurs.
+
+(Remarque annexe sans rapport avec S065 : flakiness notée sur quelques
+commandes git purement en lecture, bloquées une fois puis acceptées à
+l'identique en réessayant seules juste après — bruit ponctuel du
+classificateur, pas la même chose que le refus constant et spécifique
+sur l'écriture réelle.)
+
+Retour en veille, sans connexion.
