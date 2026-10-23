@@ -23,7 +23,7 @@
 //      dateien,                   — ids des documents/justificatifs associés
 //      ref, details }             — ancrage métier libre (semaine, bloc, id…)
 // ============================================================
-import { sGet, sSet, sSeriell, frischGelesen, sGetPraefix } from "./storage.js";
+import { sGet, sSet, sSeriell, frischGelesen, sGetPraefix, sGetBereich } from "./storage.js";
 import { queryClient } from "../data/queryClient.js";
 import { DISPO_ALLOW, DROLE_LABEL } from "./roles.js";
 
@@ -723,7 +723,7 @@ export async function richtigstellungenMitArchiv(bezug) {
 }
 
 /** Verlauf le plus récent d'abord ; filtrable par domaine. */
-export async function verlaufListe(domaene = null) {
+export async function verlaufListe(domaene = null, spanne = null) {   // OPT-01 : voir spanneWeit, en fin de fichier
   const log = await verlaufBereit(() => sGet(EVENTLOG_KEY, []));   // SIM5 : une ligne en route se relit
   const heute = Array.isArray(log) ? log : [];
   // ============================================================
@@ -764,7 +764,7 @@ export async function verlaufListe(domaene = null) {
   // ============================================================
   let scheiben = [];
   try {
-    const { zeilen, abgeschnitten } = await sGetPraefix(EVENTLOG_TAG_PRAEFIX);
+    const { zeilen, abgeschnitten } = await scheibenLesen(EVENTLOG_TAG_PRAEFIX, spanne);
     if (abgeschnitten) {
       console.warn("[verlauf] fenêtre vive tronquée par le plafond du serveur : "
         + zeilen.length + " tranches lues, il y en a peut-être davantage");
@@ -809,12 +809,12 @@ export async function verlaufListe(domaene = null) {
 //  par préfixe échoue tout court, on rend au moins l'ancienne clef : amputé
 //  valant mieux que vide, et jamais en silence.
 // ============================================================
-export async function verlaufArchiv(domaene = null) {
+export async function verlaufArchiv(domaene = null, spanne = null) {   // OPT-01 : voir spanneWeit, en fin de fichier
   const log = await sGet(EVENTLOG_ARCHIV_KEY, []);
   const alt = Array.isArray(log) ? log : [];
   let scheiben = [];
   try {
-    const { zeilen, abgeschnitten } = await sGetPraefix(EVENTLOG_ARCHIV_TAG_PRAEFIX);
+    const { zeilen, abgeschnitten } = await scheibenLesen(EVENTLOG_ARCHIV_TAG_PRAEFIX, spanne);
     if (abgeschnitten) {
       console.warn("[verlauf] archive tronquée par le plafond du serveur : "
         + zeilen.length + " tranches lues, il y en a peut-être davantage");
@@ -1060,4 +1060,82 @@ export async function verlaufNachholen() {
  *  bancs. Jamais pour décider : le Verlauf ne commande rien. */
 export function verlaufOffen() {
   return verlaufOffeneListe().map((z) => (z && z.e) || null).filter(Boolean);
+}
+
+// ============================================================
+//  SIM5 · OPT-01 (23.10.2026, O4) — LE JOURNAL NE RELIT PLUS TOUTES SES
+//  TRANCHES POUR MONTRER UN MOIS.
+//
+//  Ordre de Wilfrid du 23.10, 04 h 43 (CONSIGNES §0 bis, 38267cb2f) : « toute
+//  requête > 100 ms vue dans pg_stat_statements du staging se nomme et se
+//  corrige ». La seule de l'app qui dépasse est
+//  `select key, value from app_state where key like $1` — 213 appels, 274 ms
+//  de moyenne, 737 ms au pire (relevé par la coordination principale, lecture
+//  seule ; je ne peux pas le relire moi-même et je ne m'appuie donc pas
+//  dessus pour la CAUSE, qui est lue ici, au dépôt).
+//
+//  LA CAUSE, AU DÉPÔT : les clauses 480 et n°484 ont rangé le journal en une
+//  tranche PAR JOUR — ce qui était le bon correctif pour la charge d'ÉCRITURE
+//  qu'elles visaient. Mais la famille grandit d'une clef par jour et la
+//  LECTURE la prend entière : six appels de `sGetPraefix` dans ce fichier
+//  (l. 207, 223, 272, 291, 767, 817) demandent `key,value` de toutes les
+//  tranches, et `value` porte une journée de journal. Montrer un mois coûtait
+//  l'année.
+//
+//  LA SPANNE EST FACULTATIVE, ET C'EST LA CONDITION DU CORRECTIF. Les vingt
+//  lecteurs de `verlaufListe` et les quatre de `verlaufArchiv` appellent sans
+//  spanne et reçoivent EXACTEMENT ce qu'ils recevaient : le même tableau, le
+//  même ordre, la même troncature dite à la console. Seul celui qui SAIT la
+//  période qu'il montre la passe, et ne paie alors que ce qu'il montre. C'est
+//  le déplacement que les clauses 480 et 484 ont fait pour l'écriture, et dans
+//  ces mots-là : la borne n'est plus dans la CLEF, elle est chez le LECTEUR.
+//
+//  ⚠ L'ÉLARGISSEMENT D'UN JOUR N'EST PAS UNE PRUDENCE, IL EST OBLIGATOIRE, et
+//  c'est la trouvaille de ce pas. La clef d'une tranche porte le jour **UTC**
+//  (`archivTagKey`, l.85 : `ts.slice(0, 10)`), tandis que le filtre de
+//  l'appelant lit le jour **LOCAL** (`tagVon` → `isoDay(new Date(s))`,
+//  dokumentation/logic.js:115). À Berlin, le jour local vaut le jour UTC ou le
+//  jour UTC + 1 : une entrée du 30.04 à 23 h 30 UTC dort dans la tranche
+//  `2026-04-30` et compte pour le 1er mai. Une borne posée exactement sur le
+//  mois l'aurait PERDUE — et en silence, ce que la campagne interdit. On
+//  élargit donc d'un jour de chaque côté (l'autre côté pour un fuseau
+//  négatif, où le jour local vaut le jour UTC − 1) et on laisse l'appelant
+//  trancher au jour près, comme avant. Deux tranches de plus sur un mois : le
+//  gain reste entier. Le banc OPT-01 clause ④ joue ce cas pour de vrai.
+//
+//  CE QUI N'EST PAS BORNÉ, ET JE NE LE CACHE PAS : l'ancienne clef unique
+//  (`state:eventlog_archiv`, 4 139 entrées en production, 7 266 au staging,
+//  figées depuis le 08.10) est lue par `sGet` à chaque appel, spanne ou non.
+//  C'est une clef, pas une famille : la borner demanderait de MIGRER ces
+//  entrées en tranches, et « rien n'est supprimé, rien n'est migré » est la
+//  décision de la clause 480. Le coût est fixe, il ne grandit plus, et je
+//  préfère le dire que de laisser croire que ce lot l'a effacé.
+//
+//  ET UNE TRANCHE `ohne-datum` N'EST DANS AUCUNE SPANNE : elle sort donc de la
+//  lecture bornée. Ce n'est pas une perte — l'appelant qui passe une spanne
+//  filtre déjà sur le jour, et `imZeitraum` rend `false` pour une entrée dont
+//  la date ne se lit pas (dokumentation/logic.js:188). Le banc OPT-01 clause
+//  ③ le MESURE : l'ensemble rendu est identique, au même identifiant près.
+// ============================================================
+
+/** La plage de TRANCHES à lire pour une spanne de jours, élargie d'un jour de
+ *  chaque côté (voir le bloc ci-dessus : la clef est en UTC, le filtre en
+ *  local). `null` quand il n'y a pas de spanne lisible — l'appelant retombe
+ *  alors sur la lecture entière, qui est le comportement d'avant. */
+export function spanneWeit(spanne) {
+  const jour = /^\d{4}-\d{2}-\d{2}$/;
+  const von = spanne && typeof spanne.von === "string" ? spanne.von : "";
+  const bis = spanne && typeof spanne.bis === "string" ? spanne.bis : "";
+  if (!jour.test(von) || !jour.test(bis) || von > bis) return null;
+  const plus = (tag, n) =>
+    new Date(Date.parse(tag + "T00:00:00.000Z") + n * 86400000).toISOString().slice(0, 10);
+  return { von: plus(von, -1), bis: plus(bis, 1) };
+}
+
+/** Les tranches d'une famille : bornées quand on sait la période, entières
+ *  sinon. Une spanne illisible ne fait PAS lire une plage vide — elle fait
+ *  lire comme avant, parce qu'amputer en silence serait pire que payer. */
+async function scheibenLesen(praefix, spanne) {
+  const weit = spanneWeit(spanne);
+  return weit ? sGetBereich(praefix, weit.von, weit.bis) : sGetPraefix(praefix);
 }

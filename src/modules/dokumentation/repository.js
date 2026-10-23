@@ -554,7 +554,7 @@ export async function faktenFuer(abteilungId, spanne) {
 export async function verlaufFuer(domaenen, spanne) {
   const { verlaufListe, verlaufArchiv } = await import("../../lib/verlauf.js");
   const wunsch = new Set(leer(domaenen));
-  const [vive, archiv] = await Promise.all([verlaufListe(), verlaufArchiv()]);
+  const [vive, archiv] = await Promise.all([verlaufListe(null, spanne), verlaufArchiv(null, spanne)]);   // OPT-01 : la spanne BORNE la lecture (verlauf.js#spanneWeit)
   const gesehen = new Set();
   const out = [];
   let ausArchiv = 0;

@@ -342,7 +342,14 @@ describe("n°339 — KETTE (sens 2) : les vrais consommateurs sont câblés à l
       // 10.10.2026, clause 531 : `aenderungenSeit` (le relevé des clés écrites
       // quand le canal temps réel est mort) est la septième, et elle aussi
       // jette avec son statut. Le compte suit les portes, la règle ne bouge pas.
-      "chaque jet de window.storage doit porter son statut").toBe(7);
+      // 23.10.2026, SIM5 OPT-01 : `getBereich` (la lecture BORNÉE de la même
+      // famille de tranches, pour ne plus relire l'année afin de montrer un
+      // mois) est la huitième, et elle jette avec son statut comme les sept
+      // autres — c'est `getPraefix` mot pour mot sur ce point. CETTE CLAUSE NE
+      // GARDE PAS LE NOMBRE DE PORTES, elle garde que CHACUNE porte son
+      // statut : le `throw error;` nu reste à zéro juste au-dessus, et c'est
+      // lui qui est la règle.
+      "chaque jet de window.storage doit porter son statut").toBe(8);
   });
 
   it("⑯ `AuthGate.jsx` lit le 401 AVANT d'accuser le câble", () => {

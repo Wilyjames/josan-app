@@ -12,7 +12,7 @@ import { istSitzungTot, sitzungTotMelden, sitzungWiederDa } from "./sitzung-tot.
 // pas sa session »). Un 408/429 reste un « réessaie », donc un tunnel.
 export const istVerweigert=(fehler)=>{
   const st=Number(fehler&&fehler.status);
-  return Number.isFinite(st)&&st>=400&&st<500&&st!==401&&st!==408&&st!==429&&!istSitzungTot(fehler);
+  return (String(fehler&&fehler.code||"")==="42501"||/Keine Berechtigung/i.test(String(fehler&&fehler.message||""))||Number.isFinite(st)&&st>=400&&st<500&&st!==401&&st!==408&&st!==429)&&!istSitzungTot(fehler);  // ABW-REFUS-SANS-STATUT-NOMME-HORS-LIGNE : voir en fin de fichier
 };
 // Les motifs de file qui ne repartent JAMAIS seuls : ils attendent un geste (`ausstandBestaetigen`).
 // 14.10.2026, Wilfrid : « un changement doit s'appliquer en Echtzeit sans demander mon avis » — « sitzung » n'en fait plus partie : la saisie repart seule dès qu'une session est là (sa version lue voyage toujours avec elle : une collision reste retenue).
@@ -1762,4 +1762,108 @@ export function spiegelVergessen(){
     for(const k of weg)localStorage.removeItem(k);
     return weg.length;
   }catch{return 0;}
+}
+
+// ============================================================
+//  ABW-REFUS-SANS-STATUT-NOMME-HORS-LIGNE — UN REFUS NOMMÉ EST UN REFUS.
+//  23.10.2026 · O4 · périmètre étendu par écrit (CONSIGNES §0 bis, 8aff7d93a)
+//
+//  Pourquoi la règle vit en haut et son explication ici : une soixantaine de
+//  lignes de ce fichier sont citées par numéro dans les documents de la
+//  campagne (`storage.js:19`, `:31`, `:40`, `:43`, …). La ligne 15 est donc
+//  REMPLACÉE une pour une, et ce paragraphe s'ajoute après la dernière ligne,
+//  où il ne bouscule rien.
+//
+//  LE DÉFAUT. `istVerweigert` ne reconnaissait un refus que par un `status`
+//  4xx NUMÉRIQUE. Son propre commentaire nommait pourtant le cas — « RLS qui
+//  refuse l'écriture à ce rôle (403 / 42501) » : il NOMMAIT 42501 et ne le
+//  TESTAIT pas. Or supabase-js rend une erreur de base SANS `status` :
+//  `{ code: "42501", message, details, hint }`. Elle tombait donc dans la
+//  branche du tunnel, la saisie partait en file et se rejouait à chaque retour
+//  de réseau, et la personne lisait « hors ligne » là où le serveur avait dit
+//  NON.
+//
+//  CE N'EST PAS UNE INTENTION NEUVE : c'est celle que l'unique appelant
+//  (`:754`) a déjà écrite, pour le cas que le prédicat manquait — « tout ce
+//  qui n'était ni collision ni 401 tombait donc dans la branche du tunnel :
+//  la file annonçait “rien n'est perdu” pour une écriture que le serveur avait
+//  refusée POUR DE BON. Un refus définitif se dit à l'appelant. »
+//
+//  ET LA MAISON SAVAIT DÉJÀ LE RECONNAÎTRE : `istRechtRefus`
+//  (`src/data/repositories/planung.js:436-441`) le fait par `42501` OU
+//  « Keine Berechtigung ». Deux prédicats pour un même refus, et c'était le
+//  plus permissif qui gardait la saisie en otage. Ils disent maintenant la
+//  même chose — le banc le vérifie cas par cas, les deux côte à côte.
+//
+//  SANS IMPORT, à dessein : l'en-tête de ce fichier le demande (« la règle de
+//  reconnaissance vit à côté, sans import, pour rester relisible »), et une
+//  lib n'importe pas d'un repository.
+//
+//  CE QUI NE CHANGE PAS. Un 408 ou un 429 reste un « réessaie », un 401 reste
+//  une session, un `Failed to fetch` reste un vrai hors ligne, et une session
+//  morte garde le dernier mot (`!istSitzungTot`).
+//
+//  CE QUE JE N'AI PAS TOUCHÉ, ET QUI MÉRITE D'ÊTRE NOMMÉ — BLANC-O4-X05-06 :
+//  une collision qui porte un `status` 4xx (par exemple 409) est classée
+//  `verweigert` par ce prédicat, puisque `istSitzungTot` rend `false` sur
+//  `e.kollision` et que 409 est dans la plage. Les deux motifs retiennent la
+//  file (`HALTEGRUENDE`), donc rien n'est perdu ; mais ce n'est pas le même
+//  mot, et ce n'est pas l'un des deux écarts qu'on m'a confiés. Mesuré par le
+//  banc, pas corrigé.
+//
+//  Banc : src/lib/__tests__/sim5-x05-zwei-stille-verweigerungen.test.js
+// ============================================================
+
+// ============================================================
+//  SIM5 · OPT-01 (23.10.2026, O4) — LIRE UNE FAMILLE DE TRANCHES SUR UNE
+//  PLAGE, ET NON EN ENTIER.
+//
+//  `sGetPraefix` (l.468) ramène TOUTE la famille. Pour les deux familles du
+//  journal — une tranche par jour, depuis le 08.10 — cela veut dire relire
+//  des centaines de jours pour en montrer un mois. La requête correspondante
+//  est la seule de l'app au-dessus de 100 ms au staging (`select key, value
+//  from app_state where key like $1`, 213 appels, 274 ms de moyenne, 737 ms
+//  au pire, relevée par la coordination principale dans pg_stat_statements).
+//
+//  CETTE PORTE EST UNE BORNE, PAS UN FILTRE QUI ARRIVE TROP TARD : quand le
+//  backend sait la servir, les octets des jours non demandés NE PARTENT PAS
+//  de la base. C'est ce que le banc OPT-01 compte.
+//
+//  LE REPLI EST COMPLET ET IL EST VOULU — trois cas y tombent, et dans aucun
+//  rien ne se perd : le monde de DÉMONSTRATION, le poste en localStorage, et
+//  le backend qui ne connaît pas encore la porte (un bundle antérieur, une
+//  doublure de banc partielle). Dans ces trois cas on relit par préfixe, puis
+//  on applique EXACTEMENT la même borne en mémoire : plus lent, jamais faux.
+//  C'est le même choix que `sGetPraefix` fait à sa ligne 495, et pour la même
+//  raison : « on le DIT, et l'appelant retombe sur ce qu'il sait faire ».
+//
+//  LES BORNES SE COMPARENT SUR LA QUEUE DE LA CLEF, c'est-à-dire sur ce qui
+//  suit le préfixe — le jour. En monde DÉMO, `echteKey` préfixe tout par
+//  `demo:` ; c'est `sGetPraefix` qui le retire déjà dans les clefs qu'il rend,
+//  donc la queue se lit de la même façon des deux côtés du repli.
+// ============================================================
+export async function sGetBereich(rohPraefix, von, bis) {
+  const a = String(von == null ? "" : von), b = String(bis == null ? "" : bis);
+  if (!a || !b || a > b) {
+    throw new Error("sGetBereich : bornes absentes ou inversées : " + a + " … " + b);
+  }
+  const queue = (k) => String(k).slice(String(rohPraefix).length);
+  const imBereich = (k) => { const t = queue(k); return t >= a && t <= b; };
+  if (!DEMO && istTeamModus() && typeof window.storage.getBereich === "function") {
+    const r = await window.storage.getBereich(echteKey(rohPraefix), a, b);
+    sitzungWiederDa();
+    const praefix = echteKey(rohPraefix);
+    const zusatz = praefix.length - String(rohPraefix).length;
+    const zeilen = [];
+    for (const z of (r && Array.isArray(r.zeilen) ? r.zeilen : [])) {
+      if (!z || typeof z.key !== "string" || z.value == null) continue;
+      try {
+        zeilen.push({ key: zusatz ? z.key.slice(zusatz) : z.key,
+          wert: typeof z.value === "string" ? JSON.parse(z.value) : z.value });
+      } catch { /* idem `sGetPraefix` : une tranche abîmée n'emporte pas la lecture */ }
+    }
+    return { zeilen, abgeschnitten: !!(r && r.abgeschnitten) };
+  }
+  const r = await sGetPraefix(rohPraefix);
+  return { zeilen: r.zeilen.filter((z) => imBereich(z.key)), abgeschnitten: r.abgeschnitten };
 }

@@ -60,6 +60,7 @@ const MIENNES = [
   "20261022223000_sim5_push_zustellung_zaehlt_und_nennt.sql",
   "20261022224000_sim5_push_probe_geht_sofort.sql",
   "20261023000000_sim5_ein_gleicher_hinweis_schreibt_sich_einmal.sql",
+  "20261023002000_sim5_eine_erfundene_quelle_passt_zu_nichts.sql",   // BLANC-O4-NOTIF-02, train 4
 ];
 
 const DECOR = `
@@ -186,6 +187,10 @@ describe("MANIFESTE O4 · chacune se rejoue", () => {
     const g = await corps("public.glocke_senden(jsonb)");
     expect(g, "les trois sorts de 223000 sont là").toContain("ohne_empfaenger");
     expect(g, "et le compte de ce qui n'a pas changé").toContain("v_unver");
+    // BLANC-O4-NOTIF-02 (20261023002000) : plus de clef inventée, et le refus
+    // se nomme par l'adresse et le titre.
+    expect(g, "la clef inventée a disparu").not.toContain("'nx-' || gen_random_uuid()");
+    expect(g, "et le refus se nomme lisiblement").toContain("v_an || ' · ' || v_titel");
     const p = await corps("public.push_probe_anfordern(text, text, text)");
     expect(p, "le tic immédiat de 224000 est là").toContain("push_uhr_ticken(true)");
     const fk = Number((await un(`select count(*) as c from pg_constraint
@@ -263,11 +268,11 @@ describe("MANIFESTE O4 · aucune n’OCTROIE un droit, et la seule qui en retire
 });
 
 describe("MANIFESTE O4 · ce que le manifeste doit dire", () => {
-  it("⑨ les cinq sont bien CINQ, et 20261022223000 n'est pas oubliée", () => {
+  it("⑨ elles sont SIX, et 20261022223000 n'est pas oubliée", () => {
     // La demande relayée n'en nommait que quatre. Celle-ci manquait : c'est le
     // maillon 3, celui qui COMPTE et NOMME les destinataires.
     for (const f of MIENNES) expect(fs.existsSync(path.join(MIG, f)), f).toBe(true);
-    expect(MIENNES).toHaveLength(5);
+    expect(MIENNES).toHaveLength(6);
     expect(MIENNES.some((f) => f.startsWith("20261022223000")), "le maillon 3").toBe(true);
   });
 

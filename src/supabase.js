@@ -512,3 +512,62 @@ try {
       .catch((e) => console.warn("[realtime v2]", e));
   }
 } catch { /* environnement sans window : rien à faire */ }
+
+// ============================================================
+//  SIM5 · OPT-01 (23.10.2026, O4) — LA LECTURE BORNÉE D'UNE FAMILLE DE
+//  TRANCHES.
+//
+//  Ordre de Wilfrid du 23.10, 04 h 43 (CONSIGNES §0 bis, 38267cb2f) : « toute
+//  requête > 100 ms vue dans pg_stat_statements du staging se nomme et se
+//  corrige ». La principale a relevé la seule qui dépasse :
+//  `select key, value from app_state where key like $1` — 213 appels, 274 ms
+//  en moyenne, 737 ms au maximum. C'est `getPraefix` ci-dessus, appelée six
+//  fois par `lib/verlauf.js` sur deux familles d'une tranche PAR JOUR : la
+//  famille grandit sans fin, et chaque lecture la prend entière pour n'en
+//  montrer qu'un mois.
+//
+//  CE QUE LA BORNE AJOUTE À UN INDEX, et pourquoi les deux ne sont pas la
+//  même chose : un index `text_pattern_ops` (posé à côté par « Essai cloud »)
+//  rend le `like 'x%'` indexable ; une BORNE `>=`/`<=` est servie par l'index
+//  btree ORDINAIRE de la colonne, quelle que soit la collation de la base. Et
+//  la borne a un gain que l'index n'a pas : elle ne RAMÈNE PAS les octets des
+//  jours qu'on ne montre pas — or c'est `key,value` qu'on demande, et `value`
+//  porte des tranches entières de journal.
+//
+//  PAS DE SENTINELLE EN FIN DE BORNE, et c'est mesuré plutôt que supposé : la
+//  clef d'une tranche est EXACTEMENT `praefix + <jour>` (dix caractères) ou
+//  `praefix + "ohne-datum"` (verlauf.js:85 et :266). `lte(praefix + bis)`
+//  prend donc la tranche de `bis` elle-même et rien de plus. Une sentinelle
+//  (`￿`) couvrirait un suffixe qui n'existe pas, au prix d'un caractère
+//  exotique dans une URL — le banc OPT-01 vérifie la forme des clefs au lieu
+//  de parier dessus.
+//
+//  LE RESTE EST MOT POUR MOT `getPraefix` : même garde sur les jokers, même
+//  plafond explicite (un PostgREST sans `limit` tronque à mille lignes SANS
+//  erreur), même filtre `startsWith` après coup, même façon de dire qu'on a
+//  été coupé. Une seule règle de lecture pour une seule famille.
+//
+//  AJOUTÉE APRÈS LA DERNIÈRE LIGNE, et non dans l'objet : `src/supabase.js`
+//  est cité par numéro jusqu'à la ligne 476, et l'écrire dans le littéral
+//  aurait décalé ces citations. C'est le MÊME objet que `window.storage`
+//  (l.494) : la porte est donc là pour tous ses appelants.
+// ============================================================
+SUPABASE_SPEICHER.getBereich = async function getBereich(praefix, von, bis) {
+  if (typeof praefix !== "string" || !praefix || /[%*]/.test(praefix)) {
+    throw new Error("getBereich : préfixe vide ou portant un joker (% ou *) : " + praefix);
+  }
+  const a = String(von == null ? "" : von), b = String(bis == null ? "" : bis);
+  if (!a || !b || a > b) {
+    throw new Error("getBereich : bornes absentes ou inversées : " + a + " … " + b);
+  }
+  const { data, error, status } = await supabase
+    .from("app_state").select("key,value")
+    .gte("key", praefix + a)
+    .lte("key", praefix + b)
+    .order("key", { ascending: true })
+    .limit(SUPABASE_SPEICHER.PRAEFIX_MAX);
+  if (error) throw mitStatus(error, status);
+  const roh = Array.isArray(data) ? data : [];
+  const zeilen = roh.filter((z) => z && typeof z.key === "string" && z.key.startsWith(praefix));
+  return { zeilen, abgeschnitten: roh.length >= SUPABASE_SPEICHER.PRAEFIX_MAX };
+};

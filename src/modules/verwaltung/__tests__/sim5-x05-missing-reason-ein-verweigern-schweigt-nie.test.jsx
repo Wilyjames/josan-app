@@ -141,7 +141,7 @@ const vwAttrappe = () => ({
   urlaubVorlageSetzen: async () => {},
   urlaubVorlageEntfernen: async () => {},
   urlaubAntraege: async () => [],
-  psaBestellungSpeichern: async () => {},
+  // 23.10 (O4) — ICI VIVAIT UN SECOND `psaBestellungSpeichern`, DE MOI (b02cb62da) : la clef est déjà à la l.134 et le doublon l'écrasait en silence (`no-dupe-keys`, la seule erreur eslint que MON lot ait posée au dépôt) ; les deux corps étaient identiques, donc la doublure n'a jamais menti. REMPLACÉE, PAS RETIRÉE : sept lignes de ce banc sont citées par numéro (265, 301, 306, 311, 317, 342, 358) et un retrait les décalerait toutes.
   kostenSpeichern: async () => {},
   kostenLoeschen: async () => {},
   kostenWiederherstellen: async () => {},

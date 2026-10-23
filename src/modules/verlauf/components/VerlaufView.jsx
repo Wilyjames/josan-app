@@ -263,7 +263,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
   useEffect(() => {
     let ok = true;
     (async () => {
-      const [live, arch] = await Promise.all([verlaufListe(), verlaufArchiv()]);
+      const sp = verlaufSpanne(fPeriode, { tag: fTag, woche: fWoche, monat: fMonat, jahr: fJahr });  const [live, arch] = await Promise.all([verlaufListe(null, sp), verlaufArchiv(null, sp)]);   // OPT-01 : la lecture ne prend que la période montrée (verlauf.js#spanneWeit élargit d'un jour, UTC contre local)
       if (!ok) return;
       const nun = Date.now();
       setJetzt(nun);
@@ -285,7 +285,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
       setAlle(nur(live)); setArchiv(nur(arch)); setLaedt(false);
     })().catch(() => setLaedt(false));
     return () => { ok = false; };
-  }, [nurKey]);
+  }, [nurKey, verlaufSpanne(fPeriode, { tag: fTag, woche: fWoche, monat: fMonat, jahr: fJahr }).von, verlaufSpanne(fPeriode, { tag: fTag, woche: fWoche, monat: fMonat, jahr: fJahr }).bis]);   // OPT-01 : on se rejoue quand les BORNES changent — et PAS quand l'effet sème ses propres champs (« alle » ne porte aucune borne, donc le semis ne relit rien)
 
   // §12.3 — une entrée corrigée reste lisible telle qu'elle a été écrite,
   // mais elle porte le renvoi vers sa correction. On ne réécrit rien.

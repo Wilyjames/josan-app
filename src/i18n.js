@@ -3684,3 +3684,66 @@ export function setActiveLang(l){
   try { if (typeof document !== "undefined" && document.documentElement)
     document.documentElement.lang = LOCALES[LANG] || LOCALES.de; } catch { /* hors DOM */ }
 }
+
+// ============================================================
+//  SIM5 · X05 (23.10.2026, O4) — LE REFUS DE LA PAIE, EN CINQ LANGUES.
+//
+//  « Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen. » est la
+//  phrase que `stammdatenSchreiben` (lib/lohnsaetze.js) jette quand
+//  l'écriture des taux rend `false`, et qu'App.jsx:2441 passe à `tt` par
+//  `schreibFehlerText`. Elle n'est PAS neuve — les bancs n428 et n429 la
+//  citent de longue date — mais jusqu'à mon lot d3af3988a elle n'atteignait
+//  jamais l'écran : l'erreur portait `bereitsGemeldet = true` et le toast se
+//  taisait. En rendant le refus audible, je l'ai rendu audible EN ALLEMAND.
+//  Le trou de dictionnaire est antérieur ; la visibilité est de moi.
+//
+//  POURQUOI CE N'EST PAS UNE DÉCISION DE DOCTRINE : les deux AUTRES sorties
+//  de `schreibFehlerText` — `KOLLISION_MELDUNG` et le repli « Speichern
+//  fehlgeschlagen » — sont déjà traduites dans les cinq langues. La maison
+//  traduit cette famille ; il manquait UNE entrée, dans la même fonction,
+//  pour le même `tt`. Et le pli de `ausWoerterbuch` sur « — » ne pouvait rien
+//  sauver : aucune des deux moitiés n'est au dictionnaire, donc il aurait
+//  rendu la ligne ENTIÈREMENT allemande.
+//
+//  CHAQUE MOT EST REPRIS D'UNE TRADUCTION QUE LA MAISON PORTE DÉJÀ — je n'ai
+//  rien inventé, et voici d'où vient quoi :
+//   · « Lohnsätze » → « nur wer die Lohnsätze pflegt, ändert eine Kondition »
+//     (taux horaires / wage rates / ücret tarifeleri / stawki płac /
+//      tarifele salariale)
+//   · « nicht gespeichert » → « Kondition nicht gespeichert »
+//     (non enregistrée / not saved / kaydedilmedi / nie został zapisany /
+//      nu a fost salvată)
+//   · « Stammdaten » → « Kein Stammdatensatz — Lohn nicht freigebbar »
+//     (données de base / master data / ana veri / dane podstawowe /
+//      datele de bază)
+//   · « unverändert » → « Aus dem Datencenter entfernt — Daten der App
+//     unverändert. » et « Keine Korrektur — Prognose unverändert »
+//     (inchangées / unchanged / değişmedi / bez zmian / neschimbate)
+//
+//  POSÉES ICI, PAS DANS `src/i18n.auto.js`, et le périmètre est ÉCRIT :
+//  PERIMETRES-SIM5.md:115-118 (21.10, 21 h 20) — « O4 et O7 [...] peuvent
+//  AJOUTER leurs clefs à `src/i18n.js` (chacune les siennes, en fin de bloc,
+//  jamais une retouche des clefs d'autrui) ». Le dictionnaire généré, lui,
+//  est produit par `scripts/complete-i18n.cjs`, qui APPELLE
+//  translate.googleapis.com : je ne l'écris pas et je ne le lance pas.
+//  APRÈS LA DERNIÈRE LIGNE DU FICHIER, et c'est voulu : `src/i18n.js` est
+//  cité par numéro jusqu'à la ligne 3414 (`tt` à 3350), et une insertion
+//  plus haut aurait décalé ces citations. Rien ne se perd à être ici : la
+//  clef est ABSENTE du tableau auto, donc `Object.assign(I18N[lang],
+//  auto[lang])` ne l'écrase jamais, et `nachtraege()` rejoué après la fusion
+//  ne la retire pas non plus.
+//
+//  LA FIN PROPRE, qui n'est pas de mon ressort : à la fusion, la clef rejoint
+//  `i18n.auto.js` et ce bloc se retire — exactement le chemin que le lot L02
+//  de BUGS-947 a écrit pour S007-2 (voir i18n.js:2180-2188).
+//
+//  ⚠ À RELIRE PAR QUI TIENT LA LANGUE : le turc, le polonais et le roumain
+//  sont posés SANS LOCUTEUR. Ils sont listés comme DOUTEUX au fix §3, comme
+//  l'exige la note d'ABW-X16-LANG-02.
+// ============================================================
+const O4_STAMM_REFUS = "Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen.";
+Object.assign(I18N.fr, { [O4_STAMM_REFUS]: "Taux horaires non enregistrés — données de base laissées inchangées." });
+Object.assign(I18N.en, { [O4_STAMM_REFUS]: "Wage rates not saved — master data left unchanged." });
+Object.assign(I18N.tr, { [O4_STAMM_REFUS]: "Ücret tarifeleri kaydedilmedi — ana veriler değişmedi." });
+Object.assign(I18N.pl, { [O4_STAMM_REFUS]: "Stawki płac nie zostały zapisane — dane podstawowe bez zmian." });
+Object.assign(I18N.ro, { [O4_STAMM_REFUS]: "Tarifele salariale nu au fost salvate — datele de bază neschimbate." });
