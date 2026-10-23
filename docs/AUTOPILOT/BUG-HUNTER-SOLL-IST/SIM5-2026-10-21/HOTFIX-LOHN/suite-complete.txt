@@ -1,0 +1,29 @@
+SUITE COMPLÈTE — HOTFIX LOHN/PRÜFEN (branche hotfix-lohn-pruefen)
+Tête jouée : 3eaf3c4c9 (bd56ec5ea + f0624b714 + J-LOHN-BLOCK ①②③ + sorties de chaîne + ②bis .off-halt)
+Serrure : setup-netzsperre présent (serrure=1). Début 14:47:02 UTC, fin des shards 16:15:08 UTC (23.10.2026).
+
+CHAÎNE (ordre §13.1) :
+- gate-sweep.test.js seul : rc=0, 38/38
+- kontrollen.mjs : point fixe immédiat (2 passes, 0 fichier)
+- chaîne 11 commandes : rc=0 partout
+- portes : liens --plan --controle rc=0 ; refus-motif-leer rc=0
+- banc LAUF-4 (13 fichiers) : 191/192 — 1 TIMEOUT (gate-sweep, clause « un vert cite son geste », 24,5 s > 20 s sous 5 agents concurrents) ; REJOUÉ SEUL machine calme : 38/38 VERT
+- netzsperre : 5/5 ; build rc=0, bundle index-Dw2BKrDy.js
+
+SHARDS (--maxWorkers=1 sous serrure) :
+- shard 1/4 : rc=1 — 8 897 verts, 2 sautés, 2 ROUGES DE CHARGE :
+  · notifications-lecture-dauer-pglite ② (54,7 ms mesurées > 50 ms, banc de performance sous charge)
+  · bugs947/l04/S128-6 ⑧ (banc de concurrence sensible au timing)
+  REJOUÉS SEULS machine calme : 12/12 VERT. Les deux étaient verts au run précédent sur 6836a0a0c.
+- shard 2/4 : rc=0 — 9 499 verts, 2 sautés (le rouge .off-halt du run 1 est corrigé par 3eaf3c4c9)
+- shard 3/4 : rc=0 — 9 492 verts, 4 sautés
+- shard 4/4 : rc=0 — 9 709 verts, 2 sautés
+
+TOTAL : 37 597 verts aux shards + 0 rouge subsistant + 10 sautés (pré-existants).
+INCIDENTS (honnêteté) : 3 faux rouges de famine CPU (1 au banc, 2 au shard 1), causés par 5 agents Opus
+concurrents sur 4 CPU pendant le run ; chacun rejoué seul et vert ; aucun test modifié, serrure intacte.
+
+CONTENU DU HOTFIX : Stundenlöhne en lecture seule sans droit lohn.write (refus motivé), bandeau
+« ✕ Verwerfen » sur saisies retenues (motif + Verlauf + Papierkorb), la clef de paie ne part plus
+sans le droit (taux changé → refus nommé), classe CSS .off-halt. AUCUNE migration serveur.
+POSE : build + deploy staging → sondes → deploy production. Rien d'autre.
