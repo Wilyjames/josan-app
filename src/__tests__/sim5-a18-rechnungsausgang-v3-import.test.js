@@ -24,7 +24,7 @@
 import { readFileSync } from "node:fs";
 import { describe, it, expect } from "vitest";
 import * as XLSX from "xlsx";
-import { parseRegister, parseZeitraum, zahlAusZelle } from "../lib/excel.js";
+import { parseRegister, parseZeitraum, zahlAusZelle, zeitraumMeldung } from "../lib/excel.js";
 import { rowAnrs } from "../modules/ln/rechnung.js";
 
 //  La forme du v3 : cinq lignes de KPI, une ligne vide, l'en-tête en ligne 7.
@@ -425,21 +425,61 @@ describe("A18 ⑪ les vingt-cinq formes de période du vrai classeur", () => {
 // ============================================================
 describe("A18 ⑫ la periode illisible arrive sous les yeux de qui peut la corriger", () => {
   const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
+  const EXCEL = readFileSync(new URL("../lib/excel.js", import.meta.url), "utf8");
   const I18N = readFileSync(new URL("../i18n.auto.js", import.meta.url), "utf8");
   const PHRASE = "Leistungszeiträume nicht gelesen — bitte in der Datei korrigieren";
+  //  Les deux vraies cellules du classeur, celles que `parseZeitraum` refuse.
+  const lignes = (n) => Array.from({ length: n }, (_, k) => ({
+    zeitraumNichtGelesen: { zelle: "K" + (8 + k), zeile: 8 + k, roh: "28.01.20" + k } }));
+  const DEUX = [{ eingNetto: 1 },
+    { zeitraumNichtGelesen: { zelle: "K8", zeile: 8, roh: "28.01.206" } },
+    { zeitraumNichtGelesen: { zelle: "K14", zeile: 14, roh: "27 -29.03.20226" } }];
 
-  it("l'import du registre LIT le drapeau et le dit, par tt()", () => {
-    const i = APP.indexOf("const upReg=");
-    expect(i, "le gestionnaire d'import existe").toBeGreaterThan(0);
-    const bloc = APP.slice(i, APP.indexOf("rd.readAsArrayBuffer", i));
-    expect(bloc, "le drapeau est lu la ou le registre entre").toContain("zeitraumNichtGelesen");
-    expect(bloc, "la phrase passe par tt(), elle n'est pas de l'allemand en dur").toContain(`tt("${PHRASE}")`);
+  it("rien a dire : le lecteur se TAIT, il n'annonce pas zero probleme", () => {
+    expect(zeitraumMeldung([{ eingNetto: 1 }, { eingNetto: 2 }])).toBe("");
+    expect(zeitraumMeldung([])).toBe("");
+    expect(zeitraumMeldung(null), "un registre absent n'est pas un registre fautif").toBe("");
   });
 
-  it("la cellule fautive est NOMMEE, pas seulement comptee", () => {
-    const i = APP.indexOf("const upReg=");
-    const bloc = APP.slice(i, APP.indexOf("rd.readAsArrayBuffer", i));
-    expect(bloc, "la cellule voyage avec l'avis").toMatch(/zeitraumNichtGelesen\.zelle/);
+  it("la cellule fautive est NOMMEE, pas seulement comptee — avec sa chaine brute", () => {
+    const txt = zeitraumMeldung(DEUX);
+    expect(txt, "le compte").toContain("(2)");
+    expect(txt, "la premiere cellule").toContain("K8");
+    expect(txt, "et ce qu'elle contient vraiment").toContain("28.01.206");
+    expect(txt, "la seconde cellule").toContain("K14");
+    expect(txt).toContain("27 -29.03.20226");
+  });
+
+  it("l'avis ne devient pas une liste illisible : six cellules au plus, le compte reste juste", () => {
+    const txt = zeitraumMeldung(lignes(9));
+    expect(txt, "le compte dit NEUF").toContain("(9)");
+    expect(txt.split("K").length - 1, "mais six cellules nommees").toBe(6);
+  });
+
+  it("la phrase passe par le dictionnaire, elle n'est pas de l'allemand en dur", () => {
+    expect(EXCEL, "tt() au point de la phrase").toContain(`tt("${PHRASE}")`);
+  });
+
+  it("LA COQUE N'A PAS GROSSI D'UNE LIGNE — l'invariant, garde ici", () => {
+    //  POURQUOI CE CAS EXISTE. Ma premiere version de ce correctif INSERAIT
+    //  douze lignes dans `src/legacy/App.jsx` (hunk `@@ -17260,7 +17260,19 @@`),
+    //  le fichier le plus cite par ligne du depot : 28 262 renvois `App.jsx:N`
+    //  dans l'arbre, dont 12 139 APRES 17260 — tous auraient glisse d'un cran,
+    //  en silence. La coordination l'a releve, et elle avait raison : le meme
+    //  jour, je relevais la meme faute chez un autre lot pour deux lignes.
+    //
+    //  Le calcul est donc descendu dans le lecteur unique d'A18
+    //  (`lib/excel.js`, pose APRES sa derniere ligne : derniere citation 484,
+    //  fichier de 523 lignes avant, rien ne bouge), et il ne reste dans la
+    //  coque que l'EXTENSION de deux lignes existantes, sur ces memes lignes.
+    expect(APP.split("\n").length, "le nombre de lignes de App.jsx").toBe(22594);
+    const l = APP.split("\n");
+    expect(l[17256], "17257 — l'import du lecteur, etendu sur place")
+      .toContain('{leseWorkbook,parseRegister,zeitraumMeldung}=await import("../lib/excel.js")');
+    expect(l[17262], "17263 — l'avis, en fin de la ligne du compte des factures")
+      .toMatch(/Rechnungen \(vorher \$\{alt\}\).*\);const zm=zeitraumMeldung\(rows\);if\(zm\)toast\(zm,"warn"\);\}$/);
+    expect(l.filter((x) => x.includes("zeitraumMeldung")).length,
+      "deux lignes touchees dans la coque, pas une de plus").toBe(2);
   });
 
   it("le libelle existe dans les cinq langues", () => {

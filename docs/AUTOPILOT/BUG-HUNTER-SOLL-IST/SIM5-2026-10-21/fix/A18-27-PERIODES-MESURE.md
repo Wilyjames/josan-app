@@ -58,10 +58,41 @@ qu'on aille corriger la cellule à la source ; sans lecteur, il ne servait à ri
 
 ### La correction
 
-`src/legacy/App.jsx`, gestionnaire `upReg` : après le compte des factures, les
-lignes portant le drapeau sont comptées et **nommées** (cellule + chaîne brute,
-six au plus), par un avis `warn` dont la phrase passe par `tt()` — donc une
-chaîne constante, clef de dictionnaire.
+Après le compte des factures, les lignes portant le drapeau sont comptées et
+**nommées** (cellule + chaîne brute, six au plus), par un avis `warn` dont la
+phrase passe par `tt()` — donc une chaîne constante, clef de dictionnaire.
+
+### ⚠ Reposée en 1:1 le 23.10 — ma première version INSÉRAIT dans la coque
+
+**Relevé par la coordination, et elle avait raison.** Mon commit `891e0293e`
+posait le calcul **dans** `src/legacy/App.jsx` : hunk `@@ -17260,7 +17260,19 @@`,
+**douze lignes insérées**, le fichier passant de 22 593 à 22 605 lignes.
+
+`App.jsx` est le fichier **le plus cité par ligne du dépôt** : l'arbre lui fait
+**28 262 renvois** `App.jsx:N`, dont **12 139 au-delà de 17260**. Les douze
+lignes les faisaient tous glisser d'un cran, en silence. Et le même jour, dans
+ma relecture du train 4, je relevais la même faute chez un autre lot **pour deux
+lignes** — « REMPLACER JAMAIS INSERER » ne vaut pas seulement quand c'est un
+autre qui insère.
+
+**Ce qui est en place maintenant :**
+
+- le calcul est descendu dans le **lecteur unique d'A18**, `src/lib/excel.js`,
+  sous la forme d'un export `zeitraumMeldung(rows, grenze = 6)` — **posé après
+  la dernière ligne du fichier** (523 lignes avant, dernière citation `484`) :
+  **rien de cité ne bouge** ;
+- dans la coque il ne reste que l'**extension de deux lignes existantes, sur ces
+  mêmes lignes** : `App.jsx:17257` (le `import()` dynamique du lecteur, déjà là)
+  et `App.jsx:17263` (la ligne du compte des factures). `diff` contre le train
+  (`a751e1457`) : **deux lignes remplacées, zéro insérée** ;
+- `App.jsx` fait de nouveau **22 593 lignes**, exactement comme au train.
+
+**Et l'invariant est gardé par le banc, pas seulement affirmé** : la dernière
+clause du ⑫ relit le compte de lignes de `App.jsx`, les deux lignes à leur
+numéro, et exige que **deux lignes exactement** y portent `zeitraumMeldung`.
+Rouge d'abord mesuré sur `891e0293e` : 22 606 lignes au lieu de 22 594 (compte
+sur `split`), **zéro** ligne portant `zeitraumMeldung`, et les deux numéros
+vides — quatre assertions rouges.
 
 Libellé posé dans les **cinq langues** le jour même
 (`src/i18n.auto.js`, fr / en / tr / pl / ro) :
@@ -70,7 +101,12 @@ Libellé posé dans les **cinq langues** le jour même
 
 ### Rejeu
 
-- banc A18 : **30 passés (30)** — 27 d'avant, plus les 3 de la clause ⑫ ;
+- banc A18 : **33 passés (33)** — 27 d'avant, plus les 6 de la clause ⑫
+  réécrite (le silence, la cellule nommée, le plafond de six, le dictionnaire,
+  l'invariant de la coque, les cinq langues) ;
+- `i18n.coverage` + `i18n.doublons` + `i18n.logik` + `ln/rechnung` :
+  **51 passés** ;
+- les **dix** bancs qui importent `lib/excel.js` : **263 passés** ;
 - cinq bancs de langue + `ln` + `lohn` + `statistik` : voir le commit.
 
 ## Et le point (8), A14 — la ligne demandée ne peut pas être confirmée telle quelle
