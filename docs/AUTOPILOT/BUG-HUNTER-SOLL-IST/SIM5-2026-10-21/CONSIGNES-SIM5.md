@@ -269,6 +269,8 @@ origin/sim5/kampagne` pour mesurer le code que l'écran sert vraiment.
 
 ## 0 bis. Les décisions de Wilfrid, déjà tranchées
 
+
+**23.10, 08 h 55 (reel) — REPONSE DE WILFRID (ses mots) a la question des droits d ecriture de l Einsatzleiter en production : « oui c est voulu comme ca ».** Les dix domaines d ecriture que `app:stammdaten.schreibrechte` donne a `einsatzleiter` en production (ln, fuhrpark, kraftstoff, nachtrag, nachtrag_entscheiden, notation, projekte, verwaltung — donc state:antraege, state:qualis, state:statistik et app:stammdaten — plus unterkunft et sakra, version 3090 du blob, 22.10 19 h 21 UTC) sont la CONFIGURATION VOULUE de la maison : rien ne se retire, rien ne se change, l ecran Rechte reste la source de ce reglage. Consequences : (1) la question est CLOSE, aucune fenetre ne la repose ; (2) le standard du code (`SCHREIB_BEREICHE`) reste ce qu il est : c est la surcharge de la maison qui elargit, et c est son role ; (3) la garde serveur d Essai cloud (1ced00468, train 4) garde tout son sens et devient MEME plus importante : puisque l Einsatzleiter ecrit legitimement app:stammdaten, seul master ou chefin doit pouvoir changer `schreibrechte` dans ce blob ; (4) l ecran Stammdaten en lecture seule pour l einsatzleiter (O1, train 3) reste tel quel : il ne retire aucun droit, il evite une saisie sans motif a l ecran.
 **23.10 — MOTS DE WILFRID, tels quels :** « je leur accorde toutes mes permissions » ; « il y a plus beaucoup de Nutzung, tout ce qui a été fait doit aller rapidement à la production (bien tester bien sûr) » ; puis « réponds selon ton Vorschlag ».
 
 **23.10 — coordinateur cloud, DÉCISIONS DÉLÉGUÉES selon ce dernier mot :**

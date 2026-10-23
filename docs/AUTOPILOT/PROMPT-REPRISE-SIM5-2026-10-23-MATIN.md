@@ -141,12 +141,17 @@ planifiée chez O1) ; import Rechnungsausgang v3 (A18, fait, trois restes).
 
 ## 5. Ce qui reste à Wilfrid, et les faits à ne pas perdre
 
-- **Deux questions dans sa boîte, sans réponse à cette heure** :
-  1. **Les dix domaines d'écriture de l'Einsatzleiter en production** (ln, fuhrpark, kraftstoff,
-     nachtrag, nachtrag_entscheiden, notation, projekte, **verwaltung** — donc les demandes
-     d'Urlaub, les qualifications, la statistique et les Stammdaten — plus unterkunft et sakra) :
-     voulus ou fuite ? Décision en attendant : **on ne touche à rien**.
-  2. La vérification du **Nachweis.pdf** (bon gabarit `lnw-fwd.pdf` ou `lnw-infrago.pdf`, et les
+- **TRANCHÉ par Wilfrid le 23.10, ses mots : « oui c est voulu comme ca »** — les dix domaines
+  d'écriture que `app:stammdaten.schreibrechte` donne à `einsatzleiter` en production (ln,
+  fuhrpark, kraftstoff, nachtrag, nachtrag_entscheiden, notation, projekte, **verwaltung** — donc
+  state:antraege, state:qualis, state:statistik et app:stammdaten — plus unterkunft et sakra) sont
+  la **configuration voulue de la maison**. **Question CLOSE : ne la repose pas.** Rien ne se
+  retire. La garde serveur d'Essai cloud (`1ced00468`, train 4) n'en est que plus nécessaire :
+  seuls master et chefin doivent pouvoir changer `schreibrechte` dans ce blob. L'écran Stammdaten
+  en lecture seule pour l'einsatzleiter (O1, train 3) reste tel quel : il ne retire aucun droit,
+  il évite une saisie sans motif à l'écran.
+- **Une seule question lui reste** :
+  1. La vérification du **Nachweis.pdf** (bon gabarit `lnw-fwd.pdf` ou `lnw-infrago.pdf`, et les
      sigles de fonction renommés) : commencée, **pas finie**. Ce qui est déjà lu : les deux
      gabarits datent du 02.10 ; `nachweisVorlage.js` construit ses lignes depuis
      `FUNKTIONS_KATALOG` (`code` et `kuerzel`), donc les sigles renommés (250 BAE, 400 ATWS BED,
