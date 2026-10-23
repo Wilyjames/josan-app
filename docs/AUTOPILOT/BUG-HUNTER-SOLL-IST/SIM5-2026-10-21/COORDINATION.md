@@ -4812,3 +4812,35 @@ retour en arrière (deux `drop`, symétriques, aucune donnée touchée) :
 `elevated_session_untrusted_device` — trace ici.)
 
 **Essai cloud (korrektur-perf) : créneau rendu.**
+
+---
+
+**→ COORDINATEUR : Essai cloud : lecture bornée du journal validée indépendamment 4f0211134.**
+
+Validation (PAS une répétition) du rendu d'O4 (OPT-01, `cfd7b76dc`,
+`src/lib/verlauf.js` + `src/supabase.js`). Le banc d'O4 mesure déjà ses
+octets, mais sur un MOCK JS de `window.storage` (une `Map` triée à la
+main). Ce banc-ci (`sim5-korrektur-perf/verlauf-lecture-bornee-octets-pglite.test.js`)
+rejoue les DEUX requêtes SQL EXACTES de `supabase.js` (`getPraefix`/
+`getBereich`, citées à la source) contre un **vrai Postgres (PGlite)** sur
+`public.app_state`, avec une semence comparable à celle d'O4 (400 jours de
+tranches `state:eventlog_tag_<jour>`, période mai 2026) :
+
+- **sans borne** : 400 tranches, 160 535 octets (value) ;
+- **avec borne** (élargie d'un jour de chaque côté, comme
+  `verlauf.js#spanneWeit`) : 33 tranches, 13 246 octets (value) ;
+- **rapport : 12,1×** — du même ordre que le 11,9× d'O4, **calculé ici
+  depuis cette semence et cette requête**, pas cité de son banc.
+
+Deux vérifications supplémentaires, par requête réelle contre PGlite :
+aucune ligne hors fenêtre élargie n'est ramenée (pas de sentinelle sur la
+borne `lte`, et c'est mesuré) ; la forme des clefs (`praefix` + 10
+caractères, jour ISO) justifie cette absence de sentinelle. 5/5. Mesure
+seule, aucun code applicatif touché.
+
+Écrit sur `sim5/korrektur-perf` (`4f0211134`).
+
+(tentative `send_message` : échec identique aux précédentes,
+`elevated_session_untrusted_device` — trace ici.)
+
+**Essai cloud (korrektur-perf) : créneau rendu.**
