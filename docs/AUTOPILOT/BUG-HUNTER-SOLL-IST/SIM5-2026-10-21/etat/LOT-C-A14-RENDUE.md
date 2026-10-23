@@ -489,3 +489,52 @@ pas sur le dépôt distant après un `git fetch origin` complet, et
 `"profil":"chefin"`. Le train a donc toujours la faute au moment où j'écris.
 Ma branche la corrige ; si la coordination pousse le même changement 1:1, les
 deux fusionnent sans conflit.
+
+## lot C : décision einsatzleiter-msgs-envoyer rendue (23.10)
+
+Posée dans `ANKER-LECTEUR-KONTROLLE.json` (`fe5f39c96`), 12 lignes ajoutées,
+fichier non reformaté. **Proposition : `ancre-a-poser`**, et le `poser` nomme
+`MsgsView` (`src/legacy/App.jsx`, l.13780→13872) — pas `DispoChatFaeden.jsx:321`
+qui m'était indiqué, pour la raison mesurée ci-dessous.
+
+### Mesure de bout en bout, avec un balayage FRAIS
+
+| | |
+|---|---|
+| `leser-anker.mjs --lots kontrolle --tabelle` | sortie **0**, **0 faute**, 1 dérive (pas la mienne) |
+| mon nom au tas | `ancre-a-poser` 84 → **85**, citations +7 |
+| le banc `leser-anker-uebertragen` | **3 rouges → 1** |
+| le rouge restant | `qmcockpit.nachfassen` — **pas le mien** |
+
+### Ce qui m'a fait perdre une passe, et qui concerne la procédure
+
+La consigne « régénère en local (kontrollen jusqu'au point fixe, puis
+leser-anker) » **ne suffit pas** tant que `src/diagnose/gate-sweep.json` reste
+à 674 portes. Mesuré dans les deux sens :
+
+| balayage | gestes | citations de `einsatzleiter-msgs-envoyer` |
+|---|---|---|
+| posé (674) | 3194 | **0** |
+| frais (684) | 3233 | **7** |
+
+Avec le balayage posé, ma porte ne produit aucun geste, donc mon nom **sort du
+tas**, et `leser-anker.mjs:529` déclare alors une faute sur ma propre décision :
+« décision « ancre à poser » dont le nom a quitté le tas sans être résolu ».
+Cette faute est un artefact de la procédure, pas de la décision. Avec un
+balayage frais : 0 faute, et `⑤`, `⑨`, `⑫` passent au vert du même coup —
+eux aussi n'étaient que l'effet du fichier périmé.
+
+J'ai donc écrit le balayage frais **par la fonction de l'outil** (`balayen()`),
+en local, et restauré tout sauf la décision. Aucun artefact poussé.
+
+### Ce qui reste, et à qui
+
+- `⑪` nomme encore **`qmcockpit.nachfassen`** : c'est l'ancre de la fiche
+  **d'O6** (`nachfassenRepository.nachfassen`, vue `qmcockpit`), absente du code
+  comme la mienne l'était. Elle a besoin de sa propre décision — pas de moi.
+- La dérive non bloquante est `verwaltung-urlaub-vorlage`
+  (`VerwaltungBereich.jsx:1761 → 1921`). Pas de moi non plus.
+- **Et la procédure de mesure gagnerait à rafraîchir `gate-sweep.json` d'abord**,
+  sinon chaque lot qui ajoute une porte verra une fausse faute sur sa propre
+  décision. C'est la troisième fois de la session que ce fichier périmé produit
+  un diagnostic faux.
