@@ -16,14 +16,17 @@ import { ouvrirCompte, fermerCompte, resoudreCheminChromium } from "./comptes.mj
 import { dossierPreuve, hausInDerSeite } from "./aides.mjs";
 import { wiederholtPruefen } from "../../../../../../scripts/v10/lauf4/ecran/seite.mjs";
 
-// MAJ 22.10 23h5x (reel, via sim5/kampagne) : train 2 pose (SUITE VERTE
-// cc61e6dc6, 23h36 reel) -- le build attendu passe desormais a
-// index-6_SYAMZ3.js (meme bundle que fb28b58a7, 2 lignes de banc seules
-// ont change, deja annonce "attendu pour train 2" depuis le creneau
-// S1-planung 21h09-21h17 UTC). NE PAS se reconnecter avant le signal
-// explicite "relais normal reprend" -- ce changement est fait hors
-// connexion, en prevision du prochain tour seulement.
-const BUILD_ATTENDU = "index-6_SYAMZ3.js";
+// MAJ 23.10 02h3x (reel, via sim5/kampagne, hors connexion -- demande
+// explicite du coordinateur : preparer A17/A18 pour le train 3 avant sa
+// pose). BUILD_ATTENDU est maintenant un PARAMETRE (env SIM5_BUILD_ATTENDU
+// ou argv[2]) : train 3 (tete sim5/train-3-compo @ a751e1457, diffee contre
+// train 2 @ sim5/train-2 cc61e6dc6) posera un nouveau bundle dont le nom
+// n'est pas encore connu avant sa publication reelle sur le staging --
+// figer une valeur en dur ici serait deviner. Defaut = le dernier build
+// CONNU (train 2, index-6_SYAMZ3.js), a corriger via le parametre au
+// prochain tour une fois le build_servi reel de train 3 annonce par la
+// coordination (comme pour train 2 avant lui).
+const BUILD_ATTENDU = process.env.SIM5_BUILD_ATTENDU || process.argv[2] || "index-6_SYAMZ3.js";
 
 async function buildServi(page) {
   return page.evaluate(() => {
@@ -97,23 +100,16 @@ async function main() {
       // ---- Kosten-Zuordnung (statzuord) : clause 26 (Pauschal/par-Baustelle)
       //      + Kosteninventar (clause 27, meme ecran) ----
       out.kosten_zuordnung = await ouvrirEcran(c.page, dir, "Kosten-Zuordnung", "01-kosten-zuordnung");
-      // Repere lot A (4b2a06171, relaye par le coordinateur 22h35 UTC reel) :
-      // `.st-seaue` n'existe plus -- chaque seau est desormais une ligne
-      // `.hint` avec son libelle traduit (marque 💠), l'explication en
-      // `.hint.muted`. But : verifier que le seau "sans chantier" (couts
-      // Gemeinkosten/nicht umgelegt) apparait bien comme une ligne NOMMEE
-      // ici, pas juste une legende, une fois le train 3 pose.
-      if (out.kosten_zuordnung.present) {
-        out.kosten_zuordnung_hints = await c.page.locator(".hint").evaluateAll((els) =>
-          els.map((e) => ({
-            texte: (e.textContent || "").replace(/\s+/g, " ").trim(),
-            muted: e.classList.contains("muted"),
-          })));
-        out.kosten_zuordnung_ligne_sans_chantier_visible = (out.kosten_zuordnung_hints || []).some((h) =>
-          !h.muted && /💠/.test(h.texte) && /sans chantier|ohne chantier|nicht umgelegt|kein(e)? chantier|Gemeinkosten/i.test(h.texte));
-      }
 
-      // ---- Rentabilität je Baustelle (rentab) : S125, remontee des couts ----
+      // ---- Rentabilität je Baustelle (rentab) : S125, remontee des couts,
+      //      ET maintenant A17 (seaux "sans chantier") + A18 (Vorschlag
+      //      Leistungszeitraum, nr 2541) -- lus dans le diff reel du train 3
+      //      (sim5/train-3-compo @ a751e1457 vs sim5/train-2 @ cc61e6dc6,
+      //      hors connexion, 23.10 02h3x reel) : LES DEUX vivent desormais
+      //      sur CET ECRAN, pas sur Kosten-Zuordnung comme je le supposais
+      //      avant lecture du code -- `RechnungZeitraumVorschlag` (A18) est
+      //      monte en tete de `RentabilitaetTab`, et le bloc "seaux" (A17)
+      //      juste sous le tableau RENTABILITÄT JE BAUSTELLE, meme fonction. ----
       out.rentabilitaet = await ouvrirEcran(c.page, dir, "Rentabilität je Baustelle", "02-rentabilitaet");
       if (out.rentabilitaet.present) {
         // Chercher la ligne "Summe" et les chiffres par Baustelle dans le texte capture.
@@ -123,6 +119,37 @@ async function main() {
         // Export CSV si present (ne pas insister si absent).
         const exportBtn = c.page.locator("button", { hasText: "CSV" }).first();
         out.export_csv_bouton_present = await exportBtn.count();
+
+        // ---- A17 (lot A, 4b2a06171, repris dans train 3) : `.st-seaue`
+        // n'existe plus -- chaque seau est une ligne `.hint` (libelle
+        // traduit, marque 💠 = U+1F4A0), l'explication en `.hint.muted`.
+        // Libelles exacts lus dans le diff (StatistikBereich.jsx, SEAU_WORT) :
+        // "Bezahlte Abwesenheiten (ohne Baustelle)" et "Mindestlohn-
+        // Aufstockung (ohne Baustelle)". La phrase muette attendue :
+        // "Bezahlt, aber keiner Baustelle zugeordnet — im Unternehmens-
+        // Gesamt, in keiner Baustellen-Marge."
+        out.a17_hints = await c.page.locator(".hint").evaluateAll((els) =>
+          els.map((e) => ({
+            texte: (e.textContent || "").replace(/\s+/g, " ").trim(),
+            muted: e.classList.contains("muted"),
+          })));
+        out.a17_ligne_sans_chantier_visible = (out.a17_hints || []).some((h) =>
+          !h.muted && /\u{1F4A0}/u.test(h.texte) &&
+          /Abwesenheiten \(ohne Baustelle\)|Aufstockung \(ohne Baustelle\)|ohne Baustelle/i.test(h.texte));
+        out.a17_explication_muette_presente = (out.a17_hints || []).some((h) =>
+          h.muted && /keiner Baustelle zugeordnet/i.test(h.texte));
+
+        // ---- A18 (lot C, repris dans train 3) : tableau "RECHNUNGEN —
+        // LEISTUNGSZEITRAUM (VORSCHLAG)" monte en tete de cet ecran
+        // (RechnungZeitraumVorschlag, StatistikBereich.jsx:735+854) --
+        // chercher la ligne Nr. 2541 et son Betrag (eingNetto attendu
+        // 2 499,36 EUR apres chargement du classeur corrige 695 lignes). ----
+        const ligne2541 = c.page.locator("tr", { hasText: "2541" }).first();
+        out.a18_ligne_2541_presente = await ligne2541.count();
+        if (out.a18_ligne_2541_presente) {
+          out.a18_ligne_2541_texte = (await ligne2541.innerText().catch(() => "")).replace(/\s+/g, " ").trim();
+          out.a18_ligne_2541_montant_2499_36 = /2[.,]?\s?499[,.]3[68]/.test(out.a18_ligne_2541_texte || "");
+        }
       }
 
       // ---- Wirtschaft (defizit) : capture rapide pour completude ----
