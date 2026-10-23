@@ -1180,7 +1180,7 @@ export function kategorienAusDaten({ monat, ma, antraege = [], schulungen = [], 
   }
   for (const s of schulungen) {
     if (s.mitarbeiterId !== (ma && ma.id)) continue;
-    jeTag(s.von, s.bis, (iso) => out.push({ datum: iso, kuerzel: "UP", stunden: +s.stundenProTag || stundenProTag }));
+    jeTag(s.von, s.bis, (iso) => out.push({ datum: iso, kuerzel: "UP", stunden: s.stundenProTag == null || String(s.stundenProTag).trim() === "" || !Number.isFinite(+s.stundenProTag) ? stundenProTag : +s.stundenProTag })); // 23.10 : `||` avalait un 0 SAISI (paye 8 h) ; le magasin distingue vide de zero (verwaltung/repository.js l.1798) et la porte autorise 0 (verwaltung/logic.js l.700) — ce test est le LEUR, repris tel quel ; `Number.isFinite` garde le repli NaN que l ancien `||` avait par accident
   }
   // ── DÉFAUT n°272 (19.08) — LE FÉRIÉ NE SE PAIE QU'AU TRAVAIL RÉELLEMENT FAIT.
   //  Wortlaut 152, correction de Wilfrid, qui PRIME sur le défaut de la grille

@@ -372,5 +372,18 @@
     "trois_hypotheses_a_moi_refutees": "le Mitarbeiter oublie (l'ecran NOMME le cas vide) ; le push manquant (pushSpiegeln) ; la demi-journee (la maison porte une DUREE, pas une heure — le repli « sinon la journee » de l'ordre est exactement le code)",
     "limite_de_perimetre_dite": "l'exigence (2), la serrure du plan, ne vit pas dans modules/verwaltung mais dans darfEingeplantWerden / abwesenheit / App.jsx / einsatzsteuerung. Je n'affirme pas que toutes les portes d'ecriture du plan passent par la.",
     "preuves": "fix/SCHULUNG-COTE-VERWALTUNG-MESUREE.md, evidence/SCHULUNG-VERWALTUNG/mesures.txt, ROUTAGE.jsonl derniere ligne"
+  },
+  "stundenprotag_zero": {
+    "etape": "decision deleguee : `stundenProTag: 0` est une saisie, pas une absence — rendu pour le train 4",
+    "le_trou": "nachweis.js l.1183 `+s.stundenProTag || stundenProTag` : `||` ne distingue pas 0 de rien, donc une formation saisie a 0 h/jour se payait 8 h (le defaut de kategorienAusDaten, l.1153)",
+    "ce_n_est_pas_une_ambiguite_de_la_maison": "la PORTE autorise 0 (verwaltung/logic.js:700-701, borne `>= 0`, n°469 « entre RIEN et vingt-quatre heures ») et le MAGASIN distingue vide de zero (verwaltung/repository.js:1798, `null` vs `0`, « saisie = ce que la formation dure, et la paie la suit »). Les deux producteurs tiennent la difference ; le consommateur la perdait.",
+    "le_remede": "le test DU MAGASIN repris tel quel, plus `Number.isFinite` : une seule question posee une fois, et pas un troisieme dialecte de « vide »",
+    "pourquoi_Number_isFinite": "l'ancien `||` etait juste PAR ACCIDENT sur \"\" et sur une saisie non numerique ; un remede naif aurait rendu 0 pour \"\" et NaN pour \"abc\". Les gardes ⑤ et ⑥ etaient VERTES AVANT — c'est ce qu'il fallait prouver.",
+    "interaction_verifiee": "le plancher de 8 h ne peut PAS rattraper une journee UP a 0 h : nachweis.js:640 ne filtre que `art === \"einsatz\"`, et la regle ecrite dit « categories et Buero n'entrent pas ». Aucune division par les heures d'une categorie non plus.",
+    "rouge_d_abord": "① ⑦ ⑧ ⑨ rouges (4 failed | 6 passed), puis 10/10 vert",
+    "le_1a1": "nachweis.js 1373 -> 1373 ; cite 149 fois par ligne dans docs, dont 20 fois la seule l.211 ; cas ⑩ qui relit les trois lignes les plus citees",
+    "aucune_langue": "le correctif change un nombre d'heures, il ne pose aucun texte",
+    "note": "acb92faff (le rapport de Lohn) n'est joignable depuis aucune de mes branches : verifie sur la source primaire, et son constat se confirme mot pour mot",
+    "preuves": "fix/STUNDENPROTAG-ZERO.md, evidence/STUNDENPROTAG-ZERO/rouge-et-vert.txt, ROUTAGE.jsonl derniere ligne"
   }
 }
