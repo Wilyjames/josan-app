@@ -312,5 +312,17 @@
     "script_ecrit": "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/scripts/sim5/creneau-s1ma-tour2-A4-554-S012-S018-S021.mjs -- corrige en cours de passe (scope .fin-form), pret a rejouer tel quel sur M02/M04/M05 ou une semaine future (KW45) si une connexion suivante le permet.",
     "pas_fait_cette_passe": "A19 (emulation mobile) -- explicitement reporte par le coordinateur a apres la pose du train 3. M02/M04/M05 non rejoues (meme resultat KW43 tres probable, root cause deja confirme 2/5, pas juge utile de consommer plus de temps de connexion dessus avant l'echeance).",
     "prochaine_etape": "Ecrire << S1-ma : creneau rendu >> dans COORDINATION.md, commit/push, puis attendre le relais suivant (Lohn, puis LN+Statistik, selon l'ordre connu)."
+  },
+  "PREP_TRAIN3_02H25_UTC_REEL_SCRIPTS_NOTIFY_A19_PRETS": {
+    "quand_reel_utc": "2026-10-23T02:34:42.897Z",
+    "action": "Sans connexion (train 3 pas encore pose). Deux scripts ecrits + un module d aides partage, verifies node --check seulement.",
+    "fichiers": [
+      "scripts/sim5/push-essai-aides.mjs",
+      "scripts/sim5/train3-notify-push-essai.mjs <BUILD_ATTENDU> [compte=p-sim5-m01]",
+      "scripts/sim5/train3-A19-mobile-push.mjs <BUILD_ATTENDU> [compte=p-sim5-m02]"
+    ],
+    "mecanique": "pushProbeSenden/push_probe_anfordern (PAS l edge function notify) -> push-dispatch -> sw.js showNotification -> reg.getNotifications() cote page = preuve de reception reelle, texte tronque a 160 caracteres comme demande.",
+    "A4_554_S021_analyse": "Meme cause racine : aucun MA nomme sur KW43 (semaine reelle courante). KW43 est en octobre (mois clos, regle de la maison) -- une Schicht nommee devrait donc se creer sur KW45, pas KW43. Geste de nomination hors de mon perimetre d ecriture (S1-planung).",
+    "prochain_pas": "A la pose du train 3 : lire le nom du bundle (BUILD_ATTENDU reel), passer les deux scripts avec ce parametre. Rejouer creneau-s1ma-tour2-A4-554-S012-S018-S021.mjs dès qu un des 5 sujets est nomme sur une Schicht KW45 avec sap_nr/share_id/materiel/PSA."
   }
 }
