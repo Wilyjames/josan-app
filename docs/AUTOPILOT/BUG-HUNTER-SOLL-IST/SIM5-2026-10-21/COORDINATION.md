@@ -5866,3 +5866,5 @@ preuve à reprendre ni à purger.
 
 **S1-ma : fullPage retiré sur balayage-s1ma-ecrans.mjs** — prêt pour une
 relance future une fois le train concerné posé.
+
+**S1-ma : script borné cfef4f332**
