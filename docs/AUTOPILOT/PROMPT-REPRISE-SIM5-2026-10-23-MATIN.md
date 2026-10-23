@@ -564,3 +564,37 @@ Les 50 tests, nommés (fichier > describe > test) :
 - shard 4 · src/__tests__/agenten-konf2-S38-die-prokura-des-tauschs.test.js > S38-KONF2 ⑤ `tauschAnwenden` juge avant d'écrire le plan > le `throw` du refus est bien AVANT le plan (juger ne suffit pas, il faut sortir)
 - shard 4 · src/__tests__/i2-das-kabel-in-app-jsx-e3-f1-w7.test.js > I2 · E3 — le LN-Dossier est monté, et Klassisch est devenu une vue de lecture > LNView reçoit `nurLesen` : les SEPT écritures de Klassisch sont fermées
 - shard 4 · src/__tests__/schirme-nach-abbildung.test.js > REGISTRE DES ÉCRANS NÉS APRÈS L'ABBILDUNG · les ancres EXISTENT > chaque ancre littérale est POSÉE dans le fichier de son écran
+
+### 13.1 Résumé et prochaine étape (dernier mot du coordinateur avant la bascule de compte)
+
+- **Train 4 N'EST PAS VERT : 50 tests rouges sur 03b2d725e. Ne pas déployer en l'état.**
+
+  | shard | fichiers rouges | tests rouges |
+  |---|---|---|
+  | 1 | 7 | 12 |
+  | 2 | 7 | 15 |
+  | 3 | 6 | 18 |
+  | 4 | 3 | 5 |
+
+- Le relevé complet est dans `docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/TRAIN-4/suite-complete.txt` (7de2753e4), poussé rouge avec chaque test nommé, comme la principale l'a demandé. Le §13 ci-dessus porte la liste et les pistes (4e2fb8808).
+- **Pistes, non vérifiées.**
+  - La moitié des rouges (29/50) tournent autour de `planung.js`, après la fusion du plan-magazin 9d0963d99. Les tests concernés sont w2, kw42, wortlaut-410, plan-champs-perdus, S028-5, lot8-index, ancres-cassees et S38-prokura.
+  - 3 traductions tr/pl/ro (x05 paie) retombent en allemand après l'union i18n.
+  - Le reste vient des fusions de queue `storage.js`/`verlauf.js` et des inventaires d'écrans (audit-schirm-rendu, design.klassen, schirme-nach-abbildung).
+- **Prochaine étape (TON premier geste sur le train 4).** Elle se fait sur `sim5/train-4-compo` (tête 03b2d725e).
+  1. Pour chaque fichier rouge, confronter à `BEFUNDE-M4*.jsonl`, puis à la base du train 3 46f89d200 : le fichier y était-il vert ?
+  2. Réparer 1:1 ou par l'outil (`recale-un-passage.mjs` pour les lignes déplacées). Ne jamais masquer un rouge, ne jamais régénérer un oracle dans un fix.
+  3. Rejouer la chaîne dans cet ordre :
+     1. `npx vitest run src/__tests__/gate-sweep.test.js` en PREMIER ;
+     2. `kontrollen.mjs` jusqu'au point fixe ;
+     3. la chaîne ;
+     4. les deux portes ;
+     5. le banc (13 fichiers) ;
+     6. netzsperre et build ;
+     7. la suite complète sous la serrure c018d8e19, en 4 shards `--maxWorkers=1`.
+  4. Au vert, pousser le nouveau `suite-complete.txt`. Donner la tête, le chemin de preuve, la relecture de `summe.rot` du Gate Sweep et le manifeste des migrations :
+     - 002000 : présente sur deux branches, un seul fichier ;
+     - 030000 : sans `concurrently` ;
+     - 040000.
+  5. Alors seulement, la coordination principale pose (staging, puis production). Le coordinateur ne pose jamais.
+- Le coordinateur de l'ancien compte n'a PAS commencé ces réparations, pour économiser l'usage de Wilfrid. Tout part du §13 et de ce paragraphe.
