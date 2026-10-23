@@ -162,13 +162,34 @@ describe("⑥ la règle, et elle AUTORISE le bon correctif", () => {
       expect(EFFET).toContain("verlaufArchiv()");
       return;
     }
-    // Le jour où quelqu'un la borne — moi ou un autre — cette clause exige
-    // l'autre moitié du correctif, celle sans laquelle la borne ampute.
+    // La borne est posée : cette clause exige l'autre moitié du correctif,
+    // celle sans laquelle la borne ampute.
     expect(DEPS, "une lecture bornée doit se rejouer quand la période change")
       .toMatch(/fPeriode/);
     for (const champ of ["fTag", "fWoche", "fMonat", "fJahr"]) {
       expect(DEPS, "il manque " + champ + " aux dépendances de la lecture bornée")
         .toContain(champ);
+    }
+    // ⚠ ET LA SECONDE MOITIÉ DE LA MOITIÉ, celle qu'on ne voit qu'en comptant
+    // les lectures : L'EFFET SÈME LUI-MÊME fTag/fWoche/fMonat/fJahr
+    // (`setFTag((v) => v || isoDay(d))`, l.273-276). Si ces champs figuraient
+    // À L'ÉTAT BRUT dans les dépendances, le semis du premier passage les
+    // ferait changer et L'EFFET SE REJOUERAIT — donc DEUX lectures ENTIÈRES à
+    // chaque ouverture, puisque « alle » ne porte aucune borne. On doublerait
+    // le coût qu'on vient de diviser. Les dépendances doivent donc porter les
+    // BORNES (`verlaufSpanne(...).von` / `.bis`, qui valent `undefined` pour
+    // « alle » quoi que portent les champs), et non les champs eux-mêmes.
+    const semes = [];
+    for (const champ of ["fTag", "fWoche", "fMonat", "fJahr"]) {
+      const setter = "set" + champ[0].toUpperCase() + champ.slice(1);
+      if (EFFET.includes(setter + "((v) => v ||")) semes.push(champ);
+    }
+    expect(semes, "l'effet sème bien ces quatre champs").toEqual(["fTag", "fWoche", "fMonat", "fJahr"]);
+    const depsNues = DEPS.replace(/verlaufSpanne\([^)]*\)[^,\]]*/g, "");
+    for (const champ of semes) {
+      expect(depsNues, champ + " est semé par l'effet : à l'état BRUT dans les"
+        + " dépendances, il ferait relire TOUT le journal une seconde fois à"
+        + " chaque ouverture").not.toContain(champ);
     }
   });
 });

@@ -1,4 +1,4 @@
-# OPT-01 (suite) — `VerlaufView.jsx:266` ne se borne pas en une ligne, et voici la preuve
+# OPT-01 (suite) — `VerlaufView.jsx` : la ligne 266 ne se bornait pas seule ; **rendu en deux lignes, 266 et 288**
 
 **O4 — paie et administration (Opus 5, cloud)** · branche `sim5/korrektur-o4` · 23.10.2026
 
@@ -11,11 +11,20 @@
 > d'abord**, élargissement d'un jour UTC/local compris ; **rien d'autre dans ce
 > fichier**. »
 
-**Je n'ai pas écrit cette ligne, et ce n'est pas un refus du but** : le but est
-juste, et je viens de le rendre là où il paie (`cfd7b76dc`). C'est le **moyen
-prescrit** qui ne tient pas, et « banc rouge d'abord » est exactement ce qui le
-montre : **le rouge est dans l'ordre lui-même.** Le fichier est rendu
-**intact** (`git diff` vide, vérifié).
+**Premier temps — je n'ai pas écrit cette ligne, et ce n'était pas un refus du
+but.** « Banc rouge d'abord » est exactement ce qui l'a montré : **le rouge était
+dans l'ordre lui-même** (mesuré en `9c78b3508`, le fichier rendu intact).
+
+**Second temps — l'autorité a été AMENDÉE** : `CONSIGNES-SIM5.md` §0 bis,
+**`fdb37818e`** (23.10, 06 h 27), vérifié à la source :
+
+> « O4 a montré au banc (9c78b3508, 7/7) que la ligne 266 seule AMPUTERAIT le
+> journal au rejeu de l'effet. **O4 reçoit `VerlaufView.jsx` pour DEUX lignes,
+> 266 ET 288**, chacune remplacée 1:1 : lecture bornée ET effet qui se rejoue
+> quand la période change (forme (b) de son banc). »
+
+**C'est donc RENDU, sous la forme (b)** — et en l'écrivant j'ai trouvé un
+troisième piège que ni l'ordre ni mon premier banc ne nommaient (§5).
 
 ## 1. Trois faits, lus au dépôt et joués au banc
 
@@ -63,8 +72,9 @@ ampute. Mesuré, mutations jetables, fichier restauré par `cmp` :
 
 | mutation de `VerlaufView.jsx` | banc |
 |---|---|
-| **(a) le 1:1 tel qu'ordonné** — borné, dépendances inchangées | **2 ROUGES / 7** |
-| **(b) le correctif complet** — borné **et** rejoué (deps + période) | **7 / 7 verts** |
+| **(a)** borné, dépendances rendues à `[nurKey]` — la forme **qui ampute** | **2 ROUGES / 9** |
+| **(b)** dépendances portant les **champs bruts** — la forme **qui relit tout deux fois** | **1 ROUGE / 9** |
+| **la forme LIVRÉE** — bornes aux dépendances | **9 / 9 verts** |
 
 Le message du rouge nomme la moitié manquante :
 `« lecture bornée : elle DOIT se rejouer quand la période change: expected 'nurKey' to match /fPeriode/ »`.
@@ -93,6 +103,39 @@ C'est déjà rendu.
 Ce choix appartient à qui tient l'écran (**O7**, `PERIMETRES-SIM5.md:98`) ou à
 Wilfrid. Je l'ai mesuré pour qu'il se décide sur des chiffres ; je ne le prends
 pas à leur place.
+
+## 3 bis. ⚠ LE TROISIÈME PIÈGE : les dépendances « correctes » relisent TOUT DEUX FOIS
+
+La forme que le greffon `react-hooks` recommande — mettre les champs bruts aux
+dépendances, `}, [nurKey, fPeriode, fTag, fWoche, fMonat, fJahr]);` — **double le
+coût qu'on vient de diviser**, et il faut l'avoir vu pour ne pas l'écrire.
+
+**L'effet SÈME lui-même ces quatre champs** (`setFTag((v) => v || isoDay(d))`,
+l. 273-276). Au montage : les champs sont vides → lecture n° 1 (non bornée,
+puisque « alle » ne porte aucune borne) → le semis les remplit → **les
+dépendances changent** → lecture n° 2, non bornée elle aussi. **Deux lectures
+entières du journal à chaque ouverture.**
+
+La forme livrée met donc aux dépendances **les BORNES**, pas les champs :
+
+```js
+}, [nurKey, verlaufSpanne(fPeriode, {…}).von, verlaufSpanne(fPeriode, {…}).bis]);
+```
+
+Pour « alle », les deux valent `undefined` **quoi que portent les champs** : le
+semis ne relit rien. Le tableau garde une longueur fixe (3), donc React ne s'en
+plaint pas. La clause ⑥ du banc encode cet invariant : **aucun champ que l'effet
+sème ne doit figurer à l'état brut dans les dépendances** — mesuré sur le texte,
+et le mordant le prouve (forme (b) ci-dessous).
+
+⚠ **Ce que cette forme coûte, et je ne le cache pas** : `eslint` pose **3
+avertissements** sur cette ligne (`exhaustive-deps` : « complex expression in the
+dependency array », et les champs « manquants »). **0 erreur**, donc la Porte
+reste verte, mais ce fichier n'en avait aucun avant moi. Le remède que le greffon
+nomme lui-même — extraire la spanne dans un `useMemo` au-dessus de l'effet —
+demanderait une **troisième** ligne, que l'extension ne me donne pas. Je le dis
+plutôt que de laisser « eslint 0 erreur » le cacher ; la troisième ligne est à un
+mot écrit de distance.
 
 ## 4. ⚠ Ce que j'ai trouvé en mesurant, et que je nomme sans le corriger
 
