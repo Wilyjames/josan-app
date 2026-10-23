@@ -16077,6 +16077,8 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .qmu-rest{display:flex;flex-direction:column;gap:var(--sp-2);
  padding-top:var(--sp-3);border-top:1px solid var(--linie-weich)}
 .qmu-rest-t{font-size:var(--t-klein);font-weight:var(--fw-stark);color:var(--tx-muted)}
+.qmu-rest-s{margin:0;font-size:var(--t-klein);color:var(--tx-muted);
+ max-width:var(--lese);overflow-wrap:break-word}
 
 @media(max-width:430px){
  /* UNE colonne, et le geste au pouce prend la ligne. */

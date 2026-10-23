@@ -5728,7 +5728,7 @@ function Dispo(props){
             attend avec ce qui presse. L Übersicht est en tête de son groupe de
             menu, à un clic, et elle dit où il en est. SANS CETTE LIGNE, le
             menu portait une entrée que la coque ne rendait pas. */}
-        {view==="qmcockpit"&&<div data-anker="qmcockpit.tor"><QmUebersicht welt={menueWelt} profil={drole} onGehZu={(v)=>go(v)}/></div>}
+        {view==="qmcockpit"&&<div data-anker="qmcockpit.tor"><QmUebersicht welt={menueWelt} profil={drole} onGehZu={(v)=>go(v)} anfragen={bilanzLt.anfragen}/></div>}{/* SIM5 O1 23.10 — (9)+(12) : la coque LIT la file, l ecran du QM ne la lit pas. Mon premier jet appelait useLeitstand dans QmUebersicht.jsx : l ecran devenait consommateur de React Query et les bancs voisins qui le montent nu sont devenus rouges (« No QueryClient set »). La lecture reste donc ici, sur bilanzLt (l.4376) — deja garde par la vue « fuel », qui est l autorite du DROIT DE VOIR cette file, et le QM l a (mesure : master, chefin, teamleiter, kraftstoff, lohn, qm). Rien de neuf n est lu : c est la MEME file que la Bilanz (l.5755), donc la meme requete React Query. ET CE COMMENTAIRE A CASSE L APP UNE FOIS : pose en clair apres le } il etait un ENFANT JSX, et le nom de composant entre chevrons que j y avais ecrit a ete lu comme une balise ouvrante (« Expected corresponding JSX closing tag »). Un commentaire en position d enfant s ecrit entre accolades, et on n y met pas de chevrons. */}
         {/* 08.10.2026 · clause 396 (lot Q6) — l Audit-Mappe, son hôte. */}
         {view==="auditmappe"&&<div data-anker="auditmappe.tor"><AuditMappe drole={drole}
           schreibRechte={(data.stammdaten&&data.stammdaten.schreibrechte)||null} onGehZu={(v)=>go(v)}/></div>}

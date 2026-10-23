@@ -13830,7 +13830,16 @@ export default {
     "Diese Korrektur ist bereits zurückgenommen": "Cette correction est déjà retirée",
     "Korrektur nicht gefunden": "Correction introuvable",
     "Ein Sonderfall braucht einen Grund": "Un cas particulier a besoin d'un motif",
-    "Ein Sonderfall braucht Mitarbeiter und Tag": "Un cas particulier a besoin d'un employé et d'un jour"
+    "Ein Sonderfall braucht Mitarbeiter und Tag": "Un cas particulier a besoin d'un employé et d'un jour",
+    "Offene Tankanfragen": "Demandes de carburant ouvertes",
+    "Nachfassen erinnert — es entscheidet nicht.": "La relance rappelle — elle ne décide pas.",
+    "Keine Berechtigung: eine Erinnerung schickt nur, wer das Nachfassen schreiben darf.": "Pas d'autorisation : un rappel n'est envoyé que par qui a le droit d'écrire la relance.",
+    "Werkstunden": "Heures ouvrées",
+    "Nachfassen": "Relancer",
+    "Nachgefasst ✓": "Relancé ✓",
+    "Schon nachgefasst — nichts Neues geschickt.": "Déjà relancé — rien de nouveau n'a été envoyé.",
+    "Nachfassen fehlgeschlagen": "Échec de la relance",
+    "Keine offene Tankanfrage gelesen — ob die Liste leer ist oder nicht antwortet, sagt diese Ansicht noch nicht.": "Aucune demande de carburant ouverte lue — si la liste est vide ou ne répond pas, cette vue ne le dit pas encore."
   },
   "en": {
     "J-30 · J-7": "J-30 · J-7",
@@ -27641,7 +27650,16 @@ export default {
     "Diese Korrektur ist bereits zurückgenommen": "This correction is already withdrawn",
     "Korrektur nicht gefunden": "Correction not found",
     "Ein Sonderfall braucht einen Grund": "A special case needs a reason",
-    "Ein Sonderfall braucht Mitarbeiter und Tag": "A special case needs an employee and a day"
+    "Ein Sonderfall braucht Mitarbeiter und Tag": "A special case needs an employee and a day",
+    "Offene Tankanfragen": "Open fuel requests",
+    "Nachfassen erinnert — es entscheidet nicht.": "A follow-up reminds — it does not decide.",
+    "Keine Berechtigung: eine Erinnerung schickt nur, wer das Nachfassen schreiben darf.": "No permission: only someone allowed to write follow-ups sends a reminder.",
+    "Werkstunden": "Working hours",
+    "Nachfassen": "Follow up",
+    "Nachgefasst ✓": "Followed up ✓",
+    "Schon nachgefasst — nichts Neues geschickt.": "Already followed up — nothing new was sent.",
+    "Nachfassen fehlgeschlagen": "Follow-up failed",
+    "Keine offene Tankanfrage gelesen — ob die Liste leer ist oder nicht antwortet, sagt diese Ansicht noch nicht.": "No open fuel request read — whether the list is empty or not answering, this view does not yet say."
   },
   "tr": {
     "J-30 · J-7": "J-30 · J-7",
@@ -41452,7 +41470,16 @@ export default {
     "Diese Korrektur ist bereits zurückgenommen": "Bu düzeltme zaten geri alındı",
     "Korrektur nicht gefunden": "Düzeltme bulunamadı",
     "Ein Sonderfall braucht einen Grund": "Bir özel durum bir gerekçe gerektirir",
-    "Ein Sonderfall braucht Mitarbeiter und Tag": "Bir özel durum çalışan ve gün gerektirir"
+    "Ein Sonderfall braucht Mitarbeiter und Tag": "Bir özel durum çalışan ve gün gerektirir",
+    "Offene Tankanfragen": "Açık yakıt talepleri",
+    "Nachfassen erinnert — es entscheidet nicht.": "Hatırlatma anımsatır — karar vermez.",
+    "Keine Berechtigung: eine Erinnerung schickt nur, wer das Nachfassen schreiben darf.": "Yetki yok: hatırlatmayı yalnızca hatırlatma yazma yetkisi olan gönderir.",
+    "Werkstunden": "İş saati",
+    "Nachfassen": "Hatırlat",
+    "Nachgefasst ✓": "Takip edildi ✓",
+    "Schon nachgefasst — nichts Neues geschickt.": "Zaten takip edildi — yeni bir şey gönderilmedi.",
+    "Nachfassen fehlgeschlagen": "Hatırlatma başarısız",
+    "Keine offene Tankanfrage gelesen — ob die Liste leer ist oder nicht antwortet, sagt diese Ansicht noch nicht.": "Açık yakıt talebi okunmadı — listenin boş mu olduğu yoksa yanıt vermediği mi, bu görünüm henüz söylemiyor."
   },
   "pl": {
     "J-30 · J-7": "J-30 · J-7",
@@ -55269,7 +55296,16 @@ export default {
     "Diese Korrektur ist bereits zurückgenommen": "Ta korekta jest już wycofana",
     "Korrektur nicht gefunden": "Nie znaleziono korekty",
     "Ein Sonderfall braucht einen Grund": "Przypadek szczególny wymaga powodu",
-    "Ein Sonderfall braucht Mitarbeiter und Tag": "Przypadek szczególny wymaga pracownika i dnia"
+    "Ein Sonderfall braucht Mitarbeiter und Tag": "Przypadek szczególny wymaga pracownika i dnia",
+    "Offene Tankanfragen": "Otwarte wnioski o paliwo",
+    "Nachfassen erinnert — es entscheidet nicht.": "Ponaglenie przypomina — nie decyduje.",
+    "Keine Berechtigung: eine Erinnerung schickt nur, wer das Nachfassen schreiben darf.": "Brak uprawnień: przypomnienie wysyła tylko osoba uprawniona do zapisu ponagleń.",
+    "Werkstunden": "Godziny robocze",
+    "Nachfassen": "Ponów",
+    "Nachgefasst ✓": "Ponowiono ✓",
+    "Schon nachgefasst — nichts Neues geschickt.": "Już ponowiono — nie wysłano nic nowego.",
+    "Nachfassen fehlgeschlagen": "Ponaglenie nie powiodło się",
+    "Keine offene Tankanfrage gelesen — ob die Liste leer ist oder nicht antwortet, sagt diese Ansicht noch nicht.": "Nie odczytano żadnego otwartego wniosku o paliwo — czy lista jest pusta, czy nie odpowiada, ten widok jeszcze nie mówi."
   },
   "ro": {
     "J-30 · J-7": "J-30 · J-7",
@@ -69081,6 +69117,15 @@ export default {
     "Diese Korrektur ist bereits zurückgenommen": "Această corecție este deja retrasă",
     "Korrektur nicht gefunden": "Corecția nu a fost găsită",
     "Ein Sonderfall braucht einen Grund": "Un caz special are nevoie de un motiv",
-    "Ein Sonderfall braucht Mitarbeiter und Tag": "Un caz special are nevoie de un angajat și o zi"
+    "Ein Sonderfall braucht Mitarbeiter und Tag": "Un caz special are nevoie de un angajat și o zi",
+    "Offene Tankanfragen": "Cereri de carburant deschise",
+    "Nachfassen erinnert — es entscheidet nicht.": "Revenirea reamintește — nu decide.",
+    "Keine Berechtigung: eine Erinnerung schickt nur, wer das Nachfassen schreiben darf.": "Fără permisiune: o reamintire o trimite doar cine are dreptul de a scrie revenirea.",
+    "Werkstunden": "Ore lucrătoare",
+    "Nachfassen": "Revino",
+    "Nachgefasst ✓": "Revenit ✓",
+    "Schon nachgefasst — nichts Neues geschickt.": "Deja revenit — nu s-a trimis nimic nou.",
+    "Nachfassen fehlgeschlagen": "Revenirea a eșuat",
+    "Keine offene Tankanfrage gelesen — ob die Liste leer ist oder nicht antwortet, sagt diese Ansicht noch nicht.": "Nicio cerere de carburant deschisă citită — dacă lista e goală sau nu răspunde, această vedere încă nu o spune."
   }
 };

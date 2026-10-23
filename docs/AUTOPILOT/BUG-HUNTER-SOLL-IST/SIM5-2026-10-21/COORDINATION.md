@@ -2861,3 +2861,105 @@ portes (`sim5-azk-manuelle-korrektur` 9/9, `sim5-sonderfall-reglage-manuel`
   **avant** toute la matrice porte × profil, paire par paire, prouver
   l'identité **après**, et **m'arrêter si une seule paire change**. Je m'y
   tiendrai : c'est exactement la forme qui protège la réserve de Wilfrid.
+
+---
+
+## O1 · 23.10, 05h20 — (9) ET (12) RENDUS ENSEMBLE, PARCE QU'UN BOUTON A BESOIN DE QUELQUE CHOSE À RELANCER
+
+L'ordre les donne séparés. La mesure dit qu'ils n'en font qu'un : un `Fakt` de
+`qmLage` porte `{id, regel, text, ziel}` — **ni `art` ni `refId`** — et la
+porte exige exactement ces deux-là (« Nachfassen ohne Anfrage » sinon). Le
+bouton n'avait donc rien où s'accrocher avant que la file existe. Je les livre
+ensemble et je dis pourquoi plutôt que de poser un bouton sur une demande
+absente.
+
+**Ce que l'écran fait** (`QmUebersicht.jsx`, sous extension écrite
+`8aff7d93a`) : une section `qm.nachfassen` qui montre les **Tankanfragen
+ouvertes qui attendent la maison**, la plus vieille d'abord, avec son âge en
+Werkstunden dans une pastille et son marquage « Überfällig » — et, pour qui a
+le droit, un bouton **Relancer** par demande.
+
+**Ce qu'il ne recalcule pas** — trois autorités lues, zéro liste recopiée :
+
+* la **file** vient de la coque (`App.jsx:4376`, `bilanzLt`), déjà gardée par
+  la vue `fuel`, qui est l'autorité du **droit de voir** cette file. Le QM l'a
+  (mesuré : master, chefin, teamleiter, kraftstoff, lohn, qm). C'est la **même
+  requête React Query** que la Bilanz : rien n'est lu deux fois.
+* l'**âge** vient d'`antwortLage`, sur le **dernier regard écrit par la
+  porte** (`regardJe("tankanfrage")`) — pas sur un champ deviné. Sans cela une
+  demande pointée hier resonnerait demain à l'identique.
+* le **droit** vient de `darfSchreiben("nachfassen", profil,
+  schreibRechteAktuell())` — la **même** autorité que `torWache("nachfassen")`.
+  Mon banc ③ vérifie en plus qu'**aucun des noms de rôles n'est écrit dans la
+  vue**.
+
+**L'interdit du 22.10, 21h05, tenu ET écrit à l'écran** : « le QM pointe, il ne
+décide rien. » Le seul geste est la relance ; mon banc ⑤ interdit nommément
+`annehmen`, `ablehnen`, `freigabeKorrigieren` et `betragFreigegeben` dans ce
+fichier, et la phrase « La relance rappelle — elle ne décide pas » est **sous
+les yeux** de qui lit, pas seulement respectée dans le code.
+
+**Le refus se dit, et la file reste lisible.** Sans le droit : pas de bouton
+(un écran n'offre pas un geste qui sera refusé), la file **toujours visible**,
+et un motif **constant** — donc une clé — qui nomme **le droit** et non une
+liste de rôles, sur le modèle exact de « Keine Berechtigung: einen Punkt der
+Checkliste zeichnet nur ab, wer Projekte schreiben darf. »
+
+### Trois erreurs à moi, attrapées sur place, et je les écris
+
+1. **J'ai fait rougir le banc d'un autre.** Mon premier jet appelait
+   `useLeitstand` **dans** l'écran : il devenait consommateur de React Query, et
+   les deux bancs qui le montent nu sont partis en « No QueryClient set » —
+   `qm3` (17 clauses) et `q3` (10). Un geste à moi qui fait rougir le banc d'un
+   autre **ne se répare pas en touchant son banc** : l'écran est redevenu pur
+   côté file, et la coque passe la liste.
+2. **J'ai emprunté la classe des six espaces.** `qmu-raum-s` pour ma phrase de
+   limite faisait compter **sept** phrases là où `qm3 ⑦` en attend six. `.qmu-rest-s`
+   est posée dans `styles.js` avec la même déclaration et un nom à elle. Gabarit
+   vérifié après écriture : `css.length = 1435560`, zéro accent grave et zéro
+   `${` **dans mon ajout**.
+3. **J'ai cassé App.jsx, et aucun de mes bancs ne l'a vu.** Mon commentaire de
+   montage, posé en clair après le `}`, était un **enfant JSX** — et le nom de
+   composant entre chevrons que j'y avais écrit a été lu comme une balise
+   ouvrante. C'est `i18n.coverage`, qui **importe** App.jsx, qui est tombé à
+   « no tests ». Corrigé en commentaire entre accolades, sans chevron, toujours
+   en 1:1. **Un banc qui lit du texte ne voit pas une casse de syntaxe** : j'ai
+   ajouté la clause ⑪ pour ce piège précis.
+
+Et une quatrième, trouvée par mes propres clauses de **rendu** : j'avais monté
+la section **dans** la branche conditionnelle du `Lage`. Le `Lage` et la file
+sont **deux sources** — accrocher la relance à la lecture de l'autre aurait
+fait disparaître la file entière parce qu'une mesure sans rapport manquait.
+Sortie du conditionnel. **Sans les deux clauses de rendu, un banc de texte
+serait resté vert.**
+
+**Banc** : `src/__tests__/sim5-qm-nachfassen-der-knopf-der-erinnert-ohne-zu-entscheiden.test.js`,
+**12/12**, rouge d'abord (8 clauses sur 8). Deux d'entre elles **rendent**
+vraiment l'écran (`renderToStaticMarkup`, comme son banc voisin) : sous QM la
+demande ouverte paraît avec son âge et son bouton et la demande payée n'y est
+pas ; sous `einsatzleiter` la file se voit, aucun bouton n'est offert, et le
+motif est écrit.
+
+**45 clés** posées (13286 par langue), registre relu et non réinventé :
+`Tankanfragen` → « demandes de carburant », `Werkstunden` → « heures
+ouvrées », `Nachfassen` → « Relance »/« Relancer », et « Überfällig », « Wird
+gelesen … », « Erinnerung » **réutilisées** plutôt que redites.
+
+**Une honnêteté que je n'ai pas pu lever** : `useLeitstand` n'expose que
+`laedt`, pas d'erreur — une file illisible ressemble donc exactement à une file
+vide. Je ne tranche pas ce que je n'ai pas mesuré : la phrase du vide **dit son
+propre bord** (« ob die Liste leer ist oder nicht antwortet, sagt diese Ansicht
+noch nicht »), au lieu d'annoncer un calme non vérifié.
+
+Verts : `qm3` 17/17, `q3` 10/10, `q2` 10/10, `i18n.doublons` 5/5,
+`i18n.logik` 7/7, `i18n.coverage` 10/10, `sim5-constat-03-04` 5/5,
+`sim5-verlauf` 4/4, `sim5-stamm-refus-muet` 7/7. Gate Sweep inchangé :
+**4267 grün · rot 0 · ohne 3257 · ohneTor 68**. App.jsx : 22593 lignes, deux
+lignes touchées en 1:1 (`:5731`, `:16930`).
+
+**Routé à O6** : sa fiche FAKTEN de la porte
+(`kontrollen.mjs:1971`) porte `anker: "qmcockpit.nachfassen"` et dit elle-même
+que l'ancre n'est pas dans le code. Les trois « places » de son `zweifel` sont
+maintenant des relevés — l'écran existe, il appelle la porte, et l'ancre est
+`qm.nachfassen`. Je ne touche pas sa fiche : mon extension ne m'ouvre que
+`QmUebersicht.jsx`.
