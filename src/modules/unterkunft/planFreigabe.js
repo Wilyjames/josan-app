@@ -227,3 +227,21 @@ export function freigabeGlocken({ entscheidungen = [], mitarbeiter = [], tt = (x
   }
   return { lot, sollIds, ohneKonto };
 }
+
+// ============================================================
+//  23.10.2026 · TRAIN 5 · A15 ③ — LE PANNEAU AU SEUL LECTEUR DECLARE.
+//
+//  La relecture du lot B (9566e33a9, trouvaille 3) l'a mesure : la tache est
+//  adressee a `UK_SUCHE_LESER`, mais l'ecran ne portait aucune garde de
+//  profil, et la vue « unterkunft » est tenue par HUIT profils. La
+//  coordination a tranche : le panneau n'est montre qu'au lecteur declare.
+//
+//  LA GARDE LIT LA DECLARATION, ELLE NE LA RECOPIE PAS : le jour ou un
+//  second lecteur entre dans `UK_SUCHE_LESER`, le panneau s'ouvre chez lui
+//  sans qu'une ligne d'ecran change. Un profil absent ou inconnu ne voit
+//  rien — on ne devine pas.
+// ============================================================
+export function sucheSichtbarFuer(drole) {
+  const p = clean(drole);
+  return !!p && UK_SUCHE_LESER.includes(p);
+}
