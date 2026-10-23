@@ -5771,3 +5771,70 @@ introduit par ce commit.
 
 **S1-bureau : relecture 1928 — 1 trouvaille** (méthodologique/couverture de
 banc, pas un bug du comportement livré).
+
+## 23.10, 05 h 20 UTC (réel) — S1-bureau : relecture adresses — 1 trouvaille (lecture seule, sim5/korrektur-o1, non fusionnée)
+
+**Mandat reçu** : relecture adverse de `efddc1ea9d` (`src/modules/schale/startadressen.js`
++ App.jsx:11321, la fenêtre « Startadressen · Baustellen-Adressen ») —
+même fenêtre, même geste : attend-il le verdict, mutation par id sur
+lecture fraîche, dialogue qui reste ouvert sur refus ? Lecture seule,
+aucune connexion, aucune écriture sur App.jsx (branche d'O1).
+
+**Lu, dans l'ordre** : le message du commit en entier ; le diff
+(`App.jsx` 8 lignes, + `startadressen.js` neuf) ; `mutiereStammdaten`
+(App.jsx:2453-2472, la file CAS/n°460 sur `app:stammdaten`) ; le `mut`
+de PlanEdit (App.jsx:8074, `updateWeek(weekTag,fn)`, fire-and-forget,
+`saveWeekDebounced`) ; le banc ajouté
+(`sim5-o1-die-adresse-die-ihr-verdikt-nicht-abwartete.test.js`, 9
+clauses, en entier).
+
+**Pour la moitié Mitarbeiter (Stammdaten), OUI** : `onSpeichern` est
+`async`, attend `mutiereStammdaten(...)` AVANT de fermer et d'annoncer,
+sort sans fermer sur un refus (motif dit par la doctrine de la maison,
+`bereitsGemeldet` respecté), et la mutation est posée par ID sur une
+lecture serveur fraîche — exactement ce que le mandat demande, et le
+banc le prouve par comparaison d'index (clauses ①②④⑤⑥).
+
+**La trouvaille (1), sur la moitié Baustellen (chantiers), dans LE MÊME
+geste, LE MÊME dialogue, LE MÊME message vert** : les adresses de
+chantier (`biOffen`) partent toujours par `mut(w=>{for(const k of
+biOffen)w.blocks[+k].addr=clean(bauWerte[k]);})` — `mut` (App.jsx:8074)
+appelle `updateWeek(weekTag,fn)`, qui écrit en local puis
+`saveWeekDebounced` : AUCUNE promesse, AUCUN `await`, AUCUN verdict. Le
+code ferme le dialogue (`setAdrOffen(false)`) et annonce le succès
+(`${nMa} Startadressen · ${biOffen.length} Baustellen-Adressen`, "ok")
+IMMÉDIATEMENT après avoir posé ce geste — sans attendre sa réponse. Deux
+symptômes concrets, tous deux nommés dans le PRÉAMBULE même du banc
+ajouté par ce commit comme LE défaut qu'il corrige (« le succès ne
+s'annonce pas après le verdict, il s'annonce à la place » / « le geste
+reposait la liste telle qu'elle était avant ») :
+  - **Un seul chantier rempli, aucun Mitarbeiter rempli (`nMa===0`)** :
+    le bloc `mutiereStammdaten` n'est même pas tenté, et la TOTALITÉ de
+    l'écriture de cette soumission passe par le chemin non-attendu —
+    le dialogue ferme et annonce "0 Startadressen · 1
+    Baustellen-Adressen" en vert avant toute réponse du serveur ; si ce
+    geste est refusé plus tard (CAS, droit, etc.), personne ne le voit
+    — exactement le défaut n°1 du commit, non corrigé pour ce champ.
+  - **Les deux remplis** : après un verdict Mitarbeiter RÉELLEMENT
+    vérifié, le même toast annonce AUSSI le compte chantiers comme si
+    son écriture était également vérifiée — elle ne l'est pas. Le
+    message ne distingue pas un chiffre certifié d'un chiffre supposé.
+  - (Plus mineur, même racine) : `mut`/`updateWeek` mute `weeks[ix]`
+    tel qu'il est dans l'état client courant, pas une lecture fraîche
+    du serveur — le même risque de second défaut (une modification
+    concurrente sur `week.blocks[k]` pourrait être écrasée) que celui
+    corrigé pour la liste Mitarbeiter, mais sur un champ unique indexé,
+    donc une portée plus étroite.
+
+La clause ⑧ du banc ajouté vérifie seulement que ce geste chantier
+« garde sa voix » (n'a pas été cassé/supprimé par le refactor) et cite
+littéralement `mut(w=>` et `updateWeek(weekTag,fn)` — elle ne vérifie
+PAS qu'il attend un verdict, et le commit ne le mentionne nulle part
+comme écarté exprès (contrairement aux deux silences volontaires de
+8494f64afb, documentés et testés comme tels). Aucune trace que ce point
+ait été vu et jugé hors-périmètre : c'est une lacune, pas un choix.
+
+**S1-bureau : relecture adresses — 1 trouvaille** (comportement livré,
+pas seulement le banc — la fenêtre peut encore fermer et annoncer un
+succès avant la réponse du serveur, pour la moitié chantiers du même
+geste).
