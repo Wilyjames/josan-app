@@ -288,5 +288,21 @@
     ],
     "rapporte": "S1-bureau : relecture 1928 -- 1 trouvaille",
     "maj_le": "2026-10-23T05:16:00Z"
+  },
+  "relecture_adresses_23-10-05h20utc": {
+    "mandat": "relecture adverse O1 efddc1ea9d, startadressen.js + App.jsx:11321 -- verdict attendu ? mutation par id sur lecture fraiche ? dialogue reste ouvert sur refus ?",
+    "mode": "lecture seule, aucune connexion, aucune ecriture sur App.jsx (branche sim5/korrektur-o1, non fusionnee)",
+    "lu": [
+      "message du commit efddc1ea9d en entier",
+      "diff App.jsx (8 lignes) + src/modules/schale/startadressen.js (neuf)",
+      "mutiereStammdaten App.jsx:2453-2472 (file CAS/n460, app:stammdaten)",
+      "mut de PlanEdit App.jsx:8074 (updateWeek(weekTag,fn), fire-and-forget, saveWeekDebounced)",
+      "src/__tests__/sim5-o1-die-adresse-die-ihr-verdikt-nicht-abwartete.test.js (9 clauses, entier)"
+    ],
+    "verdict_question_posee": "OUI pour la moitie Mitarbeiter/Stammdaten (await mutiereStammdaten avant fermeture/annonce, refus laisse le dialogue ouvert, mutation par id sur lecture fraiche, prouve par le banc). NON pour la moitie Baustellen/chantiers du MEME geste.",
+    "trouvailles_n": 1,
+    "trouvaille_1": "les adresses de chantier (biOffen) partent toujours par mut(w=>...) -> updateWeek(weekTag,fn) -> saveWeekDebounced, sans promesse ni verdict. Le dialogue ferme et annonce le succes (toast 'ok', les deux comptes Mitarbeiter+Baustellen ensemble) immediatement, avant toute reponse serveur pour ce champ. Si nMa=0 (aucun Mitarbeiter rempli), mutiereStammdaten n'est meme pas appele : TOUTE l'ecriture de la soumission passe par le chemin non attendu -- exactement le defaut n1 que ce commit dit corriger, non traite pour ce champ. Secondaire meme racine : mut/updateWeek mute l'etat client courant, pas une lecture fraiche (risque etroit de second defaut sur week.blocks[k]). La clause 8 du banc ajoute verifie seulement que ce geste n'a pas ete casse, pas qu'il attend un verdict ; rien n'indique que ce soit un choix delibere (contrairement aux deux silences voulus/documentes de 8494f64afb).",
+    "rapporte": "S1-bureau : relecture adresses -- 1 trouvaille",
+    "maj_le": "2026-10-23T05:20:00Z"
   }
 }
