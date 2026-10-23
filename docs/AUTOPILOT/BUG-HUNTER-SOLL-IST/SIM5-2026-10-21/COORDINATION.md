@@ -4181,3 +4181,21 @@ branche `sim5/kap-14-material`. Créneau rendu.
 **23.10, 04 h 39 (reel) — DOKUMENTREGEL-ROLLEN-LISTE-RECOPIEE-01 tranche par la coordination principale (delegation) : O1 peut supprimer la liste de profils recopiee dans roles.js, sous condition.** Ce n est pas un droit donne ni retire tant que la matrice porte × profil reste identique ; condition qui protege la reserve de Wilfrid : banc rouge d abord qui fige la liste complete des paires AVANT et prouve qu elle est IDENTIQUE APRES, a la paire pres ; Gate Sweep et kontrollen au point fixe ; une seule paire qui change = arret et mot de Wilfrid. Train 4. Egalement : SAP (mot de Wilfrid dans la fenetre du coordinateur : « non le numero nedoit pas etre effacer ») : le code garde deja le numero a la copie de semaine, aucune ligne ne change ; QmUebersicht → O1, lohnsaetze.js et storage.js → O4 (train 4) ; les 8 refus du Lohn en allemand seul et App.jsx:16930 sans tt() → O1, cinq langues (train 3 si rendu avant la suite finale, sinon 4).
 
 **23.10, 04 h 42 (reel) — RETRAIT par la coordination principale de ABW-LOHNKOSTEN-NULL-OHNE-IST-01 (contredit au banc par le lot A, cb26cd470).** Le fait tenait (staging : `state:ist` du 07.10, aucune Istzeit des cinq sujets) ; la conclusion « donc 0,00 € » etait une supposition posee devant le code : `lohn.js:753-761`, une Istzeit absente paie le PLAN (`istEinsatz` ist:false → e.net), 8 h a 20 €/h = 160,00 €. Le zero de Lohnkosten a une autre cause (statut non paye, ligne sans minutes, aucune ligne dans le mois affiche, heures sans taux) : Lohn la releve a son creneau, lot A la cherche sur pieces ; aucun message « Istzeit fehlt » n est pose. Plancher de 8 h : la regle ecrite (volet 4, 15 h 05) compte les minutes payees a partir du 22.10, pas une journee de plan sans Istzeit. QUESTION DE DOCTRINE portee a Wilfrid : apres ISTZEIT_PFLICHT_AB (01.09, abschluss.js:38), faut-il encore payer sur le plan quand l Istzeit obligatoire manque ? Le code le fait aujourd hui, deliberement ; il reste tel quel jusqu a son mot. Lecon (memoire) : un fait lu en base ne vaut pas une conclusion sur le calcul ; lire le code du calcul avant de nommer un defaut.
+
+## 23.10, 04 h 50 UTC (réel) — session_01ABWLpwPExaaTPkQskZ6WFM : « Essai cloud : banc perf prêt 8305a9041 » (point 15)
+
+`send_message` direct au coordinateur refusé (`elevated_session_untrusted_device`,
+même famille d'échec que LN+Statistik le 19 h 27) — laissé ici, c'est la
+voie qui tient. Ordre confirmé à la source (`38267cb2f`, point 15) avant
+d'agir. Branche `sim5/korrektur-perf` (depuis `origin/sim5/train-3-compo`,
+`a751e1457`), commit `8305a9041` : harnais
+`src/__tests__/sim5-korrektur-perf/_explain.js` (réutilise le décor partagé
+`bugs947/l15`, pas une copie) — `chargerBase({jusquA})` pose l'état AVANT
+une migration nommée, `explainAnalyze(db, sql)` = `EXPLAIN (ANALYZE,
+BUFFERS, FORMAT JSON)` parsé, `seqScanSur`/`indexScanSur` lisent la forme du
+plan. Autotest `autotest-harnais-pglite.test.js` : 4/4 vert — preuve que le
+harnais marche, PAS d'un défaut : aucune requête de `pg_stat_statements`
+reçue encore. Limite écrite dans `fix/KORREKTUR-PERF.md` : PGlite prouve la
+FORME du plan (Seq Scan → Index Scan, fonction disparue sous `STABLE`),
+jamais le gain en ms réel — celui-là reste au staging, nommé par la
+coordination. Prête à recevoir la première requête.
