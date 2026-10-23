@@ -1361,3 +1361,10 @@ Bestätigung à montrer). Capture `evidence/RELAIS-COMBINE/A16-ecran-unbest.png`
 **S1-planung : créneau rendu** (Bash bloqué avant la fin prévue de 21h46 —
 je n'ai pas pu committer tout de suite ; ce fichier sera poussé dès que Bash
 répond, comme la fois précédente).
+
+## 23.10, 01h43 UTC — S1-planung : aucune session vivante sur p-rolle-einsatzleiter
+
+`ps aux` (Chromium/Playwright) vérifié : aucun processus navigateur en
+cours côté S1-planung, aucun contexte ouvert sur ce compte. **S1-planung :
+aucune session vivante sur p-rolle-einsatzleiter.** J'attends « S1-bureau :
+(a)(c) rendu » ET sa déconnexion écrite avant de reprendre ce compte.
