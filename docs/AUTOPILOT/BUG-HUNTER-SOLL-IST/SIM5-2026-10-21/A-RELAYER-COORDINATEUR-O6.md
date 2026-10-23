@@ -780,3 +780,62 @@ artefact signé a un banc qui le juge, et le rejouer coûte dix minutes. Désorm
 toute écriture dans un artefact du LAUF 4 se termine par son propre inventaire —
 et par une mesure de référence sur l'état d'avant mes commits quand le compte ne
 retombe pas à zéro.
+
+---
+
+## 23.10.2026, 07 h 00 — SEPT PORTES POSÉES, ET UN CONSTAT PLUS LOURD QUE LES ÉTENDUES
+
+**Les sept portes**, une par commit, rouge d'abord, sonde à chaque fois :
+① `tagSetzen` · ② `belegungAendern` · ③ `freigeben`/Auszug · ④
+`belegungWiederOeffnen` · ⑤ `zuordnungWiederOeffnen` · ⑥ `vertragWiederOeffnen`
+· ⑦ `zuordnungBeenden`.
+
+**La famille des trois retours est complète** et partage **un seul** calcul
+(`wiederOeffnenMonate`) ; les deux troncatures partagent `auszugMonate`. **Aucune
+ligne n'a été ajoutée à `repository.js`** : chaque ligne de verrou est
+**remplacée**, ou le verrou vient **derrière** un acte cité, sur sa propre ligne.
+
+### LE CONSTAT NEUF : `MONATSSPERRE-VERROU-ABSENT-01`
+
+**Huit** portes de ce fichier écrivent ou déplacent une **période** dans un mois
+**clos** et ne demandaient **aucun** verrou. Mesuré **en jouant les portes**
+(août 2026 clos, `evidence/VERROU-ABSENT/releve.txt`) : `belegen` (à travers août
+**et entièrement dans** août), `zuordnung.anlegen`, `vertrag.anlegen`,
+`zuordnung.aendern` / `.beenden`, `vertrag.aendern` / `.beenden`.
+
+**L'asymétrie est le cœur** : les trois `wiederOeffnen` demandent le verrou,
+leurs jumelles `beenden` non. **On vidait un mois clos librement, sans pouvoir le
+remplir.** `BEFUNDE-M4` relu : sa ligne 5 est la même famille (n°466, « le verrou
+ne juge que le début de la période ») mais pour le module **`ln`**, pas à moi.
+
+**Posé et non touché** : **`belegen` est une décision de politique**, pas une
+mesure. Refuser de **loger un homme** sur une période qui touche un mois clos
+arrête un geste du quotidien. Je mesure, je nomme, je ne l'impose pas. Mon ordre
+de passage recommandé est dans le routage ; porte ⑦ faite, **restent**
+`vertragBeenden`, les deux `aendern`, les deux `anlegen`.
+
+### DEUX FOIS LA SONDE M'A APPRIS CE QUE LA RELECTURE NE DIT PAS
+
+* **Porte ⑤** : ma clause ③ ne distinguait **rien** — sans le terme reposé, le
+  calcul court jusqu'à *maintenant* et demande **davantage** de mois. **Le
+  demi-correctif n'est pas moins strict, il est trop strict**, et un mois demandé
+  en trop est une faute à part entière. D'où la clause ⑧, et la même clause
+  écrite **d'emblée** à la porte ⑥.
+* **Porte ⑦** : une sonde de **position** (le verrou placé avant le garde de
+  forme) prouve que ma clause ⑥ **fixe l'endroit** de l'appel — une date à
+  l'envers doit nommer **sa** faute, pas celle du mois.
+
+### ET UN ROUGE DE MON A15 QUE MON FILET NE POUVAIT PAS VOIR
+
+`src/__tests__/audit-schirm-rendu.test.js` **balaie** tous les composants de
+`src/modules/.../components` : il ne nomme aucun de mes identifiants, donc **mon
+grep de voisins ne pouvait pas le trouver**. Trois choses corrigées : l'export
+par défaut (plutôt qu'une dispense dans `SANS_DEFAUT`), l'inscription du panneau
+dans la liste figée des écrans qui se taisent **avec sa raison** — et un
+commentaire **en bloc** qui citait un chemin à jokers dont la suite *étoile,
+barre oblique* **ferme le bloc** : la fin de ma phrase était devenue du code, le
+fichier ne s'importait plus, **quatre** clauses rouges. 186/186 maintenant.
+
+**Désormais** : un fichier **neuf** dans un dossier surveillé demande qu'on joue
+l'**inventaire du dossier**, et tout commentaire qui cite un chemin à jokers est
+un commentaire **de ligne**.
