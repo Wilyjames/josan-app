@@ -120,6 +120,51 @@ async function main() {
         const exportBtn = c.page.locator("button", { hasText: "CSV" }).first();
         out.export_csv_bouton_present = await exportBtn.count();
 
+        // ---- NOVEMBRE, PAS OCTOBRE : alerte coordinateur 23.10 02h48 UTC
+        // reel, corroboree par Lohn (a1515cc38, 04h43 reel) -- l'oracle A17
+        // (SHIFT-GROSS-M0X) decrit calendar.financial_month="2026-11" (gele
+        // dans paket/03-FIXTURE-5-MA.json), PAS le mois courant de la
+        // campagne (octobre). Comparer l'ecran d'octobre a cet oracle
+        // compare deux mois differents -- piege deja tombe dedans une fois
+        // par Lohn, corrige depuis. Ici : passer en periode "Monat" puis
+        // naviguer jusqu'a Novembre 2026 AVANT de lire les seaux .hint,
+        // sinon les montants lus seraient pour le mauvais mois (ou a 0 EUR
+        // si octobre n'a simplement rien a montrer -- pas la meme chose
+        // qu'un vrai zero mesure sur novembre).
+        const boutonMonat = c.page.locator(".st-period button", { hasText: "Monat" }).first();
+        out.a17_periode_bouton_monat_present = await boutonMonat.count();
+        if (out.a17_periode_bouton_monat_present) {
+          await boutonMonat.click();
+          await c.page.waitForTimeout(500);
+        }
+        const titrePeriode = c.page.locator(".st-nav b.tnum, .st-nav b").first();
+        let titreLu = (await titrePeriode.innerText().catch(() => "")).trim();
+        out.a17_periode_titre_initial = titreLu;
+        const boutonSuivant = c.page.locator(".st-nav button", { hasText: "›" }).first();
+        const boutonPrecedent = c.page.locator(".st-nav button", { hasText: "‹" }).first();
+        // Le "aujourd'hui" simule de la campagne est en octobre 2026 --
+        // novembre devrait etre a UN pas en avant (›). Si quatre pas en
+        // avant ne suffisent pas (ancre deja ailleurs, ex. sessionStorage
+        // S76 d'une session precedente), on tente ensuite en arriere
+        // (4 pas max chaque sens), plutot qu'une comparaison de chaine
+        // fragile sur le titre affiche.
+        for (const bouton of [boutonSuivant, boutonPrecedent]) {
+          if (/novem?bre|november/i.test(titreLu)) break;
+          for (let i = 0; i < 4 && !/novem?bre|november/i.test(titreLu); i++) {
+            if (!(await bouton.count())) break;
+            await bouton.click();
+            await c.page.waitForTimeout(400);
+            titreLu = (await titrePeriode.innerText().catch(() => "")).trim();
+          }
+        }
+        out.a17_periode_titre_final = titreLu;
+        out.a17_periode_est_novembre_2026 = /novem?bre|november/i.test(titreLu) && /2026/.test(titreLu);
+        if (!out.a17_periode_est_novembre_2026) {
+          out.a17_periode_AVERTISSEMENT = `Navigation vers Novembre 2026 non confirmee (titre final lu: "${titreLu}") -- les montants .hint ci-dessous peuvent concerner le mauvais mois, a verifier manuellement sur la capture d'ecran.`;
+        }
+        await c.page.waitForTimeout(500);
+        await c.page.screenshot({ path: join(dir, "02b-rentabilitaet-periode-novembre.png"), fullPage: true }).catch(() => {});
+
         // ---- A17 (lot A, 4b2a06171, repris dans train 3) : `.st-seaue`
         // n'existe plus -- chaque seau est une ligne `.hint` (libelle
         // traduit, marque 💠 = U+1F4A0), l'explication en `.hint.muted`.
