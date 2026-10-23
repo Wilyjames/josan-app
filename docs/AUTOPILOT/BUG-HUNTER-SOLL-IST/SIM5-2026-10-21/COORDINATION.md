@@ -3334,3 +3334,78 @@ banc dénonce**. Elle a rougi pour cette raison, et c'était juste. Elle borne
 maintenant le corps par la prochaine déclaration de même indentation.
 
 Je ne corrige toujours pas : l'ordre le dit, et `planung.js` est à O3.
+
+
+## O1 — ABW-SCHULUNG-KONFLIKT-BESTEHENDE-SCHICHT-01 : **le conflit existe déjà, et il est nommé** (23.10, 05 h 55)
+
+L'ordre demandait d'abord de confirmer qu'**aucun** avertissement de ce genre
+n'existe dans App.jsx. **Il existe.** Et il existe par la meilleure forme
+possible : la maison n'a pas posé un avertissement de plus, elle **refait
+tourner la porte sur les cellules DÉJÀ POSÉES**, à chaque rendu du plan. L'ordre
+des deux actes — la Schicht d'abord, la Schulung inscrite ensuite — ne change
+donc rien : le constat n'est pas un événement attaché à l'écriture, c'est un
+**jugement recalculé**.
+
+**La chaîne, relevée ligne à ligne :**
+
+| ligne | ce qu'elle fait |
+|---|---|
+| `logic.js:1098` | `wochenBefund` balaie les cellules qui portent `gemeldet` ou `abgerechnet` — donc les **posées**, pas les brouillons |
+| `logic.js:853` | `befund` → `darfEingeplantWerden(ma,{datum,funktion},k)` — « Le Befund ne rejuge rien, il rapporte » |
+| `logic.js:855` | chaque motif rendu par la porte part en `EBENE.A`, avec `{von, bis, thema}` |
+| `logic.js:501-504` | le motif de la porte : `SPERRE.SCHULUNG`, texte « in Schulung », `thema` de la formation |
+| `logic.js:831` | `item` colle à chaque constat sa réparation (`REPARATUR[code]`) — « une par code, en un seul endroit » |
+| `App.jsx:10985` | le tiroir de la Schicht : `befundAnsicht(schichtBefund(planKontext,…))` |
+| `App.jsx:11007/11014/11015` | ce qui s'affiche : le **nom** (`z.wer`), le **motif** (`tt(pt.text)`), la **réparation** (`tt(pt.fix)`) |
+
+**Ce que l'écran dit, mesuré** (pas déduit) : `Alice Muster · ⛔ in Schulung →
+Schulung verschieben oder andere Person wählen`. Rien n'est effacé en silence :
+la cellule **reste posée** (le Befund ne touche pas au plan), le conflit est
+nommé à côté d'elle, et les deux issues sont offertes — **la personne tranche**,
+la machine ne tranche pas.
+
+**Cinq langues : déjà.** Les deux seuls mots affichés sont des clefs dans les
+cinq blocs (5/5 pour « in Schulung » et 5/5 pour la réparation). **Aucune clef
+neuve à poser** — c'est le bénéfice direct de lire l'autorité au lieu d'écrire
+la règle une deuxième fois (faute n°97).
+
+**Banc : `src/__tests__/sim5-o1-schulung-nach-der-planung-die-tuer-rejuge-die-gesetzte-schicht.test.js`, 8/8.**
+Il n'affirme pas depuis une lecture de texte : il **exécute la vraie logique**,
+avec la forme **réelle** d'un enregistrement de Schulung (`datum`/`bisDatum`,
+celle que `schulungsSperren` écrit) — si la porte ne lisait que `von`/`bis`, le
+banc le dirait. Clause ① prouve qu'il sait rendre « rien » : sans Schulung, zéro
+motif Schulung.
+
+**Je ne construis donc pas.** La condition de l'étape 2 (« s'il manque ») n'est
+pas remplie, et poser un deuxième avertissement pour la même règle serait la
+faute n°97 à l'endroit précis où la maison a mis une porte unique.
+
+### Le seul écart réel — et il n'est pas à moi
+
+`befund` **met** le thème et les dates dans le constat ; `befundAnsicht`
+(`logic.js:1164`, ligne `1180`) ne les emporte **pas** dans `punkte`. Mesuré :
+
+```
+CONSTAT   (befund)       : {code:"schulung", wer:"Alice Muster", text:"in Schulung",
+                            fix:"Schulung verschieben…", von:"2026-11-03", thema:"Erste Hilfe"}
+VUE       (befundAnsicht): {code:"schulung", text:"in Schulung", fix:"Schulung verschieben…"}
+clefs perdues            : von, bis, thema
+ce que `sperrText` dirait: « in Schulung (Erste Hilfe) · 3.11.2026 »
+```
+
+Le plan dit donc « in Schulung » là où le panneau des candidats, **sur le même
+écran**, dit « in Schulung (Erste Hilfe) · 3.11.2026 » par `sperrText`
+(`logic.js:578`). Deux mots pour un seul fait, à quelques lignes d'écart : la
+contradiction d'écran que S35 existe pour fermer — et la maison l'a **déjà
+écrite** pour un autre membre de cette même famille (`App.jsx:10420-10434`).
+
+**Réparation, une ligne, et elle est à O3** (`logic.js` = périmètre O3,
+PERIMETRES-SIM5.md:94) : porter `von/bis/thema` dans `punkte`. **Ma moitié est
+prête et elle attend la sienne** — `App.jsx:11014` deviendrait
+`sperrText([pt],tt,dateLabel)` au lieu de `tt(pt.text)`. Je ne pose pas un
+affichage qui lit un champ absent : c'est exactement la garde dormante que j'ai
+déjà payée au `:2463`.
+
+**Aucune clause de mon banc ne gèle ce défaut** : la clause ④ vérifie que le
+constat **porte** le thème (ce qu'une réparation utilisera), jamais que la vue
+le perd. Le jour où O3 répare, le banc reste vert.
