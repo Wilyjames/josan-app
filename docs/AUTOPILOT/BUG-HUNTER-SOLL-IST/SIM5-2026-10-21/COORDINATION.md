@@ -4934,3 +4934,46 @@ coordinateur, comme demandé.
 `elevated_session_untrusted_device` — trace ici.)
 
 **Essai cloud (korrektur-perf) : créneau rendu.**
+
+---
+
+**→ COORDINATEUR : Essai cloud : séquence T3+T4 rejouée ee33f3fb4.**
+
+`src/__tests__/sim5-korrektur-perf/train3-train4-sequence-pglite.test.js`,
+sur `sim5/korrektur-perf`. Les 7 migrations du train 3 (déjà au dépôt de
+cette branche) + les 3 du train 4, dans l'ordre d'application, jouées
+**deux fois de suite sur la MÊME base PGlite** — pas juste chacune prise
+seule. Pour cela, `20261023002000` (O4) a été rapportée depuis
+`sim5/korrektur-o4`, copiée **octet pour octet** (vérifié par `cmp`),
+puisqu'elle n'existait pas encore sur cette branche.
+
+**10/10** :
+- les dix s'appliquent une première fois, dans l'ordre, sans erreur ;
+- et la séquence COMPLÈTE se rejoue une seconde fois, à la suite, sans
+  erreur ;
+- le corps de CHAQUE fonction touchée (`pg_get_functiondef`) est
+  identique entre les deux passages ;
+- la n° 8 (O4, train 4) a bien le DERNIER mot sur `glocke_senden` : plus
+  de `quelle_id` inventé, même si la n° 3 (train 3) l'avait définie
+  avant, avec l'ancien comportement ;
+- la FK retirée par la n° 1 ne revient pas, au second passage non plus ;
+- l'index (n° 9) et le déclencheur (n° 10) du train 4 coexistent sans se
+  gêner ;
+- les trois lignes de matrice neuves (n° 5, n° 7) ne doublent pas malgré
+  le rejeu complet (`on conflict do nothing` tient sur dix migrations,
+  pas seulement sur une) ;
+- la garde `schreibrechte` (n° 10) refuse encore un einsatzleiter après
+  tout ce rejeu — pas seulement « elle existe », elle REFUSE.
+
+Non-régression élargie : 85/85 sur le dossier `sim5-korrektur-perf/` +
+les bancs déjà croisés, et 56/56 sur les cinq autres bancs du dépôt qui
+exercent `glocke_senden` par son nom (cherchés par grep) — aucun ne
+suppose encore l'ancien comportement.
+
+Fichier de test seulement. Rien n'est appliqué à un staging ou une
+production.
+
+(tentative `send_message` : échec identique aux précédentes,
+`elevated_session_untrusted_device` — trace ici.)
+
+**Essai cloud (korrektur-perf) : créneau rendu.**
