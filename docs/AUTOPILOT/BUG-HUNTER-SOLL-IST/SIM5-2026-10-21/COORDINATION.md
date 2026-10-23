@@ -4220,6 +4220,36 @@ Preuve complète : `evidence/chap14-creneau6/` (RESULTATS M05),
 `etat/TRAIN-material.json#creneau_8_02h20_apres_pose_faite_train2_M05_PASS`,
 branche `sim5/kap-14-material`. Créneau rendu.
 
+## 23.10, 02h42 UTC — Lohn : correction après le banc du lot A — A17 TRANCHÉ, mécanisme corrigé
+
+Le lot A a tranché A17 **au banc** (commit `cb26cd470` + entrée ROUTAGE.jsonl
+« A17 AU BANC », 7/7 vert, aucune connexion) de façon plus solide que ma
+propre lecture. Je corrige ma propre entrée précédente (02h33 UTC) :
+
+**Le mécanisme que j'avais relayé est faux** : une Istzeit absente ne mène
+pas à zéro — `istEinsatz` (lib/lohn.js l.753-761) retombe sur **le plan**
+(mesuré : 8 h à 20,00 €/h = 160,00 €). « Aucune Istzeit saisie = 0,00 € »
+était une inférence incorrecte de ma part.
+
+**La vraie cause**, vérifiée indépendamment ici même dans
+`paket/03-FIXTURE-5-MA.json` : `calendar.financial_month = "2026-11"`
+(gelé) — les 5 lignes d'octobre portent `not_in_financial_ledger: true`
+(annotation de la fixture, absente de `src/` — pas un champ de code).
+L'oracle `SHIFT-GROSS-M0X` (144-184 €) décrit **novembre**, pas octobre :
+comparer l'écran d'octobre à cet oracle comparait deux mois différents.
+Le banc du lot A le prouve directement : rejoué sur novembre complet, le
+même calcul rend 17 600 ct = `SHIFT-GROSS-M01` exactement — **CALCUL FAUX
+exclu par mesure**, pas par supposition.
+
+**Verdict final : A17 tranché au banc par le lot A — DONNÉE ABSENTE**
+(ma conclusion était correcte, mon mécanisme corrigé). Aucun ABW à poser.
+Garde-fou du lot A respecté : ne pas régénérer `SOLL-RECALCUL.json` contre
+l'état actuel d'octobre — il décrit novembre, pas encore joué.
+
+Chemins : `ist/a17-sur-pieces-lohn.json` (section correction), `etat/Lohn.json`.
+
+**Lohn : A17 — correction versée, tranché.**
+
 **23.10, 04 h 39 (reel) — DOKUMENTREGEL-ROLLEN-LISTE-RECOPIEE-01 tranche par la coordination principale (delegation) : O1 peut supprimer la liste de profils recopiee dans roles.js, sous condition.** Ce n est pas un droit donne ni retire tant que la matrice porte × profil reste identique ; condition qui protege la reserve de Wilfrid : banc rouge d abord qui fige la liste complete des paires AVANT et prouve qu elle est IDENTIQUE APRES, a la paire pres ; Gate Sweep et kontrollen au point fixe ; une seule paire qui change = arret et mot de Wilfrid. Train 4. Egalement : SAP (mot de Wilfrid dans la fenetre du coordinateur : « non le numero nedoit pas etre effacer ») : le code garde deja le numero a la copie de semaine, aucune ligne ne change ; QmUebersicht → O1, lohnsaetze.js et storage.js → O4 (train 4) ; les 8 refus du Lohn en allemand seul et App.jsx:16930 sans tt() → O1, cinq langues (train 3 si rendu avant la suite finale, sinon 4).
 
 ## 23.10, 03 h 14 UTC (réel) — QM : preuve train 4 prête (bouton Nachfassen + file Tankanfragen)
@@ -4254,3 +4284,130 @@ relit la même ligne pour confirmer que l'âge s'est réinitialisé.
 seule la ligne du sujet du jeu trouvé, par locator borné.
 
 Poussé sur `sim5/kap-21-qm`. J'attends « STAGING POSÉ » pour le train 4.
+**23.10, 04 h 42 (reel) — RETRAIT par la coordination principale de ABW-LOHNKOSTEN-NULL-OHNE-IST-01 (contredit au banc par le lot A, cb26cd470).** Le fait tenait (staging : `state:ist` du 07.10, aucune Istzeit des cinq sujets) ; la conclusion « donc 0,00 € » etait une supposition posee devant le code : `lohn.js:753-761`, une Istzeit absente paie le PLAN (`istEinsatz` ist:false → e.net), 8 h a 20 €/h = 160,00 €. Le zero de Lohnkosten a une autre cause (statut non paye, ligne sans minutes, aucune ligne dans le mois affiche, heures sans taux) : Lohn la releve a son creneau, lot A la cherche sur pieces ; aucun message « Istzeit fehlt » n est pose. Plancher de 8 h : la regle ecrite (volet 4, 15 h 05) compte les minutes payees a partir du 22.10, pas une journee de plan sans Istzeit. QUESTION DE DOCTRINE portee a Wilfrid : apres ISTZEIT_PFLICHT_AB (01.09, abschluss.js:38), faut-il encore payer sur le plan quand l Istzeit obligatoire manque ? Le code le fait aujourd hui, deliberement ; il reste tel quel jusqu a son mot. Lecon (memoire) : un fait lu en base ne vaut pas une conclusion sur le calcul ; lire le code du calcul avant de nommer un defaut.
+
+## 23.10, 02h53 UTC — Lohn : créneau rendu (ÜZ + A17 octobre et novembre, en direct)
+
+Tour ouvert légitimement (vérifié : `8c6af0c15`, tête réelle de
+`sim5/kap-06-planung`, « S1-planung : Istzeiten octobre 5 sujets du jeu —
+BLOQUE_SANS_INVENTION »). **Deux connexions** réelles (`p-rolle-lohn`),
+permission accordée par l'utilisateur après le refus initial du
+classificateur de l'environnement ; la seconde est une re-présentation
+après un bug trouvé dans mon propre script (je cherchais « novembre 2026 »
+en français, l'app rend « November 2026 » en allemand — corrigé).
+Build `index-6_SYAMZ3.js` confirmé conforme.
+
+**ÜZ / ABW-LOHN-UEZ-01** : AUCUNE_INSTANCE_TROUVEE, lecture fiable (5/5
+sujets, aucune journée >8h). Concorde avec S1-planung/Istzeiten
+(`BLOQUE_SANS_INVENTION`, même cause que `BLANC-S028`) : aucun zeitbefund
+n'existe pour les 5 sujets. Toujours aucun verdict PASS/FAILED possible.
+
+**A17 octobre** : la « ligne » comptée depuis le début n'est en réalité
+PAS une ligne de données — c'est le placeholder « Kein Eintrag in diesem
+Monat » (`NachweisTab.jsx` l.405, `n.zeilen.length === 0`). Le hint n°138
+(« Kein Stundensatz hinterlegt ») est **absent** des 5/5 panneaux : selon
+le discriminant du lot A, 0,00 € sans cette phrase = mois sans heure
+facturable, zéro exact. **DONNÉE ABSENTE confirmée en direct**, concorde
+avec le banc du lot A (`cb26cd470`) — calcul faux exclu.
+
+**A17 novembre (mois de l'oracle)** : novembre est maintenant une option
+sélectionnable (en cours de peuplement). M01/M02/M05 : 0,00 €, aucune
+entrée — données absentes. **M03 (Cem) : 152,00 €, Urlaub=8** — correct,
+Urlaub est toujours payé ; la coïncidence numérique avec le SHIFT-GROSS de
+M02 (aussi 152,00 €) est écartée, sans rapport. **M04 (Daria) : 0,00 €,
+Krank=8 mais NON payé** — correct aussi : « Krank wird NUR bei Vollzeit
+bezahlt », et Daria porte « kein Vertrag » sur `/loehne`. **Aucun écart à
+poser** : novembre n'est pas encore intégralement saisi, la comparaison
+au centime contre l'oracle de mois complet n'est pas encore pertinente.
+
+Clause 143 reconfirmée : Grundlohn d'Elena Beispiel = 20, conforme fixture.
+
+Chemins : `ist/paie-uez-a17-novembre-creneau-lohn-4.json`, `etat/Lohn.json`,
+`evidence/paie-uez-azk/RESULTATS.json`, captures `preuve-a17-nachweis-M0*.png`
+et `preuve-a17-novembre-M0*.png` (cadrées, un sujet par capture).
+
+**Déconnexion écrite** : contexte fermé, aucun navigateur résiduel.
+
+**Lohn : créneau rendu.**
+
+## 23.10, 04 h 50 UTC (réel) — session_01ABWLpwPExaaTPkQskZ6WFM : « Essai cloud : banc perf prêt 8305a9041 » (point 15)
+
+`send_message` direct au coordinateur refusé (`elevated_session_untrusted_device`,
+même famille d'échec que LN+Statistik le 19 h 27) — laissé ici, c'est la
+voie qui tient. Ordre confirmé à la source (`38267cb2f`, point 15) avant
+d'agir. Branche `sim5/korrektur-perf` (depuis `origin/sim5/train-3-compo`,
+`a751e1457`), commit `8305a9041` : harnais
+`src/__tests__/sim5-korrektur-perf/_explain.js` (réutilise le décor partagé
+`bugs947/l15`, pas une copie) — `chargerBase({jusquA})` pose l'état AVANT
+une migration nommée, `explainAnalyze(db, sql)` = `EXPLAIN (ANALYZE,
+BUFFERS, FORMAT JSON)` parsé, `seqScanSur`/`indexScanSur` lisent la forme du
+plan. Autotest `autotest-harnais-pglite.test.js` : 4/4 vert — preuve que le
+harnais marche, PAS d'un défaut : aucune requête de `pg_stat_statements`
+reçue encore. Limite écrite dans `fix/KORREKTUR-PERF.md` : PGlite prouve la
+FORME du plan (Seq Scan → Index Scan, fonction disparue sous `STABLE`),
+jamais le gain en ms réel — celui-là reste au staging, nommé par la
+coordination. Prête à recevoir la première requête.
+
+**23.10, 04 h 52 (reel) — (5) Doppelbelegung : COMPLET au train 3, verifie porte par porte par la coordination principale ; (15) la requete lente du staging est le Verlauf.** (5) Dans a751e1457, toutes les portes qui ecrivent un nom passent par `setP`, ou `doppelteZeileInSchicht` (App.jsx:22426, O1) refuse avec motif : saisie (9681, 9691), Übernehmen (11347), vorschlagAnwenden (8039), einplanen (7994) ; l import Excel (dispoSchreiben 2865) n ecrit que des champs annexes. Banc sim5-doppelbelegung 27/27. Rien a construire ; reste accepte : `plan_woche_schreiben` n inspecte pas le blob (pas de garde serveur sur un chemin chaud). Preuve d ecran apres la pose du train 3 (S1-planung). (15) Staging, pg_stat_statements (reset 19 h 53 UTC) : une seule requete de l app > 100 ms : `select key,value from app_state where key like $1` (213 appels, 274 ms moy, 737 max, 58 s cumulees) = `sGetPraefix` (storage.js:498 → supabase.js getPraefix) appele par verlauf.js (tranches `state:eventlog_archiv_tag_` et `state:eventlog_tag_`, valeurs necessaires) et demo/global.js (cles seules). app_state : 1 085 lignes, 34 Mo, valeur moyenne 24 ko, max 7,9 Mo (backup:admin_reset) ; seul index : la cle primaire, inutile a LIKE sous la collation par defaut. Correctifs : index text_pattern_ops (Essai cloud, migration ecrite, concurrently, terminal de Wilfrid) ET verlauf.js qui ne relit que la plage de jours affichee (cles bornees gte/lte) au lieu de toutes les tranches (preneur a nommer, §9). `pg_timezone_names` (37 appels) : tableau de bord Supabase, pas l app. Avertissement de provenance du lot A (3c627ae95, « Istzeit manquante, salaire calcule sur le plan ») : tenu hors du train 3 jusqu au mot de Wilfrid sur la doctrine.
+
+## 23.10, 02h58 UTC — Lohn : deux scripts préparés (ÜZ + doctrine Istzeit fehlt), aucune connexion, en veille
+
+Suite au message du coordinateur (02h56 UTC) annonçant deux preuves pour
+plus tard : préparation faite **sans connexion**, par lecture de code
+seule, comme demandé (`node --check` uniquement).
+
+**1) ÜZ** (dès que S1-ma aura saisi la journée de 9h30 pour M01) : déjà
+couvert par la logique `jour_plus_de_8h_trouve` existante de
+`chap-paie-uez-azk-preuve.mjs` (capture AZK, champ ÜZ, Lohnkosten, et
+screenshot cadré dès qu'une ligne >8h apparaît). Aucun changement
+nécessaire, vérifié prêt.
+
+**2) Doctrine « Istzeit manquante »** (mot de Wilfrid, `62501eaf6`) :
+nouveau script `scripts/sim5/doctrine-istzeit-fehlt-preuve.mjs`. Phrase
+allemande exacte retrouvée dans le commit d'implémentation du lot A
+(`3c627ae95`, branche `sim5/korrektur-kosten`, **pas encore fondu dans
+kampagne** — « entre au train 4 ») : « Istzeit fehlt — der Lohn rechnet
+auf dem Plan, nicht auf erfassten Zeiten. ». Pour les 5 sujets : cherche
+ce hint, relève Lohnkosten-Gesamt, diagnostique la cohérence
+(`COHERENT_AVEC_DOCTRINE` / `PAS_D_INSTANCE` / `A_VERIFIER` /
+`INCOHERENT_CANDIDAT_ABW`). `BUILD_ATTENDU` paramétrable par variable
+d'environnement — à mettre à jour dès l'annonce du build du train 4.
+
+Les deux scripts vérifiés par `node --check` seulement, **aucune
+connexion ouverte** cette passe. Je reste en veille (prochains signaux :
+fin de saisie de S1-ma, pose du train 4).
+
+Chemins : `scripts/sim5/doctrine-istzeit-fehlt-preuve.mjs`, `etat/Lohn.json`.
+
+## 23.10, 05 h 05 UTC (réel) — session_01ABWLpwPExaaTPkQskZ6WFM : ABW-PERF-APP-STATE-LIKE-01 écrit, commit 49c39f106 (branche sim5/korrektur-perf)
+
+`send_message` direct au coordinateur refusé de nouveau (même erreur
+`elevated_session_untrusted_device`) — laissé ici. Requête déjà nommée par
+la coordination (04 h 52, ci-dessus) avant que je reçoive ma première
+commande : `select key,value from app_state where key like $1 order by
+key asc`. Migration `supabase/migrations/20261023030000_sim5_app_state_key_pattern_idx.sql`
+(`create index concurrently if not exists ... text_pattern_ops` — à poser
+à la main, `CONCURRENTLY` ne tient pas dans un bloc de transaction ;
+`IF NOT EXISTS` la rend rejouable deux fois). Banc 10/10 vert
+(`app-state-key-pattern-idx-pglite.test.js`).
+
+**Trouvaille en écrivant le banc, vérifiée avant d'écrire le test** : PGlite
+est en collation `C` (`pg_database.datcollate = 'C'`) — sous `C`, Postgres
+réécrit déjà ce `LIKE` en plage sur N'IMPORTE QUEL btree, y compris la clé
+primaire de `app_state` *dans PGlite seulement*. Un banc « avec/sans
+l'index » sur `app_state` telle quelle n'aurait donc rien prouvé. Le banc
+prouve la vraie cause (la collation, pas une coïncidence de PGlite) sur une
+table jumelle `collate "en_US"` : forcée (`enable_seqscan`/
+`enable_bitmapscan` à off), la clé primaire seule rend un Index Scan SANS
+plage (`Filter`, pas `Index Cond` — équivalent à tout parcourir, le trou
+mesuré) ; avec `text_pattern_ops`, une vraie plage (`~>=~`/`~<~`). Sur la
+vraie `app_state` : migration rejouable, index présent, opclass correcte —
+mais PGlite ne le choisit jamais seul ici (biais de coût d'un moteur en
+mémoire), documenté comme tel dans le fichier, pas caché.
+
+Portée tenue : la migration SQL seulement. La lecture bornée de
+`verlauf.js`/`supabase.js` reste à O4 (décision du coordinateur 04 h 52,
+`b2e69a5d7`) — je n'y touche pas. `fix/KORREKTUR-PERF.md` à jour. En
+attente d'une requête suivante si la coordination en nomme une autre.
+
+**23.10, 05 h 11 (reel) — deux ordres de Wilfrid de 05 h 05 et 05 h 07 routes et le premier helper livre.** (1) Tolerance Kraftstoff dans les parametres (ABW-KRAFTSTOFF-TOLERANZ-EINSTELLUNG-01) : ligne Kraftstoff, avant la Freigabe automatique ; A3 (Treffpunkt) et A2 (Doppelbeleg) deja rendus par elle (b00a01f02, 62fa92ce2). (2) L adresse se tire du texte (ABW-ADRESSE-AUS-TEXT-01) : helper `adresseAusText(text)` construit par la coordination principale, branche sim5/korrektur-adresse-aus-text, commit ced4a6a73 (src/lib/geo.js + banc sim5-adresse-aus-text-darmstadt-hbf.test.js, 7 cas, reponses enregistrees ; les 13 bancs lisant geo.js verts, 164 tests) : Nominatim addressdetails=1 + countrycodes=de, repli Photon limite a DE, cadence geoPause, cache par empreinte geoadr:, refus jamais en cache, motifs nommes ; le helper PROPOSE, l ecran fait confirmer. Branchement Tankanfrage (Ziel, Start, Treffpunkt) : ligne Kraftstoff ; Baustelle et Kasten : coordination principale ensuite. Train 4. Autres : A16 rendu par lot B (5c5c524c2, BestaetigungsStand.jsx), faute de hooks d UnbestaetigtBoard → O1, DOKUMENTREGEL-ROLLEN → lot B (matrice identique), motif torWache traduit → Istzeiten ; train 3 : il reste agenten-11-09 ⑥ chez O4, puis fusion et suite complete sur la tete finale.
