@@ -13846,7 +13846,8 @@ export default {
     "Keine Schichten in dieser Woche": "Aucune mission cette semaine",
     "Alle haben bestätigt": "Tous ont confirmé",
     "Noch hat niemand vollständig bestätigt": "Personne n'a encore tout confirmé",
-    "Diese Woche ist nicht mehr geladen — die Eingabe wurde nicht gespeichert. Woche neu öffnen und erneut eintragen.": "Cette semaine n'est plus chargée — la saisie n'a pas été enregistrée. Rouvrez la semaine et ressaisissez."
+    "Diese Woche ist nicht mehr geladen — die Eingabe wurde nicht gespeichert. Woche neu öffnen und erneut eintragen.": "Cette semaine n'est plus chargée — la saisie n'a pas été enregistrée. Rouvrez la semaine et ressaisissez.",
+    "Keine Berechtigung für diese Änderung — die Eingabe wurde nicht gespeichert. Rechte können geändert worden sein: bitte neu laden.": "Pas de droit pour cette modification — la saisie n'a pas été enregistrée. Les droits ont peut-être changé : rechargez la page."
   },
   "en": {
     "J-30 · J-7": "J-30 · J-7",
@@ -27673,7 +27674,8 @@ export default {
     "Keine Schichten in dieser Woche": "No shifts this week",
     "Alle haben bestätigt": "Everyone has confirmed",
     "Noch hat niemand vollständig bestätigt": "Nobody has fully confirmed yet",
-    "Diese Woche ist nicht mehr geladen — die Eingabe wurde nicht gespeichert. Woche neu öffnen und erneut eintragen.": "This week is no longer loaded — your entry was not saved. Reopen the week and enter it again."
+    "Diese Woche ist nicht mehr geladen — die Eingabe wurde nicht gespeichert. Woche neu öffnen und erneut eintragen.": "This week is no longer loaded — your entry was not saved. Reopen the week and enter it again.",
+    "Keine Berechtigung für diese Änderung — die Eingabe wurde nicht gespeichert. Rechte können geändert worden sein: bitte neu laden.": "No permission for this change — your entry was not saved. Rights may have changed: please reload the page."
   },
   "tr": {
     "J-30 · J-7": "J-30 · J-7",
@@ -41500,7 +41502,8 @@ export default {
     "Keine Schichten in dieser Woche": "Bu hafta vardiya yok",
     "Alle haben bestätigt": "Herkes onayladı",
     "Noch hat niemand vollständig bestätigt": "Henüz kimse tamamen onaylamadı",
-    "Diese Woche ist nicht mehr geladen — die Eingabe wurde nicht gespeichert. Woche neu öffnen und erneut eintragen.": "Bu hafta artık yüklü değil — giriş kaydedilmedi. Haftayı yeniden açın ve tekrar girin."
+    "Diese Woche ist nicht mehr geladen — die Eingabe wurde nicht gespeichert. Woche neu öffnen und erneut eintragen.": "Bu hafta artık yüklü değil — giriş kaydedilmedi. Haftayı yeniden açın ve tekrar girin.",
+    "Keine Berechtigung für diese Änderung — die Eingabe wurde nicht gespeichert. Rechte können geändert worden sein: bitte neu laden.": "Bu değişiklik için yetki yok — giriş kaydedilmedi. Yetkiler değişmiş olabilir: lütfen sayfayı yeniden yükleyin."
   },
   "pl": {
     "J-30 · J-7": "J-30 · J-7",
@@ -55333,7 +55336,8 @@ export default {
     "Keine Schichten in dieser Woche": "W tym tygodniu brak zmian",
     "Alle haben bestätigt": "Wszyscy potwierdzili",
     "Noch hat niemand vollständig bestätigt": "Nikt jeszcze nie potwierdził wszystkiego",
-    "Diese Woche ist nicht mehr geladen — die Eingabe wurde nicht gespeichert. Woche neu öffnen und erneut eintragen.": "Ten tydzień nie jest już załadowany — wpis nie został zapisany. Otwórz tydzień ponownie i wprowadź go jeszcze raz."
+    "Diese Woche ist nicht mehr geladen — die Eingabe wurde nicht gespeichert. Woche neu öffnen und erneut eintragen.": "Ten tydzień nie jest już załadowany — wpis nie został zapisany. Otwórz tydzień ponownie i wprowadź go jeszcze raz.",
+    "Keine Berechtigung für diese Änderung — die Eingabe wurde nicht gespeichert. Rechte können geändert worden sein: bitte neu laden.": "Brak uprawnień do tej zmiany — wpis nie został zapisany. Uprawnienia mogły się zmienić: odśwież stronę."
   },
   "ro": {
     "J-30 · J-7": "J-30 · J-7",
@@ -69161,6 +69165,7 @@ export default {
     "Keine Schichten in dieser Woche": "Nicio tură în această săptămână",
     "Alle haben bestätigt": "Toți au confirmat",
     "Noch hat niemand vollständig bestätigt": "Nimeni nu a confirmat încă totul",
-    "Diese Woche ist nicht mehr geladen — die Eingabe wurde nicht gespeichert. Woche neu öffnen und erneut eintragen.": "Această săptămână nu mai este încărcată — introducerea nu a fost salvată. Redeschideți săptămâna și introduceți din nou."
+    "Diese Woche ist nicht mehr geladen — die Eingabe wurde nicht gespeichert. Woche neu öffnen und erneut eintragen.": "Această săptămână nu mai este încărcată — introducerea nu a fost salvată. Redeschideți săptămâna și introduceți din nou.",
+    "Keine Berechtigung für diese Änderung — die Eingabe wurde nicht gespeichert. Rechte können geändert worden sein: bitte neu laden.": "Nu există permisiune pentru această modificare — datele nu au fost salvate. Drepturile s-ar putea să fi schimbat: reîncărcați pagina."
   }
 };

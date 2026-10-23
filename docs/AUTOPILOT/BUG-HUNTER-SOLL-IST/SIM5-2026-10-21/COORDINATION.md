@@ -3686,3 +3686,75 @@ branche), 22593 lignes inchangées ; eslint sans un mot ; `i18n.coverage` 10/10 
 collision/récupération **18/18** ; `interaktion.kollision-cas` **7/7** ; gate
 sweep **4267 grün · rot 0 · ohne 3257 · ohneTor 68** — inchangé. Aucune clef
 i18n ajoutée.
+
+
+## O1 : refus d'adresse 42501 — **App.jsx**, et aux deux bouts (23.10, 07 h 05)
+
+**La mesure demandée, d'abord.** Le refus **ne peut pas** paraître dans
+`AdressenErfassen.jsx` : c'est un formulaire **pur** — il appelle
+`onSpeichern(maWerte, bauWerte)` (l.166) et ne porte **ni `catch` ni `toast`**.
+Le gestionnaire, lui, est **`App.jsx:11327-11336`** ; et le refus arrive par la
+file des Stammdaten, **`App.jsx:2441`** (`aufFehler` de `stammdatenFolge`).
+**Donc : dans App.jsx, aux deux bouts, et chez moi.**
+
+**① Le mot n'était pas traduit — réparé.** `schreibFehlerText`
+(`storage.js:332`) rend `e.message`, le texte **brut du serveur**, dès que ce
+n'est pas une collision. Pour un 42501, la personne lisait donc le motif du
+serveur (« Schreibrechte ändert nur Geschäftsführung oder Administrator ») en
+allemand **dans les cinq langues**, et **sans le geste à faire**. Désormais la
+phrase de la maison — traduite, actionnable — **précède** ce motif :
+« Keine Berechtigung für diese Änderung — die Eingabe wurde nicht gespeichert.
+Rechte können geändert worden sein: bitte neu laden. » 13293 → **13294** clés
+par langue.
+
+**Et le motif du serveur n'est pas effacé.** La doctrine est écrite à
+`App.jsx:2049-2051` : « la phrase de la porte est celle qu'on montre — **jamais
+une phrase de la maison posée par-dessus, qui effacerait le motif** ». La
+phrase précède, elle ne remplace pas. (`schreibFehlerSatz` ne pouvait pas
+servir : il ajoute l'**état** du serveur — heure, fassung, valeur — jamais son
+message.)
+
+**La détection est lue, pas refaite** : `istRechtRefus`
+(`data/repositories/planung.js:436`), seul détecteur exporté du dépôt pour
+« 42501 ou Keine Berechtigung ». **Aucun code HTTP ni SQL n'est écrit dans
+App.jsx** — la clause ⑤ l'interdit. Son module d'origine est la planung ; son
+corps ne parle d'aucun domaine. Entre importer l'autorité et en écrire une
+seconde, la maison a tranché (faute n°97).
+
+**② Le succès part sans verdict — NON corrigé, et je le nomme avec sa recette.**
+`setStammdaten` (`App.jsx:2445-2448`) pose dans la file (`stammdatenFolge.plane`)
+et **ne rend rien**. Le gestionnaire ne peut donc **rien attendre** : il ferme
+le dialogue et annonce un toast **vert chiffré** (« N Startadressen · M
+Baustellen-Adressen ») quoi qu'il arrive — l'adresse **paraît** enregistrée.
+La doctrine dit l'inverse, à dix lignes de là (`App.jsx:1959-1960`) : « tout ce
+qui a des conséquences — trace, message de succès — **attend de savoir** ».
+**Recette** : passer l'écriture des adresses par `mutiereStammdaten`
+(`App.jsx:2453`), qui rend une promesse **et** rejoue le geste sur une
+**lecture fraîche** — la réponse exacte au blob `app:stammdaten` périmé que
+votre mesure nomme — puis n'annoncer qu'après. Ce n'est pas un 1:1 (le
+gestionnaire change de chemin d'écriture) : **c'est votre décision.**
+
+### Une faute double, à moi, et je la dis en entier
+
+Ma clause ⑦ du banc STAMM-REFUS-MUET exigeait **exactement un** lecteur de
+`bereitsGemeldet` dans App.jsx. C'était un **gel**, pas un cran — et réparer le
+miroir (`2b34c7817`) en a ajouté un second. **Ce banc est donc parti rouge dans
+`2b34c7817`, et je ne l'ai pas vu** : j'avais lancé les bancs de collision,
+`i18n.coverage`, eslint et le gate sweep, pas celui-là. Un gel **et** un rouge
+non relu.
+
+Réparé pour de bon : la clause épingle désormais l'invariant, pas le nombre —
+au plus **un** endroit **pose** le drapeau (il peut tomber à 0), et **chaque**
+lecture doit être un `!…bereitsGemeldet` **devant un `toast(`**, donc servir à
+éviter une **seconde** voix et jamais à supprimer la seule. Elle consigne aussi
+que sa prémisse (« personne ne l'a dit : le miroir ne toaste que la
+collision ») **a été réparée par la source qu'elle nommait**.
+
+Et j'ai relu **tous** mes bancs après coup, ce que j'aurais dû faire avant :
+les onze sont verts (8/8, 5/5, 9/9, 12/12, 6/6, 7/7, 14/14, 20/20, 5/5, 4/4,
+5/5), plus les cinq bancs qui épinglent `schreibFehlerText` mot pour mot
+(6/6, 5/5, 33/33, 10/10, 14/14) et les deux voisins (16/16, 13/13).
+
+Gardes : App.jsx **2 lignes remplacées par 2**, 22593 lignes inchangées ;
+eslint sans un mot ; `i18n.coverage` 10/10 ; gate sweep **4267 grün · rot 0 ·
+ohne 3257 · ohneTor 68** — inchangé.

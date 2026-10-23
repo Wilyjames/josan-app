@@ -129,19 +129,42 @@ describe("STAMM-REFUS-MUET · la coque ne jette plus la reponse de la porte", ()
   });
 
   it("⑦ CRAN — un seul refus se declare « deja annonce », et c'est le silence qui reste", () => {
-    // `bereitsGemeldet` promet « quelqu'un l'a dit ». Pour la cle de paie,
-    // personne ne l'a dit : `spiegelSchreiben` ne toaste que la COLLISION et
-    // rend `false` en silence pour tout le reste (console.warn), puis le seul
-    // appelant qui lit le drapeau (App.jsx:2441) supprime le toast. La
-    // reparation est a la SOURCE (poser le drapeau seulement quand c'est
-    // vrai) — lohnsaetze.js n'est pas mon lot : routee, pas recouverte.
-    // CRAN et non GEL : on COMPTE, on interdit d'en ajouter. Le jour ou la
-    // source le retire, le compte tombe a 0 et ce banc reste vert.
+    // `bereitsGemeldet` promet « quelqu'un l'a dit ».
+    //
+    // 23.10.2026 — CETTE PREMISSE A ETE REPAREE, ET PAR LA SOURCE QUE CETTE
+    // CLAUSE NOMMAIT. Elle disait : « personne ne l'a dit : `spiegelSchreiben`
+    // ne toaste que la COLLISION et rend `false` en silence pour tout le reste
+    // (console.warn) ». Le commit 2b34c7817 fait parler ce chemin-la — la
+    // regle etait d ailleurs ecrite dans projektionen.js:42 (« toute autre
+    // clef … son refus se DIT »). Le drapeau tient donc sa promesse.
+    //
+    // ET MA PROPRE CLAUSE ETAIT UN GEL, PAS UN CRAN : elle exigeait EXACTEMENT
+    // un lecteur du drapeau dans App.jsx. Reparer le silence en a ajoute un
+    // second (le miroir lui-meme), et ce banc est devenu rouge — pousse rouge,
+    // et je ne l'ai pas vu parce que j'avais lance les bancs de collision et
+    // pas celui-ci. La faute est double et elle est a moi : un gel, et un
+    // rouge non relu.
+    //
+    // CE QUI EST EPINGLE DESORMAIS, et qui vaut avant comme apres :
+    //  · au plus UN endroit POSE le drapeau (vrai cran : il peut tomber a 0) ;
+    //  · chaque lecture du drapeau dans la coque sert a EVITER UNE SECONDE
+    //    VOIX (`!…bereitsGemeldet` devant un `toast(`), jamais a en supprimer
+    //    la seule — c'est cela, et non leur nombre, qui est l'invariant.
     const LS = fs.readFileSync(path.resolve("src/lib/lohnsaetze.js"), "utf8");
     const poses = (LS.match(/bereitsGemeldet\s*=\s*true/g) || []).length;
     expect(poses, "un refus de plus qui se dit deja annonce = un silence de plus")
       .toBeLessThanOrEqual(1);
-    expect(APP.match(/bereitsGemeldet/g) || [], "un seul appelant lit ce drapeau")
-      .toHaveLength(1);
+    const lectures = APP.split("\n").filter((l) => l.includes("bereitsGemeldet"));
+    expect(lectures.length, "la coque lit bien le drapeau").toBeGreaterThan(0);
+    for (const l of lectures) {
+      expect(l, "le drapeau ne sert qu'a eviter une SECONDE voix : " + l.trim().slice(0, 60))
+        .toMatch(/!\s*e\??\.?\??\.?bereitsGemeldet/);
+      expect(l, "et juste devant une parole : " + l.trim().slice(0, 60)).toContain("toast(");
+    }
+    // Et la promesse est tenue a la source : le miroir parle aussi hors
+    // collision (2b34c7817), donc une seconde voix supprimee est bien un
+    // doublon, jamais le seul mot.
+    expect(APP, "le miroir parle hors collision")
+      .toMatch(/if\(!istKollision\(e\)\)\{console\.warn\("\[storage\]",key,e\);if\(!istProjektion\(key\)/);
   });
 });

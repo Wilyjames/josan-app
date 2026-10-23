@@ -374,7 +374,7 @@ import { hinweisSetzen as zusatzHinweisSetzen,
 // lien de carte très long. Une seule règle décide ce qui s'affiche et où mène
 // le bouton Route, pour les six écrans qui le montrent.
 import { treffpunktTeile, treffpunktRoute, treffpunktLinkLabel } from "../lib/treffpunkt.js";
-import { planungRepository, planBasisUebernehmen } from "../data/repositories/planung.js";
+import { planungRepository, planBasisUebernehmen, istRechtRefus } from "../data/repositories/planung.js";
 import { maPasst } from "../lib/maSuche.js";
 import { queryClient } from "../data/queryClient.js";
 import { useQuery } from "@tanstack/react-query";
@@ -2438,7 +2438,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
   const stammdatenFolge=useMemo(()=>letzteSchreibfolge({
     schreiben:(wert)=>stammdatenSchreiben(wert,{schreiben:spiegelSchreiben,drole:session?.drole}),
     aufFehler:(e)=>{console.warn("[stammdaten]",e);
-      if(!e?.bereitsGemeldet)toast(tt(schreibFehlerText(e)),"err");},
+      if(!e?.bereitsGemeldet)toast(istRechtRefus(e)?`${tt("Keine Berechtigung für diese Änderung — die Eingabe wurde nicht gespeichert. Rechte können geändert worden sein: bitte neu laden.")} — ${tt(schreibFehlerText(e))}`:tt(schreibFehlerText(e)),"err");},
     aufAbbruch:async()=>{const frisch=await stammdatenLesen();
       setData(d=>d?{...d,stammdaten:normSd(frisch)}:d);},
   }),[spiegelSchreiben,session?.drole,toast]);
