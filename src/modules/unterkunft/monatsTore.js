@@ -150,6 +150,51 @@ export function belegungPatchMonate({ alt = null, neu = null, patch = null, jetz
   return [...monate].sort();
 }
 
+/** Les mois dont le contenu change quand le crayon du BAIL écrit
+ *  (`vertragAendern`). La liste des mois, triée. Rien n'est lu d'un magasin et
+ *  rien n'est refusé : le refus reste dans `monatSperrePruefen`.
+ *
+ *  DEUX FAITS DIFFÉRENTS VIVENT DANS CETTE PORTE, et un seul des deux est une
+ *  histoire de dates.
+ *
+ *  ① LES DATES. Une borne qui bouge déplace des mois entiers : c'est le geste
+ *     des neuf portes d'avant, et le calcul est EMPRUNTÉ à `belegungPatchMonate`
+ *     — même geste, même autorité de mot.
+ *
+ *  ② LE MONTANT, ET IL NE DÉPLACE AUCUNE DATE. Mesuré à la source : le coût
+ *     d'un mois est `betrag + nebenkosten` DU CONTRAT ACTIF
+ *     (`monatsKostenAm`, logic.js — « le TERME vient de la même autorité que le
+ *     montant », n°253). Changer l'un des deux change donc le coût de CHAQUE
+ *     MOIS QUE LE CONTRAT RECOUVRE, y compris un mois arrêté dont l'Abrechnung
+ *     a déjà été lue et payée. La décision du 23.10 (§0 bis, 02 h 37,
+ *     coordinateur cloud par délégation) ne dit pas « toute nuit » : elle dit
+ *     « toute nuit, tout loyer OU TOUT MONTANT ». C'est ici que le troisième
+ *     mot compte, et il n'a de conséquence dans aucune autre porte du lot.
+ *
+ *  ET `kaution` N'EN FAIT PAS PARTIE, mesuré aussi : `monatsKostenAm` ne la lit
+ *  pas. Une caution n'est pas un loyer mensuel. La demander au verrou serait un
+ *  SUR-APPEL — un mois demandé en trop rend le geste impossible alors que rien
+ *  n'y change, et c'est une faute à part entière (leçon de la porte ⑤).
+ *
+ *  LES DEUX ÉTENDUES DU MONTANT : l'ancienne et la nouvelle. Si le patch change
+ *  AUSSI une borne, le loyer change sur l'union des deux périodes — celle qu'on
+ *  quitte comme celle où l'on entre. */
+export function vertragPatchMonate({ alt = null, neu = null, patch = null, jetzt = "" } = {}) {
+  if (!alt || !neu || !patch) return [];
+  const monate = new Set(belegungPatchMonate({ alt, neu, patch, jetzt }));
+  const j = clean(jetzt).slice(0, 7);
+  const bisOffen = MONAT_RE.test(j) ? `${j}-01` : `${heuteMonat()}-01`;
+  // LES CHAMPS QUI DÉCIDENT LE COÛT D'UN MOIS, et eux seuls — relevés dans
+  // `monatsKostenAm`, jamais devinés.
+  const GELD = ["betrag", "nebenkosten"];
+  if (GELD.some((f) => patch[f] !== undefined
+      && Number(neu[f] || 0) !== Number(alt[f] || 0))) {
+    for (const p of [alt, neu])
+      setzeSpanne(monate, p.von, monatVon(p.bis) ? p.bis : bisOffen);
+  }
+  return [...monate].sort();
+}
+
 /** Les mois dont les nuits changent quand une porte de RETOUR rend un séjour,
  *  une affectation ou un contrat à la vie. La liste des mois, triée. Rien n'est
  *  lu d'un magasin et rien n'est refusé : le refus reste dans

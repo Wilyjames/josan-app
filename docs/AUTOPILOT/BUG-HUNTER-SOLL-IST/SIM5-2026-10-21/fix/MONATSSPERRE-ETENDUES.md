@@ -580,3 +580,70 @@ par une assertion plutôt que par un `sed`.*
 * **Gate Sweep** : `CLOSED MONTH` est **neuf** à la l.1231 (la porte n'en avait
   **aucun**) ; `DOUBLE CLICK 1227`, `STALE VERSION/CAS 1233`, `IDEMPOTENCE
   1223`, `AUDIT 1234`, `GOOD ACTOR 1338` inchangés.
+
+---
+
+# PORTE ⑩ — `vertragAendern` : et ici, le troisième mot de la décision compte
+
+**O6 · 23.10.2026, 07 h 45.** Dixième porte — **la dernière avant le GEL**.
+
+## Deux faits différents vivent dans cette porte
+
+**① Les dates.** Une borne qui bouge déplace des mois entiers : le geste des
+neuf portes d'avant, calcul **emprunté** à `belegungPatchMonate` (porte ②).
+
+**② Le montant, et il ne déplace aucune date.** Mesuré à la source :
+`monatsKostenAm` (`logic.js`) rend `betrag + nebenkosten` **du contrat actif** —
+« le TERME vient de la même autorité que le montant », n°253. Changer l'un des
+deux change donc le coût de **chaque mois que le contrat recouvre**, y compris un
+mois arrêté dont l'Abrechnung a déjà été lue **et payée**.
+
+La décision du 23.10 ne dit pas « toute nuit » : elle dit « toute nuit, **tout
+loyer ou tout montant** ». **C'est la seule porte du lot où le troisième mot a
+une conséquence.**
+
+## Et `kaution` n'en fait pas partie — mesuré aussi
+
+`monatsKostenAm` **ne la lit pas** : une caution n'est pas un loyer mensuel. La
+demander au verrou serait un **sur-appel**, et un mois demandé en trop est une
+faute à part entière (leçon de la porte ⑤). La clause ⑥ l'interdit, et la **sonde
+B** le prouve : `kaution` ajoutée aux champs d'argent, **① et ⑥ rougissent**.
+
+## Les mesures
+
+* **Rouge d'abord** : 5 rouges / 3 verts.
+* **Vert après** : **8/8**.
+* **Trois sondes, chacune avec son assertion d'applicabilité** :
+  * **A** — la règle du montant retirée : **①③④⑤** rougissent (les dates seules
+    ne voient rien) ;
+  * **B** — `kaution` ajoutée aux champs d'argent : **①⑥** rougissent (le
+    sur-appel) ;
+  * **C** — le verrou placé **avant** le garde de forme : **⑧ seule** rougit.
+* **Voisinage** : module — **93 fichiers / 1 193 clauses / 0 rouge** ; les **37
+  bancs hors module** nommant le Vertrag — **705 clauses / 0 rouge**.
+* **Gate Sweep** : `CLOSED MONTH` est **neuf** à la l.1378 (la porte n'en avait
+  **aucun**) ; `DOUBLE CLICK 1378`, `STALE VERSION/CAS 1379`, `IDEMPOTENCE
+  1374`, `AUDIT 1380`, `GOOD ACTOR 1470` inchangés. `numstat 2 2`.
+
+## LE GEL, ET CE QUI RESTE ÉCRIT POUR LA SUITE
+
+Ordre du coordinateur cloud reçu à 06 h 42 (mot de Wilfrid, peu d'usage
+restant) : **arrêter après la porte en cours**, ne faire que **A15 ①** (les trois
+chaînes neuves dans les cinq langues) pour que la branche soit verte, puis
+s'arrêter.
+
+**Ce qui reste donc à faire, et qui est déjà décidé** — je le laisse écrit pour
+qui reprendra :
+
+* **`belegen`** : décision déléguée rendue — un mois clos l'est pour **toutes**
+  les portes. Une période qui touche un mois clos est **refusée**, avec un motif
+  qui **nomme** le mois et dit quoi faire (« Zeitraum ab \<1. offener Tag\>
+  anlegen »), en cinq langues. Rien n'est coupé en silence.
+* **`zuordnung.anlegen`** et **`vertrag.anlegen`** : même famille que ⑨ et ⑩.
+* Trois chemins que le lot C a relevés hors de mes dix portes, décisions
+  déléguées : **(a)** `unterkunft.aendern` — un patch de `kostenMonat` qu'un mois
+  clos relirait (repli de `monatsKostenAm`) est refusé avec motif ; **(b)**
+  `unterkunft.loeschen` d'une maison portant un séjour qui touche un mois clos,
+  refusé avec motif ; **(c)** `mitarbeiterEntfernt` — c'est **l'appel** qui
+  manque, la porte de `freigeben` (`auszugMonate` + `monatSperrePruefen`) étant
+  déjà là.
