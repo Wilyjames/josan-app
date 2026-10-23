@@ -2460,7 +2460,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     return sSeriell("app:stammdaten",async()=>{
       const frisch=normSd(await stammdatenLesen());
       const geordnet=ordnen(frisch);
-      await stammdatenSchreiben(geordnet,{schreiben:sSet,drole:session?.drole});
+      const ok=await stammdatenSchreiben(geordnet,{schreiben:sSet,drole:session?.drole});if(ok===false)throw new Error("Stammdaten nicht gespeichert — der Server hat die Änderung abgelehnt.");
       setData(d=>d?{...d,stammdaten:geordnet}:d);
       return geordnet;
     }).catch(async(e)=>{

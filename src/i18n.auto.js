@@ -13777,7 +13777,8 @@ export default {
     "Betreff angeben": "Indiquer l'objet",
     "Nachtrag nicht gefunden": "Avenant introuvable",
     "Beim Austritt in der Schicht behalten": "Maintenu dans la vacation au départ",
-    "Plan nur teilweise gespeichert": "Plan enregistré partiellement seulement"
+    "Plan nur teilweise gespeichert": "Plan enregistré partiellement seulement",
+    "Stammdaten nicht gespeichert — der Server hat die Änderung abgelehnt.": "Données de base non enregistrées — le serveur a refusé la modification."
   },
   "en": {
     "J-30 · J-7": "J-30 · J-7",
@@ -27535,7 +27536,8 @@ export default {
     "Betreff angeben": "Give a subject",
     "Nachtrag nicht gefunden": "Addendum not found",
     "Beim Austritt in der Schicht behalten": "Kept in the shift on leaving",
-    "Plan nur teilweise gespeichert": "Plan only partially saved"
+    "Plan nur teilweise gespeichert": "Plan only partially saved",
+    "Stammdaten nicht gespeichert — der Server hat die Änderung abgelehnt.": "Master data not saved — the server refused the change."
   },
   "tr": {
     "J-30 · J-7": "J-30 · J-7",
@@ -41293,7 +41295,8 @@ export default {
     "Betreff angeben": "Konu belirtin",
     "Nachtrag nicht gefunden": "Ek bulunamadı",
     "Beim Austritt in der Schicht behalten": "Ayrılışta vardiyada bırakıldı",
-    "Plan nur teilweise gespeichert": "Plan yalnızca kısmen kaydedildi"
+    "Plan nur teilweise gespeichert": "Plan yalnızca kısmen kaydedildi",
+    "Stammdaten nicht gespeichert — der Server hat die Änderung abgelehnt.": "Ana veriler kaydedilmedi — sunucu değişikliği reddetti."
   },
   "pl": {
     "J-30 · J-7": "J-30 · J-7",
@@ -55057,7 +55060,8 @@ export default {
     "Betreff angeben": "Podaj temat",
     "Nachtrag nicht gefunden": "Nie znaleziono aneksu",
     "Beim Austritt in der Schicht behalten": "Pozostawiono na zmianie przy odejściu",
-    "Plan nur teilweise gespeichert": "Plan zapisany tylko częściowo"
+    "Plan nur teilweise gespeichert": "Plan zapisany tylko częściowo",
+    "Stammdaten nicht gespeichert — der Server hat die Änderung abgelehnt.": "Nie zapisano danych podstawowych — serwer odrzucił zmianę."
   },
   "ro": {
     "J-30 · J-7": "J-30 · J-7",
@@ -68816,6 +68820,7 @@ export default {
     "Betreff angeben": "Indică subiectul",
     "Nachtrag nicht gefunden": "Act adițional negăsit",
     "Beim Austritt in der Schicht behalten": "Păstrat în tură la plecare",
-    "Plan nur teilweise gespeichert": "Plan salvat doar parțial"
+    "Plan nur teilweise gespeichert": "Plan salvat doar parțial",
+    "Stammdaten nicht gespeichert — der Server hat die Änderung abgelehnt.": "Datele de bază nu au fost salvate — serverul a refuzat modificarea."
   }
 };
