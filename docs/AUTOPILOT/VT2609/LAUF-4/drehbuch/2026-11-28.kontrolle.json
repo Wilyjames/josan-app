@@ -3967,7 +3967,7 @@
     "anker": [
      "fuhrpark-ereignis-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1785 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.ereignisSpeichern : ansicht « fzereignis », chemin « Ereignisse › ＋ Ereignis »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1779 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.ereignisSpeichern : ansicht « fzereignis », chemin « Ereignisse › ＋ Ereignis »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-ereignis-anlegen"
@@ -4047,7 +4047,7 @@
     "anker": [
      "fuhrpark-ereignis-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1785 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.ereignisSpeichern : ansicht « fzereignis », chemin « Ereignisse › ＋ Ereignis »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1779 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.ereignisSpeichern : ansicht « fzereignis », chemin « Ereignisse › ＋ Ereignis »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-ereignis-anlegen"
@@ -4151,7 +4151,7 @@
     "anker": [
      "fuhrpark-ereignis-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1785 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.ereignisSpeichern : ansicht « fzereignis », chemin « Ereignisse › ＋ Ereignis »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1779 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.ereignisSpeichern : ansicht « fzereignis », chemin « Ereignisse › ＋ Ereignis »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-ereignis-anlegen"
@@ -4307,7 +4307,7 @@
     "anker": [
      "fuhrpark-anfrage-beantworten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1296 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.fahrzeugAnfrageErledigen : ansicht « fzprotokoll », chemin « Übergabe-Protokolle › FAHRZEUG-ANFRAGEN DER MITARBEITER › ✓ Beantworten »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1300 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.fahrzeugAnfrageErledigen : ansicht « fzprotokoll », chemin « Übergabe-Protokolle › FAHRZEUG-ANFRAGEN DER MITARBEITER › ✓ Beantworten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-anfrage-beantworten"
@@ -4386,7 +4386,7 @@
     "anker": [
      "fuhrpark-anfrage-beantworten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1296 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.fahrzeugAnfrageErledigen : ansicht « fzprotokoll », chemin « Übergabe-Protokolle › FAHRZEUG-ANFRAGEN DER MITARBEITER › ✓ Beantworten »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1300 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.fahrzeugAnfrageErledigen : ansicht « fzprotokoll », chemin « Übergabe-Protokolle › FAHRZEUG-ANFRAGEN DER MITARBEITER › ✓ Beantworten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-anfrage-beantworten"
@@ -4487,7 +4487,7 @@
     "anker": [
      "fuhrpark-anfrage-beantworten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1296 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.fahrzeugAnfrageErledigen : ansicht « fzprotokoll », chemin « Übergabe-Protokolle › FAHRZEUG-ANFRAGEN DER MITARBEITER › ✓ Beantworten »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1300 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.fahrzeugAnfrageErledigen : ansicht « fzprotokoll », chemin « Übergabe-Protokolle › FAHRZEUG-ANFRAGEN DER MITARBEITER › ✓ Beantworten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-anfrage-beantworten"
@@ -4645,7 +4645,7 @@
     "anker": [
      "fuhrpark-postfach-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1147 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.fahrzeugDokumentAnlegen : ansicht « fzpostfach », chemin « Fahrzeugpostfach › 📎 Dokument hochladen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1151 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.fahrzeugDokumentAnlegen : ansicht « fzpostfach », chemin « Fahrzeugpostfach › 📎 Dokument hochladen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-postfach-hochladen",
@@ -4727,7 +4727,7 @@
     "anker": [
      "fuhrpark-postfach-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1147 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.fahrzeugDokumentAnlegen : ansicht « fzpostfach », chemin « Fahrzeugpostfach › 📎 Dokument hochladen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1151 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.fahrzeugDokumentAnlegen : ansicht « fzpostfach », chemin « Fahrzeugpostfach › 📎 Dokument hochladen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-postfach-hochladen",
@@ -4833,7 +4833,7 @@
     "anker": [
      "fuhrpark-postfach-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1147 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.fahrzeugDokumentAnlegen : ansicht « fzpostfach », chemin « Fahrzeugpostfach › 📎 Dokument hochladen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1151 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.fahrzeugDokumentAnlegen : ansicht « fzpostfach », chemin « Fahrzeugpostfach › 📎 Dokument hochladen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-postfach-hochladen",
@@ -5026,7 +5026,7 @@
     "anker": [
      "fuhrpark-panne-leitung"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1853 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.panneStatusSetzen : ansicht « fzereignis », chemin « Ereignisse › ➡ Rechnung an die Leitung senden »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1847 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.panneStatusSetzen : ansicht « fzereignis », chemin « Ereignisse › ➡ Rechnung an die Leitung senden »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-panne-schaetzen",
@@ -5108,7 +5108,7 @@
     "anker": [
      "fuhrpark-panne-leitung"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1853 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.panneStatusSetzen : ansicht « fzereignis », chemin « Ereignisse › ➡ Rechnung an die Leitung senden »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1847 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.panneStatusSetzen : ansicht « fzereignis », chemin « Ereignisse › ➡ Rechnung an die Leitung senden »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-panne-schaetzen",
@@ -5211,7 +5211,7 @@
     "anker": [
      "fuhrpark-panne-leitung"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1853 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.panneStatusSetzen : ansicht « fzereignis », chemin « Ereignisse › ➡ Rechnung an die Leitung senden »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1847 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.panneStatusSetzen : ansicht « fzereignis », chemin « Ereignisse › ➡ Rechnung an die Leitung senden »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-panne-schaetzen",
@@ -9315,7 +9315,7 @@
     "anker": [
      "ln-postfach.annehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:670 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.akzeptieren : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Annehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:675 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.akzeptieren : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Annehmen »"
    },
    "funktion": [
     "U|ln-postfach|lnp-r4"
@@ -9460,7 +9460,7 @@
     "anker": [
      "ln-postfach.annehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:670 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.akzeptieren : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Annehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:675 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.akzeptieren : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Annehmen »"
    },
    "funktion": [
     "U|ln-postfach|lnp-r4"
@@ -9540,7 +9540,7 @@
     "anker": [
      "ln-postfach.annehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:670 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.akzeptieren : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Annehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:675 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.akzeptieren : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Annehmen »"
    },
    "funktion": [
     "U|ln-postfach|lnp-r4"
@@ -9645,7 +9645,7 @@
     "anker": [
      "ln-postfach.annehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:670 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.akzeptieren : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Annehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:675 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.akzeptieren : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Annehmen »"
    },
    "funktion": [
     "U|ln-postfach|lnp-r4"
@@ -9799,7 +9799,7 @@
     "anker": [
      "ln-postfach.papier-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:900 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.papierLnAnlegen : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Papier-Leistungsnachweis anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:905 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.papierLnAnlegen : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Papier-Leistungsnachweis anlegen »"
    },
    "funktion": [
     "U|ln-postfach|lnp-r3",
@@ -9886,7 +9886,7 @@
     "anker": [
      "ln-postfach.papier-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:900 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.papierLnAnlegen : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Papier-Leistungsnachweis anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:905 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.papierLnAnlegen : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Papier-Leistungsnachweis anlegen »"
    },
    "funktion": [
     "U|ln-postfach|lnp-r3",
@@ -9996,7 +9996,7 @@
     "anker": [
      "ln-postfach.papier-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:900 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.papierLnAnlegen : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Papier-Leistungsnachweis anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:905 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.papierLnAnlegen : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Papier-Leistungsnachweis anlegen »"
    },
    "funktion": [
     "U|ln-postfach|lnp-r3",
@@ -10071,7 +10071,7 @@
     "anker": [
      "ln-postfach.zu-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:756 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.zuordnen : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Zuordnung bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:761 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.zuordnen : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Zuordnung bestätigen »"
    },
    "funktion": [
     "U|ln-postfach|lnp-r1",
@@ -10222,7 +10222,7 @@
     "anker": [
      "ln-postfach.zu-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:756 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.zuordnen : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Zuordnung bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:761 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.zuordnen : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Zuordnung bestätigen »"
    },
    "funktion": [
     "U|ln-postfach|lnp-r1",
@@ -10313,7 +10313,7 @@
     "anker": [
      "ln-postfach.zu-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:756 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.zuordnen : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Zuordnung bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:761 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.zuordnen : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Zuordnung bestätigen »"
    },
    "funktion": [
     "U|ln-postfach|lnp-r1",
@@ -10429,7 +10429,7 @@
     "anker": [
      "ln-postfach.zu-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:756 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.zuordnen : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Zuordnung bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:761 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.zuordnen : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Zuordnung bestätigen »"
    },
    "funktion": [
     "U|ln-postfach|lnp-r1",
@@ -10941,7 +10941,7 @@
     "anker": [
      "lnb-box-akzeptieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:934 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxAkzeptieren : ansicht « ln », chemin « Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:948 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxAkzeptieren : ansicht « ln », chemin « Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-akzeptieren"
@@ -11026,7 +11026,7 @@
     "anker": [
      "lnb-box-akzeptieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:934 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxAkzeptieren : ansicht « ln », chemin « Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:948 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxAkzeptieren : ansicht « ln », chemin « Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-akzeptieren"
@@ -11139,7 +11139,7 @@
     "anker": [
      "lnb-box-akzeptieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:934 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxAkzeptieren : ansicht « ln », chemin « Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:948 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxAkzeptieren : ansicht « ln », chemin « Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-akzeptieren"
@@ -11579,7 +11579,7 @@
     "anker": [
      "ln-postfach.ausnahme-setzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1093 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.ausnahmeSetzen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Ausnahme nennen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1100 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.ausnahmeSetzen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Ausnahme nennen »"
    }
   },
   {
@@ -11723,7 +11723,7 @@
     "anker": [
      "ln-postfach.ausnahme-setzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1093 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.ausnahmeSetzen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Ausnahme nennen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1100 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.ausnahmeSetzen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Ausnahme nennen »"
    },
    "nach": [
     "2026-11-28|lnb|ohne-g0|lnPostfachRepository.ausnahmeSetzen#kontrolle"
@@ -11802,7 +11802,7 @@
     "anker": [
      "ln-postfach.ausnahme-setzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1093 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.ausnahmeSetzen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Ausnahme nennen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1100 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.ausnahmeSetzen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Ausnahme nennen »"
    },
    "nach": [
     "2026-11-28|lnb|passage|lnPostfachRepository.ausnahmeSetzen#kontrolle"
@@ -11902,7 +11902,7 @@
     "anker": [
      "ln-postfach.ausnahme-setzen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1093 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.ausnahmeSetzen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Ausnahme nennen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1100 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.ausnahmeSetzen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Ausnahme nennen »"
    },
    "nach": [
     "2026-11-28|lnb|passage|lnPostfachRepository.ausnahmeSetzen#kontrolle"
@@ -28535,7 +28535,7 @@
     "anker": [
      "master-personalakte-trennen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2626 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.personalakteTrennen : ansicht « aucune », chemin « Verwaltung (montage de l'écran, migration sans bouton) »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2625 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.personalakteTrennen : ansicht « aucune », chemin « Verwaltung (montage de l'écran, migration sans bouton) »"
    },
    "funktion": [
     "BE|master|master-personalakte-trennen"
@@ -30405,7 +30405,7 @@
     "anker": [
      "fuhrpark-postfach-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1175 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.fahrzeugDokumentLoeschen : ansicht « fzpostfach », chemin « Fahrzeugpostfach › 🗑 Dokument entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1179 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.fahrzeugDokumentLoeschen : ansicht « fzpostfach », chemin « Fahrzeugpostfach › 🗑 Dokument entfernen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-postfach-loeschen"
@@ -30558,7 +30558,7 @@
     "anker": [
      "fuhrpark-postfach-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1175 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.fahrzeugDokumentLoeschen : ansicht « fzpostfach », chemin « Fahrzeugpostfach › 🗑 Dokument entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1179 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.fahrzeugDokumentLoeschen : ansicht « fzpostfach », chemin « Fahrzeugpostfach › 🗑 Dokument entfernen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-postfach-loeschen"
@@ -30643,7 +30643,7 @@
     "anker": [
      "fuhrpark-postfach-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1175 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.fahrzeugDokumentLoeschen : ansicht « fzpostfach », chemin « Fahrzeugpostfach › 🗑 Dokument entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1179 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.fahrzeugDokumentLoeschen : ansicht « fzpostfach », chemin « Fahrzeugpostfach › 🗑 Dokument entfernen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-postfach-loeschen"
@@ -30744,7 +30744,7 @@
     "anker": [
      "fuhrpark-postfach-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1175 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.fahrzeugDokumentLoeschen : ansicht « fzpostfach », chemin « Fahrzeugpostfach › 🗑 Dokument entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1179 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.fahrzeugDokumentLoeschen : ansicht « fzpostfach », chemin « Fahrzeugpostfach › 🗑 Dokument entfernen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-postfach-loeschen"
@@ -35064,7 +35064,7 @@
     "anker": [
      "lnb-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:603 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:617 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus) »"
    },
    "funktion": [
     "BE|lnb|lnb-ablehnen"
@@ -35230,7 +35230,7 @@
     "anker": [
      "lnb-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:603 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:617 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus) »"
    },
    "funktion": [
     "BE|lnb|lnb-ablehnen"
@@ -35319,7 +35319,7 @@
     "anker": [
      "lnb-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:603 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:617 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus) »"
    },
    "funktion": [
     "BE|lnb|lnb-ablehnen"
@@ -35433,7 +35433,7 @@
     "anker": [
      "lnb-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:603 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:617 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus) »"
    },
    "funktion": [
     "BE|lnb|lnb-ablehnen"
@@ -35527,7 +35527,7 @@
     "anker": [
      "lnb-akzeptanz-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:635 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.akzeptanzZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Akzeptanz zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:649 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.akzeptanzZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Akzeptanz zurücknehmen »"
    },
    "funktion": [
     "BE|lnb|lnb-akzeptanz-zurueck"
@@ -35697,7 +35697,7 @@
     "anker": [
      "lnb-akzeptanz-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:635 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.akzeptanzZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Akzeptanz zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:649 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.akzeptanzZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Akzeptanz zurücknehmen »"
    },
    "funktion": [
     "BE|lnb|lnb-akzeptanz-zurueck"
@@ -35793,7 +35793,7 @@
     "anker": [
      "lnb-akzeptanz-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:635 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.akzeptanzZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Akzeptanz zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:649 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.akzeptanzZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Akzeptanz zurücknehmen »"
    },
    "funktion": [
     "BE|lnb|lnb-akzeptanz-zurueck"
@@ -35909,7 +35909,7 @@
     "anker": [
      "lnb-akzeptanz-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:635 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.akzeptanzZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Akzeptanz zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:649 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.akzeptanzZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Akzeptanz zurücknehmen »"
    },
    "funktion": [
     "BE|lnb|lnb-akzeptanz-zurueck"
@@ -36593,7 +36593,7 @@
     "anker": [
      "ln-postfach.ausnahme-zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1098 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.ausnahmeZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Ausnahme zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1105 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.ausnahmeZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Ausnahme zurücknehmen »"
    }
   },
   {
@@ -36758,7 +36758,7 @@
     "anker": [
      "ln-postfach.ausnahme-zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1098 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.ausnahmeZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Ausnahme zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1105 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.ausnahmeZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Ausnahme zurücknehmen »"
    },
    "nach": [
     "2026-11-28|lnb|passage|lnPostfachRepository.ausnahmeSetzen#kontrolle",
@@ -36843,7 +36843,7 @@
     "anker": [
      "ln-postfach.ausnahme-zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1098 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.ausnahmeZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Ausnahme zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1105 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.ausnahmeZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Ausnahme zurücknehmen »"
    },
    "nach": [
     "2026-11-28|lnb|passage|lnPostfachRepository.ausnahmeZuruecknehmen#kontrolle"
@@ -36947,7 +36947,7 @@
     "anker": [
      "ln-postfach.ausnahme-zuruecknehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1098 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.ausnahmeZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Ausnahme zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1105 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.ausnahmeZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Ausnahme zurücknehmen »"
    },
    "nach": [
     "2026-11-28|lnb|passage|lnPostfachRepository.ausnahmeZuruecknehmen#kontrolle"
@@ -37488,7 +37488,7 @@
     "anker": [
      "ln-postfach.kw-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1125 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.kwOeffnen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Woche wieder öffnen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1132 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.kwOeffnen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Woche wieder öffnen »"
    }
   },
   {
@@ -37681,7 +37681,7 @@
     "anker": [
      "ln-postfach.kw-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1125 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.kwOeffnen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Woche wieder öffnen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1132 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.kwOeffnen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Woche wieder öffnen »"
    },
    "nach": [
     "2026-11-28|lnb|ohne-g0|lnPostfachRepository.kwOeffnen#kontrolle"
@@ -37763,7 +37763,7 @@
     "anker": [
      "ln-postfach.kw-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1125 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.kwOeffnen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Woche wieder öffnen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1132 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.kwOeffnen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Woche wieder öffnen »"
    },
    "nach": [
     "2026-11-28|lnb|passage|lnPostfachRepository.kwOeffnen#kontrolle"
@@ -37865,7 +37865,7 @@
     "anker": [
      "ln-postfach.kw-oeffnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1125 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.kwOeffnen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Woche wieder öffnen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:1132 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnPostfachRepository.kwOeffnen : ansicht « ln », chemin « Leistungsnachweise › Postfach › Deckung › Woche wieder öffnen »"
    },
    "nach": [
     "2026-11-28|lnb|passage|lnPostfachRepository.kwOeffnen#kontrolle"
@@ -41617,7 +41617,7 @@
     "anker": [
      "master-personalakte-trennen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2626 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.personalakteTrennen : ansicht « aucune », chemin « Verwaltung (montage de l'écran, migration sans bouton) »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2625 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.personalakteTrennen : ansicht « aucune », chemin « Verwaltung (montage de l'écran, migration sans bouton) »"
    },
    "funktion": [
     "BE|master|master-personalakte-trennen"
@@ -41673,7 +41673,7 @@
     "anker": [
      "master-personalakte-trennen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2626 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.personalakteTrennen : ansicht « aucune », chemin « Verwaltung (montage de l'écran, migration sans bouton) »"
+    "quelle": "ancre relevée dans le code : src/modules/verwaltung/components/VerwaltungBereich.jsx:2625 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche verwaltungRepository.personalakteTrennen : ansicht « aucune », chemin « Verwaltung (montage de l'écran, migration sans bouton) »"
    },
    "funktion": [
     "BE|master|master-personalakte-trennen"
@@ -42548,7 +42548,7 @@
     "anker": [
      "fuhrpark-anfrage-beantworten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1296 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.fahrzeugAnfrageErledigen : ansicht « fzprotokoll », chemin « Übergabe-Protokolle › FAHRZEUG-ANFRAGEN DER MITARBEITER › ✓ Beantworten »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1300 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.fahrzeugAnfrageErledigen : ansicht « fzprotokoll », chemin « Übergabe-Protokolle › FAHRZEUG-ANFRAGEN DER MITARBEITER › ✓ Beantworten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-anfrage-beantworten"
@@ -42625,7 +42625,7 @@
     "anker": [
      "fuhrpark-postfach-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1147 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.fahrzeugDokumentAnlegen : ansicht « fzpostfach », chemin « Fahrzeugpostfach › 📎 Dokument hochladen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1151 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.fahrzeugDokumentAnlegen : ansicht « fzpostfach », chemin « Fahrzeugpostfach › 📎 Dokument hochladen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-postfach-hochladen",
@@ -42703,7 +42703,7 @@
     "anker": [
      "fuhrpark-panne-leitung"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1853 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.panneStatusSetzen : ansicht « fzereignis », chemin « Ereignisse › ➡ Rechnung an die Leitung senden »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1847 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.panneStatusSetzen : ansicht « fzereignis », chemin « Ereignisse › ➡ Rechnung an die Leitung senden »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-panne-schaetzen",
@@ -45269,7 +45269,7 @@
     "anker": [
      "lnb-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:603 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:617 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus) »"
    },
    "funktion": [
     "BE|lnb|lnb-ablehnen"
@@ -45366,7 +45366,7 @@
     "anker": [
      "lnb-akzeptanz-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:635 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.akzeptanzZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Akzeptanz zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:649 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.akzeptanzZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Akzeptanz zurücknehmen »"
    },
    "funktion": [
     "BE|lnb|lnb-akzeptanz-zurueck"
@@ -45730,7 +45730,7 @@
     "anker": [
      "ln-postfach.annehmen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:670 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.akzeptieren : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Annehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:675 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.akzeptieren : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Annehmen »"
    },
    "funktion": [
     "U|ln-postfach|lnp-r4"
@@ -45798,7 +45798,7 @@
     "anker": [
      "ln-postfach.papier-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:900 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.papierLnAnlegen : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Papier-Leistungsnachweis anlegen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:905 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.papierLnAnlegen : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Papier-Leistungsnachweis anlegen »"
    },
    "funktion": [
     "U|ln-postfach|lnp-r3",
@@ -45871,7 +45871,7 @@
     "anker": [
      "ln-postfach.zu-speichern"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:756 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.zuordnen : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Zuordnung bestätigen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnPostfach.jsx:761 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche dokumentAblage.zuordnen : ansicht « ln », chemin « Leistungsnachweise › Leistungsnachweis-Postfach › Zuordnung bestätigen »"
    },
    "funktion": [
     "U|ln-postfach|lnp-r1",
@@ -45946,7 +45946,7 @@
     "anker": [
      "lnb-box-akzeptieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:934 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxAkzeptieren : ansicht « ln », chemin « Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:948 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxAkzeptieren : ansicht « ln », chemin « Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-akzeptieren"

@@ -277,22 +277,81 @@ describe("③ Le Gate Sweep affiche CLOSED MONTH vert sur une preuve qui n'est p
     expect(p.beleg).toContain("await monatSperrePruefen");
   });
 
-  it("L'EMPREINTE : UNE porte sur quarante-trois reste verte sur la DÉFINITION", () => {
+  // ------------------------------------------------------------
+  //  23.10.2026 · train 6 — LE DERNIER TÉMOIN DU FAUX VERT EST MORT PAR
+  //  RÉPARATION, et la clause s'inverse au lieu de s'affaiblir.
+  //
+  //  CE QUI A CHANGÉ, LU DANS LA SOURCE ET NON DÉDUIT. Le train 5 (porte ⑶,
+  //  3d57a5021) a posé dans le corps de `mitarbeiterEntfernt` l'appel qui
+  //  manquait — `await monatSperrePruefen(m, "Auszug")`, le geste de
+  //  `freigeben` — et son propre commentaire le dit : « c'est L'APPEL qui
+  //  manquait ». Le balayage juge donc cette porte sur SON appel, plus sur la
+  //  définition du garde. Vérifié à la main avant d'écrire cette clause : la
+  //  ligne que le registre désigne porte bien l'appel, ce n'est pas un vert
+  //  peint à côté.
+  //
+  //  AUCUN CONSTAT TENU OUVERT N'EST TOUCHÉ, et c'est vérifié et non supposé
+  //  (règle du 18.10 : lire BEFUNDE-M4.jsonl avant de corriger un rouge du
+  //  Prüfstand). Le constat ① de BEFUNDE-M4 nomme `freigeben`, pas
+  //  `mitarbeiterEntfernt`, et `freigeben` est réparé depuis le 18.10 :
+  //  `mitarbeiterEntfernt` n'était pas un constat, seulement le dernier
+  //  exemple VIVANT que cette clause utilisait comme témoin.
+  //
+  //  LA CLAUSE NE BAISSE PAS D'UN CRAN, elle monte. Elle exigeait UNE porte
+  //  nommée sur la définition ; elle en exige ZÉRO, donc toute porte qui y
+  //  retomberait la fait rougir — y compris une porte neuve. Et elle exige en
+  //  plus que la porte réparée soit jugée sur l'appel DANS son corps. Les
+  //  deux positions se DÉRIVENT du contenu de la source (règle de la fonte du
+  //  16.10) : plus aucun numéro de ligne en dur, donc plus de fausse
+  //  accusation le jour où le fichier bouge.
+  //
+  //  CE QU'ELLE NE PROUVE PLUS, dit en clair plutôt que tu : que le repli du
+  //  balayage sur la définition existe encore. Il n'a plus de porte vivante
+  //  dans ce fichier pour le montrer. La réparation côté BALAYAGE (refuser de
+  //  peindre vert sans appel) n'est donc ni prouvée faite ni prouvée due par
+  //  ce banc — elle reste à la charge du Gate Sweep, et personne ne doit lire
+  //  le vert d'ici comme sa quittance.
+  // ------------------------------------------------------------
+  it("L'EMPREINTE : AUCUNE porte sur quarante-trois ne reste verte sur la DÉFINITION", () => {
     const uk = SWEEP.tore.filter((t) => t.datei === "src/modules/unterkunft/repository.js");
     // 12.10 : quarante-trois depuis que « unterkunft.problemMelden » est entrée
-    // au registre (constat K5). 18.10 : freigeben a QUITTÉ cette liste par sa
-    // réparation (le vert se prouve sur l'appel dans son corps). Le mécanisme
-    // du faux vert — repli sur la définition quand l'appel manque — reste
-    // VIVANT sur mitarbeiterEntfernt, et cette clause le tient nommé : le jour
-    // où le balayage cesse de peindre vert sans appel, elle tombera ici.
+    // au registre (constat K5).
     expect(uk).toHaveLength(43);
+
+    const q = REPO_SRC.split("\n");
+    const ligneDe = (motif, quoi) => {
+      const i = q.findIndex((z) => z.includes(motif));
+      expect(i, `${quoi} a disparu de la source`).toBeGreaterThanOrEqual(0);
+      return i + 1;
+    };
+    const definition = ligneDe("async function monatSperrePruefen(monat, was)", "la définition du garde");
+
     const surDieDefinition = uk.filter((t) => {
       const c = t.kontrollen["CLOSED MONTH"];
-      return c && c.stand === "gruen" && c.zeile === 56;
+      return c && c.stand === "gruen" && c.zeile === definition;
     }).map((t) => t.porte).sort();
-    expect(surDieDefinition).toEqual([
-      "unterkunftRepository.mitarbeiterEntfernt",
-    ]);
-    // Les quarante et une autres sont jugées sur un appel ou déclarées « ohne ».
+    expect(surDieDefinition,
+      "une porte d'unterkunft est peinte verte sur la DÉFINITION du garde, pas sur un appel")
+      .toEqual([]);
+
+    // ET LA PORTE QUI Y RESTAIT JUSQU'AU 23.10 EST JUGÉE SUR SON APPEL : sans
+    // ce second volet, « zéro sur la définition » serait aussi vrai d'un
+    // registre qui aurait simplement perdu la porte de vue.
+    const me = uk.find((t) => t.porte === "unterkunftRepository.mitarbeiterEntfernt");
+    expect(me, "mitarbeiterEntfernt a quitté le registre").toBeTruthy();
+    expect(me.zeile).toBe(ligneDe(
+      "async mitarbeiterEntfernt(maId, akteur = null, stichtag = null)", "la porte mitarbeiterEntfernt"));
+    const c = me.kontrollen["CLOSED MONTH"];
+    expect(c.stand).toBe("gruen");
+    //  L'appel se cherche APRES la ligne de la porte : le MEME texte vit aussi
+    //  dans le corps de `freigeben` (repare le 18.10), et prendre la premiere
+    //  occurrence de l'arbre accuserait mitarbeiterEntfernt avec la preuve de
+    //  sa voisine. Mesure : 687 pour freigeben, 838 ici.
+    const iAppel = q.findIndex((z, i) => i + 1 > me.zeile && z.includes('await monatSperrePruefen(m, "Auszug")'));
+    expect(iAppel, "l'appel du garde a disparu du corps de mitarbeiterEntfernt").toBeGreaterThanOrEqual(0);
+    const appel = iAppel + 1;
+    expect(c.zeile, "le vert de mitarbeiterEntfernt ne se prouve pas sur l'appel de son corps")
+      .toBe(appel);
+    // Les quarante-deux autres sont jugées sur un appel ou déclarées « ohne ».
   });
 });
