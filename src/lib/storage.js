@@ -1418,7 +1418,7 @@ async function ausstandSendenIntern(){
         // ligne raconte l'arrêt, elle ne compte pas les clés une à une.
         if(!abbruch)abbruch={grund:"kollision",key};
         console.warn("[storage] Kollision beim Nachsenden — wartet auf Bestaetigung:",key);continue;}
-      /* toujours hors ligne : on garde, on réessaiera */
+      if(istVerweigert(e)){ausstandGrundSetzen(key,"verweigert");zurueckgehalten++;if(!abbruch)abbruch={grund:"verweigert",key};console.warn("[storage] vom Server abgelehnt beim Nachsenden — wartet auf Bestaetigung:",key);continue;}   /* toujours hors ligne : on garde, on réessaiera */ // ABW-REFUS-MUET-NACHSENDEN-01 : voir en fin de fichier
       // S89 — la clef reste en file avec son motif « netz » (rien n'est perdu,
       // rien n'est envoyé deux fois) ; on retient seulement LAQUELLE a lâché.
       if(!netzFehler)netzFehler=key;
@@ -1867,3 +1867,46 @@ export async function sGetBereich(rohPraefix, von, bis) {
   const r = await sGetPraefix(rohPraefix);
   return { zeilen: r.zeilen.filter((z) => imBereich(z.key)), abgeschnitten: r.abgeschnitten };
 }
+
+// ============================================================
+//  ABW-REFUS-MUET-NACHSENDEN-01 — LE REFUS ESSUYÉ AU REJEU SE DIT AUSSI.
+//  23.10.2026 · SIM5 train 5, §9.3 « refus muets » (storage.js restait).
+//
+//  Pourquoi la règle vit dans la boucle et son explication ici : ce fichier
+//  est cité par numéro de ligne (LAUF 4, campagne SIM5). La ligne du
+//  commentaire « toujours hors ligne : on garde, on réessaiera » est donc
+//  REMPLACÉE une pour une — le commentaire y reste, la règle le précède — et
+//  ce paragraphe s'ajoute après la dernière ligne.
+//
+//  LE DÉFAUT. `sSet` classe déjà un refus de droit (`istVerweigert` : 403,
+//  42501, « Keine Berechtigung ») : la saisie est gardée sous `verweigert`,
+//  retenue (`HALTEGRUENDE`), et le bandeau la DIT (`haltGrundSatz`, cinq
+//  langues). Le REJEU ne connaissait que la session morte et la collision :
+//  un refus essuyé en renvoyant la file tombait dans la branche du tunnel.
+//  La saisie gardait `netz` (ou `bestaetigt`, si la personne l'avait
+//  relâchée), donc `wartetAufBestaetigung: false` — et EN LIGNE le bandeau
+//  ne se lève plus pour une file automatique (OfflineLeiste, ordre du
+//  16.10). `automatischSenden` la renvoyait toutes les dix secondes, refusée
+//  à chaque fois, sans un mot. Le serveur avait dit NON ; l'écran disait
+//  « elle partira toute seule ».
+//
+//  L'INTENTION ÉTAIT ÉCRITE DEUX FOIS DANS CE FICHIER : dans `sSet` (« un
+//  refus définitif se dit à l'appelant, et il attend un geste au lieu de
+//  repartir à chaque retour de réseau ») et dans S97 (« une saisie que le
+//  serveur a REFUSÉE ne repartira jamais »). Le rejeu ne la tenait pas.
+//
+//  LE CORRECTIF EST LE GESTE DE LA COLLISION, MOT POUR MOT : motif posé sur
+//  l'entrée, comptée retenue, première coupure nommée (`abbruchGrund:
+//  "verweigert"`, écrite au Verlauf par `ausstandAbbruchSpur` comme les
+//  autres). Rien n'est perdu : la saisie reste en file, et S97
+//  (`ausstandVerwerfen`) ou « Prüfen & senden » restent les deux gestes.
+//  Aucune phrase neuve : celle du bandeau existe dans les cinq langues.
+//
+//  CE QUI NE CHANGE PAS. L'ordre des trois tests garde la priorité : session
+//  morte d'abord, collision ensuite (une collision à status 409 reste donc
+//  une collision ici — BLANC-O4-X05-06 ne s'y applique pas), puis le refus.
+//  Un 408 (la borne des trente secondes), un 429 et un `Failed to fetch`
+//  restent un tunnel, et repartent seuls.
+//
+//  Banc : src/lib/__tests__/sim5-t5-refus-muet-beim-nachsenden.test.js
+// ============================================================
