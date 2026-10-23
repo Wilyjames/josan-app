@@ -1,4 +1,4 @@
-# PROMPT DE REPRISE — SIM5, 23.10.2026, 08 h 50 (Berlin)
+# PROMPT DE REPRISE — SIM5, 23.10.2026 (mis à jour 09 h 15 Berlin : TRAIN 3 EN PRODUCTION)
 
 > **Colle ce fichier entier comme premier message dans la nouvelle fenêtre** (autre compte).
 > Il est écrit pour être exécuté tel quel : il dit l'état, les règles, et le prochain geste.
@@ -45,7 +45,7 @@ la production : **le déploiement, c'est toi**.
 - migration `20261022130000` posée en production (idx 1, fn_cpu2210 2, registre 1)
 - sondes après pose : santé verte, 2,7 commit/s, 0 rollback, 0 requête longue
 
-### TRAIN 3 — POSÉ SUR LE STAGING le 23.10 à 08 h 44 à 08 h 47 Berlin ; production À FAIRE
+### TRAIN 3 — **EN PRODUCTION** depuis le 23.10 à 09 h 05 Berlin (07:05 UTC)
 - tête de preuve : **`origin/sim5/train-3-compo` = `46f89d200`** (c'est `d509bfd07` plus deux
   fichiers de documentation, rien dans le bundle)
 - preuve : `docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/TRAIN-3/suite-complete.txt`
@@ -65,28 +65,60 @@ la production : **le déploiement, c'est toi**.
 - **production : toujours le train 2** (`index-6_SYAMZ3.js`), santé verte, 0,8 tx/s,
   22 connexions, 0 requête longue
 
-### CE QUI RESTE POUR LA PRODUCTION DU TRAIN 3 — ton prochain geste
-1. **Mesures d'écran du §0 bis sur le staging** (le coordinateur les pilote ; demande-lui
-   « PREUVES D'ÉCRAN TRAIN 3 ») : QM (âge et marquage des files ; le bouton Nachfassen est
-   **absent**, c'est connu et routé à O1 pour le train 4) ; S1-ma (push d'essai arrivé, chaîne
-   `notify`) ; Lohn (AZK manuel, ÜZ, Stundenzettel) ; QM et Checkliste (case cochée, nom et
-   heure) ; S1-planung (Doppelbelegung refusée avec motif) ; S1-bureau (Stammdaten en lecture
-   seule, refus motivé). **Une ligne absente ne bloque pas** si son volet est noté « connu » :
-   tu tranches.
-2. **Pose des deux mondes** depuis l'arbre, tête `46f89d200` :
-   `& <scripts>\pose-train3.ps1 beide` **par le terminal de Wilfrid**
-   (le témoin staging ne vaut que **trente minutes** pour la porte de production : `deploy:beide`
-   repose le staging à l'identique juste avant la production, c'est voulu).
-3. **Sept migrations en production** : `node <scripts>\pose-migrations-train3.mjs produktion`
-4. **`notify` en production** : `& <scripts>\pose-notify.ps1 produktion`
-5. **Sondes après pose** : `node <scripts>\sonde-apres-pose-prod.mjs` (les deux mondes doivent
-   servir `index-B41FnQFB.js` / `dcce6db9060e`), santé, tx/s, requêtes longues ; quatre minutes
-   de garde (Service Worker) avant de conclure.
-6. **Journal** : entrée « POSE FAITE » dans `…/SIM5-2026-10-21/COORDINATION.md` avec le sha, le
-   bundle, les versions de worker et l'heure réelle (`date`), puis `git push` sur `sim5-koord`
-   ET `sim5/kampagne`. Mémoire : compléter `sim5-simulation-5-ma-campagne.md`.
-7. **Si une sonde est rouge** : `npx wrangler rollback` immédiat, journal, Wilfrid prévenu.
-   Jamais une pose à moitié.
+### CE QUI A ÉTÉ POSÉ, ET CE QUI RESTE DU TRAIN 3
+**Posé (vérifié, deux mondes identiques) :** `deploy:beide` depuis l'arbre, tête `46f89d200` ;
+staging reposé (version `41c96392-9744-45e4-b28b-48613673a976`, témoin 06:59:11 UTC) puis
+**production `josan-app` version `3ade9fb6-a965-46f9-a697-c87f8b4de0b8`** (josan-cockpit.de) ;
+les **sept migrations en production** à 07:03–07:04 UTC, inscrites au registre, 0 sautée ;
+**`notify` déployée en production**. Sondes après pose : les deux mondes servent
+`index-B41FnQFB.js` / `dcce6db9060e` ; santé des quatre services verte ; 3,8 commit/s,
+0 rollback, 30 connexions, 0 requête longue ; FK retirée (voulu), `nachfassen` dans la matrice ;
+**le cron `push_uhr_ticken` tourne en 0,0 s de moyenne sur 15 passes** (il mettait 6 à 87 s
+avant la migration 221000 : le correctif se voit).
+
+**Reste du train 3 (ne bloque pas la production, routé) :** les mesures d'écran du §0 bis sur le
+staging, que le coordinateur pilote (QM âge et marquage, S1-ma push d'essai, Lohn AZK et ÜZ,
+QM+Checkliste case cochée, S1-planung Doppelbelegung, S1-bureau Stammdaten) ; un défaut trouvé
+là se corrige dans le train suivant, comme pour le train 2. **Décision déjà prise et à tenir :
+une pose ne s'arrête pas pour un volet noté « connu »** (le bouton Nachfassen n'existe pas
+encore, la file Tank du QM non plus : O1, train 4).
+
+### 2 bis. LES MIGRATIONS, TRAIN PAR TRAIN (ce qu'il faut savoir pour poser)
+
+**La règle, pour le train 4, le 5 et tous les suivants :** chaque train arrive avec son
+`MANIFESTE-MIGRATIONS.md` écrit par le coordinateur ; les migrations sont **écrites, jamais
+appliquées** par les lignes ; **c'est toi qui les poses, staging d'abord, production ensuite**,
+dans l'ordre lexicographique de leur horodatage, chacune inscrite au registre
+`supabase_migrations.schema_migrations`, avec un contrôle lu **avant et après**. Le script
+`pose-migrations-train3.mjs` fait exactement cela : pour un train suivant, **copie-le, change la
+liste `MANIFESTE` et la constante `TETE`**, garde ses deux gardes (tête attendue, migration déjà
+au registre sautée et dite) et son refus de `create index concurrently` (qui ne passe pas par
+cette porte : à poser à la main par le terminal de Wilfrid).
+
+**Déjà en production (ne pas reposer, le script les saute et le dit) :**
+`20261021225500`, `20261021234500`, `20261021235000`, `20261022000500` (CPU du 21–22.10),
+`20261022130000` (train 2), puis les **sept du train 3** : `20261022220000` (FK des suppressions
+de Baustelle retirée), `20261022221000` (cron push sans embouteillage), `20261022223000`
+(la remise compte et nomme), `20261022224000` (essai de push immédiat), `20261022233000`
+(Istzeiten : AZK et Sonderfall dans la matrice d'écriture), `20261023000000` (un même avis ne
+s'écrit qu'une fois), `20261023001500` (le domaine `nachfassen` du QM, mot de Wilfrid).
+
+**Connues pour le TRAIN 4, à poser avec lui (demande le manifeste au coordinateur, il peut y en
+avoir d'autres) :**
+- `20261023002000` — NOTIF-02 d'O4 (suite du correctif des notifications) ;
+- `20261023030000` — l'index d'Essai cloud pour la lecture par préfixe du Verlauf
+  (⚠ écrit **sans** `concurrently` après la relecture du lot C : s'il revenait en
+  `concurrently`, il ne passe pas par le script, il se pose à la main) ;
+- la **garde `schreibrechte`** d'Essai cloud (`1ced00468`) : un changement de
+  `value.schreibrechte` dans `app:stammdaten` refusé (42501) à qui n'est ni master ni chefin.
+  **Elle est nécessaire** : Wilfrid a confirmé que l'Einsatzleiter écrit légitimement cette clé.
+- Côté Edge : si `notify` change encore, elle se redéploie comme ici (`pose-notify.ps1`).
+
+**Pour un TRAIN 5 et au-delà :** même chemin, rien de spécial à prévoir. Ce qui compte :
+(1) la suite complète **sous serrure** sur la tête exacte, verte, avec sa preuve poussée ;
+(2) le manifeste ; (3) staging, mesures, production ; (4) le journal « POSE FAITE » ;
+(5) le retour en arrière écrit **avant** de poser (`npx wrangler rollback` pour le build, et
+pour chaque migration la phrase qui la défait).
 
 ### TRAIN 4 — en composition par le coordinateur
 Mes trois branches à y fondre (toutes vertes, poussées) :

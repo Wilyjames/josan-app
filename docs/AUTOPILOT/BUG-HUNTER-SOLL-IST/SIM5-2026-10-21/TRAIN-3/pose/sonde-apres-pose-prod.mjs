@@ -13,7 +13,7 @@ for (const [monde, base] of [["staging", "https://josan-app-staging.josan-cockpi
     const j = await fetch(`${base}/assets/${m[1]}`, { signal: AbortSignal.timeout(60000) }); const buf = Buffer.from(await j.arrayBuffer());
     const md5 = createHash("md5").update(buf).digest("hex").slice(0, 12);
     const ok = m[1] === ATTENDU.nom && buf.length === ATTENDU.octets && md5 === ATTENDU.md5;
-    console.log(`${monde} : index.html ${h.status} → ${m[1]}, ${buf.length} octets, md5 ${md5} : ${ok ? "CONFORME au build local cc61e6dc6" : "DIFFERENT du build local !"}`);
+    console.log(`${monde} : index.html ${h.status} → ${m[1]}, ${buf.length} octets, md5 ${md5} : ${ok ? "CONFORME au build local (tete de pose)" : "DIFFERENT du build local !"}`);
   } catch (e) { console.log(`${monde} : ERREUR ${String(e.message).slice(0, 100)}`); }
 }
 const ref = "uvtruhrykxkvjutbzkup";
