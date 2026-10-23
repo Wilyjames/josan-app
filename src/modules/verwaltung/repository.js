@@ -36,13 +36,13 @@ import { FUNKTIONS_KATALOG, FRUEHERE_KUERZEL, FRUEHERE_NAMEN, funktionsKuerzel, 
 // n°473 : la MEME garde du catalogue que `funktionenBestaetigen` et que
 // l ecran de la Zuordnung — une fonction ecrite ici part au miroir SQL,
 // qui ne connait pas les anciennes graphies (voir le banc n°473).
-import { normCodes } from "../../lib/funktionsliste.js";
+import { normCodes } from "../../lib/funktionsliste.js"; import { hausScheineNachziehen } from "./scheinNachzug.js"; // 23.10 T5 Scheibensteller : le Prüfungsschein suit la fonction maison — fichier NEUF, ce fichier etant cite par ligne
 // 05.09.2026 · S23 — la Schulung ne sonnait nulle part. Le payload vit dans
 // `notifications/ereignisse.js` (l'endroit des payloads de la maison), pas
 // ici : la Verwaltung décide, la cloche formule. (`notificationsRepository`
 // est déjà importé plus bas dans ce même fichier — une seconde déclaration
 // du même nom casse le module entier ; corrigé le 05.09 pendant S22.)
-import { schulungAngekuendigtNotif } from "../notifications/ereignisse.js"; import { schulungAngekuendigtMitOrt, schulungAbgesagtNotif, schulungZurueckNotif } from "./schulungAvis.js"; import { avisInSeinerSprache, schulungKonflikteLesen, sdLesen } from "./schulungPose.js"; // T5 #8 : le titre dans la langue de l homme, et le conflit nomme a qui pose — fichier NEUF, meme raison. 23.10 : les avis d annulation et de retour, et le lieu — dans un fichier NEUF, ce fichier etant cite 2605 fois par numero de ligne
+import { schulungAngekuendigtMitOrt, schulungAbgesagtNotif, schulungZurueckNotif } from "./schulungAvis.js"; import { avisInSeinerSprache, schulungKonflikteLesen, sdLesen } from "./schulungPose.js"; // T5 #8 : le titre dans la langue de l homme, et le conflit nomme a qui pose — fichier NEUF, meme raison. 23.10 : les avis d annulation et de retour, et le lieu — dans un fichier NEUF, ce fichier etant cite 2605 fois par numero de ligne
 
 /** Trace best-effort (Bloc 2, mission 48) — jamais bloquante. */
 async function spure(e) {
@@ -1375,20 +1375,20 @@ const kv = {
     let S = norm(await sGet(VERWALTUNG_KEY, null));
     // 07.10.2026 — les noms des Prüfungsscheine suivent le sigle (BE → BAE,
     // ATWS B → ATWS BED), AVANT la garde de version : le semis ne se rejoue pas.
-    const siglen = scheinSiglenNachziehen(S.dokumentTypen);
-    if (siglen.umbenannt.length) {
-      S = { ...S, dokumentTypen: siglen.dokumentTypen };
+    const siglen = scheinSiglenNachziehen(S.dokumentTypen); const haus = hausScheineNachziehen(siglen.dokumentTypen, S.dokumentTypenPapierkorb, { name: pruefungsscheinName, fusionen: PRUEFUNGSSCHEIN_FUSIONEN, uid }); // 23.10 T5 Scheibensteller : une fonction maison recoit son Prüfungsschein, meme place que les sigles, avant la garde de version
+    if (siglen.umbenannt.length || haus.angelegt.length) {
+      S = { ...S, dokumentTypen: haus.dokumentTypen };
       await sSet(VERWALTUNG_KEY, S);
-      await spure({ aktion: "dokumenttypen_sigle_nachgezogen", akteur: "Systemmigration",
+      if (siglen.umbenannt.length) await spure({ aktion: "dokumenttypen_sigle_nachgezogen", akteur: "Systemmigration",
         vorher: siglen.umbenannt.map((u) => u.vorher).join(" · "),
         nachher: siglen.umbenannt.map((u) => u.nachher).join(" · "),
         grund: "Funktionskürzel umbenannt (BE → BAE, ATWS B → ATWS BED, ARB → HELFER)",
-        details: { umbenannt: siglen.umbenannt } });
+        details: { umbenannt: siglen.umbenannt } }); if (haus.angelegt.length) await spure({ aktion: "dokumenttypen_hausfunktion_angelegt", akteur: "Systemmigration", nachher: haus.angelegt.map((t) => t.name).join(" · "), grund: "Hausfunktion ohne Prüfungsschein-Typ (ordre du 23.10, Scheibensteller)", details: { angelegt: haus.angelegt.map((t) => ({ id: t.id, name: t.name })) } });
     }
     // La forme du retour reste celle d'avant (`{ angelegt }`) ; `umbenannt`
     // n'y entre que s'il y a eu un renommage — trois bancs tiennent la forme.
     if (+S.dokumentTypenStandardVersion >= DOKUMENT_TYPEN_STANDARD_VERSION)
-      return siglen.umbenannt.length ? { angelegt: 0, umbenannt: siglen.umbenannt.length } : { angelegt: 0 };
+      return siglen.umbenannt.length ? { angelegt: haus.angelegt.length, umbenannt: siglen.umbenannt.length } : { angelegt: haus.angelegt.length };
 
     let dokumentTypen = [...S.dokumentTypen];
     let maDokumente = [...(S.maDokumente || [])];
