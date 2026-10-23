@@ -316,5 +316,38 @@
       "evidence/M01-SCHICHT/apres-reload-v3.png"
     ],
     "rendu": "S1-planung : creneau rendu -- Schicht NON plantee, ecart route a O1"
+  },
+  "CRENEAU_03h26_UTC_23_10_reponse_principale_perte_a_froid": {
+    "demande": "TypeError complet + horodatages exacts (clic nom, sortie Kasten, login) + noms exacts des cles PATCHees + plan_woche_lesen au chargement ; rejouer le geste a froid",
+    "typeerror_complet": "TypeError: Failed to fetch at index-6_SYAMZ3.js:9:2884, ni(), A(), index-6_SYAMZ3.js:12:9780, ga._useSession -- vu uniquement au 1er essai (03h17), NON reproduit a froid",
+    "heures_utc": {
+      "login_debut_ouverture": "2026-10-23T03:30:56.037Z",
+      "login_maison_confirmee": "2026-10-23T03:31:02.414Z",
+      "clic_sur_le_nom": "2026-10-23T03:31:08.186Z",
+      "apres_blur": "2026-10-23T03:31:08.262Z",
+      "clic_fermeture_kasten": "2026-10-23T03:31:11.115Z"
+    },
+    "cles_patchees_exactes": [
+      "state:eventlog_stand",
+      "state:eventlog",
+      "state:notifv2",
+      "state:sentinelle",
+      "plan:praesenz:19.10-25.10.26",
+      "plan:praesenz:02.11-08.11.26"
+    ],
+    "aucune_cle_liee_au_plan_woche": true,
+    "plan_woche_lesen_au_chargement": false,
+    "correctif_de_ma_lecture_03h17": "les PATCH app_state notes comme preuve d ecriture etaient en realite du bruit ambiant sans rapport (journal, notifs, heartbeat, presence)",
+    "reproduction_a_froid": {
+      "statut": "REPRODUITE",
+      "erreurs_console": "aucune cette fois (le TypeError n est donc pas necessaire a la perte)",
+      "ecritures_plan_observees": 0
+    },
+    "conclusion_revisee": "le chemin setP -> updateWeek -> saveWeekDebounced/saveT.current.plane n atteint jamais le reseau pour ce geste -- different du demi-echec deja documente par ABW-PLAN-CHAMPS-PERDUS-01 original",
+    "route": "ROUTAGE.jsonl, nouvelle ligne ABW-PLAN-CHAMPS-PERDUS-01 (correctif + reproduction a froid), vers O1",
+    "preuves": [
+      "evidence/M01-SCHICHT-FROID/m01-froid-2026-10-23T03-31-19-932Z.json"
+    ],
+    "rendu": "S1-planung : perte a froid -- reproduite"
   }
 }

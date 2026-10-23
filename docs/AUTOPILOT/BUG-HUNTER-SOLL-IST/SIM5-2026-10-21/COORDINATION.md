@@ -1685,3 +1685,68 @@ Déconnexion écrite (p-rolle-einsatzleiter, fin ~03h18 UTC).
 tentative propre et patiente ; écart neuf documenté et routé à O1
 (ABW-PLAN-CHAMPS-PERDUS-01, preuve « gemeldet »). Preuves :
 evidence/M01-SCHICHT/m01-schicht-v3-2026-10-23T03-17-09-669Z.json.**
+
+## 23.10, 03h32 UTC — S1-planung : réponse à la principale (e580aa7b1) + reproduction à froid
+
+**Réponses mot pour mot aux 4 points demandés :**
+
+**(1) TypeError `_useSession` en entier** (geste du 03h17, NON reproduit
+au second essai à froid ci-dessous) :
+```
+TypeError: Failed to fetch
+    at https://josan-app-staging.josan-cockpit.workers.dev/assets/index-6_SYAMZ3.js:9:2884
+    at ni (https://josan-app-staging.josan-cockpit.workers.dev/assets/index-6_SYAMZ3.js:9:9441)
+    at A (https://josan-app-staging.josan-cockpit.workers.dev/assets/index-6_SYAMZ3.js:9:9183)
+    at https://josan-app-staging.josan-cockpit.workers.dev/assets/index-6_SYAMZ3.js:12:9780
+    at ga._useSession (https://josan-app-staging.josan-cockpit.workers.dev/assets/index-6_SYAMZ3.js...)
+```
+Bundle : `index-6_SYAMZ3.js`.
+
+**(2) Heures UTC exactes** (geste à froid du 03h31) : clic sur le nom
+dans la liste NamensWahl = `2026-10-23T03:31:08.186Z` ; après blur =
+`2026-10-23T03:31:08.262Z` ; clic de sortie du Kasten (`.k2-close`) =
+`2026-10-23T03:31:11.115Z`.
+
+**(3) Clés exactes PATCHées + plan_woche_lesen au chargement** —
+**CORRECTIF DE MA PROPRE LECTURE DU 03h17** : j'avais noté "4 PATCH
+app_state vues" comme preuve d'une tentative d'écriture. En capturant
+cette fois la query string complète (`journalEcrituresPoser` ne
+gardait que le pathname — nouvel écouteur posé pour ce geste), les
+clés exactes sont : `state:eventlog_stand`, `state:eventlog`,
+`state:notifv2`, `state:sentinelle`, `plan:praesenz:19.10-25.10.26`,
+`plan:praesenz:02.11-08.11.26` — journal d'événements, notifications,
+battement de vie, présence. **AUCUNE ne porte sur le plan/Kasten**
+(pas de `plan:woche:*`). Et **aucune requête `plan_woche_lesen` n'est
+partie au chargement** (recherche faite sur la totalité des 63
+requêtes capturées : zéro occurrence). Donc : ce n'était PAS une
+tentative d'écriture partielle, c'était du bruit ambiant sans rapport.
+
+**(4) Heure du login** : `heure_login_debut_ouverture` (ouverture du
+compte) = `2026-10-23T03:30:56.037Z` ; `heure_login_maison_confirmee`
+(maison posée, écran prêt) = `2026-10-23T03:31:02.414Z`.
+
+**Reproduction à froid** (connexion neuve, même geste exact, Baustelle
+A/Lundi/pi=0/Alice Muster, console ouverte) : accepté localement
+(`valeur_relue_juste_apres: "Alice Muster"`), **ZÉRO** requête
+d'écriture ou de lecture liée au plan sur toute la fenêtre (ni
+`plan_woche_lesen`, ni `plan_woche_schreiben`, ni aucune clé
+`app_state` ressemblant au plan), **ZÉRO** toast, **ZÉRO** erreur
+console cette fois. Après fermeture + rechargement complet : gemeldet
+pi=0 revenu à vide. **La perte se reproduit à froid, sans le
+TypeError** — celui-ci n'est donc probablement pas la cause.
+
+Conclusion révisée transmise à O1 (ROUTAGE.jsonl, nouvelle ligne) :
+le chemin d'écriture du champ personne « gemeldet » (`setP` →
+`updateWeek` → `saveWeekDebounced`/`saveT.current.plane`) n'atteint
+JAMAIS le réseau pour ce geste précis — différent du demi-échec déjà
+documenté par `ABW-PLAN-CHAMPS-PERDUS-01` original (qui voit, lui, un
+`schreiben` avec son `kv_kopie_misslungen`). Piste non tranchée,
+laissée à O1 : la file (`saveT.current`, `src/lib/schreibfile.js`)
+pourrait ne jamais recevoir l'appel pour ce champ précis, ou
+l'appel échoue avant même la tentative réseau.
+
+Preuve : `evidence/M01-SCHICHT-FROID/m01-froid-2026-10-23T03-31-19-932Z.json`
+(toutes les requêtes avec query string + corps, erreurs console,
+horodatages précis). Rien effacé des preuves précédentes.
+
+**S1-planung : perte à froid — reproduite.**
