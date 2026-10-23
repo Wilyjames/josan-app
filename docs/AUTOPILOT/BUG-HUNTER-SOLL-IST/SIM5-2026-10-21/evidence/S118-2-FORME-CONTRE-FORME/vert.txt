@@ -1,0 +1,37 @@
+# VERT APRÈS CORRECTIF — 23.10.2026, branche sim5/korrektur-o4
+# Le seul fichier changé par ce lot est un BANC. Aucune source de production
+# modifiée : repository.js et logic.js sont rendus intacts (cmp).
+
+$ npx vitest run src/__tests__/agenten-11-09-rezepte-dokumentation.test.js --maxWorkers=1
+ Test Files  1 passed (1)
+      Tests  90 passed (90)
+
+# LES DEUX BANCS QUI SE CONTREDISAIENT, REJOUÉS ENSEMBLE comme demandé :
+$ npx vitest run src/__tests__/bugs947/l08/LOW-dokumentation.test.js --maxWorkers=1
+ Test Files  1 passed (1)
+      Tests  39 passed (39)
+# (c'est la clause S118-2 :387-390, celle qui EXIGE archivName et INTERDIT la
+#  graphie nue — elle n'a pas été touchée)
+
+# VOISINS
+$ npx vitest run src/modules/dokumentation src/__tests__/bugs947 --maxWorkers=1
+ Test Files  411 passed (411)
+      Tests  3663 passed (3663)
+   Duration  576.77s
+# chiffres IDENTIQUES à ceux du lot S118-2 lui-même (411 / 3663).
+
+$ npx eslint src/__tests__/agenten-11-09-rezepte-dokumentation.test.js
+# (aucune sortie, 0 erreur)
+
+$ node scripts/v10/gardes/gate-sweep.mjs
+ "portes": 673, "gruen": 4206, "rot": 0, "ohne": 3197, "ohneTor": 69
+# INCHANGÉ, comme toute la session.
+
+# REMPLACER JAMAIS INSÉRER — à nombre de lignes CONSTANT :
+$ git diff --numstat src/__tests__/agenten-11-09-rezepte-dokumentation.test.js
+10	10
+$ git diff -U0 ... | grep "^@@"
+@@ -34 +34 @@          <- l'import d'archivName, remplacement 1:1
+@@ -337,9 +337,9 @@    <- huit lignes de prose pour huit, une d'assertion pour une
+# :337 reste la PREMIÈRE LIGNE DE LA CLAUSE (c'est elle que mes trois documents
+# citent) ; 336, 346, 347 et 350 vérifiées INCHANGÉES.
