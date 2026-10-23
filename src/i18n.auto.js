@@ -13780,6 +13780,7 @@ export default {
     "Lohn-Sonderfall gesetzt": "Cas particulier de paie marqué",
     "Lohn-Sonderfall aufgehoben": "Cas particulier de paie levé",
     "Stunden und Grund sind Pflicht — ohne beides wird nichts gebucht": "Heures et motif obligatoires — sans les deux, rien n'est enregistré",
+    "Keine Berechtigung: Rolle „{rolle}“ darf im Bereich „{bereich}“ nicht schreiben": "Pas d'autorisation : le rôle « {rolle} » ne peut pas écrire dans le domaine « {bereich} »",
   },
   "en": {
     "J-30 · J-7": "J-30 · J-7",
@@ -27540,6 +27541,7 @@ export default {
     "Lohn-Sonderfall gesetzt": "Payroll special case set",
     "Lohn-Sonderfall aufgehoben": "Payroll special case lifted",
     "Stunden und Grund sind Pflicht — ohne beides wird nichts gebucht": "Hours and reason are required — without both, nothing is booked",
+    "Keine Berechtigung: Rolle „{rolle}“ darf im Bereich „{bereich}“ nicht schreiben": "No permission: role “{rolle}” may not write in the “{bereich}” area",
   },
   "tr": {
     "J-30 · J-7": "J-30 · J-7",
@@ -41300,6 +41302,7 @@ export default {
     "Lohn-Sonderfall gesetzt": "Maaş özel durumu işaretlendi",
     "Lohn-Sonderfall aufgehoben": "Maaş özel durumu kaldırıldı",
     "Stunden und Grund sind Pflicht — ohne beides wird nichts gebucht": "Saat ve gerekçe zorunludur — ikisi olmadan hiçbir şey kaydedilmez",
+    "Keine Berechtigung: Rolle „{rolle}“ darf im Bereich „{bereich}“ nicht schreiben": "Yetki yok: „{rolle}“ rolü „{bereich}“ alanında yazamaz",
   },
   "pl": {
     "J-30 · J-7": "J-30 · J-7",
@@ -55066,6 +55069,7 @@ export default {
     "Lohn-Sonderfall gesetzt": "Przypadek szczególny płac ustawiony",
     "Lohn-Sonderfall aufgehoben": "Przypadek szczególny płac zniesiony",
     "Stunden und Grund sind Pflicht — ohne beides wird nichts gebucht": "Godziny i powód są wymagane — bez obu nic nie zostanie zaksięgowane",
+    "Keine Berechtigung: Rolle „{rolle}“ darf im Bereich „{bereich}“ nicht schreiben": "Brak uprawnień: rola „{rolle}” nie może pisać w obszarze „{bereich}”",
   },
   "ro": {
     "J-30 · J-7": "J-30 · J-7",
@@ -68827,5 +68831,6 @@ export default {
     "Lohn-Sonderfall gesetzt": "Caz special de salarizare marcat",
     "Lohn-Sonderfall aufgehoben": "Caz special de salarizare ridicat",
     "Stunden und Grund sind Pflicht — ohne beides wird nichts gebucht": "Orele și motivul sunt obligatorii — fără ambele nu se înregistrează nimic",
+    "Keine Berechtigung: Rolle „{rolle}“ darf im Bereich „{bereich}“ nicht schreiben": "Fără permisiune: rolul „{rolle}” nu poate scrie în zona „{bereich}”",
   }
 };
