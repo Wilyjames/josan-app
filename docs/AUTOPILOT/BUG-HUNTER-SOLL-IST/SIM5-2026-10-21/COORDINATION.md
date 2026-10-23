@@ -4083,3 +4083,26 @@ résiduel.
 **Sondes apres pose (lecture) :** staging et production servent `index-6_SYAMZ3.js`, 2 045 881 octets, md5 05689dad3178 = build local de cc61e6dc6, CONFORMES tous deux ; sante production auth/rest/db/realtime ACTIVE_HEALTHY ; 2,7 commit/s, 0 rollback/s ; 12 connexions, 0 requete longue. Les deux mondes servent le meme build, posees depuis c2d14e203 → 9fc703d83 → cc61e6dc6.
 
 **Ce que le train 2 met en ligne :** les trois droits de Wilfrid (QM lit Urlaub ; QM → Tankanfragen encore sans la file, O1 train 3 ; Einsatzleiter lit Stammdaten, ecriture refusee, motif muet → O1), le Wochenplan qui ne perd plus une saisie sans un mot, le retour deja decide dit a l Einsatzleitung (banc), les ecritures muettes qui ne tiennent plus leur cle, l ecriture de semaine allegee (plan_woche en une requete, 1 984 ms a l ecran du staging), la serrure reseau des bancs, les artefacts LAUF 4 au niveau des droits. **Restes connus, routes :** refus muet des Stammdaten (O1), file Tank du QM (O1, train 3), RES-MUET a exercer a l ecran (S1-planung, au prochain creneau), ÜZ sans instance (Lohn cree une journee > 8 h), A17 Lohnkosten a 0,00 € sur le staging (Lohn rapproche ; zero reel = bloquant pour le train 3). Les lignes de mesure rejouent leurs chapitres sur la tete posee ; recharger une fois (Service Worker, 4 min).
+
+## 23.10, 02 h 30 Berlin (réel) — Unterkunft : S058 prêt pour le train 3, hors connexion
+
+Script `chap12-creneau-unterkunft-passe-unique.mjs` préparé desk-only (pas de
+staging touché) : diff lu directement sur `sim5/train-3-compo` (`a751e1457`)
+contre la tête de `sim5/train-2` (`cc61e6dc6`), `src/data/repositories/planung.js`
+— le correctif réel d'O4, pas pris sur sa seule description. `tabellenAbgleichen`
+appelle désormais `kvKopieIstAermer` avant d'écrire ; si la copie KV est plus
+pauvre, elle rend directement les tables (31 blocs attendus) sans aucune
+écriture réseau — donc `plan_tabellen_nachgezogen` ne doit plus apparaître
+pour KW45, et c'est maintenant l'attente CORRECTE (pas une absence suspecte).
+`logSyncFehler`, appelé à la place, n'écrit QUE `console.error` +
+`localStorage["v2:planung:sync_fehler"]` (vérifié à la source,
+`planung.js:102`) — jamais le réseau. J'ai donc ajouté une lecture de ce
+localStorage filtrée sur KW45 : c'est la preuve la plus directe que le code
+neuf a vu et rejeté la copie pauvre, plus forte qu'une simple absence.
+
+`BUILD_ATTENDU` devient un paramètre (`argv[2]`) puisque le build final du
+train 3 n'est pas encore connu d'ici — à passer une fois le témoin de pose
+lu. Vérifié par `node --check` uniquement, aucune connexion tentée. Poussé
+sur `sim5/kap-12-unterkunft` (`42cfb5f3b`).
+
+**Unterkunft : S058 prêt.** Hors connexion jusqu'à la pose du train 3.
