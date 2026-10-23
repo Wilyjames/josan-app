@@ -85,6 +85,39 @@ pour ne relire que la plage de jours affichée) dans `src/lib/verlauf.js`
 et `src/supabase.js` est à O4 (extension écrite, décision du coordinateur
 23.10 04 h 52, `b2e69a5d7`) — hors de mon périmètre, je n'y touche pas.
 
+## Deuxième commande : point (11), « lecture de notifications < 10 ms » — mesure seule, aucun correctif
+
+Le coordinateur a demandé une mesure, pas un correctif (« O4 tient ce
+point »). Avant de mesurer quoi que ce soit, lecture du dépôt : ce défaut
+exact a déjà sa migration ET son banc dédié depuis le 21.10 —
+`supabase/migrations/20261021235000_cpu_2110_notifications_eine_policy.sql`
+(les deux policies SELECT de `notifications` fondues en une, la fonction
+`eigene_meldungs_kanaele()` enveloppée dans un sous-select non corrélé au
+lieu d'être appelée nue — cause du coût par ligne) et
+`src/__tests__/sim5-abw-notifications-rls-je-zeile-pglite.test.js` (9/9
+vert sur l'état actuel). La migration porte sa propre preuve de STAGING
+RÉEL dans son en-tête : « AVANT 40,616 ms → APRÈS 0,831 ms » — déjà sous
+10 ms, mesuré en vrai par son auteur, pas par moi.
+
+**Ce que j'ai ajouté** : une mesure fraîche sur cet état exact du dépôt,
+`src/__tests__/sim5-korrektur-perf/notifications-lecture-dauer-pglite.test.js`
+(4/4 vert), sous le rôle `authenticated` (RLS réellement active — PGlite se
+connecte par défaut en superutilisateur `postgres`, `rolbypassrls=true`,
+qui ne mesurerait rien ; vérifié avant de mesurer), avec la vraie forme de
+requête du client (`repository.js#list`, l.1112-1117), un destinataire
+portant ~2000 avis parmi 20 000 au total. **Résultat (PGlite, indicatif
+seulement — voir la doctrine d'honnêteté du fichier) : 5,379 ms.** Sous
+10 ms, et le plan ne montre plus `eigene_meldungs_kanaele()` comme un
+`Filter` évalué ligne par ligne (test ③) ; la policy installée reste la
+forme fondue de `cpu_2110`, aucune régression depuis (test ④).
+
+**Réponse au coordinateur** : « Essai cloud : notifications mesurées
+5,379 ms (PGlite, indicatif) — déjà corrigé le 21.10 par
+20261021235000_cpu_2110_notifications_eine_policy.sql, qui porte sa propre
+preuve de staging réel (0,831 ms) dans son en-tête ; aucune régression
+détectée, aucun correctif écrit. » Envoyée par `COORDINATION.md` (même
+blocage `send_message` que d'habitude).
+
 ## Prochaine étape
 
 En attente de la requête suivante (s'il y en a une autre) passée par la
