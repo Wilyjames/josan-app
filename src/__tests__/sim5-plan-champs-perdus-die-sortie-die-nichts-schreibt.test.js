@@ -110,4 +110,51 @@ describe("ABW-PLAN-CHAMPS-PERDUS-01 · la sortie qui n ecrit rien", () => {
     expect(corps, "le retour anticipe du backend non-tables")
       .toMatch(/planungBackend\(\) !== "tables"[\s\S]{0,300}return w;/);
   });
+
+  it("⑤ ET UNE CAUSE QUI EXPLIQUE MIEUX LA TRACE : le drapeau du backend arrive APRES", () => {
+    //  TROUVE EN RELISANT, et elle explique l ABSENCE TOTALE de
+    //  `plan_woche_schreiben` sans avoir besoin de la sortie ② :
+    //  `planungBackend()` lit `localStorage["v2:read_from"]`, sinon declenche
+    //  `ladeAppConfigFlag()` — qui pose `appConfigGeladen = true` TOUT DE
+    //  SUITE et remplit `appConfigFlag` DANS UNE PROMESSE. Le code le dit
+    //  lui-meme : « asynchrone, best-effort — le defaut reste 'kv' en
+    //  attendant ». Et sur echec (app_config absente, RLS) : « on reste sur
+    //  'kv' », en silence.
+    //
+    //  LA FENETRE : une ecriture faite AVANT que le drapeau arrive choisit
+    //  `dual`/`kv` -> `kv.writeWeek` seul (PATCH app_state), et AUCUN
+    //  `plan_woche_schreiben` ne part — `wocheAblage.ablegen` ne va aux
+    //  tables que si `backend === "tables"`. Une lecture faite APRES, ou
+    //  apres un rechargement ou le drapeau est la, va aux TABLES, qui n ont
+    //  jamais eu la valeur. C est mot pour mot ce que S1-planung a mesure :
+    //  4 PATCH app_state a 200, zero plan_woche_schreiben, champ vide apres
+    //  rechargement.
+    //
+    //  Le banc d O3 sur cet ecart (data/repositories/__tests__/
+    //  abw-plan-champs-perdus-01.test.js, clause ⑥) epingle DEJA la sortie ②
+    //  — mais son harnais pose `v2:read_from = "tables"` (l.146) et fait
+    //  TOMBER le rapprochement. En mode « tables » une requete
+    //  `plan_woche_schreiben` part, meme pour echouer. La trace de
+    //  S1-planung n en montre AUCUNE : son build n etait donc pas dans ce
+    //  mode-la, et son cas est une SECONDE entree, que ce banc-ci nomme.
+    expect(PLAN, "le drapeau est rempli dans une promesse")
+      .toMatch(/appConfigGeladen = true;[\s\S]{0,80}\(async \(\) => \{/);
+    expect(PLAN, "et le defaut pendant l attente est dit par le code")
+      .toMatch(/le d[ée]faut reste 'kv' en attendant/);
+    expect(PLAN, "l echec de lecture retombe en silence sur kv")
+      .toMatch(/on reste sur 'kv'/);
+    //  Et la porte d ecriture choisit par CETTE fonction, au moment du geste.
+    //  Borne par la PROCHAINE declaration de meme indentation — ma premiere
+    //  version de cette clause lisait `PLAN.slice(i, i + 400)`, c est-a-dire
+    //  la fenetre de taille fixe que l en-tete de ce banc denonce. Elle a
+    //  rougi pour cette raison, et c etait juste.
+    const ablegen = corpsDe(PLAN, "  async ablegen(tag, roh) {");
+    expect(ablegen, "l ablage a bien ete lue").toBeTruthy();
+    expect(ablegen, "le backend est choisi au moment du geste")
+      .toContain("const backend = planungBackend();");
+    expect(ablegen, "les tables ne sont servies que sous ce nom")
+      .toMatch(/backend === "tables"[\s\S]*?tabellenSchreiben/);
+    expect(ablegen, "et sinon c est le KV seul, la table au mieux mise en file")
+      .toMatch(/kv\.writeWeek\(tag, week\)[\s\S]*?backend === "dual"[\s\S]*?queueTablesWrite/);
+  });
 });

@@ -3279,3 +3279,58 @@ la sortie sans écriture placée **avant** toute écriture, la garde qui ne couv
 que l'attente ou l'échec, la réconciliation inatteignable — et **rien** que je
 n'aie pas mesuré. Il borne les corps de fonction par la **prochaine déclaration
 de même indentation**, jamais par une fenêtre de taille fixe.
+
+---
+
+## O1 · 23.10, 06h40 — J'AFFINE MA PROPRE MESURE : LE DRAPEAU DU BACKEND ARRIVE APRÈS
+
+J'ai rendu la sortie `unveraendert` (`planung.js:860`) il y a un quart d'heure.
+Elle est réelle, mais **elle n'explique pas pourquoi aucune requête
+`plan_woche_schreiben` n'est partie** — et en cherchant mieux j'ai trouvé deux
+choses.
+
+**La première : O3 épingle déjà cette sortie**
+(`data/repositories/__tests__/abw-plan-champs-perdus-01.test.js`, clause ⑥,
+« la saisie ne part JAMAIS aux tables, et la porte répond "rien n'a changé" »).
+Mais **son harnais pose `v2:read_from = "tables"`** (l.146) et fait **tomber**
+le rapprochement. Or en mode « tables », `wocheAblage.ablegen` appelle
+`tabellenSchreiben` **en premier** : une requête part, **même pour échouer**.
+La trace de S1-planung n'en montre **aucune**. Son build n'était donc pas dans
+ce mode : **son cas est une seconde entrée dans le même défaut**, que le banc
+d'O3 ne couvre pas.
+
+**La seconde, et elle explique la trace entière : le drapeau du backend arrive
+après.** `planungBackend()` (`planung.js:62`) lit
+`localStorage["v2:read_from"]` ; à défaut il déclenche `ladeAppConfigFlag()`,
+qui pose `appConfigGeladen = true` **tout de suite** et remplit `appConfigFlag`
+**dans une promesse**. Le code le dit lui-même, mot pour mot : « asynchrone,
+best-effort — **le défaut reste 'kv' en attendant** », et sur échec
+(`app_config` absente, RLS) « **on reste sur 'kv'** », en silence.
+
+**La fenêtre** : une **écriture** faite avant l'arrivée du drapeau choisit
+`dual`/`kv` → `kv.writeWeek` seul, donc un PATCH `app_state` et **aucun**
+`plan_woche_schreiben` — `ablegen` ne va aux tables que si
+`backend === "tables"`. Une **lecture** faite après, ou après un rechargement où
+le drapeau est là, va aux **tables**, qui n'ont jamais eu la valeur. C'est mot
+pour mot la trace mesurée : 4 PATCH `app_state` à 200, zéro
+`plan_woche_schreiben`, champ vide après rechargement. Et une variante plus
+méchante que la course : si la lecture d'`app_config` échoue, **l'onglet reste
+sur 'kv' toute sa vie** pendant qu'un autre est en 'tables'.
+
+**Trois candidats, et deux lectures les séparent** — aucune ne demande un geste
+d'écran de plus :
+
+1. `localStorage['v2:read_from']` au moment du geste — **absent** → la fenêtre
+   asynchrone est en jeu ; **'tables'** → elle ne l'est pas.
+2. `localStorage['v2:planung:sync_fehler']` — une entrée pour ce tag → la table
+   a été **mise en file** et a échoué (mode dual) ; **vide** → rien n'a jamais
+   été tenté, donc 'kv' ou la sortie `:860`.
+3. le **retour** de la sauvegarde : `gespeichert: false, unveraendert: true`
+   nomme la sortie `:860`.
+
+**Banc 5/5. Et j'ai dû corriger ma propre clause** : sa première version lisait
+`PLAN.slice(i, i + 400)` — **la fenêtre de taille fixe que l'en-tête de ce même
+banc dénonce**. Elle a rougi pour cette raison, et c'était juste. Elle borne
+maintenant le corps par la prochaine déclaration de même indentation.
+
+Je ne corrige toujours pas : l'ordre le dit, et `planung.js` est à O3.
