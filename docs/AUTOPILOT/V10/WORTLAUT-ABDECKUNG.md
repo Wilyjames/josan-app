@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-10-23 21:11.
+Compile le 2026-10-24 01:33.
 
 ## Le compte
 
@@ -220,7 +220,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 42 | LA DÉMO PARTAGÉE, EN LIGNE, BRANCHÉE PAR LE SEUL MASTER. | code+dossier | R25 | 3 | R25 |
 | 43 | LA GRANDE RECETTE FINALE — DES TESTS ULTRA-PUISSANTS, SANS AGENTS. | code | METHODE-v10 | 1 | — |
 | 44 | TOUS LES MODULES : OPTIMISÉS ET RESTRUCTURÉS. | code | METHODE-v10 | 6 | — |
-| 45 | UNTERKUNFT, VERSION COMPLÈTE. | code | R13 | 19 | — |
+| 45 | UNTERKUNFT, VERSION COMPLÈTE. | code | R13 | 20 | — |
 | 46 | L'ÜBERZEIT SE RÈGLE PAR MITARBEITER. | code | R4 | 7 | — |
 | 47 | QUATRE CHANTIERS OUVERTS, COMMANDÉS : | code | METHODE-v10 | 9 | — |
 | 48 | LA MISSION EN 28 BLOCS — LA MÉTHODE DEVIENT LOI. | Revier seul | METHODE-v10 | 0 | — |
