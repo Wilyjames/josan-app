@@ -166,7 +166,15 @@ Retenu : Kraftstoff (tolérance) — à refaire en 1:1, trois fichiers cités av
   avant d'écrire : les sessions cloud y poussent sans arrêt ; en conflit sur `COORDINATION.md`,
   **garde les deux appendices**.
 - Autres arbres utiles : `…/josan-planung` (planung.js), `…/josan-doppel`, `…/josan-kraftstoff`.
-- **Scripts de pose et de sonde** (copiés dans le dépôt, c'est ta boîte à outils) :
+- **Scripts GÉNÉRIQUES, à préférer** (la tête est un argument, rien n'est câblé) :
+  `pose-train.ps1 <tête> staging|beide`, `pose-migrations.mjs <tête> staging|produktion [manifeste…]`
+  (sans liste : toutes celles qui manquent au registre ; une migration déjà au registre est
+  sautée et dite ; `create index concurrently` refusé), `pose-notify-gen.ps1 <tête> staging|produktion`.
+  **TRAIN 4 : tête `9064acfa3`** sur `sim5/train-4-compo` (le rouge `kontrollen` venait du
+  décalage de lignes de mon commit `9d0963d99` ; régénéré PAR L'OUTIL `recale-un-passage.mjs`,
+  8 remaps sur 8, point fixe en 2 passes, `kontrollen.test.js` 9/9). Suite complète relancée
+  sous serrure le 23.10 à ~07 h 30 UTC, environ 1 h 05.
+- **Scripts de la pose du train 3** (câblés sur `46f89d200`, gardés comme preuve) :
   `docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/TRAIN-3/pose/`
   — `pose-train3.ps1 staging|beide`, `pose-migrations-train3.mjs staging|produktion`,
   `pose-notify.ps1 staging|produktion`, `sonde-apres-pose-prod.mjs`, `sonde-staging-sante.mjs`.
