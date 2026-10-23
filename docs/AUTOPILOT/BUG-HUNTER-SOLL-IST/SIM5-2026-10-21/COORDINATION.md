@@ -3923,3 +3923,55 @@ et le module se charge), `ROUTAGE.jsonl` et `COORDINATION.md` (**union**).
 pas de registre — j'avais cherché `etat/` à la racine — et mes deux rendus
 `0c3febb74` et `efddc1ea9` ne l'ont donc pas écrit sur le moment. Le registre
 vit dans ce dossier. Les trois entrées ci-dessus le rattrapent.
+
+## O1 · 23.10 — BANC 1928 DURCI : S1-BUREAU AVAIT RAISON, MON BANC NE LISAIT QUE DES MOTS
+
+### La trouvaille, vérifiée sur ma base avant d'agir
+
+S1-bureau a relu `8494f64af` (`af3b50d22`, sur `kampagne`) et trouvé que mon
+banc du miroir **ne vérifie que des sous-chaînes, pas l'ORDRE ni la GARDE** :
+« un geste rendu inconditionnel passerait vert ». **C'est exact, et je l'ai
+prouvé** avant de réparer — en posant le faux geste exact qu'il décrit : sortir
+`schreibMarkeVergessen(key)` de son `if` et laisser le mot `istVerweigert(e)`
+ailleurs sur la ligne. Mes clauses ⑨ et ⑩ cherchaient
+`schreibMarkeVergessen(key)`, `frischLesen.current({key})` et
+`istVerweigert(e)` comme **mots** : les trois sont encore là, donc vert.
+
+**Ce que ce trou coûtait, concrètement** : un TUNNEL n'est pas un refus. Oublier
+la marque d'un tunnel efface de l'écran une saisie qui **n'est pas perdue** —
+c'est exactement ce que ma clause ⑩ prétendait garder, et elle ne le gardait pas.
+
+### Le remède : lire la structure, pas les mots
+
+Deux clauses neuves, **test seul, `App.jsx` intouché** :
+
+* **⑪** une aide `gardesAutour(src, cible)` apparie les **parenthèses** pour
+  lire la condition puis les **accolades** pour lire le corps (ou s'arrête au
+  `;` quand le `if` n'a pas d'accolade), et rend les conditions de tous les `if`
+  dont le corps contient la position visée. Sept faits vérifiés : l'ordre
+  (journal → la phrase → l'oubli → la sortie), la phrase **sous**
+  `!istProjektion(key)` **et** `!e?.bereitsGemeldet`, l'oubli **sous**
+  `istVerweigert(e)` **et** `!istProjektion(key)`, la relecture ciblée **sous**
+  le refus, et **un seul** oubli dans la branche. Un geste sorti de son `if`
+  n'a plus aucune garde autour de lui.
+* **⑫** le détecteur doit savoir **refuser** : la clause lui soumet **trois faux
+  gestes** construits par mutation de la vraie ligne (l'oubli rendu
+  inconditionnel ; la phrase privée de `!istProjektion(key)` donc une projection
+  parlerait ; la phrase privée de `!e?.bereitsGemeldet` donc le refus serait dit
+  deux fois) et exige qu'il les rejette — puis qu'il **dise oui à la vraie**,
+  sinon il refuserait tout, ce qui ne prouverait rien non plus. Chaque mutation
+  vérifie d'abord **qu'elle s'est appliquée**.
+
+`⑨` et `⑩` gardent leur rôle (la présence des deux actes) et portent désormais
+la réserve en clair : sans `⑪`, un geste inconditionnel passerait ici.
+
+### La preuve de bout en bout
+
+Pas seulement dans le banc : j'ai **réellement** rendu `App.jsx:1928`
+inconditionnel, lancé le banc, et obtenu **⑪ et ⑫ rouges** — **les douze autres
+clauses restant vertes**, qui est précisément le point de S1-bureau. Puis
+restauré : `md5` identique avant/après, `git diff` vide sur `App.jsx`.
+
+Gardes : `App.jsx` **non modifié** ; mes huit bancs
+`14 · 10 · 9 · 5 · 8 · 6 · 7 · 14` ; eslint muet ; `i18n.coverage` 10/10 ; gate
+sweep **4267 grün · rot 0 · ohne 3257 · ohneTor 68**.

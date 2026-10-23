@@ -3,7 +3,7 @@
  "titre": "la coque",
  "modele": "claude-opus-5",
  "branche": "sim5/korrektur-o1",
- "maj_le": "2026-10-23 (07h25) · O1",
+ "maj_le": "2026-10-23 (07h40) · O1",
  "etat": "DEUX LOTS RENDUS ET POUSSES, PLUS LA FICHE T4. 0c3febb74 : les TREIZE ecritures du plan visent l identite de la semaine (mon « deux » etait un sous-comptage de mon propre cliquet ; le lot B avait raison trois fois, et 0 trouvaille a sa relecture 8e5bd0fc3). efddc1ea9 : la saisie groupee d adresses n annonce et ne ferme qu APRES le verdict, et sa mutation part par id sur une lecture fraiche — le second defaut, celui qui faisait disparaitre un salarie ajoute pendant la saisie, n etait pas dans la decision. FICHE-T4-O1.md : les dix commits ordonnes, les lignes d App.jsx, les fichiers neufs et les coutures MESUREES branche par branche.",
  "base": {
   "branche": "sim5/korrektur-o1",
@@ -147,7 +147,7 @@
   "lignes": "AuthGate.jsx, App.jsx, NavFaden.jsx et schale/gruppen.js gardent leur compte de lignes exact a chaque geste (numstat n pour n). gruppen.js est le premier de mes fichiers cite par le LAUF 4 par un numero de ligne INTERIEUR a une fonction (zeile 98, einheit gruppenSchreiben) : le compte de lignes ne suffisait pas, il a fallu que la l.98 porte encore l'ACTE cite.",
   "interdits": "aucun skip, aucun todo, aucune assertion affaiblie, aucun timeout hausse, aucun oracle ni registre regenere, aucune exemption du Gate Sweep, aucune migration, aucun compte staging, aucun navigateur, aucun deploiement"
  },
- "prochaine_action_exacte": "Fiche T4 rendue. En attente du prochain pas de la coordination. Ouverts chez d autres : AdressenErfassen (O3), befundAnsicht von/bis/thema (O3, ma moitie App.jsx:11014 attend), l ecart restant du conflit Schulung (O3), FAKTEN-NACHFASSEN-ANKER (O6), preuve d ecran A4/SAP (S1-bureau), TORWACHE-LES-DEUX-NOMS-RESTENT-ALLEMANDS (Istzeiten).",
+ "prochaine_action_exacte": "Fiche T4 et banc 1928 durci rendus. En attente du prochain pas. Ouverts chez d autres : AdressenErfassen (O3), befundAnsicht von/bis/thema (O3), l ecart Schulung (O3), FAKTEN-NACHFASSEN-ANKER (O6), preuve d ecran A4/SAP (S1-bureau), TORWACHE (Istzeiten). Et la couture App.jsx:14347 avec integration-batch-b attend une decision de la coordination.",
  "session": "SESSION CLOUD (la premiere d'O1 en cloud, ouverte apres que Wilfrid a autorise le cloud le 22.10 vers 13 h 20). La session LOCALE d'O1 avait rendu le lot X12/X14 le matin ; ce qui suit est un lot NEUF, sur la meme branche, fondu sur origin/sim5/kampagne.",
  "lot_x04_cloud_22_10": {
   "abw": "ABW-X04-LOHNMONAT-LO-SETZEN",
@@ -1058,5 +1058,16 @@
   "coutures_par_union": "src/i18n.auto.js (istzeiten et integration ajoutent aux MEMES cinq fins de bloc) puis compte symetrique sur les cinq langues et le module se charge ; ROUTAGE.jsonl ; COORDINATION.md",
   "mon_erreur_rattrapee": "j avais cru que ce depot n avait pas de registre (j avais cherche etat/ a la racine) : 0c3febb74 et efddc1ea9 ne l ont pas ecrit sur le moment. Rattrape par trois entrees de COORDINATION.md et celles-ci.",
   "styles_js": "n est plus mon perimetre (passe a O8 le 22.10, CONSIGNES §0 bis n°6) ; mon seul geste dessus est la reparation 1:1 de ma propre insertion afd66bc1a, a relire avec O8 s il a travaille le fichier"
+ },
+ "banc_1928_durci_23_10": {
+  "origine": "trouvaille de S1-bureau sur MON banc (af3b50d22, relecture de 8494f64af sur kampagne)",
+  "sa_trouvaille": "le banc ne verifiait que des sous-chaines, pas l ORDRE ni la GARDE : un geste rendu inconditionnel passerait vert",
+  "verdict": "VRAIE, et prouvee avant d agir : j ai pose le faux geste exact (schreibMarkeVergessen sorti de son if, le mot istVerweigert laisse ailleurs) et mes clauses ⑨/⑩ restaient VERTES",
+  "ce_que_ca_coutait": "un TUNNEL n est pas un refus ; oublier la marque d un tunnel efface de l ecran une saisie qui n est PAS perdue — exactement ce que ma clause ⑩ pretendait garder, et elle ne le gardait pas",
+  "remede": "⑪ structure (gardesAutour apparie parentheses puis accolades, rend les conditions des if dont le CORPS contient la position ; sept faits : ordre, phrase sous !istProjektion ET !bereitsGemeldet, oubli sous istVerweigert ET !istProjektion, relecture sous le refus, un seul oubli) ; ⑫ le detecteur doit REFUSER trois faux gestes puis dire oui a la vraie ; chaque mutation verifie d abord qu elle s est appliquee",
+  "⑨_⑩": "gardent leur role (presence des deux actes) et portent la reserve en clair : sans ⑪, un geste inconditionnel passerait",
+  "preuve_de_bout_en_bout": "App.jsx:1928 REELLEMENT rendu inconditionnel : ⑪ et ⑫ rouges, les douze autres vertes. Restaure, md5 identique avant/apres, git diff vide.",
+  "app_jsx": "NON MODIFIE (test seul, comme demande)",
+  "gardes": "bancs 14·10·9·5·8·6·7·14 ; eslint muet ; i18n.coverage 10/10 ; gate sweep 4267·0·3257·68"
  }
 }
