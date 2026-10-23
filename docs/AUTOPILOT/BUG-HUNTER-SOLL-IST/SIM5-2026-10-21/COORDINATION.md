@@ -4286,3 +4286,40 @@ connexion ouverte** cette passe. Je reste en veille (prochains signaux :
 fin de saisie de S1-ma, pose du train 4).
 
 Chemins : `scripts/sim5/doctrine-istzeit-fehlt-preuve.mjs`, `etat/Lohn.json`.
+
+## 23.10, 03h34 UTC — Lohn : jour de Schulung en paie — mesuré 55016c9d0
+
+Lecture de code seule (aucune connexion), comme demandé : `nachweis.js`
+(10 occurrences de Schulung), `LohnBereich.jsx`, `src/legacy/App.jsx`,
+`src/lib/funktionen.js`, `src/lib/vertrag.js`,
+`src/modules/verwaltung/logic.js`, et le banc du correctif n°469.
+
+**Un jour de Schulung EST payé** : chaque jour ouvré de la plage von-bis
+devient une journée de catégorie « UP » (`funktionen.js` l.193 : `name:
+"Unproduktiv (Schulung)"`), toujours payée quel que soit le Vertragsart
+(règle standard « Urlaub, Feiertag, UP und Büro immer »), au Grundlohn nu,
+via le même mécanisme SINGLE_SOURCE (`kategorienLohn`) que Urlaub/Krank/
+Büro. **Affichage cohérent sur toutes les surfaces Lohn** (Nachweis,
+Lohn-Monat, export, PDF) — toutes partagent la même fonction
+`kategorienAusDaten`, aucune surface oubliée.
+
+**Un trou précis trouvé, code-confirmé** : `nachweis.js:1183` —
+`+s.stundenProTag || stundenProTag`. L'opérateur `||` traite `0` comme
+faux : un `stundenProTag` **explicitement à 0** (valeur LÉGALE, validée
+par `schulungFehler` et par le propre banc du correctif n°469, test ③)
+retombe silencieusement sur le défaut 8h au lieu de payer 0. Le test ④ du
+même banc ne vérifie que 1,5h et « absent » (→8h) — jamais le cas 0 à
+l'étape paie, alors que le test ③ du même fichier prouve que 0 est une
+entrée délibérément permise. **Scénario concret** : un Lohn-Manager ou la
+Verwaltung saisit une Schulung à 0h (session facultative, formation
+annulée mais conservée pour dossier...) — le Mitarbeiter est quand même
+payé 8h d'UP ce jour-là.
+
+**Candidat de code nommé, pas posé comme ABW** — mesure de code seule, pas
+de preuve à l'écran (discipline maintenue). Correctif suggéré (non
+appliqué) : reprendre le même motif que `repository.js:1798`, qui distingue
+déjà correctement « absent/vide » de « 0 explicite ».
+
+Chemin : `ist/schulung-en-paie-mesure-lohn.json`.
+
+**Lohn : jour de Schulung en paie — mesuré 55016c9d0.**
