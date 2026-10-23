@@ -3992,3 +3992,51 @@ Preuve complete : evidence/MESURE-B-E-ABW-PLAN-CHAMPS-PERDUS-01/mesure-b-e-2026-
 cadres, aucune liste de personnes). Deconnecte, etat reecrit.
 
 **S1-planung : (b)(e) rendu.**
+
+## 23.10, 02h11 UTC — Lohn : créneau rendu (4e et dernier avant la production du train 2)
+
+Créneau légitime vérifié (git fetch/log : « S1-planung : (b)(e) rendu »
+bien fondu dans `sim5/kampagne`, commit `15b46cc15`). Connexion réelle
+`p-rolle-lohn`, **02h03:58 → 02h04:30 UTC** (~32 s), build_servi
+**`index-6_SYAMZ3.js`** confirmé == build attendu après la pose du train 2.
+
+Les deux bugs d'outil du créneau précédent (sélecteur Mitarbeiter, lecture
+clause 143) sont **confirmés corrigés** : 5/5 sujets lus avec succès cette
+fois, aucune erreur.
+
+**Clause 143 (a)** : PASS. Grundlohn (Std.) d'Elena Beispiel (M05) = 20 sur
+`/loehne`, conforme au `buero_rate_cents=2000` de la fixture. Aucune
+capture produite (boundingBox() de la ligne a rendu null malgré une
+lecture `.value` réussie via `evaluate` — pas de risque §7, aucune image =
+aucun risque).
+
+**Preuve ÜZ / ABW-LOHN-UEZ-01** : conclusion enfin fiable (contrairement au
+tour précédent, qui était un échec d'outil, pas un constat) —
+AUCUNE_INSTANCE_TROUVEE, les 5/5 sujets lus ont chacun exactement 1 ligne
+journalière sur leur Nachweis d'octobre, aucune >8h. Toujours pas de
+verdict PASS/FAILED possible, mais cette fois la lecture elle-même est
+validée.
+
+**A17 (paie au centime M01-M05)** : lecture brute = les 5/5 sujets
+affichent **exactement 0,00 €** de Lohnkosten-Gesamt contre un recalcul
+indépendant (SOLL-RECALCUL.json, checkpoint BASE) de 144 à 184 € chacun.
+Le script a écrit automatiquement `ECART_ABW-LOHN-A17-CENTIME-01`, **mais
+je ne pose PAS cet écart comme confirmé** : l'uniformité parfaite à
+exactement zéro sur 5 sujets indépendants est un signal fort d'une cause
+systémique (donnée manquante/pas repeuplée côté Baustelle/Schicht
+d'octobre, ou oracle SOLL-RECALCUL.json devenu stale par rapport à l'état
+réel après les multiples remaniements de la journée — cf. Baustelle G
+recréée 3 fois avec un doublon découvert) plutôt que 5 erreurs de calcul
+indépendantes. **Remonté comme CANDIDAT à réconcilier, pas comme ABW
+posé.** Il manque : le contenu brut (Std., Baustelle) de l'unique ligne
+journalière de chaque sujet, et une vérification indépendante de l'état
+actuel des Baustellen/Schichten d'octobre avant de comparer à l'oracle.
+
+Chemins : `docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/ist/paie-uez-a17-clause143-creneau-lohn-3.json`
+(détail complet, 3 hypothèses classées par plausibilité), `evidence/paie-uez-azk/RESULTATS.json`
+(sortie brute du script), `etat/Lohn.json` (état à jour).
+
+**Déconnexion écrite** : contexte `p-rolle-lohn` fermé, aucun navigateur
+résiduel.
+
+**Lohn : créneau rendu.**
