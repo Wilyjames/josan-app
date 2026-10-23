@@ -4048,3 +4048,20 @@ résiduel.
 **Sondes apres pose (lecture) :** staging et production servent `index-6_SYAMZ3.js`, 2 045 881 octets, md5 05689dad3178 = build local de cc61e6dc6, CONFORMES tous deux ; sante production auth/rest/db/realtime ACTIVE_HEALTHY ; 2,7 commit/s, 0 rollback/s ; 12 connexions, 0 requete longue. Les deux mondes servent le meme build, posees depuis c2d14e203 → 9fc703d83 → cc61e6dc6.
 
 **Ce que le train 2 met en ligne :** les trois droits de Wilfrid (QM lit Urlaub ; QM → Tankanfragen encore sans la file, O1 train 3 ; Einsatzleiter lit Stammdaten, ecriture refusee, motif muet → O1), le Wochenplan qui ne perd plus une saisie sans un mot, le retour deja decide dit a l Einsatzleitung (banc), les ecritures muettes qui ne tiennent plus leur cle, l ecriture de semaine allegee (plan_woche en une requete, 1 984 ms a l ecran du staging), la serrure reseau des bancs, les artefacts LAUF 4 au niveau des droits. **Restes connus, routes :** refus muet des Stammdaten (O1), file Tank du QM (O1, train 3), RES-MUET a exercer a l ecran (S1-planung, au prochain creneau), ÜZ sans instance (Lohn cree une journee > 8 h), A17 Lohnkosten a 0,00 € sur le staging (Lohn rapproche ; zero reel = bloquant pour le train 3). Les lignes de mesure rejouent leurs chapitres sur la tete posee ; recharger une fois (Service Worker, 4 min).
+
+## 23.10, 02 h 24 UTC (réel) — Fahrgemeinschaft : prête
+
+Préparation faite sans connexion, sur instruction du coordinateur (3e au
+relais normal, après Material puis Fuhrpark) : `BUILD_ATTENDU` mis à jour
+à `index-6_SYAMZ3.js` (conforme à « POSE FAITE », `0c81b6260`) ; les 6
+scripts du train (`kap13-explore.mjs`, `fg-approfondi.mjs`,
+`fg-balayage-ecrans.mjs`, `fg-balayage-menu.mjs`,
+`fg-fahrzeuge-reprise.mjs`, `fg-s064-reprise.mjs`) relus et vérifiés
+`node --check` OK, aucun ne code en dur l'ancien build ; `b178a247c` relu
+pour le reste à rejouer : S064 (confirmer un vrai besoin de covoiturage,
+Baustelle B / 2026-11-03) puis S065 (créer le trajet B : Cem Muster/M03
+conducteur, Daria Muster/M04 passagère, véhicule SIM5-VB, Baustelle
+« Musterstadt B - imprévus », 2026-11-03), les deux toujours bloqués par
+S028 (chapitre 6) à ce stade — reconfirmé NOT_RUN sur M01-M05 à 02h06 UTC.
+Aucune connexion ouverte. **Fahrgemeinschaft : prête**, j'attends que le
+tour me soit ouvert.
