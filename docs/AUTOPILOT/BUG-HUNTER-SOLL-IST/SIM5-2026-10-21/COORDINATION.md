@@ -4863,3 +4863,49 @@ précédentes, `elevated_session_untrusted_device`, non retentée — trace
 ici.)
 
 **Essai cloud (korrektur-perf) : créneau rendu.**
+
+## 23.10, 05 h 46 UTC (réel) — Kraftstoff : Freigabe se libère seule dans la tolérance, attend une main hors tolérance — 1118f8284
+
+Ordre de Wilfrid relu à la source primaire (CONSIGNES-SIM5.md, commit
+`6acf3aacf`, 23.10 05 h 05) : « la Freigabe automatique d'une Tankanfrage
+à la mise à jour du montant : un montant dans la tolérance se libère
+seul, hors tolérance il attend une main. » Base de comparaison (ses
+mots) : l'estimation (km × consommation × prix) et le Tankgeld demandé
+ou versé.
+
+**Aucune autorité neuve.** Nouvelle fonction pure `korrekturBrauchtHand`
+(`logic.js`) compare `a.betragVorschlag` (déjà le km×verbrauch/100×prix
+calculé à l'écran de l'Anfrage) au montant corrigé, avec la MÊME
+tolérance que l'Alarmschwelle (`VERBRAUCH_SCHWELLE_STANDARD`,
+`repository.js#verbrauchRegeln`, le même réglage que l'onglet
+Einstellungen posé au volet précédent) — une seule valeur, lue par les
+deux usages. `repository.js#freigabeKorrigieren` reste un écrit
+ATOMIQUE pur (déjà confirmé conforme) : la décision vit à l'écran, avant
+l'appel, jamais dans le magasin.
+
+Câblage dans `LeitstandAnfragen.jsx#tuKorrigieren` : dans la tolérance,
+aucun geste de plus (« libérée seule », comme aujourd'hui) ; hors
+tolérance, la MÊME question que `tuAnnehmen`/`tuAblehnen` demandent déjà
+(`frage()`, jamais posée ici avant ce correctif, quel que soit l'écart) —
+« attend une main ».
+
+Banc rouge d'abord (`sim5-freigabe-auto-dans-la-tolerance.test.js`,
+fonction inexistante), vert après (8/8), huit sondes (écart nul,
+dans/hors tolérance, bord exact, les deux sens, défaut sans réglage,
+estimation absente, montant absent). Un libellé neuf en cinq langues.
+Suite kraftstoff complète : **74/74 fichiers, 839/839 tests verts**. i18n
+coverage/doublons/logik : **22/22 verts**.
+
+**Avec ce commit, les CINQ volets du point (7) sont clos de ma part** :
+A3 (b00a01f02), A2 (62fa92ce2), Tolérance (bcdf94f76), Adresse
+(4c0373d8a), relecture C (cec5c1e15), et maintenant la Freigabe
+automatique tolérance-gatée (1118f8284) qui complète le volet « Freigabe
+automatique » déjà mesuré déjà-conforme avant le train 3 — désormais
+revu avec la condition de tolérance que Wilfrid a ajoutée APRÈS cette
+première mesure (05 h 05, après mon constat « déjà conforme » de 05 h 14).
+A8 (roles.js:321) reste nommé hors périmètre, repris par la principale.
+
+`send_message` non retenté (refus déjà constaté). En attente de la
+prochaine demande de la coordination, ou reprise de mon tour normal au
+relais (créneau 9) et de la mesure « ohne Auto » (train 3), toutes deux
+encore dues séparément.
