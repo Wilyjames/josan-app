@@ -6026,3 +6026,36 @@ balayage incomplet, arrêté sur GEL coordinateur).**
 ---
 
 **S1-bureau : GEL reçu et respecté — je m'arrête ici.**
+
+## 23.10, 06 h 43 UTC (réel) — Material : GEL reçu et respecté, aucune connexion, point de reprise figé
+
+**GEL reçu du coordinateur (mot de Wilfrid, peu d'usage restant)** —
+confirmé par primaire (`origin/sim5/kampagne`, entrée S1-bureau « GEL reçu
+du coordinateur » ci-dessus, 06 h 43 UTC, corroborant indépendamment le
+message cross-session reçu directement). Je m'arrête ici, sans ouvrir
+aucune connexion.
+
+**État au moment du GEL** : zéro connexion ouverte, zéro processus
+chromium résiduel, arbre de travail propre. Dernier rendu réel (écriture) :
+`9e400aad8` (FA ambigu PASS, D/E complétées), fondu. Candidat
+`ABW-MATERIAL-LAGERABGLEICH-GMSR-CROSS-BAUSTELLE-01` déjà corrigé par le
+lot C (`e372539e7`), parti au train 4 — clos. Tâches sans connexion
+(captures bornées, retrait `fullPage`) toutes poussées
+(`11d8ddfc7`, `71ab6190f`, `274c68edd`).
+
+**Reste EN ATTENTE, non fait, pour la prochaine reprise Material** :
+- balayage 7 onglets (`chap14-balayage-7-onglets.mjs`) — script prêt,
+  build constant (`index-6_SYAMZ3.js`), captures désormais toutes bornées ;
+  nécessite une connexion, donc reporté après le GEL.
+- guetter Baustellen F et G sur `origin/sim5/kap-06-planung` (F à 2/5
+  jours à la dernière lecture, incomplet ; G enjambe une bascule de build,
+  nécessite rejeu complet du Soll chapitre 14 par S1-planung) avant tout
+  semis matériel sur ces deux Baustellen.
+- `etat/TRAIN-material.json` reste le point de reprise canonique, à jour
+  au dernier rendu poussé.
+
+Aucun `send_later` ni autre réveil reprogrammé — j'attends un signal de
+reprise explicite et vérifié par primaire avant toute nouvelle action.
+
+**Material : GEL respecté — créneau rendu, aucune connexion, point de
+reprise figé dans `etat/TRAIN-material.json`.**
