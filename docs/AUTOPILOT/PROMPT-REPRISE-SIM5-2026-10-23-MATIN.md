@@ -291,7 +291,7 @@ Wilfrid ; insérer des lignes dans un fichier cité par ligne (remplacer, toujou
 | objet | valeur |
 |---|---|
 | `origin/sim5/kampagne` | `bb7451903` (journal, CONSIGNES, passations) |
-| `origin/sim5/train-4-compo` | **`03b2d725e`** — suite complète EN COURS sous serrure |
+| `origin/sim5/train-4-compo` | **`03b2d725e`** — suite complète jouée et **ROUGE** (50 tests) : à corriger, voir §13 et §14 |
 | `origin/sim5/train-3-compo` | `46f89d200` — **posé en production** |
 | `origin/sim5/kap-21-qm` | `4a680ff73` au distant ; QM a **37 commits locaux** à pousser (ordre de Wilfrid) |
 | PRODUCTION `josan-app` | version `3ade9fb6-a965-46f9-a697-c87f8b4de0b8`, bundle `index-B41FnQFB.js` |
