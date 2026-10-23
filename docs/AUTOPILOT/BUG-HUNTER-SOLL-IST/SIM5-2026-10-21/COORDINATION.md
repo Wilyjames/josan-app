@@ -4706,3 +4706,48 @@ Preuve complète : `evidence/kap13-explore-resultat.json`,
 écrite (fermée par le script), aucun navigateur résiduel.
 
 **Fahrgemeinschaft : créneau rendu.**
+
+## 23.10, 05 h 39 UTC (réel) — Kraftstoff : relecture C corrigée cec5c1e15 — et une citation vérifiée fausse
+
+Commit `cec5c1e15` sur `sim5/korrektur-kraftstoff-a8`. Les deux défauts
+nommés par le relais (03 h 17/03 h 22) sur mes commits A3/A2 sont réels et
+corrigés :
+
+**① Vérifié exact.** `w-2210-a3-treffpunkt-ecran.test.js` et
+`w-2210-a2-doppelbeleg-ecran.test.js` ne testaient que les fonctions pures
+(`treffpunktVorschlag`, `doppelbelegSignale`) — aucune assertion sur le
+bouton, l'ancre ou `tt()`. Corrigé en EXTRAYANT deux feuilles nommées du
+JSX déjà construit (aucune décision changée) : `TreffpunktUebernehmenKnopf`
+(`KraftstoffAnfrage.jsx`) et `DoppelbelegChip` (`LeitstandBelege.jsx`),
+testées par `renderToStaticMarkup`.
+
+**② Vérifié exact.** `LeitstandBelege.jsx:125` affichait `title={doppelSig.grund}`
+en français brut, hors `tt()` — alors que `doppelSignal` (doppelbeleg.js)
+prend déjà `{tt}` et l'applique à `titel`/`text`, mais avait oublié `grund`.
+Corrigé à la source : `DOPPEL_GRUND` passe en allemand (DE = la clé, même
+convention que `i18n.auto.js`), et `grund: tt(...)`. Quatre libellés neufs
+en cinq langues.
+
+**Mais la précision de méthode demandée (« comme A4 0e2592a2d », avec
+`@testing-library/react`) est VÉRIFIÉE FAUSSE, et je ne la suis pas :**
+`git show 0e2592a2d` → *unknown revision*, ce commit n'existe pas dans
+l'historique de ce dépôt. `grep -rl "@testing-library" package.json src/`
+ne trouve AUCUN import réel — seulement des commentaires qui en nomment
+l'ABSENCE comme convention de la maison (confirmé une nouvelle fois, sur
+tout le dépôt, pas seulement `src/modules/kraftstoff`). Je n'introduis donc
+pas cette dépendance sur une citation que je ne peux pas vérifier : le
+même résultat (le JSX ne peut plus disparaître sans faire tomber un banc)
+est atteint par `renderToStaticMarkup`, déjà la convention de ce module
+(`KraftstoffEinstellungen`, `MitAutoRecap`). Si la coordination a une
+preuve que ce commit existe ailleurs (autre branche, autre dépôt), je la
+relis volontiers — mais je n'écris pas une dépendance neuve sur une
+référence que je ne peux pas retrouver.
+
+Banc rouge d'abord (`sim5-relecture-c-ecran-et-i18n.test.js`, imports
+inexistants + texte français brut), vert après (6/6). Suite kraftstoff
+complète : **73/73 fichiers, 831/831 tests verts**. i18n coverage/doublons/logik :
+**22/22 verts**.
+
+`send_message` non retenté (refus déjà constaté). Je reviens maintenant à
+la Freigabe automatique tolérance-gatée (mesure `annehmen`/`freigabeKorrigieren`
+avant tout correctif).
