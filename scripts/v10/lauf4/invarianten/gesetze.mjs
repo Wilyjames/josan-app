@@ -49,7 +49,7 @@ export const HERKUNFT = Object.freeze({
   diagnose: "src/lib/diagnose.js:54",
   vorschussRest: "src/modules/antraege/timeline.js:240",
   statusFuer: "src/modules/bestaetigung/logic.js:159",
-  weekToRows: "src/data/repositories/planung.js:157 (injecté)",
+  weekToRows: "src/data/repositories/planung.js:227 (injecté)",
 });
 
 /** Lit une semaine avec l'état de `durchfuehrung` du monde posé, puis le

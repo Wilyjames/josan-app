@@ -3882,7 +3882,7 @@ const fpFreigabeLesen = (page) => page.evaluate(({ name, tagRe, marken }) => {
   return { da: true, offen, entschieden };
 }, { name: FP_M01, tagRe: FP_TAG_ANZEIGE, marken: FP_EIGENE_MARKEN });
 
-/** Les Planungs-Fälle ouverts (UnbestaetigtBoard.jsx:536-551) de m01 au
+/** Les Planungs-Fälle ouverts (UnbestaetigtBoard.jsx:550-565) de m01 au
  *  10.10 sur un Kasten « BE-EL2 » : la description est ecrite par la maison
  *  (`abwesenheitFallText`, bestaetigung/absenz.js:40-43), la date en ISO. */
 const fpFallLesen = (page) => page.evaluate(({ name, tag }) => {

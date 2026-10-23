@@ -21,7 +21,7 @@ async function connecte(page, o) {
  *  `{"texte":null}`. Or `texte: null` ne veut PAS dire « la carte est là sans sa
  *  pastille » : il veut dire qu'aucune carte de cet homme sur ce chantier n'est
  *  à l'écran. Les quatre phases (⏳ 🧾 🔍 ✓) se rendent pourtant sur la MÊME
- *  page (LeitstandBelege.jsx:351, `PHASEN_UI.map`) : une carte qui passe en
+ *  page (LeitstandBelege.jsx:375, `PHASEN_UI.map`) : une carte qui passe en
  *  « abgeschlossen » ne quitte pas l'écran. Donc ce n'est pas la carte qui a
  *  bougé, c'est l'ÉCRAN qui n'était plus le bon — et le verdict ne le disait
  *  pas, parce que le lecteur ne rapportait que ce qu'il cherchait.

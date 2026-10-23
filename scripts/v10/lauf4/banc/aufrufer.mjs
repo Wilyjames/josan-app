@@ -774,7 +774,7 @@ async function wocheLesen(tag, basis = false) {
 //  n'attendait pas doit le dire, pas s'écrouler.
 //
 //  LE DÉFAUT DE L'APP, CONSIGNÉ ET NON CORRIGÉ : `writeIndex`
-//  (src/data/repositories/planung.js:124) écrit dans `plan:index` ce qu'on lui
+//  (src/data/repositories/planung.js:194) écrit dans `plan:index` ce qu'on lui
 //  donne, sans regarder si c'est une liste de semaines. Un seul appelant fautif
 //  empoisonne donc tous les lecteurs du plan. Même famille à la ligne 652,
 //  `praesenzSetzen`, qui bâtit sa clef par concaténation : l'instantané porte
@@ -1953,7 +1953,7 @@ export const AUFRUFER = {
   //    ré-appliqué »), mais la façade frappe une clef NEUVE quand l'appelant
   //    n'en donne aucune (l.2330) : sans clef, un second envoi entre comme une
   //    demande neuve. L'écran, lui, garde SA clef dans le brouillon
-  //    (components/KraftstoffAnfrage.jsx:56, localStorage). Le banc fait de
+  //    (components/KraftstoffAnfrage.jsx:63, localStorage). Le banc fait de
   //    même : la clef est celle du GESTE, donc la même au double clic et au
   //    rejeu — c'est ce que le pouce de l'utilisateur présente deux fois.
   "kraftstoffRepository.einreichen": async (eingabe, ctx) => {
@@ -2446,7 +2446,7 @@ export const AUFRUFER = {
 
   // LES TROIS PORTES POSITIONNELLES DU PLAN (13.10.2026). `writeIndex(tags)`,
   // `praesenzSetzen(tag, kasten)` et `praesenzVerlassen(tag)` prennent leurs
-  // arguments UN PAR UN (src/data/repositories/planung.js:124, :931, :967) et
+  // arguments UN PAR UN (src/data/repositories/planung.js:194, :1003, :1039) et
   // passent par `mitWache`, donc ma lecture de signature déclinait et le geste
   // tombait dans le passage par OBJET. Conséquence mesurée : `plan:index` a
   // reçu `{ tags, akteur, drole, rolle, schreibRechte }` au lieu de la liste

@@ -6347,7 +6347,7 @@ export async function liensBerechnen(racine = RACINE) {
   // que rien n'atteint ». Mesuré le 13.10 sur le train 16 : des 14 liens sans
   // appelant, 13 se lisent au chargement de src/modules/dokumentation/repository.js,
   // importé par src/modules/abschluss/repository.js, lui-même importé par six
-  // composants ; le quatorzième, src/data/repositories/planung.js:110
+  // composants ; le quatorzième, src/data/repositories/planung.js:180
   // (leseSyncFehler), n'a qu'UNE occurrence dans tout le dépôt, sa propre
   // définition, donc aucun appelant même par un nom calculé.
   const importeursJsx = (rel) => {
@@ -6826,9 +6826,9 @@ export const RAYES_SIGNES = [
   {
     id: "baustelleCascade.verwaisteBaustellendatenBereinigen>lokal:v2:planung:sync_fehler",
     decision: "coordination du LAUF 4, 13.10.2026 : radiation signée, sur ma mesure du train 16 (84acb413c), revérifiée à la relecture",
-    motif: "code mort : le lecteur de ce lien est leseSyncFehler (src/data/repositories/planung.js:110), dont le nom n'a qu'UNE occurrence dans tout le dépôt, sa propre définition ; aucun appelant par son nom, ni par un nom calculé, ni par une chaîne de caractères, ni dans src/, ni dans scripts/ ; et aucun composant ne charge son module d'une façon qui provoque la lecture",
+    motif: "code mort : le lecteur de ce lien est leseSyncFehler (src/data/repositories/planung.js:180), dont le nom n'a qu'UNE occurrence dans tout le dépôt, sa propre définition ; aucun appelant par son nom, ni par un nom calculé, ni par une chaîne de caractères, ni dans src/, ni dans scripts/ ; et aucun composant ne charge son module d'une façon qui provoque la lecture",
     preuve: [
-      "src/data/repositories/planung.js:110 : « export function leseSyncFehler() », seule occurrence du nom dans le dépôt",
+      "src/data/repositories/planung.js:180 : « export function leseSyncFehler() », seule occurrence du nom dans le dépôt",
       "grep du nom dans src/ et scripts/ : 1 occurrence, la définition elle-même",
       "appelants relevés par la carte des références : 0, dont 0 composant",
     ],

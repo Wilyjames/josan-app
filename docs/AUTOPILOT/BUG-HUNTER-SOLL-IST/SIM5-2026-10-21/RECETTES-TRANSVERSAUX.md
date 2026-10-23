@@ -350,7 +350,7 @@ GRAIN DE LA CONCURRENCE EST LE KASTEN », point ②, et la colonne
 `plan_bloecke.inhalt_hash`, commentee ligne 68 : « le client envoie celle
 qu'il a lue ; plan_woche_schreiben refuse si elle a change pour un Kasten
 que le geste modifie »). Cote client :
-`src/data/repositories/planung.js:456-475` (appel RPC avec `_gelesen`,
+`src/data/repositories/planung.js:526-545` (appel RPC avec `_gelesen`,
 empreinte lue), et `kvKopie` (ligne 484) qui relit la version en cas de refus
 avant de reecrire. D'autres domaines portent le meme principe sous un autre
 nom : `version` dans `src/data/repositories/stammdatenTabellen.js` et
@@ -385,7 +385,7 @@ est exactement le risque que ce transversal cherche : verifier que le refus
 de B est un VRAI refus (code d'erreur nomme, rien ecrit), pas un succes qui se
 contente d'ecraser la derniere ecriture gagnante sans le dire. Deuxieme
 piege, nomme dans le commentaire de `kvKopie`
-(`src/data/repositories/planung.js:477-491`) : un second echec de copie KV
+(`src/data/repositories/planung.js:547-561`) : un second echec de copie KV
 (apres relecture) NE DEFAIT PAS la saisie deja enregistree au serveur, il est
 seulement note au journal de reconciliation ; ne pas confondre un echec de
 MIROIR (la copie KV secondaire) avec un echec de l'ECRITURE PRINCIPALE

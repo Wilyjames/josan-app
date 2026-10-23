@@ -44,7 +44,7 @@
 //  l ETAT du serveur (`serverStand` : heure, fassung, valeur), jamais son
 //  message.
 //
-//  LA DETECTION EST LUE, PAS REFAITE : `istRechtRefus` (planung.js:436), le
+//  LA DETECTION EST LUE, PAS REFAITE : `istRechtRefus` (planung.js:506), le
 //  seul detecteur exporte de ce depot pour « 42501 ou Keine Berechtigung ».
 //  Aucun code HTTP ni code SQL n est ecrit dans App.jsx — clause ⑤. Son
 //  module d origine est la planung ; son corps, lui, ne parle d aucun domaine.

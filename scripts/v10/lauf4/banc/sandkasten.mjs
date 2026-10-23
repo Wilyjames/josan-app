@@ -141,7 +141,7 @@ export async function zustandSetzen(z) {
   const gesaet = await notificationsRepository.meldungenVomTyp(null);
   await notificationsRepository.zurueckziehenAlle(gesaet.map((n) => n.id));
   if (z.meldungen && z.meldungen.length) await notificationsRepository.sendeAlle(kopie(z.meldungen));
-  // LA BASE DE LA FUSION DU PLAN vit hors de MEM (`_basis`, planung.js:640,
+  // LA BASE DE LA FUSION DU PLAN vit hors de MEM (`_basis`, planung.js:710,
   // sans remise à zéro exportée) : la semaine que CETTE page a lue en dernier.
   // Après un essai, elle garderait la semaine du bac à sable, et la fusion
   // suivante prendrait l'état rendu pour une suppression faite par un collègue

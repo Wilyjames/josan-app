@@ -1236,7 +1236,7 @@ describe("LAUF 4 · banc · la typographie d'un libellé et la sévérité d'un 
     // Et une référence de source collée au message ne compte pas dans le message.
     expect(motifPasst("Ein Zeiger braucht ein Ziel",
       "Ein Zeiger braucht ein Ziel (src/modules/ln/repository.js:412)")).toBe(true);
-    expect(typografieNorm("A — B C (planung.js:845)")).toBe("a - b c");
+    expect(typografieNorm("A — B C (planung.js:917)")).toBe("a - b c");
   });
 
   it("② un CODE de refus reste jugé AU CARACTÈRE", async () => {

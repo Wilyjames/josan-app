@@ -3,7 +3,7 @@
 //  GARDIEN : CE BANC EN EST UN, SELON LE MODÈLE DE K14
 //  (src/__tests__/lauf4/befunde-07-morgenfenster-der-woche.test.js).
 //
-//  LA MÉCANIQUE. `rowsToWeek` (src/data/repositories/planung.js:303-324),
+//  LA MÉCANIQUE. `rowsToWeek` (src/data/repositories/planung.js:373-394),
 //  quand une ligne `schichten` n'a pas de sidecar `notiz` v2kv valide (une
 //  ligne écrite hors repository, chemin de SECOURS), reconstruit le lundi
 //  depuis la seule colonne `datum` (l.312-313) :

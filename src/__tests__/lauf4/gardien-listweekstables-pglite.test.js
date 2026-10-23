@@ -6,7 +6,7 @@
 //  faux ». Ce banc joue CE cas précis, selon le modèle de K14 (src/
 //  __tests__/lauf4/befunde-07-morgenfenster-der-woche.test.js).
 //
-//  LA MÉCANIQUE (src/data/repositories/planung.js:517, listWeeksTables) :
+//  LA MÉCANIQUE (src/data/repositories/planung.js:587, listWeeksTables) :
 //    select tag, monday from plan_wochen
 //      where kopf is not null and deleted_at is null
 //      order by monday ascending

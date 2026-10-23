@@ -20,7 +20,7 @@
 //       SCHNAPPSCHUSS-BANC-<jour>.json des clefs du monde à la fin du jour.
 //
 //  LE CHEMIN. En MEM, l'app suit le chemin de l'objet KV : `planungBackend()`
-//  rend « kv » dès que DEMO est vrai (src/data/repositories/planung.js:63,
+//  rend « kv » dès que DEMO est vrai (src/data/repositories/planung.js:91,
 //  annoncé ligne 21 : « En mode DÉMO : toujours 'kv' »), et la cloche suit le
 //  backend « demo ». Chaque ligne de preuve porte les deux noms MESURÉS au
 //  moment du geste (`pfad`) : le banc ne prouve rien du chemin des tables.

@@ -46,7 +46,7 @@ const AUS_DREHBUCH = SCHREIBEN ? LAUF4_DIR : join(TMP, "drehbuch");
 const BEFUNDE = {
   // La pose d'une Schicht n'écrit aucune ligne d'acte : la trace « schicht_zugewiesen »
   // est écrite par l'écran (src/legacy/App.jsx:9518), pas par la porte ; le Gate Sweep
-  // dit AUDIT vert sur la foi de la trace de fusion (src/data/repositories/planung.js:845).
+  // dit AUDIT vert sur la foi de la trace de fusion (src/data/repositories/planung.js:917).
   //
   // 12.10.2026 — CE CONSTAT NE SE MESURAIT PLUS SUR LE BON GESTE. Depuis que
   // l'essai AUDIT se déclare injouable quand la porte n'a RIEN écrit

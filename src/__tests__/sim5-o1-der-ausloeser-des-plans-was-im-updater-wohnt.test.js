@@ -9,7 +9,7 @@
 //   · `sync_fehler` vide, et AUCUN `plan_woche_lesen` dans la fenetre du
 //     geste alors que la meme RPC marche 11 fois au chargement. Or la porte
 //     fusionnante RELIT le serveur avant d ecrire : pas de lecture = la porte
-//     n a jamais tourne. Donc la sortie `unveraendert` (planung.js:860) n a
+//     n a jamais tourne. Donc la sortie `unveraendert` (planung.js:932) n a
 //     pas pu etre prise non plus (ma premiere cause : ECARTEE).
 //  La rupture est donc STRICTEMENT EN AMONT de `schreiben(tag, w)`.
 //
