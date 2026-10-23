@@ -437,3 +437,19 @@ consignes ne peuvent pas être vraies ensemble. À trancher par la coordination
 Et une question que je ne tranche pas : **aucun script de `scripts/v10/` n'écrit
 `src/diagnose/gate-sweep.json`** ; `gate-sweep.mjs` n'imprime qu'un résumé. Qui
 le régénère ?
+
+### Question des artefacts : TRANCHÉE par la coordination (23.10, 01 h 06)
+
+« Les 6 rouges de `liens.mjs` (portes absentes du Gate Sweep) viennent
+d'artefacts périmés. C'est la passe unique de la chaîne, que je joue au train,
+qui les régénère. Ne les régénère pas pour les pousser, ne passe pas plus de
+temps dessus. »
+
+Donc : la tension que j'avais nommée (bancs exigeant que les artefacts égalent
+le générateur / consigne de ne rien pousser) est résolue par la passe de train,
+et non par les lots. Les six rouges `kontrollen ①/③/⑦`, `leser-anker-poser ⑬`
+et `liens ⑦/⑧` ne sont PAS à corriger ici. Rien n'est régénéré ni poussé sur
+cette branche. Question close.
+
+Ma question sur l'écrivain de `src/diagnose/gate-sweep.json` tombe avec elle :
+c'est la passe unique du train qui l'écrit.
