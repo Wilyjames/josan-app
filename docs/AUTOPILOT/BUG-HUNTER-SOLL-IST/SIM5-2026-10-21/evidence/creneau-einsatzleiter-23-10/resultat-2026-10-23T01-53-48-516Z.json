@@ -1,0 +1,28 @@
+{
+  "quand": "2026-10-23T01:53:37.644Z",
+  "compte": "p-rolle-einsatzleiter",
+  "menu_charge_apres_reload": true,
+  "build_servi": "index-6_SYAMZ3.js",
+  "a": {
+    "label": "(a) Stammdaten lisibles + ecriture refusee avec motif",
+    "menu_present": true,
+    "sujets_jeu_visibles": [
+      "Alice Muster",
+      "Benoit Muster",
+      "Cem Muster",
+      "Daria Muster",
+      "Elena Beispiel"
+    ],
+    "lecture_ok": true,
+    "verdict_lecture": "Lecture confirmee : Alice Muster, Benoit Muster, Cem Muster, Daria Muster, Elena Beispiel visibles.",
+    "ligne_sujet_trouvee": false,
+    "verdict_ecriture": "Ligne du sujet du jeu non cliquable (selecteur non trouve) -- fiche non ouverte, aucun geste d'ecriture tente."
+  },
+  "c": {
+    "label": "(c) RES-MUET sur UnbestaetigtBoard",
+    "menu_present": true,
+    "nb_entschieden": 1,
+    "verdict": "Aucune ligne ENTSCHIEDEN (sur 1 au total) ne porte un sujet du jeu -- aucun geste rejoue (je ne touche pas a une ligne d'un tiers non verifie). RES-MUET non exerce ce passage, blanc honnete, pas invente."
+  },
+  "verdict_global": "cf. r.a et r.c"
+}

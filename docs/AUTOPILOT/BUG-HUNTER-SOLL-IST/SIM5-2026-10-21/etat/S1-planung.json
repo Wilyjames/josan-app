@@ -1,4 +1,12 @@
 {
+  "CRENEAU_02h00_UTC_23_10_mesure_b_e_train2": {
+    "build_servi": "index-6_SYAMZ3.js (train 2 confirme vert)",
+    "geste": "KW45, Baustelle D (fixture, aucun sujet/MA nomme), edition kasten-pnr bi=16, SIM-D -> SIM-D-mesure-1792720838704",
+    "e_delai": "POST /rest/v1/rpc/plan_woche_schreiben, statut 200, 1984 ms -- sous 8s, PASS",
+    "b_perte_muette": "aucun mot persistant kv_kopie_misslungen necessaire -- ecriture reussie du premier coup, valeur identique immediatement ET apres rechargement complet (tient_apres_reload: true)",
+    "preuve": "evidence/MESURE-B-E-ABW-PLAN-CHAMPS-PERDUS-01/mesure-b-e-2026-10-23T02-00-49-664Z.json",
+    "rendu": "S1-planung : (b)(e) rendu, COORDINATION.md 02h00 UTC 23.10"
+  },
   "CRENEAU_21h09_21h17_UTC_chapitre6_G_doublon_Do_A15_A16": {
     "build_servi": "index-Bm9QYjqY.js (train 2 index-6_SYAMZ3.js PAS encore pose -- (b)/(e) non mesures ce tour)",
     "G_cartographie_debut_creneau": "2/5 jours seulement (Mo bi=32, Mi bi=33) -- Di/Do/Fr jamais reellement persistes malgre 5 tentatives du 22.10 matin (13h27-13h38 UTC), toutes avec n_lignes_portant_ce_jour=0 a LEUR PROPRE relecture (mon entree anterieure 'G ecrite sur les 5 jours, nom_apres confirme' se fiait au mauvais signal).",
