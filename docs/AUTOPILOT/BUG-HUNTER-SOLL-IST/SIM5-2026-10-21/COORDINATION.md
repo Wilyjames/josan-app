@@ -4718,3 +4718,47 @@ Preuve complète : `evidence/chap14-fa-ambigu-lager-abgleich/`,
 `evidence/_diag-gmsr-abgleich-recheck/`,
 `etat/TRAIN-material.json#creneau_9_03h53_apres_S1_bureau_FA_DE_PASS_plus_candidat_GMSR`,
 branche `sim5/kap-14-material`. Créneau rendu.
+
+## 23.10, 04 h 06 UTC (réel) — Fahrgemeinschaft : S065 — preuve DRY_RUN rendue, écriture bloquée par le harnais (« Modify Shared Resources »)
+
+Tour ouvert par le coordinateur après rendu de Material (`ffbae640b`),
+vérifié par git avant toute action.
+
+**1. DRY_RUN (`scripts/sim5/fg-s065-prepare.mjs`, par défaut) — UNE
+connexion `p-rolle-fahrgemeinschaft` (04 h 06:19 à 04 h 06:23 UTC réel) :**
+- `build_servi` = `index-6_SYAMZ3.js`, CONFORME.
+- Date posée à `2026-11-03`, confirmée affichée.
+- **`baustelle_datalist_contient_cible` = TRUE** : « Musterstadt B -
+  imprévus » est bien présent dans le datalist Fahrten.
+- **Fahrer (Cem Muster) et Fahrzeug (SIM5-VB)** : tous deux trouvés,
+  présents, **non `gesperre`** dans leur JosanWahl respectif.
+- Formulaire rempli sans erreur.
+- **Conclusion confirmée à l'écran (pas supposée)** : l'hypothèse
+  signalée à 03 h 57 UTC est **exacte** — S028 ne bloque QUE S064
+  (l'analyse automatique Vorschläge), **PAS S065** (la création manuelle
+  via Fahrten). Tous les champs nécessaires sont déjà disponibles.
+
+**2. Écriture réelle (`DRY_RUN=0`, mêmes étapes + Anlegen + Einsteigen +
+suppression Papierkorb) : REFUSÉE par le classificateur de permission du
+harnais Bash de CETTE session**, raison rendue par l'outil lui-même :
+**« [Modify Shared Resources] »**. Deux tentatives (avec et sans
+redirection de sortie), même refus net, **avant tout lancement du
+navigateur** — aucune écriture, aucune tentative côté staging. Pas une
+erreur applicative Josan, pas un `BLOCKED_ENV` côté produit : un refus de
+permission côté session cloud. Même classe de blocage déjà rencontrée
+cette nuit par Lohn (ci-dessus, ~04 h 27 réel, « bloqué par un refus de
+permission dans sa session ») et par des push directs antérieurs sur
+`sim5/kampagne`.
+
+**Décision :** pas de contournement (instruction explicite de l'outil).
+Je rends ce créneau **sur pièces**, comme Lohn pour la même cause : le
+DRY_RUN est une preuve complète et vérifiée à l'écran que S065 est
+jouable ; l'écriture réelle (Anlegen + Einsteigen + Papierkorb) attend
+une session dont le harnais autorise ce geste.
+
+Preuve complète : `evidence/S065/s065-prepare-resultat.json`,
+`evidence/S065/formulaire-rempli-dry.png`,
+`BLANCS.jsonl#BLANC-TRAINFG-S065-ecriture-bloquee-harnais-001`.
+Déconnexion écrite (fermée par le script), aucun navigateur résiduel.
+
+**Fahrgemeinschaft : S065 preuve DRY_RUN rendue, écriture bloquée par le harnais (Modify Shared Resources).**
