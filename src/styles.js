@@ -5179,7 +5179,7 @@ input[type=date],input[type=datetime-local],input[type=month],input[type=time]{f
 [data-theme=dark] .inp.korr{background:#26221A}
 @media(max-width:640px){.pj-zahl{margin-left:0;align-items:flex-start;text-align:left}}
 /* Wilfrid 18 h 25 : « toutes les colonnes ou il y a des dates : trop d espace, trop large, grossier » — un champ de date a LA LARGEUR D UNE DATE, jamais celle de sa colonne */
-.datum-feld.inp{width:calc(16ch + 44px);max-width:100%;flex:0 0 auto;font-weight:400;text-transform:none}
+.datum-feld.inp{width:calc(16ch + 45px);max-width:100%;flex:0 0 auto;font-weight:400;text-transform:none}
 .datum-feld.inp.w-text,.datum-feld.inp.grow,.datum-feld.inp.voll{width:100%;flex:1 1 auto}
 .datum-feld.inp.cell,.datum-feld.inp.mini{width:calc(16ch + 36px);min-height:40px}
 .inp.w-datum{width:calc(16ch + 44px)}
@@ -8908,11 +8908,11 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .ckl-tab td{padding:6px 8px;border-bottom:1px solid ${C.lineSoft};color:${C.ink};vertical-align:top}
 .ckl-nr{font-family:${FONT_MONO};color:${C.slate};white-space:nowrap}
 .ckl-num{text-align:right}
-.ckl-ok-sp{width:38px;text-align:center}
-/* LE CARRE VIDE. Il n'a ni contenu, ni etat, ni :checked — seul un humain le
-   remplit, sur le papier, apres avoir regarde. */
+.ckl-ok-sp{width:44px;text-align:center}
+/* LE CARRE (A14, 22.10) : deux etats, et la feuille n'en FABRIQUE aucun — ni
+   :checked, ni content:. Vide, il est celui d'avant, et part au papier. */
 .ckl-box{display:inline-block;width:14px;height:14px;border:1.5px solid ${C.slate2};
- border-radius:3px;background:${C.card}}
+ border-radius:3px;background:${C.card};vertical-align:middle}
 .ckl-block{display:flex;flex-direction:column;gap:6px}
 .ckl-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .ckl-liste li{display:flex;flex-direction:column;gap:2px;border-left:3px solid ${C.line};padding-left:10px}
@@ -21270,5 +21270,50 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
  .plan-toolbar>.btn-ghost{padding-left:8px;padding-right:8px}
 }
 /* ---- fin WORTLAUT 517 ---- */
+
+/* ============================================================
+   == ANKER-A14 == LA CASE OK QUI SE COCHE (.ckl-box-ok, .ckl-box-btn,
+   .ckl-ok-wer, .ckl-ok-zurueck) — 23.10.2026.
+
+   POURQUOI CES CINQ REGLES SONT ICI ET NON DANS LE BLOC .ckl-* DU 29.09.
+   src/styles.js est CITE PAR NUMERO DE LIGNE par LAUF-4 (HERITAGE-LAUF-4.json,
+   PORTE-3, K16V, ANC2/ANC3 : l.11396, 14905, 16623, 16624, 16626, 20207,
+   20606, 20667, 21011). Il est donc sous la regle REMPLACER JAMAIS INSERER.
+   Mon A14 avait INSERE vingt-deux lignes vers 8908 : les neuf citations
+   avaient gliss  et ne designaient plus leur texte. Les regles neuves vivent
+   donc APRES la derniere ligne citee, ou aucune insertion ne deplace rien ;
+   ce que le bloc du 29.09 garde, ce sont des remplacements 1:1 (la largeur de
+   la colonne, un vertical-align, et ce commentaire-ci a nombre de lignes egal).
+
+   LA CASCADE NE CHANGE PAS. Ces cinq regles etaient DEJA les dernieres de leur
+   famille : .ckl-box-ok suivait .ckl-box, et la version sombre suivait
+   [data-theme=dark] .ckl-box. Elles les suivent encore, de plus loin. La seule
+   regle .ckl-* qui vit ailleurs est .ckl .ckl-tab .ckl-ok-sp (trois classes)
+   dans la media query du telephone : sa specificite l'emporte sur .ckl-ok-sp
+   (une classe) quel que soit l'ordre.
+
+   CHARTE 4B : aucune couleur en dur (C.green, C.greenSoft, C.slate, C.amber),
+   aucun !important, la cible de 44 px sur le bouton, le sombre complet. Le
+   banc u3-checkliste-charte-und-sprachen juge ce bloc comme il juge l'autre.
+   ============================================================ */
+/* 23.10.2026 · LA DIGUE (wortlaut-444) — cette regle etait la 136e graisse 900
+   pour un plafond de 135, et la digue ne peut que BAISSER : on ne releve pas un
+   plafond pour y faire entrer sa propre ligne. 800 est la graisse la plus
+   employee de la maison (240 fois) ; sur un glyphe de 14 px la difference ne se
+   voit pas, et le compte redescend a 135. */
+.ckl-box-ok{border-color:${C.green};background:${C.greenSoft};color:${C.green};
+ font-size:var(--fs-xs);font-weight:800;line-height:12px;text-align:center}
+/* LA CIBLE DE 44 PX (charte 4B) vit sur le BOUTON, pas sur le carre : le carre
+   garde la taille du papier, le doigt garde sa cible. Le bouton n'apporte
+   aucune couleur de son cru — un statut ne se lit pas dans la couleur d'un
+   bouton (point 6), il se lit dans le carre. */
+.ckl-box-btn{min-width:44px;min-height:44px;background:none;border:0;padding:0;
+ font-family:inherit;text-align:center;line-height:44px}
+/* QUI A CONTROLE, QUAND, A QUEL TITRE. Et sur un point repris, la trace de la
+   reprise : decocher n'efface pas le passage, il le dit. */
+.ckl-ok-wer{display:block;font-size:var(--fs-xxs);color:${C.slate};overflow-wrap:break-word}
+.ckl-ok-zurueck{color:${C.amber};font-style:italic}
+[data-theme=dark] .ckl-box-ok{background:${C.green};border-color:${C.green};color:${C.greenSoft}}
+/* ---- fin ANKER-A14 ---- */
 
 `;

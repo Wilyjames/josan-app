@@ -1,0 +1,75 @@
+
+ RUN  v4.1.11 /home/user/wt-conf2
+
+ ❯ src/__tests__/lauf4/liens.test.js (11 tests | 2 failed) 127724ms
+     × ⑧ la table de jeu ne nomme que des liens du registre et des gestes qui existent 266ms
+     × ⑨ la table écrite est celle du registre, et celle du Drehbuch quand c'est le même Drehbuch 58ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/lauf4/liens.test.js > LAUF 4 · liens entre modules (Wortlaut 543) > ⑧ la table de jeu ne nomme que des liens du registre et des gestes qui existent
+AssertionError: expected [ …(20) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "2026-11-26|k10-fahrgemeinschaft-refus-einsatz-freigabe#deckung : lien inconnu lien:verwaltungRepository.einsatzFreigabeEntscheiden>kv:state:eventlog",
++   "2026-11-26|k10-lnb-refus-audit-mappe#deckung : lien inconnu lien:auditMappeRepository.anlegen>kv:state:eventlog",
++   "2026-11-26|k10-lnb-refus-qm-freigabe#deckung : lien inconnu lien:qmFreigabeRepository.freigabeErteilen>kv:state:eventlog",
++   "2026-11-26|k10-material-refus-abweichungen-nichtkonformitaetenrepository-schliessen#deckung : lien inconnu lien:nichtkonformitaetenRepository.schliessen>kv:state:eventlog",
++   "2026-11-26|k10-mitarbeiter-refus-antr-sonstigeantraegerepository-checkinbuchen#deckung : lien inconnu lien:sonstigeAntraegeRepository.checkinBuchen>kv:state:eventlog",
++   "2026-11-26|k10-statistiker-refus-nichtkonformitaet-abschluss#deckung : lien inconnu lien:nichtkonformitaetenRepository.schliessen>kv:state:eventlog",
++   "2026-11-26|einsatzleiter|falscher-akteur|koordinationRepository.berichtGelesen#kontrolle : lien inconnu lien:koordinationRepository.berichtGelesen>kv:state:eventlog",
++   "2026-11-26|einsatzleiter|ohne-grund|sonstigeAntraegeRepository.checkinKorrigieren#kontrolle : lien inconnu lien:sonstigeAntraegeRepository.checkinKorrigieren>kv:state:eventlog",
++   "2026-11-26|einsatzleiter|ohne-r2|koordinationRepository.todoOrganisation#kontrolle : lien inconnu lien:koordinationRepository.todoOrganisation>kv:state:eventlog",
++   "2026-11-26|einsatzleiter|ohne-v1|notationRepository.bewertungEinmalig#kontrolle : lien inconnu lien:notationRepository.bewertungEinmalig>kv:state:eventlog",
++   "2026-11-26|einsatzleiter|ohne-v1|notationRepository.puenktlichkeitBuchen#kontrolle : lien inconnu lien:notationRepository.puenktlichkeitBuchen>kv:state:eventlog",
++   "2026-11-26|einsatzleiter|ohne-v1|notationRepository.puenktlichkeitStornieren#kontrolle : lien inconnu lien:notationRepository.puenktlichkeitStornieren>kv:state:eventlog",
++   "2026-11-26|einsatzleiter|passage|bestaetigungRepository.zeileEntfernt#kontrolle : lien inconnu lien:bestaetigungRepository.zeileEntfernt>kv:state:eventlog",
++   "2026-11-26|einsatzleiter|passage|bestaetigungRepository.zuruecknehmen#kontrolle : lien inconnu lien:bestaetigungRepository.zuruecknehmen>kv:state:eventlog",
++   "2026-11-26|einsatzleiter|passage|koordinationRepository.berichtSpeichern#kontrolle : lien inconnu lien:koordinationRepository.berichtSpeichern>kv:state:eventlog",
++   "2026-11-26|einsatzleiter|passage|koordinationRepository.todoOrganisation#kontrolle : lien inconnu lien:koordinationRepository.todoOrganisation>kv:state:eventlog",
++   "2026-11-26|einsatzleiter|passage|notationRepository.bewertungEinmalig#kontrolle : lien inconnu lien:notationRepository.bewertungEinmalig>kv:state:eventlog",
++   "2026-11-26|einsatzleiter|passage|notationRepository.bewertungZuruecknehmen#kontrolle : lien inconnu lien:notationRepository.bewertungZuruecknehmen>kv:state:eventlog",
++   "2026-11-26|einsatzleiter|passage|notationRepository.puenktlichkeitStornieren#kontrolle : lien inconnu lien:notationRepository.puenktlichkeitStornieren>kv:state:eventlog",
++   "2026-11-26|einsatzleiter|passage|rueckRepository.abwesenheitAbgleichen#kontrolle : lien inconnu lien:rueckRepository.abwesenheitAbgleichen>kv:state:eventlog",
++ ]
+
+ ❯ src/__tests__/lauf4/liens.test.js:252:33
+    250|     expect(plan.summe.liensOuverts + plan.summe.liensSansGeste).toBe(r…
+    251|     for (const p of plan.sansGeste) if (!erste.portes[p.porte]) fehler…
+    252|     expect(fehler.slice(0, 20)).toEqual([]);
+       |                                 ^
+    253|   });
+    254|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/__tests__/lauf4/liens.test.js > LAUF 4 · liens entre modules (Wortlaut 543) > ⑨ la table écrite est celle du registre, et celle du Drehbuch quand c'est le même Drehbuch
+AssertionError: table en retard : relancer node scripts/v10/lauf4/liens.mjs --plan: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/__tests__/lauf4/liens.test.js:266:101
+    264|     // code donne. C'est le cas du poseur, juste après sa chaîne.
+    265|     if (ecart.memeReleve) {
+    266|       expect(ecart.identique, "table en retard : relancer node scripts…
+       |                                                                                                     ^
+    267|       return;
+    268|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 470 passed (471)
+      Tests  2 failed | 5866 passed | 2 skipped (5870)
+   Start at  17:48:43
+   Duration  1359.01s (transform 53.54s, setup 218.76s, import 156.29s, tests 879.74s, environment 64ms)
+
+EXIT=1

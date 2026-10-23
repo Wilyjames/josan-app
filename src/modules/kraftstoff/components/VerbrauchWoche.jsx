@@ -164,6 +164,7 @@ export default function VerbrauchWoche({ lt, weeks = [], mitarbeiter = [], preis
                   <th scope="col">{tt("Schätzung")}</th>
                   {w.tage.map((iso, i) => <th key={iso} scope="col" className="kfv-tag">{tt(DAYS_S[i])}</th>)}
                   <th scope="col">{tt("Ausgezahlt (Schicht)")}</th>
+                  <th scope="col" className="kfv-aus" title={tt("Tankgeld für Schichten, bei denen der Einsatzplaner kein Auto angehakt hat")}>{tt("Ausgezahlt (ohne Auto)")}</th>
                   <th scope="col">{tt("Rest")}</th>
                   <th scope="col">{tt("Abweichung")}</th>
                   {FAHRT_MOTIVE.map((m) => <th key={m.id} scope="col" className="kfv-aus">{tt(m.wort)}</th>)}
@@ -180,6 +181,7 @@ export default function VerbrauchWoche({ lt, weeks = [], mitarbeiter = [], preis
                         title={t.offen ? tt(SCHAETZ_WORT.nichtBerechnet) : undefined}>
                         {!t.fahrten ? "" : (t.eur == null ? "?" : euro(t.eur))}</td>))}
                     <td className="tnum">{euro(z.ausgezahlt)}{z.ohnePlan && <span className="kfv-offen">{tt("ohne Fahrt im Plan")}</span>}</td>
+                    <td className="kfv-aus tnum">{z.ohneAuto ? euro(z.ohneAuto) : ""}</td>
                     <td><Rest z={z} /></td>
                     <td className="tnum">
                       {z.abweichungPz == null ? "—" : `${z.abweichungPz > 0 ? "+" : ""}${zahl(z.abweichungPz)} %`}

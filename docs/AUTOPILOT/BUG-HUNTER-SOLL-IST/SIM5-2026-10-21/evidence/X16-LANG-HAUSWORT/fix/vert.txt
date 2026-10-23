@@ -1,0 +1,26 @@
+SIM5 · O4 · ABW-X16-LANG — LE VERT
+====================================================================
+Banc                                        6 /   6
+datencenter  __tests__          33 fichiers / 365 clauses
+verwaltung   __tests__          79 fichiers / 1004 clauses
+lohn         __tests__         161 fichiers / 1751 clauses
+dateien      __tests__          32 fichiers / 395 clauses
+                        (soit 305 fichiers / 3515 clauses)
+i18n.coverage + i18n.doublons              15 /  15
+ESLint (6 fichiers touches)                   propre
+Gate Sweep  673 / 4206 verts / 0 rouge / 3197 sans / 69 sans tor
+            — identique a toutes les lectures de la campagne
+
+Un fichier de mesure (REPRISE-2026-10-01/mesures/k3-datencenter-messung.json)
+a ete reecrit par le passage des bancs : bruit de machine, hors perimetre,
+RENDU tel qu il etait.
+====================================================================
+
+ RUN  v4.1.11 /home/user/josan-app
+
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  19:53:39
+   Duration  9.22s (transform 7.93s, setup 4.25s, import 4.76s, tests 24ms, environment 0ms)
+

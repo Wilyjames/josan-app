@@ -83,11 +83,14 @@ const SPEICHER = readFileSync(new URL("../../../lib/storage.js", import.meta.url
 const BUERO = readFileSync(new URL("../buero.js", import.meta.url), "utf8");
 
 describe("R02 · l'écran du Stundenzettel et la panne de ses sources", () => {
-  it("MESURE — les cinq sources du document passent par une seule requête", () => {
-    for (const k of ["antraege:", "verwaltung:", "merk:", "buero:", "bkonfig:"]) {
+  it("MESURE — les sources du document passent par une seule requête", () => {
+    // 22.10.2026, ordre de Wilfrid (23 h) : les corrections manuelles de l'AZK
+    // (state:azkkorrektur) sont la SIXIÈME source de l'écran — même requête,
+    // même repli, même règle de panne que les cinq autres.
+    for (const k of ["antraege:", "verwaltung:", "merk:", "buero:", "bkonfig:", "azkKorrekturen:"]) {
       expect(VUE, `la requête charge ${k}`).toContain(k);
     }
-    expect(VUE).toContain("q.data || { antraege: [], verwaltung: {}, merk: {}, buero: [], bkonfig: {} }");
+    expect(VUE).toContain("q.data || { antraege: [], verwaltung: {}, merk: {}, buero: [], bkonfig: {}, azkKorrekturen: [] }");
   });
 
   // ──────────────────────────────────────────────────────────

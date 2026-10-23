@@ -1,0 +1,50 @@
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ ❯ src/modules/ln/__tests__/sim5-istzeiten-lnw-ueber-die-karte.test.js (3 tests | 2 failed) 41ms
+     × ① un relevé « ok » écrit par la porte atteint la feuille via `befund` seul 29ms
+     × ② le décompte du Lohn-Manager atteint la feuille — la décision remplace la proposition 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/ln/__tests__/sim5-istzeiten-lnw-ueber-die-karte.test.js > le LNW se branche sur la carte des Befunds (ordre du 22.10, volet 1) > ① un relevé « ok » écrit par la porte atteint la feuille via `befund` seul
+AssertionError: expected '15:00' to be '15:30' // Object.is equality
+
+Expected: "15:30"
+Received: "15:00"
+
+ ❯ src/modules/ln/__tests__/sim5-istzeiten-lnw-ueber-die-karte.test.js:83:19
+     81|       befund: await karteJetzt(), kopf: KOPF }));
+     82|     expect(z.von, "l'heure RÉELLE, pas le plan").toBe("07:00");
+     83|     expect(z.bis).toBe("15:30");
+       |                   ^
+     84|     expect(z.geplant, "plus de marque « geplant » : l'heure est tranch…
+     85|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/modules/ln/__tests__/sim5-istzeiten-lnw-ueber-die-karte.test.js > le LNW se branche sur la carte des Befunds (ordre du 22.10, volet 1) > ② le décompte du Lohn-Manager atteint la feuille — la décision remplace la proposition
+AssertionError: la décision du Lohn-Manager a atteint le papier: expected true to be falsy
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/modules/ln/__tests__/sim5-istzeiten-lnw-ueber-die-karte.test.js:99:74
+     97|     // le décompte porte des MINUTES, pas une plage : les bornes reste…
+     98|     // de la proposition (ici le plan), mais la ligne n'est PLUS « gep…
+     99|     expect(z.geplant, "la décision du Lohn-Manager a atteint le papier…
+       |                                                                          ^
+    100|   });
+    101|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  17:05:24
+   Duration  6.00s (transform 5.14s, setup 3.71s, import 2.08s, tests 41ms, environment 0ms)
+

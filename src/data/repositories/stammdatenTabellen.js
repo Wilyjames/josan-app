@@ -719,7 +719,7 @@ export async function fichenSchreiben(liste) {
   const { data, error } = await supabase.rpc("stammdaten_fiche_schreiben", { p_liste: liste });
   if (error) {
     const e = new Error("stammdaten_fiche_schreiben: " + error.message);
-    if (error.code === "40001" || /fiche_geaendert/.test(error.message || "")) { e.code = "fiche_geaendert"; e.ref = error.details || null; }
+    if (error.code === "PT409" || error.code === "40001" || /fiche_geaendert/.test(error.message || "")) { e.code = "fiche_geaendert"; e.ref = error.details || null; }
     else if (error.code === "42501") e.code = "kein_recht";
     throw e;
   }
@@ -760,7 +760,7 @@ export async function lohnSchreiben(liste) {
   const { data, error } = await supabase.rpc("lohnsatz_schreiben", { p_liste: liste });
   if (error) {
     const e = new Error("lohnsatz_schreiben: " + error.message);
-    if (error.code === "40001" || /satz_geaendert/.test(error.message || "")) { e.code = "satz_geaendert"; e.ref = error.details || null; }
+    if (error.code === "PT409" || error.code === "40001" || /satz_geaendert/.test(error.message || "")) { e.code = "satz_geaendert"; e.ref = error.details || null; }
     else if (error.code === "42501") e.code = "kein_recht";
     throw e;
   }

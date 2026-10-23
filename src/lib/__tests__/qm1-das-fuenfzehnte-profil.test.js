@@ -94,14 +94,14 @@ const VUES = [
   "msgs", "todos", "konto", "showroom",                    // le socle commun
   // 08.10.2026 · clause 396 (lot Q6) : l Audit-Mappe, l outil que Wilfrid lui
   // donne pour « preparer un audit de la DB ». En fin de liste.
-  "auditmappe",
+  "auditmappe", "antr", "abwesenheiten",  // 22.10.2026 · CONSIGNES-SIM5.md §0 bis l.280 (Wilfrid, 23 h 20) : « le profil QM doit avoir acces au anfrage de tank et aux urlaub » — « fuel » y etait deja ; les deux files Urlaub entrent EN FIN DE LISTE (n°156 : allow[0] ne bouge pas). LECTURE seule.
 ];
 
 /** Ce que les quatorze autres avaient AVANT, relevé sur la tête du 01.10 et
  *  figé ici : le nombre de leurs vues et leur écran d'accueil. */
 const AUTRES = {
   master: [63, "datencenter"], chefin: [62, "gfcockpit"], teamleiter: [33, "koord"],
-  einsatzleiter: [32, "cockpit"], unterkunft: [14, "unterkunft"],
+  einsatzleiter: [33, "cockpit"], unterkunft: [14, "unterkunft"],  // 33 et non 32 depuis le §0 bis l.278 (23 h 25) : « le einsatzleiter doit pouvoir voir les stammdaten » — un GAIN, pas une perte.
   fahrgemeinschaft: [16, "fahrgemeinschaft"], statistiker: [17, "rentab"],
   kraftstoff: [23, "fuel"], fuhrpark: [23, "fzliste"], verwaltung: [24, "dokumente"],
   lohn: [20, "lohnauto"], material: [13, "material"], lnb: [13, "ln"],

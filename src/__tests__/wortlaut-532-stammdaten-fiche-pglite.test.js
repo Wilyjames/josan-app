@@ -246,3 +246,38 @@ describe("532 · les Stundenlöhne dans leurs lignes", () => {
     expect(await fehler(lohnSchreiben([{ ref: "sd-anna", art: "grundlohn", satz: 1, alt: 16.5 }], "qualitaetsmanagement"))).toMatch(/Keine Berechtigung/);
   });
 });
+
+// ============================================================
+//  21.10.2026 · LE CPU DE LA PRODUCTION (migration 20261021225500).
+//
+//  Une collision levée en 40001 faisait tourner PostgREST 14 à l'infini :
+//  40001 est serialization_failure, il rejoue la transaction tant qu'elle
+//  échoue, et une vraie collision échoue toujours. ~870 transactions
+//  annulées par seconde, jour et nuit, du 14.10 au 21.10. Le refus garde
+//  son nom et son détail ; seul son code devient PT409 (HTTP 409, pas de
+//  rejeu). Ces essais sont ROUGES sans la migration 20261021225500.
+// ============================================================
+describe("CPU 21.10 · une collision ne lève plus 40001", () => {
+  const CHRIS = { id: "sd-chris-cpu", name: "Chris Muster", funktionen: ["100 SI"] };
+  const codeVon = async (p) => { try { await p; return null; } catch (e) {
+    return { code: e.code, message: String(e.message || e), detail: e.detail ?? null }; } };
+
+  it("⑩ la fiche écrite sur une version périmée : PT409, avec son nom et sa clé", async () => {
+    await schreiben([{ fiche: CHRIS, version: null }]);          // la ligne naît
+    const e = await codeVon(schreiben([{ fiche: { ...CHRIS, tel: "0172 1" }, version: null }]));
+    expect(e, "la collision est refusée").not.toBeNull();
+    expect(e.code, "40001 ferait tourner PostgREST 14 sans fin").toBe("PT409");
+    expect(e.message).toMatch(/fiche_geaendert/);
+    expect(e.detail, "le client lit la clé dans le détail").toBe("sd-chris-cpu");
+  });
+
+  it("⑪ plus une seule fonction de la maison ne lève 40001, et les deux écrivains portent PT409", async () => {
+    const reste = await q("select p.proname from pg_proc p join pg_namespace n on n.oid = p.pronamespace "
+      + "where n.nspname = 'public' and p.prosrc ~ '40001'");
+    expect(reste.map((r) => r.proname)).toEqual([]);
+    const pt = await q("select p.proname, (select count(*) from regexp_matches(p.prosrc, 'PT409', 'g'))::int as n "
+      + "from pg_proc p join pg_namespace n on n.oid = p.pronamespace where n.nspname = 'public' "
+      + "and p.proname in ('stammdaten_fiche_schreiben', 'lohnsatz_schreiben') order by 1");
+    expect(pt).toEqual([{ proname: "lohnsatz_schreiben", n: 2 }, { proname: "stammdaten_fiche_schreiben", n: 1 }]);
+  });
+});

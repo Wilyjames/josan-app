@@ -601,7 +601,10 @@ describe("⑤ deux Nachweise, deux chaînes AZK — et elles ne se touchent pas"
         // (3.367,54 · 3.003,80 · 3.286,61) et non la cible du cahier. Il se
         // resserre sur le seul attendu du §20 ① : le document dit le BRUTTO que
         // la paie verse, et rien d'autre.
-        expect(b.lohnkosten.stdUndZulagen, `${m.id} ${monat} · Lohn → Nachweis`)
+        // 22.10.2026, ordre de Wilfrid : depuis le Stichtag le Brutto porte
+        // AUSSI le plancher de 8 h, que le document nomme (`mindest`) — le
+        // critère ① compte imprimé + plancher.
+        expect(E2(b.lohnkosten.stdUndZulagen + (b.lohnkosten.mindest || 0)), `${m.id} ${monat} · Lohn → Nachweis`)
           .toBe(ORAKEL.lohn_brut_je_mitarbeiter[m.id.toUpperCase()][monat]);
         expect(E2(o.lohnkosten.stdUndZulagen), `${m.id} ${monat} Büro`)
           .toBe(ORAKEL.buero_lohn[monat][m.id.toUpperCase()]);

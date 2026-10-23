@@ -141,7 +141,7 @@ export default function LeitstandZuordnung({ lt, kaesten = [], zuordnung = {}, o
           {(t.status === "offen") &&
             <span>{tt("Keine Baustelle erkannt — bitte manuell zuordnen.")}</span>}
           {t.belegBetrag != null && <span>🧾 {tt("Beleg")}: <b>{euro(t.belegBetrag)}</b></span>}
-          {t.dateiId && <DateiLink dateiId={t.dateiId} name={tt("Beleg-Foto")} />}
+          {(t.dateien && t.dateien.length ? t.dateien : [t.dateiId].filter(Boolean)).map((id, i, all) => <DateiLink key={id} dateiId={id} name={tt("Beleg-Foto") + (all.length > 1 ? " " + (i + 1) : "")} />)}
         </div>
         <div className="kf-lt-akt no-print">
           {t.status === "auto" &&

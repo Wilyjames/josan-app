@@ -4,9 +4,419 @@
  "_note": "Engendré par scripts/v10/lauf4/kontrollen.mjs (lot K4) depuis src/diagnose/gate-sweep.json, src/lib/roles.js et la table FAKTEN. Ne pas éditer à la main : relancer le générateur.",
  "gesten": [
   {
-   "id": "2026-12-01|unterkunft|ohne-g0|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle",
+   "id": "2026-12-01|qm|ohne-g0|nachfassenRepository.nachfassen#kontrolle",
    "tag": "2026-12-01",
    "uhr": "2026-12-01T18:00",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#nachfassenRepository.nachfassen (src/modules/audit/nachfassenRepository.js:97)",
+   "tor": "nachfassenRepository.nachfassen",
+   "torOrt": "src/modules/audit/nachfassenRepository.js:97",
+   "eingabe": {
+    "art": "tankanfrage",
+    "refId": "<id de la Kraftstoff-Anfrage nr 1 de M03, VT2609-B01 Frankfurt (DREHBUCH-14-TAGE.md:57)>",
+    "werkstunden": 48,
+    "grund": ""
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "qmcockpit",
+     "anker": "qmcockpit.nachfassen",
+     "ort": "QM-Übersicht"
+    }
+   ],
+   "kontrollen": [
+    "MISSING REASON"
+   ],
+   "pruefungen": [
+    {
+     "porte": "nachfassenRepository.nachfassen",
+     "kontrolle": "MISSING REASON",
+     "stand": "ohne",
+     "grund": "G0",
+     "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
+     "ergebnis": "ok"
+    }
+   ],
+   "deckt": [
+    "kontrolle:nachfassenRepository.nachfassen|MISSING REASON",
+    "tor:nachfassenRepository.nachfassen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "MISSING REASON (G0) de nachfassenRepository.nachfassen : undefined",
+   "rezept": {
+    "schirm": "qmcockpit",
+    "ankerVorschlag": [
+     "qmcockpit.nachfassen"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachfassenRepository.nachfassen : ansicht « qmcockpit », chemin « QM-Übersicht » ; ancre non trouvée dans le code : « qmcockpit.nachfassen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+   }
+  },
+  {
+   "id": "2026-12-01|qm|passage|nachfassenRepository.nachfassen#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:01",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#nachfassenRepository.nachfassen (src/modules/audit/nachfassenRepository.js:97)",
+   "tor": "nachfassenRepository.nachfassen",
+   "torOrt": "src/modules/audit/nachfassenRepository.js:97",
+   "eingabe": {
+    "art": "tankanfrage",
+    "refId": "<id de la Kraftstoff-Anfrage nr 1 de M03, VT2609-B01 Frankfurt (DREHBUCH-14-TAGE.md:57)>",
+    "werkstunden": 48
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     },
+     {
+      "was": "écritures après la répétition du geste",
+      "wert": 1
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "qmcockpit",
+     "anker": "qmcockpit.nachfassen",
+     "ort": "QM-Übersicht"
+    },
+    {
+     "profil": "qm",
+     "schirm": "verlauf",
+     "anker": "verlauf-zeile",
+     "wert": "qm_nachgefasst"
+    }
+   ],
+   "kontrollen": [
+    "GOOD ACTOR",
+    "DOUBLE CLICK",
+    "IDEMPOTENCE",
+    "AUDIT"
+   ],
+   "pruefungen": [
+    {
+     "porte": "nachfassenRepository.nachfassen",
+     "kontrolle": "GOOD ACTOR",
+     "stand": "gruen",
+     "zeile": "src/modules/audit/nachfassenRepository.js:126",
+     "erwartung": "la porte écrit pour le bon rôle",
+     "ergebnis": "ok"
+    },
+    {
+     "porte": "nachfassenRepository.nachfassen",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "gruen",
+     "zeile": "src/modules/audit/nachfassenRepository.js:110",
+     "erwartung": "deux appels en vol : une seule écriture",
+     "ergebnis": "ok",
+     "zaehlt": "une seule écriture",
+     "gelesen": "le second clic est RECONNU et RENDU sans rien écrire : la garde (nachfassenRepository.js:110) compare le ts du regard relu à celui de la cloche recalculée et rend { wiederholung: true }. Elle teste un CHAMP du regard relu, et non son absence, une absence ne stoppe jamais un rejeu, c'est la polarité que la maison nomme."
+    },
+    {
+     "porte": "nachfassenRepository.nachfassen",
+     "kontrolle": "IDEMPOTENCE",
+     "stand": "gruen",
+     "zeile": "src/modules/audit/nachfassenRepository.js:114",
+     "erwartung": "le geste rejoué ne double rien",
+     "ergebnis": "ok",
+     "gelesen": "la clé est déterministe (qm-nachfass:{art}:{refId}, src/modules/audit/nachfassen.js:70-74) : un même regard sur une même demande occupe TOUJOURS la même case. Un rejeu dans la même seconde rend la pièce déjà posée (wiederholung) ; un regard plus tard REMPLACE le ts, et c'est voulu, « le dernier regard » est un fait qui se met à jour, pas une liste qui s'empile.",
+     "quelle": "src/modules/audit/nachfassenRepository.js:108-118"
+    },
+    {
+     "porte": "nachfassenRepository.nachfassen",
+     "kontrolle": "AUDIT",
+     "stand": "gruen",
+     "zeile": "src/modules/audit/nachfassenRepository.js:117",
+     "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
+     "ergebnis": "ok",
+     "aktion": "qm_nachgefasst",
+     "quelle": "src/modules/audit/nachfassenRepository.js:117"
+    }
+   ],
+   "deckt": [
+    "kontrolle:nachfassenRepository.nachfassen|GOOD ACTOR",
+    "kontrolle:nachfassenRepository.nachfassen|DOUBLE CLICK",
+    "kontrolle:nachfassenRepository.nachfassen|IDEMPOTENCE",
+    "kontrolle:nachfassenRepository.nachfassen|AUDIT",
+    "tor:nachfassenRepository.nachfassen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Qualitätsmanagement : le REGARD du Qualitätsmanagement sur une demande restée sans réponse (magasin state:nachfassen, clé déterministe qm-nachfass:{art}:{refId}) : la porte POSE le regard et REND la cloche à envoyer, elle n'écrit RIEN dans la demande elle-même. Ordre de Wilfrid, 22.10 à 21 h 05 (ses mots : « le qm doit pouvoir nachfassen »), et le domaine dit la limite : « Nachfassen (Erinnerung ohne Entscheidung) » (src/lib/roles.js:1608). Celui qui rappelle ne peut pas répondre à la place de celui qui décide. (nachfassenRepository.nachfassen), passage du geste",
+   "rezept": {
+    "schirm": "qmcockpit",
+    "ankerVorschlag": [
+     "qmcockpit.nachfassen"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachfassenRepository.nachfassen : ansicht « qmcockpit », chemin « QM-Übersicht » ; ancre non trouvée dans le code : « qmcockpit.nachfassen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+   },
+   "nach": [
+    "2026-12-01|qm|ohne-g0|nachfassenRepository.nachfassen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-01|statistiker|falscher-akteur|nachfassenRepository.nachfassen#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:02",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#nachfassenRepository.nachfassen (src/modules/audit/nachfassenRepository.js:97)",
+   "tor": "nachfassenRepository.nachfassen",
+   "torOrt": "src/modules/audit/nachfassenRepository.js:97",
+   "eingabe": {
+    "art": "tankanfrage",
+    "refId": "<id de la Kraftstoff-Anfrage nr 1 de M03, VT2609-B01 Frankfurt (DREHBUCH-14-TAGE.md:57)>",
+    "werkstunden": 48,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nachfassen"
+     },
+     "quelle": "src/modules/audit/nachfassenRepository.js:115"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nachfassen (Erinnerung ohne Entscheidung)“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "qmcockpit",
+     "anker": "qmcockpit.nachfassen",
+     "ort": "QM-Übersicht"
+    }
+   ],
+   "kontrollen": [
+    "WRONG ACTOR"
+   ],
+   "pruefungen": [
+    {
+     "porte": "nachfassenRepository.nachfassen",
+     "kontrolle": "WRONG ACTOR",
+     "stand": "gruen",
+     "zeile": "src/modules/audit/nachfassenRepository.js:126",
+     "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nachfassen (Erinnerung ohne Entscheidung)“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "sieht": false,
+     "bereich": "nachfassen"
+    }
+   ],
+   "deckt": [
+    "kontrolle:nachfassenRepository.nachfassen|WRONG ACTOR",
+    "tor:nachfassenRepository.nachfassen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Jonas Reuter (sans le droit) tente nachfassenRepository.nachfassen : refus, l'action est absente de son écran",
+   "rezept": {
+    "schirm": "qmcockpit",
+    "ankerVorschlag": [
+     "qmcockpit.nachfassen"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachfassenRepository.nachfassen : ansicht « qmcockpit », chemin « QM-Übersicht » ; ancre non trouvée dans le code : « qmcockpit.nachfassen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+   },
+   "nach": [
+    "2026-12-01|qm|passage|nachfassenRepository.nachfassen#kontrolle"
+   ],
+   "kontrollParameter": {
+    "WRONG ACTOR": {
+     "akteur": {
+      "profil": "statistiker"
+     }
+    }
+   }
+  },
+  {
+   "id": "2026-12-01|gf|veraltet|nachfassenRepository.nachfassen#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:03",
+   "akteur": {
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#nachfassenRepository.nachfassen (src/modules/audit/nachfassenRepository.js:97)",
+   "tor": "nachfassenRepository.nachfassen",
+   "torOrt": "src/modules/audit/nachfassenRepository.js:97",
+   "eingabe": {
+    "_zweitesOnglet": {
+     "gelesenVor": "2026-12-01|qm|passage|nachfassenRepository.nachfassen#kontrolle"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "collision du magasin",
+      "wert": "Kollision: state:nachfassen",
+      "quelle": "src/supabase.js:314",
+      "clefQuelle": "src/modules/audit/nachfassenRepository.js:115"
+     },
+     {
+      "was": "état final"
+     }
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "qmcockpit",
+     "anker": "qmcockpit.nachfassen",
+     "ort": "QM-Übersicht"
+    },
+    {
+     "profil": "gf",
+     "schirm": "qmcockpit",
+     "anker": "qmcockpit.nachfassen",
+     "ort": "QM-Übersicht"
+    }
+   ],
+   "kontrollen": [
+    "STALE VERSION/CAS"
+   ],
+   "pruefungen": [
+    {
+     "porte": "nachfassenRepository.nachfassen",
+     "kontrolle": "STALE VERSION/CAS",
+     "stand": "gruen",
+     "zeile": "src/modules/audit/nachfassenRepository.js:115",
+     "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
+     "ergebnis": "ok",
+     "kollision": {
+      "quelle": "src/supabase.js:314",
+      "reprise": "src/lib/storage.js:1538",
+      "motif": "Kollision: state:nachfassen",
+      "clefQuelle": "src/modules/audit/nachfassenRepository.js:115"
+     }
+    }
+   ],
+   "deckt": [
+    "kontrolle:nachfassenRepository.nachfassen|STALE VERSION/CAS",
+    "tor:nachfassenRepository.nachfassen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Bettina Rau, second onglet ouvert avant le passage, écrit nachfassenRepository.nachfassen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "rezept": {
+    "schirm": "qmcockpit",
+    "ankerVorschlag": [
+     "qmcockpit.nachfassen"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachfassenRepository.nachfassen : ansicht « qmcockpit », chemin « QM-Übersicht » ; ancre non trouvée dans le code : « qmcockpit.nachfassen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+   },
+   "nach": [
+    "2026-12-01|qm|passage|nachfassenRepository.nachfassen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-01|qm|ohne-n0|nachfassenRepository.nachfassen#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:04",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#nachfassenRepository.nachfassen (src/modules/audit/nachfassenRepository.js:97)",
+   "tor": "nachfassenRepository.nachfassen",
+   "torOrt": "src/modules/audit/nachfassenRepository.js:97",
+   "eingabe": {
+    "art": "tankanfrage",
+    "refId": "<id de la Kraftstoff-Anfrage nr 1 de M03, VT2609-B01 Frankfurt (DREHBUCH-14-TAGE.md:57)>",
+    "werkstunden": 48
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "qmcockpit",
+     "anker": "qmcockpit.nachfassen",
+     "ort": "QM-Übersicht"
+    }
+   ],
+   "kontrollen": [
+    "NOTIFICATION"
+   ],
+   "pruefungen": [
+    {
+     "porte": "nachfassenRepository.nachfassen",
+     "kontrolle": "NOTIFICATION",
+     "stand": "ohne",
+     "grund": "N0",
+     "bedeutung": "Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar",
+     "ergebnis": "ok"
+    }
+   ],
+   "deckt": [
+    "kontrolle:nachfassenRepository.nachfassen|NOTIFICATION",
+    "tor:nachfassenRepository.nachfassen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "NOTIFICATION (N0) de nachfassenRepository.nachfassen : undefined",
+   "rezept": {
+    "schirm": "qmcockpit",
+    "ankerVorschlag": [
+     "qmcockpit.nachfassen"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachfassenRepository.nachfassen : ansicht « qmcockpit », chemin « QM-Übersicht » ; ancre non trouvée dans le code : « qmcockpit.nachfassen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+   },
+   "nach": [
+    "2026-12-01|qm|passage|nachfassenRepository.nachfassen#kontrolle"
+   ]
+  },
+  {
+   "id": "2026-12-01|unterkunft|ohne-g0|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:05",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -74,7 +484,7 @@
   {
    "id": "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:01",
+   "uhr": "2026-12-01T18:06",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -226,7 +636,7 @@
   {
    "id": "2026-12-01|qm|falscher-akteur|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:02",
+   "uhr": "2026-12-01T18:07",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -317,7 +727,7 @@
   {
    "id": "2026-12-01|gf|veraltet|unterkunftEntscheidungRepository.kandidatHinzufuegen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:03",
+   "uhr": "2026-12-01T18:08",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -415,7 +825,7 @@
   {
    "id": "2026-12-01|unterkunft|ohne-grund|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:04",
+   "uhr": "2026-12-01T18:09",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -491,7 +901,7 @@
   {
    "id": "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:05",
+   "uhr": "2026-12-01T18:10",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -638,7 +1048,7 @@
   {
    "id": "2026-12-01|qm|falscher-akteur|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:06",
+   "uhr": "2026-12-01T18:11",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -724,7 +1134,7 @@
   {
    "id": "2026-12-01|gf|veraltet|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:07",
+   "uhr": "2026-12-01T18:12",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -817,7 +1227,7 @@
   {
    "id": "2026-12-01|verwaltung|passage|verwaltungRepository.dokumentAnfordern#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:08",
+   "uhr": "2026-12-01T18:13",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -961,7 +1371,7 @@
   {
    "id": "2026-12-01|statistiker|falscher-akteur|verwaltungRepository.dokumentAnfordern#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:09",
+   "uhr": "2026-12-01T18:14",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -1039,7 +1449,7 @@
   {
    "id": "2026-12-01|verwaltung|ohne-s3|verwaltungRepository.dokumentAnfordern#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:10",
+   "uhr": "2026-12-01T18:15",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"
@@ -1105,7 +1515,7 @@
   {
    "id": "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitEintragen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:11",
+   "uhr": "2026-12-01T18:16",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -1253,7 +1663,7 @@
   {
    "id": "2026-12-01|statistiker|falscher-akteur|zeitbefundRepository.abwesenheitEintragen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:12",
+   "uhr": "2026-12-01T18:17",
    "akteur": {
     "profil": "statistiker",
     "konto": "p-rolle-statistiker"
@@ -1346,7 +1756,7 @@
   {
    "id": "2026-12-01|gf|veraltet|zeitbefundRepository.abwesenheitEintragen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:13",
+   "uhr": "2026-12-01T18:18",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -1443,9 +1853,195 @@
    ]
   },
   {
+   "id": "2026-12-01|master|rechte-entzug|nachfassen|qm#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:19",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/legacy/App.jsx:18242 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
+   "torOrt": null,
+   "eingabe": {
+    "bereich": "nachfassen",
+    "rolle": "qm",
+    "an": false,
+    "zelle": "schreibrecht.nachfassen.qm",
+    "vorher": "checked"
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "Schreibrecht entzogen"
+    }
+   ],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "funktion:BE|master|master-schreibrecht-case"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Le Master retire le droit « Nachfassen (Erinnerung ohne Entscheidung) » à Qualitätsmanagement pendant que son écran est ouvert",
+   "rezept": {
+    "schirm": "stamm",
+    "ankerVorschlag": [
+     "master-schreibrecht-case"
+    ],
+    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+   }
+  },
+  {
+   "id": "2026-12-01|qm|recht-entzogen|nachfassenRepository.nachfassen#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:20",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#nachfassenRepository.nachfassen (src/modules/audit/nachfassenRepository.js:97)",
+   "tor": "nachfassenRepository.nachfassen",
+   "torOrt": "src/modules/audit/nachfassenRepository.js:97",
+   "eingabe": {
+    "art": "tankanfrage",
+    "refId": "<id de la Kraftstoff-Anfrage nr 1 de M03, VT2609-B01 Frankfurt (DREHBUCH-14-TAGE.md:57)>",
+    "werkstunden": 48,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nachfassen"
+     },
+     "quelle": "src/modules/audit/nachfassenRepository.js:115"
+    }
+   },
+   "erwartet": {
+    "ergebnis": "refus",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Nachfassen (Erinnerung ohne Entscheidung)“ nicht schreiben",
+    "quelle": "src/lib/torwache.js:80"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "qmcockpit",
+     "anker": "qmcockpit.nachfassen",
+     "ort": "QM-Übersicht"
+    }
+   ],
+   "kontrollen": [
+    "LIVE RIGHT REMOVED"
+   ],
+   "pruefungen": [
+    {
+     "porte": "nachfassenRepository.nachfassen",
+     "kontrolle": "LIVE RIGHT REMOVED",
+     "stand": "gruen",
+     "zeile": "src/modules/audit/nachfassenRepository.js:126",
+     "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
+     "ergebnis": "refus",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Nachfassen (Erinnerung ohne Entscheidung)“ nicht schreiben",
+     "quelle": "src/lib/torwache.js:80",
+     "halter": "qm",
+     "bereich": "nachfassen"
+    }
+   ],
+   "deckt": [
+    "kontrolle:nachfassenRepository.nachfassen|LIVE RIGHT REMOVED",
+    "tor:nachfassenRepository.nachfassen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Qualitätsmanagement, droit retiré dans la même session, tente nachfassenRepository.nachfassen : refus",
+   "rezept": {
+    "schirm": "qmcockpit",
+    "ankerVorschlag": [
+     "qmcockpit.nachfassen"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachfassenRepository.nachfassen : ansicht « qmcockpit », chemin « QM-Übersicht » ; ancre non trouvée dans le code : « qmcockpit.nachfassen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+   },
+   "nach": [
+    "2026-12-01|master|rechte-entzug|nachfassen|qm#kontrolle"
+   ],
+   "kontrollParameter": {
+    "LIVE RIGHT REMOVED": {
+     "bereich": "nachfassen"
+    }
+   }
+  },
+  {
+   "id": "2026-12-01|master|rechte-rueckgabe|nachfassen|qm#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:21",
+   "akteur": {
+    "profil": "master",
+    "konto": "p-rolle-master"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/legacy/App.jsx:18242 (schreibrechtSetzen)",
+   "tor": "rechte.schreibrechtSetzen",
+   "torOrt": null,
+   "eingabe": {
+    "bereich": "nachfassen",
+    "rolle": "qm",
+    "an": true,
+    "zelle": "schreibrecht.nachfassen.qm",
+    "vorher": "unchecked"
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "glocke",
+     "anker": "glocke",
+     "wert": "Schreibrecht erhalten"
+    }
+   ],
+   "kontrollen": [],
+   "pruefungen": [],
+   "deckt": [
+    "funktion:BE|master|master-schreibrecht-case"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "Le Master rend le droit « Nachfassen (Erinnerung ohne Entscheidung) » à Qualitätsmanagement",
+   "rezept": {
+    "schirm": "stamm",
+    "ankerVorschlag": [
+     "master-schreibrecht-case"
+    ],
+    "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+   },
+   "nach": [
+    "2026-12-01|qm|recht-entzogen|nachfassenRepository.nachfassen#kontrolle"
+   ]
+  },
+  {
    "id": "2026-12-01|unterkunft|ohne-grund|unterkunftEntscheidungRepository.kandidatEntfernen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:14",
+   "uhr": "2026-12-01T18:22",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -1517,7 +2113,7 @@
   {
    "id": "2026-12-01|unterkunft|passage|unterkunftEntscheidungRepository.kandidatEntfernen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:15",
+   "uhr": "2026-12-01T18:23",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -1686,7 +2282,7 @@
   {
    "id": "2026-12-01|qm|falscher-akteur|unterkunftEntscheidungRepository.kandidatEntfernen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:16",
+   "uhr": "2026-12-01T18:24",
    "akteur": {
     "profil": "qm",
     "konto": "p-rolle-qm"
@@ -1768,7 +2364,7 @@
   {
    "id": "2026-12-01|gf|veraltet|unterkunftEntscheidungRepository.kandidatEntfernen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:17",
+   "uhr": "2026-12-01T18:25",
    "akteur": {
     "profil": "gf",
     "konto": "p-rolle-chefin"
@@ -1861,7 +2457,7 @@
   {
    "id": "2026-12-01|einsatzleiter|passage|zeitbefundRepository.abwesenheitZuruecknehmen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:18",
+   "uhr": "2026-12-01T18:26",
    "akteur": {
     "profil": "einsatzleiter",
     "konto": "p-rolle-einsatzleiter"
@@ -2023,9 +2619,77 @@
    }
   },
   {
+   "id": "2026-12-01|qm|ohne-r2|nachfassenRepository.nachfassen#kontrolle",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T18:27",
+   "akteur": {
+    "profil": "qm",
+    "konto": "p-rolle-qm"
+   },
+   "quelle": "kontrolle",
+   "herkunft": "src/diagnose/gate-sweep.json#nachfassenRepository.nachfassen (src/modules/audit/nachfassenRepository.js:97)",
+   "tor": "nachfassenRepository.nachfassen",
+   "torOrt": "src/modules/audit/nachfassenRepository.js:97",
+   "eingabe": {
+    "art": "tankanfrage",
+    "refId": "<id de la Kraftstoff-Anfrage nr 1 de M03, VT2609-B01 Frankfurt (DREHBUCH-14-TAGE.md:57)>",
+    "werkstunden": 48
+   },
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "lesen": [
+    {
+     "profil": "qm",
+     "schirm": "qmcockpit",
+     "anker": "qmcockpit.nachfassen",
+     "ort": "QM-Übersicht"
+    }
+   ],
+   "kontrollen": [
+    "RÜCKWEG"
+   ],
+   "pruefungen": [
+    {
+     "porte": "nachfassenRepository.nachfassen",
+     "kontrolle": "RÜCKWEG",
+     "stand": "ohne",
+     "grund": "R2",
+     "bedeutung": "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
+     "ergebnis": "ok"
+    }
+   ],
+   "deckt": [
+    "kontrolle:nachfassenRepository.nachfassen|RÜCKWEG",
+    "tor:nachfassenRepository.nachfassen"
+   ],
+   "banc": {
+    "spielbar": true
+   },
+   "ecran": {
+    "spielbar": true
+   },
+   "text": "RÜCKWEG (R2) de nachfassenRepository.nachfassen : undefined",
+   "rezept": {
+    "schirm": "qmcockpit",
+    "ankerVorschlag": [
+     "qmcockpit.nachfassen"
+    ],
+    "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nachfassenRepository.nachfassen : ansicht « qmcockpit », chemin « QM-Übersicht » ; ancre non trouvée dans le code : « qmcockpit.nachfassen » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
+   },
+   "nach": [
+    "2026-12-01|qm|passage|nachfassenRepository.nachfassen#kontrolle"
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "nachfassenRepository.nachfassen"
+    }
+   }
+  },
+  {
    "id": "2026-12-01|unterkunft|ohne-r2|unterkunftEntscheidungRepository.schrittSetzen#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:19",
+   "uhr": "2026-12-01T18:28",
    "akteur": {
     "profil": "unterkunft",
     "konto": "p-rolle-unterkunft"
@@ -2102,7 +2766,7 @@
   {
    "id": "2026-12-01|verwaltung|ohne-r2|verwaltungRepository.dokumentAnfordern#kontrolle",
    "tag": "2026-12-01",
-   "uhr": "2026-12-01T18:20",
+   "uhr": "2026-12-01T18:29",
    "akteur": {
     "profil": "verwaltung",
     "konto": "p-rolle-verwaltung"

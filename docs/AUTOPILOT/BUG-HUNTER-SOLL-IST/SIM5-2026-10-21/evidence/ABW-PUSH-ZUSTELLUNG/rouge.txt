@@ -1,0 +1,247 @@
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ × src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js > ABW-PUSH-ZUSTELLUNG-01 · maillon 1 : l'adresse, et ses deux moitiés > ① UNE seule convention de `konto:` — l'uuid — et le contrat le dit enfin 12ms
+   → le contrat dit maintenant l'uuid: expected 'L adresse du magasin : ma:<id>, dispo…' to contain 'konto:<uuid de profil>'
+ × src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js > ABW-PUSH-ZUSTELLUNG-01 · maillon 1 : l'adresse, et ses deux moitiés > ② le compte dit la vérité : deux écrites sur trois, et la troisième nommée 12ms
+   → « écrites » dit deux: expected 3 to be 2 // Object.is equality
+ × src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js > ABW-PUSH-ZUSTELLUNG-01 · maillon 1 : l'adresse, et ses deux moitiés > ③ un avis qui ne trouve personne est NOMMÉ, et ne gonfle plus le compte 5ms
+   → « écrites » ne compte QUE l'écrite: expected 3 to be 1 // Object.is equality
+ × src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js > ABW-PUSH-ZUSTELLUNG-01 · maillon 1 : l'adresse, et ses deux moitiés > ④ réémettre à l'identique n'est ni une écriture ni un refus, et se dit à part 5ms
+   → et ne compte aucun inchangé: expected undefined to be +0 // Object.is equality
+ × src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js > ABW-PUSH-ZUSTELLUNG-01 · maillon 1 : l'adresse, et ses deux moitiés > ⑤ `dispo:<drole>` : qui a le droit de LIRE un avis le REÇOIT 3ms
+   → les DEUX comptes qui portent le drole, quel que soit leur role: expected [ Array(1) ] to deeply equal [ …(2) ]
+ × src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js > ABW-PUSH-ZUSTELLUNG-01 · maillon 2 : plus un refus muet au tic > ⑥ une ligne sans destinataire nommé porte son motif — et n'est toujours pas réclamée 5ms
+   → MAIS elle dit pourquoi: expected null to be 'kein_empfaenger' // Object.is equality
+ × src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js > ABW-PUSH-ZUSTELLUNG-01 · maillon 2 : plus un refus muet au tic > ⑦ passé six heures, l'avis dit « verfallen » au lieu de rester muet 5ms
+   → mais elle est MOTIVÉE: expected null to be 'verfallen' // Object.is equality
+ × src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js > ABW-PUSH-ZUSTELLUNG-01 · maillon 2 : plus un refus muet au tic > ⑧ sans appareil, le motif NOMME le bon maillon — l'inscription, pas la livraison 4ms
+   → expiré SANS appareil : le motif le dit: expected null to be 'verfallen_ohne_geraet' // Object.is equality
+ × src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js > ABW-PUSH-ZUSTELLUNG-01 · maillon 2 : plus un refus muet au tic > ⑨ ce qui reste perdu, et que ce lot ne peut PAS réparer (BLANC-O4-PUSH-03) 6ms
+   → mais elle n'est plus MUETTE: expected null to be 'kein_empfaenger' // Object.is equality
+ × src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js > ABW-PUSH-ZUSTELLUNG-01 · le compte ferme, des deux côtés > ⑩ par l'uuid : N émises = N lignes = N réclamées = N marquées 18ms
+   → aucun refus: expected undefined to deeply equal []
+ × src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js > ABW-PUSH-ZUSTELLUNG-01 · le compte ferme, des deux côtés > ⑪ par l'EMAIL : zéro ligne — mais un refus NOMMÉ, là où il n'y en avait aucun 6ms
+   → rien n'est inventé: expected [ 7, +0, +0, +0 ] to deeply equal [ +0, +0, +0, +0 ]
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js > ABW-PUSH-ZUSTELLUNG-01 · maillon 1 : l'adresse, et ses deux moitiés > ① UNE seule convention de `konto:` — l'uuid — et le contrat le dit enfin
+AssertionError: le contrat dit maintenant l'uuid: expected 'L adresse du magasin : ma:<id>, dispo…' to contain 'konto:<uuid de profil>'
+
+Expected: "konto:<uuid de profil>"
+Received: "L adresse du magasin : ma:<id>, dispo, dispo:<drole>, konto:<email>. Renseignée quand l avis ne vise pas UN profil nommé."
+
+ ❯ src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js:190:53
+    188|         (select attnum from pg_attribute
+    189|           where attrelid = 'public.notifications'::regclass and attnam…
+    190|     expect(c.d, "le contrat dit maintenant l'uuid").toContain("konto:<…
+       |                                                     ^
+    191|     // et il ne se contente pas de changer de forme : il DIT que l'aut…
+    192|     // désigne personne, pour que le prochain lecteur du contrat ne re…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js > ABW-PUSH-ZUSTELLUNG-01 · maillon 1 : l'adresse, et ses deux moitiés > ② le compte dit la vérité : deux écrites sur trois, et la troisième nommée
+AssertionError: « écrites » dit deux: expected 3 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 3
+
+ ❯ src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js:216:51
+    214|     expect(await compteAvis(), "deux lignes").toBe(2);
+    215|     // AVANT, le retour annonçait « geschrieben: 3 » pour ces deux lig…
+    216|     expect(r.geschrieben, "« écrites » dit deux").toBe(2);
+       |                                                   ^
+    217|     expect(r.empfaenger, "deux destinataires touchés").toBe(2);
+    218|     // ET LA TROISIÈME EST NOMMÉE : c'est cela qui remplace son accept…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js > ABW-PUSH-ZUSTELLUNG-01 · maillon 1 : l'adresse, et ses deux moitiés > ③ un avis qui ne trouve personne est NOMMÉ, et ne gonfle plus le compte
+AssertionError: « écrites » ne compte QUE l'écrite: expected 3 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 3
+
+ ❯ src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js:231:65
+    229|     ]);
+    230|     expect(await compteAvis(), "une seule ligne").toBe(1);
+    231|     expect(r.geschrieben, "« écrites » ne compte QUE l'écrite").toBe(1…
+       |                                                                 ^
+    232|     // LE REFUS SE NOMME — c'est le cœur de la mission X05.
+    233|     expect([...r.ohne_empfaenger].sort(), "les deux perdus, par leur i…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js > ABW-PUSH-ZUSTELLUNG-01 · maillon 1 : l'adresse, et ses deux moitiés > ④ réémettre à l'identique n'est ni une écriture ni un refus, et se dit à part
+AssertionError: et ne compte aucun inchangé: expected undefined to be +0 // Object.is equality
+
+- Expected:
+0
+
++ Received:
+undefined
+
+ ❯ src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js:244:60
+    242|     const r2 = await senden(avis);
+    243|     expect(r1.geschrieben, "la première écrit").toBe(1);
+    244|     expect(r1.unveraendert, "et ne compte aucun inchangé").toBe(0);
+       |                                                            ^
+    245|     // AVANT, la seconde comptait « geschrieben: 1 » alors qu'elle n'é…
+    246|     // rien — et un avis sans destinataire comptait pareil. Les trois …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js > ABW-PUSH-ZUSTELLUNG-01 · maillon 1 : l'adresse, et ses deux moitiés > ⑤ `dispo:<drole>` : qui a le droit de LIRE un avis le REÇOIT
+AssertionError: les DEUX comptes qui portent le drole, quel que soit leur role: expected [ Array(1) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    "00000000-0000-4000-8000-0000000000c1",
+-   "00000000-0000-4000-8000-0000000000c2",
+  ]
+
+ ❯ src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js:269:8
+    267|       .map((r) => r.id).sort();
+    268|     expect(dest, "les DEUX comptes qui portent le drole, quel que soit…
+    269|       .toEqual([DISPO, LOHN].sort());
+       |        ^
+    270|
+    271|     // le compte qui PORTE le drole : il lit ET il reçoit.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+ FAIL  src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js > ABW-PUSH-ZUSTELLUNG-01 · maillon 2 : plus un refus muet au tic > ⑥ une ligne sans destinataire nommé porte son motif — et n'est toujours pas réclamée
+AssertionError: MAIS elle dit pourquoi: expected null to be 'kein_empfaenger' // Object.is equality
+
+- Expected:
+"kein_empfaenger"
+
++ Received:
+null
+
+ ❯ src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js:305:55
+    303|     expect((await reclamer()).length, "le tic ne la prend pas — inchan…
+    304|     const l = await un("select push_gesendet_am, push_ergebnis, push_v…
+    305|     expect(l.push_ergebnis, "MAIS elle dit pourquoi").toBe("kein_empfa…
+       |                                                       ^
+    306|     // et elle ne se fait pas passer pour envoyée : le motif ne ment p…
+    307|     expect(l.push_gesendet_am, "jamais marquée envoyée").toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
+
+ FAIL  src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js > ABW-PUSH-ZUSTELLUNG-01 · maillon 2 : plus un refus muet au tic > ⑦ passé six heures, l'avis dit « verfallen » au lieu de rester muet
+AssertionError: mais elle est MOTIVÉE: expected null to be 'verfallen' // Object.is equality
+
+- Expected:
+"verfallen"
+
++ Received:
+null
+
+ ❯ src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js:324:54
+    322|     expect(titres, "la vieille non — ce comportement ne change pas").n…
+    323|     const v = await un("select push_gesendet_am, push_ergebnis from pu…
+    324|     expect(v.push_ergebnis, "mais elle est MOTIVÉE").toBe("verfallen");
+       |                                                      ^
+    325|     expect(v.push_gesendet_am, "sans se dire envoyée").toBeNull();
+    326|     // la fraîche, elle, n'est pas motivée : elle n'est pas refusée, e…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/11]⎯
+
+ FAIL  src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js > ABW-PUSH-ZUSTELLUNG-01 · maillon 2 : plus un refus muet au tic > ⑧ sans appareil, le motif NOMME le bon maillon — l'inscription, pas la livraison
+AssertionError: expiré SANS appareil : le motif le dit: expected null to be 'verfallen_ohne_geraet' // Object.is equality
+
+- Expected:
+"verfallen_ohne_geraet"
+
++ Received:
+null
+
+ ❯ src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js:346:75
+    344|     // et quand il expire, le motif distingue l'INSCRIPTION de la LIVR…
+    345|     // les confondre renverrait au mauvais maillon (GERAET-ANMELDUNG, …
+    346|     expect(vieux.push_ergebnis, "expiré SANS appareil : le motif le di…
+       |                                                                           ^
+    347|   });
+    348|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/11]⎯
+
+ FAIL  src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js > ABW-PUSH-ZUSTELLUNG-01 · maillon 2 : plus un refus muet au tic > ⑨ ce qui reste perdu, et que ce lot ne peut PAS réparer (BLANC-O4-PUSH-03)
+AssertionError: mais elle n'est plus MUETTE: expected null to be 'kein_empfaenger' // Object.is equality
+
+- Expected:
+"kein_empfaenger"
+
++ Received:
+null
+
+ ❯ src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js:366:60
+    364|     expect((await reclamer()).length, "et toujours pas réclamée").toBe…
+    365|     const l = await un("select push_ergebnis from public.notifications…
+    366|     expect(l.push_ergebnis, "mais elle n'est plus MUETTE").toBe("kein_…
+       |                                                            ^
+    367|   });
+    368| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/11]⎯
+
+ FAIL  src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js > ABW-PUSH-ZUSTELLUNG-01 · le compte ferme, des deux côtés > ⑩ par l'uuid : N émises = N lignes = N réclamées = N marquées
+AssertionError: aucun refus: expected undefined to deeply equal []
+
+- Expected:
+[]
+
++ Received:
+undefined
+
+ ❯ src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js:390:48
+    388|     expect([m.r.geschrieben, m.lignes, m.reclamees, m.marquees], "le c…
+    389|       .toEqual([N, N, N, N]);
+    390|     expect(m.r.ohne_empfaenger, "aucun refus").toEqual([]);
+       |                                                ^
+    391|   });
+    392|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯
+
+ FAIL  src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js > ABW-PUSH-ZUSTELLUNG-01 · le compte ferme, des deux côtés > ⑪ par l'EMAIL : zéro ligne — mais un refus NOMMÉ, là où il n'y en avait aucun
+AssertionError: rien n'est inventé: expected [ 7, +0, +0, +0 ] to deeply equal [ +0, +0, +0, +0 ]
+
+- Expected
++ Received
+
+  [
+-   0,
++   7,
+    0,
+    0,
+    0,
+  ]
+
+ ❯ src/__tests__/sim5-abw-push-zustellung-01-pglite.test.js:399:8
+    397|     // et AUCUN refus — « écrites : sept » pour zéro ligne.
+    398|     expect([m.r.geschrieben, m.lignes, m.reclamees, m.marquees], "rien…
+    399|       .toEqual([0, 0, 0, 0]);
+       |        ^
+    400|     // LES SEPT SONT NOMMÉS, UN PAR UN. C'est ce que « un refus ne se …
+    401|     // jamais » veut dire : pas « l'adresse est tolérée », mais « on t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/11]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  11 failed (11)
+   Start at  23:47:31
+   Duration  11.25s (transform 3.27s, setup 3.63s, import 57ms, tests 7.37s, environment 0ms)
+

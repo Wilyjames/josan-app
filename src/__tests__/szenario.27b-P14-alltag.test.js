@@ -694,12 +694,15 @@ describe("G · absences & remplacements — la journée qui change", () => {
       id: t.id, status: "genehmigt", notiz: "Bernd übernimmt", bearbeitetVon: "Einsatzleitung" });
     expect(e.status).toBe("genehmigt");
   });
-  it("G8 · l'heure changée pendant l'absence → à son retour, Anna doit RE-confirmer", async () => {
+  it("G8 · l'heure changée pendant l'absence → au retour d'Anna, sa coche TIENT (ordre de Wilfrid du 22.10, 15 h 12)", async () => {
+    // Avant le 22.10, Anna devait re-confirmer. L'ordre (famille clause 553,
+    // volet 5 Istzeiten) : l'Uhrzeit ne périme plus une Bestätigung — elle
+    // voit le nouvel horaire, rien à re-signer.
     const week = macheWoche();
     const mo = schichtVon(week, ANNA.name, 0, 0);
     await antworte(week, mo, ANNA.name, "bestaetigt");
     week.blocks[0].days[0].uhrzeit = "05:00-13:00";
-    expect((await statusKarte(week)).get(schichtVon(week, ANNA.name, 0, 0).id).st).not.toBe("bestaetigt");
+    expect((await statusKarte(week)).get(schichtVon(week, ANNA.name, 0, 0).id).st).toBe("bestaetigt");
   });
   it("G9 · le remplaçant PENDELT — le troisième statut vit, l'Einsatzleitung le voit", async () => {
     const week = macheWoche();

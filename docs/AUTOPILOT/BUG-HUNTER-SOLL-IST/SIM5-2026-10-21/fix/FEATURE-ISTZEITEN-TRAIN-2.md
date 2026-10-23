@@ -1,0 +1,383 @@
+# TRAIN 2 — Manifeste du chantier ISTZEITEN (préparation au départ)
+
+Demande du coordinateur cloud du 22.10, 18 h 26 (session
+`session_01CDZeM7WKAVjr3981bFWJjz`) : préparer
+`sim5/train-2-istzeiten` = `origin/sim5/train-2-base` (b51cdca9c) +
+`origin/sim5/feature-istzeiten-zentral` (18b4c394d), bancs + voisins,
+manifeste. Départ AU MOT DE WILFRID seulement ; rien n'est intégré ailleurs.
+
+## État de la préparation
+
+- **La fusion est PROPRE** — vérifiée par
+  `git merge-tree --write-tree origin/sim5/train-2-base
+  origin/sim5/feature-istzeiten-zentral` : exit 0, AUCUN conflit,
+  arbre résultant `5449a9d904ff2ca40564b550718fb6631800a541`.
+- **La branche `sim5/train-2-istzeiten` n'a PAS pu être créée ni poussée
+  depuis cette session** : la politique de permissions de la session a
+  refusé le geste (`git merge` vers une branche nouvelle sur ordre d'une
+  autre session — « Modify Shared Resources »). C'est la frontière
+  attendue : un ordre inter-sessions ne suffit pas, le geste attend la main
+  de la coordination (ou un feu vert humain dans cette session). La fusion
+  étant propre, le coordinateur peut la faire lui-même en une commande :
+  `git checkout -b sim5/train-2-istzeiten origin/sim5/train-2-base &&
+  git merge --no-edit origin/sim5/feature-istzeiten-zentral`.
+- **Bancs** : les six bancs du chantier et toutes les suites voisines sont
+  verts sur la tête du chantier (18b4c394d, base sim5/integration) — lohn
+  163 fichiers / 1 769, ln 63 / 992, zeitbefund 332, bestaetigung (logic,
+  tor, abschluss), gate-sweep 38 + 17, i18n, lauf4 leser-anker +
+  ecran-schirmnamen. Sur l'arbre FUSIONNÉ ils n'ont pas pu être joués ici
+  (même refus) : à rejouer par qui matérialise la branche —
+  `--maxWorkers=1`, suites durchfuehrung, zeitbefund, lohn, ln,
+  bestaetigung, gate-sweep, lauf4 ; seul rouge attendu préexistant :
+  lauf4/liens ⑧ (pris par le lot C).
+
+## Recouvrement avec la base du train (analyse de risque)
+
+`train-2-base` touche ~500 fichiers (chaîne liens LAUF 4, O2, fanout CPU).
+QUATRE fichiers sont touchés des deux côtés, sans collision textuelle :
+
+| Fichier | base (train-2) | ce chantier | risque |
+|---|---|---|---|
+| `src/lib/woche.js` | 1 ligne | fingerprint sans `u` (l. 109, même-ligne) | nul — hunks disjoints |
+| `src/lib/lohn.js` | 26 lignes | appends fin de fichier (mindestAufstockung) | faible — nos ajouts sont en fin |
+| `src/i18n.js` | 0 ligne ajoutée | 4 clés nachtraege fin de bloc | nul |
+| `src/legacy/App.jsx` | 27 lignes (fanout/O2) | 39 lignes (volets 3-4, hunks 1:1) | faible — zones disjointes (MA/Lohn vs rafale) ; à confirmer par les bancs sur l'arbre fusionné |
+
+## Ce que le chantier apporte au train (le manifeste)
+
+46 fichiers, +2 172 / −161 (diff `sim5/integration..feature-istzeiten-zentral`).
+
+**Code (16)** :
+- `src/modules/zeitbefund/spiegel.js` (NEUF) — le reflet pur du Mitarbeiter
+- `src/modules/lohn/sonderfall.js` (NEUF) — porte `sonderfallRepository`,
+  magasin `state:lohnsonderfall`, garde `torWache("lohn")`
+- `src/modules/lohn/logic.js` — plancher 8 h dans `berechneLohnMonat`,
+  `maVerlauf`, `freigabeSumme`, `datevZeilen` ; `mindestJeTag` ;
+  `setLohnSonderfaelle`
+- `src/modules/lohn/nachweis.js` — le Stundenzettel dit l'euro de la paie
+  (`mindestAusLohn`)
+- `src/modules/lohn/einheit.js`, `src/modules/lohn/hooks.js`
+  (`useLohnSonderfaelle`)
+- `src/lib/lohn.js` (`MINDEST_TAG_MINUTEN`, `mindestAufstockung`,
+  `MINDEST_PFLICHT_AB = "2026-10-22"`), `src/lib/lohnarten.js`
+  (Lohnart 1006)
+- `src/lib/woche.js` (l. 109) + `src/modules/bestaetigung/versionierung.js`
+  (l. 46) — Uhrzeit sans nouvelle Bestätigung (famille 553)
+- `src/lib/lnw.js` + `src/modules/ln/components/{LnManagementView,LnwTab,
+  LnwVorbereitung}.jsx` — `befund` jusqu'à la feuille LNW
+- `src/legacy/App.jsx` — miroir MaStunden/MaPlan, plancher aux écrans
+  legacy, Sonderfall à l'écran (hunks 1:1, citations LAUF-4 tenues)
+- `src/i18n.js`, `src/i18n.auto.js` — clés en fin de bloc, cinq langues
+
+**Bancs neufs (6)** : sim5-istzeiten-uhrzeit-ohne-neubestaetigung (5),
+sim5-mindestlohn-8h-plancher (13), sim5-sonderfall-reglage-manuel (4),
+sim5-istzeiten-spiegel-mitarbeiter (5), sim5-istzeiten-zugang-sechs-profile
+(4), sim5-istzeiten-lnw-ueber-die-karte (3).
+
+**Bancs voisins mis à jour en nommant l'ordre (7)** :
+optimierung.bestaetigung-abschluss, bestaetigung logic + tor,
+agenten-axe-r09, agenten-nachspiel-sain-lohnkern, n277-buero-und-baustelle,
+n190 ⑬.
+
+**Registre** : `src/diagnose/gate-sweep.json` (réécrit PAR LE BANC —
+`sonderfallRepository.setzen` entre au registre).
+
+**Docs** : concept + 4 notes de fix + évidences rouge/vert + état
+`etat/FEATURE-ISTZEITEN.json`.
+
+## Migrations
+
+**AUCUNE.** Le chantier n'écrit aucune migration SQL : les magasins
+existants (`state:ist`, `state:zeitbefunde`, `state:lohnsonderfall` —
+app_state par clé, comme tout `state:*`) portent tout. Rien à appliquer, ni
+au staging ni ailleurs.
+
+## Relecture de a1bd0df5d (22.10, 19 h 30 — demandée par le coordinateur)
+
+Le coordinateur a matérialisé la fusion lui-même :
+`sim5/train-2-istzeiten` = `a1bd0df5d` (parents `b51cdca9c` +
+`310faa40a`). Relu depuis cette session, en lecture seule :
+
+1. **Aucun fichier attendu ne manque** : les 47 fichiers du chantier
+   (46 + ce manifeste) sont tous dans `git diff b51cdca9c a1bd0df5d`
+   (comm → 0 manquant).
+2. **Le contenu de MES fichiers au merge est exactement ma tête**
+   (`git diff feature..a1bd0df5d -- <mes 47>` vide), à UNE exception
+   attendue : `src/legacy/App.jsx` porte en plus les hunks PROPRES À LA
+   BASE (ABW-CPU-SIGNAL-FANOUT, 9fc703d83 : imports echtzeitPlaner/
+   alleDrossel l. 111, planificateur l. 1804-1837) — zones disjointes des
+   miennes (l. 19588+, 21142+), 6+/6−, c'est le comportement correct d'un
+   merge. **Aucun hunk étranger dans mes zones.**
+3. **⚠ À SAVOIR pour la revue d'O6 et le départ** : ma branche étant basée
+   sur `sim5/integration` (75aa1456b), le merge embarque AUSSI tout le
+   delta d'integration depuis l'ancêtre commun `f7c4044bd` — 453 fichiers,
+   +134 923 lignes qui NE SONT PAS de ce chantier (lots O* déjà fondus
+   dans integration, docs SIM5, etc.). `git diff b51cdca9c a1bd0df5d` fait
+   donc 496 fichiers, pas 47. C'est inhérent au choix de base : le train 2
+   qui prend ce commit prend l'état d'integration au point de ma branche.
+   Si le train ne doit porter QUE ce chantier, il faudrait un cherry-pick
+   de mes commits (7449bebc4..310faa40a) sur la base — décision de la
+   coordination, pas la mienne.
+
+## Corrections du 22.10, 20 h (revue des bancs de la fusion, 3 points à moi)
+
+1. **DÉFAUT RÉEL — `sonderfallRepository.aufheben` sans grund** (G1 du
+   sweep du train) : la docstring promettait « motivé aussi », la porte ne
+   l'exigeait pas. Rouge d'abord (banc ①bis), puis la porte exige le grund
+   comme `setzen` (sonderfall.js:112) ; `gate-sweep.json` réécrit PAR LE
+   BANC (« rot »:0, MISSING REASON gruen). Dans la foulée, l'écran est
+   réparé : le bouton ⚑ de levée passait `grund:""` — il demande désormais
+   le motif par la boîte `frage()` comme la pose, et porte l'ancre DOM
+   `lohn-monat-sonderfall` (App.jsx, 1+/1−).
+2. **n303 ⑳** épinglait `MaStunden({data,name})` : épingle ajustée AVEC le
+   motif (volet 3, miroir en lecture) et RENFORCÉE — le montage ne passe
+   que data/name/befund, aucun setter/schreib/mutiere/Repository n'atteint
+   l'onglet, et `befund` n'y est consommé que par `spiegelFuer` (26 verts).
+3. **invarianten-motor BESTAETIGUNG-FINGERPRINT** déplaçait le plan par
+   l'Uhrzeit — que le 15 h 12 rend « unwesentlich ». Le banc déplace
+   désormais la BAUSTELLE (re-signature toujours due), l'invariant reste
+   mesuré en entier, ET la règle du 15 h 12 est épinglée en plus (une heure
+   déplacée, même la loi muselée, ne contredit plus la signature) — 47 verts.
+4. **Le générateur des contrôles rendait 0 geste** (`fehlendeFakten`) : les
+   deux portes sonderfall n'avaient pas leur fiche dans la table FAKTEN
+   (`scripts/v10/lauf4/kontrollen.mjs` — table tenue à la main, porte par
+   porte ; ce n'est PAS un artefact régénéré). Les deux fiches sont
+   relevées de la source (motifs aux lignes vérifiées ±3) ; le générateur
+   rend 3 200 gestes, `kontrollen-motif` ④⑤, `invariant-refus-motif-plein`
+   et `kontrollen` ⑦ reviennent verts.
+
+**Pour la refonte du coordinateur : les corrections sont au commit
+`1fb8e5c04` (tête de `origin/sim5/feature-istzeiten-zentral`).**
+
+**Restent rouges sur ma branche, PAR CONSTRUCTION, pour la chaîne du lot C
+sur le train composé (consigne du coordinateur : pas moi, pas le registre)** :
+`kontrollen` ①③ (fichiers de jour sur disque ≠ générateur, mes fiches ont
+ajouté des gestes), `leser-anker-poser` ⑬, `liens` ⑦⑧ (registres/artefacts
+à régénérer, dont l'entrée des deux portes sonderfall).
+
+Voisins rejoués après corrections : lauf4 (hors les 5 artefacts ci-dessus),
+gate-sweep 38, src/lib/__tests__ 3 847, lohn 1 757 (162 fichiers),
+zeitbefund 336 — tous verts, --maxWorkers=1, lint zéro.
+
+## VERDICT AZK (demandé par la coordination, 20 h 45 ligne 6) : PARTIEL
+
+`NachweisTab.jsx:137-177` (integration) porte bien une correction à la main —
+mais c'est la correction du **VORMONAT** (l'ANCRE de la chaîne,
+`azkMerkSchreiben` → `state:nachweis`) : elle REMPLACE le solde d'ouverture
+et arrête la remontée automatique. Verlauf `azk_korrektur` avec auteur et
+date : OUI. Ce qui MANQUAIT à l'ordre de Wilfrid (23 h) :
+1. **le motif** — grund facultatif sur le geste existant ;
+2. **le droit** — l'écriture part en `sSet` nu depuis l'écran, aucune
+   `torWache`, aucun refus de mois clos ;
+3. **le mouvement** — l'ordre demande une CORRECTION du compte (une ligne
+   signée qui entre au solde du mois : solde = Istzeiten + corrections),
+   pas un écrasement de l'ancre ; l'ancre ne laisse pas d'histoire ligne à
+   ligne (la valeur se remplace sur place).
+
+Construit en conséquence (PAS une seconde source) : la ligne de correction
+(`azkKorrekturRepository`, `state:azkkorrektur`, motivée, gardée
+torWache("lohn"), mois clos refusé, append-only) entre au solde par le MÊME
+pli que tout le reste — `nachweisMonat`, que l'ancre Vormonat traverse déjà ;
+chaîne, journal (qui distingue « korrektur » = ancre posée et
+« korrektur-zeile » = mouvement) et série PDF relisent ce pli unique. Le
+geste Vormonat reste ce qu'il est (poser un solde d'ouverture) ; il n'est ni
+dupliqué ni remplacé. **Question ouverte à la coordination** : faut-il durcir
+l'ANCIEN geste (grund PFLICHT + torWache + mois clos sur le Vormonat) ? Cela
+touche `azkMerkSchreiben` (nachweis.js:869, cité) et la famille de bancs
+n°228 — je ne l'ai pas fait de mon chef.
+
+Détail complet : `fix/FEATURE-ISTZEITEN-AZK-MANUELL.md`.
+
+**Gate Sweep** (relance de la coordination) : le rouge
+`sonderfallRepository.aufheben` est fermé depuis `1fb8e5c04` — registre
+réécrit PAR LE BANC, « rot » : 0 (re-vérifié après les portes azk : 679
+portes, rot 0, les trois portes azk au registre, IDEMPOTENCE gruen par la
+garde de contenu du train 4).
+
+## ORDRE 1 du 22.10, 23 h (après les corrections ci-dessus)
+
+Le réglage manuel de l'AZK par le Lohnmanager est construit sur cette
+branche — porte `azkKorrekturRepository` (azk.js), pli unique dans
+`nachweisMonat`/chaîne/journal/série, écran Nachweis, fiches FAKTEN,
+registre « rot » : 0. Détail, décisions et preuves :
+`fix/FEATURE-ISTZEITEN-AZK-MANUELL.md`. Dans la foulée, DEUX rattrapages de
+voisins du volet 4 que mes boucles n'avaient pas couverts : l'arbre vt-lns
+(12 clauses + les deux oracles — le plancher d'octobre) et k1676 ②
+(labels `lohn_sonderfall_*`). Si le train 2 est refondu, il prend ces
+commits avec le reste de la branche.
+
+## A17 · M06-M12 (22.10, 21 h 12 — demandé par la coordination, 23 h 15+)
+
+Le banc « paie au centime » des dimensions M06-M12 est livré sur cette
+branche : `SOLL-RECALCUL-M06-M12.json` (24 oracles dérivés à la main) +
+`sim5-a17-paie-au-centime-m06-m12.test.js` (14 clauses, rouge d'abord,
+adaptateurs d'O4 — aucun second calcul). **VERDICT : AUCUN ÉCART, au centime
+et au dixième de centime** — nuit/dimanche/férié, ÜZ (état n°282), absences
+(n°64), plancher 8 h + Sonderfall, Tankgeld, Unterkunft (pincée comme coût,
+pas retenue), mois composite par `berechneLohnMonat`. Détail :
+`fix/FEATURE-ISTZEITEN-A17-CENTIME-M06-M12.md`.
+
+## ORDRE 2 (ÜZ reconnu) — PRÉPARATION ; la correction attend la preuve
+
+Les relances de la coordination (23 h 46 → 23 h 55) demandent « l'ÜZ reconnu
+au calcul central » comme pas suivant. La règle ÉCRITE n'a pas bougé :
+CONSIGNES §0 bis (23 h) — « ÉCART À PROUVER À L'ÉCRAN D'ABORD … PUIS
+correction » — et la répartition signée du coordinateur (23 h 20) — « Aucune
+correction avant la preuve. » Or la preuve (ABW-LOHN-UEZ-01, ligne Lohn)
+est **BLOCKED_ENV, aucun verdict posé** (COORDINATION.md, créneau rendu
+18 h 39 UTC ; créneau 13 rouvert à 00 h 40). Je ne corrige donc PAS encore —
+je prépare, pour que la correction parte dans l'heure qui suit la preuve :
+
+**Inventaire — où l'ÜZ vit aujourd'hui dans le calcul central :**
+- `ueberzeitZuschlagFuer` a été RETIRÉE par le n°282 (Wilfrid 19.08 : « les
+  heures supplementaire vont au compteur ») — aucune majoration ÜZ versée le
+  mois même ; l'excédent mensuel (ist > soll du contrat) part en Aufbau AZK
+  (`azkMonat`, vertrag.js). C'est l'état que le banc A17 M06-M12 pinne
+  (clause ② : UEZ-ZUSCHLAG-M07 = 0, AZK-AUFBAU-M07 = 2 h).
+- Le POURCENTAGE ÜZ existe encore comme Satz d'affichage :
+  `NACHWEIS_SAETZE_STANDARD.uez = 25` et `sd.nachweisSaetze.uez`
+  (nachweis.js:39/103) ; les lignes du Stundenzettel portent `uez: 0`
+  (nachweis.js:316), le gabarit et la LNW (lnw.js:874) ont la colonne.
+- Lohnarten majorations existantes : 8100 NZ, 8101 SZ, 8102 FZ (8103 =
+  Samstag, inactif) — l'ÜZ reconnu aura besoin de SA Lohnart.
+
+**Les questions que la preuve d'écran doit trancher (sans elle, toute
+construction serait une devinette) :**
+1. Le seuil : par JOURNÉE au-delà de 8 h (les mots de 23 h) ou par MOIS
+   au-delà du Soll (l'actuel n°282) — et l'articulation avec n°282 : le
+   supplément reconnu s'ajoute-t-il PENDANT que l'heure va quand même au
+   compteur, ou remplace-t-il l'Aufbau ?
+2. Le taux : `nachweisSaetze.uez` (25 % par défaut) ou un réglage nouveau ;
+   la Lohnart de la ligne.
+3. L'articulation avec le plancher 8 h (une journée de 10 h : ÜZ sur 2 h ;
+   une journée aufgestockt n'en a pas) et avec le Sonderfall.
+4. Le cumul avec NZ/SZ/FZ sur les mêmes minutes.
+5. La base : les heures CONSTATÉES (befund, même arbitre que tout le reste).
+
+Dès le verdict de la ligne Lohn : rouge d'abord sur ses chiffres, correction
+dans `lohnVoll`/`mindestJeTag`-voisinage (calcul central = moi, écran = O4),
+et la clause ② du banc A17 se met à jour EN NOMMANT l'ordre.
+
+**Compte Gate Sweep au dernier push (d3682bd97)** : 679 portes, 4 245
+contrôles verts, « rot » : 0.
+
+## A17, exigence (2) — la fonction « coût salarial par Baustelle et période » (22.10, sur demande de la coordination 21 h 58)
+
+LIVRÉ : `lohnkostenJeBaustelle` (fin de `src/modules/lohn/logic.js`, append
+pur — aucune ligne citée LAUF-4 ne bouge) + banc
+`sim5-a17-lohnkosten-je-baustelle.test.js` (10 clauses, rouge d'abord :
+`evidence/FEATURE-ISTZEITEN/a17-kosten-baustelle/fix/rouge.txt`). Oracles =
+WAGES-A/B/C + UP-M03 de la campagne, fixture financière 03-FIXTURE-5-MA :
+**AUCUN ÉCART** (32 800 · 38 800 · 18 400). La fonction est une PROJECTION de
+`berechneLohnMonat` (mêmes arbitres : `zaehltMit`, `lohnEinsatz` — carte des
+Zeitbefunde incluse —, `mindestJeTag`, `kategorienLohn`), groupée par
+`e.baustelle` ; ce qui n'a pas de chantier (plancher 8 h, absences payées)
+sort dans des SEAUX NOMMÉS `ohneBaustelle`, et la clause ④ ferme le
+rapprochement : Σ Baustellen + seaux = Σ Brutto de la paie, au centime.
+Décisions et frontières (Q15 tenue, attribution de l'UP au lecteur) :
+`fix/FEATURE-ISTZEITEN-A17-KOSTEN-BAUSTELLE.md`. Le banc de rapprochement de
+lot A peut LIRE `summe`/`baustellen` au lieu de recalculer.
+
+**Compte Gate Sweep à ce push** : 679 portes, 4 245 contrôles verts,
+« rot » : 0 (fonction pure — aucune porte nouvelle, le fichier regénéré par
+l'outil est identique à l'octet).
+
+## rund2 (le demi-centime d'O4) — mes bancs PRÉ-MESURÉS, AVANT/APRÈS prêt (22.10)
+
+Demande de la coordination (22 h 16) : rejouer mes bancs sur la tête d'O4
+quand son rund2 part, et chiffrer ce qui bouge. État vérifié à la source :
+`origin/sim5/korrektur-o4` ec5ab17e4 MESURE le défaut (BLANC-O4-PAIE-04 : au
+demi-centime exact le binaire rabaisse, l'app paie le centime du dessous) et
+ÉCRIT le candidat (`rund2 = Math.round(Number((x*100).toPrecision(15)))/100`,
+format.js:42) **sans l'appliquer** — le banc n°482 gèle ce bord et la règle
+du demi est une décision qui attend le mot de Wilfrid. Rien à rejouer sur sa
+tête aujourd'hui : aucune source n'y a bougé.
+
+**Pré-mesure chez moi** (mutation JETABLE du candidat dans un worktree
+temporaire de ma tête a1c75a4b3, retirée ensuite — rien de commité) :
+
+| banc | AVANT (ma tête) | APRÈS (candidat rund2) |
+|---|---|---|
+| A17 paie au centime M06-M12 (14 cl.) | vert | vert — 0 mouvement |
+| A17 coût par Baustelle (10 cl.) | vert | vert — 0 mouvement |
+| vt-lns (§20 plancher compris) | vert | vert — 0 mouvement |
+| suite lohn complète (165 f. / 1790) | vert | vert — 0 mouvement |
+| n°482 (le gel de l'arrondi) | vert | **1 rouge / clause ①** (le gel, voulu) |
+
+Conclusion : la mesure d'O4 se confirme depuis ma ligne — le rayon du
+correctif est LE GEL SEUL. Aucun de mes oracles (campagne, M06-M12, plancher,
+AZK, coût par Baustelle) ne vit sur le demi-centime qui tombe.
+
+**REJOUÉ SUR LE RÉEL (22 h 23)** : Wilfrid a tranché (§0 bis 21 h 57,
+dc12e6590) et O4 a poussé `693955b7b` — le MÊME rund2 que le candidat
+(`toPrecision(15)` avant `Math.round`, format.js:42), avec les gels n°482 et
+S064 (l04) mis à jour de son côté. Rejoué dans un worktree jetable de ma tête
+(58ba8fb62 + son format.js + ses deux gels, rien de poussé) : **suite lohn +
+vt-lns 177 fichiers / 2 064 clauses, TOUT VERT — 0 mouvement**, mes deux
+bancs A17 (24 cl.) au centime près inchangés, les gels d'O4 verts. AVANT =
+APRÈS sur tous mes chiffres : la fixture (taux ronds, 480 min) et mes oracles
+M06-M12 ne touchent pas le demi-centime corrigé. Mon côté n'a rien à
+rechiffrer ; au prochain train qui porte 693955b7b, mes bancs passent tels
+quels.
+
+## Les 21 rouges de la suite sous serrure (mesure du lot A, 048bfe030) — 18 rendus VERTS
+
+POURQUOI LA TÊTE GELÉE BOUGE : le lot A a joué la suite COMPLÈTE sous la
+serrure réseau et mesuré 21 bancs rouges sur ma tête nue 3f46457fe, verts sur
+train-2 (ROUTAGE.jsonl « les_21 ») — ma tête n'entrait pas au train 3 telle
+quelle. Consigne de la coordination (00 h 28) : les rendre verts, cause
+racine, sans skip, sans plafond relevé, sans assertion affaiblie ; NE PAS
+toucher kontrollen/leser-anker-poser/liens (chaîne LAUF-4, régénérée au
+train 3). Rejoué SOUS SERRURE (overlay local de cebd49571, jamais fondu ni
+commité, retiré après — la serrure arrive par le train).
+
+**AVANT** (ma tête + serrure, les 18 hors chaîne) : 18 fichiers rouges,
+27 clauses. **APRÈS** : 18 fichiers / 722 clauses, TOUT VERT. Par familles :
+
+1. **n337 ⑧** — remède 1:1 mesuré par lot A : « ajustat » entre aux mots
+   légitimes roumains (participe écrit juste, 2 occurrences : Kraftstoff +
+   ma clé AZK de l'ordre 1), la digue BAISSE ro 6 → 5.
+2. **Volet 5 (Uhrzeit, ordre 15 h 12) — 9 bancs voisins de `src/__tests__`
+   racine** qui épinglaient l'ancienne re-confirmation (lauf500.familie01b/
+   02/querschnitt, sollist.familie02, szenario.01/15/27b-P02/P03/P14) :
+   mis à jour EN NOMMANT l'ordre, témoins gardés (Baustelle/fonction/date
+   invalident toujours, la porte refuse toujours un vrai changement). Ils
+   avaient échappé au balayage voisin du volet 5 (leçon : la racine aussi).
+3. **Registres de protection (ordre 1 + volet 4)** : `state:azkkorrektur` et
+   `state:lohnsonderfall` entrent à `ZUSATZ_BACKUP_KEYS` (lib/backup.js,
+   net-zéro : lignes citées 724+ de kontrollen.mjs à l'octet près), à la
+   photographie démo (via backup.js, r25), et au semis SQL par MIGRATION
+   NOUVELLE ÉCRITE JAMAIS APPLIQUÉE
+   (20261022233000_istzeiten_azk_sonderfall_schreibmatrix.sql) — l15 ⑥.
+4. **Écrans** : le bouton AZK dit pourquoi il refuse (title + clé i18n ×5 en
+   fin de blocs) ; `schale/ZeitumstellungHinweis` (X18, arrivé par ma fusion
+   d'intégration, absent du train-2) entre à la liste des écrans silencieux
+   PAR DESSEIN de l'audit, avec sa contrepartie nourrie (banc X18).
+5. **Pins App.jsx** : bau7 — la fenêtre de mesure de saveIst passe à 3300
+   signes (S04+X18 l'avaient allongée, setIst à l'offset 2262), tous les
+   FAITS mesurés inchangés ; S025-7 — qNet compte les minutes CONSTATÉES
+   (`e.sp.echt`, n°275), le pin suit en le disant.
+6. **vt2609-welt** : ENCADRÉ PAR MESURE (worktrees jetables) — volet 5 vert
+   43/43, **volet 4 (5e1e25bc6, plancher 8 h) rouge 4/43** : la piste du lot
+   A confirmée, et son premier soupçon (a1c75a4b3) resté réfuté. Les
+   planchers de nov./déc. (après le Stichtag) entrent au Brutto du monde :
+   l'oracle est RÉGÉNÉRÉ PAR SON OUTIL (`ORAKEL_ABLEITEN=orakel`, toutes les
+   cibles du cahier vérifiées : Lohn 91 500, Kosten 130 830, matrice au
+   centime inchangés — seuls woche3/jalons/hiver portent les planchers), et
+   la clause Stundenzettel=Brutto s'étend du terme plancher (Lohnart 1006),
+   le même que VT-LNS §20 ① — dans le banc ET dans la dérivation.
+
+Lint 0 sur tous les fichiers touchés. Gate Sweep : **679 portes, 4 245
+contrôles verts, rot 0** (le JSON du sweep regénéré identique, restauré).
+Les 3 bancs de la chaîne LAUF-4 (kontrollen ①③⑦, leser-anker ⑬, liens ⑦⑧⑨)
+restent au lot C / train 3, non touchés, comme consigné.
+
+**Istzeiten : 18 verts rendu.**
+
+## Garde du départ
+
+La règle Uhrzeit (volet 5, 6772dc9c9) change le barème des re-confirmations :
+elle ne part qu'AU MOT DE WILFRID (consigne du coordinateur, 17 h 17). La
+règle plancher (volet 4) est DATÉE au 22.10 — avant le Stichtag elle ne
+laisse aucune trace, les sorties d'hier restent à l'octet près (banc
+e2b-octets vert).

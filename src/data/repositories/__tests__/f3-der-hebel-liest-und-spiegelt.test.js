@@ -18,7 +18,7 @@ import { falscherSupabase } from "./_falscher_supabase.js";
 import { MEM, setDemo } from "../../../lib/storage.js";
 import { istVerdrahtet, VERDRAHTETE_DOMAENEN } from "../../backendFlag.js";
 import { stammdatenLesen, stammdatenSchreiben, stammdatenBackend, lohnBackend,
-  lohnsaetzeVergessen, STAMMDATEN_KEY, LOHNSAETZE_KEY } from "../../../lib/lohnsaetze.js";
+  lohnsaetzeVergessen, STAMMDATEN_KEY, LOHNSAETZE_KEY } from "../../../lib/lohnsaetze.js"; import { rechtGedaechtnisVergessen } from "../../../lib/recht-gedaechtnis.js";
 
 vi.mock("../../../supabase.js", () => ({
   get supabase() { return globalThis.__f3hSupabase; },
@@ -43,7 +43,7 @@ const LS = () => ({ loehne: { "h-01": { std: 44.4 } }, funktionsZusaetze: { 100:
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(false);
-  lohnsaetzeVergessen();
+  lohnsaetzeVergessen(); rechtGedaechtnisVergessen();   // une page neuve : depuis le 21.10, TOUT refus se retient (recul)
   globalThis.__f3hSupabase = falscherSupabase();
   globalThis.__f3hKarte = {};
   MEM[STAMMDATEN_KEY] = BLOB();

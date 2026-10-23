@@ -96,13 +96,30 @@ afterEach(() => { vi.unstubAllGlobals(); });
 describe("UNITÉ · ① Wortlaut 254 — une ligne par article planifié, son SOLL est la quantité du plan", () => {
   const JOSAN = () => [woche({ kasten: { massnahme: "josan" } })];
 
+  //  22.10.2026 · A14 — `schluessel` EST ENTRÉ DANS LA LIGNE, et cette clause
+  //  le pince désormais aussi. Le `nr` ci-dessous est une POSITION : retirer
+  //  le FA ferait du Sh2 « A.4.1 ». Depuis que la case OK se coche (note 29
+  //  amendée), une coche rangée sur le numéro migrerait donc d'un article à
+  //  l'autre ; elle se range sur cette clé, calculée une seule fois au
+  //  regroupement (`lib/checkliste.js`). La clause ne perd rien : elle garde
+  //  les quatre champs d'avant ET l'identité qui manquait.
   it("les lignes SONT le matériel planifié, rangées dans l'ordre des sortes, numérotées à la suite", () => {
     expect(entwurf(JOSAN()).tabellen.a4).toEqual([
-      { nr: "A.4.1", material: "FA Normal", soll: "1000 m", ist: null },
-      { nr: "A.4.2", material: "SH2 Scheibe", soll: "6 Stk", ist: null },
-      { nr: "A.4.3", material: "Warnweste Kl. 3", soll: "3 Stk", ist: null },
-      { nr: "A.4.4", material: "Absperrgitter Muster", soll: null, ist: null },
+      { nr: "A.4.1", schluessel: "a:std-fa-normal", material: "FA Normal", soll: "1000 m", ist: null },
+      { nr: "A.4.2", schluessel: "a:std-sh2-scheibe", material: "SH2 Scheibe", soll: "6 Stk", ist: null },
+      { nr: "A.4.3", schluessel: "n:warnweste kl. 3", material: "Warnweste Kl. 3", soll: "3 Stk", ist: null },
+      { nr: "A.4.4", schluessel: "n:absperrgitter muster", material: "Absperrgitter Muster", soll: null, ist: null },
     ]);
+  });
+
+  it("la clé vient de l'ARTICLE quand il en a un, du NOM sinon — jamais du numéro", () => {
+    // Les deux branches de la l.917, dites à l'endroit où elles comptent : un
+    // article du catalogue garde sa coche même renommé ; un article hors
+    // catalogue n'a que son nom, et c'est tout ce que la maison sait de lui.
+    const cles = entwurf(JOSAN()).tabellen.a4.map((z) => z.schluessel);
+    expect(cles.filter((c) => c.startsWith("a:")).length, "ceux du catalogue").toBe(2);
+    expect(cles.filter((c) => c.startsWith("n:")).length, "ceux qui n'en ont pas").toBe(2);
+    expect(new Set(cles).size, "et aucune clé ne se répète").toBe(4);
   });
 
   it("le même article sur deux jours fait UNE ligne, et son SOLL additionne le plan", () => {
@@ -121,7 +138,7 @@ describe("UNITÉ · ① Wortlaut 254 — une ligne par article planifié, son SO
       { tag: 0, name: "Kabel Muster", menge: "50", einheit: "m" },
       { tag: 1, name: "Kabel Muster", menge: "2", einheit: "Rolle" },
     ] });
-    expect(entwurf([w]).tabellen.a4).toEqual([{ nr: "A.4.1", material: "Kabel Muster", soll: "50 m · 2 Rolle", ist: null }]);
+    expect(entwurf([w]).tabellen.a4).toEqual([{ nr: "A.4.1", schluessel: "n:kabel muster", material: "Kabel Muster", soll: "50 m · 2 Rolle", ist: null }]);
   });
 
   it("le matériel d'un jour annulé n'a pas de ligne : il n'était pas dû (n°116)", () => {

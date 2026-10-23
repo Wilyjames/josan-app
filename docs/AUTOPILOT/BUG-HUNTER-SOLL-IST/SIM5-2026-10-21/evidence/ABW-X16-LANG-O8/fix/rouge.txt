@@ -1,0 +1,26 @@
+
+ RUN  v4.1.11 C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o8
+
+ ❯ src/__tests__/sim5-o8-feuille-six-langues.test.js (14 tests | 1 failed) 1384ms
+     × la largeur du champ reste une CONSTANTE en ch, que la langue fait varier 91ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/sim5-o8-feuille-six-langues.test.js > O8 ① le champ de date est calibre sur la plus longue des six langues > la largeur du champ reste une CONSTANTE en ch, que la langue fait varier
+AssertionError: le terme en px (44) couvre le chrome du calque (45): expected 44 to be greater than or equal to 45
+ ❯ src/__tests__/sim5-o8-feuille-six-langues.test.js:107:74
+    105|     // Le chrome reel (45) doit rester couvert par le terme en px, sin…
+    106|     // champ promet au texte une place qu il ne lui donne pas.
+    107|     expect(px, `le terme en px (${px}) couvre le chrome du calque (45)…
+       |                                                                          ^
+    108|   });
+    109|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed (14)
+   Start at  05:54:51
+   Duration  7.80s (transform 5.08s, setup 4.89s, import 1.23s, tests 1.38s, environment 0ms)
+

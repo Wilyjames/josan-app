@@ -22,8 +22,8 @@
 //  actuelle, aucune requête réseau).
 // ============================================================
 import { tagGeplant } from "../../lib/tagMarken.js";
-import { sGet, sSet, DEMO, dualSchreiben, schreibungVormerken, sSeriell, frischGelesen }
-  from "../../lib/storage.js";
+import { sGet, sSet, DEMO, dualSchreiben, schreibungVormerken, sSeriell, frischGelesen,
+  ausstehendeSchreibungen } from "../../lib/storage.js";
 import { torWache, mitWache } from "../../lib/torwache.js";
 import { packWeek, unpackWeek, emptyBlock, zusatzNormalisieren, markenNormalisieren } from "../../lib/woche.js";
 // S1 (29.09.2026, clause 231) : la porte unique du Nachweis de Kasten et la
@@ -482,44 +482,44 @@ async function tabellenSchreiben(tag, week) {
  *  la MÊME semaine, sans rien fusionner. Un second échec ne défait pas la
  *  saisie, enregistrée au serveur : il est dit au journal de réconciliation. */
 async function kvKopie(tag, week) {
-  try { await kv.writeWeek(tag, week); return; }
+  const quittung = () => { let wartet; try { wartet = ausstehendeSchreibungen().some((x) => x.key === "plan:week:" + tag); } catch { /* file illisible : on ne fabrique pas un doute */ } if (wartet) { _kvOffen.add(tag); return false; } _kvOffen.delete(tag); return true; };   // 22.10.2026 · ABW-PLAN-CHAMPS-PERDUS-01 (O3) — `sSet` NE LÈVE PAS quand l'écriture n'est pas partie : elle entre dans la file hors-ligne et le miroir et rend la main comme si le serveur avait pris. La copie n'est donc acquittée que si la clé n'attend plus dans la file.
+  try { await kv.writeWeek(tag, week); return quittung(); }
   catch { /* version périmée : on relit et on réécrit l'état du serveur */ }
-  try {
-    await sGet("plan:week:" + tag, null);
-    await kv.writeWeek(tag, week);
-  } catch (e) { logSyncFehler(tag, e); }
+  try { await sGet("plan:week:" + tag, null); await kv.writeWeek(tag, week); return quittung(); }
+  catch (e) { logSyncFehler(tag, e); _kvOffen.add(tag); return false; }
 }
-
-/** 10.10.2026 · Wortlaut 532 — LE KV ÉCRIT PAR UN AUTRE CHEMIN NE SE PERD PAS.
+// ⚠ LA LECTURE DE `plan:week:` CI-DESSUS TIENT SA LIGNE À DESSEIN (l.488). Le
+// registre des liens du LAUF 4 (LIENS-LAUF-4.json) cite cette ligne comme LE
+// lecteur de `kv:plan:week:*` pour la cascade des Baustellen. Le relevé du
+// registre datant du 18.10, le régénérer ici emporterait quatre jours de
+// travail d'autres lignes : c'est le CODE qui garde sa citation juste.
+/** Les tags dont le KV et les tables ne sont PAS rapprochés, et le fait DIT à
+ *  l'appelant : une saisie à moitié posée ne se lit jamais comme enregistrée. */
+const _kvOffen = new Set();
+const kvHinweise = (t) => (_kvOffen.has(t) ? ["kv_kopie_misslungen"] : []);
+/** 10.10.2026 · Wortlaut 532 — LE KV ÉCRIT PAR UN AUTRE CHEMIN NE SE PERD PAS,
+ *  ET UN RAPPROCHEMENT QUI A ÉCHOUÉ NE PASSE PAS POUR L'ÉTAT DU SERVEUR.
+ *  Mesuré à la première bascule de la production : l'interrupteur se lit AU
+ *  CHARGEMENT. Un navigateur ouvert avant écrit encore au seul KV, un outil
+ *  (`scripts/dispo/woche-ersetzen.mjs`) aussi, et la personne suivante recopiait
+ *  l'état périmé des tables par-dessus. D'où la règle, SANS HORLOGE : si les deux
+ *  divergent, le KV gagne et retourne dans les tables, sans jamais lever.
  *
- *  Mesuré à la première bascule de la production (et remise à « kv » la
- *  minute suivante) : l'interrupteur se lit AU CHARGEMENT. Un navigateur
- *  ouvert avant la bascule écrit encore la semaine au seul KV ; un outil
- *  (`scripts/dispo/woche-ersetzen.mjs`) aussi. Les tables ne le voient pas, et
- *  la personne suivante, partie des tables, recopiait leur état périmé au KV
- *  par-dessus ce geste.
- *
- *  LA RÈGLE, SANS HORLOGE (l'heure du KV est celle du navigateur qui écrit) :
- *  la copie KV est écrite juste APRÈS la table, avec exactement la semaine de
- *  la table. Si les deux divergent, quelqu'un a donc écrit le KV sans passer
- *  par la table : le KV gagne, et il est redéposé dans les tables (le seul
- *  autre cas, une copie KV qui a échoué deux fois, est déjà au journal de
- *  réconciliation). Une LECTURE ne lève jamais pour cela : sans droit
- *  d'écrire (Mitarbeiter, statistiker) ou en cas d'échec, elle rend la
- *  semaine du KV, et le dit au journal. */
+ *  22.10.2026 · ABW-PLAN-CHAMPS-PERDUS-01 — CE QUI MANQUAIT. Quand ce dépôt
+ *  ÉCHOUE (staging : `plan_woche_schreiben` à 7,46 s pour 8 s, 80 « statement
+ *  timeout » en une demi-heure), la semaine du KV était rendue QUAND MÊME et
+ *  retenue comme base : le geste suivant se comparait à lui-même, concluait
+ *  « rien n'a changé » et ne partait pas. Le tag reste donc NOMMÉ. */
 async function tabellenAbgleichen(tag, ausTabellen, ausKv) {
-  if (!ausKv || gleichwertig(ohneStand(ausTabellen), ohneStand(ausKv))) return ausTabellen;
+  if (!ausKv || gleichwertig(ohneStand(ausTabellen), ohneStand(ausKv))) { _kvOffen.delete(tag); return ausTabellen; } if (kvKopieIstAermer(tag, ausTabellen, ausKv)) return ausTabellen; // KASTEN-01 : voir en fin de fichier (la copie KV plus pauvre ne vide pas `_kvOffen` : elle EST la copie qui manque)
   try {
-    const neu = await tabellenSchreiben(tag, ausKv);
+    const neu = await tabellenSchreiben(tag, ausKv); _kvOffen.delete(tag);
     try {
       await logEreignis({ domaene: "plan", aktion: "plan_tabellen_nachgezogen", ref: tag,
         details: { tag, grund: "KV ausserhalb der Tabellen geschrieben" } });
     } catch { /* journal best-effort */ }
     return neu;
-  } catch (e) {
-    logSyncFehler(tag, e);
-    return ausKv;
-  }
+  } catch (e) { logSyncFehler(tag, e); _kvOffen.add(tag); return ausKv; }
 }
 
 /** Le miroir du mode 'dual' (le KV reste la vérité) : la semaine part aux
@@ -802,7 +802,7 @@ const _planungRepositoryRoh = {
     const w = await tabellenLesen(tag);
     const ausKv = await kv.readWeek(tag);
     const raus = w ? await tabellenAbgleichen(tag, w, ausKv) : ausKv;
-    if (basis) basisMerken(tag, raus, { vomServer: !!w });
+    if (basis) basisMerken(tag, raus, { vomServer: !!w && !_kvOffen.has(tag) });
     return raus;
   },
 
@@ -849,15 +849,15 @@ const _planungRepositoryRoh = {
     // réécrit pas sans condition — et la condition, c'est la base.
     if (!basis) {
       const geschrieben = await wocheSchreiben(tag, week);
-      return { gespeichert: true, zusammengefuehrt: false, woche: geschrieben || week, uebernommen: [], konflikte: [], hinweise: [] };
+      return { gespeichert: true, zusammengefuehrt: false, woche: geschrieben || week, uebernommen: [], konflikte: [], hinweise: kvHinweise(tag) };
     }
     return sSeriell("plan:week:" + tag, async () => {
       const server = await this.readWeek(tag);
       // Le second enregistrement qui ne change rien ne part pas : il ne ferait
       // que consommer une version et réveiller le CAS du voisin (K1690).
-      // Wortlaut 410 ① : les dates des Schichten ne sont pas une saisie. Elles
-      // sortent de la comparaison et de la fusion, et `writeWeek` les repose.
-      const unveraendert = gleichwertig(ohneStand(server), ohneStand(week));
+      // Wortlaut 410 ① : les dates des Schichten sortent de la comparaison.
+      // ABW-PLAN-CHAMPS-PERDUS-01 : une lecture NON rapprochée ne prouve rien.
+      const unveraendert = !_kvOffen.has(tag) && gleichwertig(ohneStand(server), ohneStand(week));
       if (unveraendert) {
         return { gespeichert: false, zusammengefuehrt: false, unveraendert: true, woche: server, uebernommen: [], konflikte: [], hinweise: [] };
       }
@@ -879,7 +879,7 @@ const _planungRepositoryRoh = {
       }
       return {
         gespeichert: true, zusammengefuehrt: true, woche: geschrieben || f.ergebnis,
-        uebernommen: f.uebernommen, konflikte: f.konflikte, hinweise: f.hinweise,
+        uebernommen: f.uebernommen, konflikte: f.konflikte, hinweise: [...f.hinweise, ...kvHinweise(tag)],
       };
     });
   },
@@ -1077,3 +1077,56 @@ export const planungRepository = mitWache(_planungRepositoryRoh,
   torWache("plan", { ohneWache: ["writeWeek", "writeWeekZusammengefuehrt"] }),
   { nurLesen: ["readWeek", "listWeeks", "offeneKonflikte", "praesenzLesen"] });
 
+
+/** KASTEN-01 · UNE LECTURE N'APPAUVRIT PAS LES TABLES.  23.10.2026
+ *
+ *  Pourquoi cette fonction est appelee depuis `tabellenAbgleichen` (ligne 511)
+ *  et DEFINIE ICI, tout en bas : une quarantaine de lignes de ce fichier sont
+ *  citees par numero dans les documents de la campagne (`planung.js:460`,
+ *  `:530`, `:804`, `:1077`, ...). Inserer quoi que ce soit au milieu les
+ *  deplacerait toutes. La ligne 511 est donc REMPLACEE une pour une, et le
+ *  reste s'ajoute apres la derniere ligne, ou il ne bouscule rien. Une
+ *  declaration `function` est hissee : l'appel plus haut la trouve.
+ *
+ *  LE DEFAUT, MESURE (banc sim5-kasten-01-lesen-schreibt-nicht-aermer) :
+ *  31 blocs dans les tables, 1 dans la copie KV, et `readWeek` rendait 1 —
+ *  trente blocs detruits SUR UNE LECTURE. Un seul bloc de moins suffisait.
+ *
+ *  LA CAUSE N'EST PAS LA REGLE WORTLAUT 532, ELLE EST SON RAISONNEMENT.
+ *  La regle veut qu'un KV ecrit par un autre chemin (page ouverte avant la
+ *  bascule, `scripts/dispo/woche-ersetzen.mjs`) ne se perde pas : si les deux
+ *  divergent, « quelqu'un a donc ecrit le KV sans passer par la table ». Cette
+ *  deduction est FAUSSE dans un cas : quand la copie KV est simplement PLUS
+ *  PAUVRE. `tabellenAbgleichen` n'a ni version ni heure pour les distinguer —
+ *  son propre commentaire le dit (« SANS HORLOGE : l'heure du KV est celle du
+ *  navigateur qui ecrit »). Il lui manquait le seul signe disponible sans
+ *  horloge : le VOLUME.
+ *
+ *  CE QUE CETTE FONCTION NE FAIT PAS. Elle ne compare pas les contenus et ne
+ *  tranche aucun conflit : un KV aussi riche, ou plus riche, GAGNE comme
+ *  avant (clauses ④ et ⑤ du banc). Elle ne refuse que ce qui FAIT PERDRE des
+ *  Kaesten, et jamais sur une ecriture — `writeWeek` n'y passe pas. La regle
+ *  ne devient donc pas un verrou : elle cesse d'etre un couteau.
+ *
+ *  ET ELLE NE SE TAIT PAS. Le refus part au journal de reconciliation, celui
+ *  que `leseSyncFehler` rend — un refus silencieux serait le defaut suivant.
+ *
+ *  Un Kasten est « porte » quand sa forme EMBALLEE differe de celle d'un
+ *  `emptyBlock()` : on reutilise la serialisation de la maison plutot que
+ *  d'inventer une notion de vide, et `ohneStand` retire d'abord les
+ *  estampilles pour qu'une date de derniere modification ne compte pas pour
+ *  du contenu. */
+function getrageneKaesten(w) {
+  const leer = JSON.stringify(packWeek({ blocks: [emptyBlock()] }).blocks[0]);
+  return (((w && w.blocks) || []).filter(Boolean)).filter(
+    (b) => JSON.stringify(packWeek({ blocks: [b] }).blocks[0]) !== leer).length;
+}
+function kvKopieIstAermer(tag, ausTabellen, ausKv) {
+  const nTab = getrageneKaesten(ohneStand(ausTabellen));
+  const nKv = getrageneKaesten(ohneStand(ausKv));
+  if (nKv >= nTab) return false;
+  logSyncFehler(tag, new Error(
+    `KV-Kopie aermer als die Tabellen (${nKv} < ${nTab} getragene Kaesten): `
+    + "eine LESUNG schreibt sie nicht zurueck (KASTEN-01)."));
+  return true;
+}

@@ -26,7 +26,7 @@ import { getFile, prepFile, saveFile } from "../../../lib/files.js";
 import { sGet } from "../../../lib/storage.js";
 import { herkunftFuerRechnung } from "../../../lib/herkunft.js";
 import { doppelteZuordnung, doppeltMitFuer, manuelleRechnungenFuer } from "../../../lib/geld.js";
-import { DROLE_LABEL, darfSchreiben } from "../../../lib/roles.js";
+import { DROLE_LABEL } from "../../../lib/roles.js"; import { useSchreibWache } from "../../verwaltung/components/schreibWache.js";
 import ContactActions from "../../../components/ContactActions.jsx";
 import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { NOTATION_KEY } from "../../notation/repository.js";
@@ -679,7 +679,16 @@ export default function BaustellenPostfach(props) {
   // le dossier en mode édition retirait la photo d'un autre. Le domaine
   // `dateien` de `SCHREIB_BEREICHE` n'existait pas : la matrice ne pouvait
   // même pas exprimer la règle. Il existe (lib/roles.js) — le garde le lit.
-  const kannSchreiben = typeof updateWeek === "function" && darfSchreiben("dateien", drole);
+  // 22.10.2026 · SIM5 X05 — IL MANQUAIT LE TROISIEME ARGUMENT, ET IL DECIDAIT
+  // TOUT. `darfSchreiben("dateien", drole)` sans `overrides` (roles.js:1847)
+  // retombe sur la matrice FIGEE ; la porte, elle, lit la surcharge VIVANTE
+  // (`torWache` → `schreibRechteAktuell()`). Les deux divergeaient donc des que
+  // la GF touchait au tableau des SCHREIBRECHTE, dans les DEUX sens : un droit
+  // retire et l'ecran offrait encore, un droit donne et l'ecran cachait
+  // toujours. On ne lit plus la matrice du tout : on demande LA GARDE que la
+  // porte pousse — une seule source, et c'est elle qui redige le motif.
+  const wacheFehler = useSchreibWache("dateien", "fotoHinzufuegen");
+  const kannSchreiben = typeof updateWeek === "function" && !wacheFehler;
 
   const baustellen = useMemo(() => postfachBaustellen(weeks), [weeks]);
   const [suche, setSuche] = useState("");
@@ -690,7 +699,7 @@ export default function BaustellenPostfach(props) {
       .filter(Boolean).join(" ").toLowerCase().includes(q));
   }, [baustellen, suche]);
   const [sel, setSel] = useState(props.baustelleKey || (baustellen[0] && baustellen[0].key) || "");
-  const [vorschau, setVorschau] = useState(null);
+  const [vorschau, setVorschau] = useState(null); const fondGeste = useRef(false);   // ABW-FUHRPARK-02 : les DEUX bouts du geste (l.1592)
   // Recherche active : si la sélection n'est plus dans les résultats, sauter au 1ᵉʳ match.
   useEffect(() => {
     if (props.baustelleKey || !clean(suche)) return;
@@ -1155,8 +1164,15 @@ export default function BaustellenPostfach(props) {
     }
   };
 
+  // 22.10.2026 · SIM5 X05 — le refus A DEMEURE, et AVANT le clic. Il ne depend
+  // PAS de `updateWeek` : un mode de lecture n'est pas un refus de droit, et
+  // dire « pas le droit » a qui n'a demande qu'a regarder serait un mensonge.
+  const refusZeile = wacheFehler
+    ? <p className="hint orange" role="status" data-testid="dateien-postfach-schreibwache-refus">🔒 {wacheFehler}</p>
+    : null;
+
   if (!baustellen.length)
-    return <div className="empty">{tt("Keine Baustelle vorhanden.")}</div>;
+    return <div className="empty">{refusZeile}{tt("Keine Baustelle vorhanden.")}</div>;
 
   const zeitraum = kasten
     ? (kasten.von && kasten.bis
@@ -1166,6 +1182,7 @@ export default function BaustellenPostfach(props) {
 
   const body = (
     <div className="ln-mgmt" data-anker="postfach">
+      {refusZeile}
       {/* Sélecteur de Baustelle (masqué quand ouvert pour une Baustelle précise) */}
       {!props.baustelleKey &&
         <div className="plan-toolbar feld-reihe no-print">
@@ -1589,7 +1606,7 @@ export default function BaustellenPostfach(props) {
   const preview = vorschau && <DateiVorschau file={vorschau} onClose={() => setVorschau(null)} />;
   if (embedded) {
     return (
-      <div className="modal-bg" onClick={(e) => e.target === e.currentTarget && onClose && onClose()}>
+      <div className="modal-bg" onMouseDown={(e) => { fondGeste.current = e.target === e.currentTarget; }} onMouseUp={(e) => { fondGeste.current = fondGeste.current && e.target === e.currentTarget; }} onClick={(e) => { if (fondGeste.current && e.target === e.currentTarget) onClose && onClose(); }}>
         <div className="modal gross">
           <div className="modal-h"><span className="antrag-ic" style={{ background: C.prim }}>🗂</span>
             <b>{tt("Baustellen-Postfach")}</b>

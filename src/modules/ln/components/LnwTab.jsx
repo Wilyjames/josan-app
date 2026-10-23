@@ -92,7 +92,7 @@ export default function LnwTab({
   //  `bis`, `Pause` depuis le réel validé (`istEinsatz`), sinon le prévu
   //  MARQUÉ `geplant` » — les deux cas sont légitimes, les confondre ne
   //  l'est pas.
-  ist = null,
+  ist = null, befund = null, // 22.10, volet 1 : la carte des Befunds — le décompte du Lohn-Manager atteint la feuille LNW
   // Le registre des dossiers, pour le numéro d'AKTE que le formulaire
   // imprime. `null` tant que personne ne l'a lu : sans lui la préparation
   // n'invente pas de numéro, elle dit « zu ergänzen ».
@@ -473,7 +473,7 @@ export default function LnwTab({
           stammdaten={sd}
           kundeName={clean(gewaehlt.kunde)}
           einsaetze={einsaetze}
-          ist={ist}
+          ist={ist} befund={befund}
           kopf={kopf}
           akte={akte}
           personalnummern={personalnummern}

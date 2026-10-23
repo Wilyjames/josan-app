@@ -48,7 +48,7 @@
 // ============================================================
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
-import { logEreignis, akteurPerson, verlaufAkteur } from "../../lib/verlauf.js";
+import { logEreignis, ohneWarten, akteurPerson, verlaufAkteur } from "../../lib/verlauf.js";
 import { clean } from "../../lib/format.js";
 import { DROLE_LABEL } from "../../lib/roles.js";
 import { umfangWaehlen, istMaillon, MAILLON_STAND } from "../../lib/audit/auditMappe.js";
@@ -93,7 +93,7 @@ function handelnde(von) {
 }
 
 async function spure(e) {
-  try { await logEreignis({ domaene: "audit", ...e }); }
+  try { const lauf = logEreignis({ domaene: "audit", ...e }); await ohneWarten(lauf); }
   catch (err) { console.warn("[auditmappe] Verlauf", err); }
 }
 

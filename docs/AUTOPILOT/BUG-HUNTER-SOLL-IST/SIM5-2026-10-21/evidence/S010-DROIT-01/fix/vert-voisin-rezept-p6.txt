@@ -1,0 +1,10 @@
+
+ RUN  v4.1.11 C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o4
+
+ ✓ src/__tests__/agenten-11-09-rezept-pruefungsschein-funktion.test.js (94 tests) 243ms
+
+ Test Files  1 passed (1)
+      Tests  94 passed (94)
+   Start at  10:28:38
+   Duration  21.86s (transform 15.37s, setup 10.39s, import 10.39s, tests 243ms, environment 0ms)
+

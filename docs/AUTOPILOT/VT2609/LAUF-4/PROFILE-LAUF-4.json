@@ -3711,6 +3711,15 @@
      ]
     },
     {
+     "view": "stamm",
+     "label": "Stammdaten",
+     "gruppe": "VERWALTUNG",
+     "v3": [],
+     "deckung": [
+      "2026-12-01|k10-einsatzleiter-stamm#deckung"
+     ]
+    },
+    {
      "view": "abweichungen",
      "label": "Abweichungen & Maßnahmen",
      "gruppe": "QUALITÄT",
@@ -19542,6 +19551,24 @@
      "v3": [],
      "deckung": [
       "2026-12-13|k10-qm-msgs#deckung"
+     ]
+    },
+    {
+     "view": "antr",
+     "label": "Anträge",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-12-15|k10-qm-antr#deckung"
+     ]
+    },
+    {
+     "view": "abwesenheiten",
+     "label": "Abwesenheiten",
+     "gruppe": "KOMMUNIKATION",
+     "v3": [],
+     "deckung": [
+      "2026-12-15|k10-qm-abwesenheiten#deckung"
      ]
     },
     {

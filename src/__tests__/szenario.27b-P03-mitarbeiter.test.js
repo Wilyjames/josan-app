@@ -148,15 +148,18 @@ describe("A · mes Schichten & la Bestätigung", () => {
     await antworte(week, doE, "bestaetigt");
     expect((await statusKarte(week)).get(doE.id).st).toBe("bestaetigt");
   });
-  it("A8 · l'heure change après mon vert → l'empreinte change, ma coche saute", async () => {
+  it("A8 · l'heure change après mon vert → l'empreinte la garde, ma coche TIENT (ordre de Wilfrid du 22.10, 15 h 12)", async () => {
+    // Avant le 22.10 la coche sautait. L'ordre (famille clause 553, volet 5
+    // Istzeiten) : l'empreinte stockée garde l'heure, la COMPARAISON l'ignore
+    // — je vois le nouvel horaire, rien à re-signer.
     const week = macheWoche();
     const mo = schichtVon(week, 0);
     const alt = fingerprint(schnappschuss(mo, week.monday));
     await antworte(week, mo, "bestaetigt");
     week.blocks[0].days[0].uhrzeit = "05:30-13:30";
     const neu = schichtVon(week, 0);
-    expect(fingerprint(schnappschuss(neu, week.monday))).not.toBe(alt);
-    expect((await statusKarte(week)).get(neu.id).st).not.toBe("bestaetigt");
+    expect(fingerprint(schnappschuss(neu, week.monday)), "l'empreinte garde l'heure").not.toBe(alt);
+    expect((await statusKarte(week)).get(neu.id).st, "et la coche tient").toBe("bestaetigt");
   });
 });
 

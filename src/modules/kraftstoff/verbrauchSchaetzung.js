@@ -231,6 +231,7 @@ export function wochenTage(week) {
  *     tage: [7 x { km, liter, eur, fahrten, offen }],
  *     schaetzung: { km, liter, eur, offen, vollstaendig },
  *     ausgezahlt, rest, abweichungPz, ueberSchwelle,
+ *     ohneAuto (Tankgeld d une Schicht du plan sans la case « Auto », a part),
  *     ausserhalb: { materialabholung, werkstatt, buero, sonstiges, summe },
  *     fahrten: [...] }
  *  `rest` et `abweichungPz` sont `null` quand l estimation n est pas
@@ -251,6 +252,13 @@ export function wochenVerbrauch({ week, mitarbeiter = [], unterkuenfte = null, m
 
   // L argent : Schicht de CETTE semaine, ou hors planning date dans la semaine.
   const tagSet = new Set(tage);
+  // Ordre de Wilfrid, 22.10 : « ceux que le einsatzleiter n a pas cocher mit
+  // auto est egalement a part ». L estimation ne compte que les Schichten
+  // dont la case « Auto » du Baustellenkasten est cochee ; ce qui s en
+  // defalque doit etre de la meme espece. Les ids portent la meme forme que
+  // `schichtId` (tag_bi_d_pi), c est la MEME donnee, lue une seule fois.
+  const mitAuto = new Set();
+  for (const e of weekEinsaetze(week)) if (e && e.auto) mitAuto.add(e.id);
   for (const a of anfragen || []) {
     if (!a || !istGenehmigt(a.status)) continue;
     if (a.besonderheit) { if (!tagSet.has(tagDerAnfrage(a))) continue; }
@@ -286,14 +294,16 @@ export function wochenVerbrauch({ week, mitarbeiter = [], unterkuenfte = null, m
       grund: offen ? (fahrten.find((f) => f.grund) || {}).grund || SCHAETZ_WORT.nichtBerechnet : "",
     };
     const ausserhalb = { materialabholung: 0, werkstatt: 0, buero: 0, sonstiges: 0, summe: 0 };
-    let ausgezahltCt = 0;
+    let ausgezahltCt = 0, ohneAutoCt = 0;
     for (const a of z.anfragen) {
       const ct = Math.round(betragDerAnfrage(a) * 100);
       const motiv = motivDerAnfrage(a);
       if (motiv) { ausserhalb[motiv] = r2(ausserhalb[motiv] + ct / 100); ausserhalb.summe = r2(ausserhalb.summe + ct / 100); }
+      else if (!mitAuto.has(a.schichtId)) ohneAutoCt += ct;
       else ausgezahltCt += ct;
     }
     const ausgezahlt = ausgezahltCt / 100;
+    const ohneAuto = ohneAutoCt / 100;
     const vergleichbar = schaetzung.vollstaendig && fahrten.length > 0;
     const rest = vergleichbar ? r2(schaetzung.eur - ausgezahlt) : null;
     const abweichungPz = vergleichbar && schaetzung.eur > 0
@@ -301,6 +311,9 @@ export function wochenVerbrauch({ week, mitarbeiter = [], unterkuenfte = null, m
     return {
       maId: z.maId, name: z.name, verbrauch, tage: tagZeilen, schaetzung,
       ausgezahlt, rest, abweichungPz,
+      // Tankgeld d une Schicht du plan SANS la case « Auto » : a part, sous
+      // son propre nom, ni sur l estimation ni parmi les motifs hors plan.
+      ohneAuto,
       ueberSchwelle: abweichungPz != null && abweichungPz > schwelle,
       // Une Schicht payee sans aucune Schicht conduite au plan : l argent est
       // parti hors estimation. Ce n est pas un depassement chiffrable, c est

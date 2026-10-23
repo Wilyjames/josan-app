@@ -88,7 +88,7 @@ import { stammdatenUnterschied, maZeileNennen, zeilenZuerstSchreiben }
 // Verwaltung qui entrait ensuite, jusqu'au prochain rechargement. Le souvenir
 // est donc tenu là où `AuthGate.jsx` peut le vider au changement de compte —
 // un module sans aucun import, que l'écran de connexion joint pour rien.
-import { rechtVerweigert, rechtVerweigertMerken, rechtWiederFragen,
+import { rechtVerweigertMerken, rechtWiederFragen, nichtJetzt, rueckschlagMerken, erfolgMerken,
   RECHT_FICHEN, RECHT_LOHN } from "./recht-gedaechtnis.js";
 
 export const STAMMDATEN_KEY = "app:stammdaten";
@@ -321,19 +321,19 @@ function lohnAenderungen(soll, ist) {
  *  les barèmes voit des tables vides (RLS) : le serveur refuse l'écriture une
  *  fois, on ne redemande pas. */
 async function lohnAbgleichen(ls) {
-  if (rechtVerweigert(RECHT_LOHN)) return;
+  if (nichtJetzt(RECHT_LOHN)) return;
   let ist;
   try { ist = await lohnZeilenLesen(); }
-  catch (e) { console.warn("[lohnsaetze] Tabellen nicht gelesen — das KV gilt:", e && e.message); return; }
+  catch (e) { rueckschlagMerken(RECHT_LOHN); console.warn("[lohnsaetze] Tabellen nicht gelesen:", e && e.message); return; }
   const liste = lohnAenderungen(lohnKarte(ls), ist);
   if (!liste.length) return;
   try {
-    await lohnSchreiben(liste);
+    await lohnSchreiben(liste); erfolgMerken(RECHT_LOHN);
     try {
       await logEreignis({ domaene: "lohn", aktion: "lohn_tabellen_nachgezogen", ref: "state:lohnsaetze",
         details: { anzahl: liste.length, grund: "Stundenlöhne ausserhalb der Tabellen geschrieben" } });
     } catch { /* journal best-effort */ }
-  } catch (e) {
+  } catch (e) { rueckschlagMerken(RECHT_LOHN);
     if (e && e.code === "kein_recht") { rechtVerweigertMerken(RECHT_LOHN); return; }
     console.warn("[lohnsaetze] Sätze nicht in die Tabellen nachgezogen — das KV gilt:", e && e.message);
   }
@@ -373,10 +373,10 @@ export function fichenRechtVergessen() { rechtWiederFragen(RECHT_FICHEN); }
  *  de lire. Un échec ne prive personne de ses Stammdaten : le bloc est lu de
  *  toute façon, et le manque se dit au journal de la console. */
 async function fichenAbgleichen(sd) {
-  if (rechtVerweigert(RECHT_FICHEN) || !sd || !Array.isArray(sd.mitarbeiter)) return;
+  if (nichtJetzt(RECHT_FICHEN) || !sd || !Array.isArray(sd.mitarbeiter)) return;
   let fichen;
   try { fichen = await fichenZeilenLesen(null); }
-  catch (e) {
+  catch (e) { rueckschlagMerken(RECHT_FICHEN);
     if (e && e.code === "kein_recht") { rechtVerweigertMerken(RECHT_FICHEN); return; }
     console.warn("[stammdaten] Fichen nicht gelesen — das KV gilt:", e && e.message);
     return;
@@ -390,13 +390,13 @@ async function fichenAbgleichen(sd) {
   }
   if (!liste.length) return;
   try {
-    await fichenSchreiben(liste);
+    await fichenSchreiben(liste); erfolgMerken(RECHT_FICHEN);
     try {
       await logEreignis({ domaene: "verwaltung", aktion: "stammdaten_tabellen_nachgezogen", ref: "app:stammdaten",
         details: { anzahl: liste.length, refs: liste.slice(0, 20).map((x) => String(x.fiche.id)),
           grund: "Stammdaten ausserhalb der Tabellen geschrieben" } });
     } catch { /* journal best-effort */ }
-  } catch (e) {
+  } catch (e) { rueckschlagMerken(RECHT_FICHEN);
     if (e && e.code === "kein_recht") { rechtVerweigertMerken(RECHT_FICHEN); return; }
     console.warn("[stammdaten] Fichen nicht in die Tabellen nachgezogen — das KV gilt:", e && e.message);
   }
@@ -460,7 +460,7 @@ const kollisionWegen = (m, ursache) => {
  *  par tous les profils qui lisent `mitarbeiter`. Une panne ne se troque pas
  *  contre une fuite. */
 async function fichenZuerst(basis, neuSd) {
-  if (rechtVerweigert(RECHT_FICHEN)) return;   // refusé une fois : on ne redemande pas
+  if (nichtJetzt(RECHT_FICHEN)) return;   // refusé, ou recul pas écoulé : on ne redemande pas maintenant
   const d = stammdatenUnterschied(basis, neuSd);
   const geaendert = d.geaendert.map((z) => String(z.ref));
   const register = neuSd && neuSd.austritte && typeof neuSd.austritte === "object" ? neuSd.austritte : {};
@@ -470,7 +470,7 @@ async function fichenZuerst(basis, neuSd) {
   const neuFiche = new Map(((neuSd && neuSd.mitarbeiter) || []).filter((m) => m && m.id != null).map((m) => [String(m.id), m]));
   let ist;
   try { ist = await fichenZeilenLesen([...geaendert, ...weg]); }
-  catch (e) {
+  catch (e) { rueckschlagMerken(RECHT_FICHEN);
     if (e && e.code === "kein_recht") { rechtVerweigertMerken(RECHT_FICHEN); return; }
     throw e;
   }
@@ -488,8 +488,8 @@ async function fichenZuerst(basis, neuSd) {
     liste.push({ ref, austritt: register[ref], version: z ? z.version : null });
   }
   if (!liste.length) return;
-  try { await fichenSchreiben(liste); }
-  catch (e) {
+  try { await fichenSchreiben(liste); erfolgMerken(RECHT_FICHEN); }
+  catch (e) { rueckschlagMerken(RECHT_FICHEN);
     if (e && e.code === "fiche_geaendert") throw kollisionWegen(neuFiche.get(String(e.ref)) || altFiche.get(String(e.ref)), e);
     if (e && e.code === "kein_recht") { rechtVerweigertMerken(RECHT_FICHEN); return; }
     throw e;

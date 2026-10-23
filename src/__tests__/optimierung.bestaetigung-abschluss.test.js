@@ -26,11 +26,13 @@ describe("§3.4 — quand faut-il redemander une confirmation ?", () => {
     const r = bestaetigungErneutNoetig({ alt: S(), neu: S() });
     expect(r.noetig).toBe(false);
   });
-  it("l'heure change vraiment → nouvelle confirmation, motif nommé", () => {
+  it("l'heure change vraiment → RIEN à re-signer, mais le changement est DIT (ordre de Wilfrid du 22.10, 15 h 12)", () => {
+    // Avant le 22.10 ce banc exigeait une nouvelle confirmation. L'ordre de
+    // Wilfrid (famille clause 553) : un changement d'Uhrzeit n'invalide pas
+    // les confirmations des Mitarbeiter déjà planifiés.
     const r = bestaetigungErneutNoetig({ alt: S(), neu: S({ u: "05:00-13:00" }) });
-    expect(r.noetig).toBe(true);
-    expect(r.gruende[0].wort).toBe("Uhrzeit");
-    expect(r.gruende[0].alt).toBe("07:00-15:00");
+    expect(r.noetig).toBe(false);
+    expect(r.unwesentlich).toContain("Uhrzeit");
   });
   it("LA FONCTION change → nouvelle confirmation (elle n'était pas suivie)", () => {
     const r = bestaetigungErneutNoetig({ alt: S(), neu: S({ f: "ATWS" }) });
@@ -61,8 +63,12 @@ describe("§3.4 — quand faut-il redemander une confirmation ?", () => {
     expect(gleicherFingerprint("2026-08-12|07:00-15:00|Speyer Bf|Nord",
       "2026-08-12|7.00 – 15.00|  speyer bf|nord"),
     "sinon un déploiement invaliderait toutes les confirmations d'un coup").toBe(true);
+    // 22.10, ordre de Wilfrid (15 h 12) : une Uhrzeit déplacée ne périme plus
+    // l'empreinte — le témoin contraire passe donc par la Baustelle.
     expect(gleicherFingerprint("2026-08-12|07:00-15:00|Speyer Bf|Nord",
-      "2026-08-12|05:00-13:00|Speyer Bf|Nord")).toBe(false);
+      "2026-08-12|05:00-13:00|Speyer Bf|Nord")).toBe(true);
+    expect(gleicherFingerprint("2026-08-12|07:00-15:00|Speyer Bf|Nord",
+      "2026-08-12|07:00-15:00|Worms Hbf|Nord")).toBe(false);
   });
 });
 

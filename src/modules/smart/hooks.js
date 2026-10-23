@@ -16,10 +16,10 @@ export function useWoerterbuch() {
     queryFn: () => woerterbuchRepository.liste(),
   });
   return useMemo(() => {
-    const refresh = () => queryClient.invalidateQueries({ queryKey: WOERTERBUCH_QK });
+    const refresh = () => queryClient.invalidateQueries({ queryKey: WOERTERBUCH_QK })
+      .then(() => {}, (e) => console.warn("[woerterbuch] Auffrischung", e));
     const geste = (fn) => async (args) => {
-      const r = await fn(args);
-      refresh();
+      const r = await fn(args); await refresh();
       return r;
     };
     return {
@@ -70,12 +70,12 @@ export function useDossiers() {
     queryFn: () => dossierRepository.liste(),
   });
   return useMemo(() => {
-    const refresh = () => queryClient.invalidateQueries({ queryKey: DOSSIER_QK });
-    const koordAuch = () => queryClient.invalidateQueries({ queryKey: ["koordination"] });
+    const refresh = () => queryClient.invalidateQueries({ queryKey: DOSSIER_QK })
+      .then(() => {}, (e) => console.warn("[dossier] Auffrischung", e));
+    const koordAuch = () => queryClient.invalidateQueries({ queryKey: ["koordination"] })
+      .then(() => {}, (e) => console.warn("[dossier] Auffrischung Koordination", e));
     const geste = (fn, koord = false) => async (args) => {
-      const r = await fn(args);
-      refresh();
-      if (koord) koordAuch();
+      const r = await fn(args); await refresh(); if (koord) await koordAuch();
       return r;
     };
     return {

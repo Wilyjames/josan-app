@@ -1,0 +1,21 @@
+# KASTEN-01 — VERT (correctif en place)
+# 2026-10-22T22:57:07Z
+
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ ✓ src/data/__tests__/sim5-kasten-01-lesen-schreibt-nicht-aermer.test.js > KASTEN-01 · (b) une LECTURE ne doit pas appauvrir les tables — PRIORITÉ > ① 31 blocs dans les tables, 1 dans le KV : la lecture ne les écrase pas 10ms
+ ✓ src/data/__tests__/sim5-kasten-01-lesen-schreibt-nicht-aermer.test.js > KASTEN-01 · (b) une LECTURE ne doit pas appauvrir les tables — PRIORITÉ > ② et elle le DIT au journal de réconciliation — un refus ne se tait jamais 3ms
+ ✓ src/data/__tests__/sim5-kasten-01-lesen-schreibt-nicht-aermer.test.js > KASTEN-01 · (b) une LECTURE ne doit pas appauvrir les tables — PRIORITÉ > ③ un seul bloc de moins suffit : la règle ne se mesure pas en proportion 4ms
+ ✓ src/data/__tests__/sim5-kasten-01-lesen-schreibt-nicht-aermer.test.js > KASTEN-01 · ce que le correctif ne doit PAS casser > ④ Wortlaut 532 ⑥ tient : un KV AUSSI RICHE écrit ailleurs gagne et retourne aux tables 13ms
+ ✓ src/data/__tests__/sim5-kasten-01-lesen-schreibt-nicht-aermer.test.js > KASTEN-01 · ce que le correctif ne doit PAS casser > ⑤ un KV PLUS RICHE que les tables gagne aussi — la règle n'est pas devenue un verrou 3ms
+ ✓ src/data/__tests__/sim5-kasten-01-lesen-schreibt-nicht-aermer.test.js > KASTEN-01 · ce que le correctif ne doit PAS casser > ⑥ urgence-1410 tient : refus de DROIT sur les tables, la lecture rend le KV et ne lève pas 1ms
+ ✓ src/data/__tests__/sim5-kasten-01-lesen-schreibt-nicht-aermer.test.js > KASTEN-01 · ce que le correctif ne doit PAS casser > ⑦ et une semaine absente des tables se lit toujours au KV 1ms
+ ✓ src/data/__tests__/sim5-kasten-01-lesen-schreibt-nicht-aermer.test.js > KASTEN-01 · (a) les deux sources refusées — mesuré, et nommé > ⑧ refus de DROIT sur les tables + aucune copie KV : la lecture rend null EN SILENCE 1ms
+ ✓ src/data/__tests__/sim5-kasten-01-lesen-schreibt-nicht-aermer.test.js > KASTEN-01 · (a) les deux sources refusées — mesuré, et nommé > ⑨ et ce null est INDISTINGUABLE de « pas encore dans les tables » 1ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  00:57:08
+   Duration  4.53s (transform 3.76s, setup 2.89s, import 1.45s, tests 37ms, environment 0ms)
+

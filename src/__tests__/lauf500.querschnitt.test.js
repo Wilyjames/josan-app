@@ -207,11 +207,14 @@ describe("ACTE 2 · la Schicht change après coup — la confirmation doit se re
     return { conf2, apres, eApres: weekEinsaetze(apres)[0] };
   };
 
-  it("l'HORAIRE change : le statut repasse à « geändert »", () => {
+  it("l'HORAIRE change : la confirmation TIENT (ordre de Wilfrid du 22.10, 15 h 12)", () => {
+    // Avant le 22.10 : « on ne fait pas travailler quelqu'un 2 h plus tôt
+    // sans lui redemander » — geändert. L'ordre (famille clause 553, volet 5
+    // Istzeiten) renverse : l'Uhrzeit ne périme plus une Bestätigung ; le
+    // témoin FONCTION juste en dessous garde la règle verte armée.
     const { conf2, apres, eApres } = confirmerPuisChanger({ uhrzeit: "05:00-14:00" });
     const st = wochenStatus(apres, {}, conf2).get(eApres.id);
-    expect(st.st, "on ne fait pas travailler quelqu'un 2 h plus tôt sans lui redemander")
-      .toBe("geaendert");
+    expect(st.st).toBe("bestaetigt");
   });
   it("la FONCTION change : idem — c'est un autre métier, une autre PSA", () => {
     const { conf2, apres, eApres } = confirmerPuisChanger({ funktion: "100 SI" });
@@ -221,13 +224,21 @@ describe("ACTE 2 · la Schicht change après coup — la confirmation doit se re
     const { conf2, apres, eApres } = confirmerPuisChanger({});
     expect(wochenStatus(apres, {}, conf2).get(eApres.id).st).toBe("bestaetigt");
   });
-  it("et la PORTE suit le même verdict : « geändert » ne paie pas", () => {
+  it("et la PORTE suit le même verdict : l'heure bougée reste confirmée et PAIE ; la fonction bougée, elle, ne paie pas", () => {
+    // Même ordre du 22.10 (15 h 12) : torBestaetigt continue de payer une
+    // Schicht confirmée dont l'heure a bougé — et le témoin « fonction »
+    // prouve que la porte refuse toujours un vrai changement.
     const { conf2, apres } = confirmerPuisChanger({ uhrzeit: "05:00-14:00" });
     setBestaetigungsTor({ conf: {}, conf2, ab: BESTAETIGUNG_PFLICHT_AB });
     const e = weekEinsaetze(apres);
     expect(e[0].wirk.zaehlt,
-      "la porte et l'écran ne peuvent pas dire deux choses différentes").toBe(false);
-    expect(lohnVon(e).summe.brutto).toBe(0);
+      "la porte et l'écran ne peuvent pas dire deux choses différentes").toBe(true);
+    expect(lohnVon(e).summe.brutto).toBeGreaterThan(0);
+    const fn = confirmerPuisChanger({ funktion: "100 SI" });
+    setBestaetigungsTor({ conf: {}, conf2: fn.conf2, ab: BESTAETIGUNG_PFLICHT_AB });
+    const e2 = weekEinsaetze(fn.apres);
+    expect(e2[0].wirk.zaehlt, "un autre métier reste à re-signer, et ne paie pas").toBe(false);
+    expect(lohnVon(e2).summe.brutto).toBe(0);
   });
 });
 
