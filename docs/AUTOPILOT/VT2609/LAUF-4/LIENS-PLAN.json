@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-23T10:24:37.892Z",
+ "erzeugtAm": "2026-10-23T13:44:52.522Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -37,7 +37,7 @@
   "chaines": 17,
   "portesCiteesInconnues": 38,
   "lectures": 13412,
-  "ancresIntrouvables": 574
+  "ancresIntrouvables": 573
  },
  "parJour": {
   "2026-11-26": {
@@ -77496,11 +77496,6 @@
   ],
   "lage-r3": [
    "2026-11-29|master|funktion|lage-r3#v3"
-  ],
-  "loehne": [
-   "2026-12-02|k10-qm-loehne#deckung",
-   "2026-12-04|k10-lohn-loehne#deckung",
-   "2026-12-06|k10-gf-loehne#deckung"
   ],
   "lohn-abzuege-vorschuss": [
    "2026-11-26|gf|vorschuss-entscheiden|M01#v3",

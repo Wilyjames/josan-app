@@ -2806,9 +2806,9 @@
   "a_lire": "0 noms / 0 citation — le lot est a 100 % de decide (les deux noms arrives au train 3 sont decides par leurs porteurs, O6 et lot C).",
   "retrait_k4": "K4 a retire 243 citations « sans ecran » PAR CITATION (tete 7ae787d45) : objekt 228, material-mitarbeiter-entfernt 8, master-personalakte-trennen 7. La relecture du 14.10 au soir, qui lit aussi le `ort` de chaque citation, en trouve SEPT de plus chez objekt (Unterkunft › Vertraege & Zahlungen, « aucun bouton n'appelle cette porte ») : 235 sans ecran et non 228. Les 30 qui restent a objekt nomment un vrai chemin et passent a « ancre a poser »."
  },
- "erzeugtAm": "2026-10-23T10:25:15.951Z",
+ "erzeugtAm": "2026-10-23T13:45:33.649Z",
  "gesten": 7345,
- "releve": 2752,
+ "releve": 2753,
  "noms": 162,
  "citations": 1395,
  "parProposition": {
@@ -6408,6 +6408,7 @@
       "kunden.ungeregelt@src/modules/verwaltung/components/KundenStammdaten.jsx:206",
       "kunden.version@src/modules/verwaltung/components/KundenStammdaten.jsx:293",
       "kunden.waehlen@src/modules/verwaltung/components/KundenStammdaten.jsx:223",
+      "loehne-nur-lesen@src/legacy/App.jsx:14106",
       "ma-urlaubtage@src/legacy/App.jsx:19393[prop]",
       "schreibrecht.@src/legacy/App.jsx:19315[ausdruck]",
       "stammdaten.funktionen@src/legacy/App.jsx:19482[prop]",
@@ -6630,6 +6631,7 @@
       "kunden.ungeregelt@src/modules/verwaltung/components/KundenStammdaten.jsx:206",
       "kunden.version@src/modules/verwaltung/components/KundenStammdaten.jsx:293",
       "kunden.waehlen@src/modules/verwaltung/components/KundenStammdaten.jsx:223",
+      "loehne-nur-lesen@src/legacy/App.jsx:14106",
       "ma-urlaubtage@src/legacy/App.jsx:19393[prop]",
       "schreibrecht.@src/legacy/App.jsx:19315[ausdruck]",
       "stammdaten.funktionen@src/legacy/App.jsx:19482[prop]",
@@ -29110,7 +29112,7 @@
    "fiche": {
     "profil": "kraftstoff",
     "funktion": "Kraftstoff — la semaine estimée, ce qui s'en défalque, le hors planning et le seuil › Au-delà du seuil, l'alerte se lit, rien n'est bloqué",
-    "input": "Régler kraftstoff.verbrauch-schwelle à 10 et toucher kraftstoff.verbrauch-schwelle-speichern, sur une semaine payée 15 % au-dessus de son estimation.",
+    "input": "Ouvrir kraftstoff.reiter-einstellungen, régler kraftstoff.einstellungen-toleranz à 10 et toucher kraftstoff.einstellungen-toleranz-speichern, puis ro…",
     "tore": [
      "kraftstoffRepository.verbrauchRegelnSpeichern"
     ]
@@ -50948,6 +50950,7 @@
       "kunden.ungeregelt@src/modules/verwaltung/components/KundenStammdaten.jsx:206",
       "kunden.version@src/modules/verwaltung/components/KundenStammdaten.jsx:293",
       "kunden.waehlen@src/modules/verwaltung/components/KundenStammdaten.jsx:223",
+      "loehne-nur-lesen@src/legacy/App.jsx:14106",
       "ma-urlaubtage@src/legacy/App.jsx:19393[prop]",
       "schreibrecht.@src/legacy/App.jsx:19315[ausdruck]",
       "stammdaten.funktionen@src/legacy/App.jsx:19482[prop]",

@@ -7035,9 +7035,9 @@
    "vocabulaire": "nom-du-code"
   }
  },
- "erzeugtAm": "2026-10-23T10:25:12.806Z",
+ "erzeugtAm": "2026-10-23T13:45:30.651Z",
  "gesten": 7345,
- "releve": 2752,
+ "releve": 2753,
  "noms": 494,
  "citations": 2586,
  "parProposition": {
@@ -31345,6 +31345,7 @@
       "kondition.version@src/modules/lohn/components/KonditionenGueltigAb.jsx:314",
       "kondition.verworfen@src/modules/lohn/components/KonditionenGueltigAb.jsx:197",
       "kondition.zuruecknehmen@src/modules/lohn/components/KonditionenGueltigAb.jsx:323",
+      "loehne-nur-lesen@src/legacy/App.jsx:14106",
       "lohn-konditionen-schreibwache-refus@src/modules/lohn/components/KonditionenGueltigAb.jsx:188"
      ]
     },
@@ -36955,6 +36956,7 @@
       "kunden.ungeregelt@src/modules/verwaltung/components/KundenStammdaten.jsx:206",
       "kunden.version@src/modules/verwaltung/components/KundenStammdaten.jsx:293",
       "kunden.waehlen@src/modules/verwaltung/components/KundenStammdaten.jsx:223",
+      "loehne-nur-lesen@src/legacy/App.jsx:14106",
       "ma-urlaubtage@src/legacy/App.jsx:19393[prop]",
       "schreibrecht.@src/legacy/App.jsx:19315[ausdruck]",
       "stammdaten.funktionen@src/legacy/App.jsx:19482[prop]",
@@ -41014,6 +41016,7 @@
       "kondition.version@src/modules/lohn/components/KonditionenGueltigAb.jsx:314",
       "kondition.verworfen@src/modules/lohn/components/KonditionenGueltigAb.jsx:197",
       "kondition.zuruecknehmen@src/modules/lohn/components/KonditionenGueltigAb.jsx:323",
+      "loehne-nur-lesen@src/legacy/App.jsx:14106",
       "lohn-konditionen-schreibwache-refus@src/modules/lohn/components/KonditionenGueltigAb.jsx:188"
      ]
     },
@@ -41076,6 +41079,7 @@
       "kondition.version@src/modules/lohn/components/KonditionenGueltigAb.jsx:314",
       "kondition.verworfen@src/modules/lohn/components/KonditionenGueltigAb.jsx:197",
       "kondition.zuruecknehmen@src/modules/lohn/components/KonditionenGueltigAb.jsx:323",
+      "loehne-nur-lesen@src/legacy/App.jsx:14106",
       "lohn-konditionen-schreibwache-refus@src/modules/lohn/components/KonditionenGueltigAb.jsx:188"
      ]
     }
@@ -43299,6 +43303,7 @@
       "kunden.ungeregelt@src/modules/verwaltung/components/KundenStammdaten.jsx:206",
       "kunden.version@src/modules/verwaltung/components/KundenStammdaten.jsx:293",
       "kunden.waehlen@src/modules/verwaltung/components/KundenStammdaten.jsx:223",
+      "loehne-nur-lesen@src/legacy/App.jsx:14106",
       "ma-urlaubtage@src/legacy/App.jsx:19393[prop]",
       "schreibrecht.@src/legacy/App.jsx:19315[ausdruck]",
       "stammdaten.funktionen@src/legacy/App.jsx:19482[prop]",
@@ -46901,6 +46906,7 @@
       "kunden.ungeregelt@src/modules/verwaltung/components/KundenStammdaten.jsx:206",
       "kunden.version@src/modules/verwaltung/components/KundenStammdaten.jsx:293",
       "kunden.waehlen@src/modules/verwaltung/components/KundenStammdaten.jsx:223",
+      "loehne-nur-lesen@src/legacy/App.jsx:14106",
       "ma-urlaubtage@src/legacy/App.jsx:19393[prop]",
       "schreibrecht.@src/legacy/App.jsx:19315[ausdruck]",
       "stammdaten.funktionen@src/legacy/App.jsx:19482[prop]",
@@ -52272,6 +52278,7 @@
       "kondition.version@src/modules/lohn/components/KonditionenGueltigAb.jsx:314",
       "kondition.verworfen@src/modules/lohn/components/KonditionenGueltigAb.jsx:197",
       "kondition.zuruecknehmen@src/modules/lohn/components/KonditionenGueltigAb.jsx:323",
+      "loehne-nur-lesen@src/legacy/App.jsx:14106",
       "lohn-konditionen-schreibwache-refus@src/modules/lohn/components/KonditionenGueltigAb.jsx:188"
      ]
     }
@@ -61664,6 +61671,7 @@
       "kunden.ungeregelt@src/modules/verwaltung/components/KundenStammdaten.jsx:206",
       "kunden.version@src/modules/verwaltung/components/KundenStammdaten.jsx:293",
       "kunden.waehlen@src/modules/verwaltung/components/KundenStammdaten.jsx:223",
+      "loehne-nur-lesen@src/legacy/App.jsx:14106",
       "ma-urlaubtage@src/legacy/App.jsx:19393[prop]",
       "schreibrecht.@src/legacy/App.jsx:19315[ausdruck]",
       "stammdaten.funktionen@src/legacy/App.jsx:19482[prop]",
@@ -75023,6 +75031,7 @@
       "kunden.ungeregelt@src/modules/verwaltung/components/KundenStammdaten.jsx:206",
       "kunden.version@src/modules/verwaltung/components/KundenStammdaten.jsx:293",
       "kunden.waehlen@src/modules/verwaltung/components/KundenStammdaten.jsx:223",
+      "loehne-nur-lesen@src/legacy/App.jsx:14106",
       "ma-urlaubtage@src/legacy/App.jsx:19393[prop]",
       "schreibrecht.@src/legacy/App.jsx:19315[ausdruck]",
       "stammdaten.funktionen@src/legacy/App.jsx:19482[prop]",
@@ -76038,6 +76047,7 @@
       "kunden.ungeregelt@src/modules/verwaltung/components/KundenStammdaten.jsx:206",
       "kunden.version@src/modules/verwaltung/components/KundenStammdaten.jsx:293",
       "kunden.waehlen@src/modules/verwaltung/components/KundenStammdaten.jsx:223",
+      "loehne-nur-lesen@src/legacy/App.jsx:14106",
       "ma-urlaubtage@src/legacy/App.jsx:19393[prop]",
       "schreibrecht.@src/legacy/App.jsx:19315[ausdruck]",
       "stammdaten.funktionen@src/legacy/App.jsx:19482[prop]",
@@ -77772,6 +77782,7 @@
       "lnwv-zu-stammdaten@src/modules/ln/components/LnwVorbereitung.jsx:316",
       "lnwv.unterschreitung@src/modules/ln/components/LnwVorbereitung.jsx:461",
       "lnwv.vorlage@src/modules/ln/components/LnwVorbereitung.jsx:282",
+      "loehne-nur-lesen@src/legacy/App.jsx:14106",
       "lohn-abschluss-erzwungen@src/modules/abschluss/components/MonatsAbschluss.jsx:318",
       "lohn-abschluss-oeffnen-bestaetigen@src/modules/abschluss/components/MonatsAbschluss.jsx:435",
       "lohn-abschluss-oeffnen-grund@src/modules/abschluss/components/MonatsAbschluss.jsx:432",
@@ -89563,6 +89574,7 @@
       "lnwv-zu-stammdaten@src/modules/ln/components/LnwVorbereitung.jsx:316",
       "lnwv.unterschreitung@src/modules/ln/components/LnwVorbereitung.jsx:461",
       "lnwv.vorlage@src/modules/ln/components/LnwVorbereitung.jsx:282",
+      "loehne-nur-lesen@src/legacy/App.jsx:14106",
       "lohn-abschluss-erzwungen@src/modules/abschluss/components/MonatsAbschluss.jsx:318",
       "lohn-abschluss-oeffnen-bestaetigen@src/modules/abschluss/components/MonatsAbschluss.jsx:435",
       "lohn-abschluss-oeffnen-grund@src/modules/abschluss/components/MonatsAbschluss.jsx:432",
@@ -94606,6 +94618,7 @@
       "lnwv-zu-stammdaten@src/modules/ln/components/LnwVorbereitung.jsx:316",
       "lnwv.unterschreitung@src/modules/ln/components/LnwVorbereitung.jsx:461",
       "lnwv.vorlage@src/modules/ln/components/LnwVorbereitung.jsx:282",
+      "loehne-nur-lesen@src/legacy/App.jsx:14106",
       "lohn-abschluss-erzwungen@src/modules/abschluss/components/MonatsAbschluss.jsx:318",
       "lohn-abschluss-oeffnen-bestaetigen@src/modules/abschluss/components/MonatsAbschluss.jsx:435",
       "lohn-abschluss-oeffnen-grund@src/modules/abschluss/components/MonatsAbschluss.jsx:432",
@@ -97495,6 +97508,7 @@
       "lnwv-zu-stammdaten@src/modules/ln/components/LnwVorbereitung.jsx:316",
       "lnwv.unterschreitung@src/modules/ln/components/LnwVorbereitung.jsx:461",
       "lnwv.vorlage@src/modules/ln/components/LnwVorbereitung.jsx:282",
+      "loehne-nur-lesen@src/legacy/App.jsx:14106",
       "lohn-abschluss-erzwungen@src/modules/abschluss/components/MonatsAbschluss.jsx:318",
       "lohn-abschluss-oeffnen-bestaetigen@src/modules/abschluss/components/MonatsAbschluss.jsx:435",
       "lohn-abschluss-oeffnen-grund@src/modules/abschluss/components/MonatsAbschluss.jsx:432",
@@ -103445,6 +103459,7 @@
       "kunden.ungeregelt@src/modules/verwaltung/components/KundenStammdaten.jsx:206",
       "kunden.version@src/modules/verwaltung/components/KundenStammdaten.jsx:293",
       "kunden.waehlen@src/modules/verwaltung/components/KundenStammdaten.jsx:223",
+      "loehne-nur-lesen@src/legacy/App.jsx:14106",
       "ma-urlaubtage@src/legacy/App.jsx:19393[prop]",
       "schreibrecht.@src/legacy/App.jsx:19315[ausdruck]",
       "stammdaten.funktionen@src/legacy/App.jsx:19482[prop]",
@@ -103721,6 +103736,7 @@
       "kunden.ungeregelt@src/modules/verwaltung/components/KundenStammdaten.jsx:206",
       "kunden.version@src/modules/verwaltung/components/KundenStammdaten.jsx:293",
       "kunden.waehlen@src/modules/verwaltung/components/KundenStammdaten.jsx:223",
+      "loehne-nur-lesen@src/legacy/App.jsx:14106",
       "ma-urlaubtage@src/legacy/App.jsx:19393[prop]",
       "schreibrecht.@src/legacy/App.jsx:19315[ausdruck]",
       "stammdaten.funktionen@src/legacy/App.jsx:19482[prop]",
@@ -118593,6 +118609,7 @@
       "lnwv-zu-stammdaten@src/modules/ln/components/LnwVorbereitung.jsx:316",
       "lnwv.unterschreitung@src/modules/ln/components/LnwVorbereitung.jsx:461",
       "lnwv.vorlage@src/modules/ln/components/LnwVorbereitung.jsx:282",
+      "loehne-nur-lesen@src/legacy/App.jsx:14106",
       "lohn-abschluss-erzwungen@src/modules/abschluss/components/MonatsAbschluss.jsx:318",
       "lohn-abschluss-oeffnen-bestaetigen@src/modules/abschluss/components/MonatsAbschluss.jsx:435",
       "lohn-abschluss-oeffnen-grund@src/modules/abschluss/components/MonatsAbschluss.jsx:432",
@@ -121475,6 +121492,7 @@
       "lnwv-zu-stammdaten@src/modules/ln/components/LnwVorbereitung.jsx:316",
       "lnwv.unterschreitung@src/modules/ln/components/LnwVorbereitung.jsx:461",
       "lnwv.vorlage@src/modules/ln/components/LnwVorbereitung.jsx:282",
+      "loehne-nur-lesen@src/legacy/App.jsx:14106",
       "lohn-abschluss-erzwungen@src/modules/abschluss/components/MonatsAbschluss.jsx:318",
       "lohn-abschluss-oeffnen-bestaetigen@src/modules/abschluss/components/MonatsAbschluss.jsx:435",
       "lohn-abschluss-oeffnen-grund@src/modules/abschluss/components/MonatsAbschluss.jsx:432",
@@ -126248,7 +126266,7 @@
    "fiche": {
     "profil": "kraftstoff",
     "funktion": "Kraftstoff — la semaine estimée, ce qui s'en défalque, le hors planning et le seuil › Au-delà du seuil, l'alerte se lit, rien n'est bloqué",
-    "input": "Régler kraftstoff.verbrauch-schwelle à 10 et toucher kraftstoff.verbrauch-schwelle-speichern, sur une semaine payée 15 % au-dessus de son estimation.",
+    "input": "Ouvrir kraftstoff.reiter-einstellungen, régler kraftstoff.einstellungen-toleranz à 10 et toucher kraftstoff.einstellungen-toleranz-speichern, puis ro…",
     "tore": [
      "kraftstoffRepository.verbrauchRegelnSpeichern"
     ]
@@ -127961,6 +127979,7 @@
       "lnwv-zu-stammdaten@src/modules/ln/components/LnwVorbereitung.jsx:316",
       "lnwv.unterschreitung@src/modules/ln/components/LnwVorbereitung.jsx:461",
       "lnwv.vorlage@src/modules/ln/components/LnwVorbereitung.jsx:282",
+      "loehne-nur-lesen@src/legacy/App.jsx:14106",
       "lohn-abschluss-erzwungen@src/modules/abschluss/components/MonatsAbschluss.jsx:318",
       "lohn-abschluss-oeffnen-bestaetigen@src/modules/abschluss/components/MonatsAbschluss.jsx:435",
       "lohn-abschluss-oeffnen-grund@src/modules/abschluss/components/MonatsAbschluss.jsx:432",
@@ -136488,6 +136507,7 @@
       "lnwv-zu-stammdaten@src/modules/ln/components/LnwVorbereitung.jsx:316",
       "lnwv.unterschreitung@src/modules/ln/components/LnwVorbereitung.jsx:461",
       "lnwv.vorlage@src/modules/ln/components/LnwVorbereitung.jsx:282",
+      "loehne-nur-lesen@src/legacy/App.jsx:14106",
       "lohn-abschluss-erzwungen@src/modules/abschluss/components/MonatsAbschluss.jsx:318",
       "lohn-abschluss-oeffnen-bestaetigen@src/modules/abschluss/components/MonatsAbschluss.jsx:435",
       "lohn-abschluss-oeffnen-grund@src/modules/abschluss/components/MonatsAbschluss.jsx:432",
@@ -143927,6 +143947,7 @@
       "lnwv-zu-stammdaten@src/modules/ln/components/LnwVorbereitung.jsx:316",
       "lnwv.unterschreitung@src/modules/ln/components/LnwVorbereitung.jsx:461",
       "lnwv.vorlage@src/modules/ln/components/LnwVorbereitung.jsx:282",
+      "loehne-nur-lesen@src/legacy/App.jsx:14106",
       "lohn-abschluss-erzwungen@src/modules/abschluss/components/MonatsAbschluss.jsx:318",
       "lohn-abschluss-oeffnen-bestaetigen@src/modules/abschluss/components/MonatsAbschluss.jsx:435",
       "lohn-abschluss-oeffnen-grund@src/modules/abschluss/components/MonatsAbschluss.jsx:432",
@@ -146818,6 +146839,7 @@
       "lnwv-zu-stammdaten@src/modules/ln/components/LnwVorbereitung.jsx:316",
       "lnwv.unterschreitung@src/modules/ln/components/LnwVorbereitung.jsx:461",
       "lnwv.vorlage@src/modules/ln/components/LnwVorbereitung.jsx:282",
+      "loehne-nur-lesen@src/legacy/App.jsx:14106",
       "lohn-abschluss-erzwungen@src/modules/abschluss/components/MonatsAbschluss.jsx:318",
       "lohn-abschluss-oeffnen-bestaetigen@src/modules/abschluss/components/MonatsAbschluss.jsx:435",
       "lohn-abschluss-oeffnen-grund@src/modules/abschluss/components/MonatsAbschluss.jsx:432",
@@ -153957,6 +153979,7 @@
       "lnwv-zu-stammdaten@src/modules/ln/components/LnwVorbereitung.jsx:316",
       "lnwv.unterschreitung@src/modules/ln/components/LnwVorbereitung.jsx:461",
       "lnwv.vorlage@src/modules/ln/components/LnwVorbereitung.jsx:282",
+      "loehne-nur-lesen@src/legacy/App.jsx:14106",
       "lohn-abschluss-erzwungen@src/modules/abschluss/components/MonatsAbschluss.jsx:318",
       "lohn-abschluss-oeffnen-bestaetigen@src/modules/abschluss/components/MonatsAbschluss.jsx:435",
       "lohn-abschluss-oeffnen-grund@src/modules/abschluss/components/MonatsAbschluss.jsx:432",
@@ -156834,6 +156857,7 @@
       "lnwv-zu-stammdaten@src/modules/ln/components/LnwVorbereitung.jsx:316",
       "lnwv.unterschreitung@src/modules/ln/components/LnwVorbereitung.jsx:461",
       "lnwv.vorlage@src/modules/ln/components/LnwVorbereitung.jsx:282",
+      "loehne-nur-lesen@src/legacy/App.jsx:14106",
       "lohn-abschluss-erzwungen@src/modules/abschluss/components/MonatsAbschluss.jsx:318",
       "lohn-abschluss-oeffnen-bestaetigen@src/modules/abschluss/components/MonatsAbschluss.jsx:435",
       "lohn-abschluss-oeffnen-grund@src/modules/abschluss/components/MonatsAbschluss.jsx:432",
