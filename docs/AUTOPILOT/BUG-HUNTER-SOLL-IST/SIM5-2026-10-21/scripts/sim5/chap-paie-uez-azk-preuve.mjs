@@ -32,10 +32,10 @@ import { dossierPreuve, wiederholtPruefen, journalEcrituresPoser } from "./aides
 import { navigieren, refusGelesen, waehlen } from "../../../../../../scripts/v10/lauf4/ecran/seite.mjs";
 import { supabaseHosts } from "./garde-reseau.mjs";
 
-// MAJ 22.10 22h06 UTC reel (coordinateur cloud, pose du train 2 en cours) :
+// MAJ 23.10 06h52 UTC reel (coordinateur cloud, pose du train 3) :
 // nouveau build annonce apres cette pose -- relire build_servi d'abord,
 // comme toujours, sans presumer qu'il correspond encore a la reconnexion.
-const BUILD_ATTENDU = "index-6_SYAMZ3.js";
+const BUILD_ATTENDU = "index-B41FnQFB.js";
 const NOMS_JEU = ["Alice Muster", "Benoit Muster", "Cem Muster", "Daria Muster", "Elena Beispiel"];
 const M_ID = { "Alice Muster": "M01", "Benoit Muster": "M02", "Cem Muster": "M03", "Daria Muster": "M04", "Elena Beispiel": "M05" };
 
@@ -104,6 +104,11 @@ async function main() {
     const off = journalEcrituresPoser(c.context, ecritures, { hoteStagingSupabase: hotes.staging });
     const dir = dossierPreuve("paie-uez-azk");
 
+    // ---- 23.10 06h52 UTC reel (mission T3) : UN rechargement explicite avant
+    // de lire le build, pour ecarter un bundle mis en cache juste avant la
+    // pose (demande du coordinateur : "une connexion, recharge UNE fois"). ----
+    await c.page.reload({ waitUntil: "domcontentloaded", timeout: 90000 }).catch(() => {});
+    await c.page.waitForTimeout(500);
     r.build_servi = await lireBuild(c.page);
     if (r.build_servi !== BUILD_ATTENDU) {
       r.arret = `build inattendu (${r.build_servi}), attendu ${BUILD_ATTENDU} -- rien ne dit vrai dans les minutes qui suivent une pose, je n'insiste pas`;

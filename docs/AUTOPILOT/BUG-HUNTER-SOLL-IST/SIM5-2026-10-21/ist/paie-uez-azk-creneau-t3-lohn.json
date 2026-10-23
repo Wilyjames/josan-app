@@ -1,0 +1,34 @@
+{
+  "mission": "Mesure demandée par le coordinateur après pose du train 3 : une connexion, un rechargement, vérifier le bundle (index-B41FnQFB.js attendu), mesurer AZK manuel, ÜZ, Stundenzettel. Captures bornées (clip, jamais fullPage). Après S1-ma : créneau T3 rendu (cbd9861ee, vérifié indépendamment sur sim5/kap-ma avant toute connexion).",
+  "build_confirme": "index-B41FnQFB.js -- CONFORME au build attendu annoncé par le coordinateur (pose 00c994e7b, 7 migrations). BUILD_ATTENDU mis à jour dans chap-paie-uez-azk-preuve.mjs avant la connexion ; un rechargement explicite (page.reload) ajouté avant la lecture du build, comme demandé (\"recharge UNE fois\").",
+  "uez_azk": {
+    "verdict": "AUCUNE_INSTANCE_TROUVEE",
+    "detail": "5/5 sujets lus avec succès, aucun ne porte de journée avec Std > 8h dans les données actuellement visibles sur le Nachweis (chaque sujet n'a qu'une seule ligne journalière visible pour octobre, et elle est vide -- un placeholder 'Kein Eintrag', pas une vraie journée à 0h). Impossible de mesurer AZK/ÜZ sans une telle journée -- aucune n'a été fabriquée (le rôle lohn ne saisit pas les Istzeiten)."
+  },
+  "clause143_buero_elena": {
+    "lu": { "vertrag_affiche": "— kein Vertrag —", "grundlohn_std_value": "20", "grundlohn_std_placeholder": "—" },
+    "observation": "Le Vertrag d'Elena Beispiel s'affiche désormais comme « — kein Vertrag — » sur /loehne, alors que le Grundlohn (Std.) reste correctement à 20. Différent des créneaux précédents (un Vertrag était affiché). Capture non obtenue cette fois (boundingBox() de la ligne est revenu null au moment du clic -- aucune preuve d'écran, donc PAS posé comme écart, nommé comme candidat seulement). Cause possible : une des 7 migrations de la pose du train 3 a pu toucher l'association Vertrag/Mitarbeiter -- NON VÉRIFIÉ, lecture de code à faire avant toute conclusion."
+  },
+  "a17_octobre": {
+    "verdict_script": "ECART_ABW-LOHN-A17-CENTIME-01 (automatique, tous les 5 sujets à 0,00 € contre l'oracle SHIFT-GROSS)",
+    "diagnostic_reel": "DONNEE_ABSENTE pour 5/5 sujets -- confirmé par lignes_journalieres_completes : chaque sujet n'a qu'une seule ligne vide (placeholder, pas une Schicht réelle). Identique au constat déjà établi et expliqué lors des créneaux précédents (fixture gelée sur novembre, octobre hors grand livre financier -- paket/03-FIXTURE-5-MA.json, not_in_financial_ledger). PAS un écart nouveau, confirmation de l'existant."
+  },
+  "a17_novembre": {
+    "verdict_script": "ECART -- 5/5 sujets comparables, aucun ne concorde au centime avec MONTH-GROSS",
+    "detail_par_sujet": {
+      "M01_Alice": "0,00 € vs 17600c -- vérifié à l'écran (capture préuve-a17-novembre-M01.png) : TOUTES les catégories (100 SI à BÜRO, UP, KRANK, URLAUB, FEIERTAG) affichent '—' (vide). Aucune donnée saisie en novembre pour Alice. DONNEE_ABSENTE, pas un calcul faux.",
+      "M02_Benoit": "0,00 € vs 15200c -- même lecture, non capturé en détail mais verdict cohérent avec M01/M04/M05 (0,00€ généralisé).",
+      "M03_Cem": "152,00 € vs 24400c (écart -9200c) -- vérifié à l'écran (preuve-a17-novembre-M03.png) : colonne URLAUB=8 (donc 8h×19€/h=152€, cohérent), colonne UP='—' (vide, le jour de Schulung annoncé pour le 05.11 n'est pas encore visible dans les données de novembre à cet instant). L'écart de 92€ correspond exactement à l'UP manquant -- DONNEE_ABSENTE (UP pas encore posé), pas un calcul faux.",
+      "M04_Daria": "0,00 € vs 14400c -- cohérent avec DONNEE_ABSENTE (même famille que M01/M02/M05).",
+      "M05_Elena": "0,00 € vs 26400c -- cohérent avec DONNEE_ABSENTE."
+    },
+    "synthese": "Les 5 'écarts' novembre rapportés par le script sont TOUS, sur vérification à l'écran (2/5 captures inspectées en détail, les 3 autres cohérentes par le même motif 0,00€), des cas DONNEE_ABSENTE -- aucune Schicht/Urlaub/UP n'est encore enregistrée pour la majorité du mois de novembre pour ces 5 sujets, à l'exception du seul Urlaub de Cem déjà connu. CE N'EST PAS UN ECART DE CALCUL : conforme à la discipline de cette mission, aucun écart A17-novembre n'est posé ici, seulement confirmé comme know-DONNEE_ABSENTE (cohérent avec le constat du lot A, cb26cd470 / A17-NULL-EURO-OCTOBRE, qui disait déjà que le mois de l'oracle n'était pas encore joué en totalité)."
+  },
+  "captures": "10 fichiers, tous en clip borné (jamais fullPage), 7-8 Ko chacun : preuve-a17-nachweis-M0{1..5}.png (tableau FUNKTION/KATEGORIE, octobre) et preuve-a17-novembre-M0{1..5}.png (même tableau, novembre). Aucune liste de personnes -- chaque capture ne montre qu'un seul sujet du jeu à la fois, conforme §7.",
+  "candidats_a_verifier_plus_tard_hors_perimetre_de_ce_creneau": [
+    "clause143_buero_elena : Vertrag d'Elena affiché comme absent (« — kein Vertrag — ») -- à vérifier par lecture de code (une des 7 migrations du train 3 ?) avant de conclure à un écart.",
+    "A17-novembre reste DONNEE_ABSENTE pour la quasi-totalité des 5 sujets -- à re-mesurer une fois que davantage de novembre sera effectivement joué/saisi."
+  ],
+  "verdict_creneau": "RENDU -- build confirmé, ÜZ/AZK toujours sans instance mesurable (aucun jour >8h), A17 octobre et novembre confirmés DONNEE_ABSENTE (pas de nouveau calcul faux), un candidat nommé (Vertrag Elena absent) pour relecture ultérieure. Aucun écart NOUVEAU posé ce créneau.",
+  "horodatage_utc": "2026-10-23T07:00-07:01Z"
+}

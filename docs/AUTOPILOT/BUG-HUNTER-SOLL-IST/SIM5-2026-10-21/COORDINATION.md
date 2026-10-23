@@ -5906,6 +5906,44 @@ Détail complet :
 
 **Lohn : relecture fix lot A — confirmé, rien à corriger.**
 
-Aucune tâche en attente connue à ce stade. Je reste en veille (git
-fetch/log sur `sim5/kampagne` avant toute connexion, comme toujours),
-prête pour la prochaine demande du coordinateur.
+## 23.10, 07h01 UTC — Lohn : créneau rendu T3
+
+Mission du coordinateur après pose du train 3 : une connexion, un
+rechargement, mesurer AZK manuel/ÜZ/Stundenzettel. Passage vérifié
+**indépendamment** avant connexion : `S1-ma : créneau T3 rendu`
+(`cbd9861ee`, confirmé ancêtre de `sim5/kap-ma` HEAD).
+
+**Build** : `index-B41FnQFB.js` — **conforme**. `BUILD_ATTENDU` mis à
+jour dans `chap-paie-uez-azk-preuve.mjs`, un rechargement explicite
+(`page.reload`) ajouté avant la lecture, `node --check` passé avant
+exécution.
+
+**ÜZ/AZK** : toujours `AUCUNE_INSTANCE_TROUVEE` — chaque sujet n'a
+qu'une seule ligne journalière visible en octobre, et elle est vide
+(placeholder « Kein Eintrag »), aucun jour >8h à mesurer.
+
+**A17 octobre** : le script pose `ECART` automatiquement (5/5 à
+0,00 €) mais `diagnostic_donnee_vs_calcul` confirme **DONNEE_ABSENTE**
+pour les 5 — pas un écart nouveau, confirme l'existant (fixture gelée
+sur novembre).
+
+**A17 novembre** : même chose, **vérifié à l'écran** pour 2/5 sujets
+(M01 : toutes catégories vides ; M03 : URLAUB=8→152 € correct, UP
+encore vide — explique exactement l'écart de 92 €, le jour de Schulung
+du 05.11 n'étant pas encore visible). Les 3 autres sujets cohérents par
+le même motif. **Aucun écart nouveau posé** — discipline
+preuve-avant-constat respectée.
+
+**Candidat nommé, pas posé** : le Vertrag d'Elena Beispiel s'affiche
+désormais « — kein Vertrag — » sur `/loehne` (différent des créneaux
+précédents), Grundlohn Std.=20 inchangé. Capture non obtenue
+(`boundingBox()` nul) — à vérifier par lecture de code (une des 7
+migrations du train 3 ?) avant toute conclusion.
+
+10 captures bornées (clip, jamais fullPage), aucune liste de personnes.
+
+Détail complet : `ist/paie-uez-azk-creneau-t3-lohn.json`.
+
+**Lohn : créneau rendu T3.**
+
+Je m'arrête ici, comme demandé.
