@@ -13818,6 +13818,12 @@ export default {
     "Seit 48 Werkstunden ohne Antwort": "Sans réponse depuis 48 heures ouvrées",
     "Seit 96 Werkstunden ohne Antwort": "Sans réponse depuis 96 heures ouvrées",
     "Nachfassen (Erinnerung ohne Entscheidung)": "Relance (rappel sans décision)",
+    "Stand der ganzen Woche": "État de toute la semaine",
+    "Noch nicht vollständig": "Pas encore complet",
+    "Vollständig bestätigt": "Entièrement confirmé",
+    "Keine Schichten in dieser Woche": "Aucune mission cette semaine",
+    "Alle haben bestätigt": "Tous ont confirmé",
+    "Noch hat niemand vollständig bestätigt": "Personne n'a encore tout confirmé"
   },
   "en": {
     "J-30 · J-7": "J-30 · J-7",
@@ -27616,6 +27622,12 @@ export default {
     "Seit 48 Werkstunden ohne Antwort": "No answer for 48 working hours",
     "Seit 96 Werkstunden ohne Antwort": "No answer for 96 working hours",
     "Nachfassen (Erinnerung ohne Entscheidung)": "Follow-up (reminder without decision)",
+    "Stand der ganzen Woche": "Status for the whole week",
+    "Noch nicht vollständig": "Not yet complete",
+    "Vollständig bestätigt": "Fully confirmed",
+    "Keine Schichten in dieser Woche": "No shifts this week",
+    "Alle haben bestätigt": "Everyone has confirmed",
+    "Noch hat niemand vollständig bestätigt": "Nobody has fully confirmed yet"
   },
   "tr": {
     "J-30 · J-7": "J-30 · J-7",
@@ -41414,6 +41426,12 @@ export default {
     "Seit 48 Werkstunden ohne Antwort": "48 iş saatinden beri yanıt yok",
     "Seit 96 Werkstunden ohne Antwort": "96 iş saatinden beri yanıt yok",
     "Nachfassen (Erinnerung ohne Entscheidung)": "Hatırlatma (karar olmadan)",
+    "Stand der ganzen Woche": "Tüm haftanın durumu",
+    "Noch nicht vollständig": "Henüz eksiksiz değil",
+    "Vollständig bestätigt": "Tamamen onaylandı",
+    "Keine Schichten in dieser Woche": "Bu hafta vardiya yok",
+    "Alle haben bestätigt": "Herkes onayladı",
+    "Noch hat niemand vollständig bestätigt": "Henüz kimse tamamen onaylamadı"
   },
   "pl": {
     "J-30 · J-7": "J-30 · J-7",
@@ -55218,6 +55236,12 @@ export default {
     "Seit 48 Werkstunden ohne Antwort": "Bez odpowiedzi od 48 godzin roboczych",
     "Seit 96 Werkstunden ohne Antwort": "Bez odpowiedzi od 96 godzin roboczych",
     "Nachfassen (Erinnerung ohne Entscheidung)": "Ponaglenie (przypomnienie bez decyzji)",
+    "Stand der ganzen Woche": "Stan całego tygodnia",
+    "Noch nicht vollständig": "Jeszcze niekompletne",
+    "Vollständig bestätigt": "W pełni potwierdzone",
+    "Keine Schichten in dieser Woche": "W tym tygodniu brak zmian",
+    "Alle haben bestätigt": "Wszyscy potwierdzili",
+    "Noch hat niemand vollständig bestätigt": "Nikt jeszcze nie potwierdził wszystkiego"
   },
   "ro": {
     "J-30 · J-7": "J-30 · J-7",
@@ -69017,5 +69041,11 @@ export default {
     "Seit 48 Werkstunden ohne Antwort": "Fără răspuns de 48 de ore lucrătoare",
     "Seit 96 Werkstunden ohne Antwort": "Fără răspuns de 96 de ore lucrătoare",
     "Nachfassen (Erinnerung ohne Entscheidung)": "Revenire (reamintire fără decizie)",
+    "Stand der ganzen Woche": "Starea întregii săptămâni",
+    "Noch nicht vollständig": "Încă incomplet",
+    "Vollständig bestätigt": "Confirmat complet",
+    "Keine Schichten in dieser Woche": "Nicio tură în această săptămână",
+    "Alle haben bestätigt": "Toți au confirmat",
+    "Noch hat niemand vollständig bestätigt": "Nimeni nu a confirmat încă totul"
   }
 };
