@@ -4211,3 +4211,47 @@ Chemins : `ist/a17-sur-pieces-lohn.json` (section correction), `etat/Lohn.json`.
 **23.10, 04 h 39 (reel) — DOKUMENTREGEL-ROLLEN-LISTE-RECOPIEE-01 tranche par la coordination principale (delegation) : O1 peut supprimer la liste de profils recopiee dans roles.js, sous condition.** Ce n est pas un droit donne ni retire tant que la matrice porte × profil reste identique ; condition qui protege la reserve de Wilfrid : banc rouge d abord qui fige la liste complete des paires AVANT et prouve qu elle est IDENTIQUE APRES, a la paire pres ; Gate Sweep et kontrollen au point fixe ; une seule paire qui change = arret et mot de Wilfrid. Train 4. Egalement : SAP (mot de Wilfrid dans la fenetre du coordinateur : « non le numero nedoit pas etre effacer ») : le code garde deja le numero a la copie de semaine, aucune ligne ne change ; QmUebersicht → O1, lohnsaetze.js et storage.js → O4 (train 4) ; les 8 refus du Lohn en allemand seul et App.jsx:16930 sans tt() → O1, cinq langues (train 3 si rendu avant la suite finale, sinon 4).
 
 **23.10, 04 h 42 (reel) — RETRAIT par la coordination principale de ABW-LOHNKOSTEN-NULL-OHNE-IST-01 (contredit au banc par le lot A, cb26cd470).** Le fait tenait (staging : `state:ist` du 07.10, aucune Istzeit des cinq sujets) ; la conclusion « donc 0,00 € » etait une supposition posee devant le code : `lohn.js:753-761`, une Istzeit absente paie le PLAN (`istEinsatz` ist:false → e.net), 8 h a 20 €/h = 160,00 €. Le zero de Lohnkosten a une autre cause (statut non paye, ligne sans minutes, aucune ligne dans le mois affiche, heures sans taux) : Lohn la releve a son creneau, lot A la cherche sur pieces ; aucun message « Istzeit fehlt » n est pose. Plancher de 8 h : la regle ecrite (volet 4, 15 h 05) compte les minutes payees a partir du 22.10, pas une journee de plan sans Istzeit. QUESTION DE DOCTRINE portee a Wilfrid : apres ISTZEIT_PFLICHT_AB (01.09, abschluss.js:38), faut-il encore payer sur le plan quand l Istzeit obligatoire manque ? Le code le fait aujourd hui, deliberement ; il reste tel quel jusqu a son mot. Lecon (memoire) : un fait lu en base ne vaut pas une conclusion sur le calcul ; lire le code du calcul avant de nommer un defaut.
+
+## 23.10, 02h53 UTC — Lohn : créneau rendu (ÜZ + A17 octobre et novembre, en direct)
+
+Tour ouvert légitimement (vérifié : `8c6af0c15`, tête réelle de
+`sim5/kap-06-planung`, « S1-planung : Istzeiten octobre 5 sujets du jeu —
+BLOQUE_SANS_INVENTION »). **Deux connexions** réelles (`p-rolle-lohn`),
+permission accordée par l'utilisateur après le refus initial du
+classificateur de l'environnement ; la seconde est une re-présentation
+après un bug trouvé dans mon propre script (je cherchais « novembre 2026 »
+en français, l'app rend « November 2026 » en allemand — corrigé).
+Build `index-6_SYAMZ3.js` confirmé conforme.
+
+**ÜZ / ABW-LOHN-UEZ-01** : AUCUNE_INSTANCE_TROUVEE, lecture fiable (5/5
+sujets, aucune journée >8h). Concorde avec S1-planung/Istzeiten
+(`BLOQUE_SANS_INVENTION`, même cause que `BLANC-S028`) : aucun zeitbefund
+n'existe pour les 5 sujets. Toujours aucun verdict PASS/FAILED possible.
+
+**A17 octobre** : la « ligne » comptée depuis le début n'est en réalité
+PAS une ligne de données — c'est le placeholder « Kein Eintrag in diesem
+Monat » (`NachweisTab.jsx` l.405, `n.zeilen.length === 0`). Le hint n°138
+(« Kein Stundensatz hinterlegt ») est **absent** des 5/5 panneaux : selon
+le discriminant du lot A, 0,00 € sans cette phrase = mois sans heure
+facturable, zéro exact. **DONNÉE ABSENTE confirmée en direct**, concorde
+avec le banc du lot A (`cb26cd470`) — calcul faux exclu.
+
+**A17 novembre (mois de l'oracle)** : novembre est maintenant une option
+sélectionnable (en cours de peuplement). M01/M02/M05 : 0,00 €, aucune
+entrée — données absentes. **M03 (Cem) : 152,00 €, Urlaub=8** — correct,
+Urlaub est toujours payé ; la coïncidence numérique avec le SHIFT-GROSS de
+M02 (aussi 152,00 €) est écartée, sans rapport. **M04 (Daria) : 0,00 €,
+Krank=8 mais NON payé** — correct aussi : « Krank wird NUR bei Vollzeit
+bezahlt », et Daria porte « kein Vertrag » sur `/loehne`. **Aucun écart à
+poser** : novembre n'est pas encore intégralement saisi, la comparaison
+au centime contre l'oracle de mois complet n'est pas encore pertinente.
+
+Clause 143 reconfirmée : Grundlohn d'Elena Beispiel = 20, conforme fixture.
+
+Chemins : `ist/paie-uez-a17-novembre-creneau-lohn-4.json`, `etat/Lohn.json`,
+`evidence/paie-uez-azk/RESULTATS.json`, captures `preuve-a17-nachweis-M0*.png`
+et `preuve-a17-novembre-M0*.png` (cadrées, un sujet par capture).
+
+**Déconnexion écrite** : contexte fermé, aucun navigateur résiduel.
+
+**Lohn : créneau rendu.**
