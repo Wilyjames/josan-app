@@ -1,0 +1,138 @@
+# MONATSSPERRE ÉTENDUES — porte ① : `unterkunftRepository.tagSetzen`
+
+**O6 · 23.10.2026 · pour le train 4, sur `sim5/korrektur-o6`. Rien n'entre au
+train 3.**
+
+## La décision, et elle renverse la mienne
+
+Consignes §0 bis, 23.10.2026 à 02 h 37 — **coordinateur cloud, par délégation**
+(et non les mots de Wilfrid : la distinction compte, et je l'avais déjà manquée
+une fois dans l'autre sens aujourd'hui) :
+
+> tout mois dont une **nuit**, un **loyer** ou un **montant** change se demande
+> au verrou, pas seulement les mois de l'ancienne et de la nouvelle borne.
+
+C'est la question que j'avais **routée moi-même** sous
+`MONATSSPERRE-BORNES-OU-ETENDUES-01`, plutôt que de rendre ma porte plus stricte
+que sa voisine et de créer deux vocabulaires pour un seul fait. L'en-tête de
+`monatsTore.js` la portait en « limite connue, et dite plutôt que cachée ». Elle
+est tranchée : **étendues**.
+
+La mise en œuvre imposée : par O6, **après** la pose du train 3, **une porte par
+commit, rouge d'abord**, en réemployant `monatsTore.js`, le refus restant dans
+`monatSperrePruefen`, seule autorité. Ceci est la **première** des quelque vingt
+portes.
+
+## La cause, mesurée dans la porte — et pas celle que je croyais
+
+`tagSetzen` a **deux** branches, et **une seule** déplace une étendue :
+
+| branche | ce que la porte fait | ce qui s'en va |
+| --- | --- | --- |
+| `von !== datum` | **borne le séjour à la veille** — `{ ...b, bis: tagVorher(datum) }` | **toutes** les nuits du jour cliqué jusqu'à l'ancien `bis` |
+| `von === datum` | **fait repartir le séjour au lendemain** — `{ ...b, von: morgen }` | **une** nuit |
+
+La seconde branche porte le garde de **BUGS-947 · JOSAN-V2-L10** (« retirer le
+premier jour d'un séjour ouvert effaçait tout le séjour »). J'avais d'abord écrit
+une clause qui la supposait tronquante : **elle était fausse**, et la mesure l'a
+dite avant le correctif. Supposer une étendue là aurait fait refuser des gestes
+licites — l'inverse exact du défaut qu'on corrige.
+
+## Le rouge, et pourquoi ce cas-là
+
+Séjour **25.06 → 10.09**, clic sur le **15.07**. Le séjour tombe à 25.06 → 14.07 :
+s'en vont la fin de juillet, **tout août**, et le début de septembre. La règle
+des bornes demande `{06, 09, 07}` — **août n'y est pas.**
+
+**Un seul mois est clos dans les clauses ① à ③, et c'est ce qui rend le rouge
+concluant** : août fermé, juin, juillet et septembre **ouverts**. Aucun des trois
+mois que les bornes savent nommer ne peut porter le refus à la place du mois du
+milieu. Avec les quatre clos, le banc n'aurait rien prouvé.
+
+**Et le cas est posé dans le passé par mesure, pas par goût** : la maison refuse
+de clore un mois à venir (`abschluss/repository.js:93`, le mois courant excepté).
+Ma première écriture plaçait le cas en novembre — elle a rougi pour **la mauvaise
+raison** (« Ein Monat in der Zukunft wird nicht geschlossen »), c'est-à-dire
+qu'elle ne mesurait rien. Trois clauses sur cinq étaient creuses.
+
+### Les sept clauses
+
+| | ce qu'elle juge | avant | après |
+| --- | --- | --- | --- |
+| ① | la fonction pure nomme **tous** les mois vidés, bornes comprises | rouge | vert |
+| ② | un **août clos** refuse la troncature, et le refus **nomme** août | rouge | vert |
+| ③ | **rien n'est écrit** quand le verrou refuse (la borne n'a pas bougé) | rouge | vert |
+| ④ | **deux** mois du milieu (séjour 25.05 → 10.09, clic 15.06) : une étendue, pas un mois de plus | rouge | vert |
+| ⑦ | un séjour **à fin ouverte** perd ses nuits jusqu'à aujourd'hui | rouge | vert |
+| ⑤ | **l'autre bord** : un séjour dans un mois ouvert passe, même si un autre mois est clos | vert | vert |
+| ⑥ | la branche du **premier jour** ne retire qu'une nuit | vert | vert |
+
+La clause ③ est celle qui chiffre le dégât : avant le correctif, elle mesure
+`bis = 2026-07-14` — les nuits d'août avaient bel et bien quitté un mois clos.
+
+La clause ④ **interdit le demi-correctif** : un patch qui ajouterait « le mois
+suivant la nouvelle borne » passerait ① et tomberait ici.
+
+## Le correctif — à la cause, et dans le fichier qui n'est pas cité
+
+Tout tient dans `src/modules/unterkunft/monatsTore.js`, et c'est **la raison
+d'être de ce fichier** : `repository.js` est cité par ligne (373 lignes, 1 751
+citations), on y remplace et on n'y insère jamais. **Le site d'appel l.525 n'a
+pas changé d'un caractère** — le nouveau paramètre a une valeur par défaut.
+
+* `setzeSpanne(menge, von, bis)` ajoute **tous** les mois de `von` à `bis`
+  inclus. Une fin manquante ou antérieure au début ne rend que le premier mois :
+  on n'invente pas une étendue qu'on ne connaît pas. Le plafond de 600 tours
+  n'est pas une limite métier — c'est la promesse qu'une donnée aberrante ne
+  fait pas tourner la porte sans fin.
+* Dans la branche tronquante seulement :
+  `setzeSpanne(monate, tag, b.bis || <mois courant>)`.
+* **Aucun ancien appel ne se perd** : les mois que les bornes nommaient sont
+  toujours nommés, l'étendue s'**ajoute**. C'est l'interdit du §9 (« aucun ancien
+  vert ne se perd ») pris au mot.
+
+### La fin ouverte, et pourquoi une horloge entre ici
+
+`bis` vide veut dire « le séjour court toujours ». La troncature le **ferme** :
+les nuits perdues vont du jour cliqué jusqu'à maintenant, et une étendue ne peut
+pas s'arrêter à une borne qui n'existe pas. Elle s'arrête donc au **mois
+courant** — le dernier mois qu'un verrou puisse encore fermer.
+
+Le mois courant est **emprunté** à `heuteMonat()` (`lib/dates.js:268`), jamais
+recalculé ici : une seule autorité de mot pour un seul fait. Et `jetzt` permet au
+banc de le fixer, comme la maison le fait déjà (`antwortLage(eintrag, { jetzt })`)
+— sans quoi la clause ⑦ changerait de verdict selon le jour où on la joue.
+
+## Les mesures
+
+* **Rouge d'abord** : 5 rouges / 2 verts (`evidence/MONATSSPERRE-ETENDUES/fix/rouge.txt`).
+* **Vert après** : 7/7 (`.../vert.txt`).
+* **Sonde de mutation, avec son assertion d'applicabilité** : la seule ligne de
+  l'étendue retirée, les **cinq** clauses rougissent et les **deux** gardes
+  restent vertes. Le banc est sensible à ce qui compte, et à rien d'autre.
+* **Voisinage** : `src/modules/unterkunft/` entier — **83 fichiers / 1 126
+  clauses / 0 rouge** ; puis les 27 bancs hors module qui nomment `tagSetzen`,
+  `monatSperre` ou `unterkunftRepository` (`.../voisins.txt`).
+* **Gate Sweep** de la porte touchée, et la suite du balayage.
+
+## Ce qui reste, et ce que je ne touche pas dans ce commit
+
+Les autres portes qui déplacent une **période** ont le même défaut, mesuré :
+
+* `belegungAendern` (repository.js l.460) — l'idiome du train 4 lui-même : il ne
+  collecte que `{mois(ancien von), mois(nouveau von), mois(ancien bis),
+  mois(nouveau bis)}` ;
+* `freigeben` / Auszug (l.687) — `{mois(ende), mois(ancien bis)}` ;
+* et à relire : `belegungWiederOeffnen` (l.731), `zuordnungWiederOeffnen`
+  (l.1306), `vertragWiederOeffnen` (l.1412), qui ne demandent qu'**un** mois.
+
+**Une porte par commit** : elles viennent ensuite, chacune avec son rouge. Les
+paiements (l.597, 645, 1496, 1550, 1636/1637, 1662) portent un mois **en
+propre** — un seul appel y est juste, et `zahlungKorrigieren` demande déjà
+l'ancien et le nouveau.
+
+**Un sur-appel que je laisse, et que je ne revendique pas** : dans la branche du
+premier jour, l'ancienne règle demande aussi le mois de l'ancien `bis`, alors
+qu'une seule nuit s'en va. C'est un mois demandé **en trop**, pas un mois
+manquant ; le resserrer n'est pas « étendues » et toucherait à un vert existant.
+Je le nomme ici plutôt que de le corriger en passant.

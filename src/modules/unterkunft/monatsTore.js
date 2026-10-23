@@ -14,30 +14,61 @@
 //  logement pour cet homme. Le refus reste où il a toujours été, dans
 //  `monatSperrePruefen`, seule autorité du verrou.
 //
-//  LA RÈGLE EST CELLE DE LA MAISON, PAS UNE AUTRE. `belegungPatchen`
-//  (repository.js l.445, train 4 du 18.10.2026) l'énonce : « les mois
-//  CHANGÉS se demandent au verrou — l'ancienne borne comme la nouvelle ».
-//  Des BORNES, pas des étendues. On la suit au mot : pour chaque séjour que
-//  le geste déplace, le mois de ses anciennes bornes et celui des nouvelles.
+//  ─── 23.10.2026 · LES BORNES SONT DEVENUES DES ÉTENDUES ───
 //
-//  LIMITE CONNUE, ET DITE PLUTÔT QUE CACHÉE. Un séjour 25.09 → 10.12
-//  raccourci au 27.09 fait aussi changer OCTOBRE et NOVEMBRE, que la règle
-//  des bornes ne regarde pas. C'est vrai de `belegungPatchen` depuis le
-//  train 4 : la convention de la maison est celle des bornes. Rendre CETTE
-//  porte plus stricte que sa voisine créerait deux vocabulaires pour un
-//  seul fait — exactement ce que la maison se reproche ailleurs
-//  (`logic.js:belegverlustErlaubt`). La question « bornes ou étendues »
-//  porte sur une vingtaine d'appels : elle est ROUTÉE, pas tranchée ici.
+//  Ce fichier portait, depuis sa naissance, la règle des BORNES : « pour
+//  chaque séjour que le geste déplace, le mois de ses anciennes bornes et
+//  celui des nouvelles », empruntée mot pour mot à `belegungPatchen`
+//  (repository.js l.445, train 4). Et il portait sa propre limite, écrite
+//  plutôt que cachée : un séjour 25.09 → 10.12 raccourci au 27.09 fait aussi
+//  changer octobre et novembre, que les bornes ne regardent pas. J'avais
+//  ROUTÉ la question au lieu de la trancher seul
+//  (MONATSSPERRE-BORNES-OU-ETENDUES-01).
+//
+//  ELLE EST TRANCHÉE — consignes §0 bis, 23.10.2026 à 02 h 37 (coordinateur
+//  cloud, par délégation) : **tout mois dont une NUIT, un LOYER ou un MONTANT
+//  change se demande au verrou**, pas seulement les mois de l'ancienne et de
+//  la nouvelle borne. Ce fichier dit donc maintenant l'étendue.
+//
+//  CE QUE LA MESURE A APPRIS, ET QUI N'ÉTAIT PAS DEVINABLE. La porte a DEUX
+//  branches, et une seule déplace une étendue :
+//    • `von !== datum` — elle BORNE LE SÉJOUR À LA VEILLE
+//      (`{ ...b, bis: tagVorher(datum) }`) : toutes les nuits du jour cliqué
+//      jusqu'à l'ANCIEN `bis` s'en vont. C'est une étendue, et c'est ici que
+//      les bornes mentaient.
+//    • `von === datum` — elle fait REPARTIR LE SÉJOUR AU LENDEMAIN
+//      (`{ ...b, von: morgen }`, après le garde de BUGS-947 · JOSAN-V2-L10,
+//      « retirer le premier jour d'un séjour ouvert effaçait tout le
+//      séjour »). UNE SEULE nuit s'en va ; les mois suivants gardent les
+//      leurs. La question des étendues ne s'y pose pas, et la supposer
+//      aurait fait refuser des gestes licites.
+//
+//  LA FIN OUVERTE, ET POURQUOI UNE HORLOGE ENTRE ICI. `bis` vide veut dire
+//  « le séjour court toujours ». La troncature le FERME : les nuits perdues
+//  vont du jour cliqué jusqu'à maintenant, et une étendue ne peut pas
+//  s'arrêter à une borne qui n'existe pas. Elle s'arrête donc au mois
+//  COURANT — le dernier mois qu'un verrou puisse encore fermer (la maison
+//  refuse de clore un mois à venir, `abschluss/repository.js:93`). Le mois
+//  courant est emprunté à `heuteMonat()` (lib/dates.js:268), jamais recalculé
+//  ici, et `jetzt` permet au banc de le fixer : c'est l'usage de la maison
+//  (`antwortLage(eintrag, { jetzt })`).
+//
+//  AUCUN ANCIEN APPEL NE SE PERD. Les mois que la règle des bornes nommait
+//  sont toujours nommés ; l'étendue s'AJOUTE. Un verrou qui refuse trop rend
+//  la colonne inutilisable, et le banc garde ce bord-là aussi.
 //
 //  Toutes les autorités sont empruntées : `deckt` et `tagVorher`
-//  (./logic.js), `gleicherName` (lib/format.js), `berlinTagPlus`
-//  (lib/dates.js) — aucune seconde autorité de mot.
+//  (./logic.js), `gleicherName` (lib/format.js), `berlinTagPlus` et
+//  `heuteMonat` (lib/dates.js) — aucune seconde autorité de mot.
+//  Banc : src/modules/unterkunft/__tests__/
+//         sim5-monatssperre-etendues-un-mois-du-milieu-se-vide-aussi.test.js
 // ============================================================
 import { clean, gleicherName } from "../../lib/format.js";
-import { berlinTagPlus } from "../../lib/dates.js";
+import { berlinTagPlus, heuteMonat } from "../../lib/dates.js";
 import { deckt, tagVorher } from "./logic.js";
 
 const TAG_RE = /^\d{4}-\d{2}-\d{2}$/;
+const MONAT_RE = /^\d{4}-\d{2}$/;
 
 /** Le mois d'une date, ou rien. Une date absente n'est pas un mois : une
  *  borne ouverte (`bis` vide) n'a rien à demander au verrou. */
@@ -50,8 +81,30 @@ const setze = (menge, ...daten) => {
   for (const d of daten) { const m = monatVon(d); if (m) menge.add(m); }
 };
 
+/** Le mois suivant. Arithmétique de calendrier seule (année et mois), donc
+ *  aucun piège de fuseau : `Date.UTC` ne sert qu'à passer décembre. */
+const monatPlus = (m) => {
+  const [j, mo] = m.split("-").map(Number);
+  const d = new Date(Date.UTC(j, mo, 1));
+  return `${d.getUTCFullYear()}-${String(d.getUTCMonth() + 1).padStart(2, "0")}`;
+};
+
+/** TOUS les mois de `vonDatum` à `bisDatum` inclus — l'étendue, pas les deux
+ *  bornes. Une fin manquante ou antérieure au début ne rend que le premier
+ *  mois : on n'invente pas une étendue qu'on ne connaît pas. Le plafond de
+ *  tours (600 mois, cinquante ans) n'est pas une limite métier, c'est la
+ *  promesse qu'une donnée aberrante ne fait pas tourner la porte sans fin. */
+const setzeSpanne = (menge, vonDatum, bisDatum) => {
+  const a = monatVon(vonDatum);
+  if (!a) return;
+  const b = monatVon(bisDatum);
+  if (!b || b < a) { menge.add(a); return; }
+  let m = a;
+  for (let i = 0; i < 600 && m <= b; i++) { menge.add(m); m = monatPlus(m); }
+};
+
 /** Les mois dont le contenu change si `tagSetzen` pose (ou vide) ce jour-là.
- *  PUR : aucune lecture de magasin, aucun refus — la liste des mois, triée.
+ *  La liste des mois, triée. Rien n'est lu d'un magasin et rien n'est refusé.
  *
  *  @param {object} p
  *  @param {Array}  p.liste         les logements, tels que `liste()` les rend
@@ -59,11 +112,16 @@ const setze = (menge, ...daten) => {
  *  @param {string} p.name          son nom, sinon (même autorité que la porte)
  *  @param {string} p.datum         le jour touché
  *  @param {string|null} p.unterkunftId  le logement choisi ; vide = auszug
+ *  @param {string} p.jetzt         le jour (ou le mois) tenu pour aujourd'hui ;
+ *                                  vide = `heuteMonat()`. Ne sert qu'aux
+ *                                  séjours à fin ouverte.
  */
 export function tagSetzenMonate({ liste = [], maId = null, name = "",
-  datum = "", unterkunftId = null } = {}) {
+  datum = "", unterkunftId = null, jetzt = "" } = {}) {
   const tag = clean(datum).slice(0, 10);
   if (!TAG_RE.test(tag)) return [];
+  const j = clean(jetzt).slice(0, 7);
+  const bisOffen = MONAT_RE.test(j) ? `${j}-01` : `${heuteMonat()}-01`;
   // La MÊME reconnaissance de la tête que `tagSetzen` et `belegen` (n°319) :
   // `maId` quand les deux l'ont, sinon le nom normalisé.
   const wer = (b) => !!b && ((maId && b.maId === maId) || (!!clean(name) && gleicherName(b.name, name)));
@@ -74,7 +132,8 @@ export function tagSetzenMonate({ liste = [], maId = null, name = "",
     if (u.id !== unterkunftId) {
       // Les AUTRES maisons : la journée s'en va. Le séjour d'un seul jour
       // disparaît (ses deux bornes changent) ; celui qui commençait ce
-      // jour-là repart au lendemain ; les autres sont bornés à la veille.
+      // jour-là repart au lendemain ; les autres sont bornés à la veille —
+      // et perdent alors TOUTES leurs nuits jusqu'à l'ancienne fin.
       for (const b of belegungen) {
         if (!wer(b) || !deckt(b, tag)) continue;
         setze(monate, b.von, b.bis);
@@ -83,6 +142,9 @@ export function tagSetzenMonate({ liste = [], maId = null, name = "",
           setze(monate, berlinTagPlus(tag, 1));
         } else {
           setze(monate, tagVorher(tag));
+          // L'ÉTENDUE : du jour cliqué à l'ancienne fin — ou à maintenant,
+          // quand le séjour n'en avait pas.
+          setzeSpanne(monate, tag, monatVon(b.bis) ? b.bis : bisOffen);
         }
       }
     } else if (!belegungen.some((b) => wer(b) && deckt(b, tag))) {
