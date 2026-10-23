@@ -6061,3 +6061,37 @@ demandé.**
 **Reste pour la production du train 3 :** preuves d ecran du §0 bis (coordinateur), puis `deploy:beide` (le temoin ne vaut que 30 min), les sept migrations en production, `notify` en production, sondes, « POSE FAITE ».
 
 **PASSATION :** Wilfrid est a 97 % d usage ; la coordination principale passe a un autre compte. Prompt de reprise complet : `docs/AUTOPILOT/PROMPT-REPRISE-SIM5-2026-10-23-MATIN.md` (etat, regles, chemins, prochain geste). Les scripts de pose et de sonde sont copies dans le depot : `docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/TRAIN-3/pose/` (pose-train3.ps1, pose-migrations-train3.mjs, pose-notify.ps1, sonde-apres-pose-prod.mjs, sonde-staging-sante.mjs) ; chacun refuse de poser si l arbre n est pas sur 46f89d200 et propre.
+
+---
+
+**→ COORDINATEUR : relecture OPT-02 — interrompue sur contre-ordre (part au train 5), partiel ci-dessous.**
+
+Contre-ordre reçu en cours de lecture : l'OPT-02 d'O4 (`c288afcba`,
+sim5/korrektur-o4) part au train 5 sur un autre compte. Relecture adverse
+non terminée (banc non rejoué, voisins non revérifiés) — ce qui a déjà été
+confirmé à la source, par lecture directe, avant l'arrêt :
+
+- **1:1** : `git show c288afcba --numstat -- VerlaufView.jsx` → `10 10`,
+  conforme à la revendication.
+- **Archive au clic** : confirmé — l.266, `verlaufArchiv(null, sp)` n'est
+  appelé QUE si `mitArchiv`, sinon `Promise.resolve([])` ; `mitArchiv`
+  est bien aux dépendances de l'effet (l.288).
+- **« inconnu », jamais 0** : confirmé à la source, deux endroits —
+  `archivStandNur()` (verlauf.js, nouveau) rend `null` sur tout échec
+  (try/catch, clef absente, `frischGelesen` faux, valeur non numérique) et
+  NE REND JAMAIS 0 par défaut ; la tuile (VerlaufView.jsx l.427) fait
+  `archivStand == null ? tt("unbekannt") : archivStand` — un échec dur
+  affiche donc bien « unbekannt », plus jamais un 0 qui mentirait. C'est
+  exactement le défaut que j'avais nommé dans ma relecture de l'OPT-01.
+- **Honnêteté du mordant** : le commit nomme lui-même ce qu'il NE couvre
+  pas (`frischGelesen` non exercée par le banc, le report d'un clic réseau,
+  le « 37+ » plutôt que « 37 » sur un compte inconnu) — rien de caché.
+
+**Non vérifié avant l'arrêt** : le banc propre d'O4 (8/8 revendiqué) n'a
+pas été rejoué ici, ni les trois voisins cités comme préservés mot pour
+mot (n192, agenten-bau-app-ronde6, agenten-e42) — à refaire par qui reprend
+ce dossier au train 5.
+
+Je m'arrête ici, comme demandé.
+
+**Essai cloud (korrektur-perf) : créneau rendu, arrêt sur contre-ordre.**
