@@ -50,7 +50,10 @@ async function main() {
       if (!a.menu_present) {
         a.verdict = "Entree de menu 'Stammdaten' (stamm) ABSENTE sous einsatzleiter -- le droit de lecture annonce par STAGING POSE n'est pas visible a l'ecran. Blanc honnete, pas invente.";
       } else {
-        await c.page.screenshot({ path: join(DIR, "a-stammdaten-ouvert.png"), fullPage: true }).catch(() => {});
+        // LECON QM (staging partage avec une autre campagne) : JAMAIS de
+        // capture plein ecran d'une liste de personnes -- on se limite a
+        // l'en-tete/compteurs (bande du haut), jamais le corps de la liste.
+        await c.page.screenshot({ path: join(DIR, "a-stammdaten-entete.png"), clip: { x: 0, y: 0, width: 1440, height: 140 } }).catch(() => {});
         const pageTexte = await c.page.locator("body").innerText().catch(() => "");
         a.sujets_jeu_visibles = SUJETS_JEU.filter((n) => pageTexte.includes(n));
         a.lecture_ok = a.sujets_jeu_visibles.length > 0;
@@ -66,9 +69,11 @@ async function main() {
           a.ligne_sujet_trouvee = ligneCount > 0;
           if (a.ligne_sujet_trouvee) {
             await ligneSujet.scrollIntoViewIfNeeded().catch(() => {});
+            // Capture SCOPEE a la seule ligne du sujet du jeu, jamais la page entiere
+            // (qui pourrait montrer la liste complete des Mitarbeiter autour).
+            await ligneSujet.screenshot({ path: join(DIR, "a-ligne-sujet-avant-clic.png") }).catch(() => {});
             await ligneSujet.click({ timeout: 8000 }).catch((e) => { a.clic_ligne_erreur = String(e.message || e); });
             await c.page.waitForTimeout(800);
-            await c.page.screenshot({ path: join(DIR, "a-fiche-sujet-ouverte.png"), fullPage: true }).catch(() => {});
 
             // Chercher un champ texte modifiable dans la fiche ouverte (ex. telephone/adresse) et un bouton de sauvegarde.
             const champsModifiables = c.page.locator("input[type='text']:visible, input[type='tel']:visible, textarea:visible");
@@ -89,8 +94,10 @@ async function main() {
                 if (a.bouton_save_trouve) {
                   await boutonSave.click({ timeout: 8000 }).catch((e) => { a.clic_save_erreur = String(e.message || e); });
                   await c.page.waitForTimeout(1200);
-                  await c.page.screenshot({ path: join(DIR, "a-apres-tentative-ecriture.png"), fullPage: true }).catch(() => {});
+                  // Capture SCOPEE au toast/refus seul (jamais la page entiere,
+                  // qui pourrait montrer la liste des Mitarbeiter en arriere-plan).
                   const toast = c.page.locator(".toast, [role='alert'], .jg-err").first();
+                  if (await toast.count().catch(() => 0)) await toast.screenshot({ path: join(DIR, "a-toast-apres-ecriture.png") }).catch(() => {});
                   a.toast_apres = await toast.count().then((n) => n > 0).catch(() => false) ? await toast.innerText().catch(() => null) : null;
                   a.verdict_ecriture = a.toast_apres
                     ? `Geste d'ecriture tente, reponse observee : "${a.toast_apres}".`
@@ -123,7 +130,10 @@ async function main() {
       if (!cc.menu_present) {
         cc.verdict = "Entree de menu 'Bestätigungen' (unbest) ABSENTE/non trouvee sous einsatzleiter -- blanc honnete.";
       } else {
-        await c.page.screenshot({ path: join(DIR, "c-unbest-ouvert.png"), fullPage: true }).catch(() => {});
+        // LECON QM : jamais de capture plein ecran de ce board (liste de
+        // personnes potentiellement hors des 5 sujets du jeu, staging
+        // partage). En-tete/compteurs seulement.
+        await c.page.screenshot({ path: join(DIR, "c-unbest-entete.png"), clip: { x: 0, y: 0, width: 1440, height: 140 } }).catch(() => {});
         const entschiedenRows = c.page.locator('[data-anker="bestaetigung.entschieden"]');
         const nbEntschieden = await entschiedenRows.count().catch(() => 0);
         cc.nb_entschieden = nbEntschieden;
@@ -137,6 +147,8 @@ async function main() {
         } else {
           // Rejouer le MEME geste deja porte (idempotent par construction, cf. BESTAETIGUNG-RES-MUET) :
           // chercher un bouton d'action encore present sur cette ligne deja decidee.
+          // Capture SCOPEE a la seule ligne du sujet du jeu, jamais la page/le board entier.
+          await ligneSujetEntschieden.screenshot({ path: join(DIR, "c-ligne-sujet-avant-rejeu.png") }).catch(() => {});
           const boutonRejeu = ligneSujetEntschieden.locator("button:visible").first();
           cc.bouton_rejeu_trouve = await boutonRejeu.count().then((n) => n > 0).catch(() => false);
           if (cc.bouton_rejeu_trouve) {
@@ -144,8 +156,9 @@ async function main() {
             cc.bouton_rejeu_texte = texteBouton;
             await boutonRejeu.click({ timeout: 8000 }).catch((e) => { cc.clic_rejeu_erreur = String(e.message || e); });
             await c.page.waitForTimeout(1200);
-            await c.page.screenshot({ path: join(DIR, "c-apres-rejeu.png"), fullPage: true }).catch(() => {});
+            await ligneSujetEntschieden.screenshot({ path: join(DIR, "c-ligne-sujet-apres-rejeu.png") }).catch(() => {});
             const toast = c.page.locator(".toast, [role='alert']").first();
+            if (await toast.count().catch(() => 0)) await toast.screenshot({ path: join(DIR, "c-toast-apres-rejeu.png") }).catch(() => {});
             cc.toast_apres_rejeu = await toast.count().then((n) => n > 0).catch(() => false) ? await toast.innerText().catch(() => null) : null;
             cc.verdict = cc.toast_apres_rejeu
               ? `RES-MUET CONFIRME CORRIGE : rejeu du geste deja porte dit "${cc.toast_apres_rejeu}" (pas silencieux).`
