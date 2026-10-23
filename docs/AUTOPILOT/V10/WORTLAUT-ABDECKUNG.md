@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-10-23 13:09.
+Compile le 2026-10-23 17:24.
 
 ## Le compte
 
@@ -232,7 +232,7 @@ aller lire, et le compte ne doit pas monter en silence.
 | 54 | BLOC 3 = EXÉCUTER, MAIS SANS TOUCHER AUX STATUTS EUX-MÊMES. | Revier seul | METHODE-v10 | 0 | — |
 | 55 | LN ET AUSFALLSCHICHTEN — SEUL STORNIERT EST EXCLU DU LN. | code | R2 | 3 | — |
 | 56 | RAPPEL DISCIPLINAIRE — LE RITUEL D'OUVERTURE N'EST PAS NÉGOCIABLE. | Revier seul | METHODE-v10 | 0 | — |
-| 57 | UN LEISTUNGSNACHWEIS = PLUSIEURS PDF POSSIBLES. | code | R2 | 10 | — |
+| 57 | UN LEISTUNGSNACHWEIS = PLUSIEURS PDF POSSIBLES. | code | R2 | 12 | — |
 | 58 | NOUVEAU BLOC — JUSTE APRÈS LE BLOC 8 : OPTIMISATION DE CHAQUE MODULE. | code | METHODE-v10 | 2 | — |
 | 59 | LE BLOC D'OPTIMISATION VA À LA FIN — AVANT LE BLOC FINAL. | Revier seul | METHODE-v10 | 0 | — |
 | 60 | LES MENUS D'AVANT SONT RESTAURÉS — LA CONSOLIDATION EST ANNULÉE. | Revier seul | R26 | 0 | — |
