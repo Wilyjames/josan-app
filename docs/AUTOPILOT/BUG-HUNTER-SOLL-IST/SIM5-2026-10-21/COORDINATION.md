@@ -5042,3 +5042,69 @@ production.
 `elevated_session_untrusted_device` — trace ici.)
 
 **Essai cloud (korrektur-perf) : créneau rendu.**
+
+---
+
+**→ COORDINATEUR : Essai cloud : relecture 42501 — 1 trouvaille.**
+
+Relecture adverse, **lecture seule** (rien touché, rien commité côté code),
+de `sim5/korrektur-o1` `0e2412f2c` — le câblage du 42501 de ma garde dans
+l'UI (App.jsx). Les quatre questions posées, une par une :
+
+**① `istRechtRefus` reconnaît-il bien mon 42501 ?** OUI. `error.code ===
+"42501"`, indépendant du texte. Chaîne tracée en entier : mon trigger
+(`using errcode = '42501'`) → PostgREST → `mitStatus()`
+(`src/supabase.js:110`, qui **ajoute** `.status` sans jamais reconstruire
+l'erreur ni perdre `.code`) → `aufFehler(e)` dans App.jsx. `wurf()`
+(`planung.js:403`), qui lui perdrait `.code` en relançant `new Error(...)`,
+ne touche pas ce chemin (RPC `plan_woche_*` seulement, pas `app_state`).
+
+**② Aucun autre refus n'est-il pris pour un refus de droit, sur CE
+chemin** (`stammdatenFolge.aufFehler`, écriture `app:stammdaten`) **?**
+Confirmé propre. Trois déclencheurs BEFORE sur `app_state` au total : le
+mien, `trg_10_dokumentregel_wache` (porte bien sur `app:stammdaten`, mais
+un champ orthogonal — `dokumentRegel` — et c'est un vrai refus de droit,
+pas un faux positif) et `trg_20_lohnklaerung_nur_die_antwort` (borné à
+`state:lohnklaerung`, ne peut pas se déclencher ici). Remarque annexe,
+hors-sujet : ce dernier dit « Keine Berechtigung » même pour de la pure
+validation — mais inatteignable depuis ce chemin, donc pas une trouvaille
+contre le travail d'O1.
+
+**③ Le 1:1 est-il tenu dans App.jsx (22593) ?** Confirmé. `git show
+0e2412f2c --numstat -- src/legacy/App.jsx` → `2  2`. `git show
+origin/sim5/korrektur-o1:src/legacy/App.jsx | wc -l` → `22593`. Exactement
+la revendication d'O1.
+
+**④ La phrase de la maison traduite PUIS le motif du serveur, en cinq
+langues ?** Mécaniquement correct : `tt(phrase maison) — tt(schreibFehlerText(e))`,
+deux appels `tt()` séparés, donc chacun traduit indépendamment ; l'ordre
+maison-puis-motif respecte la doctrine App.jsx:2049-2051 (le motif n'est
+jamais effacé). **MAIS — LA TROUVAILLE** : les deux moitiés vivent sur
+deux branches non fusionnées. `sim5/korrektur-o1` porte la clé i18n de la
+phrase maison (5 langues, vraies traductions, vérifié) mais PAS la
+mienne (`"Schreibrechte ändert nur Geschäftsführung oder Administrator"`
+→ `undefined` dans les cinq langues sur cette branche, vérifié par
+`node`). `sim5/korrektur-perf` porte ma clé mais pas la sienne. J'ai relu
+le propre banc d'O1 (`sim5-o1-die-adresse-und-das-verweigerte-recht.test.js`,
+tests ②③) : il vérifie que SA phrase est traduite et que le motif du
+serveur SUIT la phrase dans App.jsx — il ne vérifie jamais que ma clé a
+une traduction, et mon propre banc ne teste pas la sienne. Donc la chaîne
+complète « maison traduite — motif traduit » en cinq langues n'a jamais
+été jouée de bout en bout sur une base qui porte les deux à la fois. Ni
+O1 ni moi n'avons un bug : c'est une **couture d'intégration non
+vérifiée**, qui ne devient réelle qu'à la fusion du train 4.
+
+**Recommandation** : qu'un banc d'intégration du train 4 (ou un test
+ajouté à la fusion de `sim5/korrektur-o1` et `sim5/korrektur-perf`)
+vérifie que les deux clés existent simultanément et que le toast complet
+est traduit en cinq langues.
+
+**Verdict : 3/4 points confirmés propres, 1 trouvaille — couture
+d'intégration i18n inter-branches, pas un bug de fond.**
+
+Rien touché, rien commité côté code ou test — tâche en lecture seule.
+
+(tentative `send_message` vers `session_01CDZeM7WKAVjr3981bFWJjz` :
+échec identique aux précédentes, agent injoignable — trace ici.)
+
+**Essai cloud (korrektur-perf) : créneau rendu.**
