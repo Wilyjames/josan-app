@@ -559,6 +559,7 @@ porter son propre sha : les voici, dans la forme exacte demandée.
 | lot C : relecture Schulung — 5 trouvailles | **`62de2be1a`** |
 | lot C : reprise Freigabe relue (①③④ tenus, ⑥ perdu dans le routage) | **`b04488367`** |
 | lot C : Kraftstoff final — 3 trouvailles | **`9ad9c8a3e`** |
+| lot C : ⑥ Kraftstoff — tenu | **`bb21e94f5`** |
 
 Où lire chacun :
 
@@ -606,6 +607,19 @@ correction du GMSR n'a pas bougé d'un caractère.
   `VerbrauchWoche.jsx:96`, dont un dans cette recette, qui ne se régénère pas.
   Mon ⑥ (la tolérance pendant le chargement, `KraftstoffLeitstand.jsx:110`)
   **est inchangé pour la deuxième fois** : tombé entre deux numéros, pas jugé.
+
+- `bb21e94f5` → `etat/LOT-C-KRAFTSTOFF-SIXIEME.md` : mon ⑥ relu seul sur
+  `f1323c136` (`schwelleBereit`) — **tenu**. Le trou est bouché à
+  `logic.js:1777`, branché en 1:1 à `KraftstoffLeitstand.jsx:110`
+  (`qRegeln.isSuccess`, un vrai booléen — j'ai exécuté les six valeurs qui
+  auraient rendu le test strict `=== false` inerte) ; une main est exigée
+  pendant le chargement comme sur échec, et la carte le dit en cinq langues
+  (lues dans le dictionnaire à l'exécution). ①③④ réexécutés et tenus, aucun
+  renvoi rendu faux (0 au-delà de la ligne 732 de `LeitstandAnfragen.jsx`, 0
+  dans la fenêtre 1777-1787 de `kraftstoff/logic.js`), 76 fichiers / 861 tests
+  verts. **Une trouvaille** : un seul libellé pour deux états — « Tolérance en
+  cours de chargement » s'affiche aussi quand la lecture a **échoué**, et la
+  maison sait déjà les distinguer un fichier plus loin (`hooks.js:132`).
 
 Un rouge traverse ces rejeux sans être le mien et sans être masqué :
 `agenten-11-09-rezepte-dokumentation`, clause X05 d'O4 contre
