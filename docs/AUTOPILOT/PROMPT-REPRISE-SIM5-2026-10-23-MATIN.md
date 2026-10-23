@@ -443,15 +443,15 @@ Anforderungen tiennent**, et pour le train 4 **immédiatement**.
 
 # 12. LA SUITE DU TRAIN 4 : COMMENT LA REPRENDRE (lis ceci en premier)
 
-**État au moment où cette fenêtre s'arrête (23.10, 10 h 02 Berlin / 08 h 02 UTC) :**
+**État au moment où cette fenêtre s'arrête (23.10, 11 h 05 Berlin / 09 h 05 UTC) :**
 - **tête finale du train 4 = `03b2d725e`** sur `origin/sim5/train-4-compo` (c'est `9064acfa3`
   plus la chaîne LAUF-4 commitée : Gate Sweep 38/38, kontrollen au point fixe en deux passes,
   banc LAUF-4 192/192). **C'est cette tête qu'il faut poser, pas `9064acfa3`.**
-- la **suite complète a été relancée à 09 h 30 Berlin** sur `03b2d725e`, sous serrure, dans le
-  conteneur du coordinateur cloud ; elle dure environ 1 h 05, donc **fin attendue vers 10 h 35
-  Berlin**.
-- `TRAIN-4/suite-complete.txt` **est poussée et elle est ROUGE** (50 tests) : tant qu une suite n est pas verte,
-  n'est pas verte, et **on ne pose pas**.
+- la suite complète a tourné de 07:30:04 à 08:32:49 UTC sur `03b2d725e`, sous serrure, dans le
+  conteneur du coordinateur cloud : elle est **TERMINÉE et ROUGE** (50 tests sur 37 565) ;
+  le relevé est poussé. **Donc : on ne pose pas, on corrige — §13 l'état, §14 le triage.**
+- `TRAIN-4/suite-complete.txt` est sur `sim5/kampagne` (`7de2753e4`) ; la marche à suivre des
+  deux cas ci-dessous reste valable pour le prochain tour, quand la correction sera faite.
 
 **La vérité sur « continuer la suite » :** une suite qui tourne vit **dans le conteneur de la
 session qui l'a lancée**. Si cette session s'arrête, le processus meurt avec elle : on ne la
