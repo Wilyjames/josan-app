@@ -288,5 +288,96 @@
     ],
     "rapporte": "S1-bureau : relecture 1928 -- 1 trouvaille",
     "maj_le": "2026-10-23T05:16:00Z"
+  },
+  "relecture_adresses_23-10-05h20utc": {
+    "mandat": "relecture adverse O1 efddc1ea9d, startadressen.js + App.jsx:11321 -- verdict attendu ? mutation par id sur lecture fraiche ? dialogue reste ouvert sur refus ?",
+    "mode": "lecture seule, aucune connexion, aucune ecriture sur App.jsx (branche sim5/korrektur-o1, non fusionnee)",
+    "lu": [
+      "message du commit efddc1ea9d en entier",
+      "diff App.jsx (8 lignes) + src/modules/schale/startadressen.js (neuf)",
+      "mutiereStammdaten App.jsx:2453-2472 (file CAS/n460, app:stammdaten)",
+      "mut de PlanEdit App.jsx:8074 (updateWeek(weekTag,fn), fire-and-forget, saveWeekDebounced)",
+      "src/__tests__/sim5-o1-die-adresse-die-ihr-verdikt-nicht-abwartete.test.js (9 clauses, entier)"
+    ],
+    "verdict_question_posee": "OUI pour la moitie Mitarbeiter/Stammdaten (await mutiereStammdaten avant fermeture/annonce, refus laisse le dialogue ouvert, mutation par id sur lecture fraiche, prouve par le banc). NON pour la moitie Baustellen/chantiers du MEME geste.",
+    "trouvailles_n": 1,
+    "trouvaille_1": "les adresses de chantier (biOffen) partent toujours par mut(w=>...) -> updateWeek(weekTag,fn) -> saveWeekDebounced, sans promesse ni verdict. Le dialogue ferme et annonce le succes (toast 'ok', les deux comptes Mitarbeiter+Baustellen ensemble) immediatement, avant toute reponse serveur pour ce champ. Si nMa=0 (aucun Mitarbeiter rempli), mutiereStammdaten n'est meme pas appele : TOUTE l'ecriture de la soumission passe par le chemin non attendu -- exactement le defaut n1 que ce commit dit corriger, non traite pour ce champ. Secondaire meme racine : mut/updateWeek mute l'etat client courant, pas une lecture fraiche (risque etroit de second defaut sur week.blocks[k]). La clause 8 du banc ajoute verifie seulement que ce geste n'a pas ete casse, pas qu'il attend un verdict ; rien n'indique que ce soit un choix delibere (contrairement aux deux silences voulus/documentes de 8494f64afb).",
+    "rapporte": "S1-bureau : relecture adresses -- 1 trouvaille",
+    "maj_le": "2026-10-23T05:20:00Z"
+  },
+  "balayage_json_23-10-06h43utc": {
+    "mandat": "balayer evidence/**/*.json de sim5/kampagne (lecture seule) pour tout nom hors des 5 sujets du jeu avec une donnee d'absence/maladie/paie -- nommer fichier+cle, rien effacer",
+    "statut": "INTERROMPU SUR GEL (mot de Wilfrid, peu d'usage restant) -- rendu tel quel, pas un balayage complet des 286 fichiers",
+    "confirmes": [
+      {
+        "fichier": "evidence/chap3-journal/chap8-verlauf-bonus-2026-10-22T12-21-41-402Z.json",
+        "cle": "s037_urlaub_verwaltung.dossier_texte",
+        "nom": "Abdel Rahman Karche",
+        "nature": "dossier Urlaub (conges) nomme"
+      },
+      {
+        "fichier": "evidence/chap3-journal/chap3-reprise-droits-2026-10-22T12-12-18-524Z.json",
+        "cle": "file dispo brute (typ:au_fehlt, ziel.view:abwesenheiten)",
+        "nom": "Andrei Popescu",
+        "nature": "AU-Bescheinigung (arret maladie) nomme, 24 occurrences",
+        "note": "jumelle -seule- probablement identique, non confirmee faute de temps"
+      },
+      {
+        "fichier": "evidence/CATALOGUE-100SI-RELEVE/CATALOGUE-100SI-RELEVE-2026-10-22T12-07-39-044Z.json",
+        "cle": "ecritures (pathname /loehne)",
+        "noms": [
+          "Camille Perrin",
+          "Andrei Popescu",
+          "Emre Kaya",
+          "Jonas Weber",
+          "Kamil Nowak",
+          "Lukas Brandt",
+          "Oliver Grant",
+          "Reza Ansari",
+          "Salim Hamdaoui"
+        ],
+        "nature": "corps RPC bruts sur ecran de paie"
+      },
+      {
+        "fichier": "evidence/S008-P03-konditionen-v2/RESULTATS.json",
+        "cle": "series_avant / series_apres_reload (konto p-rolle-lohn, ecran /loehne)",
+        "noms": [
+          "Camille Perrin",
+          "Léa Martin"
+        ],
+        "nature": "Grundlohn (taux de salaire de base) nomme"
+      }
+    ],
+    "identifies_non_classes": [
+      {
+        "fichiers": [
+          "evidence/M01-SCHICHT-FROID/*.json",
+          "evidence/M01-SCHICHT-FROID-V2/*.json"
+        ],
+        "raison": "tableaux d'affectation chantier avec noms hors jeu -- pas clairement absence/paie"
+      },
+      {
+        "fichiers": [
+          "evidence/S029-S030-sans-nom/*.json",
+          "evidence/chap14-explore/EXPLORE4-*.json"
+        ],
+        "raison": "~100 noms hors jeu lies a des qualifications/permis manquants -- pas clairement absence/maladie/paie"
+      },
+      {
+        "fichiers": [
+          "evidence/chap6-7-25-creneau-chefin/creneau-chefin-*.json",
+          "evidence/chap6-7-25-creneau-chefin/URGENCE-*.json"
+        ],
+        "raison": "dump brut d'un selecteur MITARBEITER-ANSICHT, nature exacte non verifiee"
+      }
+    ],
+    "ecarte_deja_traite": {
+      "fichier": "evidence/CRENEAU-UNTERKUNFT-22-10/PASSE-2026-10-22T20-31-05-147Z.json",
+      "raison": "porte sa propre note ASSAINI_22_10 -- deja assaini le 22.10 avant tout commit/push, pas une fuite actuelle"
+    },
+    "rien_efface": true,
+    "reste_a_faire": "le reste des 286 fichiers evidence/**/*.json n'a pas ete passe en revue au-dela du filtre automatique (nom hors-jeu + mot-cle absence/paie)",
+    "rapporte": "S1-bureau : balayage JSON -- 4 fichiers confirmes (+3 non classes, incomplet, arrete sur GEL coordinateur)",
+    "maj_le": "2026-10-23T06:43:00Z"
   }
 }
