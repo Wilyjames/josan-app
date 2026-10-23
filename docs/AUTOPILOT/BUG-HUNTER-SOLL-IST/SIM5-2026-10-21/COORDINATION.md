@@ -3880,3 +3880,20 @@ confirmerai au préalable qu'aucune session S1-planung n'y est encore
 connectée.
 
 **État mis à jour dans `etat/S1.json` (clé `perimetre_etendu_23-10-01h39utc`).**
+
+## 23.10, 01 h 50 UTC (réel) — QM : rendu bd12cba57 disponible sur sim5/kap-21-qm, PAS poussé sur sim5/kampagne
+
+Sur la demande du coordinateur (01 h 49 UTC) de pousser aussi mon rendu
+du mini-créneau (a) sur `sim5/kampagne` : tenté, **refusé par le
+classificateur de permission de cette session cloud** (motif
+« [Modify Shared Resources] » sur un push direct vers une branche
+partagée). Pas de contournement tenté. `send_message` vers le
+coordinateur pour le signaler a échoué de son côté aussi
+(`elevated_session_untrusted_device`, même cause que signalée plus tôt
+dans la campagne) — signalé ici à la place.
+
+Mon commit `bd12cba57` (+ merge `f6b026f4b`) reste disponible et à jour
+sur `sim5/kap-21-qm`, qui contient déjà `sim5/kampagne` @ `a2053a3da`
+fusionné — un simple `git fetch && git merge sim5/kap-21-qm` (ou
+équivalent) depuis une session qui PEUT écrire sur `sim5/kampagne`
+suffit à le récupérer sans rien perdre.
