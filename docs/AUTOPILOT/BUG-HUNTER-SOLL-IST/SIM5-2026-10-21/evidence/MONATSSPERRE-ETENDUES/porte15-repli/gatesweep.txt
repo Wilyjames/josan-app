@@ -1,0 +1,13 @@
+=== unterkunftRepository.loeschen  src/modules/unterkunft/repository.js:174  [unterkunft]  SCHREIBT
+  GOOD ACTOR          gruen   867  wache: torWache("unterkunft", {
+  WRONG ACTOR         gruen   867  wache: torWache("unterkunft", {
+  LIVE RIGHT REMOVED  gruen   867  wache: torWache("unterkunft", {
+  CLOSED MONTH        gruen   184  if (!clean(grund)) throw new Error("Grund der Löschung ist Pflicht."); let bekannt = {}; t
+  MISSING REASON      gruen   184  if (!clean(grund)) throw new Error("Grund der Löschung ist Pflicht."); let bekannt = {}; t
+  STALE VERSION/CAS   gruen   185  await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.filter((x) => x.id !== id) });
+  DOUBLE CLICK        gruen   177  if (!u) return false;
+  IDEMPOTENCE         gruen   176  const u = alt.find((x) => x.id === id);
+  AUDIT               gruen   253  await logEreignis({ domaene: "unterkunft", aktion: "geloescht", akteur,
+  NOTIFICATION        ohne         Das Tor entscheidet nichts: kein Empfänger ist geschuldet — gemessen in DIESEM Modul; eine Kaskade aus einem anderen Modul ist von hier aus nicht sichtbar
+  RÜCKWEG             ohne         Dieses Tor IST ein Rückweg
+--- Korpus (was das Kehren sieht) ---

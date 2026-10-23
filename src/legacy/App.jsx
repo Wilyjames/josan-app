@@ -18683,7 +18683,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
         +"\n"+`${offeneZusagen.length} ${tt("Schichten nicht bestätigt — Lohn vorläufig")}`
         +"\n"+tt("Dieser Schritt ist unwiderruflich."),
       wort:tt("LÖSCHEN")})){
-      try{
+      try{await verwaltungRepository.mitarbeiterEntfernt(m.id,verlaufAkteur(),(m&&m.name)||null,"Austritt",{nurPruefen:true}); // T6-U · cascade ⑯ (décision de Wilfrid, 23.10) : la cascade est DEMANDÉE avant que l'homme ne soit retiré — un séjour qui touche un mois clos refuse, le motif nomme le mois et passe par le catch ci-dessous comme tout refus d'écriture ; rien n'est fait
         await mitarbeiterSchreiben(frisch=>{const fi=(frisch.mitarbeiter||[]).findIndex(x=>x&&x.id===m.id);
           return mitarbeiterEntfernen(frisch,fi,stichtag);});
       }catch(e){toast(tt(schreibFehlerText(e)),"err");return;}

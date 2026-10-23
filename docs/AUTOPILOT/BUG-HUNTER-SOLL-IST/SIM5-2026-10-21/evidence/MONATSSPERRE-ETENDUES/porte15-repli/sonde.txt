@@ -1,0 +1,30 @@
+=== SONDE A : le repli retire (l etat d avant : seuls les sejours demandes) ===
+sonde appliquee : 1 remplacement(s)
+     × ⑥ (réécrite le 23.10) une maison SANS séjour dont août clos relit le repli : refus 472ms
+     × ⑨ et RIEN ne part quand le repli refuse 784ms
+     × ⑫ une maison sans vie MAIS une échéance d'août : août la relit — refus 292ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  3 failed | 10 passed (13)
+=== SONDE B : sans le perimetre des lecteurs (tous les mois connus, vie ou pas) ===
+sonde appliquee : 1 remplacement(s)
+     × ⑪ L'AUTRE BORD : une maison SANS VIE — aucun mois ne la relit : elle part 540ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 12 passed (13)
+=== SONDE C : apres = Soll 0, pas le mandataire (les contrats oublies) ===
+sonde appliquee : 1 remplacement(s)
+     × ⑤ L'AUTRE BORD (réécrite le 23.10) : un séjour clos AVANT le mois clos, un contrat couvre août — la maison part 428ms
+     × ⑩ L'AUTRE BORD : sans séjour, un contrat couvre août — il reste, août ne bouge pas : elle part 419ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  2 failed | 11 passed (13)
+=== SONDE D : sans les mois d echeance (la vie seule) ===
+sonde appliquee : 1 remplacement(s)
+     × ⑫ une maison sans vie MAIS une échéance d'août : août la relit — refus 432ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 12 passed (13)
+=== SONDE E : le garde du motif retire (le verrou passe devant) ===
+sonde appliquee : 1 remplacement(s)
+     × ⑦ L'AUTRE BORD : L'ORDRE DES REFUS — sans motif, c'est le motif qui est nommé 610ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  1 failed | 12 passed (13)
+=== RENDU A SON ETAT ===
+      Tests  13 passed (13)

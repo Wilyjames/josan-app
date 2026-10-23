@@ -1095,7 +1095,7 @@ const kv = {
     // documents archivés, Nachweise, véhicules rendus, lits libérés. Sa cause
     // est un fait de la maison (un départ) et elle s'écrit : l'appelant la
     // nomme, la porte l'exige, et chaque ligne de Verlauf la porte.
-    if (!clean(grund)) throw new Error("Grund ist Pflicht");
+    if (!clean(grund)) throw new Error("Grund ist Pflicht"); try { const { unterkunftRepository: uk } = await import("../unterkunft/repository.js"); if (uk && uk.mitarbeiterEntfernt) await uk.mitarbeiterEntfernt(mitarbeiterId, akteur, null, { nurPruefen: true }); } catch (err) { if (err && err.monatGeschlossen) throw err; } if (arguments[4] && arguments[4].nurPruefen) return { geprueft: true }; // T6-U · cascade ⑯ (décision de Wilfrid, 23.10) : un séjour qui touche un mois clos REFUSE le retrait avec son motif, AVANT toute écriture — tout ou rien ; seul le refus du verrou remonte, une panne reste best-effort (l.1216-1223) ; `{ nurPruefen }` (5e argument) : la question de l'écran, rien n'est écrit
     const S = norm(await sGet(VERWALTUNG_KEY, null));
     const jetzt = new Date().toISOString();
     const betroffen = (S.maDokumente || []).filter((d) => d.mitarbeiterId === mitarbeiterId && !d.deletedAt);
@@ -3439,7 +3439,7 @@ const _verwaltungRepositoryRoh = {
   },
   // n°430 : les documents d'un Mitarbeiter supprimé sont archivés et tracés.
   async mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName = null, grund = "") {
-    return kv.mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName, grund);
+    return kv.mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName, grund, arguments[4]); // T6-U · cascade ⑯ : la question `{ nurPruefen }` traverse la façade
   },
   // n°403 : la Personalakte à part — le déménagement, idempotent.
   async personalakteTrennen() { return kv.personalakteTrennen(); },
