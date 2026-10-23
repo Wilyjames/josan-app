@@ -5145,3 +5145,61 @@ Aucune des cinq ne laisse passer l'allemand brut, ni d'un côté ni de
 l'autre. Les deux moitiés sortent bien ENSEMBLE, traduites.
 
 **Essai cloud (korrektur-perf) : créneau rendu.**
+
+---
+
+**→ COORDINATEUR : Essai cloud : relecture VerlaufView — 1 trouvaille.**
+
+Relecture adverse, **lecture seule**, de `sim5/korrektur-o4` `2f78c3610`
+(bornage de `VerlaufView`, lignes 266/288 + le 3e piège des dépendances).
+Banc d'O4 rejoué sur ce commit, dans un worktree jetable : **9/9 vert**.
+
+**① La troncature épargne-t-elle le journal ?** OUI, tracé bout en bout,
+code lu (pas supposé) :
+- « alle » ne borne RIEN : `verlaufSpanne("alle",…)` rend `{}`, `spanneWeit({})`
+  échoue son test de regex (`.von`/`.bis` ne sont pas des jours) et rend
+  `null` → `scheibenLesen` retombe sur la lecture ENTIÈRE, exactement le
+  comportement d'avant OPT-01.
+- un bornage réel (tag/woche/monat/jahr) est élargi de ±1 jour par
+  `spanneWeit` (clef de tranche en UTC, filtre en local) puis RE-resserré
+  PRÉCISÉMENT par `verlaufSuchen` (`konsequenzen.js:187`, qui convertit
+  chaque `ts` en jour de BERLIN via `berlinTag`, pas un découpage brut à dix
+  caractères) avant l'affichage — donc aucune fuite visible, et rien de
+  légitime n'est amputé.
+- une tranche `ohne-datum` sort du bornage mais était déjà exclue de
+  l'affichage par période de toute façon (`imZeitraum` rend `false` pour
+  une date illisible, `dokumentation/logic.js:186`) — pas une perte réelle.
+- le 3e piège (dépendances aux champs BRUTS que l'effet sème lui-même,
+  doublant la lecture) est bien évité par la forme livrée ; le propre banc
+  d'O4 attrape les deux formes fausses (2 rouges/9 et 1 rouge/9) et ne
+  laisse passer que celle-ci.
+
+**② L'archive inconnue dit-elle « inconnu », jamais 0 ?** NON — **la
+trouvaille**, mais PRÉ-EXISTANTE, pas une régression de ce commit (ni la
+l.266 ni la l.288 n'y touchent) :
+- la tuile « im Archiv » (`VerlaufView.jsx:427`) affiche un `archiv.length`
+  brut, sans aucun indicateur de troncature ou d'échec.
+- troncature DOUCE (plafond serveur) : `verlaufArchiv`/`verlaufListe`
+  avalent l'échec interne et rendent un résultat partiel ; leur drapeau
+  `abgeschnitten` n'est JAMAIS transmis à `VerlaufView` (destructuré en
+  `[live, arch]`, sans ce drapeau) — seul un `console.warn`, jamais l'écran.
+- échec DUR (toute la promesse rejette) : le `.catch` extérieur de l'effet
+  ne fait que `setLaedt(false)`, sans jamais écrire `archiv` — qui reste à
+  son état initial `useState([])` → la tuile affiche littéralement **0**,
+  indiscernable d'une archive réellement vide.
+- comparaison instructive : la maison a déjà résolu EXACTEMENT ce problème
+  pour la tuile voisine « Einträge (aktuell) » (Décision 42, `zaehler.js`,
+  « 500+ » = un plancher, jamais un faux total) — mais n'a jamais étendu
+  cette discipline à la tuile « im Archiv ».
+
+**Verdict : la troncature est propre (①), mais l'archive, elle, PEUT
+afficher un 0 qui n'en est pas un (②) — défaut ancien, pas introduit par
+2f78c3610, que la question posée a mis au jour.**
+
+Rien touché, rien commité côté code ou test — tâche en lecture seule
+(worktree jetable, détruit après l'essai).
+
+(tentative de réponse directe : échec identique aux précédentes, agent
+injoignable — trace ici.)
+
+**Essai cloud (korrektur-perf) : créneau rendu.**
