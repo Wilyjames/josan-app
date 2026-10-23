@@ -1,0 +1,78 @@
+{
+  "mission": "Balayage demandé par le coordinateur (05h11 UTC) : repérer dans evidence/**/*.png de sim5/kampagne toute capture plein écran d'une liste de personnes (§7, staging partagé avec du vrai personnel importé mélangé aux 5 sujets du jeu). Lecture seule -- n'efface rien, ne corrige rien.",
+  "methode": {
+    "etape_1_triage_dimensions": "480 fichiers *.png trouvés sous evidence/. Un critère de taille de fichier (>150KB) donnait 239 candidats -- trop large pour être utile. Remplacé par une lecture directe de l'entête PNG (octets 16-24, struct '>II') pour extraire largeur x hauteur sans consommer de jetons image, triée par hauteur décroissante. Les captures `page.screenshot({fullPage:true})` se distinguent nettement : largeur 1440px et hauteur très grande (jusqu'à 10603px), contre les captures `{clip:...}` de 5-30KB établies comme la norme sûre du reste de la campagne.",
+    "etape_2_recherche_nominative": "Recherche de motifs de noms de dossiers/fichiers évocateurs d'une liste de personnes (mitarbeiter|profil|wochenplan|antrag|personal|team|mannschaft|plan\\.png|liste) sur les 480 fichiers, pour ne pas dépendre uniquement du tri par hauteur.",
+    "etape_3_inspection_visuelle": "Inspection visuelle (Read) de chaque groupe distinct parmi les candidats les plus à risque (les ~25 plus hauts classés par hauteur, plus les candidats nominatifs). Chaque capture visionnée est listée ci-dessous avec ce qu'elle montre réellement -- pas de verdict sans l'avoir vue.",
+    "limite_honnete": "Les 480 fichiers n'ont PAS tous été ouverts individuellement -- c'est un triage par heuristique (dimensions + motifs de noms), pas un balayage exhaustif pixel par pixel. Les fichiers non ouverts mais partageant dimensions/dossier/motif de nommage identiques à un fichier confirmé sont nommés séparément comme 'candidats forts, non ouverts individuellement' -- pas comme des écarts confirmés, conformément à la discipline de cette mission (la preuve d'écran vient avant le constat)."
+  },
+  "captures_confirmees_violation_art7": [
+    {
+      "chemin": "evidence/chap6-7-25-creneau-chefin/s028-plan.png",
+      "dimensions": "1440x8623",
+      "ce_qu_on_y_voit": "Wochenplan (KW43) en pleine page : des dizaines de lignes d'affectation par Baustelle (Frankfurt, Kaiserslautern, Darmstadt, Mannheim, Karlsruhe, Saarbrücken, Nürnberg) portant chacune un nom de collaborateur réel -- Carolin Pionke, Jenny Walter, Anna Schmidt, Lukas Brandt, Karin Baumann, Sarah Conrad, Jonas Krause, Andrea Papenberg, Tobias Rehm, Lea Martin, Sarah Griffin, Manuel Fietz, Jan Pfeiffer, Peter Zollmann, Stefan Vogel, et d'autres. Aucun des 5 sujets du jeu."
+    },
+    {
+      "chemin": "evidence/S027-bis-KW45/ECHEC-A-j0-apres-clic.png",
+      "dimensions": "1440x8557",
+      "ce_qu_on_y_voit": "Même type d'écran Wochenplan plein page, mêmes Baustellen, avec d'autres noms réels -- Carolin Fuchs, Jonas Walter, Camilla Porru, Oliver Graf, Lukas Brandt, Karin Baumann, David Kuhn, Jasmin Weber, Andrea Papenberg, Miriam Tietz, Tobias Rehm, Lea Martin, Sarah Griffin, Michael Fietz, Jana Krause, Peter Zollmann, Stefan Vogel."
+    },
+    {
+      "chemin": "evidence/chap8-s037-s039-s041/antr-avant-reload.png",
+      "dimensions": "1440x5694",
+      "ce_qu_on_y_voit": "Écran « Anträge » (demandes d'absence) en pleine page : liste de ~50 entrées Krankmeldung/Urlaub nommant des collaborateurs réels avec leurs dates précises d'arrêt maladie ou de congé -- Tobias Reim, Andrei Popescu, Burak Şahin, Lukas Brandt, Kamil Nowak, Sarah Collins, Stefan Huber, Emre Kaya, Léa Martin, Mehmet Yıldız, Ioana Dumitru, Jonas Weber, Camille Perrin, Piotr Zieliński, Oliver Grant. Les sujets du jeu (Burak Şahin, Cem Muster, Daria Muster, Elena Beispiel, Jonas Weber, Benoit Muster) apparaissent mêlés au bas de la même liste. Données plus sensibles que les deux précédents : motif médical/absence nominatif, pas seulement un nom."
+    },
+    {
+      "chemin": "evidence/chap8-s037-s039-s041/antr-apres-reload.png",
+      "dimensions": "1440x5694",
+      "ce_qu_on_y_voit": "Capture jumelle (même écran, après rechargement) du fichier précédent -- contenu identique."
+    },
+    {
+      "chemin": "evidence/chap8-9-semis-absences/chefin-apres-decision-et-reload.png",
+      "dimensions": "1440x5684",
+      "ce_qu_on_y_voit": "Même écran « Anträge » en pleine page, même liste nominative de Krankmeldung/Urlaub réels (Tobias Reim, Andrei Popescu, Burak Şahin, Lukas Brandt, Kamil Nowak, Sarah Collins, Stefan Huber, Emre Kaya, Léa Martin, Mehmet Yıldız, Ioana Dumitru, Camille Perrin, Piotr Zieliński, Oliver Grant), sujets du jeu mêlés en bas de liste."
+    },
+    {
+      "chemin": "evidence/KW48-retrait/_ohne_Namen_-apres-suppression.png",
+      "dimensions": "1440x6091",
+      "ce_qu_on_y_voit": "Wochenplan (KW48) en pleine page, autre semaine : Emre Kaya, Oliver Grant, Jonas Weber, Camille Perrin, Lukas Brandt, Kamil Nowak, Stefan Huber, Andrei Popescu, Léa Martin, Sarah Collins, Mehmet Yıldız, Tobias Reim, Ioana Dumitru, Piotr Zieliński, Burak Şahin."
+    }
+  ],
+  "candidats_forts_non_ouverts_individuellement": [
+    {
+      "chemins": [
+        "evidence/S027-bis-KW45/ECHEC-A-j1-apres-clic.png",
+        "evidence/S027-bis-KW45/ECHEC-A-j2-apres-clic.png",
+        "evidence/S027-bis-KW45/ECHEC-A-j3-apres-clic.png",
+        "evidence/S027-bis-KW45/ECHEC-A-j4-apres-clic.png"
+      ],
+      "dimensions": "1440x8557 (identiques au j0 confirmé)",
+      "raison_du_candidat": "Même dossier, même nommage en série (j0..j4 = tentatives successives du même scénario), même hauteur exacte que ECHEC-A-j0-apres-clic.png (confirmé violation ci-dessus) -- très probablement la même capture Wochenplan répétée 5 fois, non ouverts individuellement par économie."
+    },
+    {
+      "chemins": [
+        "evidence/KW48-retrait/Musterstadt_A___d_roulement_nominal-apres-suppression.png",
+        "evidence/KW48-retrait/Musterstadt_B___impr_vus-apres-suppression.png",
+        "evidence/KW48-retrait/Musterstadt_C____volution_de_commande-apres-suppression.png"
+      ],
+      "dimensions": "1440x6091 (identiques au fichier confirmé du même dossier)",
+      "raison_du_candidat": "Même dossier KW48-retrait, même hauteur exacte que _ohne_Namen_-apres-suppression.png (confirmé violation ci-dessus) -- très probablement le même Wochenplan KW48 capturé à 4 étapes du même scénario de suppression."
+    }
+  ],
+  "captures_verifiees_non_violation": [
+    {"chemin": "evidence/chap14-semis-def/woche-apres-semis-avant-reload.png", "dimensions": "1440x10603", "ce_qu_on_y_voit": "Vue hebdomadaire Material/Baustelle (sites MUSTERSTADT BE/B/C, suivi de Kasten/stock) -- aucune personne, pas un écart."},
+    {"chemin": "evidence/_diag-verwerfen3/apres-confirmation.png", "dimensions": "1440x7301", "ce_qu_on_y_voit": "Écran de vérification Material par Baustelle -- pas de noms de personnes."},
+    {"chemin": "evidence/_diag-conflit-offline/bandeau-conflit.png", "dimensions": "1440x7301", "ce_qu_on_y_voit": "Même écran Material qu'au-dessus."},
+    {"chemin": "evidence/chap14-recon/woche-vue-ensemble.png", "dimensions": "1440x6939", "ce_qu_on_y_voit": "Même type d'écran Material par Baustelle."},
+    {"chemin": "evidence/chap14-semis-abc/woche-apres-reload.png", "dimensions": "1440x7216", "ce_qu_on_y_voit": "Même type d'écran Material, sites 'Musterstadt' fictifs."},
+    {"chemin": "evidence/_diag-verwerfen/apres-verwerfen.png", "dimensions": "1440x7301", "ce_qu_on_y_voit": "Même écran Material derrière une boîte de dialogue 'Eingabe verwerfen'."},
+    {"chemin": "evidence/CRENEAU-TOUR2-S1MA-p-sim5-m01/profil-apres-s012.png", "dimensions": "1180x3651", "ce_qu_on_y_voit": "Page de profil en libre-service d'Alice Muster (un seul des 5 sujets du jeu, consultant SA PROPRE fiche) -- aucune autre personne visible. Pas une liste."},
+    {"chemin": "evidence/BLANC-Fuhrpark-02-v2/02-apres-mitarbeiter.png", "dimensions": "1440x900", "ce_qu_on_y_voit": "Boîte de dialogue de prise de véhicule, menu déroulant Mitarbeiter fermé affichant seulement 'Alice Muster' -- arrière-plan flouté/assombri, aucun nom lisible dessus."},
+    {"chemin": "evidence/kap15-creneau9-passe-unique/02a-anfragen-liste.png", "dimensions": "1440x900", "ce_qu_on_y_voit": "Écran de chargement vide ('Profil wird geladen...') -- aucun contenu."},
+    {"chemin": "evidence/chap14-explore/baustelle-liste-ouverte.png", "dimensions": "1440x900", "ce_qu_on_y_voit": "Boîte de dialogue article Material avec menu déroulant Baustelle ouvert -- uniquement des noms de chantiers, aucune personne."}
+  ],
+  "synthese": "6 fichiers confirmés par inspection visuelle directe comme captures plein page d'une liste de personnes réelles (hors les 5 sujets du jeu, ou mêlées à eux) -- 2 écrans Wochenplan (plannings hebdomadaires nominatifs) et 1 écran Anträge (demandes d'absence, données de santé nominatives -- le plus sensible). 7 fichiers supplémentaires sont des candidats forts (même dossier, même hauteur exacte, même scénario en série) non ouverts individuellement par économie de jetons -- à confirmer si nécessaire. 10 autres candidats de la zone à risque (plus grandes hauteurs + motifs de noms évocateurs) ont été vérifiés et écartés : ce sont des écrans Material/Baustelle sans personne, ou des pages de profil d'un seul sujet du jeu consultant sa propre fiche (pas une liste), ou des écrans vides/sans personne lisible. N'efface rien, ne corrige rien, conformément au mandat.",
+  "total_a_borner": 13,
+  "detail_compte": "6 confirmés + 7 candidats forts (5 S027-bis-KW45 j1-j4 restants + 3 KW48-retrait Musterstadt A/B/C) = 13 fichiers à borner (recadrer/retirer de l'évidence ou re-capturer en clip) si le coordinateur valide.",
+  "horodatage_utc": "2026-10-23T05:19:22Z"
+}

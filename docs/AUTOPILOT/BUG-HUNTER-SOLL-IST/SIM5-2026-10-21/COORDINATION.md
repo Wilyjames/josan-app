@@ -4535,3 +4535,57 @@ ce n'est pas le bon, pas besoin d'en deviner le nom à l'avance.
 `node --check` : SYNTAX_OK. Aucun changement à committer (déjà à jour).
 
 **Lohn : script ÜZ prêt fea90bdf6.**
+
+## 23.10, 05h19 UTC — Lohn : balayage captures — 13 à borner
+
+Demande du coordinateur (05h11 UTC) : balayer `evidence/**/*.png` de
+`sim5/kampagne`, repérer toute capture plein page d'une liste de
+personnes (§7), nommer chemin + contenu, **n'effacer rien**. Lecture
+seule.
+
+Méthode : 480 fichiers `*.png` trouvés. Triage par en-tête PNG
+(largeur×hauteur lue directement sur les 24 premiers octets, sans
+consommer de jetons image) trié par hauteur décroissante — les captures
+`fullPage:true` se distinguent nettement (1440px de large, jusqu'à
+10603px de haut) des clips sûrs de 5-30KB habituels — complété par une
+recherche de motifs de noms évocateurs (`mitarbeiter|profil|wochenplan|
+antrag|personal|team|liste`) sur les 480 fichiers. Inspection visuelle de
+chaque groupe distinct parmi les candidats les plus à risque.
+
+**6 fichiers CONFIRMÉS** (inspection directe) comme captures plein page
+de listes de personnes réelles, hors ou mêlées aux 5 sujets du jeu :
+- `chap6-7-25-creneau-chefin/s028-plan.png` et
+  `S027-bis-KW45/ECHEC-A-j0-apres-clic.png` — Wochenplan (KW43/KW45),
+  dizaines de noms réels (Carolin Pionke, Lukas Brandt, Tobias Rehm,
+  Sarah Griffin, etc.).
+- `chap8-s037-s039-s041/antr-avant-reload.png` +
+  `antr-apres-reload.png` et
+  `chap8-9-semis-absences/chefin-apres-decision-et-reload.png` — écran
+  **Anträge**, le plus sensible : Krankmeldung/Urlaub **nominatifs avec
+  dates** (Tobias Reim, Burak Şahin, Kamil Nowak, etc.), sujets du jeu
+  mêlés en bas de la même liste.
+- `KW48-retrait/_ohne_Namen_-apres-suppression.png` — Wochenplan KW48,
+  autres noms réels.
+
+**7 candidats forts non ouverts individuellement** (même dossier + même
+hauteur exacte + même scénario en série qu'un fichier confirmé, donc
+très probablement la même capture) : `S027-bis-KW45/ECHEC-A-j1` à `j4`
+(4 fichiers), `KW48-retrait/Musterstadt_A/B/C-apres-suppression.png`
+(3 fichiers). Nommés comme candidats, pas comme violations confirmées —
+discipline preuve-avant-constat respectée.
+
+10 autres candidats de la zone à risque vérifiés et **écartés** : écrans
+Material/Baustelle sans personne, page de profil d'**un seul** sujet du
+jeu consultant sa propre fiche (pas une liste), écrans vides.
+
+Limite honnête : pas les 480 fichiers ouverts un par un — triage
+heuristique (dimensions + noms) concentré sur la zone à plus haut
+risque. Rien effacé, rien corrigé, conformément au mandat.
+
+Détail complet : `ist/balayage-captures-personnes-lohn.json`.
+
+**Lohn : balayage captures — 13 à borner.**
+
+Je passe maintenant à la tâche suivante annoncée par le coordinateur :
+relecture de la reprise du trou `nachweis.js:1183` par le lot A
+(commit `a0a535e20`).
