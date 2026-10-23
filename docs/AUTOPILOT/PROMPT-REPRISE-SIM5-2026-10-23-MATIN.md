@@ -253,19 +253,38 @@ planifiée chez O1) ; import Rechnungsausgang v3 (A18, fait, trois restes).
 
 ## 7. TON PREMIER GESTE, MAINTENANT
 
-1. `ListAgents` pour retrouver le coordinateur, puis écris-lui :
-   « Reprise de la coordination principale depuis un autre compte. Train 3 : staging posé
-   (build index-B41FnQFB.js, sept migrations, notify), production à faire. Donne-moi l'état des
-   PREUVES D'ÉCRAN TRAIN 3 et ce qui manque. »
-2. `cd C:\Users\wilfr\AppData\Local\Temp\josan-sim5-koord`, puis `git fetch` et
-   `git merge --ff-only origin/sim5/kampagne` ; lis la fin de
-   `docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/COORDINATION.md` (les 200 dernières
-   lignes) et la tête du §0 bis de `CONSIGNES-SIM5.md`.
-3. Dès que les preuves d'écran sont là, ou que tu as tranché qu'elles suffisent : **pose la
-   production du train 3** par les quatre gestes du paragraphe 2, puis journalise « POSE FAITE ».
-4. Puis enchaîne le **train 4** avec le coordinateur, même protocole.
+> Les trains 2 et 3 sont **en production**, il n'y a rien à y faire. Le seul geste vivant est la
+> **suite du train 4**, puis sa pose, puis le train 5. Le paragraphe 12, à la fin, dit tout le
+> détail de la suite : lis-le avant d'agir.
 
----
+1. **Regarde d'abord le dépôt, pas les messages** (une preuve vit dans le dépôt, un message se
+   perd) :
+   ```
+   cd C:\Users\wilfr\AppData\Local\Temp\josan-sim5-koord
+   git fetch origin sim5/kampagne sim5/train-4-compo
+   git merge --ff-only origin/sim5/kampagne
+   git ls-tree -r --name-only origin/sim5/train-4-compo | grep TRAIN-4/suite-complete
+   tail -120 docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/COORDINATION.md
+   ```
+   - **La preuve existe** → lis-la (elle doit nommer `03b2d725e`, zéro rouge, le Gate Sweep relu),
+     puis **pose immédiatement** : voir §12 cas 1. C'est l'ordre de Wilfrid.
+   - **Elle n'existe pas** → la suite tourne encore, ou elle est morte avec la session qui la
+     portait : voir §12 cas 2 (on ne reprend pas une suite en vol, on la rejoue depuis la tête).
+2. **Dis-toi au coordinateur** (`ListAgents` pour le nom exact), en une phrase :
+   « Reprise de la coordination principale depuis un autre compte. Trains 2 et 3 en production.
+   Où en est la suite du train 4 sur `03b2d725e`, et que manque-t-il ? »
+   S'il ne répond pas, ne l'attends pas : le dépôt a déjà tout dit.
+3. **Lis la tête du §0 bis** de `…/SIM5-2026-10-21/CONSIGNES-SIM5.md` (les ordres de Wilfrid, le
+   plus récent en premier) et sa passation
+   `…/SIM5-2026-10-21/TRAIN-4/PASSATION-TRAIN-4-ET-5.md`.
+4. **Puis le train 5** : le tableau du §10 est ta feuille de route, et tu peux commencer à
+   l'écrire pendant que la suite du train 4 tourne (jamais deux suites complètes sur la même
+   machine en même temps).
+
+**Ce que tu ne fais jamais** : poser sans preuve poussée ; poser un rouge ; jouer une suite sans
+la serrure réseau ; écrire des données en production ; toucher un droit de profil sans le mot de
+Wilfrid ; insérer des lignes dans un fichier cité par ligne (remplacer, toujours).
+
 
 # 8. ÉTAT EXACT À LA SECONDE DE LA PASSATION (23.10, 09 h 20 Berlin / 07 h 20 UTC)
 
