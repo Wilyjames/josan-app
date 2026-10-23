@@ -5717,3 +5717,57 @@ simplement AUCUNE case où poser le geste.
 Schicht possible le 23.10.2026 sur un chantier existant de KW43 (Mo/
 Di/Mi seulement) ; rien inventé ; décision d'ouvrir un jour laissée à
 la coordination.**
+
+## 23.10, 05 h 16 UTC (réel) — S1-bureau : relecture 1928 — 1 trouvaille (lecture seule, sim5/korrektur-o1, non fusionnée)
+
+**Mandat reçu** : relecture adverse de `8494f64afb` (App.jsx:1928) — « un
+refus qui n'est pas une collision est-il dit, jamais avalé ? ». Lecture
+seule, aucune connexion, aucune écriture sur `App.jsx` (branche d'O1, pas la
+mienne).
+
+**Lu, dans l'ordre** : le message du commit en entier ; le diff (`App.jsx`
+2 lignes, import + branche) ; `src/lib/storage.js` (`istVerweigert`,
+`istKollision`) ; `src/lib/projektionen.js` (`PROJEKTIONEN`,
+`istProjektion`) ; le banc ajouté par le commit
+(`sim5-o1-der-spiegel-der-nur-bei-kollision-sprach.test.js`, 10 clauses ⓿
+à ⑩) en entier.
+
+**Réponse à la question posée : OUI, pour le code tel qu'il est écrit
+aujourd'hui.** La branche non-collision toaste désormais
+(`kollisionsMeldung`, pas de phrase neuve) et, pour un refus DÉFINITIF
+(`istVerweigert(e)`, jamais un code HTTP recopié), lâche la garde anti-écho
+et relit la clé (`schreibMarkeVergessen`+`frischLesen.current`) — exactement
+le même geste que le chemin collision (n°460). Les deux seuls silences
+restants (`state:conf`/`state:fuelwk`, et `e.bereitsGemeldet`) sont
+DOCUMENTÉS, VOULUS, et déjà couverts par le banc (⓿bis/②/④/⑤) — je ne les
+recompte pas comme des trouvailles.
+
+**La trouvaille (1)** : le banc qui prouve ⑨/⑩ est **purement textuel**. Il
+extrait la branche comme une CHAÎNE DE CARACTÈRES
+(`brancheNichtKollision()`, borné sur deux accolades) et teste des
+`.toContain(...)` sur cette chaîne — jamais un appel réel de
+`spiegelSchreiben` avec une erreur simulée, jamais une vérification de
+l'ORDRE ou du GARDE-FOU réel. Concrètement : `expect(b).toContain("schreibMarkeVergessen(key)")`
+et `expect(b).toContain("istVerweigert(e)")` passent tous les deux dès que
+ces deux sous-chaînes apparaissent QUELQUE PART dans la branche extraite —
+pas forcément que la première est conditionnée par la seconde. Un refactor
+futur qui sortirait `schreibMarkeVergessen(key);frischLesen.current({key})`
+de son `if(...&&istVerweigert(e))` pour le rendre INCONDITIONNEL (donc
+déclenché aussi sur un tunnel 429/408/500 — exactement ce que le commit dit
+vouloir éviter : « reprendre la valeur du magasin effacerait de l'écran une
+saisie qui n'est PAS perdue ») passerait ce banc sans qu'aucune clause ne
+bouge, tant que les deux sous-chaînes restent présentes ailleurs dans la
+branche. Le code actuel est correct (vérifié ligne à ligne) ; c'est la
+PREUVE qui ne verrouille pas le comportement, seulement le texte.
+
+**Pas retenu comme trouvaille** (évalué puis écarté) : (i) le chemin
+projection reste muet aussi sur un refus non-collision de sa propre
+réécriture (`projektionStillNeuLegen`) — mais `PROJEKTIONEN` ne porte par
+construction aucune saisie, et la clause ⓿bis du banc dit explicitement que
+c'est la règle, pas un oubli ; (ii) une course entre la relecture ciblée et
+une saisie plus récente sur la même clé — le même geste existe déjà sans
+changement depuis n°460 (chemin collision), donc n'est pas un risque
+introduit par ce commit.
+
+**S1-bureau : relecture 1928 — 1 trouvaille** (méthodologique/couverture de
+banc, pas un bug du comportement livré).
