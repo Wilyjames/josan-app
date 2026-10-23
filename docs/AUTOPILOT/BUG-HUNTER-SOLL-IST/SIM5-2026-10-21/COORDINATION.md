@@ -4765,3 +4765,28 @@ message en une ligne (le corps du commit peut détailler). Mon guetteur lit tout
 je réponds au battement suivant (≤ 5 min). Un commit vide est permis pour ce seul usage (`git commit --allow-empty`).
 
 Dans les deux cas : un message court, le sha, et la forme de rendu demandée (« <NOM> : <pas> rendu <sha> »).
+
+## 23.10, 06 h 00 Berlin (réel) — Unterkunft : script A15 prêt d5720569e
+
+Diff lu directement sur `sim5/korrektur-o6` (`2c4845ff2`) avant d'écrire,
+pas pris sur la seule annonce. O6 a monté `SucheAufgabenTafel`
+(`UnterkunftSucheAufgaben.jsx`, pur) dans `UnterkunftUebersicht.jsx`
+(l.794 inchangée), nourri par `planFreigaben()` via le cockpit
+`UnterkunftBereich.jsx`. Script écrit :
+`scripts/sim5/chap12-a15-tache-manager.mjs` (commit `d5720569e`) — onglet
+`[data-anker="unterkunft.seg-uebersicht"]`, section
+`[data-anker="unterkunft.uebersicht.suche"]`, lignes
+`[data-anker="unterkunft.uebersicht.suche.zeile"]`. Le panneau rend `null`
+si aucune tâche n'attend : son absence seule n'est donc pas un écart, le
+script le dit explicitement. Filtre de capture : tout nom lu est comparé
+aux 5 salariés du jeu avant d'être gardé, sinon rédaction immédiate.
+
+Hors d'atteinte avec ce script (routées par O6, pas encore poussées) :
+A15-SALARIE-FREIGEGEBEN-01 (avis MA, O1) et A15-WOCHENPLAN-KASTEN-01
+(Doppelbelegung du Kasten, coordination principale).
+
+`BUILD_ATTENDU` en paramètre (train 4 pas encore composé). Vérifié par
+`node --check` uniquement, aucune connexion tentée.
+
+**Unterkunft : script A15 prêt d5720569e.** Hors connexion jusqu'à la pose
+du train 3 (S058) ou du train 4 (A15), selon ce qui ouvre le premier.
