@@ -19761,7 +19761,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
  font-size:var(--t-klein);color:var(--tinte)}
 .kfv-schwelle{margin-top:var(--sp-4);padding-top:var(--sp-3);border-top:1px solid var(--linie-weich)}
 .kfv-schwelle-zeile{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
-.kfv-schwelle-feld{width:96px;flex:0 0 auto}
+.kfv-schwelle-feld{width:96px;flex:0 0 auto} .kf-einst{display:flex;flex-direction:column;gap:var(--sp-3)} .kf-einst-zeile{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap} .kf-einst-toleranz-feld{width:96px;flex:0 0 auto}
 .kfv-mein-zahlen{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--sp-3)}
 .kfv-mein-z{display:flex;flex-direction:column;gap:2px;padding:var(--sp-2) var(--sp-3);border:1px solid var(--linie-weich);border-radius:var(--r-s);background:var(--flaeche)}
 .kfv-mein-z>span:first-child{font-size:var(--t-mikro);letter-spacing:.08em;text-transform:uppercase;color:var(--tx-muted)}
