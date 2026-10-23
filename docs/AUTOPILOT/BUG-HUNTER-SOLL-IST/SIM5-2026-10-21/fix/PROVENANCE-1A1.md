@@ -1,5 +1,10 @@
 # « Istzeit fehlt » reposé en 1:1 — et pourquoi la première pose ne pouvait pas passer
 
+> **POUR LE TRAIN 4 : prendre `456df84a0` (`sim5/provenance-1a1`), PAS
+> `3c627ae95`, qui insérait. Sur `sim5/korrektur-kosten`, `3c627ae95` est
+> défait — la séquence des messages est expliquée dans
+> `fix/POUR-LE-TRAIN-4-LIRE-CECI.md`.**
+
 ## La doctrine est fermée, et la phrase entre
 
 Mot de Wilfrid, relayé par la principale (23.10) :
