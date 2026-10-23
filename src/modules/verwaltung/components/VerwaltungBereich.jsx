@@ -1718,7 +1718,7 @@ export function SchulungenTab({ vw, mitarbeiter, toast, akteur, baustellen = [],
                       okLabel="Wiederherstellen"
                       erfolg="Schulung wiederhergestellt — im Verlauf dokumentiert"
                       toast={toast}
-                      onGrund={async (g) => { if (avisWeg(await vw.schulungWiederherstellen({ id: s.id, grund: g, akteur, drole: rolle }))) toast && toast("⚠ " + tt(AVIS_WEG_TEXT), "warn"); }} /> {/* 23.10 (lot C ①) : `RueckwegKnopf` n'est PAS touche — il est cite 18 fois par ligne et son contrat reste le sien. C'est l'appelant qui dit l'avis tombe ; le composant garde son toast de succes, et les deux s'empilent. */}
+                      onGrund={async (g) => avisWeg(await vw.schulungWiederherstellen({ id: s.id, grund: g, akteur, drole: rolle })) ? AVIS_WEG_TEXT : ""} /> {/* 23.10 (lot C ③) : l'appelant REND le libelle ; `RueckwegKnopf` le dit APRES son mot de succes. Avant, il le criait avant — un avertissement qui precede le succes se lit comme un echec. */}
                   </div>
                   <div className="kf-item-z">
                     <span>{tag(s.von)} – {tag(s.bis || s.von)}</span>

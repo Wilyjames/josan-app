@@ -1,0 +1,82 @@
+=== 1:1 contre la base du lot c042973c0 (23.10.2026) ===
+OK       3900 ->   3900  src/modules/verwaltung/repository.js
+OK       1472 ->   1472  src/modules/verwaltung/logic.js
+OK       3113 ->   3113  src/modules/verwaltung/components/VerwaltungBereich.jsx
+OK         76 ->     76  src/modules/verwaltung/components/RueckwegKnopf.jsx
+OK       2081 ->   2081  src/modules/notifications/ereignisse.js
+OK       1999 ->   1999  scripts/v10/lauf4/kontrollen.mjs
+
+=== UNE ERREUR DE MESURE DE MOI, ECRITE ===
+ma premiere passe a compte la phrase dans `src/i18n.js` : 0 occurrence.
+ce n'est PAS le fichier des traductions. Les blocs vivent dans
+`src/i18n.auto.js`. La phrase y est bien 5 fois. Le 0 etait a moi,
+pas au depot — et il aurait fait ecrire une fausse alarme dans le dossier.
+
+=== (1) AVIS_WEG_TEXT : la constante, et ses cinq langues ===
+48:export const AVIS_WEG_TEXT = "Hinweis an den Mitarbeiter ist nicht rausgegangen";
+src/i18n.auto.js  base c042973c0 : 69046  -> maintenant : 69071  (+25, le PREMIER tour)
+la phrase sur la base : 0   maintenant : 5  (5 langues)
+13830:    "Hinweis an den Mitarbeiter ist nicht rausgegangen": "L'avis au collaborateur n'est pas parti",
+27638:    "Hinweis an den Mitarbeiter ist nicht rausgegangen": "The notice to the employee did not go out",
+41446:    "Hinweis an den Mitarbeiter ist nicht rausgegangen": "Çalışana bildirim gönderilemedi",
+55260:    "Hinweis an den Mitarbeiter ist nicht rausgegangen": "Powiadomienie do pracownika nie zostało wysłane",
+69069:    "Hinweis an den Mitarbeiter ist nicht rausgegangen": "Anunțul către angajat nu a plecat",
+
+AUCUNE LIGNE D'I18N DANS CE TOUR : les +25 sont celles du premier tour.
+Ce que la trouvaille (1) corrige n'est pas une traduction manquante, c'est
+que le MOISSONNEUR ne voit plus la phrase : l'ecran porte un Identifier.
+1529:      const weg = avisWeg(gespeichert); toast && toast(weg ? "⚠ " + tt("Schulung gespeichert") + " — " + tt(AVIS_WE…
+1557:    toast && toast(tt("Schulung entfernt — im Papierkorb")); if (weg) toast && toast("⚠ " + tt(AVIS_WEG_TEXT), "war…
+1683:                        onClick={async () => { try { const r = await vw.schulungSpeichern({ ...s, bezahlt: "bezahlt…
+-> la clause ⑫ lit LA CONSTANTE, importee du module, et exige ses 5 langues.
+
+=== (2) la date des que quoi que ce soit d'autre que `bezahlt` change ===
+src/modules/verwaltung/logic.js:696 (REMPLACEE, 1472 -> 1472) :
+if (!clean(x.thema)) return "Thema ist Pflicht"; const nichtInhalt = new Set(["bezahlt", "id", "clientRequestId", "avis", "maName", "maFehlt", "status", "tage"]); const sonstGeaendert = !alt || [...new Set([...Object.keys(alt || {}), ...Object.keys(x)])].some((k) => !nichtInhalt.has(k) && String(x[k] ?? "") !== String(alt[k] ?? "")); if (!clean(x.von) && !clean(x.datum) && sonstGeaendert) return "Datum ist Pflicht — ohne Datum sperrt die Schulung keinen Tag und niemand wird benachrichtigt"; // 23.10, trou ⑤ d
+
+L'AUTORITE de `nichtInhalt` : les quatre clefs d'ecran sont EXACTEMENT
+celles que `schulungenAngereichert` pose — src/modules/verwaltung/LOGIC.js:869-882
+(et NON repository.js : seconde erreur de ma premiere passe) :
+export function schulungenAngereichert(schulungen, mitarbeiter, now = new Date()) {
+  const maById = new Map((mitarbeiter || []).map((m) => [m.id, m]));
+  return (schulungen || [])
+    .map((s) => ({
+      ...s,
+      maName: s.mitarbeiterId ? ((maById.get(s.mitarbeiterId) || {}).name || s.mitarbeiterId) : null,
+      // n°218 : mesure du 17.08 — la table affichait « 22zxqsj » pour une
+      // Schulung dont le Mitarbeiter (FINALTEST) a quitté les stammdaten.
+      maFehlt: !!s.mitarbeiterId && !maById.has(s.mitarbeiterId),
+      status: s.ablaufAm ? dokumentStatus(s.ablaufAm, WARNUNG_STANDARD, now) : "unbefristet",
+      tage: s.ablaufAm ? tageBis(s.ablaufAm, now) : null,
+    }))
+    .sort((a, b) => String(b.datum || "").localeCompare(String(a.datum || "")));
+}
+-> clause ⑮bis : si une cinquieme clef d'ecran apparait sans etre ecartee,
+   un « bezahlt seul » depuis la liste enrichie exigerait une date. Elle rougit.
+
+=== (3) le Papierkorb : l'avertissement APRES le mot de succes ===
+RueckwegKnopf.jsx (76 -> 76, deux lignes REMPLACEES) :
+const nachher = await onGrund((a.text || "").trim()); // 23.10 (lot C ③) : ce que l'appelant REND est retenu. Il ne crie plus lui-meme son avertissement AVANT le mot de succes.
+      toast && toast(tt(erfolg)); if (nachher) toast && toast("⚠ " + tt(nachher), "warn"); // …il vient APRES, comme pour l'annulation : le geste A EU LIEU, seule la cloche est tombee. Les toasts
+et l'appelant REND le libelle au lieu de le crier (VerwaltungBereich.jsx:1721) :
+onGrund={async (g) => avisWeg(await vw.schulungWiederherstellen({ id: s.id, grund: g, akteur, drole: rolle })) ? AVIS_WEG_TEXT : ""} /> {/* 23.10 (lot C ③) : l'appelant REND le
+=== ET UN DEFAUT DE MOI, TROUVE EN VOULANT ECRIRE CETTE EVIDENCE ===
+j'avais ecrit ici que « les 10 autres onGrund= rendent une valeur sans libelle,
+`nachher` est faux chez eux ». C'EST FAUX, et la mesure le dit :
+   onGrund= dans l'ecran : 11
+
+dokumentWiederherstellen           l.1074: return neu;
+  dokumentTypWiederherstellen        l.745: return neu;
+  dokumentEndgueltigLoeschen         l.1020: return { id, endgueltig: true, dateiEntfernt: sensibelWeg,
+  dokumentTypEndgueltigLoeschen      l.770: return { id, endgueltig: true };
+  kostenWiederherstellen             l.2977: return neu;
+  psaLieferungStornieren             l.3250: return psaBestellungen.find((x) => x.id === id);
+  psaArtikelWiederherstellen         l.3130: return neu;
+  psaBestellungWiederherstellen      l.3353: return neu;
+  urlaubVorlageEntfernen             l.2448: if (!S.urlaubVorlage) return { schon: true };
+-> TOUTES rendent un OBJET TRUTHY. `if (nachher)` nu faisait donc crier
+   « ⚠ [object Object] » aux DIX autres retours du Papierkorb de l'ecran.
+   Contrat resserre : `typeof nachher === "string" && nachher`.
+   Contrefactuel : sans le correctif 1 echec / 17 verts ; avec, 18/18.
+   onGrund= dans l'ecran : 11 (le mien + 10 autres)
+   RueckwegKnopf.jsx : 76 lignes (base 76)

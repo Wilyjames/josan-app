@@ -32,6 +32,7 @@ import { MEM, setDemo } from "../../../lib/storage.js";
 import { verwaltungRepository, VERWALTUNG_KEY } from "../repository.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
 import { schulungFehler } from "../logic.js";
+import { AVIS_WEG_TEXT } from "../schulungAvis.js";
 
 const MA = "ma-c-1";
 const WHO_MA = { art: "ma", id: MA };
@@ -173,5 +174,125 @@ describe("SIM5 · Schulung ① et ④ — l'écran", () => {
     expect(n("../components/VerwaltungBereich.jsx"), "VerwaltungBereich.jsx (6291)").toBe(3114);
     expect(n("../components/RueckwegKnopf.jsx"), "RueckwegKnopf.jsx (18) — PAS TOUCHÉ").toBe(77);
     expect(n("../../notifications/ereignisse.js"), "notifications/ereignisse.js (67) — PAS TOUCHÉ").toBe(2082);
+  });
+});
+
+describe("SIM5 · Schulung — les trois trouvailles de la relecture du lot C (26e8f5669)", () => {
+  it("⑫ (1) AVIS_WEG_TEXT a ses CINQ langues, et la clause suit la CONSTANTE — pas une copie", () => {
+    // LE DEFAUT EST DE MOI, et il est subtil : en remplacant le litteral par
+    // la constante j'ai supprime quatre copies d'une meme phrase — ET je l'ai
+    // rendue INVISIBLE au moissonneur d'i18n, qui lit des litteraux et voit
+    // desormais un `Identifier`. Le gain et le cout etaient dans le MEME
+    // geste. Cette clause est le remede : elle lit la constante ELLE-MEME,
+    // donc renommer la phrase allemande sans traduire la nouvelle rougit ici.
+    const I18N = readFileSync(new URL("../../../i18n.auto.js", import.meta.url), "utf8");
+    const n = (I18N.match(new RegExp('"' + AVIS_WEG_TEXT.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + '":', "g")) || []).length;
+    expect(n, "les cinq langues de AVIS_WEG_TEXT (lu depuis le module, pas recopie)").toBe(5);
+    const ECRAN = lies("../components/VerwaltungBereich.jsx");
+    expect((ECRAN.match(/AVIS_WEG_TEXT/g) || []).length, "et l'ecran s'en sert aux quatre endroits").toBeGreaterThanOrEqual(4);
+  });
+
+  it("⑬ (2) « bezahlt » SEUL passe sur un ancien sans date ; tout autre changement exige la date", async () => {
+    // Le lot C a raffine ma regle : la date est due des que QUOI QUE CE SOIT
+    // d'autre que `bezahlt` change. Les deux sens sont ici.
+    const alt = altenOhneDatumSaeen();
+    const r = await verwaltungRepository.schulungSpeichern({ ...alt, bezahlt: "bezahlt" });
+    expect(r, "`bezahlt` seul : passe").toBeTruthy();
+    for (const [champ, valeur] of [["thema", "Anderes Thema"], ["ort", "Mainz"], ["kosten", 300], ["notiz", "x"], ["baustelle", "B04"]]) {
+      const frais = altenOhneDatumSaeen();
+      await expect(verwaltungRepository.schulungSpeichern({ ...frais, [champ]: valeur }),
+        `changer \`${champ}\` sur un ancien sans date exige la date`).rejects.toThrow(/Datum ist Pflicht/);
+    }
+  });
+
+  it("⑭ (2 bis) la fonction pure dit la meme chose, et l'autorite est l'ENREGISTREMENT, pas une liste", () => {
+    const alt = { id: "a", thema: "X", von: null, bis: null, datum: null, kosten: 90, bezahlt: "offen", ort: null };
+    expect(schulungFehler({ ...alt, bezahlt: "bezahlt" }, alt), "`bezahlt` seul").toBe(null);
+    expect(schulungFehler({ ...alt, thema: "Y" }, alt), "le theme change").toMatch(/Datum ist Pflicht/);
+    expect(schulungFehler({ ...alt, kosten: 120 }, alt), "le cout change").toMatch(/Datum ist Pflicht/);
+    expect(schulungFehler({ ...alt, ort: "Mainz" }, alt), "le lieu change").toMatch(/Datum ist Pflicht/);
+    expect(schulungFehler({ ...alt }, alt), "rien ne change : rien a exiger").toBe(null);
+    // 23.10, CE COMMENTAIRE ETAIT PERIME ET C'EST DE MOI : il disait « aucune
+    // seconde liste de champs n'a ete ecrite ». Une liste A ete ecrite depuis
+    // (`nichtInhalt`), parce que parcourir les clefs d'`alt` SEUL laissait
+    // passer un champ AJOUTE par l'edition — exactement le cas vivant d'une
+    // ancienne Schulung qui ne porte pas `ort`. La comparaison parcourt donc
+    // l'UNION des clefs des deux cotes, et `nichtInhalt` ecarte ce qui n'est
+    // pas du contenu. Le cas ⑮ bis, juste dessous, BRANCHE cette liste sur son
+    // autorite reelle — c'est le prix a payer pour avoir une seconde liste.
+    const L = lies("../logic.js");
+    expect(L, "l'autorite est l'enregistrement stocke, pas une liste recopiee").toMatch(/Object\.keys\(\s*alt\s*\|\|\s*\{\}\s*\)/);
+  });
+
+  it("⑮ (3) l'avertissement du Papierkorb vient APRES le mot de succes, comme pour l'annulation", () => {
+    const K = lies("../components/RueckwegKnopf.jsx");
+    expect(K, "le composant retient ce que l'appelant lui rend").toMatch(/=\s*await\s+onGrund\(/);
+    const iErfolg = K.indexOf("tt(erfolg)");
+    const iWarn = K.search(/"warn"/);
+    expect(iErfolg, "le mot de succes est la").toBeGreaterThan(0);
+    expect(iWarn, "l'avertissement est la").toBeGreaterThan(0);
+    expect(iWarn, "et il vient APRES le mot de succes").toBeGreaterThan(iErfolg);
+    const E = lies("../components/VerwaltungBereich.jsx");
+    expect(E, "l'appelant REND le libelle au lieu de le crier lui-meme").toMatch(/schulungWiederherstellen\([^)]*\)[^;]*\?\s*AVIS_WEG_TEXT/);
+  });
+
+  it("⑰ (3) le contrat de `RueckwegKnopf` est ETROIT — un libelle, ou rien (defaut de moi)", async () => {
+    // CE QUE J'AVAIS CASSE. En faisant retenir a `RueckwegKnopf` ce que
+    // `onGrund` rend, j'avais ecrit `if (nachher)`. Or ce bouton sert DIX
+    // autres appels dans le meme ecran, et les portes derriere eux rendent
+    // toutes un OBJET truthy. Chacun des dix se mettait donc a crier
+    // « ⚠ [object Object] » apres un retour reussi. Mon banc ne pouvait pas
+    // le voir : il n'eprouve que l'appel de la Schulung.
+    //
+    // LA MESURE, puisqu'elle est a portee : la porte de la Schulung rend bien
+    // un objet truthy. C'est le FAIT qui rendait `if (nachher)` dangereux.
+    const s = await neueSchulung();
+    await verwaltungRepository.schulungLoeschen(s.id, { grund: "x", akteur: WHO_MA });
+    const brut = await verwaltungRepository.schulungWiederherstellen({ id: s.id, grund: "y", akteur: WHO_MA, drole: "verwaltung" });
+    expect(typeof brut, "le RETOUR BRUT d'une porte est un objet — pas un libelle").toBe("object");
+    expect(!!brut, "et il est truthy : `if (nachher)` seul l'aurait pris pour un avertissement").toBe(true);
+
+    // LA GARDE. Le composant n'accepte qu'une CHAINE. Je dis la limite de
+    // cette clause : la maison n'a ni jsdom ni testing-library, le clic n'est
+    // donc pas jouable ici et c'est le TEXTE du composant qui est relu — comme
+    // le font deja ⑦ et ⑮. Une clause de rendu ne pourrait pas cliquer non
+    // plus (`renderToStaticMarkup`, banc `agenten-bau7`).
+    const K = lies("../components/RueckwegKnopf.jsx");
+    expect(K, "le contrat exige une CHAINE, pas n'importe quel truthy").toMatch(/typeof\s+nachher\s*===\s*"string"\s*&&\s*nachher/);
+    // ANCREE SUR L'ACTE, pas sur la prose : le commentaire de la ligne NOMME
+    // `if (nachher)` pour dire que c'etait un defaut. Une regex nue le prenait
+    // pour le code — ma propre phrase faisait rougir ma propre clause. C'est
+    // donc le `if` SUIVI DE L'APPEL qui est interdit.
+    expect(K, "et le `if (nachher)` nu, suivi du toast, n'est plus la").not.toMatch(/if\s*\(\s*nachher\s*\)\s*toast/);
+
+    // ET L'APPELANT DE LA SCHULUNG, LUI, REND BIEN UNE CHAINE — sinon la
+    // garde ci-dessus rendrait l'avertissement muet, et le trou reviendrait
+    // par l'autre bout.
+    const E = lies("../components/VerwaltungBereich.jsx");
+    expect(E, "l'appelant rend AVIS_WEG_TEXT (une chaine) ou la chaine vide").toMatch(/\?\s*AVIS_WEG_TEXT\s*:\s*""/);
+    expect(typeof AVIS_WEG_TEXT, "et ce libelle EST une chaine").toBe("string");
+  });
+
+  it("⑮ bis — `nichtInhalt` suit son AUTORITE : les clefs de l'enrichissement d'ecran", () => {
+    // Un champ ignore par la garde de date doit avoir une RAISON nommable.
+    // Les quatre clefs d'ecran en ont une : `schulungenAngereichert` les pose.
+    // Si quelqu'un en ajoute une cinquieme sans l'ignorer, un « bezahlt seul »
+    // depuis la liste enrichie se mettrait a exiger une date. Cette clause
+    // rougit alors, au lieu de laisser l'ecran se tromper en silence.
+    const L = lies("../logic.js");
+    const m = /export function schulungenAngereichert[\s\S]*?\n}/.exec(L);
+    expect(m, "l'autorite existe").toBeTruthy();
+    const posees = [...m[0].matchAll(/^\s{6}([a-zA-Z]+):/gm)].map((x) => x[1]).sort();
+    expect(posees, "les clefs que l'enrichissement AJOUTE").toEqual(["maFehlt", "maName", "status", "tage"]);
+    for (const k of posees) expect(L, `\`${k}\` est ignore par la garde de date`).toMatch(new RegExp('nichtInhalt[^;]*"' + k + '"'));
+  });
+
+  it("⑯ LE 1:1 tient encore, RueckwegKnopf comprise", () => {
+    const n = (p) => lies(p).split("\n").length;
+    expect(n("../repository.js"), "verwaltung/repository.js").toBe(3901);
+    expect(n("../logic.js"), "verwaltung/logic.js").toBe(1473);
+    expect(n("../components/VerwaltungBereich.jsx"), "VerwaltungBereich.jsx").toBe(3114);
+    expect(n("../components/RueckwegKnopf.jsx"), "RueckwegKnopf.jsx — TOUCHEE, mais a nombre de lignes EGAL").toBe(77);
+    expect(n("../../notifications/ereignisse.js"), "notifications/ereignisse.js — PAS TOUCHE").toBe(2082);
   });
 });

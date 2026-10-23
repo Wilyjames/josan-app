@@ -1,446 +1,470 @@
 {
-  "ligne": "LOT A (cloud, Opus 5) — S010/S013 : la file d'une clef est bornee",
-  "branche": "sim5/korrektur-s010",
-  "base": "origin/sim5/train-2-base = b51cdca9c",
-  "le_22_10": "19 h, conteneur cloud",
-  "verdict": "RENDU — le banc OUVERT d'O2 est VERT, et la suite que la borne rendait atteignable est fermee avec son propre banc.",
-  "ce_qui_est_fait": {
-    "1_le_rouge_d_abord": "Banc d'O2 `src/__tests__/sim5-s010-eine-schreibung-die-nie-antwortet-haelt-den-schluessel.test.js` cueilli de 9bcfe7d7f (commit e1513dff8) et JOUE AVANT tout correctif : 3 rouges | 3 verts. ① le geste mesure a l'ecran reste muet ; ② `sSet` seul : « expected 'stumm' not to be 'stumm' » ; ③ « expected 'stumm' to be 'erfuellt' » — la clef n'est jamais liberee. Les trois temoins ④⑤⑥ passaient deja : le defaut est bien celui que le fix nomme, et rien de plus large. Piece : evidence/SSERIELL-CLE-TENUE/fix/rouge.txt",
-    "2_la_borne": "`mitSchreibFrist(fn(),key)` posee DANS `seriellSchreiben` — le plus petit endroit qui tient les quatre exigences : les DEUX appelants en heritent (`sSet` l.711 et le renvoi d'`ausstandSenden` l.1366, lui aussi muet jusqu'ici), l'appelant recoit une erreur qu'un ecran sait montrer, la clef est LIBEREE, et la saisie n'est jamais lachee. 30 000 ms, soit ~4x le budget serveur de 8 s (7,46 s mesurees au staging) : une ecriture lente mais REELLE n'est jamais coupee. Commit 37aaf2a58. Banc : 6/6. Piece : fix/vert.txt",
-    "3_la_suite_que_la_borne_rend_atteignable": "La borne rend la clef, donc une SECONDE ecriture devient possible ; or le corps de la premiere, s'il repond APRES sa borne, terminait par `ausstandErledigt(key)` INCONDITIONNEL et effacait la saisie de la seconde — celle que personne n'a jamais envoyee. Rouge mesure par mon banc `sim5-s010-die-spaete-antwort-nimmt-der-zweiten-saisie-ihren-platz.test.js` (« la saisie que personne n'a envoyee attend TOUJOURS : expected null to be truthy »), ferme par UN SEUL MOT : `ausstandErledigt(key,json)`, dont le garde existait deja dans la maison (l.1186, S085-4). Commit 5a23574d8. Banc : 2/2, dont le temoin ② qui epingle que le chemin normal ne change pas d'un pouce. Pieces : fix/rouge-spaete-antwort.txt, fix/vert-spaete-antwort.txt"
-  },
-  "la_cause_pas_le_symptome": "`seriellSchreiben` chaine chaque ecriture d'une meme clef sur `vorher.then(fn,fn)`. Un ECHEC ne bloque jamais la file — c'est voulu, c'est ecrit, un banc voisin l'epingle. Mais une promesse qui ne se tient JAMAIS n'est ni un succes ni un echec : `then` n'est pas appele, le maillon reste en cours pour toujours, et le maillon suivant — le clic sur Speichern — attend un achevement qui ne viendra pas. D'ou le geste mesure a l'ecran : aucun toast, aucune ligne, aucune requete vers `state:verwaltung`.",
-  "la_semantique_de_collision_ne_bouge_pas_d_un_mot": "`istKollision`, `mitWiederholung`, `KOLLISION_VERSUCHE`, `nachKollision`, `versionen` et les chemins `kollision`/`sitzung`/`verweigert` sont intacts a la lettre. `status: 408` n'est ni une collision (`istKollision` ne lit que le drapeau `kollision`), ni une session morte, ni un refus : `istVerweigert` EXCLUT NOMMEMENT 408 — « un 408/429 reste un reessaie, donc un tunnel ».",
-  "doctrine_B_tenue": "La saisie attend deja dans `ausstand:*` quand la borne tombe : le depot de `sSet` est fait AVANT la requete (l.711, doctrine B d'O2). C'est pourquoi le temoin ④ du banc d'O2 passait deja avant mon correctif, et il passe encore.",
-  "remplacer_jamais_inserer": {
-    "corps": "1646 lignes AVANT et APRES — aucune citation du LAUF 4 ne glisse.",
-    "lignes_remplacees_sur_place": [
-      "l.676 (`seriellSchreiben` : la borne est appelee)",
-      "l.726 (`ausstandErledigt(key,json)`)"
-    ],
-    "ajoute": "70 lignes APRES la derniere ligne du corps (apres `zeilenZuerst()`) : `SCHREIB_FRIST_MS`, `SCHREIB_FRIST_TEXT`, `mitSchreibFrist`. Fichier 1646 -> 1716.",
-    "lignes_epinglees_verifiees": "l.720 `try{const r=await window.storage.set(key,json,versionen.get(key));` et l.736 `if(istKollision(e)){versionen.delete(key);nachKollision.add(key);throw e;}` — intactes MOT POUR MOT."
-  },
-  "gate_sweep": {
-    "avant": "673 portes, gruen 4206, rot 0, ohne 3197, ohneTor 69 (joue sur une worktree de b51cdca9c)",
-    "apres": "673 portes, gruen 4206, rot 0, ohne 3197, ohneTor 69",
-    "verdict": "IDENTIQUE, au caractere pres (`diff` sans sortie).",
-    "registre": "`src/diagnose/gate-sweep.json` n'a pas bouge — jamais touche a la main.",
-    "pieces": [
-      "evidence/SSERIELL-CLE-TENUE/fix/sweep-avant.txt",
-      "evidence/SSERIELL-CLE-TENUE/fix/sweep-apres.txt"
-    ]
-  },
-  "voisins_joues": {
-    "perimetre": "src/lib/__tests__ + agenten-speicher-kollision-und-wiederherstellung + agenten-speicher-warteschlange-und-kanal + agenten-nachspiel-sain-speicher-und-spur + bugs947/l10 + les quatre bancs gate-sweep + src/__tests__/lauf4 + LES 64 FICHIERS konf2 DE TOUT L'ARBRE (pas seulement ceux de src/__tests__ : c'est la lecon de ma propre erreur du lot A, ou verwaltung/S41 et dokumentation/f1 m'avaient echappe). --maxWorkers=1.",
-    "resultat": "522 fichiers — 520 verts, 2 rouges. 6560 tests — 6556 verts, 2 sautes, 2 rouges.",
-    "piece": "evidence/SSERIELL-CLE-TENUE/fix/voisins.txt"
-  },
-  "les_deux_rouges_ne_sont_pas_les_miens_et_c_est_prouve": [
-    {
-      "banc": "src/__tests__/lauf4/liens.test.js ⑧ « la table de jeu ne nomme que des liens du registre et des gestes qui existent »",
-      "statut": "PREEXISTANT sur cette base, et NOMME PAR LA COORDINATION elle-meme quand elle m'a confie la ligne. Rien de ce que je touche n'approche la table de jeu."
-    },
-    {
-      "banc": "src/data/__tests__/agenten-konf2-S10-kasten-ueberlebt-den-reload.test.js « LE DEFAUT — file d'avant (sans notaire) : apres le rechargement, la cellule est VIDE »",
-      "statut": "PREEXISTANT, et MESURE SUR LA BASE NUE pour ne pas le supposer : worktree sur b51cdca9c, meme banc, MEME assertion, MEMES valeurs — « expected 'P-R01-VOLLZEIT' to be '' ». C'est un TEMOIN du defaut d'AVANT qui ne reproduit plus le defaut : un correctif anterieur a cette base fait que la file d'avant garde desormais la saisie. Le temoin est donc perime, pas la maison cassee — mais ce n'est pas a moi de le trancher, et je ne l'ai pas touche. Piece : evidence/SSERIELL-CLE-TENUE/fix/voisins-base-temoin.txt",
-      "porte_a": "la coordination (ce banc n'etait pas dans la liste des voisins qu'elle m'a nommee)"
-    }
+ "ligne": "LOT A (cloud, Opus 5) — S010/S013 : la file d'une clef est bornee",
+ "branche": "sim5/korrektur-s010",
+ "base": "origin/sim5/train-2-base = b51cdca9c",
+ "le_22_10": "19 h, conteneur cloud",
+ "verdict": "RENDU — le banc OUVERT d'O2 est VERT, et la suite que la borne rendait atteignable est fermee avec son propre banc.",
+ "ce_qui_est_fait": {
+  "1_le_rouge_d_abord": "Banc d'O2 `src/__tests__/sim5-s010-eine-schreibung-die-nie-antwortet-haelt-den-schluessel.test.js` cueilli de 9bcfe7d7f (commit e1513dff8) et JOUE AVANT tout correctif : 3 rouges | 3 verts. ① le geste mesure a l'ecran reste muet ; ② `sSet` seul : « expected 'stumm' not to be 'stumm' » ; ③ « expected 'stumm' to be 'erfuellt' » — la clef n'est jamais liberee. Les trois temoins ④⑤⑥ passaient deja : le defaut est bien celui que le fix nomme, et rien de plus large. Piece : evidence/SSERIELL-CLE-TENUE/fix/rouge.txt",
+  "2_la_borne": "`mitSchreibFrist(fn(),key)` posee DANS `seriellSchreiben` — le plus petit endroit qui tient les quatre exigences : les DEUX appelants en heritent (`sSet` l.711 et le renvoi d'`ausstandSenden` l.1366, lui aussi muet jusqu'ici), l'appelant recoit une erreur qu'un ecran sait montrer, la clef est LIBEREE, et la saisie n'est jamais lachee. 30 000 ms, soit ~4x le budget serveur de 8 s (7,46 s mesurees au staging) : une ecriture lente mais REELLE n'est jamais coupee. Commit 37aaf2a58. Banc : 6/6. Piece : fix/vert.txt",
+  "3_la_suite_que_la_borne_rend_atteignable": "La borne rend la clef, donc une SECONDE ecriture devient possible ; or le corps de la premiere, s'il repond APRES sa borne, terminait par `ausstandErledigt(key)` INCONDITIONNEL et effacait la saisie de la seconde — celle que personne n'a jamais envoyee. Rouge mesure par mon banc `sim5-s010-die-spaete-antwort-nimmt-der-zweiten-saisie-ihren-platz.test.js` (« la saisie que personne n'a envoyee attend TOUJOURS : expected null to be truthy »), ferme par UN SEUL MOT : `ausstandErledigt(key,json)`, dont le garde existait deja dans la maison (l.1186, S085-4). Commit 5a23574d8. Banc : 2/2, dont le temoin ② qui epingle que le chemin normal ne change pas d'un pouce. Pieces : fix/rouge-spaete-antwort.txt, fix/vert-spaete-antwort.txt"
+ },
+ "la_cause_pas_le_symptome": "`seriellSchreiben` chaine chaque ecriture d'une meme clef sur `vorher.then(fn,fn)`. Un ECHEC ne bloque jamais la file — c'est voulu, c'est ecrit, un banc voisin l'epingle. Mais une promesse qui ne se tient JAMAIS n'est ni un succes ni un echec : `then` n'est pas appele, le maillon reste en cours pour toujours, et le maillon suivant — le clic sur Speichern — attend un achevement qui ne viendra pas. D'ou le geste mesure a l'ecran : aucun toast, aucune ligne, aucune requete vers `state:verwaltung`.",
+ "la_semantique_de_collision_ne_bouge_pas_d_un_mot": "`istKollision`, `mitWiederholung`, `KOLLISION_VERSUCHE`, `nachKollision`, `versionen` et les chemins `kollision`/`sitzung`/`verweigert` sont intacts a la lettre. `status: 408` n'est ni une collision (`istKollision` ne lit que le drapeau `kollision`), ni une session morte, ni un refus : `istVerweigert` EXCLUT NOMMEMENT 408 — « un 408/429 reste un reessaie, donc un tunnel ».",
+ "doctrine_B_tenue": "La saisie attend deja dans `ausstand:*` quand la borne tombe : le depot de `sSet` est fait AVANT la requete (l.711, doctrine B d'O2). C'est pourquoi le temoin ④ du banc d'O2 passait deja avant mon correctif, et il passe encore.",
+ "remplacer_jamais_inserer": {
+  "corps": "1646 lignes AVANT et APRES — aucune citation du LAUF 4 ne glisse.",
+  "lignes_remplacees_sur_place": [
+   "l.676 (`seriellSchreiben` : la borne est appelee)",
+   "l.726 (`ausstandErledigt(key,json)`)"
   ],
-  "nomme_non_traite": "La meme reponse tardive pose aussi `versionen` et le miroir sur une valeur perimee (l.721-726). AUCUNE SAISIE NE SE PERD — la collision suivante la retient sous doctrine B et `sSeriell` rejoue la mutation sur l'etat frais, la relecture corrige le miroir — mais l'ecran peut montrer brievement l'avant-dernier etat apres un tunnel de plus de trente secondes suivi d'une resaisie. Le corriger demande de toucher la zone citee par ligne (l.720 et l.736 epinglees) ou de faire rendre un drapeau par la borne : c'est l'arbitrage d'O2, auteur de la doctrine et du fix. PORTE AU ROUTAGE.jsonl, avec le correctif attendu ecrit en entier.",
-  "interdits_tenus": "Aucun rouge masque (les deux rouges sont nommes, et le second est MESURE sur la base nue au lieu d'etre suppose). Aucun timeout de banc hausse — la montre des bancs est truquee, aucun delai reel n'est attendu ; la seule duree introduite est la BORNE DU PRODUIT, qui est l'objet meme de la ligne. Aucun compte staging, aucun navigateur, aucun deploiement, jamais la production, jamais le coffre. Aucune dependance ajoutee. Jamais `scripts/v10/*` avec `--help`. `npx playwright install` jamais lance. `src/diagnose/gate-sweep.json` jamais touche a la main.",
-  "commits": [
-    "e1513dff8 — le banc d'O2 cueilli (rouge a jouer)",
-    "618ed3e6e — le rouge mesure, avant tout correctif",
-    "37aaf2a58 — la borne de la file",
-    "5a23574d8 — la reponse tardive ne prend plus la place de la saisie suivante"
-  ],
-  "prochaine_action_exacte": "A la coordination : fusionner `sim5/korrektur-r26` dans le train 2 (il porte deja le merge de train-2, donc sans conflit). Deux points lui reviennent : (a) `praefixliste` est rouge sur train-2 lui-meme, cle `verlauf:offen` de lib/verlauf.js — territoire d'O2 ; (b) les deux bancs qui sortaient (szenario-94, nachspiel-sain-speicher-und-spur) sont desormais tenus par la serrure, mais leur bouchon propre resterait plus explicite — dire si je le pose.",
-  "suite_temoin_S10_tranchee": {
-    "demande": "la coordination (apres reception de 600f89333) : trouver QUEL commit a fait basculer le temoin, lire ce qu'il simule, ecrire le verdict avec la preuve — et NE PAS ecrire le banc.",
-    "verdict": "TEMOIN PERIME. Le banc appelle la VRAIE storage.js : c'est un correctif qui a rendu le defaut impossible, pas un artefact de banc.",
-    "commit_coupable": "d643574d4e940b0557a003d38451cb5486a94f89 — « SIM5 O2 — VERT : aucune porte metier n'attend sa ligne de Verlauf dans la chaine de sa clef ». Bisect sur le SEUL cas ① entre f7c4044bd (vert) et b51cdca9c (rouge), 15 commits, 4 pas, 125 quand le banc n'existait pas.",
-    "la_cause_isolee_par_experience": "Ce commit porte DEUX choses et son titre n'en nomme qu'une. Au commit coupable, en ne defaisant QUE la ligne du depot (`ausstandMerken`/`ausstandErwartungMerken`, l.711) et en laissant verlauf.js (+202 l., `ohneWarten`) et les 19 fichiers spure INTACTS, le temoin redevient VERT. La cause est le DEPOT de la doctrine B, pas le decouplage du Verlauf.",
-    "pourquoi": "`sSet` depose la saisie dans `ausstand:*` AVANT de lancer la requete, et `localStorage` est synchrone : la frappe est deja sur le disque quand la page meurt, sans notaire. Mesure : {\"cellule\":\"P-R01-VOLLZEIT\",\"ausstand\":[{\"key\":\"plan:week:07.09-13.09.26\",\"grund\":\"netz\",\"nurImSpeicher\":false}]} — `nurImSpeicher:false` est le mot decisif. La frappe est RETARDEE, pas perdue : l'exact inverse des DEUX assertions du temoin.",
-    "ce_que_ca_ne_dit_pas": "Le notaire n'est pas mort : les cas ② et ③ du meme banc passent toujours. Seul ① est perime. Il y a desormais DEUX filets au lieu d'un.",
-    "mise_en_garde_pour_§0_bis": "① est aujourd'hui le SEUL endroit de la maison qui mesure que la frappe survit a un rechargement immediat SANS notaire. Efface sechement, plus rien ne verrait quelqu'un retirer le depot de la l.711. La forme qui garde la mesure en disant la verite serait d'INVERSER le cas plutot que de le supprimer. Ce n'est pas mon geste, et je ne l'ai pas fait.",
-    "le_banc_n_est_pas_touche": "Aucune ligne de `src/data/__tests__/agenten-konf2-S10-kasten-ueberlebt-den-reload.test.js` modifiee sur aucune branche. Les deux experiences ont vecu dans une worktree detachee, retiree depuis.",
-    "verdict_ecrit_dans": "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/fix/S10-TEMOIN-PERIME.md",
-    "geste_fait_apres_arbitrage": {
-      "arbitrage": "CONSIGNES §0 bis, 22.10 20 h 30, sim5/kampagne 42e5667c0 — ① INVERSE, pas efface. Ma forme retenue.",
-      "ce_qui_est_ecrit": "Le titre garde le defaut d'origine comme HISTOIRE ; les deux assertions sont RETOURNEES et deviennent la GARDE : la cellule porte ZEUGE des le rechargement, et l'ausstand porte `plan:week:07.09-13.09.26` avec grund:'netz' et nurImSpeicher:false (la frappe attend SUR LE DISQUE, pas dans un reste de memoire). L'en-tete du fichier est reprise pour que sa prose ne promette plus ce qu'il ne mesure plus. ② et ③ intacts a la ligne pres. 272 -> 312 lignes.",
-      "preuve_de_sentinelle_posee_en_condition": "Une garde qui ne tombe jamais ne garde rien. Worktree jetable sur HEAD, banc inverse en place, SEULE la l.711 defaite : le ① inverse TOMBE — « expected '' to be 'P-R01-VOLLZEIT' » — et ② ③ ne bougent pas (1 failed | 6 passed). Piece : evidence/S10-TEMOIN-PERIME/preuve-sentinelle.txt",
-      "voisins": "src/data/__tests__ + src/lib/__tests__ + les deux bancs S010, --maxWorkers=1 : 276 fichiers, 3937 tests, TOUT VERT. Piece : evidence/S10-TEMOIN-PERIME/voisins-apres-inversion.txt",
-      "banc_7_sur_7": "src/data/__tests__/agenten-konf2-S10-kasten-ueberlebt-den-reload.test.js : 7 passed (7)."
-    }
+  "ajoute": "70 lignes APRES la derniere ligne du corps (apres `zeilenZuerst()`) : `SCHREIB_FRIST_MS`, `SCHREIB_FRIST_TEXT`, `mitSchreibFrist`. Fichier 1646 -> 1716.",
+  "lignes_epinglees_verifiees": "l.720 `try{const r=await window.storage.set(key,json,versionen.get(key));` et l.736 `if(istKollision(e)){versionen.delete(key);nachKollision.add(key);throw e;}` — intactes MOT POUR MOT."
+ },
+ "gate_sweep": {
+  "avant": "673 portes, gruen 4206, rot 0, ohne 3197, ohneTor 69 (joue sur une worktree de b51cdca9c)",
+  "apres": "673 portes, gruen 4206, rot 0, ohne 3197, ohneTor 69",
+  "verdict": "IDENTIQUE, au caractere pres (`diff` sans sortie).",
+  "registre": "`src/diagnose/gate-sweep.json` n'a pas bouge — jamais touche a la main.",
+  "pieces": [
+   "evidence/SSERIELL-CLE-TENUE/fix/sweep-avant.txt",
+   "evidence/SSERIELL-CLE-TENUE/fix/sweep-apres.txt"
+  ]
+ },
+ "voisins_joues": {
+  "perimetre": "src/lib/__tests__ + agenten-speicher-kollision-und-wiederherstellung + agenten-speicher-warteschlange-und-kanal + agenten-nachspiel-sain-speicher-und-spur + bugs947/l10 + les quatre bancs gate-sweep + src/__tests__/lauf4 + LES 64 FICHIERS konf2 DE TOUT L'ARBRE (pas seulement ceux de src/__tests__ : c'est la lecon de ma propre erreur du lot A, ou verwaltung/S41 et dokumentation/f1 m'avaient echappe). --maxWorkers=1.",
+  "resultat": "522 fichiers — 520 verts, 2 rouges. 6560 tests — 6556 verts, 2 sautes, 2 rouges.",
+  "piece": "evidence/SSERIELL-CLE-TENUE/fix/voisins.txt"
+ },
+ "les_deux_rouges_ne_sont_pas_les_miens_et_c_est_prouve": [
+  {
+   "banc": "src/__tests__/lauf4/liens.test.js ⑧ « la table de jeu ne nomme que des liens du registre et des gestes qui existent »",
+   "statut": "PREEXISTANT sur cette base, et NOMME PAR LA COORDINATION elle-meme quand elle m'a confie la ligne. Rien de ce que je touche n'approche la table de jeu."
   },
-  "ligne_R26_garde_reseau": {
-    "ligne": "LOT A (cloud, Opus 5) — R26 ⒣ instable sous charge",
-    "branche": "sim5/korrektur-r26",
-    "base": "origin/sim5/train-2-base = b51cdca9c",
-    "le_22_10": "20 h, conteneur cloud",
-    "verdict": "RENDU — et la cause n'est pas celle qui etait supposee. Ce n'est NI une horloge non feinte, NI la logique du banc : DES BANCS SORTENT SUR LE RESEAU.",
-    "ce_qui_a_ete_mesure": {
-      "1_les_requetes": "Sonde sur `fetch` et `setTimeout`, banc NON modifie : une passe du seul banc r26 emettait SEIZE requetes HTTP REELLES vers l'hote que `src/supabase.js` l.40 nomme PRODUKTION — 10 x `rpc/sicherung_ablegen` (la photo-filet de `backupWiederherstellen`), 4 x `rpc/divergenz_setzen`, 2 x `app_config?key=eq.read_from` (`backendFlag.js` l.57, qui repart ensuite toutes les 5 min par `setInterval`).",
-      "2_le_mecanisme": "Le magasin de papier du banc intercepte `window.storage`, donc le KV — mais PAS l'etage des tables, que `backup.js` appelle par `sb()`, c'est-a-dire par un `import()` du client Supabase et un vrai socket.",
-      "3_la_chaine_latence_duree": "Banc non touche, seule la latence varie : echec immediat -> corps des tests 0,62 s ; 300 ms/requete -> 2,69 s ; 800 ms/requete -> 6,15 s. Dependance lineaire.",
-      "4_le_symptome_reproduit": "Une requete qui PEND (hote joignable mais muet : un pare-feu de sortie qui jette les paquets au lieu de refuser la connexion) rend EXACTEMENT ce qui etait rapporte : « Test timed out in 20000ms », LES CINQ tests morts a 20 00x ms, fichier a 104,96 s. « A 20 s pile » et « victime tiree au sort » sont la signature d'une attente NON BORNEE, pas d'une lenteur.",
-      "5_pourquoi_cela_paraissait_sain": "Dans mon conteneur, la sortie vers cet hote est REFUSEE : chaque requete echoue en 6 a 37 ms et le banc tient en 8 s, premier test ~600 ms, les autres 20-30 ms — les chiffres memes de la coordination. LA STABILITE VENAIT DU PARE-FEU, PAS DU BANC.",
-      "6_les_horloges_disculpees": "Les 13 vrais minuteurs armes sont : 1 x 499 ms (undici — donc la pile reseau elle-meme), 1 x 1000 ms (`backendFlag.js` l.58) et 10 x 60 000 ms (`verlauf.js` l.993, `verlaufBeobachten`, que RIEN n'attend). Et `mitWiederholung` avec son recul reel n'est JAMAIS atteint ici : la restauration ecrit par `await sSet` direct — `backup.js` l.1856 le dit lui-meme. Feindre des horloges n'aurait rien reglé."
-    },
-    "le_remede_et_sa_retenue": "La sortie reseau est coupee DANS le banc, en reproduisant MOT POUR MOT l'echec que la machine de mesure produisait deja (`TypeError: fetch failed`). Les memes branches de rattrapage de `backup.js` sont parcourues, les memes assertions tiennent. AUCUN delai releve, AUCUN cas saute, AUCUNE assertion affaiblie — un cas AJOUTE. 208 -> 304 lignes. Aucun code de production touche.",
-    "la_sentinelle_et_sa_chute": "Le cas ajoute exige que l'etage des tables soit bien TENTE et bien INTERCEPTE : si quelqu'un retire `netzAus()`, le compte retombe a zero et le cas ROUGIT au lieu de laisser seize requetes repartir en silence. Prouve dans une worktree jetable : « expected 0 to be greater than 0 ». Et prouve SANS envoyer une seule requete a l'hote — `fetch` echoue depuis la CONFIGURATION, hors du banc.",
-    "avant_apres": "La MEME experience (requete qui pend) qui tuait les cinq tests a 20 s pile rend desormais 6/6 en 5,13 s. Corps des tests : 758 ms -> 466 ms.",
-    "voisins": "src/__tests__ + src/lib/__tests__ + src/data/__tests__, --maxWorkers=1 : 1366 fichiers, 17 984 tests — 2 rouges SEULEMENT, tous deux preexistants sur cette base : (a) `lauf4/liens.test.js` ⑧, nomme par la coordination ; (b) le temoin `agenten-konf2-S10-kasten-ueberlebt-den-reload.test.js`, dont l'INVERSION tranchee par §0 bis vit sur `sim5/korrektur-s010` et n'est pas encore fusionnee dans `train-2-base`. Piece : evidence/R26-INSTABLE/voisins.txt",
-    "etendue_nommee_non_traitee": "Des 30 fichiers de bancs qui appellent `backupWiederherstellen`/`sammleBackup`, joues en une passe avec une sonde qui compte par fichier, DEUX sortent encore, pour 25 requetes reelles : `src/lib/__tests__/agenten-szenario-94-wiederherstellung-glocke-und-abbruch.test.js` (20) et `src/__tests__/agenten-nachspiel-sain-speicher-und-spur.test.js` (5). Le premier est l'un des bancs voisins rejoues a chaque train. Meme defaut, meme exposition, meme remede de six lignes deja ecrit et prouve. JE NE LES AI PAS TOUCHES : ils ne sont pas sur ma ligne. Portes au ROUTAGE — un mot suffit pour que je pose le meme bouchon.",
-    "interdit_de_campagne_a_signaler": "« Jamais la production » est un interdit de la campagne, et la suite envoyait des `rpc/sicherung_ablegen` et `rpc/divergenz_setzen` a l'URL de PRODUKTION a chaque passe. Non authentifiees, donc vraisemblablement refusees — mais elles PARTAIENT. Aucune de mes experiences n'en a envoye une seule.",
-    "interdits_tenus": "Aucun rouge masque (les deux rouges sont nommes et attribues). Aucun timeout releve — c'est l'interdit explicite de la ligne, et le remede ne touche pas `testTimeout`. Aucun cas saute, aucune assertion affaiblie. Aucun compte staging, aucun navigateur, aucun deploiement, jamais la production (verifie : mes experiences coupent `fetch` hors du banc), jamais le coffre. Aucune dependance ajoutee. Jamais `scripts/v10/*` avec `--help`. `npx playwright install` jamais lance. Les sondes et configurations de mesure vivent dans le scratchpad, hors du depot ; les worktrees jetables sont retirees.",
-    "pieces": [
-      "evidence/R26-INSTABLE/charge.txt",
-      "evidence/R26-INSTABLE/experience-reseau-lent.txt",
-      "evidence/R26-INSTABLE/experience-reseau-pend.txt",
-      "evidence/R26-INSTABLE/apres-remede-reseau-pend.txt",
-      "evidence/R26-INSTABLE/epreuve-sentinelle.txt",
-      "evidence/R26-INSTABLE/etendue-fuite-reseau.txt",
-      "evidence/R26-INSTABLE/voisins.txt"
-    ],
-    "prochaine_action_exacte": "A la coordination : fusionner `sim5/korrektur-r26` dans le train 2 (en UNION avec `etat/LOT-A.json` de `sim5/korrektur-s010`), et dire si je pose le meme bouchon sur les deux bancs qui fuient encore — ou si une autre ligne s'en charge."
-  },
-  "⚠_ce_fichier_est_une_UNION": "CINQ lignes du MEME lot A y cohabitent, nichees au lieu de se remplacer : S010 (au niveau du haut, telle qu'elle a ete rendue) + le temoin S10 (`suite_temoin_S10_tranchee`) + R26 (`ligne_R26_garde_reseau`) + la serrure du reseau (`ligne_SERRURE_RESEAU`) + A17 (`ligne_A17_kosten`). AUCUNE n'est perdue, aucune n'en ecrase une autre : c'est la regle d'union de la campagne. La branche qui porte les cinq est `sim5/korrektur-kosten` apres la fusion de `origin/sim5/korrektur-r26` du 22.10 — demandee par la coordination pour que la serrure du reseau soit en place AVANT toute suite complete. La fusion elle-meme est consignee sous `fusion_r26_dans_kosten`, et le seul rouge qu'elle a mis sous mes yeux — qui n'est pas le sien — sous `rouge_n337_pas_ma_ligne`.",
-  "ligne_SERRURE_RESEAU": {
-    "ligne": "LOT A (cloud, Opus 5) — LA SERRURE DU RESEAU, generalisation de la trouvaille R26 a toute la suite",
-    "branche": "sim5/korrektur-r26 (train-2 fusionne dedans : 1d45561c6)",
-    "base": "origin/sim5/train-2 = 53eac866b",
-    "verdict": "RENDU — la serrure est posee, sa sentinelle la verifie, et la suite entiere n'a GAGNE AUCUN rouge.",
-    "1_la_mesure_de_l_etendue": {
-      "comment": "Sonde hors depot sur CINQ chemins (fetch, XMLHttpRequest, WebSocket, http/https.request|get, et `net.Socket.prototype.connect` — le rattrape-tout, sous undici lui-meme). Configuration de mesure IMMUNISEE : elle nomme les deux setups d'origine et EXCLUT volontairement la serrure, pour voir la maison telle qu'elle etait. Perimetre : src/__tests__ + src/lib/__tests__ + src/data/__tests__ + src/modules, --maxWorkers=1, en quatre morceaux.",
-      "resultat": "74 sorties reelles depuis 7 fichiers de bancs.",
-      "vers_l_hote_de_PRODUKTION_uvtruhrykxkvjutbzkup_supabase_co": {
-        "src/lib/__tests__/agenten-szenario-94-wiederherstellung-glocke-und-abbruch.test.js": "40 — 20 connexions TCP, 11 rpc/sicherung_ablegen, 8 rpc/divergenz_setzen, 1 app_config",
-        "src/__tests__/agenten-nachspiel-sain-speicher-und-spur.test.js": "10 — 5 connexions TCP, 4 app_config, 1 rpc/divergenz_setzen",
-        "src/__tests__/netzsperre.test.js": "2 — MA PROPRE sentinelle, jouee sans son garde : son cas ③ tente une sortie a dessein. C'est son role, pas une fuite."
-      },
-      "vers_un_serveur_LOCAL_et_donc_legitimes": {
-        "src/__tests__/v10.porte-phantome-rejeu-n436-n437.test.js": "13 vers 127.0.0.1:4599x",
-        "src/__tests__/lauf4/ecran-kopie.test.js": "4 via http.get vers 127.0.0.1",
-        "src/__tests__/v10.supervision-instrument-ronde2.test.js": "4 vers localhost:4190",
-        "src/__tests__/agenten-fix-instrument-schirm-2026-09-03-soir.test.js": "1 vers localhost:4190",
-        "ce_que_cela_prouve": "L'EXEMPTION DE LOCALHOST N'EST PAS UNE PRECAUTION DE STYLE : quatre bancs parlent a un serveur local. Une serrure qui les aurait barres les cassait. La mesure a valide la decision, au lieu de la supposer."
-      }
-    },
-    "2_la_serrure": {
-      "ou": "`src/__tests__/setup-netzsperre.mjs`, nomme dans `setupFiles` de `vite.config.js`. AUCUN code de production touche.",
-      "ce_qu_elle_rend": "L'echec IMMEDIAT d'un pare-feu — `TypeError: fetch failed` — c'est-a-dire MOT POUR MOT ce que rendait la machine ou ces bancs passaient pour sains. Aucune semantique ne change pour les bancs : ils rencontrent l'echec qu'ils rencontraient deja, mais sans attendre un reseau, donc sans pouvoir mourir a 20 s.",
-      "deux_chemins": "`fetch` (le chemin du client Supabase) et `net.Socket.prototype.connect` (le rattrape-tout, sous http.request, https.request, XMLHttpRequest, WebSocket et undici). Une porte que la serrure ne regarderait pas serait une serrure pour rien.",
-      "ce_qu_elle_ne_tient_pas": "localhost, 127.0.0.1, ::1, 0.0.0.0 et les sockets de fichier ; et les bancs qui VEULENT simuler le reseau — la serrure vient du setup, donc AVANT le fichier de banc ; un bouchon de banc vient APRES et c'est le sien qui sert. Rien a declarer, rien a desactiver."
-    },
-    "3_rouge_d_abord_puis_vert": "Sentinelle `src/__tests__/netzsperre.test.js` jouee AVANT que la serrure existe : 5 rouges, et son cas ③ met 64 ms — ce ne sont pas 64 ms de calcul, c'est une VRAIE requete sortie vers l'hote de production. Serrure posee : 5 verts, et ③ tombe a 3 ms.",
-    "4_la_suite_entiere_rejouee": {
-      "comment": "Quatre morceaux, --maxWorkers=1, dans ce conteneur (pas d'un seul tenant : la suite complete est reservee a la coordination principale). 2614 fichiers, 34 002 tests.",
-      "avec_la_serrure": "2 fichiers rouges, 3 tests rouges — `lauf4/liens.test.js` ⑧ et ⑨, et `src/modules/diagnose/__tests__/praefixliste-faellt-nicht-hinter-dem-code-zurueck.test.js`.",
-      "la_base_sans_la_serrure": "3 fichiers rouges, 8 tests rouges — les memes, PLUS les 5 de ma sentinelle jouee sans son garde (c'est son role).",
-      "verdict": "LA SERRURE N'A INTRODUIT AUCUN ROUGE. La comptabilite ferme exactement : 7 rouges de src/__tests__ a la base = 5 (sentinelle sans garde) + 2 (liens ⑧⑨).",
-      "les_deux_fuyards_restent_VERTS": "agenten-szenario-94 (40 sorties) et agenten-nachspiel-sain-speicher-und-spur (10) passent avec la serrure : couper le reseau n'a change aucun de leurs verdicts. Et les quatre bancs a serveur local passent aussi."
-    },
-    "rouge_preexistant_que_je_signale_et_qui_n_est_pas_a_moi": "`src/modules/diagnose/__tests__/praefixliste-faellt-nicht-hinter-dem-code-zurueck.test.js` est ROUGE SUR train-2 LUI-MEME : mesure sur la base nue 53eac866b, meme assertion, meme valeur — « l'app ecrit ces cles et son propre controle les denonce ; ajoute-les a ERLAUBTE_PREFIXE — surtout pas l'inverse : expected [ 'verlauf:offen  (lib/verlauf.js)' ] to deeply equal [] ». La cle vient de `verlaufVormerken` (lib/verlauf.js, O2). Le banc dit lui-meme le geste attendu. CE N'EST PAS MA LIGNE et je ne l'ai pas touche.",
-    "interdits_tenus": "Aucun rouge masque (les trois sont nommes et chacun mesure sur une base nue). Aucun timeout releve. Aucun cas saute, aucune assertion affaiblie — cinq cas AJOUTES. Aucun code de production touche : un setup de test, sa sentinelle, une ligne de `setupFiles`. Jamais la production : la serrure la rend desormais INATTEIGNABLE depuis les bancs, et mes propres mesures l'ont approchee une seule fois, par le cas ③ de la sentinelle joue sans garde, a dessein et pour le prouver. Aucune dependance ajoutee. Les sondes et configurations de mesure vivent dans le scratchpad, hors depot. Worktrees jetables retirees. Les artefacts d'effet de bord des passes completes (5 fichiers de diagnostic reecrits avec les valeurs de ce conteneur) sont defaits, jamais committes.",
-    "pieces": [
-      "evidence/NETZSPERRE/rouge.txt",
-      "evidence/NETZSPERRE/vert.txt",
-      "evidence/NETZSPERRE/etendue-mesuree.txt",
-      "evidence/NETZSPERRE/suite-avec-serrure.txt",
-      "evidence/NETZSPERRE/suite-base-sans-serrure.txt"
-    ]
-  },
-  "ligne_A17_kosten": {
-    "ligne": "LOT A (cloud, Opus 5) — A17, rapprochement des couts cote statistiker",
-    "branche": "sim5/korrektur-kosten",
-    "base": "sim5/feature-istzeiten-zentral — tete COURANTE 3f46457fe, fusionnee dans la branche (la base nommee d'abord, a1c75a4b3, avait avance)",
-    "verdict": "VERT — le trou est fermé : les seaux nommés voyagent, se montrent et comptent dans le total de l'entreprise, et dans aucune marge de chantier.",
-    "la_paie_est_LUE_jamais_refaite": "`lohnkostenJeBaustelle` (lohn/logic.js), expose par l'exigence (2). Aucun second calcul de paie dans ce banc.",
-    "les_frais_sont_a_moi_et_lus_dans_la_fixture": "Les cinq rubriques `other_costs_cents` de chaque site (materiel, Tankgeld, hebergement, vehicule, manuel), passees a l'ecran PAR SA PROPRE PORTE (`kostenPositionen`). Σ = OTHER-COSTS = 60 000 ct, et chaque site tombe sur COST−WAGES.",
-    "le_trou_AVANT_APRES": "AVANT 48 400 ct presentes au transport — APRES 32 800 ct arrives. 15 600 ct perdus : UP-M03 (7 600) + BUERO-M05 (8 000, `allocation: CENTRAL` dans la fixture). Cause : `agregatVon` (statistik/lohnkosten.js) jette toute ligne sans chantier.",
-    "quatre_clauses_vertes": "⓿ les oracles ferment d'eux-memes (Σ WAGES + OTHER-COSTS = PROJECT-COST ; COMPANY − PROJECT = BUERO-M05 = GROSS-ALL − Σ WAGES). ① la paie lue tombe sur les oracles, seaux nommes, Σ = GROSS-ALL. ② sans transport le statistiker lit ZERO de paie (le defaut du 13.09, toujours reproductible) ; avec, Σ couts = PROJECT-COST. ④ l'identite d'entreprise ferme des que les seaux sont comptes.",
-    "deux_erreurs_DE_MON_INSTRUMENT_corrigees_avant_d_accuser_la_maison": "(1) j'avais ecrit le kuerzel « BU » : le Kuerzel de la maison est « Büro » (lib/funktionen.js, ZEIT_KATEGORIEN, `bezahlt: true`). Un kuerzel inconnu ne paie RIEN et la journee disparait sans un mot — mesure, puis corrigee sur l'instrument. (2) j'avais suppose `lohnBy` indexe par chantier : il est indexe par EINSATZ (`lohnBy[e.id]` = `lohnVoll(...).total`), et le statistiker ne passe pas par la — il lit l'agregat par `mitLohnkosten`, comme StatistikBereich.jsx l.329/346. Les deux suppositions ont rougi, et je les ai corrigees chez moi, pas chez la maison.",
-    "non_fait_et_dit_comme_tel": "Le correctif n'est pas pose : la coordination a demande le banc ROUGE D'ABORD, et la forme du transport des seaux est un arbitrage (clef reservee dans l'agregat, ou ligne « (ohne Baustelle) » visible a l'ecran). Ce qu'il ne faut PAS faire est epingle : repartir les seaux au prorata, que le volet 4 et la decision 29 interdisent.",
-    "voisins": "src/modules/statistik + src/modules/lohn + les 19 gardes i18n, --maxWorkers=1 : 239 fichiers, 2677 tests, TOUT VERT.",
-    "interdits_tenus": "Aucun rouge masque. Aucune garde affaiblie — au contraire : les trois rouges que j'avais fait naitre au pied du tableau ont ete fermes en DEPLACANT ma pose, pas en touchant les gardes. Aucun timeout releve. Aucun second calcul de paie. Aucun chiffre reel de client. Jamais la production, jamais le coffre, aucune dependance ajoutee.",
-    "prochaine_action_exacte": "A la coordination : trancher d'ou le PRODUCTEUR tire les seaux (publication cote paie, ou selecteur partage). Tout le reste de la decision est pose, vert et prouve.",
-    "recalage": "La tete d'Istzeiten a avance pendant le travail (a1c75a4b3 -> 3f46457fe). Fusionnee sans conflit, et le banc rejoue dessus rend EXACTEMENT la meme mesure : AVANT 48 400 ct — APRES 32 800 ct. Piece : evidence/A17-KOSTEN/rouge-sur-tete-courante.txt",
-    "decision_appliquee": "CONSIGNES §0 bis, 22.10 22 h 38 (kampagne 0aedeeca2) : seaux NOMMES transportes et montres en LIGNES VISIBLES chez le statistiker, une par seau, dans le total entreprise et dans AUCUNE marge de chantier ; jamais au prorata, jamais une clef invisible seule.",
-    "le_correctif": {
-      "transport": "`agregatVon(zeilen, seaue)` (statistik/lohnkosten.js) accepte ce que le calcul central tient HORS chantier et le transporte sous une clef RESERVEE par seau, prefixee `#ohneBaustelle:`. Elle ne peut pas collisionner avec un nom de chantier, survit a `normLohnkosten` sans qu'il ait a la connaitre, et n'est le `baustelle` d'aucune ligne. `seaueVon` la deplie, `istSeau` la reconnait. Un seau a zero ne se transporte pas : une ligne vide serait du bruit.",
-      "total": "`mitLohnkosten` ajoute les seaux au COUT et au LOHN de l'entreprise, les retranche du resultat, recalcule la marge de la maison — et ne touche AUCUNE ligne de chantier. Il publie `summe.seaue` (nommes), `summe.seaueSumme`, et `summe.kostenJeBaustelle` : Σ par chantier SEULE, parce qu'un rapprochement a besoin des deux nombres separement.",
-      "ecran": "Une ligne par seau, nommee et chiffree, SOUS le tableau de rentabilite, suivie de la phrase qui dit ce qu'elles sont. Libelles poses en FIN de chaque bloc de `src/i18n.auto.js`, dans les cinq langues.",
-      "pourquoi_sous_le_tableau_et_non_dans_son_pied": "MESURE, pas choisi par gout : le n°77 tient que « le pied suit l'en-tete », et DEUX bancs le gardent en comptant les cellules du pied dans la source meme (`rentabilitaet-spalten` ⑥, `agenten-lns-008` ⑦⑧). Ma premiere pose ajoutait une seconde ligne au pied : 24 cellules pour 12, trois rouges. Les deplacer sous le tableau honore la decision ET la garde — et un seau n'est de toute facon pas une ligne de ce tableau, qui parle par chantier."
-    },
-    "banc": "6/6 vert. La clause ③ garde le trou ferme (AVANT 48 400 ct presentes — APRES 48 400 arrives, = GROSS-ALL) ; la clause ④ verifie les TROIS exigences de la decision, separement : une ligne par seau nommee, aucune marge de chantier qui bouge (compare ligne par ligne, au centime et au dixieme de point), et le total de l'entreprise qui monte exactement du montant des seaux.",
-    "ce_qui_reste_et_qui_demande_UNE_decision": "LE PRODUCTEUR n'est pas cable, et ce n'est pas un oubli. `StatistikBereich.jsx` l.346 depose `agregatVon(roh.res.zeilen)` ; pour y joindre les seaux il faut `lohnkostenJeBaustelle`, qui demande `konfig`, `kategorienJeMa` (les absences par homme, qui viennent du Nachweis) et une coupe `vonMonat`/`bisMonat`. Le hook de la statistik n'a AUCUN des trois : `buildGeld` ne rend ni absences ni plancher (verifie : son `return` porte all/valid/erloes/lohnBy/zuBy/netBy/lohnTeileBy/fuelBy/... et rien d'autre). Les reassembler la serait le SECOND CALCUL DE PAIE qu'A17 interdit en toutes lettres, et poser un chiffre devine sur l'ecran d'une direction est exactement la faute que le n°285 sanctionne (« ecrire une hypothese de charge comme un fait »). La voie propre est que le cote PAIE, qui tient deja ces seaux, les publie — soit en les joignant au depot, soit par un selecteur partage. C'est un point de conception, et je ne le tranche pas seul.",
-    "verifie_sur_la_tete_finale": "Rejoue sur 550406db7 lui-meme, arbre propre, rien en attente : banc A17 + src/modules/statistik + src/modules/lohn + les 19 gardes i18n, --maxWorkers=1 -> 239 fichiers, 2677 tests, TOUT VERT (208,80 s). Le chiffre etait deja dans le commit 550406db7 ; il est ici rejoue sur la tete exacte, pour que ce ne soit pas une affirmation mais une mesure. Piece : evidence/A17-KOSTEN/vert-tete-finale.txt",
-    "veille": "LN+Statistik et S1-bureau mesurent a l'ecran apres la pose. Rien a construire de mon cote : les seaux ne paraitront a l'ecran que lorsque le PRODUCTEUR les joindra au depot (point de conception porte au ROUTAGE), et c'est volontaire — l'ecran est capable, la source ne l'alimente pas encore. Si leur mesure ne montre AUCUNE ligne de seau, ce n'est donc pas un defaut de la pose : c'est ce point-la, et il est nomme."
-  },
-  "fusion_r26_dans_kosten": {
-    "demandee_par": "la coordination : la serrure du reseau (c018d8e19) n'etait pas dans la branche des couts, qui part d'Istzeiten et non de train-2. « Aucune suite complete sans elle. »",
-    "tete": "981895b6f (b77cf3921 + origin/sim5/korrektur-r26)",
-    "quatre_conflits_resolus_en_LISANT_les_deux_cotes": {
-      "src/lib/storage.js": "UNION de deux ajouts en FIN de fichier sur le meme corps de 1646 lignes. Le cote Istzeiten ne touche PAS le corps (diff vide contre la base, verifie) et n'apporte que `spiegelVergessen` (X14) ; le cote r26 apporte la borne `mitSchreibFrist` et porte SEPT lignes du corps. Prendre le corps de r26 ne perd rien d'Istzeiten ; prendre celui d'Istzeiten aurait perdu tout le train 2. Les sept lignes tracees a leur commit, aucune etrangere : 253 et 433 (88c226350, revue adverse d'O6), 676 (37aaf2a58, ma borne), 711 (d643574d4, depot de la doctrine B / decouplage Verlauf d'O2), 717 (6b994012a, CONF2 upsert-apres-timeout), 726 (5a23574d8, mon garde `ausstandErledigt(key,json)`), 735 (877d188a0, complement de nuit du lot A). Resultat : 1767 lignes, zero marqueur, UN `spiegelVergessen`, UN `mitSchreibFrist`, l.720 et l.736 intactes mot pour mot, module charge (42 exports).",
-      "src/i18n.auto.js": "Les deux cotes n'AJOUTENT qu'aux cinq memes ancres (fin de chaque bloc de langue) et ne touchent aucune ligne existante : 23 clefs par bloc du cote Istzeiten+A17, 3 du cote CONF2. Jeux disjoints (assertion dans le script). 13231 clefs par langue, les cinq blocs egaux, module charge.",
-      "ROUTAGE.jsonl": "Union de lignes : 48 (autres lots + mes deux A17) + 3 de r26 (S010, R26, praefixliste), aucun recoupement. 51 entrees, toutes relues comme JSON valide.",
-      "etat/LOT-A.json": "Le cote r26 est DEJA une union et dit sa convention : chaque ligne du lot est nichee sous `ligne_<nom>`. La ligne A17 suit sous `ligne_A17_kosten` au lieu d'ecraser S010. Cinq lignes cohabitent."
-    },
-    "ma_faute_et_qui_l_a_arretee": "Une premiere composition de storage.js avait laisse le fichier casse : mon decoupage avait pris le `}` final de `spiegelVergessen` pour une frontiere de conflit. La seconde a ete ARRETEE AVANT TOUTE ECRITURE par mon propre garde-fou, qui affirmait que r26 ne differait que de la l.676 — faux, sept lignes. Refaite sur une affirmation VRAIE, pas sur une affirmation RETIREE.",
-    "verification_exigee": "netzsperre.test.js vert sur la tete de fusion, et — parce que storage.js a ete recompose a la main — tous ses bancs avec : netzsperre + S010 d'O2 + S010 reponse-tardive + R26 ⒣ + temoin S10 konf2 = 5 fichiers, 26 tests, TOUT VERT.",
-    "voisins_rejoues_SOUS_LA_SERRURE": "banc A17 + src/modules/statistik + src/modules/lohn, --maxWorkers=1 : 221 fichiers, 2524 tests, TOUT VERT (191 s). Preuve : evidence/A17-KOSTEN/voisins-sous-la-serrure.txt",
-    "gardes_du_dictionnaire_rejouees_parce_que_la_fusion_a_touche_i18n": "13 gardes d'integrite du dictionnaire + le banc qui possede les trois clefs CONF2 : 12 verts, UN ROUGE — n°337 ⑧. Il n'est NI de ma fusion NI de la serrure : mesure sur deux bases nues, il est deja rouge sur la tete d'Istzeiten `3f46457fe` et sur ma propre tete d'avant la fusion `b77cf3921`, et ABSENT de train-2 et de r26. Voir la ligne `rouge_n337_pas_ma_ligne`.",
-    "interdits_tenus": "Aucun rouge masque — le n°337 est nomme, mesure sur base nue et porte avec son remede. Aucun delai releve. Aucune dependance ajoutee. `src/diagnose/gate-sweep.json` non touche. Aucun compte staging, aucun navigateur, aucun deploiement, jamais la production (la serrure est precisement la pour ca).",
-    "preuves": "evidence/FUSION-R26-DANS-KOSTEN/les-quatre-conflits.md",
-    "gate_sweep_sur_la_tete_de_fusion": "679 portes, gruen 4245, rot 0, ohne 3224, ohneTor 68. Le registre `src/diagnose/gate-sweep.json` n'a pas bouge d'un octet apres la passe : l'outil l'a reecrit identique, aucune main dedans. (Les comptes montent par rapport a mes rapports d'avant la fusion — 673 / 4206 / 3197 / 69 — parce que la fusion apporte les portes de r26 ET celles d'Istzeiten. Ce qui ne bouge pas, et qui est le point : rot 0.)",
-    "tete_poussee": "f649cd2ef (fusion 981895b6f + ce rapport)"
-  },
-  "rouge_n337_pas_ma_ligne": {
-    "quoi": "n°337 ⑧ « digue de famille : les valeurs sans signes ne se multiplient pas » — le roumain compte SEPT valeurs nues pour un plafond fige a SIX.",
-    "ne": "`8b8ae15bf` (ORDRE 1 d'Istzeiten, 22.10 23 h) ajoute `Arbeitszeitkonto von Hand angepasst` / ro `Cont de timp de lucru ajustat manual`. Le commit annonce « sweep rot 0 » de bonne foi : le Gate Sweep ne joue pas ce banc.",
-    "mesure_sur_bases_nues": "3f46457fe (tete d'Istzeiten) : 1 failed | 24 passed, \"ro\": 7. b77cf3921 (ma tete AVANT la fusion) : identique. origin/sim5/train-2 et origin/sim5/korrektur-r26 : clef ABSENTE, pas ce rouge. Le plafond est `ro: 6` sur les trois tetes — il n'a pas bouge, c'est le compte qui a monte.",
-    "le_detecteur_n_accuse_pas_une_faute": "`Cont de timp de lucru ajustat manual` est du roumain CORRECT : `cont` est neutre singulier, le participe s'accorde en `ajustat`, sans signe. Les formes a signes que le detecteur lui oppose (`ajustata`, `ajustati`, `ajustate`, `Reajustarea`) sont d'AUTRES formes du paradigme, toutes au dictionnaire. Le garde est un balayage de famille a plafond, pas un verdict mot a mot.",
-    "remede_mesure_et_pret": "DEUX lignes, et il fait BAISSER le plafond : (1) n337-mots-legitimes.js l.49 `ro: new Set([\"planifica\",\"ajustat\"])` ; (2) plafond l.1116 `ro: 6` -> `ro: 5`. Le 5 est COMPTE, pas choisi : legitimer `ajustat` retire DEUX des sept candidats. Joue dans une worktree jetable sur 3f46457fe : 25/25 VERT.",
-    "pourquoi_je_ne_le_pose_pas": "Relever le plafond a 7 serait masquer un rouge (interdit). Le remede juste touche les DEUX fichiers de garde d'un AUTRE lot, et c'est l'ORDRE 1 d'Istzeiten qui a introduit la clef : son arbitrage. Je le porte mesure et pret — un mot suffit.",
-    "statut": "NOMME, NON TRAITE — PAS MA LIGNE",
-    "preuves": "evidence/N337-RO-PLAFOND/mesure.md"
-  },
-  "suite_complete_sous_serrure": {
-    "commande": "`npx vitest run` — la commande du verdict de deploiement, sur la tete de fusion, serrure en place",
-    "verdict": "Test Files 23 failed | 2758 passed | 1 skipped (2782) ; Tests 36 failed | 36426 passed | 10 skipped (36472) ; Duration 902,83 s",
-    "heures_UTC": "depart 21:51:58Z, fin ~22:07Z (22.10.2026)",
-    "ma_faute_de_mesure_dite_comme_telle": "Une PREMIERE passe (21:21:10Z -> 21:36:28Z) avait rendu le meme nombre de rouges, mais je l'avais capturee par `tail -60` : trop court pour 36 rouges, le sommaire a ete emporte. J'ai rejoue au lieu d'annoncer un chiffre que je n'avais pas vu.",
-    "les_23_rouges_attribues_par_MESURE_sur_bases_nues": {
-      "origin/sim5/train-2 (fb28b58a7)": "23/23 VERTS, 768 tests — le train de ce soir ne porte aucun de ces rouges",
-      "3f46457fe (tete d'Istzeiten)": "21 rouges / 23, 34 tests rouges",
-      "08653795c (ma tete de fusion)": "23 rouges / 23, 36 tests rouges",
-      "conclusion": "VINGT-ET-UN sont entres par la lignee Istzeiten. DEUX n'etaient que sur ma tete, et ce sont les deux dont je reponds. Tous les deux CORRIGES, voir `fix/DEUX-ROUGES-A-MOI.md`."
-    },
-    "les_21_qui_ne_sont_pas_ma_ligne": [
-      "src/__tests__/agenten-bau7-app-monatsschloss-und-rueckwege.test.js",
-      "src/__tests__/audit-knopf-ohne-grund.test.js",
-      "src/__tests__/audit-schirm-rendu.test.js",
-      "src/__tests__/bugs947/l01/S025-7.test.js",
-      "src/__tests__/bugs947/l15/josan-v2-001-app-state-rechte-serverseitig.test.js",
-      "src/__tests__/interaktion.backup-portee.test.js",
-      "src/__tests__/lauf4/kontrollen.test.js",
-      "src/__tests__/lauf4/leser-anker-poser.test.js",
-      "src/__tests__/lauf4/liens.test.js",
-      "src/__tests__/lauf500.familie01b.test.js",
-      "src/__tests__/lauf500.familie02.test.js",
-      "src/__tests__/lauf500.querschnitt.test.js",
-      "src/__tests__/sollist.familie02.test.js",
-      "src/__tests__/szenario.01-mitarbeiter.test.js",
-      "src/__tests__/szenario.15-grenzfaelle.test.js",
-      "src/__tests__/szenario.27b-P02-einsatzleitung.test.js",
-      "src/__tests__/szenario.27b-P03-mitarbeiter.test.js",
-      "src/__tests__/szenario.27b-P14-alltag.test.js",
-      "src/__tests__/vt2609/welt/vt2609-welt.test.js",
-      "src/modules/demo/__tests__/agenten-r25-dichtigkeit.test.js",
-      "src/modules/koordination/__tests__/n337-das-woerterbuch-nahm-den-woertern-ihre-zeichen.test.js"
-    ],
-    "note_sur_le_train": "`origin/sim5/train-2` est a `fb28b58a7` ce soir. Mes mesures anterieures citaient `b51cdca9c` et `53eac866b` : le train a avance, et c'est ce qui explique la rectification du ② ci-dessous. Je ne compare donc qu'a la tete nommee.",
-    "preuves": "evidence/SUITE-COMPLETE-FUSION/suite-brute.txt (la capture entiere) et fix/DEUX-ROUGES-A-MOI.md"
-  },
-  "mes_deux_rouges_corriges": {
-    "1_design_klassen_existieren": {
-      "rouge": "« ces classes n'existent pas : le texte s'affiche sans mise en forme, sans erreur » — `modules/statistik/components/StatistikBereich.jsx: .st-seaue`",
-      "cause_a_moi": "Mon bloc d'ecran A17 enveloppait les lignes de seaux dans `<div className=\"st-seaue\">`. Cette classe n'est definie nulle part. Le banc garde exactement ce defaut : « une classe inventee ne casse rien — elle ne fait rien ».",
-      "pourquoi_PAS_du_CSS": "Le banc ne juge que les classes SEULES sur leur element, « donc aucun style ». Mon conteneur n'avait aucun style a porter : `.hint` (styles.js l.160) porte deja son `margin-top:8px`. Definir `.st-seaue` aurait ete inventer une regle CSS pour justifier une classe inutile.",
-      "geste": "Le conteneur devient un fragment `<>…</>` — l'idiome de ce fichier meme (l.1251, l.1259). UNE LIGNE POUR UNE LIGNE : 2075 lignes avant, 2075 apres. Les citations par numero de ligne de ce fichier (l.329/346, :271) sont toutes AU-DESSUS du bloc : aucun decalage, verifie avant de toucher.",
-      "rejeu": "design.klassen-existieren + banc A17 + tout src/modules/statistik = 57 fichiers, 735 tests VERTS. Puis src/modules/lohn + les gardes n°77 = 165 fichiers, 1790 tests VERTS."
-    },
-    "2_praefixliste": {
-      "rouge": "« l'app ecrit ces cles et son propre controle les denonce ; ajoute-les a ERLAUBTE_PREFIXE — surtout pas l'inverse » : `verlauf:offen (lib/verlauf.js)`",
-      "RECTIFICATION_de_ce_que_j_avais_ecrit": "Je l'avais signale comme « rouge sur train-2 lui-meme ». CE N'EST PLUS VRAI et je le rectifie : le train a avance (b51cdca9c -> fb28b58a7) et porte desormais le remede. Mesure : sur 3f46457fe la cle est ABSENTE de lib/verlauf.js (0 occurrence) donc vert ; sur le train elle est presente ET `ERLAUBTE_PREFIXE` porte `verlauf:` donc vert ; sur ma tete elle est presente SANS la ligne, donc rouge.",
-      "c_est_ma_fusion_qui_l_apporte": "La cle arrive par `r26`, qui descend d'un train ANTERIEUR au remede. Le rouge est donc une consequence de mon geste, pas un heritage — je ne m'en decharge pas.",
-      "geste": "PORTER LA LIGNE D'O2, TELLE QUELLE, commentaire compris. Je ne reecris rien et ne tranche rien : apres portage, `src/modules/diagnose/sammler.js` est IDENTIQUE a celui du train au caractere pres (diff vide). Le portage devient un no-op le jour ou ma branche rencontre le train, et le banc prescrivait ce sens-la.",
-      "rejeu": "src/modules/diagnose + design.klassen-existieren = 17 fichiers, 167 tests VERTS."
-    },
-    "gate_sweep_apres_les_deux": "679 portes, gruen 4245, rot 0, ohne 3224, ohneTor 68 — identique a avant, registre `src/diagnose/gate-sweep.json` non touche d'un octet.",
-    "preuve": "fix/DEUX-ROUGES-A-MOI.md",
-    "pour_LN_Statistik_et_S1_bureau_qui_mesureront_a_l_ecran": "LE BALISAGE DE CE BLOC A CHANGE avec le correctif ① : le conteneur `<div className=\"st-seaue\">` n'existe plus, c'est un fragment. RIEN ne s'y accrochait (verifie : aucun banc, aucune sonde d'ecran, aucun selecteur ne nomme `st-seaue` — seuls mes propres documents). Par quoi prendre le bloc : chaque seau est une ligne `.hint` portant 💠 puis le libelle traduit, et la phrase d'explication est une `.hint.muted`. Les trois libelles sont au dictionnaire dans les cinq langues : « Bezahlte Abwesenheiten (ohne Baustelle) », « Mindestlohn-Aufstockung (ohne Baustelle) » et « Bezahlt, aber keiner Baustelle zugeordnet — im Unternehmens-Gesamt, in keiner Baustellen-Marge. ». SI VOUS VOULEZ UNE ANCRE DE CLASSE, je la pose en un mot : `hint st-seaue` sur chaque ligne passe le banc `design.klassen-existieren` sans rien inventer, puisqu'il ne juge que les classes SEULES sur leur element et tient pour legitime un modificateur pose a cote d'une classe definie. Je ne l'ai PAS posee de moi-meme : personne ne l'a demandee, et construire pour un besoin non enonce n'est pas mon role."
-  },
-  "A17_au_banc_le_null_euro_d_octobre": {
-    "demande": "la coordination (23.10, 02:24Z) : reproduire au banc, hors ligne, le calcul A17 sur la forme des donnees des 5 sujets, pour trancher entre CALCUL FAUX et DONNEE ABSENTE.",
-    "verdict": "DONNEE ABSENTE — le mois mesure (octobre) ne porte aucune ecriture financiere, par construction de la fixture. CALCUL FAUX est EXCLU par mesure : en novembre, l'euro tombe au centime sur l'oracle.",
-    "banc": "src/modules/lohn/__tests__/sim5-a17-nachweis-null-euro-im-oktober.test.js — 7/7 vert, oracle lu tel quel, aucun code de production touche. Voisins rejoues : src/modules/lohn = 166 fichiers, 1797 tests verts.",
-    "ce_que_Lohn_peut_lire_sans_nouvelle_connexion": "0,00 € AVEC la phrase du n°138 -> taux manquant ; 0,00 € SANS la phrase -> mois sans heure facturable, zero exact. Condition : `n.lohnkosten.grundlohn.stunden > 0 && !n.lohnkosten.gesamt`.",
-    "garde_fou": "NE PAS refaire SOLL-RECALCUL.json contre l'etat actuel : il decrit novembre, pas octobre. Le regenerer detruirait l'oracle de la mesure a venir.",
-    "preuve": "fix/A17-NULL-EURO-OCTOBRE.md"
-  },
-  "NULL_OHNE_IST": {
-    "verdict": "L'ECART NE SE REPRODUIT PAS. Sans aucune Istzeit, le Nachweis paie LE PLAN (160,00 € pour 8 h a 20,00 €/h), pas zero — `istEinsatz` retombe sur la Schicht (lib/lohn.js l.753-761) et `NachweisTab.jsx` ne filtre rien.",
-    "ce_qui_met_a_zero": "un statut qui ne paie pas (storniert, w.lohn false) ; une ligne sans minutes ; aucune ligne du mois ; des heures sans taux — ce dernier cas etant DEJA dit par l'ecran (n°138).",
-    "plancher_8h": "REGLE CITEE (fix/FEATURE-ISTZEITEN-VOLET4-PLANCHER.md, ordre 22.10 15 h 05) : la journee compte par ses MINUTES PAYEES, et la regle est datee au 22.10. Elle ne couvre PAS « journee au plan sans Istzeit ». AUCUN PLANCHER APPLIQUE, et c'est dit.",
-    "pourquoi_pas_la_phrase": "Un message faux est pire qu'un silence, et cinq langues sur un message faux c'est cinq fois la meme erreur. La phrase est prete, par cause, des que la cause est tranchee.",
-    "decision_qui_n_est_pas_a_moi": "Apres ISTZEIT_PFLICHT_AB (2026-09-01), faut-il encore payer sur le plan quand le releve obligatoire manque ? Doctrine du lot Istzeiten.",
-    "banc": "src/modules/lohn/__tests__/sim5-null-ohne-ist-was-wirklich-null-macht.test.js — 7/7 vert",
-    "preuve": "fix/NULL-OHNE-IST.md"
-  },
-  "cause_du_zero_sur_pieces": {
-    "etape": "cause du zero A17 par sujet, sur les pieces du rendu de Lohn (9982955d7) — rendu",
-    "mois_a_l_ecran": "octobre 2026 (piece : ist/paie-uez-a17-clause143-creneau-lohn-3.json)",
-    "mois_a_l_oracle": "novembre 2026 — la trouvaille de Lohn (a1515cc38) CONFIRMEE, avec les citations de la fixture ; c'etait deja mon verdict en 0c0cbd4a4",
-    "ecarte_par_mesure": [
-      "CALCUL FAUX (banc : 17 600 ct au centime)",
-      "ISTZEIT ABSENTE comme cause du zero (banc : elle fait payer le plan, 160,00 €)"
-    ],
-    "verdict_par_sujet": "identique pour les cinq : l'une de ces trois — ligne sans minutes, statut non payant, ou ligne de categorie et non `einsatz`. NON DISCRIMINABLE sur les pieces existantes : le contenu brut (Std., statut, als) de l'unique ligne d'octobre n'a jamais ete capture, Lohn le dit lui-meme.",
-    "champ_unique_qui_tranche": "les `Std.`, le statut et la colonne `als` de l'unique ligne d'octobre, plus la presence du texte « Kein Stundensatz hinterlegt … » a l'ecran — une seule lecture sur le panneau deja ouvert",
-    "deux_corrections_posees": [
-      "le MECANISME invoque par Lohn (« aucune Istzeit => einsatzStd=0 ») est faux : `istEinsatz` (lib/lohn.js l.753-761) retombe sur `e.net`, les minutes du PLAN. Sa conclusion tient, son mecanisme non.",
-      "MON propre rapport : l'absence de mention de la phrase du n°138 n'etait pas une preuve de son absence — la recherche du texte etait « actuellement absente du script ». Inference retiree dans fix/A17-NULL-EURO-OCTOBRE.md."
-    ],
-    "correctif_d_ecran": "RETIRE (`git revert 3c627ae95`) : la principale a retire l'ABW et pose « aucun message n'est pose tant que la cause du zero n'est pas lue » ; son message etait en file AVANT mon push. nachweis.js revenu a 1373 lignes, cinq cles i18n retirees, NachweisTab.jsx intact. La mesure reste, dans deux bancs verts.",
-    "bancs": "src/modules/lohn/__tests__/sim5-a17-nachweis-null-euro-im-oktober.test.js (7/7) et sim5-null-ohne-ist-was-wirklich-null-macht.test.js (7/7) — Test Files 2 passed, Tests 14 passed apres le revert",
-    "preuves": "fix/CAUSE-DU-ZERO-SUR-PIECES.md, fix/A17-NULL-EURO-OCTOBRE.md, fix/NULL-OHNE-IST.md, ROUTAGE.jsonl ligne 56"
-  },
-  "provenance_1a1": {
-    "etape": "« Istzeit fehlt » repose en 1:1 — rendu pour le train 4",
-    "branche": "sim5/provenance-1a1, partie de origin/sim5/train-3-compo (a751e1457)",
-    "doctrine": "FERMEE par Wilfrid : sans Istzeit la journee se paie sur le plan, AVEC l'avertissement. Le calcul ne bouge pas d'un centime.",
-    "mon_erreur_corrigee": "3c627ae95 INSERAIT 41 lignes dans NachweisTab.jsx, cite par numero de ligne 202 fois dans docs/AUTOPILOT/VT2609 (159 sur la seule l.309). « REMPLACER, JAMAIS INSERER » valait aussi pour cet ecran ; je n'avais verifie que nachweis.js.",
-    "forme": {
-      "fichier_neuf": "src/modules/lohn/components/IstzeitFehltHinweis.jsx, 61 lignes — le helper et le rendu",
-      "NachweisTab_jsx": "644 -> 644 : import en fin de la ligne 21, composant en fin de la ligne 464",
-      "nachweis_js": "1373 -> 1373 : deux lignes remplacees sur place (l.289, l.330)",
-      "i18n_auto_js": "69022 -> 69027, cinq langues le jour meme, 13265 cles par langue"
-    },
-    "ancres_verifiees_par_leur_acte": "l.309 `data-anker=\"lohn-nachweis-azk\"` et l.617 `data-anker=\"lohn-nachweis-azk-korrektur\"` — inchangees",
-    "rouge_d_abord": "⑧ ⑩ ⑪ ⑫ rouges (8 passed / 12) AVANT la pose ; 19/19 vert apres. Le rouge a d'abord emporte tout le describe : lecture du fichier neuf rendue tolerante pour qu'il redevienne specifique.",
-    "nouveaute_⑫": "le cas ⑫ garde l'invariant du fichier (645 elements, les deux ancres, la forme « en fin de ligne »), pas mon correctif. Les 202 citations ne se gardaient nulle part.",
-    "voisins": "lohn + durchfuehrung + u5-4 : 206 fichiers, 2327 tests, tout vert. n°337 : 25/25 vert sur la base ET avec ma cle (mesure des deux cotes).",
-    "non_joue": "la chaine complete (Gate Sweep, portes, kontrollen) — la chaine finale du train 3 tourne chez la coordination. Aucune classe CSS neuve : `hint`, celle du n°138.",
-    "preuves": "fix/PROVENANCE-1A1.md, evidence/PROVENANCE-1A1/*, ROUTAGE.jsonl derniere ligne"
-  },
-  "ln_garder": {
-    "etape": "(6) « LN garder » — rendu pour le train 4",
-    "aucune_spec_ecrite": "« LN garder » n'apparait nulle part dans docs/ : instruction appliquee telle quelle, mesure d'abord sur a751e1457, puis rouge d'abord.",
-    "ce_qui_existait_deja": "la marque `geplant` et les heures du plan ; la correction par `istEinsatz` des qu'un releve est exploitable ; Wortlaut 514 (avertir, jamais refuser) ; Wortlaut 410/452 (le plan qui bouge apres le depot). 4 cas verts.",
-    "le_trou": "la maison PROMET a l'ecran « Sobald die Sakra die Ist-Zeiten bestaetigt hat, stehen sie im Nachweis. » — et pour une piece DEJA DEPOSEE la promesse ne tient pas : STAND_QUELLE ignore l'arrivee d'un releve (3 sources), et la ligne figee ne porte ni `geplant` ni `marke`. Le LN garde, mais en silence.",
-    "pose": {
-      "src/modules/ln/planzeitStand.js": "neuf, 141 l. — `istNachAblage` et `istNachAblageHinweis`, purs",
-      "src/modules/ln/components/IstNachAblageHinweis.jsx": "neuf, 37 l. — le rendu seul",
-      "src/modules/ln/components/LnwVorbereitung.jsx": "527 -> 527 : l.44 l'import, l.447 le composant, en fin de ligne existante",
-      "src/i18n.auto.js": "69027 -> 69047 : 4 cles x 5 langues, 13269 cles par langue"
-    },
-    "piece_la_plus_forte_du_1a1": "ANKER-LECTEUR-V3-TABLE.json stocke `\"lnw.planzeiten@...LnwVorbereitung.jsx:444\"` — l'ancre porte son NUMERO DE LIGNE dans sa cle. Inserer une ligne perime des entrees de table, en silence. Trouve en verifiant mon ancre neuve (qui, elle, n'est pas a enregistrer : le generateur dit « pas une porte »).",
-    "banc": "sim5-ln-garder-die-planzeiten-die-niemand-nachzog.test.js — 16/16 vert ; rouge d'abord 7 failed | 7 passed ; deux instruments a MOI corriges en route",
-    "voisins": "src/modules/ln au complet + n°337 : 65 fichiers, 1033 tests, tout vert",
-    "a_trancher_et_pas_a_moi": "une 4e source `ist` dans STAND_QUELLE (`src/lib/lnwStand.js`, 0 citation par ligne) serait le remede le plus propre, mais elle est hors de mon mandat et y verser un releve sans sa source ferait dire a l'ecran que le Wochenplan a change — ce serait FAUX.",
-    "preuves": "fix/LN-GARDER.md, evidence/LN-GARDER/*, ROUTAGE.jsonl derniere ligne"
-  },
-  "relecture_tolerance_kraftstoff": {
-    "etape": "relecture de bcdf94f76 (sim5/korrektur-kraftstoff-a8) — LECTURE SEULE, rien corrige",
-    "trouvailles": 7,
-    "le_coeur_est_bon": "une seule valeur, une seule cle de cache, une seule porte ; Verlauf complet (qui/quand/vorher/nachher) ; cinq langues 5/5 ; banc qui REND l'ecran ; refus motive a l'ecran",
-    "le_fait_le_plus_utile": "suite rejouee AU COMMIT : 88 fichiers, 991 tests, tout vert — aucune des sept trouvailles ne rougit nulle part",
-    "liste": [
-      "① 1:1 rompu : VerbrauchWoche.jsx 246->223 (1453 citations), KraftstoffLeitstand.jsx 126->138 (519)",
-      "② l'ecran promet au PRESENT la Freigabe automatique, que le commit lui-meme dit etre le volet SUIVANT — en cinq langues",
-      "③ et pour la poser, une phrase VRAIE a ete supprimee (la ligne au Pruefassistenten du Lohn, verifiee encore vraie)",
-      "④ le scenario enregistre kfv-r3 devient injouable : l'ancre d'ecriture n'existe plus, l'autre est un div en lecture seule",
-      "⑤ le rouge d'abord etait un rouge de CHARGEMENT, et le cas ③ du banc VERROUILLE la phrase fausse de ②",
-      "⑥ le refus qui atteint le toast parle de la Freigabe et non de la tolerance, et il est traduit 0/5 — PREEXISTANT, pas une regression",
-      "⑦ le Verlauf est complet mais `logEreignis` n'est pas protege, contre l'idiome ecrit de la maison"
-    ],
-    "deux_hypotheses_a_moi_refutees": "le repli silencieux sur 20 % pendant le chargement (refute : `bereit` exige regelnQ.isSuccess) ; « → Einstellungen » non traduit (refute : la cle est `Einstellungen`, 5 fois — mon sondage cherchait la mauvaise chaine)",
-    "note_de_contexte": "plausibilitaet.js:27 `toleranzBeleg: 0.1`, figee de fait, MAIS autre comparaison (verse vs prouve) — pas une seconde valeur de la meme regle",
-    "preuves": "fix/RELECTURE-TOLERANCE-KRAFTSTOFF.md, evidence/RELECTURE-TOLERANCE/mesures.txt, ROUTAGE.jsonl derniere ligne"
-  },
-  "schulung_verwaltung_mesuree": {
-    "etape": "Schulung cote Verwaltung — MESURE en lecture seule sur origin/sim5/kampagne (ordre Wilfrid §0 bis, 780b40e76)",
-    "trous": 5,
-    "suite_de_reference": "src/modules/verwaltung : 75 fichiers, 946 tests, tout vert — les cinq trous sont des trous d'EXIGENCE, pas des regressions",
-    "reponses_aux_trois_questions": {
-      "modification": "OUI (s.id -> alt -> fusion -> map), et l'avis part aussi sur une modification",
-      "annulation": "NON — porte distincte schulungLoeschen, et une TROISIEME schulungWiederherstellen. TROIS portes a brancher, pas une.",
-      "cle_dans_schulungsSperren": "oui pour toute Schulung DATEE, jour par jour, deux graphies ramenees a une verite, periode a l'envers refusee, suppression qui demenage en Papierkorb. NON sans date (trou ⑤).",
-      "gruppenschulung_etoile": "OUI, couverte dans QUATRE lecteurs : schulungsSperren l.745, inSchulung l.801 (nominative d'abord, n°425), kommendeSchulungen l.825 (decision 19), et l'avis (ma:* + morceau `alle`)"
-    },
-    "les_cinq_trous": [
-      "① schulungLoeschen ne previent PERSONNE — spure seulement, alors que l'ordre nomme l'annulation",
-      "② schulungWiederherstellen previent dispo:verwaltung, pas l'homme, alors qu'il RE-VERROUILLE ses journees (son propre commentaire le dit)",
-      "③ ni LIEU ni HEURE dans le modele — l'ordre exige « la date, le lieu et l'intitule » ; baustelle est l'imputation du cout, pas un lieu",
-      "④ l'emetteur ne voit JAMAIS si l'avis est parti — melde avale l'erreur et ne rend rien (ici le try/catch est juste, c'est LE RETOUR qui manque)",
-      "⑤ une Schulung SANS DATE s'enregistre depuis l'ecran : aucun verrou, aucun avis, aucun push — mais elle s'affiche et elle coute"
-    ],
-    "deja_la_et_non_compte_comme_trou": "l'avis au MA (creation ET modification, garde de repetition, textTeile, ziel profil) ; le PUSH (pushSpiegeln, notifications/repository.js:1615 et 1640) ; l'ecran qui annonce deja la regle de non-planifiabilite",
-    "trois_hypotheses_a_moi_refutees": "le Mitarbeiter oublie (l'ecran NOMME le cas vide) ; le push manquant (pushSpiegeln) ; la demi-journee (la maison porte une DUREE, pas une heure — le repli « sinon la journee » de l'ordre est exactement le code)",
-    "limite_de_perimetre_dite": "l'exigence (2), la serrure du plan, ne vit pas dans modules/verwaltung mais dans darfEingeplantWerden / abwesenheit / App.jsx / einsatzsteuerung. Je n'affirme pas que toutes les portes d'ecriture du plan passent par la.",
-    "preuves": "fix/SCHULUNG-COTE-VERWALTUNG-MESUREE.md, evidence/SCHULUNG-VERWALTUNG/mesures.txt, ROUTAGE.jsonl derniere ligne"
-  },
-  "stundenprotag_zero": {
-    "etape": "decision deleguee : `stundenProTag: 0` est une saisie, pas une absence — rendu pour le train 4",
-    "le_trou": "nachweis.js l.1183 `+s.stundenProTag || stundenProTag` : `||` ne distingue pas 0 de rien, donc une formation saisie a 0 h/jour se payait 8 h (le defaut de kategorienAusDaten, l.1153)",
-    "ce_n_est_pas_une_ambiguite_de_la_maison": "la PORTE autorise 0 (verwaltung/logic.js:700-701, borne `>= 0`, n°469 « entre RIEN et vingt-quatre heures ») et le MAGASIN distingue vide de zero (verwaltung/repository.js:1798, `null` vs `0`, « saisie = ce que la formation dure, et la paie la suit »). Les deux producteurs tiennent la difference ; le consommateur la perdait.",
-    "le_remede": "le test DU MAGASIN repris tel quel, plus `Number.isFinite` : une seule question posee une fois, et pas un troisieme dialecte de « vide »",
-    "pourquoi_Number_isFinite": "l'ancien `||` etait juste PAR ACCIDENT sur \"\" et sur une saisie non numerique ; un remede naif aurait rendu 0 pour \"\" et NaN pour \"abc\". Les gardes ⑤ et ⑥ etaient VERTES AVANT — c'est ce qu'il fallait prouver.",
-    "interaction_verifiee": "le plancher de 8 h ne peut PAS rattraper une journee UP a 0 h : nachweis.js:640 ne filtre que `art === \"einsatz\"`, et la regle ecrite dit « categories et Buero n'entrent pas ». Aucune division par les heures d'une categorie non plus.",
-    "rouge_d_abord": "① ⑦ ⑧ ⑨ rouges (4 failed | 6 passed), puis 10/10 vert",
-    "le_1a1": "nachweis.js 1373 -> 1373 ; cite 149 fois par ligne dans docs, dont 20 fois la seule l.211 ; cas ⑩ qui relit les trois lignes les plus citees",
-    "aucune_langue": "le correctif change un nombre d'heures, il ne pose aucun texte",
-    "note": "acb92faff (le rapport de Lohn) n'est joignable depuis aucune de mes branches : verifie sur la source primaire, et son constat se confirme mot pour mot",
-    "preuves": "fix/STUNDENPROTAG-ZERO.md, evidence/STUNDENPROTAG-ZERO/rouge-et-vert.txt, ROUTAGE.jsonl derniere ligne",
-    "voisins": "suite voisine REVENUE VERTE apres le commit : src/modules/lohn + verwaltung + durchfuehrung = 285 fichiers, 3333 tests, tout vert. Ce sont les CONSOMMATEURS de kategorienAusDaten et les DEUX PRODUCTEURS du champ. La reserve posee dans a0a535e20 est levee : aucune journee de categorie ailleurs ne comptait sur le 8 h que `||` posait."
-  },
-  "schulung_verwaltung_rendue": {
-    "etape": "decision deleguee : les CINQ trous de ma mesure e8e323d2d, bouches — rendu pour le train 4",
-    "les_cinq_remedes": [
-      "① `schulungAbgesagtNotif` — l'annulation previent enfin l'homme, avec thema, date, lieu et motif",
-      "② `schulungZurueckNotif` — le retour previent l'homme ET LE BUREAU GARDE SON AVIS (je n'ai pas deplace une cloche, j'en ai ajoute une)",
-      "③ champ `ort` FACULTATIF, porte jusqu'a l'avis comme jeton traduisible `{t:\"Ort\"}` ; un lieu vide ne pose RIEN (ni magasin, ni morceau d'avis)",
-      "④ `melde` rend `{ok, grund}` — ou `null` quand il n'y avait rien a envoyer ; les TROIS portes le remontent ; l'ecran le dit",
-      "⑤ `schulungFehler` refuse une Schulung sans date, et le motif DIT LA CONSEQUENCE au lieu de reciter la regle"
-    ],
-    "le_1a1_mesure_contre_la_base": "repository.js 3900 -> 3900 (2605 citations), VerwaltungBereich.jsx 3113 -> 3113 (6291), logic.js 1472 -> 1472 (85), notifications/ereignisse.js 2081 -> 2081 (67) et ZERO ligne de diff. numstat : 10/10, 4/4, 1/1 — autant d'ajoutees que de retirees = remplacement sur place. Le neuf vit dans schulungAvis.js (119 l.) et SchulungOrtFeld.jsx (32 l.). Cas ⑫ : il MESURE les quatre nombres.",
-    "pourquoi_une_enveloppe_et_pas_une_reecriture": "`schulungAngekuendigtMitOrt` enveloppe `schulungAngekuendigtNotif` : l'annonce existante garde son texte, son `an`, son `typ` et ses 67 citations ; le lieu s'ajoute en morceaux derriere.",
-    "ecrit_mais_pas_previenu": "a l'echec de la cloche L'ECRITURE TIENT (cas ⑦) et l'ecran dit « ⚠ Schulung gespeichert — Hinweis an den Mitarbeiter ist nicht rausgegangen » au niveau `warn` et NON `err` : la Schulung EST ecrite. Pas d'avis rendu (rappel idempotent `clientRequestId`) = rien a dire, le `✓` reste.",
-    "non_construit_et_ecrit": "L'HEURE d'une Schulung : trouvee manquante par ma mesure, mais l'ordre nomme « la date, le lieu et l'intitule » — pas l'heure. Trou laisse OUVERT ET ECRIT (§2 et §8 du document), pas referme en silence. La serrure du plan reste hors perimetre, comme deja dit.",
-    "les_cinq_fixtures_datees": "3 rouges, 5 lignes, 3 fichiers : agenten-axe-r07-a11:53 (nomme le COUT NEGATIF, que mon refus de date devancait), logic.test.js:259 et :261, repository.test.js:118 et :120. Ajouter une date n'affaiblit aucune assertion : elle la rend ATTEIGNABLE, et mes cas ⑨ ⑩ prouvent le refus. Chaque ligne porte un commentaire date. Mon grep en craignait une dizaine ; la mesure en a trouve cinq.",
-    "ce_que_j_ai_casse_et_qui_etait_de_moi": "MON BANC FUYAIT : `notifications/repository.js` garde son backend demo dans un `let demoStore` de MODULE (l.71), hors de MEM — les avis d'un cas comptaient dans le suivant (3 annulations pour 1, 4 annonces pour 1). La maison exporte `_resetDemo()` pour cela ; mon beforeEach ne l'appelait pas. Plus deux rouges de forme : un `\\n` qui avait ajoute une ligne a repository.js, et ma correction de ce `\\n` qui a echoue sur sa propre assertion (`.strip()` compare a une chaine non strippee). Attrapes en comparant `wc -l` A LA BASE.",
-    "une_hypothese_a_moi_refutee": "`\"Thema ist Pflicht\"`, le motif VOISIN du mien dans la meme fonction, n'est traduit 0 FOIS SUR 5. Trou anterieur a ce lot, non bouche ici, mais ecrit pour qui prendra l'i18n.",
-    "i18n": "i18n.auto.js 69046 -> 69071 (+25, 0 retiree), 13274 cles dans chacune des cinq langues. « Ort » etait deja 5/5. Cas ⑬.",
-    "banc": "sim5-schulung-avis-ort-und-datum.test.js — 14/14 vert. Rouge d'abord 10/3, les 3 verts etant les ACQUIS (⑩ ⑪ ⑫). Cas ⑭ : le cablage de l'ecran, et il dit lui-meme qu'il prouve le cablage et pas le pixel.",
-    "voisins": "src/modules/verwaltung : 80 fichiers, 1018 tests, TOUT VERT. RESERVE : la suite complete tourne au moment du commit ; son resultat sera rapporte dans un commit suivant, vert ou rouge.",
-    "preuves": "fix/SCHULUNG-VERWALTUNG-RENDUE.md, evidence/SCHULUNG-RENDUE/mesures.txt, ROUTAGE.jsonl derniere ligne"
-  },
-  "kraftstoff_reprise_relue": {
-    "etape": "reprise 4743e0e79 relue en lecture seule : 4 de mes 7 points tenus, 3 non tenus",
-    "tenus": "② la promesse au present est devenue vraie (korrekturBrauchtHand lit LA MEME valeur ; dans la tolerance, pas de geste de plus ; hors tolerance, une main) ; ③ la phrase vraie est revenue (VerbrauchWoche.jsx:104) ; ⑤ resolu par ② — le banc ne verrouille plus un mensonge ; ⑦ le Verlauf est best-effort, avec la reference ln/repository.js:34 que je citais",
-    "non_tenus": "① le 1:1 ; ④ le scenario enregistre ; ⑥ le motif de refus 0/5 (preexistant, imputation inchangee)",
-    "le_fait_le_plus_utile": "« restaure 1:1 (246/246) » est vrai de la LONGUEUR et faux des NUMEROS DE LIGNE : 5 entrees de table d'ancres decalees (631 citations) + 1 ancre disparue (131) = 762. Les deux hunks de VerbrauchWoche se compensent en NOMBRE (+8 l.71, -8 l.89) et deplacent quand meme ce qui est entre eux. KraftstoffLeitstand 126 -> 138 -> 139 : UNE LIGNE PIRE qu'au commit relu.",
-    "leur_position_que_je_soutiens": "ils refusent le padding — « fabriquer un remplacement en supprimant du code existant aurait casse la fonctionnalite ou rendu le code obscur ». C'est juste. Le remede pour un fichier qui doit GRANDIR n'est pas le coussin : c'est la table d'ancres mise a jour, par l'outil.",
-    "un_nombre_contredit": "ils ecrivent KraftstoffAnfrage.jsx « 910 -> 959 » : mesure 925 / 925 / 959 / 967, aucune paire ne donne cela. bcdf94f76 NE TOUCHAIT PAS ce fichier, il etait donc CORRECTEMENT hors de mes 7 points ; mais le commit « 1:1 rendue » lui ajoute 8 lignes, sur le fichier LE PLUS CITE des trois (1117 citations, l.471 x164).",
-    "une_erreur_de_moi_ecrite": "ma premiere requete sur le motif de refus cherchait la chaine AVEC un point final que la source ne porte pas : 0/5 pour la mauvaise raison. Refait sur la chaine exacte, le 0/5 se confirme — mais il ne se confirmait pas quand je l'ai cru. 2e fois dans ce dossier ; la 1re etait une fausse trouvaille.",
-    "lecture_seule": "git show sur leur branche, SANS la sortir. Leur suite non rejouee, et je le dis.",
-    "preuves": "fix/RELECTURE-TOLERANCE-KRAFTSTOFF-REPRISE.md, evidence/KRAFTSTOFF-REPRISE/mesures.txt, ROUTAGE.jsonl derniere ligne"
-  },
-  "suite_complete_six_rouges": {
-    "etape": "la suite COMPLETE jouee a c010089bc : six rouges, chacun tranche par contrefactuel sur c042973c0",
-    "de_moi_et_corrige": "audit-schirm-rendu ⑨ : trois ecrans muets A MOI jamais declares — IstzeitFehltHinweis (456df84a0), IstNachAblageHinweis (f6ab31974) et SchulungOrtFeld. POUSSES SANS QUE JE VOIE LE ROUGE : ce banc vit hors du perimetre que chaque lot rejouait. Nommes avec leur raison, 188/188. Les onze lignes citees du fichier sont identiques a l'octet pres.",
-    "de_moi_mais_a_la_chaine": "lauf4/liens.test.js ⑧ : deux liens inter-modules NEUFS (schulungLoeschen -> kv:state:notifv2, tabelle:notifications), voulus par l'ordre. L'artefact est « fonction de l'arbre entier et non du lot : la chaine tourne une fois par train, chez le poseur ». Non reecrit — mais PROUVE : le recalcul EN MEMOIRE montre qu'un geste existant ouvre les CINQ liens, donc la prochaine course passe au vert.",
-    "pas_de_moi": "leser-anker-poser ⑬, m4-rejeu-des-presumes, wortlaut-507, agenten-11-09-rezepte : rouges sur la base aussi. Mon effet exact sur ⑬ est dit quand meme : +1 ancre de production (2364 -> 2365).",
-    "deux_erreurs_de_mesure_de_moi": "(a) +2 ancres annoncees au lieu de +1 : avec `grep -rh` le filtre `__tests__` s'appliquait au texte et non au chemin. (b) le message de ⑨ annoncait « vingt-cinq » pour 33 entrees — corrige, avec la raison sur place.",
-    "la_course_n_a_rendu_aucun_total": "ARRETEE par moi pour liberer le pas delegue : elle n'a jamais imprime son `Test Files` final, et je n'affirme AUCUN total vert. Ses artefacts a moitie ecrits ont ete RENDUS a l'etat de 90292ae48 plutot que gardes.",
-    "preuves": "fix/SUITE-COMPLETE-SIX-ROUGES.md, ROUTAGE.jsonl"
-  },
-  "schulung_suites_lot_c": {
-    "etape": "les quatre suites de la relecture du lot C (62de2be1a) : ①②④⑤ — rendu 06e30e0db",
-    "⑤_une_correction_de_MOI": "ma garde de date etait TROP STRICTE : « Als bezahlt markieren » renvoie `{...s}` d'un ancien sans date, et je le refusais. Le lot C a raison. Defaut que MON PROPRE BANC ne pouvait pas voir : il creait tout PAR LA PORTE, donc tout avec une date. Regle : la date est exigee du NEUF ou quand von/bis/datum CHANGENT — effacer EST un changement, donc refuse.",
-    "la_paire_⑥+⑦": "elle epingle la regle ; un seul des deux se satisferait d'une regle fausse. Et ⑦ etait VERT AVANT le correctif, pour la mauvaise raison : ecrit comme tel dans le banc, ④ aussi.",
-    "①_l_ecran_aux_quatre_endroits": "l.1529 (deja), l.1553+1557, l.1683, l.1721 — chacun 1:1 ; les trois derniers JETAIENT le retour. Le mot est ecrit UNE FOIS (`avisWeg`, `AVIS_WEG_TEXT`) au lieu de quatre copies (n°275).",
-    "RueckwegKnopf_pas_touche": "choix MESURE : cite 18 fois (19 depuis que mon dossier le cite, et je le dis), utilise par le SEUL VerwaltungBereich (donc l'etendre serait permis), MAIS les toasts S'EMPILENT (App.jsx:1210) — donc l'appelant peut dire l'avis tombe sans changer son contrat. ZERO ligne de diff, mieux qu'un 1:1. `warn` et jamais `err`.",
-    "②_le_plat_porte_le_lieu": "le plat sert au push et aux exports, les morceaux a la cloche. L'annonce le portait dans les deux ; l'annulation et le retour seulement dans les morceaux. Trois formes mesurees, aucun separateur orphelin.",
-    "④_la_liste": "le lieu DANS la cellule de la date — pas de colonne neuve : la maison l'a deja tranche (« S23 — une huitieme colonne ne tiendrait pas dans 360 px »).",
-    "③": "acceptee telle quelle, et ce tour n'ajoute AUCUNE ligne d'i18n : zero diff.",
-    "le_1a1": "3900/1472/3113 inchanges ; RueckwegKnopf.jsx et notifications/ereignisse.js a ZERO diff. Cas ⑪.",
-    "trois_assertions_a_moi_perimees": "elles visaient une FORME que mon correctif a amelioree. Realignees sur l'ACTE, avec contre-assertions, et chacune rougit encore si le retour etait jete, si l'avertissement passait en `err` ou si l'ecran se taisait.",
-    "rouge_d_abord": "6 echecs / 5 reussites, puis 11/11 — 25/25 avec le banc du 1er tour",
-    "voisins": "verwaltung 81/1029 VERT ; notifications + lohn + ln 272/3331 VERT",
-    "preuves": "fix/SCHULUNG-SUITES-LOT-C.md, evidence/SCHULUNG-LOT-C/mesures.txt"
+  {
+   "banc": "src/data/__tests__/agenten-konf2-S10-kasten-ueberlebt-den-reload.test.js « LE DEFAUT — file d'avant (sans notaire) : apres le rechargement, la cellule est VIDE »",
+   "statut": "PREEXISTANT, et MESURE SUR LA BASE NUE pour ne pas le supposer : worktree sur b51cdca9c, meme banc, MEME assertion, MEMES valeurs — « expected 'P-R01-VOLLZEIT' to be '' ». C'est un TEMOIN du defaut d'AVANT qui ne reproduit plus le defaut : un correctif anterieur a cette base fait que la file d'avant garde desormais la saisie. Le temoin est donc perime, pas la maison cassee — mais ce n'est pas a moi de le trancher, et je ne l'ai pas touche. Piece : evidence/SSERIELL-CLE-TENUE/fix/voisins-base-temoin.txt",
+   "porte_a": "la coordination (ce banc n'etait pas dans la liste des voisins qu'elle m'a nommee)"
   }
+ ],
+ "nomme_non_traite": "La meme reponse tardive pose aussi `versionen` et le miroir sur une valeur perimee (l.721-726). AUCUNE SAISIE NE SE PERD — la collision suivante la retient sous doctrine B et `sSeriell` rejoue la mutation sur l'etat frais, la relecture corrige le miroir — mais l'ecran peut montrer brievement l'avant-dernier etat apres un tunnel de plus de trente secondes suivi d'une resaisie. Le corriger demande de toucher la zone citee par ligne (l.720 et l.736 epinglees) ou de faire rendre un drapeau par la borne : c'est l'arbitrage d'O2, auteur de la doctrine et du fix. PORTE AU ROUTAGE.jsonl, avec le correctif attendu ecrit en entier.",
+ "interdits_tenus": "Aucun rouge masque (les deux rouges sont nommes, et le second est MESURE sur la base nue au lieu d'etre suppose). Aucun timeout de banc hausse — la montre des bancs est truquee, aucun delai reel n'est attendu ; la seule duree introduite est la BORNE DU PRODUIT, qui est l'objet meme de la ligne. Aucun compte staging, aucun navigateur, aucun deploiement, jamais la production, jamais le coffre. Aucune dependance ajoutee. Jamais `scripts/v10/*` avec `--help`. `npx playwright install` jamais lance. `src/diagnose/gate-sweep.json` jamais touche a la main.",
+ "commits": [
+  "e1513dff8 — le banc d'O2 cueilli (rouge a jouer)",
+  "618ed3e6e — le rouge mesure, avant tout correctif",
+  "37aaf2a58 — la borne de la file",
+  "5a23574d8 — la reponse tardive ne prend plus la place de la saisie suivante"
+ ],
+ "prochaine_action_exacte": "A la coordination : fusionner `sim5/korrektur-r26` dans le train 2 (il porte deja le merge de train-2, donc sans conflit). Deux points lui reviennent : (a) `praefixliste` est rouge sur train-2 lui-meme, cle `verlauf:offen` de lib/verlauf.js — territoire d'O2 ; (b) les deux bancs qui sortaient (szenario-94, nachspiel-sain-speicher-und-spur) sont desormais tenus par la serrure, mais leur bouchon propre resterait plus explicite — dire si je le pose.",
+ "suite_temoin_S10_tranchee": {
+  "demande": "la coordination (apres reception de 600f89333) : trouver QUEL commit a fait basculer le temoin, lire ce qu'il simule, ecrire le verdict avec la preuve — et NE PAS ecrire le banc.",
+  "verdict": "TEMOIN PERIME. Le banc appelle la VRAIE storage.js : c'est un correctif qui a rendu le defaut impossible, pas un artefact de banc.",
+  "commit_coupable": "d643574d4e940b0557a003d38451cb5486a94f89 — « SIM5 O2 — VERT : aucune porte metier n'attend sa ligne de Verlauf dans la chaine de sa clef ». Bisect sur le SEUL cas ① entre f7c4044bd (vert) et b51cdca9c (rouge), 15 commits, 4 pas, 125 quand le banc n'existait pas.",
+  "la_cause_isolee_par_experience": "Ce commit porte DEUX choses et son titre n'en nomme qu'une. Au commit coupable, en ne defaisant QUE la ligne du depot (`ausstandMerken`/`ausstandErwartungMerken`, l.711) et en laissant verlauf.js (+202 l., `ohneWarten`) et les 19 fichiers spure INTACTS, le temoin redevient VERT. La cause est le DEPOT de la doctrine B, pas le decouplage du Verlauf.",
+  "pourquoi": "`sSet` depose la saisie dans `ausstand:*` AVANT de lancer la requete, et `localStorage` est synchrone : la frappe est deja sur le disque quand la page meurt, sans notaire. Mesure : {\"cellule\":\"P-R01-VOLLZEIT\",\"ausstand\":[{\"key\":\"plan:week:07.09-13.09.26\",\"grund\":\"netz\",\"nurImSpeicher\":false}]} — `nurImSpeicher:false` est le mot decisif. La frappe est RETARDEE, pas perdue : l'exact inverse des DEUX assertions du temoin.",
+  "ce_que_ca_ne_dit_pas": "Le notaire n'est pas mort : les cas ② et ③ du meme banc passent toujours. Seul ① est perime. Il y a desormais DEUX filets au lieu d'un.",
+  "mise_en_garde_pour_§0_bis": "① est aujourd'hui le SEUL endroit de la maison qui mesure que la frappe survit a un rechargement immediat SANS notaire. Efface sechement, plus rien ne verrait quelqu'un retirer le depot de la l.711. La forme qui garde la mesure en disant la verite serait d'INVERSER le cas plutot que de le supprimer. Ce n'est pas mon geste, et je ne l'ai pas fait.",
+  "le_banc_n_est_pas_touche": "Aucune ligne de `src/data/__tests__/agenten-konf2-S10-kasten-ueberlebt-den-reload.test.js` modifiee sur aucune branche. Les deux experiences ont vecu dans une worktree detachee, retiree depuis.",
+  "verdict_ecrit_dans": "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/fix/S10-TEMOIN-PERIME.md",
+  "geste_fait_apres_arbitrage": {
+   "arbitrage": "CONSIGNES §0 bis, 22.10 20 h 30, sim5/kampagne 42e5667c0 — ① INVERSE, pas efface. Ma forme retenue.",
+   "ce_qui_est_ecrit": "Le titre garde le defaut d'origine comme HISTOIRE ; les deux assertions sont RETOURNEES et deviennent la GARDE : la cellule porte ZEUGE des le rechargement, et l'ausstand porte `plan:week:07.09-13.09.26` avec grund:'netz' et nurImSpeicher:false (la frappe attend SUR LE DISQUE, pas dans un reste de memoire). L'en-tete du fichier est reprise pour que sa prose ne promette plus ce qu'il ne mesure plus. ② et ③ intacts a la ligne pres. 272 -> 312 lignes.",
+   "preuve_de_sentinelle_posee_en_condition": "Une garde qui ne tombe jamais ne garde rien. Worktree jetable sur HEAD, banc inverse en place, SEULE la l.711 defaite : le ① inverse TOMBE — « expected '' to be 'P-R01-VOLLZEIT' » — et ② ③ ne bougent pas (1 failed | 6 passed). Piece : evidence/S10-TEMOIN-PERIME/preuve-sentinelle.txt",
+   "voisins": "src/data/__tests__ + src/lib/__tests__ + les deux bancs S010, --maxWorkers=1 : 276 fichiers, 3937 tests, TOUT VERT. Piece : evidence/S10-TEMOIN-PERIME/voisins-apres-inversion.txt",
+   "banc_7_sur_7": "src/data/__tests__/agenten-konf2-S10-kasten-ueberlebt-den-reload.test.js : 7 passed (7)."
+  }
+ },
+ "ligne_R26_garde_reseau": {
+  "ligne": "LOT A (cloud, Opus 5) — R26 ⒣ instable sous charge",
+  "branche": "sim5/korrektur-r26",
+  "base": "origin/sim5/train-2-base = b51cdca9c",
+  "le_22_10": "20 h, conteneur cloud",
+  "verdict": "RENDU — et la cause n'est pas celle qui etait supposee. Ce n'est NI une horloge non feinte, NI la logique du banc : DES BANCS SORTENT SUR LE RESEAU.",
+  "ce_qui_a_ete_mesure": {
+   "1_les_requetes": "Sonde sur `fetch` et `setTimeout`, banc NON modifie : une passe du seul banc r26 emettait SEIZE requetes HTTP REELLES vers l'hote que `src/supabase.js` l.40 nomme PRODUKTION — 10 x `rpc/sicherung_ablegen` (la photo-filet de `backupWiederherstellen`), 4 x `rpc/divergenz_setzen`, 2 x `app_config?key=eq.read_from` (`backendFlag.js` l.57, qui repart ensuite toutes les 5 min par `setInterval`).",
+   "2_le_mecanisme": "Le magasin de papier du banc intercepte `window.storage`, donc le KV — mais PAS l'etage des tables, que `backup.js` appelle par `sb()`, c'est-a-dire par un `import()` du client Supabase et un vrai socket.",
+   "3_la_chaine_latence_duree": "Banc non touche, seule la latence varie : echec immediat -> corps des tests 0,62 s ; 300 ms/requete -> 2,69 s ; 800 ms/requete -> 6,15 s. Dependance lineaire.",
+   "4_le_symptome_reproduit": "Une requete qui PEND (hote joignable mais muet : un pare-feu de sortie qui jette les paquets au lieu de refuser la connexion) rend EXACTEMENT ce qui etait rapporte : « Test timed out in 20000ms », LES CINQ tests morts a 20 00x ms, fichier a 104,96 s. « A 20 s pile » et « victime tiree au sort » sont la signature d'une attente NON BORNEE, pas d'une lenteur.",
+   "5_pourquoi_cela_paraissait_sain": "Dans mon conteneur, la sortie vers cet hote est REFUSEE : chaque requete echoue en 6 a 37 ms et le banc tient en 8 s, premier test ~600 ms, les autres 20-30 ms — les chiffres memes de la coordination. LA STABILITE VENAIT DU PARE-FEU, PAS DU BANC.",
+   "6_les_horloges_disculpees": "Les 13 vrais minuteurs armes sont : 1 x 499 ms (undici — donc la pile reseau elle-meme), 1 x 1000 ms (`backendFlag.js` l.58) et 10 x 60 000 ms (`verlauf.js` l.993, `verlaufBeobachten`, que RIEN n'attend). Et `mitWiederholung` avec son recul reel n'est JAMAIS atteint ici : la restauration ecrit par `await sSet` direct — `backup.js` l.1856 le dit lui-meme. Feindre des horloges n'aurait rien reglé."
+  },
+  "le_remede_et_sa_retenue": "La sortie reseau est coupee DANS le banc, en reproduisant MOT POUR MOT l'echec que la machine de mesure produisait deja (`TypeError: fetch failed`). Les memes branches de rattrapage de `backup.js` sont parcourues, les memes assertions tiennent. AUCUN delai releve, AUCUN cas saute, AUCUNE assertion affaiblie — un cas AJOUTE. 208 -> 304 lignes. Aucun code de production touche.",
+  "la_sentinelle_et_sa_chute": "Le cas ajoute exige que l'etage des tables soit bien TENTE et bien INTERCEPTE : si quelqu'un retire `netzAus()`, le compte retombe a zero et le cas ROUGIT au lieu de laisser seize requetes repartir en silence. Prouve dans une worktree jetable : « expected 0 to be greater than 0 ». Et prouve SANS envoyer une seule requete a l'hote — `fetch` echoue depuis la CONFIGURATION, hors du banc.",
+  "avant_apres": "La MEME experience (requete qui pend) qui tuait les cinq tests a 20 s pile rend desormais 6/6 en 5,13 s. Corps des tests : 758 ms -> 466 ms.",
+  "voisins": "src/__tests__ + src/lib/__tests__ + src/data/__tests__, --maxWorkers=1 : 1366 fichiers, 17 984 tests — 2 rouges SEULEMENT, tous deux preexistants sur cette base : (a) `lauf4/liens.test.js` ⑧, nomme par la coordination ; (b) le temoin `agenten-konf2-S10-kasten-ueberlebt-den-reload.test.js`, dont l'INVERSION tranchee par §0 bis vit sur `sim5/korrektur-s010` et n'est pas encore fusionnee dans `train-2-base`. Piece : evidence/R26-INSTABLE/voisins.txt",
+  "etendue_nommee_non_traitee": "Des 30 fichiers de bancs qui appellent `backupWiederherstellen`/`sammleBackup`, joues en une passe avec une sonde qui compte par fichier, DEUX sortent encore, pour 25 requetes reelles : `src/lib/__tests__/agenten-szenario-94-wiederherstellung-glocke-und-abbruch.test.js` (20) et `src/__tests__/agenten-nachspiel-sain-speicher-und-spur.test.js` (5). Le premier est l'un des bancs voisins rejoues a chaque train. Meme defaut, meme exposition, meme remede de six lignes deja ecrit et prouve. JE NE LES AI PAS TOUCHES : ils ne sont pas sur ma ligne. Portes au ROUTAGE — un mot suffit pour que je pose le meme bouchon.",
+  "interdit_de_campagne_a_signaler": "« Jamais la production » est un interdit de la campagne, et la suite envoyait des `rpc/sicherung_ablegen` et `rpc/divergenz_setzen` a l'URL de PRODUKTION a chaque passe. Non authentifiees, donc vraisemblablement refusees — mais elles PARTAIENT. Aucune de mes experiences n'en a envoye une seule.",
+  "interdits_tenus": "Aucun rouge masque (les deux rouges sont nommes et attribues). Aucun timeout releve — c'est l'interdit explicite de la ligne, et le remede ne touche pas `testTimeout`. Aucun cas saute, aucune assertion affaiblie. Aucun compte staging, aucun navigateur, aucun deploiement, jamais la production (verifie : mes experiences coupent `fetch` hors du banc), jamais le coffre. Aucune dependance ajoutee. Jamais `scripts/v10/*` avec `--help`. `npx playwright install` jamais lance. Les sondes et configurations de mesure vivent dans le scratchpad, hors du depot ; les worktrees jetables sont retirees.",
+  "pieces": [
+   "evidence/R26-INSTABLE/charge.txt",
+   "evidence/R26-INSTABLE/experience-reseau-lent.txt",
+   "evidence/R26-INSTABLE/experience-reseau-pend.txt",
+   "evidence/R26-INSTABLE/apres-remede-reseau-pend.txt",
+   "evidence/R26-INSTABLE/epreuve-sentinelle.txt",
+   "evidence/R26-INSTABLE/etendue-fuite-reseau.txt",
+   "evidence/R26-INSTABLE/voisins.txt"
+  ],
+  "prochaine_action_exacte": "A la coordination : fusionner `sim5/korrektur-r26` dans le train 2 (en UNION avec `etat/LOT-A.json` de `sim5/korrektur-s010`), et dire si je pose le meme bouchon sur les deux bancs qui fuient encore — ou si une autre ligne s'en charge."
+ },
+ "⚠_ce_fichier_est_une_UNION": "CINQ lignes du MEME lot A y cohabitent, nichees au lieu de se remplacer : S010 (au niveau du haut, telle qu'elle a ete rendue) + le temoin S10 (`suite_temoin_S10_tranchee`) + R26 (`ligne_R26_garde_reseau`) + la serrure du reseau (`ligne_SERRURE_RESEAU`) + A17 (`ligne_A17_kosten`). AUCUNE n'est perdue, aucune n'en ecrase une autre : c'est la regle d'union de la campagne. La branche qui porte les cinq est `sim5/korrektur-kosten` apres la fusion de `origin/sim5/korrektur-r26` du 22.10 — demandee par la coordination pour que la serrure du reseau soit en place AVANT toute suite complete. La fusion elle-meme est consignee sous `fusion_r26_dans_kosten`, et le seul rouge qu'elle a mis sous mes yeux — qui n'est pas le sien — sous `rouge_n337_pas_ma_ligne`.",
+ "ligne_SERRURE_RESEAU": {
+  "ligne": "LOT A (cloud, Opus 5) — LA SERRURE DU RESEAU, generalisation de la trouvaille R26 a toute la suite",
+  "branche": "sim5/korrektur-r26 (train-2 fusionne dedans : 1d45561c6)",
+  "base": "origin/sim5/train-2 = 53eac866b",
+  "verdict": "RENDU — la serrure est posee, sa sentinelle la verifie, et la suite entiere n'a GAGNE AUCUN rouge.",
+  "1_la_mesure_de_l_etendue": {
+   "comment": "Sonde hors depot sur CINQ chemins (fetch, XMLHttpRequest, WebSocket, http/https.request|get, et `net.Socket.prototype.connect` — le rattrape-tout, sous undici lui-meme). Configuration de mesure IMMUNISEE : elle nomme les deux setups d'origine et EXCLUT volontairement la serrure, pour voir la maison telle qu'elle etait. Perimetre : src/__tests__ + src/lib/__tests__ + src/data/__tests__ + src/modules, --maxWorkers=1, en quatre morceaux.",
+   "resultat": "74 sorties reelles depuis 7 fichiers de bancs.",
+   "vers_l_hote_de_PRODUKTION_uvtruhrykxkvjutbzkup_supabase_co": {
+    "src/lib/__tests__/agenten-szenario-94-wiederherstellung-glocke-und-abbruch.test.js": "40 — 20 connexions TCP, 11 rpc/sicherung_ablegen, 8 rpc/divergenz_setzen, 1 app_config",
+    "src/__tests__/agenten-nachspiel-sain-speicher-und-spur.test.js": "10 — 5 connexions TCP, 4 app_config, 1 rpc/divergenz_setzen",
+    "src/__tests__/netzsperre.test.js": "2 — MA PROPRE sentinelle, jouee sans son garde : son cas ③ tente une sortie a dessein. C'est son role, pas une fuite."
+   },
+   "vers_un_serveur_LOCAL_et_donc_legitimes": {
+    "src/__tests__/v10.porte-phantome-rejeu-n436-n437.test.js": "13 vers 127.0.0.1:4599x",
+    "src/__tests__/lauf4/ecran-kopie.test.js": "4 via http.get vers 127.0.0.1",
+    "src/__tests__/v10.supervision-instrument-ronde2.test.js": "4 vers localhost:4190",
+    "src/__tests__/agenten-fix-instrument-schirm-2026-09-03-soir.test.js": "1 vers localhost:4190",
+    "ce_que_cela_prouve": "L'EXEMPTION DE LOCALHOST N'EST PAS UNE PRECAUTION DE STYLE : quatre bancs parlent a un serveur local. Une serrure qui les aurait barres les cassait. La mesure a valide la decision, au lieu de la supposer."
+   }
+  },
+  "2_la_serrure": {
+   "ou": "`src/__tests__/setup-netzsperre.mjs`, nomme dans `setupFiles` de `vite.config.js`. AUCUN code de production touche.",
+   "ce_qu_elle_rend": "L'echec IMMEDIAT d'un pare-feu — `TypeError: fetch failed` — c'est-a-dire MOT POUR MOT ce que rendait la machine ou ces bancs passaient pour sains. Aucune semantique ne change pour les bancs : ils rencontrent l'echec qu'ils rencontraient deja, mais sans attendre un reseau, donc sans pouvoir mourir a 20 s.",
+   "deux_chemins": "`fetch` (le chemin du client Supabase) et `net.Socket.prototype.connect` (le rattrape-tout, sous http.request, https.request, XMLHttpRequest, WebSocket et undici). Une porte que la serrure ne regarderait pas serait une serrure pour rien.",
+   "ce_qu_elle_ne_tient_pas": "localhost, 127.0.0.1, ::1, 0.0.0.0 et les sockets de fichier ; et les bancs qui VEULENT simuler le reseau — la serrure vient du setup, donc AVANT le fichier de banc ; un bouchon de banc vient APRES et c'est le sien qui sert. Rien a declarer, rien a desactiver."
+  },
+  "3_rouge_d_abord_puis_vert": "Sentinelle `src/__tests__/netzsperre.test.js` jouee AVANT que la serrure existe : 5 rouges, et son cas ③ met 64 ms — ce ne sont pas 64 ms de calcul, c'est une VRAIE requete sortie vers l'hote de production. Serrure posee : 5 verts, et ③ tombe a 3 ms.",
+  "4_la_suite_entiere_rejouee": {
+   "comment": "Quatre morceaux, --maxWorkers=1, dans ce conteneur (pas d'un seul tenant : la suite complete est reservee a la coordination principale). 2614 fichiers, 34 002 tests.",
+   "avec_la_serrure": "2 fichiers rouges, 3 tests rouges — `lauf4/liens.test.js` ⑧ et ⑨, et `src/modules/diagnose/__tests__/praefixliste-faellt-nicht-hinter-dem-code-zurueck.test.js`.",
+   "la_base_sans_la_serrure": "3 fichiers rouges, 8 tests rouges — les memes, PLUS les 5 de ma sentinelle jouee sans son garde (c'est son role).",
+   "verdict": "LA SERRURE N'A INTRODUIT AUCUN ROUGE. La comptabilite ferme exactement : 7 rouges de src/__tests__ a la base = 5 (sentinelle sans garde) + 2 (liens ⑧⑨).",
+   "les_deux_fuyards_restent_VERTS": "agenten-szenario-94 (40 sorties) et agenten-nachspiel-sain-speicher-und-spur (10) passent avec la serrure : couper le reseau n'a change aucun de leurs verdicts. Et les quatre bancs a serveur local passent aussi."
+  },
+  "rouge_preexistant_que_je_signale_et_qui_n_est_pas_a_moi": "`src/modules/diagnose/__tests__/praefixliste-faellt-nicht-hinter-dem-code-zurueck.test.js` est ROUGE SUR train-2 LUI-MEME : mesure sur la base nue 53eac866b, meme assertion, meme valeur — « l'app ecrit ces cles et son propre controle les denonce ; ajoute-les a ERLAUBTE_PREFIXE — surtout pas l'inverse : expected [ 'verlauf:offen  (lib/verlauf.js)' ] to deeply equal [] ». La cle vient de `verlaufVormerken` (lib/verlauf.js, O2). Le banc dit lui-meme le geste attendu. CE N'EST PAS MA LIGNE et je ne l'ai pas touche.",
+  "interdits_tenus": "Aucun rouge masque (les trois sont nommes et chacun mesure sur une base nue). Aucun timeout releve. Aucun cas saute, aucune assertion affaiblie — cinq cas AJOUTES. Aucun code de production touche : un setup de test, sa sentinelle, une ligne de `setupFiles`. Jamais la production : la serrure la rend desormais INATTEIGNABLE depuis les bancs, et mes propres mesures l'ont approchee une seule fois, par le cas ③ de la sentinelle joue sans garde, a dessein et pour le prouver. Aucune dependance ajoutee. Les sondes et configurations de mesure vivent dans le scratchpad, hors depot. Worktrees jetables retirees. Les artefacts d'effet de bord des passes completes (5 fichiers de diagnostic reecrits avec les valeurs de ce conteneur) sont defaits, jamais committes.",
+  "pieces": [
+   "evidence/NETZSPERRE/rouge.txt",
+   "evidence/NETZSPERRE/vert.txt",
+   "evidence/NETZSPERRE/etendue-mesuree.txt",
+   "evidence/NETZSPERRE/suite-avec-serrure.txt",
+   "evidence/NETZSPERRE/suite-base-sans-serrure.txt"
+  ]
+ },
+ "ligne_A17_kosten": {
+  "ligne": "LOT A (cloud, Opus 5) — A17, rapprochement des couts cote statistiker",
+  "branche": "sim5/korrektur-kosten",
+  "base": "sim5/feature-istzeiten-zentral — tete COURANTE 3f46457fe, fusionnee dans la branche (la base nommee d'abord, a1c75a4b3, avait avance)",
+  "verdict": "VERT — le trou est fermé : les seaux nommés voyagent, se montrent et comptent dans le total de l'entreprise, et dans aucune marge de chantier.",
+  "la_paie_est_LUE_jamais_refaite": "`lohnkostenJeBaustelle` (lohn/logic.js), expose par l'exigence (2). Aucun second calcul de paie dans ce banc.",
+  "les_frais_sont_a_moi_et_lus_dans_la_fixture": "Les cinq rubriques `other_costs_cents` de chaque site (materiel, Tankgeld, hebergement, vehicule, manuel), passees a l'ecran PAR SA PROPRE PORTE (`kostenPositionen`). Σ = OTHER-COSTS = 60 000 ct, et chaque site tombe sur COST−WAGES.",
+  "le_trou_AVANT_APRES": "AVANT 48 400 ct presentes au transport — APRES 32 800 ct arrives. 15 600 ct perdus : UP-M03 (7 600) + BUERO-M05 (8 000, `allocation: CENTRAL` dans la fixture). Cause : `agregatVon` (statistik/lohnkosten.js) jette toute ligne sans chantier.",
+  "quatre_clauses_vertes": "⓿ les oracles ferment d'eux-memes (Σ WAGES + OTHER-COSTS = PROJECT-COST ; COMPANY − PROJECT = BUERO-M05 = GROSS-ALL − Σ WAGES). ① la paie lue tombe sur les oracles, seaux nommes, Σ = GROSS-ALL. ② sans transport le statistiker lit ZERO de paie (le defaut du 13.09, toujours reproductible) ; avec, Σ couts = PROJECT-COST. ④ l'identite d'entreprise ferme des que les seaux sont comptes.",
+  "deux_erreurs_DE_MON_INSTRUMENT_corrigees_avant_d_accuser_la_maison": "(1) j'avais ecrit le kuerzel « BU » : le Kuerzel de la maison est « Büro » (lib/funktionen.js, ZEIT_KATEGORIEN, `bezahlt: true`). Un kuerzel inconnu ne paie RIEN et la journee disparait sans un mot — mesure, puis corrigee sur l'instrument. (2) j'avais suppose `lohnBy` indexe par chantier : il est indexe par EINSATZ (`lohnBy[e.id]` = `lohnVoll(...).total`), et le statistiker ne passe pas par la — il lit l'agregat par `mitLohnkosten`, comme StatistikBereich.jsx l.329/346. Les deux suppositions ont rougi, et je les ai corrigees chez moi, pas chez la maison.",
+  "non_fait_et_dit_comme_tel": "Le correctif n'est pas pose : la coordination a demande le banc ROUGE D'ABORD, et la forme du transport des seaux est un arbitrage (clef reservee dans l'agregat, ou ligne « (ohne Baustelle) » visible a l'ecran). Ce qu'il ne faut PAS faire est epingle : repartir les seaux au prorata, que le volet 4 et la decision 29 interdisent.",
+  "voisins": "src/modules/statistik + src/modules/lohn + les 19 gardes i18n, --maxWorkers=1 : 239 fichiers, 2677 tests, TOUT VERT.",
+  "interdits_tenus": "Aucun rouge masque. Aucune garde affaiblie — au contraire : les trois rouges que j'avais fait naitre au pied du tableau ont ete fermes en DEPLACANT ma pose, pas en touchant les gardes. Aucun timeout releve. Aucun second calcul de paie. Aucun chiffre reel de client. Jamais la production, jamais le coffre, aucune dependance ajoutee.",
+  "prochaine_action_exacte": "A la coordination : trancher d'ou le PRODUCTEUR tire les seaux (publication cote paie, ou selecteur partage). Tout le reste de la decision est pose, vert et prouve.",
+  "recalage": "La tete d'Istzeiten a avance pendant le travail (a1c75a4b3 -> 3f46457fe). Fusionnee sans conflit, et le banc rejoue dessus rend EXACTEMENT la meme mesure : AVANT 48 400 ct — APRES 32 800 ct. Piece : evidence/A17-KOSTEN/rouge-sur-tete-courante.txt",
+  "decision_appliquee": "CONSIGNES §0 bis, 22.10 22 h 38 (kampagne 0aedeeca2) : seaux NOMMES transportes et montres en LIGNES VISIBLES chez le statistiker, une par seau, dans le total entreprise et dans AUCUNE marge de chantier ; jamais au prorata, jamais une clef invisible seule.",
+  "le_correctif": {
+   "transport": "`agregatVon(zeilen, seaue)` (statistik/lohnkosten.js) accepte ce que le calcul central tient HORS chantier et le transporte sous une clef RESERVEE par seau, prefixee `#ohneBaustelle:`. Elle ne peut pas collisionner avec un nom de chantier, survit a `normLohnkosten` sans qu'il ait a la connaitre, et n'est le `baustelle` d'aucune ligne. `seaueVon` la deplie, `istSeau` la reconnait. Un seau a zero ne se transporte pas : une ligne vide serait du bruit.",
+   "total": "`mitLohnkosten` ajoute les seaux au COUT et au LOHN de l'entreprise, les retranche du resultat, recalcule la marge de la maison — et ne touche AUCUNE ligne de chantier. Il publie `summe.seaue` (nommes), `summe.seaueSumme`, et `summe.kostenJeBaustelle` : Σ par chantier SEULE, parce qu'un rapprochement a besoin des deux nombres separement.",
+   "ecran": "Une ligne par seau, nommee et chiffree, SOUS le tableau de rentabilite, suivie de la phrase qui dit ce qu'elles sont. Libelles poses en FIN de chaque bloc de `src/i18n.auto.js`, dans les cinq langues.",
+   "pourquoi_sous_le_tableau_et_non_dans_son_pied": "MESURE, pas choisi par gout : le n°77 tient que « le pied suit l'en-tete », et DEUX bancs le gardent en comptant les cellules du pied dans la source meme (`rentabilitaet-spalten` ⑥, `agenten-lns-008` ⑦⑧). Ma premiere pose ajoutait une seconde ligne au pied : 24 cellules pour 12, trois rouges. Les deplacer sous le tableau honore la decision ET la garde — et un seau n'est de toute facon pas une ligne de ce tableau, qui parle par chantier."
+  },
+  "banc": "6/6 vert. La clause ③ garde le trou ferme (AVANT 48 400 ct presentes — APRES 48 400 arrives, = GROSS-ALL) ; la clause ④ verifie les TROIS exigences de la decision, separement : une ligne par seau nommee, aucune marge de chantier qui bouge (compare ligne par ligne, au centime et au dixieme de point), et le total de l'entreprise qui monte exactement du montant des seaux.",
+  "ce_qui_reste_et_qui_demande_UNE_decision": "LE PRODUCTEUR n'est pas cable, et ce n'est pas un oubli. `StatistikBereich.jsx` l.346 depose `agregatVon(roh.res.zeilen)` ; pour y joindre les seaux il faut `lohnkostenJeBaustelle`, qui demande `konfig`, `kategorienJeMa` (les absences par homme, qui viennent du Nachweis) et une coupe `vonMonat`/`bisMonat`. Le hook de la statistik n'a AUCUN des trois : `buildGeld` ne rend ni absences ni plancher (verifie : son `return` porte all/valid/erloes/lohnBy/zuBy/netBy/lohnTeileBy/fuelBy/... et rien d'autre). Les reassembler la serait le SECOND CALCUL DE PAIE qu'A17 interdit en toutes lettres, et poser un chiffre devine sur l'ecran d'une direction est exactement la faute que le n°285 sanctionne (« ecrire une hypothese de charge comme un fait »). La voie propre est que le cote PAIE, qui tient deja ces seaux, les publie — soit en les joignant au depot, soit par un selecteur partage. C'est un point de conception, et je ne le tranche pas seul.",
+  "verifie_sur_la_tete_finale": "Rejoue sur 550406db7 lui-meme, arbre propre, rien en attente : banc A17 + src/modules/statistik + src/modules/lohn + les 19 gardes i18n, --maxWorkers=1 -> 239 fichiers, 2677 tests, TOUT VERT (208,80 s). Le chiffre etait deja dans le commit 550406db7 ; il est ici rejoue sur la tete exacte, pour que ce ne soit pas une affirmation mais une mesure. Piece : evidence/A17-KOSTEN/vert-tete-finale.txt",
+  "veille": "LN+Statistik et S1-bureau mesurent a l'ecran apres la pose. Rien a construire de mon cote : les seaux ne paraitront a l'ecran que lorsque le PRODUCTEUR les joindra au depot (point de conception porte au ROUTAGE), et c'est volontaire — l'ecran est capable, la source ne l'alimente pas encore. Si leur mesure ne montre AUCUNE ligne de seau, ce n'est donc pas un defaut de la pose : c'est ce point-la, et il est nomme."
+ },
+ "fusion_r26_dans_kosten": {
+  "demandee_par": "la coordination : la serrure du reseau (c018d8e19) n'etait pas dans la branche des couts, qui part d'Istzeiten et non de train-2. « Aucune suite complete sans elle. »",
+  "tete": "981895b6f (b77cf3921 + origin/sim5/korrektur-r26)",
+  "quatre_conflits_resolus_en_LISANT_les_deux_cotes": {
+   "src/lib/storage.js": "UNION de deux ajouts en FIN de fichier sur le meme corps de 1646 lignes. Le cote Istzeiten ne touche PAS le corps (diff vide contre la base, verifie) et n'apporte que `spiegelVergessen` (X14) ; le cote r26 apporte la borne `mitSchreibFrist` et porte SEPT lignes du corps. Prendre le corps de r26 ne perd rien d'Istzeiten ; prendre celui d'Istzeiten aurait perdu tout le train 2. Les sept lignes tracees a leur commit, aucune etrangere : 253 et 433 (88c226350, revue adverse d'O6), 676 (37aaf2a58, ma borne), 711 (d643574d4, depot de la doctrine B / decouplage Verlauf d'O2), 717 (6b994012a, CONF2 upsert-apres-timeout), 726 (5a23574d8, mon garde `ausstandErledigt(key,json)`), 735 (877d188a0, complement de nuit du lot A). Resultat : 1767 lignes, zero marqueur, UN `spiegelVergessen`, UN `mitSchreibFrist`, l.720 et l.736 intactes mot pour mot, module charge (42 exports).",
+   "src/i18n.auto.js": "Les deux cotes n'AJOUTENT qu'aux cinq memes ancres (fin de chaque bloc de langue) et ne touchent aucune ligne existante : 23 clefs par bloc du cote Istzeiten+A17, 3 du cote CONF2. Jeux disjoints (assertion dans le script). 13231 clefs par langue, les cinq blocs egaux, module charge.",
+   "ROUTAGE.jsonl": "Union de lignes : 48 (autres lots + mes deux A17) + 3 de r26 (S010, R26, praefixliste), aucun recoupement. 51 entrees, toutes relues comme JSON valide.",
+   "etat/LOT-A.json": "Le cote r26 est DEJA une union et dit sa convention : chaque ligne du lot est nichee sous `ligne_<nom>`. La ligne A17 suit sous `ligne_A17_kosten` au lieu d'ecraser S010. Cinq lignes cohabitent."
+  },
+  "ma_faute_et_qui_l_a_arretee": "Une premiere composition de storage.js avait laisse le fichier casse : mon decoupage avait pris le `}` final de `spiegelVergessen` pour une frontiere de conflit. La seconde a ete ARRETEE AVANT TOUTE ECRITURE par mon propre garde-fou, qui affirmait que r26 ne differait que de la l.676 — faux, sept lignes. Refaite sur une affirmation VRAIE, pas sur une affirmation RETIREE.",
+  "verification_exigee": "netzsperre.test.js vert sur la tete de fusion, et — parce que storage.js a ete recompose a la main — tous ses bancs avec : netzsperre + S010 d'O2 + S010 reponse-tardive + R26 ⒣ + temoin S10 konf2 = 5 fichiers, 26 tests, TOUT VERT.",
+  "voisins_rejoues_SOUS_LA_SERRURE": "banc A17 + src/modules/statistik + src/modules/lohn, --maxWorkers=1 : 221 fichiers, 2524 tests, TOUT VERT (191 s). Preuve : evidence/A17-KOSTEN/voisins-sous-la-serrure.txt",
+  "gardes_du_dictionnaire_rejouees_parce_que_la_fusion_a_touche_i18n": "13 gardes d'integrite du dictionnaire + le banc qui possede les trois clefs CONF2 : 12 verts, UN ROUGE — n°337 ⑧. Il n'est NI de ma fusion NI de la serrure : mesure sur deux bases nues, il est deja rouge sur la tete d'Istzeiten `3f46457fe` et sur ma propre tete d'avant la fusion `b77cf3921`, et ABSENT de train-2 et de r26. Voir la ligne `rouge_n337_pas_ma_ligne`.",
+  "interdits_tenus": "Aucun rouge masque — le n°337 est nomme, mesure sur base nue et porte avec son remede. Aucun delai releve. Aucune dependance ajoutee. `src/diagnose/gate-sweep.json` non touche. Aucun compte staging, aucun navigateur, aucun deploiement, jamais la production (la serrure est precisement la pour ca).",
+  "preuves": "evidence/FUSION-R26-DANS-KOSTEN/les-quatre-conflits.md",
+  "gate_sweep_sur_la_tete_de_fusion": "679 portes, gruen 4245, rot 0, ohne 3224, ohneTor 68. Le registre `src/diagnose/gate-sweep.json` n'a pas bouge d'un octet apres la passe : l'outil l'a reecrit identique, aucune main dedans. (Les comptes montent par rapport a mes rapports d'avant la fusion — 673 / 4206 / 3197 / 69 — parce que la fusion apporte les portes de r26 ET celles d'Istzeiten. Ce qui ne bouge pas, et qui est le point : rot 0.)",
+  "tete_poussee": "f649cd2ef (fusion 981895b6f + ce rapport)"
+ },
+ "rouge_n337_pas_ma_ligne": {
+  "quoi": "n°337 ⑧ « digue de famille : les valeurs sans signes ne se multiplient pas » — le roumain compte SEPT valeurs nues pour un plafond fige a SIX.",
+  "ne": "`8b8ae15bf` (ORDRE 1 d'Istzeiten, 22.10 23 h) ajoute `Arbeitszeitkonto von Hand angepasst` / ro `Cont de timp de lucru ajustat manual`. Le commit annonce « sweep rot 0 » de bonne foi : le Gate Sweep ne joue pas ce banc.",
+  "mesure_sur_bases_nues": "3f46457fe (tete d'Istzeiten) : 1 failed | 24 passed, \"ro\": 7. b77cf3921 (ma tete AVANT la fusion) : identique. origin/sim5/train-2 et origin/sim5/korrektur-r26 : clef ABSENTE, pas ce rouge. Le plafond est `ro: 6` sur les trois tetes — il n'a pas bouge, c'est le compte qui a monte.",
+  "le_detecteur_n_accuse_pas_une_faute": "`Cont de timp de lucru ajustat manual` est du roumain CORRECT : `cont` est neutre singulier, le participe s'accorde en `ajustat`, sans signe. Les formes a signes que le detecteur lui oppose (`ajustata`, `ajustati`, `ajustate`, `Reajustarea`) sont d'AUTRES formes du paradigme, toutes au dictionnaire. Le garde est un balayage de famille a plafond, pas un verdict mot a mot.",
+  "remede_mesure_et_pret": "DEUX lignes, et il fait BAISSER le plafond : (1) n337-mots-legitimes.js l.49 `ro: new Set([\"planifica\",\"ajustat\"])` ; (2) plafond l.1116 `ro: 6` -> `ro: 5`. Le 5 est COMPTE, pas choisi : legitimer `ajustat` retire DEUX des sept candidats. Joue dans une worktree jetable sur 3f46457fe : 25/25 VERT.",
+  "pourquoi_je_ne_le_pose_pas": "Relever le plafond a 7 serait masquer un rouge (interdit). Le remede juste touche les DEUX fichiers de garde d'un AUTRE lot, et c'est l'ORDRE 1 d'Istzeiten qui a introduit la clef : son arbitrage. Je le porte mesure et pret — un mot suffit.",
+  "statut": "NOMME, NON TRAITE — PAS MA LIGNE",
+  "preuves": "evidence/N337-RO-PLAFOND/mesure.md"
+ },
+ "suite_complete_sous_serrure": {
+  "commande": "`npx vitest run` — la commande du verdict de deploiement, sur la tete de fusion, serrure en place",
+  "verdict": "Test Files 23 failed | 2758 passed | 1 skipped (2782) ; Tests 36 failed | 36426 passed | 10 skipped (36472) ; Duration 902,83 s",
+  "heures_UTC": "depart 21:51:58Z, fin ~22:07Z (22.10.2026)",
+  "ma_faute_de_mesure_dite_comme_telle": "Une PREMIERE passe (21:21:10Z -> 21:36:28Z) avait rendu le meme nombre de rouges, mais je l'avais capturee par `tail -60` : trop court pour 36 rouges, le sommaire a ete emporte. J'ai rejoue au lieu d'annoncer un chiffre que je n'avais pas vu.",
+  "les_23_rouges_attribues_par_MESURE_sur_bases_nues": {
+   "origin/sim5/train-2 (fb28b58a7)": "23/23 VERTS, 768 tests — le train de ce soir ne porte aucun de ces rouges",
+   "3f46457fe (tete d'Istzeiten)": "21 rouges / 23, 34 tests rouges",
+   "08653795c (ma tete de fusion)": "23 rouges / 23, 36 tests rouges",
+   "conclusion": "VINGT-ET-UN sont entres par la lignee Istzeiten. DEUX n'etaient que sur ma tete, et ce sont les deux dont je reponds. Tous les deux CORRIGES, voir `fix/DEUX-ROUGES-A-MOI.md`."
+  },
+  "les_21_qui_ne_sont_pas_ma_ligne": [
+   "src/__tests__/agenten-bau7-app-monatsschloss-und-rueckwege.test.js",
+   "src/__tests__/audit-knopf-ohne-grund.test.js",
+   "src/__tests__/audit-schirm-rendu.test.js",
+   "src/__tests__/bugs947/l01/S025-7.test.js",
+   "src/__tests__/bugs947/l15/josan-v2-001-app-state-rechte-serverseitig.test.js",
+   "src/__tests__/interaktion.backup-portee.test.js",
+   "src/__tests__/lauf4/kontrollen.test.js",
+   "src/__tests__/lauf4/leser-anker-poser.test.js",
+   "src/__tests__/lauf4/liens.test.js",
+   "src/__tests__/lauf500.familie01b.test.js",
+   "src/__tests__/lauf500.familie02.test.js",
+   "src/__tests__/lauf500.querschnitt.test.js",
+   "src/__tests__/sollist.familie02.test.js",
+   "src/__tests__/szenario.01-mitarbeiter.test.js",
+   "src/__tests__/szenario.15-grenzfaelle.test.js",
+   "src/__tests__/szenario.27b-P02-einsatzleitung.test.js",
+   "src/__tests__/szenario.27b-P03-mitarbeiter.test.js",
+   "src/__tests__/szenario.27b-P14-alltag.test.js",
+   "src/__tests__/vt2609/welt/vt2609-welt.test.js",
+   "src/modules/demo/__tests__/agenten-r25-dichtigkeit.test.js",
+   "src/modules/koordination/__tests__/n337-das-woerterbuch-nahm-den-woertern-ihre-zeichen.test.js"
+  ],
+  "note_sur_le_train": "`origin/sim5/train-2` est a `fb28b58a7` ce soir. Mes mesures anterieures citaient `b51cdca9c` et `53eac866b` : le train a avance, et c'est ce qui explique la rectification du ② ci-dessous. Je ne compare donc qu'a la tete nommee.",
+  "preuves": "evidence/SUITE-COMPLETE-FUSION/suite-brute.txt (la capture entiere) et fix/DEUX-ROUGES-A-MOI.md"
+ },
+ "mes_deux_rouges_corriges": {
+  "1_design_klassen_existieren": {
+   "rouge": "« ces classes n'existent pas : le texte s'affiche sans mise en forme, sans erreur » — `modules/statistik/components/StatistikBereich.jsx: .st-seaue`",
+   "cause_a_moi": "Mon bloc d'ecran A17 enveloppait les lignes de seaux dans `<div className=\"st-seaue\">`. Cette classe n'est definie nulle part. Le banc garde exactement ce defaut : « une classe inventee ne casse rien — elle ne fait rien ».",
+   "pourquoi_PAS_du_CSS": "Le banc ne juge que les classes SEULES sur leur element, « donc aucun style ». Mon conteneur n'avait aucun style a porter : `.hint` (styles.js l.160) porte deja son `margin-top:8px`. Definir `.st-seaue` aurait ete inventer une regle CSS pour justifier une classe inutile.",
+   "geste": "Le conteneur devient un fragment `<>…</>` — l'idiome de ce fichier meme (l.1251, l.1259). UNE LIGNE POUR UNE LIGNE : 2075 lignes avant, 2075 apres. Les citations par numero de ligne de ce fichier (l.329/346, :271) sont toutes AU-DESSUS du bloc : aucun decalage, verifie avant de toucher.",
+   "rejeu": "design.klassen-existieren + banc A17 + tout src/modules/statistik = 57 fichiers, 735 tests VERTS. Puis src/modules/lohn + les gardes n°77 = 165 fichiers, 1790 tests VERTS."
+  },
+  "2_praefixliste": {
+   "rouge": "« l'app ecrit ces cles et son propre controle les denonce ; ajoute-les a ERLAUBTE_PREFIXE — surtout pas l'inverse » : `verlauf:offen (lib/verlauf.js)`",
+   "RECTIFICATION_de_ce_que_j_avais_ecrit": "Je l'avais signale comme « rouge sur train-2 lui-meme ». CE N'EST PLUS VRAI et je le rectifie : le train a avance (b51cdca9c -> fb28b58a7) et porte desormais le remede. Mesure : sur 3f46457fe la cle est ABSENTE de lib/verlauf.js (0 occurrence) donc vert ; sur le train elle est presente ET `ERLAUBTE_PREFIXE` porte `verlauf:` donc vert ; sur ma tete elle est presente SANS la ligne, donc rouge.",
+   "c_est_ma_fusion_qui_l_apporte": "La cle arrive par `r26`, qui descend d'un train ANTERIEUR au remede. Le rouge est donc une consequence de mon geste, pas un heritage — je ne m'en decharge pas.",
+   "geste": "PORTER LA LIGNE D'O2, TELLE QUELLE, commentaire compris. Je ne reecris rien et ne tranche rien : apres portage, `src/modules/diagnose/sammler.js` est IDENTIQUE a celui du train au caractere pres (diff vide). Le portage devient un no-op le jour ou ma branche rencontre le train, et le banc prescrivait ce sens-la.",
+   "rejeu": "src/modules/diagnose + design.klassen-existieren = 17 fichiers, 167 tests VERTS."
+  },
+  "gate_sweep_apres_les_deux": "679 portes, gruen 4245, rot 0, ohne 3224, ohneTor 68 — identique a avant, registre `src/diagnose/gate-sweep.json` non touche d'un octet.",
+  "preuve": "fix/DEUX-ROUGES-A-MOI.md",
+  "pour_LN_Statistik_et_S1_bureau_qui_mesureront_a_l_ecran": "LE BALISAGE DE CE BLOC A CHANGE avec le correctif ① : le conteneur `<div className=\"st-seaue\">` n'existe plus, c'est un fragment. RIEN ne s'y accrochait (verifie : aucun banc, aucune sonde d'ecran, aucun selecteur ne nomme `st-seaue` — seuls mes propres documents). Par quoi prendre le bloc : chaque seau est une ligne `.hint` portant 💠 puis le libelle traduit, et la phrase d'explication est une `.hint.muted`. Les trois libelles sont au dictionnaire dans les cinq langues : « Bezahlte Abwesenheiten (ohne Baustelle) », « Mindestlohn-Aufstockung (ohne Baustelle) » et « Bezahlt, aber keiner Baustelle zugeordnet — im Unternehmens-Gesamt, in keiner Baustellen-Marge. ». SI VOUS VOULEZ UNE ANCRE DE CLASSE, je la pose en un mot : `hint st-seaue` sur chaque ligne passe le banc `design.klassen-existieren` sans rien inventer, puisqu'il ne juge que les classes SEULES sur leur element et tient pour legitime un modificateur pose a cote d'une classe definie. Je ne l'ai PAS posee de moi-meme : personne ne l'a demandee, et construire pour un besoin non enonce n'est pas mon role."
+ },
+ "A17_au_banc_le_null_euro_d_octobre": {
+  "demande": "la coordination (23.10, 02:24Z) : reproduire au banc, hors ligne, le calcul A17 sur la forme des donnees des 5 sujets, pour trancher entre CALCUL FAUX et DONNEE ABSENTE.",
+  "verdict": "DONNEE ABSENTE — le mois mesure (octobre) ne porte aucune ecriture financiere, par construction de la fixture. CALCUL FAUX est EXCLU par mesure : en novembre, l'euro tombe au centime sur l'oracle.",
+  "banc": "src/modules/lohn/__tests__/sim5-a17-nachweis-null-euro-im-oktober.test.js — 7/7 vert, oracle lu tel quel, aucun code de production touche. Voisins rejoues : src/modules/lohn = 166 fichiers, 1797 tests verts.",
+  "ce_que_Lohn_peut_lire_sans_nouvelle_connexion": "0,00 € AVEC la phrase du n°138 -> taux manquant ; 0,00 € SANS la phrase -> mois sans heure facturable, zero exact. Condition : `n.lohnkosten.grundlohn.stunden > 0 && !n.lohnkosten.gesamt`.",
+  "garde_fou": "NE PAS refaire SOLL-RECALCUL.json contre l'etat actuel : il decrit novembre, pas octobre. Le regenerer detruirait l'oracle de la mesure a venir.",
+  "preuve": "fix/A17-NULL-EURO-OCTOBRE.md"
+ },
+ "NULL_OHNE_IST": {
+  "verdict": "L'ECART NE SE REPRODUIT PAS. Sans aucune Istzeit, le Nachweis paie LE PLAN (160,00 € pour 8 h a 20,00 €/h), pas zero — `istEinsatz` retombe sur la Schicht (lib/lohn.js l.753-761) et `NachweisTab.jsx` ne filtre rien.",
+  "ce_qui_met_a_zero": "un statut qui ne paie pas (storniert, w.lohn false) ; une ligne sans minutes ; aucune ligne du mois ; des heures sans taux — ce dernier cas etant DEJA dit par l'ecran (n°138).",
+  "plancher_8h": "REGLE CITEE (fix/FEATURE-ISTZEITEN-VOLET4-PLANCHER.md, ordre 22.10 15 h 05) : la journee compte par ses MINUTES PAYEES, et la regle est datee au 22.10. Elle ne couvre PAS « journee au plan sans Istzeit ». AUCUN PLANCHER APPLIQUE, et c'est dit.",
+  "pourquoi_pas_la_phrase": "Un message faux est pire qu'un silence, et cinq langues sur un message faux c'est cinq fois la meme erreur. La phrase est prete, par cause, des que la cause est tranchee.",
+  "decision_qui_n_est_pas_a_moi": "Apres ISTZEIT_PFLICHT_AB (2026-09-01), faut-il encore payer sur le plan quand le releve obligatoire manque ? Doctrine du lot Istzeiten.",
+  "banc": "src/modules/lohn/__tests__/sim5-null-ohne-ist-was-wirklich-null-macht.test.js — 7/7 vert",
+  "preuve": "fix/NULL-OHNE-IST.md"
+ },
+ "cause_du_zero_sur_pieces": {
+  "etape": "cause du zero A17 par sujet, sur les pieces du rendu de Lohn (9982955d7) — rendu",
+  "mois_a_l_ecran": "octobre 2026 (piece : ist/paie-uez-a17-clause143-creneau-lohn-3.json)",
+  "mois_a_l_oracle": "novembre 2026 — la trouvaille de Lohn (a1515cc38) CONFIRMEE, avec les citations de la fixture ; c'etait deja mon verdict en 0c0cbd4a4",
+  "ecarte_par_mesure": [
+   "CALCUL FAUX (banc : 17 600 ct au centime)",
+   "ISTZEIT ABSENTE comme cause du zero (banc : elle fait payer le plan, 160,00 €)"
+  ],
+  "verdict_par_sujet": "identique pour les cinq : l'une de ces trois — ligne sans minutes, statut non payant, ou ligne de categorie et non `einsatz`. NON DISCRIMINABLE sur les pieces existantes : le contenu brut (Std., statut, als) de l'unique ligne d'octobre n'a jamais ete capture, Lohn le dit lui-meme.",
+  "champ_unique_qui_tranche": "les `Std.`, le statut et la colonne `als` de l'unique ligne d'octobre, plus la presence du texte « Kein Stundensatz hinterlegt … » a l'ecran — une seule lecture sur le panneau deja ouvert",
+  "deux_corrections_posees": [
+   "le MECANISME invoque par Lohn (« aucune Istzeit => einsatzStd=0 ») est faux : `istEinsatz` (lib/lohn.js l.753-761) retombe sur `e.net`, les minutes du PLAN. Sa conclusion tient, son mecanisme non.",
+   "MON propre rapport : l'absence de mention de la phrase du n°138 n'etait pas une preuve de son absence — la recherche du texte etait « actuellement absente du script ». Inference retiree dans fix/A17-NULL-EURO-OCTOBRE.md."
+  ],
+  "correctif_d_ecran": "RETIRE (`git revert 3c627ae95`) : la principale a retire l'ABW et pose « aucun message n'est pose tant que la cause du zero n'est pas lue » ; son message etait en file AVANT mon push. nachweis.js revenu a 1373 lignes, cinq cles i18n retirees, NachweisTab.jsx intact. La mesure reste, dans deux bancs verts.",
+  "bancs": "src/modules/lohn/__tests__/sim5-a17-nachweis-null-euro-im-oktober.test.js (7/7) et sim5-null-ohne-ist-was-wirklich-null-macht.test.js (7/7) — Test Files 2 passed, Tests 14 passed apres le revert",
+  "preuves": "fix/CAUSE-DU-ZERO-SUR-PIECES.md, fix/A17-NULL-EURO-OCTOBRE.md, fix/NULL-OHNE-IST.md, ROUTAGE.jsonl ligne 56"
+ },
+ "provenance_1a1": {
+  "etape": "« Istzeit fehlt » repose en 1:1 — rendu pour le train 4",
+  "branche": "sim5/provenance-1a1, partie de origin/sim5/train-3-compo (a751e1457)",
+  "doctrine": "FERMEE par Wilfrid : sans Istzeit la journee se paie sur le plan, AVEC l'avertissement. Le calcul ne bouge pas d'un centime.",
+  "mon_erreur_corrigee": "3c627ae95 INSERAIT 41 lignes dans NachweisTab.jsx, cite par numero de ligne 202 fois dans docs/AUTOPILOT/VT2609 (159 sur la seule l.309). « REMPLACER, JAMAIS INSERER » valait aussi pour cet ecran ; je n'avais verifie que nachweis.js.",
+  "forme": {
+   "fichier_neuf": "src/modules/lohn/components/IstzeitFehltHinweis.jsx, 61 lignes — le helper et le rendu",
+   "NachweisTab_jsx": "644 -> 644 : import en fin de la ligne 21, composant en fin de la ligne 464",
+   "nachweis_js": "1373 -> 1373 : deux lignes remplacees sur place (l.289, l.330)",
+   "i18n_auto_js": "69022 -> 69027, cinq langues le jour meme, 13265 cles par langue"
+  },
+  "ancres_verifiees_par_leur_acte": "l.309 `data-anker=\"lohn-nachweis-azk\"` et l.617 `data-anker=\"lohn-nachweis-azk-korrektur\"` — inchangees",
+  "rouge_d_abord": "⑧ ⑩ ⑪ ⑫ rouges (8 passed / 12) AVANT la pose ; 19/19 vert apres. Le rouge a d'abord emporte tout le describe : lecture du fichier neuf rendue tolerante pour qu'il redevienne specifique.",
+  "nouveaute_⑫": "le cas ⑫ garde l'invariant du fichier (645 elements, les deux ancres, la forme « en fin de ligne »), pas mon correctif. Les 202 citations ne se gardaient nulle part.",
+  "voisins": "lohn + durchfuehrung + u5-4 : 206 fichiers, 2327 tests, tout vert. n°337 : 25/25 vert sur la base ET avec ma cle (mesure des deux cotes).",
+  "non_joue": "la chaine complete (Gate Sweep, portes, kontrollen) — la chaine finale du train 3 tourne chez la coordination. Aucune classe CSS neuve : `hint`, celle du n°138.",
+  "preuves": "fix/PROVENANCE-1A1.md, evidence/PROVENANCE-1A1/*, ROUTAGE.jsonl derniere ligne"
+ },
+ "ln_garder": {
+  "etape": "(6) « LN garder » — rendu pour le train 4",
+  "aucune_spec_ecrite": "« LN garder » n'apparait nulle part dans docs/ : instruction appliquee telle quelle, mesure d'abord sur a751e1457, puis rouge d'abord.",
+  "ce_qui_existait_deja": "la marque `geplant` et les heures du plan ; la correction par `istEinsatz` des qu'un releve est exploitable ; Wortlaut 514 (avertir, jamais refuser) ; Wortlaut 410/452 (le plan qui bouge apres le depot). 4 cas verts.",
+  "le_trou": "la maison PROMET a l'ecran « Sobald die Sakra die Ist-Zeiten bestaetigt hat, stehen sie im Nachweis. » — et pour une piece DEJA DEPOSEE la promesse ne tient pas : STAND_QUELLE ignore l'arrivee d'un releve (3 sources), et la ligne figee ne porte ni `geplant` ni `marke`. Le LN garde, mais en silence.",
+  "pose": {
+   "src/modules/ln/planzeitStand.js": "neuf, 141 l. — `istNachAblage` et `istNachAblageHinweis`, purs",
+   "src/modules/ln/components/IstNachAblageHinweis.jsx": "neuf, 37 l. — le rendu seul",
+   "src/modules/ln/components/LnwVorbereitung.jsx": "527 -> 527 : l.44 l'import, l.447 le composant, en fin de ligne existante",
+   "src/i18n.auto.js": "69027 -> 69047 : 4 cles x 5 langues, 13269 cles par langue"
+  },
+  "piece_la_plus_forte_du_1a1": "ANKER-LECTEUR-V3-TABLE.json stocke `\"lnw.planzeiten@...LnwVorbereitung.jsx:444\"` — l'ancre porte son NUMERO DE LIGNE dans sa cle. Inserer une ligne perime des entrees de table, en silence. Trouve en verifiant mon ancre neuve (qui, elle, n'est pas a enregistrer : le generateur dit « pas une porte »).",
+  "banc": "sim5-ln-garder-die-planzeiten-die-niemand-nachzog.test.js — 16/16 vert ; rouge d'abord 7 failed | 7 passed ; deux instruments a MOI corriges en route",
+  "voisins": "src/modules/ln au complet + n°337 : 65 fichiers, 1033 tests, tout vert",
+  "a_trancher_et_pas_a_moi": "une 4e source `ist` dans STAND_QUELLE (`src/lib/lnwStand.js`, 0 citation par ligne) serait le remede le plus propre, mais elle est hors de mon mandat et y verser un releve sans sa source ferait dire a l'ecran que le Wochenplan a change — ce serait FAUX.",
+  "preuves": "fix/LN-GARDER.md, evidence/LN-GARDER/*, ROUTAGE.jsonl derniere ligne"
+ },
+ "relecture_tolerance_kraftstoff": {
+  "etape": "relecture de bcdf94f76 (sim5/korrektur-kraftstoff-a8) — LECTURE SEULE, rien corrige",
+  "trouvailles": 7,
+  "le_coeur_est_bon": "une seule valeur, une seule cle de cache, une seule porte ; Verlauf complet (qui/quand/vorher/nachher) ; cinq langues 5/5 ; banc qui REND l'ecran ; refus motive a l'ecran",
+  "le_fait_le_plus_utile": "suite rejouee AU COMMIT : 88 fichiers, 991 tests, tout vert — aucune des sept trouvailles ne rougit nulle part",
+  "liste": [
+   "① 1:1 rompu : VerbrauchWoche.jsx 246->223 (1453 citations), KraftstoffLeitstand.jsx 126->138 (519)",
+   "② l'ecran promet au PRESENT la Freigabe automatique, que le commit lui-meme dit etre le volet SUIVANT — en cinq langues",
+   "③ et pour la poser, une phrase VRAIE a ete supprimee (la ligne au Pruefassistenten du Lohn, verifiee encore vraie)",
+   "④ le scenario enregistre kfv-r3 devient injouable : l'ancre d'ecriture n'existe plus, l'autre est un div en lecture seule",
+   "⑤ le rouge d'abord etait un rouge de CHARGEMENT, et le cas ③ du banc VERROUILLE la phrase fausse de ②",
+   "⑥ le refus qui atteint le toast parle de la Freigabe et non de la tolerance, et il est traduit 0/5 — PREEXISTANT, pas une regression",
+   "⑦ le Verlauf est complet mais `logEreignis` n'est pas protege, contre l'idiome ecrit de la maison"
+  ],
+  "deux_hypotheses_a_moi_refutees": "le repli silencieux sur 20 % pendant le chargement (refute : `bereit` exige regelnQ.isSuccess) ; « → Einstellungen » non traduit (refute : la cle est `Einstellungen`, 5 fois — mon sondage cherchait la mauvaise chaine)",
+  "note_de_contexte": "plausibilitaet.js:27 `toleranzBeleg: 0.1`, figee de fait, MAIS autre comparaison (verse vs prouve) — pas une seconde valeur de la meme regle",
+  "preuves": "fix/RELECTURE-TOLERANCE-KRAFTSTOFF.md, evidence/RELECTURE-TOLERANCE/mesures.txt, ROUTAGE.jsonl derniere ligne"
+ },
+ "schulung_verwaltung_mesuree": {
+  "etape": "Schulung cote Verwaltung — MESURE en lecture seule sur origin/sim5/kampagne (ordre Wilfrid §0 bis, 780b40e76)",
+  "trous": 5,
+  "suite_de_reference": "src/modules/verwaltung : 75 fichiers, 946 tests, tout vert — les cinq trous sont des trous d'EXIGENCE, pas des regressions",
+  "reponses_aux_trois_questions": {
+   "modification": "OUI (s.id -> alt -> fusion -> map), et l'avis part aussi sur une modification",
+   "annulation": "NON — porte distincte schulungLoeschen, et une TROISIEME schulungWiederherstellen. TROIS portes a brancher, pas une.",
+   "cle_dans_schulungsSperren": "oui pour toute Schulung DATEE, jour par jour, deux graphies ramenees a une verite, periode a l'envers refusee, suppression qui demenage en Papierkorb. NON sans date (trou ⑤).",
+   "gruppenschulung_etoile": "OUI, couverte dans QUATRE lecteurs : schulungsSperren l.745, inSchulung l.801 (nominative d'abord, n°425), kommendeSchulungen l.825 (decision 19), et l'avis (ma:* + morceau `alle`)"
+  },
+  "les_cinq_trous": [
+   "① schulungLoeschen ne previent PERSONNE — spure seulement, alors que l'ordre nomme l'annulation",
+   "② schulungWiederherstellen previent dispo:verwaltung, pas l'homme, alors qu'il RE-VERROUILLE ses journees (son propre commentaire le dit)",
+   "③ ni LIEU ni HEURE dans le modele — l'ordre exige « la date, le lieu et l'intitule » ; baustelle est l'imputation du cout, pas un lieu",
+   "④ l'emetteur ne voit JAMAIS si l'avis est parti — melde avale l'erreur et ne rend rien (ici le try/catch est juste, c'est LE RETOUR qui manque)",
+   "⑤ une Schulung SANS DATE s'enregistre depuis l'ecran : aucun verrou, aucun avis, aucun push — mais elle s'affiche et elle coute"
+  ],
+  "deja_la_et_non_compte_comme_trou": "l'avis au MA (creation ET modification, garde de repetition, textTeile, ziel profil) ; le PUSH (pushSpiegeln, notifications/repository.js:1615 et 1640) ; l'ecran qui annonce deja la regle de non-planifiabilite",
+  "trois_hypotheses_a_moi_refutees": "le Mitarbeiter oublie (l'ecran NOMME le cas vide) ; le push manquant (pushSpiegeln) ; la demi-journee (la maison porte une DUREE, pas une heure — le repli « sinon la journee » de l'ordre est exactement le code)",
+  "limite_de_perimetre_dite": "l'exigence (2), la serrure du plan, ne vit pas dans modules/verwaltung mais dans darfEingeplantWerden / abwesenheit / App.jsx / einsatzsteuerung. Je n'affirme pas que toutes les portes d'ecriture du plan passent par la.",
+  "preuves": "fix/SCHULUNG-COTE-VERWALTUNG-MESUREE.md, evidence/SCHULUNG-VERWALTUNG/mesures.txt, ROUTAGE.jsonl derniere ligne"
+ },
+ "stundenprotag_zero": {
+  "etape": "decision deleguee : `stundenProTag: 0` est une saisie, pas une absence — rendu pour le train 4",
+  "le_trou": "nachweis.js l.1183 `+s.stundenProTag || stundenProTag` : `||` ne distingue pas 0 de rien, donc une formation saisie a 0 h/jour se payait 8 h (le defaut de kategorienAusDaten, l.1153)",
+  "ce_n_est_pas_une_ambiguite_de_la_maison": "la PORTE autorise 0 (verwaltung/logic.js:700-701, borne `>= 0`, n°469 « entre RIEN et vingt-quatre heures ») et le MAGASIN distingue vide de zero (verwaltung/repository.js:1798, `null` vs `0`, « saisie = ce que la formation dure, et la paie la suit »). Les deux producteurs tiennent la difference ; le consommateur la perdait.",
+  "le_remede": "le test DU MAGASIN repris tel quel, plus `Number.isFinite` : une seule question posee une fois, et pas un troisieme dialecte de « vide »",
+  "pourquoi_Number_isFinite": "l'ancien `||` etait juste PAR ACCIDENT sur \"\" et sur une saisie non numerique ; un remede naif aurait rendu 0 pour \"\" et NaN pour \"abc\". Les gardes ⑤ et ⑥ etaient VERTES AVANT — c'est ce qu'il fallait prouver.",
+  "interaction_verifiee": "le plancher de 8 h ne peut PAS rattraper une journee UP a 0 h : nachweis.js:640 ne filtre que `art === \"einsatz\"`, et la regle ecrite dit « categories et Buero n'entrent pas ». Aucune division par les heures d'une categorie non plus.",
+  "rouge_d_abord": "① ⑦ ⑧ ⑨ rouges (4 failed | 6 passed), puis 10/10 vert",
+  "le_1a1": "nachweis.js 1373 -> 1373 ; cite 149 fois par ligne dans docs, dont 20 fois la seule l.211 ; cas ⑩ qui relit les trois lignes les plus citees",
+  "aucune_langue": "le correctif change un nombre d'heures, il ne pose aucun texte",
+  "note": "acb92faff (le rapport de Lohn) n'est joignable depuis aucune de mes branches : verifie sur la source primaire, et son constat se confirme mot pour mot",
+  "preuves": "fix/STUNDENPROTAG-ZERO.md, evidence/STUNDENPROTAG-ZERO/rouge-et-vert.txt, ROUTAGE.jsonl derniere ligne",
+  "voisins": "suite voisine REVENUE VERTE apres le commit : src/modules/lohn + verwaltung + durchfuehrung = 285 fichiers, 3333 tests, tout vert. Ce sont les CONSOMMATEURS de kategorienAusDaten et les DEUX PRODUCTEURS du champ. La reserve posee dans a0a535e20 est levee : aucune journee de categorie ailleurs ne comptait sur le 8 h que `||` posait."
+ },
+ "schulung_verwaltung_rendue": {
+  "etape": "decision deleguee : les CINQ trous de ma mesure e8e323d2d, bouches — rendu pour le train 4",
+  "les_cinq_remedes": [
+   "① `schulungAbgesagtNotif` — l'annulation previent enfin l'homme, avec thema, date, lieu et motif",
+   "② `schulungZurueckNotif` — le retour previent l'homme ET LE BUREAU GARDE SON AVIS (je n'ai pas deplace une cloche, j'en ai ajoute une)",
+   "③ champ `ort` FACULTATIF, porte jusqu'a l'avis comme jeton traduisible `{t:\"Ort\"}` ; un lieu vide ne pose RIEN (ni magasin, ni morceau d'avis)",
+   "④ `melde` rend `{ok, grund}` — ou `null` quand il n'y avait rien a envoyer ; les TROIS portes le remontent ; l'ecran le dit",
+   "⑤ `schulungFehler` refuse une Schulung sans date, et le motif DIT LA CONSEQUENCE au lieu de reciter la regle"
+  ],
+  "le_1a1_mesure_contre_la_base": "repository.js 3900 -> 3900 (2605 citations), VerwaltungBereich.jsx 3113 -> 3113 (6291), logic.js 1472 -> 1472 (85), notifications/ereignisse.js 2081 -> 2081 (67) et ZERO ligne de diff. numstat : 10/10, 4/4, 1/1 — autant d'ajoutees que de retirees = remplacement sur place. Le neuf vit dans schulungAvis.js (119 l.) et SchulungOrtFeld.jsx (32 l.). Cas ⑫ : il MESURE les quatre nombres.",
+  "pourquoi_une_enveloppe_et_pas_une_reecriture": "`schulungAngekuendigtMitOrt` enveloppe `schulungAngekuendigtNotif` : l'annonce existante garde son texte, son `an`, son `typ` et ses 67 citations ; le lieu s'ajoute en morceaux derriere.",
+  "ecrit_mais_pas_previenu": "a l'echec de la cloche L'ECRITURE TIENT (cas ⑦) et l'ecran dit « ⚠ Schulung gespeichert — Hinweis an den Mitarbeiter ist nicht rausgegangen » au niveau `warn` et NON `err` : la Schulung EST ecrite. Pas d'avis rendu (rappel idempotent `clientRequestId`) = rien a dire, le `✓` reste.",
+  "non_construit_et_ecrit": "L'HEURE d'une Schulung : trouvee manquante par ma mesure, mais l'ordre nomme « la date, le lieu et l'intitule » — pas l'heure. Trou laisse OUVERT ET ECRIT (§2 et §8 du document), pas referme en silence. La serrure du plan reste hors perimetre, comme deja dit.",
+  "les_cinq_fixtures_datees": "3 rouges, 5 lignes, 3 fichiers : agenten-axe-r07-a11:53 (nomme le COUT NEGATIF, que mon refus de date devancait), logic.test.js:259 et :261, repository.test.js:118 et :120. Ajouter une date n'affaiblit aucune assertion : elle la rend ATTEIGNABLE, et mes cas ⑨ ⑩ prouvent le refus. Chaque ligne porte un commentaire date. Mon grep en craignait une dizaine ; la mesure en a trouve cinq.",
+  "ce_que_j_ai_casse_et_qui_etait_de_moi": "MON BANC FUYAIT : `notifications/repository.js` garde son backend demo dans un `let demoStore` de MODULE (l.71), hors de MEM — les avis d'un cas comptaient dans le suivant (3 annulations pour 1, 4 annonces pour 1). La maison exporte `_resetDemo()` pour cela ; mon beforeEach ne l'appelait pas. Plus deux rouges de forme : un `\\n` qui avait ajoute une ligne a repository.js, et ma correction de ce `\\n` qui a echoue sur sa propre assertion (`.strip()` compare a une chaine non strippee). Attrapes en comparant `wc -l` A LA BASE.",
+  "une_hypothese_a_moi_refutee": "`\"Thema ist Pflicht\"`, le motif VOISIN du mien dans la meme fonction, n'est traduit 0 FOIS SUR 5. Trou anterieur a ce lot, non bouche ici, mais ecrit pour qui prendra l'i18n.",
+  "i18n": "i18n.auto.js 69046 -> 69071 (+25, 0 retiree), 13274 cles dans chacune des cinq langues. « Ort » etait deja 5/5. Cas ⑬.",
+  "banc": "sim5-schulung-avis-ort-und-datum.test.js — 14/14 vert. Rouge d'abord 10/3, les 3 verts etant les ACQUIS (⑩ ⑪ ⑫). Cas ⑭ : le cablage de l'ecran, et il dit lui-meme qu'il prouve le cablage et pas le pixel.",
+  "voisins": "src/modules/verwaltung : 80 fichiers, 1018 tests, TOUT VERT. RESERVE : la suite complete tourne au moment du commit ; son resultat sera rapporte dans un commit suivant, vert ou rouge.",
+  "preuves": "fix/SCHULUNG-VERWALTUNG-RENDUE.md, evidence/SCHULUNG-RENDUE/mesures.txt, ROUTAGE.jsonl derniere ligne"
+ },
+ "kraftstoff_reprise_relue": {
+  "etape": "reprise 4743e0e79 relue en lecture seule : 4 de mes 7 points tenus, 3 non tenus",
+  "tenus": "② la promesse au present est devenue vraie (korrekturBrauchtHand lit LA MEME valeur ; dans la tolerance, pas de geste de plus ; hors tolerance, une main) ; ③ la phrase vraie est revenue (VerbrauchWoche.jsx:104) ; ⑤ resolu par ② — le banc ne verrouille plus un mensonge ; ⑦ le Verlauf est best-effort, avec la reference ln/repository.js:34 que je citais",
+  "non_tenus": "① le 1:1 ; ④ le scenario enregistre ; ⑥ le motif de refus 0/5 (preexistant, imputation inchangee)",
+  "le_fait_le_plus_utile": "« restaure 1:1 (246/246) » est vrai de la LONGUEUR et faux des NUMEROS DE LIGNE : 5 entrees de table d'ancres decalees (631 citations) + 1 ancre disparue (131) = 762. Les deux hunks de VerbrauchWoche se compensent en NOMBRE (+8 l.71, -8 l.89) et deplacent quand meme ce qui est entre eux. KraftstoffLeitstand 126 -> 138 -> 139 : UNE LIGNE PIRE qu'au commit relu.",
+  "leur_position_que_je_soutiens": "ils refusent le padding — « fabriquer un remplacement en supprimant du code existant aurait casse la fonctionnalite ou rendu le code obscur ». C'est juste. Le remede pour un fichier qui doit GRANDIR n'est pas le coussin : c'est la table d'ancres mise a jour, par l'outil.",
+  "un_nombre_contredit": "ils ecrivent KraftstoffAnfrage.jsx « 910 -> 959 » : mesure 925 / 925 / 959 / 967, aucune paire ne donne cela. bcdf94f76 NE TOUCHAIT PAS ce fichier, il etait donc CORRECTEMENT hors de mes 7 points ; mais le commit « 1:1 rendue » lui ajoute 8 lignes, sur le fichier LE PLUS CITE des trois (1117 citations, l.471 x164).",
+  "une_erreur_de_moi_ecrite": "ma premiere requete sur le motif de refus cherchait la chaine AVEC un point final que la source ne porte pas : 0/5 pour la mauvaise raison. Refait sur la chaine exacte, le 0/5 se confirme — mais il ne se confirmait pas quand je l'ai cru. 2e fois dans ce dossier ; la 1re etait une fausse trouvaille.",
+  "lecture_seule": "git show sur leur branche, SANS la sortir. Leur suite non rejouee, et je le dis.",
+  "preuves": "fix/RELECTURE-TOLERANCE-KRAFTSTOFF-REPRISE.md, evidence/KRAFTSTOFF-REPRISE/mesures.txt, ROUTAGE.jsonl derniere ligne"
+ },
+ "suite_complete_six_rouges": {
+  "etape": "la suite COMPLETE jouee a c010089bc : six rouges, chacun tranche par contrefactuel sur c042973c0",
+  "de_moi_et_corrige": "audit-schirm-rendu ⑨ : trois ecrans muets A MOI jamais declares — IstzeitFehltHinweis (456df84a0), IstNachAblageHinweis (f6ab31974) et SchulungOrtFeld. POUSSES SANS QUE JE VOIE LE ROUGE : ce banc vit hors du perimetre que chaque lot rejouait. Nommes avec leur raison, 188/188. Les onze lignes citees du fichier sont identiques a l'octet pres.",
+  "de_moi_mais_a_la_chaine": "lauf4/liens.test.js ⑧ : deux liens inter-modules NEUFS (schulungLoeschen -> kv:state:notifv2, tabelle:notifications), voulus par l'ordre. L'artefact est « fonction de l'arbre entier et non du lot : la chaine tourne une fois par train, chez le poseur ». Non reecrit — mais PROUVE : le recalcul EN MEMOIRE montre qu'un geste existant ouvre les CINQ liens, donc la prochaine course passe au vert.",
+  "pas_de_moi": "leser-anker-poser ⑬, m4-rejeu-des-presumes, wortlaut-507, agenten-11-09-rezepte : rouges sur la base aussi. Mon effet exact sur ⑬ est dit quand meme : +1 ancre de production (2364 -> 2365).",
+  "deux_erreurs_de_mesure_de_moi": "(a) +2 ancres annoncees au lieu de +1 : avec `grep -rh` le filtre `__tests__` s'appliquait au texte et non au chemin. (b) le message de ⑨ annoncait « vingt-cinq » pour 33 entrees — corrige, avec la raison sur place.",
+  "la_course_n_a_rendu_aucun_total": "ARRETEE par moi pour liberer le pas delegue : elle n'a jamais imprime son `Test Files` final, et je n'affirme AUCUN total vert. Ses artefacts a moitie ecrits ont ete RENDUS a l'etat de 90292ae48 plutot que gardes.",
+  "preuves": "fix/SUITE-COMPLETE-SIX-ROUGES.md, ROUTAGE.jsonl"
+ },
+ "schulung_suites_lot_c": {
+  "etape": "les quatre suites de la relecture du lot C (62de2be1a) : ①②④⑤ — rendu 06e30e0db",
+  "⑤_une_correction_de_MOI": "ma garde de date etait TROP STRICTE : « Als bezahlt markieren » renvoie `{...s}` d'un ancien sans date, et je le refusais. Le lot C a raison. Defaut que MON PROPRE BANC ne pouvait pas voir : il creait tout PAR LA PORTE, donc tout avec une date. Regle : la date est exigee du NEUF ou quand von/bis/datum CHANGENT — effacer EST un changement, donc refuse.",
+  "la_paire_⑥+⑦": "elle epingle la regle ; un seul des deux se satisferait d'une regle fausse. Et ⑦ etait VERT AVANT le correctif, pour la mauvaise raison : ecrit comme tel dans le banc, ④ aussi.",
+  "①_l_ecran_aux_quatre_endroits": "l.1529 (deja), l.1553+1557, l.1683, l.1721 — chacun 1:1 ; les trois derniers JETAIENT le retour. Le mot est ecrit UNE FOIS (`avisWeg`, `AVIS_WEG_TEXT`) au lieu de quatre copies (n°275).",
+  "RueckwegKnopf_pas_touche": "choix MESURE : cite 18 fois (19 depuis que mon dossier le cite, et je le dis), utilise par le SEUL VerwaltungBereich (donc l'etendre serait permis), MAIS les toasts S'EMPILENT (App.jsx:1210) — donc l'appelant peut dire l'avis tombe sans changer son contrat. ZERO ligne de diff, mieux qu'un 1:1. `warn` et jamais `err`.",
+  "②_le_plat_porte_le_lieu": "le plat sert au push et aux exports, les morceaux a la cloche. L'annonce le portait dans les deux ; l'annulation et le retour seulement dans les morceaux. Trois formes mesurees, aucun separateur orphelin.",
+  "④_la_liste": "le lieu DANS la cellule de la date — pas de colonne neuve : la maison l'a deja tranche (« S23 — une huitieme colonne ne tiendrait pas dans 360 px »).",
+  "③": "acceptee telle quelle, et ce tour n'ajoute AUCUNE ligne d'i18n : zero diff.",
+  "le_1a1": "3900/1472/3113 inchanges ; RueckwegKnopf.jsx et notifications/ereignisse.js a ZERO diff. Cas ⑪.",
+  "trois_assertions_a_moi_perimees": "elles visaient une FORME que mon correctif a amelioree. Realignees sur l'ACTE, avec contre-assertions, et chacune rougit encore si le retour etait jete, si l'avertissement passait en `err` ou si l'ecran se taisait.",
+  "rouge_d_abord": "6 echecs / 5 reussites, puis 11/11 — 25/25 avec le banc du 1er tour",
+  "voisins": "verwaltung 81/1029 VERT ; notifications + lohn + ln 272/3331 VERT",
+  "preuves": "fix/SCHULUNG-SUITES-LOT-C.md, evidence/SCHULUNG-LOT-C/mesures.txt"
+ },
+ "schulung_trois_trouvailles_lot_c": {
+  "SUR_CONSIGNE_DE_L_UTILISATEUR": "L'utilisateur a dit « les deux » : corriger les deux rouges non tranches ET batir les 3 trouvailles. Sa consigne prime sur le GEL, qui venait d'une session Claude et non de lui. Contre-ordre recu APRES coup : les 3 trouvailles vont au train 5, sur un autre compte. Je pousse donc ce qui est vert et je m'arrete.",
+  "I_LES_DEUX_ROUGES_SONT_DE_MOI_ET_LE_CONTREFACTUEL_LE_DIT": "Mon dossier precedent ecrivait « je n'ai PAS joue leur contrefactuel ». Il est joue : a c042973c0 (sans mon lot) 9/9 VERT ; chez moi 2 echecs / 7. Mon « indice serieux » etait juste, mais ce n'etait qu'un indice — c'est maintenant une CAUSE MESUREE.",
+  "I_LA_CAUSE_ET_SURTOUT_CE_QU_ELLE_N_ETAIT_PAS": "J'ai d'abord cru que le Gate Sweep NE VOYAIT PAS ma cloche. FAUX, refute en jouant `balayen` directement : schulungLoeschen NOTIFICATION gruen l.1931. Le banc compare DEUX ARTEFACTS COMMITES : `soll` vient de gate-sweep.json (qui dit bien gruen, l'outil l'avait ecrit, c010089bc l'a commite) et `ist` vient des FICHIERS DE JOUR du Drehbuch, qui disaient encore `ohne`. C'etait le fichier de jour qui etait EN RETARD SUR LE CODE, pas le code qui etait faux.",
+  "I_LE_REMEDE_EST_L_OUTIL_JAMAIS_LA_MAIN": "kontrollen.mjs a un mode d'ecriture (sans --pruefen). Joue d'abord en lecture seule pour mesurer l'etendue — « 1 fichier(s) a regenerer », un seul jour, 2026-11-27 — puis pour de vrai. Banc 9/9. AUCUN de ces JSON n'a ete edite a la main.",
+  "I_ET_L_OUTIL_A_NOMME_UN_RESTE_QUE_J_AI_COMBLE": "Son fichier regenere portait « FAKTEN n'a pas de `glocke` pour cette porte : a completer ». Mesure AVANT d'agir : glockeManquante valait 1 sur la base et 2 chez moi — l'un des deux etait donc bien le mien. Clef posee dans la fiche de schulungLoeschen, idiome des fiches voisines, destinataire LU dans la fiche et non devine (eingabe.id = vt2609-up-m02-2026-12-01, l'ancienne attente nommait « les cloches de m02 ») -> ma:m02, konto p-vt2609-m02. Apres : glockeManquante revient a 1, le PREEXISTANT, pas le mien. kontrollen.mjs 1999 -> 1999 (la clef tient dans la ligne FAKTEN existante).",
+  "II_1_AVIS_WEG_TEXT_N_EST_PLUS_MOISSONNE_ET_LE_DEFAUT_EST_DE_MOI": "Le plus instructif des trois. En remplacant le litteral par la constante j'ai supprime quatre copies d'une meme phrase — ET je l'ai rendue INVISIBLE au moissonneur d'i18n, qui lit des litteraux et voit desormais un Identifier. LE GAIN ET LE COUT ETAIENT DANS LE MEME GESTE, et je n'avais vu que le gain. La clause ⑫ lit LA CONSTANTE ELLE-MEME, importee du module : une clause qui recopierait le litteral garderait l'ANCIENNE phrase. ELLE ETAIT VERTE DES SON ECRITURE, et je le dis : c'est une GARDE, pas un correctif ; sa valeur est entierement dans l'avenir.",
+  "II_1_UNE_ERREUR_DE_MESURE_DE_MOI": "Ma premiere passe d'evidence a compte la phrase dans src/i18n.js : 0 occurrence. CE N'EST PAS LE FICHIER DES TRADUCTIONS — elles vivent dans src/i18n.auto.js, ou la phrase est bien 5 fois, et absente de la base. Le zero etait a moi, pas au depot, et il aurait fait ecrire une fausse alarme dans le dossier. i18n.auto.js 69046 -> 69071 : les +25 sont celles du PREMIER tour ; ce tour n'en ajoute aucune.",
+  "II_2_LA_DATE_DES_QUE_QUOI_QUE_CE_SOIT_D_AUTRE_QUE_BEZAHLT_CHANGE": "Le lot C a raffine ma regle une SECONDE fois : editer une piece incomplete est l'occasion de la completer ; la marquer payee ne l'est pas. ET MA PREMIERE IMPLEMENTATION AVAIT UN TROU, trouve par ma propre mesure : j'avais compare les clefs d'`alt` SEUL — or un ancien enregistrement NE PORTE PAS un champ ajoute depuis, donc AJOUTER un notiz, un baustelle, ou un `ort` n'etait PAS vu. C'est exactement le cas vivant : les anciennes Schulungen ne portent pas `ort`, que j'ai ajoute hier. Corrige par l'UNION des clefs des deux cotes.",
+  "II_2_L_AUTORITE_DE_nichtInhalt_ET_POURQUOI_JE_M_EN_MEFIAIS": "bezahlt = l'exemption elle-meme ; id/clientRequestId/avis = identite et transport ; maName/maFehlt/status/tage = l'ENRICHISSEMENT D'ECRAN. Et cette liste a une AUTORITE MESUREE (cas ⑮bis) : les quatre clefs d'ecran sont exactement celles que schulungenAngereichert pose — src/modules/verwaltung/LOGIC.js:869-882, et NON repository.js, que ma premiere passe d'evidence avait interroge par erreur. Une liste de champs est une seconde autorite et je m'en mefie depuis la tolerance Kraftstoff ; la parade n'est pas de l'eviter mais de la BRANCHER sur une autorite reelle et de la mesurer.",
+  "II_3_LE_PAPIERKORB_L_AVERTISSEMENT_VIENT_APRES_LE_MOT_DE_SUCCES": "Je l'avais mis AVANT, dans l'appelant, pour ne pas toucher RueckwegKnopf. Le lot C a raison : un avertissement qui PRECEDE le succes se lit comme un echec. J'avais ecrit dans mon propre dossier que ne pas toucher le composant etait « mieux qu'un 1:1 » — vrai pour les LIGNES, FAUX pour l'ORDRE DES MOTS A L'ECRAN, et la vraie mesure etait celle que je n'avais pas faite. RueckwegKnopf retient donc ce que onGrund lui REND : 2 lignes remplacees, 76 -> 76, aucun de ses 18 renvois ne bouge.",
+  "II_3_ET_MA_PREMIERE_VERSION_DE_CE_GESTE_ETAIT_UN_DEFAUT_LARGE": "J'avais ecrit `if (nachher)`. CE BOUTON SERT DIX AUTRES APPELS DU MEME ECRAN, et j'ai mesure ce que rendent les portes derriere eux : dokumentWiederherstellen l.1074, dokumentTypWiederherstellen l.745, kostenWiederherstellen l.2977, psaArtikelWiederherstellen l.3130, psaBestellungWiederherstellen l.3353 -> `return neu` ; dokumentEndgueltigLoeschen l.1020 et dokumentTypEndgueltigLoeschen l.770 -> `{ id, endgueltig: true, … }` ; psaLieferungStornieren l.3250 -> la Bestellung trouvee ; urlaubVorlageEntfernen l.2457 -> `{ entfernt: true, … }`. TOUTES rendent un OBJET TRUTHY : chacun des dix autres retours du Papierkorb se mettait a crier « ⚠ [object Object] » APRES UN GESTE REUSSI — dix ecrans abimes pour en reparer un. Contrat resserre : `typeof nachher === \"string\" && nachher`. Un libelle, ou rien.",
+  "II_3_POURQUOI_MON_BANC_NE_POUVAIT_PAS_LE_VOIR_ET_LA_LIMITE_DE_LA_GARDE": "Il n'eprouve que l'appel de la Schulung. Et je dis la limite de la clause ⑰ : la maison n'a NI jsdom NI testing-library, le clic n'est pas jouable, c'est donc le TEXTE du composant qui est relu — comme le font deja ⑦ et ⑮, et une clause de rendu ne pourrait pas cliquer non plus (renderToStaticMarkup, banc agenten-bau7). Ce qui EST mesure pour de vrai, c'est le FAIT qui rendait `if (nachher)` dangereux : le retour brut d'une porte est bien un objet truthy. Contrefactuel : sans le correctif 1 echec / 17 verts ; avec, 18/18.",
+  "UNE_ASSERTION_DE_MOI_QUE_MA_PROPRE_PROSE_FAISAIT_ROUGIR": "Ma contre-assertion interdisait /if\\s*\\(\\s*nachher\\s*\\)/, et le commentaire de la ligne NOMME `if (nachher)` pour dire que c'etait un defaut : ma phrase passait pour du code. Reancree sur l'ACTE — le `if` SUIVI de l'appel au toast. SECONDE FOIS dans ce lot qu'une assertion de moi visait la prose au lieu du geste.",
+  "UN_COMMENTAIRE_PERIME_DE_MOI_CORRIGE": "Le bloc du cas ⑮ disait encore « aucune seconde liste de champs n'a ete ecrite ». Une liste A ete ecrite depuis (nichtInhalt), precisement parce que parcourir les clefs d'`alt` seul laissait passer un champ AJOUTE. Le commentaire disait le CONTRAIRE de son propre code, et ⑮bis existe pour ce prix-la.",
+  "le_1a1_mesure_contre_la_base_c042973c0": "repository.js 3900 -> 3900, logic.js 1472 -> 1472, VerwaltungBereich.jsx 3113 -> 3113, RueckwegKnopf.jsx 76 -> 76, notifications/ereignisse.js 2081 -> 2081, scripts/v10/lauf4/kontrollen.mjs 1999 -> 1999. AUCUNE ligne d'i18n dans ce tour.",
+  "rouge_d_abord_les_deux_fois": "artefacts : 2/9 puis 9/9. Trouvailles : 3 rouges / 13 verts puis 32/32 (31 + la clause ⑰, elle-meme rouge d'abord).",
+  "bancs": "les deux bancs Schulung 32/32 ; kontrollen.test.js + audit-schirm-rendu.test.js 197/197 ; src/modules/verwaltung 81 fichiers / 1036 tests VERTS.",
+  "voisins": "notifications + lohn + ln : la course a balaye 272 fichiers / 3331 tests, tous VERTS, sortie 0. JE NE L'APPELLE PAS LA SUITE COMPLETE : la base en compte 285, et les rouges preexistants que j'ai nommes vivent dans les fichiers qui manquent a ce compte.",
+  "reste_ouvert_et_pas_a_moi": "glockeManquante: 1 (preexistant) ; les 4 rouges preexistants (leser-anker-poser, m4-rejeu, wortlaut-507, agenten-11-09-rezepte) ; liens.test.js ⑧ prouve absorbable par la chaine du train ; les 3 trouvailles Kraftstoff non retenues ; le zero d'octobre A17 ; « Thema ist Pflicht » traduit 0/5 ; L'HEURE d'une Schulung, commandee et jamais nommee.",
+  "interdits_tenus": "aucun rouge masque, aucun timeout hausse, aucun compte staging, aucun navigateur, aucun deploiement, jamais la production, jamais le coffre, aucune dependance ajoutee, jamais scripts/v10/* avec --help. Les trois JSON de diagnose restent ecrits PAR L'OUTIL SEUL.",
+  "statut": "RENDU — branche sim5/provenance-1a1",
+  "preuves": "fix/SCHULUNG-TROIS-TROUVAILLES-LOT-C.md, evidence/SCHULUNG-LOT-C-TROUVAILLES/mesures.txt"
+ }
 }

@@ -57,8 +57,8 @@ export default function RueckwegKnopf({
     if (!a || !a.ok) return;
     setBusy(true);
     try {
-      await onGrund((a.text || "").trim());
-      toast && toast(tt(erfolg));
+      const nachher = await onGrund((a.text || "").trim()); // 23.10 (lot C ③) : ce que l'appelant REND est retenu. Il ne crie plus lui-meme son avertissement AVANT le mot de succes.
+      toast && toast(tt(erfolg)); if (typeof nachher === "string" && nachher) toast && toast("⚠ " + tt(nachher), "warn"); // …il vient APRES, comme pour l'annulation : le geste A EU LIEU, seule la cloche est tombee. Les toasts s'empilent (App.jsx:1210), donc les deux se voient. // 23.10, CORRECTION DE MOI : `if (nachher)` seul etait un DEFAUT. Les NEUF autres portes derriere ce bouton rendent un OBJET truthy (`return neu`, `return { id, endgueltig: true }`…) : chacun des dix autres `onGrund=` de l'ecran se mettait a crier « ⚠ [object Object] ». Le contrat est donc etroit — UN LIBELLE, ou rien.
     } catch (e) {
       // Le message de la porte, mot pour mot : « Monat 2026-08 ist
       // abgeschlossen — erst den Monat wieder öffnen » nomme LE mois.
