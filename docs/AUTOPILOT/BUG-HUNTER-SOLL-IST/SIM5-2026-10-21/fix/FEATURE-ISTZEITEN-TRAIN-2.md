@@ -693,6 +693,44 @@ ORDRE 2 (4e tour, 03 h 58) : toujours aucun verdict — le créneau Lohn de
 deux scripts prêts en attendant la saisie S1-ma de la journée 9 h 30.
 Réarmé (5e tour, 05 h 00 UTC), rien poussé pour l'ordre 2.
 
+## Relecture adverse O6 : étendues + Monatssperre (pas du 04 h 02) — portes ① ② ③
+
+**Question 1 — chaque geste demande-t-il TOUS les mois qu'il touche ?** OUI,
+aux trois portes, et la seule imprécision est dans le sens SÛR (sur-demande,
+jamais un manquant) :
+- ① `tagSetzenMonate` : la branche « borné à la veille » demande l'étendue
+  du jour cliqué à l'ancienne fin (`setzeSpanne`, plafond 600 mois) ; la
+  branche « premier jour » (une seule nuit part) reste aux bornes + le
+  lendemain — son sur-appel (le mois de l'ancien bis) est nommé par O6
+  lui-même ; fin ouverte arrêtée au mois courant (`heuteMonat()`, `jetzt`
+  injectable), le dernier qu'un verrou puisse fermer. Passages de mois
+  tenus : veille au 1er du mois → mois précédent nommé ; lendemain au 31 →
+  mois suivant nommé.
+- ② `belegungPatchMonate` : par borne touchée ET changée, l'étendue entre
+  l'ancienne et la nouvelle position (`setzeSpanneZwischen`, les deux sens),
+  ce qui égale exactement les nuits retirées OU nées de ce côté ; une borne
+  absente = le présent (fermer ou ouvrir une fin ouverte déplace les nuits
+  jusqu'à maintenant) ; un saut complet du séjour (deux bornes) couvre tout
+  l'intervalle ; un patch sans date ne demande rien (mot du train 4 repris).
+- ③ `auszugMonate` : étendue entre la fin écrite et l'ancienne fin (les
+  deux sens — allonger fait naître des nuits), fin ouverte → présent ; les
+  deux bornes restent nommées, aucun ancien appel perdu.
+
+**Question 2 — les fichiers cités par ligne restent-ils 1:1 ?** OUI :
+repository.js 2271 → 2271 aux DEUX commits, tous les hunks 1:1 (7→7,
+15→15, 8→8) ; monatsTore.js (le porteur de la croissance, +185) n'est cité
+par ligne NULLE PART (vérifié docs/scripts/src) ; le site d'appel :525 non
+touché par ①. Lignes citées dans les zones remplacées : 44/454/460/684/687/
+689 — toutes de position intacte ; UNE seule change de CONTENU :
+- **T1 (note, 0 décalage)** : repository.js:454 (ancien
+  `if (nb.von) monate.add(...)`, devenu une ligne de commentaire du bloc
+  remplacé 1:1) — ses seuls citeurs sont deux cartes HTML FIGÉES du 05.09
+  (ABBILDUNG), aucun banc vivant ; ces cartes étaient déjà périmées.
+
+**Istzeiten : relecture O6 — 1 trouvaille (note : le contenu de
+repository.js:454 change sous deux cartes HTML figées ; 0 décalage). Les
+mois : COMPLETS aux trois portes, l'erreur ne peut être que sur-demande.**
+
 ## Garde du départ
 
 La règle Uhrzeit (volet 5, 6772dc9c9) change le barème des re-confirmations :
