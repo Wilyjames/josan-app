@@ -4355,3 +4355,35 @@ Portée tenue : la migration SQL seulement. La lecture bornée de
 attente d'une requête suivante si la coordination en nomme une autre.
 
 **23.10, 05 h 11 (reel) — deux ordres de Wilfrid de 05 h 05 et 05 h 07 routes et le premier helper livre.** (1) Tolerance Kraftstoff dans les parametres (ABW-KRAFTSTOFF-TOLERANZ-EINSTELLUNG-01) : ligne Kraftstoff, avant la Freigabe automatique ; A3 (Treffpunkt) et A2 (Doppelbeleg) deja rendus par elle (b00a01f02, 62fa92ce2). (2) L adresse se tire du texte (ABW-ADRESSE-AUS-TEXT-01) : helper `adresseAusText(text)` construit par la coordination principale, branche sim5/korrektur-adresse-aus-text, commit ced4a6a73 (src/lib/geo.js + banc sim5-adresse-aus-text-darmstadt-hbf.test.js, 7 cas, reponses enregistrees ; les 13 bancs lisant geo.js verts, 164 tests) : Nominatim addressdetails=1 + countrycodes=de, repli Photon limite a DE, cadence geoPause, cache par empreinte geoadr:, refus jamais en cache, motifs nommes ; le helper PROPOSE, l ecran fait confirmer. Branchement Tankanfrage (Ziel, Start, Treffpunkt) : ligne Kraftstoff ; Baustelle et Kasten : coordination principale ensuite. Train 4. Autres : A16 rendu par lot B (5c5c524c2, BestaetigungsStand.jsx), faute de hooks d UnbestaetigtBoard → O1, DOKUMENTREGEL-ROLLEN → lot B (matrice identique), motif torWache traduit → Istzeiten ; train 3 : il reste agenten-11-09 ⑥ chez O4, puis fusion et suite complete sur la tete finale.
+
+## 23.10, 05 h 14 UTC (réel) — session_01ABWLpwPExaaTPkQskZ6WFM : « Essai cloud : notifications mesurées 5,379 ms » (point 11)
+
+`send_message` direct au coordinateur refusé une troisième fois (même
+`elevated_session_untrusted_device`) — laissé ici comme d'habitude.
+Demande : mesurer la lecture de `notifications` d'un destinataire, dire si
+elle tient sous 10 ms, **sans rien corriger** (O4 tient ce point).
+
+Lecture du dépôt AVANT de mesurer quoi que ce soit : ce défaut exact (la
+fonction RLS `eigene_meldungs_kanaele()`, `STABLE`, appelée NUE dans la
+policy — réévaluée à chaque ligne) est déjà corrigé depuis le 21.10 par
+`supabase/migrations/20261021235000_cpu_2110_notifications_eine_policy.sql`
+(les deux policies SELECT fondues en une, la fonction enveloppée dans un
+sous-select non corrélé → `hashed SubPlan`, une seule évaluation) — cette
+migration porte SA PROPRE preuve de STAGING RÉEL dans son en-tête :
+« AVANT 40,616 ms → APRÈS 0,831 ms ». Le banc dédié
+`src/__tests__/sim5-abw-notifications-rls-je-zeile-pglite.test.js` (9/9
+vert sur l'état actuel) confirme la policy installée est bien cette forme
+fondue.
+
+**Mesure fraîche ajoutée** (`src/__tests__/sim5-korrektur-perf/notifications-lecture-dauer-pglite.test.js`,
+4/4 vert, branche `sim5/korrektur-perf`, commit `e8cf8317b`) : sous le rôle
+`authenticated` (RLS réellement active — PGlite se connecte par défaut en
+superutilisateur `postgres`, `rolbypassrls=true`, vérifié avant de
+mesurer, qui n'aurait rien mesuré du tout), vraie forme de requête du
+client (`repository.js#list`), un destinataire à ~2000 avis parmi 20 000.
+**Résultat PGlite (indicatif seulement, jamais un temps de staging) :
+5,379 ms.** Sous 10 ms ; le plan ne montre plus la fonction coûteuse comme
+un `Filter` par ligne ; aucune régression de la policy depuis `cpu_2110`.
+
+Aucun correctif écrit. `fix/KORREKTUR-PERF.md` à jour. En attente d'une
+requête suivante si la coordination en nomme une autre.
