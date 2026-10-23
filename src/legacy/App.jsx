@@ -374,7 +374,7 @@ import { hinweisSetzen as zusatzHinweisSetzen,
 // lien de carte très long. Une seule règle décide ce qui s'affiche et où mène
 // le bouton Route, pour les six écrans qui le montrent.
 import { treffpunktTeile, treffpunktRoute, treffpunktLinkLabel } from "../lib/treffpunkt.js";
-import { planungRepository, planBasisUebernehmen, istRechtRefus } from "../data/repositories/planung.js";
+import { planungRepository, planBasisUebernehmen, istRechtRefus } from "../data/repositories/planung.js"; import PlanSpeicherWartet from "../components/PlanSpeicherWartet.jsx";
 import { maPasst } from "../lib/maSuche.js";
 import { queryClient } from "../data/queryClient.js";
 import { useQuery } from "@tanstack/react-query";
@@ -3048,7 +3048,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
       <img className="boot-logo" src="/logo.png" alt="Josan Cockpit"/>
       <div className="boot-mark"><b>JOSAN</b><i>COCKPIT</i></div>
       <div className="boot-bar"><span/></div>
-      <div className="boot-sub">{tt("wird geladen")}</div>
+      <div className="boot-sub">{tt("wird geladen")}</div><PlanSpeicherWartet/>
     </div></div>;
 
   // Wortlaut 42 : quand la démo globale est branchée, TOUT LE MONDE le voit.

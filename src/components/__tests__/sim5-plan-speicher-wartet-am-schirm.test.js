@@ -33,8 +33,8 @@ vi.mock("../../supabase.js", () => ({
   },
 }));
 
-import PlanSpeicherWartet, { planSpeicherBeobachten, planSpeicherZustand, _planSpeicherZuruecksetzen }
-  from "../PlanSpeicherWartet.jsx";
+import PlanSpeicherWartet from "../PlanSpeicherWartet.jsx";
+import { planSpeicherBeobachten, planSpeicherZustand, _planSpeicherZuruecksetzen } from "../../lib/planSpeicherWarten.js";
 import { setDemo } from "../../lib/storage.js";
 
 const TABELLEN = { data: { value: { planung: "tables" } }, error: null };
