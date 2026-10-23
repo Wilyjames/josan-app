@@ -4405,3 +4405,44 @@ transaction si besoin. Banc mis à jour avec le nouveau nom ; la clause
 « rejouable deux fois » porte maintenant sur ce que le lanceur jouera
 vraiment. 14/14 vert sur les trois fichiers du dossier
 (`sim5-korrektur-perf/`). `fix/KORREKTUR-PERF.md` à jour.
+
+## 23.10, 03 h 26 UTC (réel) — Fuhrpark : créneau rendu
+
+Tour ouvert par le coordinateur (« À TOI »), joué sur la tête posée du
+train 2. `build_servi` lu en premier, les deux fois : **`index-6_SYAMZ3.js`**
+— CONFORME. Mandat (liste de `65c9c2549`) : rejouer A12, ABW-FUHRPARK-02,
+ABW-FUHRPARK-03 sur le nouveau build. Deux connexions courtes (scripts
+`chap11-creneau-relais.mjs` puis `chap11-creneau-relais-2.mjs`), règle
+sujet-du-jeu appliquée (aucun sujet hors Alice/Benoit/Cem/Daria
+Muster/Elena Beispiel touché — ces trois mesures sont en lecture seule
+pure, aucune écriture tentée).
+
+**A12** (champ « Fahrer » au dépôt papier) : formulaire ouvert sur
+AB-VT 2608 (Fahrzeugpostfach) — champ TOUJOURS ABSENT. Capture
+élément-scopée seulement (jamais `fullPage`, correction de l'incident du
+tour précédent vérifiée en place), relue avant commit : propre, aucun nom
+hors des cinq employés du jeu.
+
+**ABW-FUHRPARK-03** : `/fzzuord` relu, SIM5-VA porte toujours « NIEMAND
+ZUGEORDNET ». Inchangé par rapport au tour précédent — cohérent, la ligne
+`App.jsx:20415` (routée à O1) n'était pas donnée comme posée.
+
+**ABW-FUHRPARK-02** : sonde géométrique pure (aucune écriture) sur le
+volet Übernahme de SIM5-VC — `overflowRisk=533px`, chiffres identiques au
+tour précédent. Le correctif `0c0729ded` n'est toujours pas servi. Geste
+de signature Rückgabe toujours pas rejoué (risque de perte silencieuse
+tant que le fix n'est pas confirmé servi).
+
+**Rien n'a tenu ou cédé à rejouer** : les trois écarts sont dans le même
+état qu'avant le train 2 — aucune régression, aucune correction détectée
+sur ce périmètre. Pas de requête réseau à signaler (aucune écriture
+tentée cette passe, contrairement au cas S1-planung évoqué par le
+coordinateur).
+
+Détail complet : `ist/kapitel-11.json` (`verif_creneau_relais_23-10-03h26utc`
+sur ABW-FUHRPARK-02/03 et `a12_fahrer_depot_papier`), `evidence/chap11-journal/
+creneau-relais.json`, `creneau-relais-2-sonde-abw02.json`, `evidence/
+creneau-relais-A12/01-formulaire-depot.png`. Déconnexion écrite, aucun
+navigateur résiduel.
+
+**Fuhrpark : créneau rendu.**
