@@ -5868,3 +5868,9 @@ preuve à reprendre ni à purger.
 relance future une fois le train concerné posé.
 
 **S1-ma : script borné cfef4f332**
+
+## 23.10, 05 h 30 UTC — coordinateur cloud : 17 captures plein page RETIRÉES de la tête de sim5/kampagne (§7)
+
+Balayage de Lohn (`a705e4fb1`, ist/balayage-captures-personnes-lohn.json), relu par moi sur pièces : Wochenplan et écran « Anträge » en pleine page portant des noms HORS des cinq sujets du jeu, et pour « Anträge » des Krankmeldungen nominatives datées. Retirés de la tête (`git rm`) : `chap6-7-25-creneau-chefin/s028-plan.png`, `S027-bis-KW45/ECHEC-A-j0..j4-apres-clic.png`, `chap8-s037-s039-s041/antr-avant-reload.png`, `antr-apres-reload.png`, `chap8-9-semis-absences/chefin-apres-decision-et-reload.png`, et les 8 `KW48-retrait/*.png` (avant/après, noms hors jeu vérifiés sur « Musterstadt A avant »). Les JSON de mesure restent.
+
+**L'HISTOIRE N'EST PAS RÉÉCRITE** : ces fichiers restent dans les commits passés. Une purge d'historique demande une réécriture forcée que je n'ai pas le droit de faire — c'est à Wilfrid de décider. Les lignes : ne réintroduisez pas ces fichiers en fusionnant (prenez la suppression), et plus aucun fullPage sur un écran de liste de personnes.
