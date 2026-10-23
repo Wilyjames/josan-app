@@ -386,5 +386,20 @@
     "voie_directe": "ToolSearch select:mcp__claude-code-remote__send_message puis send_message(session_id=\"session_01CDZeM7WKAVjr3981bFWJjz\", message=\"S1-planung -> coordinateur cloud : ...\") -- bloquee chez moi jusqu ici par elevated_session_untrusted_device",
     "repli_si_refuse": "commit sur ma branche sim5/* dont le sujet commence par \"-> COORDINATEUR : ...\" -- le coordinateur repond sous 5 min",
     "statut_23_10_03h56": "04366541c et 59574d8ad recus et confirmes decisifs par le coordinateur ; rupture App.jsx:2376-2400 passee a O1 ; je veille, rejouerai le geste M01 sur la tete corrigee"
+  },
+  "CRENEAU_04h07_UTC_23_10_ausstand_plan_week_vide": {
+    "localStorage_cle": "ausstand:schreiben (AUSSTAND_KEY, storage.js:822-838)",
+    "avant_geste": [
+      "state:notifv2"
+    ],
+    "juste_apres_geste_3s": [
+      "state:notifv2",
+      "state:eventlog"
+    ],
+    "apres_marge_2s_supplementaire": [],
+    "interpretation": "les deux entrees sans rapport ont ete envoyees et retirees avec succes -- la file fonctionne normalement. AUCUNE entree plan:week:02.11-08.11.26 a aucun moment.",
+    "conclusion_O1": "sortie muette App.jsx:2421 if(!weeks[ix])return d; -- updateWeek ne trouve pas la semaine a l index wi, renvoie l etat inchange en silence, n appelle ni mut(w) ni saveWeekDebounced(w). Explique aussi pourquoi le champ affichait Alice Muster juste apres le clic : echo local du controle NamensWahl, pas une preuve de changement du state React.",
+    "preuve": "evidence/M01-AUSSTAND/ausstand-2026-10-23T04-08-25-586Z.json",
+    "rendu": "S1-planung : Ausstand plan:week = vide"
   }
 }

@@ -1836,3 +1836,37 @@ reproduite deux fois) :
 **S1-planung : read_from=null ; sync_fehler=vide (rien tenté) ;
 retour=aucun (writeWeekZusammengefuehrt jamais appelée, cohérent avec
 l'absence de plan_woche_lesen) ; backend=tables.**
+
+## 23.10, 04h09 UTC — S1-planung : Ausstand plan:week = vide (confirme la sortie muette App.jsx:2421)
+
+Lecture de `localStorage["ausstand:schreiben"]` (`AUSSTAND_KEY`,
+`src/lib/storage.js:822-838`), avant/pendant/après un geste de plus
+sur M01 (même ligne, Baustelle A/Lundi/pi=0, déjà prouvée à froid
+deux fois) :
+
+- **Avant le geste** : clés présentes = `["state:notifv2"]`.
+- **Juste après le geste** (3s) : clés = `["state:notifv2",
+  "state:eventlog"]` — deux entrées EN FILE, SANS RAPPORT avec le
+  plan (même famille que les clés déjà innocentées à 03h37).
+- **+2s de marge supplémentaire** : clés = `[]` — **les deux
+  entrées ont été envoyées et retirées de la file avec succès** (la
+  file fonctionne, elle se vide normalement).
+
+**AUCUNE entrée `plan:week:02.11-08.11.26` n'est apparue à AUCUN
+moment.** Selon le critère même d'O1 : c'est la **sortie muette
+`App.jsx:2421` `if(!weeks[ix])return d;`** — `updateWeek(wi,fn)` ne
+trouve pas la semaine à l'index `wi` qu'il reçoit, renvoie l'état
+INCHANGÉ en silence, et donc n'appelle NI `mut(w)` (le patch
+`Object.assign` n'est jamais posé dans le state React) NI
+`saveWeekDebounced(w)` (la file ne reçoit jamais rien à mettre en
+attente — ce n'est pas un échec de la file, c'est qu'elle n'est
+jamais sollicitée). Ceci explique AUSSI pourquoi le champ affichait
+« Alice Muster » juste après mon clic (`feld.inputValue()`) : c'est
+l'écho local du contrôle NamensWahl, pas une preuve que
+`week.blocks[...].gemeldet` avait réellement changé dans le state.
+
+Preuve : `evidence/M01-AUSSTAND/ausstand-2026-10-23T04-08-25-586Z.json`
+(clés seules extraites ; le brut contient aussi tout le contenu des
+deux entrées sans rapport, rien effacé).
+
+**S1-planung : Ausstand plan:week = vide.**
