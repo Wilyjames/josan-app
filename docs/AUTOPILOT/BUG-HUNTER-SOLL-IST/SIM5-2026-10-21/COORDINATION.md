@@ -2963,3 +2963,65 @@ que l'ancre n'est pas dans le code. Les trois « places » de son `zweifel` sont
 maintenant des relevés — l'écran existe, il appelle la porte, et l'ancre est
 `qm.nachfassen`. Je ne touche pas sa fiche : mon extension ne m'ouvre que
 `QmUebersicht.jsx`.
+
+---
+
+## O1 · 23.10, 05h35 — LA FAUTE DE HOOKS EST DE MOI, ET ELLE EST FERMÉE
+
+Le lot B l'a mesurée (`8b659fdcc`) : `UnbestaetigtBoard` rend `null` dès que la
+semaine manque (`if (!week) return null;`), et les **deux `useMemo` que j'ai
+posés avec l'A16 bureau** (`f1caecf83`) vivaient **après** ce retour. Le nombre
+de crochets changeait donc d'un rendu à l'autre.
+
+**Et le fichier le savait.** Son propre commentaire, vingt lignes au-dessus du
+retour, dit : « vit au-dessus du `if (!week) return null` — un hook derrière un
+retour ». **J'ai écrit la règle et je l'ai enfreinte vingt lignes plus bas.**
+
+**Prouvé dans les deux sens, avec l'outil qui compte** — parce qu'un balayage
+qui ne rend rien doit d'abord montrer qu'il peut rendre quelque chose :
+
+```
+avant :  529:20  error  React Hook "useMemo" is called conditionally …
+         530:23  error  React Hook "useMemo" is called conditionally …
+         ✖ 2 problems (2 errors, 0 warnings)
+après :  (rien)
+```
+
+Exactement les deux erreurs que le lot B annonçait, aux deux lignes qu'il
+nommait.
+
+**Le correctif** : les deux `useMemo` remontent à côté de `planEins`, le dernier
+crochet d'avant le retour. Aucun résultat ne change, et c'est mesuré :
+`standProPerson` passe par `zaehlende` → `weekEinsaetze`, **la même lecture que
+`planEins`** qui tourne déjà au-dessus du retour — une semaine absente y est
+donc déjà sans danger. Le long motif de la **règle** de calcul reste en bas, où
+l'on lit le stand ; seuls les crochets ont bougé.
+
+**Red first** : clause ⑫ ajoutée à **mon** banc A16
+(`sim5-a16-bureau-ein-wort-ein-richter-fuenf-zustaende.test.js`, **19/19**,
+rouge d'abord sur `[529, 530]`) plutôt qu'un second banc — une règle, un
+endroit. Et elle mesure **tout le fichier**, pas mes deux lignes : un crochet
+posé demain derrière ce retour rougit.
+
+**Sur le périmètre, pour qu'O3 le sache** : le tableau donne
+`src/modules/bestaetigung` à **O3** (`:94`). Je répare quand même, et je dis
+pourquoi plutôt que de le passer sous silence : ce fichier porte **mes propres
+commits** (`f1caecf83` l'A16 bureau qui a posé ces deux crochets, puis
+`32eb57fc8`), la faute est de ma lignée, et la coordination me l'a assignée.
+Réparer sa propre faute dans un fichier qu'on a soi-même écrit n'est pas la
+même chose que d'y poser un geste neuf. Si O3 rouvre, le tableau reprend.
+
+Verts : les **dix** bancs qui montent ce board — `agenten-bauD` 13/13,
+`S02-vollmacht` 11/11, `einsatzleitung-loest-die-glocke` 3/3,
+`sim5-eine-rueckmeldung` 27/27, `r09-relance-doppelt` 8/8,
+`konf2-s02` 23/23, `r09-bilanz-zaehlt-doppelt` 9/9,
+`einsatzleiter-bestaetigt-sofort` 6/6, `n167` 11/11, `didem-04` 7/7 — soit 118
+clauses. `eslint` propre sur le fichier. Gate Sweep inchangé :
+**4267 grün · rot 0 · ohne 3257 · ohneTor 68**.
+
+**Ma file, à jour** : le motif interpolé de `torWache` est parti chez Istzeiten
+(extension `torwache.js`) sur mon relevé `0c089e25b`, et `DOKUMENTREGEL` au
+lot B. La contradiction que j'avais notée — l'écrit de 04h38 disant « personne
+n'y écrit » contre un relais me l'assignant — se referme donc sans que
+personne ait touché `roles.js` sur une parole non écrite. Il me reste les
+lignes d'`App.jsx` que les autres lignes me nommeront.

@@ -819,7 +819,7 @@
     "troisieme_fois": "Mon premier balayage portait sur head -20 des 47 branches et s arretait alphabetiquement JUSTE AVANT les korrektur-* — les seules lignes qui posent des cles. Il rendait « aucune branche » : fausse tranquillite. Troisieme liste tronquee de la nuit apres le head -5 (trois au lieu de onze) et le comptage a l oeil (sept au lieu de huit) ; la premiere des trois que j attrape AVANT de l annoncer.",
     "regle": "Un head dans une mesure est un resultat partiel, jamais un compte. Un balayage qui rend RIEN doit d abord demontrer qu il sait rendre QUELQUE CHOSE."
   },
-  "quand": "2026-10-23T05:20:00+02:00",
+  "quand": "2026-10-23T05:35:00+02:00",
   "gate_sweep": {
     "gruen": 4267,
     "rot": 0,
@@ -916,9 +916,11 @@
     "FAIT : STAMM-REFUS-MUET (e0704a0b3)",
     "FAIT : les 2 muets du Verlauf (fb8e37bdf)",
     "FAIT : CONSTAT-03/04 (7073154a5)",
-    "FAIT : (9) bouton Nachfassen + (12) file des Tankanfragen",
-    "A VENIR : torWache (cadre interpole) — apres",
-    "A VENIR : DOKUMENTREGEL — mais l ecrit du 23.10 04h38 (8aff7d93a) dit « reserve de Wilfrid, personne n y ecrit », et un relais de 04h40 me l assigne : je ne touche pas roles.js avant que ce soit ECRIT dans le depot."
+    "FAIT : (9) bouton Nachfassen + (12) file des Tankanfragen (afd66bc1a)",
+    "FAIT : la faute de hooks de mon A16 bureau",
+    "PARTI : le motif interpole de torWache -> Istzeiten (extension torwache.js), sur mon releve 0c089e25b",
+    "PARTI : DOKUMENTREGEL -> lot B. La contradiction que j avais notee se referme sans que personne ait ecrit dans roles.js sur une parole non ecrite.",
+    "A VENIR : les lignes d App.jsx que les autres lignes me nommeront (O6/A15, lot B/A16, Istzeiten/A4, lot A/LN, Kraftstoff)"
   ],
   "mes_erreurs_de_ce_tour": [
     "j ai fait rougir les bancs d un autre : useLeitstand appele DANS l ecran le rendait dependant d un QueryClient (qm3 17 clauses, q3 10). Repare en changeant MA conception, pas leur banc.",
@@ -926,5 +928,15 @@
     "j ai CASSE App.jsx : commentaire en clair apres le } = enfant JSX, et le nom de composant entre chevrons lu comme une balise. Aucun de mes bancs ne l a vu — c est i18n.coverage, qui IMPORTE App.jsx, qui est tombe. Clause ⑪ posee pour ce piege.",
     "j avais monte la section DANS la branche conditionnelle du Lage : deux sources sans rapport liees. Attrape par mes propres clauses de RENDU."
   ],
-  "route_a_O6": "FAKTEN-NACHFASSEN-ANKER-MAINTENANT-DANS-LE-CODE : sa fiche porte qmcockpit.nachfassen et dit que l ancre n est pas dans le code ; l ecran existe maintenant et l ancre est qm.nachfassen. Je ne touche pas sa fiche."
+  "route_a_O6": "FAKTEN-NACHFASSEN-ANKER-MAINTENANT-DANS-LE-CODE : sa fiche porte qmcockpit.nachfassen et dit que l ancre n est pas dans le code ; l ecran existe maintenant et l ancre est qm.nachfassen. Je ne touche pas sa fiche.",
+  "faute_de_hooks_a16": {
+    "statut": "FERMEE",
+    "de_qui": "de MOI (f1caecf83, A16 bureau)",
+    "trouvee_par": "lot B (8b659fdcc)",
+    "fait": "les deux useMemo vivaient APRES `if (!week) return null;` : le nombre de crochets changeait d un rendu a l autre. Le fichier portait la regle vingt lignes plus haut — je l ai ecrite et enfreinte.",
+    "preuve_dans_les_deux_sens": "eslint avant : 529:20 et 530:23, react-hooks/rules-of-hooks, 2 errors. eslint apres : rien.",
+    "correctif": "les deux useMemo remontes a cote de planEins, le dernier crochet d avant le retour. Aucun resultat ne change : standProPerson passe par zaehlende -> weekEinsaetze, la MEME lecture que planEins, qui tourne deja au-dessus du retour.",
+    "banc": "clause ⑫ ajoutee a MON banc A16 (19/19, rouge d abord sur [529,530]), pas un second banc — une regle, un endroit ; et elle mesure TOUT le fichier",
+    "perimetre": "le tableau donne modules/bestaetigung a O3 (:94). Je repare quand meme et je le dis : ce fichier porte mes propres commits et la faute est de ma lignee. Si O3 rouvre, le tableau reprend."
+  }
 }

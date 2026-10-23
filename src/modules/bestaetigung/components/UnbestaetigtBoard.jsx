@@ -145,6 +145,17 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
   // eslint-disable-next-line react-hooks/exhaustive-deps -- rappele par la minute
   const jetzt = useMemo(() => new Date(), [minute]);
   const planEins = useMemo(() => weekEinsaetze(week).filter(geplanteSchicht), [week]);
+  //  ⑫ ICI, ET PAS PLUS BAS — « un hook derriere un retour » est exactement ce
+  //  que le commentaire de ce fichier interdit vingt lignes plus loin, et que
+  //  j ai enfreint en posant ces deux-la sous `if (!week) return null`
+  //  (f1caecf83, A16 bureau ; trouve par le lot B, 8b659fdcc). Le seul montage
+  //  d aujourd hui (App.jsx:5766) ne l atteignait pas — un second aurait rendu
+  //  un ecran blanc. `standProPerson` passe par `zaehlende` -> `weekEinsaetze`,
+  //  la MEME lecture que `planEins` juste au-dessus : une semaine absente y est
+  //  deja sans danger, donc remonter ne change aucun resultat.
+  const personen = useMemo(() => standProPerson(week, ub.statusMap), [week, ub.statusMap]);
+  const zaehlungPro = useMemo(
+    () => new Map(personen.map((p) => [p.schluessel, p])), [personen]);
   // quelqu'un qui n'est pas déjà attendu ailleurs ce jour-là ; sans cette
   // condition on proposerait de déshabiller un chantier pour vêtir l'autre.
   // 16.10.2026 · BUGS-947 S095-6 — LES NOMS SE COMPARENT PAR LEUR CLÉ. Le
@@ -526,9 +537,12 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
   // copies qui auraient diverge au premier motif ajoute — le n°97. Le stand
   // vient maintenant du juge du module, qui rend AUSSI le `{n,m}` de chacun :
   // le bureau pouvait dire qui n'avait pas repondu, jamais SUR COMBIEN.
-  const personen = useMemo(() => standProPerson(week, ub.statusMap), [week, ub.statusMap]);
-  const zaehlungPro = useMemo(
-    () => new Map(personen.map((p) => [p.schluessel, p])), [personen]);
+  //  LES DEUX `useMemo` DE CE STAND SONT REMONTES AU-DESSUS DU RETOUR PRECOCE
+  //  (plus haut, a cote de `planEins`). Ils etaient ICI, derriere
+  //  `if (!week) return null`, et le nombre de crochets changeait donc d un
+  //  rendu a l autre — ma faute, posee avec l A16 bureau (f1caecf83) et
+  //  mesuree par le lot B (8b659fdcc). Le motif de la REGLE reste ici, ou on
+  //  lit le stand ; seuls les crochets ont bouge.
   const stand = {
     bestaetigt: personen.filter((p) => p.n === p.m).map((p) => p.name),
     abgelehnt: personen.filter((p) => p.stati.includes("abgelehnt")).map((p) => p.name),

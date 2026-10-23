@@ -198,4 +198,28 @@ describe("A16 bureau · les cinq langues", () => {
     for (const w of Object.values(STAND_WORT))
       expect(I18N, `« ${w} » doit être au dictionnaire`).toContain(`"${w}":`);
   });
+
+  it("⑫ AUCUN CROCHET DERRIERE LE RETOUR PRECOCE — ma faute, mesuree par le lot B", () => {
+    //  CE QUE LE LOT B A TROUVE (8b659fdcc) : `UnbestaetigtBoard` rend `null`
+    //  des que la semaine manque (`if (!week) return null;`), et les DEUX
+    //  `useMemo` que J AI POSES avec l A16 bureau (f1caecf83) vivent APRES ce
+    //  retour. Le nombre de crochets change donc d un rendu a l autre —
+    //  `react-hooks/rules-of-hooks`, deux erreurs. Le seul point de montage
+    //  (App.jsx:5766) ne l atteint pas aujourd hui ; un SECOND montage
+    //  donnerait un ecran blanc. La faute est latente, pas theorique.
+    //
+    //  ET LE FICHIER LE SAVAIT : son propre commentaire, au-dessus du retour,
+    //  dit « vit au-dessus du `if (!week) return null` — un hook derriere un
+    //  retour ». J ai ecrit la regle et je l ai enfreinte vingt lignes plus
+    //  bas. La clause la mesure maintenant sur TOUT le fichier, pas sur mes
+    //  deux lignes : un crochet pose demain derriere ce retour rougit.
+    const lignes = BOARD.split("\n");
+    const retour = lignes.findIndex((l) => /if \(!week\) return null;/.test(l));
+    expect(retour, "le retour precoce existe toujours").toBeGreaterThan(-1);
+    const apres = lignes.slice(retour + 1)
+      .map((l, n) => [retour + 2 + n, l])
+      .filter(([, l]) => /^\s*(const|let)\s+[^=]+=\s*use[A-Z]/.test(l)
+        || /^\s*use(Effect|LayoutEffect)\(/.test(l));
+    expect(apres.map(([n]) => n), "crochet(s) derriere le retour precoce").toEqual([]);
+  });
 });
