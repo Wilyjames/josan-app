@@ -324,3 +324,66 @@ Les deux autres que j'avais signalés (`aus_schicht_behalten`,
 `plan_halb_gespeichert`) ont été posés depuis ma mesure de 23 h 58 — il n'y a
 donc plus que celui-là. Son sens, pour qui le posera : le QM **relance** une
 annonce, il pointe sans ordonner, avec son auteur et son heure.
+
+---
+
+# LOT C : FICHE punktGeprueft RENDUE
+
+*23.10.2026. Une seule ligne ajoutée, en fin de table FAKTEN.*
+
+## Vérifié avant d'écrire
+
+- **L'outil me nommait bien** : `fehlendeFakten : aktenRepository.punktGeprueft`.
+- **`kontrollen.mjs` est CITÉ PAR NUMÉRO DE LIGNE** (`RAPPORT-L12.md:1076` →
+  `kontrollen.mjs:1698` ; `RAPPORT-L06.md` → `:1053-1056` ; `ROUTAGE-DEPUIS-L11.md`
+  → `:1319`). D'où l'ajout **en fin de table** (après la dernière fiche, avant
+  la fermeture l.1965) : aucune de ces lignes ne bouge.
+
+## Chaque champ a sa source
+
+| champ | d'où il vient |
+|---|---|
+| `tag` / `tagBeleg` | `DREHBUCH-14-TAGE.md:232`, jour du **27.11** (`## 27.11. (vendredi)`), T2 ⑦ — le seul moment où cette Checkliste est à l'écran |
+| `akteur` | `teamleiter`, l'acteur de ce jour-là (T2), et il écrit bien `projekte` |
+| `recht` | `repository.js:206` |
+| `doppel` / `idempotenz` | `repository.js:221` — l'appelant passe l'état VOULU, pas une bascule |
+| `cas` | `repository.js:215` — relecture dans la file de `state:akten` |
+| `audit` | `repository.js:235`, `checkliste_punkt_geprueft` |
+| `ohne` | les quatre que le balayeur met « ohne » sur cette porte, dont **N7** avec son lecteur déclaré |
+
+## Ce que je n'ai PAS inventé — et qui est donc en `zweifel`
+
+- **`tag`** : le geste de viser un point n'est dans **aucun** jour du Drehbuch.
+  A14 est postérieur (note 29 amendée le 22.10.2026). Le jour retenu est celui
+  où la Checkliste est à l'écran, et **rien de plus n'est affirmé**.
+- **`anker: null`**, et c'est mesuré : l'ancre de la case est **dynamique**
+  (`data-anker={"checkliste.ok." + nr}`), il n'existe donc aucune ancre
+  statique à citer pour ce geste. Citer une ancre inventée aurait allumé
+  `ankerNichtImCode`.
+- **`ansicht: null`** : la Checkliste n'est pas une vue du menu, elle s'ouvre
+  depuis la phase C (`PhaseCSchirme.jsx:885`). Le chemin est dans `schirm`.
+- **`punkt`** est la clé stable, jamais le numéro affiché.
+
+## Le point fixe
+
+| | |
+|---|---|
+| passes 1, 2, 3 | **empreintes identiques — point fixe atteint dès la première** |
+| `fehlendeFakten` | **VIDE**, la porte n'est plus nommée |
+| seul seau qui me nomme | `zweifel` — par construction, c'est là que vont les champs sans source |
+| sur `train-3-compo` fusionné à blanc | **0 conflit**, `fehlendeFakten` VIDE, `zweifel` seul |
+
+Les quatre `*.kontrolle.json` régénérés (26.11, 27.11, 28.11, 04.12) sont
+**restaurés et non commités**, comme demandé. Le commit ne porte qu'**une
+ligne** : la fiche.
+
+## UN POINT DE GOUVERNANCE, et je le dis plutôt que de le taire
+
+`LANCEMENT-CLOUD-LAUF-4.md:97` déclare **K4 « seul écrivain de
+`kontrollen.mjs` et des `*.kontrolle.json` »**. J'ai écrit dedans sur votre
+ordre, et je l'ai fait de la façon la moins intrusive possible (une ligne, en
+fin de table, artefacts non poussés). Mais ce document nomme un autre
+propriétaire que moi, et c'est à la coordination de trancher : soit cette
+réassignation est actée, soit ma fiche doit passer par K4. Je ne peux pas
+lever cette contradiction moi-même — et je préfère vous la signaler maintenant
+qu'après une fusion.
