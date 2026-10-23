@@ -1,3 +1,29 @@
+// ============================================================
+//  PREUVE INERTE — NE PAS RENDRE CE FICHIER EXECUTABLE PAR LA SUITE.
+//
+//  C'est le banc de ma relecture adverse du correctif conf2 (6b994012a),
+//  classe ici comme PREUVE de ce que j'ai mesure. Il a ete ECRIT POUR
+//  TOURNER depuis src/lib/__tests__/, ou `../storage.js` designe
+//  src/lib/storage.js. Depuis docs/.../evidence/CONF2-REVUE-O6/, ce meme
+//  chemin relatif ne designe RIEN : les trois clauses ne peuvent pas
+//  passer d'ici, et elles n'auraient de sens que sur sim5/conf2-version,
+//  ou vit le correctif qu'elles relisent — il n'est pas sur ma branche.
+//
+//  LA FAUTE EST LA MIENNE : j'ai depose une preuve en gardant le
+//  suffixe .test.js, et l'`exclude` de vitest (vite.config.js l.134) ne
+//  couvre pas docs/. La suite le ramassait donc et comptait TROIS ROUGES
+//  qui ne mesuraient rien. C'etait le SEUL .test.js sous docs/ du depot :
+//  ce n'est pas un usage de la maison, c'est mon erreur de classement.
+//
+//  POUR LE REJOUER : copier ce fichier dans src/lib/__tests__/ sur
+//  sim5/conf2-version a la hauteur de 6b994012a, et le renommer en
+//  .test.js. Le releve de ce qu'il a donne ce jour-la est a cote, dans
+//  rouge.txt.
+//
+//  JE N'AI PAS AJOUTE docs/** A L'`exclude` DE VITEST : ce reglage vaut
+//  pour toute la maison et avalerait en silence un banc qu'un autre
+//  deposerait un jour sous docs/ a dessein. La question est routee.
+// ============================================================
 // RELECTURE ADVERSE O6 du correctif conf2 (6b994012a). Bancs seulement :
 // aucune ecriture dans storage.js (O2).
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";

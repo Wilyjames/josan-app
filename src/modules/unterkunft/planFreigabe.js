@@ -153,7 +153,7 @@ export function freigabeHinweis(eintrag, { tt = (x) => x } = {}) {
       + (haus ? ` · ${haus}` : ""),
     unterkunftName: haus,
     naechte,
-    ziel: { view: "meine" },
+    ziel: { view: "unterkunft" },
   };
 }
 
