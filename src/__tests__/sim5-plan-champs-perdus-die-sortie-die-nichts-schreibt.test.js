@@ -105,10 +105,17 @@ describe("ABW-PLAN-CHAMPS-PERDUS-01 · la sortie qui n ecrit rien", () => {
     //  recopierait le KV plus riche vers la table) vit APRES un retour
     //  anticipe. Une valeur restee au KV seul n a donc aucun second chemin
     //  vers la table.
+    //
+    //  SIM5 T4 · PREMISSE REECRITE AVEC SA SOURCE — 9d0963d99
+    //  (ABW-PLAN-MAGAZIN-STANDARD-01) : `readWeek` ne DEVINE plus le magasin
+    //  par l appel synchrone `planungBackend()`, il ATTEND la decision d equipe
+    //  (`await planungBackendBereit()`). Le fait mesure ici ne change pas : le
+    //  retour anticipe du backend non-tables est toujours avant toute
+    //  reconciliation, dans la meme fenetre de 300 caracteres.
     const corps = corpsDe(PLAN, "  async readWeek(tag, { basis = true } = {}) {");
     expect(corps, "la lecture a bien ete lue").toBeTruthy();
     expect(corps, "le retour anticipe du backend non-tables")
-      .toMatch(/planungBackend\(\) !== "tables"[\s\S]{0,300}return w;/);
+      .toMatch(/\(await planungBackendBereit\(\)\) !== "tables"[\s\S]{0,300}return w;/);
   });
 
   it("⑤ ET UNE CAUSE QUI EXPLIQUE MIEUX LA TRACE : le drapeau du backend arrive APRES", () => {
@@ -137,12 +144,28 @@ describe("ABW-PLAN-CHAMPS-PERDUS-01 · la sortie qui n ecrit rien", () => {
     //  `plan_woche_schreiben` part, meme pour echouer. La trace de
     //  S1-planung n en montre AUCUNE : son build n etait donc pas dans ce
     //  mode-la, et son cas est une SECONDE entree, que ce banc-ci nomme.
-    expect(PLAN, "le drapeau est rempli dans une promesse")
-      .toMatch(/appConfigGeladen = true;[\s\S]{0,80}\(async \(\) => \{/);
-    expect(PLAN, "et le defaut pendant l attente est dit par le code")
-      .toMatch(/le d[ée]faut reste 'kv' en attendant/);
-    expect(PLAN, "l echec de lecture retombe en silence sur kv")
-      .toMatch(/on reste sur 'kv'/);
+    //
+    //  SIM5 T4 · PREMISSE REECRITE AVEC SA SOURCE — 9d0963d99
+    //  (ABW-PLAN-MAGAZIN-STANDARD-01) a CORRIGE exactement la cause que cette
+    //  clause nommait : la fenetre « drapeau pas encore arrive -> kv en
+    //  silence » n existe plus. Ce que la clause epinglait (appConfigGeladen
+    //  pose tout de suite, « le defaut reste 'kv' en attendant », « on reste
+    //  sur 'kv' ») a ete RETIRE par ce commit ; la clause epingle donc
+    //  desormais que la cause NE REVIENT PAS, et ce qui l a remplacee. Le
+    //  comportement est mesure par data/__tests__/
+    //  sim5-plan-magazin-standard-ohne-flag.test.js (hote muet).
+    expect(PLAN, "l ancienne fenetre (drapeau pose avant la reponse) est fermee")
+      .not.toContain("appConfigGeladen = true;");
+    expect(PLAN, "le defaut kv pendant l attente n est plus dit par le code")
+      .not.toMatch(/le d[ée]faut reste 'kv' en attendant/);
+    expect(PLAN, "l echec de lecture ne retombe plus en silence sur kv")
+      .not.toMatch(/on reste sur 'kv'/);
+    expect(PLAN, "en mode equipe, le defaut est le fait des deux mondes")
+      .toContain('const TEAM_STANDARD = "tables";');
+    expect(corpsDe(PLAN, "export function planungBackend() {"), "et c est lui que rend l appel synchrone")
+      .toContain("return TEAM_STANDARD;");
+    expect(PLAN, "l echec de lecture laisse son motif, jamais un silence")
+      .toContain("appConfigGrund = String((e && e.message) || e);");
     //  Et la porte d ecriture choisit par CETTE fonction, au moment du geste.
     //  Borne par la PROCHAINE declaration de meme indentation — ma premiere
     //  version de cette clause lisait `PLAN.slice(i, i + 400)`, c est-a-dire
@@ -150,8 +173,9 @@ describe("ABW-PLAN-CHAMPS-PERDUS-01 · la sortie qui n ecrit rien", () => {
     //  rougi pour cette raison, et c etait juste.
     const ablegen = corpsDe(PLAN, "  async ablegen(tag, roh) {");
     expect(ablegen, "l ablage a bien ete lue").toBeTruthy();
-    expect(ablegen, "le backend est choisi au moment du geste")
-      .toContain("const backend = planungBackend();");
+    //  9d0963d99 : la decision d equipe est ATTENDUE avant le geste, pas devinee.
+    expect(ablegen, "le backend est choisi au moment du geste, decision d equipe attendue")
+      .toContain("const backend = await planungBackendBereit();");
     expect(ablegen, "les tables ne sont servies que sous ce nom")
       .toMatch(/backend === "tables"[\s\S]*?tabellenSchreiben/);
     expect(ablegen, "et sinon c est le KV seul, la table au mieux mise en file")

@@ -13,21 +13,36 @@
 import { describe, it, expect } from "vitest";
 import { koerperAb } from "../../_fenster.js"; // TRAIN 3 : la borne d une fenetre se derive (_fenster.js porte la loi)
 import fs from "node:fs";
+import { wochenIndex } from "../../../modules/schale/wochenziel.js"; // SIM5 T4 : la regle sortie d App.jsx par 0c3febb74
 
 const APP = fs.readFileSync(
   new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
 const ligneAvec = (motif) => (APP.match(motif) || [""])[0];
 
 describe("S022-3 — l'ecriture se designe par le TAG, pas par un indice perime", () => {
+  // SIM5 T4 · PREMISSE REECRITE AVEC SA SOURCE — 0c3febb74 (O1, « plan par
+  // tag complet ») a SORTI la regle de l'updateur dans une fonction pure,
+  // `wochenIndex` (src/modules/schale/wochenziel.js), pour qu'un banc la
+  // mesure au lieu de sa copie ; 52df8f6bb (O1) a fait PARLER la cible
+  // introuvable (toast, App.jsx:2422) au lieu de se taire. Le comportement
+  // epingle ici ne change pas : un tag est resolu DANS l'updateur, un nombre
+  // reste une place, une cible introuvable rend `d` sans rien ecrire.
   it("updateWeek accepte un tag et resout l'indice DANS l'updateur", () => {
     const l = ligneAvec(/^.*const updateWeek=useCallback.*$/m);
-    expect(l).toContain("const ix=typeof i===\"string\"?weeks.findIndex(w=>w&&w.tag===i):i;");
+    expect(l).toContain("setData(d=>{const weeks=d.weeks.slice();const ix=wochenIndex(weeks,i);");
+    expect(APP).toContain('import { wochenIndex } from "../modules/schale/wochenziel.js";');
+    // La regle elle-meme, mesuree sur la SEULE implementation (0c3febb74).
+    expect(wochenIndex([{ tag: "A" }, null, { tag: "B" }], "B")).toBe(2);
+    expect(wochenIndex([{ tag: "A" }, { tag: "B" }], 1)).toBe(1);
+    expect(wochenIndex([{ tag: "A" }], "Z")).toBe(-1);
   });
 
   it("et une cible introuvable ne jette plus : elle ne change rien", () => {
     const suite = APP.slice(APP.indexOf("const updateWeek=useCallback"),
       APP.indexOf("const updateWeek=useCallback") + 420);
-    expect(suite).toContain("if(!weeks[ix])return d;");
+    // 52df8f6bb : la sortie dit sa perte (toast) puis rend `d` — toujours AVANT la copie profonde.
+    expect(suite).toContain("if(!weeks[ix]){toast(");
+    expect(suite).toContain("\"err\");return d;}const w=JSON.parse(JSON.stringify(weeks[ix]));");
     // L'ancienne forme jetait : JSON.parse(JSON.stringify(undefined)).
     expect(() => JSON.parse(JSON.stringify(undefined))).toThrow();
   });
