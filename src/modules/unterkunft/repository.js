@@ -40,7 +40,7 @@ import { darfSchreiben, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT } from "../.
 // ENTSCHEIDUNGEN-OHNE-RUECKWEG (§« LE MOIS CLOS ») a compté « unterkunft »
 // parmi les domaines qui écrivent sur un mois payé sans le savoir. Une
 // Zahlung de loyer d'un mois CLOS ne se retire plus en silence.
-import { abschlussRepository } from "../abschluss/repository.js"; import { tagSetzenMonate, belegungPatchMonate, auszugMonate, wiederOeffnenMonate, vertragPatchMonate, vertragGeldNorm, anlegenMonate, sperrRat, ZEITRAUM_RAT, kostenPatchMonate } from "./monatsTore.js";
+import { abschlussRepository } from "../abschluss/repository.js"; import { tagSetzenMonate, belegungPatchMonate, auszugMonate, wiederOeffnenMonate, vertragPatchMonate, vertragGeldNorm, anlegenMonate, sperrRat, ZEITRAUM_RAT, kostenPatchMonate, loeschenMonate } from "./monatsTore.js";
 
 export const UNTERKUNFT_KEY = "state:unterkunft";
 export const UNTERKUNFT_QK = ["unterkunft"];
@@ -181,7 +181,7 @@ const _roh = {
     // motif part en troisieme argument), la porte ne s'en remettait qu'a lui.
     // Meme mot que sa voisine `zahlungLoeschen` : la maison ne connait pas
     // d'effacement muet.
-    if (!clean(grund)) throw new Error("Grund der Löschung ist Pflicht.");
+    if (!clean(grund)) throw new Error("Grund der Löschung ist Pflicht."); for (const m of loeschenMonate({ belegungen: u.belegungen })) await monatSperrePruefen(m, "Unterkunft löschen"); // TRAIN 5 · porte ⑮ : la maison emporte ses séjours, donc leurs nuits — un séjour qui touche un mois clos demande ce mois (étendue entière : monatsTore.js), derrière le motif
     await sSet(UNTERKUNFT_KEY, { unterkuenfte: alt.filter((x) => x.id !== id) });
 
     // La cascade — on compte ce qui part, pour le dire au Verlauf.

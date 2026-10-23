@@ -443,3 +443,19 @@ export function kostenPatchMonate({ alt = null, neu = null, vertraege = [], mona
     .filter((m) => sollKostenMonat(alt, vertraege || [], m) !== sollKostenMonat(neu, vertraege || [], m))
     .sort().reverse();
 }
+
+/** TRAIN 5 · porte ⑮ — les mois que les SÉJOURS d'une maison touchent, pour
+ *  `unterkunft.loeschen`. La liste, du plus récent au plus ancien. Rien n'est
+ *  lu d'un magasin et rien n'est refusé.
+ *
+ *  La maison partie, ses séjours partent avec elle : chacune de leurs nuits
+ *  sort des mois qu'ils recouvrent — la vacance, les têtes, les euros répartis
+ *  d'un mois arrêté bougent. C'est l'étendue ENTIÈRE de chaque séjour, fin
+ *  ouverte jusqu'au mois courant : le calcul de la porte ⑪ (`anlegenMonate`),
+ *  emprunté tel quel, pour chaque séjour — aucune seconde autorité. */
+export function loeschenMonate({ belegungen = [], jetzt = "" } = {}) {
+  const monate = new Set();
+  for (const b of belegungen || [])
+    if (b) for (const m of anlegenMonate({ von: b.von, bis: b.bis, jetzt })) monate.add(m);
+  return [...monate].sort().reverse();
+}

@@ -1,0 +1,8 @@
+     × ① un séjour À TRAVERS un août clos : refus, qui nomme août et le geste 3840ms
+     × ② un séjour OUVERT depuis juillet traverse août : refus aussi 351ms
+     × ③ et RIEN ne part quand le verrou refuse 313ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: les nuits d'août partaient avec la maison: expected null to be truthy
+AssertionError: ouvert depuis juillet, il compte en août: expected null to be truthy
+AssertionError: la maison reste: expected false to be true // Object.is equality
+      Tests  3 failed | 4 passed (7)

@@ -799,3 +799,33 @@ mesuré par la même autorité. Un patch qui ne change aucun Soll clos passe.
 * **Voisins** (un fichier à la fois) : les 22 bancs du module qui ferment un
   mois et les 8 bancs hors module qui touchent la maison et le Monatsabschluss
   — **30 fichiers / 505 clauses / 0 rouge**.
+
+---
+
+# PORTE ⑮ — `unterkunft.loeschen` : la maison qui emporte ses séjours (train 5)
+
+**Train 5 · 23.10.2026.** Décision (b) du GEL. `numstat 2 2` sur
+`repository.js` (2271 → 2271) : l'import l.43 et la **l.184**, derrière le
+`throw` du motif — la ligne garde son motif cité (`MISSING REASON 184`) mot
+pour mot, l'appel vient après lui sur la même ligne : un motif manquant est
+nommé d'abord (clause ⑦, sonde B). Les l.179-183 (0 citation) sont du
+commentaire **avant** le motif ; y poser l'appel l'aurait fait passer devant.
+
+La maison partie, ses séjours partent avec elle, et chacune de leurs nuits sort
+des mois qu'ils recouvrent. Le calcul (`loeschenMonate`, monatsTore.js) :
+l'**étendue entière** de chaque séjour, fin ouverte jusqu'au mois courant —
+`anlegenMonate` de la porte ⑪, emprunté. Aucun libellé neuf.
+
+**Ce que je n'ai pas élargi, et je le nomme** : une maison **sans** séjour mais
+dont un mois clos relit le repli `kostenMonat` (porte ⑭) emporte aussi ce Soll
+en partant. La décision (b) dit « un séjour » : je m'y tiens (clause ⑥, la
+maison sans séjour part) et je le laisse écrit pour une décision.
+
+* **Rouge d'abord** : 3 rouges / 4 verts. **Vert après** : **7/7**.
+* **Trois sondes** (assertion d'applicabilité comprise) : **A** (verrou retiré)
+  → ①②③ ; **B** (verrou devant le motif) → **⑦ seule** ; **C** (les deux bornes
+  du séjour, pas l'étendue) → ①②③.
+* **Gate Sweep** : `CLOSED MONTH` `ohne` → **`gruen 184`** ; `MISSING REASON
+  184`, `STALE VERSION/CAS 185`, `DOUBLE CLICK 177`, `IDEMPOTENCE 176`, `AUDIT
+  253` inchangés.
+* **Voisins** (un fichier à la fois) : **31 fichiers / 513 clauses / 0 rouge**.
