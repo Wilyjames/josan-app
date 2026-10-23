@@ -4539,3 +4539,42 @@ jour-par-jour à corriger ici, donc rien à router à son sujet.
 **Verdict : 0 chemin, parmi les cinq nommés, n'ignore réellement la
 règle** — quatre la consultent correctement, le cinquième n'a pas la
 forme de défaut recherchée.
+
+## 23.10, 03 h 40 Berlin (réel) — Unterkunft : A15 pas encore à l'écran — rien à mesurer aujourd'hui, pas une fonctionnalité cassée
+
+Demande du coordinateur : préparer le script de preuve A15 (tâche du
+Unterkunft-Manager + avis MA « freigegeben »). Avant d'écrire un script voué
+à l'échec, vérifié directement sur `sim5/train-3-compo` (`a751e1457`), pas
+pris sur la seule annonce.
+
+**O6 a bien rendu** (commit `7d4f12333` + suite `345796a4c`) :
+`src/modules/unterkunft/planFreigabe.js` (171 lignes, neuf) déduit
+`UK_SUCHE_TYP="unterkunft_suche_offen"` (tâche manager) et
+`UK_FREIGABE_TYP="unterkunft_freigegeben"` (avis MA) depuis le dossier de
+décision existant, plus le déverrouillage du pas `bedarf_bestaetigt` dans
+`entscheidung.js` (l'exigence de l'offre déjà trouvée est déplacée à
+`angebot_gefunden`).
+
+**MAIS** : le fichier le dit lui-même en tête (« aucun composant ne le
+monte ») et je l'ai vérifié par un grep exhaustif de tout l'arbre `src/` de
+`train-3-compo` sur les 6 identifiants exportés (`planFreigabe`,
+`UK_SUCHE_TYP`, `UK_FREIGABE_TYP`, `ukSucheId`, `ukFreigabeId`) : seuls son
+propre test et un faux positif sans rapport (`planFreigabeProbe`, un helper
+de test Lohn homonyme) le citent. **Zéro composant, zéro cloche, zéro écran
+ne consomme ces faits à cette heure.** C'est attendu et nommé par O6
+lui-même : sa part était « le domaine Unterkunft — les faits » seuls ; la
+cloche revient à O7, l'écran MA et le Kasten du Wochenplan à O1. Vérifié :
+O7 (`sim5/korrektur-o7`, derniers commits sur `ABW-FUHRPARK-01`) et O1
+(`sim5/korrektur-o1`, derniers commits sur `ABW-PLAN-CHAMPS-PERDUS-01`/
+`torWache`) n'ont rien poussé sur A15 à cette heure.
+
+**Conclusion : aucun script de preuve à l'écran n'est possible aujourd'hui**
+— il n'y a rien à l'écran à mesurer, pas une fonctionnalité cassée. Écrire un
+script maintenant ne ferait que confirmer une absence attendue, pas tester
+quoi que ce soit. Prêt pour la suite dès qu'O7/O1 poussent : identifiants à
+chercher — `UK_SUCHE_TYP`/`UK_FREIGABE_TYP` (types de cloche), les 3
+libellés i18n (« Unterkunft suchen », « Unterkunft freigegeben », «
+Nächte », cinq langues, `src/i18n.js` via `ttFor`), `PLAN_FREIGABE_SCHRITT`.
+
+Détail complet : `etat/TRAIN-unterkunft.json`. Hors connexion, toujours en
+veille jusqu'à la pose du train 3 (S058).
