@@ -563,6 +563,7 @@ porter son propre sha : les voici, dans la forme exacte demandée.
 | lot C : relecture MONATSSPERRE ①-⑧ — 4 trouvailles | **`c77233f1d`** |
 | lot C : relecture Schulung reprise — 3 trouvailles | **`26e8f5669`** |
 | lot C : relecture banc 1928 — 2 trouvailles | **`1a58caf9a`** |
+| lot C : relecture MONATSSPERRE ⑨⑩ — 2 trouvailles (interrompue) | **`cfcdf67e1`** |
 
 Où lire chacun :
 
@@ -668,6 +669,19 @@ correction du GMSR n'a pas bougé d'un caractère.
   motif — le banc ne distingue donc pas une régression d'un reformatage. Remède
   à portée : qu'⑪ exige la condition **exacte**, et non la présence de chaque
   terme.
+
+- `cfcdf67e1` → `etat/LOT-C-RELECTURE-MONATSSPERRE-9-10.md` : portes ⑨
+  (`ca7b5bb16`) et ⑩ (`35010f149`). **Relecture interrompue** par le contre-ordre
+  (MONATSSPERRE part au train 5) : le point 4 d'O6 n'était pas poussé, et une
+  piste sur ⑨ reste non mesurée — elle est écrite dans le rapport. Tenu : 1:1
+  (`repository.js` 2 271 → 2 271, trois hunks équilibrés), le raisonnement de ⑩
+  qui sépare les dates du montant, et `kaution` exclue à bon droit (vérifié).
+  **Deux trouvailles exécutées** : le crayon éteint le loyer d'un mois clos par
+  le `status` (900 € → 0 € au 15.08, **zéro mois demandé** — `vertragAktivAm`
+  filtre « Beendet » en amont des deux champs d'argent) ; et un montant écrit
+  avec une **virgule** demande les six mois même inchangé
+  (`Number("900,00")` = NaN, `NaN !== NaN`), donc tout crayon sur un bail
+  devient impossible dès qu'un mois recouvert est clos.
 
 Un rouge traverse ces rejeux sans être le mien et sans être masqué :
 `agenten-11-09-rezepte-dokumentation`, clause X05 d'O4 contre
