@@ -1,0 +1,48 @@
+
+ RUN  v4.1.11 C:/Users/wilfr/josan-app/.claude/worktrees/pensive-austin-52b19f
+
+ ❯ src/__tests__/lauf4/leser-anker-poser.test.js (21 tests | 1 failed) 7099ms
+     × ⑬ l'artefact sur disque est au niveau de son générateur 1655ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/lauf4/leser-anker-poser.test.js > LAUF 4 · l'extraction par fichier, les trois lots > ⑬ l'artefact sur disque est au niveau de son générateur
+AssertionError: l'extraction a bougé sans être régénérée: expected '# LAUF 4 · LES ANCRES D’APP À POSER —…' to be '# LAUF 4 · LES ANCRES D’APP À POSER —…' // Object.is equality
+
+- Expected
++ Received
+
+@@ -31,14 +31,14 @@
+
+  **L’existant gagne là où il est, il ne s’étend pas.** Mesuré sur `src/` hors bancs, à la tête ci-dessus :
+
+  | forme | lignes |
+  |---|---|
+- | `data-anker="…"` littéral | 2 381 |
++ | `data-anker="…"` littéral | 2 364 |
+  | dont au schéma K16 (`data-id` à côté) | 110 |
+  | `data-anker={… + …}` **cuite** | 203 |
+- | `data-testid={… + …}` **cuite** | 52 |
++ | `data-testid={… + …}` **cuite** | 51 |
+
+  La forme cuite existe donc déjà — `SonstigeAntraegeBereich.jsx:164` en est l’exemple cité par la
+  coordination. Elle n’est pas à défaire dans cette fenêtre ; elle n’est pas non plus à recopier
+  dans une pose neuve.
+
+
+ ❯ src/__tests__/lauf4/leser-anker-poser.test.js:198:84
+    196|     const tabellen = ECHTE.map(({ lot, datei }) => ({ lot, T: JSON.par…
+    197|     const r = extraktion(tabellen, quellenBaum());
+    198|     expect(readFileSync(ZIEL, "utf8"), "l'extraction a bougé sans être…
+       |                                                                                    ^
+    199|   });
+    200|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 32 passed (33)
+   Start at  20:30:12
+   Duration  52.60s (transform 3.47s, setup 3.98s, import 1.05s, tests 46.90s, environment 0ms)
+
