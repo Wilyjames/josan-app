@@ -314,14 +314,14 @@ export function materialVerlauf(weeks, { inventar = [], bewegungen = [], rueckga
     if (!w) return;
     (w.blocks || []).forEach((b, bi) => {
       if (!b) return;
-      const title = (b.titles || []).find(Boolean) || ("Baustelle " + (bi + 1));
+      const titel = (d) => clean((b.titles || [])[d]) || (b.titles || []).find(Boolean) || ("Baustelle " + (bi + 1)); // ABW-MATERIAL-LAGERABGLEICH-GMSR-CROSS-BAUSTELLE-01 : `titles` est un titre PAR JOUR (`emptyBlock`, woche.js:654) et l idiome de la maison lit celui DU JOUR d abord (woche.js:819) — le premier titre du bloc comptait le materiel de mercredi sur la Baustelle de lundi
       (b.mat || []).forEach((m, mi) => {
         if (!clean(m && m.name)) return; // keine leeren Platzhalter im Verlauf
         const dtag = m.tag ?? 0;
         const date = dayDate(w.monday, dtag);
-        const ableitung = materialPlanStatus(m, title, inventar, bewegungen, rueckgaben);
+        const ableitung = materialPlanStatus(m, titel(dtag), inventar, bewegungen, rueckgaben);
         out.push({
-          wi, bi, mi, tag: w.tag, monday: revDate(w.monday), baustelle: title,
+          wi, bi, mi, tag: w.tag, monday: revDate(w.monday), baustelle: titel(dtag),
           dtag, date, dateIso: date ? isoDay(date) : null,
           artikelId: m.artikelId || ableitung.artikelId || null,
           // AUDIT 06.08 (JOSAN-P1-027) — n°109(b) : « chaque ligne de materiel
