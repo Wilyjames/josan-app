@@ -671,3 +671,33 @@ partie saine » : un train se pose entier ou pas du tout.
   (c'est ce que le coordinateur a déjà fait une fois : ce qui sort va au train 5) plutôt que de
   retenir tout le reste : les trains 2 et 3 sont en production, rien n'oblige le train 4 à être
   gros.
+
+## 13.4 Mesures du coordinateur sur le triage (03b2d725e, lecture des assertions — rien n'est encore corrigé)
+
+**(2) CINQ LANGUES — ce n'est PAS « trois entrées manquent ».**
+La clef « Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen. » existe DEUX fois, avec des mots différents :
+- `src/i18n.auto.js:41580/55453/69321` est posée par O1 (e0704a0b3, STAMM-REFUS-MUET). Elle donne :
+  - tr « … ana veriler değiştirilmeden bırakıldı. »
+  - pl « Nie zapisano stawek płac — dane podstawowe pozostawiono bez zmian. »
+  - ro « … datele de bază au rămas neschimbate. »
+- `src/i18n.js:3744` (`O4_STAMM_REFUS`) est posée par O4 (d3af3988a). Son banc `sim5-x05-refus-der-paie-fuenf-sprachen` (`ATTENDU`) attend :
+  - tr « ana veriler değişmedi »
+  - pl « Stawki płac nie zostały zapisane — dane podstawowe bez zmian »
+  - ro « … datele de bază neschimbate »
+
+C'est `i18n.auto.js` qui gagne au rendu ; fr et en coïncident. Aucune des deux versions n'a de locuteur : les deux sont DOUTEUSES.
+
+Vorschlag du coordinateur :
+- garder la clef dans `i18n.auto.js`, son foyer d'après le commentaire d'O4 lui-même (« à la fusion, la clef rejoint i18n.auto.js et le bloc se retire ») ;
+- retirer le bloc `O4_STAMM_REFUS` d'`i18n.js` ;
+- réécrire `ATTENDU` tr/pl/ro du banc avec sa source (e0704a0b3).
+
+C'est un choix de mots, pas une garde. À trancher par la principale.
+
+**(3) ANCRES ET CLASSES — le défaut vient du lot Kraftstoff lui-même, pas de la fusion.**
+- `.kf-einst` est utilisée dans `src/modules/kraftstoff/components/KraftstoffEinstellungen.jsx`, mais AUCUNE feuille ne la définit (design.klassen-existieren).
+- L'ancre `kraftstoff.verbrauch-schwelle-speichern` est citée dans `src/diagnose/schirme-nach-abbildung.json:2081`, mais elle n'est POSÉE dans aucun écran (schirme-nach-abbildung).
+- Les deux sont déjà ainsi sur la branche source eefdb78e9 : la branche Kraftstoff n'était donc pas verte seule.
+- Correction : poser la classe dans la feuille, et l'ancre (`data-testid`) sur le bouton d'enregistrement du seuil. On ne touche pas au JSON : il est écrit par l'outil seul.
+
+**i2-das-kabel-in-app-jsx (w7)** : la regex `const nurLesenStop=(r)=>{if(!nurLesen)return false;toast(tt(lesegrund(r))` ne trouve plus sa ligne. La forme de `nurLesenStop` a changé à la fusion ; le suspect est la garde X04/LNView, à confronter. App.jsx appartient à O1 : on remplace, on n'insère jamais.
