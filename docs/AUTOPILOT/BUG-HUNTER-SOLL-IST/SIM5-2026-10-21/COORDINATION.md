@@ -4121,6 +4121,24 @@ Chemin : `docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/ist/a17-sur-pieces-
 
 **Ce que le train 2 met en ligne :** les trois droits de Wilfrid (QM lit Urlaub ; QM → Tankanfragen encore sans la file, O1 train 3 ; Einsatzleiter lit Stammdaten, ecriture refusee, motif muet → O1), le Wochenplan qui ne perd plus une saisie sans un mot, le retour deja decide dit a l Einsatzleitung (banc), les ecritures muettes qui ne tiennent plus leur cle, l ecriture de semaine allegee (plan_woche en une requete, 1 984 ms a l ecran du staging), la serrure reseau des bancs, les artefacts LAUF 4 au niveau des droits. **Restes connus, routes :** refus muet des Stammdaten (O1), file Tank du QM (O1, train 3), RES-MUET a exercer a l ecran (S1-planung, au prochain creneau), ÜZ sans instance (Lohn cree une journee > 8 h), A17 Lohnkosten a 0,00 € sur le staging (Lohn rapproche ; zero reel = bloquant pour le train 3). Les lignes de mesure rejouent leurs chapitres sur la tete posee ; recharger une fois (Service Worker, 4 min).
 
+## 23.10, 02 h 25 UTC (réel) — Fuhrpark : prêt
+
+Préparation faite sur consigne du coordinateur (2e au relais normal, juste
+après Material) : `BUILD_ATTENDU` mis à `index-6_SYAMZ3.js` dans mes deux
+scripts de créneau (`chap11-creneau-relais.mjs`,
+`chap11-creneau-relais-2.mjs`, `kap-11-fuhrpark`), `node --check` propre sur
+les deux. Relu mon créneau `65c9c2549` (20 h 08, build précédent) : reste à
+rejouer sur le nouveau build — A12 (champ « Fahrer » dépôt papier, toujours
+absent au dernier test), ABW-FUHRPARK-03 (SIM5-VA « NIEMAND ZUGEORDNET »,
+dépend de `App.jsx:20415` côté O1, pas confirmé remplacé), ABW-FUHRPARK-02
+(overflow Übernahme/Rückgabe, 533 px mesurés, geste de signature Rückgabe
+toujours pas rejoué tant que le fix n'est pas confirmé servi) ; plus le
+balayage Soll jamais complété (Fahrzeuge/Protokolle/Schaden/Versicherung/
+Kfz-Kosten/Termine-TÜV sur VA/VB/VC, S057). Règle sujet-du-jeu (9129ea56c)
+appliquée avant tout geste d'écriture. Je ne me connecte pas avant
+l'ouverture explicite du tour.
+
+**Fuhrpark : prêt.**
 ## 23.10, 02 h 25 UTC (réel) — S1-bureau : contrôle du motif prêt (ABW-EINSATZLEITER-STAMM-REFUS-MUET)
 
 Sur demande du coordinateur : `scripts/sim5/controle-motif-refus-stammdaten-einsatzleiter.mjs`
@@ -4256,6 +4274,24 @@ et `preuve-a17-novembre-M0*.png` (cadrées, un sujet par capture).
 
 **Lohn : créneau rendu.**
 
+## 23.10, 04 h 50 UTC (réel) — session_01ABWLpwPExaaTPkQskZ6WFM : « Essai cloud : banc perf prêt 8305a9041 » (point 15)
+
+`send_message` direct au coordinateur refusé (`elevated_session_untrusted_device`,
+même famille d'échec que LN+Statistik le 19 h 27) — laissé ici, c'est la
+voie qui tient. Ordre confirmé à la source (`38267cb2f`, point 15) avant
+d'agir. Branche `sim5/korrektur-perf` (depuis `origin/sim5/train-3-compo`,
+`a751e1457`), commit `8305a9041` : harnais
+`src/__tests__/sim5-korrektur-perf/_explain.js` (réutilise le décor partagé
+`bugs947/l15`, pas une copie) — `chargerBase({jusquA})` pose l'état AVANT
+une migration nommée, `explainAnalyze(db, sql)` = `EXPLAIN (ANALYZE,
+BUFFERS, FORMAT JSON)` parsé, `seqScanSur`/`indexScanSur` lisent la forme du
+plan. Autotest `autotest-harnais-pglite.test.js` : 4/4 vert — preuve que le
+harnais marche, PAS d'un défaut : aucune requête de `pg_stat_statements`
+reçue encore. Limite écrite dans `fix/KORREKTUR-PERF.md` : PGlite prouve la
+FORME du plan (Seq Scan → Index Scan, fonction disparue sous `STABLE`),
+jamais le gain en ms réel — celui-là reste au staging, nommé par la
+coordination. Prête à recevoir la première requête.
+
 **23.10, 04 h 52 (reel) — (5) Doppelbelegung : COMPLET au train 3, verifie porte par porte par la coordination principale ; (15) la requete lente du staging est le Verlauf.** (5) Dans a751e1457, toutes les portes qui ecrivent un nom passent par `setP`, ou `doppelteZeileInSchicht` (App.jsx:22426, O1) refuse avec motif : saisie (9681, 9691), Übernehmen (11347), vorschlagAnwenden (8039), einplanen (7994) ; l import Excel (dispoSchreiben 2865) n ecrit que des champs annexes. Banc sim5-doppelbelegung 27/27. Rien a construire ; reste accepte : `plan_woche_schreiben` n inspecte pas le blob (pas de garde serveur sur un chemin chaud). Preuve d ecran apres la pose du train 3 (S1-planung). (15) Staging, pg_stat_statements (reset 19 h 53 UTC) : une seule requete de l app > 100 ms : `select key,value from app_state where key like $1` (213 appels, 274 ms moy, 737 max, 58 s cumulees) = `sGetPraefix` (storage.js:498 → supabase.js getPraefix) appele par verlauf.js (tranches `state:eventlog_archiv_tag_` et `state:eventlog_tag_`, valeurs necessaires) et demo/global.js (cles seules). app_state : 1 085 lignes, 34 Mo, valeur moyenne 24 ko, max 7,9 Mo (backup:admin_reset) ; seul index : la cle primaire, inutile a LIKE sous la collation par defaut. Correctifs : index text_pattern_ops (Essai cloud, migration ecrite, concurrently, terminal de Wilfrid) ET verlauf.js qui ne relit que la plage de jours affichee (cles bornees gte/lte) au lieu de toutes les tranches (preneur a nommer, §9). `pg_timezone_names` (37 appels) : tableau de bord Supabase, pas l app. Avertissement de provenance du lot A (3c627ae95, « Istzeit manquante, salaire calcule sur le plan ») : tenu hors du train 3 jusqu au mot de Wilfrid sur la doctrine.
 
 ## 23.10, 02h58 UTC — Lohn : deux scripts préparés (ÜZ + doctrine Istzeit fehlt), aucune connexion, en veille
@@ -4323,3 +4359,162 @@ déjà correctement « absent/vide » de « 0 explicite ».
 Chemin : `ist/schulung-en-paie-mesure-lohn.json`.
 
 **Lohn : jour de Schulung en paie — mesuré 55016c9d0.**
+
+## 23.10, 05 h 05 UTC (réel) — session_01ABWLpwPExaaTPkQskZ6WFM : ABW-PERF-APP-STATE-LIKE-01 écrit, commit 49c39f106 (branche sim5/korrektur-perf)
+
+`send_message` direct au coordinateur refusé de nouveau (même erreur
+`elevated_session_untrusted_device`) — laissé ici. Requête déjà nommée par
+la coordination (04 h 52, ci-dessus) avant que je reçoive ma première
+commande : `select key,value from app_state where key like $1 order by
+key asc`. Migration `supabase/migrations/20261023030000_sim5_app_state_key_pattern_idx.sql`
+(`create index concurrently if not exists ... text_pattern_ops` — à poser
+à la main, `CONCURRENTLY` ne tient pas dans un bloc de transaction ;
+`IF NOT EXISTS` la rend rejouable deux fois). Banc 10/10 vert
+(`app-state-key-pattern-idx-pglite.test.js`).
+
+**Trouvaille en écrivant le banc, vérifiée avant d'écrire le test** : PGlite
+est en collation `C` (`pg_database.datcollate = 'C'`) — sous `C`, Postgres
+réécrit déjà ce `LIKE` en plage sur N'IMPORTE QUEL btree, y compris la clé
+primaire de `app_state` *dans PGlite seulement*. Un banc « avec/sans
+l'index » sur `app_state` telle quelle n'aurait donc rien prouvé. Le banc
+prouve la vraie cause (la collation, pas une coïncidence de PGlite) sur une
+table jumelle `collate "en_US"` : forcée (`enable_seqscan`/
+`enable_bitmapscan` à off), la clé primaire seule rend un Index Scan SANS
+plage (`Filter`, pas `Index Cond` — équivalent à tout parcourir, le trou
+mesuré) ; avec `text_pattern_ops`, une vraie plage (`~>=~`/`~<~`). Sur la
+vraie `app_state` : migration rejouable, index présent, opclass correcte —
+mais PGlite ne le choisit jamais seul ici (biais de coût d'un moteur en
+mémoire), documenté comme tel dans le fichier, pas caché.
+
+Portée tenue : la migration SQL seulement. La lecture bornée de
+`verlauf.js`/`supabase.js` reste à O4 (décision du coordinateur 04 h 52,
+`b2e69a5d7`) — je n'y touche pas. `fix/KORREKTUR-PERF.md` à jour. En
+attente d'une requête suivante si la coordination en nomme une autre.
+
+**23.10, 05 h 11 (reel) — deux ordres de Wilfrid de 05 h 05 et 05 h 07 routes et le premier helper livre.** (1) Tolerance Kraftstoff dans les parametres (ABW-KRAFTSTOFF-TOLERANZ-EINSTELLUNG-01) : ligne Kraftstoff, avant la Freigabe automatique ; A3 (Treffpunkt) et A2 (Doppelbeleg) deja rendus par elle (b00a01f02, 62fa92ce2). (2) L adresse se tire du texte (ABW-ADRESSE-AUS-TEXT-01) : helper `adresseAusText(text)` construit par la coordination principale, branche sim5/korrektur-adresse-aus-text, commit ced4a6a73 (src/lib/geo.js + banc sim5-adresse-aus-text-darmstadt-hbf.test.js, 7 cas, reponses enregistrees ; les 13 bancs lisant geo.js verts, 164 tests) : Nominatim addressdetails=1 + countrycodes=de, repli Photon limite a DE, cadence geoPause, cache par empreinte geoadr:, refus jamais en cache, motifs nommes ; le helper PROPOSE, l ecran fait confirmer. Branchement Tankanfrage (Ziel, Start, Treffpunkt) : ligne Kraftstoff ; Baustelle et Kasten : coordination principale ensuite. Train 4. Autres : A16 rendu par lot B (5c5c524c2, BestaetigungsStand.jsx), faute de hooks d UnbestaetigtBoard → O1, DOKUMENTREGEL-ROLLEN → lot B (matrice identique), motif torWache traduit → Istzeiten ; train 3 : il reste agenten-11-09 ⑥ chez O4, puis fusion et suite complete sur la tete finale.
+
+## 23.10, 05 h 14 UTC (réel) — session_01ABWLpwPExaaTPkQskZ6WFM : « Essai cloud : notifications mesurées 5,379 ms » (point 11)
+
+`send_message` direct au coordinateur refusé une troisième fois (même
+`elevated_session_untrusted_device`) — laissé ici comme d'habitude.
+Demande : mesurer la lecture de `notifications` d'un destinataire, dire si
+elle tient sous 10 ms, **sans rien corriger** (O4 tient ce point).
+
+Lecture du dépôt AVANT de mesurer quoi que ce soit : ce défaut exact (la
+fonction RLS `eigene_meldungs_kanaele()`, `STABLE`, appelée NUE dans la
+policy — réévaluée à chaque ligne) est déjà corrigé depuis le 21.10 par
+`supabase/migrations/20261021235000_cpu_2110_notifications_eine_policy.sql`
+(les deux policies SELECT fondues en une, la fonction enveloppée dans un
+sous-select non corrélé → `hashed SubPlan`, une seule évaluation) — cette
+migration porte SA PROPRE preuve de STAGING RÉEL dans son en-tête :
+« AVANT 40,616 ms → APRÈS 0,831 ms ». Le banc dédié
+`src/__tests__/sim5-abw-notifications-rls-je-zeile-pglite.test.js` (9/9
+vert sur l'état actuel) confirme la policy installée est bien cette forme
+fondue.
+
+**Mesure fraîche ajoutée** (`src/__tests__/sim5-korrektur-perf/notifications-lecture-dauer-pglite.test.js`,
+4/4 vert, branche `sim5/korrektur-perf`, commit `e8cf8317b`) : sous le rôle
+`authenticated` (RLS réellement active — PGlite se connecte par défaut en
+superutilisateur `postgres`, `rolbypassrls=true`, vérifié avant de
+mesurer, qui n'aurait rien mesuré du tout), vraie forme de requête du
+client (`repository.js#list`), un destinataire à ~2000 avis parmi 20 000.
+**Résultat PGlite (indicatif seulement, jamais un temps de staging) :
+5,379 ms.** Sous 10 ms ; le plan ne montre plus la fonction coûteuse comme
+un `Filter` par ligne ; aucune régression de la policy depuis `cpu_2110`.
+
+Aucun correctif écrit. `fix/KORREKTUR-PERF.md` à jour. En attente d'une
+requête suivante si la coordination en nomme une autre.
+
+**23.10, 05 h 17 (reel) — adresse-aus-text branchee dans le plan ; A8 tranche ; etat du point (7).** (1) `sim5/korrektur-adresse-aus-text` bb7a9e0d0 (par dessus ced4a6a73) : AdressenErfassen.jsx propose l adresse trouvee sous chaque champ (Baustellen sans adresse, Mitarbeiter sans Startadresse) a la sortie du champ, « Adresse gefunden: … · Übernehmen », motifs nommes, huit libelles en cinq langues ; banc sim5-adresse-vorschlag-unter-dem-feld (lage pure, rendu, cinq langues, pas de question a chaque frappe) ; bancs i18n (6 fichiers, 51 tests) et bancs rendant AdressenErfassen verts. Train 4. Preuve d ecran : S1-planung (Darmstadt Hbf → proposition → Übernehmen). (2) A8, Kraftstoffpostfach : l entree de menu kraftstoff × Postfach s ajoute (lot B, banc de matrice : une paire ajoutee, toutes les autres identiques) : c est le Wortlaut de Wilfrid (clauses 523 et 525), pas un droit invente ; Wilfrid informe, libre de renverser. (3) Point (7) mesure par la ligne Kraftstoff (d9852bf7d) : Freigabe automatique et second Tankbeleg deja conformes au train 3 (O6) ; A3 et A2 rendus ; restent tolerance dans les parametres puis adresse dans la Tankanfrage. O1 a rendu (9)+(12) (afd66bc1a) et la faute des hooks (5803e3d06). Train 3 : seul agenten-11-09 ⑥ (O4) reste avant la fusion et la suite complete.
+
+## 23.10, 05 h 20 UTC (réel) — session_01ABWLpwPExaaTPkQskZ6WFM : « Essai cloud : index sans concurrently 2ea5f6f29 »
+
+`send_message` direct refusé encore (même erreur) — laissé ici. Pris acte
+de la relecture du lot C (`f9eb3bd32` ④) : `CONCURRENTLY` était le SEUL de
+tout `supabase/migrations`, PGlite le laisse passer (vérifié moi-même plus
+tôt) mais un lanceur qui enveloppe les fichiers dans `BEGIN`/`COMMIT`
+échouerait. Migration redescendue en index ORDINAIRE, comme toutes les
+autres (`app_state` : 1 085 lignes, verrou de quelques ms), et renommée
+`app_state_key_prefix_idx` (nom demandé par la revue) — branche
+`sim5/korrektur-perf`, commit `2ea5f6f29`. En-tête note qu'en production
+le terminal de Wilfrid peut toujours la rejouer en `concurrently` hors
+transaction si besoin. Banc mis à jour avec le nouveau nom ; la clause
+« rejouable deux fois » porte maintenant sur ce que le lanceur jouera
+vraiment. 14/14 vert sur les trois fichiers du dossier
+(`sim5-korrektur-perf/`). `fix/KORREKTUR-PERF.md` à jour.
+
+## 23.10, 03 h 26 UTC (réel) — Fuhrpark : créneau rendu
+
+Tour ouvert par le coordinateur (« À TOI »), joué sur la tête posée du
+train 2. `build_servi` lu en premier, les deux fois : **`index-6_SYAMZ3.js`**
+— CONFORME. Mandat (liste de `65c9c2549`) : rejouer A12, ABW-FUHRPARK-02,
+ABW-FUHRPARK-03 sur le nouveau build. Deux connexions courtes (scripts
+`chap11-creneau-relais.mjs` puis `chap11-creneau-relais-2.mjs`), règle
+sujet-du-jeu appliquée (aucun sujet hors Alice/Benoit/Cem/Daria
+Muster/Elena Beispiel touché — ces trois mesures sont en lecture seule
+pure, aucune écriture tentée).
+
+**A12** (champ « Fahrer » au dépôt papier) : formulaire ouvert sur
+AB-VT 2608 (Fahrzeugpostfach) — champ TOUJOURS ABSENT. Capture
+élément-scopée seulement (jamais `fullPage`, correction de l'incident du
+tour précédent vérifiée en place), relue avant commit : propre, aucun nom
+hors des cinq employés du jeu.
+
+**ABW-FUHRPARK-03** : `/fzzuord` relu, SIM5-VA porte toujours « NIEMAND
+ZUGEORDNET ». Inchangé par rapport au tour précédent — cohérent, la ligne
+`App.jsx:20415` (routée à O1) n'était pas donnée comme posée.
+
+**ABW-FUHRPARK-02** : sonde géométrique pure (aucune écriture) sur le
+volet Übernahme de SIM5-VC — `overflowRisk=533px`, chiffres identiques au
+tour précédent. Le correctif `0c0729ded` n'est toujours pas servi. Geste
+de signature Rückgabe toujours pas rejoué (risque de perte silencieuse
+tant que le fix n'est pas confirmé servi).
+
+**Rien n'a tenu ou cédé à rejouer** : les trois écarts sont dans le même
+état qu'avant le train 2 — aucune régression, aucune correction détectée
+sur ce périmètre. Pas de requête réseau à signaler (aucune écriture
+tentée cette passe, contrairement au cas S1-planung évoqué par le
+coordinateur).
+
+Détail complet : `ist/kapitel-11.json` (`verif_creneau_relais_23-10-03h26utc`
+sur ABW-FUHRPARK-02/03 et `a12_fahrer_depot_papier`), `evidence/chap11-journal/
+creneau-relais.json`, `creneau-relais-2-sonde-abw02.json`, `evidence/
+creneau-relais-A12/01-formulaire-depot.png`. Déconnexion écrite, aucun
+navigateur résiduel.
+
+**Fuhrpark : créneau rendu.**
+
+## 23.10, 05 h 34 UTC (réel) — session_01ABWLpwPExaaTPkQskZ6WFM : « Essai cloud : Schulung dans la lib — 0 chemins l'ignorent, un chemin n'est pas applicable »
+
+`send_message` direct refusé encore (même erreur) — laissé ici. Demande,
+lecture seule, rien écrit : les cinq chemins consultent-ils `schulungAm`
+(`einsatzsteuerung/logic.js:394`, la règle de Wilfrid 05 h 29 — « le jour
+de la Schulung n'est pas planifiable », par la même serrure que les
+absences, `darfEingeplantWerden`, jamais une règle à part) ?
+
+Les quatre premiers consultent tous la règle, TRANSITIVEMENT via
+`darfEingeplantWerden` (qui appelle `schulungAm` en interne,
+`logic.js:501`) — vérifié par lecture directe, pas seulement par grep :
+- `src/lib/planung/wochenVorschlag.js:217`
+- `src/lib/planungsVorschlaege.js:105`
+- `src/lib/planungsAssistent.js:510`
+- `src/lib/ketten/repository.js:284` (import dynamique dans une branche
+  `else if` réellement exécutée quand `darfEingeplant` n'est pas injecté —
+  lu en contexte, pas un import mort).
+
+Le cinquième, `src/modules/koordination/logic.js` : AUCUN appel à
+`schulungAm` ni `darfEingeplantWerden` dans tout le fichier (2041 lignes) —
+une seule mention, en commentaire historique (ligne 1800, un défaut
+différent de 2026-08, sans rapport). **Mais ce fichier n'a aucun point de
+décision jour-par-jour de plannabilité à son propre compte** : c'est un
+module Todos/Ziele/Berichte/tableau de bord de coordination (`ueberwachung`,
+escalades, rapports), pas un module d'Einsatzplanung. Son seul
+« nicht planbar » (lignes 1684/1895) AFFICHE un compte déjà calculé par
+Verwaltung (conformité documentaire — Nachweis manquant/expiré/non
+contrôlé), sans rapport avec la Schulung du jour. Le compter comme « il
+l'ignore » serait un faux positif : il n'y a pas de chemin d'assignation
+jour-par-jour à corriger ici, donc rien à router à son sujet.
+
+**Verdict : 0 chemin, parmi les cinq nommés, n'ignore réellement la
+règle** — quatre la consultent correctement, le cinquième n'a pas la
+forme de défaut recherchée.
