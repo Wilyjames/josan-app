@@ -269,6 +269,8 @@ origin/sim5/kampagne` pour mesurer le code que l'écran sert vraiment.
 
 ## 0 bis. Les décisions de Wilfrid, déjà tranchées
 
+**23.10, 06 h 16 (réel, Berlin) — coordinateur cloud, DÉCISION DÉLÉGUÉE (§9, O7 inactif) : deux pas écrits.** (a) **O4 reçoit `src/modules/verlauf/components/VerlaufView.jsx` pour UNE ligne, la 266**, remplacée 1:1 par l'appel borné `verlaufListe(null, spanne)` / `verlaufArchiv(null, spanne)` (journal borné cfd7b76dc), banc rouge d'abord, élargissement d'un jour UTC/local compris ; rien d'autre dans ce fichier. Puis BLANC-O4-NOTIF-02 (clé « nx- » de glocke_senden). (b) **O1, après le correctif du plan (App.jsx:2421)** : App.jsx:1928 cesse de jeter la raison (`console.warn` + `false` nu) — la raison remonte à l'appelant, remplacement 1:1. Train 4. Si Wilfrid dit autrement, sa parole remplace celle-ci.
+
 **23.10, 05 h 33 (réel, Berlin) — MOT DE WILFRID (ses mots, au coordinateur cloud) : « s il ya uneautre queston tu tranches selon ton vorschlag ».** Toute question ouverte qui n'est pas une des trois réserves (droit donné ou retiré, écriture en production, déploiement de production — celles-ci restent à la principale et à Wilfrid) est tranchée par le coordinateur cloud selon sa proposition, signée « DÉCISION DÉLÉGUÉE », jamais présentée comme les mots de Wilfrid.
 
 

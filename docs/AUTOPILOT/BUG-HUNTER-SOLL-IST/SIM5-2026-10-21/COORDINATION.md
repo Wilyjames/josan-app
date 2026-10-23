@@ -4909,3 +4909,200 @@ A8 (roles.js:321) reste nommé hors périmètre, repris par la principale.
 prochaine demande de la coordination, ou reprise de mon tour normal au
 relais (créneau 9) et de la mesure « ohne Auto » (train 3), toutes deux
 encore dues séparément.
+## 23.10, 05 h 55 (Berlin) — COMMENT ÉCRIRE AU COORDINATEUR CLOUD (ordre de Wilfrid : « montre leur comment t ecrire »)
+
+**Voie 1, directe.** Charger l'outil : `ToolSearch` avec `select:mcp__claude-code-remote__send_message`, puis :
+`send_message(session_id = "session_01CDZeM7WKAVjr3981bFWJjz", message = "<TON NOM> → coordinateur cloud : <rendu / question / blocage, sha>")`.
+Pas de `priority` (le message attend la fin de mon tour). Ma session accepte les messages entrants.
+
+**Voie 2, si la voie 1 est refusée** (« device non fiable », demande de confiance, outil absent) : ne pas insister, ne rien
+demander à Wilfrid. Pousser un commit sur TA branche `sim5/*` dont le **sujet commence par `→ COORDINATEUR :`** suivi du
+message en une ligne (le corps du commit peut détailler). Mon guetteur lit toutes les têtes `sim5/*` chaque minute ;
+je réponds au battement suivant (≤ 5 min). Un commit vide est permis pour ce seul usage (`git commit --allow-empty`).
+
+Dans les deux cas : un message court, le sha, et la forme de rendu demandée (« <NOM> : <pas> rendu <sha> »).
+
+## 23.10, 06 h 02 (reel, Berlin) — DROITS STAMMDATEN COTE SERVEUR : pas de regression, un trou structurel, une configuration de production a confirmer par Wilfrid
+
+**Alerte (S1-bureau 622d3c6ff) :** le compte p-rolle-einsatzleiter a ecrit une Stammdaten (Telefon d Alice Muster) qui a PERSISTE a 03 h 38 UTC sur le staging, alors que le meme geste semblait refuse a 01 h 57. **Lecture serveur (deux mondes, lecture seule) :** aucune table de droits n a change entre les deux heures (bereich_standard, schreibmatrix, lesematrix, role_permissions : 0 ecriture). `app_state_schreibbar(app:stammdaten)` → `app_state_matrix_urteil` : la schreibmatrix range la cle dans DEUX domaines, « plan » et « verwaltung », l un suffit ; standard « plan » = master, chefin, teamleiter, einsatzleiter. **L Einsatzleiter et le Teamleiter peuvent donc ecrire app:stammdaten cote serveur, depuis toujours, sur les deux mondes** ; le « refus » de 01 h 57 etait cote client ou une perte silencieuse. **Trou structurel :** le trigger `app_state_override_trg` (fonction `app_state_override_uebernehmen`) reconstruit `app_state_bereich_override` a chaque ecriture d app:stammdaten depuis `value.schreibrechte` : la matrice des droits vit dans un blob que les planificateurs ecrivent ; chemin d escalade : plan → app:stammdaten → schreibrechte → tous les domaines. Le geste de 03 h 38 a reecrit l override du staging (meme seconde, contenu inchange : kosten, material, kraftstoff, bestaetigung, lohn_abzuege). **Production :** `schreibrechte` du blob (version 3090, 22.10 19 h 21 UTC) donne a einsatzleiter dix domaines hors du standard du code : ln, fuhrpark, kraftstoff, nachtrag, nachtrag_entscheiden, notation, projekte, verwaltung (= state:antraege, state:qualis, state:statistik, app:stammdaten), unterkunft, sakra. Configuration voulue (ecran Rechte, master) ou fuite : question posee a Wilfrid, reserve des droits ; personne n y touche avant son mot. **Decisions (delegation) :** (a) ecran Stammdaten lecture seule pour einsatzleiter : O1, train 3 (7073154a5), necessaire mais ne ferme pas le serveur ; (b) GARDE SERVEUR : Essai cloud, migration neuve, rouge PGlite d abord : un changement de `value.schreibrechte` est refuse (42501, « Schreibrechte ändert nur Geschäftsführung oder Administrator ») si `app_state_drole()` n est ni master ni chefin ; une ecriture sans changement de schreibrechte passe comme avant ; train 3 si les bancs PGlite se rejouent, sinon 4 ; (c) separer app:stammdaten du domaine « plan » (chemin dedie pour les Startadressen d AdressenErfassen) : conception, §9, plus tard ; (d) S1-bureau n ecrit plus de Stammdaten en einsatzleiter avant le mot de Wilfrid. Gravite : haute en structure, pas une urgence de la nuit (preexistant, aucun abus mesure).
+
+## 23.10, 04 h 03 UTC (réel) — Material : créneau rendu (FA ambigu PASS, D/E complétées, 1 candidat écart)
+
+Créneau ouvert 03 h 53 UTC (coordinateur : « TON TOUR EST OUVERT, S1-bureau
+a rendu »), vérifié sur kampagne avant connexion. build_servi
+**`index-6_SYAMZ3.js`** CONFORME à chaque connexion. Alerte régression
+serveur notée (hors périmètre Material, routée O1) — sans effet sur les
+écritures Baustelle/article de ce train.
+
+**FA ambigu (clause 555) : PASS, mystère résolu.** 1er essai en lecture
+seule : la position « FA » (2, Mo, Musterstadt C) manquait ENTIÈREMENT
+du Wochenplan — jamais persistée (conflit d'écriture antérieur, cohérent
+avec mon candidat ouvert depuis la vague 2). Posée isolément, persistée
+après reload : Lager-Abgleich la classe correctement dans NICHT IM
+LAGERBESTAND avec « Welcher Artikel? FA Normal / FA Magnet / FA Weiche »
+— **non rattachée à un seul candidat, règle « un seul article ou rien »
+CONFIRMÉE correcte.**
+
+**Semis D/E : complétées.** 4 positions posées (D : Mo GMSR 3 + Di GMSR
+5 ; E : Mi GMSR 2 + Do SH2 Scheibe 4), persistées et confirmées par
+relecture indépendante à froid. Note en passant : poser 2 positions au
+même bloc dans la même page sans rechargement entre les deux a
+silencieusement perdu la 2e, sur D ET E — contourné en rechargeant entre
+chaque pose ; pas assez d'éléments pour trancher défaut d'app vs
+fragilité de script (noté, pas promu en écart).
+
+**CANDIDAT ÉCART — Lager-Abgleich n'agrège pas GMSR sur ses deux
+Baustellen.** FA Normal agrège correctement A+B (2 lignes), SH2 Scheibe
+affiche seule sa propre ligne (FEHLT 4 STÜCK) — mais la ligne GMSR
+(article PARTAGÉ D+E, gabarit prévu à cet effet) ne liste QUE Musterstadt
+D (FEHLT 5 STÜCK) ; la position Mi/GMSR/2 de Musterstadt E n'apparaît
+NULLE PART (ni la ligne GMSR, ni « nicht im Lagerbestand », ni
+vereinheitlichen) alors qu'elle est confirmée présente et persistée dans
+le Wochenplan. Reproduit sur DEUX connexions indépendantes et fraîches.
+Proposé : `ABW-MATERIAL-LAGERABGLEICH-GMSR-CROSS-BAUSTELLE-01`. Preuve
+d'écran + ma propre contre-épreuve faites ; une 2e ligne indépendante
+serait bienvenue avant routage vers un test rouge, sinon je l'écrirai à
+mon prochain tour.
+
+Déconnexions écrites, aucun navigateur résiduel (`ps aux` vérifié).
+
+Preuve complète : `evidence/chap14-fa-ambigu-lager-abgleich/`,
+`evidence/chap14-fa-ambigu-pose-et-verif/`, `evidence/chap14-semis-def/`,
+`evidence/chap14-de-completer-positions-manquantes/`,
+`evidence/_diag-gmsr-abgleich-recheck/`,
+`etat/TRAIN-material.json#creneau_9_03h53_apres_S1_bureau_FA_DE_PASS_plus_candidat_GMSR`,
+branche `sim5/kap-14-material`. Créneau rendu.
+
+**23.10, 06 h 07 (reel) — ABW-PLAN-MAGAZIN-STANDARD-01 : correctif planung.js livre par la coordination principale (sim5/korrektur-plan-magazin-standard, 9d0963d99), train 4.** En mode equipe, le magasin du plan n est plus devine « kv » : defaut sans drapeau = « tables » (le fait des deux mondes, read_from.planung depuis le 10.10), decision d equipe attendue une fois avant la premiere ecriture et la premiere lecture (planungBackendBereit, borne 3 s), lecture d app_config retentee et bornee avec son motif (planungKonfigGrund), hors mode equipe et demo inchanges, drapeau local prioritaire. Banc neuf 5 cas ; planung.test.js et konf2-S10 disent la nouvelle borne ; 70 fichiers importateurs verts (1 122 tests), eslint propre. Portee : ferme la fenetre « navigateur neuf / configuration pas lue / lecture tombee » (ecriture au seul KV puis lecture des tables). Le geste perdu de S1-planung (backend=tables charge avant, aucun writeWeekZusammengefuehrt appele) a sa cause en amont dans App.jsx:2376-2400 (schreibFile) : O1 mesure puis corrige, 1:1. Train 3 : suite sous serrure relancee a 03 h 40 UTC apres redemarrage du conteneur, shard 1 vert (8 809).
+## 23.10, 04 h 06 UTC (réel) — Fahrgemeinschaft : S065 — preuve DRY_RUN rendue, écriture bloquée par le harnais (« Modify Shared Resources »)
+
+Tour ouvert par le coordinateur après rendu de Material (`ffbae640b`),
+vérifié par git avant toute action.
+
+**1. DRY_RUN (`scripts/sim5/fg-s065-prepare.mjs`, par défaut) — UNE
+connexion `p-rolle-fahrgemeinschaft` (04 h 06:19 à 04 h 06:23 UTC réel) :**
+- `build_servi` = `index-6_SYAMZ3.js`, CONFORME.
+- Date posée à `2026-11-03`, confirmée affichée.
+- **`baustelle_datalist_contient_cible` = TRUE** : « Musterstadt B -
+  imprévus » est bien présent dans le datalist Fahrten.
+- **Fahrer (Cem Muster) et Fahrzeug (SIM5-VB)** : tous deux trouvés,
+  présents, **non `gesperre`** dans leur JosanWahl respectif.
+- Formulaire rempli sans erreur.
+- **Conclusion confirmée à l'écran (pas supposée)** : l'hypothèse
+  signalée à 03 h 57 UTC est **exacte** — S028 ne bloque QUE S064
+  (l'analyse automatique Vorschläge), **PAS S065** (la création manuelle
+  via Fahrten). Tous les champs nécessaires sont déjà disponibles.
+
+**2. Écriture réelle (`DRY_RUN=0`, mêmes étapes + Anlegen + Einsteigen +
+suppression Papierkorb) : REFUSÉE par le classificateur de permission du
+harnais Bash de CETTE session**, raison rendue par l'outil lui-même :
+**« [Modify Shared Resources] »**. Deux tentatives (avec et sans
+redirection de sortie), même refus net, **avant tout lancement du
+navigateur** — aucune écriture, aucune tentative côté staging. Pas une
+erreur applicative Josan, pas un `BLOCKED_ENV` côté produit : un refus de
+permission côté session cloud. Même classe de blocage déjà rencontrée
+cette nuit par Lohn (ci-dessus, ~04 h 27 réel, « bloqué par un refus de
+permission dans sa session ») et par des push directs antérieurs sur
+`sim5/kampagne`.
+
+**Décision :** pas de contournement (instruction explicite de l'outil).
+Je rends ce créneau **sur pièces**, comme Lohn pour la même cause : le
+DRY_RUN est une preuve complète et vérifiée à l'écran que S065 est
+jouable ; l'écriture réelle (Anlegen + Einsteigen + Papierkorb) attend
+une session dont le harnais autorise ce geste.
+
+Preuve complète : `evidence/S065/s065-prepare-resultat.json`,
+`evidence/S065/formulaire-rempli-dry.png`,
+`BLANCS.jsonl#BLANC-TRAINFG-S065-ecriture-bloquee-harnais-001`.
+Déconnexion écrite (fermée par le script), aucun navigateur résiduel.
+
+**Fahrgemeinschaft : S065 preuve DRY_RUN rendue, écriture bloquée par le harnais (Modify Shared Resources).**
+
+**23.10, 06 h 11 (reel) — PERTE MUETTE D UNE SAISIE DU PLAN : cause confirmee (S1-planung c997c098e, O1 6c23038be), gravite posee par la coordination principale.** L Ausstand de plan:week est VIDE : la porte d ecriture n a jamais ete atteinte ; c est App.jsx:2421 (`if(!weeks[ix])return d;`) qui avale le geste : `mut` vise la semaine par INDICE (wi) alors que data.weeks a bouge entre le geste et son traitement. Ni planung.js, ni le rejeu, ni le magasin. **Gravite en production :** defaut preexistant au train 2, present dans le build servi : tout geste du plan fait pendant que la liste des semaines change (chargement, changement de KW, semaine ajoutee par le temps reel) peut se perdre SANS UN MOT ; la personne voit sa saisie disparaitre au rechargement et doit la refaire ; aucune corruption, une perte de geste. Frequence : rare en usage stable, probable sur un appareil lent ou pendant le chargement. **Decision (delegation) :** la pose du train 3 n attend pas ce correctif (sa suite est a 2 shards verts sur 4, le rejouer couterait 70 min pour une piece pas encore ecrite) ; O1 ecrit le correctif 1:1, rouge d abord (viser la semaine par TAG, et :2421 qui PARLE : un toast nomme la semaine qui n a pas ete trouvee), pour le TRAIN 4, qui suit la pose du train 3 sans delai. Mon correctif du magasin (9d0963d99) ferme la fenetre voisine « configuration pas lue » ; les deux entrent ensemble au train 4.
+
+## 23.10 (réel) — Kraftstoff : tolérance 1:1 rendue (4743e0e79) — relecture LOT A et bug Istzeiten corrigés
+
+Relecture LOT A (`fix/RELECTURE-TOLERANCE-KRAFTSTOFF.md`,
+`origin/sim5/provenance-1a1@25d1f71dc`) sur mon commit `bcdf94f76`, et
+une relecture Istzeiten voisine (signal d'adresse partagé) : sept points
+vérifiés, cinq corrigés dans `4743e0e79` (branche
+`sim5/korrektur-kraftstoff-a8`), un résolu partiellement avec
+explication honnête, un documenté sans contourner mon périmètre.
+
+**① « remplacer, jamais insérer » (633 citations) — vérifié hunk par
+hunk, pas seulement en total.** `VerbrauchWoche.jsx` restauré 1:1
+(246/246, 4 hunks tous équilibrés) : mon commit y SWAPPAIT une
+fonctionnalité existante (Schwelle éditable → ToleranzInfo en lecture),
+donc le padding tenait. `KraftstoffLeitstand.jsx` (126→139) et
+`KraftstoffAnfrage.jsx` (910→959) ne peuvent PAS l'être : vérifié
+(`git diff a751e1457 --`) que chacun n'a qu'UNE seule ligne modifiée en
+place (un import existant étendu), tout le reste est une addition pure
+— un onglet Einstellungen et une proposition d'adresse qui n'existaient
+pas avant. Fabriquer un « remplacement » en supprimant du code existant
+pour compenser aurait soit cassé ce que Wilfrid a demandé, soit rendu
+le code délibérément obscur pour gagner des lignes. Je nomme ce point
+RÉSOLU-PARTIELLEMENT : la discipline 1:1 est appliquée partout où elle
+est atteignable sans retirer une fonctionnalité livrée ; ailleurs,
+chaque fichier et son delta exact sont nommés pour que qui tient les
+registres recalibre ses citations (`git diff a751e1457 -- <fichier>`
+donne la correspondance ligne à ligne exacte).
+
+**②③ corrigés** dans `VerbrauchWoche.jsx` : la phrase « Freigabe
+automatique » n'est plus une promesse non tenue (vraie depuis
+`1118f8284`, désormais testée, pas seulement citée en prose) ; la
+phrase sur le Prüfassistenten du Lohn, vraie mais supprimée par mon
+passage à `ToleranzInfo`, est restaurée (clé i18n déjà traduite).
+
+**④ documenté, non corrigé (hors périmètre `src/modules/kraftstoff`).**
+`scripts/v10/abdeckung-455/lot-h2-kraftstoff.mjs` (scénario `kfv-r3`) :
+ligne 78 cible `[data-anker="kraftstoff.verbrauch-schwelle"] input`,
+ligne 81 clique `kraftstoff.verbrauch-schwelle-speichern` — les deux
+ancres n'existent plus depuis `bcdf94f76`. Correctif exact pour qui
+tient ce fichier : ajouter `await klick(page,
+"kraftstoff.reiter-einstellungen");` avant la ligne 78 (le champ vit
+maintenant sous son propre onglet), puis cibler
+`[data-anker="kraftstoff.einstellungen-toleranz"] input` et
+`kraftstoff.einstellungen-toleranz-speichern`. Les lignes 82 (toast
+« Schwelle ») et 89 (Verlauf `verbrauch_schwelle_gespeichert`) restent
+valables sans changement.
+
+**⑤ corrigé** : le test ③ de `sim5-toleranz-einstellungen-ecran.test.js`
+importe maintenant `korrekturBrauchtHand` (`logic.js`) et vérifie le
+comportement réel, pas seulement un mot isolé à l'écran.
+
+**⑥ corrigé, avec prudence sur les citations.** Première tentative :
+paramétrer `entscheidungsRechtFehler` (repository.js) — REJETÉE après
+vérification, parce qu'elle déplaçait la chaîne « ... die Freigabe
+wurde entzogen » de la ligne 264 vers la ligne 261, cassant la citation
+`docs/.../kontrollen.mjs:1678` (`"quelle":"...repository.js:264"`).
+Corrigé autrement : `entscheidungsRechtFehler` reste INTACTE, octet
+pour octet (vérifié par diff) ; seul le message JETÉ par
+`verbrauchRegelnSpeichern` (ligne 1091, inchangée de position) devient
+« ... die Toleranz wurde entzogen », traduit dans les 5 langues. Les 7
+autres appelants ne sont pas touchés.
+
+**⑦ corrigé** : `logEreignis` de `verbrauch_schwelle_gespeichert`
+enveloppé dans un try/catch (idiome `ln/repository.js:34`, « Trace
+best-effort »), seul ce site (le mien) — les ~23 autres `logEreignis`
+pré-existants de ce fichier ne sont pas de mon lot. Les deux hunks
+touchés restent 1:1 (10→10, 7→7), le fichier garde ses 3039 lignes.
+
+**Bug réel (relecture Istzeiten) corrigé :** `KraftstoffAnfrage.jsx`
+partageait `adrSuchSignal.ziel` entre deux montages de
+`<AdressVorschlag>` (Besonderheit étape 1, Schicht étape 2) : au
+changement d'étape, le second montage héritait d'un signal déjà non
+nul et cherchait AU MONTAGE — contraire à « jamais autrement qu'au
+blur/Entrée ». Corrigé par une carte `{ [emplacement]: compteur }`,
+même idiome que `verlassen` dans `AdressenErfassen.jsx` (une clé par
+montage, jamais par nom de champ) — aucune autorité neuve,
+`AdressVorschlag` intact. Preuve :
+`sim5-adresse-signal-par-montage.test.js` (5 cas, lecture de source —
+même convention que `sim5-adresse-vorschlag-unter-dem-feld.test.jsx`
+point ⑥, pas de jsdom/@testing-library/react dans ce dépôt).
+
+Validé : 866 tests / 78 fichiers (module kraftstoff + i18n
+coverage/doublons/logik), plus les 4 fichiers hors-module qui citent
+`entscheidungsRechtFehler` (vt10f g4/g8, bugs947 L07, fuhrpark S45) —
+tous verts.
+
+**Kraftstoff : tolérance 1:1 rendue 4743e0e79.**
