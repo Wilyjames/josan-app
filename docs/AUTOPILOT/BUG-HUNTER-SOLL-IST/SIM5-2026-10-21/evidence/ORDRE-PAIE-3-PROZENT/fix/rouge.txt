@@ -1,0 +1,93 @@
+SIM5 · O4 · ORDRE PAIE n°3 DE WILFRID — LE ROUGE
+====================================================================
+La loi (`prozentSatz`, src/lib/lohn.js:142) est posee AVANT le rouge, pour
+qu il parle des LECTEURS et non d un module absent.
+
+  ① ② ③ ④ PASSENT — la loi est juste sur les quatre chiffres de Wilfrid,
+        sur un negatif, sur le piege binaire et sur les entrees illisibles.
+  ⑤ ⑥ ⑦ ⑧ TOMBENT — aucun lecteur ne la consulte.
+
+ET ⑦ CHIFFRE CE QUE CA DEPLACE : sur une Schicht de 5,625 h a 18 EUR
+(101,25 EUR de base), un taux de 6,59 % donnait 6,672375 EUR ; tronque a
+6,5 % il donne 6,58125 EUR. ECART : 0,091125 EUR sur cette seule Schicht.
+C EST UNE REGLE D ARGENT, PAS D AFFICHAGE.
+====================================================================
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ ❯ src/modules/lohn/__tests__/sim5-ordre-paie-3-prozent-eine-stelle.test.js (8 tests | 4 failed) 72ms
+     × ⑤ le calcul des Zuschlaege (lib/lohn.js:669) tronque le taux 24ms
+     × ⑥ et il tronque le taux AVANT de faire l euro 4ms
+     × ⑦ CE QUE CA DEPLACE EN ARGENT — le chiffre que Wilfrid doit voir 3ms
+     × ⑧ les quatre taux du gabarit LNW/PDF (nachweis.js:91) sont tronques 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/lohn/__tests__/sim5-ordre-paie-3-prozent-eine-stelle.test.js > ORDRE PAIE n°3 · tous les lecteurs branches sur la MEME source > ⑤ le calcul des Zuschlaege (lib/lohn.js:669) tronque le taux
+AssertionError: le taux rendu est tronque: expected 6.59 to be 6.5 // Object.is equality
+
+- Expected
++ Received
+
+- 6.5
++ 6.59
+
+ ❯ src/modules/lohn/__tests__/sim5-ordre-paie-3-prozent-eine-stelle.test.js:97:49
+     95|     const z = ligne(6.59);
+     96|     expect(z, "la ligne existe").toBeTruthy();
+     97|     expect(z.proz, "le taux rendu est tronque").toBe(6.5);
+       |                                                 ^
+     98|   });
+     99|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/modules/lohn/__tests__/sim5-ordre-paie-3-prozent-eine-stelle.test.js > ORDRE PAIE n°3 · tous les lecteurs branches sur la MEME source > ⑥ et il tronque le taux AVANT de faire l euro
+AssertionError: 6,59 et 6,5 doivent faire le MEME euro: expected 6.672375 to be close to 6.58125, received difference is 0.0911249999999999, but expected 5e-13
+ ❯ src/modules/lohn/__tests__/sim5-ordre-paie-3-prozent-eine-stelle.test.js:103:61
+    101|     const a = ligne(6.59), b = ligne(6.5);
+    102|     expect(a.h).toBeCloseTo(b.h, 12);
+    103|     expect(a.eur, "6,59 et 6,5 doivent faire le MEME euro").toBeCloseT…
+       |                                                             ^
+    104|     // et ce n est pas l euro qu on arrondit : la maison l interdit (n…
+    105|     // banc n230 « zuschlaegeFuer ne doit PAS arrondir — ses euros son…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/modules/lohn/__tests__/sim5-ordre-paie-3-prozent-eine-stelle.test.js > ORDRE PAIE n°3 · tous les lecteurs branches sur la MEME source > ⑦ CE QUE CA DEPLACE EN ARGENT — le chiffre que Wilfrid doit voir
+AssertionError: expected 6.672375 to be less than 6.672375
+ ❯ src/modules/lohn/__tests__/sim5-ordre-paie-3-prozent-eine-stelle.test.js:114:19
+    112|     const avant = ligne(6.59).h * SATZ * 6.59 / 100;   // l ancien cal…
+    113|     const apres = ligne(6.59).eur;                      // le nouveau,…
+    114|     expect(apres).toBeLessThan(avant);
+       |                   ^
+    115|     const ecart = avant - apres;
+    116|     // 5,625 h a 18 EUR : 101,25 EUR de base. 6,59 % -> 6,672375 ;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/modules/lohn/__tests__/sim5-ordre-paie-3-prozent-eine-stelle.test.js > ORDRE PAIE n°3 · tous les lecteurs branches sur la MEME source > ⑧ les quatre taux du gabarit LNW/PDF (nachweis.js:91) sont tronques
+AssertionError: le taux dimanche du gabarit: expected 6.59 to be 6.5 // Object.is equality
+
+- Expected
++ Received
+
+- 6.5
++ 6.59
+
+ ❯ src/modules/lohn/__tests__/sim5-ordre-paie-3-prozent-eine-stelle.test.js:125:49
+    123|   it("⑧ les quatre taux du gabarit LNW/PDF (nachweis.js:91) sont tronq…
+    124|     const s = nachweisSaetze(SD(6.59));
+    125|     expect(s.sz, "le taux dimanche du gabarit").toBe(6.5);
+       |                                                 ^
+    126|   });
+    127| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 4 passed (8)
+   Start at  20:27:57
+   Duration  8.63s (transform 7.07s, setup 7.41s, import 972ms, tests 72ms, environment 0ms)
+

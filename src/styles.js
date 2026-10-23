@@ -136,7 +136,7 @@ input,select,textarea{font-family:inherit}
 .btn-prim-breit{width:100%}
 .btn-prim:hover{transform:translateY(-1px)}.btn-prim:disabled{opacity:.45;transform:none;box-shadow:none}
 .sm{padding:9px 13px;font-size:var(--fs-sm)}
-.linkbtn{background:none;border:none;font-weight:800;font-size:var(--fs-sm);padding:0}
+.linkbtn{background:none;border:none;font-weight:800;font-size:var(--fs-sm);padding:0;overflow-wrap:break-word}/* X16-LANG-20/22, 22.10 : overflow-wrap ajoute, et c est la cure que la maison a deja ecrite pour ce cas exact (note du 01.10 sur .drow .grow : « ... qui tient la promesse du 04.09 pour LA CHAINE SANS ESPACE, qui etait son vrai cas »). Mesure d O4 : les boutons-liens du Datencenter debordent de 16 a 18 px EN POLONAIS SEULEMENT, et — le detail qui dit tout — A 1440 px COMME A 375 px. Ce n est donc pas une affaire d etroitesse : c est une cellule plus courte qu un MOT, a n importe quelle largeur. Le repli de la barre existe deja (.kf-lt-akt, flex-wrap:wrap) mais un repli passe a la ligne ENTRE deux boutons ; il ne fait rien pour un bouton dont LE MOT est plus large que la cellule — et .linkbtn est le bouton-lien de la maison : ni fond, ni bordure, ni retrait, sa boite EST son texte. INERTE QUAND LE MOT TIENT : overflow-wrap n agit qu a l endroit ou il y aurait debordement, ne resserre rien et ne pose aucune largeur — c est ce qui permet de le poser sur une classe employee 98 fois sans rien changer ailleurs. ET .dc-zahl NE LE RECOIT PAS, deliberement : elle porte un NOMBRE (tabular-nums, text-align:center), et « 12 » rompu se lit comme deux nombres. Si son depassement est reel, la cause est dans son CONTENANT : route. */
 .linkbtn.mt{margin-top:10px}
 /* 05.09 : ✎ / 🗑 dans l'en-tête d'une fiche (Dokumente & Scheine) mesuraient
    15 × 51 px au pouce (a9-r07, loi L2 : 44 px). La cible grandit, la ligne non. */
@@ -1822,7 +1822,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
     n est plus tronque mais il peut etre ECRASE en colonne verticale par ses
     voisins, qui est la faute n°2 de l etalon. La valeur est celle que
     l etalon prescrit pour cette faute. */
- .mainbar-t{flex:1 1 auto;min-width:min(100%,18ch);overflow:visible;text-overflow:clip;white-space:normal}
+ .mainbar-t{flex:1 1 auto;min-width:min(100%,18ch);overflow:visible;text-overflow:clip;white-space:normal} .jw-knopf{min-width:min(100%,18ch)} .jw-wert{overflow:visible;text-overflow:clip;white-space:normal}/* X16-LANG-19/23, 22.10 : LE MEME REMEDE POUR L AUTRE ENFANT DE LA MEME BARRE. Le selecteur de la barre du haut (.jw-knopf, puis .jw-wert, de JosanWahl) portait les TROIS proprietes de la faute n 1 nommees juste au-dessus, et aucun des deux remedes : a 375 px il coupait sa valeur dans cinq langues (mesure O6 ; localisation O4, styles.js:19399, ou la troncature est une regle DELIBEREE). Un remede applique a un frere et pas a l autre n est pas un remede. Le plancher est celui de l etalon, a la valeur de l etalon, et il ne peut pas deborder ici : .mainbar enveloppe deja dans ce bloc (flex-wrap:wrap, row-gap). La regle de base de .jw-wert reste INTACTE : au large l ellipse est voulue, et rien ne l a mesuree. Ajoute sur CETTE ligne, pas sur une ligne neuve : styles.js est cite par ligne (les sept causes de la famille le sont, dont :19399), et une insertion les decalerait toutes. */
  .mainbar-tools{display:flex!important;align-items:center;gap:6px;margin-left:auto;flex:0 0 auto}
  .mbt{width:37px;height:37px;border-radius:10px;border:1.5px solid rgba(19,26,38,.13);background:rgba(255,255,255,.92);font-size:var(--fs-lg);cursor:pointer;display:flex;align-items:center;justify-content:center;color:#12253D;flex:0 0 auto;padding:0}
  .mbt:active{transform:scale(.94)}
@@ -2617,7 +2617,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .bst-woche{display:flex;align-items:center;gap:10px;background:${C.amberSoft};border:1px solid #EFD8BD;border-radius:14px;padding:11px 13px;margin:0 0 10px;flex-wrap:wrap}
 .bst-woche span{font-size:var(--fs-sm);font-weight:700;color:#7C4713}
 .bst-woche-txt{display:flex;flex-direction:column;gap:5px;flex:1;min-width:190px}
-.bst-neu{line-height:1.45}
+.bst-neu{line-height:1.45}.bst-zaehler{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:0 0 8px;padding:0 2px}.bz-wert{font-size:var(--fs-sm);font-weight:700;color:var(--muted);min-width:min(100%,16ch)}.bz-wert b{font-weight:800}.bz-filter{min-width:min(100%,18ch);text-align:left}/* A16, 22.10 : le compte n/m du panneau MA et le filtre qui l accompagne. 18ch est le plancher de l etalon (clause 311/270 III) : la phrase du bouton est la plus longue en fr, et sans plancher le flex la reduit a un mot par ligne. flex-wrap pour que le bouton passe SOUS le compte au lieu de l ecraser. La couleur du bouton vient de .linkbtn (ligne 2070), elle tient donc deja les deux themes. */
 .ub-chip.blau{background:${C.skyPale};color:${C.blue};border:1px solid ${C.lineSoft}}
 .bst-wbtn{margin-left:auto;background:linear-gradient(180deg,#3a7d3f,${C.green});color:#fff;border:none;padding:11px 16px;border-radius:12px;font-weight:900;font-size:var(--fs-md);box-shadow:0 6px 16px rgba(62,122,76,.3)}
 .cbar-hint{width:100%;background:#fff;border:2px solid #EFD8BD;color:${C.amber};padding:12px;border-radius:14px;font-size:var(--fs-md);font-weight:800;text-align:center}
@@ -5179,7 +5179,7 @@ input[type=date],input[type=datetime-local],input[type=month],input[type=time]{f
 [data-theme=dark] .inp.korr{background:#26221A}
 @media(max-width:640px){.pj-zahl{margin-left:0;align-items:flex-start;text-align:left}}
 /* Wilfrid 18 h 25 : « toutes les colonnes ou il y a des dates : trop d espace, trop large, grossier » — un champ de date a LA LARGEUR D UNE DATE, jamais celle de sa colonne */
-.datum-feld.inp{width:calc(16ch + 44px);max-width:100%;flex:0 0 auto;font-weight:400;text-transform:none}
+.datum-feld.inp{width:calc(16ch + 45px);max-width:100%;flex:0 0 auto;font-weight:400;text-transform:none}
 .datum-feld.inp.w-text,.datum-feld.inp.grow,.datum-feld.inp.voll{width:100%;flex:1 1 auto}
 .datum-feld.inp.cell,.datum-feld.inp.mini{width:calc(16ch + 36px);min-height:40px}
 .inp.w-datum{width:calc(16ch + 44px)}
@@ -15070,7 +15070,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .wm-k1 .wm-marke~.wm-dup{margin-left:0}
 .wm-linien .wm-crew{flex:1;min-height:0;overflow-y:auto;display:block;padding:0 8px;scrollbar-width:thin}
 .wm-linien .wm-crow{display:grid;grid-template-columns:minmax(18px,max-content) minmax(0,1fr) auto;gap:5px;align-items:baseline;padding:0;margin:0;background:none;border:0;font-size:var(--fs-sm);line-height:1.5;white-space:nowrap}
-.wm-fn{max-width:44px;font-style:normal;font-size:var(--fs-3xs);font-weight:700;letter-spacing:.03em;color:${C.slate};overflow:hidden;text-overflow:ellipsis}
+.wm-fn{max-width:9ch;font-style:normal;font-size:var(--fs-3xs);font-weight:700;letter-spacing:.03em;color:${C.slate};overflow:hidden;text-overflow:ellipsis}/* X16-LANG-21/25, 22.10 : 44px -> 9ch. Le JSX (App.jsx:6744) peint la partie MOT du code de fonction, t.fn sans ses chiffres — et ces mots ne sont PAS traduits (ce sont des CODES, lib/funktionen.js : les traduire casserait l empreinte des fonctions), donc le meme mot allemand dans les six langues et le meme defaut partout, ce qu O6 a mesure. LE COMPTE : des 26 fonctions de la maison, la plus longue partie mot fait HUIT signes (ATWS BED) ; 44px pour une police de 11px en graisse 700 avec letter-spacing .03em ne les tient par aucune metrique plausible, et ils s ellipsaient. Le title porte le code entier, mais un title ne se survole pas au doigt — ce sont les mots de la maison dans sa note du 12.10, et la clause 474 demande 360/375/412 px. La borne passe donc dans l unite qui SUIT LA POLICE, comme partout ailleurs ici (11ch, 14ch, 18ch) : une borne absolue en pixels pour un contenu compte en SIGNES est precisement ce qui a produit ce defaut. L ellipse reste : on admet le plus long contenu VRAI, on ne promet pas l infini. ⚠ ROUTE, PAS TRANCHE ICI : .wm-fn est declaree DEUX FOIS a specificite egale (:615 et cette ligne), et celle-ci gagne sur tout ce qu elle redeclare — le rendu est un HYBRIDE que personne n a dessine (fond d or pale, retrait et arrondi de la base ; ardoise, 700 et plafond d ici, dont TOUTES les voisines sont prefixees .wm-linien). La maison a deja paye cet accident, note du :636. Laquelle des deux est la vraie est une decision de dessin : ABW-WM-FN-DOUBLE-DECLARATION. */
 .wm-linien .wm-crow b{overflow:hidden;text-overflow:ellipsis;font-weight:500;color:${C.ink}}
 .wm-linien .wm-crow.offen b{color:${C.red};font-style:italic}
 .wm-crew-leer{flex:1;padding:2px 8px;font-size:var(--fs-xs);font-style:italic;color:${C.slate}}

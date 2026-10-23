@@ -1,0 +1,81 @@
+{
+  "schema": "sim5-s4-x04-mois-ferme-moteur-v1",
+  "genere_le": "2026-10-21T13:55:23.449Z",
+  "niveau": "ENGINE",
+  "transversal": "X04-CLOSED-MONTH",
+  "ferme_x04": false,
+  "mois_mesure": "2026-09",
+  "pourquoi_ce_mois": "La fixture désigne 2026-09 comme historical_closure_variant_month : la variante HIST-CLOSE se joue sur un mois DÉJÀ TERMINÉ. Le mois 2026-11 n'est clôturable qu'à partir du 30.11 et ne se confond jamais avec la semaine FIN (02-06.11) ; ses montants ne se mélangent pas à ceux de HIST-CLOSE.",
+  "aucune_horloge_falsifiee": "La date n'est jamais changée. L'état du mois est posé dans le magasin (state:monatsabschluss), ce qui est exactement ce qu'une clôture fait.",
+  "avertissement": "ENGINE ne ferme jamais un transversal d'écran. X04 devra être rejoué à l'écran : le refus doit s'y VOIR, et la réouverture comme le Nachtrag doivent passer par la voie autorisée, avec motif et version — ce banc ne mesure ni le motif, ni la version, ni le droit du rôle qui rouvre.",
+  "code_mesure": {
+    "head": "036fac38a0fb5a24934f64b546e1bb69dfe39152",
+    "src_modifie": []
+  },
+  "build_servi": {
+    "staging": "index-CpZ1VDes.js",
+    "lu_le": "2026-10-21T15:51:40+02:00"
+  },
+  "controles_total": 8,
+  "concordants": 8,
+  "ecarts": [],
+  "controles": [
+    {
+      "id": "X04-HIST-OUVERT-PASSE",
+      "attendu": false,
+      "mesure": false,
+      "ok": true,
+      "quoi": "sur le mois 2026-09 NON clôturé, la livraison PSA passe — témoin indispensable"
+    },
+    {
+      "id": "X04-HIST-FERME-REFUSE",
+      "attendu": true,
+      "mesure": true,
+      "ok": true,
+      "quoi": "sur le mois 2026-09 CLÔTURÉ, la livraison PSA est refusée"
+    },
+    {
+      "id": "X04-HIST-REFUS-NOMME",
+      "attendu": true,
+      "mesure": true,
+      "ok": true,
+      "quoi": "le refus nomme le mois et sa cause, il ne tombe pas en silence"
+    },
+    {
+      "id": "X04-REFUS-SANS-EFFET-STOCK",
+      "attendu": 10,
+      "mesure": 10,
+      "ok": true,
+      "quoi": "le refus ne laisse aucun effet de bord sur le stock"
+    },
+    {
+      "id": "X04-REFUS-SANS-EFFET-COUT",
+      "attendu": 0,
+      "mesure": 0,
+      "ok": true,
+      "quoi": "le refus ne pose aucune Kostenposition — un mois clos n'en reçoit plus"
+    },
+    {
+      "id": "X04-REFUS-SANS-EFFET-STATUT",
+      "attendu": "offen",
+      "mesure": "offen",
+      "ok": true,
+      "quoi": "la commande reste « offen » : elle n'est pas passée à moitié"
+    },
+    {
+      "id": "X04-REOUVERT-PASSE",
+      "attendu": false,
+      "mesure": false,
+      "ok": true,
+      "quoi": "le mois 2026-09 rouvert, l'acte redevient possible : la garde suit l'état du mois, elle ne mémorise pas un refus"
+    },
+    {
+      "id": "X04-GARDE-VISE-LE-BON-MOIS",
+      "attendu": false,
+      "mesure": false,
+      "ok": true,
+      "quoi": "2026-08 clôturé ne bloque pas un acte daté de 2026-09 : la garde ne refuse pas trop large"
+    }
+  ],
+  "refus_lu": "Monat 2026-09 ist abgeschlossen — erst den Monat wieder öffnen"
+}

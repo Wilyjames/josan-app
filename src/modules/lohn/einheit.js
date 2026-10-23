@@ -141,6 +141,10 @@ export function lohnMonatKarte(res) {
       katStunden: A.katStunden, katBetrag: A.katBetrag, katJe: A.katJe, katTage: A.katTage,
       ausfallMin: A.ausfallMin, istCount: A.istCount,
       vmaTage: A.vmaTage, vma: A.vma, vmaLohnart: A.vmaLohnart,
+      // 22.10, ordre de Wilfrid (15 h 05) : le plancher de 8 h — la ligne
+      // voyage avec son compte de jours et ses minutes (champ absent quand la
+      // règle n'a rien aplani : les sorties d'hier restent à l'octet près).
+      ...(A.mindest != null ? { mindest: A.mindest, mindestTage: A.mindestTage, mindestMin: A.mindestMin, mindestLohnart: A.mindestLohnart } : {}),
       // 01.10.2026 · décision 40 : les journées payées par un Nachtrag posé
       // après la clôture — l'écran LOHN-GRUNDLAGE et son fichier les lisent ici.
       nachtraege: +A.nachtraege || 0,
@@ -163,6 +167,9 @@ export function lohnMonatSumme(res) {
     brutto: s.brutto, bruttoGerundet: s.bruttoGerundet, count: s.count,
     katStunden: s.katStunden, katBetrag: s.katBetrag,
     vma: s.vma, vmaTage: s.vmaTage, mitarbeiter: s.mitarbeiter, gemessen: true,
+    // 22.10 : le plancher de 8 h — un total qui tait une ligne d'argent
+    // n'est pas un total (même règle que le VMA au-dessus).
+    ...(s.mindest != null ? { mindest: s.mindest, mindestTage: s.mindestTage } : {}),
   };
 }
 

@@ -18,7 +18,11 @@ describe("S025-7 · le Soll du Stundenkonto comptait les semaines ou la personne
   });
 
   it("il compte la MEME source que qNet", () => {
-    expect(APP).toContain("const qNet=all.reduce((s,e)=>s+e.net,0);");
+    // 22.10.2026 (Istzeiten, ordre de Wilfrid 15 h 05) : qNet compte les
+    // minutes CONSTATEES (`e.sp.echt`, la carte des Zeitbefunde — n°275),
+    // plus le plan nu (`e.net`). Le FAIT mesure ici reste le meme : le
+    // compteur du Soll lit la MEME source que qNet.
+    expect(APP).toContain("const qNet=all.reduce((s,e)=>s+e.sp.echt,0);");
     const i=APP.indexOf("const all=useMemo(()=>allEinsaetze(data).filter(e=>gleicherName(e.name,name))");
     expect(i).toBeGreaterThan(-1);
   });

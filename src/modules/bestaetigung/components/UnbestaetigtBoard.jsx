@@ -33,7 +33,7 @@ import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 // et les quatre canaux par lesquels une réponse peut arriver.
 import { relanceStufe, stundenBisNaechste, BESTAETIGUNG_QUELLEN, QUELLE_WORT } from "../versionierung.js";
 import { rechteDienst } from "../../../lib/dienste.js";
-import { sKey, wKey, schichtEnde, farbeFuer } from "../logic.js";
+import { sKey, wKey, schichtEnde, farbeFuer, standProPerson } from "../logic.js";
 import { useMinutenTakt } from "../hooks.js";
 import { neueRueckmeldung, vorZeit, zuruecknehmbar } from "../rueck.js";
 // 16.10.2026 · BUGS-947 S095-7/S095-8 — la projection v1 se bâtit sur ce que
@@ -72,6 +72,7 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
   const ub = useUnbestaetigt(week, { waState });
   const [erfassenFuer, setErfassenFuer] = useState(null); // nom du MA (panneau inline)
   const [grund, setGrund] = useState("");
+  const [nurUnbest, setNurUnbest] = useState(false); // A16 — « pointer ce qui traîne »
   const [quelle, setQuelle] = useState("whatsapp"); // §3.4 — le canal, enregistré
   const [busy, setBusy] = useState(false);
   // §14.2 — le droit d'inscrire À LA PLACE de quelqu'un vient de la matrice
@@ -519,20 +520,19 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
   // 12.10.2026 — « on doit voir les bestätigt et les non bestätigt » : la
   // semaine en deux listes de noms, lues du MÊME tri-état que les couleurs du
   // plan (vert : toutes ses Schichten confirmées ; rouge : au moins un refus).
-  const stand = (() => {
-    const pro = new Map();
-    for (const e of weekEinsaetze(week)) {
-      if (!(e.wirk.zaehlt || e.unbestaetigt) || !e.name) continue;
-      const k = namensSchluessel(e.name);
-      if (!pro.has(k)) pro.set(k, { name: e.name, st: [] });
-      pro.get(k).st.push(((ub.statusMap && ub.statusMap.get(e.id)) || { st: "offen" }).st);
-    }
-    const alle = [...pro.values()];
-    return {
-      bestaetigt: alle.filter((p) => p.st.every((s) => s === "bestaetigt")).map((p) => p.name),
-      abgelehnt: alle.filter((p) => p.st.includes("abgelehnt")).map((p) => p.name),
-    };
-  })();
+  // 22.10.2026 · A16 — CE `for` ETAIT LA TROISIEME ECRITURE DE LA REGLE.
+  // « cette Schicht compte-t-elle ? » (`e.wirk.zaehlt || e.unbestaetigt`) se
+  // decidait ici, dans `zaehlende` (logic.js:253) et dans la coque : trois
+  // copies qui auraient diverge au premier motif ajoute — le n°97. Le stand
+  // vient maintenant du juge du module, qui rend AUSSI le `{n,m}` de chacun :
+  // le bureau pouvait dire qui n'avait pas repondu, jamais SUR COMBIEN.
+  const personen = useMemo(() => standProPerson(week, ub.statusMap), [week, ub.statusMap]);
+  const zaehlungPro = useMemo(
+    () => new Map(personen.map((p) => [p.schluessel, p])), [personen]);
+  const stand = {
+    bestaetigt: personen.filter((p) => p.n === p.m).map((p) => p.name),
+    abgelehnt: personen.filter((p) => p.stati.includes("abgelehnt")).map((p) => p.name),
+  };
   const amText = (iso) => iso ? new Date(iso).toLocaleString(activeLocale(),
     { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" }) : "—";
 
@@ -567,6 +567,9 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
         return (<div key={z.name} className={"ub-row" + (z.ueberfaellig ? " late" : "")}>
           <div className="ub-main">
             <div className="ub-name"><b>{z.name}</b>
+              {(() => { const p = zaehlungPro.get(namensSchluessel(z.name));
+                return p ? <span className="ub-chip blau" title={tt("Schichten bestätigt")}>
+                  {p.n}/{p.m}</span> : null; })()}
               {chip(z.offen.length, "rot", "offen")}
               {chip(z.pendeln.length, "orange", "unsicher")}
               {chip(z.geaendert.length, "orange", "neu zu bestätigen")}
@@ -750,6 +753,20 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
           {stand.bestaetigt.length > 0 && ` ${stand.bestaetigt.join(", ")}`}</div>
         <div className="ub-meta"><span className="bst-pill rot">✕ {tt("Abgelehnt")}: {stand.abgelehnt.length}</span>
           {stand.abgelehnt.length > 0 && ` ${stand.abgelehnt.join(", ")}`}</div>
+        {/* A16 — LE COMPTE DE CHACUN, ET LE FILTRE QUI POINTE CE QUI TRAINE.
+            Un homme qui a REFUSE toutes ses Schichten ne figure pas dans la
+            liste du haut (`ub.zeilen` ne tient que offen/pendeln/geaendert) :
+            il a repondu. Il n'est pas confirme pour autant, et c'est ici qu'on
+            le voit. Le filtre porte donc le mot exact de ce qu'il montre. */}
+        {personen.length > 0 && <div className="ub-meta">
+          <button type="button" className="linkbtn" aria-pressed={nurUnbest}
+            onClick={() => setNurUnbest((v) => !v)}>
+            {nurUnbest ? tt("Alle zeigen") : tt("Nur unbestätigte zeigen")}</button>
+        </div>}
+        {(nurUnbest ? personen.filter((p) => p.n < p.m) : personen).map((p) => (
+          <div key={p.schluessel} className="ub-meta">
+            <span className={"bst-pill " + (p.n === p.m ? "gruen" : "rot")}>{p.n}/{p.m}</span>
+            {" "}{p.name}</div>))}
         {entschiedene.length ? <div className="ub-hist feed-scroll">
           {entschiedene.map((r) => {
             const ja = r.antwort === "bestaetigt";

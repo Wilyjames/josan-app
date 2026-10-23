@@ -1,0 +1,25 @@
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ ❯ src/modules/lohn/__tests__/sim5-azk-manuelle-korrektur.test.js (0 test)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/lohn/__tests__/sim5-azk-manuelle-korrektur.test.js [ src/modules/lohn/__tests__/sim5-azk-manuelle-korrektur.test.js ]
+Error: Cannot find module '/src/modules/lohn/azk.js' imported from /home/user/josan-app/src/modules/lohn/__tests__/sim5-azk-manuelle-korrektur.test.js
+ ❯ src/modules/lohn/__tests__/sim5-azk-manuelle-korrektur.test.js:44:5
+     42| });
+     43| const { azkKorrekturRepository, azkKorrekturenFuer, AZK_GRUND_FEHLT }
+     44|   = await import("../azk.js");
+       |     ^
+     45| const { __gesendet } = await import("../../notifications/repository.js…
+     46|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  20:42:49
+   Duration  3.82s (transform 3.21s, setup 2.83s, import 0ms, tests 0ms, environment 0ms)
+

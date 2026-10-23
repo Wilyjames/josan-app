@@ -1,0 +1,170 @@
+
+ RUN  v4.1.11 C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o6
+
+ ❯ src/__tests__/sim5-x18-die-regel-der-zeitumstellung-spricht-fuenf-sprachen.test.js (20 tests | 13 failed) 85ms
+     × 3. [fr] le dictionnaire porte la règle — elle ne s'affiche plus en allemand 15ms
+     × 3. [en] le dictionnaire porte la règle — elle ne s'affiche plus en allemand 2ms
+     × 3. [tr] le dictionnaire porte la règle — elle ne s'affiche plus en allemand 2ms
+     × 3. [pl] le dictionnaire porte la règle — elle ne s'affiche plus en allemand 1ms
+     × 3. [ro] le dictionnaire porte la règle — elle ne s'affiche plus en allemand 1ms
+     × 4. [fr] le texte est celui qui a été convenu 19ms
+     × 4. [en] le texte est celui qui a été convenu 8ms
+     × 4. [tr] le texte est celui qui a été convenu 6ms
+     × 4. [pl] le texte est celui qui a été convenu 4ms
+     × 4. [ro] le texte est celui qui a été convenu 4ms
+     × 6. le polonais écrit « h » À DESSEIN — ne pas le décliner 2ms
+     × 7. le roumain écrit « de ore » — juste pour 23 comme pour 25 2ms
+     × 8. la règle nomme ses deux effets dans chaque langue 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/__tests__/sim5-x18-die-regel-der-zeitumstellung-spricht-fuenf-sprachen.test.js > SIM5 X18 · la règle du changement d'heure parle six langues > 3. [fr] le dictionnaire porte la règle — elle ne s'affiche plus en allemand
+ FAIL  src/__tests__/sim5-x18-die-regel-der-zeitumstellung-spricht-fuenf-sprachen.test.js > SIM5 X18 · la règle du changement d'heure parle six langues > 3. [en] le dictionnaire porte la règle — elle ne s'affiche plus en allemand
+ FAIL  src/__tests__/sim5-x18-die-regel-der-zeitumstellung-spricht-fuenf-sprachen.test.js > SIM5 X18 · la règle du changement d'heure parle six langues > 3. [tr] le dictionnaire porte la règle — elle ne s'affiche plus en allemand
+ FAIL  src/__tests__/sim5-x18-die-regel-der-zeitumstellung-spricht-fuenf-sprachen.test.js > SIM5 X18 · la règle du changement d'heure parle six langues > 3. [pl] le dictionnaire porte la règle — elle ne s'affiche plus en allemand
+ FAIL  src/__tests__/sim5-x18-die-regel-der-zeitumstellung-spricht-fuenf-sprachen.test.js > SIM5 X18 · la règle du changement d'heure parle six langues > 3. [ro] le dictionnaire porte la règle — elle ne s'affiche plus en allemand
+AssertionError: expected 'Diese Woche trägt die Zeitumstellung:…' not to be 'Diese Woche trägt die Zeitumstellung:…' // Object.is equality
+ ❯ src/__tests__/sim5-x18-die-regel-der-zeitumstellung-spricht-fuenf-sprachen.test.js:82:38
+     80|     "3. [%s] le dictionnaire porte la règle — elle ne s'affiche plus e…
+     81|     (lang) => {
+     82|       expect(ttFor(lang, REGEL)).not.toBe(REGEL);
+       |                                      ^
+     83|     },
+     84|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  src/__tests__/sim5-x18-die-regel-der-zeitumstellung-spricht-fuenf-sprachen.test.js > SIM5 X18 · la règle du changement d'heure parle six langues > 4. [fr] le texte est celui qui a été convenu
+AssertionError: expected 'Diese Woche trägt die Zeitumstellung:…' to be 'Cette semaine porte le changement d\'…' // Object.is equality
+
+Expected: "Cette semaine porte le changement d'heure : les heures se comptent en temps réellement écoulé — la nuit du changement dure {stunden} heures. Cela vaut pour le repos et la paie."
+Received: "Diese Woche trägt die Zeitumstellung: Stunden zählen als tatsächlich verstrichene Zeit — die Nacht der Umstellung dauert {stunden} Stunden. Das gilt für Ruhezeit und Lohn."
+
+ ❯ src/__tests__/sim5-x18-die-regel-der-zeitumstellung-spricht-fuenf-sprachen.test.js:87:32
+     85|
+     86|   it.each(LANGUES)("4. [%s] le texte est celui qui a été convenu", (la…
+     87|     expect(ttFor(lang, REGEL)).toBe(ATTENDU[lang]);
+       |                                ^
+     88|   });
+     89|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  src/__tests__/sim5-x18-die-regel-der-zeitumstellung-spricht-fuenf-sprachen.test.js > SIM5 X18 · la règle du changement d'heure parle six langues > 4. [en] le texte est celui qui a été convenu
+AssertionError: expected 'Diese Woche trägt die Zeitumstellung:…' to be 'This week carries the clock change: h…' // Object.is equality
+
+Expected: "This week carries the clock change: hours count as time actually elapsed — the night of the change lasts {stunden} hours. This applies to rest periods and pay."
+Received: "Diese Woche trägt die Zeitumstellung: Stunden zählen als tatsächlich verstrichene Zeit — die Nacht der Umstellung dauert {stunden} Stunden. Das gilt für Ruhezeit und Lohn."
+
+ ❯ src/__tests__/sim5-x18-die-regel-der-zeitumstellung-spricht-fuenf-sprachen.test.js:87:32
+     85|
+     86|   it.each(LANGUES)("4. [%s] le texte est celui qui a été convenu", (la…
+     87|     expect(ttFor(lang, REGEL)).toBe(ATTENDU[lang]);
+       |                                ^
+     88|   });
+     89|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  src/__tests__/sim5-x18-die-regel-der-zeitumstellung-spricht-fuenf-sprachen.test.js > SIM5 X18 · la règle du changement d'heure parle six langues > 4. [tr] le texte est celui qui a été convenu
+AssertionError: expected 'Diese Woche trägt die Zeitumstellung:…' to be 'Bu hafta saat değişimini taşıyor: saa…' // Object.is equality
+
+Expected: "Bu hafta saat değişimini taşıyor: saatler gerçekten geçen süre olarak sayılır — değişim gecesi {stunden} saat sürer. Bu, dinlenme süresi ve ücret için geçerlidir."
+Received: "Diese Woche trägt die Zeitumstellung: Stunden zählen als tatsächlich verstrichene Zeit — die Nacht der Umstellung dauert {stunden} Stunden. Das gilt für Ruhezeit und Lohn."
+
+ ❯ src/__tests__/sim5-x18-die-regel-der-zeitumstellung-spricht-fuenf-sprachen.test.js:87:32
+     85|
+     86|   it.each(LANGUES)("4. [%s] le texte est celui qui a été convenu", (la…
+     87|     expect(ttFor(lang, REGEL)).toBe(ATTENDU[lang]);
+       |                                ^
+     88|   });
+     89|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  src/__tests__/sim5-x18-die-regel-der-zeitumstellung-spricht-fuenf-sprachen.test.js > SIM5 X18 · la règle du changement d'heure parle six langues > 4. [pl] le texte est celui qui a été convenu
+AssertionError: expected 'Diese Woche trägt die Zeitumstellung:…' to be 'W tym tygodniu przypada zmiana czasu:…' // Object.is equality
+
+Expected: "W tym tygodniu przypada zmiana czasu: godziny liczone są jako czas faktycznie upływający — noc zmiany trwa {stunden} h. Dotyczy to odpoczynku i wynagrodzenia."
+Received: "Diese Woche trägt die Zeitumstellung: Stunden zählen als tatsächlich verstrichene Zeit — die Nacht der Umstellung dauert {stunden} Stunden. Das gilt für Ruhezeit und Lohn."
+
+ ❯ src/__tests__/sim5-x18-die-regel-der-zeitumstellung-spricht-fuenf-sprachen.test.js:87:32
+     85|
+     86|   it.each(LANGUES)("4. [%s] le texte est celui qui a été convenu", (la…
+     87|     expect(ttFor(lang, REGEL)).toBe(ATTENDU[lang]);
+       |                                ^
+     88|   });
+     89|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  src/__tests__/sim5-x18-die-regel-der-zeitumstellung-spricht-fuenf-sprachen.test.js > SIM5 X18 · la règle du changement d'heure parle six langues > 4. [ro] le texte est celui qui a été convenu
+AssertionError: expected 'Diese Woche trägt die Zeitumstellung:…' to be 'Această săptămână conține schimbarea …' // Object.is equality
+
+Expected: "Această săptămână conține schimbarea orei: orele se numără ca timp efectiv scurs — noaptea schimbării durează {stunden} de ore. Acest lucru se aplică timpului de odihnă și salariului."
+Received: "Diese Woche trägt die Zeitumstellung: Stunden zählen als tatsächlich verstrichene Zeit — die Nacht der Umstellung dauert {stunden} Stunden. Das gilt für Ruhezeit und Lohn."
+
+ ❯ src/__tests__/sim5-x18-die-regel-der-zeitumstellung-spricht-fuenf-sprachen.test.js:87:32
+     85|
+     86|   it.each(LANGUES)("4. [%s] le texte est celui qui a été convenu", (la…
+     87|     expect(ttFor(lang, REGEL)).toBe(ATTENDU[lang]);
+       |                                ^
+     88|   });
+     89|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  src/__tests__/sim5-x18-die-regel-der-zeitumstellung-spricht-fuenf-sprachen.test.js > SIM5 X18 · la règle du changement d'heure parle six langues > 6. le polonais écrit « h » À DESSEIN — ne pas le décliner
+AssertionError: expected 'Diese Woche trägt die Zeitumstellung:…' to contain '{stunden} h'
+
+Expected: "{stunden} h"
+Received: "Diese Woche trägt die Zeitumstellung: Stunden zählen als tatsächlich verstrichene Zeit — die Nacht der Umstellung dauert {stunden} Stunden. Das gilt für Ruhezeit und Lohn."
+
+ ❯ src/__tests__/sim5-x18-die-regel-der-zeitumstellung-spricht-fuenf-sprachen.test.js:106:16
+    104|     // 23 veut « godziny », 25 veut « godzin » : une clef unique ne pe…
+    105|     // pas porter les deux. « h » est juste des deux côtés de l'année.
+    106|     expect(pl).toContain("{stunden} h");
+       |                ^
+    107|     expect(pl).not.toMatch(/\{stunden\}\s+godzin/);
+    108|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  src/__tests__/sim5-x18-die-regel-der-zeitumstellung-spricht-fuenf-sprachen.test.js > SIM5 X18 · la règle du changement d'heure parle six langues > 7. le roumain écrit « de ore » — juste pour 23 comme pour 25
+AssertionError: expected 'Diese Woche trägt die Zeitumstellung:…' to contain '{stunden} de ore'
+
+Expected: "{stunden} de ore"
+Received: "Diese Woche trägt die Zeitumstellung: Stunden zählen als tatsächlich verstrichene Zeit — die Nacht der Umstellung dauert {stunden} Stunden. Das gilt für Ruhezeit und Lohn."
+
+ ❯ src/__tests__/sim5-x18-die-regel-der-zeitumstellung-spricht-fuenf-sprachen.test.js:111:32
+    109|
+    110|   it("7. le roumain écrit « de ore » — juste pour 23 comme pour 25", (…
+    111|     expect(ttFor("ro", REGEL)).toContain("{stunden} de ore");
+       |                                ^
+    112|   });
+    113|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  src/__tests__/sim5-x18-die-regel-der-zeitumstellung-spricht-fuenf-sprachen.test.js > SIM5 X18 · la règle du changement d'heure parle six langues > 8. la règle nomme ses deux effets dans chaque langue
+AssertionError: expected 'diese woche trägt die zeitumstellung:…' to contain 'repos'
+
+Expected: "repos"
+Received: "diese woche trägt die zeitumstellung: stunden zählen als tatsächlich verstrichene zeit — die nacht der umstellung dauert {stunden} stunden. das gilt für ruhezeit und lohn."
+
+ ❯ src/__tests__/sim5-x18-die-regel-der-zeitumstellung-spricht-fuenf-sprachen.test.js:125:37
+    123|       const texte = ttFor(lang, REGEL);
+    124|       for (const mot of effets[lang]) {
+    125|         expect(texte.toLowerCase()).toContain(mot.toLowerCase());
+       |                                     ^
+    126|       }
+    127|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  13 failed | 7 passed (20)
+   Start at  21:51:45
+   Duration  7.32s (transform 5.57s, setup 6.68s, import 57ms, tests 85ms, environment 0ms)
+

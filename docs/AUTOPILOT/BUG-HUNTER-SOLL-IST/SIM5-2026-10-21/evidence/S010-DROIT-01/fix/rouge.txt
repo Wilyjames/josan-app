@@ -1,0 +1,64 @@
+
+ RUN  v4.1.11 C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o4
+
+ ❯ src/modules/verwaltung/__tests__/sim5-s010-droit-01-der-schirm-fragt-die-wache.test.jsx (6 tests | 3 failed) 95ms
+     × ② sous « qm », qui VOIT l'ecran sans l'ECRIRE : le refus est a demeure, et aucun geste d'ecriture 42ms
+     × ⑤ le refus n'est pas une phrase recopiee : c'est mot pour mot ce que la garde redige, pour CHAQUE profil refuse 12ms
+     × ⑥ la SURCHARGE des Stammdaten decide aussi de l'ecran : « verwaltung » retire du domaine perd ses gestes 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/verwaltung/__tests__/sim5-s010-droit-01-der-schirm-fragt-die-wache.test.jsx > SIM5 · S010-DROIT-01 — l'ecran du registre interroge la garde qu'il pousse > ② sous « qm », qui VOIT l'ecran sans l'ECRIRE : le refus est a demeure, et aucun geste d'ecriture
+AssertionError: le refus s'affiche A DEMEURE, en toutes lettres: expected '<section class="sec"><div class="sec-…' to contain 'Keine Berechtigung: Rolle „Qualitätsm…'
+
+Expected: "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben"
+Received: "<section class="sec"><div class="sec-h"><span class="sec-n">🗂️</span><span class="sec-t">DOKUMENTTYPEN — REGISTER (1)</span><span class="grow"></span><button class="btn-ghost sm no-print" style="margin:0 12px">＋ Typ</button></div><div class="sec-b"><div class="hint">Frei programmierbar: Typ anlegen, umbenennen, löschen — jede Spalte der Übersicht kommt von hier. PFLICHT = Voraussetzung: ist das Dokument abgelaufen oder ungeprüft, ist der Mitarbeiter für ALLE Funktionen gesperrt (J-30/J-7 Warnung). Ein FEHLENDES Dokument sperrt derzeit NICHT — das ist einstellbar.</div><div class="table-scroll ts-karten" style="margin-top:10px"><table class="tbl tbl-karten vw-tbl"><thead><tr><th>Dokumenttyp</th><th>Kategorie</th><th>Warnung (Tage vor Ablauf)</th><th>Pflicht (sperrt alles)</th><th class="no-print"></th></tr></thead><tbody><tr data-verwaltung-key="SIM5-DROIT-01"><td class="b" data-lbl="Dokumenttyp">📄 SIM5 Übungsschein</td><td data-lbl="Kategorie"><span class="kf-chip grau">Schein</span></td><td data-lbl="Warnung (Tage vor Ablauf)" data-testid="dokumenttyp-stufen-SIM5-DROIT-01"><span class="kf-chip blau" style="margin-right:4px">J-30</span><span class="kf-chip blau">J-7</span></td><td data-lbl="Pflicht (sperrt alles)"><button class="btn-ghost sm no-print" aria-pressed="false" title="Klick macht dieses Dokument zur Pflicht" data-anker="verwaltung.verwaltung.dokument-typ-pflicht-umschalten">·</button><span class="print-only"></span></td><td class="no-print" style="white-space:nowrap"><button class="linkbtn">✎</button><button class="linkbtn del" title="Dokumenttyp löschen" data-anker="verwaltung.verwaltung.dokument-typ-loeschen">🗑</button></td></tr></tbody></table></div></div></section>"
+
+ ❯ src/modules/verwaltung/__tests__/sim5-s010-droit-01-der-schirm-fragt-die-wache.test.jsx:134:73
+    132|     const m = schirm();
+    133|     // LE MOT EXACT DE LA GARDE, dans l'ecran, avant le clic.
+    134|     expect(worte(m), "le refus s'affiche A DEMEURE, en toutes lettres"…
+       |                                                                         ^
+    135|     // …ET AUCUN des quatre gestes. « Speichern » n'a pas de ligne pro…
+    136|     // il ne vit que dans le formulaire, et les DEUX seules portes qui
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/modules/verwaltung/__tests__/sim5-s010-droit-01-der-schirm-fragt-die-wache.test.jsx > SIM5 · S010-DROIT-01 — l'ecran du registre interroge la garde qu'il pousse > ⑤ le refus n'est pas une phrase recopiee : c'est mot pour mot ce que la garde redige, pour CHAQUE profil refuse
+AssertionError: l'ecran dit le mot de la garde pour teamleiter: expected '<section class="sec"><div class="sec-…' to contain 'Keine Berechtigung: Rolle „Teamleiter…'
+
+Expected: "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben"
+Received: "<section class="sec"><div class="sec-h"><span class="sec-n">🗂️</span><span class="sec-t">DOKUMENTTYPEN — REGISTER (1)</span><span class="grow"></span><button class="btn-ghost sm no-print" style="margin:0 12px">＋ Typ</button></div><div class="sec-b"><div class="hint">Frei programmierbar: Typ anlegen, umbenennen, löschen — jede Spalte der Übersicht kommt von hier. PFLICHT = Voraussetzung: ist das Dokument abgelaufen oder ungeprüft, ist der Mitarbeiter für ALLE Funktionen gesperrt (J-30/J-7 Warnung). Ein FEHLENDES Dokument sperrt derzeit NICHT — das ist einstellbar.</div><div class="table-scroll ts-karten" style="margin-top:10px"><table class="tbl tbl-karten vw-tbl"><thead><tr><th>Dokumenttyp</th><th>Kategorie</th><th>Warnung (Tage vor Ablauf)</th><th>Pflicht (sperrt alles)</th><th class="no-print"></th></tr></thead><tbody><tr data-verwaltung-key="SIM5-DROIT-01"><td class="b" data-lbl="Dokumenttyp">📄 SIM5 Übungsschein</td><td data-lbl="Kategorie"><span class="kf-chip grau">Schein</span></td><td data-lbl="Warnung (Tage vor Ablauf)" data-testid="dokumenttyp-stufen-SIM5-DROIT-01"><span class="kf-chip blau" style="margin-right:4px">J-30</span><span class="kf-chip blau">J-7</span></td><td data-lbl="Pflicht (sperrt alles)"><button class="btn-ghost sm no-print" aria-pressed="false" title="Klick macht dieses Dokument zur Pflicht" data-anker="verwaltung.verwaltung.dokument-typ-pflicht-umschalten">·</button><span class="print-only"></span></td><td class="no-print" style="white-space:nowrap"><button class="linkbtn">✎</button><button class="linkbtn del" title="Dokumenttyp löschen" data-anker="verwaltung.verwaltung.dokument-typ-loeschen">🗑</button></td></tr></tbody></table></div></div></section>"
+
+ ❯ src/modules/verwaltung/__tests__/sim5-s010-droit-01-der-schirm-fragt-die-wache.test.jsx:177:68
+    175|       expect(refus, `la garde refuse ${r}`).toBeTruthy();
+    176|       const m = schirm();
+    177|       expect(worte(m), `l'ecran dit le mot de la garde pour ${r}`).toC…
+       |                                                                    ^
+    178|       expect(actionsVues(m), `aucun geste d'ecriture pour ${r}`).toEqu…
+    179|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/modules/verwaltung/__tests__/sim5-s010-droit-01-der-schirm-fragt-die-wache.test.jsx > SIM5 · S010-DROIT-01 — l'ecran du registre interroge la garde qu'il pousse > ⑥ la SURCHARGE des Stammdaten decide aussi de l'ecran : « verwaltung » retire du domaine perd ses gestes
+AssertionError: l'ecran suit la garde, pas la matrice figee: expected '<section class="sec"><div class="sec-…' to contain 'Keine Berechtigung: Rolle „Verwaltung…'
+
+Expected: "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben"
+Received: "<section class="sec"><div class="sec-h"><span class="sec-n">🗂️</span><span class="sec-t">DOKUMENTTYPEN — REGISTER (1)</span><span class="grow"></span><button class="btn-ghost sm no-print" style="margin:0 12px">＋ Typ</button></div><div class="sec-b"><div class="hint">Frei programmierbar: Typ anlegen, umbenennen, löschen — jede Spalte der Übersicht kommt von hier. PFLICHT = Voraussetzung: ist das Dokument abgelaufen oder ungeprüft, ist der Mitarbeiter für ALLE Funktionen gesperrt (J-30/J-7 Warnung). Ein FEHLENDES Dokument sperrt derzeit NICHT — das ist einstellbar.</div><div class="table-scroll ts-karten" style="margin-top:10px"><table class="tbl tbl-karten vw-tbl"><thead><tr><th>Dokumenttyp</th><th>Kategorie</th><th>Warnung (Tage vor Ablauf)</th><th>Pflicht (sperrt alles)</th><th class="no-print"></th></tr></thead><tbody><tr data-verwaltung-key="SIM5-DROIT-01"><td class="b" data-lbl="Dokumenttyp">📄 SIM5 Übungsschein</td><td data-lbl="Kategorie"><span class="kf-chip grau">Schein</span></td><td data-lbl="Warnung (Tage vor Ablauf)" data-testid="dokumenttyp-stufen-SIM5-DROIT-01"><span class="kf-chip blau" style="margin-right:4px">J-30</span><span class="kf-chip blau">J-7</span></td><td data-lbl="Pflicht (sperrt alles)"><button class="btn-ghost sm no-print" aria-pressed="false" title="Klick macht dieses Dokument zur Pflicht" data-anker="verwaltung.verwaltung.dokument-typ-pflicht-umschalten">·</button><span class="print-only"></span></td><td class="no-print" style="white-space:nowrap"><button class="linkbtn">✎</button><button class="linkbtn del" title="Dokumenttyp löschen" data-anker="verwaltung.verwaltung.dokument-typ-loeschen">🗑</button></td></tr></tbody></table></div></div></section>"
+
+ ❯ src/modules/verwaltung/__tests__/sim5-s010-droit-01-der-schirm-fragt-die-wache.test.jsx:193:69
+    191|
+    192|     const m = schirm();
+    193|     expect(worte(m), "l'ecran suit la garde, pas la matrice figee").to…
+       |                                                                     ^
+    194|     expect(actionsVues(m)).toEqual([]);
+    195|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 3 passed (6)
+   Start at  07:01:19
+   Duration  13.78s (transform 10.62s, setup 5.44s, import 7.89s, tests 95ms, environment 0ms)
+

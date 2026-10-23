@@ -21,7 +21,14 @@ describe("S030-3 · la Bilanz rendait la section carburant sans les Fahrtanfrage
   });
 
   it("elles arrivent par la MEME clef de requete que l ecran Kraftstoff", () => {
-    expect(APP).toContain("const bilanzLt=useLeitstand({enabled:[\"master\",\"chefin\",\"kraftstoff\"].includes(drole||\"\")});");
+    // 22.10.2026 · ABW-TANK-BILANZ — CETTE CLAUSE CITAIT LA LIGNE MOT POUR
+    // MOT. Depuis que VOIR est separe d AGIR, la Bilanz ne charge plus sur une
+    // liste recopiee : elle LIT la matrice (roles.js DISPO_ALLOW), parce que la
+    // matrice donne « bilanz » aux quinze profils et « fuel » a six — un QM qui
+    // ouvrait la Bilanz recevait une file VIDE. Le FAIT de cette clause (meme
+    // clef de requete que l ecran Kraftstoff, donc aucune requete de plus) est
+    // intact ; c etait sa MESURE qui datait d avant le droit de regard.
+    expect(APP).toContain('const bilanzLt=useLeitstand({enabled:ansichtenVon(drole||"").includes("fuel")});');
     expect(APP).toContain("anfragen={bilanzLt.anfragen}");
     // la clef est unique, donc React Query ne refait aucune requete
     const H=readFileSync(new URL("../../../modules/kraftstoff/hooks.js",import.meta.url),"utf8");
@@ -31,8 +38,15 @@ describe("S030-3 · la Bilanz rendait la section carburant sans les Fahrtanfrage
   it("et sous la MEME garde de role", () => {
     const i=APP.indexOf("const bilanzLt=useLeitstand(");
     const l=APP.slice(i,APP.indexOf("\n",i));
-    expect(l).toContain('["master","chefin","kraftstoff"].includes(drole||"")');
-    // exactement la garde de KraftstoffFuelView
+    // EXACTEMENT la garde de KraftstoffFuelView — c est le fait, et il tient
+    // toujours : les deux chargent la file sur la MEME lecture de la matrice
+    // (l. 15024, `useLeitstand({enabled:siehtLeitstand})` avec
+    // `siehtLeitstand=ansichtenVon(drole||"").includes("fuel")`). Ce qui a
+    // change, c est que la garde partagee est celle du droit de VOIR — ce
+    // qu un chargement est — et non plus celle du droit d AGIR.
+    expect(l).toContain('ansichtenVon(drole||"").includes("fuel")');
+    expect(APP).toContain('const siehtLeitstand=ansichtenVon(drole||"").includes("fuel")');
+    // et le droit d AGIR, lui, n a pas bouge d un profil.
     expect(APP).toContain('const kann=["master","chefin","kraftstoff"].includes(drole||"");');
   });
 

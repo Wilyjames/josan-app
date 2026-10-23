@@ -42,7 +42,7 @@ import { readFileSync } from "node:fs";
 import { setVerlaufAkteur } from "../verlauf.js";
 import {
   ansichtenVon, startAnsicht, darfSchreiben, setSchreibRechteAktuell,
-  SCHREIB_BEREICHE, DROLE_LABEL,
+  SCHREIB_BEREICHE, DROLE_LABEL, ALLE_PROFILE,
 } from "../roles.js";
 import { torWache } from "../torwache.js";
 
@@ -153,6 +153,47 @@ describe("SIM5 · les trois droits de Wilfrid (§0 bis, 23 h 20 / 23 h 25 / 23 h
       .toContain("includes(drole)");
     expect(regleDecision, "AUCUN type d'Antrag n'est decidable par le QM — « lire » n'est pas « decider »")
       .not.toContain("qm");
+  });
+
+  it("⑪ LE CAS TEMOIN — ce qui s'ECRIVAIT ailleurs ne bouge pas, et personne ne gagne rien hors de l'ordre", () => {
+    // Releve par arbre de travail detache sur le commit PRECEDENT (HEAD~1,
+    // 903776dbc) : les ensembles ci-dessous sont ceux d'AVANT ce lot, et non
+    // une copie de l'etat courant — une liste recopiee depuis « apres » ne
+    // prouverait rien.
+    //
+    // Ce lot ne touche que DISPO_ALLOW (les VUES). `darfSchreiben` ne lit pas
+    // DISPO_ALLOW : les ecritures sont donc inchangees par construction, et
+    // cette clause le VERIFIE au lieu de le supposer.
+    const ecrit = (profil) =>
+      Object.keys(SCHREIB_BEREICHE).filter((b) => darfSchreiben(b, profil, null)).sort();
+
+    expect(ecrit("einsatzleiter"), "les 24 domaines que l'Einsatzleiter ECRIVAIT deja").toEqual([
+      "abwesenheit", "akte", "anschlaege", "antraege", "bestaetigung", "dateien",
+      "dokument-senden", "dokumentation", "durchfuehrung", "einsatz_freigabe",
+      "fahrgemeinschaft", "kette", "koordination", "lesequittung", "material",
+      "meldungen", "nachrichten", "nichtkonformitaet_massnahme", "nichtkonformitaet_melden",
+      "notation", "plan", "sakra", "unterkunft", "zeitbefund",
+    ]);
+    // 22.10.2026 : QUINZE depuis « nachfassen ». Les quatorze d'avant sont
+    // tous la — le droit de POINTER (§0 bis l.280, 21 h 05) s'ajoute, il ne
+    // remplace rien. C'est la seule ecriture que l'ordre donne au QM.
+    expect(ecrit("qm"), "les 14 domaines d avant, plus « nachfassen »").toEqual([
+      "akte", "audit_mappe", "berichte_lesen", "dokument-senden", "dokumentation",
+      "koordination", "lesequittung", "ln_anforderung", "meldungen", "nachfassen",
+      "nachrichten", "nichtkonformitaet", "nichtkonformitaet_massnahme",
+      "nichtkonformitaet_melden", "qm_freigabe",
+    ]);
+
+    // PAS DE DROIT GAGNE HORS DE L'ORDRE : chaque vue donnee ne gagne QUE le
+    // profil que Wilfrid a nomme, et n'en perd aucun.
+    const porteurs = (v) => ALLE_PROFILE.filter((p) => ansichtenVon(p).includes(v)).sort();
+    expect(porteurs("antr"), "« antr » : les six d'avant, plus le QM")
+      .toEqual(["chefin", "einsatzleiter", "lohn", "master", "qm", "teamleiter", "verwaltung"]);
+    expect(porteurs("abwesenheiten"), "« abwesenheiten » : les huit d'avant, plus le QM")
+      .toEqual(["chefin", "einsatzleiter", "fahrgemeinschaft", "lohn", "master", "qm",
+                "teamleiter", "unterkunft", "verwaltung"]);
+    expect(porteurs("stamm"), "« stamm » : les quatre d'avant, plus l'Einsatzleiter")
+      .toEqual(["chefin", "einsatzleiter", "master", "teamleiter", "verwaltung"]);
   });
 
   it("⑩ LE FAIT A SIGNALER : l'Einsatzleiter ECRIVAIT deja Unterkunft — ce n'est pas ce lot", () => {

@@ -162,4 +162,35 @@ describe("n°440 ④ — l'archive : classer sans perdre", () => {
     expect(aktionen).toContain("faden_archiviert");
     expect(aktionen).toContain("faden_wieder_geoeffnet");
   });
+
+  // ------------------------------------------------------------
+  //  SIM5 · ABW-CHAT-203-01 — « QUELQU'UN », PAS « L'HOMME ».
+  //
+  //  Wortlaut n°203 : « une conversation ancienne s'archive et se retrouve ;
+  //  elle se rouvre d'elle-même quand QUELQU'UN y réécrit ». Le mot de
+  //  Wilfrid ne distingue pas les deux bouts, et l'ordre ③ du même jour les
+  //  met expressément sur le même pied (« et vice versa »).
+  //
+  //  Le test d'au-dessus garde l'homme. Celui-ci garde LE BUREAU : la
+  //  réponse d'une Abteilung dans un fil qu'elle avait classé doit le
+  //  ramener dans sa boîte, sinon l'homme reçoit une réponse dans une
+  //  conversation que l'écran du bureau ne montre plus (`DispoPosteingang`
+  //  filtre sur `archiviert`), alors que la cloche, elle, est partie.
+  // ------------------------------------------------------------
+  it("il rouvre AUSSI quand le bureau y réécrit — la clause dit « quelqu'un »", async () => {
+    const konv = abteilungKonvId("lohn", "Dorian Hellmann");
+    await chatRepository.senden(konv, { text: "Meine Abrechnung stimmt nicht", vonName: "Dorian Hellmann", vonId: "ma-dorian" });
+    await chatRepository.archivieren(konv, { akteur: "Pia Lorenz", drole: "lohn", grund: "erledigt" });
+    const vor = await chatRepository.abteilungPosteingang({ drole: "lohn", michId: "d:lohn" });
+    expect(vor[0].archiviert, "le bureau a bien classé l'affaire").toBe(true);
+
+    const r = await chatRepository.dispoSenden(konv,
+      { text: "Wir haben nachgerechnet, es kommt nach", vonName: "Pia Lorenz" },
+      { drole: "lohn", empfaenger: [{ id: "ma-dorian", name: "Dorian Hellmann" }] });
+    expect(r && r.verboten, "le droit du lien direct suffit").toBeFalsy();
+
+    const nach = await chatRepository.abteilungPosteingang({ drole: "lohn", michId: "d:lohn" });
+    expect(nach[0].archiviert, "sa réponse ne tombe pas dans un fil que personne ne regarde").toBe(false);
+    expect(nach[0].anzahl, "les deux messages sont là").toBe(2);
+  });
 });

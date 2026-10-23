@@ -353,7 +353,11 @@ describe("§3 E · trente Nachweise, delta 0,00", () => {
       for (const d of reihe.filter((x) => x.bereich === "baustelle")) {
         const A = W.monat[d.kopf.monat].rows.find((x) => x.maId === m.id);
         expect(E2(d.lohnkosten.stdUndZulagen), `${m.testRolle} ${d.kopf.monat}`).toBe(ORAKEL.nachweis.stdUndZulagen[m.id][d.kopf.monat]);
-        expect(E2(d.lohnkosten.stdUndZulagen - A.brutto)).toBe(0);
+        // 22.10, ordre de Wilfrid (15 h 05, « on bezahlt tjr 8 stunden ») : le
+        // plancher est une ligne d'argent PROPRE (Lohnart 1006) — le
+        // Stundenzettel l'imprime à part des heures, le Brutto la porte.
+        // L'égalité s'étend donc du même terme que VT-LNS §20 ①.
+        expect(Math.abs(E2(d.lohnkosten.stdUndZulagen + (d.lohnkosten.mindest || 0) - A.brutto))).toBe(0);
         n++;
       }
     }

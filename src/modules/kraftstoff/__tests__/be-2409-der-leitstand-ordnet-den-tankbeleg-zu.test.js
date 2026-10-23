@@ -264,7 +264,16 @@ describe("KETTE · le volet « 🛠 Zuordnung » du Leitstand jusqu a la porte",
   });
 
   it("⑭ App.jsx cable `onZuordnen` sur `tankbelegZuordnen` et `onAufheben` sur `tankbelegAufheben`", () => {
-    expect(APP).toMatch(/onZuordnen=\{tbZuordnen\} onAufheben=\{tbAufheben\}/);
+    // 22.10.2026 · ABW-QM-TANKANFRAGEN — cette clause citait la ligne MOT
+    // POUR MOT. Depuis que le QM VOIT la file sans pouvoir la bouger, les
+    // deux mains passent sous la condition du droit d ecriture : le volet
+    // lit son droit dans la PRESENCE des deux mains (`kannZuordnen` =
+    // `!!(onZuordnen && onAufheben)`, KraftstoffLeitstand.jsx:33), donc ne
+    // rien passer EST le refus, et c est le seul refus que le volet sache
+    // lire. Le FAIT que cette clause tient — les deux mains vont aux deux
+    // portes du repository — est intact ; sa MESURE datait d avant le droit
+    // de regard. Elle reste au mot pres, condition comprise.
+    expect(APP).toMatch(/onZuordnen=\{kann\?tbZuordnen:undefined\} onAufheben=\{kann\?tbAufheben:undefined\}/);
     const zu = APP.slice(APP.indexOf("const tbZuordnen=async("));
     expect(zu.slice(0, 200)).toMatch(/lnManagementRepository\.tankbelegZuordnen\(\{belegId,baustelleKey,baustelle,note,akteur:wer\}\)/);
     const auf = APP.slice(APP.indexOf("const tbAufheben=async("));

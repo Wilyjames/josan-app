@@ -81,7 +81,7 @@ function unterschreitungZeile(u) {
 }
 
 export default function LnwVorbereitung({
-  stammdaten, kundeName = "", einsaetze = [], ist = null, personalnummern = null,
+  stammdaten, kundeName = "", einsaetze = [], ist = null, befund = null, personalnummern = null, // 22.10, volet 1 : la carte des Befunds — le décompte du Lohn-Manager atteint la feuille
   material = null, kopf = {}, akte = null, baustelleKey = null,
   // 30.09.2026 · P5 — CE QUE LE MOTEUR SAIT LIRE, ET QUE L'ÉCRAN NE LUI
   // PASSAIT PAS. `lnwVorbereiten` accepte depuis L1 la Sakra du jour, les
@@ -111,11 +111,11 @@ export default function LnwVorbereitung({
   const lage = useMemo(() => {
     if (!entscheidung.geregelt || entscheidung.refus) return null;
     return lnwVorbereiten({
-      kunde, einsaetze, ist, personalnummern, material,
+      kunde, einsaetze, ist, befund, personalnummern, material,
       sakraProTag, gemeldetProTag, bemerkungProTag,
       akte, baustelleKey, kopf,
     });
-  }, [entscheidung, kunde, einsaetze, ist, personalnummern, material,
+  }, [entscheidung, kunde, einsaetze, ist, befund, personalnummern, material,
     sakraProTag, gemeldetProTag, bemerkungProTag, akte, baustelleKey, kopf]);
 
   // ============================================================

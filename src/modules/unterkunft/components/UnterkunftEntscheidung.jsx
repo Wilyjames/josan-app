@@ -63,7 +63,7 @@
 import { useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
-import { tt } from "../../../i18n.js";
+import { tt, ttSatz } from "../../../i18n.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 // 01.10.2026 : aucun écran ne rend un champ de date natif nu (banc
 // agenten-datumfeld) — l'ouvrier lirait « tt.mm.jjjj » ; DatumFeld garde la
@@ -743,7 +743,7 @@ export default function UnterkunftEntscheidung({
           const bed = beduerfnisse[k] || {};
           const fiche = suchFiche({ ort: d.ziel, anreise: aufenthalt.anreise, abreise: aufenthalt.abreise,
             naechte: d.naechte.naechte, budgetEuro: budgetVon(d),
-            beduerfnisse: BEDUERFNISSE.filter((b) => bed[b]).map((b) => tt(b)) });
+            beduerfnisse: BEDUERFNISSE.filter((b) => bed[b]).map((b) => tt(b)) }).split("\n").map((z) => ttSatz(z)).join("\n");
           const last = fahrLast({ kmEinfach: d.entfernung.km.bekannt ? d.entfernung.km.wert : null,
             minutenEinfach: d.entfernung.minuten.bekannt ? d.entfernung.minuten.wert : null,
             planTage: d.tageInFolge.laenge });
@@ -777,7 +777,7 @@ export default function UnterkunftEntscheidung({
               </header>
               {d.motiv && d.motiv.length > 0 && (
                 <ul className="uke-motiv" data-anker="unterkunft-entscheidung.fall.motiv">
-                  {d.motiv.map((m) => <li key={m}>{m}</li>)}
+                  {d.motiv.map((m) => <li key={m}>{ttSatz(m)}</li>)}
                 </ul>
               )}
               {d.naechsteAktion && d.naechsteAktion !== "keine" && (
@@ -860,7 +860,7 @@ export default function UnterkunftEntscheidung({
                   <dt>{tt("Nächte")}</dt>
                   <dd>
                     {d.naechte.bekannt ? d.naechte.naechte : tt("unbekannt")}
-                    <span className="uke-formel">{d.naechte.formel}</span>
+                    <span className="uke-formel">{ttSatz(d.naechte.formel)}</span>
                     <span className="hint">
                       {`${tt("Tage in Folge")}: ${d.tageInFolge.laenge}`}
                       {d.tageInFolge.von ? ` (${tag(d.tageInFolge.von)} → ${tag(d.tageInFolge.bis)})` : ""}
@@ -872,9 +872,9 @@ export default function UnterkunftEntscheidung({
                   <dd>
                     <span className="num">{geldOder(d.fahrt && d.fahrt.betrag,
                       d.fahrt && d.fahrt.grund === "regel_fehlt" ? "Regel fehlt" : "prüfen")}</span>
-                    <span className="uke-formel">{(d.fahrt && d.fahrt.formel) || tt("Regel fehlt")}</span>
+                    <span className="uke-formel">{ttSatz((d.fahrt && d.fahrt.formel)) || tt("Regel fehlt")}</span>
                     {(d.fahrt && d.fahrt.annahmen || []).map((a) => (
-                      <span className="hint" key={a}>{a}</span>
+                      <span className="hint" key={a}>{ttSatz(a)}</span>
                     ))}
                   </dd>
                 </div>
@@ -886,7 +886,7 @@ export default function UnterkunftEntscheidung({
                     {d.tank && d.tank.bekannt
                       ? <>
                         <span className="num">{euro(d.tank.pendelnEuro)}</span>
-                        <span className="uke-formel">{d.tank.formel}</span>
+                        <span className="uke-formel">{ttSatz(d.tank.formel)}</span>
                         {d.tank.lohntBisEuro > 0 && (
                           <span className="hint">
                             {`${tt("Unterkunft lohnt sich bis")} ${euro(d.tank.lohntBisEuro)}`}
@@ -907,7 +907,7 @@ export default function UnterkunftEntscheidung({
                   <dt>{tt("Unterkunft")}</dt>
                   <dd>
                     <span className="num">{geldOder(ukNeu.betrag, "prüfen")}</span>
-                    <span className="uke-formel">{ukNeu.formel}</span>
+                    <span className="uke-formel">{ttSatz(ukNeu.formel)}</span>
                     {/* TROIS ÉTATS, et jamais un quatrième par défaut : sans
                         plafond fixé (clause 224 ⑥) on le DIT, et sans prix à
                         comparer on ne prétend pas être dans la limite. */}
@@ -933,7 +933,7 @@ export default function UnterkunftEntscheidung({
                   <dt>{tt("Ersparnis")}</dt>
                   <dd>
                     <span className="num">{geldOder(ers.ersparnisEuro, "prüfen")}</span>
-                    <span className="uke-formel">{ers.formel}</span>
+                    <span className="uke-formel">{ttSatz(ers.formel)}</span>
                     <span className="hint">
                       {ers.schwelleProzent == null ? tt("Schwelle fehlt")
                         : `${tt("Schwelle")}: ${ers.schwelleProzent} %`}
@@ -946,7 +946,7 @@ export default function UnterkunftEntscheidung({
                     <span className={"wchip " + (DRING_CHIP[d.dringlichkeit.stufe] || "slate")}>
                       {tt(DRING_TEXT[d.dringlichkeit.stufe] || d.dringlichkeit.stufe)}
                     </span>
-                    {d.dringlichkeit.gruende.map((g) => <span className="hint" key={g}>{g}</span>)}
+                    {d.dringlichkeit.gruende.map((g) => <span className="hint" key={g}>{ttSatz(g)}</span>)}
                     <span className="hint">
                       {d.dringlichkeit.entscheidenBis
                         ? `${tt("Entscheiden bis")}: ${tag(d.dringlichkeit.entscheidenBis)}`

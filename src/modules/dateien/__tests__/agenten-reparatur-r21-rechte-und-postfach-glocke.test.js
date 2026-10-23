@@ -113,7 +113,16 @@ describe("④ le domaine `dateien` existe, et il est une MESURE de l'existant", 
 // ------------------------------------------------------------
 describe("④ les portes d'ecriture LISENT le domaine", () => {
   it("le garde de l'ecran est un droit, et l'ecran DIT son profil au magasin", () => {
-    expect(POSTFACH_SRC).toContain('const kannSchreiben = typeof updateWeek === "function" && darfSchreiben("dateien", drole);');
+    // 22.10.2026 (SIM5, X05) — meme desserrage que dans le banc A1, meme
+    // raison, et la loi ne bouge pas : le mode d'affichage ET un droit,
+    // ensemble. Le droit lu est desormais la GARDE du domaine, qui suit la
+    // surcharge vivante ; l'ancien `darfSchreiben("dateien", drole)` obeissait
+    // a la matrice d'usine et laissait l'ecran offrir un retrait que la porte
+    // refusait.
+    expect(POSTFACH_SRC, "le mode d'affichage ET un droit, ensemble")
+      .toMatch(/const kannSchreiben = typeof updateWeek === "function" && !\w+;/);
+    expect(POSTFACH_SRC, "…et le droit lu est la garde du domaine « dateien »")
+      .toMatch(/const \w+ = useSchreibWache\("dateien", *"\w+"\)/);
     // 04.09.2026, ronde 7 — même correction que dans le banc A1 : la garde
     // porte sur « l'écran dit son profil » (`akteur, drole`), pas sur le
     // nombre d'arguments. Le 5ᵉ (`grund`) est né avec la corbeille des photos.

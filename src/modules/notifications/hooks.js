@@ -64,7 +64,7 @@ export function useNotifications(who, { userId } = {}) {
   }, [userId, key]);
 
   return useMemo(() => {
-    const refresh = () => queryClient.invalidateQueries({ queryKey: ["notifications", key] });
+    const refresh = () => queryClient.invalidateQueries({ queryKey: ["notifications", key] }).then(() => {}, (e) => console.warn("[glocke] Auffrischung", e));
     // Wortlaut 532 : en mode table, la relecture de la liste part au serveur
     // (3 162 avis pour l'Administrator du staging, quatre pages) ; le magasin
     // la rendait de sa mémoire. Sans ceci, « Zur Kenntnis genommen » restait
@@ -73,7 +73,7 @@ export function useNotifications(who, { userId } = {}) {
     // confirme, ou remet l'état du serveur si l'écriture a échoué.
     const geste = async (patch, nur, tun) => {
       await glockeVorab(queryClient, key, patch, nur);
-      try { return await tun(); } finally { refresh(); }
+      try { return await tun(); } finally { await refresh(); }
     };
     const jetzt = () => new Date().toISOString();
     return {
@@ -94,7 +94,7 @@ export function useNotifications(who, { userId } = {}) {
       ablehnen: (id, grund) => geste((n) => ({ bestaetigt_am: n.bestaetigt_am || jetzt(), gelesen_am: n.gelesen_am || jetzt(),
         abgelehnt_am: n.abgelehnt_am || jetzt(), ...(grund ? { ablehnung_grund: grund } : {}) }), id,
         () => notificationsRepository.ablehnen(who, id, grund)),
-      erinnern: async (id, stunden) => { await notificationsRepository.erinnern(who, id, stunden); refresh(); },
+      erinnern: async (id, stunden) => { await notificationsRepository.erinnern(who, id, stunden); await refresh(); },
       // ------------------------------------------------------------
       //  04.09.2026 — R7 · LES QUATRE CHEMINS DE RETOUR DE LA CLOCHE.
       //  Trois portes étaient nées la veille SANS aucun appelant d'écran
@@ -104,18 +104,18 @@ export function useNotifications(who, { userId } = {}) {
       //  pas `who`, il ne connaît que le geste.
       // ------------------------------------------------------------
       markUngelesen: async (id, grund) => {
-        await notificationsRepository.markUngelesen(who, id, { grund }); refresh();
+        await notificationsRepository.markUngelesen(who, id, { grund }); await refresh();
       },
       quittungZuruecknehmen: async (id, grund) => {
-        await notificationsRepository.quittungZuruecknehmen(who, id, { grund }); refresh();
+        await notificationsRepository.quittungZuruecknehmen(who, id, { grund }); await refresh();
       },
       letzteLesemarkierungZuruecknehmen: async (grund) => {
         const r = await notificationsRepository.letzteLesemarkierungZuruecknehmen(who, { grund });
-        refresh();
+        await refresh();
         return r;
       },
       ablehnungGrundKorrigieren: async (id, neuerGrund, grund) => {
-        await notificationsRepository.ablehnungGrundKorrigieren(who, id, { neuerGrund, grund }); refresh();
+        await notificationsRepository.ablehnungGrundKorrigieren(who, id, { neuerGrund, grund }); await refresh();
       },
     };
     // key résume `who` (art+id) — l'objet inline peut changer d'identité à chaque rendu.

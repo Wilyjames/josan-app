@@ -6,7 +6,7 @@
 //  Le classement est automatique (déduit de l'origine du document) ; le TRI
 //  et l'ORDRE DES CATÉGORIES sont réglables et persistés.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
@@ -17,11 +17,11 @@ import { getFile, downloadDataUrl } from "../../../lib/files.js";
 import { sGet } from "../../../lib/storage.js";
 import { BAUSTELLE_DELETE_AUDIT_KEY } from "../../../lib/baustelleCascade.js";
 import { aktiveBaustellenNamen } from "../../../lib/woche.js";
-import { useDatencenter } from "../hooks.js";
+import { useDatencenter } from "../hooks.js"; import { werWort } from "../hausWorte.js";
 // PHASE C · 29.09.2026 (clause 219) — la porte des quatre écrans, sans JSX.
 import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 import { dateienRepository } from "../../dateien/repository.js";
-import { KATEGORIEN, SORT_FELDER, katMeta, kategorieReihenfolge, BEARB_STATUS, bearbMeta } from "../logic.js";
+import { KATEGORIEN, SORT_FELDER, katMeta, kategorieReihenfolge, BEARB_STATUS, bearbMeta, istAutoName } from "../logic.js";
 // §12.1/§12.2 — doublons et complétude par Baustelle.
 import DokumentPruefung from "./DokumentPruefung.jsx";
 // 04.09.2026, S68 — la PRÜFUNG d'UNE pièce : stand + note + demande au porteur.
@@ -71,7 +71,7 @@ function BlickTab({ b, anker, blick, waehlen, zahl = null }) {
     </button>
   );
 }
-
+const FOND_OFFEN = "Nicht gespeichert — deine Eingabe bleibt stehen. Zum Verlassen „Abbrechen“ drücken.";
 export default function DatencenterView({ data, toast, drole = "", ziel = null }) {
   const dz = useDatencenter((data && data.weeks) || [], { drole });
   // Wortlaut 24.07 : toute Zuordnung (ici : classer / renommer une pièce)
@@ -81,8 +81,8 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
   // rôle en dernier recours (patron de la maison, App.jsx l.2530).
   const akteur = akteurPerson(verlaufAkteur()) || DROLE_LABEL[drole] || tt("Datencenter");
   const [ordnen, setOrdnen] = useState(false);
-  const [ansicht, setAnsicht] = useState(null);   // { dok, datei } — aperçu
-  const [bearbeiten, setBearbeiten] = useState(null); // { id, name, kategorie }
+  const [ansicht, setAnsicht] = useState(null); const fondAnsicht = useRef(false);   // { dok, datei } — aperçu ; le fond lit les DEUX bouts du geste (l.792)
+  const [bearbeiten, setBearbeiten] = useState(null); const fondBearb = useRef(false); const [fondFehler, setFondFehler] = useState("");   // { id, name, kategorie, urspruenglich } ; n°83 au fond (l.383, l.834)
   const [pruefen, setPruefen] = useState(null);       // S68 — le document en cours de contrôle
   // Wortlaut 04.08 (40) : la suppression est une cascade automatique « avec
   // une documentation ». Ce protocole est la SEULE chose qui survit à une
@@ -380,7 +380,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
     setBearbeiten(null);
     toast && toast(tt("Gespeichert — nur im Datencenter, die App-Daten bleiben unverändert."));
   };
-
+  const fondBearbVerlassen = () => { const u = (bearbeiten && bearbeiten.urspruenglich) || {}; if (String(bearbeiten.name) !== String(u.name) || String(bearbeiten.kategorie) !== String(u.kategorie)) { setFondFehler(tt(FOND_OFFEN)); toast && toast(tt(FOND_OFFEN), "err"); return; } setBearbeiten(null); };   // n°83 : l'écrit reste, le toast alerte
   // Réordonner les catégories : monter/descendre (persisté).
   const verschieben = (id, delta) => {
     const i = reihenfolge.indexOf(id);
@@ -627,7 +627,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                 {zeilen.map((d) => (
                   <tr key={d.id} data-anker={"datencenter.dokument." + d.id}>
                     <td data-l={tt("Kategorie")}><span className="wchip">{katMeta(d.kategorie).ic} {tt(katMeta(d.kategorie).label)}</span></td>
-                    <td className="b" data-l={tt("Dokument")}>{d.name}
+                    <td className="b" data-l={tt("Dokument")}>{dokName(d.name)}
                       {" "}
                       {d.bearbeitet && <span className="wchip blue">{tt("bearbeitet")}</span>}
                       {d.zuordnungHerkunft && <div className="fns">{tt("Zugeordnet von")} {d.zuordnungHerkunft}</div>}
@@ -637,7 +637,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                           {tt("Gefunden über")}: {fundGruende.get(String(d.id)).map((g) => `${g.wort} → ${tt(FUND_FELD_LABEL[g.feld] || g.feld)}`).join(" · ")}</div>}</td>
                     <td data-l={tt("Zuordnung")}>{d.bezug || "—"}</td>
                     <td data-l={tt("Datum")}>{datumLabel(d.datum)}</td>
-                    <td data-l={tt("Von")}>{d.wer || "—"}</td>
+                    <td data-l={tt("Von")}>{werWort(d.wer)}</td>
                     <td className="no-print" data-l={tt("Stand")}>
                       {/* 16.10.2026 · BUGS-947 S102-7 — LA CORBEILLE AVAIT
                           ENCORE SON MENU. Les lignes du Papierkorb portent le
@@ -702,7 +702,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                           <button className="linkbtn" data-testid={"pruefen-" + d.id}
                             onClick={() => setPruefen(d)}>🔍 {tt("Prüfen")}</button>
                           {" "}
-                          <button className="linkbtn" onClick={() => setBearbeiten({ id: d.id, name: d.name, kategorie: d.kategorie })}>✎ {tt("Bearbeiten")}</button>
+                          <button className="linkbtn" onClick={() => setBearbeiten({ id: d.id, name: d.name, kategorie: d.kategorie, urspruenglich: { name: d.name, kategorie: d.kategorie } })}>✎ {tt("Bearbeiten")}</button>
                           {" "}
                           <button className="linkbtn del" onClick={() => entfernen(d)}>🗑</button>
                           {(d.bearbStatus === "archiviert" || d.bearbStatus === "geloescht") && <>
@@ -775,7 +775,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                     <td data-l={tt("Datum")}>{p.ts ? new Date(p.ts).toLocaleString(activeLocale(),
                       { day: "2-digit", month: "2-digit", year: "2-digit", hour: "2-digit", minute: "2-digit" }) : "—"}</td>
                     <td className="b" data-l={tt("Baustelle(n)")}>{(p.baustellen && p.baustellen.length ? p.baustellen : [p.baustelle]).filter(Boolean).join(", ") || "—"}</td>
-                    <td data-l={tt("Wer")}>{p.wer || "—"}</td>
+                    <td data-l={tt("Wer")}>{werWort(p.wer)}</td>
                     <td data-l={tt("Grund")}>{p.grund || "—"}</td>
                     <td className="r tnum" data-l={tt("Kästen")}>{p.kaesten ?? "—"}</td>
                     <td className="r tnum" data-l={tt("Bereiche")}>{p.bereiche ?? "—"}</td>
@@ -789,7 +789,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
 
       {/* VISIONNER — aperçu à l'écran (Wortlaut 22) */}
       {ansicht &&
-        <div className="modal-bg" onClick={(e) => e.target === e.currentTarget && setAnsicht(null)}>
+        <div className="modal-bg" onMouseDown={(e) => { fondAnsicht.current = e.target === e.currentTarget; }} onMouseUp={(e) => { fondAnsicht.current = fondAnsicht.current && e.target === e.currentTarget; }} onClick={(e) => { if (fondAnsicht.current && e.target === e.currentTarget) setAnsicht(null); }}>
           <div className="modal gross">
             <div className="modal-h">
               <span className="antrag-ic blau">👁</span>
@@ -831,7 +831,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
 
       {/* MODIFIER — nom et catégorie, DANS LE CENTRE uniquement */}
       {bearbeiten &&
-        <div className="modal-bg" onClick={(e) => e.target === e.currentTarget && setBearbeiten(null)}>
+        <div className="modal-bg" onMouseDown={(e) => { fondBearb.current = e.target === e.currentTarget; }} onMouseUp={(e) => { fondBearb.current = fondBearb.current && e.target === e.currentTarget; }} onClick={(e) => { if (fondBearb.current && e.target === e.currentTarget) fondBearbVerlassen(); }}>
           <div className="modal">
             <div className="modal-h">
               <span className="antrag-ic blau">✎</span>
@@ -846,7 +846,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                 <JosanWahl className="inp" value={bearbeiten.kategorie}
                   onChange={(e) => setBearbeiten({ ...bearbeiten, kategorie: e.target.value })}>
                   {KATEGORIEN.map((k) => <option key={k.id} value={k.id}>{k.ic} {tt(k.label)}</option>)}
-                </JosanWahl></label>
+                </JosanWahl></label>{fondFehler && <div className="hint rot dz-form-fehler">✕ {fondFehler}</div>}
               <div className="hint" style={{ marginTop: 8 }}>
                 {tt("Gilt nur im Datencenter: das Originaldokument, seine Akte und alle Daten der App bleiben unverändert.")}</div>
               <div className="m-actions">
@@ -861,3 +861,41 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
 }
 
 export { KATEGORIEN };
+
+// ============================================================
+//  SIM5 · X16-LANG (21.10.2026) — L'ECRAN DEMANDE LA TRADUCTION.
+//
+//  Mesure d'origine : `ist/formes-X16.json` sur `origin/sim5/mesure-s5`,
+//  niveau BROWSER_STAGING, ecran `datencenter`, sous p-rolle-unterkunft et
+//  p-rolle-fahrgemeinschaft, en fr, en, tr, pl et ro. Deux colonnes du
+//  tableau peignaient un MOT DE LA MAISON tel quel :
+//    · « Von » rendait `d.wer` brut — « Lohnbuchhaltung », « Einsatzleitung »,
+//      « LN-Management » restaient allemands alors que le dictionnaire porte
+//      les trois (ABW-X16-LANG-01/-04/-07/-10/-13 : « le mot est possede et
+//      jamais demande ») ;
+//    · « Dokument » rendait `d.name` brut, donc aussi le nom que le centre
+//      pose lui-meme faute de nom de fichier (ABW-X16-LANG-02/-05/-08/-11/-14).
+//
+//  CE QUI N'EST PAS TRADUIT, ET POURQUOI. Ces deux champs portent tantot une
+//  DONNEE (le nom d'une personne, le nom d'un fichier depose), tantot un MOT
+//  DE LA MAISON. Un `tt` pose sur toute la valeur traduirait un fichier
+//  nomme « Rechnung » et une personne qui s'appellerait comme un profil : on
+//  ne traduit donc que ce qui EST un mot de la maison, et la table le dit —
+//  `DROLE_LABEL` pour les profils, `istAutoName` (logic.js) pour les noms
+//  que le centre pose. Tout le reste sort tel qu'il est entre.
+// ============================================================
+//  SIM5 · ABW-X16-LANG-01/04/07/10/13 (22.10.2026, O4) — CETTE LOI A DEMENAGE
+//  dans `../hausWorte.js`, sans un mot de change (`werWort`, `ROLLEN_WORTE`).
+//  Elle etait juste, et elle n'etait appelee qu'ICI : trois autres ecrans
+//  d'O4 peignaient le meme genre de valeur a cru, et un profil y restait en
+//  allemand pour cinq sixiemes de la maison. Partagee, un profil ajoute
+//  demain se traduit PARTOUT ou nulle part — deux copies de la meme loi en
+//  auraient fait une de trop. `dokName` reste ici : elle juge un nom que le
+//  CENTRE pose (`istAutoName`, logic.js), ce qui est propre a cet ecran.
+
+/** Le nom d'une piece : celui du fichier sort tel quel, celui que le centre
+ *  a pose faute de fichier nomme est un mot de la maison. */
+function dokName(n) {
+  const s = String(n == null ? "" : n).trim();
+  return istAutoName(s) ? tt(s) : n;
+}

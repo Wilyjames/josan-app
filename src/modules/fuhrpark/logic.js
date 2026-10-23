@@ -1226,3 +1226,92 @@ export function fahrzeugKaskadeText(umfang, uebersetzen) {
     : teile[0];
   return t("Mit gelöscht werden:") + " " + liste + "." + anfragenSatz;
 }
+
+// ---------- SIM5 · ABW-FUHRPARK-03 — « BEI MIR » SE LIT SUR L'ACTE ----------
+//  Prouvé à l'écran par DEUX lignes indépendantes, deux passes chacune, même
+//  build : M01 (Alice, conductrice de SIM5-VA, Übernahme SIGNÉE le 21.10 à
+//  100 km) lit « Aktuell ist dir kein Fahrzeug zugeordnet » sous son propre
+//  compte, tandis que la carte du véhicule porte « FREI » côté Fuhrpark.
+//  Le contrôle positif désigne la cause : M05 (SIM5-VC, Übernahme signée)
+//  VOIT son véhicule. Le même écran sait donc afficher — ce qui manque n'est
+//  pas la vue, c'est l'AUTORITÉ qu'elle interroge. `App.jsx:20415` lit
+//  EXCLUSIVEMENT le miroir `fahrzeug.mitarbeiterId`, jamais les protocoles
+//  signés. Or ce miroir est dérivé, et il se perd : une Rückgabe le met à
+//  null, `protokollWiderrufen` le réécrit, la suppression d'une période le
+//  vide. Une seule autorité, et fragile : quand elle tombe, la prise en
+//  charge signée devient invisible à celui même qui l'a signée.
+//
+//  La règle rend donc le véhicule depuis les ACTES, dans cet ordre :
+//    1. le MIROIR — l'autorité déjà lue ; rien ne change pour qui l'a (M05) ;
+//    2. le dernier protocole NON RÉVOQUÉ du véhicule, s'il est une Übernahme
+//       à son nom — exactement la lecture que `protokollWiderrufen` fait
+//       déjà pour savoir si un protocole est encore le dernier (l.1337).
+//
+//  CE QUI N'Y EST PAS, ET POURQUOI. Les `zuordnungen` n'y entrent PAS. Une
+//  période OUVERTE pose déjà le miroir (`zuordnungPeriodeSpeichern`, l.419-421)
+//  : elle n'ajouterait rien. Une période BORNÉE est de l'historique — la
+//  maison le dit mot pour mot (« une période bornée ne retire la voiture à
+//  personne », l.416-418) et le DÉFAUT n°330 a déjà été payé pour l'avoir
+//  oublié. La lire ici rendrait « bei mir » un véhicule que personne ne
+//  conduit.
+/** Est-ce lui ? Idiome `maIdOderName` de la maison : l'id d'abord, le nom
+ *  ensuite — `protokollAnlegen` écrit `maId: p.maId || null`, un protocole
+ *  peut donc ne porter que le nom. @param wer id, ou {id, name}. */
+function istDieserMa(maId, maName, wer) {
+  const id = clean(wer && typeof wer === "object" ? wer.id : wer);
+  const name = clean(wer && typeof wer === "object" ? wer.name : "");
+  if (id && clean(maId)) return clean(maId) === id;
+  if (name && clean(maName)) return clean(maName).toLowerCase() === name.toLowerCase();
+  return false;
+}
+
+/** Le véhicule « bei mir » d'un salarié, lu sur l'acte et non sur le miroir.
+ *  @param bestand {fahrzeuge, protokolle} — le dossier Fuhrpark.
+ *  @param wer id du Mitarbeiter, ou {id, name}.
+ *  @returns {fahrzeug, grund:"zugeordnet"|"uebernahme", protokoll} ou null. */
+export function meinFahrzeug(bestand, wer) {
+  const fahrzeuge = (bestand && bestand.fahrzeuge) || [];
+  const id = clean(wer && typeof wer === "object" ? wer.id : wer);
+  const imSpiegel = id ? fahrzeuge.find((f) => f && clean(f.mitarbeiterId) === id) : null;
+  if (imSpiegel) return { fahrzeug: imSpiegel, grund: "zugeordnet", protokoll: null };
+  const gueltig = ((bestand && bestand.protokolle) || []).filter((p) => p && !p.widerrufen);
+  for (const f of fahrzeuge) {
+    const liste = gueltig.filter((p) => p.fahrzeugId === f.id)
+      .sort((a, b) => String(a.ts || "").localeCompare(String(b.ts || "")));
+    const letztes = liste[liste.length - 1];
+    if (letztes && letztes.art === "uebernahme" && istDieserMa(letztes.maId, letztes.maName, wer))
+      return { fahrzeug: f, grund: "uebernahme", protokoll: letztes };
+  }
+  return null;
+}
+
+/** DEUXIÈME INSTANCE — le conducteur PAPIER doit VOIR sa pièce.
+ *  `protokollAnlegen` n'est appelé QUE par le chemin numérique : un dépôt au
+ *  Fahrzeugpostfach ne touche jamais `mitarbeiterId`, donc aucun champ ne
+ *  peut jamais nommer le conducteur d'un protocole papier. SOLL tranché
+ *  (22.10 14 h 45, point 5), Wortlaut « rien n'est perdu en silence » : il
+ *  doit au moins voir que son protocole existe. Deux autorités, aucune
+ *  inventée : la pièce qui NOMME son conducteur (`maId`/`maName`, que la
+ *  porte du dépôt sait désormais écrire), et la période qui lie ce véhicule
+ *  à cet homme — ici elle ne rend pas la voiture « bei mir », elle dit
+ *  seulement que la pièce le concerne.
+ *  @returns [{fahrzeug, dokument, grund:"papier"|"periode"}] — jamais null. */
+export function meineFahrzeugProtokolle(bestand, wer) {
+  const fahrzeuge = (bestand && bestand.fahrzeuge) || [];
+  const zuordnungen = (bestand && bestand.zuordnungen) || [];
+  const id = clean(wer && typeof wer === "object" ? wer.id : wer);
+  const name = clean(wer && typeof wer === "object" ? wer.name : "");
+  const aus = [];
+  for (const d of ((bestand && bestand.dokumente) || [])) {
+    if (!d || clean(d.art) !== "uebergabeprotokoll") continue;
+    const f = fahrzeuge.find((x) => x && x.id === d.fahrzeugId);
+    if (!f) continue;
+    const seine = zuordnungen.some((z) => z && z.fahrzeugId === f.id
+      && ((id && clean(z.mitarbeiterId) === id)
+        || (name && clean(z.mitarbeiterName)
+          && clean(z.mitarbeiterName).toLowerCase() === name.toLowerCase())));
+    const grund = istDieserMa(d.maId, d.maName, wer) ? "papier" : (seine ? "periode" : null);
+    if (grund) aus.push({ fahrzeug: f, dokument: d, grund });
+  }
+  return aus;
+}

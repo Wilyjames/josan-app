@@ -1,0 +1,171 @@
+// ============================================================
+//  A15 — LA DECISION DE LOGEMENT PRISE DEPUIS LE PLAN, ET SES DEUX BOUTS.
+//
+//  Wilfrid, 22.10 a 21 h 00 : « et quand c est fait le unterkunft manager
+//  voit qu il doit chercher le logement,, et la personne concerner voit sur
+//  ces info q un unterkunft a ete freigegeben ».
+//
+//  AUCUN MAGASIN NEUF, AUCUN MOT NEUF. Les deux bouts se DEDUISENT du
+//  dossier de decision qui existe deja : il porte qui (`mitarbeiterName`,
+//  `mitarbeiterId`), quelles nuits (`von`, `bis`, `naechte`), quel chantier
+//  (`baustelle`) et la reservation (`gebucht`). Une seule source, deux
+//  lectures — c'est la forme que le concept demande (« une source, deux
+//  portes ») appliquee aux DESTINATAIRES, et non une seconde liste qui
+//  divergerait du dossier des le premier jour.
+//
+//  CE QUI N'EST PAS ICI : les cloches elles-memes (O7), l'ecran du MA et le
+//  Kasten du Wochenplan (O1). Ce fichier rend des FAITS — a qui, quoi,
+//  jusqu'a quand — et aucun composant ne le monte : le depot n'a ni jsdom ni
+//  testing-library, et une copie qui derive rend un PASS qui commente le
+//  desastre (KraftstoffWaechter.jsx l.30-33).
+// ============================================================
+import { clean } from "../../lib/format.js";
+import { UNTERKUNFT_SCHRITTE, naechteRechnen, tageZwischen } from "./entscheidung.js";
+
+/** LE PAS QUE LE PLAN POSE : le PREMIER de la liste de la maison. Le plan
+ *  accorde le logement et ne choisit aucune offre — le manager cherchera.
+ *  Ce n'est pas un mot neuf : `UNTERKUNFT_SCHRITTE[0]` existait, il etait
+ *  simplement INATTEIGNABLE (voir `entscheidungFehler`). */
+export const PLAN_FREIGABE_SCHRITT = UNTERKUNFT_SCHRITTE[0];
+
+export const UK_SUCHE_PRAEFIX = "uk-suche:";
+export const UK_SUCHE_TYP = "unterkunft_suche_offen";
+export const UK_FREIGABE_PRAEFIX = "uk-freigabe:";
+export const UK_FREIGABE_TYP = "unterkunft_freigegeben";
+
+/** La tache de recherche va a QUI PLACE, et a lui seul : c'est son travail,
+ *  pas une nouvelle du matin pour la maison entiere. (La cloche du BESOIN,
+ *  elle, va aussi a l'Einsatzleitung — `UK_BEDARF_LESER` — parce qu'elle
+ *  peut replanifier ; une recherche d'offre, non.) */
+export const UK_SUCHE_LESER = Object.freeze(["unterkunft"]);
+
+/** Le fait qui regle chaque avis — ce que le banc relit, comme
+ *  `UK_GLOCKEN_RETRAIT` le fait pour les deux cloches voisines. */
+export const UK_FREIGABE_RETRAIT = Object.freeze({
+  [UK_SUCHE_TYP]: "le logement est reserve (gebucht), ou la decision est reprise",
+  [UK_FREIGABE_TYP]: "la decision est reprise",
+});
+
+// L'IDENTITE PORTE LE DOSSIER, JAMAIS LES NUITS NI LE COMPTE DU JOUR (n°453).
+// Une identite qui bougerait avec les nuits se reecrirait a chaque
+// correction de dates, et `meldungUnveraendert` repondrait « change » pour
+// toujours : la liste entiere repartirait chaque matin avec un `created_at`
+// neuf, et on aurait bati une cloche qu'on apprend a ne plus lire.
+export const ukSucheId = (ref) => `${UK_SUCHE_PRAEFIX}${clean(ref)}`;
+export const ukFreigabeId = (ref) => `${UK_FREIGABE_PRAEFIX}${clean(ref)}`;
+
+const iVon = (s) => UNTERKUNFT_SCHRITTE.indexOf(clean(s));
+const I_GEBUCHT = UNTERKUNFT_SCHRITTE.indexOf("gebucht");
+
+/** LES NUITS, par l'autorite de la maison et jamais par une soustraction a
+ *  moi : `naechteRechnen` (jours − 1, ou le compte plein en Nachtschicht).
+ *  Un `naechte` deja porte par le dossier GAGNE : c'est l'ecran qui l'a
+ *  calcule avec ses hypotheses (Anreise la veille, Abreise le lendemain),
+ *  et le recalculer ici les perdrait. */
+export function naechteDesDossiers(e) {
+  const d = e || {};
+  if (d.naechte != null && Number.isFinite(+d.naechte)) return +d.naechte;
+  const von = clean(d.von).slice(0, 10);
+  const bis = clean(d.bis).slice(0, 10);
+  if (!von || !bis) return null;
+  return naechteRechnen({ tage: tageZwischen(von, bis).length,
+    nachtSchicht: d.nachtSchicht === true }).naechte;
+}
+
+const zeitraum = (e) => {
+  const von = clean(e && e.von).slice(0, 10);
+  const bis = clean(e && e.bis).slice(0, 10);
+  return bis ? `${von} – ${bis}` : von;
+};
+
+/** LA MAISON CHOISIE, ou `null` TANT QUE PERSONNE N'A CHERCHE. Jamais une
+ *  chaine vide qui s'afficherait comme un nom manquant : `null` dit « pas
+ *  encore », et l'ecran sait quoi en faire. */
+export function gewaehlteUnterkunft(e) {
+  const n = clean(e && e.angebotName);
+  return n || null;
+}
+
+/** LA RECHERCHE EST-ELLE ENCORE A FAIRE ?
+ *
+ *  « qui ne disparait que quand le logement est reserve » (Wilfrid, 21 h 00).
+ *  Donc : `gebucht === true`, ou le pas a atteint `gebucht` — et RIEN
+ *  D'AUTRE. `gebucht === null` veut dire « non dit », pas « refuse »
+ *  (repository.js le dit en propres termes) : la tache RESTE. `false` aussi.
+ *  Une tache qui partirait sur un inconnu serait un travail perdu sans que
+ *  personne l'ait decide. */
+export function sucheOffen(eintrag) {
+  const e = eintrag || {};
+  if (clean(e.wahl) !== "unterkunft") return false;
+  if (e.zurueckgenommen) return false;
+  if (e.gebucht === true) return false;
+  if (iVon(e.schritt) >= I_GEBUCHT) return false;
+  return true;
+}
+
+/** LA TACHE NOMMEE : qui, quelles nuits, quel chantier. Wilfrid demande
+ *  qu'elle soit NOMMEE — un compte par chantier (« 2 ohne Unterkunft »,
+ *  `bedarfGlocken`) ne dit ni qui ni quelles nuits, et le manager devrait
+ *  aller le chercher ailleurs. */
+export function sucheAufgabe(eintrag, { tt = (x) => x } = {}) {
+  const e = eintrag || {};
+  if (!sucheOffen(e)) return null;
+  const ref = clean(e.id);
+  if (!ref) return null;
+  const wer = clean(e.mitarbeiterName) || clean(e.mitarbeiterId);
+  const naechte = naechteDesDossiers(e);
+  return {
+    id: ukSucheId(ref), ref,
+    an: "dispo:" + UK_SUCHE_LESER[0],
+    typ: UK_SUCHE_TYP, prioritaet: "warnung",
+    titel: tt("Unterkunft suchen"),
+    text: `${wer} · ${clean(e.baustelle)} · ${zeitraum(e)}`
+      + (naechte == null ? "" : ` · ${naechte} ${tt("Nächte")}`),
+    naechte,
+    ziel: { view: "unterkunft" },
+  };
+}
+
+/** L'AVIS A LA PERSONNE CONCERNEE : « un Unterkunft a ete freigegeben ».
+ *
+ *  Il tient des la DECISION et ne disparait pas quand le manager reserve —
+ *  il se COMPLETE : la maison se nomme. L'avis ne meurt qu'avec la decision
+ *  reprise. (C'est l'autre moitie de l'ordre : la personne voit d'abord
+ *  qu'un logement lui est accorde, « et ensuite le logement reserve quand le
+ *  manager l'a trouve ».) */
+export function freigabeHinweis(eintrag, { tt = (x) => x } = {}) {
+  const e = eintrag || {};
+  if (clean(e.wahl) !== "unterkunft") return null;
+  if (e.zurueckgenommen) return null;
+  const ref = clean(e.id);
+  if (!ref) return null;
+  const ziel = clean(e.mitarbeiterId) || clean(e.mitarbeiterName);
+  if (!ziel) return null;
+  const haus = gewaehlteUnterkunft(e);
+  const naechte = naechteDesDossiers(e);
+  return {
+    id: ukFreigabeId(ref), ref,
+    an: "ma:" + ziel,
+    typ: UK_FREIGABE_TYP, prioritaet: "info",
+    titel: tt("Unterkunft freigegeben"),
+    text: `${zeitraum(e)}`
+      + (naechte == null ? "" : ` · ${naechte} ${tt("Nächte")}`)
+      + (haus ? ` · ${haus}` : ""),
+    unterkunftName: haus,
+    naechte,
+    ziel: { view: "unterkunft" },
+  };
+}
+
+/** LES DEUX LECTURES D'UN SEUL JEU DE DOSSIERS. L'ordre des dossiers est
+ *  celui qu'on recoit : aucun tri cache, pour que l'appelant garde le sien. */
+export function planFreigaben({ entscheidungen = [], tt = (x) => x } = {}) {
+  const aufgaben = [], hinweise = [], sollIds = [];
+  for (const e of entscheidungen || []) {
+    const a = sucheAufgabe(e, { tt });
+    if (a) { aufgaben.push(a); sollIds.push(a.id); }
+    const h = freigabeHinweis(e, { tt });
+    if (h) { hinweise.push(h); sollIds.push(h.id); }
+  }
+  return { aufgaben, hinweise, sollIds };
+}

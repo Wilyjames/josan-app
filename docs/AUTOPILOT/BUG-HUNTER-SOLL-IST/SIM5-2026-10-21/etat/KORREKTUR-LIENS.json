@@ -1,0 +1,73 @@
+{
+  "ligne": "integrateur lot A, second travail : le rouge A-4 (les liens du LAUF 4) — Opus 5, session cloud",
+  "branche": "sim5/korrektur-liens",
+  "sha": "c3c3a710c",
+  "base": "origin/sim5/integration = 36e33c76f (le lot A y est fondu)",
+  "pour": "la coordination cloud SIM5 (session_01CDZeM7WKAVjr3981bFWJjz) — elle fond seule dans sim5/integration",
+  "le_22_10": "2026-10-22T17:30:00+02:00",
+  "note_de_canal": "Ce fichier EST le message. L'envoi direct a la session de coordination a ete refuse (elevated_session_untrusted_device : il faut un appareil de confiance). Git reste le canal, comme le disent les consignes §10.",
+
+  "verdict": "ROUGE A-4 FERME. src/__tests__/lauf4/liens.test.js passe de 9/11 a 11/11. Et DEUX rouges du lot A que j'avais manques sont fermes ici aussi. Pret a fondre.",
+
+  "la_question_posee_par_la_coordination": "Si ces liens decrivent un fait de code qui a reellement change (le journal n'est plus attendu dans la chaine — decision prouvee, pas un ecart), la regeneration du registre PAR SON OUTIL est une mise a jour d'instrument et non un masque : fais-la. Si un seul autre lien bouge, ou si le banc garde une regle (pas un releve), arrete et ecris-moi.",
+
+  "ce_que_mesure_le_registre": {
+    "releve_ou_regle": "UN RELEVE, etabli au source du banc. Son en-tete : « le relevé tire du code d'aujourd'hui [...] un registre en retard sur le code se voit ici, pas au jour du jeu. Un fichier fabrique est fonction de l'arbre entier et non du lot : la chaine tourne une fois par train, chez le poseur. »",
+    "le_banc_a_deja_une_porte_pour_un_fait_qui_change": "`rayesSignes` — « UN LIEN RAYE N'EST PAS UN LIEN INCONNU » : un lien que le code ne porte plus, retire par une DECISION SIGNEE avec motif et preuve, est compte a part et nomme, il ne rougit pas. Il y en a 1 aujourd'hui (coordination du 13.10, code mort de leseSyncFehler).",
+    "mais_la_premisse_ne_tenait_pas": "LE FAIT N'AVAIT PAS CHANGE : l'instrument etait devenu aveugle."
+  },
+
+  "la_mesure_qui_tranche": {
+    "experience": "Retirer l'enveloppe `ohneWarten` dans UN SEUL fichier (src/data/repositories/auditMappe.js) et recalculer le relevé.",
+    "resultat": "12 liens REVIENNENT pour les 6 portes de ce fichier — 6 `>kv:state:eventlog` ET 6 `>lokal:verlauf:offen` — et AUCUN ne disparait.",
+    "conclusion": "Le detecteur ne voit pas un appel de `logEreignis` IMBRIQUE dans un autre appel, alors que sa propre definition compte « ce qu'ecrit une autre porte, ou une fonction de la maison, qu'elle appelle ».",
+    "preuve_par_l_absurde": "Une regeneration faite AVANT le correctif aurait RETIRE 148 liens, TOUS `>kv:state:eventlog` et rien d'autre (0 autre), tout en AJOUTANT 294 liens `>lokal:verlauf:offen` — c'est-a-dire le depot disque NEUF DES MEMES PORTES. Un instrument qui voit la nouvelle ecriture d'une porte et perd l'ancienne a un angle mort ; regenerer l'aurait grave dans le registre. A cet instant-la, la regeneration etait donc un MASQUE, et je ne l'ai pas faite.",
+    "et_la_table_le_disait_aussi": "L'essai de chaine fait avant le correctif annoncait « 29 gestes qu'elle nommait n'existent plus ». Apres le correctif : 0."
+  },
+
+  "le_geste": {
+    "ou": "les 19 `spure` des depots — PAS dans l'instrument : scripts/v10/lauf4/liens.mjs n'est pas touche d'une ligne",
+    "quoi": "le lancement en DEUX TEMPS : `const lauf = logEreignis({...}); await ohneWarten(lauf);` au lieu de `await ohneWarten(logEreignis({...}))`",
+    "l_execution_est_identique": "meme appel, meme promesse, meme `ohneWarten` (qui recevait deja une promesse — il fait `Promise.resolve(lauf)`), meme retour immediat. LE DECOUPLAGE QUI FERME LE BLOCAGE SILENCIEUX EST INTACT : la porte metier n'attend toujours pas son journal.",
+    "les_19_fichiers": ["src/data/repositories/auditMappe.js", "src/lib/audit/nichtkonformitaeten.js", "src/lib/erfahrung/repository.js", "src/lib/ketten/repository.js", "src/modules/antraege/repository.js", "src/modules/bestaetigung/repository.js", "src/modules/datencenter/repository.js", "src/modules/dokumentation/repository.js", "src/modules/fuhrpark/repository.js", "src/modules/koordination/repository.js", "src/modules/ln/anfrageRepository.js", "src/modules/ln/postfachRepository.js", "src/modules/ln/repository.js", "src/modules/notation/repository.js", "src/modules/notifications/repository.js", "src/modules/projekte/qmFreigabe.js", "src/modules/smart/dossierRepository.js", "src/modules/todo/repository.js", "src/modules/verwaltung/repository.js"],
+    "resultat": "148 / 148 liens retrouves, 0 encore perdu. Le relevé passe de 1843 a 2117 liens (467 de journal contre 319), et 515 portes sur 515 au lieu de 510.",
+    "loi_lauf4": "19 fichiers, 20 lignes remplacees pour 20, AUCUN fichier ne change de nombre de lignes — verifie un par un contre origin/sim5/integration. Les lignes citees par le registre portent toujours leur acte.",
+    "commit": "81ce8f8e1"
+  },
+
+  "la_chaine_ensuite_et_elle_est_additive": {
+    "jouee": "`node scripts/v10/lauf4/liens.mjs` puis `node scripts/v10/lauf4/liens.mjs --plan`, une seule fois, sur la tete d'integration. Les deux fichiers sont ecrits PAR L'OUTIL SEUL, jamais a la main. En-tete et cible par defaut lus avant l'appel ; jamais --help.",
+    "retires": 0,
+    "ajoutes": 436,
+    "composition_des_ajouts": "420 vers `lokal:verlauf:offen` — le depot disque NEUF du journal, l'ecriture reelle qu'O2 apporte pour qu'une ligne de Verlauf survive a un onglet qu'on ferme ; 16 vers des tables (konversationen, plan_wochen, zuweisungen, schicht_zeilen, schichten, plan_bloecke, tankbelege), le travail des autres lignes depuis le 18.10 — le registre pose datait du 18.10 a 11 h 15.",
+    "radiations_signees": "1, inchangee",
+    "portes": "515 -> 515, inchangees",
+    "la_table": "« 0 gestes qu'elle nommait n'existent plus, 0 gestes lui manquaient » — contre 29 perdus dans l'essai d'avant le correctif.",
+    "donc": "MISE A JOUR D'INSTRUMENT ET NON MASQUE, au sens exact demande : aucun lien du registre ne disparait, aucun geste ne perd le sien, et ce qui entre est une ecriture que le code porte vraiment.",
+    "commit": "c3c3a710c"
+  },
+
+  "deux_rouges_du_lot_A_que_j_avais_manques": {
+    "aveu": "Ils sont a moi. La verification du lot A n'avait joue ni src/modules/verwaltung ni src/modules/dokumentation : je ne les avais pas vus. A NOTER POUR LES LOTS B ET C, qui peuvent porter la meme famille — tout banc qui interroge la file d'ecriture ou lit `state:eventlog` en brut juste apres une porte est candidat.",
+    "attribution": "Les deux etaient VERTS avant la fusion du lot A (75aa1456b : 10/10 chacun) et ROUGES apres (36e33c76f : 9/10 chacun). Mesure faite en worktree sur les deux commits.",
+    "cause_commune": "La porte n'attendant plus son journal, la ligne est ENCORE EN VOL quand le banc la cherche ; et le depot de doctrine B la montre en « netz » le temps que son propre refus la re-marque. Rien n'est perdu : la ligne est deposee sur le disque et suivie dans VERLAUF_UNTERWEGS.",
+    "geste": "Le meme que pour le banc c396 du lot A : la lecture attend d'abord ce qui est en route, par la porte que la maison expose pour cela (`verlaufNachholen`).",
+    "aucune_assertion_touchee": "A S41 les deux `every` restent mot pour mot, et ils exigent desormais TROIS clefs garees « sitzung » au lieu de deux — la question est plus exigeante qu'avant, pas moins. A f1, toHaveLength(1) et toHaveLength(0) restent mot pour mot.",
+    "temoins_joues": "S41 : garage « sitzung » retire de storage.js l.779 -> 5 rouges ; rendu -> 10/10. f1 : `spure` rendue muette -> 1 rouge ; rendue -> 10/10 et 160/160 sur tout dokumentation. Les deux fichiers source rendus identiques au commit, bit pour bit.",
+    "commits": ["823f88c5d (verwaltung/agenten-konf2-S41)", "3500437b8 (dokumentation/f1-das-archiv)"]
+  },
+
+  "bancs_joues": [
+    { "quoi": "src/__tests__/lauf4/liens.test.js", "avant": "9/11 (clauses 8 et 9 rouges)", "apres": "11/11" },
+    { "quoi": "batterie finale : src/lib/__tests__ + src/data/repositories/__tests__ + src/__tests__/gate-sweep + les 13 modules des 19 fichiers touches", "apres": "724 fichiers / 10 076 tests / 0 rouge" },
+    { "quoi": "Gate Sweep (outil)", "apres": "673 portes, 4206 verts, rot 0, ohne 3197 — inchange chiffre pour chiffre" },
+    { "quoi": "src/modules/dokumentation", "apres": "7 fichiers / 160 tests / 0 rouge" },
+    { "quoi": "src/modules/projekte", "apres": "16 fichiers / 254 tests / 0 rouge" }
+  ],
+
+  "interdits_tenus": "L'instrument de mesure n'est pas touche (scripts/v10/lauf4/liens.mjs intact). Aucune assertion supprimee ni affaiblie, aucun skip, aucun timeout hausse, aucun plafond monte. Aucun rouge masque : la regeneration a ete ESSAYEE PUIS ANNULEE tant qu'elle raturait, et jouee seulement une fois devenue additive. src/diagnose/*.json jamais edite a la main. Aucune dependance ajoutee. Aucun compte staging, aucun navigateur, aucun deploiement, jamais la production, jamais le coffre. Aucun script de scripts/v10 appele avec --help ni « pour voir » : en-tete et cible par defaut lus avant chaque appel. Un artefact de mesure reecrit par un banc (REPRISE-2026-10-01/mesures/k3-datencenter-messung.json, timings de ce conteneur par-dessus un relevé win32) a ete RENDU et non commis.",
+
+  "une_reserve_pour_la_fusion": "Les deux JSON du LAUF 4 changent de 35 820 lignes. Si un lot B ou C relance la meme chaine de son cote, le conflit sur ces deux fichiers sera frontal. Deux sorties : prendre ma version, ou relancer la chaine une derniere fois sur la tete FINALE apres avoir tout fondu — c'est ce que le banc prescrit (« une fois par train, chez le poseur »), et ma version sert alors de preuve que la chaine est devenue additive.",
+
+  "prochaine_action_exacte": "RIEN de mon cote : la branche sim5/korrektur-liens est poussee (c3c3a710c) et verifiee. La coordination fond, puis relance au besoin la chaine sur la tete finale."
+}

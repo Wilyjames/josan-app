@@ -1605,7 +1605,7 @@ export const SCHREIB_BEREICHE = {
   //  et Wilfrid n'en a donné aucune. C'est la seule écriture de ce profil qui
   //  existait avant lui ; les deux autres (le registre des écarts et la pièce
   //  de preuve) sont nées avec sa mission.
-  qm_freigabe: { label: "QM-Freigabe der Vorlagen", standard: ["master", "chefin", "teamleiter", "qm"] },
+  qm_freigabe: { label: "QM-Freigabe der Vorlagen", standard: ["master", "chefin", "teamleiter", "qm"] },  nachfassen: { label: "Nachfassen (Erinnerung ohne Entscheidung)", standard: ["master", "chefin", "qm"] },  // §0 bis l.280 (Wilfrid, 21 h 05) : « il dois ... pointer cela pour que ca soit rapidemnt fait ». LE SEUL geste d ecriture du QM sur les deux files. Liste de l Audit-Mappe [master, chefin, qm] — le patron des outils que Wilfrid donne AU QM. J avais d abord ecrit celle de qm_freigabe (avec le teamleiter) : une ANALOGIE, pas l ordre. La borne (83) de agenten-axe-r06 l a attrapee — le troisieme profil passait a 33 — et elle avait raison : l ordre nomme le QM. DEUX DOMAINES SUR UNE LIGNE A DESSEIN : SCHREIB_BEREICHE finit l.1752 et CINQ citations LAUF-4 vivent apres (1763, 1777, 1798, 1847, 1890) ; une ligne inseree les aurait toutes decalees.
   //  01.10.2026 · décision 21-57 n°26 (DROIT) — RETIRER UN LEISTUNGSNACHWEIS DE
   //  LA CIRCULATION. « La Geschäftsführung et l'Administrator, par archivage et
   //  jamais par effacement, avec motif obligatoire. » L'état « archivé » vivait

@@ -211,10 +211,10 @@ describe("I2 · W7 — la liste des fonctions est atteignable, sans un droit de 
     const j = NU.indexOf("<FunktionsListe");
     expect(i, "le composant Stammdaten a disparu").toBeGreaterThan(0);
     expect(j, "FunktionsListe n'est montée nulle part").toBeGreaterThan(i);
-    // AUCUN DROIT NEUF : la vue `stamm` est au menu de ces quatre profils et
+    // AUCUN DROIT NEUF : la vue `stamm` est au menu de ces cinq profils et
     // de personne d'autre. Si la liste ouvrait un droit, ce compte changerait.
     const avecStamm = Object.keys(DISPO_ALLOW).filter((r) => DISPO_ALLOW[r].includes("stamm"));
-    expect(avecStamm.sort()).toEqual(["chefin", "master", "teamleiter", "verwaltung"]);
+    expect(avecStamm.sort()).toEqual(["chefin", "einsatzleiter", "master", "teamleiter", "verwaltung"]); // einsatzleiter : droit DONNÉ par Wilfrid (22.10 23 h 25, « le einsatzleiter doit pouvoir voir les stammdaten », roles.js e225035cc), pas ouvert par la liste
   });
 
   it("le droit d'ÉCRITURE est celui du domaine `verwaltung`, le même que la porte", () => {

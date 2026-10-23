@@ -39,6 +39,34 @@ import {
 
 const WORTLAUT = readFileSync(path.join(process.cwd(), "docs", "ANFORDERUNGEN-WORTLAUT.md"), "utf8");
 const APP = readFileSync(path.join(process.cwd(), "src", "legacy", "App.jsx"), "utf8");
+// 22.10.2026 · SIM5 — UNE FENÊTRE À LONGUEUR FIXE NE MESURE PAS UNE RÈGLE.
+//  `APP.slice(i, i + N)` lit N caractères de source et affirme que la règle y
+//  est. Mais N n'est pas une propriété de la règle : c'est la longueur qu'avait
+//  le corps le jour où quelqu'un a compté. Le jour où le corps grandit — un
+//  garde de plus, un commentaire de plus —, le littéral sort par le bas de la
+//  fenêtre et le banc rougit SANS QUE LA RÈGLE AIT BOUGÉ D'UN CHEVEU. C'est
+//  arrivé deux fois à `delB` : 2 500 → 3 500 (le récit de S77), puis 3 500 →
+//  dehors (`bd9c83c53`, « X04, geste C : une Baustelle supprimée n'emporte pas
+//  un mois clos » — le garde de mois clos a poussé « wird gelöscht » à
+//  l'offset 3505, CINQ caractères après la borne). Un banc qui rougit parce
+//  que son fenêtrage est trop court ne mesure plus la règle qu'il garde : il
+//  mesure la longueur d'un commentaire, et il apprend à la maison à élargir
+//  un nombre au lieu de lire son code.
+//  La borne vient donc du CODE et non d'un nombre : on lit le corps de la
+//  fonction jusqu'à SON accolade fermante, par équilibre. La fenêtre suit la
+//  fonction, quoi qu'on y ajoute, et ne déborde jamais sur la suivante — ce
+//  que les clauses de COMPTE EXACT (`toHaveLength`) vérifient d'elles-mêmes.
+//  @param kopf la tête de la fonction, qui DOIT finir par l'accolade du corps.
+const korpusVon = (kopf) => {
+  const d = APP.indexOf(kopf);
+  if (d < 0) throw new Error("tête de fonction introuvable dans App.jsx : " + kopf);
+  let prof = 0;
+  for (let j = d + kopf.length - 1; j < APP.length; j += 1) {
+    if (APP[j] === "{") prof += 1;
+    else if (APP[j] === "}") { prof -= 1; if (prof === 0) return APP.slice(d, j + 1); }
+  }
+  throw new Error("corps de fonction non clos dans App.jsx : " + kopf);
+};
 const TAG = "31.08-06.09.26";
 const MONDAY = "2026-08-31T00:00:00.000Z";
 const MA = "P-R08-MA-A";
@@ -280,12 +308,13 @@ describe("A15 · R08 — ses clauses du Wortlaut, une par une, VERBATIM a la sou
   });
 
   it("(40) et (77) LES SUPPRESSIONS — la cascade est declaree dans l'ecran, avec son mot de confirmation et sa portee", () => {
-    // La fenêtre de lecture est de 3 500 caractères et non 2 500 : le récit
-    // de S77 (le verrou de cascade) a allongé le corps de `delB`, et le toast
-    // « wird gelöscht … » est passé 21 caractères après l'ancienne borne.
-    // Un banc qui rougit parce que son FENÊTRAGE est trop court ne mesure
-    // plus la règle qu'il garde — il mesure la longueur d'un commentaire.
-    const delB = APP.slice(APP.indexOf("const delB=async(bi,{nurZeile=false}={})=>{"), APP.indexOf("const delB=async(bi,{nurZeile=false}={})=>{") + 3500);
+    // La fenêtre n'est plus un NOMBRE : elle est le corps de `delB`, lu
+    // jusqu'à son accolade fermante (`korpusVon`, en tête de fichier). Elle
+    // avait dû passer de 2 500 à 3 500 pour le récit de S77 ; elle a rougi une
+    // seconde fois sous `bd9c83c53` (garde de mois clos), « wird gelöscht » à
+    // l'offset 3505 pour une borne à 3 500. Les neuf clauses ci-dessous sont
+    // INCHANGÉES : la règle n'a jamais bougé, c'est l'instrument qui mesurait mal.
+    const delB = korpusVon("const delB=async(bi,{nurZeile=false}={})=>{");
     expect(delB, "la corbeille dit la PORTEE avant d'agir (etalon n326)")
       .toContain("Baustelle wirklich vollständig löschen?");
     expect(delB, "et elle demande un mot ecrit").toContain("LÖSCHEN");

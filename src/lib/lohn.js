@@ -1,5 +1,5 @@
 import { clean, gleicherName, parseHM, rund2 } from "./format.js";
-import { revDate, isoDay } from "./dates.js";
+import { revDate, isoDay, minutenSeitBasis } from "./dates.js";
 import { ROLLEN_DEF } from "./roles.js";
 import { mitStandardStammdaten, ausgeschiedenerStamm } from "./stammdaten.js";
 import { funktionsCode, normFunktion, funktionsZusatz, zeitKategorie, setEigeneFunktionen, setKombinationen } from "./funktionen.js";
@@ -139,7 +139,7 @@ export function setAusfallBezahltZuschlaege(on){AUSFALL_BEZAHLT_ZUSCHLAEGE=!!on;
  *  Ausfall bezahlt — et c'est l'option qui tranche. `lohn` faux (Storniert,
  *  Ausfall unbezahlt, décision ouverte, non durchgeführt) = jamais. */
 export const zuschlagPflicht=(w)=>!!(w&&(w.zuschl||(w.lohn&&AUSFALL_BEZAHLT_ZUSCHLAEGE)));
-
+export const prozentSatz=(x)=>{const n=Number(x);if(!Number.isFinite(n))return 0;return Math.trunc(Number((n*10).toPrecision(12)))/10;};   // ORDRE DE WILFRID, 22.10 (§0 bis 23 h 20) : « le calcul des prozent doit etre a 1 chiffre apres la virgule — 6,59 = 6,5 ». TRONQUE, jamais arrondi. `toPrecision(12)` D ABORD : sans lui 29/100*100 vaut 28.999999999999996 et la troncature naive rendrait 28,9 % (mesure : 65 cas sur ~80 000). Vers ZERO. Lecteurs et preuves : fix/ORDRE-PAIE-3-PROZENT-EINE-STELLE.md
 // ---------- Zuschläge (V11): frei programmierbare Regeln — Beginn/Ende/Prozent/Tage in den Einstellungen ----------
 export const ZUSCHLAG_DEF={regeln:[
  {id:"z-nacht",name:"Nachtzuschlag",proz:25,typ:"nacht",von:"22:00",bis:"06:00",tage:[],aktiv:true,lohnart:8100},
@@ -630,12 +630,12 @@ export function zuschlaegeFuer(sd,e,date,rate){
   // l en-tete, 14,00 EUR a 25 %, c est 35,00 EUR factures au lieu de
   // 14,00 EUR. Le rapport sert a REDUIRE la fenetre quand on a travaille
   // moins que la plage ; il ne l etire pas.
-  const ratio=Math.min(1,e.net/brut);
+  // Et il se mesure sur les minutes VECUES (l. 638), jamais sur l horloge.
   const base=revDate(date);
   // S073-3 : les jours feries de l ANNEE DE LA SCHICHT, pas d un tableau
   // arrete a 2026.
   const fey=new Set(feiertageFuerJahr(Z.feiertage,base?base.getFullYear():null));
-  const res=[];
+  const res=[];const gel=gelebteMinuten(base,a,b0,brut);const ratio=Math.min(1,e.net/(gel.length||brut));
   const REGELN=Z.regeln||[];
   // Décision 3 (05.09) : la règle est jugée à la DATE DE LA SCHICHT, jamais à
   // celle du jour où quelqu'un ouvre l'écran — et deux versions d'un même nom
@@ -648,25 +648,25 @@ export function zuschlaegeFuer(sd,e,date,rate){
     // DEFAUT S073-8 — une entree `null` dans `regeln` (config abimee, import
     // ancien) faisait lever un TypeError en pleine paie. Une regle illisible
     // ne se calcule pas, et elle n emporte pas les autres avec elle.
-    if(!r||!r.aktiv||!(+r.proz))continue;
+    if(!r||!r.aktiv||!prozentSatz(r.proz))continue;   // ORDRE PAIE n°3 : la garde juge le taux TRONQUE — tout taux sous 0,1 % tronque a 0, donc ne verse plus rien et ne fait plus de ligne (mesure : 0,09 % versait 9 centimes sur 101,25 €). Dit a Wilfrid dans fix/ORDRE-PAIE-3-PROZENT-EINE-STELLE.md §4a
     if(ausserKraft.has(ri))continue;
     const v=r.von?parseHM(r.von):null,b=r.bis?parseHM(r.bis):null;
     const inWin=(t)=>{if(v==null||b==null)return true;return v<=b?(t>=v&&t<b):(t>=v||t<b);};
     let m=0;
-    for(let i=0;i<brut;i++){
-      const t=(a+i)%1440;const off=Math.floor((a+i)/1440);
+    for(let i=0;i<gel.length;i++){
+      const t=gel[i].t,d=gel[i].d;
       let hit=false;
       if(r.typ==="nacht")hit=inWin(t);
       // 08.10.2026 · Wortlaut 455 : le jour suivant se compte en jours du
-      // calendrier. `base + 24 h` tombait à 23 h le dimanche 25.10.2026 (jour
-      // de 25 h) : la nuit du dimanche au lundi gardait le Zuschlag du dimanche.
-      else{const d=base?new Date(base.getFullYear(),base.getMonth(),base.getDate()+off):null;
-        const wd=d?(d.getDay()+6)%7:0;
+      // calendrier, et 21.10.2026 · 455 bis : chaque minute VÉCUE porte son
+      // instant. L'heure doublée du 25.10 compte deux fois sa minute de nuit,
+      // l'heure sautée du 29.03 rien — `gelebteMinuten` rend ce couple.
+      else{const wd=d?(d.getDay()+6)%7:0;
         if(r.typ==="tag")hit=!!d&&(r.tage||[]).includes(wd)&&inWin(t);
         else if(r.typ==="feiertag")hit=!!d&&fey.has(isoDay(d))&&inWin(t);
         else if(r.typ==="immer")hit=inWin(t);}
       if(hit)m++;}
-    if(m>0){const h=m*ratio/60;res.push({name:r.name,lohnart:lohnartFuerRegel(r,ri),proz:+r.proz,h,eur:h*rate*(+r.proz)/100});}}
+    if(m>0){const h=m*ratio/60,pz=prozentSatz(r.proz);res.push({name:r.name,lohnart:lohnartFuerRegel(r,ri),proz:pz,h,eur:h*rate*pz/100});}}   // ORDRE PAIE n°3 : le taux est tronque AVANT l euro ; l euro lui-meme reste la matiere exacte (n°65)
   return{list:res,sum:res.reduce((s,x)=>s+x.eur,0)};}
 // ============================================================
 //  RETEST P0 · DÉFAUT n°275 — LE STUNDENZETTEL LISAIT LE PLAN, LA PAIE
@@ -906,26 +906,26 @@ export const isSakraFn=(fn)=>{const c=funktionsCode(fn);return c==="150"||c==="1
 // panneau « Dem Team fehlt ein Sakra » ne doit pas le contredire.
 export const isSakraEinsatz=(e)=>!!e&&(isSakraFn(e.funktion)||isSakraFn(e.zweitfunktion));
 // Pause = konfigurierbar via Stammdaten (PAUSENREGEL). Standard: ab 5h→30, ab 9h→45, ab 10h→60.
-// AUDIT 25.07 (scénario « retranchements ») : `d<=0 ⇒ +1440` transformait une
-// heure de fin IDENTIQUE à l'heure de début (07:00-07:00, faute de frappe
-// courante) en une garde de 24 h — soit 23 h nettes payées. Aucune Schicht de
-// 24 h n'est légale (ArbZG : 10 h, 12 h à titre exceptionnel), et une saisie
-// « 07:00-07:00 » ne peut donc être qu'une erreur : elle vaut zéro, ce qui la
-// rend visible au lieu de la payer. Le franchissement de minuit (22:00-06:00,
-// d strictement négatif) reste traité comme avant.
-// AUDIT G16 — « 25:99 » N'EST PAS UNE HEURE.
-// `parseHM` accepte n'importe quel nombre à deux chiffres : « 25:99-99:99 »
-// (une faute de frappe pour 05:59-09:59, ou un vieil import) devenait 4 380
-// minutes nettes — 73 heures, 1 588,24 € pour UNE Schicht au taux de base.
-// Le même raisonnement que pour « 07:00-07:00 » quelques lignes plus haut :
-// une saisie impossible ne se paie pas, elle vaut zéro — et zéro se voit.
-// 24:00 reste valable : c'est minuit écrit à la fin d'un poste (22:00-24:00
-// = 120 min, vérifié).
+// AUDIT 25.07 (scénario « retranchements ») : `d<=0 ⇒ +1440` transformait une heure de fin
+// IDENTIQUE à l'heure de début (07:00-07:00, faute de frappe courante) en une garde de 24 h, soit
+// 23 h nettes payées. Aucune Schicht de 24 h n'est légale (ArbZG : 10 h, 12 h à titre
+// exceptionnel) : « 07:00-07:00 » ne peut donc être qu'une erreur, elle vaut zéro, ce qui la rend
+// visible au lieu de la payer. Le franchissement de minuit (22:00-06:00, d strictement négatif)
+// reste traité comme avant. AUDIT G16 — « 25:99 » N'EST PAS UNE HEURE : `parseHM` accepte
+// n'importe quel nombre à deux chiffres, et « 25:99-99:99 » (faute de frappe pour 05:59-09:59, ou
+// vieil import) devenait 4 380 minutes nettes — 73 heures, 1 588,24 € pour UNE Schicht au taux de
+// base. Même raisonnement : une saisie impossible ne se paie pas, elle vaut zéro — et zéro se
+// voit. 24:00 reste valable : c'est minuit écrit à la fin d'un poste (22:00-24:00 = 120 min).
+// 21.10.2026 · DÉCISION DE WILFRID — LA NUIT DU CHANGEMENT D'HEURE SE PAIE EN TEMPS ÉCOULÉ.
+// `b-a` soustrait des heures d'HORLOGE : le changement d'heure ne pouvait pas y entrer, et la
+// nuit de 25 h du 24 au 25.10.2026 se payait 450 min nettes au lieu de 495 (fin mars, 23 h,
+// l'inverse). `datum` est FACULTATIF — le jour du DÉBUT du poste : avec lui les bornes sont de
+// vrais instants ; sans lui la lecture d'avant tient. Le JOUR des majorations ne bouge pas (455).
 const echteUhrzeit=(min)=>min!=null&&min>=0&&min<=1440&&(min%60)<=59;
 
-export function netMinutes(von,bis){const a=parseHM(von),b=parseHM(bis);
+export function netMinutes(von,bis,datum){const a=parseHM(von),b=parseHM(bis);
   if(!echteUhrzeit(a)||!echteUhrzeit(b))return 0;
-  let d=b-a;if(d===0)return 0;if(d<0)d+=1440;
+  let d=b-a;if(d===0)return 0;if(d<0)d+=1440;const s=datum?minutenSeitBasis(datum,0,a):null,e=datum?minutenSeitBasis(datum,b<=a?1:0,b):null;if(s!=null&&e!=null&&e>s)d=e-s;
   return Math.max(0,d-pauseMinFor(d));}
 // AUDIT G10 — `maByName(sd || {}, …)` est écrit à DEUX endroits (l'export
 // DATEV et le calcul du mois) : les auteurs attendaient de cette fonction
@@ -1181,3 +1181,101 @@ export function grundlohnAm(sd,maId,datum){
 //                      · « Noch keine AZK-Bewegung » (les 2 h ont disparu)
 //  La seconde ligne est exactement ce que la décision interdit.
 // ============================================================
+// ============================================================
+//  21.10.2026 · WORTLAUT 455 bis — LES MINUTES RÉELLEMENT VÉCUES D'UNE
+//  VACATION, CHACUNE LUE À SON INSTANT.
+//
+//  DÉCISION DE WILFRID, 21.10 à 22 h 20 (CONSIGNES-SIM5 § 0 bis) : les
+//  majorations de la nuit du changement d'heure se comptent sur le temps
+//  VÉCU, et l'attribution du JOUR (Wortlaut 455) ne change pas.
+//
+//  CE QUE LE GESTE A AVAIT LAISSÉ OUVERT. `netMinutes` payait déjà 495 min
+//  pour la vacation 22:00-06:00 du 24 au 25.10.2026 (nuit de 25 h), mais
+//  `zuschlaegeFuer` posait encore ses majorations sur `brut = b0 - a`, une
+//  soustraction d'heures d'HORLOGE : 480 minutes de fenêtre pour 495 minutes
+//  payées, et `ratio = min(1, net/brut)` plafonné à 1 en mangeait le quart
+//  d'heure. Mesuré au taux de 20 €/h : Nachtzuschlag 8,000 h au lieu de
+//  8,250, Sonntagszuschlag 6,000 h au lieu de 6,417, total 100,00 € au lieu
+//  de 105,42 €. Fin mars la maison payait l'inverse : 4,875 h de dimanche
+//  pour 4,643 h réellement vécues, l'heure SAUTÉE facturée à la maison.
+//
+//  POURQUOI UNE SOMME NE SUFFIT PAS. Les 540 minutes écoulées de cette nuit
+//  ne se projettent pas sur une fenêtre d'horloge 22:00→07:00 : l'heure vécue
+//  DEUX FOIS est 02:00-03:00, et elle est de nuit comme de dimanche les deux
+//  fois. Il faut parcourir les minutes écoulées et lire chacune À SON INSTANT.
+//
+//  ELLE PASSE PAR LA PORTE DE `netMinutes` : `minutenSeitBasis`
+//  (lib/dates.js). Une heure de poste se POSE sur un jour, elle ne s'AJOUTE
+//  pas au jour en millisecondes. Sans date lisible, cette fonction rend
+//  exactement la suite d'avant — `(a+i) % 1440` et le jour du calendrier :
+//  on n'invente pas une saison qu'on ne connaît pas, et aucune vacation de
+//  semaine ordinaire ne bouge d'un centime.
+//
+//  Invariants : TIME · MONEY · SINGLE_SOURCE.
+// ============================================================
+/** Les minutes vécues de la vacation `a`→`b0` commencée le jour `base` :
+ *  pour chacune, son heure d'horloge `t` (minutes depuis le minuit local) et
+ *  le jour `d` qui la porte. Sans `base` exploitable : la lecture d'horloge
+ *  d'avant, sur `brut` minutes. */
+export function gelebteMinuten(base,a,b0,brut){
+  const out=[];
+  const von=base?minutenSeitBasis(base,0,a):null;
+  const bis=base?minutenSeitBasis(base,b0<=a?1:0,b0):null;
+  if(von==null||bis==null||bis<=von){
+    for(let i=0;i<brut;i++)out.push({t:(a+i)%1440,
+      d:base?new Date(base.getFullYear(),base.getMonth(),base.getDate()+Math.floor((a+i)/1440)):null});
+    return out;}
+  const nullpunkt=new Date(base);nullpunkt.setHours(0,0,0,0);
+  for(let i=von;i<bis;i++){const p=new Date(nullpunkt.getTime()+i*60000);
+    out.push({t:p.getHours()*60+p.getMinutes(),d:p});}
+  return out;}
+// ============================================================
+//  22.10.2026 · ORDRE DE WILFRID (15 h 05, chantier Istzeiten) — LE PLANCHER
+//  DE PAIE DE 8 HEURES. Ses mots : « on bezahlt tjr 8 stunden (pour toutes
+//  les stunden inferieur ou egale a 8 stunden).. donc pour le payement les
+//  stunden qui sont inferieur a 8 doivent etre majorer automatiquement a
+//  8.. mais on doit avoir un reglage manuel pour manuellement parametrer
+//  les sonderfall ».
+//
+//  L'ARITHMETIQUE VIT ICI, comme celle du VMA (`vmaTagesSatz`) : UNE regle,
+//  demandee par l'agregat du mois, le Verlauf, les exports — jamais recopiee.
+//  Elle juge une JOURNEE (toutes les lignes payees d'UN homme et d'UN jour,
+//  deja filtrees par `zaehltMit`) et rend ce qui MANQUE jusqu'a 8 h :
+//   · 7 h  → 60 min a ajouter ;  8 h → rien ;  9 h 30 → rien (le reel) ;
+//   · deux Einsaetze de 5 h + 4 h le MEME jour font 9 h — rien ;
+//   · un jour marque SONDERFALL echappe au plancher (reglage manuel,
+//     motive, visible — il vit dans `state:lohnsonderfall`, porte
+//     `sonderfallRepository`, et la carte arrive par l'appelant) ;
+//   · sans taux (rate 0), pas un centime invente : la ligne « ohne Satz »
+//     du mois dit deja ce qui manque — un montant fabrique le cacherait.
+//  [decision du chantier, deleguee 22.10 10 h 20] : le taux de l'Aufstockung
+//  est LE PLUS HAUT applique ce jour-la (favorable au salarie, explicable en
+//  un mot) ; l'Ausfall bezahlt compte (la journee etait reservee) ; les
+//  categories (Urlaub/Krank) et le Buero n'entrent pas — elles se paient a
+//  leur propre regle. L'Aufstockung est une LIGNE d'argent, jamais une
+//  retouche des minutes reelles.
+// ============================================================
+export const MINDEST_TAG_MINUTEN = 480;
+/** L'Aufstockung d'une journee : `tagZeilen` = [{netMin, rate}] les lignes
+ *  payees d'UN homme ce jour-la. Rend { minuten, satz, eur } ou `null`
+ *  (journee pleine, vide, Sonderfall, ou sans taux). */
+export function mindestAufstockung(tagZeilen, { sonderfall = false, mindestMin = MINDEST_TAG_MINUTEN } = {}) {
+  if (sonderfall) return null;
+  const zeilen = (Array.isArray(tagZeilen) ? tagZeilen : [])
+    .map((z) => ({ netMin: +((z && z.netMin)) || 0, rate: +((z && z.rate)) || 0 }))
+    .filter((z) => z.netMin > 0);
+  if (!zeilen.length) return null;
+  const netMin = zeilen.reduce((s, z) => s + z.netMin, 0);
+  if (netMin >= mindestMin) return null;
+  const satz = Math.max(...zeilen.map((z) => z.rate));
+  if (!(satz > 0)) return null;
+  const minuten = mindestMin - netMin;
+  return { minuten, satz, eur: minuten / 60 * satz };
+}
+//  LE PLANCHER EST DATÉ, comme toute règle d'argent de cette maison (E2b :
+//  « le barème du JOUR DE LA SCHICHT, jamais celui du jour du calcul » ;
+//  même motif que BESTAETIGUNG_PFLICHT_AB et ISTZEIT_PFLICHT_AB) : il vaut
+//  pour les journées À PARTIR du jour de l'ordre de Wilfrid, le 22.10.2026.
+//  Une journée d'avant garde la paie d'avant — un mois déjà payé ne se
+//  réécrit pas parce qu'une règle est née après lui.
+export const MINDEST_PFLICHT_AB = "2026-10-22";

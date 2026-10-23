@@ -124,7 +124,7 @@ export const STATE_KEYS = [
   // paramétré : une maison remise à zéro n'hérite pas des manquements d'une
   // autre, et une restauration qui ne le rendrait pas laisserait des dossiers
   // déclarés fermés par des preuves disparues.
-  "state:nichtkonformitaeten",
+  "state:nichtkonformitaeten", "state:nachfassen",  // 22.10.2026 · SIM5 (§0 bis l.280) — LA RELANCE DU QM. Le geste « Nachfassen » porte son auteur et son heure : c est du SAISI, pas du parametre. Sa place est donc ICI, dans les DEUX portees — un banc de la maison me l a appris en rougissant (« magasin jamais photographie -> module vide en demo globale ») et la regle est ecrite dix lignes plus haut : une photo qu on ne sauvegarde pas se perd sans bruit, la restauration laisse l ancien. Ajoute EN FIN DE LIGNE : backup.js porte des centaines de citations LAUF-4 par ligne, une insertion les aurait toutes decalees.
   // 08.10.2026 · clause 396 — LES AUDIT-MAPPEN (`data/repositories/auditMappe.js`).
   // Un périmètre tiré avec sa graine, des constats à la main avec leur auteur,
   // la Gleissicherung saisie pour la préparation : c'est du SAISI. Il se
@@ -262,13 +262,13 @@ export const ZUSATZ_BACKUP_KEYS = [
   // a DÉJÀ été relancé, une ligne par tâche et par jour, et c'est la seule
   // chose qui empêche une relance de repartir à chaque ouverture d'écran.
   // Perdre cette clé, ce serait rendre toutes les relances neuves d'un coup :
-  // chaque porteur recevrait, le lendemain d'une restauration, la cloche de
-  // toutes ses tâches en retard. Elle rejoint donc la sauvegarde — et la
-  // sauvegarde SEULE : un Werksreset a le droit de repartir de zéro, puisque
-  // les tâches, elles, partent avec lui.
+  // chaque porteur recevrait, le lendemain d'une restauration, la cloche de toutes
+  // ses tâches en retard. Sauvegarde SEULE : au Werksreset, les tâches partent.
   "state:aufgabenerinnerung",
   "state:lnklaerung", "state:lnanfragen", "state:buero", "state:nachweis",
   "state:buerokonfig", "state:bueroabschluss", "state:lohnklaerung",
+  // 22.10.2026 — ISTZEITEN, sœurs de lohnklaerung : corrections AZK (ordre 1, 23 h) et Sonderfälle du plancher 8 h (volet 4, 15 h 05) — perdues à la restauration, des soldes AZK et des paies se réécriraient en silence.
+  "state:azkkorrektur", "state:lohnsonderfall",
   "state:fahrgemeinschaft", "state:unterkunft", "state:distanzmatrix", "state:bareme", "state:steuerfaelle",
   // Konzept 07.08 : les quatre clés sœurs du module Unterkunft…
   "state:unterkunft_zuordnungen", "state:unterkunft_vertraege",

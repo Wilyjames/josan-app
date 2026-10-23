@@ -81,7 +81,10 @@ function planWoche({ tag, monday, name }) {
 let SD, KONFIG, EINS;
 
 /** Le stand de départ : un magasin vide, un homme, un taux, une journée
- *  planifiée dans le mois de la coupe. 7,5 h × 40,00 €/h = 300,00 € de Brutto. */
+ *  planifiée dans le mois de la coupe. 7,5 h × 40,00 €/h = 300,00 € de Grundlohn,
+ *  plus 20,00 € d'Aufstockung : depuis l'ordre de Wilfrid du 22.10 (15 h 05),
+ *  une journée de 8 h ou moins se paie 8 h (MINDEST_PFLICHT_AB) — le mois de la
+ *  coupe est toujours DEVANT nous, donc après le Stichtag. Brutto : 320,00 €. */
 beforeEach(async () => {
   setDemo(true);
   for (const k of Object.keys(MEM)) delete MEM[k];
@@ -117,12 +120,12 @@ async function paieDesMonats(monat = LOHNMONAT) {
 }
 
 describe("NACHSPIEL ABZÜGE · le socle sort du magasin", () => {
-  it("la journée planifiée produit 300,00 € de Brutto sur le mois de la coupe", async () => {
+  it("la journée planifiée produit 320,00 € de Brutto sur le mois de la coupe (300 + plancher 8 h)", async () => {
     const { res } = await paieDesMonats();
     expect(EINS).toHaveLength(1);
     expect(res.rows).toHaveLength(1);
     expect(res.rows[0].name).toBe(NAME);
-    expect(res.rows[0].brutto).toBe(300);
+    expect(res.rows[0].brutto).toBe(320); // 300,00 € + 20,00 € d'Aufstockung (ordre du 22.10)
   });
 });
 
@@ -178,13 +181,13 @@ describe("NACHSPIEL ABZÜGE ① · le double-clic sur « abziehen »", () => {
     const { jeMa, mit } = await paieDesMonats();
     expect(jeMa.get(NAME)).toBe(150);
     expect(mit.rows[0].abzuege).toBe(150);
-    expect(mit.rows[0].auszahlung).toBe(150);   // 300,00 € − 150,00 €
-    expect(mit.summe.auszahlung).toBe(150);
+    expect(mit.rows[0].auszahlung).toBe(170);   // 320,00 € (plancher 8 h compris) − 150,00 €
+    expect(mit.summe.auszahlung).toBe(170);
     // Le mémo de l'écran se recalcule (re-render, refetch) : même euro.
     const nochmal = mitAbzuegen(mit, jeMa);
     expect(nochmal.rows[0].abzuege).toBe(150);
-    expect(nochmal.rows[0].auszahlung).toBe(150);
-    expect(nochmal.summe.auszahlung).toBe(150);
+    expect(nochmal.rows[0].auszahlung).toBe(170);
+    expect(nochmal.summe.auszahlung).toBe(170);
     expect(nochmal.summe.mitarbeiter).toBe(mit.summe.mitarbeiter);
     // …et le fichier remis au Steuerberater porte le même euro une seule fois.
     const csv = csvMonat(nochmal, SD, null);
@@ -213,7 +216,7 @@ describe("NACHSPIEL ABZÜGE ② · la coupe d'un autre mois", () => {
     const jetzt = await paieDesMonats(LOHNMONAT);
     expect(jetzt.jeMa.size, "rien à couper ce mois-ci").toBe(0);
     expect(jetzt.mit.rows[0].abzuege).toBe(0);
-    expect(jetzt.mit.rows[0].auszahlung).toBe(300);
+    expect(jetzt.mit.rows[0].auszahlung).toBe(320); // plancher 8 h compris (ordre du 22.10)
 
     // …et elle n'est pas perdue : le mois suivant la porte, sur une ligne
     // ouverte pour elle seule (Q11 — pas d'Einsatz ce mois-là, Brutto 0,00 €).

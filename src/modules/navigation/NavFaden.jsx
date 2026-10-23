@@ -20,10 +20,10 @@ export default function NavFaden({ teile, onTeil, onLink, favorit = false, onFav
   const eltern = fadenEltern(teile);
   return (
     <nav className="nav-faden no-print" data-anker="nav.faden" aria-label={tt("Brotkrumen")}>
-      {eltern && (
-        <button type="button" className="nav-faden-zurueck" data-anker="nav.faden-zurueck"
+      {teile.slice(0, -2).map((t, i) => (<button key={"ahn" + t.art + i} type="button" className="nav-faden-zurueck nav-faden-ahn" data-anker={"nav.faden-" + t.art} onClick={() => onTeil && onTeil(t)}>{i === 0 && <span aria-hidden="true">‹</span>}{wort(t)}<span className="nav-faden-sep" aria-hidden="true">›</span></button>))}
+      {eltern && (<button type="button" className="nav-faden-zurueck" data-anker="nav.faden-zurueck"
           onClick={() => onTeil && onTeil(eltern)}>
-          <span aria-hidden="true">‹</span>{wort(eltern)}
+          {teile.length < 3 && <span aria-hidden="true">‹</span>}{wort(eltern)}
         </button>
       )}
       <ol className="nav-faden-liste">

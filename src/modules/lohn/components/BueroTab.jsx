@@ -53,7 +53,7 @@ import { abschlussRepository, abschlussVermerk } from "../../abschluss/index.js"
 // `export_<art>` (souligné — R01/A13), `ref` qui NOMME le fichier. Le journal
 // n'est pas une porte : le `catch` est vide, un témoin qui échoue ne retient
 // jamais un fichier déjà parti.
-import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.js";
+import { logEreignis, verlaufAkteur, akteurPerson } from "../../../lib/verlauf.js"; import { werWort } from "../../datencenter/hausWorte.js";
 
 const fh = (h) => (Math.round((+h || 0) * 100) / 100).toLocaleString("de-DE");
 
@@ -672,7 +672,7 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
                       : <span className="wchip warn" title={tt("Nicht mehr in den Stammdaten — die erfassten Stunden bleiben, der Name fehlt.")}>
                           ⚠ {tt("Unbekannt")} · {e.maId}</span>}</td>
                     <td className="r tnum" data-lbl={tt("Std.")}>{fh(e.stunden)}</td><td data-lbl={tt("Notiz")}>{e.notiz || "—"}</td>
-                    <td className="fns" data-lbl={tt("Erfasst von")}>{e.akteur}</td>
+                    <td className="fns" data-lbl={tt("Erfasst von")}>{werWort(e.akteur)}</td>
                     {/* ============================================================
                         04.09.2026 — LE HAKEN VERT N'ÉTAIT PLUS UN CLIC.
                         « Seules les heures VALIDÉES font foi » (en-tête) : une
