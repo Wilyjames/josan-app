@@ -351,7 +351,7 @@ export const AKTION_LABEL = {
   // 30.09.2026 · Wortlaut 270 ④ — la QM-Freigabe d'un modèle, et son retrait
   // motivé (modules/projekte/qmFreigabe.js).
   qm_freigabe_erteilt: "QM-Freigabe einer Vorlage erteilt",
-  qm_freigabe_zurueckgezogen: "QM-Freigabe einer Vorlage zurückgezogen", qm_nachgefasst: "QM hat nachgefasst", aus_schicht_behalten: "Aus der Schicht behalten", // SIM5 O6 : deux codes emis sans libelle (k1676 ②). Le premier est le mien (audit/nachfassenRepository.js:117) ; le second vient d App.jsx:22358 (ce13a125e, pas de moi) et la clause les nomme ENSEMBLE — je ne peux pas la rendre verte a moitie.
+  qm_freigabe_zurueckgezogen: "QM-Freigabe einer Vorlage zurückgezogen", qm_nachgefasst: "QM hat nachgefasst", // SIM5 O6 : mon code (audit/nachfassenRepository.js:117) manquait a la table (k1676 ②). J y avais aussi mis aus_schicht_behalten, que la clause nomme avec le mien — le train 3 le porte maintenant en l.1294, mieux dit que moi (« Beim Austritt in der Schicht behalten ») : je RETIRE le mien plutot que de laisser deux autorites pour un mot.
   // 08.10.2026 · clause 396 — L'AUDIT-MAPPE (data/repositories/auditMappe.js) :
   // ouvrir, tirer le périmètre, constater à la main, saisir la Gleissicherung.
   auditmappe_angelegt: "Audit-Mappe angelegt",
