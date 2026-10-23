@@ -190,3 +190,137 @@ place : ce serait tirer son lot entier dans le mien, et la coordination a déjà
 tranché une fois contre ce genre de fusion large (`8c5af2c91`, r26). La
 résolution appartient au train. Mon rôle était de la mesurer avant qu'elle
 surprenne quelqu'un, et de dire laquelle des deux issues est la verte.
+
+---
+
+# LOT C : LES 2 ROUGES DU TRAIN 3 SONT RENDUS — et le rejeu à blanc en trouve 3 autres, qui ne sont pas les miens
+
+*22.10.2026, 23 h 58 UTC. Commit `b92e52901` sur
+`sim5/korrektur-checkliste-a14`.*
+
+## Les deux rouges assignés : corrigés à la cause
+
+**① `checkliste_punkt_geprueft` sans libellé** (`k1676` ②). Ma porte émettait
+un code que `AKTION_LABEL` ne nommait pas : il retombait sur le repli brut,
+donc hors de `tt()`. C'était le défaut K-1676 lui-même, commis sur mon propre
+code. Libellé posé — « Checkliste: Punkt abgezeichnet » — **plus ses cinq
+langues**, comme tous ses voisins de table.
+
+**② `schluessel` dans la ligne** (`f1-die-checkliste-einer-a-nummer` ③). Oui,
+c'est A14 qui l'ajoute. Le banc le **nomme** désormais, sans masquage, avec les
+deux branches de la clé côte à côte : « FA Muster 600 » sans artikelId → clé
+`n:fa muster 600` ; le Sh2 au catalogue → `a:std-sh2-scheibe`, donc un
+renommage ne lui fait pas perdre sa coche.
+
+### Ma faute de méthode, puisqu'elle explique le second
+
+J'avais rejoué `f1-der-plan-fuellt-die-checkliste` **nommément**, pas tous les
+bancs qui lisent `lib/checkliste.js`. J'ai énuméré au lieu de balayer ; le
+balayage en donne 32. C'est pour cela que c'est vous qui avez trouvé ② et pas
+moi. Corrigé comme méthode : j'ai rejoué `src/lib` **entier**, plus `projekte`,
+`phasec` et `verlauf`.
+
+## Le rejeu
+
+| | résultat |
+|---|---|
+| les deux bancs signalés, sur ma branche | **30 / 30** |
+| `src/lib` entier + `projekte` + `phasec` + `verlauf` | **6186 / 6186** (408 fichiers) |
+| fusion à blanc dans `origin/sim5/train-3-compo` | **0 conflit** (`i18n.auto.js` et `aktionen.js` auto-fusionnés) |
+| rejeu SUR l'arbre fusionné | 720 / 721 — **le seul rouge n'est pas le mien**, voir ci-dessous |
+| **Gate Sweep sur l'arbre fusionné** | 684 portes, 4267 verts, **rot 0**, ma porte balayée |
+
+## CE QUE LE REJEU À BLANC A TROUVÉ, ET QUI N'EST PAS À MOI
+
+`k1676` ② reste rouge **sur le train fusionné**, et pour trois codes dont aucun
+n'est le mien (`checkliste_punkt_geprueft` n'y figure plus) :
+
+| code sans libellé | émis par | commit / lot |
+|---|---|---|
+| `aus_schicht_behalten` | `src/legacy/App.jsx:22358` | `ce13a125e` — « X04, geste G : un départ s'enregistre toujours, mais il ne vide plus un mois clos » |
+| `plan_halb_gespeichert` | `src/legacy/App.jsx:22534` | `6850cf047` — « ABW-PLAN-CHAMPS-PERDUS-01 : la semaine à moitié enregistrée le dit enfin » |
+| `qm_nachgefasst` | `src/modules/audit/nachfassenRepository.js:117` | `bd63fa375` — « Volet (b) du droit QM : le geste qui pointe sans ordonner » |
+
+**Le sens de chacun, lu à la source**, pour que celui qui pose le libellé n'ait
+pas à le redécouvrir :
+
+- `aus_schicht_behalten` — `austrittGesperrteMelden` : un salarié sort, mais
+  une Schicht planifiée tombe dans un **mois clos** ; elle est donc GARDÉE au
+  lieu d'être vidée, et le motif porte la phrase du verrou de mois.
+- `plan_halb_gespeichert` — `planHinweiseMelden` : une journée du plan n'est
+  enregistrée qu'**à moitié** ; chaque motif refusé fait sa ligne.
+- `qm_nachgefasst` — `nachfassenRepository` : le QM **relance** une annonce
+  (il pointe sans ordonner), avec son auteur et son heure.
+
+**JE NE LES AI PAS POSÉS, ET C'EST VOLONTAIRE.** Un libellé est un mot
+visible, et ces trois gestes ne sont pas les miens : les nommer serait écrire
+la doctrine de trois lots que je n'ai pas lus. La table `AKTION_LABEL` est
+partagée et je viens d'y travailler, donc **je peux poser les trois sur un
+mot de la coordination** — avec leurs cinq langues — en une passe. Dites-le et
+c'est fait ; sinon cela revient à X04, au lot du plan, et au lot QM.
+
+---
+
+# LOT C : DIGUE RENDUE — et le libellé corrigé sur une mesure d'O1
+
+*23.10.2026. Deux reproches, tous deux justes, tous deux sur mon code.*
+
+## ① LA DIGUE (wortlaut-444) — 136 pour un plafond de 135
+
+Vérifié avant de toucher : le compte était bien **136**, et c'était bien ma
+règle `.ckl-box-ok` (`src/styles.js`, la case OK d'A14) qui faisait la 136ᵉ.
+
+La digue ne peut que baisser, donc **je n'ai pas relevé le plafond pour y
+faire entrer ma ligne.** `font-weight:900` → **800**, la graisse la plus
+employée de la maison (240 occurrences) : sur un glyphe de 14 px la différence
+ne se voit pas. Remplacement 1:1, rien d'autre touché.
+
+| | font-weight:900 |
+|---|---|
+| avant, sur ma branche | 136 |
+| après | **135** |
+| sur `train-3-compo` avant ma fusion | 136 |
+| sur `train-3-compo` après ma fusion à blanc | **135** |
+
+Mesuré sur le train aussi, parce qu'une digue est un compte **global** : si un
+autre lot avait posé un 900 entre-temps, mon correctif n'aurait pas suffi. Il
+n'y en a pas eu.
+
+## ② LE LIBELLÉ MENTAIT SUR UN DÉCOCHAGE — O1 a raison
+
+Sa mesure (`70a5825ee`) : ma porte n'émet qu'**UN** code pour les deux sens,
+le sens vivant dans `details.geprueft` et non dans le code. J'ai vérifié sur
+ma propre ligne (`repository.js:235-236`) : c'est exact.
+
+Mon libellé « Checkliste: Punkt abgezeichnet » aurait donc fait dire au Verlauf
+« abgezeichnet » **là où quelqu'un venait de REPRENDRE son visa** — le
+contraire du fait, sur l'écran dont le seul métier est de prouver qui a fait
+quoi. C'est un défaut franc, et il est à moi.
+
+Remplacé 1:1 par **« Checkliste: Abzeichnung geändert »**, vrai dans les deux
+sens, avec ses cinq langues remplacées elles aussi (l'ancienne clé est
+retirée, pas laissée morte à côté).
+
+**Je n'ai PAS créé un second code.** Un code par sens changerait ce que la
+porte écrit dans un journal append-only, et cela ne se fait pas en silence.
+Si la coordination le veut, c'est une décision à part.
+
+Le toast du geste, lui, était déjà directionnel et reste juste
+(`geprueft ? tt("Punkt abgezeichnet") : tt("Prüfung zurückgenommen")`) :
+vérifié, pas supposé.
+
+## Le rejeu
+
+| banc | résultat |
+|---|---|
+| `wortlaut-444` ×2 + `charte4b` + `design.kein-backtick` + `verlauf` + `projekte` + 4 gardes i18n + `netzsperre` | **535 / 535** (37 fichiers) |
+| sur `train-3-compo` fusionné à blanc, 0 conflit | **89 / 90** |
+
+## Le seul rouge qui reste sur le train n'est pas à moi
+
+`k1676` ② : il ne reste qu'**un** code sans libellé, `qm_nachgefasst`
+(`src/modules/audit/nachfassenRepository.js:117`, commit `bd63fa375`, lot QM).
+Les deux autres que j'avais signalés (`aus_schicht_behalten`,
+`plan_halb_gespeichert`) ont été posés depuis ma mesure de 23 h 58 — il n'y a
+donc plus que celui-là. Son sens, pour qui le posera : le QM **relance** une
+annonce, il pointe sans ordonner, avec son auteur et son heure.
