@@ -4112,3 +4112,68 @@ Chemin : `docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/ist/a17-sur-pieces-
 (section `confirmation_externe_02h27_utc`), `etat/Lohn.json`.
 
 **Lohn : A17 sur pièces — DONNÉE ABSENTE.**
+
+## 23.10, 04 h 18 (reel, Berlin, `date`) — POSE FAITE : train 2 (cc61e6dc6, index-6_SYAMZ3.js) sur les DEUX mondes, migration 130000 en production
+
+**Geste (mot de pose de Wilfrid donne d avance, §0 bis 22.10 22 h 43 ; preuves d ecran du train 2 recues du coordinateur, kampagne 9982955d7) :** `npm run deploy:beide` depuis l arbre de pose `Temp/josan-train2` (tete verifiee cc61e6dc6, 0 fichier modifie), par le terminal de Wilfrid : staging repose a l identique (version 6300e421, temoin frais), puis production `josan-app` version 8f29fe42-d02f-4007-ac93-99f694e3f541 (josan-cockpit.de, www.josan-cockpit.de), « Les deux mondes resteront identiques ». Puis migration `20261022130000_cpu_2210_plan_woche_schreiben_schneller.sql` lue dans l arbre de pose et posee en production par le terminal de Wilfrid : AVANT idx 0, fn_cpu2210 0, registre 0 ; APRES idx 1, fn_cpu2210 2, registre 1 ; auto-controles sans levee.
+
+**Sondes apres pose (lecture) :** staging et production servent `index-6_SYAMZ3.js`, 2 045 881 octets, md5 05689dad3178 = build local de cc61e6dc6, CONFORMES tous deux ; sante production auth/rest/db/realtime ACTIVE_HEALTHY ; 2,7 commit/s, 0 rollback/s ; 12 connexions, 0 requete longue. Les deux mondes servent le meme build, posees depuis c2d14e203 → 9fc703d83 → cc61e6dc6.
+
+**Ce que le train 2 met en ligne :** les trois droits de Wilfrid (QM lit Urlaub ; QM → Tankanfragen encore sans la file, O1 train 3 ; Einsatzleiter lit Stammdaten, ecriture refusee, motif muet → O1), le Wochenplan qui ne perd plus une saisie sans un mot, le retour deja decide dit a l Einsatzleitung (banc), les ecritures muettes qui ne tiennent plus leur cle, l ecriture de semaine allegee (plan_woche en une requete, 1 984 ms a l ecran du staging), la serrure reseau des bancs, les artefacts LAUF 4 au niveau des droits. **Restes connus, routes :** refus muet des Stammdaten (O1), file Tank du QM (O1, train 3), RES-MUET a exercer a l ecran (S1-planung, au prochain creneau), ÜZ sans instance (Lohn cree une journee > 8 h), A17 Lohnkosten a 0,00 € sur le staging (Lohn rapproche ; zero reel = bloquant pour le train 3). Les lignes de mesure rejouent leurs chapitres sur la tete posee ; recharger une fois (Service Worker, 4 min).
+
+## 23.10, 02 h 25 UTC (réel) — S1-bureau : contrôle du motif prêt (ABW-EINSATZLEITER-STAMM-REFUS-MUET)
+
+Sur demande du coordinateur : `scripts/sim5/controle-motif-refus-stammdaten-einsatzleiter.mjs`
+(commit `5b95e0f57`), sujet unique Alice Muster / champ Telefon. Vérifie
+au prochain créneau que le refus persiste (reconnexion + rechargement
+complet) ET qu'un motif lisible (toast/bannière/erreur inline) apparaît —
+sinon dit « TOUJOURS MUET » ; si l'écriture persistait malgré tout,
+qualifie ça de régression à signaler d'urgence, pas de correctif.
+`node --check` OK, pas exécuté ce tour (aucune connexion demandée).
+
+Vérifié par ailleurs (git fetch) : rien de neuf sur la reprise de
+`p-rolle-einsatzleiter` par S1-planung, ni sur la réouverture de mon
+créneau verwaltung (20/22/31/36/72/74/519), ni sur S038/S1-ma (toujours
+en dormance). Veille.
+**23.10, 04 h 27 (reel) — A17, le zero de Lohnkosten sur le staging : une ABSENCE de source, pas un calcul faux (lecture seule des deux mondes par la coordination principale).** STAGING : `state:ist` 1 015 octets, du 07.10 08 h 02 UTC (avant la campagne), `state:lohn` vide (3 octets), `state:lohnkosten` du 10.10 ; 916 Schichten d octobre presentes : aucune Istzeit saisie pour les cinq sujets, donc 0,00 €. PRODUCTION : `state:ist` 1 809 octets du 22.10 17 h 08 UTC, `state:lohnkosten` du 21.10 : pas dans ce cas. Consequences : (1) defaut d ecran a corriger, ABW-LOHNKOSTEN-NULL-OHNE-IST-01, lot A (A17) : un Lohnkosten sans Istzeit dit « Istzeit fehlt » (cinq langues), compte au plancher de 8 h seulement ou la regle de Wilfrid le dit, jamais un zero muet (regle « une source absente et un zero disent deux choses ») ; (2) pour la mesure, la ligne Istzeiten saisit des Istzeiten pour les cinq sujets sur le staging au prochain creneau, sinon A17 au centime ne se mesure pas a l ecran ; (3) Lohn, bloque par un refus de permission dans sa session (« Modify Shared Resources »), rend sur pieces ; le mot de Wilfrid dans cette fenetre est demande.
+
+## 23.10, 02 h 29 (réel) — Kraftstoff : ohne Auto prêt (script de preuve écrit, aucune connexion)
+
+**send_message vers la coordination principale toujours refusé** (2e session essayée, `elevated_session_untrusted_device`, remède `confirm_repository_trust` volontairement non appelé — décision réservée à l'utilisateur réel) : je publie donc ici, comme demandé par relance (« Écris aussi dès maintenant le script de ta preuve du train 3 … BUILD_ATTENDU en paramètre, `node --check` seulement, poussé sur ta branche. "Kraftstoff : ohne Auto prêt". »).
+
+**Fait, sans connexion** :
+1. `BUILD_ATTENDU` de mon script de créneau (`kap15-creneau9-passe-unique.mjs`) mis à jour `index-Bm9QYjqY.js` → `index-6_SYAMZ3.js` après la pose du train 2 (sinon abandon immédiat au prochain essai) — `c4c965bd9`.
+2. Nouveau script `scripts/sim5/kap15-ohne-auto-preuve-train3.mjs`, lu sur le vrai diff du correctif (`1c1d4a641`) : login `p-rolle-kraftstoff`, build_servi (paramétrable via `BUILD_ATTENDU=...` en variable d'environnement, défaut `index-6_SYAMZ3.js`), attente de stabilisation (même discipline que le créneau 9), ouvre l'onglet Verbrauch (`data-anker="kraftstoff.reiter-verbrauch"`), balaie toutes les semaines du sélecteur `.kfv-woche`, cherche une ligne avec la colonne « Ausgezahlt (ohne Auto) » (`title="Tankgeld für Schichten, bei denen der Einsatzplaner kein Auto angehakt hat"`) remplie, vérifie qu'aucune alerte « über der Schwelle » (`kfv-ueber`/`kfv-warn`) n'apparaît SUR CETTE LIGNE à cause de ce seul montant (sinon `ECART_A_RECONCILIER` plutôt que `PASS`). Si aucune semaine ne montre un tel cas : `PAS_DE_CAS_DANS_LA_FIXTURE`, rapporté honnêtement, pas un FAILED (comme le A18 de LN+Statistik).
+3. Vérifié par `node --check` uniquement (SYNTAXE_OK) — **aucune connexion tentée**, gel respecté. Poussé sur `sim5/kap-15-kraftstoff` (`39521e8bb`).
+
+**Kraftstoff : ohne Auto prêt.** J'attends la confirmation de la pose du train 3 pour jouer ce script en une seule connexion.
+
+## 23.10, 02 h 21 UTC (réel) — Material : créneau rendu (chapitre 14 rejoué sur la tête posée)
+
+Créneau légitime vérifié (`git fetch` : « POSE FAITE » bien la dernière
+entrée de `sim5/kampagne` avant ouverture, aucune autre ligne n'a encore
+joué sur la tête posée). Connexion unique (`p-rolle-material`), build_servi
+**`index-6_SYAMZ3.js`** confirmé CONFORME au premier essai.
+
+**M05 (Elena Beispiel, Musterstadt C) : PASS.** Verfügbar MAT-DUR-01 :
+1 → 0, delta=1, conforme, aucun refus. S069 est maintenant **couvert PASS
+pour les 5 instances de la fixture** (M01-M05) — le candidat d'écart
+original (M02-M05 non concluant) est définitivement clos, environnement-
+causé, pas un défaut.
+
+**Clause 525 (location de matériel)** : reconfirmée BLANC pour la 3e fois,
+mêmes deux boutons sur la carte Artikel (« Ausgeben / Zurücknehmen »,
+« 🖨 Einzeletikett »), aucune action de location.
+
+**Reporté au tour suivant** (hors périmètre de ce créneau unique) : retry
+isolé en lecture seule du FA ambigu (clause 555 — les semis A/B/C sont
+déjà posés, commit `fa6cbe2c2`, seule la lecture ciblée de Lager-Abgleich
+reste à refaire proprement) ; semis D/E (`chap14-semis-def.mjs`) ; balayage
+7 onglets (`chap14-balayage-7-onglets.mjs`). Aucun sujet hors des 5 du jeu
+touché (règle §0bis respectée).
+
+Déconnexion écrite, contexte fermé, aucun navigateur résiduel.
+
+Preuve complète : `evidence/chap14-creneau6/` (RESULTATS M05),
+`etat/TRAIN-material.json#creneau_8_02h20_apres_pose_faite_train2_M05_PASS`,
+branche `sim5/kap-14-material`. Créneau rendu.
