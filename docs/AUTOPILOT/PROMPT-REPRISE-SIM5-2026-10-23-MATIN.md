@@ -126,7 +126,7 @@ le script le fait tout seul (il saute ce qui est déjà au registre et le dit).
 **LIS AUSSI, c'est l'autre moitié de la passation** :
 `docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/TRAIN-4/PASSATION-TRAIN-4-ET-5.md`
 (écrite par le coordinateur cloud, branche `sim5/kampagne`, réécrite COMPLÈTE le 23.10 ~07 h 35). Elle porte : comment
-le **train 4** a été fondu conflit par conflit (`sim5/train-4-compo`, tête **`9064acfa3`**, base
+le **train 4** a été fondu conflit par conflit (`sim5/train-4-compo`, tête **`03b2d725e (= 9064acfa3 + chaîne LAUF-4 commitée)`**, base
 `46f89d200`, neuf branches), comment **rejouer sa suite** si sa course s'arrête (script
 `TRAIN-4/outils-coordinateur/run.sh`, copié dans le dépôt : chaîne LAUF-4, deux portes, banc, netzsperre,
 build, suite complète en 4 tranches — compter ~1 h 15), la **liste du train 5** (qui écrit, qui
@@ -139,7 +139,7 @@ relit, état) et l'état des preuves d'écran du train 3.
 pour chaque migration la phrase qui la défait).
 
 ### TRAIN 4 — fondu, sa suite complète tournait à la passation
-Tête **`9064acfa3`** sur `sim5/train-4-compo` (base `46f89d200`). **Ne le pose pas sans sa suite
+Tête **`03b2d725e (= 9064acfa3 + chaîne LAUF-4 commitée)`** sur `sim5/train-4-compo` (base `46f89d200`). **Ne le pose pas sans sa suite
 complète verte sous serrure** : c'est la seule condition qui manque. Si la course du coordinateur
 s'est arrêtée avec sa session, **rejoue-la depuis cette tête** (sa passation dit comment), puis
 staging, mesures, production, comme pour le train 3. Le **train 5** recueille tout ce qui est
@@ -170,7 +170,7 @@ Retenu : Kraftstoff (tolérance) — à refaire en 1:1, trois fichiers cités av
   `pose-train.ps1 <tête> staging|beide`, `pose-migrations.mjs <tête> staging|produktion [manifeste…]`
   (sans liste : toutes celles qui manquent au registre ; une migration déjà au registre est
   sautée et dite ; `create index concurrently` refusé), `pose-notify-gen.ps1 <tête> staging|produktion`.
-  **TRAIN 4 : tête `9064acfa3`** sur `sim5/train-4-compo` (le rouge `kontrollen` venait du
+  **TRAIN 4 : tête `03b2d725e (= 9064acfa3 + chaîne LAUF-4 commitée)`** sur `sim5/train-4-compo` (le rouge `kontrollen` venait du
   décalage de lignes de mon commit `9d0963d99` ; régénéré PAR L'OUTIL `recale-un-passage.mjs`,
   8 remaps sur 8, point fixe en 2 passes, `kontrollen.test.js` 9/9). Suite complète relancée
   sous serrure le 23.10 à ~07 h 30 UTC, environ 1 h 05.
@@ -272,7 +272,7 @@ planifiée chez O1) ; import Rechnungsausgang v3 (A18, fait, trois restes).
 | objet | valeur |
 |---|---|
 | `origin/sim5/kampagne` | `bb7451903` (journal, CONSIGNES, passations) |
-| `origin/sim5/train-4-compo` | **`9064acfa3`** — suite complète EN COURS sous serrure |
+| `origin/sim5/train-4-compo` | **`03b2d725e (= 9064acfa3 + chaîne LAUF-4 commitée)`** — suite complète EN COURS sous serrure |
 | `origin/sim5/train-3-compo` | `46f89d200` — **posé en production** |
 | `origin/sim5/kap-21-qm` | `4a680ff73` au distant ; QM a **37 commits locaux** à pousser (ordre de Wilfrid) |
 | PRODUCTION `josan-app` | version `3ade9fb6-a965-46f9-a697-c87f8b4de0b8`, bundle `index-B41FnQFB.js` |
@@ -403,13 +403,13 @@ Anforderungen tiennent**, et pour le train 4 **immédiatement**.
 
 # 11. CE QUE TU FAIS, DANS CET ORDRE
 
-1. **Reprendre la suite du train 4 là où elle s'est arrêtée.** Tête `9064acfa3`. Demande au
+1. **Reprendre la suite du train 4 là où elle s'est arrêtée.** Tête `03b2d725e (= 9064acfa3 + chaîne LAUF-4 commitée)`. Demande au
    coordinateur où elle en est ; **si sa session est morte, rejoue-la toi-même** avec
    `TRAIN-4/outils-coordinateur/run.sh` (copié dans le dépôt) : chaîne LAUF-4, les deux portes, le
    banc, la serrure réseau, le build, la suite complète en quatre tranches, environ 1 h 05.
    **Jamais de suite sans la serrure.**
 2. **Dès qu'elle est verte, POSE IMMÉDIATEMENT** (ordre de Wilfrid), sans attendre les preuves
-   d'écran : `pose-train.ps1 9064acfa3 beide`, puis `pose-migrations.mjs 9064acfa3 staging` et le
+   d'écran : `pose-train.ps1 03b2d725e (= 9064acfa3 + chaîne LAUF-4 commitée) beide`, puis `pose-migrations.mjs 03b2d725e (= 9064acfa3 + chaîne LAUF-4 commitée) staging` et le
    même en `produktion` (trois migrations : `20261023002000`, `20261023030000` sans
    `concurrently`, `20261023040000`), `notify` si elle a changé, les sondes, et « POSE FAITE » au
    journal.

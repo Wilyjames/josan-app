@@ -5,6 +5,8 @@
 > **Ordre de Wilfrid (§0 bis `581a8d620`) : « dès que le train 4 est prêt déploie immédiatement ».** Suite verte sous serrure sur la tête exacte → « SUITE VERTE <sha> » → la principale pose staging puis production sans attendre les preuves d'écran.
 > **Sessions cloud de Wilfrid ARCHIVÉES** (23.10 ~07:15 UTC, ordre « stop les agents qui n'ont plus lieu d'être ») : toutes sauf **QM+Checkliste**, qui garde **37 commits LOCAUX NON POUSSÉS** sur `sim5/kap-21-qm` — Wilfrid doit lui dire, DANS SA session, de pousser, sinon ce travail est perdu. Tout le reste est poussé sur les branches `sim5/*`.
 
+> **TÊTE FINALE DU TRAIN 4 : `03b2d725e`** (23.10 ~07:40 UTC) = `9064acfa3` + la chaîne LAUF-4 commitée. LEÇON : le banc `gate-sweep.test.js` RÉÉCRIT `src/diagnose/gate-sweep.json` ; il faut donc le jouer AVANT `kontrollen.mjs`, sinon les fichiers de jour gardent d'anciens numéros (900 au lieu de 972) et `kontrollen.test.js` ① rougit. Ordre tenu : Gate Sweep 38/38 → kontrollen point fixe 2 passes → chaîne → portes 0/0 → banc 192/192 → commit. Suite complète lancée sur `03b2d725e` (`outils-coordinateur/suite.sh` : netzsperre, build, 4 tranches). Si elle n'a pas rendu `TRAIN-4/suite-complete.txt`, la rejouer depuis `03b2d725e` avec `suite.sh`.
+
 ## 1. TRAIN 4 — `sim5/train-4-compo`, tête `9064acfa3`
 
 Base `46f89d200` (train 3). Fusions, dans l'ordre :
