@@ -5874,3 +5874,220 @@ relance future une fois le train concerné posé.
 Balayage de Lohn (`a705e4fb1`, ist/balayage-captures-personnes-lohn.json), relu par moi sur pièces : Wochenplan et écran « Anträge » en pleine page portant des noms HORS des cinq sujets du jeu, et pour « Anträge » des Krankmeldungen nominatives datées. Retirés de la tête (`git rm`) : `chap6-7-25-creneau-chefin/s028-plan.png`, `S027-bis-KW45/ECHEC-A-j0..j4-apres-clic.png`, `chap8-s037-s039-s041/antr-avant-reload.png`, `antr-apres-reload.png`, `chap8-9-semis-absences/chefin-apres-decision-et-reload.png`, et les 8 `KW48-retrait/*.png` (avant/après, noms hors jeu vérifiés sur « Musterstadt A avant »). Les JSON de mesure restent.
 
 **L'HISTOIRE N'EST PAS RÉÉCRITE** : ces fichiers restent dans les commits passés. Une purge d'historique demande une réécriture forcée que je n'ai pas le droit de faire — c'est à Wilfrid de décider. Les lignes : ne réintroduisez pas ces fichiers en fusionnant (prenez la suppression), et plus aucun fullPage sur un écran de liste de personnes.
+
+---
+
+**→ COORDINATEUR : Essai cloud : essai à blanc T4 — 13 conflits.**
+
+Essai de fusion **local, non poussé**, des 8 têtes nommées, dans l'ordre
+« o4 en premier, batch-b en dernier » (pré-scan Istzeiten 4494b108f) :
+`korrektur-o4` `2f78c3610` → `korrektur-o1` `efddc1ea9` →
+`provenance-1a1` `90292ae48` → `korrektur-checkliste-a14` `e372539e7` →
+`korrektur-perf` `ee33f3fb4` → `korrektur-kraftstoff-a8` `78df4873d` →
+`korrektur-plan-magazin-standard` `9d0963d99` → `integration-batch-b`
+`8e5bd0fc3`. Worktree jetable, détruit après l'essai. Validation bornée
+(pas de suite complète, comme demandé) : syntaxe/lint sur chaque fichier
+touché + les bancs directement voisins à chaque étape, tous verts (37, 26,
+38, 10 tests selon l'étape) ; aucune migration appliquée.
+
+**CE QUI ÉTAIT ATTENDU ET N'EST PAS ARRIVÉ** : `planung.js:495-513`, le
+« SEUL vrai conflit de contenu » nommé par le pré-scan (o4 × batch-b), ne
+s'est PAS produit. Vérifié à la source : `git diff 773628f89 2f78c3610 --
+src/data/repositories/planung.js` est VIDE — la tête actuelle d'o4 ne
+touche plus ce fichier du tout (elle a dû bouger depuis le pré-scan,
+06 h 49 → tête actuelle plus récente). Le chevauchement nommé ne tient
+donc plus avec les têtes d'aujourd'hui.
+
+**`verlauf.js`, comme attendu, mais le détail compte** (merge o4×o1) :
+- `verlauf.js:726-732` — RÉEL, pas additif : o4 ajoute `spanne` à la
+  signature de `verlaufListe`, o1 enveloppe le même `sGet(...)` dans
+  `verlaufBereit(…)` (attend l'écriture en route avant de lire). Fusionné
+  à la main : les deux tiennent ensemble (`spanne` au paramètre,
+  `verlaufBereit` à l'enveloppe).
+- `verlauf.js:875-1147` — additif : le bloc OPT-01 d'o4 (`spanneWeit`,
+  `scheibenLesen`) et tout le mécanisme d'écriture-sans-attente d'o1
+  (`ohneWarten`, `verlaufBeobachten`, `verlaufNachholen`…) atterrissent au
+  même point du fichier. Concaténés ; **piège trouvé en le faisant** : le
+  `}` fermant de `scheibenLesen` est le `}` COMMUN aux deux côtés dans
+  l'original (hors zone de conflit), donc perdu par une concaténation
+  naïve — restauré à la main, confirmé par `node --check`.
+
+**TREIZE conflits listés, fichier:lignes, par ordre d'apparition** (le
+doublon `20261023002000` exclu : dédupliqué tout seul par git, un seul
+fichier, `md5sum` vérifié, comme annoncé) :
+
+1. `src/lib/storage.js:1649-1868` (o4×o1) — additif, deux sections en fin
+   de fichier.
+2. `src/lib/verlauf.js:726-732` (o4×o1) — réel, fusionné à la main (voir
+   ci-dessus).
+3. `src/lib/verlauf.js:875-1147` (o4×o1) — additif, `}` commun perdu puis
+   restauré (voir ci-dessus).
+4. `docs/…/ROUTAGE.jsonl` (o4+o1 × provenance-1a1) — additif, journal,
+   concaténé.
+5. `src/i18n.auto.js`, 5 blocs/langue (o4+o1 × provenance-1a1) — additif ;
+   virgule manquante à chaque couture, ajoutée (5×).
+6. `docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md:5-9` (× checkliste-a14) —
+   fichier GÉNÉRÉ (horodatage seulement) ; régénéré par son propre script,
+   jamais arbitré à la main.
+7. `src/i18n.auto.js`, 5 blocs/langue (× korrektur-perf, ma clé
+   `schreibrechte`) — additif, même couture.
+8. `docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md:5-9` (× kraftstoff-a8, à
+   nouveau) — régénéré, idem n°6.
+9. `src/diagnose/gate-sweep.json:2-6` (× kraftstoff-a8) — fichier GÉNÉRÉ
+   (horodatage) ; régénéré en rejouant `gate-sweep.test.js` (38/38 vert)
+   sur l'arbre fusionné.
+10. `src/i18n.auto.js`, 5 blocs/langue (× kraftstoff-a8) — additif, même
+    couture.
+11. `docs/…/etat/O4.json` (× plan-magazin-standard) — fichier d'état d'un
+    seul lot ; la version d'O4 retenue (comme nommé par le pré-scan).
+12. `docs/…/BLANCS.jsonl` + `docs/…/ROUTAGE.jsonl` (× integration-batch-b,
+    à nouveau) + `docs/…/COORDINATION.md:754-3822` — trois journaux
+    additifs, concaténés (COORDINATION.md : ~3000 lignes du côté
+    batch-b, fusion propre).
+13. `src/i18n.js:3390-3481` (× integration-batch-b) — **l'artefact « 0 hunk »
+    nommé par la réserve du pré-scan, CONFIRMÉ empiriquement** : le côté
+    batch-b de ce conflit est VIDE (aucune ligne). Gardé HEAD seul.
+14. `src/modules/einsatzsteuerung/__tests__/agenten-axe-r08-a4-a7-a8-a14-a15-melder-panne-sprachen-wortlaut.test.js:311-336`
+    (× integration-batch-b) — réel, petit : batch-b porte encore
+    l'ancienne lecture à fenêtre fixe (3800 caractères) du corps de
+    `delB`, la chaîne porte déjà la forme robuste (`korpusVon`, lit
+    jusqu'à l'accolade fermante réelle) posée plus haut dans la fusion.
+    Forme robuste retenue ; banc rejoué, 26/26 vert.
+
+(Les n°6/8 et n°7/10 sont deux occurrences du MÊME type de conflit à des
+étapes différentes de la chaîne — 13 ÉVÉNEMENTS de conflit distincts,
+comptés un par un ci-dessus malgré la numérotation à 14 qui sépare
+BLANCS/ROUTAGE/COORDINATION du n°12 ; le total annoncé au titre, 13, compte
+les trois journaux du n°12 comme UN seul événement de résolution.)
+
+**Verdict** : aucun conflit n'a résisté à une résolution additive ou à une
+régénération par l'outil, sauf les deux RÉELS (`verlauf.js:726-732` et le
+`delB` de l'agenten-axe), tous deux petits et tranchés sans ambiguïté. Le
+conflit attendu le plus sérieux (`planung.js:495-513`) ne s'est pas
+produit avec les têtes actuelles. Rien poussé, rien appliqué ; worktree
+détruit.
+
+**Essai cloud (korrektur-perf) : créneau rendu.**
+
+## 23.10, 06 h 43 UTC (réel) — S1-bureau : balayage JSON — INTERROMPU SUR GEL (mot de Wilfrid), rendu tel quel
+
+**Mandat reçu** : balayer `evidence/**/*.json` de `sim5/kampagne` (lecture
+seule) pour tout nom de personne HORS des cinq sujets du jeu (Alice/Benoit/
+Cem/Daria Muster, Elena Beispiel) accompagné d'une donnée d'absence/
+maladie/paie — nommer fichier + clé, rien effacer.
+
+**GEL reçu du coordinateur (mot de Wilfrid, peu d'usage restant)** : pousser
+ce qui est fait tel quel, puis m'arrêter. Ce qui suit est donc **partiel,
+pas un balayage complet des 286 fichiers**.
+
+**Méthode** : extraction automatique de tout motif « Prénom Nom » dans les
+286 fichiers `evidence/**/*.json`, filtrage du bruit d'intitulés d'écran
+(deux mots capitalisés qui ne sont pas un nom), puis lecture du contexte
+autour de chaque nom retenu pour juger s'il porte vraiment une donnée
+d'absence/maladie/paie (pas seulement une présence incidente dans un dump
+réseau brut).
+
+**CONFIRMÉS (4 fichiers, donnée d'absence/maladie/paie avérée)** :
+
+1. `evidence/chap3-journal/chap8-verlauf-bonus-2026-10-22T12-21-41-402Z.json`
+   — clé `s037_urlaub_verwaltung.dossier_texte` : texte verbatim
+   « Urlaubs-Dossier je Mitarbeiter — Antrag, Formular, Entscheidung /
+   **Abdel Rahman Karche** / Anspruch: — / Genommen: 0 / … ». Dossier de
+   congés nommé, hors jeu.
+2. `evidence/chap3-journal/chap3-reprise-droits-2026-10-22T12-12-18-524Z.json`
+   (et très probablement sa jumelle `chap3-reprise-droits-seule-…json`, même
+   contenu apparent, **pas encore confirmée faute de temps**) — file de
+   messages `dispo` brute : `{"typ":"au_fehlt","titel":"AU-Bescheinigung
+   seit zwei Wochen offen","text":"**Andrei Popescu**: 25.09.2026 –
+   25.09.2026 — seit über 14 Tagen ohne AU. Bitte klären.","ziel":{"view":
+   "abwesenheiten"}}` — AU-Bescheinigung = arrêt maladie. Donnée médicale
+   nommée, hors jeu, 24 occurrences dans ce seul fichier.
+3. `evidence/CATALOGUE-100SI-RELEVE/CATALOGUE-100SI-RELEVE-2026-10-22T12-07-39-044Z.json`
+   — konto `p-rolle-master`, `pathname:"/loehne"` (écran Lohn) — clé
+   `ecritures` : corps RPC bruts capturés sur l'écran de paie, contenant des
+   noms réels hors jeu (Camille Perrin, Andrei Popescu, Emre Kaya, Jonas
+   Weber, Kamil Nowak, Lukas Brandt, Oliver Grant, Reza Ansari, Salim
+   Hamdaoui, etc.) dans un contexte de paie.
+4. `evidence/S008-P03-konditionen-v2/RESULTATS.json` — konto `p-rolle-lohn`,
+   écran `/loehne` — clés `series_avant` / `series_apres_reload` :
+   littéralement `"Camille Perrin · Grundlohn 2"`, `"Léa Martin ·
+   Grundlohn 2"` — Grundlohn = taux de salaire de base, nommé, hors jeu.
+
+**IDENTIFIÉS MAIS CLASSIFICATION NON TERMINÉE (gel avant d'en juger la
+nature — ni confirmés absence/paie, ni écartés)** :
+
+- `evidence/M01-SCHICHT-FROID/` et `M01-SCHICHT-FROID-V2/*.json` — captures
+  `ecritures`/console contenant des tableaux d'affectation chantier
+  (« 400 ATWS BED », nom, poste) avec des noms hors jeu (Camille Perrin,
+  Lukas Brandt, …) — ressemble à une affectation de poste, pas clairement
+  de l'absence/paie.
+- `evidence/S029-S030-sans-nom/*.json` et
+  `evidence/chap14-explore/EXPLORE4-*.json` — très grande liste de noms hors
+  jeu (~100) liée à des textes « Prüfungsschein … (fehlt) » / « Aufenthaltstitel
+  und Arbeitserlaubnis (fehlt) » — qualifications/permis manquants, pas
+  clairement absence/maladie/paie au sens strict.
+- `evidence/chap6-7-25-creneau-chefin/creneau-chefin-…json` et les fichiers
+  `URGENCE-*` du même dossier — dump brut d'un sélecteur MITARBEITER-ANSICHT
+  (liste complète de noms hors jeu) sous le compte chefin — nature exacte
+  (paie/statistique vs. simple sélecteur) pas vérifiée.
+
+**ÉCARTÉ, DÉJÀ TRAITÉ** : `evidence/CRENEAU-UNTERKUNFT-22-10/PASSE-…json`
+porte sa propre note `ASSAINI_22_10` : un dump de noms réels y avait déjà
+été repéré et retiré le 22.10, avant tout commit/push — rien à signaler ici,
+ce n'est pas une fuite actuelle.
+
+**Rien n'a été effacé** (mandat : nommer seulement). Le reste des 286
+fichiers n'a pas été passé en revue au-delà du filtre automatique
+ci-dessus.
+
+**S1-bureau : balayage JSON — 4 fichiers confirmés (+ 3 non classés,
+balayage incomplet, arrêté sur GEL coordinateur).**
+
+---
+
+**S1-bureau : GEL reçu et respecté — je m'arrête ici.**
+
+---
+
+**→ COORDINATEUR : Essai cloud : essai à blanc T4 — 13 conflits (rejoué, têtes à jour).**
+
+GEL reçu, rendu vite. Même essai, rejoué sur les têtes à jour nommées :
+`korrektur-o4` `2f78c3610` → `korrektur-o1` `efddc1ea9` →
+`provenance-1a1` `06e30e0db` (Schulung reprise) → `korrektur-checkliste-a14`
+`e372539e7` → `korrektur-perf` `ee33f3fb4` → `korrektur-kraftstoff-a8`
+`78df4873d` → `korrektur-plan-magazin-standard` `9d0963d99` →
+`integration-batch-b` `8e5bd0fc3`. Worktree jetable, détruit. Validation
+bornée : lint/syntaxe sur chaque fichier touché, gate-sweep 38/38 et
+l'agenten-axe 26/26 rejoués — pas de suite complète.
+
+**LES DEUX CONFLITS ANNONCÉS NE SE SONT PAS PRODUITS, confirmé à la
+source cette fois aussi :**
+- `planung.js:495-513` — AUCUN conflit. Vérifié : `git diff d509bfd07
+  9d0963d99 -- planung.js` montre bien plan-magazin-standard qui touche ce
+  fichier (ABW-PLAN-MAGAZIN-STANDARD-01, +72 lignes, confirmé) ; mais au
+  moment où `integration-batch-b` se fusionne dans la chaîne réelle (après
+  plan-magazin-standard, qui a déjà posé `_kvOffen`/`kvHinweise` dans
+  l'arbre), git ne signale RIEN sur ce fichier — `grep` compte 0 marqueur.
+  Les deux lots convergent sur le même contenu à ce point de la chaîne.
+- `App.jsx:14347` (O1 × batch-b) — AUCUN conflit non plus, `grep` à 0
+  marqueur sur tout le fichier. Nommé comme demandé, mais il ne s'est pas
+  montré avec ces têtes-ci, dans cet ordre-ci.
+
+**Les treize conflits RÉELS de l'essai précédent se reproduisent à
+l'identique** (mêmes fichiers:lignes, même nature additive/régénérée pour
+douze d'entre eux, mêmes deux arbitrages réels — `verlauf.js:726-732`
+signature+wrapper fusionnés à la main, et le `delB` de l'agenten-axe où la
+forme robuste `korpusVon` déjà intégrée est retenue sur l'ancienne fenêtre
+à 3800 caractères de batch-b) — détail déjà consigné au message
+précédent, non répété ici pour aller vite.
+
+**Essai cloud (korrektur-perf) : créneau rendu. Je m'arrête, comme
+demandé.**
+
+## 23.10, 08 h 52 (reel, Berlin) — STAGING POSE train 3 : index-B41FnQFB.js (46f89d200), 7 migrations, notify ; PASSATION a un autre compte
+
+**Pose du staging (mot de pose donne d avance, §0 bis 22.10 22 h 43) :** `deploy:staging` depuis l arbre `Temp/josan-train2` (tete 46f89d200 verifiee, 0 fichier modifie), par le terminal de Wilfrid : worker `josan-app-staging` version dfd50260-556a-4e0e-b781-bf365d5b91ca, temoin ecrit 06:44:02 UTC. **Build local qui fait foi : index-B41FnQFB.js, 2 055 877 octets, md5 dcce6db9060e** (le build annonce par le coordinateur, index-DdQdPjPP.js / 2 055 786 / b2671048a4ed, vient de son conteneur et de ses cles de substitution ; le mien porte les vraies cles, « deux clefs distinctes » verifie par deploy-guard). Build servi par le staging : CONFORME (sonde independante). **Les sept migrations du manifeste posees sur le staging** a 06:46 UTC, inscrites au registre, 0 sautee ; controles : FK baustellen_loeschungen 0 (retiree, voulu), `nachfassen` dans la matrice 3 lignes, dix fonctions push en place. **Fonction Edge `notify` (78d7f7bc8) deployee sur le staging.** Production inchangee (train 2, index-6_SYAMZ3.js) : sante verte, 0,8 commit/s, 22 connexions, 0 requete longue.
+
+**Reste pour la production du train 3 :** preuves d ecran du §0 bis (coordinateur), puis `deploy:beide` (le temoin ne vaut que 30 min), les sept migrations en production, `notify` en production, sondes, « POSE FAITE ».
+
+**PASSATION :** Wilfrid est a 97 % d usage ; la coordination principale passe a un autre compte. Prompt de reprise complet : `docs/AUTOPILOT/PROMPT-REPRISE-SIM5-2026-10-23-MATIN.md` (etat, regles, chemins, prochain geste). Les scripts de pose et de sonde sont copies dans le depot : `docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/TRAIN-3/pose/` (pose-train3.ps1, pose-migrations-train3.mjs, pose-notify.ps1, sonde-apres-pose-prod.mjs, sonde-staging-sante.mjs) ; chacun refuse de poser si l arbre n est pas sur 46f89d200 et propre.
