@@ -557,6 +557,8 @@ porter son propre sha : les voici, dans la forme exacte demandée.
 | lot C : GMSR cross-Baustelle — CONFIRMÉ | **`402043ee0`** |
 | lot C : GMSR propre rendu | **`e372539e7`** |
 | lot C : relecture Schulung — 5 trouvailles | **`62de2be1a`** |
+| lot C : reprise Freigabe relue (①③④ tenus, ⑥ perdu dans le routage) | **`b04488367`** |
+| lot C : Kraftstoff final — 3 trouvailles | **`9ad9c8a3e`** |
 
 Où lire chacun :
 
@@ -580,6 +582,30 @@ régénèrent en tournant (`src/__tests__/seiten-abdeckung.test.js` et le monde
 VT2609) : **ils ne doivent jamais partir dans un `git add -A`**. Les deux bases
 possibles coïncidaient au blob (`d509bfd07` et mon parent `1bc9b995a`), et la
 correction du GMSR n'a pas bougé d'un caractère.
+
+- `62de2be1a` → `etat/LOT-C-RELECTURE-SCHULUNG.md` (5 trouvailles sur le
+  `ba1db7f52` du lot A) ;
+- `b04488367` → `etat/LOT-C-REPRISE-FREIGABE-RELUE.md` : la reprise
+  intermédiaire `5cccb431a` — ①③④ tenus, mais le 1:1 encore faux (62 renvois
+  de `kraftstoff/logic.js` décalés de 4, 521 de `KraftstoffLeitstand.jsx` de +5
+  à +14) et mon ⑥ perdu dans la renumérotation ;
+- `9ad9c8a3e` → `etat/LOT-C-KRAFTSTOFF-FINAL.md` : la pièce **finale**
+  `1083f778c`. **Le 1:1 est tenu cette fois, et complètement** (hunks équilibrés
+  ou en fin de fichier sur les quatre fichiers : 1733→1786, 732→758, 126→126,
+  246→246 — plus une ligne pré-existante ne change de numéro, donc les 1 496 +
+  523 + 62 renvois redeviennent valides et les deux décisions `ancre-a-poser`
+  ne bougent plus). Trois des quatre ancres sont revenues à leur ligne exacte
+  (`verbrauch-schwelle` :89, `reiter-anfragen` :95, `reiter-belege` :97). **La
+  quatrième n'est pas revenue : elle n'existe plus dans le code** — le bloc
+  Schwelle a été réécrit, l'édition du seuil a déménagé vers un nouvel onglet
+  Einstellungen, et la recette d'écran de la porte `verbrauchRegelnSpeichern`
+  garde **deux pas sur quatre** qui désignent des commandes absentes
+  (`kfv-schwelle-feld`, `kraftstoff.verbrauch-schwelle-speichern`) : la porte
+  perd sa preuve d'écran, et les trois bancs de recettes restent verts (29/29)
+  parce qu'ils gardent la forme, pas l'existence. 132 renvois pendent sur
+  `VerbrauchWoche.jsx:96`, dont un dans cette recette, qui ne se régénère pas.
+  Mon ⑥ (la tolérance pendant le chargement, `KraftstoffLeitstand.jsx:110`)
+  **est inchangé pour la deuxième fois** : tombé entre deux numéros, pas jugé.
 
 Un rouge traverse ces rejeux sans être le mien et sans être masqué :
 `agenten-11-09-rezepte-dokumentation`, clause X05 d'O4 contre
