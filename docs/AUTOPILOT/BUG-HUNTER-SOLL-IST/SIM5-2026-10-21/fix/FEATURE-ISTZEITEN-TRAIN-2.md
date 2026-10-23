@@ -782,6 +782,103 @@ sans clause au banc ; T2 note : la phrase « aucun grant » ; T3 note : le
 42501 sur une adresse à matrice périmée, motif sans les 5 langues). Les
 contournements : TOUS fermés, vérifiés aux sources.**
 
+## Pré-scan du train 4 — fichiers partagés et chevauchements (étape coordinateur 04 h 42, 23.10)
+
+LECTURE SEULE, rien poussé sur aucune branche de lot. Périmètre : les 12
+branches citées, contre leur base de fusion avec `d509bfd07`. `i18n.auto.js`
+et `COORDINATION.md` écartés comme demandé.
+
+**Méthode.** (a) Par branche : `git merge-base origin/sim5/<b> d509bfd07`
+puis `git diff --name-only <mb>..<tête>` — les bases DIFFÈRENT
+(plan-magazin-standard = `d509bfd07` lui-même ; o1→`7073154a5`,
+o4→`773628f89`, o6→`815b39a64`, batch-b→`a4faacb87`,
+checkliste-a14→`fe7437aff`, istzeiten→`ed7e9912a`, les cinq autres→`a751e1457`),
+donc comparer des plages de hunks entre bases différentes serait faux.
+(b) Verdict exact par PAIRE : `git merge-tree --write-tree --name-only`
+(git 2.43) sur les 66 paires — c'est la fusion réelle qui parle, pas une
+heuristique. (c) Pour les fichiers src en conflit : plages de hunks
+`diff -U0` de CHAQUE côté contre la base DE LA PAIRE, intersection mesurée.
+
+**Bilan : 16 fichiers partagés (touchés par ≥ 2 branches), 12 fichiers en
+chevauchement au verdict merge-tree, sur 37 paires en conflit (sur 66).**
+
+### Chevauchements RÉELS (travail des deux côtés, à arbitrer au train)
+
+- **`src/lib/storage.js`** — korrektur-o4 × LES 10 AUTRES. o4 insère sa
+  section « ABW-REFUS-SANS-STATUT-NOMME-HORS-LIGNE » vers la ligne 1646
+  (fin de fichier, après `zeilenZuerst`) ; o1 touche 8 autres endroits dont
+  un voisin. Chevauchement mesuré (paire o4×o1) : **1646** seulement —
+  deux INSERTIONS voisines en fin de fichier. Fusion triviale : garder les
+  deux, ordre au choix de l'intégrateur.
+- **`src/lib/verlauf.js`** — korrektur-o4 × les 10 autres. o4 modifie la
+  signature de `verlaufListe` (paramètre `spanne`, OPT-01) à la ligne 726
+  et appose sa section OPT-01 vers 869 ; o1 touche 727 et 869.
+  Chevauchement mesuré : **726-727 et 869**. À fusionner à la main (la
+  signature) + deux appends voisins (869).
+- **`src/modules/lohn/nachweis.js`** — korrektur-o4 × feature-istzeiten-zentral
+  (ma branche). Chevauchement mesuré : **31-32**, deux lignes d'import
+  VOISINES (o4 ajoute `gleicherName` de format.js à :32, ma branche touche
+  :31). Fusion triviale, les deux imports se gardent.
+- **`src/data/repositories/planung.js`** — korrektur-o4 × integration-batch-b.
+  Chevauchement mesuré : **495-513** — batch-b porte le bloc
+  `_kvOffen`/`kvHinweise` (ABW-PLAN-CHAMPS-PERDUS-01, :495-511) et o4
+  touche :511 et :1079. Le SEUL vrai conflit de contenu du scan : deux
+  intentions dans la même fonction de rapprochement KV. À arbitrer.
+- **`src/modules/einsatzsteuerung/__tests__/agenten-axe-r08-…-wortlaut.test.js`**
+  — integration-batch-b × 8 branches. Chevauchement mesuré (paire × o1) :
+  **283-288** (o1 modifie 283-288, batch-b 288). Réel mais petit ; voir
+  aussi la réserve batch-b ci-dessous.
+- **`docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md`** — checkliste-a14 ×
+  kraftstoff-a8 × o1 × plan-magazin-standard (4 paires). Tableau de
+  couverture : chaque lot coche ses lignes, fusion additive attendue, mais
+  merge-tree la refuse → à recoudre à la main au train.
+- **`docs/AUTOPILOT/VT2609/LAUF-4/ANKER-LECTEUR-KONTROLLE.json`** —
+  korrektur-o6 × 8 branches : o6 retire/retouche un ancrage que les autres
+  bases portent encore. Un seul côté travaille VRAIMENT ; prendre o6 puis
+  re-vérifier `kontrollen.test.js`.
+- **`docs/…/etat/O4.json`** — korrektur-o4 × plan-magazin-standard. Fichier
+  d'état d'un seul lot : la version d'o4 fait foi.
+
+### Chevauchements d'OUTILS et de JOURNAUX (régénérés ou additifs)
+
+- **`src/diagnose/gate-sweep.json`** — ×3 branches (dont la mienne ×
+  batch-b ; provenance-1a1 × kraftstoff-a8). Écrit PAR L'OUTIL seulement :
+  au train, on le régénère sur l'état fusionné, aucun arbitrage de texte.
+- **`docs/…/BLANCS.jsonl`** et **`docs/…/ROUTAGE.jsonl`** — journaux
+  append-only, ×4 branches (ROUTAGE) ; merge-tree conflicte parce que
+  chacun appose en fin de fichier. Fusion = concaténation des lignes
+  nouvelles, ordre chronologique.
+
+### RÉSERVE sur integration-batch-b (bases multiples — artefacts probables)
+
+`git merge-base --all` entre batch-b et o1 rend **5 bases** (historiques
+croisés) : le verdict merge-tree y passe par un ancêtre virtuel récursif.
+Mesure à l'appui : sur `src/i18n.js`, batch-b n'a **0 hunk** contre la base
+de la paire — un côté n'a rien changé, le « conflit » vient du croisement
+d'historiques, pas d'un travail des deux côtés. Les conflits batch-b ×
+tous sur `src/i18n.js`, et pour partie sur BLANCS/ROUTAGE et le banc
+agenten-axe, sont donc à RE-TESTER après que batch-b aura rejoint une base
+récente ; je recommande de rebaser (ou re-fusionner) batch-b AVANT le
+train et de rejouer le scan sur ses paires seulement.
+
+### Hors conflit — partagés mais propres au merge-tree
+
+`src/lib/geo.js`, `AdressenErfassen.jsx` et les 2 bancs adresse
+(adresse-aus-text × kraftstoff-a8) : kraftstoff-a8 CONTIENT les commits
+adresse — lignée propre, aucun conflit. Idem `VerwaltungBereich.jsx` +
+`verwaltung/repository.js` (batch-b × provenance-1a1) et
+`dokumentation/repository.js` + `storage.js`/`verlauf.js` côté paires
+restantes : partagés au sens « touchés par ≥ 2 branches », fusion
+automatique propre.
+
+Ordre de fusion suggéré par le scan : **o4 EN PREMIER** (c'est lui qui
+conflicte avec tout le monde sur storage/verlauf — une fois sa signature
+`verlaufListe` posée, les autres passent propres), batch-b EN DERNIER et
+seulement rebasé.
+
+**Istzeiten : pré-scan T4 — 16 fichiers partagés, 12 chevauchements (37
+paires sur 66).**
+
 ## Garde du départ
 
 La règle Uhrzeit (volet 5, 6772dc9c9) change le barème des re-confirmations :
