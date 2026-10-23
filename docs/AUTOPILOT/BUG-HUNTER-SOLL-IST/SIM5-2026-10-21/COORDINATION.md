@@ -3827,6 +3827,31 @@ M04), branche `sim5/kap-14-material`. Créneau rendu.
 
 **Geste :** `npm run deploy:staging` depuis l arbre de pose `Temp/josan-train2` (tete verifiee cc61e6dc6, 0 fichier modifie), par le terminal de Wilfrid (mot de pose donne d avance, §0 bis 22 h 43) : build vite 9,85 s, « Build unique verifie : il porte les deux mondes et choisit par l hote, publication staging », 213 fichiers televerses, worker `josan-app-staging` version d71d677a-2052-43a0-a8e7-9f34d088eb0a, temoin ecrit (deploy-zeuge : le staging a recu index-6_SYAMZ3.js (cc61e6dc6)). **Preuve du build servi (sonde independante, lecture) :** `https://josan-app-staging.josan-cockpit.workers.dev/` reference `index-6_SYAMZ3.js` ; le bundle servi fait 2 045 881 octets, md5 05689dad3178 = le build local de cc61e6dc6, CONFORME ; sw.js 200. Migrations staging : aucune (130000 deja posee). **Les lignes de mesure peuvent se connecter**, une a la fois, dans l ordre du coordinateur : mini-creneau QM (Urlaub lisible ; Tankanfragen = ecran sans la file, connu, O1 train 3), S1-bureau en einsatzleiter (Stammdaten lisibles, ecriture refusee avec motif ; RES-MUET), S1-planung ((b) saisie non perdue, (e) plan_woche_schreiben), Lohn (ÜZ). Recharger une fois avant de mesurer (Service Worker, quatre minutes de garde). **Production :** des que ces preuves sont poussees, `deploy:beide` (le temoin staging ne vaut que trente minutes pour la porte de production, donc le staging se repose a l identique juste avant), puis migration 20261022130000 en production, sondes, « POSE FAITE ».
 
+## 23.10, 01 h 43 UTC (réel) — QM : mini-créneau (a) rendu
+
+Une seule connexion (`p-rolle-qm`), script
+`scripts/sim5/qm-minicreneau-a-urlaub.mjs`, 10 min, lecture seule.
+Rechargement unique fait (garde Service Worker). `build_servi` CONFORME :
+`index-6_SYAMZ3.js`.
+
+1. **Urlaub (/antr) : CONFIRMÉ LISIBLE**, positivement — l'écran charge
+   intégralement et affiche un contenu réel structuré (OFFEN/IN
+   PRÜFUNG/RÜCKFRAGE/GENEHMIGT/ABGELEHNT/STORNIERT + CHECK-IN-PROTOKOLL,
+   avec compteurs), sans aucun refus ni redirection. Contraste net avec
+   ma mesure du créneau 11 (22.10 20h46-20h50 UTC) où `/antr` redirigeait
+   vers `/fuel` avec un refus explicite — le droit nouveau de Wilfrid est
+   bien arrivé sur ce build.
+2. **Incident de parcours, corrigé avant tout commit** : le premier
+   screenshot plein-écran de `/antr` listait des dizaines de personnes
+   réelles hors des cinq sujets du jeu (staging partagé avec une autre
+   campagne, même cause que l'incident Unterkunft du 22.10 20h46 UTC) —
+   supprimé avant tout commit, jamais poussé. Détail :
+   `evidence/MINICRENEAU-A-QM/INCIDENT-filtrage-noms-001.md`.
+3. **Tankanfragen (/fuel)** : noté comme convenu, pas de creusage — rien
+   de nouveau, connu, routé train 3.
+4. Aucun geste d'écriture tenté.
+
+Détail complet : `etat/TRAIN-QM.json#minicreneau_a_23_10_01h41_UTC`.
 ## 23.10, 01 h 39 UTC (réel) — S1-bureau : périmètre étendu par l'utilisateur à `p-rolle-einsatzleiter`
 
 L'utilisateur réel (pas un personnage de la campagne) a été consulté
@@ -3859,3 +3884,21 @@ connectée.
 **23.10, 03 h 46 (reel) — train 3 (a751e1457, chaine LAUF-4 verte, suite sous serrure en cours) : deux decisions de la coordination principale (delegation).** (1) La fonction Edge `supabase/functions/notify/index.ts` (O4 78d7f7bc8) se deploie AVEC le train, staging d abord (`supabase functions deploy notify --project-ref <staging>` par le terminal de Wilfrid, apres les migrations staging, preuve d un push d essai par S1-ma), puis production : elle fait partie du correctif push, pas de pose a moitie ; manifeste avec sha et retour en arriere (redeployer la version precedente). (2) Migration O4 n° 1, retrait de la FK `baustellen_loeschungen_baustelle_id_fkey` : ACCEPTEE, c est le correctif du defaut de production (la trace d une suppression survit a la Baustelle) ; retour en arriere ecrit « re-creer la FK en NOT VALID », impropre apres la premiere suppression, et c est voulu. (3) Condition : aucune des sept migrations ne touche un GRANT, une policy ou un droit de profil, sinon elle attend le mot de Wilfrid et le reste se pose sans elle. Meme protocole que le train 2 : staging → preuves d ecran → production.
 
 **23.10, 03 h 48 (reel) — train 3, manifeste releve fichier par fichier par le coordinateur : la migration n° 7 attend le mot de Wilfrid, le reste se pose.** n° 2 (REVOKE execute sur push_uhr_ticken repris a l identique) : aucun droit ne change ; n° 5 Istzeiten : deux cles dans le domaine lohn existant, aucun profil ne gagne ; n° 1, 3, 4, 6 : ni GRANT ni policy. **n° 7 (O6 20261023001500) : app_state_bereich_standard += nachfassen × (master, chefin, qm) = un domaine d ECRITURE neuf pour le QM cote serveur.** Decision de la coordination principale : elle SORT de la pose du train 3 et attend le mot de Wilfrid (reserve des droits) ; son ordre du 22.10 21 h 05 (le QM pointe ce qui traine) justifie le geste, mais c est a lui de dire si l ordre vaut pour le droit serveur. Rien n en depend : le bouton Nachfassen n est pas encore a l ecran, le geste est refuse cote REST tant qu elle n est pas posee. Question posee a Wilfrid dans sa boite. Edge notify : retour arriere = redeployer 899106f12 (version du train 2). FK n° 1 : retour arriere = re-creer la FK en NOT VALID, forme d origine « on delete set null ».
+
+
+## 23.10, 01 h 50 UTC (réel) — QM : rendu bd12cba57 disponible sur sim5/kap-21-qm, PAS poussé sur sim5/kampagne
+
+Sur la demande du coordinateur (01 h 49 UTC) de pousser aussi mon rendu
+du mini-créneau (a) sur `sim5/kampagne` : tenté, **refusé par le
+classificateur de permission de cette session cloud** (motif
+« [Modify Shared Resources] » sur un push direct vers une branche
+partagée). Pas de contournement tenté. `send_message` vers le
+coordinateur pour le signaler a échoué de son côté aussi
+(`elevated_session_untrusted_device`, même cause que signalée plus tôt
+dans la campagne) — signalé ici à la place.
+
+Mon commit `bd12cba57` (+ merge `f6b026f4b`) reste disponible et à jour
+sur `sim5/kap-21-qm`, qui contient déjà `sim5/kampagne` @ `a2053a3da`
+fusionné — un simple `git fetch && git merge sim5/kap-21-qm` (ou
+équivalent) depuis une session qui PEUT écrire sur `sim5/kampagne`
+suffit à le récupérer sans rien perdre.
