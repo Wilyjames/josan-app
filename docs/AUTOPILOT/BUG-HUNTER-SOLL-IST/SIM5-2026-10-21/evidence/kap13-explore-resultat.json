@@ -1,5 +1,5 @@
 {
-  "build_servi": "index-Bm9QYjqY.js",
+  "build_servi": "index-6_SYAMZ3.js",
   "url_apres_chargement": "https://josan-app-staging.josan-cockpit.workers.dev/fahrgemeinschaft",
   "pathname": "/fahrgemeinschaft",
   "titre_section": 1,
@@ -41,8 +41,7 @@
   "fahrer_options": {
     "trouve": true,
     "total_options": 126,
-    "REDACTED": "Liste complete (fiches reelles du staging partage) retiree par prudence vie privee (CONSIGNES-SIM5.md section esprit du §7) ; seules les fiches des 5 employes du jeu sont gardees.",
-    "options_des_5_employes_du_jeu": [
+    "options": [
       {
         "texte": "— Fahrer —",
         "valeur": "",
@@ -77,6 +76,7 @@
   },
   "fahrzeuge_options": {
     "trouve": true,
+    "total_options": 14,
     "options": [
       {
         "texte": "— Fahrzeug —",
@@ -86,66 +86,6 @@
       {
         "texte": "Privatauto",
         "valeur": "privat",
-        "gesperre": false
-      },
-      {
-        "texte": "AB-VT 2608",
-        "valeur": "vt2609-fz-08",
-        "gesperre": false
-      },
-      {
-        "texte": "BE-FP1 A",
-        "valeur": "8e4a0901-513f-4454-b242-e0d4b8abd35a",
-        "gesperre": false
-      },
-      {
-        "texte": "DA-VT 2605",
-        "valeur": "vt2609-fz-05",
-        "gesperre": false
-      },
-      {
-        "texte": "F-VT 2601",
-        "valeur": "vt2609-fz-01",
-        "gesperre": false
-      },
-      {
-        "texte": "KA-VT 2603",
-        "valeur": "vt2609-fz-03",
-        "gesperre": false
-      },
-      {
-        "texte": "KL-VT 2607",
-        "valeur": "vt2609-fz-07",
-        "gesperre": false
-      },
-      {
-        "texte": "MA-VT 2602",
-        "valeur": "vt2609-fz-02",
-        "gesperre": false
-      },
-      {
-        "texte": "N-VT 2606",
-        "valeur": "vt2609-fz-06",
-        "gesperre": false
-      },
-      {
-        "texte": "SB-VT 2604",
-        "valeur": "vt2609-fz-04",
-        "gesperre": false
-      },
-      {
-        "texte": "SIM5-VA",
-        "valeur": "ba42ce33-5b44-40b3-abdf-8e215265c0ac",
-        "gesperre": false
-      },
-      {
-        "texte": "SIM5-VB",
-        "valeur": "dce11585-54f5-41be-b281-4b217fcf4a91",
-        "gesperre": false
-      },
-      {
-        "texte": "SIM5-VC",
-        "valeur": "92f46bb1-8db4-4b53-9aff-defa276560ad",
         "gesperre": false
       }
     ]
@@ -184,97 +124,103 @@
   ],
   "ecritures_de_chargement": [
     {
-      "horodatage": "2026-10-22T20:15:05.498Z",
+      "horodatage": "2026-10-23T03:33:23.947Z",
+      "methode": "POST",
+      "chemin": "/auth/v1/token",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:33:29.254Z",
       "methode": "POST",
       "chemin": "/rest/v1/rpc/glocke_senden",
       "statut": 200
     },
     {
-      "horodatage": "2026-10-22T20:15:05.840Z",
+      "horodatage": "2026-10-23T03:33:29.805Z",
       "methode": "POST",
       "chemin": "/rest/v1/rpc/glocke_senden",
       "statut": 200
     },
     {
-      "horodatage": "2026-10-22T20:15:05.847Z",
+      "horodatage": "2026-10-23T03:33:29.805Z",
       "methode": "POST",
       "chemin": "/rest/v1/rpc/glocke_senden",
       "statut": 200
     },
     {
-      "horodatage": "2026-10-22T20:15:05.982Z",
+      "horodatage": "2026-10-23T03:33:29.935Z",
       "methode": "POST",
       "chemin": "/rest/v1/rpc/glocke_senden",
       "statut": 200
     },
     {
-      "horodatage": "2026-10-22T20:15:06.421Z",
+      "horodatage": "2026-10-23T03:33:30.015Z",
       "methode": "POST",
       "chemin": "/rest/v1/rpc/glocke_senden",
       "statut": 200
     },
     {
-      "horodatage": "2026-10-22T20:15:06.422Z",
-      "methode": "POST",
-      "chemin": "/rest/v1/rpc/glocke_senden",
-      "statut": 200
-    },
-    {
-      "horodatage": "2026-10-22T20:15:06.422Z",
-      "methode": "POST",
-      "chemin": "/rest/v1/rpc/glocke_senden",
-      "statut": 200
-    },
-    {
-      "horodatage": "2026-10-22T20:15:06.431Z",
+      "horodatage": "2026-10-23T03:33:30.034Z",
       "methode": "POST",
       "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
       "statut": 200
     },
     {
-      "horodatage": "2026-10-22T20:15:07.008Z",
+      "horodatage": "2026-10-23T03:33:30.034Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:33:30.044Z",
+      "methode": "POST",
+      "chemin": "/rest/v1/rpc/glocke_senden",
+      "statut": 200
+    },
+    {
+      "horodatage": "2026-10-23T03:33:30.693Z",
       "methode": "PATCH",
       "chemin": "/rest/v1/app_state",
       "statut": 200
     },
     {
-      "horodatage": "2026-10-22T20:15:07.113Z",
+      "horodatage": "2026-10-23T03:33:30.887Z",
       "methode": "PATCH",
       "chemin": "/rest/v1/app_state",
       "statut": 200
     },
     {
-      "horodatage": "2026-10-22T20:15:07.290Z",
+      "horodatage": "2026-10-23T03:33:31.128Z",
       "methode": "PATCH",
       "chemin": "/rest/v1/app_state",
       "statut": 200
     },
     {
-      "horodatage": "2026-10-22T20:15:07.489Z",
+      "horodatage": "2026-10-23T03:33:31.241Z",
       "methode": "PATCH",
       "chemin": "/rest/v1/app_state",
       "statut": 200
     },
     {
-      "horodatage": "2026-10-22T20:15:07.837Z",
+      "horodatage": "2026-10-23T03:33:31.640Z",
       "methode": "PATCH",
       "chemin": "/rest/v1/app_state",
       "statut": 200
     },
     {
-      "horodatage": "2026-10-22T20:15:08.006Z",
+      "horodatage": "2026-10-23T03:33:31.804Z",
       "methode": "PATCH",
       "chemin": "/rest/v1/app_state",
       "statut": 200
     },
     {
-      "horodatage": "2026-10-22T20:15:08.530Z",
+      "horodatage": "2026-10-23T03:33:32.303Z",
       "methode": "PATCH",
       "chemin": "/rest/v1/app_state",
       "statut": 200
     },
     {
-      "horodatage": "2026-10-22T20:15:08.756Z",
+      "horodatage": "2026-10-23T03:33:32.708Z",
       "methode": "PATCH",
       "chemin": "/rest/v1/app_state",
       "statut": 200

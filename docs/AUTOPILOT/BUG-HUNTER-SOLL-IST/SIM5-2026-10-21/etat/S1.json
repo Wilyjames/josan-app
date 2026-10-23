@@ -13,7 +13,7 @@
     "p-rolle-master": "S1-planung (sim5/kap-06-planung)",
     "p-sim5-m01..m05": "S1-ma (sim5/kap-ma)"
   },
-  "maj_le": "2026-10-23T01:57:00+00:00",
+  "maj_le": "2026-10-23T03:53:00+00:00",
   "passe_22-10-14h35_semis_urlaub_krankmeldung_pour_lohn": {
     "recue_comme": "Nouvelle priorite relayee (ordre de Wilfrid, 22.10 14h30) : 'insister dans les tests sur les Urlaub, absences et leur impact dans le Lohn -- cree des semis qui testent cela'. Deux semis demandes : conge de M03 (10.11.2026, fixture INC-B-LEAVE) et Krankmeldung de M04 (11.11.2026, fixture INC-B-SICK), gestes chefin/teamleiter/verwaltung selon ce que l'ecran offre, la part salarie en DELEGUE_MA.",
     "chemin_choisi": "Chapitre 9 (S043-equivalent) : Verwaltung -> /antr -> Telefonisch gemeldet -> Abwesenheit erfassen, PUIS decision chefin (Genehmigen/Bestaetigen) -- ENTIEREMENT dans mes trois comptes, aucun compte p-sim5-m0X requis pour ce chemin. La part auto-service (S038, M03 depose SA PROPRE demande par son compte) reste DELEGUEE a S1-ma en parallele (DEMANDES-MA.jsonl + amendement notant le risque de doublon/garde-fou n36, pas un echec si ca arrive) : chemin d'entree DISTINCT, teste un autre Soll.",
@@ -250,5 +250,22 @@
     "c_res_muet": "NON EXERCE -- une seule ligne Entschieden au moment de la mesure, ne portant pas un sujet du jeu ; aucun geste tente sur un tiers (regle SS0 bis issue de mon propre incident Andrei Popescu). Blanc honnete.",
     "captures": "toutes scopees (en-tete/compteurs ou ligne unique du sujet), jamais la liste entiere -- lecon QM (staging partage) appliquee.",
     "creneau_rendu": "01h57 UTC, deconnecte, S1-planung peut reprendre le compte."
+  },
+  "verif_s038_s1ma_23-10-02h54utc": {
+    "verifie_via": "mcp get_session/list_events sur session_01JJiAFX5pFoAV1K2TExFg1K (S1-ma), lecture directe -- pas une relance necessaire.",
+    "constat": "S1-ma N'EST PAS dormante : vient de pousser sim5/kap-ma commit 386ef2a8f (02h54 UTC), script Durchfuehrung/Zeiterfassung pret SANS connexion, avec trois obstacles identifies par lecture de code pour S038 (1. aucun ecran de self-saisie generique pour un Mitarbeiter ordinaire -- MaStunden est un rapport lecture seule ; 2. le seul chemin existant exige le role Sakra sur une Schicht datee EXACTEMENT aujourd'hui, qui tombe en octobre -- mois clos par notre regle, donc le script se refuse lui-meme l'ecriture ; 3. Zeiterfassung.jsx n'expose structurellement aucun champ pause). Meme posture que moi : veille jusqu'a l'ouverture explicite de son tour par la coordination.",
+    "conclusion": "'relance S1-ma sur S038' est resolu -- rien a relancer, elle a deja repondu honnetement avec un travail reel. Thread S038/S1-ma n'est plus dangling."
+  },
+  "ALERTE_regression_23-10-03h39utc_einsatzleiter_stammdaten": {
+    "statut": "URGENT -- route a O1, prioritaire sur le motif muet",
+    "constat": "Le meme geste d'ecriture (Telefon d'Alice Muster, sujet du jeu) qui etait REFUSE (sans persister) au 01h57 UTC sur index-6_SYAMZ3.js A PERSISTE au 03h38 UTC sur le MEME build (verifie identique octet pour octet, md5 05689dad3178, par curl hors navigateur -- pas un bundle different sous le meme nom).",
+    "hypothese": "Cause probable COTE SERVEUR (politique RLS/RPC Supabase modifiee/desactivee independamment du bundle client, ou cache de role/JWT) -- pas une modification du code frontend. Pas de visibilite sur les logs/policies serveur depuis cette session pour trancher plus loin.",
+    "remediation": "Restaure immediatement (champ remis a vide par le script), reconfirme par une 3e connexion independante (verif-restauration-...json). Aucune donnee reelle alteree de facon durable, sujet du jeu uniquement.",
+    "preuves": [
+      "evidence/creneau-einsatzleiter-23-10/controle-motif-2026-10-23T03-38-39-533Z.json",
+      "evidence/creneau-einsatzleiter-23-10/verif-restauration-2026-10-23T03-39-16-208Z.json"
+    ],
+    "creneau_rendu": "03h39 UTC, avec alerte jointe -- a lire avant de poursuivre le relais.",
+    "suite_coordinateur_03h53utc": "Reçue par le coordinateur, portée en urgence a la principale (cause cote serveur). Consigne explicite : NE PAS REFAIRE ce geste d'ecriture avant le mot de Wilfrid. Creneau clos, deconnecte, veille."
   }
 }
