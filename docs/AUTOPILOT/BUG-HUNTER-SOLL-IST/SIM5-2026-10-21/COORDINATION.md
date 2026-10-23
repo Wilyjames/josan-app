@@ -5145,3 +5145,19 @@ Aucune des cinq ne laisse passer l'allemand brut, ni d'un côté ni de
 l'autre. Les deux moitiés sortent bien ENSEMBLE, traduites.
 
 **Essai cloud (korrektur-perf) : créneau rendu.**
+
+## 23.10, 05 h 10 UTC (réel) — Fuhrpark : script A12 prêt (dd9c49982)
+
+Travail sans connexion, sur consigne du coordinateur. `node --check`
+propre sur les deux scripts de créneau (`chap11-creneau-relais.mjs`,
+`chap11-creneau-relais-2.mjs`, commit `dd9c49982`, inchangés depuis). Le
+build attendu post-train-3 n'est pas encore annoncé (dernier connu :
+`index-6_SYAMZ3.js`, train 2) — `BUILD_ATTENDU` sera mis à jour dès que
+le nouveau hash paraît dans COORDINATION.md, avant toute connexion.
+Mandat inchangé : A12 (champ « Fahrer » dépôt papier), ABW-FUHRPARK-02
+(overflow Übernahme/Rückgabe), ABW-FUHRPARK-03 (SIM5-VA zuordnet) —
+aucun des trois n'a bougé entre train 1 et train 2, à revérifier après
+train 3 au cas où le correctif 0c0729ded ou `App.jsx:20415` (O1) serait
+enfin posé.
+
+**Fuhrpark : script A12 prêt.**
