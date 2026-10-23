@@ -13818,7 +13818,9 @@ export default {
     "Das Qualitätsmanagement erinnert an diese offene Anfrage.": "Le management de la qualité rappelle cette demande en attente.",
     "Seit 48 Werkstunden ohne Antwort": "Sans réponse depuis 48 heures ouvrées",
     "Seit 96 Werkstunden ohne Antwort": "Sans réponse depuis 96 heures ouvrées",
-    "Nachfassen (Erinnerung ohne Entscheidung)": "Relance (rappel sans décision)"
+    "Nachfassen (Erinnerung ohne Entscheidung)": "Relance (rappel sans décision)",
+    "Keine Berechtigung — die Verwaltung entscheidet über die Sperrregel": "Pas d'autorisation — c'est l'administration qui décide de la règle de blocage",
+    "Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen.": "Taux horaires non enregistrés — données de base laissées inchangées."
   },
   "en": {
     "J-30 · J-7": "J-30 · J-7",
@@ -27617,7 +27619,9 @@ export default {
     "Das Qualitätsmanagement erinnert an diese offene Anfrage.": "Quality management is following up on this open request.",
     "Seit 48 Werkstunden ohne Antwort": "No answer for 48 working hours",
     "Seit 96 Werkstunden ohne Antwort": "No answer for 96 working hours",
-    "Nachfassen (Erinnerung ohne Entscheidung)": "Follow-up (reminder without decision)"
+    "Nachfassen (Erinnerung ohne Entscheidung)": "Follow-up (reminder without decision)",
+    "Keine Berechtigung — die Verwaltung entscheidet über die Sperrregel": "No permission — the administration decides the blocking rule",
+    "Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen.": "Wage rates not saved — master data left unchanged."
   },
   "tr": {
     "J-30 · J-7": "J-30 · J-7",
@@ -41416,7 +41420,9 @@ export default {
     "Das Qualitätsmanagement erinnert an diese offene Anfrage.": "Kalite yönetimi bu açık talebi hatırlatıyor.",
     "Seit 48 Werkstunden ohne Antwort": "48 iş saatinden beri yanıt yok",
     "Seit 96 Werkstunden ohne Antwort": "96 iş saatinden beri yanıt yok",
-    "Nachfassen (Erinnerung ohne Entscheidung)": "Hatırlatma (karar olmadan)"
+    "Nachfassen (Erinnerung ohne Entscheidung)": "Hatırlatma (karar olmadan)",
+    "Keine Berechtigung — die Verwaltung entscheidet über die Sperrregel": "Yetki yok — engelleme kuralına yönetim karar verir",
+    "Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen.": "Ücret tarifeleri kaydedilmedi — ana veriler değiştirilmeden bırakıldı."
   },
   "pl": {
     "J-30 · J-7": "J-30 · J-7",
@@ -55221,7 +55227,9 @@ export default {
     "Das Qualitätsmanagement erinnert an diese offene Anfrage.": "Dział jakości przypomina o tym otwartym wniosku.",
     "Seit 48 Werkstunden ohne Antwort": "Bez odpowiedzi od 48 godzin roboczych",
     "Seit 96 Werkstunden ohne Antwort": "Bez odpowiedzi od 96 godzin roboczych",
-    "Nachfassen (Erinnerung ohne Entscheidung)": "Ponaglenie (przypomnienie bez decyzji)"
+    "Nachfassen (Erinnerung ohne Entscheidung)": "Ponaglenie (przypomnienie bez decyzji)",
+    "Keine Berechtigung — die Verwaltung entscheidet über die Sperrregel": "Brak uprawnień — o regule blokowania decyduje administracja",
+    "Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen.": "Nie zapisano stawek płac — dane podstawowe pozostawiono bez zmian."
   },
   "ro": {
     "J-30 · J-7": "J-30 · J-7",
@@ -69021,6 +69029,8 @@ export default {
     "Das Qualitätsmanagement erinnert an diese offene Anfrage.": "Managementul calității reamintește această solicitare deschisă.",
     "Seit 48 Werkstunden ohne Antwort": "Fără răspuns de 48 de ore lucrătoare",
     "Seit 96 Werkstunden ohne Antwort": "Fără răspuns de 96 de ore lucrătoare",
-    "Nachfassen (Erinnerung ohne Entscheidung)": "Revenire (reamintire fără decizie)"
+    "Nachfassen (Erinnerung ohne Entscheidung)": "Revenire (reamintire fără decizie)",
+    "Keine Berechtigung — die Verwaltung entscheidet über die Sperrregel": "Fără permisiune — administrația decide regula de blocare",
+    "Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen.": "Tarifele salariale nu au fost salvate — datele de bază au rămas neschimbate."
   }
 };

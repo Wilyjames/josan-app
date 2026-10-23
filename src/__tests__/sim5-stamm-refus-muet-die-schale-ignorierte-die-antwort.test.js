@@ -28,6 +28,29 @@
 //  silence, l'ecran garde la valeur tapee, et rien n'est dit. C'est la faute
 //  que storage.js:745-752 raconte avoir deja fermee une fois — avec un
 //  predicat qui ne lit pas ce que l'autre lit.
+//
+//  REMESURE SUR LE TRAIN (23.10, apres fusion de sim5/train-3-compo) — ET
+//  ELLE SE RETOURNE CONTRE MA PROPRE CORRECTION. `mutiereStammdaten` ecrit
+//  par `sSet`, et `sSet` NE REND JAMAIS `false` : il JETTE (storage.js, la
+//  branche `if(verweigert){meldeSchreiben(key);throw e;}`, et aucun `return
+//  false` dans son ecrivain interne). Le `false` existe chez l'AUTRE point
+//  d'ecriture, `spiegelSchreiben` (App.jsx:1927, `.catch(e=>{… return
+//  false})`). Donc la garde `ok===false` posee en :2463 est JUSTE mais
+//  DORMANTE pour ce chemin-ci : elle parle le jour ou ce point d'ecriture
+//  change, pas aujourd'hui. Ce qui dit le refus du champ Telefon AUJOURD'HUI,
+//  c'est le JET de `sSet`, rendu a l'ecran par le `catch` de `upd` (clause
+//  ③) — et il porte le message du serveur, pas une phrase de la maison.
+//  Je l'ecris ici plutot que de laisser la garde passer pour la fermeture.
+//
+//  CE QUE LA REMESURE A TROUVE EN PLUS, et qui est le vrai silence : les
+//  DEUX phrases de refus constantes de `stammdatenSchreiben` n'etaient des
+//  cles dans AUCUNE langue (clause ⑤), et l'une des deux n'arrive meme pas
+//  jusqu'a `tt()` (clause ⑦). Aucun domaine de `SCHREIB_BEREICHE` ne
+//  s'appelle `stammdaten` — 51 domaines mesures sur le train, aucun : le
+//  blob n'a PAS d'autorite de role, et le fichier source dit que c'est
+//  voulu (« fermer tout `app:stammdaten` casserait des circuits reels »).
+//  Je ne fabrique donc aucune liste de profils et je ne pose aucune moitie
+//  d'ecran en lecture seule : il n'y a pas d'autorite a lire.
 // ===========================================================================
 import { describe, it, expect } from "vitest";
 import fs from "node:fs";
@@ -77,5 +100,48 @@ describe("STAMM-REFUS-MUET · la coque ne jette plus la reponse de la porte", ()
     const ok = LANGUES.filter((l) => auto[l] && auto[l][REFUS]);
     expect(ok, "refus non traduit : il sortirait en allemand nu").toEqual(LANGUES);
     for (const l of LANGUES) expect(auto[l][REFUS]).not.toBe(REFUS);
+  });
+
+  it("⑤ les refus CONSTANTS de la porte des Stammdaten parlent tous cinq langues", () => {
+    // La porte jette deux phrases de la maison, et `schreibFehlerText` les
+    // rend TELLES QUELLES. Le balayage part de la SOURCE, jamais d'une liste
+    // recopiee : une phrase ajoutee demain est comptee sans toucher au banc.
+    const LS = fs.readFileSync(path.resolve("src/lib/lohnsaetze.js"), "utf8");
+    const phrases = [...new Set(
+      [...LS.matchAll(/new Error\("((?:[^"\\]|\\.)*)"\)/g)].map((m) => JSON.parse('"' + m[1] + '"'))
+    )];
+    expect(phrases.length, "la porte jette au moins ses deux phrases connues")
+      .toBeGreaterThanOrEqual(2);
+    const muets = phrases.filter((t) => LANGUES.some((l) => !auto[l] || !auto[l][t]));
+    expect(muets, "refus en allemand nu — l'ecran dirait une phrase que personne ne lit")
+      .toEqual([]);
+  });
+
+  it("⑥ le refus du regime documentaire atteint vraiment l'ecran", () => {
+    // Celui-la n'est pas theorique : il passe par les DEUX appelants, il ne
+    // porte PAS `bereitsGemeldet`, et il finit donc dans `tt()`.
+    const LS = fs.readFileSync(path.resolve("src/lib/lohnsaetze.js"), "utf8");
+    const i = LS.indexOf("if (!darfDokumentRegel(drole))");
+    expect(i, "la garde du regime documentaire existe").toBeGreaterThan(-1);
+    const garde = LS.slice(i, LS.indexOf("schreibAbsichtMerken(STAMMDATEN_KEY)", i));
+    expect(garde, "elle REFUSE au lieu d'elider en silence").toMatch(/throw new Error\(/);
+    expect(garde, "et elle ne se declare pas deja annoncee").not.toMatch(/bereitsGemeldet/);
+  });
+
+  it("⑦ CRAN — un seul refus se declare « deja annonce », et c'est le silence qui reste", () => {
+    // `bereitsGemeldet` promet « quelqu'un l'a dit ». Pour la cle de paie,
+    // personne ne l'a dit : `spiegelSchreiben` ne toaste que la COLLISION et
+    // rend `false` en silence pour tout le reste (console.warn), puis le seul
+    // appelant qui lit le drapeau (App.jsx:2441) supprime le toast. La
+    // reparation est a la SOURCE (poser le drapeau seulement quand c'est
+    // vrai) — lohnsaetze.js n'est pas mon lot : routee, pas recouverte.
+    // CRAN et non GEL : on COMPTE, on interdit d'en ajouter. Le jour ou la
+    // source le retire, le compte tombe a 0 et ce banc reste vert.
+    const LS = fs.readFileSync(path.resolve("src/lib/lohnsaetze.js"), "utf8");
+    const poses = (LS.match(/bereitsGemeldet\s*=\s*true/g) || []).length;
+    expect(poses, "un refus de plus qui se dit deja annonce = un silence de plus")
+      .toBeLessThanOrEqual(1);
+    expect(APP.match(/bereitsGemeldet/g) || [], "un seul appelant lit ce drapeau")
+      .toHaveLength(1);
   });
 });

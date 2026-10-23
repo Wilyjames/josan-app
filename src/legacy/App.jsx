@@ -2460,7 +2460,7 @@ export default function App({account,onSignOut,welt=null,onWeltVerweigert=null}=
     return sSeriell("app:stammdaten",async()=>{
       const frisch=normSd(await stammdatenLesen());
       const geordnet=ordnen(frisch);
-      const ok=await stammdatenSchreiben(geordnet,{schreiben:sSet,drole:session?.drole});if(ok===false)throw new Error("Stammdaten nicht gespeichert — der Server hat die Änderung abgelehnt.");
+      const ok=await stammdatenSchreiben(geordnet,{schreiben:sSet,drole:session?.drole});if(ok===false)throw new Error("Stammdaten nicht gespeichert — der Server hat die Änderung abgelehnt.");   // STAMM-REFUS-MUET : la reponse de la porte est LUE, et un refus devient une erreur que le catch de `upd` dit a l ecran. Mesure du 23.10 SUR LE TRAIN, ecrite ici pour que cette garde ne passe pas pour la fermeture : ce point d ecriture est `sSet`, qui ne rend JAMAIS `false` — il JETTE. La garde est donc JUSTE mais DORMANTE sur ce chemin, et elle parlera le jour ou le point d ecriture change ; le `false` vient de `spiegelSchreiben` (l.1927), l autre appelant. Ce qui dit le refus du champ Telefon aujourd hui, c est le jet de `sSet`, et il porte le message du serveur, pas une phrase de la maison. Banc : `__tests__/sim5-stamm-refus-muet-…` (en-tete + clauses 5/6/7).
       setData(d=>d?{...d,stammdaten:geordnet}:d);
       return geordnet;
     }).catch(async(e)=>{

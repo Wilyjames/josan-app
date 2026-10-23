@@ -6,16 +6,15 @@
   "maj_le": "2026-10-23 (00h45) · O1",
   "etat": "LOT X04 RENDU, POUSSE EN CINQ GESTES. L'ecart X04 prouve a l'ecran (ABW-X04-LOHNMONAT-LO-SETZEN) est corrige A LA CAUSE, et pas seulement au bouton que la mesure a clique : la cloture CENTRALE du mois entre dans la coque par l'autorite DEJA unique de la maison (ersterGesperrterMonat, src/lib/bugs947/monatsgarde.js), avec le mot du Wochenplan et le bouton qui le dit avant le clic. Le recensement demande par la coordination (10 h 40, « pas ce seul bouton ») est fait sur tout App.jsx : neuf chemins de la meme famille, CINQ fermes (le plus prouve, le plus large, le plus grave, le mieux justifie, et les trois qui visent une AUTRE semaine), QUATRE restent nommes avec leur ligne et leur recette, QUATRE sont routes hors perimetre. src/lib n'est pas touche. Rien n'est deploye, rien n'est relu a l'ecran : les deux appartiennent a d'autres.",
   "base": {
-    "fondu": [
-      "origin/sim5/kampagne (conflit BLANCS.jsonl resolu par UNION, aucune ligne perdue)",
-      "origin/sim5/korrektur (O2) — pour spiegelVergessen et minutenSeitBasis, par droit explicite",
-      "origin/sim5/korrektur-o3 — pour le parametre datum d'istAbweichung/istMeldung, par droit explicite",
-      "origin/sim5/korrektur-o6 — pour ttSatz/ttSatzFor et les clefs X16, par droit explicite"
+    "branche": "sim5/korrektur-o1",
+    "fusionne": "origin/sim5/train-3-compo a751e1457",
+    "base_commune": "70a5825ee",
+    "fichiers_divergents": 543,
+    "conflits_resolus_par_union": [
+      "src/i18n.auto.js",
+      "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/ROUTAGE.jsonl"
     ],
-    "conflits": "uniquement BLANCS.jsonl et ROUTAGE.jsonl, resolus par UNION des deux cotes. Aucun fichier source en conflit.",
-    "tete_apres": "414e8b619",
-    "fondu_en_cloud": "origin/sim5/kampagne, fondu le 22.10 a 13 h 41 (conflit BLANCS.jsonl resolu par UNION, 40 lignes JSON valides, aucune ligne perdue des deux cotes). npm ci suivi du lockfile, aucune dependance ajoutee ni mise a jour.",
-    "tete_apres_cloud": "(voir le dernier commit de la branche)"
+    "commit_de_fusion": "f10ad2dd8"
   },
   "perimetre": [
     "src/legacy/App.jsx (SEUL integrateur de toute la campagne)",
@@ -819,5 +818,59 @@
     "mesure_eprouvee": "Le meme balayage lance sur ma propre branche rend 35 occurrences la ou 35 etaient attendues (7 cles x 5 langues). Un balayage qui ne sait pas dire OUI ne prouve rien quand il dit NON.",
     "troisieme_fois": "Mon premier balayage portait sur head -20 des 47 branches et s arretait alphabetiquement JUSTE AVANT les korrektur-* — les seules lignes qui posent des cles. Il rendait « aucune branche » : fausse tranquillite. Troisieme liste tronquee de la nuit apres le head -5 (trois au lieu de onze) et le comptage a l oeil (sept au lieu de huit) ; la premiere des trois que j attrape AVANT de l annoncer.",
     "regle": "Un head dans une mesure est un resultat partiel, jamais un compte. Un balayage qui rend RIEN doit d abord demontrer qu il sait rendre QUELQUE CHOSE."
-  }
+  },
+  "quand": "2026-10-23T04:42:00+02:00",
+  "gate_sweep": {
+    "gruen": 4267,
+    "rot": 0,
+    "ohne": 3257,
+    "ohneTor": 68,
+    "portes": 684,
+    "note": "invariant SUR LA BASE FUSIONNEE. Il etait 4206/0/3197/68 sur ma branche seule ; ohneTor ne bouge pas."
+  },
+  "i18n": {
+    "cles_par_langue": 13267,
+    "pose_cette_fois": 10,
+    "phrases": [
+      "Keine Berechtigung — die Verwaltung entscheidet über die Sperrregel",
+      "Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen."
+    ],
+    "ou": "en FIN de chacun des cinq blocs, blocs traites du DERNIER au PREMIER"
+  },
+  "app_jsx": {
+    "lignes": 22593,
+    "touche": "2463 seule, remplacement 1:1 (@@ -2463 +2463 @@)"
+  },
+  "stamm_refus_muet": {
+    "statut": "la moitie qui est a moi est FERMEE ; le silence qui reste est route, pas recouvert",
+    "porte": "stammdatenSchreiben (src/lib/lohnsaetze.js:521), trois sorties de refus",
+    "A_regime_documentaire": "darfDokumentRegel (:561) jette une phrase de la maison, atteint tt() par les deux appelants — MUETTE, desormais cle en cinq langues",
+    "B_cle_de_paie": "ok===false (:591-596) jette avec bereitsGemeldet=true — N ATTEINT PAS tt() : spiegelSchreiben n annonce que la collision, et App.jsx:2441 supprime le toast. SILENCE COMPLET. Route : STAMM-REFUS-MUET-BEREITS-GEMELDET-01",
+    "C_blob": "ma garde de :2463 est JUSTE mais DORMANTE : sSet ne rend jamais false, il jette. Le false vient de spiegelSchreiben (App.jsx:1927). Ecrit sur la ligne pour qu elle ne passe pas pour la fermeture.",
+    "autorite_pour_le_blob": "AUCUNE, et c est voulu : 51 domaines dans SCHREIB_BEREICHE, aucun nomme stammdaten ; la source dit que tout fermer casserait des circuits reels. Donc AUCUNE moitie d ecran en lecture seule, AUCUNE liste de profils fabriquee.",
+    "banc": "src/__tests__/sim5-stamm-refus-muet-die-schale-ignorierte-die-antwort.test.js 7/7 (rouge d abord sur ⑤)"
+  },
+  "bancs": {
+    "sim5-stamm-refus-muet": "7/7",
+    "sim5-a14": "6/6",
+    "sim5-kasten-01": "5/5",
+    "gardes_du_dictionnaire": {
+      "i18n.doublons": "5/5",
+      "i18n.logik": "7/7",
+      "i18n.coverage": "10/10",
+      "audit-sprache-schluessel": "4/4"
+    }
+  },
+  "routes_ouverts": [
+    "STAMM-REFUS-MUET-BEREITS-GEMELDET-01 (lohnsaetze.js:594)",
+    "DOKUMENTREGEL-ROLLEN-LISTE-RECOPIEE-01 (roles.js:1783, candidat n°97)",
+    "le candidat deja route : istVerweigert (storage.js:13-16) exige un status 4xx NUMERIQUE la ou istRechtRefus (planung.js:436) reconnait le code 42501"
+  ],
+  "mes_erreurs_corrigees_ce_tour": [
+    "« le domaine nachfassen n existe pas » — FAUX sur le train : roles.js:1608, SCHREIB_BEREICHE.nachfassen → [master, chefin, qm]",
+    "« qm_nachgefasst n a pas de libelle » — FAUX sur le train : aktionen.js:363. Rouge route a tort, RETIRE.",
+    "la cause des deux : j ai mesure la mauvaise BASE, pas mal mesure. Ma branche est contenue dans le train."
+  ],
+  "pas_2": "reassigne a O6 (bouton Nachfassen, §9). Je ne pose que les cles i18n qu il nomme.",
+  "a4_sap_share": "toujours CLOS en attente de la preuve ecran (S1-bureau) ; la question du sap a la copie de semaine est chez Wilfrid et ne bloque que A4."
 }
