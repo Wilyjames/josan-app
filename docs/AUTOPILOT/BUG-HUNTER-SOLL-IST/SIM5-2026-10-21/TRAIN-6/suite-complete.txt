@@ -3,20 +3,39 @@ SIM5 · TRAIN 6 · SUITE COMPLÈTE SOUS SERRURE — PREUVE
 Session de vérification (claude.ai/code/session_017Cp6E7vJLCpQsCMrS1g6WL)
 Rédigée le 2026-10-23, heures en UTC.
 
-TÊTE MESURÉE (celle que porte cette preuve)
--------------------------------------------
-  9c068b624e94c9fa94dbc3c1672728d96cd36447  (train6-compo)
-  « VT2609 · mise à jour DÉLIBÉRÉE des oracles intermédiaires par leur outil »
+TÊTE DE POSE (celle que cette preuve couvre, passage le plus récent)
+--------------------------------------------------------------------
+  3be65483b  (train6-compo) — TÊTE CANDIDATE À LA POSE DU TRAIN 6
   Arbre propre au départ : git status --porcelain → 0 ligne.
   SERRURE : grep -c setup-netzsperre vite.config.js → 1  (jamais touchée)
+  Suite ENTIÈRE rejouée sur elle : 0 ROUGE, 37 882 verts aux 4 shards.
+  Détail au chapitre « PASSAGE DE POSE SUR 3be65483b » ci-dessous.
+
+  Ce que porte la tête de pose en plus de 9c068b624 : la régénération outillée
+  des deux artefacts hors chaîne (3fb16f77e) et les deux versions de ce document
+  (0247362a5, 3be65483b). AUCUNE source, AUCUN test, AUCUN oracle.
+
+  AVERTISSEMENT DE LECTURE, parce qu'il n'y a pas d'autre façon honnête de le
+  dire : le commit qui ajoute CE paragraphe à la preuve ne peut pas être couvert
+  par la suite qu'il décrit — un document de preuve ne peut pas s'attester
+  lui-même. Ce commit ne touche QUE ce fichier .txt ; l'arbre de code et
+  d'artefacts qu'il publie est identique à celui de 3be65483b, mesurable en une
+  commande : git diff --stat 3be65483b <tête> → une seule ligne, ce fichier.
+
+TÊTE DU PASSAGE DE RÉFÉRENCE
+----------------------------
+  9c068b624e94c9fa94dbc3c1672728d96cd36447  (train6-compo)
+  « VT2609 · mise à jour DÉLIBÉRÉE des oracles intermédiaires par leur outil »
+  Arbre propre au départ, serrure=1.
 
   Cette tête N'EST PAS celle du mandat initial (faffcf2a2). La coordination SIM5
   l'a corrigée DEUX FOIS pendant le travail (détail en INCIDENTS 1 et 2) :
-      faffcf2a2  →  422a67459  →  9c068b624
+      faffcf2a2  →  422a67459  →  9c068b624  →  (régénération)  →  3be65483b
   Le premier passage, joué intégralement sur faffcf2a2, est conservé plus bas
   (PREMIER PASSAGE) : c'est lui qui a attrapé le vrai rouge k1676.
 
-ORDRE STRICT §13.1 — PASSAGE DE RÉFÉRENCE SUR 9c068b624
+ORDRE STRICT §13.1 — PASSAGE DE RÉFÉRENCE SUR 9c068b624 (le premier des deux
+passages verts ; celui qui couvre la POSE est le PASSAGE DE POSE, plus bas)
 -------------------------------------------------------
 début 17:47:19Z · fin 19:03:22Z · TZ=Europe/Berlin
 
@@ -94,6 +113,61 @@ THERMOMÈTRE
      (à blanc 439 de plus, écartés 1394, fautifs 1568, fautes de schéma 0,
       fautes d'ordre 0, sur 28 jours ; trois plus gros obstacles : aucune
       recette 14j/965, essai interdit sans ancre 13j/539, basis fautif 9j/68)
+
+=====================================================================
+PASSAGE DE POSE SUR 3be65483b — LA PREUVE QUI COUVRE LA POSE
+=====================================================================
+Rejoué à la demande de la coordination SIM5 (19:16Z) : c'est cette preuve qui
+couvre la POSE du train 6, 3be65483b étant la tête candidate. Même protocole
+§13.1, départ arbre propre, serrure=1.
+début 19:16:30Z · fin 20:31:09Z · TZ=Europe/Berlin
+
+a. gate-sweep (AVANT kontrollen)        19:16:30Z  rc=0   1 fichier, 38/38
+b. kontrollen AU POINT FIXE             19:16:57Z
+     passe 1  rc=0  empreinte fab90be24ded3600…10c17db
+     passe 2  rc=0  empreinte fab90be24ded3600…10c17db
+     POINT FIXE APRÈS 2 PASSES — même compte et MÊME EMPREINTE qu'aux deux
+     passages précédents : trois mesures concordantes, la non-idempotence R38
+     se referme en deux passes sur cette lignée.
+c. la chaîne, 11 commandes              19:17:03Z  11/11 à rc=0
+     (liens ×4, profil-tage, joubar, ecran/leseplan, leser-anker ×3,
+      leser-anker-poser ; aucune sentinelle 502/513 n'a mordu)
+d. les deux portes                      19:18:35Z  rc=0 / rc=0
+e. banc LAUF-4 (13 fichiers)            19:18:41Z  rc=0   192 verts / 192
+f. netzsperre                           19:20:52Z  rc=0   5 verts / 5
+g. npm run build                        19:20:56Z  rc=0
+     BUNDLE : dist/assets/index-bew_vkZh.js — LE MÊME qu'au passage de
+     référence, ce qui était attendu : la régénération n'a touché aucune source.
+h. les 4 shards (--maxWorkers=1) :
+     shard 1/4  début 19:21:02Z  rc=0   9006 verts, 0 rouge, 2 sautés
+                                        (730 fichiers verts, 1 sauté)
+     shard 2/4  début 19:39:35Z  rc=0   9523 verts, 0 rouge, 2 sautés (731)
+     shard 3/4  début 19:55:09Z  rc=0   9569 verts, 0 rouge, 4 sautés (731)
+     shard 4/4  début 20:14:22Z  rc=0   9784 verts, 0 rouge, 2 sautés (731)
+
+TOTAUX DU PASSAGE DE POSE
+     VERTS   37 882        ROUGES   0        SAUTÉS   10
+     fichiers de test 2 923 verts, 1 sauté. Les 4 shards à rc=0.
+     Chiffre pour chiffre identique au passage de référence sur 9c068b624 :
+     deux suites entières, deux têtes, le même résultat. Aucun test modifié,
+     désactivé ni sauté, aucun rouge contourné.
+
+CE QUE CE PASSAGE A PROUVÉ EN PLUS — LA DÉRIVE EST BIEN REFERMÉE
+     C'est le contrôle qui donne son intérêt au rejeu. Au passage de référence,
+     la suite réécrivait WORTLAUT-ABDECKUNG.md avec 3+/3− et flex-zeilen.json
+     avec 2+/2−, DONT DES CHIFFRES DE FOND (n°190 2→3, n°377 9→10,
+     gelesene 222→225). Après la régénération outillée, la même suite ne les
+     réécrit plus qu'avec 1+/1− CHACUN, et le diff ne porte QUE l'horodatage :
+       -Compile le 2026-10-23 21:11.      +Compile le 2026-10-23 22:03.
+       -"erzeugtAm": "…T19:11:53.771Z",   +"erzeugtAm": "…T19:37:12.894Z",
+     Les chiffres de fond (190 : 3, 377 : 10, gelesene : 225) NE BOUGENT PLUS.
+     La régénération n'a donc pas déplacé la dérive, elle l'a close : ces deux
+     artefacts étaient réellement périmés, et ils sont maintenant à jour de leur
+     tête. Les 10 tables de la chaîne sont dans le même état (1+/1−, 2+/2− pour
+     JOUBAR : horodatages seuls).
+     Cette réécriture d'horodatage N'A PAS ÉTÉ COMMITTÉE — elle ne porte aucune
+     vérité et l'arbre a été remis propre (git checkout --), afin que 3be65483b
+     reste la tête exacte que cette preuve atteste.
 
 =====================================================================
 PREMIER PASSAGE — SUR LA TÊTE DU MANDAT INITIAL faffcf2a2
