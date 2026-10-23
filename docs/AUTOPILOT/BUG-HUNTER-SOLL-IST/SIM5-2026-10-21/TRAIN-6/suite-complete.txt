@@ -200,9 +200,30 @@ INCIDENTS, DANS L'ORDRE OÙ ILS SONT TOMBÉS
      src/diagnose/flex-zeilen.json
         2+/2− : horodatage + « gelesene » 222→225.
    Les deux derniers portent un écart de FOND et non de seul horodatage ; je les
-   signale sans les trancher, parce que leur propriétaire n'est pas cette session
-   de vérification et qu'un artefact n'est cohérent qu'à la tête depuis laquelle
-   il a été engendré.
+   ai signalés sans les trancher, parce que leur propriétaire n'est pas cette
+   session de vérification et qu'un artefact n'est cohérent qu'à la tête depuis
+   laquelle il a été engendré.
+   SUITE DONNÉE (ordre de Wilfrid, 21:10Z) : les DEUX artefacts de fond ont été
+   RÉGÉNÉRÉS PAR LEUR OUTIL sur cette tête, jamais à la main, et committés
+   (3fb16f77e) :
+     docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md
+        outil : node scripts/v10/loi/wortlaut-abdeckung.mjs — rc=0
+        (534 entrées, 3 sans preuve, 133 par revendication de Revier seule,
+         1 module sans loi : tutorial-integriert)
+        écarts de fond : n°190 « LE PRÜFUNGSSCHEIN FERME PAR FONCTION »
+        2 → 3 citations de code ; n°377 « LES KW 41 ET 42 » 9 → 10.
+     src/diagnose/flex-zeilen.json
+        outil : le balayage src/__tests__/flex-zeilen.sweep.test.js, qui
+        régénère son propre registre — rc=0, 14/14
+        écart de fond : « gelesene » 222 → 225.
+     Les chiffres obtenus sont EXACTEMENT ceux que la suite complète avait
+     relevés : l'écart est donc reproductible et non du bruit de machine.
+     Lecteurs rejoués après régénération, tous verts : v10.loi.test.js,
+     messung-wortlaut-8-rueckzahlung.test.js, flex-zeilen.sweep.test.js —
+     3 fichiers, 26 verts / 26.
+   Les deux autres (k3-datencenter-messung.json, VT10F/WELT-DUMP.json) restent
+   NON committés : durées de charge et UUID tirés au hasard, sans valeur de
+   vérité hors de leur course.
 
 6. AUCUN TIMEOUT, AUCUN ROUGE ISOLÉ SOUS CHARGE sur le passage de référence :
    la clause §5 « rejoue ce fichier seul » n'a pas eu à s'appliquer, les 4 shards
@@ -218,5 +239,7 @@ chaîne (étape c), jamais à la main — 13+/13− au total :
   JOUBAR-TABELLE.json, LESEPLAN-P5.json, LIENS-LAUF-4.json, LIENS-PLAN.json,
   PORTES-TABLES-LAUF-4.json, PROFIL-TAGE.json
 Aucune source, aucun test, aucun oracle, aucun réglage de serrure.
+Puis, sur ordre de Wilfrid (commit 3fb16f77e) : WORTLAUT-ABDECKUNG.md et
+src/diagnose/flex-zeilen.json, régénérés par leur outil (incident 5).
 
 PRODUCTION : au guichet, sur l'ordre de Wilfrid seul.
