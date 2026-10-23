@@ -4121,6 +4121,22 @@ Chemin : `docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/ist/a17-sur-pieces-
 
 **Ce que le train 2 met en ligne :** les trois droits de Wilfrid (QM lit Urlaub ; QM → Tankanfragen encore sans la file, O1 train 3 ; Einsatzleiter lit Stammdaten, ecriture refusee, motif muet → O1), le Wochenplan qui ne perd plus une saisie sans un mot, le retour deja decide dit a l Einsatzleitung (banc), les ecritures muettes qui ne tiennent plus leur cle, l ecriture de semaine allegee (plan_woche en une requete, 1 984 ms a l ecran du staging), la serrure reseau des bancs, les artefacts LAUF 4 au niveau des droits. **Restes connus, routes :** refus muet des Stammdaten (O1), file Tank du QM (O1, train 3), RES-MUET a exercer a l ecran (S1-planung, au prochain creneau), ÜZ sans instance (Lohn cree une journee > 8 h), A17 Lohnkosten a 0,00 € sur le staging (Lohn rapproche ; zero reel = bloquant pour le train 3). Les lignes de mesure rejouent leurs chapitres sur la tete posee ; recharger une fois (Service Worker, 4 min).
 
+## 23.10, 02 h 24 UTC (réel) — Fahrgemeinschaft : prête
+
+Préparation faite sans connexion, sur instruction du coordinateur (3e au
+relais normal, après Material puis Fuhrpark) : `BUILD_ATTENDU` mis à jour
+à `index-6_SYAMZ3.js` (conforme à « POSE FAITE », `0c81b6260`) ; les 6
+scripts du train (`kap13-explore.mjs`, `fg-approfondi.mjs`,
+`fg-balayage-ecrans.mjs`, `fg-balayage-menu.mjs`,
+`fg-fahrzeuge-reprise.mjs`, `fg-s064-reprise.mjs`) relus et vérifiés
+`node --check` OK, aucun ne code en dur l'ancien build ; `b178a247c` relu
+pour le reste à rejouer : S064 (confirmer un vrai besoin de covoiturage,
+Baustelle B / 2026-11-03) puis S065 (créer le trajet B : Cem Muster/M03
+conducteur, Daria Muster/M04 passagère, véhicule SIM5-VB, Baustelle
+« Musterstadt B - imprévus », 2026-11-03), les deux toujours bloqués par
+S028 (chapitre 6) à ce stade — reconfirmé NOT_RUN sur M01-M05 à 02h06 UTC.
+Aucune connexion ouverte. **Fahrgemeinschaft : prête**, j'attends que le
+tour me soit ouvert.
 ## 23.10, 02 h 25 UTC (réel) — Fuhrpark : prêt
 
 Préparation faite sur consigne du coordinateur (2e au relais normal, juste
@@ -4491,3 +4507,38 @@ Sur demande du coordinateur, pour la pose du train 4 :
 unique horodaté), modifier son montant, puis l'annuler (supprimer →
 Papierkorb, réversible par Rückweg si jamais nécessaire). `node --check`
 OK, aucune connexion tentée ce tour. Toujours 6e au relais.
+## 23.10, 03 h 33 UTC (réel) — Fahrgemeinschaft : créneau rendu
+
+Tour ouvert par le coordinateur après rendu de Fuhrpark (`bd85f2a08`),
+vérifié par git avant toute action. UNE SEULE connexion
+(`p-rolle-fahrgemeinschaft`, 03 h 33:23 à 03 h 33:32 UTC réel, via
+`scripts/sim5/kap13-explore.mjs`).
+
+- **`build_servi` = `index-6_SYAMZ3.js`, CONFORME** à la pose du train 2.
+- **S028 (chapitre 6) revérifié NOT_RUN** sur M01-M05 juste avant
+  connexion (`origin/sim5/kap-06-planung#e580aa7b1`) : **S065 (création du
+  trajet B) délibérément NON JOUÉ** ce tour, seul **S064 (reconfirmation
+  en lecture seule) joué**.
+- Écran Vorschläge : 0 proposition, `baustelle_wahl_texte` = « — an
+  diesem Tag niemand zu zweit — ». Écran Fahrten : 0 trajet existant.
+  **Reconfirmé : aucun besoin de covoiturage détectable tant qu'aucun
+  salarié n'est affecté à une Baustelle (S028)**, même constat que le
+  créneau précédent (`b178a247c`, 22.10 20h16) mais sur le nouveau build
+  post-pose du train 2.
+- **Aucune écriture tentée.**
+- **Bug trouvé et corrigé sur-le-champ** (hors écriture, lecture seule) :
+  le filtre personnes (CONSIGNES-SIM5.md §7) de `kap13-explore.mjs`
+  s'appliquait à tort aussi aux options Fahrzeug (qui ne sont pas des
+  données personnelles), masquant les noms de véhicules réels (SIM5-VA/
+  VB/VC etc.) nécessaires pour S065. Corrigé (le filtre ne porte plus que
+  sur le sélecteur Fahrer), `node --check` OK. Pas rejoué ce tour (pas
+  nécessaire, sert au prochain tour où S028 sera PASS).
+- Captures `evidence/S064/vorschlaege-etat-initial.png` et
+  `evidence/S065/fahrten-etat-initial.png` relues manuellement : aucune
+  donnée personnelle visible.
+
+Preuve complète : `evidence/kap13-explore-resultat.json`,
+`BLANCS.jsonl#BLANC-TRAINFG-chap13-005-tour3-build6SYAMZ3`. Déconnexion
+écrite (fermée par le script), aucun navigateur résiduel.
+
+**Fahrgemeinschaft : créneau rendu.**

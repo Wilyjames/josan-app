@@ -76,8 +76,11 @@ async function main() {
       // jamais la liste entiere d'un selecteur qui porte des fiches reelles
       // du staging partage (incident trouve et corrige le 22.10, cf.
       // INCIDENT-TRAINFG-* dans BLANCS.jsonl).
-      const JEU = new Set(["Alice Muster", "Benoit Muster", "Cem Muster", "Daria Muster", "Elena Beispiel", "— Fahrer —", "— Fahrzeug —", "Privatauto"]);
-      async function josanWahlOptions(labelTexteExact) {
+      // Les vehicules (Fuhrpark) ne sont pas des personnes : le filtre §7
+      // ne les concerne pas, seul le selecteur Fahrer porte des fiches de
+      // personnes reelles du staging partage.
+      const JEU_PERSONNES = new Set(["Alice Muster", "Benoit Muster", "Cem Muster", "Daria Muster", "Elena Beispiel", "— Fahrer —"]);
+      async function josanWahlOptions(labelTexteExact, { filtrerPersonnes } = {}) {
         const label = c.page.locator("label", { hasText: labelTexteExact }).filter({ has: c.page.locator(".jw-knopf") }).first();
         const n = await label.count();
         if (!n) return { trouve: false };
@@ -87,10 +90,11 @@ async function main() {
         const toutes = await c.page.locator(".jw-blatt.jw-schwebt, .jw-blatt").first().locator("button.jw-zeile").evaluateAll(
           (els) => els.map((e) => ({ texte: e.querySelector(".jw-zeile-t")?.textContent?.trim(), valeur: e.getAttribute("data-wert"), gesperre: e.disabled })));
         await c.page.keyboard.press("Escape").catch(() => {});
-        const filtre = toutes.filter((o) => JEU.has(o.texte));
+        if (!filtrerPersonnes) return { trouve: true, total_options: toutes.length, options: toutes };
+        const filtre = toutes.filter((o) => JEU_PERSONNES.has(o.texte));
         return { trouve: true, total_options: toutes.length, options: filtre };
       }
-      out.fahrer_options = await josanWahlOptions("Fahrer").catch((e) => ({ trouve: false, erreur: e.message }));
+      out.fahrer_options = await josanWahlOptions("Fahrer", { filtrerPersonnes: true }).catch((e) => ({ trouve: false, erreur: e.message }));
       out.fahrzeuge_options = await josanWahlOptions("Fahrzeug").catch((e) => ({ trouve: false, erreur: e.message }));
       out.baustelle_datalist = await c.page.evaluate(() => {
         const dl = document.getElementById("fg-baustellen");
