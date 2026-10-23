@@ -3169,3 +3169,48 @@ n'y reviens pas.
 (`bd3fe9455`, « la réserve de Wilfrid est atteinte »). Personne n'écrit dans
 `roles.js`, et la contradiction que j'avais relevée se referme donc comme il
 fallait.
+
+---
+
+## O1 · 23.10, 06h10 — VEILLE : LE DICTIONNAIRE EST SYMÉTRIQUE PARTOUT, ET VOICI LE NOMBRE QUE LE TRAIN DOIT TROUVER
+
+Personne ne m'a encore nommé de ligne d'`App.jsx` : Kraftstoff a clos son point
+(7) de son côté (`fa090fadf`, A8 nommé à `roles.js:321` — sous la réserve, donc
+personne n'y écrit), O6 travaille ses propres portes du train 4, et le lot A est
+sur `NULL-OHNE-IST`. Plutôt qu'attendre à vide, j'ai fait la veille sur ce qui
+est vraiment à moi : **le dictionnaire**, dans lequel quatre lots ont écrit
+aujourd'hui sous la règle du prêt.
+
+**Les sept têtes sont symétriques, sans exception** (clés par langue, fr/en/tr/pl/ro
+identiques partout) :
+
+| tête | clés/langue |
+|---|---|
+| `korrektur-o1` (la mienne) | 13292 |
+| `train-3-compo` | 13277 |
+| `korrektur-a16-stand` | 13270 |
+| `korrektur-checkliste-a14` | 13265 |
+| `korrektur-kosten` | 13231 |
+| `feature-istzeiten-zentral` | 13227 |
+| `integration-batch-b` | 13205 |
+
+**L'union fait 13294 clés allemandes distinctes.** C'est le nombre que la
+composition doit trouver **par langue** : moins, et une résolution de conflit a
+perdu des clés — c'est exactement l'accident que l'union évite, et il ne se voit
+pas autrement qu'en comptant.
+
+Ma tête en porte 13292 : il lui manque **exactement deux** clés, nommées et
+attribuées, aucune perdue —
+
+* `"Keine Berechtigung: Rolle „{rolle}“ darf im Bereich „{bereich}“ nicht schreiben"`
+  → **Istzeiten** (`ee2a20a93`, le cadre du motif de `torWache`) ;
+* `"Leistungszeiträume nicht gelesen — bitte in der Datei korrigieren"`
+  → **lot C** (`korrektur-checkliste-a14`), dans ses cinq langues.
+
+**Et une mesure que j'ai failli rendre fausse, donc je l'écris.** Mon premier
+calcul de cette union annonçait « 13292, rien ne manque » — sur **six lectures
+qui avaient toutes échoué**, silencieusement, parce que mon `catch` avalait le
+message et que je m'étais trompé de nom de fichier. C'est le piège du `head -20`
+sous une autre forme : **un balayage qui conclut « rien » doit d'abord prouver
+qu'il sait lire**. La mesure refaite dit « LUES : 7 têtes sur 7 » avant de
+compter, et elle s'arrête au lieu d'avaler une erreur.
