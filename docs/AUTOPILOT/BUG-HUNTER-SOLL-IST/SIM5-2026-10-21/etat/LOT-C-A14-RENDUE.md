@@ -387,3 +387,69 @@ propriétaire que moi, et c'est à la coordination de trancher : soit cette
 réassignation est actée, soit ma fiche doit passer par K4. Je ne peux pas
 lever cette contradiction moi-même — et je préfère vous la signaler maintenant
 qu'après une fusion.
+
+---
+
+## lot C : fiche dispoSenden rendue (23.10)
+
+`chatRepository.dispoSenden` posée à `scripts/v10/lauf4/kontrollen.mjs:1974`,
+relevée à la source sur `001337a8b` fusionné. Mesuré sur un balayage FRAIS
+(`balayen()`, rien écrit sur le disque) :
+
+- **sans la fiche** : `fehlendeFakten: ["chatRepository.dispoSenden"]`
+- **avec la fiche** : `fehlendeFakten: []`, **16 jours / 3233 gestes**, dont 7
+  pour cette porte
+- balayage frais : **684 portes / 522 écrivantes**, `dispoSenden` en **1011**,
+  `schreibend: true`, les sept verts d'O6 exacts au mot près
+
+**La chaîne est débloquée.** Aucun artefact poussé.
+
+Deux corrections au relevé, mesurées à la source et consignées dans le
+`zweifel` de la fiche : `AUDIT 1199` et `CAS 1198` sont le
+`faden_wieder_geoeffnet` de `reaktivieren` (la porte s'arrête à 1118 ; le vrai
+audit est `nachricht_gesendet` l.360), et `DOUBLE CLICK 1089` est une garde de
+droit (la vraie garde du second clic est la clé d'envoi posée par l'écran,
+`DispoChatFaeden.jsx:319`, consommée en 671-672 et 341-342). Ce sont des
+écarts du DÉCOUPAGE du balayage, pas de la fiche, et ils ne contredisent aucun
+banc.
+
+Un écart nommé, pas corrigé (`chat/` n'est pas au lot C) : **aucun `sSeriell`
+dans tout `src/modules/chat/repository.js`** (0 occurrence) — le chemin KV lit
+la liste entière puis la réécrit (`sGet` 338, `sSet` 345), donc deux envois
+simultanés y perdraient un message. Le chemin table n'a pas ce trou.
+
+### Ce qui reste rouge, et pour qui
+
+Six rouges `lauf4`, une seule cause : **trois artefacts posés en retard.**
+
+- `src/diagnose/gate-sweep.json` : 674 posées contre 684 mesurées (il place
+  encore la porte en 1007).
+- `drehbuch/*.kontrolle.json` : sept jours diffèrent du générateur.
+- `LIENS-LAUF-4.json` : `liens.mjs` dit lui-même « ROUGE · 6 porte(s) du relevé
+  que le Gate Sweep posé ne porte pas ».
+
+Je les ai régénérés pour mesurer puis restaurés, parce que la consigne est de
+ne pousser aucun artefact. Mais `kontrollen ①/③/⑦`, `leser-anker-poser ⑬` et
+`liens ⑦/⑧` exigent que ces fichiers ÉGALENT la sortie du générateur : les deux
+consignes ne peuvent pas être vraies ensemble. À trancher par la coordination
+— K4 est l'écrivain déclaré (`LANCEMENT-CLOUD-LAUF-4.md:97`).
+
+Et une question que je ne tranche pas : **aucun script de `scripts/v10/` n'écrit
+`src/diagnose/gate-sweep.json`** ; `gate-sweep.mjs` n'imprime qu'un résumé. Qui
+le régénère ?
+
+### Question des artefacts : TRANCHÉE par la coordination (23.10, 01 h 06)
+
+« Les 6 rouges de `liens.mjs` (portes absentes du Gate Sweep) viennent
+d'artefacts périmés. C'est la passe unique de la chaîne, que je joue au train,
+qui les régénère. Ne les régénère pas pour les pousser, ne passe pas plus de
+temps dessus. »
+
+Donc : la tension que j'avais nommée (bancs exigeant que les artefacts égalent
+le générateur / consigne de ne rien pousser) est résolue par la passe de train,
+et non par les lots. Les six rouges `kontrollen ①/③/⑦`, `leser-anker-poser ⑬`
+et `liens ⑦/⑧` ne sont PAS à corriger ici. Rien n'est régénéré ni poussé sur
+cette branche. Question close.
+
+Ma question sur l'écrivain de `src/diagnose/gate-sweep.json` tombe avec elle :
+c'est la passe unique du train qui l'écrit.
