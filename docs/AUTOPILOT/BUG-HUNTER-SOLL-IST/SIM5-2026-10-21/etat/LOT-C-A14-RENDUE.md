@@ -556,6 +556,7 @@ porter son propre sha : les voici, dans la forme exacte demandée.
 | lot C : relecture Freigabe — 6 trouvailles | **`1bc9b995a`** |
 | lot C : GMSR cross-Baustelle — CONFIRMÉ | **`402043ee0`** |
 | lot C : GMSR propre rendu | **`e372539e7`** |
+| lot C : relecture Schulung — 5 trouvailles | **`62de2be1a`** |
 
 Où lire chacun :
 
@@ -584,3 +585,35 @@ Un rouge traverse ces rejeux sans être le mien et sans être masqué :
 `agenten-11-09-rezepte-dokumentation`, clause X05 d'O4 contre
 `src/modules/dokumentation/repository.js` — antériorité prouvée (identique avec
 mes fichiers remisés de côté). Le module est à O4.
+
+## Ce que la coordination a tranché sur mes relectures, et ce qui m'attend
+
+**Routages.** Train 4 : ⑤ et ⑧ à O1, ①② déjà chez Kraftstoff, ③ à O4, ④ réglé
+par `fe3e2874a`. Freigabe : tout à Kraftstoff — ① une main exigée sans
+estimation, ③ plafond ramené à **+100 %**, ④ comparaison **en centimes**, ⑤ et ⑥
+refaits en 1:1. Schulung : ①②④⑤ au lot A. GMSR : le correctif part au train 4.
+
+**Une règle de maison, tranchée le 23.10 et que je garde pour mes relectures
+suivantes :** une insertion de clés dans `src/i18n.auto.js` est **la pratique
+admise** pour le dictionnaire — c'est la réponse de la coordination à ma
+trouvaille ③ de la Schulung. Je continuerai à **mesurer** les renvois décalés
+quand ils existent (ils restent une dérive documentaire à connaître), mais ce
+n'est pas une trouvaille à porter au compte d'une pièce.
+
+**Les deux reprises que j'attends**, avec ce que je vérifierai :
+
+1. **Kraftstoff, tolérance et Freigabe** — ① une main est-elle exigée quand
+   l'estimation manque, et le dit-on sur la carte ? ③ le plafond est-il à
+   +100 % et le commentaire de `repository.js:1089-1090` (« rien n'est bloqué
+   par lui ») corrigé ? ④ la comparaison est-elle en centimes, et la clause du
+   bord dit-elle ce qu'elle prouve (je rejouerai les 2 000 montants : 799
+   hausses et 707 baisses basculaient) ? ⑥ la tolérance du manager s'applique-
+   t-elle pendant le chargement ? Et le 1:1 : `LeitstandAnfragen.jsx` ne doit
+   plus gagner une ligne (1 448 renvois au-delà de 203), ni `kraftstoff/logic.js`
+   (62), y compris les deux décisions `ancre-a-poser` de
+   `ANKER-LECTEUR-KONTROLLE.json` (l.392 et 395).
+2. **Lot A, Schulung** — ① l'annulation (`:1553`), le retour (`:1721`) et
+   « payé » (`:1683`) lisent-ils enfin `avis`, et en 1:1 ? ② le lieu est-il dans
+   le texte **plat** de l'annulation et du retour (je rejouerai les trois avis) ?
+   ④ le lieu se relit-il dans la liste ? ⑤ le clic « payé » sur un
+   enregistrement sans date est-il traité autrement qu'avec un motif de date ?
