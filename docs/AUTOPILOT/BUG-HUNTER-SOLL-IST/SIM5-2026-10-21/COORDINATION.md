@@ -3409,3 +3409,52 @@ déjà payée au `:2463`.
 **Aucune clause de mon banc ne gèle ce défaut** : la clause ④ vérifie que le
 constat **porte** le thème (ce qu'une réparation utilisera), jamais que la vue
 le perd. Le jour où O3 répare, le banc reste vert.
+
+
+## O1 — styles.js refait en 1:1 · A16 : la mesure contredit le relais · ⑥⑦ posés (23.10, 06 h 00)
+
+**⑤ VRAI, et c'était ma faute.** `afd66bc1a` ajoutait **2 lignes** à
+`src/styles.js` (`2  0` au numstat) : une **insertion**, là où la règle de ce
+fichier est *remplacer, jamais insérer*. Dégât mesuré : **394** citations
+`styles.js:<n>` dans le dépôt, dont **13 lignes distinctes (35 citations)**
+après le point d'insertion. `styles.js:19399`, cité **14 fois**, désignait
+`.jw-wert{…}` et désignait depuis un `:focus-visible`.
+
+Refait **en 1:1** : la règle `.qmu-rest-s` rejoint la **fin de la ligne**
+`.qmu-rest-t` (16079) — la forme de la maison, **65 précédents** dans ce même
+fichier (`:137`, `:146`, `:151`) — et les deux lignes insérées disparaissent
+(`1  3` au numstat). Vérifications, toutes faites :
+
+* **21319** lignes avant `afd66bc1a`, **21319** maintenant ;
+* les **13** lignes citées rendent, une par une, **exactement** ce qu'elles
+  rendaient avant `afd66bc1a` (y compris 19399 → `.jw-wert`) ;
+* gabarit : `css.length` **1435560 → 1435558** — les deux sauts de ligne
+  retirés, rien d'autre ; `.qmu-rest-s` et `.qmu-rest-t` toujours dans le CSS ;
+* **zéro** accent grave, **zéro** `${` dans la ligne écrite ;
+* bancs voisins : `qm3` **17/17**, mon banc Nachfassen **14/14**.
+
+**⑧ FAUX sur ma base — et je le prouve au lieu de le refaire.**
+`BestaetigungsStand` est importé à `App.jsx:409` et **monté à `App.jsx:5766`**,
+dans la branche `view==="unbest"`, au-dessus du board, sous la même garde
+`week?`. Et `37d0a8c56` n'est pas « seulement 5731 » : c'est une **fusion**,
+dont le diff combiné porte **deux** zones — `@@@ -406,7` (l'import) et
+`@@@ -5763,8` (le montage) — pour `3  3` sur App.jsx, donc trois lignes
+**remplacées** par trois. Preuve au rendu : `sim5-a16-stand-der-ganzen-woche`
+**7/7** et `sim5-a16-bureau-…` **20/20**, clause ⑬ de câblage comprise. Il n'y
+a rien à monter : c'est monté. (`5731` est le montage de `QmUebersicht`, posé
+par `afd66bc1a` — deux gestes voisins, pas le même.)
+
+**⑥⑦ posés, avec la preuve qu'ils savent rougir.** Deux clauses neuves :
+⑫ sépare les **trois** états — `null` = *pas lu* (phrase d'attente), `[]` = *lu
+et vide*, *lu mais rien d'ouvert* = le même vide (le fait est le même) — et
+vérifie que la phrase du vide **nomme son propre bord** : `useLeitstand`
+n'expose que `laedt`, donc cet écran **ne peut pas** séparer « liste vide » de
+« la source ne répond pas », et il le **dit** au lieu de trancher à la place du
+lecteur. ⑬ épingle le second clic : le verrou porte sur l'**identifiant** de la
+demande (`disabled={laeuft === String(a.id)}`), jamais sur un drapeau global
+qui aurait éteint les boutons des **autres** demandes.
+**Preuve de rouge** : en confondant `null` et `[]`, et en passant le verrou à
+`disabled={!!laeuft}`, les deux clauses tombent — **et elles seules** (les 12
+autres restent vertes). Défauts retirés, **14/14**.
+
+Gate sweep : **4267 grün · rot 0 · ohne 3257 · ohneTor 68** — inchangé.
