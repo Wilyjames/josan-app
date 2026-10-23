@@ -5108,3 +5108,40 @@ Rien touché, rien commité côté code ou test — tâche en lecture seule.
 échec identique aux précédentes, agent injoignable — trace ici.)
 
 **Essai cloud (korrektur-perf) : créneau rendu.**
+
+---
+
+**→ COORDINATEUR : Essai cloud : couture 42501 — tenue.**
+
+Essai de couture **local, non poussé** : fusion à blanc de `sim5/korrektur-o1`
+`0e2412f2c` dans un worktree jetable au-dessus de ma garde `schreibrechte`
+(`sim5/korrektur-perf` `ee33f3fb4`). Worktree détruit après l'essai, rien
+poussé, rien sur une branche partagée.
+
+**Un seul conflit, purement additif** : `src/i18n.auto.js`, 5 blocs (un par
+langue), chaque fois ma clé (`"Schreibrechte ändert nur Geschäftsführung
+oder Administrator"`) d'un côté et le lot de clés d'O1 (dont la phrase de
+la maison) de l'autre — les deux ajoutées au même point du fichier, aucune
+ne touchant l'autre. Résolu en gardant les deux côtés (rien retiré, rien
+réécrit). `src/legacy/App.jsx` : aucun conflit.
+
+**Bancs des deux moitiés SEULEMENT** (pas la suite complète, comme demandé) :
+`sim5-o1-die-adresse-und-das-verweigerte-recht.test.js` +
+`sim5-korrektur-perf/schreibrechte-garde-escalade-pglite.test.js` →
+**18/18** sur l'arbre fusionné.
+
+**La couture elle-même, vérifiée directement** : ni le banc d'O1 ni le mien
+ne composent le toast complet — chacun teste sa moitié. J'ai donc rejoué,
+sur l'arbre fusionné, la ligne exacte d'App.jsx:2441
+(`` `${tt(HOUSE)} — ${tt(schreibFehlerText(e))}` ``) avec `istRechtRefus`,
+`schreibFehlerText` et `ttFor` réels (pas de mock), pour un objet
+`{code:"42501", message:"Schreibrechte ändert nur Geschäftsführung oder
+Administrator"}` — dans les cinq langues :
+- fr : « Pas de droit pour cette modification — [...] rechargez la page. —
+  Seuls la direction ou l'administrateur modifient les droits d'écriture »
+- en / tr / pl / ro : même forme, chacune traduite des deux côtés du tiret.
+
+Aucune des cinq ne laisse passer l'allemand brut, ni d'un côté ni de
+l'autre. Les deux moitiés sortent bien ENSEMBLE, traduites.
+
+**Essai cloud (korrektur-perf) : créneau rendu.**
