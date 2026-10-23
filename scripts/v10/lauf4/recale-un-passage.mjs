@@ -4,12 +4,23 @@
 // contexte ; ③ décalage du voisin remappé le plus proche, texte vérifié.
 // Les entrées exclues (écrites sur l'arbre d'aujourd'hui) ne sont pas lues.
 // Usage : node recale_un_passage.mjs <racine> <rel> <base-git> [cle-exclue...]
+//         [--citeur <rel-du-citeur>] [--nom <nom-cité>] [--essai]
+//  --citeur : le fichier qui cite (défaut : kontrollen.mjs).
+//  --nom    : le nom tel que le citeur l'écrit (défaut : <rel>), p. ex. le nom
+//             nu « planung.js » ; un préfixe de chemin écrit devant doit être un
+//             suffixe de <rel>, sinon la citation est celle d'un autre fichier.
+//  --essai  : calcule et dit le plan, n'écrit rien.
+//  Une plage « :N-M » recale ses deux bords ; « :84 » ne mord jamais « :845 ».
 import { readFileSync, writeFileSync } from "node:fs";
 import { execSync } from "node:child_process";
 import { join } from "node:path";
 
-const [R, REL, BASE, ...EXCLUS] = process.argv.slice(2);
-const MJS = join(R, "scripts/v10/lauf4/kontrollen.mjs");
+const ARGV = process.argv.slice(2), OPT = {};
+for (const k of ["--citeur", "--nom"]) { const i = ARGV.indexOf(k); if (i >= 0) { OPT[k] = ARGV[i + 1]; ARGV.splice(i, 2); } }
+const ESSAI = ARGV.includes("--essai"); if (ESSAI) ARGV.splice(ARGV.indexOf("--essai"), 1);
+const [R, REL, BASE, ...EXCLUS] = ARGV;
+const MJS = join(R, OPT["--citeur"] || "scripts/v10/lauf4/kontrollen.mjs");
+const NOM = OPT["--nom"] || REL;
 const alt = execSync(`git show ${BASE}:${REL}`, { cwd: R, maxBuffer: 1 << 26 }).toString().split("\n");
 const neu = readFileSync(join(R, REL), "utf8").split("\n");
 
@@ -24,7 +35,9 @@ for (const cle of EXCLUS) {
   s = s.slice(0, i) + `\u0000COFFRE${coffres.length - 1}\u0000` + s.slice(fin);
 }
 const quote = (x) => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-const cites = [...new Set(s.match(new RegExp(quote(REL) + ":\\d+", "g")) || [])].map((c) => Number(c.split(":").pop())).sort((a, b) => a - b);
+const CIT = new RegExp("(?<![\\w./-])((?:[\\w.-]+/)*)" + quote(NOM) + ":(\\d+)(?:([-–])(\\d+))?(?!\\d)", "g");
+const estLeMien = (pre) => { const plein = (pre + NOM).replace(/^(\.\.?\/)+/, ""); return REL === plein || REL.endsWith("/" + plein); };
+const cites = [...new Set([...s.matchAll(CIT)].filter((m) => estLeMien(m[1])).flatMap((m) => (m[4] ? [+m[2], +m[4]] : [+m[2]])))].sort((a, b) => a - b);
 
 const t = (src, i) => ((src[i] || "").trim());
 const ctx = (src, i) => [t(src, i - 2), t(src, i - 1), t(src, i)].join("\u0001");
@@ -63,12 +76,12 @@ for (const n of restes) {
 }
 // Application d'un coup : chaque cible posée est enveloppée de marqueurs,
 // donc jamais relue comme source par les remplacements suivants.
-let sorti = s;
-for (const [n, [cible, preuve]] of [...plan].sort((x, y) => y[0] - x[0])) {
-  sorti = sorti.split(`${REL}:${n}`).join(`${REL}:\u0000${cible}\u0000`);
-  console.log(`:${n} -> :${cible} (${preuve})`);
-}
-sorti = sorti.replace(new RegExp(quote(REL) + ":\u0000(\\d+)\u0000", "g"), `${REL}:$1`);
+// Un seul remplacement par expression : chaque nombre est lu sur l'état
+// d'origine, jamais sur une cible déjà posée.
+for (const [n, [cible, preuve]] of [...plan].sort((x, y) => y[0] - x[0])) console.log(`:${n} -> :${cible} (${preuve})`);
+const neuf = (n) => (plan.has(+n) ? plan.get(+n)[0] : n);
+let sorti = s.replace(CIT, (tout, pre, a, tiret, b) =>
+  (estLeMien(pre) ? `${pre}${NOM}:${neuf(a)}${b ? tiret + neuf(b) : ""}` : tout));
 for (let i = 0; i < coffres.length; i++) sorti = sorti.replace(`\u0000COFFRE${i}\u0000`, coffres[i]);
-writeFileSync(MJS, sorti);
+if (!ESSAI) writeFileSync(MJS, sorti);
 console.log(`${plan.size} remaps appliqués sur ${stales.length} périmées, ${cites.length} citations vues.`);
