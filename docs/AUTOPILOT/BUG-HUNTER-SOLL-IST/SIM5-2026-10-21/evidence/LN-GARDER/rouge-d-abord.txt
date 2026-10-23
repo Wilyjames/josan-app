@@ -1,0 +1,25 @@
+# LN GARDER — ROUGE D'ABORD, et le rouge est a sa place
+
+## 1er jet : deux cas de MESURE rouges par faute de MON instrument
+  × des qu'un releve est exploitable ...  -> `zeile.marke` vaut `null` quand il n'y a
+     rien a marquer ; `.not.toContain` sur une absence est une erreur d'instrument.
+  × ③ et la ligne FIGEE ...               -> `lnwVorbereiten` refuse « kein_muster »
+     sans un `lnwTyp` reconnu : le Kunde se LIT par `kundeEntscheidung`, il ne se
+     fabrique pas a la main.
+  Les deux corriges dans le banc, la maison non accusee.
+
+## 2e jet : LE ROUGE VOULU — les 7 cas de mesure VERTS, les 7 du module ABSENT rouges
+     × ④ un releve exploitable ARRIVE APRES le depot est compte, et son jour est nomme
+     × ⑤ un releve D'AVANT le depot ne compte pas : il etait deja dans la piece
+     × ⑥ un releve NON VALIDE ne compte pas — c'est `istEinsatz` qui juge, pas moi
+     × ⑦ un releve SANS DATE se dit a part, et ne se compte JAMAIS comme « arrive depuis »
+     × ⑧ sans piece deposee, il n'y a rien a dire — et le module se tait
+     × ⑨ un jour HORS de la periode de la piece ne la concerne pas
+     × ⑩ la phrase ne juge rien et ne change rien : elle dit l'etat et ce qu'on peut faire
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 7 passed (14)
+
+## APRES LA POSE (et les deux cas de garde ⑪ cinq langues / ⑫ invariant 1:1 ajoutes)
+ Test Files  1 passed (1)
+      Tests  16 passed (16)

@@ -315,5 +315,22 @@
     "voisins": "lohn + durchfuehrung + u5-4 : 206 fichiers, 2327 tests, tout vert. n°337 : 25/25 vert sur la base ET avec ma cle (mesure des deux cotes).",
     "non_joue": "la chaine complete (Gate Sweep, portes, kontrollen) — la chaine finale du train 3 tourne chez la coordination. Aucune classe CSS neuve : `hint`, celle du n°138.",
     "preuves": "fix/PROVENANCE-1A1.md, evidence/PROVENANCE-1A1/*, ROUTAGE.jsonl derniere ligne"
+  },
+  "ln_garder": {
+    "etape": "(6) « LN garder » — rendu pour le train 4",
+    "aucune_spec_ecrite": "« LN garder » n'apparait nulle part dans docs/ : instruction appliquee telle quelle, mesure d'abord sur a751e1457, puis rouge d'abord.",
+    "ce_qui_existait_deja": "la marque `geplant` et les heures du plan ; la correction par `istEinsatz` des qu'un releve est exploitable ; Wortlaut 514 (avertir, jamais refuser) ; Wortlaut 410/452 (le plan qui bouge apres le depot). 4 cas verts.",
+    "le_trou": "la maison PROMET a l'ecran « Sobald die Sakra die Ist-Zeiten bestaetigt hat, stehen sie im Nachweis. » — et pour une piece DEJA DEPOSEE la promesse ne tient pas : STAND_QUELLE ignore l'arrivee d'un releve (3 sources), et la ligne figee ne porte ni `geplant` ni `marke`. Le LN garde, mais en silence.",
+    "pose": {
+      "src/modules/ln/planzeitStand.js": "neuf, 141 l. — `istNachAblage` et `istNachAblageHinweis`, purs",
+      "src/modules/ln/components/IstNachAblageHinweis.jsx": "neuf, 37 l. — le rendu seul",
+      "src/modules/ln/components/LnwVorbereitung.jsx": "527 -> 527 : l.44 l'import, l.447 le composant, en fin de ligne existante",
+      "src/i18n.auto.js": "69027 -> 69047 : 4 cles x 5 langues, 13269 cles par langue"
+    },
+    "piece_la_plus_forte_du_1a1": "ANKER-LECTEUR-V3-TABLE.json stocke `\"lnw.planzeiten@...LnwVorbereitung.jsx:444\"` — l'ancre porte son NUMERO DE LIGNE dans sa cle. Inserer une ligne perime des entrees de table, en silence. Trouve en verifiant mon ancre neuve (qui, elle, n'est pas a enregistrer : le generateur dit « pas une porte »).",
+    "banc": "sim5-ln-garder-die-planzeiten-die-niemand-nachzog.test.js — 16/16 vert ; rouge d'abord 7 failed | 7 passed ; deux instruments a MOI corriges en route",
+    "voisins": "src/modules/ln au complet + n°337 : 65 fichiers, 1033 tests, tout vert",
+    "a_trancher_et_pas_a_moi": "une 4e source `ist` dans STAND_QUELLE (`src/lib/lnwStand.js`, 0 citation par ligne) serait le remede le plus propre, mais elle est hors de mon mandat et y verser un releve sans sa source ferait dire a l'ecran que le Wochenplan a change — ce serait FAUX.",
+    "preuves": "fix/LN-GARDER.md, evidence/LN-GARDER/*, ROUTAGE.jsonl derniere ligne"
   }
 }

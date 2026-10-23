@@ -41,7 +41,7 @@ import { frage } from "../../../lib/frage.js";
 import { kundeEntscheidung, LNW_TYP_LABEL, PERIODIZITAET_LABEL } from "../../../lib/kunden.js";
 // 08.10.2026 · Wortlaut 514 — `planzeitenHinweis` compose l'avertissement
 // avec le compte ; l'ancien `GEPLANT_HINWEIS` (un refus) n'existe plus.
-import { lnwVorbereiten, lnwEmpfaenger, planzeitenHinweis, datumDeutsch, UNTERSCHREITUNG_HINWEIS } from "../../../lib/lnw.js";
+import { lnwVorbereiten, lnwEmpfaenger, planzeitenHinweis, datumDeutsch, UNTERSCHREITUNG_HINWEIS } from "../../../lib/lnw.js"; import IstNachAblageHinweis from "./IstNachAblageHinweis.jsx"; // etape (6) « LN garder » — pose EN FIN DE LIGNE : ce fichier est cite 2731 fois par numero de ligne dans docs, rien ne doit se decaler
 // 01.10.2026 · décision 39 — le nombre tel que le formulaire l'écrit.
 import { zahlSchreiben } from "../../../lib/lnwMaterial.js";
 // Wortlaut 255 : les concernés d'un document ont UNE règle, celle du LN.
@@ -444,7 +444,7 @@ export default function LnwVorbereitung({
                     <p className="lnwv-warn-zeile" data-anker="lnw.planzeiten" data-testid="lnwv-geplant"
                       data-betroffen={v.zumKunden.betroffen}>
                       {planzeitenHinweis(v.zumKunden.betroffen, tt).lang}
-                    </p>}
+                    </p>}<IstNachAblageHinweis zeilen={v.zeilen} ist={ist} dokument={schon} />{/* etape (6) « LN garder » — a cote de la promesse du 514, et pour la meme raison EN FIN DE LIGNE */}
 
                   {/* DÉCISION 39 — L'ÉCART SE DIT AVANT L'ENVOI. Chaque ligne
                       porte les deux nombres et ce que le Nachweis imprime. Un

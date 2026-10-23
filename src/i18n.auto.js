@@ -13819,6 +13819,10 @@ export default {
     "Seit 96 Werkstunden ohne Antwort": "Sans réponse depuis 96 heures ouvrées",
     "Nachfassen (Erinnerung ohne Entscheidung)": "Relance (rappel sans décision)",
     "Istzeit fehlt — der Lohn rechnet auf dem Plan, nicht auf erfassten Zeiten.": "Istzeit manquante — le salaire est calculé sur le plan, pas sur des heures constatées.",
+    "Zeile der abgelegten Vorbereitung trägt Planzeiten, für die inzwischen eine Ist-Zeit vorliegt.": "ligne de la préparation déposée porte des heures du plan pour lesquelles une Istzeit est arrivée depuis.",
+    "Zeilen der abgelegten Vorbereitung tragen Planzeiten, für die inzwischen Ist-Zeiten vorliegen.": "lignes de la préparation déposée portent des heures du plan pour lesquelles des Istzeiten sont arrivées depuis.",
+    "Die abgelegte Vorbereitung behält ihre Planzeiten, bis sie auf den letzten Stand gebracht wird.": "La préparation déposée garde ses heures du plan jusqu'à ce qu'elle soit mise au dernier état.",
+    "Bei weiteren Ist-Zeiten ist nicht bekannt, wann sie erfasst wurden.": "Pour d'autres Istzeiten, on ne sait pas quand elles ont été saisies.",
   },
   "en": {
     "J-30 · J-7": "J-30 · J-7",
@@ -27618,6 +27622,10 @@ export default {
     "Seit 96 Werkstunden ohne Antwort": "No answer for 96 working hours",
     "Nachfassen (Erinnerung ohne Entscheidung)": "Follow-up (reminder without decision)",
     "Istzeit fehlt — der Lohn rechnet auf dem Plan, nicht auf erfassten Zeiten.": "Istzeit missing — pay is calculated on the plan, not on recorded hours.",
+    "Zeile der abgelegten Vorbereitung trägt Planzeiten, für die inzwischen eine Ist-Zeit vorliegt.": "line of the filed preparation carries planned times for which an Istzeit has since arrived.",
+    "Zeilen der abgelegten Vorbereitung tragen Planzeiten, für die inzwischen Ist-Zeiten vorliegen.": "lines of the filed preparation carry planned times for which Istzeiten have since arrived.",
+    "Die abgelegte Vorbereitung behält ihre Planzeiten, bis sie auf den letzten Stand gebracht wird.": "The filed preparation keeps its planned times until it is brought up to the latest state.",
+    "Bei weiteren Ist-Zeiten ist nicht bekannt, wann sie erfasst wurden.": "For further Istzeiten it is not known when they were recorded.",
   },
   "tr": {
     "J-30 · J-7": "J-30 · J-7",
@@ -41417,6 +41425,10 @@ export default {
     "Seit 96 Werkstunden ohne Antwort": "96 iş saatinden beri yanıt yok",
     "Nachfassen (Erinnerung ohne Entscheidung)": "Hatırlatma (karar olmadan)",
     "Istzeit fehlt — der Lohn rechnet auf dem Plan, nicht auf erfassten Zeiten.": "Istzeit eksik — ücret plana göre hesaplanıyor, kaydedilen saatlere göre değil.",
+    "Zeile der abgelegten Vorbereitung trägt Planzeiten, für die inzwischen eine Ist-Zeit vorliegt.": "dosyalanan hazırlığın satırı, bu arada bir Istzeit gelen plan saatlerini taşıyor.",
+    "Zeilen der abgelegten Vorbereitung tragen Planzeiten, für die inzwischen Ist-Zeiten vorliegen.": "dosyalanan hazırlığın satırları, bu arada Istzeit gelen plan saatlerini taşıyor.",
+    "Die abgelegte Vorbereitung behält ihre Planzeiten, bis sie auf den letzten Stand gebracht wird.": "Dosyalanan hazırlık, son duruma getirilene kadar plan saatlerini korur.",
+    "Bei weiteren Ist-Zeiten ist nicht bekannt, wann sie erfasst wurden.": "Diğer Istzeit kayıtlarının ne zaman girildiği bilinmiyor.",
   },
   "pl": {
     "J-30 · J-7": "J-30 · J-7",
@@ -55222,6 +55234,10 @@ export default {
     "Seit 96 Werkstunden ohne Antwort": "Bez odpowiedzi od 96 godzin roboczych",
     "Nachfassen (Erinnerung ohne Entscheidung)": "Ponaglenie (przypomnienie bez decyzji)",
     "Istzeit fehlt — der Lohn rechnet auf dem Plan, nicht auf erfassten Zeiten.": "Brak Istzeit — wynagrodzenie liczone jest z planu, nie z zapisanych godzin.",
+    "Zeile der abgelegten Vorbereitung trägt Planzeiten, für die inzwischen eine Ist-Zeit vorliegt.": "wiersz złożonego przygotowania zawiera czasy z planu, dla których w międzyczasie wpłynęła Istzeit.",
+    "Zeilen der abgelegten Vorbereitung tragen Planzeiten, für die inzwischen Ist-Zeiten vorliegen.": "wiersze złożonego przygotowania zawierają czasy z planu, dla których w międzyczasie wpłynęły Istzeiten.",
+    "Die abgelegte Vorbereitung behält ihre Planzeiten, bis sie auf den letzten Stand gebracht wird.": "Złożone przygotowanie zachowuje swoje czasy z planu, dopóki nie zostanie doprowadzone do ostatniego stanu.",
+    "Bei weiteren Ist-Zeiten ist nicht bekannt, wann sie erfasst wurden.": "W przypadku kolejnych Istzeiten nie wiadomo, kiedy zostały wprowadzone.",
   },
   "ro": {
     "J-30 · J-7": "J-30 · J-7",
@@ -69022,5 +69038,9 @@ export default {
     "Seit 96 Werkstunden ohne Antwort": "Fără răspuns de 96 de ore lucrătoare",
     "Nachfassen (Erinnerung ohne Entscheidung)": "Revenire (reamintire fără decizie)",
     "Istzeit fehlt — der Lohn rechnet auf dem Plan, nicht auf erfassten Zeiten.": "Istzeit lipsește — salariul se calculează pe plan, nu pe orele înregistrate.",
+    "Zeile der abgelegten Vorbereitung trägt Planzeiten, für die inzwischen eine Ist-Zeit vorliegt.": "rând al pregătirii depuse poartă ore din plan pentru care a sosit între timp o Istzeit.",
+    "Zeilen der abgelegten Vorbereitung tragen Planzeiten, für die inzwischen Ist-Zeiten vorliegen.": "rânduri ale pregătirii depuse poartă ore din plan pentru care au sosit între timp Istzeiten.",
+    "Die abgelegte Vorbereitung behält ihre Planzeiten, bis sie auf den letzten Stand gebracht wird.": "Pregătirea depusă își păstrează orele din plan până când este adusă la ultima stare.",
+    "Bei weiteren Ist-Zeiten ist nicht bekannt, wann sie erfasst wurden.": "Pentru alte Istzeiten nu se știe când au fost înregistrate.",
   }
 };
