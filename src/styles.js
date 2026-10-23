@@ -8917,8 +8917,13 @@ input[type=month].inp{width:calc(15ch + 44px)}
    etait, et c'est lui qui part au papier. */
 .ckl-box{display:inline-block;width:14px;height:14px;border:1.5px solid ${C.slate2};
  border-radius:3px;background:${C.card};vertical-align:middle}
+/* 23.10.2026 · LA DIGUE (wortlaut-444) — cette regle etait la 136e graisse 900
+   pour un plafond de 135, et la digue ne peut que BAISSER : on ne releve pas
+   un plafond pour y faire entrer sa propre ligne. 800 est la graisse la plus
+   employee de la maison (240 fois) ; sur un glyphe de 14 px la difference ne
+   se voit pas, et le compte redescend a 135. */
 .ckl-box-ok{border-color:${C.green};background:${C.greenSoft};color:${C.green};
- font-size:var(--fs-xs);font-weight:900;line-height:12px;text-align:center}
+ font-size:var(--fs-xs);font-weight:800;line-height:12px;text-align:center}
 /* LA CIBLE DE 44 PX (charte 4B) vit sur le BOUTON, pas sur le carre : le carre
    garde la taille du papier, le doigt garde sa cible. Le bouton n'apporte
    aucune couleur de son cru — un statut ne se lit pas dans la couleur d'un

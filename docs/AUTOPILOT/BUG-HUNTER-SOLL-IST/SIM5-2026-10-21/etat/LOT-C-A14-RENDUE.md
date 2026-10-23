@@ -258,3 +258,69 @@ la doctrine de trois lots que je n'ai pas lus. La table `AKTION_LABEL` est
 partagée et je viens d'y travailler, donc **je peux poser les trois sur un
 mot de la coordination** — avec leurs cinq langues — en une passe. Dites-le et
 c'est fait ; sinon cela revient à X04, au lot du plan, et au lot QM.
+
+---
+
+# LOT C : DIGUE RENDUE — et le libellé corrigé sur une mesure d'O1
+
+*23.10.2026. Deux reproches, tous deux justes, tous deux sur mon code.*
+
+## ① LA DIGUE (wortlaut-444) — 136 pour un plafond de 135
+
+Vérifié avant de toucher : le compte était bien **136**, et c'était bien ma
+règle `.ckl-box-ok` (`src/styles.js`, la case OK d'A14) qui faisait la 136ᵉ.
+
+La digue ne peut que baisser, donc **je n'ai pas relevé le plafond pour y
+faire entrer ma ligne.** `font-weight:900` → **800**, la graisse la plus
+employée de la maison (240 occurrences) : sur un glyphe de 14 px la différence
+ne se voit pas. Remplacement 1:1, rien d'autre touché.
+
+| | font-weight:900 |
+|---|---|
+| avant, sur ma branche | 136 |
+| après | **135** |
+| sur `train-3-compo` avant ma fusion | 136 |
+| sur `train-3-compo` après ma fusion à blanc | **135** |
+
+Mesuré sur le train aussi, parce qu'une digue est un compte **global** : si un
+autre lot avait posé un 900 entre-temps, mon correctif n'aurait pas suffi. Il
+n'y en a pas eu.
+
+## ② LE LIBELLÉ MENTAIT SUR UN DÉCOCHAGE — O1 a raison
+
+Sa mesure (`70a5825ee`) : ma porte n'émet qu'**UN** code pour les deux sens,
+le sens vivant dans `details.geprueft` et non dans le code. J'ai vérifié sur
+ma propre ligne (`repository.js:235-236`) : c'est exact.
+
+Mon libellé « Checkliste: Punkt abgezeichnet » aurait donc fait dire au Verlauf
+« abgezeichnet » **là où quelqu'un venait de REPRENDRE son visa** — le
+contraire du fait, sur l'écran dont le seul métier est de prouver qui a fait
+quoi. C'est un défaut franc, et il est à moi.
+
+Remplacé 1:1 par **« Checkliste: Abzeichnung geändert »**, vrai dans les deux
+sens, avec ses cinq langues remplacées elles aussi (l'ancienne clé est
+retirée, pas laissée morte à côté).
+
+**Je n'ai PAS créé un second code.** Un code par sens changerait ce que la
+porte écrit dans un journal append-only, et cela ne se fait pas en silence.
+Si la coordination le veut, c'est une décision à part.
+
+Le toast du geste, lui, était déjà directionnel et reste juste
+(`geprueft ? tt("Punkt abgezeichnet") : tt("Prüfung zurückgenommen")`) :
+vérifié, pas supposé.
+
+## Le rejeu
+
+| banc | résultat |
+|---|---|
+| `wortlaut-444` ×2 + `charte4b` + `design.kein-backtick` + `verlauf` + `projekte` + 4 gardes i18n + `netzsperre` | **535 / 535** (37 fichiers) |
+| sur `train-3-compo` fusionné à blanc, 0 conflit | **89 / 90** |
+
+## Le seul rouge qui reste sur le train n'est pas à moi
+
+`k1676` ② : il ne reste qu'**un** code sans libellé, `qm_nachgefasst`
+(`src/modules/audit/nachfassenRepository.js:117`, commit `bd63fa375`, lot QM).
+Les deux autres que j'avais signalés (`aus_schicht_behalten`,
+`plan_halb_gespeichert`) ont été posés depuis ma mesure de 23 h 58 — il n'y a
+donc plus que celui-là. Son sens, pour qui le posera : le QM **relance** une
+annonce, il pointe sans ordonner, avec son auteur et son heure.

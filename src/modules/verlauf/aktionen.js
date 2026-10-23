@@ -316,7 +316,16 @@ export const AKTION_LABEL = {
   // libelle il retombait sur le repli brut (« checkliste punkt geprueft »),
   // donc hors de tt() : l'ecran qui prouve QUI a vise QUOI aurait dit le quoi
   // en allemand bricole, et c'est le defaut K-1676 lui-meme.
-  checkliste_punkt_geprueft: "Checkliste: Punkt abgezeichnet",
+  //
+  // 23.10.2026 — LIBELLE CORRIGE SUR UNE MESURE D'O1 (70a5825ee). J'avais
+  // ecrit « Checkliste: Punkt abgezeichnet ». Or la porte n'emet qu'UN code
+  // pour les deux sens : le sens vit dans `details.geprueft`, pas dans le
+  // code. Le libelle MENTAIT donc sur un decochage — le Verlauf aurait dit
+  // « abgezeichnet » la ou quelqu'un venait de REPRENDRE son visa, et c'est
+  // exactement le contraire du fait. Il est maintenant vrai dans les deux
+  // sens. Aucun second code n'a ete cree : un code par sens changerait ce que
+  // la porte ecrit, et cela ne se fait pas en silence.
+  checkliste_punkt_geprueft: "Checkliste: Abzeichnung geändert",
   datei_geloescht: "Datei gelöscht",
   demo_global_an: "Demo-Modus eingeschaltet",
   demo_global_aus: "Demo-Modus ausgeschaltet",
