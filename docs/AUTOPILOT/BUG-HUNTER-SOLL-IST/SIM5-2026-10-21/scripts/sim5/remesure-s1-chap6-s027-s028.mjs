@@ -91,10 +91,15 @@ async function main() {
     // S028 — tenter d'affecter Alice Muster (M01) à la première case
     // "gemeldet" ouverte du premier Kasten (Musterstadt A), geste réel sur
     // un objet d'exercice de la campagne (autorisé), PUIS recharger pour
-    // vérifier la persistance.
+    // vérifier la persistance. La grille éditable (k2-gemeldet) n'apparaît
+    // qu'en densité "Detail" (bouton aria-pressed dans data-anker="wochenplan.dichte").
     try {
+      const detailBtn = c.page.locator('[data-anker="wochenplan.dichte"] button', { hasText: /^Detail$/i }).first();
+      await detailBtn.click({ timeout: 8000 }).catch(() => {});
+      await c.page.waitForTimeout(1500);
+      sortie.s028_dichte_cliquee = true;
       const champ = c.page.locator('[data-anker="k2-gemeldet"]').first();
-      await champ.waitFor({ timeout: 10000 });
+      await champ.waitFor({ timeout: 15000 });
       sortie.s028_cellule_avant = await champ.inputValue().catch(() => null);
       await champ.click({ timeout: 5000 });
       await champ.fill("Alice");
@@ -117,6 +122,8 @@ async function main() {
       await c.page.waitForTimeout(400);
       await c.page.getByRole("option", { name: /KW\s*45/i }).first().click({ timeout: 10000 }).catch(() => {});
       await c.page.waitForTimeout(2500);
+      await c.page.locator('[data-anker="wochenplan.dichte"] button', { hasText: /^Detail$/i }).first().click({ timeout: 8000 }).catch(() => {});
+      await c.page.waitForTimeout(1500);
       const champApres = c.page.locator('[data-anker="k2-gemeldet"]').first();
       sortie.s028_cellule_apres_reload = await champApres.inputValue({ timeout: 10000 }).catch((e) => `ERREUR: ${e.message}`);
       await c.page.screenshot({ path: `${dir2}/s028-apres-reload.png`, fullPage: false }).catch(() => {});
