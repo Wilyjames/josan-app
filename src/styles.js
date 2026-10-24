@@ -21115,12 +21115,12 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
    filet haut flottant, leurs titres au meme poids que les chiffres, et
    les puces d etat un semis de mots nus. Au-dessus de 620 px seulement :
    le filet haut tombe (l air separe les colonnes, le rail d accent reste
-   seul a parler pour l etat), le titre d horizon devient une
-   mini-etiquette, les chiffres montent d un cran, et les puces
-   reprennent la pilule douce de la passe du telephone — un fond, jamais
-   un lisere. Jetons seuls, aucune couleur en dur. */
+   seul a parler pour l etat), le titre devient une mini-etiquette, les
+   chiffres montent d un cran, et les puces reprennent la pilule douce du
+   telephone. T10, 24.10 : ce rail (box-shadow inset de 2px, l.19662) avait
+   perdu sa gouttiere ici — le padding ci-dessous la rend. Jetons seuls. */
 @media (min-width:621px){
- .maapp .lma-h{border-top:0;padding:var(--sp-1) 0}
+ .maapp .lma-h{border-top:0;padding:var(--sp-1) 0 var(--sp-1) var(--sp-3)}
  .maapp .lma-h-t{font-size:var(--fs-xs);font-weight:var(--fw-stark);letter-spacing:.08em;text-transform:uppercase;color:var(--tx-muted)}
  .maapp .lma-zahlen{font-size:var(--t-text)}
  .maapp .lma-dimensionen{gap:var(--sp-2)}
