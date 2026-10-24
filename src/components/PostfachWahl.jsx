@@ -29,20 +29,21 @@
 // ============================================================
 import { tt } from "../i18n.js";
 import { postfachLabel } from "../modules/notifications/postfach.js";
+import JosanWahl from "../modules/gemeinsam/JosanWahl.jsx";
 
 export default function PostfachWahl({ pf }) {
   if (!pf || !pf.boxen || pf.boxen.length < 2) return null;
   return (
     <div className="nc-filter">
       <label className="lbl" htmlFor="pf-wahl">{tt("Postfach")}</label>
-      <select id="pf-wahl" value={pf.box} onChange={(e) => pf.setBox(e.target.value)}
+      <JosanWahl id="pf-wahl" value={pf.box} onChange={(e) => pf.setBox(e.target.value)}
         aria-label={tt("Postfach")}>
         {pf.boxen.map((b) => (
           <option key={b.id} value={b.id}>
             {tt(postfachLabel(b)) + (b.eigen ? " — " + tt("mein Postfach") : "")}
           </option>
         ))}
-      </select>
+      </JosanWahl>
       {pf.fremd && <i className="fns">{tt("Nur Ansicht — fremdes Postfach")}</i>}
     </div>
   );

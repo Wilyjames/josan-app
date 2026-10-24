@@ -1139,6 +1139,12 @@ export const AKTION_LABEL = {
   unterkunft_kandidat_entfernt: "Unterkunft-Kandidat entfernt",
   unterkunft_rueckblick_gesetzt: "Unterkunft-Rückblick festgehalten",
   unterkunft_schritt_gesetzt: "Unterkunft-Schritt gesetzt",
+  // 24.10.2026 · la marque que l'Einsatzleiter pose sur un couple (personne,
+  // chantier) depuis elMarke.js. Le nom suit le patron de ses voisins ci-dessus,
+  // « Unterkunft-<Nomen> <Partizip> » : pas « Recht », qui designe ailleurs dans
+  // l'app un droit d'ecriture et se lirait de travers dans le journal.
+  unterkunft_el_marke_gesetzt: "Unterkunft-EL-Marke gesetzt",
+  unterkunft_el_marke_entfernt: "Unterkunft-EL-Marke entfernt",
   antrag_wiederhergestellt: "Antrag wiederhergestellt",
   belegverlust_zurueckgenommen: "Belegverlust zurückgenommen",
   bewegung_storniert: "Materialbewegung storniert",
