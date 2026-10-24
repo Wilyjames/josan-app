@@ -169,10 +169,10 @@ describe("R11 · A1 — les droits du lieu, lus dans la matrice (frontiere R6)",
     expect(darfSchreiben("material", "chefin"), "la GF ecrit au magasin").toBe(true);
     expect(darfSchreiben("material", "material")).toBe(true);
     expect(darfSchreiben("material", "einsatzleiter")).toBe(true);
-    // 24.10.2026, RE-VISEE T11 (Q1 du lot t10, tranchee par la coordination sous mandat) : le Teamleiter EST RENDU a MATERIAL_SCHREIBT (roles.js l.930) — le Wortlaut du 19.07 le NOMME titulaire du geste (l.924-927), et un ordre nomme bat la regle generale du 24.10. `DISPO_PLAN_SCHREIBT` (l.922) reste SANS lui : la l ordre du 24.10 nomme l Einsatztabelle en propre. Clause re-visee 1:1.
-    expect(darfSchreiben("material", "teamleiter"), "le Wortlaut du 19.07 le NOMME au magasin").toBe(true);
+    // 24.10.2026, ORDRE DE WILFRID (hotfix) : « par exemple le Einsatztabelle il peut voir sans ecrire » ; le Teamleiter quitte DISPO_PLAN_SCHREIBT (roles.js l.922) et MATERIAL_SCHREIBT (l.930) et garde les deux VUES. Clause remplacee 1:1.
+    expect(darfSchreiben("material", "teamleiter"), "il voit le magasin, il ne l ecrit plus").toBe(false);
     // Et personne d'autre par defaut : le magasin n'est pas une place publique.
-    for (const fremd of ["lohn", "kraftstoff", "fuhrpark", "verwaltung", "statistiker", "lnb", "unterkunft"])
+    for (const fremd of ["lohn", "kraftstoff", "fuhrpark", "verwaltung", "statistiker", "lnb", "unterkunft", "teamleiter"])
       expect(darfSchreiben("material", fremd), `${fremd} n'ecrit pas au magasin`).toBe(false);
   });
 
