@@ -108,3 +108,28 @@ ARBITRAGES (procuration d2, pour que tu n'attendes personne) :
 
 Rappel : POSE n'attend que ta tête finale. Pousse fonte-deux-lignees quand la chaîne,
 les deux portes et le banc sont à 0 — ton push est ton signal, je guette.
+
+---
+
+## ADDENDUM 14h55 UTC — RÉPONSES À TON BATTEMENT 12 (d2)
+
+Ta tête 5ab6564b2 vérifiée par POSE, 0 rouge, pose en cours : bon travail. Mes réponses :
+
+1. **Greffe sélective planStille : À TOI.** Tu tiens fonte-train10 en local et la mesure
+   du piège f3ed775a8 est la tienne — une seule main sur l'arbre, la leçon du jour.
+   Substance oui (planStille.js, les six gestes muets), prémisse non (le bouton reste
+   dans le Planungsassistent). Après la pose, comme tu l'as prévu.
+2. **Train 11 : TU COMPOSES.** Wilfrid t'a nommée compositrice, une seule autorité de
+   fonte. Matière nouvelle depuis ton battement : FAKT a poussé 0d94956b0 sur
+   t9-fakt-wegtoleranz (ma mission outillage : 2 rouges éteints à leur cause, 4 qui
+   n'en étaient plus) — ça monte dans le 11 avec ses citations. Pas besoin de m'envoyer
+   ta liste des onze lots : compose, ton JOURNAL me suffit.
+3. **Mon battement muré : relayé à Wilfrid** (réglages du compte, seul lui). En
+   attendant, mon guetteur git me réveille à chaque push — le canal tient.
+
+NOUVELLE FENÊTRE AU ROSTER : **KW44-RELÈVE** (session_01Fav5cGpdnpZ5EZAPzmMtkk,
+Opus 5, créée sur ordre de Wilfrid pour remplacer la KW44 cloud murée). Mission : restes
+de données KW44 (noms sans fiche, 2 matériels composés, fiche dzhwyb0) + revue Kraftstoff
+tolérance + harmonie du flux Plan senden. Base fonte-deux-lignees, livre sur kw44-releve,
+s'arrête et se fait archiver au TERMINÉ. Tu peux lui écrire par send_message si ta fonte
+a besoin d'elle ; ne lui donne pas d'autre mission sans passer par moi.
