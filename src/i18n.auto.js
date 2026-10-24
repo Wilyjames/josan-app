@@ -1,12 +1,23 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 24.10.2026 - SIM5 lot postfach-profile : le selecteur de sous-Postfach de la cloche (PostfachWahl.jsx)
+    "Allgemeines Postfach": "Boîte générale",
+    "mein Postfach": "ma boîte",
+    "Nur Ansicht — fremdes Postfach": "Consultation seule — boîte d’un autre",
     // 23.10.2026 - TRAIN 7 lot unterkunft-sichtbar : la puce rouge de la cellule 🏠 (planAnzeige.js)
     "Unterkunft fehlt": "Logement manquant",
     // 24.10.2026 - TRAIN 8 lot bedarf-vom-plan : le geste 🔍 de la cellule 🏠 (planBedarf.js)
     "Unterkunft suchen lassen": "Faire chercher un logement",
     "Unterkunft-Suche beauftragt ✓": "Recherche de logement demandée ✓",
     "Unterkunft wird bereits gesucht": "Le logement est déjà en recherche",
+    // 24.10.2026 - SIM5 t9 lot unterkunft-el-prime : la case de l'Einsatzleiter dans la cellule 🏠 (elMarke.js / elPrime.js)
+    "Unterkunft nötig — die Einsatzleitung entscheidet": "Logement nécessaire — la direction des opérations décide",
+    "Unterkunft abwählen?": "Retirer le droit au logement ?",
+    "Dieser Mitarbeiter ist bereits untergebracht — das Dossier wird geschlossen und der Unterkunft-Manager benachrichtigt.": "Ce salarié est déjà logé — le dossier sera clos et le responsable Unterkunft prévenu.",
+    "Abwählen und Dossier schließen": "Retirer et clore le dossier",
+    "Unterkunft-Berechtigung gesetzt ✓": "Droit au logement accordé ✓",
+    "Unterkunft-Berechtigung entfernt": "Droit au logement retiré",
     "J-30 · J-7": "J-30 · J-7",
     "J-30": "J-30",
     "J-7": "J-7",
@@ -9804,6 +9815,7 @@ export default {
     "abbrechen": "annuler",
     "Ausgabe erfasst": "Dépense enregistrée",
     "Leistungszeiträume nicht gelesen — bitte in der Datei korrigieren": "Périodes de prestation non lues — à corriger dans le fichier",
+    "Geldbeträge nicht gelesen — als 0 € übernommen, bitte in der Datei korrigieren": "Montants non lus — repris comme 0 €, à corriger dans le fichier",
     "Pauschale angelegt": "Forfait créé",
     "CSV exportiert": "CSV exporté",
     "Einnahmen": "Recettes",
@@ -10283,6 +10295,8 @@ export default {
     "Schichten warten auf deine Antwort": "missions attendent ta réponse",
     "Ganze Woche bestätigen": "Confirmer toute la semaine",
     "Geändert — bitte neu bestätigen": "Modifié — merci de reconfirmer",
+    "Deine Bestätigung wurde zurückgestellt:": "Ta confirmation a été suspendue :",
+    "Wenn die Schicht für dich weiter gilt, bestätige sie bitte erneut.": "Si la mission vaut toujours pour toi, merci de la reconfirmer.",
     "Grund (optional)": "Motif (facultatif)",
     "Noch unsicher": "Pas encore sûr",
     "Erinnerung gesendet": "Relance envoyée",
@@ -13918,12 +13932,23 @@ export default {
     "Prüfungsschein für Hausfunktion angelegt": "Prüfungsschein créé pour une fonction maison",
   },
   "en": {
+    // 24.10.2026 - SIM5 lot postfach-profile : le selecteur de sous-Postfach de la cloche (PostfachWahl.jsx)
+    "Allgemeines Postfach": "General inbox",
+    "mein Postfach": "my inbox",
+    "Nur Ansicht — fremdes Postfach": "View only — someone else’s inbox",
     // 23.10.2026 - TRAIN 7 lot unterkunft-sichtbar : la puce rouge de la cellule 🏠 (planAnzeige.js)
     "Unterkunft fehlt": "Accommodation missing",
     // 24.10.2026 - TRAIN 8 lot bedarf-vom-plan : le geste 🔍 de la cellule 🏠 (planBedarf.js)
     "Unterkunft suchen lassen": "Have accommodation searched for",
     "Unterkunft-Suche beauftragt ✓": "Accommodation search requested ✓",
     "Unterkunft wird bereits gesucht": "Accommodation is already being searched for",
+    // 24.10.2026 - SIM5 t9 lot unterkunft-el-prime : la case de l'Einsatzleiter dans la cellule 🏠 (elMarke.js / elPrime.js)
+    "Unterkunft nötig — die Einsatzleitung entscheidet": "Accommodation needed — operations management decides",
+    "Unterkunft abwählen?": "Remove accommodation entitlement?",
+    "Dieser Mitarbeiter ist bereits untergebracht — das Dossier wird geschlossen und der Unterkunft-Manager benachrichtigt.": "This employee is already housed — the case will be closed and the accommodation manager notified.",
+    "Abwählen und Dossier schließen": "Remove and close the case",
+    "Unterkunft-Berechtigung gesetzt ✓": "Accommodation entitlement set ✓",
+    "Unterkunft-Berechtigung entfernt": "Accommodation entitlement removed",
     "J-30 · J-7": "J-30 · J-7",
     "J-30": "J-30",
     "J-7": "J-7",
@@ -23717,6 +23742,7 @@ export default {
     "abbrechen": "cancel",
     "Ausgabe erfasst": "Expense saved",
     "Leistungszeiträume nicht gelesen — bitte in der Datei korrigieren": "Service periods not read — please correct them in the file",
+    "Geldbeträge nicht gelesen — als 0 € übernommen, bitte in der Datei korrigieren": "Amounts not read — taken over as 0 €, please correct them in the file",
     "Pauschale angelegt": "Flat rate created",
     "CSV exportiert": "CSV exported",
     "Einnahmen": "Revenue",
@@ -24191,6 +24217,8 @@ export default {
     "Schichten warten auf deine Antwort": "shifts are waiting for your answer",
     "Ganze Woche bestätigen": "Confirm whole week",
     "Geändert — bitte neu bestätigen": "Changed — please reconfirm",
+    "Deine Bestätigung wurde zurückgestellt:": "Your confirmation was put on hold:",
+    "Wenn die Schicht für dich weiter gilt, bestätige sie bitte erneut.": "If the shift still applies to you, please confirm it again.",
     "Grund (optional)": "Reason (optional)",
     "Noch unsicher": "Not sure yet",
     "Erinnerung gesendet": "Reminder sent",
@@ -27814,12 +27842,23 @@ export default {
     "Prüfungsschein für Hausfunktion angelegt": "Prüfungsschein created for a custom function",
   },
   "tr": {
+    // 24.10.2026 - SIM5 lot postfach-profile : le selecteur de sous-Postfach de la cloche (PostfachWahl.jsx)
+    "Allgemeines Postfach": "Genel posta kutusu",
+    "mein Postfach": "benim posta kutum",
+    "Nur Ansicht — fremdes Postfach": "Yalnızca görüntüleme — başkasının posta kutusu",
     // 23.10.2026 - TRAIN 7 lot unterkunft-sichtbar : la puce rouge de la cellule 🏠 (planAnzeige.js)
     "Unterkunft fehlt": "Konaklama eksik",
     // 24.10.2026 - TRAIN 8 lot bedarf-vom-plan : le geste 🔍 de la cellule 🏠 (planBedarf.js)
     "Unterkunft suchen lassen": "Konaklama aranmasını iste",
     "Unterkunft-Suche beauftragt ✓": "Konaklama araması istendi ✓",
     "Unterkunft wird bereits gesucht": "Konaklama zaten aranıyor",
+    // 24.10.2026 - SIM5 t9 lot unterkunft-el-prime : la case de l'Einsatzleiter dans la cellule 🏠 (elMarke.js / elPrime.js)
+    "Unterkunft nötig — die Einsatzleitung entscheidet": "Konaklama gerekli — operasyon yönetimi karar verir",
+    "Unterkunft abwählen?": "Konaklama hakkı kaldırılsın mı?",
+    "Dieser Mitarbeiter ist bereits untergebracht — das Dossier wird geschlossen und der Unterkunft-Manager benachrichtigt.": "Bu çalışan zaten barındırıldı — dosya kapatılacak ve konaklama sorumlusu bilgilendirilecek.",
+    "Abwählen und Dossier schließen": "Kaldır ve dosyayı kapat",
+    "Unterkunft-Berechtigung gesetzt ✓": "Konaklama hakkı verildi ✓",
+    "Unterkunft-Berechtigung entfernt": "Konaklama hakkı kaldırıldı",
     "J-30 · J-7": "J-30 · J-7",
     "J-30": "J-30",
     "J-7": "J-7",
@@ -37606,6 +37645,7 @@ export default {
     "abbrechen": "iptal",
     "Ausgabe erfasst": "Çıktı yakalandı",
     "Leistungszeiträume nicht gelesen — bitte in der Datei korrigieren": "Hizmet dönemleri okunamadı — lütfen dosyada düzeltin",
+    "Geldbeträge nicht gelesen — als 0 € übernommen, bitte in der Datei korrigieren": "Tutarlar okunamadı — 0 € olarak alındı, lütfen dosyada düzeltin",
     "Pauschale angelegt": "Sabit oran uygulandı",
     "CSV exportiert": "CSV dışa aktarıldı",
     "Einnahmen": "Gelir",
@@ -38086,6 +38126,8 @@ export default {
     "Schichten warten auf deine Antwort": "vardiya cevabını bekliyor",
     "Ganze Woche bestätigen": "Tüm haftayı onayla",
     "Geändert — bitte neu bestätigen": "Değişti — lütfen yeniden onayla",
+    "Deine Bestätigung wurde zurückgestellt:": "Onayın askıya alındı:",
+    "Wenn die Schicht für dich weiter gilt, bestätige sie bitte erneut.": "Vardiya senin için hâlâ geçerliyse lütfen yeniden onayla.",
     "Grund (optional)": "Sebep (isteğe bağlı)",
     "Noch unsicher": "Henüz emin değilim",
     "Erinnerung gesendet": "Hatırlatma gönderildi",
@@ -41710,12 +41752,23 @@ export default {
     "Prüfungsschein für Hausfunktion angelegt": "Ev fonksiyonu için Prüfungsschein oluşturuldu",
   },
   "pl": {
+    // 24.10.2026 - SIM5 lot postfach-profile : le selecteur de sous-Postfach de la cloche (PostfachWahl.jsx)
+    "Allgemeines Postfach": "Skrzynka ogólna",
+    "mein Postfach": "moja skrzynka",
+    "Nur Ansicht — fremdes Postfach": "Tylko podgląd — skrzynka innej osoby",
     // 23.10.2026 - TRAIN 7 lot unterkunft-sichtbar : la puce rouge de la cellule 🏠 (planAnzeige.js)
     "Unterkunft fehlt": "Brak zakwaterowania",
     // 24.10.2026 - TRAIN 8 lot bedarf-vom-plan : le geste 🔍 de la cellule 🏠 (planBedarf.js)
     "Unterkunft suchen lassen": "Zleć szukanie noclegu",
     "Unterkunft-Suche beauftragt ✓": "Zlecono szukanie noclegu ✓",
     "Unterkunft wird bereits gesucht": "Nocleg jest już szukany",
+    // 24.10.2026 - SIM5 t9 lot unterkunft-el-prime : la case de l'Einsatzleiter dans la cellule 🏠 (elMarke.js / elPrime.js)
+    "Unterkunft nötig — die Einsatzleitung entscheidet": "Nocleg wymagany — decyduje kierownictwo operacyjne",
+    "Unterkunft abwählen?": "Odebrać prawo do noclegu?",
+    "Dieser Mitarbeiter ist bereits untergebracht — das Dossier wird geschlossen und der Unterkunft-Manager benachrichtigt.": "Ten pracownik ma już nocleg — sprawa zostanie zamknięta, a kierownik noclegów powiadomiony.",
+    "Abwählen und Dossier schließen": "Odebrać i zamknąć sprawę",
+    "Unterkunft-Berechtigung gesetzt ✓": "Prawo do noclegu nadane ✓",
+    "Unterkunft-Berechtigung entfernt": "Prawo do noclegu odebrane",
     "J-30 · J-7": "J-30 · J-7",
     "J-30": "J-30",
     "J-7": "J-7",
@@ -51514,6 +51567,7 @@ export default {
     "abbrechen": "anuluj",
     "Ausgabe erfasst": "Dane wyjściowe przechwycone",
     "Leistungszeiträume nicht gelesen — bitte in der Datei korrigieren": "Nie odczytano okresów wykonania — popraw je w pliku",
+    "Geldbeträge nicht gelesen — als 0 € übernommen, bitte in der Datei korrigieren": "Nie odczytano kwot — przyjęto jako 0 €, popraw je w pliku",
     "Pauschale angelegt": "Zastosowano stawkę ryczałtową",
     "CSV exportiert": "Wyeksportowano plik CSV",
     "Einnahmen": "Przychody",
@@ -51990,6 +52044,8 @@ export default {
     "Schichten warten auf deine Antwort": "zmian czeka na Twoją odpowiedź",
     "Ganze Woche bestätigen": "Potwierdź cały tydzień",
     "Geändert — bitte neu bestätigen": "Zmieniono — potwierdź ponownie",
+    "Deine Bestätigung wurde zurückgestellt:": "Twoje potwierdzenie zostało wstrzymane:",
+    "Wenn die Schicht für dich weiter gilt, bestätige sie bitte erneut.": "Jeśli zmiana nadal cię dotyczy, potwierdź ją ponownie.",
     "Grund (optional)": "Powód (opcjonalnie)",
     "Noch unsicher": "Jeszcze nie wiem",
     "Erinnerung gesendet": "Przypomnienie wysłane",
@@ -55612,12 +55668,23 @@ export default {
     "Prüfungsschein für Hausfunktion angelegt": "Utworzono Prüfungsschein dla funkcji własnej",
   },
   "ro": {
+    // 24.10.2026 - SIM5 lot postfach-profile : le selecteur de sous-Postfach de la cloche (PostfachWahl.jsx)
+    "Allgemeines Postfach": "Cutie generală",
+    "mein Postfach": "cutia mea",
+    "Nur Ansicht — fremdes Postfach": "Doar vizualizare — cutia altcuiva",
     // 23.10.2026 - TRAIN 7 lot unterkunft-sichtbar : la puce rouge de la cellule 🏠 (planAnzeige.js)
     "Unterkunft fehlt": "Lipsește cazarea",
     // 24.10.2026 - TRAIN 8 lot bedarf-vom-plan : le geste 🔍 de la cellule 🏠 (planBedarf.js)
     "Unterkunft suchen lassen": "Solicită căutarea cazării",
     "Unterkunft-Suche beauftragt ✓": "Căutarea cazării a fost solicitată ✓",
     "Unterkunft wird bereits gesucht": "Cazarea este deja căutată",
+    // 24.10.2026 - SIM5 t9 lot unterkunft-el-prime : la case de l'Einsatzleiter dans la cellule 🏠 (elMarke.js / elPrime.js)
+    "Unterkunft nötig — die Einsatzleitung entscheidet": "Cazare necesară — conducerea operațiunilor decide",
+    "Unterkunft abwählen?": "Retragi dreptul la cazare?",
+    "Dieser Mitarbeiter ist bereits untergebracht — das Dossier wird geschlossen und der Unterkunft-Manager benachrichtigt.": "Acest angajat este deja cazat — dosarul va fi închis și managerul de cazare va fi notificat.",
+    "Abwählen und Dossier schließen": "Retrage și închide dosarul",
+    "Unterkunft-Berechtigung gesetzt ✓": "Drept la cazare acordat ✓",
+    "Unterkunft-Berechtigung entfernt": "Drept la cazare retras",
     "J-30 · J-7": "J-30 · J-7",
     "J-30": "J-30",
     "J-7": "J-7",
@@ -65398,6 +65465,7 @@ export default {
     "abbrechen": "anulează",
     "Ausgabe erfasst": "Ieșire capturată",
     "Leistungszeiträume nicht gelesen — bitte in der Datei korrigieren": "Perioadele de prestare nu au fost citite — corectați-le în fișier",
+    "Geldbeträge nicht gelesen — als 0 € übernommen, bitte in der Datei korrigieren": "Sumele nu au fost citite — preluate ca 0 €, corectați-le în fișier",
     "Pauschale angelegt": "Tarif fix aplicat",
     "CSV exportiert": "CSV exportat",
     "Einnahmen": "Venituri",
@@ -65871,6 +65939,8 @@ export default {
     "Schichten warten auf deine Antwort": "ture așteaptă răspunsul tău",
     "Ganze Woche bestätigen": "Confirmă toată săptămâna",
     "Geändert — bitte neu bestätigen": "Modificat — te rugăm să reconfirmi",
+    "Deine Bestätigung wurde zurückgestellt:": "Confirmarea ta a fost suspendată:",
+    "Wenn die Schicht für dich weiter gilt, bestätige sie bitte erneut.": "Dacă tura este în continuare valabilă pentru tine, te rugăm să o reconfirmi.",
     "Grund (optional)": "Motiv (opțional)",
     "Noch unsicher": "Încă nesigur",
     "Erinnerung gesendet": "Reamintire trimisă",
