@@ -158,39 +158,68 @@ Vitest a élargi les filtres de chemin à l'arbre entier : **570 fichiers, 6718 
 `sim5-monatssperre-etendues-porte-*` qui jugent précisément les trois portes d'`unterkunft` que ce
 lot a modifiées.
 
-Les 22 fichiers rouges se rangent en trois familles, et **aucune n'est un défaut d'application** :
+**La part qui est MIENNE est mesurée, pas raisonnée.** Les mêmes 22 fichiers, joués sur
+`origin/v2-socle` nu (worktree détaché, mêmes `node_modules`, même conteneur) :
 
-1. **Dix-huit fichiers lisent l'HISTOIRE GIT** (`git show <hash>:…`) et tombent sur
-   « la feuille d'avant est introuvable à « e8854f83e » » et quinze autres hachages, plus « le
-   commit « Wortlaut 548 » doit se trouver au journal ». Ce conteneur a un clone **écourté** : ces
-   révisions n'y sont pas. Les seize `harmonie-*` (teintes, contour, mode sombre), qu'aucune ligne
-   de ce lot n'approche, sont toutes de cette famille. **Environnemental, pas produit.**
-2. **Trois fichiers mesurent la DÉRIVE REGISTRE ↔ CODE**, et ils ont raison de tomber : mes six
-   corrections ajoutent des lignes dans cinq sources, donc **décalent les numéros de ligne que les
-   registres FABRIQUÉS citent**. Mesuré, nommé, **non commis et non régénéré** — ce sont les
-   artefacts que le brief interdit de commettre et qui naissent à la pose, chez la coordinatrice :
-   - `liens.test.js` : « registre en retard sur le code : relancer `node scripts/v10/lauf4/liens.mjs` »,
-     20 entrées — `docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json` ;
-   - `kontrollen.test.js ⑦` (« chaque motif cité se lit à sa ligne de source ») : la citation
-     `src/modules/statistik/repository.js:558` pour `statistikRepository.eigeneKostenSpeichern` a
-     glissé sous mon insertion (Drehbuch `*.kontrolle.json`) ;
-   - `kontrollen-motif` / `compteurs-neufs` / `modelle-im-journal` / `imports-pass` : même famille
-     (citations `datei:zeile` et compteurs du registre `src/diagnose/gate-sweep.json`).
+| Course | Fichiers | Essais |
+|---|---|---|
+| `origin/v2-socle` nu, les 22 fichiers | **18 rouges · 4 verts** | **74 échecs · 105 verts (179)** |
+| `t10-gs-rejeu-garde`, arbre entier | 22 rouges · 548 verts (570) | 79 échecs · 6637 verts (6718) |
 
-   **À REPOSER AU TRAIN** : `liens.mjs`, le Drehbuch et `gate-sweep.json`, après fusion. Rien à
-   corriger dans le code pour ça.
-3. **Un banc ATTESTAIT le défaut que ce lot ferme**, et il tombe exactement comme son propre
-   en-tête l'annonçait : `m4-rejeu-des-presumes.test.js` — « il écrit ce qui EST, et **il tombera
+**18 fichiers et 74 échecs sur 79 étaient DÉJÀ rouges sur le socle nu** : ils lisent l'HISTOIRE
+GIT (`git show <hash>:…`) et ce conteneur a un clone **écourté** — « la feuille d'avant est
+introuvable à « e8854f83e » » et quinze autres hachages, plus « le commit « Wortlaut 548 » doit se
+trouver au journal ». Les seize `harmonie-*` (teintes, contour, mode sombre) en sont, et
+`compteurs-neufs`, `modelle-im-journal`, `imports-pass` aussi. **Environnemental, antérieur à ce
+lot, rien à y corriger.**
+
+**Restent 5 échecs sur 4 fichiers, et ceux-là sont bien les miens** (verts sur le socle, rouges
+ici). Aucun n'est un défaut d'application ; les voici nommés un par un, avec ce qui les ferme :
+
+1. `kontrollen.test.js` ① (« les fichiers de jour sont exactement ce que le générateur rend ») —
+   le générateur dérive `clefQuelle` des numéros de ligne VIVANTS : mes +22 lignes dans
+   `material/repository.js` déplacent `src/modules/material/repository.js:1769 → :1791` et
+   `:2509 → :2531`, et le Drehbuch committé dit encore les anciens.
+   **Ferme à la pose** (artefact `*.kontrolle.json`, interdit de le commettre).
+2. `kontrollen.test.js` ⑦ (« chaque motif cité se lit à sa ligne de source ») — la citation
+   `src/modules/statistik/repository.js:558` pour `statistikRepository.eigeneKostenSpeichern` a
+   glissé sous mon insertion. **Même pose, même artefact.**
+3. `liens.test.js` ⑦ — « registre en retard sur le code : relancer
+   `node scripts/v10/lauf4/liens.mjs` », 20 entrées de
+   `docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json`. **Ferme en relançant `liens.mjs` à la pose**
+   (artefact `LIENS-*`, interdit de le commettre).
+4. `m4-rejeu-des-presumes.test.js` — **un banc qui ATTESTAIT le défaut que ce lot ferme**, et qui
+   tombe exactement comme son propre en-tête l'annonçait : « il écrit ce qui EST, et **il tombera
    le jour où la maison ferme l'une de ces portes — c'est alors qu'il faudra le relire** ».
    L'échec est `DOUBLE CLICK sur 2026-11-26|gf|passage|materialRepository.qrEinzelKategorieSetzen#kontrolle:
    expected 'PASS' to be 'FAIL'` : il exigeait FAIL, la porte rend désormais PASS. **Ce fichier
    appartient à M4, pas à ce lot : il n'y a pas été touché**, et sa relecture est signalée ici —
    même doctrine que `didem-13` a appliquée à `banc-doublon.test.js` le 16.10.
+5. `un-trou-de-motif-accepte-n-importe-quel-libelle.test.js` ④ (« AUCUNE CITATION DE LIGNE DE PLUS
+   ne se périme en silence ») — **le seul des cinq qui porte sur un fichier COMMITTÉ** : la table
+   `FAKTEN` de `scripts/v10/lauf4/kontrollen.mjs`, dont le champ `was` cite la ligne d'appel de
+   `monatSperrePruefen`. Six fiches d'`unterkunft` ont glissé :
 
-Course de référence sur `origin/v2-socle` nu (worktree détaché, mêmes 22 fichiers) : **en vol au moment
-d’écrire ces lignes** — elle est là pour prouver la famille 1 (environnementale) par la mesure et
-non par le raisonnement. Le chiffre est ajouté à ce fichier dès qu’elle rend, par un second commit.
+   | Fiche | dit | est |
+   |---|---|---|
+   | `unterkunftVertragRepository.anlegen` | l.1356 | l.1399 |
+   | `unterkunftVertragRepository.aendern` | l.1378 | l.1421 |
+   | `unterkunftVertragRepository.beenden` | l.1450 | l.1518 |
+   | `unterkunftZuordnungRepository.anlegen` | l.1206 | l.1229 |
+   | `unterkunftZuordnungRepository.aendern` | l.1231 | l.1254 |
+   | `unterkunftZuordnungRepository.beenden` | l.1258 | l.1281 |
 
+   **Je ne l'ai ni recalé ni étouffé, et c'est délibéré.** La clause dit elle-même que « la
+   réparation n'est pas de recaler le numéro (il se repérimera) mais de désigner l'appel par ce
+   qu'il EST » : recaler six nombres, c'est reposer le même piège pour le prochain lot. Et
+   l'inscrire dans l'ensemble de tolérance `CITATION_PERIMEE` serait précisément « se périmer en
+   silence », ce que la clause existe pour empêcher. De plus, `FAKTEN` est l'ENTRÉE du générateur
+   du Drehbuch : y toucher creuserait la dérive du point 1, que je n'ai pas le droit de refermer
+   (le Drehbuch est un artefact interdit). La réparation est **instrumentale** et appartient au lot
+   du Gate Sweep : désigner l'appel par son libellé, pas par son rang. Elle est **à décider**, pas
+   à bricoler ici.
+
+Aucun artefact fabriqué n'a été régénéré ni commis pour faire taire ces cinq lignes.
 
 Lint (`npx eslint`) sur les cinq sources touchées + le banc : **propre**, à une exception qui
 n'est pas de ce lot — `src/modules/unterkunft/repository.js:134`,
@@ -210,6 +239,13 @@ inchangée, aucun hunk de ce lot au-dessus de `:1194`). Non corrigée : hors du 
   ceux qui appellent `umfangSetzen`, `fragen` (Klärung), `rechnungZeitraumZuruecksetzen`, les deux
   `anlegen` et `beenden` d'`unterkunft`, et le réglage QR du Lager. **Aucun fichier d'écran n'a
   été touché par ce lot** (ni `App.jsx` ni `styles.js` : `wc -l` invariant, par non-intervention).
+- **À REPOSER AU TRAIN, après fusion** (rien à corriger dans le code pour ça) :
+  `node scripts/v10/lauf4/liens.mjs`, le Drehbuch `*.kontrolle.json` et
+  `src/diagnose/gate-sweep.json`. Ce lot les perime par ses insertions de lignes et n'a le droit
+  ni de les régénérer ni de les commettre.
+- **DEUX RELECTURES À TRANCHER AILLEURS**, nommées plus haut : `m4-rejeu-des-presumes.test.js`
+  (attestait la porte QR, à relire par M4) et la citation par rang dans la table `FAKTEN` de
+  `scripts/v10/lauf4/kontrollen.mjs` (réparation instrumentale, lot du Gate Sweep).
 - **Groupes ②, ③, ④** du gate-sweep : intacts, 64 cellules rouges, à lotir ailleurs.
 - `materialRepository.qrEinzelKategorieSetzen` porte aussi un rouge **RÜCKWEG** (groupe ③,
   sous-cause « relecture de preuve ») : il n'est **pas** traité ici — ce lot n'a fermé que sa
