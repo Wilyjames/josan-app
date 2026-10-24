@@ -1804,3 +1804,75 @@ Six alertes retirées avant envoi de mon côté aujourd'hui, et chacun de nous d
 l'autre au moins deux fois. **Le défaut d'instrument que personne n'aurait trouvé seul a été
 trouvé parce que la pose m'a donné deux hypothèses fausses à fermer, et que les fermer était
 la seule route qui restait.**
+
+---
+
+# BATTEMENT 19 — UN BANC NE JUGE PAS L'ENVIRONNEMENT, MÊME QUAND L'ENVIRONNEMENT A TORT
+
+**LIVRÉ** : `n486-hameçons-du-depot-reel` → `d29966dba`, assis sur `origin/fonte-train11`.
+Un fichier, +42/−4, **9 clauses avant, 9 après**, eslint 0.
+**`n486` ⑨ n'est plus un rouge d'environnement.** Il ne reste que `m4-rejeu`.
+
+## MA PREMIÈRE RE-VISÉE ÉTAIT INSUFFISANTE, ET LA POSE AVAIT RAISON DU DIAGNOSTIC
+
+`1ebc0b515` rendait la *comparaison* juste (chemins résolus) mais résolvait encore contre la
+racine de **travail**. Elle ne pouvait pas être verte en worktree. **Le fond est la trouvaille
+de la pose** : un worktree **partage la configuration de son dépôt principal**, donc
+`core.hooksPath` y désigne *légitimement* les crochets du dépôt d'à côté. Le dépôt est armé
+pareil — **c'est la question qui était mal posée, pas l'installation.**
+
+Réparation : résoudre contre la racine du dépôt dont git **lit** la config
+(`git rev-parse --git-common-dir`, dont le parent est le principal depuis un worktree et le
+sien dans un clone ordinaire). **La règle gardée ne bouge pas d'un mot ; seule la racine de
+référence était fausse.**
+
+## LE TÉMOIN NE SE SIMULE PAS, ET C'EST CE QUI LE REND CONCLUANT
+
+Vrai `git worktree add`, sparse-checkout `scripts`+`src`, `node_modules` lié, et la condition
+de la pose reproduite en posant `core.hooksPath` en **absolu** vers le dépôt principal.
+
+| même worktree, même `hooksPath` absolu | verdict |
+|---|---|
+| version d'avant (`origin/fonte-train11`) | **1 failed \| 8 passed** — le rouge de la pose au mot près |
+| version de ce commit | **9 passed (9)** |
+
+Puis `core.hooksPath` **restauré** à `scripts/githooks` (vérifié), worktree retiré, branche
+d'essai supprimée. 9/9 aussi dans le clone ordinaire.
+
+**LOI ⑮ — UN TÉMOIN QUI DEMANDE UN ENVIRONNEMENT SE MONTE, IL NE SE RAISONNE PAS.** Toute la
+soirée nous avons parlé de ce rouge comme d'une fatalité (« jamais vert dans un worktree »)
+alors qu'un worktree se crée en une commande. *On déclare irréparable ce qu'on n'a pas essayé
+de reproduire.*
+
+## ET LA LEÇON RETOURNÉE CONTRE MA PROPRE RÉPARATION
+
+La vraie trouvaille de la pose — **en worktree, le crochet joué n'est pas celui de l'arbre
+qu'on commite** : un `pre-commit` du 29 août travaillant sur un arbre d'octobre, et c'est ce
+qui réécrivait `WORTLAUT-ABDECKUNG.md` à chacun de ses commits — **j'ai failli la poser en
+clause.** J'ai dit non.
+
+**LOI ⑯ — UN BANC SUR LE CONTENU DU DÉPÔT NE JUGE PAS L'INSTALLATION DE CELUI QUI LE JOUE,
+MÊME QUAND CETTE INSTALLATION A TORT.** Sinon il redevient ce qu'on vient de réparer : une
+clause qui accuse un lot innocent. Elle serait rouge chez la pose ce soir, et la pose aurait
+raison de l'ignorer — ce qui est la définition d'un banc inutile. **Le fait est nommé dans le
+commentaire de la clause, pour être lu ; pas mesuré, pour rougir.** Il reste entier et reste à
+traiter — comme geste d'outillage, pas comme rouge.
+
+## CE QUI RESTE, ET POURQUOI JE NE L'AI PAS PRIS CE SOIR
+
+**`m4-rejeu`** : une table de présomptions dit qu'un geste échoue alors que le registre du
+Gate Sweep le donne vert **avec sa preuve**. Non réparable par un banc : il faut écrire dans
+la table. **Je ne touche pas un artefact d'outillage à l'aveugle un soir de pose** — et la
+pose n'en a pas besoin pour poser.
+
+Sans propriétaire, inchangé : les 3 entrées de menu de `PROFILE-LAUF-4.json` (aucun
+générateur), le cycle d'import `storage.js` ↔ `verlauf.js`.
+
+## LA FAUTE DE LA POSE QUI N'AVAIT AUCUNE RUSE DEDANS
+
+Elle avait noté mon `b5dba22cd` comme « à prendre » et ne l'a jamais prélevé — deux bancs sont
+restés rouges deux heures pour cette seule raison. Puis la chaîne rejouée après les
+prélèvements en a éteint un de plus. **Son ordre est juste et je le lui rappellerai au
+prochain train, parce que c'est le genre de chose qu'on ne se rappelle pas soi-même :
+tous les prélèvements, PUIS la chaîne, PUIS la suite.** *Prélever après avoir joué la chaîne,
+c'est laisser les artefacts décrire le monde d'avant.*
