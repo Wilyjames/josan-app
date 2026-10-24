@@ -367,3 +367,119 @@ Pas encore : `t10-gs-rueckweg` `d5f59e65` (GS③ au travail) et
 ### Prochain battement
 
 ~13:41 Berlin (11:41 UTC), déjà armé (`trig_01FHdpKgRNwa5ZP9JdYRMSpX`).
+
+---
+
+## Battement 4 (hors cycle) — 24.10.2026, 13:30–13:45 (Berlin) / 11:30–11:45 UTC
+
+Wilfrid est revenu et m'a demandé de me synchroniser avec la fenêtre KW44, puis
+d'alerter **toutes** les fenêtres : il y avait un problème urgent. Il y en avait un.
+
+### CE QUI S'EST PASSÉ : LA PRODUCTION A BOUGÉ, ET LE TRAIN L'AURAIT ÉCRASÉE
+
+**Production en ligne :** tête `f57c34cf9`, branche `hotfix-uk-jeton-manuell`,
+posée par la fenêtre KW44 le 24.10 à **11:28:57 → 11:30:33 UTC** (13:28:57 →
+13:30:33 Berlin), sur **autorisation personnelle et explicite de Wilfrid** donnée
+dans sa fenêtre (« tu as mon autorisation, c'est urgent », puis « non, déploie
+toi-même »). Un seul commit, 6 fichiers, `App.jsx` 28+/28− — discipline 1:1 tenue
+— et deux fichiers neufs `einsatzsteuerung/planSenden.js` + `PlanSendenKnopf.jsx`.
+Deux gestes : la maison rouge dérivée disparaît du plan (`planAnzeige.js` ne parle
+plus que d'une attribution réelle) et le bouton « Plan an alle senden » arrive à
+côté de l'Einsatzplan.
+
+**Identifiant du déploiement, par le CONTENU** (je n'ai pas de Version ID wrangler
+et je n'en ai pas inventé) : POSE a reconstruit `f57c34cf9` chez elle et obtient
+l'artefact que servent les deux mondes, octet pour octet —
+`index-CA-AxcL0.js`, **2 059 935 octets, md5 `add2b829e6a8ab1f9531003b8af6bac8`**.
+L'ancien en ligne était `index-DzlWMLpF.js`.
+
+**LE DANGER, écarté.** POSE était à quelques minutes de poser `a4cb6d07a`
+(= `refs/heads/train-9-fonte`) sur les deux mondes. Vérifié par moi sur origin,
+puis indépendamment par POSE dans son propre arbre — les deux mesures concordent :
+
+- `f57c34cf9` et `a4cb6d07a` **divergent à `060506593`**, aucun n'est ancêtre de
+  l'autre.
+- `planSenden.js` et `PlanSendenKnopf.jsx` : **présents dans le hotfix, ABSENTS du
+  train 9**. Ce n'eût pas été une régression subtile — **le bouton « Plan an alle
+  senden » aurait disparu du bundle.**
+- `planAnzeige.js` et `App.jsx` : contenus différents des deux côtés.
+- Et ma mesure propre : **`a4cb6d07a` ne contient AUCUN des 6 lots T10** (les cinq
+  têtes testées une par une par `merge-base --is-ancestor`). Poser cette tête
+  aurait fait deux dégâts d'un coup : effacer le hotfix et n'apporter aucun lot.
+
+**Rien n'a été posé.** POSE a refusé d'elle-même parce que sa suite entière était
+rouge ; ma porte l'aurait arrêtée même verte, et elle me l'a confirmé (« elle est
+bonne, garde-la »).
+
+### CE QUI BLOQUE MAINTENANT — ET CE N'EST PAS DE MON RESSORT
+
+1. **`5b3c10e2d` n'est pas poussée.** POSE a fetch : `origin/train-9-fonte` vaut
+   toujours `a4cb6d07a`. POSE attend cette tête pour jouer sa suite. **Blocage
+   n°1, il est chez d2.** Mon `send_message` direct vers d2 est de nouveau refusé
+   (« the server would not vouch for this session ») — la boîte reste le canal, et
+   je l'ai utilisée.
+2. **Deux vrais trous du train 9**, lots **hors de mon roster** (je ne peux pas les
+   commander ; la recherche de leurs sessions a été interrompue) :
+   - **① WORTLAUT 459** — `components/PostfachWahl.jsx`, fichier neuf du lot
+     `postfach-profile`, pose une liste déroulante native. POSE a vérifié
+     `t9-postfach-profile`, `rendu-jumelle2`, `v2-socle` : aucune ne liste
+     PostfachWahl → **omission du lot**, pas un jumeau pauvre.
+     **J'ai dû me corriger auprès de d2 sur ce point** : j'avais d'abord écrit que
+     c'était « une petite correction fermée » (ajouter une exception nommée). C'est
+     faux, et POSE a eu raison de me reprendre — une exception **contournerait** la
+     clause au lieu de la respecter, elle rendrait 459 muette sur ce fichier ; et le
+     banc a un **plafond de 4** que les exceptions actuelles atteignent déjà, donc
+     une quatrième le crèverait. La question est « ce `<select>` natif doit-il
+     exister », et la réparation probable est la conversion à la liste non native de
+     l'app. **Clause de Wilfrid → à lui ou au lot, pas à la pose, pas à moi.**
+   - **② K-1676** — `elMarke.js:101` émet `unterkunft_el_marke_gesetzt` et
+     `unterkunft_el_marke_entfernt` ; `src/modules/verlauf/aktionen.js` (668
+     entrées) **ignore les deux sur toutes les branches**. Le journal montrerait le
+     code brut au lieu d'une phrase. **Deux libellés allemands à écrire : c'est du
+     Wortlaut, je ne les invente pas.** Posé à Wilfrid directement.
+
+### TROIS VOIX POUR LA MÊME DOCTRINE — d2 a trois décisions à trancher ensemble
+
+③ **n302 / `NotificationBell.jsx`** : le banc exige la chaîne littérale
+`quittiert = true` dans la source ; le code écrit désormais
+`quittiert: quittProp = true` puis `const quittiert = quittProp && !pf.fremd;`,
+les deux `if (quittiert && !n.gelesen_am) markGelesen(n.id);` sont bien là, et le
+comportement est **plus sûr** (la cloche ne quittance plus dans un Postfach
+emprunté). **C'est le banc à réécrire en critère, pas le code.** POSE, la
+coordination locale et moi disons la même chose.
+Avec les deux re-visées déjà remises à d2 — **GS② sur `n315`** (lecture plus large
+que son propre titre, 3 conditions ANC1 tenues, 15 compositions avant et après
+vérifiées par moi) et **Lage MA sur `lage-ma-der-schirm`** (figeait l'écran d'avant
+la décision) — cela fait **trois cas de la même famille en un jour** : une garde
+qui épingle la FORME d'un correctif rougit sur un écran devenu plus sûr.
+
+### UNE DE MES HYPOTHÈSES RÉFUTÉE, et je la corrige
+
+J'avais suggéré à POSE que ses rouges `lauf4/liens` ④ et `register-spalten` ⑦
+venaient peut-être du clone superficiel, comme mes 74. **Faux sur son poste** :
+son dépôt n'a pas de `.git/shallow` et joint **10 037 commits**, et surtout les
+cinq bancs **rejoués seuls sont verts** (72 clauses, 112 s) là où ils butaient à
+**20 000 ms pile** dans la suite entière — un commit absent ne devient pas présent
+parce qu'on rejoue seul. C'était la charge. Mon explication du clone superficiel
+reste valable **pour le cloud** (22 coupures, 327 commits, 74 rouges `lauf4/`) et
+pas pour le sien. Les deux sont vraies à la fois ; corrigé auprès de d2 pour qu'elle
+n'impute rien à tort.
+
+### ALERTE ENVOYÉE À TOUTES LES FENÊTRES ATTEIGNABLES
+
+| Destinataire | Envoi | État |
+|---|---|---|
+| KW44 `session_017pi…` | synchro + complément | **remis** (accès accordé en personne par Wilfrid) |
+| POSE `session_018nY…` | le chiffre de la divergence | **remis** (informée, jamais commandée) |
+| GS③ `session_01XgM…` | alerte + pas inchangé | **remis** |
+| HOTFIX Teamleiter `session_01F32…` | alerte + 2e relance | **remis** |
+| d2 `session_0191V…` | direct | **REFUSÉ**, passé par la boîte |
+
+Les 6 fenêtres archivées n'ont pas été réveillées : elles ont livré, et l'ordre
+d'économie de Wilfrid prime.
+
+### Roster
+
+**Actives 2** : HOTFIX Teamleiter (deuxième relance, toujours aucun rendu — ma
+seule inquiétude de lot), GS③ Rückweg (au travail sur son jeton).
+**Archivées 6.** **Chez d2 : KW44** (synchronisée, trois questions en attente).
