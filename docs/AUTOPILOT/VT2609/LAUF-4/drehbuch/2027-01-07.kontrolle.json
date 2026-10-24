@@ -652,9 +652,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.mitarbeiterEntfernt (src/modules/unterkunft/repository.js:828)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.mitarbeiterEntfernt (src/modules/unterkunft/repository.js:833)",
    "tor": "unterkunftRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/unterkunft/repository.js:828",
+   "torOrt": "src/modules/unterkunft/repository.js:833",
    "eingabe": {
     "maId": "m15",
     "akteur": "Petra Sommer",

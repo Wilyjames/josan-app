@@ -422,9 +422,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.kandidatHinzufuegen (src/modules/unterkunft/repository.js:1885)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.kandidatHinzufuegen (src/modules/unterkunft/repository.js:1890)",
    "tor": "unterkunftEntscheidungRepository.kandidatHinzufuegen",
-   "torOrt": "src/modules/unterkunft/repository.js:1885",
+   "torOrt": "src/modules/unterkunft/repository.js:1890",
    "eingabe": {
     "daten": {
      "mitarbeiterId": "m04",
@@ -490,9 +490,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.kandidatHinzufuegen (src/modules/unterkunft/repository.js:1885)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.kandidatHinzufuegen (src/modules/unterkunft/repository.js:1890)",
    "tor": "unterkunftEntscheidungRepository.kandidatHinzufuegen",
-   "torOrt": "src/modules/unterkunft/repository.js:1885",
+   "torOrt": "src/modules/unterkunft/repository.js:1890",
    "eingabe": {
     "daten": {
      "mitarbeiterId": "m05",
@@ -558,7 +558,7 @@
      "porte": "unterkunftEntscheidungRepository.kandidatHinzufuegen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2156",
+     "zeile": "src/modules/unterkunft/repository.js:2161",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -566,14 +566,14 @@
      "porte": "unterkunftEntscheidungRepository.kandidatHinzufuegen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1897",
+     "zeile": "src/modules/unterkunft/repository.js:1902",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Dieser Kandidat ist bereits eingetragen.",
-      "quelle": "src/modules/unterkunft/repository.js:1799"
+      "quelle": "src/modules/unterkunft/repository.js:1902"
      },
      "gelesen": "un seul candidat actif pour m05, B07 et le 2026-12-02 : le second appel trouve le candidat déjà là et se fait refuser"
     },
@@ -581,21 +581,21 @@
      "porte": "unterkunftEntscheidungRepository.kandidatHinzufuegen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1897",
+     "zeile": "src/modules/unterkunft/repository.js:1902",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte refuse « Dieser Kandidat ist bereits eingetragen. » : aucun second candidat, aucune seconde ligne de Verlauf",
-     "quelle": "src/modules/unterkunft/repository.js:1683"
+     "quelle": "src/modules/unterkunft/repository.js:1688"
     },
     {
      "porte": "unterkunftEntscheidungRepository.kandidatHinzufuegen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1923",
+     "zeile": "src/modules/unterkunft/repository.js:1928",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "unterkunft_kandidat_angelegt",
-     "quelle": "src/modules/unterkunft/repository.js:1709"
+     "quelle": "src/modules/unterkunft/repository.js:1714"
     },
     {
      "porte": "unterkunftEntscheidungRepository.kandidatHinzufuegen",
@@ -642,9 +642,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.kandidatHinzufuegen (src/modules/unterkunft/repository.js:1885)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.kandidatHinzufuegen (src/modules/unterkunft/repository.js:1890)",
    "tor": "unterkunftEntscheidungRepository.kandidatHinzufuegen",
-   "torOrt": "src/modules/unterkunft/repository.js:1885",
+   "torOrt": "src/modules/unterkunft/repository.js:1890",
    "eingabe": {
     "daten": {
      "mitarbeiterId": "m05",
@@ -686,7 +686,7 @@
      "porte": "unterkunftEntscheidungRepository.kandidatHinzufuegen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2156",
+     "zeile": "src/modules/unterkunft/repository.js:2161",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -733,9 +733,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.kandidatHinzufuegen (src/modules/unterkunft/repository.js:1885)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.kandidatHinzufuegen (src/modules/unterkunft/repository.js:1890)",
    "tor": "unterkunftEntscheidungRepository.kandidatHinzufuegen",
-   "torOrt": "src/modules/unterkunft/repository.js:1885",
+   "torOrt": "src/modules/unterkunft/repository.js:1890",
    "eingabe": {
     "daten": {
      "mitarbeiterId": "m04",
@@ -788,7 +788,7 @@
      "porte": "unterkunftEntscheidungRepository.kandidatHinzufuegen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1858",
+     "zeile": "src/modules/unterkunft/repository.js:1863",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -831,9 +831,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.schrittSetzen (src/modules/unterkunft/repository.js:1983)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.schrittSetzen (src/modules/unterkunft/repository.js:1988)",
    "tor": "unterkunftEntscheidungRepository.schrittSetzen",
-   "torOrt": "src/modules/unterkunft/repository.js:1983",
+   "torOrt": "src/modules/unterkunft/repository.js:1988",
    "eingabe": {
     "id": "<id de la Entscheidung wahl unterkunft au schritt gewaehlt, posée par entscheidungFesthalten>",
     "schritt": "gebucht",
@@ -869,7 +869,7 @@
      "porte": "unterkunftEntscheidungRepository.schrittSetzen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1989",
+     "zeile": "src/modules/unterkunft/repository.js:1994",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",
@@ -907,9 +907,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.schrittSetzen (src/modules/unterkunft/repository.js:1983)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.schrittSetzen (src/modules/unterkunft/repository.js:1988)",
    "tor": "unterkunftEntscheidungRepository.schrittSetzen",
-   "torOrt": "src/modules/unterkunft/repository.js:1983",
+   "torOrt": "src/modules/unterkunft/repository.js:1988",
    "eingabe": {
     "id": "<id de la Entscheidung wahl unterkunft au schritt gewaehlt, posée par entscheidungFesthalten>",
     "schritt": "gebucht",
@@ -969,7 +969,7 @@
      "porte": "unterkunftEntscheidungRepository.schrittSetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2156",
+     "zeile": "src/modules/unterkunft/repository.js:2161",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -977,7 +977,7 @@
      "porte": "unterkunftEntscheidungRepository.schrittSetzen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1987",
+     "zeile": "src/modules/unterkunft/repository.js:1992",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -992,7 +992,7 @@
      "porte": "unterkunftEntscheidungRepository.schrittSetzen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1985",
+     "zeile": "src/modules/unterkunft/repository.js:1990",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, schrittFehler refuse « Dieser Schritt ist bereits gesetzt. » : aucune seconde entrée dans schritte, aucune seconde ligne de Verlauf",
@@ -1002,7 +1002,7 @@
      "porte": "unterkunftEntscheidungRepository.schrittSetzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1999",
+     "zeile": "src/modules/unterkunft/repository.js:2004",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "unterkunft_schritt_gesetzt",
@@ -1054,9 +1054,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.schrittSetzen (src/modules/unterkunft/repository.js:1983)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.schrittSetzen (src/modules/unterkunft/repository.js:1988)",
    "tor": "unterkunftEntscheidungRepository.schrittSetzen",
-   "torOrt": "src/modules/unterkunft/repository.js:1983",
+   "torOrt": "src/modules/unterkunft/repository.js:1988",
    "eingabe": {
     "id": "<id de la Entscheidung wahl unterkunft au schritt gewaehlt, posée par entscheidungFesthalten>",
     "schritt": "gebucht",
@@ -1092,7 +1092,7 @@
      "porte": "unterkunftEntscheidungRepository.schrittSetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2156",
+     "zeile": "src/modules/unterkunft/repository.js:2161",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -1140,9 +1140,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.schrittSetzen (src/modules/unterkunft/repository.js:1983)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.schrittSetzen (src/modules/unterkunft/repository.js:1988)",
    "tor": "unterkunftEntscheidungRepository.schrittSetzen",
-   "torOrt": "src/modules/unterkunft/repository.js:1983",
+   "torOrt": "src/modules/unterkunft/repository.js:1988",
    "eingabe": {
     "id": "<id de la Entscheidung wahl unterkunft au schritt gewaehlt, posée par entscheidungFesthalten>",
     "schritt": "beendet",
@@ -1189,7 +1189,7 @@
      "porte": "unterkunftEntscheidungRepository.schrittSetzen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1858",
+     "zeile": "src/modules/unterkunft/repository.js:1863",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -2047,9 +2047,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.kandidatEntfernen (src/modules/unterkunft/repository.js:1932)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.kandidatEntfernen (src/modules/unterkunft/repository.js:1937)",
    "tor": "unterkunftEntscheidungRepository.kandidatEntfernen",
-   "torOrt": "src/modules/unterkunft/repository.js:1932",
+   "torOrt": "src/modules/unterkunft/repository.js:1937",
    "eingabe": {
     "id": "<id du candidat posé par kandidatHinzufuegen>",
     "grund": "",
@@ -2066,7 +2066,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Ein Entfernen braucht einen Grund.",
-    "quelle": "src/modules/unterkunft/repository.js:1835"
+    "quelle": "src/modules/unterkunft/repository.js:1938"
    },
    "lesen": [
     {
@@ -2084,11 +2084,11 @@
      "porte": "unterkunftEntscheidungRepository.kandidatEntfernen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1933",
+     "zeile": "src/modules/unterkunft/repository.js:1938",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Ein Entfernen braucht einen Grund.",
-     "quelle": "src/modules/unterkunft/repository.js:1835"
+     "quelle": "src/modules/unterkunft/repository.js:1938"
     }
    ],
    "deckt": [
@@ -2119,9 +2119,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.kandidatEntfernen (src/modules/unterkunft/repository.js:1932)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.kandidatEntfernen (src/modules/unterkunft/repository.js:1937)",
    "tor": "unterkunftEntscheidungRepository.kandidatEntfernen",
-   "torOrt": "src/modules/unterkunft/repository.js:1932",
+   "torOrt": "src/modules/unterkunft/repository.js:1937",
    "eingabe": {
     "id": "<id du candidat posé par kandidatHinzufuegen>",
     "grund": "LAUF 4, essai : Kandidat irrtümlich eingetragen",
@@ -2181,7 +2181,7 @@
      "porte": "unterkunftEntscheidungRepository.kandidatEntfernen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2156",
+     "zeile": "src/modules/unterkunft/repository.js:2161",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -2189,14 +2189,14 @@
      "porte": "unterkunftEntscheidungRepository.kandidatEntfernen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1940",
+     "zeile": "src/modules/unterkunft/repository.js:1945",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Dieser Kandidat wurde bereits entfernt.",
-      "quelle": "src/modules/unterkunft/repository.js:1842"
+      "quelle": "src/modules/unterkunft/repository.js:1945"
      },
      "gelesen": "un seul retrait et une seule ligne unterkunft_kandidat_entfernt : le second appel trouve entfernt déjà posé et se fait refuser"
     },
@@ -2204,17 +2204,17 @@
      "porte": "unterkunftEntscheidungRepository.kandidatEntfernen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1938",
+     "zeile": "src/modules/unterkunft/repository.js:1943",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte refuse « Dieser Kandidat wurde bereits entfernt. » : le motif du premier retrait reste, aucune seconde ligne",
-     "quelle": "src/modules/unterkunft/repository.js:1726"
+     "quelle": "src/modules/unterkunft/repository.js:1731"
     },
     {
      "porte": "unterkunftEntscheidungRepository.kandidatEntfernen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1944",
+     "zeile": "src/modules/unterkunft/repository.js:1949",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "unterkunft_kandidat_entfernt",
@@ -2288,9 +2288,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.kandidatEntfernen (src/modules/unterkunft/repository.js:1932)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.kandidatEntfernen (src/modules/unterkunft/repository.js:1937)",
    "tor": "unterkunftEntscheidungRepository.kandidatEntfernen",
-   "torOrt": "src/modules/unterkunft/repository.js:1932",
+   "torOrt": "src/modules/unterkunft/repository.js:1937",
    "eingabe": {
     "id": "<id du candidat posé par kandidatHinzufuegen>",
     "grund": "LAUF 4, essai : Kandidat irrtümlich eingetragen",
@@ -2325,7 +2325,7 @@
      "porte": "unterkunftEntscheidungRepository.kandidatEntfernen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2156",
+     "zeile": "src/modules/unterkunft/repository.js:2161",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -2370,9 +2370,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.kandidatEntfernen (src/modules/unterkunft/repository.js:1932)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.kandidatEntfernen (src/modules/unterkunft/repository.js:1937)",
    "tor": "unterkunftEntscheidungRepository.kandidatEntfernen",
-   "torOrt": "src/modules/unterkunft/repository.js:1932",
+   "torOrt": "src/modules/unterkunft/repository.js:1937",
    "eingabe": {
     "id": "<id du candidat posé par kandidatHinzufuegen>",
     "grund": "second onglet, même retrait",
@@ -2384,7 +2384,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Dieser Kandidat wurde bereits entfernt.",
-    "quelle": "src/modules/unterkunft/repository.js:1842",
+    "quelle": "src/modules/unterkunft/repository.js:1945",
     "werte": [
      {
       "was": "collision du magasin",
@@ -2420,11 +2420,11 @@
      "porte": "unterkunftEntscheidungRepository.kandidatEntfernen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:1858",
+     "zeile": "src/modules/unterkunft/repository.js:1863",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Dieser Kandidat wurde bereits entfernt.",
-     "quelle": "src/modules/unterkunft/repository.js:1842",
+     "quelle": "src/modules/unterkunft/repository.js:1945",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
@@ -2695,9 +2695,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.schrittSetzen (src/modules/unterkunft/repository.js:1983)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.schrittSetzen (src/modules/unterkunft/repository.js:1988)",
    "tor": "unterkunftEntscheidungRepository.schrittSetzen",
-   "torOrt": "src/modules/unterkunft/repository.js:1983",
+   "torOrt": "src/modules/unterkunft/repository.js:1988",
    "eingabe": {
     "id": "<id de la Entscheidung wahl unterkunft au schritt gewaehlt, posée par entscheidungFesthalten>",
     "schritt": "gebucht",
