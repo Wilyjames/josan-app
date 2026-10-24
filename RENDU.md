@@ -292,3 +292,10 @@ Les 3 travaux de CODE restants sont commandés à coordination/POSE par la
 boîte d2 (course cse_015yWm1ZcM4W7sCJ4ffkB2LU) : juge dans la commande
 schichtBestaetigen ; Edge Function géocodage + tolérance ; fonte des trains
 depuis f058d4bc4 + régularisation de la migration au registre.
+
+## RÈGLE NOUVELLE DE WILFRID (24.10 ~16h15) : PLUS AUCUNE POSE EN SOLO
+
+« Avant de déployer, passe par la synchronisation — la coordination ou la
+fenêtre POSE. » Vaut pour toutes les fenêtres : annonce AVANT la pose (boîte
+d2 + RENDU), jamais pendant qu'un train est annoncé. Les poses de ma fenêtre
+d'aujourd'hui sont closes ; la prochaine, d'où qu'elle vienne, se coordonne.
