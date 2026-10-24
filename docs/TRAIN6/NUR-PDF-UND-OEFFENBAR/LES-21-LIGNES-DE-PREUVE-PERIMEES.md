@@ -1,3 +1,28 @@
+> ## ✅ DÉCISION DE WILFRID, 24.10.2026 — L'ORDRE EST FIXÉ
+>
+> « Non : laisse le correctif non commis. K2 rejoue ou retire les 21 lignes
+> d'abord, puis il se commettra sans aucun rouge. »
+>
+> **Donc, dans cet ordre, et pas l'autre :**
+>
+> 1. **K2 rejoue ou retire les 21 lignes** listées ci-dessous, par lot et par
+>    propriétaire. Les **2 du côté écran d'abord** : sans elles la colonne
+>    écran du Gate Sweep n'a aucune mesure.
+> 2. **Puis** `correctif-pret-register-spalten.mjs.txt` se commet — et il se
+>    commettra **sans un seul rouge**, puisque la clause « rien ne se perd en
+>    silence » n'aura plus d'orphelin à nommer.
+>
+> **Ce qui tient la dette entre-temps** :
+> `src/__tests__/lauf4/sceaux-morts-aucun-de-plus.test.js` — commis et **vert**
+> (4/4). Il rougit dès qu'une **22ᵉ** ligne morte apparaît, et réparer fait
+> **baisser** le compte sans jamais le faire rougir. La dette ne peut donc ni
+> grandir en silence, ni pénaliser celui qui la ferme.
+>
+> **État vérifié au moment de la décision** : le correctif est **absent** du
+> coloreur commis (0 occurrence de sa règle dans `register-spalten.mjs` à
+> HEAD), joint en clair à côté de ce dossier, et le registre **ne mente pas**
+> (0 cellule scellée par un geste mort sur 5 751 scellées).
+
 # Les 21 lignes de preuve périmées — registre nominatif, par lot et par propriétaire
 
 > ## ⚠ CORRECTION À MON PROPRE RAPPORT, À LIRE AVANT TOUT
