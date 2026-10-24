@@ -1910,3 +1910,85 @@ du 29 août travaillait sur un arbre d'octobre et réécrivait `WORTLAUT-ABDECKU
 de ses commits. **Conséquence tant que ça dure : tout artefact qu'un crochet réécrit chez elle
 doit être vérifié à la main avant chaque pose**, parce que la garde qui le produit n'est pas
 celle de l'arbre posé.
+
+---
+
+# BATTEMENT 20 — DEUX MESURES DE RÉFÉRENCE, ET UNE ALERTE QUI DEVIENT UN QUITUS
+
+## ① LA L.1424 EST MORTE, PROUVÉE PAR MUTATION — ET C'EST LA LIGNE DE WILFRID
+
+Confirmé de mon côté, indépendamment, avant que les témoins de la pose ne tombent :
+```
+l.1421  if(istVerweigert(e)){ausstandGrundSetzen…;continue;}     profondeur 3
+l.1424  if(istVerweigert(e)){…schonAbgelehnt:true…;continue;}     profondeur 3
+fonction : ausstandSendenIntern()  l.1304                         profondeur 0
+```
+Profondeurs calculées par comptage d'accolades hors chaînes et commentaires. La 1421 finit par
+`continue;` → **la 1424 est inatteignable.**
+```
+l.1424   99af3856b   22.10 10:18   Wilfrid <wilfried_r@yahoo.fr>
+l.1421   f0624b714   23.10 12:54   Claude (SIM5 train 5)
+```
+**Une fenêtre a rendu muette, le lendemain, la ligne du correctif de Wilfrid** — et elle est
+morte en production, puisque `f3c077fa8` est servie.
+
+**Et j'ai mesuré deux choses que la pose n'avait pas dites** : la règle de la retentative
+unique **et** le geste de corbeille au `catch` (l.2190) sont **du même commit de Wilfrid**.
+Donc tout le dispositif est de lui, en **deux cas distincts** : un refus qui *arrive* va
+directement à la corbeille ; une entrée *déjà retenue* se retente une fois puis y va. **La
+fenêtre n'a pas seulement tué une ligne : elle a renvoyé le refus qui arrive sur le chemin
+écrit pour l'AUTRE cas.** Résidu borné, mesuré : `zurueckgehalten++`, `abbruch={grund:
+"verweigert"}`, et une écriture refusée de plus au serveur. `HALTEGRUENDE` contient bien
+`verweigert` (l.19), donc le résultat tient — un cycle plus tard.
+
+**LOI ⑱ — POUR DU CODE MORT, SEULE UNE MUTATION EST UNE PREUVE.** Le témoin `W3` de la pose —
+un `throw` dans la ligne supposée morte, **56/56 inchangés** — est un fait. Une lecture
+d'accolades, même juste, reste une lecture. *Un `throw` qui ne jette jamais est une preuve ;
+une lecture ne l'est jamais.*
+
+## ② MA PROPRE FAUTE, ET ELLE EST D'UN SIGNE
+
+J'avais affirmé que la 1421 n'existait plus sur la tête du train. **Faux.** J'avais lu le diff
+`v2-socle → d2-rouges`, vu **des `+` et aucun `-`**, et conclu un *remplacement*.
+**LOI ⑰ — DANS UN DIFF, C'EST LA LIGNE QUI MANQUE QUI PORTE L'INFORMATION : un `+` sans `-`
+est un AJOUT, pas un remplacement.** Miroir exact de la faute de la pose : elle avait mesuré
+un seul côté, moi un seul signe.
+
+## ③ L'ALERTE QUI DEVIENT UN QUITUS — ET C'EST MA LOI ③ QUI SE MESURE
+
+La pose a recalé 44 citations sur le critère « absente à n ET présente à +6 ». Ma loi ③ dit
+qu'*une clause qui mesure une FENÊTRE garantit le voisinage, pas le point* : la clause ⑦ fait
+`L.slice(n-4, n+3)`, soit **±3** de tolérance. Tout ce qui aurait dérivé de 1 à 3 resterait
+donc **vert et périmé**. J'allais l'écrire comme une alerte.
+
+**Mesuré d'abord**, sur `origin/fonte-train11` (`876df9e4d`), en reprenant **mot pour mot** la
+découpe `teile`, la normalisation et les deux cas spéciaux du banc (l.359-367) :
+
+| mesure | valeur |
+|---|---|
+| citations | **2902** |
+| hors fenêtre (⑦ rougirait) | **0** — son 9/9 corroboré indépendamment |
+| illisibles · motif introuvable en serré | **0 · 0** — l'instrument conclut sur chacune |
+| **exactes** | **2892** |
+| masquées par la tolérance | **10** — −1 : 6 · +1 : 4 · ±2 : 0 · ±3 : 0 |
+
+**Dix sur 2902, toutes à une ligne, aucune au-delà. La dérive de +6 du lot KW44 est entièrement
+reprise.** Et six des dix citent `torwache.js:81` là où la convention du banc dit `:80` : une
+incohérence de convention, pas une dérive. **Septième alerte retirée avant envoi aujourd'hui —
+et celle-là, la mesure ne l'a pas seulement réfutée, elle a quantifié le contraire.**
+
+**Chiffre de référence inscrit : 2892/2902 exactes, 10 masquées à ±1.** Si ce nombre monte un
+jour, on saura depuis quand.
+
+## ④ LE CRITÈRE QUI REND LA POSE COHÉRENTE
+
+Pourquoi elle accepte le recalage des citations dans ce train et refuse la l.1424 :
+**`kontrollen.mjs` n'est pas embarqué dans le bundle ; la l.1424 est un chemin d'ÉCRITURE.**
+**LOI ⑲ — un recalage d'artefact hors bundle et un chemin d'écriture en production ne sont pas
+la même classe de geste.** C'est ce qui transforme deux décisions opposées dans le même train
+en une règle, au lieu d'un arbitraire.
+
+## ÉTAT
+Le train part avec **un** rouge — `m4-rejeu`, le mien, pris demain — et **retire trois rouges
+de la production** (`sim5-plansenden-knopf` ④, `n337` ⑧, `kontrollen` ⑦), tous trois rouges sur
+`f3c077fa8` c'est-à-dire en ligne. Version ID à inscrire dès qu'ils tombent.
