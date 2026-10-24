@@ -463,6 +463,30 @@ describe("⑤ T11 — « tout le Lohn, et écrire » : l'état définitif du 24.
     // et le regard du Wortlaut 222 vit toujours par `zeitbefund`, pas par la paie
     expect(darfSchreiben("zeitbefund", "teamleiter")).toBe(true);
   });
+
+  // L'ordre nominatif dit « il doit avoir TOUT les acces pour l lohn ». Le
+  // mesurer contre une liste ecrite a la main serait se mesurer a soi-meme :
+  // on le mesure donc contre le PROFIL `lohn`, qui est la paie de la maison.
+  it("« TOUT les acces pour le Lohn » — mesuré contre le PROFIL `lohn` lui-même", () => {
+    const ecrit = (r) => Object.keys(SCHREIB_BEREICHE)
+      .filter((b) => (SCHREIB_BEREICHE[b].standard || []).includes(r));
+
+    // ① AUCUNE vue du profil `lohn` ne lui manque — la lecture est entiere.
+    const vuesManquantes = DISPO_ALLOW.lohn.filter((v) => !ansichtenVon("teamleiter").includes(v));
+    expect(vuesManquantes, "une vue de la paie qui lui manquerait").toEqual([]);
+
+    // ② Et du cote de l'ECRITURE, un seul domaine du profil `lohn` lui reste
+    //    ferme : `abwesenheit`. Ce n'est PAS la paie — c'est le metier de la
+    //    verwaltung, de l'unterkunft et du lohn, et le hotfix du matin l'a
+    //    retire parce qu'il n'est pas de son sort. La regle generale « voir
+    //    sans ecrire » y tient donc, et c'est VOULU : l'ordre ne fait sortir
+    //    que le Lohn. Si un jour ce tableau en nomme un deuxieme, ce point
+    //    rougit et la question se repose a Wilfrid — c'est tout son office.
+    const fermesDuLohn = ecrit("lohn").filter((b) => !ecrit("teamleiter").includes(b));
+    expect(fermesDuLohn, "seul `abwesenheit` reste fermé, et il n'est pas la paie")
+      .toEqual(["abwesenheit"]);
+    expect(ansichtenVon("teamleiter"), "il la VOIT, il ne l'écrit pas").toContain("abwesenheiten");
+  });
 });
 
 // ============================================================

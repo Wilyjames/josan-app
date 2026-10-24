@@ -2,13 +2,46 @@
 
 # RENDU — T11-DÉCISIONS · les quatre postes du TRAIN 11
 
-Branche **`t11-decisions`** · base **`fonte-deux-lignees` `5ab6564b2`** (le lot teamleiter
-y est déjà absorbé) · **TÊTE = le commit qui porte ce RENDU**, le quatrième.
+## ⚡ EN TÊTE — LA TROISIÈME RE-VISÉE DE Q3 EST **POSÉE ET MESURÉE** : « TOUT LE LOHN, ET ÉCRIRE »
 
-**LES QUATRE POSTES SONT COUVERTS**, et un **CINQUIÈME** s'est ajouté en cours de route :
-Wilfrid a renversé la décision Q3 par un second ordre du même jour (« on a changé de
-team leader… donc maintenant, inclut le Lohn »). Quatre commits de code, poussés au fur
-et à mesure :
+**L'ordre nominatif de Wilfrid**, relayé par d2 le 24.10 : *« non le lohn il doit ecrire
+egalement il doit avoir tout les acces pour l lohn »* — et de sa propre main dans la même
+heure : *« Il doit avoir accès à tout dans le Lohn. Il doit même pouvoir écrire. Mais il
+doit seulement lire le Einsatzleitung, les statistiques, le carburant. »* Il l'a ensuite
+borné lui-même une troisième fois : *« il ne perd aucune vue mais il lit sans pouvoir
+ecrire.. il doit pouvoir voir pour coordonné »*.
+
+**C'EST FAIT, ET C'EST MESURÉ** — commits `776bef779` (le Lohn entier) et `b97a5b5ab`
+(la digue de lecture). **La re-visée « lecture seule » de `800273a81` est entièrement
+remplacée**, et la correction qu'elle avait rendue nécessaire est **retirée** parce que
+l'ordre définitif en supprime la cause.
+
+| Ce que l'ordre dit | État | Mesure |
+|---|---|---|
+| **toutes** les vues de la paie, **`loehne` comprise** | **OUVERTES** | **36 → 40** vues ; plus **aucune** vue du profil `lohn` ne lui manque (vérifié par différence d'ensembles) |
+| les **taux horaires** | **OUVERTS** | `darfLohnsaetze("teamleiter")` = `true`, **dérivé** de `loehne` — une seule autorité pour l'écran **et** le réseau |
+| **écrire** la paie | **OUVERT** | les **5** domaines : `lohn`, `lohn_abzuege`, `lohn_export`, `abschluss`, `buero` — **la liste réelle de la matrice**, pas une liste à côté |
+| alignement sur le périmètre du profil `lohn` | **VÉRIFIÉ** | le seul domaine que `lohn` écrit et lui non est **`abwesenheit`** — qui n'est **pas** la paie (métier verwaltung / unterkunft / lohn, retiré par le hotfix du matin) : la règle générale y tient, comme demandé |
+| la règle générale « voir sans écrire » **ailleurs** | **TIENT** | **19** domaines fermés, **chacun avec la vue qui reste ouverte en face** ; et ce qu'il écrit est **exactement** les **32** domaines que des **ordres nomment** — `51 = 32 + 19`, sans trou |
+
+**⚠ CE QUI N'EST PAS À MOI, ET QUI EST CHIFFRÉ LIGNE PAR LIGNE : une MIGRATION SQL.** Les
+écrans s'ouvrent, **le réseau refuserait** : le rôle `teamleiter` n'a ni `lohn.select`, ni
+`lohnsatz.select`, ni `lohn.write`, ni `abschluss.write`, ni `lohnklaerung.antworten`, et
+le semis `app_state_bereich_standard` manque de **5 lignes** (le banc `l15` ⑥ le dit).
+**Le SQL est un interdit de ce lot** → chapitre ⑤, § *LA DETTE*, prêt à écrire pour POSE.
+La dette est **déclarée au banc** (`WARTET_AUF_MIGRATION`), pas laissée tacite.
+
+Et **quatre** rouges d'artefact de pose (non plus deux), chiffrés au chapitre ⑤ — ils
+restent au train, comme prévu.
+
+---
+
+Branche **`t11-decisions`** · base **`fonte-deux-lignees` `5ab6564b2`** (le lot teamleiter
+y est déjà absorbé) · **TÊTE = `b97a5b5ab`**, le commit qui porte ce RENDU.
+
+**LES QUATRE POSTES SONT COUVERTS**, et **DEUX** s'y sont ajoutés en cours de route : Wilfrid
+a renversé la décision Q3 par un second ordre du même jour, puis l'a élargi et borné par un
+troisième. Six commits de code, poussés au fur et à mesure :
 
 | Poste | Commit | État |
 |---|---|---|
@@ -19,7 +52,7 @@ et à mesure :
 | ⑤ **Q3 RE-VISÉE DEUX FOIS** — « tout le Lohn, et écrire » | `800273a81` puis `776bef779` | **FAIT**, mesuré — **une dette SQL chiffrée pour POSE**, et **quatre rouges d'artefact de pose** chiffrés pour la coordination |
 | ⑥ **La quatrième phrase** — « il ne perd aucune vue » | la tête | **FAIT**, **0 ligne de code** : Wilfrid a tranché, et la décision est désormais **tenue par un banc** |
 
-**BANC NOMMÉ, NEUF : `src/__tests__/sim5-t11-decisions.test.js` — 28 clauses, 28 vertes.**
+**BANC NOMMÉ, NEUF : `src/__tests__/sim5-t11-decisions.test.js` — 29 clauses, 29 vertes.**
 Il porte six chapitres : ① Q1 · ② la conséquence dérivée · ③ Q3 · ④ la divergence ·
 ⑤ « tout le Lohn, et écrire » · ⑥ « il ne perd aucune vue, mais il lit sans écrire ».
 Aucune suite complète jouée (interdit tenu) ; les familles touchées l'ont été, et **chaque
@@ -534,7 +567,7 @@ surcharges.
 
 | Course | Résultat |
 |---|---|
-| `sim5-t11-decisions` + `sim5-teamleiter-nur-lesen` | **58/58 vertes** (28 + 30) |
+| `sim5-t11-decisions` + `sim5-teamleiter-nur-lesen` | **59/59 vertes** (29 + 30) |
 | `src/lib/__tests__` entier + mes 8 bancs hors-lib | **4 140 vertes / 11 rouges**, et **les 11 pré-existent** (contre-épreuve ci-dessous) |
 | le balayage des DROITS : **230 fichiers / 4 683 clauses** | **14 rouges**, classés un par un : **4 d'artefact de pose** (chiffrés) · **6 pré-existants** sur la base (contre-épreuve) · **3 re-visés 1:1 dans ce tour**, maintenant verts · **1 = la dette SQL** (le semis `app_state_bereich_standard`). **Aucun rouge de droit ne reste qui soit à moi et corrigeable ici.** |
 | `lohn` + `dateien` + `einsatzsteuerung` + `unterkunft` + `chat` + el-prime | **419 fichiers / 4 887 clauses — 0 rouge** |
@@ -667,7 +700,7 @@ suspens est la **dette SQL du chapitre ⑤**, qui n'est pas la mienne à écrire
 ## CE QUE LA VÉRIFICATRICE PEUT REJOUER
 
 ```bash
-# les deux bancs nommés du lot — 58/58
+# les deux bancs nommés du lot — 59/59
 npx vitest run src/__tests__/sim5-t11-decisions.test.js \
                src/__tests__/sim5-teamleiter-nur-lesen.test.js
 
