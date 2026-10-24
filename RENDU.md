@@ -3,13 +3,14 @@
 Branche `t10-lohn-miroir-migrationsordnung`, depuis `origin/v2-socle`
 (`71d168f3`). Campagne SIM5, coordination d2. Visé : **TRAIN 10**.
 
-Trois fichiers, deux volets.
+25 fichiers, trois volets.
 
 | fichier | état |
 |---|---|
 | `src/modules/lohn/repository.js` | remplacements purs — 24 insertions, 20 suppressions |
 | `supabase/migrations/20260912155000_t10_tankbeleg_zuordnungen_vor_ihrem_nachbarn.sql` | **NEUF** |
 | `src/__tests__/lauf4/t10-lohn-miroir-und-migrationsordnung.test.js` | **NEUF** — le banc du lot |
+| `src/__tests__/bugs947/l15/_pglite-dekor.js` + **21 bancs** | volet C — le contournement `VORHER` retiré |
 
 ---
 
@@ -30,6 +31,13 @@ clauses, sept cas.
   aucune lecture n'est non filtrée. Verte avant comme après : ce n'est pas un
   essai de régression, c'est la mesure qui a **autorisé** la coupe, remise en
   jeu à chaque passage.
+- **④ Plus un seul banc ne réordonne la chaîne.** Ajoutée au retrait du volet C.
+  Ce qu'elle garde n'est pas « `VORHER` est parti » — un nom se change — mais la
+  **propriété** : aucune source du dépôt ne porte de table
+  `{ "<migration>.sql": "<migration>.sql" }`, quel que soit le nom de la
+  variable. Un banc qui réordonne mesure une base que `supabase db reset` ne
+  produira jamais. **Rouge sur 22 fichiers**, chacun nommé dans le message
+  d'échec ; verte après.
 - **③ L'ordre vrai des noms de fichiers.** La chaîne jouée dans l'ordre que
   `supabase db reset` applique — `readdirSync().sort()`, **aucun `VORHER`** —
   jusqu'à `20260912160000` incluse, sur PGlite vierge. Puis le relevé de l'état
@@ -46,6 +54,10 @@ clauses, sept cas.
 | lint | `eslint` sur les deux fichiers JS touchés | `EXIT=0` |
 | voisins du volet A | 6 bancs `lohn`/`demo` qui traversent `konfigSetzen` | `EXIT=0` — 44 verts |
 | voisins du volet B | 3 bancs PGlite pleine chaîne par le décor partagé | `EXIT=0` — 20 verts |
+| **④ rouge d'abord** | la clause de garde, avant le retrait | `EXIT=1` — 22 fichiers nommés |
+| **volet C** | les 21 bancs touchés + le banc du lot | `EXIT=0` — **180 verts** (22 fichiers) |
+| **volet C, décor** | les 4 consommateurs du décor **non** modifiés | `EXIT=0` — 33 verts |
+| lint, volet C | `eslint` sur mes 23 fichiers modifiés | `EXIT=0` |
 
 Le rouge, mot pour mot :
 
@@ -247,25 +259,91 @@ n'est pas concerné.
 
 ---
 
+## VOLET C — `VORHER` retiré (demandé par la coordination après le rendu)
+
+Le contournement n'avait plus d'objet dès que la cause était corrigée. Fait sur
+cette branche, comme demandé.
+
+### Le périmètre réel : 22 fichiers, pas 27
+
+Mon chiffre de « 26 copies » au premier rendu était **faux**, et je le corrige :
+il venait d'un `grep -rln "const VORHER"`, qui ramassait des **homonymes**.
+Cinq fichiers portaient un `VORHER` sans aucun rapport avec les migrations :
+
+| fichier | ce que `VORHER` y désigne |
+|---|---|
+| `verwaltung/__tests__/sim5-t6u-cascade-16-le-refus-se-propage.test.js:88` | le mois passé (`monatPlus(JETZT, -1)`) |
+| `__tests__/agenten-konf2-S38-die-prokura-des-tauschs.test.js:282` | un nom de personne (`"P-KETTE-MA1 Yilmaz"`) |
+| `lib/smart/__tests__/smart-h2-bilanz.test.js:30` | un relevé de décisions avant/après |
+| `lib/__tests__/agenten-bauB-lohn-bereiche-in-der-matrix.test.js:38` | `VORHER_ABZUEGE`, des listes de rôles |
+| `lib/__tests__/agenten-bau7-die-matrix-gewinnt-zwei-bereiche.test.js:45` | `VORHER_STAMM`, une liste de rôles |
+
+**Non touchés** : ils n'ont rien à voir avec l'ordre des migrations.
+
+Le vrai périmètre, relevé sur la **table de réordonnancement elle-même** et non
+sur le nom de la variable : **22 fichiers** — le décor partagé et **21 bancs**.
+Les deux comptes concordent (22 déclarations, 22 usages), donc aucun fichier ne
+la déclarait sans s'en servir, ni l'inverse.
+
+### Le retrait
+
+- **La table** (`const VORHER = { … }` / `export const …`) : partie des 22.
+- **Les deux maillons de chaîne** qui s'en servaient —
+  `.filter((f) => !Object.values(VORHER).includes(f))` et
+  `.flatMap((f) => (VORHER[f] ? [VORHER[f], f] : [f]))` — partis : la
+  construction de la liste redevient `readdirSync(MIG).filter(…).sort()`.
+  Fait par substitution régulière, avec une assertion `déclaration == 1 et
+  usage == 1` par fichier avant d'écrire, et `"VORHER" not in s` après : aucun
+  fichier n'a été écrit sans que les deux tiennent.
+- **Le cas particulier conservé** : `sim5-o4-migrationen-zweimal-pglite.test.js`
+  enchaînait un `.filter((f) => !MIENNES.includes(f))` sur la même liste. Ce
+  filtre-là n'a rien à voir avec l'ordre et **reste** — vérifié à l'œil sur le
+  résultat.
+- **Le décor partagé** : la table part, et **la raison prend sa place**. Le
+  commentaire promettait « les deux que `VORHER` reordonne » sans dire pourquoi ;
+  il porte maintenant le défaut mesuré, le fichier qui le corrige, et la règle
+  (« le seul ordre qu'une vraie base applique — donc le seul que ce décor a le
+  droit de jouer »). C'est ce silence qui avait coûté : le contournement était
+  recopié 21 fois sans que personne sache ce qu'il cachait.
+
+### Ce qui le tient
+
+La clause **④** du banc du lot, ajoutée **rouge d'abord** : elle a nommé les 22
+fichiers avant le retrait. Elle interdit la **forme**, pas le nom — une table
+`{ "<migration>.sql": "<migration>.sql" }` dans n'importe quelle source de
+`src/` — de sorte qu'un contournement rebaptisé ne passerait pas davantage. Mon
+banc s'exclut lui-même, puisqu'il cite forcément la forme qu'il interdit.
+
+### Les quatre consommateurs du décor que je n'ai PAS modifiés
+
+`cpu-21-10-publikation-und-glocken-pglite`, `t2-app-state-lesen-sensible-schluessel`,
+`josan-v2-001-app-state-rechte-serverseitig`, `sim5-o6-nachfassen-im-serverseitigen-semis`
+importent `migrationsListe()` sans déclarer la table : ils ne sont pas dans le
+diff, mais **l'ordre qu'ils jouent change**. Joués : `EXIT=0`, 33 verts.
+
+### Deux erreurs de lint, qui ne sont pas les miennes
+
+`eslint` sur l'arbre signale deux `no-unused-vars` :
+`bugs947/l15/sim5-o6-nachfassen-im-serverseitigen-semis.test.js:23` (`process`)
+et `sim5-korrektur-perf/_explain.js:28` (`ohneSupabaseExtension`). **Vérifié par
+`git stash` : les deux préexistent sur le commit de départ**, dans des fichiers
+que je n'ai pas touchés. Je ne les corrige pas — fichiers d'autres lots, hors
+périmètre. `eslint` sur mes 23 fichiers modifiés : `EXIT=0`.
+
+---
+
 ## QUESTIONS
 
 Deux vraies questions de produit. **Je ne me suis pas arrêté pour elles** — rien
 dans le livré n'en dépend.
 
-**Q1 — `VORHER` est maintenant du poids mort : qui le retire ?**
-Le contournement de `_pglite-dekor.js:49` n'a plus d'objet : la chaîne tient
-dans l'ordre vrai. Je ne l'ai **pas** retiré, et c'est un choix : ce fichier est
-le décor partagé, importé par **6 bancs** — et la ligne `VORHER` est **recopiée
-à la main dans 26 autres** (`grep -rln "const VORHER" src/` → 27 fichiers, le
-décor compris), répartis sur plusieurs lots. Le modifier depuis un lot, c'est
-écrire dans le fichier d'un autre et risquer une collision au train.
-**Proposition :** le train retire `VORHER` du décor **et ses 26 copies**, en une
-passe, une fois T10 fusionné — `migrationsListe()` redevient
-`readdirSync().sort()`, sans exception. Tant qu'il est là il est inoffensif
-(mon fichier passe avant lui dans les deux ordres, les 3 bancs pleine chaîne
-joués sont verts), mais il masquera le prochain défaut d'ordre comme il a masqué
-celui-ci — et 26 copies d'un contournement non commenté, c'est 26 endroits où
-le prochain lecteur croira que l'ordre vrai est celui-là.
+**Q1 — RÉSOLUE, et plus une question.** La coordination a tranché après le
+rendu : retrait sur cette branche. C'est le **volet C** ci-dessus. Il reste une
+remarque, pas une question : le train héritera donc d'un diff de 25 fichiers au
+lieu de 3, dont 21 bancs d'autres lots. Le changement y est **mécanique et
+identique partout** (une déclaration et deux maillons de chaîne retirés, rien
+d'autre), ce qui devrait rendre les conflits lisibles ; si un autre lot touche
+l'un de ces 21 bancs, c'est sur cette ligne-là que la fonte se décidera.
 
 **Q2 — la bascule KV→tables du Lohn est-elle encore au programme ?**
 Le rapport écrans/lohn posait la question à Wilfrid et elle reste ouverte. Ce
@@ -281,7 +359,9 @@ ici : du code mort est parti, rien n'a été choisi à la place de qui que ce so
 ## Discipline
 
 - 1:1 : `repository.js` en remplacements purs (24/20) ; tout le code neuf en
-  fichiers **neufs**.
+  fichiers **neufs**. Volet C : retrait mécanique et identique sur 22 fichiers,
+  substitution régulière avec assertion avant et après écriture — aucun des 22
+  n'a reçu autre chose que le retrait du contournement.
 - Aucun artefact fabriqué commité : pas de `gate-sweep.json`, pas de `LIENS-*`,
   pas de `*.kontrolle.json`.
 - Banc de lot en fichier neuf, rouge d'abord, composition nommée, codes nus

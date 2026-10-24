@@ -46,14 +46,28 @@ export const DECOR = `
 `;
 export const ohneSupabaseExtension = (sql) =>
   sql.replace(/^create extension if not exists pg_(cron|net)\b[^;]*;$/gim, "-- (banc) extension retiree");
-export const VORHER = { "20260912160000_ln_und_rechnungen_prozesstabellen.sql": "20260912180000_kv_kraftstoff_fuhrpark_je_vorgang_eine_zeile.sql" };
-
-
-/** Les migrations, dans l'ordre, avec les deux que `VORHER` reordonne. */
+/** Les migrations, DANS L'ORDRE DE LEURS NOMS, et rien d'autre.
+ *
+ *  24.10.2026 · LOT T10 — IL Y AVAIT ICI UNE TABLE QUI EN REORDONNAIT DEUX,
+ *  sans un mot pour dire pourquoi : elle faisait jouer la migration
+ *  20260912180000 avant la 20260912160000. Le motif, retrouve en la retirant :
+ *  160000 travaille `public.tankbeleg_zuordnungen` de sa ligne 644 a sa ligne
+ *  1048 sans jamais la creer, et sa creatrice est 180000, qui porte un nom plus
+ *  grand et passe donc APRES. Sur une vraie base, `supabase db reset` mourait
+ *  a la 644 — mais pas ici, parce que cette table redressait l'ordre pour le
+ *  banc SEUL. Un contournement dans le decor rendait la chaine verte et
+ *  laissait le defaut entier dehors ; il etait en outre recopie a la main dans
+ *  21 bancs, chacun en silence.
+ *
+ *  LA CAUSE EST CORRIGEE, le contournement n'a plus d'objet :
+ *  20260912155000_t10_tankbeleg_zuordnungen_vor_ihrem_nachbarn.sql rend la
+ *  table a 160000 avant qu'elle n'en ait besoin. L'ordre des noms suffit, et
+ *  c'est le SEUL ordre qu'une vraie base applique — donc le seul que ce decor
+ *  a le droit de jouer : un banc qui en jouerait un autre mesurerait une base
+ *  que personne ne produira jamais.
+ *  Tenu par src/__tests__/lauf4/t10-lohn-miroir-und-migrationsordnung.test.js ③④. */
 export function migrationsListe() {
-  return fs.readdirSync(MIG).filter((f) => f.endsWith(".sql")).sort()
-    .filter((f) => !Object.values(VORHER).includes(f))
-    .flatMap((f) => (VORHER[f] ? [VORHER[f], f] : [f]));
+  return fs.readdirSync(MIG).filter((f) => f.endsWith(".sql")).sort();
 }
 
 /** Joue un fichier de migration, et NOMME celui qui tombe. */

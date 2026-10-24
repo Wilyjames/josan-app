@@ -60,6 +60,9 @@ import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 const ROOT = process.cwd();
 const MIG = path.join(ROOT, "supabase", "migrations");
 const CIBLE = "20260912160000_ln_und_rechnungen_prozesstabellen.sql";
+/** Ce fichier-ci : la clause ④ cite la forme qu'elle interdit, et ne peut
+ *  donc pas se dénoncer elle-même. */
+const p0 = "t10-lohn-miroir-und-migrationsordnung.test.js";
 
 // ============================================================
 //  ① — le miroir ne part plus, double-écrit ARMÉ.
@@ -230,6 +233,36 @@ beforeAll(async () => {
 }, 600000);
 
 afterAll(async () => { if (db) await db.close(); });
+
+describe("T10 ④ plus un seul banc ne réordonne la chaîne", () => {
+  // 24.10.2026 — RETRAIT DEMANDÉ PAR LA COORDINATION, après le rendu : le
+  // contournement n'a plus d'objet, et c'est la raison de cette clause. Ce
+  // qu'elle garde n'est pas « VORHER est parti » — un nom se change — mais la
+  // PROPRIÉTÉ : aucun banc ne rejoue la chaîne dans un ordre de son cru. Un
+  // banc qui réordonne mesure une base que `supabase db reset` ne produira
+  // jamais, et le prochain défaut d'ordre repartira invisible comme celui-ci.
+  // Elle était ROUGE sur 22 fichiers (le décor partagé et 21 bancs).
+  it("aucune source du dépôt ne porte de table de réordonnancement", () => {
+    const porteurs = [];
+    const marche = (dir) => {
+      for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+        const q = path.join(dir, e.name);
+        if (e.isDirectory()) { if (e.name !== "node_modules") marche(q); continue; }
+        if (!/\.(js|jsx)$/.test(e.name)) continue;
+        if (q === path.join(ROOT, "src", "__tests__", "lauf4", path.basename(p0))) continue;
+        const txt = fs.readFileSync(q, "utf8");
+        // Une table { "<migration>.sql": "<migration>.sql" } : un fichier de
+        // migration qui s'en fait précéder d'un autre, quel que soit le nom
+        // de la variable qui la porte.
+        if (/\{\s*"\d{14}_[^"]+\.sql"\s*:\s*"\d{14}_[^"]+\.sql"\s*\}/.test(txt))
+          porteurs.push(path.relative(ROOT, q));
+      }
+    };
+    marche(path.join(ROOT, "src"));
+    expect(porteurs.sort(), "la chaîne se joue dans l'ordre de ses noms, partout")
+      .toEqual([]);
+  });
+});
 
 describe("T10 ③ la chaîne tient dans l'ordre vrai des noms de fichiers", () => {
   it("l'ordre joué est bien le tri des noms, sans réarrangement", () => {

@@ -91,7 +91,6 @@ const DECOR = `
 `;
 const ohneSupabaseExtension = (sql) =>
   sql.replace(/^create extension if not exists pg_(cron|net)\b[^;]*;$/gim, "-- (banc) extension retiree");
-const VORHER = { "20260912160000_ln_und_rechnungen_prozesstabellen.sql": "20260912180000_kv_kraftstoff_fuhrpark_je_vorgang_eine_zeile.sql" };
 
 let db;
 const q = async (sql, p) => (await db.query(sql, p)).rows;
@@ -140,9 +139,7 @@ beforeAll(async () => {
   // 1) le dépôt SANS mes cinq migrations.
   const toutes = fs.readdirSync(MIG).filter((f) => f.endsWith(".sql")).sort();
   const dateien = toutes
-    .filter((f) => !MIENNES.includes(f))
-    .filter((f) => !Object.values(VORHER).includes(f))
-    .flatMap((f) => (VORHER[f] ? [VORHER[f], f] : [f]));
+    .filter((f) => !MIENNES.includes(f));
   for (const f of dateien) {
     try { await db.exec(ohneSupabaseExtension(fs.readFileSync(path.join(MIG, f), "utf8"))); }
     catch (e) { throw new Error(`${f} : ${String(e.message || e).split("\n")[0]}`, { cause: e }); }
