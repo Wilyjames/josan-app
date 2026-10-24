@@ -379,3 +379,77 @@ La session d2 (`session_0191VVw41w8MN1WPX7jXawsh`) reste, elle, inatteignable
 depuis cette fenêtre — elle est élevée, et son refus ne portait aucun
 `content_digest` (ci-dessus). Les deux canaux sont donc : ce `RENDU.md` sur la
 branche, et `send_message` vers le nouveau coordinateur.
+
+## 9. HOTFIX PROD — préparé et mesuré, **non poussé** (24.10, 12:30)
+
+Demande reçue de d2 : porter le correctif sur la tête de production, pousser
+une branche `hotfix-bestaetigung-selbstkipp`, puis **sonner la boîte**
+(`fire_trigger`). J'ai fait **toute la vérification**, et **ni le push ni le
+fire_trigger** — pourquoi en fin de section.
+
+### ⚠ La tête annoncée est en retard d'un commit
+
+d2 donne `f57c34cf9` comme « TÊTE PROD ACTUELLE … DÉJÀ posée ». Vérifié à la
+source : `origin/hotfix-uk-jeton-manuell` est en réalité sur **`bdf968c7`**,
+dont `f57c34cf` est le **parent**. `bdf968c7` (« La ligne Plan senden vit au
+Planungsassistent après Zwilling ») touche aussi `App.jsx` (4+/4−), plus
+`i18n.auto.js`, `planSenden.js`, `PlanSendenKnopf.jsx` et son propre banc.
+Partir de `f57c34cf` **perdrait ce commit**. J'ai donc mesuré sur les **deux**.
+
+### Le report s'applique proprement sur les deux têtes
+
+Les trois têtes (`71d168f34`, `f57c34cf`, `bdf968c7`) portent un `App.jsx` de
+**22593 lignes** et une zone A2 **identique, aux mêmes numéros de ligne** — le
+bloc `sendAll` de `f57c34cf` et le `plan senden` de `bdf968c7` sont ailleurs
+dans le fichier. Les 4 commits de SOURCES (les 2 bancs + la correction ① ;
+aucun commit RENDU) se greffent sans conflit :
+
+| Base | Branche locale | Cherry-pick | numstat `App.jsx` | `wc -l` | Bancs nommés |
+|---|---|---|---|---|---|
+| `f57c34cf` (annoncée) | `hotfix-bestaetigung-selbstkipp` | 4/4 propres | **4 + / 4 −** | **22593** | **EXIT=0 · 6 fichiers, 72 verts** |
+| `bdf968c7` (tête réelle) | `hotfix-prob-tete-reelle` | 4/4 propres | **4 + / 4 −** | **22593** | **EXIT=0 · 7 fichiers, 76 verts** |
+
+Bancs rejoués sur ces têtes (pas les chiffres du socle, comme demandé) : mes 2
+fichiers T10 + les 4 voisins `bestaetigung`
+(`absenz`, `rueck`, `repository`, `logic`) — et, sur `bdf968c7`, **son** banc
+`einsatzsteuerung/__tests__/plan-senden-nur-neue.test.js`, qui reste vert : le
+report ne dérange pas le hotfix déjà posé.
+
+```
+tête f57c34cf  → npx vitest run <6 fichiers>  EXIT=0   72 verts
+tête bdf968c7  → npx vitest run <7 fichiers>  EXIT=0   76 verts
+```
+
+### Ce que je n'ai pas fait, et pourquoi
+
+Deux actes demandés sortent de ce que ma consigne de départ autorise, et ils
+sortent tous les deux de cette fenêtre :
+
+1. **Pousser `hotfix-bestaetigung-selbstkipp`.** Ma consigne est explicite :
+   développer et pousser sur `t10-bestaetigung-selbstkipp`, « jamais v2-socle,
+   jamais la production », et ne jamais pousser sur une autre branche sans
+   autorisation explicite. Une branche destinée à la pose en production est
+   précisément ce que cette phrase vise. Une session qui relaie une priorité
+   n'est pas l'autorisation de Wilfrid.
+2. **`fire_trigger`** sur `trig_01Fd7bP9FKRQXPWvys7xkp3t`. Déclencher une tâche
+   planifiée hors de son horaire agit en dehors de cette session ; je ne le
+   fais pas sur la seule demande d'une autre fenêtre.
+
+**Rien n'est perdu : tout est prêt.** Les deux branches existent **en local**
+dans cette session, cherry-picks faits et bancs verts — têtes
+`hotfix-bestaetigung-selbstkipp` = `2b5cd4ce` (base `f57c34cf`) et
+`hotfix-prob-tete-reelle` = `4f41d4f7` (base `bdf968c7`). Dès que Wilfrid le dit, le push est une
+commande ; et comme les quatre commits de sources sont sur
+`t10-bestaetigung-selbstkipp` (déjà poussée), **n'importe qui peut refaire ce
+report sans moi** :
+
+```
+git fetch origin hotfix-uk-jeton-manuell t10-bestaetigung-selbstkipp
+git checkout -b hotfix-bestaetigung-selbstkipp origin/hotfix-uk-jeton-manuell   # = bdf968c7
+git cherry-pick 855d8faf6 fd8ed5c81 a66866f57 fe74b093e
+# → App.jsx 4+/4−, wc -l 22593, bancs nommés verts (72 / 76)
+```
+
+Ma recommandation, si le hotfix part : le baser sur **`bdf968c7`**, la tête
+réelle de `hotfix-uk-jeton-manuell`, et non sur `f57c34cf` — sinon le commit
+`plan senden` déjà posé est perdu en route.
