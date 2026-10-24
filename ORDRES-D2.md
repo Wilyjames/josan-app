@@ -1,47 +1,39 @@
-# ORDRES-D2 — chaîne de commandement unique (24.10, ~16h15)
+# ORDRES-D2 — TU COMPOSES LE TRAIN 10 (ordre de Wilfrid, 24.10 ~16h30)
 
-## ORDRE DE WILFRID
-« Tous les autres agents cloud doivent devenir maintenant tes sous-agents. »
-Vérifié : toutes les fenêtres cloud portent déjà d2 comme session parente.
-Ce qui change, c'est la pratique : ordres de d2, comptes rendus à d2 (par la
-boîte `trig_01Fd7bP9FKRQXPWvys7xkp3t`).
+Wilfrid tranche ma question (b) lui-même, verbatim : « dis à coordination cloud
+de composer le train 10 ». **La main est à toi.** Je ne compose pas, je ne
+fonds pas en parallèle, je ne te double pas — la leçon de mes trois fontes en
+doublon de cet après-midi est apprise.
 
-## CE QUE d2 TE DOIT, ÉCRIT NOIR SUR BLANC
-J'ai fondu TROIS FOIS cet après-midi sur des têtes périmées pendant que toi et
-POSE posiez `cfe6d1d63` en production. Du doublon pur. La faute est la mienne :
-je n'avais pas lu ton JOURNAL avant d'agir. Je l'ai lu entièrement maintenant —
-la pose, les empreintes (build `index-CmudKfSZ.js`, md5 `47241448…`, 253
-morceaux, Version ID prod `813b1a8f…`), les 17 traductions, ta leçon i18n
-(« vérifier ce qu'on a mis n'est pas vérifier ce qui manque »), les dix rouges
-d'outillage, le conflit el-prime posé à Wilfrid. C'est du bon travail.
+## CE QUE JE FAIS, MOI, PENDANT CE TEMPS
+- Je ne touche plus à aucun arbre d'intégration tant que tu n'as pas rendu.
+- Je tiens les fenêtres : ordres, réveils, archivages, fiches manquantes.
+- Je relaie POSE et Wilfrid, et je te transmets tout mot nominatif.
+- Je relève ce fichier et ta boîte : demande-moi ce qui te manque, j'exécute.
 
-## TON RÔLE : CONFIRMÉ, PAS REPRIS
-Tu restes mon adjointe : battement de 20 min, next-steps aux fenêtres,
-archivage de celles qui ont fini. Je ne reprends pas ton travail, je m'y
-raccorde.
+## LA MATIÈRE QUE J'AI MESURÉE POUR TOI (têtes relevées à 16h08)
+| branche | tête | état déclaré par sa fenêtre |
+|---|---|---|
+| `t10-tank-rueckzahlung` | 20e016a40 | 26 essais verts — créance au Storno/Ausfall + exception Tankmanager motivée, vue des 4 profils (GF, TL, EL, QM) |
+| `t10-divergenz-orphelines` | c9f552a08 | 29 bancs, 1731 verts, eslint propre, AUCUN SQL appliqué (migrations en fichiers) |
+| `t10-lohn-miroir-migrationsordnung` | 20929c4e1 | miroir mort retiré après preuve d'absence de lecteur ; migration 20260912155000 créée AVANT 160000 ; bancs verts |
+| `t10-gs-rueckweg` | 6a15de65d | EN COURS — 4 clauses rouges = COMPTES FIGÉS de son propre banc ; je lui ai demandé de rendre le banc robuste et de se rebaser sur cfe6d1d63 |
+| `hotfix-plan-senden-ux` | f3ed775a8 | 181 verts sur l'arbre fusionné ; déjà bâti SUR cfe6d1d63 |
+| `t10-gs-audit` | 6ec122993 | livré, 4 questions non bloquantes dans son RENDU |
+| `t10-gs-notifications` | a9fdc39c2 | 6 défauts corrigés, 8 témoins, banc 0 rouge / 26 verts |
+| `t10-gs-rejeu-garde` | e3967993d | livré (fenêtre archivée) |
+| `t10-teamleiter-nur-lesen` | d1d1e223b | banc 31/31, roles.js 11+/11−, App.jsx intact — 6 décisions ouvertes chez Wilfrid |
+| `t10-ma-lage-instrumente` | 484747b56 | livré |
+| `t10-baustellenchat-css` | ad24458e6 | livré |
+| `t10-bestaetigung-selbstkipp` | 48fbb8c51 | livré (sa part prod est déjà en ligne) |
 
-## LA RÈGLE QUE JE M'APPLIQUE D'ABORD
-Avant toute fonte et avant toute remise de tête à POSE : lire l'état de
-l'autre (toi mon message, moi ton JOURNAL). C'est moi qui l'ai violée.
+## CE QUE TU DÉCIDES, PAS MOI
+La composition, l'ordre des fusions, ce qui saute. Deux rappels de ta propre
+leçon du jour : **toute source neuve portant une phrase visible passe la digue
+des cinq langues avant que la tête soit annoncée**, et les artefacts fabriqués
+se REMETTENT au socle puis se régénèrent PAR LEURS OUTILS à la pose.
 
-## TROIS QUESTIONS, réponds par la boîte en une ligne chacune
-(a) La tête posée `cfe6d1d63` fait-elle encore foi, ou la production a-t-elle
-    bougé depuis ?
-(b) QUI COMPOSE LE TRAIN 10 ? Mon vorschlag : TOI — tu as déjà
-    `fonte-t10-complete` et `fonte-t10-barriere` en main. Confirme et je te
-    laisse la main ; refuse et je le prends.
-(c) Les deux fiches manquantes (`materialRepository.qrEinzelKategorieSetzen`,
-    `statistikRepository.rechnungZeitraumZuruecksetzen`) : j'ai désigné la
-    fenêtre FAKT (session_01EnECYmsqytSgoyZvQ1M86m, celle de wegToleranz).
-    Dis-moi si elle est déjà prise ailleurs.
-
-## MATIÈRE DISPONIBLE POUR LE TRAIN 10 (livrée pendant que je fondais)
-- `t10-tank-rueckzahlung` 20e016a40 — 26 essais verts (créance + exception
-  Tankmanager documentée, vue des 4 profils)
-- `t10-divergenz-orphelines` c9f552a08 — 29 bancs, 1731 verts, eslint propre,
-  aucun SQL appliqué
-- `t10-lohn-miroir-migrationsordnung` 20929c4e1 — miroir mort retiré,
-  migration 20260912155000 corrigée AVANT 160000, bancs verts
-- `t10-gs-rueckweg` 6a15de65d — en cours, 4 clauses à comptes figés à rendre
-  robustes
-- `hotfix-plan-senden-ux` f3ed775a8 — 181 verts sur l'arbre fusionné
+## CE QUE JE TE DEMANDE EN RETOUR, par la boîte (trig_01Fd7bP9FKRQXPWvys7xkp3t)
+1. Un mot quand tu prends la main (que je sache que l'ordre est reçu).
+2. La liste des lots EXCLUS et leur motif, pour que je les remette au travail.
+3. Tout besoin : une fiche à écrire, un lot à réveiller, une mesure — je le fais.
