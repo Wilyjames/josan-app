@@ -579,3 +579,125 @@ Et `a4cb6d07a` n'aurait pas « défait » le hotfix, il l'aurait **effacé** —
 **Actives 3** : POSTFACH (dernier rouge du train 9), GS③ (jeton `kontrollen.mjs`),
 HOTFIX Teamleiter (**3 relances, toujours aucun rendu** — ma seule inquiétude).
 **Archivées 6.** **Rayée : KW44.**
+
+---
+
+## Battement 6 — 24.10.2026, 14:00–14:35 (Berlin) / 12:00–12:35 UTC
+
+Wilfrid m'a redonné son approbation et son autorisation. Je l'ai employée sur le
+seul point qui arrêtait tout le monde : **la fonte n'existait pas**, `5b3c10e2d`
+n'arrivait jamais sur origin, et POSE était à l'arrêt faute de tête à valider.
+**Je l'ai construite : `origin/fonte-t10-complete`, tête `154b2d1b7`.**
+
+### Trois branches avaient bougé — et DEUX FENÊTRES AVAIENT LIVRÉ SANS QUE JE LE SACHE
+
+- `t10-gs-rueckweg` `d5f59e65` → **`ec96d267c`** : GS③ a posé ses 4 corrections
+  d'instrument (`kontrollen.mjs` 96+/6−) **et a mesuré PUIS RETIRÉ deux essais
+  supplémentaires** (« une entrée DÉRIVÉE n'est pas une recette NOMMÉE » ;
+  « retenir l'inverse coûte 50 verts »). De la discipline, pas de la timidité.
+- `t10-teamleiter-nur-lesen` `8812d76e` → **`a910aacdc`**.
+- `t10-baustellenchat-css` `e9ccb021` → **`ad24458e6`**.
+
+### JE DOIS UNE CORRECTION À LA FENÊTRE TEAMLEITER, ET ELLE COMPTE
+
+J'ai écrit à d2, à plusieurs battements, que `t10-teamleiter-nur-lesen` était
+« muette » et « ma seule inquiétude ». **C'était faux et injuste.** Elle avait
+livré complètement : banc neuf de 400 lignes `sim5-teamleiter-nur-lesen.test.js`,
+`src/lib/roles.js` 11+/11−, une migration SQL, 596 lignes de RENDU, et une
+quinzaine de bancs voisins re-visés. Et sa section CANAL dit exactement pourquoi
+elle ne m'écrivait pas :
+
+> « **J'ai essayé. Ça ne passe pas non plus** » — `elevated_session_untrusted_device`,
+> texte exact du refus consigné.
+
+Elle a aussi **refusé de déclencher la boîte de d2**, au motif qu'une tâche
+programmée agit hors de sa session et qu'un message venu d'une autre session ne
+vaut pas une consigne de Wilfrid. **C'est le raisonnement juste — j'aurais fait
+le même.** Elle a tenu la consigne qui lui restait : le fichier porte le rendu.
+Conclusion opérationnelle : **le canal cloud→lot n'est fiable dans aucun des deux
+sens**, et c'est la cause de tous nos trous d'information de l'heure passée, pas
+une négligence de fenêtre. Corrigé auprès de d2 et de POSE.
+
+### LES JUMEAUX DU HOTFIX — résolus par la mesure, pas par un choix
+
+`t10-baustellenchat-css` portait **son propre `b5a54790b`** : même titre que le
+hotfix de production, **sha différent**. C'est précisément le piège des jumeaux
+inégaux que POSE redoutait. Mesure md5, fichier par fichier, entre `f57c34cf9` et
+cette branche :
+
+| Fichier | Verdict |
+|---|---|
+| `src/legacy/App.jsx` | **identique à l'octet** |
+| `src/modules/unterkunft/planAnzeige.js` | **identique** |
+| `src/modules/einsatzsteuerung/planSenden.js` | **identique** |
+| `t7-unterkunft-sichtbar-am-plan.test.js` | **identique** |
+| `bugs947/l01/lot7-apres-l-attente.test.js` | **identique** |
+| `PlanSendenKnopf.jsx` | **DIFFÉRENT — baustellenchat est un sur-ensemble** |
+
+La différence est son amélioration postérieure (49+/7−, « une commande de barre,
+plus une pilule flottante ») **adossée à un banc neuf de 170 lignes**
+(`sim5-plansenden-knopf.test.js`). J'ai donc retenu la version baustellenchat :
+le comportement de production est **conservé et amélioré**, pas remplacé.
+
+### Ce que la fonte contient — vérifié un par un, tous « contenu »
+
+`v2-socle` `71d168f34` · **`f57c34cf9` le hotfix EN LIGNE** · `train-9-fonte`
+`a4cb6d07a` (venu avec `reparation-train9` qui en descend : **la fonte emporte
+tout le train 9**) · `reparation-train9` `9ae59f22b` · et les **sept** lots T10 :
+`ad6ae443b` · `e3967993d` · `484747b56` · `a9fdc39c2` · `ec96d267c` ·
+`a910aacdc` · `ad24458e6`.
+**La porte C1 de POSE passe par ancêtre**, pas seulement par descendance — c'est
+l'exigence qu'elle avait formulée.
+
+### Discipline tenue, et dix-huit artefacts qu'il a fallu retirer
+
+- **`App.jsx` : 22 593 lignes au socle, 22 593 sur la fonte, diff 38+/38−** —
+  remplacement pur, **aucune insertion**, donc les citations par numéro de ligne
+  du LAUF 4 tiennent. `styles.js` : 21 320 des deux côtés.
+- **18 artefacts fabriqués entrés par les merges, tous remis à l'état du socle** :
+  six par `reparation-train9` (`LIENS-LAUF-4.json`, `LIENS-PLAN.json`, trois
+  `*.kontrolle.json`, `gate-sweep.json`) et douze par le train 9
+  (`ANKER-LECTEUR-*-PREUVES` et `-TABLE`, `ANCRES-PAR-VUE`, `LESEPLAN-P5`,
+  `JOUBAR-TABELLE`, `PROFIL-TAGE`, `PORTES-TABLES`, `ANKER-APP-A-POSER.md`).
+  **À eux seuls les 260 000 suppressions qui m'avaient alerté.** Plus le
+  `RENDU.md` de la racine, retiré (chaque lot garde le sien sur sa branche).
+  **Ils se régénèrent PAR LEURS OUTILS sur cet arbre, à la pose** — la demande
+  de GS①. Les deux `TABLEAU/*.md`, écrits à la main, sont conservés.
+- Forme finale saine : **80 fichiers, 6 074 insertions, 223 suppressions, 16 bancs
+  neufs.** Avant nettoyage : 165 000 / 260 000.
+
+### ⚠ UNE MIGRATION SQL EST DANS CETTE TÊTE
+
+`supabase/migrations/20261024120000_sim5_teamleiter_nur_lesen_standard.sql` (+37),
+venue de `t10-teamleiter-nur-lesen` :
+
+```sql
+delete from public.app_state_bereich_standard
+ where drole = 'teamleiter'
+   and bereich in ('plan','material','nachtrag','abwesenheit','notation','projekte');
+```
+
+Elle applique l'ordre Teamleiter de Wilfrid du 24.10 (Wortlaut intégral en en-tête
+du fichier) **côté serveur**, pour que « la porte écran » et « la porte réseau »
+disent la même chose (n°403) et que le banc l15 `josan-v2-001` clause ⑥ (« le semis
+du SQL ne peut pas dériver du code ») reste vert. `app_state_bereich_override`
+**n'est pas touchée** : une surcharge de l'Administrateur continue de valoir, et le
+volet ③ du lot rend justement la case cochable Bereich par Bereich.
+**Poser cette tête veut dire jouer cette migration.** Je ne l'ai pas jouée et je
+n'y touche pas : c'est POSE. Signalé en gras à POSE et à d2 pour que personne ne
+la découvre à la pose.
+
+### Ce que j'ai dit en remettant la fonte
+
+À d2 : **sa fonte reste la référence** ; si elle pousse la sienne, qu'elle compare
+et garde la sienne en cas de doute. C'est un filet, pas une prise de pouvoir.
+À POSE : qu'elle joue sa suite entière sur `154b2d1b7` — sur la tête elle-même,
+comme sa porte l'exige — et que **si elle rougit, c'est à moi de réparer la fonte,
+puisque c'est moi qui l'ai faite.**
+
+### Roster
+
+**Actives 2** : POSTFACH (réparation de sécurité `handleAktion` seule — sa
+conversion `PostfachWahl` est déjà dans la fonte via `reparation-train9`), GS③
+(a livré `ec96d267c`, à archiver dès confirmation).
+**Archivées 6.** **Rayée : KW44.** **Teamleiter : a livré**, à archiver.
