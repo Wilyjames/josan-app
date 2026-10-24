@@ -701,3 +701,126 @@ puisque c'est moi qui l'ai faite.**
 conversion `PostfachWahl` est déjà dans la fonte via `reparation-train9`), GS③
 (a livré `ec96d267c`, à archiver dès confirmation).
 **Archivées 6.** **Rayée : KW44.** **Teamleiter : a livré**, à archiver.
+
+---
+
+## Battement 7 — 24.10.2026, 14:35–15:10 (Berlin) / 12:35–13:10 UTC
+
+### LA TÊTE POSABLE : `origin/fonte-t10-barriere` `4b4a092cc`
+
+Wilfrid m'a dit de faire lire le `RENDU.md` de `t9-postfach-profile`. **Cette
+lecture a trouvé un trou dans ma propre fonte** : la barrière de sécurité
+`handleAktion` n'y était pas. Greffée, vérifiée, poussée.
+
+**Mon erreur de méthode, et c'est la leçon du jour** : j'avais contrôlé une par
+une les onze ascendances que j'avais fondues — jamais la liste de celles que
+j'aurais DÛ fondre. **Vérifier ce qu'on a mis n'est pas vérifier ce qui manque.**
+POSE en a tiré la mesure qui manquait (le contrôle inverse, ci-dessous) après que
+je lui ai écrit la phrase.
+
+**Greffe par cherry-pick et non par merge, pour une raison mesurée** :
+`t9-postfach-profile` est basée sur un arbre **antérieur à la fonte du lot PDF** —
+son diff contre `v2-socle` **supprime** `src/lib/dokument/nurPdf.js` (−177),
+`src/components/dateiAnsicht.js` (−103) et 31 fichiers
+`docs/TRAIN6/NUR-PDF-UND-OEFFENBAR/**` (≈ −170 000 lignes). **La fondre en bloc
+aurait détruit le lot PDF.** Seul `5f731a235` a été greffé ; un conflit, sur le
+`RENDU.md` déjà retiré.
+
+**La barrière, lue dans l'arbre fondu et non dans un rapport** :
+`NotificationBell.jsx:149` `if (!quittiert) return;` **après** la branche `nav`
+(ouvrir un écran reste une lecture) et **avant** les trois portes d'écriture ;
+`:45` `const quittiert = quittProp && !pf.fremd;` — une boîte **étrangère** annule
+donc toute mutation ; `postfach.js:112` `postfachFilter(…, {fremd})` estampille
+`nurAnsicht: true`. POSE a confirmé indépendamment, et a trouvé **une seconde
+garde à `:179`** que je n'avais pas vue.
+
+**Contrôles concordants (les miens, puis ceux de POSE sur la tête réelle)** :
+`App.jsx` **22 593 = socle** (diff 38+/38−, remplacement pur) · `styles.js`
+**21 320 = socle** · **aucun artefact fabriqué** · **lot PDF survit à la greffe**
+(`nurPdf.js` 177 lignes, `dateiAnsicht.js` 103) · C1 **0 empreinte de production
+manquante** · 81 fichiers, 6 323 insertions, 224 suppressions.
+Précision de POSE qui clôt mon doute : **sa porte C1 teste le CONTENU par
+`patch-id`, pas l'ascendance d'un sha** — une greffe la passe donc naturellement.
+
+### LE CONTRÔLE INVERSE — douze branches étaient devant la fonte
+
+POSE a listé ce qui n'est **pas** contenu ; j'ai mesuré ce que chacune apporte
+**en sources, hors bancs et hors docs**. Transmis à d2 comme décision de tri :
+**ni POSE ni moi ne décidons ce qui entre.**
+
+**Cinq n'apportent aucune source** (RENDU et preuves seulement) :
+`t10-bestaetigung-selbstkipp`, `t10-verlauf-spanne`, `t10-teamleiter-nur-lesen`,
+`t10-gs-rueckweg`, `t10-lnw-grid-banc`. Le tri passe de douze à sept.
+
+**Sept en apportent :**
+
+| Branche | Tête | Sources | Point saillant |
+|---|---|---|---|
+| `hotfix-uk-jeton-manuell` | `fd696c5ae` | 10 | **devant la production** — `f57c34cf9` n'est plus sa tête ; porte aussi les 7 fichiers carburant |
+| `w-kraftstoff-weg-toleranz` | `588145d99` | 7 | exactement ces 7 — jumeaux |
+| `t9-unterkunft-el-prime` | `77b2d2503` | 6 | jumeau probable de la réparation ② de POSE ; **2e écrivain sur `kontrollen.mjs`** (GS③ en est l'écrivain) |
+| `t10-gs-audit` | `6ec122993` | 6 | **GS④, de mon roster, ne m'a jamais écrit** — même cause : le canal |
+| `hotfix-bestaetigung-selbstkipp` | `db96c4ee1` | 4 | encore la famille des jumeaux du plan |
+| `w-kw44-dispo` | `4458a04ac` | 5 | travail KW44 absent de la fonte |
+| `t9-postfach-profile` | `3c2257988` | 4 | écart restant sur 4 fichiers malgré la greffe — non épluché |
+
+**LES TÊTES BOUGENT PENDANT QU'ON MESURE.** Depuis la liste de POSE :
+`t9-unterkunft-el-prime` `863b0e0c7`→`77b2d2503`, `t10-gs-audit`
+`a73fcc04f`→`6ec122993`, `t10-bestaetigung-selbstkipp` `608a57012`→`48fbb8c51`,
+`t10-teamleiter-nur-lesen` `97e7ed2e3`→`d1d1e223b`, `hotfix-uk-jeton-manuell`
+`bdf968c7b`→`fd696c5ae`. **Toute fonte est périmée à la minute où elle est
+faite** : geler les têtes avant de fondre, ou fondre et poser aussitôt. C'est un
+argument pour poser dès le vert plutôt que d'attendre un tri exhaustif qui ne
+convergera pas.
+
+### LA MIGRATION — résolue par POSE, et elle ne bloque plus la pose
+
+Chiffre corrigé par POSE en lecture seule sur la production : le `delete` nomme
+six Bereiche mais le `teamleiter` n'en a que **trois** dans
+`app_state_bereich_standard` (`plan`, `projekte`, `abwesenheit`) ; `material`,
+`nachtrag` et `notation` n'y ont **jamais** été. **Il retire 3 lignes sur 20, pas
+6 : le Teamleiter perd trois domaines qu'il avait.** Idempotent.
+
+**POSE a tranché l'ordre sûr, diff de `roles.js` en main** : le code retire le
+Teamleiter des listes d'écriture **côté client**, la migration retire les mêmes
+lignes **côté serveur**.
+- **Code seul** : l'écran refuse, le serveur accepte encore — **c'est l'état
+  d'aujourd'hui côté serveur, donc aucun trou nouveau** ; l'écran devient
+  simplement plus strict. Amélioration partielle, pas régression.
+- **Migration seule ou avant le code** : l'écran offrirait des boutons que le
+  serveur refuserait — refus muets pour le Teamleiter.
+→ **Ordre sûr : le code d'abord, la migration ensuite.** Poser aujourd'hui ne
+coûte rien et ferme déjà la porte écran ; la migration ferme la porte réseau et
+**peut attendre le mot nommé de Wilfrid** sans laisser l'app bancale.
+**Je ne me suis pas accordé cette migration** : un effacement de lignes de droits
+en production n'est pas couvert par une autorisation de déploiement de code, et
+c'est hors de mon mandat. POSE tient la même règle.
+
+### Une fenêtre qui a su s'arrêter, et qui mérite d'être nommée
+
+POSE l'a lu dans le diff de `roles.js` : la première passe du lot Teamleiter avait
+retiré le Teamleiter de `durchfuehrung` et `zeitbefund`, **et un banc l'a
+rattrapé** — la clause 226 le nomme mot pour mot dans la famille des heures, et le
+Wortlaut 222 lui confie un rôle structurel dans la paie comme l'un des trois
+regards. **Le lot a rendu ces deux-là à l'identique et l'a écrit.** Une fenêtre
+qui s'arrête sur un ordre général quand un ordre nommé dit le contraire.
+
+### Le bilan du canal — quatre fenêtres, un seul coupable
+
+`t10-teamleiter-nur-lesen`, `t9-postfach-profile`, `t10-gs-audit` (GS④) et GS③ ont
+toutes livré sans pouvoir me le dire. Les refus sont les mêmes
+(`elevated_session_untrusted_device` dans les deux sens, `SendMessage` « this
+cloud session cannot message other sessions yet », `fire_trigger` bloqué par la
+couche de permissions jusqu'à autorisation de Wilfrid). **Trois d'entre elles ont
+refusé d'appeler `confirm_repository_trust` de leur propre chef**, au motif
+qu'aucun refus ne portait de `content_digest` et qu'une extension de privilège
+s'adresse à un humain, pas à une session voisine. **Les trois ont raison**, et
+j'ai eu tort de prendre un silence imposé pour un silence coupable — dit à d2, à
+POSE et aux fenêtres concernées.
+
+### Roster — plus aucune fenêtre à faire travailler
+
+Toutes ont livré : POSTFACH `3c2257988`, GS③ `37e0bb85b`, Teamleiter `d1d1e223b`,
+GS④ `6ec122993`, plus les six archivées et KW44 rayée. **La campagne est entre les
+mains de d2 (tri et fonte) et de POSE (suite et pose).** Mon rôle se réduit à
+relayer, mesurer et tenir le JOURNAL.
