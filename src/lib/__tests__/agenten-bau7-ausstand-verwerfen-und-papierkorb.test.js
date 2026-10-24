@@ -74,7 +74,10 @@ async function verweigerteEingabe(S, wert = { grundlohn: 14.5 }) {
   const e = S.ausstehendeSchreibungen().find((x) => x.key === SCHLUESSEL);
   expect(e, "la saisie refusée doit attendre dans la file").toBeTruthy();
   expect(e.grund).toBe("verweigert");
-  expect(e.wartetAufBestaetigung).toBe(true);
+  // 22.10.2026 (Wilfrid : « tout automatiquement, sans OK ») : elle n'attend
+  // plus un geste ; le prochain envoi la retente une fois, puis la pose seul à
+  // la corbeille. La corbeille à la main, ci-dessous, reste ouverte.
+  expect(e.wartetAufBestaetigung).toBe(false);
   return e;
 }
 
@@ -155,7 +158,7 @@ describe("④ la corbeille — une saisie que personne n'a lue ne se `delete` pa
     expect(S2.verworfeneSchreibungen().map((x) => x.key)).toEqual([SCHLUESSEL]);
   });
 
-  it("wiederherstellen : la saisie revient dans la file, et RETENUE — jamais prête à partir", async () => {
+  it("wiederherstellen : la saisie revient dans la file, avec sa cause — et le prochain envoi la retente seul (22.10)", async () => {
     const { S } = await laden();
     await verweigerteEingabe(S);
     await S.ausstandVerwerfen(SCHLUESSEL, "zu schnell entschieden");
@@ -163,8 +166,8 @@ describe("④ la corbeille — une saisie que personne n'a lue ne se `delete` pa
     expect(r.ok, r.fehler).toBe(true);
     const e = S.ausstehendeSchreibungen().find((x) => x.key === SCHLUESSEL);
     expect(e, "la saisie doit être revenue").toBeTruthy();
-    expect(e.grund, "elle revient RETENUE : c'est le geste humain qui la relâche").toBe("verweigert");
-    expect(e.wartetAufBestaetigung).toBe(true);
+    expect(e.grund, "elle revient avec SA cause").toBe("verweigert");
+    expect(e.wartetAufBestaetigung, "plus aucun OK à donner : le prochain envoi la retente une fois").toBe(false);
     expect(S.verworfeneSchreibungen(), "et elle n'est plus dans les deux endroits à la fois").toEqual([]);
   });
 

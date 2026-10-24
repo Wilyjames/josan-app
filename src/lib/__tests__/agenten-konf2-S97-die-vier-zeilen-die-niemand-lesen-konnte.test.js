@@ -284,7 +284,7 @@ describe("④ S97/KONF2 · la file se garnit au SECOND geste — et jamais ne re
     const file = ausstehendeSchreibungen().filter((x) => x.key === K2);
     expect(file.length, "LA RECETTE DE LA PROCHAINE SONDE : deux gestes, pas un").toBe(1);
     expect(file[0].grund).toBe("kollision");
-    expect(file[0].wartetAufBestaetigung, "`repariert[5]` : 0 envoi automatique").toBe(true);
+    expect(file[0].wartetAufBestaetigung, "22.10 : plus aucun OK à donner").toBe(false);
 
     // Ce que le bandeau AFFICHE de cette entrée — la cellule du tableau
     // d'impact, lue là où le scénario la lit.
@@ -292,14 +292,18 @@ describe("④ S97/KONF2 · la file se garnit au SECOND geste — et jamais ne re
     expect(z.was).toContain("12.10-18.10.26");
     expect(z.was, "jamais la clef de magasin").not.toMatch(/plan:week:/);
     expect(z.warum, "jamais le jeton").not.toBe("kollision");
-    expect(z.warum).toMatch(/nicht gesendet/);
+    expect(z.warum).toMatch(/automatisch zusammengeführt/);
     expect(z.wann, "et QUAND").toBeTruthy();
 
-    // `repariert[5]`, joué : un rejeu complet de la file ne l'envoie PAS.
+    // `repariert[5]` RELU LE 22.10 (Wilfrid : « tout automatiquement, sans
+    // OK »). Le rejeu ne renvoie pas la valeur refusée TELLE QUELLE : il relit
+    // le serveur et fusionne. Ici, le même champ des deux côtés : la saisie de
+    // Marlène, faite APRÈS celle de Krzysztof, gagne (doctrine B), et la valeur
+    // de Krzysztof est écrite au Verlauf (storage.js, fin du fichier).
+    expect(JSON.parse(daten.get(K2).value).mo, "avant le rejeu, Krzysztof tient sa case").toBe("Krzysztof");
     const r = await ausstandSenden();
-    expect(r.gesendet, "la valeur refusée n'est jamais renvoyée seule").toBe(0);
-    expect(ausstehendeSchreibungen().filter((x) => x.key === K2).length,
-      "elle attend toujours un geste humain").toBe(1);
-    expect(JSON.parse(daten.get(K2).value).mo, "et Krzysztof tient toujours sa case").toBe("Krzysztof");
+    expect(r.gesendet, "réglée sans geste").toBe(1);
+    expect(ausstehendeSchreibungen().filter((x) => x.key === K2).length, "plus rien n'attend").toBe(0);
+    expect(JSON.parse(daten.get(K2).value).mo, "la saisie la plus récente tient la case").toBe("Marlène");
   });
 });

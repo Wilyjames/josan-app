@@ -378,8 +378,15 @@ describe("n°339 — KETTE (sens 2) : les vrais consommateurs sont câblés à l
     // fichier et un quatrième devrait lire le fait, lui aussi.
     const ST = readFileSync(new URL("../storage.js", import.meta.url), "utf8");
     const attrapeurs = [...ST.matchAll(/window\.storage\.(get|set)\(/g)];
-    expect(attrapeurs.length, "un nouvel appel à window.storage est apparu").toBe(3);
+    // 22.10.2026 : trois appels de plus, ceux du règlement automatique d'une
+    // collision (`serverStandHolen` et `zusammenfuehrenUndSenden`, fin du
+    // fichier). Ils n'attrapent RIEN du fait (seule la collision est lue sur
+    // place) : leur erreur remonte au rejeu, qui lit le fait par
+    // `istSitzungTot(f)` avant toute autre chose.
+    expect(attrapeurs.length, "un nouvel appel à window.storage est apparu").toBe(6);
     expect([...ST.matchAll(/istSitzungTot\(e\)/g)].length,
       "chacun des trois chemins doit lire le fait").toBe(3);
+    expect(ST, "le rejeu lit le fait pour le règlement automatique")
+      .toContain('catch(f){if(istSitzungTot(f)){sitzungTotMelden();ausstandGrundSetzen(key,"sitzung");abbruch={grund:"sitzung_tot",key};break;}');
   });
 });

@@ -3928,7 +3928,7 @@ function WarteschlangeFuss({onHome,toast}){
     const r=await ausstandWiederherstellen(key,wer());
     if(!r||!r.ok){sagen(tt((r&&r.fehler)||"Nichts wurde wiederhergestellt"),"err");neuZaehlen();return;}
     neuZaehlen();
-    sagen(tt("Zurückgeholt — sie wartet wieder auf dein OK."));};
+    sagen(tt("Zurückgeholt — sie wird automatisch gesendet."));};
   const abmelden=async()=>{
     if(offen>0){
       if(!await frage({titel:tt("Abmelden, obwohl noch etwas wartet?"),gefahr:true,

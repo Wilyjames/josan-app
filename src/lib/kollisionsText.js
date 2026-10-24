@@ -123,7 +123,7 @@ export function schluesselText(key) {
 //  « bestaetigt ») : ce module n'en invente aucune et n'en oublie aucune.
 // ------------------------------------------------------------
 const GRUND_SATZ = {
-  kollision: "Jemand anderes hat inzwischen gespeichert — deine Eingabe wurde nicht gesendet und wartet auf dein OK.",
+  kollision: "Jemand anderes hat inzwischen gespeichert — deine Eingabe wird automatisch zusammengeführt und gesendet.",
   verweigert: "Der Server hat diese Eingabe abgelehnt — sie wird nie von allein gesendet.",
   sitzung: "Die Sitzung war abgelaufen — die Eingabe geht von allein raus, sobald du wieder angemeldet bist.",
   bestaetigt: "Von dir freigegeben — sie geht beim nächsten Versand raus.",
@@ -184,7 +184,7 @@ export function neuZurueckgehalten(eintraege, keys, vorher) {
   // 14.10.2026 : une session morte ne RETIENT plus (la saisie repart seule),
   // mais ce geste-ci n'est PAS parti — l'écran ne doit pas dire « gespeichert ».
   // Elle compte donc ici, avec sa cause, comme une collision ou un refus.
-  return (eintraege || []).find((e) => e && (e.wartetAufBestaetigung || e.grund === "sitzung") && wichtig.has(e.key)
+  return (eintraege || []).find((e) => e && (e.wartetAufBestaetigung || e.grund === "sitzung" || e.grund === "verweigert") && wichtig.has(e.key)
     && !(Object.prototype.hasOwnProperty.call(alt, e.key) && alt[e.key] === e.ts)) || null;
 }
 

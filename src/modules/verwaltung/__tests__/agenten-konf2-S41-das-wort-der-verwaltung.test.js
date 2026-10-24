@@ -145,7 +145,8 @@ describe("S41/KONF2-2 REGEL — une saisie garée AVANT n'est pas l'échec de ce
   it("④ les TROIS motifs qui retiennent ont chacun LEUR phrase, et aucune n'est neuve", () => {
     const dit = {
       sitzung: "Die Sitzung war abgelaufen — die Eingabe geht von allein raus, sobald du wieder angemeldet bist.",
-      kollision: "Jemand anderes hat inzwischen gespeichert — deine Eingabe wurde nicht gesendet und wartet auf dein OK.",
+      // 22.10 : la collision se règle seule (Wilfrid : « sans qu'on ne clique sur ok »)
+      kollision: "Jemand anderes hat inzwischen gespeichert — deine Eingabe wird automatisch zusammengeführt und gesendet.",
       verweigert: "Der Server hat diese Eingabe abgelehnt — sie wird nie von allein gesendet.",
     };
     for (const [grund, satz] of Object.entries(dit)) {
@@ -207,7 +208,9 @@ describe("S41/KONF2-2 KETTE — refus RLS sur la Personalakte, puis un enregistr
     expect(a.fehler, "un refus définitif est annoncé à l'appelant").toBeTruthy();
     const garee = S.ausstehendeSchreibungen().find((x) => x.key === "state:personalakte");
     expect(garee && garee.grund, "et la file porte SA cause").toBe("verweigert");
-    expect(garee.wartetAufBestaetigung, "elle ne repartira pas seule").toBe(true);
+    // 22.10 : elle n'attend plus un OK ; le prochain envoi la retente une fois,
+    // puis la pose à la corbeille si le droit manque toujours.
+    expect(garee.wartetAufBestaetigung, "plus aucun OK à donner").toBe(false);
 
     // 20 h 55 — le droit est accordé. L'enregistrement suivant passe ENTIÈREMENT.
     wirft = null;

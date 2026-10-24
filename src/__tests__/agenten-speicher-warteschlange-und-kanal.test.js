@@ -113,7 +113,11 @@ function welt({ quotaVoll = false } = {}) {
         const r = tisch.get(key);
         if (erwartung && erwartung.v != null && erwartung.da) {   // supabase.js l.113
           if (!r || r.version !== erwartung.v) {
-            const k = new Error("Kollision: " + key); k.kollision = true; throw k;
+            // 22.10 : comme supabase.js (`kollisionsFehler`), la collision porte
+            // l'état du serveur ET son heure d'écriture.
+            const k = new Error("Kollision: " + key); k.kollision = true;
+            if (r) k.serverStand = { value: r.value, version: r.version, updated_at: r.updated_at || null };
+            throw k;
           }
           tisch.set(key, { value, version: r.version + 1 });
           return { version: r.version + 1 };
@@ -131,7 +135,9 @@ function welt({ quotaVoll = false } = {}) {
     /** ce que ferait un AUTRE navigateur, avec sa propre version lue */
     andererSchreibt: (key, wert) => {
       const r = tisch.get(key);
-      tisch.set(key, { value: JSON.stringify(wert), version: (r ? r.version : 0) + 1 });
+      // l'autre écrit APRÈS ce qui précède dans l'essai : son heure le dit
+      tisch.set(key, { value: JSON.stringify(wert), version: (r ? r.version : 0) + 1,
+        updated_at: new Date(Date.now() + 1000).toISOString() });
     },
     lies: (key) => { const r = tisch.get(key); return r ? JSON.parse(r.value) : null; },
   };
@@ -207,19 +213,19 @@ describe("SPEICHER · la file hors ligne face a ce qu'un autre a enregistre", ()
     // disparaitre sous une saisie plus vieille que lui, et surtout pas en
     // silence. C'est exactement ce que le compare-and-swap existe pour
     // empecher — la file le porte desormais (03.09 : `o[key].erw`).
-    expect(r.gesendet, "rien n'est parti par-dessus l'ecriture du bureau").toBe(0);
-    expect(r.zurueckgehalten, "la saisie du tunnel est RETENUE, pas jetee").toBe(1);
-    const reste = S.ausstehendeSchreibungen()[0];
-    expect(reste.key, "elle est toujours la, nommement").toBe(LOHN_KEY);
-    expect(reste.grund, "et elle porte SA cause : une collision, pas un reseau").toBe("kollision");
-    expect(reste.wartetAufBestaetigung, "elle attend un geste, comme au n°404").toBe(true);
+    // 22.10.2026 (Wilfrid : « tout automatiquement, sans OK ») : la collision
+    // ne RETIENT plus la saisie derrière un geste, elle se RÈGLE — et la règle
+    // garde le principe de cet essai : la décision la plus RÉCENTE gagne. Le
+    // 19 du bureau (08h30) est postérieur au 20 du tunnel (08h13) : il reste.
+    expect(r.gesendet, "réglée sans geste").toBe(1);
+    expect(r.zurueckgehalten, "plus rien n'est retenu").toBe(0);
+    expect(S.ausstehendeSchreibungen(), "plus rien n'attend").toHaveLength(0);
     expect(U.lies(LOHN_KEY), "④ le taux du bureau survit").toEqual({ loehne: { "P-R01": 19 } });
-    // Et le geste, lui, passe : la personne relit sa saisie, la reconfirme,
-    // et c'est ALORS seulement que son 20 recouvre le 19.
-    expect(S.ausstandBestaetigen(LOHN_KEY), "la reconfirmation est un geste explicite").toBe(true);
-    const r2 = await S.ausstandSenden();
-    expect(r2.gesendet, "reconfirmee, elle part").toBe(1);
-    expect(U.lies(LOHN_KEY), "et c'est un humain qui l'a voulu").toEqual({ loehne: { "P-R01": 20 } });
+    // Et la saisie du tunnel n'est pas jetée en silence : elle est gardée sur
+    // l'appareil, nommée, et dite au Verlauf (storage.js, fin du fichier).
+    const garde = S.ueberschriebeneWerte()[LOHN_KEY].at(-1);
+    expect(garde.seite, "c'est TA saisie qui a cédé").toBe("meins");
+    expect(JSON.parse(garde.json), "et elle est là, entière").toEqual({ loehne: { "P-R01": 20 } });
   });
 
   it("⑤ REPARE — le rejeu porte l'attente de version lue avant la coupure", async () => {
