@@ -150,28 +150,145 @@ hors dépôt (il est dans `.gitignore`) et ne porte que les deux **noms d'hôte*
 Supabase, déjà publics dans `docs/STAGING.md` — aucune clé, aucun mot de passe,
 nulle part.
 
-## Une piste que je NOMME et que je ne déclare PAS
+## La piste O3 : demandée, jouée à l'écran, et **elle ne tient pas**
 
-S2 a relevé une chose qui mérite d'être écrite : « `150 SA` est bien passé à +2 €
-depuis la dernière mesure — la moitié du correctif a tenu, l'autre non ». La
-moitié d'une correction est la signature exacte du défaut déjà porté par la
-campagne sous `ABW-PLAN-CHAMPS-PERDUS-01` (consignes, 22.10 12 h 40, ligne O3) :
-`setZusatz` construit son écriture sur le `sd` du DERNIER RENDU
-(`src/legacy/App.jsx:14047`), `setStammdaten` dépose un INSTANTANÉ ENTIER
-(`src/legacy/App.jsx:2445-2448`), et `letzteSchreibfolge#plane` remplace ce qui
-attend par la valeur la plus récente (`src/lib/letzteSchreibfolge.js:55-57`) : deux
-saisies rapprochées issues du même rendu périmé se marchent dessus, et la seconde
-efface la première en silence. C'est pour cela que j'ai saisi **un champ par
-chargement de page, avec un rechargement entre chaque** — et mes trois écritures
-ont toutes tenu.
+**Ordre de Wilfrid, 24.10 : « prouve la piste O3, les deux saisies
+rapprochées ».** Mon RENDU la nommait sans la déclarer, faute de l'avoir
+reproduite. Je l'ai jouée. Elle **ne se reproduit pas**, et l'instrument dit
+pourquoi — ce qui vaut mieux qu'un échec muet.
 
-**Je ne le déclare pas pour le train, et je dis pourquoi** : je ne l'ai pas
-reproduit. Le faire demanderait deux écritures de plus sur le staging, pour un
-défaut qui n'est pas celui de mes deux écarts et qui a déjà sa ligne de correction
-ouverte ailleurs. Les consignes §0 écartent les suspicions que personne n'a vues ;
-celle-ci est une **piste pour O3**, avec son `path:line`, pas un constat de ma
-ligne. Si la coordination la veut prouvée, elle est à deux saisies — et je m'en
-charge sur demande.
+**Ce que je soupçonnais**, lu au code : `setZusatz`
+(`src/legacy/App.jsx:14047`) construit son écriture sur le `sd` du DERNIER
+RENDU ; `setStammdaten` (`src/legacy/App.jsx:2445-2448`) dépose un INSTANTANÉ
+ENTIER ; `letzteSchreibfolge#plane` (`src/lib/letzteSchreibfolge.js:55-57`) fait
+`wartend = wert` — ce qui attendait est REMPLACÉ, pas fusionné. Donc deux
+`onChange` à rendu partagé devaient produire un second instantané amputé de la
+première saisie.
+
+**L'essai** (`04-preuve-course-o3.json`) : les deux colonnes mêmes où S2 a vu le
+demi-correctif (`100 SI` et `150 SA`), sous `p-rolle-lohn`, en **échelle
+d'écarts** — parce que ce qu'O3 a besoin de savoir n'est pas « ça perd » mais
+« ça perd en dessous de tant de millisecondes ». Cinq rungs, chacun parti d'un
+état relu et posant un couple de valeurs INÉDIT, chacun relu par rechargement.
+
+| Rung | Écart réel | Saisi | Relu après rechargement | Perte |
+|---|---|---|---|---|
+| même tâche JS | 720 ms (le dispatch lui-même) | A=4 B=11 | A=4 B=11 | **aucune** |
+| deux tâches, 0 ms | 292 ms | A=5 B=12 | A=5 B=12 | **aucune** |
+| 60 ms | 333 ms | A=6 B=13 | A=6 B=13 | **aucune** |
+| 250 ms | 439 ms | A=7 B=14 | A=7 B=14 | **aucune** |
+| 1000 ms | 1195 ms | A=8 B=16 | A=8 B=16 | **aucune** |
+
+**Et voici la preuve au FIL, celle qui tranche.** À chaque rung, exactement
+**deux** `PATCH /rest/v1/app_state` portant la paie, et j'ai lu dans chaque
+corps le seul champ `funktionsZusaetze`. Au rung le plus dur — les deux
+événements `input` dispatchés *synchroniquement, dans la même tâche JS* :
+
+- écriture n°1 (à 3043 ms) : `{ "100": 4, "150": 2 }` — porte la saisie A, et
+  `150` encore à sa valeur d'AVANT ;
+- écriture n°2 (à 3805 ms) : `{ "100": 4, "150": 11 }` — **porte les deux**.
+
+Le second instantané n'était donc PAS amputé : le second `onChange` voyait déjà
+la première saisie. **Ma prémisse était fausse.** React 18 traite `input` comme
+un événement *discret* et vide sa file de rendu **synchroniquement avant que
+`dispatchEvent` ne rende la main** : il n'existe pas de fenêtre où deux
+`onChange` partagent un `sd` périmé sur ce chemin. Les 720 ms passées dans un
+seul `evaluate` pour deux `dispatchEvent` sont le prix de ces deux rendus
+synchrones de la grande table — c'est la mesure même du verrou.
+
+**Je retire donc ma piste, et je dis ce qu'elle coûte.** C'était une suspicion
+née d'une lecture de code, exactement ce que l'ordre du jour §0 écarte ; l'écran
+l'a cassée en six minutes. Deux réserves, que je ne masque pas :
+
+1. **Ce verdict ne vaut que pour ce chemin.** `ABW-PLAN-CHAMPS-PERDUS-01` (O3)
+   porte sur le **Wochenplan**, dont les champs sont des `GeduldigesFeld` qui
+   commitent par `onCommit` **différé**, par `updateWeek` et
+   `saveWeekDebounced` — un tout autre mécanisme, où l'argument du rendu
+   synchrone ne protège RIEN. Je n'ai pas blanchi O3 : j'ai éliminé UNE
+   hypothèse sur le chemin Lohn, la mienne.
+2. **Je n'ai pas joué la variante Elena** (deux champs du même `loehne`, l'un
+   par `setLohnSatz`, l'autre par `setMaZusatz`). Le mécanisme étant maintenant
+   compris, l'issue serait la même, et l'essai coûterait deux écritures de plus
+   sur de la donnée d'exercice que je viens de remettre d'aplomb. Non joué, et
+   dit.
+
+**L'hypothèse qui SURVIT, et elle est meilleure que la mienne.** Il existe bien,
+dans ce même fichier, un chemin où une saisie se perd en silence — mais il n'a
+rien d'une course entre deux doigts : `letzteSchreibfolge` (`:28-32` et son
+`catch`) fait `wartend = LEER` **et abandonne tout instantané en attente** dès
+qu'une écriture est refusée ou échoue, et `storage.js#sSet` refuse justement
+toute écriture d'une clé après collision tant que rien n'a été relu
+(`nachKollision`). Il faut pour cela un **écrivain concurrent réel** sur
+`app:stammdaten` — et c'est précisément ce qu'il y avait les 22-23.10, quand le
+train Lohn tenait `p-rolle-lohn` pendant que S1-planung écrivait les Stammdaten.
+« La moitié d'un correctif » s'explique alors sans aucune course : la seconde
+saisie est partie, la première a été jetée avec la file.
+
+**Je ne la déclare pas non plus, et cette fois la raison est nette** : la
+prouver demande DEUX sessions écrivant la même clé en même temps, donc un second
+compte — et je n'ouvre jamais le compte d'une autre ligne. C'est à la
+coordination de l'armer si elle la veut, à deux comptes et un chronomètre. Ce
+que je livre, c'est le `path:line` et le scénario, pas un constat.
+
+## Le staging a basculé pendant ma passe — à porter au journal des bascules
+
+Le matin (contre-épreuve, geste, re-mesure) : **`index-Cj1OXjO1.js`**, le build
+de S2. La preuve de la course, quelques heures plus tard :
+**`index-Biw7pYda.js`**. Lu sur la page aux deux moments, jamais supposé.
+
+Deux conséquences, et une demande :
+
+- **Mes deux corrections tiennent sur les DEUX builds.** La re-mesure finale de
+  `04-preuve-course-o3.json`, jouée sur `index-Biw7pYda.js`, rend les cinq
+  sujets PASS : `19 €/h`, `18 €/h`, et Elena
+  `23 €/h · 20 € geerbt + 3 € eigen`. Une correction de donnée survit à une
+  bascule de code — c'était attendu, c'est maintenant vérifié.
+- **Le verdict de la course ne vaut que pour `index-Biw7pYda.js`**, et c'est
+  écrit en tête du fichier de preuve (`avertissement_bascule`).
+- **Le journal des bascules a deux entrées de retard.** Le tableau de
+  `CONSIGNES-SIM5.md` s'arrête au 21.10 sur `index-CpZ1VDes.js` (`ac3d9d4ba`) ;
+  `index-Cj1OXjO1.js` n'existe que dans les RENDUs de mesure qui l'ont lu sur la
+  page (S2, puis moi), sans heure ni commit ; `index-Biw7pYda.js` **n'est nommé
+  nulle part dans le RUN** que par mes propres fichiers. Aucune ligne ne peut
+  donc aujourd'hui dater le code qu'elle mesure, ni dire si une mesure est à
+  cheval sur deux. C'est à la coordination, pas à moi : je signale, avec les
+  deux empreintes et l'heure où je les ai lues (matin / après-midi du 24.10).
+
+## Deux fautes de mon propre instrument, corrigées et dites
+
+La première passe de `preuve-course-o3.mjs` a rendu « aucune perte » pour de
+mauvaises raisons ; je l'ai vu en relisant ma propre sortie, et je l'écris parce
+que ça dit comment lire l'ancien fichier :
+
+1. **L'essai « même tâche » rejouait les valeurs que l'essai précédent venait de
+   poser** (7 et 9 dans des cases qui portaient déjà 7 et 9). Saisir une valeur
+   inchangée ne déclenche rien, donc ne prouve rien : c'était un essai **vide**
+   qui se lisait comme un essai réussi. Le script porte désormais une garde qui
+   REFUSE un rung dont la valeur à saisir est déjà en place, et chaque rung a
+   son couple inédit.
+2. **L'observatoire des écritures n'attrapait rien** (`ecritures: []`) alors que
+   les saisies tenaient : `postData()` seul ne suffisait pas. Il journalise
+   maintenant tout corps de requête (avec le repli `postDataBuffer()`) et
+   COMPTE ce qu'il a vu — 36 à 59 corps par rung, dont 2 écritures de paie. Un
+   observatoire muet qui se croit vide, c'est le « blanc qui se lit plus tard
+   comme un vert » des consignes §0, appliqué à l'instrument lui-même.
+
+Détail de lecture : au dernier rung, les écritures n°3 (à 27 s) et n°4 (à 49 s)
+portent `{100:1}` puis `{100:1,150:2}` — ce sont mes **deux écritures de remise
+en état**, l'observatoire n'ayant pas été remis à zéro après la sortie de
+boucle. Elles ne font pas partie du rung ; elles sont la trace que la donnée est
+bien rentrée au SOLL.
+
+## Remise en état de la donnée d'exercice
+
+Les essais écrivent exprès des valeurs fausses. À la fin, les deux colonnes sont
+remises au SOLL **par la méthode qui tient** (un champ par chargement de page,
+rechargement entre chaque), vérifiées, puis les cinq sujets re-mesurés :
+`remise_ok: true`, `catalogue_final` 100 SI = 1 et 150 SA = 2 en PASS,
+`sujets_final` les cinq en PASS,
+`etat_de_la_donnee_a_la_fin: "RENDUE AU SOLL"`. Le script était écrit pour
+**crier** en tête de son résultat si la remise avait échoué, plutôt que de s'en
+aller : elle n'a pas échoué.
 
 ## Fichiers
 
@@ -181,10 +298,17 @@ charge sur demande.
   toasts, attente, **valeur relue après rechargement**, verdict par pas.
 - `03-re-mesure.json` — re-mesure finale, avant/après lu dans `01-…` et non
   recopié à la main, verdict global.
-- `VERDICTS.jsonl` — une ligne par écart, lisible par machine.
+- `04-preuve-course-o3.json` — la preuve demandée de la piste O3 : l'échelle
+  d'écarts, les corps de requête (champ `funktionsZusaetze` seul), la remise en
+  état et la re-mesure finale sur le nouveau build. `preuve-course-o3.mjs`.
+- `VERDICTS.jsonl` — une ligne par écart, plus la ligne de la piste O3,
+  lisible par machine.
 - `lire-loehne.mjs` — le lecteur d'écran, un seul pour les trois passes ; porte le
   SOLL et le juge. `contre-epreuve.mjs`, `geste-correctif.mjs`, `re-mesure.mjs`.
 - `../../etat/KORREKTUR-LOHN.json` — ma ligne d'état.
 
-**Livré.** Les deux écarts de mon compte sont fermés et re-mesurés à l'écran.
-Rien d'autre dans mon périmètre : je m'arrête ici, sans chercher de travail.
+**Livré.** Les deux écarts de mon compte sont fermés et re-mesurés à l'écran, sur
+deux builds. La piste O3 demandée est jouée : elle ne tient pas, ma prémisse
+était fausse, et je la retire en nommant à sa place l'hypothèse qui survit et ce
+qu'il faudrait pour la prouver. Rien d'autre dans mon périmètre : je m'arrête
+ici, sans chercher de travail.

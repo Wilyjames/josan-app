@@ -3,22 +3,43 @@
  "role": "ligne de correction, campagne SIM5 (RE-MESURE du 24.10.2026)",
  "branche": "sim5-korrektur-lohn",
  "base": "origin/sim5-remesure-s2 (53391eae), elle-même sur pose-deux-lignees (6cea6e7b5)",
- "comptes": ["p-rolle-lohn"],
+ "comptes": [
+  "p-rolle-lohn"
+ ],
  "comptes_ouverts_ailleurs": "aucun — p-rolle-lohn m'a été transféré par la coordination, S2 ayant terminé et étant archivée",
  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
- "build_servi": "index-Cj1OXjO1.js",
+ "build_servi": "index-Cj1OXjO1.js (contre-épreuve, geste, re-mesure du matin) puis index-Biw7pYda.js (preuve de la piste O3) — le staging a basculé pendant la passe, les deux empreintes lues sur la page",
  "ecarts_recus": 2,
  "ecarts_fermes": 2,
  "ecarts_ouverts": 0,
- "verdicts": { "corrige-donnee": 2, "corrige-SOLL": 0, "defaut-code-declare": 0 },
- "ecritures_metier_du_run": 3,
+ "verdicts": {
+  "corrige-donnee": 2,
+  "corrige-SOLL": 0,
+  "defaut-code-declare": 0
+ },
+ "ecritures_metier_du_run": 15,
  "champs_touches": [
   "funktionsZusaetze[100] : 0 → 1",
   "loehne[M05][\"150 SA\"] (taux fixe) : 3 → vide",
-  "loehne[M05].zusaetze[150] : absent → 3"
+  "loehne[M05].zusaetze[150] : absent → 3",
+  "essai O3 : les colonnes 100 SI et 150 SA du catalogue écrites 5 fois avec des valeurs d'essai, puis REMISES AU SOLL (1 et 2) et re-mesurées — voir 04-preuve-course-o3.json#etat_de_la_donnee_a_la_fin"
  ],
  "sql_execute": 0,
  "code_modifie": 0,
  "etat": "LIVRÉ",
- "t": "2026-10-24"
+ "t": "2026-10-24",
+ "pistes": {
+  "PISTE-O3-COURSE-INSTANTANES-LOHN": {
+   "ordre": "Wilfrid, 24.10 : « prouve la piste O3, les deux saisies rapprochées »",
+   "resultat": "NON REPRODUITE — 5 rungs sur 5 sans perte ; ma prémisse était fausse (React 18 vide sa file de rendu synchroniquement sur un événement discret)",
+   "verdict": "piste-retiree-non-reproduite",
+   "portee": "chemin Lohn seulement ; ABW-PLAN-CHAMPS-PERDUS-01 (Wochenplan, GeduldigesFeld#onCommit différé) n'est PAS blanchi",
+   "hypothese_qui_survit": "abandon de la file sur refus/échec (letzteSchreibfolge:28-32 + storage.js#nachKollision) avec un écrivain concurrent réel sur app:stammdaten — non déclarée : sa preuve demande un second compte, que je n'ouvre pas"
+  }
+ },
+ "a_porter_par_la_coordination": [
+  "BLANC-LOHN-CATALOGUE-FUNKTION-01 à fermer dans RUN/BLANCS.jsonl (fichier partagé, pas écrit depuis un lot)",
+  "journal des bascules de CONSIGNES-SIM5.md : deux entrées de retard (index-Cj1OXjO1.js, puis index-Biw7pYda.js) — aucune ligne ne peut dater le code qu'elle mesure",
+  "hypothèse de l'écrivain concurrent sur app:stammdaten : à armer à deux comptes et un chronomètre, hors de mon périmètre"
+ ]
 }
