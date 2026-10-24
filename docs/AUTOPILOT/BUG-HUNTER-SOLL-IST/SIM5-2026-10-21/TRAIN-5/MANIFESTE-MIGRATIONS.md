@@ -114,6 +114,17 @@ chaîne du rejeu » — et il n'emporte aucun comportement : son `src/diagnose/g
 est **le même blob que celui de `bd56ec5ea`** (`95d32c9bc…`), c'est-à-dire que la régénération
 n'a rien déplacé. Voir §5.1.
 
+**Et c'est mesuré jusqu'au bout, parce que c'est le seul résidu de C0 et qu'il reparaît à chaque
+train** (vérifié de nouveau au train 9) : `373208e55` touche **quatorze fichiers, TOUS sous
+`docs/`, et pas une ligne de code** — onze artefacts LAUF-4, `WORTLAUT-ABDECKUNG.md`,
+`ORAKEL-2026-11-30.json`, et `k3-datencenter-messung.json`. **Zéro fichier hors `docs/`.**
+
+⭐ Et la boucle se ferme sur elle-même : `k3-datencenter-messung.json` est précisément le fichier
+qui porte une mesure **Linux** et que le §10.9 interdit de commiter depuis une course Windows.
+Le même artefact apparaît donc aux deux bouts — innocent dans le résidu de C0, dangereux s'il
+est commis par une course. **C'est la différence entre un artefact qu'on TRANSPORTE et un
+artefact qu'on RÉÉCRIT.**
+
 ### La garde, réécrite en CRITÈRE
 
 Une garde qui épingle la FORME d'un correctif (un ancêtre, un compte, une signature) rougit
