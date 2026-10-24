@@ -164,9 +164,9 @@
     "konto": "p-rolle-master"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#baustelleCascade.verwaisteBaustellendatenBereinigen (src/lib/baustelleCascade.js:1928)",
+   "herkunft": "src/diagnose/gate-sweep.json#baustelleCascade.verwaisteBaustellendatenBereinigen (src/lib/baustelleCascade.js:1974)",
    "tor": "baustelleCascade.verwaisteBaustellendatenBereinigen",
-   "torOrt": "src/lib/baustelleCascade.js:1928",
+   "torOrt": "src/lib/baustelleCascade.js:1974",
    "eingabe": {
     "weeks": "props.data?.weeks — les semaines ACTUELLEMENT CHARGÉES par l'écran au moment du clic (DiagnoseView.jsx:902), pas nécessairement toute l'histoire du plan",
     "wer": "Wilfrid Nya"
@@ -726,9 +726,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.mitarbeiterEntfernt (src/modules/verwaltung/repository.js:3441)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.mitarbeiterEntfernt (src/modules/verwaltung/repository.js:3468)",
    "tor": "verwaltungRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/verwaltung/repository.js:3441",
+   "torOrt": "src/modules/verwaltung/repository.js:3468",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Petra Sommer",
@@ -756,12 +756,6 @@
      "schirm": "verlauf",
      "anker": "verlauf-zeile",
      "wert": "dokument_archiviert"
-    },
-    {
-     "profil": "verwaltung",
-     "schirm": "glocke",
-     "anker": "glocke",
-     "zustand": "absent"
     }
    ],
    "kontrollen": [],

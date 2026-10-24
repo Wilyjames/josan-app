@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-24T15:46:43.784Z",
+ "erzeugtAm": "2026-10-24T21:24:36.754Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,13 +13,13 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 2461,
+  "ancresDansLeCode": 2462,
   "vues": 70,
   "ancresIntrouvables": 573,
   "avecCandidate": 275,
   "sansCandidate": 298,
   "lecturesConcernees": 1709,
-  "lecturesTotales": 13428
+  "lecturesTotales": 13426
  },
  "parVue": {
   "*dispo": [
@@ -14484,12 +14484,12 @@
    {
     "anker": "kraftstoff.motiv-",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 605
+    "zeile": 614
    },
    {
     "anker": "kraftstoff.motiv-schicht",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 592
+    "zeile": 601
    },
    {
     "anker": "kraftstoff.neue-anfrage",
@@ -14499,17 +14499,17 @@
    {
     "anker": "kraftstoff.schicht-heute",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 615
+    "zeile": 624
    },
    {
     "anker": "kraftstoff.schicht-heute-uebernehmen",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 618
+    "zeile": 627
    },
    {
     "anker": "kraftstoff.treffpunkt-uebernehmen",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 109
+    "zeile": 112
    },
    {
     "anker": "kraftstoff.verbrauch-quelle",
@@ -36608,22 +36608,22 @@
      {
       "anker": "kraftstoff.motiv-",
       "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-      "zeile": 605
+      "zeile": 614
      },
      {
       "anker": "kraftstoff.motiv-schicht",
       "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-      "zeile": 592
+      "zeile": 601
      },
      {
       "anker": "kraftstoff.schicht-heute",
       "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-      "zeile": 615
+      "zeile": 624
      },
      {
       "anker": "kraftstoff.schicht-heute-uebernehmen",
       "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-      "zeile": 618
+      "zeile": 627
      }
     ]
    }

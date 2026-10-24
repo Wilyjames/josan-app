@@ -19513,9 +19513,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeEntscheiden (src/modules/verwaltung/repository.js:3492)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeEntscheiden (src/modules/verwaltung/repository.js:3519)",
    "tor": "verwaltungRepository.einsatzFreigabeEntscheiden",
-   "torOrt": "src/modules/verwaltung/repository.js:3492",
+   "torOrt": "src/modules/verwaltung/repository.js:3519",
    "eingabe": {
     "antragId": "{antrag:Urlaub m01 du 2026-12-01}",
     "status": "freigegeben",
@@ -19579,9 +19579,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeEntscheiden (src/modules/verwaltung/repository.js:3492)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeEntscheiden (src/modules/verwaltung/repository.js:3519)",
    "tor": "verwaltungRepository.einsatzFreigabeEntscheiden",
-   "torOrt": "src/modules/verwaltung/repository.js:3492",
+   "torOrt": "src/modules/verwaltung/repository.js:3519",
    "eingabe": {
     "antragId": "{antrag:Urlaub m01 du 2026-12-01}",
     "status": "freigegeben",
@@ -19642,7 +19642,7 @@
      "porte": "verwaltungRepository.einsatzFreigabeEntscheiden",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3561",
+     "zeile": "src/modules/verwaltung/repository.js:3588",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -19650,14 +19650,14 @@
      "porte": "verwaltungRepository.einsatzFreigabeEntscheiden",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2295",
+     "zeile": "src/modules/verwaltung/repository.js:2322",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Bereits entschieden",
-      "quelle": "src/modules/verwaltung/repository.js:2295"
+      "quelle": "src/modules/verwaltung/repository.js:2322"
      },
      "gelesen": "une seule décision, une seule ligne einsatz_freigabe_freigegeben, une seule cloche chez dispo:verwaltung ; le second clic trouve la demande déjà tranchée"
     },
@@ -19665,27 +19665,27 @@
      "porte": "verwaltungRepository.einsatzFreigabeEntscheiden",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2299",
+     "zeile": "src/modules/verwaltung/repository.js:2326",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une demande déjà tranchée, la porte la refuse (« Bereits entschieden ») : rien n'est écrit, aucune seconde ligne de Verlauf, aucune seconde cloche",
-     "quelle": "src/modules/verwaltung/repository.js:2255"
+     "quelle": "src/modules/verwaltung/repository.js:2282"
     },
     {
      "porte": "verwaltungRepository.einsatzFreigabeEntscheiden",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2300",
+     "zeile": "src/modules/verwaltung/repository.js:2327",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "einsatz_freigabe_freigegeben",
-     "quelle": "src/modules/verwaltung/repository.js:2260"
+     "quelle": "src/modules/verwaltung/repository.js:2287"
     },
     {
      "porte": "verwaltungRepository.einsatzFreigabeEntscheiden",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2309",
+     "zeile": "src/modules/verwaltung/repository.js:2336",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -19731,9 +19731,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeEntscheiden (src/modules/verwaltung/repository.js:3492)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeEntscheiden (src/modules/verwaltung/repository.js:3519)",
    "tor": "verwaltungRepository.einsatzFreigabeEntscheiden",
-   "torOrt": "src/modules/verwaltung/repository.js:3492",
+   "torOrt": "src/modules/verwaltung/repository.js:3519",
    "eingabe": {
     "antragId": "{antrag:Urlaub m01 du 2026-12-01}",
     "status": "freigegeben",
@@ -19770,7 +19770,7 @@
      "porte": "verwaltungRepository.einsatzFreigabeEntscheiden",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3561",
+     "zeile": "src/modules/verwaltung/repository.js:3588",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Einsatz-Freigabe zurücknehmen“ nicht schreiben",
@@ -19820,9 +19820,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeEntscheiden (src/modules/verwaltung/repository.js:3492)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeEntscheiden (src/modules/verwaltung/repository.js:3519)",
    "tor": "verwaltungRepository.einsatzFreigabeEntscheiden",
-   "torOrt": "src/modules/verwaltung/repository.js:3492",
+   "torOrt": "src/modules/verwaltung/repository.js:3519",
    "eingabe": {
     "antragId": "{antrag:Urlaub m01 du 2026-12-01}",
     "status": "abgelehnt",
@@ -19836,13 +19836,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Bereits entschieden",
-    "quelle": "src/modules/verwaltung/repository.js:2295",
+    "quelle": "src/modules/verwaltung/repository.js:2322",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/verwaltung/repository.js:2299"
+      "clefQuelle": "src/modules/verwaltung/repository.js:2326"
      },
      {
       "was": "état final",
@@ -19872,16 +19872,16 @@
      "porte": "verwaltungRepository.einsatzFreigabeEntscheiden",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2299",
+     "zeile": "src/modules/verwaltung/repository.js:2326",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Bereits entschieden",
-     "quelle": "src/modules/verwaltung/repository.js:2295",
+     "quelle": "src/modules/verwaltung/repository.js:2322",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:2299"
+      "clefQuelle": "src/modules/verwaltung/repository.js:2326"
      },
      "endzustand": "la première décision (freigegeben) reste ; la seconde, rejouée sur l'état frais après la collision, voit la demande déjà tranchée et est refusée ; une seule ligne einsatz_freigabe_freigegeben"
     }
@@ -19920,9 +19920,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.medizinischOeffnen (src/modules/verwaltung/repository.js:3469)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.medizinischOeffnen (src/modules/verwaltung/repository.js:3496)",
    "tor": "verwaltungRepository.medizinischOeffnen",
-   "torOrt": "src/modules/verwaltung/repository.js:3469",
+   "torOrt": "src/modules/verwaltung/repository.js:3496",
    "eingabe": {
     "dokumentId": "{dokument:m12/Bahnarzt-Untersuchung}",
     "akteur": "Petra Sommer",
@@ -19982,7 +19982,7 @@
      "porte": "verwaltungRepository.medizinischOeffnen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3561",
+     "zeile": "src/modules/verwaltung/repository.js:3588",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -19990,7 +19990,7 @@
      "porte": "verwaltungRepository.medizinischOeffnen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1734",
+     "zeile": "src/modules/verwaltung/repository.js:1761",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -20000,21 +20000,21 @@
      "porte": "verwaltungRepository.medizinischOeffnen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1730",
+     "zeile": "src/modules/verwaltung/repository.js:1757",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "pas idempotente par choix : chaque ouverture ajoute un accès daté et une ligne de Verlauf ; la porte refuse seulement une pièce archivée ou inconnue (« Dokument nicht gefunden »)",
-     "quelle": "src/modules/verwaltung/repository.js:1694"
+     "quelle": "src/modules/verwaltung/repository.js:1721"
     },
     {
      "porte": "verwaltungRepository.medizinischOeffnen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1755",
+     "zeile": "src/modules/verwaltung/repository.js:1782",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "medizinisch_geoeffnet",
-     "quelle": "src/modules/verwaltung/repository.js:1719"
+     "quelle": "src/modules/verwaltung/repository.js:1746"
     },
     {
      "porte": "verwaltungRepository.medizinischOeffnen",
@@ -20086,9 +20086,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.medizinischOeffnen (src/modules/verwaltung/repository.js:3469)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.medizinischOeffnen (src/modules/verwaltung/repository.js:3496)",
    "tor": "verwaltungRepository.medizinischOeffnen",
-   "torOrt": "src/modules/verwaltung/repository.js:3469",
+   "torOrt": "src/modules/verwaltung/repository.js:3496",
    "eingabe": {
     "dokumentId": "{dokument:m12/Bahnarzt-Untersuchung}",
     "akteur": "Jonas Reuter",
@@ -20122,7 +20122,7 @@
      "porte": "verwaltungRepository.medizinischOeffnen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3561",
+     "zeile": "src/modules/verwaltung/repository.js:3588",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -20172,9 +20172,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.medizinischOeffnen (src/modules/verwaltung/repository.js:3469)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.medizinischOeffnen (src/modules/verwaltung/repository.js:3496)",
    "tor": "verwaltungRepository.medizinischOeffnen",
-   "torOrt": "src/modules/verwaltung/repository.js:3469",
+   "torOrt": "src/modules/verwaltung/repository.js:3496",
    "eingabe": {
     "dokumentId": "{dokument:m06/Psychologische Untersuchung}",
     "akteur": "Bettina Rau",
@@ -20189,7 +20189,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:personalakte",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/verwaltung/repository.js:1743"
+      "clefQuelle": "src/modules/verwaltung/repository.js:1770"
      },
      {
       "was": "état final",
@@ -20219,14 +20219,14 @@
      "porte": "verwaltungRepository.medizinischOeffnen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1743",
+     "zeile": "src/modules/verwaltung/repository.js:1770",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:personalakte",
-      "clefQuelle": "src/modules/verwaltung/repository.js:1743"
+      "clefQuelle": "src/modules/verwaltung/repository.js:1770"
      },
      "endzustand": "les deux accès figurent dans medizinischZugriffe de state:personalakte, deux lignes medizinisch_geoeffnet, rien de perdu"
     }
@@ -22988,9 +22988,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeEntscheiden (src/modules/verwaltung/repository.js:3492)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeEntscheiden (src/modules/verwaltung/repository.js:3519)",
    "tor": "verwaltungRepository.einsatzFreigabeEntscheiden",
-   "torOrt": "src/modules/verwaltung/repository.js:3492",
+   "torOrt": "src/modules/verwaltung/repository.js:3519",
    "eingabe": {
     "antragId": "{antrag:Urlaub m01 du 2026-12-01}",
     "status": "freigegeben",
@@ -23027,7 +23027,7 @@
      "porte": "verwaltungRepository.einsatzFreigabeEntscheiden",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3561",
+     "zeile": "src/modules/verwaltung/repository.js:3588",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Einsatz-Freigabe zurücknehmen“ nicht schreiben",
@@ -23075,9 +23075,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeZurueckziehen (src/modules/verwaltung/repository.js:3494)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeZurueckziehen (src/modules/verwaltung/repository.js:3521)",
    "tor": "verwaltungRepository.einsatzFreigabeZurueckziehen",
-   "torOrt": "src/modules/verwaltung/repository.js:3494",
+   "torOrt": "src/modules/verwaltung/repository.js:3521",
    "eingabe": {
     "antragId": "{antrag:Urlaub m01 du 2026-12-01, décidé}",
     "grund": "LAUF 4, essai : décision reprise après coup",
@@ -23113,7 +23113,7 @@
      "porte": "verwaltungRepository.einsatzFreigabeZurueckziehen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3561",
+     "zeile": "src/modules/verwaltung/repository.js:3588",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Einsatz-Freigabe zurücknehmen“ nicht schreiben",
@@ -34985,9 +34985,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeZurueckziehen (src/modules/verwaltung/repository.js:3494)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeZurueckziehen (src/modules/verwaltung/repository.js:3521)",
    "tor": "verwaltungRepository.einsatzFreigabeZurueckziehen",
-   "torOrt": "src/modules/verwaltung/repository.js:3494",
+   "torOrt": "src/modules/verwaltung/repository.js:3521",
    "eingabe": {
     "antragId": "{antrag:Urlaub m01 du 2026-12-01, décidé}",
     "grund": "",
@@ -35005,7 +35005,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht — warum wird die Entscheidung zurückgenommen?",
-    "quelle": "src/modules/verwaltung/repository.js:2356"
+    "quelle": "src/modules/verwaltung/repository.js:2383"
    },
    "lesen": [
     {
@@ -35023,11 +35023,11 @@
      "porte": "verwaltungRepository.einsatzFreigabeZurueckziehen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2356",
+     "zeile": "src/modules/verwaltung/repository.js:2383",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht — warum wird die Entscheidung zurückgenommen?",
-     "quelle": "src/modules/verwaltung/repository.js:2356"
+     "quelle": "src/modules/verwaltung/repository.js:2383"
     }
    ],
    "deckt": [
@@ -35062,9 +35062,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeZurueckziehen (src/modules/verwaltung/repository.js:3494)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeZurueckziehen (src/modules/verwaltung/repository.js:3521)",
    "tor": "verwaltungRepository.einsatzFreigabeZurueckziehen",
-   "torOrt": "src/modules/verwaltung/repository.js:3494",
+   "torOrt": "src/modules/verwaltung/repository.js:3521",
    "eingabe": {
     "antragId": "{antrag:Urlaub m01 du 2026-12-01, décidé}",
     "grund": "LAUF 4, essai : décision reprise après coup",
@@ -35132,7 +35132,7 @@
      "porte": "verwaltungRepository.einsatzFreigabeZurueckziehen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3561",
+     "zeile": "src/modules/verwaltung/repository.js:3588",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -35140,14 +35140,14 @@
      "porte": "verwaltungRepository.einsatzFreigabeZurueckziehen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2360",
+     "zeile": "src/modules/verwaltung/repository.js:2387",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Noch nicht entschieden — nichts zurückzunehmen",
-      "quelle": "src/modules/verwaltung/repository.js:2360"
+      "quelle": "src/modules/verwaltung/repository.js:2387"
      },
      "gelesen": "une seule reprise, une seule ligne einsatz_freigabe_zurueckgenommen, une seule paire de cloches ; le second clic trouve la demande déjà repassée à offen"
     },
@@ -35155,27 +35155,27 @@
      "porte": "verwaltungRepository.einsatzFreigabeZurueckziehen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2375",
+     "zeile": "src/modules/verwaltung/repository.js:2402",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une demande déjà repassée à offen, la porte la refuse (« Noch nicht entschieden, nichts zurückzunehmen ») : rien n'est écrit, aucune seconde ligne de Verlauf, aucune seconde cloche",
-     "quelle": "src/modules/verwaltung/repository.js:2320"
+     "quelle": "src/modules/verwaltung/repository.js:2347"
     },
     {
      "porte": "verwaltungRepository.einsatzFreigabeZurueckziehen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2376",
+     "zeile": "src/modules/verwaltung/repository.js:2403",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "einsatz_freigabe_zurueckgenommen",
-     "quelle": "src/modules/verwaltung/repository.js:2336"
+     "quelle": "src/modules/verwaltung/repository.js:2363"
     },
     {
      "porte": "verwaltungRepository.einsatzFreigabeZurueckziehen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2386",
+     "zeile": "src/modules/verwaltung/repository.js:2413",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -35239,9 +35239,9 @@
     "konto": "p-rolle-fahrgemeinschaft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeZurueckziehen (src/modules/verwaltung/repository.js:3494)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeZurueckziehen (src/modules/verwaltung/repository.js:3521)",
    "tor": "verwaltungRepository.einsatzFreigabeZurueckziehen",
-   "torOrt": "src/modules/verwaltung/repository.js:3494",
+   "torOrt": "src/modules/verwaltung/repository.js:3521",
    "eingabe": {
     "antragId": "{antrag:Urlaub m01 du 2026-12-01, décidé}",
     "grund": "LAUF 4, essai : décision reprise après coup",
@@ -35277,7 +35277,7 @@
      "porte": "verwaltungRepository.einsatzFreigabeZurueckziehen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3561",
+     "zeile": "src/modules/verwaltung/repository.js:3588",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Einsatz-Freigabe zurücknehmen“ nicht schreiben",
@@ -35328,9 +35328,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeZurueckziehen (src/modules/verwaltung/repository.js:3494)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeZurueckziehen (src/modules/verwaltung/repository.js:3521)",
    "tor": "verwaltungRepository.einsatzFreigabeZurueckziehen",
-   "torOrt": "src/modules/verwaltung/repository.js:3494",
+   "torOrt": "src/modules/verwaltung/repository.js:3521",
    "eingabe": {
     "antragId": "{antrag:Urlaub m01 du 2026-12-01, décidé}",
     "grund": "LAUF 4, second onglet : même reprise",
@@ -35343,13 +35343,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Noch nicht entschieden — nichts zurückzunehmen",
-    "quelle": "src/modules/verwaltung/repository.js:2360",
+    "quelle": "src/modules/verwaltung/repository.js:2387",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:verwaltung",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/verwaltung/repository.js:2375"
+      "clefQuelle": "src/modules/verwaltung/repository.js:2402"
      },
      {
       "was": "état final",
@@ -35379,16 +35379,16 @@
      "porte": "verwaltungRepository.einsatzFreigabeZurueckziehen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:2375",
+     "zeile": "src/modules/verwaltung/repository.js:2402",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Noch nicht entschieden — nichts zurückzunehmen",
-     "quelle": "src/modules/verwaltung/repository.js:2360",
+     "quelle": "src/modules/verwaltung/repository.js:2387",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:verwaltung",
-      "clefQuelle": "src/modules/verwaltung/repository.js:2375"
+      "clefQuelle": "src/modules/verwaltung/repository.js:2402"
      },
      "endzustand": "la demande est repassée à offen une seule fois (zurueckgenommenVon du premier) ; la seconde, rejouée sur l'état frais après la collision, voit offen et est refusée ; une seule ligne einsatz_freigabe_zurueckgenommen"
     }
@@ -39145,9 +39145,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeEntscheiden (src/modules/verwaltung/repository.js:3492)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeEntscheiden (src/modules/verwaltung/repository.js:3519)",
    "tor": "verwaltungRepository.einsatzFreigabeEntscheiden",
-   "torOrt": "src/modules/verwaltung/repository.js:3492",
+   "torOrt": "src/modules/verwaltung/repository.js:3519",
    "eingabe": {
     "antragId": "{antrag:Urlaub m01 du 2026-12-01}",
     "status": "freigegeben",
@@ -39166,7 +39166,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Bereits entschieden",
-    "quelle": "src/modules/verwaltung/repository.js:2295"
+    "quelle": "src/modules/verwaltung/repository.js:2322"
    },
    "lesen": [
     {
@@ -39188,7 +39188,7 @@
      "bedeutung": "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
      "ergebnis": "refus",
      "motif": "Bereits entschieden",
-     "quelle": "src/modules/verwaltung/repository.js:2295",
+     "quelle": "src/modules/verwaltung/repository.js:2322",
      "erwartung": "R2 contredit la source : après freigegeben, reposer l'autre valeur (abgelehnt) par la même porte est refusé, une décision ne se reprend pas elle-même ; le retour passe par einsatzFreigabeZurueckziehen"
     }
    ],

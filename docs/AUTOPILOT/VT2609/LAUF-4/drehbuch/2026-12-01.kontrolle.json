@@ -1233,9 +1233,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentAnfordern (src/modules/verwaltung/repository.js:3466)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentAnfordern (src/modules/verwaltung/repository.js:3493)",
    "tor": "verwaltungRepository.dokumentAnfordern",
-   "torOrt": "src/modules/verwaltung/repository.js:3466",
+   "torOrt": "src/modules/verwaltung/repository.js:3493",
    "eingabe": {
     "mitarbeiterId": "m01",
     "typId": "l'id du Dokumenttyp (jamais son nom : le motif de blocage du radar porte typId depuis n°483, pas seulement typName)",
@@ -1289,7 +1289,7 @@
      "porte": "verwaltungRepository.dokumentAnfordern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3561",
+     "zeile": "src/modules/verwaltung/repository.js:3588",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1297,7 +1297,7 @@
      "porte": "verwaltungRepository.dokumentAnfordern",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1344",
+     "zeile": "src/modules/verwaltung/repository.js:1371",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -1307,27 +1307,27 @@
      "porte": "verwaltungRepository.dokumentAnfordern",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1330",
+     "zeile": "src/modules/verwaltung/repository.js:1357",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "ok, et c'est le MÊME mécanisme que le double clic, pas un second garde-fou : l'id de cloche est déterministe (dokument-angefordert:{maId}:{tId}), donc redemander la MÊME pièce une heure, un jour ou une semaine plus tard retombe sur la cloche déjà posée si son texte n'a pas changé, et ne pose ni cloche ni ligne de Verlauf de plus (test n483 ④, rejoué trois fois dans le même banc). Une note DIFFÉRENTE, elle, est une NOUVELLE demande : elle pose une nouvelle cloche (même id, texte différent, donc gestellt.text ne correspond plus) et une nouvelle ligne de Verlauf.",
-     "quelle": "src/modules/verwaltung/repository.js:1331"
+     "quelle": "src/modules/verwaltung/repository.js:1358"
     },
     {
      "porte": "verwaltungRepository.dokumentAnfordern",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1347",
+     "zeile": "src/modules/verwaltung/repository.js:1374",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "dokument_angefordert",
-     "quelle": "src/modules/verwaltung/repository.js:1336"
+     "quelle": "src/modules/verwaltung/repository.js:1363"
     },
     {
      "porte": "verwaltungRepository.dokumentAnfordern",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:1335",
+     "zeile": "src/modules/verwaltung/repository.js:1362",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -1377,9 +1377,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentAnfordern (src/modules/verwaltung/repository.js:3466)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentAnfordern (src/modules/verwaltung/repository.js:3493)",
    "tor": "verwaltungRepository.dokumentAnfordern",
-   "torOrt": "src/modules/verwaltung/repository.js:3466",
+   "torOrt": "src/modules/verwaltung/repository.js:3493",
    "eingabe": {
     "mitarbeiterId": "m01",
     "typId": "l'id du Dokumenttyp (jamais son nom : le motif de blocage du radar porte typId depuis n°483, pas seulement typName)",
@@ -1408,7 +1408,7 @@
      "porte": "verwaltungRepository.dokumentAnfordern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/verwaltung/repository.js:3561",
+     "zeile": "src/modules/verwaltung/repository.js:3588",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
@@ -1455,9 +1455,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentAnfordern (src/modules/verwaltung/repository.js:3466)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentAnfordern (src/modules/verwaltung/repository.js:3493)",
    "tor": "verwaltungRepository.dokumentAnfordern",
-   "torOrt": "src/modules/verwaltung/repository.js:3466",
+   "torOrt": "src/modules/verwaltung/repository.js:3493",
    "eingabe": {
     "mitarbeiterId": "m01",
     "typId": "l'id du Dokumenttyp (jamais son nom : le motif de blocage du radar porte typId depuis n°483, pas seulement typName)",
@@ -2780,9 +2780,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentAnfordern (src/modules/verwaltung/repository.js:3466)",
+   "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.dokumentAnfordern (src/modules/verwaltung/repository.js:3493)",
    "tor": "verwaltungRepository.dokumentAnfordern",
-   "torOrt": "src/modules/verwaltung/repository.js:3466",
+   "torOrt": "src/modules/verwaltung/repository.js:3493",
    "eingabe": {
     "mitarbeiterId": "m01",
     "typId": "l'id du Dokumenttyp (jamais son nom : le motif de blocage du radar porte typId depuis n°483, pas seulement typName)",
