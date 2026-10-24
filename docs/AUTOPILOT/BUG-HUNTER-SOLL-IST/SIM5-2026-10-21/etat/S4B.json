@@ -1,0 +1,26 @@
+{
+  "schema": "sim5-etat-ligne-v1",
+  "ligne": "S4B",
+  "nom": "RE-MESURE 24.10 — sous-agent de d2, compte p-rolle-material seul",
+  "branche": "sim5-remesure-s4b",
+  "comptes": ["p-rolle-material"],
+  "maj_le": "2026-10-24T18:10:00Z",
+  "build_servi_a_la_mesure": "index-Cj1OXjO1.js",
+  "fait": [
+    "Chapitre 14 relu à l'écran (S068 catalogue/QR, S069 sorties, S072 radar) sous p-rolle-material, lecture seule, KW45 sélectionnée.",
+    "Conservation du stock vérifiée sur les 34 articles de l'inventaire : Gesamt=Draußen+Defekt+Verfügbar partout, 0 rupture.",
+    "Journal/Verlauf : identité+période des 5 sujets du jeu confirmées (Alice, Benoit, Cem, Daria, Elena).",
+    "Les 5 contrôles DEP-material-M01..M05 joués manuellement (ALLOW=matériel détenu avec identité+période au Journal, DENY=aucun écran Lohn/Fuhrpark/Kraftstoff au menu) : PASS x5. BLOCKED_ENV d'origine levé (le monde existe désormais).",
+    "Ma part du chapitre 29 (soldes ouverts A/B/C) relue dans Lager-Abgleich : FA Normal (8, A+B), Erdungsgarnitur (3 sur C), deux noms ambigus correctement non rattachés (FA sur C, ATWS Zollner Tandem sur B).",
+    "Contre-épreuve indépendante du candidat ABW-MATERIAL-LAGERABGLEICH-GMSR-CROSS-BAUSTELLE-01 (ouvert par le train Material le 23.10) : NON REPRODUIT ce jour — Musterstadt E ne porte plus de position GMSR, la ligne SH2 Scheibe agrège correctement Musterstadt E dans son détail par Baustelle. Candidat non confirmé, rien routé vers O6.",
+    "Clause 525 (location) reconfirmée BLANC (deux actions seulement sur la carte Artikel, aucune location)."
+  ],
+  "blanc_nomme": [
+    { "quoi": "PSA-STOCK-DELIVERED / PSA-COST non vus à l'écran", "cause": "aucun article PSA dans l'inventaire Material actuel (domaine Verwaltung, objet pas encore créé)", "ferme_quand": "une commande PSA est livrée et apparaît dans l'inventaire Material" },
+    { "quoi": "Clause 525 (location de matériel)", "cause": "stade concept seul, jamais construit à l'écran", "ferme_quand": "Wilfrid/coordination tranche construction ou hors périmètre" }
+  ],
+  "ecarts": [],
+  "note_methode": "Aucun fichier src/ ni supabase/ touché. Aucun bouton d'écriture métier cliqué. Script de mesure : scripts/sim5/remesure-24-10-s4b-material.mjs (lecture seule, commité), diagnostics ponctuels _diag-s4b-de-positions*.mjs.",
+  "livraison": "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/REMESURE-24-10/S4B/RENDU.md",
+  "prochaine_action_exacte": "Rien en attente côté S4B : RENDU poussé. Si une autre ligne resème Musterstadt D/E avec deux Baustellen GMSR simultanées, rejouer la contre-épreuve GMSR."
+}
