@@ -46,6 +46,33 @@ async function main() {
     sortie.contient_02_11 = corpsAB.includes("02.11") || corpsAB.includes("2.11");
     sortie.contient_semaine_fin = /02\.11|03\.11|04\.11|05\.11|06\.11/.test(corpsAB);
 
+    // Lister TOUTES les semaines existantes (WeekPicker, App.jsx) via le
+    // sélecteur nommé "Woche wählen" — lecture seule, pour savoir si
+    // KW45 (02.11-06.11.2026, semaine FIN de la fixture) existe DU TOUT,
+    // au lieu de deviner par clics "Nächste Woche".
+    const wahl = c.page.getByLabel(/Woche wählen/i).first();
+    sortie.semaines_existantes = null;
+    try {
+      const tagName = await wahl.evaluate((el) => el.tagName).catch(() => null);
+      if (tagName === "SELECT") {
+        sortie.semaines_existantes = await wahl.evaluate((el) => Array.from(el.options).map((o) => o.textContent.trim()));
+      } else {
+        await wahl.click({ timeout: 5000 });
+        await c.page.waitForTimeout(500);
+        const controls = await wahl.getAttribute("aria-controls").catch(() => null);
+        if (controls) {
+          const listbox = c.page.locator(`#${controls}`);
+          sortie.semaines_existantes = await listbox.locator("[role=option]").allTextContents().catch(() => null);
+        }
+        await c.page.keyboard.press("Escape").catch(() => {});
+      }
+    } catch (e) {
+      sortie.semaines_existantes_erreur = e.message;
+    }
+
+    const dir2 = dossierPreuve("remesure-24-10-chap6-s027-s028");
+    await c.page.screenshot({ path: `${dir2}/plan-semaines-liste.png`, fullPage: false }).catch(() => {});
+
     await fermerCompte(c);
   } catch (e) {
     sortie.erreur_fatale = e.message;
