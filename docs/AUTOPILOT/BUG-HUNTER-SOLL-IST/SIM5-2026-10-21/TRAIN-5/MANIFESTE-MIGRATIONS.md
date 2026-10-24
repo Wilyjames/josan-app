@@ -1257,10 +1257,47 @@ ce qui manque est la preuve que l'écran s'en sert.**
 C'est la moitié qui compte pour Wilfrid, parce que c'est la seule qui dit que le bouton marche.
 À jouer dès qu'une session `lnb` et une session `einsatzleiter` sont ouvertes :
 
+**MOT DE WILFRID, 24.10 :** « Oui, demande a la session de pose de jouer A3 et A5 des qu une
+session lnb et une session einsatzleiter sont ouvertes. » → **transmis à la session de pose.**
+Pas d'urgence de nuit ; la condition est l'ouverture des deux sessions.
+
+**Vérifié avant de transmettre, sur la tête EN LIGNE `31b1c260d`** — deux trains ont été posés
+depuis la migration, l'écran pouvait avoir bougé :
+
+| | mesure |
+|---|---|
+| le droit `sakra` | `roles.js:1564`, `standard: [master, chefin, teamleiter, einsatzleiter, **lnb**]`, Wortlaut cité l.1559 |
+| le domaine `nichtkonformitaet_massnahme` | `roles.js:1681`, label « Maßnahmen zu Nichtkonformitäten erfassen & melden » |
+| l'ancre `lnb-sakra-kanal` | vivante — écran `src/modules/ln/components/LnManagementView.jsx`, porte **`kanalRepository.senden`**, saisie `SakraKanal.jsx:44-57` |
+
 | geste | écran | ce qu'on attend |
 |---|---|---|
-| A3 | LN-Management › segment « Sakra-Kanal » (ancre `lnb-sakra-kanal`) | l'écriture passe, et le Verlauf porte sa ligne |
+| A3 | LN-Management › segment « Sakra-Kanal » (ancre `lnb-sakra-kanal`), session `lnb` | **l'écriture PASSE** — et rien de plus, voir l'avertissement ci-dessous |
 | A5 | Einsatzleiter › dépose une Massnahme (Sofortmassnahme, responsable, délai) | elle passe ; l'évaluation reste à `nichtkonformitaet`, la clôture à la direction |
+
+⚠⚠ **ET J'AVAIS ÉCRIT UN CRITÈRE QUI AURAIT FAIT ACCUSER LA MIGRATION À TORT.** J'exigeais de
+A3 « l'écriture passe, **et le Verlauf porte sa ligne** ». Or `src/diagnose/seiten-abdeckung.json`
+de la tête en ligne enregistre, pour ce geste :
+
+> `banc : stand FAIL` — « contrôle(s) en échec : **AUDIT** (aucune entrée au nom de
+> « VT2609 LN-Management · Carla Ihde » (vus : Kanal)) » ; `ecran : "nicht gespielt"`
+
+Le contrôle AUDIT de `kanalRepository.senden` est donc **déjà en échec, et pour une cause
+antérieure et étrangère à la migration** : la ligne de Verlauf s'écrit au nom « Kanal » et non
+au nom de l'acteur. **Le critère se coupe en deux :**
+
+1. **Ce que la migration doit prouver : l'écriture PASSE.** Avant, la porte REST refusait au
+   LN-Management d'écrire le canal Sakra ; elle ne doit plus refuser. C'est tout, et c'est
+   suffisant.
+2. **La ligne de Verlauf au nom de l'acteur est une question séparée**, déjà FAIL au banc, à
+   traiter à sa propre heure. **Un rouge là-dessus n'accuse pas la migration.**
+
+Et le `ecran: "nicht gespielt"` confirme que ce geste n'a jamais été joué à l'écran — cohérent
+avec A3 ouvert depuis le début.
+
+**Rien à poser pour ces deux gestes** : les droits sont déjà en place et mesurés dans les deux
+bases. Il n'y a qu'à voir. Et si l'un des deux ne passe pas, **le message du serveur mot pour
+mot avant toute correction** — c'est ce qui a tranché deux fois dans la nuit du 23 au 24.
 
 **La migration B (`20261022000500`) reste entière devant elle** : après le client, de nuit,
 réversible, et seulement si la lecture du §7.2 montre qu'`app_state` est encore publiée en
