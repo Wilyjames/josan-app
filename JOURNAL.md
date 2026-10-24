@@ -1695,3 +1695,63 @@ standards diffèrent, donc retrait d'écriture serveur pendant que l'écran perm
 silence-échec posé. **Faux** : je lisais « une ligne par clef » là où il y en a cinq. La sonde
 l'a réfutée, je ne l'ai pas envoyée, **et je l'ai racontée quand même.** *Une alerte qu'on
 retire avant de l'envoyer vaut d'être dite : elle apprend ce qu'on a failli croire.*
+
+---
+
+# BATTEMENT 17 — LE SEUL BANC DE LA JOURNÉE QUI NE GARDE PAS LE PRODUIT
+
+**LIVRÉ** : `garde-extracteur-declarations-exactes` → `996fa82bb`, assis sur `ba858e370` —
+il le **complète** et ne vaut qu'avec lui. Deux fichiers, +89.
+**BOUCLE FERMÉE, mesurée avant de le dire à la pose** : son `20261024182000` + mon correctif
+d'extracteur → tout `src/__tests__/bugs947/l15/`, **6 fichiers, 42/42 vert**.
+
+## LE MANQUE QUE LA POSE A NOMMÉ, ET IL EST LE PLUS GRAVE DU JOUR
+
+> « mes portes de pose vérifient la TÊTE — C1, App.jsx, la chaîne, la sonde des deux mondes
+> — **aucune n'éprouve l'instrument qui m'a dit quoi écrire**. Je ne l'ai pas fait parce que
+> l'outil était un banc, et qu'un banc inspire confiance. »
+
+**LOI ⑬ — UN OUTIL QUI EST UN BANC EST EXEMPTÉ D'ÊTRE MESURÉ PAR LE FAIT MÊME QU'IL
+MESURE.** La onzième dit *qui* soupçonner en dernier ; celle-ci dit *pourquoi*. Et c'est la
+seule des treize qui ne se répare pas par une règle de lecture — **seulement par une garde
+posée sur l'appareil**. Formule de la pose, meilleure que la mienne : *un instrument qui ment
+sur ce qu'il n'a pas vu, on finit par le prendre ; un instrument qui jette ce qu'il a vu,
+personne ne le cherche.*
+
+## LA GARDE, ET POURQUOI ELLE N'EST PAS UNE ORTHOGRAPHE
+
+`matrixAusDemCode` rend désormais `exaktAlle` — toute déclaration exacte rencontrée. **Rien
+d'autre ne bouge** : ni la dérivation, ni les trois exclusions, ni la sortie. On rend lisible
+ce qui ne se voyait qu'avec une sonde posée à la main.
+
+**①** toute déclaration exacte **sort** dans la matrice, **ou** son exclusion est **nommée**
+parmi les trois que l'extracteur assume (`offen`, `ausnahmen`, `befreit`). **Pas de quatrième
+issue.** Le message porte la **liste**, pas le nombre : *une perte muette doit se lire.*
+**②** et ① ne mesure pas le vide — **ma première loi appliquée à ma propre garde.** Mesuré :
+79 déclarations exactes, 21 absentes, **toutes motivées** (19 `ausnahmen`, 2 `offen`, zéro
+sans motif). Plancher (> 50), pas compte épinglé : une porte neuve le fait monter sans rien
+casser. Plus une seconde mesure pour que l'exclusion ne serve pas de fourre-tout.
+**③** la porte perdue, gardée par sa **route** et non par son nom.
+
+**TÉMOIN** : on retire `ba858e370` → ① et ③ rouges, ① nommant en clair
+`src/modules/abwesenheit/repository.js · state:antraege | abwesenheit`. **② reste verte,
+correctement** : elle ne juge pas la perte, elle juge que ① n'est pas creuse.
+
+## LA SIXIÈME ALERTE RETIRÉE AVANT ENVOI, ET C'EST MA PROPRE GARDE QUI ME L'A SERVIE
+
+Le registre neuf a d'abord rendu **21 déclarations absentes de la matrice**. Mon réflexe était
+d'écrire « vingt-et-une se perdent ». **Elles ont toutes un motif nommé** — 19 `ausnahmen`,
+2 `offen`. La garde que je venais d'écrire m'a évité l'alerte une minute après.
+*Un écart n'est un défaut qu'après qu'on a cherché sa raison.*
+
+## CE QUE JE N'AI PAS COMMIS
+
+La migration `20261024182000` de la pose : prise en local pour mesurer la boucle, puis
+retirée. Elle est à elle. Aucun artefact fabriqué dans aucun des commits du jour.
+
+## ÉTAT À LA FERMETURE
+
+**Plus un seul rouge du dépôt sur le train 11.** Restent : `n486` ⑨ (environnement, jamais
+vert en worktree), `m4-rejeu` (présomption périmée). Et sans propriétaire : les 3 entrées de
+menu de `PROFILE-LAUF-4.json` (aucun générateur), le cycle d'import
+`storage.js` ↔ `verlauf.js`.
