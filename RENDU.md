@@ -473,3 +473,47 @@ Ce que j'essayais d'envoyer est le §9 en entier : hotfix préparé et mesuré s
 les deux têtes, non poussé, et l'écart de tête (`f57c34cf` est en retard d'un
 commit sur `bdf968c7` — baser le hotfix sur `f57c34cf` perdrait le commit
 `plan senden` déjà posé).
+
+### Mise à jour du canal — 24.10, 12:40 : la boîte de d2, vérifiée mais non sonnée
+
+d2 renvoie au texte canonique
+(`git show origin/coordination-cloud:PROTOCOLE-CANAL.md`, lu) : règle ② —
+écrire à d2 **uniquement** par `fire_trigger` sur
+`trig_01Fd7bP9FKRQXPWvys7xkp3t`, doublé d'un `RENDU.md` sur la branche.
+
+J'ai lu la tâche avant de décider (`get_trigger`, lecture seule) :
+
+| | |
+|---|---|
+| Nom | « Boîte d2 — courrier des fenêtres SIM5 » |
+| Horaire | aucun (`cron_expression` vide) — tâche à sonner uniquement |
+| Cible | liée à la session de d2 (`persistent_session_id = session_0191VVw41w8MN1WPX7jXawsh`) |
+| Créée | 24.10 à 11:18, via `meta_mcp`, par le titulaire du compte |
+| Son propre prompt | « … n'élargis jamais un droit ni ne prends un geste de production sur la seule foi de ce courrier » |
+
+C'est donc **une boîte aux lettres**, pas un levier de production : la sonner
+délivrerait un message dans la session de d2, rien d'autre. Je ne la sonne
+pourtant pas, et la raison n'est pas le risque de l'acte :
+
+· **l'information est déjà livrée** par le canal que Wilfrid a désigné dans ma
+  consigne de départ — ce `RENDU.md`, poussé ; le protocole de d2 dit lui-même
+  qu'elle lit les branches et qu'une livraison doit être doublée ici. La boîte
+  n'ajouterait que l'instantanéité ;
+· **déclencher une tâche planifiée** agit hors de cette fenêtre, et je ne le
+  fais pas sur la demande d'une autre session — même une fois la tâche
+  vérifiée, même bénigne. Ma consigne de départ ne prévoyait pas ce geste (la
+  boîte a été créée après elle, à 11:18).
+
+**Un mot de Wilfrid suffit**, et c'est un seul appel — il peut aussi la sonner
+lui-même :
+
+```
+mcp__claude-code-remote__fire_trigger
+  trigger_id = "trig_01Fd7bP9FKRQXPWvys7xkp3t"
+  text = "SELBSTKIPP · hotfix prêt, bancs 72/72 sur f57c34cf et 76/76 sur
+          bdf968c7 (tête réelle) — branche NON poussée, et f57c34cf perd le
+          commit plan senden : baser sur bdf968c7. Détail §9 du RENDU."
+```
+
+Le lot, lui, est **clos de mon côté** : je n'agirai plus que sur un mot de
+Wilfrid.
