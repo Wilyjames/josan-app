@@ -165,7 +165,23 @@ describe("n°486 · l'armage vit DANS le dépôt, plus seulement dans la chaîne
   });
 
   it("⑨ ce dépôt-ci est armé — le cas ⑪ du banc n°298 a maintenant de quoi se fermer", () => {
-    expect(hooksPath(RACINE)).toBe("scripts/githooks");
+    //  24.10.2026 — CETTE CLAUSE MESURAIT L'ENVIRONNEMENT, PAS LE DÉPÔT, et
+    //  c'est pour ça qu'elle rougissait chez l'une et restait verte chez
+    //  l'autre. Elle exigeait la CHAÎNE `"scripts/githooks"`, alors que
+    //  `git config --get core.hooksPath` rend selon la machine un chemin
+    //  ABSOLU — chez Wilfrid `C:\Users\wilfr\josan-app\scripts\githooks`.
+    //  Le dépôt y est pourtant armé exactement pareil. Un banc qui rougit
+    //  chez quiconque travaille en worktree, ou sous un autre système, ne
+    //  mesure plus le dépôt : il accuse un lot innocent.
+    //
+    //  CE QU'ELLE VOULAIT DIRE, et qu'elle mesure maintenant : le dépôt
+    //  DÉSIGNE bien son dossier de crochets, quel que soit le chemin que git
+    //  imprime — relatif ou absolu, barres obliques ou inverses.
+    const dit = hooksPath(RACINE);
+    expect(dit, "le dépôt doit DÉSIGNER un dossier de crochets").toBeTruthy();
+    expect(resolve(RACINE, dit.replace(/\\/g, "/")),
+      "et ce dossier est bien `scripts/githooks` de CE dépôt, dit relativement ou absolument")
+      .toBe(resolve(RACINE, "scripts", "githooks"));
     expect(existsSync(join(RACINE, "scripts", "githooks", "pre-commit"))).toBe(true);
   });
 });
