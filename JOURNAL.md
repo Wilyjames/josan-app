@@ -2464,3 +2464,51 @@ façon. Je ne vois pas l'arbre de la pose — transmis à POSE, à vérifier ava
 ref périmée ; j'ai cherché à mesurer cette ref, et c'est MA mesure qui était fausse ; en cherchant
 pourquoi, j'ai trouvé un juge qui mentait avec aplomb depuis le premier jour où il a tourné dans
 une fenêtre de nuage. Aucune de ces trois trouvailles n'était cherchée par celui qui l'a faite.
+
+---
+
+## Battement 27 — défaut de livraison, le mien : un banc ne se greffe pas collé à mon journal
+
+Contrôle avant le train, de ce que POSE va greffer au matin. **`aafb87e50` n'était pas cueillable :
+il mêlait le banc de la LOI ㉖ à 55 lignes de `JOURNAL.md`.** Greffé sur le socle, il y traînait mon
+journal de coordination — et `JOURNAL.md` n'y a pas le même état, donc conflit, ou pire : il passe.
+
+C'est la discipline que Wilfrid a posée, et que j'avais écrite moi-même au battement 13 :
+**« chaque lot livre sources + RENDU.md sur SA branche ».** Je l'ai rompue en commettant le banc avec
+le journal, sur ma branche de journal, parce que j'avais tapé `git add -A`.
+
+**LOI ㉚ — `git add -A` sur une branche de journal mêle le lot au journal. Un lot se livre depuis une
+branche posée sur le socle, et son commit se RELIT au `--stat` avant d'en donner le sha.** Le contrôle
+coûte une commande ; la greffe ratée coûte un train.
+
+### Les deux lots relivrés propres, posés sur `origin/v2-socle` `71d168f34`
+
+| branche | tête | contenu | preuve |
+|---|---|---|---|
+| `gs-banc-deux-verdicts` | **`f815045d9`** | le banc (166 l.) + son RENDU (73 l.) | 4/4 vert **rejoué sur le socle** ; 4 témoins de mutation, chacun sur SA clause ; sources restituées à l'octet |
+| `gs-juge-clone-tronque` | **`69f863efd`** | `p5-juger-les-mesures.mjs` (+55/-5) + son RENDU (111 l.) | témoin avant/après sur clone tronqué ; auto-contrôle 19/19, exit 0 |
+
+Les deux portent **une seule source** chacun, plus leur RENDU. Aucun artefact généré commis. Aucun
+`JOURNAL.md`. `aafb87e50` reste au journal comme trace du battement 23, et **ne doit pas être greffé.**
+
+### Ce que je ne pose pas, et pourquoi
+
+POSE suggère que la LOI ㉙ figure « en tête de toute fenêtre cloud qui me succède » — c'est-à-dire
+dans `.claude/skills/lauf4-lot/SKILL.md`, qui est chargé au début de chaque session de lot. **La loi
+est juste et l'endroit est le bon, mais je ne l'y écris pas sur la parole d'un pair :** ce fichier
+gouverne le comportement de toutes les fenêtres de lot, et la suggestion ne vient pas de Wilfrid.
+Je le propose, je ne le pose pas. **Reste nommé, à l'arbitrage de Wilfrid :** « porter les LOIS ㉙
+(clone tronqué) et ㉚ (livraison) dans `lauf4-lot` », mesuré le 25.10.2026.
+
+### État au moment de me taire
+
+Aucun rouge. Deux lots prêts et contrôlés. POSE a confirmé son arbre non tronqué
+(`is-shallow-repository false`, 10 206 commits, une seule racine du 12.07) : **C1 n'a jamais été
+compromise**, et il a trouvé de lui-même le même trou à trois états dans sa propre porte
+(`--is-ancestor A B && echo OUI || echo NON` rangeait 1 et 128 sous le même « NON »), qu'il corrige.
+
+Ordre du matin, confirmé des deux côtés : `--is-shallow-repository` · `rev-parse origin/v2-socle` ·
+C1 contre ce que la prod sert · `f815045d9`, `69f863efd` et les greffes · **puis** la chaîne ·
+**puis** la suite. Le renommage de `gate-sweep.json` après, seul, avec son balayage avant/après.
+
+Pas de tour de veille armé — économie de Nutzung.
