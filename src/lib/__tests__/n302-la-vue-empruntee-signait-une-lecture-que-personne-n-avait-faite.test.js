@@ -146,7 +146,19 @@ describe("n302 SOURCE — les trois écritures de lecture lisent enfin le drapea
 
   it("⑦ ② la cloche du Mitarbeiter reçoit la décision de la règle", () => {
     expect(APP).toMatch(/quittiert=\{maAnsichtLesequittung\(viewAs\)\.quittiert\}/);
-    expect(BELL).toMatch(/quittiert = true/);
+    //  24.10.2026 — CETTE LIGNE ÉPINGLAIT UN LITTÉRAL QUI N'EXISTE PLUS, et
+    //  ce qui l'a remplacé est PLUS STRICT, pas plus permissif. `quittiert`
+    //  était un paramètre par défaut nu ; il est désormais CALCULÉ :
+    //  `quittiert: quittProp = true` puis `const quittiert = quittProp &&
+    //  !pf.fremd` — la boîte d'autrui ne vaut plus quittance, même si
+    //  l'appelant l'affirme. Épingler l'ancien littéral, c'était interdire le
+    //  resserrement. On mesure donc LES DEUX MOITIÉS de la règle neuve :
+    //  le défaut survit (un appelant qui ne passe rien n'est pas muselé), ET
+    //  il est rétréci par la boîte étrangère.
+    expect(BELL, "le défaut `true` survit : ne pas passer la prop ne muselle personne")
+      .toMatch(/quittiert: quittProp = true/);
+    expect(BELL, "et il est RÉTRÉCI : une boîte étrangère ne vaut pas quittance")
+      .toMatch(/const quittiert = quittProp && !pf\.fremd;/);
     expect(BELL).toMatch(/if \(quittiert && !n\.gelesen_am\) markGelesen\(n\.id\);/);
     expect((BELL.match(/if \(quittiert && !n\.gelesen_am\) markGelesen/g) || []).length).toBe(2);
     expect(BELL).toMatch(/onAlleGelesen=\{quittiert \? markAlleGelesen : null\}/);

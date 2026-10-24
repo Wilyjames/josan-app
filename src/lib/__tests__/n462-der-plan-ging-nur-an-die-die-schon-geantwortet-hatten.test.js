@@ -43,6 +43,8 @@ import { emptyBlock, weekEinsaetze, geplanteSchicht, setBestaetigungsTor } from 
 import { planNachricht, planErinnerung, planEmpfaenger, planNachrichtenAlle } from "../planNachricht.js";
 
 const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
+const SENDEN = readFileSync(
+  new URL("../../modules/einsatzsteuerung/planSenden.js", import.meta.url), "utf8");
 const BOARD = readFileSync(
   new URL("../../modules/bestaetigung/components/UnbestaetigtBoard.jsx", import.meta.url), "utf8");
 
@@ -234,11 +236,20 @@ describe("n°462 · un geste, un seul écran", () => {
     // CE QUE LA NOUVELLE FORME GARDE est le fait de ce cas, en plus solide :
     // chaque homme a qui le plan part recoit SA date d'envoi, sous la clef unique
     // `wKey`, et plus rien d'autre n'est efface au passage.
-    const envoi = APP.match(/setWaState\(p=>\{const ws=\{\.\.\.\(p\|\|\{\}\)\};([\s\S]{0,240}?)return ws;\}\);/);
+    //  24.10.2026 — CE BANC LISAIT LE MAUVAIS FICHIER, et c'est tout ce qui
+    //  lui manquait. L'envoi a quitté `App.jsx` pour le FABRICANT UNIQUE
+    //  `planSenden.js` (`planAnAlleSenden`), celui que l'écran et WhatsApp
+    //  appellent tous les deux. Le fait gardé n'a pas bougé d'un mot — il a
+    //  seulement changé d'adresse, et il est MIEUX là : un seul endroit écrit
+    //  la date d'envoi. Chercher la mise à jour dans `App.jsx` revenait à
+    //  exiger qu'elle y RESTE, c'est-à-dire à interdire le fabricant unique.
+    const envoi = SENDEN.match(/setWaState\(\(p\) => \{ const ws = \{ \.\.\.\(p \|\| \{\}\) \};([\s\S]{0,240}?)return ws; \}\);/);
     expect(envoi, "l'envoi in-app n'ecrit plus la date d'envoi").not.toBeNull();
     expect(envoi[1], "la date d'envoi n'est plus posee sous wKey pour chaque ajoute")
-      .toContain("add.forEach(a=>{ws[wKey(week.tag,a.name)]=now;});");
-    expect(APP, "l'ecriture repart de la valeur du rendu").not.toContain("const ws={...waState};");
+      .toContain("add.forEach((a) => { ws[wKey(week.tag, a.name)] = now; });");
+    expect(SENDEN, "l'ecriture repart de la valeur du rendu").not.toContain("const ws = { ...waState };");
+    //  et le fait ne doit pas se rouvrir une SECONDE adresse dans l'écran
+    expect(APP, "un seul fabricant écrit la date d'envoi").not.toMatch(/setWaState\(p=>\{const ws=/);
   });
 
   it("⑫  le board fabrique son texte chez le même fabricant", () => {
