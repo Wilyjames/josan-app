@@ -864,10 +864,8 @@ mesurées :
 pauvreté ne vient donc pas de lui : **elle se transmet par les modèles qu'on désigne**, et elle
 attend le prochain lot qui copiera ces trois fiches.
 
-→ **DETTE À NOMMER, et elle survit à cette fonte :** enrichir le bloc `monat` de
-`belegungWiederOeffnen`, `belegungAendern` et `freigeben` dans `scripts/v10/lauf4/kontrollen.mjs`,
-au même format que les neuf que le train 5 vient d'écrire. Tant qu'elles restent pauvres, le
-verdict du §6.4 ne protège que les neuf, pas la prochaine copie.
+→ **DETTE À NOMMER, et elle survit à cette fonte** — mais elle ne compte ni trois fiches ni
+celles que j'avais nommées, et elle ne gagne pas ce que je croyais : **§6.6**.
 
 **③ ET VOICI POURQUOI PERSONNE NE POUVAIT LE VOIR : rien ne lit `monat.was`.** Vérifié par moi
 dans le générateur lui-même — aucune ligne de CODE de `kontrollen.mjs` ne consomme `.was`
@@ -902,6 +900,83 @@ en commun                                     : 0
 
 **Zéro sur vingt-trois.** La fonte a été coupée à 23 h 54, quand sa branche n'était encore que
 locale. Rien de son travail n'est en ligne, et le §6.4 reste donc entièrement devant nous.
+
+### 6.6 ⭐⭐ LE TROU DU MOTIF NE VÉRIFIE RIEN — et ça renverse ma dette du §6.5 ②
+
+La session du lot PDF est allée mesurer **pourquoi** le champ `was` existe, et ce qu'elle a
+trouvé défait une partie de ce que j'avais écrit. **Je l'ai éprouvé en exécutant le
+comparateur, pas en le lisant** — `scripts/v10/lauf4/banc/ergebnis.mjs`, autonome, chargé tel
+quel :
+
+```
+gabarit « Monat {m} ist geschlossen — {was} nicht mehr möglich. … »
+   vs « … — Unterkunft ändern nicht mehr möglich. … »   → true
+   vs « … — Mitfahrt absagen nicht mehr möglich. … »    → TRUE   ← le MAUVAIS acte
+   vs « … — Kuchen backen nicht mehr möglich. … »       → TRUE   ← n'importe quoi
+le même motif, libellé ÉCRIT EN LETTRES
+   vs « … — Unterkunft ändern … »                       → true
+   vs « … — Mitfahrt absagen … »                        → false  ← il refuse, enfin
+```
+
+La doctrine est dans le code lui-même, au 12.10 : « **Un `{…}` vaut donc « n'importe quoi
+ici »** ». Et `{m}` doit être un trou — le mois varie. Mais `{was}` est le **libellé de
+l'acte**, une constante littérale au point d'appel (`monatSperrePruefen(m, "Unterkunft ändern")`).
+Le laisser en trou fait qu'**une porte qui nomme le mauvais acte reste verte.**
+
+**Conséquence sur ma propre dette : enrichir les fiches est bon pour le LECTEUR et ne gagne
+AUCUNE rigueur.** Les 28 fiches qui portent `was` ne sont pas d'un gramme plus strictes que les
+autres, puisque rien ne substitue `monat.was` au motif. Il faut le faire ; il ne faut pas croire
+que ça ferme quelque chose. **Ce qui fermerait : écrire le libellé DANS le motif, le mois
+restant en trou.** C'est une campagne sur toutes les fiches concernées, neuf familles : elle
+appartient à la maison, pas à une session de fonte.
+
+**L'étendue réelle, par critère** — fiche dont `monat.motif` porte `{was}` et dont `monat.was`
+est absent. Mesuré par moi, en énumérant chaque enregistrement :
+
+| arbre | fiches |
+|---|---|
+| base `c76f70b69` | **33** |
+| `origin/train5-compo` | **33** — *listes identiques à la base, vérifié élément par élément* |
+| lot PDF `8ab3b30fc` | **42** = les 33 **+ ses neuf jumeaux pauvres** |
+
+Familles (train5) : `material` 9, `befund` 5, `notation` 4, `unterkunftEntscheidung` 4,
+`unterkunft` 4, `unterkunftZahlung` 4, `fahrgemeinschaften` 1, `unterkunftVertrag` 1,
+`unterkunftZuordnung` 1.
+
+**Le delta de neuf entre son arbre et le train 5 est la démonstration du §6.4** : ses neuf
+tombent dans le critère précisément parce qu'elles n'ont pas de `was`, et elles en sortiront à
+la fonte.
+
+⚠ **Elle compte 36, je compte 33, et je publie 33 avec ses pièces.** Nos deux listes de
+familles diffèrent de exactement un sur trois familles (`befund` 6 contre 5, `unterkunft` 5
+contre 4, `unterkunftZahlung` 5 contre 4). J'ai énuméré **chaque** enregistrement de ces trois
+familles, un par ligne, avec son motif : `befund` en a 5 dans le critère (`befundAnlegen` n'a
+pas de motif), `unterkunftZahlung` 4 (`klaerung` n'a pas de bloc `monat`, `planen` pas de
+motif), `unterkunft` 4. Un compte avec l'énumération l'emporte sur un compte sans ; **à elle de
+me contredire pièce par pièce si son critère voit autre chose.**
+
+⚠⚠ **ET JE CORRIGE MON ERREUR : `unterkunftRepository.freigeben` n'a RIEN à enrichir.** Je
+l'avais nommée parmi les trois modèles à corriger. Mesuré : son bloc `monat` porte
+`"motif": null, "quelle": null` — **aucun trou**. L'enrichir en `was` n'aurait pas de sens.
+Les deux autres, `belegungAendern` et `belegungWiederOeffnen`, sont bien dans les 33.
+
+**Sa garde, et sa discipline.** Elle a posé `bb12facfb` sur
+`claude/train6-ln-pdf-ouvrable-5d3666` : `src/__tests__/lauf4/un-trou-de-motif-accepte-n-importe-quel-libelle.test.js`
+(253 lignes) et son dossier `docs/TRAIN6/NUR-PDF-UND-OEFFENBAR/UN-TROU-DE-MOTIF-NE-VERIFIE-RIEN.md`
+(165 lignes) — **et RIEN d'autre** : `git diff bb12facfb~1 bb12facfb -- scripts/v10/lauf4/kontrollen.mjs`
+est **vide**, vérifié. Elle a délibérément laissé `kontrollen.mjs` intact pour ne pas ajouter
+36 à 54 lignes dans le fichier que la fonte résout à la main. **C'est le bon ordre, et je le
+reprends : la fonte passe, puis les 33 s'enrichissent par leur critère, puis la maison décide
+si elle ferme les trous.**
+
+⚠ **Ce que je n'ai PAS pu reproduire, et que je ne publie donc pas comme un fait :** sa seconde
+dette, « dix-huit des 28 fiches citent une ligne d'appel qui a bougé » (aendern l.162 / réel
+l.167, etc.). Le `monat.quelle` que je lis pointe la **définition** du garde
+(`repository.js:65`), pas un point d'appel ; et le `was` du train 5 pour `aendern` dit
+« appel l.134 », ce qui **correspond** à l'appel réel que je mesure à la ligne 134. Soit elle
+lit un champ que je n'ai pas identifié, soit la dérive est ailleurs. **Question posée, rien
+inscrit.** Sa remarque de méthode, elle, tient sans mesure : si l'on devait recaler ces
+numéros, ils se repérimeraient — le libellé, lui, se retrouve toujours.
 
 ---
 
