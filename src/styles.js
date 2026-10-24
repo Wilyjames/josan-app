@@ -1057,11 +1057,11 @@ button.btn-wa:disabled{opacity:.55;cursor:default}
 .chat-team-strip .chat-team-pill:hover{border-color:${C.prim}}
 .chat-team-pill .ctp-msg{opacity:.65;font-size:var(--fs-sm);margin-left:2px}
 .chat-team-strip,.chat-team-liste{margin-bottom:10px}
-.chat-team-liste{display:flex;flex-direction:column;gap:8px}
-.chat-team-zeile{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.chat-team-zeile .chat-team-pill{cursor:pointer;border:1px solid ${C.line};background:#fff;font-family:inherit;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px}
-.chat-team-zeile .chat-team-pill:hover{border-color:${C.prim}}
-.cfh-contact{flex:0 0 auto}
+.chat-team-liste{display:flex;flex-direction:column;gap:8px;--ctz-pastille:minmax(0,13.5rem);--ctz-geste:32px}
+.chat-team-zeile{display:grid;grid-template-columns:var(--ctz-pastille) max-content;align-items:center;gap:10px;justify-content:start}
+.chat-team-zeile .chat-team-pill{cursor:pointer;border:1px solid ${C.line};background:#fff;font-family:inherit;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;box-sizing:border-box;width:100%;min-width:0;justify-content:flex-start;overflow:hidden}
+.chat-team-zeile .chat-team-pill:hover{border-color:${C.prim}}.chat-team-aktionen{display:flex;align-items:center;justify-self:start}.chat-team-aktionen .contact-actions{flex-wrap:nowrap;gap:var(--sp-2)}
+.cfh-contact{flex:0 0 auto}.chat-team-aktionen .ca-btn{box-sizing:border-box;flex:0 0 auto;width:var(--ctz-geste);height:var(--ctz-geste);min-height:var(--ctz-geste);padding:0;justify-content:center}@media(max-width:820px){.chat-team-liste{--ctz-pastille:minmax(0,1fr);--ctz-geste:var(--tap)}}
 [data-theme=dark] .chat-team-zeile .chat-team-pill{background:#1B222D;border-color:#28323F}
 .chat-datei{font-weight:700;opacity:.85}
 .lohn-form{display:grid;grid-template-columns:1fr 150px 1fr auto;gap:10px;align-items:center}

@@ -49,8 +49,14 @@ const FEUILLE = readFileSync(
 function regel(selecteur) {
   const i = FEUILLE.indexOf(selecteur + "{");
   if (i < 0) return null;
-  const j = FEUILLE.indexOf("}", i);
-  return FEUILLE.slice(i + selecteur.length + 1, j);
+  let k = i + selecteur.length + 1;
+  // Une interpolation `${C.line}` porte sa propre accolade fermante : s'arrêter
+  // à la PREMIÈRE de la ligne tronquerait la règle juste avant ce qu'on mesure.
+  for (; k < FEUILLE.length; k++) {
+    if (FEUILLE[k] === "$" && FEUILLE[k + 1] === "{") { k = FEUILLE.indexOf("}", k); continue; }
+    if (FEUILLE[k] === "}") break;
+  }
+  return FEUILLE.slice(i + selecteur.length + 1, k);
 }
 
 // ------------------------------------------------------------

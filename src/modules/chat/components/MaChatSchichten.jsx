@@ -493,10 +493,10 @@ export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nu
                       <Initialen name={mmb.name} size={22} /><em>{mmb.name.split(" ")[0]}</em>
                       <span className="ctp-msg">✉</span>
                     </button>
-                    {(p.tel || p.mail) && (
+                    <span className="chat-team-aktionen">{(p.tel || p.mail) && (
                       <ContactActions name={p.name} tel={p.tel} mail={p.mail} size="sm" showLabel={false}
                         waMsg={tt("Hallo, kurze Frage zur Schicht:")} />
-                    )}
+                    )}</span>
                   </div>
                 );
               })
