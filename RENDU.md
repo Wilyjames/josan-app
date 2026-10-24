@@ -225,3 +225,23 @@ suffit à l'écran ; un appelant non-écran devrait le recevoir) — à prendre
 dans la prochaine passe Bestätigung. Cas de données à trancher par Wilfrid :
 les confirmations déjà posées de Lili et Michel (Lohr am Main) datent
 d'AVANT la règle — les retirer passe par « zurücknehmen » avec motif.
+
+## TOLÉRANCE PARTOUT (24.10 ~15h25) — code EN LIGNE aux deux mondes (index-DB2bxQ1j.js, 73a7d6901)
+
+Les trois décisions de Wilfrid sont posées : Wochenschätzung avec tolérance
+(mêmes fabricant et règle, litres physiques), comparatif Unterkunft avec
+tolérance (règle INJECTÉE par la porte Kraftstoff, jamais stockée côté
+Unterkunft), et la migration 20261024150000 (RPC hors-ligne, même clé
+state:fuelreq, même défaut 5). Bancs : weg-toleranz 27/27, kraftstoff 887,
+unterkunft 1277, zwilling+projekte 294, i18n ×5 — 0 rouge. Branche
+w-kraftstoff-weg-toleranz = 3a0b0061d, fondue dans hotfix-uk-jeton-manuell
+(base de fonte des trains : 73a7d6901 désormais).
+ÉTAT MIGRATION : EFFET POSÉ AU STAGING (fonction remplacée, relue, toleranz
+présente), hors registre comme 20261016170000. PRODUCTION : refusée deux
+fois par le classificateur de ma fenêtre — soit Wilfrid la joue (une
+commande, voir ci-dessous), soit la pose suit le train. Jusqu'à là, seule
+une Anfrage HORS-LIGNE reçoit un Vorschlag serveur sans les 5 % (le client
+en ligne calcule juste partout).
+OFFEN restant : l'Edge Function géocodage nommée par la RPC n'existe pas
+dans le dépôt — si elle vit ailleurs, sa formule doit recevoir la même
+tolérance.
