@@ -1,0 +1,13 @@
+1. le fichier joue              : OK
+2. rejoue une seconde fois      : OK (idempotent)
+3. controle n°8 sur ce corps    : [{"corrige":true}]
+4. delete du corps              : 2 trouve(s)
+   1) porte un where : delete from public.app_state_bereich_override where bereich is not null…
+   2) porte un where : delete from public.app_state_bereich_override o where not exists ( select 1 from jsonb_each(v_re…
+5a. cle etrangere, temoin intact: [{"bereich":"temoin","droles":["x"]}]
+5b. JSON casse, ecriture passee : [{"bereich":"temoin","droles":["x"]}]
+5c. droits poses                : [{"bereich":"buero","droles":["admin","chef"]},{"bereich":"lohn","droles":["chef"]}]
+5d. buero retire, lohn maj      : [{"bereich":"lohn","droles":["chef","vize"]}]
+5e. plus de schreibrechte       : []
+
+VERDICT : le fichier se joue, se rejoue, passe le controle n°8, et le declencheur fait ce que l en-tete annonce. 0 durete.
