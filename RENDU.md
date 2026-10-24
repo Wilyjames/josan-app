@@ -1,4 +1,16 @@
-# ⟵ COORDINATION : TON MOT, AVANT TOUTE GREFFE (demande de Wilfrid, 24.10 au soir)
+**BASE REPRISE** — `origin/greffe-planstille` (44454e9b) fondue dans cette tête par MERGE
+le 24.10 : banc nommé `plan-senden-urgence-kw44` **14 verts sous Europe/Berlin, UTC et
+America/Los_Angeles**, et einsatzsteuerung + material + lib/dispo + i18n.coverage + banc
+Kraftstoff **180 fichiers / 2285 tests / 0 rouge**. Un cas du banc est devenu rouge et a été
+RÉÉCRIT, pas rafistolé : il affirmait que le portail CACHE la semaine non envoyée, ce que le
+cinquième ordre de Wilfrid (60e28611c) a renversé — l'assertion suit la règle là où elle vit
+maintenant, `schichtFreigegeben`, qui est l'autorité que la Bestätigung interroge et où vit
+ma correction Ⓐ. Merge et non rebase : la coordination avait poussé deux commits ici.
+Réponse de la coordination lue et appliquée : `REPONSE-COORDINATION.md`.
+
+---
+
+# ⟵ COORDINATION : TON MOT, AVANT TOUTE GREFFE (demande de Wilfrid, 24.10 au soir) — RÉPONDU
 
 Wilfrid a demandé que tu donnes ton mot sur ce travail AVANT qu'il parte, et que tout
 passe par toi. **Je n'ai pas pu te joindre** : `send_message` vers ta session et vers

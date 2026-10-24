@@ -166,7 +166,17 @@ describe("n303 SOURCE — les contrôles armés lisent enfin le drapeau", () => 
     const SIG = APP.slice(SIG_VON, SIG_BIS);
     expect(SIG, "`MaPlan` ne reçoit plus `nurLesen`, ou son défaut a changé")
       .toMatch(/[,{]\s*(\/\/[^\n]*\n\s*)*nurLesen=false\s*[,}]?/);
-    expect(APP).toMatch(/<SchichtBestaetigung e=\{e\} status=\{bst\} busy=\{bstBusy\|\|nurLesen\} onAntwort=\{antworte\}\/>/);
+    //  24.10.2026 — CETTE LIGNE ÉPINGLAIT LA CHAÎNE EXACTE DES PROPS, et une
+    //  garde VOISINE l'a fait rougir sans toucher à ce qu'elle protège : la
+    //  Bestätigung porte désormais AUSSI `!wocheFreigegeben` (décision de
+    //  Wilfrid du 24.10 : le Mitarbeiter navigue dans sa semaine à venir,
+    //  mais il ne la confirme qu'une fois le plan envoyé). Ce que le n°303
+    //  défend — la vue EMPRUNTÉE est inerte — est intact : `nurLesen` est
+    //  toujours dans le `busy`, et la clause l'exige toujours. On mesure donc
+    //  LE VERROU, pas la longueur de la ligne ; une garde de plus ne doit pas
+    //  faire rougir une garde qui tient.
+    expect(APP, "n°303 : `nurLesen` ferme la Bestätigung — d'autres gardes peuvent s'y ajouter")
+      .toMatch(/<SchichtBestaetigung e=\{e\} status=\{bst\} busy=\{bstBusy\|\|nurLesen[^}]*\} onAntwort=\{antworte\}\/>/);
     expect(APP).toMatch(/const antworte=async\(e2,status,grund\)=>\{\s*if\(nurLesen\)return sperrHinweis\(\);/);
     expect(APP).toMatch(/const wocheOk=async\(\)=>\{\s*if\(nurLesen\)return sperrHinweis\(\);/);
     // 04.09 (ronde 7) : saveIst est async (il consulte istGeschlossen) — la premiere ligne reste la serrure.
@@ -280,7 +290,15 @@ describe("n303 SOURCE — les contrôles armés lisent enfin le drapeau", () => 
 
   it("⑰ CE QUI N'EST PAS TOUCHÉ — la procuration nommée et les gardes existantes", () => {
     // ① l.167 : la Bestätigung par procuration vit dans le montage Dispo, PAS ici.
-    const i = APP.indexOf("function MA({data,name,wi,setWi,updateWeek");
+    //  24.10.2026 — CE REPÈRE ÉPINGLAIT LA LISTE DES PARAMÈTRES, et il a rougi
+    //  sans que rien de ce que la clause protège ne bouge : le portail reçoit
+    //  désormais `{data: weltRoh, ...}` (renommage de déstructuration, posé
+    //  par le lot du portail Mitarbeiter) au lieu de `{data, ...}`. La clause
+    //  ne mesure RIEN sur la signature — elle s'en sert seulement pour
+    //  DÉLIMITER la vue MA avant d'y vérifier ses gardes. On repère donc la
+    //  fonction par son nom, qui est ce qu'on voulait dire, et la délimitation
+    //  reste vérifiée juste en dessous (i > 0, j > i).
+    const i = APP.search(/function MA\(\{\s*data/);
     const j = APP.indexOf("// ---------- V13: Erst-Login");
     expect(i).toBeGreaterThan(0);
     expect(j).toBeGreaterThan(i);

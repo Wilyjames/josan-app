@@ -375,6 +375,12 @@ export const AKTION_LABEL = {
   personenzeile_geloescht: "Personenzeile gelöscht",
   zeile_verschoben: "Zeile im Wochenplan verschoben", // 08.10 (Wortlaut 455, lot E)
   verbrauch_schwelle_gespeichert: "Verbrauchsschwelle gespeichert",
+  // 24.10.2026 · le lot Weg-Toleranz (ordre de Wilfrid : « quand on calcule le
+  // Verbrauch par rapport au kilometre et au prix de l essence, on peut par
+  // exemple ajouter 5% sur le trajet ») emet ce code depuis
+  // kraftstoff/repository.js:1157. Le nom suit son voisin ci-dessus :
+  // le nom compose du reglage, puis le participe.
+  weg_toleranz_gespeichert: "Weg-Toleranz gespeichert",
   // 01.10.2026 · S5 — LE REGISTRE DES NICHTKONFORMITÄTEN (concept DB R13,
   // lib/audit/nichtkonformitaeten.js). Les neuf gestes des six étapes ; une
   // correction déclarée et une efficacité vérifiée ont chacune leur code,

@@ -96,18 +96,35 @@ describe("① la semaine à venir ne s'ouvre QU'À SON LUNDI DE BERLIN (urgence 
     expect(src).not.toMatch(/new Date\(\)\.toISOString\(\)\.slice\(0, 10\)/);
     expect(src).toMatch(/berlinTag\(monday\)/);
   });
-  it("le portail du Mitarbeiter suit la même règle : le dimanche, ses cases KW44 sont vides", () => {
+  //  24.10.2026, CINQUIÈME ORDRE DE WILFRID (greffe-planstille 60e28611c) — CE
+  //  CAS AFFIRMAIT L'INVERSE, ET IL A EU RAISON DE DEVENIR ROUGE.
+  //  Il mesurait que le portail CACHE la semaine non envoyée. Wilfrid a depuis
+  //  séparé les trois choses que son quatrième ordre nommait d'un souffle : la
+  //  NAVIGATION est rétablie (il voit sa semaine à venir, envoyée ou non), la
+  //  BESTÄTIGUNG reste fermée jusqu'au clic, la cloche reste muette.
+  //  `weltFuerMa` rend donc le monde TEL QUEL, et `schichtFreigegeben` reste
+  //  l'autorité UNIQUE du « cette semaine lui a-t-elle été envoyée ? ».
+  //  L'assertion suit la règle là où elle vit maintenant — c'est la MÊME
+  //  frontière de jour qui est mesurée, et c'est là que vit la correction Ⓐ.
+  it("le portail NAVIGUE (ordre du 24.10), et c'est schichtFreigegeben qui garde la Bestätigung", () => {
     const b = emptyBlock();
     b.titles = Array(7).fill("Mannheim Bf");
     b.days[0] = { ...b.days[0], uhrzeit: "21:00-05:00", kunde: "Infrago", anr: "A782963" };
     b.pers = [{ perDay: Array(7).fill(null).map(() => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) }];
     b.pers[0].perDay[0] = { funktion: "300 SAS", gemeldet: "Anna Muster", abgerechnet: "", auto: "" };
     const data = { weeks: [{ ...KW44, blocks: [b] }] };
-    const dimanche = weltFuerMa(data, "Anna Muster", {}, "2026-10-25");
-    //  « sa case n'existe pas encore pour lui » : weltFuerMa rend `{}`.
-    expect(dimanche.weeks[0].blocks[0].pers[0].perDay[0]).toEqual({});
-    const lundi = weltFuerMa(data, "Anna Muster", {}, "2026-10-26");
-    expect(lundi.weeks[0].blocks[0].pers[0].perDay[0].gemeldet).toBe("Anna Muster");
+    //  La navigation : le dimanche comme le lundi, il voit sa semaine.
+    for (const tag of ["2026-10-25", "2026-10-26"]) {
+      const monde = weltFuerMa(data, "Anna Muster", {}, tag);
+      expect(monde.weeks[0].blocks[0].pers[0].perDay[0].gemeldet).toBe("Anna Muster");
+    }
+    //  Mais la porte, elle, tient la frontière du jour — et c'est elle que la
+    //  Bestätigung interroge : fermée le dimanche, ouverte le lundi. Sans la
+    //  correction Ⓐ, le dimanche répondait déjà « envoyée ».
+    expect(frei(KW44, "2026-10-25")).toBe(false);
+    expect(frei(KW44, "2026-10-26")).toBe(true);
+    //  Et l'envoi l'ouvre avant son lundi, comme toujours.
+    expect(frei(KW44, "2026-10-24", { [wKey(KW44.tag, "Anna Muster")]: "2026-10-24T10:41:00.000Z" })).toBe(true);
   });
   it("berlinTagPlus et heuteIso restent les autorités citées (aucun calcul de fuseau à la main)", () => {
     expect(heuteIso()).toBe(berlinTag(new Date()));
