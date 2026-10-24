@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-24T10:46:27.003Z",
+ "erzeugtAm": "2026-10-24T07:26:26.692Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "relevé": "scripts/v10/lauf4/liens.mjs (option --tabellen)",
@@ -21,19 +21,19 @@
   ]
  },
  "summe": {
-  "portesEcriture": 523,
+  "portesEcriture": 522,
   "parArt": {
    "tabelle": 12,
    "rpc": 22,
    "mixte": 0,
-   "kv": 463,
+   "kv": 462,
    "lokal": 17,
    "service": 9,
    "ecrivainNonTrouve": 0
   },
   "avecTable": 34,
   "tables": 29,
-  "ambigues": 494
+  "ambigues": 493
  },
  "portes": {
   "abschlussRepository.oeffnen": {
@@ -32270,64 +32270,6 @@
     }
    }
   },
-  "unterkunftElMarkeRepository.setzen": {
-   "modul": "unterkunft",
-   "datei": "src/modules/unterkunft/elMarke.js",
-   "zeile": 77,
-   "art": "kv",
-   "kv": [
-    "state:unterkunft:elmarke"
-   ],
-   "kvDeService": [
-    "state:eventlog",
-    "state:eventlog_archiv_stand",
-    "state:eventlog_stand"
-   ],
-   "navigateur": [
-    "verlauf:offen"
-   ],
-   "ambigu": [
-    "écriture KV seule, aucune table ni fonction serveur de métier"
-   ],
-   "preuves": {
-    "kv:?": {
-     "ecrit": "src/lib/verlauf.js:367",
-     "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/unterkunft/elMarke.js:100"
-     ]
-    },
-    "kv:state:eventlog": {
-     "ecrit": "src/lib/verlauf.js:494",
-     "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/unterkunft/elMarke.js:100"
-     ]
-    },
-    "kv:state:eventlog_archiv_stand": {
-     "ecrit": "src/lib/verlauf.js:556",
-     "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/unterkunft/elMarke.js:100"
-     ]
-    },
-    "kv:state:eventlog_stand": {
-     "ecrit": "src/lib/verlauf.js:304",
-     "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/unterkunft/elMarke.js:100",
-      "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:495"
-     ]
-    },
-    "kv:state:unterkunft:elmarke": {
-     "ecrit": "src/modules/unterkunft/elMarke.js:99"
-    },
-    "lokal:verlauf:offen": {
-     "ecrit": "src/lib/verlauf.js:976",
-     "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/unterkunft/elMarke.js:100",
-      "src/lib/verlauf.js#verlaufGemerkt@src/lib/verlauf.js:312",
-      "src/lib/verlauf.js#verlaufVormerken@src/lib/verlauf.js:1014"
-     ]
-    }
-   }
-  },
   "unterkunftEntscheidungRegelnRepository.parameterSetzen": {
    "modul": "unterkunft",
    "datei": "src/modules/unterkunft/repository.js",
@@ -42756,13 +42698,6 @@
   },
   {
    "porte": "todoRepository.aufgabeErinnerungenZuruecknehmen",
-   "art": "kv",
-   "ambigu": [
-    "écriture KV seule, aucune table ni fonction serveur de métier"
-   ]
-  },
-  {
-   "porte": "unterkunftElMarkeRepository.setzen",
    "art": "kv",
    "ambigu": [
     "écriture KV seule, aucune table ni fonction serveur de métier"
