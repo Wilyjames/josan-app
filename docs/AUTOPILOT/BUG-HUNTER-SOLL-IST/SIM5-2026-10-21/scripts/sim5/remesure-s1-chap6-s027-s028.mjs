@@ -73,6 +73,57 @@ async function main() {
     const dir2 = dossierPreuve("remesure-24-10-chap6-s027-s028");
     await c.page.screenshot({ path: `${dir2}/plan-semaines-liste.png`, fullPage: false }).catch(() => {});
 
+    // KW45 existe (confirmé dans semaines_existantes) : la sélectionner
+    // directement par son option, plutôt que de deviner par clics.
+    try {
+      await wahl.click({ timeout: 5000 });
+      await c.page.waitForTimeout(400);
+      const option45 = c.page.getByRole("option", { name: /KW\s*45/i }).first();
+      await option45.click({ timeout: 5000 });
+      await c.page.waitForTimeout(2500);
+    } catch (e) {
+      sortie.selection_kw45_erreur = e.message;
+    }
+    sortie.entete_apres_selection_kw45 = await c.page.evaluate(() => (document.body.innerText || "").slice(0, 160)).catch(() => "");
+    await c.page.screenshot({ path: `${dir2}/plan-kw45.png`, fullPage: false }).catch(() => {});
+    sortie.texte_kw45 = await c.page.evaluate(() => (document.body.innerText || "").slice(0, 5000)).catch((e) => `ERREUR: ${e.message}`);
+
+    // S028 — tenter d'affecter Alice Muster (M01) à la première case
+    // "gemeldet" ouverte du premier Kasten (Musterstadt A), geste réel sur
+    // un objet d'exercice de la campagne (autorisé), PUIS recharger pour
+    // vérifier la persistance.
+    try {
+      const champ = c.page.locator('[data-anker="k2-gemeldet"]').first();
+      await champ.waitFor({ timeout: 10000 });
+      sortie.s028_cellule_avant = await champ.inputValue().catch(() => null);
+      await champ.click({ timeout: 5000 });
+      await champ.fill("Alice");
+      await c.page.waitForTimeout(800);
+      const option = c.page.getByRole("option", { name: /Alice Muster/i }).first();
+      const optionVisible = await option.isVisible().catch(() => false);
+      sortie.s028_option_alice_visible = optionVisible;
+      if (optionVisible) {
+        await option.click({ timeout: 5000 });
+        await c.page.waitForTimeout(1500);
+      }
+      sortie.s028_cellule_apres_choix = await champ.inputValue().catch(() => null);
+      await c.page.screenshot({ path: `${dir2}/s028-apres-choix.png`, fullPage: false }).catch(() => {});
+
+      // Recharger complètement et re-sélectionner KW45 pour juger la persistance.
+      await c.page.goto(STAGING, { waitUntil: "domcontentloaded", timeout: 90000 });
+      await c.page.waitForTimeout(4000);
+      const wahl2 = c.page.getByLabel(/Woche wählen/i).first();
+      await wahl2.click({ timeout: 10000 }).catch(() => {});
+      await c.page.waitForTimeout(400);
+      await c.page.getByRole("option", { name: /KW\s*45/i }).first().click({ timeout: 10000 }).catch(() => {});
+      await c.page.waitForTimeout(2500);
+      const champApres = c.page.locator('[data-anker="k2-gemeldet"]').first();
+      sortie.s028_cellule_apres_reload = await champApres.inputValue({ timeout: 10000 }).catch((e) => `ERREUR: ${e.message}`);
+      await c.page.screenshot({ path: `${dir2}/s028-apres-reload.png`, fullPage: false }).catch(() => {});
+    } catch (e) {
+      sortie.s028_erreur = e.message;
+    }
+
     await fermerCompte(c);
   } catch (e) {
     sortie.erreur_fatale = e.message;
