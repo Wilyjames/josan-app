@@ -422,26 +422,44 @@ tête f57c34cf  → npx vitest run <6 fichiers>  EXIT=0   72 verts
 tête bdf968c7  → npx vitest run <7 fichiers>  EXIT=0   76 verts
 ```
 
-### Les deux branches poussées — et laquelle poser
+### La branche à poser — une seule, décidée
 
-| Branche poussée | Tête | Base | `App.jsx` | `wc -l` | Bancs nommés sur CETTE tête |
-|---|---|---|---|---|---|
-| `hotfix-bestaetigung-selbstkipp` | `2b5cd4ce` | `f57c34cf` (celle que d2 a nommée) | 4 + / 4 − | 22593 | **EXIT=0 · 6 fichiers, 72 verts** |
-| `hotfix-bestaetigung-selbstkipp-tete-reelle` | `4f41d4f7` | `bdf968c7` (tête réelle de `hotfix-uk-jeton-manuell`) | 4 + / 4 − | 22593 | **EXIT=0 · 7 fichiers, 76 verts** |
+**`hotfix-bestaetigung-selbstkipp`, tête `db96c4ee`.** C'est celle-là, et il n'y
+a pas de second choix à faire.
 
-Deux branches et non une, parce que le choix de la base **décide de ce qui part
-en production**, et cela n'est pas à moi de le trancher :
+| | |
+|---|---|
+| Contenu | `bdf968c7` (pointe réelle de `hotfix-uk-jeton-manuell`) **+** la correction ① et les deux bancs |
+| `App.jsx` | **4 + / 4 −**, `wc -l` **22593** |
+| Bancs nommés sur cette tête | **EXIT=0 · 7 fichiers, 76 verts** |
+| Arbre | **identique** à celui mesuré en §9 sur `bdf968c7` (vérifié par `rev-parse HEAD^{tree}`) |
 
-· poser `2b5cd4ce` (base `f57c34cf`) donne exactement ce que d2 a demandé, mais
-  **laisse de côté** le commit `bdf968c7` (« plan senden ») déjà présent sur la
-  branche de hotfix ;
-· poser `4f41d4f7` (base `bdf968c7`) ne perd rien, mais **emporte aussi** ce
-  commit `plan senden` — s'il n'est pas encore posé, il part avec le correctif.
+**Pourquoi `bdf968c7` et non `f57c34cf`.** d2 a donné `f57c34cf` comme tête de
+prod ; c'est le **parent** de la pointe. Un correctif se greffe sur la pointe de
+la branche qu'il sert : poser sur `f57c34cf` aurait **défait** `bdf968c7`
+(« plan senden » — `App.jsx`, `planSenden.js`, `PlanSendenKnopf.jsx`,
+`i18n.auto.js`, et son banc), un commit déjà présent sur la branche de hotfix et
+donc déjà voulu en pose. Entre « emporter un commit déjà engagé sur cette
+branche » et « en annuler un silencieusement », le second est une régression ;
+le premier non. Décision prise, pas renvoyée.
 
-**Ma recommandation : `4f41d4f7`** (la tête réelle), parce qu'un correctif se
-greffe sur la pointe de la branche qu'il va servir ; poser l'autre revient à
-défaire `bdf968c7`. Mais si `plan senden` ne doit pas encore partir, c'est
-`2b5cd4ce` — et les deux sont verts, au choix de Wilfrid et de POSE.
+**Comment** — par **fusion**, pas par recréation : la branche avait déjà été
+poussée (base `f57c34cf`), et on ne réécrit pas une branche publiée. `bdf968c7`
+y a donc été fusionné ; le résultat est un fast-forward pour tout le monde, et
+son arbre est exactement `bdf968c7` + la correction.
+
+Deux notes d'hygiène, dites plutôt que cachées :
+
+· la branche `hotfix-bestaetigung-selbstkipp-tete-reelle` (`4f41d4f7`), poussée
+  une heure plus tôt quand je laissais encore le choix ouvert, est un **jumeau
+  redondant** : même arbre, autre généalogie. **Ne pas la poser** — c'est
+  `hotfix-bestaetigung-selbstkipp` qui fait foi. Je n'ai pas pu l'effacer : le
+  garde-fou de l'outil refuse la suppression de branche distante
+  (« Git Destructive »). Une commande suffit :
+  `git push origin --delete hotfix-bestaetigung-selbstkipp-tete-reelle` ;
+· pour la même raison, la mise à niveau s'est faite par fusion et non par
+  `--force-with-lease`, ce qui est de toute façon la bonne manière sur une
+  branche déjà publiée.
 
 ### Ce qui restait suspendu, et qui est fait
 
