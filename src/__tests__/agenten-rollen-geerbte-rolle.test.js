@@ -92,11 +92,30 @@ describe("ROLLEN · A5 — le bord : ce n'est pas un profil, et la garde dit oui
     expect(schreibRollen("plan", { plan: ["toString"] })).toEqual(DISPO_PLAN_SCHREIBT);
   });
 
+  //  ----------------------------------------------------------------
+  //  RE-VISÉE DU 24.10.2026 — LE TEAMLEITER A PERDU CE DROIT, PAR ORDRE.
+  //  Cette clause exigeait `darfSchreiben("plan", "teamleiter", …) === true`.
+  //  Le hotfix du 24.10 le lui retire, sur l'ordre de Wilfrid qui nomme ce
+  //  domaine EN PROPRE : « tout ce qui n'est pas de son travail il doit lire
+  //  uniquement... par exemple le Einsatztabelle il peut voir sans écrire ».
+  //  `DISPO_PLAN_SCHREIBT` (roles.js:922) ne porte plus que master, chefin et
+  //  einsatzleiter. Il GARDE la vue (`DISPO_ALLOW`, intacte).
+  //
+  //  CE QUE LA CLAUSE MESURE N'A PAS CHANGÉ et sort même RENFORCÉ : une
+  //  surcharge illisible (« toString », qui n'est pas un rôle) retombe sur le
+  //  STANDARD et ne redistribue rien. Elle le prouve maintenant dans les deux
+  //  sens — ceux qui ont le droit le gardent, ET celui à qui Wilfrid l'a
+  //  retiré ne le récupère pas par la bande d'une surcharge invalide.
+  //  ----------------------------------------------------------------
   it("③ l'Einsatzleitung ne perd pas l'Einsatztabelle sur un mot qui n'est pas un rôle", () => {
     const ueber = { plan: ["toString"] };
     expect(darfSchreiben("plan", "einsatzleiter", ueber)).toBe(true);
     expect(darfSchreiben("plan", "chefin", ueber)).toBe(true);
-    expect(darfSchreiben("plan", "teamleiter", ueber)).toBe(true);
+    expect(darfSchreiben("plan", "teamleiter", ueber),
+      "hotfix du 24.10 : « le Einsatztabelle il peut voir sans écrire » — "
+      + "et une surcharge invalide ne le lui rend pas").toBe(false);
+    //  la surcharge illisible n'a RIEN changé : on retombe mot pour mot sur le standard
+    expect(schreibRollen("plan", ueber)).toEqual(DISPO_PLAN_SCHREIBT);
   });
 
   it("④ un nom hérité rend un écran, pas une exception — et cet écran est le compte", () => {
