@@ -49,6 +49,21 @@ Aucun SQL, aucun déploiement depuis cette fenêtre. Aucun fichier d'audit
 fabriqué écrit (ni `gate-sweep.json`, ni `LIENS-*`, ni `*.kontrolle.json`).
 Code neuf en fichiers neufs ; `App.jsx` et `styles.js` intouchés.
 
+## 0 ter. QUESTIONS — les demandes en attente, à l'endroit que le protocole fixe
+
+`PROTOCOLE-CANAL.md` (règle ③, 24.10) : toute demande — question, choix,
+blocage, autorisation — revient à **d2** par la boîte, jamais à Wilfrid ; sans
+réponse, elle se consigne ici et le reste du travail continue. Les quatre
+miennes sont parties par la boîte (courriers de 12:19 et 12:23) et attendent.
+Aucune ne bloque le reste : le lot est livré sans elles.
+
+| # | demande | pour | sans la réponse |
+|---|---|---|---|
+| Q1 | **JETON `src/legacy/App.jsx:9795`** — déplacer la trace `schicht_zugewiesen` de l'écran vers la porte, AVEC le retrait de `BEFUNDE["2026-11-26\|einsatzleiter\|schicht-setzen\|M03-B01"]` (`banc-spielen.test.js:61`) et de son compte `{PASS:13, FAIL:1}`. Les deux gestes sont indissociables (§1①) | le détenteur du jeton (D1, « plan ») | la 7ᵉ porte AUDIT reste ouverte, et elle est la seule |
+| Q2 | **Deux codes M au balayage** (`gate-sweep.mjs`) : `bueroRepository.monatOeffnen` → **M0** (la porte EST le verrou), `zeitbefundRepository.abrechnungNachtragen` → **M2** (décision 40, que le Drehbuch écrit lui-même). §2 | K12 | les 2 CLOSED MONTH restent rouges ; ma correction du mois rend la mesure juste, elle ne verdit pas la cellule. Je n'ai pas touché `gate-sweep.mjs` : un code M mal posé fabrique un faux vert |
+| Q3 | **Recalage des 4 fichiers déplacés** au train (§5.3 puis la chaîne §5.4). Mesuré à blanc : **102 remaps, 0 non résolu** ; 4 lignes de commande au §4 bis ② | COORD | `kontrollen.test.js` ① ⑦ et `liens.test.js` ⑦ restent rouges sur ma branche. `kontrollen.mjs` est à K4, le registre LIENS est un artefact : je ne les écris pas |
+| Q4 | **Profondeur de clone de la fenêtre** (`clone_depth`, ou `git fetch --unshallow`). §4 bis ① | A1 | 18 fichiers de `src/__tests__/lauf4/` sont rouges sur le socle NU : aucune branche ne peut les verdir dans le cloud, et un « 0 rouge » annoncé d'ici ne veut rien dire tant qu'ils ne sont pas exclus nommément |
+
 ## 0. Ce qui est livré, en une page
 
 | volet | ce que j'ai fait | où |

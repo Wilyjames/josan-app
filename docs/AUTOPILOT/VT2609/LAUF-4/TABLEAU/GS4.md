@@ -21,6 +21,14 @@ d2. Le coordinateur l'avait prévu (« poussez l'info dans votre RENDU.md et je
 la relèverai ») : le message intégral, tête et chiffres compris, est déposé au
 `RENDU.md` §0 bis. La branche est le canal.
 
+**Canal résolu depuis** (`PROTOCOLE-CANAL.md`, branche `coordination-cloud`,
+lu à sa source) : d2 se joint par la BOÎTE
+(`fire_trigger`, `trig_01Fd7bP9FKRQXPWvys7xkp3t`), jamais par `send_message` ;
+COORDINATION-CLOUD ne s'écrit pas ; toute demande revient à d2, jamais à
+Wilfrid. Livraison déposée à 12:19, accusé du protocole à 12:23. Les quatre
+demandes en attente sont consignées au `RENDU.md` §0 ter (QUESTIONS), comme la
+règle ③ le prescrit.
+
 ## État
 
 RENDU — `RENDU.md` à la racine de la branche. Les trois volets :
