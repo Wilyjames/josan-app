@@ -1649,6 +1649,8 @@ coordination.** Transmise telle quelle, avec les éléments de la décision, qui
 
 ### 10.8 LES QUATRE DÉCISIONS DE LA COORDINATRICE d2 — consignées, dont une avec ma réserve
 
+⚠ **Elle n'est pas joignable depuis ici** : `session_0191VVw41w8MN1WPX7jXawsh` est une session DISTANTE, absente de la liste des sessions locales, et ce poste n'a pas son transport (le `send_message` du serveur Claude Code Remote). Elle écrivait n'attendre aucun accusé ; mes deux retours ci-dessous sont donc partis à la **session de pose**, qui est celle qui agit.
+
 **Mandat qu'elle cite, de Wilfrid, 24.10 : « pour le A5 décide tout selon ton vorschlag ».** Et
 Wilfrid m'avait dit, à moi : « envoie a la coordinatrice et elle decisera ». Les deux
 concordent : la décision A5 est la sienne. Consigné sous son nom, `session_0191VVw41w8MN1WPX7jXawsh`.
