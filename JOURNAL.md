@@ -1614,3 +1614,84 @@ de fonte n'aurait fait que CACHER la question du matériel, pas la résoudre.*
 - **`m4-rejeu`** : présomption périmée sur une porte dont la fiche a été posée.
 - **`PROFILE-LAUF-4.json`, 3 entrées de menu** : aucun générateur, à écrire à la main.
 - **Cycle d'import `storage.js` ↔ `verlauf.js`** : toujours sans propriétaire.
+
+---
+
+# BATTEMENT 16 — L'INSTRUMENT TROUVAIT LA PORTE ET LA JETAIT
+
+**LIVRÉ** : `corrige-extracteur-porte-serielle` → `ba858e370`, un fichier, +40, assis sur
+`origin/fonte-train11`. **⚠ ne pas fondre sans la migration qui l'accompagne** (la ligne SQL
+est dans le message du commit).
+
+## CE QUI S'EST PASSÉ, DANS L'ORDRE OÙ NOUS NOUS SOMMES TROMPÉS
+
+`josan-v2-001` ⑥ comparait le semis SQL à une matrice **recalculée depuis le code**. Il
+rougissait. Quatre suspects, dans cet ordre :
+
+1. **le registre** — « le semis est en retard ». Deux migrations écrites sur cette lecture.
+2. **le code** — « la porte a changé de main » (ma fausse alerte sur `unterkunft` et
+   `fahrgemeinschaft` perdant l'écriture serveur, réfutée par sonde avant envoi).
+3. **le décor du banc** — « il ne joue pas les migrations postérieures ». Mesuré faux :
+   `dateien.filter(x => x > NEU)` est bien joué, et `seed.sql` ne porte ni la table ni le mot.
+4. **l'instrument qui compare** — jamais soupçonné. **C'était lui.**
+
+**LOI ⑪ — QUAND UN REGISTRE ET LE CODE SE CONTREDISENT, LE TROISIÈME SUSPECT EST L'OUTIL
+QUI LES COMPARE, ET C'EST TOUJOURS LE DERNIER QU'ON INTERROGE.** Il avait même écrit dans
+son propre commentaire qu'il tenait « la seule source EXACTE ». *On croit un outil sur sa
+parole parce qu'il est de notre main.*
+
+## LE DÉFAUT, ET POURQUOI IL EST D'UNE FAMILLE NEUVE
+
+`_matrix-aus-dem-code.js` range la déclaration exacte — clef ET domaine dans le même appel,
+`seriellesRepository(<clef>, repo, { wache: torWache(<domaine>) })` — dans `exakt`. Puis la
+boucle de sortie **ne lit `exakt` que pour les clefs de `keys`**, et `keys` vient d'une
+heuristique sur les écritures du fichier. Un dépôt qui écrit par l'objet enveloppé n'en
+déclenche aucune : `keys` sort vide, et la déclaration est **jetée**.
+
+**Il lit la déclaration, la garde en main, et la jette parce qu'une heuristique ne confirme
+pas ce qu'il a déjà vu.** Ce n'est pas un instrument qui compte mal (le `grep -c $'\r'` de
+la pose, mon bisect sur un libellé non unique) : **celui-ci a bien vu, puis il a jeté.**
+
+## LA MESURE AVANT LE CORRECTIF, PARCE QUE C'EST UN OUTIL PARTAGÉ
+
+Sonde posée sur la boucle, tout le dépôt balayé : **UNE seule déclaration perdue.**
+```
+PERDUE  src/modules/abwesenheit/repository.js  state:antraege  ["abwesenheit"]
+        keys = []     exakt = { state:antraege -> abwesenheit }
+```
+Après correctif : **104 → 105 paires**, et la paire rendue est exactement celle-là.
+`s086-3-wache-refus-forme`, l'autre lecteur de l'extracteur : **6/6 vert**.
+**Un cas, pas une famille** — et c'est ce qui autorisait à toucher un outil partagé.
+
+⚠ Et j'ai corrompu ma propre copie de sondage en retirant mes traces par une expression
+régulière trop large : elle a mangé un bloc et la sonde a rendu **zéro perte**. J'ai failli
+conclure « rien ne se perd ». **LOI ⑫ — une sonde qu'on démonte à la main ne rend plus un
+résultat : on repart du fichier d'origine à chaque passe.** Mesuré : la copie corrompue
+faisait 397 lignes contre 395.
+
+## QUI AVAIT RAISON, ET DE COMBIEN
+
+Le partage des trois paires par la pose était **juste aux deux tiers** : `state:qualis` et
+`state:statistik` venaient du domaine du FICHIER `verwaltung/repository.js` (route ②), qui a
+bien perdu `abwesenheit` ; leur retrait est correct. `state:antraege` vient d'une déclaration
+exacte sur une autre porte, toujours vivante : son retrait ne l'était pas.
+
+Et ma retenue sur les sept lignes a tenu pour la bonne raison : **si on les avait supprimées,
+on aurait effacé la trace de la porte au lieu de réparer l'instrument qui ne la voyait plus.**
+*Une ligne en trop ne fait rien ; une ligne manquante ferme une porte.*
+
+## CE QUI N'EST PAS URGENT, ET JE LE DIS AVEC LA MESURE
+
+**Personne ne perd rien aujourd'hui.** Sonde PGlite, les deux migrations jouées entre les
+deux relevés : `unterkunft`, `fahrgemeinschaft`, `teamleiter`, `verwaltung`, `einsatzleiter`
+écrivent `state:antraege` **avant et après**. La clef porte **cinq** paires, pas une, et la
+policy accorde sur n'importe laquelle. Le risque est **différé** : si les quatre autres paires
+bougeaient, la porte `abwesenheit` se retrouverait sans standard côté serveur.
+
+## ET UNE ALERTE RETIRÉE AVANT D'ÊTRE ENVOYÉE, LA CINQUIÈME DU JOUR
+
+J'avais rédigé une alerte de production : `abwesenheitTor` écrit `state:antraege`, les deux
+standards diffèrent, donc retrait d'écriture serveur pendant que l'écran permet — un
+silence-échec posé. **Faux** : je lisais « une ligne par clef » là où il y en a cinq. La sonde
+l'a réfutée, je ne l'ai pas envoyée, **et je l'ai racontée quand même.** *Une alerte qu'on
+retire avant de l'envoyer vaut d'être dite : elle apprend ce qu'on a failli croire.*
