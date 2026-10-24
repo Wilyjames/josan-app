@@ -369,6 +369,10 @@ part après le client. Rien à lui redemander, et rien ne change pour elle ce so
 
 ## 3. L'ORDRE DE POSE DU TRAIN 5 — la marche, pas à pas
 
+> **⚑ CETTE MARCHE A ÉTÉ JOUÉE. Le train 5 est EN LIGNE depuis la nuit du 23 au 24.10, fondu
+> avec le train 6. Ce qui suit reste écrit tel quel comme trace de ce qui a été demandé, et le
+> §9 dit ce qui a réellement été posé, mesuré par moi.**
+
 **Tête de pose.** Ni `f2f13d4dd` ni `36a956c71` tel quel. La preuve du train nomme
 `f2f13d4dd` comme « la tête posée » ; `36a956c71` est la tête de branche. Mesuré, **ce qui les
 sépare n'est que de la documentation** : `git diff --name-status f2f13d4dd 36a956c71` rend
@@ -874,3 +878,111 @@ pose, qui est à Wilfrid et à la session de pose.
 **Et il ne compte pas de rouges à sa place :** les seuls verdicts de banc cités ici sont ceux
 de `TRAIN-5/suite-complete.txt`, avec le lot joué et l'arbre sur lequel il a tourné
 (`dfc4fbd1d`). Je n'ai joué aucune suite pour écrire ce manifeste.
+
+---
+
+## 9. ÉTAT RÉEL AU 24.10.2026, 02 h 30 — CE QUI EST POSÉ, MESURÉ PAR MOI
+
+La session de pose a joué. **Tout ce qui suit est ma propre mesure, pas son compte rendu**,
+sauf les deux lignes marquées « relayé » que le garde m'interdit de lire.
+
+### 9.1 La tête en ligne a changé : `3eaf3c4c9` → **`b07cbee53`**
+
+```
+b07cbee53  SIM5 TRAIN-6 · preuve de la suite entière sur l'ARBRE FONDU 65c3c0ad6 :
+           0 rouge, 37882 verts
+```
+
+Build servi, lu par moi à l'instant sur `https://josan-cockpit.de/` :
+**`assets/index-CSdd9ljF.js`** — identique au chiffre annoncé par la session de pose. Celui-là
+est publié, pas relayé (et il remplace le `index-qXWlCkfr.js` du §7.3, qui était bien le servi
+d'alors).
+
+### 9.2 LE CONTRÔLE C0 PASSE SUR LA TÊTE EN LIGNE — et il a servi à quelque chose
+
+`git merge-base --is-ancestor 3eaf3c4c9 b07cbee53` rend **1 (NON)** : l'ascendance n'est
+toujours pas là. **Et les cinq patch-id du hotfix Lohn y sont tous :**
+
+| | `9b8d57db5` | `f79716649` | `3eaf3c4c9` | `6836a0a0c` | `35b75828f` |
+|---|---|---|---|---|---|
+| dans `b07cbee53` | **oui** | **oui** | **oui** | **oui** | **oui** |
+
+**C'est exactement le cas que le §0 décrit, et il s'est produit pour de vrai : la garde en
+`--is-ancestor` aurait arrêté une pose complète.** Le contrôle en patch-id l'autorise, à
+raison.
+
+Et ce que la tête en ligne porte d'autre, mesuré :
+
+| | dans `b07cbee53` |
+|---|---|
+| `36a956c71` (train 5 entier) | **OUI** |
+| `d666dc35c` (K-1676, le commit que le train 5 avait en plus) | **OUI** |
+| `3be65483b` (train 6 d'hier) | **OUI** |
+| `72f1b89f1` (lot PDF) | NON — attendu |
+
+→ **Le train 5 est en ligne, le train 6 est en ligne, et `d666dc35c` n'a pas été retiré.** Le
+défaut que le §6.3 annonçait (poser le train 6 avant le train 5 retirerait `d666dc35c`) **n'a
+pas eu lieu** : la fonte a emporté les deux.
+
+### 9.3 La migration A est POSÉE
+
+Mesuré par moi au **staging** :
+
+| mesure | avant (23.10 au soir) | maintenant |
+|---|---|---|
+| `sakra` × `lnb` | 0 | **1** |
+| `state:nichtkonformitaeten` × `nichtkonformitaet_massnahme` | 0 | **1** |
+| rôles du domaine `nichtkonformitaet_massnahme` | 0 | **5** |
+| les cinq rôles, nommés | — | `chefin, einsatzleiter, master, qm, teamleiter` |
+| `20261018110000` au registre | absente | **présente** |
+| total du registre | 145 | **146** |
+
+**Les cinq rôles sont exactement ceux que Wilfrid a accordés au §2.1, ni un de plus.**
+*Relayé, non lu par moi (garde « Production Reads ») :* la production rend les mêmes
+`{1, 1, 5}`, le registre à 1, et `chefin, einsatzleiter, master, qm, teamleiter`.
+
+**Et la liste des absences au registre est passée de quatre à trois**, mesurée au staging :
+`20261016170000`, `20261022000500`, `20261022130000` — **exactement les trois dont le §1
+prouve que l'effet est déjà en place.** Il ne reste donc aucun vrai manque au staging. Le
+train 6 n'a ajouté aucune migration non plus (`git diff 3eaf3c4c9 b07cbee53 -- supabase/migrations` : vide).
+
+### 9.4 ⚠ CE QUI N'EST PAS FAIT, ET QUI RESTE À FAIRE
+
+**A3 et A5, les deux gestes d'écran, ne sont pas joués** — la session de pose le dit sans le
+maquiller, et elle a raison de ne pas le maquiller : il était 02 h 25 et ces gestes demandent
+des sessions `lnb` et `einsatzleiter`. **Les droits sont posés et mesurés dans les deux bases ;
+ce qui manque est la preuve que l'écran s'en sert.**
+
+C'est la moitié qui compte pour Wilfrid, parce que c'est la seule qui dit que le bouton marche.
+À jouer dès qu'une session `lnb` et une session `einsatzleiter` sont ouvertes :
+
+| geste | écran | ce qu'on attend |
+|---|---|---|
+| A3 | LN-Management › segment « Sakra-Kanal » (ancre `lnb-sakra-kanal`) | l'écriture passe, et le Verlauf porte sa ligne |
+| A5 | Einsatzleiter › dépose une Massnahme (Sofortmassnahme, responsable, délai) | elle passe ; l'évaluation reste à `nichtkonformitaet`, la clôture à la direction |
+
+**La migration B (`20261022000500`) reste entière devant elle** : après le client, de nuit,
+réversible, et seulement si la lecture du §7.2 montre qu'`app_state` est encore publiée en
+production.
+
+### 9.5 Le train 7 est REFUSÉ, et la raison est bonne — mais pas celle du §6.1
+
+Mesuré : **`f180ee04c` CONTIENT `b07cbee53`.** Le train 7 n'est donc PAS en retard sur la
+production, et le défaut du §6.1 ne le concerne pas. Ce qui le refuse est autre chose, et c'est
+suffisant : sa seule preuve de suite entière porte sur `82cf20809` et dit « cette tête n'est pas
+posable en l'état » (rouge vrai de la digue) ; la tête actuelle `f180ee04c` n'a **aucune suite
+entière** à elle, son propre message disant l'avoir « demandée au jumeau ».
+
+**Un rouge ne se pose pas, et une tête sans suite entière n'a pas de verdict.** Le refus est
+juste.
+
+### 9.6 Et une confirmation du §3.4 que je n'attendais pas
+
+La session de pose rapporte qu'avant de lire ma correction, elle avait joué `l15` et l'avait eu
+**ROUGE** sur la clause ⑥ (balayage de l'arbre entier), puis **12/12 VERT** rejoué seul — et
+qu'elle allait en conclure « le banc est vert, donc je peux poser ».
+
+**Les deux erreurs se seraient annulées en apparence.** Un banc qui ne peut pas voir le défaut
+du monde, rendu vert par un rejeu isolé, aurait servi de feu vert à une pose. Le §3.4 l'a
+coupé. Je le note ici parce que c'est la preuve, par l'usage, que la leçon valait d'être
+écrite : **ne jamais chercher un feu vert dans un banc dont les deux côtés viennent du dépôt.**
