@@ -1,0 +1,63 @@
+{
+  "schema": "sim5-remesure-kapitel-ist-v1",
+  "run_id": "SIM5-2026-10-21",
+  "remesure": "REMESURE-24-10",
+  "chapitre": "20-21",
+  "chapitre_title": "Nous retrouvons le dossier commun et le Datencenter / Nous préparons la checklist et le contrôle chantier",
+  "ligne": "S1",
+  "build_servi": "index-Cj1OXjO1.js",
+  "note": "Ces sept instances (S098-S104) n'ont AUCUNE dépendance listée dans PLAN-DE-JEU.md : mesurées en priorité car indépendantes du verrou S028 (chapitre 6, toujours en blanc).",
+  "instances": [
+    {
+      "id": "S098",
+      "compte": "p-rolle-chefin",
+      "statut": "BLANC",
+      "note": "Navigation vers /postfach demandée, mais la capture (après 4 s) montre toujours l'écran d'accueil (Lage/dashboard, en-tête 'Guten Abend', widget 'Mitarbeiter-Ansicht' avec la liste du personnel réel) — jamais l'en-tête 'Baustellen-Postfach'. Cause non distinguée : délai de navigation insuffisant pour ce compte précis (le même pfad a fonctionné correctement pour S103 sous un autre compte), ou un tutoriel/overlay (icône 🎓 Tutorial visible) qui intercepte. Pas un écart constaté : juste pas assez attendu cette passe.",
+      "preuve": "evidence/remesure-24-10-chap20-21-s098-s104/s098-postfach-chefin.png"
+    },
+    {
+      "id": "S099",
+      "compte": "p-rolle-verwaltung",
+      "statut": "PASS (écran) — contenu vide, cohérent avec le chapitre 3-4",
+      "note": "Navigation réussie, en-tête 'Datencenter' confirmé, écran fonctionnel : filtres (Mein Bereich/Ganzes Haus/Nur unerledigte), tri, recherche Hausbegriffe, dates. 'DATENCENTER (0)' — zéro document dans toutes les catégories (Dossiers 0, Zu klären 0, Neu/In Bearbeitung/Bearbeitet/Archiviert 0). Cohérent avec le fait que la persistance des documents échoue encore (kapitel-03-04.json, ABW-S013-S017-S019-S020-PERSISTANCE-RECONFIRME-24-10) : rien n'a jamais atteint Datencenter faute d'écriture aboutie en amont. Ni une preuve supplémentaire indépendante ni un nouvel écart — le même symptôme vu d'un autre écran."
+    },
+    {
+      "id": "S100",
+      "compte": "p-rolle-verwaltung",
+      "statut": "BLANC (contenu)",
+      "note": "Même écran que S099 (Dossiers → Zu klären) : la catégorie 'Zu klären' affiche 0, rien à ouvrir pour juger le détail attendu par S100. Dépend de la même cause que S099 (aucun document créé)."
+    },
+    {
+      "id": "S101",
+      "compte": "p-rolle-verwaltung",
+      "statut": "BLANC (contenu)",
+      "note": "Document → Prüfen non joignable : aucun document n'existe (0 partout). Même cause."
+    },
+    {
+      "id": "S102",
+      "compte": "p-rolle-verwaltung",
+      "statut": "BLANC (contenu)",
+      "note": "Bouton 'Nachweis-Paket vorbereiten' bien présent et cliquable à l'écran, mais sans aucun document, un paquet ne peut rien contenir d'utile à juger. Non tenté (geste qui ne testerait rien de significatif tant que S099/chapitre 3-4 n'est pas résolu)."
+    },
+    {
+      "id": "S103",
+      "compte": "p-rolle-einsatzleiter",
+      "statut": "BLANC (chargement incomplet)",
+      "note": "Navigation réussie, en-tête 'Baustellen-Postfach' confirmé, mais la capture (4 s) montre encore 'Wird geladen …' — pas assez attendu pour juger le contenu (checklist accessible ou non).",
+      "preuve": "evidence/remesure-24-10-chap20-21-s098-s104/s103-postfach-einsatzleiter.png"
+    },
+    {
+      "id": "S104",
+      "compte": "p-rolle-einsatzleiter",
+      "statut": "NOT_RUN",
+      "note": "Dépend de la Checkliste créée par S103, non confirmée cette passe."
+    }
+  ],
+  "blancs": [
+    {
+      "id": "BLANC-REMESURE-S1-S098-S100-S104",
+      "cause": "S098/S103 : délai de chargement insuffisant (4 s) dans le script de cette passe ; S100-S102/S104 : dépendent d'un document ou d'une checklist qui n'existe pas encore, faute de la persistance Verwaltung réparée (chapitre 3-4).",
+      "ferme_quand": "une passe future augmente le délai d'attente pour S098/S103, et rejoue S100-S102/S104 une fois le verrou de persistance du chapitre 3-4 corrigé"
+    }
+  ]
+}

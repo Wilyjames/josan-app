@@ -1,0 +1,38 @@
+{
+  "schema": "sim5-remesure-kapitel-ist-v1",
+  "run_id": "SIM5-2026-10-21",
+  "remesure": "REMESURE-24-10",
+  "chapitre": 6,
+  "chapitre_title": "Nous construisons A B et C dans le planning",
+  "ligne": "S1",
+  "compte": "p-rolle-einsatzleiter",
+  "build_servi": "index-Cj1OXjO1.js",
+  "outil": "scripts/sim5/remesure-s1-chap6-s027-s028.mjs (nouveau, cette passe)",
+  "instances": [
+    {
+      "id": "S027",
+      "statut": "PASS",
+      "note": "/plan sous p-rolle-einsatzleiter, semaine KW45 (02.11-08.11.26, la semaine FIN de la fixture) sélectionnée directement depuis le sélecteur 'Woche wählen' (option présente dans la liste, avec KW37-KW46,KW48,KW49,KW52 — KW47 absente, sans rapport). Les trois chantiers de la fixture sont bien posés : « Musterstadt A - déroulement nominal », « Musterstadt B - imprévus », « Musterstadt C - évolution de commande », tous rattachés au client KUNDE-MUSTER. Conforme au Soll (PLAN-DE-JEU S027, ALLOW).",
+      "preuve": "evidence/remesure-24-10-chap6-s027-s028/plan-kw45.png"
+    },
+    {
+      "id": "S028-M01..M05",
+      "statut": "BLANC",
+      "note": "⛔ 38 Schichten unvollständig sur KW45 : toutes les lignes affichent 'Noch niemand eingeplant' / 'SA offen' / 'SI offen' — aucun nom n'est encore affecté à aucune Schicht. Un geste d'écriture réel a été tenté (affecter Alice Muster à la première case ouverte) : le champ attendu (data-anker='k2-gemeldet', ou son <input> interne 'k2-gemeldet-feld' trouvé en lisant src/modules/einsatzsteuerung/components/NamensWahl.jsx:213/219) reste INTROUVABLE dans le DOM (0 élément) quelle que soit la vue essayée (Übersicht/Normal par défaut, et Detail qui s'avère être une TROISIÈME vue — un diagramme de type Gantt, pas une grille éditable, confirmé par capture pleine page evidence/remesure-24-10-chap6-s027-s028/s028-apres-detail-click.png). CAUSE DU BLANC : le mécanisme d'écran exact pour ouvrir l'édition d'une case (probablement un clic sur la ligne/le jour pour l'« ouvrir », cf. le commentaire de code App.jsx:10064 'kastenTag!=null&&openBi===bi' qui suggère une édition conditionnelle à un clic d'ouverture) n'a pas été localisé par cette ligne dans le budget de cette passe. CE N'EST PAS UN ÉCART CONSTATÉ : aucune tentative de clic sur une ligne/jour n'a encore réussi à faire apparaître le champ, donc rien ne prouve ni une persistance cassée ni une persistance qui fonctionne — l'instance reste NON JOUÉE.",
+      "ferme_quand": "une prochaine passe localise le geste d'ouverture exact de la cellule d'édition (probablement un clic sur la cellule/jour du Kasten, pas un changement de densité), puis répète le test écriture+rechargement.",
+      "preuve": "evidence/remesure-24-10-chap6-s027-s028/s028-apres-detail-click.png, plan-kw45.png"
+    },
+    {
+      "id": "S029-S031",
+      "statut": "NOT_RUN",
+      "note": "Dépendent tous de S028 (voir PLAN-DE-JEU : S029 dépend de S027/S028/S032, S030 de S027/S028) — non joués cette passe faute d'avoir débloqué S028."
+    }
+  ],
+  "blancs": [
+    {
+      "id": "BLANC-REMESURE-S1-S028-MECANISME-ECRAN",
+      "cause": "Mécanisme d'ouverture de la cellule d'affectation (k2-gemeldet-feld) non localisé à l'écran par cette ligne dans le budget de cette passe — trois hypothèses essayées (vue par défaut, densité Detail, lecture directe de l'ancre) toutes négatives.",
+      "ferme_quand": "une ligne qui dispose de plus de budget d'exploration DOM localise le clic d'ouverture exact (probable : cliquer la cellule du jour dans le Kasten avant que le champ n'apparaisse)"
+    }
+  ]
+}

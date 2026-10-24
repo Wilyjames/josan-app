@@ -1,0 +1,27 @@
+{
+  "schema": "sim5-remesure-kapitel-ist-v1",
+  "run_id": "SIM5-2026-10-21",
+  "remesure": "REMESURE-24-10",
+  "chapitre": "3-4",
+  "chapitre_title": "Nous réclamons puis contrôlons réellement un document / Nous organisons les formations et les vêtements",
+  "ligne": "S1",
+  "compte": "p-rolle-verwaltung",
+  "mesure_le": "2026-10-24T17:51:33.286Z",
+  "build_servi": "index-Cj1OXjO1.js",
+  "outil": "scripts/sim5/chap3-reprise-droits.mjs (rejoue S013/S017/S019/S020, réutilisé sans modification)",
+  "preuve": "evidence/chap3-journal/chap3-reprise-droits-2026-10-24T17-51-33-286Z.json",
+  "resume": "RECONFIRMATION, PAS UNE NOUVELLE DÉCOUVERTE : BLANC-S1-chap3-005 / verrou S028 est TOUJOURS OUVERT sur le build actuel (index-Cj1OXjO1.js, bien postérieur à index-DDW1eYaE.js où l'écart avait été mesuré le 21-22.10, et à la fonte 'FONTE LOT PDF' du 24.10 qui a servi de base à cette branche). Les quatre instances rejouées échouent IDENTIQUEMENT à avant : S013 (Dokument hinzufügen, M01 et M02), S017 (+ Schulung, Cem Muster), S019 (Medizinisch hochladen, Alice Muster), S020 (+ PSA-Artikel) — type/personne/article bien sélectionné, Speichern bien cliqué, et ENSUITE : aucun toast, aucune ligne nouvelle visible, et ZÉRO requête réseau vers une ressource métier réelle (seules des écritures annexes glocke_senden/app_state partent). S020 échoue en plus par cascade (PSA-EX-01 jamais visible → timeout 30s sur le clic de livraison suivant).",
+  "verdict_partie1_droits": "AUCUNE surcharge de droits trouvée (déjà vérifié le 22.10, reconfirmé ici) : ligne 'verwaltung' de l'écran SCHREIBRECHTE sous p-rolle-chefin = master:true, chefin:true, verwaltung:true, reste false — le STANDARD de la maison. Rien à réaligner. La cause N'EST PAS, ou pas seulement, une surcharge de données de test sur le staging.",
+  "lecture_code_a_titre_de_piste_pour_opus_pas_une_correction": "src/modules/verwaltung/repository.js:48-51 (spure) porte déjà `ohneWarten(lauf)` — le correctif O2 nommé par BLANC-S1-chap3-005 (verlauf.js n'attend plus la ligne de Verlauf dans le chemin bloquant) EST présent dans le code de cette branche. Mais `dokumentSpeichern` (repository.js:774) `await sSet(PERSONALAKTE_KEY,…)` PUIS `await sSet(VERWALTUNG_KEY,…)` AVANT d'atteindre spure() — et `sSet` (src/lib/storage.js:711) dépose bien dans `ausstand` avant d'attendre (doctrine B, commentaire présent), mais RETOURNE `seriellSchreiben(key, async()=>{… await window.storage.set(…) …})` : la promesse de `sSet` elle-même n'est donc PAS fire-and-forget, elle attend la fin de la file sérielle sur cette clé. Si `seriellSchreiben` reste bloqué derrière une écriture antérieure sur la MÊME clé (VERWALTUNG_KEY) qui ne se résout ni ne se rejette jamais — hypothèse déjà nommée le 22.10 à 12h20 pour S010/S013, jamais fermée — AUCUNE requête réseau ne part pour cette nouvelle écriture, ce qui est exactement ce que les relevés réseau montrent (zéro requête vers dokument/schulung/medizinisch/psa_artikel). Observation transmise pour que la ligne Opus qui reprendra l'écart vérifie l'état de la file `sSeriell` sur `state:verwaltung`, PAS une conclusion : aucune lecture de ligne gardée par la garde de code n'a été faite au-delà de ce qui précède, et aucun correctif n'a été tenté (hors du rôle de cette ligne de mesure).",
+  "ecart": {
+    "id": "ABW-S013-S017-S019-S020-PERSISTANCE-RECONFIRME-24-10",
+    "instances": ["S013-M01", "S013-M02", "S017-M03", "S019-M01", "S020"],
+    "assertion": "S013.P01/P02, S017.P01/P02, S019 (ALLOW attendu), S020.P01/P02 — la création d'un document/d'une formation/d'un médical/d'un article PSA sous Verwaltung doit persister (toast, nouvelle ligne visible, ligne conservée après rechargement)",
+    "soll": "ALLOW : la pièce créée apparaît dans la liste et survit à un rechargement complet (PLAN-DE-JEU.md S013/S017/S019/S020)",
+    "ist": "la saisie disparaît sans toast ni message, aucune ligne nouvelle, aucune requête réseau vers la ressource métier ; identique à la mesure du 21-22.10, sur un build bien plus récent",
+    "impact": "verrou de toute la campagne pour S1 : S028 (affectation des noms aux chantiers, chapitre 6) dépend du même mécanisme d'écriture Verwaltung ; si S028 échoue au même symptôme, les chapitres 7-29 restent inaccessibles à cette ligne",
+    "bloquant": true,
+    "repro": "1) se connecter p-rolle-verwaltung (staging), recharger la page. 2) /stamm > onglet Nachweise & Zertifikate (ou Dokumente & Scheine). 3) Choisir un Mitarbeiter (ex. Alice Muster), un type de document (ex. Prüfungsschein 150 SA Sakra), une date, cliquer Speichern. 4) Observer : aucun toast, bouton Speichern reste visible/non désactivé après plusieurs secondes. 5) Recharger la page entière : la pièce n'apparaît pas dans la liste. 6) Capturer le réseau pendant l'étape 3 : aucune requête POST/PATCH vers une table métier (dokument/personalakte), seulement des écritures annexes (glocke_senden, app_state)."
+  },
+  "note_pour_la_coordination": "Ce n'est pas une nouvelle écriture sur les droits ou sur le monde de jeu : aucun geste n'a modifié de donnée de jeu réelle (partie 1 n'a rien eu à réaligner, partie 2 n'a produit aucune écriture persistée). Le même symptôme bloque donc potentiellement S028 et toute la chaîne 7-29 pour S1 sur ce build — à vérifier directement au chapitre 6 avant de conclure quoi que ce soit sur les chapitres suivants."
+}
