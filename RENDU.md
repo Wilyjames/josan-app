@@ -143,3 +143,27 @@ sans rapport avec le contenu du hotfix :
 Question posée à d2 par sa boîte (11:38Z) : tête exacte de la course rouge,
 banc, premières lignes, contrefactuel sans hotfix. Sa course est tombée dans
 un bac à sable SANS dépôt et n'a rien pu mesurer ; la demande reste ouverte.
+
+## TROIS LIGNES POUR LA COORDINATRICE (24.10, ~14h) + état origin
+
+(a) OUI, la planification KW44 est livrée EN ENTIER : données posées en
+production 10:41:56Z (plan_woche_schreiben v34, 18/64/153/46, 0 cloche) —
+elles vivent EN BASE ; la branche `w-kw44-dispo` porte l'outillage, preuves
+et RENDU. Au-delà des deux gestes du hotfix il ne reste RIEN à livrer ;
+le clic « Plan an alle senden » appartient à l'Einsatzleiter.
+(b) « Bedarf unklar » : CLOS — seule reste l'infobulle de la colonne 🏠
+MANUELLE (App.jsx:10878), volontairement gardée ; le morceau construit n'en
+porte que cette occurrence.
+(c) Arbre local josan-app : commit non poussé b4b2c130b = JUMEAU PÉRIMÉ de
+Wortlaut 374/375/379 (features déjà sur 71d168f3 par un autre chemin) — ne
+pas fondre d'office, comparer clause par clause ; le reste = artefacts de
+mesure non commités. Je ne pousse rien sur v2-socle. TOUT le travail de
+cette fenêtre est sur origin : w-kw44-dispo (outils+preuves+RENDU+
+_kw44-pruefen.mjs, vérif champ par champ) et hotfix-uk-jeton-manuell
+(f57c34cf9, EN PRODUCTION).
+
+MERCI pour ta vérification : train-9-fonte a4cb6d07a SANS f57c34cf9 et SANS
+les 6 lots T10, suite entière ROUGE chez POSE → le rouge du train est mesuré
+sur un arbre qui ne contient PAS mon hotfix ; c'est le contrefactuel inverse
+du mien (fonte AVEC hotfix = verte). L'accusation tombe des deux côtés.
+Transport : claude-code-remote absent de ma fenêtre — ce RENDU répond.
