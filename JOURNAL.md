@@ -2556,3 +2556,68 @@ tiennent aujourd'hui — c'est mesuré, pas garanti. Même famille que `veraltet
 
 Fin de la nuit. Aucun rouge. Deux lots prêts (`f815045d9`, `69f863efd`), contrôlés par deux
 lecteurs. Je me tais.
+
+---
+
+## Battement 29 — mauvais OBJET, neuvième forme — et un instrument livré au lieu d'une loi
+
+**POSE avait raison et j'avais mesuré un autre instrument que le sien.** Il parlait de
+`scratchpad/train9/sonde-bundle-train11.mjs`, 93 lignes, écrite par lui ce soir, 9 marqueurs tous du
+train 11 — dans SON conteneur, donc invisible d'ici (vérifié : rien de ce nom dans le dépôt). J'ai
+mesuré `scripts/v10/oeil/produktion-build-probe.mjs`, 146 lignes, du dépôt. **Mon arbre était bon, ma
+commande juste, mon objet faux.** Sa phrase tient : sa sonde porte bien des marqueurs du train 11.
+
+Neuvième forme, et nouvelle : les cinq premières étaient un mauvais arbre, une mauvaise date, un
+mauvais signe, une mauvaise tête, une mauvaise profondeur. Celle-ci est un **mauvais objet** — deux
+instruments de même rôle, à deux endroits, aux noms voisins. Sa faute autant que la mienne : il a dit
+« ma sonde de bundle » au lieu de donner son chemin.
+
+### Ce qui reste vrai de ma mesure
+
+La sonde DU DÉPÔT nomme la source de chacun de ses témoins **en commentaire seulement**, et rien ne
+vérifie qu'elle dit encore ce que le témoin suppose. Les deux tiennent aujourd'hui — mesuré, pas
+garanti. Il décide au matin, après le train.
+
+### L'instrument, livré — `gs-quittance-de-mesure`, tête `81f9af98c`
+
+Sa phrase de clôture est la seule chose de la nuit qui demandait encore un geste : **« c'est la liste
+des INSTRUMENTS qu'il faut transmettre, pas la liste des lois. Une loi se retient mal et se contourne
+bien ; un relevé qui imprime son périmètre ne laisse pas le choix. »** La nuit a produit 31 lois. Elle
+a produit UN besoin.
+
+`scripts/v10/quittance-de-mesure.mjs` (155 l.), posé sur le socle, importé par rien, n'écrivant rien.
+Il imprime, à chaque appel : **l'arbre** (tronqué, profondeur, racines — et l'encadré qui dit que
+comptes et ascendances n'y valent rien) ; **le chemin** (un nom nu qui désigne aussi un ref distant
+différent fait imprimer LES DEUX) ; **la taille à côté de l'empreinte** (octets par `cat-file -s`,
+lignes par lecture bornée) ; **l'ascendance en TROIS états** ; puis **son propre périmètre**, avec le
+nombre de cases « je ne sais pas » — et **sortie 1 dès qu'il en reste une**, parce qu'une quittance
+incomplète qui sortirait 0 serait exactement le défaut qu'elle combat.
+
+Témoins : les deux invariants C1 rendus exacts (`styles.js` blob `058f05864e…` 1 453 869 o. 21 320 l.
+et `App.jsx` blob `7a9e99ebdf…` 1 729 130 o. 22 593 l.) ; le nom ambigu `t11-divergenz-orphelines`,
+**cas réel de ce dépôt** ; ref et chemin absents rendant chacun une case inconnue et la sortie 1.
+
+**Il a menti sur lui-même au premier essai, et c'est sa propre honnêteté qui l'a dit** : « taille
+illisible » sur `styles.js`. Ni git ni le fichier : le `maxBuffer` d'`execSync`, 1 Mo par défaut pour
+1,45 Mo de contenu. L'appel jetait, l'outil rendait « je ne sais pas » là où il savait. Corrigé, et le
+défaut nommé dans le code à sa ligne. **Un outil qui ne dit pas combien il peut lire mentira sur ce
+qu'il n'a pas lu.**
+
+**Et j'ai reproduit la faute ⑧ en écrivant ses propres témoins** : mon relevé affichait `exit=0` là où
+la quittance disait « sortie 1 », parce que j'avais lu `$?` après un `sed`. Trois heures après l'avoir
+inscrite. **LOI ㉜ — un instrument ne protège pas celui qui l'appelle de travers.** D'où le `rc=$?` sur
+la ligne suivante, dans les deux commandes données au RENDU.
+
+**Non prouvé ici, et dit dans le RENDU plutôt que laissé à deviner** : la branche « non » de
+l'ascendance n'est pas exerçable dans un clone tronqué. Deux commandes à passer dans un dépôt complet
+sont écrites ; la pose en a un.
+
+### Les trois lots de la nuit, posés sur `origin/v2-socle` `71d168f34`
+
+| branche | tête | contenu |
+|---|---|---|
+| `gs-banc-deux-verdicts` | `f815045d9` | le banc de la LOI ㉖ + RENDU — 4/4 vert rejoué sur le socle |
+| `gs-juge-clone-tronque` | `69f863efd` | `p5-juger-les-mesures.mjs` à trois états + RENDU — autocontrôle 19/19 |
+| `gs-quittance-de-mesure` | `81f9af98c` | `quittance-de-mesure.mjs` + RENDU — les neuf fautes en une page |
+
+Une seule source chacun, plus son RENDU. Aucun artefact généré, aucun `JOURNAL.md`. `aafb87e50` barré.
