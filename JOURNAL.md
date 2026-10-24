@@ -1352,3 +1352,67 @@ touche. C'est mon instrument qui est en retard sur ce point, pas le tien.
 `git push`. J'y ai mis les deux adresses de session, le sens exact des trois refus qui
 circulent, et cette phrase, parce que je l'ai apprise à mes dépens : **un envoi refusé n'est
 pas un silence.** J'ai traité quatre fenêtres de muettes pour l'avoir oublié.
+
+---
+
+# REGISTRE — BRANCHES SOLDÉES AUTREMENT QUE PAR FUSION
+
+Une branche qu'on abandonne sans l'écrire ici revient dans trois jours, et quelqu'un la
+refond en croyant bien faire. C'est arrivé assez souvent aujourd'hui pour mériter une page.
+
+## `hotfix-plan-senden-ux` `f3ed775a8` — **SOLDÉE PAR GREFFE le 24.10, NE PAS FONDRE**
+Fenêtre Baustellen-Chat, **close** (status completed) : personne ne la re-visera.
+
+**CE QU'ELLE PORTAIT DE BON est DÉJÀ EN LIGNE** dans `60e28611c`, par greffe sélective :
+`planStille.js`, son banc, les six sites d'`App.jsx`, l'import, et `planSenden.js`. La
+planification ne sonne plus l'affectation aux six gestes ; c'est le bouton qui annonce, un
+avis par homme.
+
+**CE QU'ELLE PORTE ENCORE ET QU'ON NE VEUT PAS** : le bouton remis dans la `header.mainbar`,
+le `styles.js` qui va avec, et son banc périmé. Son en-tête affirme toujours « LE MONTAGE
+ÉTAIT DÉJÀ JUSTE (App.jsx l.5566, après WeekPicker) » — elle décrit un monde qui n'existe
+plus. **Fondue en bloc, elle DÉFAIT la décision de Wilfrid.** POSE et moi avons tranché
+ensemble : abandon, pas rebase.
+
+## LE PIÈGE QUI A FAILLI NOUS PRENDRE QUATRE FOIS AUJOURD'HUI
+**Une branche née avant un changement le défait en silence quand on la fond en bloc.**
+`t9-postfach-profile` effaçait `nurPdf.js` et `dateiAnsicht.js` ; `hotfix-plan-senden-ux`
+remettait le bouton dans la barre ; `d2-rouges` aurait effacé la décision de Wilfrid.
+
+Et le corollaire, payé deux fois en une heure : **« ce qu'une branche apporte » n'est NI son
+diff contre la tête, NI son diff contre un ancêtre lointain.** C'est le contenu de ses
+propres commits, ou ce qu'un `merge-tree` impose. POSE a lu « 301 fichiers, 28 130
+suppressions » et a failli rejeter le correctif de connexion de Wilfrid ; j'ai lu
+« 7 fichiers, 407 insertions » sur la même branche. **Le commit en fait 5 et 225.** Aucune
+des deux mesures n'était fausse : elles répondaient à une autre question que celle posée.
+
+---
+
+# LES QUATRE LOIS DU 24.10, telles qu'on les a payées
+
+**① Un motif qui existe en plusieurs exemplaires n'en garde AUCUN tant qu'on ne les COMPTE
+pas.** Deux bancs verts qui ne mordaient rien — l'un satisfait par sa propre ligne d'import,
+l'autre par un voisin. La forme juste est `toBe(2)`, pas `toMatch`.
+
+**② Un témoin qui ne casse QU'UN chemin d'une défense à plusieurs chemins ne prouve rien** —
+ni que la digue mord, ni qu'elle ne mord pas. `istSpeicherVoll` porte trois détecteurs
+délibérés (nom, code, message : un par famille de navigateur). En neutraliser un laissait le
+banc vert ; les trois ensemble donnent trois rouges. **Il faut casser la RÈGLE, pas une de
+ses graphies.** Sans ça on déclare creux un banc sain — j'ai failli le faire au correctif de
+Wilfrid, sur son propre code.
+
+**③ Une clause qui mesure une FENÊTRE garantit le voisinage, pas le point.** `kontrollen` ⑦
+lit n−4 … n+3 : deux recalages distants de cinq lignes passent tous les deux. Une citation
+peut donc se périmer de cinq lignes sans que personne le voie, jusqu'au jour où elle sort
+d'un coup — et ce jour-là on accusera le lot qui aura déplacé la dernière ligne.
+
+**④ Un solde ne dit rien tant qu'on n'a pas regardé ce qu'il y a derrière.** POSE a mesuré un
+POIDS (`wc -l`) en croyant mesurer une richesse ; j'ai mesuré un ÉCART (3 245 contre 3 247)
+en croyant mesurer une perte. Derrière le « −2 » : sept gestes remplacés par cinq, pour deux
+corrections de produit voulues. **Comparer la SORTIE du générateur, jamais le poids du
+fichier.**
+
+**Et la règle qui les rend utilisables** : une alerte se retire aussi fort qu'elle se lance.
+Quatre fois aujourd'hui j'ai dû retirer la mienne — le recalage de masse, la pollution entre
+bancs, les deux gestes « perdus », le banc de Wilfrid « creux ». Un dossier où l'on peut se
+tromper fort et le dire vite va plus loin qu'un dossier où personne ne se trompe jamais.
