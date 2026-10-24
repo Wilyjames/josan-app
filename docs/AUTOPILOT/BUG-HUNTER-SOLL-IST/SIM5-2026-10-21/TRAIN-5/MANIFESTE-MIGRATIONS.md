@@ -1506,13 +1506,13 @@ Prendre un côté donne un artefact faux **pour la source fondue**, des deux cô
 | fichier | son outil |
 |---|---|
 | `src/diagnose/gate-sweep.json` | `src/__tests__/gate-sweep.test.js` (étape 3a) |
-| `src/diagnose/flex-zeilen.json` | `gardes/flex-zeilen-sweep.mjs` |
+| `src/diagnose/flex-zeilen.json` | ⚠ **PAS la chaîne — `src/__tests__/flex-zeilen.sweep.test.js`, donc la SUITE** (§10.6) |
 | `docs/…/LAUF-4/JOUBAR-TABELLE.json` | `lauf4/joubar.mjs` |
 | `docs/…/LAUF-4/LIENS-PLAN.json` | `lauf4/liens.mjs` |
 | `docs/…/LAUF-4/LIENS-LAUF-4.json` | `lauf4/bilan.mjs` / `deckung-plan.mjs` |
 | `docs/…/LAUF-4/PROFIL-TAGE.json` | `lauf4/profil-tage.mjs` |
 | `docs/…/LAUF-4/drehbuch/2026-12-03.kontrolle.json` | la chaîne, `kontrollen.mjs` |
-| `docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md` | `loi/wortlaut-abdeckung.mjs` |
+| `docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md` | ⚠ **PAS la chaîne — `src/__tests__/v10.loi.test.js`, donc la SUITE** (§10.6) |
 
 **B) DEUX TENUS À LA MAIN → le plus RICHE, champ par champ.**
 
@@ -1558,6 +1558,67 @@ Ils viennent de ses propres mesures de cette nuit, et chacun a fabriqué un faux
 | **6** | **STAGING**, puis les deux gestes de Wilfrid à l'écran : un `.jpg` renommé `.pdf` est **refusé** ; un fichier déposé **s'ouvre au clic** | octets et md5 du servi = bundle local ; les deux gestes vus |
 | **7** | **PRODUCTION**, à l'identique, puis sondes et 4 minutes de garde | 4 services `ACTIVE_HEALTHY`, 0,0 rollback/s |
 | **8** | **MIGRATIONS : AUCUNE** — à vérifier, pas à supposer | `git diff --name-only 31b1c260d <tête fondue> -- supabase/migrations` → vide |
+
+### 10.6 ⚠ LE GESTE QUE MA MARCHE NE DISAIT PAS : DEUX DES HUIT NE SONT PAS RE-DÉRIVÉS À L'ÉTAPE 3
+
+La session de pose a fondu selon le §10.4 et m'a demandé, avant de lancer la chaîne, si ma
+marche portait un geste qu'elle aurait raté. **Oui, un — et c'est une distinction entre mon
+étape 3 et mon étape 4 que je n'avais pas faite.**
+
+La chaîne, telle que la preuve du train 5 la documente, c'est **onze commandes** :
+`liens.mjs` (+ `--plan`, `--tabellen`, `--ancres`), `profil-tage.mjs`, `joubar.mjs`,
+`ecran/leseplan.mjs`, `leser-anker.mjs --tabelle` ×3, `leser-anker-poser.mjs`. Croisé avec mes
+huit dérivés :
+
+| dérivé | re-dérivé par | étape |
+|---|---|---|
+| `gate-sweep.json` | `gate-sweep.test.js` | **3a** |
+| `drehbuch/2026-12-03.kontrolle.json` | `kontrollen.mjs` | **3b** |
+| `LIENS-PLAN.json`, `LIENS-LAUF-4.json` | `liens.mjs`, commandes [1]–[4] | **3c** |
+| `PROFIL-TAGE.json` | commande [5] | **3c** |
+| `JOUBAR-TABELLE.json` | commande [6] | **3c** |
+| **`src/diagnose/flex-zeilen.json`** | **`src/__tests__/flex-zeilen.sweep.test.js`** | ⚠ **4, la SUITE** |
+| **`docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md`** | **`src/__tests__/v10.loi.test.js`** | ⚠ **4, la SUITE** |
+
+**Six des huit se referment à l'étape 3. Les deux derniers ne sont écrits par AUCUNE des onze
+commandes : ce sont des BANCS qui les réécrivent, donc la suite entière.**
+
+**Et le précédent de la maison est explicite, dans la preuve du train 5 elle-même :**
+
+> « Artefacts tout de même réécrits pendant la course, **tous REMIS à la tête, aucun commité**,
+> diffs gardés hors dépôt : `src/diagnose/flex-zeilen.json` (shard 1, **222 → 225** — même écart
+> qu'à la course précédente, donc **dérive déterministe**), `WORTLAUT-ABDECKUNG.md` et
+> `k3-datencenter-messung.json` (shard 3), `VT10F/WELT-DUMP.json` (shard 4). »
+
+→ **Donc pour ces deux-là, ni « choisir un côté » ni « commiter ce que l'outil écrit ».** Le
+geste juste est celui du train 5 : **laisser la suite les réécrire, puis les REMETTRE à la
+tête, sans les commiter.** Les commiter ferait entrer une valeur que la prochaine suite
+changera de nouveau — `flex-zeilen.json` dérive de 222 à 225 **à chaque course**, de façon
+déterministe. C'est un artefact dont la valeur dépend de la course, pas de l'arbre.
+
+**Ce que ça change concrètement à la marche :** à l'étape 3, les résoudre d'un côté suffit pour
+débloquer le merge ; à l'étape 4, la suite les réécrira ; après l'étape 4, **`git checkout` ces
+deux fichiers à la tête** et vérifier que `git status` est propre avant le build. Sinon le
+build de l'étape 5 part d'un arbre sale et l'empreinte du bundle n'est plus celle de la tête
+annoncée.
+
+### 10.7 A5 EN PRODUCTION — DÉLÉGUÉE À LA COORDINATION PAR WILFRID
+
+**Mot de Wilfrid, 24.10, ses termes :** « attend tu quelque chose de moi? envoie a la
+coordinatrice et elle decisera… »
+
+J'attendais **une seule** chose de lui : le geste A5 en production, qui écrirait une vraie
+Abweichung et sa Massnahme dans le registre des Nichtkonformitäten (§9.4). **Il la délègue à la
+coordination.** Transmise telle quelle, avec les éléments de la décision, qui ne changent pas :
+
+| | |
+|---|---|
+| ce qui est acquis | les droits sont posés et mesurés dans les **deux** bases ; A3 et A5 sont **vertes au staging** ; le même build, `index-_1PI6PM4.js`, est servi aux deux mondes |
+| ce que le geste ajouterait | la preuve chez le vrai utilisateur, sur ses vraies données |
+| ce qu'il coûterait | **une ligne réelle au registre qualité**, avec responsable et délai |
+| mon avis, non décisionnel | le staging suffit ; et si la coordination veut la production, marquer la donnée comme sonde, comme elle l'a fait au staging |
+
+**La décision appartient maintenant à la session de pose. Je n'attends plus rien de Wilfrid.**
 
 ### 10.5 ⛔ CE QUI DOIT RESTER OUVERT, PAR DÉCISION DE WILFRID
 
