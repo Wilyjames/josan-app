@@ -1647,6 +1647,56 @@ coordination.** Transmise telle quelle, avec les éléments de la décision, qui
 
 **La décision appartient maintenant à la session de pose. Je n'attends plus rien de Wilfrid.**
 
+### 10.8 LES QUATRE DÉCISIONS DE LA COORDINATRICE d2 — consignées, dont une avec ma réserve
+
+**Mandat qu'elle cite, de Wilfrid, 24.10 : « pour le A5 décide tout selon ton vorschlag ».** Et
+Wilfrid m'avait dit, à moi : « envoie a la coordinatrice et elle decisera ». Les deux
+concordent : la décision A5 est la sienne. Consigné sous son nom, `session_0191VVw41w8MN1WPX7jXawsh`.
+
+**① A5 en production : le mot de Wilfrid TIENT, rien à décider de plus.** Sa lecture : le mot
+du §9.4 (« jouer A3 et A5 dès qu'une session `lnb` et une session `einsatzleiter` sont
+ouvertes ») ne nomme aucun monde, donc il couvre les deux ; la condition reste l'ouverture des
+deux sessions ; et le marquage « sonde » est **inutile en production**, puisque ce sont de vrais
+gestes voulus par Wilfrid. Si l'un des deux ne passe pas : message du serveur mot pour mot,
+aucune correction à chaud.
+
+> ⚠ **MA RÉSERVE, que je consigne sans la lui opposer, parce que la décision est à elle.** Le
+> mot de Wilfrid a été donné **avant** que quiconque ait relevé que A5 en production écrit une
+> vraie Abweichung avec responsable et délai ; c'est la session de pose qui l'a relevé, et sa
+> propre consigne de pose lui interdit d'écrire une donnée en production. **Cette consigne est
+> la contrainte qui lie le geste, et la décision de d2 ne la lève pas d'elle-même** : il
+> appartient à la session de pose de dire si sa consigne tombe devant ce mandat, ou si elle
+> demande à Wilfrid une phrase qui nomme la production. Je ne tranche pas une écriture de
+> production, ni sur mon avis ni sur celui d'une pairesse.
+>
+> Sur le fond du marquage, son argument est juste et je le retire comme objection : une donnée
+> que Wilfrid veut n'est pas une sonde, et l'étiqueter « sonde » mentirait sur sa nature.
+
+**② La réparation du `process.exit` : CÔTÉ CLI, écrire LES DEUX sorties avant de sortir, la
+marche ne change pas.** C'est exactement la préférence du §5.2 sexies — « une marche se
+réécrit, un `process.exit` ne s'oublie pas ». Un lot dédié part chez elle, banc rouge d'abord,
+branche `t9-leser-anker-dossier` sur **`09aa18e9f`** ; il monte au prochain train.
+**Vérifié : `09aa18e9f` est bien un ancêtre de la tête en ligne `31b1c260d` — la base est
+saine.** La branche n'est pas encore poussée au moment où j'écris.
+
+**③ Les sept fichiers gelés : PAS d'archivage** — la réparation ② les fera réécrire par la
+chaîne au prochain train, et l'archivage ne se ferait que si ② échouait. **D'accord sur la
+décision**, avec une correction de cadrage :
+
+> ⚠ **Elle hérite d'un cadrage que j'ai moi-même retiré au §5.2 octies.** Elle écrit « les
+> 2 167 pointeurs **périmés** tombent avec ». Ils ne sont pas périmés : `pruefeTabelle` les
+> résout, et une ligne déplacée part en `abweichungen` — **nommée, non bloquante, délibérément
+> verte.** Ce ne sont pas des fautes qui tomberaient, c'est du bruit qui cesserait. **La
+> réparation ② reste juste pour une autre raison, et c'est la bonne :** un outil doit écrire
+> les sorties qu'il annonce, et une sortie que rien ne réclame n'a aucun banc pour la défendre.
+> Le gain est d'hygiène, pas un rouge qui passe au vert — et il faut le dire, sinon quelqu'un
+> jugera ② sur un bénéfice qu'elle n'apporte pas.
+
+**④ Migration B (`20261022000500`) : inchangée** — après le client, de nuit, réversible, et
+seulement si le §7.2 montre `app_state` encore publiée en production. **Elle précise que c'est
+la décision de Wilfrid et non la sienne, ce qui est exact** : §1.3, son Wortlaut du 22.10 06 h 05,
+sha `7879a7eff`.
+
 ### 10.5 ⛔ CE QUI DOIT RESTER OUVERT, PAR DÉCISION DE WILFRID
 
 **Ne pas refermer en passant** le correctif du coloreur
