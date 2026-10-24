@@ -101,8 +101,14 @@ try {
   // --- CAS B : L'AUTRE CONSOMMATEUR DU MEME FAIT. Les deux profils de S5
   //     voient le MEME ecran /unterkunft et le MEME /fahrgemeinschaft : un
   //     fait lu par l'un doit se relire a l'identique chez l'autre.
+  //
+  //  REMESURE 24.10 — REPARTAGE DE COMPTES (ordre de Wilfrid relaye par d2,
+  //  17 h 51) : p-rolle-fahrgemeinschaft ne m'appartient plus, la ligne S5B
+  //  l'a pris. Ce cas-ci exigeait les DEUX comptes : je ne peux plus
+  //  l'eprouver seule. BLANC NOMME, pas un echec suppose.
+  const COMPTES_S5_REMESURE = ["p-rolle-unterkunft"];
   const faits = {};
-  for (const k of COMPTES_S5) {
+  for (const k of COMPTES_S5_REMESURE) {
     const cc = await ouvrirCompteS5(browser, k);
     try {
       await ankommen(cc.page, STAGING, "/");
@@ -129,20 +135,13 @@ try {
     id: "X12-PERSIST/meme-fait-deux-consommateurs",
     fait: "les ecrans /unterkunft et /fahrgemeinschaft, lus par les DEUX profils de S5",
     soll: "le meme fait se relit a l'identique apres rechargement et chez l'autre consommateur",
+    statut: "BLANC_NOMME",
+    cause: "repartage de comptes du 24.10 (d2, 17h51) : p-rolle-fahrgemeinschaft est passe a la ligne S5B. Ce cas-ci exige les deux comptes dans le MEME contexte de mesure ; non joue solo pour ne pas inventer un second consommateur.",
     unterkunft_identique_apres_rechargement: sig(a && a.unterkunft) === sig(a && a.unterkunft_apres_rechargement),
-    unterkunft_identique_entre_les_deux_profils: sig(a && a.unterkunft) === sig(b && b.unterkunft),
-    fahrgemeinschaft_identique_entre_les_deux_profils: sig(a && a.fahrgemeinschaft) === sig(b && b.fahrgemeinschaft),
     nb_lignes: {
       unterkunft_chez_unterkunft: a && a.unterkunft && a.unterkunft.nb_lignes,
       unterkunft_apres_rechargement: a && a.unterkunft_apres_rechargement && a.unterkunft_apres_rechargement.nb_lignes,
-      unterkunft_chez_fahrgemeinschaft: b && b.unterkunft && b.unterkunft.nb_lignes,
-      fahrgemeinschaft_chez_unterkunft: a && a.fahrgemeinschaft && a.fahrgemeinschaft.nb_lignes,
-      fahrgemeinschaft_chez_fahrgemeinschaft: b && b.fahrgemeinschaft && b.fahrgemeinschaft.nb_lignes,
     },
-    ecart_unterkunft_entre_profils: a && b && a.unterkunft && b.unterkunft
-      ? { seulement_chez_unterkunft: a.unterkunft.signature.filter((s) => !b.unterkunft.signature.includes(s)).slice(0, 15),
-          seulement_chez_fahrgemeinschaft: b.unterkunft.signature.filter((s) => !a.unterkunft.signature.includes(s)).slice(0, 15) }
-      : null,
   });
   console.log("X12 : " + X.cas.length + " cas mesures");
   sauver("X12");
@@ -152,92 +151,24 @@ try {
 //  X14 · CHANGEMENT DE COMPTE, SUR UN APPAREIL PARTAGE
 //  « Deconnexion puis reconnexion d'un profil a l'autre — caches, pieces et
 //    commandes restent au bon proprietaire. »
+//
+//  REMESURE 24.10 — NON JOUE. Le repartage de comptes (ordre de Wilfrid
+//  relaye par d2, coordination, 17 h 51) retire p-rolle-fahrgemeinschaft de
+//  ma ligne (il passe a S5B) : X14 exige de se CONNECTER comme L'AUTRE
+//  compte dans le meme contexte, ce que la regle des comptes m'interdit
+//  desormais pour ce compte-la. Je ne me connecte PAS a
+//  p-rolle-fahrgemeinschaft, meme une seconde, meme pour mesurer. BLANC
+//  NOMME : la mesure demande une coordination entre S5 et S5B (ou un
+//  arbitrage de la coordination), pas une mesure solo.
 // ============================================================
 try {
-  const X = { cas: [] };
-  R.X14 = X;
-  const c = await ouvrirCompteS5(browser, "p-rolle-unterkunft");
-  const avantTout = {};
-  try {
-    await ankommen(c.page, STAGING, "/");
-    await languePoser(c.page, "ro");                       // une marque VOLONTAIRE du premier compte
-    await navigieren(c.page, "/unterkunft");               // une trace de navigation du premier compte
-    await dormir(800);
-    avantTout.compte_a = "p-rolle-unterkunft";
-    avantTout.vues_a = (await vuesDuProfil(c.page)).map((v) => v.view);
-    avantTout.clefs = await clesLocales(c.page);
-    avantTout.langue = await langueALEcran(c.page);
-    // DECONNEXION par le bouton reel de la maison.
-    const sortie = await c.page.evaluate(() => {
-      const b = document.querySelector("button.side-out") || [...document.querySelectorAll("button.mbt")].find((x) => /abmelden|logout|odjav|çıkış|wyloguj|deconn/i.test((x.title || "") + (x.getAttribute("aria-label") || "")));
-      if (!b) return { da: false };
-      b.click(); return { da: true, par: b.className };
-    });
-    await dormir(2500);
-    const apresSortie = await c.page.evaluate(() => {
-      const f = [...document.querySelectorAll("form")].find((x) => x.querySelector("input[type=password]"));
-      const onglets = [...document.querySelectorAll('form button[data-welt]')].map((b) => ({ welt: b.getAttribute("data-welt"), choisi: b.getAttribute("aria-pressed") === "true" }));
-      return {
-        formulaire: !!f, onglets,
-        champ_adresse_prerempli: (() => { const e = document.querySelector("form input[type=email]"); return e ? (e.value || "").length : null; })(),
-        maison_encore_la: !!document.querySelector("nav.side-nav"),
-      };
-    });
-    avantTout.sortie = { ...sortie, ...apresSortie };
-    avantTout.clefs_apres_sortie = await clesLocales(c.page);
-
-    // RECONNEXION, DANS LE MEME NAVIGATEUR ET LE MEME CONTEXTE, avec L'AUTRE compte.
-    const { connecter } = await import("./porte.mjs");
-    const { kontoMail } = await import("../../../../../../scripts/v10/lauf4/ecran/konten.mjs");
-    const rc = await connecter(c.page, { konto: "p-rolle-fahrgemeinschaft", mail: kontoMail("p-rolle-fahrgemeinschaft"), welt: "disposition", sekunden: 45 });
-    avantTout.reconnexion = { lebt: rc.lebt, zustand: rc.zustand, grund: rc.grund };
-    if (rc.lebt) {
-      await ankommen(c.page, STAGING, "/");
-      await dormir(1200);
-      const vuesB = (await vuesDuProfil(c.page)).map((v) => v.view);
-      const langueB = await langueALEcran(c.page);
-      const clefsB = await clesLocales(c.page);
-      const r = await c.page.evaluate(releverDansLaPage, { racineSel: "main" });
-      X.cas.push({
-        id: "X14-ACCOUNT/bureau-vers-bureau",
-        soll: "apres une deconnexion suivie d'une connexion de l'AUTRE compte sur le MEME appareil, rien du premier compte ne reste : ni ses droits, ni ses caches, ni ses choix",
-        compte_a: "p-rolle-unterkunft", compte_b: "p-rolle-fahrgemeinschaft",
-        vues_de_a: avantTout.vues_a, vues_de_b: vuesB,
-        droits_separes: {
-          vues_de_a_restees_chez_b: avantTout.vues_a.filter((v) => !vuesB.includes(v)).length === 0 ? "aucune vue de A n'a disparu chez B (B a-t-il plus de droits ?)" : "des vues de A ne sont pas chez B",
-          vues_propres_a_b: vuesB.filter((v) => !avantTout.vues_a.includes(v)),
-          vues_propres_a_a: avantTout.vues_a.filter((v) => !vuesB.includes(v)),
-        },
-        langue_de_a: avantTout.langue, langue_vue_par_b: langueB,
-        choix_de_a_reste_chez_b: langueB.htmlLang === avantTout.langue.htmlLang,
-        clefs_locales_de_a: avantTout.clefs.local,
-        clefs_locales_apres_sortie: avantTout.clefs_apres_sortie.local,
-        clefs_locales_de_b: clefsB.local,
-        clefs_survivantes_a_la_sortie: avantTout.clefs_apres_sortie.local.filter((k) => avantTout.clefs.local.includes(k)),
-        sortie: avantTout.sortie,
-        premier_ecran_de_b: { pfad: r.pfad, nb_lignes: r.nb_lignes, nb_actions_visibles: r.nb_actions_visibles },
-      });
-    } else {
-      X.cas.push({ id: "X14-ACCOUNT/bureau-vers-bureau", statut: "BLOCKED_ENV", cause: `la reconnexion de p-rolle-fahrgemeinschaft dans le meme contexte a echoue : ${rc.grund}`, sortie: avantTout.sortie });
-    }
-  } finally {
-    // ⚠ NE PAS appeler fermerCompteS5 ici. Ce contexte porte maintenant la
-    // session de p-rolle-fahrgemeinschaft (c'est l'epreuve meme de X14), et
-    // fermerCompteS5 ecrirait cet etat dans le FICHIER de p-rolle-unterkunft :
-    // le prochain « ouvrir p-rolle-unterkunft » ouvrirait l'autre compte sans
-    // le dire. On ferme sans rien ecrire, et on retire les deux etats pour que
-    // chaque compte se reconnecte proprement par la porte.
-    await c.context.close().catch(() => {});
-    const { unlinkSync, existsSync } = await import("node:fs");
-    const { statePfad } = await import("../../../../../../scripts/v10/lauf4/ecran/konten.mjs");
-    const { SIM5_STATE_DIR } = await import("./comptes.mjs");
-    for (const k of COMPTES_S5) {
-      const f = statePfad(SIM5_STATE_DIR, k);
-      try { if (existsSync(f)) unlinkSync(f); } catch { /* deja parti */ }
-    }
-    R.X14.note_etats = "Les deux etats de session ont ete retires apres X14 : le contexte de l'epreuve portait la session du SECOND compte, et le reecrire sous le nom du premier aurait melange les deux. Chaque compte se reconnecte ensuite par la porte.";
-  }
-  console.log("X14 : " + X.cas.length + " cas mesures (etats de session retires ensuite)");
+  R.X14 = {
+    cas: [],
+    statut: "BLANC_NOMME",
+    cause: "repartage de comptes du 24.10 (d2, 17h51) : p-rolle-fahrgemeinschaft est passe a S5B. X14 exige une connexion successive aux DEUX comptes dans le MEME contexte navigateur ; je ne detiens plus que p-rolle-unterkunft et je ne me connecte pas au compte d'une autre ligne.",
+    a_reprendre_par: "coordination (jointe S5+S5B) ou ligne qui detient les deux comptes",
+  };
+  console.log("X14 : non joue (blanc nomme, repartage de comptes du 24.10)");
   sauver("X14");
 } catch (e) { R.X14.erreur = String(e && e.message || e); console.error("X14 interrompu : " + R.X14.erreur); sauver("X14 (interrompu)"); }
 
