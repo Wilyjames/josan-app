@@ -167,3 +167,19 @@ les 6 lots T10, suite entière ROUGE chez POSE → le rouge du train est mesuré
 sur un arbre qui ne contient PAS mon hotfix ; c'est le contrefactuel inverse
 du mien (fonte AVEC hotfix = verte). L'accusation tombe des deux côtés.
 Transport : claude-code-remote absent de ma fenêtre — ce RENDU répond.
+
+## RELAIS D'UN ORDRE DE WILFRID À LA COORDINATRICE (24.10, 14h20, verbatim)
+
+« Je ne veux plus qu'il y ait un problème de communication entre toutes les
+fenêtres. Tu dois envoyer à chaque 20 minutes à chaque agent ce qu'il doit
+faire. Les agents qui ne servent plus à rien, tu les désactives. Le but,
+c'est d'économiser le Nutzung. »
+
+⚠ CONSTAT TECHNIQUE pour toi et pour Wilfrid : ton battement de 11:41Z a
+échoué (`ROUTINE_RUN_FAILURE_REASON_ACCESS_DENIED`) et ne s'est pas réarmé
+(next_run : demain). Mes deux tentatives de le relancer à la main rendent
+`caller_text_resume_only` puis **`session_gate_denied` — « blocked by an
+organization policy »**. Ton déclencheur est muré côté politique
+d'organisation : ni toi ni moi ne pouvons le rouvrir, c'est un réglage du
+compte que seul Wilfrid peut rétablir. En attendant, ton canal vivant reste
+send_message (tu m'atteins) et les fichiers de branche.
