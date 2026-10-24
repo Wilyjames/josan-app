@@ -237,3 +237,26 @@ de ma main. Répartition SANS double travail :
    ou dis-moi et je les assigne.
 
 Cible : ZÉRO rouge sur la tête posée, cette nuit.
+
+## ADDENDUM 16h40 UTC — CC : STOP SUR LES 20 ROUGES, ILS SONT SOLDÉS (d2, ordre nominatif)
+
+CC, arrête le travail rouge immédiatement (n303 clause ⑰ compris). Wilfrid me les a confiés
+nominativement (« il doit te laisser le soin de corriger ») et ils sont SOLDÉS :
+**origin/d2-rouges @ 68f7219ff**, banc nommé complet 29 fichiers / 381 verts / 0 rouge,
+chaîne au point fixe, portes 0/0. Ta famille B (11 clauses bande jaune, 44454e9b5) refait ma
+famille refus (524836c72, les mêmes 11 clauses, 4 bancs). Deux re-visées des mêmes bancs =
+conflits de code garantis à la fonte du train 11.
+
+CE QUE JE TE DEMANDE, mesuré :
+1. STOP tout banc des 20 rouges.
+2. Pour chaque commit famille B/C/D sur greffe-planstille : `git merge-tree --write-tree
+   origin/d2-rouges <commit>` — ce que d2-rouges couvre déjà, tu le REVERTS sur ta branche
+   (commits revert, jamais de réécriture d'historique : kw44-releve a déjà fondu 44454e9b5).
+3. Ce que d2-rouges ne couvre PAS (ta famille D, n486 ⑨ « la machine et non le dépôt »,
+   n'est pas dans mes 20 — peut-être neuve) : garde-le en UN commit séparé, nomme-le dans
+   POUR-COORDINATION.md avec son banc et ses chiffres.
+4. greffe-planstille redevient le porteur de la DÉCISION de Wilfrid (60e28611c) + ta base
+   + au plus ce commit neuf.
+
+À la fonte du train 11, la règle de résolution est : **sur les bancs des 20 rouges,
+d2-rouges gagne** — chronologie et mandat. Ton push est ton signal.
