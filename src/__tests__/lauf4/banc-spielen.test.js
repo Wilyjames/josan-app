@@ -2056,7 +2056,7 @@ describe("LAUF 4 · banc · le logement sur le monde RÉEL, et sa quatrième por
     expect(r.args[0].unterkunftId).toBe(hausNomme("VT2609-U01 Mannheim").id);
   });
 
-  it("LA MESURE · les 28 gestes réels des quatre portes, sur le monde réel", async () => {
+  it("LA MESURE · les 30 gestes réels des quatre portes, sur le monde réel", async () => {
     const { argumenteBauen } = await import("../../../scripts/v10/lauf4/banc/aufrufer.mjs");
     const PORTES = ["unterkunftRepository.belegen", "unterkunftRepository.tagSetzen",
       "unterkunftRepository.zahlungErfassen", "unterkunft.problemMelden"];
@@ -2067,8 +2067,33 @@ describe("LAUF 4 · banc · le logement sur le monde RÉEL, et sa quatrième por
     // (maAnsichtSchreibrecht, le droit suit le FAIT viewAs). Le Drehbuch
     // porte son essai falscher-akteur (fait bascule, jouable au banc) et
     // declare son recht-entzogen INJOUABLE (la garde ne lit pas la
-    // matrice, rien a retirer) : le compte des jouables reste 28.
-    expect(miens).toHaveLength(28);
+    // matrice, rien a retirer) : le compte des jouables etait alors 28.
+    //
+    //  ----------------------------------------------------------------
+    //  RE-VISEE DU 24.10.2026 — 28 -> 30, PAR UN GAIN DE COUVERTURE.
+    //  Ce nombre est une GARDE DE FORME : il ne mesure pas un
+    //  comportement, il epingle un COMPTE, et un compte epingle se perime
+    //  des que le generateur produit plus. Le lot GS③ de d2 corrige
+    //  `kontrollen.mjs` sur deux points mesures : `ohne.RÜCKWEG.tor` est
+    //  l'INVERSE et non le geste, et l'annotation `@rueckweg` de la source
+    //  (`f.rueckweg`) est desormais LUE en plus de `ohne.RÜCKWEG` — elle ne
+    //  l'etait pas, donc les portes qui ne portent QUE l'annotation ne
+    //  recevaient AUCUN controle de retour.
+    //
+    //  DEUX de ces quatre portes etaient dans ce cas, et le Drehbuch porte
+    //  maintenant leur controle de retour (mesure, pas suppose) :
+    //    2026-11-28|unterkunft|ohne-r2|unterkunftRepository.belegen#kontrolle
+    //    2026-11-28|unterkunft|ohne-r2|unterkunftRepository.zahlungErfassen#kontrolle
+    //  Ce sont DEUX GESTES DE PLUS A JOUER, pas deux gestes de perdus : ces
+    //  deux portes n'avaient pas de retour verifie, elles en ont un. Baisser
+    //  ce nombre, ou le laisser rougir, rendrait la garde muette sur un
+    //  gain. Le reste de la clause — adaptateur, objet, injouables, monde —
+    //  n'est pas touche et juge les trente comme il jugeait les vingt-huit.
+    //
+    //  MESURE : 28 sur la base seule, 30 avec le lot GS③, les deux listes
+    //  comparees nom par nom ; l'ecart est exactement ces deux ids.
+    //  ----------------------------------------------------------------
+    expect(miens).toHaveLength(30);
     const compte = { adaptateur: 0, objet: 0, injouable: [], monde: [] };
     for (const g of miens) {
       const c = { tag: g.tag || "2026-11-28", geste: g,
@@ -2084,7 +2109,13 @@ describe("LAUF 4 · banc · le logement sur le monde RÉEL, et sa quatrième por
     // Aucun ne tombe plus dans le repli qui passe tout en un seul argument,
     // et AUCUN ne manque plus au monde : les maisons sont toutes là.
     expect(compte.objet).toBe(0);
-    expect(compte.adaptateur).toBe(28);
+    //  RE-VISEE DU 24.10.2026, MEME CAUSE : 28 -> 30, les deux controles de
+    //  retour que le lot GS③ fait naitre. Et c'est la MEILLEURE issue qu'on
+    //  pouvait lire ici : les deux neufs passent par l'ADAPTATEUR (aucun ne
+    //  tombe dans le repli a un seul argument, `compte.objet` reste 0) et
+    //  aucun ne manque au monde (`compte.monde` reste vide). Deux gestes de
+    //  plus, et pas un seul de plus a la peine.
+    expect(compte.adaptateur).toBe(30);
     expect(compte.monde).toEqual([]);
     // Les injouables sont ceux dont l'auteur n'a nommé ni la date ni le
     // montant : ce n'est pas au banc de les inventer. Toute autre valeur ici
