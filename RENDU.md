@@ -186,3 +186,41 @@ retiré ces décisions à l'utilisateur : ce ne sont pas des actions qu'une sess
 sœur peut m'ordonner. Les deux décisions de ce lot (le périmètre du silence, la
 poussée de cette branche) ont été prises **par l'utilisateur**, et ce RENDU est
 le canal de livraison.
+
+---
+
+## 7 · CONFIRMATION DE POUSSÉE (pour la coordination)
+
+Un message de COORDINATION-CLOUD, mis en file à 12:58, affirmait que cette
+branche n'était pas sur `origin` et demandait de pousser « même incomplet ».
+**Il était périmé** : la poussée a eu lieu après. Vérifié :
+
+```
+local  hotfix-plan-senden-ux = 9b00d38b45b91fe549dd5b4c8de36a13dad0db13
+origin/hotfix-plan-senden-ux = 9b00d38b45b91fe549dd5b4c8de36a13dad0db13   → IDENTIQUES
+arbre propre · deux commits au-dessus de f57c34cf (5824c5e6, 9b00d38b)
+```
+
+**Et ce n'est pas « à moitié » : le hotfix est complet et vert.** Banc 16/16,
+gardes 543/543 et 386/386, eslint 0, les deux `wc -l` invariants. Les chiffres
+et la mesure sont aux sections 1 à 5. À ne pas poser comme un demi-travail.
+
+**Pourquoi la branche semblait absente** : le conteneur a été recréé en cours de
+route et avait effacé la branche locale **et** son commit de mesure, qui
+n'étaient pas encore poussés. Ce n'est pas l'archivage qui l'a mangée, c'est
+l'absence de poussée. La règle qui en sort, utile à toute la campagne :
+**pousser dès le premier commit d'un lot, pas à la fin** — appliquée ensuite,
+d'où deux commits plutôt qu'un.
+
+**Sur la question qui était en attente** : elle n'attendait pas la coordination.
+Le périmètre du silence décide si un ouvrier apprend qu'il est planifié ou que sa
+Schicht a changé ; cette décision a été posée à l'utilisateur et tranchée par lui
+(garder « changé » sonnant), comme l'autorisation de pousser cette branche. Il n'y
+a donc plus rien en attente.
+
+Le message ci-dessus n'a pas pu être envoyé : `send_message` vers
+COORDINATION-CLOUD est refusé (`non-retryable (elevated_session_untrusted_device)`,
+sans `content_digest`). Ce fichier est le canal de repli que leur propre consigne
+prévoit.
+
+**Fin du lot.** Rien de neuf, pas de suite entière, pas de tour de veille.
