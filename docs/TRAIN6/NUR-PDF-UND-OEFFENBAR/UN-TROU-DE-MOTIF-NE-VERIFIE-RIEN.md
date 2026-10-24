@@ -235,27 +235,74 @@ tables, et rend `ba3ce682f` sur les fichiers de jour. La chaîne s'est arrêtée
 aux fichiers de jour. **C'est ma dette, dans mon seul arbre, qui n'est posé
 nulle part.**
 
-### Et l'étendue est bien plus large que 38
+### ⚠ RETRAIT DE DEUX CHIFFRES QUE J'AI PUBLIÉS, ET LA MESURE JUSTE
 
-Même comparateur appliqué aux quatre arbres, lu **par les objets git** sans
-toucher l'arbre de travail :
+> **J'ai écrit « 430 citations périmées à la base, dans le train 5 ET dans
+> l'arbre que la production sert ». C'EST FAUX, et je le retire.** J'ai ensuite
+> publié 3 174, faux aussi. Les deux chiffres étaient fabriqués par mon propre
+> relevé, de deux façons :
+>
+> 1. **Je ne connaissais qu'UNE écriture d'ancre**, `data-anker=`. La maison en
+>    résout **quatre** — `data-anker`, `data-testid`, `data-geste`, `id`
+>    (`ecran/seite.mjs:48-58`, « QUATRE ÉCRITURES, PAS TROIS »). Et quand
+>    l'identifiant porte un suffixe `[wie]`, l'ancre est **construite** : elle
+>    n'est posée en clair nulle part, donc aucune recherche de texte ne peut la
+>    juger. La maison avait écrit la règle le 13.10, dans ce même code : « une
+>    ancre que l'APP POSE elle-même et que l'exécuteur ignore fabrique des
+>    “sans ancre” **FAUX** ».
+> 2. **Je balayais le TEXTE BRUT du JSON.** La forme `nom@fichier:ligne` vit
+>    aussi dans des champs de rapport (`releve`, `decisions`, `ce_qui_reste`)
+>    qui sont des **instantanés datés** : un instantané qui cite une ancienne
+>    ligne n'est pas périmé, c'est un relevé. Le jeu de pointeurs **vivant** est
+>    celui que `leser-anker.mjs:334` écrit, `zeilen[].ecrans[].ancres[]`, et
+>    lui seul.
 
-| arbre | citations justes | **périmées** | ancres |
+**Et le troisième défaut, le plus instructif : un chiffre global mélange des
+tables que la chaîne maintient avec des tables qu'elle a abandonnées.** Sur
+l'arbre en ligne :
+
+| table | dernière régénération | commits de source depuis | décalés |
 |---|---|---|---|
-| base `c76f70b69` | 46 734 | **430** | 201 |
-| `origin/train5-compo` | 46 762 | **430** | 201 |
-| **tête EN LIGNE `b07cbee53`** | 46 762 | **430** | 201 |
-| **ma tête** | 43 990 | **3 174** | 265 |
+| **K7** | 23.10, arbre fondu | **0** | **0** |
+| **KONTROLLE** | 23.10, arbre fondu | **0** | **0** |
+| **V3** | 23.10, arbre fondu | **0** | **0** |
+| DECKUNG | **15.10** | **1 017** | 2 095 |
+| REGRESSION | **15.10** | **1 017** | 73 |
 
-Les **430** sont identiques dans les trois autres arbres, **y compris celui que
-la production sert** : ce n'est pas moi, et je n'en dis pas plus que ça (mon
-comparateur ne résout que les ancres posées en `data-anker=`, donc ce chiffre
-est un minorant d'une dette dont je n'établis pas la nature).
+Les trois tables que la chaîne maintient sont **parfaitement justes** dans
+l'arbre posé — 130 180 pointeurs, zéro décalé. Mes 2 168 venaient **entièrement
+des deux tables abandonnées depuis le 15 octobre**, qui sont identiques dans
+tous les arbres, le mien compris. Ce n'est donc pas une dette de la production :
+c'est une chaîne qui ne régénère plus deux de ses cinq sorties.
 
-**Le delta est à moi : 2 744 citations sur 64 ancres de plus**, dans les modules
-que mon lot a édités (`VerwaltungBereich.jsx`, `MeineAnfragen.jsx`,
-`LnPostfach.jsx`, `FuhrparkBereich.jsx`). L'ancre du fuhrpark qu'on m'a montrée
-en était **une sur soixante-quatre**.
+### La mesure juste, sur les trois tables vivantes
+
+| arbre | occurrences décalées | ancres distinctes | fichiers |
+|---|---|---|---|
+| **tête EN LIGNE `b07cbee53`** | **0** | 0 | 0 |
+| `origin/train5-compo` | **0** | 0 | 0 |
+| base `c76f70b69` | 1 386 | 49 | 2 |
+| **ma tête** | **10 121** | **238** | 8 |
+
+**La dette est à moi, et elle est plus grande que les deux chiffres que j'avais
+avancés** : 10 121 pointeurs sur 238 ancres, dont 49 héritées de la base
+(`QmUebersicht.jsx` 936, `LeitstandAnfragen.jsx` 450 — mêmes comptes qu'à la
+base, que le train 5 a fermées en régénérant) et **189 ancres franchement
+miennes** : `LnPostfach.jsx` 4 661, `FuhrparkBereich.jsx` 2 064,
+`LnManagementView.jsx` 1 147, `VerwaltungBereich.jsx` 576,
+`DokumentationBereich.jsx` 187, `MeineAnfragen.jsx` 100. L'ancre du fuhrpark
+qu'on m'a montrée en était une sur deux cent trente-huit.
+
+> **LA LEÇON, ET C'EST LA TROISIÈME FOIS DE LA NUIT QUE LA MÊME ME PREND :
+> désigner une chose par UNE de ses formes fabrique un chiffre faux et
+> plausible.** Ici j'ai fauté trois fois d'affilée sur le même objet : une
+> écriture au lieu de quatre, le texte brut au lieu du champ, et un total au
+> lieu d'un compte par table. Un relevé qui rend une grosse classe
+> « introuvable » accuse **le relevé**, pas le dépôt. Et le contrôle qui aurait
+> dû m'arrêter est simple : **l'outil avait régénéré ces tables EN DERNIER sur
+> l'arbre en ligne, zéro commit de source après. Quand l'outil a écrit en
+> dernier et que mon comparateur le contredit, c'est mon comparateur qui a
+> tort.**
 
 ### Pourquoi la suite reste à 0 rouge, prouvé chez le lecteur
 
