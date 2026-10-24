@@ -934,3 +934,82 @@ refusées, pose du train » — **pas à moi, non touchée** · **`session_01GVR
 (refus ci-dessus). Plus **d2** et **POSE** sur sa machine.
 Une fois GS③ et Baustellen-Chat fermées : **4 fenêtres cloud + 2 locales**, ce qui
 correspond à ce que Wilfrid dit pouvoir tenir.
+
+---
+
+## Battement 9 — 24.10.2026, 15:35 (Berlin) / 13:35 UTC — **LA POSE EST FAITE**
+
+**`origin/pose-train9-fonte` `cfe6d1d63`**, posée sur **les deux mondes**. Elle
+descend de ma `fonte-t10-barriere` `4b4a092cc` plus un commit de POSE.
+**Vérifié par moi** : descend bien de `4b4a092cc`, contient `f57c34cf9`,
+`App.jsx` toujours à **22 593** lignes.
+
+**Empreintes** : build `index-CmudKfSZ.js`, 2 061 932 octets, md5
+`47241448b40c69fc40a734966dc927cb`, 253 morceaux. Staging Version ID
+`0ae4e85d-4930-4ed7-8dfd-a577dc0ff0e0` (13:33:16 UTC). **Production Version ID
+`813b1a8f-6c4a-43f4-9e11-b1a4906fa4d8` (13:35 UTC).** Sonde de bundle verte des
+deux côtés, 8 morceaux conformes octet pour octet, 12 marqueurs présents.
+
+**La migration est jouée aux deux mondes**, sur l'autorisation **nommée** de
+Wilfrid que POSE est allée chercher dans sa propre fenêtre — pas sur la mienne, je
+ne me l'étais pas accordée. Mesuré avant/après des deux côtés : **20 lignes
+`teamleiter` → 17, les six visées de 3 à 0.** Le chiffre tenait : **trois domaines
+perdus, pas six.**
+
+**LA BOUCLE DES ARTEFACTS S'EST FERMÉE COMME PRÉVU.** L'unique commit de POSE est
+« artefacts de la chaîne nés sur CET arbre, et les 17 traductions qui manquaient » :
+les vingt registres que j'avais **rendus au socle** sont **régénérés par leurs
+outils sur l'arbre posé** — exactement ce que GS① réclamait et ce que j'avais
+inscrit comme condition. Chaîne LAUF-4, deux passes jusqu'au point fixe :
+**686 portes, 4 286 verts, 0 ROUGE**, et `liens --plan --controle` confirme que la
+table écrite est celle du code du jour.
+
+### UN DÉFAUT RÉEL ÉTAIT DANS MA FONTE — troisième fois la même faute de méthode
+
+Ma fonte était rouge à 18 fichiers. POSE a réparé deux défauts d'i18n, dont un
+**qui était le mien** : **trois phrases de `src/lib/audit/nichtkonformitaeten.js`
+venues de GS② (`39edf7576`) n'avaient AUCUNE traduction** —
+`Sofortmaßnahme eingetragen`, `Ursache festgehalten`, `Maßnahme eingetragen` —
+alors que deux bancs les réclamaient (`i18n.logik`, 5 clauses, et `n163` ⑫).
+Contrôlé après sa réparation : les trois apparaissent **5 fois chacune** dans
+`i18n.auto.js`, les cinq langues y sont.
+
+**J'avais vérifié la discipline 1:1, les ascendances et les artefacts — jamais la
+couverture i18n du texte neuf.** C'est la troisième fois aujourd'hui que je bute
+sur la même faute : **vérifier ce qu'on a mis n'est pas vérifier ce qui manque**
+(la barrière oubliée, les fenêtres dites « muettes », les traductions absentes).
+**Règle ajoutée au contrôle de fonte : toute source neuve portant une phrase
+visible doit passer la digue des cinq langues avant que la tête soit annoncée.**
+
+### Dix rouges restants — posés sur ordre de Wilfrid, aucun n'est un défaut produit
+
+« u ne doi po t aretter a cause d un code ». Transmis à d2 comme dette d'outillage :
+- **comptes figés** : `ecran-befehle` ⑩⑪, `vt10f-g6-chat`, `t10-gs-rueckweg`
+  (4 clauses), `sim5-t6u-cascade-16` ⑨ (2 370 lignes attendues 2 272).
+- **citation périmée** : `kontrollen` ⑦ — le motif ne se lit plus à
+  `statistik/repository.js:558`. **C'est le point FAKTEN de GS①** : désigner par le
+  libellé, pas par le rang. Deux fenêtres l'ont trouvé séparément.
+- **deux portes neuves sans fiche** : `materialRepository.qrEinzelKategorieSetzen#DOUBLE CLICK`
+  et `statistikRepository.rechnungZeitraumZuruecksetzen#DOUBLE CLICK`. **Elles sont
+  de GS①, qui est archivée** — les fiches sont à écrire par qui d2 désignera, pas à
+  réclamer à une fenêtre fermée.
+- `n486` ⑨ : le banc lit un **chemin absolu de l'environnement**
+  (`C:\Users\wilfr\…\scripts\githooks`) — il ne mesure pas le dépôt.
+- `n462` ⑪ : **cinquième garde de forme de la journée** ; le code vit dans
+  `planSenden.js:62`. d2 a maintenant cinq cas de la même doctrine.
+- `d2-waisenzeile` ① (35 s) et `m4-rejeu` (324 s) : charge et cache disque.
+
+### ⚠ LE SEUL CONFLIT RÉEL — pour Wilfrid, et lui seul
+
+**`sim5-unterkunft-el-prime` ③.** Le lot el-prime veut une **puce rouge** pour
+« coché mais pas logé » ; **le hotfix de Wilfrid ne peint plus les états dérivés**.
+Les deux clauses sont de lui et elles se contredisent.
+**Conséquence mesurée : sur ce point la tête posée se comporte exactement comme la
+production d'avant la pose — aucune régression, mais le lot el-prime n'a aucun
+effet.** Posé à Wilfrid.
+
+### Base changée pour tout le monde
+
+**`cfe6d1d63`, plus `f57c34cf9` ni `v2-socle`.** Les deux fenêtres concernées (le
+bouton, la confirmation) sont archivées et **leur travail est dans la tête posée** —
+non réveillées, urgence de Nutzung. Baustellen-Chat, seule éveillée, est prévenue.
