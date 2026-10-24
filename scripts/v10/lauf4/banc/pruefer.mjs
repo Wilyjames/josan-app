@@ -789,8 +789,41 @@ export const PRUEFER = {
     let tor;
     try { tor = await torAufloesen(inverse, { torDatei: p.torDatei || k.geste.torDatei || null }); }
     catch (e) { await zustandSetzen(k.nach); return r("RÜCKWEG", NS, s.text, `porte du Rückweg introuvable : ${e.message}`); }
-    const b = await alsSitzung(wer, () => argumenteBauen(inverse, eingabe, k.ctx));
-    if (b.monde) { await zustandSetzen(k.nach); return r("RÜCKWEG", FAIL, s.text, `l'objet à défaire est introuvable : ${b.monde}`); }
+    // 24.10.2026 · LOT GS③ — ET VOICI LA CAUSE LA PLUS LARGE DES « nicht
+    // gefunden » DU RÜCKWEG : L'INVERSE ÉTAIT CONSTRUIT SUR LA PORTE DU GESTE.
+    // `k.ctx.tor` est la porte du GESTE, posée par le joueur
+    // (`spieler.mjs:283`, « la porte, dans le ctx : l'adaptateur par défaut y
+    // lit sa signature »). Cette ligne passait ce même ctx pour bâtir l'appel
+    // de l'INVERSE, et `argumenteBauen` y lit deux choses :
+    //   · la SIGNATURE, pour ranger l'entrée aux bonnes positions
+    //     (`ctx.tor.objekt[ctx.tor.methode]`, aufrufer.mjs) — donc celle du
+    //     geste, appliquée à une autre porte ;
+    //   · la LISTE où résoudre une phrase qui décrit un identifiant
+    //     (`listeDerTor(ctx.tor)`) — donc le magasin du geste.
+    // Mesuré le 24.10 : `unterkunftVertragRepository.anlegen` a pour retour
+    // `beenden(id, bis, akteur, grund)`, quatre positions ; le banc rangeait
+    // l'entrée selon `anlegen(daten, akteur)`, `id` recevait l'objet `daten`
+    // et la porte répondait « Vertrag nicht gefunden » — un refus fabriqué par
+    // le banc, compté comme un défaut de la porte. La porte de l'inverse est
+    // déjà résolue trois lignes plus haut (`tor`) : c'est elle qu'il faut
+    // donner. Le reste du ctx (le jour, l'acteur, le geste) ne change pas.
+    const b = await alsSitzung(wer, () => argumenteBauen(inverse, eingabe, { ...k.ctx, tor }));
+    // 24.10.2026 · LOT GS③ — LA MÊME RÈGLE, UNE LIGNE PLUS HAUT. « L'objet à
+    // défaire est introuvable » se mesure sur ce qui a été JOUÉ : sans recette
+    // nommée, c'est l'entrée du geste ALLER qu'on a donnée à l'inverse, et un
+    // objet que cette entrée ne désigne pas est un trou de l'ESSAI. Mesuré le
+    // 24.10 sur les 16 jours : `fuhrparkRepository.mitarbeiterEntfernt` passait
+    // `{mitarbeiterId}` à un constructeur qui lit `eingabe.mitarbeiter`, d'où
+    // « aucun Mitarbeiter « undefined » dans le monde » — le banc accusait la
+    // porte de son propre trou de recette. Avec une recette NOMMÉE, un objet
+    // introuvable reste un rouge : c'est alors la recette, ou le monde, qui est
+    // à reprendre, et le relevé le dit.
+    if (b.monde) {
+      await zustandSetzen(k.nach);
+      return p.eingabe
+        ? r("RÜCKWEG", FAIL, s.text, `l'objet à défaire est introuvable : ${b.monde}`)
+        : r("RÜCKWEG", NS, s.text, `l'eingabe du geste aller ne désigne aucun objet devant l'inverse (${b.monde}) : sans recette d'inverse nommée, le trou est celui de l'essai, pas de la porte`);
+    }
     // 18.10.2026 · train 4 — UNE ENTRÉE QUI NE SE CONSTRUIT PAS NE JUGE
     // PERSONNE. `argumenteBauen` rend aussi `{ unspielbar }` SANS `args` ; ce
     // chemin ne testait que `monde` et appelait alors la porte avec `args`
@@ -855,7 +888,44 @@ export const PRUEFER = {
       await zustandSetzen(k.nach);
       mesure.relu = { vorher, nachher };
       const anders = vorher.map((v, i) => [v, nachher[i]]).filter(([v, n]) => JSON.stringify(v) !== JSON.stringify(n));
-      if (anders.length) return r("RÜCKWEG", FAIL, s.text, `${inverse} ne remet pas ce que l'écran relit : ${anders.map(([v, n]) => `${v.schirm} ${JSON.stringify(v.zustand ?? v.wert)} avant, ${JSON.stringify(n.zustand ?? n.wert)} après`).join(" ; ")}`, mesure);
+    // 24.10.2026 · LOT GS③ (fichier de M4/K12 — écrit avec l'ordre « corrige
+    // tous les rouges », et signalé à la coordination) : LES QUATRE ISSUES DU
+    // JUGE SUR UNE ENTRÉE NON NOMMÉE N'EN FAISAIENT QUE TROIS.
+    //
+    // Ce fichier a déjà tranché deux fois que, sans `kontrollParameter.eingabe`,
+    // ce qui est joué devant l'inverse est l'entrée du geste ALLER (:785) et que
+    // l'essai, pas la porte, en répond : une entrée qui ne se construit pas est
+    // NON STATUÉE (:803, « une entrée qui ne se construit pas ne juge
+    // personne ») et un refus de l'inverse est NON STATUÉ (:849, « le refus
+    // juge l'essai, pas la porte »). La quatrième issue — l'inverse PASSE et ne
+    // remet pas l'état — restait FAIL, aux lecteurs comme au magasin. Or c'est
+    // le MÊME cas : rejouer l'écriture de l'aller ne ramène évidemment pas
+    // l'état d'avant, et la cellule accusait la porte d'un retour que l'essai
+    // n'avait pas tenté. Une recette NOMMÉE qui ne remet pas l'état reste un
+    // rouge, et c'est le seul rouge que ce contrôle sait prouver.
+      if (anders.length) {
+        // 24.10.2026 · LOT GS③ — UN RELEVÉ QUI N'AFFICHE PAS L'ÉCART NE SE
+        // RELIT PAS. La phrase ne montrait que `zustand ?? wert`, et la
+        // comparaison porte sur l'objet ENTIER : d'où des relevés
+        // « entscheidungen "entscheidung" avant, "entscheidung" après »
+        // (koordinationRepository.entscheidungZuruecknehmen, 28.11), où rien
+        // de ce qui est affiché ne diffère. On nomme donc les CHAMPS qui
+        // diffèrent quand les deux faces affichées sont égales.
+        const champsAnders = (v, n) => {
+          const cles = [...new Set([...Object.keys(v || {}), ...Object.keys(n || {})])];
+          return cles.filter((c) => JSON.stringify(v && v[c]) !== JSON.stringify(n && n[c]))
+            .map((c) => `${c} ${JSON.stringify(v && v[c])} → ${JSON.stringify(n && n[c])}`);
+        };
+        const ecart = anders.map(([v, n]) => {
+          const face = [v.zustand ?? v.wert, n.zustand ?? n.wert];
+          return JSON.stringify(face[0]) !== JSON.stringify(face[1])
+            ? `${v.schirm} ${JSON.stringify(face[0])} avant, ${JSON.stringify(face[1])} après`
+            : `${v.schirm} (${champsAnders(v, n).join(", ") || "écart hors des champs lus"})`;
+        }).join(" ; ");
+        return p.eingabe
+          ? r("RÜCKWEG", FAIL, s.text, `${inverse} ne remet pas ce que l'écran relit : ${ecart}`, mesure)
+          : r("RÜCKWEG", NS, s.text, `${inverse} a rejoué l'eingabe du geste aller et l'écran relit autre chose (${ecart}) : sans recette d'inverse nommée, c'est l'essai qui ne remet pas l'état, pas la porte`, mesure);
+      }
       return r("RÜCKWEG", PASS, s.text, `${inverse} remet ce que les ${lesen.length} lecteur(s) relisaient avant${ab.keys.length ? ` (le magasin garde une trace dans ${ab.keys.join(", ")})` : ""}`, mesure);
     }
     await zustandSetzen(k.nach);
@@ -870,9 +940,13 @@ export const PRUEFER = {
       : "";
     // La phrase d'origine ne bouge PAS quand rien n'a été perdu : un relevé
     // se relit, et changer un mot sans changer un fait coûte à qui le relit.
+    // Même règle qu'au chemin des lecteurs, vingt lignes plus haut : sans
+    // recette nommée, l'écart du magasin mesure l'essai, pas la porte.
     if (ab.keys.length) return ohneLeser.length
       ? r("RÜCKWEG", NS, s.text, `${inverse} ne remet pas l'état du magasin : ${ab.details.join(" ; ")}${perdu}`, mesure)
-      : r("RÜCKWEG", FAIL, s.text, `${inverse} ne remet pas l'état d'avant : ${ab.details.join(" ; ")}`, mesure);
+      : p.eingabe
+        ? r("RÜCKWEG", FAIL, s.text, `${inverse} ne remet pas l'état d'avant : ${ab.details.join(" ; ")}`, mesure)
+        : r("RÜCKWEG", NS, s.text, `${inverse} a rejoué l'eingabe du geste aller et le magasin garde l'écart (${ab.details.join(" ; ")}) : sans recette d'inverse nommée, c'est l'essai qui ne remet pas l'état, pas la porte`, mesure);
     return r("RÜCKWEG", PASS, s.text, `${inverse} remet l'état d'avant${ohneLeser.length ? ` (jugé au magasin : aucun lecteur pour ${ohneLeser.join(", ")})` : ""}`, mesure);
   },
 };

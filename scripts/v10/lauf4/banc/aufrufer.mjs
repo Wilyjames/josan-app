@@ -1990,17 +1990,129 @@ export const AUFRUFER = {
   //    la carte du parc l'affiche ; la porte veut son id
   //    (fuhrpark/repository.js:296, « Fahrzeug nicht gefunden »).
   "fuhrparkRepository.zuordnen": async (eingabe, ctx) => {
-    const f = await fahrzeugFinden(eingabe.fahrzeug);
-    if (f.monde) return f;
-    const ma = eingabe.mitarbeiter ? maVon(eingabe.mitarbeiter) : null;
-    if (!ma) return { monde: `aucun Mitarbeiter « ${eingabe.mitarbeiter} » dans le monde` };
+    // 24.10.2026 · LOT GS③ — ET IL LIT AUSSI `fahrzeugId` / `mitarbeiterId`.
+    // Ce constructeur ne regardait que `eingabe.fahrzeug` et
+    // `eingabe.mitarbeiter` (les mots de l'écran). Joué comme INVERSE d'un
+    // Rückweg, il recevait l'eingabe du geste aller — qui nomme les mêmes
+    // choses par leur identifiant — et rendait « aucun Mitarbeiter
+    // « undefined » dans le monde » (`fuhrparkRepository.mitarbeiterEntfernt`,
+    // 26.11) : le banc accusait la porte de ce que son propre constructeur
+    // n'avait pas lu. Les deux écritures nomment le même objet.
+    const f = await fahrzeugFinden(eingabe.fahrzeug ?? eingabe.fahrzeugId ?? eingabe.kennzeichen);
+    // 24.10.2026 · LOT GS③ — ET `unspielbar` SE REND AUSSI. `fahrzeugFinden`
+    // a DEUX sorties sans véhicule : `monde` (le parc ne le porte pas) et
+    // `unspielbar` (le geste ne le nomme pas, l.229). Cette ligne ne testait
+    // que la première, et `f.f.id` levait trois lignes plus bas — un
+    // « Cannot read properties of undefined » que le banc comptait comme
+    // « l'essai a levé ». Le trou était latent : il ne s'ouvrait que si un
+    // Mitarbeiter était trouvé ALORS QU'aucun véhicule ne l'était, et c'est
+    // exactement ce que le Rückweg de `fuhrparkRepository.mitarbeiterEntfernt`
+    // produit (son entrée nomme m15 et aucun véhicule, m15 n'en tenant aucun).
+    if (f.monde || f.unspielbar) return f;
+    const quiMA = eingabe.mitarbeiter ?? eingabe.mitarbeiterId ?? eingabe.mitarbeiterName ?? eingabe.maId;
+    const ma = quiMA ? maVon(quiMA) : null;
+    if (!ma) return { monde: `aucun Mitarbeiter « ${quiMA === undefined ? "undefined" : quiMA} » dans le monde` };
     return { args: [{ fahrzeugId: f.f.id, mitarbeiterId: ma.id, mitarbeiterName: ma.name,
       akteur: ctx.akteur.name, rolle: ctx.akteur.drole }],
       objekt: { fahrzeugId: f.f.id, maId: ma.id } };
   },
+  // 24.10.2026 · LOT GS③ — L'INVERSE DE `zuordnungPeriodeSpeichern` N'AVAIT
+  // AUCUN CONSTRUCTEUR, et le repli ne pouvait pas en tenir lieu : `listeDerTor`
+  // rend le plus long tableau de `uebersicht()`, donc un VÉHICULE ou une
+  // période selon lequel est le plus long ce jour-là. La fiche du lot K4 écrit
+  // la recette qu'elle attendait mot pour mot : « l'id de la période ouverte de
+  // m08 sur vt2609-fz-03 ». L'identifiant de la période ne naît qu'à
+  // l'exécution (`rid()`, fuhrpark/repository.js) : il se retrouve par ce qui
+  // le désigne — l'homme, le véhicule, et le fait qu'elle soit OUVERTE (`bis`
+  // vide). La porte DÉTRUIT la preuve de qui a conduit (repository.js:502) et
+  // exige donc un motif : sans motif nommé, on ne lui en invente pas un.
+  // 24.10.2026 · LOT GS③ — `freigeben(id, belegungId, bis, akteur)` PREND
+  // QUATRE ARGUMENTS POSITIONNELS (unterkunft/repository.js:661) et n'avait
+  // aucun constructeur : le repli lui passait un objet, `belegungId` arrivait
+  // undefined et la porte répondait « Belegung nicht gefunden » — un refus
+  // fabriqué par le banc, compté contre `unterkunftRepository.belegen` au
+  // Rückweg. La Belegung se retrouve par ce que la phrase nomme (l'homme), dans
+  // les Belegungen de la maison que le geste désigne.
+  "unterkunftRepository.freigeben": async (eingabe, ctx) => {
+    const e = eingabe || {};
+    const h = await hausDes(e, "Unterkunft");
+    if (h.monde || h.unspielbar) return h;
+    const belegungen = Array.isArray(h.u.belegungen) ? h.u.belegungen : [];
+    const brut = e.belegungId;
+    const phrase = beschreibungVon(brut);
+    let id = !phrase && typeof brut === "string" && brut.trim() ? brut.trim() : null;
+    let aufgeloest = h.aufgeloest || null;
+    if (!id) {
+      if (!belegungen.length) return { monde: `Unterkunft : « ${h.u.name} » ne porte aucune Belegung à libérer` };
+      const satz = phrase ? satzWaehlen(belegungen, phrase, "belegungId") : belegungen[belegungen.length - 1];
+      if (!satz || !satz.id) return { monde: `Unterkunft : aucune Belegung de « ${h.u.name} » ne répond à « ${String(phrase || brut).slice(0, 70)} » (${belegungen.length} en tout)` };
+      id = satz.id;
+      aufgeloest = [aufgeloest, `la phrase désigne une Belegung parmi les ${belegungen.length} de « ${h.u.name} »`].filter(Boolean).join(" ; ");
+    }
+    return { args: [h.u.id, id, e.bis || null, e.akteur || (ctx.akteur && ctx.akteur.name) || null],
+      objekt: { id: h.u.id, belegungId: id }, ...(aufgeloest ? { aufgeloest } : {}) };
+  },
+  // 24.10.2026 · LOT GS③ — LA REPRISE D'UN REFUS SE DÉSIGNE PAR SON `lfd`, et
+  // le `lfd` porte l'HEURE que seul le refus connaît (koordination/repository
+  // .js:1840, « Vertagung nicht gefunden »). La fiche l'écrit donc avec un trou
+  // (« material_nicht_bereit:VT2609-B04|abgelehnt|<zeit rendue par le refus> »)
+  // que rien ne remplissait : `lfd` n'est pas un champ d'identifiant, donc
+  // `beschreibungenAufloesen` ne le regardait même pas. On apparie sur la part
+  // CERTAINE du `lfd` — tout ce qui précède le trou — et on préfère une reprise
+  // encore ouverte, puisque c'est elle que le geste veut reprendre.
+  "koordinationRepository.entscheidungAufschubZuruecknehmen": async (eingabe, ctx) => {
+    const e = eingabe || {};
+    const grund = String(e.grund ?? "").trim();
+    const wer = e.wer || (ctx.akteur && ctx.akteur.name) || null;
+    const brut = String(e.lfd ?? "").trim();
+    if (!brut) return { unspielbar: "Koordination : le geste ne nomme pas le `lfd` de la Vertagung à reprendre" };
+    if (!/[<{]/.test(brut)) return { args: [{ lfd: brut, grund, wer }], objekt: { lfd: brut } };
+    const prefixe = brut.slice(0, brut.search(/[<{]/));
+    let liste = [];
+    try {
+      const u = await koordinationRepository.uebersicht({ drole: (ctx.akteur && ctx.akteur.drole) || "master" });
+      liste = Array.isArray(u.entscheidungAufschuebe) ? u.entscheidungAufschuebe : [];
+    } catch (err) { return { monde: `Koordination : les Vertagungen ne se lisent pas (${err.message})` }; }
+    const cand = liste.filter((x) => x && String(x.lfd || "").startsWith(prefixe));
+    const vivant = cand.filter((x) => x.zurueckgezogen !== true);
+    const choisi = (vivant.length ? vivant : cand)[(vivant.length ? vivant : cand).length - 1];
+    if (!choisi) return { monde: `Koordination : aucune Vertagung dont le lfd commence par « ${prefixe} » (${liste.length} au registre)` };
+    return { args: [{ lfd: choisi.lfd, grund, wer }], objekt: { lfd: choisi.lfd },
+      aufgeloest: `le lfd est complété par le registre : ${cand.length} candidate(s) sur ${prefixe}, ${vivant.length} encore ouverte(s)` };
+  },
+  "fuhrparkRepository.zuordnungPeriodeLoeschen": async (eingabe, ctx) => {
+    const e = eingabe || {};
+    const grund = String(e.grund ?? "").trim();
+    if (!grund) return { unspielbar: "Fuhrpark : la porte détruit la preuve de qui a conduit et exige un motif (repository.js:516) ; le geste n'en nomme aucun, et le banc n'en invente pas un" };
+    const rolle = e.rolle || (ctx.akteur && ctx.akteur.drole) || null;
+    const phrase = beschreibungVon(e.id);
+    let id = !phrase && typeof e.id === "string" && e.id.trim() ? e.id.trim() : null;
+    let aufgeloest = null;
+    if (!id) {
+      if (!phrase) return { unspielbar: "Fuhrpark : le geste ne nomme pas la période à retirer (ni identifiant, ni phrase qui la désigne)" };
+      let zuordnungen = [];
+      try { ({ zuordnungen = [] } = await fuhrparkRepository.uebersicht()); }
+      catch (err) { return { monde: `Fuhrpark : l'historique des périodes ne se lit pas (${err.message})` }; }
+      const h = hinweise(phrase);
+      const fz = (phrase.match(/vt2609-fz-\d+/i) || [])[0];
+      const offen = /\bouvert|\boffen|\blaufend/i.test(phrase);
+      const cand = zuordnungen.filter((z) => z && typeof z === "object"
+        && (!h.maId || String(z.mitarbeiterId || "").toLowerCase() === h.maId)
+        && (!fz || String(z.fahrzeugId || "").toLowerCase() === fz.toLowerCase())
+        && (!offen || !String(z.bis || "").trim()));
+      if (!cand.length) {
+        return { monde: `Fuhrpark : aucune période${h.maId ? ` de ${h.maId}` : ""}${fz ? ` sur ${fz}` : ""}${offen ? " et ouverte" : ""} dans l'historique (${zuordnungen.length} en tout)` };
+      }
+      const choisi = cand[cand.length - 1];
+      id = choisi.id;
+      aufgeloest = `la phrase désigne la période ${h.maId ? `de ${h.maId} ` : ""}${fz ? `sur ${fz} ` : ""}${offen ? "ouverte " : ""}: ${cand.length} candidate(s) sur ${zuordnungen.length}, la dernière retenue`;
+    }
+    return { args: [{ id, rolle, grund }], objekt: { id }, ...(aufgeloest ? { aufgeloest } : {}) };
+  },
   "fuhrparkRepository.protokollAnlegen": async (eingabe, ctx) => {
     const f = await fahrzeugFinden(eingabe.fahrzeug);
-    if (f.monde) return f;
+    // Même trou latent qu'à `zuordnen` ci-dessus, même remède.
+    if (f.monde || f.unspielbar) return f;
     const ma = eingabe.mitarbeiter ? maVon(eingabe.mitarbeiter) : null;
     if (!ma) return { monde: `aucun Mitarbeiter « ${eingabe.mitarbeiter} » dans le monde` };
     // Le relevé du compteur est un CHIFFRE, lu sur le tableau de bord
@@ -2806,7 +2918,22 @@ function sammlungAus(liste, feld) {
 //  AUTRE Belegung » (deux gestes voisins du 27.11) restent indiscernables —
 //  les distinguer demanderait de se souvenir du choix précédent. Ces deux-là
 //  sont NON MESURÉS, ni verts ni rouges.
-function satzWaehlen(liste, phrase, feld = "id") {
+// 24.10.2026 · LOT GS③ (fichier de K2 — écrit avec l'ordre « corrige tous les
+// rouges », et signalé à la coordination) : UNE MAISON SE DÉSIGNE AUSSI PAR
+// L'IDENTIFIANT QU'ELLE PORTE, PAS SEULEMENT PAR SON NOM.
+// `hausKarte` existe trente lignes plus haut et traduit déjà la clef du cahier
+// (« vt2609-uk-03 ») vers l'identifiant réel du monde ; `passt` ne s'en servait
+// pas. Il comparait un NOM de maison à `wirt.name`, `x.unterkunft`, `x.haus` —
+// trois champs qu'un CONTRAT ne porte pas : un Vertrag porte `unterkunftId` et
+// `partner` (unterkunft/repository.js:1356-1357). La seule chose que `passt`
+// savait lire sur lui était son `betrag`, qui CHANGE entre les deux jambes d'un
+// Rückweg par construction — d'où le relevé du 24.10 :
+// « vertraege[1].betrag : 1000 → 700 » là où le contrat posé par `anlegen`
+// porte 700. Le banc jugeait la porte sur le mauvais contrat.
+// La carte est passée en argument parce que `satzWaehlen` est synchrone et que
+// `hausKarte` lit le monde : c'est l'appelant (`beschreibungenAufloesen`, déjà
+// asynchrone) qui l'éveille, et seulement quand la phrase porte une clef.
+function satzWaehlen(liste, phrase, feld = "id", karte = null) {
   const h = hinweise(phrase);
   const sous = sammlungAus(liste, feld);
   const paires = sous ? sous.paires : (liste || []).map((satz) => ({ satz, wirt: null }));
@@ -2815,6 +2942,25 @@ function satzWaehlen(liste, phrase, feld = "id") {
   const passt = ({ satz: x, wirt }) => {
     if (!x || typeof x !== "object") return false;
     if (h.maId) {
+      // 24.10.2026 · LOT GS③ — ESSAI RETIRÉ APRÈS MESURE, relevé gardé.
+      // Une Fahrgemeinschaft ne porte ni `maId` ni `mitarbeiterId` : elle porte
+      // `fahrerId` et `mitfahrer: [{ maId, name }]`
+      // (fahrgemeinschaft/repository.js:141 et :298). L'indice d'homme est donc
+      // INERTE sur elle, et les phrases écrites exprès pour la désigner
+      // (« … du 2026-11-30 (m13 + m12) ») tombent sur « le dernier des
+      // candidats ». J'ai ajouté ces champs ; rejoué sur les 16 jours, cela a
+      // rendu INJOUABLES vingt-cinq gestes de la famille `fahrgemeinschaft`
+      // (empfangBestaetigen, empfangZurueckziehen, mitfahrtAbsagen,
+      // ablehnungAufheben, statusSetzen, bestaetigungAufheben, einsteigen) pour
+      // ZÉRO cellule gagnée : quand l'homme nommé n'est passager d'AUCUN
+      // candidat, tous sont écartés, `satzWaehlen` rend `null`, et le geste
+      // meurt AVANT l'adaptateur de la porte — or `empfangBestaetigen` a un
+      // adaptateur écrit exprès pour cette phrase, qui la résout par la DATE et
+      // le CHANTIER. Le filtre juste tuait donc le résolveur juste.
+      // CE QU'IL FAUDRAIT, et ce n'est pas un champ de plus : que `satzWaehlen`
+      // puisse rendre « je ne sais pas choisir » SANS tuer le geste, pour que
+      // l'adaptateur de la porte ait sa chance. C'est une couture de
+      // `argumenteBauen`, à mesurer par K2 — pas un ajout de dix caractères.
       const champs = [x.mitarbeiterId, x.maId, x.person, x.personId];
       if (repond(champs) && !champs.some((v) => String(v || "").toLowerCase() === h.maId)) return false;
     }
@@ -2841,7 +2987,28 @@ function satzWaehlen(liste, phrase, feld = "id") {
     // La maison : sur l'enregistrement, ou sur son hôte. La clef du cahier
     // passe par la DÉCLARATION du monde, jamais par un identifiant.
     if (h.hausClef || h.hausName) {
+      // D'abord par l'identifiant, quand l'enregistrement le porte : c'est
+      // exact, là où la comparaison de noms est une ressemblance.
+      const vraie = h.hausClef && karte && karte.get(h.hausClef);
+      if (vraie) {
+        const ids = [x.unterkunftId, x.hausId, wirt && wirt.id];
+        if (repond(ids) && !ids.some((v) => !vide(v) && String(v) === String(vraie.id))) return false;
+      }
       const attendu = (h.hausClef && SCHLUESSEL_HAUS.get(h.hausClef)) || h.hausName || null;
+      // 24.10.2026 · LOT GS③ — ESSAI RETIRÉ APRÈS MESURE, et le relevé reste
+      // écrit ici pour que personne ne le retente en croyant l'inventer.
+      // J'ai ajouté `x.name` à cette liste quand il nomme lui-même une maison,
+      // en croyant que c'était la cause d'une suppression de maison du 26.11.
+      // DEUX CHOSES L'ONT DÉMENTI. ① Le geste qui supprime VT2609-U01 Mannheim
+      // à 13:07 ce jour-là est un geste de COUVERTURE D'ÉCRAN qui porte la clef
+      // EN CLAIR (`id: "vt2609-uk-01"`) : aucune phrase à résoudre, donc aucun
+      // rapport avec `passt` — j'avais lu la FICHE de la porte au lieu de la
+      // PREUVE du geste, et la fiche nomme une autre maison que le geste.
+      // ② Rejoué sur les 16 jours, l'ajout n'a rien gagné et a fait monter les
+      // gestes qui « décrivent leur donnée sans que le magasin la rende »
+      // (315 au socle → 349), parce qu'un enregistrement écarté fait rendre
+      // `null` à `satzWaehlen` et tue le geste AVANT l'adaptateur qui, lui,
+      // savait le résoudre. Un correctif sans gain mesuré ne se garde pas.
       const champs = [wirt && wirt.name, x.unterkunft, x.haus];
       if (attendu && repond(champs)) {
         const a = attendu.toLowerCase();
@@ -2883,12 +3050,16 @@ export async function beschreibungenAufloesen(eingabe, ctx) {
   const e = eingabe || {};
   const aufgeloest = []; const offen = [];
   let liste = null; let gelesen = false;
+  let karte = null; let karteGelesen = false;
   const sortie = { ...e };
   for (const [k, v] of Object.entries(e)) {
     const phrase = beschreibungVon(v);
     if (!phrase || !istIdFeld(k)) continue;
     if (!gelesen) { liste = await listeDerTor(ctx && ctx.tor); gelesen = true; }
-    const satz = liste && liste.length ? satzWaehlen(liste, phrase, k) : null;
+    // La carte des maisons ne se lit que si la phrase nomme une clef : une
+    // lecture du parc par geste serait payée par tous pour servir 138 d'entre eux.
+    if (!karteGelesen && /vt2609-uk-\d/i.test(phrase)) { karte = await hausKarte(); karteGelesen = true; }
+    const satz = liste && liste.length ? satzWaehlen(liste, phrase, k, karte) : null;
     const id = satz && (satz.id ?? satz.key ?? satz.sid);
     if (id == null) { offen.push({ feld: k, phrase }); continue; }
     sortie[k] = id;
