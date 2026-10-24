@@ -4,6 +4,113 @@
 (Le canal `send_message` est refusé pour cette session : `elevated_session_untrusted_device`,
 non ré-essayable, sur `session_0191VVw41w8MN1WPX7jXawsh` comme sur `@parent`. D'où ce fichier.)
 
+## RÉPARATION DU ROUGE DE VÉRIFICATION — 24.10.2026
+
+La vérificatrice avait **raison**, sur le fond et sur la méthode. Je l'avais écrit en toutes
+lettres dans ce fichier : « aucun geste de mutation offert ». C'était **faux pour trois gestes**.
+`onAktion={handleAktion}` partait sans condition, et `handleAktion` ne gardait que `nav` et
+`antworten` : `bestaetigen`, `ablehnen` et `snooze` → `erinnern` appelaient leurs portes sans
+regarder `quittiert`. Et ma clause ⑤ mesurait que `postfach.js` n'a pas de porte d'écriture —
+vrai, mais ce n'était pas le chemin d'écriture. **Leçon K12** : une garde qui mesure ce qui
+n'était pas en doute.
+
+Ce que ça coûtait pour de vrai, et pourquoi c'était le pire des cinq chemins : aucune de ces
+portes ne vérifie le destinataire. `erinnern` déplace `deadline` **par id seul** dans le sidecar
+PARTAGÉ, remet `gelesen_am` à null, **fabrique** `state:notifstatus[dispo:master][<id d'autrui>]`,
+et écrit une ligne de Verlauf `notification_erinnerung` qui **nomme l'Administrator** — l'inverse
+exact de la décision du 24.10 citée en tête du module.
+
+### Les deux moitiés, livrées
+
+**(a) La barrière d'écriture** — `src/modules/notifications/components/NotificationBell.jsx`,
+`if (!quittiert) return;` dans `handleAktion`, **après** la branche `nav` et **avant** les trois
+branches qui écrivent. `nav` reste : ouvrir un écran est une lecture. Elle couvre aussi le
+bouton `antworten` mort (l.179) et — effet de bord assumé — la même faille en **vue empruntée**
+(`maAnsichtLesequittung → {quittiert:false}`), où un Master pouvait déjà accuser une Schicht à la
+place d'un salarié. C'est l'intention documentée du n°302 (« on navigue, on n'accuse rien »), et
+aucun banc ne s'y oppose : la suite notifications complète est verte.
+
+**(b) On n'offre pas ce qu'on interdit** — j'ai tranché le comment en deux lignes de données
+plutôt qu'en câblage de props : la lecture d'une boîte étrangère **estampille** sa copie
+`nurAnsicht` (`postfachFilter(union, box, { fremd: true })`), et `aktionenFuer` (`logic.js`) ne
+rend plus alors que l'ouverture. Trois raisons de l'avoir fait là :
+
+- l'estampille vit sur la **copie de lecture** — le banc mesure que `state:notifv2` reste
+  identique octet pour octet et qu'aucun avis du magasin ne la porte ;
+- aucun `prop` neuf à faire descendre par `NotificationCenter` → `Gruppe` → `Eintrag`, donc
+  **`NotificationCenter.jsx` reste à 0 / 0** et les quatre marqueurs épinglés par konf2-S07 ne
+  bougent pas d'une ligne ;
+- `aktionenFuer` est pur et sous banc : la règle se mesure en l'appelant, pas en lisant un écran.
+
+Et « on désarme, on n'enferme pas » : un avis qui a une cible garde son « Öffnen » — si le repli
+n'a pas été posé plus haut, il l'est là.
+
+### numstat de la réparation (depuis `345c0232`)
+
+| fichier | numstat | `wc -l` |
+|---|---|---|
+| `src/modules/notifications/components/NotificationBell.jsx` | **1 / 1** | 294 → 294 (remplacement pur, invariant tenu) |
+| `src/modules/notifications/logic.js` | **27 / 0** | 577 → 604 |
+| `src/modules/notifications/postfach.js` (NEUF) | 15 / 4 | — |
+| `src/__tests__/sim5-postfach-profile.test.js` (NEUF) | 212 / 2 | 295 → 505 |
+| `src/modules/notifications/components/NotificationCenter.jsx` | **0 / 0** | 504 invariant |
+| `src/modules/notifications/repository.js` | **0 / 0** | 1957 invariant |
+| `src/__tests__/p3.coque.test.js` | **0 / 0** | 1099 invariant |
+
+**Déclaré franchement : `logic.js` grandit de 27 lignes** (+24 de commentaire motivant la règle,
++3 de code). Ce n'est pas un remplacement 1:1. Je n'ai pas voulu comprimer du code qui marche
+pour tenir un compte de lignes autour d'une barrière de sécurité : la règle a besoin d'être
+lisible et de dire pourquoi elle existe. La cloche, elle, reste un remplacement pur.
+
+### Banc nommé — trois clauses qui APPELLENT, au lieu de lire la source
+
+`src/__tests__/sim5-postfach-profile.test.js`, section ⑥ (8 cas neufs) :
+
+1. **contrôle négatif « le cas est réel »** — `aktionenFuer` du dépôt, appelée, reproduit le
+   tableau du verdict : `snooze` sur tout non-lu, `bestaetigen` sur un kritisch, les trois sur
+   une `schicht_zuweisung` à venir ;
+2. **estampillé, plus rien** — les mêmes avis avec `nurAnsicht` : ni `bestaetigen`, ni
+   `ablehnen`, ni `snooze`, ni `antworten` ; seul `nav` survit, et « Öffnen » est posé quand il
+   y a une cible ;
+3. **la barrière, éprouvée sur le vrai `onAktion`** — la cloche est montée **sans DOM**
+   (convention lot522 : React réduit à ses crochets, le panneau remplacé par une sentinelle, le
+   lien profond du push ouvre le panneau), l'arbre d'éléments est descendu jusqu'aux props que
+   la cloche passe VRAIMENT, puis `onAktion` est appelée avec les quatre gestes : `bestaetigen`,
+   `ablehnen`, `erinnern` et `markGelesen` ne sont **jamais** appelés. Et le symétrique :
+   **dans SA boîte, les trois gestes passent** (`bestaetigen("x1")`, `erinnern("x1", 3)`) — le
+   lot ne retire rien à personne. Et `nav` ouvre toujours sa cible sans accuser la lecture ;
+4. **contrôle négatif « pourquoi la barrière est le seul rempart »** — `_kvBackend.erinnern`
+   appelé par l'Administrator sur l'avis de Dorian : `state:notifv2` **change**,
+   `state:notifstatus["dispo:master"]["ctrl-dorian"]` est **fabriquée**, et une ligne de Verlauf
+   `notification_erinnerung` porte `details.empfaenger === "dispo:master"`. La porte est
+   dangereuse ; c'est la barrière qui protège. Ce cas-ci détrompe qui voudrait la retirer.
+   Il tourne **avant** le banc de la barrière, et c'est obligatoire : `spure` importe
+   `lib/verlauf.js` dynamiquement, donc après un `vi.resetModules()` la trace partirait dans une
+   autre instance et le cas se croirait vert pour une raison d'outillage.
+
+### Chiffres
+
+```
+banc du lot            : Test Files 1 passed (1)     · Tests 27 passed (27)      · EXIT=0
++ p3.coque.test.js     : Test Files 2 passed (2)     · Tests 113 passed (113)    · EXIT=0
+suite notifications    : Test Files 103 passed (103) · Tests 1362 passed (1362)  · EXIT=0
+```
+
+1354 → 1362 cas : les 8 neufs, et **aucune régression** — en particulier aucun banc de vue
+empruntée ne tombe sur la barrière. `eslint` propre sur les cinq fichiers, `npm run build` passe.
+
+### Ce que je NE répare pas, et pourquoi
+
+Les portes elles-mêmes (`erinnern`, `bestaetigen`, `ablehnen`) n'ont toujours **aucune garde de
+destinataire** : `erinnern` écrit par id seul. C'est le constat du contrôle négatif ci-dessus, et
+c'est une faille de fond du repository qui précède ce lot et le dépasse — la corriger touche
+`repository.js` (1957 lignes, 0/0 aujourd'hui) et change le contrat de trois portes utilisées
+partout. Je ne l'élargis pas de moi-même à la veille d'un train. **À trancher par Wilfrid**, et
+d'ici là la barrière de la cloche est le seul rempart — c'est pourquoi elle est gardée par un
+banc qui prouve que la porte, elle, mord.
+
+---
+
 ## À LA COORDINATION (d2) — 24.10.2026, réponse aux trois battements
 
 **RENDU `e989d227c2a7abe35c55ccdd6e82a620fd7326b3`** · branche `t9-postfach-profile`

@@ -98,9 +98,20 @@ export function imPostfach(n, boxId) {
   return false;
 }
 
-/** Le courrier d'UNE boîte, dans l'ordre où il est arrivé. */
-export function postfachFilter(liste, boxId) {
-  return (Array.isArray(liste) ? liste : []).filter((n) => imPostfach(n, boxId));
+/** Le courrier d'UNE boîte, dans l'ordre où il est arrivé.
+ *
+ *  `fremd` ESTAMPILLE chaque avis `nurAnsicht` — sur la COPIE que cette
+ *  lecture rend, jamais sur l'objet du magasin (le banc mesure que
+ *  `state:notifv2` reste identique octet pour octet). L'estampille voyage
+ *  jusqu'à `aktionenFuer`, qui n'offre alors plus que l'ouverture : sans
+ *  elle, un « ⏰ Erinnerung » serait peint sur chaque avis que le
+ *  PROPRIÉTAIRE n'a pas encore lu, et le clic appellerait `erinnern` — qui
+ *  déplace la Frist par id seul, sans destinataire, et trace une ligne au nom
+ *  du lecteur. C'est la moitié « on n'offre pas » de la règle ; l'autre
+ *  moitié est la barrière d'écriture de la cloche. */
+export function postfachFilter(liste, boxId, { fremd = false } = {}) {
+  const aus = (Array.isArray(liste) ? liste : []).filter((n) => imPostfach(n, boxId));
+  return fremd ? aus.map((n) => ({ ...n, nurAnsicht: true })) : aus;
 }
 
 /** Vrai quand `boxId` n'est PAS la boîte propre du lecteur — le drapeau qui
@@ -247,7 +258,7 @@ export function usePostfach(who) {
   const fremd = istFremdesPostfach(who, gewaehlt);
   return {
     box: gewaehlt, setBox, boxen, eigen, fremd,
-    liste: fremd ? postfachFilter(union, gewaehlt) : null,
+    liste: fremd ? postfachFilter(union, gewaehlt, { fremd: true }) : null,
     laedt: fremd && q.isLoading,
   };
 }
