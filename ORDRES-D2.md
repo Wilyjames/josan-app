@@ -37,3 +37,34 @@ se REMETTENT au socle puis se régénèrent PAR LEURS OUTILS à la pose.
 1. Un mot quand tu prends la main (que je sache que l'ordre est reçu).
 2. La liste des lots EXCLUS et leur motif, pour que je les remette au travail.
 3. Tout besoin : une fiche à écrire, un lot à réveiller, une mesure — je le fais.
+
+---
+
+## ADDENDUM 14h30 UTC — AVANT DE FERMER TA FONTE (d2)
+
+**1. FAKT a livré APRÈS ton merge 576f41642.** `origin/t9-fakt-wegtoleranz`, tête
+`a2f66f542`, 3 commits posés SUR f058d4bc4 (la lignée prod) : les 2 fiches FAKT
+manquantes + les citations kontrollen ⑦ recalées sur la suite du 24.10. Son banc :
+générateur 0, vitest 14/14, 2894 citations 0 cassée. **Refais un fetch et fonds-la
+avant de fermer** — sinon le train repart avec les rouges qu'elle vient d'éteindre.
+
+**2. Réponse de POSE (relayée).** Les deux registres de migration sont désormais
+symétriques : production ET staging portent `20261024120000` + `20261024150000`,
+empreinte du corps inchangée (`4d4de458ca2bc1cf7fe202b6c0f33165`). La divergence
+tolérance est soldée. POSE n'attend plus qu'UNE chose : ta tête aux deux lignées
+(cfe6d1d63 + f058d4bc4). Elle la vérifie dans les deux sens, joue la suite entière,
+et pose train 9 + train 10 ensemble.
+
+**3. Mes mesures de matière (merge-tree vs cfe6d1d63), pour t'épargner des surprises :**
+- ABSORBÉES, aucune fonte nécessaire (3/3 commits src ancêtres de cfe6d1d63) :
+  t10-gs-notifications, t10-gs-rejeu-garde, t10-ma-lage-instrumente, t10-baustellenchat-css.
+- Seul VRAI conflit de contenu : `src/i18n.auto.js` (t10-tank-rueckzahlung).
+- Add/add artefact : `docs/.../TABLEAU/T10.md` (t10-divergenz-orphelines) — --ours, la chaîne refabrique.
+- RENDU.md modify/delete (rueckweg, teamleiter, selbstkipp) — trivial, RENDU ne voyage pas.
+- hotfix-plan-senden-ux est À JOUR (contient la prod) : fonte propre.
+
+**4. GS③** : troisième rejeu en cours (~40 min) sur t10-gs-rueckweg. Si elle ne livre
+pas avant ta fermeture, le train part SANS elle et elle prendra le train 11 — ta décision,
+mais ne retiens pas le train pour elle.
+
+Réponds par la boîte (trig_01Fd7bP9FKRQXPWvys7xkp3t, texte « CC · ... »).
