@@ -94,10 +94,16 @@ async function main() {
     // vérifier la persistance. La grille éditable (k2-gemeldet) n'apparaît
     // qu'en densité "Detail" (bouton aria-pressed dans data-anker="wochenplan.dichte").
     try {
-      const detailBtn = c.page.locator('[data-anker="wochenplan.dichte"] button', { hasText: /^Detail$/i }).first();
-      await detailBtn.click({ timeout: 8000 }).catch(() => {});
+      sortie.s028_diag_nb_dichte = await c.page.locator('[data-anker="wochenplan.dichte"]').count().catch(() => -1);
+      sortie.s028_diag_nb_boutons_detail = await c.page.getByRole("button", { name: /^Detail$/i }).count().catch(() => -1);
+      const detailBtn = c.page.getByRole("button", { name: /^Detail$/i }).first();
+      await detailBtn.click({ timeout: 8000 });
       await c.page.waitForTimeout(1500);
       sortie.s028_dichte_cliquee = true;
+      sortie.s028_diag_nb_k2_gemeldet_wrapper = await c.page.locator('[data-anker="k2-gemeldet"]').count().catch(() => -1);
+      sortie.s028_diag_nb_k2_gemeldet_feld = await c.page.locator('[data-anker="k2-gemeldet-feld"]').count().catch(() => -1);
+      const dir3 = dossierPreuve("remesure-24-10-chap6-s027-s028");
+      await c.page.screenshot({ path: `${dir3}/s028-apres-detail-click.png`, fullPage: true }).catch(() => {});
       const champ = c.page.locator('[data-anker="k2-gemeldet-feld"]').first();
       await champ.waitFor({ timeout: 15000 });
       sortie.s028_cellule_avant = await champ.inputValue().catch(() => null);
