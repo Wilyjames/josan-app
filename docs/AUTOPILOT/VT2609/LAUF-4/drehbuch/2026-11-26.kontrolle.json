@@ -22446,12 +22446,12 @@
    ]
   },
   {
-   "id": "2026-11-26|teamleiter|falscher-akteur|materialRepository.bewegungBuchen#kontrolle",
+   "id": "2026-11-26|statistiker|falscher-akteur|materialRepository.bewegungBuchen#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T19:39",
    "akteur": {
-    "profil": "teamleiter",
-    "konto": "p-rolle-teamleiter"
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungBuchen (src/modules/material/repository.js:2727)",
@@ -22462,7 +22462,7 @@
     "typ": "ausgabe",
     "baustelle": "VT2609-B01 Frankfurt",
     "menge": 3,
-    "wer": "Marco Lenz",
+    "wer": "Jonas Reuter",
     "empfaenger": "Camille Perrin",
     "empfaengerId": "m03",
     "empfaengerGeplant": true,
@@ -22479,12 +22479,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "teamleiter",
+     "profil": "statistiker",
      "schirm": "matverfolgung",
      "anker": "material-ausgeben-direkt",
      "ort": "Material-QR › Artikel › Ausgeben (Ausgabe par QR)"
@@ -22501,9 +22501,9 @@
      "zeile": "src/modules/material/repository.js:2801",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": true,
+     "sieht": false,
      "bereich": "material"
     }
    ],
@@ -22517,7 +22517,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marco Lenz (sans le droit) tente materialRepository.bewegungBuchen : refus, l'action est visible et refusée",
+   "text": "Jonas Reuter (sans le droit) tente materialRepository.bewegungBuchen : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "matverfolgung",
     "anker": [
@@ -22538,7 +22538,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "teamleiter"
+      "profil": "statistiker"
      }
     }
    }
@@ -22869,12 +22869,12 @@
    ]
   },
   {
-   "id": "2026-11-26|teamleiter|falscher-akteur|materialRepository.fehlschlagVerbuchen#kontrolle",
+   "id": "2026-11-26|statistiker|falscher-akteur|materialRepository.fehlschlagVerbuchen#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T19:41",
    "akteur": {
-    "profil": "teamleiter",
-    "konto": "p-rolle-teamleiter"
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#materialRepository.fehlschlagVerbuchen (src/modules/material/repository.js:2759)",
@@ -22882,7 +22882,7 @@
    "torOrt": "src/modules/material/repository.js:2759",
    "eingabe": {
     "id": "{id de l'Ausgabe a12 : 4 × VT2609 Warnmittel → VT2609-B05 Darmstadt, M02, 26.11}",
-    "wer": "Marco Lenz",
+    "wer": "Jonas Reuter",
     "grund": "LAUF 4, essai : la remise n'est jamais arrivée sur le chantier",
     "basis": {
      "art": "rest",
@@ -22895,12 +22895,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "teamleiter",
+     "profil": "statistiker",
      "schirm": "matverfolgung",
      "anker": "material-nicht-angekommen",
      "ort": "QR-Verfolgung › Journal › ⚠ Nicht angekommen (Fehlschlag)"
@@ -22917,9 +22917,9 @@
      "zeile": "src/modules/material/repository.js:2801",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": true,
+     "sieht": false,
      "bereich": "material"
     }
    ],
@@ -22933,7 +22933,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marco Lenz (sans le droit) tente materialRepository.fehlschlagVerbuchen : refus, l'action est visible et refusée",
+   "text": "Jonas Reuter (sans le droit) tente materialRepository.fehlschlagVerbuchen : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "matverfolgung",
     "ankerVorschlag": [
@@ -22950,7 +22950,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "teamleiter"
+      "profil": "statistiker"
      }
     }
    }
@@ -23571,12 +23571,12 @@
    }
   },
   {
-   "id": "2026-11-26|teamleiter|falscher-akteur|materialRepository.qrEinzelKategorieSetzen#kontrolle",
+   "id": "2026-11-26|statistiker|falscher-akteur|materialRepository.qrEinzelKategorieSetzen#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T19:44",
    "akteur": {
-    "profil": "teamleiter",
-    "konto": "p-rolle-teamleiter"
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#materialRepository.qrEinzelKategorieSetzen (src/modules/material/repository.js:2762)",
@@ -23585,7 +23585,7 @@
    "eingabe": {
     "kategorie": "werkzeug",
     "aktiv": true,
-    "wer": "Marco Lenz",
+    "wer": "Jonas Reuter",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -23597,12 +23597,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "teamleiter",
+     "profil": "statistiker",
      "schirm": "matverfolgung",
      "anker": "material-etiketten-qr-einzel",
      "ort": "QR-Verfolgung › Artikel › Individuelle QR-Codes je Kategorie (Administrator)"
@@ -23619,9 +23619,9 @@
      "zeile": "src/modules/material/repository.js:2801",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": true,
+     "sieht": false,
      "bereich": "material"
     }
    ],
@@ -23635,7 +23635,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marco Lenz (sans le droit) tente materialRepository.qrEinzelKategorieSetzen : refus, l'action est visible et refusée",
+   "text": "Jonas Reuter (sans le droit) tente materialRepository.qrEinzelKategorieSetzen : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "matverfolgung",
     "anker": [
@@ -23652,18 +23652,18 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "teamleiter"
+      "profil": "statistiker"
      }
     }
    }
   },
   {
-   "id": "2026-11-26|einsatzleiter|veraltet|materialRepository.qrEinzelKategorieSetzen#kontrolle",
+   "id": "2026-11-26|teamleiter|veraltet|materialRepository.qrEinzelKategorieSetzen#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T19:45",
    "akteur": {
-    "profil": "einsatzleiter",
-    "konto": "p-rolle-einsatzleiter"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#materialRepository.qrEinzelKategorieSetzen (src/modules/material/repository.js:2762)",
@@ -23672,7 +23672,7 @@
    "eingabe": {
     "kategorie": "atws",
     "aktiv": true,
-    "wer": "Marek Wolf",
+    "wer": "Marco Lenz",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-26|gf|passage|materialRepository.qrEinzelKategorieSetzen#kontrolle"
     }
@@ -23700,7 +23700,7 @@
      "ort": "QR-Verfolgung › Artikel › Individuelle QR-Codes je Kategorie (Administrator)"
     },
     {
-     "profil": "einsatzleiter",
+     "profil": "teamleiter",
      "schirm": "matverfolgung",
      "anker": "material-etiketten-qr-einzel",
      "ort": "QR-Verfolgung › Artikel › Individuelle QR-Codes je Kategorie (Administrator)"
@@ -23736,7 +23736,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, second onglet ouvert avant le passage, écrit materialRepository.qrEinzelKategorieSetzen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Marco Lenz, second onglet ouvert avant le passage, écrit materialRepository.qrEinzelKategorieSetzen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "matverfolgung",
     "anker": [
@@ -24718,12 +24718,12 @@
    ]
   },
   {
-   "id": "2026-11-26|teamleiter|falscher-akteur|materialRepository.verlustBuchen#kontrolle",
+   "id": "2026-11-26|statistiker|falscher-akteur|materialRepository.verlustBuchen#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T19:50",
    "akteur": {
-    "profil": "teamleiter",
-    "konto": "p-rolle-teamleiter"
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verlustBuchen (src/modules/material/repository.js:2787)",
@@ -24735,10 +24735,10 @@
     "baustelle": "VT2609-B04 Saarbrücken",
     "menge": 4,
     "grund": "LAUF 4, essai : quatre Funkgeräte auf der Strecke verloren",
-    "wer": "Marco Lenz",
+    "wer": "Jonas Reuter",
     "empfaenger": "Piotr Zieliński",
     "empfaengerId": "m13",
-    "rolle": "teamleiter",
+    "rolle": "statistiker",
     "schreibRechte": null,
     "basis": {
      "art": "rest",
@@ -24751,12 +24751,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "teamleiter",
+     "profil": "statistiker",
      "schirm": "matverfolgung",
      "anker": "material-verlust-melden",
      "ort": "QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden"
@@ -24773,9 +24773,9 @@
      "zeile": "src/modules/material/repository.js:2801",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": true,
+     "sieht": false,
      "bereich": "material"
     }
    ],
@@ -24789,7 +24789,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marco Lenz (sans le droit) tente materialRepository.verlustBuchen : refus, l'action est visible et refusée",
+   "text": "Jonas Reuter (sans le droit) tente materialRepository.verlustBuchen : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "matverfolgung",
     "anker": [
@@ -24807,7 +24807,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "teamleiter"
+      "profil": "statistiker"
      }
     }
    }
@@ -50296,19 +50296,19 @@
    }
   },
   {
-   "id": "2026-11-26|teamleiter|falscher-akteur|materialRepository.bewegungenLeeren#kontrolle",
+   "id": "2026-11-26|statistiker|falscher-akteur|materialRepository.bewegungenLeeren#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T21:50",
    "akteur": {
-    "profil": "teamleiter",
-    "konto": "p-rolle-teamleiter"
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungenLeeren (src/modules/material/repository.js:2747)",
    "tor": "materialRepository.bewegungenLeeren",
    "torOrt": "src/modules/material/repository.js:2747",
    "eingabe": {
-    "wer": "Marco Lenz",
+    "wer": "Jonas Reuter",
     "grund": "LAUF 4, essai : remise à zéro du tableau de bord Material",
     "basis": {
      "art": "rest",
@@ -50321,12 +50321,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "teamleiter",
+     "profil": "statistiker",
      "schirm": "matverfolgung",
      "anker": "material-journal-supprimer-ligne",
      "ort": "QR-Verfolgung › Journal › Administrator-Werkzeuge › Material-Dashboard zurücksetzen"
@@ -50343,9 +50343,9 @@
      "zeile": "src/modules/material/repository.js:2801",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": true,
+     "sieht": false,
      "bereich": "material"
     }
    ],
@@ -50359,7 +50359,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marco Lenz (sans le droit) tente materialRepository.bewegungenLeeren : refus, l'action est visible et refusée",
+   "text": "Jonas Reuter (sans le droit) tente materialRepository.bewegungenLeeren : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "matverfolgung",
     "ankerVorschlag": [
@@ -50377,25 +50377,25 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "teamleiter"
+      "profil": "statistiker"
      }
     }
    }
   },
   {
-   "id": "2026-11-26|einsatzleiter|veraltet|materialRepository.bewegungenLeeren#kontrolle",
+   "id": "2026-11-26|teamleiter|veraltet|materialRepository.bewegungenLeeren#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T21:51",
    "akteur": {
-    "profil": "einsatzleiter",
-    "konto": "p-rolle-einsatzleiter"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungenLeeren (src/modules/material/repository.js:2747)",
    "tor": "materialRepository.bewegungenLeeren",
    "torOrt": "src/modules/material/repository.js:2747",
    "eingabe": {
-    "wer": "Marek Wolf",
+    "wer": "Marco Lenz",
     "grund": "LAUF 4, essai : second onglet, même remise à zéro",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-26|gf|passage|materialRepository.bewegungenLeeren#kontrolle"
@@ -50424,7 +50424,7 @@
      "ort": "QR-Verfolgung › Journal › Administrator-Werkzeuge › Material-Dashboard zurücksetzen"
     },
     {
-     "profil": "einsatzleiter",
+     "profil": "teamleiter",
      "schirm": "matverfolgung",
      "anker": "material-journal-supprimer-ligne",
      "ort": "QR-Verfolgung › Journal › Administrator-Werkzeuge › Material-Dashboard zurücksetzen"
@@ -50460,7 +50460,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, second onglet ouvert avant le passage, écrit materialRepository.bewegungenLeeren depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Marco Lenz, second onglet ouvert avant le passage, écrit materialRepository.bewegungenLeeren depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "matverfolgung",
     "ankerVorschlag": [
@@ -50727,12 +50727,12 @@
    }
   },
   {
-   "id": "2026-11-26|teamleiter|falscher-akteur|materialRepository.bewegungLoeschen#kontrolle",
+   "id": "2026-11-26|statistiker|falscher-akteur|materialRepository.bewegungLoeschen#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T21:52",
    "akteur": {
-    "profil": "teamleiter",
-    "konto": "p-rolle-teamleiter"
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungLoeschen (src/modules/material/repository.js:2746)",
@@ -50740,7 +50740,7 @@
    "torOrt": "src/modules/material/repository.js:2746",
    "eingabe": {
     "id": "{id d'une Ausgabe saisie à tort le 26.11, rendue par materialRepository.bewegungBuchen}",
-    "wer": "Marco Lenz",
+    "wer": "Jonas Reuter",
     "grund": "LAUF 4, essai : ligne saisie à tort",
     "basis": {
      "art": "rest",
@@ -50753,12 +50753,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "teamleiter",
+     "profil": "statistiker",
      "schirm": "matverfolgung",
      "anker": "material-journal-supprimer-ligne",
      "ort": "QR-Verfolgung › Journal › 🗑 Verlaufszeile löschen"
@@ -50775,9 +50775,9 @@
      "zeile": "src/modules/material/repository.js:2801",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": true,
+     "sieht": false,
      "bereich": "material"
     }
    ],
@@ -50791,7 +50791,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marco Lenz (sans le droit) tente materialRepository.bewegungLoeschen : refus, l'action est visible et refusée",
+   "text": "Jonas Reuter (sans le droit) tente materialRepository.bewegungLoeschen : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "matverfolgung",
     "ankerVorschlag": [
@@ -50810,7 +50810,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "teamleiter"
+      "profil": "statistiker"
      }
     }
    }
@@ -51156,12 +51156,12 @@
    }
   },
   {
-   "id": "2026-11-26|teamleiter|falscher-akteur|materialRepository.bewegungMengeKorrigieren#kontrolle",
+   "id": "2026-11-26|statistiker|falscher-akteur|materialRepository.bewegungMengeKorrigieren#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T21:54",
    "akteur": {
-    "profil": "teamleiter",
-    "konto": "p-rolle-teamleiter"
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungMengeKorrigieren (src/modules/material/repository.js:2783)",
@@ -51171,8 +51171,8 @@
     "id": "{id de l'Ausgabe a01 : 3 × VT2609 Absperrmaterial → VT2609-B01 Frankfurt, M03, 26.11}",
     "menge": 4,
     "grund": "LAUF 4, essai : quatre colis comptés au lieu de trois",
-    "wer": "Marco Lenz",
-    "rolle": "teamleiter",
+    "wer": "Jonas Reuter",
+    "rolle": "statistiker",
     "schreibRechte": null,
     "basis": {
      "art": "rest",
@@ -51185,12 +51185,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "teamleiter",
+     "profil": "statistiker",
      "schirm": "matverfolgung",
      "anker": "material-menge-korrigieren",
      "ort": "QR-Verfolgung › Journal › ✎ Menge"
@@ -51207,9 +51207,9 @@
      "zeile": "src/modules/material/repository.js:2801",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": true,
+     "sieht": false,
      "bereich": "material"
     }
    ],
@@ -51223,7 +51223,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marco Lenz (sans le droit) tente materialRepository.bewegungMengeKorrigieren : refus, l'action est visible et refusée",
+   "text": "Jonas Reuter (sans le droit) tente materialRepository.bewegungMengeKorrigieren : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "matverfolgung",
     "ankerVorschlag": [
@@ -51240,7 +51240,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "teamleiter"
+      "profil": "statistiker"
      }
     }
    }
@@ -51589,12 +51589,12 @@
    }
   },
   {
-   "id": "2026-11-26|teamleiter|falscher-akteur|materialRepository.fehlschlagAufheben#kontrolle",
+   "id": "2026-11-26|statistiker|falscher-akteur|materialRepository.fehlschlagAufheben#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T21:56",
    "akteur": {
-    "profil": "teamleiter",
-    "konto": "p-rolle-teamleiter"
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#materialRepository.fehlschlagAufheben (src/modules/material/repository.js:2761)",
@@ -51602,7 +51602,7 @@
    "torOrt": "src/modules/material/repository.js:2761",
    "eingabe": {
     "id": "{id de l'Ausgabe a12 marquée fehlgeschlagen : 4 × VT2609 Warnmittel → VT2609-B05 Darmstadt, M02}",
-    "wer": "Marco Lenz",
+    "wer": "Jonas Reuter",
     "grund": "LAUF 4, essai : la remise était arrivée, le Fehlschlag était faux",
     "basis": {
      "art": "rest",
@@ -51615,12 +51615,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "teamleiter",
+     "profil": "statistiker",
      "schirm": "matverfolgung",
      "anker": "material-fehlschlag-aufheben",
      "ort": "QR-Verfolgung › Journal › ↺ Fehlschlag aufheben"
@@ -51637,9 +51637,9 @@
      "zeile": "src/modules/material/repository.js:2801",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": true,
+     "sieht": false,
      "bereich": "material"
     }
    ],
@@ -51653,7 +51653,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marco Lenz (sans le droit) tente materialRepository.fehlschlagAufheben : refus, l'action est visible et refusée",
+   "text": "Jonas Reuter (sans le droit) tente materialRepository.fehlschlagAufheben : refus, l'action est absente de son écran",
    "rezept": {
     "schirm": "matverfolgung",
     "ankerVorschlag": [
@@ -51670,7 +51670,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "teamleiter"
+      "profil": "statistiker"
      }
     }
    }
