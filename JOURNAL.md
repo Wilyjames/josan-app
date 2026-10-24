@@ -2143,3 +2143,64 @@ Vérifié après coup, champ par champ : le diff ne porte que `rejeu`, `etat`, `
 le 23.10 à 12h54, prouvé mort par mutation. Chemin d'écriture en production → se pose seul.
 Plus : les 3 entrées de menu de `PROFILE-LAUF-4.json` (aucun générateur), le cycle d'import
 `storage.js` ↔ `verlauf.js`, et la régénération de `gate-sweep.json`.
+
+---
+
+## Battement 22 — `gate-sweep.json` : (a) et (b) sont vraies, et une régénération n'y change rien
+
+Tête lue : `18d9479c5` (POSE lisait `73690aba0` — d'où 65 contre ses 67).
+
+POSE a laissé ouverte une question : le registre porte deux verdicts à la fois,
+et il n'avait « aucune mesure qui sépare (a) `banc.stand` est périmé de
+(b) `banc.stand` et `stand` mesurent deux choses différentes, mal nommées ».
+Elle se tranche par la lecture du générateur, sans attendre le train 12.
+
+**(b) est vraie par construction.** `scripts/v10/lauf4/register-spalten.mjs:1398-1404`
+assemble chaque cellule en DEUX temps :
+
+- `const code = t.kontrollen[k]` — la colonne CODE, calculée sur la source du jour
+  par `gruen()/rot()/ohne()` (`scripts/v10/gardes/gate-sweep.mjs:1086-1090`), qui
+  cite sa `zeile` et son `beleg` ;
+- `c[s] = proSeite[s].zellen.get(t.porte)[k]` pour `s` dans `SEITEN = ["banc","ecran"]`
+  (`register-spalten.mjs:122`) — la colonne BANC, relue de
+  `BEWEIS-BANC-<jour>.jsonl`, c'est-à-dire le verdict d'une COURSE PASSÉE. La
+  cellule garde la citation : `banc.beweis.{geste,datei,zeile,statut,grund}`.
+
+Les deux champs n'ont même pas le même vocabulaire — le code dit
+`gruen|rot|ohne`, le banc dit `PASS|FAIL|BLOCKED|nicht gespielt`. C'est la seule
+chose qui empêche aujourd'hui de les confondre, et elle ne suffit pas : l'œil
+tombe d'abord sur `stand`. C'est exactement notre faute de lecture de ce soir.
+
+**(a) est vraie aussi — et elle ne se répare pas en régénérant.** Le SEUL
+détecteur de péremption est `veraltet` (`register-spalten.mjs:291`) :
+`!!z.empreinte && z.empreinte !== gesteEmpreinte(g)`. Il ne peut jamais parler,
+pour deux raisons indépendantes :
+
+1. `gesteEmpreinte` (l.207-214) hache `[tor, clefs de kontrollen, deckt]` — la
+   DÉCLARATION du geste au Drehbuch. Rien de la source de la porte. La garde que
+   d2 a posée dans `src/modules/material/repository.js:1775-1777` ne change aucun
+   des trois : l'empreinte serait restée identique.
+2. Mesuré : **28 fichiers de preuve, 6 781 lignes, 0 avec une empreinte.**
+   `!!z.empreinte` est faux partout, le test court-circuite, `veraltet` est faux
+   pour toute ligne du corpus. La garde est morte sur l'ensemble du corpus.
+
+Donc régénérer `gate-sweep.json` recalcule la colonne CODE et RELIT les mêmes
+fichiers de preuve. Les contradictions reviendront identiques. Seul un REJEU du
+banc sur ces journées rafraîchit `banc.stand` — autre geste, et bien plus gros.
+
+**Les chiffres, sur `18d9479c5`** (684 portes × 11 contrôles) :
+`banc.stand = FAIL` avec, dans la colonne code, `gruen` **65 fois** et `ohne`
+**24 fois** — 89 cellules sur 13 journées du Drehbuch. Les 24 `ohne` sont le même
+défaut en pire : le code dit que rien n'est demandé à ce contrôle, et le banc l'a
+rougi quand même. Cas m4 : `materialRepository.qrEinzelKategorieSetzen`,
+IDEMPOTENCE `stand:"gruen" zeile:1766` (le spread, pas la garde) + `banc.stand:"FAIL"`
+citant `BEWEIS-BANC-2026-11-26.jsonl:459` ; DOUBLE CLICK `stand:"ohne" grund:"D2"`
++ le même FAIL.
+
+**LOI ㉖ — un registre qui porte deux mesures sous un même mot n'est pas périmé,
+il est mal nommé.** Avant de rejouer quoi que ce soit, le remède est de nommer :
+`stand` → `codeStand` dans la cellule, ou `banc.stand` → `banc.lauf`. Et une
+empreinte qui n'est écrite nulle part n'est pas une garde : ou la ligne de preuve
+la porte, ou le détecteur s'en va et le registre dit qu'il ne sait pas datér.
+
+Rien touché : l'artefact est généré, et le générateur est à POSE.
