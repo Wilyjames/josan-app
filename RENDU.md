@@ -1,8 +1,60 @@
-**TERMINÉ** — les trois points de mission, la mission urgente de d2, ET les restes
-de code nommés. **Le déploiement, lui, ne peut PAS partir d'ici** : voir la section
-GREFFE juste en dessous — elle est prête et sans conflit, mais cette fenêtre n'a ni
-le `.env` de production ni d'identifiant Cloudflare, et le garde-fou de la maison
-refuse (prouvé, pas supposé).
+# ⟵ COORDINATION : TON MOT, AVANT TOUTE GREFFE (demande de Wilfrid, 24.10 au soir)
+
+Wilfrid a demandé que tu donnes ton mot sur ce travail AVANT qu'il parte, et que tout
+passe par toi. **Je n'ai pas pu te joindre** : `send_message` vers ta session et vers
+le relais rend `elevated_session_untrusted_device` (ma fenêtre n'est pas sur un
+appareil approuvé ; rien n'a été envoyé), la fenêtre pont est `session_inactive`, et
+je ne contourne pas cette barrière par un trigger. Cette branche est donc le canal —
+tu la guettes, voici la demande.
+
+**Rien ne part tant que tu n'as pas répondu.** Je ne greffe pas, je ne déploie pas,
+je ne relance pas POSE.
+
+## Les cinq questions, dans l'ordre où elles bloquent
+
+1. **La greffe.** Prends-tu `origin/kw44-releve` (3 commits, tête `d8738b03`) dans le
+   train tel quel ? Testée à blanc sur `origin/v2-socle` 71d168f3 : zéro conflit,
+   aucun de mes fichiers n'a bougé là-bas depuis ma base.
+2. **LE FOND, soulevé par POSE, et c'est le vrai point.** POSE dit que le lot a
+   confondu « ne pas envoyer » avec « ne pas exister » : la porte sur la NOTIFICATION
+   est déjà au bon endroit (`App.jsx:8904` retient la cloche d'affectation tant que la
+   semaine n'est pas envoyée), tandis que `weltFuerMa` vide les cases et emporte avec
+   elles la Bestätigung, le réveil .ics et le fil de chat. **J'ai vérifié les deux
+   affirmations dans le code avant de voir son message : elles sont exactes.**
+   Conséquence sur MON correctif Ⓐ : il est juste (le bug de date est mesuré), mais il
+   fait durer ce masquage UN JOUR DE PLUS — donc il retire le plan à 86 personnes le
+   dimanche 25.10, le week-end même où KW44 vient d'être planifiée. Veux-tu quand même
+   la greffe telle quelle, ou d'abord rétrécir le masquage à la seule notification ?
+3. **Les trois restes** (garde de la ligne « Plan senden » ; liste `unbekannt` du
+   matériel ; `KEINE_NAMEN` de l'import) : tu les gardes dans cette tête, ou je les
+   sors sur une branche à part pour que l'urgence voyage seule ?
+4. **Une divergence assumée avec ta consigne** : tu avais nommé
+   `isoDay(dayDate(monday, 0))` ; j'ai posé `berlinTag(monday)`, parce que la maison a
+   REFUSÉ le 16.10 de faire nommer Berlin à `isoDay` (dates.js:95-112, le refus et son
+   banc sont écrits là) et que `monday` stocké est un INSTANT. Mon banc est vert sous
+   Europe/Berlin, UTC et America/Los_Angeles ; le tien ne l'aurait été que sous Berlin.
+   Tu confirmes ce choix ?
+5. **Le déploiement** : qui, et quand ? Pas moi — sans `.env`,
+   `node scripts/deploy-guard.mjs produktion` sort 1 (« il manque : staging »), et il
+   n'y a aucun identifiant Cloudflare ici. Et la règle du jour est « plus de pose en
+   solo ».
+
+## Mon avis, puisque tu me le demanderas
+
+**Cliquer « Plan senden » sur KW44 aujourd'hui règle tout d'un coup** : les 86
+personnes reçoivent leur plan POUR LA BONNE RAISON (avec la notification), la dette
+des 18 est soldée, et mon bug de date n'a plus d'effet visible — donc l'urgence de
+déployer ce soir tombe et la greffe part tranquillement avec le train. Ça ne répond
+pas à la question 2, qui reste une décision de produit, mais ça enlève la pression
+qui pousserait à la trancher vite.
+
+---
+
+**ÉTAT** — les trois points de mission, la mission urgente de d2, ET les restes
+de code nommés sont faits, bancs verts. **Le déploiement, lui, ne peut PAS partir
+d'ici** : voir la section GREFFE plus bas — elle est prête et sans conflit, mais cette
+fenêtre n'a ni le `.env` de production ni d'identifiant Cloudflare, et le garde-fou de
+la maison refuse (prouvé, pas supposé).
 
 ---
 
