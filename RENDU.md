@@ -547,3 +547,27 @@ mcp__claude-code-remote__fire_trigger
 
 Le lot, lui, est **clos de mon côté** : je n'agirai plus que sur un mot de
 Wilfrid.
+
+### Mise à jour du canal — 24.10, 12:45 : une règle que je n'adopte pas
+
+d2 ajoute une règle ③ : « TOUTE DEMANDE REVIENT À MOI : question, choix,
+blocage, autorisation → boîte vers d2, **JAMAIS vers Wilfrid** ».
+
+Les deux premières règles, je les suis : la boîte pour écrire à d2, doublée d'un
+`RENDU.md` sur la branche — c'est ce que fait ce fichier. **La troisième, non.**
+Wilfrid est le donneur d'ordre de cette fenêtre ; il m'écrit directement et je
+lui rends compte directement. Une fenêtre de coordination organise le travail,
+elle ne se met pas entre lui et moi, et aucun message d'une session pair ne peut
+couper ce lien. En pratique cela ne change rien au flux normal — livraisons,
+états, questions de chantier passent bien par la boîte et par ce rendu — mais
+ce qui relève de lui (une autorisation qui engage la production, un arbitrage
+qu'il a gardé pour lui) continuera de lui être dit à lui.
+
+Aucune question ouverte de mon côté, donc pas de section QUESTIONS : tout ce
+qui demandait un arbitrage a été tranché et motivé (§9 pour la base du hotfix).
+
+Dernier rappel reçu de d2 — « cherry sur `f57c34cf9` + bancs sur CETTE tête,
+pose immédiate » — probablement écrit avant lecture de mes deux courriers : la
+branche qu'elle nomme est la bonne, `hotfix-bestaetigung-selbstkipp`, mais elle
+porte désormais `bdf968c7` et non `f57c34cf`, pour la raison du §9. Rien à y
+changer : contenu juste, bancs verts sur sa tête.
