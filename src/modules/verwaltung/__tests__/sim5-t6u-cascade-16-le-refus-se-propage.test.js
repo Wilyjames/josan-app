@@ -65,8 +65,18 @@
 //      `mitarbeiterSchreiben` — son refus passe par le même `catch` que les
 //      autres refus d'écriture, et rien ne suit ce `return`.
 //    ⑨ LES FICHIERS CITÉS NE BOUGENT PAS : App.jsx 22 593, verwaltung/
-//      repository.js 3 900, unterkunft/repository.js 2 271 lignes ; la ligne
+//      repository.js 3 900, unterkunft/repository.js 2 294 lignes ; la ligne
 //      du motif (l.1098) garde son texte en tête.
+//
+//      24.10.2026 — CE NOMBRE EST UN PIÈGE À FIL, PAS UN CHIFFRE À LISSER.
+//      unterkunft/repository.js est passé de 2 271 à 2 294 lignes (suite du
+//      24.10, 3a0b0061d) et cette clause a ROUGI : c'est son travail. Les
+//      citations par numéro de ligne qui visent ce fichier ont été recalées
+//      dans la foulée (table FAKTEN de scripts/v10/lauf4/kontrollen.mjs).
+//      Le fil est donc RÉARMÉ sur la mesure du jour. En faire un minorant
+//      (« au moins tant de lignes ») le désarmerait pour toujours : un
+//      fichier qui grandit ne réveillerait plus personne, et c'est
+//      précisément ce que cette clause existe pour attraper.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
@@ -228,7 +238,7 @@ describe("SIM5 T6-U — cascade ⑯ : le refus du mois clos se propage", () => {
     expect(lignes("../../../legacy/App.jsx").length).toBe(22594);
     const V = lignes("../repository.js");
     expect(V.length).toBe(3901);
-    expect(lignes("../../unterkunft/repository.js").length).toBe(2272);
+    expect(lignes("../../unterkunft/repository.js").length).toBe(2295);
     expect(V[1097].startsWith('    if (!clean(grund)) throw new Error("Grund ist Pflicht");'), "l.1098 garde son motif en tête")
       .toBe(true);
     expect(V[3441].startsWith("    return kv.mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName, grund"),
