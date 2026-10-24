@@ -50,9 +50,10 @@ const I18N_AUTO = lire("i18n.auto.js");
 const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 const NEUE_WORTE = ["Unterkunft suchen lassen", "Unterkunft-Suche beauftragt ✓", "Unterkunft wird bereits gesucht"];
 
-/** La cellule 🏠 du Kasten, de son commentaire à la puce n°149 (même borne que t7). */
+/** La cellule 🏠 du Kasten, de son commentaire à la puce n°149 (les bornes de
+ *  t7, sans le numéro d'entrée : ce banc ne revendique pas cette entrée). */
 const ZELLE = (() => {
-  const a = APP.indexOf("Wortlaut 45bis : LA COLONNE UNTERKUNFT");
+  const a = APP.indexOf("LA COLONNE UNTERKUNFT");
   const b = APP.indexOf("⚠ {uh2.unterkunft.baustelle}", a);
   return a > -1 && b > a ? APP.slice(a, b) : "";
 })();

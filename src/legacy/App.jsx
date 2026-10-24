@@ -458,7 +458,7 @@ import { unterkunftRepository, UNTERKUNFT_QK, maUnterkunftAm, maHausStatus,
 // l'onglet Unterkunft → Entscheidung, lu par ses fonctions, sans copie.
 import { wochenplanSignal } from "../modules/unterkunft/tankgeld.js";
 import { regelMitKraftstoff } from "../modules/unterkunft/entscheidung.js"; import { ukPlanAnzeige } from "../modules/unterkunft/planAnzeige.js"; // T7 23.10 : la 🏠 mise en mot et en classe pour le plan (import posé sur une ligne existante — App.jsx est cité par numéro de ligne)
-import { unterkunftEntscheidungRegelnRepository } from "../modules/unterkunft/repository.js";
+import { unterkunftEntscheidungRegelnRepository, unterkunftEntscheidungRepository } from "../modules/unterkunft/repository.js"; import { bedarfKnopfZeigen, bedarfTageImKasten, bedarfDossierVomPlan, bedarfMelden } from "../modules/unterkunft/planBedarf.js"; // T8 24.10 : le Kasten demande le logement au manager (import posé sur une ligne existante — App.jsx est cité par numéro de ligne)
 import { kraftstoffRepository } from "../modules/kraftstoff/repository.js";
 // 01.10.2026 · clause 305 — les producteurs des trois sources du menu de la
 // région Unterkunft et Kraftstoff (fenêtre 2), lus par `menueWelt`.
@@ -10925,7 +10925,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                     }catch(err){toast(err.message,"err");}}}>
                     <option value="">{tt("—")}</option>
                     {unterkuenfte.map(u=><option key={u.id} value={u.id}>🏠 {u.name}</option>)}
-                  </JosanWahl>{ua.chip&&<span className={"wchip uk-chip "+ua.chip.ton} title={ua.chip.title}>{ua.chip.text}</span>}</>);})()}
+                  </JosanWahl>{ua.chip&&<span className={"wchip uk-chip "+ua.chip.ton} title={ua.chip.title}>{ua.chip.text}</span>}</>);})()}{(()=>{/* T8 24.10 (Wilfrid : « le unterkunft manager voit qu il doit chercher le logement ») : sur « Unterkunft fehlt », le Kasten pose le dossier A15 (planBedarf.js) — le panneau SUCHEN du manager et ses cloches suivent seuls */const uh3=nmw&&dd?maUnterkunftAm(unterkuenfte,nmw,dd):null;const st3=nmw?hausStufeVon(nmw,uh3,b.addr,title):null;if(!bedarfKnopfZeigen({stufe:st3,uh:uh3,nurLesen,name:nmw,tag:dd}))return null;return<button type="button" className="wchip" title={tt("Unterkunft suchen lassen")} aria-label={tt("Unterkunft suchen lassen")} onClick={async()=>{try{if(monatSperrt(d))return;const maId=effektiveZelle(pd).maId||(maByName(data.stammdaten,nmw)||{}).id||null;const akteur=DROLE_LABEL[drole]||"Einsatzplanung";const r=await bedarfMelden({repo:unterkunftEntscheidungRepository,akteur,dossier:bedarfDossierVomPlan({maId,name:nmw,baustelle:title,tag:isoDay(dd),akteur,...bedarfTageImKasten({block:b,monday:week.monday,name:nmw,baustelle:title})})});if(r.status==="leer")return;toast(r.status==="laeuft"?tt("Unterkunft wird bereits gesucht"):tt("Unterkunft-Suche beauftragt ✓"),r.status==="laeuft"?"info":"ok");}catch(err){toast(err.message,"err");}}}>🔍</button>;})()}
                   {/* n°149 : la couleur ne suffit pas — elle disparaît à
                       l'impression et n'existe pas pour un daltonien. Le fait
                       se lit aussi en toutes lettres. */}

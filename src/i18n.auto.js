@@ -3,6 +3,10 @@ export default {
   "fr": {
     // 23.10.2026 - TRAIN 7 lot unterkunft-sichtbar : la puce rouge de la cellule 🏠 (planAnzeige.js)
     "Unterkunft fehlt": "Logement manquant",
+    // 24.10.2026 - TRAIN 8 lot bedarf-vom-plan : le geste 🔍 de la cellule 🏠 (planBedarf.js)
+    "Unterkunft suchen lassen": "Faire chercher un logement",
+    "Unterkunft-Suche beauftragt ✓": "Recherche de logement demandée ✓",
+    "Unterkunft wird bereits gesucht": "Le logement est déjà en recherche",
     "J-30 · J-7": "J-30 · J-7",
     "J-30": "J-30",
     "J-7": "J-7",
@@ -13911,6 +13915,10 @@ export default {
   "en": {
     // 23.10.2026 - TRAIN 7 lot unterkunft-sichtbar : la puce rouge de la cellule 🏠 (planAnzeige.js)
     "Unterkunft fehlt": "Accommodation missing",
+    // 24.10.2026 - TRAIN 8 lot bedarf-vom-plan : le geste 🔍 de la cellule 🏠 (planBedarf.js)
+    "Unterkunft suchen lassen": "Have accommodation searched for",
+    "Unterkunft-Suche beauftragt ✓": "Accommodation search requested ✓",
+    "Unterkunft wird bereits gesucht": "Accommodation is already being searched for",
     "J-30 · J-7": "J-30 · J-7",
     "J-30": "J-30",
     "J-7": "J-7",
@@ -27798,6 +27806,10 @@ export default {
   "tr": {
     // 23.10.2026 - TRAIN 7 lot unterkunft-sichtbar : la puce rouge de la cellule 🏠 (planAnzeige.js)
     "Unterkunft fehlt": "Konaklama eksik",
+    // 24.10.2026 - TRAIN 8 lot bedarf-vom-plan : le geste 🔍 de la cellule 🏠 (planBedarf.js)
+    "Unterkunft suchen lassen": "Konaklama aranmasını iste",
+    "Unterkunft-Suche beauftragt ✓": "Konaklama araması istendi ✓",
+    "Unterkunft wird bereits gesucht": "Konaklama zaten aranıyor",
     "J-30 · J-7": "J-30 · J-7",
     "J-30": "J-30",
     "J-7": "J-7",
@@ -41685,6 +41697,10 @@ export default {
   "pl": {
     // 23.10.2026 - TRAIN 7 lot unterkunft-sichtbar : la puce rouge de la cellule 🏠 (planAnzeige.js)
     "Unterkunft fehlt": "Brak zakwaterowania",
+    // 24.10.2026 - TRAIN 8 lot bedarf-vom-plan : le geste 🔍 de la cellule 🏠 (planBedarf.js)
+    "Unterkunft suchen lassen": "Zleć szukanie noclegu",
+    "Unterkunft-Suche beauftragt ✓": "Zlecono szukanie noclegu ✓",
+    "Unterkunft wird bereits gesucht": "Nocleg jest już szukany",
     "J-30 · J-7": "J-30 · J-7",
     "J-30": "J-30",
     "J-7": "J-7",
@@ -55578,6 +55594,10 @@ export default {
   "ro": {
     // 23.10.2026 - TRAIN 7 lot unterkunft-sichtbar : la puce rouge de la cellule 🏠 (planAnzeige.js)
     "Unterkunft fehlt": "Lipsește cazarea",
+    // 24.10.2026 - TRAIN 8 lot bedarf-vom-plan : le geste 🔍 de la cellule 🏠 (planBedarf.js)
+    "Unterkunft suchen lassen": "Solicită căutarea cazării",
+    "Unterkunft-Suche beauftragt ✓": "Căutarea cazării a fost solicitată ✓",
+    "Unterkunft wird bereits gesucht": "Cazarea este deja căutată",
     "J-30 · J-7": "J-30 · J-7",
     "J-30": "J-30",
     "J-7": "J-7",
