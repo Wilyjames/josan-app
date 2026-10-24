@@ -606,10 +606,37 @@ bancs `kontrollen` et `kontrollen-motif` compris.
 **Verdict : rien à recaler, et surtout ne PAS lancer
 `scripts/v10/lauf4/recalage-par-motif.mjs` « pour fermer la dette ».** Cet outil déplace des
 pointeurs de ligne ; le lancer sur un arbre où ils sont déjà justes est le geste qui casse.
-Le `996` mesuré par la session du train 6 vit donc ailleurs qu'au dépôt poussé : dans son
-arbre de travail non commité, ou bien c'est un chiffre relayé de travers. **À lui redemander
-dans quel arbre et par quelle commande il a lu `996`, avant que quiconque ne recale quoi que
-ce soit.** Une absence se périme, un chiffre relayé n'est pas un chiffre publié.
+
+### 5.2 bis LA CAUSE, DONNÉE PAR LA SESSION DU TRAIN 6 ET RE-MESURÉE ICI
+
+Interrogée, elle a répondu **le 996 est dans SON arbre, et il y est JUSTE** — son lot édite
+`FuhrparkBereich.jsx`. Re-mesuré par moi, sans la croire sur parole :
+
+| arbre | ligne de l'ancre `fuhrpark-fuehrerschein-datenbank` | lignes du fichier |
+|---|---|---|
+| `c76f70b69` (sa base) | **992** | 2318 |
+| `72f1b89f1` (sa tête) | **996** | **2313** |
+| `36a956c71` (train 5) | 992 | 2318 |
+
+Et son diff, vérifié : `+4` lignes AVANT l'ancre (son bloc d'imports), `−9` après. **Donc
+992 + 4 = 996, et 2318 − 5 = 2313. L'arithmétique ferme.** L'ancre n'a pas dérivé, elle a été
+POUSSÉE.
+
+**La bonne formulation du verdict est donc plus simple que la mienne.** Je l'avais écrit
+« un arbre où les pointeurs sont déjà justes ». En réalité : **chaque arbre a ses pointeurs
+justes POUR SA PROPRE SOURCE** — 992 chez le train 5, 996 chez le lot PDF, et les artefacts des
+deux côtés disent la même chose que leur source. **Il n'y a jamais eu de décalage.** Il y a eu
+une comparaison entre deux arbres, où un numéro de ligne ne veut rien dire.
+
+Elle corrige aussi son attribution : elle avait annoncé à la session de pose « un décalage
+996 contre 992, pas le mien ». La paire vient de son édition, et sa régénération l'a fermée
+(`ba3ce682f`). Ce qui reste vrai et mesuré de son côté : `kontrollen ①` était rouge à la base
+`c76f70b69`, **cause non établie**, et sur sa tête il est vert (2 920 fichiers, 37 894 clauses,
+0 rouge).
+
+⚠ **Et le §6.4 dit où cette histoire a une vraie suite :** les deux branches ont écrit les
+MÊMES neuf fiches `FAKTEN` de `kontrollen.mjs`, séparément. Là, il y a bien quelque chose à
+trancher — mais à la fonte, pas par un recalage.
 
 ---
 
@@ -653,13 +680,46 @@ Le train 6 **part du train 5**, à `64c8e99bc` (« befunde-01 L'EMPREINTE »). I
 du train 5, **un seul commit de code** : `d666dc35c` (dette K-1676, le libellé
 `dokumenttypen_hausfunktion_angelegt` et ses cinq traductions).
 
-⚠ **Et ce commit existe des DEUX côtés, sous deux patch-id DIFFÉRENTS** : `d666dc35c` au train
-5, `422a67459` au train 6, même sujet, patches `a78902969a…` et `51e660d13…`. **La fonte
-train 5 + train 6 produira donc un conflit sur ce correctif, et le résoudre en prenant un côté
-au hasard peut perdre une des cinq traductions.** À lire ligne à ligne, pas à trancher au `-X`.
+Ce commit existe des DEUX côtés, sous deux patch-id différents : `d666dc35c` au train 5,
+`422a67459` au train 6, patches `a78902969a…` et `51e660d13…`.
 
-Le lot PDF `0c3d07c90` vit sur `claude/train6-ln-pdf-ouvrable-5d3666`, et sa propre preuve dit
-« 10 rouges, ZERO a moi » : **il n'est pas prêt, et il n'entre dans aucune fonte ce soir.**
+⚠ **CORRECTION. J'avais écrit que le résoudre « peut perdre une des cinq traductions ». C'est
+FAUX, et la session du train 6 a eu raison de le contester. Mesuré :**
+
+```
+lignes ajoutées par d666dc35c, triées   \  diff vide
+lignes ajoutées par 422a67459, triées   /  => IDENTIQUE À L'OCTET
+```
+
+Neuf lignes de chaque côté, **que des ajouts, aucune suppression** : 5 dans `src/i18n.auto.js`
+(la clé « Prüfungsschein für Hausfunktion angelegt » × cinq langues) et 4 dans
+`src/modules/verlauf/aktionen.js`. Les patch-id diffèrent par le CONTEXTE et la POSITION, pas
+par le contenu. **Aucune des cinq traductions ne peut se perdre, et aucune ne peut se
+dédoubler** : vérifié dans l'arbre de la fusion à l'essai, la clé y apparaît **exactement 5
+fois**, et `aktionen.js` **ne conflicte même pas** (les deux côtés insèrent au même endroit,
+`@@ -434,0 +435,4 @@`, et git déduplique).
+
+**Le vrai conflit de cette fonte, mesuré sur l'arbre que `git merge-tree` rend
+(`865a28664…`) :** `src/i18n.auto.js`, **cinq hunks**, un par bloc de langue — et dans les
+cinq, **le côté du train 5 est VIDE** :
+
+| hunk | ligne | côté train 5 | côté train 6 |
+|---|---|---|---|
+| 1 | 13904 | **0 ligne** | 3 lignes |
+| 2 | 27792 | **0 ligne** | 3 lignes |
+| 3 | 41680 | **0 ligne** | 3 lignes |
+| 4 | 55574 | **0 ligne** | 3 lignes |
+| 5 | 69463 | **0 ligne** | 3 lignes |
+
+Les trois lignes du train 6 sont ses clés neuves (« Plan nicht lesbar… », « Kein Schreibrecht
+„Kraftstoff“… », « Keine Berechtigung: der Server hat diese Änderung abgelehnt… »).
+→ **Prendre le côté du train 6 à ces cinq endroits ne perd RIEN**, puisque le train 5 n'y écrit
+pas. C'est un conflit de position, pas de fond.
+
+Le lot PDF a avancé depuis : sa tête est **`72f1b89f1`**, 22 commits sur **`c76f70b69`** (un
+commit de `train5-compo`), arbre propre, poussée, et il annonce sa suite complète verte à
+`079c31e99` (ancêtre de sa tête). Il n'entre quand même dans aucune fonte ce soir, mais il
+n'est plus « 10 rouges » : §6.4.
 
 **La fonte du train 6 doit donc emporter : `3be65483b` + `3eaf3c4c9` + `d666dc35c`** (ou le
 train 5 entier, ce qui est plus simple et plus sûr), **et repasser C0 et C0 bis**, puis
@@ -667,6 +727,69 @@ l'étape 3 et la suite complète. Le lot PDF à sa propre heure.
 
 **Et l'ordre entre les deux trains : le train 5 d'abord.** Poser le train 6 avant le train 5
 retirerait `d666dc35c` de ce qui est en ligne — le même défaut, d'un cran plus petit.
+
+### 6.4 LE LOT PDF (`72f1b89f1`) — DEUX CONFLITS DE SOURCE, ET UN JUMEAU PLUS PAUVRE
+
+Mesuré en lecture seule : `git merge-tree --write-tree --name-only origin/train5-compo 72f1b89f1`
+→ rc=1, **huit fichiers**. Et la répartition n'est pas celle du §3.1 :
+
+| fichier | nature | comment le résoudre |
+|---|---|---|
+| 4 artefacts LAUF-4 + `drehbuch/2026-12-03.kontrolle.json` + `src/diagnose/gate-sweep.json` | **fabriqués** | régénérer par la chaîne |
+| **`scripts/v10/lauf4/kontrollen.mjs`** | **SOURCE** — 9+/9− de chaque côté | **à lire, §ci-dessous** |
+| **`src/__tests__/lauf4/befunde-01-auszug-monat-geschlossen.test.js`** | **SOURCE** — train 5 27+/10−, lot PDF 70+/11− | **à lire ligne à ligne** |
+
+⚠ **`scripts/v10/lauf4/kontrollen.mjs` est le GÉNÉRATEUR, et il n'est pas régénérable.** 1 999
+lignes, **2 065 836 octets**, ligne la plus longue **13 798 caractères** : il porte la table
+`FAKTEN` tenue à la main, et c'est lui qui écrit les `*.kontrolle.json` (« Ne pas éditer à la
+main : relancer le générateur » est ce qu'il écrit dans SES SORTIES, pas ce qui le gouverne
+lui). On ne peut donc pas s'en sortir en le régénérant.
+
+**Et ce qu'il porte en conflit, c'est exactement les NEUF portes du §5.1** — les deux branches
+ont fait le même travail, séparément :
+
+| | enregistrements `FAKTEN` modifiés |
+|---|---|
+| train 5 | les neuf `unterkunft*` |
+| lot PDF | **les neuf mêmes** |
+
+Le bloc `monat` de ces neuf fiches est **ABSENT de la base `c76f70b69`** : les deux côtés l'ont
+**ajouté**, chacun de son côté. Longueurs du bloc, fiche par fiche :
+
+| porte | base | train 5 | lot PDF |
+|---|---|---|---|
+| `unterkunftRepository.aendern` | 0 | **482** | 230 |
+| `unterkunftRepository.belegen` | 0 | **512** | 300 |
+| `unterkunftRepository.loeschen` | 0 | **459** | 270 |
+| `unterkunftZuordnungRepository.anlegen` | 0 | **574** | 329 |
+| `unterkunftZuordnungRepository.aendern` | 0 | **436** | 259 |
+| `unterkunftZuordnungRepository.beenden` | 0 | **450** | 316 |
+| `unterkunftVertragRepository.anlegen` | 0 | **590** | 380 |
+| `unterkunftVertragRepository.aendern` | 0 | **484** | 290 |
+| `unterkunftVertragRepository.beenden` | 0 | **480** | 351 |
+
+Les neuf diffèrent, et **le jumeau du lot PDF est le plus pauvre** : il porte `eingabe`,
+`motif` et `quelle`, et **pas le champ `was`** que le train 5 y met, celui qui nomme l'appel,
+le calcul et la provenance de la mesure. Exemple, `unterkunftRepository.aendern` :
+
+- train 5 : `…"quelle":"src/modules/unterkunft/repository.js:65","was":"Unterkunft ändern (appel l.134, calcul kostenPatchMonate de monatsTore.js) ; vt2609-uk-01 n'a aucun contrat qui couvre le 15.11 …"`
+- lot PDF : `…"quelle":"src/modules/unterkunft/repository.js:65"}` — et c'est tout.
+
+Ils ne mesurent même pas la même chose : le train 5 éprouve `vt2609-uk-01` avec
+`kostenMonat: 777`, le lot PDF `vt2609-uk-03` avec `760`.
+
+→ **VERDICT : sur ces neuf fiches, prendre le côté du TRAIN 5.** Et le dire, parce que c'est
+exactement le cas où le réflexe se trompe : le lot PDF est la branche la plus RÉCENTE, et un
+`-X theirs` ou un « prends la plus à jour » **effacerait silencieusement les neuf champs `was`
+et changerait ce que l'instrument éprouve**. Une réparation faite deux fois produit des jumeaux
+d'inégale richesse, et la fonte doit prendre le plus RICHE, jamais le plus récent.
+
+**Bonne nouvelle au passage, et elle contredit une inquiétude que j'avais relayée :
+`src/i18n.auto.js` NE CONFLICTE PAS dans cette fusion** (`Auto-merging src/i18n.auto.js`, sans
+`CONFLICT`). Les +25 lignes du lot PDF sont mi-bloc, à côté de leur clé voisine ; les 5 de
+K-1676 sont en queue de chaque bloc de langue. Régions différentes, git s'en sort seul.
+**Mais trois parties écrivent dans ce dictionnaire engendré** (train 5, train 6, lot PDF) :
+à la fonte, prendre les trois apports, et ne jamais le trancher au `-X`.
 
 ---
 
