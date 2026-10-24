@@ -39,7 +39,9 @@ cette mesure : **`3eaf3c4c9`** (hotfix Lohn).
 | les 7 fichiers gelés | cause établie : un **`process.exit`** entre deux écritures. Réparation **côté CLI**, lot `t9` chez d2 | §5.2 sexies, §10.8 ② |
 | A3 et A5 | **vertes au staging** ; **A5 ne se joue PAS en production**, tranché par Wilfrid après que le coût ait été nommé | §9.4 bis, §10.8 ① |
 | le trou de motif `{was}` | **36 fiches** ; enrichir est bon pour le lecteur et **ne gagne AUCUNE rigueur** ; la fermeture est une campagne de la maison | §6.6 |
-| la fonte du lot PDF | **faite**, tête `4b412bff1`, C0 passe, **mot de Wilfrid donné** ; la suite entière tournait à la clôture | §10.0, §10.4 |
+| la fonte du lot PDF | ✅ **POSÉE AUX DEUX MONDES**, tête **`060506593`**, build **`index-DzlWMLpF.js`** (relu par moi), C0 sur les six, suite à **zéro échec**, registres **148/148** | **§10.9** |
+| les deux gestes d'écran du lot PDF | ⚠ **NON JOUÉS** — pas de rôle `sakra` parmi les quinze profils ; mot de Wilfrid : « Laisse ». **Preuve de BANC et de BUNDLE, pas d'ÉCRAN** | §10.9 |
+| `20261022130000`, la ligne de registre | ⚠ **écrite au staging**, contre mon §1.4 — défendable (l'outil a réellement rejoué), mais **la date de la ligne ne dit plus quand l'effet est arrivé** | §10.9 |
 
 ### Les dettes qui SURVIVENT à tout ce qui précède
 
@@ -1826,6 +1828,71 @@ décision**, avec une correction de cadrage :
 seulement si le §7.2 montre `app_state` encore publiée en production. **Elle précise que c'est
 la décision de Wilfrid et non la sienne, ce qui est exact** : §1.3, son Wortlaut du 22.10 06 h 05,
 sha `7879a7eff`.
+
+### 10.9 ✅ POSE FAITE SUR LES DEUX MONDES — §10 FERMÉ
+
+**Tout ce qui suit est ma propre mesure**, sauf les deux lignes marquées *relayé*.
+
+| | |
+|---|---|
+| tête posée | **`060506593`** — « Fonte du lot PDF : registres régénérés PAR LEURS OUTILS sur l'arbre fondu » |
+| build servi, **lu par moi** sur `https://josan-cockpit.de/` | **`index-DzlWMLpF.js`** — identique au chiffre annoncé |
+| *relayé* | 2 059 935 octets, md5 `65b99e65e13cb45d85f4f0e1e6a8998c` ; Version IDs staging `70ee3d9b…`, production `468d5bb5…` |
+| contenu | `4b412bff1`, `0a0004829` et `31b1c260d` sont **tous trois ancêtres** |
+| **C0** | les **six** empreintes retrouvées (les cinq du hotfix Lohn + `d666dc35c`) |
+| les deux autorités | `nurPdf.js` **177 lignes**, `dateiAnsicht.js` **103 lignes** |
+| *relayé* | suite entière : 2 930 fichiers / 1 sauté, **37 976 clauses, ZÉRO échec**, rc=0, 3 626 s ; chaîne Gate Sweep 38/38, point fixe **dès la première passe**, registre `rot 0` ; 253 morceaux sur 253 servis ; 4 services `ACTIVE_HEALTHY`, 0,0 rollback/s |
+
+**Les registres, mesurés par moi au staging :** **148**, et la seule migration du dépôt qui n'y
+soit pas est `20261016170000` — dont l'effet est posé depuis le 16.10 (§1.1). Zéro inconnue au
+registre. La migration A tient toujours (`lnb` 1, `nichtkonformitaet_massnahme` 5), et
+`app_state` est bien hors publication. *Relayé : la production est à 148 aussi, zéro écart dans
+les deux sens.*
+
+**La migration B est posée, et sa condition était remplie.** Le §1.3 l'autorisait « après le
+déploiement du client » — le client est désormais en ligne aux deux mondes, donc l'ordre de
+Wilfrid du 22.10 (« et enfin `20261022000500` aux deux mondes ») s'applique sans réserve. **Sa
+fenêtre a été respectée dans le bon sens : le client d'abord, elle ensuite.**
+
+> ⚠ **UN POINT OÙ MON VERDICT A ÉTÉ ÉCARTÉ, et je l'écris parce que c'est le genre de chose
+> qu'on ne retrouve plus après.** Le §1.4 disait de `20261022130000` : « on laisse, et on
+> l'écrit » — ne pas la rejouer au staging pour obtenir la ligne de registre, puisque son effet
+> y était déjà et que la décision 7 du 01.10 interdit de rattraper une ligne après coup. Elle a
+> été rejouée, et le staging porte maintenant sa ligne.
+>
+> **Est-ce une fabrication d'histoire ? Non, et il faut le dire aussi précisément que la
+> réserve.** La décision 7 vise l'INSERTION d'une ligne sans application. Ici la migration a été
+> réellement ré-appliquée par l'outil officiel, qui applique puis inscrit puis relit : la ligne
+> est donc littéralement vraie — la chaîne a posé cette migration. **Le seul coût est que la
+> DATE de cette ligne ne dit plus quand l'effet est arrivé** (le 22.10, par une autre voie).
+> Qu'aucun lecteur ne date l'effet depuis le registre : le §1.4 porte la mesure md5 qui le dit.
+
+⚠ **ET CE QUI N'EST PAS PROUVÉ — à lire comme tel.** **Les deux gestes d'écran n'ont pas été
+joués**, ni au staging ni en production, et pas par négligence : **le dépôt d'un
+Leistungsnachweis vit sur l'écran de la SAKRA, et il n'existe pas de rôle `sakra` parmi les
+quinze profils.** C'est un Mitarbeiter porteur de cette fonction, et le compte d'essai
+`p-vt2609-m01` ne la porte pas. Cherché en Disposition puis en Mitarbeiter, onglets et segments :
+seulement des champs `.xlsx`.
+
+**Mot de Wilfrid :** « Laisse, les bancs et le bundle servi suffisent comme preuve. »
+
+→ **Donc : preuve de BANC et de BUNDLE, pas preuve d'ÉCRAN.** C'est la distinction que tout ce
+document défend, et elle vaut contre nous ici comme elle a valu partout ailleurs. Ce qui est
+établi : les bancs des deux exigences sont verts, et le bundle servi contient la garde
+(`application/pdf,.pdf` dans `LnPostfach` et `postfachAdapter`, `[datei-ansicht] nicht lesbar`
+dans son morceau dédié) — *relayé, et c'est une bonne mesure*. Ce qui n'est **pas** établi :
+qu'une vraie Sakra, sur son écran, voie un `.jpg` renommé refusé et un fichier s'ouvrir au clic.
+
+**⭐ Et le §10.6 a payé, mieux que je ne l'avais écrit.** La suite a bien réécrit
+`flex-zeilen.json` et `WORTLAUT-ABDECKUNG.md` — **et DEUX autres de la même famille que je
+n'avais pas nommées**, que la session de pose a traitées pareil : `k3-datencenter-messung.json`
+(qui porte une mesure **Linux** qu'une course Windows écraserait) et `WELT-DUMP.json`. **Les
+quatre rendus à la tête sans être commis, `git status` propre avant le build.** Sans cet
+avertissement, le build serait parti d'un arbre sale et l'empreinte n'aurait plus été celle de
+la tête annoncée.
+
+**Ce qui reste du dossier**, et rien de plus : les 21 lignes de preuve périmées qui attendent K2,
+et le correctif du coloreur non commis (§10.5). Le 38/38 est resté intact.
 
 ### 10.5 ⛔ CE QUI DOIT RESTER OUVERT, PAR DÉCISION DE WILFRID
 
