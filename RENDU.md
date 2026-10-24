@@ -319,3 +319,112 @@ lot ? Je ne fusionne rien et je ne touche ni à `v2-socle` ni à la production.
 **Rappel de la section CANAL** : `send_message` est refusé de cette fenêtre
 (`elevated_session_untrusted_device`, sans `content_digest`), donc cette question
 voyage par ce fichier, qui est le canal de repli prévu par la marche d2 elle-même.
+
+---
+
+## 11 · PlanSendenKnopf — « tout sauf esthétique et premium » (mission ajoutée)
+
+Mission relayée par d2 le 24.10 à 11:46 UTC, depuis une capture de production :
+« mettre le bouton là là-bas est tout sauf esthétique et premium, change ça ».
+Le bouton « 📨 Plan an alle senden (39) » s'affichait en pilule sombre flottante
+en bas d'écran, détachée de tout.
+
+Le fichier n'était pas dans ma base : `git cherry-pick f57c34cf` (lot du hotfix
+`hotfix-uk-jeton-manuell`, sœur de ma base — **pas** fondue dans `v2-socle`, je
+l'ai vérifié). **Ma branche porte donc désormais ce lot du hotfix** : le train
+doit en tenir compte.
+
+### AVANT — la cause mesurée (chemin:ligne)
+
+Le montage était **déjà juste** : `src/legacy/App.jsx:5566`, le bouton est rendu
+immédiatement après `<WeekPicker/>`, dans `<header className="mainbar">`. Le
+défaut n'était donc pas « là là-bas » au sens du point de montage — c'était le
+**gabarit** et la **cascade** :
+
+| # | Chemin:ligne | Ce qui était mesuré |
+|---|---|---|
+| ① | `PlanSendenKnopf.jsx:23` | `className="btn-dark"` — **la grande action sombre de la maison** (`src/styles.js:111` puis `:1243` : fond navy, `padding:11px 16px`, rayon 13, `var(--fs-md)`, graisse 800, ombre `0 6px 18px rgba(16,23,34,.28)`). C'est le gabarit d'un **appel à l'action de page**. Ses voisins dans cette barre sont `.wp button` 34×36 (`:294`) et `.mbt` 38×38 (`:1748`) : hors d'échelle avec **chacun** d'eux. |
+| ② | `PlanSendenKnopf.jsx:23` | **aucun dimensionnement souple**, alors que `.mainbar` enveloppe (`src/styles.js:1148`, `:1807` — `flex-wrap:wrap`) et que le titre prend `min-width:min(100%,18ch)` sous 560 px (`:1825`, `:5478`). Au téléphone le bouton partait donc **sur sa propre rangée, sous le sélecteur de semaine** : la « pilule flottante en bas ». |
+| ③ | `PlanSendenKnopf.jsx:28` | `{tt("Plan an alle senden")} ({names.length})` — le compteur **cuit dans le libellé brut**, ce qui élargissait encore la pilule. |
+
+### APRÈS — ce qui change, et ce qui ne change pas
+
+**① Placement.** `App.jsx` n'est **pas touché**, zéro ligne : le montage était
+bon. Ce qui détachait le bouton est réparé dans la cascade —
+`.mainbar .plansend{flex:0 0 auto;height:36px;box-sizing:border-box}` : il ne
+s'étire plus, ne se laisse plus comprimer, s'aligne sur la rangée de ses voisins
+et ne part plus seul quand la barre enveloppe.
+
+**Pas de conteneur commun**, contrairement à T10, et c'est mesuré : le banc
+`src/__tests__/sim5-x16-lang-19-23-…` asserte la chaîne
+`header.mainbar.no-print > div.wp > div.jw > button.jw-knopf` en **enfants
+directs**. Une boîte commune la casserait. Banc rejoué : vert.
+
+**② Style premium, jetons seuls.** Même famille que `.wp button`
+(`src/styles.js:7032` sq.) : `border:var(--bd)`, `border-radius:var(--r-m)`,
+`box-shadow:var(--sh-1)`, même transition. Teinte par les jetons d'état —
+`background:var(--st-info-fl)`, `color:var(--st-info)` — qui portent **leur**
+version sombre (`:9445`, `:9492`) : aucune couleur en dur, et le mode sombre
+vient gratuitement. **Six états** : survol (`--bd-strong` + `--sh-2`),
+écrasement (`scale(.97)`), inactif, anneau de focus (`var(--ring)`), et **en
+cours** par `[aria-busy="true"]`. Au doigt, le plancher de la maison, posé là où
+ses voisins le prennent déjà (`:6520`) : `height:var(--tap)`.
+Le compteur sort de la phrase : `.plansend-n` est un badge discret,
+`font-weight:var(--fw-zahl)` — **jamais un 900 littéral** — et chiffres
+tabulaires.
+
+**③ Comportement.** Même fabricant (`planAnAlleSenden`), même compteur
+(`planEmpfaenger`), **mêmes clés i18n** : « Plan an alle senden » et la phrase
+d'aide sont inchangées, donc **aucune langue à retraduire** — le nombre sort du
+libellé pour devenir un badge, la clé ne bouge pas. Même droit, même silence.
+
+**LE SEUL DELTA DE FOND, et je le nomme** : un second clic **pendant le vol**
+n'a plus lieu (`laeuft`). C'est ce que l'état « en cours » demande pour ne pas
+mentir, et c'est réversible en une ligne si la parité stricte est préférée.
+Il n'ajoute **aucun mot** : l'état se dit par `aria-busy` et par la feuille,
+parce qu'un mot neuf coûte cinq langues et que celui-là n'en a pas besoin.
+
+### DISCIPLINE ET CODES NUS
+
+| Fichier | numstat | wc -l |
+|---|---|---|
+| `src/styles.js` | **3+/3−** | 21320 → **21320** (invariant) |
+| `src/legacy/App.jsx` | **intact** | — |
+| `PlanSendenKnopf.jsx` (fichier neuf du hotfix, aucune contrainte 1:1) | réécrit | 29 → 71 |
+| `src/__tests__/sim5-plansenden-knopf.test.js` | fichier neuf | 150 |
+
+Les règles neuves sont **empaquetées sur des lignes existantes**, comme la
+feuille l'exige elle-même (`src/styles.js:1825` : « Ajoute sur CETTE ligne, pas
+sur une ligne neuve : styles.js est cité par ligne »).
+`font-weight:900` littéraux : **135** (plafond). eslint **0**.
+
+**BANC** `src/__tests__/sim5-plansenden-knopf.test.js` :
+
+| | EXIT | Tests |
+|---|---|---|
+| ROUGE (tête `64f7ef5c`) | **1** | **10 rouges / 12** |
+| VERT | **0** | **12 verts / 12** |
+
+Les 2 verts du rouge étaient le **montage** et le **comportement** : ils ne
+devaient pas bouger, et ils n'ont pas bougé. Contre-épreuve : avec l'extracteur
+de règle corrigé (il lit désormais **l'union** des blocs d'un sélecteur, parce
+que `@media(max-width:820px)` à la l.6519 précède le bloc premium de la barre à
+la l.7036) et les deux fichiers revertés, le banc reste **10 rouges / 12** — il
+mesure la correction, pas son outillage.
+
+**GARDES REJOUÉES** : **16 fichiers, EXIT=0, 401 verts / 401** — dont la chaîne
+`mainbar`, le balayage des rangées flex, **les deux bancs du hotfix**
+(`lot7-apres-l-attente`, `t7-unterkunft-sichtbar-am-plan`), `p0.design-premium`,
+`p1.schirme-premium`, `revue-premium-30-09`, `charte4b.sweep`,
+`design.klassen-existieren`, `design.schrift-einheitlich`, `wortlaut-444` ×2,
+`p3.coque`, `agenten-responsive-shell`, `breiter-schirm-21-9`, et le banc T10.
+
+`src/diagnose/flex-zeilen.json` : `gelesene` 225 → 226 (le cherry-pick ajoute
+deux fichiers à l'arbre, le balayage en lit un de plus) ; `reihen` reste à **468**,
+aucun cas accusé neuf. Régénéré dans le même commit, contrat de son banc.
+
+**AVERTISSEMENT POUR LE TRAIN** : cette branche porte maintenant le lot du
+hotfix `f57c34cf` (App.jsx, `planSenden.js`, `planAnzeige.js`, deux bancs) par
+cherry-pick, parce que le fichier à restyler n'existait pas dans `v2-socle`. Il
+faut donc soit fondre `hotfix-uk-jeton-manuell` d'abord, soit prendre cette
+branche qui le contient — mais pas les deux à l'aveugle.
