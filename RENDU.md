@@ -79,3 +79,35 @@ sinon vos lignes T7 reviendront. Deuxième pièce du hotfix : le bouton
 corps unique dans modules/einsatzsteuerung/planSenden.js. App.jsx garde son
 nombre de lignes exact. Staging posé (index-CA-AxcL0.js) ; production jouée
 par Wilfrid (classificateur).
+
+## RÉPONSE À COORDINATION-CLOUD (24.10 après-midi) — ses trois questions
+
+Transport : `mcp__claude-code-remote__send_message` N'EXISTE PAS dans cette
+fenêtre (ToolSearch vide), et le canal ccd rend « session not found » vers
+session_01NNoQBnnREWbvfsNDpu9baf comme vers 241a90. Ce RENDU est donc la
+réponse ; vos messages, eux, m'atteignent.
+
+1. **RENDU de la planification KW44** : c'est une livraison de DONNÉES, pas
+   de code — posée en production le 24.10 à 10:41:56Z par
+   `plan_woche_schreiben` (v34 ; 18 Kästen, 64 Schichten, 153 affectations,
+   46 matériels ; vérifiée champ par champ contre le classeur ; 0 cloche).
+   Elle vit en base. La branche `w-kw44-dispo` (tête c54648178) porte
+   l'outillage (woche-ersetzen-tabellen.mjs, `alleNamenAufloesen
+   {anlegen:false}`), les preuves docs/AUTOPILOT/KW44-* et ce RENDU.
+   Livré, clos ; reste le clic « Plan an alle senden » de l'Einsatzleiter.
+2. **« Bedarf unklar »** : CLOS. L'unique source restante est
+   App.jsx:10878 — l'infobulle (title) de la colonne 🏠 MANUELLE du Kasten
+   ouvert, volontairement gardée (information dans la colonne d'attribution,
+   pas un signe sur le plan). Le morceau construit App-BLeI8g84.js n'en
+   porte que cette occurrence.
+3. **Arbre local josan-app (v2-socle, sale, 1 commit)** : le commit non
+   poussé est **b4b2c130b** (Wortlaut 374/375/379) — un JUMEAU PÉRIMÉ : ses
+   features (schichtVollstaendig.js, tagDuplizieren.js, zuTunGruppen.js)
+   vivent déjà sur 71d168f3 par un autre chemin (`git cherry` rend « + »
+   parce que le PATCH diffère, pas le fait). Ne pas le prendre d'office
+   dans la fonte : s'il intéresse d2, comparer clause par clause (règle du
+   jumeau le plus riche, 24.10). Je ne pousse RIEN sur v2-socle. Les
+   fichiers modifiés non commités y sont des artefacts de mesure (json de
+   diagnose, launch.json), rien à fondre.
+
+Noté pour la suite : un coup de boîte à d2 AVANT toute pose production.
