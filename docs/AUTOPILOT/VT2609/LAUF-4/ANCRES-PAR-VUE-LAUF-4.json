@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-24T07:26:30.189Z",
+ "erzeugtAm": "2026-10-24T10:46:32.626Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,13 +13,13 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 2458,
+  "ancresDansLeCode": 2459,
   "vues": 70,
   "ancresIntrouvables": 573,
   "avecCandidate": 275,
   "sansCandidate": 298,
   "lecturesConcernees": 1708,
-  "lecturesTotales": 13412
+  "lecturesTotales": 13421
  },
  "parVue": {
   "*dispo": [
@@ -20888,6 +20888,11 @@
     "zeile": 6788
    },
    {
+    "anker": "wochenplan.unterkunft-berechtigt",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 10872
+   },
+   {
     "anker": "wochenplan.unterkunft-pruefen",
     "datei": "src/legacy/App.jsx",
     "zeile": 10951
@@ -28430,7 +28435,7 @@
      "2026-11-28|gf|veraltet|bestaetigungRepository.bloeckeVerschieben#kontrolle",
      "2026-11-28|gf|veraltet|bestaetigungRepository.bloeckeVerschieben#kontrolle"
     ],
-    "ancresDeLaVue": 532,
+    "ancresDeLaVue": 533,
     "candidates": [
      {
       "anker": "assistent.plan-satz",
@@ -28483,7 +28488,7 @@
      "2026-11-28|gf|veraltet|distanzRepository.adresseGeaendert#kontrolle",
      "2026-11-28|gf|veraltet|distanzRepository.adresseGeaendert#kontrolle"
     ],
-    "ancresDeLaVue": 532,
+    "ancresDeLaVue": 533,
     "candidates": [
      {
       "anker": "assistent.plan-satz",
@@ -28543,7 +28548,7 @@
      "2026-11-26|einsatzleiter|ohne-s3|planungRepository.writeWeekZusammengefuehrt#kontrolle",
      "2026-11-26|einsatzleiter|ohne-r2|planungRepository.writeWeekZusammengefuehrt#kontrolle"
     ],
-    "ancresDeLaVue": 532,
+    "ancresDeLaVue": 533,
     "candidates": [
      {
       "anker": "assistent.plan-satz",
@@ -31248,7 +31253,7 @@
      "2026-12-09|einsatzleiter|erfahrung-dunkel|einsatzleiter#v3",
      "2026-12-09|einsatzleiter|erfahrung-140|einsatzleiter#v3"
     ],
-    "ancresDeLaVue": 532,
+    "ancresDeLaVue": 533,
     "candidates": [
      {
       "anker": "wochenplan.zeile-hoch",
@@ -31930,7 +31935,7 @@
      "2026-12-02|gf|veraltet|kettenRepository.vorbereiten#kontrolle",
      "2026-12-02|gf|veraltet|kettenRepository.vorbereiten#kontrolle"
     ],
-    "ancresDeLaVue": 532,
+    "ancresDeLaVue": 533,
     "candidates": [
      {
       "anker": "kette.kandidaten",
