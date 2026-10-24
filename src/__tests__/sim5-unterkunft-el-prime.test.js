@@ -61,8 +61,13 @@ const NEUE_WORTE = [
   "Unterkunft abwählen?",
   "Dieser Mitarbeiter ist bereits untergebracht — das Dossier wird geschlossen und der Unterkunft-Manager benachrichtigt.",
   "Abwählen und Dossier schließen",
-  "Unterkunft-Berechtigung gesetzt ✓",
-  "Unterkunft-Berechtigung entfernt",
+  // 24.10.2026, T11 · VOCABULAIRE (decision de la coordination sous mandat) :
+  // le libelle de la marque est « Unterkunft-EL-Marke gesetzt / entfernt », le
+  // MOTIF DU REGISTRE (modules/verlauf/aktionen.js l.1146-1147). Le toast du
+  // Wochenplan disait « Unterkunft-Berechtigung » : deux mots pour un seul
+  // fait, dans le journal et a l ecran. Clause re-visee 1:1.
+  "Unterkunft-EL-Marke gesetzt ✓",
+  "Unterkunft-EL-Marke entfernt",
 ];
 
 /** La cellule 🏠 du Kasten, bornée comme en t7/t8. */
