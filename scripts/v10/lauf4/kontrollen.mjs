@@ -999,15 +999,27 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
         // exactement la faute que ce lot a diagnostiquée : elle ne se répare
         // pas en la retournant.
         //
-        // DONC : l'inverse n'est posé QUE s'il a sa recette nommée au
-        // registre. Sinon la dette se compte ici, le banc rend NICHT SPIELBAR
-        // (pruefer.mjs:783), et ce qui reste à faire est NOMMÉ plutôt que
-        // fabriqué : écrire dans `ohne.RÜCKWEG.eingabe` la valeur d'avant,
-        // porte par porte, mesurée dans le monde du jour — un travail de
-        // fiche, pas une dérivation.
-        if (inverse && oR.eingabe) passKontrollParameter = { RÜCKWEG: { tor: inverse, eingabe: oR.eingabe } };
-        else if (inverse) bericht.ruckwegSansInverse.push({ porte: t.porte, code: codeR,
-          motif: `${codeR} sans \`ohne.RÜCKWEG.eingabe\` : la recette du retour n'est pas nommée (inverse ${inverse}), le retour ne se joue pas` });
+        // ET RETENIR L'INVERSE N'EST PAS LA RÉPONSE NON PLUS, MESURÉ AUSSI :
+        // ne poser le contrôle que sur une recette NOMMÉE (donc rendre NICHT
+        // SPIELBAR tout le reste) coûte, sur ces mêmes 7 jours, **50 cellules
+        // VERTES** — des retours que le banc jouait avec l'entrée de l'aller et
+        // qui remettaient réellement l'état. Un vert gagné sur une entrée non
+        // nommée reste une mesure ; le jeter pour éviter six rouges est une
+        // perte sèche. Les deux essais sont donc retirés et l'inverse est posé
+        // comme avant, avec sa recette quand elle existe.
+        //
+        // CE QUI RESTE VRAI, ET CE QUI N'EST PAS DANS CE FICHIER : des quatre
+        // issues du juge sur une entrée NON nommée, trois sont déjà justes —
+        // l'entrée qui ne se construit pas est NON STATUÉE (pruefer.mjs:803),
+        // le refus de l'inverse est NON STATUÉ (:849), le retour qui remet
+        // l'état est VERT. La quatrième ne l'est pas : un inverse qui PASSE et
+        // ne remet pas l'état est compté FAIL (:875) alors que l'entrée jouée
+        // est celle de l'aller, pas une recette. C'est là que vivent les
+        // rouges `koordinationRepository.entscheidungSchliessen` /
+        // `.entscheidungZuruecknehmen` et `nichtkonformitaetenRepository.
+        // bewerten` — et la ligne à corriger est dans `banc/pruefer.mjs`, le
+        // fichier de M4/K12, pas ici. Ce lot la nomme au lieu de la contourner.
+        if (inverse) passKontrollParameter = { RÜCKWEG: { tor: inverse, ...(oR.eingabe ? { eingabe: oR.eingabe } : {}) } };
         else bericht.ruckwegSansInverse.push({ porte: t.porte, code: codeR, motif: "R0 sans hin.tor au registre" });
       } else {
         bericht.ruckwegSansInverse.push({ porte: t.porte, code: codeR, motif: oR ? `code ${codeR} : l'essai du registre dit lui-même qu'aucun inverse n'existe (non-jouabilité, pas un trou) — voir f.ohne.RÜCKWEG.essai` : "aucune entrée ohne.RÜCKWEG au registre : inverse non posé, pas deviné" });
@@ -1155,14 +1167,10 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
       let kontrollParameter;
       if (k === "RÜCKWEG") {
         const inverse = code === "R0" ? (f.hin && f.hin.tor) : tor2;
-        // 24.10.2026 · LOT GS③ — même règle que sur le passage (l.956, où le
-        // relevé de l'essai dérivé est écrit) : l'inverse n'est posé que s'il
-        // a sa recette NOMMÉE au registre. Sans elle, le juge rejouerait
-        // l'entrée de l'aller sur l'inverse, et le refus de l'essai se lirait
-        // comme un défaut de la porte.
-        if (inverse && o.eingabe) kontrollParameter = { RÜCKWEG: { tor: inverse, eingabe: o.eingabe } };
-        else if (inverse) bericht.ruckwegSansInverse.push({ porte: t.porte, code,
-          motif: `${code} sans \`ohne.RÜCKWEG.eingabe\` : la recette du retour n'est pas nommée (inverse ${inverse}), le retour ne se joue pas` });
+        // 24.10.2026 · LOT GS③ — inchangé, et le relevé des deux essais qui
+        // ont échoué ici est écrit à la l.956 (l'entrée dérivée : 28 FAIL de
+        // plus ; l'inverse retenu : 50 verts perdus).
+        if (inverse) kontrollParameter = { RÜCKWEG: { tor: inverse, ...(o.eingabe ? { eingabe: o.eingabe } : {}) } };
         else bericht.ruckwegSansInverse.push({ porte: t.porte, code });
       }
       // GARDE-DE-DOMAINE-INCONNU (M4, 15.10.2026) : même défaut que RÜCKWEG, sur
