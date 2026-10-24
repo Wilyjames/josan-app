@@ -1,4 +1,4 @@
-# RENDU 792a811b — lot `t9-unterkunft-el-prime`
+# RENDU af3281b7 — lot `t9-unterkunft-el-prime`
 
 > Canal de secours : `send_message` vers `session_0191VVw41w8MN1WPX7jXawsh` a été
 > REFUSÉ, non pas par une demande d'approbation mais par une erreur
@@ -6,8 +6,10 @@
 > you named needs proof of a trusted device, and the server would not vouch for
 > this session. Nothing was sent or changed. » Rien n'est parti. D'où ce fichier.
 
-Tête du travail : **`792a811b`** (branche `t9-unterkunft-el-prime`, poussée).
-Jalons : `0e5721c9` le lot, `792a811b` la suite d'ordre « UNE case, UN FAIT ».
+Tête du travail : **`af3281b7`** (branche `t9-unterkunft-el-prime`, poussée).
+Jalons : `b925a8d4` le banc rouge, `0e5721c9` le lot, `792a811b` la suite
+d'ordre « UNE case, UN FAIT », `cfe99348` ta correction I1, `af3281b7` la fiche
+de faits de la chaîne.
 Banc ROUGE d'abord : **`b925a8d4`** — 6 clauses, 6 rouges sur `09aa18e9f`,
 chacune nommant son défaut (détection auto au plan sans Freigabe ; pas de case
 EL ; rouge hors « coché-pas-logé » ; décocher-logé sans confirmation / clôture /
@@ -134,3 +136,84 @@ retour en arrière : `markiert:elMarkeGesetzt(` ne doit plus paraître dans
 App.jsx, et la règle ne lit la marque qu'une seule fois.
 
 Plus rien d'ouvert sur ce lot.
+
+
+---
+
+# MISSION COMPLÉMENTAIRE — la fiche de faits de la porte (`af3281b7`)
+
+La fiche de `unterkunftElMarkeRepository.setzen` est écrite dans la table
+FAKTEN de `scripts/v10/lauf4/kontrollen.mjs`, posée juste après sa voisine de
+cellule (`unterkunftRepository.tagSetzen` : même écran, même colonne 🏠, dont
+j'ai repris la forme autant que celle de `chatRepository.dispoSenden`).
+
+Tout est **mesuré à la source**, chaque `quelle` avec chemin:ligne. `recht` :
+`torWache("unterkunft")` (elMarke.js:115), porte sérialisée (l.113). `doppel` :
+la garde `gesetzt === !!da` (l.90), AVANT toute écriture. `idempotenz` : ta
+Kennung de `cfe99348` (l.93) et le dédoublonnage (l.98). `cas` : deux
+chantiers, deux marques — décision ①. `audit` :
+`unterkunft_el_marke_gesetzt`/`_entfernt` (l.100-102). Les cinq blocs `ohne` :
+CLOSED MONTH (M2, mesuré — 0 verrou de mois dans le fichier : la marque ne
+déplace ni euro ni nuit), MISSING REASON (G0 — `setzen` ne prend pas de
+`grund` ; le motif vit à l'autre bout, `entscheidungZuruecknehmen`,
+repository.js:2028), IDEMPOTENCE (I0), RÜCKWEG (R0 — la MÊME porte défait,
+`gesetzt: false`), NOTIFICATION (N0 — mesuré, cette porte ne sonne pas ; le
+cocher sonne par `entscheidungFesthalten` chez les trois profils de
+`UNTERKUNFT_ENTSCHEIDUNG_EMPFAENGER`, repository.js:1748/2013, et le
+décocher-logé par elPrime.js:206-215).
+
+## Trois choses que tu dois savoir, parce qu'elles s'écartent de ta demande
+
+**① LE BLOCAGE N'ÉTAIT PAS REPRODUCTIBLE SUR CET ARBRE.** Mesuré avant
+d'écrire : ma porte **n'est pas dans le Gate Sweep committé** (684 portes dans
+`src/diagnose/gate-sweep.json`, 43 `unterkunft*`, aucune n'est celle-ci), donc
+`bericht.fehlendeFakten` était **vide**. `node scripts/v10/lauf4/kontrollen.mjs`
+sortait déjà **0** avec « 3234 gestes sur 16 jours », et
+`kontrollen-motif` + `kontrollen` passaient **14/14**. Le compteur non vide
+s'appelle `kontrollFaktenFehlen` (4 entrées, aucune n'est ma porte), pas
+`fehlendeFakten`. Ton relevé vient d'un sweep **régénéré chez toi** ; le
+mécanisme que tu décris est exact (l.474-476 → 0 jour, sortie 1 l.1989), mais
+il ne se déclenche qu'avec ma porte dans le sweep. J'ai donc validé la fiche
+en **injectant** l'entrée de la porte dans le sweep passé en paramètre à
+`erzeugeKontrollen` (son argument, l.433), par un script jetable hors dépôt —
+une mesure, pas une supposition.
+
+**② J'AI DÛ TOUCHER App.jsx, en plus de `kontrollen.mjs`.** Tu demandais
+« le `ankerName` RÉEL que ton lot a posé sur la case » : **il n'y en avait
+aucun**, je n'en avais pas posé. Une ancre inventée part en `ankerVorschlag`
+et échoue devant Chrome (l.524-526). Elle est donc posée pour de vrai —
+`data-anker="wochenplan.unterkunft-berechtigt"`, remplacement 1:1, App.jsx
+reste à **22593** lignes — avec les clefs de rangée
+`data-tag`/`data-kasten`/`data-zeile`/`data-ma`/`data-baustelle`, parce que la
+case se répète par (homme, jour) dans le Kasten et que le littéral seul n'est
+pas unique (la leçon d'ANC1 sur `todoPruefungAufheben`). Mesurée :
+`ankerPruefen` rend `{ anker: ["wochenplan.unterkunft-berechtigt"], quelle:
+"src/legacy/App.jsx:10872" }`, **sans** `vorschlag`. Deux clauses du banc t9
+l'y maintiennent — d'où le banc dans le même commit.
+
+**③ CE QUI N'EST PAS MESURABLE EST DIT, PAS INVENTÉ** (`zweifel`, six points).
+La porte est née le 24.10, après l'écriture du Drehbuch : **aucune ligne ne
+joue la case**. Le jour est donc CONSTRUIT sur deux lignes mesurées du 28.11 —
+l'Einsatzleitung joue le Kasten par ses ancres (`DREHBUCH-14-TAGE.md:407`) et
+M01 a sa Schicht sur VT2609-B05 Darmstadt (`:380`) — et non scripté. `funktion`
+reste **vide** : aucun szenario de `seiten-abdeckung.json` ne peut servir une
+porte plus jeune que lui. Le nom affiché « Jonas Weber » est **dérivé** de
+l'identifiant mesuré `m01-jonas-weber`. Je n'ai pas fabriqué de preuve pour
+faire taire un instrument — c'est la règle que `kontrollen.mjs` s'écrit à
+lui-même l.462-463.
+
+## Codes NUS de la mission complémentaire
+
+| essai | code |
+|---|---|
+| `node scripts/v10/lauf4/kontrollen.mjs` | **0** — « 3234 gestes sur 16 jours ; 0 faute(s) de schéma ; 0 fichier(s) réécrit(s) » |
+| le même, **sweep injecté** (validation réelle de la fiche) | **0** — `fehlendeFakten` 0, 16 jours / 3240 gestes, 7 gestes nomment la porte, 0 `kontrollFaktenFehlen`, 0 `ankerNichtImCode`, 0 `ohneSchirmLesen` pour elle |
+| `kontrollen-motif.test.js` + `kontrollen.test.js` | **0** — 14 / 14 |
+| mes sept bancs (dont t9 6/6) | **0** — 66 / 66 |
+| le banc t9 rejoué sur `09aa18e9f` | **1** — 6 rouges / 6 |
+| `npx eslint` · `npm run build` | **0** · **0** |
+
+**Aucun artefact fabriqué n'est committé** : la chaîne a réécrit 0 fichier,
+`docs/` est intact, `src/diagnose/gate-sweep.json` n'est pas touché. Les trois
+seuls fichiers du commit sont `scripts/v10/lauf4/kontrollen.mjs`,
+`src/legacy/App.jsx` (l'ancre, 1:1) et le banc t9.
