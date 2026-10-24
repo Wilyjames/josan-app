@@ -37,7 +37,7 @@
 //    ⑪ la levée est refusée à qui n'a pas `config.write`.
 //
 //  LA MIGRATION mesurée ici :
-//  supabase/migrations/20261024120000_t11_divergenz_gezielt_aufheben.sql
+//  supabase/migrations/20261024230000_t11_divergenz_gezielt_aufheben.sql
 //  ÉCRITE ET JAMAIS APPLIQUÉE depuis cette fenêtre : seul ce banc l'exécute,
 //  en mémoire. La pose passe par la fenêtre POSE.
 //
@@ -54,7 +54,7 @@ import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 
 const ROOT = process.cwd();
 const MIG = path.join(ROOT, "supabase", "migrations");
-const MIGRATION = "20261024120000_t11_divergenz_gezielt_aufheben.sql";
+const MIGRATION = "20261024230000_t11_divergenz_gezielt_aufheben.sql";
 const K4B = "20260912320000_k4b_die_gesten_erreichen_den_browser.sql";
 const CASCADE = path.join(ROOT, "src", "lib", "baustelleCascade.js");
 
