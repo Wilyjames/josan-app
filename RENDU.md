@@ -177,12 +177,13 @@ entière rejouée sur le clone profond le confirme :
 
 ```
 npx vitest run   → EXIT=0
-Test Files  2931 passed | 1 skipped (2932)
-     Tests  37977 passed | 10 skipped (37987)
+Test Files  2932 passed | 1 skipped (2933)
+     Tests  37979 passed | 10 skipped (37989)
 ```
 
-**0 rouge.** 37972 verts au socle, + les 5 cas du banc T10 = 37977 : le compte
-tombe juste, rien d'autre n'a bougé de couleur.
+**0 rouge.** 37972 verts au socle, + les 5 cas du banc des Schichten + les 2 du
+banc carburant (§7) = 37979 : le compte tombe juste, rien d'autre n'a bougé de
+couleur. (Un premier passage rendait 37977 : il précédait le banc carburant.)
 
 ## 6. Commits
 
