@@ -1,0 +1,75 @@
+// ============================================================
+//  24.10.2026 · ORDRE DE WILFRID — « si un mitarbeiter a déjà reçu le
+//  planning, ça ne doit plus envoyer à ce mitarbeiter-là. Ça ne doit
+//  envoyer qu'à ceux qui n'ont pas reçu. Et le chiffre entre parenthèses
+//  doit dire cela. »
+//
+//  Ce banc mesure LA RÈGLE, pas l'écran : `planSendenLage` (le chiffre) et
+//  le filtre `nurNeue` de `planAnAlleSenden` (l'envoi). « A reçu » se lit
+//  dans `state:wa` par `wKey` — l'autorité de l'horloge des Bestätigungen,
+//  celle que l'envoi in-app ET le lien wa.me posent tous deux (07.10).
+//  La boîte de confirmation NOMME les destinataires : c'est par elle qu'on
+//  observe QUI partirait, sans rien envoyer (elle répond non).
+// ============================================================
+import { describe, it, expect } from "vitest";
+import { planSendenLage, planAnAlleSenden } from "../planSenden.js";
+import { wKey } from "../../bestaetigung/logic.js";
+
+const WEEK = { tag: "26.10-01.11.26", monday: "2026-10-26", blocks: [] };
+const EINS = [
+  { name: "Anna Muster", block: 0, tag: 0 },
+  { name: "Bernd Beispiel", block: 0, tag: 1 },
+  { name: "Anna  Muster", block: 1, tag: 2 },     //  même femme, graphie divergente
+  { name: "Ohne Fiche", block: 1, tag: 3 },        //  aucun dossier : pas de Mitteilung
+];
+const STAMM = { mitarbeiter: [
+  { id: "ma-anna", name: "Anna Muster" },
+  { id: "ma-bernd", name: "Bernd Beispiel" },
+] };
+
+describe("la Lage : le chiffre dit qui n'a pas encore reçu", () => {
+  it("dédoublonne, écarte les sans-fiche, et lit « a reçu » dans state:wa", () => {
+    const leer = planSendenLage({ week: WEEK, waState: {}, stammdaten: STAMM, eins: EINS });
+    expect(leer.alle).toEqual(["Anna Muster", "Bernd Beispiel", "Ohne Fiche"]);
+    expect(leer.mitFiche).toEqual(["Anna Muster", "Bernd Beispiel"]);
+    expect(leer.offen).toEqual(["Anna Muster", "Bernd Beispiel"]);
+
+    const anna = { [wKey(WEEK.tag, "Anna Muster")]: "2026-10-24T12:00:00.000Z" };
+    expect(planSendenLage({ week: WEEK, waState: anna, stammdaten: STAMM, eins: EINS }).offen)
+      .toEqual(["Bernd Beispiel"]);
+  });
+
+  it("tout le monde a reçu → offen est vide, et l'envoi nurNeue ne demande même pas", async () => {
+    const alle = {
+      [wKey(WEEK.tag, "Anna Muster")]: "x",
+      [wKey(WEEK.tag, "Bernd Beispiel")]: "x",
+    };
+    expect(planSendenLage({ week: WEEK, waState: alle, stammdaten: STAMM, eins: EINS }).offen).toEqual([]);
+    let gefragt = 0;
+    const r = await planAnAlleSenden({ week: WEEK, wi: 0, hinweise: {}, stammdaten: STAMM,
+      wochen: [], eins: EINS, setMsgs: () => {}, setWaState: () => {}, toast: () => {},
+      nurNeue: true, waState: alle, bestaetigen: () => { gefragt += 1; return true; } });
+    expect(r).toBe(false);
+    expect(gefragt).toBe(0);
+  });
+});
+
+describe("l'envoi nurNeue : la boîte ne nomme QUE ceux qui n'ont pas reçu", () => {
+  it("qui a déjà reçu n'est plus dérangé", async () => {
+    const anna = { [wKey(WEEK.tag, "Anna Muster")]: "2026-10-24T12:00:00.000Z" };
+    let genannt = null;
+    await planAnAlleSenden({ week: WEEK, wi: 0, hinweise: {}, stammdaten: STAMM,
+      wochen: [], eins: EINS, setMsgs: () => {}, setWaState: () => {}, toast: () => {},
+      nurNeue: true, waState: anna,
+      bestaetigen: (b) => { genannt = b.details; return false; } });   //  non : rien ne part
+    expect(genannt).toBe("Bernd Beispiel");
+  });
+
+  it("sans nurNeue, le geste d'hier ne change pas : tous les noms du plan", async () => {
+    let genannt = null;
+    await planAnAlleSenden({ week: WEEK, wi: 0, hinweise: {}, stammdaten: STAMM,
+      wochen: [], eins: EINS, setMsgs: () => {}, setWaState: () => {}, toast: () => {},
+      bestaetigen: (b) => { genannt = b.details; return false; } });
+    expect(genannt).toBe("Anna Muster, Bernd Beispiel, Ohne Fiche");
+  });
+});

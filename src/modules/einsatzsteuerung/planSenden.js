@@ -38,15 +38,44 @@ export const planSendenEinsaetze = (week) =>
   week ? weekEinsaetze(week).filter(geplanteSchicht) : [];
 
 /**
+ *  24.10.2026, deuxième ordre de Wilfrid sur le même bouton : « si un
+ *  mitarbeiter a déjà reçu le planning, ça ne doit plus envoyer à ce
+ *  mitarbeiter-là. Ça ne doit envoyer qu'à ceux qui n'ont pas reçu. »
+ *  Et le chiffre affiché doit dire CELA — pas le compte brut des noms du
+ *  plan (39, qui comptait aussi les noms sans fiche).
+ *
+ *  LA LAGE, calculée d'une seule main pour l'écran ET pour l'envoi :
+ *    · `alle`      — les destinataires du plan (planEmpfaenger, dédoublonnés) ;
+ *    · `mitFiche`  — ceux qu'une Mitteilung peut vraiment atteindre ;
+ *    · `offen`     — ceux qui n'ont PAS ENCORE reçu le plan de CETTE semaine.
+ *  « A reçu » se lit où l'app l'a toujours lu : `state:wa` par `wKey`
+ *  (l'horloge des Bestätigungen, 07.10) — l'envoi in-app ET le lien wa.me
+ *  la posent tous deux, une seule autorité.
+ */
+export function planSendenLage({ week, waState, stammdaten, eins = null }) {
+  const einsaetze = eins || planSendenEinsaetze(week);
+  const alle = planEmpfaenger(einsaetze);
+  const mitFiche = alle.filter((n) => maByName(stammdaten, n));
+  const offen = mitFiche.filter((n) => !(waState || {})[wKey(week && week.tag, n)]);
+  return { einsaetze, alle, mitFiche, offen };
+}
+
+/**
  *  L'envoi lui-même : la boîte NOMME les destinataires (un envoi ne se
  *  reprend pas), puis une Mitteilung par homme, dans sa langue, et l'heure
  *  d'envoi posée pour l'horloge des Bestätigungen.
  *  Rend `true` quand quelque chose est parti.
  */
 export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
-  eins = null, setMsgs, setWaState, toast, bestaetigen = frage }) {
+  eins = null, setMsgs, setWaState, toast, bestaetigen = frage,
+  //  `nurNeue` : la règle du 24.10 — seuls ceux qui n'ont pas encore reçu le
+  //  plan de cette semaine reçoivent ; qui l'a déjà n'est plus dérangé.
+  //  L'écran WhatsApp garde son geste historique (relance = renvoyer à tous).
+  nurNeue = false, waState = null }) {
   const einsaetze = eins || planSendenEinsaetze(week);
-  const names = planEmpfaenger(einsaetze);
+  const names = nurNeue
+    ? planSendenLage({ week, waState, stammdaten, eins: einsaetze }).offen
+    : planEmpfaenger(einsaetze);
   if (!names.length) return false;
   if (!await bestaetigen({ titel: tt("Einsatzplan an alle Eingeplanten senden?"), gefahr: false,
     text: `${names.length} ${tt("eingeplante Mitarbeiter erhalten eine App-Mitteilung.")}`,
