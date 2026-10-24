@@ -45,12 +45,27 @@
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
+import { execSync } from "node:child_process";
 import { MEM, setDemo, setGlobalDemo } from "../lib/storage.js";
 import { setVerlaufAkteur, verlaufListe } from "../lib/verlauf.js";
 import { _resetDemo } from "../modules/notifications/repository.js";
 
 const DREHBUCH = "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch";
 const AKTEUR = "T10-GS3-Rueckweg";
+
+//  LE DREHBUCH SE LIT À DEUX ENDROITS, ET C'EST LA SEULE FAÇON DE MESURER UN
+//  CORRECTIF (24.10.2026, soir). Les sorties engendrées ne se commettent pas
+//  (règle du lot) : un banc qui ne lirait que l'arbre de travail mesurerait
+//  « le dernier qui a lancé le générateur », et ses chiffres déclarés
+//  tomberaient à la première régénération — c'est ce qui est arrivé à quatre
+//  clauses de ce fichier. L'ÉTAT D'AVANT se lit donc dans le SOCLE, par son
+//  empreinte (immuable, committée), et l'ÉTAT D'APRÈS dans l'arbre, qui porte
+//  le générateur corrigé. Le même geste, deux fois, avant et après.
+const SOCLE = "71d168f3";
+const fichiersDrehbuch = () => readdirSync(DREHBUCH).filter((x) => x.endsWith(".kontrolle.json")).sort();
+const lireDrehbuch = (f, ref) => ref
+  ? execSync(`git show ${ref}:${DREHBUCH}/${f}`, { encoding: "utf8", maxBuffer: 1 << 28 })
+  : readFileSync(`${DREHBUCH}/${f}`, "utf8");
 
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
@@ -63,38 +78,63 @@ beforeEach(() => {
 //  générateur a posés et on compare l'entrée de l'aller à celle du retour.
 // ------------------------------------------------------------
 describe("⓪ GS③ · l'instrument — le geste aller rejoue l'entrée du retour", () => {
-  const gestenRueckweg = () => {
+  const gestenRueckweg = (ref) => {
     const out = [];
-    for (const f of readdirSync(DREHBUCH).filter((x) => x.endsWith(".kontrolle.json"))) {
-      const j = JSON.parse(readFileSync(`${DREHBUCH}/${f}`, "utf8"));
+    for (const f of fichiersDrehbuch()) {
+      const j = JSON.parse(lireDrehbuch(f, ref));
       for (const g of j.gesten || []) {
         const kp = g.kontrollParameter && g.kontrollParameter["RÜCKWEG"];
-        if (kp) out.push({ id: g.id, eingabe: g.eingabe, kp });
+        if (kp) out.push({ id: g.id, tor: g.tor, familie: (g.id || "").split("|")[2], eingabe: g.eingabe, kp });
       }
     }
     return out;
   };
-
-  it("sur TOUS les gestes qui nomment une entrée d'inverse, l'aller joue cette entrée", () => {
-    const alle = gestenRueckweg();
+  const chiffres = (ref) => {
+    const alle = gestenRueckweg(ref);
     const mitEingabe = alle.filter((g) => g.kp.eingabe);
-    const identisch = mitEingabe.filter((g) => JSON.stringify(g.eingabe) === JSON.stringify(g.kp.eingabe));
-    // Les chiffres sont DÉCLARÉS : s'ils bougent, ce banc le dit.
-    expect(alle.length).toBe(349);
-    expect(mitEingabe.length).toBe(127);
-    expect(identisch.length, "l'aller ne rejoue plus l'entrée du retour partout").toBe(127);
+    return {
+      alle: alle.length,
+      mitEingabe: mitEingabe.length,
+      identisch: mitEingabe.filter((g) => JSON.stringify(g.eingabe) === JSON.stringify(g.kp.eingabe)).length,
+    };
+  };
+
+  it("DANS LE SOCLE, l'aller joue l'entrée du retour : 127 sur 127", () => {
+    // Les chiffres sont DÉCLARÉS : s'ils bougent, ce banc le dit. Le socle est
+    // committé, donc ces trois nombres ne bougeront plus jamais.
+    const c = chiffres(SOCLE);
+    expect(c.alle).toBe(349);
+    expect(c.mitEingabe).toBe(127);
+    expect(c.identisch, "127 sur 127 : c'est LA mesure qui a tranché le lot").toBe(127);
+  });
+
+  it("APRÈS LE CORRECTIF, plus un seul : 0 sur 133, et sept retours de plus sont nommés", () => {
+    const c = chiffres(null);
+    // 349 → 356 : les SEPT recettes que `f.rueckweg` portait et que le
+    // générateur ne lisait pas (`ruckwegSansInverse` 32 → 25).
+    expect(c.alle).toBe(356);
+    expect(c.mitEingabe).toBe(133);
+    expect(c.identisch, "un geste rejoue encore son aller comme retour").toBe(0);
   });
 
   it("les cinq portes du groupe ③ que le rapport donnait pour des défauts produit en sont", () => {
-    const alle = gestenRueckweg();
-    const cherche = (tor) => alle.find((g) => g.id.endsWith(`|${tor}#kontrolle`));
+    const socle = gestenRueckweg(SOCLE); const arbre = gestenRueckweg(null);
+    const cherche = (a, tor) => a.find((g) => g.id.endsWith(`|${tor}#kontrolle`));
     for (const tor of ["unterkunftVertragRepository.aendern", "aktenRepository.setzen",
       "fuhrparkRepository.zuordnungPeriodeSpeichern", "lnPostfachRepository.prioritaetSetzen",
       "dossierRepository.loesungBestaetigen"]) {
-      const g = cherche(tor);
-      expect(g, `geste RÜCKWEG de ${tor} introuvable`).toBeTruthy();
-      expect(JSON.stringify(g.eingabe), `${tor} : l'aller ne joue plus l'entrée du retour`)
+      const g = cherche(socle, tor);
+      expect(g, `geste RÜCKWEG de ${tor} introuvable au socle`).toBeTruthy();
+      expect(JSON.stringify(g.eingabe), `${tor} : au socle, l'aller joue l'entrée du retour`)
         .toBe(JSON.stringify(g.kp.eingabe));
+      // Et après : l'aller joue l'aller. Trois de ces cinq n'ont même plus
+      // d'entrée d'inverse — la fiche mensongère a été retirée, c'est
+      // l'injouable honnête.
+      const h = cherche(arbre, tor);
+      if (h && h.kp.eingabe) {
+        expect(JSON.stringify(h.eingabe), `${tor} : l'aller rejoue encore l'entrée du retour`)
+          .not.toBe(JSON.stringify(h.kp.eingabe));
+      }
     }
   });
 });
@@ -600,16 +640,25 @@ describe("⑩ la cloche « aucun avis de ce geste » (kontrollen.mjs:899 et :910
     expect(leser.includes("aucune ligne de ce geste")).toBe(false);
   });
 
-  it("et les deux gestes du groupe ③ portent bien ce relevé-là", () => {
-    const trouve = [];
-    for (const f of readdirSync(DREHBUCH).filter((x) => x.endsWith(".kontrolle.json"))) {
-      const j = JSON.parse(readFileSync(`${DREHBUCH}/${f}`, "utf8"));
-      for (const g of j.gesten || []) {
-        if (!/materialRepository\.verbrauchsartSetzen#|notationRepository\.stellungnahmeStatus#/.test(g.id || "")) continue;
-        if ((g.lesen || []).some((l) => l.zustand === "aucun avis de ce geste")) trouve.push(g.id);
+  it("et le relevé se compte des deux côtés : 287 gestes au socle, 0 après", () => {
+    const compte = (ref) => {
+      let n = 0;
+      for (const f of fichiersDrehbuch()) {
+        for (const g of JSON.parse(lireDrehbuch(f, ref)).gesten || []) {
+          if ((g.lesen || []).some((l) => l.zustand === "aucun avis de ce geste")) n++;
+        }
       }
-    }
-    expect(trouve.length).toBeGreaterThanOrEqual(2);
+      return n;
+    };
+    // Le mot qu'aucun lecteur du banc ne connaît : `absent` est le seul lu
+    // (leser.mjs:1406). 79 gestes le posaient, dont les deux du groupe ③
+    // (`materialRepository.verbrauchsartSetzen`, `notationRepository
+    // .stellungnahmeStatus`) ; sur les 7 jours mesurés cela faisait 168
+    // relectures en échec, ramenées à 0. Les deux unités sont différentes et
+    // c'est voulu : 287 GESTES portent la phrase sur les 16 jours du Drehbuch,
+    // 168 RELECTURES échouaient dessus sur les 7 jours rejoués.
+    expect(compte(SOCLE)).toBe(287);
+    expect(compte(null), "un geste repose la phrase que le banc ne lit pas").toBe(0);
   });
 });
 
@@ -641,19 +690,23 @@ describe("⑩ la cloche « aucun avis de ce geste » (kontrollen.mjs:899 et :910
 //  pas la porte.
 // ------------------------------------------------------------
 describe("⑪ « l'objet à défaire est introuvable » — l'entrée de l'inverse, jamais nommée", () => {
-  it("toute la famille `passage` porte le contrôle sans entrée d'inverse : 146 sur 146", () => {
-    let passage = 0, mitEingabe = 0;
-    for (const f of readdirSync(DREHBUCH).filter((x) => x.endsWith(".kontrolle.json"))) {
-      const j = JSON.parse(readFileSync(`${DREHBUCH}/${f}`, "utf8"));
-      for (const g of j.gesten || []) {
-        const kp = g.kontrollParameter && g.kontrollParameter["RÜCKWEG"];
-        if (!kp || (g.id || "").split("|")[2] !== "passage") continue;
-        passage++;
-        if (kp.eingabe) mitEingabe++;
+  it("la famille `passage` : 0 entrée d'inverse sur 146 au socle, 7 sur 153 après", () => {
+    const compte = (ref) => {
+      let passage = 0, mitEingabe = 0;
+      for (const f of fichiersDrehbuch()) {
+        for (const g of JSON.parse(lireDrehbuch(f, ref)).gesten || []) {
+          const kp = g.kontrollParameter && g.kontrollParameter["RÜCKWEG"];
+          if (!kp || (g.id || "").split("|")[2] !== "passage") continue;
+          passage++;
+          if (kp.eingabe) mitEingabe++;
+        }
       }
-    }
-    expect(passage).toBe(146);
-    expect(mitEingabe, "un geste de la famille `passage` nomme enfin l'entrée de son inverse").toBe(0);
+      return { passage, mitEingabe };
+    };
+    expect(compte(SOCLE)).toEqual({ passage: 146, mitEingabe: 0 });
+    // Les SEPT que `f.rueckweg` nommait déjà et que le générateur ne lisait
+    // pas : elles passent de `ruckwegSansInverse` à une recette NOMMÉE.
+    expect(compte(null)).toEqual({ passage: 153, mitEingabe: 7 });
   });
 
   it("le constructeur de l'inverse de `fuhrparkRepository.mitarbeiterEntfernt` ne lit pas les champs que l'aller porte", () => {
