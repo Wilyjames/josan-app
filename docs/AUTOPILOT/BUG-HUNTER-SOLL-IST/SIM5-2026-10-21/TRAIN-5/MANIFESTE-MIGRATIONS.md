@@ -917,10 +917,30 @@ La raison est écrite dans le code même, au-dessus de la fonction :
 **Ce que nous comptions tous les deux comme « périmé » est exactement ce que la maison classe en
 `abweichungen` : nommé, corrigé à la volée, délibérément vert.** Elle le savait avant nous deux.
 
-⚠ **Et nos deux comparateurs ignoraient une QUATRIÈME forme.** Le vrai prédicat est
-`/data-(?:anker|testid|geste)=\{/` — trois noms d'attribut **et la forme `={`**, l'expression
-JSX. Nos deux relevés cherchaient `data-anker="…"` avec un guillemet. **Cinquième récurrence de
-la même faute, et la maison, elle, connaît les quatre.**
+⚠ **ET LA FORMULE JUSTE TIENT EN DEUX AXES — j'avais d'abord écrit « une quatrième forme »,
+c'est faux et ça refabriquerait notre faute.** Corrigé sur sa précision, re-vérifié par moi dans
+les deux résolveurs :
+
+| axe | ce que le vérificateur exige |
+|---|---|
+| **① le NOM de l'attribut** | **TROIS**, dans les deux résolveurs : `/data-(?:anker\|testid\|geste)=/` (l.475) et `/data-(?:anker\|testid\|geste)=\{/` (l.433). **`id` n'y est PAS** — `grep` sur `leser-anker.mjs` ne le rend dans aucun prédicat. Il ne vit que dans `ecran/seite.mjs`, et pour un autre métier : **sélectionner** une page, ce qui demande aussi `#id`. **Quatre pour sélectionner, trois pour résoudre.** |
+| **② la FORME de la valeur** | **contrainte SEULEMENT là où le sens l'exige.** `={` n'est pas un attribut : c'est une contrainte de valeur, et elle ne s'applique qu'à `preuveGebautPruefen`, où l'ancre est **construite** — donc nécessairement une expression JSX, puisque c'est la définition de « construite ». L'autre résolveur (l.475) ne contraint rien : `=` nu, le littéral comme l'expression. |
+
+→ **Notre faute n'était donc pas « il manquait une forme sur quatre ». Elle était : nous
+exigions tous les deux une valeur LITTÉRALE ENTRE GUILLEMETS** (`data-anker="nom"`), ce qui
+écarte d'un coup **toute** ancre dont la valeur est une expression. Une faute sur l'axe ②, pas
+un oubli sur l'axe ①. **Un comparateur écrit depuis « quatre formes plus `={` » serait faux deux
+fois** : il ajouterait `={` comme attribut et chercherait `id` là où aucun résolveur ne le
+cherche.
+
+**La formule à garder : le nom de l'attribut et la forme de la valeur sont deux axes
+INDÉPENDANTS, et le vérificateur ne contraint le second que là où le sens l'exige.** C'est
+d'ailleurs la vraie raison pour laquelle « lire le vérificateur » est le bon arrêt : il porte la
+définition de la faute **sur les deux axes**, et aucun des deux ne se devine.
+
+*Détail qui vaut d'être noté, parce qu'il est de la même famille : le commentaire de la maison
+lui-même, à la l.470, annonce « LES QUATRE ECRITURES, PAS UNE SEULE » et en nomme ensuite
+**trois**. La prose surcompte, c'est la regex qui règne.*
 
 ⚠ **Et les « 290 » et « 471 » étaient eux-mêmes des artefacts de balayage de texte.** Parcouru
 par la STRUCTURE, en ne comptant que les chaînes qui SONT un pointeur (valeur de champ, pas
