@@ -11,12 +11,30 @@
 //  alimentent le Lohn-Monat v1, buildGeld (Statistiker) et ce module. Ce
 //  repository ne porte QUE les réglages propres au calcul automatique v2.
 //
-//  Backends (comme statistik/verwaltung) :
+//  Backend, AU SINGULIER :
 //    'kv'     → sidecar en mémoire/localStorage — mode DÉMO = banc de recette.
-//    'tables' → miroir best-effort (app_config) non consommé tant que la
-//               bascule tables n'est pas câblée.
+//
+//  24.10.2026 · LOT T10 — LE SECOND BACKEND EST PARTI, PARCE QU'IL N'EN ÉTAIT
+//  PAS UN. Le 'tables' n'a jamais été qu'un miroir best-effort poussant la
+//  config dans `app_config` sous la clef `lohn_konfig`, « en attendant que la
+//  bascule tables soit câblée ». Elle ne l'a pas été, et le LECTEUR n'a jamais
+//  été écrit : MESURÉ sur tout `src/` et tout `supabase/` — les trois lectures
+//  de `app_config` en JS et celle de la fonction de bord filtrent toutes
+//  `key = 'read_from'`, les quinze du SQL portent une autre clef littérale, et
+//  aucune n'est non filtrée. L'écriture partait donc vers une ligne que
+//  personne n'a jamais relue.
+//  CE N'EST PAS UNE PRÉPARATION, c'est une porte ouverte sur une table : un
+//  upsert qui s'exécute, échoue parfois (le 401 que les leçons du Verlauf
+//  citent encore), et ne sert à rien. `lohnBackend()` rend 'kv' et le dira
+//  tant que la bascule n'est pas câblée par quelqu'un qui aura AUSSI écrit le
+//  lecteur — et à ce moment-là, il écrira le miroir avec lui, pas avant.
+//  NE PAS CONFONDRE avec la table `public.lohn_konfig` (migration
+//  20260912170000) : celle-là est la vraie destination d'une bascule, un
+//  réglage par LIGNE ; le miroir retiré ici empilait tout l'objet dans UNE
+//  ligne de `app_config`, qui n'est pas la même chose.
+//  Le banc qui le tient : src/__tests__/lauf4/t10-lohn-miroir-und-migrationsordnung.test.js ①②.
 // ============================================================
-import { sGet, sSet, DEMO, dualSchreiben, seriellesRepository } from "../../lib/storage.js";
+import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { setAusfallBezahltZuschlaege } from "../../lib/lohn.js";
 // BEFUND LNS-005 : le régime du VMA, son autorité de lecture et sa forme.
@@ -92,19 +110,6 @@ const kv = {
     return neu;
   },
 };
-
-// ============================================================
-//  Backend TABLES — miroir best-effort (app_config), le KV reste le
-//  modèle de lecture (comme statistik/verwaltung/kraftstoff).
-// ============================================================
-async function tUpsertConfig(neu) {
-  try {
-    const m = await import("../../supabase.js");
-    const { error } = await m.supabase.from("app_config")
-      .upsert({ key: "lohn_konfig", value: neu }, { onConflict: "key" });
-    if (error) throw new Error(error.message);
-  } catch (e) { console.error("[lohn] tables app_config", e); }
-}
 
 // ============================================================
 //  Façade
@@ -643,12 +648,11 @@ const _lohnRepositoryRoh = {
     return rec;
   },
   // La ligne de Verlauf part APRÈS l'écriture, jamais avant : un témoin ne
-  // parle pas d'un fait qui n'a pas eu lieu (hors ligne, quota plein, 401 au
-  // miroir app_config). Et elle ne défait pas une écriture déjà vraie.
+  // parle pas d'un fait qui n'a pas eu lieu (hors ligne, quota plein, magasin
+  // qui refuse). Et elle ne défait pas une écriture déjà vraie.
   async konfigSetzen(patch, akteur) {
     const alt = await kv.konfig();
     const neu = anwenden(await kv.konfigSetzen(patch));
-    if (dualSchreiben()) await tUpsertConfig(neu);
     const geaendert = Object.keys(patch || {}).filter((k) => alt[k] !== neu[k]);
     if (geaendert.length) {
       const je = (o) => JSON.stringify(Object.fromEntries(geaendert.map((k) => [k, o[k]])));
