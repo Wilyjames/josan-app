@@ -134,7 +134,7 @@ beforeEach(() => {
 });
 
 describe("T10 · la confirmation du MA ne se renverse plus elle-même", () => {
-  it("conf2 vide + verf 'nein' déjà posé : la Schicht confirmée TIENT après le refetch qu'elle déclenche", async () => {
+  it("conf2 vide + verf 'nein' déjà posé : la Schicht confirmée ne se REDEMANDE pas au refetch qu'elle déclenche", async () => {
     const w = mkWeek();
     const e = weekEinsaetze(w).find((x) => x.name === MA);
     expect(e.wirk.zaehlt, "la Schicht du banc doit compter").toBe(true);
@@ -157,8 +157,12 @@ describe("T10 · la confirmation du MA ne se renverse plus elle-même", () => {
     expect((await refetch(w)).get(e.id).st, "le ✓ est écrit").toBe("bestaetigt");
     const nach = await rendern(u);
 
+    // Les mots de Wilfrid, 24.10 : « les Baustellen déjà bestätigt redemandent
+    // une neue Bestätigung ». bestaetigt → pendeln, c'est l'écran qui repose la
+    // question — et le carburant avec lui (voir
+    // kraftstoff/__tests__/t10-tankanfrage-fragt-nicht-neu.test.js).
     expect((await refetch(w)).get(e.id).st,
-      "la confirmation que le MA vient de donner doit tenir — pas de retour immédiat à « Non confirmé »")
+      "une confirmation donnée ne se redemande pas — pas de retour immédiat à « Non confirmé »")
       .toBe("bestaetigt");
     expect(nach.gelaufen,
       "et la raison : le refetch de sa propre confirmation ne redéclenche plus l'abgleich")
