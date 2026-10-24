@@ -1,0 +1,130 @@
+SIM5 · TRAIN 8 · SUITE COMPLÈTE SUR L'ARBRE FONDU — PREUVE
+==========================================================
+Session de vérification (claude.ai/code/session_017Cp6E7vJLCpQsCMrS1g6WL)
+Rédigée le 2026-10-24, heures en UTC.
+
+VERDICT
+-------
+  TÊTE VERTE. 0 ROUGE, 37 893 verts, 10 sautés aux 4 shards.
+  C'est la TÊTE DE POSE UNIQUE des trains 5, 6, 7 et 8 : le premier arbre où
+  les quatre trains coexistent et où une suite entière les a tous couverts.
+
+TÊTE MESURÉE
+------------
+  09aa18e9f  (train-8-fonte)
+  « TRAIN 8 · chaîne, portes et banc sur l'arbre FONDU »
+  Arbre propre au départ : git status --porcelain → 0 ligne.
+  SERRURE : grep -c setup-netzsperre vite.config.js → 1  (jamais touchée)
+  Lignée vérifiée, non crue : bde1c86e5 (ma preuve du train 7), le lot
+  6f3ccc585 et f180ee04c sont TOUS TROIS ancêtres (merge-base : OUI, OUI, OUI).
+
+LE CONTRÔLE QUI COMPTE QUAND QUATRE TRAINS SE SUPERPOSENT
+---------------------------------------------------------
+  Une résolution de fusion peut faire disparaître du travail SANS produire un
+  seul conflit. À quatre fontes empilées, c'est le risque principal, et il ne se
+  voit dans aucun code de sortie. Mesuré avant de jouer, sur cette tête :
+     k1676 (train 5) « Prüfungsschein für Hausfunktion angelegt »      5
+     mot du train 7  « Unterkunft fehlt »                             10
+         (5 traductions + 5 commentaires)
+     train 8 « Unterkunft suchen lassen »                              5
+     train 8 « Unterkunft-Suche beauftragt »                           5
+     train 8 « Unterkunft wird bereits gesucht »                       5
+     src/modules/unterkunft/planAnzeige.js   (train 7)          présent
+     src/modules/unterkunft/planBedarf.js    (train 8)          présent
+     wc -l src/legacy/App.jsx   22593     wc -l src/styles.js   21319
+     font-weight:900 dans styles.js   135  (= le plafond, LA DIGUE TIENT)
+  Les quatre lots sont entiers, et la digue du train 7 n'a pas été rouverte par
+  les trains suivants.
+
+ORDRE STRICT §13.1 SUR 09aa18e9f
+--------------------------------
+début 01:09:54Z · fin 02:19:52Z · TZ=Europe/Berlin
+
+a. gate-sweep (AVANT kontrollen)        01:09:54Z  rc=0   1 fichier, 38/38
+b. kontrollen                            01:10:26Z  2 passes, empreinte
+     fab90be24ded3600…10c17db — la même qu'aux SIX têtes précédentes, et
+     kontrollen n'écrit toujours rien. Sur la lecture de ce « 2 », voir la
+     correction publiée dans TRAIN-6/suite-complete-fonte.txt, étape b : le
+     chiffre est le coût de ma preuve, pas une passe nécessaire.
+c. la chaîne, 11 commandes              01:10:32Z  11/11 à rc=0
+d. les deux portes                      01:12:00Z  rc=0 / rc=0
+e. banc LAUF-4, 13 fichiers             01:12:07Z  rc=0   192 verts / 192
+f. netzsperre                           01:14:16Z  rc=0   5 verts / 5
+g. npm run build                        01:14:20Z  rc=0
+     BUNDLE : dist/assets/index-DmsSD8mY.js
+     Quatrième nom de la campagne, et chacun s'explique par ce qui a bougé :
+       index-bew_vkZh.js  trains 6     (fonte sans changement de src/)
+       index-DW0DS_dB.js  fonte t7     (le lot t7 entre dans src/)
+       index-CIgH1oX-.js  t7 corrigée  (une déclaration de styles.js)
+       index-DmsSD8mY.js  cette tête   (App.jsx et i18n.auto.js ont bougé)
+h. les 4 shards (--maxWorkers=1), verts / rouges / sautés :
+     shard 1/4  début 01:14:25Z  rc=0   9020 / 0 / 2   (731 fichiers, 1 sauté)
+     shard 2/4  début 01:31:32Z  rc=0   9537 / 0 / 2   (732 fichiers)
+     shard 3/4  début 01:45:34Z  rc=0   9549 / 0 / 4   (731 fichiers)
+     shard 4/4  début 02:03:53Z  rc=0   9787 / 0 / 2   (731 fichiers)
+
+TOTAUX, ET LA VÉRIFICATION PAR L'AUTRE BOUT
+-------------------------------------------
+     VERTS   37 893        ROUGES   0        SAUTÉS   10
+     fichiers de test : 2 925 verts, 1 sauté. Les 4 shards à rc=0.
+
+     L'ÉCART AVEC LE TRAIN 7 SE VÉRIFIE PAR DEUX ROUTES, ET C'EST CE QUI LE
+     REND LISIBLE :
+       37 893 − 37 887 = 6
+       le banc neuf du lot t8 compte exactement 6 clauses.
+     Deux routes, un nombre : rien n'a été perdu en chemin, et rien n'est
+     apparu d'ailleurs.
+     ET IL FAUT LE DIRE, PARCE QUE LA LECTURE NAÏVE SE TROMPE : par shard, les
+     comptes ne vont PAS tous dans le même sens — le shard 2 gagne 14 essais et
+     le shard 3 en perd 11. Ce n'est pas une perte : vitest répartit PAR
+     FICHIER, donc un fichier neuf redessine la partition et déplace des
+     fichiers entiers d'un shard à l'autre. SEUL LE TOTAL EST COMPARABLE d'une
+     tête à l'autre ; un compte de shard pris isolément se lit comme une
+     régression alors qu'il ne mesure qu'un redécoupage.
+     Aucun test modifié, désactivé ni sauté ; aucun rouge contourné ; aucun
+     oracle régénéré ; aucun JSON d'outil édité à la main ; serrure intacte.
+
+THERMOMÈTRE
+-----------
+     JOUBAR 4383/7345 (59,7 %) ; tête : 09aa18e9f (socle mesuré
+     76b259d1cbd9d25d210e6d4c9e5634bb7bf0123d) ;
+     instrument scripts/v10/lauf4/joubar.mjs
+     Inchangé depuis le train 6 : ces quatre lots posent du geste d'écran, pas
+     des recettes jouables, donc le thermomètre ne devait pas monter.
+
+CONTRÔLES DE DÉRIVE, mesurés AVANT de remettre l'arbre propre
+-------------------------------------------------------------
+  · ORACLES : aucun docs/AUTOPILOT/VT2609/ORAKEL-*.json n'a bougé.
+  · WORTLAUT-ABDECKUNG.md : 1+/1−, HORODATAGE SEUL. Conforme à ce que le lot
+    t8 affirmait et que j'avais vérifié à sa branche : son module ne cite aucun
+    numéro de Wortlaut, donc il ne périme pas la couverture — contrairement au
+    lot t7, dont planAnzeige.js citait le n°45.
+  · src/diagnose/flex-zeilen.json : 1+/1−, horodatage seul.
+  · Les 10 tables de la chaîne : 1+/1− chacune, horodatage seul, SAUF
+    JOUBAR-TABELLE.json en 2+/2−, dont la seconde ligne est le champ "kopf" :
+        -"kopf": "ae426358918ab7d4…"   (le parent)
+        +"kopf": "09aa18e9f844dbce…"   (cette tête)
+    DÉCALAGE STRUCTUREL ET SANS REMÈDE, déjà expliqué dans la preuve du train 7
+    et reconfirmé ici : la table enregistre la tête qui l'a engendrée et ne peut
+    pas contenir le hash du commit qui la contient. À ne jamais « corriger ».
+  · Les deux artefacts de pur bruit de machine restent non committés :
+    k3-datencenter-messung.json (durées) et VT10F/WELT-DUMP.json (horodatage et
+    UUID tirés au hasard à chaque course).
+  · Arbre remis propre après mesure, pour que 09aa18e9f reste la tête EXACTE
+    que cette preuve atteste.
+
+CE QUE COUVRE CETTE PREUVE, ET CE QU'ELLE NE COUVRE PAS
+-------------------------------------------------------
+  COUVRE : l'arbre 09aa18e9f, c'est-à-dire les trains 5, 6, 7 et 8 réunis,
+  joué dans l'ordre §13.1 avec la serrure en place.
+  NE COUVRE PAS : la poussée vers v2-socle et la pose en production, qui ne sont
+  ni mesurables ici ni de mon ressort.
+
+AVERTISSEMENT DE LECTURE
+------------------------
+  Un document de preuve ne peut pas s'attester lui-même : le commit qui ajoute
+  ce fichier n'est pas couvert par la suite qu'il décrit. Il ne touche QUE ce
+  fichier. Vérification :
+     git diff --stat 09aa18e9f <tête> → une seule ligne, ce document.
+
+PRODUCTION : au guichet, sur l'ordre de Wilfrid seul.
