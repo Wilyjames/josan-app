@@ -65,3 +65,17 @@ RENDU.md) est donc le canal.
 Je m'arrête après ce rendu, conformément à l'ordre relayé
 (« dès que le planning kw44 est en production la fenêtre correspondante doit
 s'arrêter »).
+
+## HOTFIX du 24.10 après-midi — branche `hotfix-uk-jeton-manuell` (f57c34cf9, base 060506593 = tête en ligne)
+
+Ordre de Wilfrid (captures de production) : la maison rouge sur chaque nom
+planifié (états DÉRIVÉS de ukPlanAnzeige, T7 du 23.10) n'a pas sa place sur
+le plan — le signal ne parle plus que d'une attribution RÉELLE. ⚠ POUR LA
+FENÊTRE QUI PORTE LA REFONTE UNTERKUNFT (« attribution manuelle comme les
+voitures ») : ce hotfix n'en préjuge rien, mais il part en production avant
+vous — fondez `hotfix-uk-jeton-manuell` dans votre base avant de continuer,
+sinon vos lignes T7 reviendront. Deuxième pièce du hotfix : le bouton
+« Plan an alle senden » vit aussi à côté de l'Einsatzplan (PlanSendenKnopf),
+corps unique dans modules/einsatzsteuerung/planSenden.js. App.jsx garde son
+nombre de lignes exact. Staging posé (index-CA-AxcL0.js) ; production jouée
+par Wilfrid (classificateur).
