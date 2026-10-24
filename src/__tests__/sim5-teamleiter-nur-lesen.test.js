@@ -68,11 +68,8 @@ const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
  *  roles.js est citee dans RENDU.md, domaine par domaine. */
 const NUR_LESEN = [
   "plan",            // Einsatztabelle — NOMMEE par l'ordre ; metier einsatzleiter
-  "material",        // Material — metier material (+ einsatzleiter)
-  "durchfuehrung",   // Durchfuehrung — metier einsatzleiter + lohn
-  "zeitbefund",      // Zeiterfassung — metier einsatzleiter + lohn + lnb
+  "material",        // Material — metier material (+ einsatzleiter qui le planifie)
   "nachtrag",        // Nachtraege einreichen — metier projektmanager
-  "antraege",        // Antraege — decides par verwaltung / lohn / einsatzleiter
   "abwesenheit",     // Abwesenheiten — metier verwaltung / unterkunft / lohn
   "notation",        // Bewertungen & Schuldfrage — « noter un homme, trancher une faute »
   "projekte",        // Projekte & Kataloge — metier projektmanager / statistiker
@@ -80,12 +77,19 @@ const NUR_LESEN = [
 
 /** IL GARDE L'ECRITURE — ordre nomme, ou socle commun des quinze. */
 const EIGEN = [
-  // ordre nomme / concept : il est titulaire du geste
+  // ORDRE NOMME / concept : roles.js le designe titulaire du geste
   "entscheidung", "entscheidung_vorschlag", "ziele", "erfahrung", "verlauf",
   "sakra", "berichte_lesen", "ln_anforderung", "qm_freigabe",
   "nichtkonformitaet", "nichtkonformitaet_massnahme", "nichtkonformitaet_abschluss",
   "kette", "dateien", "anschlaege",
-  // socle commun des quinze profils (ALLE_PROFILE)
+  // ORDRE NOMME, mesure de la seconde passe — ces trois-la, la premiere passe les
+  // avait retires par analogie de metier, et trois bancs de la maison l ont
+  // attrape. Ils ont raison : `durchfuehrung` et `zeitbefund` sont la CLAUSE 226
+  // mot pour mot (roles.js l.1121-1122, « einsatzleiter, TEAMLEITER, lohn, lnb,
+  // chefin, master »), et `antraege` est la DECISION S30 — `kannBearbeiten`
+  // (modules/antraege/logic.js l.317) le nomme decideur avant tout type.
+  "durchfuehrung", "zeitbefund", "antraege",
+  // SOCLE COMMUN des quinze profils (ALLE_PROFILE)
   "nachrichten", "koordination", "akte", "dokument-senden", "meldungen",
   "lesequittung", "nichtkonformitaet_melden", "dokumentation",
 ];
@@ -212,8 +216,7 @@ describe("⑵ SIM5 — voir sans ecrire : aucune vue ne se ferme", () => {
   it("chaque Bereich passe en lecture seule garde l'ecran qui le montre", () => {
     // La vue du module, telle que roles.js la nomme en tete de chaque entree.
     const VUE = {
-      plan: "plan", material: "material", durchfuehrung: "durchfuehrung",
-      zeitbefund: "durchfuehrung", nachtrag: "projekte", antraege: "antr",
+      plan: "plan", material: "material", nachtrag: "projekte",
       abwesenheit: "abwesenheiten", notation: "notation", projekte: "projekte",
     };
     for (const b of NUR_LESEN) {
@@ -251,10 +254,19 @@ describe("⑶ SIM5 — le Lohn : l'exception ou meme la lecture tombe", () => {
     expect(APP).toContain("Diese Ansicht ist für dein Profil nicht freigegeben");
   });
 
-  it("AUCUN flux Lohn structurel ne lui est casse : il n'en avait aucun", () => {
-    // Mesure du 24.10 : sur les cinq domaines de la paie, le Teamleiter
-    // n'etait au standard d'AUCUN. Le barrage ne retire donc rien — il
-    // epingle. Si un flux lui etait donne un jour, ce banc tomberait ici.
+  it("LE FLUX LOHN STRUCTUREL QUI LUI RESTE, NOMME — le barrage ne vaut que pour le Lohn generaliste", () => {
+    // ② demandait : « si tu mesures que le code donne deja au Teamleiter un role
+    // structurel dans un flux Lohn precis, NE le casse pas ». La mesure en trouve
+    // UN, et c'est un Wortlaut de Wilfrid : WORTLAUT 222 (cite en tete du banc
+    // e4-kette-vom-befund-bis-zum-lohn) — le Lohnmanager qui s'ecarte de ce que
+    // le systeme propose « doit pouvoir s'expliquer sous l'oeil attentif du
+    // geschaftfuhrer , TEAMLEITER et l'admin ». Il est l'un des TROIS REGARDS sur
+    // une correction de paie. Ce role vit par le domaine `zeitbefund` (clause 226,
+    // qui nomme sa liste mot pour mot) : il est donc GARDE, et le barrage ② ne
+    // porte que sur les vues et les ecritures Lohn GENERALISTES.
+    expect(darfSchreiben("zeitbefund", "teamleiter")).toBe(true);
+    expect(SCHREIB_BEREICHE.zeitbefund.standard).toContain("teamleiter");
+    // ...et DECOMPTER une paie reste hors de sa main : regarder n'est pas abrechnen.
     for (const b of LOHN_BEREICHE) {
       expect(SCHREIB_BEREICHE[b].standard, b).not.toContain("teamleiter");
     }
@@ -319,7 +331,7 @@ describe("⑷ SIM5 — l'Administrator peut cocher/decocher le Teamleiter, Berei
 describe("⑸ SIM5 — garde-fou : personne d'autre ne gagne ni ne perd un droit", () => {
   it("les 51 domaines existent toujours, et les deux familles les couvrent sans trou", () => {
     expect(Object.keys(SCHREIB_BEREICHE)).toHaveLength(51);
-    // 9 + 23 = les 32 domaines ou le Teamleiter figurait au standard le 24.10
+    // 6 + 26 = les 32 domaines ou le Teamleiter figurait au standard le 24.10
     expect(NUR_LESEN.length + EIGEN.length).toBe(32);
     expect(new Set([...NUR_LESEN, ...EIGEN]).size).toBe(32);
     for (const b of [...NUR_LESEN, ...EIGEN]) expect(SCHREIB_BEREICHE[b], b).toBeTruthy();

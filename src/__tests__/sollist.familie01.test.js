@@ -492,7 +492,8 @@ describe("S001→S025 · les invariants que TOUT scénario de la famille doit te
   }
 
   it("les DROITS d'écriture du plan ne s'ouvrent à personne d'autre", () => {
-    expect(rechte("plan")).toEqual(["chefin", "einsatzleiter", "master", "teamleiter"]);
+    // 24.10.2026, ORDRE DE WILFRID (hotfix) : « par exemple le Einsatztabelle il peut voir sans ecrire ». Le Teamleiter quitte DISPO_PLAN_SCHREIBT (roles.js l.922) et MATERIAL_SCHREIBT (l.930) ; il garde les DEUX VUES. Clause remplacee 1:1.
+    expect(rechte("plan")).toEqual(["chefin", "einsatzleiter", "master"]);
   });
   it("un Mitarbeiter ne reçoit jamais la cloche CIBLÉE d'un autre", async () => {
     await notificationsRepository.sende({ an: "ma:m1", id: "n1", typ: "schicht_zuweisung",

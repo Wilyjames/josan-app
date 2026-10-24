@@ -90,16 +90,17 @@ describe("④ le domaine `dateien` existe, et il est une MESURE de l'existant", 
     }
   });
 
-  it("reglable comme les quatorze autres, et Q9 protege les trois qui reglent", () => {
+  // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter sort du grise-standard (« rends ce tableau parametrable pour le teamleiter ») — `unentziehbar` filtre `SCHREIBRECHT_UNENTZIEHBAR` = master + chefin. Clause remplacee 1:1.
+  it("reglable comme les quatorze autres, et Q9 protege les deux qui restent", () => {
     expect(schreibRollen("dateien", null)).toEqual(SCHREIB_BEREICHE.dateien.standard);
     expect(darfSchreiben("dateien", "material", { dateien: ["material"] })).toBe(true);
     expect(darfSchreiben("dateien", "lnb", { dateien: ["material"] }), "la surcharge remplace").toBe(false);
     expect(darfSchreiben("dateien", "master", { dateien: ["material"] }), "le master n'est jamais retirable").toBe(true);
-    expect(unentziehbar("dateien")).toEqual(DARF_RECHTE_AENDERN.filter((r) => SCHREIB_BEREICHE.dateien.standard.includes(r)));
-    expect(unentziehbar("dateien")).toEqual(["master", "chefin", "teamleiter"]);
+    expect(unentziehbar("dateien")).toEqual(["master", "chefin"]);
+    expect(darfSchreiben("dateien", "teamleiter"), "il ecrit toujours ses pieces").toBe(true);
     expect(schreibRechteFehler("dateien", [])).toMatch(/Mindestens eine Rolle/);
     expect(schreibRechteFehler("dateien", ["master", "chefin", "teamleiter"])).toBe(null);
-    expect(schreibRechteFehler("dateien", ["master", "chefin"])).toMatch(/Teamleiter/);
+    expect(schreibRechteFehler("dateien", ["master", "chefin"]), "le Teamleiter se decoche").toBeNull();
   });
 
   it("une surcharge inexploitable retombe sur le standard, jamais sur « personne »", () => {

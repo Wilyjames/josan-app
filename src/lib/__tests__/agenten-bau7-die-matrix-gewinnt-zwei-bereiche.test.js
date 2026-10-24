@@ -121,12 +121,13 @@ describe("les deux domaines respectent le contrat de la table", () => {
     // Les treize domaines d'avant, avec leur liste exacte : si l'un d'eux
     // change en passant, ce banc le dit — c'est la clause « personne ne perd ».
     const AVANT = {
-      plan: ["master", "chefin", "teamleiter", "einsatzleiter"],
-      material: ["master", "chefin", "teamleiter", "einsatzleiter", "material"],
+      // 24.10.2026, ORDRE DE WILFRID (hotfix) : « par exemple le Einsatztabelle il peut voir sans ecrire ». Le Teamleiter quitte DISPO_PLAN_SCHREIBT (roles.js l.922) ; il garde la VUE. Clause remplacee 1:1. Les trois domaines ci-dessous perdent son nom ; les douze autres de cette carte ne bougent pas d un profil, et c est ce que la clause garde.
+      plan: ["master", "chefin", "einsatzleiter"],
+      material: ["master", "chefin", "einsatzleiter", "material"],
       fuhrpark: ["master", "chefin", "fuhrpark"],
       bestaetigung: ["master", "chefin", "einsatzleiter"],
       durchfuehrung: ["master", "chefin", "einsatzleiter", "teamleiter", "lohn"],
-      nachtrag: ["master", "chefin", "teamleiter", "projektmanager"],
+      nachtrag: ["master", "chefin", "projektmanager"],
       nachtrag_entscheiden: ["master", "chefin"],
       abschluss: ["master", "chefin", "lohn"],
       buero: ["master", "chefin", "lohn"],
@@ -244,8 +245,9 @@ describe("④ « entscheidung_vorschlag » : le Statistiker propose et corrige, 
     for (const r of PROFILE.filter((p) => !mit.includes(p)))
       expect(darfSchreiben("entscheidung_vorschlag", r), r).toBe(false);
   });
-  it("master, chefin, teamleiter indecochables (Q9) ; le Statistiker se retire d un clic", () => {
-    expect(unentziehbar("entscheidung_vorschlag").sort()).toEqual(["chefin", "master", "teamleiter"]);
+  it("master, chefin indecochables (Q9 resserree) ; le Statistiker ET le Teamleiter se retirent d un clic", () => {
+    // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter sort du grise-standard (« rends ce tableau parametrable pour le teamleiter »). `unentziehbar` ne filtre plus `DARF_RECHTE_AENDERN` mais `SCHREIBRECHT_UNENTZIEHBAR` = master + chefin. Clause remplacee 1:1.
+    expect(unentziehbar("entscheidung_vorschlag").sort()).toEqual(["chefin", "master"]);
     expect(schreibRechteFehler("entscheidung_vorschlag", ["master", "chefin", "teamleiter"])).toBeNull();
   });
   it("chaque porteur voit l ecran ou il ecrit (« rentab »)", () => {

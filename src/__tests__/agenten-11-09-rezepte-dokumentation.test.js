@@ -518,7 +518,8 @@ describe("⑨ la ligne « Dokumentation » de la matrice, telle que rz-dok-recht
     expect(WORTE.rechteStandardRollen).toHaveLength(15);
   });
 
-  it("les trois profils inamovibles sont ceux que la porte protège", () => {
+  // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter sort du grise-standard (« rends ce tableau parametrable pour le teamleiter ») — `unentziehbar` filtre `SCHREIBRECHT_UNENTZIEHBAR` = master + chefin. Clause remplacee 1:1.
+  it("les profils inamovibles sont ceux que la porte protège", () => {
     expect(WORTE.rechteUnentziehbar)
       .toEqual(unentziehbar("dokumentation").map((r) => DROLE_LABEL[r]));
   });

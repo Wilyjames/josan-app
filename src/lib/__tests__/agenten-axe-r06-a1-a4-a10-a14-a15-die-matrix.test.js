@@ -354,8 +354,10 @@ describe("A4 · les declencheurs de l ecran des roles", () => {
       const u = unentziehbar(b);
       expect(u.every((r) => SCHREIB_BEREICHE[b].standard.includes(r)), b).toBe(true);
       expect(u).toContain("master");
-      // proteger n est pas elargir : le teamleiter n est indecochable que la ou il ecrit deja
-      expect(u.includes("teamleiter")).toBe(SCHREIB_BEREICHE[b].standard.includes("teamleiter"));
+      // proteger n est pas elargir : chefin n est indecochable que la ou il ecrit deja
+      // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter sort du grise-standard (« rends ce tableau parametrable pour le teamleiter »). `unentziehbar` ne filtre plus `DARF_RECHTE_AENDERN` mais `SCHREIBRECHT_UNENTZIEHBAR` = master + chefin. Clause remplacee 1:1.
+      expect(u.includes("chefin")).toBe(SCHREIB_BEREICHE[b].standard.includes("chefin"));
+      expect(u.includes("teamleiter"), "le Teamleiter se decoche desormais").toBe(false);
     }
   });
 
@@ -440,7 +442,8 @@ describe("A14 · le poids : la matrice s ouvre vite", () => {
     expect(a).not.toBe(SCHREIB_BEREICHE.plan.standard);
     a.push("controlling"); a.sort();
     for (let i = 0; i < 1000; i++) schreibRollen("plan", null).pop();
-    expect(schreibRollen("plan", null)).toEqual(["master", "chefin", "teamleiter", "einsatzleiter"]);
+    // 24.10.2026, ORDRE DE WILFRID (hotfix) : « par exemple le Einsatztabelle il peut voir sans ecrire ». Le Teamleiter quitte DISPO_PLAN_SCHREIBT (roles.js l.922) ; il garde la VUE. Clause remplacee 1:1.
+    expect(schreibRollen("plan", null)).toEqual(["master", "chefin", "einsatzleiter"]);
     expect(darfSchreiben("plan", "controlling")).toBe(false);
   });
 });

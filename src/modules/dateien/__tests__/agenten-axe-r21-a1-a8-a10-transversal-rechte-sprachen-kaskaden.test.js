@@ -76,7 +76,9 @@ describe("A1 · les droits du lieu", () => {
     }
     // Reglable comme les quatorze autres, et Q9 protege les trois qui reglent.
     expect(darfSchreiben("dateien", "material", { dateien: ["material"] })).toBe(true);
-    expect(unentziehbar("dateien")).toEqual(["master", "chefin", "teamleiter"]);
+    // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter sort du grise-standard (« rends ce tableau parametrable pour le teamleiter »). `unentziehbar` ne filtre plus `DARF_RECHTE_AENDERN` mais `SCHREIBRECHT_UNENTZIEHBAR` = master + chefin. Clause remplacee 1:1. Le Teamleiter GARDE son ecriture sur `dateien` (la cloture de sa reclamation LN en depend, roles.js l.1190-1196) — ce n est que sa case qui se decoche.
+    expect(unentziehbar("dateien")).toEqual(["master", "chefin"]);
+    expect(darfSchreiben("dateien", "teamleiter"), "il ecrit toujours").toBe(true);
     expect(schreibRechteFehler("dateien", ["master", "chefin", "teamleiter", "lnb"])).toBe(null);
   });
 

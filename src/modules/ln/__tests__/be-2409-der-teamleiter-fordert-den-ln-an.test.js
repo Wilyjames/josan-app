@@ -103,10 +103,12 @@ describe("roles.js · ln_anforderung — `ln` plus le Teamleiter, rien d autre",
     expect(SCHREIB_BEREICHE.ln.standard, "la liste LN n a pas bouge").toEqual(["master", "chefin", "lnb"]);
   });
 
-  it("③ reglable comme les autres ; `unentziehbar` protege master + chefin + teamleiter (Q9), comme `entscheidung_vorschlag`", () => {
-    expect(unentziehbar("ln_anforderung").sort()).toEqual(["chefin", "master", "teamleiter"]);
-    // L ecran refuse d enregistrer une liste sans le Teamleiter…
-    expect(schreibRechteFehler("ln_anforderung", ["master", "chefin", "lnb"])).toMatch(/Teamleiter/);
+  it("③ reglable comme les autres ; `unentziehbar` protege master + chefin (Q9 resserree), comme `entscheidung_vorschlag`", () => {
+    // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter sort du grise-standard (« rends ce tableau parametrable pour le teamleiter »). `unentziehbar` ne filtre plus `DARF_RECHTE_AENDERN` mais `SCHREIBRECHT_UNENTZIEHBAR` = master + chefin. Clause remplacee 1:1. La RECLAMATION du 24.09 (« droit etroit », « chasser, pas decider ») lui RESTE : elle n est pas de celles que l ordre retire, c est sa case qui se decoche.
+    expect(unentziehbar("ln_anforderung").sort()).toEqual(["chefin", "master"]);
+    expect(darfSchreiben("ln_anforderung", "teamleiter"), "il reclame toujours").toBe(true);
+    // L ecran ACCEPTE desormais d enregistrer une liste sans le Teamleiter…
+    expect(schreibRechteFehler("ln_anforderung", ["master", "chefin", "lnb"])).toBeNull();
     // …et il accepte d y ajouter un profil (la Geschaeftsfuehrung l ouvre d un clic).
     expect(schreibRechteFehler("ln_anforderung", ["master", "chefin", "lnb", "teamleiter", "einsatzleiter"])).toBeNull();
     // MESURE, PAS PROMESSE : une surcharge posee autrement (import, reseau)

@@ -286,7 +286,8 @@ describe("S050 · modification depuis un profil NON AUTORISÉ", () => {
     for (const d of ["lohn", "material", "kraftstoff", "lnb", "verwaltung",
       "statistiker", "fuhrpark", "projektmanager"])
       expect(darfSchreiben("plan", d), d + " ne modifie pas le planning").toBe(false);
-    expect(rechte("plan")).toEqual(["chefin", "einsatzleiter", "master", "teamleiter"]);
+    // 24.10.2026, ORDRE DE WILFRID (hotfix) : « par exemple le Einsatztabelle il peut voir sans ecrire ». Le Teamleiter quitte DISPO_PLAN_SCHREIBT (roles.js l.922) et MATERIAL_SCHREIBT (l.930) ; il garde les DEUX VUES. Clause remplacee 1:1.
+    expect(rechte("plan")).toEqual(["chefin", "einsatzleiter", "master"]);
   });
   it("SOLL : le REPOSITORY refuse pour de vrai sur un mois clos", async () => {
     const { abschlussRepository } = await import("../modules/abschluss/repository.js");
