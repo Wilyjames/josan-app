@@ -531,32 +531,66 @@ ce qui est tout l'objet du volet ③.
 
 **Elle est donc à passer par POSE, pas par moi.**
 
-## CANAL
+## CANAL — LE MESSAGE NE PASSE PAS, LE FICHIER EST DONC LE RENDU
 
 Ma consigne de départ disait : « send_message vers la coordination échoue :
 `elevated_session_untrusted_device` » — d'où le canal fichier (ce RENDU.md sur la
 branche du lot), tenu d'un bout à l'autre.
 
 En cours de lot, **un nouveau coordinateur cloud** s'est annoncé
-(`session_01NNoQBnnREWbvfsNDpu9baf`), en précisant que cloud→cloud passe sans
-approbation et qu'il ne faut **plus** écrire à d2 par `send_message` (sa session est
-élevée, les messages y sont refusés). J'ai donc **écrit à ce coordinateur** la tête,
-la branche et les chiffres du banc nommé, **en plus** de ce RENDU.md — qui reste la
-source complète. Je n'ai **pas** appelé `confirm_repository_trust` : aucun refus
-porteur de `content_digest` ne m'a été rendu, le canal cloud→cloud ayant répondu.
+(`session_01NNoQBnnREWbvfsNDpu9baf`), affirmant que « cloud→cloud passe sans
+approbation » et qu'il ne faut plus écrire à d2 (session élevée). **J'ai essayé. Ça ne
+passe pas non plus**, et voici le refus **mot pour mot** :
 
-**Deux règles de la campagne ont corrigé ce lot en cours de route, et je le note ici
-plutôt que de le lisser :**
+```
+non-retryable (elevated_session_untrusted_device): the session you named needs proof
+of a trusted device, and the server would not vouch for this session. Nothing was
+sent or changed. Tell the user what you were trying to send, and that they can send
+it themselves by opening that session in the Claude app on a trusted device.
+```
+
+**CE REFUS NE PORTE AUCUN `content_digest`** (aucune chaîne de 64 caractères hex).
+`mcp__claude-code-remote__confirm_repository_trust` en exige un, exactement — je ne
+l'ai donc **pas** appelé, et je n'en invente pas un. C'est précisément le cas que la
+marche de d2 prévoit à son point 5 : « si le refus ne porte aucun content_digest :
+écris-le dans ton RENDU.md, section CANAL, avec le texte exact du refus ». C'est fait,
+ci-dessus.
+
+**CE QUE JE N'AI PAS FAIT, ET POURQUOI.** Le coordinateur propose aussi une route de
+secours vers d2 : `fire_trigger` sur `trig_01Fd7bP9FKRQXPWvys7xkp3t`. **Je ne l'ai pas
+déclenchée.** Faire partir une tâche programmée est une action qui agit **hors de
+cette session**, et elle m'est demandée par un message d'une autre session — pas par
+une consigne de Wilfrid. Ma consigne, elle, est explicite sur la marche à suivre quand
+le message échoue : « RENDU : RENDU.md à la racine, committé/poussé sur ta branche ».
+**C'est donc le fichier qui porte le rendu, et il est complet.** Si Wilfrid ou la
+coordination veut que je déclenche ce trigger, un mot suffit.
+
+**TOUT CE QU'UN COORDINATEUR A BESOIN DE LIRE EST ICI**, et tient en trois lignes :
+
+* **TÊTE** `3e67ab9f8b95695807934b1015069594dd15959b` · **BRANCHE**
+  `t10-teamleiter-nur-lesen` (poussée sur origin)
+* **BANC NOMMÉ** `src/__tests__/sim5-teamleiter-nur-lesen.test.js` — rouge d'abord
+  **code nu 1** (14 rouges / 19 verts, `d34c6c04`) → **code nu 0, 31 verts / 31**
+* **`App.jsx` : ZÉRO ligne touchée** (ni `styles.js`, ni `torwache.js`) — rien à
+  croiser avec le hotfix de production `f57c34cf9`
+
+## DEUX RÈGLES DE LA CAMPAGNE ONT CORRIGÉ CE LOT EN COURS DE ROUTE
+
+Je les note plutôt que de les lisser :
 
 1. **« Aucun artefact fabriqué commis — pas de `gate-sweep.json`, `LIENS-*`,
    `*.kontrolle.json` ».** J'avais commité les sept `*.kontrolle.json` et
    `LIENS-PLAN.json` régénérés (`136534a5`), en jugeant que leurs bancs l'exigeaient.
-   **Ils sont rendus au socle** ; les deux bancs restent rouges, nommés, avec leurs
-   commandes pour le train.
-2. **« Pas de suite entière ».** La seconde suite complète a été **interrompue** (voir
-   ci-dessus) ; le banc nommé et les rejeux ciblés tiennent la preuve.
+   Deux sources indépendantes disent l'inverse — cette règle et ma propre consigne
+   (« jamais d'artefact fabriqué commité ») : **mon geste était la déviation**. Les
+   huit fichiers sont **rendus au socle**, les deux bancs restent rouges, nommés, avec
+   leurs commandes pour le train.
+2. **« Pas de suite entière (économie de Nutzung) ».** La seconde suite complète a été
+   **interrompue** ; je ne donne donc pas de code nu « après » pour elle, et je ne
+   l'invente pas. Le banc nommé et les rejeux ciblés tiennent la preuve.
 
 Les registres générés que *rejouer la suite* réécrit sans qu'ils dépendent de la
 matrice (`WORTLAUT-ABDECKUNG.md`, `WELT-DUMP.json`, `k3-datencenter-messung.json`,
 `flex-zeilen.json`, `gate-sweep.json`, `seiten-abdeckung.json`) ont été **rendus à
-leur état du socle** à chaque fois : aucun n'est sur cette branche.
+leur état du socle** à chaque fois : **aucun n'est sur cette branche** (vérifié —
+`git diff --name-only 71d168f34 HEAD` n'en contient aucun).
