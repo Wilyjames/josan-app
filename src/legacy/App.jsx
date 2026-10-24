@@ -7647,9 +7647,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     ?`${monthLabel(monatVonTag(d))} — ${tt("Monat abgeschlossen: keine Änderung mehr möglich.")}`:"";
   // A2 : à la LECTURE du planning, réconcilie les absences avec les Zuweisungen
   // vertes — une Zuweisung bestätigt dont le MA est absent (Urlaub/Krank genehmigt
-  // ou state:verf 'nein') repasse en « pendeln », un planungs_fall documente le
-  // conflit et l'Einsatzleiter est notifié (rueckRepository, idempotent : n'écrit
-  // rien sans conflit neuf → pas de boucle). Profils lecture seule exclus.
+  // ou state:verf 'nein') repasse en « pendeln », planungs_fall documenté et
+  // Einsatzleitung notifiée (idempotent). Lecture seule exclue. T10 24.10 :
+  // `best.statusMap` HORS dépendances — Map neuf à chaque refetch, dont le sien.
   useEffect(()=>{
     if(nurLesen||!week||!week.tag||best.laedt)return;
     const maId=(name)=>maByName(data.stammdaten,name)?.id;
@@ -7664,7 +7664,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       .then(r=>{if(r&&r.faelle&&r.faelle.length&&toast)
         toast(`${r.faelle.length} bestätigte Zuweisung(en) wegen Abwesenheit auf „pendeln" gesetzt — Einsatzleitung benachrichtigt.`,"err");})
       .catch(e=>console.warn("[plan] abwesenheit-abgleich",e));
-  },[week&&week.tag,best.statusMap,abs,verf,nurLesen]);
+  },[week&&week.tag,best.laedt,abs,verf,nurLesen]);
   // Deep-link cloche : au clic sur une notif « plan », ouvrir le Kasten concerné
   // EN GRAND (Wortlaut 18.07). Déclencheur = planZiel.t. Placé AVANT le early-return
   // (règle des hooks) ; openKasten est résolu à l'exécution du callback.
