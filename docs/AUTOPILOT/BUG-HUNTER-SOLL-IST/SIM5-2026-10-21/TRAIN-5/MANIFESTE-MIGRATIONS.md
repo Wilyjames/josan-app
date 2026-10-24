@@ -818,10 +818,76 @@ résolu contre la source du MÊME arbre, les deux formes de déclaration (`data-
 
 ⚠ **Et mon « 297 » du §5.2 quinquies était encore incomplet** : je n'avais regardé que les
 fichiers `…-TABLE`. Les quatre `…-PREUVES` en portent 1 870 de plus, et je ne les avais jamais
-ouverts. **Le 2 168 que la session du lot PDF avait avancé était donc JUSTE** — à une unité de
-mon 2 167. Elle avait raison depuis le début sur le total ; elle avait tort seulement en
-l'imputant à la production. **Troisième fois que mon périmètre de mesure est trop étroit sur le
-même objet : 3 tables, puis 5, puis 10.**
+ouverts. **Troisième fois que mon périmètre est trop étroit sur le même objet : 3 tables,
+puis 5, puis 10.**
+
+⚠⚠ **ET JE RETIRE CE QUE J'AVAIS ÉCRIT ICI : « le 2 168 du lot PDF était donc JUSTE, à une
+unité de mon 2 167 ». C'ÉTAIT UN FAUX ACCORD, et elle a refusé elle-même ma confirmation.**
+Les deux nombres ne mesurent pas la même chose et ne se comparent à rien :
+
+| | son compte | mon compte |
+|---|---|---|
+| ensemble de fichiers | **DEUX** (`DECKUNG-TABLE` + `REGRESSION-TABLE`) | **SEPT** |
+| unité | occurrences dans `zeilen[].ecrans[].ancres[]` | **citations DISTINCTES** |
+| `DECKUNG-TABLE` | 2 579 pointeurs, 2 095 décalés | 392 distinctes, 295 décalées |
+
+Et remesuré en comptant les occurrences brutes, je ne tombe sur AUCUN des deux :
+
+| fichier | occurrences | dont décalées | distinctes | dont décalées |
+|---|---|---|---|---|
+| `DECKUNG-TABLE` | **728** | 570 | 392 | 295 |
+| `REGRESSION-TABLE` | 2 | 2 | 2 | 2 |
+| `K7-TABLE` | 4 568 | **0** | 898 | **0** |
+| `K7-PREUVES` | 12 876 | 8 986 | 707 | 456 |
+
+**Trois unités, trois réponses, et pas deux qui se recoupent.** Mon 2 167 et son 2 168 sont
+tombés à une unité l'un de l'autre **par accident**. Dans la colonne qui compte — les fichiers
+que la fonte régénère — le verdict est le même quelle que soit l'unité : **zéro**.
+
+→ **La règle, et c'est elle que je retiens de l'échange : un chiffre a besoin de son ARBRE, de
+son ENSEMBLE DE FICHIERS et de son UNITÉ. Sans les trois il ne se compare à rien — et deux
+chiffres proches ne se confirment pas, ils coïncident.** J'ai pris une coïncidence pour une
+preuve, ce qui est la même faute qu'un faux rouge, dans l'autre sens : **un faux
+acquittement.**
+
+### 5.2 septies CE QUI MET FIN AU COMPTE — et pourquoi sa prémisse à elle était fausse aussi
+
+Elle conclut, et elle a raison sur le fond : **affiner ce compte ne change aucun verdict.** Mais
+sa prémisse est une erreur de la même famille que les miennes, et il faut la corriger, sinon la
+garantie qu'on en tire est plus forte qu'elle n'est.
+
+Elle écrit : « **ZÉRO.** Le fichier que le banc lit ne porte aucun numéro de ligne. » Mesuré sur
+les cinq fichiers NUS de la tête en ligne :
+
+| fichier nu | forme `ancre@fichier:ligne` | **toute forme `fichier:ligne`** |
+|---|---|---|
+| `ANKER-LECTEUR-V3.json` | 0 | **373** |
+| `ANKER-LECTEUR-KONTROLLE.json` | 0 | **290** |
+| `ANKER-LECTEUR-K7.json` | 0 | 94 |
+| `ANKER-LECTEUR-DECKUNG.json` | 0 | 25 |
+| `ANKER-LECTEUR-REGRESSION.json` | 0 | 1 |
+
+**Son « zéro » ne vaut que pour UNE des deux formes** — exactement la faute qu'elle me
+reprochait, d'un cran plus loin. Et pire pour sa conclusion : les 290 citations de
+`ANKER-LECTEUR-KONTROLLE.json` vivent **toutes dans le champ `decisions`**, et c'est
+**précisément le champ que le banc lit** :
+
+```
+leser-anker.test.js:89    const r = pruefeTabelle(signe.decisions || {});
+leser-anker.test.js:267   const r = pruefeTabelle(signe.decisions, KONTROLLE, true);
+```
+
+→ **Le champ est lu, et il porte les 290.** Ce qui sauve la situation n'est donc pas que
+personne ne lise, c'est **ce que le lecteur FAIT du champ** : les deux clauses ne font que
+COMPTER (`expect(r.zeilen.length + r.portees.length).toBe(Object.keys(signe.decisions).length)`,
+`expect(z.sansEcran + z.surEcranReel).toBe(z.n)`). **Aucune assertion ne résout un numéro de
+ligne contre la source.**
+
+**La conclusion tient donc, mais la garantie est plus faible qu'annoncée** — et c'est la seule
+raison de corriger la prémisse : la dette n'est pas du papier que personne ne touche, c'est un
+stock **lu, non résolu**. Le jour où une clause se met à résoudre ces numéros, les 290 passent
+d'inertes à rouges d'un coup. **Inerte aujourd'hui, armé si quelqu'un les résout.** C'est ce
+qu'il faut écrire pour que la prochaine session ne la croie pas fermée.
 
 ⚠ **Ils ne sont pas abandonnés par décision** : `leser-anker.mjs`, `register-spalten.mjs`,
 `pruefer.mjs` et sept autres scripts de la chaîne les nomment. Ce ne sont donc pas des reliques
