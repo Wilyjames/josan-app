@@ -113,7 +113,13 @@ describe("⓪ GS③ · l'instrument — le geste aller rejoue l'entrée du retou
     // 349 → 356 : les SEPT recettes que `f.rueckweg` portait et que le
     // générateur ne lisait pas (`ruckwegSansInverse` 32 → 25).
     expect(c.alle).toBe(356);
-    expect(c.mitEingabe).toBe(133);
+    // 132 et non 133 : DEUX recettes mensongères ont été retirées des fiches
+    // (`aktenRepository.setzen`, dont l'état d'avant ne s'écrit pas en littéral ;
+    // `distanzRepository.adresseGeaendert`, dont la fiche nommait une sœur avec
+    // l'entrée de CETTE porte) et UNE a été posée
+    // (`fuhrparkRepository.zuordnungPeriodeSpeichern`, dont le constructeur
+    // d'inverse existe depuis le 24.10 au soir).
+    expect(c.mitEingabe).toBe(132);
     expect(c.identisch, "un geste rejoue encore son aller comme retour").toBe(0);
   });
 
