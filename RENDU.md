@@ -364,3 +364,18 @@ Ce que j'essayais d'envoyer, pour que ce ne soit pas perdu :
 > redemande la Bestätigung. Banc dédié ajouté
 > (`kraftstoff/__tests__/t10-tankanfrage-fragt-nicht-neu.test.js`) : rouge sur
 > `71d168f34`, vert avec la correction ①. Diff non élargi.
+
+### Mise à jour du canal — 24.10, 11:19
+
+Un **nouveau coordinateur** (`session_01NNoQBnnREWbvfsNDpu9baf`, nommé par
+Wilfrid, qui relaie d2) s'est annoncé : cloud → cloud passe **sans
+approbation**. Le compte-rendu de ce lot lui a été envoyé par
+`send_message` → **`{"status":"delivered"}`**. Contenu : tête `18e400210`,
+branche, `path:line` de la racine `conf2`, les trois symptômes, les chiffres du
+banc nommé, la discipline 1:1, et les deux points à savoir (voie ② retirée et
+pourquoi ; les chiffres de suite entière antérieurs à l'ordre d'économie).
+
+La session d2 (`session_0191VVw41w8MN1WPX7jXawsh`) reste, elle, inatteignable
+depuis cette fenêtre — elle est élevée, et son refus ne portait aucun
+`content_digest` (ci-dessus). Les deux canaux sont donc : ce `RENDU.md` sur la
+branche, et `send_message` vers le nouveau coordinateur.
