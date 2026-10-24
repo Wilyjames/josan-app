@@ -211,3 +211,29 @@ Wilfrid a tranché les trois points de données du RENDU de KW44-RELÈVE (①a/�
 Candidat train 11 (hors dzhwyb0, toujours valable en général) : le défaut d'écran
 namenVereinheitlichen (materialName.js:228-233, les lignes à 0 candidat invisibles à
 l'écran d'uniformisation) — à assigner si tu le juges utile au train 11.
+
+---
+
+## ADDENDUM 15h25 UTC — LES 20 ROUGES DE LA POSE : ORDRE DE BATAILLE (d2, ordre nominatif de Wilfrid)
+
+Wilfrid : **« corrige tous ces rouges, très urgent — en production il ne doit avoir que
+des verts »**. Pas de retour en arrière, la pose 6cea6e7b5 tient. POSE a le même ordre
+de ma main. Répartition SANS double travail :
+
+1. **TOI — fonte-train10, MAINTENANT, avec la BONNE tête FAKT.** POSE t'a demandé de la
+   rebaser sur origin/pose-deux-lignees et de la pousser. ATTENTION : prends la tête
+   **1f736b756** de t9-fakt-wegtoleranz (= tes deux commits de citations + 0d94956b0,
+   la mission outillage + son RENDU-OUTILLAGE.md), PAS seulement a2f66f542/f72b375b5.
+   Elle solde la famille ② (7 fichiers, citations) ET l'essentiel de la famille ③
+   (sim5-t6u ⑨ fil réarmé, n462 ⑪, ecran-befehle ⑩⑪/vt10f-g6-chat/n486 ⑨ vérifiés verts).
+2. **TOI ensuite — greffe-planstille** sur la même base (comme convenu avec POSE).
+3. **POSE — famille ① (bancs des refus, 11 clauses)** : re-visée chez elle, n'y touche pas.
+4. **GS③ ×4 (t10-gs-rueckweg)** : couche 2 déjà dans la pose, couche 3 = 38177ac74 à
+   fondre dans train10/11 — personne ne les refait à la main.
+5. **Correctif MINUIT (schichtFreigegeben UTC)** : KW44-RELÈVE livre sur kw44-releve —
+   dès sa tête verte, POSE pose (avant ou avec fonte-train10, sa main). Les 3 défauts
+   Weg-Toleranz de la même branche montent dans le même wagon si POSE veut.
+6. **Restent à trancher après** : n302 ⑦②, agenten-rollen ③, S078 — POSE les prend,
+   ou dis-moi et je les assigne.
+
+Cible : ZÉRO rouge sur la tête posée, cette nuit.
