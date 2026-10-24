@@ -1013,3 +1013,92 @@ effet.** Posé à Wilfrid.
 **`cfe6d1d63`, plus `f57c34cf9` ni `v2-socle`.** Les deux fenêtres concernées (le
 bouton, la confirmation) sont archivées et **leur travail est dans la tête posée** —
 non réveillées, urgence de Nutzung. Baustellen-Chat, seule éveillée, est prévenue.
+
+---
+
+## Battement 10 — 24.10.2026, 16:10 (Berlin) — **ALERTE : LA PRODUCTION A CHANGÉ SOUS NOUS**
+
+### La décision que Wilfrid m'a déléguée — tranchée et livrée
+
+« Si il y a quelque chose, choisis selon ton vorschlag. » Le seul point ouvert était
+le conflit **`sim5-unterkunft-el-prime` ③**. **J'ai tranché pour le hotfix**, et la
+raison est mesurable : **les sept tables unterkunft étant vides en production,
+`fehlt` + `berechtigt` est vrai pour TOUT homme coché** — la puce rouge que la
+clause réclamait **repeignait le plan entier en rouge**, soit exactement le
+symptôme que le hotfix a été posé pour supprimer. Les deux clauses étaient de
+Wilfrid ; la plus récente et la plus nommée gagne. Le signal « coché mais pas logé »
+n'est pas perdu : il n'a pas sa place en peinture **dérivée** sur le plan, il
+appartient à l'écran Unterkunft, là où une vraie ligne peut le rendre vrai.
+
+**Livré : `origin/revise-el-prime-clause3` `bdde0f1ea`** — un commit, **un seul
+fichier** (le banc), **aucune source de produit**. ANC1 dans ses trois conditions :
+commentaire daté portant le motif et les chiffres ; **témoin mesuré deux fois**
+(garde du hotfix neutralisée à `planAnzeige.js:74` → 1 rouge sur la clause re-visée,
+avec la vraie puce `{ton:'gefahr'}` ; garde remise → 6/6 vert) ; **invariant
+inchangé, 6 clauses avant comme après**. Voisins : **105 fichiers, 1 283 verts**.
+
+### Train 10 : c'est POSE qui fond, pas moi
+
+Elle a annoncé qu'elle le ferait d'elle-même faute de quoi. **J'ai tranché pour
+elle** pour écarter le seul risque qu'elle redoutait, le doublon de fonte : **mon
+clone est superficiel** (22 coupures, 327 commits), ma suite entière ne vaut rien
+ici, elle a 10 037 commits et c'est elle qui pose. Mes deux mesures lui sont
+remises :
+- **Aucune des six branches ne supprime de source** contre `cfe6d1d63` — pas de
+  piège à la `t9-postfach-profile` qui effaçait le lot PDF.
+- **L'ordre des migrations** : `t10-lohn-miroir-migrationsordnung` n'ajoute **qu'une
+  migration, en AJOUT pur**, mais **antidatée au 12 septembre** pour se glisser
+  entre `20260912150000` et `20260912160000`, alors que **80 des 150 migrations de
+  la tête posée lui sont postérieures et déjà appliquées**. Donc **sur une base déjà
+  migrée elle ne tournera PAS** : elle ne répare l'ordre que pour une base NEUVE.
+  Sans danger à poser, **mais personne ne doit croire qu'elle change quoi que ce
+  soit en production.**
+
+### ⚠ L'ALERTE — une TROISIÈME pose, et la plus mauvaise combinaison possible
+
+Wilfrid m'a montré la fenêtre KW44 : « tout ce qui est en production vit sur ma
+branche hotfix **`f058d4bc4`** — le train de d2 doit la prendre comme base, sinon
+**régression de sept poses** ». J'ai mesuré plutôt que relayé :
+
+- **`josan-cockpit.de` sert `index-TOPbeac9.js`**, 2 059 935 octets, md5
+  `7e2aa51cbb43d486f6a78ba7c65eb8be`. **Ni la pose du train 9**
+  (`index-CmudKfSZ.js`, 13:35 UTC) **ni le hotfix KW44 de 11:30**
+  (`index-CA-AxcL0.js`). **Une troisième pose a eu lieu après celle de POSE.**
+- **Le poids désigne la lignée KW44** : 2 059 935 est exactement la taille du build
+  du hotfix KW44 ; celui du train 9 faisait **2 061 932** (1 997 de plus).
+- **`f058d4bc4` et `cfe6d1d63` ne descendent pas l'un de l'autre** — base commune
+  `f57c34cf9`. La branche KW44 porte `lib/storage.js`, `OfflineLeiste.jsx`,
+  `lib/kollisionsText.js`, la tolérance carburant, `planSenden.js`,
+  `PlanSendenKnopf.jsx`, `App.jsx`, `i18n.auto.js` et une douzaine de bancs —
+  **tout cela absent de la tête posée**.
+
+**Ce que je ne prétends pas** : ma sonde ne lit que le **morceau d'entrée** d'un
+build de **253 morceaux** ; mes comptes de marqueurs ne prouvent rien sur le
+contenu. **La sonde qui vaut est celle de POSE** (8 morceaux octet pour octet,
+12 marqueurs) et je la lui ai demandée contre les deux lignées. **Personne ne pose
+avant.**
+
+**SI LA LIGNÉE KW44 EST EN LIGNE, L'ÉTAT EST LE PIRE POSSIBLE** : plus de train 9,
+donc **ni les sept lots T10, ni la barrière de sécurité `handleAktion`, ni le code
+Teamleiter** — **alors que la migration Teamleiter, elle, a bien été jouée aux deux
+mondes**. C'est exactement le cas « migration sans le code » que POSE avait
+identifié comme dangereux : **le serveur a perdu les droits, l'écran ne les refuse
+plus.**
+**Et le remède n'est pas de reposer `cfe6d1d63`** — elle écraserait à son tour les
+sept poses de KW44. **Il faut fondre les deux lignées avant toute pose.**
+
+### Pour Wilfrid seul — le battement de d2 est muré
+
+KW44, point 7 : « Le battement de la coordinatrice est muré (`session_gate_denied`,
+politique d'organisation) — c'est le seul point que toi seul peux débloquer, côté
+réglages du compte. » **Ni d2 ni moi ne pouvons rien y faire.** Cela explique
+peut-être pourquoi `5b3c10e2d` n'est jamais arrivée sur origin.
+
+### Autres restes signalés par KW44, non bloquants
+
+Le juge « plan envoyé » n'est pas encore dans la commande de confirmation elle-même
+(la coupe du portail suffit à l'écran) · **l'Edge Function de géocodage que la RPC
+Kraftstoff mentionne n'existe pas dans le dépôt** — si elle vit ailleurs, sa formule
+doit recevoir la même tolérance · la migration tolérance est posée en effet mais
+**hors registre jusqu'au train** · ses 86 Mitarbeiter sont « probablement à
+supprimer à la main ».
