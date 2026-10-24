@@ -61,7 +61,7 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 const neuerZahlungsRuf = () => "r-uk-zahlung-" + Math.random().toString(36).slice(2, 12);
 
 import { belegungAm, auslastungAm, kostenJeKopf, koepfeAm, zahlungsStand,
-  unterkunftStatus, UNTERKUNFT_STATUS, UNTERKUNFT_TYPEN, kapazitaetsBilanz,
+  unterkunftStatus, UNTERKUNFT_STATUS, kapazitaetsBilanz,
   belegungsAnzeige, monatsKostenAm, vertragsZeitraum,
   // 04.09.2026, ronde ABC — décision C1 : les lits nommés (B1…Bn par défaut).
   bettenNamen,
@@ -113,11 +113,6 @@ function UkFelder({ werte, setzen, baustellen, kmBerechnen, toast, id }) {
     <>
       <label>{tt("Name")}
         <input className="inp" value={werte.name} onChange={f("name")} /></label>
-      <label>{tt("Typ")}
-        <JosanWahl className="inp" value={werte.typ} onChange={f("typ")}>
-          <option value="">{tt("—")}</option>
-          {UNTERKUNFT_TYPEN.map((t) => <option key={t} value={t}>{tt(t)}</option>)}
-        </JosanWahl></label>
       <label className="f2">{tt("Adresse")}
         <input className="inp" value={werte.adresse} onChange={f("adresse")} /></label>
       <label>{tt("Baustelle")}
@@ -415,7 +410,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
           return (
             <div key={u.id} className="uk-karte" data-anker="unterkunft.haeuser.karte">
               <div className="uk-kopf">
-                <b className="uk-name">🏠 {u.name}{u.typ ? <span className="dim"> · {tt(u.typ)}</span> : null}</b>
+                <b className="uk-name">🏠 {u.name}</b>
                 {/* Konzept §5A : le statut — dérivé, ou DÉCIDÉ via le select. */}
                 <span className={"wchip " + (STATUS_FARBE[status] || "slate")}>{tt(status)}</span>
                 {/* n°99 : le QUATRIÈME lecteur du même fait. La pastille disait
