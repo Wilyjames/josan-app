@@ -46,14 +46,21 @@
 import { useMemo, useState, useCallback } from "react";
 import { tt } from "../../../i18n.js";
 import { planAnAlleSenden, planSendenEinsaetze } from "../planSenden.js";
+import { planEmpfaenger } from "../../../lib/planNachricht.js";
 import { offeneEmpfaenger } from "../planStille.js";
 
 export default function PlanSendenKnopf({ data, week, wi, hinweise, drole, toast,
   setMsgs, setWaState, waState }) {
   const darf = ["master", "chefin", "einsatzleiter"].includes(drole || "");
   const eins = useMemo(() => planSendenEinsaetze(week), [week]);
-  //  CEUX QUI ATTENDENT ENCORE, pas tous les planifiés : c'est ce que
-  //  l'Einsatzleiter a besoin de lire avant de cliquer.
+  //  DEUX COMPTES, ET ILS NE DISENT PAS LA MÊME CHOSE — les confondre serait
+  //  mentir à l'Einsatzleiter.
+  //   · `names` : qui RECEVRA, car l'envoi parle à tous les planifiés de la
+  //     semaine, même à qui a déjà reçu. C'est la CONSÉQUENCE du clic, et
+  //     c'est elle que la phrase d'aide annonce.
+  //   · `offen` : qui ATTEND ENCORE, car c'est ce que l'homme a besoin de
+  //     lire AVANT de cliquer. C'est le badge.
+  const names = useMemo(() => planEmpfaenger(eins), [eins]);
   const offen = useMemo(() => (week ? offeneEmpfaenger(eins, waState, week.tag) : []),
     [eins, waState, week]);
   const [laeuft, setLaeuft] = useState(false);
@@ -65,13 +72,16 @@ export default function PlanSendenKnopf({ data, week, wi, hinweise, drole, toast
       .catch((e) => toast(e && e.message ? e.message : String(e), "err"))
       .finally(() => setLaeuft(false));
   }, [laeuft, week, wi, hinweise, data, eins, setMsgs, setWaState, toast]);
-  if (!darf || !week || !eins.length) return null;
+  if (!darf || !week || !names.length) return null;
   const zahlwort = `${offen.length} ${tt("geplant")}, ${tt("noch nicht gesendet")}`;
+  //  La phrase d'aide garde MOT POUR MOT la conséquence que l'écran promettait
+  //  déjà, et sur le compte juste : `names`, pas `offen`.
+  const folge = `${names.length} ${tt("eingeplante Mitarbeiter erhalten eine App-Mitteilung.")}`;
   return (
     <button type="button" className="plansend no-print" disabled={laeuft}
       aria-busy={laeuft ? "true" : undefined}
-      title={`${tt("Planen ist still — senden ist dein Klick")} · ${zahlwort}`}
-      aria-label={`${tt("Plan an alle senden")} — ${zahlwort}`}
+      title={`${tt("Planen ist still — senden ist dein Klick")} · ${folge}`}
+      aria-label={`${tt("Plan an alle senden")} — ${zahlwort} · ${folge}`}
       onClick={senden}>
       <span aria-hidden className="plansend-i">📨</span>
       <span className="plansend-t">{tt("Plan an alle senden")}</span>

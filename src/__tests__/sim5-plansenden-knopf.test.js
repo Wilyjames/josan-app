@@ -135,6 +135,11 @@ describe("PlanSendenKnopf ④ — le comportement et les mots n'ont pas bougé",
   it("même fabricant, même compteur, même clé i18n", () => {
     expect(KNOPF, "le fabricant unique de l'envoi").toContain("planAnAlleSenden({");
     expect(KNOPF, "le compteur est toujours celui des destinataires").toContain("planEmpfaenger(eins)");
+    // HOTFIX du 24.10 (plan-senden-ux) : le badge montre en plus CEUX QUI
+    // ATTENDENT ENCORE. Les deux comptes coexistent, et ils ne disent pas la
+    // meme chose : `alle` est la consequence du clic, `offen` est ce que
+    // l'homme lit avant de cliquer.
+    expect(KNOPF, "et le badge compte ceux qui attendent").toContain("offeneEmpfaenger(");
     expect(KNOPF, "la clé i18n du libellé est intacte").toContain('tt("Plan an alle senden")');
     expect(KNOPF, "la phrase d'aide est intacte")
       .toContain('tt("eingeplante Mitarbeiter erhalten eine App-Mitteilung.")');
