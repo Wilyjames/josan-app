@@ -1755,3 +1755,52 @@ retirée. Elle est à elle. Aucun artefact fabriqué dans aucun des commits du j
 vert en worktree), `m4-rejeu` (présomption périmée). Et sans propriétaire : les 3 entrées de
 menu de `PROFILE-LAUF-4.json` (aucun générateur), le cycle d'import
 `storage.js` ↔ `verlauf.js`.
+
+---
+
+# BATTEMENT 18 — LA LOI QUI PROTÈGE NON PAS LA MESURE, MAIS SA REJOUABILITÉ
+
+**LIVRÉ** : `cad13058a` sur `garde-extracteur-declarations-exactes` — un encart dans le banc,
+3 clauses avant, 3 après, 3/3 vert. **Aucune urgence : il ne change pas une ligne de code
+jugé**, seulement ce qu'un lecteur comprendra en rejouant. La tête de la pose, `ef601e05f`,
+est bonne telle quelle et porte `l15` en entier à 42/42.
+
+## LE DÉFAUT ÉTAIT DANS MON TÉMOIN, ET C'EST LA POSE QUI L'A VU
+
+J'ai annoncé « ② reste verte, correctement » **sans dire quelle mutation j'avais jouée**.
+Elle a rejoué autrement et obtenu **trois** rouges au lieu de deux. Les deux mesures sont
+vraies :
+
+| témoin | ce qu'on casse | ce qui rougit |
+|---|---|---|
+| **étroit** (le mien) | la seule boucle de repêchage du 24.10 | ① et ③ ; **② verte** — le registre existe encore |
+| **large** (le sien) | le fichier entier rendu à sa version d'avant | **les trois** ; ② tombe faute de *registre à juger*, pas faute de perte |
+
+**LOI ⑭ (de la pose) — DEUX TÉMOINS DIFFÉRENTS SUR LA MÊME GARDE NE RENDENT PAS LE MÊME
+ROUGE : IL FAUT DIRE LEQUEL ON A CASSÉ.** Elle protège ce qu'aucune des treize autres ne
+protégeait : non pas la **justesse** d'une mesure, mais **la possibilité de la rejouer**.
+Sans elle, deux personnes exactes se font mutuellement douter.
+
+**Et c'est la même famille que tout le reste de la journée, appliquée à moi** : *un chiffre
+rapporté sans son instrument ne veut rien dire.* Je l'avais écrit pour le `grep -c $'\r'` de
+la pose, pour mon bisect sur un libellé non unique, pour mon « deux paires » lu dans un diff
+tronqué. Cette fois c'était mon témoin.
+
+**Le correctif est posé DANS LE BANC et non dans ce journal**, parce que c'est là que le
+prochain lira avant de rejouer — avec la phrase qui évite le malentendu : *② verte sous
+l'étroit n'est pas une faiblesse de ②, et ② rouge sous le large n'est pas une seconde perte.*
+
+## CLÔTURE DU JOUR
+
+**Plus un seul rouge du dépôt sur le train 11.** Les deux mondes portent la même matrice,
+105 paires, empreinte identique des deux côtés. Restent `n486` ⑨ (environnement, jamais vert
+en worktree) et `m4-rejeu` (présomption périmée). Sans propriétaire : les 3 entrées de menu de
+`PROFILE-LAUF-4.json` (aucun générateur), le cycle d'import `storage.js` ↔ `verlauf.js`.
+
+**Quatorze lois, et une seule qui les explique toutes.** Elle était écrite ce matin, avant
+tout le reste : *une alerte se retire aussi fort qu'elle se lance ; un dossier où l'on peut se
+tromper fort et le dire vite va plus loin qu'un dossier où personne ne se trompe jamais.*
+Six alertes retirées avant envoi de mon côté aujourd'hui, et chacun de nous deux corrigé par
+l'autre au moins deux fois. **Le défaut d'instrument que personne n'aurait trouvé seul a été
+trouvé parce que la pose m'a donné deux hypothèses fausses à fermer, et que les fermer était
+la seule route qui restait.**
