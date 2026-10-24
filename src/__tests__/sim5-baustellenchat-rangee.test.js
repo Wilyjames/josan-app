@@ -190,6 +190,54 @@ describe("SIM5 · T10 ② — la CAUSE est réparée dans la feuille : une grill
   });
 });
 
+describe("SIM5 · T10 ④ — une piste stable ne rogne pas l'enveloppe", () => {
+  // ------------------------------------------------------------
+  //  CE QUE LA PISTE FIXE A COÛTÉ, ET QUE LA BOÎTE SOUPLE NE COÛTAIT PAS.
+  //  Dans une boîte souple, un enfant ne se comprime PAS sous la largeur de
+  //  son contenu : le `<em>` du prénom a pour largeur minimale le mot entier.
+  //  Tant que la pastille se dimensionnait à son contenu (l'ancien défaut),
+  //  elle grandissait et rien n'était jamais rogné. Depuis qu'elle tient une
+  //  piste de largeur stable avec `overflow:hidden`, un prénom plus long que
+  //  la piste fait déborder le contenu — et ce qui est rogné est ce qui SUIT
+  //  le prénom dans la source, c'est-à-dire L'ENVELOPPE `.ctp-msg`. Le geste
+  //  « écrire en privé » disparaîtrait pour les noms longs.
+  //  Le remède est l'idiome de la maison, celui de `.csk-bst` (styles.js
+  //  l.1044) et de `.cak-txt small` (l.1032) : le prénom se COUPE AVEC UNE
+  //  ELLIPSE, et l'enveloppe garde sa place.
+  // ------------------------------------------------------------
+  it("le prénom porte l'ellipse de la maison — il ne se coupe pas en silence", () => {
+    const r = regel(".chat-team-zeile .chat-team-pill em");
+    expect(r, "la règle du prénom existe").toBeTruthy();
+    expect(r, "il peut se comprimer sous son mot").toContain("min-width:0");
+    expect(r, "il tient une seule ligne").toContain("white-space:nowrap");
+    expect(r, "et il le DIT quand il est coupé").toContain("text-overflow:ellipsis");
+    expect(r, "sans quoi l'ellipse n'a pas de quoi mordre").toContain("overflow:hidden");
+  });
+
+  it("L'ENVELOPPE NE SE LAISSE PLUS ROGNER : elle ne rétrécit pas, jamais", () => {
+    const r = regel(".chat-team-pill .ctp-msg");
+    expect(r, "la règle de l'enveloppe existe").toBeTruthy();
+    expect(r, "elle garde sa taille quoi qu'il arrive").toContain("flex:0 0 auto");
+  });
+
+  it("et elle est TOUJOURS rendue, sur un prénom déraisonnablement long", () => {
+    const longName = "Maximilian-Konstantin Hohenschwangauer";
+    const htmlLong = renderToStaticMarkup(h(ChatFil, {
+      aktiv: { art: "gruppe", konvId: SCHICHT.id, archiviert: true,
+        schicht: { ...SCHICHT, teamOhneMich: [{ name: longName, funktion: "Monteur" }] } },
+      data: { ...DATA, stammdaten: { mitarbeiter: [...DATA.stammdaten.mitarbeiter,
+        { id: "lang", name: longName, tel: "+49 170 9999999", email: "lang@example.de" }] } },
+      name: "Sven Richter", michId: "ma-ich",
+      tt: (s) => s, nurLesen: false, onZurueck: () => {}, onDirekt: () => {},
+    }));
+    const [rangee] = htmlLong.split(ANKER).slice(1);
+    expect(rangee, "la rangée est rendue").toBeTruthy();
+    expect(rangee, "le prénom est là").toContain("Maximilian-Konstantin");
+    expect(rangee, "et l'enveloppe du geste privé avec lui").toContain('class="ctp-msg"');
+    expect(rangee, "les boutons d'action restent dans leur colonne").toContain('class="chat-team-aktionen"');
+  });
+});
+
 describe("SIM5 · T10 ③ — la digue wortlaut-444 tient", () => {
   it("aucune couleur en dur dans les règles d'alignement", () => {
     for (const sel of [".chat-team-zeile", ".chat-team-aktionen",

@@ -248,3 +248,74 @@ entière l'a fait apparaître — et il est vert (14/14) avec son registre rég�
 Mon affirmation « aucun banc ne change de couleur » reposait, à la section 5, sur
 un ensemble incomplet ; la suite entière est ce qui tranche, et elle tranche en
 faveur du lot : **0 rouge imputable à T10**.
+
+---
+
+## 9 · COMPLÉMENT DÉCIDÉ — la piste stable ne rogne plus l'enveloppe
+
+Décision prise sur mon propre Vorschlag, après la suite entière. Des trois
+options, deux se tranchent d'elles-mêmes : **la fusion dans le train n'est pas à
+moi** (l'ordre dit « jamais `v2-socle`, jamais la production », et le train est la
+charge de la coordinatrice), et **prendre un autre lot** reviendrait à m'en
+inventer un. Restait un seul point, et c'est une faiblesse que **ma propre
+correction a introduite**.
+
+**CE QUE LA PISTE FIXE A COÛTÉ.** Dans un conteneur souple, un enfant ne se
+comprime pas sous la largeur de son contenu : le `<em>` du prénom a pour largeur
+minimale le mot entier. Tant que la pastille se dimensionnait à son contenu —
+l'ancien défaut — elle grandissait, et rien n'était jamais rogné. Depuis qu'elle
+tient une piste de largeur stable avec `overflow:hidden` (section 2, point 3), un
+prénom plus long que la piste fait déborder le contenu, et ce qui est rogné est
+**ce qui suit le prénom dans la source : l'enveloppe `.ctp-msg`**. Le geste
+« écrire en privé » aurait disparu pour les noms longs. Mécanique, pas spéculatif.
+
+**LE REMÈDE est l'idiome de la maison**, celui de `.csk-bst` (`src/styles.js:1044`)
+et de `.cak-txt small` (`:1032`) : le prénom se coupe **avec une ellipse**, et
+l'enveloppe garde sa place. `src/styles.js:1058`, remplacement **1:1** :
+
+- `.chat-team-pill .ctp-msg` reçoit `flex:0 0 auto` — l'enveloppe ne rétrécit
+  plus, jamais ;
+- nouvelle règle `.chat-team-zeile .chat-team-pill em{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}`
+  — le prénom peut se comprimer, tient une ligne, et **dit** qu'il est coupé.
+
+`wc -l` de `src/styles.js` : **21320**, inchangé. numstat **1+/1−**.
+`font-weight:900` littéraux : **135**. Aucune couleur, aucun texte, aucune logique.
+
+**CODES NUS :**
+
+| | EXIT | Tests |
+|---|---|---|
+| ROUGE (feuille d'avant ce complément) | **1** | **2 rouges / 13** |
+| VERT | **0** | **13 verts / 13** |
+
+Les deux rouges nommaient la cause : la règle du prénom inexistante, et
+l'enveloppe sans `flex:0 0 auto`. Le troisième test — rendu d'une rangée avec
+« Maximilian-Konstantin Hohenschwangauer » — passait déjà : c'est bien la feuille
+qui manquait, pas le rendu.
+
+**GARDES REJOUÉES**, en incluant cette fois le banc que la section 5 avait manqué :
+`flex-zeilen.sweep`, `v10.ein-wort-bricht-nicht-in-der-mitte`,
+`w307-die-leiste-bricht-kein-wort`, `wortlaut-308-die-textspalte-hat-wieder-einen-boden`,
+`wortlaut-444-mitarbeiter`, `wortlaut-444-dispo-uniformitaet`,
+`design.klassen-existieren`, `design.schrift-einheitlich`,
+`agenten-format-baustellen-chat` → **EXIT=0, 9 fichiers, 89 verts / 89**. eslint 0.
+`src/diagnose/flex-zeilen.json` n'est pas recommité : seul son horodatage bougeait,
+`reihen` reste à 468 et aucun cas n'a changé — le contrat de son banc ne demande
+une régénération que dans ce cas-là.
+
+---
+
+## 10 · ÉTAT DU LOT, ET LA SEULE DÉCISION QUI RESTE
+
+T10 est **clos de mon côté** : cause mesurée, corrigée à la cause, banc rouge puis
+vert, régression de ma propre correction trouvée et fermée, suite entière rejouée
+avec **0 rouge imputable au lot**, aucun artefact fabriqué commité, sources
+poussées sur `t10-baustellenchat-css`.
+
+**Question pour la coordination** — la seule qui reste, et elle n'est pas à moi :
+la branche est-elle prise dans le prochain train, ou attends-tu autre chose de ce
+lot ? Je ne fusionne rien et je ne touche ni à `v2-socle` ni à la production.
+
+**Rappel de la section CANAL** : `send_message` est refusé de cette fenêtre
+(`elevated_session_untrusted_device`, sans `content_digest`), donc cette question
+voyage par ce fichier, qui est le canal de repli prévu par la marche d2 elle-même.
