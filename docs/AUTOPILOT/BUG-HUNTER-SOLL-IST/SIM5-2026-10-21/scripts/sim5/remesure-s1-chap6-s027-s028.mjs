@@ -128,9 +128,18 @@ async function main() {
       sortie.s028_cellule_apres_choix = await champ.inputValue().catch(() => null);
       await c.page.screenshot({ path: `${dir2}/s028-apres-choix.png`, fullPage: false }).catch(() => {});
 
-      // Recharger complètement et re-sélectionner KW45 pour juger la persistance.
-      await c.page.goto(STAGING, { waitUntil: "domcontentloaded", timeout: 90000 });
-      await c.page.waitForTimeout(4000);
+      // Recharger complètement SUR /plan (pas la racine, qui retombe sur /lage)
+      // et re-sélectionner KW45 pour juger la persistance.
+      await c.page.goto(`${STAGING}/plan`, { waitUntil: "domcontentloaded", timeout: 90000 });
+      const deadline2 = Date.now() + 60000;
+      let texte2 = "";
+      while (Date.now() < deadline2) {
+        texte2 = await c.page.evaluate(() => (document.body.innerText || "")).catch(() => "");
+        if (texte2 && !/Lädt/i.test(texte2.slice(0, 60))) break;
+        await c.page.waitForTimeout(1000);
+      }
+      sortie.s028_build_apres_reload = await lireBuild(c.page).catch(() => null);
+      sortie.s028_url_apres_reload = c.page.url();
       const wahl2 = c.page.getByLabel(/Woche wählen/i).first();
       await wahl2.click({ timeout: 10000 }).catch(() => {});
       await c.page.waitForTimeout(400);
