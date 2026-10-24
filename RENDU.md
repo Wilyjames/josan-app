@@ -62,6 +62,42 @@ NOMMÉMENT, par son type, jamais en gros. Les trois conditions sont tenues :
 
 ---
 
+## L'AVERTISSEMENT DE GS①, VÉRIFIÉ SUR MON GROUPE : il ne porte pas
+
+GS① a mesuré que le gate sweep a tourné sur `train-8-fonte`, pas sur `v2-socle`,
+et que 6 de ses 12 portes étaient **déjà gardées** sur le socle. Vérifié pour mes
+14, et la réponse est nette :
+
+* **les NEUF fichiers qui portent mes 14 portes sont identiques, à l'octet, entre
+  `31b1c260d`** (la tête que le sweep a mesurée, « SIM5 TRAIN-8 · suite entière
+  sur la fonte 09aa18e9f ») **et `origin/v2-socle`** :
+  `git diff --numstat 31b1c260d origin/v2-socle --` rend VIDE pour
+  `chat/repository.js`, `datencenter/registerRepository.js`,
+  `lib/audit/nichtkonformitaeten.js`, `unterkunft/repository.js`,
+  `durchfuehrung/repository.js`, `fahrgemeinschaft/repository.js`,
+  `ln/dossierRepository.js`, `projekte/repository.js`,
+  `kraftstoff/repository.js`.
+* **et je n'ai de toute façon cru le registre sur aucune porte** : le banc de lot
+  a été écrit et JOUÉ sur le socle AVANT la moindre correction, et il y est sorti
+  `EXIT=1` avec **10 rouges / 16 verts**. Les 10 rouges sont mes 6 portes ; les 16
+  verts sont les 8 témoins et les préparations. Aucune de mes six cloches
+  n'existait sur le socle — `git grep` sur `origin/v2-socle` rend **0** pour
+  `istPrivatFaden`, `const frage = z.bestaetigt`, `nk-sofort:`, `nk-ursache:`,
+  `nk-massnahme:` et `uk-zuordnung-beendet:`.
+
+Le rouge mesuré sur le socle est donc la preuve, et l'écart de tête de GS① ne
+change rien au groupe ②.
+
+### La note D1 sur `notificationsRepository.erinnern` n'est pas de mon groupe
+
+Relevé : `src/modules/notifications/repository.js:226` — le backend DÉMO
+d'`erinnern` ne laisse aucune ligne au journal là où `kv` (`:765`) et `tables`
+(`:1248`) tracent. Lu dans le registre : **le seul rouge de cette porte est sous
+`RÜCKWEG`**, pas sous `NOTIFICATION` (« aucune ne porte
+`notification_erinnerung` »). Elle appartient au groupe ③, sous-cause
+« relecture de preuve » — la mesure du 24.10 l'y range déjà
+(`notifications/repository.js:1494`). Je n'y touche pas.
+
 ## PREMIÈRE FAMILLE — la cloche qui manquait (6 portes corrigées)
 
 ### ① `chatRepository.senden` — un fil PRIVÉ ne prévenait AUCUN destinataire
