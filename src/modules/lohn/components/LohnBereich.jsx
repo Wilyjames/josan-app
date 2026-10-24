@@ -1015,6 +1015,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
       <PruefassistentPanel res={res} monat={mk} sd={sd} statusMap={statusMap}
         vorschuesse={vorschuesseOffen} kraftstoff={kraftstoffOffen}
         vormonatBrutto={vormonatBrutto} onZiel={onZiel} vormonate={vormonate}
+        drole={drole}
         kraftstoffVerbrauch={kraftstoffVerbrauch} />
       <section className="sec">
         <div className="sec-h"><span className="sec-n">€</span>

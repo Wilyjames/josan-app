@@ -45,9 +45,15 @@
 //  l'ordre du 24.10 nomme le Bereich en propre. Le banc t11 mesure la
 //  consequence derivee (le fil de chantier de la Disposition).
 //
-//  LOHN (② de la consigne, decision de la coordination sous mandat) : pour le
-//  Teamleiter le Lohn n'est NI ecrit NI LU. MESURE : c'est DEJA l'etat du
-//  code, aux deux portes, et ce banc l'EPINGLE pour qu'il le reste.
+//  LOHN — RE-VISEE T11 DU 24.10, ORDRE DE WILFRID : « on a change de team
+//  leader... donc maintenant, inclut le Lohn ». Le barrage de lecture TOMBE,
+//  et seulement lui : trois vues de la paie entrent (`lohnauto`, `lohnmonat`,
+//  `lohn`), les CINQ domaines d'ecriture restent sans lui, et la table des
+//  Stundenloehne (vue `loehne`) reste DEHORS. Il lit ce que la paie DIT, pas
+//  les taux qui la font, et il n'en ecrit rien : « voir sans ecrire », la
+//  regle generale du 24.10, s'applique ici comme ailleurs.
+//  L'etat d'AVANT (« ni ecrit ni lu ») est celui que la clause ⑵ portait
+//  jusqu'a cette re-visee ; les deux clauses ci-dessous disent le nouveau.
 //
 //  CE BANC NE TOUCHE AUCUNE BASE : aucune ecriture, aucun magasin, aucun DOM.
 //  Il lit la matrice, les vues, la porte (`torWache`) et la SOURCE de l'ecran.
@@ -106,10 +112,14 @@ const EIGEN = [
   "lesequittung", "nichtkonformitaet_melden", "dokumentation",
 ];
 
-/** Les domaines de la PAIE — ni ecrits ni lus par le Teamleiter (②). */
+/** Les domaines de la PAIE — toujours NI ECRITS par le Teamleiter, meme apres
+ *  la re-visee T11 : elle n'ouvre que la LECTURE. */
 const LOHN_BEREICHE = ["lohn", "lohn_abzuege", "lohn_export", "abschluss", "buero"];
-/** Les VUES de la paie — `loehne` porte les taux horaires (Stundenloehne). */
-const LOHN_ANSICHTEN = ["lohn", "lohnauto", "lohnmonat", "loehne"];
+/** Les VUES de la paie qu'il LIT depuis la re-visee T11 du 24.10. */
+const LOHN_ANSICHTEN_OFFEN = ["lohnauto", "lohnmonat", "lohn"];
+/** La vue qui reste FERMEE : `loehne` porte les taux horaires (Stundenloehne),
+ *  et c'est exactement l'etendue que l'ordre ne franchit pas. */
+const LOHN_ANSICHTEN_ZU = ["loehne"];
 
 /** La matrice des QUATORZE AUTRES profils, relevee AVANT la correction, sur
  *  v2-socle 71d168f34 (`[...standard].filter(r => r !== "teamleiter").sort()`
@@ -212,14 +222,20 @@ describe("⑴ SIM5 — le Teamleiter n'ecrit plus dans ce qui n'est pas son trav
 //  ⑵ LA LECTURE RESTE OUVERTE PARTOUT — sauf le Lohn.
 // ============================================================
 describe("⑵ SIM5 — voir sans ecrire : aucune vue ne se ferme", () => {
-  it("les 36 vues du Teamleiter sont EXACTEMENT celles d'avant : l'ordre ne ferme aucun ecran", () => {
-    // La correction ne touche QUE la matrice d'ecriture. DISPO_ALLOW est
-    // l'invariant de l'ordre (« il doit juste voir »).
+  it("les 39 vues du Teamleiter : aucun ecran ferme, et TROIS ouverts par la re-visee T11", () => {
+    // Le lot du 24.10 ne touchait QUE la matrice d'ecriture : DISPO_ALLOW etait
+    // l'invariant de l'ordre (« il doit juste voir »), 36 vues inchangees.
+    // RE-VISEE T11, meme jour, second ordre de Wilfrid (« inclut le Lohn ») :
+    // `lohnauto`, `lohnmonat` et `lohn` entrent, dans l'ordre du profil `lohn`
+    // lui-meme (roles.js l.354) et apres `durchfuehrung`, l'ecran des trois
+    // regards. AUCUNE vue ne SORT : 36 + 3 = 39. Clause re-visee 1:1.
     expect(DISPO_ALLOW.teamleiter).toEqual([
       "unterkunft", "fahrgemeinschaft", "koord", "todosall", "ziele", "ueberwachung",
       "cockpit", "lage", "plan", "quartal", "bilanz", "monat", "postfach", "datencenter",
       "dokumentation", "abweichungen", "assistent", "finanzen", "fuel", "material",
-      "matverfolgung", "ln", "wa", "unbest", "durchfuehrung", "msgs", "antr",
+      "matverfolgung", "ln", "wa", "unbest", "durchfuehrung",
+      "lohnauto", "lohnmonat", "lohn",
+      "msgs", "antr",
       "abwesenheiten", "notation", "verlauf", "projekte", "stamm", "rentab", "todos",
       "konto", "showroom",
     ]);
@@ -237,16 +253,21 @@ describe("⑵ SIM5 — voir sans ecrire : aucune vue ne se ferme", () => {
     }
   });
 
-  it("aucune vue de la PAIE ne lui est ouverte", () => {
-    for (const v of LOHN_ANSICHTEN) expect(ansichtenVon("teamleiter"), v).not.toContain(v);
+  it("les vues de la PAIE : trois ouvertes par l'ordre, les taux horaires fermes", () => {
+    // Clause re-visee 1:1 (elle disait « aucune vue de la PAIE ne lui est
+    // ouverte » jusqu'au second ordre du 24.10).
+    for (const v of LOHN_ANSICHTEN_OFFEN) expect(ansichtenVon("teamleiter"), v).toContain(v);
+    for (const v of LOHN_ANSICHTEN_ZU) expect(ansichtenVon("teamleiter"), v).not.toContain(v);
   });
 });
 
 // ============================================================
-//  ⑶ LOHN — NI LECTURE NI ECRITURE. L'exception a « lecture uniquement » :
-//     meme la lecture tombe (donnees salariales).
+//  ⑶ LOHN — L'ECRITURE REFUSEE, LA LECTURE RENDUE (re-visee T11 du 24.10).
+//     L'exception du matin (« meme la lecture tombe ») est LEVEE par le second
+//     ordre de Wilfrid ; ce qui reste, c'est « voir sans ecrire » — et les taux
+//     horaires, que la vue `loehne` garde toujours.
 // ============================================================
-describe("⑶ SIM5 — le Lohn : l'exception ou meme la lecture tombe", () => {
+describe("⑶ SIM5 — le Lohn : il le LIT, il ne l'ecrit pas, et les taux lui restent fermes", () => {
   it.each(LOHN_BEREICHE)("« %s » : le Teamleiter n'y ecrit pas", (b) => {
     expect(darfSchreiben(b, "teamleiter")).toBe(false);
   });
@@ -399,10 +420,12 @@ describe("⑸ SIM5 — garde-fou : personne d'autre ne gagne ni ne perd un droit
     }
   });
 
-  it("aucun profil ne perd une VUE : DISPO_ALLOW n'est pas touche par ce lot", () => {
+  it("aucun profil ne perd une VUE, et seul le Teamleiter en gagne trois (re-visee T11)", () => {
     expect(ALLE_PROFILE).toHaveLength(15);
     const TAILLES = {
-      master: 68, chefin: 67, teamleiter: 36, einsatzleiter: 36, unterkunft: 17,
+      // RE-VISEE T11 : teamleiter 36 -> 39 (les trois vues de la paie). Les
+      // quatorze autres tailles ne bougent pas d'une unite.
+      master: 68, chefin: 67, teamleiter: 39, einsatzleiter: 36, unterkunft: 17,
       fahrgemeinschaft: 19, statistiker: 20, kraftstoff: 26, fuhrpark: 26,
       verwaltung: 27, lohn: 23, material: 16, lnb: 16, projektmanager: 16, qm: 35,
     };

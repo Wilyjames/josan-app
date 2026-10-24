@@ -53,7 +53,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import {
-  DISPO_ALLOW, schreibRollen, schreibRechteFehler, darfSchreiben, startAnsicht,
+  DISPO_ALLOW, schreibRollen, schreibRechteFehler, darfSchreiben, startAnsicht, ansichtenVon,
   DISPO_PLAN_SCHREIBT,
 } from "../lib/roles.js";
 import { darfLohnsaetze } from "../lib/lohnsaetze.js";
@@ -96,7 +96,15 @@ describe("ROLLEN · A5 — le bord : ce n'est pas un profil, et la garde dit oui
     const ueber = { plan: ["toString"] };
     expect(darfSchreiben("plan", "einsatzleiter", ueber)).toBe(true);
     expect(darfSchreiben("plan", "chefin", ueber)).toBe(true);
-    expect(darfSchreiben("plan", "teamleiter", ueber)).toBe(true);
+    // 24.10.2026, hotfix de Wilfrid : le Teamleiter PERD l'ecriture de
+    // l'Einsatztabelle — c'est le SEUL Bereich que l'ordre nomme en propre
+    // (« par exemple le Einsatztabelle il peut voir sans ecrire »), et
+    // `DISPO_PLAN_SCHREIBT` (roles.js l.922) ne le porte plus. Une surcharge
+    // illisible retombe sur ce standard-la : le refus est donc JUSTE, et c'est
+    // ce que la clause mesure. Il garde la VUE `plan`. Clause remplacee 1:1 —
+    // ce rouge etait reste OUVERT sur la base (voir RENDU.md).
+    expect(darfSchreiben("plan", "teamleiter", ueber)).toBe(false);
+    expect(ansichtenVon("teamleiter"), "il voit sans ecrire").toContain("plan");
   });
 
   it("④ un nom hérité rend un écran, pas une exception — et cet écran est le compte", () => {

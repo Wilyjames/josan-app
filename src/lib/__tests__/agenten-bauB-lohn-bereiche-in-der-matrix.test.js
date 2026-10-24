@@ -108,7 +108,14 @@ describe("② LA MESURE, PAS L'ARBITRAGE — qui gagne, qui perd", () => {
     // 144 € calcules au lieu de 152 € quand un taux a change de date d effet).
     // Il LIT : aucun domaine d ecriture de la paie ne le nomme, et le bloc 04
     // de la Bilanz, le seul en euros de cet ecran, lui reste ferme.
-    expect(sehen.sort()).toEqual(["chefin", "einsatzleiter", "lohn", "master", "qm"]);
+    // 24.10.2026, RE-VISEE T11, ORDRE DE WILFRID : « on a change de team
+    // leader... donc maintenant, inclut le Lohn ». Le TEAMLEITER entre, et par
+    // la MEME porte que le `qm` ci-dessus : il LIT. Aucun domaine d ecriture de
+    // la paie ne le nomme, et `loehne` — les taux — lui reste ferme.
+    expect(sehen.sort()).toEqual(["chefin", "einsatzleiter", "lohn", "master", "qm", "teamleiter"]);
+    for (const b of ["lohn", "lohn_abzuege", "lohn_export", "abschluss", "buero"])
+      expect(darfSchreiben(b, "teamleiter"), b).toBe(false);
+    expect(ansichtenVon("teamleiter")).not.toContain("loehne");
   });
 });
 
@@ -163,7 +170,9 @@ describe("④ AUCUN domaine preexistant n'a bouge d'un profil", () => {
     const AVANT = {
       // 24.10.2026, ORDRE DE WILFRID (hotfix) : « par exemple le Einsatztabelle il peut voir sans ecrire ». Le Teamleiter quitte DISPO_PLAN_SCHREIBT (roles.js l.922) ; il garde la VUE. Clause remplacee 1:1.
       plan: ["master", "chefin", "einsatzleiter"],
-      material: ["master", "chefin", "einsatzleiter", "material"],
+      // 24.10.2026, RE-VISEE T11/Q1 : `material` reprend le Teamleiter (Wortlaut
+      // nomme du 19.07 contre la regle generale du 24.10, roles.js l.930).
+      material: ["master", "chefin", "teamleiter", "einsatzleiter", "material"],
       fuhrpark: ["master", "chefin", "fuhrpark"],
       bestaetigung: ["master", "chefin", "einsatzleiter"],
       durchfuehrung: ["master", "chefin", "einsatzleiter", "teamleiter", "lohn"],

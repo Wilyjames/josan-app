@@ -444,8 +444,11 @@ describe("ROLLEN · 03.09 — l'état mesuré, tel qu'il est", () => {
     expect(profils.filter((d) => DISPO_ALLOW[d].includes("loehne")).sort())
       .toEqual(["chefin", "lohn", "master", "qm"]);
     // Le SUIVI (Bloc 15) : quatre profils — l'Einsatzleitung est le quatrième.
+    // 24.10.2026, RE-VISEE T11 (« inclut le Lohn ») : le TEAMLEITER entre au
+    // SUIVI, et PAS aux barèmes — la clause juste au-dessus (`loehne`) ne
+    // bouge donc pas d'un nom, et c'est l'étendue exacte de l'ordre.
     expect(profils.filter((d) => DISPO_ALLOW[d].includes("lohnauto")).sort())
-      .toEqual(["chefin", "einsatzleiter", "lohn", "master", "qm"]);
+      .toEqual(["chefin", "einsatzleiter", "lohn", "master", "qm", "teamleiter"]);
     // Le réseau connaît maintenant DEUX permissions au lieu d'une : 4 pour le
     // suivi, 3 pour les barèmes. Les deux nombres de l'écran, retrouvés.
     expect([...mitLohnSelect(SERRURE_1308), ...mitLohnSelect(Q23)].length).toBe(4);

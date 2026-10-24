@@ -98,9 +98,17 @@ describe("S79 · ① la matrice — `abschluss` promet un écran, et cet écran 
     for (const p of Object.keys({ master: 1, chefin: 1, teamleiter: 1, einsatzleiter: 1, lohn: 1 })) {
       expect(ansichtenVon(p), `${p} doit voir « Monat & Statistik »`).toContain("monat");
     }
-    // Le rouge S79 en une ligne : Jörg n'avait AUCUNE des deux vues du Lohn.
-    expect(ansichtenVon("teamleiter")).not.toContain("lohnmonat");
-    expect(ansichtenVon("teamleiter")).not.toContain("lohnauto");
+    // Le rouge S79 en une ligne : Jörg n'avait AUCUNE des deux vues du Lohn —
+    // et la porte de `abschluss` ne devait donc PAS s'y appuyer.
+    // CLAUSE RE-VISEE 1:1 (24.10, T11, ordre de Wilfrid « inclut le Lohn ») :
+    // les deux vues lui sont ouvertes, en LECTURE. Le rouge S79 n'en revient
+    // pas pour autant, et c'est ce que la clause mesure maintenant : la porte
+    // de `abschluss` reste adossee a `monat`, PAS a une vue du Lohn, et le
+    // Teamleiter n'ecrit toujours pas `abschluss`.
+    expect(ansichtenVon("teamleiter")).toContain("lohnmonat");
+    expect(ansichtenVon("teamleiter")).toContain("lohnauto");
+    expect(ansichtenVon("teamleiter"), "les taux horaires restent fermes").not.toContain("loehne");
+    expect(darfSchreiben("abschluss", "teamleiter"), "il lit, il ne cloture pas").toBe(false);
   });
 
   it("`MonatView` porte enfin le panneau, en mode état — la déclaration `TUER.abschluss` devient vraie", () => {

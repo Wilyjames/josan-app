@@ -100,7 +100,12 @@ const VUES = [
 /** Ce que les quatorze autres avaient AVANT, relevé sur la tête du 01.10 et
  *  figé ici : le nombre de leurs vues et leur écran d'accueil. */
 const AUTRES = {
-  master: [63, "datencenter"], chefin: [62, "gfcockpit"], teamleiter: [33, "koord"],
+  // 24.10.2026, RE-VISEE T11 (ordre de Wilfrid « inclut le Lohn ») : le
+  // teamleiter passe de 33 a 36 — les TROIS vues de la paie en LECTURE
+  // (`lohnauto`, `lohnmonat`, `lohn`), sans `loehne`. Elles n'entrent pas dans
+  // SEIT_QM1, qui ne nomme que les ajouts de la vague QM, donc le filtre
+  // ci-dessous les compte — a juste titre. Son accueil de metier ne bouge pas.
+  master: [63, "datencenter"], chefin: [62, "gfcockpit"], teamleiter: [36, "koord"],
   einsatzleiter: [33, "cockpit"], unterkunft: [14, "unterkunft"],  // 33 et non 32 depuis le §0 bis l.278 (23 h 25) : « le einsatzleiter doit pouvoir voir les stammdaten » — un GAIN, pas une perte.
   fahrgemeinschaft: [16, "fahrgemeinschaft"], statistiker: [17, "rentab"],
   kraftstoff: [23, "fuel"], fuhrpark: [23, "fzliste"], verwaltung: [24, "dokumente"],

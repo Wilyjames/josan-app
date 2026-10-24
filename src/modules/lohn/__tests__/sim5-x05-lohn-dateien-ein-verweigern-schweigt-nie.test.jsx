@@ -202,11 +202,26 @@ describe("SIM5 · X05 lohn/dateien (0) — les faits mesures d'abord", () => {
       "avec la surcharge : non").toBe(false);
   });
 
-  it("⓪c sous la matrice standard, « lohn » n'a PAS de mur — le trou de KlaerungTab est LATENT, et c'est dit", () => {
+  it("⓪c LA LATENCE EST FINIE — « lohn » a desormais un lecteur SANS ecriture sous la matrice STANDARD", () => {
+    // CLAUSE RE-VISEE 1:1 (24.10, T11). Elle disait : « sous la matrice
+    // standard, "lohn" n'a PAS de mur — le trou de KlaerungTab est LATENT ».
+    // C'etait vrai tant que tout profil voyant la vue `lohn` ecrivait aussi le
+    // domaine `lohn`. La re-visee Q3 du 24.10 (« inclut le Lohn ») donne au
+    // TEAMLEITER la vue sans l'ecriture : il est le PREMIER, et le cas n'est
+    // plus hypothetique. LE MUR QUE X05 A POSE TIENT POUR LUI — mesure
+    // ci-dessous, sans aucune surcharge.
     const voient = Object.keys(DISPO_ALLOW).filter((r) => ansichtenVon(r).includes("lohn"));
+    expect(voient, "le Teamleiter voit la vue").toContain("teamleiter");
     expect(voient.filter((r) => !darfSchreiben("lohn", r, null)),
-      "qui voit la vue « lohn » ecrit « lohn »").toEqual([]);
-    // Le trou s'ouvre a la premiere surcharge, et c'est ainsi qu'on le mesure.
+      "le seul lecteur sans ecriture, et il est NOMME").toEqual(["teamleiter"]);
+    // LA PORTE, sous la matrice STANDARD (pas de surcharge) : elle refuse.
+    setSchreibRechteAktuell(null);
+    session("teamleiter");
+    expect(wortDerWache("lohn", "anlegen"),
+      "la garde refuse le Teamleiter sans qu'aucune surcharge soit posee").toBeTruthy();
+    // ...et le refus NOMME le profil et le domaine, jamais un « nicht erlaubt » nu.
+    expect(wortDerWache("lohn", "anlegen")).toContain(DROLE_LABEL.teamleiter);
+    // Le chemin d'hier reste mesure : la surcharge ferme aussi la Lohnbuchhaltung.
     setSchreibRechteAktuell({ lohn: ["master", "chefin"] });
     session("lohn");
     expect(wortDerWache("lohn", "anlegen"), "la garde refuse sous surcharge").toBeTruthy();

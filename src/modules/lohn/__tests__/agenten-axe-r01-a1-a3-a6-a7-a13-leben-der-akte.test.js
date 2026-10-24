@@ -43,7 +43,13 @@ describe("R01 · A1 — qui ouvre, qui lit, qui ecrit, qui cloture", () => {
     // La porte de l'ecran : `ansichtenVon(drole)`. « lohnmonat » est le
     // Lohn-Monat, « loehne » les Stundensaetze, « lohnauto » le suivi.
     const voitLohnMonat = DROLE_ORDER.filter((d) => ansichtenVon(d).includes("lohnmonat"));
-    expect(voitLohnMonat.sort()).toEqual(["chefin", "lohn"]);
+    // 24.10.2026, RE-VISEE T11 (ordre de Wilfrid : « on a change de team
+    // leader... donc maintenant, inclut le Lohn ») : le TEAMLEITER entre, en
+    // LECTURE SEULE — il voit le Lohn-Monat, il n'ecrit aucun des cinq domaines
+    // de la paie et `loehne` lui reste ferme. Clause re-visee 1:1.
+    expect(voitLohnMonat.sort()).toEqual(["chefin", "lohn", "teamleiter"]);
+    expect(darfSchreiben("lohn", "teamleiter"), "il lit, il n'ecrit pas").toBe(false);
+    expect(ansichtenVon("teamleiter"), "les taux horaires restent fermes").not.toContain("loehne");
     // L'Einsatzleitung a « lohnauto » et RIEN d'autre du Lohn (Bloc 15).
     expect(ansichtenVon("einsatzleiter")).toContain("lohnauto");
     expect(ansichtenVon("einsatzleiter")).not.toContain("lohnmonat");

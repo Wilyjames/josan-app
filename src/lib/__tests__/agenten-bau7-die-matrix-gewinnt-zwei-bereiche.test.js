@@ -123,7 +123,9 @@ describe("les deux domaines respectent le contrat de la table", () => {
     const AVANT = {
       // 24.10.2026, ORDRE DE WILFRID (hotfix) : « par exemple le Einsatztabelle il peut voir sans ecrire ». Le Teamleiter quitte DISPO_PLAN_SCHREIBT (roles.js l.922) ; il garde la VUE. Clause remplacee 1:1. Les trois domaines ci-dessous perdent son nom ; les douze autres de cette carte ne bougent pas d un profil, et c est ce que la clause garde.
       plan: ["master", "chefin", "einsatzleiter"],
-      material: ["master", "chefin", "einsatzleiter", "material"],
+      // 24.10.2026, RE-VISEE T11/Q1 : `material` reprend le Teamleiter (Wortlaut
+      // nomme du 19.07 contre la regle generale du 24.10, roles.js l.930).
+      material: ["master", "chefin", "teamleiter", "einsatzleiter", "material"],
       fuhrpark: ["master", "chefin", "fuhrpark"],
       bestaetigung: ["master", "chefin", "einsatzleiter"],
       durchfuehrung: ["master", "chefin", "einsatzleiter", "teamleiter", "lohn"],
@@ -207,8 +209,9 @@ describe("③ « stamm » pour le Teamleiter — le droit existait, l'écran ét
     // `torWache`. Ce garde a fait exactement son travail : il a arrêté le gain
     // tant qu'il n'était pas annoncé ici.
     expect(jetzt.filter((v) => !AVANT_TEAMLEITER.includes(v)),
-      "quatre ajouts, nommés : le socle commun (dokumentation 11.09, abweichungen 01.10), stamm, et rentab (décision du 17.09)")
-      .toEqual(["lage", "dokumentation", "abweichungen", "assistent", "stamm", "rentab"]);
+      "les ajouts, nommés : le socle commun (dokumentation 11.09, abweichungen 01.10), stamm et rentab (17.09), et les TROIS vues de la paie en lecture (24.10, re-visee T11 « inclut le Lohn » — sans `loehne`)")
+      .toEqual(["lage", "dokumentation", "abweichungen", "assistent",
+        "lohnauto", "lohnmonat", "lohn", "stamm", "rentab"]);
   });
 
   it("les vues réservées à l'Administrator ne se sont pas ouvertes en même temps", () => {

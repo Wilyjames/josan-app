@@ -13,7 +13,7 @@ import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { euro, clean, gleicherName } from "../../../lib/format.js";
 import { heuteIso } from "../../../lib/dates.js";
-import { lohnAnomalien, lohnSimulation, lohnErklaerung, gemischteStunden, lohnZeilenAus, lohnBlocker,
+import { zielErreichbar, lohnAnomalien, lohnSimulation, lohnErklaerung, gemischteStunden, lohnZeilenAus, lohnBlocker,
   pruefPunkte, pruefGruppen, beifahrerKopf, pruefGedaechtnis } from "../pruefassistent.js";
 // 07.10.2026 · SMART v2 §7.5 — le signe de la couche : la phrase de tête est
 // celle de Josan, et elle le porte.
@@ -38,6 +38,11 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
   kraftstoff = [], vormonatBrutto = null, statusMap = null, sd, onZiel = null, vormonate = null,
   // Clause 419 ④ : les semaines payees au-dela du seuil sur leur estimation
   // (`verbrauchPruefPunkte`), deja sous la forme d une anomalie « mittel ».
+  // 24.10.2026, T11 : le PROFIL du lecteur. Il ne sert qu'a une chose —
+  // `zielErreichbar` — et sans lui le panneau se comporte comme avant
+  // (aucun clic retire), parce que le predicat se tait devant un profil
+  // inconnu. Les ecrans qui ne le passent pas ne changent donc pas.
+  drole = null,
   kraftstoffVerbrauch = [] }) {
   const [erklaertFuer, setErklaertFuer] = useState(null);
   // §7.5.3 — « au choix d'un onglet » : par cause, ou par personne.
@@ -199,7 +204,7 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
                 <div key={g.key} className={"kf-item " + (g.blockiert ? "rot" : "orange")}
                   data-anker="lohn-pruef-ursache" data-ursache={g.key}>
                   <div className="kf-item-h">
-                    {g.ziel && onZiel
+                    {g.ziel && onZiel && zielErreichbar(g.ziel, drole)
                       ? <button type="button" className="kf-item-z kf-item-z-klick" title={tt("Zur Stelle springen")}
                         onClick={() => onZiel(g.ziel)}>{inhalt}<span className="grow" />
                         <span className="kf-spring no-print" aria-hidden="true">›</span></button>
@@ -272,7 +277,10 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
                       {tt(a.schwere === "hoch" ? "prüfen" : "ansehen")}</span>
                     <span>{tt(a.text)}</span>
                   </>;
-                  if (!a.ziel || !onZiel) return <div key={i} className="kf-item-z">{inhalt}</div>;
+                  // T11 : un clic que CE lecteur ne peut pas suivre est rendu
+                  // comme le constat sans destination — un texte, pas un bouton.
+                  if (!a.ziel || !onZiel || !zielErreichbar(a.ziel, drole))
+                    return <div key={i} className="kf-item-z">{inhalt}</div>;
                   return (
                     <button key={i} type="button" className="kf-item-z kf-item-z-klick"
                       title={tt("Zur Stelle springen")}

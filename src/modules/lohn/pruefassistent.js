@@ -15,6 +15,10 @@ import { zeitKategorie } from "../../lib/funktionen.js";
 // (02.09.2026, agents) : ce qui RESTE d'un Vorschuss est déjà défini au §7 —
 // on le lit là, on ne le recalcule pas ici (une seule autorité par centime).
 import { vorschussRest } from "../antraege/timeline.js";
+// 24.10.2026, T11 (re-visee Q3 : le Teamleiter LIT la paie) — IMPORTE POUR
+// `zielErreichbar` ci-dessous. C'est la MEME source que les ecrans et les
+// portes : une seconde liste de vues finirait par diverger.
+import { ansichtenVon } from "../../lib/roles.js";
 
 const norm = (s) => clean(s).toLowerCase();
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
@@ -187,6 +191,46 @@ export function lohnBlocker(res = {}, anomalien = []) {
   return { anomalienHoch: schwer.length, ohneSatz, gesamt: schwer.length + ohneSatz,
     namen: [...new Set([...schwer.map((a) => a.name),
       ...(res.rows || []).filter((r) => +r.ohneSatz > 0).map((r) => r.name)])] };
+}
+
+// ============================================================
+//  24.10.2026 · T11 — UNE DESTINATION QUE LE LECTEUR N'ATTEINT PAS N'EST PAS
+//  UN CLIC. (banc `pruefassistent.erreichbar`, clause ②)
+//
+//  CE QUI L'A RENDU NECESSAIRE, mesure a l'appui. La re-visee Q3 du 24.10
+//  (« on a change de team leader... donc maintenant, inclut le Lohn ») donne au
+//  Teamleiter les vues `lohnauto`, `lohnmonat` et `lohn` — il voit donc le
+//  Prüfassistent — mais PAS `loehne`, la table des Stundenlöhne, et c'est
+//  l'etendue exacte de l'ordre. Or DEUX regles y menent (`vertrag_ueberschritten`
+//  et `zulage_falsch`, l.353 et l.362) : il recevait deux boutons qui promettent
+//  et ne font rien. C'est le premier profil de la maison a lire la paie sans
+//  pouvoir la traiter.
+//
+//  POURQUOI ICI ET PAS AILLEURS — les deux autres sorties ont ete mesurees et
+//  ecartees :
+//   · ouvrir `loehne` au Teamleiter contredirait l'etendue tranchee de l'ordre
+//     (il lit ce que la paie DIT, pas les taux qui la font) ;
+//   · le mettre dans `NUR_SUIVI_ROLLEN` (lohn/rechte.js l.91, la liste ecrite
+//     pour exactement ce probleme) lui RETIRERAIT le segment « Lohn-Monat »
+//     (LohnBereich.jsx l.2652) — c'est-a-dire ce que l'ordre vient de lui
+//     donner. La liste reste donc telle quelle.
+//
+//  ET LA DOCTRINE DE CE FICHIER N'EST PAS TOUCHEE : « la destination appartient
+//  a la REGLE, pas a l'ecran » (l.203-204). La regle garde son `ziel` intact —
+//  ce predicat ne la corrige pas, il dit seulement si CE lecteur-la peut y
+//  aller. L'ecran s'en sert pour ne rien offrir qu'il sache refuse (la meme
+//  doctrine que X05), et le banc le mesure a cette source unique.
+// ============================================================
+
+/** Ce lecteur peut-il suivre cette destination ? `true` aussi quand il n'y a
+ *  pas de destination du tout (il n'y a alors rien a offrir) ou quand aucun
+ *  profil n'est connu (hors session : on ne juge pas ce qu'on ne sait pas,
+ *  comme `torWache`). */
+export function zielErreichbar(ziel, drole) {
+  const view = ziel && clean(ziel.view);
+  if (!view) return true;
+  if (!clean(drole)) return true;
+  return ansichtenVon(clean(drole)).includes(view);
 }
 
 export function lohnAnomalien(zeilen = [], regeln = null, heute = null) {
