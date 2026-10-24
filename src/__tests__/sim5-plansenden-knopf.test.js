@@ -133,8 +133,20 @@ describe("Plan senden ④ — le comportement : un seul fabricant, et pas de ren
   it("elle se tait sans droit, sans semaine, ou quand personne n'est planifié", () => {
     expect(ZEILE, "le droit d'envoyer est nommé")
       .toMatch(/\["master", "chefin", "einsatzleiter"\]\.includes/);
+    //  24.10.2026 — CETTE LIGNE ÉPINGLAIT `lage.mitFiche.length`, ET LE CODE DIT
+    //  MAINTENANT `lage.alle.length`. Ce n'est pas un relâchement : c'est
+    //  l'URGENCE KW44 (`bee692b87`, en ligne) — la ligne doit PARAÎntRE quand des
+    //  eingeplante n'ont pas de fiche, justement pour le DIRE ; se taire alors
+    //  aurait caché le cas que Wilfrid voulait voir. L'intention de la clause,
+    //  écrite dans son titre, ne bouge pas d'un mot : la ligne se tait sans
+    //  droit, sans semaine, ou quand PERSONNE n'est planifié — et `alle` dit
+    //  « personne » plus justement que `mitFiche`, qui disait « personne avec
+    //  fiche ». Le banc n'avait pas été re-visé avec le code : il est rouge EN
+    //  PRODUCTION depuis cette pose, et c'est la fonte du train 11 qui l'a vu.
     expect(ZEILE, "une ligne qui ne peut rien n'a rien à montrer")
-      .toMatch(/if \(!darf \|\| !week \|\| !lage\.mitFiche\.length\) return null/);
+      .toMatch(/if \(!darf \|\| !week \|\| !lage\.alle\.length\) return null/);
+    expect(ZEILE, "et l'ancienne garde, qui taisait les eingeplante sans fiche, ne revient pas")
+      .not.toMatch(/!lage\.mitFiche\.length\) return null/);
   });
 });
 

@@ -14383,7 +14383,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Bearbeitungs-Notiz ist Pflicht (Dokumentation der Annahme)",
-    "quelle": "src/modules/kraftstoff/repository.js:1206"
+    "quelle": "src/modules/kraftstoff/repository.js:1212"
    },
    "lesen": [
     {
@@ -14405,7 +14405,7 @@
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "refus",
      "motif": "Bearbeitungs-Notiz ist Pflicht (Dokumentation der Annahme)",
-     "quelle": "src/modules/kraftstoff/repository.js:1206",
+     "quelle": "src/modules/kraftstoff/repository.js:1212",
      "erwartung": "le code G0 du Gate Sweep dit qu'aucun motif n'est dû ; la source exige pourtant la Bearbeitungs-Notiz, qui documente l'acceptation : sans notiz, refus"
     }
    ],
@@ -14532,7 +14532,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Anfrage bereits bearbeitet (Status {status})",
-      "quelle": "src/modules/kraftstoff/repository.js:1205"
+      "quelle": "src/modules/kraftstoff/repository.js:1211"
      },
      "gelesen": "une seule Freigabe : une seule transaction, un seul Tankbeleg « fehlt », une seule Aufrechnung, une seule ligne anfrage_angenommen au Verlauf ; le second appel lit le statut angenommen"
     },
@@ -14721,7 +14721,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Anfrage bereits bearbeitet (Status {status})",
-    "quelle": "src/modules/kraftstoff/repository.js:1205",
+    "quelle": "src/modules/kraftstoff/repository.js:1211",
     "werte": [
      {
       "was": "collision du magasin",
@@ -14761,7 +14761,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Anfrage bereits bearbeitet (Status {status})",
-     "quelle": "src/modules/kraftstoff/repository.js:1205",
+     "quelle": "src/modules/kraftstoff/repository.js:1211",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
@@ -44494,7 +44494,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Ablehnungsgrund ist Pflicht",
-    "quelle": "src/modules/kraftstoff/repository.js:1520"
+    "quelle": "src/modules/kraftstoff/repository.js:1526"
    },
    "lesen": [
     {
@@ -44516,7 +44516,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Ablehnungsgrund ist Pflicht",
-     "quelle": "src/modules/kraftstoff/repository.js:1520"
+     "quelle": "src/modules/kraftstoff/repository.js:1526"
     }
    ],
    "deckt": [
@@ -44622,7 +44622,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Anfrage bereits bearbeitet (Status {status})",
-      "quelle": "src/modules/kraftstoff/repository.js:1519"
+      "quelle": "src/modules/kraftstoff/repository.js:1525"
      },
      "gelesen": "un seul refus : une seule cloche au Mitarbeiter, une seule ligne anfrage_abgelehnt au Verlauf ; le second appel lit le statut abgelehnt et s'arrête"
     },
@@ -44804,7 +44804,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Anfrage bereits bearbeitet (Status {status})",
-    "quelle": "src/modules/kraftstoff/repository.js:1519",
+    "quelle": "src/modules/kraftstoff/repository.js:1525",
     "werte": [
      {
       "was": "collision du magasin",
@@ -44844,7 +44844,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Anfrage bereits bearbeitet (Status {status})",
-     "quelle": "src/modules/kraftstoff/repository.js:1519",
+     "quelle": "src/modules/kraftstoff/repository.js:1525",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
@@ -44969,7 +44969,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Dieser Belegverlust ist bereits zurückgenommen",
-      "quelle": "src/modules/kraftstoff/repository.js:2165"
+      "quelle": "src/modules/kraftstoff/repository.js:2171"
      },
      "gelesen": "une seule reprise : une seule marque zurueckgenommenAm, une seule cloche au Mitarbeiter, une seule ligne belegverlust_zurueckgenommen au Verlauf ; le second appel lit la marque"
     },
@@ -45075,7 +45075,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/kraftstoff/repository.js:1582"
+    "quelle": "src/modules/kraftstoff/repository.js:1588"
    },
    "lesen": [
     {
@@ -45097,7 +45097,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/kraftstoff/repository.js:1582"
+     "quelle": "src/modules/kraftstoff/repository.js:1588"
     }
    ],
    "deckt": [
@@ -58504,7 +58504,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/kraftstoff/repository.js:1582"
+    "quelle": "src/modules/kraftstoff/repository.js:1588"
    },
    "lesen": [
     {
@@ -58526,7 +58526,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/kraftstoff/repository.js:1582"
+     "quelle": "src/modules/kraftstoff/repository.js:1588"
     }
    ],
    "deckt": [
@@ -58639,7 +58639,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Nur eine abgelehnte Anfrage wird wieder geöffnet (Status {status})",
-      "quelle": "src/modules/kraftstoff/repository.js:1587"
+      "quelle": "src/modules/kraftstoff/repository.js:1593"
      },
      "gelesen": "une seule réouverture : une seule ligne revisionen[], une seule cloche au Mitarbeiter, une seule ligne anfrage_wieder_geoeffnet ; le second appel lit le statut eingereicht"
     },
@@ -58819,7 +58819,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur eine abgelehnte Anfrage wird wieder geöffnet (Status {status})",
-    "quelle": "src/modules/kraftstoff/repository.js:1587",
+    "quelle": "src/modules/kraftstoff/repository.js:1593",
     "werte": [
      {
       "was": "collision du magasin",
@@ -58859,7 +58859,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Nur eine abgelehnte Anfrage wird wieder geöffnet (Status {status})",
-     "quelle": "src/modules/kraftstoff/repository.js:1587",
+     "quelle": "src/modules/kraftstoff/repository.js:1593",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",

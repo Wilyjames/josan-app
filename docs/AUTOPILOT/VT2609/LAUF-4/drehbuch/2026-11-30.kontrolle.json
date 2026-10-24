@@ -28646,7 +28646,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Lohnabzug bereits bearbeitet",
-    "quelle": "src/modules/kraftstoff/repository.js:1920",
+    "quelle": "src/modules/kraftstoff/repository.js:1926",
     "werte": [
      {
       "was": "collision du magasin",
@@ -28686,7 +28686,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Lohnabzug bereits bearbeitet",
-     "quelle": "src/modules/kraftstoff/repository.js:1920",
+     "quelle": "src/modules/kraftstoff/repository.js:1926",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
@@ -28751,7 +28751,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/kraftstoff/repository.js:1976"
+    "quelle": "src/modules/kraftstoff/repository.js:1982"
    },
    "lesen": [
     {
@@ -28773,7 +28773,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/kraftstoff/repository.js:1976"
+     "quelle": "src/modules/kraftstoff/repository.js:1982"
     }
    ],
    "deckt": [
@@ -28912,7 +28912,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur ein bestätigter Lohnabzug wird storniert (Status {status})",
-    "quelle": "src/modules/kraftstoff/repository.js:1981",
+    "quelle": "src/modules/kraftstoff/repository.js:1987",
     "werte": [
      {
       "was": "collision du magasin",
@@ -28952,7 +28952,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Nur ein bestätigter Lohnabzug wird storniert (Status {status})",
-     "quelle": "src/modules/kraftstoff/repository.js:1981",
+     "quelle": "src/modules/kraftstoff/repository.js:1987",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",

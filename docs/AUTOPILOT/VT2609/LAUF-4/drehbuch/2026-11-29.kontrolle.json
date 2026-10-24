@@ -8339,7 +8339,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Lohnabzug bereits bearbeitet",
-      "quelle": "src/modules/kraftstoff/repository.js:1851"
+      "quelle": "src/modules/kraftstoff/repository.js:1857"
      },
      "gelesen": "une seule confirmation : une seule bewegung lohnabzug au konto, une seule paire de cloches, une seule ligne lohnabzug_bestaetigt ; le second appel lit le statut bestaetigt"
     },
@@ -8520,7 +8520,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Lohnabzug bereits bearbeitet",
-    "quelle": "src/modules/kraftstoff/repository.js:1851",
+    "quelle": "src/modules/kraftstoff/repository.js:1857",
     "werte": [
      {
       "was": "collision du magasin",
@@ -8560,7 +8560,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Lohnabzug bereits bearbeitet",
-     "quelle": "src/modules/kraftstoff/repository.js:1851",
+     "quelle": "src/modules/kraftstoff/repository.js:1857",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
@@ -29657,7 +29657,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Nur ein bestätigter Lohnabzug wird storniert (Status {status})",
-      "quelle": "src/modules/kraftstoff/repository.js:1981"
+      "quelle": "src/modules/kraftstoff/repository.js:1987"
      },
      "gelesen": "une seule contre-écriture au konto, une seule paire de cloches, une seule ligne lohnabzug_storniert ; le second appel lit le statut storniert"
     },
@@ -29753,7 +29753,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/kraftstoff/repository.js:2161"
+    "quelle": "src/modules/kraftstoff/repository.js:2167"
    },
    "lesen": [
     {
@@ -29775,7 +29775,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/kraftstoff/repository.js:2161"
+     "quelle": "src/modules/kraftstoff/repository.js:2167"
     }
    ],
    "deckt": [
@@ -29914,7 +29914,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur eine erledigte Rückzahlung wird wieder geöffnet (Status {status})",
-    "quelle": "src/modules/kraftstoff/repository.js:2205",
+    "quelle": "src/modules/kraftstoff/repository.js:2211",
     "werte": [
      {
       "was": "collision du magasin",
@@ -29954,7 +29954,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Nur eine erledigte Rückzahlung wird wieder geöffnet (Status {status})",
-     "quelle": "src/modules/kraftstoff/repository.js:2205",
+     "quelle": "src/modules/kraftstoff/repository.js:2211",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
