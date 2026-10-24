@@ -1,5 +1,15 @@
 # RENDU · S4 RE-MESURE 24.10 — fuhrpark, material
 
+> **⚠ Repartage reçu après ce rendu (d2, 17h51 UTC) : mon compte n'est plus
+> que `p-rolle-fuhrpark`.** `p-rolle-material` est repris par une nouvelle
+> ligne **S4B**, qui porte désormais le chapitre 14, ses DEP et ses oracles
+> de stock à partir de maintenant. Le relevé Material ci-dessous (3 oracles,
+> X04 Material, clause 555, DEP-material) a été mesuré et poussé AVANT ce
+> message : il reste valable comme état constaté au 24.10 ~17h41-17h47 UTC et
+> peut servir de point de départ à S4B, qui est libre de le rejouer. Mon
+> compte `p-rolle-material` a été correctement fermé (`fermerCompte`, aucun
+> contexte resté ouvert) avant la réception de l'ordre.
+
 **Tête** : branche `sim5-remesure-s4`, base `origin/sim5/kampagne` (8f96401ec,
 23.10). Mesuré le 24.10.2026 ~17h41-17h55 UTC (19h41-19h55 Berlin), staging en
 ligne, build servi **`index-Cj1OXjO1.js`**, comptes `p-rolle-fuhrpark` et
