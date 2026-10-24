@@ -167,7 +167,12 @@ describe("l'écran des Abzüge — le bouton suit la matrice, jamais une liste r
     });
   }
 
-  for (const drole of ["sakra", "einsatzleiter", "lnb", "material", "teamleiter"]) {
+  // 24.10.2026, RE-VISEE T11 (ordre de Wilfrid : « il doit avoir acces a TOUT
+  // dans le lohn et ECRIRE ») : `teamleiter` QUITTE cette liste de temoins —
+  // il ecrit desormais les cinq domaines de la paie (roles.js l.1142, 1250,
+  // 1436-1438). Les autres temoins ne bougent pas, et la clause garde son
+  // sens. Clause re-visee 1:1.
+  for (const drole of ["sakra", "einsatzleiter", "lnb", "material"]) {
     it(`« ${drole} » LIT les retenues et n'a aucun bouton pour les défaire`, () => {
       cacheFuellen({ abzuege: KS_BESTAETIGT, antraege: V_ABGEZOGEN });
       const html = rendre(drole);

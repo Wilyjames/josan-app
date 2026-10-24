@@ -50,8 +50,17 @@ const PANEL = readFileSync(join(ICI, "..", "components", "MonatsAbschluss.jsx"),
 const APP = readFileSync(join(ICI, "..", "..", "..", "legacy", "App.jsx"), "utf8");
 
 const MONAT = "2026-09";
-// La matrice telle que la GF la règle dans le scénario : Jörg reçoit `abschluss`.
+// 24.10.2026, RE-VISEE T11 — LA SURCHARGE DE CE SCENARIO SE RETOURNE, ET SA
+// LECON NE BOUGE PAS D'UN MOT. L'ordre de Wilfrid (« il doit avoir acces a tout
+// dans le lohn et ECRIRE ») met le Teamleiter au STANDARD de `abschluss`
+// (roles.js l.1142) : Jörg n'a plus besoin qu'on lui donne le droit, il l'a.
+// Le scenario prouvait « la porte s'ouvre au DROIT, pas au PROFIL » en AJOUTANT
+// le droit a un Teamleiter qui ne l'avait pas ; il le prouve maintenant en le
+// RETIRANT a un Teamleiter qui l'a — meme demonstration, sens inverse, et elle
+// passe par la case que le lot T10 a rendue decochable. Clause re-visee 1:1.
 const JOERG_DARF = { abschluss: ["master", "chefin", "lohn", "teamleiter"] };
+// La matrice telle que la GF la règle pour la contre-epreuve : on RETIRE Jörg.
+const JOERG_DARF_NICHT = { abschluss: ["master", "chefin", "lohn"] };
 
 const ZU = {
   monat: MONAT, status: "geschlossen", erzwungen: false, notiz: null,
@@ -86,12 +95,16 @@ const rendre = ({ drole, ab, schreibRechte = null, nurZustand = true, lohnRes = 
 //  ① LA MATRICE — ce que le domaine PROMET, et où l'écran le tient
 // ------------------------------------------------------------
 describe("S79 · ① la matrice — `abschluss` promet un écran, et cet écran est `monat`", () => {
-  it("le domaine existe, il est réglable, et son standard n'est PAS le Teamleiter", () => {
+  it("le domaine existe, il est réglable, et son standard EST le Teamleiter depuis le 24.10", () => {
     expect(SCHREIB_BEREICHE.abschluss, "le domaine de la clôture").toBeTruthy();
-    expect(SCHREIB_BEREICHE.abschluss.standard).toEqual(["master", "chefin", "lohn"]);
-    expect(darfSchreiben("abschluss", "teamleiter"), "sans surcharge, non").toBe(false);
-    // …mais la GF PEUT le lui donner : c'est tout le sujet du scénario.
-    expect(darfSchreiben("abschluss", "teamleiter", JOERG_DARF)).toBe(true);
+    expect(SCHREIB_BEREICHE.abschluss.standard)
+      .toEqual(["master", "chefin", "teamleiter", "lohn"]);
+    expect(darfSchreiben("abschluss", "teamleiter"), "sans surcharge, OUI").toBe(true);
+    // …et la GF PEUT le lui RETIRER : c'est tout le sujet du scénario, à
+    // l'envers. La case est décochable depuis le lot T10 (③).
+    expect(darfSchreiben("abschluss", "teamleiter", JOERG_DARF_NICHT)).toBe(false);
+    // la Lohnbuchhaltung, elle, ne perd rien dans les deux cas
+    expect(darfSchreiben("abschluss", "lohn", JOERG_DARF_NICHT)).toBe(true);
   });
 
   it("la vue `monat` est chez TOUS les profils — la porte n'est donc réservée à personne", () => {
@@ -99,16 +112,15 @@ describe("S79 · ① la matrice — `abschluss` promet un écran, et cet écran 
       expect(ansichtenVon(p), `${p} doit voir « Monat & Statistik »`).toContain("monat");
     }
     // Le rouge S79 en une ligne : Jörg n'avait AUCUNE des deux vues du Lohn —
-    // et la porte de `abschluss` ne devait donc PAS s'y appuyer.
-    // CLAUSE RE-VISEE 1:1 (24.10, T11, ordre de Wilfrid « inclut le Lohn ») :
-    // les deux vues lui sont ouvertes, en LECTURE. Le rouge S79 n'en revient
-    // pas pour autant, et c'est ce que la clause mesure maintenant : la porte
-    // de `abschluss` reste adossee a `monat`, PAS a une vue du Lohn, et le
-    // Teamleiter n'ecrit toujours pas `abschluss`.
-    expect(ansichtenVon("teamleiter")).toContain("lohnmonat");
-    expect(ansichtenVon("teamleiter")).toContain("lohnauto");
-    expect(ansichtenVon("teamleiter"), "les taux horaires restent fermes").not.toContain("loehne");
-    expect(darfSchreiben("abschluss", "teamleiter"), "il lit, il ne cloture pas").toBe(false);
+    // et la porte de `abschluss` ne devait donc PAS s'y appuyer. CE RAISONNEMENT
+    // EST CE QUI RESTE VRAI, et c'est pour cela que la clause survit a l'ordre
+    // du 24.10 : les quatre vues du Lohn lui sont maintenant ouvertes, mais la
+    // porte de `abschluss` reste adossee a `monat`, que TOUS les profils ont.
+    // Clause re-visee 1:1.
+    for (const v of ["lohnmonat", "lohnauto", "lohn", "loehne"]) {
+      expect(ansichtenVon("teamleiter"), v).toContain(v);
+    }
+    expect(SCHREIB_BEREICHE.abschluss.schirm ?? "monat").toBe("monat");
   });
 
   it("`MonatView` porte enfin le panneau, en mode état — la déclaration `TUER.abschluss` devient vraie", () => {
@@ -128,15 +140,17 @@ describe("S79 · ① la matrice — `abschluss` promet un écran, et cet écran 
 //  ② L'ÉCRAN — ce que Jörg voit, avec et sans le droit
 // ------------------------------------------------------------
 describe("S79 · ② l'écran — la porte s'ouvre au droit, pas au profil", () => {
-  it("Teamleiter SANS le droit : il lit l'état du mois clos, et aucune porte", () => {
-    const html = rendre({ drole: "teamleiter", ab: ZU });
+  it("Teamleiter SANS le droit (la GF a décoché sa case) : il lit l'état, et aucune porte", () => {
+    const html = rendre({ drole: "teamleiter", ab: ZU, schreibRechte: JOERG_DARF_NICHT });
     expect(html, "l'état du mois est un fait de bureau").toContain("MONATSABSCHLUSS");
     expect(html).toContain("Lohnbuchhaltung");
     expect(html, "rouvrir n'est pas encore son droit").not.toContain("wieder öffnen");
   });
 
-  it("Teamleiter AVEC le droit donné par la matrice : « Monat wieder öffnen » est là", () => {
+  it("Teamleiter AVEC le droit (son standard, ou la matrice) : « Monat wieder öffnen » est là", () => {
     const html = rendre({ drole: "teamleiter", ab: ZU, schreibRechte: JOERG_DARF });
+    // ...et sans aucune surcharge non plus, depuis le 24.10
+    expect(rendre({ drole: "teamleiter", ab: ZU })).toContain("Monat wieder öffnen");
     expect(html, "AVANT le 05.09 : aucune entrée de menu ne menait ici")
       .toContain("Monat wieder öffnen");
   });
@@ -168,14 +182,16 @@ describe("S79 · ② l'écran — la porte s'ouvre au droit, pas au profil", () 
 //  ③ LA CHAÎNE — la porte tient parole au bout du chemin
 // ------------------------------------------------------------
 describe("S79 · ③ la chaîne — Jörg rouvre 09/2026, et le Verlauf le nomme", () => {
-  it("le dépôt refuse le Teamleiter nu, l'accepte nommé, exige le motif et trace n°158", async () => {
+  it("le dépôt refuse le Teamleiter décoché, l'accepte au standard, exige le motif et trace n°158", async () => {
     await abschlussRepository.schliessen({ monat: MONAT, akteur: "Lohnbuchhaltung",
       rolle: "lohn", schnappschuss: ZU.schnappschuss, erzwungen: false });
     expect((await abschlussRepository.fuerMonat(MONAT)).status).toBe("geschlossen");
 
+    // RE-VISEE 1:1 : le refus se mesure desormais avec la case DECOCHEE — le
+    // depot juge le DROIT, pas le profil, et c'est la meme demonstration.
     await expect(abschlussRepository.oeffnen({ monat: MONAT, grund: "Irrtum vom 15.09",
-      akteur: "Jörg Petrak", rolle: "teamleiter" }),
-    "sans la surcharge, le Teamleiter n'est pas juge de la paie").rejects.toThrow();
+      akteur: "Jörg Petrak", rolle: "teamleiter", schreibRechte: JOERG_DARF_NICHT }),
+    "la case decochee, le Teamleiter n'est plus juge de la paie").rejects.toThrow();
 
     await expect(abschlussRepository.oeffnen({ monat: MONAT, grund: "   ",
       akteur: "Jörg Petrak", rolle: "teamleiter", schreibRechte: JOERG_DARF }),

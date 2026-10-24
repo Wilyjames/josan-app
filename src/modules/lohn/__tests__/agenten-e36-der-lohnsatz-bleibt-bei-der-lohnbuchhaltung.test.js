@@ -70,8 +70,11 @@ describe("DÉCISION 36 ① · le droit lui-même — trois profils, et pas un de
       "elle tient les dossiers, pas les montants").toBe(false);
   });
 
-  it("…ni personne d'autre du terrain : einsatzleiter, teamleiter, mitarbeiter", () => {
-    for (const r of ["einsatzleiter", "teamleiter", "mitarbeiter", "kraftstoff",
+  // 24.10.2026, RE-VISEE T11 (« acces a tout dans le lohn et ecrire ») : le
+  // TEAMLEITER quitte la liste du terrain — le Lohnsatz lui est ouvert, par la
+  // vue `loehne` et par `darfLohnsaetze` qui en est derivee. Re-visee 1:1.
+  it("…ni personne d'autre du terrain : einsatzleiter, mitarbeiter", () => {
+    for (const r of ["einsatzleiter", "mitarbeiter", "kraftstoff",
       "fuhrpark", "material", "statistiker"])
       expect(darfLohnsaetze(r), `${r} n'a pas la vue « loehne »`).toBe(false);
   });

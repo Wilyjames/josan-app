@@ -42,7 +42,19 @@ describe("BUGS-947 L04 · S078-7 · la chaine des prototypes n'est pas un domain
 
   it("③ REFUS S078-6, etage un — la PORTE D'ENTREE refuse de retirer un indecochable (Q9)", () => {
     const weg = DISPO_PLAN_SCHREIBT.filter((r) => r !== "teamleiter" && r !== "master");
-    expect(unentziehbar("plan"), "Q9 : les trois profils qui changent les droits").toContain("teamleiter");
+    // 24.10.2026, hotfix de Wilfrid, re-visee T11 : « QUI CHANGE LES DROITS
+    // N EST PLUS QUI LES GARDE » (roles.js l.1766). Le Teamleiter garde
+    // `DARF_RECHTE_AENDERN` et SORT de `SCHREIBRECHT_UNENTZIEHBAR`, qui tient
+    // desormais a ses DEUX profils — c'est ce qui decoche sa case. Il n'est
+    // donc plus indecochable sur `plan`, ni nulle part ailleurs. Clause
+    // remplacee 1:1 : ce que ce point mesure est que la PORTE D ENTREE refuse
+    // de retirer un indecochable, et les deux qui le sont le prouvent.
+    // Ce rouge etait reste OUVERT sur ma base (contre-epreuve faite, voir
+    // RENDU.md) — il est herite du hotfix, pas de ce lot.
+    expect(unentziehbar("plan"), "Q9 : les deux profils que l ordre ne nomme pas")
+      .toEqual(["master", "chefin"]);
+    expect(unentziehbar("plan"), "il s est decoche, et il reste dans DARF_RECHTE_AENDERN")
+      .not.toContain("teamleiter");
     expect(schreibRechteFehler("plan", weg), "la saisie est refusee, avec le nom du profil")
       .toMatch(/behalten ihr Schreibrecht/);
   });

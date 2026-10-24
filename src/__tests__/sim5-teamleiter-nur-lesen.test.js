@@ -45,15 +45,17 @@
 //  l'ordre du 24.10 nomme le Bereich en propre. Le banc t11 mesure la
 //  consequence derivee (le fil de chantier de la Disposition).
 //
-//  LOHN — RE-VISEE T11 DU 24.10, ORDRE DE WILFRID : « on a change de team
-//  leader... donc maintenant, inclut le Lohn ». Le barrage de lecture TOMBE,
-//  et seulement lui : trois vues de la paie entrent (`lohnauto`, `lohnmonat`,
-//  `lohn`), les CINQ domaines d'ecriture restent sans lui, et la table des
-//  Stundenloehne (vue `loehne`) reste DEHORS. Il lit ce que la paie DIT, pas
-//  les taux qui la font, et il n'en ecrit rien : « voir sans ecrire », la
-//  regle generale du 24.10, s'applique ici comme ailleurs.
-//  L'etat d'AVANT (« ni ecrit ni lu ») est celui que la clause ⑵ portait
-//  jusqu'a cette re-visee ; les deux clauses ci-dessous disent le nouveau.
+//  LOHN — RE-VISEE T11 DU 24.10, SECOND ORDRE DE WILFRID, DEFINITIF :
+//  « il doit avoir acces a TOUT dans le lohn et ECRIRE ». Le barrage tombe
+//  ENTIEREMENT, dans les deux sens : QUATRE vues de la paie entrent
+//  (`lohnauto`, `lohnmonat`, `lohn`, `loehne` — les Stundenloehne comprises,
+//  et `darfLohnsaetze` avec elles puisqu'elle en est DERIVEE), et les CINQ
+//  domaines d'ecriture le nomment. LE LOHN EST L'EXCEPTION NOMMEE a la regle
+//  generale du 24.10 : le Wortlaut du matin la posait deja (« exception faite
+//  pour le lohn ») sans dire dans quel sens — l'ordre du soir le dit.
+//  Partout ailleurs la regle generale ne bouge pas d'un mot : il lit sans
+//  ecrire. L'etat d'AVANT (« ni ecrit ni lu ») et celui de la premiere
+//  re-visee (« lu, pas ecrit ») sont tous deux perimes.
 //
 //  CE BANC NE TOUCHE AUCUNE BASE : aucune ecriture, aucun magasin, aucun DOM.
 //  Il lit la matrice, les vues, la porte (`torWache`) et la SOURCE de l'ecran.
@@ -112,14 +114,12 @@ const EIGEN = [
   "lesequittung", "nichtkonformitaet_melden", "dokumentation",
 ];
 
-/** Les domaines de la PAIE — toujours NI ECRITS par le Teamleiter, meme apres
- *  la re-visee T11 : elle n'ouvre que la LECTURE. */
+/** Les domaines de la PAIE — le Teamleiter les ECRIT TOUS depuis la re-visee
+ *  T11 du 24.10 (« acces a tout dans le lohn et ecrire »). */
 const LOHN_BEREICHE = ["lohn", "lohn_abzuege", "lohn_export", "abschluss", "buero"];
-/** Les VUES de la paie qu'il LIT depuis la re-visee T11 du 24.10. */
-const LOHN_ANSICHTEN_OFFEN = ["lohnauto", "lohnmonat", "lohn"];
-/** La vue qui reste FERMEE : `loehne` porte les taux horaires (Stundenloehne),
- *  et c'est exactement l'etendue que l'ordre ne franchit pas. */
-const LOHN_ANSICHTEN_ZU = ["loehne"];
+/** Les QUATRE vues de la paie, toutes ouvertes — `loehne` comprise, qui porte
+ *  les Stundenloehne et ouvre aussi le reseau (`darfLohnsaetze` en est derivee). */
+const LOHN_ANSICHTEN_OFFEN = ["lohnauto", "lohnmonat", "lohn", "loehne"];
 
 /** La matrice des QUATORZE AUTRES profils, relevee AVANT la correction, sur
  *  v2-socle 71d168f34 (`[...standard].filter(r => r !== "teamleiter").sort()`
@@ -222,19 +222,19 @@ describe("⑴ SIM5 — le Teamleiter n'ecrit plus dans ce qui n'est pas son trav
 //  ⑵ LA LECTURE RESTE OUVERTE PARTOUT — sauf le Lohn.
 // ============================================================
 describe("⑵ SIM5 — voir sans ecrire : aucune vue ne se ferme", () => {
-  it("les 39 vues du Teamleiter : aucun ecran ferme, et TROIS ouverts par la re-visee T11", () => {
+  it("les 40 vues du Teamleiter : aucun ecran ferme, et QUATRE ouverts par la re-visee T11", () => {
     // Le lot du 24.10 ne touchait QUE la matrice d'ecriture : DISPO_ALLOW etait
     // l'invariant de l'ordre (« il doit juste voir »), 36 vues inchangees.
-    // RE-VISEE T11, meme jour, second ordre de Wilfrid (« inclut le Lohn ») :
-    // `lohnauto`, `lohnmonat` et `lohn` entrent, dans l'ordre du profil `lohn`
-    // lui-meme (roles.js l.354) et apres `durchfuehrung`, l'ecran des trois
-    // regards. AUCUNE vue ne SORT : 36 + 3 = 39. Clause re-visee 1:1.
+    // RE-VISEE T11, meme jour, ordre de Wilfrid (« acces a TOUT dans le lohn
+    // et ecrire ») : les QUATRE vues de la paie entrent, dans l'ordre du profil
+    // `lohn` lui-meme (roles.js l.354) et apres `durchfuehrung`, l'ecran des
+    // trois regards. AUCUNE vue ne SORT : 36 + 4 = 40. Clause re-visee 1:1.
     expect(DISPO_ALLOW.teamleiter).toEqual([
       "unterkunft", "fahrgemeinschaft", "koord", "todosall", "ziele", "ueberwachung",
       "cockpit", "lage", "plan", "quartal", "bilanz", "monat", "postfach", "datencenter",
       "dokumentation", "abweichungen", "assistent", "finanzen", "fuel", "material",
       "matverfolgung", "ln", "wa", "unbest", "durchfuehrung",
-      "lohnauto", "lohnmonat", "lohn",
+      "lohnauto", "lohnmonat", "lohn", "loehne",
       "msgs", "antr",
       "abwesenheiten", "notation", "verlauf", "projekte", "stamm", "rentab", "todos",
       "konto", "showroom",
@@ -253,36 +253,40 @@ describe("⑵ SIM5 — voir sans ecrire : aucune vue ne se ferme", () => {
     }
   });
 
-  it("les vues de la PAIE : trois ouvertes par l'ordre, les taux horaires fermes", () => {
-    // Clause re-visee 1:1 (elle disait « aucune vue de la PAIE ne lui est
-    // ouverte » jusqu'au second ordre du 24.10).
+  it("les QUATRE vues de la PAIE lui sont ouvertes — l'exception nommee du Lohn", () => {
+    // Clause re-visee 1:1 deux fois le meme jour : « aucune vue de la PAIE »
+    // (le matin), puis « trois ouvertes, les taux fermes », puis celle-ci.
     for (const v of LOHN_ANSICHTEN_OFFEN) expect(ansichtenVon("teamleiter"), v).toContain(v);
-    for (const v of LOHN_ANSICHTEN_ZU) expect(ansichtenVon("teamleiter"), v).not.toContain(v);
   });
 });
 
 // ============================================================
-//  ⑶ LOHN — L'ECRITURE REFUSEE, LA LECTURE RENDUE (re-visee T11 du 24.10).
-//     L'exception du matin (« meme la lecture tombe ») est LEVEE par le second
-//     ordre de Wilfrid ; ce qui reste, c'est « voir sans ecrire » — et les taux
-//     horaires, que la vue `loehne` garde toujours.
+//  ⑶ LOHN — TOUT LUI EST OUVERT, LECTURE ET ECRITURE (re-visee T11 du 24.10).
+//     C'est le SEUL domaine de la maison ou le Teamleiter ecrit ce qui n'est
+//     pas son metier, et c'est voulu : l'ordre le NOMME. Partout ailleurs la
+//     regle generale du 24.10 tient — il lit sans ecrire.
 // ============================================================
-describe("⑶ SIM5 — le Lohn : il le LIT, il ne l'ecrit pas, et les taux lui restent fermes", () => {
-  it.each(LOHN_BEREICHE)("« %s » : le Teamleiter n'y ecrit pas", (b) => {
-    expect(darfSchreiben(b, "teamleiter")).toBe(false);
+describe("⑶ SIM5 — le Lohn : il le LIT et il l'ECRIT, taux horaires compris", () => {
+  it.each(LOHN_BEREICHE)("« %s » : le Teamleiter y ECRIT", (b) => {
+    expect(darfSchreiben(b, "teamleiter")).toBe(true);
+    expect(SCHREIB_BEREICHE[b].standard, b).toContain("teamleiter");
   });
 
-  it("les taux horaires : ni la vue `loehne`, ni la porte des Lohnsaetze", async () => {
+  it("les taux horaires : la vue `loehne` ET la porte des Lohnsaetze, qui en est DERIVEE", async () => {
     const { darfLohnsaetze } = await import("../lib/lohnsaetze.js");
-    expect(ansichtenVon("teamleiter")).not.toContain("loehne");
-    expect(darfLohnsaetze("teamleiter")).toBe(false);
+    expect(ansichtenVon("teamleiter")).toContain("loehne");
+    // `darfLohnsaetze` lit `ansichtenVon(...).includes("loehne")` : une seule
+    // autorite, l'ecran et le reseau s'ouvrent du meme mouvement.
+    expect(darfLohnsaetze("teamleiter")).toBe(true);
   });
 
-  it("l'ecran des Stundenloehne, dans les Stammdaten qu'il ATTEINT, lui est refuse par son nom", () => {
+  it("l'ecran des Stundenloehne, dans les Stammdaten qu'il ATTEINT, lui est OUVERT par son nom", () => {
     // Le Teamleiter a bien la vue `stamm` (decision du 17.09) et le tableau
     // des Stundenloehne y vit AUSSI (App.jsx, S08/KONF2). Le garde est la vue
-    // `loehne`, qu'il n'a pas : l'ecran ecrit son MOTIF au lieu du tableau.
+    // `loehne` — il l'a desormais, donc le tableau s'affiche. Le MOTIF et son
+    // garde restent en place pour les profils qui ne l'ont pas.
     expect(ansichtenVon("teamleiter")).toContain("stamm");
+    expect(ansichtenVon("teamleiter")).toContain("loehne");
     expect(APP).toContain('{ansichtenVon(drole).includes("loehne")');
     expect(APP).toContain("Diese Ansicht ist für dein Profil nicht freigegeben");
   });
@@ -299,9 +303,12 @@ describe("⑶ SIM5 — le Lohn : il le LIT, il ne l'ecrit pas, et les taux lui r
     // porte que sur les vues et les ecritures Lohn GENERALISTES.
     expect(darfSchreiben("zeitbefund", "teamleiter")).toBe(true);
     expect(SCHREIB_BEREICHE.zeitbefund.standard).toContain("teamleiter");
-    // ...et DECOMPTER une paie reste hors de sa main : regarder n'est pas abrechnen.
+    // 24.10, RE-VISEE : les CINQ domaines de la paie le nomment desormais.
+    // Ce que la clause mesurait (« decompter reste hors de sa main ») a change
+    // par ordre de Wilfrid ; ce qui RESTE mesure ici, c'est que son regard du
+    // Wortlaut 222 passe toujours par `zeitbefund`, et non par la paie.
     for (const b of LOHN_BEREICHE) {
-      expect(SCHREIB_BEREICHE[b].standard, b).not.toContain("teamleiter");
+      expect(SCHREIB_BEREICHE[b].standard, b).toContain("teamleiter");
     }
   });
 });
@@ -420,12 +427,12 @@ describe("⑸ SIM5 — garde-fou : personne d'autre ne gagne ni ne perd un droit
     }
   });
 
-  it("aucun profil ne perd une VUE, et seul le Teamleiter en gagne trois (re-visee T11)", () => {
+  it("aucun profil ne perd une VUE, et seul le Teamleiter en gagne quatre (re-visee T11)", () => {
     expect(ALLE_PROFILE).toHaveLength(15);
     const TAILLES = {
-      // RE-VISEE T11 : teamleiter 36 -> 39 (les trois vues de la paie). Les
+      // RE-VISEE T11 : teamleiter 36 -> 40 (les QUATRE vues de la paie). Les
       // quatorze autres tailles ne bougent pas d'une unite.
-      master: 68, chefin: 67, teamleiter: 39, einsatzleiter: 36, unterkunft: 17,
+      master: 68, chefin: 67, teamleiter: 40, einsatzleiter: 36, unterkunft: 17,
       fahrgemeinschaft: 19, statistiker: 20, kraftstoff: 26, fuhrpark: 26,
       verwaltung: 27, lohn: 23, material: 16, lnb: 16, projektmanager: 16, qm: 35,
     };

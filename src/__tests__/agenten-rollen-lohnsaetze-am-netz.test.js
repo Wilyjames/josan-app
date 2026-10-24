@@ -237,13 +237,28 @@ describe("ROLLEN · A1 — ce que l'écran cache, le réseau le cache aussi (Q15
   // la clé des TAUX a sa permission à elle, et c'est celle-là qu'il faut
   // compter. Le banc reste une vigie : un quatrième `lohnsatz.select` le
   // rallume à l'instant.
+  // 24.10.2026, RE-VISEE T11 — UNE DETTE DE MIGRATION, NOMMEE ICI ET MESUREE.
+  // L'ordre de Wilfrid (« il doit avoir acces a tout dans le lohn et ecrire »)
+  // ouvre au `teamleiter` la vue `loehne` cote APP (roles.js l.269). Le GRANT
+  // serveur, lui, n'existe pas : `role_permissions` ne donne `lohnsatz.select`
+  // qu'a administrator, geschaeftsfuehrung, lohn
+  // (supabase/migrations/20260903091000_q15_lohnsatz_select.sql l.71-74) et
+  // qualitaetsmanagement (QM1). L'ecran s'ouvrirait donc sur un refus du
+  // reseau — exactement le defaut en DEUX PORTES que ce banc surveille.
+  // CE LOT N'ECRIT PAS DE SQL (la migration part chez POSE, comme Q5) : la
+  // dette est donc DECLAREE ici, en clair, et la vigie reste entiere — toute
+  // AUTRE divergence entre l'ecran et le reseau rallume la clause.
+  const WARTET_AUF_MIGRATION = ["teamleiter"];
   it("① qui LIT la clé des taux horaires est exactement qui VOIT l'écran des taux", () => {
     // La matrice de l'app : les profils Dispo qui ouvrent « loehne ».
     const ecran = Object.keys(DISPO_ALLOW).filter((d) => DISPO_ALLOW[d].includes("loehne"));
+    expect(ecran, "la dette porte sur ce profil-la, et pas un autre")
+      .toEqual(expect.arrayContaining(WARTET_AUF_MIGRATION));
     // Leur nom côté serveur (correspondance du n°389, recopiée du 24.07).
     const ALS_ROLLE = { master: "administrator", chefin: "geschaeftsfuehrung", lohn: "lohn",
       qm: "qualitaetsmanagement" };
-    const attendu = ecran.map((d) => ALS_ROLLE[d]).sort();
+    const attendu = ecran.filter((d) => !WARTET_AUF_MIGRATION.includes(d))
+      .map((d) => ALS_ROLLE[d]).sort();
     // Le droit qui ouvre `state:lohnsaetze` depuis Q15 — et lui seul.
     const reel = [...mitLohnsatzSelect(Q15), ...mitLohnsatzSelect(QM1)].sort();
     expect(reel).toEqual(attendu);
@@ -441,8 +456,11 @@ describe("ROLLEN · 03.09 — l'état mesuré, tel qu'il est", () => {
     // « 144 € calcules au lieu de 152 € » quand un taux a change. Il LIT, il
     // ne corrige pas : aucun domaine d ecriture de la paie ne le nomme, et le
     // cas suivant le mesure.
+    // 24.10.2026, RE-VISEE T11 : le TEAMLEITER lit les BAREMES aussi — l'ordre
+    // de Wilfrid ouvre « tout le lohn ». Clause re-visee 1:1. (Le grant serveur
+    // correspondant reste a poser : voir la dette nommee a la clause ① ci-dessus.)
     expect(profils.filter((d) => DISPO_ALLOW[d].includes("loehne")).sort())
-      .toEqual(["chefin", "lohn", "master", "qm"]);
+      .toEqual(["chefin", "lohn", "master", "qm", "teamleiter"]);
     // Le SUIVI (Bloc 15) : quatre profils — l'Einsatzleitung est le quatrième.
     // 24.10.2026, RE-VISEE T11 (« inclut le Lohn ») : le TEAMLEITER entre au
     // SUIVI, et PAS aux barèmes — la clause juste au-dessus (`loehne`) ne

@@ -35,8 +35,12 @@ const NEU = ["lohn_abzuege", "lohn_export", "lohn"]; // 13 h : + lohn (Freigabe 
 /** L'ecran — et le seul — qui monte `LohnBereich` (App.jsx : `view==="lohnauto"`). */
 const LOHN_SCHIRM = "lohnauto";
 /** Le releve d'AVANT, recopie a la main : qui atteignait ces deux gestes. */
-const VORHER_ABZUEGE = ["master", "chefin", "lohn"];
-const VORHER_EXPORT = ["master", "chefin", "lohn"];
+// 24.10.2026, RE-VISEE T11 (ordre de Wilfrid : « il doit avoir acces a TOUT
+// dans le lohn et ECRIRE ») : le `teamleiter` entre aux CINQ domaines de la
+// paie. Ces deux listes sont celles du geste « ce matin-la » — elles le portent
+// donc desormais. Re-visees 1:1.
+const VORHER_ABZUEGE = ["master", "chefin", "teamleiter", "lohn"];
+const VORHER_EXPORT = ["master", "chefin", "teamleiter", "lohn"];
 
 describe("① les deux domaines existent, et ils portent leur geste dans leur nom", () => {
   it("« lohn_abzuege » et « lohn_export » sont dans la table, etiquetes", () => {
@@ -113,9 +117,11 @@ describe("② LA MESURE, PAS L'ARBITRAGE — qui gagne, qui perd", () => {
     // la MEME porte que le `qm` ci-dessus : il LIT. Aucun domaine d ecriture de
     // la paie ne le nomme, et `loehne` — les taux — lui reste ferme.
     expect(sehen.sort()).toEqual(["chefin", "einsatzleiter", "lohn", "master", "qm", "teamleiter"]);
+    // RE-VISEE T11, second ordre du jour : il ECRIT aussi, les cinq domaines,
+    // et les BAREMES lui sont ouverts. C'est l'exception NOMMEE du Lohn.
     for (const b of ["lohn", "lohn_abzuege", "lohn_export", "abschluss", "buero"])
-      expect(darfSchreiben(b, "teamleiter"), b).toBe(false);
-    expect(ansichtenVon("teamleiter")).not.toContain("loehne");
+      expect(darfSchreiben(b, "teamleiter"), b).toBe(true);
+    expect(ansichtenVon("teamleiter")).toContain("loehne");
   });
 });
 
@@ -178,10 +184,11 @@ describe("④ AUCUN domaine preexistant n'a bouge d'un profil", () => {
       durchfuehrung: ["master", "chefin", "einsatzleiter", "teamleiter", "lohn"],
       nachtrag: ["master", "chefin", "projektmanager"],
       nachtrag_entscheiden: ["master", "chefin"],
-      abschluss: ["master", "chefin", "lohn"],
+      // RE-VISEE T11 : les domaines de la paie portent le `teamleiter`.
+      abschluss: ["master", "chefin", "teamleiter", "lohn"],
       ln: ["master", "chefin", "lnb"],
       einsatz_freigabe: ["master", "chefin", "einsatzleiter"],
-      buero: ["master", "chefin", "lohn"],
+      buero: ["master", "chefin", "teamleiter", "lohn"],
       kraftstoff: ["master", "chefin", "kraftstoff"],
       unterkunft: ["master", "chefin", "einsatzleiter", "verwaltung", "unterkunft"],
       fahrgemeinschaft: ["master", "chefin", "einsatzleiter", "fuhrpark", "fahrgemeinschaft"],

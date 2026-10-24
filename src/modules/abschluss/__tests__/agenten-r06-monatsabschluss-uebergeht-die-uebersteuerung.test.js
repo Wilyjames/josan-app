@@ -135,8 +135,14 @@ describe("R06 · garde-fou du banc — les deux étages sont bien ceux-là", () 
   it("l'écran aussi", () => {
     expect(SCHIRM).toContain('rechteDienst.darf("abschluss", drole || "", schreibRechte)');
   });
-  it("SAIN — le domaine existe bien dans la table réglable, avec ses trois profils", () => {
-    expect(SCHREIB_BEREICHE.abschluss.standard).toEqual(["master", "chefin", "lohn"]);
+  // 24.10.2026, RE-VISEE T11 (ordre de Wilfrid : « il doit avoir acces a tout
+  // dans le lohn et ecrire ») : ils sont QUATRE. Le Teamleiter entre dans le
+  // standard du domaine (roles.js l.1142), et le refus du depot le nommera
+  // comme les trois autres. Clause remplacee 1:1 — ce que ce point mesure est
+  // que le domaine EXISTE dans la table reglable avec son standard ecrit, pas
+  // le nombre de noms qu'il porte.
+  it("SAIN — le domaine existe bien dans la table réglable, avec ses quatre profils", () => {
+    expect(SCHREIB_BEREICHE.abschluss.standard).toEqual(["master", "chefin", "teamleiter", "lohn"]);
   });
   it("SAIN — la forme complète existe et vit : le Wochenplan lit la surcharge", () => {
     expect(APP).toContain('darfSchreiben("plan",drole,schreibRechte)');

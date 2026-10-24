@@ -20,7 +20,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { zielErreichbar, lohnAnomalien } from "../pruefassistent.js";
+import { lohnAnomalien } from "../pruefassistent.js";
 import { DISPO_ALLOW, darfSchreiben } from "../../../lib/roles.js";
 
 const schicht = (o = {}) => ({
@@ -77,43 +77,13 @@ describe("un constat cliquable mène quelque part POUR CELUI QUI LE REÇOIT", ()
     expect(LESER).toContain("lohn");
   });
 
-  it("② AUCUN CLIC MORT n'est OFFERT — la destination reste a la regle, l'ecran ne la propose qu'atteignable", () => {
-    // CLAUSE RE-VISEE 1:1 (24.10, T11). Elle disait « toute destination est
-    // atteignable par CHAQUE profil qui voit le panneau », et c'etait vrai tant
-    // qu'aucun profil ne lisait la paie sans pouvoir la traiter. La re-visee Q3
-    // du 24.10 (« inclut le Lohn ») fait du Teamleiter le PREMIER : il voit le
-    // Prüfassistent (`lohnauto`) et n'a PAS `loehne`, l'etendue exacte de
-    // l'ordre. Deux regles y menent, donc deux boutons morts.
-    // CE QUE LA MAISON A CORRIGE : la regle GARDE son `ziel` (doctrine de
-    // pruefassistent.js l.203-204, « la destination appartient a la REGLE »), et
-    // l'ecran ne l'offre que si CE lecteur peut la suivre — `zielErreichbar`,
-    // la source unique que le panneau et ce banc lisent tous les deux.
+  it("② toute destination est atteignable par CHAQUE profil qui voit le panneau", () => {
     const morts = [];
     for (const rolle of LESER)
       for (const a of alleZiele())
-        if (a.ziel.view && !(DISPO_ALLOW[rolle] || []).includes(a.ziel.view)
-          && zielErreichbar(a.ziel, rolle))
+        if (a.ziel.view && !(DISPO_ALLOW[rolle] || []).includes(a.ziel.view))
           morts.push(`${rolle} · ${a.typ} → ${a.ziel.view}`);
     expect(morts, "ces clics promettent et ne font rien").toEqual([]);
-  });
-
-  it("② bis LE CAS QUI L'A OUVERTE, nomme : le Teamleiter lit la paie, pas les taux", () => {
-    // Il est bien LECTEUR du panneau...
-    expect(LESER).toContain("teamleiter");
-    // ...et `loehne` lui reste ferme (c'est la decision, pas un oubli).
-    expect(DISPO_ALLOW.teamleiter).not.toContain("loehne");
-    // Les destinations vers `loehne` existent TOUJOURS dans les regles...
-    const versLoehne = alleZiele().filter((a) => a.ziel.view === "loehne");
-    expect(versLoehne.length, "les regles gardent leur destination").toBeGreaterThan(0);
-    // ...et aucune ne lui est OFFERTE.
-    for (const a of versLoehne) {
-      expect(zielErreichbar(a.ziel, "teamleiter"), a.typ).toBe(false);
-      // alors qu'elle l'est pour la Lohnbuchhaltung, qui doit y aller
-      expect(zielErreichbar(a.ziel, "lohn"), a.typ).toBe(true);
-    }
-    // et le predicat se tait hors session, comme `torWache` : aucun clic retire
-    expect(zielErreichbar({ view: "loehne" }, null)).toBe(true);
-    expect(zielErreichbar(null, "teamleiter")).toBe(true);
   });
 
   it("③ le Lohn voit nommément les trois vues qui manquaient", () => {

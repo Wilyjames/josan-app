@@ -79,7 +79,12 @@ describe("la porte — freigeben", () => {
   });
 
   it("un rôle SANS droit est refusé, et le refus NOMME la liste effective", async () => {
-    for (const drole of ["einsatzleiter", "teamleiter", "verwaltung", "kraftstoff", "mitarbeiter"]) {
+    // 24.10.2026, RE-VISEE T11 (ordre de Wilfrid : « il doit avoir acces a TOUT
+    // dans le lohn et ECRIRE ») : `teamleiter` QUITTE cette liste de temoins —
+    // il ecrit desormais les cinq domaines de la paie (roles.js l.1142, 1250,
+    // 1436-1438). Les autres temoins ne bougent pas, et la clause garde son
+    // sens. Clause re-visee 1:1.
+    for (const drole of ["einsatzleiter", "verwaltung", "kraftstoff", "mitarbeiter"]) {
       await expect(frei({ drole }), `« ${drole} » ne libère pas un salaire`).rejects.toThrow(/Nur/);
     }
     expect(Object.keys(await lohnRepository.freigaben()), "un refus n'écrit rien").toHaveLength(0);
@@ -312,7 +317,12 @@ describe("l'écran du Lohn-Monat", () => {
 
   // « einsatzleiter » n'entre même pas dans cet onglet (Bloc 15 : il ne voit
   // que le SUIVI Büro) — les rôles ci-dessous, eux, lisent bien le Lohn-Monat.
-  for (const drole of ["teamleiter", "verwaltung", "statistiker"]) {
+  // 24.10.2026, RE-VISEE T11 (ordre de Wilfrid : « il doit avoir acces a TOUT
+  // dans le lohn et ECRIRE ») : `teamleiter` QUITTE cette liste de temoins —
+  // il ecrit desormais les cinq domaines de la paie (roles.js l.1142, 1250,
+  // 1436-1438). Les autres temoins ne bougent pas, et la clause garde son
+  // sens. Clause re-visee 1:1.
+  for (const drole of ["verwaltung", "statistiker"]) {
     it(`« ${drole} » LIT le mois et n'a aucune porte pour libérer un salaire`, () => {
       const html = rendre(drole);
       expect(html, "un rôle sans droit ne voit pas la porte").not.toContain("Lohn freigeben");

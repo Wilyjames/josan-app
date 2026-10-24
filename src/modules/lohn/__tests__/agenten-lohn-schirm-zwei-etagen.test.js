@@ -106,9 +106,17 @@ describe("Q25 · la saisie des heures de bureau est un domaine réglable", () =>
   it("② son standard = EXACTEMENT la liste que l'écran portait en dur", () => {
     // Personne ne gagne ni ne perd un droit : le Bloc 15 tient, l'Einsatz-
     // leitung SUIT et ne saisit pas.
-    expect(SCHREIB_BEREICHE.buero.standard).toEqual(["master", "chefin", "lohn"]);
-    for (const r of ["master", "chefin", "lohn"]) expect(darfSchreiben("buero", r)).toBe(true);
-    for (const r of ["einsatzleiter", "teamleiter", "verwaltung", "statistiker"])
+    // 24.10.2026, RE-VISEE T11 (« acces a tout dans le lohn et ecrire ») : le
+    // `teamleiter` entre au standard de `buero` comme aux quatre autres
+    // domaines de la paie. Clause re-visee 1:1.
+    expect(SCHREIB_BEREICHE.buero.standard).toEqual(["master", "chefin", "teamleiter", "lohn"]);
+    for (const r of ["master", "chefin", "teamleiter", "lohn"]) expect(darfSchreiben("buero", r)).toBe(true);
+    // 24.10.2026, RE-VISEE T11 (ordre de Wilfrid : « il doit avoir acces a TOUT
+    // dans le lohn et ECRIRE ») : `teamleiter` QUITTE cette liste de temoins —
+    // il ecrit desormais les cinq domaines de la paie (roles.js l.1142, 1250,
+    // 1436-1438). Les autres temoins ne bougent pas, et la clause garde son
+    // sens. Clause re-visee 1:1.
+    for (const r of ["einsatzleiter", "verwaltung", "statistiker"])
       expect(darfSchreiben("buero", r), r).toBe(false);
     // R06 : un nom qui n'est pas un profil n'écrit rien.
     expect(istProfil("constructor")).toBe(false);
@@ -130,6 +138,8 @@ describe("Q25 · la saisie des heures de bureau est un domaine réglable", () =>
     // Q9 : les profils qui CHANGENT les droits et que le standard porte déjà.
     expect(unentziehbar("buero")).toEqual(["master", "chefin"]);
     // Une surcharge vide retombe sur le standard, jamais sur « personne ».
-    expect(schreibRollen("buero", { buero: [] })).toEqual(["master", "chefin", "lohn"]);
+    // RE-VISEE T11 : le standard sur lequel une surcharge vide retombe porte
+    // desormais le `teamleiter`. Clause re-visee 1:1.
+    expect(schreibRollen("buero", { buero: [] })).toEqual(["master", "chefin", "teamleiter", "lohn"]);
   });
 });

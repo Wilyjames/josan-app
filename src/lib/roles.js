@@ -266,7 +266,7 @@ export const DISPO_ALLOW={
  // aendern » et la Kosten-Zuordnung restent sous darfSchreiben("kosten", …), ou
  // il n'est pas. `allow[0]` reste « unterkunft », sa vue d'atterrissage reste
  // « koord ».
- teamleiter:["unterkunft","fahrgemeinschaft","koord","todosall","ziele","ueberwachung","cockpit",...STATS_BASE,"finanzen","fuel","material","matverfolgung","ln","wa","unbest","durchfuehrung","lohnauto","lohnmonat","lohn","msgs","antr","abwesenheiten","notation","verlauf","projekte","stamm","rentab","todos","konto","showroom"],  // 24.10.2026, ORDRE DE WILFRID (RE-VISEE T11 de la decision Q3) : « on a change de team leader... donc maintenant, inclut le Lohn ». LE BARRAGE LOHN DU 24.10 TOMBE, EN LECTURE SEULE. Trois vues entrent : `lohnauto`, `lohnmonat`, `lohn` — l ordre est celui du profil `lohn` lui-meme (l.354), pour que deux listes ne nomment pas les memes ecrans dans deux ordres. Elles se posent apres `durchfuehrung`, l ecran ou les TROIS REGARDS du Wortlaut 222 se retrouvent deja : la chaine se lit desormais en entier, du Befund au Lohn-Monat. CE QUI NE S OUVRE PAS, ET C EST L ETENDUE EXACTE DE L ORDRE : `loehne` reste DEHORS — la table des Stundenloehne vit dans les Stammdaten qu il atteint (vue `stamm`), et c est la vue `loehne` qui la garde a l ecran comme au reseau (`darfLohnsaetze`, lib/lohnsaetze.js l.153 ; `stammdatenSchreiben` l.817) : il lit ce que la paie DIT, pas les taux qui la font. ET AUCUNE ECRITURE : les cinq domaines de la paie (`lohn` 1436, `lohn_abzuege` 1437, `lohn_export` 1438, `abschluss` 1142, `buero` 1250) restent sans lui, `abrechnen` lui reste refuse (ABRECHNUNG_ROLLEN) — « voir sans ecrire » est la regle generale du 24.10, et elle vaut ici comme ailleurs. Le droit est au PROFIL, pas a la personne : tout futur titulaire du poste lit la paie.
+ teamleiter:["unterkunft","fahrgemeinschaft","koord","todosall","ziele","ueberwachung","cockpit",...STATS_BASE,"finanzen","fuel","material","matverfolgung","ln","wa","unbest","durchfuehrung","lohnauto","lohnmonat","lohn","loehne","msgs","antr","abwesenheiten","notation","verlauf","projekte","stamm","rentab","todos","konto","showroom"],  // 24.10.2026, ORDRE DE WILFRID (RE-VISEE T11 de la decision Q3) : « on a change de team leader... donc maintenant, inclut le Lohn ». LE BARRAGE LOHN DU 24.10 TOMBE, EN LECTURE SEULE. Trois vues entrent : `lohnauto`, `lohnmonat`, `lohn` — l ordre est celui du profil `lohn` lui-meme (l.354), pour que deux listes ne nomment pas les memes ecrans dans deux ordres. Elles se posent apres `durchfuehrung`, l ecran ou les TROIS REGARDS du Wortlaut 222 se retrouvent deja : la chaine se lit desormais en entier, du Befund au Lohn-Monat. SECONDE RE-VISEE DU MEME JOUR, ORDRE DE WILFRID : « il doit avoir acces a TOUT dans le lohn et ECRIRE ». La paie n est donc plus un barrage du tout, dans aucun sens : QUATRE vues (`lohnauto`, `lohnmonat`, `lohn`, `loehne` — `loehne` porte les Stundenloehne, et c est elle qui ouvre AUSSI le reseau, `darfLohnsaetze` etant DERIVEE d elle, lib/lohnsaetze.js l.153 : une seule autorite, pas deux) ET les CINQ domaines d ecriture (`lohn` 1436, `lohn_abzuege` 1437, `lohn_export` 1438, `abschluss` 1142, `buero` 1250), ou son nom est ajoute. L ordre des quatre vues est celui du profil `lohn` lui-meme (l.354). LE LOHN EST L EXCEPTION NOMMEE a la regle generale du 24.10 (« tout ce qui n est pas de son travail il doit lire uniquement ») : le Wortlaut du matin la posait deja (« exception faite pour le lohn »), et l ordre du soir dit dans quel sens elle joue. Le droit est au PROFIL, pas a la personne : tout futur titulaire du poste ecrit la paie.
  // Wortlaut 23.07 (11) : l'Einsatzleitung a accès au FUHRPARK (Übersicht
  // voitures, Führerscheine, protocoles) pour planifier entsprechend.
  // Cahier §9 (Bloc 3, 04.08) : Unterkunft (🏠) + Fahrgemeinschaft — la planification
@@ -1139,7 +1139,11 @@ export const SCHREIB_BEREICHE = {
   nachtrag: { label: "Nachträge einreichen", standard: ["master", "chefin", "projektmanager"] },  // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter PERD l ecriture ici — « tout ce qui n est pas de son travail il doit lire uniquement.. tout ce qui touche les autres profils c est lecture uniquement ». Il garde la VUE (DISPO_ALLOW, intact) : « il peut voir sans ecrire ». Le Nachtrag est le cadre contractuel du Projektmanager (le Soll commande contre l Ist execute, DROLE_IC 📐) ; `nachtrag_entscheiden` restait deja hors de sa portee.
   nachtrag_entscheiden: { label: "Nachträge entscheiden", standard: ["master", "chefin"] },
   // fermer / rouvrir un mois — la photo qui arrete les chiffres
-  abschluss: { label: "Monatsabschluss", standard: ["master", "chefin", "lohn"] },
+  // 24.10.2026, ORDRE DE WILFRID (seconde re-visee du jour) : « il doit avoir acces a tout dans le lohn et ecrire ».
+  // Le Teamleiter entre aux CINQ domaines de la paie. C est l EXCEPTION NOMMEE que le Wortlaut du matin annoncait
+  // (« exception faite pour le lohn ») : partout ailleurs il lit sans ecrire, ici il ecrit. Les quatre vues de la
+  // paie entrent du meme coup dans DISPO_ALLOW (l.269) — un droit d ecriture sans ecran n est pas un droit.
+  abschluss: { label: "Monatsabschluss", standard: ["master", "chefin", "teamleiter", "lohn"] },
   // ------------------------------------------------------------
   //  04.09.2026, ronde 7 — LE LEISTUNGSNACHWEIS ENTRE DANS LA MATRICE.
   //
@@ -1247,7 +1251,11 @@ export const SCHREIB_BEREICHE = {
   //  que le droit devient LISIBLE et REGLABLE, comme les treize autres.
   //  `unentziehbar("buero")` protege du coup master + chefin (Q9).
   // ------------------------------------------------------------
-  buero: { label: "Büro-Stunden", standard: ["master", "chefin", "lohn"] },
+  // 24.10.2026, ORDRE DE WILFRID (seconde re-visee du jour) : « il doit avoir acces a tout dans le lohn et ecrire ».
+  // Le Teamleiter entre aux CINQ domaines de la paie. C est l EXCEPTION NOMMEE que le Wortlaut du matin annoncait
+  // (« exception faite pour le lohn ») : partout ailleurs il lit sans ecrire, ici il ecrit. Les quatre vues de la
+  // paie entrent du meme coup dans DISPO_ALLOW (l.269) — un droit d ecriture sans ecran n est pas un droit.
+  buero: { label: "Büro-Stunden", standard: ["master", "chefin", "teamleiter", "lohn"] },
   // DÉCISION 08.08 : la Geschäftsführung n'était PAS dans ce domaine — seule
   // porte de la matrice qui l'excluait. Elle décide partout ailleurs (clôture
   // du mois, Nachträge, coûts) ; elle ne pouvait pas répondre à une demande de
@@ -1433,9 +1441,13 @@ export const SCHREIB_BEREICHE = {
   //  l'autre — un seul domaine le lui interdirait pour toujours.
   // ------------------------------------------------------------
   // 04.09 (13 h), superviseur ABC : la Freigabe du salaire (liste A n°2) se garde par la MATRICE, pas par une liste gravee.
-  lohn: { label: "Lohn-Freigabe", standard: ["master", "chefin", "lohn"] },
-  lohn_abzuege: { label: "Lohnabzüge", standard: ["master", "chefin", "lohn"] },
-  lohn_export: { label: "Lohn-Export", standard: ["master", "chefin", "lohn"] },
+  // 24.10.2026, ORDRE DE WILFRID (seconde re-visee du jour) : « il doit avoir acces a tout dans le lohn et ecrire ».
+  // Le Teamleiter entre aux CINQ domaines de la paie. C est l EXCEPTION NOMMEE que le Wortlaut du matin annoncait
+  // (« exception faite pour le lohn ») : partout ailleurs il lit sans ecrire, ici il ecrit. Les quatre vues de la
+  // paie entrent du meme coup dans DISPO_ALLOW (l.269) — un droit d ecriture sans ecran n est pas un droit.
+  lohn: { label: "Lohn-Freigabe", standard: ["master", "chefin", "teamleiter", "lohn"] },
+  lohn_abzuege: { label: "Lohnabzüge", standard: ["master", "chefin", "teamleiter", "lohn"] },
+  lohn_export: { label: "Lohn-Export", standard: ["master", "chefin", "teamleiter", "lohn"] },
   // ------------------------------------------------------------
   //  05.09.2026 (09 h 05) · ORDRE DE WILFRID — « il doit y avoir un suivi ou
   //  un systeme de classement des Berichte recus — QUI NE PEUVENT ETRE LUS

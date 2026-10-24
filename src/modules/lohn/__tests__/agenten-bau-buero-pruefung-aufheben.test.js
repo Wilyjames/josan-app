@@ -77,7 +77,12 @@ describe("la porte — pruefungAufheben", () => {
 
   it("un rôle SANS droit sur le domaine « buero » est refusé", async () => {
     const g = await gepruefeteZeile();
-    for (const drole of ["einsatzleiter", "teamleiter", "verwaltung", "lnb", "mitarbeiter"]) {
+    // 24.10.2026, RE-VISEE T11 (ordre de Wilfrid : « il doit avoir acces a TOUT
+    // dans le lohn et ECRIRE ») : `teamleiter` QUITTE cette liste de temoins —
+    // il ecrit desormais les cinq domaines de la paie (roles.js l.1142, 1250,
+    // 1436-1438). Les autres temoins ne bougent pas, et la clause garde son
+    // sens. Clause re-visee 1:1.
+    for (const drole of ["einsatzleiter", "verwaltung", "lnb", "mitarbeiter"]) {
       await expect(bueroRepository.pruefungAufheben(g.id, "Grund", "Wer", drole),
         `« ${drole} » ne reprend pas une validation d'heures`).rejects.toThrow();
     }
@@ -169,7 +174,12 @@ describe("l'écran de la reprise d'une validation", () => {
     });
   }
 
-  for (const drole of ["einsatzleiter", "teamleiter", "verwaltung", "statistiker"]) {
+  // 24.10.2026, RE-VISEE T11 (ordre de Wilfrid : « il doit avoir acces a TOUT
+  // dans le lohn et ECRIRE ») : `teamleiter` QUITTE cette liste de temoins —
+  // il ecrit desormais les cinq domaines de la paie (roles.js l.1142, 1250,
+  // 1436-1438). Les autres temoins ne bougent pas, et la clause garde son
+  // sens. Clause re-visee 1:1.
+  for (const drole of ["einsatzleiter", "verwaltung", "statistiker"]) {
     it(`« ${drole} » SUIT les heures et ne reprend aucune validation`, () => {
       const html = rendre(drole, [ZEILE_GEPRUEFT]);
       expect(html, "il lit toujours la ligne").toContain("Sabine Krüger");

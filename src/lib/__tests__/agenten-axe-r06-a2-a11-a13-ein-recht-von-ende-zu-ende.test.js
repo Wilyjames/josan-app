@@ -145,7 +145,14 @@ describe("A11 · l argent : la matrice prouve que les portes d argent n obeissen
     }
     expect(durchgekommen.sort()).toEqual([...erlaubt].sort());
     expect(durchgekommen).not.toContain("einsatzleiter");
-    expect(durchgekommen).not.toContain("teamleiter");
+    // 24.10.2026, RE-VISEE T11 (ordre de Wilfrid, deuxieme de la journee : « il
+    // doit avoir acces a tout dans le lohn et ecrire ») : le Teamleiter PASSE
+    // desormais cette porte. `SCHREIB_BEREICHE.abschluss.standard` le nomme
+    // (roles.js l.1142), et la ligne du dessus le prouve de bout en bout —
+    // c'est la matrice qui decide, pas une liste a cote. Clause remplacee 1:1 :
+    // le refus mesure reste celui de l'Einsatzleitung, qui planifie et ne
+    // ferme pas le mois de paie.
+    expect(durchgekommen).toContain("teamleiter");
   });
 
   it("un appelant SANS profil ne ferme pas le mois (Q26/Q29 : la garde est obligatoire)", async () => {
@@ -188,7 +195,16 @@ describe("A11 · l argent : la matrice prouve que les portes d argent n obeissen
     // 144 € calcules au lieu de 152 € quand un taux a change de date d effet).
     // Il LIT : aucun domaine d ecriture de la paie ne le nomme, et le bloc 04
     // de la Bilanz, le seul en euros de cet ecran, lui reste ferme.
-    expect(sehenLoehne.sort()).toEqual(["chefin", "lohn", "master", "qm"]);
+    //
+    // 24.10.2026, RE-VISEE T11 : un CINQUIEME nom entre, et pas de la meme
+    // facon. L'ordre de Wilfrid (« il doit avoir acces a tout dans le lohn et
+    // ecrire ») donne au Teamleiter les quatre vues de la paie, `loehne`
+    // comprise — donc les taux horaires, puisque `darfLohnsaetze` est DERIVE
+    // de cette vue (lohnsaetze.js l.153) et qu'il n'y a pas deux autorites.
+    // Lui, contrairement au QM, ecrit aussi : les cinq domaines de la paie le
+    // nomment. Clause remplacee 1:1 ; le bloc 04 de la Bilanz, lui, ne bouge
+    // pour personne — il n'etait pas commande.
+    expect(sehenLoehne.sort()).toEqual(["chefin", "lohn", "master", "qm", "teamleiter"]);
     const bloc04 = PROFILE.filter((p) => bilanzAbschnitte(p).includes("04"));
     expect(bloc04).not.toContain("einsatzleiter");   // le profil qui planifie ne lit pas les euros du 04
     expect(bloc04.sort()).toEqual(["chefin", "fuhrpark", "kraftstoff", "master", "statistiker"]);

@@ -131,8 +131,10 @@ describe("les deux domaines respectent le contrat de la table", () => {
       durchfuehrung: ["master", "chefin", "einsatzleiter", "teamleiter", "lohn"],
       nachtrag: ["master", "chefin", "projektmanager"],
       nachtrag_entscheiden: ["master", "chefin"],
-      abschluss: ["master", "chefin", "lohn"],
-      buero: ["master", "chefin", "lohn"],
+      // 24.10.2026, RE-VISEE T11 : les domaines de la paie portent le
+      // `teamleiter` (« acces a tout dans le lohn et ecrire »).
+      abschluss: ["master", "chefin", "teamleiter", "lohn"],
+      buero: ["master", "chefin", "teamleiter", "lohn"],
       kraftstoff: ["master", "chefin", "kraftstoff"],
       unterkunft: ["master", "chefin", "einsatzleiter", "verwaltung", "unterkunft"],
       fahrgemeinschaft: ["master", "chefin", "einsatzleiter", "fuhrpark", "fahrgemeinschaft"],
@@ -209,9 +211,9 @@ describe("③ « stamm » pour le Teamleiter — le droit existait, l'écran ét
     // `torWache`. Ce garde a fait exactement son travail : il a arrêté le gain
     // tant qu'il n'était pas annoncé ici.
     expect(jetzt.filter((v) => !AVANT_TEAMLEITER.includes(v)),
-      "les ajouts, nommés : le socle commun (dokumentation 11.09, abweichungen 01.10), stamm et rentab (17.09), et les TROIS vues de la paie en lecture (24.10, re-visee T11 « inclut le Lohn » — sans `loehne`)")
+      "les ajouts, nommés : le socle commun (dokumentation 11.09, abweichungen 01.10), stamm et rentab (17.09), et les QUATRE vues de la paie (24.10, re-visee T11 « tout le Lohn, et ecrire » — `loehne` comprise)")
       .toEqual(["lage", "dokumentation", "abweichungen", "assistent",
-        "lohnauto", "lohnmonat", "lohn", "stamm", "rentab"]);
+        "lohnauto", "lohnmonat", "lohn", "loehne", "stamm", "rentab"]);
   });
 
   it("les vues réservées à l'Administrator ne se sont pas ouvertes en même temps", () => {

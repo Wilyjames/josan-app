@@ -88,7 +88,10 @@ describe("la porte — freigabeZuruecknehmen", () => {
 
   it("un rôle SANS droit sur le domaine « abschluss » est refusé, et le refus le dit", async () => {
     const frei = await bisFreigegeben();
-    for (const drole of ["einsatzleiter", "teamleiter", "verwaltung", "kraftstoff", "mitarbeiter"]) {
+    // 24.10.2026, RE-VISEE T11 (ordre de Wilfrid : « il doit avoir acces a TOUT
+    // dans le lohn et ECRIRE ») : `teamleiter` QUITTE cette liste de temoins.
+    // Les autres ne bougent pas, et la clause garde son sens. Re-visee 1:1.
+    for (const drole of ["einsatzleiter", "verwaltung", "kraftstoff", "mitarbeiter"]) {
       await expect(
         lohnKlaerungRepository.freigabeZuruecknehmen(frei.id, "Weil ich will", "Wer", drole),
         `« ${drole} » ne reprend pas une Freigabe de paie`,
@@ -185,7 +188,10 @@ describe("l'écran de la reprise", () => {
     });
   }
 
-  for (const drole of ["einsatzleiter", "teamleiter", "verwaltung", "statistiker", "lnb"]) {
+  // 24.10.2026, RE-VISEE T11 (ordre de Wilfrid : « il doit avoir acces a TOUT
+  // dans le lohn et ECRIRE ») : `teamleiter` QUITTE cette liste de temoins.
+  // Les autres ne bougent pas, et la clause garde son sens. Re-visee 1:1.
+  for (const drole of ["einsatzleiter", "verwaltung", "statistiker", "lnb"]) {
     it(`« ${drole} » LIT le cas et n'a aucune porte pour le reprendre`, () => {
       const html = rendre(drole, [FREI_FALL]);
       expect(html, "il voit toujours ce qui a été décidé").toContain("Lili Muster");

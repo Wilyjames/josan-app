@@ -202,29 +202,27 @@ describe("SIM5 · X05 lohn/dateien (0) — les faits mesures d'abord", () => {
       "avec la surcharge : non").toBe(false);
   });
 
-  it("⓪c LA LATENCE EST FINIE — « lohn » a desormais un lecteur SANS ecriture sous la matrice STANDARD", () => {
-    // CLAUSE RE-VISEE 1:1 (24.10, T11). Elle disait : « sous la matrice
-    // standard, "lohn" n'a PAS de mur — le trou de KlaerungTab est LATENT ».
-    // C'etait vrai tant que tout profil voyant la vue `lohn` ecrivait aussi le
-    // domaine `lohn`. La re-visee Q3 du 24.10 (« inclut le Lohn ») donne au
-    // TEAMLEITER la vue sans l'ecriture : il est le PREMIER, et le cas n'est
-    // plus hypothetique. LE MUR QUE X05 A POSE TIENT POUR LUI — mesure
-    // ci-dessous, sans aucune surcharge.
+  it("⓪c sous la matrice standard, « lohn » n'a PAS de mur — le trou de KlaerungTab est LATENT, et c'est dit", () => {
+    // 24.10.2026 — CETTE CLAUSE A ETE RE-VISEE DEUX FOIS LE MEME JOUR, ET ELLE
+    // REVIENT A SON ETAT D'ORIGINE. La premiere re-visee Lohn du T11 donnait au
+    // Teamleiter la VUE `lohn` sans l'ECRITURE : il devenait le premier lecteur
+    // sans mur, et la latence prenait fin. L'ordre DEFINITIF du soir (« acces a
+    // tout dans le lohn et ECRIRE ») lui donne les deux — la propriete mesuree
+    // ici redevient donc VRAIE : tout profil qui voit la vue `lohn` ecrit aussi
+    // le domaine. LE TROU DE KlaerungTab EST A NOUVEAU LATENT, et la mesure le
+    // dit au lieu de le supposer. Il s'ouvrira au premier profil qui recevra la
+    // vue sans l'ecriture — le mur pose par X05 l'attend, et le second temps de
+    // cette clause le mesure deja sous surcharge.
     const voient = Object.keys(DISPO_ALLOW).filter((r) => ansichtenVon(r).includes("lohn"));
-    expect(voient, "le Teamleiter voit la vue").toContain("teamleiter");
+    expect(voient, "le Teamleiter voit la vue depuis le 24.10").toContain("teamleiter");
     expect(voient.filter((r) => !darfSchreiben("lohn", r, null)),
-      "le seul lecteur sans ecriture, et il est NOMME").toEqual(["teamleiter"]);
-    // LA PORTE, sous la matrice STANDARD (pas de surcharge) : elle refuse.
-    setSchreibRechteAktuell(null);
-    session("teamleiter");
-    expect(wortDerWache("lohn", "anlegen"),
-      "la garde refuse le Teamleiter sans qu'aucune surcharge soit posee").toBeTruthy();
-    // ...et le refus NOMME le profil et le domaine, jamais un « nicht erlaubt » nu.
-    expect(wortDerWache("lohn", "anlegen")).toContain(DROLE_LABEL.teamleiter);
-    // Le chemin d'hier reste mesure : la surcharge ferme aussi la Lohnbuchhaltung.
+      "qui voit la vue « lohn » ecrit « lohn »").toEqual([]);
+    // Le trou s'ouvre a la premiere surcharge, et c'est ainsi qu'on le mesure.
     setSchreibRechteAktuell({ lohn: ["master", "chefin"] });
     session("lohn");
     expect(wortDerWache("lohn", "anlegen"), "la garde refuse sous surcharge").toBeTruthy();
+    // ...et le refus NOMME le profil, jamais un « nicht erlaubt » nu.
+    expect(wortDerWache("lohn", "anlegen")).toContain(DROLE_LABEL.lohn);
   });
 });
 

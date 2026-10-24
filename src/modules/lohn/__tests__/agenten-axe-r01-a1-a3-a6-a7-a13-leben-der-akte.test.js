@@ -45,11 +45,13 @@ describe("R01 · A1 — qui ouvre, qui lit, qui ecrit, qui cloture", () => {
     const voitLohnMonat = DROLE_ORDER.filter((d) => ansichtenVon(d).includes("lohnmonat"));
     // 24.10.2026, RE-VISEE T11 (ordre de Wilfrid : « on a change de team
     // leader... donc maintenant, inclut le Lohn ») : le TEAMLEITER entre, en
-    // LECTURE SEULE — il voit le Lohn-Monat, il n'ecrit aucun des cinq domaines
-    // de la paie et `loehne` lui reste ferme. Clause re-visee 1:1.
+    // TOUT LE LOHN — il voit le Lohn-Monat, il ecrit les cinq domaines de la
+    // paie, et `loehne` (les Stundensaetze) lui est ouverte aussi. C'est
+    // l'EXCEPTION NOMMEE du 24.10 ; partout ailleurs il lit sans ecrire.
+    // Clause re-visee 1:1 deux fois le meme jour.
     expect(voitLohnMonat.sort()).toEqual(["chefin", "lohn", "teamleiter"]);
-    expect(darfSchreiben("lohn", "teamleiter"), "il lit, il n'ecrit pas").toBe(false);
-    expect(ansichtenVon("teamleiter"), "les taux horaires restent fermes").not.toContain("loehne");
+    expect(darfSchreiben("lohn", "teamleiter"), "il ecrit aussi").toBe(true);
+    expect(ansichtenVon("teamleiter"), "les taux horaires lui sont ouverts").toContain("loehne");
     // L'Einsatzleitung a « lohnauto » et RIEN d'autre du Lohn (Bloc 15).
     expect(ansichtenVon("einsatzleiter")).toContain("lohnauto");
     expect(ansichtenVon("einsatzleiter")).not.toContain("lohnmonat");
@@ -61,10 +63,13 @@ describe("R01 · A1 — qui ouvre, qui lit, qui ecrit, qui cloture", () => {
 
   it("② qui ECRIT la paie et qui CLOTURE le mois — deux questions, deux reponses", () => {
     const rollen = {};
-    for (const d of ["master", "chefin", "lohn"]) {
+    // 24.10.2026, RE-VISEE T11 : le `teamleiter` passe de la seconde liste a la
+    // PREMIERE — « acces a tout dans le lohn et ecrire » comprend la cloture du
+    // mois (`abschluss`, roles.js l.1142). Clause re-visee 1:1.
+    for (const d of ["master", "chefin", "lohn", "teamleiter"]) {
       expect(darfSchreiben("abschluss", d, rollen), `${d} cloture`).toBe(true);
     }
-    for (const d of ["einsatzleiter", "teamleiter", "statistiker", "verwaltung", "kraftstoff"]) {
+    for (const d of ["einsatzleiter", "statistiker", "verwaltung", "kraftstoff"]) {
       expect(darfSchreiben("abschluss", d, rollen), `${d} ne cloture pas`).toBe(false);
     }
     // Les Stundensaetze restent a la Lohnbuchhaltung (la porte est distincte).

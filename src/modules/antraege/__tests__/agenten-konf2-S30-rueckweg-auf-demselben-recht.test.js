@@ -122,11 +122,19 @@ describe("S30 · changer d'interrupteur ne donne ni ne retire un droit", () => {
   it("`abschluss` et `lohn_abzuege` portent la MÊME liste standard", () => {
     expect(SCHREIB_BEREICHE.lohn_abzuege.standard)
       .toEqual(SCHREIB_BEREICHE.abschluss.standard);
-    expect(SCHREIB_BEREICHE.lohn_abzuege.standard).toEqual(["master", "chefin", "lohn"]);
+    // 24.10.2026, RE-VISEE T11 (ordre de Wilfrid : « il doit avoir acces a tout
+    // dans le lohn et ecrire ») : un QUATRIEME nom entre dans les deux listes a
+    // la fois — et c'est precisement ce que mesure la clause au-dessus. Les deux
+    // listes restent LA MEME, c'est le seul fait que ce point tient. Clause
+    // remplacee 1:1 ; les trois profils d'hier n'ont rien perdu.
+    expect(SCHREIB_BEREICHE.lohn_abzuege.standard).toEqual(["master", "chefin", "teamleiter", "lohn"]);
   });
 
-  it("sans surcharge, les trois profils de la maison défont toujours une coupe", async () => {
-    for (const rolle of ["master", "chefin", "lohn"]) {
+  // 24.10.2026, RE-VISEE T11 : ils sont QUATRE depuis l'ordre de Wilfrid, et le
+  // quatrieme est joue comme les trois autres — un droit qu'on ne rejoue pas est
+  // un droit qu'on croit sur parole.
+  it("sans surcharge, les quatre profils de la maison défont toujours une coupe", async () => {
+    for (const rolle of ["master", "chefin", "teamleiter", "lohn"]) {
       const id = await abgezogen();
       const n = await repo.abzugStornieren({ id, abzugIndex: 0, grund: MOTIF,
         akteur: "P-KETTE-" + rolle, rolle });

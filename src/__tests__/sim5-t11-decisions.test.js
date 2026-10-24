@@ -56,9 +56,9 @@ describe("① T11/Q1 — le Teamleiter écrit de nouveau au Material, et toujour
     for (const v of ["material", "matverfolgung", "plan"]) {
       expect(ansichtenVon("teamleiter"), v).toContain(v);
     }
-    // 36 au moment de Q1 ; 39 depuis la re-visée Lohn du même jour (chapitre ⑤).
+    // 36 au moment de Q1 ; 40 depuis la re-visée Lohn du même jour (chapitre ⑤).
     // Q1 n'y est pour rien — elle ne touche que la matrice d'écriture.
-    expect(DISPO_ALLOW.teamleiter).toHaveLength(39);
+    expect(DISPO_ALLOW.teamleiter).toHaveLength(40);
   });
 
   it("PERSONNE D'AUTRE ne gagne ni ne perd ce droit — les quatorze autres profils, domaine `material`", () => {
@@ -162,10 +162,12 @@ describe("② T11 — le fil de chantier de la Disposition, droit DÉRIVÉ et me
 //  VOIT, il marque son `gesehenVon`, et la clôture liste ce que les trois
 //  n'ont pas vu. RIEN D'AUTRE.
 //
-//  ⚠ LE BORD « LECTURE » A ÉTÉ RE-VISÉ LE MÊME JOUR, par un SECOND ordre de
-//  Wilfrid (« on a changé de team leader... donc maintenant, inclut le Lohn ») :
-//  le Teamleiter LIT désormais la paie. Le chapitre ⑤ tient cette mesure, et le
-//  barrage d'ÉCRITURE de ce chapitre-ci, lui, n'a pas bougé d'un nom.
+//  ⚠ CE CHAPITRE EST L'ÉTAT DU MATIN, ET IL A ÉTÉ RENVERSÉ LE MÊME JOUR.
+//  Un second ordre de Wilfrid — « il doit avoir accès à TOUT dans le lohn et
+//  ÉCRIRE » — lève le barrage ENTIER, dans les deux sens. Le chapitre ⑤ tient
+//  la mesure définitive. Ce qui SURVIT ici, et que ⑤ ne remplace pas : le
+//  REGARD du Wortlaut 222 vit toujours par `zeitbefund` et NON par la paie,
+//  et c'est ce qui rend la divergence de ④ encore mesurable.
 //
 //  CE QUE CE BANC IMPLÉMENTE : rien de neuf, et c'est la mesure du lot T10
 //  (§ ②) suivie à la lettre. L'exception vit DÉJÀ, par un ordre nommé, dans
@@ -177,23 +179,19 @@ describe("② T11 — le fil de chantier de la Disposition, droit DÉRIVÉ et me
 //  s'élargisse ni ne se referme sans qu'on le voie.
 // ============================================================
 describe("③ T11/Q3 — l'écart de paie : le barrage généraliste tient, l'exception est étroite", () => {
-  it("BORD FERMÉ — le Lohn généraliste : aucune ÉCRITURE, dans aucun des cinq domaines", async () => {
-    for (const b of ["lohn", "lohn_abzuege", "lohn_export", "abschluss", "buero"]) {
-      expect(darfSchreiben(b, "teamleiter"), b).toBe(false);
-      expect(SCHREIB_BEREICHE[b].standard, b).not.toContain("teamleiter");
-    }
-  });
-
-  it("BORD RE-VISÉ — la LECTURE du Lohn est rendue, les taux horaires non (chapitre ⑤)", async () => {
-    // Clause re-visée 1:1 : elle mesurait « aucune LECTURE, ni vue ni taux
-    // horaire » jusqu'au SECOND ordre du 24.10 (« inclut le Lohn »). Le barrage
-    // de LECTURE tombe, et lui seul — le chapitre ⑤ tient la mesure complète.
+  it("LE BARRAGE EST LEVÉ, DES DEUX CÔTÉS — clause re-visée 1:1, mesure au chapitre ⑤", async () => {
+    // Elle mesurait, le matin, « aucune ÉCRITURE dans aucun des cinq domaines »
+    // et « aucune LECTURE, ni vue ni taux horaire ». Les deux sont périmées par
+    // l'ordre du soir. On le dit ICI, là où le barrage était épinglé, pour que
+    // personne ne lise ce chapitre comme l'état courant.
     const { darfLohnsaetze } = await import("../lib/lohnsaetze.js");
-    for (const v of ["lohnauto", "lohnmonat", "lohn"]) {
+    for (const b of ["lohn", "lohn_abzuege", "lohn_export", "abschluss", "buero"]) {
+      expect(darfSchreiben(b, "teamleiter"), b).toBe(true);
+    }
+    for (const v of ["lohnauto", "lohnmonat", "lohn", "loehne"]) {
       expect(ansichtenVon("teamleiter"), v).toContain(v);
     }
-    expect(ansichtenVon("teamleiter")).not.toContain("loehne");
-    expect(darfLohnsaetze("teamleiter")).toBe(false);
+    expect(darfLohnsaetze("teamleiter")).toBe(true);
   });
 
   it("BORD OUVERT — le REGARD, et il tient dans UNE seule liste nommée par la clause 226", async () => {
@@ -223,7 +221,14 @@ describe("③ T11/Q3 — l'écart de paie : le barrage généraliste tient, l'ex
     expect(troisSurTrois.offen).toEqual([]);
   });
 
-  it("LA BORNE — regarder n'est pas abrechnen : décompter reste hors de sa main", async () => {
+  it("LA SEULE BORNE QUI RESTE — `abrechnen` ne le nomme pas, et c'est la QUESTION du RENDU", async () => {
+    // `abrechnen` (clause 222) et la libération d'une Ist-Zeit (02.10) ne
+    // vivent PAS dans `SCHREIB_BEREICHE` : ce sont deux listes à part, et
+    // l'ordre du soir parle des domaines de la paie, pas de celles-là. Le
+    // Wortlaut 222 fait justement du Teamleiter l'un des TROIS REGARDS sur
+    // l'écart du Lohnmanager : l'y ajouter le ferait se regarder lui-même.
+    // Rien n'est donc changé ici sans un mot de Wilfrid, et c'est mesuré tel
+    // quel, pas supposé.
     const { ABRECHNUNG_ROLLEN, abrechnungRolleFehler, IST_FREIGABE_ROLLEN,
       istFreigabeRolleFehler } = await import("../modules/zeitbefund/abrechnung.js");
     expect(ABRECHNUNG_ROLLEN).toEqual(["lohn", "chefin", "master"]);
@@ -244,6 +249,8 @@ describe("③ T11/Q3 — l'écart de paie : le barrage généraliste tient, l'ex
     expect(regel.ziel).toBe("durchfuehrung");
     expect(ansichtenVon("teamleiter")).toContain("durchfuehrung");
     expect(ansichtenVon("teamleiter")).toContain("abweichungen");
+    // (depuis l'ordre du soir il atteint AUSSI `lohn` et `lohnmonat` ; le `ziel`
+    // de la règle reste `durchfuehrung`, qui n'a pas besoin d'être re-visé.)
     // ...et ce regard ne bloque pas la paie, il la rend visible : `orange`.
     expect(regel.schwere).toBe("orange");
   });
@@ -319,65 +326,98 @@ describe("④ T11/Q3 — la divergence entre les deux gardes du regard, mesurée
     }
   });
 
-  it("LE BARRAGE D'ÉCRITURE N'EN PROFITE PAS — décocher `zeitbefund` n'ouvre aucune paie", async () => {
-    // Clause re-visée 1:1 : la partie « ni aucune vue » est passée au chapitre ⑤
-    // depuis le second ordre du 24.10. Ce qui reste mesuré ici, c'est que la
-    // divergence de ④ n'offre AUCUNE écriture de paie, et ne touche pas non
-    // plus les taux horaires.
+  it("LA DIVERGENCE EST BORNÉE À `zeitbefund` — décocher ce domaine-là ne touche rien d'autre", async () => {
+    // Clause re-visée 1:1 (deux fois le même jour : elle mesurait d'abord
+    // « n'ouvre aucun Lohn », puis « aucune écriture de paie »). Depuis l'ordre
+    // du soir le Lohn lui est ouvert en entier ; ce qui reste à mesurer, c'est
+    // que la surcharge de ④ ne déborde PAS de son domaine — ni sur la paie,
+    // ni sur les autres domaines qu'il garde.
     const { setSchreibRechteAktuell } = await import("../lib/roles.js");
     const { darfLohnsaetze } = await import("../lib/lohnsaetze.js");
     setSchreibRechteAktuell({ zeitbefund: schreibRollen("zeitbefund").filter((r) => r !== "teamleiter") });
     try {
       for (const b of ["lohn", "lohn_abzuege", "lohn_export", "abschluss", "buero"]) {
-        expect(darfSchreiben(b, "teamleiter"), b).toBe(false);
+        expect(darfSchreiben(b, "teamleiter", { zeitbefund: [] }), b).toBe(true);
       }
-      expect(ansichtenVon("teamleiter")).not.toContain("loehne");
-      expect(darfLohnsaetze("teamleiter")).toBe(false);
+      expect(darfLohnsaetze("teamleiter"), "les vues ne dépendent pas de la matrice").toBe(true);
+      // et ses autres domaines ne bougent pas non plus
+      for (const b of ["material", "durchfuehrung", "koordination", "ziele"]) {
+        expect(darfSchreiben(b, "teamleiter", { zeitbefund: [] }), b).toBe(true);
+      }
     } finally { setSchreibRechteAktuell(null); }
   });
 });
 
 // ============================================================
-//  ⑤ RE-VISÉE T11 DU 24.10 — « INCLUT LE LOHN », EN LECTURE SEULE.
+//  ⑤ RE-VISÉE T11 DU 24.10 — « TOUT LE LOHN, ET ÉCRIRE ». L'ÉTAT DÉFINITIF.
 //
-//  L'ORDRE DE WILFRID, le second du jour sur ce profil : « on a changé de team
-//  leader... donc maintenant, inclut le Lohn ». Il renverse le bord LECTURE de
-//  la décision Q3 du matin (« pour le Teamleiter le Lohn n'est ni écrit ni
-//  lu ») — et lui seul.
+//  L'ORDRE DE WILFRID, le dernier du jour sur ce profil : « il doit avoir
+//  accès à tout dans le lohn et écrire… il doit même pouvoir écrire. Mais il
+//  doit seulement lire le Einsatzleitung, les statistiques, le carburant. »
 //
-//  L'ÉTENDUE, TRANCHÉE ET MESURÉE ICI, BORD PAR BORD :
-//   · TROIS VUES ENTRENT — `lohnauto`, `lohnmonat`, `lohn` (roles.js l.269).
-//     L'ordre des trois est celui du profil `lohn` lui-même (l.354) : deux
-//     listes ne nomment pas les mêmes écrans dans deux ordres différents.
-//   · `loehne` RESTE DEHORS. La table des Stundenlöhne vit dans les Stammdaten
-//     qu'il atteint déjà (vue `stamm`, décision du 17.09) ; c'est la vue
-//     `loehne` qui la garde, à l'écran ET au réseau (`darfLohnsaetze`). Il lit
-//     ce que la paie DIT, pas les taux qui la font.
-//   · AUCUNE ÉCRITURE. Les cinq domaines de la paie restent sans lui, et
-//     `abrechnen` lui reste refusé : « voir sans écrire », la règle générale
-//     du 24.10, vaut ici comme ailleurs.
+//  IL EST ARRIVÉ EN TROIS TEMPS, ET C'EST LE TROISIÈME QUI VAUT :
+//   ⒜ le matin, Q3 : « ni écrit ni lu » (barrage complet) ;
+//   ⒝ puis : « inclut le Lohn » — lecture seule, taux horaires exclus ;
+//   ⒞ puis celui-ci : TOUT le Lohn, lecture ET écriture.
+//  Les deux premiers sont périmés. Ce banc ne garde que ⒞, et les clauses des
+//  chapitres ③ et ④ disent où elles ont été re-visées.
 //
-//  LE DROIT EST AU PROFIL, PAS À LA PERSONNE. Le changement de titulaire est le
-//  MOTIF de l'ordre, il n'en est pas la portée : l'app n'a aucun droit nominatif
-//  à ce niveau, et ce que ce lot ouvre, il l'ouvre à tout futur Teamleiter.
-//  Mesuré ci-dessous : la lecture est rendue par `DISPO_ALLOW`, qui ne connaît
-//  que des profils.
+//  L'ÉTENDUE, MESURÉE BORD PAR BORD :
+//   · QUATRE VUES — `lohnauto`, `lohnmonat`, `lohn` et `loehne` (roles.js
+//     l.269), dans l'ordre du profil `lohn` lui-même (l.354). `loehne` porte
+//     les Stundenlöhne ET ouvre le réseau du même mouvement : `darfLohnsaetze`
+//     est DÉRIVÉE de cette vue (lib/lohnsaetze.js l.153), donc une seule
+//     autorité répond à l'écran et à la porte.
+//   · CINQ DOMAINES D'ÉCRITURE — `lohn`, `lohn_abzuege`, `lohn_export`,
+//     `abschluss`, `buero` : son nom y est ajouté.
+//   · LE RESTE NE BOUGE PAS. L'Einsatzleitung, les statistiques et le
+//     carburant restent en LECTURE SEULE — c'était déjà l'état du code après
+//     le hotfix du matin, et ce banc l'épingle plutôt que de le supposer.
+//
+//  LE LOHN EST L'EXCEPTION NOMMÉE. Le Wortlaut du matin la posait déjà
+//  (« exception faite pour le lohn ») sans dire dans quel sens elle joue ;
+//  l'ordre du soir le dit. C'est donc le SEUL domaine où le Teamleiter écrit
+//  ce qui n'est pas son métier, et la règle générale du 24.10 (« il lit
+//  uniquement ») tient partout ailleurs.
+//
+//  LE DROIT EST AU PROFIL, PAS À LA PERSONNE. Le changement de titulaire est
+//  le MOTIF de l'ordre, pas sa portée : `ansichtenVon` et `SCHREIB_BEREICHE`
+//  ne connaissent que des profils, et ce que ce lot ouvre, il l'ouvre à tout
+//  futur Teamleiter.
 // ============================================================
-describe("⑤ T11 — « inclut le Lohn » : il LIT la paie, il ne l'écrit pas, les taux lui restent fermés", () => {
-  it("LES TROIS VUES SONT OUVERTES, et dans l'ordre du profil `lohn`", () => {
-    for (const v of ["lohnauto", "lohnmonat", "lohn"]) {
+describe("⑤ T11 — « tout le Lohn, et écrire » : l'état définitif du 24.10", () => {
+  it("LES QUATRE VUES SONT OUVERTES, et dans l'ordre du profil `lohn`", () => {
+    for (const v of ["lohnauto", "lohnmonat", "lohn", "loehne"]) {
       expect(ansichtenVon("teamleiter"), v).toContain(v);
     }
-    // l'ordre, pas seulement la présence : les trois sont contiguës, et juste
+    // l'ordre, pas seulement la présence : les quatre sont contiguës, et juste
     // après `durchfuehrung` — l'écran où les trois regards se retrouvent déjà.
     const v = ansichtenVon("teamleiter");
-    expect(v.slice(v.indexOf("durchfuehrung"), v.indexOf("durchfuehrung") + 4))
-      .toEqual(["durchfuehrung", "lohnauto", "lohnmonat", "lohn"]);
+    expect(v.slice(v.indexOf("durchfuehrung"), v.indexOf("durchfuehrung") + 5))
+      .toEqual(["durchfuehrung", "lohnauto", "lohnmonat", "lohn", "loehne"]);
   });
 
-  it("36 + 3 = 39 : AUCUNE vue ne sort, et aucun autre profil ne bouge", () => {
-    expect(DISPO_ALLOW.teamleiter).toHaveLength(39);
-    // les 36 d'avant sont TOUTES encore là
+  it("LES CINQ DOMAINES D'ÉCRITURE le nomment — « il doit même pouvoir écrire »", () => {
+    for (const b of ["lohn", "lohn_abzuege", "lohn_export", "abschluss", "buero"]) {
+      expect(darfSchreiben(b, "teamleiter"), b).toBe(true);
+      expect(SCHREIB_BEREICHE[b].standard, b).toContain("teamleiter");
+    }
+  });
+
+  it("LES TAUX HORAIRES : l'écran ET le réseau s'ouvrent du MÊME mouvement", async () => {
+    const { darfLohnsaetze } = await import("../lib/lohnsaetze.js");
+    expect(ansichtenVon("teamleiter")).toContain("loehne");
+    // `darfLohnsaetze` lit `ansichtenVon(drole).includes("loehne")` : aucune
+    // seconde liste à tenir à jour, et donc aucune divergence possible entre
+    // ce que l'écran montre et ce que la porte accepte.
+    expect(darfLohnsaetze("teamleiter")).toBe(true);
+    const { readFileSync } = await import("node:fs");
+    const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
+    expect(APP).toContain('{ansichtenVon(drole).includes("loehne")');
+  });
+
+  it("36 + 4 = 40 : AUCUNE vue ne sort, et aucun autre profil ne bouge", () => {
+    expect(DISPO_ALLOW.teamleiter).toHaveLength(40);
     for (const v of ["unterkunft", "fahrgemeinschaft", "koord", "todosall", "ziele",
       "ueberwachung", "cockpit", "lage", "plan", "quartal", "bilanz", "monat",
       "postfach", "datencenter", "dokumentation", "abweichungen", "assistent",
@@ -386,44 +426,41 @@ describe("⑤ T11 — « inclut le Lohn » : il LIT la paie, il ne l'écrit pas,
       "projekte", "stamm", "rentab", "todos", "konto", "showroom"]) {
       expect(DISPO_ALLOW.teamleiter, v).toContain(v);
     }
-    // et personne d'autre : le profil `lohn` garde EXACTEMENT ses vues
     expect(DISPO_ALLOW.lohn).toHaveLength(23);
-    expect(DISPO_ALLOW.lohn).toContain("loehne");
     expect(DISPO_ALLOW.einsatzleiter).toHaveLength(36);
-  });
-
-  it("LES TAUX HORAIRES RESTENT FERMÉS — l'étendue exacte que l'ordre ne franchit pas", async () => {
-    const { darfLohnsaetze } = await import("../lib/lohnsaetze.js");
-    expect(ansichtenVon("teamleiter")).not.toContain("loehne");
-    expect(darfLohnsaetze("teamleiter")).toBe(false);
-    // ...et l'écran le dit par son motif, dans les Stammdaten qu'il ATTEINT
-    const { readFileSync } = await import("node:fs");
-    const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
-    expect(ansichtenVon("teamleiter")).toContain("stamm");
-    expect(APP).toContain('{ansichtenVon(drole).includes("loehne")');
-    expect(APP).toContain("Diese Ansicht ist für dein Profil nicht freigegeben");
-  });
-
-  it("AUCUNE ÉCRITURE DE PAIE NE S'OUVRE — « voir sans écrire » tient mot pour mot", async () => {
-    const { abrechnungRolleFehler, ABRECHNUNG_ROLLEN, IST_FREIGABE_ROLLEN } =
-      await import("../modules/zeitbefund/abrechnung.js");
+    // et la Lohnbuchhaltung ne perd pas un nom dans SES cinq domaines
     for (const b of ["lohn", "lohn_abzuege", "lohn_export", "abschluss", "buero"]) {
-      expect(darfSchreiben(b, "teamleiter"), b).toBe(false);
-      expect(SCHREIB_BEREICHE[b].standard, b).not.toContain("teamleiter");
+      expect(SCHREIB_BEREICHE[b].standard, b).toContain("lohn");
+      expect(SCHREIB_BEREICHE[b].standard, b).toContain("master");
     }
-    expect(ABRECHNUNG_ROLLEN).not.toContain("teamleiter");
-    expect(abrechnungRolleFehler("teamleiter")).not.toBe("");
-    expect(IST_FREIGABE_ROLLEN).not.toContain("teamleiter");
   });
 
-  it("LE DROIT EST AU PROFIL — la lecture passe par `DISPO_ALLOW`, qui ne connaît pas les personnes", () => {
-    // Deux « Teamleiter » différents reçoivent la MÊME lecture : `ansichtenVon`
-    // ne prend qu'un code de profil. C'est le fait qui borne la portée de
-    // l'ordre, et il est mesuré, pas supposé.
+  it("L'EINSATZLEITUNG, LES STATISTIQUES, LE CARBURANT : lecture SEULE, comme l'ordre le dit", () => {
+    // « il doit seulement lire le Einsatzleitung, les statistiques, le
+    // carburant » — mesuré domaine par domaine, et c'est DÉJÀ l'état du code
+    // depuis le hotfix du matin : ce banc l'épingle pour qu'il le reste.
+    const LESEN_NUR = {
+      plan: "plan", bestaetigung: "plan", einsatz_freigabe: "plan",
+      kosten: "rentab", kraftstoff: "fuel", tankbeleg_zuordnung: "fuel",
+      fuhrpark: "fuel", fahrgemeinschaft: "fahrgemeinschaft",
+    };
+    for (const [b, vue] of Object.entries(LESEN_NUR)) {
+      expect(darfSchreiben(b, "teamleiter"), `écrit ${b}`).toBe(false);
+      expect(ansichtenVon("teamleiter"), `voit ${vue}`).toContain(vue);
+    }
+    // ...et les écrans de chiffres que la décision du 17.09 lui donne restent là
+    for (const v of ["bilanz", "monat", "quartal", "finanzen", "rentab", "cockpit"]) {
+      expect(ansichtenVon("teamleiter"), v).toContain(v);
+    }
+  });
+
+  it("LE DROIT EST AU PROFIL — ni `ansichtenVon` ni la matrice ne connaissent les personnes", () => {
+    // Le changement de titulaire est le MOTIF de l'ordre, pas sa portée : les
+    // deux autorités ne prennent qu'un code de profil. C'est le fait qui borne
+    // ce lot, et il est mesuré.
     expect(ansichtenVon("teamleiter")).toEqual(DISPO_ALLOW.teamleiter);
-    expect(ansichtenVon("teamleiter")).toBe(ansichtenVon("teamleiter"));
-    // et le regard du Wortlaut 222 n'est pas touché : il lit la paie ET il
-    // reste l'un des trois regards sur l'écart (chapitre ③).
+    expect(schreibRollen("lohn")).toEqual(SCHREIB_BEREICHE.lohn.standard);
+    // et le regard du Wortlaut 222 vit toujours par `zeitbefund`, pas par la paie
     expect(darfSchreiben("zeitbefund", "teamleiter")).toBe(true);
   });
 });
