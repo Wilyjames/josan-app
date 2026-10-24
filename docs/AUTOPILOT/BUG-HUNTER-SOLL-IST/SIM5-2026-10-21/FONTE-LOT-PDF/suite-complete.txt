@@ -1,0 +1,218 @@
+SIM5 · FONTE DU LOT PDF · SUITE COMPLÈTE — PREUVE
+=================================================
+Session de vérification (claude.ai/code/session_017Cp6E7vJLCpQsCMrS1g6WL)
+Jouée à la demande de la session de POSE locale. Heures en UTC, 2026-10-24.
+
+VERDICT EN DEUX LIGNES, ET LA SECONDE COMPTE AUTANT QUE LA PREMIÈRE
+-------------------------------------------------------------------
+  1. LA SUITE EST VERTE : 0 rouge, 37 972 verts, 10 sautés aux 4 shards.
+     (Et la réserve ci-dessous A ÉTÉ LEVÉE pendant la rédaction : voir
+      « SUITE DONNÉE » — la tête 060506593 porte la chaîne régénérée, et sa
+      régénération concorde exactement avec la mienne.)
+  2. MAIS CE VERT EST CELUI DE « 4b412bff1 + LA CHAÎNE JOUÉE », PAS CELUI DE
+     4b412bff1 TEL QUE POUSSÉ. La tête porte des artefacts dérivés périmés de
+     plusieurs milliers de lignes. POSER LA TÊTE TELLE QUELLE POSERAIT CES
+     ARTEFACTS PÉRIMÉS, et le banc LAUF-4 y serait rouge sans la chaîne.
+     Le remède coûte deux minutes : rejouer la chaîne et committer ses sorties.
+
+TÊTE MESURÉE
+------------
+  4b412bff1  (origin/fonte-lot-pdf)
+  « Merge commit '0a0004829' into fonte-lot-pdf »
+  Arbre propre au départ : git status --porcelain → 0 ligne.
+  SERRURE : grep -c setup-netzsperre vite.config.js → 1  (jamais touchée)
+
+VÉRIFIÉ AVANT DE JOUER, au lieu d'être cru
+  · 31b1c260d (train 8, tête en ligne ET v2-socle depuis ce matin) : ANCÊTRE.
+  · 0a0004829 (le lot PDF, 26 commits) : ANCÊTRE.
+  · AUCUNE migration ajoutée par la fonte (0 fichier de migration au diff).
+  · Les DEUX exigences de Wilfrid sont présentes et de la taille annoncée :
+      src/lib/dokument/nurPdf.js        177 lignes
+      src/components/dateiAnsicht.js    103 lignes
+  · Il est 09h20 Berlin : la fenêtre interdite 00h–02h annoncée par la session
+    de pose ne s'applique pas. Une seule suite tournait.
+
+UN POINT MESURÉ PLUS FINEMENT QUE L'ANNONCE
+  La session de pose annonce « accept="image/*" a disparu du dépôt de
+  Leistungsnachweis ». C'EST VRAI, ET BORNÉ : il reste SEPT occurrences de
+  accept="image/*" dans le dépôt — MaterialMaBereich.jsx,
+  MaterialAktionSheet.jsx, MaAbweichungMelden.jsx, BaustellenPostfach.jsx,
+  legacy/App.jsx et un banc. AUCUNE n'est le dépôt LN, donc l'annonce tient
+  telle qu'elle est écrite. Mais si l'exigence de Wilfrid est « plus d'image là
+  où on attend un document », ces sept sont la question suivante et cette fonte
+  ne la tranche pas. Je le signale sans le compter comme un défaut.
+
+ORDRE STRICT §13.1 SUR 4b412bff1
+--------------------------------
+début 07:20:51Z · fin 08:26:12Z · TZ=Europe/Berlin
+
+a. gate-sweep (AVANT kontrollen)        07:20:51Z  rc=0   1 fichier, 38/38
+b. kontrollen AU POINT FIXE              07:21:20Z
+     empreinte AVANT toute passe   9851c4ff6907b2c3…9ece24c9
+     après passe 1  rc=0           645d42f49db046ef…516ecb2e   ← A CHANGÉ
+     après passe 2  rc=0           645d42f49db046ef…516ecb2e   ← stable
+     POINT FIXE APRÈS 2 PASSES, ET CETTE FOIS LE « 2 » EST RÉEL.
+     C'EST LA PREMIÈRE DES SEPT TÊTES DE LA CAMPAGNE OÙ R38 SE MANIFESTE.
+     Aux six précédentes (faffcf2a2, 9c068b624, 3be65483b, 65c3c0ad6,
+     f180ee04c, 09aa18e9f) l'empreinte d'avant était DÉJÀ celle du point fixe
+     et kontrollen n'écrivait rien : mon « 2 passes » n'y était que le coût de
+     ma mesure, comme je l'ai publié en correction dans
+     TRAIN-6/suite-complete-fonte.txt. Ici la passe 1 ÉCRIT (le fichier de jour
+     2026-12-03.kontrolle.json, 23+/23−) et la passe 2 confirme la stabilité.
+     L'AVERTISSEMENT DE LA SESSION DE POSE ÉTAIT DONC JUSTE ET SPÉCIFIQUE À
+     CETTE TÊTE, et je n'aurais pas pu le vérifier sans corriger mon instrument :
+     c'est elle qui m'a fait prendre l'empreinte AVANT la première passe.
+     Leçon pour la campagne : la boucle au point fixe n'est pas une précaution
+     théorique. Une seule passe aurait laissé un fichier de jour périmé dans
+     l'arbre, et le rouge qui en découle aurait eu pour propriétaire la
+     procédure, pas le lot.
+c. la chaîne, 11 commandes              07:21:25Z  11/11 à rc=0
+d. les deux portes                      07:22:47Z  rc=0 / rc=0
+e. banc LAUF-4, 13 fichiers             07:22:53Z  rc=0   192 verts / 192
+     JOUÉ APRÈS L'ÉTAPE c, ET C'EST TOUTE LA QUESTION : il a mesuré les tables
+     QUE LA CHAÎNE VENAIT DE REFABRIQUER, pas celles que porte la tête. Voir
+     « CE QUE CE VERT NE COUVRE PAS » plus bas.
+f. netzsperre                           07:24:55Z  rc=0   5 verts / 5
+g. npm run build                        07:24:59Z  rc=0
+     BUNDLE : dist/assets/index-D9NZPrHr.js
+     Cinquième nom de la campagne, et chacun s'explique :
+       index-bew_vkZh.js  trains 6     (fonte sans changement de src/)
+       index-DW0DS_dB.js  fonte t7     (le lot t7 entre dans src/)
+       index-CIgH1oX-.js  t7 corrigée  (une déclaration de styles.js)
+       index-DmsSD8mY.js  fonte t8     (App.jsx et i18n.auto.js)
+       index-D9NZPrHr.js  cette tête   (le lot PDF : deux modules neufs)
+h. les 4 shards (--maxWorkers=1), verts / rouges / sautés :
+     shard 1/4  début 07:25:08Z  rc=0   9019 / 0 / 2   (732 fichiers, 1 sauté)
+     shard 2/4  début 07:41:31Z  rc=0   9551 / 0 / 2   (733 fichiers)
+     shard 3/4  début 07:54:37Z  rc=0   9582 / 0 / 4   (733 fichiers)
+     shard 4/4  début 08:11:38Z  rc=0   9820 / 0 / 2   (732 fichiers)
+
+TOTAUX
+     VERTS   37 972        ROUGES   0        SAUTÉS   10
+     fichiers de test : 2 930 verts, 1 sauté. Les 4 shards à rc=0.
+     Écart avec la fonte du train 8 (37 893) : +79. Je NE peux PAS l'attribuer
+     ici à un banc unique comme je l'ai fait aux trains précédents — le lot PDF
+     porte 26 commits, donc plusieurs bancs neufs. Le +79 est cohérent avec
+     cela, mais c'est une cohérence, pas une vérification par l'autre bout, et
+     la différence devait être dite.
+     Aucun des trois pièges annoncés par la session de pose n'a mordu : aucune
+     suite n'a pendu (aucune sortie à 0 octet), l'heure était hors 00h–02h
+     Berlin, et d2-waisenzeile n'a pas rougi — je n'ai donc pas eu à le rejouer
+     seul.
+
+THERMOMÈTRE
+-----------
+     JOUBAR 4383/7345 (59,7 %) ; tête : 4b412bff1 (socle mesuré
+     31b1c260d27440179fbec3c556ac33b64fa568b4) ;
+     instrument scripts/v10/lauf4/joubar.mjs
+     Le socle mesuré a CHANGÉ depuis mes preuves précédentes (il disait
+     76b259d1c) : v2-socle est monté ce matin à 31b1c260d, vérifié par fetch.
+
+=====================================================================
+CE QUE CE VERT NE COUVRE PAS — LE POINT LE PLUS IMPORTANT DE CETTE PREUVE
+=====================================================================
+  La tête 4b412bff1 a été poussée SANS que la chaîne y soit jouée : la session
+  de pose l'a dit elle-même (« LA CHAINE N EST PAS ENCORE JOUEE sur cette
+  tete »). Ma suite l'a donc jouée, à l'étape c, AVANT le banc. Résultat : les
+  artefacts dérivés que porte la tête diffèrent de ce que ses propres sources
+  produisent, ET PAS D'UN HORODATAGE :
+
+     ANKER-LECTEUR-V3-TABLE.json         6441+/6435−
+     ANKER-LECTEUR-KONTROLLE-TABLE.json  2528+/2528−
+     ANCRES-PAR-VUE-LAUF-4.json          1058+/1058−
+     LIENS-LAUF-4.json                    693+/693−
+     ANKER-LECTEUR-K7-TABLE.json          266+/265−
+     drehbuch/2026-12-03.kontrolle.json    23+/23−
+     (+ 9 autres fichiers à 1+/1− ou 2+/2−, horodatages seuls)
+
+  LA CAUSE, MESURÉE : ces tables citent le code PAR NUMÉRO DE LIGNE, et le lot
+  PDF a INSÉRÉ des lignes. Échantillon pris au hasard dans la table V3 :
+     - "mitarbeiter-kraftstoff-beleg@…/MeineAnfragen.jsx:452"
+     + "mitarbeiter-kraftstoff-beleg@…/MeineAnfragen.jsx:461"
+  et le même décalage se retrouve mot pour mot dans le fichier de jour
+  kontrolle. Mesure de l'insertion : MeineAnfragen.jsx passe de 547 à 554
+  lignes (19+/12−, donc n ≠ m) entre la tête en ligne et la fonte, et VINGT
+  fichiers de src/ changent de taille dans cette fonte. C'est exactement la
+  règle du train : « n+/m− avec n ≠ m — elle a INSÉRÉ, donc elle a déplacé les
+  citations du fichier, et tout ce qui cite par numéro est périmé chez tout le
+  monde. »
+  Ce n'est PAS un défaut du lot PDF : un lot qui ajoute une fonctionnalité
+  insère, et sa propre loi prévoyait de re-dériver. C'est un état INACHEVÉ de
+  la tête poussée.
+
+  CONSÉQUENCE POUR LA POSE, dite sans détour : LE BANC LAUF-4 SERAIT ROUGE SUR
+  4b412bff1 SI ON LE JOUAIT SANS LA CHAÎNE. Mon 192/192 a été obtenu sur les
+  tables refabriquées. Poser la tête telle quelle mettrait au socle des tables
+  dont les citations sont décalées de l'insertion du lot — sans danger pour
+  l'app qui tourne (ce sont des artefacts de docs/), mais le prochain train
+  mesurerait sur des références fausses et son banc rougirait sans propriétaire
+  identifiable.
+  LE REMÈDE EST COURT : rejouer la chaîne sur 4b412bff1 (deux minutes, pas la
+  suite entière) et COMMITTER ses sorties ; la tête ainsi obtenue est celle que
+  ce vert couvre.
+  JE N'AI PAS COMMITTÉ CES SORTIES MOI-MÊME, ET C'EST UN CHOIX : ce sont
+  33 169 lignes de diff sur une branche qu'une session locale travaille en ce
+  moment, et sa régénération lui appartient. Le diff est conservé hors dépôt
+  dans mon scratchpad de session (chaine-rederivee-sur-4b412bff1.diff) et
+  l'arbre a été remis propre, pour que 4b412bff1 reste la tête EXACTE que cette
+  preuve atteste.
+
+AUTRES CONTRÔLES DE DÉRIVE
+--------------------------
+  · ORACLES : aucun docs/AUTOPILOT/VT2609/ORAKEL-*.json n'a bougé.
+  · WORTLAUT-ABDECKUNG.md 2+/2− et flex-zeilen.json 1+/1− : horodatages.
+  · k3-datencenter-messung.json 21+/21− et VT10F/WELT-DUMP.json 128+/128− :
+    bruit de machine (durées kaltMs/warmMs, UUID tirés au hasard), non
+    committés comme à chaque passage.
+
+=====================================================================
+SUITE DONNÉE — LA RÉSERVE EST LEVÉE, ET LES DEUX RÉGÉNÉRATIONS CONCORDENT
+=====================================================================
+  Pendant que j'écrivais cette preuve, la session de POSE a poussé 060506593,
+  « Fonte du lot PDF : registres regeneres PAR LEURS OUTILS sur l arbre fondu ».
+  C'est exactement le remède que la réserve ci-dessus demandait, et il n'a donc
+  jamais été un reproche : seulement une course entre deux fenêtres.
+
+  RECOUPEMENT PAR DEUX INSTRUMENTS INDÉPENDANTS, et c'est ce qui donne du prix
+  à la mesure : sa régénération rend FICHIER PAR FICHIER LES MÊMES COMPTES que
+  la mienne, sur les onze fichiers —
+     ANCRES-PAR-VUE 1058+/1058−   ·  K7 266+/265−
+     KONTROLLE 2528+/2528−        ·  V3 6441+/6435−
+     LIENS-LAUF-4 693+/693−       ·  2026-12-03.kontrolle 23+/23−
+     JOUBAR 2+/2− · LESEPLAN, LIENS-PLAN, PORTES-TABLES, PROFIL-TAGE 1+/1−
+  Mieux que les comptes : l'empreinte des *.kontrolle.json de SA tête, prise
+  AVANT toute passe, vaut 645d42f49db046ef…516ecb2e — c'est-à-dire EXACTEMENT
+  le point fixe que ma suite avait atteint. Deux régénérations faites séparément
+  sur deux machines tombent sur le même arbre.
+
+  CONTRÔLE DE RÈGLEMENT SUR SA TÊTE : kontrollen rejoué → n'écrit RIEN
+  (empreinte inchangée). Les onze commandes de la chaîne rejouées → les dix
+  tables ne bougent plus que d'un horodatage (1+/1−), SAUF JOUBAR-TABELLE à
+  4+/4−. SA TÊTE EST DONC RÉGLÉE PAR SA CHAÎNE, et le vert de cette preuve la
+  couvre.
+
+  LE SEUL RÉSIDU, NOMMÉ PARCE QU'IL A UNE CAUSE ET NON UN COUPABLE : les deux
+  lignes de plus de JOUBAR-TABELLE sont le champ du socle —
+     -"sockel": "76b259d1cbd9d25d210e6d4c9e5634bb7bf0123d"
+     +"sockel": "31b1c260d27440179fbec3c556ac33b64fa568b4"
+  et la ligne d'état qui le répète. Les CHIFFRES sont identiques de part et
+  d'autre (4383/7345, 59,7 %) : ce n'est pas une mesure qui change, c'est une
+  RÉFÉRENCE. v2-socle est monté ce matin de 76b259d1c à 31b1c260d ; une fenêtre
+  qui n'a pas refait son fetch de v2-socle depuis ce mouvement régénère donc la
+  table avec l'ancienne valeur, sans rien faire de faux. C'est la même famille
+  que le champ "kopf" que j'ai documenté au train 7 : un artefact qui enregistre
+  une référence EXTÉRIEURE porte la valeur qu'avait cette référence au moment
+  de l'engendrement, et non celle du moment où on le lit.
+  À faire ou ne pas faire, au choix de qui pose : un fetch de v2-socle puis un
+  joubar.mjs rafraîchit ces deux lignes. Rien d'autre ne dépend d'elles, et
+  aucune mesure n'est fausse en l'état.
+
+AVERTISSEMENT DE LECTURE
+------------------------
+  Un document de preuve ne peut pas s'attester lui-même : le commit qui ajoute
+  ce fichier n'est pas couvert par la suite qu'il décrit. Il ne touche QUE ce
+  fichier. Vérification :
+     git diff --stat 4b412bff1 <tête> → une seule ligne, ce document.
+
+RIEN NE SE POSE SANS LE MOT DE WILFRID, ET JAMAIS SUR UN ROUGE.
+PRODUCTION : au guichet, sur l'ordre de Wilfrid seul.

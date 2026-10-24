@@ -25,6 +25,9 @@ import { tt } from "../../../i18n.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 import { queryClient } from "../../../data/queryClient.js";
 import { kraftstoffRepository } from "../repository.js";
+// Ordre du 24.10 : la Weg-Toleranz du Vorschlag — même écran de réglages,
+// même `regeln` (VERBRAUCH_REGELN_QK), son propre bloc dans son propre fichier.
+import WegToleranzEinstellung from "./WegToleranzEinstellung.jsx";
 
 export default function KraftstoffEinstellungen({ regeln, drole, schreibRechte, wer, toast }) {
   const darf = darfSchreiben("kraftstoff", drole, schreibRechte);
@@ -68,6 +71,7 @@ export default function KraftstoffEinstellungen({ regeln, drole, schreibRechte, 
         {tt("Die automatische Freigabe geht nie über +100 % der Schätzung hinaus — auch bei einer höheren Toleranz, die nur für die Alarmschwelle gilt.")}
       </div>
       {!darf && <div className="fns">{tt("Nur der Kraftstoff-Manager ändert die Toleranz.")}</div>}
+      <WegToleranzEinstellung regeln={regeln} drole={drole} schreibRechte={schreibRechte} wer={wer} toast={toast} />
     </div>
   );
 }

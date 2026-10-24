@@ -23,7 +23,13 @@ import { adressePruefen, adresseAusText } from "../../../lib/geo.js";
 // AdressenErfassen.jsx (einsatzsteuerung) ; on la COMPOSE, pas on la refait.
 import { AdressVorschlag } from "../../einsatzsteuerung/components/AdressenErfassen.jsx";
 import { schaetzeRoute } from "../km.js";
-import { useKraftstoff, useFahrzeuge, useMeineSchichten } from "../hooks.js";
+import { useKraftstoff, useFahrzeuge, useMeineSchichten, VERBRAUCH_REGELN_QK } from "../hooks.js";
+// ORDRE DE WILFRID (24.10) — la Weg-Toleranz du Vorschlag : une RÈGLE lue au
+// repository (même clé de cache que le Leitstand, aucune seconde autorité),
+// appliquée par le fabricant unique (logic.js#betragVorschlag), jamais en dur.
+import { useQuery } from "@tanstack/react-query";
+import { kraftstoffRepository } from "../repository.js";
+import { wegToleranzWert, wegToleranzHinweis } from "../wegToleranz.js";
 import { useVerbrauchEinstellungen } from "../../fuhrpark/hooks.js";
 // DÉCISION n°11 DE WILFRID (05.09.2026) — l'étape ④ ne se contente plus
 // d'avertir : elle REFUSE un véhicule sans TÜV valable, du même mot et avec
@@ -287,7 +293,12 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
     bus: einst.verbrauchBus != null ? einst.verbrauchBus : (sd && sd.verbrauchBus),
   });
   const preis = (sd && +sd.preis) || 2;
-  const vorschlag = route && route.kmGesamt != null ? betragVorschlag(route.kmGesamt, verbrauch, preis) : null;
+  // Weg-Toleranz (ordre du 24.10) : la règle du module, lue — pas un chiffre
+  // d'écran. Tant qu'elle n'est pas lue : 0, la formule d'hier (un Vorschlag
+  // ne porte jamais une tolérance que l'écran ne peut pas nommer).
+  const regelnQ = useQuery({ queryKey: VERBRAUCH_REGELN_QK, queryFn: () => kraftstoffRepository.verbrauchRegeln() });
+  const wegToleranz = regelnQ.data ? wegToleranzWert(regelnQ.data) : 0;
+  const vorschlag = route && route.kmGesamt != null ? betragVorschlag(route.kmGesamt, verbrauch, preis, wegToleranz) : null;
 
   // ============================================================
   //  DÉCISION n°11 DE WILFRID (05.09.2026) — LE TÜV REFUSE, IL N'AVERTIT PLUS.
@@ -918,6 +929,9 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
             <div className="kf-vt">{tt("Geschätzter Betrag")}</div>
             <div className="kf-vv">{vorschlag != null ? euro(vorschlag) : "—"}</div>
             <div className="kf-vh">💡 {tt("Vorschlag — wird von der Disposition geprüft")}</div>
+            {/* L'écran DIT la tolérance que son chiffre contient (ordre du 24.10). */}
+            {vorschlag != null && wegToleranz > 0 &&
+              <div className="kf-vh">{wegToleranzHinweis(wegToleranz, tt)}</div>}
           </div>
           {/* n°139 : la liste, et le bouton qui NE DISPARAÎT PLUS — c'est sa
               disparition qui rendait le second document impossible. */}

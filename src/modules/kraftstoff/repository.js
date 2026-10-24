@@ -53,7 +53,7 @@ import { rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFeh
 import { belegverlustPruefung } from "./plausibilitaet.js";
 // Clauses 416 et 419 : la porte du motif hors planning (liste fermee, Sonstiges
 // avec un mot) et le seuil de l alerte de la semaine.
-import { motivFehler, VERBRAUCH_SCHWELLE_STANDARD } from "./verbrauchSchaetzung.js";
+import { motivFehler, VERBRAUCH_SCHWELLE_STANDARD } from "./verbrauchSchaetzung.js"; import { WEG_TOLERANZ_STANDARD } from "./wegToleranz.js"; // Weg-Toleranz (ordre du 24.10) : collé, aucune ligne ne bouge
 // DÉCISION n°245 : le §6 que ce fichier cite déjà (« bloquer une demande
 // invalide MÊME SI L'UI EST CONTOURNÉE ») ne couvrait que l'identité du MA.
 // Il couvre désormais aussi la Schicht. Motif complet : data/schichtTor.js.
@@ -1083,6 +1083,11 @@ const kv = {
     const S = norm(await sGet(FUELREQ_KEY, null));
     const r = S.verbrauchRegeln || {};
     return { schwelleProzent: +r.schwelleProzent > 0 ? +r.schwelleProzent : VERBRAUCH_SCHWELLE_STANDARD,
+      // Weg-Toleranz (ordre du 24.10) : % ajouté au TRAJET dans le Vorschlag
+      // (logic.js#betragVorschlag). `== null`, jamais `> 0` : un 0 réglé est
+      // un 0 voulu (la formule d'hier), pas un retour au défaut (S151-7).
+      wegToleranzProzent: r.wegToleranzProzent == null ? WEG_TOLERANZ_STANDARD : +r.wegToleranzProzent,
+      wegToleranzVon: r.wegToleranzVon || null, wegToleranzAm: r.wegToleranzAm || null,
       gesetztVon: r.gesetztVon || null, gesetztAm: r.gesetztAm || null };
   },
 
@@ -1110,7 +1115,9 @@ const kv = {
     // Le second clic trouve le meme seuil deja pose : rien ne s ecrit, et
     // le Verlauf ne porte pas deux fois la meme decision (doctrine K1690).
     if (+alt.schwelleProzent === gerundet) return { ...alt, unveraendert: true };
-    const neu = { schwelleProzent: gerundet, gesetztVon: clean(akteur) || null,
+    // `...alt` : la Weg-Toleranz (champs wegToleranz*) survit à l'écriture du
+    // seuil — deux règles, UN objet, aucune n'efface l'autre.
+    const neu = { ...alt, schwelleProzent: gerundet, gesetztVon: clean(akteur) || null,
       gesetztAm: new Date().toISOString() };
     await sSet(FUELREQ_KEY, { ...S, verbrauchRegeln: neu });
     try { await logEreignis({ domaene: "kraftstoff", aktion: "verbrauch_schwelle_gespeichert",
@@ -1118,6 +1125,42 @@ const kv = {
       vorher: `${String(+alt.schwelleProzent > 0 ? alt.schwelleProzent : VERBRAUCH_SCHWELLE_STANDARD).replace(".", ",")} %`,
       nachher: `${String(neu.schwelleProzent).replace(".", ",")} %`,
       details: { schwelleProzent: neu.schwelleProzent, akteur: neu.gesetztVon } }); } catch (err) { console.warn("[kraftstoff] Verlauf", err); } // best-effort (ln/repository.js:34)
+    return neu;
+  },
+
+  /** ORDRE DE WILFRID (24.10) — la Weg-Toleranz du Vorschlag : % ajouté au
+   *  TRAJET (km) dans km × Verbrauch/100 × Preis (logic.js#betragVorschlag).
+   *  Même porte de droit que le seuil ; 0 est PERMIS (la formule d'hier) ;
+   *  bornes 0–100 % sur la valeur ÉCRITE (leçon S151-7). */
+  async wegToleranzSpeichern({ wegToleranzProzent, akteur = null, rolle = null, schreibRechte = null } = {}) {
+    const rf = entscheidungsRechtFehler(rolle, schreibRechte);
+    if (rf) throw new Error("Kein Schreibrecht „Kraftstoff“ — die Toleranz wurde entzogen");
+    // Une valeur ABSENTE ne s'invente pas en 0 (leçon R15/A7 : « fehlt » ne
+    // tombe pas dans sa propre garde) — Number("") vaudrait 0 en silence.
+    if (wegToleranzProzent == null || String(wegToleranzProzent).trim() === "")
+      throw new Error("Weg-Toleranz muss zwischen 0 und 100 % liegen");
+    const wert = Number(String(wegToleranzProzent).replace(",", "."));
+    const gerundet = Math.round(wert * 10) / 10;
+    if (!Number.isFinite(gerundet) || gerundet < 0 || gerundet > 100)
+      throw new Error("Weg-Toleranz muss zwischen 0 und 100 % liegen");
+    const S = norm(await sGet(FUELREQ_KEY, null));
+    const alt = S.verbrauchRegeln || {};
+    // Second clic sur la même tolérance : rien ne s'écrit, le Verlauf ne
+    // porte pas deux fois la même décision (doctrine K1690).
+    if (alt.wegToleranzProzent != null && +alt.wegToleranzProzent === gerundet)
+      return { ...alt, unveraendert: true };
+    // `...alt` : le seuil d'alerte (schwelleProzent) survit — deux règles,
+    // UN objet, aucune n'efface l'autre.
+    const neu = { ...alt, wegToleranzProzent: gerundet, wegToleranzVon: clean(akteur) || null,
+      wegToleranzAm: new Date().toISOString() };
+    await sSet(FUELREQ_KEY, { ...S, verbrauchRegeln: neu });
+    try { await logEreignis({ domaene: "kraftstoff", aktion: "weg_toleranz_gespeichert",
+      ref: "kraftstoff:verbrauchRegeln",
+      vorher: alt.wegToleranzProzent == null
+        ? `${String(WEG_TOLERANZ_STANDARD).replace(".", ",")} % (Standard)`
+        : `${String(+alt.wegToleranzProzent).replace(".", ",")} %`,
+      nachher: `${String(neu.wegToleranzProzent).replace(".", ",")} %`,
+      details: { wegToleranzProzent: neu.wegToleranzProzent, akteur: neu.wegToleranzVon } }); } catch (err) { console.warn("[kraftstoff] Verlauf", err); } // best-effort (ln/repository.js:34)
     return neu;
   },
 
@@ -2789,6 +2832,9 @@ const _kraftstoffRepositoryRoh = {
   // demandes : la file serialisee le garde comme elles.
   async verbrauchRegeln() { return kv.verbrauchRegeln(); },
   async verbrauchRegelnSpeichern(args) { return kv.verbrauchRegelnSpeichern(args); },
+  // Ordre du 24.10 — la Weg-Toleranz du Vorschlag (même objet verbrauchRegeln,
+  // même file sérialisée, même porte de droit que le seuil).
+  async wegToleranzSpeichern(args) { return kv.wegToleranzSpeichern(args); },
   // `lohnabzuege` reste la DERNIÈRE méthode de cette façade : le détecteur du
   // banc n°158 (⑦/⑩) découpe les corps entre deux `^  async nom(` et attribue
   // donc à la dernière tout ce qui suit l'objet — d'où sa dispense NOMMÉE
