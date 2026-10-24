@@ -1559,6 +1559,33 @@ Ils viennent de ses propres mesures de cette nuit, et chacun a fabriqué un faux
 | **7** | **PRODUCTION**, à l'identique, puis sondes et 4 minutes de garde | 4 services `ACTIVE_HEALTHY`, 0,0 rollback/s |
 | **8** | **MIGRATIONS : AUCUNE** — à vérifier, pas à supposer | `git diff --name-only 31b1c260d <tête fondue> -- supabase/migrations` → vide |
 
+### 10.0 MOT DE WILFRID POUR LA POSE — ce qu'il autorise, et ce qu'il ne remplace pas
+
+**Ses termes, 24.10, en réponse à « la pose attend votre mot et une suite verte sur cette tête
+fondue » — puis sa confirmation, non sollicitée, levant toute ambiguïté sur ce que « va y »
+visait :**
+
+> « va y »
+>
+> « u as mon mot »
+
+**Ce que ce mot DONNE :** l'autorisation de poser la fonte du lot PDF, c'est-à-dire les deux
+exigences des §10.1 ① et ②. Le mot attendu est arrivé ; plus rien n'attend Wilfrid sur ce
+train.
+
+**⛔ Ce que ce mot NE DONNE PAS, et il faut l'écrire parce que c'est la règle de la maison :**
+
+| | |
+|---|---|
+| il ne remplace pas **la chaîne** | les six dérivés de l'étape 3, plus les deux du §10.6 |
+| il ne remplace pas **la suite entière sur CETTE tête** | `4b412bff1` n'a aucun verdict tant qu'elle n'a pas tourné — et **une tête sans suite entière n'a pas de verdict**, c'est le motif même du refus du train 7 (§9.5) |
+| il ne lève pas **« un rouge ne se pose pas »** | un seul rouge arrête la pose, mot ou pas mot. Et un rouge se rejoue SEUL avant d'accuser (§10.3) |
+| il ne couvre pas **A5 en production** | déléguée à la coordination, §10.7 — c'est une écriture de donnée réelle, pas une pose de build |
+
+**L'ordre reste donc exactement celui du §10.4 : chaîne, suite entière à ZÉRO rouge, build,
+staging avec les deux gestes d'écran, production, sondes, quatre minutes de garde.** Le mot de
+Wilfrid déverrouille la dernière porte, il n'en ouvre aucune autre.
+
 ### 10.6 ⚠ LE GESTE QUE MA MARCHE NE DISAIT PAS : DEUX DES HUIT NE SONT PAS RE-DÉRIVÉS À L'ÉTAPE 3
 
 La session de pose a fondu selon le §10.4 et m'a demandé, avant de lancer la chaîne, si ma
