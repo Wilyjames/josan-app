@@ -111,3 +111,35 @@ réponse ; vos messages, eux, m'atteignent.
    diagnose, launch.json), rien à fondre.
 
 Noté pour la suite : un coup de boîte à d2 AVANT toute pose production.
+
+## CONTREFACTUEL « rouge partout dans le train » (24.10, ~13:45) — LE HOTFIX N'EST PAS LA CAUSE
+
+Wilfrid rapporte du rouge partout dans le train, imputé au hotfix. Mesuré au
+lieu de cru, sur une fonte LOCALE propre `71d168f34 (v2-socle) + f57c34cf9
+(hotfix)` — fusion sans AUCUN conflit :
+
+- `scripts/v10/lauf4/kontrollen.mjs` : **EXIT 0** — « 3234 gestes sur 16
+  jours ; 0 faute de schéma ; 0 fichier réécrit ».
+- `scripts/v10/lauf4/liens.mjs` : **EXIT 0** — 2146 liens, **522 portes sur
+  522**. `liens.mjs --plan` : **EXIT 0**.
+- Bancs appariés `t7-unterkunft-sichtbar-am-plan` + `lot7-apres-l-attente` :
+  **21/21 verts** sur la fonte.
+- App.jsx : nombre de lignes IDENTIQUE au socle (vérifié octet) ; les
+  citations `App.jsx:128xx` des registres (seiten-abdeckung, drehbuch…)
+  décrivent les écrans MITARBEITER d'une autre époque de numérotation, pas
+  WhatsAppExport — aucun registre ne cite le bloc remplacé.
+
+DONC : un train qui fond `hotfix-uk-jeton-manuell` EN ENTIER est vert sur
+ces instruments. Trois causes de rouge massif restent, toutes CONNUES et
+sans rapport avec le contenu du hotfix :
+1. **Clone cloud superficiel** → 74 bancs lauf4 rouges « sans que personne
+   y soit pour rien » (journal de la coordination, battement 2).
+2. **L'instrument du gate sweep**, mis en cause par trois lots indépendants
+   (battement 3).
+3. **Une fonte partielle** : prendre le code du hotfix SANS ses deux bancs
+   recalés (t7, S013-4/lot7) rougit ces bancs mécaniquement — la branche se
+   fond EN ENTIER, jamais en cerises.
+
+Question posée à d2 par sa boîte (11:38Z) : tête exacte de la course rouge,
+banc, premières lignes, contrefactuel sans hotfix. Sa course est tombée dans
+un bac à sable SANS dépôt et n'a rien pu mesurer ; la demande reste ouverte.
