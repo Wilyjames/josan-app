@@ -80,8 +80,9 @@ describe("① Le droit de lire les Berichte vit dans la matrice, pas à côté d
     // Q9 : master, chefin et teamleiter ne peuvent pas se le retirer entre eux.
     // Et il entre comme un porteur ORDINAIRE : les trois inamovibles restent
     // les trois memes, et la Geschaeftsfuehrung peut lui retirer ce droit.
+    // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter sort du grise-standard (« rends ce tableau parametrable pour le teamleiter »). `unentziehbar` ne filtre plus `DARF_RECHTE_AENDERN` mais `SCHREIBRECHT_UNENTZIEHBAR` = master + chefin. Clause remplacee 1:1.
     expect([...unentziehbar("berichte_lesen")].sort())
-      .toEqual(["chefin", "master", "teamleiter"]);
+      .toEqual(["chefin", "master"]);
   });
 
   it("la surcharge de la GF est OPPOSABLE : ouvrir le droit à un profil le lui ouvre vraiment", () => {

@@ -440,7 +440,26 @@ const _registerZeigerRoh = {
       });
     } catch { /* la trace réessaiera */ }
     const meldung = await zeigerGlocke(z, { art: "geoeffnet", grund: String(grund).trim(), von });
-    return { id: z.id, geaendert: true, zeiger: z, jetzt: jetzt || null, meldung };
+    // 24.10.2026 · LOT T10 (gate sweep ⑩) — LA QUESTION RETIRÉE DOIT REVENIR.
+    //
+    // Mesuré : BEWEIS-BANC-2026-12-04.jsonl:540, `avis: []`. Le Zeiger joué
+    // naît d'une PROPOSITION (`herkunft: "vorschlag"` → `bestaetigt: false`,
+    // l.356), et `zeigerGlocke` ne sonne — à juste titre — que pour un lien
+    // CONFIRMÉ : « un lien jamais confirmé ne sonne pas : personne ne
+    // s'appuyait dessus » (l.155-158).
+    //
+    // CE QUE PERSONNE N'AVAIT VU. La clôture, elle, retire la question de la
+    // proposition (`vorschlagGlockeZurueck`, l.408) — et sans condition. Une
+    // proposition close puis ROUVERTE redevenait donc « en attente de
+    // confirmation » pendant que sa question avait disparu de la boîte de la
+    // Verwaltung : plus personne ne pouvait la confirmer, parce que plus
+    // personne ne la voyait. Le retrait avait son pendant, la pose non.
+    //
+    // La question se repose donc par la MÊME fabrique et sous le MÊME
+    // identifiant (`dokumentregister_vorschlag:<id>`, l.117) : reposer deux
+    // fois ne sonne qu'une fois (règle 19).
+    const frage = z.bestaetigt ? null : await vorschlagGlocke(z);
+    return { id: z.id, geaendert: true, zeiger: z, jetzt: jetzt || null, meldung, frage };
   },
 
   /**

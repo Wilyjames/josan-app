@@ -214,7 +214,7 @@
      "profil": "projektmanager",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -546,7 +546,7 @@
      "profil": "projektmanager",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -870,7 +870,7 @@
      "profil": "master",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -1964,7 +1964,7 @@
      "konto": "p-vt2609-m01",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -3527,9 +3527,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.alsGelesen (src/modules/chat/repository.js:1124)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.alsGelesen (src/modules/chat/repository.js:1168)",
    "tor": "chatRepository.alsGelesen",
-   "torOrt": "src/modules/chat/repository.js:1124",
+   "torOrt": "src/modules/chat/repository.js:1168",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "michId": "m07",
@@ -3573,7 +3573,7 @@
      "konto": "p-vt2609-m07",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -3590,7 +3590,7 @@
      "porte": "chatRepository.alsGelesen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1427",
+     "zeile": "src/modules/chat/repository.js:1471",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -3598,7 +3598,7 @@
      "porte": "chatRepository.alsGelesen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:393",
+     "zeile": "src/modules/chat/repository.js:397",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -3608,7 +3608,7 @@
      "porte": "chatRepository.alsGelesen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:395",
+     "zeile": "src/modules/chat/repository.js:399",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, chaque message porte déjà la marque (gel.includes(michId)) : aucune écriture, gelesenVon reste sans doublon",
@@ -3688,9 +3688,9 @@
     "konto": "p-vt2609-m02"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.alsGelesen (src/modules/chat/repository.js:1124)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.alsGelesen (src/modules/chat/repository.js:1168)",
    "tor": "chatRepository.alsGelesen",
-   "torOrt": "src/modules/chat/repository.js:1124",
+   "torOrt": "src/modules/chat/repository.js:1168",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "michId": "m07",
@@ -3724,7 +3724,7 @@
      "porte": "chatRepository.alsGelesen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1427",
+     "zeile": "src/modules/chat/repository.js:1471",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -3776,9 +3776,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.alsGelesen (src/modules/chat/repository.js:1124)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.alsGelesen (src/modules/chat/repository.js:1168)",
    "tor": "chatRepository.alsGelesen",
-   "torOrt": "src/modules/chat/repository.js:1124",
+   "torOrt": "src/modules/chat/repository.js:1168",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "michId": "m14",
@@ -3823,7 +3823,7 @@
      "porte": "chatRepository.alsGelesen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:400",
+     "zeile": "src/modules/chat/repository.js:404",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -3869,9 +3869,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtBearbeiten (src/modules/chat/repository.js:1144)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtBearbeiten (src/modules/chat/repository.js:1188)",
    "tor": "chatRepository.nachrichtBearbeiten",
-   "torOrt": "src/modules/chat/repository.js:1144",
+   "torOrt": "src/modules/chat/repository.js:1188",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "nachrichtId": "c-lauf4-k4-m07-01",
@@ -3917,7 +3917,7 @@
      "konto": "p-vt2609-m07",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -3933,7 +3933,7 @@
      "porte": "chatRepository.nachrichtBearbeiten",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1427",
+     "zeile": "src/modules/chat/repository.js:1471",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -3941,7 +3941,7 @@
      "porte": "chatRepository.nachrichtBearbeiten",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:432",
+     "zeile": "src/modules/chat/repository.js:436",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -3951,7 +3951,7 @@
      "porte": "chatRepository.nachrichtBearbeiten",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:425",
+     "zeile": "src/modules/chat/repository.js:429",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée avec le même texte : neuText === alt.text, la porte rend { msg, unveraendert: true } : aucune écriture, aucune seconde ligne de Verlauf",
@@ -3961,7 +3961,7 @@
      "porte": "chatRepository.nachrichtBearbeiten",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:438",
+     "zeile": "src/modules/chat/repository.js:442",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "nachricht_bearbeitet",
@@ -4022,9 +4022,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtBearbeiten (src/modules/chat/repository.js:1144)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtBearbeiten (src/modules/chat/repository.js:1188)",
    "tor": "chatRepository.nachrichtBearbeiten",
-   "torOrt": "src/modules/chat/repository.js:1144",
+   "torOrt": "src/modules/chat/repository.js:1188",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "nachrichtId": "c-lauf4-k4-m07-01",
@@ -4060,7 +4060,7 @@
      "porte": "chatRepository.nachrichtBearbeiten",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1427",
+     "zeile": "src/modules/chat/repository.js:1471",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "nichtMeins",
@@ -4110,9 +4110,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtBearbeiten (src/modules/chat/repository.js:1144)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtBearbeiten (src/modules/chat/repository.js:1188)",
    "tor": "chatRepository.nachrichtBearbeiten",
-   "torOrt": "src/modules/chat/repository.js:1144",
+   "torOrt": "src/modules/chat/repository.js:1188",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "nachrichtId": "c-lauf4-k4-m07-02",
@@ -4159,7 +4159,7 @@
      "porte": "chatRepository.nachrichtBearbeiten",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:437",
+     "zeile": "src/modules/chat/repository.js:441",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -4205,9 +4205,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.senden (src/modules/chat/repository.js:929)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.senden (src/modules/chat/repository.js:942)",
    "tor": "chatRepository.senden",
-   "torOrt": "src/modules/chat/repository.js:929",
+   "torOrt": "src/modules/chat/repository.js:942",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "msg": {
@@ -4295,7 +4295,7 @@
      "porte": "chatRepository.senden",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1427",
+     "zeile": "src/modules/chat/repository.js:1471",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -4303,7 +4303,7 @@
      "porte": "chatRepository.senden",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:964",
+     "zeile": "src/modules/chat/repository.js:1008",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -4313,7 +4313,7 @@
      "porte": "chatRepository.senden",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1199",
+     "zeile": "src/modules/chat/repository.js:1243",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "nachricht_gesendet",
@@ -4323,7 +4323,7 @@
      "porte": "chatRepository.senden",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:900",
+     "zeile": "src/modules/chat/repository.js:913",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -4389,9 +4389,9 @@
     "konto": "p-vt2609-m02"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.senden (src/modules/chat/repository.js:929)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.senden (src/modules/chat/repository.js:942)",
    "tor": "chatRepository.senden",
-   "torOrt": "src/modules/chat/repository.js:929",
+   "torOrt": "src/modules/chat/repository.js:942",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "msg": {
@@ -4434,7 +4434,7 @@
      "porte": "chatRepository.senden",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1427",
+     "zeile": "src/modules/chat/repository.js:1471",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -4486,9 +4486,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.senden (src/modules/chat/repository.js:929)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.senden (src/modules/chat/repository.js:942)",
    "tor": "chatRepository.senden",
-   "torOrt": "src/modules/chat/repository.js:929",
+   "torOrt": "src/modules/chat/repository.js:942",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "msg": {
@@ -4542,7 +4542,7 @@
      "porte": "chatRepository.senden",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1198",
+     "zeile": "src/modules/chat/repository.js:1242",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -4693,7 +4693,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -4988,7 +4988,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -5298,7 +5298,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -5597,7 +5597,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -5879,7 +5879,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -6188,7 +6188,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -6489,7 +6489,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -6828,7 +6828,7 @@
      "profil": "lohn",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -7184,7 +7184,7 @@
      "profil": "master",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -7500,7 +7500,7 @@
      "profil": "master",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -8320,7 +8320,7 @@
      "profil": "teamleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -8664,7 +8664,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -8998,7 +8998,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -10935,7 +10935,7 @@
      "profil": "fuhrpark",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -11656,7 +11656,7 @@
      "profil": "fuhrpark",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -14929,7 +14929,7 @@
      "profil": "kraftstoff",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -16080,7 +16080,7 @@
      "profil": "teamleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -16417,7 +16417,7 @@
      "profil": "teamleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -16759,7 +16759,7 @@
      "profil": "teamleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -19755,7 +19755,7 @@
      "profil": "lohn",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -20099,7 +20099,7 @@
      "profil": "lohn",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -22184,9 +22184,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungBuchen (src/modules/material/repository.js:2705)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungBuchen (src/modules/material/repository.js:2727)",
    "tor": "materialRepository.bewegungBuchen",
-   "torOrt": "src/modules/material/repository.js:2705",
+   "torOrt": "src/modules/material/repository.js:2727",
    "eingabe": {
     "artikelId": "vt2609-art-absperr",
     "typ": "ausgabe",
@@ -22271,9 +22271,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungBuchen (src/modules/material/repository.js:2705)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungBuchen (src/modules/material/repository.js:2727)",
    "tor": "materialRepository.bewegungBuchen",
-   "torOrt": "src/modules/material/repository.js:2705",
+   "torOrt": "src/modules/material/repository.js:2727",
    "eingabe": {
     "artikelId": "vt2609-art-absperr",
     "typ": "ausgabe",
@@ -22340,7 +22340,7 @@
      "porte": "materialRepository.bewegungBuchen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2779",
+     "zeile": "src/modules/material/repository.js:2801",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -22425,23 +22425,23 @@
    ]
   },
   {
-   "id": "2026-11-26|statistiker|falscher-akteur|materialRepository.bewegungBuchen#kontrolle",
+   "id": "2026-11-26|teamleiter|falscher-akteur|materialRepository.bewegungBuchen#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T19:39",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungBuchen (src/modules/material/repository.js:2705)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungBuchen (src/modules/material/repository.js:2727)",
    "tor": "materialRepository.bewegungBuchen",
-   "torOrt": "src/modules/material/repository.js:2705",
+   "torOrt": "src/modules/material/repository.js:2727",
    "eingabe": {
     "artikelId": "vt2609-art-absperr",
     "typ": "ausgabe",
     "baustelle": "VT2609-B01 Frankfurt",
     "menge": 3,
-    "wer": "Jonas Reuter",
+    "wer": "Marco Lenz",
     "empfaenger": "Camille Perrin",
     "empfaengerId": "m03",
     "empfaengerGeplant": true,
@@ -22458,12 +22458,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "teamleiter",
      "schirm": "matverfolgung",
      "anker": "material-ausgeben-direkt",
      "ort": "Material-QR › Artikel › Ausgeben (Ausgabe par QR)"
@@ -22477,12 +22477,12 @@
      "porte": "materialRepository.bewegungBuchen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2779",
+     "zeile": "src/modules/material/repository.js:2801",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "material"
     }
    ],
@@ -22496,7 +22496,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente materialRepository.bewegungBuchen : refus, l'action est absente de son écran",
+   "text": "Marco Lenz (sans le droit) tente materialRepository.bewegungBuchen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "matverfolgung",
     "anker": [
@@ -22517,7 +22517,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "teamleiter"
      }
     }
    }
@@ -22531,9 +22531,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungBuchen (src/modules/material/repository.js:2705)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungBuchen (src/modules/material/repository.js:2727)",
    "tor": "materialRepository.bewegungBuchen",
-   "torOrt": "src/modules/material/repository.js:2705",
+   "torOrt": "src/modules/material/repository.js:2727",
    "eingabe": {
     "artikelId": "vt2609-art-absperr",
     "typ": "ausgabe",
@@ -22636,9 +22636,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.fehlschlagVerbuchen (src/modules/material/repository.js:2737)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.fehlschlagVerbuchen (src/modules/material/repository.js:2759)",
    "tor": "materialRepository.fehlschlagVerbuchen",
-   "torOrt": "src/modules/material/repository.js:2737",
+   "torOrt": "src/modules/material/repository.js:2759",
    "eingabe": {
     "id": "{id de l'Ausgabe a12 : 4 × VT2609 Warnmittel → VT2609-B05 Darmstadt, M02, 26.11}",
     "wer": "Tim Reuter",
@@ -22711,9 +22711,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.fehlschlagVerbuchen (src/modules/material/repository.js:2737)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.fehlschlagVerbuchen (src/modules/material/repository.js:2759)",
    "tor": "materialRepository.fehlschlagVerbuchen",
-   "torOrt": "src/modules/material/repository.js:2737",
+   "torOrt": "src/modules/material/repository.js:2759",
    "eingabe": {
     "id": "{id de l'Ausgabe a12 : 4 × VT2609 Warnmittel → VT2609-B05 Darmstadt, M02, 26.11}",
     "wer": "Tim Reuter",
@@ -22772,7 +22772,7 @@
      "porte": "materialRepository.fehlschlagVerbuchen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2779",
+     "zeile": "src/modules/material/repository.js:2801",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -22848,20 +22848,20 @@
    ]
   },
   {
-   "id": "2026-11-26|statistiker|falscher-akteur|materialRepository.fehlschlagVerbuchen#kontrolle",
+   "id": "2026-11-26|teamleiter|falscher-akteur|materialRepository.fehlschlagVerbuchen#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T19:41",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.fehlschlagVerbuchen (src/modules/material/repository.js:2737)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.fehlschlagVerbuchen (src/modules/material/repository.js:2759)",
    "tor": "materialRepository.fehlschlagVerbuchen",
-   "torOrt": "src/modules/material/repository.js:2737",
+   "torOrt": "src/modules/material/repository.js:2759",
    "eingabe": {
     "id": "{id de l'Ausgabe a12 : 4 × VT2609 Warnmittel → VT2609-B05 Darmstadt, M02, 26.11}",
-    "wer": "Jonas Reuter",
+    "wer": "Marco Lenz",
     "grund": "LAUF 4, essai : la remise n'est jamais arrivée sur le chantier",
     "basis": {
      "art": "rest",
@@ -22874,12 +22874,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "teamleiter",
      "schirm": "matverfolgung",
      "anker": "material-nicht-angekommen",
      "ort": "QR-Verfolgung › Journal › ⚠ Nicht angekommen (Fehlschlag)"
@@ -22893,12 +22893,12 @@
      "porte": "materialRepository.fehlschlagVerbuchen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2779",
+     "zeile": "src/modules/material/repository.js:2801",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "material"
     }
    ],
@@ -22912,7 +22912,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente materialRepository.fehlschlagVerbuchen : refus, l'action est absente de son écran",
+   "text": "Marco Lenz (sans le droit) tente materialRepository.fehlschlagVerbuchen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "matverfolgung",
     "ankerVorschlag": [
@@ -22929,7 +22929,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "teamleiter"
      }
     }
    }
@@ -22943,9 +22943,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.fehlschlagVerbuchen (src/modules/material/repository.js:2737)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.fehlschlagVerbuchen (src/modules/material/repository.js:2759)",
    "tor": "materialRepository.fehlschlagVerbuchen",
-   "torOrt": "src/modules/material/repository.js:2737",
+   "torOrt": "src/modules/material/repository.js:2759",
    "eingabe": {
     "id": "{id de l'Ausgabe a12}",
     "wer": "System (automatisch)",
@@ -23037,9 +23037,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.nichtErhaltenMelden (src/modules/material/repository.js:2718)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.nichtErhaltenMelden (src/modules/material/repository.js:2740)",
    "tor": "materialRepository.nichtErhaltenMelden",
-   "torOrt": "src/modules/material/repository.js:2718",
+   "torOrt": "src/modules/material/repository.js:2740",
    "eingabe": {
     "weekTag": "23.11-29.11.26",
     "block": 0,
@@ -23107,7 +23107,7 @@
      "porte": "materialRepository.nichtErhaltenMelden",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2779",
+     "zeile": "src/modules/material/repository.js:2801",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -23195,9 +23195,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.nichtErhaltenMelden (src/modules/material/repository.js:2718)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.nichtErhaltenMelden (src/modules/material/repository.js:2740)",
    "tor": "materialRepository.nichtErhaltenMelden",
-   "torOrt": "src/modules/material/repository.js:2718",
+   "torOrt": "src/modules/material/repository.js:2740",
    "eingabe": {
     "weekTag": "23.11-29.11.26",
     "block": 0,
@@ -23240,7 +23240,7 @@
      "porte": "materialRepository.nichtErhaltenMelden",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2779",
+     "zeile": "src/modules/material/repository.js:2801",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
@@ -23287,9 +23287,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.nichtErhaltenMelden (src/modules/material/repository.js:2718)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.nichtErhaltenMelden (src/modules/material/repository.js:2740)",
    "tor": "materialRepository.nichtErhaltenMelden",
-   "torOrt": "src/modules/material/repository.js:2718",
+   "torOrt": "src/modules/material/repository.js:2740",
    "eingabe": {
     "weekTag": "23.11-29.11.26",
     "block": 0,
@@ -23386,9 +23386,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.qrEinzelKategorieSetzen (src/modules/material/repository.js:2740)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.qrEinzelKategorieSetzen (src/modules/material/repository.js:2762)",
    "tor": "materialRepository.qrEinzelKategorieSetzen",
-   "torOrt": "src/modules/material/repository.js:2740",
+   "torOrt": "src/modules/material/repository.js:2762",
    "eingabe": {
     "kategorie": "werkzeug",
     "aktiv": true,
@@ -23428,15 +23428,15 @@
      "profil": "gf",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
     "GOOD ACTOR",
+    "DOUBLE CLICK",
     "IDEMPOTENCE",
     "AUDIT",
     "MISSING REASON",
-    "DOUBLE CLICK",
     "NOTIFICATION",
     "RÜCKWEG"
    ],
@@ -23445,15 +23445,24 @@
      "porte": "materialRepository.qrEinzelKategorieSetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2779",
+     "zeile": "src/modules/material/repository.js:2801",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
     {
      "porte": "materialRepository.qrEinzelKategorieSetzen",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "gruen",
+     "zeile": "src/modules/material/repository.js:1776",
+     "erwartung": "deux appels en vol : une seule écriture",
+     "ergebnis": "ok",
+     "attenduFehlt": "doppel"
+    },
+    {
+     "porte": "materialRepository.qrEinzelKategorieSetzen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1766",
+     "zeile": "src/modules/material/repository.js:1788",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "la porte POSE une valeur ([kategorie]: !!aktiv), elle n'empile rien : répéter le geste ne change pas le réglage ; la ligne de Verlauf est écrite et porte details.unveraendert",
@@ -23463,7 +23472,7 @@
      "porte": "materialRepository.qrEinzelKategorieSetzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1776",
+     "zeile": "src/modules/material/repository.js:1798",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "qr_einzel_kategorie_gesetzt",
@@ -23477,15 +23486,6 @@
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "ok",
      "erwartung": "G0 : poser un réglage ne défait rien et n'exige aucun motif ; l'interrupteur sans motif passe"
-    },
-    {
-     "porte": "materialRepository.qrEinzelKategorieSetzen",
-     "kontrolle": "DOUBLE CLICK",
-     "stand": "ohne",
-     "grund": "D2",
-     "bedeutung": "Das Tor SETZT einen Wert (es häuft nichts an) und BENENNT den zweiten Klick, statt ihn zu verschlucken: es vergleicht mit dem Zustand davor und schreibt „unveraendert“ mit (Hausregel K1690 — benannt, nicht aus der Erzählung gestrichen)",
-     "ergebnis": "ok",
-     "erwartung": "D2 : la porte SET une valeur et nomme le second clic au lieu de l'avaler : même catégorie, même valeur, la ligne qr_einzel_kategorie_gesetzt est écrite avec details.unveraendert = true, le réglage reste identique"
     },
     {
      "porte": "materialRepository.qrEinzelKategorieSetzen",
@@ -23508,10 +23508,10 @@
    ],
    "deckt": [
     "kontrolle:materialRepository.qrEinzelKategorieSetzen|GOOD ACTOR",
+    "kontrolle:materialRepository.qrEinzelKategorieSetzen|DOUBLE CLICK",
     "kontrolle:materialRepository.qrEinzelKategorieSetzen|IDEMPOTENCE",
     "kontrolle:materialRepository.qrEinzelKategorieSetzen|AUDIT",
     "kontrolle:materialRepository.qrEinzelKategorieSetzen|MISSING REASON",
-    "kontrolle:materialRepository.qrEinzelKategorieSetzen|DOUBLE CLICK",
     "kontrolle:materialRepository.qrEinzelKategorieSetzen|NOTIFICATION",
     "kontrolle:materialRepository.qrEinzelKategorieSetzen|RÜCKWEG",
     "tor:materialRepository.qrEinzelKategorieSetzen"
@@ -23535,21 +23535,21 @@
    ]
   },
   {
-   "id": "2026-11-26|statistiker|falscher-akteur|materialRepository.qrEinzelKategorieSetzen#kontrolle",
+   "id": "2026-11-26|teamleiter|falscher-akteur|materialRepository.qrEinzelKategorieSetzen#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T19:44",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.qrEinzelKategorieSetzen (src/modules/material/repository.js:2740)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.qrEinzelKategorieSetzen (src/modules/material/repository.js:2762)",
    "tor": "materialRepository.qrEinzelKategorieSetzen",
-   "torOrt": "src/modules/material/repository.js:2740",
+   "torOrt": "src/modules/material/repository.js:2762",
    "eingabe": {
     "kategorie": "werkzeug",
     "aktiv": true,
-    "wer": "Jonas Reuter",
+    "wer": "Marco Lenz",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -23561,12 +23561,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "teamleiter",
      "schirm": "matverfolgung",
      "anker": "material-etiketten-qr-einzel",
      "ort": "QR-Verfolgung › Artikel › Individuelle QR-Codes je Kategorie (Administrator)"
@@ -23580,12 +23580,12 @@
      "porte": "materialRepository.qrEinzelKategorieSetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2779",
+     "zeile": "src/modules/material/repository.js:2801",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "material"
     }
    ],
@@ -23599,7 +23599,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente materialRepository.qrEinzelKategorieSetzen : refus, l'action est absente de son écran",
+   "text": "Marco Lenz (sans le droit) tente materialRepository.qrEinzelKategorieSetzen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "matverfolgung",
     "anker": [
@@ -23616,27 +23616,27 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "teamleiter"
      }
     }
    }
   },
   {
-   "id": "2026-11-26|teamleiter|veraltet|materialRepository.qrEinzelKategorieSetzen#kontrolle",
+   "id": "2026-11-26|einsatzleiter|veraltet|materialRepository.qrEinzelKategorieSetzen#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T19:45",
    "akteur": {
-    "profil": "teamleiter",
-    "konto": "p-rolle-teamleiter"
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.qrEinzelKategorieSetzen (src/modules/material/repository.js:2740)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.qrEinzelKategorieSetzen (src/modules/material/repository.js:2762)",
    "tor": "materialRepository.qrEinzelKategorieSetzen",
-   "torOrt": "src/modules/material/repository.js:2740",
+   "torOrt": "src/modules/material/repository.js:2762",
    "eingabe": {
     "kategorie": "atws",
     "aktiv": true,
-    "wer": "Marco Lenz",
+    "wer": "Marek Wolf",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-26|gf|passage|materialRepository.qrEinzelKategorieSetzen#kontrolle"
     }
@@ -23648,7 +23648,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/material/repository.js:1769"
+      "clefQuelle": "src/modules/material/repository.js:1791"
      },
      {
       "was": "état final",
@@ -23664,7 +23664,7 @@
      "ort": "QR-Verfolgung › Artikel › Individuelle QR-Codes je Kategorie (Administrator)"
     },
     {
-     "profil": "teamleiter",
+     "profil": "einsatzleiter",
      "schirm": "matverfolgung",
      "anker": "material-etiketten-qr-einzel",
      "ort": "QR-Verfolgung › Artikel › Individuelle QR-Codes je Kategorie (Administrator)"
@@ -23678,14 +23678,14 @@
      "porte": "materialRepository.qrEinzelKategorieSetzen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:1769",
+     "zeile": "src/modules/material/repository.js:1791",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:1769"
+      "clefQuelle": "src/modules/material/repository.js:1791"
      },
      "endzustand": "les deux catégories (werkzeug et atws) sont suivies pièce par pièce ; la seconde écriture, rejouée sur l'état frais, relit le réglage du premier appel et y ajoute le sien"
     }
@@ -23700,7 +23700,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marco Lenz, second onglet ouvert avant le passage, écrit materialRepository.qrEinzelKategorieSetzen depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Marek Wolf, second onglet ouvert avant le passage, écrit materialRepository.qrEinzelKategorieSetzen depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "matverfolgung",
     "anker": [
@@ -23724,9 +23724,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.uebersicht (src/modules/material/repository.js:2699)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.uebersicht (src/modules/material/repository.js:2721)",
    "tor": "materialRepository.uebersicht",
-   "torOrt": "src/modules/material/repository.js:2699",
+   "torOrt": "src/modules/material/repository.js:2721",
    "eingabe": {
     "rolle": "material",
     "schreibRechte": null,
@@ -23765,7 +23765,7 @@
      "profil": "material",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -23873,9 +23873,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.uebersicht (src/modules/material/repository.js:2699)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.uebersicht (src/modules/material/repository.js:2721)",
    "tor": "materialRepository.uebersicht",
-   "torOrt": "src/modules/material/repository.js:2699",
+   "torOrt": "src/modules/material/repository.js:2721",
    "eingabe": {
     "rolle": "qm",
     "schreibRechte": null,
@@ -23953,9 +23953,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.uebersicht (src/modules/material/repository.js:2699)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.uebersicht (src/modules/material/repository.js:2721)",
    "tor": "materialRepository.uebersicht",
-   "torOrt": "src/modules/material/repository.js:2699",
+   "torOrt": "src/modules/material/repository.js:2721",
    "eingabe": {
     "rolle": "chefin",
     "schreibRechte": null,
@@ -24040,9 +24040,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchsartSetzen (src/modules/material/repository.js:2723)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchsartSetzen (src/modules/material/repository.js:2745)",
    "tor": "materialRepository.verbrauchsartSetzen",
-   "torOrt": "src/modules/material/repository.js:2723",
+   "torOrt": "src/modules/material/repository.js:2745",
    "eingabe": {
     "id": "vt2609-art-verbrauch",
     "verbrauchsart": "verbrauchbar",
@@ -24112,9 +24112,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchsartSetzen (src/modules/material/repository.js:2723)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchsartSetzen (src/modules/material/repository.js:2745)",
    "tor": "materialRepository.verbrauchsartSetzen",
-   "torOrt": "src/modules/material/repository.js:2723",
+   "torOrt": "src/modules/material/repository.js:2745",
    "eingabe": {
     "id": "vt2609-art-verbrauch",
     "verbrauchsart": "verbrauchbar",
@@ -24161,7 +24161,7 @@
      "profil": "material",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -24177,7 +24177,7 @@
      "porte": "materialRepository.verbrauchsartSetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2779",
+     "zeile": "src/modules/material/repository.js:2801",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -24263,9 +24263,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchsartSetzen (src/modules/material/repository.js:2723)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchsartSetzen (src/modules/material/repository.js:2745)",
    "tor": "materialRepository.verbrauchsartSetzen",
-   "torOrt": "src/modules/material/repository.js:2723",
+   "torOrt": "src/modules/material/repository.js:2745",
    "eingabe": {
     "id": "vt2609-art-verbrauch",
     "verbrauchsart": "verbrauchbar",
@@ -24303,7 +24303,7 @@
      "porte": "materialRepository.verbrauchsartSetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2779",
+     "zeile": "src/modules/material/repository.js:2801",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Material“ nicht schreiben",
@@ -24347,9 +24347,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchsartSetzen (src/modules/material/repository.js:2723)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchsartSetzen (src/modules/material/repository.js:2745)",
    "tor": "materialRepository.verbrauchsartSetzen",
-   "torOrt": "src/modules/material/repository.js:2723",
+   "torOrt": "src/modules/material/repository.js:2745",
    "eingabe": {
     "id": "vt2609-art-verbrauch",
     "verbrauchsart": "dauerhaft",
@@ -24438,9 +24438,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verlustBuchen (src/modules/material/repository.js:2765)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verlustBuchen (src/modules/material/repository.js:2787)",
    "tor": "materialRepository.verlustBuchen",
-   "torOrt": "src/modules/material/repository.js:2765",
+   "torOrt": "src/modules/material/repository.js:2787",
    "eingabe": {
     "artikelId": "vt2609-art-funk",
     "art": "verlust",
@@ -24482,7 +24482,7 @@
      "porte": "materialRepository.verlustBuchen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2448",
+     "zeile": "src/modules/material/repository.js:2470",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",
@@ -24521,9 +24521,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verlustBuchen (src/modules/material/repository.js:2765)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verlustBuchen (src/modules/material/repository.js:2787)",
    "tor": "materialRepository.verlustBuchen",
-   "torOrt": "src/modules/material/repository.js:2765",
+   "torOrt": "src/modules/material/repository.js:2787",
    "eingabe": {
     "artikelId": "vt2609-art-funk",
     "art": "verlust",
@@ -24574,7 +24574,7 @@
      "profil": "material",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -24589,7 +24589,7 @@
      "porte": "materialRepository.verlustBuchen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2779",
+     "zeile": "src/modules/material/repository.js:2801",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -24597,7 +24597,7 @@
      "porte": "materialRepository.verlustBuchen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2447",
+     "zeile": "src/modules/material/repository.js:2469",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -24612,7 +24612,7 @@
      "porte": "materialRepository.verlustBuchen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2445",
+     "zeile": "src/modules/material/repository.js:2467",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "la porte plafonne à ce qui est dehors sur la Baustelle : la répétition d'un Verlust total est refusée, jamais deux fois le même trou",
@@ -24622,7 +24622,7 @@
      "porte": "materialRepository.verlustBuchen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2512",
+     "zeile": "src/modules/material/repository.js:2534",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "material_verlust",
@@ -24669,27 +24669,27 @@
    ]
   },
   {
-   "id": "2026-11-26|statistiker|falscher-akteur|materialRepository.verlustBuchen#kontrolle",
+   "id": "2026-11-26|teamleiter|falscher-akteur|materialRepository.verlustBuchen#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T19:50",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verlustBuchen (src/modules/material/repository.js:2765)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verlustBuchen (src/modules/material/repository.js:2787)",
    "tor": "materialRepository.verlustBuchen",
-   "torOrt": "src/modules/material/repository.js:2765",
+   "torOrt": "src/modules/material/repository.js:2787",
    "eingabe": {
     "artikelId": "vt2609-art-funk",
     "art": "verlust",
     "baustelle": "VT2609-B04 Saarbrücken",
     "menge": 4,
     "grund": "LAUF 4, essai : quatre Funkgeräte auf der Strecke verloren",
-    "wer": "Jonas Reuter",
+    "wer": "Marco Lenz",
     "empfaenger": "Piotr Zieliński",
     "empfaengerId": "m13",
-    "rolle": "statistiker",
+    "rolle": "teamleiter",
     "schreibRechte": null,
     "basis": {
      "art": "rest",
@@ -24702,12 +24702,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "teamleiter",
      "schirm": "matverfolgung",
      "anker": "material-verlust-melden",
      "ort": "QR-Verfolgung › Journal › ✖ Verlust / 💥 Schaden"
@@ -24721,12 +24721,12 @@
      "porte": "materialRepository.verlustBuchen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2779",
+     "zeile": "src/modules/material/repository.js:2801",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "material"
     }
    ],
@@ -24740,7 +24740,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente materialRepository.verlustBuchen : refus, l'action est absente de son écran",
+   "text": "Marco Lenz (sans le droit) tente materialRepository.verlustBuchen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "matverfolgung",
     "anker": [
@@ -24758,7 +24758,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "teamleiter"
      }
     }
    }
@@ -24772,9 +24772,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verlustBuchen (src/modules/material/repository.js:2765)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verlustBuchen (src/modules/material/repository.js:2787)",
    "tor": "materialRepository.verlustBuchen",
-   "torOrt": "src/modules/material/repository.js:2765",
+   "torOrt": "src/modules/material/repository.js:2787",
    "eingabe": {
     "artikelId": "vt2609-art-atws",
     "art": "schaden",
@@ -24797,7 +24797,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/material/repository.js:2509"
+      "clefQuelle": "src/modules/material/repository.js:2531"
      },
      {
       "was": "état final",
@@ -24827,14 +24827,14 @@
      "porte": "materialRepository.verlustBuchen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2509",
+     "zeile": "src/modules/material/repository.js:2531",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:2509"
+      "clefQuelle": "src/modules/material/repository.js:2531"
      },
      "endzustand": "le Verlust et le Schaden sont tous deux au registre ; la seconde écriture, rejouée sur l'état frais, relit l'inventaire et les mouvements du premier appel et y ajoute le sien"
     }
@@ -24910,7 +24910,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -25524,7 +25524,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -25871,7 +25871,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -26997,7 +26997,8 @@
      "profil": "projektmanager",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "wert": null,
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -27784,7 +27785,7 @@
      "profil": "master",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -28537,9 +28538,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.eigeneKostenSpeichern (src/modules/statistik/repository.js:881)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.eigeneKostenSpeichern (src/modules/statistik/repository.js:912)",
    "tor": "statistikRepository.eigeneKostenSpeichern",
-   "torOrt": "src/modules/statistik/repository.js:881",
+   "torOrt": "src/modules/statistik/repository.js:912",
    "eingabe": {
     "id": "st-eigen-fremdleistung-2611-01",
     "kategorie": "fremdleistung",
@@ -28610,9 +28611,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.eigeneKostenSpeichern (src/modules/statistik/repository.js:881)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.eigeneKostenSpeichern (src/modules/statistik/repository.js:912)",
    "tor": "statistikRepository.eigeneKostenSpeichern",
-   "torOrt": "src/modules/statistik/repository.js:881",
+   "torOrt": "src/modules/statistik/repository.js:912",
    "eingabe": {
     "kategorie": "fremdleistung",
     "bezeichnung": "Fremdleistung Gleissicherung B03",
@@ -28663,7 +28664,7 @@
      "profil": "statistiker",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -28678,7 +28679,7 @@
      "porte": "statistikRepository.eigeneKostenSpeichern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:942",
+     "zeile": "src/modules/statistik/repository.js:973",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -28686,7 +28687,7 @@
      "porte": "statistikRepository.eigeneKostenSpeichern",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:883",
+     "zeile": "src/modules/statistik/repository.js:914",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -28696,7 +28697,7 @@
      "porte": "statistikRepository.eigeneKostenSpeichern",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:561",
+     "zeile": "src/modules/statistik/repository.js:592",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "répéter la même correction (même id, mêmes champs) réécrit la même position (neu = {...alt, ...felder}) et ajoute une ligne « eigene_kosten_geaendert » supplémentaire, mais aucune accumulation de montant : la position porte toujours la même valeur finale",
@@ -28706,7 +28707,7 @@
      "porte": "statistikRepository.eigeneKostenSpeichern",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:630",
+     "zeile": "src/modules/statistik/repository.js:661",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "eigene_kosten_erfasst",
@@ -28761,9 +28762,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.eigeneKostenSpeichern (src/modules/statistik/repository.js:881)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.eigeneKostenSpeichern (src/modules/statistik/repository.js:912)",
    "tor": "statistikRepository.eigeneKostenSpeichern",
-   "torOrt": "src/modules/statistik/repository.js:881",
+   "torOrt": "src/modules/statistik/repository.js:912",
    "eingabe": {
     "kategorie": "fremdleistung",
     "bezeichnung": "Fremdleistung Gleissicherung B03",
@@ -28805,7 +28806,7 @@
      "porte": "statistikRepository.eigeneKostenSpeichern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:942",
+     "zeile": "src/modules/statistik/repository.js:973",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -28856,9 +28857,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.eigeneKostenSpeichern (src/modules/statistik/repository.js:881)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.eigeneKostenSpeichern (src/modules/statistik/repository.js:912)",
    "tor": "statistikRepository.eigeneKostenSpeichern",
-   "torOrt": "src/modules/statistik/repository.js:881",
+   "torOrt": "src/modules/statistik/repository.js:912",
    "eingabe": {
     "id": "st-eigen-fremdleistung-2611-01",
     "kategorie": "fremdleistung",
@@ -28881,7 +28882,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:statistik",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/statistik/repository.js:626"
+      "clefQuelle": "src/modules/statistik/repository.js:657"
      },
      {
       "was": "état final",
@@ -28911,14 +28912,14 @@
      "porte": "statistikRepository.eigeneKostenSpeichern",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:626",
+     "zeile": "src/modules/statistik/repository.js:657",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:statistik",
-      "clefQuelle": "src/modules/statistik/repository.js:626"
+      "clefQuelle": "src/modules/statistik/repository.js:657"
      },
      "endzustand": "la position porte le second montant (520 €, par la GF), avec sa propre ligne de Verlauf « eigene_kosten_geaendert » ; la première écriture (480 €, par Jonas) reste visible dans le Verlauf, rien n'est perdu en silence, seule la valeur courante change"
     }
@@ -29002,7 +29003,7 @@
      "profil": "statistiker",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -30359,7 +30360,7 @@
      "profil": "verwaltung",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -30681,7 +30682,7 @@
      "profil": "verwaltung",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -30968,7 +30969,7 @@
      "profil": "verwaltung",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -31300,7 +31301,7 @@
      "profil": "verwaltung",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -31752,12 +31753,12 @@
    ]
   },
   {
-   "id": "2026-11-26|qm|falscher-akteur|verwaltungRepository.einsatzFreigabeAnfordern#kontrolle",
+   "id": "2026-11-26|teamleiter|falscher-akteur|verwaltungRepository.einsatzFreigabeAnfordern#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T20:22",
    "akteur": {
-    "profil": "qm",
-    "konto": "p-rolle-qm"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verwaltungRepository.einsatzFreigabeAnfordern (src/modules/verwaltung/repository.js:3491)",
@@ -31787,12 +31788,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Abwesenheiten“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Abwesenheiten“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "qm",
+     "profil": "teamleiter",
      "schirm": "antr",
      "anker": "teamleiter-antrag-urlaub",
      "ort": "Anträge › Urlaub genehmigen (la demande de libération part toute seule, sans bouton propre)"
@@ -31809,7 +31810,7 @@
      "zeile": "src/modules/verwaltung/repository.js:3561",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Abwesenheiten“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Abwesenheiten“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
      "sieht": true,
      "bereich": "abwesenheit"
@@ -31825,7 +31826,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Qualitätsmanagement (sans le droit) tente verwaltungRepository.einsatzFreigabeAnfordern : refus, l'action est visible et refusée",
+   "text": "Marco Lenz (sans le droit) tente verwaltungRepository.einsatzFreigabeAnfordern : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "antr",
     "anker": [
@@ -31842,7 +31843,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "qm"
+      "profil": "teamleiter"
      }
     }
    }
@@ -32011,7 +32012,7 @@
      "profil": "verwaltung",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -32358,7 +32359,7 @@
      "profil": "verwaltung",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -32694,7 +32695,7 @@
      "profil": "verwaltung",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -33026,7 +33027,7 @@
      "profil": "verwaltung",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -33348,7 +33349,7 @@
      "profil": "verwaltung",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -33652,7 +33653,7 @@
      "profil": "verwaltung",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -33984,7 +33985,7 @@
      "profil": "verwaltung",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -34309,7 +34310,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -34671,7 +34672,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -35461,7 +35462,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -38429,7 +38430,7 @@
    ]
   },
   {
-   "id": "2026-11-26|master|rechte-entzug|sakra|lnb#kontrolle",
+   "id": "2026-11-26|master|rechte-entzug|sakra|teamleiter#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T20:58",
    "akteur": {
@@ -38442,9 +38443,9 @@
    "torOrt": null,
    "eingabe": {
     "bereich": "sakra",
-    "rolle": "lnb",
+    "rolle": "teamleiter",
     "an": false,
-    "zelle": "schreibrecht.sakra.lnb",
+    "zelle": "schreibrecht.sakra.teamleiter",
     "vorher": "checked"
    },
    "erwartet": {
@@ -38452,7 +38453,7 @@
    },
    "lesen": [
     {
-     "profil": "lnb",
+     "profil": "teamleiter",
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "Schreibrecht entzogen"
@@ -38469,7 +38470,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master retire le droit « Sakra-Kanal » à Carla Ihde pendant que son écran est ouvert",
+   "text": "Le Master retire le droit « Sakra-Kanal » à Marco Lenz pendant que son écran est ouvert",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -38479,12 +38480,12 @@
    }
   },
   {
-   "id": "2026-11-26|lnb|recht-entzogen|kanalRepository.alsGelesen#kontrolle",
+   "id": "2026-11-26|teamleiter|recht-entzogen|kanalRepository.alsGelesen#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T20:59",
    "akteur": {
-    "profil": "lnb",
-    "konto": "p-rolle-lnb"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kanalRepository.alsGelesen (src/modules/ln/kanalRepository.js:142)",
@@ -38503,12 +38504,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Sakra-Kanal“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Sakra-Kanal“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "lnb",
+     "profil": "teamleiter",
      "schirm": "ln",
      "anker": "teamleiter-sakra-kanal",
      "ort": "Leistungsnachweise › Sakra-Kanal (ouverture du fil)"
@@ -38525,9 +38526,9 @@
      "zeile": "src/modules/ln/kanalRepository.js:167",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Sakra-Kanal“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Sakra-Kanal“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "lnb",
+     "halter": "teamleiter",
      "bereich": "sakra"
     }
    ],
@@ -38541,7 +38542,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Carla Ihde, droit retiré dans la même session, tente kanalRepository.alsGelesen : refus",
+   "text": "Marco Lenz, droit retiré dans la même session, tente kanalRepository.alsGelesen : refus",
    "rezept": {
     "schirm": "ln",
     "anker": [
@@ -38553,7 +38554,7 @@
     "BE|teamleiter|teamleiter-sakra-kanal"
    ],
    "nach": [
-    "2026-11-26|master|rechte-entzug|sakra|lnb#kontrolle"
+    "2026-11-26|master|rechte-entzug|sakra|teamleiter#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -38562,12 +38563,12 @@
    }
   },
   {
-   "id": "2026-11-26|lnb|recht-entzogen|kanalRepository.pinnen#kontrolle",
+   "id": "2026-11-26|teamleiter|recht-entzogen|kanalRepository.pinnen#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T20:59",
    "akteur": {
-    "profil": "lnb",
-    "konto": "p-rolle-lnb"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kanalRepository.pinnen (src/modules/ln/kanalRepository.js:114)",
@@ -38587,12 +38588,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Sakra-Kanal“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Sakra-Kanal“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "lnb",
+     "profil": "teamleiter",
      "schirm": "ln",
      "anker": "lnb-sakra-kanal",
      "ort": "Leistungsnachweise › Sakra-Kanal › 📌 épingler"
@@ -38609,9 +38610,9 @@
      "zeile": "src/modules/ln/kanalRepository.js:167",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Sakra-Kanal“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Sakra-Kanal“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "lnb",
+     "halter": "teamleiter",
      "bereich": "sakra"
     }
    ],
@@ -38625,7 +38626,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Carla Ihde, droit retiré dans la même session, tente kanalRepository.pinnen : refus",
+   "text": "Marco Lenz, droit retiré dans la même session, tente kanalRepository.pinnen : refus",
    "rezept": {
     "schirm": "ln",
     "anker": [
@@ -38638,7 +38639,7 @@
     "BE|teamleiter|teamleiter-sakra-kanal"
    ],
    "nach": [
-    "2026-11-26|master|rechte-entzug|sakra|lnb#kontrolle",
+    "2026-11-26|master|rechte-entzug|sakra|teamleiter#kontrolle",
     "2026-11-26|teamleiter|passage|kanalRepository.senden#kontrolle"
    ],
    "kontrollParameter": {
@@ -38648,12 +38649,12 @@
    }
   },
   {
-   "id": "2026-11-26|lnb|recht-entzogen|kanalRepository.senden#kontrolle",
+   "id": "2026-11-26|teamleiter|recht-entzogen|kanalRepository.senden#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T21:00",
    "akteur": {
-    "profil": "lnb",
-    "konto": "p-rolle-lnb"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kanalRepository.senden (src/modules/ln/kanalRepository.js:49)",
@@ -38661,8 +38662,8 @@
    "torOrt": "src/modules/ln/kanalRepository.js:49",
    "eingabe": {
     "text": "Bitte alle Leistungsnachweise der Woche bis Freitag 12:00 Uhr hochladen (VT2609-B01 bis B07).",
-    "vonName": "Carla Ihde",
-    "vonRolle": "lnb",
+    "vonName": "Marco Lenz",
+    "vonRolle": "teamleiter",
     "vonId": "drole:teamleiter",
     "an": null,
     "dateien": [],
@@ -38679,12 +38680,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Sakra-Kanal“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Sakra-Kanal“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "lnb",
+     "profil": "teamleiter",
      "schirm": "ln",
      "anker": "teamleiter-sakra-kanal",
      "ort": "Leistungsnachweise › Sakra-Kanal"
@@ -38701,9 +38702,9 @@
      "zeile": "src/modules/ln/kanalRepository.js:167",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „LN-Management“ darf im Bereich „Sakra-Kanal“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Sakra-Kanal“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "lnb",
+     "halter": "teamleiter",
      "bereich": "sakra"
     }
    ],
@@ -38717,7 +38718,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Carla Ihde, droit retiré dans la même session, tente kanalRepository.senden : refus",
+   "text": "Marco Lenz, droit retiré dans la même session, tente kanalRepository.senden : refus",
    "rezept": {
     "schirm": "ln",
     "anker": [
@@ -38730,7 +38731,7 @@
     "BE|lnb|lnb-sakra-kanal"
    ],
    "nach": [
-    "2026-11-26|master|rechte-entzug|sakra|lnb#kontrolle"
+    "2026-11-26|master|rechte-entzug|sakra|teamleiter#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -38739,7 +38740,7 @@
    }
   },
   {
-   "id": "2026-11-26|master|rechte-rueckgabe|sakra|lnb#kontrolle",
+   "id": "2026-11-26|master|rechte-rueckgabe|sakra|teamleiter#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T21:00",
    "akteur": {
@@ -38752,9 +38753,9 @@
    "torOrt": null,
    "eingabe": {
     "bereich": "sakra",
-    "rolle": "lnb",
+    "rolle": "teamleiter",
     "an": true,
-    "zelle": "schreibrecht.sakra.lnb",
+    "zelle": "schreibrecht.sakra.teamleiter",
     "vorher": "unchecked"
    },
    "erwartet": {
@@ -38762,7 +38763,7 @@
    },
    "lesen": [
     {
-     "profil": "lnb",
+     "profil": "teamleiter",
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "Schreibrecht erhalten"
@@ -38779,7 +38780,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master rend le droit « Sakra-Kanal » à Carla Ihde",
+   "text": "Le Master rend le droit « Sakra-Kanal » à Marco Lenz",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -38788,9 +38789,9 @@
     "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "nach": [
-    "2026-11-26|lnb|recht-entzogen|kanalRepository.alsGelesen#kontrolle",
-    "2026-11-26|lnb|recht-entzogen|kanalRepository.pinnen#kontrolle",
-    "2026-11-26|lnb|recht-entzogen|kanalRepository.senden#kontrolle"
+    "2026-11-26|teamleiter|recht-entzogen|kanalRepository.alsGelesen#kontrolle",
+    "2026-11-26|teamleiter|recht-entzogen|kanalRepository.pinnen#kontrolle",
+    "2026-11-26|teamleiter|recht-entzogen|kanalRepository.senden#kontrolle"
    ]
   },
   {
@@ -38976,7 +38977,7 @@
      "profil": "projektmanager",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -40705,7 +40706,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -40861,7 +40862,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -40984,9 +40985,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.lesungZuruecknehmen (src/modules/chat/repository.js:1152)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.lesungZuruecknehmen (src/modules/chat/repository.js:1196)",
    "tor": "chatRepository.lesungZuruecknehmen",
-   "torOrt": "src/modules/chat/repository.js:1152",
+   "torOrt": "src/modules/chat/repository.js:1196",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "michId": "m07",
@@ -41030,7 +41031,7 @@
      "konto": "p-vt2609-m07",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -41047,7 +41048,7 @@
      "porte": "chatRepository.lesungZuruecknehmen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1427",
+     "zeile": "src/modules/chat/repository.js:1471",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -41055,7 +41056,7 @@
      "porte": "chatRepository.lesungZuruecknehmen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:513",
+     "zeile": "src/modules/chat/repository.js:517",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -41065,7 +41066,7 @@
      "porte": "chatRepository.lesungZuruecknehmen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:513",
+     "zeile": "src/modules/chat/repository.js:517",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, plus aucun message ne porte la marque de m07 : { entfernt: 0 }, aucune écriture, aucune seconde ligne de Verlauf",
@@ -41075,7 +41076,7 @@
      "porte": "chatRepository.lesungZuruecknehmen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:521",
+     "zeile": "src/modules/chat/repository.js:525",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lesung_zurueckgenommen",
@@ -41154,9 +41155,9 @@
     "konto": "p-vt2609-m02"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.lesungZuruecknehmen (src/modules/chat/repository.js:1152)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.lesungZuruecknehmen (src/modules/chat/repository.js:1196)",
    "tor": "chatRepository.lesungZuruecknehmen",
-   "torOrt": "src/modules/chat/repository.js:1152",
+   "torOrt": "src/modules/chat/repository.js:1196",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "michId": "m07",
@@ -41190,7 +41191,7 @@
      "porte": "chatRepository.lesungZuruecknehmen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1427",
+     "zeile": "src/modules/chat/repository.js:1471",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -41242,9 +41243,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.lesungZuruecknehmen (src/modules/chat/repository.js:1152)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.lesungZuruecknehmen (src/modules/chat/repository.js:1196)",
    "tor": "chatRepository.lesungZuruecknehmen",
-   "torOrt": "src/modules/chat/repository.js:1152",
+   "torOrt": "src/modules/chat/repository.js:1196",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "michId": "m14",
@@ -41289,7 +41290,7 @@
      "porte": "chatRepository.lesungZuruecknehmen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:520",
+     "zeile": "src/modules/chat/repository.js:524",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -41335,9 +41336,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtZuruecknehmen (src/modules/chat/repository.js:1148)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtZuruecknehmen (src/modules/chat/repository.js:1192)",
    "tor": "chatRepository.nachrichtZuruecknehmen",
-   "torOrt": "src/modules/chat/repository.js:1148",
+   "torOrt": "src/modules/chat/repository.js:1192",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "nachrichtId": "c-lauf4-k4-m07-02",
@@ -41373,7 +41374,7 @@
      "porte": "chatRepository.nachrichtZuruecknehmen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:471",
+     "zeile": "src/modules/chat/repository.js:475",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "grund",
@@ -41411,9 +41412,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtZuruecknehmen (src/modules/chat/repository.js:1148)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtZuruecknehmen (src/modules/chat/repository.js:1192)",
    "tor": "chatRepository.nachrichtZuruecknehmen",
-   "torOrt": "src/modules/chat/repository.js:1148",
+   "torOrt": "src/modules/chat/repository.js:1192",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "nachrichtId": "c-lauf4-k4-m07-02",
@@ -41459,7 +41460,7 @@
      "konto": "p-vt2609-m07",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -41475,7 +41476,7 @@
      "porte": "chatRepository.nachrichtZuruecknehmen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1427",
+     "zeile": "src/modules/chat/repository.js:1471",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -41483,7 +41484,7 @@
      "porte": "chatRepository.nachrichtZuruecknehmen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:472",
+     "zeile": "src/modules/chat/repository.js:476",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -41498,7 +41499,7 @@
      "porte": "chatRepository.nachrichtZuruecknehmen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:464",
+     "zeile": "src/modules/chat/repository.js:468",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la bulle est déjà zurueckgezogen : la porte refuse (verboten: zurueckgezogen), aucune écriture, aucune seconde ligne de Verlauf",
@@ -41508,7 +41509,7 @@
      "porte": "chatRepository.nachrichtZuruecknehmen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:476",
+     "zeile": "src/modules/chat/repository.js:480",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "nachricht_zurueckgenommen",
@@ -41577,9 +41578,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtZuruecknehmen (src/modules/chat/repository.js:1148)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtZuruecknehmen (src/modules/chat/repository.js:1192)",
    "tor": "chatRepository.nachrichtZuruecknehmen",
-   "torOrt": "src/modules/chat/repository.js:1148",
+   "torOrt": "src/modules/chat/repository.js:1192",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "nachrichtId": "c-lauf4-k4-m07-02",
@@ -41615,7 +41616,7 @@
      "porte": "chatRepository.nachrichtZuruecknehmen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:1427",
+     "zeile": "src/modules/chat/repository.js:1471",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "nichtMeins",
@@ -41665,9 +41666,9 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtZuruecknehmen (src/modules/chat/repository.js:1148)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtZuruecknehmen (src/modules/chat/repository.js:1192)",
    "tor": "chatRepository.nachrichtZuruecknehmen",
-   "torOrt": "src/modules/chat/repository.js:1148",
+   "torOrt": "src/modules/chat/repository.js:1192",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "nachrichtId": "c-lauf4-k4-m07-03",
@@ -41714,7 +41715,7 @@
      "porte": "chatRepository.nachrichtZuruecknehmen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/chat/repository.js:475",
+     "zeile": "src/modules/chat/repository.js:479",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -41883,7 +41884,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -42293,7 +42294,7 @@
      "profil": "master",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -43377,7 +43378,7 @@
      "profil": "fahrgemeinschaft",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -43679,7 +43680,7 @@
      "profil": "verwaltung",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -44004,7 +44005,7 @@
      "profil": "gf",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -44508,7 +44509,7 @@
      "profil": "teamleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -46311,7 +46312,7 @@
      "profil": "lnb",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -46744,7 +46745,7 @@
      "profil": "lnb",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -47578,7 +47579,7 @@
      "profil": "lohn",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -48009,7 +48010,7 @@
      "profil": "lohn",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -49771,7 +49772,7 @@
      "profil": "lohn",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -50058,9 +50059,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.ausgabeStornieren (src/modules/material/repository.js:2736)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.ausgabeStornieren (src/modules/material/repository.js:2758)",
    "tor": "materialRepository.ausgabeStornieren",
-   "torOrt": "src/modules/material/repository.js:2736",
+   "torOrt": "src/modules/material/repository.js:2758",
    "eingabe": {
     "id": "{id de l'Ausgabe a08 : 3 × VT2609 Absperrmaterial → VT2609-B03 Karlsruhe, M08, 27.11}",
     "wer": "Tim Reuter",
@@ -50104,7 +50105,8 @@
      "profil": "material",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "wert": null,
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -50120,7 +50122,7 @@
      "porte": "materialRepository.ausgabeStornieren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2779",
+     "zeile": "src/modules/material/repository.js:2801",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -50214,9 +50216,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungenLeeren (src/modules/material/repository.js:2725)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungenLeeren (src/modules/material/repository.js:2747)",
    "tor": "materialRepository.bewegungenLeeren",
-   "torOrt": "src/modules/material/repository.js:2725",
+   "torOrt": "src/modules/material/repository.js:2747",
    "eingabe": {
     "wer": "Bettina Rau",
     "grund": "",
@@ -50289,9 +50291,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungenLeeren (src/modules/material/repository.js:2725)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungenLeeren (src/modules/material/repository.js:2747)",
    "tor": "materialRepository.bewegungenLeeren",
-   "torOrt": "src/modules/material/repository.js:2725",
+   "torOrt": "src/modules/material/repository.js:2747",
    "eingabe": {
     "wer": "Bettina Rau",
     "grund": "LAUF 4, essai : remise à zéro du tableau de bord Material",
@@ -50334,7 +50336,7 @@
      "profil": "gf",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -50350,7 +50352,7 @@
      "porte": "materialRepository.bewegungenLeeren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2779",
+     "zeile": "src/modules/material/repository.js:2801",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -50442,19 +50444,19 @@
    }
   },
   {
-   "id": "2026-11-26|statistiker|falscher-akteur|materialRepository.bewegungenLeeren#kontrolle",
+   "id": "2026-11-26|teamleiter|falscher-akteur|materialRepository.bewegungenLeeren#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T21:52",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungenLeeren (src/modules/material/repository.js:2725)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungenLeeren (src/modules/material/repository.js:2747)",
    "tor": "materialRepository.bewegungenLeeren",
-   "torOrt": "src/modules/material/repository.js:2725",
+   "torOrt": "src/modules/material/repository.js:2747",
    "eingabe": {
-    "wer": "Jonas Reuter",
+    "wer": "Marco Lenz",
     "grund": "LAUF 4, essai : remise à zéro du tableau de bord Material",
     "basis": {
      "art": "rest",
@@ -50467,12 +50469,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "teamleiter",
      "schirm": "matverfolgung",
      "anker": "material-journal-supprimer-ligne",
      "ort": "QR-Verfolgung › Journal › Administrator-Werkzeuge › Material-Dashboard zurücksetzen"
@@ -50486,12 +50488,12 @@
      "porte": "materialRepository.bewegungenLeeren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2779",
+     "zeile": "src/modules/material/repository.js:2801",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "material"
     }
    ],
@@ -50505,7 +50507,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente materialRepository.bewegungenLeeren : refus, l'action est absente de son écran",
+   "text": "Marco Lenz (sans le droit) tente materialRepository.bewegungenLeeren : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "matverfolgung",
     "ankerVorschlag": [
@@ -50523,25 +50525,25 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "teamleiter"
      }
     }
    }
   },
   {
-   "id": "2026-11-26|teamleiter|veraltet|materialRepository.bewegungenLeeren#kontrolle",
+   "id": "2026-11-26|einsatzleiter|veraltet|materialRepository.bewegungenLeeren#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T21:52",
    "akteur": {
-    "profil": "teamleiter",
-    "konto": "p-rolle-teamleiter"
+    "profil": "einsatzleiter",
+    "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungenLeeren (src/modules/material/repository.js:2725)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungenLeeren (src/modules/material/repository.js:2747)",
    "tor": "materialRepository.bewegungenLeeren",
-   "torOrt": "src/modules/material/repository.js:2725",
+   "torOrt": "src/modules/material/repository.js:2747",
    "eingabe": {
-    "wer": "Marco Lenz",
+    "wer": "Marek Wolf",
     "grund": "LAUF 4, essai : second onglet, même remise à zéro",
     "_zweitesOnglet": {
      "gelesenVor": "2026-11-26|gf|passage|materialRepository.bewegungenLeeren#kontrolle"
@@ -50570,7 +50572,7 @@
      "ort": "QR-Verfolgung › Journal › Administrator-Werkzeuge › Material-Dashboard zurücksetzen"
     },
     {
-     "profil": "teamleiter",
+     "profil": "einsatzleiter",
      "schirm": "matverfolgung",
      "anker": "material-journal-supprimer-ligne",
      "ort": "QR-Verfolgung › Journal › Administrator-Werkzeuge › Material-Dashboard zurücksetzen"
@@ -50606,7 +50608,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marco Lenz, second onglet ouvert avant le passage, écrit materialRepository.bewegungenLeeren depuis sa lecture périmée : collision, reprise sur l'état frais",
+   "text": "Marek Wolf, second onglet ouvert avant le passage, écrit materialRepository.bewegungenLeeren depuis sa lecture périmée : collision, reprise sur l'état frais",
    "rezept": {
     "schirm": "matverfolgung",
     "ankerVorschlag": [
@@ -50631,9 +50633,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungLoeschen (src/modules/material/repository.js:2724)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungLoeschen (src/modules/material/repository.js:2746)",
    "tor": "materialRepository.bewegungLoeschen",
-   "torOrt": "src/modules/material/repository.js:2724",
+   "torOrt": "src/modules/material/repository.js:2746",
    "eingabe": {
     "id": "{id d'une Ausgabe saisie à tort le 26.11, rendue par materialRepository.bewegungBuchen}",
     "wer": "Tim Reuter",
@@ -50710,9 +50712,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungLoeschen (src/modules/material/repository.js:2724)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungLoeschen (src/modules/material/repository.js:2746)",
    "tor": "materialRepository.bewegungLoeschen",
-   "torOrt": "src/modules/material/repository.js:2724",
+   "torOrt": "src/modules/material/repository.js:2746",
    "eingabe": {
     "id": "{id d'une Ausgabe saisie à tort le 26.11, rendue par materialRepository.bewegungBuchen}",
     "wer": "Tim Reuter",
@@ -50756,7 +50758,7 @@
      "profil": "material",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -50772,7 +50774,7 @@
      "porte": "materialRepository.bewegungLoeschen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2779",
+     "zeile": "src/modules/material/repository.js:2801",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -50873,20 +50875,20 @@
    }
   },
   {
-   "id": "2026-11-26|statistiker|falscher-akteur|materialRepository.bewegungLoeschen#kontrolle",
+   "id": "2026-11-26|teamleiter|falscher-akteur|materialRepository.bewegungLoeschen#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T21:54",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungLoeschen (src/modules/material/repository.js:2724)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungLoeschen (src/modules/material/repository.js:2746)",
    "tor": "materialRepository.bewegungLoeschen",
-   "torOrt": "src/modules/material/repository.js:2724",
+   "torOrt": "src/modules/material/repository.js:2746",
    "eingabe": {
     "id": "{id d'une Ausgabe saisie à tort le 26.11, rendue par materialRepository.bewegungBuchen}",
-    "wer": "Jonas Reuter",
+    "wer": "Marco Lenz",
     "grund": "LAUF 4, essai : ligne saisie à tort",
     "basis": {
      "art": "rest",
@@ -50899,12 +50901,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "teamleiter",
      "schirm": "matverfolgung",
      "anker": "material-journal-supprimer-ligne",
      "ort": "QR-Verfolgung › Journal › 🗑 Verlaufszeile löschen"
@@ -50918,12 +50920,12 @@
      "porte": "materialRepository.bewegungLoeschen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2779",
+     "zeile": "src/modules/material/repository.js:2801",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "material"
     }
    ],
@@ -50937,7 +50939,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente materialRepository.bewegungLoeschen : refus, l'action est absente de son écran",
+   "text": "Marco Lenz (sans le droit) tente materialRepository.bewegungLoeschen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "matverfolgung",
     "ankerVorschlag": [
@@ -50956,7 +50958,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "teamleiter"
      }
     }
    }
@@ -50970,9 +50972,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungLoeschen (src/modules/material/repository.js:2724)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungLoeschen (src/modules/material/repository.js:2746)",
    "tor": "materialRepository.bewegungLoeschen",
-   "torOrt": "src/modules/material/repository.js:2724",
+   "torOrt": "src/modules/material/repository.js:2746",
    "eingabe": {
     "id": "{id d'une seconde Ausgabe saisie à tort, rendue par materialRepository.bewegungBuchen}",
     "wer": "Bettina Rau",
@@ -51066,9 +51068,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungMengeKorrigieren (src/modules/material/repository.js:2761)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungMengeKorrigieren (src/modules/material/repository.js:2783)",
    "tor": "materialRepository.bewegungMengeKorrigieren",
-   "torOrt": "src/modules/material/repository.js:2761",
+   "torOrt": "src/modules/material/repository.js:2783",
    "eingabe": {
     "id": "{id de l'Ausgabe a01 : 3 × VT2609 Absperrmaterial → VT2609-B01 Frankfurt, M03, 26.11}",
     "menge": 4,
@@ -51106,7 +51108,7 @@
      "porte": "materialRepository.bewegungMengeKorrigieren",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2099",
+     "zeile": "src/modules/material/repository.js:2121",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",
@@ -51144,9 +51146,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungMengeKorrigieren (src/modules/material/repository.js:2761)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungMengeKorrigieren (src/modules/material/repository.js:2783)",
    "tor": "materialRepository.bewegungMengeKorrigieren",
-   "torOrt": "src/modules/material/repository.js:2761",
+   "torOrt": "src/modules/material/repository.js:2783",
    "eingabe": {
     "id": "{id de l'Ausgabe a01 : 3 × VT2609 Absperrmaterial → VT2609-B01 Frankfurt, M03, 26.11}",
     "menge": 4,
@@ -51210,7 +51212,7 @@
      "porte": "materialRepository.bewegungMengeKorrigieren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2779",
+     "zeile": "src/modules/material/repository.js:2801",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -51218,7 +51220,7 @@
      "porte": "materialRepository.bewegungMengeKorrigieren",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2099",
+     "zeile": "src/modules/material/repository.js:2121",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -51228,7 +51230,7 @@
      "porte": "materialRepository.bewegungMengeKorrigieren",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2096",
+     "zeile": "src/modules/material/repository.js:2118",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "corriger vers la Menge déjà posée ne réécrit rien et ne journalise rien (« idempotent, pas de trace pour un non-geste »)",
@@ -51238,7 +51240,7 @@
      "porte": "materialRepository.bewegungMengeKorrigieren",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2176",
+     "zeile": "src/modules/material/repository.js:2198",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "bewegung_menge_korrigiert",
@@ -51248,7 +51250,7 @@
      "porte": "materialRepository.bewegungMengeKorrigieren",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2183",
+     "zeile": "src/modules/material/repository.js:2205",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -51302,23 +51304,23 @@
    }
   },
   {
-   "id": "2026-11-26|statistiker|falscher-akteur|materialRepository.bewegungMengeKorrigieren#kontrolle",
+   "id": "2026-11-26|teamleiter|falscher-akteur|materialRepository.bewegungMengeKorrigieren#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T21:56",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungMengeKorrigieren (src/modules/material/repository.js:2761)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungMengeKorrigieren (src/modules/material/repository.js:2783)",
    "tor": "materialRepository.bewegungMengeKorrigieren",
-   "torOrt": "src/modules/material/repository.js:2761",
+   "torOrt": "src/modules/material/repository.js:2783",
    "eingabe": {
     "id": "{id de l'Ausgabe a01 : 3 × VT2609 Absperrmaterial → VT2609-B01 Frankfurt, M03, 26.11}",
     "menge": 4,
     "grund": "LAUF 4, essai : quatre colis comptés au lieu de trois",
-    "wer": "Jonas Reuter",
-    "rolle": "statistiker",
+    "wer": "Marco Lenz",
+    "rolle": "teamleiter",
     "schreibRechte": null,
     "basis": {
      "art": "rest",
@@ -51331,12 +51333,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "teamleiter",
      "schirm": "matverfolgung",
      "anker": "material-menge-korrigieren",
      "ort": "QR-Verfolgung › Journal › ✎ Menge"
@@ -51350,12 +51352,12 @@
      "porte": "materialRepository.bewegungMengeKorrigieren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2779",
+     "zeile": "src/modules/material/repository.js:2801",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "material"
     }
    ],
@@ -51369,7 +51371,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente materialRepository.bewegungMengeKorrigieren : refus, l'action est absente de son écran",
+   "text": "Marco Lenz (sans le droit) tente materialRepository.bewegungMengeKorrigieren : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "matverfolgung",
     "ankerVorschlag": [
@@ -51386,7 +51388,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "teamleiter"
      }
     }
    }
@@ -51400,9 +51402,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungMengeKorrigieren (src/modules/material/repository.js:2761)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungMengeKorrigieren (src/modules/material/repository.js:2783)",
    "tor": "materialRepository.bewegungMengeKorrigieren",
-   "torOrt": "src/modules/material/repository.js:2761",
+   "torOrt": "src/modules/material/repository.js:2783",
    "eingabe": {
     "id": "{id de l'Ausgabe a01}",
     "menge": 5,
@@ -51421,7 +51423,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:material",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/material/repository.js:2174"
+      "clefQuelle": "src/modules/material/repository.js:2196"
      },
      {
       "was": "état final",
@@ -51451,14 +51453,14 @@
      "porte": "materialRepository.bewegungMengeKorrigieren",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2174",
+     "zeile": "src/modules/material/repository.js:2196",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:material",
-      "clefQuelle": "src/modules/material/repository.js:2174"
+      "clefQuelle": "src/modules/material/repository.js:2196"
      },
      "endzustand": "la Menge finale est 5, mengeVorher garde la première valeur (3), deux lignes bewegung_menge_korrigiert (3 vers 4, 4 vers 5) ; la seconde écriture, rejouée sur l'état frais, relit la Menge du premier onglet"
     }
@@ -51497,9 +51499,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.fehlschlagAufheben (src/modules/material/repository.js:2739)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.fehlschlagAufheben (src/modules/material/repository.js:2761)",
    "tor": "materialRepository.fehlschlagAufheben",
-   "torOrt": "src/modules/material/repository.js:2739",
+   "torOrt": "src/modules/material/repository.js:2761",
    "eingabe": {
     "id": "{id de l'Ausgabe a12 marquée fehlgeschlagen : 4 × VT2609 Warnmittel → VT2609-B05 Darmstadt, M02}",
     "wer": "Tim Reuter",
@@ -51572,9 +51574,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.fehlschlagAufheben (src/modules/material/repository.js:2739)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.fehlschlagAufheben (src/modules/material/repository.js:2761)",
    "tor": "materialRepository.fehlschlagAufheben",
-   "torOrt": "src/modules/material/repository.js:2739",
+   "torOrt": "src/modules/material/repository.js:2761",
    "eingabe": {
     "id": "{id de l'Ausgabe a12 marquée fehlgeschlagen : 4 × VT2609 Warnmittel → VT2609-B05 Darmstadt, M02}",
     "wer": "Tim Reuter",
@@ -51634,7 +51636,7 @@
      "porte": "materialRepository.fehlschlagAufheben",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2779",
+     "zeile": "src/modules/material/repository.js:2801",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -51735,20 +51737,20 @@
    }
   },
   {
-   "id": "2026-11-26|statistiker|falscher-akteur|materialRepository.fehlschlagAufheben#kontrolle",
+   "id": "2026-11-26|teamleiter|falscher-akteur|materialRepository.fehlschlagAufheben#kontrolle",
    "tag": "2026-11-26",
    "uhr": "2026-11-26T21:58",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.fehlschlagAufheben (src/modules/material/repository.js:2739)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.fehlschlagAufheben (src/modules/material/repository.js:2761)",
    "tor": "materialRepository.fehlschlagAufheben",
-   "torOrt": "src/modules/material/repository.js:2739",
+   "torOrt": "src/modules/material/repository.js:2761",
    "eingabe": {
     "id": "{id de l'Ausgabe a12 marquée fehlgeschlagen : 4 × VT2609 Warnmittel → VT2609-B05 Darmstadt, M02}",
-    "wer": "Jonas Reuter",
+    "wer": "Marco Lenz",
     "grund": "LAUF 4, essai : la remise était arrivée, le Fehlschlag était faux",
     "basis": {
      "art": "rest",
@@ -51761,12 +51763,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "teamleiter",
      "schirm": "matverfolgung",
      "anker": "material-fehlschlag-aufheben",
      "ort": "QR-Verfolgung › Journal › ↺ Fehlschlag aufheben"
@@ -51780,12 +51782,12 @@
      "porte": "materialRepository.fehlschlagAufheben",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2779",
+     "zeile": "src/modules/material/repository.js:2801",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "material"
     }
    ],
@@ -51799,7 +51801,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente materialRepository.fehlschlagAufheben : refus, l'action est absente de son écran",
+   "text": "Marco Lenz (sans le droit) tente materialRepository.fehlschlagAufheben : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "matverfolgung",
     "ankerVorschlag": [
@@ -51816,7 +51818,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "teamleiter"
      }
     }
    }
@@ -51830,9 +51832,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.fehlschlagAufheben (src/modules/material/repository.js:2739)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.fehlschlagAufheben (src/modules/material/repository.js:2761)",
    "tor": "materialRepository.fehlschlagAufheben",
-   "torOrt": "src/modules/material/repository.js:2739",
+   "torOrt": "src/modules/material/repository.js:2761",
    "eingabe": {
     "id": "{id de l'Ausgabe a12}",
     "wer": "Bettina Rau",
@@ -51924,9 +51926,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.mitarbeiterEntfernt (src/modules/material/repository.js:2768)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.mitarbeiterEntfernt (src/modules/material/repository.js:2790)",
    "tor": "materialRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/material/repository.js:2768",
+   "torOrt": "src/modules/material/repository.js:2790",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Petra Sommer",
@@ -51972,7 +51974,7 @@
      "porte": "materialRepository.mitarbeiterEntfernt",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2768",
+     "zeile": "src/modules/material/repository.js:2790",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -51980,7 +51982,7 @@
      "porte": "materialRepository.mitarbeiterEntfernt",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2643",
+     "zeile": "src/modules/material/repository.js:2665",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -51990,7 +51992,7 @@
      "porte": "materialRepository.mitarbeiterEntfernt",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2628",
+     "zeile": "src/modules/material/repository.js:2650",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée pour le même homme, la porte écarte les positions déjà marquées (austrittOffen) et rend { positionen: 0, artikel: 0 } sans rien écrire ; la date du premier départ ne se réécrit pas",
@@ -52000,7 +52002,7 @@
      "porte": "materialRepository.mitarbeiterEntfernt",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2663",
+     "zeile": "src/modules/material/repository.js:2685",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgabe_offen_nach_austritt",
@@ -52010,7 +52012,7 @@
      "porte": "materialRepository.mitarbeiterEntfernt",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2668",
+     "zeile": "src/modules/material/repository.js:2690",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -52071,9 +52073,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.nichtErhaltenZuruecknehmen (src/modules/material/repository.js:2719)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.nichtErhaltenZuruecknehmen (src/modules/material/repository.js:2741)",
    "tor": "materialRepository.nichtErhaltenZuruecknehmen",
-   "torOrt": "src/modules/material/repository.js:2719",
+   "torOrt": "src/modules/material/repository.js:2741",
    "eingabe": {
     "id": "{id du signalement posé par nichtErhaltenMelden}",
     "grund": "",
@@ -52134,9 +52136,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.nichtErhaltenZuruecknehmen (src/modules/material/repository.js:2719)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.nichtErhaltenZuruecknehmen (src/modules/material/repository.js:2741)",
    "tor": "materialRepository.nichtErhaltenZuruecknehmen",
-   "torOrt": "src/modules/material/repository.js:2719",
+   "torOrt": "src/modules/material/repository.js:2741",
    "eingabe": {
     "id": "{id du signalement posé par nichtErhaltenMelden}",
     "grund": "LAUF 4, essai : méprise, l'équipement était là",
@@ -52191,7 +52193,7 @@
      "porte": "materialRepository.nichtErhaltenZuruecknehmen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2779",
+     "zeile": "src/modules/material/repository.js:2801",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -52292,9 +52294,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.nichtErhaltenZuruecknehmen (src/modules/material/repository.js:2719)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.nichtErhaltenZuruecknehmen (src/modules/material/repository.js:2741)",
    "tor": "materialRepository.nichtErhaltenZuruecknehmen",
-   "torOrt": "src/modules/material/repository.js:2719",
+   "torOrt": "src/modules/material/repository.js:2741",
    "eingabe": {
     "id": "{id du signalement posé par nichtErhaltenMelden}",
     "grund": "LAUF 4, essai : méprise, l'équipement était là",
@@ -52323,7 +52325,7 @@
      "porte": "materialRepository.nichtErhaltenZuruecknehmen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2779",
+     "zeile": "src/modules/material/repository.js:2801",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
@@ -52365,9 +52367,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.nichtErhaltenZuruecknehmen (src/modules/material/repository.js:2719)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.nichtErhaltenZuruecknehmen (src/modules/material/repository.js:2741)",
    "tor": "materialRepository.nichtErhaltenZuruecknehmen",
-   "torOrt": "src/modules/material/repository.js:2719",
+   "torOrt": "src/modules/material/repository.js:2741",
    "eingabe": {
     "id": "{id du signalement}",
     "grund": "LAUF 4, essai : second onglet, même retrait",
@@ -52471,7 +52473,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -52623,7 +52625,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -53007,7 +53009,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -53345,7 +53347,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -53646,7 +53648,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -54367,9 +54369,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.eigeneKostenLoeschen (src/modules/statistik/repository.js:929)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.eigeneKostenLoeschen (src/modules/statistik/repository.js:960)",
    "tor": "statistikRepository.eigeneKostenLoeschen",
-   "torOrt": "src/modules/statistik/repository.js:929",
+   "torOrt": "src/modules/statistik/repository.js:960",
    "eingabe": {
     "id": "st-eigen-fremdleistung-2611-01",
     "akteur": "Jonas Reuter",
@@ -54405,7 +54407,7 @@
      "porte": "statistikRepository.eigeneKostenLoeschen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:647",
+     "zeile": "src/modules/statistik/repository.js:678",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Löschen braucht einen Grund — er bleibt im Verlauf.",
@@ -54443,9 +54445,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.eigeneKostenLoeschen (src/modules/statistik/repository.js:929)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.eigeneKostenLoeschen (src/modules/statistik/repository.js:960)",
    "tor": "statistikRepository.eigeneKostenLoeschen",
-   "torOrt": "src/modules/statistik/repository.js:929",
+   "torOrt": "src/modules/statistik/repository.js:960",
    "eingabe": {
     "id": "st-eigen-fremdleistung-2611-01",
     "akteur": "Jonas Reuter",
@@ -54490,7 +54492,7 @@
      "profil": "statistiker",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -54506,7 +54508,7 @@
      "porte": "statistikRepository.eigeneKostenLoeschen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:942",
+     "zeile": "src/modules/statistik/repository.js:973",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -54514,7 +54516,7 @@
      "porte": "statistikRepository.eigeneKostenLoeschen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:655",
+     "zeile": "src/modules/statistik/repository.js:686",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -54524,7 +54526,7 @@
      "porte": "statistikRepository.eigeneKostenLoeschen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:649",
+     "zeile": "src/modules/statistik/repository.js:680",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "répéter la suppression sur le même id : weg devient null (déjà sorti de eigeneKosten), la porte retombe sur le retour gracieux { id, papierkorb: true } (ligne 628), sans nouvelle ligne de Verlauf ni nouvelle entrée de corbeille",
@@ -54534,7 +54536,7 @@
      "porte": "statistikRepository.eigeneKostenLoeschen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:677",
+     "zeile": "src/modules/statistik/repository.js:708",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "eigene_kosten_geloescht",
@@ -54613,9 +54615,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.eigeneKostenLoeschen (src/modules/statistik/repository.js:929)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.eigeneKostenLoeschen (src/modules/statistik/repository.js:960)",
    "tor": "statistikRepository.eigeneKostenLoeschen",
-   "torOrt": "src/modules/statistik/repository.js:929",
+   "torOrt": "src/modules/statistik/repository.js:960",
    "eingabe": {
     "id": "st-eigen-fremdleistung-2611-01",
     "akteur": "Qualitätsmanagement",
@@ -54651,7 +54653,7 @@
      "porte": "statistikRepository.eigeneKostenLoeschen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:942",
+     "zeile": "src/modules/statistik/repository.js:973",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -54701,9 +54703,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.eigeneKostenLoeschen (src/modules/statistik/repository.js:929)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.eigeneKostenLoeschen (src/modules/statistik/repository.js:960)",
    "tor": "statistikRepository.eigeneKostenLoeschen",
-   "torOrt": "src/modules/statistik/repository.js:929",
+   "torOrt": "src/modules/statistik/repository.js:960",
    "eingabe": {
     "id": "st-eigen-fremdleistung-2611-01",
     "akteur": "Bettina Rau",
@@ -54720,7 +54722,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:statistik",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/statistik/repository.js:662"
+      "clefQuelle": "src/modules/statistik/repository.js:693"
      },
      {
       "was": "état final",
@@ -54750,14 +54752,14 @@
      "porte": "statistikRepository.eigeneKostenLoeschen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:662",
+     "zeile": "src/modules/statistik/repository.js:693",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:statistik",
-      "clefQuelle": "src/modules/statistik/repository.js:662"
+      "clefQuelle": "src/modules/statistik/repository.js:693"
      },
      "endzustand": "la position part une seule fois à la corbeille, avec le motif du premier onglet (Jonas) ; le second onglet, rejoué sur l'état frais par sSeriell, trouve weg=null et S.papierkorb.some(...)=true, et rend { id, papierkorb: true } sans écraser ni dupliquer la ligne de corbeille"
     }
@@ -55843,7 +55845,7 @@
      "profil": "verwaltung",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -56182,7 +56184,7 @@
      "profil": "master",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -56411,7 +56413,7 @@
      "profil": "verwaltung",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -56821,7 +56823,7 @@
      "profil": "verwaltung",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -57738,7 +57740,7 @@
      "profil": "lohn",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -57905,7 +57907,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -59095,7 +59097,7 @@
      "profil": "lnb",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -59446,7 +59448,7 @@
      "profil": "lohn",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -59760,9 +59762,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.stornoAufheben (src/modules/material/repository.js:2763)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.stornoAufheben (src/modules/material/repository.js:2785)",
    "tor": "materialRepository.stornoAufheben",
-   "torOrt": "src/modules/material/repository.js:2763",
+   "torOrt": "src/modules/material/repository.js:2785",
    "eingabe": {
     "id": "{id de l'Ausgabe stornée (a08, stornée par ausgabeStornieren le 30.11)}",
     "grund": "LAUF 4, essai : mauvaise ligne stornée, la marchandise est bien sur le chantier",
@@ -59825,7 +59827,7 @@
      "porte": "materialRepository.stornoAufheben",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2779",
+     "zeile": "src/modules/material/repository.js:2801",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -59833,7 +59835,7 @@
      "porte": "materialRepository.stornoAufheben",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2363",
+     "zeile": "src/modules/material/repository.js:2385",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -59843,7 +59845,7 @@
      "porte": "materialRepository.stornoAufheben",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2362",
+     "zeile": "src/modules/material/repository.js:2384",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur une Ausgabe qui n'est plus stornée, la porte la rend telle quelle (« idempotent, pas de trace pour un non-geste »)",
@@ -59853,7 +59855,7 @@
      "porte": "materialRepository.stornoAufheben",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2396",
+     "zeile": "src/modules/material/repository.js:2418",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "ausgabe_storno_aufgehoben",
@@ -59863,7 +59865,7 @@
      "porte": "materialRepository.stornoAufheben",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2402",
+     "zeile": "src/modules/material/repository.js:2424",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -59924,9 +59926,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.eigeneKostenWiederherstellen (src/modules/statistik/repository.js:930)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.eigeneKostenWiederherstellen (src/modules/statistik/repository.js:961)",
    "tor": "statistikRepository.eigeneKostenWiederherstellen",
-   "torOrt": "src/modules/statistik/repository.js:930",
+   "torOrt": "src/modules/statistik/repository.js:961",
    "eingabe": {
     "id": "st-eigen-fremdleistung-2611-01",
     "akteur": "Jonas Reuter",
@@ -59962,7 +59964,7 @@
      "porte": "statistikRepository.eigeneKostenWiederherstellen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:695",
+     "zeile": "src/modules/statistik/repository.js:726",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",
@@ -60000,9 +60002,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.eigeneKostenWiederherstellen (src/modules/statistik/repository.js:930)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.eigeneKostenWiederherstellen (src/modules/statistik/repository.js:961)",
    "tor": "statistikRepository.eigeneKostenWiederherstellen",
-   "torOrt": "src/modules/statistik/repository.js:930",
+   "torOrt": "src/modules/statistik/repository.js:961",
    "eingabe": {
     "id": "st-eigen-fremdleistung-2611-01",
     "akteur": "Jonas Reuter",
@@ -60063,7 +60065,7 @@
      "porte": "statistikRepository.eigeneKostenWiederherstellen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:942",
+     "zeile": "src/modules/statistik/repository.js:973",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -60071,7 +60073,7 @@
      "porte": "statistikRepository.eigeneKostenWiederherstellen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:698",
+     "zeile": "src/modules/statistik/repository.js:729",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -60086,7 +60088,7 @@
      "porte": "statistikRepository.eigeneKostenWiederherstellen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:697",
+     "zeile": "src/modules/statistik/repository.js:728",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "répéter la restauration sur le même id : weg devient undefined (déjà sorti du papierkorb au premier passage), la porte refuse avec « Diese Position liegt nicht im Papierkorb. » (ligne 671), aucune seconde entrée dans eigeneKosten, aucune seconde cloche",
@@ -60096,7 +60098,7 @@
      "porte": "statistikRepository.eigeneKostenWiederherstellen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:714",
+     "zeile": "src/modules/statistik/repository.js:745",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "eigene_kosten_wiederhergestellt",
@@ -60106,7 +60108,7 @@
      "porte": "statistikRepository.eigeneKostenWiederherstellen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:724",
+     "zeile": "src/modules/statistik/repository.js:755",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -60168,9 +60170,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.eigeneKostenWiederherstellen (src/modules/statistik/repository.js:930)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.eigeneKostenWiederherstellen (src/modules/statistik/repository.js:961)",
    "tor": "statistikRepository.eigeneKostenWiederherstellen",
-   "torOrt": "src/modules/statistik/repository.js:930",
+   "torOrt": "src/modules/statistik/repository.js:961",
    "eingabe": {
     "id": "st-eigen-fremdleistung-2611-01",
     "akteur": "Qualitätsmanagement",
@@ -60206,7 +60208,7 @@
      "porte": "statistikRepository.eigeneKostenWiederherstellen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:942",
+     "zeile": "src/modules/statistik/repository.js:973",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -60256,9 +60258,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.eigeneKostenWiederherstellen (src/modules/statistik/repository.js:930)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.eigeneKostenWiederherstellen (src/modules/statistik/repository.js:961)",
    "tor": "statistikRepository.eigeneKostenWiederherstellen",
-   "torOrt": "src/modules/statistik/repository.js:930",
+   "torOrt": "src/modules/statistik/repository.js:961",
    "eingabe": {
     "id": "st-eigen-fremdleistung-2611-01",
     "akteur": "Bettina Rau",
@@ -60277,7 +60279,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:statistik",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/statistik/repository.js:709"
+      "clefQuelle": "src/modules/statistik/repository.js:740"
      },
      {
       "was": "état final",
@@ -60307,7 +60309,7 @@
      "porte": "statistikRepository.eigeneKostenWiederherstellen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:709",
+     "zeile": "src/modules/statistik/repository.js:740",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Diese Position liegt nicht im Papierkorb.",
@@ -60316,7 +60318,7 @@
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:statistik",
-      "clefQuelle": "src/modules/statistik/repository.js:709"
+      "clefQuelle": "src/modules/statistik/repository.js:740"
      },
      "endzustand": "la position revient une seule fois dans la rentabilité (par le premier onglet, Jonas) ; le second onglet, rejoué par sSeriell sur l'état frais, trouve le papierkorb déjà vidé de cet id et échoue avec son propre motif, sans écraser ni dupliquer la position revenue"
     }
@@ -60647,7 +60649,7 @@
      "profil": "verwaltung",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -62655,10 +62657,19 @@
    "torOrt": "src/modules/anschlaege/repository.js:211",
    "eingabe": {
     "id": "<id de l'Aushang rendu par erstellen>",
-    "titel": "LAUF 4, essai : Betriebsversammlung am Freitag",
-    "grund": "LAUF 4, essai R2 : ancien titre reposé",
+    "titel": "LAUF 4, essai : Betriebsversammlung am Freitag, 14:30 Uhr",
+    "gueltigBis": "2026-12-04",
+    "grund": "LAUF 4, essai : Uhrzeit korrigiert",
     "von": "Ruben Alt",
-    "vonRolle": "projektmanager"
+    "vonRolle": "projektmanager",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:anschlaege"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -62737,9 +62748,12 @@
    "tor": "anschlaegeRepository.loeschen",
    "torOrt": "src/modules/anschlaege/repository.js:72",
    "eingabe": {
-    "id": "<id de l'Aushang rendu par erstellen>",
     "titel": "LAUF 4, essai : Betriebsversammlung am Freitag",
-    "grund": "LAUF 4, essai : Aushang d'essai retiré",
+    "text": "Liebe Kolleginnen und Kollegen, am Freitag um 15:00 Uhr findet die Betriebsversammlung im Lager statt. Bitte pünktlich erscheinen.",
+    "zielgruppe": "alle",
+    "gueltigBis": "2026-12-04",
+    "dateiName": null,
+    "dateiId": null,
     "von": "Ruben Alt",
     "vonRolle": "projektmanager"
    },
@@ -62875,10 +62889,18 @@
    "tor": "sonstigeAntraegeRepository.antragBearbeiten",
    "torOrt": "src/modules/antraege/repository.js:1707",
    "eingabe": {
-    "id": "vt2609-av-m12-vorschuss",
-    "status": "pruefung",
-    "notiz": "LAUF 4, essai R2 : la décision est rouverte",
-    "bearbeitetVon": "chefin"
+    "id": "vt2609-av-m01-vorschuss",
+    "status": "genehmigt",
+    "notiz": "LAUF 4, essai : 300 € accordés, coupe au salaire du 15.12.",
+    "bearbeitetVon": "chefin",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:sonstige_antraege"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -62951,14 +62973,22 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtBearbeiten (src/modules/chat/repository.js:1144)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtBearbeiten (src/modules/chat/repository.js:1188)",
    "tor": "chatRepository.nachrichtBearbeiten",
-   "torOrt": "src/modules/chat/repository.js:1144",
+   "torOrt": "src/modules/chat/repository.js:1188",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
     "nachrichtId": "c-lauf4-k4-m07-01",
-    "text": "Treffpunkt Nürnberg 06:30 am Haupteingang",
-    "michId": "m07"
+    "text": "Treffpunkt Nürnberg 05:30 am Haupteingang",
+    "michId": "m07",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.chat:konv:*"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -63030,14 +63060,29 @@
     "konto": "p-vt2609-m07"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.senden (src/modules/chat/repository.js:929)",
+   "herkunft": "src/diagnose/gate-sweep.json#chatRepository.senden (src/modules/chat/repository.js:942)",
    "tor": "chatRepository.nachrichtZuruecknehmen",
-   "torOrt": "src/modules/chat/repository.js:929",
+   "torOrt": "src/modules/chat/repository.js:942",
    "eingabe": {
     "konvId": "b_23-11-29-11-26_b7",
-    "nachrichtId": "c-lauf4-k4-m07-01",
-    "michId": "m07",
-    "grund": "LAUF 4, essai R2 : message envoyé retiré"
+    "msg": {
+     "vonId": "m07",
+     "vonName": "Kamil Nowak",
+     "text": "Treffpunkt Nürnberg 06:30 am Haupteingang",
+     "baustelle": "VT2609-B06 Nürnberg",
+     "sendeSchluessel": "lauf4-k4-m07-01"
+    },
+    "optionen": {
+     "nurLesen": false
+    },
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.chat:konv:*"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -63116,8 +63161,12 @@
    "eingabe": {
     "tag": "23.11-29.11.26",
     "pfad": "blocks.0.days.3.uhrzeit",
-    "wahl": "server",
-    "grund": "LAUF 4, essai R2 : retour à l'autre valeur"
+    "wahl": "meins",
+    "grund": "LAUF 4, essai : ma saisie 13:00-19:00 reste",
+    "basis": {
+     "art": "rpc",
+     "rpc": "plan_woche_schreiben"
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -63195,7 +63244,15 @@
    "torOrt": "src/data/repositories/planung.js:1027",
    "eingabe": {
     "tag": "23.11-29.11.26",
-    "kasten": ""
+    "kasten": "VT2609-B05 Darmstadt",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.plan:praesenz:*"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -63264,7 +63321,14 @@
    "torOrt": "src/data/repositories/planung.js:1063",
    "eingabe": {
     "tag": "23.11-29.11.26",
-    "kasten": "VT2609-B05 Darmstadt"
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.plan:praesenz:*"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -63334,7 +63398,15 @@
    "torOrt": "src/data/repositories/planung.js:1104",
    "eingabe": {
     "tag": "23.11-29.11.26",
-    "week": "la semaine 23.11-29.11.26 avant la saisie tapée dans la dernière seconde"
+    "week": "la semaine 23.11-29.11.26 telle que l'écran la tient, avec la saisie tapée dans la dernière seconde",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.plan:week:*"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -63405,7 +63477,15 @@
     "tags": [
      "23.11-29.11.26",
      "30.11-06.12.26"
-    ]
+    ],
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.plan:index"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -63476,7 +63556,11 @@
    "torOrt": "src/data/repositories/planung.js:883",
    "eingabe": {
     "tag": "23.11-29.11.26",
-    "week": "la semaine 23.11-29.11.26 avant la modification"
+    "week": "la semaine 23.11-29.11.26 : les Schichten de M01 à M15 du Drehbuch posées dans leurs Kästen",
+    "basis": {
+     "art": "rpc",
+     "rpc": "plan_woche_schreiben"
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -63545,7 +63629,11 @@
    "torOrt": "src/data/repositories/planung.js:908",
    "eingabe": {
     "tag": "23.11-29.11.26",
-    "week": "la semaine 23.11-29.11.26 avant la modification"
+    "week": "la semaine 23.11-29.11.26 avec le Kasten B05 de M01 (13:00-19:00, jour 3) posé par l'Einsatzleitung",
+    "basis": {
+     "art": "rpc",
+     "rpc": "plan_woche_schreiben"
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -63639,11 +63727,19 @@
      "personen": 15,
      "ohneFreigabe": 0,
      "herkunft": "Lohn-Export",
-     "pruefsumme": "{somme FNV de la version A}-{longueur}",
+     "pruefsumme": "{somme FNV du CSV}-{longueur}",
      "summeQuelle": "inhalt"
     },
     "akteur": "Sabine Krug",
-    "drole": "lohn"
+    "drole": "lohn",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lohnexporte"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -63818,9 +63914,9 @@
     "name": "Camille Perrin",
     "maId": "p-vt2609-m03",
     "schichtKey": "b0:t3:p0",
-    "status": "offen",
-    "grundId": "",
-    "notiz": "LAUF 4, essai R2 : constat retiré",
+    "status": "nicht_durchgefuehrt",
+    "grundId": "krank",
+    "notiz": "LAUF 4, essai : krank gemeldet",
     "akteur": "Marco Lenz",
     "rolle": "teamleiter",
     "baustelle": "VT2609-B01 Frankfurt",
@@ -63864,7 +63960,7 @@
    },
    "text": "RÜCKWEG (R2) de durchfuehrungRepository.setzen : R2 : poser nicht_durchgefuehrt, puis reposer l'ancienne valeur « offen » par la même porte (le constat disparaît, la note −5 et la cloche partent avec lui) ; l'écran Durchführung relit « Noch nicht bestätigt »",
    "rezept": {
-    "familie": "durchfuehrung-setzen-zuruecknehmen"
+    "familie": "durchfuehrung-setzen-nicht-durchgefuehrt"
    },
    "funktion": [
     "BE|teamleiter|teamleiter-durchfuehrung-abschluss",
@@ -63911,12 +64007,20 @@
     "tag": "23.11-29.11.26",
     "bi": 0,
     "d": 3,
-    "status": "offen",
+    "status": "bestaetigt",
     "wer": "Marco Lenz",
-    "bemerkung": "LAUF 4, essai R2 : décision retirée",
+    "bemerkung": "LAUF 4, essai : situation finale validée",
     "baustelle": "VT2609-B01 Frankfurt",
     "schichtDatum": "2026-11-26",
-    "rolle": "teamleiter"
+    "rolle": "teamleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:elkontrolle"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -63999,13 +64103,21 @@
    "torOrt": "src/modules/einsatzsteuerung/repository.js:75",
    "eingabe": {
     "nach": {
-     "strategie": "ausgewogen",
+     "strategie": "freiwillige",
      "gewichte": null
     },
     "wer": "einsatzleiter",
     "abIso": "2026-11-26",
-    "clientRequestId": "bar-vt2609-el-0002",
-    "akteur": "einsatzleiter"
+    "clientRequestId": "bar-vt2609-el-0001",
+    "akteur": "einsatzleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:bareme"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -64082,9 +64194,17 @@
     "maId": "m10",
     "nummer": "F-2609-4410",
     "klasse": "B",
-    "gueltigBis": "2029-03-31",
+    "gueltigBis": "2031-03-31",
     "geprueftVon": "Dennis Baum",
-    "privatAuto": false
+    "privatAuto": false,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuhrpark"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -64162,10 +64282,29 @@
    "tor": "fuhrparkRepository.protokollWiderrufen",
    "torOrt": "src/modules/fuhrpark/repository.js:1641",
    "eingabe": {
-    "id": "<id du PV rendu par protokollAnlegen>",
-    "grund": "LAUF 4, essai : PV sur le mauvais véhicule",
+    "fahrzeugId": "vt2609-fz-01",
+    "maId": "m04",
+    "maName": "Oliver Grant",
+    "art": "uebernahme",
+    "km": 52000,
+    "tank": "3/4",
+    "zustand": "gut, keine Mängel",
+    "maengel": "",
+    "bedingungen": "Bedingungen gelesen",
+    "bedingungenOk": true,
+    "schaedenUebernahme": true,
+    "selbstAbholung": false,
+    "unterschriftId": "sig-lauf4-fz01-uebernahme",
     "wer": "Dennis Baum",
-    "rolle": "fuhrpark"
+    "rolle": "fuhrpark",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuhrpark"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -64244,10 +64383,18 @@
    "torOrt": "src/modules/fuhrpark/repository.js:1602",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-02",
-    "mitarbeiterId": "m09",
-    "mitarbeiterName": "Mehmet Yıldız",
+    "mitarbeiterId": "m10",
+    "mitarbeiterName": "Tobias Reim",
     "akteur": "Dennis Baum",
-    "erwartetMaId": "m10"
+    "erwartetMaId": "m09",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuhrpark"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -64325,7 +64472,15 @@
    "torOrt": "src/modules/koordination/repository.js:1918",
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-01",
-    "organisationDeadline": "2026-12-01T00:00:00.000Z"
+    "organisationDeadline": "2026-11-30T00:00:00.000Z",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -64400,8 +64555,14 @@
    "torOrt": "src/modules/koordination/repository.js:1919",
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-01",
-    "wer": "teamleiter",
-    "grund": "LAUF 4, essai R2 : acceptation retirée, Frist à renégocier"
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -64557,7 +64718,15 @@
    "torOrt": "src/modules/ln/kanalRepository.js:114",
    "eingabe": {
     "id": "{id du message créé par kanalRepository.senden}",
-    "on": false
+    "on": true,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:sakrakanal"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -64720,8 +64889,16 @@
    "torOrt": "src/modules/ln/klaerung.js:135",
    "eingabe": {
     "id": "{id de la Klärung posée par klaerungRepository.fragen}",
-    "entscheidung": "Erste Entscheidung : Nachweis vorläufig akzeptiert.",
-    "akteur": "Carla Ihde"
+    "entscheidung": "Akzeptiert : der vierte Mann war ein Springer, der Nachweis bleibt gültig.",
+    "akteur": "Carla Ihde",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lnklaerung"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -64798,9 +64975,18 @@
    "torOrt": "src/modules/ln/dossierRepository.js:133",
    "eingabe": {
     "key": "23.11-29.11.26|1|3",
+    "phase": "entwurf",
     "akteur": "Carla Ihde",
     "rolle": "lnb",
-    "grund": "LAUF 4, essai : brouillon retiré"
+    "grund": "LAUF 4, essai : brouillon du dossier de B02 avant l'envoi",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:ln"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -64875,10 +65061,18 @@
    "torOrt": "src/modules/lohn/buero.js:390",
    "eingabe": {
     "id": "<id de la ligne Büro de m01 du 26.11, rendue par eintragen>",
-    "stunden": 4,
-    "grund": "LAUF 4, essai : retour à la valeur saisie",
+    "stunden": 3.5,
+    "grund": "LAUF 4, essai : 4 h saisies, 3,5 h travaillées",
     "akteur": "Sabine Krug",
-    "rolle": "lohn"
+    "rolle": "lohn",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:buero"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -64956,10 +65150,16 @@
    "tor": "bueroRepository.pruefungAufheben",
    "torOrt": "src/modules/lohn/buero.js:523",
    "eingabe": {
-    "id": "<id de la ligne Büro de m01 du 26.11, rendue par eintragen>",
-    "grund": "LAUF 4, essai : validation du mois reprise sur une ligne",
+    "monat": "2026-11",
     "akteur": "Sabine Krug",
-    "rolle": "lohn"
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:buero"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -65009,8 +65209,7 @@
     "BE|lohn|lohn-buero-pruefen"
    ],
    "nach": [
-    "2026-11-26|lohn|passage|bueroRepository.monatPruefen#kontrolle",
-    "2026-11-26|lohn|passage|bueroRepository.eintragen#kontrolle"
+    "2026-11-26|lohn|passage|bueroRepository.monatPruefen#kontrolle"
    ],
    "kontrollParameter": {
     "RÜCKWEG": {
@@ -65038,9 +65237,15 @@
    "torOrt": "src/modules/lohn/buero.js:467",
    "eingabe": {
     "id": "<id de la ligne Büro de m01 du 26.11, rendue par eintragen>",
-    "grund": "LAUF 4, essai : validation posée sur la mauvaise ligne",
     "akteur": "Sabine Krug",
-    "rolle": "lohn"
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:buero"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -65119,11 +65324,19 @@
    "torOrt": "src/modules/projekte/repository.js:646",
    "eingabe": {
     "id": "<id du Nachtrag N-001 du projet VT2609-B03 LAUF 4 Nachträge, rendu par projekteRepository.nachtragErfassen>",
-    "status": "pruefung",
+    "status": "eingereicht",
     "akteur": "Ruben Alt",
-    "notiz": "retour en Prüfung",
+    "notiz": "LAUF 4, essai : zur Freigabe an die GF",
     "optionen": {
      "istGf": false
+    },
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:nachtraege"
+     }
     }
    },
    "erwartet": {
@@ -65302,10 +65515,18 @@
    "torOrt": "src/modules/statistik/entscheidungen.js:366",
    "eingabe": {
     "patch": {
-     "margeGruen": 12,
-     "margeOrange": 5
+     "margeGruen": 15,
+     "margeOrange": 6
     },
-    "akteur": "Jonas Reuter"
+    "akteur": "Jonas Reuter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:statistik_wirtschaftregeln"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -65385,8 +65606,16 @@
     "maId": null,
     "name": "Tobias Reim",
     "datum": "2026-11-27",
-    "unterkunftId": "vt2609-uk-01",
-    "akteur": "Einsatzleitung"
+    "unterkunftId": "vt2609-uk-02",
+    "akteur": "Einsatzleitung",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:unterkunft"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -65458,9 +65687,9 @@
    "torOrt": "src/modules/verwaltung/repository.js:3462",
    "eingabe": {
     "id": "{dokument:m13/Aufenthaltstitel und Arbeitserlaubnis}",
-    "status": "geprueft",
+    "status": "unklar",
     "akteur": "Petra Sommer",
-    "notiz": ""
+    "notiz": "LAUF 4, essai : scan illisible, pièce à renvoyer"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -65710,8 +65939,17 @@
      "200 ARB",
      "275 MO LF",
      "325 BÜP",
+     "350 HBÜP",
      "400 ATWS BED"
-    ]
+    ],
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:verwaltung"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -65792,8 +66030,16 @@
    "torOrt": "src/modules/verwaltung/repository.js:3486",
    "eingabe": {
     "maId": "m03",
-    "jahr": 2026,
-    "akteur": "Petra Sommer"
+    "jahr": 2027,
+    "akteur": "Petra Sommer",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:verwaltung"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -65962,8 +66208,11 @@
      "d": "26.11",
      "pi": 0
     },
-    "von": "",
-    "bis": "",
+    "von": "13:05",
+    "bis": "18:58",
+    "pause": 30,
+    "abgleich": null,
+    "planNetto": 330,
     "akteur": "Marek Wolf",
     "rolle": "einsatzleiter",
     "kanal": "einsatzleiter"
@@ -67621,9 +67870,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verlustBuchen (src/modules/material/repository.js:2765)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verlustBuchen (src/modules/material/repository.js:2787)",
    "tor": "materialRepository.bewegungLoeschen",
-   "torOrt": "src/modules/material/repository.js:2765",
+   "torOrt": "src/modules/material/repository.js:2787",
    "eingabe": {
     "id": "{id du Verlust}",
     "wer": "Tim Reuter",

@@ -33,6 +33,10 @@ import { istAbteilungFaden, abteilungEmpfaenger, abteilungAusKonvId, darfAbteilu
 // 07.10.2026 · Q5 — le fil attaché au fait délégué. Sa logique est PURE et
 // vit à part : la porte pose exactement la même question que l'écran.
 import { istFaktFaden, darfFaktFadenSchreiben, faktFadenRollen } from "./faktFaden.js";
+// 24.10.2026 · LOT T10 — « qui est en face » sur un fil privé. Lecture PURE
+// (l'id du fil + le registre des Mitarbeiter), testable sans magasin : la
+// porte l'appelle, elle ne la recopie pas (doctrine S-072).
+import { istPrivatFaden, privatEmpfaenger } from "./privatEmpfaenger.js";
 // 04.09.2026 (20 h 05) — WILFRID : « les profils ne reçoivent pas de
 // notifications centrales quand ils reçoivent les messages ». Les payloads de
 // la cloche se fabriquent en UN seul endroit, pur et testable sans React : ce
@@ -884,6 +888,15 @@ async function schreibRechteAusStammdaten() {
   } catch { return null; }
 }
 
+/** Les Stammdaten brutes, best-effort : le fil privé y lit le registre des
+ *  Mitarbeiter pour traduire un nom du fil en ADRESSE de boîte (`ma:<id>`) —
+ *  la clause 436 interdit de viser par le nom. Magasin illisible → `null`, et
+ *  la porte se tait plutôt que de viser à faux. */
+async function stammdatenRoh() {
+  try { return await sGet(STAMMDATEN_KEY, null); }
+  catch { return null; }
+}
+
 /** L'id qui rend la cloche déterministe : celui du message posé ; à défaut la
  *  clé d'envoi (Q31 — un rejeu retombe dessus) ; à défaut rien, et l'appelant
  *  passe l'horodatage. */
@@ -961,7 +974,38 @@ const _chatRepositoryRoh = {
       }));
       return r;
     }
-    if (!istBaustellenFaden(konvId)) return r; // un fil privé ne sonne pas au bureau
+    // 24.10.2026 · LOT T10 (gate sweep ⑩) — LE FIL PRIVÉ A UN DESTINATAIRE,
+    // ET CE N'EST PAS LE BUREAU. La règle ③ du 04.09 (« un fil privé ne sonne
+    // pas au bureau ») reste entière : rien ne part vers `dispo:*` ici. Ce
+    // qu'elle ne disait pas, et que le banc a mesuré
+    // (BEWEIS-BANC-2026-12-02.jsonl:40, `avis: []`), c'est que l'AUTRE
+    // COLLÈGUE n'était prévenu par personne — il découvrait le message en
+    // ouvrant l'onglet. La lecture de « qui est en face » est pure et vit à
+    // part (`privatEmpfaenger.js`) ; le payload reste la fabrique unique.
+    if (istPrivatFaden(konvId)) {
+      const m = msg || {};
+      const sd = await stammdatenRoh();
+      const { maIds, unbekannt } = privatEmpfaenger(konvId,
+        { maId: m.vonId, name: m.vonName }, (sd && sd.mitarbeiter) || []);
+      // n°102 : le silence ne passe pas pour un envoi — un nom du fil qu'aucun
+      // compte ne porte se DIT, il ne se perd pas.
+      if (unbekannt.length) console.warn("[chat] fil privé sans compte", konvId, unbekannt);
+      await laeuteAlle(chatNachrichtNotifs({
+        konvId,
+        // Un mot privé ne nomme pas de chantier : son titre porte l'auteur.
+        baustelle: m.vonName || "",
+        vonRolle: m.vonRolle || null,
+        vonMaId: m.vonId || null,
+        vonName: m.vonName || "",
+        text: m.text || "",
+        datei: !!(m.dateiId || m.dateiName),
+        msgId: nachrichtSchluessel(r, m),
+        ts: (r && r.msg && r.msg.ts) || new Date().toISOString(),
+        empfaengerMaIds: maIds,
+      }));
+      return r;
+    }
+    if (!istBaustellenFaden(konvId)) return r; // ni fil de fait ni id serveur : rien à sonner ici
     const o = optionen || {};
     const m = msg || {};
     // Un message de la Disposition passe par `dispoSenden` : ce chemin-ci est

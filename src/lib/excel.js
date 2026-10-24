@@ -554,3 +554,36 @@ export function zeitraumMeldung(rows,grenze=6){
   return tt("Leistungszeiträume nicht gelesen — bitte in der Datei korrigieren")
     +" ("+stumm.length+"): "+stumm.slice(0,grenze)
       .map(r=>r.zeitraumNichtGelesen.zelle+" „"+r.zeitraumNichtGelesen.roh+"“").join(", ");}
+// ============================================================
+//  SIM5 · #10 — L'ARGENT QUE LA PORTE N'A PAS SU LIRE SE DIT.
+//
+//  `parseRegister` pose sur chaque ligne dont une cellule d'argent ne se lit
+//  pas un drapeau `geldNichtGelesen` : la colonne, la cellule, la ligne du
+//  classeur, le texte brut. La valeur reste 0 — on ne devine pas un montant.
+//  Mesure du 24.10 : ce drapeau n'avait AUCUN lecteur hors bancs. Celui qui
+//  importait le registre apprenait « N Rechnungen · Eingegangen netto gesamt
+//  X € » — un total qui compte ces cellules pour zero — et jamais « Netto E8
+//  « ca. 2974 » non lu ». Le zero n'etait plus muet dans la donnee ; il
+//  l'etait encore a l'ecran.
+//
+//  Suit le patron exact de `zeitraumMeldung` ci-dessus : pose APRES la
+//  derniere ligne du fichier (rien ne glisse d'un cran), et la coque ne garde
+//  que l'extension de deux lignes existantes. Deux differences avec son aine :
+//  le drapeau d'argent est une LISTE (netto, brutto, encaisse et ouvert
+//  peuvent manquer sur une meme facture), donc on compte les CELLULES, pas
+//  les lignes ; et la cellule est nommee avec sa FEUILLE, sinon « E8 » n'est
+//  pas trouvable dans un classeur a douze mois.
+//
+//  Rend "" quand il n'y a rien a dire : l'ecran se tait alors, au lieu
+//  d'annoncer zero probleme.
+// ============================================================
+export function geldMeldung(rows,grenze=6){
+  const zellen=[];
+  for(const r of rows||[]){
+    if(!r||!Array.isArray(r.geldNichtGelesen))continue;
+    for(const f of r.geldNichtGelesen){
+      if(!f)continue;
+      zellen.push((r.blatt?r.blatt+"!":"")+(f.zelle||"Z"+f.zeile)+" „"+f.roh+"“");}}
+  if(!zellen.length)return"";
+  return tt("Geldbeträge nicht gelesen — als 0 € übernommen, bitte in der Datei korrigieren")
+    +" ("+zellen.length+"): "+zellen.slice(0,grenze).join(", ");}

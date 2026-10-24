@@ -516,14 +516,32 @@ const _roh = {
   },
 
   /** DEPUIS le cas : la question part à l'Einsatzleitung — « Frage gesendet ». */
-  async fragen(id, frage, akteur) {
+  async fragen(id, frage, akteur, clientRequestId = null) {
     if (!clean(frage)) throw new Error("Die Frage ist Pflicht");
     const alt = await _roh.liste();
     const f = alt.find((x) => x.id === id);
     if (!f) throw new Error("Fall nicht gefunden");
     if (f.status === FREI) throw new Error("Bereits für Lohn freigegeben");
+    // ============================================================
+    //  24.10.2026 · GATE SWEEP ① — LA MÊME QUESTION REJOUÉE RÉÉCRIVAIT SON
+    //  HEURE. L'id déterministe de la cloche (plus bas) empêchait le second
+    //  avis ; le MONDE, lui, changeait quand même : `frageTs` repartait à
+    //  l'instant du rejeu, et le Verlauf prenait une seconde ligne
+    //  « lohnklaerung_gefragt ». Or cet horodatage EST la date de départ du
+    //  délai de réponse (`frist`, S12 bord 4) : le rejouer repoussait
+    //  l'échéance d'un cas que personne n'avait reposé.
+    //
+    //  LA CLEF VIENT DE L'ÉMETTEUR (`clientRequestId`, l'idiome de la maison
+    //  — `zeitbefundRepository.abrechnungNachtragen`, zeitbefund/repository.js
+    //  l.992-999) et se lit APRÈS les gardes (question Pflicht, cas trouvé,
+    //  Freigabe) : elle ne transforme jamais un geste refusé en geste
+    //  accepté. Une question CORRIGÉE est un envoi neuf, donc une clef neuve
+    //  — elle s'écrit, et sa cloche remplace la précédente comme avant.
+    // ============================================================
+    const ruf = clean(clientRequestId) || null;
+    if (ruf && f.frageRuf === ruf) return f;
     const neu = { ...f, frage: clean(frage), frageTs: new Date().toISOString(),
-      status: "Frage gesendet" };
+      status: "Frage gesendet", ...(ruf ? { frageRuf: ruf } : {}) };
     await sSet(LOHN_KLAERUNG_KEY, alt.map((x) => (x.id === id ? neu : x)));
     await klaerungSpur("lohnklaerung_gefragt", neu, { akteur, vorher: f.status, details: { frage: neu.frage } });
     // 18.10.2026 · train 4 — id DÉTERMINISTE (règle 19 des notifications) : la
