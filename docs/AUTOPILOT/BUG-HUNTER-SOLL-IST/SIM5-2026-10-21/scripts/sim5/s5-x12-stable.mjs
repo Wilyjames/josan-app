@@ -49,9 +49,13 @@ const R = {
   ecrans: {},
 };
 
+// REMESURE 24.10 — repartage de comptes (d2, 17h51) : p-rolle-fahrgemeinschaft
+// est passe a S5B, je ne m'y connecte plus. Restreint a mon seul compte.
+const COMPTES_S5_REMESURE = ["p-rolle-unterkunft"];
+
 const browser = await navigateurS5();
 try {
-  for (const konto of COMPTES_S5) {
+  for (const konto of COMPTES_S5_REMESURE) {
     const c = await ouvrirCompteS5(browser, konto);
     try {
       await ankommen(c.page, STAGING, "/");
