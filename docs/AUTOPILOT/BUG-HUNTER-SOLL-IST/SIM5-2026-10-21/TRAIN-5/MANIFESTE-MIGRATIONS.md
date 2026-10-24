@@ -41,7 +41,7 @@ cette mesure : **`3eaf3c4c9`** (hotfix Lohn).
 | le trou de motif `{was}` | **36 fiches** ; enrichir est bon pour le lecteur et **ne gagne AUCUNE rigueur** ; la fermeture est une campagne de la maison | §6.6 |
 | la fonte du lot PDF | ✅ **POSÉE AUX DEUX MONDES**, tête **`060506593`**, build **`index-DzlWMLpF.js`** (relu par moi), C0 sur les six, suite à **zéro échec**, registres **148/148** | **§10.9** |
 | les deux gestes d'écran du lot PDF | ⚠ **NON JOUÉS** — pas de rôle `sakra` parmi les quinze profils ; mot de Wilfrid : « Laisse ». **Preuve de BANC et de BUNDLE, pas d'ÉCRAN** | §10.9 |
-| `20261022130000`, la ligne de registre | ⚠ **écrite au staging**, contre mon §1.4 — défendable (l'outil a réellement rejoué), mais **la date de la ligne ne dit plus quand l'effet est arrivé** | §10.9 |
+| `20261022130000`, la ligne de registre | ✅ **RIEN à corriger.** Écrite au staging contre mon §1.4, mais la ligne est vraie (l'outil a réellement rejoué) — et le « coût de la date » que j'avais nommé **n'existe pas** : la table n'a aucune colonne de date | §10.9 |
 
 ### Les dettes qui SURVIVENT à tout ce qui précède
 
@@ -1863,9 +1863,28 @@ fenêtre a été respectée dans le bon sens : le client d'abord, elle ensuite.*
 > **Est-ce une fabrication d'histoire ? Non, et il faut le dire aussi précisément que la
 > réserve.** La décision 7 vise l'INSERTION d'une ligne sans application. Ici la migration a été
 > réellement ré-appliquée par l'outil officiel, qui applique puis inscrit puis relit : la ligne
-> est donc littéralement vraie — la chaîne a posé cette migration. **Le seul coût est que la
-> DATE de cette ligne ne dit plus quand l'effet est arrivé** (le 22.10, par une autre voie).
-> Qu'aucun lecteur ne date l'effet depuis le registre : le §1.4 porte la mesure md5 qui le dit.
+> est donc littéralement vraie — la chaîne a posé cette migration.
+>
+> ⚠⚠ **ET LE « COÛT » QUE J'AVAIS NOMMÉ N'EXISTE PAS. Je l'ai inventé, et je le retire.**
+> J'avais écrit : « le seul coût est que la DATE de cette ligne ne dit plus quand l'effet est
+> arrivé ». **Mesuré — la table n'a pas de colonne de date :**
+>
+> ```
+> supabase_migrations.schema_migrations : version (text) · statements (ARRAY) · name (text)
+> la ligne, telle quelle : {"version":"20261022130000","statements":null,
+>                           "name":"cpu_2210_plan_woche_schreiben_schneller"}
+> ```
+>
+> **Trois colonnes, aucune date.** Le `version` ressemble à un horodatage — `20261022130000` —
+> mais c'est le nom de la migration, pas l'heure où elle a été appliquée. **Ce registre ne dit
+> JAMAIS quand un effet est arrivé, pour aucune migration.** Il n'y avait donc rien à mal dater,
+> et mon « coût » était une propriété supposée d'une table que je n'avais pas regardée. Même
+> faute que tout le reste de cette nuit, une fois de plus : **affirmer une propriété d'une chose
+> sans mesurer la chose.**
+>
+> → **Ce qui reste, et c'est tout : la ligne affirme « la chaîne a posé cette migration », et
+> c'est vrai. Il n'y a rien à corriger dans le registre.** Mon §1.4 gardait sa valeur comme
+> conseil de prudence (ne pas faire un geste sans objet), pas comme alerte sur une falsification.
 
 ⚠ **ET CE QUI N'EST PAS PROUVÉ — à lire comme tel.** **Les deux gestes d'écran n'ont pas été
 joués**, ni au staging ni en production, et pas par négligence : **le dépôt d'un
@@ -1887,9 +1906,26 @@ qu'une vraie Sakra, sur son écran, voie un `.jpg` renommé refusé et un fichie
 `flex-zeilen.json` et `WORTLAUT-ABDECKUNG.md` — **et DEUX autres de la même famille que je
 n'avais pas nommées**, que la session de pose a traitées pareil : `k3-datencenter-messung.json`
 (qui porte une mesure **Linux** qu'une course Windows écraserait) et `WELT-DUMP.json`. **Les
-quatre rendus à la tête sans être commis, `git status` propre avant le build.** Sans cet
-avertissement, le build serait parti d'un arbre sale et l'empreinte n'aurait plus été celle de
-la tête annoncée.
+quatre rendus à la tête sans être commis, `git status` propre avant le build.**
+
+⚠ **ET J'AI SUREVALUÉ LA CONSÉQUENCE. Je la corrige.** J'avais écrit : « sans cet avertissement,
+le build serait parti d'un arbre sale et **l'empreinte n'aurait plus été celle de la tête
+annoncée** ». **Mesuré : aucun des quatre n'entre dans le bundle.**
+
+| artefact | fichiers de code d'app qui l'importent |
+|---|---|
+| `src/diagnose/flex-zeilen.json` | **0** — `styles.js` ne le nomme que dans un **commentaire** (l.11475), il ne l'importe pas |
+| `WORTLAUT-ABDECKUNG.md`, `k3-datencenter-messung.json`, `WELT-DUMP.json` | **0** chacun |
+
+**Les commiter n'aurait donc PAS changé l'empreinte du bundle** : aucun code servi ne les lit.
+Ce sont des sorties de mesure, lues par des outils et des bancs.
+
+→ **L'avertissement restait juste, mais pour la raison que j'avais donnée d'abord, pas pour
+celle-là :** ne pas commiter une valeur que la course suivante change de nouveau
+(`flex-zeilen` dérive de 222 à 225 **à chaque** course, de façon déterministe), et garder
+l'arbre propre pour que la tête posée soit exactement celle qui a été mesurée. **Le bénéfice est
+l'honnêteté de la tête, pas l'identité des octets servis.** Je l'avais écrit juste au §10.6,
+puis surévalué en le racontant.
 
 **Ce qui reste du dossier**, et rien de plus : les 21 lignes de preuve périmées qui attendent K2,
 et le correctif du coloreur non commis (§10.5). Le 38/38 est resté intact.
