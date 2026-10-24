@@ -279,6 +279,46 @@ export function matrixAusDemCode(root) {
       if (!perKey.has(k)) perKey.set(k, new Set());
       for (const b of exakt.get(k) || alle) perKey.get(k).add(b);
     }
+
+    //  ============================================================
+    //  24.10.2026 — JE TROUVAIS LA PORTE, ET JE LA JETAIS.
+    //
+    //  La boucle ci-dessus ne lit `exakt` que pour les clefs de `keys`, et
+    //  `keys` vient de `SCHREIB_PRIMITIVE` — une heuristique sur les
+    //  ECRITURES du fichier. Un depot dont les ecritures passent par l'objet
+    //  `kv` enveloppe par `seriellesRepository` n'en declenche AUCUNE : `keys`
+    //  sort vide, la boucle ne tourne pas, et la declaration que j'appelle
+    //  moi-meme « la seule source EXACTE » (route ①, l.222 : la clef ET son
+    //  domaine dans le MEME appel) est perdue.
+    //
+    //  MESURE, AVANT DE CORRIGER — l'ecart porte sur UN cas dans tout le
+    //  depot, pas sur une famille :
+    //    src/modules/abwesenheit/repository.js  state:antraege  abwesenheit
+    //      keys = []   exakt = { state:antraege -> abwesenheit }
+    //  (`ABWESENHEIT_KEY = "state:antraege"`, repository.js:57 ; la garde est
+    //  `wache: torWache("abwesenheit")`, l.161.)
+    //
+    //  CE QUE CA A COUTE : le semis SQL portait la paire, ma recomputation ne
+    //  la portait plus, et le banc l15 ⑥ a ete lu comme « le semis est en
+    //  retard ». Deux migrations l'ont retiree du semis. Pour `state:qualis`
+    //  et `state:statistik` c'etait juste (elles venaient de la route ②, le
+    //  domaine du FICHIER `verwaltung/repository.js`, qui a bien perdu
+    //  `abwesenheit`). Pour `state:antraege`, NON : la porte existe toujours.
+    //  Le banc disait vrai — « le semis du SQL ne peut pas deriver du code » —
+    //  et c'est la derivation qui etait fausse.
+    //
+    //  UNE DECLARATION EXACTE N'A PAS BESOIN D'ETRE CONFIRMEE PAR UNE
+    //  HEURISTIQUE. Les deux gardes qui comptent restent EN AMONT de la sortie
+    //  (`offen`, `ausnahmen` : une clef ecrite hors porte, ou par une methode
+    //  exclue, est ecartee a l'assemblage final) — donc rien ne se relache
+    //  ici : on cesse seulement de perdre ce qu'on avait deja vu.
+    //  ============================================================
+    if (!EXEMPT.test(f))
+      for (const [k, bs] of exakt) {
+        if (keys.has(k)) continue;              // deja traite par la boucle
+        if (!perKey.has(k)) perKey.set(k, new Set());
+        bs.forEach((b) => perKey.get(k).add(b));
+      }
   }
 
   const paare = [];
