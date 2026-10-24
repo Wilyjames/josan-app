@@ -1270,6 +1270,115 @@ son adresse exacte est à prendre dans la marche de la session de pose.
 
 ---
 
+## 10. LA MARCHE DE LA FONTE DU LOT PDF — écrite sur le mot de Wilfrid, à jouer par la session de pose
+
+**Mot de Wilfrid, relayé par la session du lot PDF, ses termes :** « Oui, demande une fonte
+neuve qui emporte ta branche, avec sa suite entiere puis la pose. »
+
+**Qui la joue : la session de pose, pas moi.** Je tranche et je prépare ; elle a le dépôt, la
+chaîne, le build et les deux mondes. Elle a déjà mené les fontes des trains 6, 7 et 8 cette
+nuit. Ce §10 est sa marche.
+
+### 10.1 Ce que la fonte emporte, mesuré
+
+| | |
+|---|---|
+| branche | `origin/claude/train6-ln-pdf-ouvrable-5d3666` |
+| tête | **`0a0004829`** — 26 commits sur `c76f70b69`, poussée, arbre propre |
+| l'autre parent | la tête EN LIGNE **`31b1c260d`** (train 8) |
+
+**Les deux exigences de Wilfrid que la production ne porte PAS**, vérifiées fichier par
+fichier — les deux autorités existent dans le lot et **comptent 0 ligne dans l'arbre en
+ligne** :
+
+| exigence | autorité | mesure |
+|---|---|---|
+| ① « les leistungsnachweis uploade par les sakra doivent uniquement et exclusivement etre en pdf » | `src/lib/dokument/nurPdf.js` | **177 lignes dans le lot, absent en ligne.** Verdict pris **sur les octets** : `PDF_MAGIE = "%PDF-"` (l.57), ISO 32000-1 §7.5.2 cité l.22 — un `foto.jpg` renommé `.pdf` arrive en `application/pdf` et est refusé quand même |
+| ② « tout ce qui est upload dans l app doit pouvoir etre visible etreouvrable..lorsquon clik dessus » | `src/components/dateiAnsicht.js` | **103 lignes dans le lot, absent en ligne** |
+
+`git diff --shortstat c76f70b69 0a0004829 -- src` : **26 fichiers, 1 870 insertions, 162
+suppressions** (son compte de « 17 fichiers d'app, 498+/142− » porte sur les seuls fichiers
+d'application, le mien inclut ses bancs ; les deux sont justes dans leur périmètre).
+
+### 10.2 LES DIX CONFLITS, re-mesurés et classés par la loi du §5.2 quater
+
+`git merge-tree --write-tree --name-only 31b1c260d 0a0004829` → rc=1, arbre `422b9ff5f`,
+**dix CONFLICT.** Sa liste est exacte, fichier pour fichier. Et la loi les coupe en deux :
+
+**A) HUIT ARTEFACTS DÉRIVÉS → ne choisir AUCUN côté, RE-DÉRIVER par leur outil.**
+Prendre un côté donne un artefact faux **pour la source fondue**, des deux côtés.
+
+| fichier | son outil |
+|---|---|
+| `src/diagnose/gate-sweep.json` | `src/__tests__/gate-sweep.test.js` (étape 3a) |
+| `src/diagnose/flex-zeilen.json` | `gardes/flex-zeilen-sweep.mjs` |
+| `docs/…/LAUF-4/JOUBAR-TABELLE.json` | `lauf4/joubar.mjs` |
+| `docs/…/LAUF-4/LIENS-PLAN.json` | `lauf4/liens.mjs` |
+| `docs/…/LAUF-4/LIENS-LAUF-4.json` | `lauf4/bilan.mjs` / `deckung-plan.mjs` |
+| `docs/…/LAUF-4/PROFIL-TAGE.json` | `lauf4/profil-tage.mjs` |
+| `docs/…/LAUF-4/drehbuch/2026-12-03.kontrolle.json` | la chaîne, `kontrollen.mjs` |
+| `docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md` | `loi/wortlaut-abdeckung.mjs` |
+
+**B) DEUX TENUS À LA MAIN → le plus RICHE, champ par champ.**
+
+| fichier | résolution |
+|---|---|
+| `scripts/v10/lauf4/kontrollen.mjs` | ⚠ **PRENDRE LE CÔTÉ EN LIGNE sur les neuf fiches `monat` d'`unterkunft`.** Re-vérifié par moi, fiche par fiche : le côté en ligne porte `was` (131 à 243 caractères) sur **les neuf**, le lot ne le porte sur **aucune**. **9 sur 9.** C'est tranché, ne pas le rejuger |
+| `src/__tests__/lauf4/befunde-01-…test.js` | **à LIRE, pas à trancher au `-X`** : le côté du lot met L'EMPREINTE à zéro (le témoin du faux vert mort par réparation), le côté en ligne porte la version du train 5 |
+
+**⛔ Les interdits, et ils sont tous mesurés cette nuit :**
+- **aucun `-X` sur `src/i18n.auto.js`** — trois parties y écrivent (§3.1, §6.4) ;
+- **ne pas lancer `recalage-par-motif.mjs`** (§5.2, §5.2 bis) ;
+- **ne réparer à la main AUCUN pointeur d'ancre** : après la re-dérivation des huit, les 238
+  ancres décalées du lot (10 121 pointeurs) **se ferment toutes seules** — c'est exactement ce
+  qui s'est passé pour les pointeurs du train 5 (§5.2 quinquies).
+
+### 10.3 LES TROIS PIÈGES DE LA SUITE, à lire AVANT de la lancer
+
+Ils viennent de ses propres mesures de cette nuit, et chacun a fabriqué un faux rouge :
+
+1. **UNE SEULE SUITE À LA FOIS, et vérifier qu'aucune course ne PEND** avant de lancer :
+   `Get-Process node`. **Un fichier de sortie à 0 octet après quelques minutes veut dire qu'elle
+   PEND, pas qu'elle tourne.** La sienne a pendu 4 h et fabriqué 4 rouges, à 4,4 h par banc,
+   tous faux.
+2. **PAS entre 00 h 00 et 02 h 00 de Berlin** : entre minuit Berlin et minuit UTC,
+   `fuhrpark r12 ⑮` compte 60 jours là où il en faut 61, et **accuse un lot innocent sur un
+   dépôt vert**.
+3. **`d2-waisenzeile-nichts-angehakt ①` peut rougir sans coupable** : il relit 95,6 Mo à chaque
+   appel, deux clauses l'appellent, 4,3 s à cache chaud contre **plus de 60 s à cache froid**
+   pour une échéance de 20 s. **L'échéance tombe entre les deux régimes : la clause mesure le
+   cache disque, pas le dépôt.** Rejoué seul il est vert 2 fois sur 3. **Le voir rouge n'accuse
+   rien : le rejouer seul d'abord.**
+   Dossier : `docs/TRAIN6/NUR-PDF-UND-OEFFENBAR/UN-BANC-QUI-MESURE-LE-CACHE-DISQUE.md`
+
+### 10.4 La marche, pas à pas
+
+| # | geste | preuve exigée |
+|---|---|---|
+| **1** | Fusionner `0a0004829` dans `31b1c260d` dans un arbre de pose propre. Résoudre les dix comme au §10.2. | `git status` propre, aucun marqueur |
+| **2** | **C0 et C0 bis (§0)** sur la tête fondue. Acquis par construction puisque `31b1c260d` est un parent — **le vérifier quand même**, c'est le prix d'une ligne de commande | les cinq patch-id du hotfix à `oui` |
+| **3** | **RE-DÉRIVER les huit** (§10.2 A) : `gate-sweep.test.js`, puis `kontrollen.mjs` **au point fixe en 2 passes**, puis les 11 commandes de la chaîne, puis `flex-zeilen-sweep.mjs` et `wortlaut-abdeckung.mjs`. Commiter ce qu'elles réécrivent, **jamais à la main** | rc=0 partout ; empreinte des `*.kontrolle.json` identique aux deux passes |
+| **4** | **La suite complète sous serrure**, en ayant lu le §10.3. `grep -c setup-netzsperre vite.config.js` = 1 avant de lancer | **ZÉRO rouge.** Un rouge se rejoue SEUL avant d'accuser |
+| **5** | `npm run build`, relever l'empreinte du bundle | rc=0, nom du bundle noté |
+| **6** | **STAGING**, puis les deux gestes de Wilfrid à l'écran : un `.jpg` renommé `.pdf` est **refusé** ; un fichier déposé **s'ouvre au clic** | octets et md5 du servi = bundle local ; les deux gestes vus |
+| **7** | **PRODUCTION**, à l'identique, puis sondes et 4 minutes de garde | 4 services `ACTIVE_HEALTHY`, 0,0 rollback/s |
+| **8** | **MIGRATIONS : AUCUNE** — à vérifier, pas à supposer | `git diff --name-only 31b1c260d <tête fondue> -- supabase/migrations` → vide |
+
+### 10.5 ⛔ CE QUI DOIT RESTER OUVERT, PAR DÉCISION DE WILFRID
+
+**Ne pas refermer en passant** le correctif du coloreur
+(`correctif-pret-register-spalten.mjs.txt`) : il reste **NON COMMIS**. Mot de Wilfrid : « K2
+rejoue ou retire les 21 lignes d'abord, puis il se commettra sans aucun rouge. » Les 2 lignes du
+côté écran d'abord. La garde `sceaux-morts-aucun-de-plus.test.js` tient la borne entre-temps.
+
+**Et ce que la session du lot PDF dit elle-même de sa tête, à ne pas prendre pour plus :** sa
+dernière suite complète verte porte sur `079c31e99` (2 920 fichiers, 37 894 clauses, 0 rouge) ;
+depuis, ses commits sont des bancs et des dossiers, et ses deux gardes neuves sont à 5/5 et
+4/4, éprouvées par sabotage. **Elle n'a PAS rejoué la suite entière sur `0a0004829`.** C'est
+l'étape 4 qui doit le faire, sur la tête FONDUE — et c'est la seule qui compte.
+
+---
+
 ## 8. CE QUE CE DOCUMENT NE FAIT PAS
 
 Il ne pose rien, il ne déploie rien, il ne fusionne rien, il n'applique aucune migration et il
