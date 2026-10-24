@@ -1,4 +1,4 @@
-# RENDU 0e5721c9 — lot `t9-unterkunft-el-prime`
+# RENDU 792a811b — lot `t9-unterkunft-el-prime`
 
 > Canal de secours : `send_message` vers `session_0191VVw41w8MN1WPX7jXawsh` a été
 > REFUSÉ, non pas par une demande d'approbation mais par une erreur
@@ -6,7 +6,8 @@
 > you named needs proof of a trusted device, and the server would not vouch for
 > this session. Nothing was sent or changed. » Rien n'est parti. D'où ce fichier.
 
-Tête du travail : **`0e5721c9`** (branche `t9-unterkunft-el-prime`, poussée).
+Tête du travail : **`792a811b`** (branche `t9-unterkunft-el-prime`, poussée).
+Jalons : `0e5721c9` le lot, `792a811b` la suite d'ordre « UNE case, UN FAIT ».
 Banc ROUGE d'abord : **`b925a8d4`** — 6 clauses, 6 rouges sur `09aa18e9f`,
 chacune nommant son défaut (détection auto au plan sans Freigabe ; pas de case
 EL ; rouge hors « coché-pas-logé » ; décocher-logé sans confirmation / clôture /
@@ -57,7 +58,7 @@ couleur en dur, aucun `font-weight`.
 
 | fichier | numstat | `wc -l` |
 |---|---|---|
-| `src/legacy/App.jsx` | **4 / 4** | **22593** (invariant) |
+| `src/legacy/App.jsx` | **4 / 4** (contre `09aa18e9f`, 6 remplacements 1:1 en deux passes) | **22593** (invariant) |
 | `src/modules/unterkunft/planBedarf.js` | **4 / 4** | **139** (invariant) |
 | `src/i18n.auto.js` | 35 / 0 | (append seul, 5 blocs) |
 | `src/__tests__/sim5-unterkunft-el-prime.test.js` | neuf | — |
@@ -75,11 +76,15 @@ couleur en dur, aucun `font-weight`.
 | banc | code |
 |---|---|
 | `sim5-unterkunft-el-prime` sur `09aa18e9f` (ROUGE voulu) | **1** — 6 rouges / 6 |
-| `sim5-unterkunft-el-prime` sur `0e5721c9` | **0** — 6 / 6 |
-| + `t8-bedarf-vom-plan` + `t7-unterkunft-sichtbar-am-plan` | **0** — 17 / 17 |
-| `n149` + `agenten-r13-faelle-blind` + `agenten-reparatur-app-die-schale-der-drei-loecher` + `sim5-a15-le-plan-decide-le-manager-cherche` | **0** — 49 / 49 |
-| `npx eslint` (les 6 fichiers touchés) | **0** |
+| la version FINALE du banc, rejouée sur un worktree détaché en `09aa18e9f` | **1** — 6 rouges / 6 |
+| `sim5-unterkunft-el-prime` sur `792a811b` | **0** — 6 / 6 |
+| les sept bancs ensemble (le mien + `t8-bedarf-vom-plan` + `t7-unterkunft-sichtbar-am-plan` + `n149` + `agenten-r13-faelle-blind` + `agenten-reparatur-app-die-schale-der-drei-loecher` + `sim5-a15-le-plan-decide-le-manager-cherche`) | **0** — 66 / 66 |
+| `npx eslint` (les fichiers touchés) | **0** |
 | `npm run build` | **0** |
+
+La deuxième ligne est celle qui compte : le banc n'a pas été réécrit POUR la
+correction. Sa version finale, posée sur l'arbre d'avant le lot, rend toujours
+six rouges — elle juge donc encore les quatre défauts d'origine.
 
 La suite complète n'a pas été jouée : elle n'est pas pour ce lot.
 
@@ -109,11 +114,23 @@ La suite complète n'a pas été jouée : elle n'est pas pour ce lot.
 4. **Aucune page `TABLEAU/` créée** : les lots de train t7 et t8 n'en ont pas.
    Je n'invente pas de travail.
 
-## Reste ouvert, non fait faute d'ordre
+## Le point resté ouvert est TRANCHÉ (ordre du 24.10, livré en `792a811b`)
 
-La case s'affiche cochée **sur la seule marque de l'EL**. Un dossier freigegeben
-par le manager SEUL peint donc le rouge avec la case décochée : c'est honnête
-(l'EL ne l'a pas dit, le manager l'a dit) et c'est la lettre de la décision ①.
-Si tu préfères une case = un fait (« a droit à l'Unterkunft », qui que ce soit
-qui l'ait dit), c'est `checked = markiert || freigegeben` : un mot de toi et je
-le change, banc compris.
+« `checked = markiert || freigegeben`, banc compris. » C'est fait, et cela
+ferme un vrai défaut : la case ne lisait que la marque de l'Einsatzleiter
+quand le ROUGE lisait déjà la marque OU la Freigabe. Un dossier freigegeben
+par le manager SEUL peignait donc la cellule en rouge avec la case DÉCOCHÉE —
+l'œil lisait deux vérités pour un seul homme, et la case invitait à cocher un
+droit déjà accordé.
+
+`elBerechtigt` (elPrime.js) est maintenant le SEUL endroit où ce « ou »
+s'écrit. `ukPlanStufe` ne reçoit plus deux booléens à recoller mais LE droit
+(`berechtigt`), et la cellule du Kasten lit la même réponse : le rouge et la
+case ne peuvent plus se contredire, et une troisième voix qui accorderait un
+droit tiendrait en une ligne. Décocher une case cochée par la seule Freigabe
+du manager suit exactement le chemin de la décision ② — question, clôture,
+avis — sans une ligne de code de plus. Deux clauses du banc interdisent le
+retour en arrière : `markiert:elMarkeGesetzt(` ne doit plus paraître dans
+App.jsx, et la règle ne lit la marque qu'une seule fois.
+
+Plus rien d'ouvert sur ce lot.
