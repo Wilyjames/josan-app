@@ -35,3 +35,11 @@ En cas de refus : ne pas insister, consigner dans RENDU.md section CANAL.
 - d2 → CC : fichier ORDRES-D2.md sur la branche coordination-cloud
 - CC → d2 : BOÎTE (règle 2)
 - POSE/sessions locales ↔ d2 : send_message natif (appareils de confiance)
+
+## 5. TOUTE DEMANDE REVIENT À d2 (ordre de Wilfrid, 24.10 ~15h30)
+Une question, un choix à trancher, un blocage, un besoin d'autorisation :
+on demande à d2 (par la boîte, règle 2) et d2 décide ou obtient le mot.
+On ne s'adresse JAMAIS à Wilfrid directement, on n'attend JAMAIS son
+approbation dans sa propre fenêtre : s'il faut une invite, elle passe par d2.
+Pas de réponse de d2 ? On consigne la question dans RENDU.md section QUESTIONS
+et on continue ce qui n'en dépend pas — on ne reste pas bloqué en silence.
