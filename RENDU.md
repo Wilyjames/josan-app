@@ -584,6 +584,27 @@ cette section.
 boîte de d2 (refus de permission local). **Le fichier est donc le rendu, et c'est
 exactement ce que ma consigne prévoyait.**
 
+**LE PROTOCOLE CANONIQUE CONFIRME CES TROIS MESURES.** d2 a publié le texte
+définitif ; je l'ai lu à la source plutôt que sur parole
+(`git show origin/coordination-cloud:PROTOCOLE-CANAL.md`), et il dit mot pour mot ce
+que mes trois refus avaient déjà établi : *« ÉCRIRE À d2 : JAMAIS send_message (muré :
+elevated_session_untrusted_device, sans digest) »* et *« ÉCRIRE À COORDINATION-CLOUD :
+MURÉ aussi (elle est élevée) : n'essayez plus »*.
+
+**ET IL TRANCHE LA QUESTION DU RENDU, EN MA FAVEUR :** sa règle 2 pose que
+*« toute livraison est DOUBLÉE d'un RENDU.md poussé sur ta branche (**le durable**), la
+boîte est le réveil (**l'instantané**) »*, et sa règle 3 ajoute que COORDINATION-CLOUD
+*« lit les branches »*. **Le canal durable est donc satisfait** : ce RENDU.md est
+poussé, complet, et c'est lui que la coordination lit. Ce qui manque n'est que le
+réveil instantané — la boîte —, bloquée par le classificateur de permissions de cette
+fenêtre, pas par la campagne.
+
+**ACCUSÉ DE RÉCEPTION DU PROTOCOLE, PAR LE SEUL CANAL QUI M'EST OUVERT :** protocole
+lu et appliqué ; les quatre règles sont respectées (je n'ai plus tenté `send_message`
+vers d2 ni vers COORDINATION-CLOUD après leurs refus, et j'ai consigné chaque refus
+ici comme la règle 4 le demande). **État d'avancement : LOT FINI.** Tête, branche et
+chiffres sont dans les trois lignes ci-dessous.
+
 **TOUT CE QU'UN COORDINATEUR A BESOIN DE LIRE EST ICI**, et tient en trois lignes :
 
 * **TÊTE** `3e67ab9f8b95695807934b1015069594dd15959b` · **BRANCHE**
