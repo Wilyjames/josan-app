@@ -732,6 +732,59 @@ sur l'arbre fondu, sinon la table est fausse pour la source fondue. Vaut pour le
 L'étape 3 de la marche (§3.2) faisait déjà cela sans le nommer. **Elle est maintenant nommée, et
 c'est la bonne raison de la jouer.**
 
+### 5.2 quinquies MON « ZÉRO » ÉTAIT JUSTE, ET INCOMPLET : il y a CINQ tables, pas trois
+
+Elle a retiré son « 430 dans la production » et m'a rendu la mesure qui nous départage : **je ne
+mesurais que trois des cinq tables.** Vérifié — cinq existent, et leur dernier commit les
+sépare en deux classes :
+
+| table | dernier commit qui la touche |
+|---|---|
+| `ANKER-LECTEUR-K7-TABLE.json` | `09aa18e9f` — **24.10** (la fonte du train 8) |
+| `ANKER-LECTEUR-KONTROLLE-TABLE.json` | `09aa18e9f` — **24.10** |
+| `ANKER-LECTEUR-V3-TABLE.json` | `09aa18e9f` — **24.10** |
+| `ANKER-LECTEUR-DECKUNG-TABLE.json` | `5f8654216` — **15.10**, neuf jours |
+| `ANKER-LECTEUR-REGRESSION-TABLE.json` | `5f8654216` — **15.10**, neuf jours |
+
+Et la mesure, table par table, sur trois arbres :
+
+| table | EN LIGNE `31b1c260d` | `train5-compo` | base `c76f70b69` |
+|---|---|---|---|
+| K7 | 898 justes, **0 décalée** | 898 / **0** | 895 / **0** |
+| KONTROLLE | 824 justes, **0 décalée** | 824 / **0** | 821 / **0** |
+| V3 | 899 justes, **0 décalée** | 899 / **0** | 896 / **0** |
+| **DECKUNG** | 97 justes, **295 décalées** sur 295 ancres / 31 fichiers | **295** | **295** |
+| **REGRESSION** | 0 juste, **2 décalées** | **2** | **2** |
+
+**Les deux verdicts tiennent ensemble, et c'est ça le résultat :**
+
+1. **Les trois tables que la chaîne MAINTIENT sont exactes à la citation près, dans l'arbre que
+   la production sert.** Mon §5.2 quater n'est pas démenti : ce que la pose régénère est juste.
+2. **Les deux tables que la chaîne N'A PLUS RÉGÉNÉRÉES depuis le 15.10 portent 297 citations
+   périmées — IDENTIQUEMENT dans les trois arbres.** Identiques partout : ce n'est donc le
+   défaut d'aucune pose, ni le sien ni le nôtre. C'est un artefact que la chaîne a abandonné il
+   y a neuf jours et que personne ne lit.
+
+*(Son 2 168 compte les OCCURRENCES, mes 297 les citations DISTINCTES : même objet, deux unités.
+Et je ne reproduis pas son « base 1 386 / 49 ancres » sur les trois tables vivantes — j'y
+mesure 0 des deux côtés. Elle lit le champ vivant `zeilen[].ecrans[].ancres[]`, moi le texte
+brut ; sur les trois tables maintenues nos deux lectures concordent à zéro, et je ne tranche pas
+l'écart sur la base, qui ne change aucun verdict.)*
+
+→ **Décision pour la marche : ne RIEN faire de ces deux tables pendant une fonte.** Elles sont
+identiques dans tous les arbres, donc elles ne conflictent pas, et rien ne les lit. Mais **je les
+nomme, parce qu'une chaîne qui a cessé de régénérer deux de ses cinq sorties pourrit en
+silence** : soit la chaîne les reprend (et alors les 297 tombent d'elles-mêmes, comme les
+pointeurs du train 5 sont tombés), soit elles sont archivées avec leur date. C'est une décision
+de la maison, de la même forme que la campagne du §6.6 — et c'est la seule dette de cette
+famille qui survive à toutes les poses de la nuit.
+
+**Et sa règle de contrôle, que je reprends, parce qu'elle m'aurait servi aussi :** *quand
+l'outil a écrit la table EN DERNIER sur l'arbre mesuré et qu'un comparateur la contredit, c'est
+le comparateur qui a tort.* Il suffit de demander la date à `git log -1 -- <la table>` avant de
+publier un périmé. Les trois tables justes portaient `09aa18e9f` ; les deux fausses portaient
+le 15 octobre. **La question se répondait par git, pas par un balayage.**
+
 ---
 
 ## 6. LA RÈGLE GÉNÉRALE, ET CE QUE CHAQUE FONTE DOIT EMPORTER
