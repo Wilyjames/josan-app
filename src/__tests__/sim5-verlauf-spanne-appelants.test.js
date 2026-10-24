@@ -15,8 +15,8 @@
 //  banc OPT-01 de la ligne 266 de `VerlaufView.jsx` : quand le remplacement
 //  1:1 ampute, on le prouve et on ne l'écrit pas.
 //
-//  LA DOCTRINE EST ÉCRITE DANS `verlauf.js` LUI-MÊME (l.1085) : « Seul celui
-//  qui SAIT la période qu'il MONTRE la passe. » Les trois sites ne montrent
+//  LA DOCTRINE EST ÉCRITE DANS `verlauf.js` LUI-MÊME (l.1088) : « Seul celui
+//  qui SAIT la période qu'il montre la passe. » Les trois sites ne montrent
 //  aucune période — deux COMPTENT à travers tout le temps, le troisième
 //  CHERCHE un geste qui peut venir de n'importe quand.
 //
@@ -39,8 +39,8 @@
 //     (« le clic qui revient PLUS TARD », l.98), qui peut dater de n'importe
 //     quand. Et deux faits de la maison la rendent imbornable pour de bon :
 //     une entrée au `ts` illisible dort dans `ohne-datum`, qui n'est DANS
-//     AUCUNE spanne (en-tête l.1104) ; et l'horloge du poste RECULE pour de
-//     vrai dans ce produit (l.750). Une garde qui rate sa cible écrit un
+//     AUCUNE spanne (en-tête l.1114) ; et l'horloge du poste RECULE pour de
+//     vrai dans ce produit (l.756). Une garde qui rate sa cible écrit un
 //     doublon dans un journal append-only : rien ne le dé-écrira.
 //
 //  CE BANC EST UNE DIGUE, PAS UN GEL. Il n'interdit pas de borner ces trois
@@ -63,7 +63,7 @@ const ligne = (src, n) => src.split(LF)[n - 1] || "";
 // ------------------------------------------------------------
 //  LA COUCHE DE LECTURE, ESPIONNÉE. `verlaufListe` descend sur `sGetPraefix`
 //  (tout) ou sur `sGetBereich` (borné) selon qu'elle tient une spanne ou non
-//  (`scheibenLesen`, verlauf.js:1135). On intercepte les DEUX pour voir
+//  (`scheibenLesen`, verlauf.js:1138). On intercepte les DEUX pour voir
 //  laquelle reçoit l'appel, et avec quelles bornes.
 // ------------------------------------------------------------
 const espion = { praefix: [], bereich: [] };
@@ -186,7 +186,7 @@ describe("SIM5 · T10 — la spanne et les trois appelants nommés", () => {
     });
 
     it("PREUVE B — l'horloge RECULE dans ce produit, et le coussin d'un jour n'est pas là pour ça", () => {
-      // Mesuré par la maison, pas supposé : `verlauf.js` (l.750) renvoie au
+      // Mesuré par la maison, pas supposé : `verlauf.js` (l.756) renvoie au
       // banc g1 Durchführung — « horloge au 06.10 à 22 h, entrées déjà
       // écrites au 07.10 à 18 h ». Donc la correction ÉCRITE après l'entrée
       // d'origine peut porter un `ts` ANTÉRIEUR d'elle, et dormir dans une
@@ -205,7 +205,7 @@ describe("SIM5 · T10 — la spanne et les trois appelants nommés", () => {
         "un recul de 20 h tombe dans le coussin d'un jour").toBe(true);
 
       // MAIS CE COUSSIN N'EST PAS UNE GARANTIE : il existe pour le décalage
-      // UTC/local (en-tête l.1094 : « l'élargissement d'un jour [...] la clef
+      // UTC/local (en-tête l.1093 : « l'élargissement d'un jour [...] la clef
       // porte le jour UTC, le filtre lit le jour LOCAL »), pas pour l'horloge.
       // Rien ne borne de combien un poste peut reculer ; au-delà du jour, la
       // garde rate sa cible et le doublon part dans un journal append-only.
