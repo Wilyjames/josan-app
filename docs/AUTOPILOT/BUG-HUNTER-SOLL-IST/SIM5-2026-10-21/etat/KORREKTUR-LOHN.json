@@ -1,0 +1,24 @@
+{
+ "ligne": "KORREKTUR-LOHN",
+ "role": "ligne de correction, campagne SIM5 (RE-MESURE du 24.10.2026)",
+ "branche": "sim5-korrektur-lohn",
+ "base": "origin/sim5-remesure-s2 (53391eae), elle-même sur pose-deux-lignees (6cea6e7b5)",
+ "comptes": ["p-rolle-lohn"],
+ "comptes_ouverts_ailleurs": "aucun — p-rolle-lohn m'a été transféré par la coordination, S2 ayant terminé et étant archivée",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "build_servi": "index-Cj1OXjO1.js",
+ "ecarts_recus": 2,
+ "ecarts_fermes": 2,
+ "ecarts_ouverts": 0,
+ "verdicts": { "corrige-donnee": 2, "corrige-SOLL": 0, "defaut-code-declare": 0 },
+ "ecritures_metier_du_run": 3,
+ "champs_touches": [
+  "funktionsZusaetze[100] : 0 → 1",
+  "loehne[M05][\"150 SA\"] (taux fixe) : 3 → vide",
+  "loehne[M05].zusaetze[150] : absent → 3"
+ ],
+ "sql_execute": 0,
+ "code_modifie": 0,
+ "etat": "LIVRÉ",
+ "t": "2026-10-24"
+}
