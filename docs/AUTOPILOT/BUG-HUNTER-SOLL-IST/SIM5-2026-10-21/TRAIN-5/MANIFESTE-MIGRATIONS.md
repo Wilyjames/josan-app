@@ -883,17 +883,83 @@ COMPTER (`expect(r.zeilen.length + r.portees.length).toBe(Object.keys(signe.deci
 `expect(z.sansEcran + z.surEcranReel).toBe(z.n)`). **Aucune assertion ne résout un numéro de
 ligne contre la source.**
 
-**La conclusion tient donc, mais la garantie est plus faible qu'annoncée** — et c'est la seule
-raison de corriger la prémisse : la dette n'est pas du papier que personne ne touche, c'est un
-stock **lu, non résolu**. Le jour où une clause se met à résoudre ces numéros, les 290 passent
-d'inertes à rouges d'un coup. **Inerte aujourd'hui, armé si quelqu'un les résout.** C'est ce
-qu'il faut écrire pour que la prochaine session ne la croie pas fermée.
+### 5.2 octies ⭐⭐ NI ELLE NI MOI : c'est LU, RÉSOLU, et la tolérance est DÉJÀ ÉCRITE
 
-⚠ **Ils ne sont pas abandonnés par décision** : `leser-anker.mjs`, `register-spalten.mjs`,
-`pruefer.mjs` et sept autres scripts de la chaîne les nomment. Ce ne sont donc pas des reliques
-qu'on aurait choisi de figer — **c'est la chaîne qui a cessé de les réécrire**, alors que les
-trois `…-TABLE` le sont à chaque fonte. Les étapes [8] à [11] écrivent les `TABLE` et pas les
-`PREUVES` ; pourquoi, je ne l'établis pas.
+**Je retire « armé si quelqu'un les résout ».** Quelqu'un les résout déjà, et a décidé que non.
+Vérifié ligne pour ligne dans `scripts/v10/lauf4/leser-anker.mjs` de la tête en ligne :
+
+```js
+// l.431  Z = readFileSync(join(RACINE, datei), "utf8").split("\n")
+// l.434  passt = (l) => l.includes(g.praefix) && /data-(?:anker|testid|geste)=\{/.test(l)
+// l.436  if (passt(Z[zl - 1] || "")) return { ort: g.ort }          // la ligne citée tient
+// l.433  catch → fehler.push(`RÉGRESSION — ${datei} n'existe plus`)        → ROUGE
+// l.437  j < 0  → fehler.push(`RÉGRESSION — ne construit plus d'ancre`)    → ROUGE
+// l.438  sinon  → abweichungen.push(`dérive … ${g.ort} -> ${datei}:${j+1}`) → NOMMÉE, NON BLOQUANTE
+```
+
+**`pruefeTabelle` ne compte pas : il ouvre le fichier et juge la ligne.** Et il distingue
+exactement ce que nous avons passé la nuit à redécouvrir : **l'écrivain a disparu du fichier →
+ça rougit ; il y est à une autre ligne → c'est nommé avec sa correction et ça ne rougit pas.**
+Le CLI l'imprime à chaque tour : `console.log("(dérive, non bloquante) " + x)`.
+
+La raison est écrite dans le code même, au-dessus de la fonction :
+
+> « **Une table de propositions qui rougirait au premier commit qui déplace dix lignes ne serait
+> jamais signée.** »
+
+**Donc nos deux verdicts tombent, et le sien aussi :**
+
+| | ce qui était dit | ce qui est |
+|---|---|---|
+| elle | « du papier que personne ne lit » | **faux** : c'est lu |
+| moi | « lu, non résolu, armé si quelqu'un les résout » | **faux** : c'est résolu, et la tolérance est délibérée |
+
+**Ce que nous comptions tous les deux comme « périmé » est exactement ce que la maison classe en
+`abweichungen` : nommé, corrigé à la volée, délibérément vert.** Elle le savait avant nous deux.
+
+⚠ **Et nos deux comparateurs ignoraient une QUATRIÈME forme.** Le vrai prédicat est
+`/data-(?:anker|testid|geste)=\{/` — trois noms d'attribut **et la forme `={`**, l'expression
+JSX. Nos deux relevés cherchaient `data-anker="…"` avec un guillemet. **Cinquième récurrence de
+la même faute, et la maison, elle, connaît les quatre.**
+
+⚠ **Et les « 290 » et « 471 » étaient eux-mêmes des artefacts de balayage de texte.** Parcouru
+par la STRUCTURE, en ne comptant que les chaînes qui SONT un pointeur (valeur de champ, pas
+sous-chaîne dans une phrase), `decisions` en porte **huit** : `preuveGebaut.ort` 6, `preuve` 1,
+`preuveRendu` 1. **Nos deux chiffres comptaient des numéros de ligne cités dans des MOTIFS en
+prose.** Trois unités pour la même question, et aucune des trois n'était la bonne.
+
+⚠ **Ils ne sont pas abandonnés par décision** : dix scripts de la chaîne les nomment. Et
+**pourquoi la chaîne ne les réécrit plus est maintenant établi — c'est un `process.exit`.**
+Vérifié dans `leser-anker.mjs` de la tête en ligne :
+
+```js
+// l.700  if (--pruefen || --tabelle) { … writeFileSync(DATEIEN.tabelle) …
+// l.716    process.exit(fehler.length ? 1 : 0)     ← LA SORTIE
+// l.718  const d = dossier(LOTS)                   ← jamais atteint
+// l.720  if (--dossier) { writeFileSync(DATEIEN.preuves) }   ← la seule écriture des PREUVES
+```
+
+Et la marche de la chaîne (`LANCEMENT-CLOUD-LAUF-4.md:183`) passe **trois appels, tous
+`--tabelle`, jamais `--dossier`** :
+`leser-anker.mjs --tabelle`, `--lots v3 --tabelle`, `--lots kontrolle --tabelle`.
+
+→ **Les sept gelés sont STRUCTURELLEMENT INATTEIGNABLES depuis l'appel de la marche**, et
+depuis que la marche est écrite ainsi. Ce n'est ni une décision ni un oubli ponctuel : c'est
+une sortie de programme placée entre les deux écritures. **Et personne ne l'a vu parce que rien
+en aval ne les réclame** : `leser-anker-poser.mjs:511` exige la TABLE (« table absente — jouer
+d'abord … `--pruefen --tabelle` »), jamais le dossier.
+
+**La réparation tient en une ligne, et elle n'est ni à moi ni à la session du lot PDF :** soit
+la marche passe trois appels de plus avec `--dossier`, soit le CLI écrit les deux AVANT de
+sortir. **Le second est plus sûr — une marche se réécrit, un `process.exit` ne s'oublie pas.**
+C'est l'outil d'un autre lot ; la décision revient à la maison, et elle se prend sur ce
+paragraphe plutôt que sur un compte.
+
+**⭐ LA LOI, qui dépasse ce cas :** *deux sorties d'un même outil séparées par un `process.exit`
+— une marche qui ne passe qu'un drapeau abandonne l'autre sortie EN SILENCE, et aucun banc ne
+le dit puisque rien en aval ne la réclame.* C'est la jumelle exacte du §6.5 ③ : un CHAMP que
+rien ne lit n'a aucun banc pour le défendre ; ici, une **SORTIE que rien ne réclame** n'en a pas
+non plus.
 
 → **Verdict, et il est inchangé pour la pose :** ces sept fichiers sont **identiques dans tous
 les arbres** (base, train 5, tête en ligne), donc ils ne conflictent à aucune fonte et aucune
