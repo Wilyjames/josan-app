@@ -185,3 +185,29 @@ GESTES DE DONNÉES POUR POSE (à blanc d'abord, détail au RENDU ①a/①b/①c)
 - noms sans fiche : node scripts/dispo/woche-ersetzen.mjs --welt=prod --montag=26.10 (sans --anwenden) → liste pour Wilfrid, nom par nom (clause 528) ;
 - matériels composés : node scripts/dispo/kw43-material-artikel.mjs --welt=prod --woche=26.10-01.11.26 (sans --anwenden) → 2 lignes pour Wilfrid ;
 - fiche « Kein Bestellung » dzhwyb0 : séquence en 4 pas au RENDU (cases d'abord, texte en bemerkung — placement à trancher par Wilfrid —, fiche ensuite, garde-fou des non-noms à assigner).
+
+---
+
+## ADDENDUM 15h30 UTC — DÉCISIONS DE WILFRID SUR LES DONNÉES KW44 (d2, nominatif)
+
+Wilfrid a tranché les trois points de données du RENDU de KW44-RELÈVE (①a/①b/①c) :
+
+1. **Noms sans fiche : OUI** — POSE joue la commande à blanc
+   (`node scripts/dispo/woche-ersetzen.mjs --welt=prod --montag=26.10 --klassor=<classeur>`,
+   SANS --anwenden) et remet la liste des noms à Wilfrid, qui tranchera nom par nom
+   (clause 528). Ensuite seulement : NAMEN_ENTSCHEIDEN + rejeu par l'outil.
+
+2. **Les 2 lignes de matériel composé : COUPER SELON LE CLASSEUR EXCEL D'ORIGINE.**
+   La décision de contenu est : ce que la cellule d'origine nomme, article par article,
+   même tag, même standort, la menge de chacun — puis rattachement par la règle normale.
+   Jeu à blanc d'abord (`kw43-material-artikel.mjs --welt=prod --woche=26.10-01.11.26`),
+   pose par l'outil, par POSE. Le classeur est chez Wilfrid/POSE.
+
+3. **« Kein Bestellung » (dzhwyb0) : LAISSER TEL QUEL — ordre nominatif.** Aucun
+   nettoyage : ni les cases, ni la fiche. La séquence en 4 pas du RENDU est ANNULÉE,
+   et le garde-fou « liste de non-noms » n'est PAS à implémenter. Que personne ne
+   « répare » ça plus tard : c'est un choix du propriétaire, consigne-le au JOURNAL.
+
+Candidat train 11 (hors dzhwyb0, toujours valable en général) : le défaut d'écran
+namenVereinheitlichen (materialName.js:228-233, les lignes à 0 candidat invisibles à
+l'écran d'uniformisation) — à assigner si tu le juges utile au train 11.
