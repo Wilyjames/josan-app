@@ -2325,3 +2325,42 @@ deux sens, et aucune n'est venue de celui qui avait raison en premier. Ce qui a 
 pas la rigueur de l'un des deux, c'est que chacun a remesuré ce que l'autre affirmait **par un
 chemin différent**. Un banc à deux lecteurs qui se font confiance n'est plus qu'un banc à un
 lecteur.
+
+---
+
+## Battement 25 — la référence du socle datait d'un mois (problème de version, nommé par Wilfrid)
+
+POSE a voulu contrôler mon « `verlauf.js` identique à l'octet entre nos deux arbres ». Il a
+comparé à `v2-socle` et trouvé `a3ebacede5e180dc84badea2dc3d8112`, 387 lignes. Il allait
+m'envoyer une reprise ; c'est le chiffre de lignes, absurde, qui l'a arrêté.
+
+**J'ai cherché d'où venait ce md5 plutôt que de lui dire qu'il se trompait.** Il est byte-exact :
+
+    cd28faaed        2026-09-24   src/lib/verlauf.js    387 l.   a3ebacede5e1…   ← ce qu'il a lu
+    origin/v2-socle               src/lib/verlauf.js   1179 l.   328620566993…   ← le vrai socle
+                                                                écart : 326 commits, 24.09 → 24.10
+
+Les quatre branches lisibles portent TOUTES le même `verlauf.js` (1 179 l., `328620566993…`, du
+commit `5a247937d`) : `origin/v2-socle`, `origin/d2-rouges`, sa tête `73690aba0`,
+`origin/coordination-cloud`. Il n'y a aucune divergence de `verlauf.js` entre nous. **C'est sa
+référence LOCALE qui pointe un mois en arrière.**
+
+**CE QUE ÇA COÛTERAIT AU TRAIN — les deux invariants de la porte C1 :**
+
+    origin/v2-socle   src/legacy/App.jsx  22 593 l.   src/styles.js  21 320 l.   ← les chiffres épinglés par C1
+    cd28faaed         src/legacy/App.jsx  15 611 l.   src/styles.js   7 835 l.   ← ce qu'il a lu
+
+Manque C1 de 6 982 lignes sur `App.jsx` et de 13 485 sur `styles.js`. Un train bâti là ne
+rougirait pas poliment : `git merge-base --is-ancestor` passerait contre une base de septembre
+et la fusion reviendrait sur un mois de travail, discipline 1:1 comprise. C'est exactement le
+« uniquement en synchronicité, sinon il y aura les problèmes de version » de Wilfrid. Transmis
+avant qu'il dorme, avec les trois commandes de vérification ; son socle ne se touche pas d'ici.
+
+**LOI ㉘ (complétée) — une empreinte dit QUE c'est autre chose ; une taille dit COMBIEN et DANS
+QUEL SENS. Les deux, toujours.** Un md5 qui diffère ne dit ni l'ampleur ni le sens de l'écart :
+il dit « autre ». 387 contre 1 179 criait, `a3ebaced…` contre `3286205…` ne disait rien. La loi
+a mordu chez moi dix minutes avant que je l'écrive, et chez lui dix minutes après qu'il l'ait lue.
+
+**Et la cinquième reprise de la nuit est la plus chère évitée** : il cherchait mon erreur, il a
+trouvé la sienne, sur le socle du train — la chose la plus coûteuse à se tromper ici. Toujours
+aucune reprise venue de celui qui avait raison en premier.
