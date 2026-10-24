@@ -455,6 +455,12 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // (lib/audit/__tests__/nk-erklaerung-des-mitarbeiters).
       "audit/MaNkErklaerungen",
       "bestaetigung/GanzeWocheLeiste",     // `if (!sammel && !neu) return null`
+      // 24.10.2026 · TRAIN 9 rueckzug-sagt-sich-dem-ma — le bandeau « Deine
+      // Bestätigung wurde zurückgestellt » : sans statut pendeln motivé
+      // (`rueckzugGrund` rend null), rien à dire. Il PEINT dès que la
+      // ré-conciliation d'absence a défait la confirmation ; son banc le mesure
+      // (modules/bestaetigung/__tests__/t9-rueckzug-sagt-sich-dem-ma).
+      "bestaetigung/RueckzugHinweis",
       "bestaetigung/SchichtBestaetigung",  // une Schicht qui ne compte pas
       // 29.09.2026 · F4 — `if (!dokument || !G) return null` : sans document
       // NI gabarit, l'aperçu n'a rien à montrer, et une feuille vide avec un
