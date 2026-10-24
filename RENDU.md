@@ -245,3 +245,8 @@ en ligne calcule juste partout).
 OFFEN restant : l'Edge Function géocodage nommée par la RPC n'existe pas
 dans le dépôt — si elle vit ailleurs, sa formule doit recevoir la même
 tolérance.
+
+## DÉCISION DE WILFRID (24.10, ~15h30) : les confirmations de Lili et Michel RESTENT VALABLES
+
+Mot de Wilfrid : « Laisser valable. » Aucun retrait ; les deux confirmations
+de Lohr am Main (posées avant la porte Plan senden) comptent. Rien à faire.
