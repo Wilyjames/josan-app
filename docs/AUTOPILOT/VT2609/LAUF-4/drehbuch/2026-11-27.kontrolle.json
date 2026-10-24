@@ -243,7 +243,18 @@
    ],
    "nach": [
     "2026-11-27|mitarbeiter|ohne-grund|sonstigeAntraegeRepository.tauschKollegeAntwort#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen",
+     "eingabe": {
+      "id": "vt2609-av-m09-tausch",
+      "grund": "LAUF 4, essai : la parole du collègue se reprend par la porte de reprise",
+      "akteur": "einsatzleiter",
+      "rolle": "einsatzleiter"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|statistiker|falscher-akteur|sonstigeAntraegeRepository.tauschKollegeAntwort#kontrolle",
@@ -2998,9 +3009,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegEinreichen (src/modules/kraftstoff/repository.js:2564)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegEinreichen (src/modules/kraftstoff/repository.js:2607)",
    "tor": "kraftstoffRepository.belegEinreichen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2564",
+   "torOrt": "src/modules/kraftstoff/repository.js:2607",
    "eingabe": {
     "transaktionId": "{transaktionId}",
     "dateiId": "{dateiId}",
@@ -3071,7 +3082,7 @@
      "porte": "kraftstoffRepository.belegEinreichen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2811",
+     "zeile": "src/modules/kraftstoff/repository.js:2857",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -3168,9 +3179,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegEinreichen (src/modules/kraftstoff/repository.js:2564)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegEinreichen (src/modules/kraftstoff/repository.js:2607)",
    "tor": "kraftstoffRepository.belegEinreichen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2564",
+   "torOrt": "src/modules/kraftstoff/repository.js:2607",
    "eingabe": {
     "transaktionId": "{transaktionId}",
     "dateiId": "{dateiId}",
@@ -3209,7 +3220,7 @@
      "porte": "kraftstoffRepository.belegEinreichen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2811",
+     "zeile": "src/modules/kraftstoff/repository.js:2857",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -3259,9 +3270,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegEinreichen (src/modules/kraftstoff/repository.js:2564)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegEinreichen (src/modules/kraftstoff/repository.js:2607)",
    "tor": "kraftstoffRepository.belegEinreichen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2564",
+   "torOrt": "src/modules/kraftstoff/repository.js:2607",
    "eingabe": {
     "transaktionId": "{transaktionId}",
     "dateiId": "{dateiId2}",
@@ -3365,9 +3376,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegErgaenzen (src/modules/kraftstoff/repository.js:2577)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegErgaenzen (src/modules/kraftstoff/repository.js:2620)",
    "tor": "kraftstoffRepository.belegErgaenzen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2577",
+   "torOrt": "src/modules/kraftstoff/repository.js:2620",
    "eingabe": {
     "transaktionId": "{transaktionId}",
     "dateiId": "{dateiId2}",
@@ -3438,7 +3449,7 @@
      "porte": "kraftstoffRepository.belegErgaenzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2811",
+     "zeile": "src/modules/kraftstoff/repository.js:2857",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -3446,7 +3457,7 @@
      "porte": "kraftstoffRepository.belegErgaenzen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1309",
+     "zeile": "src/modules/kraftstoff/repository.js:1352",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -3456,27 +3467,27 @@
      "porte": "kraftstoffRepository.belegErgaenzen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1313",
+     "zeile": "src/modules/kraftstoff/repository.js:1356",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "le même fichier renvoyé ne duplique pas dateien (Set) ; sans montant, summe et konto restent ; avec un montant, chaque appel l'ajoute de nouveau (l.1206), aucune garde ne retient le doublon",
-     "quelle": "src/modules/kraftstoff/repository.js:1284"
+     "quelle": "src/modules/kraftstoff/repository.js:1327"
     },
     {
      "porte": "kraftstoffRepository.belegErgaenzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1379",
+     "zeile": "src/modules/kraftstoff/repository.js:1422",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "beleg_ergaenzt",
-     "quelle": "src/modules/kraftstoff/repository.js:1342"
+     "quelle": "src/modules/kraftstoff/repository.js:1385"
     },
     {
      "porte": "kraftstoffRepository.belegErgaenzen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1385",
+     "zeile": "src/modules/kraftstoff/repository.js:1428",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -3530,9 +3541,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegErgaenzen (src/modules/kraftstoff/repository.js:2577)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegErgaenzen (src/modules/kraftstoff/repository.js:2620)",
    "tor": "kraftstoffRepository.belegErgaenzen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2577",
+   "torOrt": "src/modules/kraftstoff/repository.js:2620",
    "eingabe": {
     "transaktionId": "{transaktionId}",
     "dateiId": "{dateiId2}",
@@ -3571,7 +3582,7 @@
      "porte": "kraftstoffRepository.belegErgaenzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2811",
+     "zeile": "src/modules/kraftstoff/repository.js:2857",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -3621,9 +3632,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegErgaenzen (src/modules/kraftstoff/repository.js:2577)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegErgaenzen (src/modules/kraftstoff/repository.js:2620)",
    "tor": "kraftstoffRepository.belegErgaenzen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2577",
+   "torOrt": "src/modules/kraftstoff/repository.js:2620",
    "eingabe": {
     "transaktionId": "{transaktionId}",
     "dateiId": "{dateiId3}",
@@ -3643,7 +3654,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:1371"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:1414"
      },
      {
       "was": "état final",
@@ -3673,14 +3684,14 @@
      "porte": "kraftstoffRepository.belegErgaenzen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1371",
+     "zeile": "src/modules/kraftstoff/repository.js:1414",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:fuelreq",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:1371"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:1414"
      },
      "endzustand": "dateien porte les trois fichiers (celui du dépôt et les deux compléments) : la seconde écriture, rejouée sur l'état frais après la collision, s'ajoute au Beleg déjà complété, rien n'est perdu"
     }
@@ -7273,12 +7284,12 @@
    ]
   },
   {
-   "id": "2026-11-27|teamleiter|passage|aktenRepository.punktGeprueft#kontrolle",
+   "id": "2026-11-27|projektmanager|passage|aktenRepository.punktGeprueft#kontrolle",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T19:06",
    "akteur": {
-    "profil": "teamleiter",
-    "konto": "p-rolle-teamleiter"
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#aktenRepository.punktGeprueft (src/modules/projekte/repository.js:204)",
@@ -7289,8 +7300,8 @@
     "punkt": "A.2.1",
     "geprueft": true,
     "optionen": {
-     "drole": "teamleiter",
-     "akteur": "Marco Lenz",
+     "drole": "projektmanager",
+     "akteur": "Ruben Alt",
      "grund": ""
     }
    },
@@ -7309,19 +7320,19 @@
    },
    "lesen": [
     {
-     "profil": "teamleiter",
+     "profil": "projektmanager",
      "schirm": "Baustellen-Checkliste",
      "anker": "objekt",
      "ort": "Phase C › Baustellen-Checkliste › colonne OK, la case d'une ligne de contrôle"
     },
     {
-     "profil": "teamleiter",
+     "profil": "master",
      "schirm": "verlauf",
      "anker": "verlauf-zeile",
      "wert": "checkliste_punkt_geprueft"
     },
     {
-     "profil": "teamleiter",
+     "profil": "projektmanager",
      "schirm": "glocke",
      "anker": "glocke",
      "zustand": "absent"
@@ -7408,7 +7419,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marco Lenz : le visa d'UN point de la Baustellen-Checkliste, rangé sous sa CLÉ STABLE sur l'entrée de l'AKTE (state:akten) : geprueft, geprueftVon, geprueftAm, rolle ; sur une reprise, zurueckVon et zurueckAm s'ajoutent SANS effacer l'aller (aktenRepository.punktGeprueft), passage du geste",
+   "text": "Ruben Alt : le visa d'UN point de la Baustellen-Checkliste, rangé sous sa CLÉ STABLE sur l'entrée de l'AKTE (state:akten) : geprueft, geprueftVon, geprueftAm, rolle ; sur une reprise, zurueckVon et zurueckAm s'ajoutent SANS effacer l'aller (aktenRepository.punktGeprueft), passage du geste",
    "rezept": {
     "schirm": "Baustellen-Checkliste",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche aktenRepository.punktGeprueft : ansicht « aucune », chemin « Phase C › Baustellen-Checkliste › colonne OK, la case d'une ligne de contrôle »"
@@ -7431,8 +7442,8 @@
     "punkt": "A.2.1",
     "geprueft": true,
     "optionen": {
-     "drole": "teamleiter",
-     "akteur": "Marco Lenz",
+     "drole": "projektmanager",
+     "akteur": "Ruben Alt",
      "grund": ""
     },
     "basis": {
@@ -7491,7 +7502,7 @@
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche aktenRepository.punktGeprueft : ansicht « aucune », chemin « Phase C › Baustellen-Checkliste › colonne OK, la case d'une ligne de contrôle »"
    },
    "nach": [
-    "2026-11-27|teamleiter|passage|aktenRepository.punktGeprueft#kontrolle"
+    "2026-11-27|projektmanager|passage|aktenRepository.punktGeprueft#kontrolle"
    ],
    "kontrollParameter": {
     "WRONG ACTOR": {
@@ -7523,7 +7534,7 @@
      "grund": "second onglet, reprise du visa"
     },
     "_zweitesOnglet": {
-     "gelesenVor": "2026-11-27|teamleiter|passage|aktenRepository.punktGeprueft#kontrolle"
+     "gelesenVor": "2026-11-27|projektmanager|passage|aktenRepository.punktGeprueft#kontrolle"
     }
    },
    "erwartet": {
@@ -7543,7 +7554,7 @@
    },
    "lesen": [
     {
-     "profil": "teamleiter",
+     "profil": "projektmanager",
      "schirm": "Baustellen-Checkliste",
      "anker": "objekt",
      "ort": "Phase C › Baustellen-Checkliste › colonne OK, la case d'une ligne de contrôle"
@@ -7591,7 +7602,7 @@
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche aktenRepository.punktGeprueft : ansicht « aucune », chemin « Phase C › Baustellen-Checkliste › colonne OK, la case d'une ligne de contrôle »"
    },
    "nach": [
-    "2026-11-27|teamleiter|passage|aktenRepository.punktGeprueft#kontrolle"
+    "2026-11-27|projektmanager|passage|aktenRepository.punktGeprueft#kontrolle"
    ]
   },
   {
@@ -10198,9 +10209,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2309)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2332)",
    "tor": "unterkunft.problemMelden",
-   "torOrt": "src/modules/unterkunft/repository.js:2309",
+   "torOrt": "src/modules/unterkunft/repository.js:2332",
    "eingabe": {
     "unterkunftId": "l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637)",
     "text": "Camille Perrin: Die Heizung in Zimmer 2 fällt nachts aus.",
@@ -10212,7 +10223,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Beschreibung ist Pflicht.",
-    "quelle": "src/modules/unterkunft/repository.js:2220"
+    "quelle": "src/modules/unterkunft/repository.js:2341"
    },
    "lesen": [
     {
@@ -10234,7 +10245,7 @@
      "bedeutung": "Das Tor macht nichts rückgängig: ein Grund ist nicht geschuldet — gemessen am Körper des Tores in DIESER Datei; eine Prüfung aus einer anderen Datei ist von hier aus nicht sichtbar",
      "ergebnis": "refus",
      "motif": "Beschreibung ist Pflicht.",
-     "quelle": "src/modules/unterkunft/repository.js:2220",
+     "quelle": "src/modules/unterkunft/repository.js:2341",
      "erwartung": "G1 : le texte EST le motif, et il est exigé. Texte vide ou blanc : la porte JETTE « Beschreibung ist Pflicht. » avant toute écriture, donc ni Verlauf ni cloche ; l'écran demande d'ailleurs le champ en obligatoire (pflicht: true, App.jsx:19633). C'est le seul refus que cette porte sache prononcer."
     }
    ],
@@ -10269,9 +10280,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2309)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2332)",
    "tor": "unterkunft.problemMelden",
-   "torOrt": "src/modules/unterkunft/repository.js:2309",
+   "torOrt": "src/modules/unterkunft/repository.js:2332",
    "eingabe": {
     "unterkunftId": "l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637)",
     "text": "Camille Perrin: Die Heizung in Zimmer 2 fällt nachts aus.",
@@ -10332,7 +10343,7 @@
      "porte": "unterkunft.problemMelden",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2309",
+     "zeile": "src/modules/unterkunft/repository.js:2332",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -10340,27 +10351,27 @@
      "porte": "unterkunft.problemMelden",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2319",
+     "zeile": "src/modules/unterkunft/repository.js:2342",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "defaut : le même problème signalé deux fois est écrit deux fois. Pas de clé déterministe (contrairement à la règle 19 de la maison, suivie par exemple par nichtPlanbarGlockeId chez verwaltung), pas de fenêtre de temps, pas de comparaison de texte. Une pression répétée du bouton remplit la cloche des trois profils.",
-     "quelle": "src/modules/unterkunft/repository.js:2101"
+     "quelle": "src/modules/unterkunft/repository.js:2118"
     },
     {
      "porte": "unterkunft.problemMelden",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2320",
+     "zeile": "src/modules/unterkunft/repository.js:2343",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "problem_gemeldet",
-     "quelle": "src/modules/unterkunft/repository.js:2098"
+     "quelle": "src/modules/unterkunft/repository.js:2115"
     },
     {
      "porte": "unterkunft.problemMelden",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2323",
+     "zeile": "src/modules/unterkunft/repository.js:2346",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -10417,9 +10428,9 @@
     "konto": "p-vt2609-m02"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2309)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2332)",
    "tor": "unterkunft.problemMelden",
-   "torOrt": "src/modules/unterkunft/repository.js:2309",
+   "torOrt": "src/modules/unterkunft/repository.js:2332",
    "eingabe": {
     "unterkunftId": "l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637)",
     "text": "Camille Perrin: Die Heizung in Zimmer 2 fällt nachts aus.",
@@ -10449,7 +10460,7 @@
      "porte": "unterkunft.problemMelden",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2316",
+     "zeile": "src/modules/unterkunft/repository.js:2339",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert.",
@@ -10501,9 +10512,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2309)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2332)",
    "tor": "unterkunft.problemMelden",
-   "torOrt": "src/modules/unterkunft/repository.js:2309",
+   "torOrt": "src/modules/unterkunft/repository.js:2332",
    "eingabe": {
     "unterkunftId": "l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637)",
     "text": "Camille Perrin: Die Heizung in Zimmer 2 fällt nachts aus.",
@@ -10570,9 +10581,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.nachfassBestaetigen (src/modules/unterkunft/repository.js:781)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.nachfassBestaetigen (src/modules/unterkunft/repository.js:786)",
    "tor": "unterkunftRepository.nachfassBestaetigen",
-   "torOrt": "src/modules/unterkunft/repository.js:781",
+   "torOrt": "src/modules/unterkunft/repository.js:786",
    "eingabe": {
     "id": "vt2609-uk-01",
     "belegungId": "<id d'une Belegung fällig dans vt2609-uk-01>",
@@ -10629,7 +10640,7 @@
      "porte": "unterkunftRepository.nachfassBestaetigen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:867",
+     "zeile": "src/modules/unterkunft/repository.js:872",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -10637,21 +10648,21 @@
      "porte": "unterkunftRepository.nachfassBestaetigen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:786",
+     "zeile": "src/modules/unterkunft/repository.js:791",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée le même jour, nachgefasstAm reprend la même valeur (heuteIso) : aucune Belegung de plus, une ligne nachfass_bestaetigt de plus",
-     "quelle": "src/modules/unterkunft/repository.js:700"
+     "quelle": "src/modules/unterkunft/repository.js:705"
     },
     {
      "porte": "unterkunftRepository.nachfassBestaetigen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:795",
+     "zeile": "src/modules/unterkunft/repository.js:800",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "nachfass_bestaetigt",
-     "quelle": "src/modules/unterkunft/repository.js:706"
+     "quelle": "src/modules/unterkunft/repository.js:711"
     },
     {
      "porte": "unterkunftRepository.nachfassBestaetigen",
@@ -10717,9 +10728,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.nachfassBestaetigen (src/modules/unterkunft/repository.js:781)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.nachfassBestaetigen (src/modules/unterkunft/repository.js:786)",
    "tor": "unterkunftRepository.nachfassBestaetigen",
-   "torOrt": "src/modules/unterkunft/repository.js:781",
+   "torOrt": "src/modules/unterkunft/repository.js:786",
    "eingabe": {
     "id": "vt2609-uk-01",
     "belegungId": "<id d'une Belegung fällig dans vt2609-uk-01>",
@@ -10755,7 +10766,7 @@
      "porte": "unterkunftRepository.nachfassBestaetigen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:867",
+     "zeile": "src/modules/unterkunft/repository.js:872",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -10805,9 +10816,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.nachfassBestaetigen (src/modules/unterkunft/repository.js:781)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.nachfassBestaetigen (src/modules/unterkunft/repository.js:786)",
    "tor": "unterkunftRepository.nachfassBestaetigen",
-   "torOrt": "src/modules/unterkunft/repository.js:781",
+   "torOrt": "src/modules/unterkunft/repository.js:786",
    "eingabe": {
     "id": "vt2609-uk-01",
     "belegungId": "<id d'une autre Belegung fällig dans vt2609-uk-01>",
@@ -10824,7 +10835,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/unterkunft/repository.js:791"
+      "clefQuelle": "src/modules/unterkunft/repository.js:796"
      },
      {
       "was": "état final",
@@ -10854,14 +10865,14 @@
      "porte": "unterkunftRepository.nachfassBestaetigen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:791",
+     "zeile": "src/modules/unterkunft/repository.js:796",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:unterkunft",
-      "clefQuelle": "src/modules/unterkunft/repository.js:791"
+      "clefQuelle": "src/modules/unterkunft/repository.js:796"
      },
      "endzustand": "les deux Belegungen portent nachgefasstAm : la seconde, rejouée sur l'état frais, relit la maison avec la première date de regard et y ajoute la sienne"
     }
@@ -13873,9 +13884,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2309)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2332)",
    "tor": "unterkunft.problemMelden",
-   "torOrt": "src/modules/unterkunft/repository.js:2309",
+   "torOrt": "src/modules/unterkunft/repository.js:2332",
    "eingabe": {
     "unterkunftId": "l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637)",
     "text": "Camille Perrin: Die Heizung in Zimmer 2 fällt nachts aus.",
@@ -13904,7 +13915,7 @@
      "porte": "unterkunft.problemMelden",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2316",
+     "zeile": "src/modules/unterkunft/repository.js:2339",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert.",
@@ -22329,7 +22340,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.empfangBestaetigen (src/modules/fahrgemeinschaft/repository.js:1208)",
-   "tor": "fahrgemeinschaftenRepository.empfangZurueckziehen",
+   "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:1208",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-27 (m14 + m07 + m15)}",
@@ -22422,7 +22433,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1638)",
-   "tor": "fuhrparkRepository.fahrzeugAnfrageErledigen",
+   "tor": "fuhrparkRepository.fahrzeugAnfrageStellen",
    "torOrt": "src/modules/fuhrpark/repository.js:1638",
    "eingabe": {
     "maId": "m10",
@@ -22509,7 +22520,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielRueckmelden (src/modules/koordination/repository.js:1928)",
-   "tor": "koordinationRepository.zielStatus",
+   "tor": "koordinationRepository.zielRueckmelden",
    "torOrt": "src/modules/koordination/repository.js:1928",
    "eingabe": {
     "id": "vt2609-ziel-einsatzleiter-01",
@@ -22676,12 +22687,12 @@
    }
   },
   {
-   "id": "2026-11-27|teamleiter|ohne-r2|aktenRepository.punktGeprueft#kontrolle",
+   "id": "2026-11-27|projektmanager|ohne-r2|aktenRepository.punktGeprueft#kontrolle",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T21:37",
    "akteur": {
-    "profil": "teamleiter",
-    "konto": "p-rolle-teamleiter"
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#aktenRepository.punktGeprueft (src/modules/projekte/repository.js:204)",
@@ -22692,8 +22703,8 @@
     "punkt": "A.2.1",
     "geprueft": true,
     "optionen": {
-     "drole": "teamleiter",
-     "akteur": "Marco Lenz",
+     "drole": "projektmanager",
+     "akteur": "Ruben Alt",
      "grund": ""
     }
    },
@@ -22702,7 +22713,7 @@
    },
    "lesen": [
     {
-     "profil": "teamleiter",
+     "profil": "projektmanager",
      "schirm": "Baustellen-Checkliste",
      "anker": "objekt",
      "ort": "Phase C › Baustellen-Checkliste › colonne OK, la case d'une ligne de contrôle"
@@ -22738,7 +22749,7 @@
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche aktenRepository.punktGeprueft : ansicht « aucune », chemin « Phase C › Baustellen-Checkliste › colonne OK, la case d'une ligne de contrôle »"
    },
    "nach": [
-    "2026-11-27|teamleiter|passage|aktenRepository.punktGeprueft#kontrolle"
+    "2026-11-27|projektmanager|passage|aktenRepository.punktGeprueft#kontrolle"
    ],
    "kontrollParameter": {
     "RÜCKWEG": {
@@ -22947,7 +22958,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#woerterbuchRepository.annehmen (src/modules/smart/woerterbuchRepository.js:96)",
-   "tor": "woerterbuchRepository.ablehnen",
+   "tor": "woerterbuchRepository.annehmen",
    "torOrt": "src/modules/smart/woerterbuchRepository.js:96",
    "eingabe": {
     "id": "kaiserslauten|baustelle|vt2609-b07 kaiserslautern",
@@ -23037,7 +23048,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#woerterbuchRepository.vorschlagen (src/modules/smart/woerterbuchRepository.js:82)",
-   "tor": "woerterbuchRepository.ablehnen",
+   "tor": "woerterbuchRepository.vorschlagen",
    "torOrt": "src/modules/smart/woerterbuchRepository.js:82",
    "eingabe": {
     "wort": "kaiserslauten",
@@ -23072,8 +23083,7 @@
      "grund": "R2",
      "bedeutung": "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
      "ergebnis": "ok",
-     "erwartung": "R2 : proposer le mot puis l'écarter par ablehnen, avec motif, et relire : la proposition est « abgelehnt » (aucune porte ne retire une proposition autrement)",
-     "ueber": "woerterbuchRepository.ablehnen"
+     "erwartung": "R2 : proposer le mot puis l'écarter par ablehnen, avec motif, et relire : la proposition est « abgelehnt » (aucune porte ne retire une proposition autrement). L'ESSAI A SON PROPRE MOT (LOT GS③, 24.10.2026) : les trois portes du Wörterbuch du 27.11 (vorschlagen 10:00, annehmen 10:15, ablehnen 10:20) jouent toutes LE MÊME `kaiserslauten|baustelle|vt2609-b07 kaiserslautern`, et l'essai du Rückweg passe en phase D, donc APRÈS elles. Il reproposait un mot déjà tranché et son inverse répondait « Dieser Eintrag ist schon entschieden » (relevé du 27.11), un refus qui juge l'ordre du jour, pas la porte. L'aller de l'essai propose donc une seconde faute de frappe du même chantier (« kaiserlautern »), encore vierge à cette heure, et le retour l'écarte : `eintragId` vaut `wortSchluessel(wort)|art|wortSchluessel(name)` (src/lib/smart/woerterbuch.js:69). ET APRÈS CETTE CORRECTION, LA MESURE A DIT NON : le mot propre à l'essai lève bien la collision d'ordre (plus de « schon entschieden »), mais le relevé devient « state:woerterbuch : [...] → [...] », PROPOSER CRÉE UNE ENTRÉE, ET L'ÉCARTER NE LA SUPPRIME PAS. La fiche le disait déjà en toutes lettres : « la proposition est abgelehnt (aucune porte ne retire une proposition autrement) ». Il n'existe donc aucun inverse de `vorschlagen` : le dictionnaire garde la trace de ce qui a été proposé, et c'est voulu. R2 (« reposer l'ancien par la même porte ») ne s'applique pas à une création. `keinInverse` le déclare, le contrôle se compte dans `ruckwegSansInverse`, et le banc rend NICHT SPIELBAR, la mesure juste."
     }
    ],
    "deckt": [
@@ -23087,22 +23097,10 @@
     "spielbar": false,
     "motif": "aucun bouton : la porte est exposée par useWoerterbuch.vorschlagen, aucun écran ne l'appelle encore (le Wörterbuch ne montre que annehmen et ablehnen)"
    },
-   "text": "RÜCKWEG (R2) de woerterbuchRepository.vorschlagen : R2 : proposer le mot puis l'écarter par ablehnen, avec motif, et relire : la proposition est « abgelehnt » (aucune porte ne retire une proposition autrement)",
+   "text": "RÜCKWEG (R2) de woerterbuchRepository.vorschlagen : R2 : proposer le mot puis l'écarter par ablehnen, avec motif, et relire : la proposition est « abgelehnt » (aucune porte ne retire une proposition autrement). L'ESSAI A SON PROPRE MOT (LOT GS③, 24.10.2026) : les trois portes du Wörterbuch du 27.11 (vorschlagen 10:00, annehmen 10:15, ablehnen 10:20) jouent toutes LE MÊME `kaiserslauten|baustelle|vt2609-b07 kaiserslautern`, et l'essai du Rückweg passe en phase D, donc APRÈS elles. Il reproposait un mot déjà tranché et son inverse répondait « Dieser Eintrag ist schon entschieden » (relevé du 27.11), un refus qui juge l'ordre du jour, pas la porte. L'aller de l'essai propose donc une seconde faute de frappe du même chantier (« kaiserlautern »), encore vierge à cette heure, et le retour l'écarte : `eintragId` vaut `wortSchluessel(wort)|art|wortSchluessel(name)` (src/lib/smart/woerterbuch.js:69). ET APRÈS CETTE CORRECTION, LA MESURE A DIT NON : le mot propre à l'essai lève bien la collision d'ordre (plus de « schon entschieden »), mais le relevé devient « state:woerterbuch : [...] → [...] », PROPOSER CRÉE UNE ENTRÉE, ET L'ÉCARTER NE LA SUPPRIME PAS. La fiche le disait déjà en toutes lettres : « la proposition est abgelehnt (aucune porte ne retire une proposition autrement) ». Il n'existe donc aucun inverse de `vorschlagen` : le dictionnaire garde la trace de ce qui a été proposé, et c'est voulu. R2 (« reposer l'ancien par la même porte ») ne s'applique pas à une création. `keinInverse` le déclare, le contrôle se compte dans `ruckwegSansInverse`, et le banc rend NICHT SPIELBAR, la mesure juste.",
    "nach": [
     "2026-11-27|master|passage|woerterbuchRepository.vorschlagen#kontrolle"
-   ],
-   "kontrollParameter": {
-    "RÜCKWEG": {
-     "tor": "woerterbuchRepository.ablehnen",
-     "eingabe": {
-      "id": "kaiserslauten|baustelle|vt2609-b07 kaiserslautern",
-      "wer": "Wilfrid Nya",
-      "grund": "LAUF 4, essai R2 : proposition retirée",
-      "rolle": "master",
-      "zeit": "2026-11-27T10:30:00.000Z"
-     }
-    }
-   }
+   ]
   },
   {
    "id": "2026-11-27|teamleiter|ohne-r2|entscheidungRepository.statusSetzen#kontrolle",
@@ -23201,9 +23199,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2309)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2332)",
    "tor": "unterkunft.problemMelden",
-   "torOrt": "src/modules/unterkunft/repository.js:2309",
+   "torOrt": "src/modules/unterkunft/repository.js:2332",
    "eingabe": {
     "unterkunftId": "l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637)",
     "text": "Camille Perrin: Die Heizung in Zimmer 2 fällt nachts aus.",
@@ -23275,9 +23273,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.nachfassBestaetigen (src/modules/unterkunft/repository.js:781)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.nachfassBestaetigen (src/modules/unterkunft/repository.js:786)",
    "tor": "unterkunftRepository.nachfassBestaetigen",
-   "torOrt": "src/modules/unterkunft/repository.js:781",
+   "torOrt": "src/modules/unterkunft/repository.js:786",
    "eingabe": {
     "id": "vt2609-uk-01",
     "belegungId": "<id d'une Belegung fällig dans vt2609-uk-01>",
@@ -24072,9 +24070,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegEinreichen (src/modules/kraftstoff/repository.js:2564)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegEinreichen (src/modules/kraftstoff/repository.js:2607)",
    "tor": "kraftstoffRepository.belegverlustZuruecknehmen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2564",
+   "torOrt": "src/modules/kraftstoff/repository.js:2607",
    "eingabe": {
     "verlustId": "{Belegverlust de Piotr Zieliński (m13), Anfrage nr 13 — VT2609-B04 Saarbrücken, 300 €, reconnu le 26.11}",
     "grund": "LAUF 4, essai : reprise",
@@ -24142,9 +24140,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegErgaenzen (src/modules/kraftstoff/repository.js:2577)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegErgaenzen (src/modules/kraftstoff/repository.js:2620)",
    "tor": "kraftstoffRepository.belegverlustZuruecknehmen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2577",
+   "torOrt": "src/modules/kraftstoff/repository.js:2620",
    "eingabe": {
     "verlustId": "{Belegverlust de Piotr Zieliński (m13), Anfrage nr 13 — VT2609-B04 Saarbrücken, 300 €, reconnu le 26.11}",
     "grund": "LAUF 4, essai : reprise",

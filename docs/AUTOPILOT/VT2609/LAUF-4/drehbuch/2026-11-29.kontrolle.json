@@ -8256,9 +8256,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugBestaetigen (src/modules/kraftstoff/repository.js:2768)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugBestaetigen (src/modules/kraftstoff/repository.js:2811)",
    "tor": "kraftstoffRepository.lohnabzugBestaetigen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2768",
+   "torOrt": "src/modules/kraftstoff/repository.js:2811",
    "eingabe": {
     "id": "{Lohnabzug de Camille Perrin (m03), VT2609-B01 Frankfurt, 50 €, proposé le 28.11}",
     "bearbeiter": "Lohnbuchhaltung",
@@ -8324,7 +8324,7 @@
      "porte": "kraftstoffRepository.lohnabzugBestaetigen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2811",
+     "zeile": "src/modules/kraftstoff/repository.js:2857",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -8332,14 +8332,14 @@
      "porte": "kraftstoffRepository.lohnabzugBestaetigen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1808",
+     "zeile": "src/modules/kraftstoff/repository.js:1851",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Lohnabzug bereits bearbeitet",
-      "quelle": "src/modules/kraftstoff/repository.js:1808"
+      "quelle": "src/modules/kraftstoff/repository.js:1851"
      },
      "gelesen": "une seule confirmation : une seule bewegung lohnabzug au konto, une seule paire de cloches, une seule ligne lohnabzug_bestaetigt ; le second appel lit le statut bestaetigt"
     },
@@ -8347,27 +8347,27 @@
      "porte": "kraftstoffRepository.lohnabzugBestaetigen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1806",
+     "zeile": "src/modules/kraftstoff/repository.js:1849",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur la retenue déjà confirmée, la porte relit l'entrée et refuse : aucune seconde bewegung, aucun second avis",
-     "quelle": "src/modules/kraftstoff/repository.js:1747"
+     "quelle": "src/modules/kraftstoff/repository.js:1790"
     },
     {
      "porte": "kraftstoffRepository.lohnabzugBestaetigen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1849",
+     "zeile": "src/modules/kraftstoff/repository.js:1892",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lohnabzug_bestaetigt",
-     "quelle": "src/modules/kraftstoff/repository.js:1788"
+     "quelle": "src/modules/kraftstoff/repository.js:1831"
     },
     {
      "porte": "kraftstoffRepository.lohnabzugBestaetigen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1832",
+     "zeile": "src/modules/kraftstoff/repository.js:1875",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -8421,9 +8421,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugBestaetigen (src/modules/kraftstoff/repository.js:2768)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugBestaetigen (src/modules/kraftstoff/repository.js:2811)",
    "tor": "kraftstoffRepository.lohnabzugBestaetigen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2768",
+   "torOrt": "src/modules/kraftstoff/repository.js:2811",
    "eingabe": {
     "id": "{Lohnabzug de Camille Perrin (m03), VT2609-B01 Frankfurt, 50 €, proposé le 28.11}",
     "bearbeiter": "Lohnbuchhaltung",
@@ -8457,7 +8457,7 @@
      "porte": "kraftstoffRepository.lohnabzugBestaetigen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2811",
+     "zeile": "src/modules/kraftstoff/repository.js:2857",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohnabzüge“ nicht schreiben",
@@ -8507,9 +8507,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugBestaetigen (src/modules/kraftstoff/repository.js:2768)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugBestaetigen (src/modules/kraftstoff/repository.js:2811)",
    "tor": "kraftstoffRepository.lohnabzugBestaetigen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2768",
+   "torOrt": "src/modules/kraftstoff/repository.js:2811",
    "eingabe": {
     "id": "{Lohnabzug de Camille Perrin (m03), VT2609-B01 Frankfurt, 50 €, proposé le 28.11}",
     "bearbeiter": "Lohnbuchhaltung",
@@ -8520,13 +8520,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Lohnabzug bereits bearbeitet",
-    "quelle": "src/modules/kraftstoff/repository.js:1808",
+    "quelle": "src/modules/kraftstoff/repository.js:1851",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:1829"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:1872"
      },
      {
       "was": "état final",
@@ -8556,16 +8556,16 @@
      "porte": "kraftstoffRepository.lohnabzugBestaetigen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1829",
+     "zeile": "src/modules/kraftstoff/repository.js:1872",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Lohnabzug bereits bearbeitet",
-     "quelle": "src/modules/kraftstoff/repository.js:1808",
+     "quelle": "src/modules/kraftstoff/repository.js:1851",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:fuelreq",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:1829"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:1872"
      },
      "endzustand": "le konto revient à zéro une seule fois (50 €) ; la seconde écriture, rejouée sur l'état frais après la collision, voit le statut bestaetigt"
     }
@@ -17489,7 +17489,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Keine offene Frage zu diesem Fall",
-      "quelle": "src/modules/lohn/klaerung.js:560"
+      "quelle": "src/modules/lohn/klaerung.js:578"
      },
      "gelesen": "une seule réponse, une seule ligne lohnklaerung_beantwortet et une seule cloche chez Lohn"
     },
@@ -17671,7 +17671,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Keine offene Frage zu diesem Fall",
-    "quelle": "src/modules/lohn/klaerung.js:560",
+    "quelle": "src/modules/lohn/klaerung.js:578",
     "werte": [
      {
       "was": "collision du magasin",
@@ -17711,7 +17711,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Keine offene Frage zu diesem Fall",
-     "quelle": "src/modules/lohn/klaerung.js:560",
+     "quelle": "src/modules/lohn/klaerung.js:578",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
@@ -18171,7 +18171,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Erst klären, dann freigeben",
-      "quelle": "src/modules/lohn/klaerung.js:609"
+      "quelle": "src/modules/lohn/klaerung.js:627"
      },
      "gelesen": "une seule libération, une seule ligne lohnklaerung_freigegeben et une seule cloche chez la GF (si le cas était le dernier du mois)"
     },
@@ -18351,7 +18351,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Erst klären, dann freigeben",
-    "quelle": "src/modules/lohn/klaerung.js:609",
+    "quelle": "src/modules/lohn/klaerung.js:627",
     "werte": [
      {
       "was": "collision du magasin",
@@ -18391,7 +18391,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Erst klären, dann freigeben",
-     "quelle": "src/modules/lohn/klaerung.js:609",
+     "quelle": "src/modules/lohn/klaerung.js:627",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
@@ -29572,9 +29572,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugStornieren (src/modules/kraftstoff/repository.js:2779)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugStornieren (src/modules/kraftstoff/repository.js:2822)",
    "tor": "kraftstoffRepository.lohnabzugStornieren",
-   "torOrt": "src/modules/kraftstoff/repository.js:2779",
+   "torOrt": "src/modules/kraftstoff/repository.js:2822",
    "eingabe": {
     "id": "{Lohnabzug de Camille Perrin (m03), VT2609-B01 Frankfurt, 50 €, proposé le 28.11}",
     "grund": "LAUF 4, essai : retenue posée sur la mauvaise ligne",
@@ -29642,7 +29642,7 @@
      "porte": "kraftstoffRepository.lohnabzugStornieren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2811",
+     "zeile": "src/modules/kraftstoff/repository.js:2857",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -29650,14 +29650,14 @@
      "porte": "kraftstoffRepository.lohnabzugStornieren",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1938",
+     "zeile": "src/modules/kraftstoff/repository.js:1981",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Nur ein bestätigter Lohnabzug wird storniert (Status {status})",
-      "quelle": "src/modules/kraftstoff/repository.js:1938"
+      "quelle": "src/modules/kraftstoff/repository.js:1981"
      },
      "gelesen": "une seule contre-écriture au konto, une seule paire de cloches, une seule ligne lohnabzug_storniert ; le second appel lit le statut storniert"
     },
@@ -29665,27 +29665,27 @@
      "porte": "kraftstoffRepository.lohnabzugStornieren",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1935",
+     "zeile": "src/modules/kraftstoff/repository.js:1978",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur la retenue déjà stornée, la porte relit l'entrée et refuse (le statut n'est plus bestaetigt) : aucune seconde bewegung, aucun second avis",
-     "quelle": "src/modules/kraftstoff/repository.js:1877"
+     "quelle": "src/modules/kraftstoff/repository.js:1920"
     },
     {
      "porte": "kraftstoffRepository.lohnabzugStornieren",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1962",
+     "zeile": "src/modules/kraftstoff/repository.js:2005",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lohnabzug_storniert",
-     "quelle": "src/modules/kraftstoff/repository.js:1938"
+     "quelle": "src/modules/kraftstoff/repository.js:1981"
     },
     {
      "porte": "kraftstoffRepository.lohnabzugStornieren",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1952",
+     "zeile": "src/modules/kraftstoff/repository.js:1995",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -29732,9 +29732,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.rueckzahlungWiederOeffnen (src/modules/kraftstoff/repository.js:2785)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.rueckzahlungWiederOeffnen (src/modules/kraftstoff/repository.js:2828)",
    "tor": "kraftstoffRepository.rueckzahlungWiederOeffnen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2785",
+   "torOrt": "src/modules/kraftstoff/repository.js:2828",
    "eingabe": {
     "id": "{rueckzahlungId}",
     "grund": "",
@@ -29753,7 +29753,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/kraftstoff/repository.js:2118"
+    "quelle": "src/modules/kraftstoff/repository.js:2161"
    },
    "lesen": [
     {
@@ -29771,11 +29771,11 @@
      "porte": "kraftstoffRepository.rueckzahlungWiederOeffnen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2157",
+     "zeile": "src/modules/kraftstoff/repository.js:2200",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/kraftstoff/repository.js:2118"
+     "quelle": "src/modules/kraftstoff/repository.js:2161"
     }
    ],
    "deckt": [
@@ -29809,9 +29809,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.rueckzahlungWiederOeffnen (src/modules/kraftstoff/repository.js:2785)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.rueckzahlungWiederOeffnen (src/modules/kraftstoff/repository.js:2828)",
    "tor": "kraftstoffRepository.rueckzahlungWiederOeffnen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2785",
+   "torOrt": "src/modules/kraftstoff/repository.js:2828",
    "eingabe": {
     "id": "{rueckzahlungId}",
     "grund": "LAUF 4, essai : virement jamais arrivé",
@@ -29848,7 +29848,7 @@
      "porte": "kraftstoffRepository.rueckzahlungWiederOeffnen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2811",
+     "zeile": "src/modules/kraftstoff/repository.js:2857",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -29898,9 +29898,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.rueckzahlungWiederOeffnen (src/modules/kraftstoff/repository.js:2785)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.rueckzahlungWiederOeffnen (src/modules/kraftstoff/repository.js:2828)",
    "tor": "kraftstoffRepository.rueckzahlungWiederOeffnen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2785",
+   "torOrt": "src/modules/kraftstoff/repository.js:2828",
    "eingabe": {
     "id": "{rueckzahlungId}",
     "grund": "second onglet, même réouverture",
@@ -29914,13 +29914,13 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Nur eine erledigte Rückzahlung wird wieder geöffnet (Status {status})",
-    "quelle": "src/modules/kraftstoff/repository.js:2162",
+    "quelle": "src/modules/kraftstoff/repository.js:2205",
     "werte": [
      {
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:2174"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:2217"
      },
      {
       "was": "état final",
@@ -29950,16 +29950,16 @@
      "porte": "kraftstoffRepository.rueckzahlungWiederOeffnen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2174",
+     "zeile": "src/modules/kraftstoff/repository.js:2217",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Nur eine erledigte Rückzahlung wird wieder geöffnet (Status {status})",
-     "quelle": "src/modules/kraftstoff/repository.js:2162",
+     "quelle": "src/modules/kraftstoff/repository.js:2205",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:fuelreq",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:2174"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:2217"
      },
      "endzustand": "la créance est rouverte une seule fois ; la seconde écriture, rejouée sur l'état frais après la collision, voit le statut offen"
     }
@@ -32740,7 +32740,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/lohn/klaerung.js:687"
+    "quelle": "src/modules/lohn/klaerung.js:705"
    },
    "lesen": [
     {
@@ -32762,7 +32762,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/lohn/klaerung.js:687"
+     "quelle": "src/modules/lohn/klaerung.js:705"
     }
    ],
    "deckt": [
@@ -32884,7 +32884,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Der Fall ist bereits verworfen",
-      "quelle": "src/modules/lohn/klaerung.js:691"
+      "quelle": "src/modules/lohn/klaerung.js:709"
      },
      "gelesen": "un seul écartement, une seule ligne lohnklaerung_verworfen et une seule cloche chez l'Einsatzleitung (id lohnklaerung-verworfen:{id})"
     },
@@ -33089,7 +33089,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Der Fall ist bereits verworfen",
-    "quelle": "src/modules/lohn/klaerung.js:691",
+    "quelle": "src/modules/lohn/klaerung.js:709",
     "werte": [
      {
       "was": "collision du magasin",
@@ -33129,7 +33129,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Der Fall ist bereits verworfen",
-     "quelle": "src/modules/lohn/klaerung.js:691",
+     "quelle": "src/modules/lohn/klaerung.js:709",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
@@ -33194,7 +33194,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/lohn/klaerung.js:629"
+    "quelle": "src/modules/lohn/klaerung.js:647"
    },
    "lesen": [
     {
@@ -33216,7 +33216,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/lohn/klaerung.js:629"
+     "quelle": "src/modules/lohn/klaerung.js:647"
     }
    ],
    "deckt": [
@@ -33328,7 +33328,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Der Fall ist nicht für Lohn freigegeben",
-      "quelle": "src/modules/lohn/klaerung.js:633"
+      "quelle": "src/modules/lohn/klaerung.js:651"
      },
      "gelesen": "une seule reprise, une seule ligne lohnklaerung_freigabe_zurueckgenommen et une seule cloche chez Lohn (id lohnklaerung-freigabe-zurueck:{id})"
     },
@@ -33520,7 +33520,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Der Fall ist nicht für Lohn freigegeben",
-    "quelle": "src/modules/lohn/klaerung.js:633",
+    "quelle": "src/modules/lohn/klaerung.js:651",
     "werte": [
      {
       "was": "collision du magasin",
@@ -33560,7 +33560,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Der Fall ist nicht für Lohn freigegeben",
-     "quelle": "src/modules/lohn/klaerung.js:633",
+     "quelle": "src/modules/lohn/klaerung.js:651",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
@@ -34253,7 +34253,13 @@
     "drole": "statistiker"
    },
    "erwartet": {
-    "ergebnis": "ok"
+    "ergebnis": "ok",
+    "werte": [
+     {
+      "was": "écritures après deux appels en vol",
+      "wert": 1
+     }
+    ]
    },
    "lesen": [
     {
@@ -34299,7 +34305,8 @@
      "zeile": "src/modules/statistik/repository.js:538",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
-     "attenduFehlt": "doppel"
+     "zaehlt": "une seule écriture",
+     "gelesen": "le retour rejoue (double clic, F5) se retrouve par sa clientRequestId dans le verlauf du jour et rend le meme resultat sans seconde ligne ; sans clef, la ligne se nomme unveraendert et la cloche a id deterministe (statistik-zeitraum-zurueck:<nr>, l.559) REMPLACE la sienne au lieu d en empiler une seconde"
     },
     {
      "porte": "statistikRepository.rechnungZeitraumZuruecksetzen",
@@ -34544,9 +34551,9 @@
     "konto": "p-rolle-unterkunft"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.zahlungLoeschen (src/modules/unterkunft/repository.js:639)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.zahlungLoeschen (src/modules/unterkunft/repository.js:644)",
    "tor": "unterkunftRepository.zahlungLoeschen",
-   "torOrt": "src/modules/unterkunft/repository.js:639",
+   "torOrt": "src/modules/unterkunft/repository.js:644",
    "eingabe": {
     "id": "vt2609-uk-03",
     "zahlungId": "<id de la Zahlung de 350 € posée par zahlungErfassen>",
@@ -34564,7 +34571,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund der Löschung ist Pflicht — eine kassierte Miete verschwindet nie stumm.",
-    "quelle": "src/modules/unterkunft/repository.js:644"
+    "quelle": "src/modules/unterkunft/repository.js:649"
    },
    "lesen": [
     {
@@ -34582,11 +34589,11 @@
      "porte": "unterkunftRepository.zahlungLoeschen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:644",
+     "zeile": "src/modules/unterkunft/repository.js:649",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund der Löschung ist Pflicht — eine kassierte Miete verschwindet nie stumm.",
-     "quelle": "src/modules/unterkunft/repository.js:644"
+     "quelle": "src/modules/unterkunft/repository.js:649"
     }
    ],
    "deckt": [
@@ -34623,9 +34630,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.zahlungLoeschen (src/modules/unterkunft/repository.js:639)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.zahlungLoeschen (src/modules/unterkunft/repository.js:644)",
    "tor": "unterkunftRepository.zahlungLoeschen",
-   "torOrt": "src/modules/unterkunft/repository.js:639",
+   "torOrt": "src/modules/unterkunft/repository.js:644",
    "eingabe": {
     "id": "vt2609-uk-03",
     "zahlungId": "<id de la Zahlung de 350 € posée par zahlungErfassen>",
@@ -34661,7 +34668,7 @@
      "porte": "unterkunftRepository.zahlungLoeschen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:867",
+     "zeile": "src/modules/unterkunft/repository.js:872",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Unterkunft“ nicht schreiben",
@@ -34712,9 +34719,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.zahlungLoeschen (src/modules/unterkunft/repository.js:639)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.zahlungLoeschen (src/modules/unterkunft/repository.js:644)",
    "tor": "unterkunftRepository.zahlungLoeschen",
-   "torOrt": "src/modules/unterkunft/repository.js:639",
+   "torOrt": "src/modules/unterkunft/repository.js:644",
    "eingabe": {
     "id": "vt2609-uk-03",
     "zahlungId": "<id de la Zahlung de 350 € posée par zahlungErfassen>",
@@ -34731,7 +34738,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:unterkunft",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/unterkunft/repository.js:647"
+      "clefQuelle": "src/modules/unterkunft/repository.js:652"
      },
      {
       "was": "état final",
@@ -34761,14 +34768,14 @@
      "porte": "unterkunftRepository.zahlungLoeschen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:647",
+     "zeile": "src/modules/unterkunft/repository.js:652",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:unterkunft",
-      "clefQuelle": "src/modules/unterkunft/repository.js:647"
+      "clefQuelle": "src/modules/unterkunft/repository.js:652"
      },
      "endzustand": "la Zahlung est supprimée une seule fois ; la seconde, rejouée sur l'état frais, ne la trouve plus et rend false"
     }
@@ -36413,7 +36420,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Grund ist Pflicht",
-    "quelle": "src/modules/lohn/klaerung.js:727"
+    "quelle": "src/modules/lohn/klaerung.js:745"
    },
    "lesen": [
     {
@@ -36435,7 +36442,7 @@
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
-     "quelle": "src/modules/lohn/klaerung.js:727"
+     "quelle": "src/modules/lohn/klaerung.js:745"
     }
    ],
    "deckt": [
@@ -36547,7 +36554,7 @@
      "zweiterAufruf": {
       "ergebnis": "refus",
       "motif": "Der Fall ist nicht verworfen",
-      "quelle": "src/modules/lohn/klaerung.js:731"
+      "quelle": "src/modules/lohn/klaerung.js:749"
      },
      "gelesen": "une seule reprise et une seule ligne lohnklaerung_verwerfen_zurueckgenommen"
     },
@@ -36738,7 +36745,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Der Fall ist nicht verworfen",
-    "quelle": "src/modules/lohn/klaerung.js:731",
+    "quelle": "src/modules/lohn/klaerung.js:749",
     "werte": [
      {
       "was": "collision du magasin",
@@ -36778,7 +36785,7 @@
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Der Fall ist nicht verworfen",
-     "quelle": "src/modules/lohn/klaerung.js:731",
+     "quelle": "src/modules/lohn/klaerung.js:749",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
@@ -36823,7 +36830,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.erfassen (src/modules/bestaetigung/repository.js:617)",
-   "tor": "rueckRepository.verwerfen",
+   "tor": "rueckRepository.erfassen",
    "torOrt": "src/modules/bestaetigung/repository.js:617",
    "eingabe": {
     "rueck": {
@@ -37372,7 +37379,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerAusgefallen (src/modules/fahrgemeinschaft/repository.js:1086)",
-   "tor": "fahrgemeinschaftenRepository.fahrerZurueck",
+   "tor": "fahrgemeinschaftenRepository.fahrerAusgefallen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:1086",
    "eingabe": {
     "maId": "m14",
@@ -37539,7 +37546,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftRepository.einsteigen (src/modules/fahrgemeinschaft/repository.js:281)",
-   "tor": "fahrgemeinschaftRepository.aussteigen",
+   "tor": "fahrgemeinschaftRepository.einsteigen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:281",
    "eingabe": {
     "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29 (m01), créée par anlegen}",
@@ -37631,7 +37638,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftRepository.fahrerAusgefallen (src/modules/fahrgemeinschaft/repository.js:454)",
-   "tor": "fahrgemeinschaftRepository.fahrerZurueck",
+   "tor": "fahrgemeinschaftRepository.fahrerAusgefallen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:454",
    "eingabe": {
     "maId": "m01",
@@ -38088,8 +38095,8 @@
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "datei": {
-     "name": "LN_B01_KW48_unterschrieben.jpg",
-     "data": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ=="
+     "name": "LN_B01_KW48_unterschrieben_2.jpg",
+     "data": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAg=="
     },
     "woche": "23.11-29.11.26",
     "version": 1,
@@ -38329,7 +38336,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnAnfrageRepository.erledigen (src/modules/ln/anfrageRepository.js:123)",
-   "tor": "lnAnfrageRepository.anfordern",
+   "tor": "lnAnfrageRepository.erledigen",
    "torOrt": "src/modules/ln/anfrageRepository.js:123",
    "eingabe": {
     "key": "23.11-29.11.26|6|box",
@@ -38616,7 +38623,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegZuordnungFreigeben (src/modules/ln/managementRepository.js:1106)",
-   "tor": "lnManagementRepository.tankbelegAufheben",
+   "tor": "lnManagementRepository.tankbelegZuordnungFreigeben",
    "torOrt": "src/modules/ln/managementRepository.js:1106",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-5",
@@ -38702,7 +38709,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.antworten (src/modules/lohn/klaerung.js:573)",
-   "tor": "lohnKlaerungRepository.fragen",
+   "tor": "lohnKlaerungRepository.antworten",
    "torOrt": "src/modules/lohn/klaerung.js:573",
    "eingabe": {
     "id": "<id du cas au statut « Frage gesendet »>",
@@ -38874,7 +38881,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigeben (src/modules/lohn/klaerung.js:623)",
-   "tor": "lohnKlaerungRepository.freigabeZuruecknehmen",
+   "tor": "lohnKlaerungRepository.freigeben",
    "torOrt": "src/modules/lohn/klaerung.js:623",
    "eingabe": {
     "id": "<id du cas au statut « geklärt »>",
@@ -39231,9 +39238,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugStornieren (src/modules/kraftstoff/repository.js:2779)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugStornieren (src/modules/kraftstoff/repository.js:2822)",
    "tor": "kraftstoffRepository.lohnabzugStornieren",
-   "torOrt": "src/modules/kraftstoff/repository.js:2779",
+   "torOrt": "src/modules/kraftstoff/repository.js:2822",
    "eingabe": {
     "id": "{Lohnabzug de Camille Perrin (m03), VT2609-B01 Frankfurt, 50 €, proposé le 28.11}",
     "grund": "LAUF 4, essai : retenue posée sur la mauvaise ligne",
@@ -39977,9 +39984,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugBestaetigen (src/modules/kraftstoff/repository.js:2768)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugBestaetigen (src/modules/kraftstoff/repository.js:2811)",
    "tor": "kraftstoffRepository.lohnabzugAblehnen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2768",
+   "torOrt": "src/modules/kraftstoff/repository.js:2811",
    "eingabe": {
     "id": "{Lohnabzug de Camille Perrin (m03), VT2609-B01 Frankfurt, 50 €, proposé le 28.11}",
     "grund": "LAUF 4, essai : retenue posée sur la mauvaise ligne",

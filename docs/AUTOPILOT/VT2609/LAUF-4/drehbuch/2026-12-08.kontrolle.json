@@ -4822,7 +4822,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenSenden (src/modules/todo/repository.js:131)",
-   "tor": "todoRepository.aufgabeErinnerungenZuruecknehmen",
+   "tor": "todoRepository.aufgabeErinnerungenSenden",
    "torOrt": "src/modules/todo/repository.js:131",
    "eingabe": {
     "drole": "teamleiter",

@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-24T07:26:30.189Z",
+ "erzeugtAm": "2026-10-24T15:46:43.784Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,13 +13,13 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 2458,
+  "ancresDansLeCode": 2461,
   "vues": 70,
   "ancresIntrouvables": 573,
   "avecCandidate": 275,
   "sansCandidate": 298,
-  "lecturesConcernees": 1708,
-  "lecturesTotales": 13412
+  "lecturesConcernees": 1709,
+  "lecturesTotales": 13428
  },
  "parVue": {
   "*dispo": [
@@ -14484,12 +14484,12 @@
    {
     "anker": "kraftstoff.motiv-",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 594
+    "zeile": 605
    },
    {
     "anker": "kraftstoff.motiv-schicht",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 581
+    "zeile": 592
    },
    {
     "anker": "kraftstoff.neue-anfrage",
@@ -14499,17 +14499,17 @@
    {
     "anker": "kraftstoff.schicht-heute",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 604
+    "zeile": 615
    },
    {
     "anker": "kraftstoff.schicht-heute-uebernehmen",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 607
+    "zeile": 618
    },
    {
     "anker": "kraftstoff.treffpunkt-uebernehmen",
     "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-    "zeile": 103
+    "zeile": 109
    },
    {
     "anker": "kraftstoff.verbrauch-quelle",
@@ -20888,6 +20888,11 @@
     "zeile": 6788
    },
    {
+    "anker": "wochenplan.unterkunft-berechtigt",
+    "datei": "src/legacy/App.jsx",
+    "zeile": 10872
+   },
+   {
     "anker": "wochenplan.unterkunft-pruefen",
     "datei": "src/legacy/App.jsx",
     "zeile": 10951
@@ -27082,7 +27087,8 @@
    },
    "koord": {
     "gestes": [
-     "2026-11-28|teamleiter|veraltet|koordinationRepository.berichtLoeschen#kontrolle"
+     "2026-11-28|teamleiter|veraltet|koordinationRepository.berichtLoeschen#kontrolle",
+     "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.berichtLoeschen#kontrolle"
     ],
     "ancresDeLaVue": 41,
     "candidates": [
@@ -28430,7 +28436,7 @@
      "2026-11-28|gf|veraltet|bestaetigungRepository.bloeckeVerschieben#kontrolle",
      "2026-11-28|gf|veraltet|bestaetigungRepository.bloeckeVerschieben#kontrolle"
     ],
-    "ancresDeLaVue": 532,
+    "ancresDeLaVue": 533,
     "candidates": [
      {
       "anker": "assistent.plan-satz",
@@ -28483,7 +28489,7 @@
      "2026-11-28|gf|veraltet|distanzRepository.adresseGeaendert#kontrolle",
      "2026-11-28|gf|veraltet|distanzRepository.adresseGeaendert#kontrolle"
     ],
-    "ancresDeLaVue": 532,
+    "ancresDeLaVue": 533,
     "candidates": [
      {
       "anker": "assistent.plan-satz",
@@ -28543,7 +28549,7 @@
      "2026-11-26|einsatzleiter|ohne-s3|planungRepository.writeWeekZusammengefuehrt#kontrolle",
      "2026-11-26|einsatzleiter|ohne-r2|planungRepository.writeWeekZusammengefuehrt#kontrolle"
     ],
-    "ancresDeLaVue": 532,
+    "ancresDeLaVue": 533,
     "candidates": [
      {
       "anker": "assistent.plan-satz",
@@ -31248,7 +31254,7 @@
      "2026-12-09|einsatzleiter|erfahrung-dunkel|einsatzleiter#v3",
      "2026-12-09|einsatzleiter|erfahrung-140|einsatzleiter#v3"
     ],
-    "ancresDeLaVue": 532,
+    "ancresDeLaVue": 533,
     "candidates": [
      {
       "anker": "wochenplan.zeile-hoch",
@@ -31930,7 +31936,7 @@
      "2026-12-02|gf|veraltet|kettenRepository.vorbereiten#kontrolle",
      "2026-12-02|gf|veraltet|kettenRepository.vorbereiten#kontrolle"
     ],
-    "ancresDeLaVue": 532,
+    "ancresDeLaVue": 533,
     "candidates": [
      {
       "anker": "kette.kandidaten",
@@ -35513,7 +35519,7 @@
     "gestes": [
      "2026-11-26|material|ohne-grund|materialRepository.fehlschlagAufheben#kontrolle",
      "2026-11-26|material|passage|materialRepository.fehlschlagAufheben#kontrolle",
-     "2026-11-26|statistiker|falscher-akteur|materialRepository.fehlschlagAufheben#kontrolle",
+     "2026-11-26|teamleiter|falscher-akteur|materialRepository.fehlschlagAufheben#kontrolle",
      "2026-11-26|gf|veraltet|materialRepository.fehlschlagAufheben#kontrolle"
     ],
     "ancresDeLaVue": 50,
@@ -35566,8 +35572,8 @@
     "gestes": [
      "2026-11-26|gf|ohne-grund|materialRepository.bewegungenLeeren#kontrolle",
      "2026-11-26|gf|passage|materialRepository.bewegungenLeeren#kontrolle",
-     "2026-11-26|statistiker|falscher-akteur|materialRepository.bewegungenLeeren#kontrolle",
-     "2026-11-26|teamleiter|veraltet|materialRepository.bewegungenLeeren#kontrolle"
+     "2026-11-26|teamleiter|falscher-akteur|materialRepository.bewegungenLeeren#kontrolle",
+     "2026-11-26|einsatzleiter|veraltet|materialRepository.bewegungenLeeren#kontrolle"
     ],
     "ancresDeLaVue": 50,
     "candidates": [
@@ -35712,7 +35718,7 @@
     "gestes": [
      "2026-11-26|material|ohne-grund|materialRepository.bewegungMengeKorrigieren#kontrolle",
      "2026-11-26|material|passage|materialRepository.bewegungMengeKorrigieren#kontrolle",
-     "2026-11-26|statistiker|falscher-akteur|materialRepository.bewegungMengeKorrigieren#kontrolle",
+     "2026-11-26|teamleiter|falscher-akteur|materialRepository.bewegungMengeKorrigieren#kontrolle",
      "2026-11-26|gf|veraltet|materialRepository.bewegungMengeKorrigieren#kontrolle"
     ],
     "ancresDeLaVue": 50,
@@ -35843,7 +35849,7 @@
     "gestes": [
      "2026-11-26|material|ohne-grund|materialRepository.fehlschlagVerbuchen#kontrolle",
      "2026-11-26|material|passage|materialRepository.fehlschlagVerbuchen#kontrolle",
-     "2026-11-26|statistiker|falscher-akteur|materialRepository.fehlschlagVerbuchen#kontrolle",
+     "2026-11-26|teamleiter|falscher-akteur|materialRepository.fehlschlagVerbuchen#kontrolle",
      "2026-11-26|gf|veraltet|materialRepository.fehlschlagVerbuchen#kontrolle"
     ],
     "ancresDeLaVue": 50,
@@ -35896,7 +35902,7 @@
     "gestes": [
      "2026-11-30|material|ohne-grund|materialRepository.rueckgabeNeuEntscheiden#kontrolle",
      "2026-11-30|material|passage|materialRepository.rueckgabeNeuEntscheiden#kontrolle",
-     "2026-11-30|statistiker|falscher-akteur|materialRepository.rueckgabeNeuEntscheiden#kontrolle",
+     "2026-11-30|teamleiter|falscher-akteur|materialRepository.rueckgabeNeuEntscheiden#kontrolle",
      "2026-11-30|gf|veraltet|materialRepository.rueckgabeNeuEntscheiden#kontrolle"
     ],
     "ancresDeLaVue": 50,
@@ -36066,7 +36072,7 @@
      "2026-11-26|material|passage|materialRepository.ausgabeStornieren#kontrolle",
      "2026-11-30|material|recht-entzogen|materialRepository.ausgabeStornieren#kontrolle",
      "2026-11-30|material|ohne-grund|materialRepository.ausgabeStornieren#kontrolle",
-     "2026-11-30|statistiker|falscher-akteur|materialRepository.ausgabeStornieren#kontrolle"
+     "2026-11-30|teamleiter|falscher-akteur|materialRepository.ausgabeStornieren#kontrolle"
     ],
     "ancresDeLaVue": 50,
     "candidates": [
@@ -36602,22 +36608,22 @@
      {
       "anker": "kraftstoff.motiv-",
       "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-      "zeile": 594
+      "zeile": 605
      },
      {
       "anker": "kraftstoff.motiv-schicht",
       "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-      "zeile": 581
+      "zeile": 592
      },
      {
       "anker": "kraftstoff.schicht-heute",
       "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-      "zeile": 604
+      "zeile": 615
      },
      {
       "anker": "kraftstoff.schicht-heute-uebernehmen",
       "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
-      "zeile": 607
+      "zeile": 618
      }
     ]
    }
@@ -39958,7 +39964,7 @@
    "ziele": {
     "gestes": [
      "2026-11-26|teamleiter|passage|koordinationRepository.zielLoeschen#kontrolle",
-     "2026-11-27|gf|recht-entzogen|koordinationRepository.zielLoeschen#kontrolle",
+     "2026-11-27|teamleiter|recht-entzogen|koordinationRepository.zielLoeschen#kontrolle",
      "2026-11-27|teamleiter|ohne-grund|koordinationRepository.zielLoeschen#kontrolle",
      "2026-11-27|statistiker|falscher-akteur|koordinationRepository.zielLoeschen#kontrolle"
     ],
