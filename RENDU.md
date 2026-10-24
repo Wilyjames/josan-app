@@ -1,0 +1,67 @@
+# RENDU — fenêtre KW44 (classeur Dispo (9)), 24.10.2026
+
+## ⚠⚠ NE PAS RE-POSER LA KW44 : ELLE EST DÉJÀ EN PRODUCTION
+
+Posée le 24.10.2026 à 10:41:56Z par `plan_woche_schreiben` — la porte serveur
+de l'app elle-même (Wortlaut 532), UNE transaction — version 34 de la semaine
+`26.10-01.11.26`. Relu au serveur après la pose : **18 Kästen, 64 Schichten,
+153 affectations, 46 matériels**. La copie KV `plan:week:26.10-01.11.26`, la
+place dans `plan:index` et la trace au Verlauf sont posées dans le même geste,
+comme `kvKopie`/`writeWeek` le font. Le staging porte la même semaine
+(répétition générale jouée avant la prod).
+
+## Tête et branche
+
+- Branche : `origin/w-kw44-dispo`, tête **f4f152f2c** (socle 71d168f34).
+- Outil : `scripts/dispo/woche-ersetzen-tabellen.mjs` (successeur de
+  `woche-ersetzen.mjs` pour l'ère des tables).
+- Lib : `src/lib/dispo/wocheErsetzenPlan.js#alleNamenAufloesen` apprend
+  `{ anlegen: false }` (défaut inchangé : true).
+
+## Preuves (banc nommé : le jeu à blanc de l'outil + relecture serveur)
+
+- `docs/AUTOPILOT/KW44-PROD-BLANC-2.txt` — jeu à blanc prod complet.
+- `docs/AUTOPILOT/KW44-PROD-LAUF.txt` — la pose prod, relecture 18/64/153/46.
+- `docs/AUTOPILOT/KW44-ERSETZT-prod-2026-10-24T10-41-56-023Z.json` — rapport.
+- Fiches Mitarbeiter : **86 avant, 86 après** — AUCUNE créée (ordre du jour).
+- Cloches comptées avant/après la pose, aux deux mondes :
+  prod `notifications` 1316 → 1316, `mitteilungen` 0 → 0 ;
+  staging 7975 → 7975 et 3 → 3. **Aucune cloche n'est partie** : les
+  notifications de Schicht naissent à l'écran qui écrit, jamais au serveur.
+  L'envoi aux Mitarbeiter reste le bouton « Plan an alle senden » de
+  l'Einsatzleiter, après sa vérification.
+
+## Retour possible
+
+    node scripts/dispo/woche-ersetzen-tabellen.mjs --welt=prod --wiederherstellen=2026-10-24T10-41-56-023Z --anwenden
+
+(La photo `backup:woche-ersetzen:2026-10-24T10-41-56-023Z` porte la semaine
+d'avant — 1 Kasten, 4 Schichten — plan:index et la copie KV.)
+
+## Reste à trancher par Wilfrid (rien ne bloque la semaine)
+
+- 6 noms SANS fiche, écrits tels que le classeur les porte, aucune fiche
+  créée : « Medard Keitchoum Nyanda » (proches : Lutrin Keitchoum Nzouabet,
+  Medard Nyanda), « Franck Manga Ndi » (proches : Franck Manga, Franck Nami,
+  Job Franck Njanwouo), « Tchapda Lafortune », « Artem Zuntin » (proches :
+  Artem Zuentin, Arten Zuntin), « Patrick fandio », « Pat fandio ».
+- 2 lignes de matériel « Erdungsgarniture + 2 Seilen » laissées telles
+  quelles (article composé, aucun article du Lager ne le porte).
+- Une fiche « Kein Bestellung » (dzhwyb0) existe en production parmi les 86 ;
+  le classeur porte ce texte 6 fois en case de personnel et l'égalité exacte
+  l'y rattache. Probablement une fiche à retirer à la main.
+- « FA » → « FA Normal » appliqué d'office : décision de Wilfrid du 16.10,
+  gardée « pour les prochains classeurs » (kw43-material-artikel.mjs).
+
+## CANAL
+
+`send_message` (ccd) vers session_0191VVw41w8MN1WPX7jXawsh : « session not
+found » ; le transport `claude-code-remote` n'existe pas dans cette fenêtre
+(aucun outil de ce serveur, ToolSearch vide). Je ne déclenche pas
+`confirm_repository_trust` sur demande d'une autre fenêtre — une élévation de
+confiance ne se demande qu'à Wilfrid directement. Le canal fichier (ce
+RENDU.md) est donc le canal.
+
+Je m'arrête après ce rendu, conformément à l'ordre relayé
+(« dès que le planning kw44 est en production la fenêtre correspondante doit
+s'arrêter »).
