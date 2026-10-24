@@ -169,6 +169,11 @@ son absence coûte :
 > lui donne**, et le banc l15 (josan-v2-001, clause 6 « le semis ne peut pas dériver du
 > code ») le compte comme une dérive. »
 
+⚠ **La seconde moitié de cette phrase ne tient pas, et c'est mesuré au §3.4 :** le banc `l15`
+joue les migrations dans PGlite et ne touche aucune base. Il ne compte comme une dérive que si
+la ligne manque **au fichier**. Elle y est. Elle manque **au monde**, et ce banc-là ne le voit
+pas — il est vert dans une suite de 37 831 verts pendant que les deux mondes sont en défaut.
+
 Le code la porte depuis `cb176afcb` (`roles.js`, `SCHREIB_BEREICHE.sakra.standard`), et
 l'écran tient le segment (`LnManagementView.jsx`, ancre `lnb-sakra-kanal`). **Le train 4 a été
 posé cet après-midi sans elle : l'écran propose donc aujourd'hui un geste que le serveur
@@ -449,7 +454,7 @@ L'attacher à la fusion du train 5 la ferait attendre sans aucune raison techniq
 | # | geste | preuve |
 |---|---|---|
 | **A1** | **STAGING.** `node scripts/v10/balayage/migration-anwenden.mjs staging supabase/migrations/20261018110000_train4_lnb_in_sakra_standard.sql --anwenden` — l'outil applique PUIS inscrit au registre PUIS relit (son contrat, en-tête du 01.10). **Jamais de SQL collé à la main :** cet outil existe pour que plus aucun script jetable ne touche la base, et c'est lui qui écrit la ligne de registre. | les trois comptes passent de 0 à 1, 1 et 5 : `select (select count(*)::int from public.app_state_bereich_standard where bereich='sakra' and drole='lnb') as lnb_sakra, (select count(*)::int from public.app_state_schreibmatrix where grundschluessel='state:nichtkonformitaeten' and bereich='nichtkonformitaet_massnahme') as matrix_nk, (select count(*)::int from public.app_state_bereich_standard where bereich='nichtkonformitaet_massnahme') as droles_nk` → `{1, 1, 5}` ; et la ligne `20261018110000` au registre |
-| **A2** | **Le banc qui la garde**, celui que le fichier nomme lui-même : `l15` (josan-v2-001, clause ⑥ « le semis ne peut pas dériver du code »). | vert |
+| **A2** | **RIEN À JOUER ICI — et c'est une correction de ma part, §3.4.** Le banc `l15` que le fichier nomme comme sa garde **ne peut pas prouver cette pose** : il joue les migrations dans PGlite, en process, et ne touche aucune base réelle. Il est **déjà vert aujourd'hui**, la migration posée nulle part. | — |
 | **A3** | **L'écran du staging**, les deux gestes que le serveur refusait : le LN-Management écrit le canal Sakra ; l'Einsatzleiter dépose une Massnahme. | les deux passent, et le Verlauf porte sa ligne |
 | **A4** | **PRODUCTION**, même commande avec `production`. **Sans attendre le §7.1** : les trois écritures sont `on conflict do nothing`, donc sans effet si les lignes y sont déjà. | les mêmes trois comptes à `{1, 1, 5}`, et la ligne au registre |
 | **A5** | **L'écran de la production**, les deux mêmes gestes. | les deux passent |
@@ -461,6 +466,52 @@ le refuserait et murerait les écritures de l'API).
 **Et ce que la pose de A ne fait PAS :** elle ne touche aucun GRANT, aucune policy RLS, aucune
 fonction, aucune table, aucun index. Trois lignes de matrice, c'est tout. Le `rollback` du
 client ne la concerne pas, et elle n'a pas besoin d'un build.
+
+### 3.4 CORRECTION — le banc que ce fichier nomme comme sa garde NE VOIT PAS son absence
+
+J'ai d'abord écrit, en reprenant l'en-tête de la migration, que le banc `l15` serait la preuve
+de la pose de A. **C'est faux, et je le retire.** Mesuré :
+
+`src/__tests__/bugs947/l15/josan-v2-001-app-state-rechte-serverseitig.test.js`, son propre
+en-tête :
+
+> « Le banc joue TOUTES les migrations dans PGlite (**en process : aucune base n'est
+> touchée**) »
+
+et sa clause ⑥, lue en clair :
+
+```js
+const aus = matrixAusDemCode(ROOT);
+const semeeS = await q("select bereich, drole from public.app_state_bereich_standard");
+expect(istS, "le standard de chaque domaine est celui de roles.js").toEqual(sollS);
+```
+
+Le `q(…)` interroge **le PGlite dans lequel tous les fichiers de migration du dépôt viennent
+d'être joués**, et le compare à `roles.js`. Ce que la clause ⑥ prouve est donc : **le FICHIER
+de migration est d'accord avec le code.** C'est vrai aujourd'hui, et ça le reste que la
+migration soit posée dans zéro, un ou deux mondes.
+
+**La preuve est dans la suite complète elle-même :** 37 831 verts, zéro rouge, et ce banc est
+dedans — alors que `20261018110000` n'est posée dans aucun des deux mondes. **Un banc vert
+pendant que le monde est en défaut.**
+
+**Ce que l'en-tête de la migration dit, et qui est à moitié vrai :** « sans cette ligne, la
+porte REST refuse au LN-Management d'écrire le canal que l'écran lui donne, et le banc l15 le
+compte comme une dérive ». La seconde moitié ne vaut que si la ligne manque **au fichier**.
+Ici la ligne est au fichier et manque **au monde** : la clause ⑥ est structurellement aveugle
+à ce cas, puisque les deux côtés de sa comparaison viennent du dépôt. **Une garde qui se
+compare à elle-même reste verte.**
+
+**Conséquence sur la marche de A :** les seules preuves de sa pose sont **les comptes relus
+dans la base vivante** (A1 et A4) et **le geste à l'écran** (A3 et A5). Rien d'autre dans le
+dépôt ne peut l'attester. Et `l15` garde sa valeur **avant** la pose, comme vérification que le
+fichier et `roles.js` disent la même chose — il est déjà vert, donc il n'y a rien à jouer.
+
+**Et la leçon générale, qui dépasse A :** aucun banc du dépôt ne peut voir « migration présente
+au fichier, absente du monde ». C'est exactement ce que la garde des migrations existe pour
+nommer, et c'est la LISTE du registre qui l'attrape — §1.0 bis. D'où la valeur de mesurer
+l'EFFET monde par monde, comme au §1 : c'est le seul angle sous lequel ce défaut-là est
+visible.
 
 ---
 
