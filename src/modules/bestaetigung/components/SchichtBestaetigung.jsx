@@ -10,7 +10,7 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { farbeFuer } from "../logic.js";
 import { treffpunktTeile, treffpunktLinkLabel } from "../../../lib/treffpunkt.js";
-
+import RueckzugHinweis from "./RueckzugHinweis.jsx"; // T9 : la confirmation défaite se dit au MA
 /** La valeur d'un changement, telle qu'elle se LIT.
  *
  *  11.08 — un Treffpunkt porte souvent son lien de carte dans le même champ.
@@ -71,7 +71,7 @@ export default function SchichtBestaetigung({ e, status, onAntwort, busy }) {
             </span>
           ))}
         </div>
-      )}
+      )}<RueckzugHinweis status={status} />
       <div className="bst-row">
         <span className={"bst-pill " + farbe}>{(LABEL[st] || LABEL.offen)[0]} {tt((LABEL[st] || LABEL.offen)[1])}</span>
         {/* ------------------------------------------------------------
