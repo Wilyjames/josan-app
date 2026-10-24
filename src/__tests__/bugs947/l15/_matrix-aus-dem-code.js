@@ -143,6 +143,8 @@ function aufrufKorpus(t, ab) {
  *     cles exclues de la matrice.
  */
 export function matrixAusDemCode(root) {
+  /** Toute declaration EXACTE rencontree : { datei, schluessel, bereich }. */
+  const exaktAlle = [];
   const dateien = quellDateien(root);
   const lies = (f) => ohneKommentar(fs.readFileSync(path.join(root, f), "utf8"));
   const quelle = new Map(dateien.map((f) => [f, lies(f)]));
@@ -313,6 +315,11 @@ export function matrixAusDemCode(root) {
     //  exclue, est ecartee a l'assemblage final) — donc rien ne se relache
     //  ici : on cesse seulement de perdre ce qu'on avait deja vu.
     //  ============================================================
+    //  LE REGISTRE DES DECLARATIONS EXACTES, rendu au lecteur : c'est ce qui
+    //  permet a un banc d'exiger qu'AUCUNE ne se perde en silence. Sans lui,
+    //  la perte du 24.10 n'etait visible que par une sonde posee a la main.
+    for (const [k, bs] of exakt)
+      for (const b of bs) exaktAlle.push({ datei: f, schluessel: k, bereich: b });
     if (!EXEMPT.test(f))
       for (const [k, bs] of exakt) {
         if (keys.has(k)) continue;              // deja traite par la boucle
@@ -328,7 +335,7 @@ export function matrixAusDemCode(root) {
     for (const b of bs) paare.push([k, b]);
   }
   paare.sort((a, b) => a[0].localeCompare(b[0]) || a[1].localeCompare(b[1]));
-  return { paare, offen, befreit, ausnahmen };
+  return { paare, offen, befreit, ausnahmen, exaktAlle };
 }
 
 // ============================================================
