@@ -32,6 +32,10 @@ import { maByName } from "../../lib/lohn.js";
 import { planNachricht, planEmpfaenger } from "../../lib/planNachricht.js";
 import { weekEinsaetze, geplanteSchicht } from "../../lib/woche.js";
 import { wKey } from "../bestaetigung/logic.js";
+//  URGENCE KW44 (relève, 24.10) : le lundi d'une semaine et le jour
+//  courant se lisent tous deux sur l'horloge de BERLIN — `berlinTag` pour
+//  l'INSTANT que la maison stocke, `heuteIso` pour l'étalon n°252.
+import { berlinTag, heuteIso } from "../../lib/dates.js";
 
 /** Les Einsätze qui comptent pour l'envoi : ceux du plan, qui ont lieu. */
 export const planSendenEinsaetze = (week) =>
@@ -51,9 +55,28 @@ export const planSendenEinsaetze = (week) =>
 //  visible même sans envoi : cacher lundi matin la Schicht d'un homme déjà
 //  en route serait l'urgence du 14.10 (« keine Schicht ») refaite exprès.
 // ------------------------------------------------------------
+//  URGENCE KW44, mesurée le 24.10 par la fenêtre de relève — CETTE PORTE
+//  S'OUVRAIT UN JOUR TROP TÔT, ET SANS QU'AUCUN PLAN SOIT PARTI.
+//  `monday` est stocké en UTC (`packWeek`, lib/woche.js : `revDate(monday)
+//  .toISOString()`), donc le lundi 00:00 de Berlin y est la VEILLE :
+//  KW43 « 2026-10-18T22:00:00.000Z » (valeur EXACTE de la sauvegarde de
+//  production du 16.10) et KW44 « 2026-10-25T23:00:00.000Z » se découpaient
+//  en un DIMANCHE. Dès ce dimanche, tout Mitarbeiter voyait ses Schichten —
+//  plan, Bestätigung, réveil .ics, chat — sans que « Plan senden » ait été
+//  cliqué : l'inverse exact du quatrième ordre ci-dessus.
+//  Le défaut de `heute` portait la MÊME faute en miroir : le jour UTC, que
+//  l'étalon n°252 (lib/dates.js) refuse mot pour mot — entre 00:00 et 02:00
+//  à Berlin il rend la veille, et n'eût corrigé que `monday` que la semaine
+//  se serait fermée pendant la première heure de son propre lundi.
+//  LES DEUX CÔTÉS NOMMENT DONC BERLIN : `berlinTag` est l'autorité du jour
+//  calendaire d'un INSTANT (ce que `monday` est), et `heuteIso` celle du jour
+//  courant. Pas `isoDay` : la maison a refusé le 16.10 de lui faire nommer
+//  Berlin, parce qu'elle sert aussi des bornes construites en local
+//  (dates.js:95-112). La règle est ainsi vraie sous tout fuseau de machine.
 export function schichtFreigegeben({ tag, monday, name, waState, heute }) {
-  const h = heute || new Date().toISOString().slice(0, 10);
-  if (!monday || String(monday).slice(0, 10) <= h) return true;   //  semaine commencée
+  const h = heute || heuteIso();
+  const montagTag = berlinTag(monday);
+  if (!montagTag || montagTag <= h) return true;   //  semaine commencée
   return !!(waState || {})[wKey(tag, name)];
 }
 

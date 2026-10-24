@@ -1,4 +1,100 @@
-**TERMINÉ** — les trois points sont couverts ; cette fenêtre s'arrête ici.
+**TERMINÉ** — les trois points sont couverts, PLUS la mission urgente de d2
+(les deux incohérences du ③ implémentées) ; cette fenêtre s'arrête ici.
+
+---
+
+# URGENCE — LES DEUX INCOHÉRENCES DU ③ SONT CORRIGÉES (ordre de d2, 24.10 au soir)
+
+Banc neuf, nommé : `src/modules/einsatzsteuerung/__tests__/plan-senden-urgence-kw44.test.js`.
+**ROUGE D'ABORD : `7 failed | 6 passed` (13). APRÈS : 13 verts** — et verts aussi
+sous `TZ=UTC` et `TZ=America/Los_Angeles`, pas seulement sous `TZ=Europe/Berlin`.
+
+## Ⓐ `schichtFreigegeben` — la semaine n'ouvre plus qu'à SON lundi de Berlin
+
+`src/modules/einsatzsteuerung/planSenden.js:54-58` → remplacement 1:1 :
+
+    const h = heute || heuteIso();
+    const montagTag = berlinTag(monday);
+    if (!montagTag || montagTag <= h) return true;   //  semaine commencée
+
+**J'ai corrigé les DEUX côtés de la comparaison, pas seulement `monday`** — et
+c'était nécessaire : le défaut de `heute` était `new Date().toISOString()
+.slice(0, 10)`, c'est-à-dire le jour **UTC**, que l'étalon n°252
+(`src/lib/dates.js:225-244`) refuse mot pour mot. Corriger `monday` SEUL aurait
+fermé la semaine pendant la **première heure de son propre lundi** (00:00–01:00
+Berlin, où UTC est encore dimanche) — l'urgence « keine Schicht » du 14.10
+refaite à l'envers. Un cas du banc tient exactement cette garde
+(`vi.setSystemTime("2026-10-25T23:30:00.000Z")` = lundi 26.10, 00:30 à Berlin).
+
+**Une seule divergence avec ta consigne, et elle est motivée** : tu proposais
+`isoDay(dayDate(monday, 0))` ; j'ai posé `berlinTag(monday)`. Raison mesurée
+dans le dépôt : la maison a **refusé le 16.10** de faire nommer Berlin à `isoDay`,
+parce qu'elle sert DEUX familles d'entrées — des instants et des bornes
+construites en local (`src/lib/dates.js:95-112`, le refus est écrit là avec son
+banc) ; `isoDay(dayDate(…))` lit donc les champs LOCAUX et reste juste sous Berlin,
+faux sous `TZ=UTC` et `TZ=America/Los_Angeles`. `monday` stocké est un **instant**
+(`packWeek` → `toISOString()`), et `berlinTag` (`dates.js:380`) est précisément
+« le jour calendaire de Berlin auquel un instant appartient ». Même autorité que
+`heuteIso` (= `berlinTag(new Date())`). D'où un banc vert sous les trois fuseaux.
+
+Mesures du banc : KW44 `2026-10-25T23:00:00.000Z` → fermé le dimanche 25.10,
+ouvert le lundi 26.10 ; KW43 `2026-10-18T22:00:00.000Z` (la valeur EXACTE de la
+sauvegarde de production) → fermé le dimanche 18.10, ouvert le lundi 19.10 ; les
+deux bascules d'heure d'été (CEST pour KW43, CET pour KW44) donc couvertes ; la
+forme DATE SEULE que portent les bancs du hotfix continue de se lire ; `monday`
+absent et semaine passée inchangés ; l'envoi ouvre toujours la semaine avant son
+lundi (c'est tout le sens de « Plan senden ») ; et le portail lui-même
+(`weltFuerMa`) suit : le dimanche, la case KW44 du Mitarbeiter est `{}`.
+
+## Ⓑ La ligne « Plan senden » dit les eingeplante SANS fiche
+
+`src/modules/einsatzsteuerung/components/PlanSendenKnopf.jsx:36-57` :
+`ohneAkte = lage.alle.filter((x) => !lage.mitFiche.includes(x))`, puis une puce
+ambre dans l'idiome EXACT de la puce `veraltet` juste en dessous —
+`⚠ <k> eingeplant ohne Mitarbeiter-Akte — erhalten keinen Plan`, `title` portant
+les noms. Et la phrase absolue « Alle Eingeplanten haben den Plan erhalten » **ne
+se dit plus que si `k === 0`** : quand il reste des sans-fiche, la ligne dit
+`<m> / <m> haben den Plan erhalten` — vrai, et borné à ceux qu'elle sert.
+Le compteur et l'envoi (`nurNeue`) ne changent pas : ils restent sur `mitFiche`.
+
+**i18n : DEUX clés neuves**, chacune dans les CINQ blocs de `src/i18n.auto.js`,
+collées sous leur voisine « haben den Plan noch nicht erhalten » (fr 9564,
+en ~23512, tr ~37433, pl ~51376, ro ~65294) :
+`"haben den Plan erhalten"` et
+`"eingeplant ohne Mitarbeiter-Akte — erhalten keinen Plan"`. Vérifié 5/5 chacune ;
+`i18n.coverage` vert.
+
+## Bancs rejoués (poste, `--maxWorkers=1`)
+
+- `plan-senden-urgence-kw44.test.js` (banc neuf) : **7 rouges → 13 verts**, et
+  verts sous `TZ=Europe/Berlin`, `TZ=UTC`, `TZ=America/Los_Angeles`.
+- Les bancs des fichiers touchés — `plan-senden-nur-neue.test.js` (le banc du
+  hotfix lui-même), `src/__tests__/sim5-plansenden-knopf.test.js`,
+  `src/__tests__/bugs947/l01/lot7-apres-l-attente.test.js`,
+  `src/__tests__/i18n.coverage.test.js` : **4 fichiers, 49 tests, 0 rouge**.
+- `src/modules/einsatzsteuerung/` (le module des deux fichiers touchés, joué comme
+  garde : un décalage d'un jour sur la visibilité d'une semaine aurait pu casser
+  ailleurs) : **89 fichiers, 1072 tests, 0 rouge**.
+- Banc nommé du lot Kraftstoff, rejoué : **34 verts**.
+
+## Un reste NOMMÉ sur Ⓑ, volontairement pas touché
+
+`PlanSendenKnopf.jsx:31` garde son `if (!darf || !week || !lage.mitFiche.length)
+return null;` : si AUCUN eingeplanter n'a de fiche, la ligne entière disparaît, et
+la puce neuve avec elle. C'est le même défaut de famille, à un mot près
+(`lage.alle.length`), mais changer la condition d'APPARITION d'une ligne de
+production le soir de sa greffe n'est pas un geste que je pose sans qu'on me le
+demande — et pour KW44 le cas ne se présente pas (les 153 affectations ont très
+majoritairement leur fiche, `mitFiche` n'est pas vide). À prendre d'un mot si tu
+le veux : `!lage.alle.length`, puis la puce porte seule le message.
+
+## Ce qui reste hors de cette fenêtre
+
+La greffe en production est à d2/POSE (aucun déploiement d'ici). Et le défaut
+`namenVereinheitlichen` de ①(b) et le garde-fou « ce texte n'est pas un nom » de
+①(c) restent à assigner : ils ne sont pas dans cette tête.
+
+---
 
 # RENDU — KW44-RELÈVE (restes KW44 · revue Weg-Toleranz · harmonie « Plan senden »)
 
@@ -312,7 +408,7 @@ portail) : la dette reste comptée par la ligne, et l'envoi la solde. Pour KW44
 (posée à 10:41 UTC, zéro notification, 1316 → 1316), l'Einsatzleiter voit donc une
 ligne « Plan senden » avec sa dette entière — c'est exactement l'enchaînement voulu.
 
-## Incohérence ① — URGENT · LA SEMAINE S'OUVRE AU MITARBEITER **UN JOUR TROP TÔT**, SANS AUCUN ENVOI
+## Incohérence ① — **CORRIGÉE** (voir la section URGENCE en tête) · la semaine s'ouvrait un jour trop tôt, sans aucun envoi
 
 `schichtFreigegeben` (`src/modules/einsatzsteuerung/planSenden.js:54-58`) :
 
@@ -343,7 +439,7 @@ date de semaine, par `dayDate(monday, 0)` / `isoDay` (`src/lib/dates.js:162`, qu
 passe par `revDate` et rend la vraie Date) au lieu de découper la chaîne UTC.
 Banc rouge d'abord, sur `TZ=Europe/Berlin` et sur les deux bascules d'heure d'été.
 
-## Incohérence ② — « ALLE EINGEPLANTEN HABEN DEN PLAN ERHALTEN » PEUT ÊTRE FAUX
+## Incohérence ② — **CORRIGÉE** (voir la section URGENCE en tête) · « Alle Eingeplanten haben den Plan erhalten » pouvait être faux
 
 `planSendenLage` (`planSenden.js:117-118`) calcule `alle` (tous les destinataires
 du plan) **et** `mitFiche` (ceux qui ont une fiche). La ligne n'affiche que

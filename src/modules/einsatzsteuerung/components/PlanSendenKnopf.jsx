@@ -33,13 +33,26 @@ export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast
   //  modification (le rappel d'assistance du 24.10). La seconde se montre
   //  en ambre, en toutes lettres — une couleur seule ne se lit pas.
   const n = lage.zuSenden.length;
+  //  URGENCE KW44 (relève, 24.10) : LA LIGNE DIT AUSSI CEUX QU'ELLE NE PEUT
+  //  PAS SERVIR. `planSendenLage` rend `alle` ET `mitFiche` ; la ligne ne
+  //  montrait que `mitFiche`, et quand la dette était soldée elle affirmait
+  //  « Alle Eingeplanten haben den Plan erhalten » — alors que les eingeplante
+  //  SANS fiche Mitarbeiter (ceux que l'import du classeur laisse sans
+  //  dossier) sont bien eingeplant, ne reçoivent rien, et n'étaient comptés
+  //  nulle part. Ils se disent maintenant en toutes lettres, dans l'idiome de
+  //  la puce `veraltet` juste en dessous, et la phrase absolue est réservée au
+  //  cas où il n'en reste aucun.
+  const ohneAkte = lage.alle.filter((x) => !lage.mitFiche.includes(x));
   return (
     <DispoFalte k="plan-senden" telefon={telefon} titel={tt("Plan senden")} zahl={n || null}>
       <div className="geld-banner no-print reihe">
         <b>📨 {tt("Plan senden")}</b>
         <span className="fns">{n
           ? `${n} / ${lage.mitFiche.length} ${tt("haben den Plan noch nicht erhalten")}`
-          : tt("Alle Eingeplanten haben den Plan erhalten")}</span>
+          : ohneAkte.length ? `${lage.mitFiche.length} / ${lage.mitFiche.length} ${tt("haben den Plan erhalten")}`
+            : tt("Alle Eingeplanten haben den Plan erhalten")}</span>
+        {ohneAkte.length > 0 && <span className="wchip amber"
+          title={ohneAkte.join(", ")}>⚠ {ohneAkte.length} {tt("eingeplant ohne Mitarbeiter-Akte — erhalten keinen Plan")}</span>}
         {lage.veraltet.length > 0 && <span className="wchip amber"
           title={lage.veraltet.join(", ")}>⚠ {lage.veraltet.length} {tt("Änderungen noch nicht gesendet")}</span>}
         {n > 0 && <button className="linkbtn" onClick={() => {
