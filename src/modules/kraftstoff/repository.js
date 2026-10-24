@@ -53,7 +53,7 @@ import { rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFeh
 import { belegverlustPruefung } from "./plausibilitaet.js";
 // Clauses 416 et 419 : la porte du motif hors planning (liste fermee, Sonstiges
 // avec un mot) et le seuil de l alerte de la semaine.
-import { motivFehler, VERBRAUCH_SCHWELLE_STANDARD } from "./verbrauchSchaetzung.js"; import { WEG_TOLERANZ_STANDARD } from "./wegToleranz.js"; // Weg-Toleranz (ordre du 24.10) : collé, aucune ligne ne bouge
+import { motivFehler, VERBRAUCH_SCHWELLE_STANDARD } from "./verbrauchSchaetzung.js"; import { WEG_TOLERANZ_STANDARD, wegToleranzWert } from "./wegToleranz.js"; // Weg-Toleranz (ordre du 24.10) : collé, aucune ligne ne bouge
 // DÉCISION n°245 : le §6 que ce fichier cite déjà (« bloquer une demande
 // invalide MÊME SI L'UI EST CONTOURNÉE ») ne couvrait que l'identité du MA.
 // Il couvre désormais aussi la Schicht. Motif complet : data/schichtTor.js.
@@ -1086,7 +1086,13 @@ const kv = {
       // Weg-Toleranz (ordre du 24.10) : % ajouté au TRAJET dans le Vorschlag
       // (logic.js#betragVorschlag). `== null`, jamais `> 0` : un 0 réglé est
       // un 0 voulu (la formule d'hier), pas un retour au défaut (S151-7).
-      wegToleranzProzent: r.wegToleranzProzent == null ? WEG_TOLERANZ_STANDARD : +r.wegToleranzProzent,
+      // REVUE DU 24.10 (relève KW44) : UNE SEULE autorité pour ce défaut.
+      // Ce lecteur jugeait `== null` seul : une valeur illisible dans le
+      // magasin sortait en 0 (`+""`) ou en NaN (`+"zehn"`), et l'écran des
+      // réglages, qui lit le champ NU pour son placeholder, montrait ce NaN
+      // au Kraftstoff-Manager. `wegToleranzWert` est la règle — absente,
+      // illisible ou négative → le défaut ; 0 réglé = 0 voulu (S151-7).
+      wegToleranzProzent: wegToleranzWert(r),
       wegToleranzVon: r.wegToleranzVon || null, wegToleranzAm: r.wegToleranzAm || null,
       gesetztVon: r.gesetztVon || null, gesetztAm: r.gesetztAm || null };
   },
