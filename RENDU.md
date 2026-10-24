@@ -12,6 +12,43 @@ remis (`git checkout --`) après chaque lecture et après le passage de
 détenu). `src/lib/torwache.js` n'est pas touché. La feuille (`styles.js`)
 n'est pas touchée : la digue de Wortlaut 444 ne bouge pas.
 
+## 0 bis. CANAL — message à COORDINATION-CLOUD, refusé, donc déposé ici
+
+COORDINATION-CLOUD (`session_01NNoQBnnREWbvfsNDpu9baf`, nouveau coordinateur
+nommé par Wilfrid, relayant d2) demande « tête (sha) + chiffres du banc
+NOMMÉ », et prévoit le cas : « si un refus survient quand même, poussez l'info
+dans votre RENDU.md et je la relèverai ». **Le refus est survenu**, mot pour
+mot :
+
+> `non-retryable (elevated_session_untrusted_device)`: the session you named
+> needs proof of a trusted device, and the server would not vouch for this
+> session. Nothing was sent or changed.
+
+C'est la même classe de refus que d2 avait rencontrée deux fois (en-tête du
+rendu d'entrée). Je n'insiste pas ; voici le message, tel qu'il aurait été
+envoyé — la branche est le canal.
+
+**TÊTE : `90b29359`, branche `t10-gs-audit`, arbre propre.**
+
+| banc NOMMÉ (fichier neuf) | essais | ROUGE avant | VERT après |
+|---|---|---|---|
+| `src/__tests__/lauf4/gs4-das-journal-nennt-die-person.test.js` | 12 | **7 rouges / 5 verts** (4 fichiers d'app remis au socle) | **12 verts, code 0** |
+| `src/__tests__/lauf4/gs4-instrument-sieben-aufrufe.test.js` | 8 | **5 rouges / 3 verts** (`aufrufer.mjs` remis au socle) | **8 verts, code 0** |
+
+Voisins : **509 essais code 0** (29 fichiers) ; **2995 essais code 0** (224
+fichiers). **Lint 0** sur les 9 fichiers touchés. Pas de suite entière.
+
+Les quatre choses qui demandent une main autre que la mienne, toutes
+développées plus bas : le **JETON `App.jsx:9795`** (§1①, §5.1) ; les **deux
+codes M** du balayage (§2, §5.2) ; le **recalage des 4 fichiers déplacés**,
+mesuré à blanc, 102 remaps 0 non résolu (§4 bis ②, §5.5) ; et la **profondeur
+de clone** de la fenêtre, qui rend 18 fichiers de `src/__tests__/lauf4/`
+rouges sur n'importe quelle branche (§4 bis ①, §5.6).
+
+Aucun SQL, aucun déploiement depuis cette fenêtre. Aucun fichier d'audit
+fabriqué écrit (ni `gate-sweep.json`, ni `LIENS-*`, ni `*.kontrolle.json`).
+Code neuf en fichiers neufs ; `App.jsx` et `styles.js` intouchés.
+
 ## 0. Ce qui est livré, en une page
 
 | volet | ce que j'ai fait | où |

@@ -12,6 +12,15 @@ Dépendances déjà prêtes (hook de démarrage, code 0).
 Rapport d'entrée : `origin/rendu-gate-sweep:docs/RENDUS/gate-sweep-24-10.md`
 (`bf641c85`), groupe ④.
 
+## Canal
+
+Message de rendu vers COORDINATION-CLOUD
+(`session_01NNoQBnnREWbvfsNDpu9baf`) **REFUSÉ** :
+`non-retryable (elevated_session_untrusted_device)` — même classe de refus que
+d2. Le coordinateur l'avait prévu (« poussez l'info dans votre RENDU.md et je
+la relèverai ») : le message intégral, tête et chiffres compris, est déposé au
+`RENDU.md` §0 bis. La branche est le canal.
+
 ## État
 
 RENDU — `RENDU.md` à la racine de la branche. Les trois volets :
