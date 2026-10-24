@@ -200,40 +200,82 @@ describe("SIM5 · t9 — l'Einsatzleiter coche l'Unterkunft, et son cocher prime
     expect((quelle.match(/bedarfFreigegeben\(/g) || []).length, "une seule lecture de la Freigabe dans la règle").toBe(2);
   });
 
-  it("③ le ROUGE n'apparaît que pour « coché mais pas logé » ; vert et ambre restent visibles", async () => {
+  it("③ le plan ne peint QU'UN FAIT POSÉ ; « coché mais pas logé » vit ailleurs (hotfix f57c34cf9)", async () => {
     const ep = await prime();
     expect(ep, "elPrime.js manque").not.toBe(null);
     const { ukPlanStufe } = ep;
-    const vue = (arg, uh = null) => ukPlanAnzeige(ukPlanStufe(arg), uh);
 
-    // LE SEUL ROUGE : le droit existe, et pas de lit.
-    const rot = vue({ stufe: "fehlt", uh: null, berechtigt: true });
-    expect(rot.chip, "coché-pas-logé : la puce rouge doit être là").not.toBe(null);
-    expect(rot.chip.ton).toBe("gefahr");
-    expect(rot.jeton.ton).toBe("gefahr");
-    expect(rot.klasse).toBe("k2-uk-fehlt");
+    // ============================================================
+    //  LOI DU 24.10 À 13 H 22 — Wilfrid, captures de PRODUCTION à l'appui,
+    //  après la pose de la KW 44 (hotfix f57c34cf9, DÉJÀ EN PRODUCTION) :
+    //  « le signal là ne doit être là que si le unterkunft a été attribué
+    //  manuellement à un mitarbeiter par le einsatzleiter ».
+    //
+    //  Cette clause jugeait l'inverse ce matin (« le ROUGE n'apparaît que
+    //  pour coché mais pas logé », décision ③ du concept). Son mot de 13 h 22
+    //  est POSTÉRIEUR : un mandat ne survit pas à la réponse de celui qui l'a
+    //  donné. La clause juge donc la loi NEUVE, et non celle qu'elle
+    //  préférait.
+    //
+    //  ELLE NE RE-JUGE PAS `ukPlanAnzeige` : ce module appartient au hotfix,
+    //  et son banc est t7-unterkunft-sichtbar-am-plan (5/5). Une seconde
+    //  copie de sa loi ici divergerait au premier correctif. Cette clause
+    //  juge CE QUI EST À MOI — ce que `ukPlanStufe` rend — et le CHEMIN
+    //  complet qui reste à « coché mais pas logé ».
+    // ============================================================
 
-    // PAS DE ROUGE SUR UNE PRÉSOMPTION — défaut ③.
-    const presume = vue({ stufe: "fehlt", uh: null, berechtigt: false });
-    expect(presume.chip, "défaut ③ : le rouge apparaît hors « coché mais pas logé »").toBe(null);
-    expect(presume.jeton, "défaut ③ : le jeton ⚠ apparaît hors « coché mais pas logé »").toBe(null);
-    expect(presume.klasse).toBe("");
-
-    // VERT ET AMBRE TOUJOURS VISIBLES — décision ③. Ils viennent du LIT
-    // (`uh`), pas d'une présomption : le droit n'y touche pas, la case ne
-    // cache JAMAIS un lit.
+    // ① UN LIT POSÉ PASSE INTACT : c'est le seul fait dont le plan parle.
     const uhHier = { unterkunft: { id: "u1", name: "Haus Speyer", baustelle: BAUSTELLE } };
     const uhDort = { unterkunft: { id: "u2", name: "Haus Worms", baustelle: "VT2609-B04" } };
     for (const berechtigt of [true, false]) {
-      const gruen = vue({ stufe: "vorhanden", uh: uhHier, berechtigt }, uhHier);
-      expect(gruen.chip.ton, "vert visible (berechtigt=" + berechtigt + ")").toBe("ok");
-      expect(gruen.jeton.ton).toBe("ok");
-      const amber = vue({ stufe: "andere_baustelle", uh: uhDort, berechtigt }, uhDort);
-      expect(amber.chip.ton, "ambre visible (berechtigt=" + berechtigt + ")").toBe("warn");
-      expect(amber.jeton.ton).toBe("warn");
+      expect(ukPlanStufe({ stufe: "vorhanden", uh: uhHier, berechtigt }),
+        "le vert d'un lit posé (berechtigt=" + berechtigt + ")").toBe("vorhanden");
+      expect(ukPlanStufe({ stufe: "andere_baustelle", uh: uhDort, berechtigt }),
+        "l'ambre d'un lit d'un autre chantier").toBe("andere_baustelle");
     }
-    // L'ambre de l'adresse inconnue survit aussi à la Digue.
-    expect(vue({ stufe: "pruefung", uh: null, berechtigt: false }).jeton.ton).toBe("warn");
+    // Et c'est bien ce que le plan peint, par l'autorité du hotfix — vérifié
+    // sur le SEUL cas où l'ancienne et la nouvelle loi s'accordent (un lit
+    // posé), pour que cette clause tienne sur les deux arbres.
+    const gruen = ukPlanAnzeige(ukPlanStufe({ stufe: "vorhanden", uh: uhHier, berechtigt: true }), uhHier);
+    expect(gruen.chip.ton).toBe("ok");
+    expect(gruen.jeton.ton).toBe("ok");
+    const amber = ukPlanAnzeige(ukPlanStufe({ stufe: "andere_baustelle", uh: uhDort, berechtigt: true }), uhDort);
+    expect(amber.chip.ton).toBe("warn");
+    expect(amber.jeton.ton).toBe("warn");
+
+    // ② AUCUN ÉTAT DÉRIVÉ NE PEINT, et la Digue du matin tient toujours : une
+    //    présomption de machine ne monte même pas jusqu'à la peinture.
+    expect(ukPlanStufe({ stufe: "fehlt", uh: null, berechtigt: false }),
+      "la détection automatique seule ne dit rien au plan").toBe(null);
+    const rien = ukPlanAnzeige(ukPlanStufe({ stufe: "fehlt", uh: null, berechtigt: false }), null);
+    expect(rien.chip, "rien à peindre").toBe(null);
+    expect(rien.jeton).toBe(null);
+    expect(rien.klasse).toBe("");
+
+    // ③ LE CADRE DE LA CELLULE SUIT LA MÊME LOI. Le hotfix a tari la puce, le
+    //    jeton et la classe ; le style EN LIGNE d'App.jsx est le seul endroit
+    //    que son commit n'atteignait pas, et il peignait encore le cadre
+    //    rouge. Il exige maintenant un lit POSÉ, comme la puce.
+    expect(ZELLE, "le cadre se peint encore sans lit posé")
+      .toMatch(/style=\{\{\.\.\.\(uh&&stufe&&stufe!=="nicht_notwendig"/);
+    expect(ZELLE, "l'ombre rouge de « fehlt » survit au hotfix")
+      .not.toMatch(/boxShadow:stufe==="fehlt"/);
+
+    // ④ ET LE CHEMIN DE « COCHÉ MAIS PAS LOGÉ » RESTE ENTIER — c'est la
+    //    contrepartie exacte du rouge retiré, et ce que le hotfix dit lui-même
+    //    de laisser vivre ailleurs (Unterkunft → Entscheidung, repère ⛽).
+    //    a) le fait posé par l'Einsatzleiter se voit par SA CASE ;
+    expect(ZELLE).toMatch(/checked=\{elBerechtigt\(/);
+    //    b) le « fehlt » sert encore à COMPTER et à DÉCLENCHER, pas à peindre :
+    //       la bannière et les deux compteurs du plan (hausStufeSeau → « fall »)
+    //       et le geste 🔍 du Kasten.
+    expect(ukPlanStufe({ stufe: "nicht_notwendig", uh: null, berechtigt: true }),
+      "coché : l'homme compte comme un cas, même si le plan ne le peint pas").toBe("fehlt");
+    expect(APP, "les compteurs du plan ne lisent plus la stufe").toMatch(/hausStufeSeau\(st\)==="fall"/);
+    const pb = await charger("../modules/unterkunft/planBedarf.js");
+    expect(pb.bedarfKnopfZeigen({ stufe: "fehlt", uh: null, nurLesen: false, name: MANN.name, tag: new Date("2026-11-04T12:00:00") }),
+      "le geste 🔍 vit encore sur ce « fehlt »").toBe(true);
+    //    c) et le dossier A15 — la vraie suite du geste — est jugé en ④.
   });
 
   it("④ cocher pose le dossier A15 ; décocher un homme logé demande confirmation, clôt le dossier et prévient le manager", async () => {

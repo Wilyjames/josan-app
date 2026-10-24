@@ -10911,8 +10911,8 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                       +(stufe==="andere_baustelle"?` · ⚠ ${stufeText}`:"")
                       +(problem?` · ⚠ ${problem}`:"");})();
                   /* T7 23.10 : l état atteint le CADRE (classe → .jw-knopf, styles.js) et s écrit en clair (puce) */ const ua=ukPlanAnzeige(stufe,uh);return(<><JosanWahl className={"k2-in cell k2-in-uk"+(ua.klasse?" "+ua.klasse:"")}
-                    style={{...(stufe&&stufe!=="nicht_notwendig"
-                      ?{borderColor:HAUS_FARBE[stufe],boxShadow:stufe==="fehlt"?`0 0 0 1px ${HAUS_FARBE.fehlt}55`:undefined}
+                    style={{...(uh&&stufe&&stufe!=="nicht_notwendig" /* 24.10 · hotfix f57c34cf9 de Wilfrid, captures de PRODUCTION à l'appui : « le signal là ne doit être là que si le unterkunft a été attribué manuellement à un mitarbeiter ». Son correctif a tari `ukPlanAnzeige` (plus de puce, plus de jeton, plus de classe sur un état DÉRIVÉ) ; ce style EN LIGNE est le seul endroit que son commit n'atteignait pas, et il peignait encore le cadre rouge. Le cadre exige donc un lit POSÉ, comme la puce. */
+                      ?{borderColor:HAUS_FARBE[stufe]} /* et plus d'ombre rouge : « fehlt » n'arrive JAMAIS avec un lit posé (hausStufeVon, l.7516-7519), la branche était morte à la seconde où le cadre a exigé `uh` */
                       :{})}} disabled={nurLesen||!nmw||!dd}
                     value={(uh&&uh.unterkunft.id)||""}
                     title={uhTitel}

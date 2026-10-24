@@ -61,12 +61,30 @@ export const UK_ABWAHL_GRUND = "Von der Einsatzleitung abgewählt — kein Unter
  *  ① UN LIT EXISTE (`uh`) — le fait se voit TOUJOURS : vert (`vorhanden`) ou
  *    ambre (`andere_baustelle`, le fait du n°149). Decision ③ : vert et ambre
  *    toujours visibles ; la case n'y touche pas, elle ne cache jamais un lit.
- *  ② BERECHTIGT — l'homme a DROIT a un logement et n'en a pas. C'est le SEUL
- *    rouge du plan (decision ③), et le cocher de l'Einsatzleiter PRIME : il
- *    vaut meme contre un « nicht_notwendig » rendu par la machine, parce que
- *    c'est LUI qui connait l'engagement. Le droit arrive tout fait
- *    (`elBerechtigt`) : le « ou » entre la marque et la Freigabe ne s'ecrit
- *    qu'une fois, et pas ici.
+ *  ② BERECHTIGT — l'homme a DROIT a un logement et n'en a pas. Le cocher de
+ *    l'Einsatzleiter PRIME : il vaut meme contre un « nicht_notwendig » rendu
+ *    par la machine, parce que c'est LUI qui connait l'engagement. Le droit
+ *    arrive tout fait (`elBerechtigt`) : le « ou » entre la marque et la
+ *    Freigabe ne s'ecrit qu'une fois, et pas ici.
+ *
+ *    CE « fehlt » NE PEINT PLUS RIEN SUR LE PLAN, et c'est voulu depuis le
+ *    hotfix f57c34cf9 (Wilfrid, 24.10 a 13 h 22, captures de production a
+ *    l'appui, APRES la pose de la KW 44) : « le signal la ne doit etre la que
+ *    si le unterkunft a ete attribue manuellement a un mitarbeiter ». Le
+ *    signe des maisons ne parle donc QUE d'une attribution reelle, et
+ *    `ukPlanAnzeige` est tari pour tout etat derive. La decision ③ du matin
+ *    (« le rouge pour coche-mais-pas-loge ») est donc PERIMEE par son mot de
+ *    13 h 22 — un mandat ne survit pas a la reponse de celui qui l'a donne.
+ *
+ *    CE QUE CE « fehlt » SERT ENCORE, et pourquoi il reste : il ne peint pas,
+ *    il COMPTE et il DECLENCHE. Trois lecteurs vivent dessus : la banniere et
+ *    les deux compteurs du plan (`hausStufeSeau` → « fall »), qui disent au
+ *    planificateur combien d'hommes attendent un lit ; le geste 🔍 du Kasten
+ *    (`bedarfKnopfZeigen`) ; et l'infobulle de la cellule. Le chemin complet
+ *    de « coche mais pas loge » reste donc entier — la case cochee, le
+ *    dossier A15 que `elMarkeSchalten` pose, la console Unterkunft →
+ *    Entscheidung, et le repere ⛽ (Wortlaut 269 ③ / 273 ③) — mais plus
+ *    AUCUNE maison rouge sur le plan.
  *  ③ NI L'UN NI L'AUTRE — la detection automatique reste dans la console du
  *    manager et n'arrive pas au planning : `null`, le plan se tait.
  *    « pruefung » n'est PAS un besoin detecte mais une adresse MANQUANTE :
