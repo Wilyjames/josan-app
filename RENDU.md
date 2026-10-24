@@ -11,14 +11,16 @@ Cause mesurée d'avance dans `docs/RENDUS/plainte-ma-24-10.md`
 | | |
 |---|---|
 | Correction | `src/legacy/App.jsx` — **voie ①** : `best.statusMap` retiré des dépendances de l'effet A2, remplacé par `best.laedt` |
-| Banc | `src/modules/bestaetigung/__tests__/t10-bestaetigung-selbstkipp.test.js` (nouveau, 248 lignes, 5 cas) |
+| Bancs | `bestaetigung/__tests__/t10-bestaetigung-selbstkipp.test.js` (nouveau, 5 cas) et `kraftstoff/__tests__/t10-tankanfrage-fragt-nicht-neu.test.js` (nouveau, 2 cas — §7) |
 | Voie ② | **non employée** — raison détaillée au §4 |
+| Carburant | **même cause racine**, diff non élargi — mesure et banc au §7 |
 
-### numstat (`git diff --numstat 71d168f34..HEAD`)
+### numstat (`git diff --numstat 71d168f34..HEAD -- src/`)
 
 ```
 4	4	src/legacy/App.jsx
-248	0	src/modules/bestaetigung/__tests__/t10-bestaetigung-selbstkipp.test.js
+252	0	src/modules/bestaetigung/__tests__/t10-bestaetigung-selbstkipp.test.js
+200	0	src/modules/kraftstoff/__tests__/t10-tankanfrage-fragt-nicht-neu.test.js
 ```
 
 `App.jsx` : **4 + / 4 −**, remplacements 1:1 — `wc -l` **22593 avant, 22593 après**.
@@ -56,6 +58,8 @@ Commande : `npx vitest run <fichiers> > /tmp/b.log 2>&1; echo EXIT=$?`
 | Banc | sur `71d168f34` | avec la correction |
 |---|---|---|
 | `t10-bestaetigung-selbstkipp.test.js` | **EXIT=1** — 2 rouges / 3 verts | **EXIT=0** — 5 verts |
+| `t10-tankanfrage-fragt-nicht-neu.test.js` (§7) | **EXIT=1** — 1 rouge / 1 vert | **EXIT=0** — 2 verts |
+| modules `bestaetigung` + `kraftstoff` entiers | — | EXIT=0 — 108 fichiers, 1226 verts |
 | `absenz.test.js` + `rueck.test.js` + `repository.test.js` + `logic.test.js` | EXIT=0 — 65 verts | EXIT=0 — 65 verts |
 | module entier `src/modules/bestaetigung` | — | EXIT=0 — 30 fichiers, 364 verts |
 
@@ -195,3 +199,118 @@ pourquoi — ici il faut dire pourquoi **pas**.
 
 Rien n'est poussé ailleurs que sur `t10-bestaetigung-selbstkipp` : ni
 `v2-socle`, ni la production.
+
+## 7. Extension de mesure — les Anfragen de carburant
+
+Demandée par la coordinatrice le 24.10 (ordre de Wilfrid : « les Bestätigung
+des Schicht dérangent toujours, même dans les Anfragen des carburants », et le
+symptôme exact : « les Baustellen déjà bestätigt redemandent une neue
+Bestätigung .. et [ça] fait pareil dans les Anfragen des carburants »).
+
+**Verdict : la MÊME cause racine. Aucun défaut propre à `src/modules/kraftstoff/`.**
+Le circuit carburant n'a pas d'abgleich à lui, il ne se redéclenche pas tout
+seul : il est un **lecteur** de la carte des confirmations, et il lit ce que le
+selbstkipp y a écrit.
+
+Les deux lectures, chemin et ligne :
+
+| Où | Quoi |
+|---|---|
+| `src/modules/kraftstoff/hooks.js:327` | `useMeineSchichten` lit `wochenStatus(week, conf, conf2)` — la même carte, les mêmes clefs `CONF_KEY`/`CONF2_KEY` (importées l. 21 et 61-62 du repository) |
+| `src/modules/kraftstoff/hooks.js:366` | en tire `bestaetigt: bst === "bestaetigt"` pour chaque Schicht proposée |
+| `src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:625-668` | si faux : puce « ⛔ nicht bestätigt », Schicht grisée, titre « Erst bestätigen, dann Kraftstoff anfragen », bouton « Zur Bestätigung » |
+| `src/modules/kraftstoff/repository.js:413-429` | `torPruefen` (porte n°245 ② du Bloc 17) refuse l'envoi : `throw new Error("Erst bestätigen, dann Kraftstoff anfragen")` |
+
+### Le scénario reproducteur, bout à bout
+
+1. Une Zuweisung est planifiée un jour où le MA porte déjà une
+   `Abwesenheit genehmigt` ou un `verf[id][isoTag]='nein'` (l'incohérence de
+   production décrite au §4 de la mesure).
+2. Le MA confirme sa Schicht. Sa réponse invalide la query
+   `["bestaetigung", tag]` (`hooks.js:89`) ; le `statusMap` reconstruit
+   redéclenchait l'effet A2, qui **écrivait** `pendeln` dans `conf2`.
+3. Le MA passe à sa demande de carburant — ou l'avait déjà ouverte. La liste
+   est reconstruite depuis la même `conf2` : sa Schicht revient
+   « ⛔ nicht bestätigt ». S'il envoie quand même, `torPruefen` refuse.
+4. Du point de vue du MA : **la Baustelle qu'il vient de confirmer lui
+   redemande une Bestätigung, et le carburant la lui redemande aussi.**
+
+Rien à corriger dans `kraftstoff/` : la correction ① coupe l'écriture fautive à
+la source, et les deux écrans cessent ensemble de reposer la question. **Pas une
+ligne du module carburant n'est touchée** — la consigne « périmètre de
+correction minimal, c'est la mesure qui s'élargit » est tenue.
+
+### Le banc qui le prouve
+
+`src/modules/kraftstoff/__tests__/t10-tankanfrage-fragt-nicht-neu.test.js`
+(nouveau, 200 lignes). Il pèse la porte par le **magasin réel** —
+`kraftstoffRepository.einreichen`, l'idiome du banc R15/A4 — et non par une
+copie de la règle :
+
+1. **ROUGE → VERT.** `verf[id][isoTag]='nein'` déjà posé ; le MA confirme, sa
+   demande de carburant passe ; puis vient le rendu que sa propre confirmation
+   déclenche. Assertions : la Schicht reste `bestaetigt`
+   (« une confirmation donnée ne se redemande pas »), l'écran ne repose pas la
+   question (`unbestaetigt` faux), et **une nouvelle Anfrage passe encore**.
+   Sur `71d168f34` : `expected 'pendeln' to be 'bestaetigt'`, puis le refus
+   « Erst bestätigen, dann Kraftstoff anfragen ».
+2. **vert avant et après.** La porte se **referme** quand elle doit : un
+   `'nein'` posé **après** la confirmation rebascule en `pendeln`, documente son
+   `planungs_fall`, et l'envoi est de nouveau refusé avec son motif. Le Bloc 17
+   n'est pas désarmé — seul l'instant où il juge a changé.
+
+Les deux bancs T10 ensemble : **3 rouges / 4 verts sur `71d168f34`, 7 verts
+ici**. Modules `bestaetigung` + `kraftstoff` entiers : `EXIT=0`, 108 fichiers,
+1226 verts.
+
+Le banc des Schichten a été recalé sur les mots de Wilfrid (« redemander »
+plutôt que « tenir ») : titre du cas et message d'assertion, aucune logique
+touchée.
+
+### Aucun lot séparé à proposer de ce côté
+
+La consigne ③ (« si cause distincte, mesure complète et lot séparé ») ne
+s'applique pas : la cause est la même, elle est corrigée ici, et le banc
+carburant l'épingle pour que la régression ne puisse pas revenir par ce
+chemin-là sans se faire voir.
+
+## 8. CANAL — l'écriture vers la coordinatrice reste fermée
+
+Marche suivie telle que demandée (coordination d2) :
+
+1. `send_message` vers `session_0191VVw41w8MN1WPX7jXawsh` — **refusé**. Texte
+   exact du refus :
+
+   > `non-retryable (elevated_session_untrusted_device): the session you named
+   > needs proof of a trusted device, and the server would not vouch for this
+   > session. Nothing was sent or changed. Tell the user what you were trying
+   > to send, and that they can send it themselves by opening that session in
+   > the Claude app on a trusted device.`
+
+2. **Le refus ne porte AUCUN `content_digest`** (aucune chaîne de 64 caractères
+   hexadécimaux, ni ailleurs dans le message). `confirm_repository_trust`
+   n'avait donc rien à recevoir : l'étape 2 de la marche n'est pas disponible
+   depuis cette fenêtre. C'est exactement le cas prévu par l'étape 5 — d'où
+   cette section.
+
+   Je n'ai pas tenté d'approbation par un autre biais : la carte serait partie
+   sur l'appareil de Wilfrid, et c'est une décision qui lui revient, pas à une
+   fenêtre ni à une session qui la relaie. Son ordre de départ pour ce lot
+   disait d'ailleurs que ce canal échouerait et que `RENDU.md` est le canal
+   officiel.
+
+3. **Le canal fichier reste donc la règle** : ce `RENDU.md`, sur la branche
+   `t10-bestaetigung-selbstkipp`, poussé à chaque étape. Si Wilfrid veut la
+   fenêtre ouverte, il peut approuver la confiance de l'appareil depuis son app
+   et je réessaierai au battement suivant.
+
+Ce que j'essayais d'envoyer, pour que ce ne soit pas perdu :
+
+> CANAL OK — lot T10 (`t10-bestaetigung-selbstkipp`). Mesure du carburant
+> faite : MÊME CAUSE RACINE, aucun défaut propre à `kraftstoff/` — le circuit
+> est un LECTEUR de `conf2` (`hooks.js:327,366` → `bestaetigt` ;
+> `repository.js:413-429` `torPruefen` → « Erst bestätigen, dann Kraftstoff
+> anfragen »). Le selbstkipp ÉCRIT `pendeln`, le carburant le relit et
+> redemande la Bestätigung. Banc dédié ajouté
+> (`kraftstoff/__tests__/t10-tankanfrage-fragt-nicht-neu.test.js`) : rouge sur
+> `71d168f34`, vert avec la correction ①. Diff non élargi.
