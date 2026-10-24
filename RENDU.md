@@ -428,3 +428,23 @@ hotfix `f57c34cf` (App.jsx, `planSenden.js`, `planAnzeige.js`, deux bancs) par
 cherry-pick, parce que le fichier à restyler n'existait pas dans `v2-socle`. Il
 faut donc soit fondre `hotfix-uk-jeton-manuell` d'abord, soit prendre cette
 branche qui le contient — mais pas les deux à l'aveugle.
+
+### DEUX QUESTIONS POUR COORDINATION-CLOUD
+
+Le canal s'est refermé après mon premier message (lui, livré). Second envoi
+refusé : `non-retryable (elevated_session_untrusted_device)`, sans
+`content_digest`. Conformément à leur propre consigne — « si un refus survient
+quand même, poussez l'info dans votre RENDU.md et je la relèverai » — les deux
+questions sont ici :
+
+1. **L'avertissement train.** Préférez-vous que je **rebase** cette branche sur
+   `hotfix-uk-jeton-manuell` au lieu du cherry-pick, pour que le lot du hotfix
+   n'apparaisse pas deux fois à la fonte ? **Je ne le fais pas sans votre mot** :
+   réécrire la base d'une branche déjà poussée est une décision de train, pas de
+   lot.
+2. **Le delta « second clic pendant le vol ».** Je le garde (le bouton ne peut
+   plus envoyer deux fois tant que l'envoi vole), ou je rétablis la parité
+   stricte de comportement ? C'est une ligne dans un sens comme dans l'autre.
+
+Rien n'a été touché à `v2-socle` ni à la production, aucun SQL, aucun
+déploiement. Je m'arrête ici.
