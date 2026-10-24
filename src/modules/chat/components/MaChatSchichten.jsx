@@ -296,7 +296,7 @@ export default function MaChatSchichten({ data, name, me, tt = (s) => s, nurLese
 // ------------------------------------------------------------
 //  Un fil ouvert (groupe de Schicht ou privé)
 // ------------------------------------------------------------
-function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nurLesen = false }) {
+export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nurLesen = false }) {
   const { schicht, art, partner, archiviert, abteilung } = aktiv;
   const konv = useKonversation(aktiv.konvId, michId, { michName: name });
   const [txt, setTxt] = useState("");
