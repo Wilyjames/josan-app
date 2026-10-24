@@ -27,6 +27,28 @@
 //  déclaration exacte ne disparaît JAMAIS EN SILENCE. Elle sort dans la
 //  matrice, ou bien sa clef est nommée dans l'une des trois exclusions
 //  délibérées de l'extracteur. Pas de quatrième issue.
+//
+//  ─────────────────────────────────────────────────────────────────────
+//  SI VOUS REJOUEZ LE TÉMOIN DE CE BANC : DITES LEQUEL VOUS CASSEZ.
+//  Il y en a DEUX, ils ne rendent pas le même rouge, et les deux sont
+//  justes. La pose et moi avons mesuré chacun le nôtre et annoncé deux
+//  comptes différents sur la même garde — personne n'avait tort, et c'est
+//  exactement ainsi qu'on fait croire à l'autre qu'il s'est trompé.
+//
+//   · TÉMOIN ÉTROIT — neutraliser la seule boucle de repêchage de
+//     `_matrix-aus-dem-code.js` (le bloc du 24.10 qui relit `exakt` pour
+//     les clefs hors de `keys`). `exaktAlle` existe toujours, donc le
+//     registre reste jugeable : ① et ③ rougissent, ② RESTE VERTE.
+//     C'est le témoin qui prouve la RÈGLE — une déclaration vue puis jetée.
+//
+//   · TÉMOIN LARGE — rendre le fichier entier à sa version d'avant le
+//     24.10. `exaktAlle` n'existe plus : LES TROIS rougissent, et ② tombe
+//     faute de registre à juger, PAS faute de perte.
+//
+//  Donc : ② verte sous le témoin étroit n'est pas une faiblesse de ②, et
+//  ② rouge sous le témoin large n'est pas une seconde perte. Un témoin se
+//  cite avec ce qu'il a cassé, sinon son compte ne veut rien dire.
+//  ─────────────────────────────────────────────────────────────────────
 // ============================================================
 import { describe, it, expect } from "vitest";
 import process from "node:process";
