@@ -301,3 +301,28 @@ Chaque clause de ① à ⑧ joue **deux jambes** : *(a)* le retour **tel que le 
 rejoue** — qui reproduit le rouge du registre ; *(b)* le retour **avec l'entrée de
 l'inverse** — qui remet l'état. Les portes sont les vraies portes de l'app, jouées sur
 le magasin en mémoire ; aucune n'est doublée.
+
+---
+
+## BLOQUÉ — UNE SEULE QUESTION
+
+**Qui pose les 4 corrections de `scripts/v10/lauf4/kontrollen.mjs` ?**
+
+K4 en est le seul écrivain (LANCEMENT §3, « deux lots n'écrivent jamais le même
+fichier »), et la consigne de coordination du 24.10 interdit de commettre un
+`*.kontrolle.json`. **Je ne prends pas le fichier sans jeton.** Deux chemins, au choix
+de la coordination :
+
+1. **Le jeton `kontrollen.mjs` à ce lot** — je pose les 4 corrections (`:1120`,
+   `:956-957` + `:1102-1103`, `:899`/`:910`, les 3 fiches), je régénère les gestes et je
+   rejoue le RÜCKWEG des 18 portes. Les cellules verdiront alors pour la bonne raison,
+   ou elles montreront un défaut produit que personne n'a encore vu — ce qui est
+   exactement ce que la règle des rouges veut.
+2. **La file à K4**, avec ce RENDU comme relevé. Le lot GS③ s'arrête ici.
+
+**Ce qu'il ne faut pas faire** : verdir les 22 en touchant les portes. Elles sont saines,
+et la mesure le montre jambe par jambe (clauses ① à ⑧ du banc). Tant que l'instrument
+rejoue le retour deux fois, **aucun vert sur ces 22 ne voudrait dire quoi que ce soit**.
+
+*Rendu à la coordination (`session_01NNoQBnnREWbvfsNDpu9baf`) le 24.10 ; posé ici aussi,
+parce que la branche est le canal durable.*
