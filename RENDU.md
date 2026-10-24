@@ -274,3 +274,21 @@ richesses (garde SIM5 conf2 zuletztBekannt + basis de fusion du lot ; queue
 S010/X14 du socle + machinerie dreiWege du lot — aucun doublon de nom).
 Bancs : famille file/collision/offline/miroir 13 fichiers, 145/145 verts ;
 App.jsx au nombre de lignes exact. BASE DE FONTE DES TRAINS : f058d4bc4.
+
+## NACHTRAG KW44 (24.10 ~16h10, prod v40) + commande de code passée
+
+Décisions de Wilfrid exécutées : 20 cellules rattachées (Medard Keitchoum
+Nyanda → Medard Nyanda ioucze1 ; Franck Manga Ndi → Franck Manga v7entnk ;
+Artem Zuntin → Artem Zuentin, le jumeau riche — aucune fiche « Arthur »
+n'existe, « Arten Zuntin » 4oxd8o4 est une coquille vide à examiner) ;
+« Erdungsgarniture + 2 Seilen » scindé en Erdungsgarnitur (article du
+Lager) + Seilen ×2, sur les 2 lignes ; fiche « Kein Bestellung » laissée.
+Relu : 0 cellule restante sans fiche parmi les rattachées. Photo :
+backup:woche-ersetzen:2026-10-24T14-07-25-637Z. Les 3 rattachés repassent
+« à envoyer » chez l'EL (jamais servis sous leur fiche) — c'est voulu.
+SANS fiche (aucune n'existe, rien créé — liste à 86) : Tchapda Lafortune,
+Patrick fandio, Pat fandio.
+Les 3 travaux de CODE restants sont commandés à coordination/POSE par la
+boîte d2 (course cse_015yWm1ZcM4W7sCJ4ffkB2LU) : juge dans la commande
+schichtBestaetigen ; Edge Function géocodage + tolérance ; fonte des trains
+depuis f058d4bc4 + régularisation de la migration au registre.
