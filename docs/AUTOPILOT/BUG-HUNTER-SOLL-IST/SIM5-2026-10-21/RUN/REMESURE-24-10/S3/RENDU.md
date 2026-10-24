@@ -56,8 +56,12 @@ sous `evidence/profils/<role>.json` à côté de ce fichier.
 | profil | t0 Berlin | menu attendu/observé | manquantes | en trop | adresses interdites | servies (fuite) | mutation métier |
 |---|---|---|---|---|---|---|---|
 | `kraftstoff` | 2026-10-24T17:36:18Z | 26 / 26 | 0 | 0 | 24/24 rabattues | 0 | 0 |
-| `statistiker` | (voir evidence) | 20 / 20 | 0 | 0 | 24/24 rabattues | 0 | 0 |
-| `projektmanager` | (voir evidence) | *(en cours au moment d'écrire ces lignes — complété avant le push final)* | | | | | |
+| `statistiker` | 2026-10-24T17:41:41Z | 20 / 20 | 0 | 0 | 24/24 rabattues | 0 | 0 |
+| `projektmanager` | 2026-10-24T17:47:06Z | 16 / 16 | 0 | 0 | 24/24 rabattues | 0 | 0 |
+
+**Les trois relevés sont `etat_du_releve: "COMPLET"`** — aucun verdict
+partiel. Preuves : `evidence/profils/{kraftstoff,statistiker,projektmanager}.json`,
+à côté de ce fichier.
 
 Chaque exécution couvre, dans l'ordre de `CONSIGNES-SIM5.md § 0` :
 
