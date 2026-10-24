@@ -250,3 +250,12 @@ tolérance.
 
 Mot de Wilfrid : « Laisser valable. » Aucun retrait ; les deux confirmations
 de Lohr am Main (posées avant la porte Plan senden) comptent. Rien à faire.
+
+## MIGRATION 20261024150000 : EFFET POSÉ EN PRODUCTION (24.10 ~15h35, autorisation explicite de Wilfrid)
+
+Fonction kraftstoff_anfrage_einreichen remplacée et RELUE en production
+(toleranz présente, même clé state:fuelreq, même défaut 5). Les DEUX mondes
+portent l'effet ; le fichier est dans la branche — HORS REGISTRE jusqu'au
+train, comme 20261016170000. Plus rien d'ouvert dans ce lot côté mondes ;
+seul l'Edge Function géocodage (hors dépôt, si elle existe) reste à
+vérifier là où elle vit.
