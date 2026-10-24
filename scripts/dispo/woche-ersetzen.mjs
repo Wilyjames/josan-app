@@ -192,6 +192,9 @@ async function main() {
   for (const n of offen) console.log(`    ! ${n.art.padEnd(10)} « ${n.roh} » × ${n.zellen}${n.kandidaten.length ? `   fiches proches : ${n.kandidaten.join(" ; ")}` : "   aucune fiche proche"}`);
   console.log(`\n  NOMS INCOMPLETS RELIÉS À LEUR SEULE FICHE PROCHE (${aufgeloest.verknuepft.length}) :`);
   for (const v of aufgeloest.verknuepft) console.log(`    · « ${v.roh} » → « ${v.nach} » (${v.maId}) × ${v.zellen}`);
+  console.log(`\n  TEXTES QUI NE SONT PAS DES NOMS, aucune fiche créée pour eux (${aufgeloest.keineNamen.length}) :`);
+  for (const k of aufgeloest.keineNamen)
+    console.log(`    ! « ${k.roh} » × ${k.zellen}${k.maId ? `   PORTE DÉJÀ LA FICHE ${k.maId} — à retirer par la main qui pose` : ""}`);
   console.log(`\n  FICHES MITARBEITER À CRÉER (${neueFiches.length}) :`);
   for (const f of neueFiches) console.log(`    + « ${f.name} » (id ${f.id} ; start, tel et email vides ; aucun accès de connexion)`);
   console.log(`\n  sid gardés : ${sids.behalten.length} ; ambigus (sid neuf) : ${sids.mehrdeutig.length}`);
@@ -254,7 +257,7 @@ async function main() {
   console.log(`  relu en base : version ${nachLesen && nachLesen.version}, ${kontrolle.kaesten} Kästen, ${kontrolle.schichten} Schichten, ${kontrolle.personen} affectations, ${kontrolle.material} matériels, ${kontrolle.zellenMitId} cases avec identifiant`);
   const rapport = resolve(process.cwd(), `docs/AUTOPILOT/WORTLAUT-527-ERSETZT-${weltKurz}-${ts}.json`);
   writeFileSync(rapport, JSON.stringify({ am: new Date().toISOString(), welt: weltKurz, key, photo: photoKey, vonVersion: jetzt.version,
-    vorher, nachher, kontrolle, entschieden, namen, neueFiches, sids, vergleich, absenzen: ausKlassor.absenzen || [],
+    vorher, nachher, kontrolle, entschieden, namen, neueFiches, keineNamen: aufgeloest.keineNamen, sids, vergleich, absenzen: ausKlassor.absenzen || [],
     rueckweg: `node scripts/dispo/woche-ersetzen.mjs --welt=${weltKurz} --wiederherstellen=${ts} --anwenden` }, null, 2), "utf8");
   console.log(`\nFait. Rapport : ${rapport}`);
   console.log(`Retour possible : node scripts/dispo/woche-ersetzen.mjs --welt=${weltKurz} --wiederherstellen=${ts} --anwenden`);

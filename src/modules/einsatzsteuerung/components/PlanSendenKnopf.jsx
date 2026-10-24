@@ -28,7 +28,13 @@ export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast
   const darf = ["master", "chefin", "einsatzleiter"].includes(drole || "");
   const lage = useMemo(() => planSendenLage({ week, waState, stammdaten: data && data.stammdaten }),
     [week, waState, data]);
-  if (!darf || !week || !lage.mitFiche.length) return null;
+  //  URGENCE KW44, second temps (ordre de Wilfrid, 24.10 au soir) : la garde
+  //  lisait `mitFiche`. Si AUCUN eingeplanter n'avait de fiche, la ligne
+  //  entière disparaissait — et avec elle la seule phrase qui dit que ces
+  //  hommes ne recevront rien. Elle lit donc `alle` : il y a des eingeplante,
+  //  donc il y a quelque chose à dire. Le compteur et l'envoi restent sur
+  //  `mitFiche` : rien ne part vers un homme sans dossier.
+  if (!darf || !week || !lage.alle.length) return null;
   //  Le compteur dit les DEUX dettes : jamais reçu, et reçu AVANT une
   //  modification (le rappel d'assistance du 24.10). La seconde se montre
   //  en ambre, en toutes lettres — une couleur seule ne se lit pas.

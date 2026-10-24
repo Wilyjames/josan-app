@@ -175,7 +175,7 @@ export default function LagerAbgleich({ mat = null, weeks = [], updateWeek, kann
           <span className="sec-act fns">{namen.gruppen.length}</span></div>
         <div className="sec-b">
           <div className="hint">{tt("Schreibweisen aus der Planung, die nicht der Name ihres Artikels sind. Ein Klick setzt in allen Zeilen den Namen des Artikels; ein Zusatz wie „mit Befestigung“ bleibt in Klammern.")}</div>
-          {!namen.gruppen.length && !namen.offen.length && !namen.widerspruch.length
+          {!namen.gruppen.length && !namen.offen.length && !namen.widerspruch.length && !namen.unbekannt.length
             && <div className="hint" style={{ marginTop: 8 }}>{tt("Alle Materialnamen der Planung sind einheitlich.")}</div>}
           {namen.gruppen.length > 0 && (
             <div className="kf-liste" style={{ marginTop: 10 }}>
@@ -199,6 +199,21 @@ export default function LagerAbgleich({ mat = null, weeks = [], updateWeek, kann
                   <div className="kf-item-h"><b className="kf-item-t">{o.name}</b><span className="grow" />
                     <span className="kf-chip grau">{o.zeilen.length} {tt("Zeilen")}</span></div>
                   <div className="fns">{tt("Welcher Artikel?")} {o.kandidaten.join(" / ")} · {tt("Im Baustellenkasten wählen.")}</div>
+                </div>
+              ))}
+            </div>
+          )}
+          {/* 24.10 (relève KW44) : les noms qu'AUCUN article ne porte — les
+              lignes de matériel COMPOSÉ en font partie. Elles ne se disaient
+              nulle part : ni ici, ni dans la mosaïque autrement que par un
+              « nicht im Bestand » muet. */}
+          {namen.unbekannt.length > 0 && (
+            <div className="kf-liste" style={{ marginTop: 10 }} data-anker="mat.abgleich.namen-unbekannt">
+              {namen.unbekannt.map((u, i) => (
+                <div key={i} className="kf-item orange">
+                  <div className="kf-item-h"><b className="kf-item-t">{u.name}</b><span className="grow" />
+                    <span className="kf-chip grau">{u.zeilen.length} {tt("Zeilen")}</span></div>
+                  <div className="fns">{tt("Kein Artikel trägt diesen Namen — im Lager anlegen, die Schreibweise korrigieren oder die Zeile aufteilen.")}</div>
                 </div>
               ))}
             </div>

@@ -54,6 +54,37 @@ export const NAMEN_ENTSCHIEDEN = Object.freeze([
 //  connexion est un autre geste, dans l'écran des comptes.
 export const FICHES_ANLEGEN = Object.freeze([Object.freeze({ name: "Frau von Juri", klausel: 528 })]);
 
+// ------------------------------------------------------------
+//  24.10.2026 (relève KW44) — UN TEXTE QUI N'EST PAS UN NOM NE DEVIENT PAS
+//  UN SALARIÉ.
+//
+//  MESURÉ, pas supposé. La sauvegarde de production du 16.10
+//  (`docs/AUTOPILOT/KW-MATERIAL-SAUVEGARDE-1910251026-prod-2026-10-16T12-22-05-979Z.json`,
+//  clé `plan:week:19.10-25.10.26`, version 28) porte QUATRE cases
+//  `blocks[8].p[1][1..4]` de la forme
+//    ['300 SAS', 'Kein Bestellung', '', '', 'dzhwyb0', '', '250 BAE']
+//  « Kein Bestellung » — « pas de commande » — est une REMARQUE de la Dispo
+//  écrite dans une colonne de NOM. Aucune fiche ne partageait un mot de
+//  quatre lettres avec elle, donc `alleNamenAufloesen` a fait ce qu'elle fait
+//  pour un nom inconnu sans candidat : elle a CRÉÉ la fiche (`dzhwyb0`). La
+//  semaine suivante l'a trouvée par égalité exacte et l'a classée « gleich » —
+//  une affectation ordinaire. Chaque import la confirmait davantage, et
+//  l'Einsatzleiter lisait une Schicht 300 SAS POURVUE là où le classeur
+//  disait justement qu'il n'y a pas de commande.
+//
+//  LA LISTE EST LITTÉRALE ET GELÉE : on ne devine pas une famille (« Kein… »
+//  pourrait commencer un vrai nom). Un texte s'ajoute ici quand Wilfrid le
+//  nomme, comme pour `NAMEN_ENTSCHIEDEN`.
+//
+//  CE QUE FAIT LA GARDE, et pas plus : aucune fiche n'est créée pour ces
+//  textes, et chaque case qui les porte est RENDUE (`keineNamen`) pour que
+//  l'outil l'imprime. Vider la case, ou déplacer le texte dans les
+//  `bemerkungen` de la Schicht, est une décision de contenu : elle reste à la
+//  main qui pose, jamais à cette fonction.
+// ------------------------------------------------------------
+export const KEINE_NAMEN = Object.freeze(["Kein Bestellung"]);
+const istKeinName = (roh) => KEINE_NAMEN.some((x) => norm(x) === norm(roh));
+
 /** Les fiches à créer qui n'existent pas encore (casse mise à part). Idempotent :
  *  une fiche déjà là n'est jamais créée deux fois. `idGeber` fabrique l'identifiant. */
 export function fichenPlanen(mitarbeiter, idGeber, anlegen = FICHES_ANLEGEN) {
@@ -228,7 +259,7 @@ export function namenZuordnen(week, mitarbeiter) {
 export function alleNamenAufloesen(week, mitarbeiter, idGeber) {
   const probe = JSON.parse(JSON.stringify(week));
   const bericht = namenZuordnen(probe, mitarbeiter);
-  const neueFiches = [], verknuepft = [], offen = [];
+  const neueFiches = [], verknuepft = [], offen = [], keineNamen = [];
   const ziel = new Map(); // nom brut normalisé → fiche
   const fichesNachText = new Map((mitarbeiter || []).filter((m) => m && t(m.id)).map((m) => [`${t(m.name)} (${m.id})`, m]));
   //  Plusieurs fiches proches, mais UNE SEULE porte tous les mots du classeur
@@ -239,6 +270,14 @@ export function alleNamenAufloesen(week, mitarbeiter, idGeber) {
     const w = new Set(woerter(m.name)); return woerter(roh).every((x) => w.has(x));
   };
   for (const n of bericht) {
+    //  Le texte qui n'est pas un nom : il est DIT, et aucune fiche ne naît
+    //  pour lui. S'il porte déjà une fiche (`schon-entschieden`, le cas de
+    //  « Kein Bestellung » depuis le 09.10), la garde ne la défait pas — elle
+    //  la nomme, pour que la main qui pose la voie.
+    if (istKeinName(n.roh)) {
+      keineNamen.push({ roh: n.roh, art: n.art, maId: n.maId || "", zellen: n.zellen });
+      continue;
+    }
     const voll = n.art === "unbekannt" && n.kandidaten.length > 1 ? n.kandidaten.filter((k) => alleWoerter(n.roh, k)) : [];
     if (voll.length === 1) n.kandidaten = voll;
     if (n.art === "unbekannt" && n.kandidaten.length === 1 && fichesNachText.get(n.kandidaten[0])) {
@@ -256,5 +295,5 @@ export function alleNamenAufloesen(week, mitarbeiter, idGeber) {
       if (m && !t(x[idFeld])) { x[feld] = t(m.name); x[idFeld] = m.id; }
     }
   })));
-  return { neueFiches, verknuepft, offen };
+  return { neueFiches, verknuepft, offen, keineNamen };
 }

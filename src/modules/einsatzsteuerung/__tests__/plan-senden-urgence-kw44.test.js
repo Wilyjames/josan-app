@@ -151,6 +151,13 @@ describe("② la ligne dit les eingeplante SANS fiche — et ne promet « alle �
     expect(html).toMatch(/Alle Eingeplanten haben den Plan erhalten/);
     expect(html).not.toMatch(/eingeplant ohne Mitarbeiter-Akte/);
   });
+  it("AUCUN eingeplanter n'a de fiche : la ligne ne disparaît plus, elle le DIT (et n'envoie rien)", () => {
+    const html = zeile({ mitarbeiter: [] });
+    expect(html).toMatch(/2 eingeplant ohne Mitarbeiter-Akte/);
+    expect(html).toMatch(/Anna Muster/);
+    expect(html).toMatch(/Kein Bestellung/);
+    expect(html).not.toMatch(/Plan an alle senden \(/);
+  });
   it("le compteur et l'envoi ne changent pas : ils restent sur ceux QUI ONT une fiche", () => {
     const html = zeile(AVEC_FICHE);
     expect(html).toMatch(/1 \/ 1 haben den Plan noch nicht erhalten/);

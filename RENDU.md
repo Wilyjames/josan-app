@@ -1,5 +1,61 @@
-**TERMINÉ** — les trois points sont couverts, PLUS la mission urgente de d2
-(les deux incohérences du ③ implémentées) ; cette fenêtre s'arrête ici.
+**TERMINÉ** — les trois points de mission, la mission urgente de d2, ET les restes
+de code nommés. **Le déploiement, lui, ne peut PAS partir d'ici** : voir la section
+GREFFE juste en dessous — elle est prête et sans conflit, mais cette fenêtre n'a ni
+le `.env` de production ni d'identifiant Cloudflare, et le garde-fou de la maison
+refuse (prouvé, pas supposé).
+
+---
+
+# GREFFE ET DÉPLOIEMENT — ce qui est prêt, ce qui manque, le contournement de ce soir
+
+## Ⓐ Ce qui est prêt
+
+Tête `origin/kw44-releve`. Greffe testée À BLANC sur `origin/v2-socle` **71d168f3** :
+**zéro conflit**, et aucun des fichiers que je touche n'a bougé sur v2-socle depuis ma
+base (`git merge-tree` ne rend aucune collision). La greffe est une commande, pas un
+chantier.
+
+## Ⓑ Ce qui manque ICI, mesuré
+
+- **Pas de `.env` dans ce conteneur.** Les identifiants Supabase sont CUITS dans le
+  build (`scripts/deploy-guard.mjs`, en-tête). Le garde-fou refuse donc le build
+  fabriqué ici — lancé pour de vrai, il sort **1** : « Le build ne porte pas les DEUX
+  mondes — il manque : staging (sbiwnyrmfroabvnbjslj.supabase.co) ». Il fait son
+  travail : publier ce build pointerait la production vers rien.
+- **Aucun identifiant Cloudflare** dans cet environnement : `npx wrangler deploy`
+  n'irait nulle part.
+- **La règle durable du jour** : la fenêtre qui a posé KW44 ce matin a enregistré
+  « plus de pose en solo ». Même avec les clés, une fenêtre seule n'est pas la main.
+- **Le canal vers la coordination est refusé** (`elevated_session_untrusted_device`) :
+  je n'ai pas pu prévenir le relais d2. Ce fichier, poussé, est le signal.
+
+## Ⓒ La séquence, pour la main qui tient les clés
+
+Depuis une fenêtre qui a le `.env` de production (la session pont vers la machine de
+Wilfrid) :
+
+    git fetch origin kw44-releve
+    git checkout v2-socle && git pull --ff-only
+    git merge --no-ff origin/kw44-releve        # zéro conflit, vérifié à blanc
+    npx vitest run src/modules/einsatzsteuerung/ src/modules/material/ src/lib/dispo/ --maxWorkers=1
+    npm run deploy                              # build + deploy-guard produktion + wrangler
+
+`npm run deploy` refuse de lui-même si le build ne porte pas les deux mondes : il n'y
+a pas de façon silencieuse de se tromper de base. Retour : redéployer la tête
+précédente de v2-socle (le worker Cloudflare garde ses versions).
+
+**Le correctif est PUREMENT code, indépendant des données KW44** : il peut partir
+avant ou après la pose de POSE, sans ordre imposé.
+
+## Ⓓ LE CONTOURNEMENT DE CE SOIR, SANS AUCUN DÉPLOIEMENT
+
+Si la greffe ne peut pas être jouée avant minuit, l'urgence se désarme **à la main,
+en un clic** : **cliquer « Plan senden » sur KW44 aujourd'hui**. L'envoi ouvre la
+semaine légitimement — c'est son rôle — et solde la dette des 18 hommes ; le défaut
+d'un jour ne fait alors plus aucune différence visible, puisque la semaine est ouverte
+POUR LA BONNE RAISON. La greffe peut ensuite attendre le train sans risque. C'est le
+geste à faire en premier : il ne dépend de personne d'autre.
+
 
 ---
 
@@ -76,17 +132,43 @@ en ~23512, tr ~37433, pl ~51376, ro ~65294) :
   garde : un décalage d'un jour sur la visibilité d'une semaine aurait pu casser
   ailleurs) : **89 fichiers, 1072 tests, 0 rouge**.
 - Banc nommé du lot Kraftstoff, rejoué : **34 verts**.
+- Après les trois restes Ⓒ : `plan-senden-urgence-kw44` + `kw42-klassor-8-alle-namen`
+  + `wortlaut-527-woche-ersetzen` + `wortlaut-555-lager-rechnet-mit-einheiten` :
+  **4 fichiers, 66 tests, 0 rouge** ; `src/modules/material/` + `src/lib/dispo/` +
+  `i18n.coverage` + `lauf4/code-anker-register` + `seiten-abdeckung` (le registre des
+  ancres, à cause de l'ancre neuve) : **92 fichiers, 1234 tests, 0 rouge** ;
+  `src/modules/einsatzsteuerung/` rejouée : **89 fichiers, 1073 tests, 0 rouge**.
 
-## Un reste NOMMÉ sur Ⓑ, volontairement pas touché
+## Ⓒ Les trois restes nommés, POSÉS eux aussi (ordre de Wilfrid : « finis »)
 
-`PlanSendenKnopf.jsx:31` garde son `if (!darf || !week || !lage.mitFiche.length)
-return null;` : si AUCUN eingeplanter n'a de fiche, la ligne entière disparaît, et
-la puce neuve avec elle. C'est le même défaut de famille, à un mot près
-(`lage.alle.length`), mais changer la condition d'APPARITION d'une ligne de
-production le soir de sa greffe n'est pas un geste que je pose sans qu'on me le
-demande — et pour KW44 le cas ne se présente pas (les 153 affectations ont très
-majoritairement leur fiche, `mitFiche` n'est pas vide). À prendre d'un mot si tu
-le veux : `!lage.alle.length`, puis la puce porte seule le message.
+- **La garde de la ligne « Plan senden »** (`PlanSendenKnopf.jsx:31`) lisait
+  `mitFiche` : si AUCUN eingeplanter n'avait de fiche, la ligne entière disparaissait,
+  et avec elle la seule phrase qui dit que ces hommes ne recevront rien. Elle lit
+  `lage.alle` ; le compteur et l'envoi restent sur `mitFiche`. Banc : aucun des deux
+  hommes n'a de fiche → la ligne vit, dit « 2 eingeplant ohne Mitarbeiter-Akte », et
+  **aucun bouton d'envoi** n'apparaît.
+- **①(b) — l'écran d'uniformisation du matériel montre enfin ces lignes.**
+  `namenVereinheitlichen` (`src/modules/material/materialName.js`) sortait par un
+  `return` muet quand le nom ne répondait à AUCUN article : ni `gruppen`, ni `offen`,
+  ni `widerspruch`. Une **quatrième** liste, `unbekannt`, les porte (`offen` garde son
+  sens — une hésitation AVEC candidats — donc aucune assertion d'hier ne bouge), et
+  `components/LagerAbgleich.jsx` la rend, ancre `mat.abgleich.namen-unbekannt`, avec
+  la phrase « Kein Artikel trägt diesen Namen — im Lager anlegen, die Schreibweise
+  korrigieren oder die Zeile aufteilen. » (clé neuve ×5). Banc ⑥ : la ligne COMPOSÉE
+  « 2 x Sh2 Scheiben + 1 x El6 Tafel » y est, « Kabeltrommel » aussi avec ses 2 lignes,
+  et ce qui est juste n'y entre pas.
+- **①(c) — un texte qui n'est pas un nom ne devient plus un salarié.**
+  `src/lib/dispo/wocheErsetzenPlan.js` : liste gelée et LITTÉRALE `KEINE_NAMEN`
+  (aujourd'hui le seul texte mesuré, « Kein Bestellung » — on ne devine pas une
+  famille : « Kein… » peut commencer un vrai nom, le banc le tient). Aucune fiche
+  n'est créée pour eux, et chaque case qui les porte est RENDUE (`keineNamen`), y
+  compris quand elle porte DÉJÀ une fiche — la garde la nomme avec son identifiant
+  (`dzhwyb0`) au lieu de la défaire : vider la case ou déplacer le texte dans les
+  `bemerkungen` reste une décision de contenu, à la main qui pose.
+  `scripts/dispo/woche-ersetzen.mjs` l'imprime désormais (« TEXTES QUI NE SONT PAS
+  DES NOMS, aucune fiche créée pour eux ») et le rapport JSON le porte. Le banc
+  `kw42-klassor-8-alle-namen` voit sa seule assertion de FORME mise à jour (le retour
+  a une quatrième liste) et reçoit 4 cas neufs.
 
 ## Ce qui reste hors de cette fenêtre
 
