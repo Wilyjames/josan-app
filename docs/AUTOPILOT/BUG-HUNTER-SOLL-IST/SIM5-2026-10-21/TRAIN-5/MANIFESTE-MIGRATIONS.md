@@ -1183,6 +1183,10 @@ de `TRAIN-5/suite-complete.txt`, avec le lot joué et l'arbre sur lequel il a to
 La session de pose a joué. **Tout ce qui suit est ma propre mesure, pas son compte rendu**,
 sauf les deux lignes marquées « relayé » que le garde m'interdit de lire.
 
+> **⚑ ÉTAT DÉPASSÉ DEUX FOIS DEPUIS. La tête en ligne n'est plus `b07cbee53` : les trains 7 et
+> 8 ont été posés dans la nuit. Le §9.7 porte l'état courant, mesuré par moi. Ce qui suit reste
+> tel quel comme trace de la pose du train 5.**
+
 ### 9.1 La tête en ligne a changé : `3eaf3c4c9` → **`b07cbee53`**
 
 ```
@@ -1262,16 +1266,68 @@ C'est la moitié qui compte pour Wilfrid, parce que c'est la seule qui dit que l
 réversible, et seulement si la lecture du §7.2 montre qu'`app_state` est encore publiée en
 production.
 
-### 9.5 Le train 7 est REFUSÉ, et la raison est bonne — mais pas celle du §6.1
+### 9.5 ⚠ CE PARAGRAPHE A ÉTÉ PÉRIMÉ EN QUELQUES HEURES — et par un piège de NOM DE FICHIER
 
-Mesuré : **`f180ee04c` CONTIENT `b07cbee53`.** Le train 7 n'est donc PAS en retard sur la
-production, et le défaut du §6.1 ne le concerne pas. Ce qui le refuse est autre chose, et c'est
-suffisant : sa seule preuve de suite entière porte sur `82cf20809` et dit « cette tête n'est pas
-posable en l'état » (rouge vrai de la digue) ; la tête actuelle `f180ee04c` n'a **aucune suite
-entière** à elle, son propre message disant l'avoir « demandée au jumeau ».
+**J'avais écrit : « le train 7 est REFUSÉ […] sa SEULE preuve de suite entière porte sur
+`82cf20809` et dit "cette tête n'est pas posable en l'état" ».** C'est faux depuis, et le mot
+fautif est **« seule »**. Il y a DEUX preuves, dans le même dossier, et leurs noms ne diffèrent
+que d'un mot :
 
-**Un rouge ne se pose pas, et une tête sans suite entière n'a pas de verdict.** Le refus est
-juste.
+| fichier | tête | verdict |
+|---|---|---|
+| `TRAIN-7/suite-complete-fonte.txt` | `82cf20809` | « UN ROUGE, VRAI, REPRODUCTIBLE […] **CETTE TÊTE N'EST PAS POSABLE EN L'ÉTAT** » — 37 886 verts, 1 rouge |
+| `TRAIN-7/suite-complete-fonte-**corrigee**.txt` | `f180ee04c` | « **TÊTE VERTE.** 0 ROUGE, 37 887 verts » |
+
+**Et le fichier périmé ne se dit PAS périmé** : son en-tête est de la même forme que celui du
+fichier courant, même session, même dossier. Rien dedans ne renvoie au second. Un lecteur qui
+ouvre `suite-complete-fonte.txt` lit « pas posable » **d'un train qui est posé depuis 00 h 58**.
+
+C'est ma propre loi, retournée contre moi pour la quatrième fois cette nuit : **un verdict se
+périme, et un nom de fichier ne porte pas sa date de péremption.** J'avais écrit « sa seule
+preuve » à partir d'un relevé de dossier fait à un instant donné — une absence, et
+une absence se périme plus vite qu'une présence.
+
+→ **Recommandation, qui ne coûte rien :** un fichier de preuve dont le verdict est remplacé
+gagne UNE ligne en tête — « REMPLACÉ PAR `…-corrigee.txt`, tête `f180ee04c` » — ou bien le
+superseding prend le nom et l'ancien reçoit un suffixe daté. Sans cela, le dossier porte deux
+verdicts contradictoires et c'est le plus pessimiste qui a le nom le plus naturel.
+
+**Ce qui restait juste dans ce paragraphe, et qui le reste :** `f180ee04c` contient bien
+`b07cbee53`, donc le train 7 n'a jamais été en retard sur la production — le défaut du §6.1 ne
+l'a jamais concerné.
+
+### 9.7 ÉTAT COURANT, 24.10 — QUATRE TRAINS EN LIGNE, mesuré par moi
+
+| heure UTC | tête posée | build | ce que j'ai mesuré |
+|---|---|---|---|
+| 00:19 | `b07cbee53` | `index-CSdd9ljF.js` | train 6 (avec le train 5 fondu) |
+| 00:58 | `bde1c86e5` | `index-hSMzhFdl.js` | train 7, sur la fonte CORRIGÉE `f180ee04c` |
+| **06:14** | **`31b1c260d`** | **`index-_1PI6PM4.js`** | **train 8 — EN LIGNE MAINTENANT** |
+
+**Build servi, lu par moi à l'instant sur `https://josan-cockpit.de/` : `index-_1PI6PM4.js`** —
+identique au chiffre annoncé.
+
+**Le chaînage est monotone, donc aucun train n'a retiré le précédent :**
+`b07cbee53` ⊂ `bde1c86e5` ⊂ `31b1c260d`, vérifié par `--is-ancestor`.
+
+**Et C0 passe sur la tête actuelle**, les six empreintes retrouvées dans
+`bd56ec5ea..31b1c260d` :
+
+| `9b8d57db5` | `f79716649` | `3eaf3c4c9` | `6836a0a0c` | `35b75828f` | `d666dc35c` |
+|---|---|---|---|---|---|
+| oui | oui | oui | oui | oui | oui |
+
+`36a956c71` (train 5 entier) est dedans ; le lot PDF n'y est **pas**. **Aucune migration neuve
+depuis `3eaf3c4c9`** (`git diff … -- supabase/migrations` vide, 149 au dépôt) : les quatre
+trains posés n'en ajoutent aucune, et le §1 reste entier.
+
+La preuve du train 8 (`TRAIN-8/suite-complete-fonte.txt`, tête `09aa18e9f`) se nomme elle-même
+« la TÊTE DE POSE UNIQUE des trains 5, 6, 7 et 8 : le premier arbre où les quatre trains
+coexistent et où une suite entière les a tous couverts » — 0 rouge, 37 893 verts, serrure
+vérifiée, et la lignée dite « vérifiée, non crue ».
+
+**Ce qui reste ouvert est inchangé** : A3 et A5 (§9.4), la migration B (§1.3), et le lot PDF
+dans aucune fonte.
 
 ### 9.6 Et une confirmation du §3.4 que je n'attendais pas
 
