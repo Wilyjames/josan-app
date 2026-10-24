@@ -133,3 +133,41 @@ expect(map.get(e.id).st).toBe("pendeln"); // ROUGE aujourd'hui — devrait reste
 
 Rouge aujourd'hui : la confirmation qui vient d'être écrite est annulée par
 le même passage d'`abwesenheitAbgleichen` qu'elle a elle-même provoqué.
+
+## 7. Le label exact affiché à l'écran du MA après la rebascule
+
+Ce n'est PAS « Non confirmé » ni « offen » : l'entrée `pendeln` a sa propre
+pastille, distincte de celle d'une Schicht jamais confirmée.
+
+`src/modules/bestaetigung/components/SchichtBestaetigung.jsx:34` — table
+`LABEL` :
+
+```js
+pendeln: ["⏳", "unsicher"],
+```
+
+Rendu à `SchichtBestaetigung.jsx:76` :
+
+```js
+<span className={"bst-pill " + farbe}>{(LABEL[st] || LABEL.offen)[0]} {tt((LABEL[st] || LABEL.offen)[1])}</span>
+```
+
+→ pastille **⏳ unsicher** (traduit par `tt()` dans la langue du MA).
+Couleur : `src/modules/bestaetigung/logic.js:248-249` — `FARBE.pendeln =
+"orange"` (`farbeFuer("pendeln")`), donc une pastille **orange**, ni le vert
+de `bestaetigt` ni le rouge d'`offen`.
+
+Même vocabulaire ailleurs dans la maison (Personalakte) :
+`src/modules/bestaetigung/logic.js:440-446`, `STAND_WORT.pendeln =
+"unsicher"` — un seul mot pour les deux écrans.
+
+Le motif, lui, est visible juste à côté : `SchichtBestaetigung.jsx:111-112`
+affiche `status.grund` entre guillemets dès que `stellvertretend` ou un
+refus le porte — mais PAS pour `pendeln` seul (la condition ne teste que
+`st === "abgelehnt" || status.stellvertretend"`). Donc le MA voit bien
+« ⏳ unsicher », sans le motif « Abwesenheit (...) » juste en dessous : il
+voit sa confirmation reculer, sans l'explication, à moins que la bannière
+`RueckzugHinweis` (t9-rueckzug, déjà livrée) ne la lui donne ailleurs à
+l'écran. C'est cohérent avec « ça remet Non confirmé » comme description
+d'un MA qui voit son ✓ disparaître et n'a, sur cette pastille précise, que
+« unsicher » pour le dire — pas le mot allemand pour « non confirmé ».
