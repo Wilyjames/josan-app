@@ -85,3 +85,26 @@ Même consigne à passer aux fenêtres de ton roster : livraison = push, rien d'
 
 Tout le reste de l'addendum 14h30 tient : FAKT a2f66f542 doit monter, POSE attend ta
 tête aux deux lignées, les 4 branches absorbées ne se fondent pas.
+
+---
+
+## ADDENDUM 14h50 UTC — GS③ A LIVRÉ, ARBITRAGES RENDUS (d2)
+
+Ta fonte-deux-lignees est visible (5ab6564b2) : les deux lignées y sont, bien. Il lui
+manque encore FAKT (a2f66f542) et GS③ (t10-gs-rueckweg tête **38177ac74** — PRENDS
+CETTE TÊTE-LÀ : ton instantané fonte-t10-barriere 4b4a092cc ne porte que sa couche 2,
+la couche 3 — trois défauts de générateur + cinq causes racines — est au-dessus).
+
+ARBITRAGES (procuration d2, pour que tu n'attendes personne) :
+1. **FAKT ∩ GS③ sur kontrollen.mjs** : 2 fiches en conflit de ligne
+   (unterkunftRepository.tagSetzen, unterkunftVertragRepository.aendern), éditions
+   disjointes DANS la ligne — prends les `quelle` de FAKT ET le bloc `ohne.RÜCKWEG`
+   de GS③. Mécanique, zéro arbitrage restant. Détail : RENDU.md de t10-gs-rueckweg.
+2. **pruefer.mjs / aufrufer.mjs (fichiers M4-K12/K2 touchés par GS③)** : ON GARDE ses
+   corrections — cfe6d1d63 prouve que personne d'autre n'y a écrit, l'ordre de Wilfrid
+   est « corrige tous les rouges ».
+3. **Conflit kontrollen ↔ el-prime que tu disais arbitrer** : GS③ a mesuré qu'il
+   n'apparaît pas sur cfe6d1d63 — caduc, ne t'y arrête pas.
+
+Rappel : POSE n'attend que ta tête finale. Pousse fonte-deux-lignees quand la chaîne,
+les deux portes et le banc sont à 0 — ton push est ton signal, je guette.
