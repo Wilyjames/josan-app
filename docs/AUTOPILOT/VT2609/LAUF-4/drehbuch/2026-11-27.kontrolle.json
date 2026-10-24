@@ -556,7 +556,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -903,7 +903,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -3822,7 +3822,7 @@
      "profil": "master",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -4874,7 +4874,7 @@
      "profil": "master",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -5221,7 +5221,7 @@
      "profil": "lnb",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -5523,7 +5523,7 @@
      "konto": "p-vt2609-m01",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -5945,7 +5945,7 @@
      "profil": "lnb",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -6292,7 +6292,7 @@
      "profil": "lnb",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -6923,9 +6923,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchBuchen (src/modules/material/repository.js:2711)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchBuchen (src/modules/material/repository.js:2733)",
    "tor": "materialRepository.verbrauchBuchen",
-   "torOrt": "src/modules/material/repository.js:2711",
+   "torOrt": "src/modules/material/repository.js:2733",
    "eingabe": {
     "artikelId": "vt2609-art-verbrauch",
     "name": "VT2609 Verbrauchsmaterial",
@@ -6996,7 +6996,7 @@
      "porte": "materialRepository.verbrauchBuchen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2779",
+     "zeile": "src/modules/material/repository.js:2801",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -7084,9 +7084,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchBuchen (src/modules/material/repository.js:2711)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchBuchen (src/modules/material/repository.js:2733)",
    "tor": "materialRepository.verbrauchBuchen",
-   "torOrt": "src/modules/material/repository.js:2711",
+   "torOrt": "src/modules/material/repository.js:2733",
    "eingabe": {
     "artikelId": "vt2609-art-verbrauch",
     "name": "VT2609 Verbrauchsmaterial",
@@ -7132,7 +7132,7 @@
      "porte": "materialRepository.verbrauchBuchen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2779",
+     "zeile": "src/modules/material/repository.js:2801",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Material“ nicht schreiben",
@@ -7179,9 +7179,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchBuchen (src/modules/material/repository.js:2711)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchBuchen (src/modules/material/repository.js:2733)",
    "tor": "materialRepository.verbrauchBuchen",
-   "torOrt": "src/modules/material/repository.js:2711",
+   "torOrt": "src/modules/material/repository.js:2733",
    "eingabe": {
     "artikelId": "vt2609-art-verbrauch",
     "name": "VT2609 Verbrauchsmaterial",
@@ -7324,7 +7324,7 @@
      "profil": "teamleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -7653,7 +7653,7 @@
      "profil": "projektmanager",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -8104,7 +8104,8 @@
      "profil": "projektmanager",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "wert": null,
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -8453,7 +8454,7 @@
      "profil": "projektmanager",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -9217,7 +9218,7 @@
      "profil": "master",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -9581,7 +9582,7 @@
      "profil": "teamleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -9915,7 +9916,7 @@
      "profil": "teamleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -10197,9 +10198,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2211)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2309)",
    "tor": "unterkunft.problemMelden",
-   "torOrt": "src/modules/unterkunft/repository.js:2211",
+   "torOrt": "src/modules/unterkunft/repository.js:2309",
    "eingabe": {
     "unterkunftId": "l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637)",
     "text": "Camille Perrin: Die Heizung in Zimmer 2 fällt nachts aus.",
@@ -10268,9 +10269,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2211)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2309)",
    "tor": "unterkunft.problemMelden",
-   "torOrt": "src/modules/unterkunft/repository.js:2211",
+   "torOrt": "src/modules/unterkunft/repository.js:2309",
    "eingabe": {
     "unterkunftId": "l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637)",
     "text": "Camille Perrin: Die Heizung in Zimmer 2 fällt nachts aus.",
@@ -10331,7 +10332,7 @@
      "porte": "unterkunft.problemMelden",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2211",
+     "zeile": "src/modules/unterkunft/repository.js:2309",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -10339,7 +10340,7 @@
      "porte": "unterkunft.problemMelden",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2221",
+     "zeile": "src/modules/unterkunft/repository.js:2319",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "defaut : le même problème signalé deux fois est écrit deux fois. Pas de clé déterministe (contrairement à la règle 19 de la maison, suivie par exemple par nichtPlanbarGlockeId chez verwaltung), pas de fenêtre de temps, pas de comparaison de texte. Une pression répétée du bouton remplit la cloche des trois profils.",
@@ -10349,7 +10350,7 @@
      "porte": "unterkunft.problemMelden",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2222",
+     "zeile": "src/modules/unterkunft/repository.js:2320",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "problem_gemeldet",
@@ -10359,7 +10360,7 @@
      "porte": "unterkunft.problemMelden",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2225",
+     "zeile": "src/modules/unterkunft/repository.js:2323",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -10416,9 +10417,9 @@
     "konto": "p-vt2609-m02"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2211)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2309)",
    "tor": "unterkunft.problemMelden",
-   "torOrt": "src/modules/unterkunft/repository.js:2211",
+   "torOrt": "src/modules/unterkunft/repository.js:2309",
    "eingabe": {
     "unterkunftId": "l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637)",
     "text": "Camille Perrin: Die Heizung in Zimmer 2 fällt nachts aus.",
@@ -10448,7 +10449,7 @@
      "porte": "unterkunft.problemMelden",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2218",
+     "zeile": "src/modules/unterkunft/repository.js:2316",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert.",
@@ -10500,9 +10501,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2211)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2309)",
    "tor": "unterkunft.problemMelden",
-   "torOrt": "src/modules/unterkunft/repository.js:2211",
+   "torOrt": "src/modules/unterkunft/repository.js:2309",
    "eingabe": {
     "unterkunftId": "l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637)",
     "text": "Camille Perrin: Die Heizung in Zimmer 2 fällt nachts aus.",
@@ -10612,7 +10613,7 @@
      "profil": "unterkunft",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -11656,7 +11657,7 @@
      "profil": "verwaltung",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -12362,7 +12363,7 @@
      "profil": "verwaltung",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -12710,7 +12711,7 @@
      "profil": "verwaltung",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -13071,7 +13072,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -13872,9 +13873,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2211)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2309)",
    "tor": "unterkunft.problemMelden",
-   "torOrt": "src/modules/unterkunft/repository.js:2211",
+   "torOrt": "src/modules/unterkunft/repository.js:2309",
    "eingabe": {
     "unterkunftId": "l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637)",
     "text": "Camille Perrin: Die Heizung in Zimmer 2 fällt nachts aus.",
@@ -13903,7 +13904,7 @@
      "porte": "unterkunft.problemMelden",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/unterkunft/repository.js:2218",
+     "zeile": "src/modules/unterkunft/repository.js:2316",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert.",
@@ -14168,7 +14169,7 @@
    ]
   },
   {
-   "id": "2026-11-27|master|rechte-entzug|entscheidung|gf#kontrolle",
+   "id": "2026-11-27|master|rechte-entzug|entscheidung|teamleiter#kontrolle",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T20:11",
    "akteur": {
@@ -14181,9 +14182,9 @@
    "torOrt": null,
    "eingabe": {
     "bereich": "entscheidung",
-    "rolle": "chefin",
+    "rolle": "teamleiter",
     "an": false,
-    "zelle": "schreibrecht.entscheidung.chefin",
+    "zelle": "schreibrecht.entscheidung.teamleiter",
     "vorher": "checked"
    },
    "erwartet": {
@@ -14191,7 +14192,7 @@
    },
    "lesen": [
     {
-     "profil": "gf",
+     "profil": "teamleiter",
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "Schreibrecht entzogen"
@@ -14206,10 +14207,9 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1890, Q9)"
+    "spielbar": true
    },
-   "text": "Le Master retire le droit « Entscheidungen umsetzen » à Bettina Rau pendant que son écran est ouvert",
+   "text": "Le Master retire le droit « Entscheidungen umsetzen » à Marco Lenz pendant que son écran est ouvert",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -14219,12 +14219,12 @@
    }
   },
   {
-   "id": "2026-11-27|gf|recht-entzogen|entscheidungRepository.statusSetzen#kontrolle",
+   "id": "2026-11-27|teamleiter|recht-entzogen|entscheidungRepository.statusSetzen#kontrolle",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T20:12",
    "akteur": {
-    "profil": "gf",
-    "konto": "p-rolle-chefin"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#entscheidungRepository.statusSetzen (src/modules/statistik/entscheidungen.js:123)",
@@ -14233,7 +14233,7 @@
    "eingabe": {
     "id": "{id de la proposition posée par vorschlagen}",
     "status": "In Prüfung",
-    "akteur": "Bettina Rau",
+    "akteur": "Marco Lenz",
     "notiz": "LAUF 4, essai : Vorschlag wird geprüft",
     "basis": {
      "art": "rest",
@@ -14246,12 +14246,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Entscheidungen umsetzen“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Entscheidungen umsetzen“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "gf",
+     "profil": "teamleiter",
      "schirm": "rentab",
      "anker": "teamleiter-entscheidung-umsetzen",
      "ort": "Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut)"
@@ -14268,9 +14268,9 @@
      "zeile": "src/modules/statistik/entscheidungen.js:355",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Entscheidungen umsetzen“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Entscheidungen umsetzen“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "gf",
+     "halter": "teamleiter",
      "bereich": "entscheidung"
     }
    ],
@@ -14282,10 +14282,9 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1890, Q9)"
+    "spielbar": true
    },
-   "text": "Bettina Rau, droit retiré dans la même session, tente entscheidungRepository.statusSetzen : refus",
+   "text": "Marco Lenz, droit retiré dans la même session, tente entscheidungRepository.statusSetzen : refus",
    "rezept": {
     "schirm": "rentab",
     "ankerVorschlag": [
@@ -14297,7 +14296,7 @@
     "BE|teamleiter|teamleiter-entscheidung-umsetzen"
    ],
    "nach": [
-    "2026-11-27|master|rechte-entzug|entscheidung|gf#kontrolle",
+    "2026-11-27|master|rechte-entzug|entscheidung|teamleiter#kontrolle",
     "2026-11-26|statistiker|passage|entscheidungRepository.vorschlagen#kontrolle"
    ],
    "kontrollParameter": {
@@ -14307,12 +14306,12 @@
    }
   },
   {
-   "id": "2026-11-27|gf|recht-entzogen|entscheidungRepository.wirkungErfassen#kontrolle",
+   "id": "2026-11-27|teamleiter|recht-entzogen|entscheidungRepository.wirkungErfassen#kontrolle",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T20:13",
    "akteur": {
-    "profil": "gf",
-    "konto": "p-rolle-chefin"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#entscheidungRepository.wirkungErfassen (src/modules/statistik/entscheidungen.js:276)",
@@ -14321,7 +14320,7 @@
    "eingabe": {
     "id": "{id de la proposition posée par vorschlagen}",
     "erreicht": 350,
-    "akteur": "Bettina Rau",
+    "akteur": "Marco Lenz",
     "notiz": null,
     "optionen": {
      "erreichtKosten": 300,
@@ -14338,12 +14337,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Entscheidungen umsetzen“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Entscheidungen umsetzen“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "gf",
+     "profil": "teamleiter",
      "schirm": "rentab",
      "anker": "rentab",
      "ort": "Rentabilität › Wirtschafts-Cockpit › 📏 Wirkung erfassen"
@@ -14360,9 +14359,9 @@
      "zeile": "src/modules/statistik/entscheidungen.js:355",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Entscheidungen umsetzen“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Entscheidungen umsetzen“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "gf",
+     "halter": "teamleiter",
      "bereich": "entscheidung"
     }
    ],
@@ -14374,16 +14373,15 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1890, Q9)"
+    "spielbar": true
    },
-   "text": "Bettina Rau, droit retiré dans la même session, tente entscheidungRepository.wirkungErfassen : refus",
+   "text": "Marco Lenz, droit retiré dans la même session, tente entscheidungRepository.wirkungErfassen : refus",
    "rezept": {
     "schirm": "rentab",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.wirkungErfassen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › 📏 Wirkung erfassen »"
    },
    "nach": [
-    "2026-11-27|master|rechte-entzug|entscheidung|gf#kontrolle",
+    "2026-11-27|master|rechte-entzug|entscheidung|teamleiter#kontrolle",
     "2026-11-26|statistiker|passage|entscheidungRepository.vorschlagen#kontrolle"
    ],
    "kontrollParameter": {
@@ -14393,7 +14391,7 @@
    }
   },
   {
-   "id": "2026-11-27|master|rechte-rueckgabe|entscheidung|gf#kontrolle",
+   "id": "2026-11-27|master|rechte-rueckgabe|entscheidung|teamleiter#kontrolle",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T20:14",
    "akteur": {
@@ -14406,9 +14404,9 @@
    "torOrt": null,
    "eingabe": {
     "bereich": "entscheidung",
-    "rolle": "chefin",
+    "rolle": "teamleiter",
     "an": true,
-    "zelle": "schreibrecht.entscheidung.chefin",
+    "zelle": "schreibrecht.entscheidung.teamleiter",
     "vorher": "unchecked"
    },
    "erwartet": {
@@ -14416,7 +14414,7 @@
    },
    "lesen": [
     {
-     "profil": "gf",
+     "profil": "teamleiter",
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "Schreibrecht erhalten"
@@ -14431,10 +14429,9 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1890, Q9)"
+    "spielbar": true
    },
-   "text": "Le Master rend le droit « Entscheidungen umsetzen » à Bettina Rau",
+   "text": "Le Master rend le droit « Entscheidungen umsetzen » à Marco Lenz",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -14443,12 +14440,12 @@
     "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "nach": [
-    "2026-11-27|gf|recht-entzogen|entscheidungRepository.statusSetzen#kontrolle",
-    "2026-11-27|gf|recht-entzogen|entscheidungRepository.wirkungErfassen#kontrolle"
+    "2026-11-27|teamleiter|recht-entzogen|entscheidungRepository.statusSetzen#kontrolle",
+    "2026-11-27|teamleiter|recht-entzogen|entscheidungRepository.wirkungErfassen#kontrolle"
    ]
   },
   {
-   "id": "2026-11-27|master|rechte-entzug|ziele|gf#kontrolle",
+   "id": "2026-11-27|master|rechte-entzug|ziele|teamleiter#kontrolle",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T20:15",
    "akteur": {
@@ -14461,9 +14458,9 @@
    "torOrt": null,
    "eingabe": {
     "bereich": "ziele",
-    "rolle": "chefin",
+    "rolle": "teamleiter",
     "an": false,
-    "zelle": "schreibrecht.ziele.chefin",
+    "zelle": "schreibrecht.ziele.teamleiter",
     "vorher": "checked"
    },
    "erwartet": {
@@ -14471,7 +14468,7 @@
    },
    "lesen": [
     {
-     "profil": "gf",
+     "profil": "teamleiter",
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "Schreibrecht entzogen"
@@ -14486,10 +14483,9 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1890, Q9)"
+    "spielbar": true
    },
-   "text": "Le Master retire le droit « Tages- & Wochenziele » à Bettina Rau pendant que son écran est ouvert",
+   "text": "Le Master retire le droit « Tages- & Wochenziele » à Marco Lenz pendant que son écran est ouvert",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -14499,12 +14495,12 @@
    }
   },
   {
-   "id": "2026-11-27|gf|recht-entzogen|koordinationRepository.zielLoeschen#kontrolle",
+   "id": "2026-11-27|teamleiter|recht-entzogen|koordinationRepository.zielLoeschen#kontrolle",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T20:16",
    "akteur": {
-    "profil": "gf",
-    "konto": "p-rolle-chefin"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielLoeschen (src/modules/koordination/repository.js:1930)",
@@ -14524,12 +14520,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "gf",
+     "profil": "teamleiter",
      "schirm": "ziele",
      "anker": "teamleiter-ziel-loeschen",
      "ort": "Ziele › 🗑 Ziel löschen"
@@ -14546,9 +14542,9 @@
      "zeile": "src/modules/koordination/repository.js:1971",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "gf",
+     "halter": "teamleiter",
      "bereich": "ziele"
     }
    ],
@@ -14560,10 +14556,9 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1890, Q9)"
+    "spielbar": true
    },
-   "text": "Bettina Rau, droit retiré dans la même session, tente koordinationRepository.zielLoeschen : refus",
+   "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.zielLoeschen : refus",
    "rezept": {
     "schirm": "ziele",
     "ankerVorschlag": [
@@ -14575,7 +14570,7 @@
     "BE|teamleiter|teamleiter-ziel-loeschen"
    ],
    "nach": [
-    "2026-11-27|master|rechte-entzug|ziele|gf#kontrolle"
+    "2026-11-27|master|rechte-entzug|ziele|teamleiter#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -14584,12 +14579,12 @@
    }
   },
   {
-   "id": "2026-11-27|gf|recht-entzogen|koordinationRepository.zielSpeichern#kontrolle",
+   "id": "2026-11-27|teamleiter|recht-entzogen|koordinationRepository.zielSpeichern#kontrolle",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T20:17",
    "akteur": {
-    "profil": "gf",
-    "konto": "p-rolle-chefin"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielSpeichern (src/modules/koordination/repository.js:1926)",
@@ -14613,12 +14608,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "gf",
+     "profil": "teamleiter",
      "schirm": "ziele",
      "anker": "teamleiter-ziel-anlegen",
      "ort": "Ziele › ＋ Ziel anlegen"
@@ -14635,9 +14630,9 @@
      "zeile": "src/modules/koordination/repository.js:1971",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "gf",
+     "halter": "teamleiter",
      "bereich": "ziele"
     }
    ],
@@ -14649,10 +14644,9 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1890, Q9)"
+    "spielbar": true
    },
-   "text": "Bettina Rau, droit retiré dans la même session, tente koordinationRepository.zielSpeichern : refus",
+   "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.zielSpeichern : refus",
    "rezept": {
     "schirm": "ziele",
     "ankerVorschlag": [
@@ -14664,7 +14658,7 @@
     "BE|teamleiter|teamleiter-ziel-anlegen"
    ],
    "nach": [
-    "2026-11-27|master|rechte-entzug|ziele|gf#kontrolle"
+    "2026-11-27|master|rechte-entzug|ziele|teamleiter#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -14673,7 +14667,7 @@
    }
   },
   {
-   "id": "2026-11-27|master|rechte-rueckgabe|ziele|gf#kontrolle",
+   "id": "2026-11-27|master|rechte-rueckgabe|ziele|teamleiter#kontrolle",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T20:18",
    "akteur": {
@@ -14686,9 +14680,9 @@
    "torOrt": null,
    "eingabe": {
     "bereich": "ziele",
-    "rolle": "chefin",
+    "rolle": "teamleiter",
     "an": true,
-    "zelle": "schreibrecht.ziele.chefin",
+    "zelle": "schreibrecht.ziele.teamleiter",
     "vorher": "unchecked"
    },
    "erwartet": {
@@ -14696,7 +14690,7 @@
    },
    "lesen": [
     {
-     "profil": "gf",
+     "profil": "teamleiter",
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "Schreibrecht erhalten"
@@ -14711,10 +14705,9 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1890, Q9)"
+    "spielbar": true
    },
-   "text": "Le Master rend le droit « Tages- & Wochenziele » à Bettina Rau",
+   "text": "Le Master rend le droit « Tages- & Wochenziele » à Marco Lenz",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -14723,8 +14716,8 @@
     "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "nach": [
-    "2026-11-27|gf|recht-entzogen|koordinationRepository.zielLoeschen#kontrolle",
-    "2026-11-27|gf|recht-entzogen|koordinationRepository.zielSpeichern#kontrolle"
+    "2026-11-27|teamleiter|recht-entzogen|koordinationRepository.zielLoeschen#kontrolle",
+    "2026-11-27|teamleiter|recht-entzogen|koordinationRepository.zielSpeichern#kontrolle"
    ]
   },
   {
@@ -15507,7 +15500,7 @@
      "profil": "master",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -17036,7 +17029,7 @@
      "profil": "lnb",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -17133,9 +17126,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchZuruecknehmen (src/modules/material/repository.js:2712)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchZuruecknehmen (src/modules/material/repository.js:2734)",
    "tor": "materialRepository.verbrauchZuruecknehmen",
-   "torOrt": "src/modules/material/repository.js:2712",
+   "torOrt": "src/modules/material/repository.js:2734",
    "eingabe": {
     "id": "{id du Verbrauch confirmé par verbrauchBuchen}",
     "grund": "",
@@ -17204,9 +17197,9 @@
     "konto": "p-rolle-material"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchZuruecknehmen (src/modules/material/repository.js:2712)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchZuruecknehmen (src/modules/material/repository.js:2734)",
    "tor": "materialRepository.verbrauchZuruecknehmen",
-   "torOrt": "src/modules/material/repository.js:2712",
+   "torOrt": "src/modules/material/repository.js:2734",
    "eingabe": {
     "id": "{id du Verbrauch confirmé par verbrauchBuchen}",
     "grund": "LAUF 4, essai : Verbrauch confirmé par erreur",
@@ -17268,7 +17261,7 @@
      "porte": "materialRepository.verbrauchZuruecknehmen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2779",
+     "zeile": "src/modules/material/repository.js:2801",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -17372,9 +17365,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchZuruecknehmen (src/modules/material/repository.js:2712)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchZuruecknehmen (src/modules/material/repository.js:2734)",
    "tor": "materialRepository.verbrauchZuruecknehmen",
-   "torOrt": "src/modules/material/repository.js:2712",
+   "torOrt": "src/modules/material/repository.js:2734",
    "eingabe": {
     "id": "{id du Verbrauch confirmé par verbrauchBuchen}",
     "grund": "LAUF 4, essai : Verbrauch confirmé par erreur",
@@ -17411,7 +17404,7 @@
      "porte": "materialRepository.verbrauchZuruecknehmen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/material/repository.js:2779",
+     "zeile": "src/modules/material/repository.js:2801",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Material“ nicht schreiben",
@@ -17455,9 +17448,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchZuruecknehmen (src/modules/material/repository.js:2712)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.verbrauchZuruecknehmen (src/modules/material/repository.js:2734)",
    "tor": "materialRepository.verbrauchZuruecknehmen",
-   "torOrt": "src/modules/material/repository.js:2712",
+   "torOrt": "src/modules/material/repository.js:2734",
    "eingabe": {
     "id": "{id du Verbrauch}",
     "grund": "LAUF 4, essai : second onglet, même retrait",
@@ -17657,7 +17650,7 @@
      "profil": "projektmanager",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -18973,7 +18966,7 @@
      "profil": "verwaltung",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -20046,7 +20039,7 @@
      "profil": "verwaltung",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -20378,7 +20371,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -22128,13 +22121,21 @@
      "nach": "Im Hauptbahnhof, 60329 Frankfurt"
     },
     "eintrag": {
-     "km": 31.4,
-     "quelle": "route",
-     "lage": "gemessen",
-     "am": "2026-11-26T08:00:00.000Z"
+     "km": 34.2,
+     "quelle": "manuell",
+     "lage": "berechnet",
+     "am": "2026-11-27T09:00:00.000Z"
     },
     "akteur": "einsatzleiter",
-    "grund": "LAUF 4, essai R2 : retour à l'ancienne valeur"
+    "grund": "LAUF 4, essai : kilométrage corrigé à la main",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:distanzmatrix"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -22218,17 +22219,38 @@
       "kriterien": {
        "art": "ma_bau",
        "von": "Rheinstr. 5, 64293 Darmstadt",
+       "nach": "Am Hauptbahnhof 20, 64293 Darmstadt"
+      },
+      "eintrag": {
+       "km": 2.1,
+       "quelle": "route",
+       "lage": "gemessen",
+       "am": "2026-11-27"
+      }
+     },
+     {
+      "kriterien": {
+       "art": "ma_bau",
+       "von": "Rheinstr. 5, 64293 Darmstadt",
        "nach": "Im Hauptbahnhof, 60329 Frankfurt"
       },
       "eintrag": {
-       "km": 31,
-       "quelle": "luftlinie",
-       "lage": "geschaetzt",
-       "am": "2026-11-26"
+       "km": 31.4,
+       "quelle": "route",
+       "lage": "gemessen",
+       "am": "2026-11-27"
       }
      }
     ],
-    "akteur": "geo"
+    "akteur": "geo",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:distanzmatrix"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -22310,13 +22332,20 @@
    "tor": "fahrgemeinschaftenRepository.empfangZurueckziehen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:1208",
    "eingabe": {
-    "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-27}",
+    "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-27 (m14 + m07 + m15)}",
     "person": {
      "maId": "m07",
      "name": "Kamil Nowak"
     },
-    "grund": "LAUF 4, essai R2 : la Zusage est reprise",
-    "akteur": "Kamil Nowak"
+    "akteur": "Kamil Nowak",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fahrgemeinschaften"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -22396,8 +22425,18 @@
    "tor": "fuhrparkRepository.fahrzeugAnfrageErledigen",
    "torOrt": "src/modules/fuhrpark/repository.js:1638",
    "eingabe": {
-    "id": "<id de l'Anfrage de m10 rendue par fahrzeugAnfrageStellen>",
-    "antwort": "LAUF 4, essai : demande retirée"
+    "maId": "m10",
+    "maName": "Tobias Reim",
+    "grund": "LAUF 4, essai : Ersatzfahrzeug für Montag, Baustelle B02 Mannheim",
+    "fahrzeugId": null,
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuhrpark"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -22474,9 +22513,16 @@
    "torOrt": "src/modules/koordination/repository.js:1928",
    "eingabe": {
     "id": "vt2609-ziel-einsatzleiter-01",
-    "status": "offen",
-    "wer": "Marco Lenz",
-    "rolle": "teamleiter"
+    "wer": "einsatzleiter",
+    "notiz": "Alle kritischen Schichten der Woche sind bestätigt.",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -22554,9 +22600,17 @@
    "torOrt": "src/modules/koordination/repository.js:1929",
    "eingabe": {
     "id": "vt2609-ziel-einsatzleiter-01",
-    "status": "offen",
+    "status": "erreicht",
     "wer": "Marco Lenz",
-    "rolle": "teamleiter"
+    "rolle": "teamleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -22636,11 +22690,11 @@
    "eingabe": {
     "akteNr": "AKTE-2026-0001",
     "punkt": "A.2.1",
-    "geprueft": false,
+    "geprueft": true,
     "optionen": {
      "drole": "teamleiter",
      "akteur": "Marco Lenz",
-     "grund": "LAUF 4, essai R2 : visa repris"
+     "grund": ""
     }
    },
    "erwartet": {
@@ -22718,10 +22772,18 @@
     "id": "<id du projet VT2609-B03 LAUF 4 Nachträge, rendu par 2026-11-26|projektmanager|projekt-nachtraege-anlegen|VT2609-B03#kontrolle>",
     "patch": {
      "budget": {
-      "gesamt": "<budget lu avant le geste>"
+      "gesamt": 36000
      }
     },
-    "akteur": "Ruben Alt"
+    "akteur": "Ruben Alt",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:projekte"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -22803,8 +22865,16 @@
    "eingabe": {
     "kunde": "AVG Karlsruhe",
     "code": "250",
-    "preis": "",
-    "akteur": "Ruben Alt"
+    "preis": 62.5,
+    "akteur": "Ruben Alt",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:kundenkataloge"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -22882,9 +22952,16 @@
    "eingabe": {
     "id": "kaiserslauten|baustelle|vt2609-b07 kaiserslautern",
     "wer": "Wilfrid Nya",
-    "grund": "LAUF 4, essai R2 : acceptation reprise",
     "rolle": "master",
-    "zeit": "2026-11-27T10:30:00.000Z"
+    "zeit": "2026-11-27T10:15:00.000Z",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:woerterbuch"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -22963,11 +23040,22 @@
    "tor": "woerterbuchRepository.ablehnen",
    "torOrt": "src/modules/smart/woerterbuchRepository.js:82",
    "eingabe": {
-    "id": "kaiserslauten|baustelle|vt2609-b07 kaiserslautern",
-    "wer": "Wilfrid Nya",
-    "grund": "LAUF 4, essai R2 : proposition retirée",
+    "wort": "kaiserslauten",
+    "bedeutung": {
+     "art": "baustelle",
+     "name": "VT2609-B07 Kaiserslautern"
+    },
+    "von": "Wilfrid Nya",
     "rolle": "master",
-    "zeit": "2026-11-27T10:30:00.000Z"
+    "zeit": "2026-11-27T10:00:00.000Z",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:woerterbuch"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -23030,9 +23118,17 @@
    "torOrt": "src/modules/statistik/entscheidungen.js:123",
    "eingabe": {
     "id": "{id de la proposition posée par vorschlagen}",
-    "status": "Vorgeschlagen",
+    "status": "In Prüfung",
     "akteur": "Marco Lenz",
-    "notiz": "LAUF 4, essai R2 : ancien statut reposé"
+    "notiz": "LAUF 4, essai : Vorschlag wird geprüft",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:statistik_entscheidungen"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -23105,9 +23201,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2211)",
+   "herkunft": "src/diagnose/gate-sweep.json#unterkunft.problemMelden (src/modules/unterkunft/repository.js:2309)",
    "tor": "unterkunft.problemMelden",
-   "torOrt": "src/modules/unterkunft/repository.js:2211",
+   "torOrt": "src/modules/unterkunft/repository.js:2309",
    "eingabe": {
     "unterkunftId": "l'id de VT2609-U01 Mannheim, résolu par l'écran (uh.unterkunft.id, App.jsx:19637)",
     "text": "Camille Perrin: Die Heizung in Zimmer 2 fällt nachts aus.",
@@ -23341,12 +23437,25 @@
    "eingabe": {
     "maId": "m15",
     "konto": {
-     "anspruch": 28,
+     "anspruch": 30,
      "genommen": 6,
      "uebertrag": 1,
-     "jahr": 2026
+     "jahr": 2026,
+     "basis": {
+      "anspruch": 28,
+      "genommen": 6,
+      "uebertrag": 1
+     }
     },
-    "akteur": "Petra Sommer"
+    "akteur": "Petra Sommer",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:verwaltung"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -23428,7 +23537,15 @@
    "eingabe": {
     "fileId": "urlaubvorlage-vt2609-01",
     "fname": "Urlaubsantrag-Vorlage-2026.pdf",
-    "akteur": "Petra Sommer"
+    "akteur": "Petra Sommer",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:verwaltung"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"

@@ -125,7 +125,7 @@
      "profil": "master",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [],
@@ -201,7 +201,7 @@
      "profil": "master",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [],
@@ -240,9 +240,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungenLeeren (src/modules/material/repository.js:2725)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.bewegungenLeeren (src/modules/material/repository.js:2747)",
    "tor": "materialRepository.bewegungenLeeren",
-   "torOrt": "src/modules/material/repository.js:2725",
+   "torOrt": "src/modules/material/repository.js:2747",
    "eingabe": {
     "wer": "Bettina Rau",
     "grund": "LAUF 4, essai : remise à zéro du tableau de bord Material",
@@ -285,7 +285,7 @@
      "profil": "gf",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [],
@@ -365,7 +365,7 @@
      "profil": "gf",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [],
@@ -481,7 +481,7 @@
      "profil": "verwaltung",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [],
@@ -543,7 +543,7 @@
      "profil": "verwaltung",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [],
@@ -582,9 +582,9 @@
     "konto": "p-rolle-verwaltung"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.mitarbeiterEntfernt (src/modules/material/repository.js:2768)",
+   "herkunft": "src/diagnose/gate-sweep.json#materialRepository.mitarbeiterEntfernt (src/modules/material/repository.js:2790)",
    "tor": "materialRepository.mitarbeiterEntfernt",
-   "torOrt": "src/modules/material/repository.js:2768",
+   "torOrt": "src/modules/material/repository.js:2790",
    "eingabe": {
     "mitarbeiterId": "m15",
     "akteur": "Petra Sommer",
@@ -761,7 +761,7 @@
      "profil": "verwaltung",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [],
@@ -856,7 +856,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [],
@@ -920,7 +920,7 @@
      "profil": "master",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [],
