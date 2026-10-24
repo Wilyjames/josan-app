@@ -163,3 +163,131 @@ nouveau le fait rougir aussitôt.
 **L'ordre qui ne coûte rien** : la fonte passe, puis les 36 s'enrichissent par
 leur critère, puis la maison décide si elle ferme les trous. La garde tient la
 dette entre-temps.
+
+## 8. Le compte contesté : 36, et les trois pièces
+
+La coordination a recompté et publié **33** avec son énumération, en excluant
+trois fiches. Un compte avec énumération l'emporte sur un compte sans — elle a
+raison sur la méthode, et elle m'a invité à la contredire pièce par pièce. Les
+voici, lues **par le module** `FAKTEN` et non par un balayage de texte :
+
+| fiche | `monat.motif` | trou | `monat.was` |
+|---|---|---|---|
+| `befundRepository.befundAnlegen` | `"Monat {monat} ist abgeschlossen — {was} (zuerst den Monat wieder öffnen)"` | **oui** | `undefined` |
+| `unterkunftZahlungRepository.planen` | `"Monat {m} ist geschlossen — {was} nicht mehr möglich. …"` | **oui** | `undefined` |
+| `unterkunftRepository.zahlungErfassen` | `"Monat {m} ist geschlossen — {was} nicht mehr möglich. …"` | **oui** | `undefined` |
+
+Les trois tombent donc dans le critère : **36**, et **45** sur ma tête avec mes
+neuf.
+
+**Et la cause probable de l'écart, qui vaut mieux que d'avoir raison** :
+`befundRepository.befundAnlegen` n'écrit pas la même phrase que les autres —
+`{monat}` au lieu de `{m}`, `abgeschlossen` au lieu de `geschlossen`, et pas de
+`nicht mehr möglich`. Un relevé qui reconnaît le gabarit du verrou **par son
+libellé** manque toute la famille `befund`. Le critère doit donc porter sur
+**la présence du trou `{was}`**, jamais sur la phrase qui l'entoure.
+
+**Ce qu'elle avait raison d'exclure** : `unterkunftZahlungRepository.klaerung`
+n'a **aucun bloc `monat`**. Elle n'a jamais été dans ma liste non plus.
+
+## 9. La fermeture existe déjà, et rien ne la lit
+
+Trouvé en mesurant le point précédent : **six fiches** — toute la famille
+`befund` — portent un champ de plus, `motifKonkret`, qui est **le motif avec
+ses trous fermés** :
+
+```
+motif         : "Monat {monat} ist abgeschlossen — {was} (zuerst den Monat wieder öffnen)"
+motifKonkret  : "Monat 2026-11 ist abgeschlossen — kein neuer Befund (zuerst den Monat wieder öffnen)"
+```
+
+C'est **exactement la forme que le témoin ② montre comme la seule qui mesure**.
+Et **aucune ligne de code ne la lit** : `refus()` ne garde que ce que
+`motifVon` rend, il n'y a aucun étalement du bloc `monat`, et `motifKonkret`
+n'atteint pas la sortie du générateur (vérifié en l'exécutant).
+
+> **La fermeture n'a pas à être inventée : elle a un nom, un format, et un
+> précédent complet de six fiches. Il reste à la CONSOMMER.**
+
+La clause ⑤ du banc tient ces six honnêtes en attendant : une phrase concrète
+qui cesserait de dire son gabarit serait pire qu'absente, puisque c'est elle
+qu'on consommera. Éprouvée par sabotage : elle rougit en nommant les six.
+
+**Et le chiffre qui compte vraiment** : le générateur produit **3 234 gestes**,
+dont **71** portent un `erwartet.motif` au trou `{was}` ouvert. Ce sont 71
+refus joués dont le libellé de l'acte n'est vérifié par personne.
+
+## 10. Les tables d'ancres du lecteur — réponse mesurée, et ma dette
+
+La coordination a trouvé que `FuhrparkBereich.jsx:996` vit dans ma source
+quand trois tables citent encore `:992`, **38 fois**. Ses deux questions, et la
+mesure :
+
+**1. Ces tables suivent-elles l'arbre courant, ou citent-elles le socle ?**
+L'arbre courant. `leser-anker.mjs:334` compose l'identifiant à la volée :
+`` `${x.a}@${x.datei}:${x.zeile}` `` — le fichier et la ligne viennent du
+balayage de la source au moment de la génération. Ce n'est pas une référence au
+socle, c'est un **artefact dérivé**.
+
+**2. Les étapes [8] à [11] ont-elles tourné après `ba3ce682f` ?**
+**Non.** `git log c76f70b69..HEAD` ne rend **aucun** commit sur les trois
+tables, et rend `ba3ce682f` sur les fichiers de jour. La chaîne s'est arrêtée
+aux fichiers de jour. **C'est ma dette, dans mon seul arbre, qui n'est posé
+nulle part.**
+
+### Et l'étendue est bien plus large que 38
+
+Même comparateur appliqué aux quatre arbres, lu **par les objets git** sans
+toucher l'arbre de travail :
+
+| arbre | citations justes | **périmées** | ancres |
+|---|---|---|---|
+| base `c76f70b69` | 46 734 | **430** | 201 |
+| `origin/train5-compo` | 46 762 | **430** | 201 |
+| **tête EN LIGNE `b07cbee53`** | 46 762 | **430** | 201 |
+| **ma tête** | 43 990 | **3 174** | 265 |
+
+Les **430** sont identiques dans les trois autres arbres, **y compris celui que
+la production sert** : ce n'est pas moi, et je n'en dis pas plus que ça (mon
+comparateur ne résout que les ancres posées en `data-anker=`, donc ce chiffre
+est un minorant d'une dette dont je n'établis pas la nature).
+
+**Le delta est à moi : 2 744 citations sur 64 ancres de plus**, dans les modules
+que mon lot a édités (`VerwaltungBereich.jsx`, `MeineAnfragen.jsx`,
+`LnPostfach.jsx`, `FuhrparkBereich.jsx`). L'ancre du fuhrpark qu'on m'a montrée
+en était **une sur soixante-quatre**.
+
+### Pourquoi la suite reste à 0 rouge, prouvé chez le lecteur
+
+Un outil lit bien une de ces tables : `ecran/ankren-lecteur.mjs:38` ouvre
+`ANKER-LECTEUR-V3-TABLE.json`. Mais `lecteurTabelle()` ne retient de chaque
+ligne que `{nom, proposition, anker, motif}` — et **zéro** chaîne
+`nom@fichier:ligne` ne vit dans le champ `anker` (les 492 vivent dans `ecrans`,
+`citations` et consorts, que le lecteur **jette**). Le champ `anker` ne porte
+que des noms nus, que `ankerImCode` compare à une table de 2 417 noms nus.
+
+> **Les 3 174 citations périmées sont donc du papier inerte** : rien ne les
+> compare à la source, et le seul outil qui ouvre la table ne lit pas les champs
+> où elles vivent. C'est la classe exacte de `monat.was`, et elle s'applique à
+> mon propre arbre.
+
+### Ce que ça change pour la fonte, et c'est le point actionnable
+
+Ces tables sont **dérivées**, et **les deux branches les régénèrent par
+l'outil** (train 5 : `dfc4fbd1d`, `32b7fdfbe`, `0fb34e95e`, `09a50cdeb`,
+« régénérées PAR LES OUTILS, jamais à la main »). Or l'ancre vit à **992** chez
+le train 5 et à **996** chez moi, chacun juste pour sa propre source.
+
+> **Pour un fichier DÉRIVÉ, aucun des deux jumeaux n'est le bon : la fonte ne
+> doit pas CHOISIR un côté, elle doit RE-DÉRIVER.** Prendre l'un ou l'autre
+> donne une table fausse pour la source fondue. Cela vaut pour les cinq
+> `ANKER-LECTEUR-*-TABLE.json` et pour les fichiers de jour du Drehbuch.
+
+C'est la forme inverse de la loi des jumeaux : pour une table tenue **à la
+main**, on prend le plus riche champ par champ ; pour un artefact **dérivé**, on
+ne prend ni l'un ni l'autre, on relance l'outil sur l'arbre fondu.
+
+**Je ne régénère donc pas maintenant**, et pour la même raison qu'au §7 : la
+chaîne doit de toute façon être relancée après la fonte, et la relancer avant
+ne ferait qu'ajouter cinq gros JSON au conflit qu'on tranche à la main cette
+nuit, pour fermer du papier inerte.

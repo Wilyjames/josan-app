@@ -224,6 +224,42 @@ describe("LAUF 4 · le trou {was} d'un motif de mois, et ce qu'il accepte", () =
     expect(manquantes.length).toBeLessThanOrEqual(SANS_ARGUMENT.size);
   });
 
+  it("⑤ LA FERMETURE EXISTE DEJA pour la famille befund, et `motifKonkret` doit rester le motif trous REMPLIS", () => {
+    // 24.10.2026 — TROUVE EN MESURANT CE BANC : six fiches (toute la famille
+    // `befund`) portent un champ `motifKonkret` qui est le motif AVEC SES TROUS
+    // FERMES : « Monat 2026-11 ist abgeschlossen — kein neuer Befund (zuerst
+    // den Monat wieder öffnen) ». C'est exactement la forme que la clause ②
+    // montre comme la seule qui mesure — et AUCUNE ligne de code ne la lit
+    // (verifie : `refus()` ne garde que ce que `motifVon` rend, et
+    // `motifKonkret` n'atteint pas la sortie du generateur).
+    //
+    // La fermeture n'a donc pas a etre inventee : elle a un nom, un format, et
+    // un precedent complet. Il reste a la CONSOMMER. Ce point la garde honnete
+    // en attendant : une phrase concrete qui cesserait de dire son gabarit
+    // serait pire qu'absente, puisque c'est elle qu'on consommera.
+    const porteurs = blocsDeMois.filter((x) => x.monat.motifKonkret !== undefined);
+    expect(porteurs.length,
+      "plus aucune fiche ne porte `motifKonkret` : le precedent de la fermeture a disparu "
+      + "du depot, et avec lui le format que la maison avait deja trouve").toBeGreaterThan(0);
+
+    const ecarts = [];
+    for (const { fiche, monat } of porteurs) {
+      const concret = String(monat.motifKonkret || "");
+      // Chaque morceau du gabarit HORS trou doit se retrouver dans la phrase
+      // concrete. On ne compare pas les trous eux-memes : c'est precisement ce
+      // qu'ils ont de variable.
+      const morceaux = String(monat.motif || "").split(/\{[a-zA-Z]+\}/)
+        .map((s) => s.trim()).filter((s) => s.length > 2);
+      const manquants = morceaux.filter((m) => !concret.includes(m));
+      if (manquants.length) ecarts.push(fiche + " : la phrase concrete ne dit plus « " + manquants[0] + " »");
+    }
+    expect(ecarts,
+      "une phrase concrete ne dit plus son gabarit : l'une des deux a ete modifiee sans "
+      + "l'autre. C'est la forme sur laquelle la maison fermera les trous, donc elle doit "
+      + "rester fidele au mot. Dossier : "
+      + "docs/TRAIN6/NUR-PDF-UND-OEFFENBAR/UN-TROU-DE-MOTIF-NE-VERIFIE-RIEN.md").toEqual([]);
+  });
+
   it("④ AUCUNE CITATION DE LIGNE DE PLUS ne se périme en silence", () => {
     const neuves = [];
     for (const { fiche, monat } of aTrouDeLibelle) {
