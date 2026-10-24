@@ -95,6 +95,20 @@
     ]
   },
 
+  "chapitre_11_fuhrpark": {
+    "quand": "2026-10-24T18:01:00Z (Berlin 20:01), suite à la précision de d2 (18:00 UTC) : fuhrpark reste à mesurer en entier",
+    "comptes": ["p-rolle-fuhrpark"],
+    "etapes": {
+      "S052": { "statut": "PASS", "constat": "Fahrzeugliste (12) : statut/TÜV/l100km/conducteur par fiche ; en-tête EINSTELLUNGEN — VERBRAUCH (AUTO & BUS) = 8/12 l-100km ; Führerschein-Datenbank lie permis↔conducteur ; TÜV-Ampel présente, aucune alerte active sur les 3 SIM5 (TÜV 2026-2027)." },
+      "S053": { "statut": "voir dep_fuhrpark", "constat": "aucun des 5 M0x n'a de véhicule dans la colonne AUTO de Auto↔Mitarbeiter — incohérence avec Fahrzeugliste (voir observation_secondaire)." },
+      "S054": { "statut": "PARTIEL", "constat": "Übergabe-Protokolle (Datencenter) : SIM5-VA 2 Übernahme (Alice, 21.10.26), SIM5-VC 1 Übernahme (Elena, 21.10.26), SIM5-VB 0 Übernahme. Aucune restitution (Rückgabe) après mission trouvée pour aucun des 3 véhicules SIM5." },
+      "S055": { "statut": "PASS", "constat": "Fahrzeugpostfach (12) : section par véhicule pour les 3 SIM5. ADAC-Übersicht (4/12) : ADAC-SIM5-VA/VB/VC, BIS 2027-10-31. TÜV & Wartung : les 3 montrent TÜV + ✓ IN ORDNUNG." },
+      "S056": { "statut": "BLANC", "constat": "Ereignisse (13 au total, filtre SIM5 exhaustif) : 0 événement lié à SIM5-VA/VB/VC — voir BLANC-S4-CH11-01 (contredit la décision du 22.10 qui disait jouer la panne de M05 sur SIM5-VC)." },
+      "S057": { "statut": "PASS (P05 hors compte)", "constat": "Versicherung (3) : VERS-SIM5-VA/VB/VC actives 01.11.26→31.10.27, montants distincts (120/180/120€). Kfz-Kosten : X04 PASS, ligne SIM5-VA 55€ conservée (catégorie/date/montant). Fahrten je Fahrzeug : 0 trajet pour les 3 SIM5 (cohérent, « kaum genutzt »). P05 (Verwaltung consulte) hors de mon compte." }
+    },
+    "note": "Captures PAS prises sur Fahrzeugpostfach/ADAC/TÜV & Wartung/Ereignisse/Versicherung (ces écrans exposent des demandes/signalements de personnes réelles du staging partagé) : seules les lignes contenant « SIM5 » et les compteurs globaux ont été extraits par le DOM, jamais le texte intégral de la page."
+  },
+
   "dep_material": {
     "verdict": "BLANC — non mesuré ce jour. Bestand & Radar ne donne que des totaux agrégés par article (Gesamt/Draußen/Verfügbar), pas de ventilation par Mitarbeiter. Les onglets Verlauf / QR-Verfolgung / Lage & Analyse existent au menu (visibles dans Lager-Abgleich) mais leurs ancres data-anker exactes n'ont pas été résolues dans le budget de cette passe (mes tentatives mat-volet-verlauf/qr/analyse n'ont rien ouvert).",
     "reste_a_faire": "résoudre les ancres réelles de ces 3 onglets, puis relire la détention de matériel par Mitarbeiter pour les 5 DEP-material-M0x."
