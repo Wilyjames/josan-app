@@ -2083,7 +2083,7 @@ export const AUFRUFER = {
   "fuhrparkRepository.zuordnungPeriodeLoeschen": async (eingabe, ctx) => {
     const e = eingabe || {};
     const grund = String(e.grund ?? "").trim();
-    if (!grund) return { unspielbar: "Fuhrpark : la porte détruit la preuve de qui a conduit et exige un motif (repository.js:518) ; le geste n'en nomme aucun, et le banc n'en invente pas un" };
+    if (!grund) return { unspielbar: "Fuhrpark : la porte détruit la preuve de qui a conduit et exige un motif (repository.js:516) ; le geste n'en nomme aucun, et le banc n'en invente pas un" };
     const rolle = e.rolle || (ctx.akteur && ctx.akteur.drole) || null;
     const phrase = beschreibungVon(e.id);
     let id = !phrase && typeof e.id === "string" && e.id.trim() ? e.id.trim() : null;
