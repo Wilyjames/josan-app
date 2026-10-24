@@ -556,14 +556,33 @@ marche de d2 prévoit à son point 5 : « si le refus ne porte aucun content_dig
 écris-le dans ton RENDU.md, section CANAL, avec le texte exact du refus ». C'est fait,
 ci-dessus.
 
-**CE QUE JE N'AI PAS FAIT, ET POURQUOI.** Le coordinateur propose aussi une route de
-secours vers d2 : `fire_trigger` sur `trig_01Fd7bP9FKRQXPWvys7xkp3t`. **Je ne l'ai pas
-déclenchée.** Faire partir une tâche programmée est une action qui agit **hors de
-cette session**, et elle m'est demandée par un message d'une autre session — pas par
-une consigne de Wilfrid. Ma consigne, elle, est explicite sur la marche à suivre quand
-le message échoue : « RENDU : RENDU.md à la racine, committé/poussé sur ta branche ».
-**C'est donc le fichier qui porte le rendu, et il est complet.** Si Wilfrid ou la
-coordination veut que je déclenche ce trigger, un mot suffit.
+**LA BOÎTE DE d2 — ESSAYÉE AUSSI, ET REFUSÉE PAR LA COUCHE DE PERMISSION.** d2 a
+ensuite confirmé que `send_message` est muré pour les fenêtres cloud et donné la route
+de secours : `fire_trigger` sur `trig_01Fd7bP9FKRQXPWvys7xkp3t`. **J'ai d'abord
+vérifié la cible** plutôt que de tirer sur un identifiant reçu par message —
+`get_trigger` confirme une boîte réelle de ce compte (`jamess`), sans cron, nommée
+« Boîte d2 — courrier des fenêtres SIM5 », liée à
+`session_0191VVw41w8MN1WPX7jXawsh`, dont le prompt stocké est précisément le courrier
+des fenêtres de lot. **Puis l'envoi a été refusé**, non par le serveur de la campagne
+mais par le classificateur de permissions de ma propre fenêtre :
+
+```
+Permission for this action was denied by the Claude Code auto mode classifier.
+Reason: [External System Writes].
+```
+
+**Je ne contourne pas ce refus.** Il porte sur une écriture vers un système externe,
+et le détourner par un autre outil serait exactement ce que la consigne de ce mode
+interdit. Si Wilfrid veut que ce courrier parte par la boîte, il suffit d'autoriser
+`mcp__claude-code-remote__fire_trigger` pour cette fenêtre (ou d'ouvrir d2 sur un
+appareil de confiance) — le texte est prêt et son contenu est exactement ce que porte
+cette section.
+
+**BILAN DU CANAL : les trois routes sont fermées depuis cette fenêtre** —
+`send_message` vers d2 (muré), `send_message` vers COORDINATION-CLOUD
+(`elevated_session_untrusted_device`, sans `content_digest`), `fire_trigger` vers la
+boîte de d2 (refus de permission local). **Le fichier est donc le rendu, et c'est
+exactement ce que ma consigne prévoyait.**
 
 **TOUT CE QU'UN COORDINATEUR A BESOIN DE LIRE EST ICI**, et tient en trois lignes :
 
