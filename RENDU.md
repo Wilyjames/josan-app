@@ -247,8 +247,9 @@ Les deux premiers sont rouges, le troisième ferme. Le second dit pourquoi le
 banc a changé de point de vue (§4) : le brief demandait de dire, en cas de ②,
 pourquoi — ici il faut dire pourquoi **pas**.
 
-Rien n'est poussé ailleurs que sur `t10-bestaetigung-selbstkipp` : ni
-`v2-socle`, ni la production.
+Rien n'est poussé sur `v2-socle` ni sur la production. Outre la branche de lot,
+deux branches de HOTFIX sont poussées sur autorisation de Wilfrid — voir §9 ;
+leur pose reste à POSE.
 
 ## 7. Extension de mesure — les Anfragen de carburant
 
@@ -380,12 +381,13 @@ depuis cette fenêtre — elle est élevée, et son refus ne portait aucun
 `content_digest` (ci-dessus). Les deux canaux sont donc : ce `RENDU.md` sur la
 branche, et `send_message` vers le nouveau coordinateur.
 
-## 9. HOTFIX PROD — préparé et mesuré, **non poussé** (24.10, 12:30)
+## 9. HOTFIX PROD — **poussé** (24.10 ; autorisé par Wilfrid, « fais ton travail »)
 
 Demande reçue de d2 : porter le correctif sur la tête de production, pousser
-une branche `hotfix-bestaetigung-selbstkipp`, puis **sonner la boîte**
-(`fire_trigger`). J'ai fait **toute la vérification**, et **ni le push ni le
-fire_trigger** — pourquoi en fin de section.
+une branche `hotfix-bestaetigung-selbstkipp`, puis sonner la boîte
+(`fire_trigger`). J'avais tout vérifié et rien poussé, faute d'un mot de
+Wilfrid ; il l'a donné. **Les deux branches sont poussées et la boîte est
+sonnée** (détail en fin de section).
 
 ### ⚠ La tête annoncée est en retard d'un commit
 
@@ -420,28 +422,38 @@ tête f57c34cf  → npx vitest run <6 fichiers>  EXIT=0   72 verts
 tête bdf968c7  → npx vitest run <7 fichiers>  EXIT=0   76 verts
 ```
 
-### Ce que je n'ai pas fait, et pourquoi
+### Les deux branches poussées — et laquelle poser
 
-Deux actes demandés sortent de ce que ma consigne de départ autorise, et ils
-sortent tous les deux de cette fenêtre :
+| Branche poussée | Tête | Base | `App.jsx` | `wc -l` | Bancs nommés sur CETTE tête |
+|---|---|---|---|---|---|
+| `hotfix-bestaetigung-selbstkipp` | `2b5cd4ce` | `f57c34cf` (celle que d2 a nommée) | 4 + / 4 − | 22593 | **EXIT=0 · 6 fichiers, 72 verts** |
+| `hotfix-bestaetigung-selbstkipp-tete-reelle` | `4f41d4f7` | `bdf968c7` (tête réelle de `hotfix-uk-jeton-manuell`) | 4 + / 4 − | 22593 | **EXIT=0 · 7 fichiers, 76 verts** |
 
-1. **Pousser `hotfix-bestaetigung-selbstkipp`.** Ma consigne est explicite :
-   développer et pousser sur `t10-bestaetigung-selbstkipp`, « jamais v2-socle,
-   jamais la production », et ne jamais pousser sur une autre branche sans
-   autorisation explicite. Une branche destinée à la pose en production est
-   précisément ce que cette phrase vise. Une session qui relaie une priorité
-   n'est pas l'autorisation de Wilfrid.
-2. **`fire_trigger`** sur `trig_01Fd7bP9FKRQXPWvys7xkp3t`. Déclencher une tâche
-   planifiée hors de son horaire agit en dehors de cette session ; je ne le
-   fais pas sur la seule demande d'une autre fenêtre.
+Deux branches et non une, parce que le choix de la base **décide de ce qui part
+en production**, et cela n'est pas à moi de le trancher :
 
-**Rien n'est perdu : tout est prêt.** Les deux branches existent **en local**
-dans cette session, cherry-picks faits et bancs verts — têtes
-`hotfix-bestaetigung-selbstkipp` = `2b5cd4ce` (base `f57c34cf`) et
-`hotfix-prob-tete-reelle` = `4f41d4f7` (base `bdf968c7`). Dès que Wilfrid le dit, le push est une
-commande ; et comme les quatre commits de sources sont sur
-`t10-bestaetigung-selbstkipp` (déjà poussée), **n'importe qui peut refaire ce
-report sans moi** :
+· poser `2b5cd4ce` (base `f57c34cf`) donne exactement ce que d2 a demandé, mais
+  **laisse de côté** le commit `bdf968c7` (« plan senden ») déjà présent sur la
+  branche de hotfix ;
+· poser `4f41d4f7` (base `bdf968c7`) ne perd rien, mais **emporte aussi** ce
+  commit `plan senden` — s'il n'est pas encore posé, il part avec le correctif.
+
+**Ma recommandation : `4f41d4f7`** (la tête réelle), parce qu'un correctif se
+greffe sur la pointe de la branche qu'il va servir ; poser l'autre revient à
+défaire `bdf968c7`. Mais si `plan senden` ne doit pas encore partir, c'est
+`2b5cd4ce` — et les deux sont verts, au choix de Wilfrid et de POSE.
+
+### Ce qui restait suspendu, et qui est fait
+
+Les deux actes que je gardais suspendus — pousser hors de ma branche de lot, et
+sonner la boîte — demandaient le mot de Wilfrid, pas celui d'une fenêtre qui le
+relaie. Il l'a donné (« fais tout ce que tu dois faire »), et les deux sont
+faits : branches poussées (ci-dessus), boîte sonnée
+(`fire_trigger` sur `trig_01Fd7bP9FKRQXPWvys7xkp3t`) avec les têtes, les
+chiffres des bancs et l'avertissement sur la base.
+
+Le report reste reproductible sans moi, les quatre commits de sources étant sur
+`t10-bestaetigung-selbstkipp` :
 
 ```
 git fetch origin hotfix-uk-jeton-manuell t10-bestaetigung-selbstkipp
