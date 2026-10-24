@@ -200,7 +200,7 @@ describe("T6-S (b) — la RLS filtre la ligne : c'est un REFUS, pas une collisio
     expect(psa).toBeTruthy();
   });
 
-  it("⑤ au REJEU de la file : le refus est classé `verweigert` (il était `kollision`)", async () => {
+  it("⑤ au REJEU de la file : le refus est classé `verweigert` — il part à la corbeille, il n'est PAS fusionné comme une collision", async () => {
     const lu = await S.sGet(LOHN_KEY, null);
     globalThis.navigator.onLine = false;
     const echte = window.storage.set;
@@ -209,10 +209,21 @@ describe("T6-S (b) — la RLS filtre la ligne : c'est un REFUS, pas une collisio
     expect(S.ausstehendeSchreibungen().map((x) => x.grund)).toEqual(["netz"]);
     window.storage.set = echte; globalThis.navigator.onLine = true;
     const r = await S.ausstandSenden();
-    expect(r.abbruchGrund).toBe("verweigert");
-    //  même règle du 22.10 : classé `verweigert` — ce que la clause mesure —
-    //  mais plus rien n'attend un OK.
-    expect(S.ausstehendeSchreibungen().map((x) => [x.grund, x.wartetAufBestaetigung])).toEqual([["verweigert", false]]);
+    //  24.10.2026 · LOT CORBEILLE 1424 — CE QUE MESURAIT `abbruchGrund:
+    //  "verweigert"` ÉTAIT L'ÉTAT INTERMÉDIAIRE DU CODE MORT : la l.1421 de
+    //  storage.js retenait la saisie un tour, puis le chemin des
+    //  `HALTEGRUENDE` (l.1351) la mettait de côté AU TOUR SUIVANT — parce que
+    //  le chemin écrit par `99af3856b` pour ce cas (l.1424) ne s'exécutait
+    //  pas. Le chemin rétabli, le refus est réglé au MÊME tour : ce qui prouve
+    //  le classement n'est plus un motif d'arrêt, c'est le SORT. Un refus va à
+    //  la corbeille ; une collision, elle, se fusionne et REPART (clause ⑥ et
+    //  urgence-2210 ①②③). Les deux sorts restent distincts — c'est le sujet
+    //  même de ce banc.
+    expect(r.gesendet, "un refus ne part pas : ce n'est pas une collision qu'on fusionne").toBe(0);
+    expect(S.ausstehendeSchreibungen(), "plus rien n'attend un OK (ordre du 22.10)").toHaveLength(0);
+    const k = S.verworfeneSchreibungen().filter((x) => x.key === LOHN_KEY);
+    expect(k, "à la corbeille, récupérable — le sort d'un REFUS, et une seule entrée").toHaveLength(1);
+    expect(String(k[0].grund), "et le motif le dit en clair").toMatch(/abgelehnt|beiseitegelegt/);
   });
 });
 

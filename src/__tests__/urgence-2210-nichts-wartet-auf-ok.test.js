@@ -161,6 +161,43 @@ describe("urgence 22.10 · la file règle seule ce qu'elle retenait derrière un
     expect(W.wert(K), "le serveur n'a pas bougé").toEqual({ km: 1000 });
   });
 
+  //  24.10.2026 · LOT CORBEILLE 1424 — LE REFUS QUI TOMBE *AU REJEU*.
+  //  La clause ④ ci-dessus entre par `sSet` : le refus y est déjà classé
+  //  `verweigert` AVANT le rejeu, donc la file est garée (`HALTEGRUENDE`) et
+  //  c'est le chemin de la l.1351 qui la règle. Elle ne touche JAMAIS le corps
+  //  de la boucle. Le chemin que Wilfrid a écrit pour CE cas-ci — une saisie
+  //  du tunnel (motif `netz`) que le serveur refuse au RETOUR du réseau — est
+  //  la l.1424 (`ausstandSelbstErledigen(…,{schonAbgelehnt:true})`), et il
+  //  n'est jamais exécuté : trois lignes plus haut, la l.1421 `continue`.
+  //  Mesuré sur la tête d'avant (40455466) : la corbeille arrive au DEUXIÈME
+  //  tour, `zurueckgehalten` vaut 1, `abbruchGrund` vaut "verweigert", et le
+  //  serveur qui vient de refuser est redemandé une fois de plus.
+  it("④bis le refus qui tombe AU REJEU (la file portait « netz ») : corbeille au MÊME tour, sans retenue ni coupure annoncée", async () => {
+    W.legeAn(K, { km: 1000 });
+    await S.sGet(K, null);                                   // l'écran lit (version 1)
+    W.wirf(NETZ());
+    await S.sSet(K, { km: 1250 });                           // dans le tunnel : la file promet
+    const [avant] = S.ausstehendeSchreibungen();
+    expect(avant.grund, "point de départ : la file n'est PAS garée, le rejeu va la tenter").toBe("netz");
+    W.heile(); W.verbiete(K);                                // le réseau revient ; le droit est tombé
+    const n0 = W.setsAuf(K).length;
+    const r = await S.ausstandSenden();                      // le refus tombe DANS le corps de la boucle
+    expect(S.verworfeneSchreibungen().map((x) => x.key), "à la corbeille dès CE tour-ci").toContain(K);
+    expect(S.ausstehendeSchreibungen(), "plus en file").toHaveLength(0);
+    expect(r.gesendet, "rien n'est parti").toBe(0);
+    expect(r.zurueckgehalten, "rien n'est RETENU : la saisie est réglée, elle n'attend pas").toBe(0);
+    expect(r.abbruchGrund, "aucune coupure annoncée pour un refus que la file règle seule").toBe(null);
+    expect(W.setsAuf(K).length - n0, "un seul envoi : le serveur qui vient de refuser n'est pas redemandé dans la même seconde").toBe(1);
+    const korb = S.verworfeneSchreibungen().filter((x) => x.key === K);
+    expect(korb, "une seule entrée à la corbeille : le geste n'est pas doublé").toHaveLength(1);
+    expect(String(korb[0].grund), "le motif est dit en clair").toMatch(/abgelehnt|beiseitegelegt/);
+    const n = W.setsAuf(K).length;
+    await S.ausstandSenden(); await S.ausstandSenden();
+    expect(W.setsAuf(K).length, "et plus jamais ensuite : le serveur n'est pas martelé").toBe(n);
+    expect(S.verworfeneSchreibungen().filter((x) => x.key === K), "toujours une seule entrée").toHaveLength(1);
+    expect(W.wert(K), "le serveur n'a pas bougé").toEqual({ km: 1000 });
+  });
+
   it("⑤ deux saisies hors ligne de suite : la fusion part de la lecture d'AVANT la première", async () => {
     W.legeAn(K, { km: 1000, farbe: "weiss", fahrer: "A" });
     await S.sGet(K, null);
