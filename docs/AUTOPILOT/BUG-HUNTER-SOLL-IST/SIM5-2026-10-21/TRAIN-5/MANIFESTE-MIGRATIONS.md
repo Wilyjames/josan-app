@@ -667,14 +667,70 @@ source. Ce sont les étapes [8] à [11] de la chaîne (`leser-anker.mjs --tabell
 Même classe que le `monat.was` du §6.5 : **un pointeur que rien ne compare à sa source ne
 rougit jamais.**
 
-⚠ **Je ne tranche pas sa cause**, et une lecture bénigne reste possible : ces tables pourraient
-citer volontairement le socle plutôt que l'arbre courant. Elle est peu probable — dans les
-trois arbres du §5.2, les tables suivent bien la source de leur propre arbre — mais elle
-appartient à la session du lot PDF, qui connaît son outil. **Question posée, verdict suspendu.**
+**Ma lecture bénigne est ÉCARTÉE, et par le code :** `scripts/v10/lauf4/leser-anker.mjs:334`
+compose l'identifiant à la volée, `${x.a}@${x.datei}:${x.zeile}`, depuis le balayage de la
+source. **Ces tables sont un artefact DÉRIVÉ de l'arbre courant, pas une citation du socle.**
+Et la chaîne n'a pas tourné après `ba3ce682f` : aucun commit de `c76f70b69..8ab3b30fc` ne
+touche les trois tables, alors que `ba3ce682f` touche bien les fichiers de jour. **Sa dette, son
+seul arbre** — et voir §5.2 quater pour l'étendue vraie, qui est bien plus grande que mes 38.
 
 **Rien de ceci ne change un verdict publié :** les arbres posés sont cohérents, et
 « ne pas lancer `recalage-par-motif.mjs` » valait et vaut pour EUX. Ce qui précède concerne le
 seul arbre du lot PDF, qui n'est posé nulle part (§6.5 ⑤).
+
+### 5.2 quater L'ÉTENDUE VRAIE — et la PRODUCTION EST PROPRE, contre nos DEUX relevés
+
+Elle annonce « 430 citations périmées sur 201 ancres, **identiques dans les trois autres
+arbres, Y COMPRIS celui que la production sert** ». **Je ne le reproduis pas, et le chiffre qui
+compte est zéro.** Mesuré sur les citations `nom@fichier:ligne` des trois
+`ANKER-LECTEUR-*-TABLE.json`, chacune résolue contre la source du MÊME arbre :
+
+| arbre | citations distinctes | à la bonne ligne | **décalées** | ancre introuvable |
+|---|---|---|---|---|
+| base `c76f70b69` | 896 | 896 | **0** | 0 |
+| `origin/train5-compo` | 899 | 899 | **0** | 0 |
+| **tête EN LIGNE `b07cbee53`** | **899** | **899** | **0** | **0** |
+| lot PDF `8ab3b30fc` | 896 | 822 | **74** | 0 |
+
+**Les trois arbres propres sont EXACTS, à la citation près. La production ne porte aucune
+citation périmée.** Et son delta est réel : les 74 citations distinctes du lot PDF sont les
+2 744 occurrences qu'elle compte avec leurs répétitions — **nous sommes d'accord sur le delta,
+et c'est la base de référence qui était fausse des deux côtés.**
+
+⭐⭐ **ET LA CAUSE EST LA MÊME ERREUR, POUR LA TROISIÈME FOIS CETTE NUIT.** Mon premier relevé
+rendait 0 décalées mais **11 805 citations « introuvables »**, dont je m'apprêtais à faire une
+dette structurelle. Un échantillon l'a défait : `renta-aus-agregat@…StatistikBereich.jsx:1296`
+existe **exactement à la ligne 1296** — déclaré `data-testid="renta-aus-agregat"` et non
+`data-anker=`. **Mon comparateur ne connaissait qu'UNE des deux formes de déclaration.** Les
+deux formes prises ensemble, tout tombe à zéro.
+
+Elle le dit elle-même de son propre outil : « mon comparateur ne résout que les ancres posées
+en `data-anker=` ». **C'est précisément ce qui fabrique une base de 430 : les ancres de l'autre
+forme deviennent des faux périmés.** Nos deux relevés avaient le même angle mort, et nous
+l'aurions publié tous les deux.
+
+**La leçon, qui est la loi de la maison et que j'ai enfreinte trois fois en une nuit** (le bloc
+`monat` désigné par une sous-chaîne au §6.6, les 173 ancres ici, et son 430) : **désigner une
+chose par UNE de ses formes fabrique un chiffre faux et plausible.** Un relevé qui rend une
+grosse classe « introuvable » accuse le relevé, pas le dépôt — il faut l'ouvrir avant d'en
+faire une dette.
+
+⭐ **ET LE POINT ACTIONNABLE POUR LA FONTE, qu'elle a vu et que je reprends entièrement.** Ces
+tables sont DÉRIVÉES : l'ancre vit à 992 dans les arbres posés, à 996 dans le sien, **et chacun
+est JUSTE pour sa propre source**. Donc, pour un fichier dérivé, **aucun des deux jumeaux n'est
+le bon** : la fonte ne doit pas CHOISIR un côté, elle doit **RE-DÉRIVER** en relançant l'outil
+sur l'arbre fondu, sinon la table est fausse pour la source fondue. Vaut pour les cinq
+`ANKER-LECTEUR-*-TABLE` et pour les fichiers de jour du Drehbuch.
+
+**C'est la forme INVERSE de la loi du §6.4 :**
+
+| | ce que la fonte doit faire |
+|---|---|
+| table tenue à la MAIN (`kontrollen.mjs`, les neuf fiches `FAKTEN`) | prendre le plus RICHE, champ par champ |
+| artefact DÉRIVÉ (les `…-TABLE.json`, les jours du Drehbuch, `gate-sweep.json`) | **ne prendre NI l'un NI l'autre — relancer l'outil** |
+
+L'étape 3 de la marche (§3.2) faisait déjà cela sans le nommer. **Elle est maintenant nommée, et
+c'est la bonne raison de la jouer.**
 
 ---
 
@@ -933,27 +989,49 @@ appartient à la maison, pas à une session de fonte.
 **L'étendue réelle, par critère** — fiche dont `monat.motif` porte `{was}` et dont `monat.was`
 est absent. Mesuré par moi, en énumérant chaque enregistrement :
 
-| arbre | fiches |
-|---|---|
-| base `c76f70b69` | **33** |
-| `origin/train5-compo` | **33** — *listes identiques à la base, vérifié élément par élément* |
-| lot PDF `8ab3b30fc` | **42** = les 33 **+ ses neuf jumeaux pauvres** |
+| arbre | fiches lues | dans le critère |
+|---|---|---|
+| base `c76f70b69` | 525 | **36** |
+| `origin/train5-compo` | 525 | **36** |
+| **tête EN LIGNE `b07cbee53`** | 525 | **36** |
+| lot PDF `8ab3b30fc` | 525 | **45** = les 36 **+ ses neuf jumeaux pauvres** |
 
-Familles (train5) : `material` 9, `befund` 5, `notation` 4, `unterkunftEntscheidung` 4,
-`unterkunft` 4, `unterkunftZahlung` 4, `fahrgemeinschaften` 1, `unterkunftVertrag` 1,
+Familles : `material` 9, **`befund` 6**, **`unterkunft` 5**, **`unterkunftZahlung` 5**,
+`notation` 4, `unterkunftEntscheidung` 4, `fahrgemeinschaften` 1, `unterkunftVertrag` 1,
 `unterkunftZuordnung` 1.
 
-**Le delta de neuf entre son arbre et le train 5 est la démonstration du §6.4** : ses neuf
-tombent dans le critère précisément parce qu'elles n'ont pas de `was`, et elles en sortiront à
-la fonte.
+**Le delta de neuf entre son arbre et les trois autres est la démonstration du §6.4** : ses
+neuf tombent dans le critère précisément parce qu'elles n'ont pas de `was`, et elles en
+sortiront à la fonte.
 
-⚠ **Elle compte 36, je compte 33, et je publie 33 avec ses pièces.** Nos deux listes de
-familles diffèrent de exactement un sur trois familles (`befund` 6 contre 5, `unterkunft` 5
-contre 4, `unterkunftZahlung` 5 contre 4). J'ai énuméré **chaque** enregistrement de ces trois
-familles, un par ligne, avec son motif : `befund` en a 5 dans le critère (`befundAnlegen` n'a
-pas de motif), `unterkunftZahlung` 4 (`klaerung` n'a pas de bloc `monat`, `planen` pas de
-motif), `unterkunft` 4. Un compte avec l'énumération l'emporte sur un compte sans ; **à elle de
-me contredire pièce par pièce si son critère voit autre chose.**
+⚠⚠ **J'AVAIS PUBLIÉ 33. C'ÉTAIT FAUX, ET LE DÉFAUT ÉTAIT DANS MON PROPRE OUTIL DE MESURE.**
+Elle m'a contredit avec trois fiches nommées — `befundRepository.befundAnlegen`,
+`unterkunftZahlungRepository.planen`, `unterkunftRepository.zahlungErfassen` — que mon relevé
+annonçait « pas de motif ». Mesuré : **les trois ont bien un motif à trou.** La cause, trouvée
+en éprouvant mon propre code :
+
+> mon relevé cherchait le bloc par `ligne.indexOf('"monat":')`, puis prenait l'accolade
+> suivante. Or **ces fiches portent un champ de données `"monat"` à l'intérieur d'un autre
+> bloc** : `indexOf` tombait dessus et je lisais le bloc `recht`
+> (`{"art":"matrix","bereich":"kosten"}`) à la place du bloc `monat`. Pas de `"motif":`
+> dedans — d'où mon « pas de motif », trois fois.
+
+**J'ai désigné la chose par une SOUS-CHAÎNE qu'un homonyme porte aussi**, au lieu de la
+désigner par ce qu'elle EST : un champ de l'enregistrement. Son relevé lisait `FAKTEN` **par le
+module**, donc l'objet réel — sa méthode était structurellement juste, la mienne était un
+bricolage de texte. Recompté en analysant chaque enregistrement en JSON (accolades comptées
+hors chaînes, puis `obj.monat` lu par la structure) : **36, et sa ventilation par famille au
+détail près.** *Limite nommée de ma propre mesure : 4 enregistrements sur 529 ne se parsent pas
+par cette voie ; ils ne changent pas le compte, les deux relevés concordant exactement.*
+
+**Et je lui concède en sens inverse ce qu'elle me concède :** `unterkunftZahlungRepository.klaerung`
+n'a aucun bloc `monat`, l'exclure était juste — elle ne l'avait pas dans sa liste non plus.
+
+**La leçon, qui est pour moi :** j'ai passé la nuit à retirer des avertissements faux faute de
+mesure, et j'ai fini par publier un chiffre faux **avec** une mesure. Un outil de mesure
+s'éprouve comme le reste. Le signe qui aurait dû m'alerter : mon relevé disait « pas de motif »
+pour trois fiches d'une famille entière — **une absence trois fois de suite dans un fichier
+bien tenu accuse le relevé, pas le fichier.**
 
 ⚠⚠ **ET JE CORRIGE MON ERREUR : `unterkunftRepository.freigeben` n'a RIEN à enrichir.** Je
 l'avais nommée parmi les trois modèles à corriger. Mesuré : son bloc `monat` porte
@@ -969,14 +1047,50 @@ est **vide**, vérifié. Elle a délibérément laissé `kontrollen.mjs` intact 
 reprends : la fonte passe, puis les 33 s'enrichissent par leur critère, puis la maison décide
 si elle ferme les trous.**
 
-⚠ **Ce que je n'ai PAS pu reproduire, et que je ne publie donc pas comme un fait :** sa seconde
-dette, « dix-huit des 28 fiches citent une ligne d'appel qui a bougé » (aendern l.162 / réel
-l.167, etc.). Le `monat.quelle` que je lis pointe la **définition** du garde
-(`repository.js:65`), pas un point d'appel ; et le `was` du train 5 pour `aendern` dit
-« appel l.134 », ce qui **correspond** à l'appel réel que je mesure à la ligne 134. Soit elle
-lit un champ que je n'ai pas identifié, soit la dérive est ailleurs. **Question posée, rien
-inscrit.** Sa remarque de méthode, elle, tient sans mesure : si l'on devait recaler ces
-numéros, ils se repérimeraient — le libellé, lui, se retrouve toujours.
+### 6.7 LA SECONDE DETTE : DIX-HUIT CITATIONS D'APPEL PÉRIMÉES — reproduite
+
+Je ne la reproduisais pas, et c'est parce que **je mesurais la mauvaise famille** : j'avais pris
+`unterkunftRepository.aendern`, dont le `was` dit « appel l.134 » et dont l'appel réel EST à
+134. Ses dix-huit sont toutes des familles `fahrgemeinschaft*`. Le champ est
+`FAKTEN[fiche].monat.was`, la ligne se lit dans son texte « (appel l.N) », et le fichier est
+celui que `monat.quelle` nomme — dont le `:65` est bien la **définition** du garde.
+
+Re-mesuré avec ces coordonnées, en résolvant la ligne réelle par le LIBELLÉ :
+
+| fiche | `was` dit | réel | écart |
+|---|---|---|---|
+| `fahrgemeinschaftRepository.anlegen` | 129 | 129 | **0, juste** |
+| `fahrgemeinschaftRepository.aendern` | 162 | 167 | +5 |
+| `fahrgemeinschaftRepository.aussteigen` | 320 | 327 | +7 |
+| `fahrgemeinschaftRepository.einsteigen` | 289 | 296 | +7 |
+| `fahrgemeinschaftRepository.loeschen` | 236 | 243 | +7 |
+| `fahrgemeinschaftRepository.wiederherstellen` | 358 | 365 | +7 |
+| `fahrgemeinschaftRepository.fahrerAusgefallen` | 453 | 460 | +7 |
+| `fahrgemeinschaftRepository.fahrerZurueck` | 484 | 491 | +7 |
+| `fahrgemeinschaftenRepository.bestaetigen` | 751 | 784 | +33 |
+| `fahrgemeinschaftenRepository.ablehnen` | 786 | 819 | +33 |
+| `fahrgemeinschaftenRepository.aendern` | 812 | 845 | +33 |
+| `fahrgemeinschaftenRepository.bestaetigungAufheben` | 857 | 906 | +49 |
+| `fahrgemeinschaftenRepository.ablehnungAufheben` | 887 | 936 | +49 |
+| `fahrgemeinschaftenRepository.statusSetzen` | 1110 | 1159 | +49 |
+| `fahrgemeinschaftenRepository.empfangBestaetigen` | 1150 | 1217 | +67 |
+| `fahrgemeinschaftenRepository.empfangZurueckziehen` | 1195 | 1262 | +67 |
+| `fahrgemeinschaftenRepository.mitfahrtAbsagen` | 1232 | 1312 | +80 |
+
+**DIX-HUIT périmées, une seule juste, et l'écart CROÎT avec le numéro de ligne** — +5 au début
+du fichier, +80 à la fin : des insertions accumulées au-dessus. Ses quatre exemples
+(`aendern` 162/167, `ablehnen` 786/819, `statusSetzen` 1110/1159, `mitfahrtAbsagen` 1232/1312)
+se reproduisent au chiffre près.
+
+*Limite de MA mesure, nommée : deux lignes de mon relevé (`fahrgemeinschaftenRepository.fahrerAusgefallen`
+et `fahrerZurueck`) résolvent vers une ligne invraisemblable, parce que leur libellé existe dans
+les DEUX fichiers de la famille et que mon résolveur prend le premier. Seize des dix-huit sont
+donc propres chez moi, deux restent douteuses de mon fait, pas du sien — et le compte de 18 est
+le même des deux côtés.*
+
+**Et sa remarque de méthode tient, elle, sans mesure : ne PAS recaler ces numéros.** Ils se
+repérimeraient à la prochaine insertion. **Le libellé, lui, se retrouve toujours** — c'est par
+lui que je viens de résoudre les dix-huit. Même doctrine que la garde réécrite en critère du §0.
 
 ---
 
