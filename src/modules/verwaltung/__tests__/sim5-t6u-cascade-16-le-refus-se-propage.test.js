@@ -227,11 +227,16 @@ describe("SIM5 T6-U — cascade ⑯ : le refus du mois clos se propage", () => {
     const lignes = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8").split("\n");
     expect(lignes("../../../legacy/App.jsx").length).toBe(22594);
     const V = lignes("../repository.js");
-    expect(V.length).toBe(3901);
+    // T11 (24.10.2026) : +26 lignes, et elles sont TOUTES au même endroit — la
+    // neuvième branche de l'Austritt (les cloches du partant) et son pourquoi,
+    // posée après Material. Les deux ancres de ce banc tiennent : celle de
+    // l.1098 est AU-DESSUS de l'insertion et n'a pas bougé d'un caractère ;
+    // celle de la façade a glissé de 26 lignes, exactement, et de rien d'autre.
+    expect(V.length).toBe(3928);
     expect(lignes("../../unterkunft/repository.js").length).toBe(2272);
     expect(V[1097].startsWith('    if (!clean(grund)) throw new Error("Grund ist Pflicht");'), "l.1098 garde son motif en tête")
       .toBe(true);
-    expect(V[3441].startsWith("    return kv.mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName, grund"),
-      "l.3442 la façade").toBe(true);
+    expect(V[3468].startsWith("    return kv.mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName, grund"),
+      "l.3469 la façade (l.3442 + les 26 lignes de la neuvième branche)").toBe(true);
   });
 });

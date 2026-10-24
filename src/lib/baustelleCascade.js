@@ -1514,6 +1514,44 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
         })) || {};
         if (se) console.warn("[cascade] loeschlauf_schliessen", se);
       } catch { /* refermer le passage est un appui ; son echec ne defait pas la suppression */ }
+      // ------------------------------------------------------------
+      //  T11 · 24.10.2026 — LA BRANCHE QUI SE REFERME LÈVE SA PROPRE MARQUE.
+      //
+      //  MESURÉ le 24.10 (docs/RENDUS/divergenzmarken-24-10.md) : seize
+      //  Divergenzmarken ouvertes en production, dont une part posée par CETTE
+      //  branche-ci à ses échecs d'avant le correctif de clef étrangère. La
+      //  branche referme bien son journal quand elle réussit — y compris lors
+      //  d'une reprise après coupure (`kaskadenWiederaufnahme`) — et ne
+      //  rappelait JAMAIS la levée. Une cascade rejouée AVEC SUCCÈS laissait
+      //  donc debout la marque de son propre échec : les deux mécanismes ne se
+      //  parlaient pas.
+      //
+      //  LA LEVÉE EST BORNÉE À SA SOURCE, et c'est tout le point. La porte
+      //  d'avant (`divergenz_aufheben(wer, grund)`) levait TOUT ce qui était
+      //  ouvert : l'appeler ici aurait signé, du même geste, une restauration
+      //  qui n'a réellement pas atteint les tables. `divergenz_quelle_aufheben`
+      //  ne peut lever que ce que CETTE cascade a posé, parce que la pose
+      //  (plus bas, dans le catch) nomme sa source : l'identifiant
+      //  déterministe du journal, le MÊME à l'échec et à la reprise.
+      //
+      //  BEST-EFFORT, comme la pose qui lui répond. Le refus de droit est
+      //  attendu et normal : la garde de la fonction est `config.write`, que
+      //  tout profil capable d'ouvrir cette cascade ne porte pas — la marque
+      //  reste alors ouverte, exactement comme avant ce lot, et l'humain la
+      //  lève par la porte de son id. Une levée qui ne passe pas ne défait pas
+      //  une suppression que l'homme a demandée, et elle ne se tait pas.
+      //  `await` sur un constructeur Supabase NE JETTE PAS pour un refus du
+      //  serveur (il rend `{ error }`) : on lit donc les deux chemins, la
+      //  leçon de S043-6 vingt lignes plus haut.
+      // ------------------------------------------------------------
+      try {
+        const { error: ae } = (await supabase.rpc("divergenz_quelle_aufheben", {
+          p_quelle: kaskade, p_wer: wer || "Kaskade",
+          p_grund: "Die Kaskade hat die Tabellen erreicht: " + tabellenZeilen
+            + " Zeile(n) in " + noms.length + " Kasten",
+        })) || {};
+        if (ae) console.warn("[cascade] divergenz_quelle_aufheben", ae);
+      } catch (e) { console.warn("[cascade] divergenz_quelle_aufheben", e); }
       await zweigFertig("tabellen", tabellenZeilen);
     }
   } catch (e) {
@@ -1536,6 +1574,14 @@ export async function baustelleSidecarsLoeschen(plan, { wer = "Disposition", gru
         //  un appui »). Deux silences l un sur l autre.
         p_geste: "kaskade", p_wer: wer || "Kaskade",
         p_grund: "La cascade n a pas atteint les tables : " + String((e && e.message) || e),
+        // T11 — LA MARQUE NOMME QUI L'A POSEE. Sans cette source, la branche
+        //  ne peut pas lever SA marque a son prochain succes : la seule porte
+        //  disponible leverait tout, y compris la marque d une restauration
+        //  dont le defaut, lui, reste entier. `kaskade` est l identifiant
+        //  DETERMINISTE du journal — le meme a l echec et a la reprise, donc
+        //  le lien tient meme quand la reprise a lieu des jours plus tard,
+        //  depuis un autre poste.
+        p_quelle: kaskade,
       });
     } catch { /* la marque est un appui ; son échec ne change pas le constat */ }
   }

@@ -165,7 +165,9 @@ describe("T5 #8 · le câblage, et le 1:1", () => {
   });
 
   it("⑬ 1:1 — repository.js et VerwaltungBereich.jsx gardent leur nombre de lignes", () => {
-    expect(lies("../repository.js").split("\n").length).toBe(3901);
+    // T11 (24.10.2026) : +26 lignes, toutes au meme endroit — la neuvieme
+    // branche de l'Austritt (les cloches du partant) et son pourquoi.
+    expect(lies("../repository.js").split("\n").length).toBe(3928);
     expect(lies("../components/VerwaltungBereich.jsx").split("\n").length).toBe(3114);
   });
 });

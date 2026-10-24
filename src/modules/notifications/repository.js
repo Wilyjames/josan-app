@@ -1581,6 +1581,36 @@ const _notificationsRepositoryRoh = {
     const r = await this.zurueckziehenAlle(ids);
     return { entfernt: (r && r.entfernt) || 0, ids };
   },
+  // ------------------------------------------------------------
+  //  T11 · 24.10.2026 — LA PORTE DU DÉPART. Un homme retiré laissait TOUTES
+  //  ses cloches personnelles derrière lui, pour toujours.
+  //
+  //  MESURÉ (docs/RENDUS/divergenzmarken-24-10.md) : deux des cinq cloches
+  //  orphelines de production — `funktionen-bestaetigt:<maId>` et
+  //  `schicht-zuweisung:<maId>:…` — portent le même `maId`, celui d'un
+  //  salarié parti. La cascade de l'Austritt
+  //  (`verwaltungRepository.mitarbeiterEntfernt`) couvrait huit domaines et
+  //  pas un n'appelait ce repository. Et les deux retraits unitaires qui
+  //  existent ne passent jamais au départ : `funktionenZuruecknehmen` n'ôte
+  //  la sienne que lorsque TOUTES les fonctions sont reprises, et
+  //  `beantworteteSchichtNotifs` attend une réponse à UNE Schicht précise.
+  //
+  //  C'EST LA LECTURE DE L'ÉMETTEUR, pas celle d'un écran (n°266) :
+  //  `list(who)` filtre par destinataire et applique les statuts lus ; ici on
+  //  relit le sidecar pour retirer ce qui est adressé à un homme qui n'est
+  //  plus là. ÉGALITÉ EXACTE sur l'adresse, jamais un préfixe : `ma:*` est
+  //  l'adresse de TOUT LE MONDE, et un `startsWith` l'emporterait avec le
+  //  reste — toutes les cloches de la maison pour le départ d'un seul.
+  // ------------------------------------------------------------
+  async mitarbeiterEntfernt(maId) {
+    const id = clean(maId);
+    if (!id) return { glocken: 0, ids: [] };
+    const posee = await this.meldungenVomTyp();
+    const ids = (posee || []).filter((n) => n && n.an === "ma:" + id).map((n) => n.id);
+    if (!ids.length) return { glocken: 0, ids: [] };
+    const r = await this.zurueckziehenAlle(ids);
+    return { glocken: (r && r.entfernt) || 0, ids };
+  },
   // 24.09.2026 (chaine push) : l appareil ne suit plus le backend de LECTURE
   // de la cloche (`read_from.notifications` vaut « kv » dans les deux mondes,
   // et le backend kv ne savait rien enregistrer). Il suit `pushBackend` :

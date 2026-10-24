@@ -244,7 +244,7 @@ describe("R07 · TRANSVERSAL — LES FRONTIERES NOMMEES, prouvees de CE cote", (
     await sSet(QUALIS_KEY, [{ id: "P-T-q1", maId: "P-T-ma", name: "P-T-Nachweis", ablauf: "2026-12-01" }]);
     const r = await verwaltungRepository.mitarbeiterEntfernt("P-T-ma", "P-Verwaltung", null, "Banc: Austritt");
     // 05.09.2026, S33 : trois branches de plus au compte rendu (FG, UK, Material).
-    expect(r, "R07 archive les deux cotes et le DIT en chiffres").toEqual({ archiviert: 1, nachweise: 1, freigaben: 0, antraege: 0, sonstige: 0, fahrzeuge: 0, fahrgemeinschaften: 0, betten: 0, material: 0 });
+    expect(r, "R07 archive les deux cotes et le DIT en chiffres").toEqual({ archiviert: 1, nachweise: 1, freigaben: 0, antraege: 0, sonstige: 0, fahrzeuge: 0, fahrgemeinschaften: 0, betten: 0, material: 0, glocken: 1 });   // T11 (24.10) : la neuvieme branche a trouve UNE cloche orpheline dans ce decor meme — le defaut mesure, pince ici par un banc qui existait deja
     const q = await sGet(QUALIS_KEY, []);
     expect(q[0].deletedAt).toBeTruthy();
     expect(q[0].archiviertGrund).toBe("mitarbeiter_entfernt");
