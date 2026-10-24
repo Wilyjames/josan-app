@@ -60,43 +60,34 @@ export function schichtFreigegeben({ tag, monday, name, waState, heute }) {
 }
 
 /**
- *  La COPIE du monde que le portail du Mitarbeiter reçoit : dans chaque
- *  semaine à venir qui ne lui a pas été envoyée, SES cases disparaissent
- *  (gemeldet, abgerechnet, fonctions) — pour lui la semaine est vide, donc
- *  ni plan de travail, ni Bestätigung, ni réveil .ics, ni fil de chat de
- *  Schicht : toutes ses vues dérivent de ces cases. Le reste du monde
- *  (autres semaines, autres données) passe tel quel, même référence.
+ *  24.10.2026, CINQUIÈME ORDRE DE WILFRID — IL NAVIGUE, MAIS IL NE CONFIRME
+ *  PAS ENCORE. Ce fabricant VIDAIT les cases du Mitarbeiter dans toute
+ *  semaine à venir non envoyée : « pour lui la semaine est vide ». Il
+ *  appliquait le QUATRIÈME ordre, cité plus haut, qui nommait trois choses
+ *  d'un souffle — la confirmation, la notification, ET l'apparition de la
+ *  Schicht dans son compte.
+ *
+ *  Wilfrid a depuis séparé les trois, mot pour mot : « le collaborateur doit
+ *  avoir la possibilité de naviguer même dans les semaines futures... il peut
+ *  naviguer dans son plan même 2 semaines après ou à l'avance. Mais je dis
+ *  seulement qu'il REÇOIT sa planification dans son téléphone quand le
+ *  planificateur a cliqué sur Plan senden. »
+ *
+ *  Les deux ordres se contredisaient sur la VISIBILITÉ, et la question lui a
+ *  été posée avec ses deux phrases côte à côte. Sa décision :
+ *    · la navigation est RÉTABLIE — il voit sa semaine à venir, envoyée ou non ;
+ *    · la BESTÄTIGUNG reste fermée jusqu'au clic (le quatrième ordre la
+ *      nommait, et rien de plus récent ne le contredit) ;
+ *    · la CLOCHE reste muette, là où elle est déjà gardée (App.jsx:8904).
+ *
+ *  Vider les cases gardait les trois d'un seul geste, et c'est précisément ce
+ *  qui a coûté la navigation à 86 Mitarbeiter. Ce fabricant rend donc le monde
+ *  TEL QUEL ; `schichtFreigegeben` reste l'autorité UNIQUE du « cette semaine
+ *  lui a-t-elle été envoyée ? », et c'est elle que la Bestätigung interroge.
  */
 export function weltFuerMa(data, name, waState, heute) {
-  if (!data || !Array.isArray(data.weeks) || !name) return data;
-  const k = namensSchluessel(name);
-  let geaendert = false;
-  const weeks = data.weeks.map((w) => {
-    if (!w || schichtFreigegeben({ tag: w.tag, monday: w.monday, name, waState, heute })) return w;
-    let wGeaendert = false;
-    const blocks = (w.blocks || []).map((b) => {
-      if (!b) return b;
-      let bGeaendert = false;
-      const pers = (b.pers || []).map((p) => {
-        if (!p) return p;
-        const perDay = (p.perDay || []).map((z) => {
-          if (!z) return z;
-          const er = namensSchluessel(z.gemeldet || "") === k || namensSchluessel(z.abgerechnet || "") === k;
-          if (!er) return z;
-          bGeaendert = true;
-          return {};   //  sa case n'existe pas encore pour lui
-        });
-        return bGeaendert ? { ...p, perDay } : p;
-      });
-      if (!bGeaendert) return b;
-      wGeaendert = true;
-      return { ...b, pers };
-    });
-    if (!wGeaendert) return w;
-    geaendert = true;
-    return { ...w, blocks };
-  });
-  return geaendert ? { ...data, weeks } : data;
+  void name; void waState; void heute;   //  l'autorité vit dans schichtFreigegeben, pas ici
+  return data;
 }
 
 /**

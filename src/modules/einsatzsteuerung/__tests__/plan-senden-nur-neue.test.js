@@ -12,6 +12,8 @@
 //  observe QUI partirait, sans rien envoyer (elle répond non).
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { planSendenLage, planAnAlleSenden, schichtFreigegeben, weltFuerMa } from "../planSenden.js";
 import { wKey } from "../../bestaetigung/logic.js";
 
@@ -75,11 +77,40 @@ describe("tout commence par Plan senden : la semaine à venir n'existe pas pour 
     expect(schichtFreigegeben({ tag: "19.10-25.10.26", monday: "2026-10-19", name: "Anna Muster", waState: {}, heute: HEUTE })).toBe(true);
   });
 
-  it("le monde du Mitarbeiter : SES cases disparaissent, celles des autres restent", () => {
+  //  ----------------------------------------------------------------
+  //  RE-VISÉE DU 24.10.2026 — CETTE CLAUSE ÉPINGLAIT UN ÉCRAN QUE WILFRID A
+  //  DEPUIS DÉCIDÉ AUTREMENT, et elle a coûté la navigation à 86 personnes.
+  //
+  //  Elle exigeait que les cases du Mitarbeiter soient VIDÉES dans une
+  //  semaine à venir non envoyée (`toEqual({})`). Elle appliquait le
+  //  QUATRIÈME ordre de Wilfrid, qui nommait trois choses d'un seul souffle :
+  //  « La confirmation, la notification et même le fait que la Schicht
+  //  apparaisse dans le compte du Mitarbeiter : il faut d'abord qu'on appuie
+  //  sur Plan senden. »
+  //
+  //  LE CINQUIÈME ORDRE SÉPARE LES TROIS, mot pour mot : « le collaborateur
+  //  doit avoir la possibilité de naviguer même dans les semaines futures...
+  //  il peut naviguer dans son plan même 2 semaines après ou à l'avance.
+  //  Mais je dis seulement qu'il REÇOIT sa planification dans son téléphone
+  //  quand le planificateur a cliqué sur Plan senden. »
+  //
+  //  Les deux se contredisaient sur la VISIBILITÉ. La question lui a été
+  //  posée avec ses deux phrases côte à côte, et il a tranché :
+  //  IL NAVIGUE, MAIS IL NE CONFIRME PAS ENCORE. Le monde passe donc tel
+  //  quel, et la retenue se fait là où elle se voit — sur la Bestätigung
+  //  (App.jsx, `wocheFreigegeben`) et sur la cloche (App.jsx:8904).
+  //
+  //  RIEN N'EST RETIRÉ DU BANC : `schichtFreigegeben` reste mesurée ici, et
+  //  c'est elle l'autorité unique. Ce qui change, c'est QUI s'en sert.
+  //  ----------------------------------------------------------------
+  it("le monde du Mitarbeiter passe TEL QUEL — il navigue dans sa semaine à venir", () => {
     const w = weltFuerMa(WELT, "Anna Muster", {}, HEUTE);
-    expect(w.weeks[0].blocks[0].pers[0].perDay[0]).toEqual({});
+    expect(w, "ordre du 24.10 : « il peut naviguer dans son plan même 2 semaines à l'avance »")
+      .toBe(WELT);
+    expect(w.weeks[0].blocks[0].pers[0].perDay[0].gemeldet,
+      "SA case ne disparaît plus : c'est ce qu'on lui avait retiré").toBe("Anna Muster");
     expect(w.weeks[0].blocks[0].pers[1].perDay[0].gemeldet).toBe("Bernd Beispiel");
-    //  envoyé → tout revient, et le monde repasse TEL QUEL (même référence)
+    //  envoyé ou non, le monde est le même objet : plus aucune copie masquée
     const gesendet = { [wKey(ZUKUNFT.tag, "Anna Muster")]: "x" };
     expect(weltFuerMa(WELT, "Anna Muster", gesendet, HEUTE)).toBe(WELT);
   });
@@ -87,6 +118,31 @@ describe("tout commence par Plan senden : la semaine à venir n'existe pas pour 
   it("une semaine commencée n'est jamais cachée, même sans envoi", () => {
     const laufend = { ...WELT, weeks: [{ ...ZUKUNFT, tag: "19.10-25.10.26", monday: "2026-10-19" }] };
     expect(weltFuerMa(laufend, "Anna Muster", {}, HEUTE)).toBe(laufend);
+  });
+
+  it("MAIS LA RETENUE EXISTE TOUJOURS, et c'est `schichtFreigegeben` qui la porte", () => {
+    //  la semaine à venir NON envoyée : l'autorité dit non — c'est ce que la
+    //  Bestätigung interroge désormais (App.jsx, prop `wocheFreigegeben`).
+    expect(schichtFreigegeben({ tag: ZUKUNFT.tag, monday: ZUKUNFT.monday,
+      name: "Anna Muster", waState: {}, heute: HEUTE }),
+      "non envoyée : il voit, mais il ne confirme pas").toBe(false);
+    //  envoyée : elle dit oui, et la Bestätigung s'ouvre
+    expect(schichtFreigegeben({ tag: ZUKUNFT.tag, monday: ZUKUNFT.monday,
+      name: "Anna Muster", waState: { [wKey(ZUKUNFT.tag, "Anna Muster")]: "x" }, heute: HEUTE }),
+      "envoyée : il confirme").toBe(true);
+    //  et l'ÉCRAN la lit vraiment — sinon la décision ne serait qu'un commentaire
+    const APP = readFileSync(fileURLToPath(new URL("../../../legacy/App.jsx", import.meta.url)), "utf8");
+    expect(APP, "le portail calcule la permission et la descend")
+      .toMatch(/wocheFreigegeben=\{schichtFreigegeben\(/);
+    //  LES DEUX PORTES, COMPTÉES — et le compte n'est pas une coquetterie :
+    //  le témoin de mutation a montré qu'un `toMatch` restait VERT quand on
+    //  ouvrait UNE des deux, parce que l'autre suffisait à satisfaire le
+    //  motif. Une porte sur deux ouverte, c'est la porte ouverte.
+    const portes = (APP.match(/busy=\{bstBusy\|\|nurLesen\|\|!wocheFreigegeben\}/g) || []).length;
+    expect(portes, "les DEUX portes de Bestätigung (la Schicht et la semaine entière) "
+      + "se ferment avec la permission — pas une seule").toBe(2);
+    expect(APP, "et aucune ne reste sur l'ancien gabarit, qui ne lisait pas la permission")
+      .not.toMatch(/busy=\{bstBusy\|\|nurLesen\}/);
   });
 });
 
