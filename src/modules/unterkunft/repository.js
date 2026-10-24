@@ -32,6 +32,11 @@ import { unterkunftFehler, deckt, tagVorher, kapazitaetsBilanz,
   // porte ne fait que l'appliquer et sonner.
   nachfassLage, nachfassFaelligAm, NACHFASS_STUNDEN } from "./logic.js";
 import { notificationsRepository } from "../notifications/repository.js";
+// Ordre du 24.10 : la Weg-Toleranz du Tankgeld, lue à la PORTE du module
+// Kraftstoff et injectée dans les Regeln de l'Entscheidung à la lecture —
+// une seule valeur, une seule autorité (voir _entscheidungRegeln.lesen).
+import { kraftstoffRepository } from "../kraftstoff/repository.js";
+import { wegToleranzWert } from "../kraftstoff/wegToleranz.js";
 // 05.09.2026 · S98 — la relance 168 h a sa garde À LA PORTE. Six profils
 // ouvrent l'écran Unterkunft (DISPO_ALLOW), cinq seulement écrivent le
 // domaine (SCHREIB_BEREICHE) : la matrice, jamais une liste en dur.
@@ -2074,7 +2079,19 @@ export const unterkunftEntscheidungRepository =
 // ------------------------------------------------------------
 const _entscheidungRegeln = {
   async lesen() {
-    return parameterMitStandard(await sGet(UNTERKUNFT_ENTSCHEIDUNG_REGELN_KEY, null));
+    const p = parameterMitStandard(await sGet(UNTERKUNFT_ENTSCHEIDUNG_REGELN_KEY, null));
+    // ORDRE DE WILFRID (24.10, suite) : la Weg-Toleranz du Tankgeld s'applique
+    // aussi au comparatif « logement contre navette ». La règle vit au module
+    // KRAFTSTOFF (verbrauchRegeln.wegToleranzProzent) et est INJECTÉE ici à
+    // CHAQUE lecture — jamais stockée dans ce magasin (pas de jumeau, pas de
+    // seconde valeur) : `parameterSetzen` la refuse et ne l'écrit pas. Une
+    // lecture Kraftstoff qui échoue ne casse pas les Regeln du logement :
+    // 0 = la formule d'hier, et l'échec se voit en console.
+    try {
+      const ks = await kraftstoffRepository.verbrauchRegeln();
+      p.wegToleranzProzent = wegToleranzWert(ks);
+    } catch (e) { p.wegToleranzProzent = 0; console.warn("[unterkunft] Weg-Toleranz (Kraftstoff) nicht lesbar", e); }
+    return p;
   },
 
   async parameterSetzen(patch, akteur) {
@@ -2136,15 +2153,21 @@ const _entscheidungRegeln = {
       if (!tag || !revDate(tag))
         throw new Error("bestaetigtAm: Tag im Format JJJJ-MM-TT.");
     }
+    // La Weg-Toleranz n'appartient PAS à ce magasin : elle se règle aux
+    // Kraftstoff-Einstellungen, et un refus se nomme — il ne se tait pas.
+    if (p.wegToleranzProzent != null)
+      throw new Error("wegToleranzProzent: wird in den Kraftstoff-Einstellungen eingestellt, nicht hier.");
     const alt = await _entscheidungRegeln.lesen();
-    const neu = parameterMitStandard({ ...alt, ...p });
+    // Le champ injecté à la lecture ne doit JAMAIS s'écrire ici (jumeau).
+    const altOhne = { ...alt }; delete altOhne.wegToleranzProzent;
+    const neu = parameterMitStandard({ ...altOhne, ...p }); delete neu.wegToleranzProzent;
     // LES MÊMES SEUILS, REPOSÉS, NE SONT PAS UN RÉGLAGE (Gate Sweep ⑦, la
     // même leçon que `_regeln.setzen` juste au-dessus).
-    if (JSON.stringify(neu) === JSON.stringify(alt)) return alt;
+    if (JSON.stringify(neu) === JSON.stringify(altOhne)) return alt;
     await sSet(UNTERKUNFT_ENTSCHEIDUNG_REGELN_KEY, neu);
     await logEreignis({ domaene: "unterkunft",
       aktion: "unterkunft_entscheidung_regeln_geaendert", akteur,
-      vorher: JSON.stringify(alt), nachher: JSON.stringify(neu),
+      vorher: JSON.stringify(altOhne), nachher: JSON.stringify(neu),
       details: { felder: Object.keys(p) } });
     invalidiere();
     return neu;

@@ -13,6 +13,7 @@
 //      et aucune des deux règles du module n'efface l'autre en s'écrivant.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
+import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MEM, setDemo } from "../../../lib/storage.js";
@@ -20,6 +21,13 @@ import { kraftstoffRepository, FUELREQ_KEY } from "../repository.js";
 import { betragVorschlag, rund2 } from "../logic.js";
 import { WEG_TOLERANZ_STANDARD, wegToleranzWert, wegToleranzHinweis } from "../wegToleranz.js";
 import KraftstoffEinstellungen from "../components/KraftstoffEinstellungen.jsx";
+// ⑤ L'estimation de la semaine (suite du 24.10 : « applique la tolérance
+// aussi à la Wochenschätzung ») — même fabricant, même règle lue.
+import { fahrtSchaetzen, wochenVerbrauch } from "../verbrauchSchaetzung.js";
+import { matrixSchreiben, MATRIX_ART, LAGE } from "../../einsatzsteuerung/logic.js";
+// ⑥ Le comparatif Unterkunft (même suite) — l'appelant passe la règle lue.
+import { fahrtKosten } from "../../unterkunft/entscheidung.js";
+import { unterkunftEntscheidungRegelnRepository, UNTERKUNFT_ENTSCHEIDUNG_REGELN_KEY } from "../../unterkunft/repository.js";
 
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
@@ -123,5 +131,105 @@ describe("④ la règle se lit depuis le RÉGLAGE, pas du code", () => {
       drole: "kraftstoff", schreibRechte: null, wer: "x", toast: () => {}, regeln: null,
     }));
     expect(html).not.toMatch(/undefined|NaN|null/);
+  });
+});
+
+// ============================================================
+//  SUITE DU 24.10 (mot de Wilfrid, relayé) : « applique la tolérance aussi à
+//  la Wochenschätzung et au comparatif Unterkunft, et prépare la migration de
+//  la RPC hors-ligne. » Les trois blocs ⑤ à ⑦ tiennent ces trois promesses.
+// ============================================================
+const VON = "Hauptstr. 1, 67346 Speyer";
+const NACH = "Bahnhofstr. 5, 76131 Karlsruhe";
+const matrixMit = (km) => matrixSchreiben({}, { art: MATRIX_ART.MA_BAU, von: VON, nach: NACH },
+  { km, lage: LAGE.BERECHNET || "berechnet", quelle: "test", am: "2026-10-01" });
+
+describe("⑤ la Wochenschätzung porte la même tolérance", () => {
+  it("un trajet estimé : 50 km simple, 6 l/100, 1,80 €/l — 10,80 € hier, 11,34 € à 5 %", () => {
+    const basis = { matrix: matrixMit(50), verbrauch: { l100: 6 }, preisEurL: 1.8 };
+    const hier = fahrtSchaetzen({ von: VON, nach: NACH }, basis);
+    expect(hier).toMatchObject({ km: 100, liter: 6, eur: 10.8, grund: "" });
+    const mitTol = fahrtSchaetzen({ von: VON, nach: NACH }, { ...basis, wegToleranzProzent: 5 });
+    expect(mitTol.eur).toBe(betragVorschlag(100, 6, 1.8, 5));
+    expect(mitTol.eur).toBe(11.34);
+    // Les LITRES restent physiques : la tolérance majore l'argent, pas le moteur.
+    expect(mitTol.liter).toBe(6);
+    expect(mitTol.km).toBe(100);
+  });
+  it("tolérance 0 = l'estimation d'hier, par le même fabricant", () => {
+    const r = fahrtSchaetzen({ von: VON, nach: NACH },
+      { matrix: matrixMit(50), verbrauch: { l100: 6 }, preisEurL: 1.8, wegToleranzProzent: 0 });
+    expect(r.eur).toBe(betragVorschlag(100, 6, 1.8));
+    expect(r.eur).toBe(10.8);
+  });
+  it("wochenVerbrauch transporte la règle jusqu'au trajet, et la dit dans son résultat", () => {
+    const week = {
+      tag: "KW41-2026", monday: "2026-10-05",
+      blocks: [{ titles: ["Karlsruhe Hbf", "", "", "", "", "", ""], addr: NACH,
+        days: [{ uhrzeit: "06:00-14:00", status: "Erfolgreich" }, {}, {}, {}, {}, {}, {}],
+        pers: [{ perDay: [{ gemeldet: "Anna Fahrer", maId: "ma-1", auto: "X", funktion: "SAKRA" }, {}, {}, {}, {}, {}, {}] }] }],
+    };
+    const basis = { week, mitarbeiter: [{ id: "ma-1", name: "Anna Fahrer", start: VON }],
+      matrix: matrixMit(50), fahrzeuge: [{ id: "fz-1", mitarbeiterId: "ma-1", verbrauch: 6 }], preisEurL: 1.8 };
+    const sans = wochenVerbrauch(basis);
+    const avec = wochenVerbrauch({ ...basis, wegToleranzProzent: 5 });
+    expect(sans.zeilen[0].schaetzung.eur).toBe(10.8);        // hier
+    expect(avec.zeilen[0].schaetzung.eur).toBe(11.34);       // + 5 % sur le trajet
+    expect(sans.wegToleranzProzent).toBe(0);
+    expect(avec.wegToleranzProzent).toBe(5);
+  });
+});
+
+describe("⑥ le comparatif Unterkunft passe la tolérance lue, même source", () => {
+  const REGELN = { fahrtRegel: "tankgeld", verbrauchL100: 8, preisEurL: 2 };
+  it("sans tolérance dans les Regeln : la formule d'hier (ancien appel, test d'hier)", () => {
+    const f = fahrtKosten({ distanzKm: 50, fahrten: 2, regeln: REGELN });
+    expect(f.betrag).toBe(32); // 200 km × 8/100 × 2 €
+    expect(f.formel).not.toMatch(/Weg-Toleranz/);
+  });
+  it("avec la tolérance injectée : le même fabricant l'applique, et la formule la DIT", () => {
+    const f = fahrtKosten({ distanzKm: 50, fahrten: 2, regeln: { ...REGELN, wegToleranzProzent: 5 } });
+    expect(f.betrag).toBe(betragVorschlag(200, 8, 2, 5));
+    expect(f.betrag).toBe(33.6);
+    expect(f.formel).toMatch(/Weg-Toleranz \+5 %/);
+  });
+  it("la branche km_satz ne porte pas de Verbrauch : aucune tolérance", () => {
+    const f = fahrtKosten({ distanzKm: 50, fahrten: 2,
+      regeln: { fahrtRegel: "km_satz", kmSatzEuro: 0.3, wegToleranzProzent: 5 } });
+    expect(f.betrag).toBe(60); // 200 km × 0,30 €
+    expect(f.formel).not.toMatch(/Weg-Toleranz/);
+  });
+  it("la lecture des Regeln Unterkunft INJECTE la règle Kraftstoff (une seule valeur)", async () => {
+    expect((await unterkunftEntscheidungRegelnRepository.lesen()).wegToleranzProzent).toBe(WEG_TOLERANZ_STANDARD);
+    await kraftstoffRepository.wegToleranzSpeichern({ wegToleranzProzent: 12, rolle: "kraftstoff" });
+    expect((await unterkunftEntscheidungRegelnRepository.lesen()).wegToleranzProzent).toBe(12);
+  });
+  it("la tolérance ne S'ÉCRIT JAMAIS dans le magasin Unterkunft (pas de jumeau)", async () => {
+    await kraftstoffRepository.wegToleranzSpeichern({ wegToleranzProzent: 12, rolle: "kraftstoff" });
+    await unterkunftEntscheidungRegelnRepository.parameterSetzen({ kandidatAbKm: 80 }, "Testperson");
+    const roh = MEM[UNTERKUNFT_ENTSCHEIDUNG_REGELN_KEY];
+    expect(roh.kandidatAbKm).toBe(80);
+    expect("wegToleranzProzent" in roh).toBe(false);
+    // …et la refuser en écriture se NOMME, elle ne se tait pas.
+    await expect(unterkunftEntscheidungRegelnRepository
+      .parameterSetzen({ wegToleranzProzent: 9 }, "Testperson")).rejects.toThrow(/Kraftstoff-Einstellungen/);
+  });
+});
+
+describe("⑦ le miroir SQL (migration écrite, jamais appliquée ici)", () => {
+  const sql = readFileSync(new URL("../../../../supabase/migrations/20261024150000_kraftstoff_weg_toleranz_rpc.sql", import.meta.url), "utf8");
+  it("redéfinit la RPC hors-ligne (create or replace, rejouable)", () => {
+    expect(sql).toMatch(/create or replace function public\.kraftstoff_anfrage_einreichen/);
+  });
+  it("lit la MÊME règle dans le MÊME magasin que le client (state:fuelreq → verbrauchRegeln)", () => {
+    expect(sql).toMatch(/app_state where key = 'state:fuelreq'/);
+    expect(sql).toMatch(/\{verbrauchRegeln,wegToleranzProzent\}/);
+  });
+  it("même défaut que wegToleranzWert : absente/négative → 5 ; 0 réglé = 0 voulu", () => {
+    expect(sql).toMatch(/v_weg_toleranz is null or v_weg_toleranz < 0/);
+    expect(sql).toMatch(/v_weg_toleranz := 5/);
+  });
+  it("la formule du serveur devient celle du client : km × (1 + t/100) × Verbrauch/100 × Preis", () => {
+    expect(sql).toMatch(/round\(v_km \* \(1 \+ v_weg_toleranz \/ 100\) \* v_verbrauch \/ 100 \* v_preis, 2\)/);
   });
 });

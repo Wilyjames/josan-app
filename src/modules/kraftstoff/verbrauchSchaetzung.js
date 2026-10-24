@@ -35,7 +35,7 @@ import { dayDate, berlinTag } from "../../lib/dates.js";
 import { clean, gleicherName, euro } from "../../lib/format.js";
 import { planungsDistanz, MATRIX_ART, DISTANZ_GRUND } from "../einsatzsteuerung/logic.js";
 import { maUnterkunftAm } from "../unterkunft/logic.js";
-import { istGenehmigt, betragDerAnfrage, schichtKoordinaten, schichtWaehlbar } from "./logic.js";
+import { istGenehmigt, betragDerAnfrage, schichtKoordinaten, schichtWaehlbar, betragVorschlag } from "./logic.js";
 
 /** D ou vient la consommation d une estimation. `keine` : rien ne la dit. */
 export const VERBRAUCH_QUELLE = Object.freeze({ FAHRZEUG: "fahrzeug", FLOTTE: "flotte", KEINE: "keine" });
@@ -176,8 +176,15 @@ export function planFahrten({ week, mitarbeiter = [], unterkuenfte = null } = {}
 }
 
 /** Un trajet chiffre : km aller et retour, litres, euros. Ce qui manque
- *  reste `null` AVEC son motif. */
-export function fahrtSchaetzen(fahrt, { matrix = {}, verbrauch = null, preisEurL = null } = {}) {
+ *  reste `null` AVEC son motif.
+ *
+ *  ORDRE DE WILFRID (24.10, suite) : la Weg-Toleranz du Vorschlag s'applique
+ *  AUSSI à l'estimation — même fabricant (`betragVorschlag`), même règle lue
+ *  (`verbrauchRegeln().wegToleranzProzent`, portée par l'appelant), jamais un
+ *  second chiffre. Ainsi l'écart mesuré par l'alarme (ausgezahlt ↔ Schätzung)
+ *  redevient ce qu'il était à tolérance égale. Les LITRES restent physiques
+ *  (km réels × l/100) : la tolérance majore l'argent du trajet, pas le moteur. */
+export function fahrtSchaetzen(fahrt, { matrix = {}, verbrauch = null, preisEurL = null, wegToleranzProzent = 0 } = {}) {
   const d = planungsDistanz(matrix, { art: MATRIX_ART.MA_BAU, von: fahrt && fahrt.von, nach: fahrt && fahrt.nach });
   if (d.km == null) {
     const grund = d.grund === DISTANZ_GRUND.ADRESSE_FEHLT || !clean(fahrt && fahrt.von) || !clean(fahrt && fahrt.nach)
@@ -188,7 +195,7 @@ export function fahrtSchaetzen(fahrt, { matrix = {}, verbrauch = null, preisEurL
   const l100 = verbrauch && verbrauch.l100;
   if (!(l100 > 0)) return { ...fahrt, km, liter: null, eur: null, grund: SCHAETZ_WORT.keinVerbrauch };
   const liter = r2(km * l100 / 100);
-  const eur = preisEurL > 0 ? r2(liter * preisEurL) : null;
+  const eur = preisEurL > 0 ? betragVorschlag(km, l100, preisEurL, wegToleranzProzent) : null;
   return { ...fahrt, km, liter, eur, grund: eur == null ? SCHAETZ_WORT.preisFehlt : "" };
 }
 
@@ -238,7 +245,10 @@ export function wochenTage(week) {
  *  complete : un reste calcule sur une moitie de semaine mentirait.
  */
 export function wochenVerbrauch({ week, mitarbeiter = [], unterkuenfte = null, matrix = {},
-  fahrzeuge = [], preisEurL = null, anfragen = [], schwelleProzent = VERBRAUCH_SCHWELLE_STANDARD } = {}) {
+  fahrzeuge = [], preisEurL = null, anfragen = [], schwelleProzent = VERBRAUCH_SCHWELLE_STANDARD,
+  // Ordre du 24.10 : la Weg-Toleranz de la règle Kraftstoff, portée par
+  // l'appelant (ce fichier est PUR — il ne lit aucun magasin). 0 = hier.
+  wegToleranzProzent = 0 } = {}) {
   const tage = wochenTage(week);
   const weekTag = week ? week.tag : null;
   const schwelle = +schwelleProzent > 0 ? +schwelleProzent : VERBRAUCH_SCHWELLE_STANDARD;
@@ -273,7 +283,7 @@ export function wochenVerbrauch({ week, mitarbeiter = [], unterkuenfte = null, m
 
   const zeilen = [...jeMa.values()].map((z) => {
     const verbrauch = verbrauchDesMitarbeiters(fahrzeuge, z.maId);
-    const fahrten = z.fahrten.map((f) => fahrtSchaetzen(f, { matrix, verbrauch, preisEurL }));
+    const fahrten = z.fahrten.map((f) => fahrtSchaetzen(f, { matrix, verbrauch, preisEurL, wegToleranzProzent }));
     const tagZeilen = tage.map((iso) => {
       const fs = fahrten.filter((f) => f.datumIso === iso);
       const offen = fs.filter((f) => f.eur == null).length;
@@ -322,7 +332,7 @@ export function wochenVerbrauch({ week, mitarbeiter = [], unterkuenfte = null, m
       ausserhalb, fahrten,
     };
   }).sort((a, b) => (b.ueberSchwelle - a.ueberSchwelle) || String(a.name).localeCompare(String(b.name), "de"));
-  return { weekTag, tage, schwelle, zeilen };
+  return { weekTag, tage, schwelle, wegToleranzProzent: +wegToleranzProzent > 0 ? +wegToleranzProzent : 0, zeilen };
 }
 
 // ------------------------------------------------------------
