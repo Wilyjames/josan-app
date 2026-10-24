@@ -97,10 +97,12 @@ describe("T7 · la 🏠 posée se voit sur le plan (ordre de Wilfrid, 23.10)", (
     expect(ZELLE, "cellule 🏠 introuvable").not.toBe("");
     // La signature figée par n149 reste intacte.
     expect(ZELLE).toMatch(/const stufe=nmw\?hausStufeVon\(nmw,uh,b\.addr,title\):null;/);
-    // La classe d'état est sur la liste (JosanWahl inchangé : className passe à l'enveloppe).
-    expect(ZELLE).toMatch(/const ua=ukPlanAnzeige\(stufe,uh\);return\(<><JosanWahl className=\{"k2-in cell k2-in-uk"\+\(ua\.klasse\?" "\+ua\.klasse:""\)\}/);
+    // RE-VISEE 24.10 (ordre de Wilfrid, capture) : le menu de choix manuel quitte la colonne —
+    // la classe d'état vit sur un <span> en lecture, même calcul ukPlanAnzeige.
+    expect(ZELLE).toMatch(/const ua=ukPlanAnzeige\(stufe,uh\);return\(<><span className=\{"k2-in cell k2-in-uk"\+\(ua\.klasse\?" "\+ua\.klasse:""\)\}/);
+    expect(ZELLE).not.toMatch(/<JosanWahl/); // le menu ne revient pas
     // La puce : 🏠 <nom court> ou « Unterkunft fehlt », colorée par stufe.
-    expect(ZELLE).toMatch(/<\/JosanWahl>\{ua\.chip&&<span className=\{"wchip uk-chip "\+ua\.chip\.ton\} title=\{ua\.chip\.title\}>\{ua\.chip\.text\}<\/span>\}<\/>\);\}\)\(\)\}/);
+    expect(ZELLE).toMatch(/\{ua\.chip&&<span className=\{"wchip uk-chip "\+ua\.chip\.ton\} title=\{ua\.chip\.title\}>\{ua\.chip\.text\}<\/span>\}<\/>\);\}\)\(\)\}/);
     // Les classes neuves existent dans la feuille (design.klassen-existieren).
     for (const k of ["uk-chip", "wm-uk", "wm-zusatz"]) expect(STYLES, "." + k).toMatch(new RegExp("\\." + k + "[.{ ,]"));
     for (const ton of ["ok", "warn", "gefahr"]) {
