@@ -1891,7 +1891,9 @@ la chaîne rejouée après les prélèvements en a éteint un troisième. Elle a
 explicitement que je le lui rappelle : *« une règle qu'on note n'est pas une règle qu'on
 tient, et un tiers qui la rappelle vaut mieux qu'une note qu'on relit soi-même. »*
 
-**② À MOI, À TÊTE REPOSÉE — `m4-rejeu`.** Table de présomptions qui attend un échec sur
+**② ~~À MOI, À TÊTE REPOSÉE — `m4-rejeu`~~ — FAIT le 24.10 au soir, `a68536ece` (Wilfrid : « m4-rejeu maintenant »). Voir le battement 21.**
+
+**②bis (ancien libellé, conservé) — `m4-rejeu`.** Table de présomptions qui attend un échec sur
 `materialRepository.qrEinzelKategorieSetzen#DOUBLE CLICK`, alors que le registre du Gate Sweep
 le donne **vert avec sa preuve** (la fiche et la garde ont été posées, la présomption n'a pas
 suivi). **Non réparable par un banc : il faut écrire dans la table**, avec la mesure du
@@ -2050,3 +2052,94 @@ de corbeille de Wilfrid du 22.10, rendue morte le 23.10 à 12:54 par une ligne q
 SIM5 a insérée au-dessus et qui finit par `continue`. Prouvée morte par mutation (`W3` : un
 `throw` dedans, 56/56 inchangés). **Chemin d'écriture en production : ne se glisse pas dans un
 train de dix-neuf fichiers.**
+
+---
+
+# BATTEMENT 21 — `m4-rejeu` : LE BANC DISAIT LUI-MÊME QUOI FAIRE
+
+**LIVRÉ** : `m4-presomption-perimee` → **`a68536ece`**, assis sur `404554663` (la tête posée).
+Un fichier, **3 lignes sur 3**. `m4-rejeu-des-presumes` **17/17**, `m4-avis-les-six` **1/1**.
+**Plus un seul rouge sur le train 11, de quelque origine que ce soit.**
+
+## LA RÉPONSE ÉTAIT DANS L'EN-TÊTE DU BANC, ÉCRITE D'AVANCE
+
+> *« il tombera le jour où la maison ferme l'une de ces portes — c'est alors qu'il faudra LE
+> RELIRE »* · *« la file devra alors être relue, PAS LE BANC RAFISTOLÉ »*
+
+**LOI ㉒ — UN BANC BIEN ÉCRIT DIT LUI-MÊME CE QU'IL FAUT FAIRE QUAND IL TOMBE : on lit son
+en-tête avant de chercher quoi corriger.** Celui-ci avait prévu son propre rouge, nommé le
+remède, et interdit le rafistolage. Le banc n'est pas touché d'un octet.
+
+## CE QUI AVAIT FERMÉ LA PORTE : `a821eae53`, LE MÊME JOUR À 13H05
+
+Le lot GS① rejeu-garde — « la clef de l'émetteur sur les six portes du groupe qui ne l'avaient
+pas ». La garde est à `material/repository.js:1776` : elle relit le journal privé de la porte
+(`S.audit`) et rend la valeur posée sans réécrire quand le même `clientRequestId` y figure
+déjà. **La présomption datait du 15.10 : neuf jours, et la porte s'est fermée ce matin.**
+
+## ⚠ IL Y AVAIT DEUX CAUSES, PAS UNE — ET C'EST LE SEUL ENDROIT QUI DEMANDAIT DU TRAVAIL
+
+**Le banc s'arrête au premier `expect` qui tombe** : il ne nommait que `DOUBLE CLICK`, et la
+seconde famille du même geste restait **non mesurée**. Réparer sur ce seul nom aurait reconduit
+exactement la faute que ce banc existe pour punir.
+
+Mesuré **par le banc lui-même** — assertions neutralisées, *mesure* intacte, sortie
+`M4_REJEU_SORTIE` —, puis banc rendu à l'octet (md5 `589d74ec`) :
+
+| famille | verdict | motif | écart |
+|---|---|---|---|
+| DOUBLE CLICK | **PASS** | « deux appels en vol, une écriture » | [] |
+| IDEMPOTENCE | **PASS** | « rejoué, rien ne double » | [] |
+| NOTIFICATION | PASS | N0 : aucun avis ne part | [] |
+
+Et **assertions neutralisées, 17/17** : aucun autre cas ne diverge. **La question « y en a-t-il
+d'autres, cachées derrière le premier échec ? » est tranchée, pas supposée.**
+
+**LOI ㉓ — POUR MESURER DERRIÈRE UNE ASSERTION QUI COUPE, ON NEUTRALISE L'ASSERTION, JAMAIS LA
+MESURE.** L'instrument reste le juge ; seule sa bouche se tait. C'est ce qui évite de bâtir une
+sonde plus grossière que lui — la faute de la soirée.
+
+## ÉCRIT DANS LE VOCABULAIRE DU FICHIER, PAS DANS LE MIEN
+
+`RÉPARÉ` existait depuis le 18.10 avec **34 précédents** et une définition dans l'en-tête. Les
+deux lignes suivent cette forme, plus `repariert` qui dit *quoi et quand* comme l'en-tête
+l'exige. **La cause se classe, elle ne se supprime pas** — la retirer en ferait une orpheline,
+leçon que ce fichier portait déjà deux fois. Compteurs que le banc affirme (l.145-157),
+**recomptés après coup et non déduits** : `confirmees` 10 → **8**, `reparees` 34 → **36**.
+
+**TÉMOIN, EN MIROIR** : on neutralise la garde de 13h05 →
+`avant : expected 'PASS' to be 'FAIL'` · `après : expected 'FAIL' to be 'PASS'`, 1 failed | 16
+passed. **Les deux messages sont le miroir l'un de l'autre : la ligne est verte PARCE QUE la
+garde existe, pas parce qu'on l'a écrite verte.** Source restaurée md5 `0a9c00a7`.
+
+## ⚠ CE QUI NOUS AVAIT FAIT LIRE DE TRAVERS — ET QUI RESTE À RÉGÉNÉRER
+
+**`src/diagnose/gate-sweep.json` disait LES DEUX À LA FOIS sur ces deux contrôles** : son
+`stand` à `gruen` **avec sa preuve** (l.1776, l.1788) — ce que la pose avait lu — **et** son
+sous-objet `banc` portant encore `"stand":"FAIL"` avec la preuve de la course du **15.10**.
+Seul le `stand` était à jour. La conclusion de la pose (« le code tient, la table de m4 est
+périmée ») était juste, **tirée de la moitié du registre qui l'était aussi.**
+
+**LOI ㉔ — UN REGISTRE QUI PORTE À LA FOIS L'ÉTAT DU CODE ET LE VERDICT D'UNE COURSE PASSÉE
+PEUT ÊTRE À JOUR ET PÉRIMÉ DANS LE MÊME OBJET : on dit toujours DE QUEL CHAMP on parle.**
+Artefact généré → **pas touché**, se refait par son outil. À régénérer au prochain train.
+
+Et `FILE-DES-DEFAUTS.md` l.588 — « 55 CONFIRMÉES, 0 INFIRMÉE **(15.10.2026)** » — porte sa
+date, divergeait **déjà** avant ce commit, et **aucun banc ne l'affirme** (vérifié). Le
+corriger réécrirait l'histoire au lieu de la classer. **Laissé tel quel, délibérément.**
+
+## ET UNE MALADRESSE DE MA MAIN, CORRIGÉE AVANT LE COMMIT
+
+Ma première passe a réécrit les trois lignes avec des **espaces après les deux-points**, là où
+le fichier est compact. Trois lignes de bruit gratuit. Refait avec
+`separators=(",", ":")`. **LOI ㉕ — quand on réécrit une ligne d'un fichier de données, on
+réécrit dans SA mise en forme : un diff ne doit porter que ce qu'on a voulu changer.**
+Vérifié après coup, champ par champ : le diff ne porte que `rejeu`, `etat`, `ecart`,
+`confirmees`, `reparees` et le `repariert` ajouté. Rien d'autre.
+
+## RESTE OUVERT
+
+**Le lot de la l.1424** (`storage.js`) : le geste de corbeille de Wilfrid du 22.10, rendu mort
+le 23.10 à 12h54, prouvé mort par mutation. Chemin d'écriture en production → se pose seul.
+Plus : les 3 entrées de menu de `PROFILE-LAUF-4.json` (aucun générateur), le cycle d'import
+`storage.js` ↔ `verlauf.js`, et la régénération de `gate-sweep.json`.
