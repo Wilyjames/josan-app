@@ -144,8 +144,43 @@ par ce lot.
   (×2), `v10-register`, `audit.kraftstoff.geld`, `urlaubkonto-register`,
   plus le mien → **152 verts, 0 rouge**.
 * **Suite complète** : lancée sur demande expresse de l'utilisateur (elle
-  n'était pas dans mon étape), branche par branche. Résultat à suivre dans ce
-  fichier.
+  n'était pas dans mon étape), une fois par branche, en entier.
+
+  | | `t10-geld-meldung` | `t10-lnw-grid-banc` |
+  |---|---|---|
+  | Fichiers | 18 échoués / 2908 passés / 1 ignoré (2927) | 18 échoués / 2908 passés / 1 ignoré (2927) |
+  | Tests | 74 échoués / 37827 passés / 10 ignorés (37911) | 74 échoués / 37823 passés / 10 ignorés (37907) |
+
+  **Les deux séries d'échecs sont IDENTIQUES** : mêmes 18 fichiers, même
+  nombre d'échecs par fichier, 74 en tout. `diff` des deux listes ne rend
+  rien. Les 4 tests d'écart au total viennent uniquement des deux bancs
+  neufs — 8 tests pour #10, 4 pour #15, sur une base commune de 37903.
+
+  **Les 18 fichiers échoués sont tous dans `src/__tests__/lauf4/` et AUCUN
+  n'est de mes lots.** Cause unique et mesurée : ces bancs s'ancrent à des
+  commits de la ligne LAUF 4 et lisent un fichier *tel qu'il était* à ce
+  commit — commits que l'historique de ces branches ne porte pas.
+  `git cat-file -t` : `e8854f83e`, `cb9541f81`, `a828140a8`, `ab3ce97d6`,
+  `c9a0a2310` → tous « Not a valid object name ». D'où les 74 messages du
+  type « la feuille d'avant est introuvable à « <sha> » » et un
+  « Command failed: git show c9a0a2310:… ». Ils échouent par manque
+  d'historique, pas par défaut de code, et échoueraient de même sur
+  `09aa18e9` nu.
+
+  Deux arguments de structure referment la question : `t10-lnw-grid-banc`
+  est la base **plus un seul fichier de banc neuf** (88+/0−), donc tout échec
+  hors de ce fichier est antérieur par construction ; et `t10-geld-meldung`
+  ne touche que `excel.js`, `App.jsx`, `i18n.auto.js` et un banc, qu'aucun
+  fichier de `lauf4/` ne lit.
+
+* **Arbre rendu propre.** La suite réécrit quatre fichiers au passage
+  (`docs/AUTOPILOT/REPRISE-2026-10-01/mesures/k3-datencenter-messung.json`,
+  `docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md`,
+  `docs/AUTOPILOT/VT10F/WELT-DUMP.json`, `src/diagnose/flex-zeilen.json`),
+  par `src/__tests__/vt10f/welt/_semis-export.test.js` et
+  `src/__tests__/flex-zeilen.sweep.test.js`. Ce sont exactement les artefacts
+  fabriqués que la règle interdit de commiter : ils ont été **restaurés**
+  (`git restore`), pas commités. `git status` propre sur les deux branches.
 * Aucun artefact fabriqué commité ; pas de `font-weight:900` littéral ni de
   couleur en dur (vérifié sur le diff) ; `v2-socle` et la production jamais
   touchées.
