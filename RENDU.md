@@ -5,7 +5,10 @@
 Branche **`t11-decisions`** · base **`fonte-deux-lignees` `5ab6564b2`** (le lot teamleiter
 y est déjà absorbé) · **TÊTE = le commit qui porte ce RENDU**, le quatrième.
 
-**LES QUATRE POSTES SONT COUVERTS.** Trois commits de code, poussés au fur et à mesure :
+**LES QUATRE POSTES SONT COUVERTS**, et un **CINQUIÈME** s'est ajouté en cours de route :
+Wilfrid a renversé la décision Q3 par un second ordre du même jour (« on a changé de
+team leader… donc maintenant, inclut le Lohn »). Quatre commits de code, poussés au fur
+et à mesure :
 
 | Poste | Commit | État |
 |---|---|---|
@@ -13,6 +16,7 @@ y est déjà absorbé) · **TÊTE = le commit qui porte ce RENDU**, le quatrièm
 | ② Q3 — exception « écart de paie » | `e4ca7822d` | **FAIT**, mesuré — et **une divergence trouvée**, non corrigée, portée ci-dessous |
 | ③ Vocabulaire « Unterkunft-EL-Marke » | `f5bb101b5` | **FAIT**, les occurrences divergeaient |
 | ④ Wortlaut #18 | ce document | **INTROUVABLE** — fouille exhaustive livrée, 4 candidats proches, oui/non attendu |
+| ⑤ **Q3 RE-VISÉE** — « inclut le Lohn » | `800273a81` | **FAIT**, mesuré — un **défaut réel** trouvé rouge puis corrigé, et **deux rouges d'artefact de pose** chiffrés pour la coordination |
 
 **BANC NOMMÉ, NEUF : `src/__tests__/sim5-t11-decisions.test.js` — 19 clauses, 19 vertes.**
 Il porte les quatre chapitres ① Q1 · ② la conséquence dérivée · ③ Q3 · ④ la divergence.
@@ -139,6 +143,11 @@ Lui écrire une **seconde** liste « Lohn-Ausnahme » serait exactement la faute
 `roles.js` nomme au § 14.2 — « deux listes de droits finissent toujours par diverger ».
 Le banc pose donc les **deux bords** de l'exception, pour qu'elle ne s'élargisse ni ne se
 referme sans qu'on le voie.
+
+> **⚠ LE BORD « LECTURE » A ÉTÉ RENVERSÉ LE MÊME JOUR**, par le second ordre de Wilfrid
+> (« inclut le Lohn ») : le Teamleiter **LIT** désormais la paie. Le chapitre ⑤ tient cette
+> mesure. Ce qui suit est l'état **au moment de Q3** ; le barrage d'**ÉCRITURE**, lui, n'a
+> pas bougé d'un nom depuis.
 
 ### BORD FERMÉ — le Lohn généraliste, ni écrit ni lu (mesuré, inchangé)
 
@@ -303,6 +312,7 @@ utile de cette fouille — il n'y a rien à retrouver *ici*, il n'y a qu'un mot 
 | **« 18 points » / « 18 Punkte » / « Punkt 18 » / « point 18 »** | tout `docs/` | **zéro** |
 | **l'historique git, toutes branches** | `git log --all -S'#18'` | les **seuls** commits qui portent `#18` sont `93ead8cc4` (l'inventaire) et `dbfd462e7` (l'ordre de d2) ; le reste est faux positif (`A#17/#18` de BUGS-947, `nr 18`, `A17+A18`) |
 | **l'historique git, la chaîne exacte** | `git log --all -S'Wortlaut #18'` | **UN SEUL commit dans toute la mémoire du dépôt : `dbfd462e7`** — l'ordre de d2 lui-même. La chaîne n'est jamais entrée autrement |
+| **l'historique git, les six autres tournures** | `git log --all -S` sur `wortlaut-18`, `Wortlaut 18 `, `18 points`, `18 Punkte`, `Punkt 18`, `point 18` (passe de fond, terminée après la première livraison) | **`wortlaut-18` : ZÉRO commit, jamais, sur aucune branche.** Les autres ne rendent que mon propre RENDU et des faux positifs (`Wortlaut 18.07`, la « dette du Wortlaut 18 → 9 », `A17+A18`) |
 | **les 426 têtes de branches distantes** | `git grep` de `Wortlaut #18`, `wortlaut-18`, `Wortlaut 18 ` sur **toutes** les têtes | **deux** fichiers seulement : `ORDRES-D2.md` (l'ordre) et `docs/AUTOPILOT/PHASE-P/RAPPORT-P5-30-09.md:119` **sur 55 têtes** — et là c'est un **COMPTE**, pas un identifiant : « **dette du Wortlaut 18 → 9** », la dette de couverture qui passe de 18 à 9. Je le nomme pour que personne ne le prenne pour le #18 |
 | **`docs/TEST-ULTIME/WORTLAUT-COVERAGE.md`** (le registre de couverture) | relevé de **tous** les identifiants `**Wortlaut N**` qu'il porte | la maison identifie un Wortlaut soit par **DATE**, soit par **NUMÉRO** : `17.07`, `18.07`, `22`, `24.07`, `40`, `124`, `155`, `160`, `161`. **Aucun « Wortlaut 18 » numéroté** |
 
@@ -357,13 +367,130 @@ règle contre laquelle le mesurer.
 
 ---
 
+## ⑤ Q3 RE-VISÉE — « INCLUT LE LOHN », EN LECTURE SEULE
+
+**L'ORDRE, le second du jour sur ce profil :** « oui, mais sauf qu'on a changé de team
+leader. celui qui… donc maintenant, inclut le Lohn ». Il renverse le bord **LECTURE** de
+la décision Q3 du matin (« pour le Teamleiter le Lohn n'est ni écrit ni lu ») — et lui seul.
+
+**L'ÉTENDUE a été tranchée avant d'écrire une ligne**, parce que « inclut le Lohn » a
+trois lectures qui ne touchent pas les mêmes fichiers, et qu'il s'agit de données
+salariales. Deux faits mesurés ont cadré le choix, et ils sont dans le RENDU parce qu'ils
+resserviront :
+
+* **l'écriture était déjà paramétrable sans code** — le lot T10 (③) a rendu la case du
+  Teamleiter décochable ; **la lecture ne l'est pas** : `ansichtenVon` lit `DISPO_ALLOW`
+  en dur (`roles.js:570`), sans surcharge. Cocher l'écriture sans ouvrir les vues aurait
+  donné des **écrans vides** ;
+* **les droits sont au PROFIL, pas à la personne.** Le changement de titulaire est le
+  **motif** de l'ordre, pas sa **portée** : ce qui s'ouvre s'ouvre à tout futur Teamleiter.
+  C'est mesuré au banc ⑤, pas supposé.
+
+**CE QUI EST OUVERT, CE QUI RESTE FERMÉ — bord par bord**
+
+| | Mesure | avant → après |
+|---|---|---|
+| vues de la paie, en **LECTURE** | `lohnauto`, `lohnmonat`, `lohn` entrent dans `DISPO_ALLOW.teamleiter` (`roles.js:269`) | fermées → **ouvertes** |
+| les **taux horaires** | `loehne` reste **dehors** ; `darfLohnsaetze("teamleiter")` | `false` → **`false`** |
+| les 5 domaines d'**écriture** (`lohn`, `lohn_abzuege`, `lohn_export`, `abschluss`, `buero`) | aucun ne le nomme | fermés → **fermés** |
+| `abrechnen` / libérer une Ist-Zeit | `ABRECHNUNG_ROLLEN`, `IST_FREIGABE_ROLLEN` | refusés → **refusés** |
+| nombre de vues | `DISPO_ALLOW.teamleiter` | **36 → 39**, aucune vue ne sort |
+| les autres profils | `lohn` 23, `einsatzleiter` 36 | **inchangés** |
+
+**UNE LIGNE DE CODE**, `roles.js:269`. L'ordre des trois vues est **celui du profil `lohn`
+lui-même** (`roles.js:354`) — deux listes ne nomment pas les mêmes écrans dans deux ordres
+différents — et elles se posent **après `durchfuehrung`**, l'écran où les trois regards du
+Wortlaut 222 se retrouvaient déjà : la chaîne se lit désormais en entier, du Befund au
+Lohn-Monat.
+
+### ⚠ UN DÉFAUT RÉEL CRÉÉ PAR L'ORDRE — trouvé ROUGE, puis corrigé
+
+Le Teamleiter est **le premier profil de la maison à lire la paie sans pouvoir la
+traiter**. Le Prüfassistent lui offrait donc **deux boutons morts** : les règles
+`vertrag_ueberschritten` et `zulage_falsch` (`lohn/pruefassistent.js:353` et `:362`)
+mènent à `loehne`, qu'il n'a pas. Le banc `pruefassistent.erreichbar` (clause ②) l'a dit
+en rouge avant toute correction :
+
+```
+morts = ["teamleiter · vertrag_ueberschritten → loehne",
+         "teamleiter · zulage_falsch → loehne"]
+```
+
+**LA CORRECTION, AU PLUS ÉTROIT :** un prédicat **pur**, `zielErreichbar(ziel, drole)`
+(`lohn/pruefassistent.js`), que le panneau lit pour rendre le constat **en texte** au lieu
+d'un bouton. **La doctrine du fichier n'est pas touchée** — « la destination appartient à
+la RÈGLE, pas à l'écran » (`pruefassistent.js:203-204`) : la règle **garde** son `ziel`, et
+c'est l'écran qui n'offre rien qu'il sache refusé (la doctrine X05). Hors session le
+prédicat **se tait**, comme `torWache` : aucun écran existant ne perd un clic. Trois
+fichiers, trois touches (`pruefassistent.js` +1 fonction, `PruefassistentPanel.jsx` +1
+prop et 2 conditions, `LohnBereich.jsx` +1 prop).
+
+**LES DEUX AUTRES SORTIES, MESURÉES ET ÉCARTÉES — pour que personne ne les re-essaie :**
+
+* **ouvrir `loehne`** au Teamleiter contredirait l'étendue tranchée de l'ordre ;
+* **le mettre dans `NUR_SUIVI_ROLLEN`** (`lohn/rechte.js:91` — la liste écrite *pour
+  exactement ce problème*, et qui porte déjà `qm` pour le même motif : « il lit la paie
+  pour SIGNALER ce qui manque et non pour la traiter ») lui **retirerait le segment
+  « Lohn-Monat »** (`LohnBereich.jsx:2652`), c'est-à-dire ce que l'ordre vient de lui
+  donner. La liste reste donc telle quelle.
+
+### UNE LATENCE QUI PREND FIN — et le mur tient
+
+Le banc X05 posait un fait : « sous la matrice standard, `lohn` n'a **PAS** de mur — le
+trou de `KlaerungTab` est **LATENT** ». Il l'était parce que **tout** profil voyant la vue
+`lohn` écrivait aussi le domaine `lohn`. Ce n'est plus vrai : le Teamleiter est le premier
+lecteur sans écriture **sous la matrice standard**, et le cas cesse d'être hypothétique.
+
+**MESURE, sans aucune surcharge posée :** `torWache("lohn")("anlegen")` **refuse** le
+Teamleiter, et le motif **nomme** le profil (`DROLE_LABEL.teamleiter`). **Le mur posé par
+le lot X05 tient** — la latence finit sans rien ouvrir.
+
+### Les douze clauses re-visées 1:1
+
+| Fichier | Ce qui a été re-visé |
+|---|---|
+| `src/__tests__/sim5-teamleiter-nur-lesen.test.js` | les **39** vues, les vues de la paie (3 ouvertes / `loehne` fermée), les tailles (`teamleiter: 36 → 39`), l'en-tête ② et le titre de ⑶ |
+| `src/__tests__/sim5-t11-decisions.test.js` | ①, ③ et ④ renvoient désormais au chapitre ⑤ ; **chapitre ⑤ neuf (5 clauses)** |
+| `src/modules/lohn/__tests__/agenten-axe-r01-…-leben-der-akte.test.js` | `voitLohnMonat` : `+ teamleiter`, avec les deux bornes |
+| `src/modules/lohn/__tests__/pruefassistent.erreichbar.test.js` | ② devient « **aucun clic MORT n'est OFFERT** » ; **② bis** nomme le cas |
+| `src/modules/lohn/__tests__/sim5-x05-lohn-dateien-…test.jsx` | ⓪c : la latence est finie, et le mur est mesuré |
+| `src/modules/abschluss/__tests__/agenten-szenario-s79-….test.jsx` | les deux vues du Lohn s'ouvrent ; la porte de `abschluss` reste adossée à `monat` |
+| `src/lib/__tests__/qm1-das-fuenfzehnte-profil.test.js` | `teamleiter: 33 → 36` |
+| `src/lib/__tests__/agenten-bau7-die-matrix-gewinnt-zwei-bereiche.test.js` | `AVANT.material` (Q1) + la liste des ajouts du Teamleiter |
+| `src/lib/__tests__/agenten-bauB-lohn-bereiche-in-der-matrix.test.js` | `AVANT.material` (Q1) + l'écran du Lohn (`+ teamleiter`, avec ses deux bornes) |
+| `src/__tests__/agenten-rollen-lohnsaetze-am-netz.test.js` | le **SUIVI** prend le teamleiter ; les **TAUX** ne bougent pas d'un nom |
+| `src/__tests__/agenten-rollen-geerbte-rolle.test.js` | `plan`/`teamleiter` → `false` — **rouge HÉRITÉ** du hotfix du 24.10, resté ouvert sur ma base (contre-épreuve faite) |
+
+**Bancs joués :** les **118 fichiers** qui lisent `ansichtenVon`/`DISPO_ALLOW`
+(**2 540 clauses**) → **2 538 vertes** ; le module `lohn` entier (173 fichiers / **1 896
+clauses**) vert ; `sim5-t11-decisions` **24/24** + `sim5-teamleiter-nur-lesen` **30/30**.
+`eslint` : 0.
+
+### ⚠ DEUX ROUGES QUI RESTENT — et ils ne tiennent qu'à des ARTEFACTS DE POSE
+
+Ce lot n'a **pas le droit** de les commiter (« les artefacts fabriqués — tables
+`LAUF-4/*.json`, `*.kontrolle.json` — naissent à la pose, chez la coordinatrice »). Le
+delta est donc **chiffré ici**, prêt à régénérer :
+
+| Banc rouge | Artefact | Delta exact |
+|---|---|---|
+| `src/__tests__/lauf4/profile.test.js` ② | `docs/AUTOPILOT/VT2609/LAUF-4/PROFILE-LAUF-4.json` | le relevé porte **36** entrées de menu pour `teamleiter` ; **manquent `lohnauto`, `lohnmonat`, `lohn`** |
+| `src/__tests__/lauf4/droits-pass.test.js` | `docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/*.kontrolle.json` | **14 gestes** `teamleiter\|falscher-akteur\|materialRepository.*` attendent « refus » depuis **Q1** et rendent « ok » (2026-11-26 : 5 ; 2026-11-30 : 6 ; et 3 autres) |
+
+**Et un registre généré que j'ai REMIS à son état du socle** : rejouer les bancs réécrit
+`src/diagnose/seiten-abdeckung.json` (horodatages, comptes recalculés). `git checkout --`
+l'a rendu ; il n'est pas dans mes commits.
+
 ## CE QUI N'A PAS ÉTÉ TOUCHÉ — les interdits, un par un
 
 * **`src/lib/torwache.js:68-93`** — **intouché** : `git diff origin/fonte-deux-lignees -- src/lib/torwache.js` rend **0 ligne**, sur tout le fichier.
 * **`src/legacy/App.jsx`** — **deux remplacements purs de chaîne**, et rien d'autre :
   `git diff --stat` contre la base rend **`1 insertion(+), 1 deletion(-)`** — les deux
   chaînes vivent sur la même ligne (l.10872). Aucune structure, aucune ancre, aucun garde.
-* **`src/lib/roles.js`** — **une seule ligne** (`1 insertion(+), 1 deletion(-)`), la l.930.
+* **`src/lib/roles.js`** — **deux lignes en tout** sur tout le lot : la l.930 (Q1,
+  `material`) et la l.269 (⑤, les trois vues de la paie). Une ligne par décision.
+* **Les registres générés** — `src/diagnose/seiten-abdeckung.json` a été réécrit par un
+  rejeu de bancs et **remis à son état du socle** ; il n'est dans aucun commit.
 * **Aucun artefact fabriqué commité** : pas de `gate-sweep.json`, `LIENS-*`,
   `*.kontrolle.json`, `JOUBAR-*`, `ANKER-*`, ni de `TABLEAU/*`. Les registres qui se
   régénèrent (`WORTLAUT-ABDECKUNG.md`, `WELT-DUMP.json`, `seiten-abdeckung.json`…) sont
@@ -378,7 +505,8 @@ règle contre laquelle le mesurer.
 ## CE QUE LA VÉRIFICATRICE PEUT REJOUER
 
 ```bash
-npx vitest run src/__tests__/sim5-t11-decisions.test.js            # 19/19 — les 4 chapitres
+npx vitest run src/__tests__/sim5-t11-decisions.test.js            # 24/24 — les 5 chapitres
+npx vitest run src/modules/lohn/__tests__                          # 1896/1896 — le Lohn entier
 npx vitest run src/__tests__/sim5-teamleiter-nur-lesen.test.js     # 30/30 — le tableau du lot T10
 npx vitest run src/modules/chat/__tests__                          # 259/259 — le fil dérivé
 npx vitest run src/__tests__/sim5-unterkunft-el-prime.test.js \
