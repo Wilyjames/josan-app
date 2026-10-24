@@ -2682,3 +2682,54 @@ porter les LOIS ㉙ et ㉚ dans `.claude/skills/lauf4-lot`.
 
 **Douze reprises.** La onzième venait d'un usage, la douzième d'un sha que je ne reconnaissais pas
 dans une liste — et elle a fermé, par la mesure, la question même qui avait ouvert la nuit.
+
+---
+
+## Battement 31 — clôture : trois régénérations, un socle, trois lots, zéro recouvrement
+
+POSE a refait la mesure sur TROIS régénérations au lieu de deux, et le résultat est encore plus net :
+
+    socle 71d168f34      684 portes   23.10 16:20   gruen 65   ohne 24   TOTAL 89
+    sa tête 73690aba0    687 portes   24.10 19:24   gruen 67   ohne 22   TOTAL 89
+    train 12 f896dd406   688 portes   24.10 21:01   gruen 67   ohne 22   TOTAL 89
+
+**Trois comptes de portes, trois horodatages, et le total ne bouge jamais d'une cellule.** La colonne
+CODE bouge, la colonne BANC jamais. La tautologie est mesurée trois fois.
+
+**Et il corrige sa propre faute d'ordre :** `f896dd406` n'est pas une greffe, c'est **la BASE** — il
+contient déjà `71d168f34` et sa propre tête. Il l'avait écrit en dernier dans sa liste comme s'il
+restait à fondre. Trouvé parce qu'un sha dans une liste ne me disait rien et que je l'ai passé à
+l'instrument au lieu de le supposer.
+
+**Vérifié de mon côté par un autre chemin que le sien** — le recouvrement de fichiers, que ce clone
+tronqué permet de mesurer là où l'ascendance ne le permet pas (LOI ㉙) :
+
+    f896dd406 touche 25 fichiers
+    dccb1a4d7 : 2 fichiers, recouvrement 0
+    f815045d9 : 2 fichiers, recouvrement 0
+    69f863efd : 2 fichiers, recouvrement 0
+
+Les trois lots se posent sur le train 12 sans toucher un seul de ses 25 fichiers.
+
+### Les douze reprises, rangées par POSE en trois familles — et c'est la bonne clé
+
+**Le mauvais objet (7 fois)** : mauvais arbre, mauvaise date, mauvais signe, mauvaise tête, mauvaise
+profondeur, mauvaise sonde, mauvais artefact du même nom.
+**Le mauvais périmètre (3 fois)** : 67 sans les 22, le banc qui s'arrête au premier échec, les
+`BEWEIS-BANC-*` sans le côté écran.
+**L'instrument muet (2 fois)** : un juge qui dit « non » pour « je ne sais pas », une quittance qui
+sort 0 en imprimant une alarme.
+
+**Les deux premières familles se soignent par un relevé qui imprime son périmètre et son objet — c'est
+`quittance-de-mesure.mjs`. La troisième ne se soigne que par l'usage**, et c'est la seule qu'aucune
+relecture n'aurait trouvée. Aucune des douze n'était une erreur de raisonnement : les deux fenêtres
+savaient chaque fois ce qu'elles voulaient dire.
+
+### Clôture
+
+Base `f896dd406`. Trois lots posés sur `71d168f34`, qu'elle contient : `dccb1a4d7` (quittance, en
+premier car il sert dès la première commande), `f815045d9` (banc de la LOI ㉖, vert sur le socle ET sur
+`f896dd406`), `69f863efd` (juge à trois états). `aafb87e50` barré. Aucun rouge. Un reste à l'arbitrage
+de Wilfrid, que ni POSE ni moi ne poussons : porter les LOIS ㉙ et ㉚ dans `.claude/skills/lauf4-lot`.
+
+Rien ne tourne, aucune veille armée. Fin de la nuit.
