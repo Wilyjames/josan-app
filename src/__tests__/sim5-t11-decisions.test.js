@@ -17,55 +17,83 @@ import {
 import { DISPO_CHAT_BEREICHE, darfDispoChatSchreiben } from "../modules/chat/logic.js";
 
 // ============================================================
-//  ① Q1 — `material` EST RENDU AU TEAMLEITER : UN ORDRE NOMMÉ BAT LA
-//     RÈGLE GÉNÉRALE.
+//  ① Q1 — `material` RESTE EN LECTURE SEULE : L'ORDRE DU 24.10 NOMMAIT
+//     LES DEUX BEREICHE, ET WILFRID L'A CONFIRMÉ.
 //
-//  LE MOTIF, en deux Wortlaute qui se croisent sur deux Bereiche.
-//   · 19.07 (roles.js l.924-927) NOMME le Teamleiter titulaire du geste :
-//     « seul le Material-Manager, avec l'Einsatzleiter, le Chef et LE
-//     TEAMLEITER, peut changer le matériel ; le reste ne fait que lire ».
-//   · 24.10 (hotfix) pose une RÈGLE GÉNÉRALE (« tout ce qui n'est pas de son
-//     travail il doit lire uniquement ») et NOMME un seul Bereich en propre :
-//     « par exemple le Einsatztabelle il peut voir sans écrire ».
-//  Donc : `material` revient (ordre nommé contre règle générale — la doctrine
-//  déjà appliquée le 24.10 à `durchfuehrung`/`zeitbefund` par la clause 226 et
-//  à `antraege` par la décision S30), et `plan` reste retiré (là, l'ordre
-//  nommé joue dans l'AUTRE sens).
+//  CE QUE CE CHAPITRE EXIGEAIT AVANT, ET POURQUOI IL A CHANGÉ DE VERDICT.
+//  Il mesurait l'inverse : `material` RENDU au Teamleiter, au motif qu'un
+//  ORDRE NOMMÉ bat une règle générale — le Wortlaut du 19.07 (roles.js
+//  l.924-927) le NOMME titulaire du geste (« seul le Material-Manager, avec
+//  l'Einsatzleiter, le Chef et LE TEAMLEITER, peut changer le matériel »),
+//  tandis que le hotfix du 24.10 posait une RÈGLE GÉNÉRALE (« tout ce qui
+//  n'est pas de son travail il doit lire uniquement »). La doctrine est réelle
+//  et le 24.10 l'applique lui-même trois fois (`durchfuehrung`, `zeitbefund`
+//  par la clause 226 ; `antraege` par la décision S30).
+//
+//  LA DOCTRINE N'ÉTAIT PAS EN CAUSE — LA PRÉMISSE L'ÉTAIT. Le chapitre tenait
+//  que l'ordre du 24.10 ne nommait QU'UN Bereich en propre (l'Einsatztabelle).
+//  Or la l.930 du MÊME hotfix disait le contraire, mot pour mot : le Material
+//  est « le second exemple que Wilfrid lit à l'écran, GRISÉ À CÔTÉ de
+//  l'Einsatztabelle ». Deux témoins du même ordre, à huit lignes d'intervalle ;
+//  et le commit qui plaidait contre le second l'a écrasé en posant le sien.
+//  La question était donc FACTUELLE, pas doctrinale — aucun banc ne pouvait la
+//  trancher, et l'ordre n'existait nulle part en clair dans le dépôt.
+//
+//  WILFRID A TRANCHÉ, en une ligne : « Le Material aussi : lecture seule. »
+//  La l.930 porte maintenant la confirmation, le motif de la question et son
+//  issue : ça se lit là, et la question ne se repose plus.
+//
+//  LEÇON, et c'est pour ça qu'elle est écrite ici plutôt qu'oubliée : quand on
+//  remplace une ligne de décision, on lit d'abord ce qu'elle disait — elle est
+//  parfois le seul témoin contre nous.
+//
+//  CE QUI RESTE VRAI DE L'ANCIEN CHAPITRE, et qui n'a pas bougé d'un mot : il
+//  garde ses DEUX ÉCRANS (`material`, `matverfolgung`) et il ne perd aucune
+//  vue ; et la case reste PARAMÉTRABLE — ce qui se mesure maintenant dans
+//  l'autre sens, et vaut mieux : un défaut FERMÉ se RECOCHE.
 // ============================================================
-describe("① T11/Q1 — le Teamleiter écrit de nouveau au Material, et toujours pas au Plan", () => {
-  it("la liste du domaine est EXACTEMENT celle du socle d'avant le hotfix", () => {
-    // La restitution est littérale, ordre compris : ce n'est pas une liste
-    // neuve, c'est celle que le 19.07 avait écrite.
+describe("① T11/Q1 — `material` reste en lecture seule : les DEUX Bereiche étaient nommés", () => {
+  it("la liste du domaine est celle du hotfix du 24.10 — le Teamleiter n'y est pas", () => {
+    // VERDICT BASCULÉ. Elle exigeait
+    //   ["master","chefin","teamleiter","einsatzleiter","material"]
+    // — la liste du socle du 19.07, restituée à l'ordre près. Le hotfix du
+    // 24.10 tient, et c'est la l.930 de roles.js qui dit pourquoi.
     expect(MATERIAL_SCHREIBT)
-      .toEqual(["master", "chefin", "teamleiter", "einsatzleiter", "material"]);
+      .toEqual(["master", "chefin", "einsatzleiter", "material"]);
     expect(SCHREIB_BEREICHE.material.standard).toEqual(MATERIAL_SCHREIBT);
     expect(schreibRollen("material")).toEqual(MATERIAL_SCHREIBT);
   });
 
-  it("les DEUX Bereiche ont désormais DEUX réponses — et c'est le fond de la décision", () => {
-    expect(darfSchreiben("material", "teamleiter")).toBe(true);
+  it("les DEUX Bereiche ont la MÊME réponse — c'est le fond de la décision de Wilfrid", () => {
+    // VERDICT BASCULÉ, et c'est exactement le point : elle exigeait DEUX
+    // réponses pour DEUX Bereiche (« material » oui, « plan » non). L'ordre du
+    // 24.10 les nommait tous les deux ; ils répondent donc pareil.
+    expect(darfSchreiben("material", "teamleiter")).toBe(false);
     expect(darfSchreiben("plan", "teamleiter")).toBe(false);
-    // `MATERIAL_SCHREIBT` cesse donc d'être un sur-ensemble de
-    // `DISPO_PLAN_SCHREIBT` : deux ordres nommés les tranchent séparément.
+    // `MATERIAL_SCHREIBT` redevient un SUR-ENSEMBLE de `DISPO_PLAN_SCHREIBT`,
+    // comme la l.930 le dit en toutes lettres : « les deux ont perdu le même
+    // nom ».
     expect(DISPO_PLAN_SCHREIBT).not.toContain("teamleiter");
     expect(DISPO_PLAN_SCHREIBT.every((r) => MATERIAL_SCHREIBT.includes(r))).toBe(true);
-    expect(MATERIAL_SCHREIBT.every((r) => DISPO_PLAN_SCHREIBT.includes(r))).toBe(false);
   });
 
-  it("Q1 ne ferme aucune VUE : il voyait les deux écrans, il les voit encore", () => {
+  it("ET IL NE PERD AUCUNE VUE : il voyait les deux écrans, il les voit encore", () => {
+    // CLAUSE INCHANGÉE — elle tenait le bon bord des deux côtés de la
+    // décision, et c'est la doctrine que Wilfrid a redite trois fois le 24.10 :
+    // « il ne perd aucune vue mais il lit sans pouvoir écrire.. il doit pouvoir
+    // voir pour coordonné ».
     for (const v of ["material", "matverfolgung", "plan"]) {
       expect(ansichtenVon("teamleiter"), v).toContain(v);
     }
-    // 36 au moment de Q1 ; 40 depuis la re-visée Lohn du même jour (chapitre ⑤).
-    // Q1 n'y est pour rien — elle ne touche que la matrice d'écriture.
     expect(DISPO_ALLOW.teamleiter).toHaveLength(40);
   });
 
-  it("PERSONNE D'AUTRE ne gagne ni ne perd ce droit — les quatorze autres profils, domaine `material`", () => {
-    const autres = [...SCHREIB_BEREICHE.material.standard]
-      .filter((r) => r !== "teamleiter").sort();
-    expect(autres).toEqual(["chefin", "einsatzleiter", "master", "material"]);
-    // et le titulaire du métier écrit toujours chez lui
+  it("PERSONNE D'AUTRE ne gagne ni ne perd ce droit — le domaine `material`, profil par profil", () => {
+    // CLAUSE INCHANGÉE dans son intention : le titulaire du métier écrit chez
+    // lui, et aucun profil étranger n'entre. Seul le filtre disparaît, le
+    // Teamleiter n'étant plus dans la liste.
+    expect([...SCHREIB_BEREICHE.material.standard].sort())
+      .toEqual(["chefin", "einsatzleiter", "master", "material"]);
     expect(darfSchreiben("material", "material")).toBe(true);
     for (const fremd of ["lohn", "kraftstoff", "fuhrpark", "verwaltung",
       "statistiker", "lnb", "unterkunft", "projektmanager", "qm",
@@ -74,58 +102,79 @@ describe("① T11/Q1 — le Teamleiter écrit de nouveau au Material, et toujour
     }
   });
 
-  it("la case reste PARAMÉTRABLE — le défaut rendu par Q1 n'est pas un plafond (③ du lot T10)", () => {
-    // La décision Q1 rend un DÉFAUT, elle ne re-protège rien : l'Administrator
-    // peut toujours décocher le Teamleiter de `material`, et le recocher.
+  it("la case reste PARAMÉTRABLE — un défaut FERMÉ se RECOCHE (③ du lot T10)", () => {
+    // VERDICT BASCULÉ, ET LA CLAUSE Y GAGNE. Elle prouvait qu'un défaut OUVERT
+    // se décoche ; elle prouve maintenant qu'un défaut FERMÉ se RECOCHE — ce
+    // qui est le sens utile du volet ③ du lot T10 : l'Administrator n'est pas
+    // enfermé par la décision, dans un sens comme dans l'autre.
     expect(unentziehbar("material")).not.toContain("teamleiter");
-    const sans = schreibRollen("material").filter((r) => r !== "teamleiter");
-    expect(schreibRechteFehler("material", sans)).toBeNull();
-    expect(darfSchreiben("material", "teamleiter", { material: sans })).toBe(false);
-    expect(darfSchreiben("material", "teamleiter", { material: MATERIAL_SCHREIBT })).toBe(true);
+    const avec = [...MATERIAL_SCHREIBT, "teamleiter"];
+    expect(schreibRechteFehler("material", avec)).toBeNull();
+    expect(darfSchreiben("material", "teamleiter", { material: avec })).toBe(true);
+    expect(darfSchreiben("material", "teamleiter", { material: MATERIAL_SCHREIBT })).toBe(false);
   });
 });
 
 // ============================================================
-//  ② LA CONSÉQUENCE DÉRIVÉE DE Q1 — LE FIL DE CHANTIER SE ROUVRE, ET
-//     CE BANC LE MESURE AU LIEU DE LE SUPPOSER.
+//  ② LA CONSÉQUENCE DÉRIVÉE — LE FIL DE CHANTIER RESTE FERMÉ POUR LE
+//     TEAMLEITER, ET C'EST MESURÉ PLUTÔT QUE SUPPOSÉ.
 //
-//  LE LOT T10 L'AVAIT RAPPORTÉE DANS L'AUTRE SENS (RENDU.md § « LES
-//  CONSÉQUENCES RAPPORTÉES » ①) : le fil de chantier de la Disposition s'était
-//  fermé pour le Teamleiter parce que le hotfix lui retirait LES DEUX Bereiche
-//  dont ce droit se déduit. Q1 lui rend `material` ; et `darfDispoChatSchreiben`
-//  (modules/chat/logic.js l.419-423) est une UNION — `DISPO_CHAT_BEREICHE.some`,
-//  l.417 — pas une intersection. UN des deux suffit donc, et le fil SE ROUVRE.
+//  C'EST LA MEILLEURE PRISE DU LOT, et elle survit au renversement de Q1 :
+//  le droit d'écrire au fil de chantier de la Disposition n'est écrit NULLE
+//  PART — il se DÉDUIT. `darfDispoChatSchreiben` (modules/chat/logic.js
+//  l.419-423) est une UNION — `DISPO_CHAT_BEREICHE.some`, l.417 — et non une
+//  intersection. Le lot T10 l'avait rapporté sans le mesurer ; ce chapitre le
+//  mesure, et c'est ce qui rend la question POSABLE.
 //
-//  RIEN N'A ÉTÉ POSÉ POUR LE REFERMER, et le motif est mesuré ici :
+//  LE FAIT, APRÈS LA DÉCISION DE WILFRID : le hotfix du 24.10 lui retire LES
+//  DEUX Bereiche dont ce droit se déduit. Une union de deux faux est fausse :
+//  le fil se ferme pour lui. Or le Wortlaut du fil NOMME TROIS profils — deux
+//  y sont, et ce banc NOMME le troisième, pour que personne n'ait à le
+//  redécouvrir.
+//
+//  RIEN N'A ÉTÉ POSÉ POUR LE ROUVRIR, et les deux motifs sont mesurés ici :
 //   · passer l'union en intersection retirerait son propre fil au profil
 //     `material`, qui n'a PAS `plan` — un profil perdrait un droit ;
 //   · nommer le Teamleiter en exception dans ce fichier serait la seconde
 //     autorité sur la même question que logic.js l.401-407 s'interdit depuis
-//     le n°319, et contre le Wortlaut qui NOMME les trois profils du fil.
+//     le n°319.
+//  Le point est porté à Wilfrid par la coordination, séparément : il se
+//  rouvrirait PAR LA MATRICE, en recochant UN des deux Bereiche — ce que la
+//  dernière clause mesure.
 // ============================================================
 describe("② T11 — le fil de chantier de la Disposition, droit DÉRIVÉ et mesuré", () => {
-  it("le droit se déduit de l'UNION des deux Bereiche, et `material` seul suffit", () => {
+  it("le droit se déduit de l'UNION des deux Bereiche — et il n'en a AUCUN", () => {
+    // VERDICT BASCULÉ : elle exigeait `true`, « `material` seul suffit ». Le
+    // mécanisme mesuré, lui, est le même — c'est bien une union, et c'est
+    // pour ça qu'un seul Bereich recoché la rendrait vraie (dernière clause).
     expect(DISPO_CHAT_BEREICHE).toEqual(["plan", "material"]);
-    expect(darfDispoChatSchreiben("teamleiter")).toBe(true);
-    // ...et il n'a QUE `material` : la preuve que c'est bien une union
-    expect(darfSchreiben("material", "teamleiter")).toBe(true);
+    expect(darfDispoChatSchreiben("teamleiter")).toBe(false);
+    expect(darfSchreiben("material", "teamleiter")).toBe(false);
     expect(darfSchreiben("plan", "teamleiter")).toBe(false);
   });
 
-  it("les trois profils que le Wortlaut nomme au fil y sont, tous les trois", () => {
-    for (const r of ["einsatzleiter", "material", "teamleiter"]) {
+  it("des TROIS profils que le Wortlaut nomme au fil, DEUX y sont — et voici le troisième", () => {
+    // VERDICT BASCULÉ, et la clause dit maintenant la chose utile : le
+    // Wortlaut du fil nomme einsatzleiter, material ET teamleiter ; le
+    // troisième n'y écrit plus depuis le hotfix du 24.10. Ce n'est pas un
+    // défaut à corriger ici — c'est une question pour Wilfrid, et elle est
+    // posable parce que ce banc la NOMME.
+    for (const r of ["einsatzleiter", "material"]) {
       expect(darfDispoChatSchreiben(r), r).toBe(true);
     }
+    expect(darfDispoChatSchreiben("teamleiter"),
+      "le TROISIÈME nom du Wortlaut du fil — porté à Wilfrid").toBe(false);
     // et la Geschäftsführung, qui porte les deux Bereiche
     expect(darfDispoChatSchreiben("chefin")).toBe(true);
     expect(darfDispoChatSchreiben("master")).toBe(true);
   });
 
   it("l'intersection coûterait un droit au profil `material` — la mesure qui ferme la porte à ce choix", () => {
+    // CLAUSE INCHANGÉE : c'est la raison de ne RIEN poser dans chat/logic.js,
+    // et elle vaut dans les deux sens de la décision.
     const intersection = (drole) =>
       DISPO_CHAT_BEREICHE.every((b) => darfSchreiben(b, drole));
     expect(intersection("material")).toBe(false);   // il perdrait SON fil
-    expect(intersection("teamleiter")).toBe(false); // (et le Teamleiter avec)
     expect(darfDispoChatSchreiben("material")).toBe(true);
   });
 
@@ -138,12 +187,17 @@ describe("② T11 — le fil de chantier de la Disposition, droit DÉRIVÉ et me
     expect(darfDispoChatSchreiben(null)).toBe(false);
   });
 
-  it("et il se REFERME par la matrice, pas par une exception : décocher les DEUX suffit", () => {
+  it("et il se ROUVRE par la matrice, pas par une exception : UN des deux suffit", () => {
+    // CLAUSE INCHANGÉE, lue dans l'autre sens : si Wilfrid veut rendre le fil
+    // au Teamleiter, l'Administrator n'a qu'à recocher UN des deux Bereiche —
+    // aucune ligne de code n'est nécessaire, et c'est pourquoi rien n'a été
+    // posé dans chat/logic.js.
     expect(darfDispoChatSchreiben("teamleiter",
       { plan: ["master"], material: ["master"] })).toBe(false);
-    // un seul des deux recoché le rend
     expect(darfDispoChatSchreiben("teamleiter",
       { plan: ["master"], material: ["master", "teamleiter"] })).toBe(true);
+    expect(darfDispoChatSchreiben("teamleiter",
+      { plan: ["master", "teamleiter"], material: ["master"] })).toBe(true);
   });
 });
 
@@ -341,9 +395,12 @@ describe("④ T11/Q3 — la divergence entre les deux gardes du regard, mesurée
       }
       expect(darfLohnsaetze("teamleiter"), "les vues ne dépendent pas de la matrice").toBe(true);
       // et ses autres domaines ne bougent pas non plus
-      for (const b of ["material", "durchfuehrung", "koordination", "ziele"]) {
+      for (const b of ["durchfuehrung", "koordination", "ziele"]) {
         expect(darfSchreiben(b, "teamleiter", { zeitbefund: [] }), b).toBe(true);
       }
+      // ni ceux qu'il ne porte PAS : une surcharge sur `zeitbefund` n'ouvre
+      // pas `material`, que la décision de Wilfrid garde en lecture seule.
+      expect(darfSchreiben("material", "teamleiter", { zeitbefund: [] }), "material").toBe(false);
     } finally { setSchreibRechteAktuell(null); }
   });
 });
@@ -549,6 +606,10 @@ describe("⑥ T11 — il ne perd aucune vue, et hors de son sort il ne fait que 
    *  reste ouverte « pour coordonner » — c'est le couple que l'ordre décrit. */
   const LIT_SANS_ECRIRE = {
     plan: "plan", bestaetigung: "plan", einsatz_freigabe: "plan",   // l'Einsatzleitung
+    // `material` est le SECOND Bereich que l'ordre du 24.10 nommait, et
+    // Wilfrid l'a confirmé (« Le Material aussi : lecture seule. ») : métier
+    // de la Materialwirtschaft. Il garde ses DEUX écrans — chapitre ①.
+    material: "material",
     nachtrag: "unbest", nachtrag_entscheiden: "unbest",             // les Nachträge
     ln: "ln",                                                        // la couverture
     kosten: "rentab", verwaltung: "stamm",                           // les statistiques, les Stammdaten
@@ -558,8 +619,8 @@ describe("⑥ T11 — il ne perd aucune vue, et hors de son sort il ne fait que 
     nachfassen: "postfach", dokument_archivieren: "postfach", audit_mappe: "datencenter",
   };
 
-  it("② hors de son sort : DIX-NEUF domaines fermés, et la vue d'en face OUVERTE", () => {
-    expect(Object.keys(LIT_SANS_ECRIRE)).toHaveLength(19);
+  it("② hors de son sort : VINGT domaines fermés, et la vue d'en face OUVERTE", () => {
+    expect(Object.keys(LIT_SANS_ECRIRE)).toHaveLength(20);
     for (const [b, vue] of Object.entries(LIT_SANS_ECRIRE)) {
       expect(darfSchreiben(b, "teamleiter"), `écrit « ${b} »`).toBe(false);
       expect(ansichtenVon("teamleiter"), `mais voit « ${vue} » — pour coordonner`).toContain(vue);
@@ -577,8 +638,6 @@ describe("⑥ T11 — il ne perd aucune vue, et hors de son sort il ne fait que 
     "kette", "dateien", "anschlaege",
     // clause 226 (`durchfuehrung`, `zeitbefund`) et décision S30 (`antraege`)
     "durchfuehrung", "zeitbefund", "antraege",
-    // Q1 de ce lot : le Wortlaut du 19.07 le NOMME (roles.js l.924-927)
-    "material",
     // socle commun des quinze profils
     "nachrichten", "koordination", "akte", "dokument-senden", "meldungen",
     "lesequittung", "nichtkonformitaet_melden", "dokumentation",
@@ -591,9 +650,9 @@ describe("⑥ T11 — il ne perd aucune vue, et hors de son sort il ne fait que 
       .filter((b) => (SCHREIB_BEREICHE[b].standard || []).includes("teamleiter")).sort();
     expect(ecrit, "un domaine de plus = un droit né d'une analogie de métier")
       .toEqual([...ECRIT_PAR_ORDRE_NOMME].sort());
-    expect(ecrit).toHaveLength(32);
-    // et il n'y a pas de troisième catégorie : 51 domaines, 32 écrits,
-    // 19 lus-sans-écrire — la table est couverte, sans trou ni doublon.
+    expect(ecrit).toHaveLength(31);
+    // et il n'y a pas de troisième catégorie : 51 domaines, 31 écrits,
+    // 20 lus-sans-écrire — la table est couverte, sans trou ni doublon.
     const tous = Object.keys(SCHREIB_BEREICHE);
     expect(tous).toHaveLength(51);
     expect(ecrit.length + Object.keys(LIT_SANS_ECRIRE).length).toBe(tous.length);
@@ -604,7 +663,7 @@ describe("⑥ T11 — il ne perd aucune vue, et hors de son sort il ne fait que 
     // `SCHREIBRECHT_UNENTZIEHBAR` tient à ["master","chefin"] depuis le hotfix
     // du matin (roles.js l.1766) : les droits neufs de la paie se décochent
     // Bereich par Bereich, comme les autres.
-    for (const b of ["lohn", "lohn_abzuege", "lohn_export", "abschluss", "buero", "material"]) {
+    for (const b of ["lohn", "lohn_abzuege", "lohn_export", "abschluss", "buero"]) {
       expect(unentziehbar(b), `« ${b} » : il n'y est pas indécochable`).not.toContain("teamleiter");
     }
     // et une liste vide reste refusée : « la dernière rôle ne se décoche pas »

@@ -81,6 +81,14 @@ const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
  *  roles.js est citee dans RENDU.md, domaine par domaine. */
 const NUR_LESEN = [
   "plan",            // Einsatztabelle — NOMMEE par l'ordre ; metier einsatzleiter
+  // 24.10.2026, RENDU A LA LECTURE SEULE apres la confirmation de Wilfrid
+  // (« Le Material aussi : lecture seule. »). La re-visee T11 l'avait fait
+  // passer en EIGEN au motif qu'un ordre nomme bat la regle generale ; la
+  // PREMISSE etait fausse, et la preuve etait dans la ligne meme que ce
+  // commit-la ecrasait (roles.js l.930 : le Material est « le second exemple
+  // que Wilfrid lit a l ecran, grise a cote de l Einsatztabelle »). L'ordre du
+  // 24.10 nommait donc les DEUX Bereiche. Il garde la VUE, mesuree plus bas.
+  "material",        // Material — metier material (+ einsatzleiter qui le planifie)
   "nachtrag",        // Nachtraege einreichen — metier projektmanager
   "abwesenheit",     // Abwesenheiten — metier verwaltung / unterkunft / lohn
   "notation",        // Bewertungen & Schuldfrage — « noter un homme, trancher une faute »
@@ -101,14 +109,6 @@ const EIGEN = [
   // chefin, master »), et `antraege` est la DECISION S30 — `kannBearbeiten`
   // (modules/antraege/logic.js l.317) le nomme decideur avant tout type.
   "durchfuehrung", "zeitbefund", "antraege",
-  // ORDRE NOMME, RE-VISEE T11 du 24.10 (Q1 du lot t10, tranchee par la
-  // coordination sous mandat) : `material` est RENDU. Le Wortlaut du 19.07
-  // NOMME le Teamleiter titulaire du geste (roles.js l.924-927, « seul le
-  // Material-Manager, avec l Einsatzleiter, le Chef et LE TEAMLEITER, peut
-  // changer le materiel ») ; il ne tombait que par la REGLE GENERALE du
-  // 24.10, et un ordre nomme la bat — meme doctrine que les trois ci-dessus.
-  // `plan` reste RETIRE : la, l ordre du 24.10 nomme le Bereich en propre.
-  "material",
   // SOCLE COMMUN des quinze profils (ALLE_PROFILE)
   "nachrichten", "koordination", "akte", "dokument-senden", "meldungen",
   "lesequittung", "nichtkonformitaet_melden", "dokumentation",
@@ -244,7 +244,7 @@ describe("⑵ SIM5 — voir sans ecrire : aucune vue ne se ferme", () => {
   it("chaque Bereich passe en lecture seule garde l'ecran qui le montre", () => {
     // La vue du module, telle que roles.js la nomme en tete de chaque entree.
     const VUE = {
-      plan: "plan", nachtrag: "projekte",
+      plan: "plan", material: "material", nachtrag: "projekte",
       abwesenheit: "abwesenheiten", notation: "notation", projekte: "projekte",
     };
     for (const b of NUR_LESEN) {
@@ -400,7 +400,7 @@ describe("⑸ SIM5 — garde-fou : personne d'autre ne gagne ni ne perd un droit
   it("les 51 domaines existent toujours, et les deux familles les couvrent sans trou", () => {
     expect(Object.keys(SCHREIB_BEREICHE)).toHaveLength(51);
     // 5 + 27 = les 32 domaines ou le Teamleiter figurait au standard le 24.10
-    // (RE-VISEE T11 : `material` a passe de NUR_LESEN a EIGEN — la SOMME ne bouge pas)
+    // (T11 : `material` est revenu de EIGEN a NUR_LESEN — la SOMME ne bouge pas)
     expect(NUR_LESEN.length + EIGEN.length).toBe(32);
     expect(new Set([...NUR_LESEN, ...EIGEN]).size).toBe(32);
     for (const b of [...NUR_LESEN, ...EIGEN]) expect(SCHREIB_BEREICHE[b], b).toBeTruthy();

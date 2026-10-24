@@ -176,9 +176,12 @@ describe("④ AUCUN domaine preexistant n'a bouge d'un profil", () => {
     const AVANT = {
       // 24.10.2026, ORDRE DE WILFRID (hotfix) : « par exemple le Einsatztabelle il peut voir sans ecrire ». Le Teamleiter quitte DISPO_PLAN_SCHREIBT (roles.js l.922) ; il garde la VUE. Clause remplacee 1:1.
       plan: ["master", "chefin", "einsatzleiter"],
-      // 24.10.2026, RE-VISEE T11/Q1 : `material` reprend le Teamleiter (Wortlaut
-      // nomme du 19.07 contre la regle generale du 24.10, roles.js l.930).
-      material: ["master", "chefin", "teamleiter", "einsatzleiter", "material"],
+      // 24.10.2026 : la RE-VISEE T11/Q1 avait fait reprendre le Teamleiter ici
+      // (Wortlaut du 19.07) ; WILFRID L A RENVERSEE — « Le Material aussi :
+      // lecture seule. » L ordre du 24.10 nommait les DEUX Bereiche, et la
+      // l.930 de roles.js le disait deja. L AVANT redevient donc l APRES, et
+      // cette garde d invariant retrouve son sens : ce domaine n a pas bouge.
+      material: ["master", "chefin", "einsatzleiter", "material"],
       fuhrpark: ["master", "chefin", "fuhrpark"],
       bestaetigung: ["master", "chefin", "einsatzleiter"],
       durchfuehrung: ["master", "chefin", "einsatzleiter", "teamleiter", "lohn"],
