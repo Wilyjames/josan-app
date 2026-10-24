@@ -634,3 +634,45 @@ matrice (`WORTLAUT-ABDECKUNG.md`, `WELT-DUMP.json`, `k3-datencenter-messung.json
 `flex-zeilen.json`, `gate-sweep.json`, `seiten-abdeckung.json`) ont été **rendus à
 leur état du socle** à chaque fois : **aucun n'est sur cette branche** (vérifié —
 `git diff --name-only 71d168f34 HEAD` n'en contient aucun).
+
+## QUESTIONS — les décisions qui ne sont pas à moi
+
+Consignées ici comme la règle ③ de la campagne le demande (« sans réponse de moi :
+consigne la question dans RENDU.md section QUESTIONS et continue ce qui n'en dépend
+pas »). **Aucune ne bloque le lot** : tout ce qui n'en dépend pas est fait, mesuré et
+poussé.
+
+**Q1 · `material` — le classement le plus fragile de mon tableau.** C'est le SEUL de
+mes six retraits qui va contre un Wortlaut qui NOMMAIT le Teamleiter (19.07 : « seul
+le Material-Manager, avec l'Einsatzleiter, le Chef et **le Teamleiter**, peut changer
+le matériel », roles.js l.923-926). Il tombe au titre de la **règle générale** du
+24.10, pas d'un ordre propre. Pour `plan` l'arbitrage est net dans l'autre sens :
+l'ordre du 24.10 le nomme explicitement. → **Un mot suffit à l'inverser** : une ligne
+de `roles.js` (l.930), une ligne du banc.
+
+**Q2 · `dateien` et `anschlaege` — gardés, et c'est discutable.** Il y écrit *ses*
+pièces et *ses* avis, pas celles d'un autre profil ; et retirer `dateien` casserait la
+**clôture de sa réclamation LN**, que roles.js noue explicitement à ce domaine
+(l.1190-1196). Je les ai donc **gardés**. `notation` est leur symétrique et je l'ai
+**retiré** (« noter un homme, et trancher une faute » : il touche un autre profil ET
+il décide).
+
+**Q3 · La décision LOHN est à valider.** Elle est écrite telle quelle en § ② : pour le
+Teamleiter le Lohn n'est ni écrit ni lu. **La mesure a trouvé une limite à ce
+barrage**, et elle vient d'un Wortlaut de Wilfrid (222) : le Teamleiter est l'un des
+trois regards sur un écart de paie. Le barrage ne vaut donc que pour le Lohn
+**généraliste**. C'est le point qui demande le plus clairement un oui ou un non.
+
+**Q4 · Deux conséquences rapportées, pas choisies** (détail en § « LES CONSÉQUENCES
+RAPPORTÉES ») : le **fil de chantier** de la Disposition se ferme pour lui (droit
+*dérivé* de `plan`+`material`, chat/logic.js l.417 — il n'est pas rendu muet pour
+autant), et le **point de contrôle d'une Akte** lui échappe (domaine `projekte`,
+projekte/repository.js l.205, voisin de ce qu'il garde par ordre nommé).
+
+**Q5 · La migration SQL est à passer par POSE** — source sur la branche, rien
+d'exécuté hors du PGlite en mémoire du banc (§ ⚠ plus haut).
+
+**Q6 · Le réveil instantané de d2 demande une permission de ma fenêtre.**
+`fire_trigger` vers sa boîte est refusé ici par le classificateur
+(`[External System Writes]`). Je ne contourne pas ce refus. Le canal **durable** de la
+règle 2 — ce RENDU.md poussé — est satisfait ; seule la cloche manque.
