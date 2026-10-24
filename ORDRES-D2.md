@@ -158,3 +158,30 @@ chemins des fichiers de migration sur les branches des lots.
 Ton train 11 : FAKT (t9-fakt-wegtoleranz 1f736b756 + t10-fakt-citations e7a692c4d),
 GS③ couche 3 (38177ac74), tank (20e016a4), divergenz (c9f552a0), lohn-miroir,
 gs-audit, greffe planStille, + t11-decisions et kw44-releve quand ils livrent.
+
+---
+
+## ADDENDUM 15h15 UTC — URGENCE PRODUCTION AVANT MINUIT (d2)
+
+KW44-RELÈVE a livré (kw44-releve b8ae4af13, RENDU complet) et a trouvé une URGENCE :
+**schichtFreigegeben (planSenden.js:54-58) compare le lundi en chaîne UTC — la semaine
+KW44 s'ouvre à TOUS les Mitarbeiter demain DIMANCHE 25.10, sans aucun « Plan senden »,
+un jour trop tôt.** C'est la violation directe du 4ᵉ ordre de Wilfrid du 24.10. Détail
+complet + preuve (valeurs prod KW43/KW44) dans son RENDU, section « Incohérence ① ».
+
+La relève implémente EN CE MOMENT le correctif (dayDate/isoDay au lieu du slice UTC,
+banc rouge d'abord TZ Europe/Berlin + bascules DST) + l'Incohérence ② (la ligne dit
+les eingeplante sans fiche) sur kw44-releve. **DÈS SA TÊTE VERTE : greffe-la et donne-la
+à POSE pour une pose immédiate, cette nuit — n'attends PAS le train 11.** Si ta pose
+en cours est finie, c'est un hotfix par-dessus ; si elle court encore, décide avec POSE
+(greffe dans la tête ou pose consécutive), mais EN PRODUCTION AVANT MINUIT BERLIN.
+
+AUSSI dans sa branche, déjà verts : 3 défauts Weg-Toleranz corrigés (écran qui payait
+avant de lire la règle → vorschlagRegel.js neuf ; double autorité NaN → wegToleranzWert ;
+step 0.1), bancs 34/34, kraftstoff 896 verts, unterkunft 1277 verts. Ça peut monter avec
+le même geste ou au train 11 — ta main.
+
+GESTES DE DONNÉES POUR POSE (à blanc d'abord, détail au RENDU ①a/①b/①c) :
+- noms sans fiche : node scripts/dispo/woche-ersetzen.mjs --welt=prod --montag=26.10 (sans --anwenden) → liste pour Wilfrid, nom par nom (clause 528) ;
+- matériels composés : node scripts/dispo/kw43-material-artikel.mjs --welt=prod --woche=26.10-01.11.26 (sans --anwenden) → 2 lignes pour Wilfrid ;
+- fiche « Kein Bestellung » dzhwyb0 : séquence en 4 pas au RENDU (cases d'abord, texte en bemerkung — placement à trancher par Wilfrid —, fiche ensuite, garde-fou des non-noms à assigner).
