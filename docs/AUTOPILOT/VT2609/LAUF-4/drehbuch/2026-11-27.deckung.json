@@ -550,7 +550,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Abwesenheiten“ nicht schreiben"
+    "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben"
    },
    "lesen": [
     {
