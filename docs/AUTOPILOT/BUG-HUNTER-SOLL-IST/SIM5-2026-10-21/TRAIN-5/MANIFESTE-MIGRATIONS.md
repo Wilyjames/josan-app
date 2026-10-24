@@ -32,7 +32,7 @@ cette mesure : **`3eaf3c4c9`** (hotfix Lohn).
 | `20261018110000` (lnb → sakra, Massnahmen) | **POSÉE aux deux mondes le 24.10**, sur le mot de Wilfrid ; `{1, 1, 5}` vérifié | §2.1, §9.3 |
 | `20261022000500` (migration B) | **toujours en attente** : après le client, de nuit, réversible, et seulement si §7.2 montre `app_state` encore publiée en prod | §1.3 |
 | `20261022130000` | **posée des deux côtés. La divergence n'a jamais existé** (md5 identiques) | §1.4 |
-| le contrôle du hotfix | s'écrit **en patch-id**, jamais en `--is-ancestor` — et il a **servi pour de vrai** sur deux têtes | §0, §9.2 |
+| le contrôle avant pose | **C1** : toute empreinte de la tête EN LIGNE doit être dans la tête de pose. ⚠ **C0 était une LISTE** et serait passé sur une tête qui effaçait une fonction posée une heure plus tôt | **§0, C1** |
 | têtes en ligne | trains **5, 6, 7 et 8 posés** ; tête `31b1c260d`, build **`index-_1PI6PM4.js`** (relu à la clôture) | §9.7 |
 | les deux dettes « laissées au poseur » | **les deux inexistantes** : le `gate-sweep` se fermait par git, le `996` était juste dans chaque arbre | §5.1, §5.2 bis |
 | le compte des pointeurs périmés | **question abandonnée, et elle était fausse** : l'outil les RÉSOUT et tolère délibérément une ligne déplacée | §5.2 octies |
@@ -156,6 +156,61 @@ npx vitest run src/__tests__/sim5-j-lohn-block-1-schirm-nur-lesen.test.js src/co
 
 **Verdict du §0 : le train 5 (`36a956c71`) satisfait C0. Il ne retire rien du hotfix Lohn.**
 Le train 6 ne le satisfait pas — §6.
+
+### ⚠⚠ C0 EST UNE LISTE. VOICI C1, QUI EST LE CRITÈRE — et C0 en devient un cas particulier
+
+**Le 24.10 à 13 h 22, C0 serait passé sur une tête qui aurait effacé une fonction posée une
+heure plus tôt.** La fenêtre KW44 a posé `f57c34cf9` en production ; le train 9 (`a4cb6d07a`)
+diverge de la même base et **ne la contient pas**. Mesuré :
+
+| | |
+|---|---|
+| `planSenden.js`, `PlanSendenKnopf.jsx` | **présents** à `f57c34cf9`, **ABSENTS** de `a4cb6d07a` |
+| `merge-base(f57c34cf9, a4cb6d07a)` | `060506593` — **les deux divergent, aucune ne contient l'autre** |
+| empreintes servies par la production depuis `060506593` | **1** |
+| ... absentes de `a4cb6d07a` | **1** |
+
+→ **Poser le train 9 n'aurait pas « défait » le hotfix : il l'aurait EFFACÉ.** Le bouton
+« Plan an alle senden » aurait disparu du bundle.
+
+**Et mon C0 ne l'aurait pas vu.** C0 épingle **cinq empreintes nommées** — le hotfix Lohn, plus
+`d666dc35c`. Le hotfix KW44 **n'existait pas quand j'ai écrit C0**. C'est donc une LISTE, et
+j'ai passé deux jours à écrire qu'une liste n'est pas un critère. **La mienne vieillissait
+pendant que je le disais.**
+
+#### C1 — LE CRITÈRE, qui ne demande aucun entretien
+
+> **Toute empreinte atteignable depuis la tête QUE LA PRODUCTION SERT doit être présente dans
+> la tête de pose.**
+
+```bash
+BASE=$(git merge-base "$EN_LIGNE" "$TETE")
+git log -p --format="commit %H" "$BASE".."$EN_LIGNE" | git patch-id --stable \
+  | cut -d' ' -f1 | sort -u > /tmp/prod.txt
+git log -p --format="commit %H" "$BASE".."$TETE"     | git patch-id --stable \
+  | cut -d' ' -f1 | sort -u > /tmp/tete.txt
+comm -23 /tmp/prod.txt /tmp/tete.txt        # doit être VIDE
+```
+
+**Ce que C1 apporte, et que C0 ne pouvait pas :**
+
+- il couvre **ce qui n'existe pas encore** — toute pose faite par une autre fenêtre entre deux
+  mesures, sans que personne ait à mettre une liste à jour ;
+- il **subsume C0** : les cinq empreintes du hotfix Lohn sont atteignables depuis la tête en
+  ligne, donc elles sont vérifiées d'office ;
+- et il dit la vraie règle du §6.1 — *une tête de pose se mesure contre CE QUI EST EN LIGNE* —
+  au lieu de l'approximer par une liste de ce qu'on craignait de perdre **le jour où on l'a
+  écrite**.
+
+**C0 reste utile comme contrôle NOMMÉ** : quand C1 rougit, il dit *combien* d'empreintes
+manquent, pas lesquelles comptent pour Wilfrid. Les cinq du hotfix Lohn méritent d'être nommées
+parce que leur perte est un retour de défaut connu. **Jouer les deux : C1 pour la complétude,
+C0 pour le sens.**
+
+⭐ **Et la formulation qui vaut d'être retenue, de la session de pose :** *avant toute pose,
+vérifier que la tête CONTIENT ce que la production sert, pas seulement qu'elle en DESCEND.*
+Descendre d'une base commune ne dit rien ; deux têtes peuvent descendre de la même base et
+s'effacer l'une l'autre.
 
 ---
 
