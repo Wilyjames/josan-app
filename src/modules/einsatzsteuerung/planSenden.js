@@ -27,7 +27,7 @@
 // ============================================================
 import { frage } from "../../lib/frage.js";
 import { tt } from "../../i18n.js";
-import { uid } from "../../lib/format.js";
+import { uid, namensSchluessel } from "../../lib/format.js";
 import { maByName } from "../../lib/lohn.js";
 import { planNachricht, planEmpfaenger } from "../../lib/planNachricht.js";
 import { weekEinsaetze, geplanteSchicht } from "../../lib/woche.js";
@@ -56,8 +56,40 @@ export function planSendenLage({ week, waState, stammdaten, eins = null }) {
   const einsaetze = eins || planSendenEinsaetze(week);
   const alle = planEmpfaenger(einsaetze);
   const mitFiche = alle.filter((n) => maByName(stammdaten, n));
-  const offen = mitFiche.filter((n) => !(waState || {})[wKey(week && week.tag, n)]);
-  return { einsaetze, alle, mitFiche, offen };
+  const ws = waState || {};
+  const offen = mitFiche.filter((n) => !ws[wKey(week && week.tag, n)]);
+  // ------------------------------------------------------------
+  //  24.10.2026, troisième ordre de Wilfrid sur le même geste : « il doit
+  //  avoir un système d'assistance qui lui rappelle qu'une modification
+  //  qu'il a faite n'a pas encore été envoyée. »
+  //  Le fait existe déjà, daté des deux côtés : chaque Schicht changée
+  //  porte son tampon (`stand.am`, Wortlaut 410 ①), et chaque envoi porte
+  //  son heure (`state:wa`). Est VERALTET l'homme dont une Schicht a bougé
+  //  APRÈS son envoi : il a reçu un plan qui n'est plus le vrai. Lui seul
+  //  repasse dans le compteur — pas ceux dont rien n'a changé.
+  // ------------------------------------------------------------
+  const neuester = new Map();   //  clé de nom → le plus récent stand.am de ses Schichten
+  for (const b of (week && week.blocks) || []) {
+    if (!b || !Array.isArray(b.days)) continue;
+    b.days.forEach((D, d) => {
+      const am = D && D.stand && D.stand.am;
+      if (!am) return;
+      for (const p of b.pers || []) {
+        const z = (p.perDay || [])[d];
+        for (const nm of [z && z.gemeldet, z && z.abgerechnet]) {
+          if (!nm) continue;
+          const k = namensSchluessel(nm);
+          if (!neuester.has(k) || neuester.get(k) < am) neuester.set(k, am);
+        }
+      }
+    });
+  }
+  const veraltet = mitFiche.filter((n) => {
+    const gesendet = ws[wKey(week && week.tag, n)];
+    const stand = neuester.get(namensSchluessel(n));
+    return !!gesendet && !!stand && stand > gesendet;
+  });
+  return { einsaetze, alle, mitFiche, offen, veraltet, zuSenden: [...offen, ...veraltet] };
 }
 
 /**
@@ -74,7 +106,7 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   nurNeue = false, waState = null }) {
   const einsaetze = eins || planSendenEinsaetze(week);
   const names = nurNeue
-    ? planSendenLage({ week, waState, stammdaten, eins: einsaetze }).offen
+    ? planSendenLage({ week, waState, stammdaten, eins: einsaetze }).zuSenden
     : planEmpfaenger(einsaetze);
   if (!names.length) return false;
   if (!await bestaetigen({ titel: tt("Einsatzplan an alle Eingeplanten senden?"), gefahr: false,

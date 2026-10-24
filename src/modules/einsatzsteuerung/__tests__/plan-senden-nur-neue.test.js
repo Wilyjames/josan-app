@@ -54,6 +54,38 @@ describe("la Lage : le chiffre dit qui n'a pas encore reçu", () => {
   });
 });
 
+describe("le rappel d'assistance : une modification APRÈS l'envoi remet l'homme au compteur", () => {
+  //  24.10, troisième ordre : « un système qui lui rappelle qu'une
+  //  modification qu'il a faite n'a pas encore été envoyée. » Le tampon de
+  //  la Schicht (stand.am, Wortlaut 410) se compare à l'heure d'envoi.
+  const WOCHE_MIT_STAND = { tag: WEEK.tag, monday: WEEK.monday, blocks: [{
+    titles: ["B1"], days: [{ sid: "s1", stand: { am: "2026-10-24T14:00:00.000Z", von: "EL" } }],
+    pers: [{ perDay: [{ gemeldet: "Anna Muster", maId: "ma-anna" }] }],
+  }] };
+
+  it("envoyé PUIS modifié → veraltet, et le clic ne nomme que lui", async () => {
+    const vorher = { [wKey(WEEK.tag, "Anna Muster")]: "2026-10-24T12:00:00.000Z",
+      [wKey(WEEK.tag, "Bernd Beispiel")]: "2026-10-24T12:00:00.000Z" };
+    const lage = planSendenLage({ week: WOCHE_MIT_STAND, waState: vorher, stammdaten: STAMM, eins: EINS });
+    expect(lage.offen).toEqual([]);
+    expect(lage.veraltet).toEqual(["Anna Muster"]);
+    expect(lage.zuSenden).toEqual(["Anna Muster"]);
+    let genannt = null;
+    await planAnAlleSenden({ week: WOCHE_MIT_STAND, wi: 0, hinweise: {}, stammdaten: STAMM,
+      wochen: [], eins: EINS, setMsgs: () => {}, setWaState: () => {}, toast: () => {},
+      nurNeue: true, waState: vorher, bestaetigen: (b) => { genannt = b.details; return false; } });
+    expect(genannt).toBe("Anna Muster");
+  });
+
+  it("modifié PUIS envoyé → plus rien à rappeler", () => {
+    const nachher = { [wKey(WEEK.tag, "Anna Muster")]: "2026-10-24T15:00:00.000Z",
+      [wKey(WEEK.tag, "Bernd Beispiel")]: "2026-10-24T15:00:00.000Z" };
+    const lage = planSendenLage({ week: WOCHE_MIT_STAND, waState: nachher, stammdaten: STAMM, eins: EINS });
+    expect(lage.veraltet).toEqual([]);
+    expect(lage.zuSenden).toEqual([]);
+  });
+});
+
 describe("l'envoi nurNeue : la boîte ne nomme QUE ceux qui n'ont pas reçu", () => {
   it("qui a déjà reçu n'est plus dérangé", async () => {
     const anna = { [wKey(WEEK.tag, "Anna Muster")]: "2026-10-24T12:00:00.000Z" };

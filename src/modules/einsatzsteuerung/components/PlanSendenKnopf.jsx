@@ -29,7 +29,10 @@ export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast
   const lage = useMemo(() => planSendenLage({ week, waState, stammdaten: data && data.stammdaten }),
     [week, waState, data]);
   if (!darf || !week || !lage.mitFiche.length) return null;
-  const n = lage.offen.length;
+  //  Le compteur dit les DEUX dettes : jamais reçu, et reçu AVANT une
+  //  modification (le rappel d'assistance du 24.10). La seconde se montre
+  //  en ambre, en toutes lettres — une couleur seule ne se lit pas.
+  const n = lage.zuSenden.length;
   return (
     <DispoFalte k="plan-senden" telefon={telefon} titel={tt("Plan senden")} zahl={n || null}>
       <div className="geld-banner no-print reihe">
@@ -37,6 +40,8 @@ export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast
         <span className="fns">{n
           ? `${n} / ${lage.mitFiche.length} ${tt("haben den Plan noch nicht erhalten")}`
           : tt("Alle Eingeplanten haben den Plan erhalten")}</span>
+        {lage.veraltet.length > 0 && <span className="wchip amber"
+          title={lage.veraltet.join(", ")}>⚠ {lage.veraltet.length} {tt("Änderungen noch nicht gesendet")}</span>}
         {n > 0 && <button className="linkbtn" onClick={() => {
           planAnAlleSenden({ week, wi, hinweise, stammdaten: data.stammdaten, wochen: data.weeks,
             eins: lage.einsaetze, setMsgs, setWaState, toast, nurNeue: true, waState })
