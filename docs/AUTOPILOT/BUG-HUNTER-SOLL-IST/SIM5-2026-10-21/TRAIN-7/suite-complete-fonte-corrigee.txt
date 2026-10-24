@@ -1,0 +1,127 @@
+SIM5 · TRAIN 7 · SUITE COMPLÈTE SUR LA FONTE CORRIGÉE — PREUVE
+==============================================================
+Session de vérification (claude.ai/code/session_017Cp6E7vJLCpQsCMrS1g6WL)
+Rédigée le 2026-10-24, heures en UTC.
+
+VERDICT
+-------
+  TÊTE VERTE. 0 ROUGE, 37 887 verts, 10 sautés aux 4 shards.
+  Le rouge de la digue (voir suite-complete-fonte.txt, la tête précédente
+  82cf20809) est FERMÉ, et la digue reste ARMÉE.
+
+TÊTE MESURÉE
+------------
+  f180ee04c  (train-7-fonte)
+  « TRAIN 7 · chaîne, portes et banc sur l'arbre CORRIGÉ »
+  Arbre propre au départ : git status --porcelain → 0 ligne.
+  SERRURE : grep -c setup-netzsperre vite.config.js → 1  (jamais touchée)
+  Ma preuve du rouge (cae9c78f8) est ancêtre de cette tête : la correction a
+  été posée PAR-DESSUS le constat, pas à sa place.
+
+LE REMÈDE, VÉRIFIÉ AVANT DE JOUER
+---------------------------------
+  J'avais nommé deux voies possibles sans trancher. Le lot en a pris une
+  TROISIÈME, meilleure, et je le dis parce que mon conseil n'était pas le bon :
+  je proposais de réemployer .wchip, qui porte déjà font-weight:900 — mais son
+  fond et son padding ne conviennent pas à un jeton compact dans une grille
+  dense. Le remède passe par le JETON DE GRAISSE :
+      .wm-uk{…;font-weight:var(--fw-zahl)}
+      --fw-zahl:900                (styles.js:9384)
+      .maapp{--fw-zahl:var(--fw-stark)}   → 800 (styles.js:19544)
+  Le jeton se comporte donc comme tous ses autres lecteurs, y compris son
+  remappage à 800 sous .maapp — ce qu'un littéral 900 n'aurait pas fait.
+  MESURES :
+      font-weight:900 dans src/styles.js     135   (= le plafond, revenu)
+      wc -l src/styles.js                  21319   (inchangé : remplacement pur)
+  LA DIGUE RESTE SANS MARGE, ET C'EST VOULU : à 135 pour un plafond de 135,
+  la prochaine graisse 900 littérale la franchira de nouveau. Elle n'a pas été
+  desserrée pour faire passer ce lot, ce qui était le risque.
+
+  Et l'artefact que j'avais signalé périmé est régénéré PAR SON OUTIL à la tête
+  corrigée : WORTLAUT-ABDECKUNG.md, n°45 « UNTERKUNFT, VERSION COMPLÈTE »
+  19 → 20 citations de code. CONCORDANCE EXACTE avec le chiffre que j'avais
+  mesuré de mon côté sur la tête rouge : deux mesures indépendantes, le même
+  nombre.
+
+ORDRE STRICT §13.1 SUR f180ee04c
+--------------------------------
+début 23:42:01Z · fin 00:52:32Z · TZ=Europe/Berlin
+
+a. gate-sweep (AVANT kontrollen)        23:42:01Z  rc=0   1 fichier, 38/38
+b. kontrollen                            23:42:40Z  2 passes, empreinte
+     fab90be24ded3600…10c17db — la même qu'aux CINQ têtes précédentes, et
+     kontrollen n'écrit toujours rien. Sur la lecture de ce « 2 », voir la
+     correction publiée dans TRAIN-6/suite-complete-fonte.txt, étape b.
+c. la chaîne, 11 commandes              23:42:46Z  11/11 à rc=0
+d. les deux portes                      23:44:20Z  rc=0 / rc=0
+e. banc LAUF-4, 13 fichiers             23:44:27Z  rc=0   192 verts / 192
+f. netzsperre                           23:46:40Z  rc=0   5 verts / 5
+g. npm run build                        23:46:44Z  rc=0
+     BUNDLE : dist/assets/index-CIgH1oX-.js
+     Troisième nom de bundle de la campagne, et chacun s'explique :
+       index-bew_vkZh.js  trains 6 (fonte sans changement de src/)
+       index-DW0DS_dB.js  fonte 82cf20809 (le lot entre dans src/)
+       index-CIgH1oX-.js  cette tête (une déclaration de styles.js a changé)
+h. les 4 shards (--maxWorkers=1), verts / rouges / sautés :
+     shard 1/4  début 23:46:48Z  rc=0   9020 / 0 / 2   (731 fichiers, 1 sauté)
+     shard 2/4  début 00:04:53Z  rc=0   9523 / 0 / 2   (731 fichiers)
+     shard 3/4  début 00:19:15Z  rc=0   9560 / 0 / 4   (731 fichiers)
+     shard 4/4  début 00:36:53Z  rc=0   9784 / 0 / 2   (731 fichiers)
+
+TOTAUX
+     VERTS   37 887        ROUGES   0        SAUTÉS   10
+     fichiers de test : 2 924 verts, 1 sauté. Les 4 shards à rc=0.
+     LE SHARD 2 EST LE TÉMOIN : 9 522 verts + 1 rouge à la tête précédente,
+     9 523 verts et 0 rouge ici. L'essai qui tombait passe, et aucun autre
+     n'a été perdu en chemin.
+     Aucun test modifié, désactivé ni sauté ; aucun rouge contourné ; aucun
+     oracle régénéré ; aucun JSON d'outil édité à la main ; serrure intacte.
+
+THERMOMÈTRE
+-----------
+     JOUBAR 4383/7345 (59,7 %) ; tête : f180ee04c (socle mesuré
+     76b259d1cbd9d25d210e6d4c9e5634bb7bf0123d) ;
+     instrument scripts/v10/lauf4/joubar.mjs
+
+CONTRÔLES DE DÉRIVE, MESURÉS CETTE FOIS AVANT DE REMETTRE L'ARBRE PROPRE
+------------------------------------------------------------------------
+  (au passage précédent j'avais nettoyé avant de mesurer et je l'avais consigné
+   comme un manque ; corrigé ici.)
+  · ORACLES : aucun docs/AUTOPILOT/VT2609/ORAKEL-*.json n'a bougé.
+  · WORTLAUT-ABDECKUNG.md : 1+/1−, HORODATAGE SEUL. Le n°45 ne bouge plus :
+    la régénération a bien fermé l'écart.
+  · src/diagnose/flex-zeilen.json : 1+/1−, horodatage seul.
+  · Les 10 tables de la chaîne : 1+/1− chacune, horodatage seul, SAUF
+    JOUBAR-TABELLE.json en 2+/2− — et la seconde ligne mérite son explication,
+    parce qu'elle ressemble à une dérive et n'en est pas :
+        -"kopf": "3a46326903ff22ec…"      (le parent)
+        +"kopf": "f180ee04c22d893e…"      (cette tête)
+    La table enregistre la tête DEPUIS LAQUELLE elle a été engendrée. Elle a
+    été produite sur 3a4632690 puis committée, et ce commit est f180ee04c :
+    une table ne peut pas contenir le hash du commit qui la contient.
+    LE DÉCALAGE D'UN COMMIT EST DONC STRUCTUREL, PERPÉTUEL ET SANS REMÈDE —
+    il n'accuse personne, et il ne faut pas le lire comme un artefact en retard.
+  · Les deux artefacts de pur bruit de machine restent non committés :
+    k3-datencenter-messung.json (21+/21−, durées) et VT10F/WELT-DUMP.json
+    (128+/128−, horodatage et UUID tirés au hasard).
+  · Arbre remis propre après mesure, pour que f180ee04c reste la tête EXACTE
+    que cette preuve atteste.
+
+CE QUE CETTE SÉQUENCE AURA MONTRÉ
+---------------------------------
+  Le rouge n'est pas apparu à la vérification de lot — ni dans la liste
+  sensible reçue, ni dans l'élargissement que j'avais choisi de moi-même. Il
+  est apparu à la SUITE ENTIÈRE, et nulle part ailleurs. C'est la raison d'être
+  de cette étape, et l'argument contre l'idée qu'une liste nommée, même large
+  (110 fichiers et 1 336 essais dans mon cas), puisse la remplacer.
+  La correction retenue : wortlaut-444-dispo-uniformitaet entre dans le banc du
+  train et dans la liste sensible de tout lot qui touche styles.js.
+
+AVERTISSEMENT DE LECTURE
+------------------------
+  Un document de preuve ne peut pas s'attester lui-même : le commit qui ajoute
+  ce fichier n'est pas couvert par la suite qu'il décrit. Il ne touche QUE ce
+  fichier. Vérification :
+     git diff --stat f180ee04c <tête> → une seule ligne, ce document.
+
+PRODUCTION : au guichet, sur l'ordre de Wilfrid seul.
