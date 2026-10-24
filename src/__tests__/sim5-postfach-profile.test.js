@@ -35,9 +35,9 @@
 //  (`verlaufListe`), et les SOURCES des deux écrans pour les gardes de
 //  câblage — aucun mock, aucun écran supposé.
 // ============================================================
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import { readFileSync } from "node:fs";
-import { MEM, setDemo, sSet } from "../lib/storage.js";
+import { MEM, setDemo, sSet, sGet as sGetTest } from "../lib/storage.js";
 import { setVerlaufAkteur, verlaufListe } from "../lib/verlauf.js";
 import { DISPO_ALLOW, DROLE_LABEL } from "../lib/roles.js";
 import { KV_NOTIF_V2_KEY, KV_STATUS_KEY, _resetDemo } from "../modules/notifications/repository.js";
@@ -291,5 +291,215 @@ describe("SIM5 · Postfach — dans la boîte d'un autre, aucun geste n'est arm�
       .toContain("list={pf.liste || list} laedt={laedt || pf.laedt}");
     expect(GLOCKE_SRC, "…et jamais la liste qui fait sonner la cloche (badge, carte d'arrivée)")
       .toContain("const anzahl = zaehleUngelesen(list);");
+  });
+});
+
+// ============================================================
+//  ⑥ LE ROUGE DE LA VÉRIFICATION (24.10) — LES TROIS PORTES QUE LA ⑤
+//     N'ÉPROUVAIT PAS, ET LA LEÇON K12.
+//
+//  LE VERDICT, mot pour mot : « `onAktion={handleAktion}` est passé SANS
+//  condition, et `handleAktion` ne garde que `nav` et `antworten`. Trois
+//  branches appellent les portes sans vérifier `quittiert` » — `bestaetigen`
+//  (l.159), `ablehnen` (l.165), `snooze` → `erinnern` (l.166).
+//
+//  ET IL AVAIT RAISON SUR LE FOND COMME SUR LA MÉTHODE. La clause ⑤
+//  mesurait que `postfach.js` n'a pas de porte d'écriture : c'est vrai, et ce
+//  n'était pas le chemin d'écriture. Elle gardait ce qui n'était pas en
+//  doute — LEÇON K12. Les clauses ci-dessous ne lisent donc PAS la source
+//  pour prouver qu'une écriture n'a pas lieu : elles APPELLENT les vraies
+//  fonctions du dépôt (`aktionenFuer` du registre, le `onAktion` que la
+//  cloche passe vraiment au panneau, et les portes du backend KV réel), puis
+//  elles comparent le magasin.
+//
+//  POURQUOI LES TROIS PORTES SONT LE PIRE DES CINQ CHEMINS : aucune ne
+//  vérifie le destinataire. `erinnern` déplace `deadline` **par id seul**
+//  dans le sidecar PARTAGÉ, remet `gelesen_am` à null, FABRIQUE
+//  `state:notifstatus[<lecteur>][<id d'autrui>]`, et écrit une ligne de
+//  Verlauf `notification_erinnerung` qui NOMME le lecteur — l'inverse exact
+//  de « toutes les traces de l'admin sont invisibles ».
+// ============================================================
+import { aktionenFuer } from "../modules/notifications/logic.js";
+import { _kvBackend } from "../modules/notifications/repository.js";
+
+const KRITISCH = { id: "p-samir", an: "ma:samir-khaled", typ: "schicht_aenderung",
+  prioritaet: "kritisch", titel: "Schicht geändert", created_at: "2026-10-22T10:00:00.000Z" };
+
+const arten = (liste) => liste.map((a) => a.kind);
+
+describe("SIM5 · Postfach ⑥ — les gestes de mutation ne sont pas OFFERTS", () => {
+  it("le cas est réel : sans estampille, les boutons d'écriture SONT peints (contrôle négatif)", () => {
+    // Le tableau du verdict, reproduit en appelant la vraie fonction.
+    expect(arten(aktionenFuer({ ...POST[0], gelesen_am: null })),
+      "logic.js pousse un snooze sur TOUT avis non lu").toContain("snooze");
+    const k = arten(aktionenFuer(KRITISCH));
+    expect(k, "un kritisch sans accusé reçoit « Zur Kenntnis genommen »").toContain("bestaetigen");
+    expect(k).toContain("snooze");
+    const zuweisung = arten(aktionenFuer({ id: "z1", an: "ma:samir-khaled",
+      typ: "schicht_zuweisung", prioritaet: "wichtig", titel: "Schicht",
+      deadline: "2099-01-01T00:00:00.000Z" }));
+    expect(zuweisung, "une Zuweisung à venir offre les trois").toContain("bestaetigen");
+    expect(zuweisung).toContain("ablehnen");
+    expect(zuweisung).toContain("snooze");
+  });
+
+  it("estampillé `nurAnsicht`, plus AUCUN geste d'écriture — et l'ouverture reste", () => {
+    for (const n of [{ ...POST[0], gelesen_am: null }, KRITISCH,
+      { id: "z1", an: "ma:samir-khaled", typ: "schicht_zuweisung", prioritaet: "wichtig",
+        titel: "Schicht", deadline: "2099-01-01T00:00:00.000Z" }]) {
+      const a = arten(aktionenFuer({ ...n, nurAnsicht: true }));
+      expect(a, `bestaetigen encore offert sur ${n.id}`).not.toContain("bestaetigen");
+      expect(a, `ablehnen encore offert sur ${n.id}`).not.toContain("ablehnen");
+      expect(a, `snooze encore offert sur ${n.id}`).not.toContain("snooze");
+      expect(a, `antworten encore offert sur ${n.id}`).not.toContain("antworten");
+      expect(a.every((k) => k === "nav"), "seule l'ouverture survit").toBe(true);
+    }
+  });
+
+  it("on désarme, on n'enferme pas : un avis qui a une cible garde son « Öffnen »", () => {
+    const mitZiel = { ...KRITISCH, ziel: { tab: "schichten" } };
+    expect(arten(aktionenFuer({ ...mitZiel, nurAnsicht: true }))).toEqual(["nav"]);
+    expect(aktionenFuer({ ...mitZiel, nurAnsicht: true })[0].ziel).toEqual({ tab: "schichten" });
+    // sans cible, rien à ouvrir — donc rien, et surtout pas un geste d'écriture
+    expect(aktionenFuer({ ...KRITISCH, nurAnsicht: true })).toEqual([]);
+  });
+
+  it("l'estampille vit sur la COPIE de lecture, jamais dans le magasin", async () => {
+    const vorher = JSON.stringify(MEM["state:notifv2"]);
+    const union = await postfachUnion();
+    const fremd = postfachFilter(union, "ma:dorian-hellmann", { fremd: true });
+    expect(fremd.length).toBeGreaterThan(0);
+    expect(fremd.every((n) => n.nurAnsicht === true), "chaque avis d'une boîte étrangère").toBe(true);
+    expect(postfachFilter(union, "ma:dorian-hellmann").some((n) => n.nurAnsicht),
+      "la boîte PROPRE n'est pas estampillée — tous ses gestes restent armés").toBe(false);
+    expect(JSON.stringify(MEM["state:notifv2"]), "l'estampille a fui dans le magasin").toBe(vorher);
+    expect((await sGetTest(KV_NOTIF_V2_KEY)).some((n) => n.nurAnsicht)).toBe(false);
+  });
+});
+
+// ------------------------------------------------------------
+//  CONTRÔLE NÉGATIF — la porte elle-même EST dangereuse. C'est la barrière
+//  qui protège, pas `erinnern`. Si quelqu'un retire la barrière en croyant la
+//  porte prudente, ce cas-ci le détrompe.
+//
+//  Il tourne AVANT le banc de la barrière, et c'est obligatoire : `spure`
+//  importe `lib/verlauf.js` DYNAMIQUEMENT, donc après le `vi.resetModules()`
+//  du montage sans DOM la trace partirait dans une autre instance du module
+//  et ce cas-ci ne verrait plus rien — il se croirait vert pour une raison
+//  d'outillage. Un garde qui peut devenir vert par accident ne garde rien.
+// ------------------------------------------------------------
+describe("SIM5 · Postfach ⑥ — pourquoi la barrière est le seul rempart", () => {
+  it("`erinnern` appelé pour l'avis d'un AUTRE écrit : par id seul, sans destinataire", async () => {
+    // semé par la VRAIE porte d'émission, comme le banc SPUR de la maison
+    const frist = new Date(Date.now() + 3600000).toISOString();
+    await _kvBackend.sende({ id: "ctrl-dorian", an: "ma:dorian-hellmann", typ: "schicht_kritisch",
+      prioritaet: "kritisch", titel: "Kritische Schicht", deadline: frist });
+    const vorher = JSON.stringify(MEM["state:notifv2"]);
+    await _kvBackend.erinnern(ADMIN, "ctrl-dorian", 3); // l'avis de Dorian, par l'Administrator
+    expect(JSON.stringify(MEM["state:notifv2"]),
+      "la porte ne vérifie PAS le destinataire — elle a déplacé la Frist d'autrui").not.toBe(vorher);
+    expect(((MEM["state:notifstatus"] || {})["dispo:master"] || {})["ctrl-dorian"],
+      "elle a FABRIQUÉ une entrée dans le carnet du lecteur pour l'avis d'un autre").toBeTruthy();
+    const log = await verlaufListe("notifications");
+    const e = log.find((x) => x.aktion === "notification_erinnerung");
+    expect(e, "et elle a tracé").toBeTruthy();
+    expect(e.ref).toBe("ctrl-dorian");
+    expect(e.details.empfaenger, "une ligne de Verlauf au nom du LECTEUR").toBe("dispo:master");
+  });
+});
+
+// ------------------------------------------------------------
+//  LA BARRIÈRE D'ÉCRITURE, ÉPROUVÉE SUR LE `onAktion` QUE LA CLOCHE PASSE
+//  VRAIMENT — pas sur une lecture de sa source.
+//
+//  Pas de DOM dans cette suite (convention de la maison, cf. lot522) : React
+//  est réduit à ses crochets, le panneau est remplacé par une sentinelle qui
+//  retient ses props, et `usePostfach` rend une boîte ÉTRANGÈRE. On appelle
+//  ensuite `onAktion` avec les trois gestes du verdict et on compare le
+//  magasin, octet pour octet.
+// ------------------------------------------------------------
+describe("SIM5 · Postfach ⑥ — la barrière d'écriture du panneau", () => {
+  /** Monte la cloche sans DOM et rend les props reçues par le panneau. */
+  async function panelProps({ fremd }) {
+    vi.resetModules();
+    const gesten = {
+      markGelesen: vi.fn(), markAlleGelesen: vi.fn(), bestaetigen: vi.fn(), ablehnen: vi.fn(),
+      erinnern: vi.fn(), markUngelesen: vi.fn(), quittungZuruecknehmen: vi.fn(),
+      letzteLesemarkierungZuruecknehmen: vi.fn(), ablehnungGrundKorrigieren: vi.fn(),
+      refresh: vi.fn(), list: [], laedt: false, bereit: true, fehler: null,
+    };
+    vi.doMock("react", async (orig) => {
+      const vrai = await orig();
+      return { ...vrai, useEffect: () => {}, useRef: () => ({ current: null }),
+        useState: (i) => [typeof i === "function" ? i() : i, () => {}] };
+    });
+    vi.doMock("../modules/notifications/hooks.js", () => ({ useNotifications: () => gesten }));
+    vi.doMock("../modules/notifications/postfach.js", async (orig) => ({
+      ...(await orig()),
+      usePostfach: () => ({ box: fremd ? "ma:dorian-hellmann" : "dispo:master", setBox: () => {},
+        boxen: [{ id: "dispo:master", art: "dispo", eigen: true },
+          { id: "ma:dorian-hellmann", art: "ma", eigen: false }],
+        eigen: "dispo:master", fremd, liste: fremd ? [] : null, laedt: false }),
+    }));
+    const panel = vi.fn(() => null);
+    vi.doMock("../modules/notifications/components/NotificationCenter.jsx", () => ({ default: panel }));
+    // le lien profond du push ouvre le panneau au premier rendu (chaîne push)
+    globalThis.window = { location: { href: "https://josan.app/?notif=p-dorian" },
+      history: { replaceState() {} }, addEventListener() {}, removeEventListener() {} };
+    globalThis.document = { addEventListener() {}, removeEventListener() {}, hidden: false };
+    const { default: Glocke } = await import("../modules/notifications/components/NotificationBell.jsx");
+    const geoeffnet = [];
+    const baum = Glocke({ who: ADMIN, userId: "u-1", onOpen: (n) => geoeffnet.push(n), toast: () => {} });
+    // Un composant rendu dans l'arbre n'est pas APPELÉ : React le ferait, ce
+    // banc n'a pas de DOM. On descend donc l'arbre d'éléments à la main
+    // jusqu'à la sentinelle qui remplace le panneau, et on lit ses props —
+    // c'est-à-dire ce que la cloche passe VRAIMENT au centre de notifications.
+    const suche = (el) => {
+      if (!el || typeof el !== "object") return null;
+      if (Array.isArray(el)) { for (const k of el) { const t = suche(k); if (t) return t; } return null; }
+      if (el.type === panel) return el.props;
+      return suche(el.props && el.props.children);
+    };
+    const props = suche(baum);
+    expect(props, "le panneau n'est pas dans l'arbre — le lien profond n'a pas ouvert la cloche")
+      .toBeTruthy();
+    return { props, gesten, geoeffnet };
+  }
+
+  afterEach(() => { vi.resetModules(); vi.doUnmock("react"); });
+
+  it("dans une boîte étrangère, `onAktion` refuse bestaetigen, ablehnen et snooze", async () => {
+    const { props, gesten } = await panelProps({ fremd: true });
+    expect(typeof props.onAktion, "le panneau doit garder un handler : `nav` reste").toBe("function");
+    const n = { id: "p-dorian", an: "ma:dorian-hellmann", typ: "schicht_zuweisung",
+      prioritaet: "kritisch", titel: "Schicht zugewiesen" };
+    await props.onAktion(n, { kind: "bestaetigen" });
+    await props.onAktion(n, { kind: "ablehnen" }, { grund: "nein" });
+    await props.onAktion(n, { kind: "snooze", stunden: 24 });
+    await props.onAktion(n, { kind: "antworten" });
+    expect(gesten.bestaetigen, "bestaetigen a été appelé dans la boîte d'un autre").not.toHaveBeenCalled();
+    expect(gesten.ablehnen, "ablehnen a été appelé dans la boîte d'un autre").not.toHaveBeenCalled();
+    expect(gesten.erinnern, "erinnern a déplacé la Frist d'autrui").not.toHaveBeenCalled();
+    expect(gesten.markGelesen, "une quittance de lecture n'appartient qu'à celui qui lit")
+      .not.toHaveBeenCalled();
+  });
+
+  it("`nav` PASSE encore : ouvrir un écran est une lecture, pas une mutation", async () => {
+    const { props, gesten, geoeffnet } = await panelProps({ fremd: true });
+    await props.onAktion({ id: "p-dorian", ziel: { tab: "schichten" } },
+      { kind: "nav", ziel: { tab: "schichten" } });
+    expect(geoeffnet.length, "la cible ne s'est pas ouverte — on a désarmé ET enfermé").toBe(1);
+    expect(geoeffnet[0].ziel).toEqual({ tab: "schichten" });
+    expect(gesten.markGelesen, "mais ouvrir n'accuse PAS la lecture d'autrui")
+      .not.toHaveBeenCalled();
+  });
+
+  it("dans SA boîte, les trois gestes passent — le lot ne retire rien à personne", async () => {
+    const { props, gesten } = await panelProps({ fremd: false });
+    const n = { id: "x1", an: "dispo:master", typ: "freigabe", prioritaet: "kritisch", titel: "X" };
+    await props.onAktion(n, { kind: "bestaetigen" });
+    await props.onAktion(n, { kind: "snooze", stunden: 3 });
+    expect(gesten.bestaetigen).toHaveBeenCalledWith("x1");
+    expect(gesten.erinnern).toHaveBeenCalledWith("x1", 3);
   });
 });
