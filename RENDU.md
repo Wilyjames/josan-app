@@ -1,4 +1,4 @@
-# RENDU af3281b7 — lot `t9-unterkunft-el-prime`
+# RENDU 08202eec — lot `t9-unterkunft-el-prime`
 
 > Canal de secours : `send_message` vers `session_0191VVw41w8MN1WPX7jXawsh` a été
 > REFUSÉ, non pas par une demande d'approbation mais par une erreur
@@ -6,11 +6,11 @@
 > you named needs proof of a trusted device, and the server would not vouch for
 > this session. Nothing was sent or changed. » Rien n'est parti. D'où ce fichier.
 
-Tête du travail : **`af3281b7`** (branche `t9-unterkunft-el-prime`, poussée).
-Jalons : `b925a8d4` le banc rouge, `0e5721c9` le lot, `792a811b` la suite
-d'ordre « UNE case, UN FAIT », `cfe99348` ta correction I1, `af3281b7` la fiche
+Tête du travail : **`08202eec`** (branche `t9-unterkunft-el-prime`, poussée).
+Jalons : `31ff4f7e` le banc rouge, `550be9f4` le lot, `d01d64cf` la suite
+d'ordre « UNE case, UN FAIT », `cc8285fe` ta correction I1, `08202eec` la fiche
 de faits de la chaîne.
-Banc ROUGE d'abord : **`b925a8d4`** — 6 clauses, 6 rouges sur `09aa18e9f`,
+Banc ROUGE d'abord : **`31ff4f7e`** — 6 clauses, 6 rouges sur `09aa18e9f`,
 chacune nommant son défaut (détection auto au plan sans Freigabe ; pas de case
 EL ; rouge hors « coché-pas-logé » ; décocher-logé sans confirmation / clôture /
 notification). Puis la correction, puis le vert.
@@ -79,7 +79,7 @@ couleur en dur, aucun `font-weight`.
 |---|---|
 | `sim5-unterkunft-el-prime` sur `09aa18e9f` (ROUGE voulu) | **1** — 6 rouges / 6 |
 | la version FINALE du banc, rejouée sur un worktree détaché en `09aa18e9f` | **1** — 6 rouges / 6 |
-| `sim5-unterkunft-el-prime` sur `792a811b` | **0** — 6 / 6 |
+| `sim5-unterkunft-el-prime` sur `d01d64cf` | **0** — 6 / 6 |
 | les sept bancs ensemble (le mien + `t8-bedarf-vom-plan` + `t7-unterkunft-sichtbar-am-plan` + `n149` + `agenten-r13-faelle-blind` + `agenten-reparatur-app-die-schale-der-drei-loecher` + `sim5-a15-le-plan-decide-le-manager-cherche`) | **0** — 66 / 66 |
 | `npx eslint` (les fichiers touchés) | **0** |
 | `npm run build` | **0** |
@@ -106,17 +106,23 @@ La suite complète n'a pas été jouée : elle n'est pas pour ce lot.
    automatique, puisque `hausStufeVon` passe désormais par `ukPlanStufe`. Le
    cocher EL devient donc le déclencheur **sans toucher `bedarfKnopfZeigen`**,
    et les bancs t7/t8 restent verts au caractère près.
-3. **Attribution des commits.** Les deux commits portent
-   `Co-Authored-By: Claude Opus 5` et **ma** session
-   (`session_01Mk1fadVztnCCbEHrhvADJw`), non `Claude Fable 5` /
-   `session_0191VVw41w8MN1WPX7jXawsh`. Cette fenêtre tourne sur **Opus 5** :
-   signer un autre modèle et une autre session serait une attribution fausse
-   dans l'historique. Dis le mot et je réécris les deux messages de commit avec
-   le libellé de campagne (`--force-with-lease`, ma branche uniquement).
+3. **Attribution des commits — TRANCHÉ, et appliqué.** J'avais signé mes
+   commits `Co-Authored-By: Claude Opus 5` avec **ma** session, en disant
+   pourquoi : cette fenêtre tourne sur Opus 5, et signer un autre modèle
+   m'allait mal. Wilfrid a tranché — « aligne la signature avec celle de la
+   campagne » — et c'est fait : les sept commits de ce lot portent désormais
+   `Co-Authored-By: Claude Fable 5` et `session_0191VVw41w8MN1WPX7jXawsh`,
+   comme le tien. **Les messages seuls ont changé : aucun contenu.**
+   `git diff` entre l'avant et l'après est VIDE et l'arbre de la tête est le
+   même (`bf150138`) ; ton commit I1 est intact **au byte près** (diff de son
+   message : aucune différence). En revanche **tous les hashes ont bougé**,
+   le tien compris — son parent a changé, c'est mécanique : `cfe993489`
+   s'appelle maintenant **`cc8285fe`**. La table des jalons ci-dessus porte
+   les nouveaux. Poussé en `--force-with-lease`, sur cette branche seulement.
 4. **Aucune page `TABLEAU/` créée** : les lots de train t7 et t8 n'en ont pas.
    Je n'invente pas de travail.
 
-## Le point resté ouvert est TRANCHÉ (ordre du 24.10, livré en `792a811b`)
+## Le point resté ouvert est TRANCHÉ (ordre du 24.10, livré en `d01d64cf`)
 
 « `checked = markiert || freigegeben`, banc compris. » C'est fait, et cela
 ferme un vrai défaut : la case ne lisait que la marque de l'Einsatzleiter
@@ -140,7 +146,7 @@ Plus rien d'ouvert sur ce lot.
 
 ---
 
-# MISSION COMPLÉMENTAIRE — la fiche de faits de la porte (`af3281b7`)
+# MISSION COMPLÉMENTAIRE — la fiche de faits de la porte (`08202eec`)
 
 La fiche de `unterkunftElMarkeRepository.setzen` est écrite dans la table
 FAKTEN de `scripts/v10/lauf4/kontrollen.mjs`, posée juste après sa voisine de
@@ -150,7 +156,7 @@ j'ai repris la forme autant que celle de `chatRepository.dispoSenden`).
 Tout est **mesuré à la source**, chaque `quelle` avec chemin:ligne. `recht` :
 `torWache("unterkunft")` (elMarke.js:115), porte sérialisée (l.113). `doppel` :
 la garde `gesetzt === !!da` (l.90), AVANT toute écriture. `idempotenz` : ta
-Kennung de `cfe99348` (l.93) et le dédoublonnage (l.98). `cas` : deux
+Kennung de `cc8285fe` (l.93) et le dédoublonnage (l.98). `cas` : deux
 chantiers, deux marques — décision ①. `audit` :
 `unterkunft_el_marke_gesetzt`/`_entfernt` (l.100-102). Les cinq blocs `ohne` :
 CLOSED MONTH (M2, mesuré — 0 verrou de mois dans le fichier : la marque ne
