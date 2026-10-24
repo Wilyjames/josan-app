@@ -88,11 +88,15 @@ const _marken = {
     // recochee n'ecrit pas une ligne de Verlauf qui raconte un geste qui n'a
     // pas eu lieu.
     if (gesetzt === !!da) return { marke: da, geaendert: false };
+    // LA KENNUNG (Gate Sweep I1) : la marque porte son id déterministe —
+    // le même couple (personne, chantier) reposé REMPLACE, il ne duplique pas.
+    const kennung = elMarkeSchluessel({ maId: id, name: wer, baustelle: bs });
     const marke = gesetzt
-      ? { baustelle: bs, mitarbeiterId: id || null, mitarbeiterName: wer,
+      ? { id: kennung, baustelle: bs, mitarbeiterId: id || null, mitarbeiterName: wer,
         gesetztVon: clean(akteur) || null, am: new Date().toISOString() }
       : null;
-    await sSet(UK_EL_MARKE_KEY, { marken: gesetzt ? [...alle, marke] : alle.filter((m) => m !== da) });
+    const ohneDoppel = alle.filter((m) => m !== da && !(m && m.id === kennung));
+    await sSet(UK_EL_MARKE_KEY, { marken: gesetzt ? [...ohneDoppel, marke] : ohneDoppel });
     await logEreignis({ domaene: "unterkunft",
       aktion: gesetzt ? "unterkunft_el_marke_gesetzt" : "unterkunft_el_marke_entfernt",
       akteur, ref: elMarkeSchluessel({ maId: id, name: wer, baustelle: bs }),
