@@ -4,6 +4,79 @@
 (Le canal `send_message` est refusé pour cette session : `elevated_session_untrusted_device`,
 non ré-essayable, sur `session_0191VVw41w8MN1WPX7jXawsh` comme sur `@parent`. D'où ce fichier.)
 
+## Réponse littérale aux quatre points du battement de coordination
+
+> La tête vue (`345c0232f`) était une en retard : `RENDU.md` est à la racine depuis `bdfed618`,
+> et la tête courante est `83927931`. `git ls-tree --name-only origin/t9-postfach-profile`
+> montre `RENDU.md`.
+
+**① Tête** — `83927931` (lot : `345c0232`, rouge : `2a742d89`).
+
+**② `numstat n = m` par fichier, pour les quatre fichiers nommés** (diff cumulé
+`09aa18e9` → `origin/t9-postfach-profile`) :
+
+| fichier | numstat | `wc -l` |
+|---|---|---|
+| `src/modules/notifications/components/NotificationBell.jsx` | **7 / 7** | 294 (invariant) |
+| `src/modules/notifications/components/NotificationCenter.jsx` | **0 / 0** — pas une ligne de diff | 504 (invariant) |
+| `src/modules/notifications/repository.js` | **0 / 0** — pas une ligne de diff | 1957 (invariant) |
+| `src/modules/notifications/logic.js` | **0 / 0** — pas une ligne de diff | 577 (invariant) |
+
+`NotificationCenter.jsx` n'est pas touché du tout : le filtrage par boîte se fait **en amont**,
+sur la liste passée au panneau, donc les quatre marqueurs épinglés par les bancs (konf2-S07) ne
+sont ni remplacés ni déplacés — ils sont encore à leurs lignes 476, 480, 484 et 491.
+`repository.js` et `logic.js` ne bougent pas non plus : `postfach.js` les **importe**
+(`istDispoZiel`, `wendeStatusAn`, `SIEHT_ALLE_DISPO`, `KV_NOTIF_V2_KEY`, `KV_STATUS_KEY`) plutôt
+que de recopier leurs règles.
+
+**③ Codes nus des bancs** :
+
+```
+# rouge, commité seul (2a742d89)
+npx vitest run src/__tests__/sim5-postfach-profile.test.js
+  Error: Cannot find module '../modules/notifications/postfach.js'
+  Test Files  1 failed (1)        Tests  no tests              EXIT=1
+
+# vert, avec le banc de la coque (345c0232)
+npx vitest run src/__tests__/sim5-postfach-profile.test.js src/__tests__/p3.coque.test.js
+  Test Files  2 passed (2)        Tests  105 passed (105)      EXIT=0
+
+# suite complète des bancs notifications (103 fichiers)
+  Test Files  103 passed (103)    Tests  1354 passed (1354)    EXIT=0
+```
+
+`src/__tests__/p3.coque.test.js` : **0 / 0**, `wc -l` 1099 — non modifié. La ligne 851 est
+intacte, au caractère près :
+
+```js
+    expect(GLOCKE_JSX).toContain('<i className="nbell-badge">{anzahl > 99 ? "99+" : anzahl}</i>');
+```
+
+Elle passe, et le cas voisin qui lit les ancres de la cloche aussi : `ankerLiteral(GLOCKE_JSX)`
+rend toujours exactement `["schale-glocke", "schale-glocke-knopf", "schale-glocke-ruf",
+"schale-glocke-panel"]` — le sélecteur ne porte aucun `data-anker`.
+
+**④ Critère « admin invisible » — confirmé, et mesuré** (cas ④ et ⑤ du banc) :
+
+- *aucune écriture* : après la lecture du Postfach général **et** de quatre boîtes étrangères
+  (`ma:dorian-hellmann`, `ma:samir-khaled`, `dispo:lohn`, `konto:k-7731`), `state:notifv2` et
+  `state:notifstatus` sont identiques **octet pour octet** (comparaison `JSON.stringify` avant /
+  après), `Object.keys(MEM)` est inchangé (aucune clé de stockage fabriquée), et
+  `verlaufListe("notifications")` rend `[]` — pas une ligne ;
+- *aucun appel `spure`* : la source de `postfach.js` est lue par le banc et ne contient ni
+  `spure(`, ni `sSet(`, ni `sSeriell(`, ni `logEreignis` — seulement `sGet(`. Les deux chemins
+  nommés dans l'ordre (`notifications_alle_gelesen` l.491/1199,
+  `notifications_lesemarkierung_zurueckgenommen` l.531/1316) sont donc **inatteignables depuis
+  une boîte étrangère** ;
+- *aucun geste de mutation offert* : la boîte étrangère se lit comme la vue empruntée du n°302
+  (`quittiert = quittProp && !pf.fremd`), et les gardes « sans handler, pas de bouton » du
+  panneau retirent d'elles-mêmes « Alle als gelesen », la reprise de marquage, la reprise de
+  quittance, la correction de motif et le balayage 🧹 (`onAufgeraeumt={pf.fremd ? null : refresh}`).
+  Le clic sur le corps d'un avis ne pose pas `gelesen_am` non plus (`oeffne` est tenu par le même
+  `quittiert`). Le sélecteur lui-même n'appelle ni `markGelesen`, ni `markAlleGelesen`, ni le
+  repository — le banc le vérifie dans sa source — et il affiche « Nur Ansicht — fremdes
+  Postfach ».
+
 ## Ce qui est livré — phase 1 de l'ordre du 24.10
 
 Un sélecteur de sous-Postfach **au-dessus** du centre de notifications existant, qui filtre par
