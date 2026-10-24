@@ -2201,6 +2201,6 @@ citant `BEWEIS-BANC-2026-11-26.jsonl:459` ; DOUBLE CLICK `stand:"ohne" grund:"D2
 il est mal nommé.** Avant de rejouer quoi que ce soit, le remède est de nommer :
 `stand` → `codeStand` dans la cellule, ou `banc.stand` → `banc.lauf`. Et une
 empreinte qui n'est écrite nulle part n'est pas une garde : ou la ligne de preuve
-la porte, ou le détecteur s'en va et le registre dit qu'il ne sait pas datér.
+la porte, ou le détecteur s'en va et le registre dit qu il ne sait pas dater.
 
 Rien touché : l'artefact est généré, et le générateur est à POSE.
