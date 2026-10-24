@@ -824,3 +824,33 @@ Toutes ont livré : POSTFACH `3c2257988`, GS③ `37e0bb85b`, Teamleiter `d1d1e22
 GS④ `6ec122993`, plus les six archivées et KW44 rayée. **La campagne est entre les
 mains de d2 (tri et fonte) et de POSE (suite et pose).** Mon rôle se réduit à
 relayer, mesurer et tenir le JOURNAL.
+
+### Précisions du battement 7 (après vérification croisée avec POSE)
+
+- **Aucune mesure de suite n'existe sur `154b2d1b7`** : POSE a interrompu cette
+  course pour lancer immédiatement celle sur `4b4a092cc`, une course qui ne peut
+  pas autoriser une pose ne valant pas trente minutes de mur. Ce qui est vérifié
+  sur `154b2d1b7` est **statique** seulement (ascendances, C1 par `patch-id`,
+  `App.jsx` 1:1, forme). Consigné pour qu'aucun verdict ne lui soit prêté.
+- **Jumeau ② réglé** : `t9-unterkunft-el-prime` rend `gesetzt=0 entfernt=0` dans
+  `aktionen.js` — **le lot n'a pas écrit les libellés**, la réparation de POSE est
+  la seule qui existe. Rien à départager.
+- **Jumeau ① confirmé** : `t9-postfach-profile` a **bien fait** la conversion
+  (zéro `<select>` natif hors commentaire, 5 `JosanWahl`). Les deux réparent
+  vraiment. La version de POSE est conservée dans la fonte, mais **il faudra
+  trancher explicitement à la prochaine fonte au lieu de laisser un merge
+  choisir.**
+- **Deux conflits d'écrivain à signaler à d2 AVANT la prochaine fonte** :
+  `t9-unterkunft-el-prime` touche `kontrollen.mjs` alors que **GS③ en est
+  l'écrivain désigné — jeton que j'ai donné moi-même**, donc le conflit est à moi
+  de signaler ; et `hotfix-uk-jeton-manuell` a **absorbé les sept fichiers de
+  `w-kraftstoff-weg-toleranz`**. « Deux écrivains sur un même fichier, c'est la
+  fabrique à jumeaux » (POSE) — trois jumeaux en une journée.
+- **POSE pose dès le vert sur `4b4a092cc`, sans attendre le tri des sept**, et je
+  n'y mets aucune réserve : les têtes bougent plus vite que le tri, et l'ordre de
+  Wilfrid est de déployer dès que c'est vert. La pose est son mandat, pas le mien.
+- **LE CANAL EST UN DÉFAUT D'OUTILLAGE À PART ENTIÈRE**, au même titre que les
+  quatre gardes de forme. Quatre fenêtres ont livré sans pouvoir le dire ; j'en
+  ai qualifié deux de « muettes » auprès de d2. **La campagne a passé la journée
+  à prendre des silences imposés pour des absences de travail, et j'y ai
+  contribué.** À régler avant la prochaine vague, pas après.
