@@ -21,9 +21,6 @@ import { chatRepository, CHAT_KONV_KEY } from "../repository.js";
 import { wochenFaeden, darfDispoChatSchreiben, maBaustellen, maSchichten,
   baustelleKonvId } from "../logic.js";
 import { notificationsRepository } from "../../notifications/repository.js";
-// RE-VISEE T11 : la clause ② lit la matrice elle-meme, pour montrer que le fil
-// se deduit de `material` SEUL — `plan` restant ferme au Teamleiter.
-import { darfSchreiben } from "../../../lib/roles.js";
 
 // ------------------------------------------------------------
 //  Une semaine à VENIR (fil vivant) et une semaine PASSÉE (fil archivé),
@@ -118,30 +115,20 @@ describe("CHAT · ABC ② — qui écrit depuis la Disposition", () => {
       expect(darfDispoChatSchreiben(r), r).toBe(true);
   });
 
-  // 24.10.2026, RE-VISEE T11 (Q1 du lot t10) : `material` est RENDU au Teamleiter
-  // (roles.js l.930 — le Wortlaut du 19.07 le NOMME titulaire du geste, et un ordre
-  // nomme bat la regle generale du 24.10). Clause re-visee 1:1.
-  //
-  // LA CONSEQUENCE DERIVEE SE RENVERSE, ET C EST MESURE. Ce droit n a pas de
-  // domaine a lui : `darfDispoChatSchreiben` (logic.js l.419-423) le deduit de
-  // l UNION de `DISPO_CHAT_BEREICHE` = ["plan", "material"] (l.417) — un
-  // `.some`, pas un `.every`. Le hotfix du 24.10 lui retirait LES DEUX, et le
-  // fil se fermait ; la re-visee lui rend `material`, donc UN des deux suffit
-  // et le fil SE ROUVRE. On ne pose rien ici pour le refermer : il faudrait
-  // soit passer l union en intersection (le profil `material`, qui n a PAS
-  // `plan`, perdrait son propre fil), soit nommer le Teamleiter en exception
-  // dans ce fichier — la seconde autorite sur la meme question que logic.js
-  // l.401-407 interdit depuis le n°319, et contre le Wortlaut qui NOMME les
-  // trois profils du fil (einsatzleiter, material, teamleiter). Le fil suit
-  // donc la matrice, comme le fichier le dit. Porte a la coordination.
-  it("le Teamleiter RETROUVE le fil de chantier — droit DERIVE de plan+material (union)", () => {
-    expect(darfDispoChatSchreiben("teamleiter")).toBe(true);
-    // ...par `material` SEUL : `plan` lui reste ferme, et un seul des deux suffit
-    expect(darfSchreiben("material", "teamleiter")).toBe(true);
-    expect(darfSchreiben("plan", "teamleiter")).toBe(false);
-    // et il le reperd des que l Administrateur decoche les DEUX Bereiche
-    expect(darfDispoChatSchreiben("teamleiter",
-      { plan: ["master"], material: ["master"] })).toBe(false);
+  // 24.10.2026, ORDRE DE WILFRID (hotfix) : « par exemple le Einsatztabelle il peut voir sans ecrire ». Le Teamleiter quitte DISPO_PLAN_SCHREIBT (roles.js l.922) et MATERIAL_SCHREIBT (l.930) ; il garde les DEUX VUES. Clause remplacee 1:1.
+  // CONSEQUENCE RAPPORTEE, PAS CHOISIE : ce droit est DERIVE — il n a pas de
+  // domaine a lui, `darfDispoChatSchreiben` le deduit de `DISPO_CHAT_BEREICHE`
+  // = ["plan", "material"] (logic.js l.417), les deux que l ordre lui retire.
+  // C est exactement la dette que roles.js nomme l.1547-1555 : la clef `chat`
+  // reste libre « pour le jour ou Wilfrid tranchera le fil de chantier », et
+  // la creer ici ouvrirait le fil aux quinze sans que personne l ait decide.
+  // IL N EST PAS RENDU MUET : le Sakra-Kanal, les Nachrichten, le Postfach
+  // d Abteilung et le Schwarzes Brett lui restent (banc SIM5 ⑴). Seul ce fil
+  // de chantier-ci se ferme. Porte a Wilfrid dans RENDU.md.
+  it("le Teamleiter n écrit plus sur le fil de chantier — droit DERIVE de plan+material", () => {
+    expect(darfDispoChatSchreiben("teamleiter")).toBe(false);
+    // et il le retrouve des que l Administrateur recoche l un des deux Bereiche
+    expect(darfDispoChatSchreiben("teamleiter", { plan: ["master", "teamleiter"] })).toBe(true);
   });
 
   it("les autres ne écrivent PAS — et « aucun rôle » n'est pas un droit", () => {
