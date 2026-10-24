@@ -34,7 +34,7 @@ import { lohnMonatSperrtKosten } from "../../lib/lohn.js";
 // précédent, ni la suite des mouvements. Le voisin `entscheidungen.js` trace
 // chacune de ses écritures avec vorher/nachher — cette porte le fait désormais
 // aussi (doctrine n°158 : une écriture sans logEreignis est une faute).
-import { logEreignis } from "../../lib/verlauf.js";
+import { logEreignis, verlaufListe } from "../../lib/verlauf.js";
 // 04.09.2026, agents (audit ENTSCHEIDUNGEN, §6.6 + point 8 de la liste des
 // verrous ; audit SZENARIEN S59/S60) — LES DEUX GARDES QUI MANQUAIENT ICI.
 //  ① Le rôle : `grep darfSchreiben modules/statistik/` rendait ZÉRO. Le
@@ -501,12 +501,43 @@ const kv = {
 
   /** Le retour : la période revient au VORSCHLAG automatique. Motif
    *  obligatoire — c'est une décision qu'on défait, et l'Erlös rebouge. */
-  async rechnungZeitraumZuruecksetzen({ nr, akteur, drole, grund, vorher = null }) {
+  async rechnungZeitraumZuruecksetzen({ nr, akteur, drole, grund, vorher = null,
+    clientRequestId = null }) {
     await rollenWacheGeregelt(drole);
     if (!clean(nr)) throw new Error("Rechnungsnummer fehlt");
     if (!clean(grund))
       throw new Error("Zurücksetzen braucht einen Grund — er bleibt im Verlauf.");
     if (vorher) { await monatsWache(vorher.von); await monatsWache(vorher.bis); }
+    // ============================================================
+    //  24.10.2026 · GATE SWEEP ① — CE QUE LE REJEU CHANGEAIT ICI : LA TRACE.
+    //
+    //  Cette porte ne DÉTIENT pas la donnée (`state:finanzen`, écrit par
+    //  l'écran) : elle est la garde et le JOURNAL. Son seul effet de monde est
+    //  donc sa ligne de Verlauf — et elle en posait une PAR APPEL. Deux
+    //  départs du même clic écrivaient deux fois « la période a été remise au
+    //  Vorschlag », sur un geste qui n'a rebougé l'Erlös qu'une seule fois :
+    //  le lendemain, personne ne peut plus dire si la facture a été remise une
+    //  fois ou deux. La cloche était déjà gardée (id déterministe, train 4) ;
+    //  la trace ne l'était pas.
+    //
+    //  LE MAGASIN DE CETTE PORTE EST LE JOURNAL : c'est donc LUI qu'on relit
+    //  pour reconnaître l'envoi, par la clef de l'émetteur rangée dans
+    //  `details` (`clientRequestId`, l'idiome de la maison —
+    //  `zeitbefundRepository.abrechnungNachtragen`, zeitbefund/repository.js
+    //  l.992-999). On ne lit que la FENÊTRE DU JOUR : un envoi rejoué le
+    //  lendemain est un acte neuf, et il doit s'écrire. La clef se lit APRÈS
+    //  le droit, le motif et les deux mois clos : elle ne transforme jamais un
+    //  geste refusé en geste accepté.
+    // ============================================================
+    const ruf = clean(clientRequestId) || null;
+    if (ruf) {
+      const heute = isoDay(new Date()).slice(0, 10);
+      const schon = (await verlaufListe("statistik", { von: heute, bis: heute }))
+        .find((e) => e && e.aktion === "rechnung_zeitraum_zurueckgesetzt"
+          && e.details && e.details.clientRequestId === ruf);
+      if (schon) return schon.details.unveraendert
+        ? { nr: clean(nr), unveraendert: true } : { nr: clean(nr) };
+    }
     const zeit = (z) => (z && (z.von || z.bis) ? `${z.von || "—"} – ${z.bis || "—"}` : "—");
     // 23.09.2026 (Gate Sweep ⑦) — K1690, comme `rechnungZeitraumSetzen` : une
     // Rechnung sans période posée (l'écran l'a déjà remise au Vorschlag, et
@@ -516,7 +547,7 @@ const kv = {
     await logEreignis({ domaene: "statistik", aktion: "rechnung_zeitraum_zurueckgesetzt", akteur,
       ref: clean(nr), grund: clean(grund),
       vorher: zeit(vorher), nachher: "Vorschlag (auto)",
-      details: { nr: clean(nr), unveraendert } });
+      details: { nr: clean(nr), unveraendert, ...(ruf ? { clientRequestId: ruf } : {}) } });
     if (unveraendert) return { nr: clean(nr), unveraendert };
     try {
       const { notificationsRepository } = await import("../notifications/repository.js");

@@ -1751,9 +1751,31 @@ const kv = {
     return { storniert, rueck };
   },
 
-  async qrEinzelKategorieSetzen(kategorie, aktiv, wer) {
+  async qrEinzelKategorieSetzen(kategorie, aktiv, wer, clientRequestId = null) {
     const S = norm(await sGet(MATERIAL_KEY, null));
     const vorher = !!(S.qrEinzelKategorien || {})[kategorie];
+    // ============================================================
+    //  24.10.2026 · GATE SWEEP ① — LE REGLAGE NE DOUBLAIT PAS, SON JOURNAL SI.
+    //
+    //  Le bloc ci-dessous a raison sur le REGLAGE : il POSE une valeur
+    //  (`[kategorie]: !!aktiv`), il n'empile rien, et reposer la meme valeur
+    //  ne double aucun reglage. Mais l'appel empile DEUX FOIS ailleurs : une
+    //  ligne de plus dans le journal prive `audit` et une ligne de plus au
+    //  Verlauf. Mesure du banc : deux departs du meme clic laissent 2 lignes
+    //  « qr_einzel_kategorie » pour un doigt qui a appuye une fois. Ce
+    //  journal-la est ce qui dit QUI a decide qu'un pan du Lager se compte
+    //  piece par piece : le lire double, c'est lire deux decisions.
+    //
+    //  LA CLEF VIENT DE L'EMETTEUR (`clientRequestId`, l'idiome de la maison
+    //  — `zeitbefundRepository.abrechnungNachtragen`, zeitbefund/repository.js
+    //  l.992-999) et se relit DANS le journal prive, qui est le magasin de
+    //  cette porte. Sans clef, le comportement d'hier tient : la ligne
+    //  « unveraendert » se pose et se nomme (doctrine K1690).
+    // ============================================================
+    const ruf = clean(clientRequestId) || null;
+    if (ruf && (S.audit || []).some((a) => a
+      && a.aktion === "qr_einzel_kategorie" && a.clientRequestId === ruf))
+      return S.qrEinzelKategorien || {};
     // 17.09.2026 (Gate Sweep ⑦) — LE SECOND CLIC EST NOMME, PAS AVALE. J'ai
     // voulu le refuser ici ; le banc A13 tient la regle en clair : « on
     // n'invente pas un changement qui n'a pas eu lieu, et on ne cache pas
@@ -1765,7 +1787,7 @@ const kv = {
     // appuye sans que la maison change.
     const qrEinzelKategorien = { ...S.qrEinzelKategorien, [kategorie]: !!aktiv };
     const audit = [...S.audit, { id: uid(), aktion: "qr_einzel_kategorie", kategorie, aktiv: !!aktiv,
-      wer: clean(wer) || null, ts: new Date().toISOString() }];
+      wer: clean(wer) || null, clientRequestId: ruf, ts: new Date().toISOString() }];
     await sSet(MATERIAL_KEY, { ...S, qrEinzelKategorien, audit });
     // 03.09.2026 — WILFRID TRANCHE (« toutes les corrections », A13) :
     // DÉCISION MUETTE réparée. Ce réglage décide si une catégorie entière
@@ -2737,7 +2759,7 @@ const _materialRepositoryRoh = {
   async fehlschlagVerbuchen(id, wer, grund) { return kv.fehlschlagVerbuchen(id, wer, grund); },
   // 04.09.2026, R6 — le retour du Fehlschlag passe par la MÊME file.
   async fehlschlagAufheben(id, wer, grund, opt) { return kv.fehlschlagAufheben(id, wer, grund, opt); },
-  async qrEinzelKategorieSetzen(kategorie, aktiv, wer) { return kv.qrEinzelKategorieSetzen(kategorie, aktiv, wer); },
+  async qrEinzelKategorieSetzen(kategorie, aktiv, wer, clientRequestId) { return kv.qrEinzelKategorieSetzen(kategorie, aktiv, wer, clientRequestId); },
   async vorschlagEntscheiden(a) { return kv.vorschlagEntscheiden(a); },
   /** @rueckweg ausgabeStornieren — le dépôt suit la sortie qu'il rend ; annuler la sortie l'emporte. */
   async rueckgabeEinreichen(a) { return kv.rueckgabeEinreichen(a); },
