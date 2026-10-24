@@ -1,0 +1,30 @@
+{
+  "quand": "2026-10-24T18:33:48.453Z",
+  "etapes": [
+    {
+      "nom": "avant",
+      "texte": "🚫\nSchicht findet nicht statt\n— niemand aus dieser Fahrt ist noch für diese Baustelle eingeplant. Fahrt prüfen — automatisch entfernt wird nichts.\n🚗 Musterstadt B - imprévus\n🕓 07:00\n8 PLATZ/PLÄTZE FREI\n👤 Fahrer: Cem Muster\n🚙 SIM5-VB\n📍 Abfahrtsort: Betriebshof\n👷 Daria Muster\n+ Mitfahrer\n↩ Daria Muster\n🗑\n✎ Fahrt bearbeiten"
+    },
+    {
+      "nom": "valeur_remplie",
+      "valeurAvantSpeichern": "07:45"
+    },
+    {
+      "nom": "reponse_patch",
+      "url": "https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?key=eq.state%3Afahrgemeinschaft&version=eq.44&select=version",
+      "status": 200
+    },
+    {
+      "nom": "apres_speichern",
+      "toast": "🚫\nSchicht findet nicht statt\n— niemand aus dieser Fahrt ist noch für diese Baustelle eingeplant. Fahrt prüfen — automatisch entfernt wird nichts."
+    },
+    {
+      "nom": "texte_apres_speichern",
+      "texteApres": "🚫\nSchicht findet nicht statt\n— niemand aus dieser Fahrt ist noch für diese Baustelle eingeplant. Fahrt prüfen — automatisch entfernt wird nichts.\n🚗 Musterstadt B - imprévus\n🕓 07:00\n8 PLATZ/PLÄTZE FREI\n👤 Fahrer: Cem Muster\n🚙 SIM5-VB\n📍 Abfahrtsort: Betriebshof\n👷 Daria Muster\n+ Mitfahrer\n↩ Daria Muster\n🗑\n✎ Fahrt bearbeiten\nFAHRER\nCem Muster\n▾\nFAHRZEUG\nSIM5-VB\n▾\nABFAHRT\nABFAHRTSORT\nAbbrechen\nSpeichern"
+    },
+    {
+      "nom": "apres_reload",
+      "carteFinale": "🚫\nSchicht findet nicht statt\n— niemand aus dieser Fahrt ist noch für diese Baustelle eingeplant. Fahrt prüfen — automatisch entfernt wird nichts.\n🚗 Musterstadt B - imprévus\n🕓 07:45\n8 PLATZ/PLÄTZE FREI\n👤 Fahrer: Cem Muster\n🚙 SIM5-VB\n📍 Abfahrtsort: Betriebshof\n👷 Daria Muster\n+ Mitfahrer\n↩ Daria Muster\n🗑\n✎ Fahrt bearbeiten"
+    }
+  ]
+}

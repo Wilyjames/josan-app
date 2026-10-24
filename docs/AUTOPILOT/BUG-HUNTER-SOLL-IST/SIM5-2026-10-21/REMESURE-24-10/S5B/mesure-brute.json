@@ -1,0 +1,99 @@
+{
+  "quand": "2026-10-24T18:21:19.740Z",
+  "konto": "p-rolle-fahrgemeinschaft",
+  "onglets": {
+    "vorschlaege": {
+      "clic": {
+        "ok": true,
+        "art": "klick"
+      },
+      "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/REMESURE-24-10/S5B/evidence/S5B-vorschlaege/desktop-1440.png",
+      "texte_1440": "🎯 Vorschläge\n🚗 Fahrten\n🧐 Nicht optimiert\n⚠ Probleme (9)\n📊 Statistik\nTAG\nSa., 24.10.2026\n📅\n🎯\nVORSCHLÄGE (0)\nBAUSTELLE\n— an diesem Tag niemand zu zweit —\n▾\n🔄 Analyse aktualisieren\nDie Analyse gruppiert nach Startpunkt (aktive Unterkunft vor Wohnadresse), Abfahrtszeit und RICHTUNG (Umweg-Rechnung). Sie schlägt vor und erklärt warum — bestätigt oder abgelehnt wird von Hand, mit Grund.\n⚖️ Szenarien vergleichen\nSzenarien A–D\nDieselbe Analyse unter vier Umweg-Einstellungen: je mehr Gruppen, desto weniger Fahrzeuge und desto größer der Umweg. Ein Vergleich, keine Entscheidung.\n🎯\nKeine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden."
+    },
+    "fahrten": {
+      "clic": {
+        "ok": true,
+        "art": "klick"
+      },
+      "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/REMESURE-24-10/S5B/evidence/S5B-fahrten/desktop-1440.png",
+      "texte_1440": "🎯 Vorschläge\n🚗 Fahrten\n🧐 Nicht optimiert\n⚠ Probleme (9)\n📊 Statistik\nTAG\nSa., 24.10.2026\n📅\n🚗\nFAHRGEMEINSCHAFTEN (0)\nFahrer, Mitfahrer, Fahrzeug, Plätze, Abfahrt, Ziel — geführt von Einsatzplanung UND Fuhrpark, gegen Doppelfahrten und leere Autos.\n🚗\nKeine Fahrt an diesem Tag.\n🗑 Papierkorb — gelöschte Fahrten (10)\n+ Neue Fahrt · 2026-10-24\nZIEL (BAUSTELLE)\nFAHRER\n— Fahrer —\n▾\nFAHRZEUG\n— Fahrzeug —\n▾\nPLÄTZE\nABFAHRT\nABFAHRTSORT\nZIEL-ADRESSE (STANDARD: BAUSTELLE)\nAnlegen"
+    },
+    "nichtoptimiert": {
+      "clic": {
+        "ok": true,
+        "art": "klick"
+      },
+      "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/REMESURE-24-10/S5B/evidence/S5B-nichtoptimiert/desktop-1440.png",
+      "texte_1440": "🎯 Vorschläge\n🚗 Fahrten\n🧐 Nicht optimiert\n⚠ Probleme (9)\n📊 Statistik\nTAG\nSa., 24.10.2026\n📅\n🧐\nNICHT OPTIMIERTE FAHRTEN (2)\nGleiche Baustelle, getrennte Autos, leere Plätze — und Kraftstoff-Anfragen, die einer bestätigten Fahrgemeinschaft widersprechen. Die App zeigt; zusammengelegt wird von Hand.\n⛽ KRAFTSTOFF\nVT2609-B04 Saarbrücken am 2026-09-24: Fahrgemeinschaft mit 1 Fahrzeug(en) bestätigt — aber 2 getrennte Kraftstoff-Anfragen\n⛽ KRAFTSTOFF\nVT2609-B05 Darmstadt am 2026-09-24: Fahrgemeinschaft mit 1 Fahrzeug(en) bestätigt — aber 2 getrennte Kraftstoff-Anfragen"
+    },
+    "probleme": {
+      "clic": {
+        "ok": true,
+        "art": "klick"
+      },
+      "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/REMESURE-24-10/S5B/evidence/S5B-probleme/desktop-1440.png",
+      "texte_1440": "🎯 Vorschläge\n🚗 Fahrten\n🧐 Nicht optimiert\n⚠ Probleme (9)\n📊 Statistik\nTAG\nSa., 24.10.2026\n📅\n⚠\nPROBLEME (9 offen)\nJeder Fall bleibt offen, bis ein Mensch entscheidet — nichts löst sich von selbst auf. Die Klärung wandert in den Verlauf.\nPASSAGIER OHNE LÖSUNG\nBurak Şahin (VT2609-B06 Nürnberg 2026-09-24): VT2609 · M15 kann am 2026-09-24 nicht mitfahren (Kampagne)\n🚗 VT2609-B06 Nürnberg am 2026-09-24\n✓ klären\nPASSAGIER OHNE LÖSUNG\nBurak Şahin (VT2609-B06 Nürnberg 2026-09-25): VT2609 · M15 kann am 2026-09-25 nicht mitfahren (Kampagne)\n🚗 VT2609-B06 Nürnberg am 2026-09-25\n✓ klären\nPASSAGIER OHNE LÖSUNG\nBurak Şahin (VT2609-B06 Nürnberg 2026-09-26): VT2609 · M15 kann am 2026-09-26 nicht mitfahren (Kampagne)\n🚗 VT2609-B06 Nürnberg am 2026-09-26\n✓ klären\nPASSAGIER OHNE LÖSUNG\nBurak Şahin (VT2609-B06 Nürnberg 2026-09-27): VT2609 · M15 kann am 2026-09-27 nicht mitfahren (Kampagne)\n🚗 VT2609-B06 Nürnberg am 2026-09-27\n✓ klären\nPASSAGIER OHNE LÖSUNG\nBurak Şahin (VT2609-B06 Nürnberg 2026-10-01): VT2609 · M15 kann am 2026-10-01 nicht mitfahren (Kampagne)\n🚗 VT2609-B06 Nürnberg am 2026-10-01\n✓ klären\nPASSAGIER OHNE LÖSUNG\nBurak Şahin (VT2609-B06 Nürnberg 2026-10-03): VT2609 · M15 kann am 2026-10-03 nicht mitfahren (Kampagne)\n🚗 VT2609-B06 Nürnberg am 2026-10-03\n✓ klären\nPASSAGIER OHNE LÖSUNG\nBurak Şahin (VT2609-B06 Nürnberg 2026-10-04): VT2609 · M15 kann am 2026-10-04 nicht mitfahren (Kampagne)\n🚗 VT2609-B06 Nürnberg am 2026-10-04\n✓ klären\nPASSAGIER OHNE LÖSUNG\nKamil Nowak (VT2609-B06 Nürnberg 2026-10-07): VT2609 · M07 kann am 2026-10-07 nicht mitfahren (Kampagne)\n🚗 VT2609-B06 Nürnberg am 2026-10-07\n✓ klären\nPASSAGIER OHNE LÖSUNG\nIoana Dumitru (VT2609-B04 Saarbrücken 2026-09-28): VT2609 · M12 kann am 2026-09-28 nicht mitfahren (Kampagne)\n🚗 VT2609-B04 Saarbrücken am 2026-09-28\n✓ klären\nGeklärt (3)\n✓ GEKLÄRT\nDurchführung zurückgenommen: VT2609-BE-FG1 2026-10-08 #1 · 20260924T0639 : le constat pose par la recette est repris. [BE-FG1/fg-durchgefuehrt 2026-10-08 · 20260924T0639]\n↺ wieder öffnen\n✓ GEKLÄRT\nVT2609-BE-FG1 2026-10-08 #1 · 20260924T0639 : probleme releve par la recette BE sur son propre equipage, pour jouer la fonction. [BE-FG1/fg-problem-melden-vorschlaege 2026-10-08 · 20260924T0639]\n↺ wieder öffnen\n✓ GEKLÄRT\nJonas Weber (VT2609-B05 Darmstadt 2026-10-07): VT2609 · bloc BE (recette d'écran, 07.10.2026) : signalement sur le covoiturage (retard, point de rendez-vous, véhicule). Aucune action attendue.\n↺ wieder öffnen"
+    },
+    "statistik": {
+      "clic": {
+        "ok": true,
+        "art": "klick"
+      },
+      "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/REMESURE-24-10/S5B/evidence/S5B-statistik/desktop-1440.png",
+      "texte_1440": "🎯 Vorschläge\n🚗 Fahrten\n🧐 Nicht optimiert\n⚠ Probleme (9)\n📊 Statistik\nTAG\nSa., 24.10.2026\n📅\nBESTÄTIGT\n35\n61 vorgeschlagen\nFAHRZEUGE VERMIEDEN\n39\n21 % · Auslastung der Plätze\nERSPARNIS GESCHÄTZT\n46,98 €\n383 km · 26,1 L\nDAVON BESTÄTIGT REAL (DURCHGEFÜHRT)\n0,00 €\n0 km · 0 L\n📊\nAUSWERTUNG\n🪑 Auslastung der Plätze: 21 %\n✗ abgelehnt: 0\n⚠ Problem: 9\n⏹ beendet: 2\nBaustellen mit größter Ersparnis\n1×\nVT2609-B07 Kaiserslautern\n256,6 km\n7×\nVT2609-B02 Mannheim\n59,4 km\n9×\nVT2609-B03 Karlsruhe\n48,6 km\n5×\nVT2609-B04 Saarbrücken\n18 km\n7×\nVT2609-B01 Frankfurt\n0,4 km\n⚙\nREGELN\nDie Schwellen des Moduls — einstellbar hier, nirgends im Code fest verdrahtet.\n🕓 Zeit-Toleranz: 60 min\n↩ Umweg-Grenze: 15 km\n📍 Start-Distanz max.: 30 km\n⛽ Verbrauch: 8,5 L/100\n💶 Kraftstoffpreis: 1,80 €/L\n🚐 Dienstwagen zuerst: ja\n🚙 Privatautos erlaubt: ja\n✏ Regeln ändern"
+    }
+  },
+  "navigation_menu": {
+    "ok": true,
+    "art": "klick"
+  },
+  "refus_apres_navigation": null,
+  "ecran_fahrgemeinschaft_present": true,
+  "dep_fahrgemeinschaft": {
+    "M01": {
+      "mentionne_texte_brut": false
+    },
+    "M02": {
+      "mentionne_texte_brut": false
+    },
+    "M03": {
+      "mentionne_texte_brut": false
+    },
+    "M04": {
+      "mentionne_texte_brut": false
+    },
+    "M05": {
+      "mentionne_texte_brut": false
+    }
+  },
+  "x16_375px": {
+    "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/REMESURE-24-10/S5B/evidence/X16-375PX/fahrten-375px.png"
+  },
+  "x12_persistance": {
+    "presentApresReload": true,
+    "note": "session/maison relue après rechargement ; relire aussi les Regeln une fois revenu sur Statistik",
+    "regeln_avant": "🪑 Auslastung der Plätze: 21 %\n✗ abgelehnt: 0\n⚠ Problem: 9\n⏹ beendet: 2",
+    "regeln_apres": "🪑 Auslastung der Plätze: 21 %\n✗ abgelehnt: 0\n⚠ Problem: 9\n⏹ beendet: 2",
+    "navRetour": {
+      "ok": true,
+      "art": "klick"
+    },
+    "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/REMESURE-24-10/S5B/evidence/X12-PERSIST/statistik-apres-reload.png"
+  },
+  "chapitre29": {
+    "recherche": {
+      "ok": true,
+      "art": "klick"
+    },
+    "recherche_capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/REMESURE-24-10/S5B/evidence/CH29/recherche-ouverte.png",
+    "mein_konto": {
+      "navKonto": {
+        "ok": true,
+        "art": "klick"
+      },
+      "presentKonto": true,
+      "capture": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/REMESURE-24-10/S5B/evidence/CH29/mein-konto.png",
+      "benachrichtigungen_present": true
+    }
+  }
+}
