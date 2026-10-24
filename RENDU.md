@@ -87,6 +87,21 @@ npx vitest run src/__tests__/sim5-postfach-profile.test.js src/__tests__/p3.coqu
   Test Files  2 passed (2)      Tests  105 passed (105)      EXIT=0
 ```
 
+**Suite complète des bancs notifications** (demandée après le rendu) — les 103 fichiers de banc
+qui portent la cloche, le Postfach ou les notifications, dans tout l'arbre :
+
+```
+npx vitest run <103 fichiers>
+  Test Files  103 passed (103)      Tests  1354 passed (1354)      EXIT=0
+```
+
+Aucun ignoré, aucun `todo`, aucun `stderr`. La liste couvre
+`src/modules/notifications/__tests__/` en entier, les bancs `glocke`/`cloche`/`postfach` des
+autres modules (`unterkunft`, `ln`, `dateien`, `lohn`, `material`, `durchfuehrung`,
+`fahrgemeinschaft`, `kraftstoff`, `abschluss`, `chat`, `verlauf`, `verwaltung`,
+`einsatzsteuerung`, `bestaetigung`, `abwesenheit`, `phasec`), et les bancs `src/__tests__`
+et `src/lib/__tests__` de la même famille (y compris les quatre `pglite`).
+
 En plus, verts (hors périmètre imposé, par prudence) : `i18n.coverage`, `i18n.doublons`,
 `i18n.logik`, `wortlaut-444-dispo-uniformitaet`, `wortlaut-444-mitarbeiter`,
 `src/modules/notifications/__tests__/` (42 fichiers, 481 cas), `bugs947/l11`, `vt10f/g6`,
