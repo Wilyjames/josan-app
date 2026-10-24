@@ -1,0 +1,94 @@
+{
+ "schema": "sim5-s3-rentab-v1",
+ "ligne": "S3",
+ "konto": "p-rolle-statistiker",
+ "niveau_preuve": "BROWSER_STAGING",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "releve_le": "2026-10-21T10:56:26.000Z",
+ "verdict": "PASS_AGREGAT — les coûts du travail viennent du dépôt d'un profil habilité, l'écran le dit et date sa photo",
+ "ecran": {
+  "maison": true,
+  "chemin": "/rentab",
+  "bandeau_ohne_lohn": null,
+  "bandeau_aus_agregat": "ℹ Lohnkosten aus der hinterlegten Summe je Baustelle (10.10.2026, 11:01)",
+  "ligne_summe": {
+   "Summe": "Summe",
+   "": "",
+   "Erlös": "0,00 €",
+   "Lohn": "1590,60 €",
+   "Kraftstoff": "8400,00 €",
+   "Material": "8050,00 €",
+   "Sonstige": "26333,50 €",
+   "Pauschal-Umlage": "5473,72 €",
+   "Kosten": "49847,82 €",
+   "Gewinn": "-49847,82 €",
+   "Marge": "—"
+  },
+  "summe_texte": "Summe 0,00 € 1590,60 € 8400,00 € 8050,00 € 26333,50 € 5473,72 € 49847,82 € -49847,82 € —",
+  "premiere_ligne": {
+   "Baustelle": "VT2609-B06 Nürnberg",
+   "Kunde": "DB InfraGO · RB Süd",
+   "Erlös": "0,00 €",
+   "Lohn": "0,00 €",
+   "Kraftstoff": "1900,00 €",
+   "Material": "1322,19 €",
+   "Sonstige": "7034,08 €",
+   "Pauschal-Umlage": "1312,18 €",
+   "Kosten": "11568,45 €",
+   "Gewinn": "▼ -11568,45 €",
+   "Marge": "—",
+   "": "Details"
+  },
+  "lignes_de_tableau": 25
+ },
+ "lohn_summe_affiche": "1590,60 €",
+ "lectures_app_state": [
+  {
+   "cle": "state:lohnsaetze",
+   "statut": 200,
+   "lignes": 0
+  },
+  {
+   "cle": "state:finanzen",
+   "statut": 200,
+   "lignes": 1
+  },
+  {
+   "cle": "state:lohnabschluss",
+   "statut": 200,
+   "lignes": 0
+  },
+  {
+   "cle": "state:lohn",
+   "statut": 200,
+   "lignes": 0
+  },
+  {
+   "cle": "state:lohnkonditionen",
+   "statut": 200,
+   "lignes": 0
+  },
+  {
+   "cle": "state:lohnkonfig",
+   "statut": 200,
+   "lignes": 0
+  },
+  {
+   "cle": "state:lohnkosten",
+   "statut": 200,
+   "lignes": 1
+  },
+  {
+   "cle": "state:personalakte",
+   "statut": 200,
+   "lignes": 0
+  },
+  {
+   "cle": "state:personalakte",
+   "statut": 200,
+   "lignes": 0
+  }
+ ],
+ "abandons_de_la_garde_reseau": [],
+ "soll": "DROITS-ATTENDUS.md § 1.2 — un zéro, une liste vide, une source non lue et un inconnu sont quatre choses différentes ; la colonne Lohn d'un profil sans barèmes doit dire « ? » ou venir d'un dépôt daté, jamais afficher 0,00 € en silence."
+}
