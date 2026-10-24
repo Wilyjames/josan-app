@@ -113,9 +113,17 @@ describe("HOTFIX ② — le bouton sonne une fois par Mitarbeiter planifié", ()
     setActiveLang("de");
   });
 
-  it("et c'est bien LE BOUTON qui les fait sonner, par le fabricant unique", () => {
+  it("et c'est bien LE GESTE D'ENVOI qui les fait sonner, par le fabricant unique", () => {
+    // La porte vit dans le FABRICANT, pas dans le bouton : `planAnAlleSenden`
+    // est la seule surface de l'envoi (deux écrans l'appellent), donc la cloche
+    // part d'elle pour les deux. Le bouton n'a pas à connaître le transport —
+    // il ne le passe pas, et c'est voulu.
     expect(SENDEN, "l'envoi fait sonner les avis d'affectation").toContain("zuweisungAvise");
-    expect(KNOPF, "le bouton passe la porte des cloches à l'envoi").toContain("melde");
+    expect(SENDEN, "la porte par défaut est celle de la maison")
+      .toContain("notificationsRepository.sende(n)");
+    expect(SENDEN, "et elle est injectable, pour que le banc la regarde sans réseau")
+      .toMatch(/melde = \(n\) =>/);
+    expect(KNOPF, "le bouton appelle le fabricant unique").toContain("planAnAlleSenden({");
   });
 });
 

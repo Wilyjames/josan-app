@@ -1,6 +1,9 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "noch nicht gesendet": "pas encore envoyé",
+    "Planen ist still — senden ist dein Klick": "Planifier est silencieux — envoyer est ton clic",
     // 23.10.2026 - TRAIN 7 lot unterkunft-sichtbar : la puce rouge de la cellule 🏠 (planAnzeige.js)
     "Unterkunft fehlt": "Logement manquant",
     // 24.10.2026 - TRAIN 8 lot bedarf-vom-plan : le geste 🔍 de la cellule 🏠 (planBedarf.js)
@@ -13918,6 +13921,9 @@ export default {
     "Prüfungsschein für Hausfunktion angelegt": "Prüfungsschein créé pour une fonction maison",
   },
   "en": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "noch nicht gesendet": "not sent yet",
+    "Planen ist still — senden ist dein Klick": "Planning is silent — sending is your click",
     // 23.10.2026 - TRAIN 7 lot unterkunft-sichtbar : la puce rouge de la cellule 🏠 (planAnzeige.js)
     "Unterkunft fehlt": "Accommodation missing",
     // 24.10.2026 - TRAIN 8 lot bedarf-vom-plan : le geste 🔍 de la cellule 🏠 (planBedarf.js)
@@ -27814,6 +27820,9 @@ export default {
     "Prüfungsschein für Hausfunktion angelegt": "Prüfungsschein created for a custom function",
   },
   "tr": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "noch nicht gesendet": "henüz gönderilmedi",
+    "Planen ist still — senden ist dein Klick": "Planlama sessizdir — göndermek senin tıklamandır",
     // 23.10.2026 - TRAIN 7 lot unterkunft-sichtbar : la puce rouge de la cellule 🏠 (planAnzeige.js)
     "Unterkunft fehlt": "Konaklama eksik",
     // 24.10.2026 - TRAIN 8 lot bedarf-vom-plan : le geste 🔍 de la cellule 🏠 (planBedarf.js)
@@ -41710,6 +41719,9 @@ export default {
     "Prüfungsschein für Hausfunktion angelegt": "Ev fonksiyonu için Prüfungsschein oluşturuldu",
   },
   "pl": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "noch nicht gesendet": "jeszcze nie wysłano",
+    "Planen ist still — senden ist dein Klick": "Planowanie jest ciche — wysłanie to twoje kliknięcie",
     // 23.10.2026 - TRAIN 7 lot unterkunft-sichtbar : la puce rouge de la cellule 🏠 (planAnzeige.js)
     "Unterkunft fehlt": "Brak zakwaterowania",
     // 24.10.2026 - TRAIN 8 lot bedarf-vom-plan : le geste 🔍 de la cellule 🏠 (planBedarf.js)
@@ -55612,6 +55624,9 @@ export default {
     "Prüfungsschein für Hausfunktion angelegt": "Utworzono Prüfungsschein dla funkcji własnej",
   },
   "ro": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "noch nicht gesendet": "încă netrimis",
+    "Planen ist still — senden ist dein Klick": "Planificarea este silențioasă — trimiterea este clicul tău",
     // 23.10.2026 - TRAIN 7 lot unterkunft-sichtbar : la puce rouge de la cellule 🏠 (planAnzeige.js)
     "Unterkunft fehlt": "Lipsește cazarea",
     // 24.10.2026 - TRAIN 8 lot bedarf-vom-plan : le geste 🔍 de la cellule 🏠 (planBedarf.js)

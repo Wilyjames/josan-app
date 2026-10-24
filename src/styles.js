@@ -6517,7 +6517,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
    7 + 44 + 7 = 58 px ; l en-tete se calait 18 px trop haut et passait derriere
    elle des le premier defilement. */
 @media(max-width:820px){
- .mainbar .wp button{width:44px;min-width:44px}
+ .mainbar .wp button{width:44px;min-width:44px}.mainbar .plansend{height:var(--tap);min-height:var(--tap)}
  .demoact .mainbar{top:calc(58px + env(safe-area-inset-top))}
 }
 /* ---- fin coquille & navigation — premium 05.09 ---- */
@@ -7033,11 +7033,11 @@ input[type=month].inp{width:calc(15ch + 44px)}
  transition:border-color var(--tr),box-shadow var(--tr),transform var(--tr),background var(--tr)}
 .wp button:hover:not(:disabled){border:var(--bd-strong);box-shadow:var(--sh-2)}
 .wp button:active:not(:disabled){transform:scale(.97);box-shadow:var(--sh-1)}
-.wp button:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}
+.wp button:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}.mainbar .plansend{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 11px;box-sizing:border-box;border:var(--bd);border-radius:var(--r-m);box-shadow:var(--sh-1);background:var(--st-info-fl);color:var(--st-info);font-family:inherit;font-size:var(--fs-sm);font-weight:var(--fw-stark);white-space:nowrap;cursor:pointer;transition:border-color var(--tr),box-shadow var(--tr),transform var(--tr),opacity var(--tr)}.mainbar .plansend:hover:not(:disabled){border:var(--bd-strong);box-shadow:var(--sh-2)}.mainbar .plansend:active:not(:disabled){transform:scale(.97);box-shadow:var(--sh-1)}.mainbar .plansend:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}.mainbar .plansend[aria-busy="true"]{opacity:.62;cursor:progress}
 .wp select{border:var(--bd);border-radius:var(--r-m);box-shadow:var(--sh-1);
  font-variant-numeric:tabular-nums;transition:border-color var(--tr),box-shadow var(--tr)}
 .wp select:hover{border:var(--bd-strong)}
-.wp select:focus{outline:none;border-color:${C.prim};box-shadow:var(--ring)}
+.wp select:focus{outline:none;border-color:${C.prim};box-shadow:var(--ring)}.mainbar .plansend:focus-visible{outline:none;border-color:${C.prim};box-shadow:var(--ring)}.plansend-i{font-size:var(--fs-md);line-height:1;flex:0 0 auto}.plansend-t{flex:0 0 auto}.plansend-h{flex:0 0 auto;font-weight:var(--fw-text);opacity:.78;font-size:var(--fs-xxs);display:none}@media(min-width:1100px){.mainbar .plansend-h{display:inline}}.plansend-n{flex:0 0 auto;min-width:20px;padding:0 5px;border-radius:999px;background:var(--st-info);color:var(--st-info-fl);font-size:var(--fs-xxs);font-weight:var(--fw-zahl);font-variant-numeric:tabular-nums;line-height:18px;text-align:center}
 [data-theme=dark] .wp button,[data-theme=dark] .wp select{border-color:#303C4C}
 .plan-toolbar .conf-pill{border:var(--bd);border-radius:999px;box-shadow:var(--sh-1);
  color:#8F6E2C;font-variant-numeric:tabular-nums}
