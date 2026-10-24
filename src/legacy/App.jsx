@@ -404,7 +404,7 @@ import { abwesenheitTor } from "../modules/abwesenheit/repository.js";
 import AbwesenheitWaechter from "../modules/abwesenheit/components/AbwesenheitWaechter.jsx";
 import { useAbweichungenWelt } from "../modules/audit/hooks.js";
 import MaNkErklaerungen from "../modules/audit/components/MaNkErklaerungen.jsx"; import NachfassMarke, { useNachfassRegarde } from "../modules/audit/components/NachfassMarke.jsx"; // TRAIN 5 (23.10) : la relance du QM, vue par celui qui decide un Antrag — posee sur la ligne de sa voisine, aucune ligne ne bouge
-import { stornoNotifikationen, materialGeplantNotif, stornoMeldungFaellig, stornoAufgehoben, hinfaelligeStornoNotifs, schichtZuweisungNotif, schichtAenderungNotif, baustelleGeloeschtNotif, schichtProblemNotif, veralteteSchichtNotifs, DISPO_BOXEN_BEI_STORNO, rechtEntzogenNotif, mitteilungNotif } from "../modules/notifications/ereignisse.js";
+import { stornoNotifikationen, materialGeplantNotif, stornoMeldungFaellig, stornoAufgehoben, hinfaelligeStornoNotifs, schichtZuweisungNotif, schichtAenderungNotif, baustelleGeloeschtNotif, schichtProblemNotif, veralteteSchichtNotifs, DISPO_BOXEN_BEI_STORNO, rechtEntzogenNotif, mitteilungNotif } from "../modules/notifications/ereignisse.js"; import { zuweisungStill } from "../modules/einsatzsteuerung/planStille.js"; // 24.10 hotfix : la planification est SILENCIEUSE — l'avis d'affectation part du bouton, pas du geste qui ecrit (import pose sur une ligne existante, App.jsx est cite par numero de ligne)
 import { sicheresZiel } from "../modules/notifications/logic.js";
 import { useBestaetigung, useUnbestaetigt, SchichtBestaetigung, GanzeWocheLeiste, UnbestaetigtBoard, BestaetigungsStand, seedeDemoBestaetigung, bestaetigungRepository, sKey as bstKey, wKey, schnappschuss as bstSchnappschuss, alleSchichtenVon as bstAlleSchichten, selbstAntwortErlaubt, wochenBilanz, zaehlungVon, unbestaetigteVon } from "../modules/bestaetigung/index.js";
 // 03.09.2026 (14 h) — le §3.4 relu du SNAPSHOT, pour la garde de `tauschAnwenden`.
@@ -7978,7 +7978,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       if(zuweisNotifiziert.current.has(key))return;
       zuweisNotifiziert.current.add(key);
       const baustelle=(b.titles[d]||b.titles.find(Boolean))||"—";
-      melde(schichtZuweisungNotif(id,baustelle,{wi,weekTag:week.tag,block:bi,tag:d}));});
+      zuweisungStill(schichtZuweisungNotif(id,baustelle,{wi,weekTag:week.tag,block:bi,tag:d}));});
     // n°189 : « qui est repris, QUI NE L'EST PAS ». Meme phrase que les six
     // ecrans qui ecrivent une cellule (`zellenRefusText`) — un ecarte se
     // nomme, et son motif vient de la porte, jamais d'ici.
@@ -8241,7 +8241,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       if(eff.name)zuweisNotifFreigeben(bi,e.pi,e.tag,eff.name);}
     ids.forEach((tage,id)=>{const key=`${week.tag}:${bi}:ueb:${id}:${tage.join(",")}`;
       if(zuweisNotifiziert.current.has(key))return;zuweisNotifiziert.current.add(key);
-      melde({...schichtZuweisungNotif(id,baustelle,{wi,weekTag:week.tag,block:bi,tag:tage[0]}),
+      zuweisungStill({...schichtZuweisungNotif(id,baustelle,{wi,weekTag:week.tag,block:bi,tag:tage[0]}),
         text:`${baustelle} · ${tage.map(t=>tt(DAYS_S[t])).join(", ")} — ${tt("bitte bestätigen.")}`});});
     logEreignis({domaene:"plan",aktion:"aenderung_uebertragen",ref:week.tag,vorher:null,nachher:baustelle,
       details:{woche:week.tag,block:bi,von,nach:geschrieben,posten,modus,infos:rep.infos,personen:rep.personen,material:rep.material,geloescht:rep.geloescht,
@@ -8277,7 +8277,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     const baustelle=clean((vorher.titles||[])[von])||clean((vorher.titles||[]).find(Boolean))||"—";
     personenIds.forEach((tage,id)=>{const key=`${week.tag}:${bi}:dup:${id}:${tage.join(",")}`;
       if(zuweisNotifiziert.current.has(key))return;zuweisNotifiziert.current.add(key);
-      melde({...schichtZuweisungNotif(id,baustelle,{wi,weekTag:week.tag,block:bi,tag:tage[0]}),
+      zuweisungStill({...schichtZuweisungNotif(id,baustelle,{wi,weekTag:week.tag,block:bi,tag:tage[0]}),
         text:`${baustelle} · ${tage.map(t=>tt(DAYS_S[t])).join(", ")} — ${tt("bitte bestätigen.")}`});});
     logEreignis({domaene:"plan",aktion:"tag_dupliziert",ref:week.tag,vorher:null,nachher:baustelle,
       details:{woche:week.tag,block:bi,von,nach:ziele,teile,modi:bogen.modi,personen:bericht.personen,material:bericht.material,
@@ -8310,7 +8310,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             const kopie=JSON.parse(JSON.stringify(nachher2));
             if(neu)w.blocks.push(kopie);else w.blocks[zielBi]=kopie;});}
         ids2.forEach(id=>{const key=`${w2.tag}:${zielBi}:dup:${id}:0`;if(zuweisNotifiziert.current.has(key))return;zuweisNotifiziert.current.add(key);
-          melde({...schichtZuweisungNotif(id,baustelle,{wi:nw.wi2,weekTag:w2.tag,block:zielBi,tag:0}),
+          zuweisungStill({...schichtZuweisungNotif(id,baustelle,{wi:nw.wi2,weekTag:w2.tag,block:zielBi,tag:0}),
             text:`${baustelle} · ${tt(DAYS_S[0])} ${w2.tag} — ${tt("bitte bestätigen.")}`});});
         logEreignis({domaene:"plan",aktion:"tag_dupliziert",ref:w2.tag,vorher:null,nachher:baustelle,
           details:{woche:w2.tag,von:`${week.tag}:6`,block:zielBi,nach:[0],neu,teile,
@@ -9779,7 +9779,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       zuweisNotifiziert.current.add(k);
       // Reposer quelqu'un rend sa clef de RETRAIT, sur cette ligne.
       entferntNotifiziert.current.delete(`${week.tag}:${bi}:${d}:${pi}:${p.maId}`);
-      melde(schichtZuweisungNotif(p.maId,spurBaustelle(),{wi,weekTag:week.tag,block:bi,tag:d}));});
+      zuweisungStill(schichtZuweisungNotif(p.maId,spurBaustelle(),{wi,weekTag:week.tag,block:bi,tag:d}));});
     // La trace du changement de destinataire — best-effort, et RIEN quand le
     // destinataire n'a pas bougé (`empfaengerSpur` le sait elle-même).
     empfaengerSpur(wechsel,{woche:week.tag,block:bi,tag:d,baustelle:spurBaustelle()}).catch(()=>{});
@@ -11937,7 +11937,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               const mm=maByName(data.stammdaten,clean(bd.wer));if(!mm)continue;
               const bau=(week.blocks[bd.aenderungen[0]&&bd.aenderungen[0].zelle
                 ?+String(bd.aenderungen[0].zelle).split(":")[0]:0]||{}).titles;
-              melde({...schichtZuweisungNotif(mm.id,(bau&&bau.find(Boolean))||"—",
+              zuweisungStill({...schichtZuweisungNotif(mm.id,(bau&&bau.find(Boolean))||"—",
                 {wi,weekTag:week.tag}),
                 text:`${benachrichtigungText(bd,tt)} — ${tt("bitte bestätigen.")}`});
             }

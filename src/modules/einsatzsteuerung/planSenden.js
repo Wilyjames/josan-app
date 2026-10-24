@@ -32,6 +32,8 @@ import { maByName } from "../../lib/lohn.js";
 import { planNachricht, planEmpfaenger } from "../../lib/planNachricht.js";
 import { weekEinsaetze, geplanteSchicht } from "../../lib/woche.js";
 import { wKey } from "../bestaetigung/logic.js";
+import { zuweisungAvise } from "./planStille.js";
+import { notificationsRepository } from "../notifications/repository.js";
 
 /** Les Einsätze qui comptent pour l'envoi : ceux du plan, qui ont lieu. */
 export const planSendenEinsaetze = (week) =>
@@ -163,7 +165,13 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   //  `nurNeue` : la règle du 24.10 — seuls ceux qui n'ont pas encore reçu le
   //  plan de cette semaine reçoivent ; qui l'a déjà n'est plus dérangé.
   //  L'écran WhatsApp garde son geste historique (relance = renvoyer à tous).
-  nurNeue = false, waState = null }) {
+  nurNeue = false, waState = null,
+  //  24.10.2026 (hotfix) — LA CLOCHE D'AFFECTATION PART D'ICI, PLUS DU GESTE
+  //  QUI ÉCRIT. Les six gestes de planification se taisent désormais
+  //  (planStille.js) ; c'est ce geste-ci, explicite et vérifié par un humain,
+  //  qui annonce à chaque homme planifié qu'il a une Schicht à confirmer.
+  //  La porte est injectable pour que le banc la regarde sans réseau.
+  melde = (n) => notificationsRepository.sende(n) }) {
   const einsaetze = eins || planSendenEinsaetze(week);
   const names = nurNeue
     ? planSendenLage({ week, waState, stammdaten, eins: einsaetze }).zuSenden
@@ -181,6 +189,12 @@ export async function planAnAlleSenden({ week, wi, hinweise, stammdaten, wochen,
   if (!add.length) { toast(`${tt("Niemand angesprochen")} · 📵 ${ohneStamm.join(", ")} — ${tt("Keine Kontaktdaten hinterlegt")}`, "err"); return false; }
   setMsgs((p) => [...(p || []), ...add]);
   setWaState((p) => { const ws = { ...(p || {}) }; add.forEach((a) => { ws[wKey(week.tag, a.name)] = now; }); return ws; });
+  //  UN avis par homme planifie, jamais un par case : `zuweisungAvise` plie
+  //  les cinq jours d'un meme homme en une seule cloche. Un echec de la porte
+  //  ne defait pas l'envoi — la Mitteilung, elle, est deja posee.
+  for (const avis of zuweisungAvise(einsaetze, { wi })) {
+    try { await melde(avis); } catch (e) { console.warn("[plan] zuweisung", e); }
+  }
   toast(`Plan an ${add.length} Mitarbeiter gesendet (In-App-Mitteilung)`
     + (ohneStamm.length ? ` · 📵 ${ohneStamm.join(", ")} — ${tt("Keine Kontaktdaten hinterlegt")}` : ""));
   return true;
