@@ -276,7 +276,26 @@ export const DISPO_ALLOW={
  // lohnauto en LECTURE : le LohnBereich ne lui montre QUE le suivi Büro/
  // Baustelle (segments réduits), sans saisie ni validation.
  // 30.09.2026 . Wortlaut 264 : « le Einsaztleiter doit avoir acces a tout ce qui concerne le material » : la vue « material » entre dans son menu, a cote de Material-QR.
- einsatzleiter:["cockpit",...STATS_BASE,"material","matverfolgung","unterkunft","fahrgemeinschaft","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","notation","todos","konto","showroom","stamm"],  // §0 bis 23 h 25 (Wilfrid) : « le einsatzleiter doit pouvoir voir les stammdaten » — LECTURE ; l'ecriture du registre reste au domaine « verwaltung » [master, chefin, verwaltung]
+ // ------------------------------------------------------------
+ //  24.10.2026 · ORDRE DE WILFRID — « l'exception est … vue par le
+ //  Geschäftsführung, Teamleiter, Einsatzleiter et QM-Manager ».
+ //
+ //  Le registre des exceptions vit dans l'écran qui porte la créance
+ //  (Kraftstoff › Leitstand › Rückzahlungen) : c'est là que le Tankmanager
+ //  tranche, et une décision se relit là où elle se prend. Trois des quatre
+ //  profils nommés y arrivaient déjà par la vue « fuel » — chefin, teamleiter
+ //  et qm. L'Einsatzleitung, elle, ne l'avait pas : l'ordre lui donnait un
+ //  droit de regard sur un écran qu'elle ne pouvait pas ouvrir.
+ //
+ //  ELLE ENTRE EN LECTURE, comme le qm y est entré le 08.10 (« acces au
+ //  anfrage de tank … LECTURE seule ») : la vue s'ouvre, les domaines
+ //  d'écriture ne bougent pas d'un caractère (`kraftstoff`,
+ //  `tankbeleg_zuordnung` restent fermés), et les portes du dépôt refusent
+ //  comme avant. Et c'est le profil le mieux placé pour relire l'exception :
+ //  le fait sur lequel elle repose — « il y est quand même allé parce qu'il ne
+ //  savait pas » — est un fait d'Einsatzleitung.
+ // ------------------------------------------------------------
+ einsatzleiter:["cockpit",...STATS_BASE,"material","matverfolgung","fuel","unterkunft","fahrgemeinschaft","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","notation","todos","konto","showroom","stamm"],  // §0 bis 23 h 25 (Wilfrid) : « le einsatzleiter doit pouvoir voir les stammdaten » — LECTURE ; l'ecriture du registre reste au domaine « verwaltung » [master, chefin, verwaltung]
  // P7 : le Statistiker consolide TOUS les Kosten qui remontent (Lohn/Kraftstoff/
  // Material/kosten_positionen) avec Vorschlag de Zuordnung, calcule la rentabilité
  // par chantier (auto + Pauschal-Umlage carburant), erfasst ses propres Kosten
@@ -1253,6 +1272,29 @@ export const SCHREIB_BEREICHE = {
   // du mois, Nachträge, coûts) ; elle ne pouvait pas répondre à une demande de
   // carburant un jour où le Kraftstoff-Manager est absent. Elle y entre.
   kraftstoff: { label: "Kraftstoff", standard: ["master", "chefin", "kraftstoff"] },
+  // ------------------------------------------------------------
+  //  24.10.2026 · ORDRE DE WILFRID — « l'exception est streng dokumentiert et
+  //  VUE par le Geschäftsführung, Teamleiter, Einsatzleiter et QM-Manager ».
+  //
+  //  C'est un droit de LIRE dans une table de droits d'ÉCRITURE, et c'est
+  //  voulu : la même raison que `berichte_lesen` (le tableau des Schreibrechte
+  //  est la seule matrice que la Geschäftsführung règle à l'écran ; un second
+  //  tableau pour un seul domaine serait une deuxième vérité).
+  //
+  //  POURQUOI UN DOMAINE DE PLUS, ET PAS LE DOMAINE `kraftstoff` : parce que
+  //  les quatre profils nommés ne DÉCIDENT pas. `kraftstoff` est la porte de
+  //  l'argent — réclamer, solder, exonérer — et il reste à [master, chefin,
+  //  kraftstoff]. Celui-ci n'ouvre que le registre : voir chaque exception,
+  //  son motif, son auteur et sa date. Les y mettre tous les quatre dans la
+  //  porte de décision aurait donné à quatre profils le pouvoir d'effacer une
+  //  créance, ce que l'ordre ne dit nulle part — « le TANKMANAGER peut
+  //  accorder une exception ».
+  //
+  //  `kraftstoff` y est aussi : celui qui décide lit évidemment ce qu'il a
+  //  décidé. `unentziehbar` protège du coup master + chefin + teamleiter (Q9).
+  // ------------------------------------------------------------
+  kraftstoff_rueckzahlung_ausnahme: { label: "Kraftstoff-Rückzahlung: Ausnahmen einsehen",
+    standard: ["master", "chefin", "teamleiter", "einsatzleiter", "qm", "kraftstoff"] },
   // ------------------------------------------------------------
   //  24.09.2026 · BLOC BE (tour 6c) · DECISION DE WILFRID (« corrige et fait
   //  selon ton vorschlag ») — LE KRAFTSTOFF POSE LA ZUORDNUNG QUE SON

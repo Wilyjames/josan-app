@@ -101,7 +101,16 @@ const VUES = [
  *  figé ici : le nombre de leurs vues et leur écran d'accueil. */
 const AUTRES = {
   master: [63, "datencenter"], chefin: [62, "gfcockpit"], teamleiter: [33, "koord"],
-  einsatzleiter: [33, "cockpit"], unterkunft: [14, "unterkunft"],  // 33 et non 32 depuis le §0 bis l.278 (23 h 25) : « le einsatzleiter doit pouvoir voir les stammdaten » — un GAIN, pas une perte.
+  // 34 et non 33 depuis l'ordre de Wilfrid du 24.10 : « l'exception [de
+  // Tank-Rückzahlung] est streng dokumentiert et vue par le Geschäftsführung,
+  // Teamleiter, Einsatzleiter et QM-Manager ». Le registre vit dans l'écran qui
+  // porte la créance (vue « fuel ») ; les trois autres profils nommés l'avaient
+  // déjà, l'Einsatzleitung l'a reçue en LECTURE — les domaines d'écriture
+  // (`kraftstoff`, `tankbeleg_zuordnung`) n'ont pas bougé. Un GAIN, pas une
+  // perte ; et il est NOMMÉ ici, ce que ce banc existe pour exiger.
+  // « fuel » ne peut pas entrer dans SEIT_QM1 : cinq profils la portent déjà
+  // dans leur compte, l'en retirer pour tous les ferait rougir à leur tour.
+  einsatzleiter: [34, "cockpit"], unterkunft: [14, "unterkunft"],  // 32 → 33 au §0 bis l.278 (23 h 25, « le einsatzleiter doit pouvoir voir les stammdaten ») ; 33 → 34 le 24.10, voir ci-dessus.
   fahrgemeinschaft: [16, "fahrgemeinschaft"], statistiker: [17, "rentab"],
   kraftstoff: [23, "fuel"], fuhrpark: [23, "fzliste"], verwaltung: [24, "dokumente"],
   lohn: [20, "lohnauto"], material: [13, "material"], lnb: [13, "ln"],

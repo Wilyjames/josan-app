@@ -14,6 +14,9 @@ import { dateLabel } from "../../../lib/dates.js";
 // fois le même argent sur le salaire).
 import { rueckzahlungsFaelle, belegdifferenzFaelle, darfFehlendesGeldBuchen } from "../logic.js";
 import { darfSchreiben } from "../../../lib/roles.js";
+// 24.10.2026 · ORDRE DE WILFRID — l'exception du Tankmanager : sa règle, son
+// registre et les deux droits (décider / voir) vivent dans leur propre fichier.
+import { ausnahmen, darfAusnahmeGewaehren, darfAusnahmeSehen } from "../rueckzahlungAusnahme.js";
 // 04.09.2026 — RÈGLE (1) DE WILFRID : la dette qui part en « fehlendes Geld »
 // finit en coupure de salaire, et partait au premier clic (audit A1-6).
 import { frage } from "../../../lib/frage.js";
@@ -118,10 +121,49 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
   // Stammdaten n'était lu nulle part ici. Elle voyage avec le modèle de
   // lecture (`useLeitstand`), comme le rôle depuis la ronde 7.
   const darfRevidieren = darfSchreiben("kraftstoff", drole, (lt && lt.schreibRechte) || null);
+  // ------------------------------------------------------------
+  //  24.10.2026 · ORDRE DE WILFRID — DEUX DROITS, PAS UN.
+  //  DÉCIDER est le droit de l'argent (`kraftstoff`), le même que réclamer et
+  //  que solder : « le TANKMANAGER peut accorder une exception ».
+  //  VOIR est un domaine à part (`kraftstoff_rueckzahlung_ausnahme`), ouvert
+  //  aux quatre profils que l'ordre nomme. Ils lisent le registre entier et
+  //  n'y ont aucun bouton — c'est la forme même de « vue par ».
+  // ------------------------------------------------------------
+  const darfAusnahme = darfAusnahmeGewaehren(drole, (lt && lt.schreibRechte) || null);
+  const darfRegister = darfAusnahmeSehen(drole, (lt && lt.schreibRechte) || null);
+  const ausnahmeListe = useMemo(() => ausnahmen(lt.rueckzahlungen), [lt.rueckzahlungen]);
   const offene = (lt.rueckzahlungen || []).filter((r) => r.status === "offen");
   const erledigt = (lt.rueckzahlungen || []).filter((r) => r.status === "erledigt")
     .sort((a, b) => String(b.erledigtAm || "").localeCompare(String(a.erledigtAm || ""))).slice(0, 12);
 
+  // ------------------------------------------------------------
+  //  24.10.2026 · ORDRE DE WILFRID — « mais l'exception est streng
+  //  dokumentiert ». Le motif se saisit AVANT l'appel, et il est Pflicht des
+  //  deux côtés : la boîte le réclame (`pflicht: true`), le dépôt le refuse
+  //  absent (« Grund ist Pflicht »). Un seul des deux ne suffirait pas — un
+  //  écran se contourne, une porte sans boîte livre un champ vide.
+  //  Le verrou se prend AVANT la boîte, comme `alsFehlend` l'a appris
+  //  (BUGS-947 S147-8, second tour) : la saisie dure, et pendant ce temps
+  //  aucune autre porte ne doit s'ouvrir sur le même cas.
+  // ------------------------------------------------------------
+  const ausnahmeGeben = async ({ schluessel, anfrageId, maName, betrag, forderungGrund }) => {
+    if (busy) return;
+    nimm(schluessel);
+    try {
+      const q = await frage({
+        titel: tt("Rückzahlung erlassen?"),
+        text: `${maName} · ${euro(betrag)}`,
+        details: tt("Der Betrag wird nicht zurückgefordert. Der Grund ist Pflicht und wird mit Name, Betrag und Datum festgehalten — Geschäftsführung, Teamleiter, Einsatzleitung und Qualitätsmanagement sehen jede Ausnahme."),
+        eingabe: { label: tt("Grund (Pflicht)"), pflicht: true, mehrzeilig: true },
+        okLabel: tt("Ausnahme dokumentieren"),
+      });
+      if (!q || !q.ok) return;            // le `finally` rend le verrou
+      await lt.rueckzahlungAusnahmeGewaehren({ anfrageId,
+        grund: (q.text || "").trim(), forderungGrund: forderungGrund || null });
+      toast && toast("✓ " + tt("Ausnahme genehmigt — die Rückzahlung entfällt"));
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+    finally { gib(schluessel); }
+  };
   const anfordern = async (f) => {
     if (busy) return;
     nimm(f.anfrage.id);
@@ -163,6 +205,18 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
                 <div className="kf-lt-akt no-print">
                   <button className="btn-prim fp-einst-btn" disabled={!!busy}
                     onClick={() => anfordern(f)}>↩ {tt("Rückzahlung anfordern")}</button>
+                  {/* « … mais le Tankmanager peut accorder une exception si le
+                      Mitarbeiter est trotzdem allé au Schicht parce qu'il ne
+                      savait pas ». Posé ICI, à côté de la réclamation : le cas
+                      reconnu se tranche dans les deux sens d'un même écran, et
+                      l'homme ne reçoit alors jamais la cloche kritisch qui lui
+                      demande de rendre un argent qu'il garde. */}
+                  {darfAusnahme &&
+                    <button className="btn-ghost sm" disabled={!!busy}
+                      onClick={() => ausnahmeGeben({ schluessel: f.anfrage.id,
+                        anfrageId: f.anfrage.id, maName: f.anfrage.name || f.anfrage.maId,
+                        betrag: f.betrag, forderungGrund: tt(f.grundLabel) })}
+                    >🛡 {tt("Ausnahme gewähren")}</button>}
                 </div>
               </div>
             ))}
@@ -250,12 +304,61 @@ export default function LeitstandRueckzahlungen({ lt, weeks = [], toast, drole,
                     <button className="btn-ghost sm" disabled={!!busy}
                       title={tt("Bloc 17: nicht zurückgezahlt → fehlendes Geld (Konto, getrennt vom Lohn)")}
                       onClick={() => alsFehlend(r)}>✗ {tt("Nicht zurückgezahlt → fehlendes Geld")}</button>}
+                  {/* La créance déjà réclamée s'éteint par la même porte : la
+                      ligne est REPRISE (même montant, même motif de créance),
+                      elle ne reste pas ouverte derrière une exonération. */}
+                  {darfAusnahme &&
+                    <button className="btn-ghost sm" disabled={!!busy}
+                      onClick={() => ausnahmeGeben({ schluessel: r.id, anfrageId: r.anfrageId,
+                        maName: r.maName || r.maId, betrag: r.betrag, forderungGrund: r.grund })}
+                    >🛡 {tt("Ausnahme gewähren")}</button>}
                 </div>
               </div>
             ))}
           </div>
         </div>
       </section>
+
+      {/* ============================================================
+          24.10.2026 · ORDRE DE WILFRID — LE REGISTRE DES EXCEPTIONS.
+          « l'exception est streng dokumentiert et vue par le
+            Geschäftsführung, Teamleiter, Einsatzleiter et QM-Manager »
+
+          LA SECTION NE DISPARAÎT PAS QUAND ELLE EST VIDE — la leçon du 06.09
+          (décision n°7) : la promesse la plus lourde de cette section est
+          NÉGATIVE (aucun bouton pour les quatre témoins), et une absence ne
+          se lit que dans une section PRÉSENTE. Son compteur « (0) » et sa
+          ligne de doctrine restent lisibles sans qu'une seule exception ait
+          eu à exister.
+
+          AUCUN BOUTON ICI, POUR PERSONNE — pas même pour le Tankmanager :
+          l'exception se décide sur le cas (au-dessus), elle se RELIT ici.
+          ============================================================ */}
+      {darfRegister && <section className="sec" data-testid="kf-rueckzahlung-ausnahmen">
+        <div className="sec-h"><span className="sec-n">🛡</span>
+          <span className="sec-t">{tt("AUSNAHMEN — RÜCKZAHLUNG ERLASSEN")} ({ausnahmeListe.length})</span></div>
+        <div className="sec-b">
+          <div className="hint">{tt("Vom Kraftstoff-Manager genehmigt: der Mitarbeiter war trotz Storno oder Ausfall im Einsatz und wusste nichts davon. Jede Ausnahme ist mit Grund, Person und Datum festgehalten und für Geschäftsführung, Teamleiter, Einsatzleitung und Qualitätsmanagement sichtbar.")}</div>
+          {!ausnahmeListe.length && <div className="okrow" style={{ marginTop: 8 }}>✓ <span>{tt("Keine Ausnahme — jede entfallene Schicht wurde zurückgefordert.")}</span></div>}
+          <div className="kf-liste" style={{ marginTop: 8 }}>
+            {ausnahmeListe.map((r) => (
+              <div key={r.id} className="kf-item">
+                <div className="kf-item-h">
+                  <b className="kf-item-t">🛡 {r.maName || r.maId}</b>
+                  <span className="grow" />
+                  <span className="kf-chip gruen">{euro(r.betrag)}</span>
+                  <span className="kf-chip grau">{r.grund || "—"}</span>
+                  <span className="kf-chip grau">📅 {r.ausnahmeAm ? dateLabel(new Date(r.ausnahmeAm)) : "—"}</span>
+                </div>
+                <div className="kf-item-z">
+                  <span>{tt("Grund")}: {r.ausnahmeGrund || "—"}</span>
+                  <span>{tt("genehmigt von")} {r.ausnahmeWer || "—"}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>}
 
       {erledigt.length > 0 && <section className="sec">
         <div className="sec-h"><span className="sec-n">✓</span>

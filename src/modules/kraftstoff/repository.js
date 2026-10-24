@@ -49,7 +49,12 @@ import { fuhrparkRepository, seedeDemoFuhrpark, FUHRPARK_KEY } from "../fuhrpark
 // neuf : ce module importe déjà `fuhrpark/repository.js`, qui importe déjà
 // `fuhrpark/logic.js`.
 import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../fuhrpark/logic.js";
-import { rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen, korrekturBrauchtHand } from "./logic.js";
+import { rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken, darfFehlendesGeldBuchen, korrekturBrauchtHand, betragDerAnfrage } from "./logic.js";
+// 24.10.2026 — l'exception du Tankmanager (ordre de Wilfrid). Sa règle, sa
+// Kennung déterministe et les quatre témoins vivent dans leur propre fichier :
+// cette porte ne fait que les appliquer.
+import { AUSNAHME_STATUS, AUSNAHME_ZEUGEN, ausnahmeBasis, ausnahmeEintrag,
+  ausnahmeGrundFehler, ausnahmeSetzen } from "./rueckzahlungAusnahme.js";
 import { belegverlustPruefung } from "./plausibilitaet.js";
 // Clauses 416 et 419 : la porte du motif hors planning (liste fermee, Sonstiges
 // avec un mot) et le seuil de l alerte de la semaine.
@@ -2680,6 +2685,89 @@ const _kraftstoffRepositoryRoh = {
       ref: neu.id, vorher: alt.status, nachher: neu.status,
       details: { mitarbeiter: neu.maName || neu.maId, betrag: euro(neu.betrag),
         art: neu.erledigtArt, anfrage: neu.anfrageId || null, grund: neu.grund } });
+    return neu;
+  },
+
+  // ============================================================
+  //  24.10.2026 · ORDRE DE WILFRID — L'EXCEPTION DU TANKMANAGER.
+  //
+  //  « les Mitarbeiter sont sommés de rembourser l'argent du Tank… mais le
+  //    Tankmanager peut accorder une exception si le Mitarbeiter est trotzdem
+  //    allé au Schicht parce qu'il ne savait pas. Mais l'exception est streng
+  //    dokumentiert et vue par le Geschäftsführung, Teamleiter, Einsatzleiter
+  //    et QM-Manager. »
+  //
+  //  LA TROISIÈME SORTIE DE LA CRÉANCE, et la seule qui ne prenne pas
+  //  d'argent : `erledigen` dit « c'est rendu » ou « c'est pris sur la paie » ;
+  //  celle-ci dit « il n'y avait rien à rendre ». Elle se pose SUR la créance
+  //  (`status:"ausnahme"`), jamais à côté — voir l'en-tête de
+  //  `rueckzahlungAusnahme.js` pour les trois choix et leur raison.
+  //
+  //  DEUX CHEMINS D'ENTRÉE, UNE SEULE LIGNE ÉCRITE :
+  //   · le cas est RECONNU mais pas encore réclamé (`rueckzahlungsFaelle` le
+  //     signale, le Tankmanager sait déjà que l'homme y est allé) — la ligne
+  //     naît directement en « ausnahme », l'homme ne reçoit jamais la cloche
+  //     kritisch qui lui demande de payer ;
+  //   · la créance est déjà OUVERTE — l'exception la REPREND (même montant,
+  //     même motif de créance), et la réclamation ne reste pas ouverte
+  //     derrière elle (`ausnahmeSetzen` retire la ligne reprise).
+  //
+  //  LE MOTIF EST PFLICHT. La leçon « refus sans motif » de cette campagne,
+  //  appliquée au geste inverse : effacer de l'argent dû sans dire pourquoi
+  //  serait pire qu'un refus muet, puisque c'est cette ligne-là que la
+  //  Geschäftsführung relira. `rueckzahlungAnfordern` tolère `grund || null` ;
+  //  ici, non.
+  //
+  //  LA CLOCHE VA AUX QUATRE, ET À L'HOMME. Aux quatre parce que l'ordre le
+  //  demande — une exception qu'il faudrait aller chercher n'est pas « vue ».
+  //  À l'homme sur l'id de la créance (`ks-rueckzahlung:<anfrageId>`), donc EN
+  //  REMPLACEMENT de la cloche kritisch « Kraftstoff zurückzahlen » : sans
+  //  cela il garderait un avis critique lui réclamant un argent que la maison
+  //  vient de lui laisser.
+  // ============================================================
+  async rueckzahlungAusnahmeGewaehren({ anfrageId, grund, forderungGrund = null,
+    bearbeiter, rolle = null, schreibRechte = null }) {
+    // Même serrure que réclamer et que solder : la porte de l'argent est une.
+    const rfAG = entscheidungsRechtFehler(rolle, schreibRechte);
+    if (rfAG) throw new Error(rfAG);
+    const gfAG = ausnahmeGrundFehler(grund);
+    if (gfAG) throw new Error(gfAG);
+    const S = norm(await sGet(FUELREQ_KEY, null));
+    // Même refus que `rueckzahlungAnfordern` (S152-3) : sans l'Anfrage, on ne
+    // devine pas son mois, donc on ne juge pas la clôture — on refuse.
+    const aAG = (S.anfragen || []).find((x) => x.id === anfrageId) || null;
+    if (!aAG) throw new Error("Anfrage nicht gefunden");
+    // Exonérer touche le mois de paie exactement comme réclamer et solder.
+    await monatsTor(monatDerAnfrage(aAG));
+    const basis = ausnahmeBasis(S.rueckzahlungen, anfrageId);
+    const neu = ausnahmeEintrag({ basis, anfrageId,
+      maId: aAG.maId || null, maName: aAG.name || aAG.maName || aAG.maId || null,
+      betrag: aAG.betragFreigegeben != null ? +aAG.betragFreigegeben : betragDerAnfrage(aAG),
+      forderungGrund, grund, wer: bearbeiter || null });
+    if (!(neu.betrag > 0)) throw new Error("Betrag fehlt");
+    await sSet(FUELREQ_KEY, { ...S, rueckzahlungen: ausnahmeSetzen(S.rueckzahlungen, neu, basis) });
+    // Les quatre témoins de l'ordre. Un id par destinataire : une cloche
+    // partagée se marquerait lue chez les trois autres au premier clic.
+    for (const drolle of AUSNAHME_ZEUGEN) {
+      await melde({ an: "dispo:" + drolle, typ: "kraftstoff_rueckzahlung_ausnahme",
+        prioritaet: "wichtig", id: "ks-ausnahme:" + anfrageId + ":" + drolle,
+        titel: "Tank-Rückzahlung: Ausnahme genehmigt",
+        text: `${neu.maName || neu.maId} · ${euro(neu.betrag.toFixed(2))} — ${neu.ausnahmeGrund}`,
+        ziel: { view: "fuel" } });
+    }
+    if (neu.maId) await melde({ an: "ma:" + neu.maId, typ: "kraftstoff_rueckzahlung",
+      prioritaet: "normal", id: "ks-rueckzahlung:" + anfrageId,
+      titel: "Keine Rückzahlung nötig",
+      text: `${euro(neu.betrag.toFixed(2))} — ${neu.ausnahmeGrund}. Der Kraftstoff-Manager hat eine Ausnahme genehmigt.`,
+      ziel: { tab: "antr", bereich: "kraftstoff" } });
+    // « streng dokumentiert » : la trace par CHANGEMENT, le motif dedans, et
+    // la forme exacte de ses deux sœurs (n°158, Q7 — le montant EST la
+    // décision, il s'écrit avec).
+    await logEreignis({ domaene: "kraftstoff", aktion: "rueckzahlung_ausnahme_gewaehrt",
+      ref: neu.id, vorher: (basis && basis.status) || null, nachher: AUSNAHME_STATUS,
+      grund: neu.ausnahmeGrund,
+      details: { mitarbeiter: neu.maName || neu.maId, betrag: euro(neu.betrag),
+        anfrage: neu.anfrageId || null, forderung: neu.grund, wer: neu.ausnahmeWer } });
     return neu;
   },
 
