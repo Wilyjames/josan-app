@@ -1,0 +1,201 @@
+{
+ "schema": "sim5-ist-crosscut-v1",
+ "ligne": "S5",
+ "crosscuts": [
+  "X12-PERSIST",
+  "X14-ACCOUNT"
+ ],
+ "mesure_le": "2026-10-21T15:20:00+02:00",
+ "niveau_preuve": "BROWSER_STAGING",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "comptes": [
+  "p-rolle-unterkunft",
+  "p-rolle-fahrgemeinschaft"
+ ],
+ "preuves": [
+  "evidence/s5-transversaux/brut.json",
+  "evidence/s5-transversaux/x14.json",
+  "evidence/s5-transversaux/x12-stabilite.json"
+ ],
+ "X12-PERSIST": {
+  "titre": "Persistance",
+  "soll": "Relire après rechargement/nouvelle session et via le consommateur concerné ; aucune valeur seulement locale.",
+  "statut": "FAILED",
+  "ecarts": [
+   {
+    "id": "ABW-X12-PERSIST-01",
+    "instance": "X12-PERSIST/langue-du-bureau",
+    "assertion": "aucune valeur ne vit seulement dans l'état local",
+    "soll": "la langue choisie par un profil de bureau se relit après rechargement ET dans une nouvelle session : elle appartient au dossier de la personne, pas à l'appareil",
+    "ist": "la langue se relit bien après rechargement (ro-RO conservé), mais elle ne vit QUE dans le stockage local de l'appareil : dès que les clefs d'affichage locales sont retirées et la page rechargée, l'écran repasse en de-DE. Aucune relecture ne vient d'ailleurs.",
+    "impact": "le choix de langue d'un profil de bureau ne le suit pas d'un appareil à l'autre ni d'un navigateur à l'autre. Pour un salarié, la maison dit le contraire en toutes lettres : « Deine Sprache dagegen gehört zu deinem Dossier — sie folgt dir auf jedes Gerät » (écran du profil Mitarbeiter). Pour le bureau, rien ne le dit, et le fait est l'inverse.",
+    "bloquant": false,
+    "mesure": {
+     "avant": {
+      "htmlLang": "de-DE",
+      "selecteur": "Deutsch"
+     },
+     "apres_choix_ro": {
+      "htmlLang": "ro-RO",
+      "selecteur": "Română"
+     },
+     "apres_rechargement": {
+      "htmlLang": "ro-RO",
+      "selecteur": "Română"
+     },
+     "clefs_locales_retirees": [
+      "josan:anzeige",
+      "spiegel:app:ui",
+      "spiegelstand:app:ui"
+     ],
+     "apres_retrait_et_rechargement": {
+      "htmlLang": "de-DE",
+      "selecteur": "Deutsch"
+     }
+    },
+    "repro": "1. Ouvrir p-rolle-unterkunft sur le staging. 2. Barre du haut : ouvrir le sélecteur de langue (div.jw.mbt-lang > button.jw-knopf) et choisir « Română ». 3. Attendre que document.documentElement.lang vaille ro-RO. 4. Recharger la page : la langue tient. 5. Dans la console de la page, retirer les clefs josan:anzeige, spiegel:app:ui et spiegelstand:app:ui du localStorage, puis recharger. 6. Relire document.documentElement.lang.",
+    "niveau_preuve": "BROWSER_STAGING",
+    "preuve": "evidence/s5-transversaux/brut.json → X12.cas[0]"
+   }
+  ],
+  "pass": [
+   {
+    "id": "X12-PERSIST/relecture-apres-rechargement",
+    "constat": "le choix de langue se relit bien après un rechargement complet de la page, sur le même appareil.",
+    "niveau_preuve": "BROWSER_STAGING"
+   },
+   {
+    "id": "X12-PERSIST/meme-fait-deux-consommateurs/fahrgemeinschaft",
+    "constat": "l'écran /fahrgemeinschaft rend exactement la même chose aux deux profils de S5 : même nombre de lignes (18) et même signature de texte. Le fait ne dépend pas de qui le regarde.",
+    "niveau_preuve": "BROWSER_STAGING"
+   },
+   {
+    "id": "X12-PERSIST/unterkunft-apres-rechargement",
+    "constat": "FERME le blanc BL-X12-01, et il se ferme en MA defaveur : les 350 lignes puis 9 du premier releve etaient mon impatience, pas un defaut. Mesure refaite en attendant la stabilite (trois releves consecutifs au meme nombre de lignes, a une seconde d'intervalle) : /unterkunft rend 348 lignes avant rechargement et 348 apres, et le chemin de remplissage est visible — 5 lignes, puis 333, 350, 350, 346, 348, 348, 348. L'ecran part d'un squelette de 5 lignes et se remplit en quelques secondes ; lire a la premiere seconde lisait le squelette.",
+    "signature_de_texte_identique": "exacte pour p-rolle-fahrgemeinschaft (74 textes de la maison avant et apres). Pour p-rolle-unterkunft, une seule ligne differe — « Unterkunft prüfen » — et elle se deplace dans les DEUX sens d'un ecran a l'autre : c'est le bandeau de notifications qui passe, pas le contenu de l'ecran.",
+    "niveau_preuve": "BROWSER_STAGING",
+    "preuve": "evidence/s5-transversaux/x12-stabilite.json"
+   },
+   {
+    "id": "X12-PERSIST/meme-fait-deux-consommateurs/unterkunft",
+    "constat": "l'ecran /unterkunft rend le meme fait aux DEUX profils de S5 : 348 lignes chez p-rolle-unterkunft, 347 chez p-rolle-fahrgemeinschaft, et la meme signature de texte de la maison (74 contre 74). Le fait ne depend pas de qui le regarde. Ce constat remplace celui du premier releve, qui comparait un ecran rempli a un ecran encore en train de se remplir.",
+    "niveau_preuve": "BROWSER_STAGING",
+    "preuve": "evidence/s5-transversaux/x12-stabilite.json"
+   }
+  ],
+  "blancs": [
+   {
+    "id": "BL-X12-02",
+    "instance": "X12-PERSIST/nouvelle-session-vraie",
+    "quoi": "relire dans une VRAIE nouvelle session — un autre navigateur, un autre appareil — plutôt qu'en retirant les clefs d'affichage de celui-ci",
+    "cause": "moyen manquant : le jeton Supabase vit lui-même dans le stockage local, et une session cloud n'a qu'un navigateur (CONSIGNES §10). Retirer les seules clefs d'affichage puis recharger prouve la même chose — la valeur ne se relit nulle part ailleurs — mais ne remplace pas un second appareil.",
+    "ferme_quand": "une mesure sur un second appareil réel, ou S1 qui ouvre le même compte depuis un autre contexte"
+   },
+   {
+    "id": "BL-X12-03",
+    "instance": "X12-PERSIST/fait-metier-ecrit",
+    "quoi": "la persistance d'un fait métier ÉCRIT par S5 (une décision Unterkunft, un scénario Fahrgemeinschaft), relu après rechargement, en nouvelle session, et chez l'autre consommateur",
+    "cause": "objet pas encore créé : les chapitres 12-13 (S058 à S067), qui créent ces objets, appartiennent à S1 et ne sont pas encore joués. Écrire un de ces objets hors de son chapitre polluerait le monde de jeu que S1 bâtit.",
+    "ferme_quand": "S1 a joué les chapitres 12-13 ; S5 relit alors les objets créés"
+   }
+  ],
+  "note_de_mesure": "Une mesure a ete REFUSEE par moi-meme avant d'etre rendue : le premier releve donnait /unterkunft a 350 lignes puis 9 apres rechargement, ce qui aurait fait un bel ecart de persistance. Elle est rendue en blanc nomme, puis refaite en attendant la stabilite : il n'y avait pas d'ecart. Un ecran qui se remplit en plusieurs secondes se lit apres, pas pendant."
+ },
+ "X14-ACCOUNT": {
+  "titre": "Changement de compte",
+  "soll": "Déconnexion/reconnexion M01→M02 : caches, pièces et commandes restent au bon propriétaire.",
+  "statut": "FAILED",
+  "note_de_mesure": "Un premier essai a été REFUSÉ par moi-même avant d'être rendu : il reconnectait 2,5 s après « Abmelden », or la maison était encore à l'écran à ce moment-là — la porte a vu une session vivante et a comparé le premier compte AVEC LUI-MÊME. Le relevé le disait sans le dire : les deux listes de vues étaient identiques, et les deux vues propres au second compte (fzliste, fzzuord) manquaient. La mesure rendue ici attend que le formulaire de connexion revienne (il revient en 1 s) et PROUVE l'identité du second compte avant de comparer quoi que ce soit.",
+  "ecarts": [
+   {
+    "id": "ABW-X14-ACCOUNT-01",
+    "instance": "X14-ACCOUNT/appareil-partage/caches",
+    "assertion": "les caches restent au bon propriétaire",
+    "soll": "après « Abmelden » puis la connexion d'un autre compte sur le MÊME navigateur, rien du premier compte ne reste lisible",
+    "ist": "181 clefs du stockage local du premier compte survivent à la déconnexion et sont encore là pendant la session du second. Trois clefs seulement sont effacées : josan:anmelde-welt, josan_profil_offline et sb-<ref>-auth-token. Parmi les survivantes : spiegel:app:stammdaten (le miroir des données de personnel), neuf spiegel:plan:week:<semaine> (des semaines de plan entières), et 97 clefs spiegelstand:*.",
+    "impact": "sur un appareil partagé, le miroir local des données lues par le premier compte reste sur la machine et dans la session du suivant. Le jeton d'authentification, lui, est bien effacé : ce n'est donc pas un vol de session, c'est un cache qui ne change pas de propriétaire avec son lecteur.",
+    "bloquant": false,
+    "mesure": {
+     "clefs_du_premier_compte": 184,
+     "clefs_effacees_a_la_sortie": [
+      "josan:anmelde-welt",
+      "josan_profil_offline",
+      "sb-sbiwnyrmfroabvnbjslj-auth-token"
+     ],
+     "clefs_survivantes": 181,
+     "familles_survivantes": {
+      "spiegelstand": 97,
+      "spiegel": 81,
+      "josan": 2,
+      "ausstand": 1
+     },
+     "survivantes_notables": [
+      "spiegel:app:stammdaten",
+      "spiegel:plan:week:19.10-25.10.26",
+      "spiegel:state:abschluss",
+      "spiegel:state:antraege",
+      "josan:anzeige",
+      "josan:navigation"
+     ],
+     "jeton_supabase_efface_a_la_sortie": true,
+     "preuve_d_identite_du_second_compte": {
+      "vues_que_le_premier_n_a_pas": [
+       "fzliste",
+       "fzzuord"
+      ],
+      "nb_vues_premier": 17,
+      "nb_vues_second": 19
+     }
+    },
+    "repro": "1. Ouvrir p-rolle-unterkunft sur le staging, aller sur /unterkunft. 2. Relever les clefs de localStorage (noms seulement). 3. Cliquer « Abmelden » (button.side-out) et ATTENDRE que form input[type=password] revienne (il revient en ~1 s). 4. Relever à nouveau les clefs. 5. Se connecter avec p-rolle-fahrgemeinschaft dans le MÊME contexte. 6. Vérifier d'abord l'identité : le menu doit porter fzliste et fzzuord, que le premier compte n'a pas. 7. Relever les clefs : comparer avec celles du premier compte.",
+    "niveau_preuve": "BROWSER_STAGING",
+    "preuve": "evidence/s5-transversaux/x14.json"
+   },
+   {
+    "id": "ABW-X14-ACCOUNT-02",
+    "instance": "X14-ACCOUNT/appareil-partage/choix-non-efface",
+    "assertion": "un choix du compte précédent ne s'applique pas au suivant",
+    "soll": "le second compte arrive sur ses propres réglages d'affichage",
+    "ist": "la langue choisie par le premier compte (ro-RO, « Română ») est celle que le second compte trouve en arrivant : la clef josan:anzeige n'est pas effacée à la déconnexion.",
+    "impact": "le second arrivant lit son app dans la langue choisie par le précédent, sans l'avoir demandé et sans qu'un écran le lui dise. C'est le même fait que ABW-X12-PERSIST-01 vu de l'autre côté : la langue est attachée à l'appareil, pas à la personne.",
+    "bloquant": false,
+    "repro": "Même recette que ABW-X14-ACCOUNT-01, en choisissant « Română » avec le premier compte à l'étape 1, et en relisant document.documentElement.lang à l'étape 7.",
+    "niveau_preuve": "BROWSER_STAGING",
+    "preuve": "evidence/s5-transversaux/x14.json"
+   }
+  ],
+  "pass": [
+   {
+    "id": "X14-ACCOUNT/jeton",
+    "constat": "le jeton d'authentification Supabase (sb-<ref>-auth-token) EST effacé par « Abmelden » : le second compte ne reprend pas la session du premier.",
+    "niveau_preuve": "BROWSER_STAGING"
+   },
+   {
+    "id": "X14-ACCOUNT/droits",
+    "constat": "les droits sont bien ceux du second compte : il obtient fzliste et fzzuord, que le premier n'avait pas, et aucune vue du premier ne manque chez lui (le premier est un sous-ensemble du second).",
+    "niveau_preuve": "BROWSER_STAGING"
+   },
+   {
+    "id": "X14-ACCOUNT/monde-du-formulaire",
+    "constat": "la clef josan:anmelde-welt EST effacée à la déconnexion, et le formulaire de connexion revient sur son onglet par défaut « Mitarbeiter », champ d'adresse vide (0 signe). Le choix de monde du compte précédent ne reste donc pas derrière lui.",
+    "niveau_preuve": "BROWSER_STAGING"
+   }
+  ],
+  "blancs": [
+   {
+    "id": "BL-X14-01",
+    "instance": "X14-ACCOUNT/bureau-vers-salarie",
+    "quoi": "la bascule entre les DEUX MONDES sur un appareil partagé — un compte de bureau puis un compte salarié, ou l'inverse",
+    "cause": "droit manquant : S5 ne possède aucun compte salarié (PERIMETRES-SIM5.md — les cinq p-sim5-m01..m05 appartiennent à S1 seule). S5 n'a pu jouer que bureau → bureau.",
+    "ferme_quand": "S1 joue la demande « X14-ACCOUNT/bureau-salarie » déposée dans RUN/DEMANDES-MA.jsonl"
+   },
+   {
+    "id": "BL-X14-02",
+    "instance": "X14-ACCOUNT/cache-lu-par-un-compte-sans-droit",
+    "quoi": "savoir si le second compte LIT effectivement le cache laissé par le premier, et s'il y verrait des faits auxquels il n'a pas droit",
+    "cause": "cas non observable avec les comptes de S5 : p-rolle-unterkunft et p-rolle-fahrgemeinschaft voient la même entreprise (le second a deux vues de plus, aucune de moins). Une différence de contenu ne pourrait pas se distinguer d'une absence de différence de droits. Le fait rendu ci-dessus est ce qui a été VU : les clefs survivent et sont présentes pendant la session du second. Ce qu'il en lit demande deux comptes aux droits franchement disjoints.",
+    "ferme_quand": "S3 (les 80 contrôles profil × salarié) ou S1 rejoue la même épreuve entre deux comptes dont les droits diffèrent vraiment"
+   }
+  ]
+ }
+}
