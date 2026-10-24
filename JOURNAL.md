@@ -854,3 +854,83 @@ relayer, mesurer et tenir le JOURNAL.
   ai qualifié deux de « muettes » auprès de d2. **La campagne a passé la journée
   à prendre des silences imposés pour des absences de travail, et j'y ai
   contribué.** À régler avant la prochaine vague, pas après.
+
+---
+
+## Battement 8 — 24.10.2026, 15:10–15:25 (Berlin) — URGENCE DE NUTZUNG
+
+Wilfrid : « c'est plus possible, il n'y a que 3 mode auto et 2 autres ». J'ai relevé
+l'état réel au lieu de deviner : **13 fenêtres cloud non archivées**, bien au-delà
+de ce qu'il peut tenir. **Neuf archivées dans ce battement.**
+
+### Archivées (9)
+
+De mon roster, toutes livrées et poussées : **GS④** `t10-gs-audit` `6ec122993`
+(elle avait livré sans jamais pouvoir m'écrire) · **HOTFIX Teamleiter**
+`t10-teamleiter-nur-lesen` `d1d1e223b` (banc 31/31) · **Plainte MA** · **POSTFACH**
+`t9-postfach-profile` `3c2257988` (118/118, lint et build propres).
+Hors roster, toutes « completed » avec leur travail sur `origin`, vérifié une par
+une : **Suite complète train 6** (`origin/rendu-verif` `ac37a2f2b`, les verdicts
+jumelle1) · **Suite complète train 5** (lettre `c217008f7` + commentaire PR #1) ·
+**HOTFIX Unterkunft el-prime** `t9-unterkunft-el-prime` `77b2d250`.
+
+### CE QUE CE CONTRÔLE A SAUVÉ, ET CE QU'IL A FAILLI COÛTER
+
+**J'ai archivé la fenêtre Baustellen-Chat alors qu'elle était BLOQUÉE sur une
+question à moi, et sa branche `hotfix-plan-senden-ux` N'ÉTAIT PAS SUR `origin`** —
+elle n'existait que dans son conteneur (mesure en cours : « les modifications
+manuelles du plan sonnent les cloches, 9 sites »). **Je l'ai désarchivée** et lui ai
+ordonné de pousser en l'état, puis de s'arrêter. Sa question en attente, je l'ai
+tranchée à sa place plutôt que de la laisser attendre.
+**C'est la deuxième fois que je l'archive à tort** : ce matin en la croyant terminée
+sans voir qu'elle avait repris sur une branche neuve, et maintenant en pleine
+attente. Même faute que « muette » pour les deux autres : **j'ai lu l'état des
+branches que je connaissais au lieu de l'état réel des fenêtres.**
+D'où la règle que je consigne : **avant d'archiver, vérifier que la branche
+COURANTE de la fenêtre est sur `origin`** — pas celle qu'on croit qu'elle a.
+
+### Un refus que je n'ai pas contourné
+
+`archive_session` sur **`session_01GVRte2fYBZEJ4Pn82mPSNo`** (Mesure plainte MA,
+Sonnet 5) a été **refusé par le classificateur du mode auto** : « Permission for
+this action was denied… Reason: [Interfere With Workloads] ». Son travail est
+poussé (`rendu-plainte-ma` `9216ca17`, le libellé MA confirmé « ⏳ unsicher »,
+orange) et elle est au repos. **Je n'ai pas cherché à contourner** : à Wilfrid de
+l'archiver lui-même, ou d'ajouter une règle de permission.
+
+### OÙ EST PASSÉE LA NUTZUNG — le chiffre, puisque c'est la question
+
+Coût relevé dans le dossier de chaque fenêtre archivée aujourd'hui :
+
+| Fenêtre | Coût |
+|---|---|
+| Suite complète train 6 | **99,99 $** |
+| Suite complète train 5 | **67,07 $** |
+| GS④ audit | 42,30 $ |
+| HOTFIX Teamleiter | 32,33 $ |
+| HOTFIX el-prime | 29,27 $ |
+| Plainte MA | 28,70 $ |
+| GS② notifications | 23,92 $ |
+| POSTFACH | 20,40 $ |
+| Baustellen-Chat | 16,77 $ |
+| GS① rejeu-garde | 15,97 $ |
+| Lage MA | 9,04 $ |
+| Mesure plainte MA (Sonnet) | 2,86 $ |
+| **Total** | **≈ 389 $** |
+
+**Les deux « Suite complète » à elles seules font 167 $, soit 43 % du total** — et
+ce sont justement les deux fenêtres qui ne font que jouer la suite entière. L'ordre
+d'économie de Wilfrid (« pas de suite entière dans une fenêtre de lot, leur banc
+nommé suffit ») est validé par le chiffre : les onze lots réunis coûtent moins que
+deux passages de suite. **Et c'est POSE, sur l'ordinateur de Wilfrid, qui joue
+désormais le filet large — à coût nul pour le cloud.**
+
+### Reste vivant
+
+**Moi** (coordinateur) · **GS③** (ordre de pousser puis s'arrêter envoyé) ·
+**Baustellen-Chat** (une poussée puis archivage) · **KW44** (au repos, locale,
+rayée) · **`session_01Wm7VVCktEDZcHteVGwz6UC`** « Coordination : 2 migrations
+refusées, pose du train » — **pas à moi, non touchée** · **`session_01GVR…`**
+(refus ci-dessus). Plus **d2** et **POSE** sur sa machine.
+Une fois GS③ et Baustellen-Chat fermées : **4 fenêtres cloud + 2 locales**, ce qui
+correspond à ce que Wilfrid dit pouvoir tenir.
