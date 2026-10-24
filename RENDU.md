@@ -204,3 +204,24 @@ serveur hors-ligne recalcule le Vorschlag SANS tolérance (migration de
 suite nécessaire, interdite dans ce lot) ; ② la Wochenschätzung (alerte
 419) estime sans tolérance → l'écart mesuré grossit d'~5 % ; ③ le
 comparatif Unterkunft (Tankgeld vs logement) reste à la formule d'hier.
+
+## SYNCHRO 24.10 ~15h10 — LA PORTE « PLAN SENDEN » DEVIENT LE DÉBUT DE TOUT (98aaa386f, en route vers les deux mondes)
+
+Retour de l'Einsatzleiter (WhatsApp, capture) : deux Mitarbeiter (Lohr am
+Main) ont CONFIRMÉ sans qu'aucun envoi n'ait eu lieu — le portail lisait le
+plan vivant. Ordre de Wilfrid : la Schicht, la Bestätigung, la cloche — rien
+avant « Plan an alle senden ». Posé : règle unique `schichtFreigegeben` +
+`weltFuerMa` (modules/einsatzsteuerung/planSenden.js) — une semaine À VENIR
+non envoyée à un homme n'existe pas pour lui ; une semaine COMMENCÉE reste
+visible (pas de « keine Schicht » du 14.10 refait) ; le funnel `melde` de
+l'écran EL retient les cloches schicht_zuweisung/aenderung vers un homme non
+servi. ⚠ POUR TOUTES LES FENÊTRES : (a) la base de fonte des trains est
+désormais 98aaa386f ; (b) tout lot qui touche le portail MA, les
+Bestätigungen ou les cloches de Schicht doit passer par CE juge, jamais un
+second ; (c) le lot GS② notifications (14 portes) et la fenêtre Bestätigung
+sont concernés en premier. OFFEN consigné : la commande schichtBestaetigen
+(befehle.js) ne porte pas ENCORE le juge elle-même (la coupe du portail
+suffit à l'écran ; un appelant non-écran devrait le recevoir) — à prendre
+dans la prochaine passe Bestätigung. Cas de données à trancher par Wilfrid :
+les confirmations déjà posées de Lili et Michel (Lohr am Main) datent
+d'AVANT la règle — les retirer passe par « zurücknehmen » avec motif.
