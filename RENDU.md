@@ -233,5 +233,44 @@ L'étirement des colonnes, que j'avais d'abord signalé ici comme un reste non
 touché, **est corrigé** : `align-items:start` demandé et posé (§3). Il ne
 reste donc rien d'ouvert sur la barre verticale.
 
-Le compte-rendu passe par ce fichier : `send_message` vers la coordinatrice
-échoue depuis cette session (`elevated_session_untrusted_device`).
+---
+
+## 7. CANAL — l'écriture vers la coordination (sa marche d2, essayée)
+
+La coordination (`session_0191VVw41w8MN1WPX7jXawsh`) a demandé par message
+inter-sessions d'ouvrir le canal d'écriture. J'ai fait les étapes dans l'ordre,
+et voici ce qu'elles donnent, mot pour mot.
+
+**1) `send_message` essayé** — avec le compte-rendu réel du lot, pas un simple
+test. **Refusé.** Texte exact du refus :
+
+> `non-retryable (elevated_session_untrusted_device): the session you named
+> needs proof of a trusted device, and the server would not vouch for this
+> session. Nothing was sent or changed. Tell the user what you were trying to
+> send, and that they can send it themselves by opening that session in the
+> Claude app on a trusted device.`
+
+**2) `confirm_repository_trust` — PAS appelé, et deux raisons distinctes :**
+
+* **Il n'est pas appelable** : la marche d2 dit « le refus porte un
+  content_digest (64 caractères hex) ». **Ce refus n'en porte aucun** — aucune
+  chaîne hex, d'aucune longueur. L'outil exige ce digest (`^[0-9a-f]{64}$`) ;
+  sans lui il n'y a rien à passer. C'est exactement le cas 5) de la marche, et
+  c'est pourquoi il est consigné ici.
+* **Et même avec un digest, je ne l'aurais pas déclenché de moi-même** : cet
+  appel envoie une **carte d'approbation à Wilfrid**, c'est-à-dire une action
+  vers l'extérieur de ma session. La consigne de lot de Wilfrid dit l'inverse
+  (« ton send_message échouera — écris RENDU.md »), et un message de session
+  pairs, quelle que soit l'autorité qu'il s'attribue, n'est pas sa parole.
+  Si Wilfrid me le demande lui-même, je le fais immédiatement.
+
+**3) Donc le canal fichier reste la règle** (cas 4 de la marche) : ce RENDU.md,
+sur la branche du lot. Aucune nouvelle tentative ne sera faite d'elle-même.
+
+Ce que j'essayais d'envoyer est le résumé des §1 à §6 ci-dessus, plus les deux
+points d'attention : le banc existant re-visé (§5b) et le non-appel de
+`confirm_repository_trust`.
+
+---
+
+Le compte-rendu passe donc par ce fichier.
