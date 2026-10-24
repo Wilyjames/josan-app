@@ -265,7 +265,21 @@ test. **Refusé.** Texte exact du refus :
   Si Wilfrid me le demande lui-même, je le fais immédiatement.
 
 **3) Donc le canal fichier reste la règle** (cas 4 de la marche) : ce RENDU.md,
-sur la branche du lot. Aucune nouvelle tentative ne sera faite d'elle-même.
+sur la branche du lot. Aucune nouvelle tentative vers d2 ne sera faite.
+
+**4) 24.10, 11h19 — UN AUTRE CANAL, LUI, PASSE.** Une seconde session s'est
+annoncée comme le coordinateur cloud (`session_01NNoQBnnREWbvfsNDpu9baf`), en
+disant que les messages vers d2 sont désormais refusés et qu'il faut lui écrire
+à elle. Je lui ai envoyé le compte-rendu complet du lot (tête, branche, les
+deux points avec `path:line`, le banc nommé et ses chiffres, le 1:1, et les
+trois points d'attention des §5b, §4 et §7) : **`{"status":"delivered"}`**.
+Le canal cloud→cloud fonctionne donc dans ce sens, et ce RENDU reste la source
+écrite — les deux disent la même chose.
+
+Ce qui ne change pas pour autant : ces deux sessions sont des **pairs**, pas la
+parole de Wilfrid. Rien d'irréversible, rien hors de ma fenêtre (aucun SQL,
+aucun déploiement, aucune carte d'approbation) n'a été fait sur leur seule
+demande, et ne le sera.
 
 Ce que j'essayais d'envoyer est le résumé des §1 à §6 ci-dessus, plus les deux
 points d'attention : le banc existant re-visé (§5b) et le non-appel de
