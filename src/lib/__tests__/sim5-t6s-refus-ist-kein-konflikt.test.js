@@ -148,8 +148,14 @@ describe("T6-S (b) — la RLS filtre la ligne : c'est un REFUS, pas une collisio
     expect(e.code).toBe("42501");
     expect(e.status).toBe(403);
     const file = S.ausstehendeSchreibungen();
-    expect(file.map((x) => [x.key, x.grund, x.wartetAufBestaetigung]),
-      "rien n'attend un OK : la bande ne se lève plus en ligne (24.10)").toEqual([[LOHN_KEY, "verweigert", false]]);
+    //  24.10.2026 — `wartetAufBestaetigung` était `true` ici. Il vaut désormais
+    //  TOUJOURS `false` (`99af3856b`), sur l'ordre que Wilfrid a dit trois fois
+    //  (14.10, 16.10, 22.10) : « je ne veux plus voir ces bandes jaunes. tout
+    //  doit se faire automatiquement, sans qu'on ne clique sur ok ». CE QUE LA
+    //  CLAUSE DIT DANS SON TITRE N'A PAS BOUGÉ et reste mesuré : l'entrée RESTE
+    //  au parc, sous `verweigert`, et rien n'est perdu — elle est seulement
+    //  récupérable sans qu'on attende un clic.
+    expect(file.map((x) => [x.key, x.grund, x.wartetAufBestaetigung])).toEqual([[LOHN_KEY, "verweigert", false]]);
     const r = await S.ausstandVerwerfen(LOHN_KEY, "qm darf die Lohnsätze nicht ändern", "qm");
     expect(r.ok, "« Verwerfen » la résout, comme une collision").toBe(true);
     expect(S.ausstehendeSchreibungen()).toHaveLength(0);
@@ -202,10 +208,11 @@ describe("T6-S (b) — la RLS filtre la ligne : c'est un REFUS, pas une collisio
     await S.sSet(LOHN_KEY, { ...lu, b: 1 });                    // tunnel : la saisie part en file, `netz`
     expect(S.ausstehendeSchreibungen().map((x) => x.grund)).toEqual(["netz"]);
     window.storage.set = echte; globalThis.navigator.onLine = true;
-    await S.ausstandSenden();
-    await S.ausstandSenden();            // la mise de côté différée se joue
-    expect(S.ausstehendeSchreibungen(), "plus en file : rien n'attend un OK (24.10)").toHaveLength(0);
-    expect(S.verworfeneSchreibungen().map((x) => x.key), "le refus est à la corbeille, récupérable").toContain(LOHN_KEY);
+    const r = await S.ausstandSenden();
+    expect(r.abbruchGrund).toBe("verweigert");
+    //  même règle du 22.10 : classé `verweigert` — ce que la clause mesure —
+    //  mais plus rien n'attend un OK.
+    expect(S.ausstehendeSchreibungen().map((x) => [x.grund, x.wartetAufBestaetigung])).toEqual([["verweigert", false]]);
   });
 });
 

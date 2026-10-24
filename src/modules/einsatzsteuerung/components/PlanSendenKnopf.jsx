@@ -28,18 +28,37 @@ export default function PlanSendenZeile({ data, week, wi, hinweise, drole, toast
   const darf = ["master", "chefin", "einsatzleiter"].includes(drole || "");
   const lage = useMemo(() => planSendenLage({ week, waState, stammdaten: data && data.stammdaten }),
     [week, waState, data]);
-  if (!darf || !week || !lage.mitFiche.length) return null;
+  //  URGENCE KW44, second temps (ordre de Wilfrid, 24.10 au soir) : la garde
+  //  lisait `mitFiche`. Si AUCUN eingeplanter n'avait de fiche, la ligne
+  //  entière disparaissait — et avec elle la seule phrase qui dit que ces
+  //  hommes ne recevront rien. Elle lit donc `alle` : il y a des eingeplante,
+  //  donc il y a quelque chose à dire. Le compteur et l'envoi restent sur
+  //  `mitFiche` : rien ne part vers un homme sans dossier.
+  if (!darf || !week || !lage.alle.length) return null;
   //  Le compteur dit les DEUX dettes : jamais reçu, et reçu AVANT une
   //  modification (le rappel d'assistance du 24.10). La seconde se montre
   //  en ambre, en toutes lettres — une couleur seule ne se lit pas.
   const n = lage.zuSenden.length;
+  //  URGENCE KW44 (relève, 24.10) : LA LIGNE DIT AUSSI CEUX QU'ELLE NE PEUT
+  //  PAS SERVIR. `planSendenLage` rend `alle` ET `mitFiche` ; la ligne ne
+  //  montrait que `mitFiche`, et quand la dette était soldée elle affirmait
+  //  « Alle Eingeplanten haben den Plan erhalten » — alors que les eingeplante
+  //  SANS fiche Mitarbeiter (ceux que l'import du classeur laisse sans
+  //  dossier) sont bien eingeplant, ne reçoivent rien, et n'étaient comptés
+  //  nulle part. Ils se disent maintenant en toutes lettres, dans l'idiome de
+  //  la puce `veraltet` juste en dessous, et la phrase absolue est réservée au
+  //  cas où il n'en reste aucun.
+  const ohneAkte = lage.alle.filter((x) => !lage.mitFiche.includes(x));
   return (
     <DispoFalte k="plan-senden" telefon={telefon} titel={tt("Plan senden")} zahl={n || null}>
       <div className="geld-banner no-print reihe">
         <b>📨 {tt("Plan senden")}</b>
         <span className="fns">{n
           ? `${n} / ${lage.mitFiche.length} ${tt("haben den Plan noch nicht erhalten")}`
-          : tt("Alle Eingeplanten haben den Plan erhalten")}</span>
+          : ohneAkte.length ? `${lage.mitFiche.length} / ${lage.mitFiche.length} ${tt("haben den Plan erhalten")}`
+            : tt("Alle Eingeplanten haben den Plan erhalten")}</span>
+        {ohneAkte.length > 0 && <span className="wchip amber"
+          title={ohneAkte.join(", ")}>⚠ {ohneAkte.length} {tt("eingeplant ohne Mitarbeiter-Akte — erhalten keinen Plan")}</span>}
         {lage.veraltet.length > 0 && <span className="wchip amber"
           title={lage.veraltet.join(", ")}>⚠ {lage.veraltet.length} {tt("Änderungen noch nicht gesendet")}</span>}
         {n > 0 && <button className="linkbtn" onClick={() => {

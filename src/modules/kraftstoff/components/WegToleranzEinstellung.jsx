@@ -49,7 +49,10 @@ export default function WegToleranzEinstellung({ regeln, drole, schreibRechte, w
       </p>
       <div className="kf-einst-zeile">
         <label className="lbl" htmlFor="kf-einst-weg-toleranz-feld">{tt("Weg-Toleranz")}</label>
-        <input id="kf-einst-weg-toleranz-feld" className="inp kf-einst-toleranz-feld" type="number" min="0" max="100" step="1"
+        {/* REVUE DU 24.10 (relève KW44) : la porte arrondit au DIXIÈME
+            (`Math.round(wert * 10) / 10`) et son refus annonce « 0 et 100 » ;
+            `step="1"` mettait 2,5 % hors d'atteinte depuis cet écran. */}
+        <input id="kf-einst-weg-toleranz-feld" className="inp kf-einst-toleranz-feld" type="number" min="0" max="100" step="0.1"
           inputMode="decimal" disabled={!darf || busy} value={wert}
           placeholder={jetzt == null ? "" : String(jetzt)} onChange={(e) => setWert(e.target.value)} />
         <span className="kfv-klein">%</span>

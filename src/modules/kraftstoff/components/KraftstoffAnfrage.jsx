@@ -13,7 +13,7 @@ import { DAYS, dateLabel } from "../../../lib/dates.js";
 import { prepFile, saveFile } from "../../../lib/files.js";
 import { stufeFehler } from "../stufeFehler.js";
 import { treffpunktVorschlag } from "../treffpunkt.js";
-import { ersteOffeneStufe, verbrauchFuer, betragVorschlag, routenPunkte, umwegGueltig } from "../logic.js";
+import { ersteOffeneStufe, verbrauchFuer, routenPunkte, umwegGueltig } from "../logic.js";
 // Bloc 17 : validation d'adresse réelle (Nominatim/OSM, Allemagne).
 import { adressePruefen, adresseAusText } from "../../../lib/geo.js";
 // ORDRE DE WILFRID (23.10, §0 bis) : « le systeme doit etre capable de tirer
@@ -30,6 +30,9 @@ import { useKraftstoff, useFahrzeuge, useMeineSchichten, VERBRAUCH_REGELN_QK } f
 import { useQuery } from "@tanstack/react-query";
 import { kraftstoffRepository } from "../repository.js";
 import { wegToleranzWert, wegToleranzHinweis } from "../wegToleranz.js";
+// REVUE DU 24.10 (relève KW44) : la PORTE du Vorschlag — un montant ne naît
+// qu'avec sa règle lue (vorschlagRegel.js), jamais avant.
+import { vorschlagMitRegel } from "../vorschlagRegel.js";
 import { useVerbrauchEinstellungen } from "../../fuhrpark/hooks.js";
 // DÉCISION n°11 DE WILFRID (05.09.2026) — l'étape ④ ne se contente plus
 // d'avertir : elle REFUSE un véhicule sans TÜV valable, du même mot et avec
@@ -294,11 +297,17 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
   });
   const preis = (sd && +sd.preis) || 2;
   // Weg-Toleranz (ordre du 24.10) : la règle du module, lue — pas un chiffre
-  // d'écran. Tant qu'elle n'est pas lue : 0, la formule d'hier (un Vorschlag
-  // ne porte jamais une tolérance que l'écran ne peut pas nommer).
+  // d'écran. REVUE DU 24.10 (relève KW44) : tant qu'elle n'est pas lue, il n'y
+  // a PAS de Vorschlag — ni à l'écran (« — ») ni dans ce qui part (« Betrag
+  // offen »). Avant, l'écran passait 0 % au fabricant : le montant déposé par
+  // `einreichen` ne portait pas la tolérance et la ligne « inkl. Weg-Toleranz »
+  // se tait à 0 — rien ne nommait le manque, et le Leitstand mesurait son
+  // Abweichung sur ce faux. La discipline est celle de la Wochenschätzung
+  // (`bereit` exige la lecture, hooks.js) ; la porte vit dans vorschlagRegel.js.
   const regelnQ = useQuery({ queryKey: VERBRAUCH_REGELN_QK, queryFn: () => kraftstoffRepository.verbrauchRegeln() });
   const wegToleranz = regelnQ.data ? wegToleranzWert(regelnQ.data) : 0;
-  const vorschlag = route && route.kmGesamt != null ? betragVorschlag(route.kmGesamt, verbrauch, preis, wegToleranz) : null;
+  const vorschlag = vorschlagMitRegel({ kmGesamt: route ? route.kmGesamt : null,
+    verbrauchL100: verbrauch, preisEurL: preis, regeln: regelnQ.data });
 
   // ============================================================
   //  DÉCISION n°11 DE WILFRID (05.09.2026) — LE TÜV REFUSE, IL N'AVERTIT PLUS.

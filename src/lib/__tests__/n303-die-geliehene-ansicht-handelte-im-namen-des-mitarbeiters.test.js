@@ -290,7 +290,15 @@ describe("n303 SOURCE — les contrôles armés lisent enfin le drapeau", () => 
 
   it("⑰ CE QUI N'EST PAS TOUCHÉ — la procuration nommée et les gardes existantes", () => {
     // ① l.167 : la Bestätigung par procuration vit dans le montage Dispo, PAS ici.
-    const i = APP.indexOf("function MA({data:weltRoh,name,wi,setWi,updateWeek");  // signature du 24.10 (data → data:weltRoh)
+    //  24.10.2026 — CE REPÈRE ÉPINGLAIT LA LISTE DES PARAMÈTRES, et il a rougi
+    //  sans que rien de ce que la clause protège ne bouge : le portail reçoit
+    //  désormais `{data: weltRoh, ...}` (renommage de déstructuration, posé
+    //  par le lot du portail Mitarbeiter) au lieu de `{data, ...}`. La clause
+    //  ne mesure RIEN sur la signature — elle s'en sert seulement pour
+    //  DÉLIMITER la vue MA avant d'y vérifier ses gardes. On repère donc la
+    //  fonction par son nom, qui est ce qu'on voulait dire, et la délimitation
+    //  reste vérifiée juste en dessous (i > 0, j > i).
+    const i = APP.search(/function MA\(\{\s*data/);
     const j = APP.indexOf("// ---------- V13: Erst-Login");
     expect(i).toBeGreaterThan(0);
     expect(j).toBeGreaterThan(i);

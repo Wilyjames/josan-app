@@ -233,3 +233,76 @@ describe("⑦ le miroir SQL (migration écrite, jamais appliquée ici)", () => {
     expect(sql).toMatch(/round\(v_km \* \(1 \+ v_weg_toleranz \/ 100\) \* v_verbrauch \/ 100 \* v_preis, 2\)/);
   });
 });
+
+// ============================================================
+//  ⑧ REVUE DE LA LIGNÉE (24.10, relève KW44) — TROIS DÉFAUTS MESURÉS SUR
+//  CETTE BASE, chacun rouge avant sa correction :
+//
+//   (a) L'ÉCRAN DU MITARBEITER FABRIQUAIT DE L'ARGENT AVANT DE LIRE LA RÈGLE.
+//       `KraftstoffAnfrage.jsx` lisait la règle par useQuery et, tant que la
+//       lecture n'était pas arrivée, passait 0 au fabricant : le Vorschlag
+//       affiché — et SURTOUT celui que `einreichen` dépose (l. 534) — ne
+//       portait pas la tolérance, et la ligne « inkl. Weg-Toleranz » se tait
+//       à 0 : rien, à l'écran, ne nommait le manque. Ce chiffre voyage
+//       ensuite dans l'Abweichung du Leitstand et dans la Freigabe auto
+//       (`korrekturBrauchtHand`) : un paiement juste y paraissait un écart.
+//       La Wochenschätzung avait DÉJÀ la bonne discipline (`bereit` exige la
+//       lecture, hooks.js:140) ; l'écran de la demande, non.
+//
+//   (b) DEUX AUTORITÉS POUR LE MÊME DÉFAUT. `repository.js#verbrauchRegeln`
+//       jugeait `== null` seul, `wegToleranzWert` juge aussi le non-nombre et
+//       le négatif. Une valeur illisible dans le magasin sortait donc du
+//       repository en 0 (`+""`) ou en NaN (`+"abc"`) — et le placeholder de
+//       l'écran des réglages (WegToleranzEinstellung.jsx:54, qui lit le champ
+//       NU) affichait ce NaN au Kraftstoff-Manager.
+//
+//   (c) L'ÉCRAN NE SAVAIT PAS DIRE LE DIXIÈME QUE LA RÈGLE STOCKE. La porte
+//       arrondit au dixième (`Math.round(wert * 10) / 10`) et son refus
+//       annonce « 0 et 100 », mais le champ portait `step="1"` : 2,5 % était
+//       hors d'atteinte depuis l'écran.
+// ============================================================
+import { vorschlagMitRegel } from "../vorschlagRegel.js";
+
+describe("⑧ le Vorschlag ne se fabrique pas avant que sa règle soit lue", () => {
+  it("(a) règle PAS ENCORE LUE : aucun chiffre — un Vorschlag sans sa tolérance serait un faux que rien ne nomme", () => {
+    expect(vorschlagMitRegel({ kmGesamt: 100, verbrauchL100: 8, preisEurL: 2, regeln: null })).toBe(null);
+    expect(vorschlagMitRegel({ kmGesamt: 100, verbrauchL100: 8, preisEurL: 2, regeln: undefined })).toBe(null);
+  });
+  it("(a) règle LUE : le fabricant unique, avec la tolérance de la règle", () => {
+    expect(vorschlagMitRegel({ kmGesamt: 100, verbrauchL100: 8, preisEurL: 2, regeln: { wegToleranzProzent: 5 } })).toBe(16.8);
+    expect(vorschlagMitRegel({ kmGesamt: 100, verbrauchL100: 8, preisEurL: 2, regeln: {} })).toBe(16.8);
+    expect(vorschlagMitRegel({ kmGesamt: 100, verbrauchL100: 8, preisEurL: 2, regeln: { wegToleranzProzent: 10 } })).toBe(17.6);
+    expect(vorschlagMitRegel({ kmGesamt: 100, verbrauchL100: 8, preisEurL: 2, regeln: { wegToleranzProzent: 0 } })).toBe(16);
+  });
+  it("(a) sans km (la route n'est pas calculée) : aucun chiffre, même règle lue", () => {
+    expect(vorschlagMitRegel({ kmGesamt: null, verbrauchL100: 8, preisEurL: 2, regeln: { wegToleranzProzent: 5 } })).toBe(null);
+  });
+  it("(a) l'écran du Mitarbeiter passe par cette porte, jamais par le fabricant nu", () => {
+    const src = readFileSync(new URL("../components/KraftstoffAnfrage.jsx", import.meta.url), "utf8");
+    expect(src).toMatch(/vorschlagMitRegel\(/);
+    expect(src).not.toMatch(/betragVorschlag\(route\.kmGesamt/);
+  });
+  it("(b) le repository rend la tolérance par l'AUTORITÉ UNIQUE : une valeur illisible redevient le défaut, jamais 0 ni NaN", async () => {
+    await kraftstoffRepository.wegToleranzSpeichern({ wegToleranzProzent: 7, rolle: "kraftstoff" });
+    MEM[FUELREQ_KEY].verbrauchRegeln.wegToleranzProzent = "";
+    expect((await kraftstoffRepository.verbrauchRegeln()).wegToleranzProzent).toBe(WEG_TOLERANZ_STANDARD);
+    MEM[FUELREQ_KEY].verbrauchRegeln.wegToleranzProzent = "zehn";
+    expect((await kraftstoffRepository.verbrauchRegeln()).wegToleranzProzent).toBe(WEG_TOLERANZ_STANDARD);
+    MEM[FUELREQ_KEY].verbrauchRegeln.wegToleranzProzent = -3;
+    expect((await kraftstoffRepository.verbrauchRegeln()).wegToleranzProzent).toBe(WEG_TOLERANZ_STANDARD);
+    MEM[FUELREQ_KEY].verbrauchRegeln.wegToleranzProzent = 0;
+    expect((await kraftstoffRepository.verbrauchRegeln()).wegToleranzProzent).toBe(0);
+  });
+  it("(c) l'écran des réglages offre le DIXIÈME que la porte stocke (step 0,1)", () => {
+    const html = renderToStaticMarkup(createElement(KraftstoffEinstellungen, {
+      drole: "kraftstoff", schreibRechte: null, wer: "Kraftstoff-Manager", toast: () => {},
+      regeln: { schwelleProzent: 20, wegToleranzProzent: 5, wegToleranzVon: null, gesetztVon: null, gesetztAm: null },
+    }));
+    expect(html).toMatch(/id="kf-einst-weg-toleranz-feld"/);
+    expect(html).toMatch(/step="0\.1"/);
+  });
+  it("(c) la porte accepte bien ce dixième et le garde", async () => {
+    await kraftstoffRepository.wegToleranzSpeichern({ wegToleranzProzent: "2,5", rolle: "kraftstoff" });
+    expect((await kraftstoffRepository.verbrauchRegeln()).wegToleranzProzent).toBe(2.5);
+  });
+});

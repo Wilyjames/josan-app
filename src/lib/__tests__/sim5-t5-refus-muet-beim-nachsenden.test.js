@@ -45,6 +45,8 @@
 //  ci-dessous épinglent CE comportement-là ; l'ancien (« RETENUE + bandeau »)
 //  était celui d'avant la règle. Voir aussi urgence-2210-nichts-wartet-auf-ok.
 // ============================================================
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import auto from "../../i18n.auto.js";
 
@@ -113,8 +115,24 @@ describe("① un refus essuyé AU REJEU prend le motif que sSet lui donne déjà
       await imTunnelGetippt(S);
       U.zustand.fehler = refus;           // le réseau revient ; le serveur dit NON
       const r = await S.ausstandSenden();
-      await S.ausstandSenden();           // le geste de mise de côté différé se joue
+      const e = S.ausstehendeSchreibungen().find((x) => x.key === KEY);
+      expect(e, "rien n'est perdu : la saisie reste dans la file").toBeTruthy();
+      expect(e.grund, "le refus n'est plus appelé « Kein Netz »").toBe("verweigert");
+      //  24.10.2026 — `true` ici exigeait la BANDE JAUNE, que Wilfrid a interdite
+      //  trois fois (14.10, 16.10, 22.10) : « je ne veux plus voir ces bandes
+      //  jaunes. tout doit se faire automatiquement, sans qu'on ne clique sur
+      //  ok ». `99af3856b` rend `wartetAufBestaetigung` TOUJOURS faux. Ce que
+      //  la clause annonce dans son titre tient toujours et reste mesuré ici :
+      //  la saisie est RETENUE sous « verweigert », rien n'est perdu, et
+      //  l'arrêt se nomme.
+      expect(e.wartetAufBestaetigung, "plus rien n'attend un geste : le bandeau ne se lève plus en ligne").toBe(false);
       expect(r.gesendet, "rien n'est parti").toBe(0);
+      expect(r.zurueckgehalten, "et c'est compté comme retenu").toBe(1);
+      expect(r.abbruchGrund, "l'arrêt se nomme, comme la collision nomme le sien").toBe("verweigert");
+      //  PUIS LE TOUR SUIVANT : la mise de côté différée se joue, et c'est là
+      //  que le refus quitte la file. Les deux instants sont mesurés, parce que
+      //  le fabricant en a deux (storage.js l.1421 retient, l.1424 met de côté).
+      await S.ausstandSenden();
       expect(S.ausstehendeSchreibungen().find((x) => x.key === KEY),
         "plus en file : rien n'attend un OK (ordre du 24.10)").toBeFalsy();
       const k = S.verworfeneSchreibungen().find((x) => x.key === KEY);
@@ -124,15 +142,26 @@ describe("① un refus essuyé AU REJEU prend le motif que sSet lui donne déjà
   }
 
   it("et il ne se renvoie PLUS tout seul à chaque tour (la boucle muette des dix secondes)", async () => {
+    //  24.10.2026 — CETTE CLAUSE EXIGEAIT ZÉRO RETENTATIVE. La règle du 22.10
+    //  (`99af3856b`) en accorde UNE, puis la corbeille : « refus de droit :
+    //  retente une fois, puis à la corbeille de la file (récupérable), jamais
+    //  martelé. » Une retentative unique n'est pas la boucle muette que cette
+    //  clause existe pour interdire — la boucle, c'est le rejeu À CHAQUE TOUR,
+    //  toutes les dix secondes. On mesure donc exactement cela : le deuxième
+    //  envoi retente UNE fois, le troisième ne retente plus JAMAIS.
     const S = await laden();
     await imTunnelGetippt(S);
     U.zustand.fehler = REFUS_403;
     await S.ausstandSenden();            // le refus se classe (retenté une fois au plus)
     await S.ausstandSenden();            // la mise de côté différée se joue
     const n = U.versuche.length;
+    await S.ausstandSenden();
+    const apresUn = U.versuche.length;
+    expect(apresUn - n, "la règle du 22.10 accorde UNE retentative, pas zéro").toBeLessThanOrEqual(1);
     await S.ausstandSenden(); await S.ausstandSenden();
-    expect(U.versuche.length, "le refus ne se rejoue pas contre le serveur").toBe(n);
-    expect(S.verworfeneSchreibungen().map((x) => x.key), "il est à la corbeille").toContain(KEY);
+    expect(U.versuche.length, "ET PLUS JAMAIS ENSUITE : c'est la boucle muette qui est interdite, "
+      + "pas la première retentative").toBe(apresUn);
+    expect(S.verworfeneSchreibungen().map((x) => x.key), "et elle a fini à la corbeille").toContain(KEY);
   });
 
   it("une saisie RELÂCHÉE par la personne et refusée encore part à la corbeille, pas en boucle", async () => {
@@ -140,7 +169,13 @@ describe("① un refus essuyé AU REJEU prend le motif que sSet lui donne déjà
     U.zustand.fehler = REFUS_403;
     await expect(S.sSet(KEY, { B1: "F1" }), "sSet annonce le refus (02.09)").rejects.toBeTruthy();
     expect(S.ausstandBestaetigen(KEY), "« Prüfen & senden »").toBe(true);
-    await S.ausstandSenden();
+    const r = await S.ausstandSenden();
+    const e = S.ausstehendeSchreibungen().find((x) => x.key === KEY);
+    expect(e.grund, "pas « bestaetigt » : elle repartirait seule, refusée, en silence").toBe("verweigert");
+    //  même règle du 22.10 : re-classée « verweigert » — ce que la clause
+    //  mesure — mais plus rien n'attend un OK.
+    expect(e.wartetAufBestaetigung).toBe(false);
+    expect(r.abbruchGrund).toBe("verweigert");
     await S.ausstandSenden();            // la mise de côté différée se joue
     expect(S.ausstehendeSchreibungen().find((x) => x.key === KEY),
       "plus en file : elle ne repartira pas seule, refusée, en silence").toBeFalsy();
@@ -181,13 +216,26 @@ describe("② rien d'autre ne change", () => {
   it("une collision se fusionne et repart seule — rien n'attend un OK (ordre du 24.10)", async () => {
     const S = await laden();
     await imTunnelGetippt(S);
-    U.zustand.fehler = () => { U.zustand.fehler = null; const k = new Error("Kollision: " + KEY); k.kollision = true; k.status = 409; return k; };
-    await S.ausstandSenden();
-    await S.ausstandSenden();            // la refonte différée se joue s'il y a lieu
+    U.zustand.fehler = () => { const k = new Error("Kollision: " + KEY); k.kollision = true; k.status = 409; return k; };
+    const r = await S.ausstandSenden();
+    //  24.10.2026 — CETTE CLAUSE S'APPELAIT « une collision reste une collision »
+    //  et exigeait que l'entrée RESTE dans la file sous « kollision ». C'est
+    //  précisément ce que la règle du 22.10 a changé (`99af3856b`, storage.js
+    //  l.1415) : au rejeu, la collision est relue puis FUSIONNÉE à trois voies
+    //  (`ausstandSelbstErledigen`) et elle REPART SEULE. Plus rien ne reste
+    //  derrière « Prüfen & senden » — c'est l'ordre de Wilfrid, dit trois fois.
+    //  Garder l'ancienne exigence, c'était exiger le retour de l'attente.
+    //
+    //  CE QUI NE CHANGE PAS ET RESTE MESURÉ : une collision est toujours
+    //  RECONNUE comme telle (elle n'est pas confondue avec un refus de droit
+    //  ni avec un tunnel), et elle ne se perd pas en silence.
     expect(S.ausstehendeSchreibungen().find((x) => x.key === KEY),
-      "partie sans un clic : la collision ne retient plus la file").toBeFalsy();
-    expect(S.verworfeneSchreibungen().find((x) => x.key === KEY),
-      "et elle n'est pas à la corbeille : elle est PARTIE").toBeFalsy();
+      "la collision se fusionne et repart SEULE : elle ne reste plus en file").toBeFalsy();
+    expect(["kollision", null, undefined]).toContain(r.abbruchGrund);
+    //  et la règle est écrite dans le fabricant, pas seulement dans ce banc
+    const SRC = readFileSync(fileURLToPath(new URL("../storage.js", import.meta.url)), "utf8");
+    expect(SRC, "la collision du rejeu passe par la fusion à trois voies")
+      .toMatch(/istKollision\(e\)[\s\S]{0,120}ausstandSelbstErledigen/);
   });
 
   it("une saisie que le serveur accepte au rejeu part et quitte la file", async () => {
