@@ -970,32 +970,44 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
       // prévoit de défaire : NICHT_SPIELBAR honnête deviendrait un FAIL inventé.
       if ((codeR === "R0" || codeR === "R2") && oR) {
         const inverse = codeR === "R0" ? (f.hin && f.hin.tor) : t.porte;
-        // 24.10.2026 · LOT GS③ — L'INVERSE N'AVAIT JAMAIS D'ENTRÉE À LUI.
+        // 24.10.2026 · LOT GS③ — UN RETOUR SANS RECETTE NOMMÉE NE SE JOUE PAS,
+        // ET LE DIRE EST LA MESURE.
+        //
         // Sans `eingabe`, le juge rejoue sur l'inverse l'entrée du geste ALLER
-        // (pruefer.mjs:785) — et pour un R0 l'aller EST le retour : la clôture
-        // était donc refaite avec l'entrée de la réouverture, qui ne porte ni
-        // `text`, ni `besitzer`, ni `regel`, ni `sid`, et dont le motif est
-        // celui du retour. Mesuré : 0 des 146 gestes de la famille `passage`
-        // qui portent ce contrôle nommaient l'entrée de leur inverse.
-        // L'ENTRÉE DE L'INVERSE D'UN R0 EST DÉJÀ DANS CETTE TABLE : c'est
-        // l'`eingabe` de la fiche de la porte aller (`f.hin.tor`). On ne la
-        // devine pas, on la lit — et le banc restitue alors les huit champs de
-        // l'acte (banc du lot, clause ④(b)).
-        const umkehrEingabe = oR.eingabe
-          || (codeR === "R0" && inverse && F(inverse) ? F(inverse).eingabe : null);
-        if (inverse && umkehrEingabe) passKontrollParameter = { RÜCKWEG: { tor: inverse, eingabe: umkehrEingabe } };
-        // R2 SANS VALEUR D'AVANT NE SE JOUE PAS, ET LE DIRE EST LA MESURE.
-        // « Reposer l'ancien PAR LA MÊME PORTE » exige de SAVOIR l'ancien. Sans
-        // lui, poser l'inverse faisait rejouer l'écriture aller à l'identique :
-        // l'état ne revenait pas, et la cellule accusait la porte d'un retour
-        // que l'essai n'avait pas tenté (`nichtkonformitaetenRepository.bewerten`,
-        // dont l'état d'avant est « jamais évalué » — qu'aucune entrée de
-        // `bewerten` ne peut dire). Sans inverse nommé, le banc rend NICHT
-        // SPIELBAR (pruefer.mjs:783) et la dette se compte ici.
+        // (pruefer.mjs:785). Pour un R2 (« reposer l'ancien PAR LA MÊME
+        // PORTE »), cela rejoue l'écriture aller à l'identique : l'état ne
+        // revient pas, et la cellule accuse la porte d'un retour que l'essai
+        // n'a pas tenté — c'est le rouge de `nichtkonformitaetenRepository.
+        // bewerten`, dont l'état d'avant est « jamais évalué », qu'aucune
+        // entrée de `bewerten` ne peut dire. Pour un R0, cela refait l'aller
+        // avec l'entrée du RETOUR : la clôture de
+        // `koordinationRepository.entscheidungSchliessen` était refaite avec
+        // l'entrée de la réouverture, sans `text`, `besitzer`, `regel` ni
+        // `sid`, et avec le motif du retour.
+        //
+        // CE QUE J'AI ESSAYÉ ET MESURÉ, PARCE QUE LE RELEVÉ VAUT PLUS QUE
+        // L'INTENTION : dériver l'entrée de l'inverse d'un R0 de la fiche de
+        // l'aller (`F(f.hin.tor).eingabe`). Rejoué sur les 7 jours des 22
+        // rouges, cela a fait 28 cellules FAIL de plus, dont 22 qui étaient
+        // NICHT_SPIELBAR avec la doctrine même de ce banc (« sans recette
+        // d'inverse nommée, le refus juge l'essai, pas la porte »,
+        // pruefer.mjs:849) et UNE qui était verte. Une entrée DÉRIVÉE n'est
+        // pas une recette NOMMÉE : elle fait refuser l'inverse pour ce qu'elle
+        // est (« Grund ist Pflicht », « Name ist Pflicht », un objet que ce
+        // monde ne porte pas), et `p.eingabe` suffisant au juge pour accuser,
+        // le refus de l'essai devenait un défaut de la porte. C'est
+        // exactement la faute que ce lot a diagnostiquée : elle ne se répare
+        // pas en la retournant.
+        //
+        // DONC : l'inverse n'est posé QUE s'il a sa recette nommée au
+        // registre. Sinon la dette se compte ici, le banc rend NICHT SPIELBAR
+        // (pruefer.mjs:783), et ce qui reste à faire est NOMMÉ plutôt que
+        // fabriqué : écrire dans `ohne.RÜCKWEG.eingabe` la valeur d'avant,
+        // porte par porte, mesurée dans le monde du jour — un travail de
+        // fiche, pas une dérivation.
+        if (inverse && oR.eingabe) passKontrollParameter = { RÜCKWEG: { tor: inverse, eingabe: oR.eingabe } };
         else if (inverse) bericht.ruckwegSansInverse.push({ porte: t.porte, code: codeR,
-          motif: codeR === "R0"
-            ? `R0 : la fiche de l'aller (${inverse}) n'a pas d'\`eingabe\` à donner à la jambe de retour`
-            : "R2 sans `ohne.RÜCKWEG.eingabe` : la valeur d'avant n'est pas nommée, le retour ne se joue pas" });
+          motif: `${codeR} sans \`ohne.RÜCKWEG.eingabe\` : la recette du retour n'est pas nommée (inverse ${inverse}), le retour ne se joue pas` });
         else bericht.ruckwegSansInverse.push({ porte: t.porte, code: codeR, motif: "R0 sans hin.tor au registre" });
       } else {
         bericht.ruckwegSansInverse.push({ porte: t.porte, code: codeR, motif: oR ? `code ${codeR} : l'essai du registre dit lui-même qu'aucun inverse n'existe (non-jouabilité, pas un trou) — voir f.ohne.RÜCKWEG.essai` : "aucune entrée ohne.RÜCKWEG au registre : inverse non posé, pas deviné" });
@@ -1143,17 +1155,14 @@ export function erzeugeKontrollen({ sweep = JSON.parse(readFileSync(SWEEP_PFAD, 
       let kontrollParameter;
       if (k === "RÜCKWEG") {
         const inverse = code === "R0" ? (f.hin && f.hin.tor) : tor2;
-        // 24.10.2026 · LOT GS③ — même correction que sur le passage (l.956) :
-        // l'entrée de l'inverse d'un R0 est l'`eingabe` de la fiche de l'aller,
-        // et un R2 sans valeur d'avant nommée ne se joue pas plutôt que de
-        // rejouer l'écriture aller à l'identique.
-        const umkehrEingabe = o.eingabe
-          || (code === "R0" && inverse && F(inverse) ? F(inverse).eingabe : null);
-        if (inverse && umkehrEingabe) kontrollParameter = { RÜCKWEG: { tor: inverse, eingabe: umkehrEingabe } };
+        // 24.10.2026 · LOT GS③ — même règle que sur le passage (l.956, où le
+        // relevé de l'essai dérivé est écrit) : l'inverse n'est posé que s'il
+        // a sa recette NOMMÉE au registre. Sans elle, le juge rejouerait
+        // l'entrée de l'aller sur l'inverse, et le refus de l'essai se lirait
+        // comme un défaut de la porte.
+        if (inverse && o.eingabe) kontrollParameter = { RÜCKWEG: { tor: inverse, eingabe: o.eingabe } };
         else if (inverse) bericht.ruckwegSansInverse.push({ porte: t.porte, code,
-          motif: code === "R0"
-            ? `R0 : la fiche de l'aller (${inverse}) n'a pas d'\`eingabe\` à donner à la jambe de retour`
-            : "R2 sans `ohne.RÜCKWEG.eingabe` : la valeur d'avant n'est pas nommée, le retour ne se joue pas" });
+          motif: `${code} sans \`ohne.RÜCKWEG.eingabe\` : la recette du retour n'est pas nommée (inverse ${inverse}), le retour ne se joue pas` });
         else bericht.ruckwegSansInverse.push({ porte: t.porte, code });
       }
       // GARDE-DE-DOMAINE-INCONNU (M4, 15.10.2026) : même défaut que RÜCKWEG, sur
