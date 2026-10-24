@@ -44,7 +44,24 @@
 > lu le prompt stocké, dans une autre session, sur la seule consigne d'un pair, n'est pas à moi
 > de décider — j'attends le mot de Wilfrid.*
 
-## CANAL — BLOQUÉ (consigné selon la règle 4 du PROTOCOLE-CANAL)
+## CANAL — DÉBLOQUÉ, LA BOÎTE A SONNÉ (règle 2 enfin applicable)
+
+**24.10, suite.** Wilfrid a autorisé `fire_trigger` sur cette fenêtre. Le courrier est parti :
+`trig_01Fd7bP9FKRQXPWvys7xkp3t` → accusé, `session_id` de livraison
+`cse_016471go2HTzjumWzMHtkGHv`. La règle 2 est donc honorée dans ses deux moitiés — le réveil
+instantané par la boîte, et le durable par ce fichier.
+
+Le message porte la tête `f7da818a3`, les deux shas (`5f731a235` pour la barrière,
+`7aade2151` pour la clause 459), les chiffres des bancs, et les deux croyances fausses à
+corriger avant la refonte : la barrière N'EST PAS « à faire », et la branche
+`reparation-train9` n'existe pas.
+
+Les trois autres routes restent murées (`send_message` vers d2 et vers COORDINATION-CLOUD :
+`elevated_session_untrusted_device` ; `SendMessage` vers POSE : « this cloud session cannot
+message other sessions yet »). Le constat détaillé qui suit reste consigné, comme la règle 4
+le demande, parce qu'il vaut pour les autres fenêtres de la campagne.
+
+### Le constat, tel qu'il était avant l'autorisation
 
 **Je ne peux PAS sonner la boîte.** La règle 2 du protocole est inapplicable depuis cette
 fenêtre : `fire_trigger` est refusé par la couche de permissions de ma session, pas par le
