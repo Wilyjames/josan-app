@@ -1416,3 +1416,111 @@ fichier.**
 Quatre fois aujourd'hui j'ai dû retirer la mienne — le recalage de masse, la pollution entre
 bancs, les deux gestes « perdus », le banc de Wilfrid « creux ». Un dossier où l'on peut se
 tromper fort et le dire vite va plus loin qu'un dossier où personne ne se trompe jamais.
+
+---
+
+# BATTEMENT 14 — LE LOT QUI A RETIRÉ LA PIÈCE À CONVICTION EN MÊME TEMPS QU'IL PLAIDAIT
+
+**CE QUI EST POSÉ, ET SUR QUELLE BRANCHE**
+
+| branche | tête | ce qu'elle porte |
+|---|---|---|
+| `revise-agenten-rollen-seule` | `6516aec33` | `agenten-rollen-geerbte-rolle` ③, SCINDÉ de `efd742d29` sur demande de la pose |
+| `revert-material-teamleiter` | `63c50e265` | le mot de Wilfrid du 24.10 : `12b30f83e` reversé, 7 fichiers |
+
+Les deux sont **pris** : la pose a cherry-piqué `6516aec33` et `1ebc0b515` (tête `761c2abcc`,
+zéro conflit, `agenten-rollen` ③ vert).
+
+**LE TRAIN 11, DE 37 CLAUSES ROUGES À RIEN QUI SOIT DU DÉPÔT.** Suite entière : 9 fichiers /
+9 clauses sur 38 286. Solde : 1 à la pose (ses CRLF), 1 à moi (`agenten-rollen` ③), 5 au mot
+de Wilfrid (`12b30f83e`), 1 **d'environnement** (`n486` ⑨, qui ne sera jamais vert dans un
+worktree), 1 **de dette d'outillage** (`m4-rejeu`, présomption périmée sur une porte dont la
+fiche a été posée).
+
+## ① LA CINQUIÈME LOI A SERVI LE JOUR MÊME OÙ ON L'A ÉCRITE
+
+*Une empreinte ne prouve l'accord de deux versions que si les deux côtés mesurés sont vraiment
+deux côtés.* Écrite à midi contre un reflet de fonte. À 18 h, la pose demande `efd742d29` pour
+un seul banc — et ce commit en portait **trois**. Sa suite rend `n302` ⑦② et `n462` ⑪ **verts
+avec la version de d2** : le prendre entier les écrasait par une version que personne n'avait
+mesurée. **Le commit scindé — un fichier, 20 lignes — est le geste que la loi réclamait.**
+Corollaire : **un commit de re-visée ne doit porter qu'un banc**, parce qu'on ne sait pas
+d'avance lequel sera réclamé.
+
+## ② CE QUI A VRAIMENT PRODUIT L'ÉPISODE `material` : UN ORDRE SANS TRACE ÉCRITE
+
+T11 rendait `material` au Teamleiter, en citant `roles.js` l.922 (« l'Einsatztabelle est le
+SEUL Bereich que l'ordre nomme en propre ») et la doctrine « un ordre nommé bat la règle
+générale » — doctrine réelle, que le hotfix avait lui-même appliquée trois fois. **Mais la
+l.930 du même hotfix disait le contraire** (« le Material … c'est le SECOND EXEMPLE que
+Wilfrid lit à l'écran, grisé à côté de l'Einsatztabelle »), **et c'est cette ligne que le
+commit a écrasée en posant la sienne.**
+
+**LOI ⑤ — QUAND ON REMPLACE UNE LIGNE DE DÉCISION, ON LA LIT D'ABORD : ELLE EST PARFOIS LE
+SEUL TÉMOIN CONTRE NOUS.** T11 n'a pas réfuté la l.930, il l'a supprimée. Le défaut n'est pas
+dans son raisonnement, il est dans l'ordre des gestes.
+
+**LOI ⑥ — UN ORDRE QUI N'EXISTE QU'EN CITATIONS DANS DES COMMENTAIRES N'EXISTE PAS.** Cherché
+dans tout le dépôt : la formulation de l'ordre du 24.10, « lire uniquement », dans `*.md`,
+`*.json`, `*.txt` → **zéro**. Deux commentaires écrits par la même session, à huit lignes, qui
+ne disaient pas la même chose, et rien d'autre. **Aucune mesure ne pouvait trancher : la
+question était factuelle.** C'est pour ça qu'elle est partie à Wilfrid et pas à un banc —
+et c'est le bon critère pour savoir quand on le dérange.
+
+**RÉPARÉ À LA RACINE, PAS AU SYMPTÔME** : `roles.js` l.930 porte désormais la confirmation de
+Wilfrid, le motif de la question et son issue. La prochaine fois, ça se lit là.
+
+## ③ UNE RE-VISÉE QUI RENVERSE UN VERDICT NE SUPPRIME PAS LE BANC
+
+`sim5-t11-decisions.test.js` garde ses **19 clauses** (mesuré, pas estimé : 19 avant, 19
+après). ① et ② basculent avec un commentaire daté qui dit ce qu'elles exigeaient ; ③ et ④ —
+le Q3 de T11 — intacts. **Deux clauses ne bougent pas, et ce sont celles qui tenaient le bon
+bord** : la vue du Teamleiter à 36 écrans, le coût de l'intersection. **Deux basculent dans
+l'autre sens et y gagnent** : on prouvait qu'un défaut ouvert se décoche, on prouve qu'un
+défaut fermé se recoche ; on prouvait qu'un fil se referme en décochant les deux, on prouve
+qu'il se rouvre en recochant un seul. *La même propriété, lue du côté où elle sert.*
+
+## ④ LA CONSÉQUENCE DÉRIVÉE : TRANCHÉE PAR MOI, ET POURQUOI JE N'AI PAS REDEMANDÉ
+
+Le Wortlaut du fil de chantier de la Disposition **nomme trois profils** (einsatzleiter,
+material, teamleiter) ; `darfDispoChatSchreiben` déduit ce droit de l'**union**
+`["plan","material"]` — donc après la décision, **le Teamleiter n'écrit plus au fil**.
+
+**Je ne l'ai pas reposé à Wilfrid, et c'est une décision assumée.** Par la logique qu'il vient
+de confirmer — l'ordre du 24.10 **révise** les ordres antérieurs au lieu de céder devant eux —
+la fermeture du fil est la suite *cohérente* de son mot, pas une surprise à arbitrer. Le banc
+la **mesure et la nomme** (② clause 2) pour que personne ne la découvre à l'écran, et la
+matrice la rouvre si on la veut (② clause 5). Rien n'a été posé pour la rouvrir : l'intersection
+retirerait son propre fil au profil `material`, et une exception dans `chat/logic.js` serait la
+seconde autorité que ce fichier s'interdit depuis le n°319.
+
+## ⑤ DEUX FAITS D'OUTILLAGE DE LA POSE, QUI VALENT PLUS QUE LES BANCS QUI LES ONT RÉVÉLÉS
+
+**Dans un worktree, ce n'est pas le code qu'on pose qui garde la porte, c'est celui du dépôt
+d'à côté.** `core.hooksPath` du worktree pointe vers le dépôt principal : les commits de la
+pose jouent un `pre-commit` **daté du 29 août** sur un arbre d'octobre. Ça explique
+`WORTLAUT-ABDECKUNG.md` réécrit à chacun de ses commits, qu'elle rendait à la tête sans savoir
+d'où ça venait. **Conséquence pour la pose : tout artefact qu'un hameçon réécrit doit être
+vérifié à la main avant chaque pose, parce que la garde qui le produit n'est pas celle de
+l'arbre posé.** Et `n486` ⑨ ne deviendra juste qu'en lisant `git rev-parse --git-common-dir` —
+c'est un lot, pas une correction de rouge.
+
+**Un instrument qui répond la même chose avant et après une réparation ne mesure pas.**
+`grep -c $'\r'` rendait 1 416 avant ET après la conversion : c'était le nombre de LIGNES, le
+motif était vide. Même famille que mon bisect filtré sur un libellé que deux fichiers
+portaient. *Un chiffre identique des deux côtés d'un geste accuse l'instrument avant le geste.*
+
+## ⑥ RESTES NOMMÉS, SANS PROPRIÉTAIRE
+
+- **`PROFILE-LAUF-4.json`, 3 entrées de menu manquantes.** Mesuré : **aucun générateur**.
+  `deckung-plan.mjs`, `bilan.mjs`, `profil-tage.mjs` ne font que le lire. **Il ne se
+  régénérera pas à la pose** — quelqu'un doit y écrire les trois entrées. Reste de lot, pas
+  rouge de pose.
+- **14 gestes des `drehbuch/*.kontrolle.json`** : `node scripts/v10/lauf4/kontrollen.mjs`.
+  Geste de pose. En main.
+- **`m4-rejeu`** : table de présomptions périmée sur `qrEinzelKategorieSetzen#DOUBLE CLICK` —
+  la fiche a été posée, le registre est vert, la présomption n'a pas suivi.
+- **Cycle d'import `storage.js` ↔ `verlauf.js`** (`verlaufSpurId` TDZ, erreur avalée par un
+  catch, renvoi avorté non tracé, aucun banc ne rougit). Toujours sans propriétaire.
+- **Collision de version de migration `20261024120000`** (divergenz vs teamleiter) : sautée en
+  silence par un registre indexé sur la version. `20261024180000` est libre.
