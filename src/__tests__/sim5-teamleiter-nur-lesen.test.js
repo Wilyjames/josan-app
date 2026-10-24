@@ -36,9 +36,14 @@
 //     Le retirer seul de ce socle le mettrait SOUS tous les autres profils,
 //     et un domaine ouvert aux quinze n'est le travail de personne d'autre.
 //   · IL PERD L'ECRITURE la ou il n'y est que par ricochet de sa vue, dans le
-//     metier d'un autre profil : l'Einsatztabelle (que l'ordre NOMME), le
-//     Material, la Durchfuehrung, la Zeiterfassung, les Nachtraege, les
-//     Antraege, les Abwesenheiten, la Notation, les Projekte.
+//     metier d'un autre profil : l'Einsatztabelle (que l'ordre NOMME), les
+//     Nachtraege, les Abwesenheiten, la Notation, les Projekte.
+//
+//  RE-VISEE T11 (24.10, Q1 du lot t10) : `material` a change de famille. Il
+//  etait le SEUL des six retraits a contredire un Wortlaut qui NOMMAIT le
+//  Teamleiter (19.07) ; il est rendu, et `plan` reste retire parce que la
+//  l'ordre du 24.10 nomme le Bereich en propre. Le banc t11 mesure la
+//  consequence derivee (le fil de chantier de la Disposition).
 //
 //  LOHN (② de la consigne, decision de la coordination sous mandat) : pour le
 //  Teamleiter le Lohn n'est NI ecrit NI LU. MESURE : c'est DEJA l'etat du
@@ -68,7 +73,6 @@ const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
  *  roles.js est citee dans RENDU.md, domaine par domaine. */
 const NUR_LESEN = [
   "plan",            // Einsatztabelle — NOMMEE par l'ordre ; metier einsatzleiter
-  "material",        // Material — metier material (+ einsatzleiter qui le planifie)
   "nachtrag",        // Nachtraege einreichen — metier projektmanager
   "abwesenheit",     // Abwesenheiten — metier verwaltung / unterkunft / lohn
   "notation",        // Bewertungen & Schuldfrage — « noter un homme, trancher une faute »
@@ -89,6 +93,14 @@ const EIGEN = [
   // chefin, master »), et `antraege` est la DECISION S30 — `kannBearbeiten`
   // (modules/antraege/logic.js l.317) le nomme decideur avant tout type.
   "durchfuehrung", "zeitbefund", "antraege",
+  // ORDRE NOMME, RE-VISEE T11 du 24.10 (Q1 du lot t10, tranchee par la
+  // coordination sous mandat) : `material` est RENDU. Le Wortlaut du 19.07
+  // NOMME le Teamleiter titulaire du geste (roles.js l.924-927, « seul le
+  // Material-Manager, avec l Einsatzleiter, le Chef et LE TEAMLEITER, peut
+  // changer le materiel ») ; il ne tombait que par la REGLE GENERALE du
+  // 24.10, et un ordre nomme la bat — meme doctrine que les trois ci-dessus.
+  // `plan` reste RETIRE : la, l ordre du 24.10 nomme le Bereich en propre.
+  "material",
   // SOCLE COMMUN des quinze profils (ALLE_PROFILE)
   "nachrichten", "koordination", "akte", "dokument-senden", "meldungen",
   "lesequittung", "nichtkonformitaet_melden", "dokumentation",
@@ -216,7 +228,7 @@ describe("⑵ SIM5 — voir sans ecrire : aucune vue ne se ferme", () => {
   it("chaque Bereich passe en lecture seule garde l'ecran qui le montre", () => {
     // La vue du module, telle que roles.js la nomme en tete de chaque entree.
     const VUE = {
-      plan: "plan", material: "material", nachtrag: "projekte",
+      plan: "plan", nachtrag: "projekte",
       abwesenheit: "abwesenheiten", notation: "notation", projekte: "projekte",
     };
     for (const b of NUR_LESEN) {
@@ -359,7 +371,8 @@ describe("⑷ SIM5 — l'Administrator peut cocher/decocher le Teamleiter, Berei
 describe("⑸ SIM5 — garde-fou : personne d'autre ne gagne ni ne perd un droit", () => {
   it("les 51 domaines existent toujours, et les deux familles les couvrent sans trou", () => {
     expect(Object.keys(SCHREIB_BEREICHE)).toHaveLength(51);
-    // 6 + 26 = les 32 domaines ou le Teamleiter figurait au standard le 24.10
+    // 5 + 27 = les 32 domaines ou le Teamleiter figurait au standard le 24.10
+    // (RE-VISEE T11 : `material` a passe de NUR_LESEN a EIGEN — la SOMME ne bouge pas)
     expect(NUR_LESEN.length + EIGEN.length).toBe(32);
     expect(new Set([...NUR_LESEN, ...EIGEN]).size).toBe(32);
     for (const b of [...NUR_LESEN, ...EIGEN]) expect(SCHREIB_BEREICHE[b], b).toBeTruthy();
