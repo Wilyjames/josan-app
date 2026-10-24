@@ -132,6 +132,18 @@ describe("SIM5 · t9 — l'Einsatzleiter coche l'Unterkunft, et son cocher prime
     // chantier du jour (`title`), jamais le jour. Et UNE case, UN FAIT : la
     // case lit LA MÊME réponse que le rouge, sur les DEUX sources.
     expect(ZELLE).toMatch(/checked=\{elBerechtigt\(\{marken:elMarken,dossiers:ukDossiers,maRef:\{maId:[A-Za-z0-9_]+,name:nmw\},baustelle:title\}\)\}/);
+    // L'ANCRE D'ACTION, ET ELLE DOIT RESTER. La fiche de faits de la chaîne
+    // (scripts/v10/lauf4/kontrollen.mjs, porte unterkunftElMarkeRepository
+    // .setzen) la cite comme une ancre RELEVÉE DANS LE CODE — pas un
+    // `ankerVorschlag`. Si elle disparaît, le geste de campagne redevient
+    // injouable et `ankerNichtImCode` le compte sans que rien ne rougisse ici.
+    expect(ZELLE, "la case n'a pas d'ancre d'action").toMatch(/data-anker="wochenplan\.unterkunft-berechtigt"/);
+    // ET LA RANGÉE SE NOMME : la case se répète par (homme, jour) dans le
+    // Kasten, donc le littéral seul n'est pas unique — la leçon d'ANC1 sur
+    // todoPruefungAufheben, où un bouton visé par son texte frappait la
+    // mauvaise ligne dès que deux lignes se ressemblaient.
+    for (const k of ["data-tag", "data-kasten", "data-zeile", "data-ma", "data-baustelle"])
+      expect(ZELLE, "clef de rangée « " + k + " » absente de la case").toContain(k + "={");
   });
 
   it("② le cocher PRIME : la détection automatique n'atteint le plan que freigegeben", async () => {
