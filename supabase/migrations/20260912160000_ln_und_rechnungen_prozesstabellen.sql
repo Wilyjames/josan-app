@@ -641,6 +641,71 @@ comment on column public.rechnung_zuordnungen.abgelehnt_am is
 --  mourrait sur la premiere attribution orpheline.
 --  CE QUI TIENT LE LIEN EN ATTENDANT : `beleg_key`, qui est la clef d'origine
 --  et ne se perd pas. L'uuid se remplira quand le Beleg passera.
+-- ------------------------------------------------------------------
+--  24.10.2026 · ABW-MIGRATIONS-REJEU-01 — CETTE MIGRATION NE POUVAIT PAS SE
+--  REJOUER DEPUIS ZERO, ET ELLE EMPORTAIT TOUT SON FICHIER AVEC ELLE.
+--
+--  LE FAIT, MESURE DEUX FOIS (analyseur statique des references + rejeu reel
+--  de la serie entiere sur PGlite) : les lignes qui suivent retouchent
+--  `tankbeleg_zuordnungen`, table creee SEULEMENT par
+--  20260912180000_kv_kraftstoff_fuhrpark_je_vorgang_eine_zeile.sql — donc PLUS
+--  TARD dans l'ordre lexical. Sur une base vivante l'ordre ne se voit pas : la
+--  table y est nee avant. Sur une base REBATIE depuis les migrations (un
+--  staging neuf, une reprise), le `alter table` echoue, et comme une migration
+--  est UNE transaction, c'est le fichier ENTIER qui est annule : les six
+--  colonnes ci-dessous, les index, les declencheurs, les droits et les
+--  fonctions de conversion de ce fichier n'existent jamais.
+--
+--  LE CORRECTIF, et pourquoi celui-la : la table est simplement RENDUE
+--  DISPONIBLE ICI, avec la definition VERBATIM de 20260912180000 et ses deux
+--  types, tous en forme tolerante (`if not exists`, `exception when
+--  duplicate_object`). Sur une base vivante : aucun effet, tout existe deja.
+--  Au rejeu : la table nait ici, les retouches ci-dessous prennent, et
+--  20260912180000 la retrouve intacte sans rien recreer. L'ordre des deux
+--  fichiers n'a plus d'importance, ce qui est le seul etat stable.
+--
+--  Les prerequis de cette definition naissent tous en juillet, verifie :
+--  tankbelege (20260717200001), baustellen (20260717000002), profiles
+--  (20260717000000). Mesure : docs/.../TRAIN-5/AUDIT-SUPABASE.md
+-- ------------------------------------------------------------------
+do $$ begin
+create type public.tankbeleg_zuordnung_modus as enum ('manuell', 'zeitraum', 'anr');
+exception when duplicate_object then null; end $$;
+
+do $$ begin
+create type public.tankbeleg_zuordnung_status as enum ('vorschlag', 'freigegeben');
+exception when duplicate_object then null; end $$;
+
+create table if not exists public.tankbeleg_zuordnungen (
+  id               uuid primary key default gen_random_uuid(),
+  beleg_id         uuid not null references public.tankbelege (id) on delete cascade,
+  baustelle_key    text not null,
+  baustelle        text,
+  baustelle_id     uuid references public.baustellen (id),
+  modus            public.tankbeleg_zuordnung_modus not null default 'manuell',
+  status           public.tankbeleg_zuordnung_status not null default 'freigegeben',
+  automatisch      boolean not null default false,
+  note             text,
+  anr              text,                        -- Wortlaut §139 : A-Nummer
+  zeitraum_von     date,                        -- Wortlaut §131 : Leistungszeitraum
+  zeitraum_bis     date,
+  betrag_anteil    numeric(12,2),               -- part imputée à ce chantier
+  von              text not null,               -- QUI a rattaché (Wortlaut 24.07)
+  ts               timestamptz not null default now(),
+  freigegeben_von  text,
+  freigegeben_am   timestamptz,
+  source_key       text unique,
+  created_at       timestamptz not null default now(),
+  updated_at       timestamptz not null default now(),
+  created_by       uuid references public.profiles (id),
+  constraint tankbeleg_zuordnung_von_nicht_leer check (nullif(btrim(von), '') is not null),
+  -- Une proposition de la machine attend l'homme (Wortlaut 25.07 §34) ; un
+  -- geste humain vaut tout de suite.
+  constraint tankbeleg_zuordnung_freigabe check (
+    status <> 'freigegeben' or not automatisch or freigegeben_am is not null
+  )
+);
+
 alter table public.tankbeleg_zuordnungen alter column beleg_id drop not null;
 
 alter table public.tankbeleg_zuordnungen
