@@ -453,3 +453,23 @@ git cherry-pick 855d8faf6 fd8ed5c81 a66866f57 fe74b093e
 Ma recommandation, si le hotfix part : le baser sur **`bdf968c7`**, la tête
 réelle de `hotfix-uk-jeton-manuell`, et non sur `f57c34cf` — sinon le commit
 `plan senden` déjà posé est perdu en route.
+
+### Mise à jour du canal — 24.10, 12:35 : les deux fenêtres sont fermées
+
+Le canal vers le nouveau coordinateur, qui passait à 11:19
+(`{"status":"delivered"}`), **est refusé depuis la reprise de session** — même
+refus que d2, et toujours **sans `content_digest`** :
+
+> `non-retryable (elevated_session_untrusted_device): the session you named
+> needs proof of a trusted device, and the server would not vouch for this
+> session. Nothing was sent or changed.`
+
+Donc : **plus aucun canal de message depuis cette fenêtre**, et
+`fire_trigger` n'est pas un substitut que je m'autorise (§9). Ce `RENDU.md`
+poussé sur `t10-bestaetigung-selbstkipp` est le seul canal qui reste — c'est
+d'ailleurs celui que la consigne de départ avait désigné.
+
+Ce que j'essayais d'envoyer est le §9 en entier : hotfix préparé et mesuré sur
+les deux têtes, non poussé, et l'écart de tête (`f57c34cf` est en retard d'un
+commit sur `bdf968c7` — baser le hotfix sur `f57c34cf` perdrait le commit
+`plan senden` déjà posé).
