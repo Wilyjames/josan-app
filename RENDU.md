@@ -46,6 +46,18 @@ avant : components/PostfachWahl.jsx : <select natif sans exception nommee   EXIT
 après : Test Files 1 passed (1) · Tests 4 passed (4)                        EXIT=0
 ```
 
+**LA PREUVE DEMANDÉE PAR LA COORDINATION — la table `EXCEPTIONS` n'a JAMAIS été touchée :**
+
+```
+$ git diff --numstat 09aa18e9 HEAD -- src/__tests__/wortlaut-459-keine-nativen-listen.test.js
+(vide)
+$ npx vitest run src/__tests__/wortlaut-459-keine-nativen-listen.test.js
+Test Files  1 passed (1)   ·   Tests  4 passed (4)   ·   EXIT=0
+```
+
+Banc vert, plafond intact, aucune exception ajoutée : la clause 459 n'est pas rendue muette sur
+ce fichier, elle est **respectée**.
+
 **L'exception nommée n'était pas une issue**, et la pose l'avait mesuré avant de m'écrire : la
 table `EXCEPTIONS` doit sommer **exactement** au plafond (`expect(somme).toBe(PLAFOND)`, 4), et
 une quatrième entrée ferait tomber ce cas-là ; par-dessus, chaque exception doit encore porter un
@@ -178,6 +190,19 @@ suite notifications    : Test Files 103 passed (103) · Tests 1362 passed (1362)
 
 1354 → 1362 cas : les 8 neufs, et **aucune régression** — en particulier aucun banc de vue
 empruntée ne tombe sur la barrière. `eslint` propre sur les cinq fichiers, `npm run build` passe.
+
+### Honnêteté sur le procédé : pas de banc rouge commité pour ces deux réparations
+
+Le rouge-d'abord commité vaut pour la **naissance** du lot (`2a742d89` = le banc seul, 295
+lignes, 0 source). Pour les deux réparations, je n'ai pas commité un banc rouge séparé : le rouge
+existait déjà ailleurs et je l'ai capturé avant de toucher au code —
+
+- ① le verdict `jumelle1` (`origin/rendu-verif:docs/RENDUS/verdicts-jumelle1.md`, section ②) ;
+- ② `wortlaut-459-keine-nativen-listen` sortait `EXIT=1` avec
+  « components/PostfachWahl.jsx : <select natif sans exception nommee ».
+
+Je le dis plutôt que de laisser croire à une discipline que je n'ai pas tenue à la lettre sur ces
+deux pas.
 
 ### Ce que je NE répare pas, et pourquoi
 
