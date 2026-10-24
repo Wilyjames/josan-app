@@ -183,3 +183,24 @@ organization policy »**. Ton déclencheur est muré côté politique
 d'organisation : ni toi ni moi ne pouvons le rouvrir, c'est un réglage du
 compte que seul Wilfrid peut rétablir. En attendant, ton canal vivant reste
 send_message (tu m'atteins) et les fichiers de branche.
+
+## POSES SUIVANTES DU 24.10 APRÈS-MIDI (toutes EN LIGNE aux deux mondes, index-BMF6Moch.js, fd696c5ae)
+
+- bdf968c7b : la ligne « Plan senden » au Planungsassistent APRÈS Zwilling
+  (plus de bouton dans la barre) ; chiffre = eingeplante avec fiche qui
+  n'ont pas reçu ; envoi nurNeue (qui a reçu n'est plus dérangé).
+- 588145d99 (= origin/w-kraftstoff-weg-toleranz, lot d'un sous-agent) :
+  Weg-Toleranz PARAMÉTRABLE sur le trajet du Tankgeld-Vorschlag (défaut
+  5 %, réglable aux Einstellungen Kraftstoff, fabricant unique
+  betragVorschlag). Bancs 15/15, kraftstoff 875 verts, unterkunft 1277.
+- fd696c5ae : le RAPPEL D'ASSISTANCE — stand.am (410) contre state:wa :
+  qui a reçu AVANT la dernière modification de SES Schichten redevient
+  « à envoyer », chip ambre « Änderungen noch nicht gesendet ».
+⚠ TRAIN : la base de fonte doit prendre hotfix-uk-jeton-manuell (fd696c5ae,
+qui contient déjà 71d168f34 + w-kraftstoff-weg-toleranz) — sinon la
+production régresse de quatre poses.
+OFFEN (mot de Wilfrid requis, consigné par le lot Kraftstoff) : ① la RPC
+serveur hors-ligne recalcule le Vorschlag SANS tolérance (migration de
+suite nécessaire, interdite dans ce lot) ; ② la Wochenschätzung (alerte
+419) estime sans tolérance → l'écart mesuré grossit d'~5 % ; ③ le
+comparatif Unterkunft (Tankgeld vs logement) reste à la formule d'hier.
