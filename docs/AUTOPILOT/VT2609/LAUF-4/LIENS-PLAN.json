@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-24T13:22:39.320Z",
+ "erzeugtAm": "2026-10-24T14:35:30.055Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -24,16 +24,16 @@
   ]
  },
  "summe": {
-  "liens": 2148,
+  "liens": 2151,
   "joursEcrits": 28,
   "joursAttendus": 21,
   "gestes": 7352,
   "gestesPorteurs": 5447,
   "liensOuverts": 2148,
   "liensFermes": 0,
-  "liensSansGeste": 0,
-  "portesSansGeste": 0,
-  "portesEcriture": 523,
+  "liensSansGeste": 3,
+  "portesSansGeste": 1,
+  "portesEcriture": 524,
   "chaines": 17,
   "portesCiteesInconnues": 38,
   "lectures": 13421,
@@ -74813,7 +74813,32 @@
    ]
   }
  },
- "sansGeste": [],
+ "sansGeste": [
+  {
+   "porte": "kraftstoffRepository.wegToleranzSpeichern",
+   "modul": "kraftstoff",
+   "datei": "src/modules/kraftstoff/repository.js",
+   "zeile": 2837,
+   "profile": [],
+   "ecrans": [
+    {
+     "datei": "src/modules/kraftstoff/components/WegToleranzEinstellung.jsx",
+     "zeile": 34,
+     "ecran": "WegToleranzEinstellung",
+     "ansichten": [],
+     "ancres": [
+      "kraftstoff.einstellungen-weg-toleranz",
+      "kraftstoff.einstellungen-weg-toleranz-speichern"
+     ]
+    }
+   ],
+   "liens": [
+    "kraftstoffRepository.wegToleranzSpeichern>kv:state:eventlog",
+    "kraftstoffRepository.wegToleranzSpeichern>kv:state:fuelreq",
+    "kraftstoffRepository.wegToleranzSpeichern>lokal:verlauf:offen"
+   ]
+  }
+ ],
  "portesCiteesInconnues": {
   "admin-accounts.invite": {
    "gestes": [
@@ -75167,6 +75192,7 @@
     "kraftstoffRepository.tankbelegWiederherstellen>kv:state:tankbelegzuordnung",
     "kraftstoffRepository.verbrauchRegelnSpeichern>kv:state:fuelreq",
     "kraftstoffRepository.vorschussFehlend>kv:state:fuelreq",
+    "kraftstoffRepository.wegToleranzSpeichern>kv:state:fuelreq",
     "lehrenRepository.lehreSchliessen>kv:state:lehren",
     "lehrenRepository.lehreSchreiben>kv:state:lehren",
     "lehrenRepository.lehreWiederoeffnen>kv:state:lehren",
@@ -76040,15 +76066,15 @@
    ],
    "parCeQuElleAppelle": [
     "DEMO_GESCHRIEBEN.add",
-    "ausstandErledigt",
+    "ausstandBasisMerken",
     "ausstandErwartungMerken",
+    "ausstandHat",
     "ausstandMerken",
     "echteKey",
-    "istKollision",
     "istTeamModus",
     "meldeSchreiben",
-    "memZurueck",
-    "nachKollision.has"
+    "nachKollision.has",
+    "schreibBeobachter"
    ],
    "motif": "le nom cité est un nom d'acte signé par la coordination, qu'aucun symbole du code ne porte : il est résolu par l'écrivain que le registre signé lui donne (storage.sSet), et les liens nommés sont ceux de ce que cet écrivain touche"
   },
