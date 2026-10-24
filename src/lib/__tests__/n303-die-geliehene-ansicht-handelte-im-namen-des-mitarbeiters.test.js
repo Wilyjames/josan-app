@@ -280,7 +280,7 @@ describe("n303 SOURCE — les contrôles armés lisent enfin le drapeau", () => 
 
   it("⑰ CE QUI N'EST PAS TOUCHÉ — la procuration nommée et les gardes existantes", () => {
     // ① l.167 : la Bestätigung par procuration vit dans le montage Dispo, PAS ici.
-    const i = APP.indexOf("function MA({data,name,wi,setWi,updateWeek");
+    const i = APP.indexOf("function MA({data:weltRoh,name,wi,setWi,updateWeek");  // signature du 24.10 (data → data:weltRoh)
     const j = APP.indexOf("// ---------- V13: Erst-Login");
     expect(i).toBeGreaterThan(0);
     expect(j).toBeGreaterThan(i);
