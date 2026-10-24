@@ -156,17 +156,21 @@ describe("T7 · la 🏠 posée se voit sur le plan (ordre de Wilfrid, 23.10)", (
     expect(a.jeton).toEqual({ ton: "warn", zeichen: "🏠",
       title: "🏠 Pension Rheinblick Speyer · «Unterkunft gehört zu einer anderen Baustelle»" });
 
-    const p = ukPlanAnzeige("pruefung", null, t);
-    expect(p.klasse).toBe("k2-uk-andere");
-    expect(p.chip, "« à vérifier » n'écrit pas de puce dans le Kasten (le cadre ambre suffit)").toBe(null);
-    expect(p.jeton).toEqual({ ton: "warn", zeichen: "🏠", title: "«Adresse prüfen — Bedarf unklar»" });
-
-    const f = ukPlanAnzeige("fehlt", null, t);
-    expect(f.klasse).toBe("k2-uk-fehlt");
-    expect(f.chip).toEqual({ ton: "gefahr", text: "«Unterkunft fehlt»", title: "«Wohnt weit — Unterkunft fehlt»" });
-    expect(f.jeton).toEqual({ ton: "gefahr", zeichen: "⚠", title: "«Wohnt weit — Unterkunft fehlt»" });
-
-    for (const leer of [ukPlanAnzeige("nicht_notwendig", null, t), ukPlanAnzeige(null, null, t), ukPlanAnzeige(undefined, null, t)])
+    // ============================================================
+    //  24.10.2026 · Wilfrid, capture de la PRODUCTION (KW 44 fraîchement
+    //  posée, une maison rouge sur chaque nom planifié) : « le signal là ne
+    //  doit être là que si le unterkunft a été attribué manuellement à un
+    //  mitarbeiter par le einsatzleiter... déjà le signe des maisons là n'a
+    //  pas sa place là-bas. » Les états DÉRIVÉS — fehlt, pruefung : aucun
+    //  logement posé — ne peignent plus RIEN sur le plan. Seul un fait posé
+    //  parle (vorhanden, andere_baustelle). L'attribution manuelle « comme
+    //  les voitures » est le chantier d'une autre fenêtre.
+    // ============================================================
+    for (const leer of [ukPlanAnzeige("pruefung", null, t), ukPlanAnzeige("fehlt", null, t),
+      ukPlanAnzeige("nicht_notwendig", null, t), ukPlanAnzeige(null, null, t), ukPlanAnzeige(undefined, null, t),
+      //  Même une stufe dérivée accompagnée d'un `uh` incohérent reste muette :
+      //  le jeton ne parle que d'une attribution réelle, jamais d'un calcul.
+      ukPlanAnzeige("fehlt", uh, t), ukPlanAnzeige("pruefung", uh, t)])
       expect(leer).toEqual({ klasse: "", chip: null, jeton: null });
 
     // Le nom court tient dans une cellule de téléphone ; le court reste entier.
@@ -174,6 +178,6 @@ describe("T7 · la 🏠 posée se voit sur le plan (ordre de Wilfrid, 23.10)", (
     expect(ukKurzName("Haus 3")).toBe("Haus 3");
     expect(ukKurzName("Pension Rheinblick Speyer").length).toBeLessThanOrEqual(14);
     // Par défaut le traducteur est celui de la maison (l'allemand est la clef).
-    expect(ukPlanAnzeige("fehlt", null).chip.text).toBe("Unterkunft fehlt");
+    expect(ukPlanAnzeige("vorhanden", uh).chip.text).toBe("🏠 " + ukKurzName("Pension Rheinblick Speyer"));
   });
 });
