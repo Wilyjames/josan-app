@@ -1191,13 +1191,35 @@ const _zuordnungen = {
     if (fehler) throw new Error(fehler);
     if (!(await _roh.liste()).some((u) => u.id === daten.unterkunftId))
       throw new Error("Unterkunft nicht gefunden.");
-    const z = { id: rid(), unterkunftId: daten.unterkunftId, baustelle: clean(daten.baustelle),
+    // ============================================================
+    //  24.10.2026 · GATE SWEEP ① — LA CLEF DE L'ENVOI, MOITIÉ MAGASIN.
+    //  Même idiome que `belegen` (l.281) et `zahlungErfassen` (l.587) de ce
+    //  fichier, lui-même recopié de `zeitbefundRepository.abrechnungNachtragen`
+    //  (zeitbefund/repository.js:992-999) : la clef vient de l'APPELANT, une
+    //  clef déjà vue rend l'écriture déjà faite — sans erreur rendue, sans
+    //  second effet, sans seconde cloche. Elle se lit APRÈS les gardes de
+    //  forme et AVANT le verrou du mois : un non-geste ne se demande pas.
+    //  Deux envois DÉLIBÉRÉS restent deux actes : ils portent deux clefs.
+    // ============================================================
+    //  CE QUE LE SECOND CLIC POSAIT ICI : une SECONDE affectation de la même
+    //  Baustelle sur la même maison, donc une seconde clé de répartition du
+    //  loyer sur les mêmes nuits — la capacité se croyait dépassée contre
+    //  elle-même (`pruefeKapazitaet`), et Q24 refusait ensuite tout crayon
+    //  manuel parce que les parts ne faisaient plus 100 %. La clef se lit
+    //  AVANT la somme des parts : rejuger Q24 contre un monde qui porte déjà
+    //  l'affectation refuserait un geste qui a déjà réussi.
+    const ruf = clean(daten && daten.clientRequestId) || null;
+    const alt = await _zuordnungen.liste();
+    if (ruf) {
+      const schon = alt.find((x) => x && x.clientRequestId === ruf);
+      if (schon) return schon;
+    }
+    const z = { id: rid(), clientRequestId: ruf, unterkunftId: daten.unterkunftId, baustelle: clean(daten.baustelle),
       von: daten.von, bis: daten.bis || "", geplant: +daten.geplant || 0,
       tatsaechlich: +daten.tatsaechlich || 0,
       anteilProzent: daten.anteilProzent != null ? +daten.anteilProzent : null,
       quelle: daten.quelle === "einsatzplanung" ? "einsatzplanung" : "manuell",
       notiz: daten.notiz || "", beendet: false, ts: new Date().toISOString() };
-    const alt = await _zuordnungen.liste();
     // Q24 — 02.09.2026, agents · WILFRID A TRANCHÉ : les parts « manuell »
     // sont des pourcentages ABSOLUS du loyer, et une maison dont elles ne font
     // pas 100 % ne s'enregistre pas. Le calcul ne les étire plus ; sans ce
@@ -1353,7 +1375,27 @@ const _vertraege = {
     if (fehler) throw new Error(fehler);
     if (!(await _roh.liste()).some((u) => u.id === daten.unterkunftId))
       throw new Error("Unterkunft nicht gefunden.");
-    for (const m of anlegenMonate({ von: daten.von, bis: daten.bis })) await monatSperrePruefen(m, "Vertrag anlegen", ZEITRAUM_RAT); const v = { id: rid(), unterkunftId: daten.unterkunftId, // TRAIN 5 · famille de la porte ⑩ : monatsKostenAm lit betrag+nebenkosten DU CONTRAT ACTIF, le repli kostenMonat seulement sans contrat — un bail qui NAÎT change le coût de chaque mois recouvert, même à 0 €
+    // ============================================================
+    //  24.10.2026 · GATE SWEEP ① — LA CLEF DE L'ENVOI, MOITIÉ MAGASIN.
+    //  Même idiome que `belegen` (l.281) et `zahlungErfassen` (l.587) de ce
+    //  fichier, lui-même recopié de `zeitbefundRepository.abrechnungNachtragen`
+    //  (zeitbefund/repository.js:992-999) : la clef vient de l'APPELANT, une
+    //  clef déjà vue rend l'écriture déjà faite — sans erreur rendue, sans
+    //  second effet, sans seconde cloche. Elle se lit APRÈS les gardes de
+    //  forme et AVANT le verrou du mois : un non-geste ne se demande pas.
+    //  Deux envois DÉLIBÉRÉS restent deux actes : ils portent deux clefs.
+    // ============================================================
+    //  CE QUE LE SECOND CLIC SIGNAIT ICI : un SECOND BAIL sur la même maison,
+    //  aux mêmes dates. Et le terme fait autorité sur le montant (n°253) :
+    //  `monatsKostenAm` lit le contrat ACTIF, donc deux contrats actifs font
+    //  deux loyers possibles pour un même mois, et la règle 13 (« un contrat
+    //  ne se supprime pas ») interdit même d'effacer le double.
+    const ruf = clean(daten && daten.clientRequestId) || null;
+    if (ruf) {
+      const schon = (await _vertraege.liste()).find((x) => x && x.clientRequestId === ruf);
+      if (schon) return schon;
+    }
+    for (const m of anlegenMonate({ von: daten.von, bis: daten.bis })) await monatSperrePruefen(m, "Vertrag anlegen", ZEITRAUM_RAT); const v = { id: rid(), clientRequestId: ruf, unterkunftId: daten.unterkunftId, // TRAIN 5 · famille de la porte ⑩ : monatsKostenAm lit betrag+nebenkosten DU CONTRAT ACTIF, le repli kostenMonat seulement sans contrat — un bail qui NAÎT change le coût de chaque mois recouvert, même à 0 €
       partner: daten.partner || "", von: daten.von, bis: daten.bis || "",
       betrag: +daten.betrag || 0, nebenkosten: +daten.nebenkosten || 0,
       kaution: +daten.kaution || 0,
@@ -1435,7 +1477,7 @@ const _vertraege = {
   },
 
   /** @rueckweg wiederOeffnen — un contrat clos se rouvre. */
-  async beenden(id, bis, akteur, grund) {
+  async beenden(id, bis, akteur, grund, clientRequestId = null) {
     const alt = await _vertraege.liste();
     const v = alt.find((x) => x.id === id);
     if (!v) throw new Error("Vertrag nicht gefunden.");
@@ -1447,10 +1489,36 @@ const _vertraege = {
     // a 0 pour tous ses mois, et la dette deja planifiee cesse d'etre
     // reclamee. Un loyer ne s'efface pas parce qu'on ferme mal un contrat.
     const vFehler = vertragFehler({ ...v, bis: ende });
-    if (vFehler) throw new Error(vFehler); for (const m of auszugMonate({ alt: v, ende })) await monatSperrePruefen(m, "Vertrag beenden"); // VERROU ABSENT 23.10 : cette porte ETEIGNAIT du loyer dans un mois clos sans rien demander, alors que sa jumelle wiederOeffnen (l.1412) refuse de le RALLUMER — le terme fait autorite sur le montant (n°253)
+    if (vFehler) throw new Error(vFehler);
+    // ============================================================
+    //  24.10.2026 · GATE SWEEP ① — LE REJEU MANGEAIT LE CHEMIN DE RETOUR.
+    //
+    //  Cette porte n'EMPILE rien : elle POSE un état. Rejouée, elle ne signait
+    //  donc pas une seconde clôture — elle faisait pire, en silence. Le
+    //  second passage relit un contrat dont `bis` vaut DÉJÀ `ende`, et
+    //  recopie cette valeur dans `beendetVorherBis` : le terme d'AVANT, la
+    //  seule chose que `wiederOeffnen` (l.1412) a pour défaire la clôture,
+    //  était remplacé par la clôture elle-même. Mesuré au banc : un bail au
+    //  31.10.2027 clos au 31.12.2026 puis rejoué rend `beendetVorherBis =
+    //  2026-12-31` — rouvrir le contrat ne rendait plus les dix mois de loyer
+    //  dû, et c'est de l'argent (n°253 : le terme fait autorité sur le
+    //  montant). Le Verlauf prenait de surcroît une seconde ligne
+    //  « vertrag_beendet » et l'équipage une seconde cloche.
+    //
+    //  LA CLEF VIENT DE L'APPELANT, comme pour les deux `anlegen` de ce
+    //  fichier, et elle vit SUR LA PIÈCE : la pièce porte déjà la décision,
+    //  on la rend telle quelle. Elle se lit après les gardes de forme et
+    //  avant le verrou du mois — un non-geste ne se demande pas. Une clôture
+    //  DÉLIBÉRÉE à une autre date est un acte neuf : clef neuve, et
+    //  `beendetVorherBis` se repose depuis le `bis` courant, comme avant.
+    // ============================================================
+    const ruf = clean(clientRequestId) || null;
+    if (ruf && v.beendetClientRequestId === ruf) return v;
+    for (const m of auszugMonate({ alt: v, ende })) await monatSperrePruefen(m, "Vertrag beenden"); // VERROU ABSENT 23.10 : cette porte ETEIGNAIT du loyer dans un mois clos sans rien demander, alors que sa jumelle wiederOeffnen (l.1412) refuse de le RALLUMER — le terme fait autorite sur le montant (n°253)
     // 04.09.2026, constructeur R7 : le terme d'AVANT est gardé sur la pièce —
     // sans lui, `wiederOeffnen` devrait deviner ce que la clôture a écrasé.
-    const nv = { ...v, status: "Beendet", bis: ende, beendetVorherBis: v.bis || "" };
+    const nv = { ...v, status: "Beendet", bis: ende, beendetVorherBis: v.bis || "",
+      ...(ruf ? { beendetClientRequestId: ruf } : {}) };
     await sSet(UNTERKUNFT_VERTRAG_KEY, { vertraege: alt.map((x) => (x.id === id ? nv : x)) });
     await logEreignis({ domaene: "unterkunft", aktion: "vertrag_beendet", akteur,
       grund: grund || null, ref: id, vorher: v.bis || "offen", nachher: ende });
