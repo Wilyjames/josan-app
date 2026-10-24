@@ -39,9 +39,17 @@ qui imprime son périmètre ne laisse pas le choix.**
   **lignes**. Jamais l'empreinte sans la taille. (②, ⑤)
 - **L'ASCENDANCE** — **trois états** : oui ; non (et seulement dans un dépôt complet, où le non est
   sûr) ; « je ne sais pas » si le dépôt est tronqué ou si git sort autre chose que 0/1. (⑦)
-- **LE PÉRIMÈTRE** — ce qu'il a lu, et le nombre de cases « je ne sais pas ». **Sortie 1 dès qu'il
-  en reste une**, parce qu'une quittance incomplète qui sortirait 0 serait exactement le défaut
-  qu'elle combat.
+- **LE PÉRIMÈTRE** — ce qu'il a lu, les cases « je ne sais pas », les noms ambigus. **Trois codes de
+  sortie**, parce qu'une quittance incomplète qui sortirait 0 serait exactement le défaut qu'elle
+  combat :
+
+| sortie | ce qu'elle dit | pour une chaîne |
+|---|---|---|
+| **0** | tout a pu être dit, et rien n'exige de choix | continuer |
+| **1** | au moins une case « je ne sais pas » | s'arrêter : ne pas citer un chiffre qu'elle n'a pas donné |
+| **2** | tout a pu être dit, mais un nom désigne DEUX objets | s'arrêter : choisir le ref en entier |
+
+`1` l'emporte sur `2` — **ne pas savoir est plus grave que devoir choisir.**
 
 ## Preuves
 
@@ -66,7 +74,15 @@ cases « je ne sais pas » : 0   → sortie 0
 **③ Témoin de l'objet absent :** ref inconnu et chemin inexistant rendent chacun une case
 « je ne sais pas », et la quittance sort **1** (mesuré avec `rc=$?` sur la ligne suivante).
 
-**④ Il a menti sur lui-même au premier essai, et c'est sa propre honnêteté qui l'a dit :**
+**④ La sortie 2 a été trouvée PAR L'USAGE, pas par moi.** La pose a joué les quatre témoins sur son
+dépôt complet et rapporté le cas D : un nom ambigu imprimait son encadré et sortait **0**. Elle
+allait mettre cette quittance dans une **chaîne**, dès le premier geste du train. Or une chaîne ne
+lit pas un encadré, elle lit un code : l'ambiguïté passait, et c'était **la faute ④ — celle qui a
+coûté la nuit — refaite à travers l'outil bâti pour l'empêcher.** D'où le troisième code, mesuré :
+nom ambigu seul → 2 ; ambigu ET inconnu → 1 ; rien à signaler → 0. Le défaut est nommé dans le code
+à sa ligne, avec son heure.
+
+**⑤ Il a menti sur lui-même au premier essai, et c'est sa propre honnêteté qui l'a dit :**
 « taille illisible » sur `src/styles.js`. La cause n'était pas git mais le `maxBuffer` d'`execSync`,
 1 Mo par défaut : 1,45 Mo de contenu, l'appel jetait, et l'outil rendait « je ne sais pas » là où il
 savait. Corrigé — les octets viennent de `cat-file -s`, les lignes d'une lecture bornée à 64 Mo, et
@@ -83,7 +99,7 @@ non d'une sortie 128. **Seul un dépôt complet l'exerce**, et la pose en a un (
     node scripts/v10/quittance-de-mesure.mjs --ancetre origin/v2-socle HEAD      # doit dire OUI ou NON, pas « ? »
     node scripts/v10/quittance-de-mesure.mjs --ancetre deadbeef12 HEAD           # doit dire « ? », jamais NON
 
-**Et une neuvième faute reproduite par moi en écrivant ses propres témoins** : mon premier relevé
+**Et une faute de la liste reproduite par moi en écrivant ses propres témoins** : mon premier relevé
 affichait `exit=0` là où la quittance disait « sortie 1 », parce que j'avais lu `$?` après un `sed`.
 C'est la faute ⑧, trois heures après l'avoir inscrite au journal. **Un instrument ne protège pas
 celui qui l'appelle de travers** — d'où le `rc=$?` sur la ligne qui suit immédiatement, dans les

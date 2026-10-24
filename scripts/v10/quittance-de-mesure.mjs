@@ -54,8 +54,20 @@ const g = (cmd, maxBuffer = 1 << 20) => {
 //  a 64 Mo — et au-dela, la case reste « je ne sais pas » avec sa raison.
 const LIRE_MAX = 64 << 20;
 let inconnu = 0;
+let ambigu = 0;
 const dis = (s) => console.log(s);
 const je_ne_sais_pas = (s) => { inconnu += 1; console.log(`   ?  ${s}`); };
+//  25.10.2026, 01h15 — TROUVE PAR L'USAGE, PAS PAR MOI. La pose a joue les
+//  quatre temoins sur son depot complet et rapporte le cas D : un nom ambigu
+//  imprimait son encadre et sortait 0. Elle allait mettre cette quittance dans
+//  une CHAINE, des le premier geste du train. Or une chaine ne lit pas un
+//  encadre, elle lit un code : l'ambiguite passait, et c'est exactement la
+//  faute ④ — celle qui a coute la nuit — refaite A TRAVERS l'outil bati pour
+//  l'empecher. Un nom ambigu n'est pas de l'ignorance (les deux oid sont
+//  connus et imprimes), donc il ne peut pas valoir 1 ; mais il EXIGE une
+//  decision de l'appelant, donc il ne peut pas valoir 0. D'ou un troisieme
+//  code, et la regle : 1 l'emporte sur 2, parce que ne pas savoir est plus
+//  grave que devoir choisir.
 
 // ---- ① LE DEPOT : tout compte et toute ascendance en dependent -------------
 const tronque = g("rev-parse --is-shallow-repository").t === "true";
@@ -95,6 +107,7 @@ for (const c of cibles) {
   if (!ref.startsWith("origin/") && ref !== "HEAD") {
     const d = g(`rev-parse origin/${ref}`);
     if (d.ok && d.t !== r.t) {
+      ambigu += 1;
       dis(`   ┌─ NOM AMBIGU : « ${ref} » designe DEUX objets differents.`);
       dis(`   │  local        ${r.t}`);
       dis(`   │  origin/${ref}  ${d.t}`);
@@ -149,7 +162,12 @@ dis(`   references lues : ${refsVues.size ? [...refsVues].join(", ") : "aucune"}
 dis(`   chemins lus     : ${avecChemin.length}`);
 dis(`   ascendance      : ${anc.length === 2 ? `${anc[0]} vs ${anc[1]}` : "non demandee"}`);
 dis(`   cases « je ne sais pas » : ${inconnu}`);
+dis(`   noms ambigus             : ${ambigu}`);
 dis(inconnu
   ? "   → sortie 1 : cette quittance est INCOMPLETE. Ne pas citer un chiffre qu'elle n'a pas donne."
-  : "   → sortie 0 : tout ce qui a ete demande a pu etre dit.");
-process.exit(inconnu ? 1 : 0);
+  : ambigu
+    ? "   → sortie 2 : tout a pu etre dit, mais un nom designe DEUX objets. Choisir le ref en entier\n"
+      + "     avant de continuer — une chaine ne lit pas un encadre, elle lit ce code."
+    : "   → sortie 0 : tout ce qui a ete demande a pu etre dit, et rien n'exige de choix.");
+// 1 l'emporte sur 2 : ne pas savoir est plus grave que devoir choisir.
+process.exit(inconnu ? 1 : ambigu ? 2 : 0);
