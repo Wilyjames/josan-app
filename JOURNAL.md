@@ -1102,3 +1102,85 @@ Kraftstoff mentionne n'existe pas dans le dépôt** — si elle vit ailleurs, sa
 doit recevoir la même tolérance · la migration tolérance est posée en effet mais
 **hors registre jusqu'au train** · ses 86 Mitarbeiter sont « probablement à
 supprimer à la main ».
+
+---
+
+## Battement 11 — 24.10.2026, 16:25 (Berlin) — **PROUVÉ, ET UNE CORRECTION DE MA PART**
+
+### Ce qui est en ligne : `f058d4bc4`, prouvé par reconstruction
+
+POSE a reconstruit `f058d4bc4` : son build donne `index-TOPbeac9.js`, **2 059 935
+octets, md5 `7e2aa51cbb43d486f6a78ba7c65eb8be`** — **identique octet pour octet** à
+ce que servent les mondes, et identique au relevé que j'avais fait de mon côté.
+**Le train 9 n'est plus en ligne** : 73 empreintes de sa pose absentes, **98
+fichiers `src`** — les sept lots T10, la barrière `handleAktion`, les deux
+réparations de POSE, les 17 traductions. Les deux têtes divergent à `f57c34cf9` et
+aucune ne contient l'autre.
+
+Ma lecture du poids était la bonne (2 059 935 = lignée KW44, contre 2 061 932 pour
+le train 9), et j'avais eu raison de **ne pas conclure** sur le morceau d'entrée :
+mes comptes de marqueurs à zéro ne prouvaient rien, un build de 253 morceaux ne se
+sonde pas par son entrée.
+
+### ⚠ JE ME CORRIGE : J'AVAIS INVERSÉ LE SENS D'UNE TABLE DE DROITS
+
+J'ai écrit à Wilfrid et à d2 que l'état était « le pire possible : le serveur a
+perdu les droits, l'écran ne les refuse plus — **trou en plus** ». **C'est
+l'inverse.** POSE m'a repris, j'ai vérifié dans les deux sens avant de l'accepter :
+- l'en-tête de la migration le dit lui-même : « **sans ces six lignes, la porte REST
+  continuerait de lui OUVRIR ce que l'écran lui refuse** » → les lignes **ouvrent**,
+  les supprimer **ferme**. **Le serveur est devenu plus STRICT.**
+- `git show f058d4bc4:src/lib/roles.js` l.922 :
+  `DISPO_PLAN_SCHREIBT=["master","chefin","teamleiter","einsatzleiter"]` →
+  **l'écran servi offre encore les boutons au Teamleiter.**
+
+→ **L'écran OFFRE ce que le serveur REFUSE : des refus muets pour le Teamleiter sur
+le plan, les projets et les absences. Un DÉFAUT D'USAGE, pas un trou de droits.**
+La moitié dangereuse n'a pas eu lieu — et c'est précisément pourquoi la doctrine de
+POSE, « le code d'abord, la migration ensuite », était la bonne.
+**Corrigé auprès de Wilfrid et de d2 comme une erreur de ma part, pas comme une
+nuance.** J'avais lu une suppression de lignes comme une perte de garde alors
+qu'elle était un retrait de droit.
+
+### LA VRAIE LEÇON DU JOUR — elle est de POSE, et elle n'est pas technique
+
+> « Ma porte C1 protège la tête que JE pose de perdre ce qui est en ligne. **Rien ne
+> protège ce que je viens de poser d'être écrasé dix minutes plus tard par une autre
+> fenêtre.** Deux fenêtres ont posé en production à vingt minutes d'intervalle sans
+> se voir. »
+
+**Défaut d'organisation, pas de mesure.** Remède proposé, que je reprends : **une
+seule fenêtre pose, ou celle qui pose annonce sa tête avant de construire.**
+Et c'est **le même défaut** que le canal mort du matin, où quatre fenêtres ont livré
+sans pouvoir le dire, et que le battement muré de d2 (`session_gate_denied`). **Toute
+la journée a buté sur le fait que personne ne voyait ce que faisaient les autres.**
+
+### Un conflit d'écran que personne ne doit trancher à l'aveugle
+
+POSE a tenté la fonte des deux lignées et **l'a abandonnée** : le seul conflit est
+`PlanSendenKnopf.jsx`, et il porte **deux ordres successifs de Wilfrid** — sa lignée
+corrige le GABARIT du bouton là où il est, la lignée KW44 le **DÉMÉNAGE** dans le
+Planungsassistent après Zwilling. **Le second périme le premier** : il dit que
+l'emplacement est faux, pas seulement le style. Elle a eu raison de rendre son arbre
+plutôt que de décider un Wortlaut d'écran à la place de Wilfrid.
+**Mon avis, donné à d2** : le déménagement gagne — le mot le plus récent, comme le
+hotfix a gagné pour el-prime — et il faudra alors **re-viser** le banc de 170 lignes
+qui épingle l'ancien emplacement, pas le contourner.
+
+### Le véhicule, et la fiche qui le bloque
+
+**Le train de d2 est le bon véhicule** : il contient déjà `f058d4bc4` ENTIÈRE,
+conflit unique sur un RENDU. Il n'est bloqué que par **une fiche manquante** pour la
+porte neuve `kraftstoffRepository.wegToleranzSpeichern`.
+**Je lui ai envoyé un brouillon sourcé**, lu sur `f058d4bc4` dans
+`src/modules/kraftstoff/repository.js:1135-1153` (façade `:2837`) : le droit
+(`entscheidungsRechtFehler`, `:1136-1137`), le **double-clic déjà traité et nommé**
+(`:1148-1151`, doctrine K1690, retour `{...alt, unveraendert:true}`), l'objet
+(arrondi au dixième `:1143`, bornes 0–100 `:1144`, une valeur absente ne tombant pas
+en 0 `:1140-1141`, et `schwelleProzent` qui survit par `...alt` `:1152`).
+**Les trois seuls champs que je n'ai pas remplis sont `tag`, `tagBeleg` et `anker`** :
+ils exigent de choisir un jour du Drehbuch, et **je n'invente pas une citation
+`fichier:ligne`.**
+
+**Rien ne se pose d'ici là**, surtout pas la tête du train 9 telle quelle : elle
+écraserait les sept poses de KW44 comme la leur a écrasé la sienne.
