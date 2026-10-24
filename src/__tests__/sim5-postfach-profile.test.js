@@ -280,6 +280,23 @@ describe("SIM5 · Postfach — dans la boîte d'un autre, aucun geste n'est arm�
       .toContain("onAufgeraeumt={pf.fremd ? null : refresh}");
   });
 
+  it("CLAUSE 459 — le sélecteur n'est PAS une liste native, et ne peut pas le redevenir", () => {
+    // 24.10.2026 — faute de ce lot à la naissance de PostfachWahl.jsx : il
+    // posait un `<select>`, que le Wortlaut 459 interdit (sur Android le
+    // système dessine son panneau gris par-dessus l'app ; le menu d'un
+    // `<select>` n'est pas stylable). Le banc du dépôt
+    // `wortlaut-459-keine-nativen-listen` l'a vu sur la suite entière ; cette
+    // clause-ci le garde ICI, au plus près du fichier, pour que la prochaine
+    // main ne le réintroduise pas en attendant trente-quatre minutes de suite
+    // pour l'apprendre. L'exception nommée n'est pas une issue : la table du
+    // banc doit sommer EXACTEMENT au plafond et chaque exception doit porter
+    // un `<optgroup>` — un sélecteur de boîte n'en a pas.
+    expect(WAHL_SRC, "un <select natif est revenu dans le sélecteur de Postfach")
+      .not.toMatch(/<select(?=\s)/);
+    expect(WAHL_SRC, "la liste de choix de la maison (clause 459)").toMatch(/<JosanWahl/);
+    expect(WAHL_SRC).toMatch(/import JosanWahl from "\.\.\/modules\/gemeinsam\/JosanWahl\.jsx"/);
+  });
+
   it("le sélecteur DIT qu'on ne fait que regarder — il ne porte aucun geste d'écriture", () => {
     expect(WAHL_SRC).toMatch(/Nur Ansicht/);
     expect(WAHL_SRC, "un sélecteur ne marque rien comme lu").not.toMatch(/markGelesen|markAlleGelesen/);

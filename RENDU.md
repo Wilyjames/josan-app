@@ -4,6 +4,57 @@
 (Le canal `send_message` est refusé pour cette session : `elevated_session_untrusted_device`,
 non ré-essayable, sur `session_0191VVw41w8MN1WPX7jXawsh` comme sur `@parent`. D'où ce fichier.)
 
+## CLAUSE 459 — LE `<select>` NATIF DE PostfachWahl.jsx, RÉPARÉ
+
+Signalé par la session de pose, et **juste**. `PostfachWahl.jsx` est né de ce lot avec un
+`<select>` natif, et sa première version s'en justifiait par « la voix des `select` de la
+maison ». C'était faux : le menu déroulant d'un `<select>` **n'est pas stylable** — sur Android
+le système dessine son grand panneau gris par-dessus l'app, ce que Wilfrid a vu deux fois en
+photo (« Partt dans l app ou c est comme ca doit etre rapidement corriger »), d'où la clause 459.
+
+```
+avant : components/PostfachWahl.jsx : <select natif sans exception nommee   EXIT=1
+après : Test Files 1 passed (1) · Tests 4 passed (4)                        EXIT=0
+```
+
+**L'exception nommée n'était pas une issue**, et la pose l'avait mesuré avant de m'écrire : la
+table `EXCEPTIONS` doit sommer **exactement** au plafond (`expect(somme).toBe(PLAFOND)`, 4), et
+une quatrième entrée ferait tomber ce cas-là ; par-dessus, chaque exception doit encore porter un
+`<optgroup>` (troisième cas du banc). Un sélecteur de boîte n'a pas d'optgroup : il n'avait aucune
+raison d'être natif, seulement l'habitude. **Rien à trancher par Wilfrid ici** — sa clause est
+claire et mon fichier était en tort.
+
+La conversion est celle que `JosanWahl` promet : le nom de la balise et un import. `value`,
+`onChange` de la même forme (`{ target: { value } }`), les `<option>` inchangés, `id`,
+`aria-label` conservés. Ce que le natif ne donnait pas vient avec : 44 px par ligne au pouce,
+les jetons de la maison, le clavier, une feuille qui défile (clauses 442/462), le choix lu à voix
+d'écran.
+
+**Une précision sur le mécanisme**, parce que la pose l'a dit autrement : le banc 459 saute les
+chemins qui contiennent `JosanWahl` — cela ne concerne que **le composant lui-même**, pas ceux
+qui l'emploient. `PostfachWahl.jsx` sort de la liste des fautifs parce qu'il ne contient plus de
+balise `<select`, pas parce qu'un chemin le dispense.
+
+| fichier | numstat | `wc -l` |
+|---|---|---|
+| `src/components/PostfachWahl.jsx` | 35 / 8 | 49 → 76 |
+| `src/__tests__/sim5-postfach-profile.test.js` | 17 / 0 | 505 → 522 |
+
+**Et une clause de garde dans mon propre banc**, pour que la prochaine main ne réapprenne pas
+cela au bout de trente-quatre minutes de suite entière : `CLAUSE 459 — le sélecteur n'est PAS une
+liste native, et ne peut pas le redevenir` mesure l'absence de `<select` **dans ce fichier**, la
+présence de `<JosanWahl` et celle de son import. C'est ce que la conversion seule n'apporte pas.
+
+```
+banc 459 + banc du lot + p3.coque : Test Files 3 passed (3)     · Tests 118 passed (118)  · EXIT=0
+suite notifications + digues 444 + i18n.coverage + charte4b
+                                  : Test Files 108 passed (108) · Tests 1433 passed (1433) · EXIT=0
+```
+
+`eslint` propre, `npm run build` passe.
+
+---
+
 ## RÉPARATION DU ROUGE DE VÉRIFICATION — 24.10.2026
 
 La vérificatrice avait **raison**, sur le fond et sur la méthode. Je l'avais écrit en toutes
