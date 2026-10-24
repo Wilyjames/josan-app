@@ -156,8 +156,14 @@ droites → 13 passed.
 | `src/modules/smart/lage-ma.css.txt` | `1 / 1` | oui | 35 → 35 |
 | `src/styles.js` | `6 / 6` | oui | **21320 → 21320** (les citations de LAUF-4 par numéro de ligne tiennent ; mes lignes touchées, 18144, 21119-21122 et 21124, n'en font pas partie) |
 
-Aucun artefact fabriqué n'est commité : pas de `docs/AUTOPILOT/VT2609/LAUF-4/*.json`,
+Aucun artefact fabriqué n'est livré : pas de `docs/AUTOPILOT/VT2609/LAUF-4/*.json`,
 pas de `gate-sweep.json`, pas de `*.kontrolle.json`.
+À signaler quand même, plutôt que de le laisser passer : le passage des bancs
+réécrit `docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md` (un CALCUL : horodatage de
+compilation + un compte d'occurrences), et un `git add -A` trop large l'a fait
+entrer dans le commit `c4147bcc`. Il est remis à l'identique de `v2-socle` au
+commit suivant : **le sommet de la branche ne porte que des sources et ce
+RENDU**, comme le numstat ci-dessus le montre.
 
 ---
 
