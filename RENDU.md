@@ -697,3 +697,52 @@ par lui, pas par moi.
    (`8f5d87bf`) et tout ce qui suit demandent un **second passage**.
 3. **Le conflit `kontrollen.mjs` ↔ `t9-unterkunft-el-prime`** (`77b2d2503`) : signalé par
    COORDINATION-CLOUD comme étant de sa main. Rien de la mienne, j'attends l'arbitrage.
+
+---
+
+## POUR LA FONTE — PRÉVISION DE CONFLIT ET ÉTAT DE LA BASE, MESURÉS
+
+*(Écrit ici parce que la boîte de la coordination est morte — `session_gate_denied`
+— et que le push est devenu le signal. Ces deux relevés ont été envoyés par la
+boîte avant qu'on le sache ; ils ont pu se perdre, ils sont donc redits là où
+rien ne se perd.)*
+
+### La base n'a pas bougé, vérifié contre le dépôt
+
+`cfe6d1d63` (TRAIN 9) existe bien, mais il vit sur `origin/pose-train9-fonte`,
+`origin/hotfix-plan-senden-ux` et `origin/revise-el-prime-clause3`.
+**`origin/v2-socle` n'a PAS bougé** : il vaut toujours `71d168f34`, exactement la
+base de cette branche. Sur les quatre fichiers de ce lot, `cfe6d1d63` donne :
+
+| fichier | 71d168f3 → cfe6d1d63 | ce que c'est |
+|---|---|---|
+| `scripts/v10/lauf4/kontrollen.mjs` | 96+/6− | **mes** corrections de couche 2 (la ligne `o.eingabe && k !== "RÜCKWEG"` et les trois `zustand: "absent"` y sont ; aucun ajout de couche 3 n'y est) |
+| `scripts/v10/lauf4/banc/pruefer.mjs` | **identique** | personne d'autre ne l'a touché |
+| `scripts/v10/lauf4/banc/aufrufer.mjs` | **identique** | personne d'autre ne l'a touché |
+| le banc du lot | 657+/0− | mon propre fichier, pris par le train |
+
+Une refonte sur cette tête ne rencontrerait donc **que mon propre travail**. Et le
+conflit `kontrollen.mjs` ↔ `t9-unterkunft-el-prime` que la coordination disait
+attendre d'arbitrer **n'apparaît pas dans `cfe6d1d63`**.
+
+### Le seul conflit réel : deux fiches, et sa résolution est mécanique
+
+`t9-fakt-wegtoleranz` (`a2f66f542`) touche `kontrollen.mjs` à 36+/36− :
+**trente-six fiches de `FAKTEN`, et uniquement leurs citations `quelle`**
+(`src/modules/unterkunft/repository.js` décalé de +5 : 65→70, 514→519, 522→527,
+526→531, 1235→1240, 1287→1292, 1291→1296). Aucune ligne de code du générateur.
+Ce lot touche **douze** fiches, et uniquement leurs blocs `ohne.RÜCKWEG`.
+
+**L'intersection est de DEUX fiches** — `unterkunftRepository.tagSetzen` et
+`unterkunftVertragRepository.aendern` — et comme une fiche tient sur **une seule
+ligne**, git les donnera en conflit. Mais **les deux éditions sont disjointes dans
+la ligne** : ses `quelle` (dans `recht`, `doppel`, `cas`, `audit`, `monat`), mon
+bloc `ohne.RÜCKWEG`. **Résolution : prendre les `quelle` de FAKT et le bloc
+`ohne.RÜCKWEG` de ce lot.** Aucun arbitrage n'est nécessaire, et rien d'autre ne
+se chevauche sur les quatre fichiers.
+
+Les citations neuves de ce lot ne portent **pas** sur
+`src/modules/unterkunft/repository.js` : le décalage de +5 ne les atteint pas. Les
+six ont été relues une par une contre l'arbre, et **la sixième était fausse** —
+`fuhrpark/repository.js:518` pour un « Grund ist Pflicht » qui est à **`:516`** —
+corrigée aux deux endroits qui la portaient.
