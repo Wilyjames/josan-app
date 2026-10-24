@@ -46,6 +46,7 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync, readdirSync } from "node:fs";
 import { execSync } from "node:child_process";
+import { FAKTEN } from "../../scripts/v10/lauf4/kontrollen.mjs";
 import { MEM, setDemo, setGlobalDemo } from "../lib/storage.js";
 import { setVerlaufAkteur, verlaufListe } from "../lib/verlauf.js";
 import { _resetDemo } from "../modules/notifications/repository.js";
@@ -108,23 +109,66 @@ describe("⓪ GS③ · l'instrument — le geste aller rejoue l'entrée du retou
     expect(c.identisch, "127 sur 127 : c'est LA mesure qui a tranché le lot").toBe(127);
   });
 
-  it("APRÈS LE CORRECTIF, plus un seul : 0 sur 133, et sept retours de plus sont nommés", () => {
+  // ------------------------------------------------------------
+  //  CÔTÉ ARBRE, ON MESURE UNE PROPRIÉTÉ — JAMAIS UN NOMBRE
+  // ------------------------------------------------------------
+  //  24.10.2026, soir — remarque de la coordination (d2), vérifiée et juste :
+  //  quatre affirmations de ce banc étaient des COMPTES FIGÉS contre l'arbre de
+  //  travail (`alle` = 352, `mitEingabe` = 130, deux relevés de cloche, et le
+  //  couple {passage, mitEingabe} de la clause ⑪). Un compte figé contre l'arbre
+  //  rougit au premier changement du générateur — par ce lot, par un autre, ou
+  //  par la fonte — et il rougit SANS RIEN DIRE du défaut qu'il surveille. Les
+  //  comptes figés contre le SOCLE restent, eux : le socle est un commit, ses
+  //  nombres sont des relevés datés et ils ne bougeront jamais.
+  //
+  //  Les trois propriétés ci-dessous sont celles que les correctifs du lot ont
+  //  établies. Elles tiennent quel que soit le nombre de portes au registre :
+  //    ① aucun geste ne rejoue l'entrée de son retour comme entrée de l'aller ;
+  //    ② aucune recette NOMMÉE par une fiche n'est perdue en route ;
+  //    ③ une fiche qui déclare `keinInverse` n'engendre aucune recette.
+  it("PROPRIÉTÉ ① — plus un seul geste ne rejoue l'entrée de son retour comme aller", () => {
     const c = chiffres(null);
-    // 349 → 352 : SEPT recettes que `f.rueckweg` portait et que le générateur
-    // ne lisait pas (+7), moins QUATRE fiches qui déclarent désormais
-    // qu'aucun inverse n'existe (`ohne.RÜCKWEG.keinInverse`, −4) : proposer un
-    // mot au dictionnaire, réécrire le registre des AKTE, renommer une adresse
-    // de la matrice, et poser le statut d'une Fahrt que la phrase ne sait pas
-    // désigner. `ruckwegSansInverse` : 32 au socle → 29.
-    expect(c.alle).toBe(352);
-    // 132 et non 133 : DEUX recettes mensongères ont été retirées des fiches
-    // (`aktenRepository.setzen`, dont l'état d'avant ne s'écrit pas en littéral ;
-    // `distanzRepository.adresseGeaendert`, dont la fiche nommait une sœur avec
-    // l'entrée de CETTE porte) et UNE a été posée
-    // (`fuhrparkRepository.zuordnungPeriodeSpeichern`, dont le constructeur
-    // d'inverse existe depuis le 24.10 au soir).
-    expect(c.mitEingabe).toBe(130);
+    expect(c.alle, "plus aucun geste ne porte de recette de retour").toBeGreaterThan(0);
+    expect(c.mitEingabe, "plus aucune recette de retour n'est nommée").toBeGreaterThan(0);
     expect(c.identisch, "un geste rejoue encore son aller comme retour").toBe(0);
+  });
+
+  it("PROPRIÉTÉ ② — aucune recette NOMMÉE par une fiche n'est perdue en route", () => {
+    // La fiche est la source : si elle nomme un `tor` de retour et une entrée,
+    // le geste engendré doit les porter. C'est tout l'objet du correctif ② (sept
+    // recettes de `f.rueckweg` dormaient sans partir au banc) et sa seule
+    // formulation qui ne dépende d'aucun nombre.
+    const parPorte = new Map();
+    for (const g of gestenRueckweg(null)) if (!parPorte.has(g.tor)) parPorte.set(g.tor, g);
+    const perdues = [];
+    for (const [porte, f] of Object.entries(FAKTEN)) {
+      const o = (f.ohne || {})["RÜCKWEG"];
+      if (!o || o.keinInverse === true) continue;
+      const rw = f.rueckweg && f.rueckweg.tor && !o.tor ? f.rueckweg : null;
+      const attendu = o.eingabe || (rw && rw.eingabe) || null;
+      if (!attendu) continue;
+      const g = parPorte.get(porte);
+      // Une porte dont AUCUN geste n'est engendré ce LAUF-ci (hors sweep, hors
+      // jour joué) ne compte pas comme une recette perdue : on ne mesure que ce
+      // que le Drehbuch porte réellement.
+      if (!g) continue;
+      if (!g.kp.eingabe) perdues.push(porte);
+    }
+    expect(perdues, `des recettes nommées ne partent pas au banc : ${perdues.join(", ")}`).toEqual([]);
+  });
+
+  it("PROPRIÉTÉ ③ — une fiche qui déclare `keinInverse` n'engendre aucune recette", () => {
+    // Le mécanisme posé le 24.10 au soir, après le relevé des VERTS CREUX :
+    // retirer une recette mensongère faisait rejouer la porte avec l'entrée de
+    // l'aller, et le banc rendait « remet l'état d'avant » sur un essai qui
+    // n'avait rien défait. Une fiche doit pouvoir DIRE qu'aucun inverse
+    // n'existe, et alors rien ne doit être engendré.
+    const declarees = Object.entries(FAKTEN)
+      .filter(([, f]) => ((f.ohne || {})["RÜCKWEG"] || {}).keinInverse === true)
+      .map(([porte]) => porte);
+    expect(declarees.length, "aucune fiche ne déclare `keinInverse` : le mécanisme est mort").toBeGreaterThan(0);
+    const engendrees = gestenRueckweg(null).filter((g) => declarees.includes(g.tor)).map((g) => g.tor);
+    expect([...new Set(engendrees)], "une fiche déclare `keinInverse` et porte pourtant une recette").toEqual([]);
   });
 
   it("les cinq portes du groupe ③ que le rapport donnait pour des défauts produit en sont", () => {
@@ -634,7 +678,11 @@ describe("⑩ la cloche « aucun avis de ce geste » (kontrollen.mjs:899 et :910
     const poses = gen.match(/anker: "glocke", [^}]*zustand: "aucun avis de ce geste"/g) || [];
     expect(poses.length, "un relevé de cloche repose la phrase que le banc ne lit pas").toBe(0);
     // Et les deux relevés de cloche posent `absent`.
-    expect((gen.match(/schirm: "glocke", anker: "glocke"[^}]*zustand: "absent"/g) || []).length).toBe(2);
+    // Le mot que les lecteurs du banc connaissent est posé ; COMBIEN de fois
+    // dépend du registre, et ce nombre-là ne surveille rien que le zéro
+    // ci-dessus ne surveille déjà (remarque de d2, 24.10 au soir).
+    expect((gen.match(/schirm: "glocke", anker: "glocke"[^}]*zustand: "absent"/g) || []).length,
+      "le générateur ne pose plus `absent` sur aucun relevé de cloche").toBeGreaterThan(0);
     // Ce que le banc sait lire comme une absence, inchangé.
     expect(leser.includes('l.zustand === "absent"')).toBe(true);
     expect(pruefer.includes('l.zustand !== "absent"')).toBe(true);
@@ -700,7 +748,7 @@ describe("⑩ la cloche « aucun avis de ce geste » (kontrollen.mjs:899 et :910
 //  pas la porte.
 // ------------------------------------------------------------
 describe("⑪ « l'objet à défaire est introuvable » — l'entrée de l'inverse, jamais nommée", () => {
-  it("la famille `passage` : 0 entrée d'inverse sur 146 au socle, 7 sur 153 après", () => {
+  it("la famille `passage` ne nommait AUCUNE entrée d'inverse au socle (0 sur 146), et en nomme maintenant", () => {
     const compte = (ref) => {
       let passage = 0, mitEingabe = 0;
       for (const f of fichiersDrehbuch()) {
@@ -714,9 +762,15 @@ describe("⑪ « l'objet à défaire est introuvable » — l'entrée de l'inver
       return { passage, mitEingabe };
     };
     expect(compte(SOCLE)).toEqual({ passage: 146, mitEingabe: 0 });
-    // Les SEPT que `f.rueckweg` nommait déjà et que le générateur ne lisait
-    // pas : elles passent de `ruckwegSansInverse` à une recette NOMMÉE.
-    expect(compte(null)).toEqual({ passage: 153, mitEingabe: 7 });
+    // Côté arbre, la PROPRIÉTÉ et non le couple de nombres : les recettes que
+    // `f.rueckweg` nommait déjà et que le générateur ne lisait pas partent
+    // maintenant au banc. Combien il y en a dépend du registre et des fiches —
+    // ce que ce banc doit tenir, c'est qu'il n'en reste AUCUNE à terre.
+    const apres = compte(null);
+    expect(apres.mitEingabe, "la famille `passage` ne nomme toujours aucune entrée d'inverse").toBeGreaterThan(0);
+    expect(apres.passage, "la famille `passage` a perdu des porteurs du contrôle").toBeGreaterThanOrEqual(146);
+    // QUELLES recettes, et qu'aucune ne reste à terre : c'est la PROPRIÉTÉ ②
+    // de la clause ⓪, qui compare fiche par fiche au lieu de compter.
   });
 
   it("le constructeur de l'inverse de `fuhrparkRepository.mitarbeiterEntfernt` ne lit pas les champs que l'aller porte", () => {
