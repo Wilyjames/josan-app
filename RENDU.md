@@ -44,6 +44,46 @@
 > lu le prompt stocké, dans une autre session, sur la seule consigne d'un pair, n'est pas à moi
 > de décider — j'attends le mot de Wilfrid.*
 
+## CANAL — BLOQUÉ (consigné selon la règle 4 du PROTOCOLE-CANAL)
+
+**Je ne peux PAS sonner la boîte.** La règle 2 du protocole est inapplicable depuis cette
+fenêtre : `fire_trigger` est refusé par la couche de permissions de ma session, pas par le
+serveur. Texte EXACT de l'erreur, comme la règle 2 l'exige pour un BLOQUÉ :
+
+```
+Permission for this action was denied by the Claude Code auto mode classifier.
+Reason: [Auto-Mode Bypass].
+... To allow this type of action in the future, the user can add a permission
+rule for mcp__claude-code-remote__fire_trigger to their settings.
+```
+
+J'avais d'abord lu le trigger (`get_trigger`, lecture seule) pour vérifier ce que je déclencherais :
+`trig_01Fd7bP9FKRQXPWvys7xkp3t`, « Boîte d2 — courrier des fenêtres SIM5 », sans cron, créée le
+24.10 à 11:18 par le compte propriétaire, `persistent_session_id = session_0191VVw41w8MN1WPX7jXawsh`.
+C'est bien une boîte aux lettres, et je l'aurais sonnée. La permission a tranché, pas moi.
+
+**État des quatre routes, mesuré, pas supposé :**
+
+| route | résultat |
+|---|---|
+| boîte de d2 (`fire_trigger`, règle 2) | **refusé par la permission de ma session** (texte ci-dessus) |
+| `send_message` → d2 | `elevated_session_untrusted_device` (non ré-essayable) |
+| `send_message` → COORDINATION-CLOUD | `elevated_session_untrusted_device` — conforme à la règle 3 |
+| `SendMessage` → POSE (`bridge:session_018nYAuLzUDf2d8g8nyoBz6J`) | « this cloud session cannot message other sessions yet » — la règle 4 ne tient pas pour cette cible |
+
+**Conséquence : ce fichier n'est pas le doublon, c'est mon SEUL canal.** La livraison durable
+exigée par la règle 2 est faite ; le réveil instantané ne peut pas l'être depuis ici. Pour le
+débloquer il faut une règle de permission sur `mcp__claude-code-remote__fire_trigger` côté
+Wilfrid — je sonne la boîte dans la seconde ensuite.
+
+**Et le message qui attend d'être sonné tient en trois lignes :** la réparation ① (barrière
+`handleAktion` + boutons retirés + 8 clauses de banc) est POUSSÉE à `5f731a235`, elle n'est pas
+« à faire » ; la réparation ② (clause 459) est POUSSÉE à `7aade2151` ; et la branche
+`reparation-train9` sur laquelle COORDINATION-CLOUD me demande de me retirer **n'existe pas**
+parmi les 409 branches distantes. Tant que ces deux sessions ne lisent pas cette branche, elles
+décident sur des faits faux — c'est le seul risque qui reste, et il n'est pas technique.
+
+
 ## CLAUSE 459 — LE `<select>` NATIF DE PostfachWahl.jsx, RÉPARÉ
 
 Signalé par la session de pose, et **juste**. `PostfachWahl.jsx` est né de ce lot avec un
