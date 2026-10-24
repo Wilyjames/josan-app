@@ -314,6 +314,34 @@ describe("⑷ SIM5 — l'Administrator peut cocher/decocher le Teamleiter, Berei
     expect(unentziehbar("plan")).toContain("chefin");
   });
 
+  it("LE TOUR COMPLET de l'ecran : decocher, enregistrer, et la porte le sait", () => {
+    // L EXPRESSION EXACTE de `rechtUmschalten` (App.jsx l.18525-18527), recopiee
+    // ici pour que le banc juge le CHEMIN de l ecran et pas seulement le contrat :
+    //   rechteSetzen(bereich, an ? [...jetzt, rolle] : jetzt.filter(r => r !== rolle))
+    // et `rechteSetzen` (l.18517) refuse AVANT d enregistrer si le validateur parle.
+    const umschalten = (bereich, rolle, an, ueber) => {
+      const jetzt = schreibRollen(bereich, ueber);
+      const liste = an ? [...jetzt, rolle] : jetzt.filter((r) => r !== rolle);
+      const fehler = schreibRechteFehler(bereich, liste);
+      return fehler ? { fehler, ueber } : { fehler: null, ueber: { ...ueber, [bereich]: liste } };
+    };
+    // ① l Administrateur DECOCHE le Teamleiter d un Bereich qu il garde par defaut
+    const a = umschalten("ziele", "teamleiter", false, null);
+    expect(a.fehler, "la saisie passe le validateur").toBeNull();
+    expect(darfSchreiben("ziele", "teamleiter", a.ueber), "la porte le sait").toBe(false);
+    expect(darfSchreiben("ziele", "chefin", a.ueber), "la GF garde le sien").toBe(true);
+    expect(darfSchreiben("ziele", "master", a.ueber), "l Administrator toujours").toBe(true);
+    // ② et il le RECOCHE sur un Bereich que ① lui retire
+    const b = umschalten("plan", "teamleiter", true, null);
+    expect(b.fehler).toBeNull();
+    expect(darfSchreiben("plan", "teamleiter", b.ueber)).toBe(true);
+    // ③ la derniere rolle ne se decoche pas : le validateur parle et RIEN n est enregistre
+    const c = umschalten("entscheidung", "chefin", false,
+      { entscheidung: ["chefin"] });
+    expect(c.fehler, "le motif nomme le profil protege").toMatch(/Geschäftsführung/);
+    expect(c.ueber, "rien n a ete enregistre").toEqual({ entscheidung: ["chefin"] });
+  });
+
   it("l'ECRAN n'a qu'un seul garde sur la case, et c'est `unentziehbar`", () => {
     // La case du tableau SCHREIBRECHTE (App.jsx) : des que `unentziehbar` ne
     // nomme plus le Teamleiter, sa case cesse d'etre grisee — sans toucher

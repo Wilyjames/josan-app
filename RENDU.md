@@ -266,19 +266,34 @@ insérée les aurait toutes décalées »). `torwache.js` l.68-93 : **intouché*
 
 ### Le banc — rouge d'abord
 
-Nouveau : **`src/__tests__/sim5-teamleiter-nur-lesen.test.js`** (360 l., 33 cas).
+Nouveau : **`src/__tests__/sim5-teamleiter-nur-lesen.test.js`** (31 cas).
 
 | Étape | Commit | Code nu | Résultat |
 |---|---|---|---|
 | **ROUGE** (banc seul, `roles.js` intact) | `d34c6c04` | **1** | 14 rouges / 19 verts (33) |
-| **VERT** (après ①②③) | `21a10c0c` | **0** | **33 verts / 33** |
+| **VERT** (après ①②③) | `21a10c0c` | **0** | 30 verts / 30 |
+| **VERT** (après ① A bis — les trois rendus) | `8812d76e` | **0** | 30 verts / 30 |
+| **VERT** (+ le tour complet de l'écran) | `HEAD` | **0** | **31 verts / 31** |
 
 Les cinq clauses : ⑴ écriture refusée dans l'Einsatztabelle et les huit autres
 Bereiche non-siens, **avec le motif de refus de la maison** (`torWache`) · ⑵ la
 lecture reste ouverte partout (`DISPO_ALLOW` épinglé vue par vue) · ⑶ Lohn : ni
-lecture ni écriture · ⑷ la case TEAMLEITER sort du grisé · ⑸ garde-fou : la matrice
-des quatorze autres profils, **écrite à la main** et non lue d'un fichier généré — un
-garde-fou qui se régénère suivrait la faute qu'il doit attraper.
+lecture ni écriture, **et le flux structurel du Wortlaut 222 qui reste** · ⑷ la case
+TEAMLEITER sort du grisé, **avec le tour complet de l'écran** (décocher → le
+validateur accepte → la porte le sait ; recocher → il le retrouve ; la dernière rôle
+→ le motif parle et rien n'est enregistré) · ⑸ garde-fou : la matrice des quatorze
+autres profils, **écrite à la main** et non lue d'un fichier généré — un garde-fou
+qui se régénère suivrait la faute qu'il doit attraper.
+
+Le banc ⑷ recopie **l'expression exacte** de `rechtUmschalten` (App.jsx
+l.18525-18527) et de `rechteSetzen` (l.18517), comme le banc S59 le fait pour sa
+prop : il juge ainsi **le chemin de l'écran**, pas seulement le contrat de la lib.
+
+**`eslint`** sur les fichiers touchés : **code nu 0**. **Aucun texte neuf** → aucun
+bloc i18n à poser (l'en-tête de l'écran dit déjà « der Administrator bleibt immer
+dabei » et « Die letzte Rolle lässt sich nicht abwählen », les deux restent vrais).
+Aucun `font-weight:900`, aucune couleur en dur : ce lot ne touche pas une ligne de
+style.
 
 ## LES CONSÉQUENCES RAPPORTÉES — pas choisies, et à toi de trancher
 
