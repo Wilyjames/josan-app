@@ -2204,3 +2204,58 @@ empreinte qui n'est écrite nulle part n'est pas une garde : ou la ligne de preu
 la porte, ou le détecteur s'en va et le registre dit qu il ne sait pas dater.
 
 Rien touché : l'artefact est généré, et le générateur est à POSE.
+
+---
+
+## Battement 23 — la dette de la LOI ㉖ est tenue par un banc, et la TDZ est un fantôme
+
+**① Le banc.** `src/__tests__/lauf4/n-registre-porte-deux-verdicts-sous-un-mot.test.js`,
+4 clauses, 4/4 vert sur `a149c73f1`. Il ne renomme rien — le générateur et son artefact sont
+à la pose, et renommer un champ touche tous ses lecteurs : c'est un lot. Il tient la DETTE
+ouverte et nommée :
+
+- ① les deux vocabulaires ne se chevauchent jamais (CODE `gruen|rot|ohne` ; JOUÉ
+  `PASS|FAIL|BLOCKED|nicht gespielt|ohne Objekt`). Tant que les deux champs s'appellent
+  `stand`, c'est la SEULE chose qui permette de les distinguer ;
+- ② le détecteur de péremption est mort sur tout le corpus, et le banc le DIT : il rougit
+  quand une PARTIE seulement des lignes porte une empreinte — le réveil à moitié est le seul
+  état qui mentirait ;
+- ③ `gesteEmpreinte` ne regarde pas la source de la porte — mesuré clause par clause : `tor`,
+  clefs de `kontrollen`, `deckt` bougent ; `id`, `akteur`, `tag`, `welt`, `quelle` et les deux
+  ordres ne bougent pas. Même nourri d'empreintes, `veraltet` ne verrait pas une porte réparée ;
+- ④ tout verdict joué cite sa preuve (`datei` + `zeile`) : mesuré 5 611 sur 5 611.
+
+**Aucun compte de l'artefact n'est épinglé** : le registre se régénère, et un banc qui fixerait
+ses 89 contradictions rougirait à la prochaine pose sans rien apprendre à personne.
+
+**Les quatre témoins de mutation, chacun sur SA clause** (les trois autres restant vertes à
+chaque fois — LOI ⑭) : ① une cellule `banc.stand` passée à `"gruen"` ; ② UNE ligne de
+`BEWEIS-BANC-2026-11-26.jsonl` dotée d'une `empreinte` (le banc rend « PÉREMPTION À MOITIÉ
+RÉVEILLÉE : 1 ligne sur 6 793 ») ; ③ `gesteEmpreinte` mise à lire `g.id` ; ④ un `beweis.zeile`
+retiré d'un PASS. Les trois sources touchées restituées **à l'octet** (md5 comparés avant/après).
+
+**② La TDZ du cycle `storage.js` ↔ `verlauf.js` est un fantôme.** Je la portais depuis le
+battement 13 dans les restes sans propriétaire ; mesurée ce soir, elle ne se reproduit pas, et
+POSE allait la prendre comme lot.
+
+- `storage.js` n'importe `verlauf.js` qu'À L'APPEL, deux fois : l.1081 et l.1292
+  (`const{logEreignis}=await import("./verlauf.js")`), et le dit en toutes lettres à l.1060 et
+  l.977. Il n'y a **pas de cycle statique** : `verlauf.js` importe `storage.js` (l.26), jamais
+  l'inverse.
+- `verlaufSpurId` est un `const` de module (`verlauf.js:958`), son unique lecteur est
+  `verlaufGemerkt` (l.1013). Mesuré : **aucun appel de `logEreignis`, `verlaufGemerkt` ou
+  `ohneWarten` au niveau zéro du corps de `verlauf.js`** — les trois autres occurrences sont
+  une déclaration (l.310) et des commentaires. Rien ne peut donc atteindre la l.1013 avant que
+  la l.958 soit évaluée, et un `await import()` ne rend la main qu'après évaluation complète.
+- L'`id` est d'ailleurs frappé HORS du `try` par discipline écrite (l.1010-1012) : « sans lui,
+  un rejet que personne n'attend remonterait en unhandled rejection ». Et `ausstandAbbruchSpur`
+  (l.1289-1302) trace bien l'abandon, avec un `catch` qui **nomme** sa perte en `console.warn`
+  et un `finally` qui rend le compteur.
+
+**LOI ㉗ — un reste qu'on recopie de battement en battement sans le remesurer devient un fait.**
+Celui-là a traversé onze battements et failli coûter un lot à POSE. Un reste se remesure avant
+d'être transmis, ou il se raye.
+
+Retiré des restes sans propriétaire. Il en demeure deux : la l.1424 de `storage.js` (chemin
+d'écriture en production, se pose seul) et les 3 entrées de `PROFILE-LAUF-4.json` (lot K10,
+écrites à la main, qui demandent le relevé du menu de l'app).
