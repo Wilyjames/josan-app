@@ -224,8 +224,18 @@ export function namenZuordnen(week, mitarbeiter) {
 //    · PLUSIEURS fiches proches → rien n'est deviné : le nom reste écrit tel
 //      quel et la liste le nomme (`offen`).
 //  `week` est DÉPLIÉE et modifiée. Rend { neueFiches, verknuepft, offen }.
+//
+//  24.10.2026 · KW 44, ordre de Wilfrid : « N'ajoute pas de nouveaux
+//  mitarbeiter dans la liste... ça doit rester à 86... la liste des
+//  mitarbeiter c'est manuellement qu'on ajoute... si les infos manquent tu
+//  laisses mais n'invente rien. » `anlegen: false` coupe donc la SEULE
+//  branche qui crée : un nom sans aucune fiche proche reste écrit tel que le
+//  classeur le porte et part en `offen`, à trancher par un humain. Le
+//  rattachement à une fiche EXISTANTE (nom incomplet, une seule fiche
+//  proche) ne change pas : c'est le « tu zuordnen au nom à quoi ça fait
+//  allusion dans l'app » du même ordre.
 // ============================================================
-export function alleNamenAufloesen(week, mitarbeiter, idGeber) {
+export function alleNamenAufloesen(week, mitarbeiter, idGeber, { anlegen = true } = {}) {
   const probe = JSON.parse(JSON.stringify(week));
   const bericht = namenZuordnen(probe, mitarbeiter);
   const neueFiches = [], verknuepft = [], offen = [];
@@ -244,7 +254,7 @@ export function alleNamenAufloesen(week, mitarbeiter, idGeber) {
     if (n.art === "unbekannt" && n.kandidaten.length === 1 && fichesNachText.get(n.kandidaten[0])) {
       const m = fichesNachText.get(n.kandidaten[0]);
       ziel.set(norm(n.roh), m); verknuepft.push({ roh: n.roh, nach: t(m.name), maId: m.id, zellen: n.zellen });
-    } else if (n.art === "unbekannt" && n.kandidaten.length === 0) {
+    } else if (n.art === "unbekannt" && n.kandidaten.length === 0 && anlegen) {
       const f = { id: idGeber(), name: t(n.roh).replace(/\s*,\s*/g, " ").replace(/\s+/g, " "), start: "", tel: "", email: "" };
       ziel.set(norm(n.roh), f); neueFiches.push(f);
     } else if (n.art === "unbekannt" || n.art === "mehrdeutig") offen.push(n);

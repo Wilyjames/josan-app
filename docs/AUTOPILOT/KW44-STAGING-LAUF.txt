@@ -1,0 +1,207 @@
+argv : --welt=staging --montag=26.10 --klassor=C:\Users\wilfr\Downloads\Einsatzplanung Dispo 2026 (9).xlsx --anwenden
+
+MONDE « staging » : semaine 26.10-01.11.26 (NEUVE : absente de plan:index et des tables) remplacée par l'onglet « 26.10.26-01.11.26 »
+  classeur : C:\Users\wilfr\Downloads\Einsatzplanung Dispo 2026 (9).xlsx, enregistré le 2026-10-24T10:08:30.091Z
+  lecture  : {"gelesen":1295,"zugeordnet":924,"vorgeschlagen":191,"unbekannt":10,"struktur":367,"ohneZiel":4,"duplikate":65}
+  fiches mitarbeiter du monde : 125 — l'outil n'en crée AUCUNE, la liste reste à 125
+  avant    : 0 Kästen, 0 Schichten, 0 affectations, 0 matériels
+  après    : 18 Kästen, 64 Schichten, 153 affectations, 46 matériels
+  Baustellen après : ( FSG ) Mannheim Bf · (FSG) ESTW Kaiseslautern · Ansbach · Balingen · Bf Bad Friedrichshall · Bhf.Kitzingen · Butzbach-Langgöns · FFM · Kaiserslautern · Karlsruhe West · Lohr Am Main · Ludwigsburg · Main KORIDOR · Regensburg (Kib) · Schwäbisch Gmünd
+
+  NOMS TRANCHÉS par Wilfrid (42 cases) :
+    · Kasten 2, jour 4, gemeldet : « Tchouami Brice » → « Brice Tchouami Yaho »
+    · Kasten 2, jour 4, abgerechnet : « Tchouami Brice » → « Brice Tchouami Yaho »
+    · Kasten 4, jour 3, gemeldet : « Tchouami Brice » → « Brice Tchouami Yaho »
+    · Kasten 4, jour 3, abgerechnet : « Tchouami Brice » → « Brice Tchouami Yaho »
+    · Kasten 5, jour 4, gemeldet : « Demeuni Prado Dimitri » → « Dimitri Deumeni »
+    · Kasten 5, jour 4, abgerechnet : « Demeuni Prado Dimitri » → « Dimitri Deumeni »
+    · Kasten 8, jour 2, gemeldet : « Tchouami Brice » → « Brice Tchouami Yaho »
+    · Kasten 8, jour 2, abgerechnet : « Tchouami Brice » → « Brice Tchouami Yaho »
+    · Kasten 8, jour 3, gemeldet : « Tchouami Brice » → « Brice Tchouami Yaho »
+    · Kasten 8, jour 3, abgerechnet : « Tchouami Brice » → « Brice Tchouami Yaho »
+    · Kasten 10, jour 0, gemeldet : « Tchouami Brice » → « Brice Tchouami Yaho »
+    · Kasten 10, jour 0, abgerechnet : « Tchouami Brice » → « Brice Tchouami Yaho »
+    · Kasten 12, jour 0, gemeldet : « Mbatchou Boris » → « Boris Kevin Mbatchou Tchenko »
+    · Kasten 12, jour 0, abgerechnet : « Mbatchou Boris » → « Boris Kevin Mbatchou Tchenko »
+    · Kasten 12, jour 1, gemeldet : « Mbatchou Boris » → « Boris Kevin Mbatchou Tchenko »
+    · Kasten 12, jour 1, abgerechnet : « Mbatchou Boris » → « Boris Kevin Mbatchou Tchenko »
+    · Kasten 12, jour 2, gemeldet : « Mbatchou Boris » → « Boris Kevin Mbatchou Tchenko »
+    · Kasten 12, jour 2, abgerechnet : « Mbatchou Boris » → « Boris Kevin Mbatchou Tchenko »
+    · Kasten 12, jour 3, gemeldet : « Mbatchou Boris » → « Boris Kevin Mbatchou Tchenko »
+    · Kasten 12, jour 3, abgerechnet : « Mbatchou Boris » → « Boris Kevin Mbatchou Tchenko »
+    · Kasten 16, jour 0, gemeldet : « Keitchoum Lutrin » → « Lutrin Keitchoum Nzouabet »
+    · Kasten 16, jour 0, abgerechnet : « Keitchoum Lutrin » → « Lutrin Keitchoum Nzouabet »
+    · Kasten 16, jour 1, gemeldet : « Keitchoum Lutrin » → « Lutrin Keitchoum Nzouabet »
+    · Kasten 16, jour 1, abgerechnet : « Keitchoum Lutrin » → « Lutrin Keitchoum Nzouabet »
+    · Kasten 16, jour 2, gemeldet : « Keitchoum Lutrin » → « Lutrin Keitchoum Nzouabet »
+    · Kasten 16, jour 2, abgerechnet : « Keitchoum Lutrin » → « Lutrin Keitchoum Nzouabet »
+    · Kasten 16, jour 3, gemeldet : « Keitchoum Lutrin » → « Lutrin Keitchoum Nzouabet »
+    · Kasten 16, jour 3, abgerechnet : « Keitchoum Lutrin » → « Lutrin Keitchoum Nzouabet »
+    · Kasten 17, jour 4, gemeldet : « Evrey Vaneck Nya » → « Vaneck Evrey Nya Mendjiadeu »
+    · Kasten 17, jour 4, abgerechnet : « Evrey Vaneck Nya » → « Vaneck Evrey Nya Mendjiadeu »
+    · Kasten 17, jour 4, gemeldet : « Hononore Nzoupet » → « Honnore Nzoupet Kaptuemen »
+    · Kasten 17, jour 4, abgerechnet : « Hononore Nzoupet » → « Honnore Nzoupet Kaptuemen »
+    · Kasten 17, jour 6, gemeldet : « Evrey Vaneck Nya » → « Vaneck Evrey Nya Mendjiadeu »
+    · Kasten 17, jour 6, abgerechnet : « Evrey Vaneck Nya » → « Vaneck Evrey Nya Mendjiadeu »
+    · Kasten 17, jour 0, gemeldet : « Hononore Nzoupet » → « Honnore Nzoupet Kaptuemen »
+    · Kasten 17, jour 0, abgerechnet : « Hononore Nzoupet » → « Honnore Nzoupet Kaptuemen »
+    · Kasten 17, jour 1, gemeldet : « Hononore Nzoupet » → « Honnore Nzoupet Kaptuemen »
+    · Kasten 17, jour 1, abgerechnet : « Hononore Nzoupet » → « Honnore Nzoupet Kaptuemen »
+    · Kasten 17, jour 3, gemeldet : « Hononore Nzoupet » → « Honnore Nzoupet Kaptuemen »
+    · Kasten 17, jour 3, abgerechnet : « Hononore Nzoupet » → « Honnore Nzoupet Kaptuemen »
+    · Kasten 17, jour 6, gemeldet : « Hononore Nzoupet » → « Honnore Nzoupet Kaptuemen »
+    · Kasten 17, jour 6, abgerechnet : « Hononore Nzoupet » → « Honnore Nzoupet Kaptuemen »
+
+  NOMS RATTACHÉS À LEUR FICHE (6 égaux, 4 réordonnés, 20 déjà tranchés) :
+    · gleich            « Marc Aurel Tatchim Kamgne » → « Marc Aurel Tatchim Kamgne » (ehyhwmg) × 2
+    · gleich            « Medard Keitchoum Nyanda » → « Medard Keitchoum Nyanda » (30jddqo) × 4
+    · gleich            « Alain Pierre Nguemnang » → « Alain Pierre Nguemnang » (140ojim) × 4
+    · gleich            « Behzad Khairi » → « Behzad Khairi » (rfzv380) × 14
+    · gleich            « Bashar Alsaleh » → « Bashar Alsaleh » (fj6w9cf) × 8
+    · gleich            « Yasar Yaman » → « Yasar Yaman » (aahv4o9) × 10
+    · umgestellt        « Diffo Eya´ane Lili Nidelle » → « Lili Nidelle Diffo Eya´ane » (8t200u3) × 10
+    · umgestellt        « Reza, Ansari » → « Reza Ansari » (aeow4tn) × 14
+    · umgestellt        « Artem, Zuentin » → « Artem Zuentin » (vlcaboo) × 8
+    · umgestellt        « Rudolf Danton, Sihombing » → « Rudolf Danton Sihombing » (8ivt43g) × 12
+    · schon-entschieden « Thierry Kaka Yaffo » → « Thierry Kaka Yaffo » (6qhcyu1) × 4
+    · schon-entschieden « Tobie Franck Manga Ndi » → « Tobie Franck Manga Ndi » (2526ols) × 14
+    · schon-entschieden « Yannick Fongang Ngomo » → « Yannick Fongang Ngomo » (nqloo5c) × 6
+    · schon-entschieden « Brice Tchouami Yaho » → « Brice Tchouami Yaho » (eci14so) × 10
+    · schon-entschieden « Georgios Karavasileiadis » → « Georgios Karavasileiadis » (98ss1vn) × 10
+    · schon-entschieden « Dimitri Deumeni » → « Dimitri Deumeni » (0pufre4) × 2
+    · schon-entschieden « Artem Zuentin » → « Artem Zuentin » (vlcaboo) × 2
+    · schon-entschieden « Yves Fabrice Ngassom Tchokouassi » → « Yves Fabrice Ngassom Tchokouassi » (it7tc2b) × 2
+    · schon-entschieden « Hayreddin Öztürk Diyarbakis » → « Hayreddin Öztürk Diyarbakis » (41w0opi) × 10
+    · schon-entschieden « Yvan Teddy Noumsi Kamgne » → « Yvan Teddy Noumsi Kamgne » (rz5e6z8) × 14
+    · schon-entschieden « Yves Mendoza Nganwoua Nanwa » → « Yves Mendoza Nganwoua Nanwa » (q816fyv) × 12
+    · schon-entschieden « Hodr Khodr » → « Hodr Khodr » (rfnaqk4) × 10
+    · schon-entschieden « Antoine Tchatchueng Kamdem » → « Antoine Tchatchueng Kamdem » (zrbt6ub) × 8
+    · schon-entschieden « Boris Kevin Mbatchou Tchenko » → « Boris Kevin Mbatchou Tchenko » (e1ht2ha) × 8
+    · schon-entschieden « Epraim Okbai » → « Epraim Okbai » (dz2uffp) × 12
+    · schon-entschieden « Lutrin Keitchoum Nzouabet » → « Lutrin Keitchoum Nzouabet » (ijjn63x) × 8
+    · schon-entschieden « Vaneck Evrey Nya Mendjiadeu » → « Vaneck Evrey Nya Mendjiadeu » (nvpvdq7) × 4
+    · schon-entschieden « Honnore Nzoupet Kaptuemen » → « Honnore Nzoupet Kaptuemen » (honnore-nzoupet-kaptuemen) × 10
+    · schon-entschieden « Patrick Simo Tamo » → « Patrick Simo Tamo » (n3yvpit) × 4
+    · schon-entschieden « Simon Ngosso Ntoumba » → « Simon Ngosso Ntoumba » (msaut1q) × 8
+
+  NOMS INCOMPLETS RELIÉS À LEUR SEULE FICHE PROCHE (15) :
+    · « Yaffo Thierry » → « Thierry Kaka Yaffo » (6qhcyu1) × 4
+    · « Franck Manga Ndi » → « Tobie Franck Manga Ndi » (2526ols) × 14
+    · « Foko Yannick » → « Yannick Fongang Ngomo » (nqloo5c) × 2
+    · « Juri Karavasileiadis Georgios » → « Georgios Karavasileiadis » (98ss1vn) × 10
+    · « Yannick Fongang » → « Yannick Fongang Ngomo » (nqloo5c) × 4
+    · « Artem Zuntin » → « Artem Zuentin » (vlcaboo) × 2
+    · « Ngassom Yves Fabrice » → « Yves Fabrice Ngassom Tchokouassi » (it7tc2b) × 2
+    · « Hayreddin Öztürk » → « Hayreddin Öztürk Diyarbakis » (41w0opi) × 10
+    · « Teddy Noumsi » → « Yvan Teddy Noumsi Kamgne » (rz5e6z8) × 14
+    · « Yves Mendoza » → « Yves Mendoza Nganwoua Nanwa » (q816fyv) × 12
+    · « Khodr Khodr » → « Hodr Khodr » (rfnaqk4) × 10
+    · « Antoine Kamdem » → « Antoine Tchatchueng Kamdem » (zrbt6ub) × 8
+    · « Ephraim Okbai » → « Epraim Okbai » (dz2uffp) × 12
+    · « Patrick fandio » → « Patrick Simo Tamo » (n3yvpit) × 4
+    · « Simon Ntoumba » → « Simon Ngosso Ntoumba » (msaut1q) × 8
+
+  NOMS SANS FICHE, écrits tels que le classeur les porte, à trancher par Wilfrid — AUCUNE fiche créée (9) :
+    ! unbekannt  « Tchapda Lafortune » × 8   aucune fiche proche
+    ! unbekannt  « Franck Nami » × 2   fiches proches : Franck-Victor Nami Tatchou (8dt4x12) ; Job Franck Njanwouo Ndjampou (qbo36s9) ; Tobie Franck Manga Ndi (2526ols)
+    ! unbekannt  « Nabil Laamimach » × 2   aucune fiche proche
+    ! unbekannt  « Emmanuele Waffo » × 4   aucune fiche proche
+    ! unbekannt  « Kein Bestellung » × 6   aucune fiche proche
+    ! unbekannt  « Noute Michel » × 8   aucune fiche proche
+    ! unbekannt  « Dylan Rühl » × 14   aucune fiche proche
+    ! unbekannt  « Pat fandio » × 4   aucune fiche proche
+    ! unbekannt  « Blend Lushaku » × 8   aucune fiche proche
+
+  MATÉRIEL RATTACHÉ AU LAGER (37 lignes) :
+    · 14× « Erdungsgarnitur » → « Erdungsgarnitur » (std-erdungsgarnitur, name)
+    · 10× « El6 Tafel » → « EL6 Signal » (std-el6-signal, schluessel)
+    · 12× « Sh2 Scheiben » → « SH2 Scheibe » (std-sh2-scheibe, schluessel)
+    · 1× « Sh2 scheiben » → « SH2 Scheibe » (std-sh2-scheibe, schluessel)
+  MATÉRIEL LAISSÉ TEL QUEL, à trancher par Wilfrid (9 lignes) :
+    ! 7× « FA » — candidats : FA Normal ; FA Magnet ; FA Weiche
+    ! 2× « Erdungsgarniture + 2 Seilen » — aucun article proche
+
+  sid gardés : 0 ; ambigus (sid neuf) : 0
+  Schichten qui DISPARAISSENT (0) :
+  Schichten qui ARRIVENT (64) :
+    + 5|butzbach-langgöns|a791657|22:00-05:00
+    + 3|bf bad friedrichshall|a649170|19:00-06:00
+    + 4|schwäbisch gmünd|a653184|ab08h00
+    + 0|ludwigsburg|a610024|06:00-14:30
+    + 1|ludwigsburg|a610024|06:00-14:30
+    + 2|ludwigsburg|a610024|06:00-14:30
+    + 3|ludwigsburg|a610024|06:00-14:30
+    + 4|ludwigsburg|a610024|06:00-14:30
+    + 5|ludwigsburg|a610024|20:00-04:30
+    + 3|ansbach|a787579|ab08:50-17:00
+    + 4|ffm|a782963|21:00-05:00
+    + 0|ludwigsburg|a610024|22:00-06:30
+    + 1|ludwigsburg|a610024|22:00-06:30
+    + 2|ludwigsburg|a610024|22:00-06:30
+    + 3|ludwigsburg|a610024|22:00-06:30
+    + 4|ludwigsburg|a610024|22:00-06:30
+    + 5|ludwigsburg|a610024|14:00-22:30
+    + 2|bhf.kitzingen|a586040|08:00-17:00
+    + 2|bhf.kitzingen|a586040|08:00-17:00
+    + 3|bhf.kitzingen|a586040|08:00-16:00
+    + 3|bhf.kitzingen|a586040|08:00-17:00
+    + 0|balingen|a844484|ab09h00
+    + 1|balingen|a844484|ab09h00
+    + 2|balingen|a844484|ab09h00
+    + 3|balingen|a844484|ab09h00
+    + 4|balingen|a844484|ab09h00
+    + 0|( fsg ) mannheim bf|a837635|21:00-05:00
+    + 1|( fsg ) mannheim bf|a837635|21:00-05:00
+    + 2|( fsg ) mannheim bf|a837635|21:00-05:00
+    + 3|( fsg ) mannheim bf|a837635|21:00-05:00
+    + 4|( fsg ) mannheim bf|a837635|21:00-05:00
+    + 5|( fsg ) mannheim bf|a837635|21:00-05:00
+    + 6|( fsg ) mannheim bf|a837635|21:00-05:00
+    + 5|regensburg (kib)||22:00-06:30
+    + 0|lohr am main|a639419|07:00-17:45
+    + 1|lohr am main|a639419|07:00-17:45
+    + 2|lohr am main|a639419|07:00-17:45
+    + 3|lohr am main|a639419|07:00-17:45
+    + 5|karlsruhe west|a661084|22:00-06:30
+    + 6|karlsruhe west|a661084|06:00-15h:30
+    + 0|kaiserslautern|a748651|07:00-18:00
+    + 1|kaiserslautern|a748651|07:00-18:00
+    + 2|kaiserslautern|a748651|07:00-18:00
+    + 3|kaiserslautern|a748651|07:00-18:00
+    + 0|main koridor||06:00-18:00
+    + 1|main koridor||06:00-18:00
+    + 2|main koridor||06:00-18:00
+    + 3|main koridor||06:00-18:00
+    + 4|main koridor||06:00-18:00
+    + 5|main koridor||06:00-18:00
+    + 6|main koridor||06:00-18:00
+    + 0|main koridor||18:00-06:00
+    + 1|main koridor||18:00-06:00
+    + 2|main koridor||18:00-06:00
+    + 3|main koridor||18:00-06:00
+    + 4|main koridor||18:00-06:00
+    + 5|main koridor||18:00-06:00
+    + 6|main koridor||18:00-06:00
+    + 0|(fsg) estw kaiseslautern||20:00-05:00
+    + 1|(fsg) estw kaiseslautern||20:00-05:00
+    + 2|(fsg) estw kaiseslautern||20:00-05:00
+    + 3|(fsg) estw kaiseslautern||20:00-05:00
+    + 4|(fsg) estw kaiseslautern||20:00-05:00
+    + 6|(fsg) estw kaiseslautern||20:00-05:00
+  ABSENCE lue (montrée, jamais écrite dans le plan) : Urlaub: Fahad Ahmad - Von 20.10.2026 bis 04.11.2026
+  ABSENCE lue (montrée, jamais écrite dans le plan) : Urlaub: Mustafa Al-Baroodi - Von 19.10.2026 bis 30.10.2026
+  ABSENCE lue (montrée, jamais écrite dans le plan) : Urlaub: Tachum Fotso  Leolin  - Von 26.10.2026 bis 18.11.2026
+  ABSENCE lue (montrée, jamais écrite dans le plan) : Urlaub: Saad Mohammed   - Von 18.10.2026 bis 31.10.2026
+  sauvegarde fichier : C:\Users\wilfr\AppData\Local\Temp\josan-kw44\docs\AUTOPILOT\KW44-SAUVEGARDE-staging-2026-10-24T10-39-42-672Z.json
+  AUCUNE cloche ne part de cette écriture ; l'envoi aux Mitarbeiter reste le bouton « Plan an alle senden » de l'Einsatzleiter.
+
+Photo backup:woche-ersetzen:2026-10-24T10-39-42-672Z écrite ET relue.
+  · tables : 26.10-01.11.26 écrite par plan_woche_schreiben (version 1)
+  · plan:week:26.10-01.11.26 créée (copie KV de l'état du serveur)
+  · plan:index : « 26.10-01.11.26 » ajouté à sa place chronologique
+  · trace posée au Verlauf
+  relu au serveur : 18 Kästen, 64 Schichten, 153 affectations, 46 matériels
+  fiches mitarbeiter après : 125 (inchangé, l'outil n'y touche pas)
+
+Fait. Rapport : C:\Users\wilfr\AppData\Local\Temp\josan-kw44\docs\AUTOPILOT\KW44-ERSETZT-staging-2026-10-24T10-39-42-672Z.json
+Retour possible : node scripts/dispo/woche-ersetzen-tabellen.mjs --welt=staging --wiederherstellen=2026-10-24T10-39-42-672Z --anwenden

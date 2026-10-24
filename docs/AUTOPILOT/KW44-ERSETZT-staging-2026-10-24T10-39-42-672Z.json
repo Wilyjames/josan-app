@@ -1,0 +1,1282 @@
+{
+  "am": "2026-10-24T10:39:46.689Z",
+  "welt": "staging",
+  "tag": "26.10-01.11.26",
+  "photo": "backup:woche-ersetzen:2026-10-24T10-39-42-672Z",
+  "vorher": {
+    "kaesten": 0,
+    "schichten": 0,
+    "personen": 0,
+    "material": 0,
+    "zellenMitId": 0,
+    "baustellen": []
+  },
+  "nachher": {
+    "kaesten": 18,
+    "schichten": 64,
+    "personen": 153,
+    "material": 46,
+    "zellenMitId": 124,
+    "baustellen": [
+      "( FSG ) Mannheim Bf",
+      "(FSG) ESTW Kaiseslautern",
+      "Ansbach",
+      "Balingen",
+      "Bf Bad Friedrichshall",
+      "Bhf.Kitzingen",
+      "Butzbach-Langgöns",
+      "FFM",
+      "Kaiserslautern",
+      "Karlsruhe West",
+      "Lohr Am Main",
+      "Ludwigsburg",
+      "Main KORIDOR",
+      "Regensburg (Kib)",
+      "Schwäbisch Gmünd"
+    ]
+  },
+  "kontrolle": {
+    "kaesten": 18,
+    "schichten": 64,
+    "personen": 153,
+    "material": 46,
+    "zellenMitId": 124,
+    "baustellen": [
+      "( FSG ) Mannheim Bf",
+      "(FSG) ESTW Kaiseslautern",
+      "Ansbach",
+      "Balingen",
+      "Bf Bad Friedrichshall",
+      "Bhf.Kitzingen",
+      "Butzbach-Langgöns",
+      "FFM",
+      "Kaiserslautern",
+      "Karlsruhe West",
+      "Lohr Am Main",
+      "Ludwigsburg",
+      "Main KORIDOR",
+      "Regensburg (Kib)",
+      "Schwäbisch Gmünd"
+    ]
+  },
+  "entschieden": [
+    {
+      "bi": 2,
+      "pi": 1,
+      "d": 4,
+      "feld": "gemeldet",
+      "von": "Tchouami Brice",
+      "nach": "Brice Tchouami Yaho"
+    },
+    {
+      "bi": 2,
+      "pi": 1,
+      "d": 4,
+      "feld": "abgerechnet",
+      "von": "Tchouami Brice",
+      "nach": "Brice Tchouami Yaho"
+    },
+    {
+      "bi": 4,
+      "pi": 1,
+      "d": 3,
+      "feld": "gemeldet",
+      "von": "Tchouami Brice",
+      "nach": "Brice Tchouami Yaho"
+    },
+    {
+      "bi": 4,
+      "pi": 1,
+      "d": 3,
+      "feld": "abgerechnet",
+      "von": "Tchouami Brice",
+      "nach": "Brice Tchouami Yaho"
+    },
+    {
+      "bi": 5,
+      "pi": 0,
+      "d": 4,
+      "feld": "gemeldet",
+      "von": "Demeuni Prado Dimitri",
+      "nach": "Dimitri Deumeni"
+    },
+    {
+      "bi": 5,
+      "pi": 0,
+      "d": 4,
+      "feld": "abgerechnet",
+      "von": "Demeuni Prado Dimitri",
+      "nach": "Dimitri Deumeni"
+    },
+    {
+      "bi": 8,
+      "pi": 1,
+      "d": 2,
+      "feld": "gemeldet",
+      "von": "Tchouami Brice",
+      "nach": "Brice Tchouami Yaho"
+    },
+    {
+      "bi": 8,
+      "pi": 1,
+      "d": 2,
+      "feld": "abgerechnet",
+      "von": "Tchouami Brice",
+      "nach": "Brice Tchouami Yaho"
+    },
+    {
+      "bi": 8,
+      "pi": 1,
+      "d": 3,
+      "feld": "gemeldet",
+      "von": "Tchouami Brice",
+      "nach": "Brice Tchouami Yaho"
+    },
+    {
+      "bi": 8,
+      "pi": 1,
+      "d": 3,
+      "feld": "abgerechnet",
+      "von": "Tchouami Brice",
+      "nach": "Brice Tchouami Yaho"
+    },
+    {
+      "bi": 10,
+      "pi": 4,
+      "d": 0,
+      "feld": "gemeldet",
+      "von": "Tchouami Brice",
+      "nach": "Brice Tchouami Yaho"
+    },
+    {
+      "bi": 10,
+      "pi": 4,
+      "d": 0,
+      "feld": "abgerechnet",
+      "von": "Tchouami Brice",
+      "nach": "Brice Tchouami Yaho"
+    },
+    {
+      "bi": 12,
+      "pi": 2,
+      "d": 0,
+      "feld": "gemeldet",
+      "von": "Mbatchou Boris",
+      "nach": "Boris Kevin Mbatchou Tchenko"
+    },
+    {
+      "bi": 12,
+      "pi": 2,
+      "d": 0,
+      "feld": "abgerechnet",
+      "von": "Mbatchou Boris",
+      "nach": "Boris Kevin Mbatchou Tchenko"
+    },
+    {
+      "bi": 12,
+      "pi": 2,
+      "d": 1,
+      "feld": "gemeldet",
+      "von": "Mbatchou Boris",
+      "nach": "Boris Kevin Mbatchou Tchenko"
+    },
+    {
+      "bi": 12,
+      "pi": 2,
+      "d": 1,
+      "feld": "abgerechnet",
+      "von": "Mbatchou Boris",
+      "nach": "Boris Kevin Mbatchou Tchenko"
+    },
+    {
+      "bi": 12,
+      "pi": 2,
+      "d": 2,
+      "feld": "gemeldet",
+      "von": "Mbatchou Boris",
+      "nach": "Boris Kevin Mbatchou Tchenko"
+    },
+    {
+      "bi": 12,
+      "pi": 2,
+      "d": 2,
+      "feld": "abgerechnet",
+      "von": "Mbatchou Boris",
+      "nach": "Boris Kevin Mbatchou Tchenko"
+    },
+    {
+      "bi": 12,
+      "pi": 2,
+      "d": 3,
+      "feld": "gemeldet",
+      "von": "Mbatchou Boris",
+      "nach": "Boris Kevin Mbatchou Tchenko"
+    },
+    {
+      "bi": 12,
+      "pi": 2,
+      "d": 3,
+      "feld": "abgerechnet",
+      "von": "Mbatchou Boris",
+      "nach": "Boris Kevin Mbatchou Tchenko"
+    },
+    {
+      "bi": 16,
+      "pi": 0,
+      "d": 0,
+      "feld": "gemeldet",
+      "von": "Keitchoum Lutrin",
+      "nach": "Lutrin Keitchoum Nzouabet"
+    },
+    {
+      "bi": 16,
+      "pi": 0,
+      "d": 0,
+      "feld": "abgerechnet",
+      "von": "Keitchoum Lutrin",
+      "nach": "Lutrin Keitchoum Nzouabet"
+    },
+    {
+      "bi": 16,
+      "pi": 0,
+      "d": 1,
+      "feld": "gemeldet",
+      "von": "Keitchoum Lutrin",
+      "nach": "Lutrin Keitchoum Nzouabet"
+    },
+    {
+      "bi": 16,
+      "pi": 0,
+      "d": 1,
+      "feld": "abgerechnet",
+      "von": "Keitchoum Lutrin",
+      "nach": "Lutrin Keitchoum Nzouabet"
+    },
+    {
+      "bi": 16,
+      "pi": 0,
+      "d": 2,
+      "feld": "gemeldet",
+      "von": "Keitchoum Lutrin",
+      "nach": "Lutrin Keitchoum Nzouabet"
+    },
+    {
+      "bi": 16,
+      "pi": 0,
+      "d": 2,
+      "feld": "abgerechnet",
+      "von": "Keitchoum Lutrin",
+      "nach": "Lutrin Keitchoum Nzouabet"
+    },
+    {
+      "bi": 16,
+      "pi": 0,
+      "d": 3,
+      "feld": "gemeldet",
+      "von": "Keitchoum Lutrin",
+      "nach": "Lutrin Keitchoum Nzouabet"
+    },
+    {
+      "bi": 16,
+      "pi": 0,
+      "d": 3,
+      "feld": "abgerechnet",
+      "von": "Keitchoum Lutrin",
+      "nach": "Lutrin Keitchoum Nzouabet"
+    },
+    {
+      "bi": 17,
+      "pi": 0,
+      "d": 4,
+      "feld": "gemeldet",
+      "von": "Evrey Vaneck Nya",
+      "nach": "Vaneck Evrey Nya Mendjiadeu"
+    },
+    {
+      "bi": 17,
+      "pi": 0,
+      "d": 4,
+      "feld": "abgerechnet",
+      "von": "Evrey Vaneck Nya",
+      "nach": "Vaneck Evrey Nya Mendjiadeu"
+    },
+    {
+      "bi": 17,
+      "pi": 1,
+      "d": 4,
+      "feld": "gemeldet",
+      "von": "Hononore Nzoupet",
+      "nach": "Honnore Nzoupet Kaptuemen"
+    },
+    {
+      "bi": 17,
+      "pi": 1,
+      "d": 4,
+      "feld": "abgerechnet",
+      "von": "Hononore Nzoupet",
+      "nach": "Honnore Nzoupet Kaptuemen"
+    },
+    {
+      "bi": 17,
+      "pi": 1,
+      "d": 6,
+      "feld": "gemeldet",
+      "von": "Evrey Vaneck Nya",
+      "nach": "Vaneck Evrey Nya Mendjiadeu"
+    },
+    {
+      "bi": 17,
+      "pi": 1,
+      "d": 6,
+      "feld": "abgerechnet",
+      "von": "Evrey Vaneck Nya",
+      "nach": "Vaneck Evrey Nya Mendjiadeu"
+    },
+    {
+      "bi": 17,
+      "pi": 3,
+      "d": 0,
+      "feld": "gemeldet",
+      "von": "Hononore Nzoupet",
+      "nach": "Honnore Nzoupet Kaptuemen"
+    },
+    {
+      "bi": 17,
+      "pi": 3,
+      "d": 0,
+      "feld": "abgerechnet",
+      "von": "Hononore Nzoupet",
+      "nach": "Honnore Nzoupet Kaptuemen"
+    },
+    {
+      "bi": 17,
+      "pi": 3,
+      "d": 1,
+      "feld": "gemeldet",
+      "von": "Hononore Nzoupet",
+      "nach": "Honnore Nzoupet Kaptuemen"
+    },
+    {
+      "bi": 17,
+      "pi": 3,
+      "d": 1,
+      "feld": "abgerechnet",
+      "von": "Hononore Nzoupet",
+      "nach": "Honnore Nzoupet Kaptuemen"
+    },
+    {
+      "bi": 17,
+      "pi": 3,
+      "d": 3,
+      "feld": "gemeldet",
+      "von": "Hononore Nzoupet",
+      "nach": "Honnore Nzoupet Kaptuemen"
+    },
+    {
+      "bi": 17,
+      "pi": 3,
+      "d": 3,
+      "feld": "abgerechnet",
+      "von": "Hononore Nzoupet",
+      "nach": "Honnore Nzoupet Kaptuemen"
+    },
+    {
+      "bi": 17,
+      "pi": 3,
+      "d": 6,
+      "feld": "gemeldet",
+      "von": "Hononore Nzoupet",
+      "nach": "Honnore Nzoupet Kaptuemen"
+    },
+    {
+      "bi": 17,
+      "pi": 3,
+      "d": 6,
+      "feld": "abgerechnet",
+      "von": "Hononore Nzoupet",
+      "nach": "Honnore Nzoupet Kaptuemen"
+    }
+  ],
+  "namen": [
+    {
+      "roh": "Marc Aurel Tatchim Kamgne",
+      "art": "gleich",
+      "nach": "Marc Aurel Tatchim Kamgne",
+      "maId": "ehyhwmg",
+      "zellen": 2,
+      "kandidaten": []
+    },
+    {
+      "roh": "Medard Keitchoum Nyanda",
+      "art": "gleich",
+      "nach": "Medard Keitchoum Nyanda",
+      "maId": "30jddqo",
+      "zellen": 4,
+      "kandidaten": []
+    },
+    {
+      "roh": "Thierry Kaka Yaffo",
+      "art": "schon-entschieden",
+      "nach": "Thierry Kaka Yaffo",
+      "maId": "6qhcyu1",
+      "zellen": 4,
+      "kandidaten": []
+    },
+    {
+      "roh": "Alain Pierre Nguemnang",
+      "art": "gleich",
+      "nach": "Alain Pierre Nguemnang",
+      "maId": "140ojim",
+      "zellen": 4,
+      "kandidaten": []
+    },
+    {
+      "roh": "Tobie Franck Manga Ndi",
+      "art": "schon-entschieden",
+      "nach": "Tobie Franck Manga Ndi",
+      "maId": "2526ols",
+      "zellen": 14,
+      "kandidaten": []
+    },
+    {
+      "roh": "Tchapda Lafortune",
+      "art": "unbekannt",
+      "nach": "Tchapda Lafortune",
+      "maId": "",
+      "zellen": 8,
+      "kandidaten": []
+    },
+    {
+      "roh": "Yannick Fongang Ngomo",
+      "art": "schon-entschieden",
+      "nach": "Yannick Fongang Ngomo",
+      "maId": "nqloo5c",
+      "zellen": 6,
+      "kandidaten": []
+    },
+    {
+      "roh": "Franck Nami",
+      "art": "unbekannt",
+      "nach": "Franck Nami",
+      "maId": "",
+      "zellen": 2,
+      "kandidaten": [
+        "Franck-Victor Nami Tatchou (8dt4x12)",
+        "Job Franck Njanwouo Ndjampou (qbo36s9)",
+        "Tobie Franck Manga Ndi (2526ols)"
+      ]
+    },
+    {
+      "roh": "Brice Tchouami Yaho",
+      "art": "schon-entschieden",
+      "nach": "Brice Tchouami Yaho",
+      "maId": "eci14so",
+      "zellen": 10,
+      "kandidaten": []
+    },
+    {
+      "roh": "Diffo Eya´ane Lili Nidelle",
+      "art": "umgestellt",
+      "nach": "Lili Nidelle Diffo Eya´ane",
+      "maId": "8t200u3",
+      "zellen": 10,
+      "kandidaten": []
+    },
+    {
+      "roh": "Georgios Karavasileiadis",
+      "art": "schon-entschieden",
+      "nach": "Georgios Karavasileiadis",
+      "maId": "98ss1vn",
+      "zellen": 10,
+      "kandidaten": []
+    },
+    {
+      "roh": "Reza, Ansari",
+      "art": "umgestellt",
+      "nach": "Reza Ansari",
+      "maId": "aeow4tn",
+      "zellen": 14,
+      "kandidaten": []
+    },
+    {
+      "roh": "Dimitri Deumeni",
+      "art": "schon-entschieden",
+      "nach": "Dimitri Deumeni",
+      "maId": "0pufre4",
+      "zellen": 2,
+      "kandidaten": []
+    },
+    {
+      "roh": "Artem, Zuentin",
+      "art": "umgestellt",
+      "nach": "Artem Zuentin",
+      "maId": "vlcaboo",
+      "zellen": 8,
+      "kandidaten": []
+    },
+    {
+      "roh": "Artem Zuentin",
+      "art": "schon-entschieden",
+      "nach": "Artem Zuentin",
+      "maId": "vlcaboo",
+      "zellen": 2,
+      "kandidaten": []
+    },
+    {
+      "roh": "Nabil Laamimach",
+      "art": "unbekannt",
+      "nach": "Nabil Laamimach",
+      "maId": "",
+      "zellen": 2,
+      "kandidaten": []
+    },
+    {
+      "roh": "Yves Fabrice Ngassom Tchokouassi",
+      "art": "schon-entschieden",
+      "nach": "Yves Fabrice Ngassom Tchokouassi",
+      "maId": "it7tc2b",
+      "zellen": 2,
+      "kandidaten": []
+    },
+    {
+      "roh": "Hayreddin Öztürk Diyarbakis",
+      "art": "schon-entschieden",
+      "nach": "Hayreddin Öztürk Diyarbakis",
+      "maId": "41w0opi",
+      "zellen": 10,
+      "kandidaten": []
+    },
+    {
+      "roh": "Yvan Teddy Noumsi Kamgne",
+      "art": "schon-entschieden",
+      "nach": "Yvan Teddy Noumsi Kamgne",
+      "maId": "rz5e6z8",
+      "zellen": 14,
+      "kandidaten": []
+    },
+    {
+      "roh": "Yves Mendoza Nganwoua Nanwa",
+      "art": "schon-entschieden",
+      "nach": "Yves Mendoza Nganwoua Nanwa",
+      "maId": "q816fyv",
+      "zellen": 12,
+      "kandidaten": []
+    },
+    {
+      "roh": "Emmanuele Waffo",
+      "art": "unbekannt",
+      "nach": "Emmanuele Waffo",
+      "maId": "",
+      "zellen": 4,
+      "kandidaten": []
+    },
+    {
+      "roh": "Hodr Khodr",
+      "art": "schon-entschieden",
+      "nach": "Hodr Khodr",
+      "maId": "rfnaqk4",
+      "zellen": 10,
+      "kandidaten": []
+    },
+    {
+      "roh": "Behzad Khairi",
+      "art": "gleich",
+      "nach": "Behzad Khairi",
+      "maId": "rfzv380",
+      "zellen": 14,
+      "kandidaten": []
+    },
+    {
+      "roh": "Kein Bestellung",
+      "art": "unbekannt",
+      "nach": "Kein Bestellung",
+      "maId": "",
+      "zellen": 6,
+      "kandidaten": []
+    },
+    {
+      "roh": "Antoine Tchatchueng Kamdem",
+      "art": "schon-entschieden",
+      "nach": "Antoine Tchatchueng Kamdem",
+      "maId": "zrbt6ub",
+      "zellen": 8,
+      "kandidaten": []
+    },
+    {
+      "roh": "Boris Kevin Mbatchou Tchenko",
+      "art": "schon-entschieden",
+      "nach": "Boris Kevin Mbatchou Tchenko",
+      "maId": "e1ht2ha",
+      "zellen": 8,
+      "kandidaten": []
+    },
+    {
+      "roh": "Noute Michel",
+      "art": "unbekannt",
+      "nach": "Noute Michel",
+      "maId": "",
+      "zellen": 8,
+      "kandidaten": []
+    },
+    {
+      "roh": "Epraim Okbai",
+      "art": "schon-entschieden",
+      "nach": "Epraim Okbai",
+      "maId": "dz2uffp",
+      "zellen": 12,
+      "kandidaten": []
+    },
+    {
+      "roh": "Rudolf Danton, Sihombing",
+      "art": "umgestellt",
+      "nach": "Rudolf Danton Sihombing",
+      "maId": "8ivt43g",
+      "zellen": 12,
+      "kandidaten": []
+    },
+    {
+      "roh": "Bashar Alsaleh",
+      "art": "gleich",
+      "nach": "Bashar Alsaleh",
+      "maId": "fj6w9cf",
+      "zellen": 8,
+      "kandidaten": []
+    },
+    {
+      "roh": "Lutrin Keitchoum Nzouabet",
+      "art": "schon-entschieden",
+      "nach": "Lutrin Keitchoum Nzouabet",
+      "maId": "ijjn63x",
+      "zellen": 8,
+      "kandidaten": []
+    },
+    {
+      "roh": "Dylan Rühl",
+      "art": "unbekannt",
+      "nach": "Dylan Rühl",
+      "maId": "",
+      "zellen": 14,
+      "kandidaten": []
+    },
+    {
+      "roh": "Vaneck Evrey Nya Mendjiadeu",
+      "art": "schon-entschieden",
+      "nach": "Vaneck Evrey Nya Mendjiadeu",
+      "maId": "nvpvdq7",
+      "zellen": 4,
+      "kandidaten": []
+    },
+    {
+      "roh": "Yasar Yaman",
+      "art": "gleich",
+      "nach": "Yasar Yaman",
+      "maId": "aahv4o9",
+      "zellen": 10,
+      "kandidaten": []
+    },
+    {
+      "roh": "Honnore Nzoupet Kaptuemen",
+      "art": "schon-entschieden",
+      "nach": "Honnore Nzoupet Kaptuemen",
+      "maId": "honnore-nzoupet-kaptuemen",
+      "zellen": 10,
+      "kandidaten": []
+    },
+    {
+      "roh": "Patrick Simo Tamo",
+      "art": "schon-entschieden",
+      "nach": "Patrick Simo Tamo",
+      "maId": "n3yvpit",
+      "zellen": 4,
+      "kandidaten": []
+    },
+    {
+      "roh": "Pat fandio",
+      "art": "unbekannt",
+      "nach": "Pat fandio",
+      "maId": "",
+      "zellen": 4,
+      "kandidaten": []
+    },
+    {
+      "roh": "Blend Lushaku",
+      "art": "unbekannt",
+      "nach": "Blend Lushaku",
+      "maId": "",
+      "zellen": 8,
+      "kandidaten": []
+    },
+    {
+      "roh": "Simon Ngosso Ntoumba",
+      "art": "schon-entschieden",
+      "nach": "Simon Ngosso Ntoumba",
+      "maId": "msaut1q",
+      "zellen": 8,
+      "kandidaten": []
+    }
+  ],
+  "verknuepft": [
+    {
+      "roh": "Yaffo Thierry",
+      "nach": "Thierry Kaka Yaffo",
+      "maId": "6qhcyu1",
+      "zellen": 4
+    },
+    {
+      "roh": "Franck Manga Ndi",
+      "nach": "Tobie Franck Manga Ndi",
+      "maId": "2526ols",
+      "zellen": 14
+    },
+    {
+      "roh": "Foko Yannick",
+      "nach": "Yannick Fongang Ngomo",
+      "maId": "nqloo5c",
+      "zellen": 2
+    },
+    {
+      "roh": "Juri Karavasileiadis Georgios",
+      "nach": "Georgios Karavasileiadis",
+      "maId": "98ss1vn",
+      "zellen": 10
+    },
+    {
+      "roh": "Yannick Fongang",
+      "nach": "Yannick Fongang Ngomo",
+      "maId": "nqloo5c",
+      "zellen": 4
+    },
+    {
+      "roh": "Artem Zuntin",
+      "nach": "Artem Zuentin",
+      "maId": "vlcaboo",
+      "zellen": 2
+    },
+    {
+      "roh": "Ngassom Yves Fabrice",
+      "nach": "Yves Fabrice Ngassom Tchokouassi",
+      "maId": "it7tc2b",
+      "zellen": 2
+    },
+    {
+      "roh": "Hayreddin Öztürk",
+      "nach": "Hayreddin Öztürk Diyarbakis",
+      "maId": "41w0opi",
+      "zellen": 10
+    },
+    {
+      "roh": "Teddy Noumsi",
+      "nach": "Yvan Teddy Noumsi Kamgne",
+      "maId": "rz5e6z8",
+      "zellen": 14
+    },
+    {
+      "roh": "Yves Mendoza",
+      "nach": "Yves Mendoza Nganwoua Nanwa",
+      "maId": "q816fyv",
+      "zellen": 12
+    },
+    {
+      "roh": "Khodr Khodr",
+      "nach": "Hodr Khodr",
+      "maId": "rfnaqk4",
+      "zellen": 10
+    },
+    {
+      "roh": "Antoine Kamdem",
+      "nach": "Antoine Tchatchueng Kamdem",
+      "maId": "zrbt6ub",
+      "zellen": 8
+    },
+    {
+      "roh": "Ephraim Okbai",
+      "nach": "Epraim Okbai",
+      "maId": "dz2uffp",
+      "zellen": 12
+    },
+    {
+      "roh": "Patrick fandio",
+      "nach": "Patrick Simo Tamo",
+      "maId": "n3yvpit",
+      "zellen": 4
+    },
+    {
+      "roh": "Simon Ntoumba",
+      "nach": "Simon Ngosso Ntoumba",
+      "maId": "msaut1q",
+      "zellen": 8
+    }
+  ],
+  "offen": [
+    {
+      "roh": "Tchapda Lafortune",
+      "art": "unbekannt",
+      "nach": "Tchapda Lafortune",
+      "maId": "",
+      "zellen": 8,
+      "kandidaten": []
+    },
+    {
+      "roh": "Franck Nami",
+      "art": "unbekannt",
+      "nach": "Franck Nami",
+      "maId": "",
+      "zellen": 2,
+      "kandidaten": [
+        "Franck-Victor Nami Tatchou (8dt4x12)",
+        "Job Franck Njanwouo Ndjampou (qbo36s9)",
+        "Tobie Franck Manga Ndi (2526ols)"
+      ]
+    },
+    {
+      "roh": "Nabil Laamimach",
+      "art": "unbekannt",
+      "nach": "Nabil Laamimach",
+      "maId": "",
+      "zellen": 2,
+      "kandidaten": []
+    },
+    {
+      "roh": "Emmanuele Waffo",
+      "art": "unbekannt",
+      "nach": "Emmanuele Waffo",
+      "maId": "",
+      "zellen": 4,
+      "kandidaten": []
+    },
+    {
+      "roh": "Kein Bestellung",
+      "art": "unbekannt",
+      "nach": "Kein Bestellung",
+      "maId": "",
+      "zellen": 6,
+      "kandidaten": []
+    },
+    {
+      "roh": "Noute Michel",
+      "art": "unbekannt",
+      "nach": "Noute Michel",
+      "maId": "",
+      "zellen": 8,
+      "kandidaten": []
+    },
+    {
+      "roh": "Dylan Rühl",
+      "art": "unbekannt",
+      "nach": "Dylan Rühl",
+      "maId": "",
+      "zellen": 14,
+      "kandidaten": []
+    },
+    {
+      "roh": "Pat fandio",
+      "art": "unbekannt",
+      "nach": "Pat fandio",
+      "maId": "",
+      "zellen": 4,
+      "kandidaten": []
+    },
+    {
+      "roh": "Blend Lushaku",
+      "art": "unbekannt",
+      "nach": "Blend Lushaku",
+      "maId": "",
+      "zellen": 8,
+      "kandidaten": []
+    }
+  ],
+  "matZu": [
+    {
+      "von": "Erdungsgarnitur",
+      "nach": "Erdungsgarnitur",
+      "artikelId": "std-erdungsgarnitur",
+      "weg": "name"
+    },
+    {
+      "von": "Erdungsgarnitur",
+      "nach": "Erdungsgarnitur",
+      "artikelId": "std-erdungsgarnitur",
+      "weg": "name"
+    },
+    {
+      "von": "Erdungsgarnitur",
+      "nach": "Erdungsgarnitur",
+      "artikelId": "std-erdungsgarnitur",
+      "weg": "name"
+    },
+    {
+      "von": "Erdungsgarnitur",
+      "nach": "Erdungsgarnitur",
+      "artikelId": "std-erdungsgarnitur",
+      "weg": "name"
+    },
+    {
+      "von": "Erdungsgarnitur",
+      "nach": "Erdungsgarnitur",
+      "artikelId": "std-erdungsgarnitur",
+      "weg": "name"
+    },
+    {
+      "von": "Erdungsgarnitur",
+      "nach": "Erdungsgarnitur",
+      "artikelId": "std-erdungsgarnitur",
+      "weg": "name"
+    },
+    {
+      "von": "Erdungsgarnitur",
+      "nach": "Erdungsgarnitur",
+      "artikelId": "std-erdungsgarnitur",
+      "weg": "name"
+    },
+    {
+      "von": "El6 Tafel",
+      "nach": "EL6 Signal",
+      "artikelId": "std-el6-signal",
+      "weg": "schluessel"
+    },
+    {
+      "von": "El6 Tafel",
+      "nach": "EL6 Signal",
+      "artikelId": "std-el6-signal",
+      "weg": "schluessel"
+    },
+    {
+      "von": "El6 Tafel",
+      "nach": "EL6 Signal",
+      "artikelId": "std-el6-signal",
+      "weg": "schluessel"
+    },
+    {
+      "von": "El6 Tafel",
+      "nach": "EL6 Signal",
+      "artikelId": "std-el6-signal",
+      "weg": "schluessel"
+    },
+    {
+      "von": "El6 Tafel",
+      "nach": "EL6 Signal",
+      "artikelId": "std-el6-signal",
+      "weg": "schluessel"
+    },
+    {
+      "von": "Sh2 Scheiben",
+      "nach": "SH2 Scheibe",
+      "artikelId": "std-sh2-scheibe",
+      "weg": "schluessel"
+    },
+    {
+      "von": "Sh2 Scheiben",
+      "nach": "SH2 Scheibe",
+      "artikelId": "std-sh2-scheibe",
+      "weg": "schluessel"
+    },
+    {
+      "von": "Sh2 Scheiben",
+      "nach": "SH2 Scheibe",
+      "artikelId": "std-sh2-scheibe",
+      "weg": "schluessel"
+    },
+    {
+      "von": "Sh2 Scheiben",
+      "nach": "SH2 Scheibe",
+      "artikelId": "std-sh2-scheibe",
+      "weg": "schluessel"
+    },
+    {
+      "von": "Sh2 Scheiben",
+      "nach": "SH2 Scheibe",
+      "artikelId": "std-sh2-scheibe",
+      "weg": "schluessel"
+    },
+    {
+      "von": "Erdungsgarnitur",
+      "nach": "Erdungsgarnitur",
+      "artikelId": "std-erdungsgarnitur",
+      "weg": "name"
+    },
+    {
+      "von": "Sh2 scheiben",
+      "nach": "SH2 Scheibe",
+      "artikelId": "std-sh2-scheibe",
+      "weg": "schluessel"
+    },
+    {
+      "von": "Erdungsgarnitur",
+      "nach": "Erdungsgarnitur",
+      "artikelId": "std-erdungsgarnitur",
+      "weg": "name"
+    },
+    {
+      "von": "Erdungsgarnitur",
+      "nach": "Erdungsgarnitur",
+      "artikelId": "std-erdungsgarnitur",
+      "weg": "name"
+    },
+    {
+      "von": "Erdungsgarnitur",
+      "nach": "Erdungsgarnitur",
+      "artikelId": "std-erdungsgarnitur",
+      "weg": "name"
+    },
+    {
+      "von": "Erdungsgarnitur",
+      "nach": "Erdungsgarnitur",
+      "artikelId": "std-erdungsgarnitur",
+      "weg": "name"
+    },
+    {
+      "von": "El6 Tafel",
+      "nach": "EL6 Signal",
+      "artikelId": "std-el6-signal",
+      "weg": "schluessel"
+    },
+    {
+      "von": "El6 Tafel",
+      "nach": "EL6 Signal",
+      "artikelId": "std-el6-signal",
+      "weg": "schluessel"
+    },
+    {
+      "von": "El6 Tafel",
+      "nach": "EL6 Signal",
+      "artikelId": "std-el6-signal",
+      "weg": "schluessel"
+    },
+    {
+      "von": "El6 Tafel",
+      "nach": "EL6 Signal",
+      "artikelId": "std-el6-signal",
+      "weg": "schluessel"
+    },
+    {
+      "von": "Sh2 Scheiben",
+      "nach": "SH2 Scheibe",
+      "artikelId": "std-sh2-scheibe",
+      "weg": "schluessel"
+    },
+    {
+      "von": "Sh2 Scheiben",
+      "nach": "SH2 Scheibe",
+      "artikelId": "std-sh2-scheibe",
+      "weg": "schluessel"
+    },
+    {
+      "von": "Sh2 Scheiben",
+      "nach": "SH2 Scheibe",
+      "artikelId": "std-sh2-scheibe",
+      "weg": "schluessel"
+    },
+    {
+      "von": "Sh2 Scheiben",
+      "nach": "SH2 Scheibe",
+      "artikelId": "std-sh2-scheibe",
+      "weg": "schluessel"
+    },
+    {
+      "von": "Erdungsgarnitur",
+      "nach": "Erdungsgarnitur",
+      "artikelId": "std-erdungsgarnitur",
+      "weg": "name"
+    },
+    {
+      "von": "El6 Tafel",
+      "nach": "EL6 Signal",
+      "artikelId": "std-el6-signal",
+      "weg": "schluessel"
+    },
+    {
+      "von": "Sh2 Scheiben",
+      "nach": "SH2 Scheibe",
+      "artikelId": "std-sh2-scheibe",
+      "weg": "schluessel"
+    },
+    {
+      "von": "Erdungsgarnitur",
+      "nach": "Erdungsgarnitur",
+      "artikelId": "std-erdungsgarnitur",
+      "weg": "name"
+    },
+    {
+      "von": "Sh2 Scheiben",
+      "nach": "SH2 Scheibe",
+      "artikelId": "std-sh2-scheibe",
+      "weg": "schluessel"
+    },
+    {
+      "von": "Sh2 Scheiben",
+      "nach": "SH2 Scheibe",
+      "artikelId": "std-sh2-scheibe",
+      "weg": "schluessel"
+    }
+  ],
+  "matOffen": [
+    {
+      "name": "FA",
+      "kandidaten": [
+        "FA Normal",
+        "FA Magnet",
+        "FA Weiche"
+      ]
+    },
+    {
+      "name": "FA",
+      "kandidaten": [
+        "FA Normal",
+        "FA Magnet",
+        "FA Weiche"
+      ]
+    },
+    {
+      "name": "FA",
+      "kandidaten": [
+        "FA Normal",
+        "FA Magnet",
+        "FA Weiche"
+      ]
+    },
+    {
+      "name": "FA",
+      "kandidaten": [
+        "FA Normal",
+        "FA Magnet",
+        "FA Weiche"
+      ]
+    },
+    {
+      "name": "FA",
+      "kandidaten": [
+        "FA Normal",
+        "FA Magnet",
+        "FA Weiche"
+      ]
+    },
+    {
+      "name": "FA",
+      "kandidaten": [
+        "FA Normal",
+        "FA Magnet",
+        "FA Weiche"
+      ]
+    },
+    {
+      "name": "FA",
+      "kandidaten": [
+        "FA Normal",
+        "FA Magnet",
+        "FA Weiche"
+      ]
+    },
+    {
+      "name": "Erdungsgarniture + 2 Seilen",
+      "kandidaten": []
+    },
+    {
+      "name": "Erdungsgarniture + 2 Seilen",
+      "kandidaten": []
+    }
+  ],
+  "sids": {
+    "behalten": [],
+    "mehrdeutig": []
+  },
+  "vergleich": {
+    "weg": [],
+    "neu": [
+      "5|butzbach-langgöns|a791657|22:00-05:00",
+      "3|bf bad friedrichshall|a649170|19:00-06:00",
+      "4|schwäbisch gmünd|a653184|ab08h00",
+      "0|ludwigsburg|a610024|06:00-14:30",
+      "1|ludwigsburg|a610024|06:00-14:30",
+      "2|ludwigsburg|a610024|06:00-14:30",
+      "3|ludwigsburg|a610024|06:00-14:30",
+      "4|ludwigsburg|a610024|06:00-14:30",
+      "5|ludwigsburg|a610024|20:00-04:30",
+      "3|ansbach|a787579|ab08:50-17:00",
+      "4|ffm|a782963|21:00-05:00",
+      "0|ludwigsburg|a610024|22:00-06:30",
+      "1|ludwigsburg|a610024|22:00-06:30",
+      "2|ludwigsburg|a610024|22:00-06:30",
+      "3|ludwigsburg|a610024|22:00-06:30",
+      "4|ludwigsburg|a610024|22:00-06:30",
+      "5|ludwigsburg|a610024|14:00-22:30",
+      "2|bhf.kitzingen|a586040|08:00-17:00",
+      "2|bhf.kitzingen|a586040|08:00-17:00",
+      "3|bhf.kitzingen|a586040|08:00-16:00",
+      "3|bhf.kitzingen|a586040|08:00-17:00",
+      "0|balingen|a844484|ab09h00",
+      "1|balingen|a844484|ab09h00",
+      "2|balingen|a844484|ab09h00",
+      "3|balingen|a844484|ab09h00",
+      "4|balingen|a844484|ab09h00",
+      "0|( fsg ) mannheim bf|a837635|21:00-05:00",
+      "1|( fsg ) mannheim bf|a837635|21:00-05:00",
+      "2|( fsg ) mannheim bf|a837635|21:00-05:00",
+      "3|( fsg ) mannheim bf|a837635|21:00-05:00",
+      "4|( fsg ) mannheim bf|a837635|21:00-05:00",
+      "5|( fsg ) mannheim bf|a837635|21:00-05:00",
+      "6|( fsg ) mannheim bf|a837635|21:00-05:00",
+      "5|regensburg (kib)||22:00-06:30",
+      "0|lohr am main|a639419|07:00-17:45",
+      "1|lohr am main|a639419|07:00-17:45",
+      "2|lohr am main|a639419|07:00-17:45",
+      "3|lohr am main|a639419|07:00-17:45",
+      "5|karlsruhe west|a661084|22:00-06:30",
+      "6|karlsruhe west|a661084|06:00-15h:30",
+      "0|kaiserslautern|a748651|07:00-18:00",
+      "1|kaiserslautern|a748651|07:00-18:00",
+      "2|kaiserslautern|a748651|07:00-18:00",
+      "3|kaiserslautern|a748651|07:00-18:00",
+      "0|main koridor||06:00-18:00",
+      "1|main koridor||06:00-18:00",
+      "2|main koridor||06:00-18:00",
+      "3|main koridor||06:00-18:00",
+      "4|main koridor||06:00-18:00",
+      "5|main koridor||06:00-18:00",
+      "6|main koridor||06:00-18:00",
+      "0|main koridor||18:00-06:00",
+      "1|main koridor||18:00-06:00",
+      "2|main koridor||18:00-06:00",
+      "3|main koridor||18:00-06:00",
+      "4|main koridor||18:00-06:00",
+      "5|main koridor||18:00-06:00",
+      "6|main koridor||18:00-06:00",
+      "0|(fsg) estw kaiseslautern||20:00-05:00",
+      "1|(fsg) estw kaiseslautern||20:00-05:00",
+      "2|(fsg) estw kaiseslautern||20:00-05:00",
+      "3|(fsg) estw kaiseslautern||20:00-05:00",
+      "4|(fsg) estw kaiseslautern||20:00-05:00",
+      "6|(fsg) estw kaiseslautern||20:00-05:00"
+    ]
+  },
+  "absenzen": [
+    {
+      "name": "Urlaub: Fahad Ahmad - Von",
+      "von": "2026-10-20",
+      "bis": "2026-10-20",
+      "grund": "bis 04.11.2026",
+      "roh": "Urlaub: Fahad Ahmad - Von 20.10.2026 bis 04.11.2026"
+    },
+    {
+      "name": "Urlaub: Mustafa Al-Baroodi - Von",
+      "von": "2026-10-19",
+      "bis": "2026-10-19",
+      "grund": "bis 30.10.2026",
+      "roh": "Urlaub: Mustafa Al-Baroodi - Von 19.10.2026 bis 30.10.2026"
+    },
+    {
+      "name": "Urlaub: Tachum Fotso Leolin - Von",
+      "von": "2026-10-26",
+      "bis": "2026-10-26",
+      "grund": "bis 18.11.2026",
+      "roh": "Urlaub: Tachum Fotso  Leolin  - Von 26.10.2026 bis 18.11.2026"
+    },
+    {
+      "name": "Urlaub: Saad Mohammed - Von",
+      "von": "2026-10-18",
+      "bis": "2026-10-18",
+      "grund": "bis 31.10.2026",
+      "roh": "Urlaub: Saad Mohammed   - Von 18.10.2026 bis 31.10.2026"
+    }
+  ],
+  "rueckweg": "node scripts/dispo/woche-ersetzen-tabellen.mjs --welt=staging --wiederherstellen=2026-10-24T10-39-42-672Z --anwenden"
+}
