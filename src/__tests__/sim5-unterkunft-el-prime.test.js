@@ -200,20 +200,58 @@ describe("SIM5 · t9 — l'Einsatzleiter coche l'Unterkunft, et son cocher prime
     expect((quelle.match(/bedarfFreigegeben\(/g) || []).length, "une seule lecture de la Freigabe dans la règle").toBe(2);
   });
 
-  it("③ le ROUGE n'apparaît que pour « coché mais pas logé » ; vert et ambre restent visibles", async () => {
+  it("③ AUCUN état DÉRIVÉ ne peint le plan ; vert et ambre, qui viennent d'un lit RÉEL, restent visibles", async () => {
     const ep = await prime();
     expect(ep, "elPrime.js manque").not.toBe(null);
     const { ukPlanStufe } = ep;
     const vue = (arg, uh = null) => ukPlanAnzeige(ukPlanStufe(arg), uh);
 
-    // LE SEUL ROUGE : le droit existe, et pas de lit.
+    // ─────────────────────────────────────────────────────────────────────
+    //  RE-VISÉE DU 24.10.2026 — LE COCHER NE PEINT PLUS LE PLAN.
+    //
+    //  Cette clause exigeait une puce ROUGE pour « coché mais pas logé »
+    //  (`fehlt` + `berechtigt`). Le hotfix de Wilfrid du 24.10
+    //  (`hotfix-uk-jeton-manuell`, posé en production à 13:35 UTC, Version ID
+    //  813b1a8f-6c4a-43f4-9e11-b1a4906fa4d8) décide l'inverse : `ukPlanAnzeige`
+    //  ne peint QUE `vorhanden` et `andere_baustelle` avec un nom d'Unterkunft
+    //  réel. Les états DÉRIVÉS `fehlt` et `pruefung` ne peignent plus rien.
+    //
+    //  LE CHIFFRE QUI TRANCHE, mesuré en production en lecture seule le 24.10 :
+    //  les SEPT tables unterkunft sont VIDES (`unterkunft_zuordnungen`,
+    //  `_belegungen`, `_betten`, `_vertraege`, `_regeln`, `_zahlungen`,
+    //  `_zahlungseingaenge` : 0 ligne chacune ; les décisions vivent dans le
+    //  blob `state:unterkunft_entscheidungen`). Donc AUCUN homme n'a de lit en
+    //  base, donc `fehlt` + `berechtigt` est vrai pour TOUT homme coché : la
+    //  puce rouge que cette clause réclamait repeignait le plan entier en
+    //  rouge. C'est précisément le symptôme que le hotfix a été posé pour
+    //  supprimer — « la maison rouge dérivée disparaît du plan ».
+    //
+    //  Les deux clauses sont de Wilfrid et elles se contredisaient ; la plus
+    //  récente et la plus nommée gagne. Ce qui n'est PAS touché : le vert et
+    //  l'ambre, qui viennent d'un lit RÉEL (`uh`) et non d'une présomption,
+    //  et le refus de peindre sur une présomption, que cette clause disait
+    //  déjà. Le signal « coché mais pas logé » n'est pas perdu — il n'a
+    //  simplement pas sa place en peinture DÉRIVÉE sur le plan ; il appartient
+    //  à l'écran Unterkunft, là où une vraie ligne peut le rendre vrai.
+    // ─────────────────────────────────────────────────────────────────────
     const rot = vue({ stufe: "fehlt", uh: null, berechtigt: true });
-    expect(rot.chip, "coché-pas-logé : la puce rouge doit être là").not.toBe(null);
-    expect(rot.chip.ton).toBe("gefahr");
-    expect(rot.jeton.ton).toBe("gefahr");
-    expect(rot.klasse).toBe("k2-uk-fehlt");
+    expect(rot.chip, "décision 24.10 : `fehlt` est DÉRIVÉ, il ne peint plus").toBe(null);
+    expect(rot.jeton, "décision 24.10 : pas de jeton sur un état dérivé").toBe(null);
+    expect(rot.klasse).toBe("");
 
-    // PAS DE ROUGE SUR UNE PRÉSOMPTION — défaut ③.
+    //  TÉMOIN QUE LA DIGUE MORD ENCORE : la clause ne devient pas vide. Elle
+    //  interdit maintenant la peinture sur les DEUX états dérivés, pour les
+    //  deux valeurs du droit — quatre cas, dont les deux qui peignaient avant.
+    for (const stufe of ["fehlt", "pruefung"]) {
+      for (const berechtigt of [true, false]) {
+        const v = vue({ stufe, uh: null, berechtigt });
+        expect(v.chip, "dérivé " + stufe + " (berechtigt=" + berechtigt + ") ne peint pas").toBe(null);
+        expect(v.jeton, "dérivé " + stufe + " (berechtigt=" + berechtigt + ") sans jeton").toBe(null);
+        expect(v.klasse).toBe("");
+      }
+    }
+
+    // PAS DE ROUGE SUR UNE PRÉSOMPTION — décision ③ d'origine, inchangée.
     const presume = vue({ stufe: "fehlt", uh: null, berechtigt: false });
     expect(presume.chip, "défaut ③ : le rouge apparaît hors « coché mais pas logé »").toBe(null);
     expect(presume.jeton, "défaut ③ : le jeton ⚠ apparaît hors « coché mais pas logé »").toBe(null);
@@ -232,8 +270,8 @@ describe("SIM5 · t9 — l'Einsatzleiter coche l'Unterkunft, et son cocher prime
       expect(amber.chip.ton, "ambre visible (berechtigt=" + berechtigt + ")").toBe("warn");
       expect(amber.jeton.ton).toBe("warn");
     }
-    // L'ambre de l'adresse inconnue survit aussi à la Digue.
-    expect(vue({ stufe: "pruefung", uh: null, berechtigt: false }).jeton.ton).toBe("warn");
+    //  L'ambre de l'adresse inconnue était un état DÉRIVÉ : elle tombe avec
+    //  la décision du 24.10, et c'est asserté dans le témoin ci-dessus.
   });
 
   it("④ cocher pose le dossier A15 ; décocher un homme logé demande confirmation, clôt le dossier et prévient le manager", async () => {
