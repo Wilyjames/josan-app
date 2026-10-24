@@ -6,6 +6,55 @@ après ça remet Non confirmé » — retour **immédiat**, sans recharger la pa
 Cause mesurée d'avance dans `docs/RENDUS/plainte-ma-24-10.md`
 (branche `origin/rendu-plainte-ma`) ; ce lot ne refait pas la mesure, il la ferme.
 
+## 0. BON — le lot en une page
+
+**Tête** : `71d168f34` (`v2-socle`) → branche `t10-bestaetigung-selbstkipp`,
+8 commits, tête `1328bee58`. Un seul fichier de production touché.
+
+**Racine, et elle est unique — `conf2`** : la bascule automatique des absences
+ÉCRIT dans le magasin des confirmations. L'écriture fautive :
+`src/modules/bestaetigung/repository.js:936` (l'entrée
+`{ st: "pendeln", ts, quelle: "app", grund: … }`), persistée l. 945
+(`sSet(CONF2_KEY, neuConf2)`). Le déclencheur, lui, était dans l'écran :
+`src/legacy/App.jsx:7667` portait `best.statusMap` en dépendance — un Map NEUF
+à chaque refetch (`bestaetigung/hooks.js:69-73`), y compris le refetch que la
+réponse du MA déclenche elle-même (`hooks.js:89`, `refresh()`). Une
+confirmation rappelait donc, dans son propre cycle de rendu, ce qui l'annulait.
+**Tout ce qui lit `conf2` héritait du mensonge** — de là les trois symptômes.
+
+**Les trois symptômes, tous couverts par la même correction, chacun mesuré
+avant/après :**
+
+| # | Symptôme (mots de Wilfrid) | Où il se lit | Cas de banc | sur `71d168f34` | après |
+|---|---|---|---|---|---|
+| ① | « je confirme le Schicht ça prend, après ça remet Non confirmé » | `conf2` → `wochenStatus` : `bestaetigt` → `pendeln` | `selbstkipp` · cas 1 | **rouge** `expected 'pendeln' to be 'bestaetigt'` | vert |
+| ② | « les Baustellen déjà bestätigt redemandent une neue Bestätigung » | `e.unbestaetigt` via `torBestaetigt` (`lib/woche.js:877`) → l'écran repose la question | `tankanfrage` · cas 1 (`e2.unbestaetigt` faux) | **rouge** (la Schicht est repassée `pendeln`) | vert |
+| ③ | « ça fait pareil dans les Anfragen des carburants » | `kraftstoff/hooks.js:366` `bestaetigt` + `kraftstoff/repository.js:413-429` `torPruefen` | `tankanfrage` · cas 1 (`einreichen` résout) | **rouge** « Erst bestätigen, dann Kraftstoff anfragen » | vert |
+
+**Bancs nommés** (les deux fichiers neufs, plus les voisins rejoués) :
+
+```
+src/modules/bestaetigung/__tests__/t10-bestaetigung-selbstkipp.test.js   5 cas
+src/modules/kraftstoff/__tests__/t10-tankanfrage-fragt-nicht-neu.test.js 2 cas
+  → ensemble : 3 rouges / 4 verts sur 71d168f34   ·   7 verts après   (EXIT=0)
+
+voisins rejoués, aucun changement de couleur :
+  bestaetigung/__tests__/{absenz,rueck,repository,logic}.test.js  65 verts avant ET après
+  modules bestaetigung + kraftstoff entiers      108 fichiers, 1226 verts (EXIT=0)
+```
+
+**Discipline 1:1** : `src/legacy/App.jsx` **4 + / 4 −**, `wc -l` **22593 avant,
+22593 après**. Tout le neuf en fichiers neufs (les deux bancs). Aucune ligne de
+`kraftstoff/`, d'`absenz.js` ni de `repository.js` touchée — la détection de
+conflit A2 est intacte, seul l'INSTANT où elle juge a changé. Aucun artefact
+fabriqué commité (les dumps `docs/AUTOPILOT/**` et `src/diagnose/*.json` que la
+suite régénère ont été remis à l'état du socle).
+
+**Économie** : plus aucune suite entière ne sera relancée depuis ce lot. Les
+chiffres du §5 proviennent de deux passages déjà faits avant cette consigne ;
+aucune suite ne tournait au moment de la recevoir, donc rien à tuer. La preuve
+du lot est le banc nommé ci-dessus.
+
 ## 1. Ce qui est livré
 
 | | |
