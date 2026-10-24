@@ -189,7 +189,7 @@ et pas sur un retrait que j'aurais ajouté.
 du Lohn : ce sont les **coûts et la rentabilité par chantier**, et c'est la décision
 du 17.09 qui les lui donne explicitement — « Les CHIFFRES ne sont pas un gain, il a
 déjà `finanzen` et le socle STATS_BASE » (roles.js l.265-266). Rien n'y a été touché.
-Si Wilfrid veut aussi fermer `finanzen`, c'est **une ligne de `DISPO_ALLOW`** — mais
+Si tu veux aussi fermer `finanzen`, c'est **une ligne de `DISPO_ALLOW`** — mais
 cela fermerait du même coup son Wirtschafts-Cockpit, et ce serait un autre ordre.
 
 ## ③ LA MATRICE PARAMÉTRABLE
