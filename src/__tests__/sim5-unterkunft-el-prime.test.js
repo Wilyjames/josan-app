@@ -291,8 +291,7 @@ describe("SIM5 · t9 — l'Einsatzleiter coche l'Unterkunft, et son cocher prime
 
   it("⑥ la Digue du Wortlaut 444 tient : aucun littéral de couleur, aucun font-weight:900 neuf", () => {
     for (const rel of ["modules/unterkunft/elMarke.js", "modules/unterkunft/elPrime.js"]) {
-      let quelle = "";
-      try { quelle = lire(rel); } catch { quelle = ""; }
+      const quelle = (() => { try { return lire(rel); } catch { return ""; } })();
       expect(quelle, rel + " manque").not.toBe("");
       expect(quelle, "couleur en dur dans " + rel).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
       expect(quelle, "font-weight en dur dans " + rel).not.toMatch(/font-weight/i);
