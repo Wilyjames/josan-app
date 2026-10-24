@@ -178,3 +178,73 @@ ce `RENDU.md`, sur la branche `t10-baustellenchat-css`.
 Pour ouvrir le canal, il faut ouvrir `session_0191VVw41w8MN1WPX7jXawsh` dans
 l'app Claude sur un appareil de confiance — cette fenêtre ne peut pas le faire
 d'elle-même.
+
+---
+
+## 8 · SUITE ENTIÈRE — rejouée à la demande de Wilfrid
+
+Commande de référence du dépôt : `npx vitest run` (tête `767d6f71`).
+
+**CODES NUS :**
+
+```
+EXIT=1
+Test Files  18 failed | 2913 passed | 1 skipped (2932)
+Tests       74 failed | 37908 passed | 10 skipped (37992)
+Duration    1389.95s
+```
+
+### Les 74 rouges ont UNE SEULE cause, et elle n'est pas ce lot
+
+Les 18 fichiers rouges sont **tous** sous `src/__tests__/lauf4/`, et tous vont lire
+l'**histoire git** à un commit **absent de ce clone** :
+
+| Rouges | Motif |
+|---|---|
+| 70 | « la feuille d'avant est introuvable à « \<sha\> » » — 15 bancs `harmonie-*`, 15 sha distincts |
+| 1 | `harmonie-instrument` « la feuille d'une révision s'ÉVALUE » → `'object'` au lieu de `'string'` : la feuille d'une révision absente ne se charge pas |
+| 2 | `git show <sha>:<fichier>` a échoué — `imports-pass` (`c9a0a2310`), `compteurs-neufs` (`ab3ce97d6`) |
+| 1 | `modelle-im-journal` : le commit « Wortlaut 548 » n'est pas au journal |
+
+**La cause mesurée** : ce clone est **superficiel**. `git rev-list --count HEAD` = **330**
+commits, `.git/shallow` présent. Chaque sha cherché par ces bancs est vérifié
+**ABSENT** (`git cat-file -e <sha>^{commit}` échoue) : `e8854f83e`, `cb9541f81`,
+`a828140a8`, `acc16004b`, `2a137d028`, `c9a0a2310`, `ab3ce97d6`… C'est une panne
+d'**outillage de clone**, pas une assertion démentie : ces bancs comparent deux
+révisions de la feuille, et l'une des deux n'a pas été clonée.
+
+### PREUVE que le lot n'y est pour rien
+
+Les 18 fichiers rejoués avec `src/styles.js` et `MaChatSchichten.jsx` **remis à
+l'état du commit de base `71d168f34`** :
+
+```
+EXIT=1
+Test Files  18 failed (18)
+Tests       74 failed | 63 passed (137)
+```
+
+**74 rouges, identiques.** Aucun rouge de la suite n'est imputable à T10.
+
+### Artefacts générés par la suite — AUCUN fabriqué commité
+
+La suite réécrit plusieurs fichiers calculés. Traités un par un, selon le contrat
+de leur banc propriétaire :
+
+| Fichier | Contrat du banc | Décision |
+|---|---|---|
+| `src/diagnose/flex-zeilen.json` | `flex-zeilen.sweep.test.js` : ① régénère le registre, et exige « régénérer le registre **DANS le même commit** » | **COMMITÉ** (`383571cc`) — `reihen` 469 → 468, c'est-à-dire une rangée flex de moins : `.chat-team-zeile` n'est plus `display:flex`. La dette **descend**. Banc rejoué nu : EXIT=0, 14 verts / 14 |
+| `docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md` | générateur `wortlaut-abdeckung.mjs` | **REVERTI** — périmé **avant** T10 : au commit de base, 12 fichiers de `src` citent « Wortlaut 57 » quand le registre commité en annonce 10 (idem à HEAD). C'est la fonte du lot PDF qui l'a laissé en arrière |
+| `docs/AUTOPILOT/REPRISE-2026-10-01/mesures/k3-datencenter-messung.json` | `k3-die-messung…` : **écrit seulement**, ne relit rien | **REVERTI** — chronos en ms mesurés sur une autre machine (0,79 → 0,81) |
+| `docs/AUTOPILOT/VT10F/WELT-DUMP.json` | `_semis-export.test.js` : **écrit seulement** | **REVERTI** — horodatage + UUID régénérés au hasard à chaque passe |
+
+### Un banc que le rejeu des 178 avait MANQUÉ
+
+`src/__tests__/flex-zeilen.sweep.test.js` n'était pas dans l'ensemble des 178 :
+mon grep cherchait la chaîne « styles.js », et ce banc importe
+`scripts/v10/gardes/flex-zeilen-sweep.mjs`, qui lit la feuille. C'est donc le
+banc qui mesure **exactement** ce que ce lot change, et il manquait. La suite
+entière l'a fait apparaître — et il est vert (14/14) avec son registre régénéré.
+Mon affirmation « aucun banc ne change de couleur » reposait, à la section 5, sur
+un ensemble incomplet ; la suite entière est ce qui tranche, et elle tranche en
+faveur du lot : **0 rouge imputable à T10**.
