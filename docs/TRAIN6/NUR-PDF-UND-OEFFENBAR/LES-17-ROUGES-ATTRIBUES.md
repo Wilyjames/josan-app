@@ -1,3 +1,32 @@
+> ## ⚠ CORRECTION DU 24.10 — une attribution de ce document était FAUSSE
+>
+> Ce document (et deux de mes messages) attribuent le rouge `lauf4/kontrollen` ①
+> à « un décalage préexistant `FuhrparkBereich.jsx:996` contre `992`, qui n'est
+> pas le mien ». **C'était moi.** La coordination des migrations du train 5 a
+> demandé d'où je lisais 996 ; mesuré :
+>
+> | arbre | ancre `fuhrpark-fuehrerschein-datenbank` | fichier |
+> |---|---|---|
+> | base `c76f70b69` | ligne **992** | 2 318 lignes |
+> | ma tête | ligne **996** | 2 313 lignes |
+>
+> Mon lot édite `FuhrparkBereich.jsx` : le hunk `@@ -70,6 +70,10 @@` ajoute
+> **+4 lignes AVANT l'ancre** (mon bloc d'imports) et −9 après. L'arithmétique
+> ferme : **992 + 4 = 996**, **2 318 − 5 = 2 313**. L'ancre n'a pas dérivé, elle
+> a été poussée par mon propre geste — et ma régénération (`ba3ce682f`) l'a
+> fermée en écrivant 996 dans les fichiers de jour. Les deux arbres sont justes,
+> chacun pour sa source.
+>
+> **Ce qui reste vrai, et ce que je n'ai PAS établi** : ① était bien rouge à la
+> base (preuve `suite-les-memes-fichiers-a-la-base.txt`), mais **je n'ai jamais
+> établi sa cause là-bas**. Lui attribuer la paire 996/992 était une faute de ma
+> part. La question « pourquoi ① rougit à la base » reste **ouverte et non
+> attribuée** ; elle ne doit pas être comptée comme réglée.
+>
+> **Verdict partagé avec la coordination** : ne PAS lancer
+> `scripts/v10/lauf4/recalage-par-motif.mjs`. Sur un arbre dont les pointeurs
+> sont déjà justes pour sa propre source, cet outil est le geste qui casse.
+
 # Les 17 clauses rouges de la course complète, attribuées une par une
 
 > Reproche reçu de la session de POSE du train 4, et il était juste :
