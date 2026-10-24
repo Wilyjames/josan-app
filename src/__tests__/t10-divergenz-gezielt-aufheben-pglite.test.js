@@ -1,5 +1,5 @@
 // ============================================================
-//  T11 ① — LA MARQUE DE DIVERGENCE SE LÈVE LÀ OÙ ELLE EST NÉE.
+//  T10 ① — LA MARQUE DE DIVERGENCE SE LÈVE LÀ OÙ ELLE EST NÉE.
 //
 //  LE FAIT, MESURÉ LE 24.10.2026 (docs/RENDUS/divergenzmarken-24-10.md,
 //  branche `rendu-divergenzmarken`) : seize Divergenzmarken sont ouvertes en
@@ -37,13 +37,13 @@
 //    ⑪ la levée est refusée à qui n'a pas `config.write`.
 //
 //  LA MIGRATION mesurée ici :
-//  supabase/migrations/20261024120000_t11_divergenz_gezielt_aufheben.sql
+//  supabase/migrations/20261024120000_t10_divergenz_gezielt_aufheben.sql
 //  ÉCRITE ET JAMAIS APPLIQUÉE depuis cette fenêtre : seul ce banc l'exécute,
 //  en mémoire. La pose passe par la fenêtre POSE.
 //
 //  Décor et chargement des migrations : le modèle de la maison
 //  (src/__tests__/sim5-abw-prod-baustelle-loeschen-fk-pglite.test.js).
-//  Données inventées : « T11-… ». Joué seul, --maxWorkers=1.
+//  Données inventées : « T10-… ». Joué seul, --maxWorkers=1.
 // ============================================================
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import fs from "node:fs";
@@ -54,7 +54,7 @@ import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 
 const ROOT = process.cwd();
 const MIG = path.join(ROOT, "supabase", "migrations");
-const MIGRATION = "20261024120000_t11_divergenz_gezielt_aufheben.sql";
+const MIGRATION = "20261024120000_t10_divergenz_gezielt_aufheben.sql";
 const K4B = "20260912320000_k4b_die_gesten_erreichen_den_browser.sql";
 const CASCADE = path.join(ROOT, "src", "lib", "baustelleCascade.js");
 
@@ -125,10 +125,10 @@ afterAll(async () => { if (db) await db.close(); });
 const leeren = () => db.exec("delete from public.divergenz_marken");
 /** Une marque posée par la porte RÉELLE, avec sa source. */
 const setzen = (geste, grund, quelle) => alsAdmin(() =>
-  un("select public.divergenz_setzen($1,'T11',$2,null,null,$3) as id", [geste, grund, quelle]));
+  un("select public.divergenz_setzen($1,'T10',$2,null,null,$3) as id", [geste, grund, quelle]));
 const offene = async () => (await un("select count(*)::int c from public.divergenz_marken where aufgehoben_am is null")).c;
 
-describe("T11 ① · la forme de la cause, encore lisible", () => {
+describe("T10 ① · la forme de la cause, encore lisible", () => {
   it("① le « lever tout » d'avant n'avait aucun filtre — ni id, ni geste, ni source", () => {
     const s = fs.readFileSync(path.join(MIG, K4B), "utf8");
     const i = s.indexOf("create or replace function public.divergenz_aufheben");
@@ -173,59 +173,59 @@ describe("T11 ① · la forme de la cause, encore lisible", () => {
   });
 });
 
-describe("T11 ② · la levée ciblée par identifiant", () => {
+describe("T10 ② · la levée ciblée par identifiant", () => {
   it("③ une marque se lève par son id, et sa voisine reste ouverte", async () => {
     await leeren();
-    const a = await setzen("kaskade", "T11 branche A tombée", "baustelle_geloescht:t11-a");
-    await setzen("wiederherstellung", "T11 restauration sans tables", null);
+    const a = await setzen("kaskade", "T10 branche A tombée", "baustelle_geloescht:t10-a");
+    await setzen("wiederherstellung", "T10 restauration sans tables", null);
     const n = await alsAdmin(() => un(
-      "select public.divergenz_marke_aufheben($1,'T11','T11 branche A rejouée au vert') as n", [a.id]));
+      "select public.divergenz_marke_aufheben($1,'T10','T10 branche A rejouée au vert') as n", [a.id]));
     expect(n.n, "exactement une marque levée").toBe(1);
     expect(await offene(), "la restauration, elle, reste ouverte").toBe(1);
     const ligne = await un("select aufgehoben_von, aufhebung_grund from public.divergenz_marken where id=$1", [a.id]);
-    expect(ligne.aufgehoben_von).toBe("T11");
-    expect(ligne.aufhebung_grund).toBe("T11 branche A rejouée au vert");
+    expect(ligne.aufgehoben_von).toBe("T10");
+    expect(ligne.aufhebung_grund).toBe("T10 branche A rejouée au vert");
   });
 
   it("③ bis une marque déjà levée ne se relève pas — le compte le dit", async () => {
     await leeren();
-    const a = await setzen("kaskade", "T11 deux fois", "baustelle_geloescht:t11-b");
-    await alsAdmin(() => un("select public.divergenz_marke_aufheben($1,'T11','première') as n", [a.id]));
-    const n = await alsAdmin(() => un("select public.divergenz_marke_aufheben($1,'T11','seconde') as n", [a.id]));
+    const a = await setzen("kaskade", "T10 deux fois", "baustelle_geloescht:t10-b");
+    await alsAdmin(() => un("select public.divergenz_marke_aufheben($1,'T10','première') as n", [a.id]));
+    const n = await alsAdmin(() => un("select public.divergenz_marke_aufheben($1,'T10','seconde') as n", [a.id]));
     expect(n.n, "rien à lever : le geste est idempotent et ne mord pas ailleurs").toBe(0);
   });
 
   it("④ sans motif, aucune levée ciblée", async () => {
     await leeren();
-    const a = await setzen("kaskade", "T11 sans motif", "baustelle_geloescht:t11-c");
+    const a = await setzen("kaskade", "T10 sans motif", "baustelle_geloescht:t10-c");
     const motif = await motifDe(alsAdmin(() => un(
-      "select public.divergenz_marke_aufheben($1,'T11','   ') as n", [a.id])));
+      "select public.divergenz_marke_aufheben($1,'T10','   ') as n", [a.id])));
     expect(motif, "le motif reste obligatoire, comme à la porte d'avant").toMatch(/Grund ist Pflicht/);
     expect(await offene(), "et rien n'a bougé").toBe(1);
   });
 });
 
-describe("T11 ③ · la levée ciblée par source", () => {
+describe("T10 ③ · la levée ciblée par source", () => {
   it("⑤ la source lève SES marques, et pas celles des autres gestes", async () => {
     await leeren();
-    await setzen("kaskade", "T11 échec 1", "baustelle_geloescht:t11-d");
-    await setzen("kaskade", "T11 échec 2 (même chantier, deuxième tentative)", "baustelle_geloescht:t11-d");
-    await setzen("kaskade", "T11 autre chantier", "baustelle_geloescht:t11-e");
-    await setzen("wiederherstellung", "T11 restauration sans tables", null);
+    await setzen("kaskade", "T10 échec 1", "baustelle_geloescht:t10-d");
+    await setzen("kaskade", "T10 échec 2 (même chantier, deuxième tentative)", "baustelle_geloescht:t10-d");
+    await setzen("kaskade", "T10 autre chantier", "baustelle_geloescht:t10-e");
+    await setzen("wiederherstellung", "T10 restauration sans tables", null);
     const n = await alsAdmin(() => un(
       `select public.divergenz_quelle_aufheben($1,'Kaskade',
-         'Die Kaskade hat die Tabellen erreicht (T11)') as n`, ["baustelle_geloescht:t11-d"]));
+         'Die Kaskade hat die Tabellen erreicht (T10)') as n`, ["baustelle_geloescht:t10-d"]));
     expect(n.n, "les deux marques de CE chantier, les deux seules").toBe(2);
     expect(await offene(), "l'autre chantier et la restauration restent ouverts").toBe(2);
   });
 
   it("⑥ une source vide est refusée — la porte ciblée ne dégénère jamais en « tout »", async () => {
     await leeren();
-    await setzen("kaskade", "T11 source vide", "baustelle_geloescht:t11-f");
-    await setzen("wiederherstellung", "T11 restauration", null);
+    await setzen("kaskade", "T10 source vide", "baustelle_geloescht:t10-f");
+    await setzen("wiederherstellung", "T10 restauration", null);
     for (const vide of ["", "   ", null]) {
       const motif = await motifDe(alsAdmin(() => un(
-        "select public.divergenz_quelle_aufheben($1,'T11','motif') as n", [vide])));
+        "select public.divergenz_quelle_aufheben($1,'T10','motif') as n", [vide])));
       expect(motif, `source « ${vide} » refusée`).toMatch(/Quelle ist Pflicht/);
     }
     expect(await offene(), "les deux marques sont intactes").toBe(2);
@@ -233,31 +233,31 @@ describe("T11 ③ · la levée ciblée par source", () => {
 
   it("⑤ bis une source inconnue lève zéro, sans toucher au reste", async () => {
     await leeren();
-    await setzen("kaskade", "T11 ailleurs", "baustelle_geloescht:t11-g");
+    await setzen("kaskade", "T10 ailleurs", "baustelle_geloescht:t10-g");
     const n = await alsAdmin(() => un(
-      "select public.divergenz_quelle_aufheben($1,'T11','rien à lever') as n", ["baustelle_geloescht:jamais"]));
+      "select public.divergenz_quelle_aufheben($1,'T10','rien à lever') as n", ["baustelle_geloescht:jamais"]));
     expect(n.n).toBe(0);
     expect(await offene()).toBe(1);
   });
 
   it("⑤ ter la marque levée referme `divergenz_offen()` quand c'était la dernière", async () => {
     await leeren();
-    await setzen("kaskade", "T11 la dernière", "baustelle_geloescht:t11-h");
+    await setzen("kaskade", "T10 la dernière", "baustelle_geloescht:t10-h");
     expect((await alsAdmin(() => un("select public.divergenz_offen() as o"))).o).toBe(true);
     await alsAdmin(() => un("select public.divergenz_quelle_aufheben($1,'Kaskade','erreicht') as n",
-      ["baustelle_geloescht:t11-h"]));
+      ["baustelle_geloescht:t10-h"]));
     expect((await alsAdmin(() => un("select public.divergenz_offen() as o"))).o,
       "l'interrupteur de bascule se rouvre tout seul une fois la dette payée").toBe(false);
   });
 });
 
-describe("T11 ④ · le « lever tout » reste à l'humain, mais borné", () => {
+describe("T10 ④ · le « lever tout » reste à l'humain, mais borné", () => {
   it("⑦ un appel à deux arguments ne lève plus rien : il demande le nombre attendu", async () => {
     await leeren();
-    await setzen("kaskade", "T11 une", "baustelle_geloescht:t11-i");
-    await setzen("wiederherstellung", "T11 deux", null);
+    await setzen("kaskade", "T10 une", "baustelle_geloescht:t10-i");
+    await setzen("wiederherstellung", "T10 deux", null);
     const motif = await motifDe(alsAdmin(() => un(
-      "select public.divergenz_aufheben('T11','Beide Etagen sind wieder gleich') as n")));
+      "select public.divergenz_aufheben('T10','Beide Etagen sind wieder gleich') as n")));
     expect(motif, "la porte dit ce qu'elle veut, et nomme les portes ciblées")
       .toMatch(/erwartete Anzahl/i);
     expect(await offene(), "rien n'est levé tant que l'humain n'a pas compté").toBe(2);
@@ -265,10 +265,10 @@ describe("T11 ④ · le « lever tout » reste à l'humain, mais borné", () => 
 
   it("⑧ un nombre attendu FAUX ne lève rien — la liste a bougé sous la main", async () => {
     await leeren();
-    await setzen("kaskade", "T11 une", "baustelle_geloescht:t11-j");
-    await setzen("wiederherstellung", "T11 deux", null);
+    await setzen("kaskade", "T10 une", "baustelle_geloescht:t10-j");
+    await setzen("wiederherstellung", "T10 deux", null);
     const motif = await motifDe(alsAdmin(() => un(
-      "select public.divergenz_aufheben('T11','Beide Etagen sind wieder gleich',5) as n")));
+      "select public.divergenz_aufheben('T10','Beide Etagen sind wieder gleich',5) as n")));
     expect(motif, "le motif nomme les deux chiffres").toMatch(/5/);
     expect(motif).toMatch(/2/);
     expect(await offene(), "tout ou rien : ici rien").toBe(2);
@@ -276,10 +276,10 @@ describe("T11 ④ · le « lever tout » reste à l'humain, mais borné", () => 
 
   it("⑨ le nombre attendu juste lève tout, et le rend", async () => {
     await leeren();
-    await setzen("kaskade", "T11 une", "baustelle_geloescht:t11-k");
-    await setzen("wiederherstellung", "T11 deux", null);
+    await setzen("kaskade", "T10 une", "baustelle_geloescht:t10-k");
+    await setzen("wiederherstellung", "T10 deux", null);
     const n = await alsAdmin(() => un(
-      "select public.divergenz_aufheben('T11','Beide Etagen sind wieder gleich',2) as n"));
+      "select public.divergenz_aufheben('T10','Beide Etagen sind wieder gleich',2) as n"));
     expect(n.n).toBe(2);
     expect(await offene()).toBe(0);
   });
@@ -287,22 +287,22 @@ describe("T11 ④ · le « lever tout » reste à l'humain, mais borné", () => 
   it("⑨ bis zéro attendu est refusé : un « lever tout » qui ne lève rien n'a pas de sens", async () => {
     await leeren();
     const motif = await motifDe(alsAdmin(() => un(
-      "select public.divergenz_aufheben('T11','motif',0) as n")));
+      "select public.divergenz_aufheben('T10','motif',0) as n")));
     expect(motif).toMatch(/erwartete Anzahl/i);
   });
 });
 
-describe("T11 ⑤ · la pose, et le droit", () => {
+describe("T10 ⑤ · la pose, et le droit", () => {
   it("⑩ `divergenz_setzen` retient sa source, et son ancienne forme marche encore", async () => {
     await leeren();
     // La forme NEUVE : six arguments, le sixième est la source.
-    const a = await setzen("kaskade", "T11 avec source", "baustelle_geloescht:t11-l");
+    const a = await setzen("kaskade", "T10 avec source", "baustelle_geloescht:t10-l");
     const l1 = await un("select quelle from public.divergenz_marken where id=$1", [a.id]);
-    expect(l1.quelle).toBe("baustelle_geloescht:t11-l");
+    expect(l1.quelle).toBe("baustelle_geloescht:t10-l");
     // La forme D'AVANT : cinq arguments nommés, exactement comme
     // `backup.js:1991` et `demo/global.js:901` l'appellent aujourd'hui.
     const b = await alsAdmin(() => un(
-      "select public.divergenz_setzen(p_geste => 'wiederherstellung', p_wer => 'T11', p_grund => 'T11 sans source') as id"));
+      "select public.divergenz_setzen(p_geste => 'wiederherstellung', p_wer => 'T10', p_grund => 'T10 sans source') as id"));
     const l2 = await un("select quelle, geste from public.divergenz_marken where id=$1", [b.id]);
     expect(l2.quelle, "pas de source : la marque reste anonyme, et c'est licite").toBeNull();
     expect(l2.geste).toBe("wiederherstellung");
@@ -310,11 +310,11 @@ describe("T11 ⑤ · la pose, et le droit", () => {
 
   it("⑪ les trois portes de levée sont refusées à qui n'a pas `config.write`", async () => {
     await leeren();
-    const a = await setzen("kaskade", "T11 droit", "baustelle_geloescht:t11-m");
+    const a = await setzen("kaskade", "T10 droit", "baustelle_geloescht:t10-m");
     const refus = [
-      await motifDe(als("teamleiter", () => un("select public.divergenz_marke_aufheben($1,'T11','x') as n", [a.id]))),
-      await motifDe(als("teamleiter", () => un("select public.divergenz_quelle_aufheben($1,'T11','x') as n", ["baustelle_geloescht:t11-m"]))),
-      await motifDe(als("teamleiter", () => un("select public.divergenz_aufheben('T11','x',1) as n"))),
+      await motifDe(als("teamleiter", () => un("select public.divergenz_marke_aufheben($1,'T10','x') as n", [a.id]))),
+      await motifDe(als("teamleiter", () => un("select public.divergenz_quelle_aufheben($1,'T10','x') as n", ["baustelle_geloescht:t10-m"]))),
+      await motifDe(als("teamleiter", () => un("select public.divergenz_aufheben('T10','x',1) as n"))),
     ];
     for (const r of refus) expect(r, "la garde de droit est la même aux trois portes").toMatch(/Divergenz/);
     expect(await offene(), "et la marque est intacte").toBe(1);

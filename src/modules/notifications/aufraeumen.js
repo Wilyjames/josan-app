@@ -31,7 +31,7 @@ export const PRUEFBARE = [
   { praefix: "antrag-lohn", wort: "Vorschuss — vom Lohn abziehen" },
   { praefix: "beleg-fehlt", wort: "fehlende Tankbelege" },
   // ----------------------------------------------------------
-  //  T11 · 24.10.2026 — LES DEUX FAMILLES DU PARTANT.
+  //  T10 · 24.10.2026 — LES DEUX FAMILLES DU PARTANT.
   //
   //  MESURÉ (docs/RENDUS/divergenzmarken-24-10.md, § ②) : ces deux familles
   //  n'étaient PAS dans cette liste, donc le balayage générique ne les voyait
@@ -113,7 +113,7 @@ export async function offeneFakten() {
   } catch (e) { console.warn("[aufraeumen] Kraftstoff", e); }
 
   // ----------------------------------------------------------
-  //  T11 — QUI EST ENCORE LÀ. Le fait ouvert de ces deux familles est
+  //  T10 — QUI EST ENCORE LÀ. Le fait ouvert de ces deux familles est
   //  l'HOMME lui-même : tant qu'il figure à la fiche, sa cloche personnelle
   //  tient debout ; le jour où il n'y figure plus, elle n'a plus de lecteur.
   //
@@ -141,7 +141,7 @@ export async function offeneFakten() {
 }
 
 // ============================================================
-//  T11 · 24.10.2026 — LES CLOCHES DONT L'ADRESSE NE DÉSIGNE PERSONNE.
+//  T10 · 24.10.2026 — LES CLOCHES DONT L'ADRESSE NE DÉSIGNE PERSONNE.
 //
 //  MESURÉ (docs/RENDUS/divergenzmarken-24-10.md, § ②) : trois des cinq
 //  cloches orphelines de production portent une adresse `dispo:<drole>` qui
@@ -214,7 +214,7 @@ export async function aufraeumenAusfuehren(meldungen = []) {
       console.warn("[aufraeumen] zurückziehen", m.id, e);
     }
   }
-  // T11 — LA SECONDE PASSE : les adresses mortes. Elle lit l'émetteur, donc
+  // T10 — LA SECONDE PASSE : les adresses mortes. Elle lit l'émetteur, donc
   //  elle voit ce qu'aucune liste d'écran ne porte. Les ids déjà retirés plus
   //  haut en sortent : une cloche ne se retire pas deux fois, et le chiffre
   //  resterait faux. Best-effort comme la première passe — un retrait tombé

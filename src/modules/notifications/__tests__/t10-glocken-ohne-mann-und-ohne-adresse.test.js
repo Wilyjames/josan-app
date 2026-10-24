@@ -1,5 +1,5 @@
 // ============================================================
-//  T11 ② — UNE CLOCHE SANS HOMME, UNE CLOCHE SANS ADRESSE.
+//  T10 ② — UNE CLOCHE SANS HOMME, UNE CLOCHE SANS ADRESSE.
 //
 //  LE FAIT, MESURÉ LE 24.10.2026 (docs/RENDUS/divergenzmarken-24-10.md) :
 //  cinq cloches orphelines en production, et DEUX maladies distinctes de la
@@ -43,7 +43,7 @@
 //                 ⑫ une tâche sans porteur adressable ne sonne plus ;
 //                 ⑬ les cloches à adresse morte s'en vont au balayage.
 //
-//  Données inventées : « T11-… ». Aucune écriture en base.
+//  Données inventées : « T10-… ». Aucune écriture en base.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo, sSet } from "../../../lib/storage.js";
@@ -58,14 +58,14 @@ import process from "node:process";
 
 const VERWALTUNG_SRC = path.join(process.cwd(), "src", "modules", "verwaltung", "repository.js");
 const HEUTE = new Date("2026-10-24T09:00:00Z");
-const MA = "T11-ma-parti";
-const MA_DA = "T11-ma-present";
+const MA = "T10-ma-parti";
+const MA_DA = "T10-ma-present";
 
 /** La fiche de la maison — la seule liste qui dit qui est encore là. */
 const fiche = (ids) => sSet(STAMMDATEN_KEY, { mitarbeiter: ids.map((id) => ({ id, name: id })) });
 
 const aufgabe = (x = {}) => ({
-  id: "T11-A1", titel: "Kabelschacht prüfen", status: "offen",
+  id: "T10-A1", titel: "Kabelschacht prüfen", status: "offen",
   besitzerRolle: "material", deadline: "2026-10-20", ...x,
 });
 
@@ -76,7 +76,7 @@ beforeEach(() => {
 });
 
 // ------------------------------------------------------------
-describe("T11 ② A · le départ emporte les cloches du partant", () => {
+describe("T10 ② A · le départ emporte les cloches du partant", () => {
   it("① la cascade de l'Austritt nomme enfin les notifications", () => {
     const s = fs.readFileSync(VERWALTUNG_SRC, "utf8");
     const i = s.indexOf("async mitarbeiterEntfernt(mitarbeiterId, akteur");
@@ -93,7 +93,7 @@ describe("T11 ② A · le départ emporte les cloches du partant", () => {
       typ: "funktionen_bestaetigt", titel: "Funktionen", text: "150 SA" });
     await notificationsRepository.sende({ id: `schicht-zuweisung:${MA}:40:b0:2026-10-26`, an: `ma:${MA}`,
       typ: "schicht_zuweisung", titel: "Schicht", text: "Bitte bestätigen" });
-    const r = await verwaltungRepository.mitarbeiterEntfernt(MA, "T11", "Parti", "Austritt");
+    const r = await verwaltungRepository.mitarbeiterEntfernt(MA, "T10", "Parti", "Austritt");
     expect(r.glocken, "les deux cloches sont parties").toBe(2);
     const reste = await notificationsRepository.meldungenVomTyp();
     expect(reste.filter((n) => n.an === `ma:${MA}`), "plus rien à son adresse").toHaveLength(0);
@@ -104,34 +104,34 @@ describe("T11 ② A · le départ emporte les cloches du partant", () => {
       typ: "funktionen_bestaetigt", titel: "Funktionen", text: "x" });
     await notificationsRepository.sende({ id: `funktionen-bestaetigt:${MA_DA}`, an: `ma:${MA_DA}`,
       typ: "funktionen_bestaetigt", titel: "Funktionen", text: "x" });
-    await notificationsRepository.sende({ id: "T11-dispo", an: "dispo:verwaltung",
+    await notificationsRepository.sende({ id: "T10-dispo", an: "dispo:verwaltung",
       typ: "antrag_offen", titel: "Antrag", text: "x" });
-    const r = await verwaltungRepository.mitarbeiterEntfernt(MA, "T11", "Parti", "Austritt");
+    const r = await verwaltungRepository.mitarbeiterEntfernt(MA, "T10", "Parti", "Austritt");
     expect(r.glocken).toBe(1);
     // Le décor de démonstration porte ses propres cloches (« dn… », « mn… ») :
     // on ne juge QUE les nôtres, sinon ce banc mesurerait le seed.
     const reste = await notificationsRepository.meldungenVomTyp();
-    expect(reste.map((n) => n.id).filter((i) => String(i).startsWith("T11-")
+    expect(reste.map((n) => n.id).filter((i) => String(i).startsWith("T10-")
       || String(i).startsWith("funktionen-bestaetigt:")).sort(),
     "le voisin et la Disposition sont intacts")
-      .toEqual(["T11-dispo", `funktionen-bestaetigt:${MA_DA}`]);
+      .toEqual(["T10-dispo", `funktionen-bestaetigt:${MA_DA}`]);
   });
 
   it("④ le compte rendu porte la neuvième branche, même à vide", async () => {
-    const r = await verwaltungRepository.mitarbeiterEntfernt(MA, "T11", "Parti", "Austritt");
+    const r = await verwaltungRepository.mitarbeiterEntfernt(MA, "T10", "Parti", "Austritt");
     expect(r, "la branche se nomme dans le rendu, sinon il mentirait par omission")
       .toHaveProperty("glocken");
     expect(r.glocken).toBe(0);
   });
 
   it("⑤ un retrait sans identifiant rend le compte rendu complet, sans rien écrire", async () => {
-    const r = await verwaltungRepository.mitarbeiterEntfernt(null, "T11", null, "Austritt");
+    const r = await verwaltungRepository.mitarbeiterEntfernt(null, "T10", null, "Austritt");
     expect(r.glocken, "le « rien à faire » nomme aussi la neuvième branche").toBe(0);
   });
 });
 
 // ------------------------------------------------------------
-describe("T11 ② B · le balayage voit enfin les deux familles", () => {
+describe("T10 ② B · le balayage voit enfin les deux familles", () => {
   it("⑥ `PRUEFBARE` connaît les deux familles orphelines, et leur id se relit", () => {
     const praefixe = PRUEFBARE.map((p) => p.praefix);
     expect(praefixe).toContain("schicht-zuweisung");
@@ -179,17 +179,17 @@ describe("T11 ② B · le balayage voit enfin les deux familles", () => {
 });
 
 // ------------------------------------------------------------
-describe("T11 ② C · l'adresse se valide à l'émission", () => {
+describe("T10 ② C · l'adresse se valide à l'émission", () => {
   it("⑩ un rôle stocké INVALIDE ne s'écrit plus en `dispo:` — le rappel va au compte", () => {
     // « ln » n'est pas un profil : le vrai est « lnb ». La cloche mesurée en
     // production portait `dispo:ln` et n'atteignait personne.
-    const [r] = aufgabenErinnerungen([aufgabe({ besitzerRolle: "ln", besitzerId: "T11-u7" })], HEUTE);
+    const [r] = aufgabenErinnerungen([aufgabe({ besitzerRolle: "ln", besitzerId: "T10-u7" })], HEUTE);
     expect(r.an, "le porteur reste le porteur : son compte, jamais une Abteilung devinée")
-      .toBe("konto:T11-u7");
+      .toBe("konto:T10-u7");
   });
 
   it("⑪ un profil réel reste adressé à son Abteilung", () => {
-    const [a] = aufgabenErinnerungen([aufgabe({ besitzerRolle: "lnb", besitzerId: "T11-u7" })], HEUTE);
+    const [a] = aufgabenErinnerungen([aufgabe({ besitzerRolle: "lnb", besitzerId: "T10-u7" })], HEUTE);
     expect(a.an).toBe("dispo:lnb");
     const [b] = aufgabenErinnerungen([aufgabe({ besitzerRolle: "material" })], HEUTE);
     expect(b.an).toBe("dispo:material");
@@ -202,17 +202,17 @@ describe("T11 ② C · l'adresse se valide à l'émission", () => {
 
   it("⑬ les cloches à adresse MORTE s'en vont au balayage, et sont comptées", async () => {
     await fiche([MA_DA]);
-    await notificationsRepository.sende({ id: "aufgabe:T11-A1:erinnerung", an: "dispo:ln",
+    await notificationsRepository.sende({ id: "aufgabe:T10-A1:erinnerung", an: "dispo:ln",
       typ: "aufgabe_erinnerung", titel: "Aufgabe", text: "x" });
-    await notificationsRepository.sende({ id: "aufgabe:T11-A2:erinnerung", an: "dispo:lnb",
+    await notificationsRepository.sende({ id: "aufgabe:T10-A2:erinnerung", an: "dispo:lnb",
       typ: "aufgabe_erinnerung", titel: "Aufgabe", text: "x" });
     const r = await aufraeumenAusfuehren(await notificationsRepository.meldungenVomTyp());
     expect(r.unerreichbar, "le balayage dit combien d'adresses ne désignaient personne").toBe(1);
     expect(r.entfernt.map((x) => x.id), "et la cloche perdue part avec les autres")
-      .toEqual(["aufgabe:T11-A1:erinnerung"]);
+      .toEqual(["aufgabe:T10-A1:erinnerung"]);
     const reste = await notificationsRepository.meldungenVomTyp();
     expect(reste.map((n) => n.id).filter((i) => String(i).startsWith("aufgabe:")),
       "le profil VALIDE garde la sienne")
-      .toEqual(["aufgabe:T11-A2:erinnerung"]);
+      .toEqual(["aufgabe:T10-A2:erinnerung"]);
   });
 });

@@ -195,7 +195,7 @@ describe("SIM5 · Schulung — les acquis de ma mesure ne bougent pas", () => {
     // 6291, logic.js 85, ereignisse.js 67. Tout ce qui est neuf vit dans des
     // fichiers NEUFS ; ici, seules des lignes existantes s'allongent.
     const n = (p) => readFileSync(new URL(p, import.meta.url), "utf8").split("\n").length;
-    // T11 (24.10.2026) : +26 lignes, toutes au meme endroit — la neuvieme
+    // T10 (24.10.2026) : +26 lignes, toutes au meme endroit — la neuvieme
     // branche de l'Austritt (les cloches du partant) et son pourquoi.
     expect(n("../repository.js"), "verwaltung/repository.js").toBe(3928);
     expect(n("../logic.js"), "verwaltung/logic.js").toBe(1473);

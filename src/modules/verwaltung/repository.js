@@ -1229,7 +1229,7 @@ const kv = {
       }
     } catch (err) { console.warn("[verwaltung] Material des entfernten Mitarbeiters", err); }
     // ------------------------------------------------------------
-    //  T11 · 24.10.2026 — LA NEUVIÈME BRANCHE : LES CLOCHES DU PARTANT.
+    //  T10 · 24.10.2026 — LA NEUVIÈME BRANCHE : LES CLOCHES DU PARTANT.
     //
     //  MESURÉ (docs/RENDUS/divergenzmarken-24-10.md, § ②) : un grep de
     //  `notificationsRepository` sur l'intégralité de cette cascade ne

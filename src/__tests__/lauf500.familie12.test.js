@@ -101,7 +101,7 @@ describe("S279 · 10 Tankbelege manquants · S280 · 5 LN sur la même Baustelle
     expect(l.filter((n) => String(n.id).startsWith("ks-beleg:"))).toHaveLength(2);
   });
   it("les familles nettoyables portent leur préfixe — l'id se relit", () => {
-    // T11 (24.10.2026) — la liste a GRANDI de deux, et c'est voulu : les
+    // T10 (24.10.2026) — la liste a GRANDI de deux, et c'est voulu : les
     // cloches d'un salarié parti (`funktionen-bestaetigt:<maId>`,
     // `schicht-zuweisung:<maId>:…`) ont désormais une condition de clôture
     // LISIBLE — la fiche de la maison dit qui est encore là. Ce banc reste ce

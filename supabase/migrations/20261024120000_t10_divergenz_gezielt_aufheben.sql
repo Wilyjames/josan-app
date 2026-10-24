@@ -1,5 +1,5 @@
 -- =============================================================================
--- 20261024120000_t11_divergenz_gezielt_aufheben.sql
+-- 20261024120000_t10_divergenz_gezielt_aufheben.sql
 -- LA MARQUE DE DIVERGENCE SE LÈVE LÀ OÙ ELLE EST NÉE.
 -- =============================================================================
 -- POURQUOI. Mesure du 24.10.2026 (docs/RENDUS/divergenzmarken-24-10.md) : seize
@@ -44,7 +44,7 @@
 -- pour une cascade rejouée au vert). La colonne `quelle` reste nulle pour
 -- elles : elles sont nées avant qu'elle existe.
 --
--- Garde : src/__tests__/t11-divergenz-gezielt-aufheben-pglite.test.js
+-- Garde : src/__tests__/t10-divergenz-gezielt-aufheben-pglite.test.js
 -- ÉCRITE ET JAMAIS APPLIQUÉE depuis la fenêtre qui l'écrit : seul le banc
 -- l'exécute, en mémoire (PGlite). La pose passe par la fenêtre POSE.
 -- =============================================================================

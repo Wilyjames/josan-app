@@ -1,6 +1,12 @@
-# RENDU — LOT T11 · DIVERGENZ-FOND + ORPHELINES (campagne SIM5, coordination d2)
+# RENDU — LOT T10 · DIVERGENZ-FOND + ORPHELINES (campagne SIM5, coordination d2)
 
-Branche `t11-divergenz-orphelines`, depuis `origin/v2-socle` (71d168f3).
+Branche `t10-divergenz-orphelines`, depuis `origin/v2-socle` (71d168f3).
+**Visé : train 10** (précision de cadence de d2, ordre de Wilfrid verbatim : « dans
+le 11 ou le 10 si c'est encore possible »). Le lot portait d'abord l'étiquette T11,
+du nom de sa première branche ; tout est renommé T10 — fichiers, bancs, migration,
+page de tableau — pour qu'aucune relecture n'ait à faire la correspondance. La
+branche `t11-divergenz-orphelines` poussée à 13 h 42 est **PÉRIMÉE** : même travail,
+étiquette T11, et elle n'a pas la suite. Voir § ⚠ point 9.
 **Aucun SQL posé depuis cette fenêtre.** La migration est un FICHIER, jouée
 uniquement en mémoire par son banc (PGlite). La pose passe par la fenêtre POSE.
 
@@ -10,7 +16,7 @@ uniquement en mémoire par son banc (PGlite). La pose passe par la fenêtre POSE
 
 ### VOLET A — DIVERGENZ
 
-**(a) Une levée CIBLÉE, bornée** — `supabase/migrations/20261024120000_t11_divergenz_gezielt_aufheben.sql`
+**(a) Une levée CIBLÉE, bornée** — `supabase/migrations/20261024120000_t10_divergenz_gezielt_aufheben.sql`
 - `divergenz_marken.quelle` (colonne neuve, nulle par défaut) : d'où vient la
   marque. Pour une cascade, son identifiant DÉTERMINISTE de journal
   (`baustelle_geloescht:<nom>`) — le même à l'échec et à la reprise, donc le
@@ -96,8 +102,8 @@ uniquement en mémoire par son banc (PGlite). La pose passe par la fenêtre POSE
 
 | banc | clauses | rouge avant | vert après |
 |---|---|---|---|
-| `src/__tests__/t11-divergenz-gezielt-aufheben-pglite.test.js` | 16 | 14 rouges / 1 vert¹ | **16** |
-| `src/modules/notifications/__tests__/t11-glocken-ohne-mann-und-ohne-adresse.test.js` | 13 | 11 rouges / 2 verts² | **13** |
+| `src/__tests__/t10-divergenz-gezielt-aufheben-pglite.test.js` | 16 | 14 rouges / 1 vert¹ | **16** |
+| `src/modules/notifications/__tests__/t10-glocken-ohne-mann-und-ohne-adresse.test.js` | 13 | 11 rouges / 2 verts² | **13** |
 
 ¹ la clause ① (« la cause est encore lisible dans k4b ») est verte avant comme
 après : c'est son métier, elle tombera le jour où la cause disparaît.
@@ -167,6 +173,13 @@ la liste ne grandit que par décision.
 `src/modules/verwaltung/__tests__/n217-ein-tag-zaehlt-einmal.test.js:24` —
 `'koerperAb' is defined but never used`. Vérifié sur le socle nu : il y est déjà.
 Fichier d'un autre lot, je n'y touche pas.
+
+**9. UNE BRANCHE PÉRIMÉE À IGNORER (ou à supprimer).**
+`origin/t11-divergenz-orphelines` (c79042f3) a été poussée avant que la précision
+de cadence n'arrive. Son contenu est le même travail sous l'étiquette T11, et elle
+ne portera aucune suite. Le train doit composer **`t10-divergenz-orphelines`**, et
+elle seule. Je ne l'ai pas supprimée : effacer une branche distante n'est pas un
+geste que je prends sur la foi d'un courrier entre fenêtres. Dis-le et je la retire.
 
 **8. Rien de touché à** `torwache.js` (intact), `src/legacy/App.jsx` (aucun jeton
 demandé, aucune ligne écrite), la digue wortlaut-444 (aucun style, aucun JSX),

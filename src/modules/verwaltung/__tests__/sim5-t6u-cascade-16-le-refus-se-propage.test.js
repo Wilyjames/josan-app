@@ -227,7 +227,7 @@ describe("SIM5 T6-U — cascade ⑯ : le refus du mois clos se propage", () => {
     const lignes = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8").split("\n");
     expect(lignes("../../../legacy/App.jsx").length).toBe(22594);
     const V = lignes("../repository.js");
-    // T11 (24.10.2026) : +26 lignes, et elles sont TOUTES au même endroit — la
+    // T10 (24.10.2026) : +26 lignes, et elles sont TOUTES au même endroit — la
     // neuvième branche de l'Austritt (les cloches du partant) et son pourquoi,
     // posée après Material. Les deux ancres de ce banc tiennent : celle de
     // l.1098 est AU-DESSUS de l'insertion et n'a pas bougé d'un caractère ;

@@ -1582,7 +1582,7 @@ const _notificationsRepositoryRoh = {
     return { entfernt: (r && r.entfernt) || 0, ids };
   },
   // ------------------------------------------------------------
-  //  T11 · 24.10.2026 — LA PORTE DU DÉPART. Un homme retiré laissait TOUTES
+  //  T10 · 24.10.2026 — LA PORTE DU DÉPART. Un homme retiré laissait TOUTES
   //  ses cloches personnelles derrière lui, pour toujours.
   //
   //  MESURÉ (docs/RENDUS/divergenzmarken-24-10.md) : deux des cinq cloches

@@ -350,7 +350,7 @@ export function erinnerungsFaellige(todos, now = new Date()) {
 }
 
 // ------------------------------------------------------------
-//  T11 · 24.10.2026 — L'ADRESSE SE VALIDE À L'ÉMISSION.
+//  T10 · 24.10.2026 — L'ADRESSE SE VALIDE À L'ÉMISSION.
 //
 //  MESURÉ (docs/RENDUS/divergenzmarken-24-10.md, § ②) : trois cloches de
 //  production portent une adresse `dispo:<drole>` qui n'a jamais existé —
