@@ -1,3 +1,16 @@
+> ## ⚠ CE DOCUMENT EST DEPASSE SUR UN POINT CENTRAL — lire d'abord
+> [LES-21-LIGNES-DE-PREUVE-PERIMEES.md](LES-21-LIGNES-DE-PREUVE-PERIMEES.md)
+>
+> Il affirme que **huit cellules scellent du vert avec un attendu qui dit
+> l'inverse**, et que la colonne écran porte `pass: 2`. **C'était vrai à la
+> mesure ; ce ne l'est plus.** Sur la tête courante, coloreur non corrigé :
+> **0** cellule scellée par un geste mort (sur 5 751 scellées), les dix
+> cellules d'unterkunft en `nicht gespielt`, et `summeSpalten.ecran.pass = 0`.
+> C'est la régénération de la chaîne qui suit les neuf fiches `monat` qui l'a
+> réparé — mon propre lot, en passant. Il reste **21 lignes de preuve
+> inertes**, qui ne scellent rien. Le diagnostic de la CAUSE et le correctif
+> ci-dessous restent valables ; seule la GRAVITÉ est d'un cran en dessous.
+
 # Vingt-et-un sceaux verts qui citent un geste mort — trouvé, mesuré, correctif prêt, décision due
 
 > **Un sceau hérité d'une fenêtre morte n'a pas de verdict.** La maison connaît
