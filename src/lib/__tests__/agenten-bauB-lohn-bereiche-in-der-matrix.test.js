@@ -161,12 +161,13 @@ describe("③ les garde-fous de la table valent aussi pour les deux nouveaux", (
 describe("④ AUCUN domaine preexistant n'a bouge d'un profil", () => {
   it("les dix-sept d'hier, liste exacte", () => {
     const AVANT = {
-      plan: ["master", "chefin", "teamleiter", "einsatzleiter"],
-      material: ["master", "chefin", "teamleiter", "einsatzleiter", "material"],
+      // 24.10.2026, ORDRE DE WILFRID (hotfix) : « par exemple le Einsatztabelle il peut voir sans ecrire ». Le Teamleiter quitte DISPO_PLAN_SCHREIBT (roles.js l.922) ; il garde la VUE. Clause remplacee 1:1.
+      plan: ["master", "chefin", "einsatzleiter"],
+      material: ["master", "chefin", "einsatzleiter", "material"],
       fuhrpark: ["master", "chefin", "fuhrpark"],
       bestaetigung: ["master", "chefin", "einsatzleiter"],
       durchfuehrung: ["master", "chefin", "einsatzleiter", "teamleiter", "lohn"],
-      nachtrag: ["master", "chefin", "teamleiter", "projektmanager"],
+      nachtrag: ["master", "chefin", "projektmanager"],
       nachtrag_entscheiden: ["master", "chefin"],
       abschluss: ["master", "chefin", "lohn"],
       ln: ["master", "chefin", "lnb"],

@@ -475,7 +475,7 @@ describe("A18 ⑫ la periode illisible arrive sous les yeux de qui peut la corri
     expect(APP.split("\n").length, "le nombre de lignes de App.jsx").toBe(22594);
     const l = APP.split("\n");
     expect(l[17256], "17257 — l'import du lecteur, etendu sur place")
-      .toContain('{leseWorkbook,parseRegister,zeitraumMeldung}=await import("../lib/excel.js")');
+      .toMatch(/\{leseWorkbook,parseRegister,zeitraumMeldung[,}].*=await import\("\.\.\/lib\/excel\.js"\)/);
     expect(l[17262], "17263 — l'avis, en fin de la ligne du compte des factures")
       .toMatch(/Rechnungen \(vorher \$\{alt\}\).*\);const zm=zeitraumMeldung\(rows\);if\(zm\)toast\(zm,"warn"\);\}$/);
     expect(l.filter((x) => x.includes("zeitraumMeldung")).length,

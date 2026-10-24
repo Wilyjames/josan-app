@@ -458,7 +458,7 @@ import { unterkunftRepository, UNTERKUNFT_QK, maUnterkunftAm, maHausStatus,
 // l'onglet Unterkunft → Entscheidung, lu par ses fonctions, sans copie.
 import { wochenplanSignal } from "../modules/unterkunft/tankgeld.js";
 import { regelMitKraftstoff } from "../modules/unterkunft/entscheidung.js"; import { ukPlanAnzeige } from "../modules/unterkunft/planAnzeige.js"; // T7 23.10 : la 🏠 mise en mot et en classe pour le plan (import posé sur une ligne existante — App.jsx est cité par numéro de ligne)
-import { unterkunftEntscheidungRegelnRepository, unterkunftEntscheidungRepository } from "../modules/unterkunft/repository.js"; import { bedarfKnopfZeigen, bedarfTageImKasten, bedarfDossierVomPlan, bedarfMelden } from "../modules/unterkunft/planBedarf.js"; // T8 24.10 : le Kasten demande le logement au manager (import posé sur une ligne existante — App.jsx est cité par numéro de ligne)
+import { unterkunftEntscheidungRegelnRepository, unterkunftEntscheidungRepository } from "../modules/unterkunft/repository.js"; import { bedarfKnopfZeigen, bedarfTageImKasten, bedarfDossierVomPlan, bedarfMelden } from "../modules/unterkunft/planBedarf.js"; import { unterkunftElMarkeRepository, UK_EL_MARKE_QK } from "../modules/unterkunft/elMarke.js"; import { ukPlanStufe, elBerechtigt, elMarkeSchalten } from "../modules/unterkunft/elPrime.js"; // T8 24.10 : le Kasten demande le logement au manager (import posé sur une ligne existante — App.jsx est cité par numéro de ligne) · SIM5 t9 24.10 : la case de l'Einsatzleiter (elMarke.js) et sa règle « le cocher prime » (elPrime.js), même appendice
 import { kraftstoffRepository } from "../modules/kraftstoff/repository.js";
 // 01.10.2026 · clause 305 — les producteurs des trois sources du menu de la
 // région Unterkunft et Kraftstoff (fenêtre 2), lus par `menueWelt`.
@@ -7515,8 +7515,8 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // fois, `unterkunftPasstZuBaustelle`) ; on ne la réécrit pas ici.
   const hausStufeVon=(nmw,uh,bAdr,bName)=>{
     if(uh)return unterkunftPasstZuBaustelle(uh.unterkunft,bName)?"vorhanden":"andere_baustelle";
-    return maHausStatus({maStart:startVon(nmw),baustellenAdr:bAdr,regeln:ukRegeln}).stufe;
-  };
+    return ukPlanStufe({stufe:maHausStatus({maStart:startVon(nmw),baustellenAdr:bAdr,regeln:ukRegeln}).stufe,uh,berechtigt:elBerechtigt({marken:elMarken,dossiers:ukDossiers,maRef:nmw,baustelle:bName})}); /* SIM5 t9 24.10 · Wilfrid : « son cocher PRIME sur la détection automatique … la détection automatique n'arrive sur le planning que si elle a été freigegeben par l'Unterkunftmanager ». LA RÈGLE DU BESOIN NE CHANGE PAS — `maHausStatus` reste l'autorité unique ; `ukPlanStufe` (elPrime.js) dit seulement si le PLAN en parle, et les trois compteurs du plan suivent par `hausStufeSeau` sans qu'une ligne d'écran change. */
+  };const ukElMarkenQ=useQuery({queryKey:UK_EL_MARKE_QK,queryFn:()=>unterkunftElMarkeRepository.liste()});const elMarken=ukElMarkenQ.data||[];const ukElDossierQ=useQuery({queryKey:["unterkunft","entscheidungen"],queryFn:()=>unterkunftEntscheidungRepository.liste()});const ukDossiers=ukElDossierQ.data||[]; /* SIM5 t9 : les DEUX sources que la règle lit — la case de l'Einsatzleiter et les dossiers (la Freigabe du manager se LIT du dossier, elle ne se stocke pas deux fois). Clef de la maison pour les décisions, comme UnterkunftBereich. */
   // Konzept FG 07.08 §20 : l'indicateur Fahrgemeinschaft par Mitarbeiter —
   // Fahrer / Mitfahrer / Problem — depuis les FG VALIDÉES, jamais un statut
   // de Schicht.
@@ -7647,9 +7647,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     ?`${monthLabel(monatVonTag(d))} — ${tt("Monat abgeschlossen: keine Änderung mehr möglich.")}`:"";
   // A2 : à la LECTURE du planning, réconcilie les absences avec les Zuweisungen
   // vertes — une Zuweisung bestätigt dont le MA est absent (Urlaub/Krank genehmigt
-  // ou state:verf 'nein') repasse en « pendeln », un planungs_fall documente le
-  // conflit et l'Einsatzleiter est notifié (rueckRepository, idempotent : n'écrit
-  // rien sans conflit neuf → pas de boucle). Profils lecture seule exclus.
+  // ou state:verf 'nein') repasse en « pendeln », planungs_fall documenté et
+  // Einsatzleitung notifiée (idempotent). Lecture seule exclue. T10 24.10 :
+  // `best.statusMap` HORS dépendances — Map neuf à chaque refetch, dont le sien.
   useEffect(()=>{
     if(nurLesen||!week||!week.tag||best.laedt)return;
     const maId=(name)=>maByName(data.stammdaten,name)?.id;
@@ -7664,7 +7664,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       .then(r=>{if(r&&r.faelle&&r.faelle.length&&toast)
         toast(`${r.faelle.length} bestätigte Zuweisung(en) wegen Abwesenheit auf „pendeln" gesetzt — Einsatzleitung benachrichtigt.`,"err");})
       .catch(e=>console.warn("[plan] abwesenheit-abgleich",e));
-  },[week&&week.tag,best.statusMap,abs,verf,nurLesen]);
+  },[week&&week.tag,best.laedt,abs,verf,nurLesen]);
   // Deep-link cloche : au clic sur une notif « plan », ouvrir le Kasten concerné
   // EN GRAND (Wortlaut 18.07). Déclencheur = planZiel.t. Placé AVANT le early-return
   // (règle des hooks) ; openKasten est résolu à l'exécution du callback.
@@ -10869,7 +10869,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                 {/* Wortlaut 45bis : LA COLONNE UNTERKUNFT — remontée automatique
                     du module, setzen manuel par jour et par homme. Choisir un
                     logement ferme proprement la période d'un autre (déménagé). */}
-                <td className="c">{(()=>{const uh=nmw&&dd?maUnterkunftAm(unterkuenfte,nmw,dd):null;
+                <td className="c">{(()=>{/* SIM5 t9 24.10 · Wilfrid : « c'est l'Einsatzleiter qui indique EN COCHANT "Unterkunft" qui a droit à l'Unterkunft ou pas — une simple case à cocher, comme celle pour "auto" ». UNE case par (personne, chantier) — la marque porte `title`, jamais le jour (elMarke.js). UNE case, UN FAIT : elle se montre cochée dès que le DROIT existe — que l'Einsatzleiter l'ait dit ou que le manager l'ait freigegeben (`elBerechtigt`, la seule réponse) ; sans quoi l'écran peignait le rouge avec la case décochée. Cocher pose le dossier A15 du train 8 : le manager le répertorie dans sa console. Décocher un homme DÉJÀ LOGÉ demande la question de la maison, clôt le dossier et prévient qui place (elPrime.js). */const uk9=nmw&&dd?maUnterkunftAm(unterkuenfte,nmw,dd):null;const ma9=effektiveZelle(pd).maId||(maByName(data.stammdaten,nmw)||{}).id||null;if(!nmw||!title)return null;return<label className="k2-marke" title={tt("Unterkunft nötig — die Einsatzleitung entscheidet")}><input type="checkbox" data-anker="wochenplan.unterkunft-berechtigt" data-tag={dd?isoDay(dd):""} data-kasten={bi} data-zeile={pi} data-ma={effektiveZelle(pd).maId||""} data-baustelle={title} aria-label={tt("Unterkunft nötig — die Einsatzleitung entscheidet")} checked={elBerechtigt({marken:elMarken,dossiers:ukDossiers,maRef:{maId:ma9,name:nmw},baustelle:title})} disabled={nurLesen} onChange={async e=>{try{if(monatSperrt(d))return;const akteur=DROLE_LABEL[drole]||"Einsatzplanung";const r=await elMarkeSchalten({markeRepo:unterkunftElMarkeRepository,entscheidungRepo:unterkunftEntscheidungRepository,maId:ma9,name:nmw,baustelle:title,gesetzt:e.target.checked,logiert:!!uk9,akteur,dossier:bedarfDossierVomPlan({maId:ma9,name:nmw,baustelle:title,tag:isoDay(dd),akteur,...bedarfTageImKasten({block:b,monday:week.monday,name:nmw,baustelle:title})}),fragen:()=>frage({titel:tt("Unterkunft abwählen?"),text:tt("Dieser Mitarbeiter ist bereits untergebracht — das Dossier wird geschlossen und der Unterkunft-Manager benachrichtigt."),okLabel:tt("Abwählen und Dossier schließen"),gefahr:true})});if(r.status==="abgebrochen"||r.status==="leer"||r.status==="nichts")return;toast(r.status==="abgewaehlt"?tt("Unterkunft-Berechtigung entfernt"):tt("Unterkunft-Berechtigung gesetzt ✓"),r.status==="abgewaehlt"?"info":"ok");}catch(err){toast(err.message,"err");}}}/>🏠</label>;})()}{(()=>{const uh=nmw&&dd?maUnterkunftAm(unterkuenfte,nmw,dd):null;
                   // Konzept 07.08 §7 : QUATRE états, pas deux — vorhanden ·
                   // fehlt (loin, sans lit) · Prüfung (adresse inconnue) ·
                   // nicht notwendig (habite à côté).
@@ -17254,13 +17254,13 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
   const upReg=(e)=>{const f=e.target.files&&e.target.files[0];if(!f)return;
     const rd=new FileReader();
     rd.onload=async(ev)=>{try{
-      const {leseWorkbook,parseRegister,zeitraumMeldung}=await import("../lib/excel.js");
+      const {leseWorkbook,parseRegister,zeitraumMeldung,geldMeldung}=await import("../lib/excel.js");
       const wb=leseWorkbook(ev.target.result);
       const rows=parseRegister(wb);
       if(!rows.length)throw new Error("Keine Rechnungszeilen erkannt");
       const alt=((rechnreg&&rechnreg.rows)||[]).length;
       setRechnreg({stand:new Date().toISOString(),rows});
-      toast(`Register geladen: ${rows.length} Rechnungen (vorher ${alt}) · Eingegangen netto gesamt ${euro(rows.reduce((s,r)=>s+r.eingNetto,0))}`);const zm=zeitraumMeldung(rows);if(zm)toast(zm,"warn");}
+      toast(`Register geladen: ${rows.length} Rechnungen (vorher ${alt}) · Eingegangen netto gesamt ${euro(rows.reduce((s,r)=>s+r.eingNetto,0))}`);const gm=geldMeldung(rows);if(gm)toast(gm,"warn");const zm=zeitraumMeldung(rows);if(zm)toast(zm,"warn");}
       catch(err){toast("Register-Fehler: "+err.message,"err");}};
     rd.readAsArrayBuffer(f);e.target.value="";};
   const baustellen=[...new Set(G.valid.map(e=>e.baustelle))];

@@ -268,7 +268,10 @@ export const WORTE = Object.freeze({
   //  Les trois que `unentziehbar("dokumentation")` protège du coup (roles.js, Q9) :
   //  leurs cases sont `disabled` — une recette qui tenterait de les décocher
   //  mesurerait un clic sans effet.
-  rechteUnentziehbar: ["Administrator", "Geschäftsführung", "Teamleiter"],
+  // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter sort du grise-standard de la matrice
+  // SCHREIBRECHTE ; `unentziehbar` ne protege plus que master + chefin (roles.js, SCHREIBRECHT_UNENTZIEHBAR).
+  // Cette table est une COPIE des libelles de l ecran : elle suit, elle ne decide pas.
+  rechteUnentziehbar: ["Administrator", "Geschäftsführung"],
 
   // --- la langue (i18n.auto.js, section fr) ---
   frTitel: "DOCUMENTATION DU SERVICE",

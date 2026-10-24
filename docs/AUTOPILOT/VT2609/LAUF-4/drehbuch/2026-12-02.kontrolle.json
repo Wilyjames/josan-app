@@ -399,7 +399,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -735,7 +735,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -1368,7 +1368,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -1728,7 +1728,7 @@
      "porte": "nichtkonformitaetenRepository.bewerten",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:1005",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1049",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -1736,7 +1736,7 @@
      "porte": "nichtkonformitaetenRepository.bewerten",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:953",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:997",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -1746,7 +1746,7 @@
      "porte": "nichtkonformitaetenRepository.bewerten",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:948",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:992",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer bewerten avec les mêmes schwere/wesentlich écrase bewertung par un objet équivalent (nouveau timestamp am) ; le dossier ne porte qu'UNE évaluation à la fois, jamais deux empilées",
@@ -1756,7 +1756,7 @@
      "porte": "nichtkonformitaetenRepository.bewerten",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:970",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1014",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "nichtkonformitaet_bewertet",
@@ -1766,7 +1766,7 @@
      "porte": "nichtkonformitaetenRepository.bewerten",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:971",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1015",
      "erwartung": "la ligne citée par le Gate Sweep n'envoie aucun avis : aucune cloche ne sonne pour ce geste (vert du Gate Sweep contredit par la source)",
      "ergebnis": "ok"
     },
@@ -1855,7 +1855,7 @@
      "porte": "nichtkonformitaetenRepository.bewerten",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:1005",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1049",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben",
@@ -1953,7 +1953,7 @@
      "porte": "nichtkonformitaetenRepository.bewerten",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:969",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1013",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -2080,7 +2080,7 @@
      "porte": "nichtkonformitaetenRepository.erfassen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:1005",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1049",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -2222,7 +2222,7 @@
      "porte": "nichtkonformitaetenRepository.erfassen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:1005",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1049",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "action absente de l'app du Mitarbeiter (aucun profil de bureau n'est sans ce droit)",
@@ -2434,7 +2434,7 @@
      "porte": "nichtkonformitaetenRepository.sofortmassnahme",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:1005",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1049",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -2442,7 +2442,7 @@
      "porte": "nichtkonformitaetenRepository.sofortmassnahme",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:953",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:997",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -2452,7 +2452,7 @@
      "porte": "nichtkonformitaetenRepository.sofortmassnahme",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:948",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:992",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouer sofortmassnahme avec le même texte écrase le champ par un objet équivalent (nouveau timestamp)",
@@ -2462,7 +2462,7 @@
      "porte": "nichtkonformitaetenRepository.sofortmassnahme",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:970",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1014",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "nichtkonformitaet_sofortmassnahme",
@@ -2472,7 +2472,7 @@
      "porte": "nichtkonformitaetenRepository.sofortmassnahme",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:971",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1015",
      "erwartung": "la ligne citée par le Gate Sweep n'envoie aucun avis : aucune cloche ne sonne pour ce geste (vert du Gate Sweep contredit par la source)",
      "ergebnis": "ok"
     },
@@ -2559,7 +2559,7 @@
      "porte": "nichtkonformitaetenRepository.sofortmassnahme",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:1005",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1049",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben",
@@ -2656,7 +2656,7 @@
      "porte": "nichtkonformitaetenRepository.sofortmassnahme",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/lib/audit/nichtkonformitaeten.js:969",
+     "zeile": "src/lib/audit/nichtkonformitaeten.js:1013",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
@@ -3485,7 +3485,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -3879,7 +3879,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -4636,7 +4636,7 @@
      "grund": "R2",
      "bedeutung": "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
      "ergebnis": "ok",
-     "erwartung": "R2 : poser schwere/wesentlich, les reposer à leur état d'avant PAR LA MÊME PORTE (un second bewerten), puis relire la bewertung"
+     "erwartung": "R2 NE S'APPLIQUE PAS À UNE PREMIÈRE ÉVALUATION, et l'essai ne se joue donc pas (LOT GS③, 24.10.2026). « Reposer l'état d'avant par la même porte » exige de pouvoir le DIRE : ici l'état d'avant est « JAMAIS ÉVALUÉ » (le dossier NK-20261202-0001 est à `erfasst`, nkStatus:794), et aucune entrée de `bewerten` ne l'exprime, la porte écrit toujours un objet `bewertung`. Aucune porte du fichier ne retire une évaluation non plus (les quatorze relues une à une : la seule qui porte `bewert` est `bewerten`). Le banc rejouait donc la même évaluation et accusait la porte d'un retour que l'essai n'avait pas tenté : « abweichungen erfasst avant, bewertet après » (1 des 22 rouges RÜCKWEG du 24.10). CE QUE LA PORTE DÉFAIT, ELLE LE DÉFAIT : une évaluation se reprend par une autre, valeur pour valeur (banc du lot, clause ⑤(b)), et c'est le seul retour qui existe. Sans entrée d'inverse nommée, le contrôle se compte dans `ruckwegSansInverse` et le banc rend NICHT SPIELBAR, ce qui est la mesure juste. Question produit posée et TRANCHÉE le 24.10 (coordination, avec la recommandation du lot) : NON, une évaluation ne devient pas retirable, ce serait une porte neuve, pas un Rückweg."
     }
    ],
    "deckt": [
@@ -4649,7 +4649,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "RÜCKWEG (R2) de nichtkonformitaetenRepository.bewerten : R2 : poser schwere/wesentlich, les reposer à leur état d'avant PAR LA MÊME PORTE (un second bewerten), puis relire la bewertung",
+   "text": "RÜCKWEG (R2) de nichtkonformitaetenRepository.bewerten : R2 NE S'APPLIQUE PAS À UNE PREMIÈRE ÉVALUATION, et l'essai ne se joue donc pas (LOT GS③, 24.10.2026). « Reposer l'état d'avant par la même porte » exige de pouvoir le DIRE : ici l'état d'avant est « JAMAIS ÉVALUÉ » (le dossier NK-20261202-0001 est à `erfasst`, nkStatus:794), et aucune entrée de `bewerten` ne l'exprime, la porte écrit toujours un objet `bewertung`. Aucune porte du fichier ne retire une évaluation non plus (les quatorze relues une à une : la seule qui porte `bewert` est `bewerten`). Le banc rejouait donc la même évaluation et accusait la porte d'un retour que l'essai n'avait pas tenté : « abweichungen erfasst avant, bewertet après » (1 des 22 rouges RÜCKWEG du 24.10). CE QUE LA PORTE DÉFAIT, ELLE LE DÉFAIT : une évaluation se reprend par une autre, valeur pour valeur (banc du lot, clause ⑤(b)), et c'est le seul retour qui existe. Sans entrée d'inverse nommée, le contrôle se compte dans `ruckwegSansInverse` et le banc rend NICHT SPIELBAR, ce qui est la mesure juste. Question produit posée et TRANCHÉE le 24.10 (coordination, avec la recommandation du lot) : NON, une évaluation ne devient pas retirable, ce serait une porte neuve, pas un Rückweg.",
    "rezept": {
     "schirm": "abweichungen",
     "anker": [

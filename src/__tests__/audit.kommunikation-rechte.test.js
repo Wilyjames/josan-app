@@ -91,8 +91,10 @@ describe("S-137 / S-138 · ce qui n'appartient qu'à un seul", () => {
     expect(SCHREIB_BEREICHE.berichte_lesen.standard).toContain("qm");
   });
 
-  it("③ le plan ne s'ÉCRIT que par quatre profils", () => {
-    expect(DISPO_PLAN_SCHREIBT).toEqual(["master", "chefin", "teamleiter", "einsatzleiter"]);
+  it("③ le plan ne s'ÉCRIT que par trois profils", () => {
+    // 24.10.2026, ORDRE DE WILFRID (hotfix) : « par exemple le Einsatztabelle il peut voir sans ecrire ». Le Teamleiter quitte DISPO_PLAN_SCHREIBT (roles.js l.922) et MATERIAL_SCHREIBT (l.930) ; il garde les DEUX VUES. Clause remplacee 1:1.
+    expect(DISPO_PLAN_SCHREIBT).toEqual(["master", "chefin", "einsatzleiter"]);
+    expect(DISPO_PLAN_SCHREIBT).not.toContain("teamleiter");
     expect(DISPO_PLAN_SCHREIBT).not.toContain("material");
     expect(DISPO_PLAN_SCHREIBT).not.toContain("lohn");
   });

@@ -296,7 +296,7 @@ export default function MaChatSchichten({ data, name, me, tt = (s) => s, nurLese
 // ------------------------------------------------------------
 //  Un fil ouvert (groupe de Schicht ou privé)
 // ------------------------------------------------------------
-function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nurLesen = false }) {
+export function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nurLesen = false }) {
   const { schicht, art, partner, archiviert, abteilung } = aktiv;
   const konv = useKonversation(aktiv.konvId, michId, { michName: name });
   const [txt, setTxt] = useState("");
@@ -493,10 +493,10 @@ function ChatFil({ aktiv, data, name, michId, tt, onZurueck, onDirekt, nurLesen 
                       <Initialen name={mmb.name} size={22} /><em>{mmb.name.split(" ")[0]}</em>
                       <span className="ctp-msg">✉</span>
                     </button>
-                    {(p.tel || p.mail) && (
+                    <span className="chat-team-aktionen">{(p.tel || p.mail) && (
                       <ContactActions name={p.name} tel={p.tel} mail={p.mail} size="sm" showLabel={false}
                         waMsg={tt("Hallo, kurze Frage zur Schicht:")} />
-                    )}
+                    )}</span>
                   </div>
                 );
               })

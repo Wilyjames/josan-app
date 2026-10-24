@@ -1055,13 +1055,13 @@ button.btn-wa:disabled{opacity:.55;cursor:default}
 .cfh-titel .fns{font-size:var(--fs-xs)}
 .chat-team-strip .chat-team-pill{cursor:pointer;border:1px solid ${C.line};background:#fff;font-family:inherit}
 .chat-team-strip .chat-team-pill:hover{border-color:${C.prim}}
-.chat-team-pill .ctp-msg{opacity:.65;font-size:var(--fs-sm);margin-left:2px}
+.chat-team-pill .ctp-msg{opacity:.65;font-size:var(--fs-sm);margin-left:2px;flex:0 0 auto}.chat-team-zeile .chat-team-pill em{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .chat-team-strip,.chat-team-liste{margin-bottom:10px}
-.chat-team-liste{display:flex;flex-direction:column;gap:8px}
-.chat-team-zeile{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.chat-team-zeile .chat-team-pill{cursor:pointer;border:1px solid ${C.line};background:#fff;font-family:inherit;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px}
-.chat-team-zeile .chat-team-pill:hover{border-color:${C.prim}}
-.cfh-contact{flex:0 0 auto}
+.chat-team-liste{display:flex;flex-direction:column;gap:8px;--ctz-pastille:minmax(0,13.5rem);--ctz-geste:32px}
+.chat-team-zeile{display:grid;grid-template-columns:var(--ctz-pastille) max-content;align-items:center;gap:10px;justify-content:start}
+.chat-team-zeile .chat-team-pill{cursor:pointer;border:1px solid ${C.line};background:#fff;font-family:inherit;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;box-sizing:border-box;width:100%;min-width:0;justify-content:flex-start;overflow:hidden}
+.chat-team-zeile .chat-team-pill:hover{border-color:${C.prim}}.chat-team-aktionen{display:flex;align-items:center;justify-self:start}.chat-team-aktionen .contact-actions{flex-wrap:nowrap;gap:var(--sp-2)}
+.cfh-contact{flex:0 0 auto}.chat-team-aktionen .ca-btn{box-sizing:border-box;flex:0 0 auto;width:var(--ctz-geste);height:var(--ctz-geste);min-height:var(--ctz-geste);padding:0;justify-content:center}@media(max-width:820px){.chat-team-liste{--ctz-pastille:minmax(0,1fr);--ctz-geste:var(--tap)}}
 [data-theme=dark] .chat-team-zeile .chat-team-pill{background:#1B222D;border-color:#28323F}
 .chat-datei{font-weight:700;opacity:.85}
 .lohn-form{display:grid;grid-template-columns:1fr 150px 1fr auto;gap:10px;align-items:center}
@@ -6517,7 +6517,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
    7 + 44 + 7 = 58 px ; l en-tete se calait 18 px trop haut et passait derriere
    elle des le premier defilement. */
 @media(max-width:820px){
- .mainbar .wp button{width:44px;min-width:44px}
+ .mainbar .wp button{width:44px;min-width:44px}.mainbar .plansend{height:var(--tap);min-height:var(--tap)}
  .demoact .mainbar{top:calc(58px + env(safe-area-inset-top))}
 }
 /* ---- fin coquille & navigation — premium 05.09 ---- */
@@ -7033,11 +7033,11 @@ input[type=month].inp{width:calc(15ch + 44px)}
  transition:border-color var(--tr),box-shadow var(--tr),transform var(--tr),background var(--tr)}
 .wp button:hover:not(:disabled){border:var(--bd-strong);box-shadow:var(--sh-2)}
 .wp button:active:not(:disabled){transform:scale(.97);box-shadow:var(--sh-1)}
-.wp button:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}
+.wp button:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}.mainbar .plansend{flex:0 0 auto;display:inline-flex;align-items:center;gap:7px;height:36px;padding:0 11px;box-sizing:border-box;border:var(--bd);border-radius:var(--r-m);box-shadow:var(--sh-1);background:var(--st-info-fl);color:var(--st-info);font-family:inherit;font-size:var(--fs-sm);font-weight:var(--fw-stark);white-space:nowrap;cursor:pointer;transition:border-color var(--tr),box-shadow var(--tr),transform var(--tr),opacity var(--tr)}.mainbar .plansend:hover:not(:disabled){border:var(--bd-strong);box-shadow:var(--sh-2)}.mainbar .plansend:active:not(:disabled){transform:scale(.97);box-shadow:var(--sh-1)}.mainbar .plansend:disabled{opacity:.45;box-shadow:none;cursor:not-allowed}.mainbar .plansend[aria-busy="true"]{opacity:.62;cursor:progress}
 .wp select{border:var(--bd);border-radius:var(--r-m);box-shadow:var(--sh-1);
  font-variant-numeric:tabular-nums;transition:border-color var(--tr),box-shadow var(--tr)}
 .wp select:hover{border:var(--bd-strong)}
-.wp select:focus{outline:none;border-color:${C.prim};box-shadow:var(--ring)}
+.wp select:focus{outline:none;border-color:${C.prim};box-shadow:var(--ring)}.mainbar .plansend:focus-visible{outline:none;border-color:${C.prim};box-shadow:var(--ring)}.plansend-i{font-size:var(--fs-md);line-height:1;flex:0 0 auto}.plansend-t{flex:0 0 auto}.plansend-n{flex:0 0 auto;min-width:20px;padding:0 5px;border-radius:999px;background:var(--st-info);color:var(--st-info-fl);font-size:var(--fs-xxs);font-weight:var(--fw-zahl);font-variant-numeric:tabular-nums;line-height:18px;text-align:center}
 [data-theme=dark] .wp button,[data-theme=dark] .wp select{border-color:#303C4C}
 .plan-toolbar .conf-pill{border:var(--bd);border-radius:999px;box-shadow:var(--sh-1);
  color:#8F6E2C;font-variant-numeric:tabular-nums}
@@ -18141,7 +18141,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
    puces vit chez .maapp (la doctrine « plus de cadres dans des cadres »
    la recouvre ici de toute facon, un remede pose sous elle mentirait). */
 .lma-t{margin:0;font-size:var(--t-klein);font-weight:var(--fw-stark);letter-spacing:.12em;text-transform:uppercase;color:var(--tx-muted)}
-.lma-horizonte{list-style:none;margin:0;padding:0;display:grid;
+.lma-horizonte{list-style:none;margin:0;padding:0;display:grid;align-items:start;
  grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:var(--sp-2);min-width:0}
 .lma-h{display:flex;flex-direction:column;gap:var(--sp-1);padding:var(--sp-3);border:var(--bd);
  border-radius:var(--r-s);background:var(--flaeche);min-width:0}
@@ -21115,12 +21115,12 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
    filet haut flottant, leurs titres au meme poids que les chiffres, et
    les puces d etat un semis de mots nus. Au-dessus de 620 px seulement :
    le filet haut tombe (l air separe les colonnes, le rail d accent reste
-   seul a parler pour l etat), le titre d horizon devient une
-   mini-etiquette, les chiffres montent d un cran, et les puces
-   reprennent la pilule douce de la passe du telephone — un fond, jamais
-   un lisere. Jetons seuls, aucune couleur en dur. */
+   seul a parler pour l etat), le titre devient une mini-etiquette, les
+   chiffres montent d un cran, et les puces reprennent la pilule douce du
+   telephone. T10, 24.10 : ce rail (box-shadow inset de 2px, l.19662) avait
+   perdu sa gouttiere ici — le padding ci-dessous la rend. Jetons seuls. */
 @media (min-width:621px){
- .maapp .lma-h{border-top:0;padding:var(--sp-1) 0}
+ .maapp .lma-h{border-top:0;padding:var(--sp-1) 0 var(--sp-1) var(--sp-3)}
  .maapp .lma-h-t{font-size:var(--fs-xs);font-weight:var(--fw-stark);letter-spacing:.08em;text-transform:uppercase;color:var(--tx-muted)}
  .maapp .lma-zahlen{font-size:var(--t-text)}
  .maapp .lma-dimensionen{gap:var(--sp-2)}

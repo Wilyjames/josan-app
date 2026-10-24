@@ -155,13 +155,14 @@ describe("JOSAN-V2-015 · LE COMPTE DES PIECES — l'ecriture n'est plus perdue"
       .toBeGreaterThan(trace[0]);
   });
 
-  it("⑤ et pourquoi la garde n'a PAS ete posee : `qm` lit `material` sans l'ecrire", () => {
+  // 24.10.2026, ORDRE DE WILFRID (hotfix) : « par exemple le Einsatztabelle il peut voir sans ecrire ». Le Teamleiter quitte DISPO_PLAN_SCHREIBT (roles.js l.922) et MATERIAL_SCHREIBT (l.930) ; il garde les DEUX VUES. Clause remplacee 1:1. Ils sont DEUX desormais a voir `material` sans l ecrire, et la raison de ne PAS poser la garde n en est que plus forte : la garde rendrait au Teamleiter un ecran VIDE, alors que l ordre lui promet « il peut voir sans ecrire ». Mesure refaite : `uebersicht` ne porte aucun `torWache("material")`, la lecture reste entiere.
+  it("⑤ et pourquoi la garde n'a PAS ete posee : `teamleiter` et `qm` lisent `material` sans l'ecrire", () => {
     // La seule mesure qui tranche entre les deux sorties. Si un profil VOIT
     // `material` sans pouvoir l'ECRIRE, alors `torWache("material")` devant
     // `uebersicht` lui rend un ecran vide.
     const voientSansEcrire = Object.keys(DISPO_ALLOW)
       .filter((r) => DISPO_ALLOW[r].includes("material") && !darfSchreiben("material", r));
-    expect(voientSansEcrire, "c'est `qm`, et lui seul").toEqual(["qm"]);
+    expect(voientSansEcrire, "le Teamleiter depuis le 24.10, et `qm`").toEqual(["teamleiter", "qm"]);
   });
 
   it("⑥ temoin : la meme paire, jouee l'une apres l'autre, ne perdait jamais rien", async () => {

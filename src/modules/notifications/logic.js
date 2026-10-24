@@ -390,6 +390,33 @@ export function aktionenFuer(n, opts) {
     out.unshift({ key: "ack", label: "Zur Kenntnis genommen", kind: "bestaetigen", prim: true });
   if ((istOffen(n) || !n.gelesen_am) && !out.some((a) => a.kind === "snooze"))
     out.push({ key: "snooze", label: "Erinnerung", kind: "snooze" });
+  // ------------------------------------------------------------
+  //  24.10.2026 — CONSULTATION PURE : ON N'OFFRE PAS CE QU'ON INTERDIT.
+  //
+  //  `nurAnsicht` est posé par la LECTURE d'un Postfach étranger
+  //  (notifications/postfach.js) sur la copie qu'elle rend — jamais sur un
+  //  avis du magasin, jamais écrit nulle part. Il dit : cet avis appartient à
+  //  quelqu'un d'autre, on le regarde.
+  //
+  //  Pourquoi ici et pas au seul clic : la barrière d'écriture du panneau
+  //  (NotificationBell, `if (!quittiert) return;`) suffirait à ce que rien ne
+  //  s'écrive, mais elle laisserait les boutons PEINTS. Or `aktionenFuer`
+  //  pousse un « ⏰ Erinnerung » sur tout avis non lu, et `gelesen_am` est ici
+  //  l'état lu du PROPRIÉTAIRE : l'Administrator qui ouvre la boîte de Dorian
+  //  verrait un geste offert sur chaque avis que Dorian n'a pas encore lu. La
+  //  doctrine de la maison est « sans handler, pas de bouton » (n°302, R6) —
+  //  un bouton qui ne peut rien faire est un mensonge d'écran.
+  //
+  //  `nav` reste : OUVRIR un écran est une lecture. Et si le repli « Öffnen »
+  //  n'a pas été posé plus haut (il ne l'est que sur une liste vide), on le
+  //  pose ici — on désarme, on n'enferme pas.
+  // ------------------------------------------------------------
+  if (n.nurAnsicht) {
+    const nav = out.filter((a) => a.kind === "nav");
+    if (nav.length) return nav;
+    return n.ziel && (n.ziel.view || n.ziel.tab)
+      ? [{ key: "open", label: "Öffnen", kind: "nav", prim: true, ziel: n.ziel }] : [];
+  }
   return out;
 }
 

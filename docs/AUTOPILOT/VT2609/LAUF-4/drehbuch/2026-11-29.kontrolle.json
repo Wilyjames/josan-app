@@ -59,7 +59,7 @@
      "konto": "p-vt2609-m03",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -509,7 +509,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -872,7 +872,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -1222,7 +1222,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -1618,7 +1618,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -2678,7 +2678,7 @@
      "profil": "verwaltung",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -3754,7 +3754,7 @@
      "konto": "p-vt2609-m01",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -4440,7 +4440,7 @@
      "profil": "fahrgemeinschaft",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -4778,7 +4778,7 @@
      "profil": "fahrgemeinschaft",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -5146,7 +5146,7 @@
      "profil": "fahrgemeinschaft",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -5550,7 +5550,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -5872,7 +5872,7 @@
      "profil": "fahrgemeinschaft",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -6224,7 +6224,7 @@
      "profil": "fuhrpark",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -6559,7 +6559,7 @@
      "profil": "fuhrpark",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -6911,7 +6911,7 @@
      "profil": "fuhrpark",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -7968,7 +7968,7 @@
      "profil": "teamleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -8722,7 +8722,7 @@
      "profil": "master",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -9049,7 +9049,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -9440,7 +9440,7 @@
      "profil": "lnb",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -9767,7 +9767,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -10104,7 +10104,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -10514,7 +10514,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -10842,7 +10842,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -11608,7 +11608,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -12006,7 +12006,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -12662,7 +12662,7 @@
      "profil": "lnb",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -13401,7 +13401,7 @@
      "profil": "lnb",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -13715,7 +13715,7 @@
      "profil": "lnb",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -14058,7 +14058,7 @@
      "profil": "lnb",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -14432,7 +14432,7 @@
      "profil": "lnb",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -14814,7 +14814,7 @@
      "profil": "lnb",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -15183,7 +15183,7 @@
      "profil": "lnb",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -15545,7 +15545,7 @@
      "profil": "lnb",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -16268,7 +16268,7 @@
      "profil": "lnb",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -17128,7 +17128,7 @@
      "profil": "lohn",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -17143,7 +17143,7 @@
      "porte": "lohnKlaerungRepository.anlegen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:748",
+     "zeile": "src/modules/lohn/klaerung.js:766",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -17265,7 +17265,7 @@
      "porte": "lohnKlaerungRepository.anlegen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:748",
+     "zeile": "src/modules/lohn/klaerung.js:766",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -17412,9 +17412,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.antworten (src/modules/lohn/klaerung.js:555)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.antworten (src/modules/lohn/klaerung.js:573)",
    "tor": "lohnKlaerungRepository.antworten",
-   "torOrt": "src/modules/lohn/klaerung.js:555",
+   "torOrt": "src/modules/lohn/klaerung.js:573",
    "eingabe": {
     "id": "<id du cas au statut « Frage gesendet »>",
     "antwort": "LAUF 4, essai : la Schicht a eu lieu, M05 était sur place",
@@ -17474,7 +17474,7 @@
      "porte": "lohnKlaerungRepository.antworten",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:748",
+     "zeile": "src/modules/lohn/klaerung.js:766",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -17482,7 +17482,7 @@
      "porte": "lohnKlaerungRepository.antworten",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:560",
+     "zeile": "src/modules/lohn/klaerung.js:578",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -17497,7 +17497,7 @@
      "porte": "lohnKlaerungRepository.antworten",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:558",
+     "zeile": "src/modules/lohn/klaerung.js:576",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur un cas déjà répondu, la porte relit le statut (« Antwort erhalten ») et refuse : aucune seconde réponse, aucune seconde ligne de Verlauf, aucune seconde cloche",
@@ -17507,7 +17507,7 @@
      "porte": "lohnKlaerungRepository.antworten",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:564",
+     "zeile": "src/modules/lohn/klaerung.js:582",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lohnklaerung_beantwortet",
@@ -17517,7 +17517,7 @@
      "porte": "lohnKlaerungRepository.antworten",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:565",
+     "zeile": "src/modules/lohn/klaerung.js:583",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -17570,9 +17570,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.antworten (src/modules/lohn/klaerung.js:555)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.antworten (src/modules/lohn/klaerung.js:573)",
    "tor": "lohnKlaerungRepository.antworten",
-   "torOrt": "src/modules/lohn/klaerung.js:555",
+   "torOrt": "src/modules/lohn/klaerung.js:573",
    "eingabe": {
     "id": "<id du cas au statut « Frage gesendet »>",
     "antwort": "LAUF 4, essai : la Schicht a eu lieu, M05 était sur place",
@@ -17607,7 +17607,7 @@
      "porte": "lohnKlaerungRepository.antworten",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:748",
+     "zeile": "src/modules/lohn/klaerung.js:766",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Durchführung“ nicht schreiben",
@@ -17657,9 +17657,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.antworten (src/modules/lohn/klaerung.js:555)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.antworten (src/modules/lohn/klaerung.js:573)",
    "tor": "lohnKlaerungRepository.antworten",
-   "torOrt": "src/modules/lohn/klaerung.js:555",
+   "torOrt": "src/modules/lohn/klaerung.js:573",
    "eingabe": {
     "id": "<id du cas au statut « Frage gesendet »>",
     "antwort": "second onglet : autre réponse",
@@ -17677,7 +17677,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnklaerung",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/lohn/klaerung.js:563"
+      "clefQuelle": "src/modules/lohn/klaerung.js:581"
      },
      {
       "was": "état final",
@@ -17707,7 +17707,7 @@
      "porte": "lohnKlaerungRepository.antworten",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:563",
+     "zeile": "src/modules/lohn/klaerung.js:581",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Keine offene Frage zu diesem Fall",
@@ -17716,7 +17716,7 @@
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:lohnklaerung",
-      "clefQuelle": "src/modules/lohn/klaerung.js:563"
+      "clefQuelle": "src/modules/lohn/klaerung.js:581"
      },
      "endzustand": "le cas porte la réponse du premier onglet ; la seconde écriture, rejouée sur l'état frais après la collision, voit le statut déjà « Antwort erhalten »"
     }
@@ -17817,7 +17817,7 @@
      "porte": "lohnKlaerungRepository.fragen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:748",
+     "zeile": "src/modules/lohn/klaerung.js:766",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -17845,7 +17845,7 @@
      "porte": "lohnKlaerungRepository.fragen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:528",
+     "zeile": "src/modules/lohn/klaerung.js:546",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lohnklaerung_gefragt",
@@ -17855,7 +17855,7 @@
      "porte": "lohnKlaerungRepository.fragen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:534",
+     "zeile": "src/modules/lohn/klaerung.js:552",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -17948,7 +17948,7 @@
      "porte": "lohnKlaerungRepository.fragen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:748",
+     "zeile": "src/modules/lohn/klaerung.js:766",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -18017,7 +18017,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnklaerung",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/lohn/klaerung.js:527"
+      "clefQuelle": "src/modules/lohn/klaerung.js:545"
      },
      {
       "was": "état final",
@@ -18047,14 +18047,14 @@
      "porte": "lohnKlaerungRepository.fragen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:527",
+     "zeile": "src/modules/lohn/klaerung.js:545",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:lohnklaerung",
-      "clefQuelle": "src/modules/lohn/klaerung.js:527"
+      "clefQuelle": "src/modules/lohn/klaerung.js:545"
      },
      "endzustand": "le cas porte la question du second onglet (frage et frageTs remplacés) au statut « Frage gesendet » ; deux lignes lohnklaerung_gefragt et deux cloches restent, rien de plus perdu que l'ancienne formulation"
     }
@@ -18094,9 +18094,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigeben (src/modules/lohn/klaerung.js:605)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigeben (src/modules/lohn/klaerung.js:623)",
    "tor": "lohnKlaerungRepository.freigeben",
-   "torOrt": "src/modules/lohn/klaerung.js:605",
+   "torOrt": "src/modules/lohn/klaerung.js:623",
    "eingabe": {
     "id": "<id du cas au statut « geklärt »>",
     "akteur": "Sabine Krug",
@@ -18156,7 +18156,7 @@
      "porte": "lohnKlaerungRepository.freigeben",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:748",
+     "zeile": "src/modules/lohn/klaerung.js:766",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -18164,7 +18164,7 @@
      "porte": "lohnKlaerungRepository.freigeben",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:609",
+     "zeile": "src/modules/lohn/klaerung.js:627",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -18179,7 +18179,7 @@
      "porte": "lohnKlaerungRepository.freigeben",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:607",
+     "zeile": "src/modules/lohn/klaerung.js:625",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur un cas déjà libéré, la porte relit le statut, qui n'est plus « geklärt », et refuse : aucune seconde ligne de Verlauf, aucune seconde cloche",
@@ -18189,7 +18189,7 @@
      "porte": "lohnKlaerungRepository.freigeben",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:615",
+     "zeile": "src/modules/lohn/klaerung.js:633",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lohnklaerung_freigegeben",
@@ -18252,9 +18252,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigeben (src/modules/lohn/klaerung.js:605)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigeben (src/modules/lohn/klaerung.js:623)",
    "tor": "lohnKlaerungRepository.freigeben",
-   "torOrt": "src/modules/lohn/klaerung.js:605",
+   "torOrt": "src/modules/lohn/klaerung.js:623",
    "eingabe": {
     "id": "<id du cas au statut « geklärt »>",
     "akteur": "Qualitätsmanagement",
@@ -18288,7 +18288,7 @@
      "porte": "lohnKlaerungRepository.freigeben",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:748",
+     "zeile": "src/modules/lohn/klaerung.js:766",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -18338,9 +18338,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigeben (src/modules/lohn/klaerung.js:605)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigeben (src/modules/lohn/klaerung.js:623)",
    "tor": "lohnKlaerungRepository.freigeben",
-   "torOrt": "src/modules/lohn/klaerung.js:605",
+   "torOrt": "src/modules/lohn/klaerung.js:623",
    "eingabe": {
     "id": "<id du cas au statut « geklärt »>",
     "akteur": "Bettina Rau",
@@ -18357,7 +18357,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnklaerung",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/lohn/klaerung.js:614"
+      "clefQuelle": "src/modules/lohn/klaerung.js:632"
      },
      {
       "was": "état final",
@@ -18387,7 +18387,7 @@
      "porte": "lohnKlaerungRepository.freigeben",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:614",
+     "zeile": "src/modules/lohn/klaerung.js:632",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Erst klären, dann freigeben",
@@ -18396,7 +18396,7 @@
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:lohnklaerung",
-      "clefQuelle": "src/modules/lohn/klaerung.js:614"
+      "clefQuelle": "src/modules/lohn/klaerung.js:632"
      },
      "endzustand": "le cas est libéré une seule fois ; la seconde écriture, rejouée sur l'état frais après la collision, voit le statut déjà « für Lohn freigegeben »"
     }
@@ -18435,9 +18435,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.geklaert (src/modules/lohn/klaerung.js:575)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.geklaert (src/modules/lohn/klaerung.js:593)",
    "tor": "lohnKlaerungRepository.geklaert",
-   "torOrt": "src/modules/lohn/klaerung.js:575",
+   "torOrt": "src/modules/lohn/klaerung.js:593",
    "eingabe": {
     "id": "<id du cas au statut « Antwort erhalten »>",
     "entscheidung": "LAUF 4, essai : Schicht bezahlt, Bestätigung nachgetragen",
@@ -18481,7 +18481,7 @@
      "profil": "lohn",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -18497,7 +18497,7 @@
      "porte": "lohnKlaerungRepository.geklaert",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:748",
+     "zeile": "src/modules/lohn/klaerung.js:766",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -18505,7 +18505,7 @@
      "porte": "lohnKlaerungRepository.geklaert",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:580",
+     "zeile": "src/modules/lohn/klaerung.js:598",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -18515,7 +18515,7 @@
      "porte": "lohnKlaerungRepository.geklaert",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:578",
+     "zeile": "src/modules/lohn/klaerung.js:596",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur un cas déjà « geklärt », la porte réécrit la décision (geklaertTs rafraîchi) et ajoute une seconde ligne de Verlauf ; rien ne détecte la répétition",
@@ -18525,7 +18525,7 @@
      "porte": "lohnKlaerungRepository.geklaert",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:599",
+     "zeile": "src/modules/lohn/klaerung.js:617",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lohnklaerung_geklaert",
@@ -18586,9 +18586,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.geklaert (src/modules/lohn/klaerung.js:575)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.geklaert (src/modules/lohn/klaerung.js:593)",
    "tor": "lohnKlaerungRepository.geklaert",
-   "torOrt": "src/modules/lohn/klaerung.js:575",
+   "torOrt": "src/modules/lohn/klaerung.js:593",
    "eingabe": {
     "id": "<id du cas au statut « Antwort erhalten »>",
     "entscheidung": "LAUF 4, essai : Schicht bezahlt, Bestätigung nachgetragen",
@@ -18623,7 +18623,7 @@
      "porte": "lohnKlaerungRepository.geklaert",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:748",
+     "zeile": "src/modules/lohn/klaerung.js:766",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -18673,9 +18673,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.geklaert (src/modules/lohn/klaerung.js:575)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.geklaert (src/modules/lohn/klaerung.js:593)",
    "tor": "lohnKlaerungRepository.geklaert",
-   "torOrt": "src/modules/lohn/klaerung.js:575",
+   "torOrt": "src/modules/lohn/klaerung.js:593",
    "eingabe": {
     "id": "<id du cas au statut « Antwort erhalten »>",
     "entscheidung": "second onglet : décision reformulée",
@@ -18691,7 +18691,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnklaerung",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/lohn/klaerung.js:598"
+      "clefQuelle": "src/modules/lohn/klaerung.js:616"
      },
      {
       "was": "état final",
@@ -18721,14 +18721,14 @@
      "porte": "lohnKlaerungRepository.geklaert",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:598",
+     "zeile": "src/modules/lohn/klaerung.js:616",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:lohnklaerung",
-      "clefQuelle": "src/modules/lohn/klaerung.js:598"
+      "clefQuelle": "src/modules/lohn/klaerung.js:616"
      },
      "endzustand": "le cas porte la décision du second onglet au statut « geklärt » ; deux lignes lohnklaerung_geklaert (la seconde de « geklärt » à « geklärt »)"
     }
@@ -18767,9 +18767,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.kostenmodellSetzen (src/modules/statistik/repository.js:932)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.kostenmodellSetzen (src/modules/statistik/repository.js:963)",
    "tor": "statistikRepository.kostenmodellSetzen",
-   "torOrt": "src/modules/statistik/repository.js:932",
+   "torOrt": "src/modules/statistik/repository.js:963",
    "eingabe": {
     "kategorie": "leasing",
     "wirkung": "aufteilen",
@@ -18811,7 +18811,7 @@
      "profil": "statistiker",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -18826,7 +18826,7 @@
      "porte": "statistikRepository.kostenmodellSetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:942",
+     "zeile": "src/modules/statistik/repository.js:973",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -18904,9 +18904,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.kostenmodellSetzen (src/modules/statistik/repository.js:932)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.kostenmodellSetzen (src/modules/statistik/repository.js:963)",
    "tor": "statistikRepository.kostenmodellSetzen",
-   "torOrt": "src/modules/statistik/repository.js:932",
+   "torOrt": "src/modules/statistik/repository.js:963",
    "eingabe": {
     "kategorie": "leasing",
     "wirkung": "aufteilen",
@@ -18943,7 +18943,7 @@
      "porte": "statistikRepository.kostenmodellSetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:942",
+     "zeile": "src/modules/statistik/repository.js:973",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -18993,9 +18993,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.kostenmodellSetzen (src/modules/statistik/repository.js:932)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.kostenmodellSetzen (src/modules/statistik/repository.js:963)",
    "tor": "statistikRepository.kostenmodellSetzen",
-   "torOrt": "src/modules/statistik/repository.js:932",
+   "torOrt": "src/modules/statistik/repository.js:963",
    "eingabe": {
     "kategorie": "leasing",
     "wirkung": "pauschal_tage",
@@ -19089,9 +19089,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.kostenmodellSetzen (src/modules/statistik/repository.js:932)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.kostenmodellSetzen (src/modules/statistik/repository.js:963)",
    "tor": "statistikRepository.kostenmodellSetzen",
-   "torOrt": "src/modules/statistik/repository.js:932",
+   "torOrt": "src/modules/statistik/repository.js:963",
    "eingabe": {
     "kategorie": "leasing",
     "wirkung": "aufteilen",
@@ -19158,9 +19158,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.rechnungZeitraumSetzen (src/modules/statistik/repository.js:926)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.rechnungZeitraumSetzen (src/modules/statistik/repository.js:957)",
    "tor": "statistikRepository.rechnungZeitraumSetzen",
-   "torOrt": "src/modules/statistik/repository.js:926",
+   "torOrt": "src/modules/statistik/repository.js:957",
    "eingabe": {
     "nr": "RE-VT2609-9003",
     "von": "2026-11-01",
@@ -19230,9 +19230,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.rechnungZeitraumSetzen (src/modules/statistik/repository.js:926)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.rechnungZeitraumSetzen (src/modules/statistik/repository.js:957)",
    "tor": "statistikRepository.rechnungZeitraumSetzen",
-   "torOrt": "src/modules/statistik/repository.js:926",
+   "torOrt": "src/modules/statistik/repository.js:957",
    "eingabe": {
     "nr": "RE-VT2609-9003",
     "von": "2026-11-01",
@@ -19277,7 +19277,7 @@
      "porte": "statistikRepository.rechnungZeitraumSetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:942",
+     "zeile": "src/modules/statistik/repository.js:973",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -19359,9 +19359,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.rechnungZeitraumSetzen (src/modules/statistik/repository.js:926)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.rechnungZeitraumSetzen (src/modules/statistik/repository.js:957)",
    "tor": "statistikRepository.rechnungZeitraumSetzen",
-   "torOrt": "src/modules/statistik/repository.js:926",
+   "torOrt": "src/modules/statistik/repository.js:957",
    "eingabe": {
     "nr": "RE-VT2609-9003",
     "von": "2026-11-01",
@@ -19392,7 +19392,7 @@
      "porte": "statistikRepository.rechnungZeitraumSetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:942",
+     "zeile": "src/modules/statistik/repository.js:973",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -19442,9 +19442,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.rechnungZeitraumSetzen (src/modules/statistik/repository.js:926)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.rechnungZeitraumSetzen (src/modules/statistik/repository.js:957)",
    "tor": "statistikRepository.rechnungZeitraumSetzen",
-   "torOrt": "src/modules/statistik/repository.js:926",
+   "torOrt": "src/modules/statistik/repository.js:957",
    "eingabe": {
     "nr": "RE-VT2609-9003",
     "von": "2026-11-01",
@@ -19965,7 +19965,7 @@
      "profil": "verwaltung",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -20332,7 +20332,7 @@
    ]
   },
   {
-   "id": "2026-11-29|master|rechte-entzug|berichte_lesen|qm#kontrolle",
+   "id": "2026-11-29|master|rechte-entzug|berichte_lesen|teamleiter#kontrolle",
    "tag": "2026-11-29",
    "uhr": "2026-11-29T19:32",
    "akteur": {
@@ -20345,9 +20345,9 @@
    "torOrt": null,
    "eingabe": {
     "bereich": "berichte_lesen",
-    "rolle": "qm",
+    "rolle": "teamleiter",
     "an": false,
-    "zelle": "schreibrecht.berichte_lesen.qm",
+    "zelle": "schreibrecht.berichte_lesen.teamleiter",
     "vorher": "checked"
    },
    "erwartet": {
@@ -20355,7 +20355,7 @@
    },
    "lesen": [
     {
-     "profil": "qm",
+     "profil": "teamleiter",
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "Schreibrecht entzogen"
@@ -20372,7 +20372,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master retire le droit « Berichte lesen » à Qualitätsmanagement pendant que son écran est ouvert",
+   "text": "Le Master retire le droit « Berichte lesen » à Marco Lenz pendant que son écran est ouvert",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -20382,12 +20382,12 @@
    }
   },
   {
-   "id": "2026-11-29|qm|recht-entzogen|koordinationRepository.berichtAlsGelesen#kontrolle",
+   "id": "2026-11-29|teamleiter|recht-entzogen|koordinationRepository.berichtAlsGelesen#kontrolle",
    "tag": "2026-11-29",
    "uhr": "2026-11-29T19:33",
    "akteur": {
-    "profil": "qm",
-    "konto": "p-rolle-qm"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtAlsGelesen (src/modules/koordination/repository.js:1942)",
@@ -20395,8 +20395,8 @@
    "torOrt": "src/modules/koordination/repository.js:1942",
    "eingabe": {
     "id": "vt2609-bericht-einsatzleiter-01",
-    "akteur": "Qualitätsmanagement",
-    "rolle": "qm",
+    "akteur": "Marco Lenz",
+    "rolle": "teamleiter",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -20408,12 +20408,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Berichte lesen“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Berichte lesen“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "qm",
+     "profil": "teamleiter",
      "schirm": "koord",
      "anker": "bericht-leser",
      "ort": "Koordination › Berichte der Abteilungen › Bericht lesen"
@@ -20430,9 +20430,9 @@
      "zeile": "src/modules/koordination/repository.js:1971",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Berichte lesen“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Berichte lesen“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "qm",
+     "halter": "teamleiter",
      "bereich": "berichte_lesen"
     }
    ],
@@ -20446,7 +20446,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Qualitätsmanagement, droit retiré dans la même session, tente koordinationRepository.berichtAlsGelesen : refus",
+   "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.berichtAlsGelesen : refus",
    "rezept": {
     "schirm": "koord",
     "anker": [
@@ -20459,7 +20459,7 @@
     "BE|gf|chefin-bericht-lesen"
    ],
    "nach": [
-    "2026-11-29|master|rechte-entzug|berichte_lesen|qm#kontrolle"
+    "2026-11-29|master|rechte-entzug|berichte_lesen|teamleiter#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -20468,12 +20468,12 @@
    }
   },
   {
-   "id": "2026-11-29|qm|recht-entzogen|koordinationRepository.berichtAnlageNachreichen#kontrolle",
+   "id": "2026-11-29|teamleiter|recht-entzogen|koordinationRepository.berichtAnlageNachreichen#kontrolle",
    "tag": "2026-11-29",
    "uhr": "2026-11-29T19:33",
    "akteur": {
-    "profil": "qm",
-    "konto": "p-rolle-qm"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtAnlageNachreichen (src/modules/koordination/repository.js:1943)",
@@ -20487,8 +20487,8 @@
      "size": 248000,
      "type": "application/pdf"
     },
-    "akteur": "Qualitätsmanagement",
-    "rolle": "qm",
+    "akteur": "Marco Lenz",
+    "rolle": "teamleiter",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -20500,12 +20500,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Berichte lesen“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Berichte lesen“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "qm",
+     "profil": "teamleiter",
      "schirm": "koord",
      "anker": "bericht-leser-anlage-senden",
      "ort": "Koordination › Bericht-Leser › Anhang nachreichen"
@@ -20522,9 +20522,9 @@
      "zeile": "src/modules/koordination/repository.js:1971",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Berichte lesen“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Berichte lesen“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "qm",
+     "halter": "teamleiter",
      "bereich": "berichte_lesen"
     }
    ],
@@ -20538,7 +20538,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Qualitätsmanagement, droit retiré dans la même session, tente koordinationRepository.berichtAnlageNachreichen : refus",
+   "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.berichtAnlageNachreichen : refus",
    "rezept": {
     "schirm": "koord",
     "anker": [
@@ -20550,7 +20550,7 @@
     "U|bericht-leser|bl-r2"
    ],
    "nach": [
-    "2026-11-29|master|rechte-entzug|berichte_lesen|qm#kontrolle"
+    "2026-11-29|master|rechte-entzug|berichte_lesen|teamleiter#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -20559,7 +20559,7 @@
    }
   },
   {
-   "id": "2026-11-29|master|rechte-rueckgabe|berichte_lesen|qm#kontrolle",
+   "id": "2026-11-29|master|rechte-rueckgabe|berichte_lesen|teamleiter#kontrolle",
    "tag": "2026-11-29",
    "uhr": "2026-11-29T19:34",
    "akteur": {
@@ -20572,9 +20572,9 @@
    "torOrt": null,
    "eingabe": {
     "bereich": "berichte_lesen",
-    "rolle": "qm",
+    "rolle": "teamleiter",
     "an": true,
-    "zelle": "schreibrecht.berichte_lesen.qm",
+    "zelle": "schreibrecht.berichte_lesen.teamleiter",
     "vorher": "unchecked"
    },
    "erwartet": {
@@ -20582,7 +20582,7 @@
    },
    "lesen": [
     {
-     "profil": "qm",
+     "profil": "teamleiter",
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "Schreibrecht erhalten"
@@ -20599,7 +20599,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master rend le droit « Berichte lesen » à Qualitätsmanagement",
+   "text": "Le Master rend le droit « Berichte lesen » à Marco Lenz",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -20608,8 +20608,8 @@
     "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "nach": [
-    "2026-11-29|qm|recht-entzogen|koordinationRepository.berichtAlsGelesen#kontrolle",
-    "2026-11-29|qm|recht-entzogen|koordinationRepository.berichtAnlageNachreichen#kontrolle"
+    "2026-11-29|teamleiter|recht-entzogen|koordinationRepository.berichtAlsGelesen#kontrolle",
+    "2026-11-29|teamleiter|recht-entzogen|koordinationRepository.berichtAnlageNachreichen#kontrolle"
    ]
   },
   {
@@ -22795,9 +22795,9 @@
     "konto": "p-rolle-einsatzleiter"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.antworten (src/modules/lohn/klaerung.js:555)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.antworten (src/modules/lohn/klaerung.js:573)",
    "tor": "lohnKlaerungRepository.antworten",
-   "torOrt": "src/modules/lohn/klaerung.js:555",
+   "torOrt": "src/modules/lohn/klaerung.js:573",
    "eingabe": {
     "id": "<id du cas au statut « Frage gesendet »>",
     "antwort": "LAUF 4, essai : la Schicht a eu lieu, M05 était sur place",
@@ -22832,7 +22832,7 @@
      "porte": "lohnKlaerungRepository.antworten",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:748",
+     "zeile": "src/modules/lohn/klaerung.js:766",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Durchführung“ nicht schreiben",
@@ -24312,7 +24312,7 @@
      "konto": "p-vt2609-m03",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -24744,7 +24744,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -25156,7 +25156,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -25537,7 +25537,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -25940,7 +25940,7 @@
      "profil": "verwaltung",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -26256,7 +26256,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -26747,7 +26747,7 @@
      "profil": "fahrgemeinschaft",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -27099,7 +27099,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -27505,7 +27505,7 @@
      "profil": "fahrgemeinschaft",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -27833,7 +27833,7 @@
      "profil": "verwaltung",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -28066,7 +28066,7 @@
      "profil": "fuhrpark",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -28657,7 +28657,7 @@
      "profil": "fuhrpark",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -28996,7 +28996,7 @@
      "profil": "einsatzleiter",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -30482,7 +30482,7 @@
      "profil": "lnb",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -30941,7 +30941,7 @@
      "profil": "lnb",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -31305,7 +31305,7 @@
      "profil": "lnb",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -31530,7 +31530,7 @@
      "profil": "lnb",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -32431,7 +32431,7 @@
      "konto": "p-vt2609-m01",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -32720,9 +32720,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.fallVerwerfen (src/modules/lohn/klaerung.js:684)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.fallVerwerfen (src/modules/lohn/klaerung.js:702)",
    "tor": "lohnKlaerungRepository.fallVerwerfen",
-   "torOrt": "src/modules/lohn/klaerung.js:684",
+   "torOrt": "src/modules/lohn/klaerung.js:702",
    "eingabe": {
     "id": "<id d'un cas ouvert au statut « Klärung erforderlich », rendu par lohnKlaerungRepository.anlegen>",
     "grund": "",
@@ -32758,7 +32758,7 @@
      "porte": "lohnKlaerungRepository.fallVerwerfen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:687",
+     "zeile": "src/modules/lohn/klaerung.js:705",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
@@ -32799,9 +32799,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.fallVerwerfen (src/modules/lohn/klaerung.js:684)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.fallVerwerfen (src/modules/lohn/klaerung.js:702)",
    "tor": "lohnKlaerungRepository.fallVerwerfen",
-   "torOrt": "src/modules/lohn/klaerung.js:684",
+   "torOrt": "src/modules/lohn/klaerung.js:702",
    "eingabe": {
     "id": "<id d'un cas ouvert au statut « Klärung erforderlich », rendu par lohnKlaerungRepository.anlegen>",
     "grund": "LAUF 4, essai : cas ouvert sur le mauvais homme",
@@ -32869,7 +32869,7 @@
      "porte": "lohnKlaerungRepository.fallVerwerfen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:748",
+     "zeile": "src/modules/lohn/klaerung.js:766",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -32877,7 +32877,7 @@
      "porte": "lohnKlaerungRepository.fallVerwerfen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:691",
+     "zeile": "src/modules/lohn/klaerung.js:709",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -32892,7 +32892,7 @@
      "porte": "lohnKlaerungRepository.fallVerwerfen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:689",
+     "zeile": "src/modules/lohn/klaerung.js:707",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur un cas déjà écarté, la porte relit le drapeau et refuse : aucune seconde ligne de Verlauf, aucune seconde cloche",
@@ -32902,7 +32902,7 @@
      "porte": "lohnKlaerungRepository.fallVerwerfen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:700",
+     "zeile": "src/modules/lohn/klaerung.js:718",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lohnklaerung_verworfen",
@@ -32912,7 +32912,7 @@
      "porte": "lohnKlaerungRepository.fallVerwerfen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:708",
+     "zeile": "src/modules/lohn/klaerung.js:726",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -32985,9 +32985,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.fallVerwerfen (src/modules/lohn/klaerung.js:684)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.fallVerwerfen (src/modules/lohn/klaerung.js:702)",
    "tor": "lohnKlaerungRepository.fallVerwerfen",
-   "torOrt": "src/modules/lohn/klaerung.js:684",
+   "torOrt": "src/modules/lohn/klaerung.js:702",
    "eingabe": {
     "id": "<id d'un cas ouvert au statut « Klärung erforderlich », rendu par lohnKlaerungRepository.anlegen>",
     "grund": "LAUF 4, essai : cas ouvert sur le mauvais homme",
@@ -33023,7 +33023,7 @@
      "porte": "lohnKlaerungRepository.fallVerwerfen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:748",
+     "zeile": "src/modules/lohn/klaerung.js:766",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -33074,9 +33074,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.fallVerwerfen (src/modules/lohn/klaerung.js:684)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.fallVerwerfen (src/modules/lohn/klaerung.js:702)",
    "tor": "lohnKlaerungRepository.fallVerwerfen",
-   "torOrt": "src/modules/lohn/klaerung.js:684",
+   "torOrt": "src/modules/lohn/klaerung.js:702",
    "eingabe": {
     "id": "<id d'un cas ouvert au statut « Klärung erforderlich », rendu par lohnKlaerungRepository.anlegen>",
     "grund": "LAUF 4, essai : second onglet, même cas",
@@ -33095,7 +33095,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnklaerung",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/lohn/klaerung.js:699"
+      "clefQuelle": "src/modules/lohn/klaerung.js:717"
      },
      {
       "was": "état final",
@@ -33125,7 +33125,7 @@
      "porte": "lohnKlaerungRepository.fallVerwerfen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:699",
+     "zeile": "src/modules/lohn/klaerung.js:717",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Der Fall ist bereits verworfen",
@@ -33134,7 +33134,7 @@
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:lohnklaerung",
-      "clefQuelle": "src/modules/lohn/klaerung.js:699"
+      "clefQuelle": "src/modules/lohn/klaerung.js:717"
      },
      "endzustand": "le cas est écarté une seule fois, avec le motif du premier onglet ; la seconde écriture, rejouée sur l'état frais après la collision, voit le cas déjà écarté"
     }
@@ -33174,9 +33174,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigabeZuruecknehmen (src/modules/lohn/klaerung.js:626)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigabeZuruecknehmen (src/modules/lohn/klaerung.js:644)",
    "tor": "lohnKlaerungRepository.freigabeZuruecknehmen",
-   "torOrt": "src/modules/lohn/klaerung.js:626",
+   "torOrt": "src/modules/lohn/klaerung.js:644",
    "eingabe": {
     "id": "<id du cas au statut « für Lohn freigegeben »>",
     "grund": "",
@@ -33212,7 +33212,7 @@
      "porte": "lohnKlaerungRepository.freigabeZuruecknehmen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:629",
+     "zeile": "src/modules/lohn/klaerung.js:647",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
@@ -33250,9 +33250,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigabeZuruecknehmen (src/modules/lohn/klaerung.js:626)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigabeZuruecknehmen (src/modules/lohn/klaerung.js:644)",
    "tor": "lohnKlaerungRepository.freigabeZuruecknehmen",
-   "torOrt": "src/modules/lohn/klaerung.js:626",
+   "torOrt": "src/modules/lohn/klaerung.js:644",
    "eingabe": {
     "id": "<id du cas au statut « für Lohn freigegeben »>",
     "grund": "LAUF 4, essai : libération posée par erreur",
@@ -33313,7 +33313,7 @@
      "porte": "lohnKlaerungRepository.freigabeZuruecknehmen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:748",
+     "zeile": "src/modules/lohn/klaerung.js:766",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -33321,7 +33321,7 @@
      "porte": "lohnKlaerungRepository.freigabeZuruecknehmen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:633",
+     "zeile": "src/modules/lohn/klaerung.js:651",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -33336,7 +33336,7 @@
      "porte": "lohnKlaerungRepository.freigabeZuruecknehmen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:631",
+     "zeile": "src/modules/lohn/klaerung.js:649",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur un cas déjà repris, la porte relit le statut (« geklärt ») et refuse : aucune seconde ligne de Verlauf, aucune seconde cloche",
@@ -33346,7 +33346,7 @@
      "porte": "lohnKlaerungRepository.freigabeZuruecknehmen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:643",
+     "zeile": "src/modules/lohn/klaerung.js:661",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lohnklaerung_freigabe_zurueckgenommen",
@@ -33356,7 +33356,7 @@
      "porte": "lohnKlaerungRepository.freigabeZuruecknehmen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:650",
+     "zeile": "src/modules/lohn/klaerung.js:668",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -33417,9 +33417,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigabeZuruecknehmen (src/modules/lohn/klaerung.js:626)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigabeZuruecknehmen (src/modules/lohn/klaerung.js:644)",
    "tor": "lohnKlaerungRepository.freigabeZuruecknehmen",
-   "torOrt": "src/modules/lohn/klaerung.js:626",
+   "torOrt": "src/modules/lohn/klaerung.js:644",
    "eingabe": {
     "id": "<id du cas au statut « für Lohn freigegeben »>",
     "grund": "LAUF 4, essai : libération posée par erreur",
@@ -33455,7 +33455,7 @@
      "porte": "lohnKlaerungRepository.freigabeZuruecknehmen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:748",
+     "zeile": "src/modules/lohn/klaerung.js:766",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -33505,9 +33505,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigabeZuruecknehmen (src/modules/lohn/klaerung.js:626)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigabeZuruecknehmen (src/modules/lohn/klaerung.js:644)",
    "tor": "lohnKlaerungRepository.freigabeZuruecknehmen",
-   "torOrt": "src/modules/lohn/klaerung.js:626",
+   "torOrt": "src/modules/lohn/klaerung.js:644",
    "eingabe": {
     "id": "<id du cas au statut « für Lohn freigegeben »>",
     "grund": "LAUF 4, essai : second onglet, même cas",
@@ -33526,7 +33526,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnklaerung",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/lohn/klaerung.js:642"
+      "clefQuelle": "src/modules/lohn/klaerung.js:660"
      },
      {
       "was": "état final",
@@ -33556,7 +33556,7 @@
      "porte": "lohnKlaerungRepository.freigabeZuruecknehmen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:642",
+     "zeile": "src/modules/lohn/klaerung.js:660",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Der Fall ist nicht für Lohn freigegeben",
@@ -33565,7 +33565,7 @@
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:lohnklaerung",
-      "clefQuelle": "src/modules/lohn/klaerung.js:642"
+      "clefQuelle": "src/modules/lohn/klaerung.js:660"
      },
      "endzustand": "le cas est repris une seule fois, avec le motif du premier onglet ; la seconde écriture, rejouée sur l'état frais après la collision, voit le cas déjà « geklärt »"
     }
@@ -33753,9 +33753,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.kostenmodellZuruecksetzen (src/modules/statistik/repository.js:933)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.kostenmodellZuruecksetzen (src/modules/statistik/repository.js:964)",
    "tor": "statistikRepository.kostenmodellZuruecksetzen",
-   "torOrt": "src/modules/statistik/repository.js:933",
+   "torOrt": "src/modules/statistik/repository.js:964",
    "eingabe": {
     "kategorie": "leasing",
     "grund": "",
@@ -33830,9 +33830,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.kostenmodellZuruecksetzen (src/modules/statistik/repository.js:933)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.kostenmodellZuruecksetzen (src/modules/statistik/repository.js:964)",
    "tor": "statistikRepository.kostenmodellZuruecksetzen",
-   "torOrt": "src/modules/statistik/repository.js:933",
+   "torOrt": "src/modules/statistik/repository.js:964",
    "eingabe": {
     "kategorie": "leasing",
     "grund": "LAUF 4, essai : retour au standard de répartition du leasing",
@@ -33868,7 +33868,7 @@
      "profil": "statistiker",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -33884,7 +33884,7 @@
      "porte": "statistikRepository.kostenmodellZuruecksetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:942",
+     "zeile": "src/modules/statistik/repository.js:973",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -33980,9 +33980,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.kostenmodellZuruecksetzen (src/modules/statistik/repository.js:933)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.kostenmodellZuruecksetzen (src/modules/statistik/repository.js:964)",
    "tor": "statistikRepository.kostenmodellZuruecksetzen",
-   "torOrt": "src/modules/statistik/repository.js:933",
+   "torOrt": "src/modules/statistik/repository.js:964",
    "eingabe": {
     "kategorie": "leasing",
     "grund": "LAUF 4, essai : retour au standard de répartition du leasing",
@@ -34019,7 +34019,7 @@
      "porte": "statistikRepository.kostenmodellZuruecksetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:942",
+     "zeile": "src/modules/statistik/repository.js:973",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -34069,9 +34069,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.kostenmodellZuruecksetzen (src/modules/statistik/repository.js:933)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.kostenmodellZuruecksetzen (src/modules/statistik/repository.js:964)",
    "tor": "statistikRepository.kostenmodellZuruecksetzen",
-   "torOrt": "src/modules/statistik/repository.js:933",
+   "torOrt": "src/modules/statistik/repository.js:964",
    "eingabe": {
     "kategorie": "leasing",
     "grund": "second onglet, même retour au standard",
@@ -34165,9 +34165,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.rechnungZeitraumZuruecksetzen (src/modules/statistik/repository.js:927)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.rechnungZeitraumZuruecksetzen (src/modules/statistik/repository.js:958)",
    "tor": "statistikRepository.rechnungZeitraumZuruecksetzen",
-   "torOrt": "src/modules/statistik/repository.js:927",
+   "torOrt": "src/modules/statistik/repository.js:958",
    "eingabe": {
     "nr": "RE-VT2609-9003",
     "vorher": {
@@ -34200,7 +34200,7 @@
      "porte": "statistikRepository.rechnungZeitraumZuruecksetzen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:507",
+     "zeile": "src/modules/statistik/repository.js:508",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Zurücksetzen braucht einen Grund — er bleibt im Verlauf.",
@@ -34238,9 +34238,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.rechnungZeitraumZuruecksetzen (src/modules/statistik/repository.js:927)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.rechnungZeitraumZuruecksetzen (src/modules/statistik/repository.js:958)",
    "tor": "statistikRepository.rechnungZeitraumZuruecksetzen",
-   "torOrt": "src/modules/statistik/repository.js:927",
+   "torOrt": "src/modules/statistik/repository.js:958",
    "eingabe": {
     "nr": "RE-VT2609-9003",
     "vorher": {
@@ -34277,9 +34277,9 @@
    ],
    "kontrollen": [
     "GOOD ACTOR",
+    "DOUBLE CLICK",
     "AUDIT",
     "NOTIFICATION",
-    "DOUBLE CLICK",
     "IDEMPOTENCE",
     "RÜCKWEG"
    ],
@@ -34288,15 +34288,24 @@
      "porte": "statistikRepository.rechnungZeitraumZuruecksetzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:942",
+     "zeile": "src/modules/statistik/repository.js:973",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
     {
      "porte": "statistikRepository.rechnungZeitraumZuruecksetzen",
+     "kontrolle": "DOUBLE CLICK",
+     "stand": "gruen",
+     "zeile": "src/modules/statistik/repository.js:538",
+     "erwartung": "deux appels en vol : une seule écriture",
+     "ergebnis": "ok",
+     "attenduFehlt": "doppel"
+    },
+    {
+     "porte": "statistikRepository.rechnungZeitraumZuruecksetzen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:516",
+     "zeile": "src/modules/statistik/repository.js:547",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "rechnung_zeitraum_zurueckgesetzt",
@@ -34306,21 +34315,12 @@
      "porte": "statistikRepository.rechnungZeitraumZuruecksetzen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:523",
+     "zeile": "src/modules/statistik/repository.js:554",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
       "dispo:statistiker"
      ]
-    },
-    {
-     "porte": "statistikRepository.rechnungZeitraumZuruecksetzen",
-     "kontrolle": "DOUBLE CLICK",
-     "stand": "ohne",
-     "grund": "D2",
-     "bedeutung": "Das Tor SETZT einen Wert (es häuft nichts an) und BENENNT den zweiten Klick, statt ihn zu verschlucken: es vergleicht mit dem Zustand davor und schreibt „unveraendert“ mit (Hausregel K1690 — benannt, nicht aus der Erzählung gestrichen)",
-     "ergebnis": "ok",
-     "erwartung": "D2 : cliquer deux fois « zurücksetzen » sur une période déjà remise au Vorschlag écrit quand même une ligne de Verlauf NOMMÉE unveraendert:true (ligne 509), et ne fait pas sonner de seconde cloche"
     },
     {
      "porte": "statistikRepository.rechnungZeitraumZuruecksetzen",
@@ -34343,9 +34343,9 @@
    ],
    "deckt": [
     "kontrolle:statistikRepository.rechnungZeitraumZuruecksetzen|GOOD ACTOR",
+    "kontrolle:statistikRepository.rechnungZeitraumZuruecksetzen|DOUBLE CLICK",
     "kontrolle:statistikRepository.rechnungZeitraumZuruecksetzen|AUDIT",
     "kontrolle:statistikRepository.rechnungZeitraumZuruecksetzen|NOTIFICATION",
-    "kontrolle:statistikRepository.rechnungZeitraumZuruecksetzen|DOUBLE CLICK",
     "kontrolle:statistikRepository.rechnungZeitraumZuruecksetzen|IDEMPOTENCE",
     "kontrolle:statistikRepository.rechnungZeitraumZuruecksetzen|RÜCKWEG",
     "tor:statistikRepository.rechnungZeitraumZuruecksetzen"
@@ -34386,9 +34386,9 @@
     "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.rechnungZeitraumZuruecksetzen (src/modules/statistik/repository.js:927)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.rechnungZeitraumZuruecksetzen (src/modules/statistik/repository.js:958)",
    "tor": "statistikRepository.rechnungZeitraumZuruecksetzen",
-   "torOrt": "src/modules/statistik/repository.js:927",
+   "torOrt": "src/modules/statistik/repository.js:958",
    "eingabe": {
     "nr": "RE-VT2609-9003",
     "vorher": {
@@ -34421,7 +34421,7 @@
      "porte": "statistikRepository.rechnungZeitraumZuruecksetzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/statistik/repository.js:942",
+     "zeile": "src/modules/statistik/repository.js:973",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
@@ -34471,9 +34471,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.rechnungZeitraumZuruecksetzen (src/modules/statistik/repository.js:927)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.rechnungZeitraumZuruecksetzen (src/modules/statistik/repository.js:958)",
    "tor": "statistikRepository.rechnungZeitraumZuruecksetzen",
-   "torOrt": "src/modules/statistik/repository.js:927",
+   "torOrt": "src/modules/statistik/repository.js:958",
    "eingabe": {
     "nr": "RE-VT2609-9003",
     "vorher": {
@@ -35922,7 +35922,7 @@
      "profil": "fahrgemeinschaft",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -36285,7 +36285,7 @@
      "profil": "lnb",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -36393,9 +36393,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.verwerfenZuruecknehmen (src/modules/lohn/klaerung.js:724)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.verwerfenZuruecknehmen (src/modules/lohn/klaerung.js:742)",
    "tor": "lohnKlaerungRepository.verwerfenZuruecknehmen",
-   "torOrt": "src/modules/lohn/klaerung.js:724",
+   "torOrt": "src/modules/lohn/klaerung.js:742",
    "eingabe": {
     "id": "<id d'un cas écarté par fallVerwerfen>",
     "grund": "",
@@ -36431,7 +36431,7 @@
      "porte": "lohnKlaerungRepository.verwerfenZuruecknehmen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:727",
+     "zeile": "src/modules/lohn/klaerung.js:745",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
@@ -36469,9 +36469,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.verwerfenZuruecknehmen (src/modules/lohn/klaerung.js:724)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.verwerfenZuruecknehmen (src/modules/lohn/klaerung.js:742)",
    "tor": "lohnKlaerungRepository.verwerfenZuruecknehmen",
-   "torOrt": "src/modules/lohn/klaerung.js:724",
+   "torOrt": "src/modules/lohn/klaerung.js:742",
    "eingabe": {
     "id": "<id d'un cas écarté par fallVerwerfen>",
     "grund": "LAUF 4, essai : cas écarté par erreur",
@@ -36516,7 +36516,7 @@
      "profil": "lohn",
      "schirm": "glocke",
      "anker": "glocke",
-     "zustand": "aucun avis de ce geste"
+     "zustand": "absent"
     }
    ],
    "kontrollen": [
@@ -36532,7 +36532,7 @@
      "porte": "lohnKlaerungRepository.verwerfenZuruecknehmen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:748",
+     "zeile": "src/modules/lohn/klaerung.js:766",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -36540,7 +36540,7 @@
      "porte": "lohnKlaerungRepository.verwerfenZuruecknehmen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:731",
+     "zeile": "src/modules/lohn/klaerung.js:749",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -36555,7 +36555,7 @@
      "porte": "lohnKlaerungRepository.verwerfenZuruecknehmen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:729",
+     "zeile": "src/modules/lohn/klaerung.js:747",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur un cas déjà repris, la porte relit le drapeau et refuse : aucune seconde ligne de Verlauf",
@@ -36565,7 +36565,7 @@
      "porte": "lohnKlaerungRepository.verwerfenZuruecknehmen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:738",
+     "zeile": "src/modules/lohn/klaerung.js:756",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lohnklaerung_verwerfen_zurueckgenommen",
@@ -36635,9 +36635,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.verwerfenZuruecknehmen (src/modules/lohn/klaerung.js:724)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.verwerfenZuruecknehmen (src/modules/lohn/klaerung.js:742)",
    "tor": "lohnKlaerungRepository.verwerfenZuruecknehmen",
-   "torOrt": "src/modules/lohn/klaerung.js:724",
+   "torOrt": "src/modules/lohn/klaerung.js:742",
    "eingabe": {
     "id": "<id d'un cas écarté par fallVerwerfen>",
     "grund": "LAUF 4, essai : cas écarté par erreur",
@@ -36673,7 +36673,7 @@
      "porte": "lohnKlaerungRepository.verwerfenZuruecknehmen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:748",
+     "zeile": "src/modules/lohn/klaerung.js:766",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -36723,9 +36723,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.verwerfenZuruecknehmen (src/modules/lohn/klaerung.js:724)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.verwerfenZuruecknehmen (src/modules/lohn/klaerung.js:742)",
    "tor": "lohnKlaerungRepository.verwerfenZuruecknehmen",
-   "torOrt": "src/modules/lohn/klaerung.js:724",
+   "torOrt": "src/modules/lohn/klaerung.js:742",
    "eingabe": {
     "id": "<id d'un cas écarté par fallVerwerfen>",
     "grund": "LAUF 4, essai : second onglet, même cas",
@@ -36744,7 +36744,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnklaerung",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/lohn/klaerung.js:737"
+      "clefQuelle": "src/modules/lohn/klaerung.js:755"
      },
      {
       "was": "état final",
@@ -36774,7 +36774,7 @@
      "porte": "lohnKlaerungRepository.verwerfenZuruecknehmen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/klaerung.js:737",
+     "zeile": "src/modules/lohn/klaerung.js:755",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Der Fall ist nicht verworfen",
@@ -36783,7 +36783,7 @@
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:lohnklaerung",
-      "clefQuelle": "src/modules/lohn/klaerung.js:737"
+      "clefQuelle": "src/modules/lohn/klaerung.js:755"
      },
      "endzustand": "le cas est repris une seule fois, avec le motif du premier onglet ; la seconde écriture, rejouée sur l'état frais après la collision, voit le cas déjà ouvert"
     }
@@ -36826,9 +36826,35 @@
    "tor": "rueckRepository.verwerfen",
    "torOrt": "src/modules/bestaetigung/repository.js:617",
    "eingabe": {
-    "id": "wr-vt2609-k4-erfassen-1",
-    "entschiedenVon": "Marek Wolf",
-    "grund": "LAUF 4, essai R2 : retour saisi à tort, écarté"
+    "rueck": {
+     "id": "wr-vt2609-k4-erfassen-1",
+     "tag": "30.11-06.12.26",
+     "name": "Emre Kaya",
+     "umfang": "woche",
+     "schichtKey": null,
+     "antwort": "bestaetigt",
+     "grund": "Antwort per Sprachnachricht erhalten, App-Zugang gesperrt",
+     "quelle": "whatsapp",
+     "empfangen_am": "2026-11-29T09:10:00.000Z",
+     "erfasst_von": "Marek Wolf",
+     "erfasst_am": "2026-11-29T09:15:00.000Z",
+     "st": "offen"
+    },
+    "optionen": {
+     "week": {
+      "tag": "30.11-06.12.26",
+      "monday": "2026-11-30"
+     },
+     "istEinsatzleiter": true
+    },
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:warueck"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -36983,13 +37009,21 @@
    "tor": "dateienRepository.fotoVerschieben",
    "torOrt": "src/modules/dateien/repository.js:650",
    "eingabe": {
-    "vonKey": "23.11-29.11.26|1",
-    "nachKey": "23.11-29.11.26|0",
+    "vonKey": "23.11-29.11.26|0",
+    "nachKey": "23.11-29.11.26|1",
     "fotoId": "foto-{fileId du fichier téléversé}",
     "fotoName": "Absperrung_montiert.jpg",
     "wer": "Marek Wolf",
     "drole": "einsatzleiter",
-    "grund": "LAUF 4, essai R2 : la photo revient au Postfach d'origine"
+    "grund": "LAUF 4, essai : la photo appartient au Postfach de VT2609-B02 Mannheim",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:baustellenfotos"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -37063,9 +37097,18 @@
    "torOrt": "src/modules/dateien/repository.js:128",
    "eingabe": {
     "dateiId": "foto:{fileId de la photo du 29.11}",
-    "status": "neu",
+    "status": "in_bearbeitung",
     "bearbeiter": "Petra Sommer",
-    "drole": "verwaltung"
+    "drole": "verwaltung",
+    "notiz": "Beleg wird geprüft",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:dateien_status"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -37152,7 +37195,7 @@
     },
     "akteur": "Petra Sommer",
     "drole": "verwaltung",
-    "notiz": ""
+    "notiz": "LAUF 4, essai : bitte neues Dokument hochladen"
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -37244,13 +37287,8 @@
     "baustelle": "VT2609-B01 Frankfurt",
     "name": "Oliver Grant",
     "melder": "Jonas Weber",
-    "status": "anwesend",
-    "vorher": {
-     "st": "abwesend",
-     "name": "Oliver Grant",
-     "von": "sakra",
-     "grund": null
-    }
+    "status": "abwesend",
+    "vorher": null
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -37339,6 +37377,7 @@
    "eingabe": {
     "maId": "m14",
     "datum": "2026-11-29",
+    "grund": "nicht durchgeführt : Stefan Huber n'est pas venu",
     "akteur": "Marek Wolf"
    },
    "erwartet": {
@@ -37417,11 +37456,19 @@
    "eingabe": {
     "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29 (m01), créée par anlegen}",
     "patch": {
-     "abfahrtZeit": "06:00",
-     "abfahrtOrt": "Rheinstr. 5, 64293 Darmstadt",
+     "abfahrtZeit": "05:45",
+     "abfahrtOrt": "Sammelplatz VT2609 Darmstadt",
      "rolle": "fahrgemeinschaft"
     },
-    "akteur": "Nils Broder"
+    "akteur": "Nils Broder",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fahrgemeinschaft"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -37495,10 +37542,21 @@
    "tor": "fahrgemeinschaftRepository.aussteigen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:281",
    "eingabe": {
-    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29, créée par anlegen}",
-    "maIdOderName": "m02",
+    "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29 (m01), créée par anlegen}",
+    "mitfahrer": {
+     "maId": "m02",
+     "name": "Emre Kaya"
+    },
+    "rolle": "fahrgemeinschaft",
     "akteur": "Nils Broder",
-    "rolle": "fahrgemeinschaft"
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fahrgemeinschaft"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -37578,6 +37636,7 @@
    "eingabe": {
     "maId": "m01",
     "datum": "2026-11-29",
+    "grund": "nicht durchgeführt : Jonas Weber n'est pas venu",
     "akteur": "Marek Wolf"
    },
    "erwartet": {
@@ -37655,17 +37714,25 @@
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:1485",
    "eingabe": {
     "patch": {
-     "zeitToleranzMin": 60,
-     "umwegMaxKm": 15,
+     "zeitToleranzMin": 45,
+     "umwegMaxKm": 12,
      "umwegMaxMin": 20,
      "startDistanzMaxKm": 30,
      "dienstZuerst": true,
      "verbrauchL100": 8.5,
-     "kraftstoffPreis": 1.8,
+     "kraftstoffPreis": 1.75,
      "privatAutosErlaubt": true,
      "minMitfahrer": 1
     },
-    "akteur": "Nils Broder"
+    "akteur": "Nils Broder",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fahrgemeinschaft_regeln"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -37755,9 +37822,17 @@
     "versicherungsnummer": "VS-LAUF4-0003",
     "von": "2026-11-29",
     "bis": "2027-11-28",
-    "beitrag": 110,
+    "beitrag": 120,
     "status": "aktiv",
-    "quelle": "App"
+    "quelle": "App",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:fuhrpark"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -37839,9 +37914,17 @@
    "torOrt": "src/modules/koordination/repository.js:1937",
    "eingabe": {
     "id": "vt2609-bericht-lohn-01",
-    "status": "neu",
+    "status": "in_bearbeitung",
     "akteur": "Marco Lenz",
-    "rolle": "teamleiter"
+    "rolle": "teamleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -37920,7 +38003,15 @@
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-01",
     "von": "teamleiter",
-    "text": "Korrektur : die Bestätigung von M04 bis Dienstag nachreichen."
+    "text": "Bitte die Bestätigung von M04 bis Montag nachreichen.",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:koordination"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -38080,8 +38171,16 @@
    "torOrt": "src/modules/ln/klaerung.js:106",
    "eingabe": {
     "id": "{id de la Klärung posée par klaerungRepository.fragen}",
-    "antwort": "Erste Antwort : der vierte Mann war ein Springer der Einsatzleitung.",
-    "akteur": "Marek Wolf"
+    "antwort": "Der vierte Mann war ein Springer der Einsatzleitung, der Nachweis stimmt.",
+    "akteur": "Marek Wolf",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lnklaerung"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -38234,20 +38333,15 @@
    "torOrt": "src/modules/ln/anfrageRepository.js:123",
    "eingabe": {
     "key": "23.11-29.11.26|6|box",
-    "tag": "23.11-29.11.26",
-    "bi": 6,
-    "titel": "VT2609-B07 Kaiserslautern",
-    "anr": "A9001007",
-    "von": "2026-11-26",
-    "bis": "2026-11-29",
-    "empfaenger": [
-     {
-      "id": "m05",
-      "name": "Lukas Brandt"
+    "grund": "hochgeladen",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lnanfragen"
      }
-    ],
-    "wer": "Carla Ihde",
-    "ganzesTeam": false
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -38337,14 +38431,26 @@
      {
       "baustelleKey": "23.11-29.11.26|0",
       "baustelle": "VT2609-B01 Frankfurt"
+     },
+     {
+      "baustelleKey": "23.11-29.11.26|1",
+      "baustelle": "VT2609-B02 Mannheim"
      }
     ],
-    "note": "valeur d'avant le bloc",
+    "note": "Beleg multiple (Anfrage nr 4) : deux chantiers sur la période",
     "modus": "zeitraum",
     "anr": null,
     "zrVon": "2026-11-26",
-    "zrBis": "2026-11-26",
-    "akteur": "Carla Ihde"
+    "zrBis": "2026-11-29",
+    "akteur": "Carla Ihde",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:tankbelegzuordnung"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -38515,8 +38621,14 @@
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-5",
     "akteur": "Carla Ihde",
-    "baustelle": "VT2609-B02 Mannheim",
-    "grund": "LAUF 4, essai : libération reprise"
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:tankbelegzuordnung"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -38589,13 +38701,21 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.antworten (src/modules/lohn/klaerung.js:555)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.antworten (src/modules/lohn/klaerung.js:573)",
    "tor": "lohnKlaerungRepository.fragen",
-   "torOrt": "src/modules/lohn/klaerung.js:555",
+   "torOrt": "src/modules/lohn/klaerung.js:573",
    "eingabe": {
-    "id": "<id du cas au statut « Antwort erhalten »>",
-    "frage": "LAUF 4, essai : réponse reprise, question reposée",
-    "akteur": "Sabine Krug"
+    "id": "<id du cas au statut « Frage gesendet »>",
+    "antwort": "LAUF 4, essai : la Schicht a eu lieu, M05 était sur place",
+    "akteur": "Sabine Krug",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lohnklaerung"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -38672,8 +38792,16 @@
    "torOrt": "src/modules/lohn/klaerung.js:519",
    "eingabe": {
     "id": "<id du cas ouvert par anlegen (K-2026-11-001)>",
-    "frage": "LAUF 4, essai : formulation d'origine",
-    "akteur": "Sabine Krug"
+    "frage": "LAUF 4, essai : la Schicht du 26.11. a-t-elle bien eu lieu ?",
+    "akteur": "Sabine Krug",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lohnklaerung"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -38745,14 +38873,20 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigeben (src/modules/lohn/klaerung.js:605)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigeben (src/modules/lohn/klaerung.js:623)",
    "tor": "lohnKlaerungRepository.freigabeZuruecknehmen",
-   "torOrt": "src/modules/lohn/klaerung.js:605",
+   "torOrt": "src/modules/lohn/klaerung.js:623",
    "eingabe": {
-    "id": "<id du cas au statut « für Lohn freigegeben »>",
-    "grund": "LAUF 4, essai : libération reprise",
+    "id": "<id du cas au statut « geklärt »>",
     "akteur": "Sabine Krug",
-    "rolle": "lohn"
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:lohnklaerung"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -38825,15 +38959,23 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.kostenmodellSetzen (src/modules/statistik/repository.js:932)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.kostenmodellSetzen (src/modules/statistik/repository.js:963)",
    "tor": "statistikRepository.kostenmodellSetzen",
-   "torOrt": "src/modules/statistik/repository.js:932",
+   "torOrt": "src/modules/statistik/repository.js:963",
    "eingabe": {
     "kategorie": "leasing",
-    "wirkung": "direkt",
+    "wirkung": "aufteilen",
     "monat": "2026-11",
     "akteur": "Jonas Reuter",
-    "drole": "statistiker"
+    "drole": "statistiker",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:statistik"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "ok"
@@ -38906,20 +39048,15 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.rechnungZeitraumSetzen (src/modules/statistik/repository.js:926)",
+   "herkunft": "src/diagnose/gate-sweep.json#statistikRepository.rechnungZeitraumSetzen (src/modules/statistik/repository.js:957)",
    "tor": "statistikRepository.rechnungZeitraumSetzen",
-   "torOrt": "src/modules/statistik/repository.js:926",
+   "torOrt": "src/modules/statistik/repository.js:957",
    "eingabe": {
     "nr": "RE-VT2609-9003",
-    "von": null,
-    "bis": null,
-    "vorher": {
-     "von": "2026-11-01",
-     "bis": "2026-11-30",
-     "akzeptiert": true
-    },
-    "akzeptiert": false,
-    "grund": "LAUF 4, essai R2 : retour sur la Baustelle proposée avant übernehmen",
+    "von": "2026-11-01",
+    "bis": "2026-11-30",
+    "vorher": null,
+    "akzeptiert": true,
     "akteur": "Jonas Reuter",
     "drole": "statistiker"
    },
@@ -39006,10 +39143,18 @@
    "torOrt": "src/modules/verwaltung/repository.js:3492",
    "eingabe": {
     "antragId": "{antrag:Urlaub m01 du 2026-12-01}",
-    "status": "abgelehnt",
-    "grund": "LAUF 4, essai : reposer l'autre valeur",
+    "status": "freigegeben",
+    "grund": "LAUF 4, essai : le chantier tient sans lui",
     "akteur": "Marek Wolf",
-    "drole": "einsatzleiter"
+    "drole": "einsatzleiter",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "eq.state:verwaltung"
+     }
+    }
    },
    "erwartet": {
     "ergebnis": "refus",
@@ -40414,9 +40559,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.geklaert (src/modules/lohn/klaerung.js:575)",
+   "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.geklaert (src/modules/lohn/klaerung.js:593)",
    "tor": "lohnKlaerungRepository.geklaert",
-   "torOrt": "src/modules/lohn/klaerung.js:575",
+   "torOrt": "src/modules/lohn/klaerung.js:593",
    "eingabe": {
     "id": "<id du cas au statut « Antwort erhalten »>",
     "entscheidung": "LAUF 4, essai : décision d'origine",

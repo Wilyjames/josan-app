@@ -131,7 +131,8 @@ describe("point 4 · master-3 : la matrice par libelle, les traces du Verlauf at
     // les trois memes. La Geschaeftsfuehrung peut lui retirer ce droit d un
     // clic dans les Schreibrechte, ce qui est la difference entre un acces
     // accorde et un acces grave dans la pierre.
-    expect(unentziehbar("berichte_lesen").sort()).toEqual(["chefin", "master", "teamleiter"]);
+    // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter sort du grise-standard (« rends ce tableau parametrable pour le teamleiter »). `unentziehbar` ne filtre plus `DARF_RECHTE_AENDERN` mais `SCHREIBRECHT_UNENTZIEHBAR` = master + chefin. Clause remplacee 1:1.
+    expect(unentziehbar("berichte_lesen").sort()).toEqual(["chefin", "master"]);
     // Ce que le lot n'a PAS fait, et qui est la vraie garde : il n'a ouvert
     // le droit à personne d'autre. Les dix profils ci-dessous le lisaient
     // déjà fermé, et ils le lisent toujours fermé.
