@@ -168,8 +168,17 @@ name 'ab3ce97d6'`), absentes d'un clone `--depth`. Après
 npx vitest run src/__tests__/lauf4   → EXIT=0 · 143 fichiers, 1569 verts
 ```
 
-Aucun des 73 ne touche à `bestaetigung`, à `App.jsx` ou à ce lot. Le résultat
-de la suite entière sur le clone profond est ajouté au §6 dès qu'il est rendu.
+Aucun des 73 ne touche à `bestaetigung`, à `App.jsx` ou à ce lot. Et la suite
+entière rejouée sur le clone profond le confirme :
+
+```
+npx vitest run   → EXIT=0
+Test Files  2931 passed | 1 skipped (2932)
+     Tests  37977 passed | 10 skipped (37987)
+```
+
+**0 rouge.** 37972 verts au socle, + les 5 cas du banc T10 = 37977 : le compte
+tombe juste, rien d'autre n'a bougé de couleur.
 
 ## 6. Commits
 
@@ -179,6 +188,7 @@ fd8ed5c8  T10 banc rouge · il regarde la DÉCISION de rappeler l'effet, pas le 
 a66866f5  T10 correction ① · l'effet A2 ne repart plus sur la référence du statusMap
 ```
 
+Plus `622ed2b03` pour ce compte-rendu.
 Les deux premiers sont rouges, le troisième ferme. Le second dit pourquoi le
 banc a changé de point de vue (§4) : le brief demandait de dire, en cas de ②,
 pourquoi — ici il faut dire pourquoi **pas**.
