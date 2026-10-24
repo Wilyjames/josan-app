@@ -122,6 +122,28 @@ en dur, aucun `font-weight:900` littéral** (digue wortlaut-444).
 Le commentaire du bloc (`l.21119-21122`, 4 lignes pour 4) dit désormais ce qui
 a été corrigé et où.
 
+**La seconde moitié de la cause : la hauteur** (demandée après coup, et c'est
+la bonne). Les trois colonnes étaient des cellules de grille **étirées à
+hauteur égale** (`styles.js:18144`, `align-items` par défaut à `stretch`) :
+le rail d'une colonne courte descendait donc sous son propre texte, ce qui est
+l'autre moitié de l'effet « barre qui flotte ». Correction 1:1 :
+`align-items:start` sur `.lma-horizonte`. Chaque rail s'arrête maintenant avec
+le contenu de SA colonne. Le changement est posé **dans les deux copies** du
+bloc — `src/styles.js:18144` et sa source collée
+`src/modules/smart/lage-ma.css.txt:11` — pour que la copie ne mente pas.
+
+**Une digue, parce qu'un banc de rendu ne peut pas voir ce défaut-là.** La
+faute d'origine était une propriété *effacée* par une règle plus tardive de
+même spécificité : invisible au DOM, invisible au rendu, et elle se referait
+seule à la prochaine passe « bureau ». Le banc neuf tient donc les trois
+pièces du rail par leur texte dans la feuille (④) : le rail existe et c'est un
+jeton qui le colore, la rangée de bureau garde ses quatre valeurs de `padding`,
+la grille garde son `align-items:start` (dans styles.js ET dans la copie), et
+aucune des trois règles ne porte de couleur en dur ni de poids littéral.
+**Vérifié par mutation** : les deux propriétés remises à leur état fautif →
+`EXIT=1`, 2 failed | 11 passed, chacune nommée par son message ; remises
+droites → 13 passed.
+
 ---
 
 ## 4. NUMSTAT — `git diff --numstat 71d168f34 HEAD`
@@ -131,7 +153,8 @@ a été corrigé et où.
 | `src/__tests__/sim5-ma-lage-instrumente.test.js` | `141 / 0` | **neuf** (le neuf va dans un fichier neuf) | — → 141 |
 | `src/modules/smart/__tests__/lage-ma-der-schirm.test.jsx` | `9 / 9` | oui | 62 → 62 |
 | `src/modules/smart/components/LageMitarbeiter.jsx` | `6 / 6` | oui | 130 → 130 |
-| `src/styles.js` | `5 / 5` | oui | **21320 → 21320** (les citations de LAUF-4 par numéro de ligne tiennent ; mes lignes touchées, 21119-21122 et 21124, n'en font pas partie) |
+| `src/modules/smart/lage-ma.css.txt` | `1 / 1` | oui | 35 → 35 |
+| `src/styles.js` | `6 / 6` | oui | **21320 → 21320** (les citations de LAUF-4 par numéro de ligne tiennent ; mes lignes touchées, 18144, 21119-21122 et 21124, n'en font pas partie) |
 
 Aucun artefact fabriqué n'est commité : pas de `docs/AUTOPILOT/VT2609/LAUF-4/*.json`,
 pas de `gate-sweep.json`, pas de `*.kontrolle.json`.
@@ -171,7 +194,8 @@ du dépôt n'a changé de couleur.**
 Les **160** fichiers de banc qui lisent `styles.js` ou citent une classe
 `lma-*` (liste établie par grep) :
 
-* avec ma correction : `EXIT=1` — 157 files passed, **2 failed** (9 cas)
+* avec mes corrections : `EXIT=1` — 157 files passed, **2 failed** (9 cas) ;
+  2913 cas verts contre 2909 avant le lot — les 4 de plus sont ma digue ④
 * **sans** ma correction (`styles.js` mis de côté par `git stash`, mêmes deux
   fichiers) : `EXIT=1` — 9 failed | 6 passed (15)
 
@@ -199,13 +223,9 @@ l'accueillir sans retouche de la vue : le jour où `lageMitarbeiter` rend
 `gemessen: true` (ou une raison « non lue ») pour l'un des quatre, son jeton
 réapparaît de lui-même.
 
-Un reste **volontairement** non touché, mesuré et signalé plutôt que corrigé en
-silence : au bureau les trois colonnes sont des cellules de grille étirées à
-hauteur égale (`styles.js:18144`, `align-items` par défaut), donc le rail d'une
-colonne courte descend plus bas que son texte. Avec la gouttière rendue, il se
-lit comme un rail et non plus comme un artefact ; passer la grille en
-`align-items:start` changerait la mise en page des trois colonnes, ce qui
-dépasse ce qui m'a été demandé. À la coordination de dire si elle le veut.
+L'étirement des colonnes, que j'avais d'abord signalé ici comme un reste non
+touché, **est corrigé** : `align-items:start` demandé et posé (§3). Il ne
+reste donc rien d'ouvert sur la barre verticale.
 
 Le compte-rendu passe par ce fichier : `send_message` vers la coordinatrice
 échoue depuis cette session (`elevated_session_untrusted_device`).

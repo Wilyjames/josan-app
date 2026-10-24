@@ -22,11 +22,16 @@
 //   ② les instruments MESURABLES (Vorschau, Assistent, Kompass) restent, avec
 //     leur nombre : la règle retranche, elle n'efface pas ;
 //   ③ GARDE-FOU : la vue de bureau (ex. « master ») garde sa rangée ENTIÈRE,
-//     ses sept dimensions et ses dimensions muettes avec leur raison.
+//     ses sept dimensions et ses dimensions muettes avec leur raison ;
+//   ④ LE RAIL D'ÉTAT de l'horizon ouvert (la « barre verticale orangée » du
+//     compte-rendu du 24.10) garde sa GOUTTIÈRE au bureau et ses colonnes ne
+//     s'étirent plus : la cause du défaut était un raccourci `padding` qui
+//     effaçait le `padding-left` du rail (styles.js, §3 du RENDU).
 //
 //  MONDE INVENTÉ (« … Muster »). AUCUNE ÉCRITURE, AUCUN RÉSEAU.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import LageMitarbeiter from "../modules/smart/components/LageMitarbeiter.jsx";
@@ -137,5 +142,49 @@ describe("SIM5 T10 · ③ GARDE-FOU : la vue de bureau ne change pas", () => {
     expect(HTML_BUERO).toContain('data-anker="lage.dimension.stumm"');
     expect(HTML_BUERO).toContain("nicht gemessen");
     expect(HTML_BUERO, "la raison se lit en clair au bureau").toContain("lage-dim-grund");
+  });
+});
+
+// ============================================================
+//  ④ LA DIGUE DU RAIL D'ÉTAT. Ce qui a rendu la barre fautive est une
+//  propriété EFFACÉE par une règle plus tardive de même spécificité — un
+//  défaut qu'aucun banc de rendu ne peut voir, et qui se refera tout seul à
+//  la prochaine passe « bureau » si personne ne le tient. On tient donc les
+//  trois pièces du rail, dans la feuille, par leur texte.
+// ============================================================
+describe("SIM5 T10 · ④ le rail d'état de l'horizon ouvert", () => {
+  const STYLES = readFileSync(new URL("../styles.js", import.meta.url), "utf8");
+  const regel = (re, quoi) => {
+    const m = STYLES.match(re);
+    expect(m, `règle introuvable : ${quoi}`).toBeTruthy();
+    return m[0];
+  };
+
+  it("le rail existe toujours, et c'est un jeton qui le colore", () => {
+    const r = regel(/\.maapp \.lma-h-offen\{[^}]*\}/, ".maapp .lma-h-offen");
+    expect(r, "le rail d'accent a disparu").toContain("box-shadow:inset 2px 0 0 var(--akzent)");
+  });
+
+  it("au bureau, la rangée garde la GOUTTIÈRE que le rail occupe", () => {
+    const r = regel(/@media \(min-width:621px\)\{\s*\.maapp \.lma-h\{[^}]*\}/, "la rangée de bureau");
+    expect(r, "sans quatrième valeur, le raccourci `padding` recolle le rail au titre")
+      .toContain("padding:var(--sp-1) 0 var(--sp-1) var(--sp-3)");
+  });
+
+  it("les colonnes ne s'étirent plus : chaque rail s'arrête avec SON contenu", () => {
+    const r = regel(/\.lma-horizonte\{[^}]*\}/, ".lma-horizonte");
+    expect(r, "la grille étire ses cellules à hauteur égale").toContain("align-items:start");
+    //  La copie source du bloc (collée dans styles.js) dit la même chose.
+    const kopie = readFileSync(new URL("../modules/smart/lage-ma.css.txt", import.meta.url), "utf8");
+    expect(kopie.match(/\.lma-horizonte\{[^}]*\}/)[0]).toContain("align-items:start");
+  });
+
+  it("aucune couleur en dur, aucun poids littéral dans les trois règles", () => {
+    for (const re of [/\.maapp \.lma-h-offen\{[^}]*\}/, /\.lma-horizonte\{[^}]*\}/,
+      /@media \(min-width:621px\)\{\s*\.maapp \.lma-h\{[^}]*\}/]) {
+      const r = regel(re, String(re));
+      expect(r).not.toMatch(/#[0-9a-fA-F]{3,8}\b|rgba?\(/);
+      expect(r).not.toMatch(/font-weight:\s*\d/);
+    }
   });
 });

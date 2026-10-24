@@ -18141,7 +18141,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
    puces vit chez .maapp (la doctrine « plus de cadres dans des cadres »
    la recouvre ici de toute facon, un remede pose sous elle mentirait). */
 .lma-t{margin:0;font-size:var(--t-klein);font-weight:var(--fw-stark);letter-spacing:.12em;text-transform:uppercase;color:var(--tx-muted)}
-.lma-horizonte{list-style:none;margin:0;padding:0;display:grid;
+.lma-horizonte{list-style:none;margin:0;padding:0;display:grid;align-items:start;
  grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:var(--sp-2);min-width:0}
 .lma-h{display:flex;flex-direction:column;gap:var(--sp-1);padding:var(--sp-3);border:var(--bd);
  border-radius:var(--r-s);background:var(--flaeche);min-width:0}
