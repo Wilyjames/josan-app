@@ -46,15 +46,29 @@ const APP = readFileSync(fileURLToPath(new URL("../legacy/App.jsx", import.meta.
 // Le bloc d'une règle, lu par accolades — la feuille est un gabarit de chaîne
 // où une interpolation `${C.ink}` porte sa propre accolade fermante, et où
 // plusieurs règles partagent une ligne.
+//
+// ET L'UNION DE TOUS SES BLOCS, PAS LE PREMIER. Un même sélecteur vit
+// légitimement à plusieurs endroits : la règle de base, puis sa surcharge dans
+// un bloc média. Rendre la PREMIÈRE occurrence rencontrée dans le fichier fait
+// dépendre la mesure de l'ordre des lignes — et `@media(max-width:820px)`
+// (l.6519) précède le bloc premium de la barre (l.7036). On rend donc ce que la
+// feuille dit de ce sélecteur, en entier.
 function regel(selecteur) {
-  const i = FEUILLE.indexOf(selecteur + "{");
-  if (i < 0) return null;
-  let k = i + selecteur.length + 1;
-  for (; k < FEUILLE.length; k++) {
-    if (FEUILLE[k] === "$" && FEUILLE[k + 1] === "{") { k = FEUILLE.indexOf("}", k); continue; }
-    if (FEUILLE[k] === "}") break;
+  const blocs = [];
+  for (let i = FEUILLE.indexOf(selecteur + "{"); i >= 0;
+    i = FEUILLE.indexOf(selecteur + "{", i + 1)) {
+    // Un sélecteur n'en est un que s'il commence là : sinon `.plansend` se
+    // trouverait AUSSI dans `.mainbar .plansend`, et la mesure serait fausse.
+    const avant = FEUILLE[i - 1];
+    if (avant && !"{}; \n".includes(avant)) continue;
+    let k = i + selecteur.length + 1;
+    for (; k < FEUILLE.length; k++) {
+      if (FEUILLE[k] === "$" && FEUILLE[k + 1] === "{") { k = FEUILLE.indexOf("}", k); continue; }
+      if (FEUILLE[k] === "}") break;
+    }
+    blocs.push(FEUILLE.slice(i + selecteur.length + 1, k));
   }
-  return FEUILLE.slice(i + selecteur.length + 1, k);
+  return blocs.length ? blocs.join(";") : null;
 }
 
 describe("PlanSendenKnopf ① — le bouton quitte le gabarit de la grande action sombre", () => {
