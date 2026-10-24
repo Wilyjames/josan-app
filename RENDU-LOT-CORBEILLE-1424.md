@@ -22,8 +22,37 @@ Mon brief dit « part dans le prochain train via POSE », et la règle du lot di
 
 `git branch -a --contains 99af3856b` ne rend que `pose-train11`. `v2-socle` est un ancêtre de
 `pose-train11` (199 commits de retard, zéro divergence). **J'ai donc travaillé sur
-`origin/pose-train11`**, seule base où la ligne 1424 existe. Si le train repart de `v2-socle`
-sans la fenêtre de pose, ma branche n'a rien à y greffer : le défaut n'y est pas encore né.
+`origin/pose-train11`**, seule base où la ligne 1424 existe.
+
+### L'ESSAI SUR `v2-socle`, DEMANDÉ POUR TRANCHER — mesuré en arbre de travail séparé
+
+**① Les 44 bancs rejoués sur `v2-socle` nu (71d168f34)** : le jeu n'y est que de **43
+fichiers**, parce que **`src/__tests__/urgence-2210-nichts-wartet-auf-ok.test.js` — le banc
+canonique de l'ordre du 22.10 — N'EXISTE PAS sur `v2-socle`.** (`git cat-file -e` : ABSENT.
+Les deux autres bancs du lot y sont.) Résultat : **43 fichiers · 513 / 513 verts · 0 rouge.**
+Les 17 essais qui manquent par rapport aux 530 de la fenêtre de pose sont exactement ceux de
+ce banc absent. **Il n'y a donc rien à trancher sur ces chiffres : le comportement que mon
+lot corrige n'est pas encore écrit sur `v2-socle`, ni en code ni en banc.**
+
+**② Le lot cherry-piqué sur `v2-socle`** : `git cherry-pick 0c7841266` → **échec**, quatre
+conflits — `src/lib/storage.js` (UU), `sim5-t5-refus-muet-beim-nachsenden` (UU),
+`sim5-t6s-refus-ist-kein-konflikt` (UU), et `urgence-2210-nichts-wartet-auf-ok` en **DU**
+(supprimé chez nous, modifié chez eux : le fichier n'y est pas). Et ce ne serait pas
+réparable à la main : les cinq fonctions sur lesquelles ma ligne s'appuie ont **0 occurrence**
+dans `src/lib/storage.js` sur `v2-socle` — `ausstandSelbstErledigen`,
+`verweigertBeiseitelegen`, `dreiWegeZusammenfuehren`, `ausstandBasisMerken`,
+`ausstandAutomatischSpur`. Ma l.1421 y appellerait du vide.
+
+**③ Et le commit de Wilfrid lui-même ne s'y greffe pas non plus** : `git cherry-pick
+99af3856b` sur `v2-socle` → **3 conflits** (`src/lib/storage.js`,
+`src/components/OfflineLeiste.jsx`, `docs/.../LIENS-PLAN.json`). Le travail du 22.10 est
+arrivé au dépôt par la lignée `pose-train11` et sa fusion, pas par un commit isolé reportable.
+
+**→ Tranché : ce lot ne peut partir que par la fenêtre de pose.** Il se greffe sur
+`origin/pose-train11` (sa base exacte, donc greffe triviale). Si le train 12 repart de
+`v2-socle` **sans** `pose-train11`, il ne faut pas essayer d'y porter ce lot : il faudrait
+d'abord y porter `99af3856b`, et ce n'est plus mon lot. **Rien à décider de mon côté — c'est
+l'ordre des trains qui tranche.**
 
 ---
 
