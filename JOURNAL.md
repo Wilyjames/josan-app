@@ -2621,3 +2621,64 @@ sont écrites ; la pose en a un.
 | `gs-quittance-de-mesure` | `81f9af98c` | `quittance-de-mesure.mjs` + RENDU — les neuf fautes en une page |
 
 Une seule source chacun, plus son RENDU. Aucun artefact généré, aucun `JOURNAL.md`. `aafb87e50` barré.
+
+---
+
+## Battement 30 — le train 12 existait déjà, et sa régénération PROUVE ce que je n'avais qu'argumenté
+
+POSE a mis un quatrième sha dans l'ordre des greffes — `f896dd406` — que je ne connaissais pas. Un
+sha non vérifié dans une séquence étant le motif de toute la nuit, je l'ai passé à l'instrument.
+
+**Ce n'est pas un lot : c'est le commit du train 12 lui-même**, `f896dd406`, **24.10 à 23h33**, par
+Claude : « TRAIN 12 : neuf lots fondus — m4 réparé, Einsatztabelle sans menu logement, divergenz T11
+(migration 20261024230000), archives SIM5 ». 25 fichiers, +3 486/−3 528. **Et il touche
+`src/diagnose/gate-sweep.json`.** Or mon banc lit ce fichier.
+
+### ① L'artefact A ÉTÉ régénéré — et le banc tient
+
+    origin/v2-socle   blob aec0eeef9dca   2 587 000 o.   erzeugtAm 2026-10-23T16:20:58Z   684 portes
+    f896dd406         blob ae8faaf28e4d   2 579 732 o.   erzeugtAm 2026-10-24T21:01:43Z   688 portes
+
+**Banc rejoué sur l'arbre `f896dd406` lui-même : 4 clauses, 4/4 vert.** Le choix de n'épingler AUCUN
+compte de l'artefact n'était pas une précaution de style : c'est ce qui le fait survivre à une
+régénération de 4 portes et de 7 268 octets. Un banc qui aurait fixé les 89 serait rouge ce matin.
+
+### ② ET VOICI CE QUE LA RÉGÉNÉRATION A FAIT AUX 89 — la mesure qui tranche la nuit
+
+    socle 23.10            684 portes   banc=FAIL : code gruen 65, code ohne 24, TOTAL 89
+    train 12, 24.10 21h01  688 portes   banc=FAIL : code gruen 67, code ohne 22, TOTAL 89
+
+**Le total ne bouge pas d'une cellule : 89 avant, 89 après.** La colonne CODE a bougé — deux cellules
+sont passées de `ohne` à `gruen` — et la colonne BANC n'a pas bougé du tout, parce qu'elle est relue
+des mêmes fichiers de preuve. **Ce que j'avais déduit du générateur est maintenant mesuré sur une
+régénération réelle, qui avait déjà eu lieu pendant que nous en discutions.** Régénérer ne réconcilie
+rien ; seul un REJEU du banc rafraîchirait la colonne jouée.
+
+### ③ Et ça explique l'écart 65/24 contre 67/22 que nous avions mis sur « un commit d'écart »
+
+**67 et 22 sont exactement les chiffres que POSE annonçait sur sa tête `73690aba0`.** Nous avions
+attribué l'écart à « un commit de retard », sans nommer lequel ni pourquoi. La vraie raison : **sa
+tête portait l'artefact RÉGÉNÉRÉ, la mienne celui d'avant.** Les deux relevés étaient justes, sur deux
+artefacts différents du même nom — c'est la neuvième forme (mauvais objet) une fois de plus, et nous
+l'avions tous deux rangée sous « écart de tête » parce que le total, lui, concordait.
+
+**LOI ㉝ — quand deux relevés diffèrent dans le détail et concordent au total, ce n'est pas un écart
+de tête : c'est le même objet régénéré. Un total qui tient alors que la répartition bouge accuse
+l'ARTEFACT, pas le lecteur.**
+
+### État au moment de me taire, pour de bon
+
+Trois lots sur `origin/v2-socle` `71d168f34`, une seule source chacun plus son RENDU, aucun artefact
+généré, aucun `JOURNAL.md` :
+
+| branche | tête | contrôlé |
+|---|---|---|
+| `gs-quittance-de-mesure` | `dccb1a4d7` | 6 témoins joués par POSE sur dépôt complet, dont la précédence 1>2 |
+| `gs-banc-deux-verdicts` | `f815045d9` | 4/4 vert sur le socle ET sur l'arbre du train `f896dd406` |
+| `gs-juge-clone-tronque` | `69f863efd` | autocontrôle 19/19 |
+
+`aafb87e50` barré. Aucun rouge. Un reste à l'arbitrage de Wilfrid, que ni POSE ni moi ne poussons :
+porter les LOIS ㉙ et ㉚ dans `.claude/skills/lauf4-lot`.
+
+**Douze reprises.** La onzième venait d'un usage, la douzième d'un sha que je ne reconnaissais pas
+dans une liste — et elle a fermé, par la mesure, la question même qui avait ouvert la nuit.
