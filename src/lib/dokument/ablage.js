@@ -138,9 +138,18 @@ function invalidateDokumente() {
 // fiche sur ce qui est sorti de la maison.
 // `freigeben`, elle, est le geste du MANAGER sur le document qu'il tient : elle
 // reste sous « dateien », comme `korrigieren`.
+// 24.10.2026 · GS④ — `korrekturAnfordern` QUITTE CETTE LISTE, ET ELLE SEULE.
+//  La porte APPELAIT déjà cette garde pour son art `manager` (:954), et
+//  l'appel ne jugeait rien : le nom était dans l'exemption juste en dessous,
+//  si bien que `wache("korrekturAnfordern")` rendait `null` à tout coup. La
+//  garde de l'EXPORT, elle, garde son exemption et le doit : elle juge la
+//  méthode ENTIÈRE, sans voir l'`art`, et refuser le `kunde` ou le `papier`
+//  fermerait la porte à ceux à qui la clause l'adresse. C'est la seule
+//  divergence voulue entre les deux gardes, et le banc
+//  `dokument.ablage-wache-doublon` la nomme.
 const wache = torWache(DOKUMENTE_BEREICH, {
   ohneWache: ["liste", "kette", "aktuell", "fuerBaustelle", "fuerAkte", "revision",
-    "unterschreiben", "anManagerZurueck", "geoeffnet", "heruntergeladen", "korrekturAnfordern"],
+    "unterschreiben", "anManagerZurueck", "geoeffnet", "heruntergeladen"],
   // 01.10.2026 . décision n°26 : `archivieren` a SON domaine, étroit, parce
   // que retirer une pièce de la circulation n est pas la même chose que la
   // corriger ou l envoyer. « dateien » ouvre à neuf profils ; celui-ci à deux.
@@ -951,7 +960,42 @@ const _ablageRoh = {
     if (!Object.values(KORREKTUR_ANFRAGE_ART).includes(a)) {
       return { refus: refus("korrektur_unbekannte_art", { art: a || null }) };
     }
-    if (a === KORREKTUR_ANFRAGE_ART.MANAGER) {
+    // ------------------------------------------------------------
+    //  24.10.2026 · GS④ (Gate Sweep) — LE TROU DU `feld`, FERMÉ SUR
+    //  DÉCISION DE LA COORDINATION (procuration de Wilfrid).
+    //
+    //  LE FAIT, mesuré deux fois au banc sur cette seule porte :
+    //   · WRONG ACTOR (BEWEIS-BANC-2026-11-29.jsonl:376) : un `statistiker`
+    //     dépose une demande `feld` au nom d'un tiers — acceptée ;
+    //   · LIVE RIGHT REMOVED (BEWEIS-BANC-2026-12-04.jsonl:187) : un `lnb` à
+    //     qui la direction vient de RETIRER le droit « dateien » la dépose
+    //     encore.
+    //
+    //  CE QUE LE COMMENTAIRE D'EN HAUT DIT, ET CE QU'IL NE COUVRE PAS. « Le
+    //  fait tient lieu de droit » vaut pour celui qui a REÇU le document — la
+    //  Sakra, un Mitarbeiter, le client sur l'appareil de la Sakra : aucun
+    //  domaine de la Disposition ne les couvre, et les refuser rendrait le
+    //  geste impossible à ceux à qui la clause l'adresse. Cela reste vrai, et
+    //  cette garde ne les touche pas : `torWache` se TAIT devant tout mot qui
+    //  n'est pas un profil de la matrice (torwache.js, « mitarbeiter n'est pas
+    //  un profil ») — le terrain garde donc sa porte, mot pour mot.
+    //  Ce que la phrase ne couvrait pas, c'est un PROFIL DE BUREAU qui n'a pas
+    //  « dateien », ou qui ne l'a PLUS : lui n'a rien reçu, et le fait ne lui
+    //  tient lieu de rien. La coordination tranche : c'était un trou, pas un
+    //  voulu. Le `feld` passe donc sous la MÊME matrice que sa voisine
+    //  `manager`, celle de `korrigieren` et de `freigeben` — « dateien ».
+    //
+    //  MESURÉ SUR LA MATRICE, pour que la décision se lise en chiffres :
+    //  `einsatzleiter` (le bon acteur du passage) garde « dateien » → son vert
+    //  ne bouge pas ; `statistiker` ne l'a pas → refus ; `lnb` l'a, et le
+    //  perd quand la direction le retire → refus. `mitarbeiter` n'est pas un
+    //  profil → la garde ne dit rien, et le terrain parle toujours.
+    //
+    //  `kunde` et `papier` NE BOUGENT PAS : le client ne figure dans aucune
+    //  matrice (§3.5, décision 3) et le choix du papier n'est pas une demande
+    //  de correction — la décision ne porte que sur le `feld`.
+    // ------------------------------------------------------------
+    if (a === KORREKTUR_ANFRAGE_ART.MANAGER || a === KORREKTUR_ANFRAGE_ART.FELD) {
       const nein = wache("korrekturAnfordern");
       if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
     }

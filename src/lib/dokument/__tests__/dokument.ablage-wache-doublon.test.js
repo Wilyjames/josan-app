@@ -105,9 +105,39 @@ describe("dokumentAblage · la garde de l'export et la garde interne sont la mê
     expect(schreibPorten().length).toBeGreaterThan(15);
   });
 
+  // ------------------------------------------------------------
+  //  24.10.2026 · GS④ — UNE DIVERGENCE VOULUE, ET UNE SEULE, NOMMÉE ICI.
+  //
+  //  `korrekturAnfordern` porte QUATRE arts dans une seule porte, et deux
+  //  d'entre eux seulement relèvent de la matrice : `manager` (celui qui
+  //  demande au terrain) et `feld` (le profil de bureau qui dit que les
+  //  chiffres sont faux). Les deux autres — `kunde`, `papier` — vivent hors
+  //  de la Disposition par conception datée (§3.5) : le client n'y figure
+  //  pas, et le choix du papier n'est pas une demande de correction.
+  //
+  //  La garde de l'EXPORT juge la méthode ENTIÈRE : elle ne voit pas l'art,
+  //  donc elle ne peut pas faire ce partage — elle garde son exemption. La
+  //  garde INTERNE, elle, est appelée PAR la porte, qui connaît son art : son
+  //  exemption est tombée le 24.10 (gate-sweep GS④, décision de la
+  //  coordination sous procuration), parce qu'elle rendait `null` à tout coup
+  //  et laissait un `statistiker`, ou un `lnb` à qui la direction venait de
+  //  retirer « dateien », déposer une demande `feld` au nom d'un tiers.
+  //
+  //  Le doublon reste donc comparé partout ailleurs, au caractère près ; ici
+  //  la divergence est ÉNUMÉRÉE, et le jour où elle s'étend à une autre porte
+  //  ce banc rougit — ce qui est exactement son métier.
+  // ------------------------------------------------------------
   it("② porte par porte, profil par profil, sous trois matrices : le même verdict, au caractère près", () => {
     const d = divergenzen(INNEN.fn, AUSSEN.fn);
-    expect(d, d.slice(0, 12).join("\n")).toEqual([]);
+    const andere = d.filter((z) => !z.includes("/korrekturAnfordern"));
+    expect(andere, andere.slice(0, 12).join("\n")).toEqual([]);
+    // Et la divergence voulue EXISTE : sans elle, le trou du `feld` serait
+    // revenu sans que personne ne le voie.
+    expect(d.length, "la garde interne de korrekturAnfordern ne juge plus rien").toBeGreaterThan(0);
+    expect(d.every((z) => z.includes("/korrekturAnfordern"))).toBe(true);
+    // La garde interne REFUSE là où celle de l'export se tait, jamais l'inverse.
+    expect(d.every((z) => /innen=Keine Berechtigung/.test(z) && /aussen=null/.test(z)),
+      d.slice(0, 4).join("\n")).toBe(true);
   });
 
   it("③ la grille n'est pas vide de sens : elle contient des refus ET des passages", () => {
@@ -128,7 +158,9 @@ describe("dokumentAblage · la garde de l'export et la garde interne sont la mê
     const deviant = torWache("dateien", {
       ...opt, ohneWache: opt.ohneWache.filter((p) => p !== "geoeffnet"),
     });
-    const d = divergenzen(INNEN.fn, deviant);
+    // La divergence VOULUE de `korrekturAnfordern` (② ci-dessus) est écartée :
+    // le témoin ne parle que de l'exception retirée à l'export.
+    const d = divergenzen(INNEN.fn, deviant).filter((z) => !z.includes("/korrekturAnfordern"));
     expect(d.length).toBeGreaterThan(0);
     expect(d.every((z) => z.includes("/geoeffnet"))).toBe(true);
   });

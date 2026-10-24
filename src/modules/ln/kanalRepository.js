@@ -97,8 +97,26 @@ const _kanalRepositoryRoh = {
     const messages = [...((store && store.messages) || []), msg].slice(-KANAL_MAX);
     const neu = { ...store, messages };
     await sSet(SAKRA_KANAL_KEY, neu);
+    // ------------------------------------------------------------
+    //  24.10.2026 · GS④ (Gate Sweep, AUDIT) — « Kanal » N'A JAMAIS PARLÉ.
+    //
+    //  La colonne de la personne se remplissait par
+    //  `vonName || vonRolle || "Kanal"` : trois choses de nature différente
+    //  dans un seul tiroir. Mesuré au banc sur le geste réel du Drehbuch
+    //  (BEWEIS-BANC-2026-12-16.jsonl:96, AUDIT) : Carla Ihde poste au canal,
+    //  son envoi ne nomme pas son auteur (l'écran le remplit, l'appel du
+    //  Drehbuch non), et le Verlauf a inscrit « Kanal » — un lieu — comme
+    //  auteur de la parole. « aucune entrée au nom de "VT2609 LN-Management ·
+    //  Carla Ihde" (vus : Kanal) ».
+    //
+    //  Le n°159 a déjà tranché ce partage, et `logEreignis` le tient :
+    //  la PERSONNE dans `akteur`, le RÔLE dans `rolle`, et quand la personne
+    //  manque c'est l'acteur de SESSION qui prend la colonne — jamais un
+    //  mot de décor. On lui rend donc les deux colonnes et on retire le
+    //  dernier recours : il ne désignait personne.
+    // ------------------------------------------------------------
     await logEreignis({ domaene: "ln", aktion: msg.typ === "bericht" ? "sakra_bericht" : "sakra_nachricht",
-      akteur: vonName || vonRolle || "Kanal",
+      akteur: vonName || null, rolle: vonRolle || null,
       ref: msg.schichtRef ? `${msg.schichtRef.weekTag}|${msg.schichtRef.bi}|${msg.schichtRef.tag}` : null,
       details: { an: msg.anListe ? msg.anListe.map((z) => z.name || z.id).join(", ")
           : (msg.an ? (msg.an.name || msg.an.id) : "alle"),

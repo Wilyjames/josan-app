@@ -52,6 +52,7 @@
 // ============================================================
 import { readFileSync } from "node:fs";
 import { schreibRechteAktuell } from "../../../../src/lib/roles.js";
+import { akteurPerson } from "../../../../src/lib/verlauf.js";
 import { isoDay, weekTagFor, dayDate } from "../../../../src/lib/dates.js";
 import { weekEinsaetze, schnappschuss } from "../../../../src/lib/woche.js";
 import { schichtStartIso } from "../../../../src/modules/antraege/logic.js";
@@ -1721,8 +1722,23 @@ export const AUFRUFER = {
     const o = (e.optionen && typeof e.optionen === "object") ? e.optionen : {};
     const daten = { gruppe: e.gruppe };
     for (const k of ["kunde", "jahr", "jetzt"]) if (e[k] !== undefined) daten[k] = e[k];
+    // 24.10.2026 · GS④ — « ABSENT » ET « NULL » NE DISENT PAS LA MÊME CHOSE,
+    //  ET CETTE ENTRÉE-CI N'AVAIT PAS REÇU LA LEÇON DU 18.10. Le défaut
+    //  nommé vingt lignes plus haut (`schreibRechte: () => schreibRechteAktuell()`,
+    //  « mesuré sur aktenRepository.konsolidieren, course 3 ») a été réparé
+    //  dans le résolveur GÉNÉRIQUE ; cette entrée-ci, écrite à la main,
+    //  continuait de frapper `?? null`. La porte replie « absent = l'ambiant »
+    //  (`schreibRechte === undefined ? schreibRechteAktuell() : schreibRechte`,
+    //  projekte/repository.js:254) : mon `null` EXPLICITE lui faisait donc
+    //  juger la matrice d'usine pendant que LIVE RIGHT REMOVED venait de
+    //  retirer « akte » à `lnb` — et j'accusais la porte de l'ignorer.
+    //  MESURE DU 24.10, la porte appelée sans ce `null` : elle refuse,
+    //  « Keine Berechtigung: das Anlegen einer Akte ist für dieses Profil
+    //  nicht freigegeben (lnb) », et n'écrit rien (ni state:akten, ni carnet,
+    //  ni Verlauf). Le droit se juge bien dans l'app ; c'était mon appel.
+    //  On ne passe donc la clef que si le geste la NOMME.
     return { args: [daten, { drole: o.drole || (ctx.akteur && ctx.akteur.drole) || null,
-      schreibRechte: o.schreibRechte ?? null,
+      ...(o.schreibRechte !== undefined ? { schreibRechte: o.schreibRechte } : {}),
       akteur: o.akteur || e.akteur || (ctx.akteur && ctx.akteur.name) || null,
       grund: o.grund ?? e.grund ?? "" }],
     objekt: { kunde: e.kunde || null } };
@@ -1749,8 +1765,15 @@ export const AUFRUFER = {
     { sache: "Klärung", pflicht: ["frage"] }),
 
   //  13/14 · LA DATENSICHERUNG (5) et LE CATALOGUE (5) — règle du registre.
-  "backup.backupWiederherstellen": registerTor("obj", ["schnappschuss", "wer"],
-    { sache: "Datensicherung", sitzung: { wer: "name" }, huelle: "optionen" }),
+  // 24.10.2026 · GS④ — MON APPEL OUBLIAIT LE RÔLE, ET J'ACCUSAIS LA GARDE.
+  //  `nurMaster(rolle)` (lib/backup.js:1041) exige `rolle === "master"`, mot
+  //  pour mot. Je ne portais que `wer` : `rolle` arrivait `undefined → null`,
+  //  la garde refusait — honnêtement — et ma colonne GOOD ACTOR écrivait
+  //  « refusé au bon acteur (master) » (BEWEIS-BANC-2026-11-27.jsonl:250).
+  //  Le master jouait bien en master ; c'est mon appel qui ne le disait pas.
+  //  Le rôle vient donc de la session, comme `wer` vient d'elle juste à côté.
+  "backup.backupWiederherstellen": registerTor("obj", ["schnappschuss", "wer", "rolle"],
+    { sache: "Datensicherung", sitzung: { wer: "name", rolle: "drole" }, huelle: "optionen" }),
   "dokumentkatalogRepository.katalogBeobachten": registerTor("katalog", ["von", "jetzt"],
     { sache: "Katalog", sitzung: { von: "name" } }),
 
@@ -1960,12 +1983,69 @@ export const AUFRUFER = {
     const ma = maDes(eingabe, ctx);
     if (!ma) return maFehltMotif(eingabe, ctx, "Kraftstoff");
     const b = (eingabe.schicht && eingabe.schicht.baustelle) || eingabe.baustelle || null;
+    // 24.10.2026 · GS④ — LA PHRASE DU DREHBUCH N'EST PAS UNE CHARGE.
+    //  `...eingabe` versait TOUT dans l'argument de la porte, `grund` compris
+    //  — et le `grund` d'un geste est sa PHRASE de récit (« Kraftstoff B01 ·
+    //  Anfrage 28 · adresse invalide → refus »), pas un champ de l'écran. La
+    //  porte n'a pas de `grund` : son motif s'appelle `besonderheitGrund`
+    //  (avec `motiv` ; motivFehler, kraftstoff/logic.js), et c'est lui que
+    //  l'écran envoie (KraftstoffAnfrage.jsx:502). La phrase finissait donc
+    //  rangée sur la demande comme une donnée morte, puis mon essai AUDIT la
+    //  réclamait au Verlauf : « le motif "…" n'est pas au journal »
+    //  (BEWEIS-BANC-2026-12-02.jsonl:32). Elle reste où elle sert — dans
+    //  `objekt`, le libellé de ma ligne de preuve — et ne descend plus dans
+    //  l'appel.
+    const { grund: _erzaehltesGrund, ...feldarten } = eingabe;
     return { args: [{
-      ...eingabe, maId: ma.id, maName: ma.name, name: ma.name,
+      ...feldarten, maId: ma.id, maName: ma.name, name: ma.name,
       besonderheit: eingabe.besonderheit === undefined ? true : eingabe.besonderheit,
       schichtInfo: eingabe.schichtInfo || (b ? { baustelle: baustelleName(b) } : undefined),
       clientRequestId: eingabe.clientRequestId || `banc:${ctx.geste.id}`,
     }], objekt: { maId: ma.id, grund: eingabe.grund || null } };
+  },
+
+  // ③ bis · LE STUNDENZETTEL REMIS (GS④, 24.10.2026). La porte veut
+  //    `{ monat, mitarbeiterId, name, bereich, datei }` — c'est exactement ce
+  //    que l'écran lui donne (NachweisTab.jsx:273), sans acteur : la personne
+  //    vient de la session. Le geste, lui, NOMME l'homme comme un humain le
+  //    lit — « Stefan Huber (M14) » — et je le passais tel quel sous
+  //    `mitarbeiter` : la porte refusait « Mitarbeiter ist Pflicht »
+  //    (BEWEIS-BANC-2026-12-16.jsonl:35), le geste tombait FAIL, et ses
+  //    quatre cellules tombaient avec lui — dont le CLOSED MONTH que le
+  //    registre range en M2, c'est-à-dire un essai qui n'avait rien à voir.
+  //    `maDes` sait lire ce nom-là depuis le monde : il n'y a jamais eu de
+  //    défaut d'app ici, seulement mon appel qui ne nommait personne.
+  "lohnRepository.nachweisErzeugt": async (eingabe, ctx) => {
+    const ma = maDes(eingabe, ctx);
+    if (!ma) return maFehltMotif(eingabe, ctx, "Stundenzettel");
+    const monat = String(eingabe.monat || "").trim() || String(ctx.tag).slice(0, 7);
+    return { args: [{ monat, mitarbeiterId: ma.id, name: ma.name,
+      bereich: eingabe.bereich || null, datei: eingabe.datei || null }],
+    objekt: { maId: ma.id, monat, bereich: eingabe.bereich || null } };
+  },
+
+  // ③ ter · LA FREIGABE DU QM (GS④, 24.10.2026). `von` est la PERSONNE qui
+  //    signe : l'écran y met `unterzeichner.name` (PhaseCSchirme.jsx:794), et
+  //    `handelnde` (qmFreigabe.js:94) la garde telle quelle avant de se
+  //    rabattre sur la session. Ma fiche y mettait « Qualitätsmanagement
+  //    VT2609 » — une MAISON, pas quelqu'un : le Verlauf l'inscrivait comme
+  //    auteur et ma colonne AUDIT se plaignait de ne pas trouver la personne
+  //    qui jouait (BEWEIS-BANC-2026-12-06.jsonl:199). L'app faisait son
+  //    travail.
+  //    QUI SIGNE, DONC : CELUI QUI JOUE. À l'écran, `unterzeichner` EST la
+  //    personne connectée ; le banc n'a pas à chercher plus loin que l'acteur
+  //    de son geste. Le `von` de la fiche ne sert plus de repli que hors
+  //    session, et seulement s'il nomme quelqu'un (`akteurPerson` écarte le
+  //    mot de rôle et l'identifiant nu ; une maison, elle, ne se distingue
+  //    pas d'un nom — raison de plus pour ne pas la laisser décider).
+  "qmFreigabeRepository.freigabeErteilen": async (eingabe, ctx) => {
+    const e = eingabe || {};
+    const vorlage = String(e.vorlage || "").trim();
+    if (!vorlage) return { unspielbar: "QM-Freigabe : le geste ne nomme aucune « vorlage », que la porte exige" };
+    const von = (ctx.akteur && ctx.akteur.name) || akteurPerson(e.von) || null;
+    return { args: [{ vorlage, version: e.version, von,
+      drole: e.drole || (ctx.akteur && ctx.akteur.drole) || null }],
+    objekt: { vorlage, version: e.version || null } };
   },
 
   // ④ L'ABSENCE DÉPOSÉE. La porte exige une KENNUNG (abwesenheit/repository.js:98,

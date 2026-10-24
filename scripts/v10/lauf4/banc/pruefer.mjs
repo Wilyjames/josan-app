@@ -297,7 +297,69 @@ function motifGefordert(torName) {
 }
 
 const MOTIF_FELDER = ["grund", "begruendung", "notiz", "motiv", "kommentar", "aenderungsGrund", "ablehnungsgrund"];
-const monatDes = (k) => String((k.geste.eingabe && k.geste.eingabe.datum) || k.tag).slice(0, 7);
+
+// ------------------------------------------------------------
+//  24.10.2026 · GS④ — JE NE RÉCLAME AU JOURNAL QUE LE MOTIF QUE J'AI
+//  VRAIMENT REMIS À LA PORTE.
+//
+//  `geste.eingabe.grund` porte deux choses selon le geste : tantôt le motif
+//  que l'écran envoie (et alors la maison exige qu'il soit au Verlauf — « le
+//  journal garde le nom, il lui manquait la raison », Gate Sweep ⑤ du
+//  17.09), tantôt la PHRASE de récit du Drehbuch (« Kraftstoff B01 · Anfrage
+//  28 · adresse invalide → refus »), qui ne va nulle part dans l'appel.
+//  Je lisais le champ sans regarder où il atterrissait, et je reprochais à
+//  `kraftstoffRepository.einreichen` de taire un motif que son écran ne lui
+//  envoie jamais : son champ de motif s'appelle `besonderheitGrund`.
+//
+//  La règle, désormais : le motif ne se réclame que s'il est ARRIVÉ à la
+//  porte, sous un des noms de motif de la maison (`MOTIF_FELDER`, la liste
+//  que MISSING REASON lit déjà juste à côté), dans l'appel que le geste a
+//  réellement joué. Sinon il n'y a rien à exiger — et rien à accuser.
+// ------------------------------------------------------------
+export function motivDerPorte(k) {
+  const g = (k.geste.eingabe || {}).grund;
+  if (!g) return null;
+  const traegt = (o, tiefe = 0) => {
+    if (!o || typeof o !== "object" || tiefe > 2) return false;
+    for (const f of MOTIF_FELDER) if (o[f] === g) return true;
+    return Object.values(o).some((v) => v && typeof v === "object" && traegt(v, tiefe + 1));
+  };
+  return ((k.built && k.built.args) || []).some((a) => a === g || traegt(a)) ? g : null;
+}
+// ------------------------------------------------------------
+//  24.10.2026 · GS④ — LE MOIS QUE LE GESTE ÉCRIT, PAS LE JOUR OÙ IL EST JOUÉ.
+//
+//  LE FAIT, lu sur mes propres preuves (deux des trois rouges CLOSED MONTH de
+//  la mesure du 23.10) :
+//   · `bueroRepository.monatOeffnen`, joué le 03.12, ROUVRE le Büro-Monat
+//     « 2026-11 » (son entrée le nomme). Mon verdict disait pourtant
+//     « 2026-12 clos, l'écriture datée de 2026-12 passe » : j'avais clos
+//     DÉCEMBRE, puis accusé la porte d'avoir écrit en novembre.
+//   · `zeitbefundRepository.abrechnungNachtragen`, joué le 04.12, porte un
+//     Nachtrag daté `tag: "2026-11-26"`. Même phrase, même mois inventé.
+//
+//  `eingabe.datum` était la seule date que je regardais ; faute de l'avoir,
+//  je retombais sur le jour de la CAMPAGNE (`k.tag`) — qui ne dit rien du
+//  mois de l'écriture. Un geste du 04.12 qui écrit en novembre parle de
+//  novembre : il faut clore novembre pour éprouver quoi que ce soit, et c'est
+//  novembre que le verdict doit nommer.
+//
+//  C'est le mot de la maison, pris dans l'autre sens : « LE VERROU JUGE LE
+//  MOIS QUE LA MAISON VA ÉCRIRE, PAS CELUI QUE L'APPELANT ANNONCE »
+//  (kraftstoff/repository.js, troisième tour du 16.10). Ici l'appelant, c'est
+//  moi. Le mois NOMMÉ par l'entrée passe donc devant, puis la date qu'elle
+//  porte (`datum`, puis `tag` — le jour VISÉ par l'écriture, à ne pas
+//  confondre avec `k.tag`, le jour joué), et le jour de la campagne reste le
+//  dernier recours, pour un geste qui ne date rien.
+// ------------------------------------------------------------
+export const monatDes = (k) => {
+  const e = (k.geste && k.geste.eingabe) || {};
+  for (const v of [e.monat, e.datum, e.tag]) {
+    const t = String(v == null ? "" : v).trim();
+    if (/^\d{4}-\d{2}/.test(t)) return t.slice(0, 7);
+  }
+  return String(k.tag).slice(0, 7);
+};
 const folgeMonat3 = (monat) => { const [y, m] = monat.split("-").map(Number); return new Date(y, m, 3, 9, 0); };
 const MASTER = () => akteurVonDrole("master");
 
@@ -696,7 +758,7 @@ export const PRUEFER = {
     const treffer = neu.filter((e) => personeDesLibelles(e.akteur, wer));
     if (!neu.length) return r("AUDIT", FAIL, s.text, "aucune entrée au journal", mesure);
     if (!treffer.length) return r("AUDIT", FAIL, s.text, `aucune entrée au nom de « ${wer} » (vus : ${[...new Set(neu.map((e) => e.akteur))].join(", ")})`, mesure);
-    const grund = (k.geste.eingabe || {}).grund;
+    const grund = motivDerPorte(k);
     if (grund && motifGefordert(k.torName) && !treffer.some((e) => e.grund === grund))
       return r("AUDIT", FAIL, s.text, `le motif « ${grund} » n'est pas au journal`, mesure);
     return r("AUDIT", PASS, s.text, `${treffer.map((e) => e.aktion).join(", ")} au nom de ${wer}`, mesure);

@@ -1091,7 +1091,26 @@ const kv = {
     // Loeschen` traçait déjà le retrait d'une pièce (A10) ; son DÉPÔT non. Le
     // journal montrait donc des suppressions de documents dont l'arrivée
     // n'existait nulle part. `dateien` porte l'id du fichier, comme au retrait.
-    await spure({ aktion: "fahrzeug_dokument_angelegt", ref: neu.id, akteur: neu.wer || null,
+    // ------------------------------------------------------------
+    //  24.10.2026 · GS④ (Gate Sweep, AUDIT) — « Fuhrpark-Manager » EST UN
+    //  POSTE, PAS UNE PERSONNE.
+    //
+    //  `wer` est la mention du DOSSIER (« qui a classé la pièce »), et les
+    //  quatre écrans qui ouvrent le Fahrzeugpostfach la posent en dur :
+    //  `wer="Fuhrpark-Manager"` (FuhrparkBereich.jsx:1354, :1385, :1440,
+    //  :1491). Passée en `akteur`, elle occupait la colonne de la PERSONNE au
+    //  Verlauf : mesuré au banc (BEWEIS-BANC-2026-11-28.jsonl:292, AUDIT),
+    //  « aucune entrée au nom de "VT2609 Fuhrpark · Dennis Baum"
+    //  (vus : Fuhrpark-Manager) ». Dennis Baum avait déposé la pièce ; le
+    //  journal nommait son poste, donc personne.
+    //
+    //  Le n°159 dit où chacun va : la personne dans `akteur`, le reste à
+    //  côté. Rien n'est perdu — la mention reste sur la fiche (`neu.wer`,
+    //  ce que le Postfach affiche, :1164) et dans `details.wer`, où elle
+    //  était déjà ; seule la colonne de la personne change de main, et
+    //  `logEreignis` y met l'acteur de session dès qu'on ne la dicte plus.
+    // ------------------------------------------------------------
+    await spure({ aktion: "fahrzeug_dokument_angelegt", ref: neu.id,
       vorher: null, nachher: neu.titel,
       dateien: neu.dateiId ? [neu.dateiId] : undefined,
       details: { fahrzeugId: neu.fahrzeugId, art: neu.art, titel: neu.titel,
