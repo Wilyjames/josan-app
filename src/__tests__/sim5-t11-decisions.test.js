@@ -464,3 +464,126 @@ describe("⑤ T11 — « tout le Lohn, et écrire » : l'état définitif du 24.
     expect(darfSchreiben("zeitbefund", "teamleiter")).toBe(true);
   });
 });
+
+// ============================================================
+//  ⑥ T11 — « IL NE PERD AUCUNE VUE, MAIS IL LIT SANS POUVOIR ÉCRIRE ·
+//     IL DOIT POUVOIR VOIR POUR COORDONNER »
+//
+//  LA QUATRIÈME PHRASE DE L'ORDRE DU 24.10, et Wilfrid l'a tranchée lui-même
+//  quand la mesure le lui a posée. Le RENDU demandait quelles vues fermer ;
+//  la réponse est AUCUNE :
+//
+//      « il ne perd aucune vue mais il lit sans pouvoir ecrire..
+//        il doit pouvoir voir pour coordonné »
+//
+//  Ce n'est donc PAS un retrait de lecture — c'est la doctrine de la maison
+//  redite une troisième fois dans la même journée, et elle est la même que
+//  celle du matin (« par exemple le Einsatztabelle il peut voir sans
+//  ecrire ») : UNE LECTURE NE SE REFUSE PAS, parce que coordonner, c'est
+//  justement voir ce que les autres font.
+//
+//  CE CHAPITRE N'OUVRE NI NE FERME RIEN. Il MESURE ce que l'ordre affirme,
+//  pour qu'un lot suivant ne puisse plus le défaire en silence :
+//
+//    ① aucune vue ne se ferme — les quarante sont là, nommées une par une ;
+//    ② hors de son sort, il LIT et il n'écrit pas — les dix-neuf domaines
+//       fermés, chacun avec la vue qui reste ouverte en face ;
+//    ③ et l'inverse, qui est la vraie digue : la liste de ce qu'il écrit est
+//       EXACTEMENT celle des ordres qui le nomment. Aucun droit d'écriture ne
+//       naît plus de « il voit l'écran, donc il écrit » — la règle de
+//       construction du 17.09 (roles.js l.1510-1517), que le hotfix du matin
+//       a renversée pour six domaines. Un domaine ajouté par analogie de
+//       métier fait rougir ce point, et c'est tout ce qu'on lui demande.
+//
+//  RÈGLE MÉTIER : oui, et elle est de Wilfrid, trois fois énoncée le 24.10.
+// ============================================================
+describe("⑥ T11 — il ne perd aucune vue, et hors de son sort il ne fait que lire", () => {
+  /** Les quarante vues, dans l'ordre de `DISPO_ALLOW.teamleiter`. */
+  const VUES = [
+    "unterkunft", "fahrgemeinschaft", "koord", "todosall", "ziele", "ueberwachung",
+    "cockpit", "lage", "plan", "quartal", "bilanz", "monat", "postfach", "datencenter",
+    "dokumentation", "abweichungen", "assistent", "finanzen", "fuel", "material",
+    "matverfolgung", "ln", "wa", "unbest", "durchfuehrung",
+    "lohnauto", "lohnmonat", "lohn", "loehne",
+    "msgs", "antr", "abwesenheiten", "notation", "verlauf", "projekte", "stamm",
+    "rentab", "todos", "konto", "showroom",
+  ];
+
+  it("① AUCUNE VUE NE SE FERME — les quarante sont là, nommée par nommée", () => {
+    expect(ansichtenVon("teamleiter")).toEqual(VUES);
+    expect(VUES).toHaveLength(40);
+    // les six que la mesure avait proposé de fermer : elles restent TOUTES
+    for (const v of ["unterkunft", "fahrgemeinschaft", "notation", "projekte", "wa", "datencenter"]) {
+      expect(ansichtenVon("teamleiter"), `« ${v} » reste ouverte`).toContain(v);
+    }
+    // et les deux que des ordres antérieurs avaient nommées, aussi
+    expect(ansichtenVon("teamleiter"), "`stamm`, nommée le 17.09").toContain("stamm");
+    expect(ansichtenVon("teamleiter"), "`abwesenheiten`, qui alimente sa paie").toContain("abwesenheiten");
+  });
+
+  /** HORS DE SON SORT : il voit, il n'écrit pas. La vue en face est celle qui
+   *  reste ouverte « pour coordonner » — c'est le couple que l'ordre décrit. */
+  const LIT_SANS_ECRIRE = {
+    plan: "plan", bestaetigung: "plan", einsatz_freigabe: "plan",   // l'Einsatzleitung
+    nachtrag: "unbest", nachtrag_entscheiden: "unbest",             // les Nachträge
+    ln: "ln",                                                        // la couverture
+    kosten: "rentab", verwaltung: "stamm",                           // les statistiques, les Stammdaten
+    kraftstoff: "fuel", tankbeleg_zuordnung: "fuel", fuhrpark: "fuel", // le carburant
+    fahrgemeinschaft: "fahrgemeinschaft", unterkunft: "unterkunft",
+    abwesenheit: "abwesenheiten", notation: "notation", projekte: "projekte",
+    nachfassen: "postfach", dokument_archivieren: "postfach", audit_mappe: "datencenter",
+  };
+
+  it("② hors de son sort : DIX-NEUF domaines fermés, et la vue d'en face OUVERTE", () => {
+    expect(Object.keys(LIT_SANS_ECRIRE)).toHaveLength(19);
+    for (const [b, vue] of Object.entries(LIT_SANS_ECRIRE)) {
+      expect(darfSchreiben(b, "teamleiter"), `écrit « ${b} »`).toBe(false);
+      expect(ansichtenVon("teamleiter"), `mais voit « ${vue} » — pour coordonner`).toContain(vue);
+    }
+  });
+
+  /** CE QU'IL ÉCRIT, et la raison écrite en face. Les vingt-sept premiers
+   *  viennent du lot T10 (le hotfix du matin), les cinq derniers de l'ordre
+   *  du Lohn ; `material` est la Q1 de ce lot. */
+  const ECRIT_PAR_ORDRE_NOMME = [
+    // ordre nommé / concept — roles.js le désigne titulaire du geste
+    "entscheidung", "entscheidung_vorschlag", "ziele", "erfahrung", "verlauf",
+    "sakra", "berichte_lesen", "ln_anforderung", "qm_freigabe",
+    "nichtkonformitaet", "nichtkonformitaet_massnahme", "nichtkonformitaet_abschluss",
+    "kette", "dateien", "anschlaege",
+    // clause 226 (`durchfuehrung`, `zeitbefund`) et décision S30 (`antraege`)
+    "durchfuehrung", "zeitbefund", "antraege",
+    // Q1 de ce lot : le Wortlaut du 19.07 le NOMME (roles.js l.924-927)
+    "material",
+    // socle commun des quinze profils
+    "nachrichten", "koordination", "akte", "dokument-senden", "meldungen",
+    "lesequittung", "nichtkonformitaet_melden", "dokumentation",
+    // l'exception du Lohn, ordre du 24.10 (« acces a tout dans le lohn et ecrire »)
+    "lohn", "lohn_abzuege", "lohn_export", "abschluss", "buero",
+  ];
+
+  it("③ LA DIGUE — ce qu'il écrit est EXACTEMENT ce que des ordres nomment, rien de plus", () => {
+    const ecrit = Object.keys(SCHREIB_BEREICHE)
+      .filter((b) => (SCHREIB_BEREICHE[b].standard || []).includes("teamleiter")).sort();
+    expect(ecrit, "un domaine de plus = un droit né d'une analogie de métier")
+      .toEqual([...ECRIT_PAR_ORDRE_NOMME].sort());
+    expect(ecrit).toHaveLength(32);
+    // et il n'y a pas de troisième catégorie : 51 domaines, 32 écrits,
+    // 19 lus-sans-écrire — la table est couverte, sans trou ni doublon.
+    const tous = Object.keys(SCHREIB_BEREICHE);
+    expect(tous).toHaveLength(51);
+    expect(ecrit.length + Object.keys(LIT_SANS_ECRIRE).length).toBe(tous.length);
+    expect(new Set([...ecrit, ...Object.keys(LIT_SANS_ECRIRE)]).size).toBe(tous.length);
+  });
+
+  it("④ et ce qui s'écrit reste RÉGLABLE — il n'est indécochable nulle part", () => {
+    // `SCHREIBRECHT_UNENTZIEHBAR` tient à ["master","chefin"] depuis le hotfix
+    // du matin (roles.js l.1766) : les droits neufs de la paie se décochent
+    // Bereich par Bereich, comme les autres.
+    for (const b of ["lohn", "lohn_abzuege", "lohn_export", "abschluss", "buero", "material"]) {
+      expect(unentziehbar(b), `« ${b} » : il n'y est pas indécochable`).not.toContain("teamleiter");
+    }
+    // et une liste vide reste refusée : « la dernière rôle ne se décoche pas »
+    expect(schreibRechteFehler("lohn", [])).toMatch(/Mindestens eine Rolle/);
+  });
+});

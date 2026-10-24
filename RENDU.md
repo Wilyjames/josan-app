@@ -16,16 +16,19 @@ et à mesure :
 | ② Q3 — exception « écart de paie » | `e4ca7822d` | **FAIT**, mesuré — et **une divergence trouvée**, non corrigée, portée ci-dessous |
 | ③ Vocabulaire « Unterkunft-EL-Marke » | `f5bb101b5` | **FAIT**, les occurrences divergeaient |
 | ④ Wortlaut #18 | ce document | **INTROUVABLE** — fouille exhaustive livrée, 4 candidats proches, oui/non attendu |
-| ⑤ **Q3 RE-VISÉE DEUX FOIS** — « tout le Lohn, et écrire » | `800273a81` puis la tête | **FAIT**, mesuré — **une dette SQL chiffrée pour POSE**, et **quatre rouges d'artefact de pose** chiffrés pour la coordination |
+| ⑤ **Q3 RE-VISÉE DEUX FOIS** — « tout le Lohn, et écrire » | `800273a81` puis `776bef779` | **FAIT**, mesuré — **une dette SQL chiffrée pour POSE**, et **quatre rouges d'artefact de pose** chiffrés pour la coordination |
+| ⑥ **La quatrième phrase** — « il ne perd aucune vue » | la tête | **FAIT**, **0 ligne de code** : Wilfrid a tranché, et la décision est désormais **tenue par un banc** |
 
-**BANC NOMMÉ, NEUF : `src/__tests__/sim5-t11-decisions.test.js` — 24 clauses, 24 vertes.**
-Il porte cinq chapitres : ① Q1 · ② la conséquence dérivée · ③ Q3 · ④ la divergence ·
-⑤ « tout le Lohn, et écrire ». Aucune suite complète jouée (interdit tenu) ; les familles
-touchées l'ont été, et **chaque rouge qui reste a sa contre-épreuve**.
+**BANC NOMMÉ, NEUF : `src/__tests__/sim5-t11-decisions.test.js` — 28 clauses, 28 vertes.**
+Il porte six chapitres : ① Q1 · ② la conséquence dérivée · ③ Q3 · ④ la divergence ·
+⑤ « tout le Lohn, et écrire » · ⑥ « il ne perd aucune vue, mais il lit sans écrire ».
+Aucune suite complète jouée (interdit tenu) ; les familles touchées l'ont été, et **chaque
+rouge qui reste a sa contre-épreuve**.
 
-**⚠ DEUX CHOSES ATTENDENT QUELQU'UN D'AUTRE, ET ELLES SONT CHIFFRÉES** : une **migration
-SQL** (interdite à ce lot) sans laquelle la décision ⑤ n'est vivante qu'à l'écran, et la
-**régénération de deux artefacts de pose**. Chapitre ⑤.
+**⚠ CE QUI ATTEND QUELQU'UN D'AUTRE, ET QUI EST CHIFFRÉ** : une **migration SQL**
+(interdite à ce lot) sans laquelle la décision ⑤ n'est vivante qu'à l'écran, et la
+**régénération de deux artefacts de pose**. Chapitre ⑤. **Rien d'autre n'est en suspens de
+ma part** — la question que le chapitre ⑤ posait est tranchée au chapitre ⑥.
 
 ---
 
@@ -531,7 +534,7 @@ surcharges.
 
 | Course | Résultat |
 |---|---|
-| `sim5-t11-decisions` + `sim5-teamleiter-nur-lesen` | **54/54 vertes** (24 + 30) |
+| `sim5-t11-decisions` + `sim5-teamleiter-nur-lesen` | **58/58 vertes** (28 + 30) |
 | `src/lib/__tests__` entier + mes 8 bancs hors-lib | **4 140 vertes / 11 rouges**, et **les 11 pré-existent** (contre-épreuve ci-dessous) |
 | le balayage des DROITS : **230 fichiers / 4 683 clauses** | **14 rouges**, classés un par un : **4 d'artefact de pose** (chiffrés) · **6 pré-existants** sur la base (contre-épreuve) · **3 re-visés 1:1 dans ce tour**, maintenant verts · **1 = la dette SQL** (le semis `app_state_bereich_standard`). **Aucun rouge de droit ne reste qui soit à moi et corrigeable ici.** |
 | `lohn` + `dateien` + `einsatzsteuerung` + `unterkunft` + `chat` + el-prime | **419 fichiers / 4 887 clauses — 0 rouge** |
@@ -587,36 +590,55 @@ resté à régénérer. Q1 **ajoute** ses 14 gestes au même delta ; il n'en cr�
 `src/diagnose/seiten-abdeckung.json` (horodatages, comptes recalculés). `git checkout --`
 l'a rendu ; il n'est dans aucun de mes commits.
 
-### LA SEULE QUESTION QUI RESTE À WILFRID — la quatrième phrase de l'ordre
+## ⑥ LA QUATRIÈME PHRASE — TRANCHÉE PAR WILFRID : **AUCUNE VUE NE SE FERME**
 
-> « **Tout ce qui n'est pas de son sort, il ne doit pas pouvoir lire. Sauf le Lohn.** »
+Le chapitre ⑤ posait la question, chiffres en main : « tout ce qui n'est pas de son sort,
+il ne doit pas pouvoir lire » **ferme** des vues, contre la doctrine de la maison. Wilfrid
+a répondu, et sa réponse **remplace** la lecture littérale de sa phrase :
 
-Les trois premières phrases **OUVRENT**, et elles sont posées. Celle-ci **FERME**, et elle
-va contre le Wortlaut du matin même (« par exemple le Einsatztabelle **il peut voir** sans
-écrire ») : la doctrine de la maison est qu'**une lecture ne se refuse pas**. Fermer une vue
-est aussi le seul geste de ce lot qui **retire** quelque chose à un profil en place — je ne
-l'ai donc **pas** fait sans qu'il le dise.
+> « il ne perd **aucune vue** mais il **lit sans pouvoir écrire**..
+> **il doit pouvoir voir pour coordonné** »
 
-**CE QUE LA MESURE DONNE COMME CANDIDATS** — ses 40 vues, moins le Lohn (nommé « sauf »),
-moins l'Einsatzleitung / les statistiques / le carburant (nommés « seulement lire », donc
-gardés), moins le socle commun des quinze (`lage`, `assistent`, `msgs`, `konto`, `todos`,
-`showroom`…), moins son métier de coordination :
+**C'EST LA MÊME DOCTRINE, ÉNONCÉE UNE TROISIÈME FOIS LE MÊME JOUR**, et la raison est
+donnée avec : *coordonner, c'est voir ce que les autres font.* Le matin, c'était « par
+exemple le Einsatztabelle **il peut voir** sans écrire » ; à midi, « il doit **seulement
+lire** le Einsatzleitung, les statistiques, le carburant » ; ici, « il doit pouvoir voir
+pour coordonner ». Les trois disent : **une lecture ne se refuse pas.**
 
-| Vue | Pourquoi elle est candidate | Pourquoi hésiter |
-|---|---|---|
-| `unterkunft` | le logement n'est pas sa matière | l'EL-Marke du chapitre ③ touche le plan qu'il coordonne |
-| `fahrgemeinschaft` | le covoiturage non plus | nommé « carburant » au sens large ? |
-| `notation` | les évaluations | — |
-| `projekte` | le cadre des projets | il coordonne dedans |
-| `wa` | le canal WhatsApp | il porte `whatsapp.erfassen` au serveur |
-| `datencenter` | la DB | — |
-| `stamm` | les données de base | **NOMMÉE le 17.09** par un ordre antérieur |
-| `abwesenheiten` | les absences | elles **alimentent** la paie qu'il vient de recevoir |
+**CE CHAPITRE N'OUVRE NI NE FERME RIEN — IL MESURE.** Les huit vues candidates du chapitre
+⑤ **restent toutes les huit**, `stamm` et `abwesenheiten` comprises, et la décision est
+désormais **tenue par un banc** plutôt que par la mémoire du train.
+**0 ligne de code applicative.**
 
-**Un oui par ligne suffit** : chaque retrait est **une entrée à retirer** de
-`DISPO_ALLOW.teamleiter` (`roles.js:269`), et la taille du banc passe de 40 à 40 − n.
-Attention : la vue `stamm` et la vue `abwesenheiten` **annuleraient** des décisions
-antérieures — c'est pour cela qu'elles sont dans le tableau et non dans le code.
+| Ce que l'ordre affirme | La mesure qui le tient |
+|---|---|
+| il ne perd aucune vue | `ansichtenVon("teamleiter")` **`toEqual`** les **40** vues nommées une par une (clause ①) — pas un compte, une liste |
+| hors de son sort, il lit sans écrire | les **19** domaines fermés, **chacun avec la vue qui reste ouverte en face** (clause ②) |
+| **la digue**, et c'est la vraie valeur du chapitre | ce qu'il écrit est **EXACTEMENT** la liste des **32** domaines que des ordres nomment (clause ③) |
+| et rien n'est figé | il n'est **indécochable nulle part** — `unentziehbar` ne le porte sur aucun des six domaines neufs (clause ④) |
+
+**POURQUOI LA CLAUSE ③ EST LA PIÈCE IMPORTANTE.** La règle de construction du 17.09
+(`roles.js:1510-1517`) mettait le Teamleiter dans le standard d'un domaine **parce qu'il
+voit l'écran**. C'est elle qui lui avait donné six droits d'écriture que le hotfix du matin
+a dû reprendre un par un. La clause ③ ferme cette porte pour de bon : la liste de ce qu'il
+écrit est **adossée aux ordres**, nom par nom —
+
+* **19** par un ordre nommé ou le concept (`entscheidung` 17.09, `berichte_lesen` 05.09,
+  `ln_anforderung` 24.09, `qm_freigabe` et les Nichtkonformitäten 30.09, `erfahrung`
+  concept §4, `durchfuehrung` et `zeitbefund` clause 226, `antraege` décision S30, et
+  **`material`** — le Wortlaut du 19.07, c'est la Q1 de ce lot) ;
+* **8** par le socle commun des quinze profils ;
+* **5** par l'ordre du Lohn du 24.10.
+
+**19 + 8 + 5 = 32**, et `51 = 32 + 19` : la table des domaines est **couverte sans trou ni
+doublon**, ce que la clause ③ mesure aussi. Un domaine ajouté demain **par analogie de
+métier** — « il voit l'écran, donc il écrit » — **fait rougir ce point**, et c'est
+exactement ce qu'on lui demande de faire.
+
+**CE QUI RESTE OUVERT APRÈS CE CHAPITRE : plus rien de ma part.** La seule chose en
+suspens est la **dette SQL du chapitre ⑤**, qui n'est pas la mienne à écrire.
+
+---
 
 ## CE QUI N'A PAS ÉTÉ TOUCHÉ — les interdits, un par un
 
@@ -645,7 +667,7 @@ antérieures — c'est pour cela qu'elles sont dans le tableau et non dans le co
 ## CE QUE LA VÉRIFICATRICE PEUT REJOUER
 
 ```bash
-# les deux bancs nommés du lot — 54/54
+# les deux bancs nommés du lot — 58/58
 npx vitest run src/__tests__/sim5-t11-decisions.test.js \
                src/__tests__/sim5-teamleiter-nur-lesen.test.js
 
