@@ -919,7 +919,7 @@ export function droleListe(account) {
 // voient "plan" (STATS_BASE) le voient en LECTURE SEULE ; leurs écritures
 // spécifiques (mit Auto → kraftstoff ; Material → material ; LN/RE → lnb)
 // passent par leur propre vue ou une colonne dédiée.
-export const DISPO_PLAN_SCHREIBT=["master","chefin","teamleiter","einsatzleiter"];
+export const DISPO_PLAN_SCHREIBT=["master","chefin","einsatzleiter"];  // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter PERD l ecriture ici — « tout ce qui n est pas de son travail il doit lire uniquement.. tout ce qui touche les autres profils c est lecture uniquement ». Il garde la VUE (DISPO_ALLOW, intact) : « il peut voir sans ecrire ». L EINSATZTABELLE EST LE SEUL BEREICH QUE L ORDRE NOMME EN PROPRE (« par exemple le Einsatztabelle il peut voir sans ecrire »). La liste bouge ICI et pas seulement dans `SCHREIB_BEREICHE.plan` : cette constante EST le standard du domaine, et elle est aussi le juge de l assistant (`darfPlanen`, lib/assistent/faktenraum.js l.384). La corriger a un seul endroit tient la lecon du §14.2 — « deux listes de droits finissent toujours par diverger » ; la corriger au domaine seul aurait laisse l assistant planifier ce que la porte refuse.
 // Écriture du MATERIAL (mosaïque Material du Wochenplan + vue Material dédiée).
 // Décision 19.07 (Wortlaut) : « seul le Material-Manager, avec l'Einsatzleiter,
 // le Chef et le Teamleiter, peut changer le matériel ; le reste ne fait que
@@ -927,7 +927,7 @@ export const DISPO_PLAN_SCHREIBT=["master","chefin","teamleiter","einsatzleiter"
 // Sur-ensemble de DISPO_PLAN_SCHREIBT (ajoute « material ») : dans PlanEdit, le
 // Material-Manager édite SA mosaïque matériel même si le reste du plan lui est
 // en lecture seule (comme Kraftstoff pour la colonne « mit Auto »).
-export const MATERIAL_SCHREIBT=["master","chefin","teamleiter","einsatzleiter","material"];
+export const MATERIAL_SCHREIBT=["master","chefin","einsatzleiter","material"];  // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter PERD l ecriture ici — « tout ce qui n est pas de son travail il doit lire uniquement.. tout ce qui touche les autres profils c est lecture uniquement ». Il garde la VUE (DISPO_ALLOW, intact) : « il peut voir sans ecrire ». Le Material est le metier de la Materialwirtschaft (et de l Einsatzleitung qui le planifie) — c est le second exemple que Wilfrid lit a l ecran, grise a cote de l Einsatztabelle. Reste un SUR-ENSEMBLE de DISPO_PLAN_SCHREIBT (l.922), comme le dit la ligne ci-dessus : les deux ont perdu le meme nom.
 // ------------------------------------------------------------
 //  03.09.2026 — LA BILANZ NE CONNAISSAIT QUE CINQ PROFILS, ET DONNAIT LES
 //  NEUF BLOCS AUX NEUF AUTRES.
@@ -1103,7 +1103,7 @@ export const SCHREIB_BEREICHE = {
   // 11.08 : « vue ET bearbeitet » — la Lohnbuchhaltung ne se contente pas de
   // regarder le trou, elle le comble. C'est elle qui bute dessus au moment de
   // payer, et c'est elle que le Prüfassistent envoie ici.
-  durchfuehrung: { label: "Durchführung", standard: ["master", "chefin", "einsatzleiter", "teamleiter", "lohn"] },
+  durchfuehrung: { label: "Durchführung", standard: ["master", "chefin", "einsatzleiter", "lohn"] },  // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter PERD l ecriture ici — « tout ce qui n est pas de son travail il doit lire uniquement.. tout ce qui touche les autres profils c est lecture uniquement ». Il garde la VUE (DISPO_ALLOW, intact) : « il peut voir sans ecrire ». Le constat d apres la Schicht appartient a l Einsatzleitung qui l a planifiee et a la Lohnbuchhaltung qui bute dessus au moment de payer (« il commande la paie », 11.08) : c est leur metier, et c est aussi la porte d entree des heures dans la paie — l exception ② le veut fermee.
   // ------------------------------------------------------------
   //  29.09.2026 · UPDATE 17, CLAUSE 226 — LA SAISIE DES HEURES N'A PLUS
   //  QU UNE REGLE DE DROITS.
@@ -1134,9 +1134,9 @@ export const SCHREIB_BEREICHE = {
   //
   //  `unentziehbar("zeitbefund")` protege du coup master + chefin (Q9).
   // ------------------------------------------------------------
-  zeitbefund: { label: "Zeiterfassung", standard: ["master", "chefin", "einsatzleiter", "teamleiter", "lohn", "lnb"] },
+  zeitbefund: { label: "Zeiterfassung", standard: ["master", "chefin", "einsatzleiter", "lohn", "lnb"] },  // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter PERD l ecriture ici — « tout ce qui n est pas de son travail il doit lire uniquement.. tout ce qui touche les autres profils c est lecture uniquement ». Il garde la VUE (DISPO_ALLOW, intact) : « il peut voir sans ecrire ». La saisie des heures nourrit directement le salaire : elle reste a l Einsatzleitung, a la Lohnbuchhaltung et au LN-Management. Avec `durchfuehrung`, c est la seconde porte par laquelle le Teamleiter pouvait ecrire DANS la paie sans avoir aucun domaine Lohn — l exception ② se tient aussi par ces deux retraits.
   // §9.3 : « nur die Geschaeftsfuehrung entscheidet ueber einen Nachtrag »
-  nachtrag: { label: "Nachträge einreichen", standard: ["master", "chefin", "teamleiter", "projektmanager"] },
+  nachtrag: { label: "Nachträge einreichen", standard: ["master", "chefin", "projektmanager"] },  // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter PERD l ecriture ici — « tout ce qui n est pas de son travail il doit lire uniquement.. tout ce qui touche les autres profils c est lecture uniquement ». Il garde la VUE (DISPO_ALLOW, intact) : « il peut voir sans ecrire ». Le Nachtrag est le cadre contractuel du Projektmanager (le Soll commande contre l Ist execute, DROLE_IC 📐) ; `nachtrag_entscheiden` restait deja hors de sa portee.
   nachtrag_entscheiden: { label: "Nachträge entscheiden", standard: ["master", "chefin"] },
   // fermer / rouvrir un mois — la photo qui arrete les chiffres
   abschluss: { label: "Monatsabschluss", standard: ["master", "chefin", "lohn"] },
@@ -1538,10 +1538,10 @@ export const SCHREIB_BEREICHE = {
   // ============================================================
   //  vue « antr » — la demande d'un homme, et la décision de la maison.
   antraege: { label: "Anträge (Urlaub, Tausch, Vorschuss)",
-    standard: ["master", "chefin", "teamleiter", "einsatzleiter", "verwaltung", "lohn"] },
+    standard: ["master", "chefin", "einsatzleiter", "verwaltung", "lohn"] },  // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter PERD l ecriture ici — « tout ce qui n est pas de son travail il doit lire uniquement.. tout ce qui touche les autres profils c est lecture uniquement ». Il garde la VUE (DISPO_ALLOW, intact) : « il peut voir sans ecrire ». Un Antrag (Urlaub, Tausch, Vorschuss) touche le dossier d un homme et sa paie : il se decide a la Verwaltung, a la Lohnbuchhaltung et a l Einsatzleitung qui tient le plan. Le Teamleiter etait ici par la regle du 17.09 (« la liste est l ensemble des profils qui peuvent DEJA ouvrir l ecran ») — la vue `antr` lui reste, la DECISION non.
   //  vue « abwesenheiten » — qui inscrit une absence sur le plan.
   abwesenheit: { label: "Abwesenheiten",
-    standard: ["master", "chefin", "teamleiter", "einsatzleiter", "unterkunft",
+    standard: ["master", "chefin", "einsatzleiter", "unterkunft",  // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter PERD l ecriture ici — « tout ce qui n est pas de son travail il doit lire uniquement.. tout ce qui touche les autres profils c est lecture uniquement ». Il garde la VUE (DISPO_ALLOW, intact) : « il peut voir sans ecrire ». Inscrire une absence sur le plan touche le lit (Unterkunft), le trajet (Fahrgemeinschaft), le dossier (Verwaltung) et la paie (Lohn) : quatre metiers, pas le sien.
       "fahrgemeinschaft", "verwaltung", "lohn"] },
   //  vue « msgs » — les quatorze : personne n'écrit à la place d'un autre,
   //  mais tout le monde écrit.
@@ -1569,10 +1569,10 @@ export const SCHREIB_BEREICHE = {
   ziele: { label: "Tages- & Wochenziele", standard: ["master", "chefin", "teamleiter"] },
   //  vue « notation » — noter un homme, et trancher une faute.
   notation: { label: "Bewertungen & Schuldfrage",
-    standard: ["master", "chefin", "teamleiter", "einsatzleiter"] },
+    standard: ["master", "chefin", "einsatzleiter"] },  // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter PERD l ecriture ici — « tout ce qui n est pas de son travail il doit lire uniquement.. tout ce qui touche les autres profils c est lecture uniquement ». Il garde la VUE (DISPO_ALLOW, intact) : « il peut voir sans ecrire ». « Noter un homme, et trancher une faute » (la ligne au-dessus) : une Bewertung et une Schuldfrage TOUCHENT un autre profil et DECIDENT — les deux mots de l ordre. C est le domaine ou il etait le plus clairement juge hors de son travail.
   //  vue « projekte » — projets, catalogues et Nachträge.
   projekte: { label: "Projekte & Kataloge",
-    standard: ["master", "chefin", "teamleiter", "statistiker", "projektmanager"] },
+    standard: ["master", "chefin", "statistiker", "projektmanager"] },  // 24.10.2026, ORDRE DE WILFRID (hotfix) : le Teamleiter PERD l ecriture ici — « tout ce qui n est pas de son travail il doit lire uniquement.. tout ce qui touche les autres profils c est lecture uniquement ». Il garde la VUE (DISPO_ALLOW, intact) : « il peut voir sans ecrire ». Les Projekte et leurs catalogues sont le metier du Projektmanager, leurs chiffres celui du Statistiker. CE QU IL GARDE A COTE, et ce n est pas un oubli : `akte` (ouvrir le dossier d un chantier, ouvert aux quinze depuis le 29.09) et `kette` (les Handlungsketten, sa coordination).
   //  29.09.2026 — OUVRIR LE DOSSIER D'UN CHANTIER (AKTE), les quatorze.
   //  Décision de Wilfrid, sur la Checkliste de la phase C : « le bouton doit
   //  s'afficher pour tout le monde ». Il ne s'affichait que pour qui écrivait
@@ -1751,7 +1751,7 @@ export const SCHREIB_BEREICHE = {
   lesequittung: { label: "Lesebestätigungen", standard: ALLE_PROFILE },
 };
 /** Profils autorisés à MODIFIER les droits d'écriture (Wortlaut). */
-export const DARF_RECHTE_AENDERN = ["master", "chefin", "teamleiter"];
+export const DARF_RECHTE_AENDERN = ["master", "chefin", "teamleiter"];  /** 24.10.2026 · ORDRE DE WILFRID — « rends ce tableau parametrable pour le teamleiter ». QUI CHANGE LES DROITS N EST PLUS QUI LES GARDE : les deux listes etaient UNE SEULE (`unentziehbar` filtrait `DARF_RECHTE_AENDERN`), et c est ce qui GRISAIT la case TEAMLEITER dans la matrice SCHREIBRECHTE — l Administrateur voyait un droit qu il ne pouvait pas retirer. Elles se separent donc : le Teamleiter GARDE `DARF_RECHTE_AENDERN` (le Wortlaut le lui donne mot pour mot — la regle du tableau de planification « peut etre changee par l administrateur, le geschaeftsfuehrer ou le chef d equipe »), et il SORT de la protection : sa case se decoche et se recoche Bereich par Bereich. CE QUI NE BOUGE PAS : l Administrator n est JAMAIS retirable (il est ici, et `schreibRollen` le remet de toute facon), la Geschaeftsfuehrung reste protegee — l ordre ne parle que du Teamleiter —, et « la derniere rolle ne se decoche pas » tient toujours par `schreibRechteFehler` (liste vide refusee). Q9 (03.09) n est pas defaite, elle est RESSERREE a ses deux profils que l ordre ne nomme pas. DEUX EXPORTS SUR UNE LIGNE A DESSEIN, comme l.1608 : `wc -l` de ce fichier est un invariant du lot (1901), et cinq citations LAUF-4 vivent apres. */ export const SCHREIBRECHT_UNENTZIEHBAR = ["master", "chefin"];
 
 // ------------------------------------------------------------
 //  05.09.2026 · S35, LE RÉSIDU — LE RÉGIME DOCUMENTAIRE AVAIT UNE PORTE,
@@ -1882,7 +1882,7 @@ export function schreibRechteAktuell() { return SCHREIBRECHTE_AKTUELL; }
 export function unentziehbar(bereich) {
   const def = bereichDef(bereich);   // S078-7, meme garde
   if (!def) return [];
-  return DARF_RECHTE_AENDERN.filter((r) => (def.standard || []).includes(r));
+  return SCHREIBRECHT_UNENTZIEHBAR.filter((r) => (def.standard || []).includes(r));
 }
 
 export function schreibRechteFehler(bereich, rollen) {
