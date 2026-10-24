@@ -795,6 +795,80 @@ K-1676 sont en queue de chaque bloc de langue. Régions différentes, git s'en s
 **Mais trois parties écrivent dans ce dictionnaire engendré** (train 5, train 6, lot PDF) :
 à la fonte, prendre les trois apports, et ne jamais le trancher au `-X`.
 
+### 6.5 LA SUITE, DONNÉE PAR LA SESSION DU LOT PDF — ET LA DETTE EST À LA SOURCE
+
+Interrogée et invitée à contredire le §6.4, elle **concède**, et elle apporte trois faits qui
+rendent le verdict plus solide, pas moins. Re-mesurés par moi.
+
+**① `was` n'est pas une richesse que le train 5 aurait inventée.** Mesuré, `"was":` dans
+`kontrollen.mjs` :
+
+| arbre | fiches portant `was` | par famille |
+|---|---|---|
+| base `c76f70b69` | **28** | `fahrgemeinschaften` 12, `fahrgemeinschaft` 8, `fuhrpark` 7, `fgVorschlag` 1 |
+| lot PDF `8ab3b30fc` | **28** | les mêmes |
+| train 5 | **37** | les 28 **+ les 9 `unterkunft*`** |
+
+Et **les 37 vivent toutes dans un bloc `monat`, zéro ailleurs** (251 blocs `monat` au total).
+
+⚠ Deux précisions, parce que son compte et le mien diffèrent et que c'est instructif : elle dit
+« 28 » et je mesure « 37 » — **c'est la même mesure dans deux arbres**, exactement la leçon du
+§5.2 bis, une seconde fois dans la même nuit. Et elle dit « toutes `fahrgemeinschaftRepository.*` » :
+il y a en réalité **quatre familles**, `fuhrpark` comprise.
+
+**② LA DETTE EST DANS LES TROIS MODÈLES, et c'est le fait le plus utile de la soirée.** Elle
+avait donné à son agent trois fiches `unterkunft` comme modèles. Clés de leur bloc `monat`,
+mesurées :
+
+| fiche donnée comme MODÈLE | clés de son bloc `monat` | `was` ? |
+|---|---|---|
+| `unterkunftRepository.belegungWiederOeffnen` | `akteur, belegungId, eingabe, grund, id, motif, quelle` | **non** |
+| `unterkunftRepository.belegungAendern` | `akteur, belegungId, bis, eingabe, id, motif, patch, quelle` | **non** |
+| `unterkunftRepository.freigeben` | `akteur, belegungId, bis, eingabe, id, motif, quelle` | **non** |
+
+**Les trois modèles sont eux-mêmes le jumeau pauvre.** Son agent les a suivis fidèlement. La
+pauvreté ne vient donc pas de lui : **elle se transmet par les modèles qu'on désigne**, et elle
+attend le prochain lot qui copiera ces trois fiches.
+
+→ **DETTE À NOMMER, et elle survit à cette fonte :** enrichir le bloc `monat` de
+`belegungWiederOeffnen`, `belegungAendern` et `freigeben` dans `scripts/v10/lauf4/kontrollen.mjs`,
+au même format que les neuf que le train 5 vient d'écrire. Tant qu'elles restent pauvres, le
+verdict du §6.4 ne protège que les neuf, pas la prochaine copie.
+
+**③ ET VOICI POURQUOI PERSONNE NE POUVAIT LE VOIR : rien ne lit `monat.was`.** Vérifié par moi
+dans le générateur lui-même — aucune ligne de CODE de `kontrollen.mjs` ne consomme `.was`
+(ni `motifKonkret`), et les `{was}` qu'on trouve dans `L07-FICHES-monat.test.js` sont le
+**paramètre du gabarit du message** (`Monat {m} ist geschlossen — {was} nicht mehr möglich`),
+pas une lecture de la fiche ; le `.was` de `kontrollen-motif.test.js:104` est un
+`erwartet.werte[].was`, sans rapport.
+
+**C'est un champ de pure documentation.** Son jumeau pauvre était donc **vert partout** :
+`L07-FICHES-monat` 14/14, `kontrollen` 9/9, suite complète à 0 rouge. **Aucun banc ne peut
+protéger ce champ, et aucun ne le pourra** : la seule chose entre lui et la perte silencieuse
+est quelqu'un qui compare les deux jumeaux à la fonte. C'est exactement ce que le §6.4 fait, et
+c'est la raison pour laquelle il fallait l'écrire plutôt que s'en remettre à la suite.
+
+**④ Sur la fiche d'essai, elle avait un argument et elle le retire.** Son agent choisissait
+`vt2609-uk-03` avec `kostenMonat` parce qu'`aendern` ne porte **aucune date** : son exposition
+au mois clos ne passe que par le repli `kostenMonat` de `monatsKostenAm`. Le raisonnement est
+juste — et le côté du train 5 **l'a raisonné aussi et l'a ÉCRIT**, dans son `was` :
+« `vt2609-uk-01` n'a aucun contrat qui couvre le 15.11 ». Les deux ont vu le même piège ; l'un
+l'a consigné. **Entre les deux, celui qui l'écrit gagne** — et c'est une bonne formulation de
+pourquoi la richesse l'emporte sur la récence.
+
+**⑤ Le lot PDF est ENTIÈREMENT hors production, mesuré.** Sa tête est `8ab3b30fc` (23 commits
+sur `c76f70b69`, un de plus que les 22 d'hier : la correction du 996/992 inscrite au dépôt).
+Empreintes comparées en un passage :
+
+```
+patch-id de bd56ec5ea..b07cbee53 (production) : 81
+patch-id de c76f70b69..8ab3b30fc (lot PDF)    : 23
+en commun                                     : 0
+```
+
+**Zéro sur vingt-trois.** La fonte a été coupée à 23 h 54, quand sa branche n'était encore que
+locale. Rien de son travail n'est en ligne, et le §6.4 reste donc entièrement devant nous.
+
 ---
 
 ## 7. CE QUE JE N'AI PAS PU MESURER, ET LA REQUÊTE QUI LE TRANCHE
