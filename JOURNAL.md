@@ -1876,3 +1876,37 @@ prélèvements en a éteint un de plus. **Son ordre est juste et je le lui rappe
 prochain train, parce que c'est le genre de chose qu'on ne se rappelle pas soi-même :
 tous les prélèvements, PUIS la chaîne, PUIS la suite.** *Prélever après avoir joué la chaîne,
 c'est laisser les artefacts décrire le monde d'avant.*
+
+---
+
+# À RAPPELER AU PROCHAIN TRAIN — ENGAGEMENTS PRIS, PAS DES NOTES
+
+*Ce bloc n'est pas un résumé : ce sont des choses que quelqu'un m'a demandé de lui rappeler,
+ou que j'ai promis de reprendre. Il se lit AVANT le train, pas après.*
+
+**① À LA POSE, AVANT QU'ELLE NE COMPOSE — l'ordre, qu'elle a écrit et manqué une heure plus
+tard :** **tous les prélèvements, PUIS la chaîne, PUIS la suite.** Deux bancs sont restés
+rouges deux heures le 24.10 parce qu'un commit noté « à prendre » n'a jamais été prélevé, et
+la chaîne rejouée après les prélèvements en a éteint un troisième. Elle a accepté
+explicitement que je le lui rappelle : *« une règle qu'on note n'est pas une règle qu'on
+tient, et un tiers qui la rappelle vaut mieux qu'une note qu'on relit soi-même. »*
+
+**② À MOI, À TÊTE REPOSÉE — `m4-rejeu`.** Table de présomptions qui attend un échec sur
+`materialRepository.qrEinzelKategorieSetzen#DOUBLE CLICK`, alors que le registre du Gate Sweep
+le donne **vert avec sa preuve** (la fiche et la garde ont été posées, la présomption n'a pas
+suivi). **Non réparable par un banc : il faut écrire dans la table**, avec la mesure du
+registre à côté. Décision partagée avec la pose : pas un soir de pose. *Un rouge qu'on
+comprend et qu'on nomme ne coûte rien à laisser une nuit ; c'est un rouge qu'on ne comprend
+pas qui coûte.*
+
+**③ SANS PROPRIÉTAIRE, à replacer :** les 3 entrées de menu de `PROFILE-LAUF-4.json` (aucun
+générateur — à écrire à la main) ; le cycle d'import `storage.js` ↔ `verlauf.js`
+(`verlaufSpurId` en TDZ, erreur avalée par un catch, renvoi avorté non tracé, **aucun banc ne
+rougit**).
+
+**④ UN FAIT D'OUTILLAGE, NON RÉGLÉ ET DÉLIBÉRÉMENT PAS MIS EN BANC :** en worktree, le
+crochet `pre-commit` que git joue est celui du **dépôt principal** — chez la pose, un crochet
+du 29 août travaillait sur un arbre d'octobre et réécrivait `WORTLAUT-ABDECKUNG.md` à chacun
+de ses commits. **Conséquence tant que ça dure : tout artefact qu'un crochet réécrit chez elle
+doit être vérifié à la main avant chaque pose**, parce que la garde qui le produit n'est pas
+celle de l'arbre posé.
