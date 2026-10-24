@@ -53,22 +53,32 @@ export function ukKurzName(name, max = 14) {
  *            jeton:null|{ton:string,zeichen:string,title:string}}}
  */
 export function ukPlanAnzeige(stufe, uh, t = tt) {
+  // ============================================================
+  //  24.10.2026 · Wilfrid, capture de la PRODUCTION à l'appui (la KW 44
+  //  venait d'être posée : chaque nom planifié portait une maison rouge) :
+  //  « le signal là ne doit être là que si le unterkunft a été attribué
+  //  manuellement à un mitarbeiter par le einsatzleiter... déjà le signe
+  //  des maisons là n'a pas sa place là-bas. »
+  //
+  //  Les états DÉRIVÉS — fehlt, pruefung : AUCUN logement posé sur l'homme —
+  //  ne peignent donc plus rien sur le plan : ni jeton dans la mosaïque, ni
+  //  puce, ni cadre sur la liste 🏠 du Kasten. Ce fichier ne parle plus que
+  //  d'un fait POSÉ : l'Unterkunft que quelqu'un a réellement attribuée
+  //  (vorhanden, ou andere_baustelle quand le lit appartient à un autre
+  //  chantier). La QUESTION, elle, vit où elle a toujours vécu : le repère
+  //  ⛽ des Wortlaut 269 ③ / 273 ③ et le tableau Unterkunft → Entscheidung.
+  //  L'attribution manuelle « comme les voitures » est le chantier d'une
+  //  autre fenêtre ; ce correctif n'en préjuge rien.
+  // ============================================================
+  const name = (uh && uh.unterkunft && String(uh.unterkunft.name || "").trim()) || "";
+  if (!(uh && name && (stufe === "vorhanden" || stufe === "andere_baustelle")))
+    return { klasse: "", chip: null, jeton: null };
   const klasse = UK_PLAN_KLASSE[stufe] || "";
   const ton = UK_PLAN_TON[stufe] || "";
-  const name = (uh && uh.unterkunft && String(uh.unterkunft.name || "").trim()) || "";
-  let chip = null;
-  let jeton = null;
-  if (uh && name && (stufe === "vorhanden" || stufe === "andere_baustelle")) {
-    const titel = stufe === "andere_baustelle"
-      ? `🏠 ${name} · ${t("Unterkunft gehört zu einer anderen Baustelle")}`
-      : `🏠 ${name}`;
-    chip = { ton, text: `🏠 ${ukKurzName(name)}`, title: titel };
-    jeton = { ton, zeichen: "🏠", title: titel };
-  } else if (!uh && stufe === "fehlt") {
-    chip = { ton, text: t("Unterkunft fehlt"), title: t("Wohnt weit — Unterkunft fehlt") };
-    jeton = { ton, zeichen: "⚠", title: t("Wohnt weit — Unterkunft fehlt") };
-  } else if (!uh && stufe === "pruefung") {
-    jeton = { ton, zeichen: "🏠", title: t("Adresse prüfen — Bedarf unklar") };
-  }
-  return { klasse, chip, jeton };
+  const titel = stufe === "andere_baustelle"
+    ? `🏠 ${name} · ${t("Unterkunft gehört zu einer anderen Baustelle")}`
+    : `🏠 ${name}`;
+  return { klasse,
+    chip: { ton, text: `🏠 ${ukKurzName(name)}`, title: titel },
+    jeton: { ton, zeichen: "🏠", title: titel } };
 }
