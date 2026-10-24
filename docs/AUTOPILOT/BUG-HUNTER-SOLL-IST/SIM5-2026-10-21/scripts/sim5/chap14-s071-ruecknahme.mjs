@@ -90,6 +90,23 @@ async function main() {
     const modal = c.page.locator(".modal-bg .modal").first();
     await modal.waitFor({ state: "visible", timeout: 8000 });
 
+    // S1B remesure 24.10, build index-Biw7pYda.js : le premier clic n'ouvre
+    // plus directement le formulaire de retour -- il ouvre une modale
+    // intermediaire (QR-code + "Im Lager"/"Du hast draussen" + un second
+    // bouton "Zuruckbringen (ins Lager)") qu'il faut cliquer a son tour pour
+    // atteindre le vrai formulaire (Baustelle/Menge/Foto/Zustand/Notiz).
+    // Confirme par diagnostic (_diag-s071-modal.mjs, _diag-s071-modal2.mjs) :
+    // AUCUN input[type=file] sur la premiere modale, deux apres le second
+    // clic. Geste en plus, pas un ecart -- simple derive de selecteur du
+    // script par rapport a un build plus ancien.
+    r.modale_intermediaire = false;
+    const boutonInterne = modal.getByRole("button", { name: /Zurückbringen \(ins Lager\)/ });
+    if (await boutonInterne.count().then((n) => n > 0).catch(() => false)) {
+      r.modale_intermediaire = true;
+      await boutonInterne.click();
+      await c.page.waitForTimeout(800);
+    }
+
     if (MENGE_FORCEE) {
       await modal.locator('label:has-text("Menge") input[type=number]').fill(String(MENGE_FORCEE));
     }

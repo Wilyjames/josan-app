@@ -19,6 +19,65 @@ bureau, ni m04/m05). Branche : `sim5-remesure-s1b`, base `origin/sim5/kampagne`.
   suit est une LECTURE du monde déjà semé (+ une vérification de code, jamais
   une correction).
 
+## Lot 2 — 24.10, suite (S071 et S038 joués pour de vrai)
+
+Bascule constatée avant de reprendre : build passé de `index-Cj1OXjO1.js` à
+**`index-Biw7pYda.js`** entre les deux passes. Rien n'avait été fermé "PASS"
+sur l'ancien build (tout était blanc), donc rien à rejouer pour cause de
+bascule — juste une vérification indépendante que `sim5/kap-06-planung`
+(`5c2a31f6`, « S1-planung précondition T3 non remplie, j'attends ») confirme
+toujours le même blocage KW45 que celui observé ci-dessus, de l'extérieur.
+
+**S071 (Material — prendre puis demander le retour), M01/M02/M03 : PASS.**
+Le script hérité `chap14-s071-ruecknahme.mjs` (`sim5/kap-ma`, écrit sur un
+build antérieur) butait sur un `input[type=file]` introuvable : le premier
+clic sur la carte n'ouvre plus directement le formulaire de retour, il ouvre
+d'abord une modale intermédiaire (QR-code + compteurs) qu'il faut refermer
+par son propre bouton « Zurückbringen (ins Lager) » avant d'atteindre le
+vrai formulaire — un geste en plus, pas un écart (dérive de sélecteur par
+rapport à l'ancien build, corrigée dans le script, commentée en place). Une
+fois corrigé : les trois comptes ont soumis leur retour (3 unités MAT-DUR-01
+chacun sauf M02/M03 à 1), toast `✓ Rückgabe zur Prüfung eingereicht`,
+rechargement complet relu : `⏳ 3 zur Prüfung eingereicht — Bestand noch
+unverändert` (ou 1, selon le compte) — la conservation du stock est
+respectée (le Bestand ne bouge pas avant validation du Material-Manager),
+comme le veut la doctrine §0 ter. Preuves :
+`evidence/S071-p-sim5-m0{1,2,3}/`.
+
+**S038 (Anträge — le salarié dépose SA PROPRE demande), M01/M02/M03 : PASS.**
+Même famille de dérive sur le script hérité `chap8-s038-m03-autoservice.mjs` :
+le sélecteur `label:has-text("Von") input[type="date"]` ne matchait plus,
+car le label est un SIBLING du champ, pas un wrapper (`<label>Von</label>
+<span class="datum-feld"><input type="date">…`). Corrigé en ciblant les deux
+`input[type="date"]` de la modale par position (Von puis Bis, ordre DOM
+confirmé). Un Urlaub propre (sans chevaucher les Urlaub déjà existants côté
+Verwaltung) déposé pour chaque compte : M01 2026-11-12, M02 2026-11-13, M03
+2026-11-16 — toast `Antrag gesendet`, rechargement complet relu : la demande
+apparaît avec le statut **EINGEREICHT**, le texte saisi est fidèlement
+repris. Le blanc `BLANC-S1B-S038-JAMAIS-AUTOSERVICE` est donc **fermé** :
+le dépôt self-service fonctionne sur les trois comptes. Preuves :
+`evidence/s1b-S038-p-sim5-m0{1,2,3}/`.
+
+**S073 (Kraftstoff — le salarié prépare sa demande) : constat utile, pas
+fermé.** Le bouton ouvre un écran dédié (pas une modale) « Meine Anfragen /
++ Neue Anfrage », assistant en 5 étapes (Schicht → Start → Umwege → Fahrzeug
+→ Senden). Sans Schicht planifiée (cause déjà nommée, blanc KW45), l'étape 1
+exige de choisir une « Besonderheit » (Sonstiges) et un motif — fait, rouge
+levé. **L'étape 2 (Start) révèle un fait concret, lié au blanc déjà
+nommé** : le champ STARTADRESSE est annoncé « vorausgefüllt aus deinem
+Profil » mais arrive VIDE à l'écran (`evidence/diag-s073-step2b/step2-apres.png`)
+— cohérent avec `BLANC-S1B-S004-S012-PROFIL-ADRESSE` (adresse jamais
+saisie) : le pré-remplissage ne peut rien pré-remplir depuis un champ vide.
+Pas classé écart : conséquence logique du blanc amont, pas un défaut propre
+à Kraftstoff. Complétion (saisie d'une adresse valide via l'autocomplétion,
+étapes 3-5, envoi) différée à la prochaine passe — non soumis, aucune
+écriture réelle faite sur cette instance.
+
+**S108 (QM — Abweichung melden) : reconnaissance faite, geste différé.**
+Le formulaire (Was ist passiert ? / Wo ? / Wann ? déjà pré-rempli à
+aujourd'hui / Beschreibung) s'ouvre inline sur l'onglet Heute, pas en
+modale — repéré, pas encore rempli ni envoyé cette passe.
+
 ## Chiffres joués cette passe
 
 24 instances du Plan de jeu portent un compte `p-sim5-m0[123]`
@@ -115,15 +174,17 @@ correction proposée ici — la cause doit être distinguée avant.
 |---|---|---|
 | `BLANC-S1B-S032-S033-KW45-VIDE` | M01, M02, M03 | L'onglet Plan affiche « 0 Einsätze » à la semaine KW45 (02.11-08.11.26, la semaine FIN de la fixture) pour les trois comptes (`evidence/s1b-plan-kw45-p-sim5-m0{1,2,3}/plan-kw45.png`). Aucune mission A/B/C n'est visible côté salarié pour cette semaine, alors que les Baustellen elles-mêmes existent déjà (Material en est sorti dès le 21-22.10 vers « Musterstadt A » et « Musterstadt B »). **Cause non tranchable depuis un compte salarié seul** : soit le Wochenplan KW45 n'a pas encore été publié/affecté pour M0x côté Einsatzleitung (hors de mon périmètre de comptes, je n'ouvre pas `p-rolle-einsatzleiter`), soit une affectation existe mais ne s'affiche pas. S032 et S033 sont donc **non démontrables** cette passe : rien à confirmer, rien à refuser. |
 | `BLANC-S1B-S021-PSA-SANS-MISSION` | M01, M02, M03 | S021 (vérifier sa PSA pour LA mission) suppose une mission identifiée ; conséquence directe du blanc ci-dessus. |
+| `BLANC-S1B-S004-S012-PROFIL-ADRESSE` | M01, M02, M03 | Profil → « Meine Angaben — 1 unvollständig / KEINE STARTADRESSE HINTERLEGT » pour les trois comptes. Jamais saisie par le salarié ni par un geste bureau antérieur. L'app nomme elle-même cette adresse comme base du calcul Kraftstoff ; a un effet concret observé au lot 2 sur S073 (voir ci-dessus). |
 | `BLANC-S1B-S079-DEPEND-S032` | M01 (ALLOW), M02 (DENY), M03 (ALLOW) | Le contrat (`PLAN-DE-JEU.md` l.774-778) fait dépendre S079 de S027, S028, S032, S078. S032 étant bloqué (ci-dessus), le cas ALLOW (M01/M03, Sakra-Mappe) n'a aucun contexte de mission à montrer. Pour le cas DENY (M02), le widget visible « Abweichung melden » sur `heute` (`evidence/balayage-p-sim5-m02/heute.png`) semble être un outil générique de signalement (`MaAbweichungMelden`), distinct de la Sakra-Mappe nommée par le contrat (`SakraMappe.jsx`) — je ne tranche pas un DENY sur un écran qui n'est peut-être pas celui visé. |
 | `BLANC-S1B-S089-DEPEND-S084` | M01 (DENY), M02 (DENY), M03 (ALLOW) | Dépend de S028 et S084 (dépôt du scan LNW signé par la Sakra, chapitre 17-18). Aucune preuve que S084 ait eu lieu cette passe. |
 | `BLANC-S1B-S018-AUCUNE-UNTERWEISUNG` | M01, M02, M03 | Profil → « MEINE UNTERWEISUNGEN & SCHULUNGEN » affiche identiquement « Noch keine Unterweisung eingetragen » pour les trois comptes. Cause non tranchable depuis le compte salarié : soit S017 (Verwaltung crée une Schulung, chapitre 4) n'a pas encore été joué pour M0x, soit il l'a été mais ne se répercute pas à l'écran salarié — point à surveiller si une ligne bureau confirme l'avoir créée. |
-| `BLANC-S1B-S038-JAMAIS-AUTOSERVICE` | M01, M02, M03 | Les seuls Urlaub visibles (M02, M03) portent tous deux « telefonisch gemeldet — erfasst von Verwaltung » : saisis PAR la Verwaltung, pas par le salarié. S038 demande que « le salarié dépose SA demande » (geste self-service) — ce geste n'a été démontré pour aucun des trois comptes cette passe (ni par moi, ni dans l'historique retrouvé). M01 n'a même aucun Antrag du tout (« Noch keine Anträge »). |
+| ~~`BLANC-S1B-S038-JAMAIS-AUTOSERVICE`~~ | ~~M01, M02, M03~~ | **FERMÉ lot 2** : dépôt self-service PASS sur les trois comptes (voir « Lot 2 » ci-dessus). |
 | `BLANC-S1B-S042-S046-S048-S049-S050-S051-NON-REJOUES` | M01, M02, M03 | Maladie, échange, Vorschuss, entretien/besoin, Check-in : boutons tous présents et accessibles sur l'onglet `antr` (Kraftstoff/Urlaub/Krankmeldung/Gespräch/Sonstiger Antrag/Schicht-Tausch/Vorschuss/Check-in), mais le geste n'a pas été rejoué cette passe. Check-in (S051) dépend en outre d'être sur une Schicht du jour (08:00-16:30) — les trois comptes affichent « Für heute steht keine Schicht in deinem Plan » / « Nichts offen » : BLOCKED_CALENDAR tant qu'aucune Schicht du jour n'existe. |
 | `BLANC-S1B-S056-NON-REJOUE` | M01, M02, M03 | Panne Fuhrpark non rejouée cette passe. Un écart antérieur existe dans l'historique (`ABW-S054-M01-FAHRZEUG-NON-AFFICHE` / `ABW-FUHRPARK-03`, mesuré le 22.10 sur un build antérieur) — non recontre-vérifié sur le build actuel `index-Cj1OXjO1.js` cette passe. |
 | `BLANC-S1B-S063-S066-SECTIONS-ABSENTES` | M01, M02, M03 | Le Profil (section complète lue, `innerText` jusqu'à « NOTFALLKONTAKT ») ne montre aucune section Unterkunft/Fahrgemeinschaft/Fahrzeug pour aucun des trois comptes, alors que le contrat les situe dans ce même écran (`MaUnterkunftPanel`, `MaFahrgemeinschaftPanel`, App.jsx:20107-20119). Cause probable : rendu conditionnel à un rattachement (séjour/trajet) pas encore fait pour la semaine FIN — cohérent avec le blanc KW45 ci-dessus, non tranché davantage. |
-| `BLANC-S1B-S070-S071-GESTE-DIFFERE` | M01, M02, M03 | Matériel bien présent et assigné (M01 : 3× MAT-DUR-01 depuis « Musterstadt A », 22.10 15:24 ; M02 : 1× idem depuis « Musterstadt A », 22.10 21:46 ; M03 : 1× depuis « Musterstadt B », 22.10 23:50 — `evidence/balayage-p-sim5-m0{1,2,3}/material.png`). Mais aucune carte « Übergabe à confirmer/contester » n'est visible : le matériel apparaît déjà sous « NOCH BEI MIR » sans geste de réception proposé au salarié. S070 (confirmer/contester la réception) n'est donc pas démontrable comme guidé par un écran de confirmation — à vérifier si la sortie a eu lieu par un chemin (Disposition) qui saute ce geste côté salarié, ou si la fenêtre s'est refermée avant mon passage. S071 (prendre puis demander le retour) : le bouton « ↩ Ins Lager zurückbringen » EST disponible et cliquable sur les trois comptes — geste non exécuté cette passe (écriture réelle sur un stock partagé, consommerait le seul lot de test disponible ; différé pour confirmation de la coordination plutôt que joué à l'aveugle). |
-| `BLANC-S1B-S073-NON-REJOUE` | M01, M02, M03 | Bouton « ⛽ Kraftstoff » présent sur `antr`, geste non rejoué cette passe. |
+| `BLANC-S1B-S070-UBERGABE-ABSENTE` | M01, M02, M03 | Matériel bien présent et assigné (origine 21-22.10, avant cette ligne). Mais aucune carte « Übergabe à confirmer/contester » n'est visible : le matériel apparaît déjà sous « NOCH BEI MIR » sans geste de réception proposé au salarié. S070 (confirmer/contester la réception) n'est donc pas démontrable comme guidé par un écran de confirmation — à vérifier si la sortie a eu lieu par un chemin (Disposition) qui saute ce geste côté salarié. **Reste ouvert** (S071, le retour, est désormais PASS — voir Lot 2 — mais ne referme pas S070, un instant distinct du contrat). |
+| ~~`BLANC-S1B-S070-S071-GESTE-DIFFERE`~~ (S071 seul) | ~~M01, M02, M03~~ | **FERMÉ lot 2** : S071 joué et PASS sur les trois comptes (toast + rechargement + conservation du stock prouvée). |
+| `BLANC-S1B-S073-EN-COURS` | M01 (sondé) ; M02, M03 non sondés | Assistant 5 étapes atteint l'étape 2 (Start), bloqué par l'absence d'adresse de départ pré-remplie (conséquence de `BLANC-S1B-S004-S012-PROFIL-ADRESSE`). Non soumis. M02/M03 pas encore essayés. |
 | `BLANC-S1B-S108-GESTE-DIFFERE` | M01, M02, M03 | « Abweichung melden » (0 signalé, « Du hast noch nichts gemeldet ») disponible sur `heute` pour les trois comptes. Geste additif et a priori sans risque pour le monde partagé, mais non exécuté cette passe par prudence (créerait un objet réel côté Qualitätsstelle) — décision laissée à la prochaine passe. |
 | `BLANC-S1B-S112-DEPEND-MISSIONS` | M01, M02, M03 | Le Chat montre le Schwarzes Brett (3 Anschläge non confirmés) et les Schichten/Disposition, mais aucun échange nommé sur un chantier B spécifique — cohérent avec l'absence de missions assignées (même cause racine que S032/S033). |
 | `BLANC-S1B-S012-M02-JAMAIS-JOUE` | M02 seul | M01 et M03 portent chacun un artefact `SIM5-S012-<timestamp>` dans leurs Nachweise (preuve qu'un dépôt de document a déjà été mesuré pour eux par une session antérieure). **M02 n'en porte aucun** — seule sa qualification `Prüfungsschein 100 SI Sicherungsposten` figure, rien qui ressemble à un geste S012. Candidat à rejouer en priorité la prochaine passe : c'est le seul des trois comptes où S012 reste un vrai blanc, pas une simple non-reprise. |
@@ -138,7 +199,7 @@ correction proposée ici — la cause doit être distinguée avant.
 | S021 (PSA mission) | BLANC — dépend de S032 | BLANC | BLANC |
 | S032 (confirme A) | BLANC — 0 Einsätze KW45 | BLANC | BLANC |
 | S033 (hésite/refuse B) | BLANC — idem | BLANC | BLANC |
-| S038 (dépôt congé) | BLANC — aucun Antrag | BLANC — Antrag existant mais saisi par Verwaltung | BLANC — idem |
+| S038 (dépôt congé) | **PASS** (lot 2, 2026-11-12, EINGEREICHT) | **PASS** (lot 2, 2026-11-13, EINGEREICHT) | **PASS** (lot 2, 2026-11-16, EINGEREICHT) |
 | S042 (signale maladie) | non rejoué | non rejoué | non rejoué |
 | S046 (indispo/conflit) | non rejoué | non rejoué | non rejoué |
 | S048 (échange) | non rejoué | non rejoué | non rejoué |
@@ -149,8 +210,8 @@ correction proposée ici — la cause doit être distinguée avant.
 | S063 (séjour) | BLANC — section absente du Profil | BLANC | BLANC |
 | S066 (trajet) | BLANC — section absente du Profil | BLANC | BLANC |
 | S070 (confirme/conteste réception) | BLANC — pas de carte Übergabe | BLANC | BLANC |
-| S071 (prend puis rend) | BLANC — geste possible, différé | BLANC | BLANC |
-| S073 (Kraftstoff) | non rejoué | non rejoué | non rejoué |
+| S071 (prend puis rend) | **PASS** (lot 2, 3× MAT-DUR-01) | **PASS** (lot 2, 1× MAT-DUR-01) | **PASS** (lot 2, 1× MAT-DUR-01) |
+| S073 (Kraftstoff) | en cours (étape 2/5, bloqué par l'adresse vide) | non rejoué | non rejoué |
 | S079 (DENY M02 / ALLOW M01,M03) | BLANC — dépend de S032 | BLANC — écran ambigu | BLANC — dépend de S032 |
 | S089 (DENY M01,M02 / ALLOW M03) | BLANC — dépend de S084 | BLANC | BLANC — dépend de S084 |
 | S108 (QM signale) | BLANC — geste possible, différé | BLANC | BLANC |
@@ -170,23 +231,27 @@ passe.
 
 ## Non fait, et pourquoi
 
-- **Aucune écriture réelle n'a été tentée** au-delà de la navigation (clics
-  d'onglets, défilement de semaine). Tous les gestes qui créeraient ou
-  modifieraient un objet partagé du monde de jeu (déposer un Antrag, rendre
-  du matériel, signaler une Abweichung) ont été **repérés comme jouables**
-  mais **différés**, par prudence : le monde est partagé avec d'autres lignes
-  actives au même moment, et la coordination n'a pas nommé lequel de ces
-  gestes elle attend en priorité dans ce lot.
-- **S056, S073, S042/S046/S048/S049/S050** : boutons et écrans confirmés
-  accessibles, contenu pas encore relevé en détail.
-- Aucun script n'a été exécuté en double sur un même geste (pas de « 3ᵉ
-  tentative à l'aveugle »).
+- **Lot 2 a écrit pour de vrai** (S071 ×3, S038 ×3), chaque fois relu par
+  rechargement complet avant d'être compté PASS — jamais sur le seul toast.
+- **S056, S073 (complet), S108, S042/S046/S048/S049/S050** : boutons et
+  écrans confirmés accessibles, geste pas encore mené à bien ou pas encore
+  tenté. S073 a été poussé jusqu'à l'étape 2/5 pour M01 (voir Lot 2) puis
+  arrêté, sans écriture.
+- Aucun script n'a été exécuté en double sur un même geste une fois le
+  premier essai concluant (pas de « 3ᵉ tentative à l'aveugle ») ; les
+  dérives de sélecteur rencontrées (S071, S038) ont chacune été corrigées
+  après UN diagnostic ciblé, jamais rejouées à l'identique en boucle.
 
 ## Prochaine action exacte
 
-Si cette ligne reprend : jouer les gestes différés ci-dessus dans l'ordre
-Material (S071, le moins risqué car déjà engagé) → Anträge self-service
-(S038, S042, S046, S048, S049, S050, S073) → QM (S108), chacun relu par
-rechargement et versé dans ce même dossier, chapitre par chapitre. Le blanc
-KW45 (S032/S033 et toute sa cascade) reste hors de ma portée : il appartient
-à la ligne qui tient le Wochenplan (einsatzleiter), pas à S1B.
+Si cette ligne reprend : vérifier le `build_servi` en premier (deux
+bascules déjà vues en une journée), puis jouer dans l'ordre Kraftstoff
+(S073, reprendre à l'étape 2 avec une adresse valide — l'autocomplétion
+n'a pas encore été sondée), QM (S108, formulaire repéré), puis Krankmeldung/
+Tausch/Vorschuss/Gespräch (S042, S046, S048, S049, S050) sur le même modèle
+que S038 (diagnostic d'un seul compte, correction du script hérité si
+nécessaire, puis les trois comptes). Chaque geste relu par rechargement et
+versé dans ce même dossier. Le blanc KW45 (S032/S033 et toute sa cascade :
+S021, S079, S089, S112) reste hors de ma portée : il appartient à la ligne
+qui tient le Wochenplan (einsatzleiter), pas à S1B — à re-sonder au prochain
+passage, au cas où le chantier `sim5/kap-06-planung` aurait avancé.
