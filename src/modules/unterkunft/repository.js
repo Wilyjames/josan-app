@@ -1293,6 +1293,36 @@ const _zuordnungen = {
     // ne pose jamais d'avis neuf, il n'en retire que. C'est ici que le fait
     // se règle le plus souvent, et c'est ici qu'on n'appelait rien.
     await pruefeKapazitaet(z.unterkunftId, neu);
+    // ------------------------------------------------------------
+    //  24.10.2026 · LOT T10 (gate sweep ⑩) — LA CLÔTURE DÉPLAÇAIT LE LOYER
+    //  SANS PRÉVENIR PERSONNE.
+    //
+    //  Mesuré : BEWEIS-BANC-2026-11-28.jsonl:472, `avis: []`. Et c'est la
+    //  DOCTRINE DE CE BLOC qui réclame la correction : la porte de retour
+    //  (`wiederOeffnen`, plus bas) pose en condition ④ du 04.09 « la cloche
+    //  aux mêmes profils que la clôture avait prévenus » — une clôture qui ne
+    //  prévenait personne. Le retour sonnait, l'aller non.
+    //
+    //  CE QUE LA CLÔTURE FAIT, dans les mots de ce fichier : « une Zuordnung
+    //  bornée sort des actives : sa part du loyer cesse d'être imputée au
+    //  chantier, la maison bascule en Leerstand sur les nuits suivantes, et
+    //  le coût retombe sur le compte général ». C'est de l'argent, et le seul
+    //  avis qui partait d'ici était un RETRAIT : `pruefeKapazitaet` ne peut,
+    //  sur ce chemin, que retirer l'alerte de débordement (n°315, juste au-
+    //  dessus) — aucun lecteur n'était donc atteint par le fait lui-même.
+    //
+    //  MÊME LISTE que son retour (`UNTERKUNFT_ZUORDNUNG_EMPFAENGER`) : ce qui
+    //  se dit à l'aller se dit au retour, aux mêmes. L'identifiant porte la
+    //  Zuordnung ET le destinataire — sans le destinataire, le second avis
+    //  écraserait le premier et un seul profil recevrait quoi que ce soit
+    //  (la leçon de `uk-kap:`, n°60).
+    // ------------------------------------------------------------
+    for (const drole of UNTERKUNFT_ZUORDNUNG_EMPFAENGER)
+      await melde({ id: `uk-zuordnung-beendet:${drole}:${nz.id}`, an: "dispo:" + drole,
+        typ: "unterkunft_zuordnung_beendet", prioritaet: "wichtig",
+        titel: `Unterkunft-Zuordnung beendet: ${nz.baustelle}`,
+        text: `${nz.von} → ${ende}${clean(grund) ? " — " + clean(grund) : ""}.`,
+        ziel: { view: "unterkunft" } });
     return nz;
   },
 
