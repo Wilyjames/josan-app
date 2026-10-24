@@ -1,5 +1,21 @@
 # Carte — Tank & Rückzahlung sur Schicht annulée (24.10, SIM5)
 
+## CANAL
+
+Tentative d'ouverture du canal direct vers `session_0191VVw41w8MN1WPX7jXawsh` (coordination
+d2), demandée par cette session elle-même via `send_message`. Appel
+`mcp__claude-code-remote__send_message` avec ce `session_id` → refus, texte exact :
+
+> non-retryable (elevated_session_untrusted_device): the session you named needs proof of
+> a trusted device, and the server would not vouch for this session. Nothing was sent or
+> changed. Tell the user what you were trying to send, and that they can send it themselves
+> by opening that session in the Claude app on a trusted device.
+
+Aucun `content_digest` (64 hex) dans ce refus — `confirm_repository_trust` n'est donc pas
+appelable (il exige un digest exact d'un refus `[repository_trust_required]`, forme
+différente de celle reçue ici). Pas de nouvelle tentative : canal fichier (cette branche)
+seul chemin.
+
 Mesure seule. Aucune ligne de code touchée. Base : `v2-socle@71d168f34`.
 Brief : implémenter la règle de Wilfrid (24.10) — Schicht storniert/Ausfallschicht ⇒
 remboursement du Tank dû, SAUF exception du Tankmanager, strictement documentée et
