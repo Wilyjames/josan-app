@@ -10,14 +10,14 @@
 //  par son identifiant, et ne s'invente pas de mot.
 //
 //  UN NOMBRE N'EST PAS DANS LA PHRASE : le mot se traduit, le nombre se pose
-//  à côté (une phrase qui porte un nombre n'est pas une clé).
+//  à côté. SIM5 T10 : un instrument SANS SOURCE MA ne se montre PAS ici.
 //
 //  ANCRES : lage-ma, lage-ma-stumm, lage-ma-horizont (data-horizont),
 //  lage-ma-punkt, lage-ma-nachweis, lage-ma-dimension (data-dimension),
 //  lage-ma-dimension-oeffnen.
 // ============================================================
 import { tt } from "../../../i18n.js";
-import { LAGE_STAND } from "../../../lib/smart/lageMitarbeiter.js";
+import { LAGE_STAND, OHNE_QUELLE } from "../../../lib/smart/lageMitarbeiter.js";
 
 const MAX_PUNKTE = 3;
 
@@ -85,8 +85,8 @@ export default function LageMitarbeiter({ lage = null, dimensionen = [], onDimen
       <ul className="lma-horizonte">
         {lage.horizonte.map((h) => <Horizont key={h.id} h={h} />)}
       </ul>
-      <ul className="lma-dimensionen" aria-label={tt("Die sieben Dimensionen")}>
-        {lage.dimensionen.map((d) => {
+      <ul className="lma-dimensionen" aria-label={tt("Deine Lage")}>
+        {lage.dimensionen.filter((d) => d.gemessen || d.grund !== OHNE_QUELLE).map((d) => {
           const t = tabelle.get(d.id) || null;
           const wort = t && t.wort ? tt(t.wort) : d.id;
           const inhalt = (
@@ -110,11 +110,11 @@ export default function LageMitarbeiter({ lage = null, dimensionen = [], onDimen
       </ul>
       {/* POURQUOI UN COMPTE MANQUE, À VOIR ET NON SEULEMENT AU SURVOL : un
           `title` n'existe pas pour un doigt (décision 50). Une ligne par
-          raison, avec les dimensions qu'elle touche. */}
+          raison — SIM5 T10 : aucune pour ce qui n'a pas de source MA. */}
       {(() => {
         const je = new Map();
         for (const d of lage.dimensionen) {
-          if (d.gemessen) continue;
+          if (d.gemessen || d.grund === OHNE_QUELLE) continue;
           const t = tabelle.get(d.id);
           const liste = je.get(d.grund) || [];
           liste.push(t && t.wort ? tt(t.wort) : d.id);
