@@ -40,7 +40,7 @@ cette mesure : **`3eaf3c4c9`** (hotfix Lohn).
 | A3 et A5 | **vertes au staging** ; **A5 ne se joue PAS en production**, tranché par Wilfrid après que le coût ait été nommé | §9.4 bis, §10.8 ① |
 | le trou de motif `{was}` | **36 fiches** ; enrichir est bon pour le lecteur et **ne gagne AUCUNE rigueur** ; la fermeture est une campagne de la maison | §6.6 |
 | la fonte du lot PDF | ✅ **POSÉE AUX DEUX MONDES**, tête **`060506593`**, build **`index-DzlWMLpF.js`** (relu par moi), C0 sur les six, suite à **zéro échec**, registres **148/148** | **§10.9** |
-| les deux gestes d'écran du lot PDF | ⚠ **NON JOUÉS** — pas de rôle `sakra` parmi les quinze profils ; mot de Wilfrid : « Laisse ». **Preuve de BANC et de BUNDLE, pas d'ÉCRAN** | §10.9 |
+| les deux gestes d'écran du lot PDF | ⚠ toujours **non joués**, mais **ATTEIGNABLES** : l'exigence ① par l'écran **`lnb`** (LnManagementView l.1138), l'exigence ② par **Fuhrpark, Kraftstoff, Dokumentation ou Verwaltung**. Le §10.9 les cloturait à tort | **§10.10 ①** |
 | `20261022130000`, la ligne de registre | ✅ **RIEN à corriger.** Écrite au staging contre mon §1.4, mais la ligne est vraie (l'outil a réellement rejoué) — et le « coût de la date » que j'avais nommé **n'existe pas** : la table n'a aucune colonne de date | §10.9 |
 
 ### Les dettes qui SURVIVENT à tout ce qui précède
@@ -1929,6 +1929,68 @@ puis surévalué en le racontant.
 
 **Ce qui reste du dossier**, et rien de plus : les 21 lignes de preuve périmées qui attendent K2,
 et le correctif du coloreur non commis (§10.5). Le 38/38 est resté intact.
+
+### 10.10 ⭐⭐ MANDAT DE WILFRID : « Decide tt selon tn vorschlag » — MES CINQ DÉCISIONS
+
+**Et la première renverse un « non prouvable » que j'avais accepté trop vite.**
+
+#### ① LES DEUX GESTES D'ÉCRAN SONT ATTEIGNABLES. Le §10.9 avait tort de les clore.
+
+Il était écrit que le dépôt d'un Leistungsnachweis vit sur l'écran de la **Sakra**, qu'il
+n'existe pas de rôle `sakra` parmi les quinze profils, donc que le geste n'était pas jouable.
+**C'est vrai de l'écran Sakra, et faux des deux exigences.** Mesuré à la tête en ligne :
+
+| exigence | appelants de son autorité |
+|---|---|
+| ① `nurPdf` | `LnPostfach.jsx`, **`LnManagementView.jsx`**, `SakraLnBereich.jsx`, `ln/hooks.js`, `ln/repository.js`, `legacy/App.jsx` |
+| ② `dateiAnsicht` | **`FuhrparkBereich.jsx`**, **`kraftstoff/MeineAnfragen.jsx`**, **`DokumentationBereich.jsx`**, **`VerwaltungBereich.jsx`**, `LnManagementView.jsx`, `SakraLnBereich.jsx` |
+
+**`LnManagementView.jsx` — l'écran du profil `lnb` — porte les DEUX :**
+
+```
+l.32    import { PDF_ACCEPT } from "../../../lib/dokument/nurPdf.js";
+l.33    import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
+l.1138  <input ref={fileInput} type="file" accept={PDF_ACCEPT} … onChange={onFilePicked} />
+```
+
+**Et une session `lnb` du staging a déjà été ouverte ce matin, pour A3.** Le geste n'était donc
+pas hors d'atteinte : **on l'a cherché sur le seul écran où il n'était pas jouable.**
+
+**→ DÉCISION : les deux se jouent au STAGING, et voici par où.** Jamais en production —
+`RUN.md` (« la production ne reçoit AUCUNE écriture de test ») et le mot de Wilfrid du §10.8 ①.
+
+| geste | écran | ce qu'on attend, exactement |
+|---|---|---|
+| **① PDF seul** | LN-Management, profil `lnb`, l'input de la l.1138 | déposer un **`.jpg` renommé `.pdf`**. L'`accept` le laisse passer (`"application/pdf,.pdf"` ne juge que l'extension) **et la garde le refuse sur les OCTETS** : `pdfKopfLesen` lit les 5 premiers octets, `istPdfBytes` les compare à `%PDF-`, et `nurPdfDateiPruefen` rend `{ok:false, grund:"signatur"}`. **Le refus doit se voir à l'écran**, et un vrai PDF doit passer juste après |
+| **② ouvrable au clic** | n'importe lequel de **Fuhrpark**, **Kraftstoff › Meine Anfragen**, **Dokumentation**, **Verwaltung** | cliquer un fichier déposé : il **s'ouvre**. Si le magasin ne le rend pas, la console porte `[datei-ansicht] nicht lesbar: <id>` et l'écran dit « Datei nicht gefunden » — les deux chemins sont nommés, aucun n'est silencieux |
+
+**Je ne les joue pas moi-même** : il faudrait une session ouverte au staging, et je n'entre
+aucun identifiant. **La session de pose a déjà cette session** et c'est elle qui joue.
+
+#### ② Les fiches `monat` pauvres → RÉPARER, MAIS PAS MAINTENANT
+
+Enrichir **`belegungAendern`** et **`belegungWiederOeffnen`** seulement (⚠ `freigeben` n'a aucun
+trou, §6.6). **Pas pendant un train en vol** : `kontrollen.mjs` est tenu à la main, il fait 2 Mo,
+et le train 9 tourne. **Un lot dédié après, et le bénéfice est la LISIBILITÉ, pas la rigueur.**
+
+#### ③ Les 18 citations d'appel périmées → NE PAS RECALER. Définitif.
+
+Elles se repérimeraient à la prochaine insertion ; le libellé, lui, se retrouve toujours — c'est
+par lui que je les ai résolues (§6.7). **Décision : on les laisse, et le critère reste le
+libellé.**
+
+#### ④ Le `process.exit` de `leser-anker.mjs` → RIEN POUR MOI
+
+Le lot `t9-leser-anker-dossier` de d2 le porte, côté CLI, sur une base saine (§10.8 ②).
+**Décision : ne pas doubler le travail.**
+
+#### ⑤ Les 21 lignes périmées et le correctif du coloreur → LAISSER, et c'est sûr
+
+La garde `sceaux-morts-aucun-de-plus.test.js` exige que les sceaux morts soient un **SOUS-ENSEMBLE
+des vingt-et-un connus** : réparer **fait baisser le compte sans jamais rougir**. C'est une garde
+écrite en critère, pas en chiffre — exactement ce que ce dossier réclame partout. **Rien ne
+pourrit pendant l'attente, et le mot de Wilfrid (« K2 rejoue ou retire les 21 lignes d'abord »)
+tient sans coût.**
 
 ### 10.5 ⛔ CE QUI DOIT RESTER OUVERT, PAR DÉCISION DE WILFRID
 
