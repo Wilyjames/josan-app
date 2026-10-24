@@ -2780,6 +2780,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
   background:rgba(255,255,255,.16);color:#fff;font-weight:800;font-size:var(--fs-sm);cursor:pointer;font-family:inherit}
 .off-btn:disabled{opacity:.55;cursor:default}
 .off-wartend{margin-left:8px}   /* n°404-suite : ce qui attend un OK, dit a part */
+.off-halt{display:inline-flex;align-items:center;gap:7px;margin-left:8px}   /* train 5, J-LOHN-BLOCK ② : l ecriture parquee CONDAMNEE et son « Verwerfen » tiennent ensemble dans le bandeau — le balisage etait ne sans sa regle (design.klassen-existieren le disait) */
 .kf-bew{display:flex;align-items:baseline;gap:8px;font-size:var(--fs-sm);background:#fff;border:1px solid ${C.lineSoft};border-radius:11px;padding:8px 12px;flex-wrap:wrap}
 .kf-bew-g{font-weight:800;color:${C.ink}}
 .kf-bew-n{flex:1;color:var(--tx-muted);font-size:var(--fs-xs);min-width:120px}

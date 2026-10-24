@@ -282,13 +282,42 @@ describe("S145-1 / S148-6 — un octet qu on ne peut pas lire se DIT", () => {
     expect(SRC, "et l attente s eteint toujours").toMatch(/\} finally \{ setLaedt\(false\); \}/);
   });
 
-  it("S148-6 : le `onClick` async de MeineAnfragen ne rejette plus dans le vide", () => {
+  // 23.10.2026 — LA PAROLE DE CE CLIC A DEMENAGE, ELLE NE S EST PAS PERDUE.
+  //
+  //  Ce point tenait la forme EXACTE du correctif de S148-6 : un `onClick`
+  //  async avec son `try` et son `catch (e) { toast(...) }` ECRITS SUR PLACE.
+  //  La forme etait le remede d alors ; la REGLE, elle, est « un clic qui lit
+  //  un octet dit son refus ».
+  //
+  //  Le Wortlaut du 23.10 (« tout ce qui est upload dans l app doit pouvoir
+  //  etre visible etreouvrable..lorsquon clik dessus ») a fait sortir ce geste
+  //  de l ecran : il passe par l autorite d ouverture de la maison
+  //  (`components/dateiAnsicht.js`), qui porte le `try`/`catch`, le toast et
+  //  la main rendue a l ecran UNE fois pour tous ses appelants. Et cette
+  //  autorite est JOUEE — pas lue : son banc lui donne un magasin qui LEVE et
+  //  mesure que le refus sort bien
+  //  (`components/__tests__/wortlaut-ein-klick-der-oeffnet-lud-still-herunter`,
+  //  clause « un magasin qui REFUSE se dit aussi »).
+  //
+  //  Un point qui aurait garde la forme d avant rougirait donc sur un ecran
+  //  DEVENU PLUS SUR, et un lecteur presse l aurait « repare » en remettant le
+  //  `try` sur place — c est-a-dire en reposant la quatrieme copie que ce lot
+  //  venait de supprimer. Ce qui est tenu est la REGLE, a l endroit ou elle
+  //  vit maintenant.
+  it("S148-6 : le clic qui lit l octet du Beleg dit toujours son refus", () => {
     const SRC = K("MeineAnfragen.jsx");
-    const i = SRC.indexOf('onClick={async () => {');
-    expect(i).toBeGreaterThan(0);
-    const h = SRC.slice(i, SRC.indexOf("}}>📎", i));
-    expect(h, "le corps est garde").toMatch(/try \{/);
-    expect(h, "et le refus se nomme").toMatch(/catch \(e\) \{ toast && toast\(tt\(e && e\.message/);
+    expect(SRC, "S148-6 : plus aucun octet lu a la main dans cet ecran")
+      .not.toMatch(/await getFile\(/);
+    expect(SRC, "S148-6 : l ecran lit par l autorite, qui porte la bouche")
+      .toContain('useDateiAnsicht } from "../../../components/dateiAnsicht.js"');
+    const i = SRC.indexOf("📎 {i + 1}</button>");
+    expect(i, "S148-6 : le clic sur la piece du Beleg existe toujours").toBeGreaterThan(0);
+    const h = SRC.slice(SRC.lastIndexOf("<button", i), i);
+    expect(h, "S148-6 : et c est bien l autorite qu il appelle").toContain("ansicht.oeffnen(");
+    // L autre moitie de la regle, chez l autorite elle-meme : le `toast` lui
+    // est bien passe, sinon le refus se dirait a personne.
+    expect(SRC, "S148-6 : le crieur de l ecran est donne a l autorite")
+      .toMatch(/useDateiAnsicht\(\{ toast \}\)/);
   });
 });
 

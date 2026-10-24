@@ -2014,7 +2014,7 @@
     "anker": [
      "fuhrpark-verbrauch-einstellungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:141 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.einstellungenSpeichern : ansicht « fzliste », chemin « Fahrzeugliste › EINSTELLUNGEN, Verbrauch (Auto & Bus) »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:145 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.einstellungenSpeichern : ansicht « fzliste », chemin « Fahrzeugliste › EINSTELLUNGEN, Verbrauch (Auto & Bus) »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-verbrauch-einstellungen"
@@ -2091,7 +2091,7 @@
     "anker": [
      "fuhrpark-verbrauch-einstellungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:141 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.einstellungenSpeichern : ansicht « fzliste », chemin « Fahrzeugliste › EINSTELLUNGEN, Verbrauch (Auto & Bus) »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:145 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.einstellungenSpeichern : ansicht « fzliste », chemin « Fahrzeugliste › EINSTELLUNGEN, Verbrauch (Auto & Bus) »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-verbrauch-einstellungen"
@@ -2191,7 +2191,7 @@
     "anker": [
      "fuhrpark-verbrauch-einstellungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:141 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.einstellungenSpeichern : ansicht « fzliste », chemin « Fahrzeugliste › EINSTELLUNGEN, Verbrauch (Auto & Bus) »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:145 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.einstellungenSpeichern : ansicht « fzliste », chemin « Fahrzeugliste › EINSTELLUNGEN, Verbrauch (Auto & Bus) »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-verbrauch-einstellungen"
@@ -2344,7 +2344,7 @@
     "anker": [
      "fuhrpark-periode-bearbeiten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:904 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.zuordnungPeriodeBearbeiten : ansicht « fzzuord », chemin « Zuordnung › Historie › ✎ Periode bearbeiten »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:908 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.zuordnungPeriodeBearbeiten : ansicht « fzzuord », chemin « Zuordnung › Historie › ✎ Periode bearbeiten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-periode-bearbeiten"
@@ -2420,7 +2420,7 @@
     "anker": [
      "fuhrpark-periode-bearbeiten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:904 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.zuordnungPeriodeBearbeiten : ansicht « fzzuord », chemin « Zuordnung › Historie › ✎ Periode bearbeiten »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:908 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.zuordnungPeriodeBearbeiten : ansicht « fzzuord », chemin « Zuordnung › Historie › ✎ Periode bearbeiten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-periode-bearbeiten"
@@ -2520,7 +2520,7 @@
     "anker": [
      "fuhrpark-periode-bearbeiten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:904 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.zuordnungPeriodeBearbeiten : ansicht « fzzuord », chemin « Zuordnung › Historie › ✎ Periode bearbeiten »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:908 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.zuordnungPeriodeBearbeiten : ansicht « fzzuord », chemin « Zuordnung › Historie › ✎ Periode bearbeiten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-periode-bearbeiten"
@@ -2677,7 +2677,7 @@
     "anker": [
      "fuhrpark-zuordnen-periode"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:854 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.zuordnungPeriodeSpeichern : ansicht « fzzuord », chemin « Zuordnung › ➕ Neue Periode (von, bis) »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:858 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.zuordnungPeriodeSpeichern : ansicht « fzzuord », chemin « Zuordnung › ➕ Neue Periode (von, bis) »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-zuordnen-periode"
@@ -2757,7 +2757,7 @@
     "anker": [
      "fuhrpark-zuordnen-periode"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:854 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.zuordnungPeriodeSpeichern : ansicht « fzzuord », chemin « Zuordnung › ➕ Neue Periode (von, bis) »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:858 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.zuordnungPeriodeSpeichern : ansicht « fzzuord », chemin « Zuordnung › ➕ Neue Periode (von, bis) »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-zuordnen-periode"
@@ -2861,7 +2861,7 @@
     "anker": [
      "fuhrpark-zuordnen-periode"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:854 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.zuordnungPeriodeSpeichern : ansicht « fzzuord », chemin « Zuordnung › ➕ Neue Periode (von, bis) »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:858 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.zuordnungPeriodeSpeichern : ansicht « fzzuord », chemin « Zuordnung › ➕ Neue Periode (von, bis) »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-zuordnen-periode"
@@ -16753,7 +16753,7 @@
     "anker": [
      "fuhrpark-verbrauch-einstellungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:141 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.einstellungenSpeichern : ansicht « fzliste », chemin « Fahrzeugliste › EINSTELLUNGEN, Verbrauch (Auto & Bus) »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:145 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.einstellungenSpeichern : ansicht « fzliste », chemin « Fahrzeugliste › EINSTELLUNGEN, Verbrauch (Auto & Bus) »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-verbrauch-einstellungen"
@@ -16925,7 +16925,7 @@
     "anker": [
      "fuhrpark-ereignis-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1785 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.ereignisSpeichern : ansicht « fzereignis », chemin « Ereignisse › ＋ Ereignis »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1779 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.ereignisSpeichern : ansicht « fzereignis », chemin « Ereignisse › ＋ Ereignis »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-ereignis-anlegen"
@@ -17009,7 +17009,7 @@
     "anker": [
      "fuhrpark-anfrage-beantworten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1296 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.fahrzeugAnfrageErledigen : ansicht « fzprotokoll », chemin « Übergabe-Protokolle › FAHRZEUG-ANFRAGEN DER MITARBEITER › ✓ Beantworten »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1300 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.fahrzeugAnfrageErledigen : ansicht « fzprotokoll », chemin « Übergabe-Protokolle › FAHRZEUG-ANFRAGEN DER MITARBEITER › ✓ Beantworten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-anfrage-beantworten"
@@ -17185,7 +17185,7 @@
     "anker": [
      "fuhrpark-postfach-hochladen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1147 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.fahrzeugDokumentAnlegen : ansicht « fzpostfach », chemin « Fahrzeugpostfach › 📎 Dokument hochladen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1151 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.fahrzeugDokumentAnlegen : ansicht « fzpostfach », chemin « Fahrzeugpostfach › 📎 Dokument hochladen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-postfach-hochladen",
@@ -17271,7 +17271,7 @@
     "anker": [
      "fuhrpark-postfach-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1175 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.fahrzeugDokumentLoeschen : ansicht « fzpostfach », chemin « Fahrzeugpostfach › 🗑 Dokument entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1179 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.fahrzeugDokumentLoeschen : ansicht « fzpostfach », chemin « Fahrzeugpostfach › 🗑 Dokument entfernen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-postfach-loeschen"
@@ -17360,7 +17360,7 @@
     "anker": [
      "fuhrpark-fuehrerschein-datenbank"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:992 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.fuehrerscheinSetzen : ansicht « fzfuehrerschein », chemin « Zuordnung › FÜHRERSCHEIN-DATENBANK »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:996 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.fuehrerscheinSetzen : ansicht « fzfuehrerschein », chemin « Zuordnung › FÜHRERSCHEIN-DATENBANK »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-fuehrerschein-datenbank"
@@ -17444,7 +17444,7 @@
     "anker": [
      "fuhrpark-kfzkosten-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2155 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenLoeschen : ansicht « fzkosten », chemin « Kfz-Kosten › 🗑 Kostenposition entfernen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2150 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenLoeschen : ansicht « fzkosten », chemin « Kfz-Kosten › 🗑 Kostenposition entfernen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-kfzkosten-loeschen"
@@ -17532,7 +17532,7 @@
     "anker": [
      "fuhrpark-kfzkosten-erfassen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2115 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenSpeichern : ansicht « fzkosten », chemin « Kfz-Kosten › ＋ Kfz-Kosten »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2110 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.kfzKostenSpeichern : ansicht « fzkosten », chemin « Kfz-Kosten › ＋ Kfz-Kosten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-kfzkosten-erfassen"
@@ -17617,7 +17617,7 @@
     "anker": [
      "fuhrpark-fahrzeug-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:230 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.loeschen : ansicht « fzliste », chemin « Fahrzeugliste › 🗑 Löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:234 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.loeschen : ansicht « fzliste », chemin « Fahrzeugliste › 🗑 Löschen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-fahrzeug-loeschen"
@@ -17790,7 +17790,7 @@
     "anker": [
      "fuhrpark-panne-leitung"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1853 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.panneStatusSetzen : ansicht « fzereignis », chemin « Ereignisse › ➡ Rechnung an die Leitung senden »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1847 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.panneStatusSetzen : ansicht « fzereignis », chemin « Ereignisse › ➡ Rechnung an die Leitung senden »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-panne-schaetzen",
@@ -17890,7 +17890,7 @@
     "anker": [
      "fuhrpark-protokoll-unterschreiben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1327 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.protokollAnlegen : ansicht « fzprotokoll », chemin « Übergabe-Protokolle › 📝 Übergabe / Rückgabe-Protokoll unterschreiben »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:1331 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.protokollAnlegen : ansicht « fzprotokoll », chemin « Übergabe-Protokolle › 📝 Übergabe / Rückgabe-Protokoll unterschreiben »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-protokoll-unterschreiben",
@@ -18069,7 +18069,7 @@
     "anker": [
      "fuhrpark-fahrzeug-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:345 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.speichern : ansicht « fzliste », chemin « Fahrzeugliste › ＋ Fahrzeug hinzufügen / ✎ Bearbeiten »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:349 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.speichern : ansicht « fzliste », chemin « Fahrzeugliste › ＋ Fahrzeug hinzufügen / ✎ Bearbeiten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-fahrzeug-anlegen",
@@ -18154,7 +18154,7 @@
     "anker": [
      "fuhrpark-versicherung-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2036 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungLoeschen : ansicht « fzversicherung », chemin « Versicherung › 🗑 Vertrag löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2031 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungLoeschen : ansicht « fzversicherung », chemin « Versicherung › 🗑 Vertrag löschen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-versicherung-loeschen"
@@ -18245,7 +18245,7 @@
     "anker": [
      "fuhrpark-versicherung-anlegen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2022 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungSpeichern : ansicht « fzversicherung », chemin « Versicherung › ＋ Versicherung / ✎ Bearbeiten »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:2017 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.versicherungSpeichern : ansicht « fzversicherung », chemin « Versicherung › ＋ Versicherung / ✎ Bearbeiten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-versicherung-anlegen"
@@ -18332,7 +18332,7 @@
     "anker": [
      "fuhrpark-zuordnen-sofort"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:869 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.zuordnen : ansicht « fzzuord », chemin « Zuordnung › Aktueller Fahrer (sofort) »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:873 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.zuordnen : ansicht « fzzuord », chemin « Zuordnung › Aktueller Fahrer (sofort) »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-zuordnen-sofort"
@@ -18416,7 +18416,7 @@
     "anker": [
      "fuhrpark-periode-bearbeiten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:904 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.zuordnungPeriodeBearbeiten : ansicht « fzzuord », chemin « Zuordnung › Historie › ✎ Periode bearbeiten »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:908 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.zuordnungPeriodeBearbeiten : ansicht « fzzuord », chemin « Zuordnung › Historie › ✎ Periode bearbeiten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-periode-bearbeiten"
@@ -18500,7 +18500,7 @@
     "anker": [
      "fuhrpark-periode-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:921 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.zuordnungPeriodeLoeschen : ansicht « fzzuord », chemin « Zuordnung › Historie › 🗑 Periode löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:925 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.zuordnungPeriodeLoeschen : ansicht « fzzuord », chemin « Zuordnung › Historie › 🗑 Periode löschen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-periode-loeschen"
@@ -18588,7 +18588,7 @@
     "anker": [
      "fuhrpark-zuordnen-periode"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:854 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.zuordnungPeriodeSpeichern : ansicht « fzzuord », chemin « Zuordnung › ➕ Neue Periode (von, bis) »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:858 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.zuordnungPeriodeSpeichern : ansicht « fzzuord », chemin « Zuordnung › ➕ Neue Periode (von, bis) »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-zuordnen-periode"
@@ -20521,7 +20521,7 @@
     "anker": [
      "lnb-klaerung-reponse-cloture"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:756 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.abschliessen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Entscheidung »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:770 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.abschliessen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Entscheidung »"
    },
    "funktion": [
     "BE|lnb|lnb-klaerung-reponse-cloture"
@@ -20613,7 +20613,7 @@
     "anker": [
      "lnb-klaerung-fragen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:652 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.fragen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Frage an die Einsatzleitung »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:666 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche klaerungRepository.fragen : ansicht « ln », chemin « Leistungsnachweise › Klärung › Frage an die Einsatzleitung »"
    },
    "funktion": [
     "BE|lnb|lnb-klaerung-fragen"
@@ -20694,7 +20694,7 @@
     "anker": [
      "lnb-sakra-anschreiben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:613 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:627 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche ln.sakraAnschreiben : ansicht « ln », chemin « Leistungsnachweise › ohne LN/RE › Sakra anschreiben »"
    },
    "funktion": [
     "BE|lnb|lnb-sakra-anschreiben"
@@ -20955,7 +20955,7 @@
     "anker": [
      "lnb-ablehnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:603 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:617 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.ablehnen : ansicht « ln », chemin « Leistungsnachweise › ✕ Ablehnen (motif + note, escalade dès le 1ᵉʳ refus) »"
    },
    "funktion": [
     "BE|lnb|lnb-ablehnen"
@@ -21056,7 +21056,7 @@
     "anker": [
      "lnb-akzeptanz-zurueck"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:635 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.akzeptanzZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Akzeptanz zurücknehmen »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:649 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.akzeptanzZuruecknehmen : ansicht « ln », chemin « Leistungsnachweise › Akzeptanz zurücknehmen »"
    },
    "funktion": [
     "BE|lnb|lnb-akzeptanz-zurueck"
@@ -21232,7 +21232,7 @@
     "anker": [
      "lnb-als-erhalten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:618 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:632 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.alsErhalten : ansicht « ln », chemin « Leistungsnachweise › « per WhatsApp / analog erhalten » »"
    },
    "funktion": [
     "BE|lnb|lnb-als-erhalten"
@@ -21325,7 +21325,7 @@
     "anker": [
      "lnb-box-akzeptieren"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:934 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxAkzeptieren : ansicht « ln », chemin « Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:948 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxAkzeptieren : ansicht « ln », chemin « Leistungsnachweise › Vorschlag akzeptieren (Leistungszeitraum d'une Baustellenbox) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-akzeptieren"
@@ -21430,7 +21430,7 @@
     "anker": [
      "lnb-box-neu-zuordnen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:605 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:619 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxNeuZuordnen : ansicht « ln », chemin « Leistungsnachweise › Réassignation d'une Baustellenbox à une AUTRE box »"
    },
    "funktion": [
     "BE|lnb|lnb-box-neu-zuordnen"
@@ -21520,7 +21520,7 @@
     "anker": [
      "lnb-box-zuordnung-aufheben"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1071 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:1085 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.boxZuordnungAufheben : ansicht « ln », chemin « Leistungsnachweise › Zuordnung zurücknehmen (Leistungszeitraum confirmé, retiré) »"
    },
    "funktion": [
     "BE|lnb|lnb-box-zuordnung-aufheben"
@@ -22123,7 +22123,7 @@
     "anker": [
      "lnb-zeitraum-multi"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:938 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) »"
+    "quelle": "ancre relevée dans le code : src/modules/ln/components/LnManagementView.jsx:952 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche lnManagementRepository.zeitraumAlleZuordnen : ansicht « ln », chemin « Leistungsnachweise › Un LN sur PLUSIEURS chantiers (par période ou par A-Nummer) »"
    },
    "funktion": [
     "BE|lnb|lnb-zeitraum-multi"
@@ -27459,7 +27459,7 @@
     "anker": [
      "fuhrpark-fahrzeug-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:230 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.loeschen : ansicht « fzliste », chemin « Fahrzeugliste › 🗑 Löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:234 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.loeschen : ansicht « fzliste », chemin « Fahrzeugliste › 🗑 Löschen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-fahrzeug-loeschen"
@@ -27536,7 +27536,7 @@
     "anker": [
      "fuhrpark-fahrzeug-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:230 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.loeschen : ansicht « fzliste », chemin « Fahrzeugliste › 🗑 Löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:234 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.loeschen : ansicht « fzliste », chemin « Fahrzeugliste › 🗑 Löschen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-fahrzeug-loeschen"
@@ -27637,7 +27637,7 @@
     "anker": [
      "fuhrpark-fahrzeug-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:230 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.loeschen : ansicht « fzliste », chemin « Fahrzeugliste › 🗑 Löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:234 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.loeschen : ansicht « fzliste », chemin « Fahrzeugliste › 🗑 Löschen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-fahrzeug-loeschen"
@@ -27714,7 +27714,7 @@
     "anker": [
      "fuhrpark-periode-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:921 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.zuordnungPeriodeLoeschen : ansicht « fzzuord », chemin « Zuordnung › Historie › 🗑 Periode löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:925 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.zuordnungPeriodeLoeschen : ansicht « fzzuord », chemin « Zuordnung › Historie › 🗑 Periode löschen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-periode-loeschen"
@@ -27864,7 +27864,7 @@
     "anker": [
      "fuhrpark-periode-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:921 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.zuordnungPeriodeLoeschen : ansicht « fzzuord », chemin « Zuordnung › Historie › 🗑 Periode löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:925 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.zuordnungPeriodeLoeschen : ansicht « fzzuord », chemin « Zuordnung › Historie › 🗑 Periode löschen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-periode-loeschen"
@@ -27948,7 +27948,7 @@
     "anker": [
      "fuhrpark-periode-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:921 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.zuordnungPeriodeLoeschen : ansicht « fzzuord », chemin « Zuordnung › Historie › 🗑 Periode löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:925 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.zuordnungPeriodeLoeschen : ansicht « fzzuord », chemin « Zuordnung › Historie › 🗑 Periode löschen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-periode-loeschen"
@@ -28048,7 +28048,7 @@
     "anker": [
      "fuhrpark-periode-loeschen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:921 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.zuordnungPeriodeLoeschen : ansicht « fzzuord », chemin « Zuordnung › Historie › 🗑 Periode löschen »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:925 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.zuordnungPeriodeLoeschen : ansicht « fzzuord », chemin « Zuordnung › Historie › 🗑 Periode löschen »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-periode-loeschen"
@@ -35330,7 +35330,7 @@
     "anker": [
      "fuhrpark-verbrauch-einstellungen"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:141 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.einstellungenSpeichern : ansicht « fzliste », chemin « Fahrzeugliste › EINSTELLUNGEN, Verbrauch (Auto & Bus) »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:145 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.einstellungenSpeichern : ansicht « fzliste », chemin « Fahrzeugliste › EINSTELLUNGEN, Verbrauch (Auto & Bus) »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-verbrauch-einstellungen"
@@ -35405,7 +35405,7 @@
     "anker": [
      "fuhrpark-periode-bearbeiten"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:904 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.zuordnungPeriodeBearbeiten : ansicht « fzzuord », chemin « Zuordnung › Historie › ✎ Periode bearbeiten »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:908 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.zuordnungPeriodeBearbeiten : ansicht « fzzuord », chemin « Zuordnung › Historie › ✎ Periode bearbeiten »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-periode-bearbeiten"
@@ -35484,7 +35484,7 @@
     "anker": [
      "fuhrpark-zuordnen-periode"
     ],
-    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:854 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.zuordnungPeriodeSpeichern : ansicht « fzzuord », chemin « Zuordnung › ➕ Neue Periode (von, bis) »"
+    "quelle": "ancre relevée dans le code : src/modules/fuhrpark/components/FuhrparkBereich.jsx:858 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche fuhrparkRepository.zuordnungPeriodeSpeichern : ansicht « fzzuord », chemin « Zuordnung › ➕ Neue Periode (von, bis) »"
    },
    "funktion": [
     "BE|fuhrpark|fuhrpark-zuordnen-periode"

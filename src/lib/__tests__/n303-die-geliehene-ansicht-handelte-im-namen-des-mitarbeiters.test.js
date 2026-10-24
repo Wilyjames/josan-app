@@ -294,9 +294,27 @@ describe("n303 SOURCE — les contrôles armés lisent enfin le drapeau", () => 
     expect(APP).toMatch(/quittiert=\{maAnsichtLesequittung\(viewAs\)\.quittiert\}/);
     // ③ le Schwarzes Brett garde SA garde — une seule règle pour un seul fait
     expect(APP).toMatch(/<MaAnschlaege me=\{me\} istSakra=\{istSakra\(data,name\)\} toast=\{toast\} quittiert=\{quittiert\}\/>/);
-    // ④ le LN du Sakra reste OUVRABLE en lecture : l'affichage ne se ferme pas
+    // ④ le LN du Sakra reste OUVRABLE en lecture : l'affichage ne se ferme pas.
+    //
+    //  23.10.2026 — CE POINT ÉPINGLAIT UNE SIGNATURE, PAS LA RÈGLE. Il exigeait
+    //  `const oeffnen = async (eintrag) => {`. Depuis le Wortlaut du 23.10
+    //  (« tout ce qui est upload dans l app doit pouvoir etre visible
+    //  etreouvrable..lorsquon clik dessus »), ce clic ne télécharge plus : il
+    //  passe l'identifiant à l'autorité d'ouverture de la maison et n'a plus
+    //  besoin d'être `async` lui-même. La signature a changé ; ce que le n°303
+    //  défend, lui, n'a pas bougé — et c'est cela qui est tenu ici :
+    //   · le geste d'ouverture EXISTE toujours sur cet écran ;
+    //   · il n'est PAS derrière `nurLesen` : la vue empruntée LIT le Nachweis
+    //     déjà déposé, même si elle ne peut pas en déposer, en remplacer ni en
+    //     retirer un (c'est toute la ligne de partage du n°303) ;
+    //   · et le bouton qui le déclenche ne porte aucun `disabled`.
     expect(LN).toMatch(/nurLesen = false \}\) \{/);
-    expect(LN).toMatch(/const oeffnen = async \(eintrag\) => \{/);
+    const geste = LN.slice(LN.indexOf("const oeffnen = "), LN.indexOf("// =====", LN.indexOf("const oeffnen = ")));
+    expect(LN.indexOf("const oeffnen = "), "le geste d'ouverture existe toujours").toBeGreaterThan(0);
+    expect(geste, "n°303 : ouvrir un Nachweis déjà déposé n'est PAS derrière `nurLesen`")
+      .not.toMatch(/nurLesen/);
+    const knopf = LN.slice(LN.indexOf('onClick={() => oeffnen(d)}') - 220, LN.indexOf('onClick={() => oeffnen(d)}'));
+    expect(knopf, "n°303 : et son bouton n'est pas désarmé en lecture").not.toMatch(/disabled=/);
   });
 
   it("⑱ LE MONTAGE — seul le montage `viewAs` porte le drapeau", () => {

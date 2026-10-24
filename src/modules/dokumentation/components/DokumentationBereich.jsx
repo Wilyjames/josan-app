@@ -29,6 +29,8 @@
 import { useEffect, useMemo, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
+import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
+import DateiVorschau from "../../../components/DateiVorschau.jsx";
 import { clean } from "../../../lib/format.js";
 import { heuteIso } from "../../../lib/dates.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
@@ -61,6 +63,8 @@ const neuerSendeRuf = () => "dok-" + Math.random().toString(36).slice(2, 12) + D
 
 export default function DokumentationBereich({ drole = "", akteur = "",
   schreibRechte = null, toast = null, mitarbeiter = [] }) {
+  //  23.10.2026 · Wortlaut de Wilfrid — la piece d archive se REGARDE.
+  const ansicht = useDateiAnsicht({ toast });
   const meine = useMemo(() => abteilungenFuer(drole, schreibRechte), [drole, schreibRechte]);
   const [abteilungId, setAbteilungId] = useState(() => (meine[0] ? meine[0].id : ""));
   const [art, setArt] = useState("tag");
@@ -224,14 +228,9 @@ export default function DokumentationBereich({ drole = "", akteur = "",
     dokumentationRepository.archivListe({ abteilungIds: [abteilungId] }).then((l) => setArchiv(l || [])).catch(() => setArchiv([]));
   };
   useEffect(() => { ladeArchiv(); }, [abteilungId]); // eslint-disable-line react-hooks/exhaustive-deps
-  const archivOeffnen = async (e) => {
-    try {
-      const { getFile, downloadDataUrl } = await import("../../../lib/files.js");
-      const f = e.dateiId ? await getFile(e.dateiId) : null;
-      if (!f || !f.data) throw new Error("Datei nicht mehr im Speicher");
-      downloadDataUrl(f.name || e.dateiName || e.nummer + ".pdf", f.data);
-    } catch (err) { sagen(err.message, "err"); }
-  };
+  //  23.10.2026 — la piece d archive se REGARDE. Elle tombait dans le dossier
+  //  des telechargements, et l ecran ne montrait rien.
+  const archivOeffnen = (e) => ansicht.oeffnen(e.dateiId, e.dateiName || e.nummer + ".pdf");
 
   const regelnSpeichern = async () => {
     if (!regeln) return;
@@ -457,6 +456,8 @@ export default function DokumentationBereich({ drole = "", akteur = "",
           : <ArchivTabelle archiv={archiv} oeffnen={archivOeffnen} />}
       </details>
     </Sec>
+      {ansicht.datei &&
+        <DateiVorschau file={ansicht.datei} name={ansicht.datei.name} onClose={ansicht.schliessen} />}
     </div>
   );
 }

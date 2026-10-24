@@ -71,6 +71,11 @@ import { clean } from "../../../lib/format.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";   // 01.10 : plus un seul champ de date nu (banc agenten-datumfeld)
 import { dateLabel, revDate } from "../../../lib/dates.js";
 import { prepFile, getFile, downloadDataUrl } from "../../../lib/files.js";
+// 23.10.2026 · Wortlaut « oui tout ce qui est LN uniquement en pdf » — MEME le
+// SCAN d un Nachweis papier. La regle coute ici quelque chose, et Wilfrid l a
+// tranchee en connaissant le mot « tout » : celui qui range un papier le
+// convertit en PDF d abord. L autorite est celle des quatre chemins.
+import { PDF_ACCEPT, nurPdfPruefen } from "../../../lib/dokument/nurPdf.js";
 import { schreibFehlerText } from "../../../lib/storage.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
@@ -900,7 +905,7 @@ export default function LnPostfach({
         <button type="button" className="btn-ghost" data-anker="ln-postfach.papier-anlegen"
           disabled={!darfOrdnen || laeuft}
           title={darfOrdnen
-            ? tt("Einen gescannten Leistungsnachweis erfassen, der noch kein Dokument hat.")
+            ? tt("Einen gescannten Leistungsnachweis als PDF-Datei erfassen, der noch kein Dokument hat — nur PDF wird angenommen.")
             : tt("Einen Papier-Leistungsnachweis legt nur an, wer die Dokumente dieses Postfachs schreiben darf.")}
           onClick={() => setNeuOffen(!neuOffen)}>
           ＋ {tt("Papier-Leistungsnachweis erfassen")}
@@ -919,13 +924,15 @@ export default function LnPostfach({
             </label>
             <label className="lnp-feld lnp-breit">
               <span className="lnp-label">{tt("Datei")}</span>
-              <input className="inp" type="file" accept="application/pdf,image/*"
+              <input className="inp" type="file" accept={PDF_ACCEPT}
                 data-anker="ln-postfach.papier-datei" disabled={laeuft}
                 onChange={async (e) => {
                   const f = e.target.files && e.target.files[0];
                   if (!f) return;
-                  try { await papierAnlegen(await prepFile(f)); }
-                  catch (err) { setFehler(schreibFehlerText(err)); }
+                  //  Le format est juge AVANT `prepFile` : rien n est range, pas
+                  //  meme en memoire, d un fichier qui n est pas un PDF.
+                  try { await nurPdfPruefen(f); await papierAnlegen(await prepFile(f)); }
+                  catch (err) { setFehler(err.nurPdf ? tt(err.message) + (err.datei ? ` · ${err.datei}` : "") : schreibFehlerText(err)); }
                   finally { e.target.value = ""; }
                 }} />
             </label>

@@ -8,7 +8,7 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
-import { prepFile, saveFile } from "../../lib/files.js";
+import { prepFile, saveFile } from "../../lib/files.js"; /* 23.10.2026 · Wortlaut « uniquement et exclusivement en pdf » : un ecran n'est pas une garde, et ce hook est l'etage que TOUT appelant du module traverse avant le magasin */ import { nurPdfPruefen } from "../../lib/dokument/nurPdf.js";
 import { uid, clean, euro } from "../../lib/format.js";
 // 04.09.2026 — RÈGLE (1) DE WILFRID : les deux portes partagées de ce fichier
 // (`tankbelegAufheben`, `rechnungAufheben`) sont exposées par cinq écrans sans
@@ -64,7 +64,7 @@ export function useSakraLn(data, name, { onSync } = {}) {
      *  'hochgeladen'. Wortlaut 57 : `file` peut être UN fichier OU une LISTE —
      *  un Leistungsnachweis peut porter plusieurs PDF/photos. */
     const einreichen = async (eintrag, file, zeitraum = null) => {
-      const files = Array.isArray(file) ? file.filter(Boolean) : [file];
+      const files = Array.isArray(file) ? file.filter(Boolean) : [file]; await nurPdfPruefen(files); /* 23.10.2026 — RIEN N'ENTRE AU MAGASIN AVANT LE VERDICT DU FORMAT : un depot refuse a moitie laisserait un Nachweis incomplet que personne ne verrait comme tel, donc la porte juge TOUTES les pieces d'abord */
       const dateien = [];
       for (const f of files) {
         const pf = await prepFile(f, 1600);
@@ -753,7 +753,7 @@ export function useLnManagement(data, week, wi, opts = {}) {
       const tage = box.zaehlendTage && box.zaehlendTage.length ? box.zaehlendTage : box.aktiveTage || [];
       const d0 = tage[0];
       if (d0 == null) { toast && toast(tt("Keine Schicht zum Zuordnen"), "warn"); return; }
-      const key = `${week.tag}|${box.bi}|${d0}`;
+      const key = `${week.tag}|${box.bi}|${d0}`; await nurPdfPruefen(file); /* 23.10.2026 · Wortlaut « oui tout ce qui est LN uniquement en pdf » : le depot du LN-Manager lui-meme (source c, §92) passe par la MEME autorite que celui du Sakra, et le verdict se prend sur les octets */
       const pf = await prepFile(file, 1600);
       const fileId = uid();
       await saveFile(fileId, pf);

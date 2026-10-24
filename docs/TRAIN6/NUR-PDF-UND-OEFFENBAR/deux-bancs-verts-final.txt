@@ -1,0 +1,9 @@
+
+ RUN  v4.1.11 C:/Users/wilfr/josan-app/.claude/worktrees/pensive-austin-52b19f
+
+
+ Test Files  2 passed (2)
+      Tests  61 passed (61)
+   Start at  18:06:39
+   Duration  8.54s (transform 5.73s, setup 5.20s, import 2.57s, tests 116ms, environment 0ms)
+

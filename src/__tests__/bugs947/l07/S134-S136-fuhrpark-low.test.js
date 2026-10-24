@@ -86,12 +86,40 @@ describe("BUGS-947 L07 — Fuhrpark, les petites portes (S134 / S135 / S136)", (
     // Aucun `await getFile` ne reste nu dans tout l ecran — les deux sites
     // nommes par l audit, ET les deux autres que la meme ronde a trouves
     // (`anhangOeffnen`, `rechnungOeffnen`, hors liste, meme defaut).
+    //
+    // 23.10.2026 — CE POINT COMPTAIT « QUATRE », ET QUATRE ETAIT UN CHIFFRE,
+    // PAS LA REGLE. Le rapport du lot le dit lui-meme : « une clause verifie
+    // qu il n en reste AUCUN » (RAPPORT-L07, S134-2 etendu). Or les deux
+    // lecteurs trouves en chemin viennent de passer a l autorite du geste
+    // d ouverture (`components/dateiAnsicht.js`, Wortlaut du 23.10 : un clic
+    // qui dit « ouvrir » doit ouvrir), qui porte le `try`/`catch` et le toast
+    // UNE fois pour tous ses appelants — et qui est jouee pour de vrai, avec
+    // un magasin qui refuse, par
+    // `components/__tests__/wortlaut-ein-klick-der-oeffnet-lud-still-herunter`.
+    // Ils ne lisent donc plus d octet ICI. Le compte fige aurait rougi sur un
+    // ecran DEVENU PLUS SUR, et un lecteur presse l aurait « repare » en
+    // ecrivant 2 — le meme piege, repose pour le prochain correctif.
+    //
+    // CE QUI EST TENU EST DONC LE CRITERE, en deux moities qui se tiennent :
+    //  ① aucun `await getFile` de cet ecran hors d un `try` — vrai pour
+    //    zero lecteur comme pour dix ;
+    //  ② et les gestes qui ont QUITTE cet ecran passent bien par l autorite,
+    //    sinon « plus aucun lecteur nu » serait vrai d un ecran qui aurait
+    //    simplement perdu sa bouche en route.
     const stellen = [...SRC.matchAll(/await getFile\(/g)];
-    expect(stellen.length, "S134-2 : quatre lecteurs d octet dans cet ecran").toBe(4);
     for (const m of stellen) {
       const avant = SRC.slice(0, m.index);
       expect(avant.lastIndexOf("try {"), `S134-2 : \`await getFile\` hors de tout try (offset ${m.index})`)
         .toBeGreaterThan(avant.lastIndexOf("catch ("));
+    }
+    expect(SRC, "S134-2 : l autorite du geste d ouverture est bien celle de la maison")
+      .toContain('useDateiAnsicht } from "../../../components/dateiAnsicht.js"');
+    for (const geste of ["const anhangOeffnen = ", "const rechnungOeffnen = "]) {
+      const i = SRC.indexOf(geste);
+      expect(i, `S134-2 : le geste \`${geste.trim()}\` existe toujours`).toBeGreaterThan(0);
+      expect(SRC.slice(i, SRC.indexOf(";", i) + 1),
+        `S134-2 : \`${geste.trim()}\` lit par l autorite, qui porte sa bouche`)
+        .toContain("ansicht.oeffnen(");
     }
   });
 

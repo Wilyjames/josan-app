@@ -10,7 +10,15 @@ import { useEffect, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { isoDay } from "../../../lib/dates.js";
 import { dateLabel, DAYS_S } from "../../../lib/dates.js";
-import { getFile, downloadDataUrl } from "../../../lib/files.js";
+// 23.10.2026 · Wortlaut de Wilfrid — « tout ce qui est upload dans l app doit
+// pouvoir etre visible etreouvrable..lorsquon clik dessus ». Le clic sur un
+// Nachweis deja depose TELECHARGEAIT en silence : le Sakra ne revoyait jamais
+// la piece qu il avait envoyee. Le geste est celui de la maison, une fois.
+import { useDateiAnsicht } from "../../../components/dateiAnsicht.js";
+import DateiVorschau from "../../../components/DateiVorschau.jsx";
+// 23.10.2026 · Wortlaut de Wilfrid — « uniquement et exclusivement en pdf ».
+// L'autorite du format est unique ; cet ecran ne recopie pas la regle.
+import { PDF_ACCEPT, nurPdfPruefen } from "../../../lib/dokument/nurPdf.js";
 // n°310 (famille (ii), Wortlaut 162) : le mot du verrou vient de son
 // autorite unique — roles.js l. 400-402.
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
@@ -72,11 +80,21 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
     if (!fs.length || !ziel) { setZiel(null); return; }
     setBusy(ziel.key);
     try {
+      // 23.10.2026 — LE FORMAT SE JUGE AVANT QUE QUOI QUE CE SOIT PARTE.
+      // L'attribut `accept` ci-dessous n'est pas une garde : le
+      // glisser-deposer et un sélecteur de téléphone passent à côté de lui.
+      // Et le nom ne juge rien — un `.jpg` renommé `.pdf` arrive ici AVEC le
+      // type MIME d'un PDF (voir l'en-tête de `lib/dokument/nurPdf.js`).
+      await nurPdfPruefen(fs);
       await einreichen(ziel, fs, zeitraumVon(ziel));
       toast && toast(fs.length > 1
         ? `${fs.length} ${tt("Dateien hochgeladen — ein Leistungsnachweis")}`
         : tt("Leistungsnachweis hochgeladen — danke!"));
-    } catch (err) { toast && toast(err.message, "err"); }
+    } catch (err) {
+      // Le refus se NOMME, et dans la langue du lecteur : la phrase est une
+      // clef, le nom du fichier se dit à côté d'elle.
+      toast && toast(tt(err.message) + (err.datei ? ` · ${err.datei}` : ""), "err");
+    }
     setBusy(""); setZiel(null);
   };
 
@@ -86,12 +104,11 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
     setTimeout(() => fileRef.current && fileRef.current.click(), 0);
   };
 
-  const oeffnen = async (eintrag) => {
-    if (!eintrag.fileId) return;
-    const f = await getFile(eintrag.fileId);
-    if (!f) return toast && toast(tt("Datei nicht gefunden"), "err");
-    downloadDataUrl(eintrag.fname || "Leistungsnachweis", f.data);
-  };
+  //  LA PIECE SE REGARDE, elle ne tombe plus dans le dossier des
+  //  telechargements : `DateiVorschau` montre les PDF dans un cadre et nomme
+  //  ce qu elle ne peut pas montrer. Le refus de lecture se dit (hook).
+  const ansicht = useDateiAnsicht({ toast });
+  const oeffnen = (eintrag) => ansicht.oeffnen(eintrag.fileId, eintrag.fname || tt("Leistungsnachweis"));
 
   // ============================================================
   //  04.09.2026 — CE QUI PART EST UNE PIÈCE DE PAIE.
@@ -232,19 +249,23 @@ export default function SakraLnBereich({ data, name, me, toast, onSync, onZuruec
         })}
       </div>
 
-      {/* Wortlaut 57 : `multiple` — plusieurs PDF/photos pour UN Leistungsnachweis.
-          (`capture` retiré : il forçait l'appareil photo à UNE prise ; la
-          galerie/le sélecteur proposent toujours la caméra sur mobile.) */}
-      <input ref={fileRef} type="file" accept="image/*,application/pdf" multiple
+      {/* Wortlaut 57 : `multiple` — plusieurs PDF pour UN Leistungsnachweis.
+          23.10.2026 — et PLUS DE PHOTO : « uniquement et exclusivement en
+          pdf ». L'`accept` vient de l'autorité du format, il ne se réécrit
+          pas ici ; il ne garde rien non plus (`dateiWaehlen` garde). */}
+      <input ref={fileRef} type="file" accept={PDF_ACCEPT} multiple
         style={{ display: "none" }} onChange={dateiWaehlen} />
 
       <div className="hint">
-        {tt("Zu jeder Schicht, in der du Sakra bist, wird dein Leistungsnachweis angefordert. Lade ein Foto oder PDF hoch; das LN-Management prüft und hakt den LN auf der Baustelle ab.")}
+        {tt("Zu jeder Schicht, in der du Sakra bist, wird dein Leistungsnachweis angefordert. Lade ihn als PDF-Datei hoch — nur PDF wird angenommen; das LN-Management prüft und hakt den LN auf der Baustelle ab.")}
       </div>
 
       {/* Canal groupe : le Sakra échange en temps réel avec le LN-Management et
           tous les Sakras de l'entreprise (Wortlaut §14). */}
       <SakraKanal data={data} mich={{ name, id: (me && me.id) || null, istSakra: true }} toast={toast} />
+
+      {ansicht.datei &&
+        <DateiVorschau file={ansicht.datei} name={ansicht.datei.name} onClose={ansicht.schliessen} />}
     </div>
   );
 }
