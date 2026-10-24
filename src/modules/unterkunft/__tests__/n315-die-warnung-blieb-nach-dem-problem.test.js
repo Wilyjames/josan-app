@@ -246,9 +246,28 @@ describe("n°315 · KETTE — de la maison jusqu'au compteur de la cloche", () =
     const haut = zaehleUngelesen(await notificationsRepository.list(who));
     expect(haut - sol, "capacité + zuordnung : 84 → 88 pour deux destinataires").toBe(2);
     await unterkunftZuordnungRepository.beenden(z.id, HEUTE, "Unterkunft", "Banc n315");
-    expect(zaehleUngelesen(await notificationsRepository.list(who)),
+    // ------------------------------------------------------------
+    //  24.10.2026 · LOT T10 — LA LECTURE ÉTAIT PLUS LARGE QUE LE TITRE, ET
+    //  JE LE DIS FORT. Cette composition mesure CE QUE LE RETRAIT REPREND
+    //  (« le retrait est chirurgical ») ; elle le lisait sur le badge NET,
+    //  qui additionne aussi ce que le même geste POSE. Depuis le lot T10,
+    //  `beenden` prévient les deux profils de UNTERKUNFT_ZUORDNUNG_EMPFAENGER
+    //  (repository.js, bloc « LA CLÔTURE DÉPLAÇAIT LE LOYER SANS PRÉVENIR
+    //  PERSONNE ») : le badge lit donc 3 là où il lisait 2, non parce que le
+    //  retrait a manqué sa cible, mais parce qu'un avis NEUF est arrivé.
+    //
+    //  L'INVARIANT NE CHANGE PAS D'UN MOT : le retrait reprend UN avis, pas
+    //  deux. Ce qui change, c'est qu'on le mesure APRÈS avoir mis de côté ce
+    //  que la clôture a posé — nommément, par son type, jamais en gros.
+    // ------------------------------------------------------------
+    const nachher = await notificationsRepository.list(who);
+    const geposted = nachher.filter((n) => n.typ === "unterkunft_zuordnung_beendet");
+    expect(geposted.map((n) => n.an), "la clôture prévient son profil (lot T10)")
+      .toEqual(["dispo:unterkunft"]);
+    expect(zaehleUngelesen(nachher) - zaehleUngelesen(geposted),
       "le badge reprend UN avis, pas deux — le retrait est chirurgical").toBe(sol + 1);
-    const reste = (await notificationsRepository.list(who))
+    const reste = nachher
+      .filter((n) => n.typ !== "unterkunft_zuordnung_beendet")
       .filter((n) => String(n.titel || "").includes("P-BANC-BAU"));
     expect(reste.map((n) => n.typ), "et le survivant est nommé")
       .toEqual(["unterkunft_zuordnung_geaendert"]);
@@ -262,7 +281,17 @@ describe("n°315 · KETTE — de la maison jusqu'au compteur de la cloche", () =
     await unterkunftZuordnungRepository.beenden(z.id, HEUTE, "Unterkunft", "Banc n315");
     const voisinesB = (await notificationsRepository.list(who))
       .filter((n) => n.typ !== "unterkunft_kapazitaet_unzureichend").map((n) => n.id).sort();
-    expect(voisinesB).toEqual(voisinesA);
+    // 24.10.2026 · LOT T10 — même correction de lecture qu'en ⑫, et pour la
+    // même raison : le titre dit « le retrait ne fait PAS le ménage », donc
+    // l'invariant est qu'aucune voisine ne DISPARAÎT. `toEqual` interdisait
+    // aussi d'en voir ARRIVER une, ce que le titre ne demande pas — et la
+    // clôture en pose désormais une (lot T10). On vérifie donc les deux
+    // sens, séparément : rien n'a disparu, et ce qui s'est ajouté est NOMMÉ.
+    for (const id of voisinesA)
+      expect(voisinesB, "aucune voisine n'a disparu").toContain(id);
+    const dazu = voisinesB.filter((id) => !voisinesA.includes(id));
+    expect(dazu, "et la seule arrivée est l'avis de clôture du lot T10")
+      .toEqual([`uk-zuordnung-beendet:unterkunft:${z.id}`]);
   });
 
   it("⑭ NO-REENTRY : refaire le geste ne fabrique ni double avis ni double retrait", async () => {

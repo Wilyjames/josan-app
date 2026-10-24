@@ -577,6 +577,20 @@ const _nkRoh = {
       neu: { ...n, sofortmassnahme: { text: txt(text), am, von: person } },
       spur: { aktion: "nichtkonformitaet_sofortmassnahme", vorher: null, nachher: txt(text) },
       art: "sofortmassnahme", rolleDesAktes: rolle,
+      // 24.10.2026 · LOT T10 (gate sweep ⑩) — CE PAS NE SONNAIT PAS.
+      // Mesuré : BEWEIS-BANC-2026-12-02.jsonl:162, `avis: []`. La cause est
+      // UNE pour les trois pas de ce lot : `aendern` sonne quand la fermeture
+      // pose `meldung` (l. « if (r.meldung) ») et celle-ci n'en posait aucune.
+      // Le registre prévenait à la saisie et à l'efficacité, et se taisait
+      // pendant tout l'instruction du dossier — or ce qui est fait TOUT DE
+      // SUITE, avant l'analyse, est précisément ce que l'Einsatzleitung et la
+      // Geschäftsführung doivent apprendre sans ouvrir l'écran.
+      meldung: {
+        id: `nk-sofort:${n.id}`, typ: "nichtkonformitaet", prioritaet: "wichtig",
+        titel: "Sofortmaßnahme eingetragen",
+        text: `${n.titel} · ${txt(text)}`,
+        ziel: { view: NK_ZIEL_VIEW, anker: "nk.dossier", nk: n.id },
+      },
     }));
   },
 
@@ -596,6 +610,17 @@ const _nkRoh = {
         details: { anzahlWarum: w.length },
       },
       art: "ursache", rolleDesAktes: rolle,
+      // LOT T10 — même cause, même correction (BEWEIS-BANC-2026-12-03.jsonl:187).
+      // L'analyse des causes est la pièce que la Deutsche Bahn lit : son
+      // arrivée, complète ou non, est ce qui dit au cercle que le dossier
+      // avance. Le mot « unvollständig » voyage dans la cloche, sinon elle
+      // annoncerait une analyse finie là où il manque des pourquoi.
+      meldung: {
+        id: `nk-ursache:${n.id}`, typ: "nichtkonformitaet", prioritaet: "normal",
+        titel: "Ursache festgehalten",
+        text: `${n.titel} · ${w.length} Warum${w.length < 5 ? " (unvollständig)" : ""}`,
+        ziel: { view: NK_ZIEL_VIEW, anker: "nk.dossier", nk: n.id },
+      },
     }));
   },
 
@@ -630,6 +655,25 @@ const _nkRoh = {
           details: { massnahme: m.id, art: a },
         },
         art: "massnahme", rolleDesAktes: rolle, zusatz: { massnahme: m },
+        // LOT T10 — même cause, même correction
+        // (BEWEIS-BANC-2026-12-04.jsonl:148). C'est le pas qui ENGAGE : une
+        // mesure porte un responsable et un délai, et le cercle qui devra
+        // vérifier son efficacité n'apprenait pas qu'elle existe. La cloche
+        // NOMME les deux — sans eux, le lecteur devrait ouvrir le dossier
+        // pour savoir ce qu'on lui demande de suivre.
+        //
+        // L'IDENTIFIANT PORTE LA MESURE, pas le dossier : deux mesures
+        // VOULUES sur un même écart sont deux promesses, et chacune a sa
+        // ligne. Le double départ d'un seul clic, lui, est déjà arrêté plus
+        // haut par `clientRequestId` (`unveraendert`), qui ne trace ni ne
+        // sonne une seconde fois.
+        meldung: {
+          id: `nk-massnahme:${n.id}:${m.id}`, typ: "nichtkonformitaet", prioritaet: "wichtig",
+          titel: "Maßnahme eingetragen",
+          text: `${n.titel} · ${a === "korrektur" ? "Korrektur" : "Vorbeugung"}`
+            + ` · ${m.verantwortlich} · ${m.frist}`,
+          ziel: { view: NK_ZIEL_VIEW, anker: "nk.dossier", nk: n.id },
+        },
       };
     });
   },
