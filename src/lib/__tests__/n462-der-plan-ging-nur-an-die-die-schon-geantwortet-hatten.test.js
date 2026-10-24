@@ -45,6 +45,13 @@ import { planNachricht, planErinnerung, planEmpfaenger, planNachrichtenAlle } fr
 const APP = readFileSync(new URL("../../legacy/App.jsx", import.meta.url), "utf8");
 const BOARD = readFileSync(
   new URL("../../modules/bestaetigung/components/UnbestaetigtBoard.jsx", import.meta.url), "utf8");
+// 24.10.2026 — L'ENVOI A DEMENAGE, PAS DISPARU. Le plan part desormais par UN
+// fabricant (`modules/einsatzsteuerung/planSenden.js#planAnAlleSenden`, l.183),
+// et plus depuis App.jsx. La clause ⑪ lisait App.jsx : elle rougissait pour la
+// position du code, pas pour son comportement. Elle SUIT le code au lieu de se
+// relacher — la regle gardee est la meme, et elle est gardee la ou elle vit.
+const SENDEN = readFileSync(
+  new URL("../../modules/einsatzsteuerung/planSenden.js", import.meta.url), "utf8");
 
 // Lundi 06.10.2026 — après le Stichtag du 04.08, donc la porte juge.
 const MONTAG = new Date(2026, 9, 6);
@@ -234,11 +241,27 @@ describe("n°462 · un geste, un seul écran", () => {
     // CE QUE LA NOUVELLE FORME GARDE est le fait de ce cas, en plus solide :
     // chaque homme a qui le plan part recoit SA date d'envoi, sous la clef unique
     // `wKey`, et plus rien d'autre n'est efface au passage.
-    const envoi = APP.match(/setWaState\(p=>\{const ws=\{\.\.\.\(p\|\|\{\}\)\};([\s\S]{0,240}?)return ws;\}\);/);
+    // Mise a jour FONCTIONNELLE (depuis `p`), jamais depuis la valeur du rendu :
+    // l'espacement du fabricant ne doit pas decider du verdict, la forme si.
+    const nu = (t) => t.replace(/\s+/g, "");
+    const envoi = nu(SENDEN).match(/setWaState\(\(?p\)?=>\{constws=\{\.\.\.\(p\|\|\{\}\)\};([\s\S]{0,240}?)returnws;\}\);/);
     expect(envoi, "l'envoi in-app n'ecrit plus la date d'envoi").not.toBeNull();
     expect(envoi[1], "la date d'envoi n'est plus posee sous wKey pour chaque ajoute")
-      .toContain("add.forEach(a=>{ws[wKey(week.tag,a.name)]=now;});");
-    expect(APP, "l'ecriture repart de la valeur du rendu").not.toContain("const ws={...waState};");
+      .toContain(nu("add.forEach((a) => { ws[wKey(week.tag, a.name)] = now; });"));
+    // Ni le fabricant ni l'ecran ne reviennent a la valeur capturee au rendu.
+    for (const [wo, t] of [["le fabricant", SENDEN], ["App.jsx", APP]])
+      expect(nu(t), `l'ecriture repart de la valeur du rendu (${wo})`).not.toContain(nu("const ws={...waState};"));
+    //  24.10.2026, AJOUT DE LA COORDINATION — « UN SEUL » NE SE GARDE PAS SANS
+    //  COMPTER. Les deux mesures ci-dessus disent que le fabricant ecrit BIEN,
+    //  et qu'aucun des deux fichiers ne repart du rendu. Elles ne disent pas
+    //  qu'il n'y a QU'UN seul ecrivain : si l'ecran se rouvrait une seconde
+    //  mise a jour fonctionnelle de `state:wa`, correcte dans sa forme, les
+    //  deux clauses resteraient vertes et le fait de ce cas — une date d'envoi,
+    //  une seule autorite — serait defait sans qu'aucun banc ne bouge. La
+    //  lecon du 24.10 : un motif qui existe en plusieurs exemplaires n'en garde
+    //  aucun tant qu'on ne les COMPTE pas.
+    expect(nu(APP), "l'ecran ne rouvre pas une seconde adresse qui ecrit la date d'envoi")
+      .not.toMatch(/setWaState\(\(?p\)?=>\{constws=/);
   });
 
   it("⑫  le board fabrique son texte chez le même fabricant", () => {
