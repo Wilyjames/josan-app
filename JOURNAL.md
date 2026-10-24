@@ -263,3 +263,107 @@ GS③ Rückweg (jeton donné, au travail).
 ### Prochain battement
 
 ~13:41 Berlin (11:41 UTC), déjà armé (`trig_01FHdpKgRNwa5ZP9JdYRMSpX`).
+
+---
+
+## Battement 3 — 24.10.2026, 13:28–13:33 (Berlin) / 11:28–11:33 UTC
+
+GS② a livré. **5 lots archivés, 2 fenêtres actives.**
+
+### ARCHIVÉE (5e) — GS② notifications
+
+`session_01DYj2GU6bEac6H78xEDtrHX` → `t10-gs-notifications` @ **`a9fdc39c2`**
+(sources+RENDU `39edf7576`), partie de v2-socle `71d168f3`.
+Banc nommé neuf `src/__tests__/lauf4/t10-gs-notifications-die-vierzehn-glocken.test.js`,
+26 compositions nommées : **10 rouges → 0 rouge / 26 verts**. Passage final
+208 fichiers / 2581 verts, lint 0, balayage CODE 684 portes / 0 rot.
+
+**Vérifié par moi, pas relayé :** tête annoncée = tête d'origin à l'octet
+(aucun commit postérieur) ; base bien `71d168f3` ; `App.jsx`, `styles.js`,
+`kontrollen.mjs`, `gate-sweep.json`, `LIENS-*`, `*.kontrolle.json` et
+`torwache.js` **tous intouchés** (`git diff --name-only`). Le seul fichier sous
+`docs/AUTOPILOT` est `VT2609/LAUF-4/TABLEAU/T10.md`, **fichier neuf écrit à la
+main** (journal de tableau du lot, même genre que RENDU.md) — ce n'est pas un
+dump régénéré, je ne le compte pas comme artefact fabriqué.
+
+**6 portes corrigées** (canal existant + Kennung déterministe) :
+`chat/repository.js:985-1007` + `chat/privatEmpfaenger.js` (NEUF) — le fil privé
+écartait le mauvais destinataire et oubliait le bon, l'autre collègue ;
+`datencenter/registerRepository.js:461` — la clôture retirait la question d'une
+PROPOSITION sans condition et la réouverture ne la reposait pas, la Verwaltung ne
+pouvait plus confirmer ce qu'elle ne voyait plus ; `lib/audit/nichtkonformitaeten.js:589,:619,:671`
+— `aendern` ne sonne que sur `meldung`, ces trois fermetures n'en posaient aucune,
+le registre se taisait pendant toute l'instruction ; `unterkunft/repository.js:1298`
+— la DOCTRINE DU BLOC réclamait la cloche (condition ④ du 04.09), et la clôture
+ne prévenait personne alors que c'est elle qui déplace le loyer.
+**8 témoins** sans une ligne de produit changée, dont `projekteRepository.anlegen`
+laissé intact : aucun lecteur déclaré, la table dit elle-même `an: null` —
+elle n'a pas inventé de destinataire, c'est une question produit non tranchée.
+
+**Mon avertissement GS① vérifié par elle et écarté à bon droit :** les neuf
+fichiers portant ses 14 portes sont identiques à l'octet entre `31b1c260d` (la
+tête que le sweep a mesurée) et `origin/v2-socle` — `numstat` vide pour les neuf.
+Et elle n'a cru le registre sur aucune porte : banc joué sur le socle AVANT
+correction (les 10 rouges).
+
+**Elle a corrigé une erreur de ma part, à juste titre :** ma note D1
+(`notifications/repository.js:226`, `demo.erinnern` muette) n'est pas de son
+groupe — le seul rouge de `erinnern` est sous RÜCKWEG, groupe ③. Je l'avais
+passée avec un « peut-être » ; c'était à GS③, qui l'a déjà dans ses 22. Aucune
+fenêtre réveillée pour rien.
+
+### DEUX DÉCISIONS DE PLUS POUR d2
+
+**(c) Une digue re-visée par GS②** — `n315-die-warnung-blieb-nach-dem-problem`,
+compositions ⑫ et ⑬ : leur lecture était **plus large que leur propre titre**
+(⑫ « le compteur redescend d'EXACTEMENT ce qui a été RETIRÉ » lisait le badge NET,
+qui additionne aussi ce que le même geste POSE ; ⑬ « le retrait ne fait PAS le
+ménage des voisines » interdisait aussi d'en voir ARRIVER une).
+Les 3 conditions ANC1 du 15.10 sont tenues, et **j'ai vérifié la troisième
+moi-même** : `git show` des deux côtés donne **15 compositions avant, 15 après**
+— rien n'a été retiré au banc ; les 3 lignes supprimées sont exactement les deux
+assertions trop larges. Témoin que la digue mord encore mesuré deux fois (retrait
+neutralisé → EXIT 1, 10 rouges / 5 verts dont ⑫ ; `beenden` forcé au ménage →
+EXIT 1, ⑬ tombe sur son propre mot ; témoins retirés → EXIT 0, 15 verts).
+**À valider par toi : c'est une doctrine, pas un chiffre.**
+
+**(d) Trois défauts de l'instrument, mesurés sans y écrire** (« il naît chez la
+coordinatrice », dit-elle — donc chez toi) :
+1. **La colonne CODE est verte sur les 14, et au moins 4 de ces verts sont FAUX** :
+   le moteur cite comme preuve de cloche une ligne d'une AUTRE porte
+   (`projekteRepository.anlegen` → `projekte/repository.js:532`, ligne de
+   `machbarkeit_angenommen`) ou un `zurueckziehen` au lieu d'un `sende`
+   (`alleDurchgefuehrt` → `:65`, `phaseZuruecknehmen` → `:213`) ; les 4
+   `nichtkonformitaeten.*` sont vertes sur la MÊME ligne partagée sans vérifier
+   que la fermeture y pose un `meldung`. Le champ `zweifel` de ta table l'avait
+   déjà écrit, et c'était exact sur les trois.
+2. **La colonne BANC ne compte que les avis POSÉS, jamais les RETIRÉS**, alors
+   que le §11.1 fait du retrait la façon dont le lecteur apprend et que ton
+   moteur de code porte DÉJÀ la règle (code `N4`) : 2 de ses 14 rouges n'étaient
+   que cela.
+3. **Deux gestes de preuve malformés** : ⑭ `kennzeichen` sans `fahrzeugId` (la
+   serrure TÜV lit `fahrzeugId`, `kraftstoff/repository.js:466`, et « LE DOUTE NE
+   REFUSE JAMAIS » `:458`) ; ⑫⑬ Belegung semée sans `maId` là où ta table
+   déclare le compte `p-vt2609-m11`.
+
+Avec les 3 défauts que GS① avait déjà signalés, **l'instrument du gate sweep est
+maintenant mis en cause par trois lots indépendants sur trois points différents.**
+C'est, à mon avis, le vrai lot suivant — et il est à toi, pas à une fenêtre.
+
+### État du roster
+
+**Actives 2** : HOTFIX Teamleiter `session_01F32pCdYsMf98XKdEVygDdH` (relancée au
+battement 2, pas de réponse encore — priorité 1), GS③ Rückweg
+`session_01XgMxDPx6EtWuWmPqag8ZC7` (jeton `kontrollen.mjs`, au travail).
+**Archivées 5** : Plainte MA, GS①, Lage MA, Baustellen-Chat, GS②.
+**Chez d2 : 1** : KW44.
+
+**5 branches mûres pour le train** : `t10-bestaetigung-selbstkipp` `ad6ae443` ·
+`t10-gs-rejeu-garde` `e3967993` · `t10-ma-lage-instrumente` `484747b5` ·
+`t10-baustellenchat-css` `e9ccb021` · `t10-gs-notifications` `a9fdc39c2`.
+Pas encore : `t10-gs-rueckweg` `d5f59e65` (GS③ au travail) et
+`t10-teamleiter-nur-lesen` `8812d76e` (pas de RENDU).
+
+### Prochain battement
+
+~13:41 Berlin (11:41 UTC), déjà armé (`trig_01FHdpKgRNwa5ZP9JdYRMSpX`).
