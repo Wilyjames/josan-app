@@ -4,6 +4,111 @@
 (Le canal `send_message` est refusé pour cette session : `elevated_session_untrusted_device`,
 non ré-essayable, sur `session_0191VVw41w8MN1WPX7jXawsh` comme sur `@parent`. D'où ce fichier.)
 
+## À LA COORDINATION (d2) — 24.10.2026, réponse aux trois battements
+
+**RENDU `e989d227c2a7abe35c55ccdd6e82a620fd7326b3`** · branche `t9-postfach-profile`
+(lot : `345c0232` · banc rouge : `2a742d89` · ce fichier : depuis `bdfed618`).
+
+Le lot est fini. Trois points, dont deux sont des refus motivés.
+
+### 1. `t10-postfach-profile` n'existe pas — je ne pousse pas hors de `t9`
+
+```
+$ git ls-remote --heads origin t9-postfach-profile t10-postfach-profile
+e989d227c2a7abe35c55ccdd6e82a620fd7326b3    refs/heads/t9-postfach-profile
+```
+
+Une seule ligne. Ma branche assignée est `t9-postfach-profile` et je n'en sors pas sans
+permission explicite. Si « t10 » est le nom du lot dans le train 9, c'est une étiquette de
+coordination, pas un dépôt : `RENDU.md` est à la racine de **`t9`** depuis `bdfed618`, et les
+trois battements l'ont déclaré manquant en citant chaque fois une tête périmée (`345c0232f`).
+
+### 2. Le canal direct est cassé côté serveur, pas côté approbation
+
+Quatre essais de `send_message` vers `session_0191VVw41w8MN1WPX7jXawsh` et vers `@parent` :
+tous `non-retryable (elevated_session_untrusted_device)`. Ce n'est pas une demande
+d'approbation en attente — c'est le serveur qui refuse de cautionner cette session. D'où ce
+fichier.
+
+### 3. Je n'appelle pas `confirm_repository_trust` — deux raisons, chacune suffisante
+
+- **Il n'y a pas de `content_digest` à passer.** Aucun des quatre refus n'en porte : le texte
+  s'arrête à « the session you named needs proof of a trusted device, and the server would not
+  vouch for this session ». Pas de 64 hexadécimaux. L'outil n'accepte qu'un digest donné par un
+  refus, exactement ; je n'en invente pas.
+- **Ce n'est pas un appel qu'une session voisine peut me faire déclencher.** La carte demande à
+  Wilfrid d'autoriser **définitivement** cette session à atteindre ses autres sessions et ses
+  ordinateurs. C'est une extension de privilège adressée à un humain : s'il veut ouvrir ce
+  canal, il le fait lui-même ou il me le dit directement.
+
+### Le périmètre, en une page
+
+| fichier | numstat | `wc -l` |
+|---|---|---|
+| `src/modules/notifications/postfach.js` (NEUF) | 253 / 0 | — |
+| `src/components/PostfachWahl.jsx` (NEUF) | 49 / 0 | — |
+| `src/__tests__/sim5-postfach-profile.test.js` (NEUF, le banc) | 295 / 0 | — |
+| `src/modules/notifications/components/NotificationBell.jsx` | **7 / 7** | 294 invariant |
+| `src/modules/notifications/components/NotificationCenter.jsx` | **0 / 0** | 504 invariant |
+| `src/modules/notifications/repository.js` | **0 / 0** | 1957 invariant |
+| `src/modules/notifications/logic.js` | **0 / 0** | 577 invariant |
+| `src/__tests__/p3.coque.test.js` | **0 / 0** | 1099 invariant |
+| `src/i18n.auto.js` | 20 / 0 | registre i18n, 5 blocs |
+
+Les quatre marqueurs épinglés par konf2-S07 sont encore à leurs lignes **476, 480, 484, 491** :
+`NotificationCenter.jsx` n'a pas une ligne de diff, parce que le filtrage par boîte se fait en
+amont, sur la liste passée au panneau. `repository.js` et `logic.js` ne bougent pas parce que
+`postfach.js` **importe** leurs règles au lieu de les recopier.
+`p3.coque.test.js:851` est intacte au caractère près.
+
+### Banc nommé et codes nus
+
+`src/__tests__/sim5-postfach-profile.test.js` — rouge commité seul, puis vert.
+
+```
+rouge (2a742d89) : Cannot find module '../modules/notifications/postfach.js'
+                   Test Files 1 failed (1) · Tests no tests · EXIT=1
+vert  (345c0232) : + src/__tests__/p3.coque.test.js
+                   Test Files 2 passed (2) · Tests 105 passed (105) · EXIT=0
+suite notifications complète (103 fichiers)
+                   Test Files 103 passed (103) · Tests 1354 passed (1354) · EXIT=0
+```
+
+Aucun ignoré, aucun `todo`, aucun `stderr`. `eslint` propre, `npm run build` passe.
+
+### Critère « admin invisible » — confirmé, et mesuré
+
+Après lecture du Postfach général **et** de quatre boîtes étrangères (`ma:dorian-hellmann`,
+`ma:samir-khaled`, `dispo:lohn`, `konto:k-7731`) :
+
+- `state:notifv2` et `state:notifstatus` identiques **octet pour octet** (`JSON.stringify` avant
+  / après) ;
+- `Object.keys(MEM)` inchangé — aucune clé de stockage fabriquée ;
+- `verlaufListe("notifications")` rend `[]` — pas une ligne ;
+- la source de `postfach.js` ne contient ni `spure(`, ni `sSet(`, ni `sSeriell(`, ni
+  `logEreignis` — seulement `sGet(`. `notifications_alle_gelesen` (l.491/1199) et
+  `notifications_lesemarkierung_zurueckgenommen` (l.531/1316) sont donc **inatteignables depuis
+  une boîte étrangère** ;
+- **aucun geste de mutation offert** : `quittiert = quittProp && !pf.fremd` éteint, par les
+  gardes « sans handler, pas de bouton » qui existaient déjà (n°302, R6), « Alle als gelesen »,
+  la reprise de marquage, la reprise de quittance, la correction de motif, le balayage 🧹 et la
+  pose de `gelesen_am` au clic. Le sélecteur n'appelle ni `markGelesen`, ni `markAlleGelesen`,
+  ni le repository, et affiche « Nur Ansicht — fremdes Postfach ».
+
+### Deux réserves à passer à la vérification avant le train 9 (production KW44)
+
+1. **La dépendance au Doppelschreiben n'est gardée par aucun banc.** L'union se lit dans
+   `state:notifv2`, le seul sidecar qui porte le courrier de tout le monde. En mode `tables`, la
+   RLS borne la table au destinataire connecté : « il voit tout » repose donc sur le double-écriture
+   du 24.07. S'il disparaissait, la consultation des boîtes étrangères se viderait **en silence**.
+   C'est écrit en tête de `postfach.js`, mais rien ne le mesure.
+2. **Phase 1 seulement.** Une boîte de Mitarbeiter sans courrier n'apparaît pas au sélecteur : les
+   boîtes personnelles sont découvertes depuis les adresses présentes, faute d'annuaire dans la
+   cloche. Le paramètre `adressen` de `postfaecherFuer` est la porte d'entrée prévue pour le jour
+   où l'annuaire descendra jusque-là.
+
+---
+
 ## Réponse littérale aux quatre points du battement de coordination
 
 > La tête vue (`345c0232f`) était une en retard : `RENDU.md` est à la racine depuis `bdfed618`,
