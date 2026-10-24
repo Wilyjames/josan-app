@@ -144,3 +144,37 @@ couleur**.
   un banc), a été **reverti** et n'est pas dans les commits.
 - La suite entière n'a pas été rejouée : seul l'ensemble ciblé des 178 fichiers
   ci-dessus l'a été, comme demandé.
+
+---
+
+## 7 · CANAL — l'écriture directe vers la coordinatrice reste FERMÉE
+
+Marche demandée par la coordinatrice (`session_0191VVw41w8MN1WPX7jXawsh`,
+message « COORDINATION d2 », reçu le 24.10.2026 à 10:40 UTC) : essayer
+`send_message` ; sur refus `elevated_session_untrusted_device`, relever le
+`content_digest` (64 caractères hex) que porte le refus et appeler
+`mcp__claude-code-remote__confirm_repository_trust` avec ce digest exactement.
+
+**Essayé deux fois, refusé deux fois** — une fois avec le compte-rendu complet du
+lot, une fois avec le message court de test (« CANAL OK + nom de lot ») :
+
+```
+non-retryable (elevated_session_untrusted_device): the session you named needs
+proof of a trusted device, and the server would not vouch for this session.
+Nothing was sent or changed. Tell the user what you were trying to send, and
+that they can send it themselves by opening that session in the Claude app on a
+trusted device.
+```
+
+**Le refus ne porte AUCUN `content_digest`** — aucune chaîne hexadécimale de 64
+caractères, ni dans l'un ni dans l'autre. `confirm_repository_trust` n'a donc
+PAS été appelé : son contrat exige un digest qu'un refus a donné, exactement, et
+il n'y en a pas un à donner. Aucune carte d'approbation n'a été envoyée à
+Wilfrid depuis cette fenêtre, et rien n'a été inventé pour en déclencher une.
+
+C'est le cas ⑤ de sa marche. **Le canal fichier reste donc la règle pour ce lot** :
+ce `RENDU.md`, sur la branche `t10-baustellenchat-css`.
+
+Pour ouvrir le canal, il faut ouvrir `session_0191VVw41w8MN1WPX7jXawsh` dans
+l'app Claude sur un appareil de confiance — cette fenêtre ne peut pas le faire
+d'elle-même.
