@@ -642,6 +642,40 @@ Elle corrige aussi son attribution : elle avait annoncé à la session de pose �
 MÊMES neuf fiches `FAKTEN` de `kontrollen.mjs`, séparément. Là, il y a bien quelque chose à
 trancher — mais à la fonte, pas par un recalage.
 
+### 5.2 ter LE `996` EXISTE MAINTENANT AU DÉPÔT — et la correction n'est inscrite QU'À MOITIÉ
+
+Mesuré sur sa tête du 24.10, `8ab3b30fc` (23 commits ; la correction du 996/992 y est
+annoncée comme inscrite, commit `ba3ce682f`). **Ce que j'écrivais au §5.2 reste vrai pour les
+trois arbres que j'y nomme** — `3eaf3c4c9`, `36a956c71`, `origin/train6-compo`, où `996`
+n'existe nulle part. Mais dans SON arbre, il existe désormais, **et pas partout où il devrait** :
+
+| dans `8ab3b30fc` | mesure |
+|---|---|
+| l'ancre dans sa SOURCE | **996** |
+| `FuhrparkBereich.jsx:996` au dépôt | 13 fichiers, **6 occurrences** sous LAUF-4 — les fichiers de jour du drehbuch (`2026-11-26`, `2026-11-30`, `2026-12-04`) et un inventaire |
+| l'ancre `fuhrpark-fuehrerschein-datenbank@…jsx:` dans les tables LAUF-4 | **38 fois `:992`, ZÉRO fois `:996`** |
+
+→ **Sa régénération a fermé les fichiers de JOUR du drehbuch, et pas les tables d'ancres du
+LECTEUR.** `ANKER-LECTEUR-K7-TABLE.json`, `ANKER-LECTEUR-KONTROLLE-TABLE.json` et
+`ANKER-LECTEUR-V3-TABLE.json` citent encore 992 pour un geste qui vit à 996 dans sa propre
+source. Ce sont les étapes [8] à [11] de la chaîne (`leser-anker.mjs --tabelle`,
+`--lots v3 --tabelle`, `--lots kontrolle --tabelle`, `leser-anker-poser.mjs`) qui les écrivent.
+
+**Et une fois de plus, personne ne le lit.** Les bancs `leser-anker.test.js` et
+`leser-anker-uebertragen.test.js` lisent `ANKER-LECTEUR-KONTROLLE.json` — **pas** les
+`…-TABLE.json`. C'est pourquoi sa suite peut annoncer 0 rouge avec ces 38 citations périmées.
+Même classe que le `monat.was` du §6.5 : **un pointeur que rien ne compare à sa source ne
+rougit jamais.**
+
+⚠ **Je ne tranche pas sa cause**, et une lecture bénigne reste possible : ces tables pourraient
+citer volontairement le socle plutôt que l'arbre courant. Elle est peu probable — dans les
+trois arbres du §5.2, les tables suivent bien la source de leur propre arbre — mais elle
+appartient à la session du lot PDF, qui connaît son outil. **Question posée, verdict suspendu.**
+
+**Rien de ceci ne change un verdict publié :** les arbres posés sont cohérents, et
+« ne pas lancer `recalage-par-motif.mjs` » valait et vaut pour EUX. Ce qui précède concerne le
+seul arbre du lot PDF, qui n'est posé nulle part (§6.5 ⑤).
+
 ---
 
 ## 6. LA RÈGLE GÉNÉRALE, ET CE QUE CHAQUE FONTE DOIT EMPORTER
