@@ -1524,3 +1524,93 @@ portaient. *Un chiffre identique des deux côtés d'un geste accuse l'instrument
   catch, renvoi avorté non tracé, aucun banc ne rougit). Toujours sans propriétaire.
 - **Collision de version de migration `20261024120000`** (divergenz vs teamleiter) : sautée en
   silence par un registre indexé sur la version. `20261024180000` est libre.
+
+---
+
+# BATTEMENT 15 — LE JOUR OÙ J'AI JETÉ MA PROPRE VERSION, ET POURQUOI C'EST LA BONNE NOUVELLE
+
+**LE HOTFIX `PLAN SENDEN` EST POSÉ SUR LES DEUX MONDES** (tête `f3c077fa8`, build
+identique octet pour octet, sondes vertes des deux côtés, C1 à zéro empreinte
+manquante, `App.jsx` 22 593 = socle, aucune migration). La semaine n'ouvre plus le
+dimanche à 2 h, et la décision de Wilfrid est préservée : `weltFuerMa` rend le monde
+tel quel. **Et Wilfrid a donné à la pose une règle neuve : « n'attends plus mon mot,
+pose immédiatement la prochaine fois ».**
+
+**CE QUE CETTE RÈGLE NE DÉFAIT PAS, et il faut l'écrire pour ne pas se tromper plus
+tard** : C1, App.jsx 1:1, la chaîne au point fixe, la sonde après propagation — ce sont
+des **mesures**, pas des autorisations, et elles ne lui ont jamais rien demandé. *Ce qui
+disparaît est l'attente, pas la rigueur.* Deux choses continuent de remonter à lui, et
+pour la même raison : **une contradiction entre deux de ses propres paroles** (aucune
+mesure ne la tranche — c'est tout ce que l'affaire du matériel a prouvé) et **un geste
+qui détruit**. Une pose n'est ni l'un ni l'autre.
+
+## LIVRÉ DEPUIS LE BATTEMENT 14
+
+| branche | tête | ce qu'elle porte |
+|---|---|---|
+| `recalage-registres-antraege` | `b5dba22cd` | `profile` ⑦ + `banc-spielen` : deux registres que la correction de d2 avait dépassés |
+| `revise-n462-seule` | `a13a12a03` | `n462` ⑪ : **la version de d2**, plus la garde qui lui manquait |
+| `t11-divergenz-orphelines` | `2ae901c27` | boîte aux lettres git : son numéro de migration, sa fenêtre étant morte |
+
+## ⑦ LA LOI QUI M'EST REVENUE DESSUS
+
+`n462` ⑪ avait **trois** versions, et deux passaient le banc. Il fallait donc choisir
+sur autre chose que le vert. Mesure : on reformate la ligne `setWaState` de
+`planSenden.js` sur sept lignes — **comportement identique, pas un caractère de code
+changé**. La version de d2 : **12/12 vert**. La mienne : **1 rouge, pour un retour à la
+ligne.**
+
+**J'avais écrit une garde de forme en croyant réparer une garde de forme.** Je
+reprochais à ces bancs d'épingler l'ADRESSE du code ; j'ai épinglé son ESPACEMENT.
+d2 avait écrit la raison dans son commentaire avant que je mesure : *« l'espacement du
+fabricant ne doit pas décider du verdict, la forme si. »*
+
+**LOI ⑦ — DEUX VERSIONS QUI PASSENT TOUTES LES DEUX NE SE CHOISISSENT PAS AU VERT. On
+les départage par une MUTATION QUI NE CHANGE RIEN : celle qui rougit sous un
+reformatage est une garde de forme déguisée.** Le test ne coûte rien et il tranche.
+
+Ce que j'ai gardé de la mienne — une clause qui **compte** les écrivains de `state:wa`,
+parce que « le fabricant écrit bien » et « aucun ne repart du rendu » laissent passer une
+SECONDE autorité correcte dans sa forme — est écrit dans l'idiome de d2, texte normalisé
+et parenthèses optionnelles. **Pour ne pas refaire chez moi l'erreur que je venais de
+lui reconnaître.**
+
+## ⑧ DEUX COMPTES ÉPINGLÉS POUR UN MÊME FAIT, À DIX LIGNES
+
+`banc-spielen` : `toHaveLength(28)` recalé à 30, et le banc rouge toujours — un
+**second** compte, `compte.adaptateur`, dix lignes plus bas, que le rapport ne montrait
+pas. **LOI ⑧ — une garde de forme ne se périme jamais seule : quand on en recale une, on
+cherche sa jumelle dans la même clause avant de déclarer vert.**
+
+Et l'écart était un **gain** : deux portes qui ne recevaient AUCUN contrôle de retour en
+ont un. `compte.objet` reste 0, `compte.monde` reste vide — deux gestes de plus, pas un
+de plus à la peine. *Un compte qui monte n'est pas une régression tant qu'on n'a pas
+nommé les entrées qui l'ont fait monter.*
+
+## ⑨ LE SENS DE LECTURE D'UN MESSAGE D'ÉCHEC DÉCIDE QUI A TORT
+
+`motif « A » au lieu de « B »` : la pose avait annoncé A = le code. Lu dans
+`profile.test.js:228`, **A est le REGISTRE et B est le CODE**. Sa conclusion était juste
+par chance ; dans son sens de lecture, elle aurait corrigé la correction de produit de
+d2. **LOI ⑨ — avant de citer un message d'échec, lire le code qui le compose.**
+
+## ⑩ ET LE DÉFAUT N'ÉTAIT DANS AUCUNE DES DEUX BRANCHES
+
+Trois rouges nés de la **rencontre** de deux corrections justes, chacune mesurée sur sa
+propre base. **LOI ⑩ — un rouge peut naître de la rencontre de deux corrections justes,
+et d'aucune d'elles.** Elle complète la cinquième : la cinquième dit de mesurer les N
+versions ; celle-ci dit que le défaut peut n'être dans aucune. Corollaire de la pose :
+**l'ordre de fonte n'est pas neutre — on fond en dernier celle qui fait autorité sur les
+fichiers partagés, et on le dit dans le commit.** Avec la nuance qui compte : *l'ordre
+de fonte n'aurait fait que CACHER la question du matériel, pas la résoudre.*
+
+## RESTES, À JOUR
+
+- **`josan-v2-001` ⑥** : la pose écrit la migration neuve (`20261024180000`). Corriger
+  `20261016090000` en place aurait été le faux vert symétrique de la collision qu'elle a
+  bloquée ce matin.
+- **`n486` ⑨** : environnement. Dans un worktree, `core.hooksPath` pointe vers le dépôt
+  principal — jamais vert là. Le rendre juste demande `git rev-parse --git-common-dir`.
+- **`m4-rejeu`** : présomption périmée sur une porte dont la fiche a été posée.
+- **`PROFILE-LAUF-4.json`, 3 entrées de menu** : aucun générateur, à écrire à la main.
+- **Cycle d'import `storage.js` ↔ `verlauf.js`** : toujours sans propriétaire.
