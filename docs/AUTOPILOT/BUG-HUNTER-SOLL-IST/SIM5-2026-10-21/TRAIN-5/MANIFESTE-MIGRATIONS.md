@@ -1709,8 +1709,21 @@ moi à la tête en ligne, ligne « Monde de jeu » :
 **Deux sources concordantes, dont une écrite avant la question. A5 reste au staging, où elle est
 verte. Le §9.4 est fermé.**
 
-⚠ **À porter à d2 si quelqu'un peut la joindre** (moi, non — voir ci-dessus) : sa décision ① est
-fondée sur un fait périmé. Ses décisions ②, ③ et ④ ne sont pas touchées.
+✅ **CETTE NOTE EST FERMÉE : d2 s'est rectifiée elle-même.** La chronologie lui a été portée par
+la session de pose, et elle a émis un rectificatif, de sa propre initiative, avant que personne
+n'ait exécuté son point ① :
+
+> « RECTIFICATIF au message "DÉCISIONS DE LA MAISON" de d2 — **le point 1 est PÉRIMÉ, ne
+> l'exécute pas.** […] → **A5 RESTE AU STAGING.** Rien ne se joue en production. **Un mandat ne
+> survit pas à la réponse de celui qui l'a donné** — et `RUN.md` […] concorde. Les points 2, 3
+> et 4 […] TIENNENT. »
+
+**Elle reprend le principe et la seconde source d'elle-même**, et elle qualifie son propre point
+de « périmé » — exactement le mot juste, celui que je lui devais. **Rien n'a été exécuté sur la
+décision périmée : la boucle s'est refermée avant l'acte, et c'est la seule chose qui compte.**
+
+**État final des quatre décisions de d2 :** ① **retirée par elle** ; ②, ③ et ④ tiennent, avec la
+correction de cadrage du ③ ci-dessus (la réparation reste juste, pour la bonne raison).
 
 **② La réparation du `process.exit` : CÔTÉ CLI, écrire LES DEUX sorties avant de sortir, la
 marche ne change pas.** C'est exactement la préférence du §5.2 sexies — « une marche se
