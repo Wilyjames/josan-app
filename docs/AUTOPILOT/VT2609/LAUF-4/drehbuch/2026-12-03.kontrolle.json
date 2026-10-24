@@ -2206,9 +2206,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.ablehnen (src/modules/kraftstoff/repository.js:2752)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.ablehnen (src/modules/kraftstoff/repository.js:2758)",
    "tor": "kraftstoffRepository.ablehnen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2752",
+   "torOrt": "src/modules/kraftstoff/repository.js:2758",
    "eingabe": {
     "anfrageId": "{anfrageId}",
     "grund": "LAUF 4, essai : la demande n'est pas fondée sur une Schicht",
@@ -2222,7 +2222,7 @@
      "filter": {
       "key": "eq.state:fuelreq"
      },
-     "quelle": "src/modules/kraftstoff/repository.js:1527"
+     "quelle": "src/modules/kraftstoff/repository.js:1533"
     }
    },
    "erwartet": {
@@ -2246,7 +2246,7 @@
      "porte": "kraftstoffRepository.ablehnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2857",
+     "zeile": "src/modules/kraftstoff/repository.js:2863",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -2295,9 +2295,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.anfrageWiederOeffnen (src/modules/kraftstoff/repository.js:2820)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.anfrageWiederOeffnen (src/modules/kraftstoff/repository.js:2826)",
    "tor": "kraftstoffRepository.anfrageWiederOeffnen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2820",
+   "torOrt": "src/modules/kraftstoff/repository.js:2826",
    "eingabe": {
     "anfrageId": "{anfrageId}",
     "grund": "LAUF 4, essai : la demande est fondée après relecture",
@@ -2334,7 +2334,7 @@
      "porte": "kraftstoffRepository.anfrageWiederOeffnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2857",
+     "zeile": "src/modules/kraftstoff/repository.js:2863",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -2382,9 +2382,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.annehmen (src/modules/kraftstoff/repository.js:2735)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.annehmen (src/modules/kraftstoff/repository.js:2741)",
    "tor": "kraftstoffRepository.annehmen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2735",
+   "torOrt": "src/modules/kraftstoff/repository.js:2741",
    "eingabe": {
     "anfrageId": "{anfrageId}",
     "betragFreigegeben": 300,
@@ -2400,7 +2400,7 @@
      "filter": {
       "key": "eq.state:fuelreq"
      },
-     "quelle": "src/modules/kraftstoff/repository.js:1249"
+     "quelle": "src/modules/kraftstoff/repository.js:1255"
     }
    },
    "erwartet": {
@@ -2424,7 +2424,7 @@
      "porte": "kraftstoffRepository.annehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2857",
+     "zeile": "src/modules/kraftstoff/repository.js:2863",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -2473,9 +2473,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.aufrechnungFreischalten (src/modules/kraftstoff/repository.js:2791)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.aufrechnungFreischalten (src/modules/kraftstoff/repository.js:2797)",
    "tor": "kraftstoffRepository.aufrechnungFreischalten",
-   "torOrt": "src/modules/kraftstoff/repository.js:2791",
+   "torOrt": "src/modules/kraftstoff/repository.js:2797",
    "eingabe": {
     "maId": "m03",
     "an": true,
@@ -2487,7 +2487,7 @@
      "filter": {
       "key": "eq.state:fuelreq"
      },
-     "quelle": "src/modules/kraftstoff/repository.js:2256"
+     "quelle": "src/modules/kraftstoff/repository.js:2262"
     }
    },
    "erwartet": {
@@ -2511,7 +2511,7 @@
      "porte": "kraftstoffRepository.aufrechnungFreischalten",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2857",
+     "zeile": "src/modules/kraftstoff/repository.js:2863",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -2559,9 +2559,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegEinreichen (src/modules/kraftstoff/repository.js:2607)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegEinreichen (src/modules/kraftstoff/repository.js:2613)",
    "tor": "kraftstoffRepository.belegEinreichen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2607",
+   "torOrt": "src/modules/kraftstoff/repository.js:2613",
    "eingabe": {
     "transaktionId": "{transaktionId}",
     "dateiId": "{dateiId}",
@@ -2600,7 +2600,7 @@
      "porte": "kraftstoffRepository.belegEinreichen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2857",
+     "zeile": "src/modules/kraftstoff/repository.js:2863",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -2648,9 +2648,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegErgaenzen (src/modules/kraftstoff/repository.js:2620)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegErgaenzen (src/modules/kraftstoff/repository.js:2626)",
    "tor": "kraftstoffRepository.belegErgaenzen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2620",
+   "torOrt": "src/modules/kraftstoff/repository.js:2626",
    "eingabe": {
     "transaktionId": "{transaktionId}",
     "dateiId": "{dateiId2}",
@@ -2689,7 +2689,7 @@
      "porte": "kraftstoffRepository.belegErgaenzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2857",
+     "zeile": "src/modules/kraftstoff/repository.js:2863",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -2737,9 +2737,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegPruefen (src/modules/kraftstoff/repository.js:2777)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegPruefen (src/modules/kraftstoff/repository.js:2783)",
    "tor": "kraftstoffRepository.belegPruefen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2777",
+   "torOrt": "src/modules/kraftstoff/repository.js:2783",
    "eingabe": {
     "belegId": "{Tankbeleg de l'Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}",
     "bearbeiter": "Hakan Öz",
@@ -2750,7 +2750,7 @@
      "filter": {
       "key": "eq.state:fuelreq"
      },
-     "quelle": "src/modules/kraftstoff/repository.js:1750"
+     "quelle": "src/modules/kraftstoff/repository.js:1756"
     }
    },
    "erwartet": {
@@ -2774,7 +2774,7 @@
      "porte": "kraftstoffRepository.belegPruefen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2857",
+     "zeile": "src/modules/kraftstoff/repository.js:2863",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -2822,9 +2822,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegverlustErfassen (src/modules/kraftstoff/repository.js:2621)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegverlustErfassen (src/modules/kraftstoff/repository.js:2627)",
    "tor": "kraftstoffRepository.belegverlustErfassen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2621",
+   "torOrt": "src/modules/kraftstoff/repository.js:2627",
    "eingabe": {
     "transaktionId": "{transaktionId}",
     "grund": "LAUF 4, essai : le ticket est resté dans la poche du Mitarbeiter",
@@ -2860,7 +2860,7 @@
      "porte": "kraftstoffRepository.belegverlustErfassen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2857",
+     "zeile": "src/modules/kraftstoff/repository.js:2863",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -2908,9 +2908,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegverlustZuruecknehmen (src/modules/kraftstoff/repository.js:2827)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegverlustZuruecknehmen (src/modules/kraftstoff/repository.js:2833)",
    "tor": "kraftstoffRepository.belegverlustZuruecknehmen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2827",
+   "torOrt": "src/modules/kraftstoff/repository.js:2833",
    "eingabe": {
     "verlustId": "{Belegverlust de Piotr Zieliński (m13), Anfrage nr 13 — VT2609-B04 Saarbrücken, 300 €, reconnu le 26.11}",
     "grund": "LAUF 4, essai : perte reconnue sur la mauvaise transaction",
@@ -2947,7 +2947,7 @@
      "porte": "kraftstoffRepository.belegverlustZuruecknehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2857",
+     "zeile": "src/modules/kraftstoff/repository.js:2863",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -2995,9 +2995,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.bewegungStornieren (src/modules/kraftstoff/repository.js:2826)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.bewegungStornieren (src/modules/kraftstoff/repository.js:2832)",
    "tor": "kraftstoffRepository.bewegungStornieren",
-   "torOrt": "src/modules/kraftstoff/repository.js:2826",
+   "torOrt": "src/modules/kraftstoff/repository.js:2832",
    "eingabe": {
     "bewegungId": "{bewegungId}",
     "grund": "LAUF 4, essai : argent manquant posé par erreur",
@@ -3034,7 +3034,7 @@
      "porte": "kraftstoffRepository.bewegungStornieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2857",
+     "zeile": "src/modules/kraftstoff/repository.js:2863",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -3082,9 +3082,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.chatSenden (src/modules/kraftstoff/repository.js:2807)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.chatSenden (src/modules/kraftstoff/repository.js:2813)",
    "tor": "kraftstoffRepository.chatSenden",
-   "torOrt": "src/modules/kraftstoff/repository.js:2807",
+   "torOrt": "src/modules/kraftstoff/repository.js:2813",
    "eingabe": {
     "transaktionId": "{transaction de l'Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}",
     "von": "kraftstoff",
@@ -3120,7 +3120,7 @@
      "porte": "kraftstoffRepository.chatSenden",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2857",
+     "zeile": "src/modules/kraftstoff/repository.js:2863",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -3162,9 +3162,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.einreichen (src/modules/kraftstoff/repository.js:2561)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.einreichen (src/modules/kraftstoff/repository.js:2567)",
    "tor": "kraftstoffRepository.einreichen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2561",
+   "torOrt": "src/modules/kraftstoff/repository.js:2567",
    "eingabe": {
     "name": "Camille Perrin",
     "clientRequestId": "{clientRequestId}",
@@ -3219,7 +3219,7 @@
      "porte": "kraftstoffRepository.einreichen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2857",
+     "zeile": "src/modules/kraftstoff/repository.js:2863",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -3267,9 +3267,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.erinnern (src/modules/kraftstoff/repository.js:2806)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.erinnern (src/modules/kraftstoff/repository.js:2812)",
    "tor": "kraftstoffRepository.erinnern",
-   "torOrt": "src/modules/kraftstoff/repository.js:2806",
+   "torOrt": "src/modules/kraftstoff/repository.js:2812",
    "eingabe": {
     "belegId": "{Tankbeleg fehlt de l'Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}",
     "bearbeiter": "Hakan Öz",
@@ -3303,7 +3303,7 @@
      "porte": "kraftstoffRepository.erinnern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2857",
+     "zeile": "src/modules/kraftstoff/repository.js:2863",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -3351,9 +3351,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.freigabeKorrigieren (src/modules/kraftstoff/repository.js:2821)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.freigabeKorrigieren (src/modules/kraftstoff/repository.js:2827)",
    "tor": "kraftstoffRepository.freigabeKorrigieren",
-   "torOrt": "src/modules/kraftstoff/repository.js:2821",
+   "torOrt": "src/modules/kraftstoff/repository.js:2827",
    "eingabe": {
     "anfrageId": "{Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}",
     "betragNeu": 250,
@@ -3391,7 +3391,7 @@
      "porte": "kraftstoffRepository.freigabeKorrigieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2857",
+     "zeile": "src/modules/kraftstoff/repository.js:2863",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -3439,9 +3439,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugVorschlagen (src/modules/kraftstoff/repository.js:2810)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugVorschlagen (src/modules/kraftstoff/repository.js:2816)",
    "tor": "kraftstoffRepository.lohnabzugVorschlagen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2810",
+   "torOrt": "src/modules/kraftstoff/repository.js:2816",
    "eingabe": {
     "maId": "m03",
     "maName": "Camille Perrin",
@@ -3476,7 +3476,7 @@
      "porte": "kraftstoffRepository.lohnabzugVorschlagen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2857",
+     "zeile": "src/modules/kraftstoff/repository.js:2863",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -3524,9 +3524,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.pruefungWiederOeffnen (src/modules/kraftstoff/repository.js:2825)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.pruefungWiederOeffnen (src/modules/kraftstoff/repository.js:2831)",
    "tor": "kraftstoffRepository.pruefungWiederOeffnen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2825",
+   "torOrt": "src/modules/kraftstoff/repository.js:2831",
    "eingabe": {
     "belegId": "{belegId}",
     "grund": "LAUF 4, essai : montant mal lu sur le ticket",
@@ -3555,7 +3555,7 @@
      "porte": "kraftstoffRepository.pruefungWiederOeffnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2857",
+     "zeile": "src/modules/kraftstoff/repository.js:2863",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -3603,9 +3603,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.rueckzahlungAnfordern (src/modules/kraftstoff/repository.js:2648)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.rueckzahlungAnfordern (src/modules/kraftstoff/repository.js:2654)",
    "tor": "kraftstoffRepository.rueckzahlungAnfordern",
-   "torOrt": "src/modules/kraftstoff/repository.js:2648",
+   "torOrt": "src/modules/kraftstoff/repository.js:2654",
    "eingabe": {
     "anfrageId": "{Anfrage nr 5 de Mehmet Yıldız (m09), VT2609-B02 Mannheim, 350 € libérés le 26.11}",
     "maId": "m09",
@@ -3643,7 +3643,7 @@
      "porte": "kraftstoffRepository.rueckzahlungAnfordern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2857",
+     "zeile": "src/modules/kraftstoff/repository.js:2863",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -3691,9 +3691,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.rueckzahlungErledigen (src/modules/kraftstoff/repository.js:2690)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.rueckzahlungErledigen (src/modules/kraftstoff/repository.js:2696)",
    "tor": "kraftstoffRepository.rueckzahlungErledigen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2690",
+   "torOrt": "src/modules/kraftstoff/repository.js:2696",
    "eingabe": {
     "id": "{rueckzahlungId}",
     "art": "zurückgezahlt",
@@ -3728,7 +3728,7 @@
      "porte": "kraftstoffRepository.rueckzahlungErledigen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2857",
+     "zeile": "src/modules/kraftstoff/repository.js:2863",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -3777,9 +3777,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.rueckzahlungWiederOeffnen (src/modules/kraftstoff/repository.js:2828)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.rueckzahlungWiederOeffnen (src/modules/kraftstoff/repository.js:2834)",
    "tor": "kraftstoffRepository.rueckzahlungWiederOeffnen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2828",
+   "torOrt": "src/modules/kraftstoff/repository.js:2834",
    "eingabe": {
     "id": "{rueckzahlungId}",
     "grund": "LAUF 4, essai : virement jamais arrivé",
@@ -3816,7 +3816,7 @@
      "porte": "kraftstoffRepository.rueckzahlungWiederOeffnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2857",
+     "zeile": "src/modules/kraftstoff/repository.js:2863",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -3864,9 +3864,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegWiederherstellen (src/modules/kraftstoff/repository.js:2634)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegWiederherstellen (src/modules/kraftstoff/repository.js:2640)",
    "tor": "kraftstoffRepository.tankbelegWiederherstellen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2634",
+   "torOrt": "src/modules/kraftstoff/repository.js:2640",
    "eingabe": {
     "belegId": "{belegId}",
     "grund": "LAUF 4, essai : le ticket n'était pas un doublon",
@@ -3895,7 +3895,7 @@
      "porte": "kraftstoffRepository.tankbelegWiederherstellen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2857",
+     "zeile": "src/modules/kraftstoff/repository.js:2863",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -3943,9 +3943,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tuevAbweisen (src/modules/kraftstoff/repository.js:2601)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tuevAbweisen (src/modules/kraftstoff/repository.js:2607)",
    "tor": "kraftstoffRepository.tuevAbweisen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2601",
+   "torOrt": "src/modules/kraftstoff/repository.js:2607",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-04",
     "name": "Piotr Zieliński",
@@ -3973,7 +3973,7 @@
      "porte": "kraftstoffRepository.tuevAbweisen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2857",
+     "zeile": "src/modules/kraftstoff/repository.js:2863",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -4021,9 +4021,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.verbrauchRegelnSpeichern (src/modules/kraftstoff/repository.js:2834)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.verbrauchRegelnSpeichern (src/modules/kraftstoff/repository.js:2840)",
    "tor": "kraftstoffRepository.verbrauchRegelnSpeichern",
-   "torOrt": "src/modules/kraftstoff/repository.js:2834",
+   "torOrt": "src/modules/kraftstoff/repository.js:2840",
    "eingabe": {
     "schwelleProzent": 10,
     "akteur": "Hakan Öz",
@@ -4059,7 +4059,7 @@
      "porte": "kraftstoffRepository.verbrauchRegelnSpeichern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2857",
+     "zeile": "src/modules/kraftstoff/repository.js:2863",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -4107,9 +4107,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.vorschussFehlend (src/modules/kraftstoff/repository.js:2624)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.vorschussFehlend (src/modules/kraftstoff/repository.js:2630)",
    "tor": "kraftstoffRepository.vorschussFehlend",
-   "torOrt": "src/modules/kraftstoff/repository.js:2624",
+   "torOrt": "src/modules/kraftstoff/repository.js:2630",
    "eingabe": {
     "transaktionId": "{transaction de l'Anfrage nr 5 de Mehmet Yıldız (m09), VT2609-B02 Mannheim, 350 € libérés le 26.11}",
     "grund": "LAUF 4, essai : virement jamais arrivé",
@@ -4145,7 +4145,7 @@
      "porte": "kraftstoffRepository.vorschussFehlend",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2857",
+     "zeile": "src/modules/kraftstoff/repository.js:2863",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -4193,9 +4193,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.wegToleranzSpeichern (src/modules/kraftstoff/repository.js:2837)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.wegToleranzSpeichern (src/modules/kraftstoff/repository.js:2843)",
    "tor": "kraftstoffRepository.wegToleranzSpeichern",
-   "torOrt": "src/modules/kraftstoff/repository.js:2837",
+   "torOrt": "src/modules/kraftstoff/repository.js:2843",
    "eingabe": {
     "wegToleranzProzent": 7,
     "akteur": "Hakan Öz",
@@ -4231,7 +4231,7 @@
      "porte": "kraftstoffRepository.wegToleranzSpeichern",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2857",
+     "zeile": "src/modules/kraftstoff/repository.js:2863",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Kraftstoff“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -7596,9 +7596,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.annehmen (src/modules/kraftstoff/repository.js:2735)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.annehmen (src/modules/kraftstoff/repository.js:2741)",
    "tor": "kraftstoffRepository.annehmen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2735",
+   "torOrt": "src/modules/kraftstoff/repository.js:2741",
    "eingabe": {
     "anfrageId": "{anfrageId}",
     "betragFreigegeben": 300,
@@ -7629,7 +7629,7 @@
      "porte": "kraftstoffRepository.annehmen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1235",
+     "zeile": "src/modules/kraftstoff/repository.js:1241",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen",
@@ -7668,9 +7668,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegEinreichen (src/modules/kraftstoff/repository.js:2607)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegEinreichen (src/modules/kraftstoff/repository.js:2613)",
    "tor": "kraftstoffRepository.belegEinreichen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2607",
+   "torOrt": "src/modules/kraftstoff/repository.js:2613",
    "eingabe": {
     "transaktionId": "{transaktionId}",
     "dateiId": "{dateiId}",
@@ -7743,9 +7743,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegErgaenzen (src/modules/kraftstoff/repository.js:2620)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegErgaenzen (src/modules/kraftstoff/repository.js:2626)",
    "tor": "kraftstoffRepository.belegErgaenzen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2620",
+   "torOrt": "src/modules/kraftstoff/repository.js:2626",
    "eingabe": {
     "transaktionId": "{transaktionId}",
     "dateiId": "{dateiId2}",
@@ -7776,7 +7776,7 @@
      "porte": "kraftstoffRepository.belegErgaenzen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1362",
+     "zeile": "src/modules/kraftstoff/repository.js:1368",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen",
@@ -7814,9 +7814,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegPruefen (src/modules/kraftstoff/repository.js:2777)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegPruefen (src/modules/kraftstoff/repository.js:2783)",
    "tor": "kraftstoffRepository.belegPruefen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2777",
+   "torOrt": "src/modules/kraftstoff/repository.js:2783",
    "eingabe": {
     "belegId": "{Tankbeleg de l'Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}",
     "bearbeiter": "Hakan Öz"
@@ -7842,7 +7842,7 @@
      "porte": "kraftstoffRepository.belegPruefen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1739",
+     "zeile": "src/modules/kraftstoff/repository.js:1745",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen",
@@ -7880,9 +7880,9 @@
     "konto": "p-vt2609-m03"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.einreichen (src/modules/kraftstoff/repository.js:2561)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.einreichen (src/modules/kraftstoff/repository.js:2567)",
    "tor": "kraftstoffRepository.einreichen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2561",
+   "torOrt": "src/modules/kraftstoff/repository.js:2567",
    "eingabe": {
     "name": "Camille Perrin",
     "clientRequestId": "{clientRequestId2}",
@@ -7971,9 +7971,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugBestaetigen (src/modules/kraftstoff/repository.js:2811)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugBestaetigen (src/modules/kraftstoff/repository.js:2817)",
    "tor": "kraftstoffRepository.lohnabzugBestaetigen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2811",
+   "torOrt": "src/modules/kraftstoff/repository.js:2817",
    "eingabe": {
     "id": "{Lohnabzug de Camille Perrin (m03), VT2609-B01 Frankfurt, 50 €, proposé le 28.11}",
     "bearbeiter": "Lohnbuchhaltung",
@@ -8000,7 +8000,7 @@
      "porte": "kraftstoffRepository.lohnabzugBestaetigen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1857",
+     "zeile": "src/modules/kraftstoff/repository.js:1863",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen",
@@ -8038,9 +8038,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugVorschlagen (src/modules/kraftstoff/repository.js:2810)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugVorschlagen (src/modules/kraftstoff/repository.js:2816)",
    "tor": "kraftstoffRepository.lohnabzugVorschlagen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2810",
+   "torOrt": "src/modules/kraftstoff/repository.js:2816",
    "eingabe": {
     "maId": "m03",
     "maName": "Camille Perrin",
@@ -8068,7 +8068,7 @@
      "porte": "kraftstoffRepository.lohnabzugVorschlagen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1807",
+     "zeile": "src/modules/kraftstoff/repository.js:1813",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen",
@@ -8106,9 +8106,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.rueckzahlungAnfordern (src/modules/kraftstoff/repository.js:2648)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.rueckzahlungAnfordern (src/modules/kraftstoff/repository.js:2654)",
    "tor": "kraftstoffRepository.rueckzahlungAnfordern",
-   "torOrt": "src/modules/kraftstoff/repository.js:2648",
+   "torOrt": "src/modules/kraftstoff/repository.js:2654",
    "eingabe": {
     "anfrageId": "{Anfrage nr 5 de Mehmet Yıldız (m09), VT2609-B02 Mannheim, 350 € libérés le 26.11}",
     "maId": "m09",
@@ -8138,7 +8138,7 @@
      "porte": "kraftstoffRepository.rueckzahlungAnfordern",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2669",
+     "zeile": "src/modules/kraftstoff/repository.js:2675",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen",
@@ -8176,9 +8176,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.rueckzahlungErledigen (src/modules/kraftstoff/repository.js:2690)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.rueckzahlungErledigen (src/modules/kraftstoff/repository.js:2696)",
    "tor": "kraftstoffRepository.rueckzahlungErledigen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2690",
+   "torOrt": "src/modules/kraftstoff/repository.js:2696",
    "eingabe": {
     "id": "{rueckzahlungId}",
     "art": "zurückgezahlt",
@@ -8205,7 +8205,7 @@
      "porte": "kraftstoffRepository.rueckzahlungErledigen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2710",
+     "zeile": "src/modules/kraftstoff/repository.js:2716",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen",
@@ -8244,9 +8244,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegDirektAnlegen (src/modules/kraftstoff/repository.js:2628)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegDirektAnlegen (src/modules/kraftstoff/repository.js:2634)",
    "tor": "kraftstoffRepository.tankbelegDirektAnlegen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2628",
+   "torOrt": "src/modules/kraftstoff/repository.js:2634",
    "eingabe": {
     "dateiId": "{dateiId2}",
     "belegBetrag": 12.34,
@@ -8314,9 +8314,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.vorschussFehlend (src/modules/kraftstoff/repository.js:2624)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.vorschussFehlend (src/modules/kraftstoff/repository.js:2630)",
    "tor": "kraftstoffRepository.vorschussFehlend",
-   "torOrt": "src/modules/kraftstoff/repository.js:2624",
+   "torOrt": "src/modules/kraftstoff/repository.js:2630",
    "eingabe": {
     "transaktionId": "{transaction de l'Anfrage nr 5 de Mehmet Yıldız (m09), VT2609-B02 Mannheim, 350 € libérés le 26.11}",
     "grund": "LAUF 4, essai : dette posée sur une Anfrage de novembre après la clôture",
@@ -8344,7 +8344,7 @@
      "porte": "kraftstoffRepository.vorschussFehlend",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1499",
+     "zeile": "src/modules/kraftstoff/repository.js:1505",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen",
@@ -14212,9 +14212,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.ablehnen (src/modules/kraftstoff/repository.js:2752)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.ablehnen (src/modules/kraftstoff/repository.js:2758)",
    "tor": "kraftstoffRepository.ablehnen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2752",
+   "torOrt": "src/modules/kraftstoff/repository.js:2758",
    "eingabe": {
     "anfrageId": "{anfrageId}",
     "grund": "LAUF 4, essai : refus d'une demande de novembre après la clôture",
@@ -14243,7 +14243,7 @@
      "porte": "kraftstoffRepository.ablehnen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1526",
+     "zeile": "src/modules/kraftstoff/repository.js:1532",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen",
@@ -14282,9 +14282,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegverlustZuruecknehmen (src/modules/kraftstoff/repository.js:2827)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.belegverlustZuruecknehmen (src/modules/kraftstoff/repository.js:2833)",
    "tor": "kraftstoffRepository.belegverlustZuruecknehmen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2827",
+   "torOrt": "src/modules/kraftstoff/repository.js:2833",
    "eingabe": {
     "verlustId": "{Belegverlust de Piotr Zieliński (m13), Anfrage nr 13 — VT2609-B04 Saarbrücken, 300 €, reconnu le 26.11}",
     "grund": "LAUF 4, essai : reprise d'une perte de novembre après la clôture",
@@ -14313,7 +14313,7 @@
      "porte": "kraftstoffRepository.belegverlustZuruecknehmen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2168",
+     "zeile": "src/modules/kraftstoff/repository.js:2174",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen",
@@ -14351,9 +14351,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.bewegungStornieren (src/modules/kraftstoff/repository.js:2826)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.bewegungStornieren (src/modules/kraftstoff/repository.js:2832)",
    "tor": "kraftstoffRepository.bewegungStornieren",
-   "torOrt": "src/modules/kraftstoff/repository.js:2826",
+   "torOrt": "src/modules/kraftstoff/repository.js:2832",
    "eingabe": {
     "bewegungId": "{bewegungId}",
     "grund": "LAUF 4, essai : reprise d'une dette de novembre après la clôture",
@@ -14382,7 +14382,7 @@
      "porte": "kraftstoffRepository.bewegungStornieren",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2123",
+     "zeile": "src/modules/kraftstoff/repository.js:2129",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen",
@@ -14420,9 +14420,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.freigabeKorrigieren (src/modules/kraftstoff/repository.js:2821)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.freigabeKorrigieren (src/modules/kraftstoff/repository.js:2827)",
    "tor": "kraftstoffRepository.freigabeKorrigieren",
-   "torOrt": "src/modules/kraftstoff/repository.js:2821",
+   "torOrt": "src/modules/kraftstoff/repository.js:2827",
    "eingabe": {
     "anfrageId": "{Anfrage nr 1 de Camille Perrin (m03), VT2609-B01 Frankfurt, 300 € libérés le 26.11}",
     "betragNeu": 250,
@@ -14452,7 +14452,7 @@
      "porte": "kraftstoffRepository.freigabeKorrigieren",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1665",
+     "zeile": "src/modules/kraftstoff/repository.js:1671",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen",
@@ -14490,9 +14490,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugAblehnen (src/modules/kraftstoff/repository.js:2815)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugAblehnen (src/modules/kraftstoff/repository.js:2821)",
    "tor": "kraftstoffRepository.lohnabzugAblehnen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2815",
+   "torOrt": "src/modules/kraftstoff/repository.js:2821",
    "eingabe": {
     "id": "{Lohnabzug de Lukas Brandt (m05), VT2609-B01 Frankfurt, 25 €, proposé le 30.11}",
     "grund": "LAUF 4, essai : refus d'une retenue de novembre après la clôture",
@@ -14519,7 +14519,7 @@
      "porte": "kraftstoffRepository.lohnabzugAblehnen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1925",
+     "zeile": "src/modules/kraftstoff/repository.js:1931",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen",
@@ -14557,9 +14557,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugStornieren (src/modules/kraftstoff/repository.js:2822)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugStornieren (src/modules/kraftstoff/repository.js:2828)",
    "tor": "kraftstoffRepository.lohnabzugStornieren",
-   "torOrt": "src/modules/kraftstoff/repository.js:2822",
+   "torOrt": "src/modules/kraftstoff/repository.js:2828",
    "eingabe": {
     "id": "{Lohnabzug de Camille Perrin (m03), VT2609-B01 Frankfurt, 50 €, proposé le 28.11}",
     "grund": "LAUF 4, essai : reprise d'une retenue de novembre après la clôture",
@@ -14588,7 +14588,7 @@
      "porte": "kraftstoffRepository.lohnabzugStornieren",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1982",
+     "zeile": "src/modules/kraftstoff/repository.js:1988",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen",
@@ -14626,9 +14626,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.pruefungWiederOeffnen (src/modules/kraftstoff/repository.js:2825)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.pruefungWiederOeffnen (src/modules/kraftstoff/repository.js:2831)",
    "tor": "kraftstoffRepository.pruefungWiederOeffnen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2825",
+   "torOrt": "src/modules/kraftstoff/repository.js:2831",
    "eingabe": {
     "belegId": "{belegId}",
     "grund": "LAUF 4, essai : réouverture d'une Prüfung de novembre après la clôture",
@@ -14657,7 +14657,7 @@
      "porte": "kraftstoffRepository.pruefungWiederOeffnen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2051",
+     "zeile": "src/modules/kraftstoff/repository.js:2057",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen",
@@ -14695,9 +14695,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.rueckzahlungWiederOeffnen (src/modules/kraftstoff/repository.js:2828)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.rueckzahlungWiederOeffnen (src/modules/kraftstoff/repository.js:2834)",
    "tor": "kraftstoffRepository.rueckzahlungWiederOeffnen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2828",
+   "torOrt": "src/modules/kraftstoff/repository.js:2834",
    "eingabe": {
     "id": "{rueckzahlungId}",
     "grund": "LAUF 4, essai : réouverture d'une quittance de novembre après la clôture",
@@ -14726,7 +14726,7 @@
      "porte": "kraftstoffRepository.rueckzahlungWiederOeffnen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2210",
+     "zeile": "src/modules/kraftstoff/repository.js:2216",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen",
@@ -14764,9 +14764,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegDirektLoeschen (src/modules/kraftstoff/repository.js:2629)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegDirektLoeschen (src/modules/kraftstoff/repository.js:2635)",
    "tor": "kraftstoffRepository.tankbelegDirektLoeschen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2629",
+   "torOrt": "src/modules/kraftstoff/repository.js:2635",
    "eingabe": {
     "belegId": "<id d'un Tankbeleg DIRECT, non supprime, von = 27.11>",
     "grund": "LAUF 4, essai : retrait tente apres la cloture de novembre",
@@ -18578,9 +18578,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.anfrageWiederOeffnen (src/modules/kraftstoff/repository.js:2820)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.anfrageWiederOeffnen (src/modules/kraftstoff/repository.js:2826)",
    "tor": "kraftstoffRepository.anfrageWiederOeffnen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2820",
+   "torOrt": "src/modules/kraftstoff/repository.js:2826",
    "eingabe": {
     "anfrageId": "{anfrageId}",
     "grund": "LAUF 4, essai : réouverture d'une demande de novembre après la clôture",
@@ -18609,7 +18609,7 @@
      "porte": "kraftstoffRepository.anfrageWiederOeffnen",
      "kontrolle": "CLOSED MONTH",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1589",
+     "zeile": "src/modules/kraftstoff/repository.js:1595",
      "erwartung": "après la clôture de novembre, une écriture datée de novembre est refusée",
      "ergebnis": "refus",
      "motif": "Monat {monat} ist abgeschlossen — zuerst den Monat wieder öffnen",
@@ -18647,9 +18647,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegWiederherstellen (src/modules/kraftstoff/repository.js:2634)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegWiederherstellen (src/modules/kraftstoff/repository.js:2640)",
    "tor": "kraftstoffRepository.tankbelegWiederherstellen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2634",
+   "torOrt": "src/modules/kraftstoff/repository.js:2640",
    "eingabe": {
     "belegId": "{belegId}",
     "grund": "LAUF 4, essai : retour d'une pièce de novembre après la clôture",
@@ -19843,9 +19843,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tuevAbweisen (src/modules/kraftstoff/repository.js:2601)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tuevAbweisen (src/modules/kraftstoff/repository.js:2607)",
    "tor": "kraftstoffRepository.tuevAbweisen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2601",
+   "torOrt": "src/modules/kraftstoff/repository.js:2607",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-04",
     "name": "Piotr Zieliński",
@@ -19873,7 +19873,7 @@
      "porte": "kraftstoffRepository.tuevAbweisen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2857",
+     "zeile": "src/modules/kraftstoff/repository.js:2863",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -19923,9 +19923,9 @@
     "konto": "p-vt2609-m13"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tuevAbweisen (src/modules/kraftstoff/repository.js:2601)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tuevAbweisen (src/modules/kraftstoff/repository.js:2607)",
    "tor": "notificationsRepository.sende",
-   "torOrt": "src/modules/kraftstoff/repository.js:2601",
+   "torOrt": "src/modules/kraftstoff/repository.js:2607",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-04",
     "name": "Piotr Zieliński",

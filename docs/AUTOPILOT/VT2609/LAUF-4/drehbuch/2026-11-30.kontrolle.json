@@ -2879,9 +2879,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegDirektAnlegen (src/modules/kraftstoff/repository.js:2628)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegDirektAnlegen (src/modules/kraftstoff/repository.js:2634)",
    "tor": "kraftstoffRepository.tankbelegDirektAnlegen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2628",
+   "torOrt": "src/modules/kraftstoff/repository.js:2634",
    "eingabe": {
     "dateiId": "{dateiId}",
     "belegBetrag": 12.34,
@@ -2944,7 +2944,7 @@
      "porte": "kraftstoffRepository.tankbelegDirektAnlegen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2857",
+     "zeile": "src/modules/kraftstoff/repository.js:2863",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -3033,9 +3033,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegDirektAnlegen (src/modules/kraftstoff/repository.js:2628)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegDirektAnlegen (src/modules/kraftstoff/repository.js:2634)",
    "tor": "kraftstoffRepository.tankbelegDirektAnlegen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2628",
+   "torOrt": "src/modules/kraftstoff/repository.js:2634",
    "eingabe": {
     "dateiId": "{dateiId}",
     "belegBetrag": 12.34,
@@ -3073,7 +3073,7 @@
      "porte": "kraftstoffRepository.tankbelegDirektAnlegen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2857",
+     "zeile": "src/modules/kraftstoff/repository.js:2863",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -3123,9 +3123,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegDirektAnlegen (src/modules/kraftstoff/repository.js:2628)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegDirektAnlegen (src/modules/kraftstoff/repository.js:2634)",
    "tor": "kraftstoffRepository.tankbelegDirektAnlegen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2628",
+   "torOrt": "src/modules/kraftstoff/repository.js:2634",
    "eingabe": {
     "dateiId": "{dateiId2}",
     "belegBetrag": 20,
@@ -3220,9 +3220,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.verbrauchRegelnSpeichern (src/modules/kraftstoff/repository.js:2834)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.verbrauchRegelnSpeichern (src/modules/kraftstoff/repository.js:2840)",
    "tor": "kraftstoffRepository.verbrauchRegelnSpeichern",
-   "torOrt": "src/modules/kraftstoff/repository.js:2834",
+   "torOrt": "src/modules/kraftstoff/repository.js:2840",
    "eingabe": {
     "schwelleProzent": 10,
     "akteur": "Hakan Öz",
@@ -3279,7 +3279,7 @@
      "porte": "kraftstoffRepository.verbrauchRegelnSpeichern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2857",
+     "zeile": "src/modules/kraftstoff/repository.js:2863",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -3287,7 +3287,7 @@
      "porte": "kraftstoffRepository.verbrauchRegelnSpeichern",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1113",
+     "zeile": "src/modules/kraftstoff/repository.js:1119",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -3297,7 +3297,7 @@
      "porte": "kraftstoffRepository.verbrauchRegelnSpeichern",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1123",
+     "zeile": "src/modules/kraftstoff/repository.js:1129",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "verbrauch_schwelle_gespeichert",
@@ -3367,9 +3367,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.verbrauchRegelnSpeichern (src/modules/kraftstoff/repository.js:2834)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.verbrauchRegelnSpeichern (src/modules/kraftstoff/repository.js:2840)",
    "tor": "kraftstoffRepository.verbrauchRegelnSpeichern",
-   "torOrt": "src/modules/kraftstoff/repository.js:2834",
+   "torOrt": "src/modules/kraftstoff/repository.js:2840",
    "eingabe": {
     "schwelleProzent": 10,
     "akteur": "Qualitätsmanagement",
@@ -3405,7 +3405,7 @@
      "porte": "kraftstoffRepository.verbrauchRegelnSpeichern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2857",
+     "zeile": "src/modules/kraftstoff/repository.js:2863",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -3455,9 +3455,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.verbrauchRegelnSpeichern (src/modules/kraftstoff/repository.js:2834)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.verbrauchRegelnSpeichern (src/modules/kraftstoff/repository.js:2840)",
    "tor": "kraftstoffRepository.verbrauchRegelnSpeichern",
-   "torOrt": "src/modules/kraftstoff/repository.js:2834",
+   "torOrt": "src/modules/kraftstoff/repository.js:2840",
    "eingabe": {
     "schwelleProzent": 15,
     "akteur": "Bettina Rau",
@@ -3474,7 +3474,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:1122"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:1128"
      },
      {
       "was": "état final",
@@ -3504,14 +3504,14 @@
      "porte": "kraftstoffRepository.verbrauchRegelnSpeichern",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1122",
+     "zeile": "src/modules/kraftstoff/repository.js:1128",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:fuelreq",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:1122"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:1128"
      },
      "endzustand": "le seuil vaut 15 : la seconde écriture, rejouée sur l'état frais après la collision, remplace le 10 du premier onglet, les deux lignes verbrauch_schwelle_gespeichert se lisent au Verlauf (20 % vers 10 %, puis 10 % vers 15 %)"
     }
@@ -3550,9 +3550,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.wegToleranzSpeichern (src/modules/kraftstoff/repository.js:2837)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.wegToleranzSpeichern (src/modules/kraftstoff/repository.js:2843)",
    "tor": "kraftstoffRepository.wegToleranzSpeichern",
-   "torOrt": "src/modules/kraftstoff/repository.js:2837",
+   "torOrt": "src/modules/kraftstoff/repository.js:2843",
    "eingabe": {
     "wegToleranzProzent": 7,
     "akteur": "Hakan Öz",
@@ -3609,7 +3609,7 @@
      "porte": "kraftstoffRepository.wegToleranzSpeichern",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2857",
+     "zeile": "src/modules/kraftstoff/repository.js:2863",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -3617,7 +3617,7 @@
      "porte": "kraftstoffRepository.wegToleranzSpeichern",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1150",
+     "zeile": "src/modules/kraftstoff/repository.js:1156",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -3627,7 +3627,7 @@
      "porte": "kraftstoffRepository.wegToleranzSpeichern",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1157",
+     "zeile": "src/modules/kraftstoff/repository.js:1163",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "weg_toleranz_gespeichert",
@@ -3691,9 +3691,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.wegToleranzSpeichern (src/modules/kraftstoff/repository.js:2837)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.wegToleranzSpeichern (src/modules/kraftstoff/repository.js:2843)",
    "tor": "kraftstoffRepository.wegToleranzSpeichern",
-   "torOrt": "src/modules/kraftstoff/repository.js:2837",
+   "torOrt": "src/modules/kraftstoff/repository.js:2843",
    "eingabe": {
     "wegToleranzProzent": 7,
     "akteur": "Qualitätsmanagement",
@@ -3729,7 +3729,7 @@
      "porte": "kraftstoffRepository.wegToleranzSpeichern",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2857",
+     "zeile": "src/modules/kraftstoff/repository.js:2863",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -3773,9 +3773,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.wegToleranzSpeichern (src/modules/kraftstoff/repository.js:2837)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.wegToleranzSpeichern (src/modules/kraftstoff/repository.js:2843)",
    "tor": "kraftstoffRepository.wegToleranzSpeichern",
-   "torOrt": "src/modules/kraftstoff/repository.js:2837",
+   "torOrt": "src/modules/kraftstoff/repository.js:2843",
    "eingabe": {
     "wegToleranzProzent": 12,
     "akteur": "Bettina Rau",
@@ -3792,7 +3792,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:1156"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:1162"
      },
      {
       "was": "état final",
@@ -3822,14 +3822,14 @@
      "porte": "kraftstoffRepository.wegToleranzSpeichern",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1156",
+     "zeile": "src/modules/kraftstoff/repository.js:1162",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:fuelreq",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:1156"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:1162"
      },
      "endzustand": "la tolérance vaut 12 % : la seconde écriture, rejouée sur l'état frais après la collision, remplace le 7 % du premier onglet ; le seuil d'alerte survit aux deux (`...alt`) et les deux lignes weg_toleranz_gespeichert se lisent au Verlauf (5 % (Standard) vers 7 %, puis 7 % vers 12 %)"
     }
@@ -23133,9 +23133,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugAblehnen (src/modules/kraftstoff/repository.js:2815)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugAblehnen (src/modules/kraftstoff/repository.js:2821)",
    "tor": "kraftstoffRepository.lohnabzugAblehnen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2815",
+   "torOrt": "src/modules/kraftstoff/repository.js:2821",
    "eingabe": {
     "id": "{Lohnabzug de Lukas Brandt (m05), VT2609-B01 Frankfurt, 25 €, proposé le 30.11}",
     "grund": "LAUF 4, essai : l'écart est déjà expliqué, pas de retenue",
@@ -23170,7 +23170,7 @@
      "porte": "kraftstoffRepository.lohnabzugAblehnen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2857",
+     "zeile": "src/modules/kraftstoff/repository.js:2863",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohnabzüge“ nicht schreiben",
@@ -23218,9 +23218,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugBestaetigen (src/modules/kraftstoff/repository.js:2811)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugBestaetigen (src/modules/kraftstoff/repository.js:2817)",
    "tor": "kraftstoffRepository.lohnabzugBestaetigen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2811",
+   "torOrt": "src/modules/kraftstoff/repository.js:2817",
    "eingabe": {
     "id": "{Lohnabzug de Camille Perrin (m03), VT2609-B01 Frankfurt, 50 €, proposé le 28.11}",
     "bearbeiter": "Lohnbuchhaltung",
@@ -23254,7 +23254,7 @@
      "porte": "kraftstoffRepository.lohnabzugBestaetigen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2857",
+     "zeile": "src/modules/kraftstoff/repository.js:2863",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohnabzüge“ nicht schreiben",
@@ -23302,9 +23302,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugStornieren (src/modules/kraftstoff/repository.js:2822)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugStornieren (src/modules/kraftstoff/repository.js:2828)",
    "tor": "kraftstoffRepository.lohnabzugStornieren",
-   "torOrt": "src/modules/kraftstoff/repository.js:2822",
+   "torOrt": "src/modules/kraftstoff/repository.js:2828",
    "eingabe": {
     "id": "{Lohnabzug de Camille Perrin (m03), VT2609-B01 Frankfurt, 50 €, proposé le 28.11}",
     "grund": "LAUF 4, essai : retenue posée sur la mauvaise ligne",
@@ -23341,7 +23341,7 @@
      "porte": "kraftstoffRepository.lohnabzugStornieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2857",
+     "zeile": "src/modules/kraftstoff/repository.js:2863",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohnabzüge“ nicht schreiben",
@@ -28481,9 +28481,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugAblehnen (src/modules/kraftstoff/repository.js:2815)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugAblehnen (src/modules/kraftstoff/repository.js:2821)",
    "tor": "kraftstoffRepository.lohnabzugAblehnen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2815",
+   "torOrt": "src/modules/kraftstoff/repository.js:2821",
    "eingabe": {
     "id": "{Lohnabzug de Lukas Brandt (m05), VT2609-B01 Frankfurt, 25 €, proposé le 30.11}",
     "grund": "",
@@ -28545,9 +28545,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugAblehnen (src/modules/kraftstoff/repository.js:2815)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugAblehnen (src/modules/kraftstoff/repository.js:2821)",
    "tor": "kraftstoffRepository.lohnabzugAblehnen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2815",
+   "torOrt": "src/modules/kraftstoff/repository.js:2821",
    "eingabe": {
     "id": "{Lohnabzug de Lukas Brandt (m05), VT2609-B01 Frankfurt, 25 €, proposé le 30.11}",
     "grund": "LAUF 4, essai : l'écart est déjà expliqué, pas de retenue",
@@ -28582,7 +28582,7 @@
      "porte": "kraftstoffRepository.lohnabzugAblehnen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2857",
+     "zeile": "src/modules/kraftstoff/repository.js:2863",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohnabzüge“ nicht schreiben",
@@ -28632,9 +28632,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugAblehnen (src/modules/kraftstoff/repository.js:2815)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugAblehnen (src/modules/kraftstoff/repository.js:2821)",
    "tor": "kraftstoffRepository.lohnabzugAblehnen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2815",
+   "torOrt": "src/modules/kraftstoff/repository.js:2821",
    "eingabe": {
     "id": "{Lohnabzug de Lukas Brandt (m05), VT2609-B01 Frankfurt, 25 €, proposé le 30.11}",
     "grund": "second onglet, même refus",
@@ -28652,7 +28652,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:1928"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:1934"
      },
      {
       "was": "état final",
@@ -28682,7 +28682,7 @@
      "porte": "kraftstoffRepository.lohnabzugAblehnen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1928",
+     "zeile": "src/modules/kraftstoff/repository.js:1934",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Lohnabzug bereits bearbeitet",
@@ -28691,7 +28691,7 @@
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:fuelreq",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:1928"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:1934"
      },
      "endzustand": "la retenue est abgelehnt une seule fois, avec l'abgelehntGrund du premier onglet ; la seconde écriture, rejouée sur l'état frais après la collision, voit le statut abgelehnt"
     }
@@ -28730,9 +28730,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugStornieren (src/modules/kraftstoff/repository.js:2822)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugStornieren (src/modules/kraftstoff/repository.js:2828)",
    "tor": "kraftstoffRepository.lohnabzugStornieren",
-   "torOrt": "src/modules/kraftstoff/repository.js:2822",
+   "torOrt": "src/modules/kraftstoff/repository.js:2828",
    "eingabe": {
     "id": "{Lohnabzug de Camille Perrin (m03), VT2609-B01 Frankfurt, 50 €, proposé le 28.11}",
     "grund": "",
@@ -28769,7 +28769,7 @@
      "porte": "kraftstoffRepository.lohnabzugStornieren",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1976",
+     "zeile": "src/modules/kraftstoff/repository.js:1982",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Grund ist Pflicht",
@@ -28807,9 +28807,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugStornieren (src/modules/kraftstoff/repository.js:2822)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugStornieren (src/modules/kraftstoff/repository.js:2828)",
    "tor": "kraftstoffRepository.lohnabzugStornieren",
-   "torOrt": "src/modules/kraftstoff/repository.js:2822",
+   "torOrt": "src/modules/kraftstoff/repository.js:2828",
    "eingabe": {
     "id": "{Lohnabzug de Camille Perrin (m03), VT2609-B01 Frankfurt, 50 €, proposé le 28.11}",
     "grund": "LAUF 4, essai : retenue posée sur la mauvaise ligne",
@@ -28846,7 +28846,7 @@
      "porte": "kraftstoffRepository.lohnabzugStornieren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2857",
+     "zeile": "src/modules/kraftstoff/repository.js:2863",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohnabzüge“ nicht schreiben",
@@ -28896,9 +28896,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugStornieren (src/modules/kraftstoff/repository.js:2822)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.lohnabzugStornieren (src/modules/kraftstoff/repository.js:2828)",
    "tor": "kraftstoffRepository.lohnabzugStornieren",
-   "torOrt": "src/modules/kraftstoff/repository.js:2822",
+   "torOrt": "src/modules/kraftstoff/repository.js:2828",
    "eingabe": {
     "id": "{Lohnabzug de Camille Perrin (m03), VT2609-B01 Frankfurt, 50 €, proposé le 28.11}",
     "grund": "second onglet, même reprise",
@@ -28918,7 +28918,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:fuelreq",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:1990"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:1996"
      },
      {
       "was": "état final",
@@ -28948,7 +28948,7 @@
      "porte": "kraftstoffRepository.lohnabzugStornieren",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:1990",
+     "zeile": "src/modules/kraftstoff/repository.js:1996",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "Nur ein bestätigter Lohnabzug wird storniert (Status {status})",
@@ -28957,7 +28957,7 @@
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:fuelreq",
-      "clefQuelle": "src/modules/kraftstoff/repository.js:1990"
+      "clefQuelle": "src/modules/kraftstoff/repository.js:1996"
      },
      "endzustand": "la retenue est reprise par une seule contre-écriture ; la seconde écriture, rejouée sur l'état frais après la collision, voit le statut storniert"
     }
@@ -28996,9 +28996,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegDirektLoeschen (src/modules/kraftstoff/repository.js:2629)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegDirektLoeschen (src/modules/kraftstoff/repository.js:2635)",
    "tor": "kraftstoffRepository.tankbelegDirektLoeschen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2629",
+   "torOrt": "src/modules/kraftstoff/repository.js:2635",
    "eingabe": {
     "belegId": "{belegId}",
     "akteur": "Hakan Öz",
@@ -29071,9 +29071,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegDirektLoeschen (src/modules/kraftstoff/repository.js:2629)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegDirektLoeschen (src/modules/kraftstoff/repository.js:2635)",
    "tor": "kraftstoffRepository.tankbelegDirektLoeschen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2629",
+   "torOrt": "src/modules/kraftstoff/repository.js:2635",
    "eingabe": {
     "belegId": "{belegId}",
     "akteur": "Hakan Öz",
@@ -29133,7 +29133,7 @@
      "porte": "kraftstoffRepository.tankbelegDirektLoeschen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2857",
+     "zeile": "src/modules/kraftstoff/repository.js:2863",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -29226,9 +29226,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegDirektLoeschen (src/modules/kraftstoff/repository.js:2629)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegDirektLoeschen (src/modules/kraftstoff/repository.js:2635)",
    "tor": "kraftstoffRepository.tankbelegDirektLoeschen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2629",
+   "torOrt": "src/modules/kraftstoff/repository.js:2635",
    "eingabe": {
     "belegId": "{belegId}",
     "akteur": "Jonas Reuter",
@@ -29263,7 +29263,7 @@
      "porte": "kraftstoffRepository.tankbelegDirektLoeschen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2857",
+     "zeile": "src/modules/kraftstoff/repository.js:2863",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Dateien & Postfach“ nicht schreiben",
@@ -29313,9 +29313,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegDirektLoeschen (src/modules/kraftstoff/repository.js:2629)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegDirektLoeschen (src/modules/kraftstoff/repository.js:2635)",
    "tor": "kraftstoffRepository.tankbelegDirektLoeschen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2629",
+   "torOrt": "src/modules/kraftstoff/repository.js:2635",
    "eingabe": {
     "belegId": "{belegId}",
     "akteur": "Bettina Rau",
@@ -34589,9 +34589,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegWiederherstellen (src/modules/kraftstoff/repository.js:2634)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegWiederherstellen (src/modules/kraftstoff/repository.js:2640)",
    "tor": "kraftstoffRepository.tankbelegWiederherstellen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2634",
+   "torOrt": "src/modules/kraftstoff/repository.js:2640",
    "eingabe": {
     "belegId": "{belegId}",
     "grund": "",
@@ -34658,9 +34658,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegWiederherstellen (src/modules/kraftstoff/repository.js:2634)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegWiederherstellen (src/modules/kraftstoff/repository.js:2640)",
    "tor": "kraftstoffRepository.tankbelegWiederherstellen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2634",
+   "torOrt": "src/modules/kraftstoff/repository.js:2640",
    "eingabe": {
     "belegId": "{belegId}",
     "grund": "LAUF 4, essai : le ticket n'était pas un doublon",
@@ -34713,7 +34713,7 @@
      "porte": "kraftstoffRepository.tankbelegWiederherstellen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2857",
+     "zeile": "src/modules/kraftstoff/repository.js:2863",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -34803,9 +34803,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegWiederherstellen (src/modules/kraftstoff/repository.js:2634)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegWiederherstellen (src/modules/kraftstoff/repository.js:2640)",
    "tor": "kraftstoffRepository.tankbelegWiederherstellen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2634",
+   "torOrt": "src/modules/kraftstoff/repository.js:2640",
    "eingabe": {
     "belegId": "{belegId}",
     "grund": "LAUF 4, essai : le ticket n'était pas un doublon",
@@ -34834,7 +34834,7 @@
      "porte": "kraftstoffRepository.tankbelegWiederherstellen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/kraftstoff/repository.js:2857",
+     "zeile": "src/modules/kraftstoff/repository.js:2863",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Kraftstoff“ nicht schreiben",
@@ -34884,9 +34884,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegWiederherstellen (src/modules/kraftstoff/repository.js:2634)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegWiederherstellen (src/modules/kraftstoff/repository.js:2640)",
    "tor": "kraftstoffRepository.tankbelegWiederherstellen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2634",
+   "torOrt": "src/modules/kraftstoff/repository.js:2640",
    "eingabe": {
     "belegId": "{belegId}",
     "grund": "second onglet, même retour",
@@ -35957,9 +35957,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.verbrauchRegelnSpeichern (src/modules/kraftstoff/repository.js:2834)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.verbrauchRegelnSpeichern (src/modules/kraftstoff/repository.js:2840)",
    "tor": "kraftstoffRepository.verbrauchRegelnSpeichern",
-   "torOrt": "src/modules/kraftstoff/repository.js:2834",
+   "torOrt": "src/modules/kraftstoff/repository.js:2840",
    "eingabe": {
     "schwelleProzent": 10,
     "akteur": "Hakan Öz",
@@ -36044,9 +36044,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.wegToleranzSpeichern (src/modules/kraftstoff/repository.js:2837)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.wegToleranzSpeichern (src/modules/kraftstoff/repository.js:2843)",
    "tor": "kraftstoffRepository.wegToleranzSpeichern",
-   "torOrt": "src/modules/kraftstoff/repository.js:2837",
+   "torOrt": "src/modules/kraftstoff/repository.js:2843",
    "eingabe": {
     "wegToleranzProzent": 7,
     "akteur": "Hakan Öz",
@@ -37078,9 +37078,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegDirektLoeschen (src/modules/kraftstoff/repository.js:2629)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegDirektLoeschen (src/modules/kraftstoff/repository.js:2635)",
    "tor": "kraftstoffRepository.tankbelegDirektLoeschen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2629",
+   "torOrt": "src/modules/kraftstoff/repository.js:2635",
    "eingabe": {
     "belegId": "{belegId}",
     "akteur": "Hakan Öz",
@@ -37241,9 +37241,9 @@
     "konto": "p-rolle-kraftstoff"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegWiederherstellen (src/modules/kraftstoff/repository.js:2634)",
+   "herkunft": "src/diagnose/gate-sweep.json#kraftstoffRepository.tankbelegWiederherstellen (src/modules/kraftstoff/repository.js:2640)",
    "tor": "kraftstoffRepository.tankbelegWiederherstellen",
-   "torOrt": "src/modules/kraftstoff/repository.js:2634",
+   "torOrt": "src/modules/kraftstoff/repository.js:2640",
    "eingabe": {
     "belegId": "{belegId}",
     "grund": "LAUF 4, essai : le ticket n'était pas un doublon",
