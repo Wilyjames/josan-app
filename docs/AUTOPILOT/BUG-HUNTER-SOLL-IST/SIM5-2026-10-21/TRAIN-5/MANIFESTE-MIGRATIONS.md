@@ -785,6 +785,58 @@ le comparateur qui a tort.* Il suffit de demander la date à `git log -1 -- <la 
 publier un périmé. Les trois tables justes portaient `09aa18e9f` ; les deux fausses portaient
 le 15 octobre. **La question se répondait par git, pas par un balayage.**
 
+### 5.2 sexies LE BALAYAGE COMPLET, demandé par Wilfrid — DIX fichiers, pas cinq
+
+**Mot de Wilfrid, 24.10 : « stp verifie toutes les table de l app…l app est au train 8 deja ».**
+Balayé sur la tête EN LIGNE `31b1c260d` : tous les fichiers de `docs/AUTOPILOT/VT2609/LAUF-4/`
+et de `src/diagnose/` qui portent un pointeur **`ancre@fichier:ligne`** — la seule forme
+vérifiable mécaniquement, puisqu'elle dit ce qu'on doit trouver à la ligne. Chaque pointeur
+résolu contre la source du MÊME arbre, les deux formes de déclaration (`data-anker=`,
+`data-testid=`) acceptées.
+
+**Dix fichiers en portent, et la date de leur dernier commit les coupe en deux, net :**
+
+| fichier | dernier commit | pointeurs | justes | **périmés** |
+|---|---|---|---|---|
+| `ANKER-LECTEUR-V3-TABLE.json` | `09aa18e9f` **24.10** | 899 | 899 | **0** |
+| `ANKER-LECTEUR-K7-TABLE.json` | `09aa18e9f` **24.10** | 898 | 898 | **0** |
+| `ANKER-LECTEUR-KONTROLLE-TABLE.json` | `09aa18e9f` **24.10** | 824 | 824 | **0** |
+| `ANKER-LECTEUR-K7-PREUVES.json` | `4d2901095` 14.10 | 707 | 251 | **456** |
+| `ANKER-LECTEUR-V3-PREUVES.json` | `e267b33e7` 14.10 | 707 | 251 | **456** |
+| `ANKER-LECTEUR-DECKUNG-PREUVES.json` | `5f8654216` 15.10 | 680 | 237 | **443** |
+| `ANKER-LECTEUR-KONTROLLE-PREUVES.json` | `55b015c71` 14.10 | 647 | 222 | **425** |
+| `ANKER-LECTEUR-DECKUNG-TABLE.json` | `5f8654216` 15.10 | 392 | 97 | **295** |
+| `ANKER-LECTEUR-REGRESSION-PREUVES.json` | `5f8654216` 15.10 | 90 | 0 | **90** |
+| `ANKER-LECTEUR-REGRESSION-TABLE.json` | `5f8654216` 15.10 | 2 | 0 | **2** |
+| **TOTAL** | | **5 846** | **3 679** | **2 167** |
+
+**Le verdict se lit sur une seule colonne, celle des dates :**
+
+- **les TROIS fichiers que la fonte du train 8 a réécrits : 2 621 pointeurs, ZÉRO périmé.**
+  Ce que la chaîne régénère est exact, dans l'arbre que l'app sert.
+- **les SEPT gelés depuis le 14–15 octobre : 3 225 pointeurs, 2 167 périmés — soit 67 %.**
+
+⚠ **Et mon « 297 » du §5.2 quinquies était encore incomplet** : je n'avais regardé que les
+fichiers `…-TABLE`. Les quatre `…-PREUVES` en portent 1 870 de plus, et je ne les avais jamais
+ouverts. **Le 2 168 que la session du lot PDF avait avancé était donc JUSTE** — à une unité de
+mon 2 167. Elle avait raison depuis le début sur le total ; elle avait tort seulement en
+l'imputant à la production. **Troisième fois que mon périmètre de mesure est trop étroit sur le
+même objet : 3 tables, puis 5, puis 10.**
+
+⚠ **Ils ne sont pas abandonnés par décision** : `leser-anker.mjs`, `register-spalten.mjs`,
+`pruefer.mjs` et sept autres scripts de la chaîne les nomment. Ce ne sont donc pas des reliques
+qu'on aurait choisi de figer — **c'est la chaîne qui a cessé de les réécrire**, alors que les
+trois `…-TABLE` le sont à chaque fonte. Les étapes [8] à [11] écrivent les `TABLE` et pas les
+`PREUVES` ; pourquoi, je ne l'établis pas.
+
+→ **Verdict, et il est inchangé pour la pose :** ces sept fichiers sont **identiques dans tous
+les arbres** (base, train 5, tête en ligne), donc ils ne conflictent à aucune fonte et aucune
+pose ne les a dégradés. **Rien à faire pendant une fonte.** Mais c'est désormais la dette la
+mieux mesurée du dossier, et elle ne se refermera pas d'elle-même : soit la chaîne reprend
+l'écriture de ces sept-là (et les 2 167 tombent comme sont tombés les pointeurs du train 5),
+soit on les archive avec leur date du 14–15 octobre pour qu'aucun lecteur ne les prenne pour
+l'état du jour. **Décision de la maison, et elle se prend sur ce tableau.**
+
 ---
 
 ## 6. LA RÈGLE GÉNÉRALE, ET CE QUE CHAQUE FONTE DOIT EMPORTER
@@ -1300,15 +1352,67 @@ Mesuré par moi au **staging** :
 prouve que l'effet est déjà en place.** Il ne reste donc aucun vrai manque au staging. Le
 train 6 n'a ajouté aucune migration non plus (`git diff 3eaf3c4c9 b07cbee53 -- supabase/migrations` : vide).
 
-### 9.4 ⚠ CE QUI N'EST PAS FAIT, ET QUI RESTE À FAIRE
+### 9.4 bis ✅ A3 ET A5 SONT JOUÉES AU STAGING, LES DEUX VERTES — §9.4 FERMÉ pour le staging
 
-**A3 et A5, les deux gestes d'écran, ne sont pas joués** — la session de pose le dit sans le
-maquiller, et elle a raison de ne pas le maquiller : il était 02 h 25 et ces gestes demandent
-des sessions `lnb` et `einsatzleiter`. **Les droits sont posés et mesurés dans les deux bases ;
-ce qui manque est la preuve que l'écran s'en sert.**
+Joué par la session de pose le 24.10, rapporté avec son réseau :
 
-C'est la moitié qui compte pour Wilfrid, parce que c'est la seule qui dit que le bouton marche.
-À jouer dès qu'une session `lnb` et une session `einsatzleiter` sont ouvertes :
+**A3 — le LN-Management ÉCRIT le canal Sakra, profil `lnb`. VERTE.** Vue atteinte par
+« Leistungsnachweise », segment « Sakra-Kanal », ancre `lnb-sakra-kanal` rendue, champ actif.
+Réseau de l'envoi : `200 PATCH app_state?key=eq.state%3Asakrakanal&version=eq.21` rendant
+`[{"version":22}]`, plus les deux écritures d'eventlog en 200. Message visible dans le fil,
+champ vide après envoi, **aucun refus à l'écran**.
+→ **La porte REST ne refuse plus au LN-Management d'écrire le canal Sakra.** C'est exactement
+la moitié ① du critère, et rien de plus n'a été exigé : **la moitié ② (la ligne de Verlauf au
+nom de l'acteur) n'a PAS été demandée comme preuve** — elle reste la question séparée et
+antérieure, déjà FAIL au banc (contrôle AUDIT, « vus : Kanal »).
+
+**A5 — l'Einsatzleiter dépose une Massnahme. VERTE.** Le registre étant vide, une Abweichung a
+été créée d'abord (`201 POST app_state?select=version` → version 1, `glocke_senden` rendant
+`{empfaenger 4, geschrieben 1}`), puis la Massnahme : bouton armé une fois les **trois** champs
+remplis (Massnahme, Verantwortlich, Frist), dépôt visible à l'écran, 200 au réseau.
+
+**⭐ ET LA RÉSERVE DE WILFRID TIENT, MESURÉE ET NON SUPPOSÉE.** Gestes offerts à
+l'Einsatzleiter sur le dossier, lus par leurs ancres :
+
+| offert | non armé |
+|---|---|
+| `erfassen`, `sofort`, `massnahme` | `bewerten`, `ursache`, `erklaerung`, **`schliessen`** |
+
+**L'écran ne lui offre NI d'évaluer NI de clore : le QM pointe, il ne décide rien.** C'est le
+Wortlaut du 07.10 (Q4) tenu à l'écran.
+
+**Deux constats non cherchés, qui confirment le train 4 en ligne :** `glocke_senden` rend le
+champ `unveraendert` ajouté par `20261023002000` — une réémission est **absorbée**
+(`{geschrieben 0, unveraendert 1}`) au lieu d'être dupliquée ; et un refus est venu **nommé**,
+`ohne_empfaenger: ["dok-ablauf-ma:cifmx5z:2026-10-09:abgelaufen"]`, pas un `nx-<uuid>` inventé.
+
+**Laissé au staging, dit pour que personne ne le prenne pour une donnée réelle :** une
+Abweichung et sa Massnahme, marquées « SONDE A5 24.10 migration 20261018110000 ». **Rien en
+production : seulement des `select`.**
+
+### 9.4 ⚠ CE QUI RESTE — A5 EN PRODUCTION, et c'est une décision de Wilfrid
+
+**Le staging est fait (§9.4 bis). La PRODUCTION ne l'est pas, et la raison est bonne :**
+la session de pose s'y interdit toute écriture, et **A5 en production écrirait une VRAIE
+Abweichung** dans le registre des Nichtkonformitäten. Elle a donc joué les `select` et s'est
+arrêtée là, en le disant.
+
+**Ce qui est acquis sans ce geste :** les droits sont posés et mesurés dans les deux bases, et
+l'écran de staging prouve que le bouton marche — même build, `index-_1PI6PM4.js`, servi aux deux
+mondes. **Ce qui manque est la seule chose qu'un staging ne peut pas donner : le geste chez le
+vrai utilisateur, sur ses vraies données.**
+
+**C'est une décision de Wilfrid, pas une mesure**, et elle n'est pas symétrique :
+
+| | A3, canal Sakra | A5, Massnahme |
+|---|---|---|
+| ce que le geste écrit en production | un message dans le canal Sakra, visible de tous les porteurs de LN | **une Abweichung et sa Massnahme dans le registre des Nichtkonformitäten** |
+| réversible ? | le message se retire | une ligne de registre qualité, avec responsable et délai |
+| mon avis | jouable, le message pouvant être nommé « sonde » | **à ne PAS jouer sans son mot** |
+
+→ **Question posée à Wilfrid. Tant qu'il n'a pas répondu, rien n'est joué en production.**
+
+*Référence des deux gestes, si le mot vient :*
 
 **MOT DE WILFRID, 24.10 :** « Oui, demande a la session de pose de jouer A3 et A5 des qu une
 session lnb et une session einsatzleiter sont ouvertes. » → **transmis à la session de pose.**
