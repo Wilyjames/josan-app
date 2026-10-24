@@ -481,12 +481,21 @@ export function fahrtKosten({ distanzKm = null, fahrten = 0, regeln = null,
   // « Tankgeld OU coût kilométrique, jamais les deux » : UNE seule de ces
   // deux lignes produit le montant, et la formule dit laquelle.
   const nachKm = stand.regel === "km_satz";
+  // ORDRE DE WILFRID (24.10, suite) : la Weg-Toleranz du Vorschlag s'applique
+  // AUSSI à ce comparatif — la règle Kraftstoff, INJECTÉE à la lecture des
+  // Regeln (unterkunft/repository.js#lesen), jamais stockée ici, jamais un
+  // second chiffre. Absente (ancien appel, test d'hier) : 0, la formule
+  // d'hier. La branche km_satz ne porte pas de Verbrauch : pas de tolérance.
+  const wegToleranz = +P.wegToleranzProzent > 0 ? +P.wegToleranzProzent : 0;
   const betrag = nachKm
     ? rund2(kmGesamt * Number(P.kmSatzEuro))
-    : betragVorschlag(kmGesamt, Number(P.verbrauchL100), Number(P.preisEurL));
+    : betragVorschlag(kmGesamt, Number(P.verbrauchL100), Number(P.preisEurL), wegToleranz);
+  // La formule ne ment pas : ce que le montant contient, elle le dit.
+  const tolText = !nachKm && wegToleranz > 0
+    ? ` × ${String(1 + wegToleranz / 100).replace(".", ",")} (Weg-Toleranz +${String(wegToleranz).replace(".", ",")} %)` : "";
   let formel = nachKm
     ? `${kmGesamt} km × ${euro(P.kmSatzEuro)}/km`
-    : `${kmGesamt} km × ${P.verbrauchL100} l/100 km × ${euro(P.preisEurL)}/l`;
+    : `${kmGesamt} km × ${P.verbrauchL100} l/100 km × ${euro(P.preisEurL)}/l${tolText}`;
   if (betrag == null)
     return { betrag: null, grund: "regel_fehlt", regel: stand.regel, formel: "Regel fehlt",
       annahmen, kmGesamt, fehlt: stand.fehlt };

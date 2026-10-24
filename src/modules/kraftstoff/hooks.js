@@ -24,6 +24,9 @@ import { wochenStatus } from "../bestaetigung/logic.js";
 import { distanzRepository, DISTANZ_QK } from "../einsatzsteuerung/repository.js";
 import { unterkunftRepository, UNTERKUNFT_QK } from "../unterkunft/repository.js";
 import { wochenVerbrauch } from "./verbrauchSchaetzung.js";
+// Ordre du 24.10 : la Weg-Toleranz s'applique aussi à l'estimation — même
+// règle lue (verbrauchRegeln), jamais un second chiffre.
+import { wegToleranzWert } from "./wegToleranz.js";
 
 export const VERBRAUCH_REGELN_QK = ["kraftstoff", "verbrauch-regeln"];
 
@@ -132,14 +135,17 @@ export function useVerbrauchsWochen({ weeks = [], mitarbeiter = [], preisEurL = 
   const ukFertig = ukQ.isSuccess || ukQ.isError;
   const bereit = !!enabled && distQ.isSuccess && regelnQ.isSuccess && fz.gelesen && ukFertig && liste != null;
   const schwelleProzent = regelnQ.data ? regelnQ.data.schwelleProzent : null;
+  // Weg-Toleranz (ordre du 24.10) : `bereit` exige regelnQ.isSuccess, donc la
+  // règle est LUE quand on calcule — jamais un défaut d'écran à sa place.
+  const wegToleranzProzent = regelnQ.data ? wegToleranzWert(regelnQ.data) : 0;
   const wochen = useMemo(() => {
     if (!bereit) return null;
     const unterkuenfte = ukQ.isSuccess && Array.isArray(ukQ.data) ? ukQ.data : null;
     return (weeks || []).filter(Boolean).map((week) => wochenVerbrauch({
       week, mitarbeiter, unterkuenfte, matrix: distQ.data || {}, fahrzeuge: fz.fahrzeuge,
-      preisEurL, anfragen: liste, schwelleProzent,
+      preisEurL, anfragen: liste, schwelleProzent, wegToleranzProzent,
     }));
-  }, [bereit, weeks, mitarbeiter, ukQ.isSuccess, ukQ.data, distQ.data, fz.fahrzeuge, preisEurL, liste, schwelleProzent]);
+  }, [bereit, weeks, mitarbeiter, ukQ.isSuccess, ukQ.data, distQ.data, fz.fahrzeuge, preisEurL, liste, schwelleProzent, wegToleranzProzent]);
   return {
     // BUGS-947 S150-5 : l echec de la lecture du PARC compte comme les autres.
     // Sans lui, `laedt` restait vrai sans fin et l ecran n avait rien a dire.
