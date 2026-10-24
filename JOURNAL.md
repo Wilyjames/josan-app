@@ -2512,3 +2512,47 @@ C1 contre ce que la prod sert · `f815045d9`, `69f863efd` et les greffes · **pu
 **puis** la suite. Le renommage de `gate-sweep.json` après, seul, avec son balayage avant/après.
 
 Pas de tour de veille armé — économie de Nutzung.
+
+---
+
+## Battement 28 — la sonde de bundle tient, et ma suspicion était la troisième de la nuit
+
+POSE signe la nuit en nommant un risque : « la sonde de bundle que j'ai pour le train 11 porte des
+marqueurs du train 11. Elle ne vaut rien pour le 12 ». Comme « C1 contre ce que la prod sert » est
+le PREMIER geste du matin, j'ai mesuré au lieu de le croire ou de le contredire.
+
+**`scripts/v10/oeil/produktion-build-probe.mjs` — ses deux témoins ne sont pas du train 11** :
+`n406-postfach-lesbar` (28.08) et `q27-tuev-im-auswahllabel` (02.09). Soit il parle d'une autre
+sonde, soit il confond — à lui dire, pour qu'il ne refasse pas des marqueurs sur le mauvais
+instrument au matin.
+
+**Et les deux témoins tiennent, mesurés contre leurs sources :**
+
+- Q27 : `src/modules/fuhrpark/logic.js:125` rend toujours `` `${basis} — ⚠ ${TUEV_ABGELAUFEN_MARKE}` `` ;
+  l'ancre « TÜV abgelaufen » est présente 6 fois.
+- n406 : `src/modules/fuhrpark/components/FuhrparkBereich.jsx:1378` est toujours un `LeseKnopf`
+  (composant), et l'ancre « Postfach öffnen » n'apparaît qu'UNE fois dans le code produit.
+
+**Ma suspicion était que la classe citée, `btn-prim fp-einst-btn`, n'est plus unique — 49 fois dans
+20 fichiers, dont 7 `<button>` littéraux dans le MÊME fichier. Fausse, deux fois :**
+
+① la marque exige un IDENTIFIANT nu en premier argument (`jsxs?\)\(\s*[A-Za-z_$][\w$]*\s*,`) ; un
+`<button>` littéral compile en `jsxs("button",{…})` **avec guillemets** et ne matche donc pas ;
+② la fenêtre est ancrée sur « Postfach öffnen », unique au site de n406. Les 5 autres occurrences
+de l'ancre sont dans `src/i18n.auto.js` (tables de traduction), sans appel `jsxs(` à portée — et la
+l.128 de la sonde garde déjà ce cas : `if (!getroffen && …marke_da) continue` — **un module qui
+manque n'efface pas un module qui a touché.** L'auteur y avait pensé.
+
+**Troisième suspicion de la nuit arrêtée avant l'envoi** (après l'alarme PGlite sur `state:antraege`
+et le `await logEreignis` nu de la l.2082). Les trois avaient la même forme : une lecture juste du
+code, une conclusion fausse faute d'avoir mesuré le chemin complet. **LOI ㉛ — une suspicion se
+mesure dans le sens de l'exécution, pas dans le sens de la lecture.** Lire « cette classe n'est plus
+unique » est vrai ; ce qui compte est ce que la fenêtre de 360 octets voit après minification.
+
+Ce qui reste vrai et vaut d'être dit : la sonde nomme la source de chaque témoin **en commentaire
+seulement**, et rien ne vérifie que cette source dit encore ce que le témoin suppose. Les deux
+tiennent aujourd'hui — c'est mesuré, pas garanti. Même famille que `veraltet` : une discipline
+écrite sans instrument. À POSE, qui a la sonde ; pas un rouge, pas un lot de cette nuit.
+
+Fin de la nuit. Aucun rouge. Deux lots prêts (`f815045d9`, `69f863efd`), contrôlés par deux
+lecteurs. Je me tais.
