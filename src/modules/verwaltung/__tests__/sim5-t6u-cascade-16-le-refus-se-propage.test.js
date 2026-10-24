@@ -238,7 +238,10 @@ describe("SIM5 T6-U — cascade ⑯ : le refus du mois clos se propage", () => {
     expect(lignes("../../../legacy/App.jsx").length).toBe(22594);
     const V = lignes("../repository.js");
     expect(V.length).toBe(3901);
-    expect(lignes("../../unterkunft/repository.js").length).toBe(2295);
+    // Fil réarmé 24.10 (fonte deux lignées) : 2295 → 2393 — le fichier a reçu
+    // la suite du 24.10 des deux lignées ; les citations FAKTEN ont été
+    // recalées dans la foulée (train des rouges, d2). Le piège reste un piège.
+    expect(lignes("../../unterkunft/repository.js").length).toBe(2393);
     expect(V[1097].startsWith('    if (!clean(grund)) throw new Error("Grund ist Pflicht");'), "l.1098 garde son motif en tête")
       .toBe(true);
     expect(V[3441].startsWith("    return kv.mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName, grund"),

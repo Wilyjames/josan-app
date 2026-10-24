@@ -146,7 +146,10 @@ describe("n302 SOURCE — les trois écritures de lecture lisent enfin le drapea
 
   it("⑦ ② la cloche du Mitarbeiter reçoit la décision de la règle", () => {
     expect(APP).toMatch(/quittiert=\{maAnsichtLesequittung\(viewAs\)\.quittiert\}/);
-    expect(BELL).toMatch(/quittiert = true/);
+    // RE-VISEE 24.10 : la barriere Postfach (lot postfach-profile) renforce la
+    // regle — le defaut reste true, ET la boite etrangere l'eteint d'office.
+    expect(BELL).toMatch(/quittiert: quittProp = true/);
+    expect(BELL, "en boite etrangere, rien ne se quittance").toMatch(/const quittiert = quittProp && !pf\.fremd/);
     expect(BELL).toMatch(/if \(quittiert && !n\.gelesen_am\) markGelesen\(n\.id\);/);
     expect((BELL.match(/if \(quittiert && !n\.gelesen_am\) markGelesen/g) || []).length).toBe(2);
     expect(BELL).toMatch(/onAlleGelesen=\{quittiert \? markAlleGelesen : null\}/);

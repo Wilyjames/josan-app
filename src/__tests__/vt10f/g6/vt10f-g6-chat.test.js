@@ -77,7 +77,7 @@ describe("② Chat · fil privé — un mot entre deux collègues ne sonne pas a
     const a = t01(), b = t02();
     const konvId = await chatRepository.direktOeffnen({ schichtId: "vt10f-g6", michName: a.name, partnerName: b.name });
     expect(String(konvId)).toMatch(/^d_/);
-    const avant = (await notificationsRepository.meldungenVomTyp([CHAT_NACHRICHT_TYP])).length;
+    const avant = await notificationsRepository.meldungenVomTyp([CHAT_NACHRICHT_TYP]);
     const r = await chatRepository.senden(konvId, {
       text: "VT10F-G6 message privé", vonId: a.id, vonName: a.name,
       sendeSchluessel: "vt10f-g6-prive-1",
@@ -85,8 +85,15 @@ describe("② Chat · fil privé — un mot entre deux collègues ne sonne pas a
     expect(r.leer).toBeFalsy();
     const fil = await chatRepository.nachrichten(konvId);
     expect(fil.some((m) => m.text === "VT10F-G6 message privé")).toBe(true);
-    const apres = (await notificationsRepository.meldungenVomTyp([CHAT_NACHRICHT_TYP])).length;
-    expect(apres).toBe(avant); // §7 : aucune cloche centrale nouvelle
+    const apres = await notificationsRepository.meldungenVomTyp([CHAT_NACHRICHT_TYP]);
+    // RE-VISEE 24.10 (lot gs-notifications ⑩) : le collegue d'en face est
+    // desormais prevenu (an:"ma:<id>") — c'est voulu et mesure. La regle §7
+    // reste entiere : AUCUNE cloche nouvelle vers le bureau (dispo:*).
+    const neues = apres.filter((n) => !avant.some((v) => v && n && v.id === n.id));
+    expect(neues.filter((n) => String(n.an || "").startsWith("dispo:")),
+      "aucune cloche nouvelle au bureau").toEqual([]);
+    expect(neues.some((n) => String(n.an || "") === "ma:" + b.id),
+      "le collegue d'en face est prevenu, lui").toBe(true);
   });
 });
 
