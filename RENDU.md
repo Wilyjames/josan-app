@@ -326,3 +326,155 @@ rejoue le retour deux fois, **aucun vert sur ces 22 ne voudrait dire quoi que ce
 
 *Rendu à la coordination (`session_01NNoQBnnREWbvfsNDpu9baf`) le 24.10 ; posé ici aussi,
 parce que la branche est le canal durable.*
+
+---
+
+# SUITE · LES 4 CORRECTIONS D'INSTRUMENT, POSÉES ET MESURÉES (24.10, soir)
+
+Jeton de `scripts/v10/lauf4/kontrollen.mjs` donné par la coordination. **Rejeu réel**
+des 7 jours qui portent les 22 rouges (`2026-11-26, -27, -28, -29, -30, 12-02, 12-04`),
+chacun depuis son instantané committé, trois fois — une fois par état du correctif.
+Aucune sortie régénérée n'est commise : `*.kontrolle.json`, `BEWEIS-BANC-*`,
+`SCHNAPPSCHUSS-BANC-*`, `VERGLEICH-*` et `JOURS-BANC/*` sont remis à l'état du socle.
+
+## LE GAIN, ET IL EST GRAND — mais il n'était pas dans la colonne RÜCKWEG
+
+`kontrollen.mjs:899` et `:910` écrivaient `zustand: "aucun avis de ce geste"`, une
+phrase que **ni le lecteur (`banc/leser.mjs:1406`) ni le juge (`banc/pruefer.mjs:822`)
+ne connaissent** : le seul mot qu'ils lisent comme une absence est `absent`. La cloche
+était donc fouillée à la recherche d'une ligne portant cet état-là, qui n'existe dans
+aucun lecteur, et la relecture échouait **toujours**.
+
+| mesuré sur les 7 jours, au niveau du GESTE | avant | après |
+|---|---|---|
+| gestes joués | 4 230 | 4 256 |
+| **relectures en échec « aucun avis de ce geste »** | **168** | **0** |
+| gestes FAIL | 1 342 | **1 223** (−119) |
+| gestes PASS | 2 047 | **2 187** (+140) |
+
+Les 22 rouges RÜCKWEG héritaient en partie de ces échecs de relecture : la cellule du
+Rückweg rougissait parce que le GESTE rougissait. C'est la correction qui compte, et
+elle ne se voyait pas dans un relevé qui ne regarde que la colonne RÜCKWEG.
+
+### LE JUMEAU, LAISSÉ EXPRÈS, AVEC SON CHIFFRE
+
+`kontrollen.mjs:923` écrit `zustand: "aucune ligne de ce geste"` pour le lecteur du
+JOURNAL — même cause, même remède, **6 relectures en échec** sur ces 7 jours (mesuré
+avant et après : 6 → 6, puisque je ne l'ai pas touché). Il appartient à la colonne AUDIT
+(groupe ④ du rapport), pas à ce lot ; et la correction de son jumeau a coûté une cellule
+(un `ohneLeser` vidé fait passer un verdict jugé au magasin de NS à FAIL), donc on ne le
+touche pas sans que son propriétaire le mesure. Il est nommé pour qu'il ne se perde pas,
+avec son chiffre pour qu'il n'ait pas à être redécouvert.
+
+## LA COLONNE RÜCKWEG, CELLULE PAR CELLULE (7 jours)
+
+`NICHT_SPIELBAR 209 → 233 · FAIL 12 → 12 · PASS 106 → 101`
+
+**5 cellules de mes 22 quittent le rouge :**
+
+| porte | avant | après |
+|---|---|---|
+| `dokumentregisterZeigerRepository.zeigerSetzen` / `.zeigerSchliessen` (×2) | FAIL `zeiger_geschlossen` | la cellule n'existe plus (l'essai ne se fabrique plus) |
+| `dossierRepository.wiederOeffnen` (`smart/dossierRepository.js:211`) | FAIL `version` | NS — la `version` en dur est retirée de la fiche |
+| `fuhrparkRepository.zuordnungPeriodeSpeichern` (`:1612`) | FAIL « ne remet pas ce que l'écran relit » | NS — l'entrée d'inverse mensongère est retirée |
+| `lnPostfachRepository.prioritaetSetzen` (`ln/postfachRepository.js:451`) | FAIL `prioritaet_unveraendert` | NS |
+
+**7 cellules de mes 22 restent rouges**, et aucune n'a sa cause dans mes fichiers :
+`aktenRepository.setzen`, `bestaetigungRepository.zuruecknehmen`,
+`fahrgemeinschaftRepository.mitarbeiterEntfernt`, `fuhrparkRepository.mitarbeiterEntfernt`,
+`koordinationRepository.entscheidungZuruecknehmen`, `nichtkonformitaetenRepository.bewerten`,
+`unterkunftVertragRepository.aendern`.
+
+**5 cellules DEVIENNENT rouges, et je ne les cache pas.** Elles étaient NON STATUÉES
+derrière un essai qui ne quittait jamais l'état d'avant — donc intestables, pas vertes.
+Maintenant que l'aller joue un vrai aller, elles se mesurent, et elles échouent :
+
+| porte | ce que dit la mesure | d'où elle vient |
+|---|---|---|
+| `fahrgemeinschaftenRepository.statusSetzen` | « ne remet pas ce que l'écran relit : fahrgemeinschaft "Abgelehnt" avant, "Bestätigt" après » | correctif ① |
+| `fahrgemeinschaftenRepository.durchgefuehrtSetzen` | refuse : `Fahrgemeinschaft nicht gefunden.` | correctif ① |
+| `koordinationRepository.entscheidungAblehnen` | `entscheidungVertagen` refuse : `Entscheidung nicht gefunden` | correctif ① |
+| `unterkunftRepository.tagSetzen` | « l'objet à défaire est introuvable » | correctif ① |
+| `notationRepository.bewertungZuruecknehmen` | « ne remet pas l'état d'avant » (était NS, jugé au magasin faute de lecteur) | correctif ② |
+
+La première ressemble à un **vrai défaut produit** (un statut qui ne revient pas). Je ne
+la revendique pas : elle n'est pas de mon périmètre, et c'est **M4** qui classe un FAIL
+du banc. Elles sont NOMMÉES, avec leur motif, pour que personne ne les découvre comme
+une surprise au train suivant.
+
+## DEUX DE MES CORRECTIONS ONT EMPIRÉ LE CHIFFRE : MESURÉES, PUIS RETIRÉES
+
+Les deux relevés sont écrits dans le code (`kontrollen.mjs:956`) pour que personne ne
+les retente en croyant les inventer.
+
+1. **Dériver l'entrée de l'inverse d'un R0 de la fiche de l'aller** (`F(f.hin.tor).eingabe`),
+   faute de recette nommée : **+28 cellules FAIL**, dont **22 qui étaient NON STATUÉES
+   avec la doctrine même de ce banc** (« sans recette d'inverse nommée, le refus juge
+   l'essai, pas la porte », `pruefer.mjs:849`) et **une qui était verte**. Une entrée
+   DÉRIVÉE n'est pas une recette NOMMÉE : l'inverse la refuse pour ce qu'elle est
+   (`Grund ist Pflicht`, `Name ist Pflicht`, un objet que ce monde ne porte pas), et
+   `p.eingabe` suffisant au juge pour accuser, le refus de l'essai devenait un défaut de
+   la porte — exactement la faute que ce lot a diagnostiquée, retournée.
+2. **Ne poser l'inverse que sur une recette nommée** (donc rendre NS tout le reste) :
+   FAIL 12 → 6, mais **PASS 106 → 56**. Cinquante retours que le banc jouait avec
+   l'entrée de l'aller, et qui remettaient réellement l'état, cessaient d'être mesurés.
+   Un vert gagné sur une entrée non nommée reste une mesure ; le jeter pour éviter six
+   rouges est une perte sèche, et « moins de FAIL » n'est pas un progrès quand c'est
+   « moins de mesure ».
+
+## CE QUE LES DEUX ÉCHECS ONT ÉTABLI — et c'est à rendre, pas à contourner
+
+Des **quatre** issues du juge sur une entrée d'inverse NON nommée, **trois sont déjà
+justes** : l'entrée qui ne se construit pas est NON STATUÉE (`pruefer.mjs:803`), le refus
+de l'inverse est NON STATUÉ (`:849`), le retour qui remet l'état est VERT. **La quatrième
+ne l'est pas** : un inverse qui PASSE et ne remet pas l'état est compté **FAIL**
+(`:858` par les lecteurs, `:875` au magasin) alors que ce qui a été joué est l'entrée de
+l'ALLER, pas une recette de retour.
+
+C'est là que vivent `koordinationRepository.entscheidungZuruecknehmen` /
+`.entscheidungSchliessen` et `nichtkonformitaetenRepository.bewerten`. **La ligne est
+dans `banc/pruefer.mjs`, le fichier de M4/K12.** Deux patches qui empirent le chiffre
+valent moins qu'un diagnostic juste rendu au bon propriétaire.
+
+## UNE CAUSE NEUVE, TROUVÉE EN MESURANT (K2, `banc/aufrufer.mjs`)
+
+`unterkunftVertragRepository.aendern` reste rouge après correction, et pas pour la raison
+qu'on croyait : **l'identifiant descriptif du contrat se résout sur le MAUVAIS contrat.**
+Le relevé dit `vertraege[1].betrag : 1000 → 700`, alors que le contrat posé par
+`unterkunftVertragRepository.anlegen` porte **700 €** (fiche `kontrollen.mjs`). Le
+résolveur (`satzWaehlen`/`passt`, `banc/aufrufer.mjs:2815`) ne sait filtrer un Vertrag
+que par son `betrag` — qui change entre les deux jambes par construction — et les champs
+qu'il interroge (`x.name`, `x.bezeichnung`, `x.titel`) n'existent pas sur un contrat, qui
+porte `partner` et `unterkunftId`. Aucune phrase qu'une fiche puisse écrire ne corrige
+cela : il faut un constructeur dans `aufrufer.mjs`, ou que `passt` lise `partner`.
+
+Même famille pour `fuhrparkRepository.zuordnungPeriodeSpeichern` : son inverse est
+`zuordnungPeriodeLoeschen`, et `aufrufer.mjs` n'a **aucun** constructeur pour elle — le
+repli (`listeDerTor`, `:2697`) rendrait le plus long tableau de `uebersicht()`, donc un
+véhicule ou une période selon lequel est le plus long ce jour-là. La recette exacte à
+poser le jour où ce constructeur existe est écrite dans la fiche.
+
+## LA FILE, À JOUR
+
+| propriétaire | ce qui lui revient |
+|---|---|
+| **M4 / K12** | `banc/pruefer.mjs:858` et `:875` : un inverse qui passe sans remettre l'état, sur une entrée NON nommée, se classe NS comme ses trois voisins. Débloque `koordination` ×2 et `nichtkonformitaeten.bewerten`. Plus le classement des **5 cellules nouvellement exposées** ci-dessus. |
+| **K2** | `banc/aufrufer.mjs` : un constructeur pour `fuhrparkRepository.zuordnungPeriodeLoeschen` ; et `passt` (`:2815`) qui lise `partner`/`unterkunftId` pour désigner un Vertrag. Débloque `unterkunftVertrag.aendern` et `fuhrpark.zuordnungPeriodeSpeichern`. Plus le monde : `u310-a`, l'Antrag de `tauschKollegeAntwort`, la Rückgabe de `rueckgabeNeuEntscheiden`, la Schicht due de `bestaetigung` à l'heure du geste. |
+| **K4 (ce lot)** | Posé : `:1120`, `:899`, `:910`, 3 fiches. Reste, et c'est un vrai travail de fiche : écrire `ohne.RÜCKWEG.eingabe` — **la valeur d'avant, mesurée dans le monde du jour** — porte par porte, et une valeur d'ALLER propre à l'essai R2 quand le passage écrit déjà la même. |
+| **D1** | `src/modules/notifications/repository.js:226` : `demo.erinnern` muette au journal là où `kv` (`:765`) et `tables` (`:1248`) tracent. |
+| **Wilfrid** | Tranché le 24.10 par la coordination avec ma recommandation : **non**, une évaluation de non-conformité ne devient pas retirable. Classé. |
+
+## CE QUE CE LOT NE LIVRE PAS
+
+**Pas 22 verts.** Sur les 7 jours mesurés : 5 des 22 quittent le rouge, 7 y restent avec
+leur cause nommée chez un autre propriétaire, 5 autres cellules deviennent rouges parce
+qu'elles sont enfin testables, et le vrai gain est ailleurs — 168 relectures faussement
+en échec ramenées à 0, et 119 gestes FAIL de moins sur 7 jours.
+
+Deux corrections sur quatre ont été retirées après mesure. C'est le prix d'un relevé
+honnête : on ne garde pas un correctif parce qu'on l'a écrit.
+
+*Mesures faites sur le socle `71d168f3`. La production sert `f57c34cf9`
+(`hotfix-uk-jeton-manuell`), qui en diverge à `060506593` ; aucun des 6 fichiers de ce
+hotfix n'est touché par ce lot, et aucun de mes bancs ne les lit. Aucun rejeu n'a buté à
+20 000 ms (jours de 43 à 511 s).*

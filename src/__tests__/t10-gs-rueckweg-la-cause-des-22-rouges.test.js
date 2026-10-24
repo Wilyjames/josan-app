@@ -551,28 +551,53 @@ describe("⑨ notificationsRepository.erinnern — la ligne de journal, mesurée
 });
 
 // ------------------------------------------------------------
-//  ⑩ LA CLOCHE QUE LE BANC NE SAIT PAS LIRE. Deux des trois rouges de la
-//  quatrième sous-cause (`materialRepository.verbrauchsartSetzen`,
-//  `notationRepository.stellungnahmeStatus`) disent : « aucune ne porte
-//  « aucun avis de ce geste » ». Le mot que le banc comprend est `absent`
-//  (leser.mjs:1406, pruefer.mjs:822) ; le générateur en écrit un autre
-//  (kontrollen.mjs:899 et :910). Rien à corriger dans l'app : le relevé
-//  cherche un état qui n'existe dans aucun lecteur.
+//  ⑩ LA CLOCHE QUE LE BANC NE SAIT PAS LIRE — CORRIGÉE LE 24.10.
+//  Deux des trois rouges de la quatrième sous-cause
+//  (`materialRepository.verbrauchsartSetzen`, `notationRepository.
+//  stellungnahmeStatus`) disaient : « aucune ne porte "aucun avis de ce
+//  geste" ». Le mot que le banc comprend comme une absence est `absent`
+//  (leser.mjs:1406, pruefer.mjs:822) ; le générateur en écrivait un autre
+//  (kontrollen.mjs:899 et :910), donc la relecture cherchait un état qui
+//  n'existe dans aucun lecteur et échouait toujours.
+//
+//  MESURÉ APRÈS CORRECTION, sur le rejeu réel des 7 jours qui portent les 22
+//  rouges : relectures en échec sur cette phrase **168 → 0**, gestes FAIL
+//  1 342 → 1 223, gestes PASS 2 047 → 2 187. C'est le gain du lot, et il ne
+//  se voyait pas dans un relevé qui ne regarde que la colonne RÜCKWEG.
+//
+//  LE JUMEAU EST LAISSÉ EXPRÈS, AVEC SON CHIFFRE : `kontrollen.mjs:923` écrit
+//  `zustand: "aucune ligne de ce geste"` pour le lecteur du journal — même
+//  cause, même remède, **6 relectures en échec** sur ces 7 jours. Il appartient
+//  à la colonne AUDIT (groupe ④ du rapport), pas à ce lot, et la correction du
+//  jumeau de la cloche a coûté une cellule (un `ohneLeser` vidé fait passer un
+//  verdict jugé au magasin de NS à FAIL) : on ne le touche donc pas sans que
+//  son propriétaire le mesure. Il est nommé ici pour qu'il ne se perde pas.
 // ------------------------------------------------------------
 describe("⑩ la cloche « aucun avis de ce geste » (kontrollen.mjs:899 et :910)", () => {
-  it("le générateur écrit un état que ni le lecteur ni le juge du banc ne connaissent", () => {
+  it("le générateur écrit désormais le mot que le lecteur et le juge du banc lisent", () => {
     const gen = readFileSync("scripts/v10/lauf4/kontrollen.mjs", "utf8");
     const leser = readFileSync("scripts/v10/lauf4/banc/leser.mjs", "utf8");
     const pruefer = readFileSync("scripts/v10/lauf4/banc/pruefer.mjs", "utf8");
-    // Ce que le générateur pose.
-    const poses = gen.match(/zustand: "aucun avis de ce geste"/g) || [];
-    expect(poses.length).toBe(2);
-    // Ce que le banc sait lire comme une absence.
+    // Plus un seul relevé de cloche ne pose la phrase que personne ne lit.
+    // On compte la forme POSÉE (`anker: "glocke", … zustand:`), pas le mot
+    // dans le commentaire qui explique la correction.
+    const poses = gen.match(/anker: "glocke", [^}]*zustand: "aucun avis de ce geste"/g) || [];
+    expect(poses.length, "un relevé de cloche repose la phrase que le banc ne lit pas").toBe(0);
+    // Et les deux relevés de cloche posent `absent`.
+    expect((gen.match(/schirm: "glocke", anker: "glocke"[^}]*zustand: "absent"/g) || []).length).toBe(2);
+    // Ce que le banc sait lire comme une absence, inchangé.
     expect(leser.includes('l.zustand === "absent"')).toBe(true);
     expect(pruefer.includes('l.zustand !== "absent"')).toBe(true);
-    // Et le mot du générateur n'apparaît NULLE PART dans le banc.
     expect(leser.includes("aucun avis de ce geste")).toBe(false);
     expect(pruefer.includes("aucun avis de ce geste")).toBe(false);
+  });
+
+  it("et le JUMEAU du journal est encore là, nommé avec son chiffre : 6 relectures en échec", () => {
+    const gen = readFileSync("scripts/v10/lauf4/kontrollen.mjs", "utf8");
+    // Même cause, même remède, autre colonne (AUDIT) et autre propriétaire.
+    expect(gen.includes('zustand: "aucune ligne de ce geste"')).toBe(true);
+    const leser = readFileSync("scripts/v10/lauf4/banc/leser.mjs", "utf8");
+    expect(leser.includes("aucune ligne de ce geste")).toBe(false);
   });
 
   it("et les deux gestes du groupe ③ portent bien ce relevé-là", () => {
