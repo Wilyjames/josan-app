@@ -646,7 +646,18 @@ export function pruefeTabelle(entscheidungen, lots = LOTS_K7, encours = false) {
     } else fehler.push(`${x.nom} : proposition inconnue « ${e.proposition} »`);
     zeilen.push(zeile);
   }
-  return { zeilen, fehler, abweichungen, portees, aPoserResolu, gesten: d.gesten, releve: d.releve };
+  return { zeilen, fehler, abweichungen, portees, aPoserResolu, gesten: d.gesten, releve: d.releve, dossier: d };
+}
+
+// LE DOSSIER DES PREUVES, ÉCRIT PAR `--dossier` ET PAR `--tabelle` (24.10.2026,
+//  décision de la coordination). La chaîne ne passe que `--tabelle` : tant que
+//  ce mode sortait avant l'écriture des preuves, les fichiers `*-PREUVES.json`
+//  restaient gelés au 14-15.10, et rien en aval ne le disait.
+function ecrireDossier(d, lots, ziel) {
+  const total = d.out.reduce((s, x) => s + x.n, 0);
+  writeFileSync(ziel, `${JSON.stringify({ erzeugtAm: new Date().toISOString(), lots, gesten: d.gesten, releve: d.releve, noms: d.out.length, citations: total, dossier: d.out }, null, 1)}\n`);
+  console.log(`dossier écrit : ${ziel}`);
+  return total;
 }
 
 /**
@@ -699,7 +710,7 @@ if (process.argv[1] && process.argv[1].endsWith("leser-anker.mjs")) {
   const DATEIEN = dateienFuer(LOTS);
   if (process.argv.includes("--pruefen") || process.argv.includes("--tabelle")) {
     const signe = JSON.parse(readFileSync(DATEIEN.signe, "utf8"));
-    const { zeilen, fehler, abweichungen, portees, gesten, releve } = pruefeTabelle(signe.decisions || {}, LOTS, signe.encours === true);
+    const { zeilen, fehler, abweichungen, portees, gesten, releve, dossier: dz } = pruefeTabelle(signe.decisions || {}, LOTS, signe.encours === true);
     const par = {};
     for (const z of zeilen) par[z.proposition] = (par[z.proposition] || 0) + 1;
     const cit = {};
@@ -710,6 +721,7 @@ if (process.argv[1] && process.argv[1].endsWith("leser-anker.mjs")) {
         noms: zeilen.length, citations: zeilen.reduce((s, z) => s + z.n, 0), parProposition: par, citationsParProposition: cit,
         zeilen }, null, 1)}\n`);
       console.log(`table écrite : ${ziel}`);
+      ecrireDossier(dz, LOTS, DATEIEN.preuves);
     }
     for (const x of fehler) console.error(x);
     for (const x of abweichungen) console.log(`(dérive, non bloquante) ${x}`);
@@ -718,11 +730,7 @@ if (process.argv[1] && process.argv[1].endsWith("leser-anker.mjs")) {
   }
   const d = dossier(LOTS);
   const total = d.out.reduce((s, x) => s + x.n, 0);
-  if (process.argv.includes("--dossier")) {
-    const ziel = DATEIEN.preuves;
-    writeFileSync(ziel, `${JSON.stringify({ erzeugtAm: new Date().toISOString(), lots: LOTS, gesten: d.gesten, releve: d.releve, noms: d.out.length, citations: total, dossier: d.out }, null, 1)}\n`);
-    console.log(`dossier écrit : ${ziel}`);
-  }
+  if (process.argv.includes("--dossier")) ecrireDossier(d, LOTS, DATEIEN.preuves);
   console.log(`LAUF 4 · lecteur : ${d.gesten} gestes, relevé ${d.releve} ancres, ${d.out.length} noms non résolus, ${total} citations (lots ${LOTS.join("+")}), ${d.fehler.length} faute(s) de schéma.`);
   process.exit(d.fehler.length ? 1 : 0);
 }
