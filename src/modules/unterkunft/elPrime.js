@@ -39,7 +39,7 @@
 import { clean, gleicherName } from "../../lib/format.js";
 import { freigabeHinweis, sucheOffen } from "./planFreigabe.js";
 import { bedarfMelden, gleicherMann } from "./planBedarf.js";
-import { elMarkeFinden } from "./elMarke.js";
+import { elMarkeFinden, elMarkeGesetzt } from "./elMarke.js";
 import { notificationsRepository } from "../notifications/repository.js";
 
 /** L'avis au manager quand un droit est retire. Il va a QUI PLACE, et a lui
@@ -61,10 +61,12 @@ export const UK_ABWAHL_GRUND = "Von der Einsatzleitung abgewählt — kein Unter
  *  ① UN LIT EXISTE (`uh`) — le fait se voit TOUJOURS : vert (`vorhanden`) ou
  *    ambre (`andere_baustelle`, le fait du n°149). Decision ③ : vert et ambre
  *    toujours visibles ; la case n'y touche pas, elle ne cache jamais un lit.
- *  ② COCHE, OU FREIGEGEBEN — l'homme a DROIT a un logement et n'en a pas.
- *    C'est le SEUL rouge du plan (decision ③), et le cocher de
- *    l'Einsatzleiter PRIME : il vaut meme contre un « nicht_notwendig » rendu
- *    par la machine, parce que c'est LUI qui connait l'engagement.
+ *  ② BERECHTIGT — l'homme a DROIT a un logement et n'en a pas. C'est le SEUL
+ *    rouge du plan (decision ③), et le cocher de l'Einsatzleiter PRIME : il
+ *    vaut meme contre un « nicht_notwendig » rendu par la machine, parce que
+ *    c'est LUI qui connait l'engagement. Le droit arrive tout fait
+ *    (`elBerechtigt`) : le « ou » entre la marque et la Freigabe ne s'ecrit
+ *    qu'une fois, et pas ici.
  *  ③ NI L'UN NI L'AUTRE — la detection automatique reste dans la console du
  *    manager et n'arrive pas au planning : `null`, le plan se tait.
  *    « pruefung » n'est PAS un besoin detecte mais une adresse MANQUANTE :
@@ -79,10 +81,10 @@ export const UK_ABWAHL_GRUND = "Von der Einsatzleitung abgewählt — kein Unter
  *
  * @returns {string|null} la stufe a peindre, ou `null` quand le plan se tait.
  */
-export function ukPlanStufe({ stufe = null, uh = null, markiert = false, freigegeben = false } = {}) {
+export function ukPlanStufe({ stufe = null, uh = null, berechtigt = false } = {}) {
   const s = clean(stufe) || null;
   if (uh) return s;
-  if (markiert === true || freigegeben === true) return "fehlt";
+  if (berechtigt === true) return "fehlt";
   return s === "fehlt" ? null : s;
 }
 
@@ -98,6 +100,30 @@ export function bedarfFreigegeben(dossiers, maRef, baustelle) {
   if (!bs) return false;
   return (Array.isArray(dossiers) ? dossiers : []).some((e) => e && !!freigabeHinweis(e)
     && gleicherName(e.baustelle, bs) && gleicherMann(e, maRef));
+}
+
+/**
+ * A-T-IL DROIT A UN LOGEMENT ? UNE SEULE REPONSE, ET UN SEUL ENDROIT.
+ *
+ * Wilfrid, 24.10.2026, suite de l'ordre : la case du Kasten se montre cochee
+ * des que le droit EXISTE — que l'Einsatzleiter l'ait dit (la marque) ou que
+ * l'Unterkunftmanager l'ait freigegeben (le dossier). UNE case, UN fait :
+ * autrement l'ecran peignait le rouge avec la case DECOCHEE, et l'oeil lisait
+ * deux verites pour un seul homme.
+ *
+ * C'est le SEUL endroit ou ce « ou » s'ecrit. La cellule du plan et
+ * `ukPlanStufe` lisent la meme reponse, donc le rouge et la case ne peuvent
+ * plus se contredire — et le jour ou une troisieme voix accorde un droit, une
+ * ligne suffit (la lecon du n°99 : deux calculs pour un meme objet finissent
+ * toujours par ne plus dire pareil).
+ *
+ * @param {object} p
+ * @param {Array} p.marken  les marques du depot (`unterkunftElMarkeRepository`)
+ * @param {Array} p.dossiers  les decisions du depot
+ * @param {object|string} p.maRef  `{ maId, name }` ou un ref nu
+ */
+export function elBerechtigt({ marken = [], dossiers = [], maRef = null, baustelle = "" } = {}) {
+  return elMarkeGesetzt(marken, maRef, baustelle) || bedarfFreigegeben(dossiers, maRef, baustelle);
 }
 
 /** LES DOSSIERS QUE LE MANAGER CHERCHE ENCORE pour ce couple — ceux qu'un
