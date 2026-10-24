@@ -76,3 +76,190 @@ m'est disponible, j'archiverai moi-même sitôt un RENDU complet constaté.
 ### Prochain battement
 
 ~13:42 Berlin (11:42 UTC), armé par `send_later`.
+
+---
+
+## Battement 2 — 24.10.2026, 13:20–13:30 (Berlin) / 11:20–11:30 UTC
+
+6 messages dépouillés. **4 lots ont livré et sont archivés**, 1 était bloqué
+et je l'ai débloqué, 2 fenêtres relancées. Boîte vers d2 adoptée.
+
+### La boîte vers d2 — vérifiée avant usage
+
+`trig_01Fd7bP9FKRQXPWvys7xkp3t` contrôlé par `get_trigger` : existe, `enabled`,
+`persistent_session_id` = `session_0191VVw41w8MN1WPX7jXawsh` (bien d2), créé par
+le titulaire du compte. C'est un canal de messagerie, pas un élargissement de
+droits — je l'adopte et je l'ai distribué aux 3 fenêtres encore actives avec la
+règle d'usage de d2 (quotidien → moi ; vers d2 seulement l'urgent qu'un
+battement de 20 min ne peut attendre, et train/pose/production ; émetteur nommé
+en tête du `text`). Les 4 archivées n'en avaient plus besoin.
+
+### Têtes vérifiées sur origin — aucune anomalie
+
+Trois têtes annoncées ne correspondaient pas à `origin` ; vérification faite :
+les trois existent et sont **ancêtres** de leur branche — les fenêtres ont
+poussé après m'avoir écrit, et les commits postérieurs ne contiennent **que du
+RENDU.md** (`numstat` relevé). Aucun artefact fabriqué ne s'est glissé après
+certification.
+
+| Lot | Branche | Tête annoncée | Tête origin | Après |
+|---|---|---|---|---|
+| Plainte MA | `t10-bestaetigung-selbstkipp` | `18e400210` | `ad6ae443` | RENDU.md seul |
+| GS③ Rückweg | `t10-gs-rueckweg` | `7678aa79` | `d5f59e65` | RENDU.md seul |
+| Lage MA | `t10-ma-lage-instrumente` | `2300fec2a9` | `484747b5` | RENDU.md seul |
+| GS① rejeu-garde | `t10-gs-rejeu-garde` | `e3967993d` | `e3967993` | — |
+| Baustellen-Chat | `t10-baustellenchat-css` | `e9ccb021d` | `e9ccb021` | — |
+
+### ARCHIVÉES (4) — livré, plus rien en file
+
+1. **Plainte MA** `session_01BoUHeUVtBb4nXrm8NG4z98` → `t10-bestaetigung-selbstkipp` @ `ad6ae443`.
+   Racine unique trouvée dans conf2 : `src/legacy/App.jsx:7667` portait
+   `best.statusMap` en dépendance de l'effet A2, Map neuf à chaque refetch
+   (`bestaetigung/hooks.js:69-73`) — la confirmation se rappelait, dans son
+   propre cycle, ce qui l'annulait. Correction 1:1 : `best.statusMap` →
+   `best.laedt`. **Une seule correction pour les 3 symptômes** (Schicht,
+   Baustellen déjà bestätigt, Tankanfragen) : le carburant n'était que LECTEUR
+   du conf2, pas une ligne de `kraftstoff/` touchée. Banc nommé 2 fichiers
+   neufs : 3 rouges → 7 verts (EXIT=0). App.jsx 4+/4−, `wc -l` 22593 invariant.
+2. **GS① rejeu-garde** `session_01FHaGNCFmY6GYRT678MK3Ca` → `t10-gs-rejeu-garde` @ `e3967993`.
+   Banc nommé 13 clauses : 7 rouges → 13 verts. 7 portes fermées sur l'idiome
+   `zeitbefund/repository.js:992-999`, dont deux qui touchent à l'argent
+   (`unterkunft/repository.js:1438 Vertrag.beenden` écrasait `beendetVorherBis`,
+   `wiederOeffnen` ne rendait plus les mois de loyer dû ; `:1351 Vertrag.anlegen`
+   donnait 2 baux actifs donc 2 loyers).
+3. **Lage MA** `session_01SpwxGxHKekdgkMeU4hejAa` → `t10-ma-lage-instrumente` @ `484747b5`.
+   Les deux points livrés. Point 1 : le filtre LIT le marqueur `OHNE_QUELLE`
+   déjà calculé (`lib/smart/lageMitarbeiter.js:151`), aucune liste en dur — les
+   jetons reviendront seuls quand la phase 2 leur donnera une source ;
+   `NICHT_GELESEN_TEXT` reste visible. Point 2 : la barre verticale est le rail
+   `box-shadow:inset` de `styles.js:19662`, deux causes mesurées (`:21124`
+   raccourci `padding` de même spécificité arrivant après ; `:18144` grille sans
+   `align-items:start`). Banc neuf 4 rouges → 13 verts, digue CSS vérifiée par
+   mutation. styles.js 6+/6−, `wc -l` 21320 invariant.
+4. **Baustellen-Chat CSS** `session_01Y2CQRGu62NrmzwvcV8oR4t` → `t10-baustellenchat-css` @ `e9ccb021`.
+   Cause : `.chat-team-zeile` était une boîte souple sans piste de colonne
+   (`styles.js:1061`) et `.ca-btn` n'avait ni largeur ni hauteur hors
+   `@media(max-width:820px)`. Corrigé par jetons de colonne + grille commune,
+   pas une règle `:nth-child`. Banc neuf 6 rouges → 13 verts, contre-épreuve
+   faite. styles.js 6+/6−, `wc -l` invariant.
+
+### DÉBLOQUÉE — GS③ Rückweg, je lui ai donné le jeton `kontrollen.mjs`
+
+`session_01XgMxDPx6EtWuWmPqag8ZC7`, `t10-gs-rueckweg` @ `d5f59e65`, banc nommé
+31/31 verts, **0 ligne de produit touchée** — et c'est le bon résultat.
+
+Sa mesure : les 22 rouges ne peuvent pas verdir depuis ce lot parce que
+l'INSTRUMENT est fautif. `scripts/v10/lauf4/kontrollen.mjs:1120` fait de
+`o.eingabe` (« la valeur d'avant », par sa propre définition `:1098`) l'entrée de
+l'aller, et `:957` ne donne jamais d'entrée propre à l'inverse : le banc rejoue
+l'entrée du RETOUR deux fois, l'aller n'a jamais lieu. Mesuré sur les
+`*.kontrolle.json` committés : **127/127** gestes nommant une entrée d'inverse la
+jouent comme entrée de l'aller ; **0/146** de la famille `passage` donnent une
+entrée à leur inverse. Les 3 gardes accusées de bloquer un retour légitime sont
+justes : elles refusent un rejeu, pas un retour.
+
+**Ma décision :** je lui ai donné le jeton. `kontrollen.mjs` est une SOURCE
+d'instrument ; l'interdit de Wilfrid porte sur les `*.kontrolle.json` (ses
+sorties), jamais sur son code. K4 n'est pas dans mon roster et je ne fais pas
+attendre le train. Elle est **écrivain unique** de ce fichier jusqu'à nouvel
+ordre — strictement les 4 corrections qu'elle a mesurées (`:1120`,
+`:956-957`+`:1102-1103`, `:899`, `:910`) et les 3 fiches, puis rejeu du RÜCKWEG
+des 18 portes. Aucune sortie régénérée ni commise.
+
+Sa question pour Wilfrid, **tranchée avec sa recommandation : NON** — une
+évaluation de non-conformité ne devient pas retirable (aucun écran, ni le sweep,
+ni la fiche ne le demandent ; ce serait une porte neuve, pas un Rückweg).
+
+### RELANCÉES (2) — pas de nouvelles
+
+- **HOTFIX Teamleiter** `session_01F32pCdYsMf98XKdEVygDdH` : `t10-teamleiter-nur-lesen`
+  existe sur origin (`8812d76e`) mais aucun RENDU reçu. Priorité 1, relancée :
+  tête + branche + chiffres, ou le texte exact du blocage.
+- **GS② notifications** `session_01DYj2GU6bEac6H78xEDtrHX` : `t10-gs-notifications`
+  **absente d'origin**. Relancée, avec consigne de pousser même incomplet, et
+  les deux trouvailles de ses voisines (le sweep a mesuré train-8-fonte, pas
+  v2-socle ; ne pas toucher `kontrollen.mjs`, GS③ l'a).
+
+---
+
+## POUR d2 — ce qui est à toi, par ordre d'urgence
+
+### 1. Le clone superficiel fausse tes trains — VÉRIFIÉ PAR MOI
+
+Deux fenêtres ont rendu des rouges `src/__tests__/lauf4/` et la cause est la
+MÊME, elle n'est la faute de personne : ce clone est **superficiel**.
+Constaté ici : `.git/shallow` présent, **22 coupures**, `git rev-list --count
+HEAD` = **327**, et les deux commits que cherchent les bancs `harmonie-*`
+(`acc16004b`, `2a137d028`) sont **réellement absents** (`git cat-file -e`).
+Baustellen-Chat a mesuré la facture : **74 rouges / 18 fichiers**, tous des
+bancs qui lisent l'histoire git, et **les mêmes 74 avec ses fichiers remis à
+l'état du socle**. GS① a la même mesure de son côté (74 de ses 79 échecs déjà
+présents sur v2-socle nu).
+**Si tes trains tournent dans un clone superficiel, ces 74 rouges t'attendent
+et ne sont imputables à aucun lot — il faut un clone plus profond.**
+
+### 2. À reposer au train (GS① n'avait pas le droit de les commettre)
+
+Ses insertions de lignes périment trois instruments ; régénération **par leurs
+outils**, sur l'arbre fondu :
+- `node scripts/v10/lauf4/liens.mjs` → `LIENS-LAUF-4.json` (20 entrées)
+- le Drehbuch `*.kontrolle.json` : `clefQuelle` material 1769→1791 et
+  2509→2531 ; citation `statistik:558`
+- `gate-sweep.json`
+
+### 3. Le gate-sweep a mesuré le mauvais arbre
+
+GS① : le sweep a mesuré **train-8-fonte**, pas v2-socle — **6 de ses 12 portes
+étaient déjà gardées** (train 4). Donc « 25 rouges » était faux : elle a fermé
+les 6 vraies et laissé aux 6 autres une clause de non-régression (zéro ligne).
+Même avertissement passé à GS② pour ses 14 portes. **Si le sweep les redit
+rouges, c'est l'instrument ou le générateur de preuve qu'il faut relire.**
+
+### 4. Deux lots instrumentaux à assigner (je ne les ai pas ouverts)
+
+- **La moitié ÉCRAN de l'idiome rejeu-garde** (GS①) : une clef stable par geste,
+  au niveau module, dans un `ref`, effacée au succès seulement
+  (`react-hooks/purity` interdit de la frapper dans le corps du composant).
+  Sans elle, **un appel sans clef double encore**. Aucun écran touché par T10.
+- **Table FAKTEN de `kontrollen.mjs`** (GS①) : 6 citations `was` glissées par
+  RANG. Recaler le rang le repérime — le bon geste est de désigner l'appel par
+  son **libellé**. Je l'ai proposé à GS③ en second pas, à condition qu'elle le
+  mesure d'abord ; sinon il reste à assigner.
+- **Phase 2 Lage MA** (sources MA pour Zwilling/Erfahrung/Kette/Radar) : la
+  correction est posée pour l'accueillir **sans retouche de la vue**.
+
+### 5. Relectures signalées
+
+- `m4-rejeu-des-presumes.test.js` attestait la porte QR (`expected 'PASS' to be
+  'FAIL'`) et **tombe, comme son en-tête l'annonçait** — fichier de M4, non
+  touché. À relire par M4.
+- Un banc existant **re-visé** par Lage MA : `lage-ma-der-schirm.test.jsx` ① et ③
+  figeaient l'écran d'AVANT la décision (7 jetons, 2 lignes de raison). Mesure
+  intermédiaire donnée : avant re-visée, EXIT=1, 2 failed / 59, et les 2 rouges
+  étaient exactement ces 2 comptes. Aucun autre banc du dépôt n'a changé de
+  couleur. **À valider par toi, c'est une décision d'écran.**
+- `src/diagnose/flex-zeilen.json` **est** commis par Baustellen-Chat, sur
+  contrat explicite de son propre banc (`flex-zeilen.sweep.test.js` : « régénérer
+  le registre DANS le même commit »), `reihen` 469 → 468 : la dette descend.
+  Signalé parce que c'est la seule exception à « aucun artefact commis », et
+  elle est écrite dans le banc.
+
+### 6. KW44 — toujours injoignable depuis le cloud
+
+Rien de neuf : `session_017piyKbE1swjWnqFrRDkR99` est élevée, c'est à toi de lui
+porter son pas (livrer puis s'arrêter). Dis-moi quand elle a livré.
+
+### État du roster
+
+**Actives 3** : HOTFIX Teamleiter (relancée), GS② notifications (relancée),
+GS③ Rückweg (jeton donné, au travail).
+**Archivées 4** : Plainte MA, GS①, Lage MA, Baustellen-Chat.
+**Chez d2 : 1** : KW44.
+**5 branches T10 prêtes pour le train** : `t10-bestaetigung-selbstkipp`
+`ad6ae443` · `t10-gs-rejeu-garde` `e3967993` · `t10-ma-lage-instrumente`
+`484747b5` · `t10-baustellenchat-css` `e9ccb021` · `t10-gs-rueckweg` `d5f59e65`
+(celle-ci encore au travail, ne la fonds pas tant que GS③ n'a pas rendu son rejeu).
+
+### Prochain battement
+
+~13:41 Berlin (11:41 UTC), déjà armé (`trig_01FHdpKgRNwa5ZP9JdYRMSpX`).
