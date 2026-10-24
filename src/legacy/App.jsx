@@ -71,7 +71,7 @@ import { laufendeWocheAnlegen } from "../lib/laufendeWoche.js";
 import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";import { ersterGesperrterMonat, gesperrterWochenMonat, wochenMonate } from "../lib/bugs947/monatsgarde.js";import { sichtbareWahl, wahlIstSichtbar } from "../lib/bugs947/sichtbareWahl.js";import { deMenge } from "../lib/bugs947/deZahl.js";import { frischerWert } from "../lib/bugs947/frischerWert.js";import { wocheDesTages } from "../lib/bugs947/wochenFinden.js";import { monatlicheAusgabeZaehlt, vorMonatSchluessel } from "../lib/bugs947/periode.js";import { seedStammdaten } from "../lib/bugs947/seedAusgabe.js";import { esc, sichereUrl } from "../lib/bugs947/htmlText.js";import { tempPasswort } from "../lib/bugs947/zufall.js";import { istHM } from "../lib/bugs947/zeit.js";import { geburtstagHeute } from "../lib/bugs947/geburtstag.js";import { wochenEinnahmen } from "../lib/bugs947/wochenGeld.js";import { umbenennenPlan, wocheUmbenennen } from "../lib/bugs947/umbenennen.js";
 import { kopieDurchDieTuer } from "../lib/kopieTuer.js";
 import { emLow, tsLabel, clean, gleicherName, namensSchluessel, arbzgHinweise, schluesselKarteNormalisieren, isX, euro, fmtH, initials, normTel, formatTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js";
-import { planNachricht, planNachrichtenAlle, planEmpfaenger, spracheVon, findetStatt, planModell, planBildBegleittext, schichtModell } from "../lib/planNachricht.js"; import MaSchichtInfo from "../components/MaSchichtInfo.jsx";
+import { planNachricht, planNachrichtenAlle, planEmpfaenger, spracheVon, findetStatt, planModell, planBildBegleittext, schichtModell } from "../lib/planNachricht.js"; import MaSchichtInfo from "../components/MaSchichtInfo.jsx"; import { planAnAlleSenden } from "../modules/einsatzsteuerung/planSenden.js"; import PlanSendenKnopf from "../modules/einsatzsteuerung/components/PlanSendenKnopf.jsx"; // 24.10 : l'envoi du plan a UN fabricant, et son bouton vit a cote du plan (imports poses sur une ligne existante — App.jsx est cite par numero de ligne)
 import { planBildBlob } from "../lib/planBild.js";
 // SMART · lot E (§2.4) — « Verbunden » : tout ce qui est relié à une personne,
 // à travers les modules. Le volet ne lit rien lui-même ; cet écran lui donne le
@@ -5563,7 +5563,7 @@ function Dispo(props){
             le bureau pouvait répondre, sans le dire. La cloche sait maintenant
             y sauter seule (`wocheZuKonvId`) ; ceci est le geste À LA MAIN, pour
             un chantier dont on n'a pas reçu d'avis. */}
-        {["plan","bilanz","wa","unbest","fuel","material","ln","durchfuehrung","msgs"].includes(view)&&week&&<WeekPicker data={data} wi={wi} setWi={setWi}/>}
+        {["plan","bilanz","wa","unbest","fuel","material","ln","durchfuehrung","msgs"].includes(view)&&week&&<WeekPicker data={data} wi={wi} setWi={setWi}/>}{view==="plan"&&week&&<PlanSendenKnopf data={data} week={week} wi={wi} hinweise={props.hinweise} drole={drole} toast={props.toast} setMsgs={props.setMsgs} setWaState={props.setWaState}/>}
         <div className="mainbar-tools no-print">
           {/* 12.10.2026 · K16, phase 1 : l'amorce du tutoriel intégré de CETTE
               vue (concept KONZEPT-TUTORIAL-INTEGRIERT-2026-10-12.md, section 8).
@@ -12875,32 +12875,32 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
     const ta=document.createElement("textarea");ta.value=msg;document.body.appendChild(ta);ta.select();document.execCommand("copy");ta.remove();}
     toast(tt("Kopiert"));};
   const allText=planNachrichtenAlle(week,eins,wi,hinweise,data.stammdaten,data.weeks);
-  const sendAll=async()=>{
-    if(!names.length)return;
-    // Un envoi ne se reprend pas : la boîte NOMME les destinataires.
-    if(!await frage({titel:tt("Einsatzplan an alle Eingeplanten senden?"),gefahr:false,
-      text:`${names.length} ${tt("eingeplante Mitarbeiter erhalten eine App-Mitteilung.")}`,
-      details:names.join(", "),okLabel:tt("Senden")}))return;
-    const now=new Date().toISOString();const add=[];const ohneStamm=[];
-    names.forEach(n=>{const m=maByName(data.stammdaten,n);if(!m){ohneStamm.push(n);return;}
-      add.push({id:uid(),maId:m.id,name:n,from:"dispo",topic:"allgemein",
-        // Le plan part dans la langue de la FICHE, comme la relance du board.
-        text:planNachricht(n,week,eins,wi,hinweise,data.stammdaten,{sprache:m.sprache||"",wochen:data.weeks}),
-        ts:now,rd:true,rm:false});});
-    if(!add.length){toast(`${tt("Niemand angesprochen")} · 📵 ${ohneStamm.join(", ")} — ${tt("Keine Kontaktdaten hinterlegt")}`,"err");return;}
-    setMsgs(p=>[...(p||[]),...add]);
-    // ============================================================
-    //  07.10.2026 — L'ENVOI IN-APP NE DÉMARRAIT AUCUN DÉLAI.
-    //  `state:wa` est la date d'envoi du plan : c'est d'elle que le board des
-    //  Bestätigungen tire « Plan gesendet vor 3 h », la deadline de 24 h et le
-    //  « überfällig » qui commande l'escalade (`rueck.js`, BESTAETIGUNG_FRIST_H).
-    //  Seul le clic sur le lien wa.me la posait. Un plan envoyé à vingt-quatre
-    //  hommes par Mitteilung laissait donc le board afficher, pour chacun,
-    //  « 📤 Plan noch nicht gesendet » — et aucune horloge ne partait.
-    // ============================================================
-    setWaState(p=>{const ws={...(p||{})};add.forEach(a=>{ws[wKey(week.tag,a.name)]=now;});return ws;});
-    toast(`Plan an ${add.length} Mitarbeiter gesendet (In-App-Mitteilung)`
-      +(ohneStamm.length?` · 📵 ${ohneStamm.join(", ")} — ${tt("Keine Kontaktdaten hinterlegt")}`:""));};
+  // ============================================================
+  //  24.10.2026 · ORDRE DE WILFRID — « le bouton là doit être à côté du
+  //  einsatzplan... quand il finit il clique sur ce bouton et tout le monde
+  //  reçoit le planning ; quand il y a un import via Excel ça doit être
+  //  pareil : il vérifie l'import, il clique, et tous les mitarbeiter
+  //  reçoivent la notif et le plan dans l'app pour bestätigen. »
+  //
+  //  LE CORPS DE L'ENVOI A DÉMÉNAGÉ, à l'identique, dans le FABRICANT
+  //  UNIQUE `modules/einsatzsteuerung/planSenden.js#planAnAlleSenden`
+  //  (n°321/345 : une règle, un fabricant) : même boîte qui NOMME les
+  //  destinataires, même Mitteilung par homme dans la langue de sa fiche,
+  //  même heure d'envoi posée dans `state:wa` pour l'horloge des
+  //  Bestätigungen (07.10.2026, rueck.js, BESTAETIGUNG_FRIST_H — « l'envoi
+  //  in-app ne démarrait aucun délai », la leçon reste vraie là-bas).
+  //  Cet écran (KOMMUNIKATION → WhatsApp) et le bouton neuf du Wochenplan
+  //  (`PlanSendenKnopf`, posé à côté du WeekPicker) appellent donc le MÊME
+  //  corps : deux portes, un geste — un import n'envoie jamais rien seul.
+  //
+  //  Le bloc garde son volume : App.jsx est cité par numéro de ligne (les
+  //  registres du LAUF 4) ; remplacer, jamais insérer.
+  //
+  //
+  //
+  //
+  //
+  const sendAll=()=>planAnAlleSenden({week,wi,hinweise,stammdaten:data.stammdaten,wochen:data.weeks,eins,setMsgs,setWaState,toast});
   const cur=names.includes(selName)?selName:(names[0]||"");
   // La bulle montre CE QUI PART, donc dans la langue de la fiche : c'est le
   // même texte que le lien wa.me emporte, pas une traduction d'écran.

@@ -25,14 +25,20 @@ const APP = fs.readFileSync(
   new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
 
 describe("S013-4 — l'envoi a tous n'ecrase plus ce qui est arrive pendant la question", () => {
-  const i = APP.indexOf("const sendAll=async()=>{");
-  const corps = koerperAb(APP, i);
+  //  24.10.2026 · ordre de Wilfrid (« le bouton doit etre a cote du
+  //  einsatzplan ») : le corps de l'envoi a demenage A L'IDENTIQUE dans le
+  //  fabricant unique modules/einsatzsteuerung/planSenden.js, que l'ecran
+  //  WhatsApp ET le bouton neuf du Wochenplan appellent. La lecon S013-4 se
+  //  mesure donc LA-BAS ; App.jsx ne garde que la delegation.
+  const SENDEN = fs.readFileSync(
+    new URL("../../../modules/einsatzsteuerung/planSenden.js", import.meta.url), "utf8");
 
   it("la boite et les horloges d'envoi se posent sur la valeur fraiche", () => {
-    expect(corps).toContain("setMsgs(p=>[...(p||[]),...add]);");
-    expect(corps).toContain("setWaState(p=>{const ws={...(p||{})};");
-    expect(corps).not.toContain("setMsgs([...(msgs||[]),...add]);");
-    expect(corps).not.toContain("const ws={...waState};");
+    expect(APP).toContain("const sendAll=()=>planAnAlleSenden({week,wi,hinweise,stammdaten:data.stammdaten,wochen:data.weeks,eins,setMsgs,setWaState,toast});");
+    expect(SENDEN).toContain("setMsgs((p) => [...(p || []), ...add]);");
+    expect(SENDEN).toContain("setWaState((p) => { const ws = { ...(p || {}) };");
+    expect(SENDEN).not.toContain("setMsgs([...(msgs");
+    expect(SENDEN).not.toContain("const ws={...waState};");
   });
 
   it("et le composant ne lit plus la valeur perimee du tout", () => {
