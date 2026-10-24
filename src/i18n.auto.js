@@ -1,6 +1,10 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 24.10.2026 - SIM5 lot postfach-profile : le selecteur de sous-Postfach de la cloche (PostfachWahl.jsx)
+    "Allgemeines Postfach": "Boîte générale",
+    "mein Postfach": "ma boîte",
+    "Nur Ansicht — fremdes Postfach": "Consultation seule — boîte d’un autre",
     // 23.10.2026 - TRAIN 7 lot unterkunft-sichtbar : la puce rouge de la cellule 🏠 (planAnzeige.js)
     "Unterkunft fehlt": "Logement manquant",
     // 24.10.2026 - TRAIN 8 lot bedarf-vom-plan : le geste 🔍 de la cellule 🏠 (planBedarf.js)
@@ -13913,6 +13917,10 @@ export default {
     "Prüfungsschein für Hausfunktion angelegt": "Prüfungsschein créé pour une fonction maison",
   },
   "en": {
+    // 24.10.2026 - SIM5 lot postfach-profile : le selecteur de sous-Postfach de la cloche (PostfachWahl.jsx)
+    "Allgemeines Postfach": "General inbox",
+    "mein Postfach": "my inbox",
+    "Nur Ansicht — fremdes Postfach": "View only — someone else’s inbox",
     // 23.10.2026 - TRAIN 7 lot unterkunft-sichtbar : la puce rouge de la cellule 🏠 (planAnzeige.js)
     "Unterkunft fehlt": "Accommodation missing",
     // 24.10.2026 - TRAIN 8 lot bedarf-vom-plan : le geste 🔍 de la cellule 🏠 (planBedarf.js)
@@ -27804,6 +27812,10 @@ export default {
     "Prüfungsschein für Hausfunktion angelegt": "Prüfungsschein created for a custom function",
   },
   "tr": {
+    // 24.10.2026 - SIM5 lot postfach-profile : le selecteur de sous-Postfach de la cloche (PostfachWahl.jsx)
+    "Allgemeines Postfach": "Genel posta kutusu",
+    "mein Postfach": "benim posta kutum",
+    "Nur Ansicht — fremdes Postfach": "Yalnızca görüntüleme — başkasının posta kutusu",
     // 23.10.2026 - TRAIN 7 lot unterkunft-sichtbar : la puce rouge de la cellule 🏠 (planAnzeige.js)
     "Unterkunft fehlt": "Konaklama eksik",
     // 24.10.2026 - TRAIN 8 lot bedarf-vom-plan : le geste 🔍 de la cellule 🏠 (planBedarf.js)
@@ -41695,6 +41707,10 @@ export default {
     "Prüfungsschein für Hausfunktion angelegt": "Ev fonksiyonu için Prüfungsschein oluşturuldu",
   },
   "pl": {
+    // 24.10.2026 - SIM5 lot postfach-profile : le selecteur de sous-Postfach de la cloche (PostfachWahl.jsx)
+    "Allgemeines Postfach": "Skrzynka ogólna",
+    "mein Postfach": "moja skrzynka",
+    "Nur Ansicht — fremdes Postfach": "Tylko podgląd — skrzynka innej osoby",
     // 23.10.2026 - TRAIN 7 lot unterkunft-sichtbar : la puce rouge de la cellule 🏠 (planAnzeige.js)
     "Unterkunft fehlt": "Brak zakwaterowania",
     // 24.10.2026 - TRAIN 8 lot bedarf-vom-plan : le geste 🔍 de la cellule 🏠 (planBedarf.js)
@@ -55592,6 +55608,10 @@ export default {
     "Prüfungsschein für Hausfunktion angelegt": "Utworzono Prüfungsschein dla funkcji własnej",
   },
   "ro": {
+    // 24.10.2026 - SIM5 lot postfach-profile : le selecteur de sous-Postfach de la cloche (PostfachWahl.jsx)
+    "Allgemeines Postfach": "Cutie generală",
+    "mein Postfach": "cutia mea",
+    "Nur Ansicht — fremdes Postfach": "Doar vizualizare — cutia altcuiva",
     // 23.10.2026 - TRAIN 7 lot unterkunft-sichtbar : la puce rouge de la cellule 🏠 (planAnzeige.js)
     "Unterkunft fehlt": "Lipsește cazarea",
     // 24.10.2026 - TRAIN 8 lot bedarf-vom-plan : le geste 🔍 de la cellule 🏠 (planBedarf.js)

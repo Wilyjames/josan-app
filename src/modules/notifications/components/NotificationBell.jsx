@@ -11,8 +11,8 @@ import { useState, useRef, useEffect } from "react";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { useNotifications } from "../hooks.js";
-import { zaehleUngelesen, tieflinkLesen } from "../logic.js";
-import NotificationCenter from "./NotificationCenter.jsx";
+import { zaehleUngelesen, tieflinkLesen } from "../logic.js";import { usePostfach } from "../postfach.js";
+import NotificationCenter from "./NotificationCenter.jsx";import PostfachWahl from "../../../components/PostfachWahl.jsx";
 import { notificationsRepository } from "../repository.js";
 import { relaisAntworten } from "../../../lib/assistent/staffelstab.js";
 import { neueAnkuenfte, titelMitZahl } from "../ankunft.js";
@@ -33,7 +33,7 @@ const GLOCKE = (
 //  Mitarbeiter) le passe à `false` : on navigue, on n'accuse rien.
 //  Défaut = `true` : le montage Dispo et la vraie session du salarié ne
 //  changent pas d'un iota.
-export default function NotificationBell({ who, userId, onOpen, onEntscheidung, toast, quittiert = true }) {
+export default function NotificationBell({ who, userId, onOpen, onEntscheidung, toast, quittiert: quittProp = true }) {
   //  24.09.2026 (chaîne push) — LA CLOCHE S'OUVRE DÈS LE PREMIER RENDU quand
   //  le doigt vient du téléphone. L'état est DÉRIVÉ de l'adresse, il n'est pas
   //  posé après coup : ouvrir dans un effet ferait un rendu fermé, puis un
@@ -42,7 +42,7 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
   //  touche à rien. C'est l'effet plus bas qui retire le paramètre de l'adresse.
   const [open, setOpen] = useState(() => typeof window !== "undefined" && !!window.location
     && !!tieflinkLesen(window.location.href));
-  const wrapRef = useRef(null);
+  const wrapRef = useRef(null);const pf = usePostfach(who);const quittiert = quittProp && !pf.fremd;
   const { list, laedt, bereit, markGelesen, markAlleGelesen, bestaetigen, ablehnen, erinnern, refresh,
     markUngelesen, quittungZuruecknehmen, letzteLesemarkierungZuruecknehmen,
     ablehnungGrundKorrigieren } =
@@ -276,15 +276,15 @@ export default function NotificationBell({ who, userId, onOpen, onEntscheidung, 
               recouvrait la barre d'un calque z-index 40 : un clic sur un autre
               outil de la barre lui était pris. Retiré ; la fermeture reste où
               elle a toujours été, au-dessus. */}
-          <div className="nbell-panel" data-anker="schale-glocke-panel">
+          <div className="nbell-panel" data-anker="schale-glocke-panel">{pf.boxen.length > 1 && <PostfachWahl pf={pf} />}
             <NotificationCenter
-              list={list} laedt={laedt}
+              list={pf.liste || list} laedt={laedt || pf.laedt}
               onOeffnen={oeffne}
               onAktion={handleAktion}
               onAlleGelesen={quittiert ? markAlleGelesen : null}
               onKorrigieren={korrigieren}
               onLesemarkierungZurueck={lesemarkierungZurueck}
-              onAufgeraeumt={refresh} toast={toast}
+              onAufgeraeumt={pf.fremd ? null : refresh} toast={toast}
               onClose={() => setOpen(false)} />
           </div>
         </>
