@@ -938,9 +938,52 @@ INDÉPENDANTS, et le vérificateur ne contraint le second que là où le sens l'
 d'ailleurs la vraie raison pour laquelle « lire le vérificateur » est le bon arrêt : il porte la
 définition de la faute **sur les deux axes**, et aucun des deux ne se devine.
 
-*Détail qui vaut d'être noté, parce qu'il est de la même famille : le commentaire de la maison
-lui-même, à la l.470, annonce « LES QUATRE ECRITURES, PAS UNE SEULE » et en nomme ensuite
-**trois**. La prose surcompte, c'est la regex qui règne.*
+### 5.2 nonies ⭐⭐ D'OÙ VIENT LE « QUATRE » — la cause, et c'est la loi de toute la nuit
+
+J'avais noté que le commentaire du résolveur annonce « LES QUATRE ECRITURES » et en nomme
+trois, et j'en avais conclu « la prose surcompte ». **C'est plus tranchant que ça, et la
+filiation est mesurée.** Vérifié dans `scripts/v10/lauf4/ecran/seite.mjs` :
+
+```
+l.5-6   « l'ancre se cherche sous trois écritures, [data-anker], [data-testid]
+          et #id (selektorVon, …/_hauswahl.mjs) »
+l.51-52 « QUATRE ÉCRITURES, PAS TROIS. selektorVon cherche sous data-anker,
+          data-testid et id. Mais l'app pose aussi data-geste »
+l.76      return `${selektor},[data-geste="…"]`      ← le quatrième s'ajoute aux trois
+```
+
+Et `leser-anker.mjs:470` cite **précisément** `ecran/seite.mjs:5 et :52`, puis nomme trois
+attributs sous le titre « LES QUATRE ECRITURES ».
+
+→ **Le commentaire du résolveur n'est pas négligent : il a emprunté un chiffre JUSTE à son
+voisin, et ce chiffre est FAUX chez lui.** Quatre est exact pour le **sélecteur**, où `#id`
+compte — un sélecteur CSS doit pouvoir trouver `#id`. Trois est exact pour le **résolveur**, où
+`id` n'a aucun sens : **on ne prouve pas qu'une ligne de source déclare une ancre en y lisant
+`id=`.**
+
+**⭐⭐ LA LOI, et c'est celle de toute la nuit, enfin dite par sa cause :**
+
+> **Un chiffre juste dans un périmètre devient faux dans le périmètre voisin, et il voyage par
+> la PROSE.**
+
+« C'est la regex qui règne » est le garde-fou pratique ; celle-ci en est la cause. Les deux vont
+ensemble : **le commentaire a transporté le compte, le prédicat a gardé le sens.**
+
+**Et c'est exactement ce que les deux sessions se sont fait l'une à l'autre, six fois en une
+nuit — sans une seule erreur de calcul :**
+
+| les deux chiffres | ce qui les séparait |
+|---|---|
+| son 28 contre mon 37 (fiches portant `was`) | **deux ARBRES** |
+| son 2 168 contre mon 2 167 (pointeurs périmés) | **deux ENSEMBLES DE FICHIERS** |
+| ses 471 contre mes 290 (citations dans `decisions`) | **deux UNITÉS** |
+| le « quatre » du commentaire contre les trois du prédicat | **deux PÉRIMÈTRES** |
+
+**Jamais une faute d'arithmétique. Toujours un chiffre déplacé hors de son périmètre.** C'est la
+même loi que le §0 (une garde qui épingle la forme), que le §5.2 quater (artefact dérivé contre
+table tenue à la main) et que le §6.6 (un trou de motif qui ne vérifie rien) : **désigner une
+chose autrement que par ce qu'elle EST produit un résultat plausible et faux.** Neuf corrections
+en une nuit, dans les deux sens, et pas une qui ait tenu sans une mesure rejouable.
 
 ⚠ **Et les « 290 » et « 471 » étaient eux-mêmes des artefacts de balayage de texte.** Parcouru
 par la STRUCTURE, en ne comptant que les chaînes qui SONT un pointeur (valeur de champ, pas
