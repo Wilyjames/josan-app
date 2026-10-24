@@ -14,6 +14,67 @@ cette mesure : **`3eaf3c4c9`** (hotfix Lohn).
 
 ---
 
+## ÉTAT FINAL DE CHAQUE VERDICT — à lire D'ABORD
+
+> **Pourquoi cette section existe.** Ce document a été écrit en vingt-quatre commits sur une
+> nuit, au fil des mesures, et **plusieurs de ses verdicts ont été corrigés deux ou trois fois**.
+> Un lecteur qui tombe sur un paragraphe du milieu peut donc lire un chiffre que j'ai retiré
+> depuis. C'est exactement le défaut que j'ai reproché à un fichier de preuve au §9.5 — *un
+> verdict se périme, et un nom ne porte pas sa date de péremption*. **La règle s'applique à moi :
+> voici l'état final, et la liste de ce qui est dépassé.**
+
+### Ce qui est VRAI à la clôture
+
+| question | verdict final | où |
+|---|---|---|
+| le train 5 ajoute-t-il une migration ? | **non, aucune** — et aucun des trains 6, 7, 8 non plus | §1.0, §9.7 |
+| `20261016170000` | effet **posé**, ligne de registre absente : dette assumée, **rien à faire** | §1.1 |
+| `20261018110000` (lnb → sakra, Massnahmen) | **POSÉE aux deux mondes le 24.10**, sur le mot de Wilfrid ; `{1, 1, 5}` vérifié | §2.1, §9.3 |
+| `20261022000500` (migration B) | **toujours en attente** : après le client, de nuit, réversible, et seulement si §7.2 montre `app_state` encore publiée en prod | §1.3 |
+| `20261022130000` | **posée des deux côtés. La divergence n'a jamais existé** (md5 identiques) | §1.4 |
+| le contrôle du hotfix | s'écrit **en patch-id**, jamais en `--is-ancestor` — et il a **servi pour de vrai** sur deux têtes | §0, §9.2 |
+| têtes en ligne | trains **5, 6, 7 et 8 posés** ; tête `31b1c260d`, build **`index-_1PI6PM4.js`** (relu à la clôture) | §9.7 |
+| les deux dettes « laissées au poseur » | **les deux inexistantes** : le `gate-sweep` se fermait par git, le `996` était juste dans chaque arbre | §5.1, §5.2 bis |
+| le compte des pointeurs périmés | **question abandonnée, et elle était fausse** : l'outil les RÉSOUT et tolère délibérément une ligne déplacée | §5.2 octies |
+| les 7 fichiers gelés | cause établie : un **`process.exit`** entre deux écritures. Réparation **côté CLI**, lot `t9` chez d2 | §5.2 sexies, §10.8 ② |
+| A3 et A5 | **vertes au staging** ; **A5 ne se joue PAS en production**, tranché par Wilfrid après que le coût ait été nommé | §9.4 bis, §10.8 ① |
+| le trou de motif `{was}` | **36 fiches** ; enrichir est bon pour le lecteur et **ne gagne AUCUNE rigueur** ; la fermeture est une campagne de la maison | §6.6 |
+| la fonte du lot PDF | **faite**, tête `4b412bff1`, C0 passe, **mot de Wilfrid donné** ; la suite entière tournait à la clôture | §10.0, §10.4 |
+
+### Les dettes qui SURVIVENT à tout ce qui précède
+
+1. **Les fiches `monat` pauvres** du générateur : la pauvreté se transmet par les modèles qu'on
+   désigne. ⚠ `unterkunftRepository.freigeben` **n'en fait pas partie** (son motif est `null`).
+   §6.5 ②, §6.6.
+2. **Dix-huit citations d'appel périmées** dans les `was` de la famille `fahrgemeinschaft*`,
+   écart de +5 à +80 croissant avec la ligne. **À ne pas recaler** — le libellé se retrouve
+   toujours. §6.7.
+3. **Le `process.exit` de `leser-anker.mjs`** : sept sorties structurellement inatteignables
+   depuis la marche. §5.2 sexies.
+4. **La migration B.** §1.3.
+
+### ⛔ Les paragraphes DÉPASSÉS, et par quoi
+
+| dépassé | remplacé par |
+|---|---|
+| §5.2 quinquies (« 297 », cinq tables) | **§5.2 sexies** (dix fichiers), puis **§5.2 octies** (la question était fausse) |
+| §5.2 septies (« lu, non résolu, armé ») | **§5.2 octies** (lu, **résolu**, toléré) |
+| §5.2 octies, la phrase « une quatrième forme » | **§5.2 nonies** (deux axes indépendants) |
+| §6.5 ② (« trois fiches à enrichir ») | **§6.6** (36 fiches, et aucune rigueur gagnée) |
+| §9.4 (« A5 attend le mot ») | **§10.8 ①** (tranché : pas de production) |
+| §9.5 (« le train 7 est refusé ») | **§9.7** (trains 7 et 8 posés) |
+| §10.7 (« A5 déléguée à la coordination ») | **§10.8 ①** (d2 s'est rectifiée elle-même) |
+| mon « 33 fiches », mon « 2 167 ≈ 2 168 » | **§6.6** et **§5.2 septies** : les deux retirés, le second était un *faux acquittement* |
+
+### La loi, en une ligne
+
+**Désigner une chose autrement que par ce qu'elle EST produit un résultat plausible et faux** —
+et un chiffre a besoin de son **arbre**, de son **ensemble de fichiers**, de son **unité** et de
+son **périmètre** pour se comparer à quoi que ce soit. Neuf corrections en une nuit, dans les
+deux sens, et pas une qui ait tenu sans une mesure rejouable.
+
+---
+
 ## 0. LE CONTRÔLE QUI PASSE AVANT LE BUILD — et pourquoi il ne s'écrit PAS en ancêtre
 
 La session de pose demande, à juste titre, qu'aucun train ne se pose s'il ferait reculer
@@ -734,6 +795,11 @@ c'est la bonne raison de la jouer.**
 
 ### 5.2 quinquies MON « ZÉRO » ÉTAIT JUSTE, ET INCOMPLET : il y a CINQ tables, pas trois
 
+> ⛔ **DÉPASSÉ. Le « 297 » de ce paragraphe est faux et le périmètre de cinq tables est
+> incomplet : il y en a DIX (§5.2 sexies). Et surtout, la question elle-même était fausse —
+> l'outil résout ces pointeurs et tolère délibérément une ligne déplacée (§5.2 octies). Gardé
+> comme trace de la mesure, pas comme verdict.**
+
 Elle a retiré son « 430 dans la production » et m'a rendu la mesure qui nous départage : **je ne
 mesurais que trois des cinq tables.** Vérifié — cinq existent, et leur dernier commit les
 sépare en deux classes :
@@ -851,6 +917,11 @@ preuve, ce qui est la même faute qu'un faux rouge, dans l'autre sens : **un fau
 acquittement.**
 
 ### 5.2 septies CE QUI MET FIN AU COMPTE — et pourquoi sa prémisse à elle était fausse aussi
+
+> ⛔ **DÉPASSÉ sur sa conclusion. « Lu, non résolu, armé si quelqu'un les résout » est FAUX :
+> l'outil les résout déjà, et la tolérance est écrite dans le code (§5.2 octies). Ce qui reste
+> juste ici : les 290 citations vivent bien dans le champ que le banc lit, et les comptes de
+> texte étaient des artefacts.**
 
 Elle conclut, et elle a raison sur le fond : **affiner ce compte ne change aucun verdict.** Mais
 sa prémisse est une erreur de la même famille que les miennes, et il faut la corriger, sinon la
@@ -1186,6 +1257,12 @@ K-1676 sont en queue de chaque bloc de langue. Régions différentes, git s'en s
 à la fonte, prendre les trois apports, et ne jamais le trancher au `-X`.
 
 ### 6.5 LA SUITE, DONNÉE PAR LA SESSION DU LOT PDF — ET LA DETTE EST À LA SOURCE
+
+> ⛔ **DÉPASSÉ sur deux points, voir §6.6. ① La dette ne compte pas trois fiches mais TRENTE-SIX,
+> et `unterkunftRepository.freigeben`, nommée ici, n'en fait PAS partie (son motif est `null`,
+> donc aucun trou à combler). ② Enrichir ces fiches est bon pour le lecteur et ne gagne AUCUNE
+> rigueur, parce qu'un motif à trou accepte n'importe quel libellé. Ce qui reste entièrement
+> juste ici : la pauvreté se transmet par les MODÈLES qu'on désigne, et rien ne lit `monat.was`.**
 
 Interrogée et invitée à contredire le §6.4, elle **concède**, et elle apporte trois faits qui
 rendent le verdict plus solide, pas moins. Re-mesurés par moi.
