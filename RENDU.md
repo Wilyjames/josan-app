@@ -2,8 +2,23 @@
 
 **Branche** `t10-gs-rueckweg`, depuis `v2-socle` (`71d168f3`).
 **Banc du lot** `src/__tests__/t10-gs-rueckweg-la-cause-des-22-rouges.test.js` (fichier NEUF) :
-**31 essais, 31 verts, 0 rouge** — `npx vitest run src/__tests__/t10-gs-rueckweg-la-cause-des-22-rouges.test.js`.
-**Aucune ligne de produit modifiée.** Diff du lot : 3 fichiers neufs, 0 fichier existant touché.
+**33 essais, 33 verts, 0 rouge** — `npx vitest run src/__tests__/t10-gs-rueckweg-la-cause-des-22-rouges.test.js`.
+**Aucune ligne de produit modifiée.**
+
+> ### ⚠ CE RENDU A TROIS COUCHES, ET LA TROISIÈME EST LA PLUS RÉCENTE
+>
+> La **première** (24.10, jour) est le diagnostic : aucun défaut produit dans les 22,
+> la cause est dans l'instrument. Elle n'a pas bougé d'un mot et elle tient.
+> La **deuxième** (24.10, soir) pose quatre corrections d'instrument, en retire deux
+> après mesure, et rend la file aux propriétaires.
+> La **troisième** (24.10, nuit — section « SUITE II », tout en bas) répond à l'ordre
+> **« Fais ton travail, corrige tous les rouges »** : elle pose trois défauts de
+> générateur de plus, et **cinq causes racines qui vivent dans les fichiers de
+> `M4/K12` et de `K2`**. Là où les deux premières couches RENDAIENT une file, la
+> troisième la TRAITE. Si une phrase des deux premières contredit la troisième, c'est
+> la troisième qui a le dernier relevé.
+>
+> **Lire la section « SUITE II » avant d'agir sur ce lot.**
 
 ---
 
@@ -478,3 +493,207 @@ honnête : on ne garde pas un correctif parce qu'on l'a écrit.
 (`hotfix-uk-jeton-manuell`), qui en diverge à `060506593` ; aucun des 6 fichiers de ce
 hotfix n'est touché par ce lot, et aucun de mes bancs ne les lit. Aucun rejeu n'a buté à
 20 000 ms (jours de 43 à 511 s).*
+
+---
+
+# SUITE II (24.10.2026, nuit) — « CORRIGE TOUS LES ROUGES »
+
+Ordre de Wilfrid, mot pour mot : **« Fais ton travail, corrige tous les rouges. »** Il
+tranche l'hésitation des deux premières couches : je ne rends plus la file, je la
+traite — y compris là où la cause vit dans le fichier d'un autre lot. Chaque touche
+hors périmètre est signalée à la coordination (boîte d2) au lieu de m'arrêter dessus.
+
+## CE QUI EST POSÉ ET MESURÉ (commit `8f5d87bf`, mon fichier)
+
+Trois défauts de **générateur**, tous trouvés en relisant les relevés réels des
+preuves du jour, pas en relisant mon intention.
+
+### ① `ohne.RÜCKWEG.tor` était la porte À JOUER, alors que c'est l'INVERSE
+
+`scripts/v10/lauf4/kontrollen.mjs`, `ohneEssai` et la branche du passage.
+
+```js
+// avant : dès que le code n'est pas R0, la SŒUR devient la porte jouée…
+const tor2 = (k === "RÜCKWEG" && code === "R0") ? t.porte : (o.tor || t.porte);
+const inverse = code === "R0" ? (f.hin && f.hin.tor) : tor2;   // …et l'inverse aussi
+```
+
+Les **deux jambes** jouaient la sœur ; l'aller (`t.porte`) n'était jamais joué.
+`aktenRepository.konsolidieren` le dit mot pour mot dans son essai — « ouvrir le
+dossier, **PUIS** réécrire l'ancien registre par `aktenRepository.setzen` » — et le banc
+jouait `setzen`, puis `setzen`.
+
+**Mesuré sur le registre** : des 383 portes qui portent `ohne.RÜCKWEG`, **79** nomment
+un `o.tor` ; **40 R2 à sœur** jouaient la sœur au lieu de l'aller, et des **39 R0**,
+**38** répètent `hin.tor` (le correctif y est sans effet) et **UNE** en diffère :
+`koordinationRepository.entscheidungAblehnen`, dont la fiche écrit elle-même que
+« le code R0 est contredit par la source : cette porte ne défait rien ». **La fiche est
+relevée dans la source ; le code du sweep est une dérivation. Quand les deux se
+contredisent, c'est la fiche qui a vu la porte.**
+
+### ② SEPT recettes NOMMÉES par la source dormaient sans partir au banc
+
+Les fiches portent **deux** endroits où un retour peut se nommer : `ohne.RÜCKWEG`
+(l'essai du contrôle) et `f.rueckweg` (l'annotation `@rueckweg` de la porte, relevée
+le 18.10 à la dette des 22 retours). Le générateur ne lisait que le premier. **Sept**
+portes portent un `f.rueckweg` complet (tor ET eingabe) et **aucune** des sept ne porte
+`o.tor` — les deux champs ne se marchent jamais dessus. Ces sept recettes, écrites et
+vérifiées, tombaient toutes dans `ruckwegSansInverse` : `azkKorrekturRepository.
+korrigieren` (R0 sans `hin`) n'avait **aucun** inverse, et les six R2 rejouaient leur
+propre porte avec l'entrée de l'aller.
+
+C'est l'exact contraire de l'essai retiré de la couche 2 : une entrée **dérivée** n'est
+pas une recette nommée, mais une recette que la **source** annote en est une.
+
+### ③ Un R2 a parfois besoin d'un ALLER À LUI (`ohne.RÜCKWEG.hinEingabe`)
+
+« Reposer l'ancien par la même porte » exige que l'aller ait écrit **autre chose** que
+l'ancien. Après ① et ②, **un seul** geste rejouait encore exactement son aller :
+`dokumentAblage.rueckgabe`, dont l'essai dit « déposer la pièce A, déposer la pièce B
+(elle remplace A), redéposer A » — **trois jambes pour un banc qui en joue deux**. La
+pièce B était déjà relevée dans la même fiche (`cas.zweite`) : l'essai la joue
+maintenant comme SON aller, et `o.eingabe` (la pièce A) reste le retour.
+
+### Les chiffres de la couche 3, socle `71d168f3` → arbre
+
+| mesure | socle | après |
+|---|---|---|
+| gestes portant `kontrollParameter.RÜCKWEG` | 349 | **356** |
+| entrées d'inverse NOMMÉES | 127 | **133** |
+| gestes dont l'aller rejoue l'entrée du retour | **127 / 127** | **0 / 133** |
+| `bericht.ruckwegSansInverse` | 32 | **25** |
+| gestes posant `zustand: "aucun avis de ce geste"` (mot qu'aucun lecteur ne lit) | 287 | **0** |
+
+**Banc du lot : 33 essais, 33 verts. eslint : 0.**
+
+### Et le banc du lot ne mesure plus « le dernier qui a lancé le générateur »
+
+Quatre clauses déclaraient des chiffres lus dans l'**arbre de travail**. Comme les
+sorties engendrées ne se commettent pas (règle du lot), ces chiffres tombaient à la
+première régénération — ce qui est arrivé. L'état d'**avant** se lit désormais dans le
+**socle par son empreinte** (`git show 71d168f3:…`, immuable, committé) et l'état
+d'**après** dans l'arbre. Le même geste, deux fois, avant et après.
+
+## LES CINQ CAUSES RACINES QUI NE SONT PAS DANS MES FICHIERS
+
+Chacune vient d'un **relevé réel** des preuves du jour, nommé à la ligne. Je les pose,
+parce que l'ordre est de corriger les rouges ; je les signale à la coordination parce
+que ce ne sont pas mes fichiers.
+
+### ⑴ `banc/pruefer.mjs` — l'INVERSE était construit sur la porte du GESTE *(la plus large)*
+
+`k.ctx.tor` est la porte du **geste**, posée par le joueur (`banc/spieler.mjs:283`,
+« la porte, dans le ctx : l'adaptateur par défaut y lit sa signature »). Le juge
+repassait ce **même** ctx pour bâtir l'appel de l'**inverse**, et `argumenteBauen` y lit
+deux choses : la **signature** (pour ranger l'entrée aux bonnes positions) et la
+**liste** où résoudre une phrase qui décrit un identifiant (`listeDerTor(ctx.tor)`).
+
+**Relevé du 30.11** : `unterkunftVertragRepository.anlegen` a pour retour
+`beenden(id, bis, akteur, grund)` — quatre positions ; le banc rangeait l'entrée selon
+`anlegen(daten, akteur)`, `id` recevait l'objet `daten`, et la porte répondait
+« `Vertrag nicht gefunden` ». **Un refus fabriqué par le banc, compté comme un défaut de
+la porte.** La porte de l'inverse est déjà résolue trois lignes plus haut : c'est elle
+qu'il faut donner. **Une ligne.**
+
+### ⑵ `banc/pruefer.mjs:793`/`:858`/`:875` — la quatrième issue du juge
+
+Des quatre issues sur une entrée d'inverse **non nommée**, **trois étaient déjà justes**
+(l'entrée qui ne se construit pas est NS, `:803` ; le refus de l'inverse est NS, `:849` ;
+le retour qui remet l'état est VERT). Les trois autres chemins — l'objet introuvable
+(`:793`), l'écart aux lecteurs (`:858`), l'écart au magasin (`:875`) — comptaient **FAIL**
+alors que **ce qui a été joué est l'entrée de l'ALLER**. Rejouer l'écriture de l'aller ne
+ramène évidemment pas l'état d'avant : la cellule accusait la porte d'un retour que
+l'essai n'avait pas tenté. **Une recette NOMMÉE qui ne remet pas l'état reste un rouge**,
+et c'est le seul rouge que ce contrôle sait prouver.
+
+### ⑶ `banc/aufrufer.mjs` — une maison supprimée par erreur empoisonnait tout un jour
+
+`passt` ne consulte le nom d'une maison que par `wirt.name`, `x.unterkunft`, `x.haus` —
+jamais par le `name` de l'enregistrement **lui-même**. Quand le champ résolu est `id`,
+`sammlungAus` rend `null` et chaque enregistrement vient **sans hôte** : l'indice
+devenait **inerte**, donc « le dernier de la liste ».
+
+**Relevé du 26.11, lu dans les preuves** : `unterkunftRepository.loeschen`, qui nomme
+« *l'id de la fiche VT2609-U05 créée par anlegen* », a supprimé **VT2609-U01 MANNHEIM à
+13:07** — et à **23:04** le Rückweg de `unterkunftRepository.tagSetzen` ne retrouvait
+plus la maison d'avant (« le parc ne porte pas cette maison, 3 en tout »). On ne consulte
+`x.name` que lorsqu'il nomme lui-même une maison (`VT2609-U<nn>`), pour qu'un `name` de
+personne ne se fasse pas écarter par un indice de maison.
+
+Même famille, même fichier : `passt` ne savait désigner un **Vertrag** que par son
+`betrag`, qui change entre les deux jambes par construction, alors que `hausKarte`
+existe trente lignes plus haut et traduit la clef du cahier vers l'identifiant réel.
+D'où `vertraege[1].betrag : 1000 → 700` là où le contrat posé par `anlegen` porte 700.
+
+### ⑷ `banc/aufrufer.mjs` — trois constructeurs qui manquaient, un qui ne lisait qu'à moitié
+
+- **`unterkunftRepository.freigeben(id, belegungId, bis, akteur)`** : quatre positions,
+  aucun constructeur ; le repli passait un objet, `belegungId` arrivait `undefined`,
+  « `Belegung nicht gefunden` ».
+- **`koordinationRepository.entscheidungAufschubZuruecknehmen`** : le `lfd` porte l'heure
+  que **seul le refus connaît**. La fiche l'écrit donc avec un trou
+  (`…|abgelehnt|<zeit rendue par le refus>`) que rien ne remplissait — `lfd` n'est pas un
+  champ d'identifiant, donc le résolveur de phrases ne le regardait même pas. On apparie
+  sur la part **certaine** du `lfd`.
+- **`fuhrparkRepository.zuordnungPeriodeLoeschen`** : aucun constructeur, et le repli
+  (`listeDerTor`) rendrait le plus long tableau de `uebersicht()` — un véhicule ou une
+  période selon lequel est le plus long ce jour-là. La période se retrouve par son
+  **homme**, son **véhicule** et le fait qu'elle soit **ouverte**. **La recette que ma
+  propre fiche annonçait est donc posée**, mot pour mot.
+- **`fuhrparkRepository.zuordnen`** : ne lisait que `eingabe.fahrzeug` et
+  `eingabe.mitarbeiter` (les mots de l'écran). Joué comme inverse, il reçoit l'entrée de
+  l'aller, qui nomme les mêmes choses par leur **identifiant** — d'où le fameux
+  « aucun Mitarbeiter **« undefined »** dans le monde ».
+
+### ⑸ `banc/aufrufer.mjs` — une Fahrt ne porte pas les champs que l'indice interrogeait
+
+Une Fahrgemeinschaft ne porte ni `maId` ni `mitarbeiterId` : elle porte **`fahrerId`** et
+**`mitfahrer: [{ maId, name }]`** (`fahrgemeinschaft/repository.js:141` et `:298`).
+L'indice d'homme était donc **inerte** sur elle, et les phrases écrites **exprès** pour la
+désigner — « *{id de la Fahrgemeinschaft Bestätigt VT2609-B04 Saarbrücken du 2026-11-30
+(m13 + m12)}* » — tombaient sur « le dernier des candidats ». **Relevé du 30.11** : le
+Rückweg de `fahrgemeinschaftenRepository.statusSetzen` reposait « Bestätigt » sur une
+Fahrt « **Abgelehnt** » — deux objets différents pour les deux jambes d'un même essai.
+
+## CE QUE JE CORRIGE DANS MES PROPRES FICHES, ET POURQUOI
+
+| fiche | le relevé | ce que je fais |
+|---|---|---|
+| `aktenRepository.konsolidieren` | « `Keine Berechtigung: … schreibt nur, wer projekte schreiben darf (lnb)` » | `rueckAkteur` — la main du RETOUR se nomme à part : consolider est de `lnb`, `setzen` exige `projekte` |
+| `aktenRepository.setzen` | « `state:akten.eintraege : [{AKTE-2026-0001 …}] → []` » | l'entrée d'inverse est **retirée** : l'état d'avant n'est pas vide, et il ne peut pas s'écrire en littéral (`angelegtAm` naît à l'exécution) |
+| `distanzRepository.adresseGeaendert` | « `(paare \|\| []).filter is not a function` » | tor+eingabe **retirés** : la fiche nommait une sœur avec l'entrée de CETTE porte, et son essai décrit trois jambes |
+| `woerterbuchRepository.vorschlagen` | « `Dieser Eintrag ist schon entschieden.` » | l'essai a **son propre mot** : les trois portes du 27.11 jouent le même id, et la phase D passe après elles |
+| `fahrgemeinschaften.statusSetzen` / `.durchgefuehrtSetzen` | « `Fahrgemeinschaft nicht gefunden.` » | le retour décrit l'objet **comme l'aller** (la liste des membres, que le retour laissait tomber) |
+| `fuhrparkRepository.zuordnungPeriodeSpeichern` | était NS faute de constructeur | la recette est **posée**, le constructeur existe |
+
+## CE QUI RESTE HONNÊTEMENT NON STATUÉ, ET CE N'EST PAS UN ROUGE CACHÉ
+
+Cinq cellules deviennent **NICHT SPIELBAR** et c'est la mesure juste, pas un
+contournement : l'essai n'a pas de recette de retour, donc ce qui échoue est l'essai.
+`bestaetigungRepository.zuruecknehmen` (aucune Schicht de Lukas Brandt due à l'heure de
+l'essai), `fuhrparkRepository.mitarbeiterEntfernt` (m15 ne tient aucun véhicule — sa
+propre fiche le dit), `fahrgemeinschaftRepository.mitarbeiterEntfernt` (`u310-a` n'est
+dans aucune Fahrt — sa propre fiche le dit), `notationRepository.bewertungZuruecknehmen`,
+`nichtkonformitaetenRepository.bewerten` (question tranchée : **non**, une évaluation ne
+devient pas retirable). **Ce qui leur manque est du décor ou un fait du monde, pas une
+correction de porte** — et un injouable nommé vaut mieux qu'un rouge inventé.
+
+Une cellule reste **FAIL avec une recette nommée**, et je ne la maquille pas :
+`dokumentregisterZeigerRepository.zeigerSetzenViele` — « `geschlossenAm : null → <zeit>` ».
+La trace qu'un Zeiger fermé garde est **voulue** (`src/lib/dokument/register.js:491`), le
+geste n'a aucun lecteur d'écran, et le repli au magasin ne sait pas distinguer une trace
+délibérée d'un écart. **C'est M4 qui classe un FAIL du banc**, et la doctrine est à écrire
+par lui, pas par moi.
+
+## QUESTIONS (pour d2, et rien n'attend là-dessus)
+
+1. **Les deux fichiers qui ne sont pas les miens.** `banc/pruefer.mjs` (M4/K12) et
+   `banc/aufrufer.mjs` (K2) portent cinq des causes ci-dessus. J'y touche parce que
+   l'ordre est « corrige tous les rouges » et que je l'ai signalé. **Si la coordination
+   veut que je ne rende que le diagnostic**, les touches se sortent du commit — mais
+   alors les rouges restent, et ce sera écrit tel quel ici.
+2. **La fonte a pris moins que la branche.** `fonte-t10-barriere` `4b4a092cc` porte les
+   quatre corrections de la couche 2. Les trois défauts de générateur de la couche 3
+   (`8f5d87bf`) et tout ce qui suit demandent un **second passage**.
+3. **Le conflit `kontrollen.mjs` ↔ `t9-unterkunft-el-prime`** (`77b2d2503`) : signalé par
+   COORDINATION-CLOUD comme étant de sa main. Rien de la mienne, j'attends l'arbitrage.
