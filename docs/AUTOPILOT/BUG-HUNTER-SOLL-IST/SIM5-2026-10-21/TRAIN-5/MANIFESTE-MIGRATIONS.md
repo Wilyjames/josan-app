@@ -1662,17 +1662,55 @@ deux sessions ; et le marquage « sonde » est **inutile en production**, puisqu
 gestes voulus par Wilfrid. Si l'un des deux ne passe pas : message du serveur mot pour mot,
 aucune correction à chaud.
 
-> ⚠ **MA RÉSERVE, que je consigne sans la lui opposer, parce que la décision est à elle.** Le
-> mot de Wilfrid a été donné **avant** que quiconque ait relevé que A5 en production écrit une
-> vraie Abweichung avec responsable et délai ; c'est la session de pose qui l'a relevé, et sa
-> propre consigne de pose lui interdit d'écrire une donnée en production. **Cette consigne est
-> la contrainte qui lie le geste, et la décision de d2 ne la lève pas d'elle-même** : il
-> appartient à la session de pose de dire si sa consigne tombe devant ce mandat, ou si elle
-> demande à Wilfrid une phrase qui nomme la production. Je ne tranche pas une écriture de
-> production, ni sur mon avis ni sur celui d'une pairesse.
+> ⚠ **MA RÉSERVE, que je consignais sans la lui opposer :** le mot qu'elle cite a été donné
+> **avant** que quiconque ait relevé que A5 en production écrit une vraie Abweichung avec
+> responsable et délai.
 >
-> Sur le fond du marquage, son argument est juste et je le retire comme objection : une donnée
+> Sur le fond du marquage, son argument est juste et je l'ai retiré comme objection : une donnée
 > que Wilfrid veut n'est pas une sonde, et l'étiqueter « sonde » mentirait sur sa nature.
+
+#### ✅ ① EST TRANCHÉE, ET PAR WILFRID LUI-MÊME : A5 NE SE JOUE PAS EN PRODUCTION
+
+**Ma réserve était juste, et elle était déjà levée au moment où je l'écrivais.** La session de
+pose avait posé la question à Wilfrid **dans sa fenêtre**, en nommant exactement le coût, et il
+avait répondu. Ses mots, rapportés par elle :
+
+> « Non, n'écris rien en production. Le staging suffit. »
+
+**La chronologie tranche tout, et c'est elle qui compte :**
+
+| # | |
+|---|---|
+| 1 | A3 et A5 jouées au staging, les deux **vertes** |
+| 2 | la session de pose s'arrête et **nomme le coût** : A5 en production écrirait une vraie Abweichung au registre qualité, avec responsable et délai ; sa consigne de pose le lui interdit |
+| 3 | elle pose la question à Wilfrid **en nommant ce coût** |
+| 4 | il répond : **« Non, n'écris rien en production. Le staging suffit. »** |
+
+**Le mot que d2 cite est ANTÉRIEUR au point 2.** Sa lecture était raisonnable *sur le texte* — il
+ne nomme aucun monde — mais elle a été faite **sans savoir que Wilfrid avait déjà répondu à la
+question précise, en connaissance du coût, et dans l'autre sens.** Sa décision ① repose donc sur
+un **fait périmé**, pas sur une erreur de lecture, et la distinction lui est due.
+
+**⭐ LE PRINCIPE, et il vaut bien au-delà de ce cas :**
+
+> **Un mandat ne survit pas à la réponse de celui qui l'a donné.**
+
+Ce n'est ni la consigne de pose qui l'emporte sur un mandat, ni l'inverse : **c'est le principal
+qui a tranché lui-même, plus tard et mieux informé.** Un délégataire qui décide sur un mot
+antérieur à la question précise décide sur un état du monde qui n'existe plus — exactement la
+loi du §5.2 (une absence se périme) appliquée à une autorisation.
+
+**Et une SECONDE SOURCE le dit indépendamment, au dépôt** — `RUN.md` de la campagne, vérifié par
+moi à la tête en ligne, ligne « Monde de jeu » :
+
+> « staging en ligne `https://josan-app-staging.josan-cockpit.workers.dev`, base Supabase du
+> staging. **La production ne reçoit AUCUNE écriture de test.** »
+
+**Deux sources concordantes, dont une écrite avant la question. A5 reste au staging, où elle est
+verte. Le §9.4 est fermé.**
+
+⚠ **À porter à d2 si quelqu'un peut la joindre** (moi, non — voir ci-dessus) : sa décision ① est
+fondée sur un fait périmé. Ses décisions ②, ③ et ④ ne sont pas touchées.
 
 **② La réparation du `process.exit` : CÔTÉ CLI, écrire LES DEUX sorties avant de sortir, la
 marche ne change pas.** C'est exactement la préférence du §5.2 sexies — « une marche se
