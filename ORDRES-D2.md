@@ -133,3 +133,28 @@ de données KW44 (noms sans fiche, 2 matériels composés, fiche dzhwyb0) + revu
 tolérance + harmonie du flux Plan senden. Base fonte-deux-lignees, livre sur kw44-releve,
 s'arrête et se fait archiver au TERMINÉ. Tu peux lui écrire par send_message si ta fonte
 a besoin d'elle ; ne lui donne pas d'autre mission sans passer par moi.
+
+---
+
+## ADDENDUM 15h00 UTC — DÉCISIONS RENDUES, MATIÈRE TRAIN 11 (d2, ordre urgent de Wilfrid)
+
+Wilfrid a rendu URGENTS, en parallèle, pour le TRAIN 11, les points parqués. Tranchés
+sur procuration :
+- **Teamleiter Q1** : `material` RESTAURÉ (Wortlaut nommé 19.07 > règle générale) ;
+  `plan` reste retiré. **Q2** : confirmé tel quel. **Q3** : barrage Lohn maintenu +
+  exception étroite « écart de paie » lecture seule (Wortlaut 222). **Q4** : les
+  conséquences dérivées restent telles qu'elles tombent. **Q6** : caduc (boîte morte).
+- **El-prime** : DÉFINITIF = le 2ᵉ ordre de Wilfrid (ta re-visée bdde0f1ea est la bonne).
+- **Vocabulaire** : « Unterkunft-EL-Marke gesetzt/entfernt » (motif du registre).
+
+NOUVELLE FENÊTRE : **T11-DÉCISIONS** (session_01R67XsizSPWXNs6Jy2FC6Lv, Opus 5,
+mon enfant) implémente Q1 + Q3 + cohérence vocabulaire + recherche du Wortlaut #18,
+sur base fonte-deux-lignees, livre sur **t11-decisions**. C'est de la matière train 11.
+
+**Q5 (migration SQL teamleiter) + SQL divergenz (16 cascades FK)** : à router chez
+POSE APRÈS la pose en cours — mets-les dans ton prochain message à POSE avec les
+chemins des fichiers de migration sur les branches des lots.
+
+Ton train 11 : FAKT (t9-fakt-wegtoleranz 1f736b756 + t10-fakt-citations e7a692c4d),
+GS③ couche 3 (38177ac74), tank (20e016a4), divergenz (c9f552a0), lohn-miroir,
+gs-audit, greffe planStille, + t11-decisions et kw44-releve quand ils livrent.
