@@ -259,3 +259,18 @@ portent l'effet ; le fichier est dans la branche — HORS REGISTRE jusqu'au
 train, comme 20261016170000. Plus rien d'ouvert dans ce lot côté mondes ;
 seul l'Edge Function géocodage (hors dépôt, si elle existe) reste à
 vérifier là où elle vit.
+
+## LA BANDE JAUNE EST MORTE EN LIGNE (24.10 ~15h50, index-TOPbeac9.js = f058d4bc4, deux mondes)
+
+Wilfrid, capture à l'appui (plan:praesenz:26.10-01.11.26, « 2 warten auf
+dein OK ») : la règle dite trois fois n'était PAS en ligne — le lot
+cpu/nichts-wartet-auf-ok (30ddb199d, 22.10) n'avait jamais été posé, sa pose
+étant attelée au lot CPU retiré. Il est FONDU dans hotfix-uk-jeton-manuell :
+en ligne, OfflineLeiste ne se lève JAMAIS (if (online) return null) ;
+collision → fusion à trois voies automatique (le plus récent gagne, le côté
+perdant au Verlauf et dans ausstand:ueberschrieben) ; refus → corbeille ;
+hors ligne → ligne grise sans bouton. Conflits résolus en gardant les DEUX
+richesses (garde SIM5 conf2 zuletztBekannt + basis de fusion du lot ; queue
+S010/X14 du socle + machinerie dreiWege du lot — aucun doublon de nom).
+Bancs : famille file/collision/offline/miroir 13 fichiers, 145/145 verts ;
+App.jsx au nombre de lignes exact. BASE DE FONTE DES TRAINS : f058d4bc4.
