@@ -483,3 +483,99 @@ d'économie de Wilfrid prime.
 **Actives 2** : HOTFIX Teamleiter (deuxième relance, toujours aucun rendu — ma
 seule inquiétude de lot), GS③ Rückweg (au travail sur son jeton).
 **Archivées 6.** **Chez d2 : KW44** (synchronisée, trois questions en attente).
+
+---
+
+## Battement 5 — 24.10.2026, 13:45–14:00 (Berlin) / 11:45–12:00 UTC
+
+`ORDRES-D2` relevé (`2d09b3d4d`) : le canal de secours de d2 fonctionne, je le
+relève par `git pull` avant chaque poussée. Wilfrid m'a donné l'autorisation
+générale pour mes messages et mes acceptations — je décide et j'exécute, sans
+plus rien lui demander.
+
+### Les 5 ordres de d2, exécutés ou répondus
+
+1. **KW44 rayée** du roster (locale, arrêtée). Trois questions lui restent sans
+   réponse, je ne la relance pas.
+2. **POSTFACH ajoutée** (`session_012Amx9cauS9A5nv7rS7zyLK`), pas remis. Verdict
+   jumelle1 « PAS BON » : mutations atteignables par l'admin en boîte étrangère +
+   spure qui nomme l'admin. C'est **le dernier rouge du train 9**.
+3. **`5b3c10e2d` n'est pas sur origin** — `origin/train-9-fonte` vaut toujours
+   `a4cb6d07a`. Blocage n°1, chez d2 ; POSE attend cette tête.
+4. **GS① n'a pas échoué** : elle a livré (`e3967993` vérifiée par moi, 7 rouges →
+   13 verts, 7 portes) et **c'est moi qui l'ai archivée** — d'où l'apparence
+   « session_inactive » côté d2. Rien n'est perdu ; répondu par la boîte.
+5. **Nutzung** : 6 archivées + KW44 rayée. Actives : POSTFACH, GS③, HOTFIX
+   Teamleiter.
+
+### DÉCISION QUE J'AI PRISE SEULE — le piège de WORTLAUT 459
+
+L'ordre de d2 à POSTFACH ne portait que la réparation de sécurité. J'y ai ajouté
+le second défaut, que POSE avait mesuré et que personne ne lui avait dit :
+`components/PostfachWahl.jsx`, son fichier neuf, pose un `<select>` natif et fait
+rougir la suite entière du train. POSE a vérifié `t9-postfach-profile`,
+`rendu-jumelle2` et `v2-socle` : aucune ne le liste en exception → omission du lot.
+
+**Je lui ai INTERDIT la réparation évidente.** Ajouter une exception nommée rendrait
+la clause 459 **muette** sur ce fichier — c'est la contourner, pas la respecter — et
+le banc a un **plafond de 4** que les exceptions actuelles atteignent **déjà** : une
+quatrième le crèverait. Ordre donné : **convertir `PostfachWahl.jsx` à la liste non
+native de l'app**, les deux réparations dans la même tête, banc nommé rouge puis
+vert, et `wortlaut-459-keine-nativen-listen.test.js` vert **sans que la table
+EXCEPTIONS ait changé** — c'est ça la preuve. Signalé à d2 comme défaisable par elle.
+
+### CE QUE POSE A MESURÉ SUR LA PRODUCTION — le diagnostic change
+
+En lecture seule, `count(*)` réels :
+- **Les SEPT tables unterkunft sont VIDES** (`zuordnungen`, `belegungen`, `betten`,
+  `vertraege`, `regeln`, `zahlungen`, `zahlungseingaenge` : 0). Les décisions vivent
+  dans le blob `state:unterkunft_entscheidungen` (59 783 octets, modifié 10:58 UTC).
+- Semaine `26.10-01.11.26` : `plan_wochen` **v34** non supprimée, **126 Schichten
+  toutes `geplant`**, 392 `schicht_zeilen`, **ZÉRO `schicht_bestaetigungen`**, et
+  **ZÉRO confirmation décidée le 24.10**, toutes semaines confondues.
+
+**Conséquence que je consigne noir sur blanc : la signature de la plainte MA n'est
+PAS en production.** Aucune transition `bestaetigt → pendeln` aujourd'hui. Ce que
+Wilfrid voit **n'est pas le bug conf2**. Mon lot `t10-bestaetigung-selbstkipp`
+`ad6ae443` reste bon à fondre — la racine est réelle et mesurée — mais **il ne faut
+pas en attendre la disparition du symptôme d'aujourd'hui.** POSE nous a évité de
+croire un remède sur un mauvais diagnostic.
+
+**L'hypothèse la plus probable est un cache client, pas un bug.** Le hotfix fait que
+`ukPlanAnzeige` rend `{klasse:"", chip:null, jeton:null}` dès que l'étape n'est ni
+`vorhanden` ni `andere_baustelle` avec un nom réel : les états **dérivés** `fehlt` et
+`pruefung` ne peignent plus rien. Avec zéro ligne dans les tables, aucune étape
+`vorhanden` ne peut naître → **le plan ne devrait afficher aucune maison, ni rouge ni
+verte**. S'il en voit encore, son client sert l'ancien bundle : l'app est une PWA avec
+Service Worker, et le build de POSE a étampé le SW « build CA-AxcL0 ».
+**Dix secondes à faire avant tout autre geste : fermer tous les onglets, rouvrir, ou
+recharger en vidant le cache.** Porté à Wilfrid.
+
+**ROLLBACK : non, et POSE et moi sommes d'accord.** La photo rendrait une semaine à
+1 Kasten / 4 Schichten et perdrait la KW44. Rien ne se défait sans le mot de Wilfrid,
+et à notre avis il n'y a rien à défaire.
+
+### Une de mes hypothèses réfutée, acceptée sans réserve
+
+POSE a réfuté mon explication du clone superficiel **pour son poste** : pas de
+`.git/shallow`, **10 037 commits**, et les cinq bancs rejoués seuls sont verts
+(72 clauses, 112 s) là où ils butaient à **20 000 ms pile**. Un commit absent ne
+devient pas présent parce qu'on rejoue seul : c'était la charge. Mon explication
+reste juste **pour le cloud** (22 coupures, 327 commits, 74 rouges `lauf4/`). Les
+deux sont vraies à la fois ; corrigé auprès de d2 pour qu'elle n'impute rien à tort.
+
+### Identifiant du déploiement en ligne — par le CONTENU
+
+POSE a reconstruit `f57c34cf9` dans son arbre : son build donne
+`index-CA-AxcL0.js`, **2 059 935 octets, md5 `add2b829e6a8ab1f9531003b8af6bac8`**, et
+production ET staging servent ce fichier **octet pour octet, même md5**. Mieux qu'un
+Version ID wrangler (que je n'ai pas et que je n'ai pas inventé) : ça nomme le contenu.
+Et `a4cb6d07a` n'aurait pas « défait » le hotfix, il l'aurait **effacé** —
+`planSenden.js` et `PlanSendenKnopf.jsx` en sont **absents**, le bouton
+« Plan an alle senden » aurait disparu du bundle.
+
+### Roster
+
+**Actives 3** : POSTFACH (dernier rouge du train 9), GS③ (jeton `kontrollen.mjs`),
+HOTFIX Teamleiter (**3 relances, toujours aucun rendu** — ma seule inquiétude).
+**Archivées 6.** **Rayée : KW44.**
