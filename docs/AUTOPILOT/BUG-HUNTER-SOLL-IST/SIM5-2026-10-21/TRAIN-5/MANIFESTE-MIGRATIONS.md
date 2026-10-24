@@ -152,7 +152,7 @@ de SQL direct, où safeupdate ne se charge pas) »).
   alors seulement, elle se pose par
   `node scripts/v10/balayage/migration-anwenden.mjs <monde> supabase/migrations/20261016170000_bugs947_002_override_delete_mit_where.sql --anwenden`.
 
-### 1.2 `20261018110000_train4_lnb_in_sakra_standard.sql` — **JAMAIS POSÉE. C'est un vrai manque.**
+### 1.2 `20261018110000_train4_lnb_in_sakra_standard.sql` — **JAMAIS POSÉE. C'est un vrai manque. ET ELLE SE POSE : mot de Wilfrid, §2.1.**
 
 Absente des deux registres. Mesure de l'effet au staging, les trois écritures du fichier :
 
@@ -174,10 +174,14 @@ l'écran tient le segment (`LnManagementView.jsx`, ancre `lnb-sakra-kanal`). **L
 posé cet après-midi sans elle : l'écran propose donc aujourd'hui un geste que le serveur
 refuse.**
 
-- **Posable ?** **NON EN L'ÉTAT — elle est REFUSÉE** par la condition de pose du train 3 (§2).
-- **Dans quel monde, dans quel ordre ?** Les deux, staging d'abord, sur le mot de Wilfrid.
-  Aucune dépendance d'ordre : trois `insert … on conflict do nothing`, rejouables, indépendants.
-- **À quelle condition ?** Le mot de Wilfrid, exactement comme la n° 7 du train 3 (§2.1).
+- **Posable ? OUI — elle était refusée, elle ne l'est plus : MOT DE WILFRID DU 23.10 AU SOIR
+  (§2.1). Les DEUX droits sont accordés.**
+- **Dans quel monde, dans quel ordre ?** Les deux, **staging d'abord, mesuré, puis production**.
+  Aucune dépendance d'ordre : trois `insert … on conflict do nothing`, rejouables, indépendants
+  de tout. **Elle ne dépend pas du train 5 et le train 5 ne dépend pas d'elle** (§3.3).
+- **À quelle condition ?** Plus aucune. **Et sa pose ne dépend PAS du §7.1** : les trois
+  écritures sont `on conflict do nothing`, donc l'appliquer à une base qui porterait déjà les
+  lignes est un no-op. La production peut la recevoir sans avoir été lue d'abord.
 - **La phrase qui la défait :**
   `delete from public.app_state_bereich_standard where (bereich, drole) in (('sakra','lnb'),('nichtkonformitaet_massnahme','master'),('nichtkonformitaet_massnahme','chefin'),('nichtkonformitaet_massnahme','teamleiter'),('nichtkonformitaet_massnahme','qm'),('nichtkonformitaet_massnahme','einsatzleiter'));`
   puis
@@ -301,12 +305,13 @@ profil ; c'est un fait à écrire.
 ## 2. LES DEUX QUE WILFRID VISE
 
 Wilfrid a dit « le train 5 est prêt », puis « il y a 2 migrations qui sont refusées ».
-**Des quatre absences, deux et deux seulement sont REFUSÉES par une règle écrite. Les deux
-autres n'ont rien à refuser : leur effet est déjà en place.**
+**Des quatre absences, deux et deux seulement étaient REFUSÉES par une règle écrite. Les deux
+autres n'avaient rien à refuser : leur effet est déjà en place.**
+**La A est LEVÉE depuis le soir du 23.10 — §2.1. La B reste en attente de sa fenêtre.**
 
-| # | fichier | ce qui la refuse, cité |
+| # | fichier | ce qui la refusait, cité |
 |---|---|---|
-| **A** | `20261018110000_train4_lnb_in_sakra_standard.sql` | **La condition de pose du train 3, §4** (`TRAIN-3/MANIFESTE-MIGRATIONS.md`) : « aucune migration ne touche un GRANT, une policy RLS, roles.js côté SQL ou **un droit de profil** ». Elle en touche deux : `lnb` gagne le domaine d'écriture `sakra`, et cinq profils (master, chefin, teamleiter, **qm**, einsatzleiter) gagnent le domaine neuf `nichtkonformitaet_massnahme`. C'est exactement la classe que le train 3 avait d'abord RETENUE pour sa n° 7 (« Elle donne un domaine d'écriture neuf à un profil : c'est la réserve de Wilfrid »), et qui n'est partie que sur son mot du 23.10 03 h 58. |
+| **A** | `20261018110000_train4_lnb_in_sakra_standard.sql` — **LEVÉE, §2.1** | **La condition de pose du train 3, §4** (`TRAIN-3/MANIFESTE-MIGRATIONS.md`) : « aucune migration ne touche un GRANT, une policy RLS, roles.js côté SQL ou **un droit de profil** ». Elle en touche deux : `lnb` gagne le domaine d'écriture `sakra`, et cinq profils (master, chefin, teamleiter, **qm**, einsatzleiter) gagnent le domaine neuf `nichtkonformitaet_massnahme`. C'est exactement la classe que le train 3 avait d'abord RETENUE pour sa n° 7 (« Elle donne un domaine d'écriture neuf à un profil : c'est la réserve de Wilfrid »), et qui n'est partie que sur son mot du 23.10 03 h 58. **Même procédure ici, même issue : §2.1.** |
 | **B** | `20261022000500_cpu_2110_app_state_verlaesst_die_publikation.sql` | **Son propre en-tête** : « ⚠ ELLE NE SE POSE QU'APRÈS LE DÉPLOIEMENT DU CLIENT. […] l'en sortir avant tuerait son temps réel en silence ». Et **la décision de rollback du 22.10** : la pose CPU a été retirée sur l'ordre de Wilfrid, et sa re-pose est conditionnée — de nuit, en fast-follow, réversible. |
 
 **C'est aussi le seul couple qui tient par les deux lectures possibles de « refusée » :**
@@ -317,23 +322,43 @@ autres n'ont rien à refuser : leur effet est déjà en place.**
   Cette lecture ne peut donc **pas** rendre deux au staging, et ne rendrait deux en production
   que si `20261016170000` n'y était pas posée non plus.
 
-**Ce que je ne tranche pas à la place de Wilfrid : A est à lui.** Ce n'est pas une question de
-mesure, c'est un droit de profil, et la maison a déjà une procédure pour exactement ce cas (la
-n° 7 du train 3). La question à lui poser, une phrase :
+**Ce que je n'ai pas tranché à sa place : A était à lui.** Ce n'était pas une question de
+mesure, c'était un droit de profil, et la maison a une procédure pour exactement ce cas (la
+n° 7 du train 3). La question lui a été posée. Elle a été tranchée.
 
-> « Le LN-Management peut-il écrire le canal Sakra (`lnb` → domaine `sakra`), et
-> l'Einsatzleiter les Massnahmen sous le contrôle du QM (domaine
-> `nichtkonformitaet_massnahme` : master, chefin, teamleiter, qm, einsatzleiter) ? Les deux
-> sont déjà au code et à l'écran depuis le train 4 ; sans la migration, le serveur refuse ce
-> que l'écran propose. »
+### 2.1 MOT DE WILFRID, 23.10.2026 au soir — LES DEUX DROITS SONT ACCORDÉS
 
-Les deux ordres existent déjà dans son Wortlaut, cités par le fichier lui-même (18.10 :
-« AJOUTE lnb au domaine sakra (le canal Sakra est son métier écrit) » ; Q4 du 07.10 pour les
-Massnahmen). **La migration ne fait que mettre la matrice serveur d'accord avec eux.** Mais
-c'est un droit, et un droit ne se pose pas sur une déduction.
+**Consigné tel qu'il s'est dit, sans l'arrondir.** Wilfrid a d'abord écrit, en réponse à la
+question « poser à Wilfrid la question du droit de profil de 20261018110000 ? » :
 
-**B, en revanche, est déjà tranchée par Wilfrid** (l.349-350, sha `7879a7eff`) : elle part
-après le client. Rien à lui redemander.
+> « va y »
+
+Puis, à la question que je lui ai posée — et dont le texte est le mien, pas le sien, ce qui
+est dit ici parce que le Wortlaut fait foi et qu'un Wortlaut se cite sans se fabriquer :
+
+> « La migration 20261018110000 porte DEUX droits d'écriture côté serveur. Lesquels pose-t-on ?
+> ① Les deux : le LN-Management écrit le canal Sakra (`lnb` → domaine `sakra`), ET
+> l'Einsatzleiter écrit les Massnahmen sous le contrôle du QM (domaine
+> `nichtkonformitaet_massnahme` : master, chefin, teamleiter, qm, einsatzleiter).
+> ② Seulement `lnb` → `sakra`. ③ Seulement les Massnahmen. ④ Ni l'une ni l'autre. »
+
+**il a répondu : « Les deux ».**
+
+→ **`20261018110000_train4_lnb_in_sakra_standard.sql` SE POSE, ENTIÈRE, SANS COUPE.** Les trois
+`insert` du fichier partent ensemble. Le fichier n'est pas à scinder.
+
+Et ce mot ne crée rien de neuf : il met la matrice serveur d'accord avec **deux ordres qui
+existaient déjà dans son Wortlaut**, cités par le fichier lui-même — 18.10 : « AJOUTE lnb au
+domaine sakra (le canal Sakra est son métier écrit) » ; Q4 du 07.10 pour les Massnahmen, « sous
+le contrôle du Qualitätsmanager », mot pour mot. **Le code et l'écran les portaient depuis le
+train 4 ; c'est le serveur qui était en retard.**
+
+Ce que le mot NE dit PAS, et qui reste donc tel quel : le QM **pointe**, il ne décide rien.
+L'évaluation reste à `nichtkonformitaet`, la clôture à la direction (ordre du 07.10 Q4, et
+même doctrine que le « Nachfassen » du train 3 : « le QM pointe, il ne décide rien »).
+
+**B, en revanche, était déjà tranchée** (COORDINATION.md l.349-350, sha `7879a7eff`) : elle
+part après le client. Rien à lui redemander, et rien ne change pour elle ce soir.
 
 ---
 
@@ -402,13 +427,40 @@ la base (`95d32c9bc…`), donc git prend le côté du train 5 tout seul. C'est l
 | **5** | `npm run build`. **Noter l'empreinte du bundle produit.** Celle du train 5 seul était `index-CFU45IwK.js` ; la tête fusionnée en produira une AUTRE. C'est celle-là qui fait foi. | `rc=0`, nom du bundle relevé |
 | **6** | **Déployer le STAGING.** | octets et md5 du `index-*.js` servi = ceux du bundle local, comparés octet pour octet |
 | **7** | Mesures d'écran du staging : les gestes que le train 5 porte (les neuf portes `unterkunft` au mois clos, le Nachfassen du QM, le Stundenzettel imprimé, la Schulung). | chaque geste vu à l'écran |
-| **8** | **MIGRATIONS : AUCUNE.** Le train 5 n'en ajoute pas (§1.0). **Ne poser ni A ni B à cette occasion** : A attend le mot de Wilfrid (§2), B attend sa fenêtre de nuit (§1.3). | `git diff --name-only 3eaf3c4c9 <tête fusionnée> -- supabase/migrations` → vide |
+| **8** | **MIGRATIONS DU TRAIN 5 : AUCUNE.** Il n'en ajoute pas (§1.0). **Ne pas poser B à cette occasion** : elle attend sa fenêtre de nuit (§1.3). **La A ne passe pas par cette marche : elle a la sienne, au §3.3, et elle peut être jouée AVANT.** | `git diff --name-only 3eaf3c4c9 <tête fusionnée> -- supabase/migrations` → vide |
 | **9** | **Déployer la PRODUCTION**, à l'identique. | octets et md5 du servi = bundle local |
 | **10** | Sondes : REST, auth, les 4 services `ACTIVE_HEALTHY`, `0,0` rollback/s, 0 requête longue, puis **4 minutes de garde**. | toutes vertes → « POSE FAITE » |
 | **11** | Retour en arrière si une sonde rougit : `npx wrangler rollback` sur les deux configurations, **sans rebuild** (prouvé en moins de 2 minutes le 22.10). Aucune migration à défaire, puisqu'aucune n'est posée. | le build d'avant servi de nouveau, octets prouvés |
 
-**Rien n'attend un OK dans cette marche, et aucune bande jaune n'est en ligne.** Le seul mot
-attendu de Wilfrid est celui du §2 pour la migration A, qui n'est pas dans cette marche.
+**Rien n'attend un OK dans cette marche, et aucune bande jaune n'est en ligne.** Plus aucun mot
+de Wilfrid n'est attendu : celui du §2 est venu (§2.1).
+
+### 3.3 LA MARCHE DE LA MIGRATION A — courte, séparée, et jouable tout de suite
+
+`20261018110000_train4_lnb_in_sakra_standard.sql`, sur le mot du §2.1.
+
+**Pourquoi elle est séparée, et pourquoi elle passe DEVANT le train 5 :** elle ne dépend de
+rien du train 5, et le train 5 ne dépend pas d'elle. Elle répare un désaccord **déjà en
+ligne** : depuis la pose du train 4 de cet après-midi, l'écran offre le segment
+« Sakra-Kanal » au LN-Management et les Massnahmen à l'Einsatzleiter, et **le serveur les
+refuse**. Chaque heure qui passe est une heure où un bouton existe et où le geste tombe.
+L'attacher à la fusion du train 5 la ferait attendre sans aucune raison technique.
+
+| # | geste | preuve |
+|---|---|---|
+| **A1** | **STAGING.** `node scripts/v10/balayage/migration-anwenden.mjs staging supabase/migrations/20261018110000_train4_lnb_in_sakra_standard.sql --anwenden` — l'outil applique PUIS inscrit au registre PUIS relit (son contrat, en-tête du 01.10). **Jamais de SQL collé à la main :** cet outil existe pour que plus aucun script jetable ne touche la base, et c'est lui qui écrit la ligne de registre. | les trois comptes passent de 0 à 1, 1 et 5 : `select (select count(*)::int from public.app_state_bereich_standard where bereich='sakra' and drole='lnb') as lnb_sakra, (select count(*)::int from public.app_state_schreibmatrix where grundschluessel='state:nichtkonformitaeten' and bereich='nichtkonformitaet_massnahme') as matrix_nk, (select count(*)::int from public.app_state_bereich_standard where bereich='nichtkonformitaet_massnahme') as droles_nk` → `{1, 1, 5}` ; et la ligne `20261018110000` au registre |
+| **A2** | **Le banc qui la garde**, celui que le fichier nomme lui-même : `l15` (josan-v2-001, clause ⑥ « le semis ne peut pas dériver du code »). | vert |
+| **A3** | **L'écran du staging**, les deux gestes que le serveur refusait : le LN-Management écrit le canal Sakra ; l'Einsatzleiter dépose une Massnahme. | les deux passent, et le Verlauf porte sa ligne |
+| **A4** | **PRODUCTION**, même commande avec `production`. **Sans attendre le §7.1** : les trois écritures sont `on conflict do nothing`, donc sans effet si les lignes y sont déjà. | les mêmes trois comptes à `{1, 1, 5}`, et la ligne au registre |
+| **A5** | **L'écran de la production**, les deux mêmes gestes. | les deux passent |
+
+**Ce qui la défait**, si l'un des deux droits devait être retiré — les deux `delete` du §1.2,
+nommés ligne par ligne (jamais un `delete` sans `where` : la leçon du 16.10 tient, `safeupdate`
+le refuserait et murerait les écritures de l'API).
+
+**Et ce que la pose de A ne fait PAS :** elle ne touche aucun GRANT, aucune policy RLS, aucune
+fonction, aucune table, aucun index. Trois lignes de matrice, c'est tout. Le `rollback` du
+client ne la concerne pas, et elle n'a pas besoin d'un build.
 
 ---
 
@@ -417,7 +469,7 @@ attendu de Wilfrid est celui du §2 pour la migration A, qui n'est pas dans cett
 | migration | staging | production | posable ? | ordre | condition | la phrase qui la défait |
 |---|---|---|---|---|---|---|
 | `20261016170000` override delete | **effet POSÉ**, registre absent | §7.1 | rien à poser | — | aucune ; ne pas rattraper le registre (décision 7) | voir §1.1 |
-| `20261018110000` lnb → sakra | **JAMAIS POSÉE** | §7.1 | **NON — REFUSÉE** | staging puis prod | **le mot de Wilfrid** (droit de profil) | voir §1.2 |
+| `20261018110000` lnb → sakra | **JAMAIS POSÉE** | §7.1 | **OUI — mot de Wilfrid du 23.10 soir (§2.1)** | **staging puis prod, DEVANT le train 5** (§3.3) | plus aucune ; idempotente, donc le §7.1 ne la bloque pas | voir §1.2 |
 | `20261022000500` sortie de publication | **effet POSÉ**, registre absent | §7.2 | **NON MAINTENANT — REFUSÉE** | **après le client**, prod en fast-follow | de nuit, réversible, fanout vert | `alter publication supabase_realtime add table public.app_state;` |
 | `20261022130000` plan_woche plus vite | **effet POSÉ à l'octet** (md5), registre absent | **AU REGISTRE** | rien à poser | — | **on laisse et on l'écrit** (§1.4) | voir §1.4 |
 
@@ -591,6 +643,11 @@ d'écritures du 16.10 encore ouverte (chaque écriture d'`app:stammdaten` par l'
 l'écran retombe en arrière sous les doigts). À poser alors immédiatement, par
 `migration-anwenden.mjs`, et non à la main.
 
+**La seconde requête n'est plus BLOQUANTE depuis le §2.1**, seulement informative : les trois
+`insert` de A sont `on conflict do nothing`, donc A se pose en production sans savoir à
+l'avance ce qui y est déjà. **Elle garde sa valeur comme mesure AVANT/APRÈS** (A4 du §3.3) :
+jouée avant la pose, elle dit ce que la pose a réellement ajouté ; jouée après, elle la prouve.
+
 ### 7.2 `app_state` est-elle encore publiée en PRODUCTION
 
 C'est la mesure qui décide si `20261022000500` a quelque chose à faire là-bas :
@@ -636,8 +693,9 @@ son adresse exacte est à prendre dans la marche de la session de pose.
 ## 8. CE QUE CE DOCUMENT NE FAIT PAS
 
 Il ne pose rien, il ne déploie rien, il ne fusionne rien, il n'applique aucune migration et il
-n'écrit dans aucune des deux bases. Il ne décide pas du droit de profil du §2, qui est à
-Wilfrid. Il ne décide pas de l'heure de la pose, qui est à Wilfrid et à la session de pose.
+n'écrit dans aucune des deux bases. **Le droit de profil du §2 n'est pas décidé par lui : il
+est décidé par Wilfrid, et ce document le CONSIGNE (§2.1).** Il ne décide pas de l'heure de la
+pose, qui est à Wilfrid et à la session de pose.
 
 **Et il ne compte pas de rouges à sa place :** les seuls verdicts de banc cités ici sont ceux
 de `TRAIN-5/suite-complete.txt`, avec le lot joué et l'arbre sur lequel il a tourné
