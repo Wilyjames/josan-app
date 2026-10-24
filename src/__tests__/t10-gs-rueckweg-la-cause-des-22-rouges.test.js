@@ -110,16 +110,20 @@ describe("⓪ GS③ · l'instrument — le geste aller rejoue l'entrée du retou
 
   it("APRÈS LE CORRECTIF, plus un seul : 0 sur 133, et sept retours de plus sont nommés", () => {
     const c = chiffres(null);
-    // 349 → 356 : les SEPT recettes que `f.rueckweg` portait et que le
-    // générateur ne lisait pas (`ruckwegSansInverse` 32 → 25).
-    expect(c.alle).toBe(356);
+    // 349 → 352 : SEPT recettes que `f.rueckweg` portait et que le générateur
+    // ne lisait pas (+7), moins QUATRE fiches qui déclarent désormais
+    // qu'aucun inverse n'existe (`ohne.RÜCKWEG.keinInverse`, −4) : proposer un
+    // mot au dictionnaire, réécrire le registre des AKTE, renommer une adresse
+    // de la matrice, et poser le statut d'une Fahrt que la phrase ne sait pas
+    // désigner. `ruckwegSansInverse` : 32 au socle → 29.
+    expect(c.alle).toBe(352);
     // 132 et non 133 : DEUX recettes mensongères ont été retirées des fiches
     // (`aktenRepository.setzen`, dont l'état d'avant ne s'écrit pas en littéral ;
     // `distanzRepository.adresseGeaendert`, dont la fiche nommait une sœur avec
     // l'entrée de CETTE porte) et UNE a été posée
     // (`fuhrparkRepository.zuordnungPeriodeSpeichern`, dont le constructeur
     // d'inverse existe depuis le 24.10 au soir).
-    expect(c.mitEingabe).toBe(132);
+    expect(c.mitEingabe).toBe(130);
     expect(c.identisch, "un geste rejoue encore son aller comme retour").toBe(0);
   });
 

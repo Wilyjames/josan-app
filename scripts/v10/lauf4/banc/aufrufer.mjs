@@ -1999,7 +1999,16 @@ export const AUFRUFER = {
     // 26.11) : le banc accusait la porte de ce que son propre constructeur
     // n'avait pas lu. Les deux écritures nomment le même objet.
     const f = await fahrzeugFinden(eingabe.fahrzeug ?? eingabe.fahrzeugId ?? eingabe.kennzeichen);
-    if (f.monde) return f;
+    // 24.10.2026 · LOT GS③ — ET `unspielbar` SE REND AUSSI. `fahrzeugFinden`
+    // a DEUX sorties sans véhicule : `monde` (le parc ne le porte pas) et
+    // `unspielbar` (le geste ne le nomme pas, l.229). Cette ligne ne testait
+    // que la première, et `f.f.id` levait trois lignes plus bas — un
+    // « Cannot read properties of undefined » que le banc comptait comme
+    // « l'essai a levé ». Le trou était latent : il ne s'ouvrait que si un
+    // Mitarbeiter était trouvé ALORS QU'aucun véhicule ne l'était, et c'est
+    // exactement ce que le Rückweg de `fuhrparkRepository.mitarbeiterEntfernt`
+    // produit (son entrée nomme m15 et aucun véhicule, m15 n'en tenant aucun).
+    if (f.monde || f.unspielbar) return f;
     const quiMA = eingabe.mitarbeiter ?? eingabe.mitarbeiterId ?? eingabe.mitarbeiterName ?? eingabe.maId;
     const ma = quiMA ? maVon(quiMA) : null;
     if (!ma) return { monde: `aucun Mitarbeiter « ${quiMA === undefined ? "undefined" : quiMA} » dans le monde` };
@@ -2102,7 +2111,8 @@ export const AUFRUFER = {
   },
   "fuhrparkRepository.protokollAnlegen": async (eingabe, ctx) => {
     const f = await fahrzeugFinden(eingabe.fahrzeug);
-    if (f.monde) return f;
+    // Même trou latent qu'à `zuordnen` ci-dessus, même remède.
+    if (f.monde || f.unspielbar) return f;
     const ma = eingabe.mitarbeiter ? maVon(eingabe.mitarbeiter) : null;
     if (!ma) return { monde: `aucun Mitarbeiter « ${eingabe.mitarbeiter} » dans le monde` };
     // Le relevé du compteur est un CHIFFRE, lu sur le tableau de bord
@@ -2932,18 +2942,26 @@ function satzWaehlen(liste, phrase, feld = "id", karte = null) {
   const passt = ({ satz: x, wirt }) => {
     if (!x || typeof x !== "object") return false;
     if (h.maId) {
-      // 24.10.2026 · LOT GS③ — ET LES CHAMPS QU'UNE FAHRT PORTE VRAIMENT.
-      // Une Fahrgemeinschaft ne porte ni `maId` ni `mitarbeiterId` : elle
-      // porte `fahrerId` et un tableau `mitfahrer: [{ maId, name }]`
-      // (fahrgemeinschaft/repository.js:141 et :298). L'indice d'homme était
-      // donc INERTE sur elle, et les phrases écrites exprès pour la désigner
-      // (« {id de la Fahrgemeinschaft Bestätigt VT2609-B04 Saarbrücken du
-      // 2026-11-30 (m13 + m12)} ») tombaient sur « le dernier des candidats ».
-      // Relevé du 30.11 : le Rückweg de `fahrgemeinschaftenRepository
-      // .statusSetzen` reposait « Bestätigt » sur une Fahrt « Abgelehnt »
-      // — deux objets différents pour les deux jambes d'un même essai.
-      const passagers = Array.isArray(x.mitfahrer) ? x.mitfahrer.map((m) => m && m.maId) : [];
-      const champs = [x.mitarbeiterId, x.maId, x.person, x.personId, x.fahrerId, ...passagers];
+      // 24.10.2026 · LOT GS③ — ESSAI RETIRÉ APRÈS MESURE, relevé gardé.
+      // Une Fahrgemeinschaft ne porte ni `maId` ni `mitarbeiterId` : elle porte
+      // `fahrerId` et `mitfahrer: [{ maId, name }]`
+      // (fahrgemeinschaft/repository.js:141 et :298). L'indice d'homme est donc
+      // INERTE sur elle, et les phrases écrites exprès pour la désigner
+      // (« … du 2026-11-30 (m13 + m12) ») tombent sur « le dernier des
+      // candidats ». J'ai ajouté ces champs ; rejoué sur les 16 jours, cela a
+      // rendu INJOUABLES vingt-cinq gestes de la famille `fahrgemeinschaft`
+      // (empfangBestaetigen, empfangZurueckziehen, mitfahrtAbsagen,
+      // ablehnungAufheben, statusSetzen, bestaetigungAufheben, einsteigen) pour
+      // ZÉRO cellule gagnée : quand l'homme nommé n'est passager d'AUCUN
+      // candidat, tous sont écartés, `satzWaehlen` rend `null`, et le geste
+      // meurt AVANT l'adaptateur de la porte — or `empfangBestaetigen` a un
+      // adaptateur écrit exprès pour cette phrase, qui la résout par la DATE et
+      // le CHANTIER. Le filtre juste tuait donc le résolveur juste.
+      // CE QU'IL FAUDRAIT, et ce n'est pas un champ de plus : que `satzWaehlen`
+      // puisse rendre « je ne sais pas choisir » SANS tuer le geste, pour que
+      // l'adaptateur de la porte ait sa chance. C'est une couture de
+      // `argumenteBauen`, à mesurer par K2 — pas un ajout de dix caractères.
+      const champs = [x.mitarbeiterId, x.maId, x.person, x.personId];
       if (repond(champs) && !champs.some((v) => String(v || "").toLowerCase() === h.maId)) return false;
     }
     if (h.betrag != null) {
@@ -2977,24 +2995,21 @@ function satzWaehlen(liste, phrase, feld = "id", karte = null) {
         if (repond(ids) && !ids.some((v) => !vide(v) && String(v) === String(vraie.id))) return false;
       }
       const attendu = (h.hausClef && SCHLUESSEL_HAUS.get(h.hausClef)) || h.hausName || null;
-      // 24.10.2026 · LOT GS③ — ET LE NOM DE LA MAISON ELLE-MÊME, qui manquait.
-      // La liste consultée n'est pas toujours une collection portée : quand le
-      // champ résolu est `id`, `sammlungAus` rend null et chaque enregistrement
-      // vient SANS hôte (`wirt` nul). Les trois champs ci-dessus ne pouvaient
-      // alors répondre pour une MAISON, dont le nom vit dans son propre `name`
-      // — et l'indice devenait inerte, donc « le dernier de la liste ».
-      // CE QUE CELA A COÛTÉ, lu dans les preuves du 26.11 :
-      // `unterkunftRepository.loeschen`, qui nomme « <id de la fiche VT2609-U05
-      // créée par anlegen> », a supprimé VT2609-U01 MANNHEIM à 13:07 — et à
-      // 23:04 le Rückweg de `unterkunftRepository.tagSetzen` ne retrouvait plus
-      // la maison d'avant (« le parc ne porte pas cette maison, 3 en tout »).
-      // Une maison supprimée par erreur empoisonne tout le reste du jour.
-      // On ne consulte `x.name` que lorsqu'il nomme LUI-MÊME une maison
-      // (`VT2609-U<nn>`) : un `name` de personne ou de pièce ne doit pas se
-      // faire écarter par un indice de maison (la règle « un indice ne filtre
-      // que ce qui peut lui répondre », vingt lignes plus haut).
-      const estNomDeMaison = (v) => /VT2609-U\d/i.test(String(v || ""));
-      const champs = [wirt && wirt.name, x.unterkunft, x.haus, estNomDeMaison(x.name) ? x.name : null];
+      // 24.10.2026 · LOT GS③ — ESSAI RETIRÉ APRÈS MESURE, et le relevé reste
+      // écrit ici pour que personne ne le retente en croyant l'inventer.
+      // J'ai ajouté `x.name` à cette liste quand il nomme lui-même une maison,
+      // en croyant que c'était la cause d'une suppression de maison du 26.11.
+      // DEUX CHOSES L'ONT DÉMENTI. ① Le geste qui supprime VT2609-U01 Mannheim
+      // à 13:07 ce jour-là est un geste de COUVERTURE D'ÉCRAN qui porte la clef
+      // EN CLAIR (`id: "vt2609-uk-01"`) : aucune phrase à résoudre, donc aucun
+      // rapport avec `passt` — j'avais lu la FICHE de la porte au lieu de la
+      // PREUVE du geste, et la fiche nomme une autre maison que le geste.
+      // ② Rejoué sur les 16 jours, l'ajout n'a rien gagné et a fait monter les
+      // gestes qui « décrivent leur donnée sans que le magasin la rende »
+      // (315 au socle → 349), parce qu'un enregistrement écarté fait rendre
+      // `null` à `satzWaehlen` et tue le geste AVANT l'adaptateur qui, lui,
+      // savait le résoudre. Un correctif sans gain mesuré ne se garde pas.
+      const champs = [wirt && wirt.name, x.unterkunft, x.haus];
       if (attendu && repond(champs)) {
         const a = attendu.toLowerCase();
         const dit = (v) => { const t = String(v).trim().toLowerCase(); return a === t || a.includes(t) || t.includes(a); };
