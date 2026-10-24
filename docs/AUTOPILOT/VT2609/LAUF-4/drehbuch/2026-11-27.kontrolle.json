@@ -243,7 +243,18 @@
    ],
    "nach": [
     "2026-11-27|mitarbeiter|ohne-grund|sonstigeAntraegeRepository.tauschKollegeAntwort#kontrolle"
-   ]
+   ],
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "sonstigeAntraegeRepository.tauschKollegeAntwortZuruecknehmen",
+     "eingabe": {
+      "id": "vt2609-av-m09-tausch",
+      "grund": "LAUF 4, essai : la parole du collègue se reprend par la porte de reprise",
+      "akteur": "einsatzleiter",
+      "rolle": "einsatzleiter"
+     }
+    }
+   }
   },
   {
    "id": "2026-11-27|statistiker|falscher-akteur|sonstigeAntraegeRepository.tauschKollegeAntwort#kontrolle",
@@ -7273,12 +7284,12 @@
    ]
   },
   {
-   "id": "2026-11-27|teamleiter|passage|aktenRepository.punktGeprueft#kontrolle",
+   "id": "2026-11-27|projektmanager|passage|aktenRepository.punktGeprueft#kontrolle",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T19:06",
    "akteur": {
-    "profil": "teamleiter",
-    "konto": "p-rolle-teamleiter"
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#aktenRepository.punktGeprueft (src/modules/projekte/repository.js:204)",
@@ -7289,8 +7300,8 @@
     "punkt": "A.2.1",
     "geprueft": true,
     "optionen": {
-     "drole": "teamleiter",
-     "akteur": "Marco Lenz",
+     "drole": "projektmanager",
+     "akteur": "Ruben Alt",
      "grund": ""
     }
    },
@@ -7309,19 +7320,19 @@
    },
    "lesen": [
     {
-     "profil": "teamleiter",
+     "profil": "projektmanager",
      "schirm": "Baustellen-Checkliste",
      "anker": "objekt",
      "ort": "Phase C › Baustellen-Checkliste › colonne OK, la case d'une ligne de contrôle"
     },
     {
-     "profil": "teamleiter",
+     "profil": "master",
      "schirm": "verlauf",
      "anker": "verlauf-zeile",
      "wert": "checkliste_punkt_geprueft"
     },
     {
-     "profil": "teamleiter",
+     "profil": "projektmanager",
      "schirm": "glocke",
      "anker": "glocke",
      "zustand": "absent"
@@ -7408,7 +7419,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marco Lenz : le visa d'UN point de la Baustellen-Checkliste, rangé sous sa CLÉ STABLE sur l'entrée de l'AKTE (state:akten) : geprueft, geprueftVon, geprueftAm, rolle ; sur une reprise, zurueckVon et zurueckAm s'ajoutent SANS effacer l'aller (aktenRepository.punktGeprueft), passage du geste",
+   "text": "Ruben Alt : le visa d'UN point de la Baustellen-Checkliste, rangé sous sa CLÉ STABLE sur l'entrée de l'AKTE (state:akten) : geprueft, geprueftVon, geprueftAm, rolle ; sur une reprise, zurueckVon et zurueckAm s'ajoutent SANS effacer l'aller (aktenRepository.punktGeprueft), passage du geste",
    "rezept": {
     "schirm": "Baustellen-Checkliste",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche aktenRepository.punktGeprueft : ansicht « aucune », chemin « Phase C › Baustellen-Checkliste › colonne OK, la case d'une ligne de contrôle »"
@@ -7431,8 +7442,8 @@
     "punkt": "A.2.1",
     "geprueft": true,
     "optionen": {
-     "drole": "teamleiter",
-     "akteur": "Marco Lenz",
+     "drole": "projektmanager",
+     "akteur": "Ruben Alt",
      "grund": ""
     },
     "basis": {
@@ -7491,7 +7502,7 @@
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche aktenRepository.punktGeprueft : ansicht « aucune », chemin « Phase C › Baustellen-Checkliste › colonne OK, la case d'une ligne de contrôle »"
    },
    "nach": [
-    "2026-11-27|teamleiter|passage|aktenRepository.punktGeprueft#kontrolle"
+    "2026-11-27|projektmanager|passage|aktenRepository.punktGeprueft#kontrolle"
    ],
    "kontrollParameter": {
     "WRONG ACTOR": {
@@ -7523,7 +7534,7 @@
      "grund": "second onglet, reprise du visa"
     },
     "_zweitesOnglet": {
-     "gelesenVor": "2026-11-27|teamleiter|passage|aktenRepository.punktGeprueft#kontrolle"
+     "gelesenVor": "2026-11-27|projektmanager|passage|aktenRepository.punktGeprueft#kontrolle"
     }
    },
    "erwartet": {
@@ -7543,7 +7554,7 @@
    },
    "lesen": [
     {
-     "profil": "teamleiter",
+     "profil": "projektmanager",
      "schirm": "Baustellen-Checkliste",
      "anker": "objekt",
      "ort": "Phase C › Baustellen-Checkliste › colonne OK, la case d'une ligne de contrôle"
@@ -7591,7 +7602,7 @@
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche aktenRepository.punktGeprueft : ansicht « aucune », chemin « Phase C › Baustellen-Checkliste › colonne OK, la case d'une ligne de contrôle »"
    },
    "nach": [
-    "2026-11-27|teamleiter|passage|aktenRepository.punktGeprueft#kontrolle"
+    "2026-11-27|projektmanager|passage|aktenRepository.punktGeprueft#kontrolle"
    ]
   },
   {
@@ -10344,7 +10355,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "defaut : le même problème signalé deux fois est écrit deux fois. Pas de clé déterministe (contrairement à la règle 19 de la maison, suivie par exemple par nichtPlanbarGlockeId chez verwaltung), pas de fenêtre de temps, pas de comparaison de texte. Une pression répétée du bouton remplit la cloche des trois profils.",
-     "quelle": "src/modules/unterkunft/repository.js:2106"
+     "quelle": "src/modules/unterkunft/repository.js:2118"
     },
     {
      "porte": "unterkunft.problemMelden",
@@ -10354,7 +10365,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "problem_gemeldet",
-     "quelle": "src/modules/unterkunft/repository.js:2103"
+     "quelle": "src/modules/unterkunft/repository.js:2115"
     },
     {
      "porte": "unterkunft.problemMelden",
@@ -22329,7 +22340,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.empfangBestaetigen (src/modules/fahrgemeinschaft/repository.js:1208)",
-   "tor": "fahrgemeinschaftenRepository.empfangZurueckziehen",
+   "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:1208",
    "eingabe": {
     "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B06 Nürnberg du 2026-11-27 (m14 + m07 + m15)}",
@@ -22422,7 +22433,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugAnfrageStellen (src/modules/fuhrpark/repository.js:1638)",
-   "tor": "fuhrparkRepository.fahrzeugAnfrageErledigen",
+   "tor": "fuhrparkRepository.fahrzeugAnfrageStellen",
    "torOrt": "src/modules/fuhrpark/repository.js:1638",
    "eingabe": {
     "maId": "m10",
@@ -22509,7 +22520,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielRueckmelden (src/modules/koordination/repository.js:1928)",
-   "tor": "koordinationRepository.zielStatus",
+   "tor": "koordinationRepository.zielRueckmelden",
    "torOrt": "src/modules/koordination/repository.js:1928",
    "eingabe": {
     "id": "vt2609-ziel-einsatzleiter-01",
@@ -22676,12 +22687,12 @@
    }
   },
   {
-   "id": "2026-11-27|teamleiter|ohne-r2|aktenRepository.punktGeprueft#kontrolle",
+   "id": "2026-11-27|projektmanager|ohne-r2|aktenRepository.punktGeprueft#kontrolle",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T21:37",
    "akteur": {
-    "profil": "teamleiter",
-    "konto": "p-rolle-teamleiter"
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#aktenRepository.punktGeprueft (src/modules/projekte/repository.js:204)",
@@ -22692,8 +22703,8 @@
     "punkt": "A.2.1",
     "geprueft": true,
     "optionen": {
-     "drole": "teamleiter",
-     "akteur": "Marco Lenz",
+     "drole": "projektmanager",
+     "akteur": "Ruben Alt",
      "grund": ""
     }
    },
@@ -22702,7 +22713,7 @@
    },
    "lesen": [
     {
-     "profil": "teamleiter",
+     "profil": "projektmanager",
      "schirm": "Baustellen-Checkliste",
      "anker": "objekt",
      "ort": "Phase C › Baustellen-Checkliste › colonne OK, la case d'une ligne de contrôle"
@@ -22738,7 +22749,7 @@
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche aktenRepository.punktGeprueft : ansicht « aucune », chemin « Phase C › Baustellen-Checkliste › colonne OK, la case d'une ligne de contrôle »"
    },
    "nach": [
-    "2026-11-27|teamleiter|passage|aktenRepository.punktGeprueft#kontrolle"
+    "2026-11-27|projektmanager|passage|aktenRepository.punktGeprueft#kontrolle"
    ],
    "kontrollParameter": {
     "RÜCKWEG": {
@@ -22947,7 +22958,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#woerterbuchRepository.annehmen (src/modules/smart/woerterbuchRepository.js:96)",
-   "tor": "woerterbuchRepository.ablehnen",
+   "tor": "woerterbuchRepository.annehmen",
    "torOrt": "src/modules/smart/woerterbuchRepository.js:96",
    "eingabe": {
     "id": "kaiserslauten|baustelle|vt2609-b07 kaiserslautern",
@@ -23037,7 +23048,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#woerterbuchRepository.vorschlagen (src/modules/smart/woerterbuchRepository.js:82)",
-   "tor": "woerterbuchRepository.ablehnen",
+   "tor": "woerterbuchRepository.vorschlagen",
    "torOrt": "src/modules/smart/woerterbuchRepository.js:82",
    "eingabe": {
     "wort": "kaiserslauten",
@@ -23072,8 +23083,7 @@
      "grund": "R2",
      "bedeutung": "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
      "ergebnis": "ok",
-     "erwartung": "R2 : proposer le mot puis l'écarter par ablehnen, avec motif, et relire : la proposition est « abgelehnt » (aucune porte ne retire une proposition autrement)",
-     "ueber": "woerterbuchRepository.ablehnen"
+     "erwartung": "R2 : proposer le mot puis l'écarter par ablehnen, avec motif, et relire : la proposition est « abgelehnt » (aucune porte ne retire une proposition autrement). L'ESSAI A SON PROPRE MOT (LOT GS③, 24.10.2026) : les trois portes du Wörterbuch du 27.11 (vorschlagen 10:00, annehmen 10:15, ablehnen 10:20) jouent toutes LE MÊME `kaiserslauten|baustelle|vt2609-b07 kaiserslautern`, et l'essai du Rückweg passe en phase D, donc APRÈS elles. Il reproposait un mot déjà tranché et son inverse répondait « Dieser Eintrag ist schon entschieden » (relevé du 27.11), un refus qui juge l'ordre du jour, pas la porte. L'aller de l'essai propose donc une seconde faute de frappe du même chantier (« kaiserlautern »), encore vierge à cette heure, et le retour l'écarte : `eintragId` vaut `wortSchluessel(wort)|art|wortSchluessel(name)` (src/lib/smart/woerterbuch.js:69). ET APRÈS CETTE CORRECTION, LA MESURE A DIT NON : le mot propre à l'essai lève bien la collision d'ordre (plus de « schon entschieden »), mais le relevé devient « state:woerterbuch : [...] → [...] », PROPOSER CRÉE UNE ENTRÉE, ET L'ÉCARTER NE LA SUPPRIME PAS. La fiche le disait déjà en toutes lettres : « la proposition est abgelehnt (aucune porte ne retire une proposition autrement) ». Il n'existe donc aucun inverse de `vorschlagen` : le dictionnaire garde la trace de ce qui a été proposé, et c'est voulu. R2 (« reposer l'ancien par la même porte ») ne s'applique pas à une création. `keinInverse` le déclare, le contrôle se compte dans `ruckwegSansInverse`, et le banc rend NICHT SPIELBAR, la mesure juste."
     }
    ],
    "deckt": [
@@ -23087,22 +23097,10 @@
     "spielbar": false,
     "motif": "aucun bouton : la porte est exposée par useWoerterbuch.vorschlagen, aucun écran ne l'appelle encore (le Wörterbuch ne montre que annehmen et ablehnen)"
    },
-   "text": "RÜCKWEG (R2) de woerterbuchRepository.vorschlagen : R2 : proposer le mot puis l'écarter par ablehnen, avec motif, et relire : la proposition est « abgelehnt » (aucune porte ne retire une proposition autrement)",
+   "text": "RÜCKWEG (R2) de woerterbuchRepository.vorschlagen : R2 : proposer le mot puis l'écarter par ablehnen, avec motif, et relire : la proposition est « abgelehnt » (aucune porte ne retire une proposition autrement). L'ESSAI A SON PROPRE MOT (LOT GS③, 24.10.2026) : les trois portes du Wörterbuch du 27.11 (vorschlagen 10:00, annehmen 10:15, ablehnen 10:20) jouent toutes LE MÊME `kaiserslauten|baustelle|vt2609-b07 kaiserslautern`, et l'essai du Rückweg passe en phase D, donc APRÈS elles. Il reproposait un mot déjà tranché et son inverse répondait « Dieser Eintrag ist schon entschieden » (relevé du 27.11), un refus qui juge l'ordre du jour, pas la porte. L'aller de l'essai propose donc une seconde faute de frappe du même chantier (« kaiserlautern »), encore vierge à cette heure, et le retour l'écarte : `eintragId` vaut `wortSchluessel(wort)|art|wortSchluessel(name)` (src/lib/smart/woerterbuch.js:69). ET APRÈS CETTE CORRECTION, LA MESURE A DIT NON : le mot propre à l'essai lève bien la collision d'ordre (plus de « schon entschieden »), mais le relevé devient « state:woerterbuch : [...] → [...] », PROPOSER CRÉE UNE ENTRÉE, ET L'ÉCARTER NE LA SUPPRIME PAS. La fiche le disait déjà en toutes lettres : « la proposition est abgelehnt (aucune porte ne retire une proposition autrement) ». Il n'existe donc aucun inverse de `vorschlagen` : le dictionnaire garde la trace de ce qui a été proposé, et c'est voulu. R2 (« reposer l'ancien par la même porte ») ne s'applique pas à une création. `keinInverse` le déclare, le contrôle se compte dans `ruckwegSansInverse`, et le banc rend NICHT SPIELBAR, la mesure juste.",
    "nach": [
     "2026-11-27|master|passage|woerterbuchRepository.vorschlagen#kontrolle"
-   ],
-   "kontrollParameter": {
-    "RÜCKWEG": {
-     "tor": "woerterbuchRepository.ablehnen",
-     "eingabe": {
-      "id": "kaiserslauten|baustelle|vt2609-b07 kaiserslautern",
-      "wer": "Wilfrid Nya",
-      "grund": "LAUF 4, essai R2 : proposition retirée",
-      "rolle": "master",
-      "zeit": "2026-11-27T10:30:00.000Z"
-     }
-    }
-   }
+   ]
   },
   {
    "id": "2026-11-27|teamleiter|ohne-r2|entscheidungRepository.statusSetzen#kontrolle",

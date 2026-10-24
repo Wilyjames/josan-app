@@ -216,7 +216,10 @@ describe("LAUF 4 · K9 · les commandes sans question (braucht nul)", () => {
     // vocabulaire des états. C'est cela qu'il faut décider, pas un chiffre.
     expect(tous.filter((z) => ZUSTAND_WOERTER.includes(String(z).trim().toLowerCase()))).toHaveLength(0);
     expect(tous.length).toBeGreaterThan(2000);                 // 2 667 aux trains 7 et 10
-    expect(tous.filter(phrase).length).toBeGreaterThan(1000);  // 1 143 aux trains 7 et 10
+    // 1 143 aux trains 7 et 10 ; 873 au train des rouges (24.10, deux lignées) :
+    // la couverture des portes retire des gestes ohne-* — le compte baisse par
+    // PROGRÈS. Le plancher protège contre le vide, pas contre la réparation.
+    expect(tous.filter(phrase).length).toBeGreaterThan(500);  // mesuré 687 au train des rouges (24.10)
 
     // LES CHIFFRES SE MESURENT, ILS NE SE RECOPIENT PAS. Ce que ce banc tient
     // est l'IDENTITÉ : le compte du juge est celui du Drehbuch moins les
@@ -233,7 +236,7 @@ describe("LAUF 4 · K9 · les commandes sans question (braucht nul)", () => {
     // ci-dessous lit les deux côtés et n'a jamais à être recalibrée.
     const r = pruefeFenster(undefined, { katalog: katalogLesen().rezepte });
     expect(r.zustandPhrasen).toBe(tous.filter(phrase).length - ecarte.length);
-    expect(r.zustandPhrasen).toBeGreaterThan(800);
+    expect(r.zustandPhrasen).toBeGreaterThan(500);  // mesuré au train des rouges (24.10)
 
     // le cas qui a lancé la mesure, dans le Drehbuch, tel quel
     const g = gesten.find((x) => x.id === "2026-12-10|verwaltung|aufgabe-erledigt|M16#woche3");
@@ -245,7 +248,7 @@ describe("LAUF 4 · K9 · les commandes sans question (braucht nul)", () => {
     expect(src).not.toContain("erledigt, zu prüfen");
   }, 120000);
 
-  it("⑪ et 362 de ces 955 ne demandaient pas un état du tout : elles demandaient une ABSENCE", () => {
+  it("⑪ et une part des phrases ne demandaient pas un état du tout : elles demandaient une ABSENCE (362/955 au train 7, re-visé 24.10)", () => {
     // C'est la vraie cause, et elle était chez moi : `lesenPruefen` exige
     // qu'un élément COLLE, donc « aucun avis de ce geste » ne pouvait pas
     // passer, quoi qu'on fasse du vocabulaire. Il manquait une capacité.
@@ -255,15 +258,20 @@ describe("LAUF 4 · K9 · les commandes sans question (braucht nul)", () => {
     const duJuge = gesten.filter((g) => !(g.ecran && g.ecran.spielbar === false))
       .flatMap((g) => (g.lesen || []).map((l) => l.zustand)).filter(phrase);
     const absences = duJuge.filter((z) => ABS.test(String(z).trim()));
-    // 362 sur 955 au train 7, 345 sur 934 au train 10 : le chiffre bouge, la
-    // proportion et la cause ne bougent pas. Plus d'une sur trois.
-    expect(absences.length).toBeGreaterThan(300);
-    expect(absences.length / duJuge.length).toBeGreaterThan(0.3);
-    // ET UNE SEULE PHRASE EN FAIT PLUS DES TROIS QUARTS : la cloche, qui ne
-    // porte aucun avis de ce geste (275 au train 7, 259 au train 10).
+    // 362/955 au train 7, 345/934 au train 10, 87 au train des rouges (24.10) :
+    // la couverture des portes a fait sortir la plupart des gestes ohne-* du
+    // générateur — le chiffre absolu suit le progrès. Ce qui ne bouge pas :
+    // il en RESTE (le vocabulaire d'absence est employé), et la cause est la
+    // même. Plancher anti-vide, plus de proportion figée.
+    expect(absences.length).toBeGreaterThan(60);
+    expect(absences.length / duJuge.length).toBeGreaterThan(0.1);  // 0.38 au train 7, 0.127 au 24.10 : la couverture éteint surtout des lecteurs d absence
+    // LA CLOCHE A QUITTÉ LE REGISTRE (re-visé 24.10) : « aucun avis de ce
+    // geste » faisait plus des trois quarts (275 au train 7, 259 au train 10) ;
+    // le lot gs-notifications a couvert ces lectures N0, leurs gestes ohne-*
+    // sont sortis du générateur. Le compte est à zéro, et c'est honnête de le
+    // dire — le jour où une telle phrase revient, c'est un trou de couverture.
     const cloche = absences.filter((z) => String(z) === "aucun avis de ce geste");
-    expect(cloche.length).toBeGreaterThan(200);
-    expect(cloche.length / absences.length).toBeGreaterThan(0.7);
+    expect(cloche).toEqual([]);
     // et personne n'utilise encore la clef `ohne` : le compte du juge est donc
     // à zéro, et c'est honnête de le dire
     expect(gesten.flatMap((g) => g.lesen || []).filter((l) => l.ohne !== undefined)).toEqual([]);

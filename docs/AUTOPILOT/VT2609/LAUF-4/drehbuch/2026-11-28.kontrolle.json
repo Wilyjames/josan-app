@@ -3344,7 +3344,7 @@
    "tor": "fahrgemeinschaftenRepository.durchgefuehrtSetzen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:1183",
    "eingabe": {
-    "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B01 Frankfurt du 2026-11-28}",
+    "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B01 Frankfurt du 2026-11-28 (m03 + m04 + m05)}",
     "ja": false,
     "akteur": "Bettina Rau",
     "_zweitesOnglet": {
@@ -16242,6 +16242,15 @@
    "rezept": {
     "schirm": "notation",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche notationRepository.stellungnahmeStatus : ansicht « notation », chemin « Notation & Stellungnahme › Stellungnahme › ✓ Erledigt »"
+   },
+   "kontrollParameter": {
+    "RÜCKWEG": {
+     "tor": "notationRepository.stellungnahmeStatus",
+     "eingabe": {
+      "id": "st-vt2609-b05-2026-11-28",
+      "status": "offen"
+     }
+    }
    }
   },
   {
@@ -22199,7 +22208,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte empile une seconde Belegung (id neuve) sur le même lit et les mêmes nuits ; rien n'est refusé, le lit doublé est signalé au Verlauf et à la cloche",
-     "quelle": "src/modules/unterkunft/repository.js:298"
+     "quelle": "src/modules/unterkunft/repository.js:303"
     },
     {
      "porte": "unterkunftRepository.belegen",
@@ -22209,7 +22218,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "belegt",
-     "quelle": "src/modules/unterkunft/repository.js:317"
+     "quelle": "src/modules/unterkunft/repository.js:322"
     },
     {
      "porte": "unterkunftRepository.belegen",
@@ -22567,7 +22576,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "belegung_geaendert",
-     "quelle": "src/modules/unterkunft/repository.js:410"
+     "quelle": "src/modules/unterkunft/repository.js:415"
     },
     {
      "porte": "unterkunftRepository.belegungAendern",
@@ -23243,7 +23252,7 @@
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée, la porte écrit une seconde Zahlung (id neuve) : les encaissements s'ajoutent, rien n'est remplacé",
-     "quelle": "src/modules/unterkunft/repository.js:544"
+     "quelle": "src/modules/unterkunft/repository.js:549"
     },
     {
      "porte": "unterkunftRepository.zahlungErfassen",
@@ -27809,8 +27818,8 @@
     "punkt": "A.2.1",
     "geprueft": true,
     "optionen": {
-     "drole": "teamleiter",
-     "akteur": "Marco Lenz",
+     "drole": "projektmanager",
+     "akteur": "Ruben Alt",
      "grund": ""
     },
     "basis": {
@@ -41254,7 +41263,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "belegung_beendet",
-     "quelle": "src/modules/unterkunft/repository.js:758"
+     "quelle": "src/modules/unterkunft/repository.js:763"
     },
     {
      "porte": "unterkunftRepository.mitarbeiterEntfernt",
@@ -42506,7 +42515,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#chatRepository.dispoSenden (src/modules/chat/repository.js:1055)",
-   "tor": "chatRepository.nachrichtZuruecknehmen",
+   "tor": "chatRepository.dispoSenden",
    "torOrt": "src/modules/chat/repository.js:1055",
    "eingabe": {
     "konvId": "<id du fil rendu par chatRepository.schichtKonvId(schicht) — au banc de la maison wochenFaeden(woche)[0].id>",
@@ -42680,7 +42689,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSetzenViele (src/modules/datencenter/registerRepository.js:503)",
-   "tor": "dokumentregisterZeigerRepository.zeigerSchliessen",
+   "tor": "dokumentregisterZeigerRepository.zeigerSetzenViele",
    "torOrt": "src/modules/datencenter/registerRepository.js:503",
    "eingabe": {
     "liste": [
@@ -42761,7 +42770,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#distanzRepository.adresseGeaendert (src/modules/einsatzsteuerung/repository.js:377)",
-   "tor": "distanzRepository.setzenViele",
+   "tor": "distanzRepository.adresseGeaendert",
    "torOrt": "src/modules/einsatzsteuerung/repository.js:377",
    "eingabe": {
     "alt": "Im Hauptbahnhof, 60329 Frankfurt",
@@ -42798,8 +42807,7 @@
      "grund": "R2",
      "bedeutung": "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
      "ergebnis": "ok",
-     "erwartung": "R2 : rendre l'ancienne adresse par la même porte (alt et neu échangés) ne ramène pas les cases retirées : elles se redemandent (fehlendeStrecken) et se reposent par setzenViele",
-     "ueber": "distanzRepository.setzenViele"
+     "erwartung": "R2 N'A PAS D'INVERSE JOUABLE ICI, et le couple (tor, eingabe) a été RETIRÉ (LOT GS③, 24.10.2026). La fiche nommait `distanzRepository.setzenViele` comme porte de retour et lui donnait une entrée `{alt, neu}`, l'entrée de CETTE porte, pas de la sienne : `setzenViele` attend un tableau `paare`, et le relevé du 28.11 l'a dit tel quel, « (paare || []).filter is not a function ». L'essai lui-même décrit TROIS jambes (« rendre l'ancienne adresse par la même porte ne ramène pas les cases retirées : elles se redemandent par fehlendeStrecken et se reposent par setzenViele ») là où le banc en joue deux. Échanger `alt` et `neu` par la même porte rend bien l'adresse, mais PAS les cases de la matrice que le renommage a retirées : la fiche le disait déjà, et un retour incomplet n'est pas un retour. Sans inverse nommé, le contrôle se compte dans `ruckwegSansInverse` et le banc rend NICHT SPIELBAR, la mesure juste. Ce qu'il faudrait pour le jouer : un essai à trois jambes, qui n'existe pas au banc. ET L'INJOUABLE EST DÉCLARÉ : sans entrée d'inverse, cette porte se rejouait avec l'entrée de l'aller, renommer deux fois, donc ne rien faire la seconde, et le banc rendait « remet ce que l'écran relit », un VERT CREUX (mesuré au rejeu du 24.10 au soir). `keinInverse` le dit."
     }
    ],
    "deckt": [
@@ -42812,7 +42820,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "RÜCKWEG (R2) de distanzRepository.adresseGeaendert : R2 : rendre l'ancienne adresse par la même porte (alt et neu échangés) ne ramène pas les cases retirées : elles se redemandent (fehlendeStrecken) et se reposent par setzenViele",
+   "text": "RÜCKWEG (R2) de distanzRepository.adresseGeaendert : R2 N'A PAS D'INVERSE JOUABLE ICI, et le couple (tor, eingabe) a été RETIRÉ (LOT GS③, 24.10.2026). La fiche nommait `distanzRepository.setzenViele` comme porte de retour et lui donnait une entrée `{alt, neu}`, l'entrée de CETTE porte, pas de la sienne : `setzenViele` attend un tableau `paare`, et le relevé du 28.11 l'a dit tel quel, « (paare || []).filter is not a function ». L'essai lui-même décrit TROIS jambes (« rendre l'ancienne adresse par la même porte ne ramène pas les cases retirées : elles se redemandent par fehlendeStrecken et se reposent par setzenViele ») là où le banc en joue deux. Échanger `alt` et `neu` par la même porte rend bien l'adresse, mais PAS les cases de la matrice que le renommage a retirées : la fiche le disait déjà, et un retour incomplet n'est pas un retour. Sans inverse nommé, le contrôle se compte dans `ruckwegSansInverse` et le banc rend NICHT SPIELBAR, la mesure juste. Ce qu'il faudrait pour le jouer : un essai à trois jambes, qui n'existe pas au banc. ET L'INJOUABLE EST DÉCLARÉ : sans entrée d'inverse, cette porte se rejouait avec l'entrée de l'aller, renommer deux fois, donc ne rien faire la seconde, et le banc rendait « remet ce que l'écran relit », un VERT CREUX (mesuré au rejeu du 24.10 au soir). `keinInverse` le dit.",
    "rezept": {
     "schirm": "plan",
     "ankerVorschlag": [
@@ -42825,17 +42833,7 @@
    ],
    "nach": [
     "2026-11-28|einsatzleiter|passage|distanzRepository.adresseGeaendert#kontrolle"
-   ],
-   "kontrollParameter": {
-    "RÜCKWEG": {
-     "tor": "distanzRepository.setzenViele",
-     "eingabe": {
-      "alt": "Hauptbahnhof Süd, 60329 Frankfurt",
-      "neu": "Im Hauptbahnhof, 60329 Frankfurt",
-      "akteur": "stammdaten"
-     }
-    }
-   }
+   ]
   },
   {
    "id": "2026-11-28|fahrgemeinschaft|ohne-r2|fahrgemeinschaftenRepository.durchgefuehrtSetzen#kontrolle",
@@ -42916,7 +42914,7 @@
     "RÜCKWEG": {
      "tor": "fahrgemeinschaftenRepository.durchgefuehrtSetzen",
      "eingabe": {
-      "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B01 Frankfurt du 2026-11-28}",
+      "id": "{id de la Fahrgemeinschaft Bestätigt VT2609-B01 Frankfurt du 2026-11-28 (m03 + m04 + m05)}",
       "ja": false,
       "akteur": "Nils Broder"
      }
@@ -43017,7 +43015,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fuhrparkRepository.fahrzeugDokumentAnlegen (src/modules/fuhrpark/repository.js:1637)",
-   "tor": "fuhrparkRepository.fahrzeugDokumentLoeschen",
+   "tor": "fuhrparkRepository.fahrzeugDokumentAnlegen",
    "torOrt": "src/modules/fuhrpark/repository.js:1637",
    "eingabe": {
     "fahrzeugId": "vt2609-fz-08",
@@ -43195,7 +43193,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtArchivieren (src/modules/koordination/repository.js:1933)",
-   "tor": "koordinationRepository.berichtWiederherstellen",
+   "tor": "koordinationRepository.berichtArchivieren",
    "torOrt": "src/modules/koordination/repository.js:1933",
    "eingabe": {
     "id": "vt2609-bericht-fuhrpark-01",
@@ -44027,7 +44025,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#aktenRepository.konsolidieren (src/modules/projekte/repository.js:253)",
-   "tor": "aktenRepository.setzen",
+   "tor": "aktenRepository.konsolidieren",
    "torOrt": "src/modules/projekte/repository.js:253",
    "eingabe": {
     "gruppe": {
@@ -44070,7 +44068,7 @@
      "grund": "R2",
      "bedeutung": "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
      "ergebnis": "ok",
-     "erwartung": "R2 : ouvrir le dossier, puis réécrire l'ancien registre (sans l'entrée) par aktenRepository.setzen et relire : l'entrée a disparu mais le numéro tiré reste sauté, le compteur ne recule jamais",
+     "erwartung": "R2 : ouvrir le dossier, puis réécrire l'ancien registre (sans l'entrée) par aktenRepository.setzen et relire : l'entrée a disparu mais le numéro tiré reste sauté, le compteur ne recule jamais. MAIN DU RETOUR (LOT GS③, 24.10.2026) : consolider se joue en `lnb`, mais `setzen` n'écrit qu'avec le droit `projekte` (projekte/repository.js:58) ; joué dans la session de l'aller, le retour rendait « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (lnb) », un refus qui juge la session, pas la porte. `rueckAkteur` nomme la main du retour, et c'est celle que l'eingabe nommait déjà dans ses `optionen`.",
      "ueber": "aktenRepository.setzen"
     }
    ],
@@ -44084,7 +44082,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "RÜCKWEG (R2) de aktenRepository.konsolidieren : R2 : ouvrir le dossier, puis réécrire l'ancien registre (sans l'entrée) par aktenRepository.setzen et relire : l'entrée a disparu mais le numéro tiré reste sauté, le compteur ne recule jamais",
+   "text": "RÜCKWEG (R2) de aktenRepository.konsolidieren : R2 : ouvrir le dossier, puis réécrire l'ancien registre (sans l'entrée) par aktenRepository.setzen et relire : l'entrée a disparu mais le numéro tiré reste sauté, le compteur ne recule jamais. MAIN DU RETOUR (LOT GS③, 24.10.2026) : consolider se joue en `lnb`, mais `setzen` n'écrit qu'avec le droit `projekte` (projekte/repository.js:58) ; joué dans la session de l'aller, le retour rendait « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (lnb) », un refus qui juge la session, pas la porte. `rueckAkteur` nomme la main du retour, et c'est celle que l'eingabe nommait déjà dans ses `optionen`.",
    "rezept": {
     "schirm": "ln",
     "ankerVorschlag": [
@@ -44112,6 +44110,9 @@
        "akteur": "Ruben Alt",
        "grund": "LAUF 4, essai R2 : dossier retiré"
       }
+     },
+     "akteur": {
+      "profil": "projektmanager"
      }
     }
    }
@@ -44169,7 +44170,7 @@
      "grund": "R2",
      "bedeutung": "Das Tor ersetzt einen Wert an einem bestehenden Eintrag: derselbe Griff setzt den vorigen zurück — ein Zwillingstor wäre dieselbe Zeile zweimal. (Wer etwas ANLEGT, schuldet dagegen ein Tor, das es zurücknimmt.)",
      "ergebnis": "ok",
-     "erwartung": "R2 : poser le nouveau registre, reposer l'ancien registre par la même porte et relire : les entrées d'avant sont revenues, le compteur au carnet n'a pas reculé"
+     "erwartung": "R2 NE SE JOUE PAS SUR CETTE PORTE, et l'entrée d'inverse a été RETIRÉE (LOT GS③, 24.10.2026). La fiche faisait reposer un registre VIDE comme « l'ancien », et le relevé du 28.11 l'a dit mot pour mot : « state:akten.eintraege : [{AKTE-2026-0001 …}] → [] ». L'état d'avant n'est pas vide : c'est le registre que `aktenRepository.konsolidieren` vient d'écrire le même jour. ET IL NE PEUT PAS S'ÉCRIRE EN LITTÉRAL : chaque entrée porte `angelegtAm` et `geaendertAm`, des heures nées à l'exécution (le footprint les normalise en « <zeit> ») ; une fiche qui les recopie à la main reposerait d'autres heures, donc un autre registre. Cette porte écrit le registre ENTIER qu'on lui donne : son seul retour exact serait de lui redonner ce que le monde portait, et une fiche ne lit pas le monde. Le contrôle se compte donc dans `ruckwegSansInverse` et le banc rend NICHT SPIELBAR, ce qui est la mesure juste ; le jour où `aufrufer.mjs` saura relire le registre avant le geste et le reposer, la recette sera `{ tor: \"aktenRepository.setzen\", eingabe: { register: \"<le registre lu avant le geste>\", optionen: { drole: \"projektmanager\", akteur: \"Ruben Alt\", grund: \"LAUF 4, essai R2 : ancien registre reposé\" } } }`. Le compteur, lui, ne reculera jamais : « le plus haut l'emporte » est la règle de la porte, et un numéro sauté est voulu. ET L'INJOUABLE EST DÉCLARÉ, pas laissé au hasard : retirer la seule entrée d'inverse faisait rejouer CETTE porte avec l'entrée de l'aller, donc réécrire deux fois le même registre, et le banc rendait « remet l'état d'avant », un VERT CREUX (mesuré au rejeu du 24.10 au soir). `keinInverse` le dit."
     }
    ],
    "deckt": [
@@ -44183,26 +44184,10 @@
     "spielbar": false,
     "motif": "aucun écran : aucun appelant dans l'app hors tests (le registre s'ouvre par konsolidieren)"
    },
-   "text": "RÜCKWEG (R2) de aktenRepository.setzen : R2 : poser le nouveau registre, reposer l'ancien registre par la même porte et relire : les entrées d'avant sont revenues, le compteur au carnet n'a pas reculé",
+   "text": "RÜCKWEG (R2) de aktenRepository.setzen : R2 NE SE JOUE PAS SUR CETTE PORTE, et l'entrée d'inverse a été RETIRÉE (LOT GS③, 24.10.2026). La fiche faisait reposer un registre VIDE comme « l'ancien », et le relevé du 28.11 l'a dit mot pour mot : « state:akten.eintraege : [{AKTE-2026-0001 …}] → [] ». L'état d'avant n'est pas vide : c'est le registre que `aktenRepository.konsolidieren` vient d'écrire le même jour. ET IL NE PEUT PAS S'ÉCRIRE EN LITTÉRAL : chaque entrée porte `angelegtAm` et `geaendertAm`, des heures nées à l'exécution (le footprint les normalise en « <zeit> ») ; une fiche qui les recopie à la main reposerait d'autres heures, donc un autre registre. Cette porte écrit le registre ENTIER qu'on lui donne : son seul retour exact serait de lui redonner ce que le monde portait, et une fiche ne lit pas le monde. Le contrôle se compte donc dans `ruckwegSansInverse` et le banc rend NICHT SPIELBAR, ce qui est la mesure juste ; le jour où `aufrufer.mjs` saura relire le registre avant le geste et le reposer, la recette sera `{ tor: \"aktenRepository.setzen\", eingabe: { register: \"<le registre lu avant le geste>\", optionen: { drole: \"projektmanager\", akteur: \"Ruben Alt\", grund: \"LAUF 4, essai R2 : ancien registre reposé\" } } }`. Le compteur, lui, ne reculera jamais : « le plus haut l'emporte » est la règle de la porte, et un numéro sauté est voulu. ET L'INJOUABLE EST DÉCLARÉ, pas laissé au hasard : retirer la seule entrée d'inverse faisait rejouer CETTE porte avec l'entrée de l'aller, donc réécrire deux fois le même registre, et le banc rendait « remet l'état d'avant », un VERT CREUX (mesuré au rejeu du 24.10 au soir). `keinInverse` le dit.",
    "nach": [
     "2026-11-28|projektmanager|passage|aktenRepository.setzen#kontrolle"
-   ],
-   "kontrollParameter": {
-    "RÜCKWEG": {
-     "tor": "aktenRepository.setzen",
-     "eingabe": {
-      "register": {
-       "eintraege": [],
-       "zaehler": {}
-      },
-      "optionen": {
-       "drole": "projektmanager",
-       "akteur": "Ruben Alt",
-       "grund": "LAUF 4, essai R2 : ancien registre reposé"
-      }
-     }
-    }
-   }
+   ]
   },
   {
    "id": "2026-11-28|master|ohne-r2|dossierRepository.abgleichen#kontrolle",
@@ -44397,7 +44382,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.aufschieben (src/modules/smart/dossierRepository.js:148)",
-   "tor": "dossierRepository.wiederOeffnen",
+   "tor": "dossierRepository.aufschieben",
    "torOrt": "src/modules/smart/dossierRepository.js:148",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
@@ -44479,7 +44464,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.entscheiden (src/modules/smart/dossierRepository.js:168)",
-   "tor": "dossierRepository.wiederOeffnen",
+   "tor": "dossierRepository.entscheiden",
    "torOrt": "src/modules/smart/dossierRepository.js:168",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
@@ -44647,7 +44632,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.loesungBestaetigen (src/modules/smart/dossierRepository.js:194)",
-   "tor": "dossierRepository.wiederOeffnen",
+   "tor": "dossierRepository.loesungBestaetigen",
    "torOrt": "src/modules/smart/dossierRepository.js:194",
    "eingabe": {
     "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
@@ -45088,7 +45073,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.belegen (src/modules/unterkunft/repository.js:286)",
-   "tor": "unterkunftRepository.freigeben",
+   "tor": "unterkunftRepository.belegen",
    "torOrt": "src/modules/unterkunft/repository.js:286",
    "eingabe": {
     "id": "vt2609-uk-02",
@@ -45363,7 +45348,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#unterkunftRepository.zahlungErfassen (src/modules/unterkunft/repository.js:592)",
-   "tor": "unterkunftRepository.zahlungLoeschen",
+   "tor": "unterkunftRepository.zahlungErfassen",
    "torOrt": "src/modules/unterkunft/repository.js:592",
    "eingabe": {
     "id": "vt2609-uk-03",
@@ -45596,7 +45581,7 @@
    ],
    "kontrollParameter": {
     "RÜCKWEG": {
-     "tor": "koordinationRepository.entscheidungVertagen",
+     "tor": "koordinationRepository.entscheidungAufschubZuruecknehmen",
      "eingabe": {
       "lfd": "material_nicht_bereit:VT2609-B04|abgelehnt|<zeit rendue par le refus>",
       "grund": "LAUF 4, essai : Ablehnung auf dem falschen Dossier, zurückgenommen",

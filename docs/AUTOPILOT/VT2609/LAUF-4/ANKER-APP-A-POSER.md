@@ -7,7 +7,7 @@ vérifiées par `node scripts/v10/lauf4/leser-anker-poser.mjs`. Il remplace
 | table | tête de la mesure | noms | citations |
 |---|---|---|---|
 | `ANKER-LECTEUR-K7` (woche3 + stoerung) | `30855b13d` | 52 | 236 |
-| `ANKER-LECTEUR-KONTROLLE` (kontrolle) | `30855b13d` | 162 | 1 395 |
+| `ANKER-LECTEUR-KONTROLLE` (kontrolle) | `30855b13d` | 162 | 1 402 |
 | `ANKER-LECTEUR-V3` (v3) | `30855b13d` | 494 | 2 586 |
 
 Verdict : `node scripts/v10/lauf4/leser-anker.mjs --pruefen` (puis `--lots kontrolle`, `--lots v3`),
@@ -49,8 +49,8 @@ dans une pose neuve.
 | lignes dans les trois tables | 708 |
 | noms distincts | 579 |
 | dont cités dans plus d’un lot | 113 |
-| **ancres d’app à poser** | **230 noms, 1 832 citations** |
-| dont sur un écran que le Drehbuch ne déclare pas sans écran | **1 831** |
+| **ancres d’app à poser** | **230 noms, 1 839 citations** |
+| dont sur un écran que le Drehbuch ne déclare pas sans écran | **1 838** |
 | sur | 38 fichiers, **79 endroits** |
 
 Un nom cité dans deux lots est **une seule pose**. Les 230 noms à poser ne font que
@@ -153,9 +153,9 @@ Les 73 noms ne font que **37 poses** : plusieurs recettes visent le même écran
 | `src/legacy/App.jsx` · MaterialView | 2 | 31 | `material` (27)<br>`hoch474-material` (4) |
 | `src/modules/fuhrpark/components/FuhrparkBereich.jsx` · FuhrparkBereich | 11 | 25 | `hoch474-fzkosten` (4)<br>`hoch474-fzliste` (4)<br>`hoch474-fzprotokoll` (4)<br>`hoch474-fzzuord` (4)<br>`hoch474-fzfahrten` (3)<br>`hoch474-fzadac` (1)<br>`hoch474-fzereignis` (1)<br>`hoch474-fzfuehrerschein` (1)<br>`hoch474-fzpostfach` (1)<br>`hoch474-fzversicherung` (1)<br>`hoch474-fzwartung` (1) |
 | `src/legacy/App.jsx` · MA | 7 | 21 | `hoch474-ma-stunden` (5)<br>`hoch474-ma-antr` (4)<br>`hoch474-ma-heute` (4)<br>`hoch474-ma-plan` (4)<br>`hoch474-ma-profil` (2)<br>`hoch474-ma-chat` (1)<br>`hoch474-ma-material` (1) |
+| `src/legacy/App.jsx` · KraftstoffFuelView | 2 | 18 | `fuel` (14)<br>`hoch474-fuel` (4) |
 | `src/modules/verwaltung/components/VerwaltungBereich.jsx` · VerwaltungBereich | 6 | 15 | `hoch474-dokumente` (4)<br>`hoch474-medizinisch` (4)<br>`hoch474-urlaubverw` (4)<br>`hoch474-bestaetigungen` (1)<br>`hoch474-kosten` (1)<br>`hoch474-psakleidung` (1) |
 | `src/modules/koordination/components/TeamleiterBereich.jsx` · TeamleiterBereich | 4 | 13 | `hoch474-koord` (4)<br>`hoch474-todosall` (4)<br>`hoch474-ziele` (4)<br>`hoch474-ueberwachung` (1) |
-| `src/legacy/App.jsx` · KraftstoffFuelView | 2 | 11 | `fuel` (7)<br>`hoch474-fuel` (4) |
 | `src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx` · FahrgemeinschaftBereich | 2 | 11 | `fahrgemeinschaft` (7)<br>`hoch474-fahrgemeinschaft` (4) |
 | `src/legacy/App.jsx` · PlanEdit | 3 | 6 | `hoch474-plan` (4)<br>`hoch474-wochenplan-reihe` (1)<br>`hoch474-wochenplan-woche` (1) |
 | `src/legacy/App.jsx` · WeekPicker | 2 | 5 | `hoch474-durchfuehrung` (4)<br>`hoch474-wa` (1) |
@@ -218,7 +218,7 @@ fichier ouvert une fois le soit pour tout ce qu’il porte.
 | `statistiker-periode` | 4 | K7, V3 | KostenTab (1281-1871) | le selecteur de periode de l'onglet Kosten |
 | `statistiker-rentab-export` | 2 | V3 | StatistikBereich (990+) | les exports de la Rentabilität (PDF/Excel Premium, CSV, DATEV) — `StatistikBereich.jsx` n'ancre que trois etats, aucun geste |
 
-### `src/legacy/App.jsx` — 77 ancre(s), 346 citation(s)
+### `src/legacy/App.jsx` — 77 ancre(s), 353 citation(s)
 
 | nom cité | cit. | lots | composant / endroit | ce qu’il faut pouvoir lire |
 |---|---|---|---|---|
@@ -227,6 +227,7 @@ fichier ouvert une fois le soit pour tout ce qu’il porte.
 | `einsatzleiter-msgs-envoyer` | 17 | K7, KONTROLLE, V3 | MsgsView | le fil d'un destinataire et la ligne d'un message envoye |
 | `mitarbeiter-fahrzeug` | 17 | K7, V3 | MaProfil (21439+) | la carte « Mein Fahrzeug » : immatriculation, periode d'attribution, etat (uebernommen / Panne / kein Fahrzeug) |
 | `mitarbeiter-unterkunft` | 17 | K7, KONTROLLE, V3 | MaProfil / bloc Meine Unterkunft | la carte du logement : nom, adresse, periode, etat (beendet) |
+| `fuel` ② | 14 | KONTROLLE | KraftstoffFuelView (14884-15022) | l'ELEMENT RACINE de l'ecran, avec le nom de la vue lui-meme (`data-anker="fuel"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
 | `mitarbeiter-lohnabrechnung` | 11 | K7, V3 | MaProfil (21439+) | la ligne d'un bulletin depose (mois, montant, lien de telechargement) |
 | `statistiker-finanzen-rechnung` | 10 | K7, V3 | FinanzenView | la ligne d'un Kasten avec sa Rechnungs-Nr. et son montant |
 | `einsatzleiter-wa-rueckmeldung` | 9 | K7, KONTROLLE, V3 | WhatsAppExport | la ligne d'une personne dans la liste WhatsApp, son etat et les gestes relancer / bestaetigt / retirer |
@@ -236,7 +237,6 @@ fichier ouvert une fois le soit pour tout ce qu’il porte.
 | `einsatzleiter-antr-au-fehlt` | 7 | V3 | MA (21418+) | l'etat « AU manquante encore visible » des Antraege : le dossier reste ouvert tant que l'arret de travail n'est pas depose, et rien ne nomme cet etat. Les trois boutons voisins sont nus eux aussi (l.21406-21419) |
 | `einsatzleiter-plan-kasten-nommer` | 7 | KONTROLLE | App (9884+) | le nommage du chantier et de son adresse dans un Baustellenkasten — la rangee de commandes du Kasten est tres ancree (`kasten.duplizieren`, `.zeile-loeschen`, `.baustelle-loeschen`, `.werkzeug`, `.soll`, l.9884-9940), mais les CHAMPS de titre et d'adresse ne le sont pas |
 | `einsatzleiter-plan-kasten-poser` | 7 | KONTROLLE, V3 | App (9884+) | la pose d'un nouveau Baustellenkasten dans la semaine, au meme endroit que la rangee de commandes ancree du Kasten |
-| `fuel` ② | 7 | KONTROLLE | KraftstoffFuelView (14884-15022) | l'ELEMENT RACINE de l'ecran, avec le nom de la vue lui-meme (`data-anker="fuel"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja |
 | `fuhrpark-panne-melden-ma` | 7 | KONTROLLE | App (20284+) | le bouton « ⚠ Panne melden » du cote Mitarbeiter |
 | `material-artikel-anlegen` | 7 | KONTROLLE, V3 | MaterialView (15441+) | la creation d'une fiche d'inventaire (« Artikel gespeichert ») dans Bestand & Radar — les trois volets du Material sont ancres (`mat-volet-woche`, `-bestand`, `-verbrauch`, l.15509-15517), aucune commande ne l'est |
 | `material-artikel-supprimer` | 7 | KONTROLLE | MaterialView (15467+) | la suppression d'un article de l'inventaire (« Artikel wirklich aus dem Inventar entfernen? ») et son motif obligatoire |
@@ -626,7 +626,7 @@ glouton déterministe : le fichier le plus lourd d'abord, toujours au paquet le 
 | paquet | fichiers | endroits | noms | citations |
 |---|---|---|---|---|
 | **ANC1** | 19 | 26 | 81 | 529 |
-| **ANC2** | 1 | 28 | 77 | 346 |
+| **ANC2** | 1 | 28 | 77 | 353 |
 | **ANC3** | 18 | 25 | 72 | 957 |
 
 ### ANC1 — 19 fichier(s), 26 endroit(s), 529 citation(s)
@@ -656,14 +656,14 @@ section ③ ci-dessus.
 | `src/modules/chat/components/DispoChatFaeden.jsx` | 1 | 1 |
 | `src/modules/todo/components/AufgabeSchirm.jsx` | 1 | 1 |
 
-### ANC2 — 1 fichier(s), 28 endroit(s), 346 citation(s)
+### ANC2 — 1 fichier(s), 28 endroit(s), 353 citation(s)
 
 Le détail de chaque fichier (noms cités, composant, ce qu'il faut pouvoir lire) est à la
 section ③ ci-dessus.
 
 | fichier | endroits | citations |
 |---|---|---|
-| `src/legacy/App.jsx` | 28 | 346 |
+| `src/legacy/App.jsx` | 28 | 353 |
 
 ### ANC3 — 18 fichier(s), 25 endroit(s), 957 citation(s)
 

@@ -74,7 +74,7 @@ describe("J-LOHN-BLOCK ② — la porte que le bandeau appelle sait résoudre le
     await expect(S.sSet(KEY, { loehne: { m1: { std: 99 } } })).rejects.toBeTruthy();
     const [e] = S.ausstehendeSchreibungen();
     expect(e.grund).toBe("verweigert");
-    expect(e.wartetAufBestaetigung, "le bandeau se lève").toBe(true);
+    expect(e.wartetAufBestaetigung, "rien n'attend un OK — la bande ne se lève plus en ligne (24.10)").toBe(false);
     const r = await S.ausstandVerwerfen(KEY, "kein Lohnrecht — Eingabe zurückgezogen", "QM Test");
     expect(r.ok).toBe(true);
     expect(S.ausstehendeSchreibungen(), "plus rien ne bloque la file").toHaveLength(0);
@@ -132,9 +132,10 @@ describe("J-LOHN-BLOCK ② — le bandeau offre la sortie, à côté de « Prüf
     expect(LEISTE.slice(i, i + 200)).toContain("disabled={busy || nurLesen}");
   });
 
-  it("⑦ le résultat se dit (succès ou refus de la porte), et le bandeau ne disparaît pas avant de l'avoir dit", () => {
+  it("⑦ le résultat se dit (succès ou refus de la porte) — hors ligne, car en ligne le bandeau ne se lève plus", () => {
     expect(LEISTE).toContain('setMeldung(r && r.ok ? tt("Eingabe verworfen — sie liegt im Papierkorb.") : tt((r && r.fehler) || "Nichts wurde verworfen"));');
-    expect(LEISTE).toContain("if (online && !wartend && !nichtGesendet && !fremd.length && !meldung) return null;");
+    expect(LEISTE, "en ligne, le bandeau ne se lève plus jamais (24.10)").toContain("  if (online) return null;");
+    expect(LEISTE, "l'ancienne garde à exceptions est partie").not.toContain("if (online && !wartend && !nichtGesendet && !fremd.length && !meldung) return null;");
   });
 
   it("⑧ aucune phrase neuve : chaque mot du geste parle déjà les cinq langues", () => {

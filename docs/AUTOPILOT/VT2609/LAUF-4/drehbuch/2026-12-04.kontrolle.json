@@ -20328,12 +20328,12 @@
    ]
   },
   {
-   "id": "2026-12-04|teamleiter|ohne-m2|aktenRepository.punktGeprueft#kontrolle",
+   "id": "2026-12-04|projektmanager|ohne-m2|aktenRepository.punktGeprueft#kontrolle",
    "tag": "2026-12-04",
    "uhr": "2026-12-04T20:10",
    "akteur": {
-    "profil": "teamleiter",
-    "konto": "p-rolle-teamleiter"
+    "profil": "projektmanager",
+    "konto": "p-rolle-projektmanager"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#aktenRepository.punktGeprueft (src/modules/projekte/repository.js:204)",
@@ -20344,8 +20344,8 @@
     "punkt": "A.2.1",
     "geprueft": true,
     "optionen": {
-     "drole": "teamleiter",
-     "akteur": "Marco Lenz",
+     "drole": "projektmanager",
+     "akteur": "Ruben Alt",
      "grund": ""
     }
    },
@@ -20354,7 +20354,7 @@
    },
    "lesen": [
     {
-     "profil": "teamleiter",
+     "profil": "projektmanager",
      "schirm": "Baustellen-Checkliste",
      "anker": "objekt",
      "ort": "Phase C › Baustellen-Checkliste › colonne OK, la case d'une ligne de contrôle"
@@ -30805,7 +30805,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSetzen (src/modules/datencenter/registerRepository.js:348)",
-   "tor": "dokumentregisterZeigerRepository.zeigerSchliessen",
+   "tor": "dokumentregisterZeigerRepository.zeigerSetzen",
    "torOrt": "src/modules/datencenter/registerRepository.js:348",
    "eingabe": {
     "eingabe": {

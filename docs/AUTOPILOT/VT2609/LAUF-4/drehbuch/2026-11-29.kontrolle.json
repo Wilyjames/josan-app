@@ -32906,7 +32906,7 @@
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lohnklaerung_verworfen",
-     "quelle": "src/modules/lohn/klaerung.js:705"
+     "quelle": "src/modules/lohn/klaerung.js:687"
     },
     {
      "porte": "lohnKlaerungRepository.fallVerwerfen",
@@ -34306,7 +34306,7 @@
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
-     "gelesen": "une seule trace : cette porte ne DÉTIENT pas la donnée (state:finanzen est écrit par l'écran), elle est la garde et le JOURNAL, son seul effet de monde est sa ligne de Verlauf, et elle en posait une PAR APPEL avant le 24.10. Avec la MÊME clef d'émetteur, elle relit la FENÊTRE DU JOUR du Verlauf (verlaufListe(\"statistik\", von=bis=aujourd'hui), l.535-537) et rend sans réécrire (l.533-540) : une seule ligne rechnung_zeitraum_zurueckgesetzt pour deux départs du même clic. La clef se lit APRÈS le droit, le motif et les deux mois clos (l.506-510) : elle ne transforme jamais un geste refusé en geste accepté. Un rejeu le LENDEMAIN est un acte neuf et s'écrit. La cloche, elle, était déjà gardée par son id déterministe (statistik-zeitraum-zurueck:<nr>, l.559, train 4)"
+     "gelesen": "le retour rejoue (double clic, F5) se retrouve par sa clientRequestId dans le verlauf du jour et rend le meme resultat sans seconde ligne ; sans clef, la ligne se nomme unveraendert et la cloche a id deterministe (statistik-zeitraum-zurueck:<nr>, l.559) REMPLACE la sienne au lieu d en empiler une seconde"
     },
     {
      "porte": "statistikRepository.rechnungZeitraumZuruecksetzen",
@@ -36830,7 +36830,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.erfassen (src/modules/bestaetigung/repository.js:617)",
-   "tor": "rueckRepository.verwerfen",
+   "tor": "rueckRepository.erfassen",
    "torOrt": "src/modules/bestaetigung/repository.js:617",
    "eingabe": {
     "rueck": {
@@ -37379,7 +37379,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftenRepository.fahrerAusgefallen (src/modules/fahrgemeinschaft/repository.js:1086)",
-   "tor": "fahrgemeinschaftenRepository.fahrerZurueck",
+   "tor": "fahrgemeinschaftenRepository.fahrerAusgefallen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:1086",
    "eingabe": {
     "maId": "m14",
@@ -37546,7 +37546,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftRepository.einsteigen (src/modules/fahrgemeinschaft/repository.js:281)",
-   "tor": "fahrgemeinschaftRepository.aussteigen",
+   "tor": "fahrgemeinschaftRepository.einsteigen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:281",
    "eingabe": {
     "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29 (m01), créée par anlegen}",
@@ -37638,7 +37638,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftRepository.fahrerAusgefallen (src/modules/fahrgemeinschaft/repository.js:454)",
-   "tor": "fahrgemeinschaftRepository.fahrerZurueck",
+   "tor": "fahrgemeinschaftRepository.fahrerAusgefallen",
    "torOrt": "src/modules/fahrgemeinschaft/repository.js:454",
    "eingabe": {
     "maId": "m01",
@@ -38095,8 +38095,8 @@
    "eingabe": {
     "id": "dok-vt2609-ln-b01-kw48",
     "datei": {
-     "name": "LN_B01_KW48_unterschrieben.jpg",
-     "data": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ=="
+     "name": "LN_B01_KW48_unterschrieben_2.jpg",
+     "data": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAg=="
     },
     "woche": "23.11-29.11.26",
     "version": 1,
@@ -38336,7 +38336,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnAnfrageRepository.erledigen (src/modules/ln/anfrageRepository.js:123)",
-   "tor": "lnAnfrageRepository.anfordern",
+   "tor": "lnAnfrageRepository.erledigen",
    "torOrt": "src/modules/ln/anfrageRepository.js:123",
    "eingabe": {
     "key": "23.11-29.11.26|6|box",
@@ -38623,7 +38623,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.tankbelegZuordnungFreigeben (src/modules/ln/managementRepository.js:1106)",
-   "tor": "lnManagementRepository.tankbelegAufheben",
+   "tor": "lnManagementRepository.tankbelegZuordnungFreigeben",
    "torOrt": "src/modules/ln/managementRepository.js:1106",
    "eingabe": {
     "belegId": "tankbeleg-anfrage-nr-5",
@@ -38709,7 +38709,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.antworten (src/modules/lohn/klaerung.js:573)",
-   "tor": "lohnKlaerungRepository.fragen",
+   "tor": "lohnKlaerungRepository.antworten",
    "torOrt": "src/modules/lohn/klaerung.js:573",
    "eingabe": {
     "id": "<id du cas au statut « Frage gesendet »>",
@@ -38881,7 +38881,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigeben (src/modules/lohn/klaerung.js:623)",
-   "tor": "lohnKlaerungRepository.freigabeZuruecknehmen",
+   "tor": "lohnKlaerungRepository.freigeben",
    "torOrt": "src/modules/lohn/klaerung.js:623",
    "eingabe": {
     "id": "<id du cas au statut « geklärt »>",

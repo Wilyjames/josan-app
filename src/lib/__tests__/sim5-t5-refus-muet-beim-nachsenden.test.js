@@ -34,6 +34,16 @@
 //  `sSet` lui donne déjà, il est compté comme retenu, et il nomme l'arrêt
 //  (`abbruchGrund: "verweigert"`) comme la collision nomme le sien. Aucune
 //  phrase neuve : celle du bandeau existe dans les cinq langues.
+//
+//  RE-VISÉE DU 24.10.2026 (d2, sur l'ordre de Wilfrid dit trois fois : « rien
+//  n'attend un OK, aucune bande jaune en ligne », posé par 99af3856b) : un
+//  refus de droit au rejeu ne RESTE plus en file à attendre un geste — il est
+//  mis de côté, À LA CORBEILLE (`verweigertBeiseitelegen`, spure
+//  `ausstand_automatisch_beiseitegelegt`), récupérable par « Verwerfen »/
+//  Papierkorb, et le serveur n'est plus jamais martelé. Une collision se
+//  fusionne et repart seule (la valeur remplacée est gardée). Les clauses
+//  ci-dessous épinglent CE comportement-là ; l'ancien (« RETENUE + bandeau »)
+//  était celui d'avant la règle. Voir aussi urgence-2210-nichts-wartet-auf-ok.
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import auto from "../../i18n.auto.js";
@@ -98,18 +108,18 @@ async function imTunnelGetippt(S) {
 
 describe("① un refus essuyé AU REJEU prend le motif que sSet lui donne déjà", () => {
   for (const [nom, refus] of [["403 + 42501", REFUS_403], ["42501 sans status", REFUS_NU], ["« Keine Berechtigung »", REFUS_MAISON]]) {
-    it(`${nom} : la saisie est RETENUE sous « verweigert », et le rejeu le nomme`, async () => {
+    it(`${nom} : le refus au rejeu part À LA CORBEILLE — motif dit, rien n'attend un OK`, async () => {
       const S = await laden();
       await imTunnelGetippt(S);
       U.zustand.fehler = refus;           // le réseau revient ; le serveur dit NON
       const r = await S.ausstandSenden();
-      const e = S.ausstehendeSchreibungen().find((x) => x.key === KEY);
-      expect(e, "rien n'est perdu : la saisie reste dans la file").toBeTruthy();
-      expect(e.grund, "le refus n'est plus appelé « Kein Netz »").toBe("verweigert");
-      expect(e.wartetAufBestaetigung, "ce qui ne repartira jamais seul attend un geste — le bandeau se lève").toBe(true);
+      await S.ausstandSenden();           // le geste de mise de côté différé se joue
       expect(r.gesendet, "rien n'est parti").toBe(0);
-      expect(r.zurueckgehalten, "et c'est compté comme retenu").toBe(1);
-      expect(r.abbruchGrund, "l'arrêt se nomme, comme la collision nomme le sien").toBe("verweigert");
+      expect(S.ausstehendeSchreibungen().find((x) => x.key === KEY),
+        "plus en file : rien n'attend un OK (ordre du 24.10)").toBeFalsy();
+      const k = S.verworfeneSchreibungen().find((x) => x.key === KEY);
+      expect(k, "rien n'est perdu : la saisie est à la corbeille, récupérable").toBeTruthy();
+      expect(String(k.grund), "le motif est dit en clair").toMatch(/abgelehnt|beiseitegelegt/);
     });
   }
 
@@ -117,22 +127,26 @@ describe("① un refus essuyé AU REJEU prend le motif que sSet lui donne déjà
     const S = await laden();
     await imTunnelGetippt(S);
     U.zustand.fehler = REFUS_403;
-    await S.ausstandSenden();
+    await S.ausstandSenden();            // le refus se classe (retenté une fois au plus)
+    await S.ausstandSenden();            // la mise de côté différée se joue
     const n = U.versuche.length;
     await S.ausstandSenden(); await S.ausstandSenden();
     expect(U.versuche.length, "le refus ne se rejoue pas contre le serveur").toBe(n);
+    expect(S.verworfeneSchreibungen().map((x) => x.key), "il est à la corbeille").toContain(KEY);
   });
 
-  it("une saisie RELÂCHÉE par la personne et refusée encore redevient « verweigert »", async () => {
+  it("une saisie RELÂCHÉE par la personne et refusée encore part à la corbeille, pas en boucle", async () => {
     const S = await laden();
     U.zustand.fehler = REFUS_403;
     await expect(S.sSet(KEY, { B1: "F1" }), "sSet annonce le refus (02.09)").rejects.toBeTruthy();
     expect(S.ausstandBestaetigen(KEY), "« Prüfen & senden »").toBe(true);
-    const r = await S.ausstandSenden();
-    const e = S.ausstehendeSchreibungen().find((x) => x.key === KEY);
-    expect(e.grund, "pas « bestaetigt » : elle repartirait seule, refusée, en silence").toBe("verweigert");
-    expect(e.wartetAufBestaetigung).toBe(true);
-    expect(r.abbruchGrund).toBe("verweigert");
+    await S.ausstandSenden();
+    await S.ausstandSenden();            // la mise de côté différée se joue
+    expect(S.ausstehendeSchreibungen().find((x) => x.key === KEY),
+      "plus en file : elle ne repartira pas seule, refusée, en silence").toBeFalsy();
+    const k = S.verworfeneSchreibungen().find((x) => x.key === KEY);
+    expect(k, "elle est à la corbeille, récupérable — rien n'est perdu").toBeTruthy();
+    expect(String(k.grund)).toMatch(/abgelehnt|beiseitegelegt/);
   });
 });
 
@@ -164,13 +178,16 @@ describe("② rien d'autre ne change", () => {
     expect(r.abbruchGrund).toBe("sitzung_tot");
   });
 
-  it("une collision reste une collision", async () => {
+  it("une collision se fusionne et repart seule — rien n'attend un OK (ordre du 24.10)", async () => {
     const S = await laden();
     await imTunnelGetippt(S);
-    U.zustand.fehler = () => { const k = new Error("Kollision: " + KEY); k.kollision = true; k.status = 409; return k; };
-    const r = await S.ausstandSenden();
-    expect(S.ausstehendeSchreibungen().find((x) => x.key === KEY).grund).toBe("kollision");
-    expect(r.abbruchGrund).toBe("kollision");
+    U.zustand.fehler = () => { U.zustand.fehler = null; const k = new Error("Kollision: " + KEY); k.kollision = true; k.status = 409; return k; };
+    await S.ausstandSenden();
+    await S.ausstandSenden();            // la refonte différée se joue s'il y a lieu
+    expect(S.ausstehendeSchreibungen().find((x) => x.key === KEY),
+      "partie sans un clic : la collision ne retient plus la file").toBeFalsy();
+    expect(S.verworfeneSchreibungen().find((x) => x.key === KEY),
+      "et elle n'est pas à la corbeille : elle est PARTIE").toBeFalsy();
   });
 
   it("une saisie que le serveur accepte au rejeu part et quitte la file", async () => {

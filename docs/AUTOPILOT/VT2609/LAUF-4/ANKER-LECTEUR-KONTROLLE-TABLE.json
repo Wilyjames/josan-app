@@ -2806,18 +2806,18 @@
   "a_lire": "0 noms / 0 citation — le lot est a 100 % de decide (les deux noms arrives au train 3 sont decides par leurs porteurs, O6 et lot C).",
   "retrait_k4": "K4 a retire 243 citations « sans ecran » PAR CITATION (tete 7ae787d45) : objekt 228, material-mitarbeiter-entfernt 8, master-personalakte-trennen 7. La relecture du 14.10 au soir, qui lit aussi le `ort` de chaque citation, en trouve SEPT de plus chez objekt (Unterkunft › Vertraege & Zahlungen, « aucun bouton n'appelle cette porte ») : 235 sans ecran et non 228. Les 30 qui restent a objekt nomment un vrai chemin et passent a « ancre a poser »."
  },
- "erzeugtAm": "2026-10-24T07:26:42.958Z",
- "gesten": 7345,
- "releve": 2775,
+ "erzeugtAm": "2026-10-24T15:46:58.911Z",
+ "gesten": 7356,
+ "releve": 2778,
  "noms": 162,
- "citations": 1395,
+ "citations": 1402,
  "parProposition": {
   "resolu": 76,
   "ancre-a-poser": 86
  },
  "citationsParProposition": {
   "resolu": 681,
-  "ancre-a-poser": 714
+  "ancre-a-poser": 721
  },
  "zeilen": [
   {
@@ -4525,6 +4525,7 @@
       "wochenplan.soll@src/legacy/App.jsx:6847",
       "wochenplan.tage@src/legacy/App.jsx:6793",
       "wochenplan.unten@src/legacy/App.jsx:6788",
+      "wochenplan.unterkunft-berechtigt@src/legacy/App.jsx:10872",
       "wochenplan.unterkunft-pruefen-block@src/legacy/App.jsx:10949",
       "wochenplan.unterkunft-pruefen.grund@src/legacy/App.jsx:10953",
       "wochenplan.unterkunft-pruefen@src/legacy/App.jsx:10951",
@@ -5121,10 +5122,10 @@
      "ort": "Anträge (aucun bouton ne supprime : seul le hook sa.antragLoeschen, antraege/hooks.js:45 ; la corbeille se lit dans Anträge › Papierkorb)"
     },
     {
-     "geste": "2026-11-27|teamleiter|passage|aktenRepository.punktGeprueft#kontrolle",
+     "geste": "2026-11-27|projektmanager|passage|aktenRepository.punktGeprueft#kontrolle",
      "tag": "2026-11-27",
      "lot": "kontrolle",
-     "profil": "teamleiter",
+     "profil": "projektmanager",
      "schirm": "Baustellen-Checkliste",
      "ort": "Phase C › Baustellen-Checkliste › colonne OK, la case d'une ligne de contrôle"
     },
@@ -5140,7 +5141,7 @@
      "geste": "2026-11-27|gf|veraltet|aktenRepository.punktGeprueft#kontrolle",
      "tag": "2026-11-27",
      "lot": "kontrolle",
-     "profil": "teamleiter",
+     "profil": "projektmanager",
      "schirm": "Baustellen-Checkliste",
      "ort": "Phase C › Baustellen-Checkliste › colonne OK, la case d'une ligne de contrôle"
     },
@@ -5153,10 +5154,10 @@
      "ort": "Phase C › Baustellen-Checkliste › colonne OK, la case d'une ligne de contrôle"
     },
     {
-     "geste": "2026-11-27|teamleiter|ohne-r2|aktenRepository.punktGeprueft#kontrolle",
+     "geste": "2026-11-27|projektmanager|ohne-r2|aktenRepository.punktGeprueft#kontrolle",
      "tag": "2026-11-27",
      "lot": "kontrolle",
-     "profil": "teamleiter",
+     "profil": "projektmanager",
      "schirm": "Baustellen-Checkliste",
      "ort": "Phase C › Baustellen-Checkliste › colonne OK, la case d'une ligne de contrôle"
     },
@@ -5355,10 +5356,10 @@
      "ort": "Leistungsnachweise › Uploader lui-même un LN (cascade : la réclamation de la box se referme au dépôt)"
     },
     {
-     "geste": "2026-12-04|teamleiter|ohne-m2|aktenRepository.punktGeprueft#kontrolle",
+     "geste": "2026-12-04|projektmanager|ohne-m2|aktenRepository.punktGeprueft#kontrolle",
      "tag": "2026-12-04",
      "lot": "kontrolle",
-     "profil": "teamleiter",
+     "profil": "projektmanager",
      "schirm": "Baustellen-Checkliste",
      "ort": "Phase C › Baustellen-Checkliste › colonne OK, la case d'une ligne de contrôle"
     },
@@ -7781,6 +7782,7 @@
       "wochenplan.soll@src/legacy/App.jsx:6847",
       "wochenplan.tage@src/legacy/App.jsx:6793",
       "wochenplan.unten@src/legacy/App.jsx:6788",
+      "wochenplan.unterkunft-berechtigt@src/legacy/App.jsx:10872",
       "wochenplan.unterkunft-pruefen-block@src/legacy/App.jsx:10949",
       "wochenplan.unterkunft-pruefen.grund@src/legacy/App.jsx:10953",
       "wochenplan.unterkunft-pruefen@src/legacy/App.jsx:10951",
@@ -8174,18 +8176,18 @@
      "ort": "Meine Aufgaben › ✓ Erledigt"
     },
     {
-     "geste": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoOrganisation#kontrolle",
+     "geste": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoOrganisation#kontrolle",
      "tag": "2026-12-08",
      "lot": "kontrolle",
-     "profil": "einsatzleiter",
+     "profil": "teamleiter",
      "schirm": "todos",
      "ort": "Meine Aufgaben › Organisation vorschlagen (Frist)"
     },
     {
-     "geste": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoStatus#kontrolle",
+     "geste": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoStatus#kontrolle",
      "tag": "2026-12-08",
      "lot": "kontrolle",
-     "profil": "einsatzleiter",
+     "profil": "teamleiter",
      "schirm": "todos",
      "ort": "Meine Aufgaben › ✓ Erledigt"
     }
@@ -8844,15 +8846,15 @@
      "ort": "QR-Verfolgung › Journal › Administrator-Werkzeuge › Material-Dashboard zurücksetzen"
     },
     {
-     "geste": "2026-11-26|statistiker|falscher-akteur|materialRepository.bewegungenLeeren#kontrolle",
+     "geste": "2026-11-26|teamleiter|falscher-akteur|materialRepository.bewegungenLeeren#kontrolle",
      "tag": "2026-11-26",
      "lot": "kontrolle",
-     "profil": "statistiker",
+     "profil": "teamleiter",
      "schirm": "matverfolgung",
      "ort": "QR-Verfolgung › Journal › Administrator-Werkzeuge › Material-Dashboard zurücksetzen"
     },
     {
-     "geste": "2026-11-26|teamleiter|veraltet|materialRepository.bewegungenLeeren#kontrolle",
+     "geste": "2026-11-26|einsatzleiter|veraltet|materialRepository.bewegungenLeeren#kontrolle",
      "tag": "2026-11-26",
      "lot": "kontrolle",
      "profil": "gf",
@@ -8860,10 +8862,10 @@
      "ort": "QR-Verfolgung › Journal › Administrator-Werkzeuge › Material-Dashboard zurücksetzen"
     },
     {
-     "geste": "2026-11-26|teamleiter|veraltet|materialRepository.bewegungenLeeren#kontrolle",
+     "geste": "2026-11-26|einsatzleiter|veraltet|materialRepository.bewegungenLeeren#kontrolle",
      "tag": "2026-11-26",
      "lot": "kontrolle",
-     "profil": "teamleiter",
+     "profil": "einsatzleiter",
      "schirm": "matverfolgung",
      "ort": "QR-Verfolgung › Journal › Administrator-Werkzeuge › Material-Dashboard zurücksetzen"
     },
@@ -8884,10 +8886,10 @@
      "ort": "QR-Verfolgung › Journal › 🗑 Verlaufszeile löschen"
     },
     {
-     "geste": "2026-11-26|statistiker|falscher-akteur|materialRepository.bewegungLoeschen#kontrolle",
+     "geste": "2026-11-26|teamleiter|falscher-akteur|materialRepository.bewegungLoeschen#kontrolle",
      "tag": "2026-11-26",
      "lot": "kontrolle",
-     "profil": "statistiker",
+     "profil": "teamleiter",
      "schirm": "matverfolgung",
      "ort": "QR-Verfolgung › Journal › 🗑 Verlaufszeile löschen"
     },
@@ -10336,6 +10338,7 @@
       "wochenplan.soll@src/legacy/App.jsx:6847",
       "wochenplan.tage@src/legacy/App.jsx:6793",
       "wochenplan.unten@src/legacy/App.jsx:6788",
+      "wochenplan.unterkunft-berechtigt@src/legacy/App.jsx:10872",
       "wochenplan.unterkunft-pruefen-block@src/legacy/App.jsx:10949",
       "wochenplan.unterkunft-pruefen.grund@src/legacy/App.jsx:10953",
       "wochenplan.unterkunft-pruefen@src/legacy/App.jsx:10951",
@@ -10484,6 +10487,221 @@
      "par": "relevé"
     }
    ]
+  },
+  {
+   "nom": "fuel",
+   "n": 14,
+   "lots": [
+    "kontrolle"
+   ],
+   "valeurs": [],
+   "zustands": [],
+   "estFiche": false,
+   "fiche": null,
+   "ecrans": [
+    {
+     "schirm": "fuel",
+     "n": 14,
+     "ohneOrt": 0,
+     "art": "sicht",
+     "id": "fuel",
+     "wurzeln": [
+      "src/legacy/App.jsx#KraftstoffFuelView",
+      "src/legacy/App.jsx#WeekPicker",
+      "src/legacy/App.jsx#KraftstoffFuelView"
+     ],
+     "fichiers": [
+      "src/legacy/App.jsx",
+      "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
+      "src/modules/gemeinsam/JosanWahl.jsx",
+      "src/modules/kraftstoff/components/MitAutoRecap.jsx",
+      "src/modules/kraftstoff/components/VerbrauchWoche.jsx",
+      "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
+      "src/modules/kraftstoff/components/LeitstandBelege.jsx",
+      "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx",
+      "src/modules/kraftstoff/components/LeitstandZuordnung.jsx",
+      "src/modules/kraftstoff/components/LeitstandBericht.jsx",
+      "src/modules/kraftstoff/components/DateiLink.jsx",
+      "src/modules/kraftstoff/components/RevisionKnopf.jsx",
+      "src/modules/kraftstoff/components/KraftstoffAbweichungen.jsx",
+      "src/modules/audit/components/NachfassMarke.jsx",
+      "src/modules/kraftstoff/components/TransaktionsChat.jsx",
+      "src/components/DateiVorschau.jsx"
+     ],
+     "ancres": [
+      ".blatt@src/modules/gemeinsam/JosanWahl.jsx:212[ausdruck]",
+      "kf-belegdifferenzen@src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:193",
+      "kraftstoff-abweichungen@src/modules/kraftstoff/components/KraftstoffAbweichungen.jsx:25",
+      "kraftstoff-belegverlust-zuruecknehmen@src/modules/kraftstoff/components/LeitstandBelege.jsx:326[prop]",
+      "kraftstoff-buchung-zuruecknehmen@src/modules/kraftstoff/components/LeitstandBelege.jsx:343[prop]",
+      "kraftstoff-pruefung-wieder-oeffnen@src/modules/kraftstoff/components/LeitstandBelege.jsx:392[prop]",
+      "kraftstoff-rueckzahlung-wieder-oeffnen@src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:282[prop]",
+      "kraftstoff-tankbeleg-papierkorb@src/modules/kraftstoff/components/LeitstandBelege.jsx:506[prop]",
+      "kraftstoff.anfrage-in-arbeit@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:267",
+      "kraftstoff.anfrage.ablehnen@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:493",
+      "kraftstoff.anfrage.annehmen@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:490",
+      "kraftstoff.anfrage.mission@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:325",
+      "kraftstoff.anfrage.nachfassen-verweigert@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:477",
+      "kraftstoff.anfrage.nachfassen-zone@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:460",
+      "kraftstoff.anfrage.nachfassen@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:464",
+      "kraftstoff.anfrage.nachgefasst@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:461[prop]",
+      "kraftstoff.anfrage.unterkunft-pruefung.andere-baustelle@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:356",
+      "kraftstoff.anfrage.unterkunft-pruefung.geprueft@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:362",
+      "kraftstoff.anfrage.unterkunft-pruefung.wahl@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:528",
+      "kraftstoff.anfrage.unterkunft-pruefung@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:338",
+      "kraftstoff.anfrage@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:246",
+      "kraftstoff.anfragen.unterkunft-hinweise@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:707",
+      "kraftstoff.beleg-erinnern@src/modules/kraftstoff/components/LeitstandBelege.jsx:353",
+      "kraftstoff.beleg-pruefung@src/modules/kraftstoff/components/LeitstandBelege.jsx:110",
+      "kraftstoff.beleg-uebernehmen@src/modules/kraftstoff/components/LeitstandBelege.jsx:197",
+      "kraftstoff.beleg@src/modules/kraftstoff/components/LeitstandBelege.jsx:279",
+      "kraftstoff.belege-phase@src/modules/kraftstoff/components/LeitstandBelege.jsx:463",
+      "kraftstoff.doppelbeleg-signal@src/modules/kraftstoff/components/LeitstandBelege.jsx:66",
+      "kraftstoff.leitstand@src/legacy/App.jsx:15080",
+      "kraftstoff.reiter-anfragen@src/modules/kraftstoff/components/KraftstoffLeitstand.jsx:95",
+      "kraftstoff.reiter-belege@src/modules/kraftstoff/components/KraftstoffLeitstand.jsx:97",
+      "kraftstoff.reiter-einstellungen@src/modules/kraftstoff/components/KraftstoffLeitstand.jsx:107",
+      "kraftstoff.reiter-rueck@src/modules/kraftstoff/components/KraftstoffLeitstand.jsx:102",
+      "kraftstoff.reiter-verbrauch@src/modules/kraftstoff/components/KraftstoffLeitstand.jsx:104",
+      "kraftstoff.salden@src/modules/kraftstoff/components/LeitstandBelege.jsx:565",
+      "kraftstoff.saldo@src/modules/kraftstoff/components/LeitstandBelege.jsx:570",
+      "kraftstoff.verbrauch-alarm@src/modules/kraftstoff/components/VerbrauchWoche.jsx:239",
+      "kraftstoff.verbrauch-quelle@src/modules/kraftstoff/components/VerbrauchWoche.jsx:46",
+      "kraftstoff.verbrauch-schwelle@src/modules/kraftstoff/components/VerbrauchWoche.jsx:89",
+      "kraftstoff.verbrauch-tabelle@src/modules/kraftstoff/components/VerbrauchWoche.jsx:159",
+      "kraftstoff.verbrauch-ueber@src/modules/kraftstoff/components/VerbrauchWoche.jsx:188",
+      "kraftstoff.verbrauch-woche-wahl@src/modules/kraftstoff/components/VerbrauchWoche.jsx:144",
+      "kraftstoff.verbrauch-zeile@src/modules/kraftstoff/components/VerbrauchWoche.jsx:175",
+      "kraftstoff.verbrauch@src/modules/kraftstoff/components/VerbrauchWoche.jsx:139"
+     ]
+    }
+   ],
+   "citations": [
+    {
+     "geste": "2026-11-28|kraftstoff|passage|kraftstoffRepository.chatSenden#kontrolle",
+     "tag": "2026-11-28",
+     "lot": "kontrolle",
+     "profil": "kraftstoff",
+     "schirm": "fuel",
+     "ort": "Kraftstoff › Leitstand › Belege (« 💬 Chat zur Transaktion »)"
+    },
+    {
+     "geste": "2026-11-28|qm|falscher-akteur|kraftstoffRepository.chatSenden#kontrolle",
+     "tag": "2026-11-28",
+     "lot": "kontrolle",
+     "profil": "qm",
+     "schirm": "fuel",
+     "ort": "Kraftstoff › Leitstand › Belege (« 💬 Chat zur Transaktion »)"
+    },
+    {
+     "geste": "2026-11-28|gf|veraltet|kraftstoffRepository.chatSenden#kontrolle",
+     "tag": "2026-11-28",
+     "lot": "kontrolle",
+     "profil": "kraftstoff",
+     "schirm": "fuel",
+     "ort": "Kraftstoff › Leitstand › Belege (« 💬 Chat zur Transaktion »)"
+    },
+    {
+     "geste": "2026-11-28|gf|veraltet|kraftstoffRepository.chatSenden#kontrolle",
+     "tag": "2026-11-28",
+     "lot": "kontrolle",
+     "profil": "gf",
+     "schirm": "fuel",
+     "ort": "Kraftstoff › Leitstand › Belege (« 💬 Chat zur Transaktion »)"
+    },
+    {
+     "geste": "2026-11-28|kraftstoff|ohne-r2|kraftstoffRepository.chatSenden#kontrolle",
+     "tag": "2026-11-28",
+     "lot": "kontrolle",
+     "profil": "kraftstoff",
+     "schirm": "fuel",
+     "ort": "Kraftstoff › Leitstand › Belege (« 💬 Chat zur Transaktion »)"
+    },
+    {
+     "geste": "2026-11-30|kraftstoff|passage|kraftstoffRepository.wegToleranzSpeichern#kontrolle",
+     "tag": "2026-11-30",
+     "lot": "kontrolle",
+     "profil": "kraftstoff",
+     "schirm": "fuel",
+     "ort": "Kraftstoff › Leitstand › Einstellungen › Weg-Toleranz: Aufschlag auf die Kilometer des Vorschlags (« Speichern »)"
+    },
+    {
+     "geste": "2026-11-30|qm|falscher-akteur|kraftstoffRepository.wegToleranzSpeichern#kontrolle",
+     "tag": "2026-11-30",
+     "lot": "kontrolle",
+     "profil": "qm",
+     "schirm": "fuel",
+     "ort": "Kraftstoff › Leitstand › Einstellungen › Weg-Toleranz: Aufschlag auf die Kilometer des Vorschlags (« Speichern »)"
+    },
+    {
+     "geste": "2026-11-30|gf|veraltet|kraftstoffRepository.wegToleranzSpeichern#kontrolle",
+     "tag": "2026-11-30",
+     "lot": "kontrolle",
+     "profil": "kraftstoff",
+     "schirm": "fuel",
+     "ort": "Kraftstoff › Leitstand › Einstellungen › Weg-Toleranz: Aufschlag auf die Kilometer des Vorschlags (« Speichern »)"
+    },
+    {
+     "geste": "2026-11-30|gf|veraltet|kraftstoffRepository.wegToleranzSpeichern#kontrolle",
+     "tag": "2026-11-30",
+     "lot": "kontrolle",
+     "profil": "gf",
+     "schirm": "fuel",
+     "ort": "Kraftstoff › Leitstand › Einstellungen › Weg-Toleranz: Aufschlag auf die Kilometer des Vorschlags (« Speichern »)"
+    },
+    {
+     "geste": "2026-11-30|kraftstoff|ohne-r2|kraftstoffRepository.wegToleranzSpeichern#kontrolle",
+     "tag": "2026-11-30",
+     "lot": "kontrolle",
+     "profil": "kraftstoff",
+     "schirm": "fuel",
+     "ort": "Kraftstoff › Leitstand › Einstellungen › Weg-Toleranz: Aufschlag auf die Kilometer des Vorschlags (« Speichern »)"
+    },
+    {
+     "geste": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.chatSenden#kontrolle",
+     "tag": "2026-12-03",
+     "lot": "kontrolle",
+     "profil": "kraftstoff",
+     "schirm": "fuel",
+     "ort": "Kraftstoff › Leitstand › Belege (« 💬 Chat zur Transaktion »)"
+    },
+    {
+     "geste": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.wegToleranzSpeichern#kontrolle",
+     "tag": "2026-12-03",
+     "lot": "kontrolle",
+     "profil": "kraftstoff",
+     "schirm": "fuel",
+     "ort": "Kraftstoff › Leitstand › Einstellungen › Weg-Toleranz: Aufschlag auf die Kilometer des Vorschlags (« Speichern »)"
+    },
+    {
+     "geste": "2026-12-04|kraftstoff|ohne-m2|kraftstoffRepository.chatSenden#kontrolle",
+     "tag": "2026-12-04",
+     "lot": "kontrolle",
+     "profil": "kraftstoff",
+     "schirm": "fuel",
+     "ort": "Kraftstoff › Leitstand › Belege (« 💬 Chat zur Transaktion »)"
+    },
+    {
+     "geste": "2026-12-04|kraftstoff|ohne-m2|kraftstoffRepository.wegToleranzSpeichern#kontrolle",
+     "tag": "2026-12-04",
+     "lot": "kontrolle",
+     "profil": "kraftstoff",
+     "schirm": "fuel",
+     "ort": "Kraftstoff › Leitstand › Einstellungen › Weg-Toleranz: Aufschlag auf die Kilometer des Vorschlags (« Speichern »)"
+    }
+   ],
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `fuel`, lire `fuel` », et il ne lit AUCUNE VALEUR (0 valeur distincte sur 7 citations). Il n'affirme donc pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Mesure sur les 14 noms de cette famille (334 citations) : tous les 14 sont l'id de leur propre ecran, tous lisent zero valeur. L'ECRAN EXISTE ET SE RESOUT (src/legacy/App.jsx#KraftstoffFuelView), ET SA RACINE NE PORTE AUCUNE ANCRE. Les ancres qu'il contient nomment des onglets, des champs, des messages — chacune conditionnelle a un segment ou a un etat. En designer une comme preuve que l'ecran est ouvert serait un FAUX COUVERT, la faute de `note_navg` au LAUF 3 : une ancre qui existe et qui ne distingue pas ce qu'on lui demande. RIEN N'EST INVENTE ICI : l'app fait DEJA exactement cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine (`bericht-leser` BerichtLeser.jsx:183, `dokument-ansicht` DokumentAnsicht.jsx:838, `import-vorschau`, `josan-tiroir`, `kontrolle-vorbereiten`…). La proposition est de suivre cette convention pour les 13 ecrans de cette famille qui ne l'ont pas encore.",
+   "poser": {
+    "datei": "src/legacy/App.jsx",
+    "komponente": "KraftstoffFuelView",
+    "von": 14884,
+    "bis": 15022,
+    "quoi": "l'ELEMENT RACINE de l'ecran, avec le nom de la vue lui-meme (`data-anker=\"fuel\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue",
+   "sansEcran": 0,
+   "surEcranReel": 14
   },
   {
    "nom": "lnb-rechnung-manuel-zeitraum-anr",
@@ -12386,6 +12604,7 @@
       "src/components/VorlageUnterschrift.jsx",
       "src/components/DokumentLeser.jsx",
       "src/modules/ln/components/LnwBearbeiten.jsx",
+      "src/modules/bestaetigung/components/RueckzugHinweis.jsx",
       "src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx",
       "src/modules/kraftstoff/components/MeineAnfragen.jsx",
       "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
@@ -12641,12 +12860,12 @@
       "josan-warum@src/modules/smart/components/JosanBand.jsx:71",
       "kraftstoff.meine-anfragen@src/modules/kraftstoff/components/KraftstoffBereich.jsx:28",
       "kraftstoff.meine-woche@src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx:78",
-      "kraftstoff.motiv-@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:594[ausdruck]",
-      "kraftstoff.motiv-schicht@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:581",
+      "kraftstoff.motiv-@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:605[ausdruck]",
+      "kraftstoff.motiv-schicht@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:592",
       "kraftstoff.neue-anfrage@src/modules/kraftstoff/components/KraftstoffBereich.jsx:29",
-      "kraftstoff.schicht-heute-uebernehmen@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:607",
-      "kraftstoff.schicht-heute@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:604",
-      "kraftstoff.treffpunkt-uebernehmen@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:103",
+      "kraftstoff.schicht-heute-uebernehmen@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:618",
+      "kraftstoff.schicht-heute@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:615",
+      "kraftstoff.treffpunkt-uebernehmen@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:109",
       "kraftstoff.verbrauch-quelle@src/modules/kraftstoff/components/VerbrauchWoche.jsx:46",
       "kundenmodus.abmelden@src/components/KundenModus.jsx:153",
       "kundenmodus.an-sakra@src/components/KundenModus.jsx:363",
@@ -13303,10 +13522,10 @@
      "ort": "Rentabilität › Wirtschafts-Cockpit › 📏 Wirkung erfassen"
     },
     {
-     "geste": "2026-11-27|gf|recht-entzogen|entscheidungRepository.wirkungErfassen#kontrolle",
+     "geste": "2026-11-27|teamleiter|recht-entzogen|entscheidungRepository.wirkungErfassen#kontrolle",
      "tag": "2026-11-27",
      "lot": "kontrolle",
-     "profil": "gf",
+     "profil": "teamleiter",
      "schirm": "rentab",
      "ort": "Rentabilität › Wirtschafts-Cockpit › 📏 Wirkung erfassen"
     },
@@ -14317,6 +14536,7 @@
       "src/components/VorlageUnterschrift.jsx",
       "src/components/DokumentLeser.jsx",
       "src/modules/ln/components/LnwBearbeiten.jsx",
+      "src/modules/bestaetigung/components/RueckzugHinweis.jsx",
       "src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx",
       "src/modules/kraftstoff/components/MeineAnfragen.jsx",
       "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
@@ -14572,12 +14792,12 @@
       "josan-warum@src/modules/smart/components/JosanBand.jsx:71",
       "kraftstoff.meine-anfragen@src/modules/kraftstoff/components/KraftstoffBereich.jsx:28",
       "kraftstoff.meine-woche@src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx:78",
-      "kraftstoff.motiv-@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:594[ausdruck]",
-      "kraftstoff.motiv-schicht@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:581",
+      "kraftstoff.motiv-@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:605[ausdruck]",
+      "kraftstoff.motiv-schicht@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:592",
       "kraftstoff.neue-anfrage@src/modules/kraftstoff/components/KraftstoffBereich.jsx:29",
-      "kraftstoff.schicht-heute-uebernehmen@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:607",
-      "kraftstoff.schicht-heute@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:604",
-      "kraftstoff.treffpunkt-uebernehmen@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:103",
+      "kraftstoff.schicht-heute-uebernehmen@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:618",
+      "kraftstoff.schicht-heute@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:615",
+      "kraftstoff.treffpunkt-uebernehmen@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:109",
       "kraftstoff.verbrauch-quelle@src/modules/kraftstoff/components/VerbrauchWoche.jsx:46",
       "kundenmodus.abmelden@src/components/KundenModus.jsx:153",
       "kundenmodus.an-sakra@src/components/KundenModus.jsx:363",
@@ -15939,6 +16159,7 @@
       "src/components/VorlageUnterschrift.jsx",
       "src/components/DokumentLeser.jsx",
       "src/modules/ln/components/LnwBearbeiten.jsx",
+      "src/modules/bestaetigung/components/RueckzugHinweis.jsx",
       "src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx",
       "src/modules/kraftstoff/components/MeineAnfragen.jsx",
       "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
@@ -16194,12 +16415,12 @@
       "josan-warum@src/modules/smart/components/JosanBand.jsx:71",
       "kraftstoff.meine-anfragen@src/modules/kraftstoff/components/KraftstoffBereich.jsx:28",
       "kraftstoff.meine-woche@src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx:78",
-      "kraftstoff.motiv-@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:594[ausdruck]",
-      "kraftstoff.motiv-schicht@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:581",
+      "kraftstoff.motiv-@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:605[ausdruck]",
+      "kraftstoff.motiv-schicht@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:592",
       "kraftstoff.neue-anfrage@src/modules/kraftstoff/components/KraftstoffBereich.jsx:29",
-      "kraftstoff.schicht-heute-uebernehmen@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:607",
-      "kraftstoff.schicht-heute@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:604",
-      "kraftstoff.treffpunkt-uebernehmen@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:103",
+      "kraftstoff.schicht-heute-uebernehmen@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:618",
+      "kraftstoff.schicht-heute@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:615",
+      "kraftstoff.treffpunkt-uebernehmen@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:109",
       "kraftstoff.verbrauch-quelle@src/modules/kraftstoff/components/VerbrauchWoche.jsx:46",
       "kundenmodus.abmelden@src/components/KundenModus.jsx:153",
       "kundenmodus.an-sakra@src/components/KundenModus.jsx:363",
@@ -18798,6 +19019,7 @@
       "src/components/VorlageUnterschrift.jsx",
       "src/components/DokumentLeser.jsx",
       "src/modules/ln/components/LnwBearbeiten.jsx",
+      "src/modules/bestaetigung/components/RueckzugHinweis.jsx",
       "src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx",
       "src/modules/kraftstoff/components/MeineAnfragen.jsx",
       "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
@@ -19053,12 +19275,12 @@
       "josan-warum@src/modules/smart/components/JosanBand.jsx:71",
       "kraftstoff.meine-anfragen@src/modules/kraftstoff/components/KraftstoffBereich.jsx:28",
       "kraftstoff.meine-woche@src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx:78",
-      "kraftstoff.motiv-@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:594[ausdruck]",
-      "kraftstoff.motiv-schicht@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:581",
+      "kraftstoff.motiv-@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:605[ausdruck]",
+      "kraftstoff.motiv-schicht@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:592",
       "kraftstoff.neue-anfrage@src/modules/kraftstoff/components/KraftstoffBereich.jsx:29",
-      "kraftstoff.schicht-heute-uebernehmen@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:607",
-      "kraftstoff.schicht-heute@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:604",
-      "kraftstoff.treffpunkt-uebernehmen@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:103",
+      "kraftstoff.schicht-heute-uebernehmen@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:618",
+      "kraftstoff.schicht-heute@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:615",
+      "kraftstoff.treffpunkt-uebernehmen@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:109",
       "kraftstoff.verbrauch-quelle@src/modules/kraftstoff/components/VerbrauchWoche.jsx:46",
       "kundenmodus.abmelden@src/components/KundenModus.jsx:153",
       "kundenmodus.an-sakra@src/components/KundenModus.jsx:363",
@@ -19569,6 +19791,7 @@
       "src/components/VorlageUnterschrift.jsx",
       "src/components/DokumentLeser.jsx",
       "src/modules/ln/components/LnwBearbeiten.jsx",
+      "src/modules/bestaetigung/components/RueckzugHinweis.jsx",
       "src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx",
       "src/modules/kraftstoff/components/MeineAnfragen.jsx",
       "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
@@ -19824,12 +20047,12 @@
       "josan-warum@src/modules/smart/components/JosanBand.jsx:71",
       "kraftstoff.meine-anfragen@src/modules/kraftstoff/components/KraftstoffBereich.jsx:28",
       "kraftstoff.meine-woche@src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx:78",
-      "kraftstoff.motiv-@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:594[ausdruck]",
-      "kraftstoff.motiv-schicht@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:581",
+      "kraftstoff.motiv-@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:605[ausdruck]",
+      "kraftstoff.motiv-schicht@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:592",
       "kraftstoff.neue-anfrage@src/modules/kraftstoff/components/KraftstoffBereich.jsx:29",
-      "kraftstoff.schicht-heute-uebernehmen@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:607",
-      "kraftstoff.schicht-heute@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:604",
-      "kraftstoff.treffpunkt-uebernehmen@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:103",
+      "kraftstoff.schicht-heute-uebernehmen@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:618",
+      "kraftstoff.schicht-heute@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:615",
+      "kraftstoff.treffpunkt-uebernehmen@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:109",
       "kraftstoff.verbrauch-quelle@src/modules/kraftstoff/components/VerbrauchWoche.jsx:46",
       "kundenmodus.abmelden@src/components/KundenModus.jsx:153",
       "kundenmodus.an-sakra@src/components/KundenModus.jsx:363",
@@ -21206,10 +21429,10 @@
      "ort": "Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut)"
     },
     {
-     "geste": "2026-11-27|gf|recht-entzogen|entscheidungRepository.statusSetzen#kontrolle",
+     "geste": "2026-11-27|teamleiter|recht-entzogen|entscheidungRepository.statusSetzen#kontrolle",
      "tag": "2026-11-27",
      "lot": "kontrolle",
-     "profil": "gf",
+     "profil": "teamleiter",
      "schirm": "rentab",
      "ort": "Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut)"
     },
@@ -21614,10 +21837,10 @@
      "ort": "Koordination › Berichte der Abteilungen › Bericht-Leser › In Bearbeitung"
     },
     {
-     "geste": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtStatusSetzen#kontrolle",
+     "geste": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.berichtStatusSetzen#kontrolle",
      "tag": "2026-12-08",
      "lot": "kontrolle",
-     "profil": "einsatzleiter",
+     "profil": "teamleiter",
      "schirm": "koord",
      "ort": "Koordination › Berichte der Abteilungen › Bericht-Leser › In Bearbeitung"
     }
@@ -21816,10 +22039,10 @@
      "ort": "Berichte › 🗂 Archivieren"
     },
     {
-     "geste": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtArchivieren#kontrolle",
+     "geste": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.berichtArchivieren#kontrolle",
      "tag": "2026-12-08",
      "lot": "kontrolle",
-     "profil": "einsatzleiter",
+     "profil": "teamleiter",
      "schirm": "berichte",
      "ort": "Berichte › 🗂 Archivieren"
     }
@@ -21856,7 +22079,7 @@
    "ecrans": [
     {
      "schirm": "berichte",
-     "n": 6,
+     "n": 5,
      "ohneOrt": 0,
      "art": "sicht",
      "id": "berichte",
@@ -21960,7 +22183,7 @@
     },
     {
      "schirm": "koord",
-     "n": 1,
+     "n": 2,
      "ohneOrt": 0,
      "art": "sicht",
      "id": "koord",
@@ -22078,12 +22301,11 @@
      "ort": "Berichte › 🗑 Bericht löschen"
     },
     {
-     "geste": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtLoeschen#kontrolle",
+     "geste": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.berichtLoeschen#kontrolle",
      "tag": "2026-12-08",
      "lot": "kontrolle",
-     "profil": "einsatzleiter",
-     "schirm": "berichte",
-     "ort": "Berichte › 🗑 Bericht löschen"
+     "profil": "teamleiter",
+     "schirm": "koord"
     }
    ],
    "proposition": "resolu",
@@ -22276,10 +22498,10 @@
      "ort": "Berichte › Archiv › Bericht wiederherstellen"
     },
     {
-     "geste": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtWiederherstellen#kontrolle",
+     "geste": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.berichtWiederherstellen#kontrolle",
      "tag": "2026-12-08",
      "lot": "kontrolle",
-     "profil": "einsatzleiter",
+     "profil": "teamleiter",
      "schirm": "berichte",
      "ort": "Berichte › Archiv › Bericht wiederherstellen"
     }
@@ -22435,10 +22657,10 @@
      "ort": "Überwachung › Organisation zurücknehmen"
     },
     {
-     "geste": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoOrganisationZurueckziehen#kontrolle",
+     "geste": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoOrganisationZurueckziehen#kontrolle",
      "tag": "2026-12-08",
      "lot": "kontrolle",
-     "profil": "einsatzleiter",
+     "profil": "teamleiter",
      "schirm": "ueberwachung",
      "ort": "Überwachung › Organisation zurücknehmen"
     }
@@ -23702,6 +23924,7 @@
       "wochenplan.soll@src/legacy/App.jsx:6847",
       "wochenplan.tage@src/legacy/App.jsx:6793",
       "wochenplan.unten@src/legacy/App.jsx:6788",
+      "wochenplan.unterkunft-berechtigt@src/legacy/App.jsx:10872",
       "wochenplan.unterkunft-pruefen-block@src/legacy/App.jsx:10949",
       "wochenplan.unterkunft-pruefen.grund@src/legacy/App.jsx:10953",
       "wochenplan.unterkunft-pruefen@src/legacy/App.jsx:10951",
@@ -27878,165 +28101,6 @@
    ]
   },
   {
-   "nom": "fuel",
-   "n": 7,
-   "lots": [
-    "kontrolle"
-   ],
-   "valeurs": [],
-   "zustands": [],
-   "estFiche": false,
-   "fiche": null,
-   "ecrans": [
-    {
-     "schirm": "fuel",
-     "n": 7,
-     "ohneOrt": 0,
-     "art": "sicht",
-     "id": "fuel",
-     "wurzeln": [
-      "src/legacy/App.jsx#KraftstoffFuelView",
-      "src/legacy/App.jsx#WeekPicker",
-      "src/legacy/App.jsx#KraftstoffFuelView"
-     ],
-     "fichiers": [
-      "src/legacy/App.jsx",
-      "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
-      "src/modules/gemeinsam/JosanWahl.jsx",
-      "src/modules/kraftstoff/components/MitAutoRecap.jsx",
-      "src/modules/kraftstoff/components/VerbrauchWoche.jsx",
-      "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-      "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-      "src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx",
-      "src/modules/kraftstoff/components/LeitstandZuordnung.jsx",
-      "src/modules/kraftstoff/components/LeitstandBericht.jsx",
-      "src/modules/kraftstoff/components/DateiLink.jsx",
-      "src/modules/kraftstoff/components/RevisionKnopf.jsx",
-      "src/modules/kraftstoff/components/KraftstoffAbweichungen.jsx",
-      "src/modules/audit/components/NachfassMarke.jsx",
-      "src/modules/kraftstoff/components/TransaktionsChat.jsx",
-      "src/components/DateiVorschau.jsx"
-     ],
-     "ancres": [
-      ".blatt@src/modules/gemeinsam/JosanWahl.jsx:212[ausdruck]",
-      "kf-belegdifferenzen@src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:193",
-      "kraftstoff-abweichungen@src/modules/kraftstoff/components/KraftstoffAbweichungen.jsx:25",
-      "kraftstoff-belegverlust-zuruecknehmen@src/modules/kraftstoff/components/LeitstandBelege.jsx:326[prop]",
-      "kraftstoff-buchung-zuruecknehmen@src/modules/kraftstoff/components/LeitstandBelege.jsx:343[prop]",
-      "kraftstoff-pruefung-wieder-oeffnen@src/modules/kraftstoff/components/LeitstandBelege.jsx:392[prop]",
-      "kraftstoff-rueckzahlung-wieder-oeffnen@src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:282[prop]",
-      "kraftstoff-tankbeleg-papierkorb@src/modules/kraftstoff/components/LeitstandBelege.jsx:506[prop]",
-      "kraftstoff.anfrage-in-arbeit@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:267",
-      "kraftstoff.anfrage.ablehnen@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:493",
-      "kraftstoff.anfrage.annehmen@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:490",
-      "kraftstoff.anfrage.mission@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:325",
-      "kraftstoff.anfrage.nachfassen-verweigert@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:477",
-      "kraftstoff.anfrage.nachfassen-zone@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:460",
-      "kraftstoff.anfrage.nachfassen@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:464",
-      "kraftstoff.anfrage.nachgefasst@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:461[prop]",
-      "kraftstoff.anfrage.unterkunft-pruefung.andere-baustelle@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:356",
-      "kraftstoff.anfrage.unterkunft-pruefung.geprueft@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:362",
-      "kraftstoff.anfrage.unterkunft-pruefung.wahl@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:528",
-      "kraftstoff.anfrage.unterkunft-pruefung@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:338",
-      "kraftstoff.anfrage@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:246",
-      "kraftstoff.anfragen.unterkunft-hinweise@src/modules/kraftstoff/components/LeitstandAnfragen.jsx:707",
-      "kraftstoff.beleg-erinnern@src/modules/kraftstoff/components/LeitstandBelege.jsx:353",
-      "kraftstoff.beleg-pruefung@src/modules/kraftstoff/components/LeitstandBelege.jsx:110",
-      "kraftstoff.beleg-uebernehmen@src/modules/kraftstoff/components/LeitstandBelege.jsx:197",
-      "kraftstoff.beleg@src/modules/kraftstoff/components/LeitstandBelege.jsx:279",
-      "kraftstoff.belege-phase@src/modules/kraftstoff/components/LeitstandBelege.jsx:463",
-      "kraftstoff.doppelbeleg-signal@src/modules/kraftstoff/components/LeitstandBelege.jsx:66",
-      "kraftstoff.leitstand@src/legacy/App.jsx:15080",
-      "kraftstoff.reiter-anfragen@src/modules/kraftstoff/components/KraftstoffLeitstand.jsx:95",
-      "kraftstoff.reiter-belege@src/modules/kraftstoff/components/KraftstoffLeitstand.jsx:97",
-      "kraftstoff.reiter-einstellungen@src/modules/kraftstoff/components/KraftstoffLeitstand.jsx:107",
-      "kraftstoff.reiter-rueck@src/modules/kraftstoff/components/KraftstoffLeitstand.jsx:102",
-      "kraftstoff.reiter-verbrauch@src/modules/kraftstoff/components/KraftstoffLeitstand.jsx:104",
-      "kraftstoff.salden@src/modules/kraftstoff/components/LeitstandBelege.jsx:565",
-      "kraftstoff.saldo@src/modules/kraftstoff/components/LeitstandBelege.jsx:570",
-      "kraftstoff.verbrauch-alarm@src/modules/kraftstoff/components/VerbrauchWoche.jsx:239",
-      "kraftstoff.verbrauch-quelle@src/modules/kraftstoff/components/VerbrauchWoche.jsx:46",
-      "kraftstoff.verbrauch-schwelle@src/modules/kraftstoff/components/VerbrauchWoche.jsx:89",
-      "kraftstoff.verbrauch-tabelle@src/modules/kraftstoff/components/VerbrauchWoche.jsx:159",
-      "kraftstoff.verbrauch-ueber@src/modules/kraftstoff/components/VerbrauchWoche.jsx:188",
-      "kraftstoff.verbrauch-woche-wahl@src/modules/kraftstoff/components/VerbrauchWoche.jsx:144",
-      "kraftstoff.verbrauch-zeile@src/modules/kraftstoff/components/VerbrauchWoche.jsx:175",
-      "kraftstoff.verbrauch@src/modules/kraftstoff/components/VerbrauchWoche.jsx:139"
-     ]
-    }
-   ],
-   "citations": [
-    {
-     "geste": "2026-11-28|kraftstoff|passage|kraftstoffRepository.chatSenden#kontrolle",
-     "tag": "2026-11-28",
-     "lot": "kontrolle",
-     "profil": "kraftstoff",
-     "schirm": "fuel",
-     "ort": "Kraftstoff › Leitstand › Belege (« 💬 Chat zur Transaktion »)"
-    },
-    {
-     "geste": "2026-11-28|qm|falscher-akteur|kraftstoffRepository.chatSenden#kontrolle",
-     "tag": "2026-11-28",
-     "lot": "kontrolle",
-     "profil": "qm",
-     "schirm": "fuel",
-     "ort": "Kraftstoff › Leitstand › Belege (« 💬 Chat zur Transaktion »)"
-    },
-    {
-     "geste": "2026-11-28|gf|veraltet|kraftstoffRepository.chatSenden#kontrolle",
-     "tag": "2026-11-28",
-     "lot": "kontrolle",
-     "profil": "kraftstoff",
-     "schirm": "fuel",
-     "ort": "Kraftstoff › Leitstand › Belege (« 💬 Chat zur Transaktion »)"
-    },
-    {
-     "geste": "2026-11-28|gf|veraltet|kraftstoffRepository.chatSenden#kontrolle",
-     "tag": "2026-11-28",
-     "lot": "kontrolle",
-     "profil": "gf",
-     "schirm": "fuel",
-     "ort": "Kraftstoff › Leitstand › Belege (« 💬 Chat zur Transaktion »)"
-    },
-    {
-     "geste": "2026-11-28|kraftstoff|ohne-r2|kraftstoffRepository.chatSenden#kontrolle",
-     "tag": "2026-11-28",
-     "lot": "kontrolle",
-     "profil": "kraftstoff",
-     "schirm": "fuel",
-     "ort": "Kraftstoff › Leitstand › Belege (« 💬 Chat zur Transaktion »)"
-    },
-    {
-     "geste": "2026-12-03|kraftstoff|recht-entzogen|kraftstoffRepository.chatSenden#kontrolle",
-     "tag": "2026-12-03",
-     "lot": "kontrolle",
-     "profil": "kraftstoff",
-     "schirm": "fuel",
-     "ort": "Kraftstoff › Leitstand › Belege (« 💬 Chat zur Transaktion »)"
-    },
-    {
-     "geste": "2026-12-04|kraftstoff|ohne-m2|kraftstoffRepository.chatSenden#kontrolle",
-     "tag": "2026-12-04",
-     "lot": "kontrolle",
-     "profil": "kraftstoff",
-     "schirm": "fuel",
-     "ort": "Kraftstoff › Leitstand › Belege (« 💬 Chat zur Transaktion »)"
-    }
-   ],
-   "proposition": "ancre-a-poser",
-   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `fuel`, lire `fuel` », et il ne lit AUCUNE VALEUR (0 valeur distincte sur 7 citations). Il n'affirme donc pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Mesure sur les 14 noms de cette famille (334 citations) : tous les 14 sont l'id de leur propre ecran, tous lisent zero valeur. L'ECRAN EXISTE ET SE RESOUT (src/legacy/App.jsx#KraftstoffFuelView), ET SA RACINE NE PORTE AUCUNE ANCRE. Les ancres qu'il contient nomment des onglets, des champs, des messages — chacune conditionnelle a un segment ou a un etat. En designer une comme preuve que l'ecran est ouvert serait un FAUX COUVERT, la faute de `note_navg` au LAUF 3 : une ancre qui existe et qui ne distingue pas ce qu'on lui demande. RIEN N'EST INVENTE ICI : l'app fait DEJA exactement cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine (`bericht-leser` BerichtLeser.jsx:183, `dokument-ansicht` DokumentAnsicht.jsx:838, `import-vorschau`, `josan-tiroir`, `kontrolle-vorbereiten`…). La proposition est de suivre cette convention pour les 13 ecrans de cette famille qui ne l'ont pas encore.",
-   "poser": {
-    "datei": "src/legacy/App.jsx",
-    "komponente": "KraftstoffFuelView",
-    "von": 14884,
-    "bis": 15022,
-    "quoi": "l'ELEMENT RACINE de l'ecran, avec le nom de la vue lui-meme (`data-anker=\"fuel\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
-   },
-   "vocabulaire": "nom-de-vue",
-   "sansEcran": 0,
-   "surEcranReel": 7
-  },
-  {
    "nom": "fuhrpark-ereignis-loeschen",
    "n": 7,
    "lots": [
@@ -28280,6 +28344,7 @@
       "src/components/VorlageUnterschrift.jsx",
       "src/components/DokumentLeser.jsx",
       "src/modules/ln/components/LnwBearbeiten.jsx",
+      "src/modules/bestaetigung/components/RueckzugHinweis.jsx",
       "src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx",
       "src/modules/kraftstoff/components/MeineAnfragen.jsx",
       "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
@@ -28535,12 +28600,12 @@
       "josan-warum@src/modules/smart/components/JosanBand.jsx:71",
       "kraftstoff.meine-anfragen@src/modules/kraftstoff/components/KraftstoffBereich.jsx:28",
       "kraftstoff.meine-woche@src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx:78",
-      "kraftstoff.motiv-@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:594[ausdruck]",
-      "kraftstoff.motiv-schicht@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:581",
+      "kraftstoff.motiv-@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:605[ausdruck]",
+      "kraftstoff.motiv-schicht@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:592",
       "kraftstoff.neue-anfrage@src/modules/kraftstoff/components/KraftstoffBereich.jsx:29",
-      "kraftstoff.schicht-heute-uebernehmen@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:607",
-      "kraftstoff.schicht-heute@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:604",
-      "kraftstoff.treffpunkt-uebernehmen@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:103",
+      "kraftstoff.schicht-heute-uebernehmen@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:618",
+      "kraftstoff.schicht-heute@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:615",
+      "kraftstoff.treffpunkt-uebernehmen@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:109",
       "kraftstoff.verbrauch-quelle@src/modules/kraftstoff/components/VerbrauchWoche.jsx:46",
       "kundenmodus.abmelden@src/components/KundenModus.jsx:153",
       "kundenmodus.an-sakra@src/components/KundenModus.jsx:363",
@@ -34726,10 +34791,10 @@
      "ort": "QR-Verfolgung › Journal › ↺ Fehlschlag aufheben"
     },
     {
-     "geste": "2026-11-26|statistiker|falscher-akteur|materialRepository.fehlschlagAufheben#kontrolle",
+     "geste": "2026-11-26|teamleiter|falscher-akteur|materialRepository.fehlschlagAufheben#kontrolle",
      "tag": "2026-11-26",
      "lot": "kontrolle",
-     "profil": "statistiker",
+     "profil": "teamleiter",
      "schirm": "matverfolgung",
      "ort": "QR-Verfolgung › Journal › ↺ Fehlschlag aufheben"
     },
@@ -34897,10 +34962,10 @@
      "ort": "QR-Verfolgung › Journal › ✎ Menge"
     },
     {
-     "geste": "2026-11-26|statistiker|falscher-akteur|materialRepository.bewegungMengeKorrigieren#kontrolle",
+     "geste": "2026-11-26|teamleiter|falscher-akteur|materialRepository.bewegungMengeKorrigieren#kontrolle",
      "tag": "2026-11-26",
      "lot": "kontrolle",
-     "profil": "statistiker",
+     "profil": "teamleiter",
      "schirm": "matverfolgung",
      "ort": "QR-Verfolgung › Journal › ✎ Menge"
     },
@@ -35070,10 +35135,10 @@
      "ort": "QR-Verfolgung › Journal › ⚠ Nicht angekommen (Fehlschlag)"
     },
     {
-     "geste": "2026-11-26|statistiker|falscher-akteur|materialRepository.fehlschlagVerbuchen#kontrolle",
+     "geste": "2026-11-26|teamleiter|falscher-akteur|materialRepository.fehlschlagVerbuchen#kontrolle",
      "tag": "2026-11-26",
      "lot": "kontrolle",
-     "profil": "statistiker",
+     "profil": "teamleiter",
      "schirm": "matverfolgung",
      "ort": "QR-Verfolgung › Journal › ⚠ Nicht angekommen (Fehlschlag)"
     },
@@ -35250,10 +35315,10 @@
      "ort": "QR-Verfolgung › Prüfung › ↩ Entscheidung ändern"
     },
     {
-     "geste": "2026-11-30|statistiker|falscher-akteur|materialRepository.rueckgabeNeuEntscheiden#kontrolle",
+     "geste": "2026-11-30|teamleiter|falscher-akteur|materialRepository.rueckgabeNeuEntscheiden#kontrolle",
      "tag": "2026-11-30",
      "lot": "kontrolle",
-     "profil": "statistiker",
+     "profil": "teamleiter",
      "schirm": "matverfolgung",
      "ort": "QR-Verfolgung › Prüfung › ↩ Entscheidung ändern"
     },
@@ -35429,10 +35494,10 @@
      "ort": "QR-Verfolgung › Journal › ↺ Storno aufheben"
     },
     {
-     "geste": "2026-11-30|statistiker|falscher-akteur|materialRepository.stornoAufheben#kontrolle",
+     "geste": "2026-11-30|teamleiter|falscher-akteur|materialRepository.stornoAufheben#kontrolle",
      "tag": "2026-11-30",
      "lot": "kontrolle",
-     "profil": "statistiker",
+     "profil": "teamleiter",
      "schirm": "matverfolgung",
      "ort": "QR-Verfolgung › Journal › ↺ Storno aufheben"
     },
@@ -35600,10 +35665,10 @@
      "ort": "QR-Verfolgung › Übersicht / Journal › ↩ Storno"
     },
     {
-     "geste": "2026-11-30|statistiker|falscher-akteur|materialRepository.ausgabeStornieren#kontrolle",
+     "geste": "2026-11-30|teamleiter|falscher-akteur|materialRepository.ausgabeStornieren#kontrolle",
      "tag": "2026-11-30",
      "lot": "kontrolle",
-     "profil": "statistiker",
+     "profil": "teamleiter",
      "schirm": "matverfolgung",
      "ort": "QR-Verfolgung › Übersicht / Journal › ↩ Storno"
     },
@@ -35721,6 +35786,7 @@
       "src/components/VorlageUnterschrift.jsx",
       "src/components/DokumentLeser.jsx",
       "src/modules/ln/components/LnwBearbeiten.jsx",
+      "src/modules/bestaetigung/components/RueckzugHinweis.jsx",
       "src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx",
       "src/modules/kraftstoff/components/MeineAnfragen.jsx",
       "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
@@ -35976,12 +36042,12 @@
       "josan-warum@src/modules/smart/components/JosanBand.jsx:71",
       "kraftstoff.meine-anfragen@src/modules/kraftstoff/components/KraftstoffBereich.jsx:28",
       "kraftstoff.meine-woche@src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx:78",
-      "kraftstoff.motiv-@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:594[ausdruck]",
-      "kraftstoff.motiv-schicht@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:581",
+      "kraftstoff.motiv-@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:605[ausdruck]",
+      "kraftstoff.motiv-schicht@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:592",
       "kraftstoff.neue-anfrage@src/modules/kraftstoff/components/KraftstoffBereich.jsx:29",
-      "kraftstoff.schicht-heute-uebernehmen@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:607",
-      "kraftstoff.schicht-heute@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:604",
-      "kraftstoff.treffpunkt-uebernehmen@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:103",
+      "kraftstoff.schicht-heute-uebernehmen@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:618",
+      "kraftstoff.schicht-heute@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:615",
+      "kraftstoff.treffpunkt-uebernehmen@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:109",
       "kraftstoff.verbrauch-quelle@src/modules/kraftstoff/components/VerbrauchWoche.jsx:46",
       "kundenmodus.abmelden@src/components/KundenModus.jsx:153",
       "kundenmodus.an-sakra@src/components/KundenModus.jsx:363",
@@ -36482,6 +36548,7 @@
       "src/components/VorlageUnterschrift.jsx",
       "src/components/DokumentLeser.jsx",
       "src/modules/ln/components/LnwBearbeiten.jsx",
+      "src/modules/bestaetigung/components/RueckzugHinweis.jsx",
       "src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx",
       "src/modules/kraftstoff/components/MeineAnfragen.jsx",
       "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
@@ -36737,12 +36804,12 @@
       "josan-warum@src/modules/smart/components/JosanBand.jsx:71",
       "kraftstoff.meine-anfragen@src/modules/kraftstoff/components/KraftstoffBereich.jsx:28",
       "kraftstoff.meine-woche@src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx:78",
-      "kraftstoff.motiv-@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:594[ausdruck]",
-      "kraftstoff.motiv-schicht@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:581",
+      "kraftstoff.motiv-@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:605[ausdruck]",
+      "kraftstoff.motiv-schicht@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:592",
       "kraftstoff.neue-anfrage@src/modules/kraftstoff/components/KraftstoffBereich.jsx:29",
-      "kraftstoff.schicht-heute-uebernehmen@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:607",
-      "kraftstoff.schicht-heute@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:604",
-      "kraftstoff.treffpunkt-uebernehmen@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:103",
+      "kraftstoff.schicht-heute-uebernehmen@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:618",
+      "kraftstoff.schicht-heute@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:615",
+      "kraftstoff.treffpunkt-uebernehmen@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:109",
       "kraftstoff.verbrauch-quelle@src/modules/kraftstoff/components/VerbrauchWoche.jsx:46",
       "kundenmodus.abmelden@src/components/KundenModus.jsx:153",
       "kundenmodus.an-sakra@src/components/KundenModus.jsx:363",
@@ -37250,6 +37317,7 @@
       "src/components/VorlageUnterschrift.jsx",
       "src/components/DokumentLeser.jsx",
       "src/modules/ln/components/LnwBearbeiten.jsx",
+      "src/modules/bestaetigung/components/RueckzugHinweis.jsx",
       "src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx",
       "src/modules/kraftstoff/components/MeineAnfragen.jsx",
       "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
@@ -37505,12 +37573,12 @@
       "josan-warum@src/modules/smart/components/JosanBand.jsx:71",
       "kraftstoff.meine-anfragen@src/modules/kraftstoff/components/KraftstoffBereich.jsx:28",
       "kraftstoff.meine-woche@src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx:78",
-      "kraftstoff.motiv-@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:594[ausdruck]",
-      "kraftstoff.motiv-schicht@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:581",
+      "kraftstoff.motiv-@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:605[ausdruck]",
+      "kraftstoff.motiv-schicht@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:592",
       "kraftstoff.neue-anfrage@src/modules/kraftstoff/components/KraftstoffBereich.jsx:29",
-      "kraftstoff.schicht-heute-uebernehmen@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:607",
-      "kraftstoff.schicht-heute@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:604",
-      "kraftstoff.treffpunkt-uebernehmen@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:103",
+      "kraftstoff.schicht-heute-uebernehmen@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:618",
+      "kraftstoff.schicht-heute@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:615",
+      "kraftstoff.treffpunkt-uebernehmen@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:109",
       "kraftstoff.verbrauch-quelle@src/modules/kraftstoff/components/VerbrauchWoche.jsx:46",
       "kundenmodus.abmelden@src/components/KundenModus.jsx:153",
       "kundenmodus.an-sakra@src/components/KundenModus.jsx:363",
@@ -38839,6 +38907,7 @@
       "wochenplan.soll@src/legacy/App.jsx:6847",
       "wochenplan.tage@src/legacy/App.jsx:6793",
       "wochenplan.unten@src/legacy/App.jsx:6788",
+      "wochenplan.unterkunft-berechtigt@src/legacy/App.jsx:10872",
       "wochenplan.unterkunft-pruefen-block@src/legacy/App.jsx:10949",
       "wochenplan.unterkunft-pruefen.grund@src/legacy/App.jsx:10953",
       "wochenplan.unterkunft-pruefen@src/legacy/App.jsx:10951",
@@ -41039,10 +41108,10 @@
      "ort": "Alle Aufgaben › 💬 Kommentare"
     },
     {
-     "geste": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoNachricht#kontrolle",
+     "geste": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoNachricht#kontrolle",
      "tag": "2026-12-08",
      "lot": "kontrolle",
-     "profil": "einsatzleiter",
+     "profil": "teamleiter",
      "schirm": "todosall",
      "ort": "Alle Aufgaben › 💬 Kommentare"
     }
@@ -41198,10 +41267,10 @@
      "ort": "Alle Aufgaben › 🗑 (corbeille d'une tâche)"
     },
     {
-     "geste": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoLoeschen#kontrolle",
+     "geste": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoLoeschen#kontrolle",
      "tag": "2026-12-08",
      "lot": "kontrolle",
-     "profil": "einsatzleiter",
+     "profil": "teamleiter",
      "schirm": "todosall",
      "ort": "Alle Aufgaben › 🗑 (corbeille d'une tâche)"
     }
@@ -41357,10 +41426,10 @@
      "ort": "Überwachung › Organisation akzeptieren"
     },
     {
-     "geste": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoOrganisationAkzeptieren#kontrolle",
+     "geste": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoOrganisationAkzeptieren#kontrolle",
      "tag": "2026-12-08",
      "lot": "kontrolle",
-     "profil": "einsatzleiter",
+     "profil": "teamleiter",
      "schirm": "ueberwachung",
      "ort": "Überwachung › Organisation akzeptieren"
     }
@@ -41476,10 +41545,10 @@
      "ort": "Ziele › 🗑 Ziel löschen"
     },
     {
-     "geste": "2026-11-27|gf|recht-entzogen|koordinationRepository.zielLoeschen#kontrolle",
+     "geste": "2026-11-27|teamleiter|recht-entzogen|koordinationRepository.zielLoeschen#kontrolle",
      "tag": "2026-11-27",
      "lot": "kontrolle",
-     "profil": "gf",
+     "profil": "teamleiter",
      "schirm": "ziele",
      "ort": "Ziele › 🗑 Ziel löschen"
     },
@@ -41675,10 +41744,10 @@
      "ort": "Ziele › ✓ Abschließen (Prüfung d'une Rückmeldung)"
     },
     {
-     "geste": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.zielStatus#kontrolle",
+     "geste": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.zielStatus#kontrolle",
      "tag": "2026-12-08",
      "lot": "kontrolle",
-     "profil": "einsatzleiter",
+     "profil": "teamleiter",
      "schirm": "ziele",
      "ort": "Ziele › ✓ Abschließen (Prüfung d'une Rückmeldung)"
     }
@@ -47052,6 +47121,7 @@
       "wochenplan.soll@src/legacy/App.jsx:6847",
       "wochenplan.tage@src/legacy/App.jsx:6793",
       "wochenplan.unten@src/legacy/App.jsx:6788",
+      "wochenplan.unterkunft-berechtigt@src/legacy/App.jsx:10872",
       "wochenplan.unterkunft-pruefen-block@src/legacy/App.jsx:10949",
       "wochenplan.unterkunft-pruefen.grund@src/legacy/App.jsx:10953",
       "wochenplan.unterkunft-pruefen@src/legacy/App.jsx:10951",
@@ -49754,6 +49824,7 @@
       "wochenplan.soll@src/legacy/App.jsx:6847",
       "wochenplan.tage@src/legacy/App.jsx:6793",
       "wochenplan.unten@src/legacy/App.jsx:6788",
+      "wochenplan.unterkunft-berechtigt@src/legacy/App.jsx:10872",
       "wochenplan.unterkunft-pruefen-block@src/legacy/App.jsx:10949",
       "wochenplan.unterkunft-pruefen.grund@src/legacy/App.jsx:10953",
       "wochenplan.unterkunft-pruefen@src/legacy/App.jsx:10951",
@@ -51446,6 +51517,7 @@
       "src/components/VorlageUnterschrift.jsx",
       "src/components/DokumentLeser.jsx",
       "src/modules/ln/components/LnwBearbeiten.jsx",
+      "src/modules/bestaetigung/components/RueckzugHinweis.jsx",
       "src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx",
       "src/modules/kraftstoff/components/MeineAnfragen.jsx",
       "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
@@ -51701,12 +51773,12 @@
       "josan-warum@src/modules/smart/components/JosanBand.jsx:71",
       "kraftstoff.meine-anfragen@src/modules/kraftstoff/components/KraftstoffBereich.jsx:28",
       "kraftstoff.meine-woche@src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx:78",
-      "kraftstoff.motiv-@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:594[ausdruck]",
-      "kraftstoff.motiv-schicht@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:581",
+      "kraftstoff.motiv-@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:605[ausdruck]",
+      "kraftstoff.motiv-schicht@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:592",
       "kraftstoff.neue-anfrage@src/modules/kraftstoff/components/KraftstoffBereich.jsx:29",
-      "kraftstoff.schicht-heute-uebernehmen@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:607",
-      "kraftstoff.schicht-heute@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:604",
-      "kraftstoff.treffpunkt-uebernehmen@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:103",
+      "kraftstoff.schicht-heute-uebernehmen@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:618",
+      "kraftstoff.schicht-heute@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:615",
+      "kraftstoff.treffpunkt-uebernehmen@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:109",
       "kraftstoff.verbrauch-quelle@src/modules/kraftstoff/components/VerbrauchWoche.jsx:46",
       "kundenmodus.abmelden@src/components/KundenModus.jsx:153",
       "kundenmodus.an-sakra@src/components/KundenModus.jsx:363",
@@ -52206,6 +52278,7 @@
       "src/components/VorlageUnterschrift.jsx",
       "src/components/DokumentLeser.jsx",
       "src/modules/ln/components/LnwBearbeiten.jsx",
+      "src/modules/bestaetigung/components/RueckzugHinweis.jsx",
       "src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx",
       "src/modules/kraftstoff/components/MeineAnfragen.jsx",
       "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
@@ -52461,12 +52534,12 @@
       "josan-warum@src/modules/smart/components/JosanBand.jsx:71",
       "kraftstoff.meine-anfragen@src/modules/kraftstoff/components/KraftstoffBereich.jsx:28",
       "kraftstoff.meine-woche@src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx:78",
-      "kraftstoff.motiv-@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:594[ausdruck]",
-      "kraftstoff.motiv-schicht@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:581",
+      "kraftstoff.motiv-@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:605[ausdruck]",
+      "kraftstoff.motiv-schicht@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:592",
       "kraftstoff.neue-anfrage@src/modules/kraftstoff/components/KraftstoffBereich.jsx:29",
-      "kraftstoff.schicht-heute-uebernehmen@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:607",
-      "kraftstoff.schicht-heute@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:604",
-      "kraftstoff.treffpunkt-uebernehmen@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:103",
+      "kraftstoff.schicht-heute-uebernehmen@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:618",
+      "kraftstoff.schicht-heute@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:615",
+      "kraftstoff.treffpunkt-uebernehmen@src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:109",
       "kraftstoff.verbrauch-quelle@src/modules/kraftstoff/components/VerbrauchWoche.jsx:46",
       "kundenmodus.abmelden@src/components/KundenModus.jsx:153",
       "kundenmodus.an-sakra@src/components/KundenModus.jsx:363",
@@ -53209,10 +53282,10 @@
      "ort": "Alle Aufgaben › ＋ Aufgabe zuweisen"
     },
     {
-     "geste": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoSpeichern#kontrolle",
+     "geste": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoSpeichern#kontrolle",
      "tag": "2026-12-08",
      "lot": "kontrolle",
-     "profil": "einsatzleiter",
+     "profil": "teamleiter",
      "schirm": "todosall",
      "ort": "Alle Aufgaben › ＋ Aufgabe zuweisen"
     }
@@ -53366,10 +53439,10 @@
      "ort": "Ziele › ＋ Ziel anlegen"
     },
     {
-     "geste": "2026-11-27|gf|recht-entzogen|koordinationRepository.zielSpeichern#kontrolle",
+     "geste": "2026-11-27|teamleiter|recht-entzogen|koordinationRepository.zielSpeichern#kontrolle",
      "tag": "2026-11-27",
      "lot": "kontrolle",
-     "profil": "gf",
+     "profil": "teamleiter",
      "schirm": "ziele",
      "ort": "Ziele › ＋ Ziel anlegen"
     },

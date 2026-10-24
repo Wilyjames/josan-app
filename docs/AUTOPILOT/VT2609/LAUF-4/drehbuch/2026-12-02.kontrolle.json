@@ -4442,7 +4442,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittAusfuehren (src/lib/ketten/repository.js:790)",
-   "tor": "kettenRepository.schrittZurueckziehen",
+   "tor": "kettenRepository.schrittAusfuehren",
    "torOrt": "src/lib/ketten/repository.js:790",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
@@ -4527,7 +4527,7 @@
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittWiederholen (src/lib/ketten/repository.js:898)",
-   "tor": "kettenRepository.schrittZurueckziehen",
+   "tor": "kettenRepository.schrittWiederholen",
    "torOrt": "src/lib/ketten/repository.js:898",
    "eingabe": {
     "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
