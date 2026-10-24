@@ -16,6 +16,21 @@
 > non-retryable, trois tentatives — vers la session nommée comme vers `@parent`).
 > Cette branche est donc le seul canal qui vous atteigne : je ne peux pas vous
 > dire de rafraîchir autrement qu'ici.
+>
+> **ESSAI DU REMÈDE `confirm_repository_trust` (demandé une fois) : NON
+> EXÉCUTABLE — aucun refus ne portait de `content_digest`.** Les trois refus
+> reçus sont, mot pour mot, « non-retryable (elevated_session_untrusted_device):
+> the session you named needs proof of a trusted device, and the server would
+> not vouch for this session. Nothing was sent or changed. » — pas un seul
+> champ de 64 hexadécimaux. Or l'outil l'exige (`^[0-9a-f]{64}$`) et son
+> contrat dit de ne l'appeler QU'avec un digest qu'un refus a donné, tel quel.
+> Je n'en ai donc fabriqué aucun : inventer 64 hex aurait levé une carte
+> d'approbation chez Wilfrid sur une entrée fausse, ce qui est pire que le
+> blocage. Aucun appel n'a été émis, rien n'a été changé.
+>
+> Reste donc, pour qui veut rouvrir ce canal : ouvrir
+> `session_0191VVw41w8MN1WPX7jXawsh` dans l'app Claude sur un appareil de
+> confiance — c'est ce que le refus lui-même préconise.
 
 **Tête : `72040ff5`** (sur le socle `09aa18e9f`).
 Canal : `send_message` REFUSÉ deux fois (`elevated_session_untrusted_device`,
