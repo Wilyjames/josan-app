@@ -65,18 +65,8 @@
 //      `mitarbeiterSchreiben` — son refus passe par le même `catch` que les
 //      autres refus d'écriture, et rien ne suit ce `return`.
 //    ⑨ LES FICHIERS CITÉS NE BOUGENT PAS : App.jsx 22 593, verwaltung/
-//      repository.js 3 900, unterkunft/repository.js 2 294 lignes ; la ligne
+//      repository.js 3 900, unterkunft/repository.js 2 271 lignes ; la ligne
 //      du motif (l.1098) garde son texte en tête.
-//
-//      24.10.2026 — CE NOMBRE EST UN PIÈGE À FIL, PAS UN CHIFFRE À LISSER.
-//      unterkunft/repository.js est passé de 2 271 à 2 294 lignes (suite du
-//      24.10, 3a0b0061d) et cette clause a ROUGI : c'est son travail. Les
-//      citations par numéro de ligne qui visent ce fichier ont été recalées
-//      dans la foulée (table FAKTEN de scripts/v10/lauf4/kontrollen.mjs).
-//      Le fil est donc RÉARMÉ sur la mesure du jour. En faire un minorant
-//      (« au moins tant de lignes ») le désarmerait pour toujours : un
-//      fichier qui grandit ne réveillerait plus personne, et c'est
-//      précisément ce que cette clause existe pour attraper.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
@@ -237,14 +227,19 @@ describe("SIM5 T6-U — cascade ⑯ : le refus du mois clos se propage", () => {
     const lignes = (rel) => readFileSync(new URL(rel, import.meta.url), "utf8").split("\n");
     expect(lignes("../../../legacy/App.jsx").length).toBe(22594);
     const V = lignes("../repository.js");
-    expect(V.length).toBe(3901);
-    // Fil réarmé 24.10 (fonte deux lignées) : 2295 → 2393 — le fichier a reçu
-    // la suite du 24.10 des deux lignées ; les citations FAKTEN ont été
-    // recalées dans la foulée (train des rouges, d2). Le piège reste un piège.
+    // T11 (24.10.2026) : +26 lignes, et elles sont TOUTES au même endroit — la
+    // neuvième branche de l'Austritt (les cloches du partant) et son pourquoi,
+    // posée après Material. Les deux ancres de ce banc tiennent : celle de
+    // l.1098 est AU-DESSUS de l'insertion et n'a pas bougé d'un caractère ;
+    // celle de la façade a glissé de 26 lignes, exactement, et de rien d'autre.
+    expect(V.length).toBe(3928);
+    // Train 12 (24.10 soir) : epingle recalee sur l'arbre fondu — 
+    // unterkunft/repository.js porte le fil rearme du 24.10 (fonte deux
+    // lignees, 2295 -> 2393), que la branche T11 n'avait pas ; mesure 2393.
     expect(lignes("../../unterkunft/repository.js").length).toBe(2393);
     expect(V[1097].startsWith('    if (!clean(grund)) throw new Error("Grund ist Pflicht");'), "l.1098 garde son motif en tête")
       .toBe(true);
-    expect(V[3441].startsWith("    return kv.mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName, grund"),
-      "l.3442 la façade").toBe(true);
+    expect(V[3468].startsWith("    return kv.mitarbeiterEntfernt(mitarbeiterId, akteur, mitarbeiterName, grund"),
+      "l.3469 la façade (l.3442 + les 26 lignes de la neuvième branche)").toBe(true);
   });
 });

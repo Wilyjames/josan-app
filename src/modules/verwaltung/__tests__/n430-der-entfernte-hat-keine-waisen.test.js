@@ -69,8 +69,8 @@ describe("n°430 — les documents partent avec le Mitarbeiter, archivés et tra
   // la cascade atteint désormais aussi la Fahrgemeinschaft, l'Unterkunft et le
   // Material. Le compte rendu dit ses NEUF chiffres, y compris à zéro.
   it("② sans document vivant, le geste ne fait rien et ne trace rien", async () => {
-    expect(await verwaltungRepository.mitarbeiterEntfernt("ma-inconnu", "Verwaltung", null, "Banc: Austritt")).toEqual({ archiviert: 0, nachweise: 0, freigaben: 0, antraege: 0, sonstige: 0, fahrzeuge: 0, fahrgemeinschaften: 0, betten: 0, material: 0 });
-    expect(await verwaltungRepository.mitarbeiterEntfernt(null, null, null, "Banc: Austritt")).toEqual({ archiviert: 0, nachweise: 0, freigaben: 0, antraege: 0, sonstige: 0, fahrzeuge: 0, fahrgemeinschaften: 0, betten: 0, material: 0 });
+    expect(await verwaltungRepository.mitarbeiterEntfernt("ma-inconnu", "Verwaltung", null, "Banc: Austritt")).toEqual({ archiviert: 0, nachweise: 0, freigaben: 0, antraege: 0, sonstige: 0, fahrzeuge: 0, fahrgemeinschaften: 0, betten: 0, material: 0, glocken: 0 });
+    expect(await verwaltungRepository.mitarbeiterEntfernt(null, null, null, "Banc: Austritt")).toEqual({ archiviert: 0, nachweise: 0, freigaben: 0, antraege: 0, sonstige: 0, fahrzeuge: 0, fahrgemeinschaften: 0, betten: 0, material: 0, glocken: 0 });
     expect((await verlaufListe("verwaltung")).filter((e) => e.aktion === "dokument_archiviert")).toHaveLength(0);
     expect((await verlaufListe("verwaltung")).filter((e) => e.aktion === "nachweis_archiviert")).toHaveLength(0);
   });
@@ -153,13 +153,13 @@ describe("02.09 — le retrait atteint aussi les Nachweise, archivés et tracés
     await sSet("state:qualis", nachweise());
     await verwaltungRepository.mitarbeiterEntfernt("ma-430", "Verwaltung", null, "Banc: Austritt");
     const zweitens = await verwaltungRepository.mitarbeiterEntfernt("ma-430", "Verwaltung", null, "Banc: Austritt");
-    expect(zweitens).toEqual({ archiviert: 0, nachweise: 0, freigaben: 0, antraege: 0, sonstige: 0, fahrzeuge: 0, fahrgemeinschaften: 0, betten: 0, material: 0 });
+    expect(zweitens).toEqual({ archiviert: 0, nachweise: 0, freigaben: 0, antraege: 0, sonstige: 0, fahrzeuge: 0, fahrgemeinschaften: 0, betten: 0, material: 0, glocken: 0 });
     expect((await verlaufListe("verwaltung")).filter((e) => e.aktion === "nachweis_archiviert")).toHaveLength(2);
   });
 
   it("⑤ un homme sans Nachweis : le geste des Dokumente n'en souffre pas", async () => {
     const t = await verwaltungRepository.dokumentTypSpeichern({ name: "P-N430-Q", kategorie: "schein" });
     await verwaltungRepository.dokumentSpeichern({ mitarbeiterId: "ma-ohne", typId: t.id, ausgestelltAm: iso(-10), ablaufAm: iso(20) });
-    expect(await verwaltungRepository.mitarbeiterEntfernt("ma-ohne", "Verwaltung", null, "Banc: Austritt")).toEqual({ archiviert: 1, nachweise: 0, freigaben: 0, antraege: 0, sonstige: 0, fahrzeuge: 0, fahrgemeinschaften: 0, betten: 0, material: 0 });
+    expect(await verwaltungRepository.mitarbeiterEntfernt("ma-ohne", "Verwaltung", null, "Banc: Austritt")).toEqual({ archiviert: 1, nachweise: 0, freigaben: 0, antraege: 0, sonstige: 0, fahrzeuge: 0, fahrgemeinschaften: 0, betten: 0, material: 0, glocken: 0 });
   });
 });

@@ -168,7 +168,9 @@ describe("SIM5 · Schulung ① et ④ — l'écran", () => {
 
   it("⑪ LE 1:1 — les fichiers cités par ligne ne bougent toujours pas d'une ligne", () => {
     const n = (p) => lies(p).split("\n").length;
-    expect(n("../repository.js"), "verwaltung/repository.js (2605 citations)").toBe(3901);
+    // T11 (24.10.2026) : +26 lignes, toutes au meme endroit — la neuvieme
+    // branche de l'Austritt (les cloches du partant) et son pourquoi.
+    expect(n("../repository.js"), "verwaltung/repository.js (2605 citations)").toBe(3928);
     expect(n("../logic.js"), "verwaltung/logic.js (85)").toBe(1473);
     expect(n("../components/VerwaltungBereich.jsx"), "VerwaltungBereich.jsx (6291)").toBe(3114);
     expect(n("../components/RueckwegKnopf.jsx"), "RueckwegKnopf.jsx (18) — PAS TOUCHÉ").toBe(77);

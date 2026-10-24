@@ -1090,7 +1090,7 @@ const kv = {
     // 04.09.2026, ronde 7 — le compte rendu porte une branche de plus (Fuhrpark) ;
     // le rendu « rien à faire » la nomme aussi, sinon il mentirait par omission.
     if (!mitarbeiterId) return { archiviert: 0, nachweise: 0, freigaben: 0, antraege: 0,
-      sonstige: 0, fahrzeuge: 0, fahrgemeinschaften: 0, betten: 0, material: 0 };
+      sonstige: 0, fahrzeuge: 0, fahrgemeinschaften: 0, betten: 0, material: 0, glocken: 0 };
     // 17.09.2026 (Gate Sweep ⑤) — CE RETRAIT EMPORTE UN DOSSIER ENTIER :
     // documents archivés, Nachweise, véhicules rendus, lits libérés. Sa cause
     // est un fait de la maison (un départ) et elle s'écrit : l'appelant la
@@ -1228,6 +1228,33 @@ const kv = {
         material = (r && r.positionen) || 0;
       }
     } catch (err) { console.warn("[verwaltung] Material des entfernten Mitarbeiters", err); }
+    // ------------------------------------------------------------
+    //  T11 · 24.10.2026 — LA NEUVIÈME BRANCHE : LES CLOCHES DU PARTANT.
+    //
+    //  MESURÉ (docs/RENDUS/divergenzmarken-24-10.md, § ②) : un grep de
+    //  `notificationsRepository` sur l'intégralité de cette cascade ne
+    //  trouvait RIEN. Les huit branches ci-dessus emportent le dossier d'un
+    //  homme — documents archivés, Nachweise, véhicules rendus, lits libérés,
+    //  matériel marqué — et laissaient debout toutes ses cloches
+    //  personnelles, adressées `an:"ma:<maId>"`. Deux des cinq cloches
+    //  orphelines de production en viennent : `funktionen-bestaetigt:<maId>`
+    //  et `schicht-zuweisung:<maId>:…`, le même salarié parti. Elles ne
+    //  pouvaient plus partir par aucun chemin : le destinataire n'a plus
+    //  d'écran, et le balayage générique ne connaissait pas leurs familles.
+    //
+    //  Best-effort et tracée comme ses huit voisines : un retrait de cloche
+    //  qui tombe ne fait pas échouer un départ que l'homme a demandé — et la
+    //  porte appelée écrit SA ligne de Verlauf (`notifications_zurueckgezogen`),
+    //  donc ce qui est parti se relit, nommément.
+    // ------------------------------------------------------------
+    let glocken = 0;
+    try {
+      const { notificationsRepository } = await import("../notifications/repository.js");
+      if (notificationsRepository && notificationsRepository.mitarbeiterEntfernt) {
+        const r = await notificationsRepository.mitarbeiterEntfernt(mitarbeiterId, akteur);
+        glocken = (r && r.glocken) || 0;
+      }
+    } catch (err) { console.warn("[verwaltung] Notifications des entfernten Mitarbeiters", err); }
     // 18.10.2026 · train 4 — L'ACTE LUI-MÊME A SA LIGNE. Le retrait écrivait
     // ses pièces (documents archivés, Nachweise, lits, matériel), jamais le
     // FAIT : « Untel est retiré, voici pourquoi » — et le motif que la porte
@@ -1238,9 +1265,9 @@ const kv = {
       vorher: clean(mitarbeiterName) || mitarbeiterId, nachher: null,
       details: { mitarbeiterId, name: clean(mitarbeiterName) || null,
         archiviert: betroffen.length, nachweise, freigaben, antraege, sonstige,
-        fahrzeuge, fahrgemeinschaften, betten, material } });
+        fahrzeuge, fahrgemeinschaften, betten, material, glocken } });
     return { archiviert: betroffen.length, nachweise, freigaben, antraege, sonstige, fahrzeuge,
-      fahrgemeinschaften, betten, material };
+      fahrgemeinschaften, betten, material, glocken };
   },
 
   /** Bloc 9 (mission 48) : le CONTRÔLE d'un document — « personne ayant
