@@ -1961,8 +1961,16 @@ qu'*une clause qui mesure une FENÊTRE garantit le voisinage, pas le point* : la
 `L.slice(n-4, n+3)`, soit **±3** de tolérance. Tout ce qui aurait dérivé de 1 à 3 resterait
 donc **vert et périmé**. J'allais l'écrire comme une alerte.
 
-**Mesuré d'abord**, sur `origin/fonte-train11` (`876df9e4d`), en reprenant **mot pour mot** la
-découpe `teile`, la normalisation et les deux cas spéciaux du banc (l.359-367) :
+> ⚠ **CETTE MESURE A D'ABORD ÉTÉ NULLE, ET LA POSE ME L'A REPRISE.** Je l'avais faite sur
+> `876df9e4d`, qui **ne contient pas** `f3c077fa8` (KW44) : le motif y vit en l.1206 et les
+> citations y disent 1206 — **la dérive n'y avait jamais eu lieu.** Un zéro vrai et sans
+> rapport. **LOI ⑳ — IMPRIMER LA TÊTE AVANT LE CHIFFRE.** Relevé cohérent, instrument juste,
+> arbre qui n'est pas celui dont on parle : la pose a fait cette faute deux fois aujourd'hui,
+> moi une. Chiffres ci-dessous refaits sur la tête POSÉE.
+
+**Mesuré sur `404554663`** (la tête posée · `f3c077fa8` ancêtre : OUI · motif l.1212), en
+reprenant **mot pour mot** la découpe `teile`, la normalisation et les deux cas spéciaux du
+banc (l.359-367) :
 
 | mesure | valeur |
 |---|---|
@@ -1972,13 +1980,41 @@ découpe `teile`, la normalisation et les deux cas spéciaux du banc (l.359-367)
 | **exactes** | **2892** |
 | masquées par la tolérance | **10** — −1 : 6 · +1 : 4 · ±2 : 0 · ±3 : 0 |
 
-**Dix sur 2902, toutes à une ligne, aucune au-delà. La dérive de +6 du lot KW44 est entièrement
-reprise.** Et six des dix citent `torwache.js:81` là où la convention du banc dit `:80` : une
-incohérence de convention, pas une dérive. **Septième alerte retirée avant envoi aujourd'hui —
-et celle-là, la mesure ne l'a pas seulement réfutée, elle a quantifié le contraire.**
+**Dix sur 2902, toutes à une ligne, aucune au-delà.** Et six des dix citent `torwache.js:81`
+là où la convention du banc dit `:80` : une incohérence de convention, pas une dérive.
 
-**Chiffre de référence inscrit : 2892/2902 exactes, 10 masquées à ±1.** Si ce nombre monte un
-jour, on saura depuis quand.
+### ET LE TÉMOIN QUI REND CE ZÉRO VALIDE — sans lui il ne valait toujours rien
+
+Même sonde sur **`f3c077fa8`** (KW44 posée, **avant** le recalage de la pose) :
+
+| | `f3c077fa8` (avant) | `404554663` (posée) |
+|---|---|---|
+| citations | 2902 | 2902 |
+| **hors fenêtre** | **44** | **0** |
+| exactes | 2842 | 2892 |
+| masquées | 16 (−3 : 4 · −1 : 6 · +1 : 4 · +2 : 2) | 10 (−1 : 6 · +1 : 4) |
+
+Les comptes ferment des deux côtés : 2842+44+16 = 2902 et 2892+0+10 = 2902.
+
+**Trois choses établies, dont aucune n'était acquise :**
+**①** **La sonde MORD** — 44 hors fenêtre là où elles l'étaient. *Un zéro rendu par un
+instrument qui ne sait pas voir le rouge ne vaut rien*, et c'est écarté par mutation, pas par
+confiance.
+**②** **Elle retrouve le chiffre de la pose exactement : 44.** La pose l'avait obtenu par un
+balayage qu'elle qualifiait elle-même de plus grossier que le juge (57 avec du bruit). **Deux
+instruments indépendants convergent sur 44** : son recalage a touché le bon ensemble, ni un de
+plus ni un de moins.
+**③** Son critère a fait **mieux** que corriger les 44 : il a rendu exactes les **6 masquées**
+qui dérivaient de +2 et −3, invisibles au banc. Les **10 à ±1 sont identiques sur les DEUX
+arbres** → antérieures à KW44, sans rapport avec son geste.
+
+**Chiffre de référence, valide et daté : sur `404554663`, 2892/2902 exactes, 10 masquées à
+±1.** Si ce nombre monte un jour, on saura depuis quand.
+
+**LOI ㉑ — DEUX MESUREURS NE SE CONFIRMENT QUE S'ILS MESURENT PAR DES CHEMINS DIFFÉRENTS.**
+La pose a refusé de rejouer ma sonde : *« un deuxième mesureur qui refait le calcul de l'autre
+ne mesure plus rien d'indépendant »*. C'est sa faute de la fonte comparée à la branche qu'elle
+venait d'y fondre, montée d'un étage — et c'est pourquoi nos deux 44 valent quelque chose.
 
 ## ④ LE CRITÈRE QUI REND LA POSE COHÉRENTE
 
@@ -1992,3 +2028,25 @@ en une règle, au lieu d'un arbitraire.
 Le train part avec **un** rouge — `m4-rejeu`, le mien, pris demain — et **retire trois rouges
 de la production** (`sim5-plansenden-knopf` ④, `n337` ⑧, `kontrollen` ⑦), tous trois rouges sur
 `f3c077fa8` c'est-à-dire en ligne. Version ID à inscrire dès qu'ils tombent.
+
+---
+
+# POSE DU TRAIN 11 — ENREGISTRÉE
+
+| | |
+|---|---|
+| tête | **`404554663`** (`origin/pose-train11`), 24.10 22:05 |
+| build | `index-Biw7pYda.js` · md5 `e65f648d78ce4d2d48bb062cea28954e` |
+| staging | Version ID `d473e177-2a50-4b6f-a155-8b575abdc18f` |
+| production | Version ID `276f29c4-eac6-4a6a-961a-412ed411a730` |
+| sondes | 9 marqueurs sur 9, jouées 50 s après chaque pose, identiques octet pour octet au build local |
+
+**Le train retire TROIS rouges de la production** — `sim5-plansenden-knopf` ④, `n337` ⑧,
+`kontrollen` ⑦, tous trois rouges sur `f3c077fa8` c'est-à-dire sur ce qui était servi — **et en
+garde UN** : `m4-rejeu-des-presumes`, le mien, pris demain.
+
+**Et il laisse derrière lui un lot nommé, à poser seul** : la l.1424 de `storage.js`, le geste
+de corbeille de Wilfrid du 22.10, rendue morte le 23.10 à 12:54 par une ligne qu'une fenêtre
+SIM5 a insérée au-dessus et qui finit par `continue`. Prouvée morte par mutation (`W3` : un
+`throw` dedans, 56/56 inchangés). **Chemin d'écriture en production : ne se glisse pas dans un
+train de dix-neuf fichiers.**
