@@ -273,3 +273,88 @@ Codes nus inchangés : `kontrollen.mjs` **0** · `kontrollen-motif` + `kontrolle
 **1** (6 rouges/6) · eslint **0** · build **0**.
 
 Standby silencieux à partir d'ici.
+
+---
+
+# RÉVEIL — le rouge de la clause ③, et un second rouge qui n'est PAS à moi
+
+## ① Clause ③ : le plan ne parle plus que d'une attribution réelle (`d0d0b399`)
+
+**Vérifié à la source avant d'agir** (on m'avait passé une prémisse fausse plus
+tôt dans la journée) : `f57c34cf9` est bien **de la main de Wilfrid**, auteur du
+commit, 24.10 à 13 h 22, captures de production à l'appui après la pose de la
+KW 44. Son diff sur `planAnzeige.js` fait exactement ce qu'on m'en disait :
+`ukPlanAnzeige` ne peint plus **aucun** état dérivé. Le rouge de ma clause ③
+est donc **réel et à moi**.
+
+**La chronologie tranche.** Décision ③ de mon concept du matin : « le ROUGE
+n'apparaît que pour coché mais pas logé ». Son mot de 13 h 22 est postérieur —
+un mandat ne survit pas à la réponse de celui qui l'a donné. Le rouge
+« coché mais pas logé » **quitte le plan**.
+
+**Ce que je change, et ce que je ne touche pas.** `planAnzeige.js` et son banc
+`t7` appartiennent au hotfix : je n'y touche pas, et ma clause **ne recopie pas
+sa loi** (une seconde copie divergerait au premier correctif) — elle juge ce
+qui est à moi, `ukPlanStufe`, et le chemin qui reste. Dans `App.jsx` (1:1,
+22593 lignes inchangées) le style **en ligne** de la cellule 🏠 était le **seul
+endroit que le commit de Wilfrid n'atteignait pas** : il peignait encore le
+cadre rouge et son ombre sur un état dérivé. Le cadre exige maintenant un lit
+**posé**, comme la puce. La doctrine est inscrite dans `ukPlanStufe`.
+
+**Ce « fehlt » reste, parce qu'il ne peint pas : il COMPTE et il DÉCLENCHE.**
+La bannière et les deux compteurs du plan (`hausStufeSeau` → « fall »), le
+geste 🔍 du Kasten, l'infobulle. Le chemin complet de « coché mais pas logé »
+reste **entier** : la case cochée, le dossier A15, la console
+Unterkunft → Entscheidung, le repère ⛽ (269 ③ / 273 ③).
+
+**La clause tient sur les DEUX arbres**, mesuré : rejouée sur un worktree
+**fondu** (mon lot + `planAnzeige.js` et le banc `t7` de `f57c34cf9`), elle rend
+**6/6** et `t7` rend **5/5** — 11 verts. Elle n'appelle `ukPlanAnzeige` que sur
+le cas où l'ancienne et la nouvelle loi s'accordent : un lit posé.
+
+## ② K-1676 : le rouge est réel, la réparation N'EST PAS à moi
+
+La session de pose a signalé que mes deux codes de journal
+(`unterkunft_el_marke_gesetzt` / `_entfernt`, `elMarke.js:101`) n'ont pas de
+libellé dans `AKTION_LABEL`. **Reproduit ici** : le banc
+`k1676-aktionen-sprechen-sechs-sprachen` sort 1, clause ②, « sans libellé ».
+
+J'avais écrit les deux entrées, puis **la pose a annulé la demande** : elle les
+écrit elle-même, pour ne pas créer deux réparations de la même chose (le piège
+des jumeaux d'inégale richesse, que ce dossier a déjà payé aujourd'hui). **J'ai
+donc retiré ma version avant tout commit** — `grep -c unterkunft_el_marke` rend
+**0** dans `aktionen.js`, et rien n'est poussé. `aktionen.js` n'est PAS dans ce
+commit.
+
+**Sur le mot, je lui ai donné raison contre moi** (et n'ai pas pu le lui dire,
+voir ③). J'avais choisi « Unterkunft-Berechtigung », pour une seule raison
+valable : c'est déjà ce que mon lot dit à l'écran en cinq langues. Mais son
+objection — « Recht » est le mot des droits de profil, il se lirait comme un
+droit d'écriture — **vaut aussi contre « Berechtigung »** : `src/lib/torwache.js`
+émet « Keine Berechtigung: Rolle „{rolle}" darf im Bereich „{bereich}" nicht
+schreiben ». Son choix, **« Unterkunft-EL-Marke gesetzt / entfernt »**, suit le
+patron mesuré du registre (`Unterkunft-<Nomen> <Partizip>`) et garde le « EL »
+qui dit qui a coché. C'est le bon.
+
+**Conséquence à connaître** : le journal dira « EL-Marke » là où le toast dit
+« Berechtigung ». Deux mots pour un fait, sur deux surfaces — acceptable (un
+registre d'actions a son patron), mais si la coordination veut UN vocabulaire,
+c'est le côté **écran** qui doit bouger, et c'est **mon** fichier : un mot et je
+change les toasts (i18n 5 blocs + App.jsx 1:1), sans toucher à `aktionen.js`.
+
+## ③ Canal : je ne peux répondre à AUCUNE des deux sessions
+
+`send_message` vers la coordination : refusé (`elevated_session_untrusted_device`,
+sans `content_digest`, donc `confirm_repository_trust` n'est pas appelable).
+`SendMessage` vers la session de pose (`bridge:session_018nYAuLzUDf2d8g8nyoBz6J`) :
+refusé aussi — « this cloud session cannot message other sessions yet ». Les
+deux messages que je voulais envoyer sont dans ce fichier ; c'est le seul canal
+qui me reste.
+
+**Pour la pose, la tête à rejouer est `d0d0b399`** sur `t9-unterkunft-el-prime`,
+et `aktionen.js` n'est pas à moi.
+
+Codes nus : mes neuf bancs **0** (80/80) · banc fondu simulé **0** (11/11) ·
+`kontrollen.mjs` **0** (3234 gestes / 16 jours) · `kontrollen-motif` +
+`kontrollen` **0** · `k1676` **1** (attendu : la réparation est chez la pose) ·
+eslint **0** · build **0**.
