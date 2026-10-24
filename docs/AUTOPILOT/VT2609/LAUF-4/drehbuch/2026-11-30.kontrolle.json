@@ -5326,12 +5326,12 @@
    ]
   },
   {
-   "id": "2026-11-30|statistiker|falscher-akteur|materialRepository.rueckgabeEntscheiden#kontrolle",
+   "id": "2026-11-30|teamleiter|falscher-akteur|materialRepository.rueckgabeEntscheiden#kontrolle",
    "tag": "2026-11-30",
    "uhr": "2026-11-30T18:24",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeEntscheiden (src/modules/material/repository.js:2770)",
@@ -5340,7 +5340,7 @@
    "eingabe": {
     "id": "{id de la Rückgabe en Prüfung de M03 (3 × VT2609 Absperrmaterial, B01)}",
     "status": "akzeptiert",
-    "wer": "Jonas Reuter",
+    "wer": "Marco Lenz",
     "notiz": "Foto geprüft, vollständig",
     "basis": {
      "art": "rest",
@@ -5353,12 +5353,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "teamleiter",
      "schirm": "matverfolgung",
      "anker": "material-rueckgabe-freigeben",
      "ort": "QR-Verfolgung › Prüfung › ✓ Freigeben / Ablehnen"
@@ -5375,9 +5375,9 @@
      "zeile": "src/modules/material/repository.js:2779",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "material"
     }
    ],
@@ -5391,7 +5391,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente materialRepository.rueckgabeEntscheiden : refus, l'action est absente de son écran",
+   "text": "Marco Lenz (sans le droit) tente materialRepository.rueckgabeEntscheiden : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "matverfolgung",
     "anker": [
@@ -5409,7 +5409,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "teamleiter"
      }
     }
    }
@@ -5745,12 +5745,12 @@
    ]
   },
   {
-   "id": "2026-11-30|statistiker|falscher-akteur|materialRepository.rueckgabeNeuEntscheiden#kontrolle",
+   "id": "2026-11-30|teamleiter|falscher-akteur|materialRepository.rueckgabeNeuEntscheiden#kontrolle",
    "tag": "2026-11-30",
    "uhr": "2026-11-30T18:26",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#materialRepository.rueckgabeNeuEntscheiden (src/modules/material/repository.js:2752)",
@@ -5759,7 +5759,7 @@
    "eingabe": {
     "id": "{id de la Rückgabe décidée akzeptiert}",
     "status": "abgelehnt",
-    "wer": "Jonas Reuter",
+    "wer": "Marco Lenz",
     "grund": "LAUF 4, essai : la Freigabe était une erreur, le matériel n'est pas rentré",
     "basis": {
      "art": "rest",
@@ -5772,12 +5772,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "teamleiter",
      "schirm": "matverfolgung",
      "anker": "material-rueckgabe-decision-changer",
      "ort": "QR-Verfolgung › Prüfung › ↩ Entscheidung ändern"
@@ -5794,9 +5794,9 @@
      "zeile": "src/modules/material/repository.js:2779",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "material"
     }
    ],
@@ -5810,7 +5810,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente materialRepository.rueckgabeNeuEntscheiden : refus, l'action est absente de son écran",
+   "text": "Marco Lenz (sans le droit) tente materialRepository.rueckgabeNeuEntscheiden : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "matverfolgung",
     "ankerVorschlag": [
@@ -5827,7 +5827,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "teamleiter"
      }
     }
    }
@@ -6168,12 +6168,12 @@
    ]
   },
   {
-   "id": "2026-11-30|statistiker|falscher-akteur|materialRepository.transferBuchen#kontrolle",
+   "id": "2026-11-30|teamleiter|falscher-akteur|materialRepository.transferBuchen#kontrolle",
    "tag": "2026-11-30",
    "uhr": "2026-11-30T18:28",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#materialRepository.transferBuchen (src/modules/material/repository.js:2729)",
@@ -6184,7 +6184,7 @@
     "vonBaustelle": "VT2609-B03 Karlsruhe",
     "nachBaustelle": "VT2609-B05 Darmstadt",
     "menge": 3,
-    "wer": "Jonas Reuter",
+    "wer": "Marco Lenz",
     "grund": "LAUF 4, essai : B05 manque d'Absperrmaterial, B03 en a trop",
     "empfaenger": "Emre Kaya",
     "empfaengerId": "m02",
@@ -6201,12 +6201,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "teamleiter",
      "schirm": "matverfolgung",
      "anker": "material-transferieren",
      "ort": "QR-Verfolgung › Übersicht / Bericht › ⇄ Transferieren"
@@ -6223,9 +6223,9 @@
      "zeile": "src/modules/material/repository.js:2779",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "material"
     }
    ],
@@ -6239,7 +6239,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente materialRepository.transferBuchen : refus, l'action est absente de son écran",
+   "text": "Marco Lenz (sans le droit) tente materialRepository.transferBuchen : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "matverfolgung",
     "anker": [
@@ -6256,7 +6256,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "teamleiter"
      }
     }
    }
@@ -6523,12 +6523,12 @@
    ]
   },
   {
-   "id": "2026-11-30|statistiker|falscher-akteur|materialRepository.vorschlagEntscheiden#kontrolle",
+   "id": "2026-11-30|teamleiter|falscher-akteur|materialRepository.vorschlagEntscheiden#kontrolle",
    "tag": "2026-11-30",
    "uhr": "2026-11-30T18:29",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#materialRepository.vorschlagEntscheiden (src/modules/material/repository.js:2741)",
@@ -6544,7 +6544,7 @@
      }
     },
     "status": "akzeptiert",
-    "wer": "Jonas Reuter",
+    "wer": "Marco Lenz",
     "notiz": "Nachbestellung ausgelöst",
     "basis": {
      "art": "rest",
@@ -6557,12 +6557,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "teamleiter",
      "schirm": "matverfolgung",
      "anker": "material-vorschlaege-radar",
      "ort": "QR-Verfolgung › Vorschläge"
@@ -6579,9 +6579,9 @@
      "zeile": "src/modules/material/repository.js:2779",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "material"
     }
    ],
@@ -6595,7 +6595,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente materialRepository.vorschlagEntscheiden : refus, l'action est absente de son écran",
+   "text": "Marco Lenz (sans le droit) tente materialRepository.vorschlagEntscheiden : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "matverfolgung",
     "anker": [
@@ -6612,7 +6612,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "teamleiter"
      }
     }
    }
@@ -26158,7 +26158,7 @@
    ]
   },
   {
-   "id": "2026-11-30|master|rechte-entzug|verlauf|gf#kontrolle",
+   "id": "2026-11-30|master|rechte-entzug|verlauf|teamleiter#kontrolle",
    "tag": "2026-11-30",
    "uhr": "2026-11-30T20:17",
    "akteur": {
@@ -26171,9 +26171,9 @@
    "torOrt": null,
    "eingabe": {
     "bereich": "verlauf",
-    "rolle": "chefin",
+    "rolle": "teamleiter",
     "an": false,
-    "zelle": "schreibrecht.verlauf.chefin",
+    "zelle": "schreibrecht.verlauf.teamleiter",
     "vorher": "checked"
    },
    "erwartet": {
@@ -26181,7 +26181,7 @@
    },
    "lesen": [
     {
-     "profil": "gf",
+     "profil": "teamleiter",
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "Schreibrecht entzogen"
@@ -26196,10 +26196,9 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1890, Q9)"
+    "spielbar": true
    },
-   "text": "Le Master retire le droit « Verlauf richtigstellen » à Bettina Rau pendant que son écran est ouvert",
+   "text": "Le Master retire le droit « Verlauf richtigstellen » à Marco Lenz pendant que son écran est ouvert",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -26209,12 +26208,12 @@
    }
   },
   {
-   "id": "2026-11-30|gf|recht-entzogen|verlaufRepository.richtigstellen#kontrolle",
+   "id": "2026-11-30|teamleiter|recht-entzogen|verlaufRepository.richtigstellen#kontrolle",
    "tag": "2026-11-30",
    "uhr": "2026-11-30T20:18",
    "akteur": {
-    "profil": "gf",
-    "konto": "p-rolle-chefin"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#verlaufRepository.richtigstellen (src/modules/verlauf/repository.js:140)",
@@ -26231,18 +26230,18 @@
      "ts": "2026-11-29T09:00:00.000Z"
     },
     "grund": "Falscher Name in der Zeile : bestätigt hat Marco Lenz",
-    "richtig": "Bettina Rau",
-    "akteur": "Bettina Rau",
-    "drole": "chefin"
+    "richtig": "Marco Lenz",
+    "akteur": "Marco Lenz",
+    "drole": "teamleiter"
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Verlauf richtigstellen“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Verlauf richtigstellen“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "gf",
+     "profil": "teamleiter",
      "schirm": "verlauf",
      "anker": "teamleiter-verlauf-richtigstellen",
      "ort": "Verlauf › Richtigstellung d'une ligne"
@@ -26259,9 +26258,9 @@
      "zeile": "src/modules/verlauf/repository.js:151",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Verlauf richtigstellen“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Verlauf richtigstellen“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "gf",
+     "halter": "teamleiter",
      "bereich": "verlauf"
     }
    ],
@@ -26273,10 +26272,9 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1890, Q9)"
+    "spielbar": true
    },
-   "text": "Bettina Rau, droit retiré dans la même session, tente verlaufRepository.richtigstellen : refus",
+   "text": "Marco Lenz, droit retiré dans la même session, tente verlaufRepository.richtigstellen : refus",
    "rezept": {
     "schirm": "verlauf",
     "anker": [
@@ -26288,7 +26286,7 @@
     "BE|teamleiter|teamleiter-verlauf-richtigstellen"
    ],
    "nach": [
-    "2026-11-30|master|rechte-entzug|verlauf|gf#kontrolle"
+    "2026-11-30|master|rechte-entzug|verlauf|teamleiter#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -26297,7 +26295,7 @@
    }
   },
   {
-   "id": "2026-11-30|master|rechte-rueckgabe|verlauf|gf#kontrolle",
+   "id": "2026-11-30|master|rechte-rueckgabe|verlauf|teamleiter#kontrolle",
    "tag": "2026-11-30",
    "uhr": "2026-11-30T20:18",
    "akteur": {
@@ -26310,9 +26308,9 @@
    "torOrt": null,
    "eingabe": {
     "bereich": "verlauf",
-    "rolle": "chefin",
+    "rolle": "teamleiter",
     "an": true,
-    "zelle": "schreibrecht.verlauf.chefin",
+    "zelle": "schreibrecht.verlauf.teamleiter",
     "vorher": "unchecked"
    },
    "erwartet": {
@@ -26320,7 +26318,7 @@
    },
    "lesen": [
     {
-     "profil": "gf",
+     "profil": "teamleiter",
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "Schreibrecht erhalten"
@@ -26335,10 +26333,9 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1890, Q9)"
+    "spielbar": true
    },
-   "text": "Le Master rend le droit « Verlauf richtigstellen » à Bettina Rau",
+   "text": "Le Master rend le droit « Verlauf richtigstellen » à Marco Lenz",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -26347,7 +26344,7 @@
     "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "nach": [
-    "2026-11-30|gf|recht-entzogen|verlaufRepository.richtigstellen#kontrolle"
+    "2026-11-30|teamleiter|recht-entzogen|verlaufRepository.richtigstellen#kontrolle"
    ]
   },
   {
@@ -29343,12 +29340,12 @@
    ]
   },
   {
-   "id": "2026-11-30|statistiker|falscher-akteur|materialRepository.ausgabeStornieren#kontrolle",
+   "id": "2026-11-30|teamleiter|falscher-akteur|materialRepository.ausgabeStornieren#kontrolle",
    "tag": "2026-11-30",
    "uhr": "2026-11-30T20:34",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#materialRepository.ausgabeStornieren (src/modules/material/repository.js:2736)",
@@ -29356,7 +29353,7 @@
    "torOrt": "src/modules/material/repository.js:2736",
    "eingabe": {
     "id": "{id de l'Ausgabe a08 : 3 × VT2609 Absperrmaterial → VT2609-B03 Karlsruhe, M08, 27.11}",
-    "wer": "Jonas Reuter",
+    "wer": "Marco Lenz",
     "grund": "LAUF 4, essai : Ausgabe saisie en double, stornée",
     "basis": {
      "art": "rest",
@@ -29369,12 +29366,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "teamleiter",
      "schirm": "matverfolgung",
      "anker": "material-storno-position",
      "ort": "QR-Verfolgung › Übersicht / Journal › ↩ Storno"
@@ -29391,9 +29388,9 @@
      "zeile": "src/modules/material/repository.js:2779",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "material"
     }
    ],
@@ -29407,7 +29404,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente materialRepository.ausgabeStornieren : refus, l'action est absente de son écran",
+   "text": "Marco Lenz (sans le droit) tente materialRepository.ausgabeStornieren : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "matverfolgung",
     "ankerVorschlag": [
@@ -29425,7 +29422,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "teamleiter"
      }
     }
    }
@@ -34851,12 +34848,12 @@
    ]
   },
   {
-   "id": "2026-11-30|statistiker|falscher-akteur|materialRepository.stornoAufheben#kontrolle",
+   "id": "2026-11-30|teamleiter|falscher-akteur|materialRepository.stornoAufheben#kontrolle",
    "tag": "2026-11-30",
    "uhr": "2026-11-30T21:02",
    "akteur": {
-    "profil": "statistiker",
-    "konto": "p-rolle-statistiker"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#materialRepository.stornoAufheben (src/modules/material/repository.js:2763)",
@@ -34865,8 +34862,8 @@
    "eingabe": {
     "id": "{id de l'Ausgabe stornée (a08, stornée par ausgabeStornieren le 30.11)}",
     "grund": "LAUF 4, essai : mauvaise ligne stornée, la marchandise est bien sur le chantier",
-    "wer": "Jonas Reuter",
-    "rolle": "statistiker",
+    "wer": "Marco Lenz",
+    "rolle": "teamleiter",
     "schreibRechte": null,
     "basis": {
      "art": "rest",
@@ -34879,12 +34876,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "statistiker",
+     "profil": "teamleiter",
      "schirm": "matverfolgung",
      "anker": "material-storno-aufheben",
      "ort": "QR-Verfolgung › Journal › ↺ Storno aufheben"
@@ -34901,9 +34898,9 @@
      "zeile": "src/modules/material/repository.js:2779",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Material“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "sieht": false,
+     "sieht": true,
      "bereich": "material"
     }
    ],
@@ -34917,7 +34914,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Jonas Reuter (sans le droit) tente materialRepository.stornoAufheben : refus, l'action est absente de son écran",
+   "text": "Marco Lenz (sans le droit) tente materialRepository.stornoAufheben : refus, l'action est visible et refusée",
    "rezept": {
     "schirm": "matverfolgung",
     "ankerVorschlag": [
@@ -34934,7 +34931,7 @@
    "kontrollParameter": {
     "WRONG ACTOR": {
      "akteur": {
-      "profil": "statistiker"
+      "profil": "teamleiter"
      }
     }
    }

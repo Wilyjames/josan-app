@@ -14168,7 +14168,7 @@
    ]
   },
   {
-   "id": "2026-11-27|master|rechte-entzug|entscheidung|gf#kontrolle",
+   "id": "2026-11-27|master|rechte-entzug|entscheidung|teamleiter#kontrolle",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T20:11",
    "akteur": {
@@ -14181,9 +14181,9 @@
    "torOrt": null,
    "eingabe": {
     "bereich": "entscheidung",
-    "rolle": "chefin",
+    "rolle": "teamleiter",
     "an": false,
-    "zelle": "schreibrecht.entscheidung.chefin",
+    "zelle": "schreibrecht.entscheidung.teamleiter",
     "vorher": "checked"
    },
    "erwartet": {
@@ -14191,7 +14191,7 @@
    },
    "lesen": [
     {
-     "profil": "gf",
+     "profil": "teamleiter",
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "Schreibrecht entzogen"
@@ -14206,10 +14206,9 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1890, Q9)"
+    "spielbar": true
    },
-   "text": "Le Master retire le droit « Entscheidungen umsetzen » à Bettina Rau pendant que son écran est ouvert",
+   "text": "Le Master retire le droit « Entscheidungen umsetzen » à Marco Lenz pendant que son écran est ouvert",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -14219,12 +14218,12 @@
    }
   },
   {
-   "id": "2026-11-27|gf|recht-entzogen|entscheidungRepository.statusSetzen#kontrolle",
+   "id": "2026-11-27|teamleiter|recht-entzogen|entscheidungRepository.statusSetzen#kontrolle",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T20:12",
    "akteur": {
-    "profil": "gf",
-    "konto": "p-rolle-chefin"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#entscheidungRepository.statusSetzen (src/modules/statistik/entscheidungen.js:123)",
@@ -14233,7 +14232,7 @@
    "eingabe": {
     "id": "{id de la proposition posée par vorschlagen}",
     "status": "In Prüfung",
-    "akteur": "Bettina Rau",
+    "akteur": "Marco Lenz",
     "notiz": "LAUF 4, essai : Vorschlag wird geprüft",
     "basis": {
      "art": "rest",
@@ -14246,12 +14245,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Entscheidungen umsetzen“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Entscheidungen umsetzen“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "gf",
+     "profil": "teamleiter",
      "schirm": "rentab",
      "anker": "teamleiter-entscheidung-umsetzen",
      "ort": "Rentabilität › Wirtschafts-Cockpit › Entscheidungen umsetzen (statut)"
@@ -14268,9 +14267,9 @@
      "zeile": "src/modules/statistik/entscheidungen.js:355",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Entscheidungen umsetzen“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Entscheidungen umsetzen“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "gf",
+     "halter": "teamleiter",
      "bereich": "entscheidung"
     }
    ],
@@ -14282,10 +14281,9 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1890, Q9)"
+    "spielbar": true
    },
-   "text": "Bettina Rau, droit retiré dans la même session, tente entscheidungRepository.statusSetzen : refus",
+   "text": "Marco Lenz, droit retiré dans la même session, tente entscheidungRepository.statusSetzen : refus",
    "rezept": {
     "schirm": "rentab",
     "ankerVorschlag": [
@@ -14297,7 +14295,7 @@
     "BE|teamleiter|teamleiter-entscheidung-umsetzen"
    ],
    "nach": [
-    "2026-11-27|master|rechte-entzug|entscheidung|gf#kontrolle",
+    "2026-11-27|master|rechte-entzug|entscheidung|teamleiter#kontrolle",
     "2026-11-26|statistiker|passage|entscheidungRepository.vorschlagen#kontrolle"
    ],
    "kontrollParameter": {
@@ -14307,12 +14305,12 @@
    }
   },
   {
-   "id": "2026-11-27|gf|recht-entzogen|entscheidungRepository.wirkungErfassen#kontrolle",
+   "id": "2026-11-27|teamleiter|recht-entzogen|entscheidungRepository.wirkungErfassen#kontrolle",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T20:13",
    "akteur": {
-    "profil": "gf",
-    "konto": "p-rolle-chefin"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#entscheidungRepository.wirkungErfassen (src/modules/statistik/entscheidungen.js:276)",
@@ -14321,7 +14319,7 @@
    "eingabe": {
     "id": "{id de la proposition posée par vorschlagen}",
     "erreicht": 350,
-    "akteur": "Bettina Rau",
+    "akteur": "Marco Lenz",
     "notiz": null,
     "optionen": {
      "erreichtKosten": 300,
@@ -14338,12 +14336,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Entscheidungen umsetzen“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Entscheidungen umsetzen“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "gf",
+     "profil": "teamleiter",
      "schirm": "rentab",
      "anker": "rentab",
      "ort": "Rentabilität › Wirtschafts-Cockpit › 📏 Wirkung erfassen"
@@ -14360,9 +14358,9 @@
      "zeile": "src/modules/statistik/entscheidungen.js:355",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Entscheidungen umsetzen“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Entscheidungen umsetzen“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "gf",
+     "halter": "teamleiter",
      "bereich": "entscheidung"
     }
    ],
@@ -14374,16 +14372,15 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1890, Q9)"
+    "spielbar": true
    },
-   "text": "Bettina Rau, droit retiré dans la même session, tente entscheidungRepository.wirkungErfassen : refus",
+   "text": "Marco Lenz, droit retiré dans la même session, tente entscheidungRepository.wirkungErfassen : refus",
    "rezept": {
     "schirm": "rentab",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche entscheidungRepository.wirkungErfassen : ansicht « rentab », chemin « Rentabilität › Wirtschafts-Cockpit › 📏 Wirkung erfassen »"
    },
    "nach": [
-    "2026-11-27|master|rechte-entzug|entscheidung|gf#kontrolle",
+    "2026-11-27|master|rechte-entzug|entscheidung|teamleiter#kontrolle",
     "2026-11-26|statistiker|passage|entscheidungRepository.vorschlagen#kontrolle"
    ],
    "kontrollParameter": {
@@ -14393,7 +14390,7 @@
    }
   },
   {
-   "id": "2026-11-27|master|rechte-rueckgabe|entscheidung|gf#kontrolle",
+   "id": "2026-11-27|master|rechte-rueckgabe|entscheidung|teamleiter#kontrolle",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T20:14",
    "akteur": {
@@ -14406,9 +14403,9 @@
    "torOrt": null,
    "eingabe": {
     "bereich": "entscheidung",
-    "rolle": "chefin",
+    "rolle": "teamleiter",
     "an": true,
-    "zelle": "schreibrecht.entscheidung.chefin",
+    "zelle": "schreibrecht.entscheidung.teamleiter",
     "vorher": "unchecked"
    },
    "erwartet": {
@@ -14416,7 +14413,7 @@
    },
    "lesen": [
     {
-     "profil": "gf",
+     "profil": "teamleiter",
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "Schreibrecht erhalten"
@@ -14431,10 +14428,9 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1890, Q9)"
+    "spielbar": true
    },
-   "text": "Le Master rend le droit « Entscheidungen umsetzen » à Bettina Rau",
+   "text": "Le Master rend le droit « Entscheidungen umsetzen » à Marco Lenz",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -14443,12 +14439,12 @@
     "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "nach": [
-    "2026-11-27|gf|recht-entzogen|entscheidungRepository.statusSetzen#kontrolle",
-    "2026-11-27|gf|recht-entzogen|entscheidungRepository.wirkungErfassen#kontrolle"
+    "2026-11-27|teamleiter|recht-entzogen|entscheidungRepository.statusSetzen#kontrolle",
+    "2026-11-27|teamleiter|recht-entzogen|entscheidungRepository.wirkungErfassen#kontrolle"
    ]
   },
   {
-   "id": "2026-11-27|master|rechte-entzug|ziele|gf#kontrolle",
+   "id": "2026-11-27|master|rechte-entzug|ziele|teamleiter#kontrolle",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T20:15",
    "akteur": {
@@ -14461,9 +14457,9 @@
    "torOrt": null,
    "eingabe": {
     "bereich": "ziele",
-    "rolle": "chefin",
+    "rolle": "teamleiter",
     "an": false,
-    "zelle": "schreibrecht.ziele.chefin",
+    "zelle": "schreibrecht.ziele.teamleiter",
     "vorher": "checked"
    },
    "erwartet": {
@@ -14471,7 +14467,7 @@
    },
    "lesen": [
     {
-     "profil": "gf",
+     "profil": "teamleiter",
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "Schreibrecht entzogen"
@@ -14486,10 +14482,9 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1890, Q9)"
+    "spielbar": true
    },
-   "text": "Le Master retire le droit « Tages- & Wochenziele » à Bettina Rau pendant que son écran est ouvert",
+   "text": "Le Master retire le droit « Tages- & Wochenziele » à Marco Lenz pendant que son écran est ouvert",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -14499,12 +14494,12 @@
    }
   },
   {
-   "id": "2026-11-27|gf|recht-entzogen|koordinationRepository.zielLoeschen#kontrolle",
+   "id": "2026-11-27|teamleiter|recht-entzogen|koordinationRepository.zielLoeschen#kontrolle",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T20:16",
    "akteur": {
-    "profil": "gf",
-    "konto": "p-rolle-chefin"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielLoeschen (src/modules/koordination/repository.js:1930)",
@@ -14524,12 +14519,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "gf",
+     "profil": "teamleiter",
      "schirm": "ziele",
      "anker": "teamleiter-ziel-loeschen",
      "ort": "Ziele › 🗑 Ziel löschen"
@@ -14546,9 +14541,9 @@
      "zeile": "src/modules/koordination/repository.js:1971",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "gf",
+     "halter": "teamleiter",
      "bereich": "ziele"
     }
    ],
@@ -14560,10 +14555,9 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1890, Q9)"
+    "spielbar": true
    },
-   "text": "Bettina Rau, droit retiré dans la même session, tente koordinationRepository.zielLoeschen : refus",
+   "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.zielLoeschen : refus",
    "rezept": {
     "schirm": "ziele",
     "ankerVorschlag": [
@@ -14575,7 +14569,7 @@
     "BE|teamleiter|teamleiter-ziel-loeschen"
    ],
    "nach": [
-    "2026-11-27|master|rechte-entzug|ziele|gf#kontrolle"
+    "2026-11-27|master|rechte-entzug|ziele|teamleiter#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -14584,12 +14578,12 @@
    }
   },
   {
-   "id": "2026-11-27|gf|recht-entzogen|koordinationRepository.zielSpeichern#kontrolle",
+   "id": "2026-11-27|teamleiter|recht-entzogen|koordinationRepository.zielSpeichern#kontrolle",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T20:17",
    "akteur": {
-    "profil": "gf",
-    "konto": "p-rolle-chefin"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielSpeichern (src/modules/koordination/repository.js:1926)",
@@ -14613,12 +14607,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "gf",
+     "profil": "teamleiter",
      "schirm": "ziele",
      "anker": "teamleiter-ziel-anlegen",
      "ort": "Ziele › ＋ Ziel anlegen"
@@ -14635,9 +14629,9 @@
      "zeile": "src/modules/koordination/repository.js:1971",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "gf",
+     "halter": "teamleiter",
      "bereich": "ziele"
     }
    ],
@@ -14649,10 +14643,9 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1890, Q9)"
+    "spielbar": true
    },
-   "text": "Bettina Rau, droit retiré dans la même session, tente koordinationRepository.zielSpeichern : refus",
+   "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.zielSpeichern : refus",
    "rezept": {
     "schirm": "ziele",
     "ankerVorschlag": [
@@ -14664,7 +14657,7 @@
     "BE|teamleiter|teamleiter-ziel-anlegen"
    ],
    "nach": [
-    "2026-11-27|master|rechte-entzug|ziele|gf#kontrolle"
+    "2026-11-27|master|rechte-entzug|ziele|teamleiter#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -14673,7 +14666,7 @@
    }
   },
   {
-   "id": "2026-11-27|master|rechte-rueckgabe|ziele|gf#kontrolle",
+   "id": "2026-11-27|master|rechte-rueckgabe|ziele|teamleiter#kontrolle",
    "tag": "2026-11-27",
    "uhr": "2026-11-27T20:18",
    "akteur": {
@@ -14686,9 +14679,9 @@
    "torOrt": null,
    "eingabe": {
     "bereich": "ziele",
-    "rolle": "chefin",
+    "rolle": "teamleiter",
     "an": true,
-    "zelle": "schreibrecht.ziele.chefin",
+    "zelle": "schreibrecht.ziele.teamleiter",
     "vorher": "unchecked"
    },
    "erwartet": {
@@ -14696,7 +14689,7 @@
    },
    "lesen": [
     {
-     "profil": "gf",
+     "profil": "teamleiter",
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "Schreibrecht erhalten"
@@ -14711,10 +14704,9 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1890, Q9)"
+    "spielbar": true
    },
-   "text": "Le Master rend le droit « Tages- & Wochenziele » à Bettina Rau",
+   "text": "Le Master rend le droit « Tages- & Wochenziele » à Marco Lenz",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -14723,8 +14715,8 @@
     "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "nach": [
-    "2026-11-27|gf|recht-entzogen|koordinationRepository.zielLoeschen#kontrolle",
-    "2026-11-27|gf|recht-entzogen|koordinationRepository.zielSpeichern#kontrolle"
+    "2026-11-27|teamleiter|recht-entzogen|koordinationRepository.zielLoeschen#kontrolle",
+    "2026-11-27|teamleiter|recht-entzogen|koordinationRepository.zielSpeichern#kontrolle"
    ]
   },
   {

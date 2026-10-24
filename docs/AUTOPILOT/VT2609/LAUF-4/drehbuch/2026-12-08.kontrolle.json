@@ -1149,7 +1149,7 @@
    ]
   },
   {
-   "id": "2026-12-08|master|rechte-entzug|erfahrung|gf#kontrolle",
+   "id": "2026-12-08|master|rechte-entzug|erfahrung|teamleiter#kontrolle",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T18:11",
    "akteur": {
@@ -1162,9 +1162,9 @@
    "torOrt": null,
    "eingabe": {
     "bereich": "erfahrung",
-    "rolle": "chefin",
+    "rolle": "teamleiter",
     "an": false,
-    "zelle": "schreibrecht.erfahrung.chefin",
+    "zelle": "schreibrecht.erfahrung.teamleiter",
     "vorher": "checked"
    },
    "erwartet": {
@@ -1172,7 +1172,7 @@
    },
    "lesen": [
     {
-     "profil": "gf",
+     "profil": "teamleiter",
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "Schreibrecht entzogen"
@@ -1187,10 +1187,9 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1890, Q9)"
+    "spielbar": true
    },
-   "text": "Le Master retire le droit « Erfahrungsgedächtnis (Lehren) » à Bettina Rau pendant que son écran est ouvert",
+   "text": "Le Master retire le droit « Erfahrungsgedächtnis (Lehren) » à Marco Lenz pendant que son écran est ouvert",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -1200,12 +1199,12 @@
    }
   },
   {
-   "id": "2026-12-08|gf|recht-entzogen|lehrenRepository.lehreSchliessen#kontrolle",
+   "id": "2026-12-08|teamleiter|recht-entzogen|lehrenRepository.lehreSchliessen#kontrolle",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T18:12",
    "akteur": {
-    "profil": "gf",
-    "konto": "p-rolle-chefin"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchliessen (src/lib/erfahrung/repository.js:182)",
@@ -1214,8 +1213,8 @@
    "eingabe": {
     "id": "lehre:ln:1p45fvv",
     "grund": "LAUF 4, essai : durch eine neuere Lehre ersetzt",
-    "von": "Bettina Rau",
-    "drole": "chefin",
+    "von": "Marco Lenz",
+    "drole": "teamleiter",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -1227,12 +1226,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "gf",
+     "profil": "teamleiter",
      "schirm": "ln",
      "anker": "erfahrung.lehre-schliessen",
      "ort": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Mit Grund schließen"
@@ -1249,9 +1248,9 @@
      "zeile": "src/lib/erfahrung/repository.js:246",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "gf",
+     "halter": "teamleiter",
      "bereich": "erfahrung"
     }
    ],
@@ -1263,10 +1262,9 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1890, Q9)"
+    "spielbar": true
    },
-   "text": "Bettina Rau, droit retiré dans la même session, tente lehrenRepository.lehreSchliessen : refus",
+   "text": "Marco Lenz, droit retiré dans la même session, tente lehrenRepository.lehreSchliessen : refus",
    "rezept": {
     "schirm": "ln",
     "anker": [
@@ -1278,7 +1276,7 @@
     "U|erfahrung-karte|erf-r4"
    ],
    "nach": [
-    "2026-12-08|master|rechte-entzug|erfahrung|gf#kontrolle"
+    "2026-12-08|master|rechte-entzug|erfahrung|teamleiter#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -1287,12 +1285,12 @@
    }
   },
   {
-   "id": "2026-12-08|gf|recht-entzogen|lehrenRepository.lehreSchreiben#kontrolle",
+   "id": "2026-12-08|teamleiter|recht-entzogen|lehrenRepository.lehreSchreiben#kontrolle",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T18:13",
    "akteur": {
-    "profil": "gf",
-    "konto": "p-rolle-chefin"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreSchreiben (src/lib/erfahrung/repository.js:133)",
@@ -1310,8 +1308,8 @@
       "<id d'une ligne du Verlauf : retour « Unterschrift fehlt » d'un LN de B01>"
      ]
     },
-    "von": "Bettina Rau",
-    "drole": "chefin",
+    "von": "Marco Lenz",
+    "drole": "teamleiter",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -1323,12 +1321,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "gf",
+     "profil": "teamleiter",
      "schirm": "ln",
      "anker": "erfahrung.festhalten-speichern",
      "ort": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Lehre festhalten"
@@ -1345,9 +1343,9 @@
      "zeile": "src/lib/erfahrung/repository.js:246",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "gf",
+     "halter": "teamleiter",
      "bereich": "erfahrung"
     }
    ],
@@ -1359,10 +1357,9 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1890, Q9)"
+    "spielbar": true
    },
-   "text": "Bettina Rau, droit retiré dans la même session, tente lehrenRepository.lehreSchreiben : refus",
+   "text": "Marco Lenz, droit retiré dans la même session, tente lehrenRepository.lehreSchreiben : refus",
    "rezept": {
     "schirm": "ln",
     "anker": [
@@ -1374,7 +1371,7 @@
     "U|erfahrung-karte|erf-r3"
    ],
    "nach": [
-    "2026-12-08|master|rechte-entzug|erfahrung|gf#kontrolle"
+    "2026-12-08|master|rechte-entzug|erfahrung|teamleiter#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -1383,12 +1380,12 @@
    }
   },
   {
-   "id": "2026-12-08|gf|recht-entzogen|lehrenRepository.lehreWiederoeffnen#kontrolle",
+   "id": "2026-12-08|teamleiter|recht-entzogen|lehrenRepository.lehreWiederoeffnen#kontrolle",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T18:14",
    "akteur": {
-    "profil": "gf",
-    "konto": "p-rolle-chefin"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:212)",
@@ -1397,8 +1394,8 @@
    "eingabe": {
     "id": "lehre:ln:1p45fvv",
     "grund": "LAUF 4, essai : die Lehre gilt wieder",
-    "von": "Bettina Rau",
-    "drole": "chefin",
+    "von": "Marco Lenz",
+    "drole": "teamleiter",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -1410,12 +1407,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "gf",
+     "profil": "teamleiter",
      "schirm": "ln",
      "anker": "erfahrung.lehre-wiederoeffnen",
      "ort": "Leistungsnachweise › LNW-Vorbereitung › Erfahrung › Geschlossene Lehren › Wieder öffnen"
@@ -1432,9 +1429,9 @@
      "zeile": "src/lib/erfahrung/repository.js:246",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "gf",
+     "halter": "teamleiter",
      "bereich": "erfahrung"
     }
    ],
@@ -1446,10 +1443,9 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1890, Q9)"
+    "spielbar": true
    },
-   "text": "Bettina Rau, droit retiré dans la même session, tente lehrenRepository.lehreWiederoeffnen : refus",
+   "text": "Marco Lenz, droit retiré dans la même session, tente lehrenRepository.lehreWiederoeffnen : refus",
    "rezept": {
     "schirm": "ln",
     "anker": [
@@ -1461,7 +1457,7 @@
     "U|erfahrung-karte|erf-r4"
    ],
    "nach": [
-    "2026-12-08|master|rechte-entzug|erfahrung|gf#kontrolle"
+    "2026-12-08|master|rechte-entzug|erfahrung|teamleiter#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -1470,7 +1466,7 @@
    }
   },
   {
-   "id": "2026-12-08|master|rechte-rueckgabe|erfahrung|gf#kontrolle",
+   "id": "2026-12-08|master|rechte-rueckgabe|erfahrung|teamleiter#kontrolle",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T18:15",
    "akteur": {
@@ -1483,9 +1479,9 @@
    "torOrt": null,
    "eingabe": {
     "bereich": "erfahrung",
-    "rolle": "chefin",
+    "rolle": "teamleiter",
     "an": true,
-    "zelle": "schreibrecht.erfahrung.chefin",
+    "zelle": "schreibrecht.erfahrung.teamleiter",
     "vorher": "unchecked"
    },
    "erwartet": {
@@ -1493,7 +1489,7 @@
    },
    "lesen": [
     {
-     "profil": "gf",
+     "profil": "teamleiter",
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "Schreibrecht erhalten"
@@ -1508,10 +1504,9 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": false,
-    "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1890, Q9)"
+    "spielbar": true
    },
-   "text": "Le Master rend le droit « Erfahrungsgedächtnis (Lehren) » à Bettina Rau",
+   "text": "Le Master rend le droit « Erfahrungsgedächtnis (Lehren) » à Marco Lenz",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -1520,13 +1515,13 @@
     "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "nach": [
-    "2026-12-08|gf|recht-entzogen|lehrenRepository.lehreSchliessen#kontrolle",
-    "2026-12-08|gf|recht-entzogen|lehrenRepository.lehreSchreiben#kontrolle",
-    "2026-12-08|gf|recht-entzogen|lehrenRepository.lehreWiederoeffnen#kontrolle"
+    "2026-12-08|teamleiter|recht-entzogen|lehrenRepository.lehreSchliessen#kontrolle",
+    "2026-12-08|teamleiter|recht-entzogen|lehrenRepository.lehreSchreiben#kontrolle",
+    "2026-12-08|teamleiter|recht-entzogen|lehrenRepository.lehreWiederoeffnen#kontrolle"
    ]
   },
   {
-   "id": "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle",
+   "id": "2026-12-08|master|rechte-entzug|koordination|teamleiter#kontrolle",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T18:16",
    "akteur": {
@@ -1539,9 +1534,9 @@
    "torOrt": null,
    "eingabe": {
     "bereich": "koordination",
-    "rolle": "einsatzleiter",
+    "rolle": "teamleiter",
     "an": false,
-    "zelle": "schreibrecht.koordination.einsatzleiter",
+    "zelle": "schreibrecht.koordination.teamleiter",
     "vorher": "checked"
    },
    "erwartet": {
@@ -1549,7 +1544,7 @@
    },
    "lesen": [
     {
-     "profil": "einsatzleiter",
+     "profil": "teamleiter",
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "Schreibrecht entzogen"
@@ -1566,7 +1561,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master retire le droit « Aufgaben & Berichte » à Marek Wolf pendant que son écran est ouvert",
+   "text": "Le Master retire le droit « Aufgaben & Berichte » à Marco Lenz pendant que son écran est ouvert",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -1576,12 +1571,12 @@
    }
   },
   {
-   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtAnlageEntfernen#kontrolle",
+   "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.berichtAnlageEntfernen#kontrolle",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T18:17",
    "akteur": {
-    "profil": "einsatzleiter",
-    "konto": "p-rolle-einsatzleiter"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtAnlageEntfernen (src/modules/koordination/repository.js:1944)",
@@ -1590,8 +1585,8 @@
    "eingabe": {
     "id": "vt2609-bericht-einsatzleiter-02",
     "anlageId": "file-vt2609-lage-b05",
-    "akteur": "Marek Wolf",
-    "rolle": "einsatzleiter",
+    "akteur": "Marco Lenz",
+    "rolle": "teamleiter",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -1603,12 +1598,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "einsatzleiter",
+     "profil": "teamleiter",
      "schirm": "todos",
      "anker": "einsatzleiter-todos-ziele-bericht",
      "ort": "Meine Aufgaben › Bericht an die Leitung › Meine Berichte › Anhang entfernen"
@@ -1625,9 +1620,9 @@
      "zeile": "src/modules/koordination/repository.js:1971",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "einsatzleiter",
+     "halter": "teamleiter",
      "bereich": "koordination"
     }
    ],
@@ -1641,7 +1636,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.berichtAnlageEntfernen : refus",
+   "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.berichtAnlageEntfernen : refus",
    "rezept": {
     "schirm": "todos",
     "anker": [
@@ -1654,7 +1649,7 @@
     "U|bericht-leser|bl-r2"
    ],
    "nach": [
-    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+    "2026-12-08|master|rechte-entzug|koordination|teamleiter#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -1663,12 +1658,12 @@
    }
   },
   {
-   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtArchivieren#kontrolle",
+   "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.berichtArchivieren#kontrolle",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T18:18",
    "akteur": {
-    "profil": "einsatzleiter",
-    "konto": "p-rolle-einsatzleiter"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtArchivieren (src/modules/koordination/repository.js:1933)",
@@ -1676,7 +1671,7 @@
    "torOrt": "src/modules/koordination/repository.js:1933",
    "eingabe": {
     "id": "vt2609-bericht-fuhrpark-01",
-    "rolle": "einsatzleiter",
+    "rolle": "teamleiter",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -1688,12 +1683,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "einsatzleiter",
+     "profil": "teamleiter",
      "schirm": "berichte",
      "anker": "chefin-bericht-archivieren",
      "ort": "Berichte › 🗂 Archivieren"
@@ -1710,9 +1705,9 @@
      "zeile": "src/modules/koordination/repository.js:1971",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "einsatzleiter",
+     "halter": "teamleiter",
      "bereich": "koordination"
     }
    ],
@@ -1726,7 +1721,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.berichtArchivieren : refus",
+   "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.berichtArchivieren : refus",
    "rezept": {
     "schirm": "berichte",
     "ankerVorschlag": [
@@ -1739,7 +1734,7 @@
     "BE|teamleiter|teamleiter-berichte-archiv"
    ],
    "nach": [
-    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+    "2026-12-08|master|rechte-entzug|koordination|teamleiter#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -1748,12 +1743,12 @@
    }
   },
   {
-   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtGelesen#kontrolle",
+   "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.berichtGelesen#kontrolle",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T18:19",
    "akteur": {
-    "profil": "einsatzleiter",
-    "konto": "p-rolle-einsatzleiter"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtGelesen (src/modules/koordination/repository.js:1938)",
@@ -1761,8 +1756,8 @@
    "torOrt": "src/modules/koordination/repository.js:1938",
    "eingabe": {
     "id": "vt2609-bericht-material-01",
-    "akteur": "Marek Wolf",
-    "rolle": "einsatzleiter",
+    "akteur": "Marco Lenz",
+    "rolle": "teamleiter",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -1774,12 +1769,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "einsatzleiter",
+     "profil": "teamleiter",
      "schirm": "koord",
      "anker": "bericht-leser",
      "ort": "Koordination › Berichte der Abteilungen › Bericht lesen (porte de repli)"
@@ -1796,9 +1791,9 @@
      "zeile": "src/modules/koordination/repository.js:1500",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "einsatzleiter",
+     "halter": "teamleiter",
      "bereich": "koordination"
     }
    ],
@@ -1812,7 +1807,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.berichtGelesen : refus",
+   "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.berichtGelesen : refus",
    "rezept": {
     "schirm": "koord",
     "anker": [
@@ -1825,7 +1820,7 @@
     "BE|gf|chefin-bericht-lesen"
    ],
    "nach": [
-    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+    "2026-12-08|master|rechte-entzug|koordination|teamleiter#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -1834,12 +1829,12 @@
    }
   },
   {
-   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtLoeschen#kontrolle",
+   "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.berichtLoeschen#kontrolle",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T18:20",
    "akteur": {
-    "profil": "einsatzleiter",
-    "konto": "p-rolle-einsatzleiter"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtLoeschen (src/modules/koordination/repository.js:1960)",
@@ -1859,15 +1854,14 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "einsatzleiter",
-     "schirm": "berichte",
-     "anker": "chefin-bericht-loeschen",
-     "ort": "Berichte › 🗑 Bericht löschen"
+     "profil": "teamleiter",
+     "schirm": "koord",
+     "anker": "chefin-bericht-loeschen"
     }
    ],
    "kontrollen": [
@@ -1881,9 +1875,9 @@
      "zeile": "src/modules/koordination/repository.js:1971",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "einsatzleiter",
+     "halter": "teamleiter",
      "bereich": "koordination"
     }
    ],
@@ -1897,7 +1891,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.berichtLoeschen : refus",
+   "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.berichtLoeschen : refus",
    "rezept": {
     "schirm": "berichte",
     "ankerVorschlag": [
@@ -1909,7 +1903,7 @@
     "BE|gf|chefin-bericht-loeschen"
    ],
    "nach": [
-    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+    "2026-12-08|master|rechte-entzug|koordination|teamleiter#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -1918,12 +1912,12 @@
    }
   },
   {
-   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtSpeichern#kontrolle",
+   "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.berichtSpeichern#kontrolle",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T18:21",
    "akteur": {
-    "profil": "einsatzleiter",
-    "konto": "p-rolle-einsatzleiter"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtSpeichern (src/modules/koordination/repository.js:1931)",
@@ -1935,7 +1929,7 @@
     "text": "Die Schichten der Woche sind geplant, die Rückmeldungen der Mitarbeiter laufen.",
     "periode": "tag",
     "datum": "2026-11-26",
-    "autor": "Marek Wolf",
+    "autor": "Marco Lenz",
     "clientRequestId": "r-vt2609-bericht-einsatzleiter-01",
     "baustelle": "VT2609-B05",
     "sid": "",
@@ -1951,12 +1945,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "einsatzleiter",
+     "profil": "teamleiter",
      "schirm": "todos",
      "anker": "einsatzleiter-todos-ziele-bericht",
      "ort": "Meine Aufgaben › Bericht an die Leitung › ＋ Bericht"
@@ -1973,9 +1967,9 @@
      "zeile": "src/modules/koordination/repository.js:1971",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "einsatzleiter",
+     "halter": "teamleiter",
      "bereich": "koordination"
     }
    ],
@@ -1989,7 +1983,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.berichtSpeichern : refus",
+   "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.berichtSpeichern : refus",
    "rezept": {
     "schirm": "todos",
     "anker": [
@@ -2002,7 +1996,7 @@
     "BE|teamleiter|teamleiter-berichte-lesen"
    ],
    "nach": [
-    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+    "2026-12-08|master|rechte-entzug|koordination|teamleiter#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -2011,12 +2005,12 @@
    }
   },
   {
-   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtStatusSetzen#kontrolle",
+   "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.berichtStatusSetzen#kontrolle",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T18:22",
    "akteur": {
-    "profil": "einsatzleiter",
-    "konto": "p-rolle-einsatzleiter"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtStatusSetzen (src/modules/koordination/repository.js:1937)",
@@ -2025,8 +2019,8 @@
    "eingabe": {
     "id": "vt2609-bericht-lohn-01",
     "status": "in_bearbeitung",
-    "akteur": "Marek Wolf",
-    "rolle": "einsatzleiter",
+    "akteur": "Marco Lenz",
+    "rolle": "teamleiter",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -2038,12 +2032,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "einsatzleiter",
+     "profil": "teamleiter",
      "schirm": "koord",
      "anker": "bericht-leser-status-in_bearbeitung",
      "ort": "Koordination › Berichte der Abteilungen › Bericht-Leser › In Bearbeitung"
@@ -2060,9 +2054,9 @@
      "zeile": "src/modules/koordination/repository.js:1971",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "einsatzleiter",
+     "halter": "teamleiter",
      "bereich": "koordination"
     }
    ],
@@ -2076,7 +2070,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.berichtStatusSetzen : refus",
+   "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.berichtStatusSetzen : refus",
    "rezept": {
     "schirm": "koord",
     "ankerVorschlag": [
@@ -2089,7 +2083,7 @@
     "BE|gf|chefin-bericht-lesen"
    ],
    "nach": [
-    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+    "2026-12-08|master|rechte-entzug|koordination|teamleiter#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -2098,12 +2092,12 @@
    }
   },
   {
-   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtWiederherstellen#kontrolle",
+   "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.berichtWiederherstellen#kontrolle",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T18:23",
    "akteur": {
-    "profil": "einsatzleiter",
-    "konto": "p-rolle-einsatzleiter"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtWiederherstellen (src/modules/koordination/repository.js:1934)",
@@ -2112,7 +2106,7 @@
    "eingabe": {
     "id": "vt2609-bericht-fuhrpark-01",
     "grund": "Bericht ist noch in Bearbeitung",
-    "rolle": "einsatzleiter",
+    "rolle": "teamleiter",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -2124,12 +2118,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "einsatzleiter",
+     "profil": "teamleiter",
      "schirm": "berichte",
      "anker": "chefin-bericht-wiederherstellen",
      "ort": "Berichte › Archiv › Bericht wiederherstellen"
@@ -2146,9 +2140,9 @@
      "zeile": "src/modules/koordination/repository.js:1971",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "einsatzleiter",
+     "halter": "teamleiter",
      "bereich": "koordination"
     }
    ],
@@ -2162,7 +2156,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.berichtWiederherstellen : refus",
+   "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.berichtWiederherstellen : refus",
    "rezept": {
     "schirm": "berichte",
     "ankerVorschlag": [
@@ -2175,7 +2169,7 @@
     "BE|teamleiter|teamleiter-berichte-archiv"
    ],
    "nach": [
-    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+    "2026-12-08|master|rechte-entzug|koordination|teamleiter#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -2184,12 +2178,12 @@
    }
   },
   {
-   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.entscheidungAblehnen#kontrolle",
+   "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.entscheidungAblehnen#kontrolle",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T18:24",
    "akteur": {
-    "profil": "einsatzleiter",
-    "konto": "p-rolle-einsatzleiter"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungAblehnen (src/modules/koordination/repository.js:1958)",
@@ -2198,7 +2192,7 @@
    "eingabe": {
     "id": "material_nicht_bereit:VT2609-B04",
     "grund": "Nicht unsere Bereitstellung : das Gerät gehört dem Fuhrpark",
-    "wer": "Marek Wolf",
+    "wer": "Marco Lenz",
     "regel": "material_nicht_bereit",
     "sid": null,
     "baustelle": "VT2609-B04",
@@ -2215,7 +2209,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [],
@@ -2230,9 +2224,9 @@
      "zeile": "src/modules/koordination/repository.js:1971",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "einsatzleiter",
+     "halter": "teamleiter",
      "bereich": "koordination"
     }
    ],
@@ -2247,9 +2241,9 @@
     "spielbar": false,
     "motif": "Aucun écran : porte atteignable seulement par le hook useKoordination (Kompass S4, refus motivé)"
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.entscheidungAblehnen : refus",
+   "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.entscheidungAblehnen : refus",
    "nach": [
-    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+    "2026-12-08|master|rechte-entzug|koordination|teamleiter#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -2258,12 +2252,12 @@
    }
   },
   {
-   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.entscheidungAufschubZuruecknehmen#kontrolle",
+   "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.entscheidungAufschubZuruecknehmen#kontrolle",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T18:25",
    "akteur": {
-    "profil": "einsatzleiter",
-    "konto": "p-rolle-einsatzleiter"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungAufschubZuruecknehmen (src/modules/koordination/repository.js:1959)",
@@ -2272,7 +2266,7 @@
    "eingabe": {
     "lfd": "ln_fehlt:VT2609-B02|vertagt|2026-12-01",
     "grund": "Der Lieferschein ist doch schon da",
-    "wer": "Marek Wolf",
+    "wer": "Marco Lenz",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -2284,12 +2278,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "einsatzleiter",
+     "profil": "teamleiter",
      "schirm": "entscheidungen",
      "anker": "dossier.tor",
      "ort": "Entscheidungen › Dossier (Tiroir) › Wieder öffnen (report)"
@@ -2306,9 +2300,9 @@
      "zeile": "src/modules/koordination/repository.js:1971",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "einsatzleiter",
+     "halter": "teamleiter",
      "bereich": "koordination"
     }
    ],
@@ -2322,7 +2316,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.entscheidungAufschubZuruecknehmen : refus",
+   "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.entscheidungAufschubZuruecknehmen : refus",
    "rezept": {
     "schirm": "entscheidungen",
     "anker": [
@@ -2331,7 +2325,7 @@
     "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5674 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungAufschubZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen (report) »"
    },
    "nach": [
-    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+    "2026-12-08|master|rechte-entzug|koordination|teamleiter#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -2340,12 +2334,12 @@
    }
   },
   {
-   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.entscheidungSchliessen#kontrolle",
+   "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.entscheidungSchliessen#kontrolle",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T18:26",
    "akteur": {
-    "profil": "einsatzleiter",
-    "konto": "p-rolle-einsatzleiter"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungSchliessen (src/modules/koordination/repository.js:1949)",
@@ -2359,7 +2353,7 @@
     "besitzer": "kraftstoff",
     "text": "Tankbeleg fehlt",
     "grund": "Beleg liegt vor, die Quittung vom 24.11. ist nachgereicht",
-    "wer": "Marek Wolf",
+    "wer": "Marco Lenz",
     "ziel": "fuel",
     "basis": {
      "art": "rest",
@@ -2372,12 +2366,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "einsatzleiter",
+     "profil": "teamleiter",
      "schirm": "entscheidungen",
      "anker": "dossier.tor",
      "ort": "Entscheidungen › Dossier (Tiroir) › Entscheiden und schließen"
@@ -2394,9 +2388,9 @@
      "zeile": "src/modules/koordination/repository.js:1971",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "einsatzleiter",
+     "halter": "teamleiter",
      "bereich": "koordination"
     }
    ],
@@ -2410,7 +2404,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.entscheidungSchliessen : refus",
+   "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.entscheidungSchliessen : refus",
    "rezept": {
     "schirm": "entscheidungen",
     "anker": [
@@ -2419,7 +2413,7 @@
     "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5674 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungSchliessen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Entscheiden und schließen »"
    },
    "nach": [
-    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+    "2026-12-08|master|rechte-entzug|koordination|teamleiter#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -2428,12 +2422,12 @@
    }
   },
   {
-   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.entscheidungVertagen#kontrolle",
+   "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.entscheidungVertagen#kontrolle",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T18:27",
    "akteur": {
-    "profil": "einsatzleiter",
-    "konto": "p-rolle-einsatzleiter"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungVertagen (src/modules/koordination/repository.js:1956)",
@@ -2443,7 +2437,7 @@
     "id": "ln_fehlt:VT2609-B02",
     "bis": "2026-12-01",
     "grund": "Der Lieferschein wird erst am Montag erwartet",
-    "wer": "Marek Wolf",
+    "wer": "Marco Lenz",
     "regel": "ln_fehlt",
     "sid": null,
     "baustelle": "VT2609-B02",
@@ -2461,12 +2455,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "einsatzleiter",
+     "profil": "teamleiter",
      "schirm": "entscheidungen",
      "anker": "dossier.tor",
      "ort": "Entscheidungen › Dossier (Tiroir) › Aufschieben bis …"
@@ -2483,9 +2477,9 @@
      "zeile": "src/modules/koordination/repository.js:1971",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "einsatzleiter",
+     "halter": "teamleiter",
      "bereich": "koordination"
     }
    ],
@@ -2499,7 +2493,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.entscheidungVertagen : refus",
+   "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.entscheidungVertagen : refus",
    "rezept": {
     "schirm": "entscheidungen",
     "anker": [
@@ -2508,7 +2502,7 @@
     "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5674 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungVertagen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Aufschieben bis … »"
    },
    "nach": [
-    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+    "2026-12-08|master|rechte-entzug|koordination|teamleiter#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -2517,12 +2511,12 @@
    }
   },
   {
-   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.entscheidungZuruecknehmen#kontrolle",
+   "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.entscheidungZuruecknehmen#kontrolle",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T18:28",
    "akteur": {
-    "profil": "einsatzleiter",
-    "konto": "p-rolle-einsatzleiter"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.entscheidungZuruecknehmen (src/modules/koordination/repository.js:1950)",
@@ -2531,7 +2525,7 @@
    "eingabe": {
     "id": "beleg_fehlt:VT2609-B03",
     "grund": "der Beleg gehört zu einer anderen Betankung, Fall wieder offen",
-    "wer": "Marek Wolf",
+    "wer": "Marco Lenz",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -2543,12 +2537,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "einsatzleiter",
+     "profil": "teamleiter",
      "schirm": "entscheidungen",
      "anker": "dossier.tor",
      "ort": "Entscheidungen › Dossier (Tiroir) › Wieder öffnen"
@@ -2565,9 +2559,9 @@
      "zeile": "src/modules/koordination/repository.js:1971",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "einsatzleiter",
+     "halter": "teamleiter",
      "bereich": "koordination"
     }
    ],
@@ -2581,7 +2575,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.entscheidungZuruecknehmen : refus",
+   "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.entscheidungZuruecknehmen : refus",
    "rezept": {
     "schirm": "entscheidungen",
     "anker": [
@@ -2590,7 +2584,7 @@
     "quelle": "ancre relevée dans le code : src/legacy/App.jsx:5674 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche koordinationRepository.entscheidungZuruecknehmen : ansicht « entscheidungen », chemin « Entscheidungen › Dossier (Tiroir) › Wieder öffnen »"
    },
    "nach": [
-    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+    "2026-12-08|master|rechte-entzug|koordination|teamleiter#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -2599,12 +2593,12 @@
    }
   },
   {
-   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoLoeschen#kontrolle",
+   "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoLoeschen#kontrolle",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T18:29",
    "akteur": {
-    "profil": "einsatzleiter",
-    "konto": "p-rolle-einsatzleiter"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoLoeschen (src/modules/koordination/repository.js:1925)",
@@ -2624,12 +2618,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "einsatzleiter",
+     "profil": "teamleiter",
      "schirm": "todosall",
      "anker": "teamleiter-aufgabe-loeschen",
      "ort": "Alle Aufgaben › 🗑 (corbeille d'une tâche)"
@@ -2646,9 +2640,9 @@
      "zeile": "src/modules/koordination/repository.js:1971",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "einsatzleiter",
+     "halter": "teamleiter",
      "bereich": "koordination"
     }
    ],
@@ -2662,7 +2656,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.todoLoeschen : refus",
+   "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.todoLoeschen : refus",
    "rezept": {
     "schirm": "todosall",
     "ankerVorschlag": [
@@ -2674,7 +2668,7 @@
     "BE|teamleiter|teamleiter-aufgabe-loeschen"
    ],
    "nach": [
-    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+    "2026-12-08|master|rechte-entzug|koordination|teamleiter#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -2683,12 +2677,12 @@
    }
   },
   {
-   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoNachricht#kontrolle",
+   "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoNachricht#kontrolle",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T18:30",
    "akteur": {
-    "profil": "einsatzleiter",
-    "konto": "p-rolle-einsatzleiter"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoNachricht (src/modules/koordination/repository.js:1923)",
@@ -2709,12 +2703,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "einsatzleiter",
+     "profil": "teamleiter",
      "schirm": "todosall",
      "anker": "teamleiter-aufgabe-kommentare",
      "ort": "Alle Aufgaben › 💬 Kommentare"
@@ -2731,9 +2725,9 @@
      "zeile": "src/modules/koordination/repository.js:1971",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "einsatzleiter",
+     "halter": "teamleiter",
      "bereich": "koordination"
     }
    ],
@@ -2747,7 +2741,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.todoNachricht : refus",
+   "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.todoNachricht : refus",
    "rezept": {
     "schirm": "todosall",
     "ankerVorschlag": [
@@ -2759,7 +2753,7 @@
     "BE|teamleiter|teamleiter-aufgabe-kommentare"
    ],
    "nach": [
-    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+    "2026-12-08|master|rechte-entzug|koordination|teamleiter#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -2768,12 +2762,12 @@
    }
   },
   {
-   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoOrganisation#kontrolle",
+   "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoOrganisation#kontrolle",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T18:31",
    "akteur": {
-    "profil": "einsatzleiter",
-    "konto": "p-rolle-einsatzleiter"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisation (src/modules/koordination/repository.js:1918)",
@@ -2793,12 +2787,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "einsatzleiter",
+     "profil": "teamleiter",
      "schirm": "todos",
      "anker": "einsatzleiter-todos-meine-aufgaben",
      "ort": "Meine Aufgaben › Organisation vorschlagen (Frist)"
@@ -2815,9 +2809,9 @@
      "zeile": "src/modules/koordination/repository.js:1971",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "einsatzleiter",
+     "halter": "teamleiter",
      "bereich": "koordination"
     }
    ],
@@ -2831,7 +2825,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.todoOrganisation : refus",
+   "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.todoOrganisation : refus",
    "rezept": {
     "schirm": "todos",
     "ankerVorschlag": [
@@ -2843,7 +2837,7 @@
     "BE|einsatzleiter|einsatzleiter-todos-meine-aufgaben"
    ],
    "nach": [
-    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+    "2026-12-08|master|rechte-entzug|koordination|teamleiter#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -2852,12 +2846,12 @@
    }
   },
   {
-   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoOrganisationAkzeptieren#kontrolle",
+   "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoOrganisationAkzeptieren#kontrolle",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T18:32",
    "akteur": {
-    "profil": "einsatzleiter",
-    "konto": "p-rolle-einsatzleiter"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisationAkzeptieren (src/modules/koordination/repository.js:1919)",
@@ -2876,12 +2870,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "einsatzleiter",
+     "profil": "teamleiter",
      "schirm": "ueberwachung",
      "anker": "teamleiter-aufgabe-organisation",
      "ort": "Überwachung › Organisation akzeptieren"
@@ -2898,9 +2892,9 @@
      "zeile": "src/modules/koordination/repository.js:1971",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "einsatzleiter",
+     "halter": "teamleiter",
      "bereich": "koordination"
     }
    ],
@@ -2914,7 +2908,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.todoOrganisationAkzeptieren : refus",
+   "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.todoOrganisationAkzeptieren : refus",
    "rezept": {
     "schirm": "ueberwachung",
     "ankerVorschlag": [
@@ -2926,7 +2920,7 @@
     "BE|teamleiter|teamleiter-aufgabe-organisation"
    ],
    "nach": [
-    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+    "2026-12-08|master|rechte-entzug|koordination|teamleiter#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -2935,12 +2929,12 @@
    }
   },
   {
-   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoOrganisationZurueckziehen#kontrolle",
+   "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoOrganisationZurueckziehen#kontrolle",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T18:33",
    "akteur": {
-    "profil": "einsatzleiter",
-    "konto": "p-rolle-einsatzleiter"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoOrganisationZurueckziehen (src/modules/koordination/repository.js:1921)",
@@ -2961,12 +2955,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "einsatzleiter",
+     "profil": "teamleiter",
      "schirm": "ueberwachung",
      "anker": "chefin-organisation-zuruecknehmen",
      "ort": "Überwachung › Organisation zurücknehmen"
@@ -2983,9 +2977,9 @@
      "zeile": "src/modules/koordination/repository.js:1971",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "einsatzleiter",
+     "halter": "teamleiter",
      "bereich": "koordination"
     }
    ],
@@ -2999,7 +2993,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.todoOrganisationZurueckziehen : refus",
+   "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.todoOrganisationZurueckziehen : refus",
    "rezept": {
     "schirm": "ueberwachung",
     "ankerVorschlag": [
@@ -3012,7 +3006,7 @@
     "BE|teamleiter|teamleiter-aufgabe-organisation-zurueck"
    ],
    "nach": [
-    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+    "2026-12-08|master|rechte-entzug|koordination|teamleiter#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -3021,12 +3015,12 @@
    }
   },
   {
-   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoPruefungAufheben#kontrolle",
+   "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoPruefungAufheben#kontrolle",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T18:34",
    "akteur": {
-    "profil": "einsatzleiter",
-    "konto": "p-rolle-einsatzleiter"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoPruefungAufheben (src/modules/koordination/repository.js:1922)",
@@ -3048,12 +3042,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "einsatzleiter",
+     "profil": "teamleiter",
      "schirm": "todosall",
      "anker": "koordination.koordination.todo-pruefung-aufheben",
      "ort": "Alle Aufgaben › Prüfung aufheben"
@@ -3070,9 +3064,9 @@
      "zeile": "src/modules/koordination/repository.js:1971",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "einsatzleiter",
+     "halter": "teamleiter",
      "bereich": "koordination"
     }
    ],
@@ -3086,7 +3080,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.todoPruefungAufheben : refus",
+   "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.todoPruefungAufheben : refus",
    "rezept": {
     "schirm": "todosall",
     "anker": [
@@ -3099,7 +3093,7 @@
     "BE|teamleiter|teamleiter-aufgabe-pruefung-aufheben"
    ],
    "nach": [
-    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+    "2026-12-08|master|rechte-entzug|koordination|teamleiter#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -3108,12 +3102,12 @@
    }
   },
   {
-   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoSpeichern#kontrolle",
+   "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoSpeichern#kontrolle",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T18:35",
    "akteur": {
-    "profil": "einsatzleiter",
-    "konto": "p-rolle-einsatzleiter"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoSpeichern (src/modules/koordination/repository.js:1916)",
@@ -3142,12 +3136,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "einsatzleiter",
+     "profil": "teamleiter",
      "schirm": "todosall",
      "anker": "teamleiter-aufgabe-zuweisen",
      "ort": "Alle Aufgaben › ＋ Aufgabe zuweisen"
@@ -3164,9 +3158,9 @@
      "zeile": "src/modules/koordination/repository.js:1971",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "einsatzleiter",
+     "halter": "teamleiter",
      "bereich": "koordination"
     }
    ],
@@ -3180,7 +3174,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.todoSpeichern : refus",
+   "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.todoSpeichern : refus",
    "rezept": {
     "schirm": "todosall",
     "ankerVorschlag": [
@@ -3193,7 +3187,7 @@
     "BE|gf|chefin-zuweisen"
    ],
    "nach": [
-    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+    "2026-12-08|master|rechte-entzug|koordination|teamleiter#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -3202,12 +3196,12 @@
    }
   },
   {
-   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoStatus#kontrolle",
+   "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoStatus#kontrolle",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T18:36",
    "akteur": {
-    "profil": "einsatzleiter",
-    "konto": "p-rolle-einsatzleiter"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.todoStatus (src/modules/koordination/repository.js:1917)",
@@ -3216,7 +3210,7 @@
    "eingabe": {
     "id": "vt2609-aufg-einsatzleiter-01",
     "status": "erledigt",
-    "rolle": "einsatzleiter",
+    "rolle": "teamleiter",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -3228,12 +3222,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "einsatzleiter",
+     "profil": "teamleiter",
      "schirm": "todos",
      "anker": "einsatzleiter-todos-meine-aufgaben",
      "ort": "Meine Aufgaben › ✓ Erledigt"
@@ -3250,9 +3244,9 @@
      "zeile": "src/modules/koordination/repository.js:1971",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "einsatzleiter",
+     "halter": "teamleiter",
      "bereich": "koordination"
     }
    ],
@@ -3266,7 +3260,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.todoStatus : refus",
+   "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.todoStatus : refus",
    "rezept": {
     "schirm": "todos",
     "ankerVorschlag": [
@@ -3281,7 +3275,7 @@
     "BE|gf|chefin-aufgabe-pruefen"
    ],
    "nach": [
-    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+    "2026-12-08|master|rechte-entzug|koordination|teamleiter#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -3290,12 +3284,12 @@
    }
   },
   {
-   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.zielRueckmelden#kontrolle",
+   "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.zielRueckmelden#kontrolle",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T18:37",
    "akteur": {
-    "profil": "einsatzleiter",
-    "konto": "p-rolle-einsatzleiter"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielRueckmelden (src/modules/koordination/repository.js:1928)",
@@ -3316,12 +3310,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "einsatzleiter",
+     "profil": "teamleiter",
      "schirm": "todos",
      "anker": "einsatzleiter-todos-ziele-bericht",
      "ort": "Meine Aufgaben › Ziele & Bericht › Rückmeldung"
@@ -3338,9 +3332,9 @@
      "zeile": "src/modules/koordination/repository.js:1971",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "einsatzleiter",
+     "halter": "teamleiter",
      "bereich": "koordination"
     }
    ],
@@ -3354,7 +3348,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.zielRueckmelden : refus",
+   "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.zielRueckmelden : refus",
    "rezept": {
     "schirm": "todos",
     "anker": [
@@ -3366,7 +3360,7 @@
     "BE|einsatzleiter|einsatzleiter-todos-ziele-bericht"
    ],
    "nach": [
-    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+    "2026-12-08|master|rechte-entzug|koordination|teamleiter#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -3375,12 +3369,12 @@
    }
   },
   {
-   "id": "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.zielStatus#kontrolle",
+   "id": "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.zielStatus#kontrolle",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T18:38",
    "akteur": {
-    "profil": "einsatzleiter",
-    "konto": "p-rolle-einsatzleiter"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.zielStatus (src/modules/koordination/repository.js:1929)",
@@ -3389,8 +3383,8 @@
    "eingabe": {
     "id": "vt2609-ziel-einsatzleiter-01",
     "status": "erreicht",
-    "wer": "Marek Wolf",
-    "rolle": "einsatzleiter",
+    "wer": "Marco Lenz",
+    "rolle": "teamleiter",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -3402,12 +3396,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "einsatzleiter",
+     "profil": "teamleiter",
      "schirm": "ziele",
      "anker": "teamleiter-ziel-pruefung",
      "ort": "Ziele › ✓ Abschließen (Prüfung d'une Rückmeldung)"
@@ -3424,9 +3418,9 @@
      "zeile": "src/modules/koordination/repository.js:1971",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "einsatzleiter",
+     "halter": "teamleiter",
      "bereich": "koordination"
     }
    ],
@@ -3440,7 +3434,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente koordinationRepository.zielStatus : refus",
+   "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.zielStatus : refus",
    "rezept": {
     "schirm": "ziele",
     "ankerVorschlag": [
@@ -3454,7 +3448,7 @@
     "BE|gf|chefin-ziel-pruefen"
    ],
    "nach": [
-    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+    "2026-12-08|master|rechte-entzug|koordination|teamleiter#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -3463,20 +3457,20 @@
    }
   },
   {
-   "id": "2026-12-08|einsatzleiter|recht-entzogen|todoRepository.aufgabeErinnerungenSenden#kontrolle",
+   "id": "2026-12-08|teamleiter|recht-entzogen|todoRepository.aufgabeErinnerungenSenden#kontrolle",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T18:39",
    "akteur": {
-    "profil": "einsatzleiter",
-    "konto": "p-rolle-einsatzleiter"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenSenden (src/modules/todo/repository.js:131)",
    "tor": "todoRepository.aufgabeErinnerungenSenden",
    "torOrt": "src/modules/todo/repository.js:131",
    "eingabe": {
-    "drole": "einsatzleiter",
-    "akteur": "Marek Wolf",
+    "drole": "teamleiter",
+    "akteur": "Marco Lenz",
     "schreibRechte": null,
     "now": "2026-12-08T07:30:00.000Z",
     "basis": {
@@ -3490,7 +3484,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [],
@@ -3505,9 +3499,9 @@
      "zeile": "src/modules/todo/repository.js:133",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "einsatzleiter",
+     "halter": "teamleiter",
      "bereich": "koordination"
     }
    ],
@@ -3521,13 +3515,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente todoRepository.aufgabeErinnerungenSenden : refus",
+   "text": "Marco Lenz, droit retiré dans la même session, tente todoRepository.aufgabeErinnerungenSenden : refus",
    "rezept": {
     "schirm": "Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenSenden n'a pas d'appelant hors tests)",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche todoRepository.aufgabeErinnerungenSenden : ansicht « aucune », chemin « Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenSenden n'a pas d'appelant hors tests) »"
    },
    "nach": [
-    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+    "2026-12-08|master|rechte-entzug|koordination|teamleiter#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -3536,12 +3530,12 @@
    }
   },
   {
-   "id": "2026-12-08|einsatzleiter|recht-entzogen|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
+   "id": "2026-12-08|teamleiter|recht-entzogen|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T18:40",
    "akteur": {
-    "profil": "einsatzleiter",
-    "konto": "p-rolle-einsatzleiter"
+    "profil": "teamleiter",
+    "konto": "p-rolle-teamleiter"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#todoRepository.aufgabeErinnerungenZuruecknehmen (src/modules/todo/repository.js:180)",
@@ -3550,8 +3544,8 @@
    "eingabe": {
     "aufgabeId": "{id de l'Aufgabe du Lohn échue le 07.12.}",
     "grund": "Frist wurde verlängert : die Erinnerung ist falsch geworden",
-    "akteur": "Marek Wolf",
-    "drole": "einsatzleiter",
+    "akteur": "Marco Lenz",
+    "drole": "teamleiter",
     "schreibRechte": null,
     "basis": {
      "art": "rest",
@@ -3564,7 +3558,7 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [],
@@ -3579,9 +3573,9 @@
      "zeile": "src/modules/todo/repository.js:182",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Einsatzleitung“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Aufgaben & Berichte“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "einsatzleiter",
+     "halter": "teamleiter",
      "bereich": "koordination"
     }
    ],
@@ -3595,13 +3589,13 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marek Wolf, droit retiré dans la même session, tente todoRepository.aufgabeErinnerungenZuruecknehmen : refus",
+   "text": "Marco Lenz, droit retiré dans la même session, tente todoRepository.aufgabeErinnerungenZuruecknehmen : refus",
    "rezept": {
     "schirm": "Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenZuruecknehmen n'a pas d'appelant hors tests)",
     "quelle": "table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche todoRepository.aufgabeErinnerungenZuruecknehmen : ansicht « aucune », chemin « Alle Aufgaben (aucun écran n'appelle la porte : todoRepository.aufgabeErinnerungenZuruecknehmen n'a pas d'appelant hors tests) »"
    },
    "nach": [
-    "2026-12-08|master|rechte-entzug|koordination|einsatzleiter#kontrolle"
+    "2026-12-08|master|rechte-entzug|koordination|teamleiter#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -3610,7 +3604,7 @@
    }
   },
   {
-   "id": "2026-12-08|master|rechte-rueckgabe|koordination|einsatzleiter#kontrolle",
+   "id": "2026-12-08|master|rechte-rueckgabe|koordination|teamleiter#kontrolle",
    "tag": "2026-12-08",
    "uhr": "2026-12-08T18:41",
    "akteur": {
@@ -3623,9 +3617,9 @@
    "torOrt": null,
    "eingabe": {
     "bereich": "koordination",
-    "rolle": "einsatzleiter",
+    "rolle": "teamleiter",
     "an": true,
-    "zelle": "schreibrecht.koordination.einsatzleiter",
+    "zelle": "schreibrecht.koordination.teamleiter",
     "vorher": "unchecked"
    },
    "erwartet": {
@@ -3633,7 +3627,7 @@
    },
    "lesen": [
     {
-     "profil": "einsatzleiter",
+     "profil": "teamleiter",
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "Schreibrecht erhalten"
@@ -3650,7 +3644,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master rend le droit « Aufgaben & Berichte » à Marek Wolf",
+   "text": "Le Master rend le droit « Aufgaben & Berichte » à Marco Lenz",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -3659,30 +3653,30 @@
     "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "nach": [
-    "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtAnlageEntfernen#kontrolle",
-    "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtArchivieren#kontrolle",
-    "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtGelesen#kontrolle",
-    "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtLoeschen#kontrolle",
-    "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtSpeichern#kontrolle",
-    "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtStatusSetzen#kontrolle",
-    "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.berichtWiederherstellen#kontrolle",
-    "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.entscheidungAblehnen#kontrolle",
-    "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.entscheidungAufschubZuruecknehmen#kontrolle",
-    "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.entscheidungSchliessen#kontrolle",
-    "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.entscheidungVertagen#kontrolle",
-    "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.entscheidungZuruecknehmen#kontrolle",
-    "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoLoeschen#kontrolle",
-    "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoNachricht#kontrolle",
-    "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoOrganisation#kontrolle",
-    "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoOrganisationAkzeptieren#kontrolle",
-    "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoOrganisationZurueckziehen#kontrolle",
-    "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoPruefungAufheben#kontrolle",
-    "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoSpeichern#kontrolle",
-    "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.todoStatus#kontrolle",
-    "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.zielRueckmelden#kontrolle",
-    "2026-12-08|einsatzleiter|recht-entzogen|koordinationRepository.zielStatus#kontrolle",
-    "2026-12-08|einsatzleiter|recht-entzogen|todoRepository.aufgabeErinnerungenSenden#kontrolle",
-    "2026-12-08|einsatzleiter|recht-entzogen|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle"
+    "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.berichtAnlageEntfernen#kontrolle",
+    "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.berichtArchivieren#kontrolle",
+    "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.berichtGelesen#kontrolle",
+    "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.berichtLoeschen#kontrolle",
+    "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.berichtSpeichern#kontrolle",
+    "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.berichtStatusSetzen#kontrolle",
+    "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.berichtWiederherstellen#kontrolle",
+    "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.entscheidungAblehnen#kontrolle",
+    "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.entscheidungAufschubZuruecknehmen#kontrolle",
+    "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.entscheidungSchliessen#kontrolle",
+    "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.entscheidungVertagen#kontrolle",
+    "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.entscheidungZuruecknehmen#kontrolle",
+    "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoLoeschen#kontrolle",
+    "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoNachricht#kontrolle",
+    "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoOrganisation#kontrolle",
+    "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoOrganisationAkzeptieren#kontrolle",
+    "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoOrganisationZurueckziehen#kontrolle",
+    "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoPruefungAufheben#kontrolle",
+    "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoSpeichern#kontrolle",
+    "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.todoStatus#kontrolle",
+    "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.zielRueckmelden#kontrolle",
+    "2026-12-08|teamleiter|recht-entzogen|koordinationRepository.zielStatus#kontrolle",
+    "2026-12-08|teamleiter|recht-entzogen|todoRepository.aufgabeErinnerungenSenden#kontrolle",
+    "2026-12-08|teamleiter|recht-entzogen|todoRepository.aufgabeErinnerungenZuruecknehmen#kontrolle"
    ]
   },
   {

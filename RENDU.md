@@ -54,19 +54,16 @@ précisément ce que l'ordre du 24.10 déclare faux. D'où les deux familles :
   (`ALLE_PROFILE`). L'en retirer seul l'aurait mis *sous* tous les autres profils, et
   un domaine ouvert aux quinze n'est le travail de personne d'autre.
 
-### ① A — LES NEUF BEREICHE QUI PASSENT EN LECTURE SEULE
+### ① A — LES SIX BEREICHE QUI PASSENT EN LECTURE SEULE
 
 | # | Bereich | Libellé écran | l. roles.js | AVANT | APRÈS | Métier de qui, et pourquoi |
 |---|---|---|---|---|---|---|
 | 1 | `plan` | Einsatztabelle | **922** (`DISPO_PLAN_SCHREIBT`) | master, chefin, **teamleiter**, einsatzleiter | master, chefin, einsatzleiter | **NOMMÉ par l'ordre.** Le plan est le métier de l'Einsatzleitung. |
-| 2 | `material` | Material | **930** (`MATERIAL_SCHREIBT`) | master, chefin, **teamleiter**, einsatzleiter, material | master, chefin, einsatzleiter, material | Métier de la Materialwirtschaft (+ Einsatzleitung qui le planifie). 2ᵉ exemple grisé que Wilfrid lit à l'écran. |
-| 3 | `durchfuehrung` | Durchführung | **1106** | master, chefin, einsatzleiter, **teamleiter**, lohn | master, chefin, einsatzleiter, lohn | Le constat d'après la Schicht : Einsatzleitung + Lohnbuchhaltung (« il commande la paie », 11.08). Aussi porte d'entrée des heures dans la paie → ②. |
-| 4 | `zeitbefund` | Zeiterfassung | **1137** | master, chefin, einsatzleiter, **teamleiter**, lohn, lnb | master, chefin, einsatzleiter, lohn, lnb | La saisie des heures nourrit le salaire → ②. |
-| 5 | `nachtrag` | Nachträge einreichen | **1139** | master, chefin, **teamleiter**, projektmanager | master, chefin, projektmanager | Cadre contractuel du Projektmanager (Soll vs Ist, 📐). |
-| 6 | `antraege` | Anträge (Urlaub, Tausch, Vorschuss) | **1541** | master, chefin, **teamleiter**, einsatzleiter, verwaltung, lohn | master, chefin, einsatzleiter, verwaltung, lohn | Touche le dossier d'un homme et sa paie → Verwaltung, Lohn, Einsatzleitung. Il était là par la règle du 17.09. |
-| 7 | `abwesenheit` | Abwesenheiten | **1544** | master, chefin, **teamleiter**, einsatzleiter, unterkunft, fahrgemeinschaft, verwaltung, lohn | master, chefin, einsatzleiter, unterkunft, fahrgemeinschaft, verwaltung, lohn | Un absent touche le lit, le trajet, le dossier, la paie : quatre métiers, pas le sien. |
-| 8 | `notation` | Bewertungen & Schuldfrage | **1572** | master, chefin, **teamleiter**, einsatzleiter | master, chefin, einsatzleiter | « Noter un homme, et trancher une faute » (l.1570) : **touche** un autre profil **et décide** — les deux mots de l'ordre. |
-| 9 | `projekte` | Projekte & Kataloge | **1575** | master, chefin, **teamleiter**, statistiker, projektmanager | master, chefin, statistiker, projektmanager | Métier du Projektmanager, chiffres du Statistiker. |
+| 2 | `material` | Material | **930** (`MATERIAL_SCHREIBT`) | master, chefin, **teamleiter**, einsatzleiter, material | master, chefin, einsatzleiter, material | Métier de la Materialwirtschaft (+ Einsatzleitung qui le planifie). |
+| 3 | `nachtrag` | Nachträge einreichen | **1139** | master, chefin, **teamleiter**, projektmanager | master, chefin, projektmanager | Cadre contractuel du Projektmanager (Soll vs Ist, 📐). |
+| 4 | `abwesenheit` | Abwesenheiten | **1544** | master, chefin, **teamleiter**, einsatzleiter, unterkunft, fahrgemeinschaft, verwaltung, lohn | master, chefin, einsatzleiter, unterkunft, fahrgemeinschaft, verwaltung, lohn | Un absent touche le lit, le trajet, le dossier, la paie : quatre métiers, pas le sien. |
+| 5 | `notation` | Bewertungen & Schuldfrage | **1572** | master, chefin, **teamleiter**, einsatzleiter | master, chefin, einsatzleiter | « Noter un homme, et trancher une faute » (l.1570) : **touche** un autre profil **et décide** — les deux mots de l'ordre. |
+| 6 | `projekte` | Projekte & Kataloge | **1575** | master, chefin, **teamleiter**, statistiker, projektmanager | master, chefin, statistiker, projektmanager | Métier du Projektmanager, chiffres du Statistiker. |
 
 **Deux retraits sont allés à la CONSTANTE, pas au domaine.** `DISPO_PLAN_SCHREIBT`
 (l.922) et `MATERIAL_SCHREIBT` (l.930) **sont** le `standard` de `plan` et `material`
@@ -75,9 +72,24 @@ lib/assistent/faktenraum.js l.384). Corriger le domaine seul aurait laissé
 l'assistant planifier ce que la porte refuse — « deux listes de droits finissent
 toujours par diverger » (§14.2, roles.js l.1771).
 
-### ① B — LES VINGT-TROIS BEREICHE OÙ IL GARDE L'ÉCRITURE
+### ① A bis — TROIS BEREICHE QUE LA MESURE M'A FAIT RENDRE
 
-**Quinze par ORDRE NOMMÉ** — `roles.js` le désigne titulaire du geste :
+Ma **première passe** en retirait neuf. Trois de ces neuf portaient un **ordre
+nommé** que j'avais lu comme une analogie de métier, et **trois bancs de la maison
+l'ont attrapé**. Ils avaient raison ; les trois sont **rendus à l'identique**.
+C'est la mesure qui tranche, pas moi — et c'est pour cela que le banc passe avant
+la correction.
+
+| Bereich | l. | L'ordre nommé que j'avais manqué | Banc qui l'a attrapé |
+|---|---|---|---|
+| `durchfuehrung` | 1106 | **CLAUSE 226**, citée roles.js l.1121-1122 : la famille des heures vaut « standard einsatzleiter, **TEAMLEITER**, lohn, lnb, chefin, master », et elle se dit elle-même « la liste de `durchfuehrung` plus lnb » | `e4-kette-vom-befund-bis-zum-lohn` |
+| `zeitbefund` | 1137 | la même clause 226, **mot pour mot** — et le **WORTLAUT 222** (voir ② ci-dessous) | `e4-…`, `z1-befehle-eine-tuer-eine-matrix`, `z1-migration-zeitbefunde-pglite` |
+| `antraege` | 1541 | **DÉCISION S30** (06.09) : `kannBearbeiten` (modules/antraege/logic.js **l.317**) rend `true` pour master, **TEAMLEITER** et chefin *avant toute question de type* — « seuls chefin/teamleiter/master décident ». Approuver le congé de son équipe **est** sa coordination | `vt10f-g6-antraege` |
+
+### ① B — LES VINGT-SIX BEREICHE OÙ IL GARDE L'ÉCRITURE
+
+**Dix-huit par ORDRE NOMMÉ** — `roles.js` le désigne titulaire du geste (les quinze
+ci-dessous, plus les trois de ① A bis : `durchfuehrung`, `zeitbefund`, `antraege`) :
 
 | Bereich | Libellé | l. | L'ordre qui le nomme |
 |---|---|---|---|
@@ -118,7 +130,10 @@ toujours par diverger » (§14.2, roles.js l.1771).
 `fahrgemeinschaft` · `kosten` · `lohn` · `lohn_abzuege` · `lohn_export` ·
 `nachfassen` · `dokument_archivieren` · `audit_mappe` · `verwaltung`.
 
-**Total : 9 + 23 + 19 = 51 domaines**, le compte entier de `SCHREIB_BEREICHE`
+*(`durchfuehrung`, `zeitbefund` et `antraege` ne sont plus comptés ici : ① A bis les
+rend, ils rejoignent les vingt-six de ① B.)*
+
+**Total : 6 + 26 + 19 = 51 domaines**, le compte entier de `SCHREIB_BEREICHE`
 (banc ⑸).
 
 ## ② L'EXCEPTION LOHN — LA DÉCISION, TELLE QUELLE, POUR VALIDATION
@@ -136,14 +151,38 @@ toujours par diverger » (§14.2, roles.js l.1771).
 | Lecture — les vues de la paie (`lohn`, `lohnauto`, `lohnmonat`, `loehne`) | **absentes** de `DISPO_ALLOW.teamleiter` (l.269) | déjà fermé |
 | Les **taux horaires** (Stundenlöhne) — ils vivent dans les Stammdaten que le Teamleiter ATTEINT (vue `stamm`, décision du 17.09) | le tableau est gardé par la vue `loehne` qu'il n'a pas, **à l'écran** (App.jsx : `ansichtenVon(drole).includes("loehne")`, sinon le motif « Diese Ansicht ist für dein Profil nicht freigegeben ») **et au réseau** (`darfLohnsaetze`, lib/lohnsaetze.js l.153 ; `stammdatenSchreiben` l.817) | déjà fermé, aux deux portes |
 
-**AUCUN FLUX LOHN STRUCTUREL NE LUI EST CASSÉ : il n'en avait aucun.** La consigne
-demandait de ne pas briser un rôle structurel du Teamleiter dans un flux Lohn précis
-(ex. validation d'équipe) — la mesure n'en trouve pas un seul.
+**UN FLUX LOHN STRUCTUREL EXISTE, IL EST NOMMÉ, ET IL N'EST PAS CASSÉ.** La consigne
+demandait : « si tu mesures que le code donne déjà au Teamleiter un rôle structurel
+dans un flux Lohn précis (ex. validation d'équipe), NE le casse pas : nomme-le dans
+RENDU.md et n'applique le barrage qu'aux vues/écritures Lohn généralistes. » **La
+mesure en trouve un**, et c'est **ton propre Wortlaut** :
 
-**ET ① RESSERRE ②.** `durchfuehrung` et `zeitbefund` étaient les **deux seules portes
-par lesquelles le Teamleiter écrivait DANS la paie** sans détenir aucun domaine Lohn :
-le constat d'après la Schicht « commande la paie » (roles.js l.1103) et la
-Zeiterfassung la nourrit. Leur retrait en ① ferme ce contournement.
+> **WORTLAUT 222** — « le lohn manager doit egalement avoir la possibilite de
+> reajuster les heures de tout le monde. il doit avoir ce que le systeme propose et
+> ce que lui il abrechnen au final.. mais quand il s'eloigne de ce que le systeme
+> propose.. il doit pouvoir s'expliquer **sous l'oeil attentif du geschaftfuhrer ,
+> teamleiter et l'admin** »
+> *(cité en tête de `src/modules/zeitbefund/__tests__/e4-kette-vom-befund-bis-zum-lohn.test.js`)*
+
+Le Teamleiter est **l'un des trois regards** sur une correction de paie : il voit,
+il marque son `gesehenVon`, et la clôture **liste ce que les trois n'ont pas vu**
+(banc E4 ③). Ce rôle vit par le domaine `zeitbefund` — raison pour laquelle ① A bis
+le rend. **C'est exactement la limite du barrage ② :**
+
+* il ne LIT ni n'ÉCRIT le **Lohn généraliste** — les cinq domaines de la paie, les
+  quatre vues de la paie, les taux horaires : fermés, et ce lot les épingle ;
+* il **garde son œil** sur l'écart que le Lohnmanager doit justifier, parce que tu
+  l'y as mis par un Wortlaut ;
+* et **décompter** une paie reste hors de sa main : `abrechnen` lui est refusé avec
+  un motif qui nomme la Lohnbuchhaltung (banc E4, clause « LE TEAMLEITER NE DÉCOMPTE
+  PAS »). **Regarder n'est pas abrechnen.**
+
+**CE QUE ① A CHANGÉ POUR LE LOHN, APRÈS LA MESURE : rien, et c'est voulu.** Ma
+première passe retirait `durchfuehrung` et `zeitbefund` en les présentant comme « les
+deux portes par lesquelles il écrivait DANS la paie ». C'était **faux comme
+raisonnement** : la clause 226 et le Wortlaut 222 l'y mettent par ordre nommé. Les
+deux sont rendus. Le barrage Lohn ne repose donc **que** sur ce qui était déjà fermé,
+et pas sur un retrait que j'aurais ajouté.
 
 **UNE RÉSERVE NOMMÉE, ET LAISSÉE EN PLACE :** le Teamleiter garde la vue `finanzen`
 (et le socle `STATS_BASE`, la Rentabilität, le Wirtschafts-Cockpit). Ce **n'est pas**
@@ -241,3 +280,155 @@ lecture ni écriture · ⑷ la case TEAMLEITER sort du grisé · ⑸ garde-fou :
 des quatorze autres profils, **écrite à la main** et non lue d'un fichier généré — un
 garde-fou qui se régénère suivrait la faute qu'il doit attraper.
 
+## LES CONSÉQUENCES RAPPORTÉES — pas choisies, et à toi de trancher
+
+Deux droits tombent **par ricochet**, parce qu'ils sont *dérivés* des six domaines
+retirés plutôt que posés en propre. Je ne les ai ni cachés ni « réparés » en
+inventant un droit : je les nomme.
+
+**①  LE FIL DE CHANTIER de la Disposition se ferme pour lui.**
+`darfDispoChatSchreiben` (modules/chat/logic.js **l.417-423**) n'a pas de domaine à
+lui : il déduit le droit de `DISPO_CHAT_BEREICHE = ["plan", "material"]` — **les deux
+que ton ordre retire**. C'est la dette que `roles.js` nomme lui-même l.1547-1555 : la
+clé `chat` reste libre « pour le jour où Wilfrid tranchera le fil de chantier », et la
+créer ici ouvrirait ce fil **aux quinze profils** sans que personne l'ait décidé.
+**Il n'est pas rendu muet** : le Sakra-Kanal, les Nachrichten, le Postfach
+d'Abteilung et le Schwarzes Brett lui restent tous. Et l'Administrateur le lui rend
+d'un clic, par le volet ③, en recochant `plan` ou `material`.
+
+**②  LE POINT DE CONTRÔLE d'une Akte.** `aktenRepository.punktGeprueft`
+(modules/projekte/repository.js **l.205**) exige le domaine `projekte` : il ne coche
+donc plus un point du Kontrollbogen. À noter parce que c'est **voisin** de ce qu'il
+garde par ordre nommé (`qm_freigabe`, les trois domaines des Nichtkonformitäten) :
+si tu veux lui laisser ce geste, il tient en un mot — mais il tient par un domaine
+dont `projekte` est aujourd'hui le gardien, pas par le sien.
+
+## CE QUI N'A PAS ÉTÉ TOUCHÉ, ET QUI AURAIT PU L'ÊTRE
+
+* **`DISPO_ALLOW`** — pas une vue retirée, pas une ajoutée. C'est l'invariant de
+  l'ordre (« il doit **juste voir** »), épinglé vue par vue au banc ⑵.
+* **`DARF_RECHTE_AENDERN`** — le Teamleiter garde le droit de **régler** les droits :
+  ton Wortlaut le lui donne mot pour mot (« peut être changée par l'administrateur,
+  le geschaeftsfuehrer ou **le chef d'équipe** »). Ce n'est pas un Bereich.
+* **`torwache.js` l.68-93** — intouché, `git diff` vide.
+* **L'écran de la matrice** (App.jsx) — intouché : la case s'ouvre d'elle-même.
+* **Les registres générés** (`WORTLAUT-ABDECKUNG.md`, `WELT-DUMP.json`,
+  `k3-datencenter-messung.json`, `flex-zeilen.json`) — rejouer la suite les réécrit
+  (horodatages, comptes recalculés). Ils sont **rendus à leur état du socle** : ces
+  registres se régénèrent par leurs outils, au train, et un lot ne les commite pas.
+
+## LES REGISTRES QUI, EUX, DEVAIENT SUIVRE — régénérés PAR LEURS OUTILS
+
+Deux registres du LAUF-4 sont **fonction de la matrice des droits** : les régénérer
+n'est pas un artefact fabriqué, c'est la seule façon correcte de les tenir.
+
+| Registre | Outil | Pourquoi il bouge |
+|---|---|---|
+| `drehbuch/<jour>.kontrolle.json` (7 fichiers) | `node scripts/v10/lauf4/kontrollen.mjs` | Le générateur choisit le **mauvais acteur** d'un essai comme « un profil RÉEL sans le droit » et le **droit retiré** comme « un droit à un profil qui l'avait » (clause ⑤ du banc `kontrollen`). Le Teamleiter n'étant plus `unentziehbar`, il devient une cible valide : `…\|rechte-entzug\|berichte_lesen\|qm#kontrolle` → `…\|teamleiter#kontrolle`. **0 faute de schéma**, 3 234 gestes sur 16 jours. |
+| `LIENS-PLAN.json` | `node scripts/v10/lauf4/liens.mjs --plan` | La table de jeu compte les liens ouverts par les gestes du Drehbuch ; le Drehbuch ayant changé, le banc `liens` ⑨ exige sa reprise — et **nomme lui-même la commande**. 2 146 liens ouverts par 5 440 des 7 345 gestes. |
+
+Aucun des deux n'a été édité à la main — c'est précisément ce que la clause ① du banc
+`kontrollen` interdit (« personne ne les retouche à la main »).
+
+## LA SUITE ENTIÈRE — codes nus avant / après
+
+Le rouge de ce conteneur n'est **pas** celui du socle annoncé (« 0 rouge, 37 972
+verts ») : une famille de bancs d'écran y tombe pour une raison **étrangère à ce
+lot**. Il fallait donc mesurer les deux côtés, et c'est fait.
+
+| | Arbre | Code nu | Résultat |
+|---|---|---|---|
+| **AVANT** | `71d168f34` (socle, worktree) | **1** | 78 rouges / 37 894 verts · **20 fichiers rouges** |
+| **APRÈS** | cette branche | *(ci-dessous)* | |
+
+**LES 20 FICHIERS ROUGES DU SOCLE, ET PAS UN BANC DE DROITS PARMI EUX :** les seize
+`lauf4/harmonie-*`, `lauf4/imports-pass`, `lauf4/liens`, `lauf4/compteurs-neufs`,
+`lauf4/modelle-im-journal`, `v10.oeil-sol-propre-port-libre`.
+
+**ET LA PREUVE QUE CE LOT N'Y EST POUR RIEN**, faite dans le MÊME arbre (même `dist/`,
+même conteneur) en remettant **le seul `roles.js` du socle** et en rejouant les
+suspects :
+
+```
+$ git checkout 71d168f34 -- src/lib/roles.js && npx vitest run src/__tests__/lauf4/harmonie-*.test.js \
+    src/__tests__/lauf4/imports-pass.test.js src/__tests__/lauf4/kontrollen.test.js src/__tests__/lauf4/liens.test.js
+  harmonie-instrument          20 tests | 6 failed      ← rouge AVEC le roles.js du socle
+  harmonie-kontur              12 tests | 6 failed      ← rouge AVEC le roles.js du socle
+  harmonie-sombre-illisibles    7 tests | 5 failed      ← rouge AVEC le roles.js du socle
+  harmonie-sombre-statut        8 tests | 6 failed      ← rouge AVEC le roles.js du socle
+  harmonie-coque-menu           8 tests | 5 failed      ← rouge AVEC le roles.js du socle
+  imports-pass                  5 tests | 1 failed      ← rouge AVEC le roles.js du socle
+  kontrollen                                 VERT       ← c'est MOI qui l'ai rougi → régénéré (ci-dessus)
+  liens                                      VERT       ← c'est MOI qui l'ai rougi → régénéré (ci-dessus)
+```
+
+Ces six fichiers sont donc **rouges avant moi** ; aucun ne lit `roles.js` ni un seul
+symbole de droits (`grep` à zéro sur `SCHREIB_BEREICHE`, `unentziehbar`,
+`darfSchreiben`, `DISPO_*`). Les deux que ce lot a bien rougis sont nommés, et
+**régénérés par leurs outils**, pas à la main.
+
+## LES CLAUSES REMPLACÉES 1:1 — et leur chronologie
+
+**22 clauses** dans **19 bancs** de la maison épinglaient précisément l'ancien droit
+du Teamleiter. Chacune porte, **à côté de la ligne changée**, la citation de ton
+ordre du 24.10. Elles tombent toutes dans **deux familles**, et pas une n'est hors
+des deux :
+
+**Ⓐ Q9 RESSERRÉE** — la clause attendait `unentziehbar(...) === [master, chefin,
+teamleiter]` (11 clauses) :
+`r06-die-matrix` · `bau7-die-matrix-gewinnt-zwei-bereiche` · `dateien r21` (×2) ·
+`dokumentation-logik` · `koordination-berichte-eingang` ·
+`be-2409-der-teamleiter-fordert-den-ln-an` · `v10.be-recettes-310` ·
+`s31-recht-entzogen` · `rezepte-dokumentation` · `s83` (×2).
+
+**Ⓑ LES SIX LISTES** — la clause récitait `plan` / `material` / `nachtrag` avec le
+Teamleiter dedans (11 clauses) :
+`r06` · `bau7` (×2) · `bauB-lohn-bereiche` (×3) · `audit.kommunikation` ·
+`sollist.familie01` · `sollist.familie02` · `bauB-material-monatsschloss` ·
+`r08-rechte-leben` · `r11-a13-die-spur` · `s83` (×3) · `uebersicht-ecrit-sans-garde`.
+
+**AUCUN BANC N'A ÉTÉ AFFAIBLI POUR PASSER**, et c'est le point sur lequel la
+vérificatrice doit pouvoir me prendre :
+
+* là où une clause mesurait un **droit qui tombe**, elle mesure maintenant le
+  **refus** — pas un `expect` supprimé, un `expect` retourné (`darfSchreiben(...)`
+  passe de `true` à `false`, et le profil retiré **entre dans la boucle des refusés**
+  de la même clause) ;
+* là où elle mesurait **autre chose** et se servait du Teamleiter comme simple
+  acteur (`sim5-a14` « décocher n'efface ni qui avait coché ni quand »), son second
+  acteur devient un **porteur du domaine** et le refus du Teamleiter est mesuré
+  **juste à côté**, dans la même clause ;
+* trois bancs ont été laissés **tels quels et rouges** jusqu'à ce qu'ils me donnent
+  raison contre moi — ce sont les trois de ① A bis.
+
+**LA CHRONOLOGIE, ET SA LIMITE — dite franchement.** `git log -S` sur ce clone
+**bute sur `918ff9c6`** (« Train 4 · lot 1 », 23.10.2026) pour chacune des clauses :
+
+```
+$ git log --oneline -S 'DARF_RECHTE_AENDERN = ["master", "chefin", "teamleiter"]' -- src/lib/roles.js
+918ff9c6 Train 4 · lot 1 : O4 (2f78c3610) fondu — OPT-02 c288afcba non relu, laissé hors train
+$ git log --oneline | wc -l
+329
+$ git cat-file -t bb017ec2c      # le commit Q9 du 03.09, cité par roles.js l.1823
+fatal: Not a valid object name bb017ec2c
+```
+
+Ce clone ne porte que **329 commits** : l'histoire a été **fondue** au train, et les
+commits d'origine que `roles.js` cite par leur hash (dont `bb017ec2c`, le commit qui
+POSE Q9 le 03.09) **ne sont plus atteignables ici**. Je ne fabrique donc pas une
+chronologie que je ne peux pas produire. La provenance datée de chaque clause est
+**dans `roles.js` lui-même**, qui la consigne à la ligne — et c'est elle que je cite
+dans le tableau ① B, numéro de ligne par numéro de ligne :
+Q9 → l.1820-1842 ; la règle de construction du 17.09 → l.1510-1517 ; la clause 226 →
+l.1110-1136 ; le Wortlaut 270 ④ → l.1595-1597 et l.1627-1630 ; le droit étroit du
+24.09 → l.1161-1206 ; l'ordre du 05.09 sur les Berichte → l.1440-1467 ; le 19.07 sur
+le plan et le Material → l.914-929.
+
+## CE QUE LA VÉRIFICATRICE PEUT REJOUER EN TROIS COMMANDES
+
+```
+$ wc -l src/lib/roles.js                              # 1901, invariant
+$ git diff --numstat 71d168f34 -- src/lib/roles.js    # 11  11  (n = m, aucune insertion)
+$ git diff 71d168f34 -- src/lib/torwache.js           # vide : l.68-93 intouchées
+$ npx vitest run src/__tests__/sim5-teamleiter-nur-lesen.test.js   # code nu 0, 30/30
+```
