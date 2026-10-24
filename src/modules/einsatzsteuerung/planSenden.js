@@ -37,6 +37,66 @@ import { wKey } from "../bestaetigung/logic.js";
 export const planSendenEinsaetze = (week) =>
   week ? weekEinsaetze(week).filter(geplanteSchicht) : [];
 
+// ------------------------------------------------------------
+//  24.10.2026, quatrième ordre de Wilfrid sur le même geste, mot pour mot :
+//  « Comment se fait-il qu'un collaborateur peut déjà voir dans son
+//  application son plan de travail alors que l'Einsatzleiter n'a pas encore
+//  cliqué sur Plan senden ? C'est pas possible. La confirmation, la
+//  notification et même le fait que la Schicht apparaisse dans le compte du
+//  Mitarbeiter : il faut d'abord qu'on appuie sur Plan senden. »
+//
+//  LA RÈGLE, en une phrase : une semaine À VENIR n'existe pour un
+//  Mitarbeiter qu'une fois le plan ENVOYÉ à lui (`state:wa`, la même
+//  autorité que l'horloge des Bestätigungen). Une semaine COMMENCÉE reste
+//  visible même sans envoi : cacher lundi matin la Schicht d'un homme déjà
+//  en route serait l'urgence du 14.10 (« keine Schicht ») refaite exprès.
+// ------------------------------------------------------------
+export function schichtFreigegeben({ tag, monday, name, waState, heute }) {
+  const h = heute || new Date().toISOString().slice(0, 10);
+  if (!monday || String(monday).slice(0, 10) <= h) return true;   //  semaine commencée
+  return !!(waState || {})[wKey(tag, name)];
+}
+
+/**
+ *  La COPIE du monde que le portail du Mitarbeiter reçoit : dans chaque
+ *  semaine à venir qui ne lui a pas été envoyée, SES cases disparaissent
+ *  (gemeldet, abgerechnet, fonctions) — pour lui la semaine est vide, donc
+ *  ni plan de travail, ni Bestätigung, ni réveil .ics, ni fil de chat de
+ *  Schicht : toutes ses vues dérivent de ces cases. Le reste du monde
+ *  (autres semaines, autres données) passe tel quel, même référence.
+ */
+export function weltFuerMa(data, name, waState, heute) {
+  if (!data || !Array.isArray(data.weeks) || !name) return data;
+  const k = namensSchluessel(name);
+  let geaendert = false;
+  const weeks = data.weeks.map((w) => {
+    if (!w || schichtFreigegeben({ tag: w.tag, monday: w.monday, name, waState, heute })) return w;
+    let wGeaendert = false;
+    const blocks = (w.blocks || []).map((b) => {
+      if (!b) return b;
+      let bGeaendert = false;
+      const pers = (b.pers || []).map((p) => {
+        if (!p) return p;
+        const perDay = (p.perDay || []).map((z) => {
+          if (!z) return z;
+          const er = namensSchluessel(z.gemeldet || "") === k || namensSchluessel(z.abgerechnet || "") === k;
+          if (!er) return z;
+          bGeaendert = true;
+          return {};   //  sa case n'existe pas encore pour lui
+        });
+        return bGeaendert ? { ...p, perDay } : p;
+      });
+      if (!bGeaendert) return b;
+      wGeaendert = true;
+      return { ...b, pers };
+    });
+    if (!wGeaendert) return w;
+    geaendert = true;
+    return { ...w, blocks };
+  });
+  return geaendert ? { ...data, weeks } : data;
+}
+
 /**
  *  24.10.2026, deuxième ordre de Wilfrid sur le même bouton : « si un
  *  mitarbeiter a déjà reçu le planning, ça ne doit plus envoyer à ce

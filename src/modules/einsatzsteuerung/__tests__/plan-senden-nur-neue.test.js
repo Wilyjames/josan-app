@@ -12,7 +12,7 @@
 //  observe QUI partirait, sans rien envoyer (elle répond non).
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { planSendenLage, planAnAlleSenden } from "../planSenden.js";
+import { planSendenLage, planAnAlleSenden, schichtFreigegeben, weltFuerMa } from "../planSenden.js";
 import { wKey } from "../../bestaetigung/logic.js";
 
 const WEEK = { tag: "26.10-01.11.26", monday: "2026-10-26", blocks: [] };
@@ -51,6 +51,42 @@ describe("la Lage : le chiffre dit qui n'a pas encore reçu", () => {
       nurNeue: true, waState: alle, bestaetigen: () => { gefragt += 1; return true; } });
     expect(r).toBe(false);
     expect(gefragt).toBe(0);
+  });
+});
+
+describe("tout commence par Plan senden : la semaine à venir n'existe pas pour le Mitarbeiter", () => {
+  //  24.10, quatrième ordre : « Comment se fait-il qu'un collaborateur peut
+  //  déjà voir dans son application son plan de travail alors que
+  //  l'Einsatzleiter n'a pas encore cliqué sur Plan senden ? » — la Schicht,
+  //  la Bestätigung, la cloche : rien avant l'envoi. Une semaine COMMENCÉE
+  //  reste visible (l'urgence du 14.10 ne se refait pas exprès).
+  const HEUTE = "2026-10-24";
+  const ZUKUNFT = { tag: "26.10-01.11.26", monday: "2026-10-26", blocks: [{
+    titles: ["Lohr Am Main"], days: [{ sid: "s1" }],
+    pers: [{ perDay: [{ gemeldet: "Anna Muster", maId: "ma-anna", funktion: "BE" }] },
+      { perDay: [{ gemeldet: "Bernd Beispiel", maId: "ma-bernd" }] }],
+  }] };
+  const WELT = { stammdaten: STAMM, weeks: [ZUKUNFT] };
+
+  it("la règle : future non envoyée = non ; envoyée = oui ; commencée = toujours oui", () => {
+    expect(schichtFreigegeben({ tag: ZUKUNFT.tag, monday: ZUKUNFT.monday, name: "Anna Muster", waState: {}, heute: HEUTE })).toBe(false);
+    expect(schichtFreigegeben({ tag: ZUKUNFT.tag, monday: ZUKUNFT.monday, name: "Anna Muster",
+      waState: { [wKey(ZUKUNFT.tag, "Anna Muster")]: "x" }, heute: HEUTE })).toBe(true);
+    expect(schichtFreigegeben({ tag: "19.10-25.10.26", monday: "2026-10-19", name: "Anna Muster", waState: {}, heute: HEUTE })).toBe(true);
+  });
+
+  it("le monde du Mitarbeiter : SES cases disparaissent, celles des autres restent", () => {
+    const w = weltFuerMa(WELT, "Anna Muster", {}, HEUTE);
+    expect(w.weeks[0].blocks[0].pers[0].perDay[0]).toEqual({});
+    expect(w.weeks[0].blocks[0].pers[1].perDay[0].gemeldet).toBe("Bernd Beispiel");
+    //  envoyé → tout revient, et le monde repasse TEL QUEL (même référence)
+    const gesendet = { [wKey(ZUKUNFT.tag, "Anna Muster")]: "x" };
+    expect(weltFuerMa(WELT, "Anna Muster", gesendet, HEUTE)).toBe(WELT);
+  });
+
+  it("une semaine commencée n'est jamais cachée, même sans envoi", () => {
+    const laufend = { ...WELT, weeks: [{ ...ZUKUNFT, tag: "19.10-25.10.26", monday: "2026-10-19" }] };
+    expect(weltFuerMa(laufend, "Anna Muster", {}, HEUTE)).toBe(laufend);
   });
 });
 
