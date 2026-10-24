@@ -20332,7 +20332,7 @@
    ]
   },
   {
-   "id": "2026-11-29|master|rechte-entzug|berichte_lesen|teamleiter#kontrolle",
+   "id": "2026-11-29|master|rechte-entzug|berichte_lesen|qm#kontrolle",
    "tag": "2026-11-29",
    "uhr": "2026-11-29T19:32",
    "akteur": {
@@ -20345,9 +20345,9 @@
    "torOrt": null,
    "eingabe": {
     "bereich": "berichte_lesen",
-    "rolle": "teamleiter",
+    "rolle": "qm",
     "an": false,
-    "zelle": "schreibrecht.berichte_lesen.teamleiter",
+    "zelle": "schreibrecht.berichte_lesen.qm",
     "vorher": "checked"
    },
    "erwartet": {
@@ -20355,7 +20355,7 @@
    },
    "lesen": [
     {
-     "profil": "teamleiter",
+     "profil": "qm",
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "Schreibrecht entzogen"
@@ -20372,7 +20372,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master retire le droit « Berichte lesen » à Marco Lenz pendant que son écran est ouvert",
+   "text": "Le Master retire le droit « Berichte lesen » à Qualitätsmanagement pendant que son écran est ouvert",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -20382,12 +20382,12 @@
    }
   },
   {
-   "id": "2026-11-29|teamleiter|recht-entzogen|koordinationRepository.berichtAlsGelesen#kontrolle",
+   "id": "2026-11-29|qm|recht-entzogen|koordinationRepository.berichtAlsGelesen#kontrolle",
    "tag": "2026-11-29",
    "uhr": "2026-11-29T19:33",
    "akteur": {
-    "profil": "teamleiter",
-    "konto": "p-rolle-teamleiter"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtAlsGelesen (src/modules/koordination/repository.js:1942)",
@@ -20395,8 +20395,8 @@
    "torOrt": "src/modules/koordination/repository.js:1942",
    "eingabe": {
     "id": "vt2609-bericht-einsatzleiter-01",
-    "akteur": "Marco Lenz",
-    "rolle": "teamleiter",
+    "akteur": "Qualitätsmanagement",
+    "rolle": "qm",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -20408,12 +20408,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Berichte lesen“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Berichte lesen“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "teamleiter",
+     "profil": "qm",
      "schirm": "koord",
      "anker": "bericht-leser",
      "ort": "Koordination › Berichte der Abteilungen › Bericht lesen"
@@ -20430,9 +20430,9 @@
      "zeile": "src/modules/koordination/repository.js:1971",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Berichte lesen“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Berichte lesen“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "teamleiter",
+     "halter": "qm",
      "bereich": "berichte_lesen"
     }
    ],
@@ -20446,7 +20446,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.berichtAlsGelesen : refus",
+   "text": "Qualitätsmanagement, droit retiré dans la même session, tente koordinationRepository.berichtAlsGelesen : refus",
    "rezept": {
     "schirm": "koord",
     "anker": [
@@ -20459,7 +20459,7 @@
     "BE|gf|chefin-bericht-lesen"
    ],
    "nach": [
-    "2026-11-29|master|rechte-entzug|berichte_lesen|teamleiter#kontrolle"
+    "2026-11-29|master|rechte-entzug|berichte_lesen|qm#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -20468,12 +20468,12 @@
    }
   },
   {
-   "id": "2026-11-29|teamleiter|recht-entzogen|koordinationRepository.berichtAnlageNachreichen#kontrolle",
+   "id": "2026-11-29|qm|recht-entzogen|koordinationRepository.berichtAnlageNachreichen#kontrolle",
    "tag": "2026-11-29",
    "uhr": "2026-11-29T19:33",
    "akteur": {
-    "profil": "teamleiter",
-    "konto": "p-rolle-teamleiter"
+    "profil": "qm",
+    "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#koordinationRepository.berichtAnlageNachreichen (src/modules/koordination/repository.js:1943)",
@@ -20487,8 +20487,8 @@
      "size": 248000,
      "type": "application/pdf"
     },
-    "akteur": "Marco Lenz",
-    "rolle": "teamleiter",
+    "akteur": "Qualitätsmanagement",
+    "rolle": "qm",
     "basis": {
      "art": "rest",
      "tabelle": "app_state",
@@ -20500,12 +20500,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Berichte lesen“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Berichte lesen“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "teamleiter",
+     "profil": "qm",
      "schirm": "koord",
      "anker": "bericht-leser-anlage-senden",
      "ort": "Koordination › Bericht-Leser › Anhang nachreichen"
@@ -20522,9 +20522,9 @@
      "zeile": "src/modules/koordination/repository.js:1971",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Berichte lesen“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Berichte lesen“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "teamleiter",
+     "halter": "qm",
      "bereich": "berichte_lesen"
     }
    ],
@@ -20538,7 +20538,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Marco Lenz, droit retiré dans la même session, tente koordinationRepository.berichtAnlageNachreichen : refus",
+   "text": "Qualitätsmanagement, droit retiré dans la même session, tente koordinationRepository.berichtAnlageNachreichen : refus",
    "rezept": {
     "schirm": "koord",
     "anker": [
@@ -20550,7 +20550,7 @@
     "U|bericht-leser|bl-r2"
    ],
    "nach": [
-    "2026-11-29|master|rechte-entzug|berichte_lesen|teamleiter#kontrolle"
+    "2026-11-29|master|rechte-entzug|berichte_lesen|qm#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -20559,7 +20559,7 @@
    }
   },
   {
-   "id": "2026-11-29|master|rechte-rueckgabe|berichte_lesen|teamleiter#kontrolle",
+   "id": "2026-11-29|master|rechte-rueckgabe|berichte_lesen|qm#kontrolle",
    "tag": "2026-11-29",
    "uhr": "2026-11-29T19:34",
    "akteur": {
@@ -20572,9 +20572,9 @@
    "torOrt": null,
    "eingabe": {
     "bereich": "berichte_lesen",
-    "rolle": "teamleiter",
+    "rolle": "qm",
     "an": true,
-    "zelle": "schreibrecht.berichte_lesen.teamleiter",
+    "zelle": "schreibrecht.berichte_lesen.qm",
     "vorher": "unchecked"
    },
    "erwartet": {
@@ -20582,7 +20582,7 @@
    },
    "lesen": [
     {
-     "profil": "teamleiter",
+     "profil": "qm",
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "Schreibrecht erhalten"
@@ -20599,7 +20599,7 @@
    "ecran": {
     "spielbar": true
    },
-   "text": "Le Master rend le droit « Berichte lesen » à Marco Lenz",
+   "text": "Le Master rend le droit « Berichte lesen » à Qualitätsmanagement",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -20608,8 +20608,8 @@
     "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "nach": [
-    "2026-11-29|teamleiter|recht-entzogen|koordinationRepository.berichtAlsGelesen#kontrolle",
-    "2026-11-29|teamleiter|recht-entzogen|koordinationRepository.berichtAnlageNachreichen#kontrolle"
+    "2026-11-29|qm|recht-entzogen|koordinationRepository.berichtAlsGelesen#kontrolle",
+    "2026-11-29|qm|recht-entzogen|koordinationRepository.berichtAnlageNachreichen#kontrolle"
    ]
   },
   {

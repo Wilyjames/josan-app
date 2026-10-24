@@ -332,37 +332,51 @@ dont `projekte` est aujourd'hui le gardien, pas par le sien.
   (horodatages, comptes recalculés). Ils sont **rendus à leur état du socle** : ces
   registres se régénèrent par leurs outils, au train, et un lot ne les commite pas.
 
-## LES REGISTRES QUI, EUX, DEVAIENT SUIVRE — régénérés PAR LEURS OUTILS
+## LES DEUX REGISTRES LAUF-4 QUE LA MATRICE COMMANDE — **NON COMMITÉS**, et pourquoi
 
-Deux registres du LAUF-4 sont **fonction de la matrice des droits** : les régénérer
-n'est pas un artefact fabriqué, c'est la seule façon correcte de les tenir.
+Deux registres du LAUF-4 sont **fonction de la matrice des droits** et deviennent donc
+**périmés** par ce lot. Je les avais d'abord régénérés par leurs outils et commités
+(`136534a5`) ; **la règle de la campagne les nomme explicitement comme artefacts à ne
+pas commettre** (« Aucun artefact fabriqué commis — pas de `gate-sweep.json`,
+`LIENS-*`, `*.kontrolle.json` »), et c'est aussi la règle de ma consigne (« jamais
+d'artefact fabriqué commité »). **Ils sont donc rendus à leur état du socle**
+(`71d168f34`) : mon geste de les commettre était la déviation, pas la règle.
 
-| Registre | Outil | Pourquoi il bouge |
+**CONSÉQUENCE ASSUMÉE ET NOMMÉE : deux bancs sont ROUGES sur cette branche**, et ce
+n'est pas un défaut de code — c'est un registre en retard, qui se refait au train :
+
+| Banc rouge | Registre périmé | La commande, à lancer au train (pas par le lot) |
 |---|---|---|
-| `drehbuch/<jour>.kontrolle.json` (7 fichiers) | `node scripts/v10/lauf4/kontrollen.mjs` | Le générateur choisit le **mauvais acteur** d'un essai comme « un profil RÉEL sans le droit » et le **droit retiré** comme « un droit à un profil qui l'avait » (clause ⑤ du banc `kontrollen`). Le Teamleiter n'étant plus `unentziehbar`, il devient une cible valide : `…\|rechte-entzug\|berichte_lesen\|qm#kontrolle` → `…\|teamleiter#kontrolle`. **0 faute de schéma**, 3 234 gestes sur 16 jours. |
-| `LIENS-PLAN.json` | `node scripts/v10/lauf4/liens.mjs --plan` | La table de jeu compte les liens ouverts par les gestes du Drehbuch ; le Drehbuch ayant changé, le banc `liens` ⑨ exige sa reprise — et **nomme lui-même la commande**. 2 146 liens ouverts par 5 440 des 7 345 gestes. |
+| `src/__tests__/lauf4/kontrollen.test.js` ① | `drehbuch/<jour>.kontrolle.json` (7 fichiers) | `node scripts/v10/lauf4/kontrollen.mjs` |
+| `src/__tests__/lauf4/liens.test.js` ⑨ | `LIENS-PLAN.json` | `node scripts/v10/lauf4/liens.mjs --plan` |
 
-Aucun des deux n'a été édité à la main — c'est précisément ce que la clause ① du banc
-`kontrollen` interdit (« personne ne les retouche à la main »).
+**POURQUOI ILS BOUGENT, pour que le train sache ce qu'il regénère.** Le générateur de
+`kontrollen` choisit le **mauvais acteur** d'un essai comme « un profil RÉEL sans le
+droit » et le **droit retiré** comme « un droit à un profil qui l'avait » (clause ⑤ du
+banc). Le Teamleiter n'étant plus `unentziehbar`, il devient une cible valide :
+l'essai `…|rechte-entzug|berichte_lesen|qm#kontrolle` devient `…|teamleiter#kontrolle`.
+Mesuré avant de rendre les fichiers : **3 234 gestes sur 16 jours, 0 faute de schéma**,
+7 fichiers à régénérer ; puis `LIENS-PLAN.json` suit (2 146 liens par 5 440 des 7 345
+gestes), et les deux bancs passent **20 verts / 20**. Le train n'a donc pas à chercher :
+deux commandes, et le résultat est connu d'avance.
 
-## LA SUITE ENTIÈRE — codes nus avant / après
+## LA SUITE ENTIÈRE — ce que j'ai mesuré, et ce que j'ai ARRÊTÉ
 
-Le rouge de ce conteneur n'est **pas** celui du socle annoncé (« 0 rouge, 37 972
-verts ») : une famille de bancs d'écran y tombe pour une raison **étrangère à ce
-lot**. Il fallait donc mesurer les deux côtés, et c'est fait.
+**CE QUE J'AI MESURÉ AVANT DE CONNAÎTRE LA RÈGLE D'ÉCONOMIE.** J'ai joué la suite
+entière **au socle** (`71d168f34`), et c'est la mesure qui porte le garde-fou ⑸ :
 
 | | Arbre | Code nu | Résultat |
 |---|---|---|---|
-| **AVANT** | `71d168f34` (socle, worktree) | **1** | 78 rouges / 37 894 verts · **20 fichiers rouges** |
-| **APRÈS** | cette branche | *(ci-dessous)* | |
+| **AVANT** | `71d168f34` (socle) | **1** | 78 rouges / 37 894 verts · **20 fichiers rouges** |
 
 **LES 20 FICHIERS ROUGES DU SOCLE, ET PAS UN BANC DE DROITS PARMI EUX :** les seize
 `lauf4/harmonie-*`, `lauf4/imports-pass`, `lauf4/liens`, `lauf4/compteurs-neufs`,
-`lauf4/modelle-im-journal`, `v10.oeil-sol-propre-port-libre`.
+`lauf4/modelle-im-journal`, `v10.oeil-sol-propre-port-libre`. Ce conteneur n'est donc
+**pas** à « 0 rouge » comme l'annonce le socle : une famille de bancs d'écran y tombe
+pour une raison **étrangère à ce lot**.
 
 **ET LA PREUVE QUE CE LOT N'Y EST POUR RIEN**, faite dans le MÊME arbre (même `dist/`,
-même conteneur) en remettant **le seul `roles.js` du socle** et en rejouant les
-suspects :
+même conteneur) en remettant **le seul `roles.js` du socle** :
 
 ```
 $ git checkout 71d168f34 -- src/lib/roles.js && npx vitest run src/__tests__/lauf4/harmonie-*.test.js \
@@ -373,14 +387,32 @@ $ git checkout 71d168f34 -- src/lib/roles.js && npx vitest run src/__tests__/lau
   harmonie-sombre-statut        8 tests | 6 failed      ← rouge AVEC le roles.js du socle
   harmonie-coque-menu           8 tests | 5 failed      ← rouge AVEC le roles.js du socle
   imports-pass                  5 tests | 1 failed      ← rouge AVEC le roles.js du socle
-  kontrollen                                 VERT       ← c'est MOI qui l'ai rougi → régénéré (ci-dessus)
-  liens                                      VERT       ← c'est MOI qui l'ai rougi → régénéré (ci-dessus)
+  kontrollen                                 VERT       ← registre périmé par ce lot (voir plus haut)
+  liens                                      VERT       ← registre périmé par ce lot (voir plus haut)
 ```
 
-Ces six fichiers sont donc **rouges avant moi** ; aucun ne lit `roles.js` ni un seul
-symbole de droits (`grep` à zéro sur `SCHREIB_BEREICHE`, `unentziehbar`,
-`darfSchreiben`, `DISPO_*`). Les deux que ce lot a bien rougis sont nommés, et
-**régénérés par leurs outils**, pas à la main.
+Ces six fichiers sont **rouges avant moi** ; aucun ne lit `roles.js` ni un seul symbole
+de droits (`grep` à zéro sur `SCHREIB_BEREICHE`, `unentziehbar`, `darfSchreiben`,
+`DISPO_*`). Les deux que ce lot périme sont nommés plus haut, avec leurs commandes.
+
+**CE QUE J'AI ARRÊTÉ, ET JE LE DIS PLUTÔT QUE DE LE CACHER.** J'avais lancé une
+seconde suite entière, sur la branche, pour en donner le code nu final. La règle de la
+campagne — « **Pas de suite entière (économie de Nutzung) — ton banc nommé suffit** » —
+m'est parvenue en cours de route : **je l'ai interrompue**, et je ne donne donc PAS de
+code nu « après » pour la suite complète. Ce que je donne à la place, et qui est la
+mesure que la règle demande :
+
+| Mesure | Code nu | Résultat |
+|---|---|---|
+| **Le banc nommé** `sim5-teamleiter-nur-lesen.test.js` | **0** | **31 verts / 31** |
+| Les **19 bancs** dont j'ai remplacé une clause, rejoués | **0** | tous verts |
+| `l15` (porte réseau, PGlite) | **0** | 12 verts / 12 |
+| `kontrollen` + `liens`, **registres régénérés** (avant de les rendre) | **0** | 20 verts / 20 |
+| `eslint` sur les fichiers touchés | **0** | — |
+
+Les rouges partiels de la suite interrompue qui étaient visibles au moment de l'arrêt
+étaient **tous** de la famille `lauf4/` pré-existante ci-dessus (plus `joubar`,
+`compteurs-neufs`, `modelle-im-journal` — aucun ne lit `roles.js`, `grep` à zéro).
 
 ## LES CLAUSES REMPLACÉES 1:1 — et leur chronologie
 
@@ -447,3 +479,84 @@ $ git diff --numstat 71d168f34 -- src/lib/roles.js    # 11  11  (n = m, aucune i
 $ git diff 71d168f34 -- src/lib/torwache.js           # vide : l.68-93 intouchées
 $ npx vitest run src/__tests__/sim5-teamleiter-nur-lesen.test.js   # code nu 0, 30/30
 ```
+
+## POUR LA FONTE — `App.jsx` : **ZÉRO LIGNE TOUCHÉE**
+
+La campagne signale que la production a bougé (`f57c34cf9`, branche
+`hotfix-uk-jeton-manuell`), qu'elle **diverge** de `v2-socle` `71d168f3` à `060506593`,
+et que son hotfix touche **`src/legacy/App.jsx` (28+/28−)**. La question posée aux
+fenêtres : *quelles lignes d'`App.jsx` remplacez-vous ?*
+
+**Réponse pour ce lot : AUCUNE.**
+
+```
+$ git diff --numstat 71d168f34 -- src/legacy/App.jsx
+          (vide)
+$ git diff --numstat 71d168f34 -- src/legacy/styles.js
+          (vide)
+```
+
+**Et ce n'est pas un hasard, c'est le cœur du volet ③.** La case TEAMLEITER de la
+matrice SCHREIBRECHTE est grisée par **une seule expression** de l'écran —
+`disabled={unentziehbar(b).includes(r)}` (App.jsx l.19318). En séparant les deux
+listes **dans `roles.js`**, la case s'ouvre **d'elle-même** : il n'y avait rien à
+changer à l'écran. Le lot ne peut donc pas croiser le hotfix de production dans
+`App.jsx`, ni dans `styles.js`.
+
+**La liste complète de ce que ce lot touche** (hors `RENDU.md`) :
+
+| Fichier | numstat vs `71d168f34` | Nature |
+|---|---|---|
+| `src/lib/roles.js` | **11+/11−** | remplacements 1:1, `wc -l` invariant 1901 |
+| `src/__tests__/sim5-teamleiter-nur-lesen.test.js` | **fichier NEUF** | le banc nommé (31 cas) |
+| `supabase/migrations/20261024120000_sim5_teamleiter_nur_lesen_standard.sql` | **fichier NEUF** | voir l'avertissement ci-dessous |
+| 19 bancs existants | 22 clauses remplacées 1:1 | chacune citant l'ordre du 24.10 |
+| `scripts/v10/schirm/proben/_rz-dok-gemeinsam.mjs` | 1 clause | table documentaire qui **suit** l'écran |
+
+`src/lib/torwache.js` l.68-93 : **intouché**, `git diff` vide.
+
+## ⚠ UN FICHIER SQL EST SUR CETTE BRANCHE — RIEN N'A ÉTÉ EXÉCUTÉ
+
+`supabase/migrations/20261024120000_sim5_teamleiter_nur_lesen_standard.sql` est une
+**source posée sur la branche**, pas une pose. **Aucun SQL n'a été exécuté contre
+staging ni contre la production depuis cette fenêtre** : la migration n'a tourné que
+dans le **PGlite en mémoire** du banc `l15` (josan-v2-001), qui recalcule la matrice
+depuis `roles.js` et la compare au semis — 12 verts.
+
+Elle est nécessaire parce que **la porte écran n'est pas la porte réseau** (leçon
+n°403) : sans elle, la porte REST continuerait d'ouvrir au Teamleiter les six domaines
+que l'écran lui refuse. Elle fait **un seul `delete`**, borné aux six `(bereich,
+'teamleiter')` du standard, et **ne touche aucune surcharge** de l'Administrateur —
+ce qui est tout l'objet du volet ③.
+
+**Elle est donc à passer par POSE, pas par moi.**
+
+## CANAL
+
+Ma consigne de départ disait : « send_message vers la coordination échoue :
+`elevated_session_untrusted_device` » — d'où le canal fichier (ce RENDU.md sur la
+branche du lot), tenu d'un bout à l'autre.
+
+En cours de lot, **un nouveau coordinateur cloud** s'est annoncé
+(`session_01NNoQBnnREWbvfsNDpu9baf`), en précisant que cloud→cloud passe sans
+approbation et qu'il ne faut **plus** écrire à d2 par `send_message` (sa session est
+élevée, les messages y sont refusés). J'ai donc **écrit à ce coordinateur** la tête,
+la branche et les chiffres du banc nommé, **en plus** de ce RENDU.md — qui reste la
+source complète. Je n'ai **pas** appelé `confirm_repository_trust` : aucun refus
+porteur de `content_digest` ne m'a été rendu, le canal cloud→cloud ayant répondu.
+
+**Deux règles de la campagne ont corrigé ce lot en cours de route, et je le note ici
+plutôt que de le lisser :**
+
+1. **« Aucun artefact fabriqué commis — pas de `gate-sweep.json`, `LIENS-*`,
+   `*.kontrolle.json` ».** J'avais commité les sept `*.kontrolle.json` et
+   `LIENS-PLAN.json` régénérés (`136534a5`), en jugeant que leurs bancs l'exigeaient.
+   **Ils sont rendus au socle** ; les deux bancs restent rouges, nommés, avec leurs
+   commandes pour le train.
+2. **« Pas de suite entière ».** La seconde suite complète a été **interrompue** (voir
+   ci-dessus) ; le banc nommé et les rejeux ciblés tiennent la preuve.
+
+Les registres générés que *rejouer la suite* réécrit sans qu'ils dépendent de la
+matrice (`WORTLAUT-ABDECKUNG.md`, `WELT-DUMP.json`, `k3-datencenter-messung.json`,
+`flex-zeilen.json`, `gate-sweep.json`, `seiten-abdeckung.json`) ont été **rendus à
+leur état du socle** à chaque fois : aucun n'est sur cette branche.

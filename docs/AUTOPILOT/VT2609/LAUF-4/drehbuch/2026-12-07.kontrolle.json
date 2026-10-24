@@ -798,7 +798,7 @@
    ]
   },
   {
-   "id": "2026-12-07|master|rechte-entzug|nichtkonformitaet_abschluss|teamleiter#kontrolle",
+   "id": "2026-12-07|master|rechte-entzug|nichtkonformitaet_abschluss|gf#kontrolle",
    "tag": "2026-12-07",
    "uhr": "2026-12-07T18:08",
    "akteur": {
@@ -811,9 +811,9 @@
    "torOrt": null,
    "eingabe": {
     "bereich": "nichtkonformitaet_abschluss",
-    "rolle": "teamleiter",
+    "rolle": "chefin",
     "an": false,
-    "zelle": "schreibrecht.nichtkonformitaet_abschluss.teamleiter",
+    "zelle": "schreibrecht.nichtkonformitaet_abschluss.chefin",
     "vorher": "checked"
    },
    "erwartet": {
@@ -821,7 +821,7 @@
    },
    "lesen": [
     {
-     "profil": "teamleiter",
+     "profil": "gf",
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "Schreibrecht entzogen"
@@ -836,9 +836,10 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1890, Q9)"
    },
-   "text": "Le Master retire le droit « Nichtkonformität abschließen » à Marco Lenz pendant que son écran est ouvert",
+   "text": "Le Master retire le droit « Nichtkonformität abschließen » à Bettina Rau pendant que son écran est ouvert",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -848,12 +849,12 @@
    }
   },
   {
-   "id": "2026-12-07|teamleiter|recht-entzogen|nichtkonformitaetenRepository.schliessen#kontrolle",
+   "id": "2026-12-07|gf|recht-entzogen|nichtkonformitaetenRepository.schliessen#kontrolle",
    "tag": "2026-12-07",
    "uhr": "2026-12-07T18:09",
    "akteur": {
-    "profil": "teamleiter",
-    "konto": "p-rolle-teamleiter"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.schliessen (src/lib/audit/nichtkonformitaeten.js:899)",
@@ -863,8 +864,8 @@
     "id": "NK-20261202-0001",
     "text": "Wirksamkeit bestätigt, Dossier wird geschlossen.",
     "von": null,
-    "drole": "teamleiter",
-    "akteur": "Marco Lenz",
+    "drole": "chefin",
+    "akteur": "Bettina Rau",
     "jetzt": null,
     "basis": {
      "art": "rest",
@@ -877,12 +878,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "teamleiter",
+     "profil": "gf",
      "schirm": "abweichungen",
      "anker": "nk.geste.schliessen",
      "ort": "Abweichungen & Maßnahmen"
@@ -899,9 +900,9 @@
      "zeile": "src/lib/audit/nichtkonformitaeten.js:1005",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "teamleiter",
+     "halter": "gf",
      "bereich": "nichtkonformitaet_abschluss"
     }
    ],
@@ -913,9 +914,10 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1890, Q9)"
    },
-   "text": "Marco Lenz, droit retiré dans la même session, tente nichtkonformitaetenRepository.schliessen : refus",
+   "text": "Bettina Rau, droit retiré dans la même session, tente nichtkonformitaetenRepository.schliessen : refus",
    "rezept": {
     "schirm": "abweichungen",
     "anker": [
@@ -924,7 +926,7 @@
     "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:478 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.schliessen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
-    "2026-12-07|master|rechte-entzug|nichtkonformitaet_abschluss|teamleiter#kontrolle"
+    "2026-12-07|master|rechte-entzug|nichtkonformitaet_abschluss|gf#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -933,12 +935,12 @@
    }
   },
   {
-   "id": "2026-12-07|teamleiter|recht-entzogen|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
+   "id": "2026-12-07|gf|recht-entzogen|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle",
    "tag": "2026-12-07",
    "uhr": "2026-12-07T18:10",
    "akteur": {
-    "profil": "teamleiter",
-    "konto": "p-rolle-teamleiter"
+    "profil": "gf",
+    "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
    "herkunft": "src/diagnose/gate-sweep.json#nichtkonformitaetenRepository.wiedereroeffnen (src/lib/audit/nichtkonformitaeten.js:917)",
@@ -948,8 +950,8 @@
     "id": "NK-20261202-0001",
     "grund": "LAUF 4, essai : Vorfall erneut aufgetreten, Dossier wird wieder geöffnet",
     "von": null,
-    "drole": "teamleiter",
-    "akteur": "Marco Lenz",
+    "drole": "chefin",
+    "akteur": "Bettina Rau",
     "jetzt": null,
     "basis": {
      "art": "rest",
@@ -962,12 +964,12 @@
    },
    "erwartet": {
     "ergebnis": "refus",
-    "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben",
+    "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben",
     "quelle": "src/lib/torwache.js:80"
    },
    "lesen": [
     {
-     "profil": "teamleiter",
+     "profil": "gf",
      "schirm": "abweichungen",
      "anker": "nk.geste.wiedereroeffnen",
      "ort": "Abweichungen & Maßnahmen"
@@ -984,9 +986,9 @@
      "zeile": "src/lib/audit/nichtkonformitaeten.js:1005",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
-     "motif": "Keine Berechtigung: Rolle „Teamleiter“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben",
+     "motif": "Keine Berechtigung: Rolle „Geschäftsführung“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben",
      "quelle": "src/lib/torwache.js:80",
-     "halter": "teamleiter",
+     "halter": "gf",
      "bereich": "nichtkonformitaet_abschluss"
     }
    ],
@@ -998,9 +1000,10 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1890, Q9)"
    },
-   "text": "Marco Lenz, droit retiré dans la même session, tente nichtkonformitaetenRepository.wiedereroeffnen : refus",
+   "text": "Bettina Rau, droit retiré dans la même session, tente nichtkonformitaetenRepository.wiedereroeffnen : refus",
    "rezept": {
     "schirm": "abweichungen",
     "anker": [
@@ -1009,7 +1012,7 @@
     "quelle": "ancre relevée dans le code : src/modules/audit/components/NkRegister.jsx:482 ; écran : table FAKTEN de scripts/v10/lauf4/kontrollen.mjs, fiche nichtkonformitaetenRepository.wiedereroeffnen : ansicht « abweichungen », chemin « Abweichungen & Maßnahmen »"
    },
    "nach": [
-    "2026-12-07|master|rechte-entzug|nichtkonformitaet_abschluss|teamleiter#kontrolle"
+    "2026-12-07|master|rechte-entzug|nichtkonformitaet_abschluss|gf#kontrolle"
    ],
    "kontrollParameter": {
     "LIVE RIGHT REMOVED": {
@@ -1018,7 +1021,7 @@
    }
   },
   {
-   "id": "2026-12-07|master|rechte-rueckgabe|nichtkonformitaet_abschluss|teamleiter#kontrolle",
+   "id": "2026-12-07|master|rechte-rueckgabe|nichtkonformitaet_abschluss|gf#kontrolle",
    "tag": "2026-12-07",
    "uhr": "2026-12-07T18:11",
    "akteur": {
@@ -1031,9 +1034,9 @@
    "torOrt": null,
    "eingabe": {
     "bereich": "nichtkonformitaet_abschluss",
-    "rolle": "teamleiter",
+    "rolle": "chefin",
     "an": true,
-    "zelle": "schreibrecht.nichtkonformitaet_abschluss.teamleiter",
+    "zelle": "schreibrecht.nichtkonformitaet_abschluss.chefin",
     "vorher": "unchecked"
    },
    "erwartet": {
@@ -1041,7 +1044,7 @@
    },
    "lesen": [
     {
-     "profil": "teamleiter",
+     "profil": "gf",
      "schirm": "glocke",
      "anker": "glocke",
      "wert": "Schreibrecht erhalten"
@@ -1056,9 +1059,10 @@
     "spielbar": true
    },
    "ecran": {
-    "spielbar": true
+    "spielbar": false,
+    "motif": "la Rechte-Matrix refuse de retirer ce droit (« Diese Profile behalten ihr Schreibrecht », src/lib/roles.js:1890, Q9)"
    },
-   "text": "Le Master rend le droit « Nichtkonformität abschließen » à Marco Lenz",
+   "text": "Le Master rend le droit « Nichtkonformität abschließen » à Bettina Rau",
    "rezept": {
     "schirm": "stamm",
     "ankerVorschlag": [
@@ -1067,8 +1071,8 @@
     "quelle": "fiche BE|master|master-schreibrecht-case de src/diagnose/seiten-abdeckung.json : écran Stammdaten, case par rôle et domaine ; ancre non trouvée dans le code : « master-schreibrecht-case » n'est dans aucun des relevés du code (attribut littéral data-anker/data-testid, littéral ou table gelée RENDUE dans l'expression de ces deux attributs, prop anker rendu dans le même fichier ou par le composant qui le reçoit, data-geste) ni tranché par docs/AUTOPILOT/VT2609/ANKER-RESOLUTION-LAUF3.json ; soit c'est le vocabulaire des fiches, soit l'ancre traverse une FONCTION avant d'atteindre la balise — une table lue par un helper, une ligne calculée ailleurs — ce que ce relevé ne suit pas"
    },
    "nach": [
-    "2026-12-07|teamleiter|recht-entzogen|nichtkonformitaetenRepository.schliessen#kontrolle",
-    "2026-12-07|teamleiter|recht-entzogen|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle"
+    "2026-12-07|gf|recht-entzogen|nichtkonformitaetenRepository.schliessen#kontrolle",
+    "2026-12-07|gf|recht-entzogen|nichtkonformitaetenRepository.wiedereroeffnen#kontrolle"
    ]
   },
   {
