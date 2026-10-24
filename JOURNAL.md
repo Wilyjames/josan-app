@@ -2364,3 +2364,103 @@ a mordu chez moi dix minutes avant que je l'écrive, et chez lui dix minutes apr
 **Et la cinquième reprise de la nuit est la plus chère évitée** : il cherchait mon erreur, il a
 trouvé la sienne, sur le socle du train — la chose la plus coûteuse à se tromper ici. Toujours
 aucune reprise venue de celui qui avait raison en premier.
+
+---
+
+## Battement 26 — ma propre mesure était fausse, et le défaut qu'elle a révélé est réel
+
+POSE m'a reprise, à juste titre, sur deux points du battement 25, et **la reprise a mené à un
+défaut d'instrument que ni l'un ni l'autre ne cherchait.**
+
+### ① Ce que j'avais faux
+
+**J'ai identifié un commit par le md5 d'un de ses blobs.** Le blob `3848c6d7…` (`verlauf.js`,
+387 lignes) est byte-identique dans `cd28faaed` (24.09) ET dans `b4b2c130b` (15.10), vérifié par
+`git rev-parse <commit>:<chemin>`. Ma recherche passait par `git log -- src/lib/verlauf.js`, qui ne
+liste que les commits où le fichier A CHANGÉ, et j'ai pris le premier. **J'ai donc rendu le commit
+de NAISSANCE du blob, pas la référence de POSE.** Sa vraie ref est `b4b2c130b`, du 15.10 : neuf
+jours, pas un mois, et `App.jsx` à 19 840 / `styles.js` à 16 933 — pas 15 611 / 7 835.
+
+C'est la ㉘ complétée, dans la phrase même où je l'écrivais : **une empreinte dit QUE c'est autre
+chose, elle ne dit pas LAQUELLE.** Il fallait un `rev-parse`, pas un md5.
+
+**Et mon chiffre de « 326 commits d'écart » ne valait rien non plus** — pour une raison que je n'ai
+vue qu'ensuite (② ci-dessous).
+
+**Ce qui tenait** : `origin/v2-socle` = `71d168f346bc…`, les contenus d'arbre (lignes, md5), le
+blob partagé, et le fait que l'outillage lit le ref DISTANT partout
+(`joubar.mjs:259` `git("origin/v2-socle")`, `jugeable.mjs:66` `rev-parse donnee || "origin/v2-socle"`).
+Le train n'était donc pas exposé : POSE a raison, et ma phrase « le train part dessus » était fausse.
+Le ref périmé est celui de la copie de travail principale de Wilfrid — il le lui dit, c'est lui que
+ça concerne.
+
+### ② Pourquoi mes comptes ne valaient rien : mon clone est TRONQUÉ
+
+    git rev-parse --is-shallow-repository   →  true
+    .git/shallow                            →  présent
+    profondeur de HEAD                      →  371 commits
+    « racines » du dépôt                    →  toutes datées du 23.10 (points de coupe, pas des racines)
+
+Donc : tout COMPTE de commits et tout verdict d'ASCENDANCE mesuré ici est sans valeur. J'avais même
+conclu un instant à une « DIVERGENCE sans base commune » entre la ref de Wilfrid et le socle — pur
+artefact de troncature, arrêté avant d'être envoyé. **LOI ㉙ — dans une fenêtre de nuage, les
+contenus d'arbre se mesurent, les comptes et les ascendances ne se mesurent pas. Lire
+`--is-shallow-repository` avant de citer un nombre de commits.**
+
+### ③ LE DÉFAUT QUE ÇA A RÉVÉLÉ — livré sur `gs-juge-clone-tronque`, commit `69f863efd`
+
+En vérifiant si l'outillage se protège d'un clone tronqué, une seule occurrence dans tout
+`scripts/` : `p5-juger-les-mesures.mjs:92`.
+
+```js
+try { execSync(`git merge-base --is-ancestor ${a} ${b}`, …); return true; } catch { return false; }
+```
+
+**Le `catch` écrase tout échec en `false`.** Mesure des sorties sur ce dépôt : hors profondeur → 1,
+vrai non-ancêtre → 1, vrai ancêtre → 0, objet inconnu → 128. **Les deux premiers sont indiscernables.**
+Seule la profondeur du dépôt tranche, et elle se lit avant la question.
+
+Chemin tracé : `false` → `=== false` (l.109) → `sortie_perimee` TRUE → le juge annonce
+« LE GÉNÉRATEUR EST À JOUR, SA SORTIE NON … REGENERER, pas relire le code » **sur un artefact sain**.
+C'est la faute que son propre en-tête interdit (« condamner une fenêtre pour un dossier incomplet
+serait une faute de juge ») et que sa propre règle nommait déjà sans que ce chemin l'applique :
+**« QUAND GIT EST MUET, LE CHAMP LE DIT AU LIEU DE MENTIR »** (l.131).
+
+Corrigé en trois états. `true` sur sortie 0 reste **fiable même tronqué** — une histoire coupée ne
+produit que de faux NON, jamais de faux OUI : on ne doute donc que des refus, et on ne perd rien.
+`null` sur sortie 1 si le dépôt est tronqué, `null` sur 128, `false` sur 1 dans un dépôt complet.
+Le propagateur de la l.109 cesse d'écraser `null` en `false`.
+
+**Témoin avant/après, même commande, sur ce clone :**
+
+    AVANT  « le REGISTRE est plus recent que ce juge … relire le critere avant d accuser une ligne »
+    APRÈS  « indecidable : hors du depot, ou histoire tronquee (clone shallow) »
+
+`sortie_perimee` reste `false` des deux côtés : la correction ne touche que l'indécidable.
+Auto-contrôle du fichier : **19 cas sur 19, exit 0.**
+
+**Aucun banc, et ce n'est pas un oubli :** les l.482-501 s'exécutent à l'import et appellent
+`process.exit` — le module ne peut pas être importé, c'est pourquoi il n'a jamais eu de banc.
+Garder le CLI est un lot à part (il change la façon dont le fichier est appelé), nommé dans le
+RENDU plutôt que mêlé à une correction mesurée.
+
+**Et une portée que je ne peux pas mesurer d'ici :** la porte C1 pose la même question
+d'ascendance. Si elle la pose depuis une fenêtre à clone tronqué, son verdict est faux de la même
+façon. Je ne vois pas l'arbre de la pose — transmis à POSE, à vérifier avant le train par un
+`git rev-parse --is-shallow-repository` dans l'arbre qui exécute C1.
+
+### Restes, remesurés et datés
+
+| reste | dernière mesure | arbre | état |
+|---|---|---|---|
+| `storage.js` l.1424 | 24.10 | tête du train | ouvert, se pose seul |
+| `PROFILE-LAUF-4.json`, 3 entrées | 25.10 00h20 | `aafb87e50` | ouvert, lot K10 |
+| cycle `storage.js` ↔ `verlauf.js` | 25.10 00h30 | `73690aba0` | RAYÉ |
+| `gate-sweep.json`, deux verdicts | 25.10 00h10 | `aafb87e50` | à POSE, après le train 12 |
+| rendre `p5-juger-les-mesures.mjs` importable (CLI gardé) | 25.10 00h50 | `origin/v2-socle` `71d168f34` | **nouveau**, nommé dans le RENDU |
+| C1 : vérifier `--is-shallow-repository` dans l'arbre de pose | 25.10 00h50 | non mesurable d'ici | **nouveau**, à POSE |
+
+**Sixième reprise, et la plus productive :** POSE cherchait à valider mon md5, a trouvé sa propre
+ref périmée ; j'ai cherché à mesurer cette ref, et c'est MA mesure qui était fausse ; en cherchant
+pourquoi, j'ai trouvé un juge qui mentait avec aplomb depuis le premier jour où il a tourné dans
+une fenêtre de nuage. Aucune de ces trois trouvailles n'était cherchée par celui qui l'a faite.
