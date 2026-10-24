@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-24T10:45:57.656Z",
+ "erzeugtAm": "2026-10-24T07:26:07.605Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -10,7 +10,7 @@
    "dossier": "docs/AUTOPILOT/VT2609/LAUF-4/drehbuch",
    "fichiers": 86,
    "jours": 28,
-   "gestes": 7352
+   "gestes": 7345
   },
   "regles": [
    "un geste OUVRE un lien (`deckt: \"lien:<id>\"`) quand sa porte est l'écrivain du lien dans le registre",
@@ -24,19 +24,19 @@
   ]
  },
  "summe": {
-  "liens": 2148,
+  "liens": 2146,
   "joursEcrits": 28,
   "joursAttendus": 21,
-  "gestes": 7352,
-  "gestesPorteurs": 5447,
-  "liensOuverts": 2148,
+  "gestes": 7345,
+  "gestesPorteurs": 5440,
+  "liensOuverts": 2146,
   "liensFermes": 0,
   "liensSansGeste": 0,
   "portesSansGeste": 0,
-  "portesEcriture": 523,
+  "portesEcriture": 522,
   "chaines": 17,
   "portesCiteesInconnues": 38,
-  "lectures": 13421,
+  "lectures": 13412,
   "ancresIntrouvables": 573
  },
  "parJour": {
@@ -16956,15 +16956,6 @@
      ]
     },
     {
-     "id": "2026-11-28|einsatzleiter|ohne-n0|unterkunftElMarkeRepository.setzen#kontrolle",
-     "tor": "unterkunftElMarkeRepository.setzen",
-     "akteur": "einsatzleiter",
-     "deckt": [
-      "lien:unterkunftElMarkeRepository.setzen>kv:state:eventlog",
-      "lien:unterkunftElMarkeRepository.setzen>lokal:verlauf:offen"
-     ]
-    },
-    {
      "id": "2026-11-28|einsatzleiter|ohne-r2|bestaetigungRepository.bloeckeVerschieben#kontrolle",
      "tor": "bestaetigungRepository.bloeckeVerschieben",
      "akteur": "einsatzleiter",
@@ -17015,15 +17006,6 @@
       "lien:koordinationRepository.todoStatus>kv:state:notifv2",
       "lien:koordinationRepository.todoStatus>lokal:verlauf:offen",
       "lien:koordinationRepository.todoStatus>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-11-28|einsatzleiter|ohne-r2|unterkunftElMarkeRepository.setzen#kontrolle",
-     "tor": "unterkunftElMarkeRepository.setzen",
-     "akteur": "einsatzleiter",
-     "deckt": [
-      "lien:unterkunftElMarkeRepository.setzen>kv:state:eventlog",
-      "lien:unterkunftElMarkeRepository.setzen>lokal:verlauf:offen"
      ]
     },
     {
@@ -17102,15 +17084,6 @@
       "lien:notationRepository.ereignisEntscheiden>kv:state:notifv2",
       "lien:notationRepository.ereignisEntscheiden>lokal:verlauf:offen",
       "lien:notationRepository.ereignisEntscheiden>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-11-28|einsatzleiter|passage|unterkunftElMarkeRepository.setzen#kontrolle",
-     "tor": "unterkunftElMarkeRepository.setzen",
-     "akteur": "einsatzleiter",
-     "deckt": [
-      "lien:unterkunftElMarkeRepository.setzen>kv:state:eventlog",
-      "lien:unterkunftElMarkeRepository.setzen>lokal:verlauf:offen"
      ]
     },
     {
@@ -18588,15 +18561,6 @@
       "lien:projekteRepository.varianteVerwerfen>kv:state:projekte",
       "lien:projekteRepository.varianteVerwerfen>lokal:verlauf:offen",
       "lien:projekteRepository.varianteVerwerfen>tabelle:notifications"
-     ]
-    },
-    {
-     "id": "2026-11-28|gf|veraltet|unterkunftElMarkeRepository.setzen#kontrolle",
-     "tor": "unterkunftElMarkeRepository.setzen",
-     "akteur": "gf",
-     "deckt": [
-      "lien:unterkunftElMarkeRepository.setzen>kv:state:eventlog",
-      "lien:unterkunftElMarkeRepository.setzen>lokal:verlauf:offen"
      ]
     },
     {
@@ -21497,15 +21461,6 @@
       "lien:notationRepository.stellungnahmeStatus>kv:state:eventlog",
       "lien:notationRepository.stellungnahmeStatus>kv:state:notation",
       "lien:notationRepository.stellungnahmeStatus>lokal:verlauf:offen"
-     ]
-    },
-    {
-     "id": "2026-11-28|statistiker|falscher-akteur|unterkunftElMarkeRepository.setzen#kontrolle",
-     "tor": "unterkunftElMarkeRepository.setzen",
-     "akteur": "statistiker",
-     "deckt": [
-      "lien:unterkunftElMarkeRepository.setzen>kv:state:eventlog",
-      "lien:unterkunftElMarkeRepository.setzen>lokal:verlauf:offen"
      ]
     },
     {
@@ -24906,8 +24861,6 @@
     "sonstigeAntraegeRepository.checkinBuchen>kv:state:sonstige_antraege",
     "sonstigeAntraegeRepository.checkinBuchen>lokal:verlauf:offen",
     "sonstigeAntraegeRepository.checkinBuchen>tabelle:notifications",
-    "unterkunftElMarkeRepository.setzen>kv:state:eventlog",
-    "unterkunftElMarkeRepository.setzen>lokal:verlauf:offen",
     "unterkunftRepository.aendern>kv:state:eventlog",
     "unterkunftRepository.aendern>kv:state:notifv2",
     "unterkunftRepository.aendern>kv:state:unterkunft",
@@ -50930,15 +50883,6 @@
      ]
     },
     {
-     "id": "2026-12-04|einsatzleiter|ohne-m2|unterkunftElMarkeRepository.setzen#kontrolle",
-     "tor": "unterkunftElMarkeRepository.setzen",
-     "akteur": "einsatzleiter",
-     "deckt": [
-      "lien:unterkunftElMarkeRepository.setzen>kv:state:eventlog",
-      "lien:unterkunftElMarkeRepository.setzen>lokal:verlauf:offen"
-     ]
-    },
-    {
      "id": "2026-12-04|einsatzleiter|ohne-m2|zeitbefundRepository.durchfuehrungSetzen#kontrolle",
      "tor": "zeitbefundRepository.durchfuehrungSetzen",
      "akteur": "einsatzleiter",
@@ -56582,8 +56526,6 @@
     "unterkunft.problemMelden>kv:state:notifv2",
     "unterkunft.problemMelden>lokal:verlauf:offen",
     "unterkunft.problemMelden>tabelle:notifications",
-    "unterkunftElMarkeRepository.setzen>kv:state:eventlog",
-    "unterkunftElMarkeRepository.setzen>lokal:verlauf:offen",
     "unterkunftEntscheidungRegelnRepository.parameterSetzen>kv:state:eventlog",
     "unterkunftEntscheidungRegelnRepository.parameterSetzen>kv:state:unterkunft_entscheidung_regeln",
     "unterkunftEntscheidungRegelnRepository.parameterSetzen>lokal:verlauf:offen",
@@ -62146,15 +62088,6 @@
      ]
     },
     {
-     "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftElMarkeRepository.setzen#kontrolle",
-     "tor": "unterkunftElMarkeRepository.setzen",
-     "akteur": "unterkunft",
-     "deckt": [
-      "lien:unterkunftElMarkeRepository.setzen>kv:state:eventlog",
-      "lien:unterkunftElMarkeRepository.setzen>lokal:verlauf:offen"
-     ]
-    },
-    {
      "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRegelnRepository.parameterSetzen#kontrolle",
      "tor": "unterkunftEntscheidungRegelnRepository.parameterSetzen",
      "akteur": "unterkunft",
@@ -64067,8 +64000,6 @@
     "statistikRepository.zuordnungSetzen>kv:state:eventlog",
     "statistikRepository.zuordnungSetzen>kv:state:statistik",
     "statistikRepository.zuordnungSetzen>lokal:verlauf:offen",
-    "unterkunftElMarkeRepository.setzen>kv:state:eventlog",
-    "unterkunftElMarkeRepository.setzen>lokal:verlauf:offen",
     "unterkunftEntscheidungRegelnRepository.parameterSetzen>kv:state:eventlog",
     "unterkunftEntscheidungRegelnRepository.parameterSetzen>kv:state:unterkunft_entscheidung_regeln",
     "unterkunftEntscheidungRegelnRepository.parameterSetzen>lokal:verlauf:offen",
