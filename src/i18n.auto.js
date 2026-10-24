@@ -1,6 +1,19 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 24.10.2026 - LOT t11 tank-rueckzahlung : l'exception du Tankmanager (ordre de Wilfrid du 24.10) - LeitstandRueckzahlungen.jsx, rueckzahlungAusnahme.js, roles.js
+    "Ausnahme gewähren": "Accorder une exception",
+    "Rückzahlung erlassen?": "Dispenser du remboursement ?",
+    "Der Betrag wird nicht zurückgefordert. Der Grund ist Pflicht und wird mit Name, Betrag und Datum festgehalten — Geschäftsführung, Teamleiter, Einsatzleitung und Qualitätsmanagement sehen jede Ausnahme.": "Le montant ne sera pas réclamé. Le motif est obligatoire et il est consigné avec le nom, le montant et la date — la Direction, le Teamleiter, l'Einsatzleitung et le Management de la qualité voient chaque exception.",
+    "Ausnahme dokumentieren": "Documenter l'exception",
+    "Ausnahme genehmigt — die Rückzahlung entfällt": "Exception accordée — le remboursement est annulé",
+    "AUSNAHMEN — RÜCKZAHLUNG ERLASSEN": "EXCEPTIONS — REMBOURSEMENT ANNULÉ",
+    "Vom Kraftstoff-Manager genehmigt: der Mitarbeiter war trotz Storno oder Ausfall im Einsatz und wusste nichts davon. Jede Ausnahme ist mit Grund, Person und Datum festgehalten und für Geschäftsführung, Teamleiter, Einsatzleitung und Qualitätsmanagement sichtbar.": "Accordé par le gestionnaire Carburant : le collaborateur était en mission malgré l'annulation ou le Ausfall et n'en savait rien. Chaque exception est consignée avec son motif, son auteur et sa date, et visible par la Direction, le Teamleiter, l'Einsatzleitung et le Management de la qualité.",
+    "Keine Ausnahme — jede entfallene Schicht wurde zurückgefordert.": "Aucune exception — chaque vacation annulée a été réclamée.",
+    "genehmigt von": "accordé par",
+    "Kraftstoff-Rückzahlung: Ausnahmen einsehen": "Remboursement carburant : consulter les exceptions",
+    "Tank-Rückzahlung: Ausnahme genehmigt": "Remboursement carburant : exception accordée",
+    "Keine Rückzahlung nötig": "Aucun remboursement nécessaire",
     // 23.10.2026 - TRAIN 7 lot unterkunft-sichtbar : la puce rouge de la cellule 🏠 (planAnzeige.js)
     "Unterkunft fehlt": "Logement manquant",
     // 24.10.2026 - TRAIN 8 lot bedarf-vom-plan : le geste 🔍 de la cellule 🏠 (planBedarf.js)
@@ -13918,6 +13931,19 @@ export default {
     "Prüfungsschein für Hausfunktion angelegt": "Prüfungsschein créé pour une fonction maison",
   },
   "en": {
+    // 24.10.2026 - LOT t11 tank-rueckzahlung : l'exception du Tankmanager (ordre de Wilfrid du 24.10) - LeitstandRueckzahlungen.jsx, rueckzahlungAusnahme.js, roles.js
+    "Ausnahme gewähren": "Grant exception",
+    "Rückzahlung erlassen?": "Waive the repayment?",
+    "Der Betrag wird nicht zurückgefordert. Der Grund ist Pflicht und wird mit Name, Betrag und Datum festgehalten — Geschäftsführung, Teamleiter, Einsatzleitung und Qualitätsmanagement sehen jede Ausnahme.": "The amount will not be reclaimed. The reason is mandatory and is recorded with name, amount and date — management, team leader, operations management and quality management see every exception.",
+    "Ausnahme dokumentieren": "Document exception",
+    "Ausnahme genehmigt — die Rückzahlung entfällt": "Exception granted — the repayment is waived",
+    "AUSNAHMEN — RÜCKZAHLUNG ERLASSEN": "EXCEPTIONS — REPAYMENT WAIVED",
+    "Vom Kraftstoff-Manager genehmigt: der Mitarbeiter war trotz Storno oder Ausfall im Einsatz und wusste nichts davon. Jede Ausnahme ist mit Grund, Person und Datum festgehalten und für Geschäftsführung, Teamleiter, Einsatzleitung und Qualitätsmanagement sichtbar.": "Granted by the fuel manager: the employee was on duty despite the cancellation or the lost shift and did not know about it. Every exception is recorded with reason, person and date, and visible to management, team leader, operations management and quality management.",
+    "Keine Ausnahme — jede entfallene Schicht wurde zurückgefordert.": "No exception — every cancelled shift was reclaimed.",
+    "genehmigt von": "approved by",
+    "Kraftstoff-Rückzahlung: Ausnahmen einsehen": "Fuel repayment: view exceptions",
+    "Tank-Rückzahlung: Ausnahme genehmigt": "Fuel repayment: exception granted",
+    "Keine Rückzahlung nötig": "No repayment needed",
     // 23.10.2026 - TRAIN 7 lot unterkunft-sichtbar : la puce rouge de la cellule 🏠 (planAnzeige.js)
     "Unterkunft fehlt": "Accommodation missing",
     // 24.10.2026 - TRAIN 8 lot bedarf-vom-plan : le geste 🔍 de la cellule 🏠 (planBedarf.js)
@@ -27814,6 +27840,19 @@ export default {
     "Prüfungsschein für Hausfunktion angelegt": "Prüfungsschein created for a custom function",
   },
   "tr": {
+    // 24.10.2026 - LOT t11 tank-rueckzahlung : l'exception du Tankmanager (ordre de Wilfrid du 24.10) - LeitstandRueckzahlungen.jsx, rueckzahlungAusnahme.js, roles.js
+    "Ausnahme gewähren": "İstisna tanı",
+    "Rückzahlung erlassen?": "Geri ödeme muafiyeti verilsin mi?",
+    "Der Betrag wird nicht zurückgefordert. Der Grund ist Pflicht und wird mit Name, Betrag und Datum festgehalten — Geschäftsführung, Teamleiter, Einsatzleitung und Qualitätsmanagement sehen jede Ausnahme.": "Tutar geri istenmeyecek. Gerekçe zorunludur ve ad, tutar ve tarih ile kaydedilir — yönetim, takım lideri, operasyon yönetimi ve kalite yönetimi her istisnayı görür.",
+    "Ausnahme dokumentieren": "İstisnayı belgele",
+    "Ausnahme genehmigt — die Rückzahlung entfällt": "İstisna onaylandı — geri ödeme kalktı",
+    "AUSNAHMEN — RÜCKZAHLUNG ERLASSEN": "İSTİSNALAR — GERİ ÖDEME KALDIRILDI",
+    "Vom Kraftstoff-Manager genehmigt: der Mitarbeiter war trotz Storno oder Ausfall im Einsatz und wusste nichts davon. Jede Ausnahme ist mit Grund, Person und Datum festgehalten und für Geschäftsführung, Teamleiter, Einsatzleitung und Qualitätsmanagement sichtbar.": "Yakıt yöneticisi tarafından onaylandı: çalışan iptale veya vardiya iptaline rağmen görevdeydi ve bunu bilmiyordu. Her istisna gerekçe, kişi ve tarih ile kaydedilir ve yönetim, takım lideri, operasyon yönetimi ve kalite yönetimi için görünürdür.",
+    "Keine Ausnahme — jede entfallene Schicht wurde zurückgefordert.": "İstisna yok — iptal edilen her vardiya geri istendi.",
+    "genehmigt von": "onaylayan",
+    "Kraftstoff-Rückzahlung: Ausnahmen einsehen": "Yakıt geri ödemesi: istisnaları görüntüle",
+    "Tank-Rückzahlung: Ausnahme genehmigt": "Yakıt geri ödemesi: istisna onaylandı",
+    "Keine Rückzahlung nötig": "Geri ödeme gerekmiyor",
     // 23.10.2026 - TRAIN 7 lot unterkunft-sichtbar : la puce rouge de la cellule 🏠 (planAnzeige.js)
     "Unterkunft fehlt": "Konaklama eksik",
     // 24.10.2026 - TRAIN 8 lot bedarf-vom-plan : le geste 🔍 de la cellule 🏠 (planBedarf.js)
@@ -41710,6 +41749,19 @@ export default {
     "Prüfungsschein für Hausfunktion angelegt": "Ev fonksiyonu için Prüfungsschein oluşturuldu",
   },
   "pl": {
+    // 24.10.2026 - LOT t11 tank-rueckzahlung : l'exception du Tankmanager (ordre de Wilfrid du 24.10) - LeitstandRueckzahlungen.jsx, rueckzahlungAusnahme.js, roles.js
+    "Ausnahme gewähren": "Przyznaj wyjątek",
+    "Rückzahlung erlassen?": "Umorzyć zwrot?",
+    "Der Betrag wird nicht zurückgefordert. Der Grund ist Pflicht und wird mit Name, Betrag und Datum festgehalten — Geschäftsführung, Teamleiter, Einsatzleitung und Qualitätsmanagement sehen jede Ausnahme.": "Kwota nie będzie dochodzona. Powód jest obowiązkowy i zostaje zapisany z nazwiskiem, kwotą i datą — zarząd, kierownik zespołu, kierownictwo operacyjne i zarządzanie jakością widzą każdy wyjątek.",
+    "Ausnahme dokumentieren": "Udokumentuj wyjątek",
+    "Ausnahme genehmigt — die Rückzahlung entfällt": "Wyjątek zatwierdzony — zwrot odpada",
+    "AUSNAHMEN — RÜCKZAHLUNG ERLASSEN": "WYJĄTKI — ZWROT UMORZONY",
+    "Vom Kraftstoff-Manager genehmigt: der Mitarbeiter war trotz Storno oder Ausfall im Einsatz und wusste nichts davon. Jede Ausnahme ist mit Grund, Person und Datum festgehalten und für Geschäftsführung, Teamleiter, Einsatzleitung und Qualitätsmanagement sichtbar.": "Zatwierdzone przez menedżera paliwa: pracownik był na służbie mimo odwołania lub nieodbytej zmiany i nic o tym nie wiedział. Każdy wyjątek jest zapisany z powodem, osobą i datą oraz widoczny dla zarządu, kierownika zespołu, kierownictwa operacyjnego i zarządzania jakością.",
+    "Keine Ausnahme — jede entfallene Schicht wurde zurückgefordert.": "Brak wyjątków — każda odwołana zmiana została rozliczona.",
+    "genehmigt von": "zatwierdził",
+    "Kraftstoff-Rückzahlung: Ausnahmen einsehen": "Zwrot za paliwo: wgląd w wyjątki",
+    "Tank-Rückzahlung: Ausnahme genehmigt": "Zwrot za paliwo: wyjątek zatwierdzony",
+    "Keine Rückzahlung nötig": "Zwrot nie jest potrzebny",
     // 23.10.2026 - TRAIN 7 lot unterkunft-sichtbar : la puce rouge de la cellule 🏠 (planAnzeige.js)
     "Unterkunft fehlt": "Brak zakwaterowania",
     // 24.10.2026 - TRAIN 8 lot bedarf-vom-plan : le geste 🔍 de la cellule 🏠 (planBedarf.js)
@@ -55612,6 +55664,19 @@ export default {
     "Prüfungsschein für Hausfunktion angelegt": "Utworzono Prüfungsschein dla funkcji własnej",
   },
   "ro": {
+    // 24.10.2026 - LOT t11 tank-rueckzahlung : l'exception du Tankmanager (ordre de Wilfrid du 24.10) - LeitstandRueckzahlungen.jsx, rueckzahlungAusnahme.js, roles.js
+    "Ausnahme gewähren": "Acordă o excepție",
+    "Rückzahlung erlassen?": "Se anulează rambursarea?",
+    "Der Betrag wird nicht zurückgefordert. Der Grund ist Pflicht und wird mit Name, Betrag und Datum festgehalten — Geschäftsführung, Teamleiter, Einsatzleitung und Qualitätsmanagement sehen jede Ausnahme.": "Suma nu va fi recuperată. Motivul este obligatoriu și este consemnat cu nume, sumă și dată — conducerea, șeful de echipă, conducerea operativă și managementul calității văd fiecare excepție.",
+    "Ausnahme dokumentieren": "Documentează excepția",
+    "Ausnahme genehmigt — die Rückzahlung entfällt": "Excepție aprobată — rambursarea nu se mai aplică",
+    "AUSNAHMEN — RÜCKZAHLUNG ERLASSEN": "EXCEPȚII — RAMBURSARE ANULATĂ",
+    "Vom Kraftstoff-Manager genehmigt: der Mitarbeiter war trotz Storno oder Ausfall im Einsatz und wusste nichts davon. Jede Ausnahme ist mit Grund, Person und Datum festgehalten und für Geschäftsführung, Teamleiter, Einsatzleitung und Qualitätsmanagement sichtbar.": "Aprobat de managerul de combustibil: angajatul a fost în misiune în ciuda anulării sau a turei neefectuate și nu știa nimic. Fiecare excepție este consemnată cu motiv, persoană și dată și este vizibilă pentru conducere, șeful de echipă, conducerea operativă și managementul calității.",
+    "Keine Ausnahme — jede entfallene Schicht wurde zurückgefordert.": "Nicio excepție — fiecare tură anulată a fost recuperată.",
+    "genehmigt von": "aprobat de",
+    "Kraftstoff-Rückzahlung: Ausnahmen einsehen": "Rambursare combustibil: vizualizare excepții",
+    "Tank-Rückzahlung: Ausnahme genehmigt": "Rambursare combustibil: excepție acordată",
+    "Keine Rückzahlung nötig": "Nu este necesară nicio rambursare",
     // 23.10.2026 - TRAIN 7 lot unterkunft-sichtbar : la puce rouge de la cellule 🏠 (planAnzeige.js)
     "Unterkunft fehlt": "Lipsește cazarea",
     // 24.10.2026 - TRAIN 8 lot bedarf-vom-plan : le geste 🔍 de la cellule 🏠 (planBedarf.js)

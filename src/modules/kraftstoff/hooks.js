@@ -237,6 +237,11 @@ export function useLeitstand({ enabled = true, bearbeiter, rolle = null, schreib
       rueckzahlungen: daten.rueckzahlungen || [],
       rueckzahlungAnfordern: entscheidung((a) => kraftstoffRepository.rueckzahlungAnfordern(a)),
       rueckzahlungErledigen: entscheidung((a) => kraftstoffRepository.rueckzahlungErledigen(a)),
+      // 24.10.2026 · ORDRE DE WILFRID — la troisième sortie de la créance :
+      // l'exception du Tankmanager. Servie par `entscheidung` comme ses deux
+      // sœurs, et pour la même raison : elle porte le ROLE et la surcharge
+      // jusqu'au magasin, qui ne peut refuser que ce qu'il reçoit.
+      rueckzahlungAusnahmeGewaehren: entscheidung((a) => kraftstoffRepository.rueckzahlungAusnahmeGewaehren(a)),
       // Bloc 17 : « si elle n'est pas remboursée → argent manquant » — la
       // dette part au KONTO carburant du MA (jamais mélangée au salaire).
       vorschussFehlend: aktion(({ akteur, rolle, ...a }) => kraftstoffRepository.vorschussFehlend(a, akteur, rolle)),
