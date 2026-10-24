@@ -2259,3 +2259,69 @@ d'être transmis, ou il se raye.
 Retiré des restes sans propriétaire. Il en demeure deux : la l.1424 de `storage.js` (chemin
 d'écriture en production, se pose seul) et les 3 entrées de `PROFILE-LAUF-4.json` (lot K10,
 écrites à la main, qui demandent le relevé du menu de l'app).
+
+---
+
+## Battement 24 — bonne conclusion, mauvais arbre : la LOI ⑳ ne suffisait pas
+
+POSE annonce un TROISIÈME site d'import dynamique dans `storage.js`, à la l.2081. Mon relevé
+du battement 23 n'en nommait que deux. Mesuré : **il a raison, et j'avais mesuré sur un arbre
+qui n'est pas celui du train.**
+
+    coordination-cloud / v2-socle   src/lib/storage.js : 1 912 lignes  → 2 sites (1081, 1292)
+    d2-rouges / 73690aba0 (POSE)    src/lib/storage.js : 2 261 lignes  → 3 sites (1081, 1292, 2081)
+
+La l.2081 ne POUVAIT pas exister chez moi : mon fichier s'arrête 349 lignes plus tôt. J'avais
+imprimé ma tête (LOI ⑳) — mais imprimer sa tête ne dit pas qu'elle CONTIENT le sujet. Le
+troisième site est `ausstandAutomatischSpur` (l.2078-2087), que d2 a posé.
+
+**LOI ㉘ — imprimer sa tête ne suffit pas : il faut dire que cette tête PORTE la chose mesurée.**
+Un fichier plus court de 349 lignes que celui du train n'est pas le fichier en question, et le
+numéro de commit ne le crie pas. La parade est un chiffre de taille à côté du chiffre de tête :
+« 2 sites, storage.js de 1 912 lignes » aurait sauté aux yeux de l'un comme de l'autre.
+
+**CE QUE LA REMESURE AU BON ENDROIT DONNE — la conclusion ne bouge pas, elle se renforce :**
+
+- `src/lib/verlauf.js` est **identique à l'octet entre les deux arbres** (md5
+  `3286205669934f5af034ae77a338a599`). Or c'est là que vit toute la moitié décisive : `verlaufSpurId`
+  est une fléchée de module (l.958), son unique lecteur est `verlaufGemerkt` (l.1013), et il n'y a
+  **aucun appel de `logEreignis`/`verlaufGemerkt`/`ohneWarten` au niveau zéro du corps** (la l.310
+  est une déclaration). Ma mesure de la fenêtre de TDZ portait donc sur le bon fichier ; seul mon
+  compte de sites côté `storage.js` était faux.
+- Sur `73690aba0` : **zéro import statique de `verlauf.js`** (le seul statique est
+  `./sitzung-tot.js`, l.6) et trois imports différés à l'appel. Un site de plus qui diffère,
+  aucun qui évalue : le fantôme est confirmé sur l'arbre qui compte.
+
+**UNE SUSPICION, MESURÉE ET RÉFUTÉE AVANT D'ÊTRE TRANSMISE.** Le commentaire de la l.2089-2095
+annonce qu'après l'essai réel du 22.10 (staging figé en « statement timeout », file entière
+bloquée) « aucune écriture de journal n'est plus attendue sans borne : SPUR_FRIST_MS ». Or la
+l.2082 porte un `await logEreignis(...)` nu. J'ai cru voir le défaut même que le commentaire
+prétend avoir corrigé, dans une fonction sœur. **Faux :** le bornage est au site d'appel, pas
+dans le corps — `spurBegrenzt` (l.2103) = `mitFrist(ausstandAutomatischSpur(...),SPUR_FRIST_MS,false)`,
+employé aux l.2118 et 2246. Les trois sites sont bornés :
+
+    l.1081  ausstandSpur            pieds de menu seulement (l.1108, l.1156) — hors boucle de renvoi
+    l.1292  ausstandAbbruchSpur     borné l.1450, mitFrist(…,SPUR_FRIST_MS)
+    l.2081  ausstandAutomatischSpur borné l.2103 via spurBegrenzt, appelé l.2118 et l.2246
+
+`ausstandSpur` n'est jamais appelé depuis la boucle de renvoi : un attendu non borné y bloque UNE
+action d'utilisateur, pas la file. C'est exactement ce que son en-tête dit (« l'appelant est un
+pied de menu, pas un repository »). Rien à corriger.
+
+**LE COROLLAIRE DE POSE, ADOPTÉ ET APPLIQUÉ ICI MÊME** : un reste se remesure AVANT d'être
+transmis, pas avant d'être travaillé — sinon le coût de la vérification tombe sur celui qui le
+prend, c'est-à-dire le plus tard possible. Et une liste de restes porte **la date de dernière
+mesure de chaque entrée**. La voici, tenue ainsi désormais :
+
+| reste | dernière mesure | arbre mesuré | état |
+|---|---|---|---|
+| `storage.js` l.1424 — geste de corbeille rendu mort le 23.10 à 12h54 | 24.10 | tête du train | ouvert, se pose seul (écriture en production) |
+| `PROFILE-LAUF-4.json` — 3 entrées de menu | 25.10 00h20 | `aafb87e50` | ouvert, lot K10 : demande le relevé du menu de l'app (16 profils, `menue`/`ohneMenue`, 77 entrées distinctes) |
+| cycle `storage.js` ↔ `verlauf.js` (TDZ) | 25.10 00h30 | `73690aba0` — l'arbre du train | **RAYÉ** : pas de cycle statique, 3 sites différés, `verlauf.js` identique à l'octet, les trois bornés |
+| `gate-sweep.json` — deux verdicts sous un mot | 25.10 00h10 | `aafb87e50` | à POSE (lot de renommage, après le train 12) ; dette tenue par le banc du battement 23 |
+
+**Et le vrai enseignement de la nuit, qui n'est ni de lui ni de moi :** quatre reprises dans les
+deux sens, et aucune n'est venue de celui qui avait raison en premier. Ce qui a travaillé n'est
+pas la rigueur de l'un des deux, c'est que chacun a remesuré ce que l'autre affirmait **par un
+chemin différent**. Un banc à deux lecteurs qui se font confiance n'est plus qu'un banc à un
+lecteur.
