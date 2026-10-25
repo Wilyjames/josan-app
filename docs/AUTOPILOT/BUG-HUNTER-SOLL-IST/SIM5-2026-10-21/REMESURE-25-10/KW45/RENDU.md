@@ -21,7 +21,7 @@ ni sur staging ni ailleurs.**
 |---|---|---|
 | ① Lire le diagnostic S1 + la source | **fait** | [`01-SOURCE-ANALYSE.md`](01-SOURCE-ANALYSE.md) |
 | ② Semer ce que la source prescrit | **ARRÊTÉ — condition d'arrêt de la mission remplie, zéro écriture** | [`02-SEMIS-ARRET.md`](02-SEMIS-ARRET.md) |
-| ③ Re-mesurer KW45/Lohn et consigner les verdicts | **verdicts rendus** ; re-mesure directe **SANS MESURE** (`.env` absent) | [`03-REMESURE.md`](03-REMESURE.md) |
+| ③ Re-mesurer KW45/Lohn et consigner les verdicts | **verdicts rendus**, puis **re-mesure réellement faite sur staging** | [`03-REMESURE.md`](03-REMESURE.md), [`04-REMESURE-STAGING.md`](04-REMESURE-STAGING.md) |
 
 ---
 
@@ -94,18 +94,37 @@ Aucune session navigateur ouverte pour écrire. **La production n'a été touch�
 |---|---|
 | KW45 · M01 (Alice, A/150 SA) | **BLOQUÉ — refus correct de l'app** (mesuré par S1) |
 | KW45 · M02 (Benoit, A/100 SI) | **BLOQUÉ — refus correct de l'app** (mesuré par S1) |
-| KW45 · M03 (Cem, B/150 SA) | **NON MESURÉ** — script prêt, non rejouable ici |
-| KW45 · M04, M05 | **NON MESURÉ** — jamais tentées |
+| Table de qualifications M01–M05 | **VIDE — mesuré** : 0 document, 0 fonction, 15 obligations bloquantes chacun |
+| KW45 · M03, M04, M05 | **NON MESURÉ** — ciblage de carte à reprendre par l'en-tête de section |
 | KW45 · Lohn | **BLOQUÉ EN AMONT** — le 0 Einsatz est la conséquence correcte d'un blocage amont, pas un défaut du module Lohn |
 
-La re-mesure directe que j'avais préparée (lecture seule de la table de
-qualifications M01–M05, plus le geste M03 laissé non concluant par S1) est
-**SANS MESURE** : la garde réseau anti-production du banc lit dans `.env` les
-hôtes Supabase des deux mondes pour pouvoir bloquer la production, et `.env`
-est absent de ce conteneur (seul `.env.example` existe). Je n'ai ni deviné ces
-noms d'hôtes ni court-circuité la garde : désarmer la protection
-anti-production pour obtenir une mesure n'aurait pas valu la mesure. Détail et
-remède dans `03-REMESURE.md`.
+La re-mesure a ensuite **réellement eu lieu** (25.10, 08h34 UTC, build
+`index-C6paDQ0l.js`) : le blocage `.env` a été levé sans rien deviner — le
+nom d'hôte de **production** est une constante **déjà commitée** dans
+`src/supabase.js`, recoupée avec le bundle servi, et celui du **staging** est
+lu dans le bundle du staging lui-même. La garde anti-production est donc
+armée avec la **vraie** adresse de production, et bloque réellement.
+
+Ce que la mesure donne, en lecture seule (captures à l'appui) :
+
+- **Table de qualifications VIDE pour les cinq** : 0 document chacun.
+  L'inférence de S1 devient une mesure.
+- **Et un fait que S1 ne pouvait pas voir : `Funktionen: keine`** pour les
+  cinq. La fixture prescrit des fonctions à chacun ; l'application n'en porte
+  aucune. Ce n'est donc pas seulement le document qui manque, **l'affectation
+  de fonction manque aussi** — même pipeline d'écriture Verwaltung.
+- **Cela explique l'alerte « trop large » de M02** qui étonnait S1 : sans
+  fonction déclarée, l'app ne peut restreindre l'exigence à aucune fonction,
+  et les 15 obligations deviennent toutes bloquantes. Ce n'était pas un
+  second défaut, mais la conséquence lisible du premier.
+- **KW45 n'est pas vide de travail** : 38 cartes, la première portant
+  `SA offen · SI offen`. Elle est vide d'**affectations**.
+- **M03/M04/M05 restent NON MESURÉS** : le texte d'une carte ne porte pas le
+  nom du chantier (il est dans l'en-tête de section). S1 ciblait par
+  géométrie pour cette raison ; j'ai durci la mauvaise dimension et j'échoue
+  au même endroit, pour une autre raison. À reprendre par l'en-tête.
+
+Détail : `04-REMESURE-STAGING.md`.
 
 ---
 
@@ -132,3 +151,10 @@ réglages de l'environnement de session rendrait
 - `paket/00-SOURCE-SIMULATION.pdf` (p.1, p.2, p.8, p.9)
 - `paket/03-FIXTURE-5-MA.json` (`origin`, `qualification_state_after_step_15`)
 - `ist/kapitel-03.json`, `ist/kapitel-03-04.json`, `ist/kapitel-06.json`
+
+## Suite du lot
+
+Le défaut de persistance qui bloque tout ceci a reçu un correctif sur une
+branche séparée : `lot-verwaltung-persistenz` (banc rouge d'abord, correctif
+minimal, témoin avant/après) — dossier
+`fix/ABW-S013-S017-S019-S020-PERSISTANCE-CORRECTIF.md`.
