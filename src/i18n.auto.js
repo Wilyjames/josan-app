@@ -2,6 +2,8 @@
 export default {
   "fr": {
     // 24.10.2026 - SIM5 lot postfach-profile : le selecteur de sous-Postfach de la cloche (PostfachWahl.jsx)
+    // 24.10.2026 - SIM5 lot postfach-profile : le second axe de la boite de la Dispo, par Mitarbeiter (DispoPosteingang.jsx)
+    "Von diesem Mitarbeiter liegt hier nichts Offenes.": "Rien d’ouvert ici pour ce collaborateur.",
     "Allgemeines Postfach": "Boîte générale",
     "mein Postfach": "ma boîte",
     "Nur Ansicht — fremdes Postfach": "Consultation seule — boîte d’un autre",
@@ -13957,6 +13959,8 @@ export default {
   },
   "en": {
     // 24.10.2026 - SIM5 lot postfach-profile : le selecteur de sous-Postfach de la cloche (PostfachWahl.jsx)
+    // 24.10.2026 - SIM5 lot postfach-profile : le second axe de la boite de la Dispo, par Mitarbeiter (DispoPosteingang.jsx)
+    "Von diesem Mitarbeiter liegt hier nichts Offenes.": "Nothing open here from this employee.",
     "Allgemeines Postfach": "General inbox",
     "mein Postfach": "my inbox",
     "Nur Ansicht — fremdes Postfach": "View only — someone else’s inbox",
@@ -27891,6 +27895,8 @@ export default {
   },
   "tr": {
     // 24.10.2026 - SIM5 lot postfach-profile : le selecteur de sous-Postfach de la cloche (PostfachWahl.jsx)
+    // 24.10.2026 - SIM5 lot postfach-profile : le second axe de la boite de la Dispo, par Mitarbeiter (DispoPosteingang.jsx)
+    "Von diesem Mitarbeiter liegt hier nichts Offenes.": "Bu çalışandan burada açık bir şey yok.",
     "Allgemeines Postfach": "Genel posta kutusu",
     "mein Postfach": "benim posta kutum",
     "Nur Ansicht — fremdes Postfach": "Yalnızca görüntüleme — başkasının posta kutusu",
@@ -41825,6 +41831,8 @@ export default {
   },
   "pl": {
     // 24.10.2026 - SIM5 lot postfach-profile : le selecteur de sous-Postfach de la cloche (PostfachWahl.jsx)
+    // 24.10.2026 - SIM5 lot postfach-profile : le second axe de la boite de la Dispo, par Mitarbeiter (DispoPosteingang.jsx)
+    "Von diesem Mitarbeiter liegt hier nichts Offenes.": "Nic otwartego od tego pracownika.",
     "Allgemeines Postfach": "Skrzynka ogólna",
     "mein Postfach": "moja skrzynka",
     "Nur Ansicht — fremdes Postfach": "Tylko podgląd — skrzynka innej osoby",
@@ -55765,6 +55773,8 @@ export default {
   },
   "ro": {
     // 24.10.2026 - SIM5 lot postfach-profile : le selecteur de sous-Postfach de la cloche (PostfachWahl.jsx)
+    // 24.10.2026 - SIM5 lot postfach-profile : le second axe de la boite de la Dispo, par Mitarbeiter (DispoPosteingang.jsx)
+    "Von diesem Mitarbeiter liegt hier nichts Offenes.": "Nimic deschis aici de la acest angajat.",
     "Allgemeines Postfach": "Cutie generală",
     "mein Postfach": "cutia mea",
     "Nur Ansicht — fremdes Postfach": "Doar vizualizare — cutia altcuiva",

@@ -654,6 +654,55 @@ export function chatAbteilungenFuer(drole) {
   return CHAT_ABTEILUNGEN.filter((a) => a.rollen.includes(r));
 }
 
+/** SIM5 (24.10.2026) — LE SECOND AXE DE LA BOÎTE : PAR MITARBEITER.
+ *
+ *  ORDRE DE WILFRID : « le Postfach général doit devenir des sous-Postfächer
+ *  PAR PROFIL et PAR MITARBEITER ». L'axe par profil était posé des deux
+ *  côtés — la cloche a ses sous-Postfächer (`notifications/postfach.js`) et
+ *  cette boîte-ci est bornée au profil du lecteur depuis le n°440
+ *  (`chatAbteilungenFuer`), avec son filtre par Abteilung depuis le train 13.
+ *  L'axe par HOMME manquait : celui qui a écrit à trois Abteilungen faisait
+ *  trois lignes qu'aucune vue ne rassemblait.
+ *
+ *  C'EST UNE LECTURE, ET RIEN D'AUTRE. Chaque fil porte déjà son expéditeur
+ *  (`wer`, `maId` — `abteilungPosteingang`), donc ce groupement n'invente
+ *  aucune donnée, n'ouvre aucune boîte que le droit du profil fermait, et ne
+ *  touche pas la liste qu'il reçoit : il la rend groupée. Aucune table, aucune
+ *  migration.
+ *
+ *  L'IDENTITÉ D'UN HOMME est son `maId` quand le fil le porte, son nom sinon
+ *  — le courrier d'un homme qui a quitté la maison n'a plus d'id (n°442) et
+ *  reste dans la boîte. Les deux ne se mélangent pas : deux ids distincts font
+ *  deux hommes même sous un nom identique, parce que le registre les distingue
+ *  (S099-5) et qu'une vue n'a pas à les fondre une seconde fois.
+ *
+ *  LE COMPTE DES NON-LUS N'ADDITIONNE QUE L'OUVERT : une affaire archivée
+ *  n'attend pas de réponse (train 13), mais elle reste rangée sous son nom —
+ *  elle se relit, elle n'est pas perdue. L'ordre est celui du dernier mot
+ *  reçu, le plus récent d'abord : c'est ce qui dit à qui répondre, là où
+ *  l'alphabet ne dit rien. */
+export function posteingangNachMitarbeiter(faeden) {
+  const liste = Array.isArray(faeden) ? faeden.filter(Boolean) : [];
+  const nach = new Map();
+  for (const f of liste) {
+    const wer = clean(f.wer);
+    // Un fil sans id ET sans nom ne désigne personne : il ne fonde pas un
+    // groupe commun à tous les anonymes (même esprit que le slug vide, S099-5).
+    const id = clean(f.maId) || wer;
+    if (!id) continue;
+    let g = nach.get(id);
+    if (!g) { g = { id, wer, ungelesen: 0, letzteTs: null, faeden: [] }; nach.set(id, g); }
+    g.faeden.push(f);
+    if (!f.archiviert) g.ungelesen += Number(f.ungelesen) || 0;
+    const ts = String(f.letzteTs || "");
+    if (ts && ts > String(g.letzteTs || "")) g.letzteTs = f.letzteTs;
+    // Le nom se lit sur le fil le plus récent qui en porte un : le registre
+    // peut avoir changé d'orthographe, le dernier mot dit le nom d'aujourd'hui.
+    if (!g.wer && wer) g.wer = wer;
+  }
+  return [...nach.values()].sort((a, b) => String(b.letzteTs || "").localeCompare(String(a.letzteTs || "")));
+}
+
 /** CE profil peut-il écrire sur le fil de CETTE Abteilung ? « Vice versa »
  *  (Wilfrid, 12.09.2026) : celui qui reçoit le courrier d'un homme peut lui
  *  répondre et lui écrire le premier — et personne d'autre. La matrice des
