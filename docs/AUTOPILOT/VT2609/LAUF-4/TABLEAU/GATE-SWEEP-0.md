@@ -290,3 +290,33 @@ arguments rejoués avant le retrait du droit ; les fiches sans `lesen` ni condit
 **K3** (le monde : une Belegung sans `maId`, pas de personne pour le QM), le **balayage lui-même**
 (une cellule NOTIFICATION attribuée à la mauvaise porte) et **une décision de produit** que la
 maison n'a jamais écrite (que signe un compte de rôle ?).
+
+---
+
+# D1 — 10 cellules, instruction en cours
+
+## 25.10, D1 ① — `dokumentAblage.papierLnAnlegen` DOUBLE CLICK : un faux rouge, à un caractère près
+
+`src/__tests__/lauf4/gs0-d1-un-caractere-de-moins-et-l-identifiant-nest-plus-un-identifiant.test.js`
+(4/4). **Aucune ligne de produit modifiée.**
+
+La preuve se contredit dans sa propre ligne : DOUBLE CLICK **FAIL** (« deux appels en vol
+n'égalent pas un appel : `state:dokumente[3].wurzel : "dok-e858eug" → "dok-x0lg4mo"` ») et
+IDEMPOTENCE **PASS** (« rejoué, rien ne double »), même geste, même scan, même porte. L'écart
+annoncé n'est pas un doublon : ce sont **deux identifiants tirés au sort**.
+
+Le contrôle compare l'état d'**un** appel (`k.nach`, le geste du jour) à celui de **deux** appels
+rejoués depuis `k.vor` — deux EXÉCUTIONS distinctes, donc deux `"dok-" + uid()` différents par
+construction. `kanonisch` est là pour neutraliser cela, et il échoue à **un caractère** :
+`ID_WERT` exige au moins douze caractères, `uid()` en rend sept (`format.js:308`), donc
+`"dok-" + uid()` = **onze** → non canonisé, tandis que `"dokr-" + uid()` = douze → canonisé.
+Mesuré dans le banc sur `kanonisch` lui-même. Seconde sortie : `uid()` est du base-36 et peut ne
+porter aucun chiffre, que `ID_WERT` exige aussi.
+
+La porte est juste et le banc la joue : deux appels EN VOL sur le même scan déposent **un seul**
+Papier-LN (`wiederholung: true` sur l'autre), l'export est sérialisé, l'empreinte SHA-256 est bien
+pesée — **il n'y a pas de course à réparer**. Propriétaire : **M4/K12** (`banc/sandkasten.mjs`, le
+seuil ; ou mieux, la comparaison d'un contrôle qui met en regard deux exécutions).
+**Ne pas rallonger `uid()`** pour plaire à une expression régulière de l'instrument.
+Toute porte qui frappe un id de moins de douze caractères est exposée au même seuil — cela se
+vérifie sans rejouer, il suffit de compter.
