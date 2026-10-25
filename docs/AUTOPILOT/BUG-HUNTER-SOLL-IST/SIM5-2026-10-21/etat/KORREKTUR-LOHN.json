@@ -6,9 +6,9 @@
  "comptes": [
   "p-rolle-lohn"
  ],
- "comptes_ouverts_ailleurs": "aucun — p-rolle-lohn m'a été transféré par la coordination, S2 ayant terminé et étant archivée",
+ "comptes_ouverts_ailleurs": "p-rolle-einsatzleiter, le 25.10, UNE fois, sur ordre signé de Wilfrid (« Fait s028 tu as mon approbation.. U as ma signature »). Avis porté à S1 dans le dossier : le refresh token tourne à chaque chargement, une session S1 vivante aura dû se reconnecter",
  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
- "build_servi": "index-Cj1OXjO1.js (24.10 matin) → index-Biw7pYda.js (24.10 après-midi) → index-BmqQyz9R.js (25.10, scénario n°15) → index-C6paDQ0l.js (25.10, bloc 1) — QUATRE builds en 36 h, chacun lu sur la page",
+ "build_servi": "index-Cj1OXjO1.js → index-Biw7pYda.js → index-BmqQyz9R.js → index-C6paDQ0l.js → index-CYE75cJk.js — CINQ builds en 36 h, le dernier déployé PENDANT mes passes (22 erreurs de chunk MIME le datent)",
  "ecarts_recus": 2,
  "ecarts_fermes": 2,
  "ecarts_ouverts": 0,
@@ -19,16 +19,17 @@
   "semis-consomme": 1,
   "regle-verifiee-a-l-ecran": 1
  },
- "ecritures_metier_du_run": 15,
+ "ecritures_metier_du_run": 18,
  "champs_touches": [
   "funktionsZusaetze[100] : 0 → 1",
   "loehne[M05][\"150 SA\"] (taux fixe) : 3 → vide",
   "loehne[M05].zusaetze[150] : absent → 3",
-  "essai O3 : les colonnes 100 SI et 150 SA du catalogue écrites 5 fois avec des valeurs d'essai, puis REMISES AU SOLL (1 et 2) et re-mesurées — voir 04-preuve-course-o3.json#etat_de_la_donnee_a_la_fin"
+  "essai O3 : les colonnes 100 SI et 150 SA du catalogue écrites 5 fois avec des valeurs d'essai, puis REMISES AU SOLL (1 et 2) et re-mesurées — voir 04-preuve-course-o3.json#etat_de_la_donnee_a_la_fin",
+  "KW45 carte n°0 (lundi 02.11.2026) : une ligne de poste VIDE « 150 SA » supprimée PAR ERREUR, puis RENDUE (ajout + fonction) et relue après rechargement — trois écritures, dont deux de réparation"
  ],
  "sql_execute": 0,
  "code_modifie": 0,
- "etat": "LIVRÉ — bloc 1 consommé (le semis de S1-bureau, que personne n'avait pris) ; 1 défaut de code DÉCLARÉ sur décision de Wilfrid ; 6 blancs nommés ; 0 question ouverte",
+ "etat": "LIVRÉ — bloc 1 (semis de S1-bureau) consommé jusqu'au jour ; bloc 2 : cause du Lohn vide MESURÉE, un blanc fermé, un corrigé par moi-même ; bloc 3 : S028 prouvée posable, une faute de ma main réparée et relue, semis arrêté avec motif et proposition. 1 défaut de code déclaré sur décision de Wilfrid, 0 question ouverte",
  "t": "2026-10-25",
  "pistes": {
   "PISTE-O3-COURSE-INSTANTANES-LOHN": {
@@ -102,7 +103,7 @@
  "question_ouverte_pour_wilfrid": "QUESTION-KORREKTUR-LOHN-ZUSCHLAG-AUSFALL-BEZAHLT-01 — sa règle « pas de Zuschläge pour un Ausfall bezahlt » est sans condition, mais l'app offre une case qui peut l'inverser (lohn.konfig.ausfallBezahltZuschlaege). Exception autorisée, ou défaut à déclarer ? Rien fait en attendant ; le staging est sur false, donc conforme",
  "ecarts_declares_pour_le_train": 0,
  "ecarts_declares": 1,
- "blancs": 6,
+ "blancs": 7,
  "questions_ouvertes": 0,
  "bloc_1_semis_absences": {
   "ordre": "Wilfrid, 25.10 : « u peux semer ds le staging pour faire tes test » + « u as ma signature »",
@@ -130,5 +131,34 @@
   "ce_que_le_train_doit_faire": "retirer le LEVIER (la case, le drapeau, le `||` de zuschlagPflicht) — pas réparer la cohérence, qui est déjà juste depuis le n°233. Branche séparée, banc rouge d'abord",
   "urgence": "BASSE (le staging est sur false, aucun euro faux aujourd'hui) ; PRINCIPE : haut"
  },
- "terrain": "LE STAGING EST ÉCRIT PAR D'AUTRES PENDANT QUE JE MESURE — établi deux fois le 25.10 : deux Anträge apparus sur MES sujets entre mes passes (Cem 16.11, Benoit 25.11), que je n'ai pas semés. Aucun de mes cinq sujets n'est plus un gabarit contrôlé ; toute mesure sur eux relève l'état AVANT de conclure"
+ "terrain": "LE STAGING EST ÉCRIT PAR D'AUTRES PENDANT QUE JE MESURE — établi deux fois le 25.10 : deux Anträge apparus sur MES sujets entre mes passes (Cem 16.11, Benoit 25.11), que je n'ai pas semés. Aucun de mes cinq sujets n'est plus un gabarit contrôlé ; toute mesure sur eux relève l'état AVANT de conclure",
+ "bloc_2_pourquoi_le_lohn_ne_voit_rien": {
+  "mon_compte_ne_peut_pas_poser": "l'écran du Wochenplan dit « Nur Lesen » pour p-rolle-lohn sur les sept semaines visitées. S028 demande un compte qui n'est pas le mien — le mot de l'écran, plus une supposition de périmètre",
+  "blanc_octobre_FERME_cause_mesuree": "326 postes nommés sur KW40-KW44, ZÉRO confirmation (lu dans `.wm-conf` de chaque carte). Les Schichten sont BEENDET et jamais BESTÄTIGT ; la porte de confirmation (woche.js:61-70, nurBestaetigt=true) fait alors ce que le Wortlaut du 18.07 demande. AUCUN DÉFAUT : le Lohn-Monat d'octobre à Einsätze 0 est juste",
+  "blanc_scenario15_REFORMULE": "ma phrase « les Schichten n'existent dans aucune semaine » était FAUSSE (38 cartes en KW45, 64 en KW44, 56/50/26/26 en KW40-43). Ce qui reste vrai : aucune INSTANCE des huit situations — pas une pastille storniert ni Ausfall sur 290 cartes ; KW45 = 38 créneaux SANS personne ; KW46 vraiment vide",
+  "S028_necessaire_mais_pas_suffisante": "la chaîne est affecter → statuer → constater → CONFIRMER, puis mesurer. Sans le dernier maillon la paie ne voit rien, et c'est mesuré sur 326 postes. Seul le dernier maillon est à ma portée",
+  "observation_non_qualifiee": "une visite sans aucun champ rempli a émis 18 PATCH /rest/v1/app_state, 16 glocke_senden et 2 glocke_zurueckziehen. Corps non lus, donc ni défaut ni écriture métier de ma part — consigné pour qui a le mandat de le vérifier",
+  "preuves": [
+   "21-bloc2-puis-je-poser.json",
+   "22-bloc2b-ce-qui-manque.json",
+   "23-bloc2c-octobre-confirmations.json"
+  ]
+ },
+ "blancs_fermes": 3,
+ "bloc_3_S028": {
+  "resultat": "S028 est POSABLE, prouvé : avec einsatzleiter le « Nur Lesen » tombe, 0 champ k2-* désactivé (contre 7 avec mon compte), k2-funktion vivant (20 options), et le mur des qualifications ne se dresse PAS à l'affectation de KW45. La carte n°0 (lundi 02.11) porte déjà deux lignes aux fonctions de mes sujets",
+  "MON_INCIDENT": "un sélecteur de REPLI (`p.closest(\"td\").querySelector(\"button\")`) a cliqué le bouton 🗑 `kasten.person-loeschen` (App.jsx:10852), qui n'existe QUE sur un compte autorisé à écrire. Une ligne de poste VIDE (150 SA, lundi 02.11, KW45) a été supprimée en silence — `delPersonenZeile` ne demande un motif que si la ligne porte des noms",
+  "degat_et_reparation": "aucun nom, donc aucune Bestätigung perdue (App.jsx:9481-9482). Réparé par deux gestes à prises NOMMÉES (button.btn-addp, puis select[data-anker=k2-funktion] sur « 150 SA ») et RELU après rechargement : la carte porte de nouveau 100 SI et 150 SA. Non rendu : l'ORDRE (la ligne est à l'index 3 et non 0)",
+  "non_prouve": "/verlauf ne porte aucune ligne de suppression pour aujourd'hui ; je ne peux pas le prouver par l'audit, et je le traite quand même comme mien",
+  "lecon": "plus aucun closest(), plus aucun « premier bouton trouvé », plus aucun focus sur un champ de nom sur cet écran : une prise NOMMÉE ou rien. Sixième méprise de gabarit de la campagne, PREMIÈRE à avoir causé une écriture — la différence : j'étais sur un compte autorisé à écrire",
+  "semis_ARRETE_et_pourquoi": "① un constat de Durchführung n'a de sens que sur une Schicht PASSÉE, et KW45 est à venir ; ② semer dans un mois passé DÉTRUIRAIT la preuve livrée aujourd'hui (326 postes KW40-KW44, 0 confirmation) et celle des autres lignes qui mesurent octobre ; ③ le terrain est partagé et vivant. Je n'ai pas désobéi : S028 est posable et je le prouve ; je refuse seulement de détruire la preuve d'aujourd'hui pour fabriquer celle de demain",
+  "proposition": "une semaine d'exercice DÉDIÉE que personne d'autre ne mesure, un seul Mitarbeiter, les huit situations posées par la ligne einsatzleiter (affecter → statuer → constater → confirmer), puis la mesure des huit lignes ET du total par moi",
+  "preuves": [
+   "24-bloc3-s028-reconnaissance.json",
+   "25-bloc3b-mes-sujets-sont-ils-offerts.json",
+   "26-bloc3c-ai-je-casse-quelque-chose.json",
+   "27-bloc3d-reparation.json"
+  ]
+ },
+ "ce_que_j_attends_de_wilfrid": "UNE décision : la semaine d'exercice dédiée pour semer les huit situations du scénario n°15 (laquelle, et par quelle ligne). Tout le reste de mon périmètre est livré"
 }

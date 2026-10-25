@@ -1006,3 +1006,214 @@ eux relève l'état avant de conclure.
   les tiers y sont réduits à un nombre, sans nom. `bloc1e-quels-jours.mjs`.
 - `20-bloc1f-stundenzettel-par-jour.json` — le Stundenzettel des trois sujets,
   jour par jour. `bloc1f-stundenzettel-par-jour.mjs`.
+
+---
+
+## 25.10 · BLOC 2 — POURQUOI LE LOHN NE VOIT RIEN, ET CE QUE JE NE PEUX PAS POSER
+
+Wilfrid m'a signé l'autorisation de semer et de faire S028. Avant d'ouvrir le
+compte d'une autre ligne, j'ai regardé ce que le **mien** peut faire — parce que
+la porte des comptes ne refuse pas par formalisme : *« le refresh token Supabase
+tourne à chaque chargement : deux sessions sur un compte se déconnectent
+mutuellement »* (`porte-s3.mjs:63`). Et S1 n'est pas dormante : elle a poussé à
+02:44 ce matin, et une ligne `sim5-kw45-deblocage` à **09:03**, trente minutes
+avant moi.
+
+### Ce que cette ligne a rendu, et ce que j'en retiens
+
+Son verdict du 25.10 : la KW45 blanche n'est pas un trou de fixture, c'est le
+symptôme terminal du défaut de persistance déjà déclaré
+(`ABW-S013-S017-S019-S020-PERSISTANCE-RECONFIRME-24-10` : `dokumentSpeichern`
+→ `sSet` → `storage.js:711` — Speichern cliqué, aucun toast, **zéro requête
+réseau**). Elle a **arrêté** son semis pour ne pas fabriquer un « faux vert ».
+
+Elle a raison, et je ne sème aucune qualification. Mais je **distingue les deux
+chemins** : son défaut est sur `dokumentSpeichern` ; mes quinze écritures de
+paie du 24.10 passaient par `setStammdaten` → `PATCH /rest/v1/app_state` et ont
+persisté à travers rechargement. Ce ne sont pas les mêmes portes, et je ne les
+confonds pas.
+
+### Je corrige une phrase que j'avais écrite
+
+Mon blanc disait : *« les Schichten de l'exercice n'existent dans AUCUNE
+semaine »*. **C'est faux.** Le Wochenplan en porte **38 en KW45**, 64 en KW44,
+56/50/26/26 en KW40-43. Je l'avais conclu de deux écrans qui ne montrent que le
+**confirmable** (`/unbest` : « Keine Schichten in dieser Woche ») et du Lohn —
+jamais du Wochenplan, qui est l'écran où une Schicht **existe**. Troisième fois
+dans cette campagne que je conclus de l'absence sur un écran à l'absence dans la
+donnée. Le blanc est **reformulé**, pas supprimé.
+
+### Et mon compte ne peut pas poser : l'écran le dit
+
+Le Wochenplan affiche **« Nur Lesen »** pour `p-rolle-lohn`, sur les sept
+semaines visitées. `plan` est bien dans `STATS_BASE` (`roles.js:197`) — ma ligne
+**voit** le plan — mais l'écriture est gouvernée domaine par domaine par
+`stammdaten.schreibrechte` (`darfSchreiben`, `roles.js:855-857`). S028 demande
+donc un compte qui n'est pas le mien : ce n'est plus une supposition de
+périmètre, c'est le mot de l'écran. KW44 porte en plus le mot
+**« Prüfungsschein »** — le mur de qualifications nommé ce matin par l'autre
+ligne, que je retrouve ici depuis une surface indépendante de la sienne.
+
+### Pourquoi le Lohn d'octobre ne voit aucun Einsatz — cause **mesurée**
+
+`.wm-conf` de chaque carte porte « confirmés / nommés ». Relevé semaine par
+semaine :
+
+| semaine | cartes | postes nommés | **confirmés** |
+|---|---|---|---|
+| KW40 | 56 | 84 | **0** |
+| KW41 | 50 | 35 | **0** |
+| KW42 | 26 | 27 | **0** |
+| KW43 | 26 | 27 | **0** |
+| KW44 | 64 | 153 | **0** |
+
+**326 postes nommés, zéro confirmation.** Et ces nombres sont *exactement* les
+« BEENDETE SCHICHTEN » que j'avais relevées (84, 35, 27, 27) : les Schichten
+sont **beendet** et jamais **bestätigt**. La porte de confirmation
+(`woche.js:61-70`), posée à la source de toutes les listes d'Einsätze avec
+`nurBestaetigt = true` lu à l'écran, ne laisse alors passer ni heure ni ligne de
+paie.
+
+**Aucun défaut.** L'app fait exactement ce que le Wortlaut du 18.07 demande —
+*« s'il ne confirme pas, il reste au rouge »* — et le Lohn-Monat d'octobre, avec
+ses 16 lignes à Einsätze 0, est **juste**. Le blanc
+`BLANC-KORREKTUR-LOHN-SCHICHTEN-OCTOBRE-SANS-EINSATZ-01` se ferme sur une cause
+mesurée, et non sur la cause candidate que j'avais écrite sans la prouver.
+
+### Ce qui manque aux 38 Schichten de KW45, dans les mots de l'app
+
+L'`aria-label` de `wochenplan.luecken` dit « Unvollständig: *raisons* ». Pour
+KW45 : **0/0 sur les 38 cartes** — aucun homme n'est nommé —, et les raisons
+sont *Material* (35), *Uhrzeit* (5), *Name der Baustelle* (5), *Kunde* (4).
+KW45 n'est donc pas peuplée : ce sont **38 créneaux sans personne**. KW46, elle,
+est vraiment vide (0 carte).
+
+### Ce que cela change pour le scénario n°15
+
+**S028 est nécessaire mais pas suffisante.** Même affectées, ces Schichten ne
+paieraient rien : la confirmation manque *partout* (326 postes, 0 confirmation),
+et les huit situations demandent en plus des **statuts** (storniert, Ausfall
+bezahlt / unbezahlt) et un **constat** de Durchführung — dont aucune instance
+n'existe : sur les 290 cartes relevées, pas une seule pastille *storniert* ni
+*Ausfall*, les seuls statuts vus étant « Erfolg » (52 en KW40, 26 en KW41).
+
+La chaîne entière est donc : **affecter → statuer → constater → confirmer**,
+puis mesurer. Le dernier maillon est à ma portée ; les trois premiers non.
+
+### Une observation que je ne qualifie pas
+
+Pendant une visite où je n'ai rempli **aucun** champ et cliqué qu'une carte
+d'affichage, la page a émis **18 `PATCH /rest/v1/app_state`**, 16
+`POST /rpc/glocke_senden` et 2 `POST /rpc/glocke_zurueckziehen`. Je n'ai pas lu
+les corps de ces requêtes : je ne sais donc pas ce qu'elles portent, et je ne les
+appelle **ni défaut ni écriture métier de ma part**. Je le consigne parce
+qu'une ligne de mesure qui se croit en lecture seule ne l'est pas tout à fait, et
+que toute ligne qui compte ses écritures doit le savoir. Au passage, mon
+compteur brut avait d'abord compté comme « écritures » les 26
+`POST /rpc/plan_woche_lesen` du même run — cette app **lit** aussi par POST. La
+faute d'instrument est à moi, et je la dis.
+
+- `21-bloc2-puis-je-poser.json` — le droit d'écrire, et le gabarit du Kasten.
+- `22-bloc2b-ce-qui-manque.json` — KW45/46/44 : ce qui manque, dans les mots de
+  l'app. `23-bloc2c-octobre-confirmations.json` — KW40-43, les confirmations.
+
+---
+
+## 25.10 · BLOC 3 — S028 : POSABLE, PROUVÉ. ET UNE FAUTE DE MA MAIN, RÉPARÉE
+
+Sur ordre signé de Wilfrid, j'ai ouvert `p-rolle-einsatzleiter` — le seul motif
+pour lequel j'ouvre un compte qui n'est pas le mien. **Avis à S1** : le refresh
+token tourne à chaque chargement ; si une session S1 était vivante sur ce
+compte, elle a dû se reconnecter.
+
+### S028 est posable, et voici par quoi je le prouve
+
+| mesure | avec `p-rolle-lohn` | avec `p-rolle-einsatzleiter` |
+|---|---|---|
+| mention « Nur Lesen » | **présente** | **absente** |
+| boutons « ＋ Schicht » | absents | **actifs** |
+| champs `k2-*` désactivés | 7 | **0** |
+| `k2-funktion` | figé | **vivant, 20 options** |
+
+Et le mur des qualifications **ne se dresse pas** à l'affectation de KW45 : le
+mot « Prüfungsschein » n'y apparaît pas, les seules raisons étant *Name fehlt*,
+*Personal*, *Material*, *Uhrzeit* — des créneaux à remplir, pas un refus de
+droit. Mieux : la carte n°0 (lundi 02.11.2026) porte deux lignes de poste,
+**« 150 SA » et « 100 SI »** — exactement les fonctions de mes cinq sujets.
+
+### Ce que j'ai cassé, et je ne l'atténue pas
+
+Pour ouvrir la liste des noms, la **première** version de ma passe cherchait
+« un bouton dans la cellule de nom » par un **repli** :
+
+```js
+p.querySelector("button") || p.closest("td").querySelector("button…")
+```
+
+Or ce `<td>` contient aussi le bouton 🗑 `kasten.person-loeschen`
+(`App.jsx:10852`) — **qui n'existe que si le compte peut écrire**. Avec mon
+compte il est absent ; avec celui-là, non. Mon repli l'a trouvé et cliqué. Et
+`delPersonenZeile` (`App.jsx:9470-9490`) ne demande un motif **que si la ligne
+porte des noms** : une ligne vide part en silence, motif « leere Zeile ».
+
+**Le dégât, mesuré** : la carte n°0 de KW45 est passée de deux lignes de poste à
+une seule ; KW45 comptait 3 postes au lieu de 4. **Ce qui n'a pas été perdu** :
+aucun nom, donc aucune Bestätigung — le code le dit lui-même (`App.jsx:9481-9482`,
+*« une rangée sans aucun nom n'a pas de réponse à perdre »*). **Ce que je n'ai
+pas pu prouver** : `/verlauf` ne porte aucune ligne de suppression aujourd'hui.
+Je le traite quand même comme mien : le mécanisme est démontré, et la ligne a
+disparu entre mes deux passes, sur cette carte et à cet index.
+
+**La réparation, relue après rechargement complet** : deux gestes, par des
+prises **nommées** — `button.btn-addp` puis `select[data-anker="k2-funktion"]`
+posé sur « 150 SA ». La carte n°0 porte de nouveau « 100 SI » **et** « 150 SA ».
+Ce que la réparation ne rend pas : **l'ordre** — la ligne rendue est à l'index 3
+et non 0. Le contenu du lundi est restauré ; sa position dans `pers` diffère. Je
+le dis plutôt que de laisser croire à un retour à l'identique.
+
+**La leçon** : plus aucun `closest()`, plus aucun « premier bouton trouvé », plus
+aucun focus sur un champ de nom sur cet écran. Une prise **nommée**, ou rien.
+Sixième fois qu'un gabarit me prend dans cette campagne — **première** fois que
+cela a causé une écriture, et la différence tient à ce que j'étais, cette fois,
+sur un compte autorisé à écrire.
+
+### Pourquoi j'arrête là le semis — et mon incident n'en est pas la raison principale
+
+1. **De fond.** Les huit situations demandent un **constat** de Durchführung
+   (« confirmée non réalisée », « Ausfall bezahlt / unbezahlt »). Un constat n'a
+   de sens que sur une Schicht **passée**. KW45 est à venir : y semer ne rendrait
+   pas les huit lignes mesurables.
+2. **Décisive.** Semer dans un mois **passé** détruirait la preuve que je viens
+   de livrer — les 326 postes de KW40-KW44 à **zéro** confirmation — et celle des
+   autres lignes qui mesurent octobre.
+3. Mon incident montre en plus que des écritures en série sur le plan d'une
+   **autre** ligne, dans un terrain où deux Anträge sont apparus aujourd'hui sans
+   moi, se paient au premier sélecteur imprécis.
+
+**Ce que je propose** : une semaine d'exercice **dédiée**, que personne d'autre
+ne mesure (ni octobre, ni KW45 que S1 travaille) ; un seul Mitarbeiter ; les
+huit situations posées par la ligne qui tient einsatzleiter — affecter →
+statuer → constater → confirmer ; puis la mesure des huit lignes **et du
+total**, par moi. Les huit états attendus sont déjà au dossier, avec leurs
+sources de code.
+
+Je n'ai pas désobéi : S028 **est** posable, je l'ai prouvé, et je le dis. Ce que
+je refuse de faire seul, c'est **détruire la preuve d'aujourd'hui pour fabriquer
+celle de demain**.
+
+**Écritures de ma main dans tout ce bloc : trois.** Une suppression
+involontaire, puis deux gestes de réparation. Aucune autre, aucun SQL, aucun
+code modifié.
+
+- `24-bloc3-s028-reconnaissance.json` — le verrou qui tombe.
+  `25-bloc3b-mes-sujets-sont-ils-offerts.json` — la passe où la faute s'est
+  produite, gardée telle quelle. `26-bloc3c-ai-je-casse-quelque-chose.json` — la
+  vérification. `27-bloc3d-reparation.json` — la réparation, relue.
+
+### Le journal des bascules a maintenant **cinq** builds de retard
+
+`index-Cj1OXjO1.js` → `index-Biw7pYda.js` → `index-BmqQyz9R.js` →
+`index-C6paDQ0l.js` → **`index-CYE75cJk.js`**, ce dernier déployé *pendant* mes
+passes (22 erreurs de chunk MIME le datent). Le journal de `CONSIGNES-SIM5.md`
+s'arrête toujours à `index-CpZ1VDes.js`. Aucune ligne ne peut dater le code
+qu'elle mesure.
