@@ -1,10 +1,10 @@
 {
- "erzeugtAm": "2026-10-25T01:51:23.508Z",
+ "erzeugtAm": "2026-10-25T02:34:14.649Z",
  "lots": [
   "kontrolle"
  ],
  "gesten": 7356,
- "releve": 2780,
+ "releve": 2781,
  "noms": 162,
  "citations": 1402,
  "dossier": [
@@ -6041,8 +6041,8 @@
       "src/modules/chat/components/DispoChatFaeden.jsx",
       "src/modules/chat/components/DispoPosteingang.jsx",
       "src/legacy/App.jsx",
-      "src/modules/anschlaege/components/SchwarzesBrett.jsx",
       "src/modules/gemeinsam/JosanWahl.jsx",
+      "src/modules/anschlaege/components/SchwarzesBrett.jsx",
       "src/components/DateiVorschau.jsx",
       "src/components/DatumFeld.jsx"
      ],
@@ -6050,11 +6050,12 @@
       ".blatt@src/modules/gemeinsam/JosanWahl.jsx:212[ausdruck]",
       "msgs@src/modules/chat/components/DispoChatFaeden.jsx:125",
       "pm-aushang-veroeffentlichen@src/modules/anschlaege/components/SchwarzesBrett.jsx:287",
-      "postfach.fil-archivieren.@src/modules/chat/components/DispoPosteingang.jsx:155[ausdruck]",
-      "postfach.fil-reaktivieren.@src/modules/chat/components/DispoPosteingang.jsx:153[ausdruck]",
-      "postfach.fil.@src/modules/chat/components/DispoPosteingang.jsx:137[ausdruck]",
-      "postfach.zeige-archiv@src/modules/chat/components/DispoPosteingang.jsx:110",
-      "postfach.zeige-offen@src/modules/chat/components/DispoPosteingang.jsx:107"
+      "postfach.fil-archivieren.@src/modules/chat/components/DispoPosteingang.jsx:195[ausdruck]",
+      "postfach.fil-reaktivieren.@src/modules/chat/components/DispoPosteingang.jsx:193[ausdruck]",
+      "postfach.fil.@src/modules/chat/components/DispoPosteingang.jsx:177[ausdruck]",
+      "postfach.ma-wahl@src/modules/chat/components/DispoPosteingang.jsx:158",
+      "postfach.zeige-archiv@src/modules/chat/components/DispoPosteingang.jsx:132",
+      "postfach.zeige-offen@src/modules/chat/components/DispoPosteingang.jsx:129"
      ]
     }
    ],
@@ -19292,8 +19293,8 @@
       "src/modules/chat/components/DispoChatFaeden.jsx",
       "src/modules/chat/components/DispoPosteingang.jsx",
       "src/legacy/App.jsx",
-      "src/modules/anschlaege/components/SchwarzesBrett.jsx",
       "src/modules/gemeinsam/JosanWahl.jsx",
+      "src/modules/anschlaege/components/SchwarzesBrett.jsx",
       "src/components/DateiVorschau.jsx",
       "src/components/DatumFeld.jsx"
      ],
@@ -19301,11 +19302,12 @@
       ".blatt@src/modules/gemeinsam/JosanWahl.jsx:212[ausdruck]",
       "msgs@src/modules/chat/components/DispoChatFaeden.jsx:125",
       "pm-aushang-veroeffentlichen@src/modules/anschlaege/components/SchwarzesBrett.jsx:287",
-      "postfach.fil-archivieren.@src/modules/chat/components/DispoPosteingang.jsx:155[ausdruck]",
-      "postfach.fil-reaktivieren.@src/modules/chat/components/DispoPosteingang.jsx:153[ausdruck]",
-      "postfach.fil.@src/modules/chat/components/DispoPosteingang.jsx:137[ausdruck]",
-      "postfach.zeige-archiv@src/modules/chat/components/DispoPosteingang.jsx:110",
-      "postfach.zeige-offen@src/modules/chat/components/DispoPosteingang.jsx:107"
+      "postfach.fil-archivieren.@src/modules/chat/components/DispoPosteingang.jsx:195[ausdruck]",
+      "postfach.fil-reaktivieren.@src/modules/chat/components/DispoPosteingang.jsx:193[ausdruck]",
+      "postfach.fil.@src/modules/chat/components/DispoPosteingang.jsx:177[ausdruck]",
+      "postfach.ma-wahl@src/modules/chat/components/DispoPosteingang.jsx:158",
+      "postfach.zeige-archiv@src/modules/chat/components/DispoPosteingang.jsx:132",
+      "postfach.zeige-offen@src/modules/chat/components/DispoPosteingang.jsx:129"
      ]
     }
    ],

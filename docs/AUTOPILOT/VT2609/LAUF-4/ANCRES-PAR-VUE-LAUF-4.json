@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-25T01:51:08.327Z",
+ "erzeugtAm": "2026-10-25T02:34:00.026Z",
  "quellen": {
   "relevé": "scripts/v10/lauf4/liens.mjs (option --ancres)",
   "code": "les data-anker des .jsx de src/, avec leur fichier et leur ligne",
@@ -13,7 +13,7 @@
   ]
  },
  "summe": {
-  "ancresDansLeCode": 2463,
+  "ancresDansLeCode": 2464,
   "vues": 70,
   "ancresIntrouvables": 573,
   "avecCandidate": 275,
@@ -18226,27 +18226,32 @@
    {
     "anker": "postfach.fil-archivieren.",
     "datei": "src/modules/chat/components/DispoPosteingang.jsx",
-    "zeile": 155
+    "zeile": 195
    },
    {
     "anker": "postfach.fil-reaktivieren.",
     "datei": "src/modules/chat/components/DispoPosteingang.jsx",
-    "zeile": 153
+    "zeile": 193
    },
    {
     "anker": "postfach.fil.",
     "datei": "src/modules/chat/components/DispoPosteingang.jsx",
-    "zeile": 137
+    "zeile": 177
+   },
+   {
+    "anker": "postfach.ma-wahl",
+    "datei": "src/modules/chat/components/DispoPosteingang.jsx",
+    "zeile": 158
    },
    {
     "anker": "postfach.zeige-archiv",
     "datei": "src/modules/chat/components/DispoPosteingang.jsx",
-    "zeile": 110
+    "zeile": 132
    },
    {
     "anker": "postfach.zeige-offen",
     "datei": "src/modules/chat/components/DispoPosteingang.jsx",
-    "zeile": 107
+    "zeile": 129
    }
   ],
   "notation": [
@@ -26907,32 +26912,37 @@
      "2026-12-13|mitarbeiter|chat-einsatzleitung|B08-anfahrt-M10#woche3",
      "2026-12-13|mitarbeiter|chat-antwort-lesen|B08-anfahrt-M10#woche3"
     ],
-    "ancresDeLaVue": 7,
+    "ancresDeLaVue": 8,
     "candidates": [
      {
       "anker": "postfach.fil-archivieren.",
       "datei": "src/modules/chat/components/DispoPosteingang.jsx",
-      "zeile": 155
+      "zeile": 195
      },
      {
       "anker": "postfach.fil-reaktivieren.",
       "datei": "src/modules/chat/components/DispoPosteingang.jsx",
-      "zeile": 153
+      "zeile": 193
      },
      {
       "anker": "postfach.fil.",
       "datei": "src/modules/chat/components/DispoPosteingang.jsx",
-      "zeile": 137
+      "zeile": 177
+     },
+     {
+      "anker": "postfach.ma-wahl",
+      "datei": "src/modules/chat/components/DispoPosteingang.jsx",
+      "zeile": 158
      },
      {
       "anker": "postfach.zeige-archiv",
       "datei": "src/modules/chat/components/DispoPosteingang.jsx",
-      "zeile": 110
+      "zeile": 132
      },
      {
       "anker": "postfach.zeige-offen",
       "datei": "src/modules/chat/components/DispoPosteingang.jsx",
-      "zeile": 107
+      "zeile": 129
      }
     ]
    }
@@ -28166,7 +28176,7 @@
      "2026-11-29|mitarbeiter|funktion|mitarbeiter-schwarzes-brett#v3",
      "2026-12-14|gf|aushang|jahresende#woche3"
     ],
-    "ancresDeLaVue": 7
+    "ancresDeLaVue": 8
    }
   },
   "einsatzleiter-cockpit-ist-zeiten": {
@@ -28390,7 +28400,7 @@
      "2026-11-28|mitarbeiter|falscher-akteur|chatRepository.dispoSenden#kontrolle",
      "2026-11-28|gf|veraltet|chatRepository.dispoSenden#kontrolle"
     ],
-    "ancresDeLaVue": 7,
+    "ancresDeLaVue": 8,
     "candidates": [
      {
       "anker": "msgs",
@@ -34684,7 +34694,7 @@
     "gestes": [
      "2026-12-15|mitarbeiter|lohn-frage|M03#woche3"
     ],
-    "ancresDeLaVue": 7
+    "ancresDeLaVue": 8
    }
   },
   "lohn-verlauf-exports": {
@@ -36389,7 +36399,7 @@
      "2026-12-10|mitarbeiter|chat-lohn|M06#woche3",
      "2026-12-10|lohn|chat-antwort|M06#woche3"
     ],
-    "ancresDeLaVue": 7
+    "ancresDeLaVue": 8
    }
   },
   "mitarbeiter-chat-schicht": {
@@ -37197,7 +37207,7 @@
      "2026-11-26|statistiker|falscher-akteur|anschlaegeRepository.aendern#kontrolle",
      "2026-11-26|gf|veraltet|anschlaegeRepository.aendern#kontrolle"
     ],
-    "ancresDeLaVue": 7,
+    "ancresDeLaVue": 8,
     "candidates": [
      {
       "anker": "pm-aushang-veroeffentlichen",
@@ -38428,7 +38438,7 @@
      "2026-11-27|statistiker|funktion|statistiker-mitteilungen#v3",
      "2026-12-15|statistiker|aushang-refus|statistiker#woche3"
     ],
-    "ancresDeLaVue": 7
+    "ancresDeLaVue": 8
    }
   },
   "statistiker-periode": {
@@ -39819,7 +39829,7 @@
      "2026-11-28|einsatzleiter|funktion|einsatzleiter-brett-publier#v3",
      "2026-11-29|material|funktion|material-aushang-publier#v3"
     ],
-    "ancresDeLaVue": 7
+    "ancresDeLaVue": 8
    }
   },
   "teamleiter-ueberwachung-abteilungen": {
@@ -40635,7 +40645,7 @@
      "2026-12-01|mitarbeiter|unterkunft-problem|M09#v3",
      "2026-12-02|unterkunft|problem-lesen|M09#v3"
     ],
-    "ancresDeLaVue": 7,
+    "ancresDeLaVue": 8,
     "candidates": [
      {
       "anker": "msgs",

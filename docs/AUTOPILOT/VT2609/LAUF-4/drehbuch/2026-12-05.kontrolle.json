@@ -185,7 +185,7 @@
    "erwartet": {
     "ergebnis": "refus",
     "motif": "Für dieses Profil ist kein Posteingang hinterlegt.",
-    "quelle": "src/modules/chat/components/DispoPosteingang.jsx:46"
+    "quelle": "src/modules/chat/components/DispoPosteingang.jsx:59"
    },
    "lesen": [
     {
@@ -207,7 +207,7 @@
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Für dieses Profil ist kein Posteingang hinterlegt.",
-     "quelle": "src/modules/chat/components/DispoPosteingang.jsx:46",
+     "quelle": "src/modules/chat/components/DispoPosteingang.jsx:59",
      "sieht": true,
      "garde": "eigen"
     }
