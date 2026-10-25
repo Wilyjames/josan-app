@@ -1,0 +1,479 @@
+{
+  "lot": "lot-mesures-qm-train3",
+  "bloc": 22,
+  "titel": "le témoin a de la matière — et l'objection du double comptage, éprouvée",
+  "erzeugtAm": "2026-10-25T13:33:48.519Z",
+  "basis": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "konto": "p-rolle-qm",
+  "anlass": "S2 annonce deux ecritures le 25.10 a 12:52 et 12:53 Z : azk_korrektur_gesetzt et azk_korrektur_zurueckgenommen (Alice Muster, mois 2026-11). Mes releves de temoin sont de 11:58 Z et 12:20 Z, donc anterieurs.",
+  "morceau": {
+    "rand_anfang": {
+      "ok": true,
+      "status": 200,
+      "morceau": "index-D4ndsxHK",
+      "gelesenAm": "2026-10-25T13:33:48.864Z"
+    },
+    "rand_ende": {
+      "ok": true,
+      "status": 200,
+      "morceau": "index-D4ndsxHK",
+      "gelesenAm": "2026-10-25T13:35:56.071Z"
+    },
+    "fenster_anfang": "index-D4ndsxHK",
+    "fenster_ende": "index-D4ndsxHK",
+    "relevés": 4,
+    "gemischt": false,
+    "verdict": "bloc homogène sur index-D4ndsxHK"
+  },
+  "gesten": [
+    {
+      "was": "déplier l'archive",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "domaine « lohn »",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "mois 2026-10",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "mois 2026-09",
+      "ok": true,
+      "grund": null
+    }
+  ],
+  "ganz": {
+    "annonce": 173,
+    "roh": "173 Einträge· angezeigt: 150",
+    "gerendert": 150,
+    "signaturen_einzig": 139,
+    "doppelte": 11,
+    "pro_aktion": {
+      "azk_korrektur_zurueckgenommen": {
+        "zeilen": 2,
+        "mit_grund": 2
+      },
+      "azk_korrektur_gesetzt": {
+        "zeilen": 2,
+        "mit_grund": 2
+      },
+      "funktions_zusatz_ausgangswert_geaendert": {
+        "zeilen": 15,
+        "mit_grund": 0
+      },
+      "funktions_zusatz_geaendert": {
+        "zeilen": 2,
+        "mit_grund": 0
+      },
+      "fester_stundensatz_geaendert": {
+        "zeilen": 1,
+        "mit_grund": 0
+      },
+      "zugriff_verweigert": {
+        "zeilen": 1,
+        "mit_grund": 1
+      },
+      "lohn_kondition_gesetzt": {
+        "zeilen": 1,
+        "mit_grund": 0
+      },
+      "lohn_tabellen_nachgezogen": {
+        "zeilen": 1,
+        "mit_grund": 0
+      },
+      "grundlohn_geaendert": {
+        "zeilen": 6,
+        "mit_grund": 0
+      },
+      "lohn_monat_geschlossen": {
+        "zeilen": 4,
+        "mit_grund": 0
+      },
+      "buero_monat_geschlossen": {
+        "zeilen": 3,
+        "mit_grund": 0
+      },
+      "export_datev": {
+        "zeilen": 5,
+        "mit_grund": 0
+      },
+      "export_csv": {
+        "zeilen": 4,
+        "mit_grund": 0
+      },
+      "buero_monat_geoeffnet": {
+        "zeilen": 1,
+        "mit_grund": 0
+      },
+      "export_excel": {
+        "zeilen": 3,
+        "mit_grund": 0
+      },
+      "buero_wiederhergestellt": {
+        "zeilen": 1,
+        "mit_grund": 0
+      },
+      "buero_geloescht": {
+        "zeilen": 2,
+        "mit_grund": 2
+      },
+      "buero_pruefung_aufgehoben": {
+        "zeilen": 3,
+        "mit_grund": 3
+      },
+      "buero_geprueft": {
+        "zeilen": 22,
+        "mit_grund": 0
+      },
+      "buero_monat_geprueft": {
+        "zeilen": 1,
+        "mit_grund": 0
+      },
+      "export_pdf": {
+        "zeilen": 5,
+        "mit_grund": 0
+      },
+      "buero_bearbeitet": {
+        "zeilen": 1,
+        "mit_grund": 1
+      },
+      "buero_erfasst": {
+        "zeilen": 23,
+        "mit_grund": 0
+      },
+      "lohn_freigabe_zurueckgenommen": {
+        "zeilen": 4,
+        "mit_grund": 4
+      },
+      "lohn_freigegeben": {
+        "zeilen": 4,
+        "mit_grund": 0
+      },
+      "azk_korrektur": {
+        "zeilen": 2,
+        "mit_grund": 2
+      },
+      "nachweis_erzeugt": {
+        "zeilen": 1,
+        "mit_grund": 0
+      },
+      "absenz_regeln_standard": {
+        "zeilen": 1,
+        "mit_grund": 0
+      },
+      "zuschlag_regel_geaendert": {
+        "zeilen": 1,
+        "mit_grund": 0
+      },
+      "lohnklaerung_freigegeben": {
+        "zeilen": 6,
+        "mit_grund": 0
+      },
+      "lohnklaerung_geklaert": {
+        "zeilen": 5,
+        "mit_grund": 0
+      },
+      "lohnklaerung_verwerfen_zurueckgenommen": {
+        "zeilen": 1,
+        "mit_grund": 1
+      },
+      "lohnklaerung_verworfen": {
+        "zeilen": 1,
+        "mit_grund": 1
+      },
+      "lohnklaerung_angelegt": {
+        "zeilen": 6,
+        "mit_grund": 0
+      },
+      "lohnklaerung_freigabe_zurueckgenommen": {
+        "zeilen": 1,
+        "mit_grund": 1
+      },
+      "lohnklaerung_gefragt": {
+        "zeilen": 2,
+        "mit_grund": 0
+      },
+      "lohn_monat_wieder_geoeffnet": {
+        "zeilen": 1,
+        "mit_grund": 1
+      },
+      "abschluss_klaerungen_erledigt": {
+        "zeilen": 1,
+        "mit_grund": 0
+      },
+      "lohnklaerung_beantwortet": {
+        "zeilen": 1,
+        "mit_grund": 0
+      },
+      "buero_kondition": {
+        "zeilen": 3,
+        "mit_grund": 0
+      }
+    },
+    "feld_wert": null,
+    "kurve": [
+      173,
+      173,
+      173,
+      173,
+      173
+    ],
+    "konvergiert": true,
+    "sekunden": 8.3
+  },
+  "oktober": {
+    "annonce": 138,
+    "roh": "138 Einträge",
+    "gerendert": 138,
+    "signaturen_einzig": 127,
+    "doppelte": 11,
+    "pro_aktion": {
+      "azk_korrektur_zurueckgenommen": {
+        "zeilen": 2,
+        "mit_grund": 2
+      },
+      "azk_korrektur_gesetzt": {
+        "zeilen": 2,
+        "mit_grund": 2
+      },
+      "funktions_zusatz_ausgangswert_geaendert": {
+        "zeilen": 15,
+        "mit_grund": 0
+      },
+      "funktions_zusatz_geaendert": {
+        "zeilen": 2,
+        "mit_grund": 0
+      },
+      "fester_stundensatz_geaendert": {
+        "zeilen": 1,
+        "mit_grund": 0
+      },
+      "zugriff_verweigert": {
+        "zeilen": 1,
+        "mit_grund": 1
+      },
+      "lohn_kondition_gesetzt": {
+        "zeilen": 1,
+        "mit_grund": 0
+      },
+      "lohn_tabellen_nachgezogen": {
+        "zeilen": 1,
+        "mit_grund": 0
+      },
+      "grundlohn_geaendert": {
+        "zeilen": 6,
+        "mit_grund": 0
+      },
+      "lohn_monat_geschlossen": {
+        "zeilen": 4,
+        "mit_grund": 0
+      },
+      "buero_monat_geschlossen": {
+        "zeilen": 3,
+        "mit_grund": 0
+      },
+      "export_datev": {
+        "zeilen": 5,
+        "mit_grund": 0
+      },
+      "export_csv": {
+        "zeilen": 4,
+        "mit_grund": 0
+      },
+      "buero_monat_geoeffnet": {
+        "zeilen": 1,
+        "mit_grund": 0
+      },
+      "export_excel": {
+        "zeilen": 3,
+        "mit_grund": 0
+      },
+      "buero_wiederhergestellt": {
+        "zeilen": 1,
+        "mit_grund": 0
+      },
+      "buero_geloescht": {
+        "zeilen": 2,
+        "mit_grund": 2
+      },
+      "buero_pruefung_aufgehoben": {
+        "zeilen": 3,
+        "mit_grund": 3
+      },
+      "buero_geprueft": {
+        "zeilen": 16,
+        "mit_grund": 0
+      },
+      "buero_monat_geprueft": {
+        "zeilen": 1,
+        "mit_grund": 0
+      },
+      "export_pdf": {
+        "zeilen": 5,
+        "mit_grund": 0
+      },
+      "buero_bearbeitet": {
+        "zeilen": 1,
+        "mit_grund": 1
+      },
+      "buero_erfasst": {
+        "zeilen": 17,
+        "mit_grund": 0
+      },
+      "lohn_freigabe_zurueckgenommen": {
+        "zeilen": 4,
+        "mit_grund": 4
+      },
+      "lohn_freigegeben": {
+        "zeilen": 4,
+        "mit_grund": 0
+      },
+      "azk_korrektur": {
+        "zeilen": 2,
+        "mit_grund": 2
+      },
+      "nachweis_erzeugt": {
+        "zeilen": 1,
+        "mit_grund": 0
+      },
+      "absenz_regeln_standard": {
+        "zeilen": 1,
+        "mit_grund": 0
+      },
+      "zuschlag_regel_geaendert": {
+        "zeilen": 1,
+        "mit_grund": 0
+      },
+      "lohnklaerung_freigegeben": {
+        "zeilen": 6,
+        "mit_grund": 0
+      },
+      "lohnklaerung_geklaert": {
+        "zeilen": 5,
+        "mit_grund": 0
+      },
+      "lohnklaerung_verwerfen_zurueckgenommen": {
+        "zeilen": 1,
+        "mit_grund": 1
+      },
+      "lohnklaerung_verworfen": {
+        "zeilen": 1,
+        "mit_grund": 1
+      },
+      "lohnklaerung_angelegt": {
+        "zeilen": 6,
+        "mit_grund": 0
+      },
+      "lohnklaerung_freigabe_zurueckgenommen": {
+        "zeilen": 1,
+        "mit_grund": 1
+      },
+      "lohnklaerung_gefragt": {
+        "zeilen": 2,
+        "mit_grund": 0
+      },
+      "lohn_monat_wieder_geoeffnet": {
+        "zeilen": 1,
+        "mit_grund": 1
+      },
+      "abschluss_klaerungen_erledigt": {
+        "zeilen": 1,
+        "mit_grund": 0
+      },
+      "lohnklaerung_beantwortet": {
+        "zeilen": 1,
+        "mit_grund": 0
+      },
+      "buero_kondition": {
+        "zeilen": 3,
+        "mit_grund": 0
+      }
+    },
+    "feld_wert": "2026-10",
+    "kurve": [
+      138,
+      138,
+      138,
+      138,
+      138
+    ],
+    "konvergiert": true,
+    "sekunden": 8
+  },
+  "september": {
+    "annonce": 35,
+    "roh": "35 Einträge",
+    "gerendert": 35,
+    "signaturen_einzig": 35,
+    "doppelte": 0,
+    "pro_aktion": {
+      "buero_erfasst": {
+        "zeilen": 15,
+        "mit_grund": 0
+      },
+      "buero_geprueft": {
+        "zeilen": 14,
+        "mit_grund": 0
+      },
+      "export_datev": {
+        "zeilen": 6,
+        "mit_grund": 0
+      }
+    },
+    "feld_wert": "2026-09",
+    "kurve": [
+      35,
+      35,
+      35,
+      35,
+      35
+    ],
+    "konvergiert": true,
+    "sekunden": 8
+  },
+  "temoin": {
+    "azk_korrektur": {
+      "vorhanden": true,
+      "zeilen": 2,
+      "mit_grund": 2
+    },
+    "azk_korrektur_gesetzt": {
+      "vorhanden": true,
+      "zeilen": 2,
+      "mit_grund": 2
+    },
+    "azk_korrektur_zurueckgenommen": {
+      "vorhanden": true,
+      "zeilen": 2,
+      "mit_grund": 2
+    },
+    "lohn_sonderfall_gesetzt": {
+      "vorhanden": false
+    },
+    "lohn_sonderfall_aufgehoben": {
+      "vorhanden": false
+    }
+  },
+  "doppelzaehlung": {
+    "fenster": "2026-09 (mois CLOS, archive dépliée)",
+    "annonce": 35,
+    "gerendert": 35,
+    "signaturen_einzig": 35,
+    "doppelte": 0,
+    "unter_plafond": true,
+    "urteil": "AUCUN DOUBLON dans cette fenêtre : 35 annoncées = 35 rendues = 35 empreintes distinctes. Le double comptage ne se produit PAS ici."
+  },
+  "anmeldung": {
+    "lebt": true,
+    "grund": "session ouverte pour p-rolle-qm (barre laterale a l'ecran apres 18 s)",
+    "sekunden": 17.6
+  },
+  "fehler": [],
+  "temoin_vollstaendig_lesbar": true,
+  "schreibversuche_arretees": 227
+}

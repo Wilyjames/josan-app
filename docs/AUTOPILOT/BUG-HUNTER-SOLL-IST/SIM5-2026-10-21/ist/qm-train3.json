@@ -404,7 +404,18 @@
       "lohn_sonderfall_aufgehoben": "ABSENT",
       "reserve": "2026-10 est un mois OUVERT : l'absence vaut a l'instant de la lecture, pas pour le mois entier."
     },
-    "statut": "NOT_RUN — la bascule n'est pas observable : aucune entree des quatre codes n'existe, ni avant ni apres. Il faut qu'un geste de la ligne Lohn en journalise une ; ce lot n'a pas le droit d'ecrire."
+    "statut": "BASCULE CONSTATEE le 25.10 (bloc 22-23, index-D4ndsxHK) apres que la ligne Lohn (S2) a journalise une correction AZK et sa reprise a 12:52 et 12:53 Z.",
+    "apres_ecriture_de_la_ligne_lohn": {
+      "build": "index-D4ndsxHK",
+      "blocs": "22 et 23",
+      "couverture": "entiere — 2026-10 : 138 annoncees = 138 rendues, sous le plafond",
+      "azk_korrektur_gesetzt": "PRESENT, avec son 💬 — 1 entree reelle, rendue 2 fois",
+      "azk_korrektur_zurueckgenommen": "PRESENT, avec son 💬 — 1 entree reelle, rendue 2 fois",
+      "lohn_sonderfall_gesetzt": "absent",
+      "lohn_sonderfall_aufgehoben": "absent",
+      "azk_korrektur": "present avec 💬, INCHANGE — il le portait deja avant la pose",
+      "conclusion": "La bascule du train 24 est constatee sur les deux codes que azk.js journalisait sans grund de premier rang. Les deux lohn_sonderfall_* restent absents : S2 les porte en BLOCKED_ENV faute d'un jour d'Einsatz."
+    }
   },
   "methode_des_blocs": {
     "garde_de_bloc": "scripts/sim5/qm-bloc-garde.mjs — quatre releves du morceau (bord/ecran x debut/fin) ; un bloc mixte ou incomplet ne se rend pas.",
@@ -455,5 +466,12 @@
     "verlauf": "PASS — pose a 58,4 s",
     "ln": "BLOCKED_ENV inchange — jamais pose en 160 s, coque rendue, 27 ancres, pendant que les 34 autres vues se posent en moins de 2 s. Ce n'est pas la charge du staging.",
     "conclusion": "Aucun verdict des §3-6 ne bascule d'un morceau a l'autre. Ils valent desormais sur le morceau servi."
+  },
+  "doublons_de_lignes": {
+    "ecart": "VERLAUF-DOPPELZAEHLUNG-ARCHIV-01 — porte par S2, REPRODUIT ici par une autre ligne et sur d'autres entrees.",
+    "mesure": "lohn / 2026-10, archive depliee, comptes converges : azk_korrektur_gesetzt 2 lignes pour 1 empreinte (meme minute, 13:52) ; azk_korrektur_zurueckgenommen 2 lignes pour 1 empreinte (13:53). CONTROLE : la paire azk_korrektur du 07.10, meme vue, donne 2 empreintes DISTINCTES — le dedoublement est selectif.",
+    "limite": "Deux entrees reellement distinctes dont tout le texte rendu coincide seraient comptees comme un doublon. Ce qui ecarte cette lecture ici : le temoignage de S2 (un seul geste de chaque) et le controle du 07.10.",
+    "ab_non_fait": "Comparer archive repliee / depliee a echoue deux fois, et les deux echecs sont mesures : (1) l'option « lohn » n'existe pas dans le filtre archive repliee — la liste des domaines se construit sur les entrees chargees (12 repliee, 28 depliee) ; (2) replier remet le domaine a « — waehlen — », donc les deux lectures ne portent plus sur la meme fenetre. L'A/B reste a faire avec un domaine present dans les deux etats.",
+    "effet_sur_mes_chiffres": "Les ABSENCES sont intactes : un dedoublement ajoute des lignes, il n'en cache aucune. Les identites de couverture tiennent (les deux cotes gonflent pareil). Les comptes ABSOLUS d'octobre sont gonfles : 138 annoncees pour 127 empreintes distinctes, 11 lignes en trop. Septembre, mois clos : 35 = 35 = 35, zero doublon. Le W43 0→27 du bloc 13 se lit comme un MAJORANT."
   }
 }

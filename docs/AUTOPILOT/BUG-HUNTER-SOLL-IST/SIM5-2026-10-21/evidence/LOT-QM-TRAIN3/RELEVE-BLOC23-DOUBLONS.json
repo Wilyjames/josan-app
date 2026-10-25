@@ -1,0 +1,174 @@
+{
+  "lot": "lot-mesures-qm-train3",
+  "bloc": 23,
+  "titel": "une ou deux ? l'archive dépliée double-t-elle la ligne ?",
+  "erzeugtAm": "2026-10-25T13:40:00.532Z",
+  "basis": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "konto": "p-rolle-qm",
+  "frage": "S2 dit avoir ecrit UNE entree de chaque code ; le bloc 22 en voit DEUX. Et octobre montre 11 doublons d'empreinte la ou septembre (clos) en montre zero.",
+  "morceau": {
+    "rand_anfang": {
+      "ok": true,
+      "status": 200,
+      "morceau": "index-D4ndsxHK",
+      "gelesenAm": "2026-10-25T13:40:00.749Z"
+    },
+    "rand_ende": {
+      "ok": true,
+      "status": 200,
+      "morceau": "index-D4ndsxHK",
+      "gelesenAm": "2026-10-25T13:42:08.817Z"
+    },
+    "fenster_anfang": "index-D4ndsxHK",
+    "fenster_ende": "index-D4ndsxHK",
+    "relevés": 4,
+    "gemischt": false,
+    "verdict": "bloc homogène sur index-D4ndsxHK"
+  },
+  "gesten": [
+    {
+      "was": "déplier l'archive",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "domaine « lohn »",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "lire 2026-10, archive DÉPLIÉE",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "replier l'archive",
+      "ok": true,
+      "grund": null
+    },
+    {
+      "was": "replier sans perdre les filtres",
+      "ok": false,
+      "grund": "filtre passé de « 💶 Lohn▾ » à « — wählen —▾ » : la comparaison ne vaut rien"
+    }
+  ],
+  "zugeklappt": {
+    "annonce": 0,
+    "gerendert": 0,
+    "empreintes_einzig": 0,
+    "doppelte": 0,
+    "ziele": {},
+    "filter_bereich": "— wählen —▾",
+    "filter_zeitraum": "Monat▾",
+    "kurve": [
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "konvergiert": true
+  },
+  "aufgeklappt": {
+    "annonce": 138,
+    "gerendert": 138,
+    "empreintes_einzig": 127,
+    "doppelte": 11,
+    "ziele": {
+      "azk_korrektur_zurueckgenommen": {
+        "zeilen": 2,
+        "empreintes_einzig": 1,
+        "zeiten": [
+          "25.10.2026, 13:53",
+          "25.10.2026, 13:53"
+        ],
+        "mit_grund": 2,
+        "detail": [
+          {
+            "zeit": "25.10.2026, 13:53",
+            "empreinte": 1233935801,
+            "hat_grund": true
+          },
+          {
+            "zeit": "25.10.2026, 13:53",
+            "empreinte": 1233935801,
+            "hat_grund": true
+          }
+        ]
+      },
+      "azk_korrektur_gesetzt": {
+        "zeilen": 2,
+        "empreintes_einzig": 1,
+        "zeiten": [
+          "25.10.2026, 13:52",
+          "25.10.2026, 13:52"
+        ],
+        "mit_grund": 2,
+        "detail": [
+          {
+            "zeit": "25.10.2026, 13:52",
+            "empreinte": 815474342,
+            "hat_grund": true
+          },
+          {
+            "zeit": "25.10.2026, 13:52",
+            "empreinte": 815474342,
+            "hat_grund": true
+          }
+        ]
+      },
+      "azk_korrektur": {
+        "zeilen": 2,
+        "empreintes_einzig": 2,
+        "zeiten": [
+          "07.10.2026, 10:12",
+          "07.10.2026, 10:12"
+        ],
+        "mit_grund": 2,
+        "detail": [
+          {
+            "zeit": "07.10.2026, 10:12",
+            "empreinte": 1106933433,
+            "hat_grund": true
+          },
+          {
+            "zeit": "07.10.2026, 10:12",
+            "empreinte": 1504093248,
+            "hat_grund": true
+          }
+        ]
+      }
+    },
+    "filter_bereich": "💶 Lohn▾",
+    "filter_zeitraum": "Monat▾",
+    "kurve": [
+      138,
+      138,
+      138,
+      138,
+      138
+    ],
+    "konvergiert": true
+  },
+  "urteil": {
+    "filter_gehalten": false,
+    "verdoppelt": [
+      "azk_korrektur_gesetzt (déplié : 2 lignes pour 1 empreinte(s))",
+      "azk_korrektur_zurueckgenommen (déplié : 2 lignes pour 1 empreinte(s))"
+    ],
+    "echt": [
+      "azk_korrektur : 2 ligne(s), 2 empreinte(s), heures 07.10.2026, 10:12/07.10.2026, 10:12"
+    ],
+    "doublons_gesamt_zugeklappt": 0,
+    "doublons_gesamt_aufgeklappt": 11,
+    "satz": "NON CONCLUANT — replier l'archive a changé les filtres, les deux lectures ne portent pas sur la même fenêtre."
+  },
+  "anmeldung": {
+    "lebt": true,
+    "grund": "session ouverte pour p-rolle-qm (barre laterale a l'ecran apres 19 s)",
+    "sekunden": 18.6
+  },
+  "fehler": [],
+  "filter_gehalten": false,
+  "schreibversuche_arretees": 216
+}

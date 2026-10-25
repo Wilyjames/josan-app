@@ -1672,3 +1672,108 @@ je l'avais à portée, et je ne l'ai lancé qu'une fois la correction reçue.
 
 **Aucun verdict de ce lot ne change.** Ce qui change est une phrase de
 soutien que je m'étais accordée.
+
+---
+
+## ㉘ BLOCS 22-23 — ★ LE TÉMOIN A BASCULÉ. ET IL COMPTAIT DOUBLE.
+
+**Garde de bloc** — les deux blocs homogènes sur `index-D4ndsxHK`, **après**
+la pose.
+
+S2 annonce avoir journalisé, le 25.10 à **12:52 et 12:53 Z**, une correction
+AZK et sa reprise (Alice Muster, mois 2026-11). Mes deux relevés de témoin
+sont de **11:58 Z** et **12:20 Z** : **antérieurs**. Leur « absent » ne valait
+que pour leur instant — la matière existe maintenant.
+
+### ★ LA BASCULE DU TRAIN 24 EST CONSTATÉE
+
+Domaine `lohn`, mois 2026-10, **couverture entière** (138 annoncées = 138
+rendues, sous le plafond), comptes convergés :
+
+| code | avant la pose (blocs 9 et 12) | **maintenant** |
+|---|---|---|
+| `azk_korrektur` (`NachweisTab.jsx:168`) | présent, `💬` | présent, `💬` — *inchangé, il l'avait déjà* |
+| **`azk_korrektur_gesetzt`** (`azk.js:115`) | **absent** | **PRÉSENT — avec son `💬`** |
+| **`azk_korrektur_zurueckgenommen`** (`azk.js:146`) | **absent** | **PRÉSENT — avec son `💬`** |
+| `lohn_sonderfall_gesetzt` | absent | absent |
+| `lohn_sonderfall_aufgehoben` | absent | absent |
+
+**C'est la bascule que le train 24 apportait**, et elle est constatée sur les
+deux codes qui, dans la source d'avant, ne passaient leur motif qu'en
+`nachher` et `details.grund`. Le piège a été évité comme il devait l'être :
+les codes sont comparés par **égalité exacte** sur `data-wert`, jamais par
+sous-chaîne — `azk_korrektur` est un préfixe des deux autres.
+
+Les deux `lohn_sonderfall_*` restent absents, ce qui recoupe S2 : ses deux
+autres mesures sont `BLOCKED_ENV` faute d'un jour d'Einsatz.
+
+### ⚠ ET MON COMPTE ÉTAIT FAUX : UNE ENTRÉE, DEUX LIGNES
+
+Le bloc 22 voyait **2 lignes** de chaque code. S2 dit n'en avoir écrit
+**qu'une** de chaque. J'ai mesuré au lieu de choisir — empreinte du texte
+entier de chaque ligne, plus l'heure affichée :
+
+| code | lignes | **empreintes distinctes** | heures |
+|---|---|---|---|
+| `azk_korrektur_gesetzt` | 2 | **1** | 25.10 13:52 / 25.10 **13:52** |
+| `azk_korrektur_zurueckgenommen` | 2 | **1** | 25.10 13:53 / 25.10 **13:53** |
+| `azk_korrektur` (témoin de contrôle) | 2 | **2** | 07.10 10:12 / 07.10 10:12 |
+
+**Deux lignes, une seule empreinte, la même minute : c'est UNE entrée rendue
+DEUX FOIS.** Et le contrôle tient : la paire `azk_korrektur` du 07.10, lue
+dans la même vue, porte **deux empreintes différentes** — deux entrées
+réelles, elles. Le dédoublement est donc **sélectif**, pas un artefact de ma
+mesure.
+
+> **`VERLAUF-DOPPELZAEHLUNG-ARCHIV-01`, l'écart porté par S2, est REPRODUIT
+> ici par une autre ligne et sur d'autres entrées.** Je ne propose pas de
+> cause — `CONSIGNES-SIM5 §8` veut la recette sans mon raisonnement.
+> **repro** : `/verlauf`, déplier l'archive, Bereich = `lohn`,
+> Zeitraum = `Monat` / le mois courant ; attendre que `.vlf-zahl` cesse de
+> changer ; pour une entrée écrite le jour même, comparer le nombre de
+> lignes portant son `data-wert` au nombre de textes de ligne distincts, et
+> relever l'heure affichée de chacune.
+> **Limite, dite d'avance** : deux entrées réellement distinctes dont TOUT le
+> texte rendu coïncide seraient comptées comme un doublon. Ce qui écarte
+> cette lecture ici, c'est le témoignage de S2 — elle n'a posé qu'un geste de
+> chaque — et le contrôle du 07.10, où deux lignes de même code et même
+> minute donnent bien deux empreintes.
+
+### L'A/B que je voulais faire, et pourquoi il n'a pas eu lieu
+
+Je voulais comparer la même fenêtre **archive repliée** puis **dépliée**.
+Deux obstacles, tous deux mesurés, aucun contourné :
+
+1. Premier essai : **l'option `lohn` n'existe pas dans le filtre quand
+   l'archive est repliée** — la liste des domaines se construit sur les
+   entrées chargées (12 domaines repliée, 28 dépliée). Le bloc est sorti en
+   **INCOMPLET (3/4 relevés)**, comme il devait.
+2. Essai inversé — déplier, poser les filtres, lire, puis replier sans y
+   toucher : **replier a remis le domaine à « — wählen — »**. Les deux
+   lectures ne portaient plus sur la même fenêtre, et le bloc l'a dit :
+   **NON CONCLUANT**, filtres vérifiés des deux côtés.
+
+**L'A/B reste donc à faire**, et il demandera un domaine présent dans les
+deux états. Ce n'est pas nécessaire pour le constat ci-dessus, qui tient sur
+les empreintes et les heures.
+
+### Ce que le dédoublement fait à MES propres chiffres
+
+| | |
+|---|---|
+| **Les absences** | **intactes.** Un dédoublement ajoute des lignes, il n'en cache aucune. Une absence prouvée sous inflation reste une absence |
+| Les identités de couverture (169 = 35 + 134, 173 = 35 + 138) | **tiennent** — les deux côtés sont gonflés pareil |
+| Les comptes **absolus** d'octobre | **gonflés** : 138 annoncées pour **127** empreintes distinctes, soit **11 lignes en trop** |
+| Septembre (mois clos) | **35 = 35 = 35, zéro doublon** — cohérent : rien n'y a été écrit aujourd'hui |
+| Le `W43 : 0 → 27` du bloc 13 | **à lire comme un majorant** : s'il contient des doublons, les gestes réels sont moins nombreux. S2 l'estime à « au plus ~13 » |
+
+### Une correction à faire à S2, dans l'autre sens
+
+S2 écrit que ses deux écritures expliquent « au plus 2 » de mes 27.
+**Les horodatages disent zéro** : ma lecture de `W43 = 27` est du bloc 13,
+**12:26:05 Z**, et ses écritures sont de **12:52 et 12:53 Z** — vingt-six
+minutes plus tard. Elle s'attribue une part qu'elle n'a pas. Je le lui dis :
+la symétrie de la rigueur veut qu'on corrige aussi les aveux excessifs.
+
+**Preuves** : `RELEVE-BLOC22-TEMOIN.json`, `RELEVE-BLOC23-DOUBLONS.json`
+(y compris le premier essai sorti en INCOMPLET).
