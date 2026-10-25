@@ -24,6 +24,25 @@ passe — `ist/chapitre-01.json` le nomme `actual: null`, pas deviné. À
 compléter avant de clore S004-M04/M05 au même niveau que M01-M03
 (`BLANC-S1B-S004-S012-PROFIL-ADRESSE`, déjà fermé pour M01-M03 par S1B).
 
+## Chapitre 2 — S006 PASS (5/5), S008 reste NOT_RUN (précaution)
+
+`chap2-s006-s007-s009.mjs` (déjà écrit, rejoué tel quel sous
+`p-rolle-verwaltung`) : S006-M01..M05 PASS — cinq fiches stables vues par
+filtre, renommage de M02 testé par le parcours prévu (ID conservé, persisté
+après rechargement, aucune seconde fiche), puis restauré et revérifié.
+
+**S008 (Lohnbuchhaltung, p-rolle-lohn) reste NOT_RUN — blocage de prudence,
+pas un refus de l'app.** L'onglet Lohn (automatisch) → Konditionen rend
+d'abord une liste « Funktion attribuée » qui porte TOUT le personnel réel du
+staging, hors de portée du champ de recherche de cet écran (vérifié dans
+`LohnBereich.jsx:2666` : la recherche globale ne couvre pas l'onglet
+Konditionen). Deux captures prises par erreur dans cette passe (table
+complète + relevé de texte plein écran) montraient des personnes réelles
+hors des cinq salariés — **détruites avant tout commit, rien n'a été
+poussé**, conformément à CONSIGNES-SIM5.md §7. Le détail et le point de
+reprise exact (trouver la grille « Stundensätze je Funktion », capturer
+seulement l'élément de la fonction testée) sont dans `ist/chapitre-02.json`.
+
 ## Avant la reprise : le mur rencontré, et la préparation documentaire
 
 ## Le mur rencontré, avant tout geste à l'écran
@@ -88,7 +107,11 @@ conformément à §0 de `CONSIGNES-SIM5.md` (« la preuve d'écran vient avant �
 
 ## Prochaine action exacte
 
-Chapitre 2 (`LISTE-ORDONNEE-PAR-CHAPITRE.md`) : S006-M01..M05 (Verwaltung) et
-S008-M01..M05 (Lohnbuchhaltung), 10 instances. Écrire un script sur le
-patron de `chap2-s006-s007-s009.mjs` (à relire et vérifier contre le build
-servi actuel avant réemploi), mesurer, pousser.
+1. Finir S008 (chapitre 2) : localiser la grille « Stundensätze je
+   Funktion » dans `KonditionenTab` (`src/modules/lohn/components/LohnBereich.jsx`,
+   autour de `setLohnSatz`/`sd.loehne`), vérifier si elle est filtrable ou si
+   elle ne porte que les ~16 fonctions (pas les salariés — donc aucun nom
+   réel à masquer), et capturer SCOPÉ à la ligne de la fonction testée.
+2. Chapitre 3 (`LISTE-ORDONNEE-PAR-CHAPITRE.md`) : 29 instances, 7 étapes
+   (S012, S010, S011, S013, S014, S015, S016), scripts existants
+   `chap3-*.mjs` à relire avant réemploi.
