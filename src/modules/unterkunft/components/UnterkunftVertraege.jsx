@@ -7,7 +7,7 @@
 //    règle 19), six statuts, acomptes cumulés, In Klärung décidé (§5D).
 //  · Regeln : les seuils du module, réglés ICI, jamais codés en dur (§17).
 // ============================================================
-import { useState } from "react";
+import { useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
@@ -39,13 +39,33 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
   schreibRechte = null }) {
   const [form, setForm] = useState({ ...FORM_LEER, von: heute() });
   const [regelForm, setRegelForm] = useState(null);
+
+/** 25.10.2026 · GATE SWEEP ⓿ — LA CLEF DE L'ACTE, FRAPPÉE PAR L'ÉCRAN.
+ *  La garde du groupe ① vit dans la porte (`repository.js:1428` pour le bail,
+ *  `:1216` pour l'affectation) et ne s'exécute QUE si l'appelant lui donne sa
+ *  clef : sans elle, deux appels en vol écrivent deux enregistrements, et la
+ *  règle 13 (« un contrat ne se supprime pas ») interdit d'effacer le double.
+ *  Elle n'était frappée nulle part ici — mesuré par le rejeu du banc, cellules
+ *  DOUBLE CLICK et IDEMPOTENCE, avec `"clientRequestId":null` dans la pièce
+ *  écrite. Même idiome que `FuhrparkBereich.jsx:1073` : une clef par acte EN
+ *  ATTENTE, reposée à null quand l'acte a réussi — deux actes délibérés
+ *  gardent donc deux clefs (clause ⑬ de `gs1-rejeu-garde`). */
+  const neuRufRef = useRef(null);
+  const neuRuf = () => (neuRufRef.current = neuRufRef.current
+    || ("ukv-neu-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
+  // Le retour (`beenden`) se frappe PAR CONTRAT : deux contrats clos sont deux
+  // actes, le même contrat cliqué deux fois est un seul.
+  const endeRufRef = useRef({});
+  const endeRuf = (id) => (endeRufRef.current[id] = endeRufRef.current[id]
+    || ("ukv-ende-" + Math.random().toString(36).slice(2, 12) + "-" + Date.now().toString(36)));
   const darfIchSchreiben = darfSchreiben("unterkunft", drole, schreibRechte);
 
   const hausVon = (id) => unterkuenfte.find((u) => u.id === id);
 
   const anlegen = async () => {
     try {
-      await unterkunftVertragRepository.anlegen(form, akteur);
+      await unterkunftVertragRepository.anlegen({ ...form, clientRequestId: neuRuf() }, akteur);
+      neuRufRef.current = null;
       setForm({ ...FORM_LEER, von: heute() });
       toast && toast(tt("Vertrag angelegt ✓"));
     } catch (e) { toast && toast(e.message, "err"); }
@@ -61,7 +81,8 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
     if (!a || !a.ok) return;
     const grund = a.text;
     try {
-      await unterkunftVertragRepository.beenden(v.id, heute(), akteur, grund);
+      await unterkunftVertragRepository.beenden(v.id, heute(), akteur, grund, endeRuf(v.id));
+      delete endeRufRef.current[v.id];
       toast && toast(tt("Vertrag beendet — bleibt dokumentiert."));
     } catch (e) { toast && toast(e.message, "err"); }
   };
