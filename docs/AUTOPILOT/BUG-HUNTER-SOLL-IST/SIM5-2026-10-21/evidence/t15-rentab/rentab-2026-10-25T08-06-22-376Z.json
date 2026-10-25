@@ -1,0 +1,62 @@
+{
+ "konto": "p-rolle-master",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "horodatage": "2026-10-25T08:06:04.135Z",
+ "etapes": [
+  {
+   "pfad": "/rentab",
+   "passage": "ouverture",
+   "selects": [],
+   "musterstadt": [],
+   "texte": "Rentabilität je Baustelle 99+ 🔎 🌙 Deutsch ▾ 🔑 STATISTIK › Rentabilität je Baustelle ☆ 🔗 Link kopieren JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 52 Lage öffnen 🚨 WIRTSCHAFTS-ALARME (15) DOPPELT? frei/kraftstoff · 250,00 € zweimal im selben Monat auf VT2609-B06 Nürnberg ( + kraftstoff_anfrage) — doppelt? DOPPELT? verpflegung/material · 600,00 € zweimal im selben Monat auf VT2609-B04 Saarbrücken ( + material_ausgabe) — doppelt? DOPPELT? verpflegung/unterkunft · 600,00 € zweimal im selben Monat auf VT2609-B03 Karlsruhe ( + unterkunft) — doppelt? DOPPELT? leasing/kraftstoff · 300,00 € zweimal im selben Monat auf VT2609-B01 Frankfurt ( + kraftstoff_anfrage) — doppelt? DOPPELT? verpflegung/kraftstoff · 400,00 € zweimal im selben Monat auf VT2609-B02 Mannheim ( + kraftstoff_anfrage) — doppelt? DOPPELT? steuern/kraftstoff · 300,00 € zweimal im selben Monat auf VT2609-B02 Mannheim ( + kraftstoff_anfrage) — doppelt? DOPPELT? verpflegung/kraftstoff · 200,00 € zweimal im selben Monat auf VT2609-B05 Darmstadt ( + kraftstoff_anfrage) — doppelt? DOPPELT? psa_kleidung/kraftstoff · 200,00 € zweimal im selben Monat auf VT2609-B05 Darmstadt ( + kraftstoff_anfrage) — doppelt? DOPPELT? frei/kraftstoff · 300,00 € zweimal im selben Monat auf VT2609-B07 Kaiserslautern ( + kraftstoff_anfrage) — doppelt? DOPPELT? fremdleistung/kraftstoff · 500,00 € zweimal im selben Monat auf VT2609-B06 Nürnberg ( + kraftstoff_anfrage) — doppelt? DOPPELT? material/kraftstoff · 300,00 € zweimal im selben Monat auf VT2609-B03 Karlsruhe (material_ausgabe + kraftstoff_anfrage) — doppelt? DOPPELT? material/kraftstoff · 400,00 € zweimal im selben Monat auf VT2609-B06 Nürnberg (material_ausgabe + kraftstoff_anfrage) — doppelt? DOPPELT? material/kraftstoff · 300,00 € zweimal im selben Monat auf VT2609-B07 Kaiserslautern (material_ausgabe + kraftstoff_anfrage) — doppelt? DOPPELT? material/unterkunft · 250,00 € zweimal im selben Monat auf VT2609-B07 Kaiserslautern (material_ausgabe + unterkunft) — doppelt? DOPPELT? material · 25,00 € zweimal im selben Monat auf BE-EL2 Probekasten 2026-10-07 (material_ausgabe + material_verlust) — doppelt? 🎛 BAUSTELLEN-PILOTAGE — 🔴 0 · 🟠 0 · ⚪ 25 · 🟢 0 POTENZIAL OFFEN: 10,00 € Rot zuerst, dann Orange, dann unvollständige Daten, dann Grün. Jede Zeile öffnet Ursachen, Entscheidungen und Simulation. Die Prognose kann eine heute noch rentable Baustelle rot färben — besser jetzt als bei Projektende. BAUSTELLE ERLÖSE KOSTEN ERGEBNIS MARGE ",
+   "tableaux": [
+    {
+     "entetes": [
+      "BAUSTELLE",
+      "ERLÖSE",
+      "KOSTEN",
+      "ERGEBNIS",
+      "MARGE",
+      "PROGNOSE",
+      "STATUS",
+      "POTENZIAL",
+      "ENTSCHEIDUNG"
+     ],
+     "total_lignes": 25,
+     "lignes": []
+    },
+    {
+     "entetes": [
+      "BAUSTELLE",
+      "KUNDE",
+      "ERLÖS",
+      "LOHN",
+      "KRAFTSTOFF",
+      "MATERIAL",
+      "SONSTIGE",
+      "PAUSCHAL-UMLAGE",
+      "KOSTEN",
+      "GEWINN",
+      "MARGE",
+      ""
+     ],
+     "total_lignes": 25,
+     "lignes": []
+    }
+   ]
+  },
+  {
+   "pfad": "/finanzen",
+   "passage": "ouverture",
+   "selects": [],
+   "musterstadt": [],
+   "texte": "Kosten & Erlöse 99+ 🔎 🌙 Deutsch ▾ 🔑 STEUERUNG › Kosten & Erlöse ☆ 🔗 Link kopieren JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 52 Lage öffnen Baustellen Überblick Zeit & Trend Rentabilität Bericht Stammdaten Woche Monat — wählen — ▾ 🏗 ERLÖS JE BAUSTELLE · OKTOBER 2026 Alles beginnt bei der Baustelle — je Baustelle laufen ⬇ Einnahmen und ⬆ Ausgaben (Stundenlohn der Beteiligten inkl. Zuschläge · Kraftstoff der Baustelle · Pauschalen · reale Ausgaben) parallel; Tag für Tag entsteht daraus Gewinn oder Verlust. Erlös zuordnen: AUTOMATISCH — Rechnungs-Nr. am Kasten (aus der Excel gelesen oder hier eingetragen) holt die Beträge aus der stillen Rechnungsausgang-Datenbank. Oder MANUELL — Nr. + Betrag für den Einsatzzeitraum. Verteilung pro-rata der Netto-Stunden je Tag; was eine Baustelle verbraucht, wird für die anderen abgezogen. 0 BAUSTELLEN IN DER PERIODE 0 MIT ERLÖS 0 NOCH OHNE ERLÖS 0,00 € ERLÖS DER PERIODE 🚫 BEZAHLT, ABER KEINER BAUSTELLE ZUGEORDNET (8) — diese Beträge zählen NIRGENDWO. Nr., A-Nummer, Baustelle oder Zeitraum prüfen. Nr. RE-VT2609-9001 · 34400,00 € · ohne Baustelle · 24.09.26–07.10.26 — keine passende Schicht gefunden Nr. RE-VT2609-9002 · 27500,00 € · ohne Baustelle · 24.09.26–07.10.26 — keine passende Schicht gefunden Nr. RE-VT2609-9003 · 28000,00 € · ohne Baustelle · 24.09.26–07.10.26 — keine passende Schicht gefunden Nr. RE-VT2609-9003-N1 · 2600,00 € · ohne Baustelle · 29.09.26–07.10.26 — keine passende Schicht gefunden Nr. RE-VT2609-9004 · 18500,00 € · ohne Baustelle · 24.09.26–07.10.26 — keine passende Schicht gefunden Nr. RE-VT2609-9005 · 21000,00 € · ohne Baustelle · 24.09.26–07.10.26 — keine passende Schicht gefunden Nr. RE-VT2609-9006 · 38600,00 € · ohne Baustelle · 24.09.26–07.10.26 — keine passende Schicht gefunden Nr. RE-VT2609-9007 · 18700,00 € · ohne Baustelle · 24.09.26–07.10.26 — keine passende Schicht gefunden Keine Baustellen in dieser Periode.",
+   "tableaux": []
+  }
+ ],
+ "arrivee": {
+  "ok": true,
+  "grund": "maison posée"
+ },
+ "build": "index-C6paDQ0l.js"
+}
