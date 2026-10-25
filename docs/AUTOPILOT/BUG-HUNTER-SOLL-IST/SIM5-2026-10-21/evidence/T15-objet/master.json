@@ -1,0 +1,45 @@
+{
+ "schema": "t15-objet-salarie-v1",
+ "role": "master",
+ "konto": "p-rolle-master",
+ "ligne": "S1",
+ "t0_berlin": "2026-10-25T05:40:28.835Z",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "resultats": [
+  {
+   "vue": "stamm",
+   "pfad_demande": "/stamm",
+   "arrivee": {
+    "ok": true,
+    "grund": "maison posée"
+   },
+   "chemin_obtenu": "/stamm",
+   "maison": true,
+   "build": "CYSAOpSH",
+   "longueur_texte": 90171,
+   "salaries_trouves": [
+    {
+     "id": "M01",
+     "nom": "Alice Muster"
+    },
+    {
+     "id": "M02",
+     "nom": "Benoit Muster"
+    },
+    {
+     "id": "M03",
+     "nom": "Cem Muster"
+    },
+    {
+     "id": "M04",
+     "nom": "Daria Muster"
+    },
+    {
+     "id": "M05",
+     "nom": "Elena Beispiel"
+    }
+   ],
+   "extrait": "🎓 Tutorial PLANUNG 237 › ▾ «personne masquée» 177 «personne masquée» 11 Material 19 Material-QR 19 Leistungsnachweise 11 Notation & Stellungnahme STATISTIK › ▾ Rentabilität je «personne masquée» PERSONAL & KOSTEN › ▾ Dokumente & «personne masquée» PSA & «personne masquée». Unterlagen SMART › ▾ «personne masquée» GESCHÄFTSFÜHRUNG › ▾ «personne masquée» KOORDINATION › ▾ «personne masquée» STEUERUNG › ▾ «personne masquée» & «personne masquée» & Erlöse KOMMUNIKATION 31 › ▾ «personne masquée» 14 «personne masquée» 2 Anträge 15 Abwesenheiten MEINE AUFGABEN › ▾ «personne masquée» UNTERKUNFT & FAHRTEN › ▾ «personne masquée» FUHRPARK › ▾ «personne masquée» ↔ «personne masquée» ADAC TÜV & «personne masquée» je «personne masquée» VERWALTUNG 11 › ▾ «personne masquée» 11 PROJEKTMANAGEMENT › ▾ Projekte & Nachträge QUALITÄT › ▾ QM-«personne masquée» & «personne masquée» PROTOKOLL › ▾ «personne masquée» SYSTEM › ▾ System-Health TEAM › ▾ «personne masquée» ☑ «personne masquée» ordnen MITARBEITER-ANSICHT › AR «personne masquée» AA «personne masquée» AZ «personne masquée» AC «personne masquée» AM «personne masquée» AP «personne masquée» AB «personne masquée» AK «personne masquée» AB «personne masquée» AR «personne masquée» AP «personne masquée» AF «personne masquée» AT «personne masquée» AZ «personne masquée» AA «personne masquée» AD «personne masquée» BA «personne masquée» BV BE-«personne masquée» BK «personne masquée» BM Benoit Muster BB «personne masquée» BB «personne masquée» BT «personne masquée» BŞ «personne masquée» CM «personne masquée» CP «personne masquée» CM Cem Muster CN «personne masquée» CD «personne masquée» DD «personne masquée» DM Daria Muster DF «personne masquée» DK «personne masquée» DP «personne masquée» DI «personne masquée» ES «personne masquée» EN «personne masquée» EB Elena Beispiel EB «personne masquée» EK «personne masquée» EM «personne masquée» EO «personne masquée» EV «personne masquée» FA «personne masquée» FB «personne masquée» FN «personne masquée» FN «personne masquée» GL «personne masquée» GN «personne masquée» GK «personne masquée» GB «personne masquée» HK «personne masquée» HÖ «personne masquée» HM «personne masquée» HK «personne masquée» HK «personne masquée» IP «personne masquée» ID «personne masquée» IG «personne masquée» JR «personne masquée» JJ «personne masquée» JF «personne masquée» JM «personne masquée» JW «personne masquée» JG «personne masquée» KY «personne masquée» KS «personne masquée» KN «personne masquée» LM «personne masquée» LN «personne masquée»´ane LB «personne masquée» LK «personne masquée» LK «personne masquée» MS «personne masquée» MA «personne masquée» MY «personne masquée» MK «personne masquée» MY «personne masquée» MM «personne masquée» MA «personne masquée» MW «personne masquée» ME «personne masquée» MY «personne masquée» MA «personne masquée» MH «personne masquée» MB «personne masquée» MA «personne masquée» NM «personne masquée» NN «personne masquée» NM «personne masquée» NA «personne masquée» OG «personne masquée» PY «personne masquée» PS «personne masquée» PZ «personne masquée» RA «personne masquée» RM «personne masquée» RS «personne masquée» RW «personne masquée» RD «personne masquée» SM «personne masquée» SA «personne masquée» SM «personne masquée» SH «personne masquée» SC «personne masquée» SA Saron afewerki SN «personne masquée» SB «personne masquée» SH «personne masquée» TK «personne masquée» TR «personne masquée» TF «personne masquée» TK «personne masquée» UP U310 Person A UP U310 Person B UD «personne masquée» UV «personne masquée» VN «personne masquée» YF «personne masquée» YY «personne masquée» YB «personne masquée» YT «personne masquée» YF «personne masquée» YM «personne masquée» 🌙 100 % 🔑 Standard ▾ 1 Änderung wartet «personne masquée» 99+ 🔎 🌙 Deutsch ▾ 🔑 VERWALTUNG › Stammdaten ☆ 🔗 Link kopieren JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 52 Lage öffnen 🎭 DEMO-MODUS «personne masquée» zum Vorführen & Testen. Änderungen im Demo-Modus werden NICHT gespeichert und berühren die echten Daten nicht — nur Administrator & Geschäftsführung. 🎭 Demo-Modus starten ⇄ EXCEL · EXPORT / IMPORT · APP-WEITERGABE Excel exportieren Excel importieren ☁ SharePoint importieren 🗑 Einsatzplanung entfernen 📲 App-Datei mit Daten (für Mitarbeiter) Export enthält Stammdaten, alle Wochen (Marker-Struktur inkl. Treffpunkt & Ansprechpartner — re-importierbar) und eine flache Einsatzliste. „App-Datei mit Daten“: erzeugt eine HTML-Datei mit eingebettetem Plan — Mitarbeiter öffnen sie direkt und brauchen kein Excel; Rollen- und Master-PIN werden dabei entfernt. € PARAMETER VERBRAUCH L/100 KM VERBRAUCH BUS L/100 KM KRAFTSTOFFPREIS €/L TELEFON CHEFIN (WHATSAPP-BERICHTE) ZIEL-STUNDEN/WOCHE (AUSLASTUNG) 📱 JOSAN — SOZIALE MEDIEN Links zu Facebook, Instagram & TikTok. Erscheinen im Profil jedes Mitarbeiters unter „Josan folgen“ — leer lassen = ausgeblendet. FACEBOOK INSTAGRAM TIKTOK ⏸ PAUSENREGEL — FREI WÄHLBAR «personne masquée»: „ab X «personne masquée» → Y «personne masquée»\". Wirkt direkt auf die NETTO-Stunden (Brutto − Pause) in allen Bilanzen und der Lohnberechnung. Standard: ab 5h→30, ab 9h→45, ab 10h→60. ab Std → «personne masquée» × ab Std → «personne masquée» × ab Std → «personne masquée» × ＋ Stufe hinzufügen «personne masquée»: Schicht 07:00–19:00 = 12h brutto → bei „ab 10h→60\" = 11:00 Netto. Änderungen wirken sofort. 🧩 FUNKTIONEN — EIGENE ERGÄNZEN Die dreizehn Funktionen des Nachweises stehen fest. Braucht der Plan eine weitere Funktion, wird sie hier angelegt — mit eigenem dreistelligem Code, denn ohne Code steigt keine Funktion in den Lohn. Achtung: jede zusätzliche Funktion erhält eine eigene Spalte im Lohn-Nachweis. CODE KÜRZEL BEZEICHNUNG HERKUNFT 100 SI «personne masquée» (fest) 150 SA «personne masquée» (fest) 175 SA W «personne masquée»"
+  }
+ ]
+}

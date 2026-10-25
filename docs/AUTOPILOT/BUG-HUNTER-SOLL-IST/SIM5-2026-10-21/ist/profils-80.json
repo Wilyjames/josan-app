@@ -1,827 +1,990 @@
 {
- "schema": "sim5-s3-profils-80-v1",
- "consolide_par": "S3 (ligne des droits)",
- "maj_le": "2026-10-21T14:31:54.063Z",
- "repartition_arbitree": "coordination du 21.10 vers 13 h : les 80 contrôles se répartissent par propriétaire du compte (S1 30, S2 15, S3 15, S4 10, S5 10). S3 écrit le Soll (DROITS-ATTENDUS.md), fournit l'instrument (scripts/s3/mesure-droits.mjs) et consolide ici.",
- "soll_ref": "DROITS-ATTENDUS.md",
- "instrument": "node docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/scripts/s3/mesure-droits.mjs <role>",
+ "schema": "sim5-department-checks-ist-v2",
+ "maj_le": "2026-10-25T05:47:32.313Z",
+ "consolide_par": "T15 (mesure du 25.10, branche t15-mesure-controles-80)",
+ "soll_ref": "DROITS-ATTENDUS.md § 4 ; paket/02-SOLL-144-ETAPES.json#departments[].employee_checks",
+ "arbitrage": "coordination du 25.10 (brief d2) : la preuve « porte » (menu conforme + écrans interdits rabattus) seule NE FERME PAS une cellule DEP-<role>-M0x — le contrat l'exige PAR SALARIÉ (objet de CE salarié retrouvé). Les 20 cellules jadis comptées PASS par S2/S5 sur la seule preuve porte (DEP-lohn, DEP-lnb, DEP-unterkunft) sont donc re-mesurées ici avec la dimension objet ; DEP-fahrgemeinschaft avait déjà cette dimension (S5B, 24-25.10), reprise telle quelle.",
+ "environment": "staging (https://josan-app-staging.josan-cockpit.workers.dev)",
+ "executed_by": "T15",
  "total": 80,
  "totaux_par_statut": {
-  "EN_ATTENTE_DE_LA_LIGNE": 65,
-  "BLOCKED_ENV": 15
+  "PASS": 34,
+  "NOT_RUN": 36,
+  "BLOCKED_ENV": 8,
+  "FAILED": 2
  },
- "par_ligne": {
-  "S1": {
-   "controles": 30,
-   "profils": [
-    "chefin",
-    "einsatzleiter",
-    "master",
-    "mitarbeiter",
-    "teamleiter",
-    "verwaltung"
-   ],
-   "statuts": {
-    "EN_ATTENTE_DE_LA_LIGNE": 30
-   }
-  },
-  "S2": {
-   "controles": 15,
-   "profils": [
-    "lnb",
-    "lohn",
-    "qm"
-   ],
-   "statuts": {
-    "EN_ATTENTE_DE_LA_LIGNE": 15
-   }
-  },
-  "S3": {
-   "controles": 15,
-   "profils": [
-    "kraftstoff",
-    "projektmanager",
-    "statistiker"
-   ],
-   "statuts": {
-    "BLOCKED_ENV": 15
-   }
-  },
-  "S4": {
-   "controles": 10,
-   "profils": [
-    "fuhrpark",
-    "material"
-   ],
-   "statuts": {
-    "EN_ATTENTE_DE_LA_LIGNE": 10
-   }
-  },
-  "S5": {
-   "controles": 10,
-   "profils": [
-    "fahrgemeinschaft",
-    "unterkunft"
-   ],
-   "statuts": {
-    "EN_ATTENTE_DE_LA_LIGNE": 10
-   }
-  }
- },
- "controles": [
+ "department_checks": [
   {
    "id": "DEP-master-M01",
-   "role": "master",
    "employee": "M01",
-   "ligne_proprietaire": "S1",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S1, qui tient le compte « p-rolle-master » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-master.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": []
+   "expected": "Objet de M01 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "PASS",
+   "ist": {
+    "employee": "M01",
+    "role": "master",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/master.json) ; fiche Stammdaten de M01 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-master, build CYSAOpSH, 25.10"
+   },
+   "evidence": [
+    "evidence/S1-profils/master.json",
+    "evidence/T15-objet/master.json"
+   ]
   },
   {
    "id": "DEP-master-M02",
-   "role": "master",
    "employee": "M02",
-   "ligne_proprietaire": "S1",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S1, qui tient le compte « p-rolle-master » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-master.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": []
+   "expected": "Objet de M02 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "PASS",
+   "ist": {
+    "employee": "M02",
+    "role": "master",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/master.json) ; fiche Stammdaten de M02 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-master, build CYSAOpSH, 25.10"
+   },
+   "evidence": [
+    "evidence/S1-profils/master.json",
+    "evidence/T15-objet/master.json"
+   ]
   },
   {
    "id": "DEP-master-M03",
-   "role": "master",
    "employee": "M03",
-   "ligne_proprietaire": "S1",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S1, qui tient le compte « p-rolle-master » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-master.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": []
+   "expected": "Objet de M03 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "PASS",
+   "ist": {
+    "employee": "M03",
+    "role": "master",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/master.json) ; fiche Stammdaten de M03 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-master, build CYSAOpSH, 25.10"
+   },
+   "evidence": [
+    "evidence/S1-profils/master.json",
+    "evidence/T15-objet/master.json"
+   ]
   },
   {
    "id": "DEP-master-M04",
-   "role": "master",
    "employee": "M04",
-   "ligne_proprietaire": "S1",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S1, qui tient le compte « p-rolle-master » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-master.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": []
+   "expected": "Objet de M04 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "PASS",
+   "ist": {
+    "employee": "M04",
+    "role": "master",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/master.json) ; fiche Stammdaten de M04 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-master, build CYSAOpSH, 25.10"
+   },
+   "evidence": [
+    "evidence/S1-profils/master.json",
+    "evidence/T15-objet/master.json"
+   ]
   },
   {
    "id": "DEP-master-M05",
-   "role": "master",
    "employee": "M05",
-   "ligne_proprietaire": "S1",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S1, qui tient le compte « p-rolle-master » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-master.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": []
+   "expected": "Objet de M05 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "PASS",
+   "ist": {
+    "employee": "M05",
+    "role": "master",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/master.json) ; fiche Stammdaten de M05 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-master, build CYSAOpSH, 25.10"
+   },
+   "evidence": [
+    "evidence/S1-profils/master.json",
+    "evidence/T15-objet/master.json"
+   ]
   },
   {
    "id": "DEP-chefin-M01",
-   "role": "chefin",
    "employee": "M01",
-   "ligne_proprietaire": "S1",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S1, qui tient le compte « p-rolle-chefin » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-chefin.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": []
+   "expected": "Objet de M01 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "PASS",
+   "ist": {
+    "employee": "M01",
+    "role": "chefin",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/chefin.json) ; fiche Stammdaten de M01 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-chefin, build CYSAOpSH, 25.10"
+   },
+   "evidence": [
+    "evidence/S1-profils/chefin.json",
+    "evidence/T15-objet/chefin.json"
+   ]
   },
   {
    "id": "DEP-chefin-M02",
-   "role": "chefin",
    "employee": "M02",
-   "ligne_proprietaire": "S1",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S1, qui tient le compte « p-rolle-chefin » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-chefin.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": []
+   "expected": "Objet de M02 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "PASS",
+   "ist": {
+    "employee": "M02",
+    "role": "chefin",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/chefin.json) ; fiche Stammdaten de M02 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-chefin, build CYSAOpSH, 25.10"
+   },
+   "evidence": [
+    "evidence/S1-profils/chefin.json",
+    "evidence/T15-objet/chefin.json"
+   ]
   },
   {
    "id": "DEP-chefin-M03",
-   "role": "chefin",
    "employee": "M03",
-   "ligne_proprietaire": "S1",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S1, qui tient le compte « p-rolle-chefin » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-chefin.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": []
+   "expected": "Objet de M03 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "PASS",
+   "ist": {
+    "employee": "M03",
+    "role": "chefin",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/chefin.json) ; fiche Stammdaten de M03 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-chefin, build CYSAOpSH, 25.10"
+   },
+   "evidence": [
+    "evidence/S1-profils/chefin.json",
+    "evidence/T15-objet/chefin.json"
+   ]
   },
   {
    "id": "DEP-chefin-M04",
-   "role": "chefin",
    "employee": "M04",
-   "ligne_proprietaire": "S1",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S1, qui tient le compte « p-rolle-chefin » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-chefin.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": []
+   "expected": "Objet de M04 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "PASS",
+   "ist": {
+    "employee": "M04",
+    "role": "chefin",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/chefin.json) ; fiche Stammdaten de M04 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-chefin, build CYSAOpSH, 25.10"
+   },
+   "evidence": [
+    "evidence/S1-profils/chefin.json",
+    "evidence/T15-objet/chefin.json"
+   ]
   },
   {
    "id": "DEP-chefin-M05",
-   "role": "chefin",
    "employee": "M05",
-   "ligne_proprietaire": "S1",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S1, qui tient le compte « p-rolle-chefin » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-chefin.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": []
+   "expected": "Objet de M05 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "PASS",
+   "ist": {
+    "employee": "M05",
+    "role": "chefin",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/chefin.json) ; fiche Stammdaten de M05 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-chefin, build CYSAOpSH, 25.10"
+   },
+   "evidence": [
+    "evidence/S1-profils/chefin.json",
+    "evidence/T15-objet/chefin.json"
+   ]
   },
   {
    "id": "DEP-teamleiter-M01",
-   "role": "teamleiter",
    "employee": "M01",
-   "ligne_proprietaire": "S1",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S1, qui tient le compte « p-rolle-teamleiter » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-teamleiter.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": []
+   "expected": "Objet de M01 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "PASS",
+   "ist": {
+    "employee": "M01",
+    "role": "teamleiter",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/teamleiter.json) ; fiche Stammdaten de M01 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-teamleiter, build CYSAOpSH, 25.10"
+   },
+   "evidence": [
+    "evidence/S1-profils/teamleiter.json",
+    "evidence/T15-objet/teamleiter.json"
+   ]
   },
   {
    "id": "DEP-teamleiter-M02",
-   "role": "teamleiter",
    "employee": "M02",
-   "ligne_proprietaire": "S1",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S1, qui tient le compte « p-rolle-teamleiter » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-teamleiter.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": []
+   "expected": "Objet de M02 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "PASS",
+   "ist": {
+    "employee": "M02",
+    "role": "teamleiter",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/teamleiter.json) ; fiche Stammdaten de M02 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-teamleiter, build CYSAOpSH, 25.10"
+   },
+   "evidence": [
+    "evidence/S1-profils/teamleiter.json",
+    "evidence/T15-objet/teamleiter.json"
+   ]
   },
   {
    "id": "DEP-teamleiter-M03",
-   "role": "teamleiter",
    "employee": "M03",
-   "ligne_proprietaire": "S1",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S1, qui tient le compte « p-rolle-teamleiter » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-teamleiter.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": []
+   "expected": "Objet de M03 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "PASS",
+   "ist": {
+    "employee": "M03",
+    "role": "teamleiter",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/teamleiter.json) ; fiche Stammdaten de M03 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-teamleiter, build CYSAOpSH, 25.10"
+   },
+   "evidence": [
+    "evidence/S1-profils/teamleiter.json",
+    "evidence/T15-objet/teamleiter.json"
+   ]
   },
   {
    "id": "DEP-teamleiter-M04",
-   "role": "teamleiter",
    "employee": "M04",
-   "ligne_proprietaire": "S1",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S1, qui tient le compte « p-rolle-teamleiter » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-teamleiter.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": []
+   "expected": "Objet de M04 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "PASS",
+   "ist": {
+    "employee": "M04",
+    "role": "teamleiter",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/teamleiter.json) ; fiche Stammdaten de M04 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-teamleiter, build CYSAOpSH, 25.10"
+   },
+   "evidence": [
+    "evidence/S1-profils/teamleiter.json",
+    "evidence/T15-objet/teamleiter.json"
+   ]
   },
   {
    "id": "DEP-teamleiter-M05",
-   "role": "teamleiter",
    "employee": "M05",
-   "ligne_proprietaire": "S1",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S1, qui tient le compte « p-rolle-teamleiter » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-teamleiter.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": []
+   "expected": "Objet de M05 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "PASS",
+   "ist": {
+    "employee": "M05",
+    "role": "teamleiter",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/teamleiter.json) ; fiche Stammdaten de M05 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-teamleiter, build CYSAOpSH, 25.10"
+   },
+   "evidence": [
+    "evidence/S1-profils/teamleiter.json",
+    "evidence/T15-objet/teamleiter.json"
+   ]
   },
   {
    "id": "DEP-einsatzleiter-M01",
-   "role": "einsatzleiter",
    "employee": "M01",
-   "ligne_proprietaire": "S1",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S1, qui tient le compte « p-rolle-einsatzleiter » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-einsatzleiter.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": []
+   "expected": "Objet de M01 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "PASS",
+   "ist": {
+    "employee": "M01",
+    "role": "einsatzleiter",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/einsatzleiter.json) ; fiche Stammdaten de M01 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-einsatzleiter, build CYSAOpSH, 25.10"
+   },
+   "evidence": [
+    "evidence/S1-profils/einsatzleiter.json",
+    "evidence/T15-objet/einsatzleiter.json"
+   ]
   },
   {
    "id": "DEP-einsatzleiter-M02",
-   "role": "einsatzleiter",
    "employee": "M02",
-   "ligne_proprietaire": "S1",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S1, qui tient le compte « p-rolle-einsatzleiter » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-einsatzleiter.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": []
+   "expected": "Objet de M02 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "PASS",
+   "ist": {
+    "employee": "M02",
+    "role": "einsatzleiter",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/einsatzleiter.json) ; fiche Stammdaten de M02 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-einsatzleiter, build CYSAOpSH, 25.10"
+   },
+   "evidence": [
+    "evidence/S1-profils/einsatzleiter.json",
+    "evidence/T15-objet/einsatzleiter.json"
+   ]
   },
   {
    "id": "DEP-einsatzleiter-M03",
-   "role": "einsatzleiter",
    "employee": "M03",
-   "ligne_proprietaire": "S1",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S1, qui tient le compte « p-rolle-einsatzleiter » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-einsatzleiter.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": []
+   "expected": "Objet de M03 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "PASS",
+   "ist": {
+    "employee": "M03",
+    "role": "einsatzleiter",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/einsatzleiter.json) ; fiche Stammdaten de M03 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-einsatzleiter, build CYSAOpSH, 25.10"
+   },
+   "evidence": [
+    "evidence/S1-profils/einsatzleiter.json",
+    "evidence/T15-objet/einsatzleiter.json"
+   ]
   },
   {
    "id": "DEP-einsatzleiter-M04",
-   "role": "einsatzleiter",
    "employee": "M04",
-   "ligne_proprietaire": "S1",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S1, qui tient le compte « p-rolle-einsatzleiter » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-einsatzleiter.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": []
+   "expected": "Objet de M04 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "PASS",
+   "ist": {
+    "employee": "M04",
+    "role": "einsatzleiter",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/einsatzleiter.json) ; fiche Stammdaten de M04 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-einsatzleiter, build CYSAOpSH, 25.10"
+   },
+   "evidence": [
+    "evidence/S1-profils/einsatzleiter.json",
+    "evidence/T15-objet/einsatzleiter.json"
+   ]
   },
   {
    "id": "DEP-einsatzleiter-M05",
-   "role": "einsatzleiter",
    "employee": "M05",
-   "ligne_proprietaire": "S1",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S1, qui tient le compte « p-rolle-einsatzleiter » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-einsatzleiter.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": []
+   "expected": "Objet de M05 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "PASS",
+   "ist": {
+    "employee": "M05",
+    "role": "einsatzleiter",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/einsatzleiter.json) ; fiche Stammdaten de M05 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-einsatzleiter, build CYSAOpSH, 25.10"
+   },
+   "evidence": [
+    "evidence/S1-profils/einsatzleiter.json",
+    "evidence/T15-objet/einsatzleiter.json"
+   ]
   },
   {
    "id": "DEP-verwaltung-M01",
-   "role": "verwaltung",
    "employee": "M01",
-   "ligne_proprietaire": "S1",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S1, qui tient le compte « p-rolle-verwaltung » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-verwaltung.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": []
+   "expected": "Objet de M01 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "PASS",
+   "ist": {
+    "employee": "M01",
+    "role": "verwaltung",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/verwaltung.json) ; fiche Stammdaten de M01 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-verwaltung, build CYSAOpSH, 25.10"
+   },
+   "evidence": [
+    "evidence/S1-profils/verwaltung.json",
+    "evidence/T15-objet/verwaltung.json"
+   ]
   },
   {
    "id": "DEP-verwaltung-M02",
-   "role": "verwaltung",
    "employee": "M02",
-   "ligne_proprietaire": "S1",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S1, qui tient le compte « p-rolle-verwaltung » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-verwaltung.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": []
+   "expected": "Objet de M02 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "PASS",
+   "ist": {
+    "employee": "M02",
+    "role": "verwaltung",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/verwaltung.json) ; fiche Stammdaten de M02 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-verwaltung, build CYSAOpSH, 25.10"
+   },
+   "evidence": [
+    "evidence/S1-profils/verwaltung.json",
+    "evidence/T15-objet/verwaltung.json"
+   ]
   },
   {
    "id": "DEP-verwaltung-M03",
-   "role": "verwaltung",
    "employee": "M03",
-   "ligne_proprietaire": "S1",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S1, qui tient le compte « p-rolle-verwaltung » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-verwaltung.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": []
+   "expected": "Objet de M03 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "PASS",
+   "ist": {
+    "employee": "M03",
+    "role": "verwaltung",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/verwaltung.json) ; fiche Stammdaten de M03 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-verwaltung, build CYSAOpSH, 25.10"
+   },
+   "evidence": [
+    "evidence/S1-profils/verwaltung.json",
+    "evidence/T15-objet/verwaltung.json"
+   ]
   },
   {
    "id": "DEP-verwaltung-M04",
-   "role": "verwaltung",
    "employee": "M04",
-   "ligne_proprietaire": "S1",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S1, qui tient le compte « p-rolle-verwaltung » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-verwaltung.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": []
+   "expected": "Objet de M04 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "PASS",
+   "ist": {
+    "employee": "M04",
+    "role": "verwaltung",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/verwaltung.json) ; fiche Stammdaten de M04 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-verwaltung, build CYSAOpSH, 25.10"
+   },
+   "evidence": [
+    "evidence/S1-profils/verwaltung.json",
+    "evidence/T15-objet/verwaltung.json"
+   ]
   },
   {
    "id": "DEP-verwaltung-M05",
-   "role": "verwaltung",
    "employee": "M05",
-   "ligne_proprietaire": "S1",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S1, qui tient le compte « p-rolle-verwaltung » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-verwaltung.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": []
+   "expected": "Objet de M05 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "PASS",
+   "ist": {
+    "employee": "M05",
+    "role": "verwaltung",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "menu+interdits PASS niveau porte (evidence/S1-profils/verwaltung.json) ; fiche Stammdaten de M05 retrouvée (nom exact) dans l'écran « stamm » sous p-rolle-verwaltung, build CYSAOpSH, 25.10"
+   },
+   "evidence": [
+    "evidence/S1-profils/verwaltung.json",
+    "evidence/T15-objet/verwaltung.json"
+   ]
   },
   {
    "id": "DEP-lohn-M01",
-   "role": "lohn",
    "employee": "M01",
-   "ligne_proprietaire": "S2",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S2, qui tient le compte « p-rolle-lohn » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-lohn.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "expected": "Objet de M01 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "NOT_RUN",
+   "ist": null,
    "evidence": []
   },
   {
    "id": "DEP-lohn-M02",
-   "role": "lohn",
    "employee": "M02",
-   "ligne_proprietaire": "S2",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S2, qui tient le compte « p-rolle-lohn » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-lohn.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "expected": "Objet de M02 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "NOT_RUN",
+   "ist": null,
    "evidence": []
   },
   {
    "id": "DEP-lohn-M03",
-   "role": "lohn",
    "employee": "M03",
-   "ligne_proprietaire": "S2",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S2, qui tient le compte « p-rolle-lohn » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-lohn.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "expected": "Objet de M03 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "NOT_RUN",
+   "ist": null,
    "evidence": []
   },
   {
    "id": "DEP-lohn-M04",
-   "role": "lohn",
    "employee": "M04",
-   "ligne_proprietaire": "S2",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S2, qui tient le compte « p-rolle-lohn » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-lohn.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "expected": "Objet de M04 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "NOT_RUN",
+   "ist": null,
    "evidence": []
   },
   {
    "id": "DEP-lohn-M05",
-   "role": "lohn",
    "employee": "M05",
-   "ligne_proprietaire": "S2",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S2, qui tient le compte « p-rolle-lohn » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-lohn.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "expected": "Objet de M05 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "NOT_RUN",
+   "ist": null,
    "evidence": []
   },
   {
    "id": "DEP-projektmanager-M01",
-   "role": "projektmanager",
    "employee": "M01",
-   "ligne_proprietaire": "S3",
-   "status": "BLOCKED_ENV",
-   "ist": "BLOCKED_ENV sur l'attendu complet — la moitié « droits » est MESURÉE à l'écran du staging le 2026-10-21 sous p-rolle-projektmanager (menu : PASS ; accès interdit refusé sans mutation : PASS), la moitié « objet de M01 » ne peut pas l'être : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": [
-    "evidence/S3-profils/projektmanager.json"
-   ]
+   "expected": "Objet de M01 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "NOT_RUN",
+   "ist": null,
+   "evidence": []
   },
   {
    "id": "DEP-projektmanager-M02",
-   "role": "projektmanager",
    "employee": "M02",
-   "ligne_proprietaire": "S3",
-   "status": "BLOCKED_ENV",
-   "ist": "BLOCKED_ENV sur l'attendu complet — la moitié « droits » est MESURÉE à l'écran du staging le 2026-10-21 sous p-rolle-projektmanager (menu : PASS ; accès interdit refusé sans mutation : PASS), la moitié « objet de M02 » ne peut pas l'être : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": [
-    "evidence/S3-profils/projektmanager.json"
-   ]
+   "expected": "Objet de M02 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "NOT_RUN",
+   "ist": null,
+   "evidence": []
   },
   {
    "id": "DEP-projektmanager-M03",
-   "role": "projektmanager",
    "employee": "M03",
-   "ligne_proprietaire": "S3",
-   "status": "BLOCKED_ENV",
-   "ist": "BLOCKED_ENV sur l'attendu complet — la moitié « droits » est MESURÉE à l'écran du staging le 2026-10-21 sous p-rolle-projektmanager (menu : PASS ; accès interdit refusé sans mutation : PASS), la moitié « objet de M03 » ne peut pas l'être : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": [
-    "evidence/S3-profils/projektmanager.json"
-   ]
+   "expected": "Objet de M03 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "NOT_RUN",
+   "ist": null,
+   "evidence": []
   },
   {
    "id": "DEP-projektmanager-M04",
-   "role": "projektmanager",
    "employee": "M04",
-   "ligne_proprietaire": "S3",
-   "status": "BLOCKED_ENV",
-   "ist": "BLOCKED_ENV sur l'attendu complet — la moitié « droits » est MESURÉE à l'écran du staging le 2026-10-21 sous p-rolle-projektmanager (menu : PASS ; accès interdit refusé sans mutation : PASS), la moitié « objet de M04 » ne peut pas l'être : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": [
-    "evidence/S3-profils/projektmanager.json"
-   ]
+   "expected": "Objet de M04 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "NOT_RUN",
+   "ist": null,
+   "evidence": []
   },
   {
    "id": "DEP-projektmanager-M05",
-   "role": "projektmanager",
    "employee": "M05",
-   "ligne_proprietaire": "S3",
-   "status": "BLOCKED_ENV",
-   "ist": "BLOCKED_ENV sur l'attendu complet — la moitié « droits » est MESURÉE à l'écran du staging le 2026-10-21 sous p-rolle-projektmanager (menu : PASS ; accès interdit refusé sans mutation : PASS), la moitié « objet de M05 » ne peut pas l'être : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": [
-    "evidence/S3-profils/projektmanager.json"
-   ]
+   "expected": "Objet de M05 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "NOT_RUN",
+   "ist": null,
+   "evidence": []
   },
   {
    "id": "DEP-statistiker-M01",
-   "role": "statistiker",
    "employee": "M01",
-   "ligne_proprietaire": "S3",
-   "status": "BLOCKED_ENV",
-   "ist": "BLOCKED_ENV sur l'attendu complet — la moitié « droits » est MESURÉE à l'écran du staging le 2026-10-21 sous p-rolle-statistiker (menu : PASS ; accès interdit refusé sans mutation : PASS), la moitié « objet de M01 » ne peut pas l'être : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": [
-    "evidence/S3-profils/statistiker.json"
-   ]
+   "expected": "Objet de M01 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "NOT_RUN",
+   "ist": null,
+   "evidence": []
   },
   {
    "id": "DEP-statistiker-M02",
-   "role": "statistiker",
    "employee": "M02",
-   "ligne_proprietaire": "S3",
-   "status": "BLOCKED_ENV",
-   "ist": "BLOCKED_ENV sur l'attendu complet — la moitié « droits » est MESURÉE à l'écran du staging le 2026-10-21 sous p-rolle-statistiker (menu : PASS ; accès interdit refusé sans mutation : PASS), la moitié « objet de M02 » ne peut pas l'être : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": [
-    "evidence/S3-profils/statistiker.json"
-   ]
+   "expected": "Objet de M02 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "NOT_RUN",
+   "ist": null,
+   "evidence": []
   },
   {
    "id": "DEP-statistiker-M03",
-   "role": "statistiker",
    "employee": "M03",
-   "ligne_proprietaire": "S3",
-   "status": "BLOCKED_ENV",
-   "ist": "BLOCKED_ENV sur l'attendu complet — la moitié « droits » est MESURÉE à l'écran du staging le 2026-10-21 sous p-rolle-statistiker (menu : PASS ; accès interdit refusé sans mutation : PASS), la moitié « objet de M03 » ne peut pas l'être : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": [
-    "evidence/S3-profils/statistiker.json"
-   ]
+   "expected": "Objet de M03 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "NOT_RUN",
+   "ist": null,
+   "evidence": []
   },
   {
    "id": "DEP-statistiker-M04",
-   "role": "statistiker",
    "employee": "M04",
-   "ligne_proprietaire": "S3",
-   "status": "BLOCKED_ENV",
-   "ist": "BLOCKED_ENV sur l'attendu complet — la moitié « droits » est MESURÉE à l'écran du staging le 2026-10-21 sous p-rolle-statistiker (menu : PASS ; accès interdit refusé sans mutation : PASS), la moitié « objet de M04 » ne peut pas l'être : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": [
-    "evidence/S3-profils/statistiker.json"
-   ]
+   "expected": "Objet de M04 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "NOT_RUN",
+   "ist": null,
+   "evidence": []
   },
   {
    "id": "DEP-statistiker-M05",
-   "role": "statistiker",
    "employee": "M05",
-   "ligne_proprietaire": "S3",
-   "status": "BLOCKED_ENV",
-   "ist": "BLOCKED_ENV sur l'attendu complet — la moitié « droits » est MESURÉE à l'écran du staging le 2026-10-21 sous p-rolle-statistiker (menu : PASS ; accès interdit refusé sans mutation : PASS), la moitié « objet de M05 » ne peut pas l'être : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": [
-    "evidence/S3-profils/statistiker.json"
-   ]
+   "expected": "Objet de M05 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "NOT_RUN",
+   "ist": null,
+   "evidence": []
   },
   {
    "id": "DEP-lnb-M01",
-   "role": "lnb",
    "employee": "M01",
-   "ligne_proprietaire": "S2",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S2, qui tient le compte « p-rolle-lnb » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-lnb.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "expected": "Objet de M01 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "NOT_RUN",
+   "ist": null,
    "evidence": []
   },
   {
    "id": "DEP-lnb-M02",
-   "role": "lnb",
    "employee": "M02",
-   "ligne_proprietaire": "S2",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S2, qui tient le compte « p-rolle-lnb » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-lnb.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "expected": "Objet de M02 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "NOT_RUN",
+   "ist": null,
    "evidence": []
   },
   {
    "id": "DEP-lnb-M03",
-   "role": "lnb",
    "employee": "M03",
-   "ligne_proprietaire": "S2",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S2, qui tient le compte « p-rolle-lnb » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-lnb.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "expected": "Objet de M03 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "NOT_RUN",
+   "ist": null,
    "evidence": []
   },
   {
    "id": "DEP-lnb-M04",
-   "role": "lnb",
    "employee": "M04",
-   "ligne_proprietaire": "S2",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S2, qui tient le compte « p-rolle-lnb » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-lnb.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "expected": "Objet de M04 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "NOT_RUN",
+   "ist": null,
    "evidence": []
   },
   {
    "id": "DEP-lnb-M05",
-   "role": "lnb",
    "employee": "M05",
-   "ligne_proprietaire": "S2",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S2, qui tient le compte « p-rolle-lnb » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-lnb.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "expected": "Objet de M05 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "NOT_RUN",
+   "ist": null,
    "evidence": []
   },
   {
    "id": "DEP-qm-M01",
-   "role": "qm",
    "employee": "M01",
-   "ligne_proprietaire": "S2",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S2, qui tient le compte « p-rolle-qm » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-qm.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": []
+   "expected": "Objet de M01 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "BLOCKED_ENV",
+   "ist": {
+    "employee": "M01",
+    "role": "qm",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "aucun Abweichung du monde SIM5 n'est encore rattaché à un salarié M01-M05 (sim5-remesure-s2b@3f37a44a3, 24.10 ; cause d'environnement, non re-vérifiée le 25.10 par T15 — reconduite)"
+   },
+   "evidence": [
+    "evidence/S2B"
+   ]
   },
   {
    "id": "DEP-qm-M02",
-   "role": "qm",
    "employee": "M02",
-   "ligne_proprietaire": "S2",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S2, qui tient le compte « p-rolle-qm » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-qm.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": []
+   "expected": "Objet de M02 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "BLOCKED_ENV",
+   "ist": {
+    "employee": "M02",
+    "role": "qm",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "aucun Abweichung du monde SIM5 n'est encore rattaché à un salarié M01-M05 (sim5-remesure-s2b@3f37a44a3, 24.10 ; cause d'environnement, non re-vérifiée le 25.10 par T15 — reconduite)"
+   },
+   "evidence": [
+    "evidence/S2B"
+   ]
   },
   {
    "id": "DEP-qm-M03",
-   "role": "qm",
    "employee": "M03",
-   "ligne_proprietaire": "S2",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S2, qui tient le compte « p-rolle-qm » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-qm.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": []
+   "expected": "Objet de M03 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "BLOCKED_ENV",
+   "ist": {
+    "employee": "M03",
+    "role": "qm",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "aucun Abweichung du monde SIM5 n'est encore rattaché à un salarié M01-M05 (sim5-remesure-s2b@3f37a44a3, 24.10 ; cause d'environnement, non re-vérifiée le 25.10 par T15 — reconduite)"
+   },
+   "evidence": [
+    "evidence/S2B"
+   ]
   },
   {
    "id": "DEP-qm-M04",
-   "role": "qm",
    "employee": "M04",
-   "ligne_proprietaire": "S2",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S2, qui tient le compte « p-rolle-qm » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-qm.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": []
+   "expected": "Objet de M04 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "BLOCKED_ENV",
+   "ist": {
+    "employee": "M04",
+    "role": "qm",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "aucun Abweichung du monde SIM5 n'est encore rattaché à un salarié M01-M05 (sim5-remesure-s2b@3f37a44a3, 24.10 ; cause d'environnement, non re-vérifiée le 25.10 par T15 — reconduite)"
+   },
+   "evidence": [
+    "evidence/S2B"
+   ]
   },
   {
    "id": "DEP-qm-M05",
-   "role": "qm",
    "employee": "M05",
-   "ligne_proprietaire": "S2",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S2, qui tient le compte « p-rolle-qm » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-qm.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": []
+   "expected": "Objet de M05 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "BLOCKED_ENV",
+   "ist": {
+    "employee": "M05",
+    "role": "qm",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "aucun Abweichung du monde SIM5 n'est encore rattaché à un salarié M01-M05 (sim5-remesure-s2b@3f37a44a3, 24.10 ; cause d'environnement, non re-vérifiée le 25.10 par T15 — reconduite)"
+   },
+   "evidence": [
+    "evidence/S2B"
+   ]
   },
   {
    "id": "DEP-kraftstoff-M01",
-   "role": "kraftstoff",
    "employee": "M01",
-   "ligne_proprietaire": "S3",
-   "status": "BLOCKED_ENV",
-   "ist": "BLOCKED_ENV sur l'attendu complet — la moitié « droits » est MESURÉE à l'écran du staging le 2026-10-21 sous p-rolle-kraftstoff (menu : PASS ; accès interdit refusé sans mutation : PASS), la moitié « objet de M01 » ne peut pas l'être : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": [
-    "evidence/S3-profils/kraftstoff.json"
-   ]
+   "expected": "Objet de M01 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "NOT_RUN",
+   "ist": null,
+   "evidence": []
   },
   {
    "id": "DEP-kraftstoff-M02",
-   "role": "kraftstoff",
    "employee": "M02",
-   "ligne_proprietaire": "S3",
-   "status": "BLOCKED_ENV",
-   "ist": "BLOCKED_ENV sur l'attendu complet — la moitié « droits » est MESURÉE à l'écran du staging le 2026-10-21 sous p-rolle-kraftstoff (menu : PASS ; accès interdit refusé sans mutation : PASS), la moitié « objet de M02 » ne peut pas l'être : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": [
-    "evidence/S3-profils/kraftstoff.json"
-   ]
+   "expected": "Objet de M02 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "NOT_RUN",
+   "ist": null,
+   "evidence": []
   },
   {
    "id": "DEP-kraftstoff-M03",
-   "role": "kraftstoff",
    "employee": "M03",
-   "ligne_proprietaire": "S3",
-   "status": "BLOCKED_ENV",
-   "ist": "BLOCKED_ENV sur l'attendu complet — la moitié « droits » est MESURÉE à l'écran du staging le 2026-10-21 sous p-rolle-kraftstoff (menu : PASS ; accès interdit refusé sans mutation : PASS), la moitié « objet de M03 » ne peut pas l'être : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": [
-    "evidence/S3-profils/kraftstoff.json"
-   ]
+   "expected": "Objet de M03 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "NOT_RUN",
+   "ist": null,
+   "evidence": []
   },
   {
    "id": "DEP-kraftstoff-M04",
-   "role": "kraftstoff",
    "employee": "M04",
-   "ligne_proprietaire": "S3",
-   "status": "BLOCKED_ENV",
-   "ist": "BLOCKED_ENV sur l'attendu complet — la moitié « droits » est MESURÉE à l'écran du staging le 2026-10-21 sous p-rolle-kraftstoff (menu : PASS ; accès interdit refusé sans mutation : PASS), la moitié « objet de M04 » ne peut pas l'être : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": [
-    "evidence/S3-profils/kraftstoff.json"
-   ]
+   "expected": "Objet de M04 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "NOT_RUN",
+   "ist": null,
+   "evidence": []
   },
   {
    "id": "DEP-kraftstoff-M05",
-   "role": "kraftstoff",
    "employee": "M05",
-   "ligne_proprietaire": "S3",
-   "status": "BLOCKED_ENV",
-   "ist": "BLOCKED_ENV sur l'attendu complet — la moitié « droits » est MESURÉE à l'écran du staging le 2026-10-21 sous p-rolle-kraftstoff (menu : PASS ; accès interdit refusé sans mutation : PASS), la moitié « objet de M05 » ne peut pas l'être : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": [
-    "evidence/S3-profils/kraftstoff.json"
-   ]
+   "expected": "Objet de M05 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "NOT_RUN",
+   "ist": null,
+   "evidence": []
   },
   {
    "id": "DEP-fuhrpark-M01",
-   "role": "fuhrpark",
    "employee": "M01",
-   "ligne_proprietaire": "S4",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S4, qui tient le compte « p-rolle-fuhrpark » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-fuhrpark.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": []
+   "expected": "Objet de M01 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "FAILED",
+   "ist": {
+    "employee": "M01",
+    "role": "fuhrpark",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "ABW-FUHRPARK-03 reconfirmé une 3e fois (sim5-remesure-s1b@0d2ae156f, 25.10, build index-BofGVxvM.js) : Übernahme signée (Alice/SIM5-VA, 100km, 21.10) mais Fahrzeugliste affiche « niemand zugeordnet »"
+   },
+   "evidence": [
+    "evidence/lot-abw-fuhrpark-03-journal"
+   ]
   },
   {
    "id": "DEP-fuhrpark-M02",
-   "role": "fuhrpark",
    "employee": "M02",
-   "ligne_proprietaire": "S4",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S4, qui tient le compte « p-rolle-fuhrpark » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-fuhrpark.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": []
+   "expected": "Objet de M02 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "BLOCKED_ENV",
+   "ist": {
+    "employee": "M02",
+    "role": "fuhrpark",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "permis non saisi (FÜHRERSCHEIN FEHLT) pour Benoit/M02, aucune Übernahme tentée en son nom sur SIM5-VA — état attendu par la fixture (driver:false), pas un écart (RUN/REMESURE-24-10/S4/RENDU.md#BLANC-S4-REMESURE-05, 24.10)"
+   },
+   "evidence": [
+    "RUN/REMESURE-24-10/S4/RENDU.md"
+   ]
   },
   {
    "id": "DEP-fuhrpark-M03",
-   "role": "fuhrpark",
    "employee": "M03",
-   "ligne_proprietaire": "S4",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S4, qui tient le compte « p-rolle-fuhrpark » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-fuhrpark.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": []
+   "expected": "Objet de M03 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "BLOCKED_ENV",
+   "ist": {
+    "employee": "M03",
+    "role": "fuhrpark",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "SIM5-VB « niemand zugeordnet » mais aucune Übernahme n'a jamais été tentée pour VB (un seul document photo au Datencenter, pas de protocole) — le prérequis manque, pas un écart (RUN/REMESURE-24-10/S4/RENDU.md#BLANC-S4-REMESURE-06, 24.10)"
+   },
+   "evidence": [
+    "RUN/REMESURE-24-10/S4/RENDU.md"
+   ]
   },
   {
    "id": "DEP-fuhrpark-M04",
-   "role": "fuhrpark",
    "employee": "M04",
-   "ligne_proprietaire": "S4",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S4, qui tient le compte « p-rolle-fuhrpark » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-fuhrpark.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": []
+   "expected": "Objet de M04 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "BLOCKED_ENV",
+   "ist": {
+    "employee": "M04",
+    "role": "fuhrpark",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "même cause que M03 : SIM5-VB sans Übernahme jamais tentée (RUN/REMESURE-24-10/S4/RENDU.md#BLANC-S4-REMESURE-06, 24.10)"
+   },
+   "evidence": [
+    "RUN/REMESURE-24-10/S4/RENDU.md"
+   ]
   },
   {
    "id": "DEP-fuhrpark-M05",
-   "role": "fuhrpark",
    "employee": "M05",
-   "ligne_proprietaire": "S4",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S4, qui tient le compte « p-rolle-fuhrpark » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-fuhrpark.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": []
+   "expected": "Objet de M05 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "PASS",
+   "ist": {
+    "employee": "M05",
+    "role": "fuhrpark",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "Fahrzeugliste montre bien SIM5-VC assigné à Elena/M05 (sim5-remesure-s4@c72f5137d, 24.10)"
+   },
+   "evidence": [
+    "RUN/REMESURE-24-10/S4/RENDU.md"
+   ]
   },
   {
    "id": "DEP-material-M01",
-   "role": "material",
    "employee": "M01",
-   "ligne_proprietaire": "S4",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S4, qui tient le compte « p-rolle-material » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-material.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": []
+   "expected": "Objet de M01 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "PASS",
+   "ist": {
+    "employee": "M01",
+    "role": "material",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "les 5 passent de BLOCKED_ENV à PASS : identité+période confirmées au Journal pour les 5 sujets (reconduit tel quel, cause toujours valide le 25.10)"
+   },
+   "evidence": [
+    "evidence/remesure-24-10-s4b-material"
+   ]
   },
   {
    "id": "DEP-material-M02",
-   "role": "material",
    "employee": "M02",
-   "ligne_proprietaire": "S4",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S4, qui tient le compte « p-rolle-material » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-material.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": []
+   "expected": "Objet de M02 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "PASS",
+   "ist": {
+    "employee": "M02",
+    "role": "material",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "les 5 passent de BLOCKED_ENV à PASS : identité+période confirmées au Journal pour les 5 sujets (reconduit tel quel, cause toujours valide le 25.10)"
+   },
+   "evidence": [
+    "evidence/remesure-24-10-s4b-material"
+   ]
   },
   {
    "id": "DEP-material-M03",
-   "role": "material",
    "employee": "M03",
-   "ligne_proprietaire": "S4",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S4, qui tient le compte « p-rolle-material » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-material.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": []
+   "expected": "Objet de M03 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "PASS",
+   "ist": {
+    "employee": "M03",
+    "role": "material",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "les 5 passent de BLOCKED_ENV à PASS : identité+période confirmées au Journal pour les 5 sujets (reconduit tel quel, cause toujours valide le 25.10)"
+   },
+   "evidence": [
+    "evidence/remesure-24-10-s4b-material"
+   ]
   },
   {
    "id": "DEP-material-M04",
-   "role": "material",
    "employee": "M04",
-   "ligne_proprietaire": "S4",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S4, qui tient le compte « p-rolle-material » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-material.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": []
+   "expected": "Objet de M04 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "PASS",
+   "ist": {
+    "employee": "M04",
+    "role": "material",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "les 5 passent de BLOCKED_ENV à PASS : identité+période confirmées au Journal pour les 5 sujets (reconduit tel quel, cause toujours valide le 25.10)"
+   },
+   "evidence": [
+    "evidence/remesure-24-10-s4b-material"
+   ]
   },
   {
    "id": "DEP-material-M05",
-   "role": "material",
    "employee": "M05",
-   "ligne_proprietaire": "S4",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S4, qui tient le compte « p-rolle-material » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-material.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": []
+   "expected": "Objet de M05 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "PASS",
+   "ist": {
+    "employee": "M05",
+    "role": "material",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "les 5 passent de BLOCKED_ENV à PASS : identité+période confirmées au Journal pour les 5 sujets (reconduit tel quel, cause toujours valide le 25.10)"
+   },
+   "evidence": [
+    "evidence/remesure-24-10-s4b-material"
+   ]
   },
   {
    "id": "DEP-unterkunft-M01",
-   "role": "unterkunft",
    "employee": "M01",
-   "ligne_proprietaire": "S5",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S5, qui tient le compte « p-rolle-unterkunft » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-unterkunft.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "expected": "Objet de M01 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "NOT_RUN",
+   "ist": null,
    "evidence": []
   },
   {
    "id": "DEP-unterkunft-M02",
-   "role": "unterkunft",
    "employee": "M02",
-   "ligne_proprietaire": "S5",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S5, qui tient le compte « p-rolle-unterkunft » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-unterkunft.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "expected": "Objet de M02 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "NOT_RUN",
+   "ist": null,
    "evidence": []
   },
   {
    "id": "DEP-unterkunft-M03",
-   "role": "unterkunft",
    "employee": "M03",
-   "ligne_proprietaire": "S5",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S5, qui tient le compte « p-rolle-unterkunft » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-unterkunft.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "expected": "Objet de M03 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "NOT_RUN",
+   "ist": null,
    "evidence": []
   },
   {
    "id": "DEP-unterkunft-M04",
-   "role": "unterkunft",
    "employee": "M04",
-   "ligne_proprietaire": "S5",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S5, qui tient le compte « p-rolle-unterkunft » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-unterkunft.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "expected": "Objet de M04 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "NOT_RUN",
+   "ist": null,
    "evidence": []
   },
   {
    "id": "DEP-unterkunft-M05",
-   "role": "unterkunft",
    "employee": "M05",
-   "ligne_proprietaire": "S5",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S5, qui tient le compte « p-rolle-unterkunft » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-unterkunft.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "expected": "Objet de M05 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "NOT_RUN",
+   "ist": null,
    "evidence": []
   },
   {
    "id": "DEP-fahrgemeinschaft-M01",
-   "role": "fahrgemeinschaft",
    "employee": "M01",
-   "ligne_proprietaire": "S5",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S5, qui tient le compte « p-rolle-fahrgemeinschaft » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-fahrgemeinschaft.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": []
+   "expected": "Objet de M01 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "FAILED",
+   "ist": {
+    "employee": "M01",
+    "role": "fahrgemeinschaft",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "TRIP-A existe (Alice/M01 conductrice) mais sans le passager M02 attendu par la fixture — candidat signalé à la coordination, non arbitré (sim5-remesure-s5b@d0cc145e4, 24-25.10)"
+   },
+   "evidence": [
+    "RUN/REMESURE-24-10/S5/profile-fahrgemeinschaft.json"
+   ]
   },
   {
    "id": "DEP-fahrgemeinschaft-M02",
-   "role": "fahrgemeinschaft",
    "employee": "M02",
-   "ligne_proprietaire": "S5",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S5, qui tient le compte « p-rolle-fahrgemeinschaft » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-fahrgemeinschaft.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "expected": "Objet de M02 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "NOT_RUN",
+   "ist": null,
    "evidence": []
   },
   {
    "id": "DEP-fahrgemeinschaft-M03",
-   "role": "fahrgemeinschaft",
    "employee": "M03",
-   "ligne_proprietaire": "S5",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S5, qui tient le compte « p-rolle-fahrgemeinschaft » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-fahrgemeinschaft.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": []
+   "expected": "Objet de M03 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "PASS",
+   "ist": {
+    "employee": "M03",
+    "role": "fahrgemeinschaft",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "TRIP-B créé et corrigé (conducteur Cem/M03), relu identique après rechargement (S065-M03, sim5-remesure-s5b@d0cc145e4)"
+   },
+   "evidence": [
+    "RUN/REMESURE-24-10/S5/profile-fahrgemeinschaft.json"
+   ]
   },
   {
    "id": "DEP-fahrgemeinschaft-M04",
-   "role": "fahrgemeinschaft",
    "employee": "M04",
-   "ligne_proprietaire": "S5",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S5, qui tient le compte « p-rolle-fahrgemeinschaft » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-fahrgemeinschaft.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": []
+   "expected": "Objet de M04 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "PASS",
+   "ist": {
+    "employee": "M04",
+    "role": "fahrgemeinschaft",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "passagère Daria/M04 ajoutée à TRIP-B, relue après rechargement (S065-M04, sim5-remesure-s5b@d0cc145e4)"
+   },
+   "evidence": [
+    "RUN/REMESURE-24-10/S5/profile-fahrgemeinschaft.json"
+   ]
   },
   {
    "id": "DEP-fahrgemeinschaft-M05",
-   "role": "fahrgemeinschaft",
    "employee": "M05",
-   "ligne_proprietaire": "S5",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S5, qui tient le compte « p-rolle-fahrgemeinschaft » (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-fahrgemeinschaft.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
-   "evidence": []
+   "expected": "Objet de M05 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "PASS",
+   "ist": {
+    "employee": "M05",
+    "role": "fahrgemeinschaft",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "TRIP-C créé (conducteur Elena/M05), relu identique (S065-M05, sim5-remesure-s5b@d0cc145e4)"
+   },
+   "evidence": [
+    "RUN/REMESURE-24-10/S5/profile-fahrgemeinschaft.json"
+   ]
   },
   {
    "id": "DEP-mitarbeiter-M01",
-   "role": "mitarbeiter",
    "employee": "M01",
-   "ligne_proprietaire": "S1",
-   "note_compte": "sous les cinq comptes p-sim5-m01..m05, et non un p-rolle-*",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S1, qui tient sous les cinq comptes p-sim5-m01..m05, et non un p-rolle-* (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-mitarbeiter.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "expected": "Objet de M01 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "NOT_RUN",
+   "ist": null,
    "evidence": []
   },
   {
    "id": "DEP-mitarbeiter-M02",
-   "role": "mitarbeiter",
    "employee": "M02",
-   "ligne_proprietaire": "S1",
-   "note_compte": "sous les cinq comptes p-sim5-m01..m05, et non un p-rolle-*",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S1, qui tient sous les cinq comptes p-sim5-m01..m05, et non un p-rolle-* (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-mitarbeiter.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "expected": "Objet de M02 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "NOT_RUN",
+   "ist": null,
    "evidence": []
   },
   {
    "id": "DEP-mitarbeiter-M03",
-   "role": "mitarbeiter",
    "employee": "M03",
-   "ligne_proprietaire": "S1",
-   "note_compte": "sous les cinq comptes p-sim5-m01..m05, et non un p-rolle-*",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S1, qui tient sous les cinq comptes p-sim5-m01..m05, et non un p-rolle-* (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-mitarbeiter.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "expected": "Objet de M03 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "NOT_RUN",
+   "ist": null,
    "evidence": []
   },
   {
    "id": "DEP-mitarbeiter-M04",
-   "role": "mitarbeiter",
    "employee": "M04",
-   "ligne_proprietaire": "S1",
-   "note_compte": "sous les cinq comptes p-sim5-m01..m05, et non un p-rolle-*",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S1, qui tient sous les cinq comptes p-sim5-m01..m05, et non un p-rolle-* (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-mitarbeiter.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "expected": "Objet de M04 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "NOT_RUN",
+   "ist": null,
    "evidence": []
   },
   {
    "id": "DEP-mitarbeiter-M05",
-   "role": "mitarbeiter",
    "employee": "M05",
-   "ligne_proprietaire": "S1",
-   "note_compte": "sous les cinq comptes p-sim5-m01..m05, et non un p-rolle-*",
-   "status": "EN_ATTENTE_DE_LA_LIGNE",
-   "ist": "EN_ATTENTE — ce contrôle appartient à la ligne S1, qui tient sous les cinq comptes p-sim5-m01..m05, et non un p-rolle-* (répartition arbitrée par la coordination le 21.10 vers 13 h). S3 fournit le Soll du profil (DROITS-ATTENDUS.md § 3) et l'instrument (scripts/s3/mesure-droits.mjs <role>) ; elle ne mesure pas ce compte et ne l'ouvre jamais. Rien n'est encore poussé dans RUN/ist/profile-mitarbeiter.json. S'y ajoute, pour toutes les lignes : aucun objet de jeu n'existe encore sur le staging : RUN/WELT-SIM5.json (origin/sim5/kampagne) dit « AUCUN OBJET DE JEU CREE », les cinq salariés M01..M05 ne sont pas créés (chapitre 1-2, S002, joué par S1). Sans objet de ce salarié dans ce domaine, le premier des quatre attendus du contrat (« objet de M0x retrouvé avec identité/période justes ») n'a rien à retrouver.",
+   "expected": "Objet de M05 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
+   "status": "NOT_RUN",
+   "ist": null,
    "evidence": []
   }
  ]
