@@ -33,12 +33,25 @@
 //  banc TIENT le trou ouvert et nommé, avec le remède à sa ligne, pour que
 //  personne ne le referme à l'aveugle ni ne le reperde en silence.
 //
-//  LE REMÈDE, UNE LIGNE, À DÉCIDER PAR SON PROPRIÉTAIRE : retirer
-//  `"korrekturAnfordern"` de la liste `ohneWache` (`ablage.js:143`). L'appel de
-//  la ligne 955 se met alors à juger, et le chemin du salarié ne bouge PAS —
-//  `torwache.js:78` se tait déjà devant tout mot qui n'est pas un profil de la
-//  matrice (`istProfil`), donc une session `mitarbeiter` garde le droit de
-//  demander la correction de son propre Nachweis.
+//  LE REMÈDE N'EST PAS D'UNE LIGNE, ET C'EST POUR ÇA QU'IL SE DÉCIDE. Le nom est
+//  écarté DEUX FOIS, dans les deux gardes de ce fichier (clause ⑤) :
+//    · `ablage.js:142` — la garde INTERNE, celle que la ligne 955 appelle ;
+//    · `ablage.js:2039` — la garde de l'EXPORT (`seriellesRepository`), recopiée
+//      « à la lettre » par la clause 301, et tenue en phase avec l'autre par le
+//      banc `dokument.ablage-wache-doublon`.
+//  Les deux ne couvrent pas le même périmètre, et c'est là qu'est l'arbitrage :
+//    · retirer le nom de la garde INTERNE fait juger la ligne 955, donc le seul
+//      chemin `art = MANAGER` — celui que le corps voulait déjà garder ;
+//    · le retirer de l'EXPORT juge TOUS les appels, `art = KUNDE` et `PAPIER`
+//      compris — que le corps laisse DÉLIBÉRÉMENT ouverts (ligne 954 : la garde
+//      n'est consultée que pour MANAGER).
+//  Le chemin du salarié ne bouge dans aucun des deux cas : `torwache.js:78` se
+//  tait déjà devant tout mot qui n'est pas un profil de la matrice (`istProfil`),
+//  donc une session `mitarbeiter` garde le droit de demander la correction de son
+//  propre Nachweis. CE QUI SE DÉCIDE, et que ce banc ne tranche pas : une demande
+//  de correction « client » ou « papier » doit-elle, elle aussi, demander le droit
+//  `dateien` ? Propriétaire `lib` = D1 au partage du §3 ; la question est de
+//  produit, pas de mesure.
 // ============================================================
 import { describe, it, expect, beforeEach } from "vitest";
 import { readFileSync } from "node:fs";
@@ -118,5 +131,21 @@ describe("LAUF 4 · GS-0 · une garde appelée depuis la liste qui l'écarte", (
     const nach = MEM[DOKUMENTE_KEY];
     expect(Array.isArray(nach)).toBe(true);
     expect(nach[0].entscheidungen.length).toBeGreaterThan(0);
+  });
+
+  // ----------------------------------------------------------
+  //  LE PÉRIMÈTRE DU REMÈDE, MESURÉ — parce qu'un « retire le nom de la liste »
+  //  qui n'en corrigerait qu'UNE des deux laisserait le trou grand ouvert, et
+  //  que les deux listes ne gardent pas le même périmètre d'`art`.
+  it("⑤ le nom est écarté DANS LES DEUX gardes du fichier, et le corps ne consulte la sienne que pour `art = MANAGER`", () => {
+    const src = lire(ABLAGE);
+    const listes = [...src.matchAll(/ohneWache:\s*\[([\s\S]*?)\]/g)].map((m) => m[1]);
+    // deux gardes (l'interne et celle de l'export, clause 301), les deux écartent le nom
+    expect(listes.length).toBe(2);
+    for (const l of listes) expect(l).toContain("korrekturAnfordern");
+    // et la garde interne n'est consultée que sur UNE des trois `art`
+    const corps = src.slice(src.indexOf("async korrekturAnfordern("));
+    const avantAppel = corps.slice(0, corps.indexOf('wache("korrekturAnfordern")'));
+    expect(avantAppel).toContain("KORREKTUR_ANFRAGE_ART.MANAGER");
   });
 });
