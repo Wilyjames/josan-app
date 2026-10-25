@@ -1,0 +1,1205 @@
+{
+  "joue_le": "2026-09-10T08:03:21.198Z",
+  "rapport": "VT10F-SMOKE-STAGING.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-staging --filtre a9-r2",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 5,
+  "sondes": [
+    {
+      "nom": "a9-r20-notation-oeil",
+      "origine": "R20 · A9 point (1) — Noten-Übersicht : la liste MA se rend, aucune UUID a l'ecran, matrice de l'Oeil",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil V10 arrive connecte"
+        },
+        {
+          "ok": true,
+          "phrase": "le role master est actif (le groupe PLANUNG lui est offert)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'ecran « Notation & Stellungnahme » se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "l'ecran porte un texte (ni blanc ni squelette) — 300 caracteres lus"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune UUID technique n'est rendue a l'ecran (ce que l'homme lit porte des NOMS)"
+        },
+        {
+          "ok": true,
+          "phrase": "r20-notation @ arbeitsplatz1280 (1280px) — L1 : aucun defilement horizontal du corps de page"
+        },
+        {
+          "ok": true,
+          "phrase": "r20-notation @ arbeitsplatz1280 — L3 : tout tableau plus large que son cadre defile dans un ancetre a overflow-x (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r20-notation @ arbeitsplatz1280 — aucun montant tronque dans sa boite (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r20-notation @ handy390 (390px) — L1 : aucun defilement horizontal du corps de page"
+        },
+        {
+          "ok": true,
+          "phrase": "r20-notation @ handy390 — L3 : tout tableau plus large que son cadre defile dans un ancetre a overflow-x (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r20-notation @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 169 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+        },
+        {
+          "ok": true,
+          "phrase": "r20-notation @ handy390 — aucun montant tronque dans sa boite (fautifs : [])"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_planung_notation_stellungnahme": {
+          "wo": "gruppe",
+          "imGruppe": 10,
+          "imMenu": 61
+        },
+        "r20_navigation": {
+          "ok": true,
+          "aktiv": "Notation & Stellungnahme",
+          "gewollt": "Notation & Stellungnahme"
+        },
+        "r20_noten": {
+          "tables": [],
+          "cellules": [],
+          "corps": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 16 Wochenplan Wochen-Übersicht Wochenbilanz B",
+          "aucun_uuid": true
+        },
+        "r20-notation_arbeitsplatz1280": {
+          "L1": true,
+          "L2": null,
+          "L2_nicht_angewandt": {
+            "breite": 1280,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)",
+            "grund": "la loi du pouce (>=44 px) est une loi du DOIGT : elle ne se mesure qu'aux largeurs declarees mobiles par la sonde. A 1280 px cette mesure n'a pas ete faite — ce n'est ni un OUI, ni un NON, ni une cible manquante (K-1948)."
+          },
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 0,
+          "tables": 0,
+          "montants_coupes": []
+        },
+        "r20-notation_handy390": {
+          "L1": true,
+          "L2": {
+            "angewandt": true,
+            "verdict": true,
+            "fautifs": [],
+            "hors_cible": [],
+            "fautifs_roh_nb": 0,
+            "ziele_nb": 169,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+          },
+          "L2_nicht_angewandt": null,
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 0,
+          "tables": 0,
+          "montants_coupes": [],
+          "L2_urteil": {
+            "zustand": "OUI",
+            "ziele": 169,
+            "grund": null
+          }
+        },
+        "r20-notation_handy390_L2_urteil": {
+          "zustand": "OUI",
+          "ziele": 169,
+          "grund": null
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    },
+    {
+      "nom": "a9-r21-postfach-oeil",
+      "origine": "R21 · A9 point (1) — Baustellen-Postfach : aucun volet blanc sans phrase + matrice de l'Oeil",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil V10 arrive connecte"
+        },
+        {
+          "ok": true,
+          "phrase": "le role master est actif (le groupe PLANUNG lui est offert)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'ecran « Baustellen-Postfach » se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "l'ecran porte un texte (ni blanc ni squelette) — 300 caracteres lus"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune section rendue n'est BLANCHE (chaque volet vide a son mot) — fautives : []"
+        },
+        {
+          "ok": true,
+          "phrase": "r21-postfach @ arbeitsplatz1280 (1280px) — L1 : aucun defilement horizontal du corps de page"
+        },
+        {
+          "ok": true,
+          "phrase": "r21-postfach @ arbeitsplatz1280 — L3 : tout tableau plus large que son cadre defile dans un ancetre a overflow-x (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r21-postfach @ arbeitsplatz1280 — aucun montant tronque dans sa boite (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r21-postfach @ handy390 (390px) — L1 : aucun defilement horizontal du corps de page"
+        },
+        {
+          "ok": true,
+          "phrase": "r21-postfach @ handy390 — L3 : tout tableau plus large que son cadre defile dans un ancetre a overflow-x (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r21-postfach @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 175 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+        },
+        {
+          "ok": true,
+          "phrase": "r21-postfach @ handy390 — aucun montant tronque dans sa boite (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r21-postfach @ handy360 (360px) — L1 : aucun defilement horizontal du corps de page"
+        },
+        {
+          "ok": true,
+          "phrase": "r21-postfach @ handy360 — L3 : tout tableau plus large que son cadre defile dans un ancetre a overflow-x (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r21-postfach @ handy360 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 175 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+        },
+        {
+          "ok": true,
+          "phrase": "r21-postfach @ handy360 — aucun montant tronque dans sa boite (fautifs : [])"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_planung_baustellen_postfach": {
+          "wo": "gruppe",
+          "imGruppe": 10,
+          "imMenu": 61
+        },
+        "r21_navigation": {
+          "ok": true,
+          "aktiv": "Baustellen-Postfach",
+          "gewollt": "Baustellen-Postfach"
+        },
+        "r21_volets": {
+          "mots_des_cinq_volets": [
+            "Leistungsnachweis",
+            "Rechnung",
+            "Tankbeleg",
+            "Material",
+            "Foto",
+            "Ereignis"
+          ],
+          "sections": [
+            {
+              "titre": "🛠 P-KETTE-K7X-BS2-7cvun OFFEN",
+              "corps_longueur": 20
+            },
+            {
+              "titre": "➕ DOKUMENT HINZUFÜGEN",
+              "corps_longueur": 517
+            },
+            {
+              "titre": "✅ LEISTUNGSNACHWEISE & RECHNUNG OHNE LN: 7 · OHNE ",
+              "corps_longueur": 374
+            },
+            {
+              "titre": "RECHNUNG",
+              "corps_longueur": 246
+            },
+            {
+              "titre": "⛽ KRAFTSTOFF & TANKBELEGE 0,00 €",
+              "corps_longueur": 193
+            },
+            {
+              "titre": "📦 MATERIAL 0",
+              "corps_longueur": 104
+            },
+            {
+              "titre": "📷 FOTOS 0",
+              "corps_longueur": 92
+            },
+            {
+              "titre": "⟲ EREIGNISSE 0",
+              "corps_longueur": 88
+            },
+            {
+              "titre": "💬 KOMMUNIKATION",
+              "corps_longueur": 97
+            }
+          ],
+          "sections_vides": [],
+          "corps": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 16 Wochenplan Wochen-Übersicht Wochenbilanz B"
+        },
+        "r21-postfach_arbeitsplatz1280": {
+          "L1": true,
+          "L2": null,
+          "L2_nicht_angewandt": {
+            "breite": 1280,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)",
+            "grund": "la loi du pouce (>=44 px) est une loi du DOIGT : elle ne se mesure qu'aux largeurs declarees mobiles par la sonde. A 1280 px cette mesure n'a pas ete faite — ce n'est ni un OUI, ni un NON, ni une cible manquante (K-1948)."
+          },
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 0,
+          "tables": 1,
+          "montants_coupes": []
+        },
+        "r21-postfach_handy390": {
+          "L1": true,
+          "L2": {
+            "angewandt": true,
+            "verdict": true,
+            "fautifs": [],
+            "hors_cible": [],
+            "fautifs_roh_nb": 0,
+            "ziele_nb": 175,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+          },
+          "L2_nicht_angewandt": null,
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 0,
+          "tables": 1,
+          "montants_coupes": [],
+          "L2_urteil": {
+            "zustand": "OUI",
+            "ziele": 175,
+            "grund": null
+          }
+        },
+        "r21-postfach_handy390_L2_urteil": {
+          "zustand": "OUI",
+          "ziele": 175,
+          "grund": null
+        },
+        "r21-postfach_handy360": {
+          "L1": true,
+          "L2": {
+            "angewandt": true,
+            "verdict": true,
+            "fautifs": [],
+            "hors_cible": [],
+            "fautifs_roh_nb": 0,
+            "ziele_nb": 175,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+          },
+          "L2_nicht_angewandt": null,
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 0,
+          "tables": 1,
+          "montants_coupes": [],
+          "L2_urteil": {
+            "zustand": "OUI",
+            "ziele": 175,
+            "grund": null
+          }
+        },
+        "r21-postfach_handy360_L2_urteil": {
+          "zustand": "OUI",
+          "ziele": 175,
+          "grund": null
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    },
+    {
+      "nom": "a9-r22-datencenter-oeil",
+      "origine": "R22 · A9 — Datencenter : le rapprochement s'ouvre, ne crie pas en rouge, et l'ecran tient les trois lois de l'Oeil",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil V10 arrive connecte"
+        },
+        {
+          "ok": true,
+          "phrase": "le role au droit de regard global est actif (le Datencenter lui est offert)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'ecran « Datencenter » se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "r22-datencenter @ arbeitsplatz1280 (1280px) — L1 : aucun defilement horizontal du corps de page"
+        },
+        {
+          "ok": true,
+          "phrase": "r22-datencenter @ arbeitsplatz1280 — L3 : tout tableau plus large que son cadre defile dans un ancetre a overflow-x (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r22-datencenter @ arbeitsplatz1280 — aucun montant tronque dans sa boite (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r22-datencenter @ handy390 (390px) — L1 : aucun defilement horizontal du corps de page"
+        },
+        {
+          "ok": true,
+          "phrase": "r22-datencenter @ handy390 — L3 : tout tableau plus large que son cadre defile dans un ancetre a overflow-x (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r22-datencenter @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 233 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+        },
+        {
+          "ok": true,
+          "phrase": "r22-datencenter @ handy390 — aucun montant tronque dans sa boite (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r22-datencenter @ handy360 (360px) — L1 : aucun defilement horizontal du corps de page"
+        },
+        {
+          "ok": true,
+          "phrase": "r22-datencenter @ handy360 — L3 : tout tableau plus large que son cadre defile dans un ancetre a overflow-x (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r22-datencenter @ handy360 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 233 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+        },
+        {
+          "ok": true,
+          "phrase": "r22-datencenter @ handy360 — aucun montant tronque dans sa boite (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "le rapprochement (« PRÜFUNG », loupe) est offert et s'ouvre — libelle lu : \"⧉ 2 Dubletten\""
+        },
+        {
+          "ok": true,
+          "phrase": "le panneau de rapprochement ne porte AUCUNE boite rouge (le module rapproche, il ne tranche pas) — fautifs : []"
+        },
+        {
+          "ok": false,
+          "phrase": "une dublette REELLE est au dossier : son groupe porte le motif « gleicher Lieferant und gleiche Belegnummer »"
+        },
+        {
+          "ok": false,
+          "phrase": "une dublette REELLE est au dossier : son groupe est ORANGE (oranges lus : 0)"
+        },
+        {
+          "ok": true,
+          "phrase": "une dublette REELLE est au dossier : chaque piece porte son « ansehen » (liens lus : 10)"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_planung_datencenter": {
+          "wo": "gruppe",
+          "imGruppe": 10,
+          "imMenu": 61
+        },
+        "r22_navigation": {
+          "ok": true,
+          "aktiv": "Datencenter",
+          "gewollt": "Datencenter"
+        },
+        "r22-datencenter_arbeitsplatz1280": {
+          "L1": true,
+          "L2": null,
+          "L2_nicht_angewandt": {
+            "breite": 1280,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)",
+            "grund": "la loi du pouce (>=44 px) est une loi du DOIGT : elle ne se mesure qu'aux largeurs declarees mobiles par la sonde. A 1280 px cette mesure n'a pas ete faite — ce n'est ni un OUI, ni un NON, ni une cible manquante (K-1948)."
+          },
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 0,
+          "tables": 2,
+          "montants_coupes": []
+        },
+        "r22-datencenter_handy390": {
+          "L1": true,
+          "L2": {
+            "angewandt": true,
+            "verdict": true,
+            "fautifs": [],
+            "hors_cible": [],
+            "fautifs_roh_nb": 0,
+            "ziele_nb": 233,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+          },
+          "L2_nicht_angewandt": null,
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 0,
+          "tables": 2,
+          "montants_coupes": [],
+          "L2_urteil": {
+            "zustand": "OUI",
+            "ziele": 233,
+            "grund": null
+          }
+        },
+        "r22-datencenter_handy390_L2_urteil": {
+          "zustand": "OUI",
+          "ziele": 233,
+          "grund": null
+        },
+        "r22-datencenter_handy360": {
+          "L1": true,
+          "L2": {
+            "angewandt": true,
+            "verdict": true,
+            "fautifs": [],
+            "hors_cible": [],
+            "fautifs_roh_nb": 0,
+            "ziele_nb": 233,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+          },
+          "L2_nicht_angewandt": null,
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 0,
+          "tables": 2,
+          "montants_coupes": [],
+          "L2_urteil": {
+            "zustand": "OUI",
+            "ziele": 233,
+            "grund": null
+          }
+        },
+        "r22-datencenter_handy360_L2_urteil": {
+          "zustand": "OUI",
+          "ziele": 233,
+          "grund": null
+        },
+        "r22_pruefung": {
+          "ouvert": true,
+          "libelle": "⧉ 2 Dubletten",
+          "boutons_lus": [
+            {
+              "t": "GESCHÄFTSFÜHRUNG"
+            },
+            {
+              "t": "Zahlen-Cockpit"
+            },
+            {
+              "t": "Berichte"
+            },
+            {
+              "t": "KOORDINATION"
+            },
+            {
+              "t": "Koordination"
+            },
+            {
+              "t": "Alle Aufgaben"
+            },
+            {
+              "t": "Ziele"
+            },
+            {
+              "t": "Überwachung"
+            },
+            {
+              "t": "STEUERUNG"
+            },
+            {
+              "t": "Cockpit"
+            },
+            {
+              "t": "Monat & Statistik"
+            },
+            {
+              "t": "Kosten & Erlöse"
+            },
+            {
+              "t": "STATISTIK"
+            },
+            {
+              "t": "Rentabilität je Baustelle"
+            },
+            {
+              "t": "Kosten-Zuordnung"
+            },
+            {
+              "t": "Kostenmodell"
+            },
+            {
+              "t": "Defizit-Analyse"
+            },
+            {
+              "t": "PLANUNG 16"
+            },
+            {
+              "t": "Wochenplan"
+            },
+            {
+              "t": "Wochen-Übersicht"
+            },
+            {
+              "t": "Wochenbilanz"
+            },
+            {
+              "t": "Baustellen-Postfach"
+            },
+            {
+              "t": "Datencenter"
+            },
+            {
+              "t": "Kraftstoff"
+            },
+            {
+              "t": "Material"
+            },
+            {
+              "t": "Material-QR"
+            },
+            {
+              "t": "Leistungsnachweise 16"
+            },
+            {
+              "t": "Notation & Stellungnahme"
+            },
+            {
+              "t": "KOMMUNIKATION"
+            },
+            {
+              "t": "WhatsApp"
+            },
+            {
+              "t": "Bestätigungen"
+            },
+            {
+              "t": "Durchführung"
+            },
+            {
+              "t": "Mitteilungen"
+            },
+            {
+              "t": "Anträge"
+            },
+            {
+              "t": "Abwesenheiten"
+            },
+            {
+              "t": "MEINE AUFGABEN"
+            },
+            {
+              "t": "Meine Aufgaben"
+            },
+            {
+              "t": "UNTERKUNFT & FAHRTEN"
+            },
+            {
+              "t": "Unterkunft"
+            },
+            {
+              "t": "Fahrgemeinschaft"
+            }
+          ]
+        },
+        "r22_teintes_du_panneau": {
+          "rouges": [],
+          "oranges": [],
+          "lus": 554
+        },
+        "r22_dublette_au_dossier": {
+          "mot_dubletten": true,
+          "mot_motif": false,
+          "liens_ansehen": 10,
+          "extrait": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 16 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff Material Material-QR Leistungsnachweise 16 Notation & Stel"
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    },
+    {
+      "nom": "a9-r24-boot-voile",
+      "origine": "R24 · A9 point (1) — le voile #boot0 a froid, 390x844 et 360x800, clair et sombre (lois L1-L4)",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "voile #boot0 @ handy390_light — L1 : aucun defilement horizontal du corps de page (lu {\"scrollWidth\":390,\"clientWidth\":390})"
+        },
+        {
+          "ok": true,
+          "phrase": "voile #boot0 @ handy390_light — L3 : rien ne deborde de la fenetre (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "voile #boot0 @ handy390_light — L2 sans objet, MESUREE : le voile ne porte aucune cible a viser du pouce (lu : 0)"
+        },
+        {
+          "ok": true,
+          "phrase": "voile #boot0 @ handy390_light — la barre GLISSE (animation lue : {\"animation\":\"b0slide\",\"duree\":\"1.25s\",\"largeur_pct\":42}) ; une barre figee annoncerait un chargement qui n'avance pas"
+        },
+        {
+          "ok": true,
+          "phrase": "voile #boot0 @ handy390_light — la marque porte un mot (« JOSAN »)"
+        },
+        {
+          "ok": true,
+          "phrase": "voile #boot0 @ handy390_light — L4 : la marque « JOSAN » est lisible, contraste 14.37:1 >= 4,5:1"
+        },
+        {
+          "ok": true,
+          "phrase": "voile #boot0 @ handy390_light — la sous-marque porte un mot (« COCKPIT »)"
+        },
+        {
+          "ok": true,
+          "phrase": "voile #boot0 @ handy390_light — L4 : la sous-marque « COCKPIT » est lisible, contraste 6.83:1 >= 4,5:1"
+        },
+        {
+          "ok": true,
+          "phrase": "voile #boot0 @ handy390_light — la sous-titre porte un mot (« WIRD GELADEN »)"
+        },
+        {
+          "ok": true,
+          "phrase": "voile #boot0 @ handy390_light — L4 : la sous-titre « WIRD GELADEN » est lisible, contraste 7.23:1 >= 4,5:1"
+        },
+        {
+          "ok": true,
+          "phrase": "voile #boot0 @ handy360_light — L1 : aucun defilement horizontal du corps de page (lu {\"scrollWidth\":360,\"clientWidth\":360})"
+        },
+        {
+          "ok": true,
+          "phrase": "voile #boot0 @ handy360_light — L3 : rien ne deborde de la fenetre (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "voile #boot0 @ handy360_light — L2 sans objet, MESUREE : le voile ne porte aucune cible a viser du pouce (lu : 0)"
+        },
+        {
+          "ok": true,
+          "phrase": "voile #boot0 @ handy360_light — la barre GLISSE (animation lue : {\"animation\":\"b0slide\",\"duree\":\"1.25s\",\"largeur_pct\":42}) ; une barre figee annoncerait un chargement qui n'avance pas"
+        },
+        {
+          "ok": true,
+          "phrase": "voile #boot0 @ handy360_light — la marque porte un mot (« JOSAN »)"
+        },
+        {
+          "ok": true,
+          "phrase": "voile #boot0 @ handy360_light — L4 : la marque « JOSAN » est lisible, contraste 14.37:1 >= 4,5:1"
+        },
+        {
+          "ok": true,
+          "phrase": "voile #boot0 @ handy360_light — la sous-marque porte un mot (« COCKPIT »)"
+        },
+        {
+          "ok": true,
+          "phrase": "voile #boot0 @ handy360_light — L4 : la sous-marque « COCKPIT » est lisible, contraste 6.83:1 >= 4,5:1"
+        },
+        {
+          "ok": true,
+          "phrase": "voile #boot0 @ handy360_light — la sous-titre porte un mot (« WIRD GELADEN »)"
+        },
+        {
+          "ok": true,
+          "phrase": "voile #boot0 @ handy360_light — L4 : la sous-titre « WIRD GELADEN » est lisible, contraste 7.23:1 >= 4,5:1"
+        },
+        {
+          "ok": true,
+          "phrase": "voile #boot0 @ handy390_dark — L1 : aucun defilement horizontal du corps de page (lu {\"scrollWidth\":390,\"clientWidth\":390})"
+        },
+        {
+          "ok": true,
+          "phrase": "voile #boot0 @ handy390_dark — L3 : rien ne deborde de la fenetre (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "voile #boot0 @ handy390_dark — L2 sans objet, MESUREE : le voile ne porte aucune cible a viser du pouce (lu : 0)"
+        },
+        {
+          "ok": true,
+          "phrase": "voile #boot0 @ handy390_dark — la barre GLISSE (animation lue : {\"animation\":\"b0slide\",\"duree\":\"1.25s\",\"largeur_pct\":42}) ; une barre figee annoncerait un chargement qui n'avance pas"
+        },
+        {
+          "ok": true,
+          "phrase": "voile #boot0 @ handy390_dark — la marque porte un mot (« JOSAN »)"
+        },
+        {
+          "ok": true,
+          "phrase": "voile #boot0 @ handy390_dark — L4 : la marque « JOSAN » est lisible, contraste 14.37:1 >= 4,5:1"
+        },
+        {
+          "ok": true,
+          "phrase": "voile #boot0 @ handy390_dark — la sous-marque porte un mot (« COCKPIT »)"
+        },
+        {
+          "ok": true,
+          "phrase": "voile #boot0 @ handy390_dark — L4 : la sous-marque « COCKPIT » est lisible, contraste 6.83:1 >= 4,5:1"
+        },
+        {
+          "ok": true,
+          "phrase": "voile #boot0 @ handy390_dark — la sous-titre porte un mot (« WIRD GELADEN »)"
+        },
+        {
+          "ok": true,
+          "phrase": "voile #boot0 @ handy390_dark — L4 : la sous-titre « WIRD GELADEN » est lisible, contraste 7.23:1 >= 4,5:1"
+        },
+        {
+          "ok": true,
+          "phrase": "voile #boot0 @ handy360_dark — L1 : aucun defilement horizontal du corps de page (lu {\"scrollWidth\":360,\"clientWidth\":360})"
+        },
+        {
+          "ok": true,
+          "phrase": "voile #boot0 @ handy360_dark — L3 : rien ne deborde de la fenetre (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "voile #boot0 @ handy360_dark — L2 sans objet, MESUREE : le voile ne porte aucune cible a viser du pouce (lu : 0)"
+        },
+        {
+          "ok": true,
+          "phrase": "voile #boot0 @ handy360_dark — la barre GLISSE (animation lue : {\"animation\":\"b0slide\",\"duree\":\"1.25s\",\"largeur_pct\":42}) ; une barre figee annoncerait un chargement qui n'avance pas"
+        },
+        {
+          "ok": true,
+          "phrase": "voile #boot0 @ handy360_dark — la marque porte un mot (« JOSAN »)"
+        },
+        {
+          "ok": true,
+          "phrase": "voile #boot0 @ handy360_dark — L4 : la marque « JOSAN » est lisible, contraste 14.37:1 >= 4,5:1"
+        },
+        {
+          "ok": true,
+          "phrase": "voile #boot0 @ handy360_dark — la sous-marque porte un mot (« COCKPIT »)"
+        },
+        {
+          "ok": true,
+          "phrase": "voile #boot0 @ handy360_dark — L4 : la sous-marque « COCKPIT » est lisible, contraste 6.83:1 >= 4,5:1"
+        },
+        {
+          "ok": true,
+          "phrase": "voile #boot0 @ handy360_dark — la sous-titre porte un mot (« WIRD GELADEN »)"
+        },
+        {
+          "ok": true,
+          "phrase": "voile #boot0 @ handy360_dark — L4 : la sous-titre « WIRD GELADEN » est lisible, contraste 7.23:1 >= 4,5:1"
+        },
+        {
+          "ok": true,
+          "phrase": "le voile a ete attrape au moins une fois sur les 4 cellules (sinon rien n'a ete mesure et le vert ne prouverait rien)"
+        }
+      ],
+      "mesures": {
+        "reseau_bride": {
+          "latence_ms": 120,
+          "descente_kbit": 2048
+        },
+        "modules_retenus_ms": 2500,
+        "boot_handy390_light": {
+          "voile": true,
+          "L1": true,
+          "L1_lu": {
+            "scrollWidth": 390,
+            "clientWidth": 390
+          },
+          "L3_deborde": [],
+          "cibles_interactives": 0,
+          "voile_boite": {
+            "w": 390,
+            "h": 844
+          },
+          "barre": {
+            "animation": "b0slide",
+            "duree": "1.25s",
+            "largeur_pct": 42
+          },
+          "marque": {
+            "texte": "JOSAN",
+            "kontrast": 14.37
+          },
+          "sous_marque": {
+            "texte": "COCKPIT",
+            "kontrast": 6.83
+          },
+          "sous_titre": {
+            "texte": "WIRD GELADEN",
+            "kontrast": 7.23
+          }
+        },
+        "boot_handy360_light": {
+          "voile": true,
+          "L1": true,
+          "L1_lu": {
+            "scrollWidth": 360,
+            "clientWidth": 360
+          },
+          "L3_deborde": [],
+          "cibles_interactives": 0,
+          "voile_boite": {
+            "w": 360,
+            "h": 800
+          },
+          "barre": {
+            "animation": "b0slide",
+            "duree": "1.25s",
+            "largeur_pct": 42
+          },
+          "marque": {
+            "texte": "JOSAN",
+            "kontrast": 14.37
+          },
+          "sous_marque": {
+            "texte": "COCKPIT",
+            "kontrast": 6.83
+          },
+          "sous_titre": {
+            "texte": "WIRD GELADEN",
+            "kontrast": 7.23
+          }
+        },
+        "boot_handy390_dark": {
+          "voile": true,
+          "L1": true,
+          "L1_lu": {
+            "scrollWidth": 390,
+            "clientWidth": 390
+          },
+          "L3_deborde": [],
+          "cibles_interactives": 0,
+          "voile_boite": {
+            "w": 390,
+            "h": 844
+          },
+          "barre": {
+            "animation": "b0slide",
+            "duree": "1.25s",
+            "largeur_pct": 42
+          },
+          "marque": {
+            "texte": "JOSAN",
+            "kontrast": 14.37
+          },
+          "sous_marque": {
+            "texte": "COCKPIT",
+            "kontrast": 6.83
+          },
+          "sous_titre": {
+            "texte": "WIRD GELADEN",
+            "kontrast": 7.23
+          }
+        },
+        "boot_handy360_dark": {
+          "voile": true,
+          "L1": true,
+          "L1_lu": {
+            "scrollWidth": 360,
+            "clientWidth": 360
+          },
+          "L3_deborde": [],
+          "cibles_interactives": 0,
+          "voile_boite": {
+            "w": 360,
+            "h": 800
+          },
+          "barre": {
+            "animation": "b0slide",
+            "duree": "1.25s",
+            "largeur_pct": 42
+          },
+          "marque": {
+            "texte": "JOSAN",
+            "kontrast": 14.37
+          },
+          "sous_marque": {
+            "texte": "COCKPIT",
+            "kontrast": 6.83
+          },
+          "sous_titre": {
+            "texte": "WIRD GELADEN",
+            "kontrast": 7.23
+          }
+        },
+        "cellules_ou_le_voile_a_ete_attrape": 4
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    },
+    {
+      "nom": "a9-r26-systemhealth-oeil",
+      "origine": "R26 · A9 point (c) — System-Health : l'etat grave est VISIBLE, jamais replie + matrice de l'Oeil",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil V10 arrive connecte"
+        },
+        {
+          "ok": true,
+          "phrase": "le role master est actif (le groupe SYSTEM n'existe que pour lui)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'ecran « System-Health » se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "l'ecran porte un texte (ni blanc ni squelette) — 300 caracteres lus"
+        },
+        {
+          "ok": true,
+          "phrase": "aucun etat grave n'est REPLIE ni cache (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r26-systemhealth @ arbeitsplatz1280 (1280px) — L1 : aucun defilement horizontal du corps de page"
+        },
+        {
+          "ok": true,
+          "phrase": "r26-systemhealth @ arbeitsplatz1280 — L3 : tout tableau plus large que son cadre defile dans un ancetre a overflow-x (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r26-systemhealth @ arbeitsplatz1280 — aucun montant tronque dans sa boite (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r26-systemhealth @ handy390 (390px) — L1 : aucun defilement horizontal du corps de page"
+        },
+        {
+          "ok": true,
+          "phrase": "r26-systemhealth @ handy390 — L3 : tout tableau plus large que son cadre defile dans un ancetre a overflow-x (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r26-systemhealth @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 174 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+        },
+        {
+          "ok": true,
+          "phrase": "r26-systemhealth @ handy390 — aucun montant tronque dans sa boite (fautifs : [])"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_system_system_health": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 61
+        },
+        "r26_navigation": {
+          "ok": true,
+          "aktiv": "System-Health",
+          "gewollt": "System-Health"
+        },
+        "r26_health": {
+          "graves": [
+            {
+              "texte": "Übergabe-Protokolle",
+              "cache": false,
+              "replie": false
+            },
+            {
+              "texte": "PROTOKOLL",
+              "cache": false,
+              "replie": false
+            },
+            {
+              "texte": "Kritische Punkte vorhanden",
+              "cache": false,
+              "replie": false
+            },
+            {
+              "texte": "5 kritisch",
+              "cache": false,
+              "replie": false
+            },
+            {
+              "texte": "FEHLER & BUGS",
+              "cache": false,
+              "replie": false
+            },
+            {
+              "texte": "Keine Fehler erfasst — sauber. 🎉",
+              "cache": false,
+              "replie": false
+            },
+            {
+              "texte": "WARNUNGEN ALLER BEREICHE",
+              "cache": false,
+              "replie": false
+            },
+            {
+              "texte": "Abgelaufene Dokumente",
+              "cache": false,
+              "replie": false
+            },
+            {
+              "texte": "ZUSAMMENFASSUNG FEHLER-JOURNAL",
+              "cache": false,
+              "replie": false
+            },
+            {
+              "texte": "Fehler",
+              "cache": false,
+              "replie": false
+            },
+            {
+              "texte": "Warnungen",
+              "cache": false,
+              "replie": false
+            },
+            {
+              "texte": "Nur Protokolle leeren",
+              "cache": false,
+              "replie": false
+            }
+          ],
+          "graves_replies": [],
+          "details": [],
+          "corps": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 16 Wochenplan Wochen-Übersicht Wochenbilanz B"
+        },
+        "r26-systemhealth_arbeitsplatz1280": {
+          "L1": true,
+          "L2": null,
+          "L2_nicht_angewandt": {
+            "breite": 1280,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)",
+            "grund": "la loi du pouce (>=44 px) est une loi du DOIGT : elle ne se mesure qu'aux largeurs declarees mobiles par la sonde. A 1280 px cette mesure n'a pas ete faite — ce n'est ni un OUI, ni un NON, ni une cible manquante (K-1948)."
+          },
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 0,
+          "tables": 0,
+          "montants_coupes": []
+        },
+        "r26-systemhealth_handy390": {
+          "L1": true,
+          "L2": {
+            "angewandt": true,
+            "verdict": true,
+            "fautifs": [],
+            "hors_cible": [],
+            "fautifs_roh_nb": 0,
+            "ziele_nb": 174,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+          },
+          "L2_nicht_angewandt": null,
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 0,
+          "tables": 0,
+          "montants_coupes": [],
+          "L2_urteil": {
+            "zustand": "OUI",
+            "ziele": 174,
+            "grund": null
+          }
+        },
+        "r26-systemhealth_handy390_L2_urteil": {
+          "zustand": "OUI",
+          "ziele": 174,
+          "grund": null
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "ROUGE",
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-staging",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "l'ecran « Profil wählen » est rendu : la session vit, le profil reste a choisir",
+    "zustand": "profilwahl",
+    "sekunden": 184.4,
+    "gesehen": {
+      "seitenleiste": false,
+      "profilwahl": true,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "Profil wählen · Wähle dein Profil, um fortzufahren. · 👑"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": "Runtime.callFunctionOn timed out. Increase the 'protocolTimeout' setting in launch/connect calls for a higher timeout if needed.",
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-10T08:05:25.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-staging\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 8,
+    "garde": 2,
+    "fremd": 0,
+    "sondes_die_luden": 5,
+    "je_sonde": 1.2,
+    "hochrechnung_je_tag": 64,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

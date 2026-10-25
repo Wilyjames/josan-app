@@ -1,0 +1,50 @@
+{
+  "nr": "S58",
+  "titre": "Eine Rechnung, eine Baustelle",
+  "passage": "CONFIRMATION (voie2, 2 sur 5 voies), apres le correctif du correcteur (S58.fix.json) — rejoue le geste, pas une reconnaissance",
+  "verdikt": "VERT",
+  "motif": "Le bord central du scenario (une meme Rechnungs-Nr. posee sur deux chantiers) est REJOUE et CONFIRME a l'ecran. Sol partage reutilise SANS RESEMIS (regle du lot) : les deux Kasten « P-KETTE-S58-BAHNHOF » et « P-KETTE-S58-BRUECKE », semes par la voie4 precedente, existaient deja et etaient visibles au Wochenplan (verifie a l'ecran avant tout geste). Deux rouges d'INSTRUMENT de la sonde precedente ont ete corriges ici meme, chacun mesure au recon avant correction : (1) `.wm-card` est cliquable mais son gestionnaire `onOpen` vit sur le DESCENDANT `.wm-top` — un `.click()` synthetique ne bouillonne QUE vers les ancetres, jamais vers un descendant, donc cliquer la carte entiere ne declenchait RIEN (confirme par recon2 : clic sur `.wm-top` ouvre `#k2-detail`, clic sur `.wm-card` ne fait rien) ; (2) le nom du Kasten vit dans la VALEUR de l'input `.k2-name`, jamais comme texte simple — `innerText.includes(titre)` est structurellement aveugle a une valeur d'input. Une fois ces deux rouges d'instrument corriges (aucun changement de code applicatif necessaire), la Rechnungs-Nr. « P-S58-CONFIRM-01 » posee sur BAHNHOF puis sur BRUECKE fait apparaitre, DES LA SECONDE SAISIE, la puce `.k2-rechnr-doppelt` exacte que le correcteur a posee le 05.09 : « ⚠ DIESELBE RECHNUNG LIEGT AUCH AUF: P-KETTE-S58-BAHNHOF — BETRAG WIRD PRO-RATA GETEILT ». La saisie n'est PAS refusee (valeur relue = « P-S58-CONFIRM-01 », intacte) — la maison NOMME l'ecart plutot que le trancher en silence, exactement ce que le correcteur documente comme la doctrine tranchee par le n°274/la Sammelrechnung. Nettoyage effectue : les deux champs Rechnungs-Nr. ont ete remis a vide en fin de sonde ; les deux Kasten (sol partage entre lanes) restent en place, prefixes, balayes par reset-september.",
+  "akte": [
+    {
+      "akt": "Connexion reelle par le coffre DPAPI, role Administrator/master actif, puis Einsatzleitung",
+      "bildschirm": "JOSAN COCKPIT puis Wochenplan",
+      "knopf": "Profil wechseln",
+      "gelesen": "session vivante, role actif",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Verification a l'ecran (pas supposee) : les deux Kasten du sol S58 sont-ils presents ?",
+      "bildschirm": "Wochenplan",
+      "knopf": "lecture des .wm-name",
+      "gelesen": "P-KETTE-S58-BAHNHOF : present · P-KETTE-S58-BRUECKE : present (27 cartes au total sur la semaine)",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Ouverture du detail de BAHNHOF (clic sur .wm-top) et pose de la Rechnungs-Nr. « P-S58-CONFIRM-01 » dans le champ .k2-rechnr du detail ouvert",
+      "bildschirm": "Kasten P-KETTE-S58-BAHNHOF (detail)",
+      "knopf": ".k2-rechnr (input)",
+      "gelesen": "aucune puce (1ere pose, rien a nommer)",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Ouverture du detail de BRUECKE et pose de la MEME Rechnungs-Nr.",
+      "bildschirm": "Kasten P-KETTE-S58-BRUECKE (detail)",
+      "knopf": ".k2-rechnr (input)",
+      "gelesen": "puce .k2-rechnr-doppelt apparait : « ⚠ DIESELBE RECHNUNG LIEGT AUCH AUF: P-KETTE-S58-BAHNHOF — BETRAG WIRD PRO-RATA GETEILT » ; valeur du champ relue = « P-S58-CONFIRM-01 » (non refusee)",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Nettoyage : les deux champs Rechnungs-Nr. remis a vide",
+      "bildschirm": "Kasten (detail), les deux",
+      "knopf": ".k2-rechnr (input, vide)",
+      "gelesen": "valeur relue = « » sur les deux Kasten",
+      "verdikt": "VERT"
+    }
+  ],
+  "rot": [],
+  "sonde": "scripts/v10/schirm/proben/s58-confirm-voie2.schirm.mjs (9/9 assertions VERT), diagnostics prealables s58-recon2-click.schirm.mjs (a identifie les deux rouges d'instrument : .wm-top vs .wm-card, valeur input vs innerText) — les deux corrections d'instrument sont documentees dans s58-confirm-voie2.schirm.mjs meme",
+  "gesaet_scenario": [],
+  "rendu": ["Rechnungs-Nr. remise a vide sur les deux Kasten partages P-KETTE-S58-BAHNHOF et P-KETTE-S58-BRUECKE (residu propre a cette mesure)"],
+  "note": "Les cellules narratives du tableau d'impact qui exigent la chaine de couts complete (Kostenmodell 5 postes, Zuordnung acceptee, Nachtrag, liens cliquables Material/Kraftstoff/Unterkunft/Fuhrpark) n'ont pas ete rejouees a ce passage de confirmation : elles n'etaient pas le point corrige (le correctif du 05.09 portait uniquement sur la puce de double-attribution) et restent NON LUES pour la meme raison de sol que le lauf precedent (chaine S41-S57 hors budget d'un lot de 3 scenarios).",
+  "joue_par": "voie2 (Sonnet, mesureur), passage de confirmation, 2026-09-05"
+}

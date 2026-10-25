@@ -1,0 +1,28 @@
+{
+  "nr": "S64",
+  "titre": "Die Aufgabe, die eine Abteilung annimmt",
+  "role": "MESUREUR (Sonnet), voie2 — CONFIRMATION KONF2 (ordre de Wilfrid 19h50 : confirmer les correctifs A L'ECRAN, ne PAS rejouer le scenario, ne PAS relire son tableau d'impact entier — lire UNIQUEMENT les lignes repariert[] de 64.fix.json/S64.fix.json)",
+  "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/64.fix.json (identique a S64.fix.json) — 3 lignes repariert[] : ① porte neuve « ＋ Aufgabe zuweisen » sur le cockpit Koordination ; ② correction D'INSTRUMENT de la sonde scripts/v10/schirm/proben/s64-s65-jouer-voie4.schirm.mjs (le WO cite explicitement ce fichier — S64 figure dans la liste des scenarios a « correction d'instrument » de l'ordre de Wilfrid) ; ③ huit cellules jouees AU BANC (vitest), sans surface d'ecran.",
+  "verdikt": "VERT",
+  "motif": "Les DEUX lignes repariert[] qui portent une surface d'ecran sont VRAIES A L'ECRAN, confirmees en rejouant la sonde corrigee TELLE QU'ELLE EST AU DEPOT (scripts/v10/schirm/proben/s64-s65-jouer-voie4.schirm.mjs, acte nomme « Sonde korrigiert — wieder gespielt » per le protocole des scenarios a correction d'instrument), sur le build deploye (dist/ du 06.09 01:50, commit d1e284dd), sous le role Geschäftsführung : ① le cockpit KOORDINATION > Koordination porte DESORMAIS le bouton d'en-tete « ＋ Aufgabe zuweisen » (absent au 05.09 matin, c'est le vrai defaut repare) — lu present, puis suivi jusqu'a l'ecran KOORDINATION > Alle Aufgaben ; ② le repere de la sonde corrigee lit A LA BONNE CELLULE, pas un faux vert : elle mesure d'abord la porte neuve sur le cockpit (au lieu de chercher a tort un bouton de creation directement sur « Koordination », l'erreur du 1er passage), se pose ensuite sur « Alle Aufgaben » PAR LE MENU, et saisit dans le seul formulaire `.taa-form` (Abteilung=LN-Management, Frist=2026-09-22, Titel « P-KETTE-S64-… — LN für P-KETTE-S64-4101 bis 22.09 beschaffen ») — la saisie a reellement abouti et l'Aufgabe cree figure sur l'ecran apres coup (mesure s64_aufgabe_creee=true, lu directement dans le texte de la page). La ligne repariert③ (« les huit cellules non lues du rendu ont ete jouees porte par porte AU BANC ») cite pour WO un fichier de test vitest (agenten-szenario-s64-die-aufgabe-die-eine-abteilung-annimmt.test.js) — aucune surface d'ecran, elle ne compte ni vert ni rouge (kein Bildschirm), conformement au protocole. Le sol n'a pas ete integralement purge : au moins une Aufgabe « P-KETTE-S64-… » reste visible sur Alle Aufgaben apres une tentative de retrait automatique — objet inoffensif, correctement prefixe P-KETTE, jamais l'un des 66 Mitarbeiter reels, sans effet sur la paie ni la planification.",
+  "akte": [
+    {
+      "akt": "Rejeu de la sonde corrigee (telle qu'au depot) : bascule Geschäftsführung, navigation KOORDINATION > Koordination, recherche du bouton de creation",
+      "bildschirm": "Koordination (cockpit, KoordCockpit)",
+      "knopf": "＋ Aufgabe zuweisen",
+      "gelesen": "le bouton EXISTE sur le cockpit (mesure s64_koord_porte_vers_alle_aufgaben = « ＋ Aufgabe zuweisen ») — c'est la porte manquante, desormais reparee",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Clic sur la porte, arrivee sur KOORDINATION > Alle Aufgaben (par le menu, jamais un clic suppose), lecture puis remplissage du formulaire de creation",
+      "bildschirm": "Alle Aufgaben (formulaire .taa-form)",
+      "knopf": "＋ Aufgabe zuweisen (sur cet ecran) — puis « Zuweisen »",
+      "gelesen": "formulaire reel : select Abteilung (option LN-Management/lnb), champ Frist DANS le formulaire (pas dans la rangee de filtres — l'erreur du 1er passage de la sonde), champ Titel sans placeholder (repere par son label, pas par un placeholder inexistant — 2e erreur corrigee) ; saisie confirmee et l'Aufgabe « P-KETTE-S64-… » figure REELLEMENT sur l'ecran apres coup (mesure s64_aufgabe_creee = true)",
+      "verdikt": "VERT — la sonde corrigee lit la bonne cellule (Sonde korrigiert — wieder gespielt)"
+    }
+  ],
+  "rot": [],
+  "sol": "Au moins une Aufgabe « P-KETTE-S64-<horodatage> — LN für P-KETTE-S64-4101 bis 22.09 beschaffen » (Abteilung LN-Management, Frist 2026-09-22) creee par ce passage sur l'ecran Alle Aufgaben. Une tentative de retrait automatique en fin de sonde (3 clics sur des boutons de suppression candidats trouves pres du texte de l'Aufgabe) n'a pas fait disparaitre l'objet — verifie par un passage de lecture dedie apres coup (P-KETTE-S64 toujours present). Objet inoffensif, prefixe P-KETTE, jamais l'un des 66 Mitarbeiter reels, aucun reglage global touche, aucune paie ni planification affectee — laisse en place, a purger a la main si souhaite.",
+  "sonde": "scripts/v10/schirm/proben/s62-s63-s64-konf2-voie2.schirm.mjs (bloc jouerS64, qui importe et rejoue scripts/v10/schirm/proben/s64-s65-jouer-voie4.schirm.mjs telle qu'elle est au depot) + scripts/v10/schirm/proben/s64-verif-konf2-voie2.schirm.mjs (verification de l'etat laisse par le lauf principal, le rapport de ce dernier ayant ete ecrase par un lauf suivant avant relecture)",
+  "joue_par": "voie2 (Sonnet, mesureur), 2026-09-06, KONF2 — session reelle via coffre DPAPI, couloir s100k2-voie2 sans session copiee, port 4195, build local dist du 06.09 01:50 (commit d1e284dd). Note : ce lot a aussi rejoue S65 (contenu dans le meme fichier de sonde partage) — hors de mon lot (S62/S63/S64), non rapporte ici."
+}

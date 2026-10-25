@@ -1,0 +1,336 @@
+{
+  "joue_le": "2026-09-12T08:04:40.688Z",
+  "rapport": "RZ-EINGANGSTUER.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --filtre rz-eingangstuer",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-eingangstuer",
+      "origine": "Wortlaut 205 (12.09.2026) · la porte d'entrée : les mots retirés, la bascule à côté de la connexion, rien qui déborde",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "à 1440 px les mots retirés ne sont plus sur la porte (trouvés : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "à 1440 px la connexion est là (boutons : [\"Mitarbeiter\",\"Disposition\",\"👁\",\"Anmelden\",\"Passwort vergessen?\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "à 1440 px le choix de profil est là"
+        },
+        {
+          "ok": true,
+          "phrase": "à 1440 px le choix de profil est À CÔTÉ de la connexion, pas à l'autre bout (écart mesuré : 189 px)"
+        },
+        {
+          "ok": true,
+          "phrase": "à 1440 px aucun texte ni aucune commande ne déborde de la page (débordements : [] ; décor écarté : [\"DIV.\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "à 1440 px la page ne défile pas latéralement (largeur du corps : 1440)"
+        },
+        {
+          "ok": true,
+          "phrase": "à 375 px les mots retirés ne sont plus sur la porte (trouvés : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "à 375 px la connexion est là (boutons : [\"Mitarbeiter\",\"Disposition\",\"👁\",\"Anmelden\",\"Passwort vergessen?\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "à 375 px le choix de profil est là"
+        },
+        {
+          "ok": true,
+          "phrase": "à 375 px le choix de profil est À CÔTÉ de la connexion, pas à l'autre bout (écart mesuré : 185 px)"
+        },
+        {
+          "ok": true,
+          "phrase": "à 375 px aucun texte ni aucune commande ne déborde de la page (débordements : [] ; décor écarté : [\"DIV.\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "à 375 px la page ne défile pas latéralement (largeur du corps : 375)"
+        },
+        {
+          "ok": true,
+          "phrase": "à 320 px les mots retirés ne sont plus sur la porte (trouvés : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "à 320 px la connexion est là (boutons : [\"Mitarbeiter\",\"Disposition\",\"👁\",\"Anmelden\",\"Passwort vergessen?\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "à 320 px le choix de profil est là"
+        },
+        {
+          "ok": true,
+          "phrase": "à 320 px le choix de profil est À CÔTÉ de la connexion, pas à l'autre bout (écart mesuré : 185 px)"
+        },
+        {
+          "ok": true,
+          "phrase": "à 320 px aucun texte ni aucune commande ne déborde de la page (débordements : [] ; décor écarté : [\"DIV.\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "à 320 px la page ne défile pas latéralement (largeur du corps : 320)"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "CIr6hrDI",
+          "seite": "CIr6hrDI",
+          "nachgeladen": 0
+        },
+        "tuer_1440": {
+          "knoepfe": [
+            {
+              "text": "Mitarbeiter",
+              "top": 445,
+              "left": 560,
+              "rechts": 717,
+              "w": 157,
+              "h": 44
+            },
+            {
+              "text": "Disposition",
+              "top": 445,
+              "left": 723,
+              "rechts": 880,
+              "w": 157,
+              "h": 44
+            },
+            {
+              "text": "👁",
+              "top": 575,
+              "left": 839,
+              "rechts": 883,
+              "w": 44,
+              "h": 44
+            },
+            {
+              "text": "Anmelden",
+              "top": 634,
+              "left": 555,
+              "rechts": 885,
+              "w": 330,
+              "h": 50
+            },
+            {
+              "text": "Passwort vergessen?",
+              "top": 688,
+              "left": 555,
+              "rechts": 885,
+              "w": 330,
+              "h": 44
+            }
+          ],
+          "ueberlauf": [],
+          "dekor": [
+            {
+              "wer": "DIV.",
+              "left": -31,
+              "rechts": 1558,
+              "position": "absolute",
+              "hintergrund": "radial-gradient(circle at 30% 30%, rgba("
+            }
+          ],
+          "breiteDesKoerpers": 1440,
+          "anfang": "Deutsch Français English Türkçe Polski Română Josan Cockpit Willkommen zurück. Planung · Sicherheit · Team — alles im Blick. Mitarbeiter Disposition 👁 Anmelden Passwort vergessen? Anmeldung mit E-Mai"
+        },
+        "nebeneinander_1440": {
+          "anmelden": {
+            "text": "Anmelden",
+            "top": 634,
+            "left": 555,
+            "rechts": 885,
+            "w": 330,
+            "h": 50
+          },
+          "wechsel": {
+            "text": "Mitarbeiter",
+            "top": 445,
+            "left": 560,
+            "rechts": 717,
+            "w": 157,
+            "h": 44
+          }
+        },
+        "abstand_1440": 189,
+        "tuer_375": {
+          "knoepfe": [
+            {
+              "text": "Mitarbeiter",
+              "top": 336,
+              "left": 36,
+              "rechts": 185,
+              "w": 149,
+              "h": 44
+            },
+            {
+              "text": "Disposition",
+              "top": 336,
+              "left": 191,
+              "rechts": 339,
+              "w": 149,
+              "h": 44
+            },
+            {
+              "text": "👁",
+              "top": 461,
+              "left": 298,
+              "rechts": 342,
+              "w": 44,
+              "h": 44
+            },
+            {
+              "text": "Anmelden",
+              "top": 521,
+              "left": 31,
+              "rechts": 344,
+              "w": 313,
+              "h": 50
+            },
+            {
+              "text": "Passwort vergessen?",
+              "top": 575,
+              "left": 31,
+              "rechts": 344,
+              "w": 313,
+              "h": 44
+            }
+          ],
+          "ueberlauf": [],
+          "dekor": [
+            {
+              "wer": "DIV.",
+              "left": -13,
+              "rechts": 392,
+              "position": "absolute",
+              "hintergrund": "radial-gradient(circle at 30% 30%, rgba("
+            }
+          ],
+          "breiteDesKoerpers": 375,
+          "anfang": "Deutsch Français English Türkçe Polski Română Josan Cockpit Willkommen zurück. Planung · Sicherheit · Team — alles im Blick. Mitarbeiter Disposition 👁 Anmelden Passwort vergessen? Anmeldung mit E-Mai"
+        },
+        "nebeneinander_375": {
+          "anmelden": {
+            "text": "Anmelden",
+            "top": 521,
+            "left": 31,
+            "rechts": 344,
+            "w": 313,
+            "h": 50
+          },
+          "wechsel": {
+            "text": "Mitarbeiter",
+            "top": 336,
+            "left": 36,
+            "rechts": 185,
+            "w": 149,
+            "h": 44
+          }
+        },
+        "abstand_375": 185,
+        "tuer_320": {
+          "knoepfe": [
+            {
+              "text": "Mitarbeiter",
+              "top": 280,
+              "left": 30,
+              "rechts": 157,
+              "w": 127,
+              "h": 44
+            },
+            {
+              "text": "Disposition",
+              "top": 280,
+              "left": 163,
+              "rechts": 290,
+              "w": 127,
+              "h": 44
+            },
+            {
+              "text": "👁",
+              "top": 406,
+              "left": 249,
+              "rechts": 293,
+              "w": 44,
+              "h": 44
+            },
+            {
+              "text": "Anmelden",
+              "top": 465,
+              "left": 25,
+              "rechts": 295,
+              "w": 270,
+              "h": 50
+            },
+            {
+              "text": "Passwort vergessen?",
+              "top": 519,
+              "left": 25,
+              "rechts": 295,
+              "w": 270,
+              "h": 44
+            }
+          ],
+          "ueberlauf": [],
+          "dekor": [
+            {
+              "wer": "DIV.",
+              "left": -12,
+              "rechts": 333,
+              "position": "absolute",
+              "hintergrund": "radial-gradient(circle at 30% 30%, rgba("
+            }
+          ],
+          "breiteDesKoerpers": 320,
+          "anfang": "Deutsch Français English Türkçe Polski Română Josan Cockpit Willkommen zurück. Planung · Sicherheit · Team — alles im Blick. Mitarbeiter Disposition 👁 Anmelden Passwort vergessen? Anmeldung mit E-Mai"
+        },
+        "nebeneinander_320": {
+          "anmelden": {
+            "text": "Anmelden",
+            "top": 465,
+            "left": 25,
+            "rechts": 295,
+            "w": 270,
+            "h": 50
+          },
+          "wechsel": {
+            "text": "Mitarbeiter",
+            "top": 280,
+            "left": 30,
+            "rechts": 157,
+            "w": 127,
+            "h": 44
+          }
+        },
+        "abstand_320": 185
+      },
+      "console_erreurs": [],
+      "ladungen": 4
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 4,
+    "garde": 0,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 4,
+    "hochrechnung_je_tag": 32,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

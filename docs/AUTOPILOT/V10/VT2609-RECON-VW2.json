@@ -1,0 +1,105 @@
+{
+  "joue_le": "2026-09-11T00:37:51.290Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-vw-recon",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-verwaltung",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-29T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-vw-recon",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Abwesenheiten lu (3954 signes)"
+        },
+        {
+          "ok": true,
+          "phrase": "Stammdaten lu (13636 signes)"
+        },
+        {
+          "ok": true,
+          "phrase": "Dokumente & Scheine lu (2509 signes)"
+        }
+      ],
+      "mesures": {
+        "uhr_page": "2026-09-29T04:00:02.209Z",
+        "groupes": [
+          "STEUERUNG",
+          "PLANUNG",
+          "KOMMUNIKATION",
+          "MEINE AUFGABEN",
+          "UNTERKUNFT & FAHRTEN",
+          "FUHRPARK",
+          "PERSONAL & KOSTEN",
+          "VERWALTUNG",
+          "TEAM"
+        ],
+        "entrees": [
+          "Monat & Statistik",
+          "Wochenplan",
+          "Wochen-Übersicht",
+          "Wochenbilanz",
+          "Baustellen-Postfach",
+          "Datencenter",
+          "Mitteilungen",
+          "Anträge",
+          "Abwesenheiten",
+          "Meine Aufgaben",
+          "Unterkunft",
+          "Versicherung",
+          "Kfz-Kosten",
+          "Dokumente & Scheine",
+          "Schulungen",
+          "Urlaub",
+          "Bestätigungen",
+          "Kosten",
+          "PSA & Kleidung",
+          "Medizin. Unterlagen",
+          "Stammdaten",
+          "Mein Konto",
+          "Showroom"
+        ],
+        "navi_wahl_kommunikation_abwesenheiten": {
+          "wo": "gruppe",
+          "imGruppe": 3,
+          "imMenu": 23
+        },
+        "ecran:Abwesenheiten": {
+          "nav_ok": true,
+          "aktiv": "Abwesenheiten",
+          "grund": null,
+          "texte": "📅 ABWESENHEITEN — WER FEHLT WANN nur aktuelle & kommende Genehmigte Urlaube und Krankmeldungen sowie „kann nicht“-Tage der Mitarbeiter. Alles hier WIRKT bereits: Abwesende erscheinen nicht im Planungs-Vorschlag, werden bei der Zuweisung markiert, das Cockpit warnt — und der Lohn folgt den Regeln (Konditionen). Heute abwesend (5): 🤒 M05 Lukas Brandt 🤒 M07 Kamil Nowak 🤒 M11 Sarah Collins 🤒 M14 Stefan Huber 🤒 M15 Burak Şahin 📎 KRANKMELDUNG OHNE AU-BESCHEINIGUNG (15) Die Krankmeldung gilt — die AU darf nachgereicht werden. Nichts wird blockiert und nichts einbehalten; erinnert wird nach 3, 7 und 14 Tagen. Diese Liste zeigt AUCH vergangene Zeiträume: ein Vorgang ohne Beleg verschwindet nicht, weil das Datum vorbei ist. 🤒 M10 Tobias Reim · 25.09.26 – 25.09.26 · 4 Tage ohne AU ERINNERT · 3 TAGE 📎 AU nachreichen 🤒 M06 Andrei Popescu · 28.09.26 – 28.09.26 · 1 Tage ohne AU 📎 AU nachreichen 🤒 M05 Lukas Brandt · 29.09.26 – 29.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M07 Kamil Nowak · 29.09.26 – 29.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M11 Sarah Collins · 29.09.26 – 29.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M14 Stefan Huber · 29.09.26 – 29.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M15 Burak Şahin · 29.09.26 – 29.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M02 Emre Kaya · 30.09.26 – 30.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M08 Léa Martin · 30.09.26 – 30.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M09 Mehmet Yıldız · 30.09.26 – 30.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M12 Ioana Dumitru · 30.09.26 – 30.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M01 Jonas Weber · 02.10.26 – 02.10.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M03 Camille Perrin · 02.10.26 – 02.10.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M13 Piotr Zieliński · 02.10.26 – 02.10.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M04 Oliver Grant · 05.10.26 – 05.10.26 · 0 Tage ohne AU 📎 AU nachreichen 🏖 URLAUB (GENEHMIGT) (14) MITARBEITER VON BIS QUELLE STATUS M01 Jonas Weber 05.10.26 05.10.26 vom Mitarbeiter beantragt kommend M02 Emre Kaya 05.10.26 05.10.26 vom Mitarbeiter beantragt kommend M06 Andrei Popescu 05.10.26 05.10.26 vom Mitarbeiter beantragt kommend M07 Kamil Nowak 05.10.26 05.10.26 vom Mitarbeiter beantragt kommend M08 Léa Martin 05.10.26 05.10.26 vom Mitarbeiter beantragt kommend M09 Mehmet Yıldız 05.10.26 05.10.26 vom Mitarbeiter beantragt kommend M10 Tobias Reim 05.10.26 05.10.26 vom Mitarbeiter beantragt kommend M11 Sarah Collins 05.10.26 05.10.26 vom Mitarbeiter beantragt kommend M12 Ioana Dumitru 05.10.26 05.10.26 vom Mitarbeiter beantragt kommend M13 Piotr Zieliński 05.10.26 05.10.26 vom Mitarbeiter beantragt kommend M14 Stefan Huber 05.10.26 05.10.26 vom Mitarbeiter beantragt kommend M03 Camille Perrin 06.10.26 06.10.26 vom Mitarbeiter beantragt kommend M04 Oliver Grant 06.10.26 06.10.26 vom Mitarbeiter beantragt kommend M05 Lukas Brandt 06.10.26 06.10.26 vom Mitarbeiter beantragt kommend 🤒 KRANK (BESTÄTIGT) (13) MITARBEITER VON BIS QUELLE STATUS M05 Lukas Brandt 29.09.26 29.09.26 vom Mitarbeiter beantragt aktiv M07 Kamil Nowak 29.09.26 29.09.26 vom Mitarbeiter beantragt aktiv M11 Sarah Collins 29.09.26 29.09.26 vom Mitarbeiter beantragt aktiv M14 Stefan Huber 29.09.26 29.09.26 vom Mitarbeiter beantragt aktiv M15 Burak Şahin 29.09.26 29.09.26 vom Mitarbeiter beantragt aktiv M02 Emre Kaya 30.09.26 30.09.26 vom Mitarbeiter beantragt kommend M08 Léa Martin 30.09.26 30.09.26 vom Mitarbeiter beantragt kommend M09 Mehmet Yıldız 30.09.26 30.09.26 vom Mitarbeiter beantragt kommend M12 Ioana Dumitru 30.09.26 30.09.26 vom Mitarbeiter beantragt kommend M01 Jonas Weber 02.10.26 02.10.26 vom Mitarbeiter beantragt kommend M03 Camille Perrin 02.10.26 02.10.26 vom Mitarbeiter beantragt kommend M13 Piotr Zieliński 02.10.26 02.10.26 vom Mitarbeiter beantragt kommend M04 Oliver Grant 05.10.26 05.10.26 vom Mitarbeiter beantragt kommend ⛔ NICHT VERFÜGBAR (SELBST GEMELDET) (0) Niemand — zurzeit keine Einträge."
+        },
+        "navi_wahl_verwaltung_stammdaten": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 23
+        },
+        "ecran:Stammdaten": {
+          "nav_ok": true,
+          "aktiv": "Stammdaten",
+          "grund": null,
+          "texte": "⇄ EXCEL · EXPORT / IMPORT · APP-WEITERGABE Excel exportieren Excel importieren ☁ SharePoint importieren · Einsatzplanung entfernen: nur mit Schreibrecht für die Einsatztabelle. Export enthält Stammdaten, alle Wochen (Marker-Struktur inkl. Treffpunkt & Ansprechpartner — re-importierbar) und eine flache Einsatzliste. „App-Datei mit Daten“: erzeugt eine HTML-Datei mit eingebettetem Plan — Mitarbeiter öffnen sie direkt und brauchen kein Excel; Rollen- und Master-PIN werden dabei entfernt. € PARAMETER VERBRAUCH L/100 KM VERBRAUCH BUS L/100 KM KRAFTSTOFFPREIS €/L TELEFON CHEFIN (WHATSAPP-BERICHTE) ZIEL-STUNDEN/WOCHE (AUSLASTUNG) 📱 JOSAN — SOZIALE MEDIEN Links zu Facebook, Instagram & TikTok. Erscheinen im Profil jedes Mitarbeiters unter „Josan folgen“ — leer lassen = ausgeblendet. FACEBOOK INSTAGRAM TIKTOK ⏸ PAUSENREGEL — FREI WÄHLBAR Eigene Stufen: „ab X Std Arbeit → Y Min Pause\". Wirkt direkt auf die NETTO-Stunden (Brutto − Pause) in allen Bilanzen und der Lohnberechnung. Standard: ab 5h→30, ab 9h→45, ab 10h→60. ab Std → Min Pause × ab Std → Min Pause × ab Std → Min Pause × ＋ Stufe hinzufügen Standard Beispiel: Schicht 07:00–19:00 = 12h brutto → bei „ab 10h→60\" = 11:00 Netto. Änderungen wirken sofort. 📋 NACHWEISE — SPERRREGEL FÜR DIE PLANUNG Wann darf jemand NICHT eingeplant werden? Nur bei abgelaufenem Nachweis (Standard), oder auch, wenn ein geforderter Nachweis gar nicht vorliegt. NUR ABGELAUFENE NACHWEISE SPERREN STANDARD: EINE UNVOLLSTÄNDIGE AKTE HÄLT DEN BETRIEB NICHT AN; NUR EIN ABGELAUFENER NACHWEIS SPERRT. FEHLENDE UND ABGELAUFENE NACHWEISE SPERREN STRENG: OHNE HINTERLEGTEN NACHWEIS KEINE PLANUNG. SPERRT SOFORT ALLE MITARBEITER MIT UNVOLLSTÄNDIGER AKTE. Ein erneuerter Nachweis hebt die Sperre sofort auf — der alte, abgelaufene bleibt im Verlauf, bestraft aber nicht mehr. MA MITARBEITER (15) NAME STARTPUNKT TELEFON GEBURTSTAG E-MAIL SPRACHE / LANGUAGE URLAUB/J. Datum wählen 📅 DE FR EN TR PL RO × Datum wählen 📅 DE FR EN TR PL RO × Datum wählen 📅 DE FR EN TR PL RO × Datum wählen 📅 DE FR EN TR PL RO × Datum wählen 📅 DE FR EN TR PL RO × Datum wählen 📅 DE FR EN TR PL RO × Datum wählen 📅 DE FR EN TR PL RO × Datum wählen 📅 DE FR EN TR PL RO × Datum wählen 📅 DE FR EN TR PL RO × Datum wählen 📅 DE FR EN TR PL RO × Datum wählen 📅 DE FR EN TR PL RO × Datum wählen 📅 DE FR EN TR PL RO × Datum wählen 📅 DE FR EN TR PL RO × Datum wählen 📅 DE FR EN TR PL RO × Datum wählen 📅 DE FR EN TR PL RO × + Mitarbeiter 🎓 NACHWEISE & ZERTIFIKATE JE MITARBEITER Sehtest, Tauglichkeit, ärztliche Atteste / Krankenhaus-Zertifikate, Schulungen … Mit Ablaufdatum pflegen — 30 Tage vor Ablauf warnt das Cockpit automatisch. Der Mitarbeiter sieht seine Nachweise im Profil. M01 Jonas Weber M02 Emre Kaya M03 Camille Perrin M04 Oliver Grant M05 Lukas Brandt M06 Andrei Popescu M07 Kamil Nowak M08 Léa Martin M09 Mehmet Yıldız M10 Tobias Reim M11 Sarah Collins M12 Ioana Dumitru M13 Piotr Zieliński M14 Stefan Huber M15 Burak Şahin Datum wählen 📅 Datei (optional) Speichern Noch keine Nachweise für diese Person. 💶 Diese Ansicht ist für dein Profil nicht freigegeben (Verwaltung) 🦺 PSA & SICHERHEIT JE FUNKTION Eine Angabe pro Zeile. Links: Kleidung & Ausrüstung (PSA) · Rechts: Sicherheits-Hinweise. Leer lassen = Standardliste. Erscheint beim Mitarbeiter im Plan, in der Nächste-Schicht-Karte und im Kalender-Wecker — je nach Funktion. 100 SI 150 SA ⭐ 175 SA W ⭐ 200 ARB 225 ARB W 250 BE 275 MO LF 300 SAS 325 BÜP 350 HBÜP 375 HIB 400 ATWS B 425 WS HFE 🧾 VERLAUF — WER HAT WAS GETAN ⬇ CSV Jede Entscheidung der App steht hier: wer, wann, was — vorher und nachher, mit Grund. Nur Lesen: ein Verlauf wird nie korrigiert. 41+ EINTRÄGE (AKTUELL) 1 HEUTE 3 BEREICHE 132 IM ARCHIV BEREICH alle Bereiche 📨 Anträge 📎 Dateien 🗂️ Verwaltung WER ZEITRAUM Tag Woche (KW) Monat Jahr alles SUCHE 🗄 Archiv einblenden (132) 41+ Einträge DONNERSTAG · 24.09.2026 · 1 24.09.2026, 06:00 🗂️ Verwaltung Urlaubsübertrag verfallen 👤 P Rolle Verwaltungp-rolle-verwaltung@josan-test.inval"
+        },
+        "navi_wahl_personal_kosten_dokumente_scheine": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 23
+        },
+        "ecran:Dokumente & Scheine": {
+          "nav_ok": true,
+          "aktiv": "Dokumente & Scheine",
+          "grund": null,
+          "texte": "🚫 WER IST NICHT PLANBAR (0) ✅ Alle Mitarbeiter sind planbar — kein Voraussetzungs-Dokument abgelaufen. ⏳ LÄUFT DEMNÄCHST AB (2) 🔒 Psychologische Untersuchung LÄUFT AB · 1 TAGE 👤 M06 Andrei Popescu 📅 bis 30.09.26 🔒 Bahnarzt-Untersuchung LÄUFT AB · 5 TAGE 👤 M12 Ioana Dumitru 📅 bis 04.10.26 📊 ÜBERSICHT — ALLE MITARBEITER × DOKUMENTTYPEN Eine Zeile je Mitarbeiter, eine Spalte je Dokumenttyp. Klick auf die Zeile öffnet seinen Unterlagenkasten. MITARBEITER 🔒 PSYCHOLOGISCHE UNTERSUCHUNG 🔒 BAHNARZT-UNTERSUCHUNG AUFENTHALTSTITEL UND ARBEITSERLAUBNIS PRÜFUNGSSCHEIN 👤 M01 Jonas Weber ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 👤 M02 Emre Kaya ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 👤 M03 Camille Perrin ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 👤 M04 Oliver Grant ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 👤 M05 Lukas Brandt ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 👤 M06 Andrei Popescu ⚠ 30.09.26 ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 👤 M07 Kamil Nowak ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 👤 M08 Léa Martin ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 👤 M09 Mehmet Yıldız ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 👤 M10 Tobias Reim ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 👤 M11 Sarah Collins ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 👤 M12 Ioana Dumitru ✓ 31.12.27 ⚠ 04.10.26 ✓ 31.12.27 ✓ 31.12.27 👤 M13 Piotr Zieliński ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 👤 M14 Stefan Huber ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 👤 M15 Burak Şahin ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 🗂️ DOKUMENTTYPEN — REGISTER (4) ＋ Typ Frei programmierbar: Typ anlegen, umbenennen, löschen — jede Spalte der Übersicht kommt von hier. PFLICHT = Voraussetzung: fehlt das Dokument oder ist es abgelaufen/ungeprüft, ist der Mitarbeiter für ALLE Funktionen gesperrt (J-30/J-7 Warnung). DOKUMENTTYP KATEGORIE WARNUNG (TAGE VOR ABLAUF) PFLICHT (SPERRT ALLES) 🔒 Psychologische Untersuchung MEDIZINISCH J-30J-7 ⚠ Pflicht ✎🗑 🔒 Bahnarzt-Untersuchung MEDIZINISCH J-30J-7 ⚠ Pflicht ✎🗑 📄 Aufenthaltstitel und Arbeitserlaubnis AUFENTHALT & ARBEITSERLAUBNIS J-30J-7 ⚠ Pflicht ✎🗑 📄 Prüfungsschein PRÜFUNGSNACHWEIS J-30J-7 ⚠ Pflicht ✎🗑 🗄️ UNTERLAGENKASTEN — JE MITARBEITER — Mitarbeiter wählen — M01 Jonas Weber M02 Emre Kaya M03 Camille Perrin M04 Oliver Grant M05 Lukas Brandt M06 Andrei Popescu M07 Kamil Nowak M08 Léa Martin M09 Mehmet Yıldız M10 Tobias Reim M11 Sarah Collins M12 Ioana Dumitru M13 Piotr Zieliński M14 Stefan Huber M15 Burak Şahin Erst einen Mitarbeiter wählen."
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

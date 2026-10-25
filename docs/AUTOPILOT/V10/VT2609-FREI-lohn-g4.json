@@ -1,0 +1,104 @@
+{
+  "joue_le": "2026-09-11T02:22:45.486Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-lohn",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lohn",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-02T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-lohn",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Lohn (automatisch) atteint"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-02|lohn|1 · Klärungen corrigées dans les modules source, Lohn recalculé ; double F : BLOCKED — cycle Freigabe/zurücknehmen/re-Freigabe incomplet ou DATEV non déclenché (datevClic=true)"
+        }
+      ],
+      "mesures": {
+        "a9_diag_profil_bascule_absente": true,
+        "navi_wahl_verwaltung_lohn_automatisch_": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 19
+        },
+        "geste:2026-10-02|lohn|1:cible": {
+          "idx": 0,
+          "nom": "M01 Jonas Weber🎓 1 UPABW. BEZ. 393,60 €"
+        },
+        "geste:2026-10-02|lohn|1:freigabe": {
+          "clic1": true,
+          "conf1": true,
+          "apres1": "M01 Jonas Weber🎓 1 UPABW. BEZ. 393,60 € 6 60:58 3066,12 € 283,80 € 3743,52 € – 3743,52 € 💶 Lohn freigeben ▾",
+          "doubleImpossible": false,
+          "zurueckClic": false,
+          "motifPose": false,
+          "conf2": false,
+          "apres2": "M01 Jonas Weber🎓 1 UPABW. BEZ. 393,60 € 6 60:58 3066,12 € 283,80 € 3743,52 € – 3743,52 € 🔒 FREIGEGEBEN↩ Freigabe zurücknehmen ▾",
+          "reFreigeben": false,
+          "conf3": false,
+          "apres3": "M01 Jonas Weber🎓 1 UPABW. BEZ. 393,60 € 6 60:58 3066,12 € 283,80 € 3743,52 € – 3743,52 € 🔒 FREIGEGEBEN↩ Freigabe zurücknehmen ▾"
+        },
+        "geste:2026-10-02|lohn|1:datev": {
+          "datevClic": true,
+          "datevConfirme": true,
+          "datevApres": "DATEV\nGrundlohn = Netto-Stunden × Stundensatz je Funktion · Zuschläge nach den Regeln"
+        },
+        "geste:2026-10-02|lohn|1": {
+          "statut": "BLOCKED",
+          "lu": {
+            "septOk": {
+              "trouve": true,
+              "mois": "September 2026",
+              "zeilen": 15,
+              "visites": [
+                "Oktober 2026",
+                "September 2026"
+              ],
+              "bloque": false,
+              "budget_depasse": false,
+              "fehler": null,
+              "dauer_ms": 743
+            },
+            "cible": {
+              "idx": 0,
+              "nom": "M01 Jonas Weber🎓 1 UPABW. BEZ. 393,60 €"
+            },
+            "freigabe": {
+              "clic1": true,
+              "conf1": true,
+              "apres1": "M01 Jonas Weber🎓 1 UPABW. BEZ. 393,60 € 6 60:58 3066,12 € 283,80 € 3743,52 € – 3743,52 € 💶 Lohn freigeben ▾",
+              "doubleImpossible": false,
+              "zurueckClic": false,
+              "motifPose": false,
+              "conf2": false,
+              "apres2": "M01 Jonas Weber🎓 1 UPABW. BEZ. 393,60 € 6 60:58 3066,12 € 283,80 € 3743,52 € – 3743,52 € 🔒 FREIGEGEBEN↩ Freigabe zurücknehmen ▾",
+              "reFreigeben": false,
+              "conf3": false,
+              "apres3": "M01 Jonas Weber🎓 1 UPABW. BEZ. 393,60 € 6 60:58 3066,12 € 283,80 € 3743,52 € – 3743,52 € 🔒 FREIGEGEBEN↩ Freigabe zurücknehmen ▾"
+            },
+            "datev": {
+              "datevClic": true,
+              "datevConfirme": true,
+              "datevApres": "DATEV\nGrundlohn = Netto-Stunden × Stundensatz je Funktion · Zuschläge nach den Regeln"
+            }
+          },
+          "grund": "cycle Freigabe/zurücknehmen/re-Freigabe incomplet ou DATEV non déclenché (datevClic=true)"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

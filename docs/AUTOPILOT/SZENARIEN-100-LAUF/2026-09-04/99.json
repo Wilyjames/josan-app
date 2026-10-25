@@ -1,0 +1,39 @@
+{
+  "nr": "S99",
+  "titre": "Der geschlossene Monat, überall zugleich",
+  "verdikt": "SANS_MESURE",
+  "motif": "Les dix portes essayees par six profils distincts sur un mois clos (Petra/lohn, Kemal/lnb, Marco/kraftstoff, Nadine/einsatzleiter, Osman/mitarbeiter hors-ligne, Wilfrid/master en demo puis en reouverture) exigent un compte \"lnb\" qui N'EXISTE PAS parmi les onze p-rolle-* (verifie via rollen-konten.mjs --pruefen), un mois de septembre deja clos (aucun Monatsabschluss n'a ete pose ce soir sur la base d'exploitation, elle est vide de saisies), et une troupe P-KETTE-S99 (LN, Freigabe carburant, case de plan) — rien n'a ete seme. CE QUI A ETE PROUVE EN VRAI : l'ecran \"Lohn (automatisch)\" (VERWALTUNG, qui monte le composant MonatsAbschluss.jsx — verifie au code, src/modules/lohn/components/LohnBereich.jsx:630) se rend et porte bien un mot lie a la cloture du mois (\"Abschluss\"/etc. trouve=true) — CORRECTION D'INSTRUMENT en cours de route : un premier essai avait cherche la porte sur l'ecran voisin \"Lohn-Monat\" (lohnmonat, sans MonatsAbschluss monte) et avait a tort mesure son absence ; la bonne porte EXISTE. L'ecran Verlauf (PROTOKOLL) se rend egalement pour le master. Non mesures : les dix refus nommement joues, la difference de refus/autorisation selon l'acte (ecriture refusee, lecture DATEV autorisee, demo autorisee sans fuite), la reouverture/refermeture motivee par le master, le refus dit en turc a Osman hors-ligne.",
+  "sonde": "scripts/v10/schirm/proben/s96-100-terrain-voie5.schirm.mjs",
+  "akte": [
+    {
+      "akt": "Administrator navigue VERWALTUNG > Lohn-Monat (1er essai, porte voisine)",
+      "bildschirm": "Lohn-Monat",
+      "knopf": "n/a (lecture)",
+      "gelesen": "ecran rendu, aucun mot lie a l'Abschluss visible sur CET ecran precis",
+      "verdikt": "porte voisine sans MonatsAbschluss monte — ne pas confondre avec Lohn (automatisch)"
+    },
+    {
+      "akt": "Administrator navigue VERWALTUNG > Lohn (automatisch) — porte correcte (MonatsAbschluss y est monte, verifie au code)",
+      "bildschirm": "Lohn (automatisch) / LohnBereich",
+      "knopf": "n/a (lecture)",
+      "gelesen": "ecran rendu, mot lie a l'Abschluss present=true",
+      "verdikt": "la porte de cloture du mois existe reellement, a cet endroit precis"
+    },
+    {
+      "akt": "Administrator navigue PROTOKOLL > Verlauf",
+      "bildschirm": "Verlauf (wer hat was getan)",
+      "knopf": "n/a (lecture)",
+      "gelesen": "ecran rendu",
+      "verdikt": "la porte existe"
+    }
+  ],
+  "rot": [
+    {
+      "was": "compte de test lnb",
+      "wo": "onze comptes p-rolle-* (scripts/v10/oeil/rollen-konten.mjs)",
+      "erwartet": "un compte p-rolle-lnb pour jouer Kemal en session reelle distincte",
+      "gelesen": "absent",
+      "ecran_manquant": false
+    }
+  ]
+}

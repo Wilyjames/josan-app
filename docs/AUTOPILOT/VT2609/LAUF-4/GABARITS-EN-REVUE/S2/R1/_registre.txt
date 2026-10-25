@@ -1,0 +1,29 @@
+{
+  "woerterbuchRepository.annehmen": { "etat": "ecrit" },
+  "woerterbuchRepository.ablehnen": { "etat": "ecrit" },
+  "dokumentAblage.archivieren": { "etat": "ecrit" },
+  "dokumentAblage.versionAnlegen": { "etat": "ecrit" },
+  "dokumentAblage.geoeffnet": { "etat": "ecrit" },
+  "dokumentAblage.anManagerZurueck": { "etat": "ecrit" },
+  "funktionenRepository.funktionenZuruecknehmen": { "etat": "ecrit" },
+  "verwaltungRepository.schulungWiederherstellen": { "etat": "ecrit" },
+  "verwaltungRepository.psaLieferungStornieren": { "etat": "ecrit" },
+  "verwaltungRepository.psaArtikelWiederherstellen": { "etat": "ecrit" },
+  "verwaltungRepository.psaBestellungWiederherstellen": { "etat": "ecrit" },
+  "materialRepository.nichtErhaltenMelden": { "etat": "ecrit" },
+  "koordinationRepository.entscheidungSchliessen": { "etat": "ecrit" },
+  "koordinationRepository.entscheidungVertagen": { "etat": "ecrit" },
+  "nichtkonformitaetenRepository.korrekturMelden": { "etat": "ecrit" },
+  "nichtkonformitaetenRepository.wiedereroeffnen": { "etat": "ecrit" },
+  "fahrgemeinschaftenRepository.ablehnen": { "etat": "ecrit" },
+  "fahrgemeinschaftenRepository.bestaetigen": { "etat": "ecrit" },
+  "zeitbefundRepository.abrechnungSetzen": { "etat": "ecrit" },
+  "notationRepository.regelnSpeichern": {
+    "etat": "non", "cause": "i",
+    "note": "Le champ à remplir est désigné par la CLEF de eingabe.deltas (ln_verspaetung pour gf, tankbeleg_fehlt pour teamleiter), pas par une valeur : StellungnahmeBereich.jsx:198-203 rend TOUS les champs QUELLEN_REGELBAR (5 clefs fixes), sans ancre ni id par clef, scopés uniquement par le texte traduit quelleLabel(q) — une fonction, pas une donnée de eingabe. Vérifié dans schritte.mjs:216-224 (wertAufloesen/pfadLesen) : un chemin $eingabe.deltas.<clef> qui ne se lit pas lève une faute (ne devient jamais du vide), donc un pas fixe citant une clef précise ferait tomber TOUTES les gestes dont la clef diffère, et aucune des deux formes du DSL ne sait ni construire un nom de propriété dynamique, ni appeler quelleLabel() pour retrouver le texte affiché depuis la clef. Même obstacle structurel que datencenterRepository.einstellungenSpeichern (W36) : clef dynamique, pas une valeur manquante."
+  },
+  "lnManagementRepository.zeitraumAlleZuordnen": {
+    "etat": "non", "cause": "i",
+    "note": "Panneau « Zeitraum auf alle Baustellen » (LnManagementView.jsx:952-957) : les JosanWahl Von/Bis ont value={t.d}, l'INDEX du jour (0-6) dans la semaine affichée — eingabe ne porte que des dates ISO (von/bis) et le nom de la semaine (tag, ex. « 23.11-29.11.26 »), jamais cet index. Le convertir exige une soustraction de dates (jour − lundi de la semaine) que le DSL ne sait pas faire (wertAufloesen ne lit que des chemins d'objet, jamais un calcul). Sélectionner par TEXTE affiché (« Do 26.11. ») n'est pas davantage possible : le texte vient de dateLabel(t.dd), un format DD.MM. reconstruit depuis l'ISO AAAA-MM-JJ par réordonnancement des segments — là encore un calcul, pas une simple lecture. Le brouillon du document citait ${wochentagIndex(eingabe.von)} : vérifié contre schritte.mjs, cette forme n'est pas un chemin eingabe valide (le DSL n'appelle aucune fonction nommée dans une interpolation) et ne se serait jamais résolue — recette non jouable telle quelle, obstacle confirmé et non une simple ancre manquante."
+  }
+}

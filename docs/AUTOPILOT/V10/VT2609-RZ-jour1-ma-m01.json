@@ -1,0 +1,68 @@
+{
+  "joue_le": "2026-09-10T20:12:00.721Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-ma-kraftstoff-anfrage",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m01",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-24T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-ma-kraftstoff-anfrage",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter connectée à l'écran"
+        },
+        {
+          "ok": true,
+          "phrase": "j1|m01|0 · Kraftstoff-Anfrage nr 17 pour M01, VT2609-B05 Darmstadt, 200 € : PASS"
+        }
+      ],
+      "mesures": {
+        "geste:j1|m01|0:schicht_etat": {
+          "trouve": true,
+          "bestaetigt": true,
+          "texte": "24.09.26 DONNERSTAG VT2609-B05 Darmstadt 06:00-18:00 · 100 SI"
+        },
+        "geste:j1|m01|0:adresses": {
+          "avant": [
+            "",
+            "Am Hauptbahnhof 20, 64293 Darmstadt"
+          ],
+          "start_pose": "Bahnhofstraße 1, 64372 Ober-Ramstadt",
+          "ziel_pose": "Bahnhofstraße 1, 64293 Darmstadt"
+        },
+        "geste:j1|m01|0:fahrzeug_etat": {
+          "sperre": null,
+          "choisi": "DA-VT 2605 · Transporter Darmstadt 9,8 l/100 km · ⭐ Dir zugeordnet ✓"
+        },
+        "geste:j1|m01|0:recap": "M01 Jonas Weber Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 3 MJ Plan Stunden Chat Material Anträge Profil ‹ Zurück zu den Anträgen ⛽ Meine Anfragen + Neue Anfrage ✓ SCHICHT ✓ START ✓ UMWEGE ✓ FAHRZEUG 5 SENDEN Alles prüfen & senden 🛠 SCHICHT VT2609-B05 Darmstadt · Donnerstag 24.09.26 · 06:00-18:00 ● Bahnhofstraße 1, 64372 Ober-Ramstadt ◉ Bahnhofstraße 1, 64293 Darmstadt ↩ … und zurück 🚗 FAHRZEUG Bus · DA-VT 2605 · 9,8 l/100 km 📏 KM wird berechnet … GESCHÄTZTER BETRAG — 💡 Vorschlag — wird von der Disposition geprüft 📎 Dokument anhängen (optional) ⛽ Anfrage send",
+        "geste:j1|m01|0:meine_anfragen": {
+          "trouve": true,
+          "texte": "🛠 VT2609-B05 Darmstadt EINGEREICHT 06:00 Donnerstag 24.09.26 · 06:00-18:00 ● Bahnhofstraße 1, 64372 Ober-Ramstadt ◉ Bahnhofstraße 1, 64293 Darmstadt Berechnung folgt (offline eingereicht)",
+          "eingereicht": true,
+          "montants_vus": []
+        },
+        "geste:j1|m01|0": {
+          "statut": "PASS",
+          "lu": {
+            "identifiant_ecran": "Mitarbeiter=M01 Jonas Weber · Baustelle=VT2609-B05 Darmstadt · jour=2026-09-24 — pas de nr à l'écran, la correspondance se fait par ce triplet",
+            "statut_eingereicht": true,
+            "montants_vus": [],
+            "betrag_monde": 200,
+            "nr_monde": 17,
+            "fall": "exact",
+            "carte": "🛠 VT2609-B05 Darmstadt EINGEREICHT 06:00 Donnerstag 24.09.26 · 06:00-18:00 ● Bahnhofstraße 1, 64372 Ober-Ramstadt ◉ Bahnhofstraße 1, 64293 Darmstadt Berechnung folgt (offline eingereicht)"
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": [
+        "Failed to load resource: the server responded with a status of 409 ()",
+        "Error: Kollision: geo:bahnhofstra-e-1-64293-darmstadt\ni (https://josan-app-staging.josan-cockpit.workers.dev/assets/supabase-Dm1sWWsG.js:12:55536)",
+        "Error: Kollision (veraltet): geo:bahnhofstra-e-1-64293-darmstadt\nme (https://josan-app-staging.josan-cockpit.workers.dev/assets/storage-BsxMa-F1.js:2:3285)\nu (https://josan-app-staging.josan-cockpit.w"
+      ]
+    }
+  ]
+}

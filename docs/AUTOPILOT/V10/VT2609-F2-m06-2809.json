@@ -1,0 +1,41 @@
+{
+  "joue_le": "2026-09-11T15:55:44.700Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-m06",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-28T07:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-28|mitarbeiter|17#tausch-accept · premier anneau de Tausch accepté : PASS"
+        }
+      ],
+      "mesures": {
+        "geste:2026-09-28|mitarbeiter|17#tausch-accept": {
+          "statut": "PASS",
+          "lu": {
+            "avant": [
+              {
+                "texte": "🔄 M09 Mehmet Yıldız 24.09.26 · VT2609-B02 MANNHEIM · 06:00 Tausch VT2609 — Arzttermin am Nachmittag, Kollege übernimmt ✓ Fac schimb cu tine ✕ La mine nu se poate",
+                "aBstOk": true,
+                "aBstNein": true
+              }
+            ],
+            "apres": []
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

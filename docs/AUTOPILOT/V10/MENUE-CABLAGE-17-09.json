@@ -1,0 +1,173 @@
+{
+  "joue_le": "2026-09-17T09:37:55.752Z",
+  "rapport": "MENUE-CABLAGE-17-09.json",
+  "aufruf": "--produktion --filtre menue-ist-cable --profil C:\\Users\\wilfr\\JosanV10\\couloirs\\profil-s100k2-voie1",
+  "base": "https://josan-cockpit.de",
+  "mode": "PRODUKTION",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "menue-ist-cable-quand-es-erscheint",
+      "origine": "13.09.2026 — après le chargement paresseux des traductions, une recette ne trouvait plus l'entrée « Alle Aufgaben » active",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "la barre porte 139 entrée(s) dès qu'elle paraît"
+        },
+        {
+          "ok": true,
+          "phrase": "aucun libellé vide au premier instant"
+        },
+        {
+          "ok": true,
+          "phrase": "le nombre d'entrées ne bouge plus (139 → 139)"
+        },
+        {
+          "ok": true,
+          "phrase": "aucun libellé vide trois secondes plus tard non plus"
+        },
+        {
+          "ok": true,
+          "phrase": "« Alle Aufgaben » devient l'entrée active"
+        },
+        {
+          "ok": false,
+          "phrase": "2 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 400 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rpc/divergenz_setzen"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "CvgSCSZC",
+          "seite": "CvgSCSZC",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "barre_a_l_instant": {
+          "gruppen": 16,
+          "eintraege": 139,
+          "leer": 0,
+          "aktiv": "Datencenter",
+          "alleAufgabenDa": true,
+          "erste": [
+            "Zahlen-Cockpit",
+            "Berichte",
+            "Koordination",
+            "Alle Aufgaben",
+            "Ziele",
+            "Überwachung"
+          ]
+        },
+        "barre_3s_plus_tard": {
+          "gruppen": 16,
+          "eintraege": 139,
+          "leer": 0,
+          "aktiv": "Datencenter",
+          "alleAufgabenDa": true,
+          "erste": [
+            "Zahlen-Cockpit",
+            "Berichte",
+            "Koordination",
+            "Alle Aufgaben",
+            "Ziele",
+            "Überwachung"
+          ]
+        },
+        "navi_wahl_koordination_alle_aufgaben": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 62
+        },
+        "navi_alle_aufgaben": {
+          "ok": true,
+          "aktiv": "Alle Aufgaben",
+          "gewollt": "Alle Aufgaben"
+        }
+      },
+      "console_erreurs": [
+        "Failed to load resource: the server responded with a status of 400 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 400 () @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/rpc/divergenz_setzen"
+      ],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\couloirs\\profil-s100k2-voie1",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 0,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Hallo 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": false,
+    "cle": null,
+    "echeance": null,
+    "perime": false,
+    "relevable": false,
+    "motif": "aucune cle sb-<ref>-auth-token portant un access_token non vide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": true,
+    "code": "ja",
+    "grund": "couloir « s100k2-voie1 » sans session copiee, formulaire de connexion tenu, coffre pose : la session naitra DANS cette fenetre, avec sa propre famille de refresh token — le maitre de Wilfrid n'est pas touche (K-1715 §2)",
+    "karte": "carte de couloir « s100k2-voie1 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-06T03:02:06.600Z (session copiee : non)",
+    "versucht": true,
+    "geste": "schon_offen",
+    "ergebnis": {
+      "lebt": true,
+      "zustand": "angemeldet",
+      "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+      "sekunden": 3
+    }
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 4,
+    "garde": 2,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 32,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

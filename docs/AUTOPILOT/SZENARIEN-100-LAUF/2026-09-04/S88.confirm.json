@@ -1,0 +1,23 @@
+{
+  "nr": "S88",
+  "rolle": "mesureur voie4 — passage de confirmation",
+  "date": "2026-09-05",
+  "rouge_confirme_ou_non": "REPARE (2 faux rouges de sonde confirmes corriges) — VERT sur ce qui est mesurable ; acte central toujours SANS_MESURE",
+  "ancien_rouge": {
+    "was": ["erreur console MIME text/html sur un chunk JS", "groupe « LOHN » absent sous LN-Management", "PROTOKOLL > Verlauf retombe sur « Datencenter » sous LN-Management"],
+    "source": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-04/88.json"
+  },
+  "fix_relu": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-04/S88.fix.json — skipWaiting() retire de l'install de public/sw.js (gouverne par le mot « uebernehmen »), NeueVersionBanner.jsx construit ; les deux navigations sont dites FAUX ROUGES DE SONDE (aucun groupe LOHN n'existe — l'entree Leistungsnachweise vit dans PLANUNG ; PROTOKOLL n'est visible que pour master/chefin/teamleiter)",
+  "rejoue": "sonde neuve scripts/v10/schirm/proben/s88-voie4-confirm.schirm.mjs, navigant CORRECTEMENT (PLANUNG > Leistungsnachweise sous LN-Management, PROTOKOLL > Verlauf sous Administrator)",
+  "verdikt": "VERT (sur ce qui est mesurable a l'ecran)",
+  "assertions": "6/6, 0 erreur console",
+  "detail": {
+    "faux_rouge_1_confirme": "role LN-Management, PLANUNG > Leistungsnachweise : ecran atteint sans probleme ; aucun groupe « LOHN » dans le menu de ce role (verifie explicitement)",
+    "faux_rouge_2_confirme": "role Administrator, PROTOKOLL > Verlauf (wer hat was getan) : ecran atteint, entree ACTIVE = « Verlauf (wer hat was getan) » (pas « Datencenter »)",
+    "console": "0 erreur console pendant toute la traversee (SYSTEM > System-Health, PLANUNG > Leistungsnachweise/Baustellen-Postfach, KOMMUNIKATION > Bestätigungen/Mitteilungen, PROTOKOLL > Verlauf) — l'erreur MIME text/html du 04.09 ne s'est pas reproduite sur cette traversee normale (coherent avec la reparation de public/sw.js, mecanisme skipWaiting)"
+  },
+  "acte_central_toujours_sans_mesure": "build neuf deploye EN DIRECT pendant une saisie en cours (bandeau « Neue Version verfügbar », activation differee du Service Worker, F5 apres activation) : NON REJOUABLE par un lauf mesureur — exige deux deploiements successifs servis a la meme fenetre Chrome, un acte de session hors du role mesureur. Le mecanisme est dit repare et couvert par son propre banc (S88.fix.json : 45 fichiers/632 it verts) mais non rejoue ici (un verdict d'ecran ne se rend jamais sur un banc qu'on n'a pas fait tourner soi-meme).",
+  "gesaet": [],
+  "sol_rendu": "aucun semis, aucune ecriture — rien a rendre",
+  "rapport_schirm": "docs/AUTOPILOT/V10/SCHIRM-VOIE4.json"
+}

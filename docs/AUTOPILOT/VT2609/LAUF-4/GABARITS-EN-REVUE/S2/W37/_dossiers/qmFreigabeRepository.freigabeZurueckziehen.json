@@ -1,0 +1,196 @@
+{
+ "tor": "qmFreigabeRepository.freigabeZurueckziehen",
+ "herkunft": "src/diagnose/gate-sweep.json#qmFreigabeRepository.freigabeZurueckziehen (src/modules/projekte/qmFreigabe.js:174)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "vorlage": 6,
+  "grund": 6,
+  "von": 6,
+  "drole": 6,
+  "basis": 5,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "qm: plan",
+  "qm: verlauf",
+  "gf: glocke",
+  "teamleiter: glocke",
+  "statistiker: plan",
+  "gf: plan"
+ ],
+ "exemplePassage": {
+  "id": "2026-12-06|qm|passage|qmFreigabeRepository.freigabeZurueckziehen#kontrolle",
+  "akteur": {
+   "profil": "qm",
+   "konto": "p-rolle-qm"
+  },
+  "eingabe": {
+   "vorlage": "JOS-QM-FB-IBK-001",
+   "grund": "LAUF 4, essai : neue Fassung des Bogens in Vorbereitung",
+   "von": "Qualitätsmanagement VT2609",
+   "drole": "qm",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:qm_freigaben"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Qualitätsmanagement : retire la libération QM d'un modèle, avec son motif : l'entrée disparaît de state:qm_freigaben (qmFreigabeRepository.freigabeZurueckziehen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-12-06|qm|recht-entzogen|qmFreigabeRepository.freigabeZurueckziehen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "vorlage",
+    "grund",
+    "von",
+    "drole",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "kontrolle.freigabe-zurueckziehen"
+   ]
+  },
+  {
+   "id": "2026-12-06|qm|ohne-m2|qmFreigabeRepository.freigabeZurueckziehen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "vorlage",
+    "grund",
+    "von",
+    "drole",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "kontrolle.freigabe-zurueckziehen"
+   ]
+  },
+  {
+   "id": "2026-12-06|qm|ohne-grund|qmFreigabeRepository.freigabeZurueckziehen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "vorlage",
+    "grund",
+    "von",
+    "drole",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "kontrolle.freigabe-zurueckziehen"
+   ]
+  },
+  {
+   "id": "2026-12-06|qm|passage|qmFreigabeRepository.freigabeZurueckziehen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "vorlage",
+    "grund",
+    "von",
+    "drole",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "kontrolle.freigabe-zurueckziehen"
+   ]
+  },
+  {
+   "id": "2026-12-06|statistiker|falscher-akteur|qmFreigabeRepository.freigabeZurueckziehen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "vorlage",
+    "grund",
+    "von",
+    "drole",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "kontrolle.freigabe-zurueckziehen"
+   ]
+  },
+  {
+   "id": "2026-12-06|gf|veraltet|qmFreigabeRepository.freigabeZurueckziehen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "vorlage",
+    "grund",
+    "von",
+    "drole",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "kontrolle.freigabe-zurueckziehen"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-26|teamleiter|funktion|kontrolle-vorbereiten-r9#v3",
+   "rezept": {
+    "familie": "u-kontrolle-vorbereiten.schirm.mjs",
+    "anker": [
+     "kontrolle-vorbereiten-r9"
+    ]
+   },
+   "eingabe": {
+    "grund": "VT2609 · Kontrolle vorbereiten › Modèle libéré",
+    "von": "13:00",
+    "drole": "teamleiter"
+   }
+  },
+  {
+   "id": "2026-12-11|einsatzleiter|qm-freigabe-refus|kontrollbogen#woche3",
+   "rezept": {
+    "familie": "qm-freigabe-refus",
+    "anker": [
+     "kontrolle.freigabe"
+    ]
+   },
+   "eingabe": {
+    "vorlage": "JOS-QM-FB-IBK-001",
+    "grund": "Version prüfen",
+    "weg": "appel sous la session Einsatzleitung (le bouton n'est pas montré)",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:qm_freigaben"
+     },
+     "hinweis": "la porte écrit la clef « state:qm_freigaben » du magasin : l'essai la vise, et la base doit refuser"
+    }
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "mitarbeiter",
+   "funktion": "Kontrolle vorbereiten › Modèle libéré",
+   "input": "Modèle libéré : kontrolle.freigabe-zurueckziehen demande un motif ; sans lui, rien n'est retiré. Tout autre profil lit qui peut libérer, et aucun ges…",
+   "anker": "kontrolle-vorbereiten-r9",
+   "szenario": "U|kontrolle-vorbereiten|kontrolle-vorbereiten-r9"
+  }
+ ]
+}

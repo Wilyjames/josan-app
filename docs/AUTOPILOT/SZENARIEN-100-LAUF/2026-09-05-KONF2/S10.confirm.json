@@ -1,0 +1,40 @@
+{
+  "nr": "S10",
+  "verdikt": "ROUGE",
+  "sonde": "scripts/v10/schirm/proben/s10-11-12-konf2-voie4.schirm.mjs",
+  "fix_source": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/10.fix.json",
+  "mandat": "ordre Wilfrid 05.09 19h50 — confirmation ecran des SEULES lignes repariert[], aucune replay du scenario, aucune lecture du tableau d'impact",
+  "akte": [
+    {
+      "akt": "repariert[0] — LE DOUBLON REEL DU MESUREUR (double clic d'envoi du Vorschuss). Situation minimale construite : sous p-rolle-mitarbeiter (temoin P-R01-VOLLZEIT), Anträge > 💶 Vorschuss, Betrag=300 / Grund=motif unique horodate. Deux clics successifs sur Senden en DEUX allers-retours CDP separes (pas le meme tick JS) — le geste du terrain (19:40 puis 19:41).",
+      "bildschirm": "Mitarbeiter > Anträge > Vorschuss beantragen (formulaire), data-testid=antrag-senden",
+      "knopf": "Antrag senden",
+      "gelesen": "Clic 1 : bouton offert (disabled=false), libelle « Antrag senden », clique. Clic 2 (round-trip separe, immediatement apres) : bouton DEJA disabled=true, libelle « Wird gesendet … » — code SAUTE le clic (n'appelle pas .click() sur un bouton disabled), donc le 2e envoi ne part jamais. Reproduit A L'IDENTIQUE sur DEUX lauf consecutifs de cette sonde (05.09, 17h46 et 17h56). CORROBORE par un passage anterieur du MEME jour (docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/10.confirm.json, voie4 — session distincte, meme mecanisme, meme temoin) qui avait lu la meme fermeture du bouton PENDANT l'envoi et exactement UNE ligne fraiche « 300 € · BEANTRAGT · P-KETTE-S10 Miete » dans la liste MEINE VORSCHÜSSE du mitarbeiter, a cote de deux lignes GENEHMIGT anterieures explicitement identifiees comme le residu du DEFAUT D'AVANT correction (pas un nouveau doublon). NON EXPLIQUE dans MON propre passage : ni la liste MEINE VORSCHÜSSE (portail mitarbeiter, ansicht=vorschuss reouverte apres l'envoi) ni KOMMUNIKATION > Anträge (gestion, Administrator) ne portent la MOINDRE occurrence de mon motif unique — ni 1 ni 2. La cause n'est pas elucidee dans le temps imparti (ecriture qui echoue silencieusement pour une raison etrangere au double-clic ? cache/latence particuliere au compte temoin partage entre plusieurs voies mesurant en parallele ce soir ? — les deux hypotheses restent ouvertes).",
+      "verdikt": "PARTIEL — le verrou d'envoi (bouton ferme + « Wird gesendet … » pendant l'envoi, jamais deux depots) EST confirme a l'ecran, deux fois de suite ce soir et une troisieme fois plus tot dans la journee (passage distinct) ; le compte final (« la gestion ne voit qu'un Antrag ») n'a PAS pu etre positivement relu dans ce passage — 0 occurrence trouvee des deux cotes, ni 1 ni 2, motif non elucide"
+    },
+    {
+      "akt": "repariert[1] — LA FRAPPE PERDUE AVEC LA PAGE (dernier souffle schreibfile.js). Situation minimale construite : sous Administrator, PLANUNG > Wochenplan > Kasten « BS-KETTE-NORD » (carte P-KETTE de la campagne, 16 cellules Name, 1 vide trouvee), nom d'un temoin reel (P-R01-VOLLZEIT, jamais un des 66 reels) tape sur la cellule vide, Tab (perte de focus — StabilesFeld ne commet au `week` qu'a ce moment), puis RECHARGEMENT IMMEDIAT de la page (aucune attente, avant les 400 ms du debounce) — exactement le geste que le defaut decrit (fermeture d'onglet/rechargement dans la seconde).",
+      "bildschirm": "PLANUNG > Wochenplan > détail du Kasten « BS-KETTE-NORD », cellule input[placeholder=\"Name …\"]",
+      "knopf": "n/a (saisie directe + Tab + reload)",
+      "gelesen": "Apres rechargement et re-navigation jusqu'a la meme carte : « P-R01-VOLLZEIT » ABSENT de toutes les cellules Name (present=false, valeurs=[]). Repete a l'IDENTIQUE sur trois lauf de cette sonde (05.09, 17h36 sans Tab, 17h46 et 17h56 avec Tab explicite avant le reload) — le meme resultat negatif, avec ou sans le Tab de perte de focus. Un controle differentiel (meme geste, meme carte, une AUTRE cellule vide, mais avec une attente NORMALE >400 ms avant le reload — pour separer « la mise en place ne marche pas du tout » de « seul le dernier souffle regresse ») a ete tente au dernier lauf : il n'a pas pu s'executer (le reperage de la seconde cellule vide, ecrit par ce mesureur, a une erreur de comparaison de position et n'a trouve aucune cible — controle=null). Le diagnostic reste donc INCOMPLET : je ne peux pas distinguer avec certitude une regression du dernier souffle (pagehide -> spuelen()) d'un probleme de mise en place propre a cette sonde (temoin/cellule).",
+      "verdikt": "ROUGE — le nom tape ne survit pas a un rechargement immediat de la page ; diagnostic de la cause (regression vs. instrument) non conclu dans le temps imparti"
+    }
+  ],
+  "rot": [
+    {
+      "was": "La gestion (Administrator, KOMMUNIKATION > Anträge) doit voir exactement UN Antrag Vorschuss pour le depot double-clique — la signature d'echec meme du scenario",
+      "wo": "KOMMUNIKATION > Anträge (vue Administrator) et Mitarbeiter > Anträge > Vorschuss (liste MEINE VORSCHÜSSE, meme compte)",
+      "erwartet": "1 occurrence du motif unique deposé",
+      "gelesen": "0 occurrence des deux cotes (ni 1 ni 2) — le verrou d'envoi cote client est pourtant confirme actif (voir akte[0])",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Le nom tape sur une cellule vide du Kasten doit survivre a un rechargement immediat de la page (le dernier souffle : pagehide -> spuelen())",
+      "wo": "PLANUNG > Wochenplan > Kasten « BS-KETTE-NORD »",
+      "erwartet": "« P-R01-VOLLZEIT » present dans une cellule Name apres rechargement immediat",
+      "gelesen": "absent (present=false, valeurs=[]) — reproduit sur 3 lauf consecutifs, avec et sans Tab explicite avant reload",
+      "ecran_manquant": false
+    }
+  ],
+  "notes": "Aucun des 66 Mitarbeiter reels n'a ete acteur d'une ecriture : le Vorschuss a ete depose par le temoin p-rolle-mitarbeiter (lie a P-R01-VOLLZEIT), et le nom tape sur le Kasten est celui du meme temoin. Rien de neuf n'a persiste sur le Kasten BS-KETTE-NORD (le rechargement immediat a precisement empeche toute ecriture d'y survivre — la cellule est revenue a son etat d'avant le test, aucun nettoyage necessaire). Cote Vorschuss, si un Antrag a malgre tout ete cree quelque part sans que je l'aie retrouve, il porte le motif « P-KETTE-S10-V4-<horodatage epoch ms> Miete » et reste identifiable sans ambiguite. Repariert[0] est mesure comme reellement REPARE dans son mecanisme central (le verrou d'envoi cote ecran), corrobore par un passage anterieur du meme jour ; repariert[1] reste ROUGE sans qu'une cause definitive (regression vs. instrument) ait pu etre etablie dans le temps du lot."
+}

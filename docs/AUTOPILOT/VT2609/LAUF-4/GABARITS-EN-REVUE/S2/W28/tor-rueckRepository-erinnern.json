@@ -1,0 +1,11 @@
+{
+  "familie": "tor-rueckRepository-erinnern",
+  "schirm": "unbest",
+  "braucht": ["tag"],
+  "toren": ["rueckRepository.erinnern"],
+  "schritte": [
+    { "waehle": ".wp .jw-knopf", "text": "${eingabe.tag}" },
+    { "klick": "button:has-text(\"Alle erinnern\")" }
+  ],
+  "anmerkung": "REPRIS après renvoi de CET (relecture W28, paquet 13, règle 5 quater) : la semaine de l'écran n'était pas réglée. Ajouté EN PREMIER : src/legacy/App.jsx:3381-3391 (WeekPicker, div.wp, JosanWahl sans ancre, value=index, libellé weekLabel(w) = \"KW 49 · 30.11-06.12.26\" (src/lib/dates.js:42-44)) → waehle par TEXTE (${eingabe.tag}=\"30.11-06.12.26\") : treffer() (scripts/v10/schirm/proben/_hauswahl.mjs:356-406, dont la logique est partagée par le juge réel) accepte un fragment CONTENU (niveau \"enthalten\") quand aucune égalité stricte n'existe — le libellé entier contient la date demandée. Puis src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:450-452 (.btn-dark, sans ancre propre, texte \"⏰ Alle erinnern (N)\", rendu seulement si darf && zuErinnern.length>0) → alleErinnern() (:238-268) → rueckRepository.erinnern(week.tag, erreichbar.map(({z})=>z.name)) (:265). `namen` n'est PAS un champ saisi par l'écran : c'est la liste COURANTE des non-confirmés joignables, calculée par l'app (braucht n'en parle pas). VÉRIFIÉ (en réponse au doute de CET sur les variantes à un seul nom) : les DEUX variantes à un seul nom (gf/veraltet : Oliver Grant ; ohne-m2 : Emre Kaya) portent dans leur propre fiche brute (`rezept.ankerVorschlag`, `lesen[].anker`, tous deux \"einsatzleiter-unbest-erinnern\") EXACTEMENT le même chemin \"Bestätigungen › Unbestätigt-Board › ⏰ Alle erinnern\" que la variante passage à deux noms — pas le lien WhatsApp par ligne (:548). Le nombre de noms varie seulement parce que ces deux scènes se jouent à une autre date (04.12, après clôture de novembre) où moins de monde reste à relancer ; ce n'est pas un second chemin UI, donc pas de cause (iii) ici — le bouton groupé est le bon chemin pour les 5 variantes."
+}

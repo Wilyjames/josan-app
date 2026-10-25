@@ -1,0 +1,48 @@
+{
+  "nr": "S14",
+  "titre": "Zwei DATEV-Dateien: das Buero und die Baustelle",
+  "verdikt": "ROUGE",
+  "motif": "JOUE A L'ECRAN, actes reels (pas une reconnaissance) : master (Administrator) atteint l'ecran BÜRO-STUNDEN · September 2026, y lit le contenu REEL (un fixture Büro deja seme par un autre passage — « T14-MA-BFIX », Fixgehalt 3000,00 €, Büro-Soll 168h — different de la « Sabine Klar / P-KETTE-BUERO » (2400,00€/160h) que le scenario nomme), CLIQUE reellement le bouton « ⬇ DATEV (Büro) » (toast recu : « DATEV-Export Büro erzeugt · 1 »), puis revient au segment Lohn-Monat (Baustelle) et confirme que son bouton d'export « DATEV » est un ELEMENT DISTINCT de celui du Büro (deux portes separees, confirmees a l'ecran). CE QUI N'A PAS ETE JOUE, marque « non jouee » ou « non lue » (jamais SANS_MESURE) : semer un Mitarbeiter P-KETTE-BUERO au Fixgehalt et Soll EXACTS du scenario (2 400,00€/160h, avec une journee chantier BS-KETTE-SUED le 22.09 a 7,50h et 2 jours d'Urlaub 28-29.09) — le formulaire complet Vertragsart/Fixgehalt/Baustelle/Urlaub n'a pas pu etre rempli dans le temps imparti a ce lot de 3 scenarios ; SANS ce fixture exact, le test « 2 400,00€ et pas 2 377,50€ » ne peut pas etre lu a la valeur attendue par LE scenario (le fixture existant, T14-MA-BFIX, n'a pas d'heures Ist inferieures a son Soll a comparer). Le « Büroabschluss » (state:bueroabschluss) N'A PAS ete clique : ce verrou est un SINGLETON du mois reel 2026-09, comme le Monatsabschluss de S13 — le fermer verrouillerait la paie Büro reelle de TOUS les employes de bureau reels en cours, pour un test. Marque « non jouee : geste global » (meme doctrine que S13, transposee a ce verrou-la). Le contenu EXACT des deux fichiers CSV telecharges n'a pas ete inspecte (aucun intercepteur de download arme dans le temps imparti) ; le Postfach n'a pas ete localise depuis VERWALTUNG > Speicher.",
+  "akte": [
+    {
+      "akt": "05.09.2026 — master navigue VERWALTUNG > Lohn (automatisch) > segment « Büro », lit les lignes REELLES de la table (aucun semis fait ici : lecture de l'etat reel)",
+      "bildschirm": "BÜRO-STUNDEN · September 2026 (docs/AUTOPILOT/V10/BILDER/2026-09-05/s14-01-buero-stunden.jpeg)",
+      "knopf": "⬇ DATEV (Büro) · Speichern · Erfassen — tous presents",
+      "gelesen": "colonnes MITARBEITER / BAUSTELLE(H) / BAUSTELLE(€) / BÜRO(H) / BÜRO(€) / BÜRO-SOLL ; une ligne reelle : « T14-MA-BFIX 0 0,00€ — 3000,00€ 168 »",
+      "verdikt": "VERT (ecran atteint, contenu reel lu, structure conforme a l'attendu) — MAIS le cas precis du scenario (Fixgehalt 2400€ avec Ist<Soll, pour verifier l'absence de prorata) n'est pas ce fixture-la : non lue pour la valeur exacte attendue"
+    },
+    {
+      "akt": "master clique reellement « ⬇ DATEV (Büro) »",
+      "bildschirm": "BÜRO-STUNDEN",
+      "knopf": "⬇ DATEV (Büro) — clique",
+      "gelesen": "toast : « DATEV-Export Büro erzeugt · 1 » (type toast ok)",
+      "verdikt": "VERT — la porte d'export Büro existe et repond reellement ; le CONTENU du fichier telecharge n'a pas ete inspecte (non lue)"
+    },
+    {
+      "akt": "master revient au segment « Lohn-Monat » (Baustelle) du meme module et lit ses boutons",
+      "bildschirm": "LOHN-MONAT — AUTOMATISCH (docs/.../s14-02-lohn-monat-baustelle.jpeg)",
+      "knopf": "‹ · › · PDF · Excel · CSV · DATEV · 💶 Lohn freigeben",
+      "gelesen": "bouton « DATEV » du cote Baustelle, distinct du bouton « ⬇ DATEV (Büro) » lu a l'acte precedent",
+      "verdikt": "VERT — les deux portes d'export sont bien SEPAREES a l'ecran, comme l'exige le scenario (aucun nom ne doit apparaitre dans les deux fichiers du meme cote — non verifie au niveau du contenu, seulement au niveau des deux boutons distincts)"
+    },
+    {
+      "akt": "master cherche le Postfach (Dateien) pour y compter les fichiers DATEV recents, depuis VERWALTUNG > Speicher",
+      "bildschirm": "VERWALTUNG / Speicher, tentative de sous-ecran Postfach (docs/.../s14-03-postfach.jpeg)",
+      "knopf": "n/a — emplacement non localise avec certitude par le clic « Postfach » (qui a pu atteindre un Baustellen-Postfach specifique plutot qu'un Postfach general)",
+      "gelesen": "aucune entree DATEV lue a cet emplacement",
+      "verdikt": "non lue — emplacement exact du Postfach general non localise dans le temps imparti (le Baustellen-Postfach vu au lot S13 est un sous-ecran par chantier, pas le Postfach des exports de paie)"
+    }
+  ],
+  "rot": [
+    {
+      "was": "cellules non lues",
+      "wo": "tableau d'impact S14 : Nachweis Sabine (2 Nachweise separes), Abwesenheit (2 jours Urlaub), Abwesenheit<->Buero (pas de Lohnart 1003 en plus), DATEV Baustelle (contenu exact : 6 hommes + Sabine + lignes 2000), Abschluss (3e verrou distinct), Dateien/Postfach (2 fichiers pas 4), Verlauf (3 lignes), Notifications, Statistik",
+      "erwartet": "toutes les cellules lues a la valeur exacte du scenario (fixture Sabine Klar / P-KETTE-BUERO, Fixgehalt 2400,00€)",
+      "gelesen": "non jouees : geste global pour le Büroabschluss reel (verrou singleton sur la paie Büro reelle en cours) ; non lues faute de temps pour semer le fixture Sabine complet (Vertragsart Büro + Fixgehalt + journee chantier BS-KETTE-SUED + 2 jours Urlaub) sur ce lot de 3 scenarios",
+      "ecran_manquant": false
+    }
+  ],
+  "sonde": "scripts/v10/schirm/proben/s14-zwei-datev-dateien.schirm.mjs",
+  "sol": "Rien seme par cette sonde. Un export DATEV Büro et un export DATEV Baustelle ont ete DECLENCHES REELLEMENT sur l'etat courant (telechargements locaux au navigateur du couloir de profil s100-voie1 — aucune donnee reelle de Mitarbeiter n'a ete modifiee, exporter ne verrouille rien). Aucun Büroabschluss n'a ete clique : le verrou reste dans son etat d'avant la sonde.",
+  "joue_par": "voie1 (Sonnet, mesureur), 2026-09-05, lot S13-S15"
+}

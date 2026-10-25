@@ -1,0 +1,159 @@
+{
+ "titre": "K-0071 (schirm|lohn-wortlaut35-psa-code) — tick de JUGEMENT du 28.08",
+ "couloir": "A",
+ "revier": "R01",
+ "rubrique": "A15 (Wortlaut 35 — aucune fonction sans code, nulle part)",
+ "base": "https://josan-cockpit.de",
+ "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-R01",
+ "le_fait_juge": {
+  "konstat": "K-0071",
+  "pose_le": "2026-08-28T07:55:02.563Z",
+  "was": "la sonde lohn-wortlaut35-psa-code est ROUGE en production",
+  "cause_declaree": "erreur console jamais declaree : [realtime] app_state_rt : Kanal abgewiesen (CHANNEL_ERROR)",
+  "ce_qui_a_change_depuis": "n395 (commit 021dd190) a DEPLACE la declaration de ce refus de la sonde seule vers le CADRE (RAHMEN_KONSOLE_ERWARTET, scripts/v10/gemeinsam.mjs l.489), d ou elle couvre les 29 sondes authentifiees. Le plafond (3) compte toujours et son depassement rougit toujours (n380).",
+  "verdict": "CAUSE DECLAREE ETEINTE — mais la sonde rougissait ENCORE, pour une AUTRE cause, mesuree par ce tick (n396)."
+ },
+ "rouge_avant": {
+  "methode": "la sonde rejouee telle quelle en production, quatre laufs, dans les conditions NORMALES de la campagne (un worker R07 vivant en parallele sur la machine, Wortlaut 187)",
+  "laufs": [
+   {
+    "n": 1,
+    "verdict": "ROUGE",
+    "assertions": "0/1",
+    "motif": "exception: TimeoutError: Navigation timeout of 30000 ms exceeded"
+   },
+   {
+    "n": 2,
+    "verdict": "VERT",
+    "assertions": "5/5"
+   },
+   {
+    "n": 3,
+    "verdict": "ROUGE",
+    "assertions": "0/1",
+    "motif": "exception: TimeoutError: Navigation timeout of 30000 ms exceeded"
+   },
+   {
+    "n": 4,
+    "verdict": "VERT",
+    "assertions": "5/5"
+   }
+  ],
+  "taux": "2 ROUGE sur 4 laufs — un lauf sur deux, sur une cause etrangere au Wortlaut 35 que la sonde juge"
+ },
+ "diagnostic_avant_le_correctif": {
+  "outil": "scripts/v10/oeil/k71-netzruhe-diagnose.mjs (committee, rejouable : node scripts/v10/oeil/k71-netzruhe-diagnose.mjs) — rapport brut docs/AUTOPILOT/V10/K0071-NETZRUHE-DIAGNOSE.json",
+  "question": "l app atteint-elle jamais le silence reseau que networkidle2 exige (500 ms a <=2 connexions), et a quel prix",
+  "mesure": [
+   {
+    "lauf": 1,
+    "ms_domcontentloaded": 1830,
+    "ms_networkidle2": 11436
+   },
+   {
+    "lauf": 2,
+    "ms_domcontentloaded": 890,
+    "ms_networkidle2": 18160
+   },
+   {
+    "lauf": 3,
+    "ms_domcontentloaded": 3771,
+    "ms_networkidle2": 21236
+   }
+  ],
+  "ce_que_la_mesure_montre": "le silence EXISTE mais il coute 11,4 / 18,2 / 21,2 s — contre 0,9 / 0,9 / 3,8 s pour domcontentloaded — parce que le demarrage tire une RAFALE d une trentaine de lectures /rest/v1/app_state (une requete par cle : chaque plan:week:*, state:ist, state:lohnsaetze, state:antraege, state:hinweise, app:stammdaten...) et que le filet des 15 s pose par n342 REJOUE la rafale sans fin. networkidle2 doit donc viser un creux ENTRE deux rafales, sous un plafond DUR de 30 s et sans reprise. A six mesureurs en parallele, 21 s franchit 30 s.",
+  "pics_observes": [
+   {
+    "lauf": 1,
+    "secondes_a_plus_de_2_connexions": [
+     {
+      "s": 4,
+      "en_vol": 7
+     },
+     {
+      "s": 19,
+      "en_vol": 29
+     }
+    ]
+   },
+   {
+    "lauf": 2,
+    "secondes_a_plus_de_2_connexions": [
+     {
+      "s": 33,
+      "en_vol": 30
+     }
+    ]
+   },
+   {
+    "lauf": 3,
+    "secondes_a_plus_de_2_connexions": [
+     {
+      "s": 6,
+      "en_vol": 8
+     }
+    ]
+   }
+  ]
+ },
+ "correctif": {
+  "fichier": "scripts/v10/schirm/proben/lohn-wortlaut35-psa-code.schirm.mjs",
+  "avant": "await page.goto(o.base, { waitUntil: \"networkidle2\" }); await o.attendre(3000);",
+  "apres": "await page.goto(o.base, { waitUntil: \"domcontentloaded\", timeout: 60000 }); puis wartenAuf(...) sur LE FAIT : l app a TRANCHE entre ses trois issues (side-nav, button.pw-tile, input[type=password]), splash WIRD GELADEN ecarte.",
+  "pourquoi_ce_geste_la": "c est exactement ce que le pilote officiel de la maison fait deja (scripts/v10/fahrer.mjs : domcontentloaded puis attente du fait) et ce que n387 avait impose au RESTE de ce fichier sans monter jusqu a la navigation. Le attendre(3000) est parti avec le networkidle2 : c etait lui, le dernier delai fixe du fichier.",
+  "garde_ajoutee_pour_ne_pas_troquer_un_faux_rouge_contre_un_faux_vert": "l assertion suivante affirme une ABSENCE (aucun formulaire de connexion). Lue trop tot elle serait vraie pour rien. La sonde attend donc que l app ait TRANCHE avant de la prendre au mot — d ou 6 assertions au lieu de 5."
+ },
+ "vert_apres": {
+  "laufs": [
+   {
+    "n": 1,
+    "verdict": "VERT",
+    "assertions": "6/6",
+    "secondes": 59
+   },
+   {
+    "n": 2,
+    "verdict": "VERT",
+    "assertions": "6/6",
+    "secondes": 26
+   },
+   {
+    "n": 3,
+    "verdict": "VERT",
+    "assertions": "6/6",
+    "secondes": 65
+   },
+   {
+    "n": 4,
+    "verdict": "VERT",
+    "assertions": "6/6",
+    "secondes": 28
+   },
+   {
+    "n": 5,
+    "verdict": "VERT",
+    "assertions": "6/6",
+    "secondes": 30
+   }
+  ],
+  "taux": "5 VERT sur 5 laufs, 6/6 assertions chaque fois, memes conditions de machine. Sous le taux d avant (un rouge sur deux) cinq verts d affilee valent environ 3 %.",
+  "console": "zero erreur console non declaree aux cinq laufs, et console_absorbiert VIDE aux neuf passages du jour"
+ },
+ "limite_dite_et_non_cachee": "LE REFUS DU CANAL TEMPS REEL N A PAS REPARU UNE SEULE FOIS des neuf passages de production de ce tick (console_absorbiert vide partout). La declaration de cadre n395 est donc EN PLACE et LUE, mais ce tick ne l a pas vue absorber : le vert d aujourd hui ne depend pas d elle. Ce n est pas un manque du correctif — c est la difference entre un canal declare et un canal qui refuse ce jour-la.",
+ "ce_que_ce_tick_ne_mesure_pas": "28 AUTRES FICHIERS de scripts/v10/schirm/proben/ (sur 34) naviguent encore par le MEME instrument : un page.goto en waitUntil networkidle2, et 29 de ces appels ne posent AUCUN timeout explicite, donc heritent du plafond DUR de 30 s. Seuls 5 fichiers passent deja par domcontentloaded. Ils sont donc STRUCTURELLEMENT exposes au meme faux rouge, et n387 nommait deja rollen-probe et lohn-verlauf-temoin a cote de celle-ci. Ce tick n a mesure QUE la sienne et n a corrige QUE la sienne : etendre le geste a 28 sondes sans les avoir mesurees echangerait une preuve contre une croyance, et un faux vert coute plus cher qu un faux rouge. Le fait est nomme ici pour le tick qui voudra le jouer en batterie.",
+ "controles_du_tick": {
+  "eslint": "vert (exit 0) sur scripts/v10/schirm/proben/lohn-wortlaut35-psa-code.schirm.mjs et scripts/v10/oeil/k71-netzruhe-diagnose.mjs"
+ },
+ "la_porte": {
+  "verdict": "PAS DE VERDICT — et ce tick ne pretend pas le contraire.",
+  "ce_qui_s_est_passe": "lancee en --deploy a 16:53:35, elle a passe plus de 35 minutes sur sa SEULE premiere marche (P1 eslint) sous une machine portant trois autres mesureurs vivants, sans jamais atteindre P6. RIEN N A ETE DEPLOYE (verifie au journal : aucune ligne P6/deploy-guard/wrangler). Arretee proprement plutot que laissee courir au-dela du tick : un --deploy sans surveillant qui aboutit apres la cloture est pire qu une Porte non jouee.",
+  "ce_qui_la_remplace": "aucune ligne de src/ n a change (git diff 021dd190..HEAD -- src/ vide), donc la Porte n avait RIEN a expedier ; eslint VERT (exit 0) sur les deux fichiers de ce tick ; et le contenu meme de la marche P7 pour cette sonde est exactement ce que ce tick a joue cinq fois en production.",
+  "non_couvert": "P2 (suite vitest complete) et P4 (l Oeil) n ont pas ete rejoues par ce tick.",
+  "defaut_constate_au_passage": "n397 / K-0128 — deux Portes vivantes ont tenu la meme fenetre de mesure, le verrou etant juge par son AGE et jamais par le pid qu il ecrit."
+ },
+ "cloture": {
+  "registre": "KONSTATE",
+  "entree": "K-0127 (art clot, schluessel schirm|lohn-wortlaut35-psa-code)",
+  "defaut": "n396"
+ }
+}

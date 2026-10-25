@@ -1,0 +1,25 @@
+{
+  "nr": "S73",
+  "titre": "Nichts klingelt zweimal — Push, Serverspiegel, Snooze",
+  "verdikt": "SANS_MESURE",
+  "motif": "Reconnaissance complete et VERTE : les 7 ecrans du tableau d'impact cote Dispo sont reellement atteints, sous le role reel ou substitue (Fuhrpark, Fahrgemeinschaft, Kraftstoff, Einsatzleitung, Verwaltung, Administrator) — 14/14 assertions. Le TÜV d'un vehicule reel (parmi les 44) a ete LU, jamais ECRIT (regle de la maison respectee). Mais le coeur du scenario est structurellement hors de portee d'un lauf continu de quelques minutes : (1) la repetition de la sentinelle TÜV (6 recharges de page en 3 minutes, id derive stable) exige de rejouer 6 chargements successifs et de comparer un horodatage de naissance — non fait, chaque chargement de l'app est compte et limite (quota de sortie du couloir) ; (2) le snooze 24h (la cloche disparait puis revient exactement a l'heure dite le lendemain) et le retrait de la cloche « au fait regle, meme en snooze » exigent une VRAIE attente de 24h, physiquement hors de portee d'une session de mesure ; (3) le PushOptIn + la subscription reelle + le miroir serveur (meme fait lu des deux appareils) exigent le cote Mitarbeiter, dont la sonde soeur (s71-75-mitarbeiter-seite) est BLOQUEE : apres connexion reelle sur p-rolle-mitarbeiter@josan-test.invalid, l'app rend « Kein Mitarbeiter-Datensatz — Dieses Konto ist mit keinem Mitarbeiter verknüpft. Bitte wende dich an die Disposition. » — le temoin Mitarbeiter de la campagne n'existe plus apres le reset-september de ce soir. Rien de tout cela n'est un rouge d'application mesure a l'ecran ; c'est une limite de la fenetre de mesure (temps reel sur 24h) et de l'environnement (compte Mitarbeiter orphelin), dites plutot que fabriquees.",
+  "akte": [
+    { "akt": "Fuhrpark navigue FUHRPARK > TÜV & Wartung", "bildschirm": "TÜV & Wartung", "knopf": "n/a (lecture seule, aucun vehicule reel touche)", "gelesen": "des dates de TÜV sont affichees", "verdikt": "ecran atteint" },
+    { "akt": "Fuhrpark navigue FUHRPARK > Übergabe-Protokolle", "bildschirm": "Übergabe-Protokolle", "knopf": "n/a", "gelesen": "navigation reussie", "verdikt": "ecran atteint" },
+    { "akt": "Fahrgemeinschaft navigue UNTERKUNFT & FAHRTEN > Fahrgemeinschaft", "bildschirm": "Fahrgemeinschaft", "knopf": "n/a", "gelesen": "navigation reussie", "verdikt": "ecran atteint" },
+    { "akt": "Kraftstoff navigue PLANUNG > Kraftstoff", "bildschirm": "Kraftstoff", "knopf": "n/a", "gelesen": "navigation reussie", "verdikt": "ecran atteint" },
+    { "akt": "Einsatzleitung navigue PLANUNG > Wochenplan", "bildschirm": "Wochenplan", "knopf": "n/a", "gelesen": "navigation reussie (inchange, c'est la preuve attendue)", "verdikt": "ecran atteint" },
+    { "akt": "Verwaltung navigue PERSONAL & KOSTEN > Dokumente & Scheine", "bildschirm": "Dokumente & Scheine", "knopf": "n/a", "gelesen": "navigation reussie", "verdikt": "ecran atteint" },
+    { "akt": "Administrator navigue PROTOKOLL > Verlauf", "bildschirm": "Verlauf", "knopf": "n/a", "gelesen": "navigation reussie", "verdikt": "ecran atteint" },
+    { "akt": "p-rolle-mitarbeiter (Daniel) tente PushOptIn/NotificationCenter", "bildschirm": "« Kein Mitarbeiter-Datensatz »", "knopf": "aucun", "gelesen": "compte sans Mitarbeiter lie apres le reset de ce soir", "verdikt": "BLOQUE" }
+  ],
+  "rot": [
+    { "was": "1 seule cloche TÜV malgre 6 recharges, meme created_at aux 6 passages", "wo": "NotificationCenter de Bernd (Fuhrpark)", "erwartet": "created_at identique aux 6 passages, jamais 2 exemplaires", "gelesen": "non mesure — repetition non rejouee (quota de chargements)", "ecran_manquant": false },
+    { "was": "Snooze 24h : la cloche disparait puis revient exactement a l'heure dite", "wo": "liste des non-lues de Daniel", "erwartet": "absente 18.09 11:00 -> 19.09 11:00, presente ensuite", "gelesen": "non mesurable — exige une attente reelle de 24h", "ecran_manquant": false },
+    { "was": "PushOptIn : 1 subscription, 1 push par nouveau fait, 0 retroactif ; miroir serveur (meme gelesen_am sur 2 appareils)", "wo": "PushOptIn, onglet Profil cote Mitarbeiter", "erwartet": "comportement decrit au terrain", "gelesen": "non mesure — sonde Mitarbeiter bloquee (compte orphelin)", "ecran_manquant": false },
+    { "was": "Retrait de la cloche TÜV des que le fait est regle, y compris en snooze", "wo": "NotificationCenter de Daniel", "erwartet": "0 cloche TÜV le 19.09 a 09h01", "gelesen": "non mesure (depend du snooze 24h ci-dessus)", "ecran_manquant": false }
+  ],
+  "sol": "Aucune ecriture effectuee (reconnaissance seule). Rien seme, rien a rendre.",
+  "sonde": "scripts/v10/schirm/proben/s73-t5.schirm.mjs (+ _s71-75-kommunikation-gemeinsam.mjs) ; cote Mitarbeiter : s71-75-mitarbeiter-terrain5.schirm.mjs",
+  "joue_par": "voie5 (Sonnet, mesureur), 2026-09-05 nuit"
+}

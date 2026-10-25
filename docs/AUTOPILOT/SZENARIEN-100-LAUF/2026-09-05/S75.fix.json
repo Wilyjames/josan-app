@@ -1,0 +1,71 @@
+{
+  "nr": "S75",
+  "repariert": [
+    {
+      "was": "LA PREMIÈRE NOTE N'AVAIT AUCUNE PORTE — cause tranchée du rouge « aucun kf-item trouvé pour P-KETTE-S75-ZEUGE ». `notationFuerMa` rend `gesamt: null` tant qu'un homme ne porte aucun événement, NOTEN-ÜBERSICHT écarte les lignes nulles (à raison : 66 lignes toutes à 100 ne se lisent pas) — mais les SEULS boutons qui posent un événement objectif (`objektivAktionen` → `objektivBuchen`) vivaient DANS ces lignes-là. Un Mitarbeiter fraîchement inscrit n'était donc atteignable par aucun écran et sa PREMIÈRE faute ne pouvait jamais être écrite. Porte existante, inatteignable — même tort que le n°204, sur l'autre bord. Posé : `ohneBewertung(mitarbeiter, ereignisse)` (logic.js, pure) + un bloc `.ma-ohne-note` dans NOTEN-ÜBERSICHT : un <select> « Mitarbeiter auswählen … » (jamais un mur de pastilles — décision 08.08.2026, même piège que le formulaire au-dessus) et les MÊMES boutons de barème, désactivés tant qu'aucun nom n'est choisi.",
+      "wo": "src/modules/notation/logic.js (`ohneBewertung`) ; src/modules/notation/components/StellungnahmeBereich.jsx (état `ersterMa`, memo `ohneNote`, bloc `.ma-ohne-note` en fin de section NOTEN-ÜBERSICHT)",
+      "beweis": "src/modules/notation/__tests__/agenten-szenario-s75-erste-note-ohne-tuer.test.js — ⑴ MESURE DU TORT : avec un seul noté, le filtre réel de la vue ne rend que `[ma-marek]` et `notationFuerMa(…, 'ma-zeuge').gesamt === null` (exactement ce que la sonde a lu à l'écran) ; ⑵ `ohneBewertung` rend `[ma-ayse, ma-zeuge]` et les deux listes se complètent EXACTEMENT (personne n'est nulle part) ; ⑶ le premier point posé, le témoin apparaît avec `gesamt = 97` et quitte la liste des sans-note. 7 tests verts, 20 fichiers / 245 tests du module verts."
+    },
+    {
+      "was": "Cellules « Notation (passé) », « Notation (note) », « Notation (stufe) » et bord (1) du tableau d'impact S75 — restées non lues à l'écran faute du témoin — mesurées au banc sur la porte réelle du repository : après durcissement du barème, les trois deltas écrits valent toujours `[-2, -15, -3]`, Marek reste à 95 et Ayşe à 85, `noteStufe100(91)` passe `gut → mittel` (le seuil est une LECTURE), et enregistrer deux fois le même barème n'écrit qu'UNE ligne de Verlauf (`vorher['stufe.gut'] = 80`, `nachher = 93`).",
+      "wo": "src/modules/notation/repository.js (`regelnSpeichern`, `regelnDiff`) et logic.js (`noteSumme`, `noteStufe100`) — LU, pas modifié : le mécanisme était déjà juste",
+      "beweis": "mêmes bancs, describe « S75 · le barème change, le passé ne bouge pas » (3 tests verts). Aucune ligne de src touchée pour ces cellules — le tort n'était pas là."
+    },
+    {
+      "was": "FAUX ROUGE « sol non rendu » corrigé DANS LA SONDE, pas dans l'app. Le « × » de Stammdaten ouvre `frage({ titel:\"Mitarbeiter entfernen?\", wort:\"LÖSCHEN\" })` (App.jsx l.10827) : le clic seul ne supprime rien tant que le mot n'est pas saisi — l'app était conforme au patron de la maison, c'est la sonde qui ne répondait pas à la boîte. Même faute sur « ↺ Zurücknehmen », DÉSACTIVÉ tant qu'aucune Begründung n'est saisie (R6, 04.09) et suivi d'une `frage()` : la sonde cliquait un bouton `disabled` et ignorait la boîte.",
+      "wo": "scripts/v10/schirm/proben/s75-voie5-terrain.schirm.mjs (sections « SOL RENDU » et « (1) L'evenement passe reel »)",
+      "beweis": "la sonde appelle désormais `boiteConfirmer(page, o, 's75_sol_temoin_entfernen', 'LÖSCHEN')` (helper déjà présent dans _s75-77-89-voie5-terrain-gemeinsam.mjs l.140, déjà employé pour ZURÜCKSETZEN l.207), remplit `input.inp.sm.w-kurz` avant le retrait du point et confirme la boîte. `node --check` + `npx eslint` propres."
+    },
+    {
+      "was": "La sonde S75 joue maintenant la nouvelle porte : elle vérifie d'abord que l'absence du témoin de NOTEN-ÜBERSICHT est NORMALE avant tout événement, puis pioche son nom dans le <select> du bloc `.ma-ohne-note` (setter natif HTMLSelectElement + événement `change`), clique « LN verspätet », et LIT la valeur — `gesamt: 97` attendu. La cellule « Notation (passé) » devient lisible à l'écran au prochain passage.",
+      "wo": "scripts/v10/schirm/proben/s75-voie5-terrain.schirm.mjs",
+      "beweis": "eslint propre ; nouvelles mesures `s75_porte_erster_punkt`, `s75_gesamt_avant_bareme_durci` avec assertion sur 97."
+    }
+  ],
+  "offen": [
+    {
+      "quoi": "CLOCHE « Stufe changée » — le scénario l'exige, une doctrine ÉCRITE l'interdit. Ne pas trancher sans Wilfrid.",
+      "le_scenario": "S75, ligne « Notifications » du tableau d'impact : « 1 cloche `info` aux notés dont la Stufe a changé, pas à tous — ciblée, 0 chez Marek et Ayşe ». Signature d'échec associée : « une cloche part à tous les 6 Mitarbeiter alors qu'aucune Stufe n'a bougé ».",
+      "la_doctrine_contraire": "①  src/modules/notation/logic.js l.6-9 : la note objective est « montrée À CÔTÉ de la note manuelle — jamais visible du Mitarbeiter (§3.4, gate serveur) ». ②  StellungnahmeBereich.jsx, hint de la section : « Nur für Disposition & Leitung sichtbar — nie für den Mitarbeiter (§3.4 DSGVO) ». ③  src/modules/notation/__tests__/agenten-bau-notenpunkt-zurueckgenommen.test.jsx, en-tête : « PAS DE CLOCHE ICI, ET C'EST VOULU : la note reste interne (Wortlaut 32). Prévenir l'homme du retrait d'un malus lui apprendrait qu'il en portait un. »",
+      "les_chiffres": "Base réelle après le reset du 04.09 : 66 Mitarbeiter, 0 aujourd'hui notés hors semis de test. Avec le seuil `gut` porté de 80 à 93, tout homme dont la note vit dans [80, 92] bascule `gut → mittel` en LECTURE, sans le moindre événement nouveau. La cloche promise préviendrait donc l'homme d'une dégradation de note — exactement ce que les trois textes ci-dessus refusent.",
+      "la_question_a_wilfrid": "La cloche part-elle (a) au Mitarbeiter — et alors §3.4 / Wortlaut 32 tombent pour ce cas précis, à écrire noir sur blanc ; (b) à la Disposition / au Teamleiter seulement — le ciblage « aux notés dont la Stufe a changé » devient « la liste de ceux dont la Stufe a changé, portée au dispatcher » ; (c) nulle part, et la ligne du scénario est corrigée ? Aucune ligne de code posée tant que ce n'est pas tranché."
+    },
+    {
+      "quoi": "Le récit S75 nomme des chiffres et une source de notation qui n'existent pas dans l'app.",
+      "les_chiffres": "Le récit : « il durcit l'absence non annoncée −15 → −25 et abaisse le seuil `gut` de 90 à 93 ». Le code réel (src/modules/notation/logic.js) : `NOTATION_REGELN_STANDARD.stufen = { gut: 80, mittel: 60 }` — le seuil de départ vaut 80, pas 90, et le porter à 93 est un DURCISSEMENT, pas un abaissement. Et il n'existe aucune source `absenz` : `BEWERTUNG_QUELLE` = stellungnahme (−5), ln_ablehnung (−3), ln_verspaetung (−3), tankbeleg_fehlt (−2), dokument_verspaetung (−2), bestaetigungs_quote, puenktlichkeit, manuell. Un −15 ne peut aujourd'hui être posé que « à la main » (quelle `manuell` ou une Schuldfrage tranchée), jamais par un barème.",
+      "la_question_a_wilfrid": "Faut-il (a) ajouter une source `absenz_unangekuendigt` réglable au barème (elle manque, et le récit s'appuie dessus), ou (b) corriger le récit du document pour qu'il parle des sources qui existent ? Le mécanisme central — « le passé garde son delta, le seuil est une lecture » — est mesuré VERT dans les deux cas."
+    }
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/src/modules/notation/logic.js",
+    "C:/Users/wilfr/josan-app/src/modules/notation/components/StellungnahmeBereich.jsx",
+    "C:/Users/wilfr/josan-app/src/modules/notation/__tests__/agenten-szenario-s75-erste-note-ohne-tuer.test.js",
+    "C:/Users/wilfr/josan-app/scripts/v10/schirm/proben/s75-voie5-terrain.schirm.mjs"
+  ],
+  "tests_verts": true,
+  "commandes": [
+    "npx vitest run src/modules/notation src/__tests__/i18n.coverage.test.js src/__tests__/i18n.doublons.test.js src/__tests__/i18n.logik.test.js --no-file-parallelism  →  23 fichiers / 267 tests verts",
+    "npx vitest run src/__tests__/design.kein-backtick-in-styles.test.js src/__tests__/messung-k1843-k1844-cascade-css-corrections.test.js src/__tests__/n158-kein-akt-ohne-spur.test.js --no-file-parallelism  →  3 fichiers / 15 tests verts",
+    "npx eslint (les 3 fichiers src) + npx eslint & node --check (la sonde)  →  aucune remarque"
+  ],
+  "i18n_manquant": [
+    {
+      "de": "Ein Mitarbeiter erscheint oben erst, wenn er ein Ereignis trägt. Für den ERSTEN Punkt hier den Namen wählen.",
+      "fr": "Un collaborateur n'apparaît ci-dessus qu'une fois qu'il porte un événement. Pour le PREMIER point, choisir ici son nom.",
+      "en": "An employee only appears above once he carries an event. For the FIRST point, pick the name here.",
+      "tr": "Bir çalışan ancak bir olay taşıdığında yukarıda görünür. İLK puan için adı buradan seçin.",
+      "pl": "Pracownik pojawia się powyżej dopiero wtedy, gdy ma zdarzenie. Aby przyznać PIERWSZY punkt, wybierz tutaj nazwisko.",
+      "ro": "Un angajat apare mai sus doar după ce poartă un eveniment. Pentru PRIMUL punct, alegeți aici numele."
+    },
+    {
+      "de": "Noch nicht benotet",
+      "fr": "Pas encore noté",
+      "en": "Not yet rated",
+      "tr": "Henüz notlandırılmadı",
+      "pl": "Jeszcze nieocenieni",
+      "ro": "Încă nenotat"
+    }
+  ],
+  "css_manquant": [],
+  "notes": "AUCUNE clé i18n neuve n'a été posée dans le code, et c'est délibéré : `src/i18n*.js` ne s'édite pas depuis ce poste, et le garde `src/__tests__/i18n.coverage.test.js` refuse — à raison — toute clé sans ses six langues (vérifié : les deux clés que j'aurais voulues rendaient ce banc ROUGE en fr/en/tr/pl/ro). Le bloc de la nouvelle porte réemploie donc « Noch keine Bewertungen. » et « Mitarbeiter auswählen … », déjà traduites dans les cinq langues. Les deux clés souhaitées sont livrées traduites dans `i18n_manquant` : dès qu'elles seront dans i18n.auto.js, il suffira de remettre le titre à `tt(\"Noch nicht benotet\")` et d'ajouter le `kf-item-g` explicatif. — La classe `.ma-ohne-note` ne porte AUCUN style : c'est un point d'accroche pour la sonde, tout l'habillage vient de `.kf-item grau` / `.kf-lt-akt` / `.inp` de la maison ; rien à ajouter à src/styles.js. — Le rouge « la cloche n'a pas été mesurée » n'est PAS un défaut réparable : il oppose le scénario à trois textes de doctrine écrits dans le dépôt ; il part dans `offen`, chiffres à l'appui, sans qu'une ligne soit posée. — Le rouge « sol non rendu » était un FAUX ROUGE côté app : le « × » de Stammdaten et le « ↺ Zurücknehmen » sont tous deux gardés comme la maison l'exige (mot LÖSCHEN saisi, motif obligatoire, `frage()`), et c'est la sonde qui ne répondait pas aux boîtes — corrigé dans la sonde seule. Le témoin P-KETTE-S75-ZEUGE laissé par la première vague reste à balayer par `reset-september` (geste de Wilfrid) ; la sonde corrigée le rendra d'elle-même au prochain passage. — Rien n'a été touché dans src/legacy/App.jsx (partagé), ni git, ni package.json, ni les styles, ni les migrations."
+}

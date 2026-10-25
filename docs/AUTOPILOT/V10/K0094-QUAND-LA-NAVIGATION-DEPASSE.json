@@ -1,0 +1,110 @@
+{
+  "base": "https://josan-cockpit.de",
+  "etiquette": "nominal",
+  "manches": [
+    {
+      "manche": "nominal-1",
+      "cpu": 1,
+      "domcontentloaded_ms": 1130,
+      "formulaire_apres_dcl_ms": 354,
+      "exception": null,
+      "lu": {
+        "chemin": "/lohn",
+        "pws": 1,
+        "mails": 1,
+        "debut": "Deutsch Français English Türkçe Polski Română Josan Cockpit "
+      }
+    },
+    {
+      "manche": "nominal-2",
+      "cpu": 1,
+      "domcontentloaded_ms": 1235,
+      "formulaire_apres_dcl_ms": 80,
+      "exception": null,
+      "lu": {
+        "chemin": "/lohn",
+        "pws": 1,
+        "mails": 1,
+        "debut": "Deutsch Français English Türkçe Polski Română Josan Cockpit "
+      }
+    },
+    {
+      "manche": "nominal-3",
+      "cpu": 1,
+      "domcontentloaded_ms": 1788,
+      "formulaire_apres_dcl_ms": 82,
+      "exception": null,
+      "lu": {
+        "chemin": "/lohn",
+        "pws": 1,
+        "mails": 1,
+        "debut": "Deutsch Français English Türkçe Polski Română Josan Cockpit "
+      }
+    },
+    {
+      "manche": "nominal-4",
+      "cpu": 1,
+      "domcontentloaded_ms": 1994,
+      "formulaire_apres_dcl_ms": 70,
+      "exception": null,
+      "lu": {
+        "chemin": "/lohn",
+        "pws": 1,
+        "mails": 1,
+        "debut": "Deutsch Français English Türkçe Polski Română Josan Cockpit "
+      }
+    },
+    {
+      "manche": "nominal-5",
+      "cpu": 1,
+      "domcontentloaded_ms": 1546,
+      "formulaire_apres_dcl_ms": 444,
+      "exception": null,
+      "lu": {
+        "chemin": "/lohn",
+        "pws": 1,
+        "mails": 1,
+        "debut": "Deutsch Français English Türkçe Polski Română Josan Cockpit "
+      }
+    },
+    {
+      "manche": "nominal-6",
+      "cpu": 1,
+      "domcontentloaded_ms": 4714,
+      "formulaire_apres_dcl_ms": 79,
+      "exception": null,
+      "lu": {
+        "chemin": "/lohn",
+        "pws": 1,
+        "mails": 1,
+        "debut": "Deutsch Français English Türkçe Polski Română Josan Cockpit "
+      }
+    },
+    {
+      "manche": "nominal-7",
+      "cpu": 1,
+      "domcontentloaded_ms": 1364,
+      "formulaire_apres_dcl_ms": 70,
+      "exception": null,
+      "lu": {
+        "chemin": "/lohn",
+        "pws": 1,
+        "mails": 1,
+        "debut": "Deutsch Français English Türkçe Polski Română Josan Cockpit "
+      }
+    },
+    {
+      "manche": "nominal-8",
+      "cpu": 1,
+      "domcontentloaded_ms": 1389,
+      "formulaire_apres_dcl_ms": 66,
+      "exception": null,
+      "lu": {
+        "chemin": "/lohn",
+        "pws": 1,
+        "mails": 1,
+        "debut": "Deutsch Français English Türkçe Polski Română Josan Cockpit "
+      }
+    }
+  ]
+}

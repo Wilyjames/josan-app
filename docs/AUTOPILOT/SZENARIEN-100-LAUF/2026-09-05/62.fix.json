@@ -1,0 +1,71 @@
+{
+  "nr": "S62",
+  "titre": "Der Aushang, den drei nicht gelesen haben",
+  "rolle": "CORRECTEUR (Opus), 05.09.2026, MAISON",
+  "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/62.json (verdikt ROUGE du mesureur, voie4)",
+  "repariert": [
+    {
+      "was": "L'accusé de lecture personnel n'existait PAS pour un compte ayant le droit de gestion — alors que l'avis le VISE et que le rapport le COMPTE. Le bloc était un ternaire : `darfVerwalten ? <bilan> : <bouton gelesen>`. Or un Anschlag `zielgruppe: alle` (ou `dispo`) adresse aussi les profils de bureau : `anschlagEmpfaenger` leur envoie la cloche (`dispo:<rolle>`) et le MÊME calcul remplit le dénominateur affiché « … · 0/14 Disposition ». Ces quatorze lecteurs recevaient la cloche, comptaient dans le rapport, et n'avaient aucun bouton pour signer : la colonne « Disposition » ne pouvait QUE rester à zéro, sur tous les avis, pour toujours — exactement le plancher que le mesureur a lu et n'a jamais pu franchir. Le bilan et la signature ne sont plus une alternative : le gestionnaire porte les DEUX quand l'avis le vise.",
+      "wo": "src/modules/anschlaege/components/SchwarzesBrett.jsx (bloc `an-item-f`, ancienne l.329-344 ; `angesprochenVon` + `meineTokens` en tête de composant)",
+      "beweis": "src/modules/anschlaege/__tests__/agenten-szenario-s62-lesebestaetigung-fuer-angesprochene.test.jsx ① — « L ECRAN : Nina (Einsatzleitung, darfVerwalten) a MAINTENANT son accuse de lecture » (le markup contient « gelesen &amp; verstanden ») et « le bilan n a PAS ete remplace » (bilan + bouton + formulaire coexistent). ④ « Nina signe : dispo 0 → 1 » sur le VRAI repository, avec l'identifiant de lecteur que l'écran emploie (`d:` + slug du nom, App.jsx l.7390) — et les 88 ouvriers restent à 0 (n°54, deux populations)."
+    },
+    {
+      "was": "La règle du « qui est visé » n'a PAS été réécrite : le bouton interroge `sichtbarFuer` + `leserTokens` — la même règle qui filtre la vue lecteur (hooks.js) et qui décide de la cloche. Conséquence mesurable : un avis « Sakras » ne demande aucune signature à l'Einsatzleitung, et un avis PÉRIMÉ n'en redemande plus.",
+      "wo": "src/modules/anschlaege/components/SchwarzesBrett.jsx (import de `leserTokens`, `sichtbarFuer`, `istGueltig` depuis ../logic.js)",
+      "beweis": "même banc ② — « un avis « Sakras » ne demande AUCUNE signature a l Einsatzleitung » et « un avis PERIME ne redemande pas une signature »."
+    },
+    {
+      "was": "Le badge « N neu » de l'en-tête suivait `alleAnschlaege` en vue gestion : il comptait les avis visant les seuls Sakras et les avis périmés — des chiffres que ce lecteur ne pouvait pas ramener à zéro. Il ne compte plus que ce qui le vise, lui, et qui est encore en vigueur.",
+      "wo": "src/modules/anschlaege/components/SchwarzesBrett.jsx (`meineOffenen`, en-tête `.sec-h`)",
+      "beweis": "même banc ② — « le badge « N neu » ne compte plus que ce que CE lecteur peut ramener a zero » : 3 avis à l'écran, badge « 1 »."
+    },
+    {
+      "was": "Une signature posée par erreur ne se retirait QUE depuis le téléphone (MaAnschlaege ↩). Côté Disposition, la « gelesen ✓ » nouvellement possible aurait été définitive. Même geste, même mot, même motif obligatoire que côté Mitarbeiter — aucune phrase allemande neuve.",
+      "wo": "src/modules/anschlaege/components/SchwarzesBrett.jsx (`zurueckziehen`, bouton ↩ à côté du chip vert)",
+      "beweis": "même banc ① — « une fois signe, l ecran dit « gelesen ✓ » et offre le RETRAIT »."
+    },
+    {
+      "was": "La pièce jointe d'un Aushang n'entrait NULLE PART. Tableau d'impact S62 : « Datencenter · document rangé par origine “Anschlag” · statut neu » ; signature d'échec : « l'Anschlag expiré disparaît AUSSI du Datencenter ». Aucune source du centre ne lisait `state:anschlaege` : le PDF passait par `prepFile`/`saveFile` (magasin d'octets) et s'arrêtait là. Pire, la correction S72 du 05.09 fait DÉJÀ poser par `anschlaegeRepository.loeschen` un statut `archiviert` sur ce fichier — un cycle de vie tenu pour un document que le centre n'a jamais montré. Ajouté : la catégorie, le collecteur (§11), la source et la clé de synchronisation temps réel.",
+      "wo": "src/modules/datencenter/logic.js (KATEGORIEN `anschlag`, paramètre `anschlaege` et §11 de `sammleDokumente`) · src/modules/datencenter/repository.js (`quellen()` lit `state:anschlaege`) · src/modules/datencenter/hooks.js (`QUELL_KEYS`)",
+      "beweis": "src/modules/datencenter/__tests__/agenten-szenario-s62-aushang-im-datencenter.test.js — « le PDF entre UNE FOIS, range par son origine, statut `neu` » ; « un avis SANS piece jointe n est pas un document » ; « SIGNATURE D ECHEC ECARTEE : l avis EXPIRE quitte le Brett, pas le Datencenter » ; « la porte du centre lit vraiment `state:anschlaege` »."
+    },
+    {
+      "was": "Le libellé de la catégorie neuve est « Schwarzes Brett » — un mot que la maison emploie DÉJÀ et qui porte ses cinq traductions (fr/en/tr/pl/ro, i18n.auto.js). Aucune phrase allemande neuve n'entre au dépôt (banc A8), donc aucun mot allemand résiduel chez Kadir (tr) ou Ionuț (ro) du fait de cette correction.",
+      "wo": "src/modules/datencenter/logic.js (KATEGORIEN, ord 85, inséré AVANT `sonstiges` — le repli de `katMeta` est la dernière entrée)",
+      "beweis": "même banc — « `katMeta` la trouve — elle n est PAS le repli « Sonstiges » » et « le routage NOMME des autres services ne bouge pas d un mot (banc voisin R22/A1) » : `kategorienFuer(\"verwaltung\")` reste `[\"ma_dokument\",\"au\"]`."
+    }
+  ],
+  "offen": [
+    {
+      "frage": "« Erinnern » ne relance QUE les Mitarbeiter — jamais les profils de bureau, qui figurent pourtant au dénominateur.",
+      "fait": "`offeneLeser` (anschlaege/logic.js) filtre `adressen.startsWith(\"ma:\")` et `erinnern` (hooks.js) n'envoie qu'à `ma:<id>`. Sur la base réelle d'aujourd'hui : 88 ouvriers relançables, 14 profils de bureau jamais relancés — alors qu'ils reçoivent bien la cloche de PUBLICATION et qu'ils peuvent désormais signer. Le bouton affiche « N ohne Lesebestätigung » en ne comptant que les 88.",
+      "doktrin": "n°54 sépare volontairement les deux populations (« les profils de bureau ont leur compte à part »). Étendre la relance aux `dispo:` est un choix, pas une évidence : je ne tranche pas.",
+      "fuer": "Wilfrid"
+    },
+    {
+      "frage": "Un Anschlag SUPPRIMÉ emporte-t-il son PDF hors du Datencenter ?",
+      "fait": "Le centre agrège les sources : l'avis supprimé quitte `state:anschlaege`, donc son document quitte le centre. Or `anschlaegeRepository.loeschen` prend soin de poser `archiviert` sur ce fichier, au nom de S72 (« le PDF joint reste au Datencenter, statut archiviert », l.2764) — un statut qui ne se voit plus nulle part. Deux exigences écrites s'opposent : « le centre n'est qu'un miroir de ses sources » et « la pièce survit à l'avis ». Le faire survivre demanderait une pierre tombale de l'avis supprimé (donc conserver la trace d'un avis effacé, avec ce que cela implique pour une purge).",
+      "doktrin": "S62 n'exige que la survie à l'EXPIRATION (réparée et prouvée). La survie à la SUPPRESSION est du ressort de S72.",
+      "fuer": "Wilfrid"
+    },
+    {
+      "frage": "Le bandeau « Unterweisung nicht bestätigt » du Wochenplan : avertir sans bloquer — la maison ne sait aujourd'hui que BLOQUER.",
+      "fait": "S62 : « le Wochenplan lui rappelle en bandeau “Unterweisung nicht bestätigt” — mais NE BLOQUE PAS la planification » ; signature d'échec : « le bandeau bloque (nommer n'est pas condamner) ». Ce qui existe : `SPERRE.SCHULUNG` (einsatzsteuerung/logic.js l.265, 477-480) — une Schulung EMPÊCHE la planification. Il n'existe ni avertissement non bloquant sur la ligne d'un homme, ni marque `Lesebestätigung Pflicht` sur un Anschlag (tous en demandent une implicitement) : rien ne dit donc QUELS avis devraient déclencher ce bandeau.",
+      "doktrin": "Construire un avertissement inter-modules (Wochenplan lisant `state:anschlag_lesungen`) sur une règle non écrite serait deviner. Le mesureur avait marqué cette cellule « non lue » (aucune Schulung semée), pas « écran manquant ».",
+      "fuer": "Wilfrid"
+    }
+  ],
+  "fichiers": [
+    "src/modules/anschlaege/components/SchwarzesBrett.jsx",
+    "src/modules/anschlaege/__tests__/agenten-szenario-s62-lesebestaetigung-fuer-angesprochene.test.jsx",
+    "src/modules/datencenter/logic.js",
+    "src/modules/datencenter/repository.js",
+    "src/modules/datencenter/hooks.js",
+    "src/modules/datencenter/__tests__/agenten-szenario-s62-aushang-im-datencenter.test.js"
+  ],
+  "tests_verts": true,
+  "tests": "npx vitest run src/modules/anschlaege src/modules/datencenter --no-file-parallelism → 28 fichiers, 333 tests, 0 échec. Voisins relus pour ne rien désarmer : npx vitest run src/modules/dateien src/modules/notifications src/lib/__tests__/agenten-axe-r06-a1-a4-a10-a14-a15-die-matrix.test.js --no-file-parallelism → 49 fichiers, 624 tests, 0 échec. npx eslint sur les 6 fichiers : aucun avertissement.",
+  "i18n_manquant": [],
+  "css_manquant": [],
+  "notes": "① Les cinq rouges du mesureur, un par un. ROUGE ① (badge et bouton de lecture côté Mitarbeiter) — DÉFAUT RÉEL TROUVÉ ET RÉPARÉ, mais pas là où le mesureur croyait : le badge existe depuis toujours côté Mitarbeiter (MaAnschlaege.jsx l.61) ; ce qui manquait, c'est le bouton pour TOUT lecteur visé portant le droit de gestion — c'est-à-dire les 14 profils de bureau que la cloche prévient et que le rapport compte. Le mesureur a donc buté sur un vrai mur applicatif, et sa lecture du code (SchwarzesBrett.jsx l.341) était exacte. ROUGE ④ (Dateien/Datencenter) — DÉFAUT RÉEL, réparé : aucune source du centre ne lisait les avis. ROUGES ② (cloches par destinataire), ③ (bandeau Wochenplan), ⑤ (six langues) — non lus, aucun défaut établi ; ② et ⑤ n'ont pas d'indice de panne dans le code (les cloches de publication et de relance portent des ids dérivés, `anschlag_erinnerung:<id>:ma:<personne>`, donc pas d'empilement au double clic ; le libellé neuf que j'introduis est déjà traduit six fois) ; ③ est rendu en `offen`. ② VALEUR ATTENDUE DU SCÉNARIO CONTRE LA BASE RÉELLE : le tableau d'impact dit « 2 / 6 » ; la base d'exploitation, après le reset du 04.09, porte 88 destinataires ouvriers + 14 profils de bureau. Le « 6 » est une fiction de récit, pas une valeur mesurable : le mesureur a eu raison de rendre le plancher lu (0/88 · 0/14) plutôt que de le supposer. Ce que la réparation change, c'est que ce second chiffre peut ENFIN monter. ③ ROUTAGE : la catégorie neuve appartient à la seule Einsatzleitung, pas à la Verwaltung — le banc voisin R22/A1 fixe le routage de la Verwaltung au mot près (`[\"ma_dokument\",\"au\"]`, santé et paie du personnel) et je ne désarme pas un banc voisin pour y glisser une pièce d'affichage ; la Verwaltung la retrouve en décochant « nur meine », comme toute pièce d'un autre service. ④ AUCUNE RÉGRESSION CÔTÉ OUVRIER : pour un compte sans droit de gestion, `sichtbarFuer` est toujours vrai (sa liste est déjà filtrée par la même règle) — le banc ③ le prouve à l'écran. ⑤ Rien touché à src/styles.js, src/i18n*.js, App.jsx, package.json, git. ⑥ Le rouge connu et étranger (n158 ⑩, verwaltung.psaLieferungStornieren) n'a pas été touché."
+}

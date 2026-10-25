@@ -1,0 +1,85 @@
+{
+  "joue_le": "2026-09-11T15:42:24.569Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-m02",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-24T07:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|mitarbeiter|17#psa · PSA vollständig : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|mitarbeiter|17#psa-persist · PSA vollständig relu après rechargement : PASS"
+        }
+      ],
+      "mesures": {
+        "geste:2026-09-24|mitarbeiter|17#psa": {
+          "statut": "PASS",
+          "lu": {
+            "avant": {
+              "gefunden": true,
+              "baustelle_lu": "VT2609-B05 Darmstadt",
+              "horaire_lu": "06:00-18:00",
+              "bst_pill": "✓ onaylandı",
+              "psa_acc_present": true,
+              "psa_ouvert": false,
+              "psa_checked": null,
+              "boutons_problem": [
+                "⚠ Bu şantiyede sorun bildir",
+                "✋ Gelemiyorum — operasyona haber ver"
+              ]
+            },
+            "apres": {
+              "gefunden": true,
+              "baustelle_lu": "VT2609-B05 Darmstadt",
+              "horaire_lu": "06:00-18:00",
+              "bst_pill": "✓ onaylandı",
+              "psa_acc_present": true,
+              "psa_ouvert": true,
+              "psa_checked": true,
+              "boutons_problem": [
+                "⚠ Bu şantiyede sorun bildir",
+                "✋ Gelemiyorum — operasyona haber ver"
+              ]
+            }
+          },
+          "grund": ""
+        },
+        "geste:2026-09-24|mitarbeiter|17#psa-persist": {
+          "statut": "PASS",
+          "lu": {
+            "ouvert_apres_rechargement": {
+              "ok": true
+            },
+            "apres": {
+              "gefunden": true,
+              "baustelle_lu": "VT2609-B05 Darmstadt",
+              "horaire_lu": "06:00-18:00",
+              "bst_pill": "✓ onaylandı",
+              "psa_acc_present": true,
+              "psa_ouvert": true,
+              "psa_checked": true,
+              "boutons_problem": [
+                "⚠ Bu şantiyede sorun bildir",
+                "✋ Gelemiyorum — operasyona haber ver"
+              ]
+            }
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

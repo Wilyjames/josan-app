@@ -1,0 +1,21 @@
+{
+  "nr": "S76",
+  "rolle": "mesureur voie4 — passage de confirmation",
+  "date": "2026-09-05",
+  "rouge_confirme_ou_non": "REPARE — VERT",
+  "ancien_rouge": {
+    "was": "le selecteur de periode (tag/woche/monat/jahr) de STATISTIK > Rentabilität je Baustelle ne survit pas a un F5",
+    "source": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-04/76.json"
+  },
+  "fix_relu": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-04/S76.fix.json (sessionStorage PERIODE_MERK_KEY, src/modules/statistik/logic.js + StatistikBereich.jsx)",
+  "rejoue": "sonde partagee reutilisee telle quelle (probes.s76 de scripts/v10/schirm/proben/_s76-80-pilotage-gemeinsam.mjs, wrapper scripts/v10/schirm/proben/s76-voie4-confirm.schirm.mjs) — build reconstruit avant lauf (npm run build sous mitSchleuse MESS, dist du 05.09 00h39 > tous les src modifies)",
+  "verdikt": "VERT",
+  "assertions": "17/17, 0 erreur console",
+  "geste_reel": "role Statistiker, STATISTIK > Rentabilität je Baustelle, periode par defaut « Jahr », clic « Woche », F5 (reload complet), re-authentification, meme ecran relu",
+  "gelesen_avant_f5": "Woche (actif)",
+  "gelesen_apres_f5": "Woche (actif) — MEMORISEE, ne retombe plus sur « Jahr »",
+  "autres_ecrans_temoins": ["STATISTIK > Kosten-Zuordnung (Statistiker)", "STATISTIK > Kostenmodell (Statistiker)", "STATISTIK > Defizit-Analyse (Statistiker)", "GESCHÄFTSFÜHRUNG > Zahlen-Cockpit (Geschäftsführung)", "VERWALTUNG > Lohn-Monat (Administrator)", "PROTOKOLL > Verlauf (Administrator)"],
+  "gesaet": [],
+  "sol_rendu": "aucun semis, aucune ecriture — rien a rendre",
+  "rapport_schirm": "docs/AUTOPILOT/V10/SCHIRM-VOIE4.json"
+}

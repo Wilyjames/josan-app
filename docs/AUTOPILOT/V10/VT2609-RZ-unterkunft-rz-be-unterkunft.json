@@ -1,0 +1,187 @@
+{
+  "joue_le": "2026-09-25T05:36:47.461Z",
+  "rapport": "VT2609-RZ-unterkunft-rz-be-unterkunft.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-unterkunft --filtre rz-be-unterkunft",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-be-unterkunft",
+      "origine": "VT2609 · bloc BE (BE-PLAN.json, profil unterkunft)",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "SAAT|unterkunft|uk-reste-abbau · Semoir uk-reste-abbau (hors des 469) : PASS"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "BKm7GcEu",
+          "seite": "BKm7GcEu",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "sw_ruhe": {
+          "ok": true,
+          "navigiert": false,
+          "s": 0,
+          "stand": {
+            "seite": "BKm7GcEu",
+            "marke": "muxtoh8x205jv",
+            "servi": "BKm7GcEu",
+            "sw": "da",
+            "aktiv": true,
+            "installing": false,
+            "waiting": false,
+            "build": "BKm7GcEu",
+            "kontrolliert": true
+          },
+          "servi": "BKm7GcEu",
+          "wie": "service worker au build de la page (BKm7GcEu)"
+        },
+        "ladewache_geschlossen": {
+          "geschlossen": true,
+          "wo": "anfang",
+          "seit_navigation_ms": 4535,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "bloc-be": {
+          "profil": "unterkunft",
+          "gefragt": 1,
+          "bekannt": 20
+        },
+        "ladewache_geschlossen_2": {
+          "geschlossen": true,
+          "wo": "navi",
+          "seit_navigation_ms": 6207,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "navi_wahl_unterkunft_fahrten_unterkunft": {
+          "wo": "data-view",
+          "imGruppe": 2,
+          "imMenu": 14
+        },
+        "geste:SAAT|unterkunft|uk-reste-abbau": {
+          "statut": "PASS",
+          "lu": {
+            "maison": {
+              "praefix": "BE-UK belegung 2026-10-07",
+              "avant": [],
+              "geloescht": [],
+              "rien_a_faire": true
+            },
+            "aushang": {
+              "praefix": "BE-Probe Bettenplan",
+              "retires": []
+            },
+            "fenetre_finale": [
+              "3x BE-Probe Zuordnung sur VT2609-U01 Mannheim (refermees par altlastSchliessen a chaque rejeu, jamais supprimees : aucune porte)",
+              "contrat BE-Probe Vermieter beendet sur VT2609-U01 Mannheim (aucune porte de suppression, seul ⏹/↺ existe)"
+            ],
+            "apres_neuladen": {
+              "aushaenge": null,
+              "maisons": []
+            }
+          },
+          "grund": "",
+          "be": []
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 4
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-unterkunft",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 1.1,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "maOhneAkte": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-25T06:36:48.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-unterkunft\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false,
+    "ladewache": null
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 5,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 4,
+    "hochrechnung_je_tag": 40,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

@@ -1,0 +1,190 @@
+{
+ "tor": "unterkunftZuordnungRepository.beenden",
+ "herkunft": "src/diagnose/gate-sweep.json#unterkunftZuordnungRepository.beenden (src/modules/unterkunft/repository.js:1101)",
+ "gestenSansRecette": 7,
+ "eingabeKeysFrequence": {
+  "id": 7,
+  "bis": 7,
+  "akteur": 7,
+  "grund": 7,
+  "basis": 3,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "unterkunft: unterkunft",
+  "master: verlauf",
+  "unterkunft: glocke",
+  "einsatzleiter: glocke",
+  "qm: unterkunft",
+  "gf: unterkunft"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.beenden#kontrolle",
+  "akteur": {
+   "profil": "unterkunft",
+   "konto": "p-rolle-unterkunft"
+  },
+  "eingabe": {
+   "id": "<id de la Zuordnung B07 de vt2609-uk-01>",
+   "bis": "2026-11-28",
+   "akteur": "Rita Falk",
+   "grund": "LAUF 4, essai : Zuordnung irrtümlich beendet",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:unterkunft_zuordnungen"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Rita Falk : une Zuordnung close (beendet, bis posé) ; le terme d'avant est gardé dans beendetVorherBis (unterkunftZuordnungRepository.beenden), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-28|unterkunft|ohne-g0|unterkunftZuordnungRepository.beenden#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "bis",
+    "akteur",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.beenden#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "bis",
+    "akteur",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|qm|falscher-akteur|unterkunftZuordnungRepository.beenden#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "bis",
+    "akteur",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|gf|veraltet|unterkunftZuordnungRepository.beenden#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "bis",
+    "akteur",
+    "grund",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-28|unterkunft|rueckweg|unterkunftZuordnungRepository.anlegen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "bis",
+    "akteur",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-12-04|unterkunft|ohne-m2|unterkunftZuordnungRepository.beenden#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "bis",
+    "akteur",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZuordnungRepository.beenden#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "bis",
+    "akteur",
+    "grund",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-28|unterkunft|funktion|unterkunft-zuordnung-beenden#v3",
+   "rezept": {
+    "familie": "be/unterkunft-2.mjs",
+    "anker": [
+     "unterkunft-zuordnung-beenden"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-28",
+    "unterkunft": "VT2609-U01 Mannheim",
+    "mitarbeiter": "M05",
+    "monat": "2026-11",
+    "text": "VT2609 · Baustellen › ⏹ Zuordnung beenden"
+   }
+  },
+  {
+   "id": "2026-12-10|unterkunft|zuordnung-beenden|U02-B03#woche3",
+   "rezept": {
+    "familie": "zuordnung-beenden",
+    "schirm": "unterkunft",
+    "schritte": [
+     {
+      "klick": "unterkunft-zuordnung-beenden"
+     },
+     {
+      "bestaetige": true
+     }
+    ],
+    "quelle": "fiche BE|unterkunft|unterkunft-zuordnung-beenden de src/diagnose/seiten-abdeckung.json ; ecran : la vue que deckt nomme",
+    "ankerVorschlag": [
+     "unterkunft-zuordnung-beenden"
+    ]
+   },
+   "eingabe": {
+    "zuordnung": "VT2609-U02 Karlsruhe › VT2609-B03 Karlsruhe (80 %)",
+    "bis": "2026-12-10",
+    "grund": "Baustelle beendet am 09.12, Auszug am 10.12"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "unterkunft",
+   "funktion": "Baustellen › ⏹ Zuordnung beenden",
+   "input": "Écran Baustellen, ligne de la Zuordnung, ⏹. Boîte frage() — titre exact « Zuordnung beenden? » ( UnterkunftZuordnungen.jsx:83 ), détail : « Eine been…",
+   "anker": "unterkunft-zuordnung-beenden",
+   "szenario": "BE|unterkunft|unterkunft-zuordnung-beenden"
+  }
+ ]
+}

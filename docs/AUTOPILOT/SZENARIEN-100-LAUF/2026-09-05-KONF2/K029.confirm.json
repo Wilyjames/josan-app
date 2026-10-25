@@ -1,0 +1,29 @@
+{
+  "nr": "K029",
+  "titre": "Décision 11 — LA TRACE ET LA CLOCHE (anfrage_tuev_abgelehnt, dispo:fuhrpark)",
+  "quelle": "KORREKTUREN-REGISTER.json — K029 (territoire kraftstoff & fuhrpark)",
+  "verdikt": "ROUGE",
+  "motif": "Le code (`logEreignis({domaene:'kraftstoff', aktion:'anfrage_tuev_abgelehnt', ...})` + `melde({an:'dispo:fuhrpark', prioritaet:'hoch', ...})`, DANS `tuevTor`, repository.js:419-431) est lu verbatim en source, à la bonne place, avec le bon destinataire (Fuhrpark, jamais le Mitarbeiter — conforme à S44). Mais comme pour K026, ce code ne s'exécute que si `tuevTor` est réellement atteint, ce qui n'arrive pas sous un clic normal du Stepper (le garde-fou côté écran intercepte avant `einreichen`). Recherche EXHAUSTIVE au Verlauf (450 lignes lues au total sur deux passages, mots-clés « TÜV abgelaufen », « anfrage_tuev_abgelehnt », « Anfrage abgelehnt ») : AUCUNE ligne trouvée. Aucune cloche « fahrzeug_tuev » retrouvée non plus. La cellule promise (trace + cloche d'un refus réellement survenu) n'est donc jamais vraie à l'écran ce passage — pas parce que le code serait faux, mais parce qu'aucun geste construit n'a réussi à faire exécuter ce chemin précis dans le budget imparti.",
+  "akte": [
+    {
+      "akt": "Recherche au Verlauf (PROTOKOLL) et à la Glocke Fuhrpark, deux passages, ~450 lignes lues au total",
+      "bildschirm": "PROTOKOLL > Verlauf (wer hat was getan)",
+      "knopf": "n/a (lecture — recherche par mots-clés)",
+      "gelesen": "150 lignes puis 300 lignes lues (deux sondes), zéro occurrence de « anfrage_tuev_abgelehnt » ou « Anfrage abgelehnt — TÜV abgelaufen ». Échantillon des dernières lignes : notifications diverses (Berichte, Notenvorschlag), aucune mention TÜV liée à une Kraftstoff-Anfrage.",
+      "verdikt": "ROUGE — cellule non trouvée après recherche exhaustive"
+    }
+  ],
+  "rot": [
+    {
+      "was": "Ligne Verlauf « anfrage_tuev_abgelehnt » + cloche dispo:fuhrpark « fahrzeug_tuev » pour un refus TÜV réellement survenu",
+      "wo": "PROTOKOLL > Verlauf (wer hat was getan) + Glocke (dispo:fuhrpark)",
+      "erwartet": "Une ligne nommant véhicule/homme/date TÜV/montant, et une notification hoch chez Fuhrpark",
+      "gelesen": "Aucune ligne, aucune notification retrouvée sur ~450 lignes de Verlauf lues (deux passages) — le chemin réseau `tuevTor` n'a jamais été exécuté par un geste d'écran normal ce passage (même cause que K026)",
+      "ecran_manquant": false
+    }
+  ],
+  "sonde": "scripts/v10/schirm/proben/k025-040-konf2-voie2.schirm.mjs + scripts/v10/schirm/proben/k025-040-konf2-voie2b.schirm.mjs",
+  "joue_par": "voie2 (Sonnet, mesureur), 06.09.2026 ~02h45-05h00, port 4195, dist/ servi TEL QUEL (index-CN_pofE6.js, commit d1e284dd, build ~01h50) — AUCUNE recompilation",
+  "gesaet": [],
+  "notes": "Même cause racine que K026. Pour confirmer cette cellule à l'écran, il faudrait construire un geste qui atteint réellement `einreichen` malgré un véhicule bloqué — p.ex. un appel direct hors Stepper, ou un rejeu d'outbox après que le TÜV a expiré ENTRE le dépôt hors-ligne et la synchronisation — non tenté ce passage (coût de construction disproportionné dans le budget alloué)."
+}

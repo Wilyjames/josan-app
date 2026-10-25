@@ -1,0 +1,1008 @@
+{
+  "joue_le": "2026-09-05T21:38:05.624Z",
+  "rapport": "SCHIRM-KONF2-VOIE1.json",
+  "aufruf": "--serveur --url http://localhost:4194 --profil C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie1 --filtre s16-s17-s18-konf2-voie1",
+  "base": "http://localhost:4194",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "s16-17-18-konf2-voie1",
+      "origine": "S16.fix.json + S17.fix.json + S18.fix.json (2026-09-05) — CONFIRMATION A L'ECRAN, ordre de Wilfrid 19h50 (lignes repariert[] uniquement, lot voie1)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil arrive connecte"
+        },
+        {
+          "ok": true,
+          "phrase": "le role master/Administrator est actif au depart"
+        },
+        {
+          "ok": true,
+          "phrase": "role « Einsatzleitung » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "« PLANUNG > Wochenplan » atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "Kasten « P-KETTE-KONF2-V1-S17 » present (cree ou deja la)"
+        },
+        {
+          "ok": true,
+          "phrase": "Kasten « P-KETTE-KONF2-V1-S16 » present (cree ou deja la)"
+        },
+        {
+          "ok": true,
+          "phrase": "Kasten « P-KETTE-KONF2-V1-S17 » reouvert (wm-card)"
+        },
+        {
+          "ok": true,
+          "phrase": "statut « Ausfallschicht bezahlt » pose"
+        },
+        {
+          "ok": true,
+          "phrase": "« Mitarbeiter-Ansicht > P-R01-VOLLZEIT » actif (viewAsMa)"
+        },
+        {
+          "ok": true,
+          "phrase": "retour role « Einsatzleitung »"
+        },
+        {
+          "ok": true,
+          "phrase": "Kasten « P-KETTE-KONF2-V1-S17 » reouvert (2e fois, wm-card)"
+        },
+        {
+          "ok": true,
+          "phrase": "statut « Storniert » pose sur le meme jour"
+        },
+        {
+          "ok": true,
+          "phrase": "« Mitarbeiter-Ansicht > P-R01-VOLLZEIT » actif (2e lecture, viewAsMa)"
+        },
+        {
+          "ok": false,
+          "phrase": "S17 repariert[0] — titres differents (« Vorschuss vom Lohn abgezogen » vs « Vorschuss vom Lohn abgezogen ») — IDENTIQUES"
+        },
+        {
+          "ok": false,
+          "phrase": "S17 repariert[1]/[2] — texte « bezahlt » bien forme (« 50,00 € wurde mit dem Gehalt am 15. verrechnet. ») — MAL FORME"
+        },
+        {
+          "ok": false,
+          "phrase": "S17 repariert[1]/[2] — texte « storniert » bien forme (« 50,00 € wurde mit dem Gehalt am 15. verrechnet. ») — MAL FORME"
+        },
+        {
+          "ok": true,
+          "phrase": "role Administrator (master) repris avant le Postfach — DARF_RECH"
+        },
+        {
+          "ok": true,
+          "phrase": "Kasten « P-KETTE-KONF2-V1-S16 » reouvert (wm-card)"
+        },
+        {
+          "ok": true,
+          "phrase": "bouton Baustellen-Postfach (🗂) clique"
+        },
+        {
+          "ok": true,
+          "phrase": "onglet « Rechnung » du Postfach present"
+        },
+        {
+          "ok": true,
+          "phrase": "bouton « Rechnung zuordnen » clique"
+        },
+        {
+          "ok": true,
+          "phrase": "S16 repariert[0] — cloche « Rechnung einer Baustelle zugeordnet » visible chez chefin (« Rechnung RE-2026-0951 · 21040,75 € · P-KETTE-KONF2-V1-S16 — Administrator »)"
+        },
+        {
+          "ok": true,
+          "phrase": "S16 repariert[0] — cloche « Rechnung einer Baustelle zugeordnet » visible chez projektmanager (« Rechnung RE-2026-0951 · 21040,75 € · P-KETTE-KONF2-V1-S16 — Administrator »)"
+        },
+        {
+          "ok": true,
+          "phrase": "Verlauf global atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "« Diese Eintragung richtigstellen » clique sur une ligne mentionnant P-KETTE-KONF2-V1-S17"
+        },
+        {
+          "ok": true,
+          "phrase": "S18 repariert[0] — champ « Was ist richtig? » present"
+        },
+        {
+          "ok": true,
+          "phrase": "« Korrektur eintragen » clique (1er geste)"
+        },
+        {
+          "ok": false,
+          "phrase": "le compte d'entrees augmente d'au moins 1 (avant 500, apres 500, jusqu'a 12 s de scrutation) — append-only"
+        },
+        {
+          "ok": true,
+          "phrase": "S18 repariert[0] — la valeur « juste » saisie (« P-KETTE-KONF2-V1-S18-WERT-A ») apparait dans la ligne de correction (avant/apres reel, korrigierterWert)"
+        },
+        {
+          "ok": true,
+          "phrase": "S18 repariert[1] — cloche « Verlauf-Eintrag richtiggestellt » visible pour master"
+        },
+        {
+          "ok": true,
+          "phrase": "S18 repariert[1] — cloche « Verlauf-Eintrag richtiggestellt » visible pour Einsatzleitung (boite du ROLE de la ligne corrigee)"
+        },
+        {
+          "ok": true,
+          "phrase": "Kasten frais « P-KETTE-KONF2-V1-S18-DBLKASTEN » present pour le double-clic (cree ou deja la)"
+        },
+        {
+          "ok": false,
+          "phrase": "statut pose sur P-KETTE-KONF2-V1-S18-DBLKASTEN pour lui donner une ligne de Verlauf a corriger — select.k2-in.st-sel introuvable"
+        },
+        {
+          "ok": false,
+          "phrase": "S18 repariert[2] — bouton « Diese Eintragung richtigstellen » trouve sur la ligne « Baustelle angelegt » du Kasten frais P-KETTE-KONF2-V1-S18-DBLKASTEN — INTROUVABLE ({\"introuvable\":true,\"total\":140})"
+        },
+        {
+          "ok": false,
+          "phrase": "S18 repariert[2] — bouton « Diese Eintragung richtigstellen » introuvable sur la ligne « Baustelle angelegt » du Kasten frais P-KETTE-KONF2-V1-S18-DBLKASTEN, cree quelques secondes plus tot dans ce meme passage ({\"introuvable\":true,\"total\":140}) — ecran atteint, geste non rejouable pour une raison qui reste a expliquer"
+        },
+        {
+          "ok": true,
+          "phrase": "bouton « ⬇ CSV » (Verlauf) clique"
+        },
+        {
+          "ok": true,
+          "phrase": "S18 repariert[3] — colonne « Richtigstellung » presente dans l'en-tete CSV (« \"Zeitpunkt\";\"Bereich\";\"Aktion\";\"Person\";\"Rolle\";\"Vorher\";\"Nachher\";\"Grund\";\"Bezug\";\"Richtigstellung\" »)"
+        },
+        {
+          "ok": true,
+          "phrase": "S18 repariert[3] — le CSV sort dans l'ORDRE CHRONOLOGIQUE : 500 lignes relues une a une"
+        },
+        {
+          "ok": true,
+          "phrase": "S18 repariert[3] — la ligne fausse (P-KETTE-KONF2-V1-S17) sort AVANT sa correction (« P-KETTE-KONF2-V1-S18-WERT-A ») : lignes 205 puis 210"
+        },
+        {
+          "ok": true,
+          "phrase": "S18 repariert[4] — role « Lohn » (hors DISPO_ALLOW.verlauf) NE VOIT PAS le Verlauf global (groupe/entree absente du menu)"
+        }
+      ],
+      "mesures": {
+        "sol_k17": {
+          "ok": true,
+          "deja_la": true,
+          "temoin_assigne": {
+            "ok": true,
+            "deja_assigne": true
+          }
+        },
+        "sol_k16": {
+          "ok": true,
+          "deja_la": true,
+          "temoin_assigne": null
+        },
+        "s17_toast_apres_bezahlt": null,
+        "s17_diag_verlauf_apres_bezahlt": {
+          "navOk": false,
+          "traceStatutVue": false,
+          "extrait": ""
+        },
+        "s17_mvs_clic": {
+          "ok": true,
+          "total": 131,
+          "exact": false
+        },
+        "s17_cloche_bezahlt": {
+          "ouvert": true,
+          "titres": [
+            "Vorschuss vom Lohn abgezogen",
+            "Vorschuss vom Lohn abgezogen",
+            "Vorschuss-Antrag genehmigt",
+            "Vorschuss-Antrag genehmigt",
+            "Vorschuss-Antrag genehmigt",
+            "Vorschuss-Antrag genehmigt",
+            "Stundenzettel bereit",
+            "Fahrzeug übernommen",
+            "Fahrzeug zurückgegeben",
+            "Fahrzeug übernommen",
+            "Fahrzeug übernommen",
+            "Fahrzeug übernommen",
+            "Fahrzeug nicht mehr zugeordnet",
+            "Fahrzeug übernommen",
+            "Fahrzeug nicht mehr zugeordnet",
+            "Fahrzeug zurückgegeben",
+            "Fahrzeug übernommen",
+            "Fahrzeug zurückgegeben",
+            "Fahrzeug übernommen",
+            "Fahrzeug zurückgegeben",
+            "Fahrzeug übernommen",
+            "Fahrzeug übernommen"
+          ],
+          "textes": [
+            "50,00 € wurde mit dem Gehalt am 15. verrechnet.",
+            "50,00 € wurde mit dem Gehalt am 15. verrechnet.",
+            "(chefin)",
+            "(chefin)",
+            "(chefin)",
+            "(chefin)",
+            "Stundenzettel 2026-08 bereit",
+            "P-R12-PROTORPHAN — Protokoll gespeichert, unterschrieben am Telefon.",
+            "P-R12-PROTOKOLL — Protokoll gespeichert, unterschrieben am Telefon.",
+            "P-R12-PROTOKOLL — Protokoll gespeichert, unterschrieben am Telefon.",
+            "P-R12-A6-DOUBLEPROT — Protokoll gespeichert, unterschrieben am Telefon.",
+            "P-R12-A6-DOUBLEPROT — Protokoll gespeichert, unterschrieben am Telefon.",
+            "DA-AB 1350 · SEAT ist dir nicht mehr zugeordnet.",
+            "P-R12-PROTORPHAN — Protokoll gespeichert, unterschrieben am Telefon.",
+            "P-R12-PROTOKOLL ist dir nicht mehr zugeordnet.",
+            "P-R12-PROTOKOLL — Protokoll gespeichert, unterschrieben am Telefon.",
+            "P-R12-PROTOKOLL — Protokoll gespeichert, unterschrieben am Telefon.",
+            "P-R12-PROTOKOLL — Protokoll gespeichert, unterschrieben am Telefon.",
+            "P-R12-PROTOKOLL — Protokoll gespeichert, unterschrieben am Telefon.",
+            "P-R12-PROTOKOLL — Protokoll gespeichert, unterschrieben am Telefon.",
+            "P-R12-PROTOKOLL — Protokoll gespeichert, unterschrieben am Telefon.",
+            "P-R12-PROTOKOLL — Protokoll gespeichert, unterschrieben am Telefon."
+          ],
+          "brut": "Benachrichtigungen 🧹 Erledigte aufräumen ✕ Heute Woche Monat Alle ➜ ALS NÄCHSTES Baustelle aus dem Plan entfernt 8 Tage alt · kritisch deklariert ZU ERLEDIGEN 17 einzeln zeigen Baustelle aus dem Plan entfernt 8 Tage alt · kritisch deklariert ▸ AU-Bescheinigung seit zwei Wochen offen kritisch deklariert ▸ 4× Ausfall · bezahlt 9 Tage alt · wichtig deklariert ▸ 5× Neue Schicht zugewiesen 9 Tage alt · wichtig deklariert ▸ 2× Fahrzeug zugeordnet 8 Tage alt · wichtig deklariert ▸ Schichttausch-Antrag entfallen wichtig deklariert ▸ 2× Schulung angelegt wichtig deklariert ▸ Neuer Aushang am Schwarzen Brett wichtig deklariert ▸ INFOS Vorschuss vom Lohn abgezogen 50,00 € wurde mit dem Gehalt am 15. verrechnet. 2 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Vorschuss vom Lohn abgezogen 50,00 € wurde mit dem Gehalt am 15. verrechnet. 14 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Vorschuss-Antrag genehmigt (chefin) 14 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Vorschuss-Antrag genehmigt (chefin) 14 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Vorschuss-Antrag genehmigt (chefin) 14 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Vorschuss-Antrag genehmigt (chefin) 14 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Stundenzettel bereit Stundenzettel 2026-08 bereit 18 Std. Ö"
+        },
+        "s17_toast_apres_storniert": null,
+        "s17_cloche_storniert": {
+          "ouvert": true,
+          "titres": [
+            "Vorschuss vom Lohn abgezogen",
+            "Vorschuss vom Lohn abgezogen",
+            "Vorschuss-Antrag genehmigt",
+            "Vorschuss-Antrag genehmigt",
+            "Vorschuss-Antrag genehmigt",
+            "Vorschuss-Antrag genehmigt",
+            "Stundenzettel bereit",
+            "Fahrzeug übernommen",
+            "Fahrzeug zurückgegeben",
+            "Fahrzeug übernommen",
+            "Fahrzeug übernommen",
+            "Fahrzeug übernommen",
+            "Fahrzeug nicht mehr zugeordnet",
+            "Fahrzeug übernommen",
+            "Fahrzeug nicht mehr zugeordnet",
+            "Fahrzeug zurückgegeben",
+            "Fahrzeug übernommen",
+            "Fahrzeug zurückgegeben",
+            "Fahrzeug übernommen",
+            "Fahrzeug zurückgegeben",
+            "Fahrzeug übernommen",
+            "Fahrzeug übernommen"
+          ],
+          "textes": [
+            "50,00 € wurde mit dem Gehalt am 15. verrechnet.",
+            "50,00 € wurde mit dem Gehalt am 15. verrechnet.",
+            "(chefin)",
+            "(chefin)",
+            "(chefin)",
+            "(chefin)",
+            "Stundenzettel 2026-08 bereit",
+            "P-R12-PROTORPHAN — Protokoll gespeichert, unterschrieben am Telefon.",
+            "P-R12-PROTOKOLL — Protokoll gespeichert, unterschrieben am Telefon.",
+            "P-R12-PROTOKOLL — Protokoll gespeichert, unterschrieben am Telefon.",
+            "P-R12-A6-DOUBLEPROT — Protokoll gespeichert, unterschrieben am Telefon.",
+            "P-R12-A6-DOUBLEPROT — Protokoll gespeichert, unterschrieben am Telefon.",
+            "DA-AB 1350 · SEAT ist dir nicht mehr zugeordnet.",
+            "P-R12-PROTORPHAN — Protokoll gespeichert, unterschrieben am Telefon.",
+            "P-R12-PROTOKOLL ist dir nicht mehr zugeordnet.",
+            "P-R12-PROTOKOLL — Protokoll gespeichert, unterschrieben am Telefon.",
+            "P-R12-PROTOKOLL — Protokoll gespeichert, unterschrieben am Telefon.",
+            "P-R12-PROTOKOLL — Protokoll gespeichert, unterschrieben am Telefon.",
+            "P-R12-PROTOKOLL — Protokoll gespeichert, unterschrieben am Telefon.",
+            "P-R12-PROTOKOLL — Protokoll gespeichert, unterschrieben am Telefon.",
+            "P-R12-PROTOKOLL — Protokoll gespeichert, unterschrieben am Telefon.",
+            "P-R12-PROTOKOLL — Protokoll gespeichert, unterschrieben am Telefon."
+          ],
+          "brut": "Benachrichtigungen 🧹 Erledigte aufräumen ✕ Heute Woche Monat Alle ➜ ALS NÄCHSTES Baustelle aus dem Plan entfernt 8 Tage alt · kritisch deklariert ZU ERLEDIGEN 17 einzeln zeigen Baustelle aus dem Plan entfernt 8 Tage alt · kritisch deklariert ▸ AU-Bescheinigung seit zwei Wochen offen kritisch deklariert ▸ 4× Baustelle storniert 9 Tage alt · wichtig deklariert ▸ 5× Neue Schicht zugewiesen 9 Tage alt · wichtig deklariert ▸ 2× Fahrzeug zugeordnet 8 Tage alt · wichtig deklariert ▸ Schichttausch-Antrag entfallen wichtig deklariert ▸ 2× Schulung angelegt wichtig deklariert ▸ Neuer Aushang am Schwarzen Brett wichtig deklariert ▸ INFOS Vorschuss vom Lohn abgezogen 50,00 € wurde mit dem Gehalt am 15. verrechnet. 2 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Vorschuss vom Lohn abgezogen 50,00 € wurde mit dem Gehalt am 15. verrechnet. 14 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Vorschuss-Antrag genehmigt (chefin) 14 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Vorschuss-Antrag genehmigt (chefin) 14 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Vorschuss-Antrag genehmigt (chefin) 14 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Vorschuss-Antrag genehmigt (chefin) 14 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Stundenzettel bereit Stundenzettel 2026-08 bereit 18 Std."
+        },
+        "bilan_s17": {
+          "toastBezahlt": null,
+          "diag_trace_statut_bezahlt": false,
+          "titreBezahlt": "Vorschuss vom Lohn abgezogen",
+          "texteBezahlt": "50,00 € wurde mit dem Gehalt am 15. verrechnet.",
+          "toastStorniert": null,
+          "titreStorniert": "Vorschuss vom Lohn abgezogen",
+          "texteStorniert": "50,00 € wurde mit dem Gehalt am 15. verrechnet.",
+          "l0_verdict": "ROUGE",
+          "l1_verdict": "ROUGE"
+        },
+        "s16_registre_nummern": {
+          "present": true,
+          "options": [
+            {
+              "value": "",
+              "texte": "Rechnungs-Nr. aus Ausgangstabelle wählen…"
+            },
+            {
+              "value": "RE-2026-0951",
+              "texte": "Nr. RE-2026-0951 · 21.040,75 € · DB InfraGO"
+            },
+            {
+              "value": "RE-2026-0938",
+              "texte": "Nr. RE-2026-0938 · 9.654,30 € · DB InfraGO"
+            },
+            {
+              "value": "RE-2026-0912",
+              "texte": "Nr. RE-2026-0912 · 14.280,00 € · DB InfraGO"
+            }
+          ]
+        },
+        "s16_cloche_chefin": {
+          "ouvert": true,
+          "titres": [
+            "TÜV-Termin planen",
+            "Rechnung einer Baustelle zugeordnet",
+            "Wirtschaftlichkeit",
+            "Vollbackup erstellt",
+            "Vollbackup erstellt",
+            "Vollbackup erstellt",
+            "Vollbackup erstellt",
+            "Vollbackup erstellt",
+            "Vollbackup erstellt",
+            "Vollbackup erstellt",
+            "Rechnung einer Baustelle zugeordnet",
+            "Wirtschaftlichkeit: P-R01-AUSFALLTEST",
+            "Vollbackup erstellt",
+            "Vollbackup erstellt",
+            "Vollbackup erstellt",
+            "Vollbackup erstellt",
+            "Vollbackup erstellt",
+            "Kraftstoff-Freigabe: 7,00 €",
+            "Kraftstoff-Freigabe: 6,98 €",
+            "Baustellen-Hinweis",
+            "Baustellen-Hinweis",
+            "Baustellen-Hinweis",
+            "Baustellen-Hinweis",
+            "Baustellen-Hinweis",
+            "Baustellen-Hinweis",
+            "Baustellen-Hinweis"
+          ],
+          "textes": [
+            "P-FZ-HAN-JS-412 · VW Crafter — TÜV läuft in weniger als 2 Monaten ab (2026-09-30).",
+            "Rechnung RE-2026-0951 · 21040,75 € · P-KETTE-KONF2-V1-S16 — Administrator",
+            "[2026] 9 Schichten geleistet, aber ohne LN/Rechnung nicht fakturierbar (2026).",
+            "95 Schlüssel · 8 Wochen — wilfried_r@yahoo.fr",
+            "95 Schlüssel · 8 Wochen — wilfried_r@yahoo.fr",
+            "94 Schlüssel · 8 Wochen — wilfried_r@yahoo.fr",
+            "94 Schlüssel · 8 Wochen — wilfried_r@yahoo.fr",
+            "92 Schlüssel · 8 Wochen — wilfried_r@yahoo.fr",
+            "92 Schlüssel · 8 Wochen — wilfried_r@yahoo.fr",
+            "92 Schlüssel · 8 Wochen — wilfried_r@yahoo.fr",
+            "Rechnung RE-2026-0912 · 14280,00 € · P-4101 Hanau-Nord — LN-Management",
+            "[2026] P-R01-AUSFALLTEST: Datenqualität 65 % — keine Erlöse erfasst — LN/Rechnung fehlt, 1 Schichten nicht bestätigt — Lohn vorläufig.",
+            "91 Schlüssel · 8 Wochen — wilfried_r@yahoo.fr",
+            "84 Schlüssel · 1 Wochen — wilfried_r@yahoo.fr",
+            "84 Schlüssel · 1 Wochen — wilfried_r@yahoo.fr",
+            "84 Schlüssel · 1 Wochen — wilfried_r@yahoo.fr",
+            "82 Schlüssel · 1 Wochen — wilfried_r@yahoo.fr",
+            "T14-MA-B — Vorschlag 8,62 € → freigegeben 7,00 €.",
+            "T4-MA-STORNO — Vorschlag 6,98 € → freigegeben 6,98 €.",
+            "#13 — Bahnhof Landau (Pfalz)",
+            "#14 — Güterbahnhof Karlsruhe",
+            "#15 — Bahnübergang Wiesloch",
+            "#4 — Hannover-Linden, Gleis 4",
+            "#11 — Bahnübergang Wiesloch",
+            "#9 — Bahnhof Landau (Pfalz)",
+            "#10 — Güterbahnhof Karlsruhe"
+          ],
+          "brut": "Benachrichtigungen Alle als gelesen markieren ↩ Alle-gelesen zurücknehmen 🧹 Erledigte aufräumen ✕ Heute Woche Monat Alle ➜ ALS NÄCHSTES 6× TÜV ist ABGELAUFEN kritisch deklariert ZU ERLEDIGEN 19 einzeln zeigen 6× TÜV ist ABGELAUFEN kritisch deklariert ▸ 2× Neu: Urlaubsantrag 19 Tage alt · wichtig deklariert ▸ 5× Schreibrecht geändert wichtig deklariert ▸ Alle Lohn-Klärungen erledigt — 2026-09 wichtig deklariert ▸ 5× Neuer Aushang am Schwarzen Brett wichtig deklariert ▸ INFOS TÜV-Termin planen P-FZ-HAN-JS-412 · VW Crafter — TÜV läuft in weniger als 2 Monaten ab (2026-09-30). 1 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Rechnung einer Baustelle zugeordnet Rechnung RE-2026-0951 · 21040,75 € · P-KETTE-KONF2-V1-S16 — Administrator 3 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Wirtschaftlichkeit [2026] 9 Schichten geleistet, aber ohne LN/Rechnung nicht fakturierbar (2026). 13 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Vollbackup erstellt 95 Schlüssel · 8 Wochen — wilfried_r@yahoo.fr 13 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Vollbackup erstellt 95 Schlüssel · 8 Wochen — wilfried_r@yahoo.fr 13 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Vollbackup erstellt 94 Schlüssel · 8 Wochen — wilfried_r@yahoo.fr 14 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Vollb"
+        },
+        "s16_cloche_pm": {
+          "ouvert": true,
+          "titres": [
+            "Rechnung einer Baustelle zugeordnet",
+            "Rechnung einer Baustelle zugeordnet",
+            "Baustellen-Hinweis",
+            "Baustellen-Hinweis",
+            "Baustellen-Hinweis",
+            "Baustellen-Hinweis",
+            "Baustellen-Hinweis",
+            "Baustellen-Hinweis",
+            "Baustellen-Hinweis"
+          ],
+          "textes": [
+            "Rechnung RE-2026-0951 · 21040,75 € · P-KETTE-KONF2-V1-S16 — Administrator",
+            "Rechnung RE-2026-0912 · 14280,00 € · P-4101 Hanau-Nord — LN-Management",
+            "#13 — Bahnhof Landau (Pfalz)",
+            "#14 — Güterbahnhof Karlsruhe",
+            "#15 — Bahnübergang Wiesloch",
+            "#4 — Hannover-Linden, Gleis 4",
+            "#11 — Bahnübergang Wiesloch",
+            "#9 — Bahnhof Landau (Pfalz)",
+            "#10 — Güterbahnhof Karlsruhe"
+          ],
+          "brut": "Benachrichtigungen Alle als gelesen markieren ↩ Alle-gelesen zurücknehmen 🧹 Erledigte aufräumen ✕ Heute Woche Monat Alle ➜ ALS NÄCHSTES 5× Neuer Aushang am Schwarzen Brett wichtig deklariert ZU ERLEDIGEN 8 einzeln zeigen 5× Neuer Aushang am Schwarzen Brett wichtig deklariert ▸ 3× Neue Aufgabe zugewiesen wichtig deklariert ▸ INFOS Rechnung einer Baustelle zugeordnet Rechnung RE-2026-0951 · 21040,75 € · P-KETTE-KONF2-V1-S16 — Administrator 3 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Rechnung einer Baustelle zugeordnet Rechnung RE-2026-0912 · 14280,00 € · P-4101 Hanau-Nord — LN-Management 18 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Baustellen-Hinweis #13 — Bahnhof Landau (Pfalz) Öffnen ⏰ Erinnerung ⏰ 24 h Baustellen-Hinweis #14 — Güterbahnhof Karlsruhe Öffnen ⏰ Erinnerung ⏰ 24 h Baustellen-Hinweis #15 — Bahnübergang Wiesloch Öffnen ⏰ Erinnerung ⏰ 24 h Baustellen-Hinweis #4 — Hannover-Linden, Gleis 4 Öffnen ⏰ Erinnerung ⏰ 24 h Baustellen-Hinweis #11 — Bahnübergang Wiesloch Öffnen ⏰ Erinnerung ⏰ 24 h Baustellen-Hinweis #9 — Bahnhof Landau (Pfalz) Öffnen ⏰ Erinnerung ⏰ 24 h Baustellen-Hinweis #10 — Güterbahnhof Karlsruhe Öffnen ⏰ Erinnerung ⏰ 24 h"
+        },
+        "bilan_s16": {
+          "nr_choisie": {
+            "value": "RE-2026-0951",
+            "texte": "Nr. RE-2026-0951 · 21.040,75 € · DB InfraGO"
+          },
+          "soumis": {
+            "ok": true
+          },
+          "clocheChefin": {
+            "trouve": true,
+            "titre": "Rechnung einer Baustelle zugeordnet",
+            "texte": "Rechnung RE-2026-0951 · 21040,75 € · P-KETTE-KONF2-V1-S16 — Administrator",
+            "brut": "Benachrichtigungen Alle als gelesen markieren ↩ Alle-gelesen zurücknehmen 🧹 Erledigte aufräumen ✕ Heute Woche Monat Alle ➜ ALS NÄCHSTES 6× TÜV ist ABGELAUFEN kritisch deklariert ZU ERLEDIGEN 19 einzeln zeigen 6× TÜV ist ABGELAUFEN kritisch deklariert ▸ 2× Neu: Urlaubsantrag 19 Tage alt · wichtig deklariert ▸ 5× Schreibrecht geändert wichtig deklariert ▸ Alle Lohn-Klärungen erledigt — 2026-09 wichtig deklariert ▸ 5× Neuer Aushang am Schwarzen Brett wichtig deklariert ▸ INFOS TÜV-Termin planen P-FZ-HAN-JS-412 · VW Crafter — TÜV läuft in weniger als 2 Monaten ab (2026-09-30). 1 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Rechnung einer Baustelle zugeordnet Rechnung RE-2026-0951 · 21040,75 € · P-KETTE-KONF2-V1-S16 — Administrator 3 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Wirtschaftlichkeit [2026] 9 Schichten geleistet, aber ohne LN/Rechnung nicht fakturierbar (2026). 13 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Vollbackup erstellt 95 Schlüssel · 8 Wochen — wilfried_r@yahoo.fr 13 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Vollbackup erstellt 95 Schlüssel · 8 Wochen — wilfried_r@yahoo.fr 13 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Vollbackup erstellt 94 Schlüssel · 8 Wochen — wilfried_r@yahoo.fr 14 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Vollb"
+          },
+          "clochePm": {
+            "trouve": true,
+            "titre": "Rechnung einer Baustelle zugeordnet",
+            "texte": "Rechnung RE-2026-0951 · 21040,75 € · P-KETTE-KONF2-V1-S16 — Administrator",
+            "brut": "Benachrichtigungen Alle als gelesen markieren ↩ Alle-gelesen zurücknehmen 🧹 Erledigte aufräumen ✕ Heute Woche Monat Alle ➜ ALS NÄCHSTES 5× Neuer Aushang am Schwarzen Brett wichtig deklariert ZU ERLEDIGEN 8 einzeln zeigen 5× Neuer Aushang am Schwarzen Brett wichtig deklariert ▸ 3× Neue Aufgabe zugewiesen wichtig deklariert ▸ INFOS Rechnung einer Baustelle zugeordnet Rechnung RE-2026-0951 · 21040,75 € · P-KETTE-KONF2-V1-S16 — Administrator 3 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Rechnung einer Baustelle zugeordnet Rechnung RE-2026-0912 · 14280,00 € · P-4101 Hanau-Nord — LN-Management 18 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Baustellen-Hinweis #13 — Bahnhof Landau (Pfalz) Öffnen ⏰ Erinnerung ⏰ 24 h Baustellen-Hinweis #14 — Güterbahnhof Karlsruhe Öffnen ⏰ Erinnerung ⏰ 24 h Baustellen-Hinweis #15 — Bahnübergang Wiesloch Öffnen ⏰ Erinnerung ⏰ 24 h Baustellen-Hinweis #4 — Hannover-Linden, Gleis 4 Öffnen ⏰ Erinnerung ⏰ 24 h Baustellen-Hinweis #11 — Bahnübergang Wiesloch Öffnen ⏰ Erinnerung ⏰ 24 h Baustellen-Hinweis #9 — Bahnhof Landau (Pfalz) Öffnen ⏰ Erinnerung ⏰ 24 h Baustellen-Hinweis #10 — Güterbahnhof Karlsruhe Öffnen ⏰ Erinnerung ⏰ 24 h"
+          },
+          "l0_verdict": "VERT"
+        },
+        "s18_nb_avant": 500,
+        "s18_clic_richtigstellen": {
+          "ok": true,
+          "cible_trouvee": true,
+          "total": 142
+        },
+        "s18_rempli_A": {
+          "champF": true,
+          "champR": true
+        },
+        "s18_nb_apres1": 500,
+        "s18_toast_vu": true,
+        "s18_cloche_master": {
+          "ouvert": true,
+          "titres": [
+            "Verlauf-Eintrag richtiggestellt",
+            "Schichttausch-Antrag entfallen",
+            "Verlauf-Eintrag richtiggestellt",
+            "Verlauf-Eintrag richtiggestellt",
+            "Verlauf-Eintrag richtiggestellt",
+            "Belegung ohne Mitarbeiter-Konto",
+            "TÜV-Termin planen",
+            "TÜV-Termin planen",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Verlauf-Eintrag richtiggestellt",
+            "Dokument endgültig gelöscht",
+            "Noch aktuell? ohne Bett · P-TEST51-TEILBELEGT",
+            "Verlauf-Eintrag richtiggestellt",
+            "Verlauf-Eintrag richtiggestellt",
+            "Verlauf-Eintrag richtiggestellt",
+            "Verlauf-Eintrag richtiggestellt",
+            "Verlauf-Eintrag richtiggestellt",
+            "Rechnung einer Baustelle zugeordnet",
+            "Rechnung einer Baustelle zugeordnet",
+            "AU eingegangen",
+            "Fall verworfen — P-KETTE-S55-NOWAK",
+            "Fall verworfen — P-KETTE-S55-NOWAK",
+            "Fall verworfen — P-KETTE-S55-NOWAK",
+            "Fall verworfen — P-KETTE-S55-NOWAK",
+            "Fall verworfen — P-KETTE-S55-NOWAK",
+            "Fall verworfen — P-KETTE-S55-NOWAK",
+            "Fall verworfen — P-KETTE-S55-NOWAK",
+            "Wirtschaftlichkeit",
+            "Wirtschaftlichkeit",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Vollbackup erstellt",
+            "Vollbackup erstellt",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Vollbackup erstellt",
+            "Vollbackup erstellt",
+            "Verlauf-Eintrag richtiggestellt",
+            "Verlauf-Eintrag richtiggestellt",
+            "Foto aus einem anderen Postfach",
+            "Baustellen-Postfach — Foto hinzugefügt",
+            "Baustellen-Postfach — Foto hinzugefügt",
+            "Verlauf-Eintrag richtiggestellt",
+            "Vollbackup erstellt",
+            "Vollbackup erstellt",
+            "Vollbackup erstellt",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Rechnung einer Baustelle zugeordnet",
+            "Rechnung einer Baustelle zugeordnet",
+            "Wirtschaftlichkeit: P-R01-AUSFALLTEST",
+            "Wirtschaftlichkeit: P-R01-AUSFALLTEST",
+            "Vollbackup erstellt",
+            "Vollbackup erstellt",
+            "Vollbackup erstellt",
+            "Vollbackup erstellt",
+            "Baustellen-Postfach — Foto hinzugefügt",
+            "Baustellen-Postfach — Foto hinzugefügt",
+            "Vollbackup erstellt",
+            "Fahrzeug übernommen",
+            "Fahrzeug zurückgegeben",
+            "Fahrzeug übernommen",
+            "Fahrzeug übernommen",
+            "Fahrzeug übernommen",
+            "Fahrzeug übernommen",
+            "Fahrzeug übernommen",
+            "Fahrzeug übernommen",
+            "Fahrzeug zurückgegeben",
+            "Fahrzeug übernommen",
+            "Fahrzeug zurückgegeben",
+            "Fahrzeug übernommen",
+            "Fahrzeug zurückgegeben",
+            "Fahrzeug übernommen",
+            "Fahrzeug zurückgegeben",
+            "Fahrzeug übernommen",
+            "Antwort der Einsatzleitung — P-R01-TEILZEIT80",
+            "Antwort der Einsatzleitung — P-R01-VOLLZEIT",
+            "Antwort der Einsatzleitung — P-R01-VOLLZEIT",
+            "Material-Übergabe bestätigt",
+            "Kraftstoff-Freigabe: 7,00 €",
+            "Kraftstoff-Freigabe: 7,00 €",
+            "Kraftstoff-Freigabe: 7,00 €",
+            "Lohnabzug bestätigt",
+            "Antwort der Einsatzleitung — T4-MA-STORNO",
+            "T14-MA-B: bestätigt",
+            "T4-MA-STORNO: bestätigt",
+            "T4-MA-STORNO: bestätigt",
+            "T14-MA-B: bestätigt",
+            "T4-MA-STORNO: bestätigt",
+            "Kraftstoff-Freigabe: 6,98 €",
+            "Kraftstoff-Freigabe: 6,98 €",
+            "Kraftstoff-Freigabe: 6,98 €",
+            "Antwort der Einsatzleitung — T4-MA-STORNO",
+            "T4-MA-STORNO: bestätigt",
+            "T4-MA-STORNO: bestätigt",
+            "T4-MA-STORNO: bestätigt",
+            "Baustellen-Hinweis",
+            "Baustellen-Hinweis",
+            "Baustellen-Hinweis",
+            "Baustellen-Hinweis",
+            "Baustellen-Hinweis",
+            "Baustellen-Hinweis",
+            "Baustellen-Hinweis"
+          ],
+          "textes": [
+            "mitarbeiter_geaendert · p-rolle-mitarbeiter@josan-test.invalid → P-KETTE-KONF2-V1-S18-WERT-A · KONF2 voie1 — confirmation S18, motif A · (wilfried_r@yahoo.fr)",
+            "P-R01-VOLLZEIT · Kundenabsage Fwd — Nachmessung S29 (fin de cascade, konf2 voie5)",
+            "rechnung_zeitraum_zugeordnet · wilfried_r@yahoo.fr → P-KETTE-KONF2-V1-S18-WERT-A · KONF2 voie1 — confirmation S18, motif A · (wilfried_r@yahoo.fr)",
+            "rechnung_zeitraum_zugeordnet · wilfried_r@yahoo.fr → P-KETTE-KONF2-V1-S18-WERT-A · KONF2 voie1 — confirmation S18, motif A · (wilfried_r@yahoo.fr)",
+            "mitarbeiter_geaendert · P-KETTE-S21-NEU-V2-211627 → P-KETTE-KONF2-V1-S18-WERT-A · KONF2 voie1 — confirmation S18, motif A · (wilfried_r@yahoo.fr)",
+            "P-KETTE-V3K2-DBL: P-UK-HAUS-LINDEN · Lindenweg 7, 31135 Hildesheim — 2026-09-21 → 2026-09-27. Diese Person wurde NICHT benachrichtigt.",
+            "P-FZ-HAN-JS-412 · VW Crafter — TÜV läuft in weniger als 2 Monaten ab (2026-09-30).",
+            "P-FZ-HAN-JS-412 · VW Crafter — TÜV läuft in weniger als 2 Monaten ab (2026-09-30).",
+            "P-KETTE-V3K2-DBL: P-UK-HAUS-LINDEN · Lindenweg 7, 31135 Hildesheim — 2026-09-21 → 2026-09-27. Diese Person wurde NICHT benachrichtigt.",
+            "rechnung_zeitraum_zugeordnet · wilfried_r@yahoo.fr → P-KETTE-KONF2-V1-S18-WERT-A · KONF2 voie1 — confirmation S18, motif A · (wilfried_r@yahoo.fr)",
+            "P-KETTE-S39-KONF2-V3 purge reelle voie3 suivi2",
+            "T14-MA-B · 2026-08-01 → 2026-12-31 — P-TEST51-TEILBELEGT · Marktplatz 1, 67059 Ludwigshafen. Seit 168 h nicht mehr nachgefragt (fällig seit 2026-08-08).",
+            "dokumenttyp_warnstufen_geaendert · 60, 30, 7 Tage → P-KETTE-KONF2-V1-S18-WERT-A · KONF2 voie1 — confirmation S18, motif A · (wilfried_r@yahoo.fr)",
+            "dokumenttyp_warnstufen_geaendert · 60, 30, 7 Tage → P-KETTE-KONF2-V1-S18-WERT-A · KONF2 voie1 — confirmation S18, motif A · (wilfried_r@yahoo.fr)",
+            "rechnung_zeitraum_zugeordnet · wilfried_r@yahoo.fr → P-KETTE-KONF2-V1-S18-WERT-A · KONF2 voie1 — confirmation S18, motif A · (wilfried_r@yahoo.fr)",
+            "rechnung_zeitraum_zugeordnet · wilfried_r@yahoo.fr → P-KETTE-KONF2-V1-S18-WERT-A · KONF2 voie1 — confirmation S18, motif A · (wilfried_r@yahoo.fr)",
+            "notification_geaendert · Rechnung einer Baustelle zugeordnet → P-KETTE-KONF2-V1-S18-WERT-A · KONF2 voie1 — confirmation S18, motif A · (wilfried_r@yahoo.fr)",
+            "Rechnung RE-2026-0951 · 21040,75 € · P-KETTE-KONF2-V1-S16 — Administrator",
+            "Rechnung RE-2026-0951 · 21040,75 € · P-KETTE-KONF2-V1-S16 — Administrator",
+            "P-KETTE-S89-ZEUGE · 05.09.26",
+            "Testabbau — nettoyage avant relance (passage de confirmation 05.09)",
+            "Testabbau — nettoyage avant relance (passage de confirmation 05.09)",
+            "Testabbau — nettoyage avant relance (passage de confirmation 05.09)",
+            "Testabbau — nettoyage avant relance (passage de confirmation 05.09)",
+            "Testabbau — nettoyage avant relance (passage de confirmation 05.09)",
+            "Testabbau — nettoyage avant relance (passage de confirmation 05.09)",
+            "Testabbau — nettoyage avant relance (passage de confirmation 05.09)",
+            "[2026] 9 Schichten geleistet, aber ohne LN/Rechnung nicht fakturierbar (2026).",
+            "[2026] 9 Schichten geleistet, aber ohne LN/Rechnung nicht fakturierbar (2026).",
+            "Ionuț Dumitru: P-UK-HAUS-LINDEN · Lindenweg 7, 31135 Hildesheim — 2026-09-07 → 2026-09-18. Diese Person wurde NICHT benachrichtigt.",
+            "Ionuț Dumitru: P-UK-HAUS-LINDEN · Lindenweg 7, 31135 Hildesheim — 2026-09-07 → 2026-09-18. Diese Person wurde NICHT benachrichtigt.",
+            "Ionuț Dumitru: P-UK-HAUS-LINDEN · Lindenweg 7, 31135 Hildesheim — 2026-09-07 → 2026-09-18. Diese Person wurde NICHT benachrichtigt.",
+            "Emre Yılmaz: P-UK-HAUS-LINDEN · Lindenweg 7, 31135 Hildesheim — 2026-09-07 → 2026-09-18. Diese Person wurde NICHT benachrichtigt.",
+            "Emre Yılmaz: P-UK-HAUS-LINDEN · Lindenweg 7, 31135 Hildesheim — 2026-09-07 → 2026-09-18. Diese Person wurde NICHT benachrichtigt.",
+            "Emre Yılmaz: P-UK-HAUS-LINDEN · Lindenweg 7, 31135 Hildesheim — 2026-09-07 → 2026-09-18. Diese Person wurde NICHT benachrichtigt.",
+            "Tomasz Kowalski: P-UK-HAUS-LINDEN · Lindenweg 7, 31135 Hildesheim — 2026-09-07 → 2026-09-18. Diese Person wurde NICHT benachrichtigt.",
+            "Tomasz Kowalski: P-UK-HAUS-LINDEN · Lindenweg 7, 31135 Hildesheim — 2026-09-07 → 2026-09-18. Diese Person wurde NICHT benachrichtigt.",
+            "Tomasz Kowalski: P-UK-HAUS-LINDEN · Lindenweg 7, 31135 Hildesheim — 2026-09-07 → 2026-09-18. Diese Person wurde NICHT benachrichtigt.",
+            "Emre Yılmaz: P-UK-HAUS-LINDEN · Lindenweg 7, 31135 Hildesheim — 2026-09-07 → 2026-09-18. Diese Person wurde NICHT benachrichtigt.",
+            "Emre Yılmaz: P-UK-HAUS-LINDEN · Lindenweg 7, 31135 Hildesheim — 2026-09-07 → 2026-09-18. Diese Person wurde NICHT benachrichtigt.",
+            "Emre Yılmaz: P-UK-HAUS-LINDEN · Lindenweg 7, 31135 Hildesheim — 2026-09-07 → 2026-09-18. Diese Person wurde NICHT benachrichtigt.",
+            "Tomasz Kowalski: P-UK-HAUS-LINDEN · Lindenweg 7, 31135 Hildesheim — 2026-09-07 → 2026-09-18. Diese Person wurde NICHT benachrichtigt.",
+            "Tomasz Kowalski: P-UK-HAUS-LINDEN · Lindenweg 7, 31135 Hildesheim — 2026-09-07 → 2026-09-18. Diese Person wurde NICHT benachrichtigt.",
+            "Tomasz Kowalski: P-UK-HAUS-LINDEN · Lindenweg 7, 31135 Hildesheim — 2026-09-07 → 2026-09-18. Diese Person wurde NICHT benachrichtigt.",
+            "95 Schlüssel · 8 Wochen — wilfried_r@yahoo.fr",
+            "95 Schlüssel · 8 Wochen — wilfried_r@yahoo.fr",
+            "P-KETTE-S98-CONFIRM-A: P-UK-HAUS-ROSSDORF · Rossdorf, Am Bahndamm 3 (semis terrain S98) — 2026-09-01 → 2026-09-10. Diese Person wurde NICHT benachrichtigt.",
+            "P-KETTE-S98-CONFIRM-A: P-UK-HAUS-ROSSDORF · Rossdorf, Am Bahndamm 3 (semis terrain S98) — 2026-09-01 → 2026-09-10. Diese Person wurde NICHT benachrichtigt.",
+            "P-KETTE-S98-CONFIRM-A: P-UK-HAUS-ROSSDORF · Rossdorf, Am Bahndamm 3 (semis terrain S98) — 2026-09-01 → 2026-09-10. Diese Person wurde NICHT benachrichtigt.",
+            "P-KETTE-S98-CONFIRM-A: P-UK-HAUS-ROSSDORF · Rossdorf, Am Bahndamm 3 (semis terrain S98) — 2026-09-01 → 2026-09-10. Diese Person wurde NICHT benachrichtigt.",
+            "94 Schlüssel · 8 Wochen — wilfried_r@yahoo.fr",
+            "94 Schlüssel · 8 Wochen — wilfried_r@yahoo.fr",
+            "notification_gesendet · Baustellen-Postfach — Foto hinzugefügt → P-KETTE-S18-CONFIRM (valeur de test) · MESURE S18 confirmation (voie2) — verification du second champ « Was ist richtig? », aucune donnee reelle touchee. · (wilfried_r@yahoo.fr)",
+            "notification_gesendet · Baustellen-Postfach — Foto hinzugefügt → P-KETTE-S18-CONFIRM (valeur de test) · MESURE S18 confirmation (voie2) — verification du second champ « Was ist richtig? », aucune donnee reelle touchee. · (wilfried_r@yahoo.fr)",
+            "Baustelle 03.08-09.08.26 · 2 · s56-foto-test.png · Einsatzleitung",
+            "Baustelle 31.08-06.09.26 · 19 · s56-foto-test.png · Einsatzleitung",
+            "Baustelle 31.08-06.09.26 · 19 · s56-foto-test.png · Einsatzleitung",
+            "backup_wiederherstellung_abgelehnt · wilfried_r@yahoo.fr → P-KETTE-S18-CONFIRM (valeur de test) · MESURE S18 confirmation (voie2) — verification du second champ « Was ist richtig? », aucune donnee reelle touchee. · (wilfried_r@yahoo.fr)",
+            "92 Schlüssel · 8 Wochen — wilfried_r@yahoo.fr",
+            "92 Schlüssel · 8 Wochen — wilfried_r@yahoo.fr",
+            "92 Schlüssel · 8 Wochen — wilfried_r@yahoo.fr",
+            "P-KETTE-S54-5: P-UK-HAUS-LINDEN · Lindenweg 7, 31135 Hildesheim — 2026-09-14 → 2026-09-30. Diese Person wurde NICHT benachrichtigt.",
+            "P-KETTE-S54-5: P-UK-HAUS-LINDEN · Lindenweg 7, 31135 Hildesheim — 2026-09-14 → 2026-09-30. Diese Person wurde NICHT benachrichtigt.",
+            "P-KETTE-S54-5: P-UK-HAUS-LINDEN · Lindenweg 7, 31135 Hildesheim — 2026-09-14 → 2026-09-30. Diese Person wurde NICHT benachrichtigt.",
+            "P-KETTE-S54-2: P-UK-HAUS-ROSEN · Rosenstraße 21, 31139 Hildesheim — 2026-09-14 → 2026-09-18. Diese Person wurde NICHT benachrichtigt.",
+            "P-KETTE-S54-2: P-UK-HAUS-ROSEN · Rosenstraße 21, 31139 Hildesheim — 2026-09-14 → 2026-09-18. Diese Person wurde NICHT benachrichtigt.",
+            "P-KETTE-S54-2: P-UK-HAUS-ROSEN · Rosenstraße 21, 31139 Hildesheim — 2026-09-14 → 2026-09-18. Diese Person wurde NICHT benachrichtigt.",
+            "P-KETTE-S54-1: P-UK-HAUS-ROSEN · Rosenstraße 21, 31139 Hildesheim — 2026-09-14 → 2026-09-18. Diese Person wurde NICHT benachrichtigt.",
+            "P-KETTE-S54-1: P-UK-HAUS-ROSEN · Rosenstraße 21, 31139 Hildesheim — 2026-09-14 → 2026-09-18. Diese Person wurde NICHT benachrichtigt.",
+            "P-KETTE-S54-1: P-UK-HAUS-ROSEN · Rosenstraße 21, 31139 Hildesheim — 2026-09-14 → 2026-09-18. Diese Person wurde NICHT benachrichtigt.",
+            "P-KETTE-S54-3: P-UK-HAUS-LINDEN · Lindenweg 7, 31135 Hildesheim — 2026-09-14 → 2026-09-30. Diese Person wurde NICHT benachrichtigt.",
+            "P-KETTE-S54-3: P-UK-HAUS-LINDEN · Lindenweg 7, 31135 Hildesheim — 2026-09-14 → 2026-09-30. Diese Person wurde NICHT benachrichtigt.",
+            "P-KETTE-S54-3: P-UK-HAUS-LINDEN · Lindenweg 7, 31135 Hildesheim — 2026-09-14 → 2026-09-30. Diese Person wurde NICHT benachrichtigt.",
+            "P-KETTE-S54-2: P-UK-HAUS-LINDEN · Lindenweg 7, 31135 Hildesheim — 2026-09-14 → 2026-09-30. Diese Person wurde NICHT benachrichtigt.",
+            "P-KETTE-S54-2: P-UK-HAUS-LINDEN · Lindenweg 7, 31135 Hildesheim — 2026-09-14 → 2026-09-30. Diese Person wurde NICHT benachrichtigt.",
+            "P-KETTE-S54-2: P-UK-HAUS-LINDEN · Lindenweg 7, 31135 Hildesheim — 2026-09-14 → 2026-09-30. Diese Person wurde NICHT benachrichtigt.",
+            "P-KETTE-S54-1: P-UK-HAUS-LINDEN · Lindenweg 7, 31135 Hildesheim — 2026-09-14 → 2026-09-30. Diese Person wurde NICHT benachrichtigt.",
+            "P-KETTE-S54-1: P-UK-HAUS-LINDEN · Lindenweg 7, 31135 Hildesheim — 2026-09-14 → 2026-09-30. Diese Person wurde NICHT benachrichtigt.",
+            "P-KETTE-S54-1: P-UK-HAUS-LINDEN · Lindenweg 7, 31135 Hildesheim — 2026-09-14 → 2026-09-30. Diese Person wurde NICHT benachrichtigt.",
+            "Rechnung RE-2026-0912 · 14280,00 € · P-4101 Hanau-Nord — LN-Management",
+            "Rechnung RE-2026-0912 · 14280,00 € · P-4101 Hanau-Nord — LN-Management",
+            "[2026] P-R01-AUSFALLTEST: Datenqualität 65 % — keine Erlöse erfasst — LN/Rechnung fehlt, 1 Schichten nicht bestätigt — Lohn vorläufig.",
+            "[2026] P-R01-AUSFALLTEST: Datenqualität 65 % — keine Erlöse erfasst — LN/Rechnung fehlt, 1 Schichten nicht bestätigt — Lohn vorläufig.",
+            "91 Schlüssel · 8 Wochen — wilfried_r@yahoo.fr",
+            "84 Schlüssel · 1 Wochen — wilfried_r@yahoo.fr",
+            "84 Schlüssel · 1 Wochen — wilfried_r@yahoo.fr",
+            "84 Schlüssel · 1 Wochen — wilfried_r@yahoo.fr",
+            "Baustelle 07.09-13.09.26 · 6 · s56-foto-test.png · Einsatzleitung",
+            "Baustelle 07.09-13.09.26 · 6 · s56-foto-test.png · Einsatzleitung",
+            "82 Schlüssel · 1 Wochen — wilfried_r@yahoo.fr",
+            "P-R12-PROTORPHAN · P-R01-VOLLZEIT · 12000 km · Tank voll",
+            "P-R12-PROTOKOLL · P-R01-VOLLZEIT · 12400 km · Tank voll",
+            "P-R12-PROTOKOLL · P-R01-VOLLZEIT · 12345 km · Tank voll",
+            "P-R12-A6-DOUBLEPROT · P-R01-VOLLZEIT · 8000 km · Tank voll",
+            "P-R12-A6-DOUBLEPROT · P-R01-VOLLZEIT · 8000 km · Tank voll",
+            "P-R12-PROTORPHAN · P-R01-VOLLZEIT · 12000 km · Tank voll",
+            "DA-AB 1070 · P-R01-VOLLZEIT · 12000 km · Tank voll",
+            "DA-AB 1070 · P-R01-VOLLZEIT · 12000 km · Tank voll",
+            "P-R12-PROTOKOLL · P-R01-VOLLZEIT · 50050 km · Tank voll",
+            "P-R12-PROTOKOLL · P-R01-VOLLZEIT · 50000 km · Tank voll",
+            "P-R12-PROTOKOLL · P-R01-VOLLZEIT · 50050 km · Tank voll",
+            "P-R12-PROTOKOLL · P-R01-VOLLZEIT · 50000 km · Tank voll",
+            "P-R12-PROTOKOLL · P-R01-VOLLZEIT · 12400 km · Tank voll",
+            "P-R12-PROTOKOLL · P-R01-VOLLZEIT · 12345 km · Tank voll",
+            "P-R12-PROTOKOLL · P-R01-VOLLZEIT · 12399 km · Tank voll",
+            "P-R12-PROTOKOLL · P-R01-VOLLZEIT · 12345 km · Tank voll",
+            "Ja, rien perdu — carte relue identique après F5, prise en compte par l'Einsatzleitung.",
+            "Ja, bestätigt — Mann war einsatzbereit vor Ort, Einsatz konnte nicht stattfinden. Ausfall korrekt.",
+            "Ja, bestätigt — Mann war einsatzbereit vor Ort, Einsatz konnte nicht stattfinden. Ausfall korrekt.",
+            "T4-MA-STORNO: P-TEST40-Kegel · 2 · T12-A · Zustand: einsatzbereit.",
+            "T14-MA-B — Vorschlag 8,62 € → freigegeben 7,00 €.",
+            "T14-MA-B — Vorschlag 8,62 € → freigegeben 7,00 €.",
+            "T14-MA-B — Vorschlag 8,62 € → freigegeben 7,00 €.",
+            "T4-MA-STORNO: 6,98 € abgezogen — Konto auf 0.",
+            "P-TEST51 — Antwort der Einsatzleitung: Der Mann war am 2026-08-23 vor Ort, der Nachweis wurde nur nicht hochgeladen. Die 4:00 h sind zu bezahlen.",
+            "P-TEST48-ZUSCHLAG · 17.08-23.08.26 — T14-MA-B hat bestätigt.",
+            "Ganze Woche · 17.08-23.08.26 · 17.08-23.08.26 — T4-MA-STORNO hat bestätigt.",
+            "Ganze Woche · 28.12-03.01.27 · 28.12-03.01.27 — T4-MA-STORNO hat bestätigt.",
+            "Ganze Woche · 17.08-23.08.26 · 17.08-23.08.26 — T14-MA-B hat bestätigt.",
+            "P-TEST17-STORNO · 17.08-23.08.26 — T4-MA-STORNO hat bestätigt.",
+            "T4-MA-STORNO — Vorschlag 6,98 € → freigegeben 6,98 €.",
+            "T4-MA-STORNO — Vorschlag 6,98 € → freigegeben 6,98 €.",
+            "T4-MA-STORNO — Vorschlag 6,98 € → freigegeben 6,98 €.",
+            "Ja, anwesend — 7,5 h geleistet. Bestätigung wurde vergessen.",
+            "Ganze Woche · 15.02-21.02.27 · 15.02-21.02.27 — T4-MA-STORNO hat bestätigt.",
+            "T10-BAU-CONFIRM · 10.08-16.08.26 — T4-MA-STORNO hat bestätigt.",
+            "T8-BAU-KASKADE · 10.08-16.08.26 — T4-MA-STORNO hat bestätigt.",
+            "#13 — Bahnhof Landau (Pfalz)",
+            "#14 — Güterbahnhof Karlsruhe",
+            "#15 — Bahnübergang Wiesloch",
+            "#4 — Hannover-Linden, Gleis 4",
+            "#11 — Bahnübergang Wiesloch",
+            "#9 — Bahnhof Landau (Pfalz)",
+            "#10 — Güterbahnhof Karlsruhe"
+          ],
+          "brut": "Benachrichtigungen Alle als gelesen markieren ↩ Alle-gelesen zurücknehmen 🧹 Erledigte aufräumen ✕ Heute Woche Monat Alle ➜ ALS NÄCHSTES LN 2× abgelehnt — Eskalation 19 Tage alt · kritisch deklariert ZU ERLEDIGEN 230 einzeln zeigen LN 2× abgelehnt — Eskalation 19 Tage alt · kritisch deklariert ▸ 12× Schreibrecht erhalten kritisch deklariert ▸ 12× TÜV ist ABGELAUFEN kritisch deklariert ▸ 40× Dokument läuft ab 22 Tage alt · wichtig deklariert ▸ 15× Alle Lohn-Klärungen erledigt — 2026-09 22 Tage alt · wichtig deklariert ▸ 5× Neue Kraftstoff-Anfrage 22 Tage alt · wichtig deklariert ▸ 24× Neu: Urlaubsantrag 19 Tage alt · wichtig deklariert ▸ 3× Lohnabzug prüfen: 6,98 € 19 Tage alt · wichtig deklariert ▸ Abwesenheit kollidiert mit Zuweisung 19 Tage alt · wichtig deklariert ▸ 2× Krank im genehmigten Urlaub — Urlaubskonto prüfen 19 Tage alt · wichtig deklariert ▸ 2× Leistungsnachweis eingereicht 19 Tage alt · wichtig deklariert ▸ 3× Material-Übergabe abgelehnt 16 Tage alt · wichtig deklariert ▸ 14× Miete Überfällig: P-KETTE-V3K2-HAUS wichtig deklariert ▸ 2× Bett frei — Mitarbeiter entfernt wichtig deklariert ▸ 6× Neue Aufgabe zugewiesen wichtig deklariert ▸ 3× Vorschuss genehmigt — vom Loh"
+        },
+        "s18_cloche_einsatzleiter": {
+          "ouvert": true,
+          "titres": [
+            "Schichttausch-Antrag entfallen",
+            "Fall verworfen — P-KETTE-S55-NOWAK",
+            "Fall verworfen — P-KETTE-S55-NOWAK",
+            "Fall verworfen — P-KETTE-S55-NOWAK",
+            "Fall verworfen — P-KETTE-S55-NOWAK",
+            "Fall verworfen — P-KETTE-S55-NOWAK",
+            "Fall verworfen — P-KETTE-S55-NOWAK",
+            "Fall verworfen — P-KETTE-S55-NOWAK",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Verlauf-Eintrag richtiggestellt",
+            "Foto aus einem anderen Postfach",
+            "Baustellen-Postfach — Foto hinzugefügt",
+            "Baustellen-Postfach — Foto hinzugefügt",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Belegung ohne Mitarbeiter-Konto",
+            "Baustellen-Postfach — Foto hinzugefügt",
+            "Baustellen-Postfach — Foto hinzugefügt",
+            "T14-MA-B: bestätigt",
+            "T4-MA-STORNO: bestätigt",
+            "T4-MA-STORNO: bestätigt",
+            "T14-MA-B: bestätigt",
+            "T4-MA-STORNO: bestätigt",
+            "T4-MA-STORNO: bestätigt",
+            "T4-MA-STORNO: bestätigt",
+            "T4-MA-STORNO: bestätigt",
+            "Baustellen-Hinweis",
+            "Baustellen-Hinweis",
+            "Baustellen-Hinweis",
+            "Baustellen-Hinweis",
+            "Baustellen-Hinweis",
+            "Baustellen-Hinweis",
+            "Baustellen-Hinweis"
+          ],
+          "textes": [
+            "P-R01-VOLLZEIT · Kundenabsage Fwd — Nachmessung S29 (fin de cascade, konf2 voie5)",
+            "Testabbau — nettoyage avant relance (passage de confirmation 05.09)",
+            "Testabbau — nettoyage avant relance (passage de confirmation 05.09)",
+            "Testabbau — nettoyage avant relance (passage de confirmation 05.09)",
+            "Testabbau — nettoyage avant relance (passage de confirmation 05.09)",
+            "Testabbau — nettoyage avant relance (passage de confirmation 05.09)",
+            "Testabbau — nettoyage avant relance (passage de confirmation 05.09)",
+            "Testabbau — nettoyage avant relance (passage de confirmation 05.09)",
+            "Ionuț Dumitru: P-UK-HAUS-LINDEN · Lindenweg 7, 31135 Hildesheim — 2026-09-07 → 2026-09-18. Diese Person wurde NICHT benachrichtigt.",
+            "Emre Yılmaz: P-UK-HAUS-LINDEN · Lindenweg 7, 31135 Hildesheim — 2026-09-07 → 2026-09-18. Diese Person wurde NICHT benachrichtigt.",
+            "Tomasz Kowalski: P-UK-HAUS-LINDEN · Lindenweg 7, 31135 Hildesheim — 2026-09-07 → 2026-09-18. Diese Person wurde NICHT benachrichtigt.",
+            "Emre Yılmaz: P-UK-HAUS-LINDEN · Lindenweg 7, 31135 Hildesheim — 2026-09-07 → 2026-09-18. Diese Person wurde NICHT benachrichtigt.",
+            "Tomasz Kowalski: P-UK-HAUS-LINDEN · Lindenweg 7, 31135 Hildesheim — 2026-09-07 → 2026-09-18. Diese Person wurde NICHT benachrichtigt.",
+            "P-KETTE-S98-CONFIRM-A: P-UK-HAUS-ROSSDORF · Rossdorf, Am Bahndamm 3 (semis terrain S98) — 2026-09-01 → 2026-09-10. Diese Person wurde NICHT benachrichtigt.",
+            "notification_gesendet · Baustellen-Postfach — Foto hinzugefügt → P-KETTE-S18-CONFIRM (valeur de test) · MESURE S18 confirmation (voie2) — verification du second champ « Was ist richtig? », aucune donnee reelle touchee. · (wilfried_r@yahoo.fr)",
+            "Baustelle 03.08-09.08.26 · 2 · s56-foto-test.png · Einsatzleitung",
+            "Baustelle 31.08-06.09.26 · 19 · s56-foto-test.png · Einsatzleitung",
+            "Baustelle 31.08-06.09.26 · 19 · s56-foto-test.png · Einsatzleitung",
+            "P-KETTE-S54-5: P-UK-HAUS-LINDEN · Lindenweg 7, 31135 Hildesheim — 2026-09-14 → 2026-09-30. Diese Person wurde NICHT benachrichtigt.",
+            "P-KETTE-S54-2: P-UK-HAUS-ROSEN · Rosenstraße 21, 31139 Hildesheim — 2026-09-14 → 2026-09-18. Diese Person wurde NICHT benachrichtigt.",
+            "P-KETTE-S54-1: P-UK-HAUS-ROSEN · Rosenstraße 21, 31139 Hildesheim — 2026-09-14 → 2026-09-18. Diese Person wurde NICHT benachrichtigt.",
+            "P-KETTE-S54-3: P-UK-HAUS-LINDEN · Lindenweg 7, 31135 Hildesheim — 2026-09-14 → 2026-09-30. Diese Person wurde NICHT benachrichtigt.",
+            "P-KETTE-S54-2: P-UK-HAUS-LINDEN · Lindenweg 7, 31135 Hildesheim — 2026-09-14 → 2026-09-30. Diese Person wurde NICHT benachrichtigt.",
+            "P-KETTE-S54-1: P-UK-HAUS-LINDEN · Lindenweg 7, 31135 Hildesheim — 2026-09-14 → 2026-09-30. Diese Person wurde NICHT benachrichtigt.",
+            "Baustelle 07.09-13.09.26 · 6 · s56-foto-test.png · Einsatzleitung",
+            "Baustelle 07.09-13.09.26 · 6 · s56-foto-test.png · Einsatzleitung",
+            "P-TEST48-ZUSCHLAG · 17.08-23.08.26 — T14-MA-B hat bestätigt.",
+            "Ganze Woche · 17.08-23.08.26 · 17.08-23.08.26 — T4-MA-STORNO hat bestätigt.",
+            "Ganze Woche · 28.12-03.01.27 · 28.12-03.01.27 — T4-MA-STORNO hat bestätigt.",
+            "Ganze Woche · 17.08-23.08.26 · 17.08-23.08.26 — T14-MA-B hat bestätigt.",
+            "P-TEST17-STORNO · 17.08-23.08.26 — T4-MA-STORNO hat bestätigt.",
+            "Ganze Woche · 15.02-21.02.27 · 15.02-21.02.27 — T4-MA-STORNO hat bestätigt.",
+            "T10-BAU-CONFIRM · 10.08-16.08.26 — T4-MA-STORNO hat bestätigt.",
+            "T8-BAU-KASKADE · 10.08-16.08.26 — T4-MA-STORNO hat bestätigt.",
+            "#13 — Bahnhof Landau (Pfalz)",
+            "#14 — Güterbahnhof Karlsruhe",
+            "#15 — Bahnübergang Wiesloch",
+            "#4 — Hannover-Linden, Gleis 4",
+            "#11 — Bahnübergang Wiesloch",
+            "#9 — Bahnhof Landau (Pfalz)",
+            "#10 — Güterbahnhof Karlsruhe"
+          ],
+          "brut": "Benachrichtigungen Alle als gelesen markieren ↩ Alle-gelesen zurücknehmen 🧹 Erledigte aufräumen ✕ Heute Woche Monat Alle ➜ ALS NÄCHSTES 14× K-2026-09-012 · Lohn-Klärung: P-KETTE-S55-NOWAK 22 Tage alt · wichtig deklariert ZU ERLEDIGEN 20 einzeln zeigen 14× K-2026-09-012 · Lohn-Klärung: P-KETTE-S55-NOWAK 22 Tage alt · wichtig deklariert ▸ Abwesenheit kollidiert mit Zuweisung 19 Tage alt · wichtig deklariert ▸ 5× Neuer Aushang am Schwarzen Brett wichtig deklariert ▸ INFOS Schichttausch-Antrag entfallen P-R01-VOLLZEIT · Kundenabsage Fwd — Nachmessung S29 (fin de cascade, konf2 voie5) 2 Min. Öffnen ⏰ Erinnerung ⏰ 24 h Fall verworfen — P-KETTE-S55-NOWAK Testabbau — nettoyage avant relance (passage de confirmation 05.09) 13 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Fall verworfen — P-KETTE-S55-NOWAK Testabbau — nettoyage avant relance (passage de confirmation 05.09) 13 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Fall verworfen — P-KETTE-S55-NOWAK Testabbau — nettoyage avant relance (passage de confirmation 05.09) 13 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Fall verworfen — P-KETTE-S55-NOWAK Testabbau — nettoyage avant relance (passage de confirmation 05.09) 13 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Fall verworfen — P-KETTE-S"
+        },
+        "s18_dbl_kasten_cree": {
+          "ok": true,
+          "deja_la": true,
+          "temoin_assigne": null
+        },
+        "s18_dbl_ligne_addp": false,
+        "s18_dbl_statut_pose": {
+          "ok": false,
+          "motif": "select.k2-in.st-sel introuvable"
+        },
+        "s18_cible_dbl_kasten": {
+          "creeDbl": {
+            "ok": true,
+            "deja_la": true,
+            "temoin_assigne": null
+          },
+          "clic2": {
+            "introuvable": true,
+            "total": 140
+          }
+        },
+        "s18_csv_entete": "\"Zeitpunkt\";\"Bereich\";\"Aktion\";\"Person\";\"Rolle\";\"Vorher\";\"Nachher\";\"Grund\";\"Bezug\";\"Richtigstellung\"",
+        "s18_csv_lignes_k17_nb": 18,
+        "s18_csv_ordre": {
+          "lignes": 500,
+          "illisibles": 0,
+          "premierRecul": null
+        },
+        "s18_csv_paire": {
+          "iFalsch": 205,
+          "iKorr": 210
+        },
+        "s18_role_lohn_nav_verlauf": {
+          "ok": false,
+          "grund": "groupe « PROTOKOLL » absent du menu",
+          "groupes": [
+            "STEUERUNG",
+            "PLANUNG 1",
+            "KOMMUNIKATION 3",
+            "MEINE AUFGABEN",
+            "VERWALTUNG",
+            "TEAM"
+          ]
+        },
+        "bilan_s18": {
+          "nbAvant": 500,
+          "champRichtigPresent": true,
+          "nbApres1": 500,
+          "toastVu": true,
+          "l0_verdict": "VERT",
+          "l1_verdict": "VERT",
+          "nbAvantDbl": 500,
+          "l2_verdict": "ROUGE",
+          "csv": {
+            "entete": "\"Zeitpunkt\";\"Bereich\";\"Aktion\";\"Person\";\"Rolle\";\"Vorher\";\"Nachher\";\"Grund\";\"Bezug\";\"Richtigstellung\"",
+            "lignes_nb": 501,
+            "lignes_k17_nb": 18,
+            "ordre_croissant": true,
+            "premier_recul": null,
+            "i_falsch": 205,
+            "i_korr": 210
+          },
+          "l3_verdict": "VERT",
+          "l4_verdict": "VERT"
+        },
+        "bilan": {
+          "s16": {
+            "nr_choisie": {
+              "value": "RE-2026-0951",
+              "texte": "Nr. RE-2026-0951 · 21.040,75 € · DB InfraGO"
+            },
+            "soumis": {
+              "ok": true
+            },
+            "clocheChefin": {
+              "trouve": true,
+              "titre": "Rechnung einer Baustelle zugeordnet",
+              "texte": "Rechnung RE-2026-0951 · 21040,75 € · P-KETTE-KONF2-V1-S16 — Administrator",
+              "brut": "Benachrichtigungen Alle als gelesen markieren ↩ Alle-gelesen zurücknehmen 🧹 Erledigte aufräumen ✕ Heute Woche Monat Alle ➜ ALS NÄCHSTES 6× TÜV ist ABGELAUFEN kritisch deklariert ZU ERLEDIGEN 19 einzeln zeigen 6× TÜV ist ABGELAUFEN kritisch deklariert ▸ 2× Neu: Urlaubsantrag 19 Tage alt · wichtig deklariert ▸ 5× Schreibrecht geändert wichtig deklariert ▸ Alle Lohn-Klärungen erledigt — 2026-09 wichtig deklariert ▸ 5× Neuer Aushang am Schwarzen Brett wichtig deklariert ▸ INFOS TÜV-Termin planen P-FZ-HAN-JS-412 · VW Crafter — TÜV läuft in weniger als 2 Monaten ab (2026-09-30). 1 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Rechnung einer Baustelle zugeordnet Rechnung RE-2026-0951 · 21040,75 € · P-KETTE-KONF2-V1-S16 — Administrator 3 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Wirtschaftlichkeit [2026] 9 Schichten geleistet, aber ohne LN/Rechnung nicht fakturierbar (2026). 13 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Vollbackup erstellt 95 Schlüssel · 8 Wochen — wilfried_r@yahoo.fr 13 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Vollbackup erstellt 95 Schlüssel · 8 Wochen — wilfried_r@yahoo.fr 13 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Vollbackup erstellt 94 Schlüssel · 8 Wochen — wilfried_r@yahoo.fr 14 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Vollb"
+            },
+            "clochePm": {
+              "trouve": true,
+              "titre": "Rechnung einer Baustelle zugeordnet",
+              "texte": "Rechnung RE-2026-0951 · 21040,75 € · P-KETTE-KONF2-V1-S16 — Administrator",
+              "brut": "Benachrichtigungen Alle als gelesen markieren ↩ Alle-gelesen zurücknehmen 🧹 Erledigte aufräumen ✕ Heute Woche Monat Alle ➜ ALS NÄCHSTES 5× Neuer Aushang am Schwarzen Brett wichtig deklariert ZU ERLEDIGEN 8 einzeln zeigen 5× Neuer Aushang am Schwarzen Brett wichtig deklariert ▸ 3× Neue Aufgabe zugewiesen wichtig deklariert ▸ INFOS Rechnung einer Baustelle zugeordnet Rechnung RE-2026-0951 · 21040,75 € · P-KETTE-KONF2-V1-S16 — Administrator 3 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Rechnung einer Baustelle zugeordnet Rechnung RE-2026-0912 · 14280,00 € · P-4101 Hanau-Nord — LN-Management 18 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Baustellen-Hinweis #13 — Bahnhof Landau (Pfalz) Öffnen ⏰ Erinnerung ⏰ 24 h Baustellen-Hinweis #14 — Güterbahnhof Karlsruhe Öffnen ⏰ Erinnerung ⏰ 24 h Baustellen-Hinweis #15 — Bahnübergang Wiesloch Öffnen ⏰ Erinnerung ⏰ 24 h Baustellen-Hinweis #4 — Hannover-Linden, Gleis 4 Öffnen ⏰ Erinnerung ⏰ 24 h Baustellen-Hinweis #11 — Bahnübergang Wiesloch Öffnen ⏰ Erinnerung ⏰ 24 h Baustellen-Hinweis #9 — Bahnhof Landau (Pfalz) Öffnen ⏰ Erinnerung ⏰ 24 h Baustellen-Hinweis #10 — Güterbahnhof Karlsruhe Öffnen ⏰ Erinnerung ⏰ 24 h"
+            },
+            "l0_verdict": "VERT"
+          },
+          "s17": {
+            "toastBezahlt": null,
+            "diag_trace_statut_bezahlt": false,
+            "titreBezahlt": "Vorschuss vom Lohn abgezogen",
+            "texteBezahlt": "50,00 € wurde mit dem Gehalt am 15. verrechnet.",
+            "toastStorniert": null,
+            "titreStorniert": "Vorschuss vom Lohn abgezogen",
+            "texteStorniert": "50,00 € wurde mit dem Gehalt am 15. verrechnet.",
+            "l0_verdict": "ROUGE",
+            "l1_verdict": "ROUGE"
+          },
+          "s18": {
+            "nbAvant": 500,
+            "champRichtigPresent": true,
+            "nbApres1": 500,
+            "toastVu": true,
+            "l0_verdict": "VERT",
+            "l1_verdict": "VERT",
+            "nbAvantDbl": 500,
+            "l2_verdict": "ROUGE",
+            "csv": {
+              "entete": "\"Zeitpunkt\";\"Bereich\";\"Aktion\";\"Person\";\"Rolle\";\"Vorher\";\"Nachher\";\"Grund\";\"Bezug\";\"Richtigstellung\"",
+              "lignes_nb": 501,
+              "lignes_k17_nb": 18,
+              "ordre_croissant": true,
+              "premier_recul": null,
+              "i_falsch": 205,
+              "i_korr": 210
+            },
+            "l3_verdict": "VERT",
+            "l4_verdict": "VERT"
+          },
+          "sol": {
+            "solOk": true
+          }
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "ROUGE",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie1",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 3.6,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-05T22:14:06.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_formular",
+    "grund": "l'ecran ne montre pas le formulaire de connexion (etat « angemeldet ») : il n'y a rien a connecter",
+    "karte": "carte de couloir « s100k2-voie1 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-05T21:13:05.970Z (session copiee : non)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

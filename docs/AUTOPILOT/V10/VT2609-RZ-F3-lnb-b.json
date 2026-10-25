@@ -1,0 +1,265 @@
+{
+  "joue_le": "2026-09-11T15:48:42.934Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-lnb",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-lnb",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-28T08:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-lnb",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session lnb connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-28|lnb|0 · Fin de l'Abschnitt 1 : 7 LN — états korrekt, digital, fehlt, falsch zu : BLOCKED — un ou plusieurs des quatre états (korrekt/digital/fehlt/falsch_zugeordnet) ou la Klärung ne se relit pas — voir « lu » pour le détail par état"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-02|lnb|0 · LN-Klärung répondue ; Sakra angefordert : BLOCKED — « LN-Klärung répondue » n'a aucune porte côté lnb (le texte du Drehbuch mélange deux profils, déjà noté dans FREIE-GESTEN.md) — seul « Sakra angefordert » a pu être posé et relu. Le geste nomme deux faits, un seul est du ressort de lnb : pas de PASS possible ici, par construction."
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-03|lnb|0 · Fin de l'Abschnitt 2 : 7 LN — abgelehnt, deuxième refus, reopen, Sakra : BLOCKED — un ou plusieurs des quatre volets n'a pas pu être posé et relu — abgelehnt : BLOCKED · deuxième refus : BLOCKED · reopen : FAIL · Sakra : PASS (voir « lu »)"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-05|lnb|1 · B07 : la Rechnung storniert est essayée et REFUSÉE ; B05 : la Rechnung : BLOCKED — le volet « B07 : la Rechnung storniert est essayée et REFUSÉE » est INJOUABLE : le sol du monde ne porte aucune Rechnung storniert (huit lignes de rechnungen, status vide), donc RE-VT2609-9007-S n'est dans aucun registre et le garde-fou istStorno (ln/rechnung.js l.340-343) ne peut pas être éprouvé à l'écran. Le second volet, lui, est posé et relu : la Rechnung RE-VT2609-9005 est rattachée à VT2609-B05 Darmstadt (voir « lu »). Le monde fait foi sur la prose : le pupitre tranche."
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-06|lnb|2 · B07 : la bonne Rechnung est rattachée, B07 devient rentable ; le Nacht : BLOCKED — les deux rattachements sont relus (B07 et le Nachtrag de B03), mais les deux derniers faits de la phrase (« B07 devient rentable » et « → Statistik ») se lisent dans l'écran des coûts et des produits, qu'aucune entrée de menu n'ouvre sous le profil lnb : [{\"groupe\":\"STEUERUNG\",\"entree\":\"Kosten & Erlöse\",\"ok\":false,\"grund\":\"entree « Kosten & Erlöse » absente du groupe « STEUERUNG »\"},{\"groupe\":\"FINANZEN\",\"entree\":\"Kosten & Erlöse\",\"ok\":false,\"grund\":\"entree « Kosten & Erlöse » absente du groupe « FINANZEN »\"},{. Pas de PASS (§8.4) : le bilan appartient au Statistiker."
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-07|lnb|0 · Fin de l'Abschnitt 3 : 7 LN — Klärung, akzeptiert, Rechnung zugeordnet : BLOCKED — un des trois faits posables ne se relit pas — Klärung : PASS · akzeptiert : FAIL · Rechnung zugeordnet : lue. « Les 21 cycles sont clos » reste un bilan de fin de campagne, hors d'un geste."
+        }
+      ],
+      "mesures": {
+        "geste:2026-09-28|lnb|0": {
+          "statut": "BLOCKED",
+          "lu": {
+            "digital": {
+              "statut": "PASS",
+              "lu": "Do 24.09.26 🛠 VT2609-B04 Saarbrücken ✓ AKZEPTIERT QUELLE: 🦺 SAKRA OHNE RE 06:00-18:00 · Saarbahn GmbH · A-VT2609-9004 · Erfolgreich ⭐ M13 Piotr Zieliński ↩ Entscheidung zurücknehmen ⛓ Baustelle entfallen — entkoppeln € RE setzen ✓ ❓ Einsa",
+              "grund": "déjà « Akzeptiert » avant ce geste — non re-posé (on ne repose jamais ce qui est là)"
+            },
+            "korrekt": {
+              "statut": "PASS",
+              "lu": "Do 24.09.26 🛠 VT2609-B06 Nürnberg ✓ AKZEPTIERT QUELLE: 🦺 SAKRA OHNE RE 06:00-18:00 · DB InfraGO · RB Süd · A-VT2609-9006 · Erfolgreich Kein Sakra — ganzes Team: M07 Kamil Nowak, M14 Stefan Huber ↩ Entscheidung zurücknehmen ⛓ Baustelle entfallen — entkoppeln ",
+              "grund": "",
+              "ecritures_en_vol_apres_le_clic": 0,
+              "attente_des_ecritures": {
+                "ok": true,
+                "sekunden": 0,
+                "inFlight": 0
+              },
+              "avant_le_geste": "Do 24.09.26 🛠 VT2609-B06 Nürnberg 📄 ANGEFORDERT OHNE LN OHNE RE 06:00-17:48 · DB InfraGO · RB Süd · A-VT2609-9006 · Erfolgreich Kein Sakra — ganzes Team: M15 ",
+              "sans_rechargement": "Do 24.09.26 🛠 VT2609-B06 Nürnberg ✓ AKZEPTIERT QUELLE: 🦺 SAKRA OHNE RE 06:00-18:00 · DB InfraGO · RB Süd · A-VT2609-9006 · Erfolgreich Kein Sakra — ganzes Tea",
+              "toasts": []
+            },
+            "fehlt": {
+              "statut": "PASS",
+              "lu": "Do 24.09.26 🛠 VT2609-B03 Karlsruhe 📄 ANGEFORDERT OHNE LN OHNE RE 06:00-18:00 · AVG Karlsruhe · A-VT2609-9003 · Erfolgreich ⭐ M08 Léa Martin 📨 Sakra anschreiben 📱 per WhatsApp erhalten ✓ € RE setzen ✓ ❓ Einsatzleitung",
+              "grund": ""
+            },
+            "klaerung": {
+              "statut": "PASS",
+              "lu": "Do 24.09.26 🛠 VT2609-B05 Darmstadt 📄 ANGEFORDERT OHNE LN OHNE RE 06:00-18:00 · HEAG mobilo · A-VT2609-9005 · Erfolgreich Kein Sakra — ganzes Team: M01 Jonas Weber, M02 Emre Kaya 📨 Team anschreiben 📱 per WhatsApp erhalten ✓ € RE setzen ✓ ❓ Einsatzleitung fr",
+              "grund": ""
+            },
+            "falsch_zugeordnet": {
+              "statut": "BLOCKED",
+              "grund": "aucune carte « eingereicht » dans la semaine — falsch_zugeordnet n'apparaît que sur ce statut (LnManagementView.jsx), et lnb ne peut pas y amener une carte lui-même (seul « per WhatsApp erhalten » saute direct à « akzeptiert »)"
+            }
+          },
+          "grund": "un ou plusieurs des quatre états (korrekt/digital/fehlt/falsch_zugeordnet) ou la Klärung ne se relit pas — voir « lu » pour le détail par état"
+        },
+        "geste:2026-10-02|lnb|0": {
+          "statut": "BLOCKED",
+          "lu": {
+            "sakra": {
+              "cible": "B04",
+              "resultat": {
+                "statut": "PASS",
+                "lu": "Nachricht gesendet an ganze Team (kein Sakra): M12 Ioana Dumitru",
+                "grund": "",
+                "bouton": "Team anschreiben",
+                "toasts": [
+                  "Nachricht gesendet an ganze Team (kein Sakra): M12 Ioana Dumitru"
+                ]
+              }
+            },
+            "ln_klaerung_repondue_dispo_pour_lnb": false
+          },
+          "grund": "« LN-Klärung répondue » n'a aucune porte côté lnb (le texte du Drehbuch mélange deux profils, déjà noté dans FREIE-GESTEN.md) — seul « Sakra angefordert » a pu être posé et relu. Le geste nomme deux faits, un seul est du ressort de lnb : pas de PASS possible ici, par construction."
+        },
+        "navi_gruppe_fehlt_planung": [],
+        "navi_wahl_planung_leistungsnachweise": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 13
+        },
+        "geste:2026-10-03|lnb|0": {
+          "statut": "BLOCKED",
+          "lu": {
+            "abgelehnt": {
+              "statut": "BLOCKED",
+              "grund": "aucune carte « eingereicht » dans la semaine du 2026-10-03"
+            },
+            "deuxieme_refus": {
+              "statut": "BLOCKED",
+              "grund": "dépend d'« abgelehnt », lui-même bloqué"
+            },
+            "pre_reopen": {
+              "statut": "PASS",
+              "lu": "Sa 03.10.26 🛠 VT2609-B01 Frankfurt ✓ AKZEPTIERT QUELLE: 🦺 SAKRA OHNE RE 06:00-18:00 · DB InfraGO · RB Mitte · A-VT2609-9001 · Erfolgreich Kein Sakra — ganzes Team: M03 Camille Perrin, M05 Lukas Brandt ↩ Entscheidung zurücknehmen ⛓ Baustelle entfallen — entko",
+              "grund": "",
+              "ecritures_en_vol_apres_le_clic": 1,
+              "attente_des_ecritures": {
+                "ok": true,
+                "sekunden": 1.6,
+                "inFlight": 0
+              },
+              "avant_le_geste": "Sa 03.10.26 🛠 VT2609-B01 Frankfurt 📄 ANGEFORDERT OHNE LN OHNE RE 06:00-18:00 · DB InfraGO · RB Mitte · A-VT2609-9001 · Erfolgreich Kein Sakra — ganzes Team: M",
+              "sans_rechargement": "Sa 03.10.26 🛠 VT2609-B01 Frankfurt ✓ AKZEPTIERT QUELLE: 🦺 SAKRA OHNE RE 06:00-18:00 · DB InfraGO · RB Mitte · A-VT2609-9001 · Erfolgreich Kein Sakra — ganzes ",
+              "toasts": [
+                "Frage gestellt — die Einsatzleitung ist benachrichtigt."
+              ]
+            },
+            "reopen": {
+              "statut": "FAIL",
+              "lu": "Sa 03.10.26 🛠 VT2609-B01 Frankfurt ✓ AKZEPTIERT QUELLE: 🦺 SAKRA OHNE RE 06:00-18:00 · DB InfraGO · RB Mitte · A-VT2609-9001 · Erfolgreich Kein Sakra — ganzes Team: M03 Camille Perrin, M05 Lukas Brandt ⛓ Baustelle entfa",
+              "grund": "la carte relit encore « Akzeptiert » après la reprise de décision"
+            },
+            "sakra": {
+              "statut": "PASS",
+              "lu": "Nachricht gesendet an ganze Team (kein Sakra): M09 Mehmet Yıldız",
+              "grund": "",
+              "bouton": "Team anschreiben",
+              "toasts": [
+                "Nachricht gesendet an ganze Team (kein Sakra): M09 Mehmet Yıldız"
+              ]
+            }
+          },
+          "grund": "un ou plusieurs des quatre volets n'a pas pu être posé et relu — abgelehnt : BLOCKED · deuxième refus : BLOCKED · reopen : FAIL · Sakra : PASS (voir « lu »)"
+        },
+        "geste:2026-10-05|lnb|1": {
+          "statut": "BLOCKED",
+          "lu": {
+            "b07_storno_essai": {
+              "ok": false,
+              "options_lues": [
+                "— Rechnungs-Nr. aus dem Ausgang —",
+                "Nr. RE-VT2609-9007 · 18700,00 € · DB InfraGO · RB Südwest · 🗓 24.09.26–07.10.26",
+                "Nr. RE-VT2609-9006 · 38600,00 € · DB InfraGO · RB Süd · 🗓 24.09.26–07.10.26",
+                "Nr. RE-VT2609-9005 · 21000,00 € · HEAG mobilo · 🗓 24.09.26–07.10.26",
+                "Nr. RE-VT2609-9004 · 18500,00 € · Saarbahn GmbH · 🗓 24.09.26–07.10.26",
+                "Nr. RE-VT2609-9003-N1 · 2600,00 € · AVG Karlsruhe · 🗓 29.09.26–07.10.26",
+                "Nr. RE-VT2609-9003 · 28000,00 € · AVG Karlsruhe · 🗓 24.09.26–07.10.26",
+                "Nr. RE-VT2609-9002 · 27500,00 € · DB InfraGO · RB Südwest · 🗓 24.09.26–07.10.26",
+                "Nr. RE-VT2609-9001 · 34400,00 € · DB InfraGO · RB Mitte · 🗓 24.09.26–07.10.26"
+              ],
+              "storno_absente_du_menu": true,
+              "motif": "le monde ne porte aucune Rechnung storniert (huit lignes, status vide) : RE-VT2609-9007-S n'existe nulle part, son absence du menu ne prouve pas le garde-fou istStorno"
+            },
+            "b05_rattachement": {
+              "statut": "PASS",
+              "lu": "VT2609-B05 Darmstadt NR. RE-VT2609-9005 21000,00 € · im Register RE ✓ ✕ aufheben",
+              "grund": ""
+            }
+          },
+          "grund": "le volet « B07 : la Rechnung storniert est essayée et REFUSÉE » est INJOUABLE : le sol du monde ne porte aucune Rechnung storniert (huit lignes de rechnungen, status vide), donc RE-VT2609-9007-S n'est dans aucun registre et le garde-fou istStorno (ln/rechnung.js l.340-343) ne peut pas être éprouvé à l'écran. Le second volet, lui, est posé et relu : la Rechnung RE-VT2609-9005 est rattachée à VT2609-B05 Darmstadt (voir « lu »). Le monde fait foi sur la prose : le pupitre tranche."
+        },
+        "navi_gruppe_fehlt_finanzen": [
+          "STEUERUNG",
+          "PLANUNG 26",
+          "KOMMUNIKATION",
+          "MEINE AUFGABEN",
+          "VERWALTUNG",
+          "PROTOKOLL",
+          "TEAM"
+        ],
+        "geste:2026-10-06|lnb|2": {
+          "statut": "BLOCKED",
+          "lu": {
+            "b07_rattachement": {
+              "statut": "PASS",
+              "lu": "VT2609-B07 Kaiserslautern NR. RE-VT2609-9007 18700,00 € · im Register RE ✓ ✕ aufheben",
+              "grund": "déjà rattachée avant ce geste (monde/semis) — non re-posée, non touchée"
+            },
+            "b03_nachtrag_facture": {
+              "statut": "PASS",
+              "lu": "VT2609-B03 Karlsruhe NR. RE-VT2609-9003-N1 2600,00 € · im Register · manuell · LN-Management RE ✓ ✕ aufheben",
+              "grund": "déjà rattachée avant ce geste (monde/semis) — non re-posée, non touchée (Nachtrag)"
+            },
+            "aval_statistik": {
+              "tente": true,
+              "portes": [
+                {
+                  "groupe": "STEUERUNG",
+                  "entree": "Kosten & Erlöse",
+                  "ok": false,
+                  "grund": "entree « Kosten & Erlöse » absente du groupe « STEUERUNG »"
+                },
+                {
+                  "groupe": "FINANZEN",
+                  "entree": "Kosten & Erlöse",
+                  "ok": false,
+                  "grund": "entree « Kosten & Erlöse » absente du groupe « FINANZEN »"
+                },
+                {
+                  "groupe": "STEUERUNG",
+                  "entree": "Rentabilität",
+                  "ok": false,
+                  "grund": "entree « Rentabilität » absente du groupe « STEUERUNG »"
+                }
+              ]
+            }
+          },
+          "grund": "les deux rattachements sont relus (B07 et le Nachtrag de B03), mais les deux derniers faits de la phrase (« B07 devient rentable » et « → Statistik ») se lisent dans l'écran des coûts et des produits, qu'aucune entrée de menu n'ouvre sous le profil lnb : [{\"groupe\":\"STEUERUNG\",\"entree\":\"Kosten & Erlöse\",\"ok\":false,\"grund\":\"entree « Kosten & Erlöse » absente du groupe « STEUERUNG »\"},{\"groupe\":\"FINANZEN\",\"entree\":\"Kosten & Erlöse\",\"ok\":false,\"grund\":\"entree « Kosten & Erlöse » absente du groupe « FINANZEN »\"},{. Pas de PASS (§8.4) : le bilan appartient au Statistiker."
+        },
+        "geste:2026-10-07|lnb|0": {
+          "statut": "BLOCKED",
+          "lu": {
+            "klaerung": {
+              "statut": "PASS",
+              "lu": "Mi 07.10.26 🛠 VT2609-B01 Frankfurt 📄 ANGEFORDERT OHNE LN OHNE RE 08:00-17:16 · DB InfraGO · RB Mitte · A-VT2609-9001 · Erfolgreich ⭐ M03 Camille Perrin 📨 Sakra anschreiben 📱 per WhatsApp erhalten ✓ € RE setzen ✓ ❓ Einsatzleitung fragen ❓ LN-Management: Son",
+              "grund": ""
+            },
+            "akzeptiert": {
+              "statut": "FAIL",
+              "lu": "Mi 07.10.26 🛠 VT2609-B02 Mannheim 📄 ANGEFORDERT OHNE LN OHNE RE 08:00-15:32 · DB InfraGO · RB Südwest · A-VT2609-9002 · Erfolgreich ⭐ M09 Mehmet Yıldız 📨 Sakra anschreiben 📱 per WhatsApp erhalten ✓ € RE setzen ✓ ❓ Einsatzleitung fragen",
+              "grund": "après « per WhatsApp erhalten », l'attente des écritures en vol et un rechargement complet, la carte relit encore « ANGEFORDERT » : ni le chip « Akzeptiert », ni le haken LN",
+              "ecritures_en_vol_apres_le_clic": 1,
+              "attente_des_ecritures": {
+                "ok": true,
+                "sekunden": 26.5,
+                "inFlight": 0
+              },
+              "avant_le_geste": "Mi 07.10.26 🛠 VT2609-B02 Mannheim 📄 ANGEFORDERT OHNE LN OHNE RE 08:00-14:54 · DB InfraGO · RB Südwest · A-VT2609-9002 · Erfolgreich Kein Sakra — ganzes Team: ",
+              "sans_rechargement": "Mi 07.10.26 🛠 VT2609-B02 Mannheim 📄 ANGEFORDERT OHNE LN OHNE RE 08:00-15:32 · DB InfraGO · RB Südwest · A-VT2609-9002 · Erfolgreich ⭐ M09 Mehmet Yıldız 📨 Sak",
+              "toasts": [
+                "LN als erhalten markiert — Haken gesetzt ✓"
+              ]
+            },
+            "rechnungen_zugeordnet_lues": {
+              "lignes": [
+                "VT2609-B07 Kaiserslautern NR. RE-VT2609-9007 18700,00 € · im Register RE ✓ ✕ aufheben",
+                "VT2609-B05 Darmstadt NR. RE-VT2609-9005 21000,00 € · im Register · manuell · LN-Management RE ✓ ✕ aufheben",
+                "VT2609-B03 Karlsruhe NR. RE-VT2609-9003-N1 2600,00 € · im Register · manuell · LN-Management RE ✓ ✕ aufheben"
+              ],
+              "nb": 3
+            }
+          },
+          "grund": "un des trois faits posables ne se relit pas — Klärung : PASS · akzeptiert : FAIL · Rechnung zugeordnet : lue. « Les 21 cycles sont clos » reste un bilan de fin de campagne, hors d'un geste."
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

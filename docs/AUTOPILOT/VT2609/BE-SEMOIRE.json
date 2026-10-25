@@ -1,0 +1,855 @@
+{
+ "_lire": "Table des SEMOIRS du bloc BE, lue par scripts/v10/kampagne/be-lauf.mjs (--nur-offen) et be-treiben.mjs. DEUX LISTES. « semoire » : une ANCRE du plan dont le geste laisse dans le monde la precondition d une autre ancre (le « verbraucher », souvent d un autre profil). Sous --nur-offen, une ancre deja PASS est REJOUEE quand l un de ses consommateurs n est pas PASS dans le registre de SON profil, ou, de proche en proche, quand un consommateur PASS est lui-meme un semoir a rejouer. Seules les entrees « statut » « prouvé » sans « aktiv » false agissent ; « à confirmer » documente une paire que le code ne prouve pas. « idempotent » dit, d apres le code du semoir, si un rejeu relit sans reposer ou repose et retire (true), ou s il repose sans retirer, ou peut rendre BLOCKED sur son propre fait (false) : l instrument ne le garantit pas, il le rend lisible. « saat » : des semoirs HORS des 469 (table SAAT d un lot, `be-lauf --saat <nom>`), repris tels quels de la constante SAATEN de be-treiben (0654ad2e) : joues par be-treiben dans l ORDRE de la liste, a leur moment « wann » : « nach-vorspiel » (defaut, apres le Vorspiel du mois), « ende » (en fin de tour complet) ou « umspieler » (24.09.2026 : a l endroit ou la liste de rejeu d un profil le nomme, be-lauf.mjs UMSPIELER, jamais ailleurs ; decide par umspielerSaatFaellig). Un semoir n est joue que si un de ses profils « fuer » est du tour ; un semoir qui a un RETRAIT ne se seme plus quand tous ses « verbraucher » sont PASS ; un RETRAIT (« abbauVon ») ne se joue que quand TOUS les « verbraucher » du semoir qu il defait sont PASS au registre, une seule fois par pose, et jamais sur un tour incomplet. Ils s inscrivent dans PROBE/SAAT-BE-<profil>.jsonl, jamais dans BEWEIS-BE-*. Profils et ancres : ceux de BE-PLAN.json (gf, projektmanager, fahrgemeinschaft sont des profils du document). Etabli le 24.09.2026 sur la tete 0654ad2e ; les numeros de ligne des preuves sont ceux de cette tete, sauf les entrees de la Freigabe-Probe (decision n°5), relevees sur 6e310563 + freigabe-*.diff.",
+ "semoire": [
+  {
+   "semoir": "einsatzleiter:einsatzleiter-unbest-board-lecture",
+   "verbraucher": [
+    "lnb:lnb-ouvrir-avant-decider",
+    "lnb:lnb-akzeptieren",
+    "lnb:lnb-ablehnen",
+    "lnb:lnb-akzeptanz-zurueck",
+    "lnb:lnb-entkoppeln",
+    "lnb:lnb-neu-zuordnen",
+    "lnb:lnb-box-akzeptieren",
+    "lnb:lnb-box-manuell",
+    "lnb:lnb-zeitraum-multi",
+    "lnb:lnb-ln-hochladen",
+    "lnb:lnb-box-zuordnung-aufheben",
+    "lnb:lnb-box-neu-zuordnen",
+    "lnb:lnb-datei-loeschen",
+    "lnb:lnb-rechnung-abgleich",
+    "lnb:lnb-rechnung-manuel-zeitraum-anr",
+    "lnb:lnb-postfach-dokument"
+   ],
+   "warum": "Le Kasten « BE-EL2 Probekasten <jour du geste> » (jeudi 08.10, hommes du monde, sans LN) est pose par arbeitsKasten() du lot einsatzleiter-2, que sept ancres du lot appellent. Les lots lnb n acceptent QUE ce Kasten comme box de depot ou de Zuordnung (« Seul le Kasten BE-EL2 convient ; s il manque, c est une precondition »). On designe comme semoir la LECTURE du board : elle retrouve le Kasten par son nom, le pose s il manque, et n ecrit rien d autre (les autres appelants posent du Material, une Stellungnahme ou valident des hommes). Depuis b034d8b3, le moyeu est seme par le conducteur (semoir SAAT « einsatzleiter:be-hub »), en tete de tour : ce relais est donc mis hors service.",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/einsatzleiter-2.mjs:1355 (arbeitsKasten : retrouve par le nom, pose s il manque)",
+    "scripts/v10/schirm/proben/be/einsatzleiter-2.mjs:3004 (einsatzleiter-unbest-board-lecture appelle arbeitsKasten, offen: 1)",
+    "scripts/v10/schirm/proben/be/lnb-1.mjs:1073-1105 (depotBoxWaehlen : Kasten BE-EL2 seul)",
+    "scripts/v10/schirm/proben/be/lnb-2.mjs:677-715 (depotBoxWaehlen : Kasten BE-EL2 seul)",
+    "scripts/v10/schirm/proben/be/lnb-3.mjs:347-365 (VORAUSSETZUNG_RECHNUNG : un Kasten marque BE-EL2, pose par einsatzleiter-2)"
+   ],
+   "statut": "prouvé",
+   "idempotent": true,
+   "aktiv": false,
+   "achtung": "HORS SERVICE : remplace par le semoir SAAT einsatzleiter:be-hub. Rejoue, la lecture AJOUTE un homme du monde quand tous ceux du Kasten ont ete valides (offen: 1) ; quand plus aucun homme n est libre ce jour-la, elle rend BLOCKED et son PASS tombe."
+  },
+  {
+   "semoir": "einsatzleiter:einsatzleiter-unbest-board-lecture",
+   "verbraucher": [
+    "lnb:lnb-als-erhalten",
+    "lnb:lnb-sakra-anschreiben",
+    "lnb:lnb-ln-anfordern"
+   ],
+   "warum": "Ces trois ancres PREFERENT le Kasten BE-EL2 (karteWaehlen : « bevorzugt ») mais retombent sur une autre carte de la semaine quand il manque : le Kasten n est pas leur precondition, seulement leur premier choix. (lnb-klaerung-fragen, lui, est passe a `nurEigen` : il n accepte plus que le moyeu.)",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/lnb-2.mjs:1400-1425 (karteWaehlen : Kasten BE-EL2 d abord, repli sur une autre carte hors nurEigen)",
+    "scripts/v10/schirm/proben/be/lnb-2.mjs:2807 (lnb-klaerung-fragen : nurEigen)"
+   ],
+   "statut": "à confirmer",
+   "idempotent": true
+  },
+  {
+   "semoir": "projektmanager:pm-nachtrag-circuit",
+   "verbraucher": [
+    "gf:chefin-nachtrag"
+   ],
+   "warum": "Le maillon de service ⑦ de chefin-nachtrag n accorde qu un Nachtrag « eingereicht » marque BE-PM, dans un projet « BE- » : c est celui que pm-nachtrag-circuit fait avancer jusqu a « eingereicht ».",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/gf-2.mjs:2988-3017 (⑦ MAILLON DE SERVICE, PM_MARKE = BE-PM)",
+    "scripts/v10/schirm/proben/be/projektmanager-1.mjs:1887-1906 (pm-nachtrag-circuit : un « erfasst » ou un Nachtrag libre « BE-PM Kreislauf <lauf> »)"
+   ],
+   "statut": "prouvé",
+   "idempotent": false,
+   "achtung": "Chaque rejeu fait avancer (ou saisit puis fait avancer) UN Nachtrag de plus jusqu a « eingereicht », dans le projet de travail du lot ; rien ne le retire. Sans consequence sur la campagne, mais les Nachtraege BE-PM s accumulent."
+  },
+  {
+   "semoir": "gf:chefin-nachtrag",
+   "verbraucher": [
+    "projektmanager:pm-nachtrag-abrechnen"
+   ],
+   "warum": "« abgerechnet » ne part que de « genehmigt », et accorder est reserve a la Geschäftsführung : pm-nachtrag-abrechnen attend un Nachtrag BE-PM que le maillon ⑦ de chefin-nachtrag a accorde.",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/gf-2.mjs:2988-3010 (⑦ : « la precondition de pm-nachtrag-abrechnen »)",
+    "scripts/v10/schirm/proben/be/projektmanager-1.mjs:2131 (BLOCKED : aucun Nachtrag « genehmigt » marque BE-PM)"
+   ],
+   "statut": "prouvé",
+   "idempotent": false,
+   "achtung": "La partie « titre » de chefin-nachtrag reprend un temoin BE-GF2 encore jouable, sinon en FABRIQUE un nouveau par lauf, laisse « genehmigt » : un temoin de plus par rejeu. Le maillon ⑦, lui, ne trouve plus rien quand tout est deja accorde (pm_vorbereitet = [])."
+  },
+  {
+   "semoir": "kraftstoff:kraftstoff-annehmen",
+   "verbraucher": [
+    "mitarbeiter:mitarbeiter-kraftstoff-beleg"
+   ],
+   "warum": "Le formulaire « 🧾 Tankbeleg fehlt » de la carte BE-KS1-A n existe qu une fois l Anfrage liberee par le Leitstand (kraftstoff-annehmen, chaine A). Le profil mitarbeiter joue AVANT kraftstoff : le Beleg se depose au tour SUIVANT l acceptation.",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/mitarbeiter-2.mjs:2449 (BLOCKED : « pas encore liberee par le Leitstand (kraftstoff-annehmen, chaine A) »)",
+    "scripts/v10/schirm/proben/be/kraftstoff-1.mjs:133-137 (chaine A : annehmen, puis le Tankbeleg de mitarbeiter-kraftstoff-beleg au tour suivant)"
+   ],
+   "statut": "prouvé",
+   "idempotent": true,
+   "achtung": "Idempotent parce qu il RELIT la Freigabe A (jamais une seconde) ; s il ne trouve ni Freigabe ni semence A, il rend BLOCKED et son PASS tombe."
+  },
+  {
+   "semoir": "mitarbeiter:mitarbeiter-kraftstoff-beleg",
+   "verbraucher": [
+    "kraftstoff:kraftstoff-tankbeleg-pruefen",
+    "kraftstoff:kraftstoff-pruefung-wieder-oeffnen"
+   ],
+   "warum": "La Prüfung du Leitstand ne controle QUE le Tankbeleg de la chaine BE-KS1-A, que mitarbeiter-kraftstoff-beleg depose ; la reouverture ne rouvre que ce controle-la.",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/kraftstoff-1.mjs:133-137 (chaine A : Tankbeleg du Mitarbeiter, puis tankbeleg-pruefen, pruefung-wieder-oeffnen)",
+    "scripts/v10/schirm/proben/be/mitarbeiter-2.mjs:2264-2273 (le Beleg ne vise que la carte BE-KS1-A)"
+   ],
+   "statut": "prouvé",
+   "idempotent": false,
+   "achtung": "Rejoue sur un Beleg deja depose et non controle, il passe par « ➕ Beleg nachreichen » et AJOUTE une photo a 0 € (ni argent ni dette, mais une piece jointe de plus) ; sur un Beleg deja controle, il rend BLOCKED."
+  },
+  {
+   "semoir": "kraftstoff:kraftstoff-tankbeleg-pruefen",
+   "verbraucher": [
+    "lnb:lnb-tankbeleg"
+   ],
+   "warum": "01.10.2026, clause 310, PLAN-42 fiche 14 : « ✓ freigeben » et « ✕ verwerfen » du LN-Management ne s offrent que sur une proposition MACHINE (LnManagementView.jsx, b.vorschlagOffen && darfFreigeben), et cette proposition nait de belegAutoZuordnen, appelee par belegPruefen, c est-a-dire par la Prüfung que kraftstoff-tankbeleg-pruefen joue (« ✓ Eingabe behalten »). Le profil kraftstoff joue apres lnb : la proposition se lirait au tour SUIVANT. MAIS LA PAIRE N EST PAS PROUVEE, ET LE CODE DIT POURQUOI : belegAutoZuordnen (src/modules/kraftstoff/repository.js, « Besondere Fahrt : aucun chantier ») rend null pour une Anfrage sans schichtId, et les semences BE-KS1 sont des Besonderheiten a zero kilometre SANS Schicht (_ks-beleg.mjs). Le Tankbeleg de la chaine A ne fait donc naitre aucune proposition machine. Et meme offerte, lnb-tankbeleg ne joue freigeben, verwerfen et « 🗑 Datei löschen » que dans la fenetre de la sequence finale (lnb-3.mjs, motif BLOCKED du tour ordinaire) : hors fenetre l ancre reste BLOCKED par conception. Inscrite pour la tracer, hors service tant que la semence A ne porte pas de Schicht ET que lnb-3 ne joue pas ces trois gestes hors fenetre.",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/kraftstoff-1.mjs:1663 (« ✓ Eingabe behalten » : la Prüfung, porte belegPruefen, qui appelle belegAutoZuordnen)",
+    "scripts/v10/schirm/proben/be/_ks-beleg.mjs:150 (les semences sont des Besonderheiten a zero kilometre, sans schichtId)",
+    "scripts/v10/schirm/proben/be/lnb-3.mjs:2576 (tbFreigebenVerwerfen, joue seulement sous fenster.ok)",
+    "scripts/v10/schirm/proben/be/lnb-3.mjs:4205 (tour ordinaire : freigeben, verwerfen et Datei löschen ne se jouent pas hors de la fenetre, BLOCKED)"
+   ],
+   "statut": "à confirmer",
+   "idempotent": false,
+   "aktiv": false,
+   "achtung": "Hors service : actif, il ferait rejouer kraftstoff-tankbeleg-pruefen a chaque tour --nur-offen tant que lnb-tankbeleg n est pas PASS, sans jamais lui donner sa precondition (aucune proposition machine sur une semence sans Schicht ; consommateur BLOCKED hors fenetre par conception). Rejouee sur un Beleg deja controle, la Prüfung n a plus rien a faire et rend BLOCKED. A remettre en service seulement apres les deux changements nommes dans « warum »."
+  },
+  {
+   "semoir": "kraftstoff:kraftstoff-lohnabzug-vorschlagen",
+   "verbraucher": [
+    "lohn:lohn-abzuege-kraftstoff-decide"
+   ],
+   "warum": "La retenue carburant a decider doit etre une proposition « vorgeschlagen » fabriquee par le lauf lui-meme : « A jouer d abord : l ancre kraftstoff-lohnabzug-vorschlagen ».",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/lohn-4.mjs:1715 (BLOCKED : « A jouer d abord : kraftstoff-lohnabzug-vorschlagen »)",
+    "scripts/v10/schirm/proben/be/kraftstoff-2.mjs:1276-1310 (le geste fabrique sa propre dette puis propose la coupe)"
+   ],
+   "statut": "prouvé",
+   "idempotent": false,
+   "achtung": "Chaque rejeu porte une creance ouverte en « fehlendes Geld » (une dette) et depose une proposition de coupe de salaire que ce profil ne peut plus retirer. Tant qu une proposition du meme homme attend, il rend BLOCKED (« deja une proposition en cours ») et son PASS tombe. Depuis ae766b61 la creance n est prise que dans la chaine S (nurKetteS) : sans elle, rien ne correspond et il rend BLOCKED."
+  },
+  {
+   "semoir": "lohn:lohn-abzuege-kraftstoff-decide",
+   "verbraucher": [
+    "lohn:lohn-abzuege-kraftstoff-storno"
+   ],
+   "warum": "La reprise ne vise qu une retenue confirmee par CE lauf (etat de la session), jamais une retenue du monde.",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/lohn-4.mjs:1839 (BLOCKED : « aucune retenue n a ete confirmee par CE lauf »)"
+   ],
+   "statut": "prouvé",
+   "idempotent": false,
+   "achtung": "Rejouer la decision confirme une nouvelle retenue (une coupe de salaire) ; seule la reprise du meme lauf la defait."
+  },
+  {
+   "semoir": "lohn:lohn-abzuege-vorschuss",
+   "verbraucher": [
+    "lohn:lohn-abzuege-vorschuss-storno"
+   ],
+   "warum": "La reprise de coupe ne vise qu une coupe de Vorschuss posee par CE lauf.",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/lohn-4.mjs:1550 (BLOCKED : « aucune coupe de Vorschuss n a ete posee par CE lauf »)"
+   ],
+   "statut": "prouvé",
+   "idempotent": false,
+   "achtung": "Rejouer la coupe ecrit une coupe au 15 sur un Vorschuss accorde ; seule la reprise du meme lauf la defait."
+  },
+  {
+   "semoir": "gf:chefin-vorschuss",
+   "verbraucher": [
+    "lohn:lohn-abzuege-vorschuss"
+   ],
+   "warum": "Une coupe au 15 n existe que sur un Vorschuss accorde par la Geschäftsführung ; chefin-vorschuss est la seule ancre BE qui accorde.",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/lohn-4.mjs:1399 (BLOCKED : « la demande vient du Mitarbeiter et l accord de la Geschäftsführung »)",
+    "scripts/v10/schirm/proben/be/gf-2.mjs:1889-1909 (rejoue, il RELIT son accord BE-GF2 et n en accorde pas un second)"
+   ],
+   "statut": "prouvé",
+   "idempotent": true,
+   "achtung": "Idempotent par relecture : il ne REPOSE pas un accord deja pose. Si l accord existe et que la section VORSCHÜSSE du Lohn reste vide, le rejeu n y change rien."
+  },
+  {
+   "semoir": "lnb:lnb-akzeptieren",
+   "verbraucher": [
+    "lnb:lnb-entkoppeln",
+    "lnb:lnb-akzeptanz-zurueck"
+   ],
+   "warum": "Decoupler et reprendre une acceptation ne visent que la carte acceptee par CE lauf (ou une carte marquee BE-LNB deja acceptee) ; lnb-akzeptieren la pose dans le meme lot, avant elles.",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/lnb-1.mjs:2137 (BLOCKED : « ce lot n a pas pu accepter sa propre carte »)",
+    "scripts/v10/schirm/proben/be/lnb-1.mjs:2001 (« die von DIESEM Lauf akzeptierte Karte »)"
+   ],
+   "statut": "prouvé",
+   "idempotent": true,
+   "achtung": "Le depot du temoin est idempotent (marque BE-LNB relue, rien de reecrit) ; l acceptation se rejoue sur la meme carte."
+  },
+  {
+   "semoir": "lohn:lohn-klaerung-fragen",
+   "verbraucher": [
+    "einsatzleiter:einsatzleiter-durch-klaerung-lohn"
+   ],
+   "warum": "La section « KLÄRUNGEN DES LOHNBÜROS » ne se rend que sur un cas « Frage gesendet », et depuis ae766b61 l Einsatzleitung ne repond qu au cas marque « BE-LOHN-S68 », celui que lohn-klaerung-fragen ouvre et interroge.",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/einsatzleiter-3.mjs:2633-2640 (« LA PRECONDITION PEUT VENIR D UN AUTRE LOT » : lohn-klaerung-fragen)",
+    "scripts/v10/schirm/proben/be/einsatzleiter-3.mjs:2669 (LOHN_MARKE = « BE-LOHN-S68 »)",
+    "scripts/v10/schirm/proben/be/lohn-1.mjs:1785-1800 (fallSichern, puis BLOCKED si le cas porte deja une question)"
+   ],
+   "statut": "prouvé",
+   "idempotent": false,
+   "aktiv": false,
+   "achtung": "HORS SERVICE en attendant Wilfrid. Rejoue sur le cas BE-LOHN-S68 qui porte deja sa question, il rend BLOCKED et efface son PASS sans rien reposer. Et quand le cas est sorti de la vue (libere par lohn-2), il en OUVRE un nouveau et le laisse « Frage gesendet » : un cas ouvert retient la Freigabe et le Monatsabschluss du mois pour TOUT LE MONDE (klaerung.js#offeneFaelleImMonat), et les ancres lohn-2 qui le refermeraient sont deja PASS, donc non rejouees."
+  },
+  {
+   "semoir": "lnb:lnb-klaerung-fragen",
+   "verbraucher": [
+    "einsatzleiter:einsatzleiter-durch-klaerung-ln"
+   ],
+   "warum": "La section des Klärungen du LN-Management ne se rend que sur une question du profil lnb au statut « offen », et aucun ecran de l Einsatzleitung ne peut la poser.",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/einsatzleiter-3.mjs:2506-2512 (« une question du profil lnb au statut offen doit exister »)",
+    "scripts/v10/schirm/proben/be/lnb-2.mjs:2807 (karteWaehlen … { nurEigen: true })"
+   ],
+   "statut": "prouvé",
+   "idempotent": false,
+   "achtung": "Chaque rejeu pose une question NEUVE (marque du lauf) sur une carte du moyeu BE-EL2 (nurEigen depuis 0654ad2e : plus jamais une carte de la campagne) ; rien ne la retire hors de la chaine."
+  },
+  {
+   "semoir": "einsatzleiter:einsatzleiter-durch-klaerung-ln",
+   "verbraucher": [
+    "lnb:lnb-klaerung-reponse-cloture"
+   ],
+   "warum": "La cloture ne se joue que sur un fil « beantwortet » d un Kasten BE-EL2 : la reponse de l Einsatzleitung, que le profil lnb ne peut pas poser.",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/lnb-2.mjs:2992-2999 (BLOCKED : « aucun fil de Klärung d un Kasten BE-EL2 … Il manque une reponse de l Einsatzleitung »)"
+   ],
+   "statut": "prouvé",
+   "idempotent": false,
+   "achtung": "Rejoue, il repond au PREMIER fil ouvert de la section (panels[0]), sans filtre de marque : s il reste une question de la campagne, c est elle qui recoit la reponse. Sans question ouverte, il rend BLOCKED et son PASS tombe."
+  },
+  {
+   "semoir": "fuhrpark:fuhrpark-anfrage-ma",
+   "verbraucher": [
+    "fuhrpark:fuhrpark-anfrage-beantworten"
+   ],
+   "warum": "La reponse ne vise qu une demande dont le motif porte « VT2609-BE » ou le motif du bloc « VT2609 · bloc BE (recette d ecran » ; fuhrpark-anfrage-ma la depose avec « VT2609-BE-FP4 ».",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/fuhrpark-2.mjs:233 (BLOC_MOTIF et traegtLotMarke : les deux marques reconnues)",
+    "scripts/v10/schirm/proben/be/fuhrpark-4.mjs:2080 (motif « VT2609-BE-FP4 … »)"
+   ],
+   "statut": "prouvé",
+   "idempotent": false,
+   "achtung": "Joue sous m15 par le rejeu d APRES le profil fuhrpark (be-lauf.mjs, UMSPIELER.fuhrpark) : le lauf principal ne le joue plus sous le compte fuhrpark. Rejoue comme semoir dans CE rejeu, il depose la demande que fuhrpark-anfrage-beantworten trouvera au tour suivant ; au tour meme, c est mitarbeiter-fahrzeug (profil mitarbeiter, joue avant) qui la fournit. Chaque depot est une demande de plus."
+  },
+  {
+   "semoir": "material:material-ma-rueckgabe-einreichen",
+   "verbraucher": [
+    "material:material-rueckgabe-freigeben",
+    "material:material-rueckgabe-ablehnen"
+   ],
+   "warum": "La Prüfung ne tranche qu une Rückgabe deposee AVEC PHOTO par un Mitarbeiter depuis « Mein Material », ancre nommee par les deux consommateurs.",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/material-3.mjs:1375 (material-rueckgabe-freigeben)",
+    "scripts/v10/schirm/proben/be/material-3.mjs:1463 (material-rueckgabe-ablehnen, eigeneRueckgabe : marque BE-MAT4-RUECK)"
+   ],
+   "statut": "prouvé",
+   "idempotent": false,
+   "achtung": "Joue sous m01 par le rejeu d AVANT le profil material (be-lauf.mjs, UMSPIELER.material, vorher) : zuRejouer le reprend dans CE rejeu quand un consommateur n est pas PASS, et la Rückgabe « BE-MAT4-RUECK » est au Prüfung quand le lot material-3 passe. Le lauf principal ne le joue plus sous le compte material (il y rendait BLOCKED et ecrasait son PASS). Une Rückgabe ne sert qu une decision : freigeben et ablehnen en consomment chacun une."
+  },
+  {
+   "semoir": "material:material-rueckgabe-ablehnen",
+   "verbraucher": [
+    "material:material-rueckgabe-decision-changer"
+   ],
+   "warum": "« Entscheidung ändern » ne dement qu une decision posee par ce lot (« 📝 » a la marque BE-MAT3) : c est material-rueckgabe-ablehnen qui la pose, sur la Rückgabe BE-MAT4 que material-ma-rueckgabe-einreichen depose. De proche en proche, le semoir de ablehnen se rejoue aussi.",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/material-3.mjs:1634 (« Precondition manquante : une decision posee par ce lot (ancre material-rueckgabe-ablehnen … »)",
+    "scripts/v10/schirm/proben/be/material-3.mjs:1463 (material-rueckgabe-ablehnen)"
+   ],
+   "statut": "prouvé",
+   "idempotent": false,
+   "achtung": "Chaque rejeu refuse une Rückgabe d essai de plus (article BE-MAT4 Verlustprobe, M01 debiteur de sa piece d essai) : il exige une Rückgabe BE-MAT4 fraiche, donc le rejeu de material-ma-rueckgabe-einreichen sous m01 avant le profil."
+  },
+  {
+   "semoir": "mitarbeiter:mitarbeiter-material-zurueck",
+   "verbraucher": [
+    "material:material-rueckgabe-freigeben",
+    "material:material-rueckgabe-ablehnen"
+   ],
+   "warum": "Meme ecran que material-ma-rueckgabe-einreichen (MaterialMaBereich, « ↩ Zurückbringen », photo Pflicht), joue sous le compte m01 : il depose la Rückgabe que la Prüfung attend. Les consommateurs ne nomment pourtant que l ancre material-4.",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/mitarbeiter-3.mjs:1546 (Zurückbringen avec photo)"
+   ],
+   "statut": "à confirmer",
+   "idempotent": false
+  },
+  {
+   "semoir": "mitarbeiter:mitarbeiter-fahrzeug",
+   "verbraucher": [
+    "fuhrpark:fuhrpark-anfrage-beantworten"
+   ],
+   "warum": "Sa demande (sous m01, profil mitarbeiter, joue avant le fuhrpark) porte le motif du bloc « VT2609 · bloc BE (recette d ecran, … » ; depuis le 24.09 le consommateur reconnait ce motif a cote de « VT2609-BE ». Au tour 5 il voyait deux de ces demandes et les rendait pour des demandes de la campagne.",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/fuhrpark-2.mjs:233 (BLOC_MOTIF et traegtLotMarke)",
+    "scripts/v10/schirm/proben/be/mitarbeiter-4.mjs:407 (MOTIF = « VT2609 · bloc BE (recette d ecran, 07.10.2026) : … »)"
+   ],
+   "statut": "prouvé",
+   "idempotent": false,
+   "achtung": "Chaque rejeu depose une demande de plus au nom de M01 ; le consommateur n en ferme qu une. Les demandes de trop restent ouvertes jusqu au rejeu suivant du consommateur (elles portent le motif du bloc, jamais un objet de la campagne)."
+  },
+  {
+   "semoir": "mitarbeiter:mitarbeiter-urlaub",
+   "verbraucher": [
+    "einsatzleiter:einsatzleiter-freigabe-decider",
+    "einsatzleiter:einsatzleiter-freigabe-zuruecknehmen",
+    "gf:chefin-einsatzfreigabe-zurueck"
+   ],
+   "warum": "NE SEME PAS LE CAS DU MOYEU : mitarbeiter-urlaub depose un Urlaub de novembre, loin de toute Schicht du moyeu. Depuis la decision n°5 (24.09), le cas « ⚖ EINSATZ FREIGEBEN » des trois consommateurs nait de la Freigabe-Probe : les semoirs SAAT mitarbeiter:urlaub-samstag (m01 demande le samedi 10.10) et gf:urlaub-samstag-genehmigen (la chefin l accorde), retires par gf:urlaub-samstag-storno. Entree gardee pour memoire, elle n agit pas.",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/einsatzleiter-4.mjs:85 (ENTSCHEIDUNG_3)",
+    "scripts/v10/schirm/proben/be/gf-2.mjs:228 (ENTSCHEIDUNG_4)",
+    "scripts/v10/schirm/proben/be/mitarbeiter-2.mjs:775-800 (antragStellen : la demande marquee est relue, jamais reposee)"
+   ],
+   "statut": "à confirmer",
+   "idempotent": true
+  },
+  {
+   "semoir": "mitarbeiter:mitarbeiter-vorschuss",
+   "verbraucher": [
+    "gf:chefin-vorschuss"
+   ],
+   "warum": "chefin-vorschuss attend « un Vorschuss depose sous un compte Mitarbeiter (rz-ma-vorschuss) » : il nomme la recette de campagne, pas l ancre BE, et prend n importe quelle carte decidable.",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/gf-2.mjs:1886"
+   ],
+   "statut": "à confirmer",
+   "idempotent": true
+  },
+  {
+   "semoir": "mitarbeiter:mitarbeiter-sonstige",
+   "verbraucher": [
+    "teamleiter:teamleiter-antrag-urlaub"
+   ],
+   "warum": "teamleiter-antrag-urlaub decide la premiere demande OUVERTE (de preference hors Urlaub), deposee « par un compte Mitarbeiter », sans marque. Les demandes BE de mitarbeiter-2 conviennent, mais rien ne les designe, et un rejeu les relit sans en deposer d autre.",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/teamleiter-3.mjs:984-1021"
+   ],
+   "statut": "à confirmer",
+   "idempotent": true
+  },
+  {
+   "semoir": "einsatzleiter:einsatzleiter-plan-material-auto",
+   "verbraucher": [
+    "kraftstoff:kraftstoff-auswertung-berechnen"
+   ],
+   "warum": "Le calcul d une semaine exige des Schichten « mit Auto » sur une semaine encore ouverte, posees « a la Planung (profil dispo / einsatzleiter) » ; material-auto coche « mit Auto » sur le Kasten BE-EL2 (« c est ce 🚗 que le profil Kraftstoff lira »). Rien ne dit que cette semaine sera la semaine non calculee que le Kraftstoff choisit.",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/einsatzleiter-2.mjs:2434",
+    "scripts/v10/schirm/proben/be/kraftstoff-3.mjs:2000-2009"
+   ],
+   "statut": "à confirmer",
+   "idempotent": false
+  },
+  {
+   "semoir": "kraftstoff:kraftstoff-auswertung-berechnen",
+   "verbraucher": [
+    "kraftstoff:kraftstoff-whatsapp-bericht"
+   ],
+   "warum": "Le rapport WhatsApp exige une semaine CALCULEE ET CHIFFREE ; « le bouton berechnen … c est la fonction voisine kraftstoff-auswertung-berechnen ».",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/kraftstoff-3.mjs:2209-2215"
+   ],
+   "statut": "prouvé",
+   "idempotent": false,
+   "aktiv": false,
+   "achtung": "HORS SERVICE en attendant Wilfrid. Calculer ecrit state:fuelwk[<semaine>] et aucun ecran ne le retire : chaque rejeu brule une semaine de campagne de plus ; sur une semaine deja calculee, il rend BLOCKED (« le fait que ce geste pose est DEJA pose ») et son PASS tombe sans rien apporter au rapport."
+  },
+  {
+   "semoir": "einsatzleiter:einsatzleiter-durch-nicht-durchgefuehrt",
+   "verbraucher": [
+    "kraftstoff:kraftstoff-rueckzahlung-anfordern"
+   ],
+   "warum": "Un cas « GELD MUSS ZURÜCK » nait d une Schicht Storniert / Ausfall ou d un homme retire du plan, « un geste de l Einsatzleitung » ; il faut en plus qu une Freigabe carburant de la chaine S ait ete versee a cet homme (nurKetteS depuis ae766b61). Aucune ancre n est nommee.",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/kraftstoff-2.mjs:83-87"
+   ],
+   "statut": "à confirmer",
+   "idempotent": false
+  },
+  {
+   "semoir": "verwaltung:verwaltung-dokument-hinzufuegen",
+   "verbraucher": [
+    "verwaltung:verwaltung-datencenter-pruefen"
+   ],
+   "warum": "NON PROUVE : le Datencenter ne controle qu une piece dont le NOM porte « VT2609 BE verwaltung » ; verwaltung-dokument-hinzufuegen nomme la sienne par sa NOTIZ « VT2609-BE-DOK », et le lot verwaltung-2 archive puis purge sa piece en fin de geste.",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/verwaltung-4.mjs:227 (MARKE = « VT2609 BE verwaltung »)",
+    "scripts/v10/schirm/proben/be/verwaltung-2.mjs:242 (DOK_MARKE = « VT2609-BE-DOK »)",
+    "scripts/v10/schirm/proben/be/verwaltung-2.mjs:69-76 (nettoyage du finally)"
+   ],
+   "statut": "à confirmer",
+   "idempotent": true
+  }
+ ],
+ "saat": [
+  {
+   "profil": "fahrgemeinschaft",
+   "nom": "fg-reste-abbau",
+   "fuer": [
+    "fahrgemeinschaft"
+   ],
+   "warum": "MENAGE du 24.09 (ordre de Wilfrid, « fais tout pour avoir 100% ») : des tours d avant la regle « chaque lot retire ce qu il pose » ont laisse sur le JOUR DE L HORLOGE (07.10, jamais le 08.10 de l equipage du lot) trois residus marques BE qui faussent toute analyse de covoiturage du jour ou bloquent une case du Vorschlag. Cinq Fahrten manuelles « BE-FG2 … » (deja mises a la corbeille par une autre fenetre le 24.09 a 02h00, motif « BE Reparatur 24.09 », 0 Fahrt active relue, Papierkorb 7 — le semoir en relit seulement l absence). La Fahrgemeinschaft « VT2609-B06 Nürnberg » (M14 Stefan Huber, M07 Kamil Nowak), confirmee par l ANCIEN lot einsatzleiter-4 au Treffpunkt « VT2609-BE-EL4 Treffpunkt », restee « Bestätigt » : rendue par « ↩ Bestätigung zurücknehmen », reconnue SEULEMENT a ce Treffpunkt (la preuve exigee par l ordre). Le probleme ⚠ ouvert dont le motif commence par « VT2609 · bloc BE (recette d'écran, 07.10.2026) » (pose par le lot mitarbeiter) : ferme par « ✓ klären ».",
+   "verbraucher": [],
+   "beweis": [
+    "scripts/v10/schirm/proben/be/fahrgemeinschaft-1.mjs:2300 (export const SAAT, « fg-reste-abbau » — reutilise meineFahrtenLoeschen, kartenLesen/gesteSpielen/istGruen/treffpunktVon et problemKlaeren, deja ecrits pour les propres cartes du lot)",
+    "scripts/v10/schirm/proben/be/fahrgemeinschaft-1.mjs:57 et 731-736 (fremdGrund : « celui qui l a posee … doit le rendre par ↩ Bestätigung zurücknehmen », deja la preuve documentee du Treffpunkt BE-EL4)",
+    "scripts/v10/schirm/proben/be/mitarbeiter-4.mjs:376 (MOTIF = « VT2609 · bloc BE (recette d'écran, 07.10.2026) : … », le probleme ⚠ pose par ce lot)"
+   ]
+  },
+  {
+   "profil": "kraftstoff",
+   "nom": "ks-reste-abbau",
+   "fuer": [
+    "kraftstoff"
+   ],
+   "warum": "MENAGE du 24.09 : la semence UNIQUE « … · BE-KS1 » de 7ee84b9f (avant les chaines A/R/V/B du 23.09.2026) a laisse une Anfrage ORPHELINE au Leitstand — Schicht B05 du 01.10, « offline eingereicht », sans Vorschlag ni Freigabe, sans lettre de chaine — qu aucun consommateur actuel ne reconnait (`traegtKette` ne mord que sur un jeton ENTIER). Le Leitstand peut la REFUSER par « ✕ Ablehnen » (porte deja ecrite pour kraftstoff-ablehnen, `ablehnenTunIntern`), avec un motif marque « BE-KS1 reste-abbau » que le semoir relit avant de reposer. 24.09.2026, 14 h (correcteur) — IL PREND AUSSI LES CINQ SEMENCES NUES QUE LA GENERATION « -BELEG » ABANDONNE. Depuis la decision de Wilfrid sur le justificatif, les consommateurs ne visent plus que « BE-KS1-<chaine>-BELEG » : les semences « BE-KS1-A / -R / -V / -GA / -GR » du 23 et du 24.09 ne sont visees par personne, et celles qui sont « eingereicht » resteraient orange au Leitstand pour toujours. Un second motif les nomme — la lettre de chaine SANS « -BELEG », jamais « -B » (la carte de l ancre mitarbeiter-kraftstoff-anfrage, vivante), jamais « BE-KS10 » — parce que le premier ne pouvait pas les prendre (MESURE : le motif de la semence unique refuse « BE-KS1-A », le tiret tue son lookahead). Il refuse desormais TOUTES les oranges visees en un passage, puis UN rechargement et la relecture de chacune : une carte deja traitee ne fait plus rendre PASS pendant que les autres restent orange. Ce qu il ne peut pas prendre (une carte nue DEJA decidee : plus de « ✕ Ablehnen », et une Freigabe ne se reprend pas) est liste dans son lu, jamais tu. LU AU STAGING le 24.09 : six cartes sous M01 — « BE-KS1 » deja abgelehnt, « -A » « -V » « -GA » angenommen, « -R » et « -GR » eingereicht ; ce sont ces deux dernieres qu il prend.",
+   "verbraucher": [],
+   "beweis": [
+    "scripts/v10/schirm/proben/be/kraftstoff-1.mjs:3028 (export const SAAT, « ks-reste-abbau » — reutilise zumLeitstand/volet/anfragenLesen/ablehnenTunIntern/monatsVerdikt/nachladenUndZurueck, deja ecrits pour kraftstoff-ablehnen)",
+    "scripts/v10/schirm/proben/be/kraftstoff-1.mjs:124-141 (les chaines A/R/V/B de 23.09.2026, qui remplacent la semence unique de 7ee84b9f)"
+   ]
+  },
+  {
+   "profil": "unterkunft",
+   "nom": "uk-reste-abbau",
+   "fuer": [
+    "unterkunft"
+   ],
+   "warum": "MENAGE du 24.09 : le quatrieme tour a laisse (1) quatre sejours de M01 sur la maison d essai « BE-UK belegung 2026-10-07 #1 », posee avant que ce lot ait son propre retrait — aucune porte ne retire UN sejour seul, le 🗑 de LA MAISON (marquee BE-UK, jamais une maison du monde) emporte tout en cascade ; (2) l Aushang « BE-Probe Bettenplan » toujours au Schwarzes Brett — son bouton « × » (`.edp-del`, SchwarzesBrett.jsx) existe pour ce compte et retire l annonce pour de bon. Le semoir NE TOUCHE PAS les trois « BE-Probe Zuordnung » ni le contrat « BE-Probe Vermieter » de VT2609-U01 Mannheim (maison DU MONDE, sans porte de suppression) : ceux-la restent a la fenetre finale.",
+   "verbraucher": [],
+   "beweis": [
+    "scripts/v10/schirm/proben/be/unterkunft-2.mjs:2476 (export const SAAT, « uk-reste-abbau » — reutilise hausProbeRueckbau/hausReste du lot 1, et frageBeantworten/bis/zuMitteilungen du lot 2)",
+    "scripts/v10/schirm/proben/be/unterkunft-1.mjs:836-850 (« LA SEULE PORTE QUI RETIRE SANS RIEN LAISSER est le 🗑 de la maison … Aucune porte ne retire UNE occupation »)",
+    "scripts/v10/schirm/proben/be/unterkunft-2.mjs:1121-1126 (les trois Zuordnungen de VT2609-U01 : « Aucune porte ne supprime une Zuordnung : on REFERME les actives »)",
+    "scripts/v10/schirm/proben/be/unterkunft-2.mjs:2476 (retire l Aushang « BE-Probe Bettenplan » par la porte de SchwarzesBrett.jsx : bouton « .edp-del », title « Löschen », visible quand darfVerwalten ; `an.loeschen(a.id, r.text)` le retire POUR DE BON)"
+   ]
+  },
+  {
+   "profil": "einsatzleiter",
+   "nom": "be-hub",
+   "fuer": [
+    "einsatzleiter",
+    "gf",
+    "lnb",
+    "fahrgemeinschaft",
+    "kraftstoff",
+    "statistiker",
+    "teamleiter",
+    "projektmanager",
+    "material",
+    "mitarbeiter",
+    "gf"
+   ],
+   "warum": "Le MOYEU BE-EL2, contrat de noms du pupitre (24.09) : « BE-EL2 Probekasten <jour> » jeudi (m01 et m02 confirmes, A-Nummer BE-EL2-A1, Kunde « Fwd », m01 aussi le vendredi), « BE-EL2 Zielkasten <jour> » vendredi sans homme, « BE-EL2 Anforderungskasten <jour> » vendredi avec un homme qui n est pas m01 ; depuis la decision n°5 (24.09), le Probekasten porte aussi m01 SEUL le SAMEDI 10.10 (la Freigabe-Probe sans paie : un Urlaub de ce samedi ne decompte aucun jour et ouvre quand meme la Freigabe). Seme EN PREMIER apres le Vorspiel, avant tout lot qui lit ces noms ; rejoue, il relit et ne repose que ce qui manque. Le Kunde « Fwd » n est PAS un nom « BE- » et c est voulu : le champ Kunde d un jour est le seul ecrivain de stammdaten.kunden (kundeMerken, App.jsx:6142 → 4081) et aucun ecran ne retire jamais un Kunde ; un nom neuf serait sans retour. « Fwd » est de KUNDEN_STANDARD (src/lib/stammdaten.js:4), donc toujours au Kundenstamm : kundeMerken sort a sa premiere ligne, rien n est ecrit, et le groupe du Baustellen-Register s en va avec le Kasten a be-hub-abbau. C est la precondition de projektmanager:pm-baustellen-uebernehmen, et hubPruefen la relit.",
+   "verbraucher": [
+    "einsatzleiter:einsatzleiter-plan-material-auto",
+    "einsatzleiter:einsatzleiter-plan-stellungnahme-banner",
+    "einsatzleiter:einsatzleiter-unbest-board-lecture",
+    "einsatzleiter:einsatzleiter-unbest-erinnern",
+    "einsatzleiter:einsatzleiter-unbest-rueckmeldung-erfassen",
+    "einsatzleiter:einsatzleiter-unbest-valider",
+    "einsatzleiter:einsatzleiter-unbest-verwerfen",
+    "einsatzleiter:einsatzleiter-fg-vorschlag-valider",
+    "einsatzleiter:einsatzleiter-freigabe-decider",
+    "einsatzleiter:einsatzleiter-freigabe-zuruecknehmen",
+    "einsatzleiter:einsatzleiter-unbest-fall-erledigt",
+    "gf:chefin-einsatzfreigabe-zurueck",
+    "lnb:lnb-ouvrir-avant-decider",
+    "lnb:lnb-akzeptieren",
+    "lnb:lnb-ablehnen",
+    "lnb:lnb-akzeptanz-zurueck",
+    "lnb:lnb-entkoppeln",
+    "lnb:lnb-neu-zuordnen",
+    "lnb:lnb-box-akzeptieren",
+    "lnb:lnb-box-manuell",
+    "lnb:lnb-zeitraum-multi",
+    "lnb:lnb-ln-hochladen",
+    "lnb:lnb-als-erhalten",
+    "lnb:lnb-box-zuordnung-aufheben",
+    "lnb:lnb-box-neu-zuordnen",
+    "lnb:lnb-sakra-anschreiben",
+    "lnb:lnb-ln-anfordern",
+    "lnb:lnb-datei-loeschen",
+    "lnb:lnb-klaerung-fragen",
+    "lnb:lnb-klaerung-reponse-cloture",
+    "lnb:lnb-rechnung-abgleich",
+    "lnb:lnb-rechnung-manuel-zeitraum-anr",
+    "lnb:lnb-postfach-dokument",
+    "statistiker:statistiker-finanzen-rechnung",
+    "teamleiter:teamleiter-ln-anfordern",
+    "kraftstoff:kraftstoff-lohnabzug-vorschlagen",
+    "kraftstoff:kraftstoff-rueckzahlung-anfordern",
+    "kraftstoff:kraftstoff-rueckzahlung-erledigen",
+    "kraftstoff:kraftstoff-nicht-zurueckgezahlt",
+    "kraftstoff:kraftstoff-rueckzahlung-wieder-oeffnen",
+    "projektmanager:pm-baustellen-uebernehmen",
+    "mitarbeiter:mitarbeiter-sakra-team",
+    "einsatzleiter:einsatzleiter-durch-klaerung-ln"
+   ],
+   "beweis": [
+    "scripts/v10/schirm/proben/be/einsatzleiter-2.mjs:1849-1890 (le contrat de noms, et qui le lit)",
+    "scripts/v10/schirm/proben/be/einsatzleiter-2.mjs:3647-3676 (SAAT « be-hub »)",
+    "scripts/v10/schirm/proben/be/einsatzleiter-2.mjs:1355 et 3004 (arbeitsKasten : les sept ancres du board et du Kasten)",
+    "scripts/v10/schirm/proben/be/einsatzleiter-4.mjs:791, 1261 et 1309 (freigabe-decider et fg-vorschlag-valider : le seul cas du moyeu, « Precondition : le moyeu du lot einsatzleiter-2 »)",
+    "scripts/v10/schirm/proben/be/gf-2.mjs:2538 (chefin-einsatzfreigabe-zurueck : le seul cas du moyeu)",
+    "scripts/v10/schirm/proben/be/lnb-1.mjs:1073-1105, lnb-2.mjs:677-715, 1400-1425, 2807 et 2992-2999, lnb-3.mjs:347-365 (Kasten BE-EL2 seul, ou d abord)",
+    "scripts/v10/schirm/proben/be/statistiker-3.mjs:1581 et 1636 (finanzen-rechnung : les trois Kästen du moyeu)",
+    "scripts/v10/schirm/proben/be/teamleiter-3.mjs:824 et 841 (ln-anfordern : « BE-EL2 Anforderungskasten »)",
+    "scripts/v10/schirm/proben/be/kraftstoff-2.mjs:193-205 (la chaine S : la Schicht BE-EL2 du 09.10 de m01 ; S_BETRAG encore null)",
+    "scripts/v10/schirm/proben/be/projektmanager-1.mjs:131-138 (pm-baustellen-uebernehmen : le Kunde du contrat, KUNDE_STABIL — « Fwd », de KUNDEN_STANDARD ; la decision n°19 du pupitre n a plus d objet, rien n est ajoute au Kundenstamm)",
+    "scripts/v10/schirm/proben/be/einsatzleiter-2.mjs:2385 (24.09, decision n°5 : le samedi du Probekasten, m01 seul — ligne de 6e310563 + freigabe-1a + freigabe-1b)",
+    "scripts/v10/schirm/proben/be/einsatzleiter-2.mjs:2206 (hubFaellig : le samedi ne se confirme que rouge, jamais reconfirme apres le « pendeln » de l accord)"
+   ]
+  },
+  {
+   "profil": "einsatzleiter",
+   "nom": "lnb-boxen",
+   "fuer": [
+    "lnb"
+   ],
+   "warum": "Tour 6c (24.09 ~07:35, paquet index-Bc8aVToH.js) : lnb 1/15 PASS, dix BLOCKED « aucune box ou deposer un temoin ». Treize ancres lnb se partageaient le seul « BE-EL2 Probekasten » du moyeu, que chaque geste laisse dans un etat different (depot, acceptation, Zeitraum, « per WhatsApp erhalten » irreversible, deplacement) ; au tour suivant la box n etait plus « ohne LN sans depot etranger ». Le semoir pose, sous le compte einsatzleiter (seul a poser un Kasten), UNE box par ancre qui consomme une box, plus une seconde pour les deux ancres de deplacement : « BE-EL2 LNB-<role> <jour> » (contrat _lnb-boxen.mjs), sans homme (aucune Schicht : ni paie, ni board, ni cloche), le LUNDI de la semaine du geste (hors de la fenetre jeudi-samedi du Probekasten que balaie la passe de masse de lnb-zeitraum-multi) ; la box Rechnung SEULE le dimanche avec son A-Nummer BE-LNB-A1. Chaque box du tour deja presente est RETIREE (× du Kasten, cascade baustellenLoeschplan par le NOM, mot LÖSCHEN) puis reposee neuve : l etat qu un tour a laisse ne se relit jamais au suivant. Les deux boxes de la fenetre (Rechnung, Postfach) ne sont posees que si elles manquent : aucun tour ne les consomme, la restauration de la photo A les rend neuves. Un rechargement, puis la relecture qui fait foi (chaque titre une fois, sur SA colonne, sans homme, l A-Nummer relue). Seme APRES be-hub et avant tout profil ; budget de 13 min (be-treiben coupe un semoir a 20, demarrage et relecture compris ; les deux boxes de la fenetre passent en tete), au-dela il rend FAIL en nommant les boxes manquantes. Pas idempotent au sens strict : un rejeu RE-RETIRE et repose les boxes du tour (voulu : neuves a chaque semis).",
+   "verbraucher": [
+    "lnb:lnb-akzeptieren",
+    "lnb:lnb-akzeptanz-zurueck",
+    "lnb:lnb-entkoppeln",
+    "lnb:lnb-neu-zuordnen",
+    "lnb:lnb-ln-hochladen",
+    "lnb:lnb-als-erhalten",
+    "lnb:lnb-box-zuordnung-aufheben",
+    "lnb:lnb-box-neu-zuordnen",
+    "lnb:lnb-postfach-dokument",
+    "lnb:lnb-rechnung-abgleich",
+    "lnb:lnb-rechnung-manuel-zeitraum-anr"
+   ],
+   "beweis": [
+    "scripts/v10/schirm/proben/be/einsatzleiter-2.mjs:4451 (export const SAAT, « lnb-boxen » → lnbBoxenSichern, l.2913)",
+    "scripts/v10/schirm/proben/be/_lnb-boxen.mjs:86 (LNB_BOXEN : le role, l ancre, la colonne, « erneuern »)",
+    "scripts/v10/schirm/proben/be/lnb-1.mjs:1755 (lnb-akzeptieren sur « LNB-Akzeptieren » ; l.2039, 2167, 2306 et 2381 : zurueck, entkoppeln, neu-zuordnen depart et arrivee)",
+    "scripts/v10/schirm/proben/be/lnb-2.mjs:1520 (lnb-ln-hochladen sur « LNB-Hochladen » ; l.1653, 1839, 2062 : als-erhalten, box-zuordnung-aufheben, box-neu-zuordnen)",
+    "scripts/v10/schirm/proben/be/lnb-3.mjs:1983 (la box Rechnung et la box Postfach de la fenetre, section 7)"
+   ]
+  },
+  {
+   "profil": "einsatzleiter",
+   "nom": "material-stornokasten",
+   "fuer": [
+    "material"
+   ],
+   "warum": "material-kaskade-storno exige un jour « Storniert » sur une Baustelle, pose par l Einsatzleitung ; la campagne n en offre que sur des Schichten d hommes. Le semoir pose, sous le compte einsatzleiter, un Kasten VIDE « BE-MAT1 Stornokasten <jour> » dans la semaine du jour de la page, met son jour a « Storniert » (boite « Grund für diesen Status? » remplie de sa marque), relit apres rechargement, et refuse s il trouve un homme dans la case. Aucune paie, aucune cloche. Relit sans reposer. Le nom est un contrat de deux lots (material-1 STORNO_KASTEN_PRAEFIX, einsatzleiter-2 STORNO_KASTEN), tenu par le banc.",
+   "verbraucher": [
+    "material:material-kaskade-storno"
+   ],
+   "beweis": [
+    "scripts/v10/schirm/proben/be/einsatzleiter-2.mjs:4570 (SAAT « material-stornokasten »)",
+    "scripts/v10/schirm/proben/be/material-1.mjs:153 (STORNO_KASTEN_PRAEFIX)",
+    "scripts/v10/schirm/proben/be/material-1.mjs:2230 (material-kaskade-storno)"
+   ]
+  },
+  {
+   "profil": "teamleiter",
+   "nom": "ziel-el",
+   "fuer": [
+    "einsatzleiter"
+   ],
+   "warum": "Le Ziel « BE-TL Ziel EL <jour> » de l Abteilung einsatzleiter (KOORDINATION › Ziele, compte teamleiter), le seul que einsatzleiter-todos-ziele-bericht touche ; seme apres le Vorspiel, donc avant le profil einsatzleiter. Le semoir relit un Ziel encore ouvert au lieu d en poser un second, et ne pose rien quand son consommateur est deja PASS.",
+   "verbraucher": [
+    "einsatzleiter:einsatzleiter-todos-ziele-bericht"
+   ],
+   "beweis": [
+    "scripts/v10/schirm/proben/be/einsatzleiter-5.mjs:1300 (« Précondition : le semoir SAAT ziel-el du lot teamleiter-2 … AVANT le profil einsatzleiter »)",
+    "scripts/v10/schirm/proben/be/teamleiter-2.mjs:2064-2075 (SAAT « ziel-el »)"
+   ]
+  },
+  {
+   "profil": "teamleiter",
+   "nom": "aufgabe-gestern",
+   "uhr": "2026-10-06T08:00:00+02:00",
+   "fuer": [
+    "teamleiter"
+   ],
+   "warum": "teamleiter-eskalation-aufgabe-fallige exige une Aufgabe posee par CE profil, assignee, sans Organisation, vieille de plus de 24 h ; be-lauf fixe l horloge de la page a 2026-10-07 10:00 a chaque lancement, pose et lecture confondues. Le semoir pose la tache « BE-TL eskal … » sous l horloge du 06.10 08:00 (26 h avant) ; koordination/logic.js eskalationsFaelligeAufgaben compare createdAt et now, tous deux lus dans la page. Idempotent : une ligne « BE-TL eskal » existante se relit par prefixe.",
+   "verbraucher": [
+    "teamleiter:teamleiter-eskalation-aufgabe-fallige"
+   ],
+   "beweis": [
+    "scripts/v10/schirm/proben/be/teamleiter-1.mjs:728 (aufgabeAnlegen, deja utilisee par neuf ancres du lot)",
+    "scripts/v10/schirm/proben/be/teamleiter-2.mjs:1643 (teamleiter-eskalation-aufgabe-fallige)"
+   ]
+  },
+  {
+   "profil": "mitarbeiter",
+   "nom": "kraftstoff-saat",
+   "fuer": [
+    "kraftstoff",
+    "mitarbeiter",
+    "gf"
+   ],
+   "warum": "Les semences Kraftstoff BE-KS1-A-BELEG (accepter, Tankbeleg, controle), BE-KS1-R-BELEG (refuser puis rouvrir), BE-KS1-V-BELEG (Belegverlust) pour le Leitstand, BE-KS1-GA-BELEG et BE-KS1-GR-BELEG pour la Geschaeftsfuehrung, deposees a zero kilometre par le semoir SAAT de mitarbeiter-2 sous m01, « en tete de tour, apres le Vorspiel du mois ». 24.09.2026, 14 h, DECISION DE WILFRID (reco n°9 de la fenetre Gate Sweep) : CHAQUE SEMENCE PORTE UN JUSTIFICATIF — un PNG marque par la recette, joint a l etape 5 du stepper et relu avant l envoi. Sans piece, la garde dateiGeprueft du Leitstand (LeitstandAnfragen.jsx : alleDateien.every(...)) est levee D OFFICE et un « ✓ Annehmen » ne prouve rien d elle ; les consommateurs EXIGENT desormais d avoir ouvert au moins un justificatif, sinon BLOCKED qui nomme la semence nue. D ou la marque de GENERATION « -BELEG » : « Meine Anfragen » ne montre pas les pieces d une Anfrage, le semoir ne peut donc pas voir si une semence d avant la decision en porte une ; le jeton entier (celui qui n admet apres lui ni caractere de mot ni tiret) ecarte les semences nues d avant, devenues des cartes du monde que plus aucune ancre ne vise. Chaque consommateur ne lit que SA chaine. Une semence de la chaine qui attend « eingereicht » est RELUE, jamais doublee ; R, GR (reversibles) et V (dont la Freigabe est l etat de travail) sont relues ; A et GA, une fois DECIDEES, reprennent une Anfrage NEUVE seulement si un de leurs decideurs n est pas PASS au registre — registre illisible : on ne depose pas, le doute ne fabrique pas une seconde Freigabe — et 24.09.2026 (correcteur) « illisible » veut desormais dire ce qu il dit : un FICHIER de registre absent (arbre exporte sans PROBE, worktree neuf, profil renomme) ou une ancre inconnue du plan rendent NULL, la ou le lecteur rendait « jamais jouee » et faisait donc deposer une seconde Anfrage sur un doute. DEUXIEME SORTIE, celle de la regle du relire : une carte de la generation qui attend « eingereicht » mais dont un consommateur a inscrit au registre que le justificatif est INUTILISABLE au Leitstand (aucune piece, ou piece annoncee et introuvable) ne sera jamais decidee, et le semoir ne peut pas la remplacer puisqu elle occupe la chaine : il rend BLOCKED en la nommant, jamais PASS — sans quoi son vert commenterait un desastre qu il connait, et le motif du consommateur (« c est lui qu il faut rejouer ») designerait un remede inerte. Elle se tranche au pupitre, apres quoi le tour suivant repose une semence porteuse. Pas de retrait.",
+   "verbraucher": [
+    "kraftstoff:kraftstoff-annehmen",
+    "kraftstoff:kraftstoff-freigabe-korrigieren",
+    "kraftstoff:kraftstoff-tankbeleg-pruefen",
+    "kraftstoff:kraftstoff-pruefung-wieder-oeffnen",
+    "kraftstoff:kraftstoff-erinnern",
+    "kraftstoff:kraftstoff-ablehnen",
+    "kraftstoff:kraftstoff-wieder-oeffnen",
+    "kraftstoff:kraftstoff-belegverlust",
+    "kraftstoff:kraftstoff-belegverlust-zuruecknehmen",
+    "kraftstoff:kraftstoff-buchung-zuruecknehmen",
+    "mitarbeiter:mitarbeiter-kraftstoff-beleg",
+    "gf:chefin-fuel-annehmen",
+    "gf:chefin-fuel-ablehnen"
+   ],
+   "beweis": [
+    "scripts/v10/schirm/proben/be/mitarbeiter-2.mjs:3163 (export const SAAT, « kraftstoff-saat » ; le depot porte son justificatif l.3215, `beleg: ksBelegEtikett(kette)`)",
+    "scripts/v10/schirm/proben/be/_ks-beleg.mjs:139 (saatKetteFaellig : la regle du redepot, fonction pure ; KS_SAAT_KETTEN l.65, KS_SAAT_ENTSCHEIDER l.92, ksBelegeOeffnen l.290 ; l.114-138 : la porte du jour, cherchee et non trouvee)",
+    "scripts/v10/schirm/proben/be/kraftstoff-1.mjs:320 (KETTE : les chaines A, R, V par le jeton « -BELEG » ; belegePflicht l.1315 exige la piece avant toute decision)",
+    "scripts/v10/schirm/proben/be/gf-2.mjs:268 (GF_KETTE : GA et GR ; chefin-fuel-annehmen l.2254 et chefin-fuel-ablehnen l.2531 ouvrent chaque justificatif avant de decider)"
+   ]
+  },
+  {
+   "profil": "material",
+   "nom": "material-uebergabe-saat",
+   "fuer": [
+    "material",
+    "mitarbeiter"
+   ],
+   "warum": "La remise « am Ausgabeort ablegen » NON REPONDUE vers M01 (« VT2609 Verbrauchsmaterial », marque BE-MAT2), deposee par le semoir SAAT de material-2 sous le compte material (24.09). mitarbeiter-material-uebergabe (profil mitarbeiter, sous m01) l attend ; le lot material, joue APRES le mitarbeiter, la deposait toujours trop tard pour le tour du salarie. Relit sans reposer si la remise du lot existe deja. Pas de retrait : la confirmation par le salarie la consomme. 24.09 : material-ma-uebergabe-bestaetigen n est PAS son consommateur (il ne repond qu a une remise de l article d essai de material-4) : c est ma-uebergabe-saat qui la sert.",
+   "verbraucher": [
+    "mitarbeiter:mitarbeiter-material-uebergabe"
+   ],
+   "beweis": [
+    "scripts/v10/schirm/proben/be/material-2.mjs:2810 (export const SAAT, « material-uebergabe-saat »)",
+    "scripts/v10/schirm/proben/be/material-4.mjs:3353 (ma-uebergabe-saat : la remise de material-ma-uebergabe-bestaetigen)"
+   ]
+  },
+  {
+   "profil": "material",
+   "nom": "ma-uebergabe-saat",
+   "fuer": [
+    "material"
+   ],
+   "warum": "material-ma-uebergabe-bestaetigen (rejouee sous m01 AVANT le profil material) ne repond qu a une remise « am Ausgabeort ablegen » de l article d essai de material-4 ; material-uebergabe-saat (material-2) en pose une de « VT2609 Verbrauchsmaterial », que mitarbeiter-material-uebergabe consomme. Ce semoir pose, sous le compte material, UNE piece de « BE-MAT4 Verlustprobe <jour> » en route vers M01, Notiz « BE-MAT4-UEB <jour> », relue au Journal de Material-QR apres rechargement ; material-annahme-korrigieren reconnait ensuite cette marque sur la remise confirmee. Relit sans reposer si une remise du lot attend deja.",
+   "verbraucher": [
+    "material:material-ma-uebergabe-bestaetigen",
+    "material:material-annahme-korrigieren"
+   ],
+   "beweis": [
+    "scripts/v10/schirm/proben/be/material-4.mjs:3353 (SAAT « ma-uebergabe-saat »)",
+    "scripts/v10/schirm/proben/be/material-4.mjs:2248 (material-ma-uebergabe-bestaetigen)",
+    "scripts/v10/schirm/proben/be/material-3.mjs:2288 (material-annahme-korrigieren, eigeneRemise : marque BE-MAT4-UEB)"
+   ]
+  },
+  {
+   "profil": "lohn",
+   "nom": "lohnabrechnung-m01",
+   "fuer": [
+    "mitarbeiter"
+   ],
+   "warum": "Aucun bulletin n est depose pour M01 dans le monde : mitarbeiter-lohnabrechnung n a rien a telecharger. Le semoir depose, par l ecran « Lohnabrechnungen » (vue lohn) sous le compte lohn, un PDF temoin « BE-LOHN4-M01-Probe-2026-10.pdf » pour M01, mois 2026-10 ; le nom de fichier est la marque, rendue dans la ligne (.fns) et dans le telechargement (a[download]). Idempotent : un bulletin marque deja depose se relit, rien n est repose. La croix de retrait est mesuree avant la pose. Relecture apres un rechargement. Laisse une cloche « Deine Lohnabrechnung ist da » chez M01. Seme apres le Vorspiel : le consommateur se joue au meme tour.",
+   "verbraucher": [
+    "mitarbeiter:mitarbeiter-lohnabrechnung"
+   ],
+   "beweis": [
+    "scripts/v10/schirm/proben/be/lohn-4.mjs:2578 (export const SAAT, « lohnabrechnung-m01 »)",
+    "scripts/v10/schirm/proben/be/mitarbeiter-3.mjs:2120 (mitarbeiter-lohnabrechnung : ne telecharge que la ligne marquee BE-LOHN4-M01)"
+   ]
+  },
+  {
+   "profil": "mitarbeiter",
+   "nom": "urlaub-samstag",
+   "fuer": [
+    "einsatzleiter",
+    "gf"
+   ],
+   "warum": "Decision n°5 (24.09, « fais tout pour avoir 100 % »), variante SANS PAIE : m01 demande un Urlaub pour le SAMEDI 10.10, jour ou le moyeu be-hub le pose SEUL sur le Probekasten BE-EL2, Anmerkung « BE-EL2 Freigabe-Probe ». Le formulaire accepte un samedi (AntragModal.ok, App.jsx:15406-15453, ne juge que la forme de la date et le chevauchement de meme type ; submit, App.jsx:13504-13611, et abwesenheitTor.erfassen, abwesenheit/repository.js:92-117, rien d autre). Le depot seul ne change rien (urlaubGenehmigtWirkung n est appelee qu a l accord, App.jsx:8433). Joue sous m01 APRES be-hub (precondition : la carte du samedi dans son plan, sinon BLOCKED) et AVANT l accord de la chefin. Idempotent : une demande marquee encore vivante (classe de .st-chip : eingereicht, in_pruefung, rueckfrage, genehmigt) se relit ; une demande « storniert » d une pose precedente n empeche pas une pose neuve. PASS apres un rechargement, la ligne relue « eingereicht » et la file locale state:antraege vide.",
+   "verbraucher": [
+    "einsatzleiter:einsatzleiter-freigabe-decider",
+    "einsatzleiter:einsatzleiter-freigabe-zuruecknehmen",
+    "einsatzleiter:einsatzleiter-unbest-fall-erledigt",
+    "gf:chefin-einsatzfreigabe-zurueck"
+   ],
+   "beweis": [
+    "scripts/v10/schirm/proben/be/mitarbeiter-4.mjs:2054 (export const SAAT, « urlaub-samstag » : precondition, relecture, depot, un rechargement)",
+    "scripts/v10/schirm/proben/be/mitarbeiter-4.mjs:1908 (en-tete : pourquoi un samedi, lu dans le code)"
+   ]
+  },
+  {
+   "profil": "gf",
+   "nom": "urlaub-samstag-genehmigen",
+   "fuer": [
+    "einsatzleiter",
+    "gf"
+   ],
+   "warum": "La chefin ACCORDE la demande de m01 marquee « BE-EL2 Freigabe-Probe » du 10.10 (Anträge, « Genehmigen »), APRES le depot de m01 et AVANT le profil einsatzleiter. La porte de retour se mesure avant : les deux portes de decision de la ligne (darfEntscheiden, App.jsx:8554-8561) prouvent « → stornieren » une fois accordee (meme condition, App.jsx:8567-8601). Accorder un samedi ne decompte rien (urlaubVerbuchen sort sur urlaubstage = 0, verwaltung/repository.js:1811 ; verwaltung/logic.js:974-985) et le Nachweis ne compte que les jours ouvres (lohn/nachweis.js:1133-1141), mais la promesse se resout et freigabeAnfordern ouvre la Freigabe (App.jsx:8182-8188 → einsaetzeImZeitraum, woche.js:535, filtre de date sur les sept jours). Le geste relit la Freigabe « offen » (⚖, m01, 10.10, puce BE-EL2), puis, si la Zuweisung du samedi etait VERTE, fait naitre le Planungs-Fall par une lecture du plan (App.jsx:4380-4393 → abwesenheitAbgleichen) et le relit sur le board ; un rechargement, les deux faits relus. Idempotent : une demande deja accordee se relit ; accordee SANS Freigabe (le samedi manquait a l accord), elle est remise « → offen » puis reaccordee, une fois.",
+   "verbraucher": [
+    "einsatzleiter:einsatzleiter-freigabe-decider",
+    "einsatzleiter:einsatzleiter-freigabe-zuruecknehmen",
+    "einsatzleiter:einsatzleiter-unbest-fall-erledigt",
+    "gf:chefin-einsatzfreigabe-zurueck"
+   ],
+   "beweis": [
+    "scripts/v10/schirm/proben/be/gf-2.mjs:3810 (export const SAAT, « urlaub-samstag-genehmigen »)",
+    "scripts/v10/schirm/proben/be/gf-2.mjs:3568 (en-tete : les faits lus dans le code, et le retour)",
+    "scripts/v10/schirm/proben/be/einsatzleiter-4.mjs:92 (ENTSCHEIDUNG_3 : la precondition nommee par les consommateurs)",
+    "scripts/v10/schirm/proben/be/einsatzleiter-3.mjs:1294 (einsatzleiter-unbest-fall-erledigt : le seul cas de la Freigabe-Probe)"
+   ]
+  },
+  {
+   "profil": "lnb",
+   "nom": "klaerung-el",
+   "fuer": [
+    "einsatzleiter"
+   ],
+   "warum": "La section « KLÄRUNGEN DES LN-MANAGEMENTS » de la Durchführung ne se rend que s il existe une Klärung du LN-Management au statut « offen » (DurchfuehrungBoard.jsx:383, offeneFragen l.73, toutes semaines confondues). Seul le LN-Management la pose (klaerungRepository.fragen, ln/klaerung.js:54, bouton « ❓ Einsatzleitung fragen ») ; l ancre lnb-klaerung-fragen la posait, mais elle se joue APRES le profil einsatzleiter et ne se rejoue plus une fois PASS : au tour 6c (24.09 05:27Z) plus aucune Klärung n etait « offen » et einsatzleiter-durch-klaerung-ln rendait BLOCKED. Le semoir pose, sous le compte lnb et avant le profil einsatzleiter, une Klärung marquee « BE-LNB-SAAT klaerung-el » sur le moyeu BE-EL2 (nurEigen, jamais une carte de la campagne), la relit dans son fil puis apres un rechargement, pastille « WARTET AUF DIE EINSATZLEITUNG » comprise. Idempotent : consommateur deja PASS au registre, rien n est pose ; un fil du lot (« VT2609-BE-LNB ») encore « offen » sur une carte BE-EL2 est relu sans rien ecrire. Pas de retrait : la reponse de l ancre consommatrice (klaerungRepository.antworten, klaerung.js:104-111) fait quitter les « offen » au fil, lnb-klaerung-reponse-cloture le clot, et be-hub-abbau l emporte avec le Kasten (baustelleCascade.js:797-812).",
+   "verbraucher": [
+    "einsatzleiter:einsatzleiter-durch-klaerung-ln"
+   ],
+   "beweis": [
+    "scripts/v10/schirm/proben/be/lnb-2.mjs:3527 (export const SAAT, « klaerung-el » — reutilise aufstellen/kartenLesen/karteWaehlen nurEigen/karteKnopf/karteFeld/klaerungLesen de lnb-klaerung-fragen)",
+    "scripts/v10/schirm/proben/be/lnb-2.mjs:3352 (en-tete : pourquoi, retour, idempotence)",
+    "scripts/v10/schirm/proben/be/einsatzleiter-3.mjs:2748 (einsatzleiter-durch-klaerung-ln : ne repond qu a une Klärung du lot lnb, marque « VT2609-BE-LNB », sur un Kasten BE-EL2)",
+    "scripts/v10/schirm/proben/be/lnb-2.mjs:2840 (lnb-klaerung-fragen : la meme porte, jouee apres le profil einsatzleiter)"
+   ]
+  },
+  {
+   "profil": "lohn",
+   "nom": "lohnabrechnung-m01-zurueck",
+   "wann": "ende",
+   "abbauVon": "lohn:lohnabrechnung-m01",
+   "warum": "Le poseur retire son bulletin temoin quand mitarbeiter-lohnabrechnung est PASS au registre, en fin de tour complet, une fois par pose : la croix « × » de SA seule ligne (nom de fichier verifie dans le meme evaluate que le clic), boite « Diese Lohnabrechnung löschen? » remplie de son motif, relecture positive apres rechargement (le compte « (N) » du titre baisse). Jamais « Speicher › freigeben », qui viderait tous les bulletins.",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/lohn-4.mjs:2679 (« lohnabrechnung-m01-zurueck »)"
+   ]
+  },
+  {
+   "profil": "gf",
+   "nom": "urlaub-samstag-storno",
+   "wann": "ende",
+   "abbauVon": "gf:urlaub-samstag-genehmigen",
+   "warum": "Le RETOUR de la Freigabe-Probe, en fin de tour complet, une fois par pose, quand les quatre consommateurs sont PASS au registre : la Freigabe doit etre « offen » pour devenir « hinfällig » (urlaubStornieren, verwaltung/repository.js:2317-2358 — le cas « conge pose sur un week-end » y est ecrit) ; une decision qui porte NOTRE marque (VT2609-BE-EL4 ou BE-GF2) est d abord reprise (« ↩ Entscheidung zurücknehmen », motif), une decision sans elle arrete le retrait (BLOCKED). Puis « → stornieren » (le 2e des trois liens de la ligne accordee, boite verifiee par sa STRUCTURE : un seul champ de motif sur une ligne), relecture « storniert » et « ⊘ hinfällig », un rechargement, les deux relus. Joue AVANT be-hub-abbau. Aucun jour ne revient (aucun n etait parti) ; cloche « Urlaub storniert » a m01.",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/gf-2.mjs:3906 (« urlaub-samstag-storno »)"
+   ]
+  },
+  {
+   "profil": "mitarbeiter",
+   "nom": "urlaub-samstag-quittung",
+   "wann": "ende",
+   "abbauVon": "mitarbeiter:urlaub-samstag",
+   "warum": "Le retour relu du cote de m01, APRES gf:urlaub-samstag-storno, une fois par pose et quand les quatre consommateurs sont PASS : sa demande « storniert » et plus aucune vivante (classe de .st-chip), le samedi de son plan sans pastille d absence, la cloche « 2026-10-10 → 2026-10-10 » envoyee par urlaubStornieren ; un rechargement et la demande relue. BLOCKED quand la demande est encore accordee (le retrait gf n a pas eu lieu) : il se rejoue au tour suivant. Ce retrait ne defait rien lui-meme (l homme n a aucune porte de retrait, App.jsx:15078-15088) : il ferme la pose du semoir m01 dans le registre, pour qu elle ne se reseme pas tant que tout est vert.",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/mitarbeiter-4.mjs:2156 (« urlaub-samstag-quittung »)"
+   ]
+  },
+  {
+   "profil": "teamleiter",
+   "nom": "ziel-el-abbau",
+   "wann": "ende",
+   "abbauVon": "teamleiter:ziel-el",
+   "warum": "Le poseur retire son Ziel « BE-TL Ziel EL » quand einsatzleiter-todos-ziele-bericht est PASS au registre (le semoir lui-meme refuse sinon), en fin de tour complet, une fois par pose.",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/teamleiter-2.mjs:2076 (« ziel-el-abbau »)",
+    "scripts/v10/schirm/proben/be/einsatzleiter-5.mjs:1388-1391 (« supprime par son poseur … joue quand cette ancre est PASS »)"
+   ]
+  },
+  {
+   "profil": "teamleiter",
+   "nom": "aufgabe-gestern-abbau",
+   "wann": "ende",
+   "abbauVon": "teamleiter:aufgabe-gestern",
+   "warum": "Retire la tache « BE-TL eskal » par le 🗑 de son poseur (boite de danger, motif obligatoire, disparition relue), meme mecanique que teamleiter-aufgabe-loeschen, en fin de tour complet quand le consommateur est PASS.",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/teamleiter-1.mjs:728 (aufgabeAnlegen et la suppression de teamleiter-aufgabe-loeschen)"
+   ]
+  },
+  {
+   "profil": "einsatzleiter",
+   "nom": "lnb-boxen-abbau",
+   "wann": "ende",
+   "abbauVon": "einsatzleiter:lnb-boxen",
+   "warum": "Le retrait de TOUTE la famille « BE-EL2 LNB-… » par le × de chaque Kasten (boite remplie de son motif et du mot LÖSCHEN, cascade baustellenLoeschplan par le NOM : elle emporte les LN temoins, Zuordnungen, marquages et reclamations poses par les ancres lnb, objets de la suite deja prouves au registre), puis un rechargement et l absence relue. Joue en fin de tour complet, une fois par pose, quand les onze consommateurs sont PASS (les quatre de la fenetre compris) ; avant be-hub-abbau. Tant qu un consommateur attend, les boxes restent, et le semis du tour suivant retire et repose celles du tour.",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/einsatzleiter-2.mjs:4458 (« lnb-boxen-abbau » → lnbBoxenAbbauen, l.2982)"
+   ]
+  },
+  {
+   "profil": "material",
+   "nom": "ma-uebergabe-saat-quittung",
+   "wann": "ende",
+   "abbauVon": "material:ma-uebergabe-saat",
+   "warum": "La cloture de la pose, en fin de tour complet quand ses deux consommateurs sont PASS : le Journal ne porte plus aucune remise « BE-MAT4-UEB » en attente de reponse. Elle ne defait rien (une Übergabe acceptee est une decision de l homme, et la piece reste chez M01) ; elle rend BLOCKED tant qu une remise attend, et se rejoue au tour suivant.",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/material-4.mjs:3396 (SAAT « ma-uebergabe-saat-quittung »)"
+   ]
+  },
+  {
+   "profil": "einsatzleiter",
+   "nom": "material-stornokasten-abbau",
+   "wann": "ende",
+   "abbauVon": "einsatzleiter:material-stornokasten",
+   "warum": "Le poseur supprime son Kasten « BE-MAT1 Stornokasten <jour> » par le « × » du Kasten (mot LÖSCHEN, motif marque), en fin de tour complet, une fois par pose, quand material-kaskade-storno est PASS ; la cascade du Kasten emporte la position material que la cascade de storno y a laissee. Absence relue apres rechargement.",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/einsatzleiter-2.mjs:4576 (SAAT « material-stornokasten-abbau »)"
+   ]
+  },
+  {
+   "profil": "fuhrpark",
+   "nom": "fp-pruefwagen-uebergabe",
+   "wann": "umspieler",
+   "fuer": [
+    "fuhrpark"
+   ],
+   "warum": "fuhrpark-panne-melden-ma exige un vehicule attribue au salarie, fuhrpark-qr-selfservice-ma un vehicule « BE- » qui porte un proces-verbal et un permis fahrbereit pour le scanneur ; m15 n a ni l un ni l autre (austritt 2026-10-05). Joue par le conducteur dans la liste de rejeu du profil fuhrpark, juste AVANT le rejeu sous m02 : le Fuhrpark signe l Übernahme de « BE-FP1 A » (vehicule du lot fuhrpark-1) pour son conducteur (fahrerWaehlen : m02) apres avoir pose vehicule et permis s ils manquent ; relue au tableau des proces-verbaux et sur la carte apres rechargement. Refuse une voiture dans la main d un tiers ; relit sans resigner une voiture deja remise. Premier releve de compteur : PRUEFWAGEN_START_KM (decision du pupitre, ce vehicule seul).",
+   "verbraucher": [
+    "fuhrpark:fuhrpark-panne-melden-ma",
+    "fuhrpark:fuhrpark-qr-selfservice-ma"
+   ],
+   "beweis": [
+    "scripts/v10/schirm/proben/be/fuhrpark-2.mjs:1946 (SAAT « fp-pruefwagen-uebergabe »)",
+    "scripts/v10/schirm/proben/be/fuhrpark-2.mjs:856 (PRUEFWAGEN_START_KM)",
+    "scripts/v10/schirm/proben/be/fuhrpark-4.mjs:352 (SPIELER_FUER)",
+    "scripts/v10/kampagne/be-lauf.mjs:340 (UMSPIELER.fuhrpark)"
+   ]
+  },
+  {
+   "profil": "fuhrpark",
+   "nom": "fp-pruefwagen-rueckgabe",
+   "wann": "umspieler",
+   "abbauVon": "fuhrpark:fp-pruefwagen-uebergabe",
+   "warum": "Juste APRES le rejeu sous m02, quel que soit son verdict (umspielerSaatFaellig) : le Fuhrpark signe la Rückgabe de « BE-FP1 A » pour son conducteur, relue au tableau et sur la carte (personne) apres rechargement. Aucun profil du tour suivant ne voit m02 avec un vehicule. Une voiture deja libre : PASS sans rien signer.",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/fuhrpark-2.mjs:1985 (SAAT « fp-pruefwagen-rueckgabe »)"
+   ]
+  },
+  {
+   "profil": "einsatzleiter",
+   "nom": "be-hub-abbau",
+   "wann": "ende",
+   "abbauVon": "einsatzleiter:be-hub",
+   "warum": "Le moyeu ne se retire qu en TOUT DERNIER, et seulement quand TOUS ses consommateurs sont PASS au registre : le semoir ne le verifie pas lui-meme (« c est au conducteur d en decider »). Il passe par le « × » de chaque Kasten (mot LÖSCHEN), donc par la cascade baustellenLoeschplan, qui emporte ce qui s y rattache (LN, Ist, reponses, Fahrten, pieces lnb, material, kraftstoff, fahrgemeinschaft) : des objets BE dont les preuves sont deja dans BEWEIS-BE-*. Tant qu un consommateur attend (dont les quatre consommateurs de la Freigabe-Probe, la chaine Kraftstoff S et la decision n°19), les Kästen restent.",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/einsatzleiter-2.mjs:3660-3664 (« A jouer UNE fois, a la toute fin, quand les ancres qui consomment le moyeu sont PASS ; ce semoir ne le verifie pas lui-meme »)",
+    "scripts/v10/schirm/proben/be/einsatzleiter-2.mjs:839-848 (ce que la cascade emporte)"
+   ]
+  }
+ ]
+}

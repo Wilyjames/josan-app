@@ -1,0 +1,60 @@
+# VERT APRÈS CORRECTIF — 23.10.2026, branche sim5/korrektur-o4
+
+$ npx vitest run src/lib/__tests__/sim5-opt-01-das-journal-liest-nur-die-gezeigte-spanne.test.js --maxWorkers=1
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+
+# LES CHIFFRES, mesurés DANS le banc (les deux chemins sur la MÊME semence) :
+#   OPT-01 CHIFFRES — sans borne : 320959 octets, 800 tranches ;
+#                     avec borne :  26860 octets,  66 tranches ; rapport 11.9x
+# Semence : 400 jours de tranches dans les deux familles, une entrée de la
+# taille de celles de production (~361 o sérialisés), période = mai 2026.
+
+# VOISINS — src/lib/__tests__ + src/modules/dokumentation + src/modules/verlauf
+#           + src/__tests__/bugs947
+$ npx vitest run src/lib/__tests__ src/modules/dokumentation src/modules/verlauf src/__tests__/bugs947 --maxWorkers=1
+ Test Files  1 failed | 687 passed (688)
+      Tests  1 failed | 7682 passed (7683)
+
+# L'UNIQUE ROUGE ET CE QUE J'EN AI FAIT — je ne le masque pas, je le nomme :
+#   src/lib/__tests__/n339-die-tote-sitzung-log-weiter.test.js
+#   ⑮bis « supabase.js ne jette plus le STATUT »
+#   La clause COMPTE les `throw mitStatus(error, status)` et en attendait SEPT,
+#   un par porte de window.storage qui jette. Mon `getBereich` est la HUITIÈME,
+#   et elle jette AVEC son statut — c'est `getPraefix` mot pour mot sur ce
+#   point. Son propre commentaire dit la règle : « Le compte suit les portes,
+#   la règle ne bouge pas » (les lots 480 et 531 l'ont fait passer de 5 à 6
+#   puis à 7, chacun en nommant sa porte). J'ai fait de même : 8, avec le nom
+#   de ma porte et la raison. ET LA RÈGLE EST INTACTE — l'assertion
+#   `throw error;` nu == 0, juste au-dessus, n'a pas bougé : c'est elle qui
+#   garde le statut, pas le nombre.
+$ npx vitest run src/lib/__tests__/n339-die-tote-sitzung-log-weiter.test.js --maxWorkers=1
+ Test Files  1 passed (1)
+      Tests  23 passed (23)
+# Le reste du lot (687 fichiers) a tourné sur la source FINALE : seul ce
+# fichier de banc a changé après, et il ne mesure que lui-même.
+
+$ npx eslint src/supabase.js src/lib/storage.js src/lib/verlauf.js \
+    src/modules/dokumentation/repository.js src/lib/__tests__/sim5-opt-01-...test.js
+# (aucune sortie, 0 erreur)
+
+$ node scripts/v10/gardes/gate-sweep.mjs
+ "portes": 673, "gruen": 4206, "rot": 0, "ohne": 3197, "ohneTor": 69
+# INCHANGÉ.
+
+# REMPLACER JAMAIS INSÉRER
+$ git diff --numstat
+59	0	src/supabase.js                              <- après la dernière ligne
+54	0	src/lib/storage.js                           <- après la dernière ligne
+83	5	src/lib/verlauf.js                           <- 5 remplacements 1:1 + ajout en fin
+1	1	src/modules/dokumentation/repository.js      <- 1 pour 1 (l.557)
+$ git diff -U0 | grep "^@@"
+@@ -514,0 +515,59 @@     (supabase.js)
+@@ -1696,0 +1697,54 @@   (storage.js)
+@@ -26 +26 @@ @@ -726 +726 @@ @@ -767 +767 @@ @@ -812 +812 @@ @@ -817 +817 @@ @@ -869,0 +870,78 @@   (verlauf.js)
+@@ -557 +557 @@      (dokumentation/repository.js)
+
+# LES 24 LIGNES CITÉES DE CES FICHIERS, VÉRIFIÉES UNE À UNE — toutes INCHANGÉES :
+#   supabase.js   : 263, 289, 296, 314, 417, 476
+#   verlauf.js    : 85, 207, 223, 266, 272, 291, 495, 556, 569, 603, 616, 634
+#   dokumentation/repository.js : 1411, 1428, 1454, 1467, 1475, 1488

@@ -1,0 +1,140 @@
+{
+  "joue_le": "2026-09-12T17:57:47.307Z",
+  "rapport": "VT2609-RZ-m05-rz-ma-kraftstoff-anfrage.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m05 --filtre rz-ma-kraftstoff-anfrage",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-ma-kraftstoff-anfrage",
+      "origine": "VT2609 · famille ks-anfrage (Drehbuch, profil mNN) — KraftstoffAnfrage.jsx, stepper 5 étapes",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter connectée à l'écran"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-30|einsatzleiter|6 · Kraftstoff-Anfrage nr 28 pour M05, VT2609-B01 Frankfurt · adresse inva : PASS"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "CWr087Vg",
+          "seite": "CWr087Vg",
+          "nachgeladen": 0
+        },
+        "geste:2026-09-30|einsatzleiter|6:etape1_liste": {
+          "kfs_schicht_da": true
+        },
+        "geste:2026-09-30|einsatzleiter|6:schicht_etat": {
+          "trouve": true,
+          "duJour": false,
+          "bestaetigt": true,
+          "texte": "24.09.26 DONNERSTAG VT2609-B01 Frankfurt 13:00-19:00 · 100 SI"
+        },
+        "geste:2026-09-30|einsatzleiter|6:adresses": {
+          "avant": [
+            "Mainzer Landstr. 10, 60329 Frankfurt",
+            "Im Hauptbahnhof, 60329 Frankfurt"
+          ],
+          "start_pose": "Bahnhofstraße 1, 60329 Frankfurt",
+          "ziel_pose": "Bahnhofstraße 1, 60329 Frankfurt"
+        },
+        "geste:2026-09-30|einsatzleiter|6:fahrzeug_etat": {
+          "sperre": null,
+          "choisi": "KL-VT 2607 · Kombi Kaiserslautern 6,9 l/100 km · ⭐ Dir zugeordnet ✓"
+        },
+        "geste:2026-09-30|einsatzleiter|6:recap": "M05 Lukas Brandt Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 18 ML Plan Stunden Chat 1 Material 1 Anträge Profil ‹ Zurück zu den Anträgen ⛽ Meine Anfragen + Neue Anfrage ✓ SCHICHT ✓ START ✓ UMWEGE ✓ FAHRZEUG 5 SENDEN Alles prüfen & senden 🛠 SCHICHT VT2609-B01 Frankfurt · Donnerstag 24.09.26 · 13:00-19:00 ● Bahnhofstraße 1, 60329 Frankfurt ◉ Bahnhofstraße 1, 60329 Frankfurt ↩ … und zurück 🚗 FAHRZEUG Auto · KL-VT 2607 · 6,9 l/100 km 📏 KM ≈ 0 km GESCHÄTZTER BETRAG 0,00 € 💡 Vorschlag — wird von der Disposition geprüft 📎 Dokument anhängen (optional) ⛽ Anfrage senden",
+        "geste:2026-09-30|einsatzleiter|6:meine_anfragen_da": {
+          "carte_du_chantier": true
+        },
+        "geste:2026-09-30|einsatzleiter|6:meine_anfragen": {
+          "trouve": true,
+          "texte": "🛠 VT2609-B01 Frankfurt EINGEREICHT 06:00 Donnerstag 24.09.26 · 13:00-19:00 ● Bahnhofstraße 1, 60329 Frankfurt ◉ Bahnhofstraße 1, 60329 Frankfurt ≈ 0 km ⇄ Vorschlag: 0,00 €",
+          "eingereicht": true,
+          "montants_vus": [
+            " 0,00 €"
+          ]
+        },
+        "geste:2026-09-30|einsatzleiter|6": {
+          "statut": "PASS",
+          "lu": {
+            "identifiant_ecran": "Mitarbeiter=M05 Lukas Brandt · Baustelle=VT2609-B01 Frankfurt · jour=2026-09-30 — pas de nr à l'écran, la correspondance se fait par ce triplet",
+            "statut_eingereicht": true,
+            "montants_vus": [
+              " 0,00 €"
+            ],
+            "betrag_monde": null,
+            "nr_monde": 28,
+            "fall": "adresse invalide → refus",
+            "carte": "🛠 VT2609-B01 Frankfurt EINGEREICHT 06:00 Donnerstag 24.09.26 · 13:00-19:00 ● Bahnhofstraße 1, 60329 Frankfurt ◉ Bahnhofstraße 1, 60329 Frankfurt ≈ 0 km ⇄ Vorschlag: 0,00 €"
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m05",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
+    "zustand": "angemeldet_ma",
+    "sekunden": 0,
+    "gesehen": {
+      "seitenleiste": false,
+      "maApp": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "M · Guten Morgen, M05 👋 · M05 Lukas Brandt"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-12T18:01:37.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m05\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "kanalRepository.alsGelesen": { "etat": "ecrit" },
+  "kanalRepository.senden": { "etat": "ecrit" },
+  "wirtschaftRegelnRepository.setzen": { "etat": "ecrit" },
+  "wirtschaftRegelnRepository.zuruecksetzen": { "etat": "ecrit" },
+  "ln.sakraAnschreiben": {
+    "etat": "non", "cause": "i",
+    "note": "Appelant réel trouvé (LnManagementView.jsx:427-428/578, onglet « Nach Tag », panneau inline sur la carte .ln-card) : bouton « Sakra anschreiben », textarea, « Senden ». MAIS l'écran titre « BAUSTELLEN OHNE LN/RE · {week.tag} » (:1223-1225) — bound au WeekPicker global, une seule semaine affichée à la fois. eingabe.key=\"23.11-29.11.26|5\" est un COMPOSITE weekTag|bi que le DSL ne sait pas découper (pas de string-split) pour en extraire le weekTag seul à régler sur le sélecteur de semaine. baustelle (lisible) permettrait de cibler la carte UNE FOIS la semaine réglée, mais le réglage de la semaine lui-même reste hors de portée."
+  },
+  "lnDossierRepository.phaseSetzen": {
+    "etat": "non", "cause": "i",
+    "note": "Appelant réel trouvé (App.jsx:14523, LnDossier.jsx:181-187) : écran « LN-Dossier » (clause 237), PAS bound au WeekPicker (un dossier par Baustelle, pour tout son Leistungszeitraum — weeks pluriel). Mais ziel (le `key` envoyé à la porte) est calculé automatiquement par l'écran (dossier.tage.find(pflichtig) || tage[0]) une fois le BON DOSSIER sélectionné (setGewaehlt(d.id)) — or AUCUN champ lisible (ni Baustelle ni Kunde) ne figure dans eingabe={key,phase,akteur,rolle,grund} pour savoir LEQUEL des dossiers sélectionner. key=\"23.11-29.11.26|1|3\" (weekTag|bi|tag, trois segments) ne se découpe pas non plus par le DSL."
+  },
+  "lnDossierRepository.phaseZuruecknehmen": {
+    "etat": "non", "cause": "i",
+    "note": "Même écran et même obstacle que phaseSetzen : aucun champ lisible pour choisir le bon dossier, key composite non découpable."
+  },
+  "lnRepository.entfernen": {
+    "etat": "non", "cause": "i",
+    "note": "hooks.js:89-96 (écran ma:plan) : lnRepository.entfernen({key:eintrag.key, grund}) — mais eingabe={key,grund} SEUL, contrairement à einreichen (même module) dont l'eingabe porte baustelle/datumLabel séparément : aucun champ lisible ici pour retrouver la bonne ligne, key=\"23.11-29.11.26|0|4\" non découpable."
+  },
+  "lnRepository.einreichen": {
+    "etat": "non", "cause": "vi",
+    "note": "Appelant réel trouvé (hooks.js:66-88, écran ma:plan, upLn à App.jsx:20866), eingabe riche et lisible (baustelle, datumLabel, zeitraum, wer) — structurellement le plus prometteur du lot. Mais la porte exige un VRAI dépôt de fichier (prepFile/saveFile avant l'appel) : le pas DSL `lade` existe dans le vocabulaire (schritte.mjs) mais n'a JAMAIS été utilisé dans ce catalogue (grep sur scripts/v10/lauf4/ecran/rezepte/*.json : zéro occurrence) — aucun précédent à vérifier, aucun moyen de confirmer la sémantique attendue (chemin réel ? fixture nommée par fileId ?) sans risquer un gabarit mal formé et invisible à pruefen.mjs (vérification statique seulement). Décliné par prudence plutôt que de deviner — à reprendre si un premier usage de `lade` est validé ailleurs dans la campagne."
+  },
+  "lehrenRepository.lehreSchreiben": {
+    "etat": "non", "cause": "iv",
+    "note": "ErfahrungAbschnitt.jsx:213-279 (onglet LNW-Vorbereitung, LnwTab.jsx:501) : formulaire réel (texte, geltung, aktion, quelle — quelle.verlaufIds se remplit SEUL par défaut, tous les candidats pré-cochés, pas besoin de résoudre le placeholder de quelle.verlaufIds). MAIS erfahrungKontext (LnwTab.jsx:376) dépend d'un box/entrée LNW DÉJÀ SÉLECTIONNÉ (`gewaehlt`) dans l'onglet — cette sélection se fait vraisemblablement par Baustelle, et eingabe.geltung ne porte que \"kunde\" (\"DB InfraGO · RB Mitte\"), jamais la Baustelle elle-même : aucun champ lisible et fiable pour savoir QUEL box ouvrir d'abord."
+  },
+  "lehrenRepository.lehreSchliessen": {
+    "etat": "non", "cause": "ii",
+    "note": "eingabe.id = « <id lehre:ln:… rendu par lehreSchreiben> » — id de remplacement, même famille que les autres portes « clôturer/rouvrir une fiche créée plus tôt » de cette campagne."
+  },
+  "lehrenRepository.lehreWiederoeffnen": {
+    "etat": "non", "cause": "ii",
+    "note": "Même obstacle que lehreSchliessen : id de remplacement."
+  }
+}

@@ -1,0 +1,51 @@
+# VERT APRÈS LES CINQ TRADUCTIONS — 23.10.2026, branche sim5/korrektur-o4
+
+$ npx vitest run src/lib/__tests__/sim5-x05-refus-der-paie-fuenf-sprachen.test.js --maxWorkers=1
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+# (6 ROUGES / 9 sans le bloc de traductions — c'est l'état dans lequel le banc
+#  a été écrit, voir rouge.txt : le mordant est prouvé par construction)
+
+# LA PORTE DU DICTIONNAIRE — le plafond de dette NE DOIT PAS remonter :
+$ npx vitest run src/__tests__/i18n.coverage.test.js --maxWorkers=1
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+# GATE_SCHULD_KEYS reste à ZÉRO. La clé naît dans un .js de lib/, pas dans un
+# littéral tt("…") de .jsx — ce banc lit les .jsx, il ne la réclame donc pas.
+
+# LES DOUZE BANCS DE LANGUE DE LA MAISON, JOUÉS ENSEMBLE :
+$ npx vitest run src/__tests__/i18n.doublons src/__tests__/i18n.logik \
+    src/__tests__/i18n.material-antraege src/__tests__/audit-sprache-schluessel \
+    src/__tests__/i18n-tardif-... src/__tests__/n162-... src/__tests__/n163-... \
+    src/__tests__/n348-... src/__tests__/n352-... src/__tests__/n356-... \
+    src/__tests__/agenten-r23-anmeldeschirm-sechs-sprachen \
+    src/__tests__/v10.die-sprache-des-messplatzes-steht-fest --maxWorkers=1
+ Test Files  12 passed (12)
+      Tests  81 passed (81)
+
+# VOISINS
+$ npx vitest run src/lib/__tests__ --maxWorkers=1
+ Test Files  263 passed (263)
+      Tests  3826 passed (3826)
+   Duration  373.49s
+# 262 / 3817 avant ce lot : +1 fichier et +9 clauses, qui sont exactement les
+# miennes. AUCUN ancien vert perdu.
+
+$ npx eslint src/i18n.js src/lib/__tests__/sim5-x05-refus-der-paie-fuenf-sprachen.test.js
+# (aucune sortie, 0 erreur)
+
+$ node scripts/v10/gardes/gate-sweep.mjs
+ "portes": 673, "gruen": 4206, "rot": 0, "ohne": 3197, "ohneTor": 69
+# INCHANGÉ.
+
+# REMPLACER JAMAIS INSÉRER — src/i18n.js est cité par numéro jusqu'à 3414
+# (tt à 3350) :
+$ git diff --numstat src/i18n.js
+63	0
+$ git diff -U0 src/i18n.js | grep "^@@"
+@@ -3421,0 +3422,63 @@
+# UN SEUL bloc, APRÈS LA DERNIÈRE LIGNE. Aucune ligne existante déplacée,
+# aucune clé d'autrui retouchée (0 suppression).
+
+# AUCUNE LIGNE DE CODE MODIFIÉE PAR CE LOT : un banc neuf, et cinq entrées de
+# dictionnaire. lohnsaetze.js, storage.js et App.jsx ne sont pas touchés.

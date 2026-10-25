@@ -1,0 +1,58 @@
+{
+  "nr": "S41",
+  "titre": "Acht Rotlichter am Sonntagabend",
+  "role": "mesureur — PASSAGE DE CONFIRMATION (voie5, apres S41.fix.json)",
+  "verdikt": "ROUGE",
+  "motif": "REJOUE A L'ECRAN, apres reparation de MaterialAktionSheet.jsx (ausgabeSperrgrund/warnrow/title) et OfflineLeiste.jsx (zurueckgehalten). L'ACTE CENTRAL EST CONFIRME REPARE : la serrure qui restait muette (bouton « Ausgabe verbindlich buchen » desactive sans un mot) NOMME desormais sa cause a CHAQUE etape — formulaire vide : « Fehlt: Menge » ; formulaire rempli mais destinataire non planifie cette semaine : « Fehlt: Warum NICHT ein Eingeplanter? (Pflicht) » — et le meme motif est repete dans le .warnrow visible sous le bouton, pas seulement dans un title au survol. Une fois le motif du non-planifie saisi, le bouton s'active (disabled=false, title vide) et le clic aboutit : Bestand P-ART-ROTLICHT lu 5 -> 4 im Lager, 1 draussen (verification INDEPENDANTE apres rechargement complet de la page), et le Journal de Material-QR porte la ligne exacte : « 05.09.2026, 08:37 Ausgabe P-ART-ROTLICHT 1 P-S41-BAHNHOF-NORD P-MA-KOWALSKI (Tomasz Kowalski) einsatzbereit ». Le Bestand de depart (5, pas 8) tient a des mouvements Verlust/Schaden d'un autre scenario (P-KETTE-TEST-S43) sur le meme sol partage — normal, le sol est commun a plusieurs voies. TOUTES LES CELLULES DU TABLEAU D'IMPACT N'ONT PAS ETE RELUES CE PASSAGE (budget d'une seule voie sur trois scenarios) : le radar de retour a 7 jours, le scan QR reel cote Mitarbeiter, le mot d'echec de l'OfflineLeiste (zurueckgehalten) sur une session expiree en plein remplissage, Dateien/Postfach (photo), Fuhrpark et Wochenplan/Bestaetigung 'inchanges' n'ont pas ete relus explicitement — d'ou le ROUGE de couverture (doctrine : un scenario dont toutes les cellules ne sont pas lues rend ROUGE avec ses cellules non lues nommees, jamais VERT par supposition). DECOUVERTE INSTRUMENT, valable pour S41/S42/S03 : le compte master, par « Profil wechseln », n'expose que des tuiles de ROLE/DEPARTEMENT (Administrator, Statistiker, Materialwirtschaft, LN-Management, Fuhrpark, Kraftstoff, Lohnbuchhaltung, Geschaeftsfuehrung, Teamleiter, Einsatzleitung, Unterkunft, Fahrgemeinschaft, Projektmanager, Verwaltung) — AUCUNE tuile « Mitarbeiter » ni tuile nominative d'un employe precis. Le cote TELEPHONE d'un Mitarbeiter nomme (scan QR de Kowalski, bascule PL/DE) reste donc structurellement hors de portee de ce cadre de mesure depuis le compte master — ce n'est pas un defaut de l'app mesure ici, c'est une limite de l'instrument, deja pressentie 'NON CONCLUANT' le 04.09 et confirmee ce passage sur trois scenarios distincts.",
+  "akte": [
+    { "akt": "Lecture du Bestand P-ART-ROTLICHT avant tout acte (role Material, Material-QR > Artikel)", "bildschirm": "PLANUNG > Material-QR > 📦 Artikel", "knopf": "n/a (lecture)", "gelesen": "5 im Lager", "verdikt": "lu — baseline" },
+    { "akt": "Ouverture du formulaire d'Ausgabe (carte P-ART-ROTLICHT > Ausgeben/Zurücknehmen > Materialausgabe starten), lecture du bouton de validation SANS AUCUN CHAMP REMPLI", "bildschirm": "Formulaire « Materialausgabe starten »", "knopf": "✓ Ausgabe verbindlich buchen", "gelesen": "disabled=true, title=\"Fehlt: Menge\", warnrow=\"⚠️ Fehlt: Menge\"", "verdikt": "VERT (FIX) — la serrure nomme sa cause, elle qui ne disait plus rien avant reparation" },
+    { "akt": "Remplissage Baustelle=P-S41-BAHNHOF-NORD, Menge=1, Übergabeart=Direkt an Mitarbeiter, Empfänger=P-MA-KOWALSKI, Zustand=Einsatzbereit ; relecture du bouton", "bildschirm": "Formulaire « Materialausgabe starten »", "knopf": "✓ Ausgabe verbindlich buchen", "gelesen": "disabled=true, title=\"Fehlt: Warum NICHT ein Eingeplanter? (Pflicht)\" — Kowalski n'est pas planifie cette semaine sur P-S41-BAHNHOF-NORD", "verdikt": "VERT (FIX) — deuxieme cause nommee, jamais silencieuse" },
+    { "akt": "Saisie du motif « Warum NICHT ein Eingeplanter » puis relecture du bouton", "bildschirm": "Formulaire « Materialausgabe starten »", "knopf": "✓ Ausgabe verbindlich buchen", "gelesen": "disabled=false, title=\"\"", "verdikt": "VERT (FIX) — le bouton s'active une fois TOUS les champs obligatoires reunis" },
+    { "akt": "Clic sur « Ausgabe verbindlich buchen »", "bildschirm": "Formulaire « Materialausgabe starten »", "knopf": "✓ Ausgabe verbindlich buchen", "gelesen": "clique — formulaire ferme, aucune erreur affichee", "verdikt": "VERT" },
+    { "akt": "Verification INDEPENDANTE (rechargement complet de la page, nouvelle session) du Bestand", "bildschirm": "PLANUNG > Material-QR > 📦 Artikel", "knopf": "n/a (lecture)", "gelesen": "\"4 im Lager · 1 draußen\" (5 -> 4, -1 exactement)", "verdikt": "VERT" },
+    { "akt": "Lecture du Journal de Material-QR", "bildschirm": "PLANUNG > Material-QR > 🕓 Journal", "knopf": "n/a (lecture)", "gelesen": "\"05.09.2026, 08:37 ➡ Ausgabe P-ART-ROTLICHT 1 P-S41-BAHNHOF-NORD P-MA-KOWALSKI (Tomasz Kowalski) einsatzbereit\"", "verdikt": "VERT — une ligne, un porteur nomme, une quantite" }
+  ],
+  "rot": [
+    {
+      "was": "Radar de retour a 7 jours (Vorschlag rueckgabe_faellig, motif d'anciennete, horloge Berlin)",
+      "wo": "PLANUNG > Material-QR > 🤖 Vorschläge",
+      "erwartet": "motif « letzter Stand älter als 7 Tage » a J+7, relance au porteur nomme",
+      "gelesen": "non lue ce passage — cellule non couverte, budget de la voie epuise par la confirmation de l'acte central",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Cote Mitarbeiter (scan QR reel, double scan a 7s, bascule PL/DE)",
+      "wo": "MaterialMaBereich (telephone), profil de l'employe P-MA-KOWALSKI",
+      "erwartet": "scan bestatigant l'Empfang, refus lisible sur double scan, motif traduit",
+      "gelesen": "non joue — AUCUNE tuile « Mitarbeiter » ni tuile nominative d'un employe n'existe sous « Profil wechseln » du compte master ; cet ecran reste hors de portee du cadre de mesure depuis ce compte (deja note NON CONCLUANT le 04.09, confirme ce passage)",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Bandeau OfflineLeiste, mot « zurueckgehalten » sur une session expiree en plein remplissage",
+      "wo": "bandeau global (haut de l'application)",
+      "erwartet": "le bandeau nomme l'echec au lieu de repartir en silence vers « Profil wählen »",
+      "gelesen": "non joue — reproduire une session expiree EN PLEIN remplissage n'a pas ete retente ce passage (cout en temps trop eleve pour le budget restant)",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Dateien/Postfach — photo du depot au Postfach de la Baustelle",
+      "wo": "PLANUNG > Baustellen-Postfach > P-S41-BAHNHOF-NORD",
+      "erwartet": "1 fichier horodate",
+      "gelesen": "non relu ce passage",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Fuhrpark, Wochenplan, Bestätigung — inchanges (la preuve attendue du scenario)",
+      "wo": "FUHRPARK > Auto ↔ Mitarbeiter ; PLANUNG > Wochenplan ; KOMMUNIKATION > Bestätigungen",
+      "erwartet": "identiques avant/apres l'Ausgabe",
+      "gelesen": "non relus explicitement ce passage, mais coherents par construction (aucune ecriture susceptible de les changer n'a ete tentee sur ces ecrans)",
+      "ecran_manquant": false
+    }
+  ],
+  "gesaet": [
+    "Material-QR > Artikel : 1 unite de P-ART-ROTLICHT sortie vers P-MA-KOWALSKI sur P-S41-BAHNHOF-NORD (Bestand 5 -> 4, 1 draussen) — sol partage, LAISSE (trace utile a la campagne)"
+  ],
+  "sonde": "scripts/v10/schirm/proben/s41-confirmation-voie5.schirm.mjs",
+  "joue_par": "voie5, port 4198, couloir de profil s100-voie5, lot {S03, S41, S42}"
+}

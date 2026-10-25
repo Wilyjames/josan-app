@@ -1,0 +1,78 @@
+# ORDRE PAIE n°3 — un chiffre apres la virgule, tronque — LE VERT
+# date : 2026-10-22   branche : sim5/korrektur-o4   O4
+
+## 1. Le banc de l ordre
+
+ RUN  v4.1.11 /home/user/josan-app
+
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  20:37:48
+   Duration  5.38s (transform 4.54s, setup 4.24s, import 923ms, tests 40ms, environment 0ms)
+
+
+## 2. Les voisins que l ordre nomme (un a la fois, --maxWorkers=1)
+
+   src/modules/lohn/__tests__ ............. 162 fichiers / 1760 clauses  PASS
+   src/modules/ln/__tests__ (LNW) .........  62 fichiers /  989 clauses  PASS
+   src/modules/dokumentation/__tests__ ....   8 fichiers /  168 clauses  PASS
+   src/__tests__/i18n.coverage.test.js ....   10 clauses                 PASS
+   src/__tests__/i18n.doublons.test.js ....    5 clauses                 PASS
+   src/__tests__/i18n.logik.test.js .......    7 clauses                 PASS
+
+   Les deux bancs qui citent src/lib/lohn.js PAR LIGNE :
+   src/__tests__/lauf4/invarianten-motor.test.js
+   src/__tests__/agenten-szenario-s15-export-unter-beschuss.test.js
+                                              2 fichiers /   61 clauses  PASS
+
+   Dont, nommement, la loi de la maison sur l arrondi :
+   src/modules/lohn/__tests__/n230-der-euro-hatte-zwei-rundungen.test.js
+                                              10 clauses                 PASS
+   -- « zuschlaegeFuer ne doit PAS arrondir : ses euros sont la matiere » (n°65)
+      tient toujours : SEUL LE TAUX est tronque, jamais l euro.
+
+   src/lib/lnw.js et src/lib/lohnarten.js : nommes par l extension de perimetre,
+   NON touches -- ils ne portent aucun pourcentage (verifie au grep). Le chemin
+   LNW passe par modules/lohn/nachweis.js et nachweisVorlage.js, deja verts.
+
+## 3. Le Gate Sweep  (node scripts/v10/gardes/gate-sweep.mjs)
+
+   portes 673 | gruen 4206 | rot 0 | ohne 3197 | ohneTor 69
+   -- identique a l avant-lot : aucune porte deplacee, aucun rouge masque.
+
+## 4. REMPLACER JAMAIS INSERER
+
+   git diff --numstat
+     3  3  src/lib/lohn.js             1183 -> 1183 lignes (wc -l, identique a HEAD)
+     3  3  src/modules/lohn/nachweis.js 1373 -> 1373 lignes (wc -l, identique a HEAD)
+   Tous les hunks sont @@ -N +N @@ (142, 651, 669 ; 32, 91, 198).
+   src/lib/lohn.js est cite par ligne en :66 :246 :621 :725 -- aucune de ces
+   lignes n a bouge.
+
+## 5. La clause ⑨ et sa preuve de morsure
+
+   Ajoutee apres MESURE : la troncature rend 0 pour tout taux sous 0,1 % (pas 0,05 %,
+   comme je l avais ecrit de tete -- corrige dans le code et dans le fix). Un taux de
+   0,09 % versait 9 centimes sur 101,25 EUR ; il verse 0,00 EUR et sa ligne disparait.
+
+   Deux mutations JETABLES, pour prouver que les clauses mordent (jamais commises) :
+
+   MUTATION 1 -- la garde de :651 revient au taux brut  !(+r.proz)
+     × ⑨ un taux sous 0,1 % ne verse plus rien, et sa ligne disparait
+        1 failed | 8 passed (9)        -- seule ⑨ parle de la garde. Elle mord.
+
+   MUTATION 2 -- on ARRONDIT au lieu de tronquer  Math.round(n*10)
+        9 failed (9)                   -- les neuf clauses tombent, ① la premiere.
+                                          L ordre de Wilfrid (6,59 = 6,5) est tenu
+                                          de bout en bout, pas seulement en surface.
+
+   src/lib/lohn.js restaure a l identique apres chaque mutation : 3 pour 3, hunks
+   @@ -142 +142 @@ / @@ -651 +651 @@ / @@ -669 +669 @@.
+
+## 6. Apres l ajout de ⑨
+
+   banc .................................  9 clauses                  PASS
+   src/modules/lohn/__tests__ ........... 162 fichiers / 1760 clauses PASS
+   npx eslint (les trois fichiers) ...... aucune remarque
+   Gate Sweep ........................... 673 / 4206 / 0 / 3197 / 69  identique

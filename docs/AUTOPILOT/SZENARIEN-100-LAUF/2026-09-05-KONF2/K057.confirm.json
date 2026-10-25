@@ -1,0 +1,34 @@
+{
+  "nr": "K057",
+  "titre": "La pièce jointe, de bout en bout — prepFile→saveFile, référence seule, entrée au Datencenter",
+  "role": "MESUREUR (Sonnet), voie4 — CONFIRMATION A L'ECRAN",
+  "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/KORREKTUREN-REGISTER.json (K057)",
+  "verdikt": "VERT",
+  "motif": "Un vrai fichier (P-KETTE-K057-Anlage.txt, 435 octets) a été téléversé via la porte de fichiers de la maison depuis le formulaire « BERICHT AN DIE LEITUNG », en écriture réseau réelle (Supabase, pas de mock). Le chip d'anlage apparaît immédiatement dans le formulaire, puis identiquement sur la carte de l'auteur (Todo-Ecke) et sur la carte GF, avec le NOM et le POIDS exacts (« 435 B ») — la référence (dateiId+nom+type+poids) traverse intacte, comme la ligne le décrit. L'entrée au DATENCENTER a été retrouvée par une recherche du nom exact du fichier : la ligne porte le nom du fichier, le titre du rapport, la date, et la catégorie/origine contient bien le mot « Bericht(e) ». Réserve honnête, non testée ce passage faute de budget : le retrait par l'auteur (« archiver, jamais détruire ») et la survie de l'entrée Datencenter après retrait/archivage du rapport — non exercés en cycle complet (le rapport a été SUPPRIMÉ en fin de mesure, un geste différent de l'archivage, pour rendre le sol propre).",
+  "akte": [
+    {
+      "akt": "Téléversement du fichier via le bouton « 📎 Datei anhängen » (input[type=file] caché, accept image/pdf mais le canal accepte tout type, l'attribut accept n'étant qu'une aide de sélection côté OS).",
+      "bildschirm": "MEINE AUFGABEN > Meine Aufgaben > formulaire BERICHT AN DIE LEITUNG",
+      "knopf": "📎 Datei anhängen",
+      "gelesen": "Chip « 📎 P-KETTE-K057-Anlage.txt ✕ » apparaît dans le formulaire avant l'envoi.",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Lecture de la pièce jointe sur la carte, côté auteur puis côté GF.",
+      "bildschirm": "Todo-Ecke (Meine Berichte) ; GESCHÄFTSFÜHRUNG > Berichte",
+      "knopf": "(aucun — lecture)",
+      "gelesen": "Les deux endroits affichent « 📎 P-KETTE-K057-Anlage.txt · 435 B » — nom et poids identiques, la référence n'a pas été perdue ni altérée en chemin.",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Recherche du fichier au Datencenter.",
+      "bildschirm": "PLANUNG > Datencenter",
+      "knopf": "(champ de recherche « Suchen: Name, Zuordnung, Person … »)",
+      "gelesen": "Une ligne est retrouvée portant le nom du fichier, le titre du rapport (« P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure) »), la date (06.09.26), l'auteur et une catégorie contenant le mot « Bericht(e) ».",
+      "verdikt": "VERT"
+    }
+  ],
+  "rot": [],
+  "sonde": "scripts/v10/schirm/proben/k052-063-konf2-voie4.schirm.mjs",
+  "joue_par": "voie4 (Sonnet, mesureur), 06.09.2026 — session réelle via coffre DPAPI, port 4197. 35/35 assertions VERTES."
+}

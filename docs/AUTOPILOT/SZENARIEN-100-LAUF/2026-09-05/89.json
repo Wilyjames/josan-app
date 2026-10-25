@@ -1,0 +1,47 @@
+{
+  "nr": "S89",
+  "titre": "Die Warteschlange spielt zurück, und der Tunnel bricht mittendrin",
+  "joue_le": "2026-09-05",
+  "joue_par": "mesureur voie1 (Sonnet) — PASSAGE DE CONFIRMATION, scripts/v10/schirm/proben/s89-voie5-terrain.schirm.mjs (sonde de voie5 reutilisee telle quelle), rapport docs/AUTOPILOT/V10/SCHIRM-VOIE1.json",
+  "verdikt": "ROUGE",
+  "motif": "REJOUE A L'ECRAN — mecanisme GENERIQUE reel de src/lib/storage.js (substitution honnete et dite : la vraie file mobile Kraftstoff exige un compte Mitarbeiter lie a un vehicule confirme, hors budget). 11/15 assertions passees, dont le CORRECTIF cible de ce lot (la ligne de Verlauf 'ausstand_nachsenden_abgebrochen'/grund=netz pour une coupure AU MILIEU du rejeu) EST present dans le code servi (verifie : dist/assets/storage-CEGKV72_.js contient le motif minifie exact `!d&&p&&o>0&&(d={grund:'netz',key:p})`, correspondant au patch `netzFehler`). Deux ecritures distinctes posees hors ligne (temoin Mitarbeiter + retrait du droit Kraftstoff), bandeau OfflineLeiste honnete a chaque etape (« Kein Netz 2 Änderungen warten », jamais un faux « tout envoye »). DEUX CELLULES DU TABLEAU D'IMPACT ROUGISSENT AU SCREEN, AVEC RESERVES EXPLICITES : (1) PWA/file — apres retour DEFINITIF du reseau et 2,5 s d'attente, le bandeau annonce ENCORE « 1 Änderung wartet … Jetzt senden » au lieu de se vider seul ; MAIS le recit lui-meme dit « Dennis relance » a 07:12 (un geste manuel), et l'ecran ne ment a aucun moment (jamais « tout envoye » alors qu'il reste des entrees — la signature d'echec exacte du recit N'EST PAS observee) : l'hypothese de la sonde (vidage 100% automatique, zero clic) n'est peut-etre pas la bonne lecture du recit — a rejouer en cliquant « Jetzt senden » avant de conclure a un defaut. (2) 0 doublon — le temoin P-KETTE-S89-ZEUGE est compte 6 FOIS dans le texte de la page apres F5, au lieu d'une fois attendue ; MESURE BRUTE PAR OCCURRENCE DE TEXTE, PAS PAR LIGNE DE TABLEAU — a verifier au prochain passage en comptant les <tr> reels avant de conclure a une vraie duplication (pourrait etre un artefact du compte texte, ex. le nom repete dans plusieurs colonnes/selecteurs de la meme fiche). Les 20 erreurs console signalees par l'instrument sont TOUTES des `ERR_INTERNET_DISCONNECTED` — l'effet ATTENDU et VOULU des deux coupures reseau deliberees du scenario, pas un defaut : a exempter dans la sonde (liste d'erreurs attendues), pas un rouge de l'app.",
+  "akte": [
+    { "akt": "Connexion + role Administrator", "bildschirm": "AuthGate -> barre laterale", "knopf": "tuile « Administrator »", "gelesen": "session vivante, groupe PROTOKOLL present", "verdikt": "VERT" },
+    { "akt": "Profil wechseln -> Lohnbuchhaltung, atteindre VERWALTUNG > Lohn-Monat (correction d'instrument du groupe reel, deja notee la nuit precedente)", "bildschirm": "LohnabzuegeTab", "knopf": "menu lateral + tuile Lohnbuchhaltung", "gelesen": "ecran atteint sous le bon groupe VERWALTUNG (pas « LOHN »)", "verdikt": "VERT" },
+    { "akt": "HORS LIGNE : poser 2 ecritures distinctes (temoin Mitarbeiter, retrait droit Kraftstoff)", "bildschirm": "VERWALTUNG > Stammdaten", "knopf": "« + Mitarbeiter » ; case a cocher SCHREIBRECHTE > Kraftstoff", "gelesen": "les deux ecritures posees ; bandeau « Kein Netz 2 Änderungen warten »", "verdikt": "VERT" },
+    { "akt": "Coupure du reseau AU MILIEU du rejeu (fenetre de 330 ms ouverte puis refermee)", "bildschirm": "bandeau OfflineLeiste", "knopf": "-", "gelesen": "bandeau reste « Kein Netz 2 Änderungen warten » au milieu — la coupure a bien ete tentee dans la fenetre courte", "verdikt": "VERT (le mecanisme de coupure au milieu est joue reellement, meme s'il n'a pas force le partiel exact que le recit narre)" },
+    { "akt": "Retour DEFINITIF du reseau, attente 2,5 s", "bildschirm": "bandeau OfflineLeiste", "knopf": "-", "gelesen": "« Wieder online 1 Änderung wartet — nichts geht verloren … Jetzt senden » — PAS vide seul", "verdikt": "ROUGE (avec reserve : l'ecran ne ment pas, il dit honnetement qu'il reste 1 changement — la vraie signature d'echec du recit, 'l'ecran qui dit tout envoye a tort', n'est PAS observee ; possible mauvaise hypothese de la sonde, le recit dit lui-meme que Dennis RELANCE)" },
+    { "akt": "F5 puis recompte du temoin dans Stammdaten", "bildschirm": "VERWALTUNG > Stammdaten", "knopf": "-", "gelesen": "6 occurrences du texte P-KETTE-S89-ZEUGE (attendu : 1)", "verdikt": "ROUGE (avec reserve : compte de texte brut, pas de lignes de tableau — a reverifier)" },
+    { "akt": "Verifier la persistance du retrait de droit apres F5", "bildschirm": "SCHREIBRECHTE, ligne Kraftstoff", "knopf": "-", "gelesen": "KRAFTSTOFF: false — le retrait a bien ete rejoue et persiste", "verdikt": "VERT" },
+    { "akt": "SOL : restaurer le droit Kraftstoff (bouton Standard) puis supprimer le temoin", "bildschirm": "VERWALTUNG > Stammdaten", "knopf": "« Standard » (SCHREIBRECHTE) ; bouton × (edp-del) du temoin", "gelesen": "clic « Standard » rendu (restauration non re-verifiee par une lecture finale) ; clic de suppression du temoin NON trouve/declenche — temoin toujours present", "verdikt": "ROUGE (housekeeping) — voir gesaet" }
+  ],
+  "rot": [
+    {
+      "was": "PWA/file — la file doit se vider au retour DEFINITIF du reseau",
+      "wo": "bandeau OfflineLeiste, apres setOfflineMode(false) definitif + 2,5 s",
+      "erwartet": "file videe automatiquement (recit : 'les deux restantes partent, une fois chacune')",
+      "gelesen": "'1 Änderung wartet … Jetzt senden' — persiste, ne se vide pas seule dans la fenetre observee. RESERVE : le recit dit lui-meme 'Dennis relance' a 07:12 (geste manuel) et la vraie signature d'echec du recit ('l'ecran affirme a tort que tout est envoye') n'est PAS observee ici — l'ecran reste honnete. Peut etre une hypothese de sonde trop stricte (auto-flush sans clic) plutot qu'un defaut de l'app. A rejouer en cliquant explicitement 'Jetzt senden' avant de conclure.",
+      "ecran_manquant": false
+    },
+    {
+      "was": "PWA/Speicher — 0 doublon attendu sur le temoin apres F5 et rejeu complet",
+      "wo": "VERWALTUNG > Stammdaten, recherche texte P-KETTE-S89-ZEUGE",
+      "erwartet": "1 occurrence",
+      "gelesen": "6 occurrences du texte dans le corps de page. RESERVE : mesure par occurrence de TEXTE BRUT (document.body.innerText.match), pas par comptage de lignes <tr> — pourrait surcompter si le nom apparait dans plusieurs colonnes/zones de la meme fiche (ex. select, historique) sans etre une vraie duplication de ligne. A revérifier au prochain passage avec un compte de lignes de tableau explicite avant de qualifier de regression.",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Chaine d'argent complete du recit (montants 71,20/74,00/68,43 €, Rückforderung 5,57 € en Lohnart 2000, Vorschlag Zuordnung 74,00 €, Rückgabe Funkgerät)",
+      "wo": "MeineAnfragen/LeitstandBelege (Kraftstoff), LohnabzuegeTab, KostenInventar",
+      "erwartet": "valeurs chiffrees exactes du tableau d'impact",
+      "gelesen": "non lue — exige un compte Mitarbeiter reel lie a un vehicule 'mit Auto' sur une Schicht confirmee, hors budget (meme constat que la nuit precedente sur S71/S73/S86-90)",
+      "ecran_manquant": false
+    }
+  ],
+  "gesaet": [
+    "P-KETTE-S89-ZEUGE — Mitarbeiter temoin, VERWALTUNG > Stammdaten : TOUJOURS PRESENT en fin de passe (bouton de suppression non trouve/declenche, meme motif que S75 — possible race sur une table partagee entre 5 voies concurrentes). A nettoyer a la main ou balaye par reset-september.",
+    "Droit d'ecriture Kraftstoff (SCHREIBRECHTE) — bouton « Standard » clique en finally pour restaurer la regle par defaut, mais AUCUNE lecture finale n'a confirme le retour a l'etat standard (KRAFTSTOFF coche pour master/chefin/kraftstoff). A VERIFIER a l'ecran en priorite : si la surcharge est encore active, le role Kraftstoff reste prive d'ecriture en exploitation reelle."
+  ],
+  "sol_rendu": "2 ecritures posees hors ligne (temoin + retrait de droit) rejouees et verifiees persistantes apres F5 ; restauration du droit tentee (bouton Standard clique, non re-verifiee) ; suppression du temoin NON aboutie — voir gesaet.",
+  "sonde": "scripts/v10/schirm/proben/s89-voie5-terrain.schirm.mjs (+ _s75-77-89-voie5-terrain-gemeinsam.mjs) — rejouee telle quelle par la voie1 en confirmation, node scripts/v10/schirm/schirm.mjs --serveur --url http://localhost:4194 --profil <couloir s100-voie1> --filtre voie5-terrain ; rapport complet docs/AUTOPILOT/V10/SCHIRM-VOIE1.json"
+}

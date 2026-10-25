@@ -1,0 +1,37 @@
+{
+  "nr": "S77",
+  "titre": "Wenn eine Baustelle verschwindet — die Kaskade der Akten",
+  "joue_le": "2026-09-05",
+  "joue_par": "mesureur voie1 (Sonnet) — PASSAGE DE CONFIRMATION, scripts/v10/schirm/proben/s77-voie5-terrain.schirm.mjs (sonde de voie5 reutilisee telle quelle), rapport docs/AUTOPILOT/V10/SCHIRM-VOIE1.json",
+  "verdikt": "ROUGE",
+  "motif": "REJOUE A L'ECRAN, geste reel, 15/16 assertions passees. Le CORRECTIF mesure au screen fonctionne pour tout ce qui precede le clic final : Kasten leger P-KETTE-S77 Testkaskade cree sur le Wochenplan ; premier clic sur suppression -> la boite NOMME MOT POUR MOT ce qu'elle emporte (« 1 Baustellenkasten · Material/QR · Rückgaben · LN · Dateien · Zuordnungen · Benachrichtigungen ») AVANT tout clic, exactement le bord central exige par le recit ; « Abbrechen » -> le Kasten reste intact (bord (1) confirme). Suppression reelle : mot LÖSCHEN saisi, boite confirmee, clic rendu. MAIS 1,5 s apres la confirmation, le Kasten P-KETTE-S77 est ENCORE VISIBLE sur le Wochenplan — la cellule « Wochenplan : jours Storniert puis Kasten supprime » du tableau d'impact n'a donc PAS pu etre lue a sa valeur attendue (0 Kasten) dans le delai observe. Le correctif source (loeschLaeuft/loeschtBi, bouton desactive avec « wird gelöscht … ») EST bien present dans le build servi (verifie dans dist/assets, motif minifie identique au patch) : la cascade est deliberement plus lente qu'avant (elle traverse desormais ~50 magasins KV avant de retirer le Kasten de l'ecran, par construction juste selon le correcteur) ; il n'est donc PAS exclu que 1,5 s soit simplement insuffisant pour l'observer disparaitre sur ce reseau reel (Supabase), plutot qu'un vrai regression. Le verdict rendu ici est celui de l'ECRAN AU MOMENT MESURE (ROUGE), avec cette reserve explicite — ni confirme comme regression, ni requalifie en vert sans nouvelle mesure a fenetre plus longue. Cellules Dateien/Datencenter/LN/Material/Statistik/Chat/Notifications/Abwesenheit : NON LUES, hors budget (le recit lui-meme decrit la chaine lourde — 4 photos, 1 LN, 1 Rechnung, 2 Tankbelege, 1 fil de chat, 3 sorties Material — comme un prealable a construire ; questions de doctrine deja posees a Wilfrid dans S77.fix.json, non tranchees).",
+  "akte": [
+    { "akt": "Connexion + role Administrator", "bildschirm": "AuthGate -> barre laterale", "knopf": "tuile « Administrator »", "gelesen": "session vivante, groupe PROTOKOLL present", "verdikt": "VERT" },
+    { "akt": "Lecture Stammdaten — troupe reelle du recit (P-4102/Kadir/Offenbach) presente ?", "bildschirm": "VERWALTUNG > Stammdaten", "knopf": "-", "gelesen": "aucune des trois presente (base d'exploitation videe, comme au premier lauf)", "verdikt": "constat" },
+    { "akt": "Semer le Kasten leger P-KETTE-S77 Testkaskade", "bildschirm": "PLANUNG > Wochenplan (Einsatzleitung)", "knopf": "« + Baustelle », nom saisi, jour active", "gelesen": "Kasten visible, jour actif", "verdikt": "VERT" },
+    { "akt": "Bord (1) : premier clic suppression puis ANNULATION", "bildschirm": "Wochenplan + boite de confirmation", "knopf": "« Löschen » (k2-mini danger) puis « Abbrechen »", "gelesen": "boite lue mot pour mot : « P-KETTE-S77 Testkaskade 1 Baustellenkasten · Material/QR · Rückgaben · LN · Dateien · Zuordnungen · Benachrichtigungen » ; apres Abbrechen le Kasten est toujours present", "verdikt": "VERT — la liste de ce que la suppression emporte EST montree avant le clic, et l'annulation ne bouge rien" },
+    { "akt": "Suppression reelle, mot LÖSCHEN saisi", "bildschirm": "Wochenplan + boite de confirmation", "knopf": "« Löschen » puis mot LÖSCHEN + « OK, löschen »", "gelesen": "boite confirmee (clic rendu) ; 1,5 s apres, le Kasten P-KETTE-S77 est ENCORE VISIBLE sur le Wochenplan", "verdikt": "ROUGE — cellule Wochenplan non atteinte dans le delai observe (voir motif : possible artefact de delai, non tranche)" },
+    { "akt": "Reconnaissance LN-Management / Material / Kosten-Zuordnung / Verlauf", "bildschirm": "PLANUNG>Leistungsnachweise, PLANUNG>Material, STATISTIK>Kosten-Zuordnung, PROTOKOLL>Verlauf", "knopf": "menu lateral", "gelesen": "ecrans atteints ; aucune donnee liee a ce Kasten leger (attendu, chaine lourde non seme) ; Verlauf porte le texte baustelle/kasten", "verdikt": "reconnaissance — cellules non lues (chaine lourde hors budget)" }
+  ],
+  "rot": [
+    {
+      "was": "Wochenplan — le Kasten doit disparaitre apres suppression confirmee (mot LÖSCHEN)",
+      "wo": "PLANUNG > Wochenplan, Kasten P-KETTE-S77 Testkaskade",
+      "erwartet": "0 Kasten P-KETTE-S77 sur le Wochenplan apres confirmation",
+      "gelesen": "le Kasten est ENCORE PRESENT 1,5 s apres la confirmation. Reserve explicite : le correctif source (verrou loeschLaeuft + etat loeschtBi + bouton « wird gelöscht … ») est bien present dans le build servi (verifie dans dist/assets/index-CW0x9uOF.js) ; la cascade parcourt desormais ~50 magasins KV avant de retirer le Kasten de l'ecran, par construction. Il n'est pas exclu qu'une fenetre de mesure plus longue (>1,5 s, sur reseau reel Supabase) aurait vu la disparition — non re-teste dans ce passage faute de temps. A rejouer avec une attente plus longue avant de conclure a une regression.",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Cellules Dateien/Postfach, Datencenter, LN/Nachweis, Statistik, Material, Chat, Notifications, Abwesenheit",
+      "wo": "ecrans respectifs (atteints, mais sans donnee liee au Kasten leger)",
+      "erwartet": "valeurs chiffrees du tableau d'impact (archivage Datencenter, LN decouple, radar Material, Erlos/nicht zugeordnet, etc.)",
+      "gelesen": "non lue — la chaine lourde (4 photos, 1 LN accepte, 1 Rechnung, 2 Tankbelege, 1 fil de chat, 3 sorties Material sur le MEME chantier) n'a pas ete construite, hors budget d'un mesureur sur trois scenarios ; questions de doctrine deja posees a Wilfrid (Datencenter archive vs detruit, Material Rückgabe fällig vs rendu au Lager) et non tranchees a ce jour",
+      "ecran_manquant": false
+    }
+  ],
+  "gesaet": [
+    "P-KETTE-S77 Testkaskade — Kasten leger, PLANUNG > Wochenplan : suppression CONFIRMEE (mot LÖSCHEN saisi et boite validee) mais toujours visible au moment mesure (1,5 s apres). Statut incertain : peut avoir fini de se supprimer apres coup (cascade asynchrone), ou etre reste bloque. A VERIFIER a l'ecran avant de le compter comme sol residuel, sinon a nettoyer a la main ou par reset-september."
+  ],
+  "sol_rendu": "creation confirmee ; suppression engagee et confirmee (mot LÖSCHEN) mais non verifiee disparue au moment mesure — voir gesaet.",
+  "sonde": "scripts/v10/schirm/proben/s77-voie5-terrain.schirm.mjs (+ _s75-77-89-voie5-terrain-gemeinsam.mjs) — rejouee telle quelle par la voie1 en confirmation, node scripts/v10/schirm/schirm.mjs --serveur --url http://localhost:4194 --profil <couloir s100-voie1> --filtre voie5-terrain ; rapport complet docs/AUTOPILOT/V10/SCHIRM-VOIE1.json"
+}

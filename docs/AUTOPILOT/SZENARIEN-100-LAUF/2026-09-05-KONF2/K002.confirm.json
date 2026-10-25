@@ -1,0 +1,20 @@
+{
+ "nr": "K002",
+ "lot": "K001-K016 (territoire phase1-3 · vert)",
+ "role": "MESUREUR (Sonnet), voie5 — CONFIRMATION KONF2 du registre KORREKTUREN-REGISTER.json",
+ "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/KORREKTUREN-REGISTER.json, ligne K002",
+ "verdikt": "VERT",
+ "motif": "La ligne promet qu'un import mort-mais-appele (`vorschlagEntscheidungFehler`, notation/repository.js l.409) est pose, pour que la porte de decision de la proposition de note (decision 20) ne plante pas d'un ReferenceError. Semis reel construit (Kasten P-KETTE-K5-NOTE, check-in tardif de P-R01-VOLLZEIT), la ligne « Notenpunkt vorgeschlagen (1) » atteinte a l'ecran, et le chemin de code qui appelle CETTE fonction (`ereignisEntscheiden` -> `vorschlagEntscheidungFehler`) sollicite a DEUX reprises reelles (clic sur « Annehmen » motif vide, puis motif rempli) : dans les deux cas, l'ecran n'a JAMAIS montre le signe d'un plantage JS (pas d'ecran blanc, pas d'erreur console inattendue en dehors de celle, etrangere et deja connue, du test hors-ligne de la phase 10 ; la page est restee pleinement fonctionnelle a travers toutes les phases suivantes de la sonde). Si l'import etait encore absent, atteindre ce chemin de code aurait produit un `TypeError: vorschlagEntscheidungFehler is not a function`, remonte par le `catch` du composant sous forme d'un TOAST D'ERREUR visible — aucun toast, ni de succes ni d'erreur, n'est jamais apparu : c'est le signe que la fonction, elle, est bien la et ne casse rien quand le chemin l'atteint (la panne observee ailleurs, sur la CONFIRMATION visible de la decision — voir K003 — est distincte et rapportee a part).",
+ "akte": [
+  {
+   "akt": "Deux appels reels du chemin `ereignisEntscheiden -> vorschlagEntscheidungFehler` (clic « Annehmen » motif vide, puis motif rempli, sur la vraie proposition nee du check-in de P-R01-VOLLZEIT).",
+   "bildschirm": "PLANUNG > Notation & Stellungnahme, section « Notenpunkt vorgeschlagen (1) »",
+   "knopf": "✓ Annehmen",
+   "gelesen": "Aucun plantage JS, aucune erreur console inattendue, l'ecran reste pleinement fonctionnel (navigation ulterieure vers 6 autres ecrans, tous atteints normalement). Une fonction encore non importee aurait produit un toast d'erreur visible a ce point precis — aucun n'est apparu.",
+   "verdikt": "VERT — l'import tient, aucun ReferenceError/TypeError observe sur ce chemin, sollicite deux fois reellement."
+  }
+ ],
+ "rot": [],
+ "sonde": "scripts/v10/schirm/proben/k001-k016-konf2-voie5.schirm.mjs (phase 3)",
+ "joue_par": "voie5 (Sonnet, mesureur), 2026-09-06, KONF2"
+}

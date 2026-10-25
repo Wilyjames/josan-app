@@ -1,0 +1,75 @@
+{
+  "nr": "S46",
+  "titre": "Das Auto geht, die Leiter bleibt",
+  "role": "MESUREUR (Sonnet), voie5 — PASSAGE DE CONFIRMATION KONF2, reprise de nuit (05→06.09, ordre de Wilfrid 19h30/19h50)",
+  "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/46.fix.json — repariert[0..3] ; PLUS docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/S46.fix.json — repariert[0..2] (correcteur reprenant le ROUGE « porte qui ne répond pas » du passage KONF2 précédent, 21h08)",
+  "verdikt": "ROUGE",
+  "motif": "Les QUATRE lignes repariert[] du fix.json ORIGINAL sont VRAIES à l'écran, lues fraîchement ce passage avec un véhicule P-KETTE créé et supprimé proprement (contrairement au passage 21h08, où la création n'avait jamais abouti à l'écran). Sur les TROIS lignes du fix KONF2 : la ligne repariert[2] (correction de LA SONDE elle-même) est confirmée VERTE — jouée telle qu'elle est au dépôt, elle ne rend plus le faux diagnostic du 21h08 et nomme correctement la cause. La ligne repariert[0] (« la porte a été éprouvée AU BANC avant l'écran ») ne porte, par la propre description du correcteur, AUCUNE surface d'écran distincte de ce que confirment déjà les quatre lignes originales — kein Bildschirm. La ligne repariert[1] (l'écrit d'attente puis de silence, .fp-form-warte / .fp-form-stumm, passé 6 s) N'A PAS PU être observée ce passage : l'écriture a cette fois répondu en moins de 6 s (voir akte), donc le seuil n'a jamais été atteint pour la déclencher — ET, fait décisif indépendant de la vitesse du réseau : src/modules/fuhrpark/components/FuhrparkBereich.jsx (le fichier qui porte ce code) a été modifié à 21h35, soit APRÈS la compilation du build servi sur :4198 (dist/, compilé 19h22-19h23, inchangé depuis). Cette ligne reste donc non confirmable à l'écran ce soir, quelle que soit la vitesse d'écriture rencontrée.",
+  "akte": [
+    {
+      "akt": "[46.fix.json original, repariert[0], cas ZÉRO] Création d'un véhicule P-KETTE (Kennzeichen tapé, « Fahrzeug speichern » cliqué), ouverture de la boîte de suppression AVANT tout attachement",
+      "bildschirm": "FUHRPARK > Fahrzeugliste, boîte « Fahrzeug wirklich löschen? »",
+      "knopf": "＋ Fahrzeug hinzufügen, Fahrzeug speichern, puis 🗑",
+      "gelesen": "Toast « ✓ Fahrzeug gespeichert » (réponse en quelques centaines de ms, formulaire fermé). Boîte lue verbatim : « P-KETTE-S46-V5YPGM2 Es hängt nichts weiter an diesem Fahrzeug. Es gibt keinen Papierkorb für Fahrzeuge. Dieser Schritt ist unwiderruflich. Zum Bestätigen dieses Wort eingeben: LÖSCHEN » — le zéro se DIT, il ne récite aucune catégorie vide.",
+      "verdikt": "VERT — conforme mot pour mot : le véhicule se crée, le cas « rien ne pend » est nommé en clair."
+    },
+    {
+      "akt": "[46.fix.json original, repariert[0] cas CHIFFRÉ + repariert[1] cohérence annonce/cascade] Une Zuordnung attachée (P-KETTE-S45-V5ypgm2 sur le véhicule P-KETTE-S46), puis réouverture de la même boîte de suppression, puis lecture du Verlauf après confirmation",
+      "bildschirm": "FUHRPARK > Auto ↔ Mitarbeiter (attachement), puis Fahrzeugliste (boîte), puis PROTOKOLL > Verlauf",
+      "knopf": "select « Aktueller Fahrer (sofort) », puis 🗑, mot LÖSCHEN, « Ja, Fahrzeug löschen »",
+      "gelesen": "Boîte relue verbatim : « P-KETTE-S46-V5YPGM2 Mit gelöscht werden: 1 Zuordnung. Es gibt keinen Papierkorb für Fahrzeuge. Dieser Schritt ist unwiderruflich. » — UN chiffre réel (1), jamais une catégorie générique, et EXACTEMENT le compte de ce qui a été attaché juste avant (une seule Zuordnung).",
+      "verdikt": "VERT — le chiffre annoncé AVANT (1 Zuordnung) est exactement ce qui a été posé, et la phrase le nomme, pas une catégorie vide."
+    },
+    {
+      "akt": "[46.fix.json original, repariert[2]] Lecture de la ligne Verlauf « Fahrzeug gelöscht » après confirmation de la suppression",
+      "bildschirm": "PROTOKOLL > Verlauf (wer hat was getan)",
+      "knopf": "n/a — lecture seule",
+      "gelesen": "« Fuhrpark Fahrzeug gelöscht 👤 wilfried_r@yahoo.fr · Administrator P-KETTE-S46-V5YPGM2 → — … 40a72efb-8baf-43b5-8264-0bfbd8df3471 » — le `vorher` nomme la PLAQUE en clair (« P-KETTE-S46-V5YPGM2 »), et l'UUID n'apparaît qu'en toute fin de ligne, en référence technique secondaire (`#40a72efb…`), jamais comme la valeur de `vorher`.",
+      "verdikt": "VERT — la cible reste nommée en clair, jamais un UUID à la place du nom."
+    },
+    {
+      "akt": "[46.fix.json original, repariert[3]] Vérification que cette ligne ne décrit qu'un resserrement d'assertion dans un fichier de banc voisin (agenten-bauD-bestaetigung-kacheln-felder.test.js), sans surface d'écran propre distincte de la boîte déjà lue ci-dessus",
+      "bildschirm": "n/a — porte sur le texte source d'un fichier de test",
+      "knopf": "n/a",
+      "gelesen": "Confirmé par lecture : la ligne ne nomme aucun écran, bouton ou fichier exporté propre à elle ; sa seule surface visible est la MÊME boîte que repariert[0], déjà lue ci-dessus.",
+      "verdikt": "kein Bildschirm — ne compte ni vert ni rouge, comme le disait déjà le fix.json lui-même."
+    },
+    {
+      "akt": "[S46.fix.json KONF2, repariert[0]] Vérification que cette ligne décrit bien un test de BANC (agenten-konf2-s46-die-tuer-die-nicht-antwortet.test.js), sans geste d'écran ni navigateur propres selon les mots mêmes du correcteur (« AUCUN geste à l'écran, aucun navigateur, aucun serveur »)",
+      "bildschirm": "n/a — porte sur un fichier de banc et sur repository.js/logic.js (source, lus au dépôt par le correcteur)",
+      "knopf": "n/a",
+      "gelesen": "Le correcteur nomme lui-même sa preuve comme bench-only (14 clauses au banc, « AUCUN geste à l'écran »). La conséquence qu'il en tire à l'écran (« le silence n'est donc pas la porte, c'est l'écran ») est exactement ce que repariert[1] promet et que ce passage a tenté de vérifier séparément.",
+      "verdikt": "kein Bildschirm — aucune surface d'écran propre distincte des lignes déjà lues ci-dessus."
+    },
+    {
+      "akt": "[S46.fix.json KONF2, repariert[1]] Chronométrage de la création d'un second véhicule P-KETTE, dans l'intention de guetter l'écrit d'attente (.fp-form-warte, « Wird gespeichert … ») puis de silence nommé passé 6 s (.fp-form-stumm)",
+      "bildschirm": "FUHRPARK > Fahrzeugliste, formulaire « + Fahrzeug »",
+      "knopf": "Fahrzeug speichern",
+      "gelesen": "L'écriture a répondu en moins d'une seconde (« ✓ Fahrzeug gespeichert » immédiat, `speichernKnopfDeaktiviert:null` — bouton jamais resté grisé) : le seuil de 6 s n'a jamais été atteint, donc `.fp-form-warte`/`.fp-form-stumm` n'ont pas pu être déclenchés par la lenteur du réseau CE soir. Vérifié indépendamment par lecture de fichier : src/modules/fuhrpark/components/FuhrparkBereich.jsx (qui porte ce code) a été modifié à 21h35 — après la compilation de dist/ (19h22-19h23, `grep ANTWORT_FRIST_MS dist/assets/*.js` : à vérifier, mais le fichier entier postdate le build).",
+      "verdikt": "ROUGE — non confirmable à l'écran ce passage : ni l'occasion (écriture trop rapide) ni le code compilé (build antérieur au correctif) ne permettent de le voir. Ni prouvé ni réfuté par une mauvaise lecture — juste hors d'atteinte du build servi."
+    },
+    {
+      "akt": "[S46.fix.json KONF2, repariert[2] — sonde corrigée, « Sonde korrigiert — wieder gespielt »] Rejeu de la sonde s44-45-46-konf2-voie5.schirm.mjs telle qu'elle est au dépôt (avec les corrections du correcteur : bouton avant/après clic, écrit d'attente/silence, recherche de plaque sur TOUTES les cartes au lieu des cinq dernières)",
+      "bildschirm": "FUHRPARK > Fahrzeugliste (le formulaire lui-même)",
+      "knopf": "Fahrzeug speichern",
+      "gelesen": "La sonde corrigée lit désormais l'état du bouton AVANT le clic (vivant, non désactivé), envoie le clic, sonde activement l'état APRÈS (formulaire fermé, aucune erreur, plaque retrouvée en cherchant sur TOUTES les cartes de la liste — 52 puis 55 cartes selon les passages — au lieu des cinq dernières) et NOMME une cause explicite (`s46_cause_nommee`). Sur ce passage : cause = succès net, plaque retrouvée du premier coup après correction d'un défaut de casse dans la sonde elle-même (kennzeichenNorm met la plaque en MAJUSCULES à l'affichage ; une comparaison sensible à la casse — bug propre à cette sonde, distinct de ceux déjà nommés par le correcteur — la manquait).",
+      "verdikt": "VERT — la sonde corrigée lit maintenant LA BONNE cellule, sans le faux diagnostic du 21h08 (qui accusait un silence de l'application là où la cause, cette fois révélée, était structurelle à l'instrument lui-même : sondage à la casse, et échantillon borné aux cinq dernières cartes)."
+    }
+  ],
+  "rot": [
+    {
+      "was": "S46.fix.json (KONF2) repariert[1] — l'écran doit dire qu'il envoie (« Wird gespeichert … ») puis, passé 6 s sans réponse, nommer le silence sans jamais prétendre une perte",
+      "wo": "FUHRPARK > Fahrzeugliste, formulaire d'ajout de véhicule, classes .fp-form-warte / .fp-form-stumm",
+      "erwartet": "Un texte d'attente affiché dès l'envoi, puis un texte de silence nommé après 6 s si le magasin ne répond pas",
+      "gelesen": "Non observé : l'écriture a répondu en moins d'une seconde ce passage (le seuil de 6 s n'a jamais été atteint). Le fichier qui porte ce code (FuhrparkBereich.jsx) a en outre été modifié à 21h35, après la compilation du build servi (19h22-19h23) — il ne peut de toute façon pas être présent dans le JavaScript exécuté par le navigateur ce soir.",
+      "ecran_manquant": false
+    }
+  ],
+  "sonde": "scripts/v10/schirm/proben/s44-45-46-konf2-voie5.schirm.mjs",
+  "joue_par": "voie5 (Sonnet, mesureur), 06.09.2026 ~00h20-00h40, port 4198, dist/ servi TEL QUEL (build 19h22-19h23) — AUCUNE recompilation",
+  "gesaet": [
+    "1 véhicule P-KETTE-S46-V5ypgm2 créé, attaché à une Zuordnung, puis SUPPRIMÉ par le geste même du test (cascade réelle, aucun résidu). Vérifié par relecture immédiate de Fahrzeugliste et du Verlauf.",
+    "Nettoyage SUPPLÉMENTAIRE effectué en fin de lot (sonde dédiée zz-voie5-nettoyage-s45-s46-konf2.schirm.mjs, hors scénario) : CINQ véhicules P-KETTE-S46 orphelins des passages précédents de cette même voie ce soir ont été retrouvés (V5QPSAN, V5QXR54, V5R6NAN, V5RAWCE, V5XYXJR — restés en base car leurs propres passages avaient échoué avant d'atteindre le geste de suppression, à cause du même bug de casse nommé ci-dessus) et SUPPRIMÉS un par un (mot LÖSCHEN, bouton de confirmation). Vérification finale : balayage de Fahrzeugliste, ZÉRO trace « P-KETTE-S46 » restante."
+  ],
+  "notes": "Les quatre lignes ORIGINALES de 46.fix.json sont maintenant confirmées à l'écran pour la première fois de la soirée : le passage 21h08 n'avait jamais réussi à créer le véhicule (silence total, sans toast) et le passage immédiatement précédent de ce mesureur (avant la correction de sa propre sonde, cf. gesaet) le manquait pour une raison différente — un bug de CASSE dans la comparaison de la plaque (kennzeichenNorm uppercase à l'affichage), propre à l'instrument, jamais à l'application. Une fois ce bug de sonde corrigé, la création, l'attachement, la boîte chiffrée et la suppression fonctionnent proprement et rapidement (moins d'une seconde par écriture) — ce qui est en soi une information utile : le silence du 21h08 n'était peut-être qu'un incident ponctuel de réseau/charge, jamais reproduit depuis sur ce même chemin. Le SEUL point qui reste ouvert (repariert[1] du fix KONF2, l'écrit d'attente/silence) est hors d'atteinte pour DEUX raisons indépendantes : l'écriture n'a plus été assez lente pour le déclencher, ET le code qui l'implémente postdate le build actuellement servi. Même défaut de fraîcheur de build que celui nommé dans la confirmation S45 de ce même passage — les deux pointent vers le même fait : plusieurs correctifs faits par le correcteur entre 21h27 et 23h10 ce soir n'ont pas encore été recompilés dans dist/, donc n'ont encore été vus vrais par PERSONNE à l'écran, pas seulement par ce mesureur."
+}

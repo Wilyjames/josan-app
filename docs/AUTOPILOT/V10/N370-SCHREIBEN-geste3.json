@@ -1,0 +1,93 @@
+{
+ "marke": "geste3",
+ "am": "2026-08-28T10:47:17.217Z",
+ "bundle": "/assets/index-cMMAAAa4.js",
+ "schritte": [
+  {
+   "was": "AVANT",
+   "stand": {
+    "app:stammdaten": {
+     "zeilen": 1,
+     "zeichen": 12842,
+     "hatLoehne": false,
+     "loehneAnzahl": null,
+     "hatZuschlaege": false,
+     "hatFunktionsZusaetze": false,
+     "satz": null
+    },
+    "state:lohnsaetze": {
+     "zeilen": 1,
+     "zeichen": 1221,
+     "hatLoehne": true,
+     "loehneAnzahl": 12,
+     "hatZuschlaege": true,
+     "hatFunktionsZusaetze": true,
+     "satz": null
+    },
+    "_maId": null
+   }
+  },
+  {
+   "was": "NACH-SCHREIBEN",
+   "stand": {
+    "app:stammdaten": {
+     "zeilen": 1,
+     "zeichen": 12842,
+     "hatLoehne": false,
+     "loehneAnzahl": null,
+     "hatZuschlaege": false,
+     "hatFunktionsZusaetze": false,
+     "satz": null
+    },
+    "state:lohnsaetze": {
+     "zeilen": 1,
+     "zeichen": 1223,
+     "hatLoehne": true,
+     "loehneAnzahl": 12,
+     "hatZuschlaege": true,
+     "hatFunktionsZusaetze": true,
+     "satz": null
+    },
+    "_maId": null
+   }
+  },
+  {
+   "was": "SOL-RENDU",
+   "stand": {
+    "app:stammdaten": {
+     "zeilen": 1,
+     "zeichen": 12842,
+     "hatLoehne": false,
+     "loehneAnzahl": null,
+     "hatZuschlaege": false,
+     "hatFunktionsZusaetze": false,
+     "satz": null
+    },
+    "state:lohnsaetze": {
+     "zeilen": 1,
+     "zeichen": 1221,
+     "hatLoehne": true,
+     "loehneAnzahl": 12,
+     "hatZuschlaege": true,
+     "hatFunktionsZusaetze": true,
+     "satz": null
+    },
+    "_maId": null
+   }
+  }
+ ],
+ "ziel": {
+  "gefunden": true,
+  "zeile": true,
+  "name": "P-R01-VOLLZEIT± Zusätze±1",
+  "alt": "15"
+ },
+ "gesetzt": true,
+ "urteil": {
+  "lohnsaetze_traegt_den_neuen_satz": false,
+  "app_stammdaten_ohne_loehne": true,
+  "app_stammdaten_ohne_den_neuen_satz": true
+ },
+ "sol_rendu": false,
+ "konsole": []
+}

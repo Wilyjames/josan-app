@@ -1,0 +1,227 @@
+{
+  "joue_le": "2026-09-11T08:42:53.559Z",
+  "rapport": "VT2609-RZ-m05.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m05 --filtre rz-ma-schicht",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-ma-schicht",
+      "origine": "VT2609 · famille ma-tag, pas 1 (Drehbuch, profil mNN) — Bestätigung, Check-in, Feierabend sur l'écran Mitarbeiter",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "écran Mitarbeiter atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|mitarbeiter|5 · Bestätigung : clic posé"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|mitarbeiter|5 · la Schicht relit « ✓ bestätigt » (pastille lue : « ✓ bestätigt »)"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|mitarbeiter|5 · Check-in joué (unterwegs oui, vor Ort oui)"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|mitarbeiter|5 · l'état « 🏁 Feierabend » se relit sur la Schicht (boutons lus : [{\"texte\":\"🚗 unterwegs\",\"on\":false},{\"texte\":\"🟢 vor Ort\",\"on\":false},{\"texte\":\"🏁 feierabend\",\"on\":true}])"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|mitarbeiter|5 · M05 confirme sa Schicht (B01 13:00-19:00), Check-in, Feierabend ; l'Ei : PASS"
+        }
+      ],
+      "mesures": {
+        "ecran_mitarbeiter": {
+          "ok": true
+        },
+        "ma_header_nom": "M05 Lukas Brandt",
+        "erst_login_ferme": {
+          "present": true
+        },
+        "geste:2026-09-24|mitarbeiter|5": {
+          "statut": "PASS",
+          "lu": {
+            "avant": {
+              "gefunden": true,
+              "baustelle_lu": "VT2609-B01 Frankfurt",
+              "horaire_lu": "13:00-19:00",
+              "bst_pill": "· offen",
+              "bst_boutons": [
+                "✓ Bestätigen",
+                "✕ Ablehnen"
+              ],
+              "anw_boutons": [
+                {
+                  "texte": "🚗 unterwegs",
+                  "on": false
+                },
+                {
+                  "texte": "🟢 vor Ort",
+                  "on": false
+                },
+                {
+                  "texte": "🏁 feierabend",
+                  "on": false
+                }
+              ]
+            },
+            "apres_bestaetigung": {
+              "gefunden": true,
+              "baustelle_lu": "VT2609-B01 Frankfurt",
+              "horaire_lu": "13:00-19:00",
+              "bst_pill": "✓ bestätigt",
+              "bst_boutons": [
+                "✕ Ablehnen"
+              ],
+              "anw_boutons": [
+                {
+                  "texte": "🚗 unterwegs",
+                  "on": false
+                },
+                {
+                  "texte": "🟢 vor Ort",
+                  "on": false
+                },
+                {
+                  "texte": "🏁 feierabend",
+                  "on": false
+                }
+              ]
+            },
+            "apres_checkin": {
+              "gefunden": true,
+              "baustelle_lu": "VT2609-B01 Frankfurt",
+              "horaire_lu": "13:00-19:00",
+              "bst_pill": "✓ bestätigt",
+              "bst_boutons": [
+                "✕ Ablehnen"
+              ],
+              "anw_boutons": [
+                {
+                  "texte": "🚗 unterwegs",
+                  "on": false
+                },
+                {
+                  "texte": "🟢 vor Ort",
+                  "on": true
+                },
+                {
+                  "texte": "🏁 feierabend",
+                  "on": false
+                }
+              ]
+            },
+            "apres_feierabend": {
+              "gefunden": true,
+              "baustelle_lu": "VT2609-B01 Frankfurt",
+              "horaire_lu": "13:00-19:00",
+              "bst_pill": "✓ bestätigt",
+              "bst_boutons": [
+                "✕ Ablehnen"
+              ],
+              "anw_boutons": [
+                {
+                  "texte": "🚗 unterwegs",
+                  "on": false
+                },
+                {
+                  "texte": "🟢 vor Ort",
+                  "on": false
+                },
+                {
+                  "texte": "🏁 feierabend",
+                  "on": true
+                }
+              ]
+            },
+            "clics": {
+              "bestaetigen": {
+                "ok": true,
+                "texte": "✓ Bestätigen"
+              },
+              "unterwegs": {
+                "ok": true,
+                "texte": "🚗 unterwegs"
+              },
+              "vor_ort": {
+                "ok": true,
+                "texte": "🟢 vor Ort"
+              },
+              "feierabend": {
+                "ok": true,
+                "texte": "🏁 feierabend"
+              }
+            }
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m05",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
+    "zustand": "angemeldet_ma",
+    "sekunden": 2,
+    "gesehen": {
+      "seitenleiste": false,
+      "maApp": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "M · Guten Morgen, M05 👋 · M05 Lukas Brandt"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-11T09:42:56.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m05\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

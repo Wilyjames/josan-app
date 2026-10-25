@@ -1,0 +1,41 @@
+{
+  "nr": "S96",
+  "titre": "Werksausgang: was sich einstellt bleibt, was sich einträgt geht — CONFIRMATION KONF2 (voie2)",
+  "verdikt": "VERT",
+  "motif": "Les QUATRE lignes repariert[] de S96.fix.json (correcteur, 05.09.2026) : les lignes 1, 2 et 3 sont VRAIES a l'ecran, jouees reellement ce soir (telegramme du verrou de paie en pied de MonatsAbschluss, annonce dans la boite du Werksreset AVANT le mot, carte MASTER-SCHALTER sans la cle technique) — SANS jamais executer le Werksreset lui-meme (boite ouverte puis fermee par Abbrechen, aucun mot tape, aucun OK clique). La ligne 4 est une assertion de CODE pure (KOMPLETT_LEEREN et ZUSATZ_BACKUP_KEYS portent tous deux ABSCHLUSS_KEY) sans aucune surface d'ecran : kein Bildschirm. Aucune ligne n'est contredite.",
+  "sonde": "scripts/v10/schirm/proben/s94-96-konf2-voie2.schirm.mjs (sonde neuve, voie2 — reprend le geste deja etabli par scripts/v10/schirm/proben/s96-voie4-confirmation.schirm.mjs, ecrite par le correcteur/voie4 le 05.09 pour les memes trois lignes) — jouee reellement ce soir, docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE2.json, verdict VERT, 12/12 assertions, 0 erreur console — captures docs/AUTOPILOT/V10/BILDER/2026-09-05-KONF2/s94-96-konf2-voie2-02-master-schalter.jpeg et -03-werksreset-dialog.jpeg",
+  "fix_source": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/S96.fix.json",
+  "mandat": "ordre Wilfrid 05.09 19h50 — confirmation ecran des SEULES lignes repariert[], aucun replay du scenario, aucune lecture du tableau d'impact ; ordre Wilfrid 06.09 01h50 — le build servi dist/ (commit d1e284dd, build CN_pofE6) est la reference, NON recompile",
+  "akte": [
+    {
+      "akt": "repariert[0] — le telegramme du verrou de paie (« 🏭 Werksreset ausgeführt: Monat geschlossen → offen · Vorher wird ein vollständiges Backup angelegt — der Reset ist darüber umkehrbar. ») est rendu en pied du panneau MonatsAbschluss.jsx, DANS LES DEUX ETATS (mois ouvert comme mois ferme)",
+      "bildschirm": "STEUERUNG > Monat & Statistik (App.jsx#MonatView, mode nurZustand — meme panneau que S94 ligne 5)",
+      "knopf": "n/a (lecture)",
+      "gelesen": "role Administrator, langue allemande (deja active). Panneau MONATSABSCHLUSS trouve, mois courant lu OFFEN (« September 2026 · OFFEN »). Telegramme lu MOT POUR MOT en pied de panneau : « Werksreset ausgeführt: Monat geschlossen → offen · Vorher wird ein vollständiges Backup angelegt — der Reset ist darüber umkehrbar. » (le 🏭 precede immediatement dans le DOM). Lu pour l'etat OUVERT, courant et reel de la base ; l'etat FERME est celui deja verifie par le correcteur au banc (agenten-szenario-s96-die-regel-des-schlosses.test.jsx ①②④, renderToStaticMarkup mois ferme) — non rejoue a l'ecran ce soir pour ne pas fermer un mois reel de paie sur la base d'exploitation.",
+      "verdikt": "VERT — le telegramme se lit exactement comme promis, pour l'etat actuellement reel du mois (OFFEN) ; l'etat FERME reste couvert par le banc du correcteur, pas re-rejoue ici (aucun mois reel ferme pour le verifier)"
+    },
+    {
+      "akt": "repariert[1] — la boite de confirmation « Werksreset ausführen? » annonce desormais « 🔒 Monat geschlossen → offen » dans ses `details`, AVANT le champ du mot WERKSRESET",
+      "bildschirm": "SYSTEM > System-Health (DiagnoseView), modale « Werksreset ausführen? »",
+      "knopf": "🏭 Werksreset ausführen (carte MASTER-SCHALTER) — boite OUVERTE puis fermee par Abbrechen, JAMAIS confirmee",
+      "gelesen": "boite ouverte reellement (clic sur le bouton reel de la carte). Texte integral lu : « 🗑 Werksreset ausführen? × Alle Test-Eingaben werden gelöscht (Plan, Bestätigungen, LN, Belege, Chats, Protokolle). Stammdaten, Fuhrpark, Lager, Unterkünfte und Konten BLEIBEN. 🔒 Monat geschlossen → offen Vorher wird ein vollständiges Backup angelegt — der Reset ist darüber umkehrbar. Ohne dieses Backup ist der Schritt unwiderruflich. Die App startet danach leer. Grund (Pflicht) Zum Bestätigen dieses Wort eingeben: WERKSRESET Abbrechen Werksreset ausführen ». La ligne « 🔒 Monat geschlossen → offen » est bien presente, et son index dans le texte precede celui de « WERKSRESET ». Boite ensuite refermee par « Abbrechen » : boite disparue, aucun mot tape, aucun OK clique — rien execute.",
+      "verdikt": "VERT — la ligne du verrou de paie est annoncee avant le mot de confirmation, exactement comme promis ; fermeture verifiee sans execution"
+    },
+    {
+      "akt": "repariert[2] — la carte MASTER-SCHALTER « 🏭 Sortie d'usine » ne montre plus la cle technique `backup:werksreset:latest` en clair, mais la DATE de la photo qui s'y trouve (ou « — »)",
+      "bildschirm": "SYSTEM > System-Health (DiagnoseView), carte MASTER-SCHALTER",
+      "knopf": "n/a (lecture)",
+      "gelesen": "ligne trouvee (reperee par l'emoji 🏭, invariant de langue) : « 🏭 Sortie d'usine Werksreset: Test-Eingaben weg, Referenz-Daten (Mitarbeiter, Funktionen, Fuhrpark, Lager, Unterkünfte, Konten, Einstellungen) bleiben. Vollbackup vorher: 04.09.2026 21:30 Werksreset ausführen ». Aucune occurrence de « backup:werksreset:latest » ; une date reelle et lisible (04.09.2026 21:30) est affichee a la place.",
+      "verdikt": "VERT — la carte nomme une date, jamais la cle technique"
+    },
+    {
+      "akt": "repariert[3] — coherence verrouillee par un banc : state:monatsabschluss (ABSCHLUSS_KEY) est present a la fois dans KOMPLETT_LEEREN (demo/global.js) et dans ZUSATZ_BACKUP_KEYS (backup.js), garanti par agenten-szenario-s96-die-regel-des-schlosses.test.jsx ⑦",
+      "bildschirm": "aucune surface d'ecran (assertion de code sur deux tableaux JS internes, ABSCHLUSS_KEY importe du depot)",
+      "knopf": "n/a",
+      "gelesen": "n/a — rien a l'ecran ne rend cette coherence observable directement ; elle garantit seulement que les lignes 1-3 ci-dessus disent VRAI",
+      "verdikt": "kein Bildschirm"
+    }
+  ],
+  "rot": [],
+  "notes": "S96 est VERT sur les trois lignes reellement mesurables a l'ecran, toutes vraies, sans avoir jamais execute le Werksreset (boite ouverte pour lecture puis annulee, regle (4) du mesureur respectee a la lettre). Une sonde de voie4 (s96-voie4-confirmation.schirm.mjs, memes trois lignes, memes captures datees du 05.09) existait deja au depot et confirme la MEME lecture des l'apres-correction ; celle-ci est une sonde NEUVE (voie2, KONF2) qui rejoue le meme geste ce soir, sur le meme build (dist/ non recompile, commit d1e284dd), pour l'ordre explicite de Wilfrid de retester meme les defauts deja corriges. Aucun objet seme, aucun compte a deux hommes requis (S96 n'est pas dans la liste S28/S29/S30/S36/S97) ; aucun des 66 Mitarbeiter reels touche ; aucune ecriture sur la base — uniquement de la navigation, de la lecture, et une boite de confirmation ouverte puis annulee."
+}

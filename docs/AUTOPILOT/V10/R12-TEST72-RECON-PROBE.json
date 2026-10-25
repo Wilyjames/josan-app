@@ -1,0 +1,78 @@
+{
+ "am": "2026-08-28T10:11:25.252Z",
+ "fehler": null,
+ "lecture": {
+  "mitarbeiterGesamt": 75,
+  "mitarbeiterP": [
+   {
+    "id": "w3a8s42",
+    "name": "P-R01-VOLLZEIT",
+    "tel": null
+   },
+   {
+    "id": "8zwftl1",
+    "name": "P-R01-TEILZEIT80",
+    "tel": null
+   },
+   {
+    "id": "855x5ng",
+    "name": "P-R01-TZ80-OHNE-Z",
+    "tel": null
+   },
+   {
+    "id": "76h2tzk",
+    "name": "P-R01-GERING36",
+    "tel": null
+   },
+   {
+    "id": "35th0hq",
+    "name": "P-R01-WERKSTUDENT",
+    "tel": null
+   },
+   {
+    "id": "ybldv6a",
+    "name": "P-R01-BUERO",
+    "tel": null
+   }
+  ],
+  "fahrzeugeGesamt": 46,
+  "pR12Flotte": {
+   "id": "b03c14c3-0f4b-4173-8b91-e217a8a22e2e",
+   "mitarbeiterId": null,
+   "tuevBis": "2026-08-17"
+  },
+  "fuehrerscheineAnzahl": 5,
+  "fuehrerscheineParMa": [
+   {
+    "maId": "22zxqsj",
+    "name": "(orphelin)",
+    "nummer": "FT-FS-01",
+    "gueltigBis": "2029-12-31"
+   },
+   {
+    "maId": "p-saat-alpha",
+    "name": "(orphelin)",
+    "nummer": null,
+    "gueltigBis": null
+   },
+   {
+    "maId": "p-saat-bravo",
+    "name": "(orphelin)",
+    "nummer": null,
+    "gueltigBis": null
+   },
+   {
+    "maId": "p-saat-delta",
+    "name": "(orphelin)",
+    "nummer": null,
+    "gueltigBis": null
+   },
+   {
+    "maId": "74mhuf0",
+    "name": "T4-MA-STORNO",
+    "nummer": "P-TEST17-FS-0001",
+    "gueltigBis": "2028-12-31"
+   }
+  ]
+ }
+}

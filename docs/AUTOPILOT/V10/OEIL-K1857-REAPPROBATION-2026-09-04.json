@@ -1,0 +1,1158 @@
+{
+  "titre": "K-1857 · la re-approbation du referentiel de l'Oeil, et la cause du flottement mesuree au pixel",
+  "am": "2026-09-04T01:07:04.931Z",
+  "couloir": "correcteur d'instrument",
+  "revier": "OEIL",
+  "moteur": "STOP",
+  "build": {
+    "commande": "npm run build sous la fenetre MESS",
+    "code": 0,
+    "ms": 2442,
+    "mess": {
+      "prise": "2026-09-04T00:54:12.519Z",
+      "attendu_ms": 1,
+      "rendue": true,
+      "moi": "correcteur-oeil-22896"
+    },
+    "dist_mtime_avant": "2026-09-04T00:31:37.091Z",
+    "dist_mtime_apres": "2026-09-04T00:54:14.595Z"
+  },
+  "ecluse_chrome": "PAS prise par l'appelant : oeil.mjs la prend LUI-MEME (jouer(), nimmWennFrei('CHROME', `oeil-${pid}`, {pollMs:10000, maxWartenMs:20 min}) l.539) et la rend dans son finally l.944. La prendre au-dessus de lui l'aurait affame vingt minutes puis fait jeter — le verrou du navigateur appartient a l'instrument, pas a son appelant.",
+  "referentiel": {
+    "avant": {
+      "approuve_le": "2026-08-27T04:40:06.641Z",
+      "cellules": {
+        "anmeldung.handy.hell": {
+          "empreinte": "77b74f1a2c4e1057",
+          "basis": {
+            "L2": [],
+            "L3": [],
+            "L5": [],
+            "L6": []
+          }
+        },
+        "anmeldung.tablette.hell": {
+          "empreinte": "9746d45cbc4c53c2",
+          "basis": {
+            "L2": [],
+            "L3": [],
+            "L5": [],
+            "L6": []
+          }
+        },
+        "anmeldung.arbeitsplatz.hell": {
+          "empreinte": "3687937198fa4522",
+          "basis": {
+            "L2": [],
+            "L3": [],
+            "L5": [],
+            "L6": []
+          }
+        }
+      }
+    },
+    "apres": {
+      "approuve_le": "2026-09-04T01:03:39.491Z",
+      "cellules": {
+        "anmeldung.handy.hell": {
+          "empreinte": "1b0c8ff1d77abbef",
+          "basis": {
+            "L2": [],
+            "L3": [],
+            "L5": [],
+            "L6": []
+          }
+        },
+        "anmeldung.tablette.hell": {
+          "empreinte": "88c92bc75e6e1efa",
+          "basis": {
+            "L2": [],
+            "L3": [],
+            "L5": [],
+            "L6": []
+          }
+        },
+        "anmeldung.arbeitsplatz.hell": {
+          "empreinte": "f461ccc631556c4c",
+          "basis": {
+            "L2": [],
+            "L3": [],
+            "L5": [],
+            "L6": []
+          }
+        }
+      }
+    }
+  },
+  "series": [
+    {
+      "serie": "",
+      "quoi": "① CINQ laufs de mesure sur le dist neuf, AVANT toute approbation et AVANT toute reparation",
+      "dist_mtime": "2026-09-04T00:54:14.595Z",
+      "avec_referenz": false,
+      "laufs": [
+        {
+          "n": 1,
+          "code": 1,
+          "verdict": "ROUGE",
+          "joue_le": "2026-09-04T00:54:53.500Z",
+          "base": "http://localhost:4173",
+          "empreintes": {
+            "anmeldung.handy.hell": "1b0c8ff1d77abbef",
+            "anmeldung.tablette.hell": "88c92bc75e6e1efa",
+            "anmeldung.arbeitsplatz.hell": "f461ccc631556c4c"
+          },
+          "pixels": {
+            "anmeldung.handy.hell": "ECART",
+            "anmeldung.tablette.hell": "ECART",
+            "anmeldung.arbeitsplatz.hell": "ECART"
+          },
+          "lois": {
+            "anmeldung.handy.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.tablette.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.arbeitsplatz.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok"
+          },
+          "gel_derive": {
+            "anmeldung.handy.hell": false,
+            "anmeldung.tablette.hell": false,
+            "anmeldung.arbeitsplatz.hell": false
+          },
+          "cellules_non_gelees": 0,
+          "cellules_distinctes": 3
+        },
+        {
+          "n": 2,
+          "code": 1,
+          "verdict": "ROUGE",
+          "joue_le": "2026-09-04T00:55:01.653Z",
+          "base": "http://localhost:4173",
+          "empreintes": {
+            "anmeldung.handy.hell": "1b0c8ff1d77abbef",
+            "anmeldung.tablette.hell": "88c92bc75e6e1efa",
+            "anmeldung.arbeitsplatz.hell": "f461ccc631556c4c"
+          },
+          "pixels": {
+            "anmeldung.handy.hell": "ECART",
+            "anmeldung.tablette.hell": "ECART",
+            "anmeldung.arbeitsplatz.hell": "ECART"
+          },
+          "lois": {
+            "anmeldung.handy.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.tablette.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.arbeitsplatz.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok"
+          },
+          "gel_derive": {
+            "anmeldung.handy.hell": false,
+            "anmeldung.tablette.hell": false,
+            "anmeldung.arbeitsplatz.hell": false
+          },
+          "cellules_non_gelees": 0,
+          "cellules_distinctes": 3
+        },
+        {
+          "n": 3,
+          "code": 1,
+          "verdict": "ROUGE",
+          "joue_le": "2026-09-04T00:55:10.394Z",
+          "base": "http://localhost:4173",
+          "empreintes": {
+            "anmeldung.handy.hell": "1b0c8ff1d77abbef",
+            "anmeldung.tablette.hell": "88c92bc75e6e1efa",
+            "anmeldung.arbeitsplatz.hell": "f461ccc631556c4c"
+          },
+          "pixels": {
+            "anmeldung.handy.hell": "ECART",
+            "anmeldung.tablette.hell": "ECART",
+            "anmeldung.arbeitsplatz.hell": "ECART"
+          },
+          "lois": {
+            "anmeldung.handy.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.tablette.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.arbeitsplatz.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok"
+          },
+          "gel_derive": {
+            "anmeldung.handy.hell": false,
+            "anmeldung.tablette.hell": false,
+            "anmeldung.arbeitsplatz.hell": false
+          },
+          "cellules_non_gelees": 0,
+          "cellules_distinctes": 3
+        },
+        {
+          "n": 4,
+          "code": 1,
+          "verdict": "ROUGE",
+          "joue_le": "2026-09-04T00:55:18.608Z",
+          "base": "http://localhost:4173",
+          "empreintes": {
+            "anmeldung.handy.hell": "1b0c8ff1d77abbef",
+            "anmeldung.tablette.hell": "88c92bc75e6e1efa",
+            "anmeldung.arbeitsplatz.hell": "f461ccc631556c4c"
+          },
+          "pixels": {
+            "anmeldung.handy.hell": "ECART",
+            "anmeldung.tablette.hell": "ECART",
+            "anmeldung.arbeitsplatz.hell": "ECART"
+          },
+          "lois": {
+            "anmeldung.handy.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.tablette.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.arbeitsplatz.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok"
+          },
+          "gel_derive": {
+            "anmeldung.handy.hell": false,
+            "anmeldung.tablette.hell": false,
+            "anmeldung.arbeitsplatz.hell": false
+          },
+          "cellules_non_gelees": 0,
+          "cellules_distinctes": 3
+        },
+        {
+          "n": 5,
+          "code": 1,
+          "verdict": "ROUGE",
+          "joue_le": "2026-09-04T00:55:26.666Z",
+          "base": "http://localhost:4173",
+          "empreintes": {
+            "anmeldung.handy.hell": "1b0c8ff1d77abbef",
+            "anmeldung.tablette.hell": "88c92bc75e6e1efa",
+            "anmeldung.arbeitsplatz.hell": "f461ccc631556c4c"
+          },
+          "pixels": {
+            "anmeldung.handy.hell": "ECART",
+            "anmeldung.tablette.hell": "ECART",
+            "anmeldung.arbeitsplatz.hell": "ECART"
+          },
+          "lois": {
+            "anmeldung.handy.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.tablette.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.arbeitsplatz.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok"
+          },
+          "gel_derive": {
+            "anmeldung.handy.hell": false,
+            "anmeldung.tablette.hell": false,
+            "anmeldung.arbeitsplatz.hell": false
+          },
+          "cellules_non_gelees": 0,
+          "cellules_distinctes": 3
+        }
+      ],
+      "stabilite": {
+        "anmeldung.handy.hell": {
+          "suite": [
+            "1b0c8ff1d77abbef",
+            "1b0c8ff1d77abbef",
+            "1b0c8ff1d77abbef",
+            "1b0c8ff1d77abbef",
+            "1b0c8ff1d77abbef"
+          ],
+          "distinctes": [
+            "1b0c8ff1d77abbef"
+          ],
+          "stable": true
+        },
+        "anmeldung.tablette.hell": {
+          "suite": [
+            "88c92bc75e6e1efa",
+            "88c92bc75e6e1efa",
+            "88c92bc75e6e1efa",
+            "88c92bc75e6e1efa",
+            "88c92bc75e6e1efa"
+          ],
+          "distinctes": [
+            "88c92bc75e6e1efa"
+          ],
+          "stable": true
+        },
+        "anmeldung.arbeitsplatz.hell": {
+          "suite": [
+            "f461ccc631556c4c",
+            "f461ccc631556c4c",
+            "f461ccc631556c4c",
+            "f461ccc631556c4c",
+            "f461ccc631556c4c"
+          ],
+          "distinctes": [
+            "f461ccc631556c4c"
+          ],
+          "stable": true
+        }
+      },
+      "toutes_stables": true
+    },
+    {
+      "serie": "approbation",
+      "quoi": "② premiere approbation — 3 references posees, mais verdict ROUGE / exit 1 : DEFAUT D'INSTRUMENT nº1",
+      "dist_mtime": "2026-09-04T00:54:14.595Z",
+      "avec_referenz": true,
+      "laufs": [
+        {
+          "n": 1,
+          "code": 1,
+          "verdict": "ROUGE",
+          "joue_le": "2026-09-04T00:56:04.739Z",
+          "base": "http://localhost:4173",
+          "empreintes": {
+            "anmeldung.handy.hell": "1b0c8ff1d77abbef",
+            "anmeldung.tablette.hell": "88c92bc75e6e1efa",
+            "anmeldung.arbeitsplatz.hell": "f461ccc631556c4c"
+          },
+          "pixels": {
+            "anmeldung.handy.hell": "REFERENCE_POSEE",
+            "anmeldung.tablette.hell": "REFERENCE_POSEE",
+            "anmeldung.arbeitsplatz.hell": "REFERENCE_POSEE"
+          },
+          "lois": {
+            "anmeldung.handy.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.tablette.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.arbeitsplatz.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok"
+          },
+          "gel_derive": {
+            "anmeldung.handy.hell": false,
+            "anmeldung.tablette.hell": false,
+            "anmeldung.arbeitsplatz.hell": false
+          },
+          "cellules_non_gelees": 0,
+          "cellules_distinctes": 3
+        }
+      ],
+      "stabilite": {
+        "anmeldung.handy.hell": {
+          "suite": [
+            "1b0c8ff1d77abbef"
+          ],
+          "distinctes": [
+            "1b0c8ff1d77abbef"
+          ],
+          "stable": true
+        },
+        "anmeldung.tablette.hell": {
+          "suite": [
+            "88c92bc75e6e1efa"
+          ],
+          "distinctes": [
+            "88c92bc75e6e1efa"
+          ],
+          "stable": true
+        },
+        "anmeldung.arbeitsplatz.hell": {
+          "suite": [
+            "f461ccc631556c4c"
+          ],
+          "distinctes": [
+            "f461ccc631556c4c"
+          ],
+          "stable": true
+        }
+      },
+      "toutes_stables": true
+    },
+    {
+      "serie": "approbation2",
+      "quoi": "③ approbation rejouee apres la reparation nº1 — VERT / exit 0, mais tablette grave la variante RARE : DEFAUT D'INSTRUMENT nº2 pris sur le fait",
+      "dist_mtime": "2026-09-04T00:54:14.595Z",
+      "avec_referenz": true,
+      "laufs": [
+        {
+          "n": 1,
+          "code": 0,
+          "verdict": "VERT",
+          "joue_le": "2026-09-04T00:58:35.248Z",
+          "base": "http://localhost:4173",
+          "empreintes": {
+            "anmeldung.handy.hell": "1b0c8ff1d77abbef",
+            "anmeldung.tablette.hell": "67e3cef0963c7700",
+            "anmeldung.arbeitsplatz.hell": "f461ccc631556c4c"
+          },
+          "pixels": {
+            "anmeldung.handy.hell": "REFERENCE_POSEE",
+            "anmeldung.tablette.hell": "REFERENCE_POSEE",
+            "anmeldung.arbeitsplatz.hell": "REFERENCE_POSEE"
+          },
+          "lois": {
+            "anmeldung.handy.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.tablette.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.arbeitsplatz.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok"
+          },
+          "gel_derive": {
+            "anmeldung.handy.hell": false,
+            "anmeldung.tablette.hell": false,
+            "anmeldung.arbeitsplatz.hell": false
+          },
+          "cellules_non_gelees": 0,
+          "cellules_distinctes": 3
+        }
+      ],
+      "stabilite": {
+        "anmeldung.handy.hell": {
+          "suite": [
+            "1b0c8ff1d77abbef"
+          ],
+          "distinctes": [
+            "1b0c8ff1d77abbef"
+          ],
+          "stable": true
+        },
+        "anmeldung.tablette.hell": {
+          "suite": [
+            "67e3cef0963c7700"
+          ],
+          "distinctes": [
+            "67e3cef0963c7700"
+          ],
+          "stable": true
+        },
+        "anmeldung.arbeitsplatz.hell": {
+          "suite": [
+            "f461ccc631556c4c"
+          ],
+          "distinctes": [
+            "f461ccc631556c4c"
+          ],
+          "stable": true
+        }
+      },
+      "toutes_stables": true
+    },
+    {
+      "serie": "controle",
+      "quoi": "④ SIX laufs de controle — tablette rend 88c92... six fois contre le referentiel qui porte 67e3c... : le flottement est nomme",
+      "dist_mtime": "2026-09-04T00:54:14.595Z",
+      "avec_referenz": false,
+      "laufs": [
+        {
+          "n": 1,
+          "code": 1,
+          "verdict": "ROUGE",
+          "joue_le": "2026-09-04T00:58:53.917Z",
+          "base": "http://localhost:4173",
+          "empreintes": {
+            "anmeldung.handy.hell": "1b0c8ff1d77abbef",
+            "anmeldung.tablette.hell": "88c92bc75e6e1efa",
+            "anmeldung.arbeitsplatz.hell": "f461ccc631556c4c"
+          },
+          "pixels": {
+            "anmeldung.handy.hell": "IDENTIQUES",
+            "anmeldung.tablette.hell": "ECART",
+            "anmeldung.arbeitsplatz.hell": "IDENTIQUES"
+          },
+          "lois": {
+            "anmeldung.handy.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.tablette.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.arbeitsplatz.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok"
+          },
+          "gel_derive": {
+            "anmeldung.handy.hell": false,
+            "anmeldung.tablette.hell": false,
+            "anmeldung.arbeitsplatz.hell": false
+          },
+          "cellules_non_gelees": 0,
+          "cellules_distinctes": 3
+        },
+        {
+          "n": 2,
+          "code": 1,
+          "verdict": "ROUGE",
+          "joue_le": "2026-09-04T00:59:03.168Z",
+          "base": "http://localhost:4173",
+          "empreintes": {
+            "anmeldung.handy.hell": "1b0c8ff1d77abbef",
+            "anmeldung.tablette.hell": "88c92bc75e6e1efa",
+            "anmeldung.arbeitsplatz.hell": "f461ccc631556c4c"
+          },
+          "pixels": {
+            "anmeldung.handy.hell": "IDENTIQUES",
+            "anmeldung.tablette.hell": "ECART",
+            "anmeldung.arbeitsplatz.hell": "IDENTIQUES"
+          },
+          "lois": {
+            "anmeldung.handy.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.tablette.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.arbeitsplatz.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok"
+          },
+          "gel_derive": {
+            "anmeldung.handy.hell": false,
+            "anmeldung.tablette.hell": false,
+            "anmeldung.arbeitsplatz.hell": false
+          },
+          "cellules_non_gelees": 0,
+          "cellules_distinctes": 3
+        },
+        {
+          "n": 3,
+          "code": 1,
+          "verdict": "ROUGE",
+          "joue_le": "2026-09-04T00:59:12.793Z",
+          "base": "http://localhost:4173",
+          "empreintes": {
+            "anmeldung.handy.hell": "1b0c8ff1d77abbef",
+            "anmeldung.tablette.hell": "88c92bc75e6e1efa",
+            "anmeldung.arbeitsplatz.hell": "f461ccc631556c4c"
+          },
+          "pixels": {
+            "anmeldung.handy.hell": "IDENTIQUES",
+            "anmeldung.tablette.hell": "ECART",
+            "anmeldung.arbeitsplatz.hell": "IDENTIQUES"
+          },
+          "lois": {
+            "anmeldung.handy.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.tablette.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.arbeitsplatz.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok"
+          },
+          "gel_derive": {
+            "anmeldung.handy.hell": false,
+            "anmeldung.tablette.hell": false,
+            "anmeldung.arbeitsplatz.hell": false
+          },
+          "cellules_non_gelees": 0,
+          "cellules_distinctes": 3
+        },
+        {
+          "n": 4,
+          "code": 1,
+          "verdict": "ROUGE",
+          "joue_le": "2026-09-04T00:59:21.610Z",
+          "base": "http://localhost:4173",
+          "empreintes": {
+            "anmeldung.handy.hell": "1b0c8ff1d77abbef",
+            "anmeldung.tablette.hell": "88c92bc75e6e1efa",
+            "anmeldung.arbeitsplatz.hell": "f461ccc631556c4c"
+          },
+          "pixels": {
+            "anmeldung.handy.hell": "IDENTIQUES",
+            "anmeldung.tablette.hell": "ECART",
+            "anmeldung.arbeitsplatz.hell": "IDENTIQUES"
+          },
+          "lois": {
+            "anmeldung.handy.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.tablette.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.arbeitsplatz.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok"
+          },
+          "gel_derive": {
+            "anmeldung.handy.hell": false,
+            "anmeldung.tablette.hell": false,
+            "anmeldung.arbeitsplatz.hell": false
+          },
+          "cellules_non_gelees": 0,
+          "cellules_distinctes": 3
+        },
+        {
+          "n": 5,
+          "code": 1,
+          "verdict": "ROUGE",
+          "joue_le": "2026-09-04T00:59:30.749Z",
+          "base": "http://localhost:4173",
+          "empreintes": {
+            "anmeldung.handy.hell": "1b0c8ff1d77abbef",
+            "anmeldung.tablette.hell": "88c92bc75e6e1efa",
+            "anmeldung.arbeitsplatz.hell": "f461ccc631556c4c"
+          },
+          "pixels": {
+            "anmeldung.handy.hell": "IDENTIQUES",
+            "anmeldung.tablette.hell": "ECART",
+            "anmeldung.arbeitsplatz.hell": "IDENTIQUES"
+          },
+          "lois": {
+            "anmeldung.handy.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.tablette.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.arbeitsplatz.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok"
+          },
+          "gel_derive": {
+            "anmeldung.handy.hell": false,
+            "anmeldung.tablette.hell": false,
+            "anmeldung.arbeitsplatz.hell": false
+          },
+          "cellules_non_gelees": 0,
+          "cellules_distinctes": 3
+        },
+        {
+          "n": 6,
+          "code": 1,
+          "verdict": "ROUGE",
+          "joue_le": "2026-09-04T00:59:39.767Z",
+          "base": "http://localhost:4173",
+          "empreintes": {
+            "anmeldung.handy.hell": "1b0c8ff1d77abbef",
+            "anmeldung.tablette.hell": "88c92bc75e6e1efa",
+            "anmeldung.arbeitsplatz.hell": "f461ccc631556c4c"
+          },
+          "pixels": {
+            "anmeldung.handy.hell": "IDENTIQUES",
+            "anmeldung.tablette.hell": "ECART",
+            "anmeldung.arbeitsplatz.hell": "IDENTIQUES"
+          },
+          "lois": {
+            "anmeldung.handy.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.tablette.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.arbeitsplatz.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok"
+          },
+          "gel_derive": {
+            "anmeldung.handy.hell": false,
+            "anmeldung.tablette.hell": false,
+            "anmeldung.arbeitsplatz.hell": false
+          },
+          "cellules_non_gelees": 0,
+          "cellules_distinctes": 3
+        }
+      ],
+      "stabilite": {
+        "anmeldung.handy.hell": {
+          "suite": [
+            "1b0c8ff1d77abbef",
+            "1b0c8ff1d77abbef",
+            "1b0c8ff1d77abbef",
+            "1b0c8ff1d77abbef",
+            "1b0c8ff1d77abbef",
+            "1b0c8ff1d77abbef"
+          ],
+          "distinctes": [
+            "1b0c8ff1d77abbef"
+          ],
+          "stable": true
+        },
+        "anmeldung.tablette.hell": {
+          "suite": [
+            "88c92bc75e6e1efa",
+            "88c92bc75e6e1efa",
+            "88c92bc75e6e1efa",
+            "88c92bc75e6e1efa",
+            "88c92bc75e6e1efa",
+            "88c92bc75e6e1efa"
+          ],
+          "distinctes": [
+            "88c92bc75e6e1efa"
+          ],
+          "stable": true
+        },
+        "anmeldung.arbeitsplatz.hell": {
+          "suite": [
+            "f461ccc631556c4c",
+            "f461ccc631556c4c",
+            "f461ccc631556c4c",
+            "f461ccc631556c4c",
+            "f461ccc631556c4c",
+            "f461ccc631556c4c"
+          ],
+          "distinctes": [
+            "f461ccc631556c4c"
+          ],
+          "stable": true
+        }
+      },
+      "toutes_stables": true
+    },
+    {
+      "serie": "apres-reparation",
+      "quoi": "⑤ CINQ laufs apres la reparation nº2 (seek aller-retour + rVFC) — les trois cellules stables",
+      "dist_mtime": "2026-09-04T00:54:14.595Z",
+      "avec_referenz": false,
+      "laufs": [
+        {
+          "n": 1,
+          "code": 1,
+          "verdict": "ROUGE",
+          "joue_le": "2026-09-04T01:02:23.013Z",
+          "base": "http://localhost:4173",
+          "empreintes": {
+            "anmeldung.handy.hell": "1b0c8ff1d77abbef",
+            "anmeldung.tablette.hell": "88c92bc75e6e1efa",
+            "anmeldung.arbeitsplatz.hell": "f461ccc631556c4c"
+          },
+          "pixels": {
+            "anmeldung.handy.hell": "IDENTIQUES",
+            "anmeldung.tablette.hell": "ECART",
+            "anmeldung.arbeitsplatz.hell": "IDENTIQUES"
+          },
+          "lois": {
+            "anmeldung.handy.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.tablette.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.arbeitsplatz.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok"
+          },
+          "gel_derive": {
+            "anmeldung.handy.hell": false,
+            "anmeldung.tablette.hell": false,
+            "anmeldung.arbeitsplatz.hell": false
+          },
+          "cellules_non_gelees": 0,
+          "cellules_distinctes": 3
+        },
+        {
+          "n": 2,
+          "code": 1,
+          "verdict": "ROUGE",
+          "joue_le": "2026-09-04T01:02:31.328Z",
+          "base": "http://localhost:4173",
+          "empreintes": {
+            "anmeldung.handy.hell": "1b0c8ff1d77abbef",
+            "anmeldung.tablette.hell": "88c92bc75e6e1efa",
+            "anmeldung.arbeitsplatz.hell": "f461ccc631556c4c"
+          },
+          "pixels": {
+            "anmeldung.handy.hell": "IDENTIQUES",
+            "anmeldung.tablette.hell": "ECART",
+            "anmeldung.arbeitsplatz.hell": "IDENTIQUES"
+          },
+          "lois": {
+            "anmeldung.handy.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.tablette.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.arbeitsplatz.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok"
+          },
+          "gel_derive": {
+            "anmeldung.handy.hell": false,
+            "anmeldung.tablette.hell": false,
+            "anmeldung.arbeitsplatz.hell": false
+          },
+          "cellules_non_gelees": 0,
+          "cellules_distinctes": 3
+        },
+        {
+          "n": 3,
+          "code": 1,
+          "verdict": "ROUGE",
+          "joue_le": "2026-09-04T01:02:40.816Z",
+          "base": "http://localhost:4173",
+          "empreintes": {
+            "anmeldung.handy.hell": "1b0c8ff1d77abbef",
+            "anmeldung.tablette.hell": "88c92bc75e6e1efa",
+            "anmeldung.arbeitsplatz.hell": "f461ccc631556c4c"
+          },
+          "pixels": {
+            "anmeldung.handy.hell": "IDENTIQUES",
+            "anmeldung.tablette.hell": "ECART",
+            "anmeldung.arbeitsplatz.hell": "IDENTIQUES"
+          },
+          "lois": {
+            "anmeldung.handy.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.tablette.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.arbeitsplatz.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok"
+          },
+          "gel_derive": {
+            "anmeldung.handy.hell": false,
+            "anmeldung.tablette.hell": false,
+            "anmeldung.arbeitsplatz.hell": false
+          },
+          "cellules_non_gelees": 0,
+          "cellules_distinctes": 3
+        },
+        {
+          "n": 4,
+          "code": 1,
+          "verdict": "ROUGE",
+          "joue_le": "2026-09-04T01:02:49.661Z",
+          "base": "http://localhost:4173",
+          "empreintes": {
+            "anmeldung.handy.hell": "1b0c8ff1d77abbef",
+            "anmeldung.tablette.hell": "88c92bc75e6e1efa",
+            "anmeldung.arbeitsplatz.hell": "f461ccc631556c4c"
+          },
+          "pixels": {
+            "anmeldung.handy.hell": "IDENTIQUES",
+            "anmeldung.tablette.hell": "ECART",
+            "anmeldung.arbeitsplatz.hell": "IDENTIQUES"
+          },
+          "lois": {
+            "anmeldung.handy.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.tablette.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.arbeitsplatz.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok"
+          },
+          "gel_derive": {
+            "anmeldung.handy.hell": false,
+            "anmeldung.tablette.hell": false,
+            "anmeldung.arbeitsplatz.hell": false
+          },
+          "cellules_non_gelees": 0,
+          "cellules_distinctes": 3
+        },
+        {
+          "n": 5,
+          "code": 1,
+          "verdict": "ROUGE",
+          "joue_le": "2026-09-04T01:03:01.260Z",
+          "base": "http://localhost:4173",
+          "empreintes": {
+            "anmeldung.handy.hell": "1b0c8ff1d77abbef",
+            "anmeldung.tablette.hell": "88c92bc75e6e1efa",
+            "anmeldung.arbeitsplatz.hell": "f461ccc631556c4c"
+          },
+          "pixels": {
+            "anmeldung.handy.hell": "IDENTIQUES",
+            "anmeldung.tablette.hell": "ECART",
+            "anmeldung.arbeitsplatz.hell": "IDENTIQUES"
+          },
+          "lois": {
+            "anmeldung.handy.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.tablette.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.arbeitsplatz.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok"
+          },
+          "gel_derive": {
+            "anmeldung.handy.hell": false,
+            "anmeldung.tablette.hell": false,
+            "anmeldung.arbeitsplatz.hell": false
+          },
+          "cellules_non_gelees": 0,
+          "cellules_distinctes": 3
+        }
+      ],
+      "stabilite": {
+        "anmeldung.handy.hell": {
+          "suite": [
+            "1b0c8ff1d77abbef",
+            "1b0c8ff1d77abbef",
+            "1b0c8ff1d77abbef",
+            "1b0c8ff1d77abbef",
+            "1b0c8ff1d77abbef"
+          ],
+          "distinctes": [
+            "1b0c8ff1d77abbef"
+          ],
+          "stable": true
+        },
+        "anmeldung.tablette.hell": {
+          "suite": [
+            "88c92bc75e6e1efa",
+            "88c92bc75e6e1efa",
+            "88c92bc75e6e1efa",
+            "88c92bc75e6e1efa",
+            "88c92bc75e6e1efa"
+          ],
+          "distinctes": [
+            "88c92bc75e6e1efa"
+          ],
+          "stable": true
+        },
+        "anmeldung.arbeitsplatz.hell": {
+          "suite": [
+            "f461ccc631556c4c",
+            "f461ccc631556c4c",
+            "f461ccc631556c4c",
+            "f461ccc631556c4c",
+            "f461ccc631556c4c"
+          ],
+          "distinctes": [
+            "f461ccc631556c4c"
+          ],
+          "stable": true
+        }
+      },
+      "toutes_stables": true
+    },
+    {
+      "serie": "approbation3",
+      "quoi": "⑥ approbation finale — VERT / exit 0, l'image majoritaire est gravee",
+      "dist_mtime": "2026-09-04T00:54:14.595Z",
+      "avec_referenz": true,
+      "laufs": [
+        {
+          "n": 1,
+          "code": 0,
+          "verdict": "VERT",
+          "joue_le": "2026-09-04T01:03:29.037Z",
+          "base": "http://localhost:4173",
+          "empreintes": {
+            "anmeldung.handy.hell": "1b0c8ff1d77abbef",
+            "anmeldung.tablette.hell": "88c92bc75e6e1efa",
+            "anmeldung.arbeitsplatz.hell": "f461ccc631556c4c"
+          },
+          "pixels": {
+            "anmeldung.handy.hell": "REFERENCE_POSEE",
+            "anmeldung.tablette.hell": "REFERENCE_POSEE",
+            "anmeldung.arbeitsplatz.hell": "REFERENCE_POSEE"
+          },
+          "lois": {
+            "anmeldung.handy.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.tablette.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.arbeitsplatz.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok"
+          },
+          "gel_derive": {
+            "anmeldung.handy.hell": false,
+            "anmeldung.tablette.hell": false,
+            "anmeldung.arbeitsplatz.hell": false
+          },
+          "cellules_non_gelees": 0,
+          "cellules_distinctes": 3
+        }
+      ],
+      "stabilite": {
+        "anmeldung.handy.hell": {
+          "suite": [
+            "1b0c8ff1d77abbef"
+          ],
+          "distinctes": [
+            "1b0c8ff1d77abbef"
+          ],
+          "stable": true
+        },
+        "anmeldung.tablette.hell": {
+          "suite": [
+            "88c92bc75e6e1efa"
+          ],
+          "distinctes": [
+            "88c92bc75e6e1efa"
+          ],
+          "stable": true
+        },
+        "anmeldung.arbeitsplatz.hell": {
+          "suite": [
+            "f461ccc631556c4c"
+          ],
+          "distinctes": [
+            "f461ccc631556c4c"
+          ],
+          "stable": true
+        }
+      },
+      "toutes_stables": true
+    },
+    {
+      "serie": "controle-final",
+      "quoi": "⑦ CINQ laufs de controle final — IDENTIQUES sur les trois cellules, 4 laufs sur 5 VERTS",
+      "dist_mtime": "2026-09-04T00:54:14.595Z",
+      "avec_referenz": false,
+      "laufs": [
+        {
+          "n": 1,
+          "code": 0,
+          "verdict": "VERT",
+          "joue_le": "2026-09-04T01:03:41.854Z",
+          "base": "http://localhost:4173",
+          "empreintes": {
+            "anmeldung.handy.hell": "1b0c8ff1d77abbef",
+            "anmeldung.tablette.hell": "88c92bc75e6e1efa",
+            "anmeldung.arbeitsplatz.hell": "f461ccc631556c4c"
+          },
+          "pixels": {
+            "anmeldung.handy.hell": "IDENTIQUES",
+            "anmeldung.tablette.hell": "IDENTIQUES",
+            "anmeldung.arbeitsplatz.hell": "IDENTIQUES"
+          },
+          "lois": {
+            "anmeldung.handy.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.tablette.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.arbeitsplatz.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok"
+          },
+          "gel_derive": {
+            "anmeldung.handy.hell": false,
+            "anmeldung.tablette.hell": false,
+            "anmeldung.arbeitsplatz.hell": false
+          },
+          "cellules_non_gelees": 0,
+          "cellules_distinctes": 3
+        },
+        {
+          "n": 2,
+          "code": 1,
+          "verdict": "ROUGE",
+          "joue_le": "2026-09-04T01:03:54.514Z",
+          "base": "http://localhost:4173",
+          "empreintes": {
+            "anmeldung.handy.hell": "b3a13a33ae8aebd3",
+            "anmeldung.tablette.hell": "88c92bc75e6e1efa",
+            "anmeldung.arbeitsplatz.hell": "f461ccc631556c4c"
+          },
+          "pixels": {
+            "anmeldung.handy.hell": "ECART",
+            "anmeldung.tablette.hell": "IDENTIQUES",
+            "anmeldung.arbeitsplatz.hell": "IDENTIQUES"
+          },
+          "lois": {
+            "anmeldung.handy.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.tablette.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.arbeitsplatz.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok"
+          },
+          "gel_derive": {
+            "anmeldung.handy.hell": false,
+            "anmeldung.tablette.hell": false,
+            "anmeldung.arbeitsplatz.hell": false
+          },
+          "cellules_non_gelees": 0,
+          "cellules_distinctes": 3
+        },
+        {
+          "n": 3,
+          "code": 0,
+          "verdict": "VERT",
+          "joue_le": "2026-09-04T01:04:06.263Z",
+          "base": "http://localhost:4173",
+          "empreintes": {
+            "anmeldung.handy.hell": "1b0c8ff1d77abbef",
+            "anmeldung.tablette.hell": "88c92bc75e6e1efa",
+            "anmeldung.arbeitsplatz.hell": "f461ccc631556c4c"
+          },
+          "pixels": {
+            "anmeldung.handy.hell": "IDENTIQUES",
+            "anmeldung.tablette.hell": "IDENTIQUES",
+            "anmeldung.arbeitsplatz.hell": "IDENTIQUES"
+          },
+          "lois": {
+            "anmeldung.handy.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.tablette.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.arbeitsplatz.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok"
+          },
+          "gel_derive": {
+            "anmeldung.handy.hell": false,
+            "anmeldung.tablette.hell": false,
+            "anmeldung.arbeitsplatz.hell": false
+          },
+          "cellules_non_gelees": 0,
+          "cellules_distinctes": 3
+        },
+        {
+          "n": 4,
+          "code": 0,
+          "verdict": "VERT",
+          "joue_le": "2026-09-04T01:04:19.746Z",
+          "base": "http://localhost:4173",
+          "empreintes": {
+            "anmeldung.handy.hell": "1b0c8ff1d77abbef",
+            "anmeldung.tablette.hell": "88c92bc75e6e1efa",
+            "anmeldung.arbeitsplatz.hell": "f461ccc631556c4c"
+          },
+          "pixels": {
+            "anmeldung.handy.hell": "IDENTIQUES",
+            "anmeldung.tablette.hell": "IDENTIQUES",
+            "anmeldung.arbeitsplatz.hell": "IDENTIQUES"
+          },
+          "lois": {
+            "anmeldung.handy.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.tablette.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.arbeitsplatz.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok"
+          },
+          "gel_derive": {
+            "anmeldung.handy.hell": false,
+            "anmeldung.tablette.hell": false,
+            "anmeldung.arbeitsplatz.hell": false
+          },
+          "cellules_non_gelees": 0,
+          "cellules_distinctes": 3
+        },
+        {
+          "n": 5,
+          "code": 0,
+          "verdict": "VERT",
+          "joue_le": "2026-09-04T01:04:33.101Z",
+          "base": "http://localhost:4173",
+          "empreintes": {
+            "anmeldung.handy.hell": "1b0c8ff1d77abbef",
+            "anmeldung.tablette.hell": "88c92bc75e6e1efa",
+            "anmeldung.arbeitsplatz.hell": "f461ccc631556c4c"
+          },
+          "pixels": {
+            "anmeldung.handy.hell": "IDENTIQUES",
+            "anmeldung.tablette.hell": "IDENTIQUES",
+            "anmeldung.arbeitsplatz.hell": "IDENTIQUES"
+          },
+          "lois": {
+            "anmeldung.handy.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.tablette.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok",
+            "anmeldung.arbeitsplatz.hell": "L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok"
+          },
+          "gel_derive": {
+            "anmeldung.handy.hell": false,
+            "anmeldung.tablette.hell": false,
+            "anmeldung.arbeitsplatz.hell": false
+          },
+          "cellules_non_gelees": 0,
+          "cellules_distinctes": 3
+        }
+      ],
+      "stabilite": {
+        "anmeldung.handy.hell": {
+          "suite": [
+            "1b0c8ff1d77abbef",
+            "b3a13a33ae8aebd3",
+            "1b0c8ff1d77abbef",
+            "1b0c8ff1d77abbef",
+            "1b0c8ff1d77abbef"
+          ],
+          "distinctes": [
+            "1b0c8ff1d77abbef",
+            "b3a13a33ae8aebd3"
+          ],
+          "stable": false
+        },
+        "anmeldung.tablette.hell": {
+          "suite": [
+            "88c92bc75e6e1efa",
+            "88c92bc75e6e1efa",
+            "88c92bc75e6e1efa",
+            "88c92bc75e6e1efa",
+            "88c92bc75e6e1efa"
+          ],
+          "distinctes": [
+            "88c92bc75e6e1efa"
+          ],
+          "stable": true
+        },
+        "anmeldung.arbeitsplatz.hell": {
+          "suite": [
+            "f461ccc631556c4c",
+            "f461ccc631556c4c",
+            "f461ccc631556c4c",
+            "f461ccc631556c4c",
+            "f461ccc631556c4c"
+          ],
+          "distinctes": [
+            "f461ccc631556c4c"
+          ],
+          "stable": true
+        }
+      },
+      "toutes_stables": false
+    }
+  ],
+  "diffs_pixel_a_pixel": {
+    "note": "La piece que K-1867 declarait manquante (« ~/JosanV10/aktuell/*.png est ecrase a chaque lauf et ne porte que la derniere image »). Les PNG sont gardes PAR EMPREINTE sous C:/Users/wilfr/JosanV10/correcteur-oeil-04-09.",
+    "tablette": {
+      "A": "88c92bc75e6e1efa (12 laufs sur 13)",
+      "B": "67e3cef0963c7700 (1 lauf sur 13, celui de l'approbation)",
+      "taille": [
+        768,
+        1024
+      ],
+      "total": 786432,
+      "pixels_differents": 732369,
+      "part_pct": 93.13,
+      "delta_max": 93,
+      "delta_moyen": 8.62,
+      "boite": "PLEIN CADRE 0..767 x 0..1023",
+      "lignes_touchees": "1024 sur 1024",
+      "lecture": "signature d'une AUTRE IMAGE DU FILM vue a travers les voiles semi-transparents de l'ecran — jamais un antialiasing (localise) ni une police (quelques lignes)"
+    },
+    "handy": {
+      "A": "1b0c8ff1d77abbef (4 laufs sur 5 au controle final)",
+      "B": "b3a13a33ae8aebd3 (1 lauf sur 5)",
+      "taille": [
+        375,
+        812
+      ],
+      "total": 304500,
+      "pixels_differents": 241853,
+      "part_pct": 79.43,
+      "delta_max": 81,
+      "delta_moyen": 5.38,
+      "boite": "PLEIN CADRE 0..374 x 0..811",
+      "lignes_touchees": "812 sur 812",
+      "lecture": "MEME signature — et cette fois le journal rVFC declare frame_mediaTime 0 et frame_posee true aux DEUX instants : la garde neuve ne l'a pas attrape. K-1867 RESTE OUVERTE."
+    }
+  },
+  "reparations": [
+    {
+      "n": 1,
+      "fichier": "scripts/v10/oeil/gel.mjs + oeil.mjs",
+      "quoi": "zelleRot — une approbation ne se juge pas contre la reference qu'elle remplace",
+      "preuve_avant": "lauf 00:56:11Z : 3 references posees, L1..L6 ok sur les trois, verdict ROUGE, exit 1",
+      "preuve_apres": "laufs 01:00 et 01:03 : mêmes entrees, verdict VERT, exit 0",
+      "banc": "src/__tests__/v10.oeil-approbation-ne-se-compare-pas.test.js (6 it)"
+    },
+    {
+      "n": 2,
+      "fichier": "scripts/v10/oeil/oeil.mjs (le gel et le gel au declic)",
+      "quoi": "le SEEK ALLER-RETOUR + la frame REELLEMENT PRESENTEE (requestVideoFrameCallback / mediaTime)",
+      "cause_mesuree": "`v.currentTime = 0` quand currentTime vaut DEJA 0 ne declenche ni 'seeked' ni presentation : la frame affichee reste celle decodee AVANT la pause. Le gel arretait la video ; il ne repeignait pas l'ecran.",
+      "preuve_avant": "tablette bistable 88c92... / 67e3c... avec un etat declare IDENTIQUE dans les deux cas (readyState 4, currentTime 0, paused true, gele true, derive false)",
+      "preuve_apres": "5 laufs (serie ⑤) + 5 laufs (serie ⑦) : tablette et arbeitsplatz octet pour octet stables ; le rapport porte desormais rvfc:true, frame_mediaTime:0, frame_posee:true",
+      "repli": "sans requestVideoFrameCallback, l'ancien jugement s'applique tel quel — un manque de mesure ne devient pas un TROU permanent"
+    }
+  ],
+  "reste": "K-1867 n'est PAS close : handy a flotte 1 lauf sur 5 au controle final (b3a13a33ae8aebd3), plein cadre, MALGRE frame_mediaTime 0 et frame_posee true aux deux instants. Le journal des images presentees ecarte donc une cause de plus (l'etat du media et la derniere image poussee au compositeur sont corrects) sans nommer celle qui reste. PROCHAIN PAS, non joue ici et jamais suppose : deux captures consecutives de la MEME cellule gelee, et un mot de pixels qui se tait quand elles different — un instrument qui n'est pas sur de son image n'accuse pas l'app (doctrine n426/K-1755)."
+}

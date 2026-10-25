@@ -1,0 +1,79 @@
+{
+  "joue_le": "2026-09-03T18:13:21.052Z",
+  "base": "http://localhost:4194",
+  "verrous_avant": {
+    "held": [],
+    "pending": []
+  },
+  "rempli": {
+    "mail": 0,
+    "pw": 0,
+    "valide": false
+  },
+  "etapes": [
+    {
+      "apres_ms": 500,
+      "bouton": "Anmelden",
+      "disabled": false,
+      "verrous": {
+        "held": [],
+        "pending": []
+      },
+      "fehlerzeile": "E-Mail und Passwort."
+    },
+    {
+      "apres_ms": 2000,
+      "bouton": "Anmelden",
+      "disabled": false,
+      "verrous": {
+        "held": [],
+        "pending": []
+      },
+      "fehlerzeile": "E-Mail und Passwort."
+    },
+    {
+      "apres_ms": 5000,
+      "bouton": "Anmelden",
+      "disabled": false,
+      "verrous": {
+        "held": [],
+        "pending": []
+      },
+      "fehlerzeile": "E-Mail und Passwort."
+    },
+    {
+      "apres_ms": 10000,
+      "bouton": "Anmelden",
+      "disabled": false,
+      "verrous": {
+        "held": [],
+        "pending": []
+      },
+      "fehlerzeile": "E-Mail und Passwort."
+    },
+    {
+      "apres_ms": 20000,
+      "bouton": "Anmelden",
+      "disabled": false,
+      "verrous": {
+        "held": [],
+        "pending": []
+      },
+      "fehlerzeile": "E-Mail und Passwort."
+    },
+    {
+      "apres_ms": 40000,
+      "bouton": "Anmelden",
+      "disabled": false,
+      "verrous": {
+        "held": [],
+        "pending": []
+      },
+      "fehlerzeile": "E-Mail und Passwort."
+    }
+  ],
+  "netz": [],
+  "konsole": [
+    "log: ✅ Supabase — Mode Team + Temps réel aktiv"
+  ]
+}

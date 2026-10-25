@@ -1,0 +1,140 @@
+{
+ "tor": "woerterbuchRepository.annehmen",
+ "herkunft": "src/diagnose/gate-sweep.json#woerterbuchRepository.annehmen (src/modules/smart/woerterbuchRepository.js:96)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "id": 5,
+  "wer": 5,
+  "rolle": 5,
+  "zeit": 5,
+  "basis": 3,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "master: assistent",
+  "master: verlauf",
+  "master: glocke",
+  "gf: glocke",
+  "teamleiter: glocke",
+  "einsatzleiter: glocke",
+  "lohn: glocke",
+  "verwaltung: glocke",
+  "material: glocke",
+  "fuhrpark: glocke",
+  "kraftstoff: glocke",
+  "unterkunft: glocke"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-27|master|passage|woerterbuchRepository.annehmen#kontrolle",
+  "akteur": {
+   "profil": "master",
+   "konto": "p-rolle-master"
+  },
+  "eingabe": {
+   "id": "kaiserslauten|baustelle|vt2609-b07 kaiserslautern",
+   "wer": "Wilfrid Nya",
+   "rolle": "master",
+   "zeit": "2026-11-27T10:15:00.000Z",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:woerterbuch"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Wilfrid Nya : accepte une proposition de mot : l'entrée passe « angenommen » avec la main et la date ; seul un mot accepté est résolu par Josan ; la Disposition est avertie (woerterbuchRepository.annehmen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-27|master|passage|woerterbuchRepository.annehmen#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "rolle",
+    "zeit",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "woerterbuch-annehmen"
+   ]
+  },
+  {
+   "id": "2026-11-27|teamleiter|falscher-akteur|woerterbuchRepository.annehmen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "rolle",
+    "zeit",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "woerterbuch-annehmen"
+   ]
+  },
+  {
+   "id": "2026-11-27|master|veraltet|woerterbuchRepository.annehmen#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "rolle",
+    "zeit",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "woerterbuch-annehmen"
+   ]
+  },
+  {
+   "id": "2026-11-27|master|recht-entzogen|woerterbuchRepository.annehmen#kontrolle",
+   "profil": "master",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "rolle",
+    "zeit",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "woerterbuch-annehmen"
+   ]
+  },
+  {
+   "id": "2026-12-04|master|ohne-m2|woerterbuchRepository.annehmen#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "rolle",
+    "zeit"
+   ],
+   "rezeptAnker": [
+    "woerterbuch-annehmen"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

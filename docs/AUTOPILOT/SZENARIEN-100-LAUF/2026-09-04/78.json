@@ -1,0 +1,27 @@
+{
+  "nr": "S78",
+  "titre": "Herkunft, Papierkorb und das Original, das niemand anfasst",
+  "joue_le": "2026-09-05",
+  "joue_par": "mesureur voie1 (Sonnet), scripts/v10/schirm/proben/s78-voie1.schirm.mjs -> _s76-80-pilotage-gemeinsam.mjs#s78",
+  "verdikt": "VERT",
+  "motif": "18/18 assertions d'ecran passees. Les bords REELLEMENT rejouables sans document a fabriquer ont ete joues et confirment le recit : (1) les trois roles reels Verwaltung/Fuhrpark/master atteignent tous PLANUNG > Datencenter ; (2) le tri (bouton aufsteigend/absteigend, geste REEL) change puis SURVIT a un F5 complet (reglage persiste cote serveur, datencenterRepository.einstellungenSpeichern) — remis a l'etat de depart en fin de sonde (sol rendu) ; (3) l'ecran « DEMO-MODUS » (VERWALTUNG > Stammdaten) est atteint et son texte lu, SANS jamais cliquer « Demo-Modus starten » — interdiction explicite et distincte de Wilfrid (04.09 16h10 : « la demo n'est pas toujours identique a l'app »), respectee a la lettre. Les six autres ecrans du tableau d'impact (Personalakte du Mitarbeiter via TEAM > Mein Konto, Fuhrpark > Fahrzeugliste, Verlauf) sont atteints. NON MESURE, honnetement, faute de matiere : les 5 pieces reelles du recit (AU, facture atelier, photo terrain, Tankbeleg, LN) — la base d'exploitation est videe de documents depuis le reset du 04.09 au soir, donc le classement automatique par origine, la mise en corbeille et sa restauration n'ont pas ete rejoues sur un document reel (aucun n'a ete fabrique a l'aveugle sur l'instance d'exploitation).",
+  "akte": [
+    { "akt": "Connexion + role Administrator", "bildschirm": "AuthGate -> barre laterale", "knopf": "tuile 👑", "gelesen": "session vivante", "verdikt": "OK" },
+    { "akt": "Atteindre Datencenter sous Verwaltung", "bildschirm": "PLANUNG > Datencenter, role Verwaltung", "knopf": "entree de menu", "gelesen": "ecran rendu", "verdikt": "OK" },
+    { "akt": "Atteindre Datencenter sous Fuhrpark", "bildschirm": "PLANUNG > Datencenter, role Fuhrpark", "knopf": "entree de menu", "gelesen": "ecran rendu", "verdikt": "OK" },
+    { "akt": "Atteindre Datencenter sous master", "bildschirm": "PLANUNG > Datencenter, role Administrator", "knopf": "entree de menu", "gelesen": "ecran rendu (ALLES_ROLLEN attendu)", "verdikt": "OK" },
+    { "akt": "Lire le tri de depart", "bildschirm": "PLANUNG > Datencenter, role Administrator", "knopf": "bouton aufsteigend/absteigend", "gelesen": "« ↓ absteigend »", "verdikt": "OK" },
+    { "akt": "Cliquer le tri", "bildschirm": "PLANUNG > Datencenter", "knopf": "bouton aufsteigend/absteigend", "gelesen": "« ↑ aufsteigend »", "verdikt": "OK" },
+    { "akt": "F5 (rechargement complet) puis relire le tri", "bildschirm": "PLANUNG > Datencenter (apres reload + re-authentification)", "knopf": "-", "gelesen": "« ↑ aufsteigend » — IDENTIQUE a avant F5", "verdikt": "VERT — tri memorise" },
+    { "akt": "Restaurer le tri (sol rendu)", "bildschirm": "PLANUNG > Datencenter", "knopf": "bouton aufsteigend/absteigend", "gelesen": "remis a « ↓ absteigend »", "verdikt": "OK" },
+    { "akt": "Ouvrir l'onglet Corbeille", "bildschirm": "PLANUNG > Datencenter", "knopf": "« Papierkorb »", "gelesen": "corbeille vide (aucun document dans la base)", "verdikt": "reconnaissance, coherent avec une base sans documents" },
+    { "akt": "Atteindre le dossier du Mitarbeiter connecte", "bildschirm": "TEAM > Mein Konto, role Mitarbeiter", "knopf": "entree de menu", "gelesen": "ecran rendu", "verdikt": "reconnaissance" },
+    { "akt": "Atteindre Fuhrpark", "bildschirm": "FUHRPARK > Fahrzeugliste, role Fuhrpark", "knopf": "entree de menu", "gelesen": "ecran rendu ; AUCUNE ecriture sur un des 44 vehicules reels", "verdikt": "reconnaissance" },
+    { "akt": "Atteindre et LIRE l'ecran Demo-Modus, SANS cliquer", "bildschirm": "VERWALTUNG > Stammdaten, role Administrator", "knopf": "section « DEMO-MODUS » (texte « Demo-Modus starten » present dans le corps, jamais actionne)", "gelesen": "section presente a l'ecran", "verdikt": "OK — interdiction de Wilfrid respectee" },
+    { "akt": "Atteindre Verlauf", "bildschirm": "PROTOKOLL > Verlauf (wer hat was getan)", "knopf": "entree de menu", "gelesen": "ecran rendu", "verdikt": "reconnaissance" }
+  ],
+  "rot": [],
+  "gesaet": [],
+  "sol_rendu": "tri du Datencenter remis a l'etat de depart (↓ absteigend) en fin de sonde ; aucun autre semis (aucun document fabrique)",
+  "sonde": "scripts/v10/schirm/proben/_s76-80-pilotage-gemeinsam.mjs#s78 (rapport SCHIRM-VOIE1.json, 18/18 assertions)"
+}

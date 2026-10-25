@@ -1,0 +1,133 @@
+{
+ "ecran": "pflichten-deckung",
+ "phase": "apres",
+ "gemessenAm": "2026-10-01T17:57:40.723Z",
+ "breiten": {
+  "375": {
+   "lauf1": {
+    "breite": 375,
+    "hscroll": false,
+    "hoehe": 1149,
+    "doppelRollen": 0,
+    "doppelRollenBeispiele": [],
+    "ueberlauf": 0,
+    "defileurs": 0,
+    "ueberlaufBeispiele": [],
+    "ziele": 5,
+    "zieleUnter44": 0,
+    "zieleBeispiele": [],
+    "woerterGeschnitten": 0,
+    "woerterBeispiele": [],
+    "senkrecht": 0,
+    "senkrechtBeispiele": [],
+    "pastillesFendues": 0,
+    "anker": 14,
+    "btnPrim": 0,
+    "hilfenRepliees": 0,
+    "hilfenPermanent": 0,
+    "hilfenHoehe": 0,
+    "ersteDatenzeileAb": 0
+   },
+   "lauf2": {
+    "breite": 375,
+    "hscroll": false,
+    "hoehe": 1149,
+    "doppelRollen": 0,
+    "doppelRollenBeispiele": [],
+    "ueberlauf": 0,
+    "defileurs": 0,
+    "ueberlaufBeispiele": [],
+    "ziele": 5,
+    "zieleUnter44": 0,
+    "zieleBeispiele": [],
+    "woerterGeschnitten": 0,
+    "woerterBeispiele": [],
+    "senkrecht": 0,
+    "senkrechtBeispiele": [],
+    "pastillesFendues": 0,
+    "anker": 14,
+    "btnPrim": 0,
+    "hilfenRepliees": 0,
+    "hilfenPermanent": 0,
+    "hilfenHoehe": 0,
+    "ersteDatenzeileAb": 0,
+    "fegen": {
+     "von": 280,
+     "bis": 375,
+     "largeursFautives": 0,
+     "premieres": []
+    }
+   },
+   "einig": true
+  },
+  "1440": {
+   "lauf1": {
+    "breite": 1440,
+    "hscroll": false,
+    "hoehe": 547,
+    "doppelRollen": 0,
+    "doppelRollenBeispiele": [],
+    "ueberlauf": 0,
+    "defileurs": 0,
+    "ueberlaufBeispiele": [],
+    "ziele": 5,
+    "zieleUnter44": 5,
+    "zieleBeispiele": [
+     "button.btn-ghost.sm[pflichten.geste-0] 36.0px",
+     "button.btn-ghost.sm[pflichten.geste-1] 36.0px",
+     "button.btn-ghost.sm[pflichten.geste-2] 36.0px",
+     "button.btn-ghost.sm[pflichten.geste-3] 36.0px",
+     "button.btn-ghost.sm[pflichten.geste-4] 36.0px"
+    ],
+    "woerterGeschnitten": 0,
+    "woerterBeispiele": [],
+    "senkrecht": 0,
+    "senkrechtBeispiele": [],
+    "pastillesFendues": 0,
+    "anker": 14,
+    "btnPrim": 0,
+    "hilfenRepliees": 0,
+    "hilfenPermanent": 0,
+    "hilfenHoehe": 0,
+    "ersteDatenzeileAb": 0
+   },
+   "lauf2": {
+    "breite": 1440,
+    "hscroll": false,
+    "hoehe": 547,
+    "doppelRollen": 0,
+    "doppelRollenBeispiele": [],
+    "ueberlauf": 0,
+    "defileurs": 0,
+    "ueberlaufBeispiele": [],
+    "ziele": 5,
+    "zieleUnter44": 5,
+    "zieleBeispiele": [
+     "button.btn-ghost.sm[pflichten.geste-0] 36.0px",
+     "button.btn-ghost.sm[pflichten.geste-1] 36.0px",
+     "button.btn-ghost.sm[pflichten.geste-2] 36.0px",
+     "button.btn-ghost.sm[pflichten.geste-3] 36.0px",
+     "button.btn-ghost.sm[pflichten.geste-4] 36.0px"
+    ],
+    "woerterGeschnitten": 0,
+    "woerterBeispiele": [],
+    "senkrecht": 0,
+    "senkrechtBeispiele": [],
+    "pastillesFendues": 0,
+    "anker": 14,
+    "btnPrim": 0,
+    "hilfenRepliees": 0,
+    "hilfenPermanent": 0,
+    "hilfenHoehe": 0,
+    "ersteDatenzeileAb": 0,
+    "fegen": {
+     "von": 761,
+     "bis": 1400,
+     "largeursFautives": 0,
+     "premieres": []
+    }
+   },
+   "einig": true
+  }
+ }
+}

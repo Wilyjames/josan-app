@@ -1,0 +1,12 @@
+{
+  "familie": "tor-funktionenRepository-funktionenZuruecknehmen",
+  "schirm": "stamm",
+  "braucht": ["maId", "codes", "grund"],
+  "toren": ["funktionenRepository.funktionenZuruecknehmen"],
+  "schritte": [
+    { "klick": "[data-testid=\"fnl-weg-${eingabe.maId}-${eingabe.codes.0}\"]" },
+    { "fuelle": "[data-testid=\"fnl-grund-${eingabe.maId}\"]", "wert": "$eingabe.grund" },
+    { "klick": "[data-testid=\"fnl-zurueck-ok-${eingabe.maId}\"]" }
+  ],
+  "anmerkung": "src/modules/verwaltung/components/FunktionsListe.jsx:309/426/434 : section « Mitarbeiter nach Funktion einordnen » de l'écran stamm (Sec anker=\"stammdaten.funktionen\", App.jsx:19127-19129), testids réels confirmés ligne à ligne : fnl-weg-<maId>-<code> (retirer une fonction confirmée), fnl-grund-<maId> (motif), fnl-zurueck-ok-<maId> (valider). eingabe.codes est un tableau (ex. [\"100 SI\"]) ; ${eingabe.codes.0} en prend le premier élément. Catalogue vérifié sans doublon."
+}

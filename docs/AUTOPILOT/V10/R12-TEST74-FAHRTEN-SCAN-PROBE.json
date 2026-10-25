@@ -1,0 +1,362 @@
+{
+ "am": "2026-08-28T12:42:48.414Z",
+ "fehler": null,
+ "vehicules": [
+  {
+   "titre": "DA-AB 1070 · DA-AB 1070 (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  },
+  {
+   "titre": "DA-AB 1100 · Opel Astra (2)",
+   "quelleColonnePresente": false,
+   "enTetes": [
+    "DATUM",
+    "MITARBEITER",
+    "STRECKE / ZWECK",
+    "KM",
+    "BETRAG",
+    "QUELLE"
+   ],
+   "lignes": [
+    [
+     "14.08.26",
+     "T4-MA-STORNO",
+     "Hauptstr. 12, 67059 Ludwigshafen → Bahnhofstr. 5, 67346 Speyer",
+     "43,6",
+     "6,98 €",
+     "⛽ ANFRAGE"
+    ],
+    [
+     "18.08.26",
+     "T14-MA-B",
+     "Hauptstr. 12, 67059 Ludwigshafen → Bahnhofstr. 5, 67346 Speyer",
+     "53,9",
+     "7,00 €",
+     "⛽ ANFRAGE"
+    ]
+   ],
+   "hint": null
+  },
+  {
+   "titre": "DA-AB 1130 · Ford Focus (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  },
+  {
+   "titre": "DA-AB 1160 · Fiat/Suzuki (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  },
+  {
+   "titre": "DA-AB 1170 · Citroen (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  },
+  {
+   "titre": "DA-AB 1220 · Mercedes-Benz (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  },
+  {
+   "titre": "DA-AB 1221 · Peugeot Cabrio (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  },
+  {
+   "titre": "DA-AB 1230 · Fiat Grande Punto (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  },
+  {
+   "titre": "DA-AB 1280 · Ford Mondeo (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  },
+  {
+   "titre": "DA-AB 1350 · SEAT (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  },
+  {
+   "titre": "DA-AB 1500 · Mercedes-Benz (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  },
+  {
+   "titre": "DA-AB 1750 · SEAT (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  },
+  {
+   "titre": "DA-AB 2070 · WV (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  },
+  {
+   "titre": "DA-AB 3150 · SEAT (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  },
+  {
+   "titre": "DA-AB 3200 · SEAT (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  },
+  {
+   "titre": "DA-AB 3250 · DA-AB 3250 (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  },
+  {
+   "titre": "DA-AB 3350 · SEAT (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  },
+  {
+   "titre": "DA-AB 3450 · SEAT (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  },
+  {
+   "titre": "DA-AB 3500 · Toyota Corolla (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  },
+  {
+   "titre": "DA-AB 3550 · SEAT (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  },
+  {
+   "titre": "DA-AB 3600 · Toyota Corolla (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  },
+  {
+   "titre": "DA-AB 3750 · DA-AB 3750 (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  },
+  {
+   "titre": "DA-AB 3900 · Mercedes-Benz (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  },
+  {
+   "titre": "DA-AB 4001 · Mercedes-Benz (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  },
+  {
+   "titre": "DA-AB 4002 · Mercedes-Benz (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  },
+  {
+   "titre": "DA-AB 4005 · Mercedes-Benz (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  },
+  {
+   "titre": "DA-AB 4100 · Mercedes-Benz (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  },
+  {
+   "titre": "DA-AB 4150 · Cupra (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  },
+  {
+   "titre": "DA-AB 4200 · Mercedes-Benz (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  },
+  {
+   "titre": "DA-AB 5050 · Cupra Formentor 2 (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  },
+  {
+   "titre": "DA-AB 5500 · Citroen (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  },
+  {
+   "titre": "DA-AB 5600 · Citroen (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  },
+  {
+   "titre": "DA-AB 7182 · Mercedes-Benz (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  },
+  {
+   "titre": "DA-AB3100 · DA-AB3100 (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  },
+  {
+   "titre": "DA-ERB 440 · Mercedes-Benz (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  },
+  {
+   "titre": "DA-ERB 550 · Honda (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  },
+  {
+   "titre": "FINALTEST-FZ-01 · FINALTEST Kombi 01 (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  },
+  {
+   "titre": "FINALTEST-FZ-02 · FINALTEST TÜV heute (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  },
+  {
+   "titre": "GG-SW 195 · GG-SW 195 (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  },
+  {
+   "titre": "P-N344-FZ · P-N344 TUEV 5 Tage (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  },
+  {
+   "titre": "P-R12-FLOTTE (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  },
+  {
+   "titre": "P-R12-PROTOKOLL (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  },
+  {
+   "titre": "DA-AB 4003 · Mercedes-Benz (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  },
+  {
+   "titre": "DA-AB 4300 · Ford Mustang (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  },
+  {
+   "titre": "DA-AB 5400 · Mercedes-Benz (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  },
+  {
+   "titre": "DA-AB 5550 · Citroen (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  },
+  {
+   "titre": "DA-AB 9977 · Mercedes-Benz (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  }
+ ],
+ "totalVehicules": 47,
+ "vehiculesAvecFahrten": 1,
+ "verdict": "NEUTRE — aucun véhicule de la production ne porte de fahrt sur la période \"Alle\" au moment de la sonde (47 véhicules, 0 avec lignes) : le mécanisme \"Quelle\" ne peut être prouvé qu'au CODE (FuhrparkBereich.jsx l.1277, l.1286) et par l'état vide correct, pas par une lecture positive à l'écran ce tick."
+}

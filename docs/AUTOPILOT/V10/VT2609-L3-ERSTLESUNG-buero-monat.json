@@ -1,0 +1,708 @@
+{
+  "joue_le": "2026-10-08T18:27:33.614Z",
+  "rapport": "VT2609-L3-ERSTLESUNG-buero-monat.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre vt2609-buero-monat",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "vt2609-buero-monat",
+      "origine": "VT2609 · LAUF 3 · orakel.json bueroMonat (bueroLohnMonat, bueroSoll) — concept §7, §9 phase 0 point 1",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Lohn (automatisch) atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "l'onglet « Büro » du Lohn (automatisch) s'ouvre"
+        },
+        {
+          "ok": true,
+          "phrase": "le mois 2026-11 se choisit dans l'onglet Büro"
+        },
+        {
+          "ok": true,
+          "phrase": "le mois 2026-12 se choisit dans l'onglet Büro"
+        },
+        {
+          "ok": true,
+          "phrase": "le Büro-Kalender (bk) est rendu pour au moins un mois de l'oracle (sous l'onglet Monatskalender, mois non clos)"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "CbCej41A",
+          "seite": "CbCej41A",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "sw_ruhe": {
+          "ok": true,
+          "navigiert": false,
+          "s": 0.1,
+          "stand": {
+            "seite": "CbCej41A",
+            "marke": "mx3ikjad2id36",
+            "servi": "CbCej41A",
+            "sw": "da",
+            "aktiv": true,
+            "installing": false,
+            "waiting": false,
+            "build": "CbCej41A",
+            "kontrolliert": true
+          },
+          "servi": "CbCej41A",
+          "wie": "service worker au build de la page (CbCej41A)"
+        },
+        "ladewache_geschlossen": {
+          "geschlossen": true,
+          "wo": "anfang",
+          "seit_navigation_ms": 8316,
+          "geprueft": 1,
+          "x": 286,
+          "y": 106,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "navi_wahl_verwaltung_lohn_automatisch_": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 68
+        },
+        "bk_2026-11_rendu": {
+          "tab": true,
+          "bk": true,
+          "geschlossen": false
+        },
+        "bk_2026-11_m01": {
+          "gitter": true,
+          "vertrag": "21",
+          "erfasst": "0",
+          "abwesend": "0",
+          "stunden": "zu ergänzen"
+        },
+        "bk_2026-11_m01_oracle": {
+          "erfasst": 4,
+          "stunden": 4,
+          "betrag": 235.2,
+          "fix": false,
+          "soll": {
+            "tag": null,
+            "woche": null,
+            "monat": null
+          }
+        },
+        "bk_2026-11_m02": {
+          "gitter": true,
+          "vertrag": "21",
+          "erfasst": "0",
+          "abwesend": "0",
+          "stunden": "zu ergänzen"
+        },
+        "bk_2026-11_m02_oracle": {
+          "erfasst": 4,
+          "stunden": 4,
+          "betrag": 211.2,
+          "fix": false,
+          "soll": {
+            "tag": null,
+            "woche": null,
+            "monat": null
+          }
+        },
+        "bk_2026-11_m03": {
+          "gitter": true,
+          "vertrag": "21",
+          "erfasst": "0",
+          "abwesend": "0",
+          "stunden": "zu ergänzen"
+        },
+        "bk_2026-11_m03_oracle": {
+          "erfasst": 4,
+          "stunden": 4,
+          "betrag": 206.4,
+          "fix": false,
+          "soll": {
+            "tag": null,
+            "woche": null,
+            "monat": null
+          }
+        },
+        "bk_2026-11_m04": {
+          "gitter": true,
+          "vertrag": "21",
+          "erfasst": "0",
+          "abwesend": "0",
+          "stunden": "zu ergänzen"
+        },
+        "bk_2026-11_m04_oracle": {
+          "erfasst": 4,
+          "stunden": 4,
+          "betrag": 240,
+          "fix": false,
+          "soll": {
+            "tag": null,
+            "woche": null,
+            "monat": null
+          }
+        },
+        "bk_2026-11_m05": {
+          "gitter": true,
+          "vertrag": "21",
+          "erfasst": "0",
+          "abwesend": "0",
+          "stunden": "zu ergänzen"
+        },
+        "bk_2026-11_m05_oracle": {
+          "erfasst": 4,
+          "stunden": 4,
+          "betrag": 201.6,
+          "fix": false,
+          "soll": {
+            "tag": null,
+            "woche": null,
+            "monat": null
+          }
+        },
+        "bk_2026-11_m06": {
+          "gitter": true,
+          "vertrag": "21",
+          "erfasst": "0",
+          "abwesend": "0",
+          "stunden": "zu ergänzen"
+        },
+        "bk_2026-11_m06_oracle": {
+          "erfasst": 4,
+          "stunden": 4,
+          "betrag": 196.8,
+          "fix": false,
+          "soll": {
+            "tag": null,
+            "woche": null,
+            "monat": null
+          }
+        },
+        "bk_2026-11_m07": {
+          "gitter": true,
+          "vertrag": "21",
+          "erfasst": "0",
+          "abwesend": "0",
+          "stunden": "zu ergänzen"
+        },
+        "bk_2026-11_m07_oracle": {
+          "erfasst": 4,
+          "stunden": 4,
+          "betrag": 244.8,
+          "fix": false,
+          "soll": {
+            "tag": null,
+            "woche": null,
+            "monat": null
+          }
+        },
+        "bk_2026-11_m08": {
+          "gitter": true,
+          "vertrag": "21",
+          "erfasst": "0",
+          "abwesend": "0",
+          "stunden": "zu ergänzen"
+        },
+        "bk_2026-11_m08_oracle": {
+          "erfasst": 4,
+          "stunden": 4,
+          "betrag": 206.4,
+          "fix": false,
+          "soll": {
+            "tag": null,
+            "woche": null,
+            "monat": null
+          }
+        },
+        "bk_2026-11_m09": {
+          "gitter": true,
+          "vertrag": "21",
+          "erfasst": "0",
+          "abwesend": "0",
+          "stunden": "zu ergänzen"
+        },
+        "bk_2026-11_m09_oracle": {
+          "erfasst": 4,
+          "stunden": 4,
+          "betrag": 206.4,
+          "fix": false,
+          "soll": {
+            "tag": null,
+            "woche": null,
+            "monat": null
+          }
+        },
+        "bk_2026-11_m10": {
+          "gitter": true,
+          "vertrag": "21",
+          "erfasst": "0",
+          "abwesend": "0",
+          "stunden": "zu ergänzen"
+        },
+        "bk_2026-11_m10_oracle": {
+          "erfasst": 4,
+          "stunden": 4,
+          "betrag": 240,
+          "fix": false,
+          "soll": {
+            "tag": null,
+            "woche": null,
+            "monat": null
+          }
+        },
+        "bk_2026-11_m11": {
+          "gitter": true,
+          "vertrag": "21",
+          "erfasst": "0",
+          "abwesend": "0",
+          "stunden": "zu ergänzen"
+        },
+        "bk_2026-11_m11_oracle": {
+          "erfasst": 4,
+          "stunden": 4,
+          "betrag": 230.4,
+          "fix": false,
+          "soll": {
+            "tag": null,
+            "woche": null,
+            "monat": null
+          }
+        },
+        "bk_2026-11_m12": {
+          "gitter": true,
+          "vertrag": "21",
+          "erfasst": "0",
+          "abwesend": "0",
+          "stunden": "zu ergänzen"
+        },
+        "bk_2026-11_m12_oracle": {
+          "erfasst": 4,
+          "stunden": 4,
+          "betrag": 196.8,
+          "fix": false,
+          "soll": {
+            "tag": null,
+            "woche": null,
+            "monat": null
+          }
+        },
+        "bk_2026-11_m13": {
+          "gitter": true,
+          "vertrag": "21",
+          "erfasst": "0",
+          "abwesend": "0",
+          "stunden": "zu ergänzen"
+        },
+        "bk_2026-11_m13_oracle": {
+          "erfasst": 4,
+          "stunden": 4,
+          "betrag": 187.2,
+          "fix": false,
+          "soll": {
+            "tag": null,
+            "woche": null,
+            "monat": null
+          }
+        },
+        "bk_2026-11_m14": {
+          "gitter": true,
+          "vertrag": "21",
+          "erfasst": "0",
+          "abwesend": "0",
+          "stunden": "zu ergänzen"
+        },
+        "bk_2026-11_m14_oracle": {
+          "erfasst": 4,
+          "stunden": 4,
+          "betrag": 273.6,
+          "fix": false,
+          "soll": {
+            "tag": null,
+            "woche": null,
+            "monat": null
+          }
+        },
+        "bk_2026-11_m15": {
+          "gitter": true,
+          "vertrag": "21",
+          "erfasst": "0",
+          "abwesend": "0",
+          "stunden": "zu ergänzen"
+        },
+        "bk_2026-11_m15_oracle": {
+          "erfasst": 4,
+          "stunden": 4,
+          "betrag": 201.6,
+          "fix": false,
+          "soll": {
+            "tag": null,
+            "woche": null,
+            "monat": null
+          }
+        },
+        "bk_2026-12_rendu": {
+          "tab": true,
+          "bk": true,
+          "geschlossen": false
+        },
+        "bk_2026-12_m01": {
+          "gitter": true,
+          "vertrag": "23",
+          "erfasst": "0",
+          "abwesend": "0",
+          "stunden": "zu ergänzen"
+        },
+        "bk_2026-12_m01_oracle": {
+          "erfasst": 4,
+          "stunden": 4,
+          "betrag": 235.2,
+          "fix": false,
+          "soll": {
+            "tag": null,
+            "woche": null,
+            "monat": null
+          }
+        },
+        "bk_2026-12_m02": {
+          "gitter": true,
+          "vertrag": "23",
+          "erfasst": "0",
+          "abwesend": "0",
+          "stunden": "zu ergänzen"
+        },
+        "bk_2026-12_m02_oracle": {
+          "erfasst": 4,
+          "stunden": 4,
+          "betrag": 211.2,
+          "fix": false,
+          "soll": {
+            "tag": null,
+            "woche": null,
+            "monat": null
+          }
+        },
+        "bk_2026-12_m03": {
+          "gitter": true,
+          "vertrag": "23",
+          "erfasst": "0",
+          "abwesend": "0",
+          "stunden": "zu ergänzen"
+        },
+        "bk_2026-12_m03_oracle": {
+          "erfasst": 4,
+          "stunden": 4,
+          "betrag": 206.4,
+          "fix": false,
+          "soll": {
+            "tag": null,
+            "woche": null,
+            "monat": null
+          }
+        },
+        "bk_2026-12_m04": {
+          "gitter": true,
+          "vertrag": "23",
+          "erfasst": "0",
+          "abwesend": "0",
+          "stunden": "zu ergänzen"
+        },
+        "bk_2026-12_m04_oracle": {
+          "erfasst": 4,
+          "stunden": 4,
+          "betrag": 240,
+          "fix": false,
+          "soll": {
+            "tag": null,
+            "woche": null,
+            "monat": null
+          }
+        },
+        "bk_2026-12_m05": {
+          "gitter": true,
+          "vertrag": "23",
+          "erfasst": "0",
+          "abwesend": "0",
+          "stunden": "zu ergänzen"
+        },
+        "bk_2026-12_m05_oracle": {
+          "erfasst": 4,
+          "stunden": 4,
+          "betrag": 201.6,
+          "fix": false,
+          "soll": {
+            "tag": null,
+            "woche": null,
+            "monat": null
+          }
+        },
+        "bk_2026-12_m06": {
+          "gitter": true,
+          "vertrag": "23",
+          "erfasst": "0",
+          "abwesend": "0",
+          "stunden": "zu ergänzen"
+        },
+        "bk_2026-12_m06_oracle": {
+          "erfasst": 4,
+          "stunden": 4,
+          "betrag": 196.8,
+          "fix": false,
+          "soll": {
+            "tag": null,
+            "woche": null,
+            "monat": null
+          }
+        },
+        "bk_2026-12_m07": {
+          "gitter": true,
+          "vertrag": "23",
+          "erfasst": "0",
+          "abwesend": "0",
+          "stunden": "zu ergänzen"
+        },
+        "bk_2026-12_m07_oracle": {
+          "erfasst": 4,
+          "stunden": 4,
+          "betrag": 244.8,
+          "fix": false,
+          "soll": {
+            "tag": null,
+            "woche": null,
+            "monat": null
+          }
+        },
+        "bk_2026-12_m08": {
+          "gitter": true,
+          "vertrag": "23",
+          "erfasst": "0",
+          "abwesend": "0",
+          "stunden": "zu ergänzen"
+        },
+        "bk_2026-12_m08_oracle": {
+          "erfasst": 4,
+          "stunden": 4,
+          "betrag": 206.4,
+          "fix": false,
+          "soll": {
+            "tag": null,
+            "woche": null,
+            "monat": null
+          }
+        },
+        "bk_2026-12_m09": {
+          "gitter": true,
+          "vertrag": "23",
+          "erfasst": "0",
+          "abwesend": "0",
+          "stunden": "zu ergänzen"
+        },
+        "bk_2026-12_m09_oracle": {
+          "erfasst": 4,
+          "stunden": 4,
+          "betrag": 206.4,
+          "fix": false,
+          "soll": {
+            "tag": null,
+            "woche": null,
+            "monat": null
+          }
+        },
+        "bk_2026-12_m10": {
+          "gitter": true,
+          "vertrag": "23",
+          "erfasst": "0",
+          "abwesend": "0",
+          "stunden": "zu ergänzen"
+        },
+        "bk_2026-12_m10_oracle": {
+          "erfasst": 4,
+          "stunden": 4,
+          "betrag": 240,
+          "fix": false,
+          "soll": {
+            "tag": null,
+            "woche": null,
+            "monat": null
+          }
+        },
+        "bk_2026-12_m11": {
+          "gitter": true,
+          "vertrag": "23",
+          "erfasst": "0",
+          "abwesend": "0",
+          "stunden": "zu ergänzen"
+        },
+        "bk_2026-12_m11_oracle": {
+          "erfasst": 4,
+          "stunden": 4,
+          "betrag": 230.4,
+          "fix": false,
+          "soll": {
+            "tag": null,
+            "woche": null,
+            "monat": null
+          }
+        },
+        "bk_2026-12_m12": {
+          "gitter": true,
+          "vertrag": "23",
+          "erfasst": "0",
+          "abwesend": "0",
+          "stunden": "zu ergänzen"
+        },
+        "bk_2026-12_m12_oracle": {
+          "erfasst": 4,
+          "stunden": 4,
+          "betrag": 196.8,
+          "fix": false,
+          "soll": {
+            "tag": null,
+            "woche": null,
+            "monat": null
+          }
+        },
+        "bk_2026-12_m13": {
+          "gitter": true,
+          "vertrag": "23",
+          "erfasst": "0",
+          "abwesend": "0",
+          "stunden": "zu ergänzen"
+        },
+        "bk_2026-12_m13_oracle": {
+          "erfasst": 4,
+          "stunden": 4,
+          "betrag": 187.2,
+          "fix": false,
+          "soll": {
+            "tag": null,
+            "woche": null,
+            "monat": null
+          }
+        },
+        "bk_2026-12_m14": {
+          "gitter": true,
+          "vertrag": "23",
+          "erfasst": "0",
+          "abwesend": "0",
+          "stunden": "zu ergänzen"
+        },
+        "bk_2026-12_m14_oracle": {
+          "erfasst": 4,
+          "stunden": 4,
+          "betrag": 273.6,
+          "fix": false,
+          "soll": {
+            "tag": null,
+            "woche": null,
+            "monat": null
+          }
+        },
+        "bk_2026-12_m15": {
+          "gitter": true,
+          "vertrag": "23",
+          "erfasst": "0",
+          "abwesend": "0",
+          "stunden": "zu ergänzen"
+        },
+        "bk_2026-12_m15_oracle": {
+          "erfasst": 4,
+          "stunden": 4,
+          "betrag": 201.6,
+          "fix": false,
+          "soll": {
+            "tag": null,
+            "woche": null,
+            "monat": null
+          }
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 2.6,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "maOhneAkte": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Abend 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-10-08T19:17:14.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false,
+    "ladewache": null
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "was": "Clause 377 — les marques du monde servi",
+  "wann": "2026-10-07T14:44:23.557Z",
+  "basis": "https://josan-cockpit.de",
+  "stuecke": 188,
+  "abgeschnitten": false,
+  "unlesbar": [],
+  "gefunden": {
+    "wm-zeilen": {
+      "cle": "wm-zeilen",
+      "text": "wm-zeilen",
+      "beweist": "la grille en lignes des clauses 374 à 379 : une Baustelle tient une seule horizontale",
+      "bedingung": "① du feu vert de la clause 377",
+      "traeger": [
+        "https://josan-cockpit.de/assets/index-B4B-Be1Y.js",
+        "https://josan-cockpit.de/assets/App-Dxpo-Try.js"
+      ]
+    },
+    "atws-bed": {
+      "cle": "atws-bed",
+      "text": "ATWS BED",
+      "beweist": "la table de lecture de la Dispo après le renommage des sigles (BE → BAE, ATWS B → ATWS BED)",
+      "bedingung": "② du feu vert, partie sigles",
+      "traeger": [
+        "https://josan-cockpit.de/assets/repository-BvIFRE9V.js",
+        "https://josan-cockpit.de/assets/repository-zPC00ITU.js",
+        "https://josan-cockpit.de/assets/dispoImport-CMAyg4aO.js"
+      ]
+    },
+    "rolle-ohne-funktion": {
+      "cle": "rolle-ohne-funktion",
+      "text": "rolle-ohne-funktion",
+      "beweist": "le lecteur corrigé fait entrer une personne dont le mot n'est pas une fonction (« Fahrer », « Scheibensteller ? ») au lieu de la perdre",
+      "bedingung": "② du feu vert, clause 397",
+      "traeger": [
+        "https://josan-cockpit.de/assets/dispoImport-CMAyg4aO.js"
+      ]
+    }
+  },
+  "fehlen": [],
+  "verdikt": "bereit",
+  "grund": ""
+}

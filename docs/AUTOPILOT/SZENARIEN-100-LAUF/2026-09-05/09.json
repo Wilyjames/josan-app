@@ -1,0 +1,39 @@
+{
+  "nr": "S09",
+  "titre": "Der Cent des Sonntagsabends (Zuschlaege kumuliert)",
+  "verdikt": "ROUGE",
+  "motif": "S09 exige Elena Marin et Ionut Rusu (Vertragsart Werkstudent 80h et Teilzeit 80h ohne Zuschläge) et le chantier BS-KETTE-NACHT avec une Schicht de nuit dimanche 13.09->lundi 14.09. Sur KW37 (seule semaine existante), samedi et dimanche ne portent AUCUN Kasten (seulement des boutons '+ BAUSTELLE' vides) : le sol de S09 n'a pas ete pose par les autres voies, contrairement a BS-KETTE-NORD. Le temps du lot (60 min/3 scenarios) a ete entierement consomme par la tentative de semis de S07 (Kasten BS-KETTE-NORD, qui a echoue a persister avec une exception console) avant d'atteindre S09 : je n'ai donc PAS eu le temps de creer Elena Marin, Ionut Rusu dans Stammdaten, ni le Kasten BS-KETTE-NACHT, ni la Schicht de nuit elle-meme. Rendu ROUGE (et non SANS_MESURE) parce que le sol a ete diagnostique a l'ecran comme reellement absent (pas suppose), et parce qu'un incident reel a ete mesure sur le chemin de semis partage (S07) qui explique concretement pourquoi S09 n'a pas ete atteint dans le temps imparti — ce n'est pas un renoncement de reconnaissance.",
+  "sonde": "scripts/v10/schirm/proben/s07-recon4-board.schirm.mjs, s08-recon-stundenloehne.schirm.mjs",
+  "akte": [
+    {
+      "akt": "Administrator navigue PLANUNG > Wochenplan KW37 (07.09-13.09.26) et lit les colonnes Samedi (12.09) et Dimanche (13.09)",
+      "bildschirm": "Wochenplan",
+      "knopf": "'+ BAUSTELLE' (bouton de creation, non actionne)",
+      "gelesen": "'12 SA ＋ BAUSTELLE ＋ BAUSTELLE ＋ BAUSTELLE' et '13 SO ＋ BAUSTELLE ＋ BAUSTELLE ＋ BAUSTELLE' — aucun Kasten, aucune Schicht de nuit, aucun nom",
+      "verdikt": "ecran atteint, sol de S09 (BS-KETTE-NACHT, Elena Marin, Ionut Rusu) reellement absent"
+    },
+    {
+      "akt": "Administrator navigue VERWALTUNG > Stundenlöhne / Stammdaten a la recherche d'Elena Marin et Ionut Rusu",
+      "bildschirm": "Stundenlöhne",
+      "knopf": "n/a (lecture)",
+      "gelesen": "Elena Marin: null (aucune ligne) ; Ionut Rusu: null (aucune ligne)",
+      "verdikt": "ecran atteint, les deux hommes n'existent pas dans Stammdaten"
+    }
+  ],
+  "rot": [
+    {
+      "was": "Elena Marin (Werkstudent 80h, 13,50 €/h) et Ionut Rusu (Teilzeit 80h ohne Zuschläge, 15,00 €/h) dans Stammdaten",
+      "wo": "VERWALTUNG > Stammdaten / Stundenlöhne",
+      "erwartet": "les deux presents avec leur Vertragsart, Steuerklasse et Grundlohn",
+      "gelesen": "absents — non semes faute de temps (le budget du lot a ete consomme par l'incident de semis sur BS-KETTE-NORD, commun a S07)",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Kasten BS-KETTE-NACHT, Schicht dimanche 13.09 18:00-01:00 (Elena+Ionut), et les six surfaces au centime (ecran, PDF, Excel, CSV, DATEV, Statistik) pour 985,50 €/986,00 €",
+      "wo": "Wochenplan KW37 (samedi/dimanche), Lohn-Monat 2026-09, Nachweis, export DATEV/CSV, Rentabilität BS-KETTE-NACHT",
+      "erwartet": "voir table d'impact du scenario S09 (Grundlohn 938,25 €, Zuschläge 47,25 €, Brutto 985,50 €, Auszahlung 986,00 €, Ionut 0,00 € de Zuschlag)",
+      "gelesen": "non lue — aucune donnee n'existe encore pour cette Schicht",
+      "ecran_manquant": false
+    }
+  ]
+}

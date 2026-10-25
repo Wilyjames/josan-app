@@ -1,0 +1,31 @@
+{
+  "was": "Clause 377 — les marques du monde servi",
+  "wann": "2026-10-07T14:09:05.951Z",
+  "basis": "https://josan-cockpit.de",
+  "stuecke": 179,
+  "abgeschnitten": false,
+  "unlesbar": [],
+  "gefunden": {},
+  "fehlen": [
+    {
+      "cle": "wm-zeilen",
+      "text": "wm-zeilen",
+      "beweist": "la grille en lignes des clauses 374 à 379 : une Baustelle tient une seule horizontale",
+      "bedingung": "① du feu vert de la clause 377"
+    },
+    {
+      "cle": "atws-bed",
+      "text": "ATWS BED",
+      "beweist": "la table de lecture de la Dispo après le renommage des sigles (BE → BAE, ATWS B → ATWS BED)",
+      "bedingung": "② du feu vert, partie sigles"
+    },
+    {
+      "cle": "rolle-ohne-funktion",
+      "text": "rolle-ohne-funktion",
+      "beweist": "le lecteur corrigé fait entrer une personne dont le mot n'est pas une fonction (« Fahrer », « Scheibensteller ? ») au lieu de la perdre",
+      "bedingung": "② du feu vert, clause 397"
+    }
+  ],
+  "verdikt": "nicht bereit",
+  "grund": "marques absentes : wm-zeilen, atws-bed, rolle-ohne-funktion — ① du feu vert de la clause 377 ; ② du feu vert, partie sigles ; ② du feu vert, clause 397"
+}

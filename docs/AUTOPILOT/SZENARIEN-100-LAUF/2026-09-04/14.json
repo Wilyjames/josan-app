@@ -1,0 +1,26 @@
+{
+  "nr": "S14",
+  "titre": "Zwei DATEV-Dateien: das Buero und die Baustelle",
+  "verdikt": "SANS_MESURE",
+  "motif": "Les deux exports que le scenario oppose existent bien comme deux ecrans/boutons distincts (verifie a l'ecran) : VERWALTUNG>Lohn(automatisch)>segment Büro porte le titre « BÜRO-STUNDEN · September 2026 » avec le bouton « ⬇ DATEV (Büro) » ; le segment Lohn-Monat porte un bouton « DATEV » separe (cote Baustelle). La separation structurelle des deux fichiers est donc plausible a l'ecran. Aucune ecriture n'a ete faite : verifier que Sabine (fictive, Fixgehalt non proratise, double appartenance Buero/Baustelle le meme jour, Urlaub inclus) sort bien a 2 400,00 € et non 2 377,50 €, et que les deux fichiers ne se chevauchent pas, suppose de semer un Mitarbeiter Buero P-KETTE-S14, une Baustelle, une journee chantier et deux jours d'Urlaub puis d'exporter reellement les deux CSV et de les lire — non fait dans le temps imparti.",
+  "akte": [
+    {
+      "akt": "Navigation VERWALTUNG > Lohn (automatisch) > segment Büro",
+      "bildschirm": "BÜRO-STUNDEN · September 2026",
+      "knopf": "⬇ DATEV (Büro) — present, non clique",
+      "gelesen": "ecran vide (base reset), aucun Mitarbeiter Buero seme",
+      "verdikt": "SANS_MESURE"
+    },
+    {
+      "akt": "Navigation VERWALTUNG > Lohn (automatisch) > segment Lohn-Monat",
+      "bildschirm": "LOHN-MONAT — AUTOMATISCH",
+      "knopf": "DATEV (cote Baustelle) — present, distinct du bouton Büro, non clique",
+      "gelesen": "deux boutons d'export distincts confirmes a l'ecran (« Büro » et « DATEV » d'un cote, « ⬇ DATEV (Büro) » de l'autre)",
+      "verdikt": "VERT (la separation structurelle des deux exports existe a l'ecran — le contenu des fichiers n'a pas ete verifie)"
+    }
+  ],
+  "rot": [],
+  "sol": "Rien seme, rien a rendre.",
+  "sonde": "scripts/v10/schirm/proben/s1x-voie3-recon.schirm.mjs + s1x-voie3-recon2.schirm.mjs (reconnaissance uniquement)",
+  "joue_par": "voie3 (Sonnet, mesureur), 2026-09-04 soir"
+}

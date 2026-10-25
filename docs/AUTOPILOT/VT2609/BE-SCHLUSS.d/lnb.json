@@ -1,0 +1,74 @@
+{
+ "_lire": "Fragment lnb de la sequence finale (BE-SCHLUSS.md). Quatre ancres dont la precondition s ecrit hors de toute porte de retour : la ligne du Rechnungsausgang des boxes « BE-EL2 LNB-Rechnung <jour> » et « BE-EL2 LNB-Postfach <jour> » (posees par le semoir SAAT « lnb-boxen » d einsatzleiter-2 ; le televersement du registre REMPLACE state:rechnreg), la proposition MACHINE d un Tankbeleg (seule belegPruefen l ecrit), et « 🗑 Datei löschen » de la piece d essai. Chaque etape arme la branche JOSAN_V10_SCHLUSSSEQUENZ=spielen de be/lnb-3.mjs (section 7), qui verifie AVANT tout clic la page sur le staging (stagingWache) et la photo A (fensterPruefen), et joue sous le compte chefin : le seul qui porte a la fois « Kosten & Erlöse » (le Rechnungsausgang), le Leitstand Kraftstoff et le LN-Management. Aucun retrait : le retour est la restauration de la photo A (state:rechnreg, state:rechnungzuordnung, state:tankbelegzuordnung, state:fuelreq, state:ln, plan:week:*, state:notifv2, state:eventlog sont dans BACKUP_KEYS). Rangs 80 a 80.3 : apres tous les gestes des autres fragments (au plus 30), AVANT la cloture de 2026-10 (rangs 89 et plus) — les portes LN et Rechnung refusent un mois clos.",
+ "stand": "24.09.2026, sur la tete 60b08670.",
+ "schritte": [
+  {
+   "profil": "lnb",
+   "anker": "lnb-rechnung-abgleich",
+   "spieler": "chefin",
+   "env": { "JOSAN_V10_SCHLUSSSEQUENZ": "spielen" },
+   "vor": "restauration",
+   "rang": 80,
+   "warum": "Le Rechnungsausgang est REFAIT sous chefin (Kosten & Erlöse › Stammdaten, le champ .xlsx de la section 🗄) : les lignes que l ecran tient deja, lues dans la prop « rechnreg » sans rien ecrire, plus BE-LNB-RE1 (Objekt BE-LNB-A1, Baustelle « BE-EL2 LNB-Rechnung <jour> ») et BE-LNB-RE2 (« BE-EL2 LNB-Postfach <jour> ») ; relu au compte exact, sans aucune ligne de la campagne perdue, sinon rien d autre ne se joue. La box Rechnung devient alors un Vorschlag 1:1 (rechnung.js, valide.length === 1) et l ancre joue ses trois boutons sur elle : « ✕ Vorschlag ablehnen » (Grund), « ↩ Wieder als Vorschlag », « ✓ Bestätigen & RE setzen », relus a l ecran et au dossier du Postfach. Hors fenetre, BLOCKED comme aujourd hui.",
+   "schreibt": [
+    "state:rechnreg (Rechnungsausgang refait : les lignes lues a l ecran + BE-LNB-RE1 et BE-LNB-RE2)",
+    "plan:week:* (rechnr et haken RE de la box BE-EL2 LNB-Rechnung, le dimanche)",
+    "state:rechnungzuordnung (refus, reprise puis confirmation de la box)",
+    "state:notifv2",
+    "state:eventlog"
+   ]
+  },
+  {
+   "profil": "lnb",
+   "anker": "lnb-rechnung-manuel-zeitraum-anr",
+   "spieler": "chefin",
+   "env": { "JOSAN_V10_SCHLUSSSEQUENZ": "spielen" },
+   "vor": "restauration",
+   "rang": 80.1,
+   "warum": "Apres lnb-rechnung-abgleich, la box « BE-EL2 LNB-Rechnung <jour> » est ZUGEORDNET a BE-LNB-RE1 (sinon la branche armee refait le registre et la confirme). Les quatre gestes de l ancre se jouent sur elle seule : ① Manuell (le selecteur 🏗 offre UNE ligne « titre · Nr. BE-LNB-RE1 »), ② A-Nummer (« 🔑 BE-LNB-A1 · 1 Baustellen » : une seule cible), ③ Leistungszeitraum borne au dimanche ou l ecran n annonce qu elle (elle vit seule ce jour-la, contrat _lnb-boxen.mjs), ④ « ✕ Zuordnung aufheben » puis la remise par le panneau de choix ; le filet compare la section ZUGEORDNET d avant et d apres. Hors fenetre, BLOCKED comme aujourd hui.",
+   "schreibt": [
+    "plan:week:* (rechnr et haken RE de la box BE-EL2 LNB-Rechnung)",
+    "state:rechnungzuordnung (manuell, anr, zeitraum, aufheben puis remise)",
+    "state:notifv2 (meldeZuordnung : chefin et projektmanager)",
+    "state:eventlog",
+    "state:rechnreg (seulement si l etape est jouee sans lnb-rechnung-abgleich : meme televersement)"
+   ]
+  },
+  {
+   "profil": "lnb",
+   "anker": "lnb-postfach-dokument",
+   "spieler": "chefin",
+   "env": { "JOSAN_V10_SCHLUSSSEQUENZ": "spielen" },
+   "vor": "restauration",
+   "rang": 80.2,
+   "warum": "Les trois portes du panneau ➕ du Baustellen-Postfach se jouent sur la box « BE-EL2 LNB-Postfach <jour> » (vierge : aucune ancre d un tour ne la touche, la photo A la tient neuve) : ✅ depot d un LN temoin (lnHochladen, boxManuellZuordnen, haken LN — le jour relu « liegt vor »), 🧾 « Rechnung zuordnen » BE-LNB-RE2 (numero a l en-tete du dossier, haken RE relu), ⛽ la piece d essai a 0,07 € puis son 🗑 du dossier. Le panneau doit annoncer UNE Baustelle a chaque porte. Hors fenetre, le chemin d aujourd hui (aucun depot sur la campagne).",
+   "schreibt": [
+    "state:ln (LN temoin et box rec de la box BE-EL2 LNB-Postfach)",
+    "plan:week:* (haken LN et RE, rechnr BE-LNB-RE2 de la box)",
+    "state:rechnungzuordnung",
+    "state:fuelreq (piece d essai deposee puis mise a la corbeille)",
+    "state:tankbelegzuordnung",
+    "file:<id> et state:fileindex (le LN temoin et la piece d essai)",
+    "state:notifv2",
+    "state:eventlog",
+    "state:rechnreg (seulement si l etape est jouee sans lnb-rechnung-abgleich : meme televersement)"
+   ]
+  },
+  {
+   "profil": "lnb",
+   "anker": "lnb-tankbeleg",
+   "spieler": "chefin",
+   "env": { "JOSAN_V10_SCHLUSSSEQUENZ": "spielen" },
+   "vor": "restauration",
+   "rang": 80.3,
+   "warum": "Les quatre gestes du tour (aufheben, Ein Kasten, Leistungszeitraum, Nach A-Nummer) sur la piece d essai, puis ce que seule la fenetre permet : « ✓ freigeben » et « ✕ verwerfen » (Grund), chacun sur SA proposition machine — offerte par l ecran, ou fabriquee par les gestes de l app sur un Beleg de la campagne du mois ouvert : Zuordnung levee (« ✕ Zuordnung aufheben », Grund), Prüfung rouverte au Leitstand (« ↩ », Grund) puis refermee par « ✓ Eingabe behalten » (belegPruefen → belegAutoZuordnen, solde relu inchange) ; enfin « 🗑 Datei löschen » (Grund) sur la piece d essai, qui la rend injoignable : la restauration la retire.",
+   "schreibt": [
+    "state:fuelreq (piece d essai 0,07 € ; Prüfung d un Beleg de la campagne rouverte puis refermee, sans bewegung si le solde est inchange)",
+    "state:tankbelegzuordnung (Zuordnung levee, proposition machine liberee puis une autre ecartee)",
+    "file:<id> et state:fileindex (fichier de la piece d essai au Papierkorb du Beleg)",
+    "state:notifv2 (dispo:kraftstoff a la liberation)",
+    "state:eventlog"
+   ]
+  }
+ ]
+}

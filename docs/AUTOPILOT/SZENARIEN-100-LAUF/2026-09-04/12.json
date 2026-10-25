@@ -1,0 +1,26 @@
+{
+  "nr": "S12",
+  "titre": "Die Klaerung, die die Freigabe anhaelt",
+  "verdikt": "SANS_MESURE",
+  "motif": "L'ecran VERWALTUNG>Lohn(automatisch)>Klaerung existe et repond : titre « LOHN-KLÄRUNG — FÄLLE, DIE DIE PAIE NICHT ALLEIN ENTSCHEIDET » lu a l'ecran. L'ecran Lohn-Monat porte un « PRÜFASSISTENT · 2026-09 » et un « MONATSABSCHLUSS — September 2026 » avec bouton « 🔒 Monat schließen » visible. Aucun cas de Klaerung n'a ete cree : le recit suppose une anomalie de paie reelle (un Ausfallschicht bezahlt du 22.09 sans motif, pour un homme de la troupe P-KETTE) que je n'ai pas eu le temps de semer (Schicht, Ausfall, passage par le Pruefassistent) dans ce lot. Je n'ai pas non plus actionne le bouton « Monat schließen » : voir S13 pour la raison (mois reel en cours, 2026-09, geste irreversible sur la vraie exploitation).",
+  "akte": [
+    {
+      "akt": "Navigation VERWALTUNG > Lohn (automatisch) > segment Klärung",
+      "bildschirm": "LOHN-KLÄRUNG — FÄLLE, DIE DIE PAIE NICHT ALLEIN ENTSCHEIDET",
+      "knopf": "aucun bouton generique « nouveau cas » repere dans le releve des boutons pertinents (le cas semble se creer depuis une anomalie du Pruefassistent, pas d'un formulaire libre — a confirmer, pas mesure)",
+      "gelesen": "ecran vide (base reset), aucun Fall K-2026-09-014 present",
+      "verdikt": "SANS_MESURE"
+    },
+    {
+      "akt": "Navigation VERWALTUNG > Lohn (automatisch) > segment Lohn-Monat",
+      "bildschirm": "PRÜFASSISTENT · 2026-09 / LOHN-MONAT — AUTOMATISCH / MONATSABSCHLUSS — September 2026",
+      "knopf": "Büro, DATEV, 🔒 Monat schließen (tous presents, aucun actionne)",
+      "gelesen": "le Pruefassistent est vide (aucune Ist-Zeit ni Schicht semee) ; le bouton de cloture est present mais non teste",
+      "verdikt": "SANS_MESURE"
+    }
+  ],
+  "rot": [],
+  "sol": "Rien seme, rien a rendre.",
+  "sonde": "scripts/v10/schirm/proben/s1x-voie3-recon.schirm.mjs + s1x-voie3-recon2.schirm.mjs (reconnaissance uniquement)",
+  "joue_par": "voie3 (Sonnet, mesureur), 2026-09-04 soir"
+}

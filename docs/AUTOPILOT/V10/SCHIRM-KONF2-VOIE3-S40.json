@@ -1,0 +1,164 @@
+{
+  "joue_le": "2026-09-05T22:34:20.549Z",
+  "rapport": "SCHIRM-KONF2-VOIE3-S40.json",
+  "aufruf": "--serveur --url http://localhost:4196 --profil C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie3 --filtre s38-s39-s40-konf2-voie3-s40",
+  "base": "http://localhost:4196",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "s40-konf2-voie3-vague2-reconfirm",
+      "origine": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/S40.fix.json — 3 lignes repariert[], toutes wo=scripts/v10/schirm/proben/s40-jouer.schirm.mjs",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectee"
+        },
+        {
+          "ok": true,
+          "phrase": "role Administrator actif au depart"
+        },
+        {
+          "ok": true,
+          "phrase": "role Lohnbuchhaltung actif"
+        },
+        {
+          "ok": true,
+          "phrase": "ecran VERWALTUNG > Lohn (automatisch) atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "ligne repariert(1/2) — « Monat schließen »/« Trotzdem schließen » present sur Lohn (automatisch) (lu parmi 57 boutons)"
+        },
+        {
+          "ok": true,
+          "phrase": "ligne repariert(1/2) — « Lohn freigeben » present sur Lohn (automatisch) (lu parmi 57 boutons)"
+        },
+        {
+          "ok": true,
+          "phrase": "ecran bien « Lohn (automatisch) », PAS l'ecran V1 sœur (0 occurrence de « LO setzen »)"
+        },
+        {
+          "ok": true,
+          "phrase": "export DATEV present"
+        },
+        {
+          "ok": true,
+          "phrase": "role Verwaltung actif"
+        },
+        {
+          "ok": true,
+          "phrase": "ligne repariert(3) — ecran PERSONAL & KOSTEN > Dokumente & Scheine atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "role Administrator repris"
+        },
+        {
+          "ok": true,
+          "phrase": "ligne repariert(3) — ecran Leistungsnachweise atteint sous Administrator"
+        }
+      ],
+      "mesures": {
+        "s40v2_bilan": {
+          "lohn_boutons_count": 57,
+          "lohn_boutons_sample": [
+            "✕",
+            "STEUERUNG",
+            "Monat & Statistik",
+            "PLANUNG 3",
+            "Wochenplan",
+            "Wochen-Übersicht",
+            "Wochenbilanz",
+            "Baustellen-Postfach",
+            "Datencenter",
+            "Kraftstoff 3",
+            "KOMMUNIKATION 4",
+            "Bestätigungen 4",
+            "Durchführung",
+            "Mitteilungen",
+            "Anträge",
+            "Abwesenheiten",
+            "MEINE AUFGABEN",
+            "Meine Aufgaben",
+            "VERWALTUNG",
+            "Lohn (automatisch)",
+            "Lohnabrechnungen",
+            "Lohn-Monat",
+            "Stundenlöhne",
+            "TEAM",
+            "Mein Konto",
+            "Showroom",
+            "🌙",
+            "🔠",
+            "🔑",
+            "🔀 Profil wechseln"
+          ],
+          "bFreigeben": "💶 Lohn freigeben",
+          "bMonatSchliessen": "🔒 Trotzdem schließen",
+          "bDatev": "DATEV",
+          "bLoSetzenPresent": false
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "VERT",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie3",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 4.7,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-05T23:05:14.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_formular",
+    "grund": "l'ecran ne montre pas le formulaire de connexion (etat « angemeldet ») : il n'y a rien a connecter",
+    "karte": "carte de couloir « s100k2-voie3 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-05T21:54:19.817Z (session copiee : non)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

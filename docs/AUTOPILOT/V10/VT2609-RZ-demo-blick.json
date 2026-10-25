@@ -1,0 +1,119 @@
+{
+  "joue_le": "2026-09-11T21:51:15.919Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-demo-blick",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": null,
+  "sondes": [
+    {
+      "nom": "rz-demo-blick",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "demo|blick|0 · la démo couvre toute l app (Wortlaut 194) : PASS"
+        }
+      ],
+      "mesures": {
+        "demo_banner": false,
+        "navi_wahl_verwaltung_lohn_automatisch_": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 62
+        },
+        "navi_wahl_unterkunft_fahrten_fahrgemeinschaft": {
+          "wo": "gruppe",
+          "imGruppe": 2,
+          "imMenu": 62
+        },
+        "navi_wahl_unterkunft_fahrten_unterkunft": {
+          "wo": "gruppe",
+          "imGruppe": 2,
+          "imMenu": 62
+        },
+        "navi_wahl_projektmanagement_projekte_nachtr_ge": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 62
+        },
+        "navi_wahl_steuerung_kosten_erl_se": {
+          "wo": "gruppe",
+          "imGruppe": 3,
+          "imMenu": 62
+        },
+        "navi_wahl_statistik_defizit_analyse": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 62
+        },
+        "navi_wahl_gesch_ftsf_hrung_zahlen_cockpit": {
+          "wo": "gruppe",
+          "imGruppe": 2,
+          "imMenu": 62
+        },
+        "demo_lu": {
+          "konditionen": {
+            "saetze": 15,
+            "hebinger": true,
+            "auszug": "Alle Mitarbeiter Mitarbeiter-Verlauf Zuschläge & Feiertage ‹ September 2026 › nur Erfolgreich / Ausfall bezahlt CSV exportieren DATEV-Export Drucken € LOHN-GRUNDLAGE SEPTEMBER 2026 — ALLE MITARBEITER "
+          },
+          "fahrgemeinschaft": {
+            "bestaetigt": 2,
+            "sammelplatz": false,
+            "auszug": "🎯 Vorschläge 🚗 Fahrten 🧐 Nicht optimiert ⚠ Probleme 📊 Statistik TAG Fr., 11.09.2026 📅 BESTÄTIGT 2 0 vorgeschlagen FAHRZEUGE VERMIEDEN 2 17 % · Auslastung der Plätze ERSPARNIS GESCHÄTZT 12,00 € 76 km · 6 L DAVON BESTÄTIGT REAL (DURCHGEFÜHRT) 0,00 € 0 km · "
+          },
+          "unterkunft": {
+            "vertrag": true,
+            "zahlung": false,
+            "auszug": "📊 Übersicht 🏠 Unterkünfte 🏗 Baustellen 📄 Verträge & Zahlungen 📄 VERTRÄGE (1) Ein Vertrag wird nie gelöscht — er wird beendet und bleibt lesbar. Sein Betrag (Miete + Nebenkosten) macht das Soll de"
+          },
+          "projekte": {
+            "projekt": true,
+            "nachtrag": true,
+            "auszug": "📁 PROJEKTE & NACHTRÄGE (2) ➕ Neues Projekt Jedes Projekt (Maßnahme) sammelt seine Baustellen über die Nummern des Kastens — Projekt-Nr. zuerst, sonst A-Nummer. Budget & Soll werden am Anfang eingeste"
+          },
+          "statistik": {
+            "entscheidung": false,
+            "auszug": "💼 ZAHLEN-COCKPIT — GESAMTLAGE Alle Abteilungen auf einen Blick. Gewinn = Erlöse − Lohn − Kraftstoff − Kfz − Verwaltung. ERLÖSE 0,00 € KOSTEN GESAMT 11332,81 € GEWINN -11332,81 € LOHN 1691,81 € KFZ-KO"
+          }
+        },
+        "geste:demo|blick|0": {
+          "statut": "PASS",
+          "lu": {
+            "konditionen": {
+              "saetze": 15,
+              "hebinger": true,
+              "auszug": "Alle Mitarbeiter Mitarbeiter-Verlauf Zuschläge & Feiertage ‹ September 2026 › nur Erfolgreich / Ausfall bezahlt CSV exportieren DATEV-Export Drucken € LOHN-GRUNDLAGE SEPTEMBER 2026 — ALLE MITARBEITER "
+            },
+            "fahrgemeinschaft": {
+              "bestaetigt": 2,
+              "sammelplatz": false,
+              "auszug": "🎯 Vorschläge 🚗 Fahrten 🧐 Nicht optimiert ⚠ Probleme 📊 Statistik TAG Fr., 11.09.2026 📅 BESTÄTIGT 2 0 vorgeschlagen FAHRZEUGE VERMIEDEN 2 17 % · Auslastung der Plätze ERSPARNIS GESCHÄTZT 12,00 € 76 km · 6 L DAVON BESTÄTIGT REAL (DURCHGEFÜHRT) 0,00 € 0 km · "
+            },
+            "unterkunft": {
+              "vertrag": true,
+              "zahlung": false,
+              "auszug": "📊 Übersicht 🏠 Unterkünfte 🏗 Baustellen 📄 Verträge & Zahlungen 📄 VERTRÄGE (1) Ein Vertrag wird nie gelöscht — er wird beendet und bleibt lesbar. Sein Betrag (Miete + Nebenkosten) macht das Soll de"
+            },
+            "projekte": {
+              "projekt": true,
+              "nachtrag": true,
+              "auszug": "📁 PROJEKTE & NACHTRÄGE (2) ➕ Neues Projekt Jedes Projekt (Maßnahme) sammelt seine Baustellen über die Nummern des Kastens — Projekt-Nr. zuerst, sonst A-Nummer. Budget & Soll werden am Anfang eingeste"
+            },
+            "statistik": {
+              "entscheidung": false,
+              "auszug": "💼 ZAHLEN-COCKPIT — GESAMTLAGE Alle Abteilungen auf einen Blick. Gewinn = Erlöse − Lohn − Kraftstoff − Kfz − Verwaltung. ERLÖSE 0,00 € KOSTEN GESAMT 11332,81 € GEWINN -11332,81 € LOHN 1691,81 € KFZ-KO"
+            }
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

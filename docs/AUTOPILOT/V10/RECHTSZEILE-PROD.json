@@ -1,0 +1,147 @@
+{
+  "joue_le": "2026-09-12T23:15:35.310Z",
+  "rapport": "RECHTSZEILE-PROD.json",
+  "aufruf": "--url https://josan-cockpit.de --filtre rz-anmeldung-rechtszeile",
+  "base": "https://josan-cockpit.de",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-anmeldung-rechtszeile",
+      "origine": "Écran de connexion — la ligne légale Impressum · Datenschutz garde un espace sous elle (ordre de Wilfrid du 13.09)",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "à 900 px : les DEUX mentions légales sont rendues (lues : Impressum · Datenschutz)"
+        },
+        {
+          "ok": true,
+          "phrase": "à 900 px : ce qui dépasse reste ATTEIGNABLE — la page défile au lieu d'être coupée (§5 DDG : la mention doit rester joignable avant connexion)"
+        },
+        {
+          "ok": true,
+          "phrase": "à 900 px : la page tient, et la ligne légale garde 24 px sous elle (mesuré : 99 px) — sinon la barre du navigateur la recouvre"
+        },
+        {
+          "ok": true,
+          "phrase": "à 800 px : les DEUX mentions légales sont rendues (lues : Impressum · Datenschutz)"
+        },
+        {
+          "ok": true,
+          "phrase": "à 800 px : ce qui dépasse reste ATTEIGNABLE — la page défile au lieu d'être coupée (§5 DDG : la mention doit rester joignable avant connexion)"
+        },
+        {
+          "ok": true,
+          "phrase": "à 800 px : la page tient, et la ligne légale garde 24 px sous elle (mesuré : 48 px) — sinon la barre du navigateur la recouvre"
+        },
+        {
+          "ok": true,
+          "phrase": "à 700 px : les DEUX mentions légales sont rendues (lues : Impressum · Datenschutz)"
+        },
+        {
+          "ok": true,
+          "phrase": "à 700 px : ce qui dépasse reste ATTEIGNABLE — la page défile au lieu d'être coupée (§5 DDG : la mention doit rester joignable avant connexion)"
+        },
+        {
+          "ok": true,
+          "phrase": "à 700 px : la page dépasse de 91 px et défile — la ligne légale se rejoint en descendant"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "Dt0S_dNN",
+          "seite": "Dt0S_dNN",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": true,
+          "vorher": null,
+          "nachher": "de"
+        },
+        "rechtszeile:900": {
+          "fenster": {
+            "h": 900,
+            "w": 1280
+          },
+          "credit_rendu": true,
+          "liens": [
+            {
+              "texte": "Impressum",
+              "bas": 801
+            },
+            {
+              "texte": "Datenschutz",
+              "bas": 801
+            }
+          ],
+          "bas_de_la_ligne": 801,
+          "espace_sous_la_ligne": 99,
+          "defilement": 0,
+          "defilement_possible": true
+        },
+        "rechtszeile:800": {
+          "fenster": {
+            "h": 800,
+            "w": 1280
+          },
+          "credit_rendu": true,
+          "liens": [
+            {
+              "texte": "Impressum",
+              "bas": 752
+            },
+            {
+              "texte": "Datenschutz",
+              "bas": 752
+            }
+          ],
+          "bas_de_la_ligne": 752,
+          "espace_sous_la_ligne": 48,
+          "defilement": 0,
+          "defilement_possible": true
+        },
+        "rechtszeile:700": {
+          "fenster": {
+            "h": 700,
+            "w": 1280
+          },
+          "credit_rendu": true,
+          "liens": [
+            {
+              "texte": "Impressum",
+              "bas": 749
+            },
+            {
+              "texte": "Datenschutz",
+              "bas": 749
+            }
+          ],
+          "bas_de_la_ligne": 749,
+          "espace_sous_la_ligne": -49,
+          "defilement": 91,
+          "defilement_possible": true
+        },
+        "rechtszeile:700:deborde": {
+          "defilement": 91,
+          "bas": 749
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 0,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

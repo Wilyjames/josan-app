@@ -1,0 +1,188 @@
+{
+ "tor": "bilanzRepository.wochenbildVormerken",
+ "herkunft": "src/diagnose/gate-sweep.json#bilanzRepository.wochenbildVormerken (src/modules/smart/bilanzRepository.js:50)",
+ "gestenSansRecette": 8,
+ "eingabeKeysFrequence": {
+  "file": 7,
+  "jetzt": 7,
+  "wer": 8,
+  "rolle": 8,
+  "basis": 5,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "master: lage",
+  "master: verlauf",
+  "master: glocke",
+  "einsatzleiter: lage",
+  "master: bilanz",
+  "gf: bilanz"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|master|passage|bilanzRepository.wochenbildVormerken#kontrolle",
+  "akteur": {
+   "profil": "master",
+   "konto": "p-rolle-master"
+  },
+  "eingabe": {
+   "file": [
+    {
+     "id": "beleg_fehlt:VT2609-B04",
+     "regel": "beleg_fehlt",
+     "text": "Tankbeleg fehlt",
+     "schwere": "orange",
+     "anzahl": 1
+    }
+   ],
+   "jetzt": "2026-11-26T08:00:00.000Z",
+   "wer": "Wilfrid Nya",
+   "rolle": "master",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:smart-bilanz"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Wilfrid Nya : la photo de la file pour la semaine qui court (state:smart-bilanz), la première de la semaine gagne ; elle garde ce qui était là, sans prévenir personne (bilanzRepository.wochenbildVormerken), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|master|passage|bilanzRepository.wochenbildVormerken#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "file",
+    "jetzt",
+    "wer",
+    "rolle",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "bilanz.tor"
+   ]
+  },
+  {
+   "id": "2026-11-26|einsatzleiter|falscher-akteur|bilanzRepository.wochenbildVormerken#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "file",
+    "jetzt",
+    "wer",
+    "rolle",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "bilanz.tor"
+   ]
+  },
+  {
+   "id": "2026-11-26|master|veraltet|bilanzRepository.wochenbildVormerken#kontrolle",
+   "profil": "master",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "file",
+    "jetzt",
+    "wer",
+    "rolle",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "bilanz.tor"
+   ]
+  },
+  {
+   "id": "2026-11-26|master|ohne-i0|bilanzRepository.wochenbildVormerken#kontrolle",
+   "profil": "master",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "file",
+    "jetzt",
+    "wer",
+    "rolle",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "bilanz.tor"
+   ]
+  },
+  {
+   "id": "2026-11-26|master|recht-entzogen|bilanzRepository.wochenbildVormerken#kontrolle",
+   "profil": "master",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "file",
+    "jetzt",
+    "wer",
+    "rolle",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "bilanz.tor"
+   ]
+  },
+  {
+   "id": "2026-11-26|master|ohne-r2|bilanzRepository.wochenbildVormerken#kontrolle",
+   "profil": "master",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "file",
+    "jetzt",
+    "wer",
+    "rolle",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "bilanz.tor"
+   ]
+  },
+  {
+   "id": "2026-11-30|master|funktion|bilanz-r1#v3",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "wer",
+    "rolle"
+   ],
+   "rezeptAnker": [
+    "bilanz-r1"
+   ]
+  },
+  {
+   "id": "2026-12-04|master|ohne-m2|bilanzRepository.wochenbildVormerken#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "file",
+    "jetzt",
+    "wer",
+    "rolle"
+   ],
+   "rezeptAnker": [
+    "bilanz.tor"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": [
+  {
+   "profil": "master",
+   "funktion": "Was hat Josan verhindert ? — la semaine choisie et sa photo de la file › La première ouverture de la semaine pose la photo, une seule",
+   "input": "Profil Geschäftsführung, ouvrir la Lage une première fois dans la semaine, puis la rouvrir.",
+   "anker": "bilanz-r1",
+   "szenario": "U|bilanz|bilanz-r1"
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+S2 · W29 · fini (CORRIGÉ le 13.10 — un gabarit poussé puis RETIRÉ, risque de faux vert)
+
+Aucun défaut de l'app croisé dans le périmètre lu de ce lot. Aucune porte destructrice/irréversible
+de masse — pas de sous-dossier destructeur/.
+
+CORRECTION IMPORTANTE (après signalement croisé, vérifié indépendamment contre
+scripts/v10/lauf4/kontrollen.mjs:1240 avant d'agir) : unterkunftEntscheidungRepository.entscheidungFesthalten
+avait été écrit et poussé, mais présentait un risque de FAUX VERT — pas un simple mauvais réglage. La
+porte écrit von/bis DEPUIS LA FICHE (d.tageInFolge, calculé de l'état de l'app, AUCUN champ de formulaire
+ne les pose), et la fiche se trouve seulement par mitarbeiterName+baustelle. Le dossier porte une
+variante « monat-zu » qui attend un REFUS (mois clos) avec le MÊME nom+Baustelle que la variante passage
+mais un von/bis différent, choisi exprès pour tomber dans un mois clos : si la fiche réelle à l'écran
+garde les dates de la décision déjà vivante (passage), le gabarit aurait soumis CES dates au lieu de
+celles du geste « monat-zu », et la porte aurait répondu « ok » au lieu du refus attendu — un refus
+manqué qui ne se voit NULLE PART (ni rouge, ni compte). Gabarit RETIRÉ, porte reclassée non écrite,
+cause (i) (aucun champ d'écran ne règle von/bis pour cette fiche). Ce fut vérifié avant d'agir
+contre le dossier réel de la porte (kontrollen.mjs), pas seulement affirmé.
+
+Chiffres (fenêtre complète, _outils/regress.mjs, avant=_vide, après=W29, mesuré sur le socle fusionné
+train 33 / 1fe5e7ab) :
+jouables 3183 -> 3191 ; devenus jouables 8 ; DEVENUS FAUTIFS 0 ; fautes nouvelles sur gestes déjà fautifs 0.
+pruefen.mjs --rezepte : aucune ligne « gabarit refusé ».
+
+2 gabarits écrits (10 portes non écrites + 2 écrites = 12 au registre, _registre.txt) :
+- anschlaegeRepository.erstellen — formulaire direct (Titel/Text/Zielgruppe/Gültig bis) de l'écran
+  "Schwarzes Brett" (msgs), aucun id à retrouver (création).
+- unterkunftEntscheidungRepository.kandidatHinzufuegen — formulaire "Kandidat von Hand eintragen"
+  (<details> fermé par défaut) de l'écran unterkunft › Entscheidung, aucun id (création) ; von/bis
+  REMPLIS par de vraies DatumFeld du formulaire (contrairement à entscheidungFesthalten, ci-dessus).
+
+10 portes non écrites, avec cause (détail et citations ligne-à-ligne dans _registre.txt) :
+- anschlaegeRepository.aendern/loeschen/lesungZuruecknehmen/alsGelesen — (ii) eingabe.id = valeur de
+  remplacement entre < > dans les quatre cas ; pour aendern, confirmé en plus de façon indépendante
+  par le drehbuch lui-même (une scène v3 porte banc.spielbar=false / ecran.spielbar=false avec
+  exactement ce motif).
+- anschlaegeRepository.migriereVomLegacy — (v) migration au démarrage de l'app, sans écran.
+- unterkunftEntscheidungRepository.entscheidungFesthalten — (i, RETIRÉ) risque de faux vert détaillé
+  ci-dessus.
+- unterkunftEntscheidungRepository.kandidatEntfernen, entscheidungZuruecknehmen, rueckblickSetzen,
+  schrittSetzen — (ii) même motif : chacune appelle sa porte avec un id réel résolu par l'écran via
+  la fiche (mitarbeiterName/baustelle/von), mais AUCUNE des quatre ne porte ces champs dans son
+  eingabe — seulement un id de remplacement entre < >.
+
+Avec ce lot, les trois lots W27, W28, W29 de la file (S2 « suivants de la file ») sont rendus.

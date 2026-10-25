@@ -1,0 +1,189 @@
+{
+ "tor": "unterkunftVertragRepository.beenden",
+ "herkunft": "src/diagnose/gate-sweep.json#unterkunftVertragRepository.beenden (src/modules/unterkunft/repository.js:1294)",
+ "gestenSansRecette": 7,
+ "eingabeKeysFrequence": {
+  "id": 7,
+  "bis": 7,
+  "akteur": 7,
+  "grund": 7,
+  "basis": 3,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "unterkunft: unterkunft",
+  "master: verlauf",
+  "unterkunft: glocke",
+  "verwaltung: glocke",
+  "qm: unterkunft",
+  "gf: unterkunft"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-30|unterkunft|passage|unterkunftVertragRepository.beenden#kontrolle",
+  "akteur": {
+   "profil": "unterkunft",
+   "konto": "p-rolle-unterkunft"
+  },
+  "eingabe": {
+   "id": "<id du contrat de vt2609-uk-03>",
+   "bis": "2026-11-30",
+   "akteur": "Rita Falk",
+   "grund": "LAUF 4, essai : Vertrag irrtümlich beendet",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:unterkunft_vertraege"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Rita Falk : un contrat clos (status Beendet, bis posé) ; le terme d'avant est gardé dans beendetVorherBis ; le loyer dû s'arrête au terme (unterkunftVertragRepository.beenden), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-30|unterkunft|ohne-g0|unterkunftVertragRepository.beenden#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "bis",
+    "akteur",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-11-30|unterkunft|passage|unterkunftVertragRepository.beenden#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "bis",
+    "akteur",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-30|qm|falscher-akteur|unterkunftVertragRepository.beenden#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "bis",
+    "akteur",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-30|gf|veraltet|unterkunftVertragRepository.beenden#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "bis",
+    "akteur",
+    "grund",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-30|unterkunft|ohne-r2|unterkunftVertragRepository.anlegen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "bis",
+    "akteur",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-12-04|unterkunft|ohne-m2|unterkunftVertragRepository.beenden#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "bis",
+    "akteur",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftVertragRepository.beenden#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "bis",
+    "akteur",
+    "grund",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-30|unterkunft|funktion|unterkunft-vertrag-beenden#v3",
+   "rezept": {
+    "familie": "be/unterkunft-2.mjs",
+    "anker": [
+     "unterkunft-vertrag-beenden"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-30",
+    "unterkunft": "VT2609-U01 Mannheim",
+    "mitarbeiter": "M10",
+    "monat": "2026-11",
+    "text": "VT2609 · Verträge › ⏹ Vertrag beenden"
+   }
+  },
+  {
+   "id": "2026-12-12|unterkunft|vertrag-beenden|U03#woche3",
+   "rezept": {
+    "familie": "vertrag-beenden",
+    "anker": [
+     "uh-r1"
+    ]
+   },
+   "eingabe": {
+    "vertrag": "vt2609-l3-vertrag-03 · VT2609-U03 Saarbrücken",
+    "betrag": "700,00 €/Monat",
+    "von": "2026-11-01",
+    "bis": "2026-12-31",
+    "grund": "Kein Einsatz mehr in Saarbrücken seit Ende von B04 (09.12.2026), Wohnung zum 31.12.2026 beendet"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "unterkunft",
+   "funktion": "Verträge › ⏹ Vertrag beenden",
+   "input": "Écran Verträge, boîte frage() — titre exact « Vertrag beenden? » ( UnterkunftVertraege.jsx:56 ). Porte unterkunftVertragRepository.beenden(id, bis, a…",
+   "anker": "unterkunft-vertrag-beenden",
+   "szenario": "BE|unterkunft|unterkunft-vertrag-beenden"
+  },
+  {
+   "profil": "unterkunft",
+   "funktion": "Unterkünfte — la carte de chaque logement, son contrat, son occupation et son loyer, et la porte de création › Une carte dit le prix de SON contrat et la période du MÊME contrat",
+   "input": "Ouvrir UNTERKUNFT > « Unterkünfte » et lire une unterkunft.haeuser.karte.",
+   "anker": "uh-r1",
+   "szenario": "U|unterkunft-haeuser|uh-r1"
+  }
+ ]
+}

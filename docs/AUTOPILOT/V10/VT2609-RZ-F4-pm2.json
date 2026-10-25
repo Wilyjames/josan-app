@@ -1,0 +1,70 @@
+{
+  "joue_le": "2026-09-11T16:48:06.733Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-projektmanager",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-projektmanager",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-25T09:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-projektmanager",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session projektmanager connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-25|projektmanager|0 · Soll des 7 Projekte relu ; premières Abweichungen surveillées : PASS"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_projektmanagement_projekte_nachtr_ge": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 13
+        },
+        "navi_gruppe_fehlt_projektmanagement": [],
+        "geste:2026-09-25|projektmanager|0": {
+          "statut": "PASS",
+          "lu": {
+            "baustellen_vues": [
+              "B01",
+              "B02",
+              "B03",
+              "B04",
+              "B05",
+              "B06",
+              "B07"
+            ],
+            "nb": 7,
+            "crees_a_l_ecran": [
+              "B04",
+              "B01",
+              "B03",
+              "B05",
+              "B06",
+              "B07"
+            ],
+            "soll_poses": [
+              {
+                "baustelle": "B01",
+                "soll_pose": true,
+                "abweichung_lue": false
+              },
+              {
+                "baustelle": "B04",
+                "soll_pose": true,
+                "abweichung_lue": false
+              }
+            ],
+            "cartes_extrait": []
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

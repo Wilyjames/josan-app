@@ -1,0 +1,116 @@
+{
+  "nr": "S95",
+  "titre": "Der Knopf »Tabellen«: was er nimmt, was er niemals nimmt",
+  "verdikt": "ROUGE",
+  "motif": "PASSAGE DE CONFIRMATION (voie 1, 05.09, apres correction) — rejoue la sonde du mesureur precedent (verdikt ROUGE) apres la reparation du correcteur (S95.fix.json : une seule reparation due, la cloche de la chefin pour dashboardsZuruecksetzen — an: dispo:chefin, typ: dashboards_zurueckgesetzt, id derive de l'entree d'audit, survit au vidage car ecrite APRES). CETTE REPARATION VIT ENTIEREMENT A LA COUCHE MACHINE (le correcteur le dit lui-meme : « Aucun objet seme dans la base : la reparation et sa preuve vivent entierement en memoire », banc agenten-szenario-s95-glocke-der-tabellen.test.js, 5/5 VERT) — EXECUTER le reset pour voir la cloche sonner reste, par construction, un GESTE GLOBAL Werksreset-like sur la base d'EXPLOITATION partagee avec 4 autres voies actives EN CE MOMENT : la cellule 'Notifications' NE PEUT PAS etre confirmee a l'ecran dans cette passe, ni dans aucune autre tant que le mesureur reste seul et que la base d'exploitation reste protegee. CE QUI A ETE REJOUE ET CONFIRME A L'ECRAN, EN VRAI, SANS RIEN EXECUTER : la MEME sonde qu'a la passe precedente, REJOUEE A L'IDENTIQUE, 9/9 assertions VERT, AUCUNE REGRESSION — la porte de confirmation (motif vide -> OK desactive, trois espaces -> OK desactive apres trim(), motif valide sans le mot ZURÜCKSETZEN -> OK desactive, les deux gardes se cumulent) fonctionne EXACTEMENT comme avant la reparation : le correcteur n'a touche a AUCUNE ligne de la porte de confirmation elle-meme (uniquement dashboardsZuruecksetzen, apres le vidage), et cette passe le PROUVE en rejouant, pas en le supposant. FAIT NOUVEAU MESURE EN VRAI (sonde de sol, complement 05.09, meme lecture que S93) : le sol AUTEUR 5 N'ETAIT PLUS ABSENT — Osman (P-MA-01) et une partie de la troupe (P-MA-02, P-MA-04, P-MA-05, P-MA-06 ; P-MA-03 absent) sont desormais visibles sur Datencenter et dans les listes de selection Urlaub/Dokumente & Scheine, semes par une autre voie entre les deux passes. FAUTE DE TEMPS DANS CE LOT DE TROIS SCENARIOS (60 minutes), les VALEURS precises (Abwesenheit 26/4/3, echeances de documents) n'ont PAS ete lues au-dela de la presence du nom dans les listes de selection — ouvrir la fiche d'Osman pour lire ces valeurs precises n'a pas pu se faire sans sacrifier la confirmation des deux autres scenarios du lot. Conformement a la regle, le verdict reste ROUGE (cellules non lues/non jouees listees en rot), mais LA SEULE CHOSE JOUABLE A L'ECRAN DANS CETTE PASSE — la non-regression de la porte de confirmation apres la reparation machine — EST CONFIRMEE VERTE.",
+  "sonde": "scripts/v10/schirm/proben/s95-knopf-tabellen-reset.schirm.mjs (9/9 assertions VERT, rejouee a l'identique le 05.09 voie 1, aucune ecriture, aucune modification de la sonde — le correcteur n'a rien touche a ce fichier) + scripts/v10/schirm/proben/s93-95-sol-verifikation.schirm.mjs (sol AUTEUR 5 desormais partiellement present, fait mesure)",
+  "akte": [
+    {
+      "akt": "Verification du sol AUTEUR 5 avant de rejouer — recherche de Osman/P-MA-01 sur 7 ecrans + lecture contextuelle",
+      "bildschirm": "Datencenter, Dokumente & Scheine, Urlaub, Stammdaten, Baustellen-Postfach, Rentabilitat je Baustelle, Kosten & Erlose",
+      "knopf": "n/a (lecture seule)",
+      "gelesen": "P-MA-01 Osman Yildiz, P-MA-02, P-MA-04, P-MA-05 Dennis Krause, P-MA-06 presents sur Datencenter (P-MA-03 absent) ; Osman/Yildiz visibles dans les listes de selection Urlaub et Dokumente & Scheine",
+      "verdikt": "ROUGE->VERT partiel — le sol N'EST PLUS absent (une autre voie l'a seme entre les deux passes) mais le DETAIL des valeurs (26/4/3, echeances) n'a pas ete ouvert, faute de temps"
+    },
+    {
+      "akt": "Master navigue SYSTEM > System-Health, lit le bouton « Alle Dashboards zurücksetzen »",
+      "bildschirm": "System-Health — ADMINISTRATOR : DASHBOARDS ZURÜCKSETZEN",
+      "knopf": "Alle Dashboards zurücksetzen (dashboardsZuruecksetzen)",
+      "gelesen": "bouton present, non desactive au repos",
+      "verdikt": "VERT — la porte du terrain existe pour le master, inchangee (screenshot s95-01-diagnose-zuruecksetzen.jpeg)"
+    },
+    {
+      "akt": "Clic reel sur le bouton — ouverture de la boite frage() (avant tout motif)",
+      "bildschirm": "modale « Alle operativen Tabellen … wirklich leeren? »",
+      "knopf": "champ motif (textarea, Pflicht) + mot « ZURÜCKSETZEN » a recopier",
+      "gelesen": "modale ouverte, bouton OK DEJA desactive (champ motif vide)",
+      "verdikt": "VERT — motif VIDE : refus reel, non-regression confirmee"
+    },
+    {
+      "akt": "Saisie REELLE de trois espaces dans le champ motif",
+      "bildschirm": "modale",
+      "knopf": "bouton OK « Zurücksetzen »",
+      "gelesen": "ok_disabled=true, inchange",
+      "verdikt": "VERT — motif « trois espaces » : refus reel, la garde compare apres trim(), non-regression confirmee"
+    },
+    {
+      "akt": "Saisie REELLE d'un motif valide sans le mot ZURÜCKSETZEN",
+      "bildschirm": "modale",
+      "knopf": "bouton OK « Zurücksetzen »",
+      "gelesen": "ok_disabled=true",
+      "verdikt": "VERT — les deux gardes (motif + mot) se cumulent reellement, non-regression confirmee (screenshot s95-02-modale-motif-refuse.jpeg)"
+    },
+    {
+      "akt": "Fermeture reelle par « Abbrechen »",
+      "bildschirm": "modale puis System-Health",
+      "knopf": "Abbrechen",
+      "gelesen": "modale fermee, aucune requete d'ecriture emise",
+      "verdikt": "VERT — la maison n'a pas bouge"
+    },
+    {
+      "akt": "Saisie du motif « Testlauf V10 S95 » + mot ZURÜCKSETZEN, puis EXECUTION reelle du reset (pour voir la cloche reparee sonner chez la chefin)",
+      "bildschirm": "modale puis System-Health",
+      "knopf": "bouton OK « Zurücksetzen »",
+      "gelesen": "non joue — geste global",
+      "verdikt": "non jouee : geste global (Werksreset-like sur la base d'EXPLOITATION reelle partagee avec 4 autres voies actives — un des quatre gestes globaux nommes interdits ; la reparation du correcteur — cloche chefin — reste donc invisible a l'ecran, prouvee seulement par le banc vitest agenten-szenario-s95-glocke-der-tabellen.test.js, 5/5 VERT)"
+    }
+  ],
+  "rot": [
+    {
+      "was": "cellule 'Backup' — sauvegarde prise avant l'effacement",
+      "wo": "letztesResetBackup",
+      "erwartet": "photo pleine, datee",
+      "gelesen": "non jouee : geste global (exige l'execution du reset) — tenu a la MACHINE (banc R26, backup.js l.425 : la photo est prise AVANT la boucle de vidage), non rejouable a l'ecran",
+      "ecran_manquant": false
+    },
+    {
+      "was": "cellule 'Abwesenheit inchangee' — droit a conge Osman conserve",
+      "wo": "AbwesenheitenView, Osman",
+      "erwartet": "26 / 4 pris / 3 Uebertrag, Verfall 30.03",
+      "gelesen": "non lue : le sol EXISTE desormais (Osman/P-MA-01 visible sur Datencenter et Urlaub) mais sa fiche n'a pas ete ouverte pour lire les valeurs exactes, faute de temps. A NOTER (offert par le correcteur, non tranche) : Q46 (02.09) impose 'genommen' a 0 apres un reset — l'attendu du terrain (4 pris conserves) CONTREDIT cette doctrine ; question ouverte pour Wilfrid, non rejouable ici sans executer le reset",
+      "ecran_manquant": false
+    },
+    {
+      "was": "cellule 'Verwaltung/Personalakte inchangee' — papiers Osman conserves",
+      "wo": "Personalakte Osman",
+      "erwartet": "2 documents, echeances 31.01.2027 / 12.06.2027",
+      "gelesen": "non lue : le sol EXISTE desormais (Osman visible sur Dokumente & Scheine) mais sa fiche n'a pas ete ouverte, faute de temps",
+      "ecran_manquant": false
+    },
+    {
+      "was": "cellule 'Abschluss inchange' — le mois clos survit",
+      "wo": "MonatsAbschluss 08/2026",
+      "erwartet": "pose, 02.09 08:12",
+      "gelesen": "non lue : ecran non atteint dans cette passe, faute de temps (tenu a la MACHINE par le correcteur S95 : state:monatsabschluss est dans ZUSATZ_BACKUP_KEYS, hors de STATE_KEYS, donc hors de portee du reset)",
+      "ecran_manquant": false
+    },
+    {
+      "was": "cellule 'Lohn' — Konditionen restent, saisies partent",
+      "wo": "LohnBereich 09/2026",
+      "erwartet": "baremes presents, Abzuge a 0",
+      "gelesen": "non jouee : geste global (exige l'execution du reset) — tenu a la MACHINE (banc R26), non rejouable a l'ecran",
+      "ecran_manquant": false
+    },
+    {
+      "was": "cellule 'Datencenter/Stammdaten' — mitarbeiter et funktionen conserves",
+      "wo": "DatencenterView",
+      "erwartet": "6 Mitarbeiter P-*, funktionen intactes",
+      "gelesen": "non lue partiellement : 5/6 P-MA-* DESORMAIS LUS (P-MA-01,02,04,05,06 ; P-MA-03 absent) — changement mesure vs la passe precedente ou aucun n'existait ; conservation apres un reset reste geste global",
+      "ecran_manquant": false
+    },
+    {
+      "was": "cellule 'Notifications' — messages partis, cloche de reset chez chefin",
+      "wo": "cloche",
+      "erwartet": "1 cloche « Dashboards zurückgesetzt »",
+      "gelesen": "non jouee : geste global — REPARATION FAITE (S95.fix.json, backup.js dashboardsZuruecksetzen, apres le vidage, an: dispo:chefin) et prouvee a la MACHINE (5/5 VERT) mais IMPOSSIBLE a confirmer a l'ecran sans executer le reset sur la base d'exploitation",
+      "ecran_manquant": false
+    },
+    {
+      "was": "cellule 'Verlauf' — ligne de reset visible sur l'ecran du journal",
+      "wo": "VerlaufView",
+      "erwartet": "1 ligne visible dans le Verlauf",
+      "gelesen": "non jouee : geste global (tenu a la MACHINE depuis la ronde 7 du 04.09 et re-verifie par le banc S95 ⑤, non rejouable a l'ecran sans executer le reset)",
+      "ecran_manquant": false
+    }
+  ]
+}

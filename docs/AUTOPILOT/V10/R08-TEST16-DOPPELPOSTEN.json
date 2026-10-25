@@ -1,0 +1,9 @@
+{
+ "am": "2026-08-28T17:29:57.433Z",
+ "etapes": [],
+ "session_ok": false,
+ "erreur": "le menu lateral (Mein Konto/Showroom) n'est pas rendu — session absente",
+ "erreurs_console": [
+  "Failed to load resource: the server responded with a status of 400 ()"
+ ]
+}

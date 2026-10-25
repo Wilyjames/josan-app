@@ -1,0 +1,204 @@
+{
+ "tor": "lohnRepository.nachweisErzeugt",
+ "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.nachweisErzeugt (src/modules/lohn/repository.js:915)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "monat": 5,
+  "mitarbeiterId": 5,
+  "name": 5,
+  "bereich": 5,
+  "datei": 5,
+  "akteur": 5
+ },
+ "schirmHints": [
+  "lohn: lohnauto",
+  "master: verlauf",
+  "mitarbeiter: glocke",
+  "qm: lohnauto"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-30|lohn|passage|lohnRepository.nachweisErzeugt#kontrolle",
+  "akteur": {
+   "profil": "lohn",
+   "konto": "p-rolle-lohn"
+  },
+  "eingabe": {
+   "monat": "2026-11",
+   "mitarbeiterId": "m01",
+   "name": "Jonas Weber",
+   "bereich": "baustelle",
+   "datei": "Stundenzettel-2026-11-Weber.pdf",
+   "akteur": "Sabine Krug"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Sabine Krug : le fait « Stundenzettel remis » : une ligne de Verlauf et une cloche au Mitarbeiter, sans état propre (lohnRepository.nachweisErzeugt), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-30|lohn|passage|lohnRepository.nachweisErzeugt#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "monat",
+    "mitarbeiterId",
+    "name",
+    "bereich",
+    "datei",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-11-30|qm|falscher-akteur|lohnRepository.nachweisErzeugt#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "monat",
+    "mitarbeiterId",
+    "name",
+    "bereich",
+    "datei",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-11-30|lohn|ohne-r2|lohnRepository.nachweisErzeugt#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "monat",
+    "mitarbeiterId",
+    "name",
+    "bereich",
+    "datei",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.nachweisErzeugt#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "monat",
+    "mitarbeiterId",
+    "name",
+    "bereich",
+    "datei",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-12-04|lohn|ohne-m2|lohnRepository.nachweisErzeugt#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "monat",
+    "mitarbeiterId",
+    "name",
+    "bereich",
+    "datei",
+    "akteur"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-30|lohn|funktion|lohn-nachweis-pdf#v3",
+   "rezept": {
+    "familie": "be/lohn-3.mjs",
+    "anker": [
+     "lohn-nachweis-pdf"
+    ]
+   },
+   "eingabe": {
+    "monat": "2026-11",
+    "mitarbeiterId": "m10",
+    "name": "Tobias Reim",
+    "akteur": "p-rolle-lohn"
+   }
+  },
+  {
+   "id": "2026-12-03|lohn|nachweise-erzeugen|2026-11#v3",
+   "rezept": {
+    "schirm": "lohnauto › Nachweis",
+    "schritte": [
+     {
+      "geh": "lohnauto"
+     },
+     {
+      "klick": ".seg button:nth-of-type(3)",
+      "nav": true
+     },
+     {
+      "klick": ".btn-ghost.sm.no-print"
+     }
+    ]
+   },
+   "eingabe": {
+    "monat": "2026-11",
+    "maenner": 15
+   }
+  },
+  {
+   "id": "2026-12-06|lohn|nachweis-neu|M01#v3",
+   "rezept": {
+    "anker": [
+     "lohn-nachweis-pdf",
+     "mitarbeiter-stunden"
+    ],
+    "schirm": "lohnauto › Nachweis",
+    "schritte": [
+     {
+      "klick": ".lohn-bar .seg2 button:nth-of-type(3)",
+      "nav": true
+     },
+     {
+      "klick": ".btn-ghost.sm.no-print[title*=\"15b\"]"
+     }
+    ]
+   },
+   "eingabe": {
+    "maId": "m01",
+    "monat": "2026-11"
+   }
+  },
+  {
+   "id": "2026-12-16|lohn|stundenzettel-november|M14#woche3",
+   "rezept": {
+    "familie": "stundenzettel-november",
+    "schirm": "lohnmonat",
+    "schritte": [
+     {
+      "klick": "lohn-nachweis-pdf"
+     }
+    ],
+    "quelle": "fiche BE|lohn|lohn-nachweis-pdf de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste",
+    "ankerVorschlag": [
+     "lohn-nachweis-pdf"
+    ]
+   },
+   "eingabe": {
+    "mitarbeiter": "Stefan Huber (M14)",
+    "monat": "2026-11",
+    "bereich": "baustelle",
+    "datei": "Stundenzettel-2026-11-M14-Baustelle.pdf"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "lohn",
+   "funktion": "Nachweis › générer le Stundenzettel (PDF Vorlage)",
+   "input": "Onglet Nachweis ( NachweisTab , NachweisTab.jsx:32) : sélection Mitarbeiter + mois, bascule Baustelle/Büro si l'homme a les deux (n°143). Le document…",
+   "anker": "lohn-nachweis-pdf",
+   "szenario": "BE|lohn|lohn-nachweis-pdf"
+  }
+ ]
+}

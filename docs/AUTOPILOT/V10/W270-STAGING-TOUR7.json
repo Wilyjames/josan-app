@@ -1,0 +1,559 @@
+{
+  "joue_le": "2026-10-01T07:13:53.263Z",
+  "rapport": "W270-STAGING-TOUR7.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre w270-vier-punkte",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "w270-vier-punkte-und-audit",
+      "origine": "Wortlaut 270 ①②③ (revue premium du 30.09) et mission S5 (Audit-Probe, concept DB R16) — mesure d ecran sur staging, en lecture",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil arrive connecte (barre laterale)"
+        },
+        {
+          "ok": true,
+          "phrase": "le role Administrator est actif"
+        },
+        {
+          "ok": true,
+          "phrase": "① l ecran des Leistungsnachweise s ouvre"
+        },
+        {
+          "ok": true,
+          "phrase": "① au bureau, la rangee revient a la ligne et ne defile pas (wrap : wrap, defile : false)"
+        },
+        {
+          "ok": true,
+          "phrase": "① la rangee des onglets est a l ecran a 375 px (13 onglets)"
+        },
+        {
+          "ok": true,
+          "phrase": "① a 375 px, les 13 onglets tiennent sur UNE ligne (lignes mesurees : 1)"
+        },
+        {
+          "ok": true,
+          "phrase": "① la rangee ne revient pas a la ligne et defile dans son cadre (wrap : nowrap, overflow-x : auto)"
+        },
+        {
+          "ok": true,
+          "phrase": "① elle defile vraiment : 1440 px de contenu pour 355 px de cadre"
+        },
+        {
+          "ok": true,
+          "phrase": "① et la PAGE ne deborde pas : seule la rangee bouge"
+        },
+        {
+          "ok": true,
+          "phrase": "① l onglet ouvert est dans le cadre (true)"
+        },
+        {
+          "ok": true,
+          "phrase": "③ la barre mobile est rendue a 375 px"
+        },
+        {
+          "ok": true,
+          "phrase": "③ aucun libelle ne porte de points de suspension (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "③ la coupure est « break-word », jamais « anywhere » (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "③ aucun libelle ne depasse DEUX lignes rendues (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "③ aucun libelle de la barre ne perd sa fin (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "③ la barre tient dans les 64 px que .mobbar-platz lui reserve (mesure : 58 px, reserve : 64px)"
+        },
+        {
+          "ok": true,
+          "phrase": "③ chaque bouton garde sa largeur minimale a 0 : le libelle ne pousse pas la barre"
+        },
+        {
+          "ok": true,
+          "phrase": "② l ecran des Berichte s ouvre"
+        },
+        {
+          "ok": true,
+          "phrase": "② l ecran des Berichte a fini de se peindre en 0.6 s"
+        },
+        {
+          "ok": true,
+          "phrase": "② la zone de depot du Bericht-Leser est rendue"
+        },
+        {
+          "ok": true,
+          "phrase": "② le champ natif EXISTE et reste cache (present : true, display : none)"
+        },
+        {
+          "ok": true,
+          "phrase": "② le bouton de la maison est la, avec son texte (« 📎 Dateien wählen »)"
+        },
+        {
+          "ok": true,
+          "phrase": "② un bouton ferme dit toujours son motif"
+        },
+        {
+          "ok": true,
+          "phrase": "② au bureau, le bouton garde sa largeur (align-self : flex-start)"
+        },
+        {
+          "ok": true,
+          "phrase": "② a 375 px le champ natif reste cache"
+        },
+        {
+          "ok": true,
+          "phrase": "② a 375 px le bouton prend la largeur, sur la ligne au pouce (align-self : stretch)"
+        },
+        {
+          "ok": true,
+          "phrase": "② et il garde la cible au pouce (hauteur : 44 px)"
+        },
+        {
+          "ok": true,
+          "phrase": "④ le Baustellen-Postfach s ouvre"
+        },
+        {
+          "ok": true,
+          "phrase": "④ le Baustellen-Postfach a fini de se peindre en 0.5 s"
+        },
+        {
+          "ok": true,
+          "phrase": "④ l ecran de la Kontrolle porte la zone de la QM-Freigabe"
+        },
+        {
+          "ok": true,
+          "phrase": "④ l etat de la liberation est ECRIT, jamais vide (« offen »)"
+        },
+        {
+          "ok": true,
+          "phrase": "④ et il est LU : « Wird gelesen … » apres deux secondes serait une lecture qui n aboutit pas"
+        },
+        {
+          "ok": true,
+          "phrase": "④ l ecran propose le geste a qui en a le droit, ou NOMME qui l a"
+        },
+        {
+          "ok": true,
+          "phrase": "④ le bouton de liberation porte SA version (« ✓ Vorlage freigeben · Version 2.0 »)"
+        },
+        {
+          "ok": true,
+          "phrase": "⑤ l AKTE porte la section Audit-Probe"
+        },
+        {
+          "ok": true,
+          "phrase": "⑤ AVANT tout geste, elle dit qu elle n a rien lu, et ne montre AUCUNE ligne (« Noch nicht geprüft — die Audit-Probe liest nichts von selbst. »)"
+        },
+        {
+          "ok": true,
+          "phrase": "⑤ ses deux gestes sont la ([\"Audit-Probe\",\"Nachweis-Paket vorbereiten\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "⑤ le geste « Audit-Probe » est atteignable"
+        },
+        {
+          "ok": true,
+          "phrase": "⑤ l examen rend SIX points, ceux du tableau du concept (lus : 6)"
+        },
+        {
+          "ok": true,
+          "phrase": "⑤ chaque ligne porte sa pastille (muettes : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "⑤ chaque ligne porte son resultat (muettes : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "⑤ chaque point NON EVALUE nomme la source qui manque ([\"leistungen\",\"einweisung\",\"verlauf\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "⑤ le bilan compte les couverts, les ouverts et les non evalues (« Gedeckt: 0 · offen: 3 · nicht bewertet: 3 »)"
+        },
+        {
+          "ok": true,
+          "phrase": "⑤ et la section ne dit JAMAIS « vollständig » : un export reussi n est pas un dossier complet"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "CH87GOqt",
+          "seite": "CH87GOqt",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "ladewache_geschlossen": {
+          "geschlossen": true,
+          "wo": "navi",
+          "seit_navigation_ms": 3807,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "navi_wahl_planung_leistungsnachweise": {
+          "wo": "data-view",
+          "imGruppe": 10,
+          "imMenu": 63
+        },
+        "w270_navi_ln": {
+          "ok": true,
+          "aktiv": "Leistungsnachweise 1",
+          "gewollt": "Leistungsnachweise"
+        },
+        "w270_reiter_1280": {
+          "da": true,
+          "flexWrap": "wrap",
+          "overflowX": "visible",
+          "maxWidth": "none",
+          "nb": 13,
+          "lignes": 2,
+          "hauteur": 77,
+          "defile": false,
+          "scrollW": 992,
+          "clientW": 992,
+          "aktivImRahmen": true,
+          "pageDeborde": false
+        },
+        "w270_reiter_375": {
+          "da": true,
+          "flexWrap": "nowrap",
+          "overflowX": "auto",
+          "maxWidth": "100%",
+          "nb": 13,
+          "lignes": 1,
+          "hauteur": 50,
+          "defile": true,
+          "scrollW": 1440,
+          "clientW": 355,
+          "aktivImRahmen": true,
+          "pageDeborde": false
+        },
+        "w270_mobbar_375": {
+          "da": true,
+          "barreH": 58,
+          "platzH": "64px",
+          "lang": "de-DE",
+          "labels": [
+            {
+              "texte": "Leistungsnachweise",
+              "lignes": 2,
+              "rogne": false,
+              "ow": "break-word",
+              "hyphens": "auto",
+              "ws": "normal",
+              "textOverflow": "clip",
+              "clamp": "2",
+              "boutonL": 75,
+              "boutonMinW": "0px",
+              "boutonFlex": "1 1 0px"
+            },
+            {
+              "texte": "Wochenplan",
+              "lignes": 1,
+              "rogne": false,
+              "ow": "break-word",
+              "hyphens": "auto",
+              "ws": "normal",
+              "textOverflow": "clip",
+              "clamp": "2",
+              "boutonL": 75,
+              "boutonMinW": "0px",
+              "boutonFlex": "1 1 0px"
+            },
+            {
+              "texte": "Material",
+              "lignes": 1,
+              "rogne": false,
+              "ow": "break-word",
+              "hyphens": "auto",
+              "ws": "normal",
+              "textOverflow": "clip",
+              "clamp": "2",
+              "boutonL": 75,
+              "boutonMinW": "0px",
+              "boutonFlex": "1 1 0px"
+            },
+            {
+              "texte": "Koordination",
+              "lignes": 1,
+              "rogne": false,
+              "ow": "break-word",
+              "hyphens": "auto",
+              "ws": "normal",
+              "textOverflow": "clip",
+              "clamp": "2",
+              "boutonL": 75,
+              "boutonMinW": "0px",
+              "boutonFlex": "1 1 0px"
+            },
+            {
+              "texte": "Mehr",
+              "lignes": 1,
+              "rogne": false,
+              "ow": "break-word",
+              "hyphens": "auto",
+              "ws": "normal",
+              "textOverflow": "clip",
+              "clamp": "2",
+              "boutonL": 75,
+              "boutonMinW": "0px",
+              "boutonFlex": "1 1 0px"
+            }
+          ]
+        },
+        "navi_wahl_gesch_ftsf_hrung_berichte": {
+          "wo": "data-view",
+          "imGruppe": 3,
+          "imMenu": 63
+        },
+        "w270_navi_berichte": {
+          "ok": true,
+          "aktiv": "Berichte —",
+          "gewollt": "Berichte"
+        },
+        "w270_berichte_geladen": {
+          "pret": true,
+          "s": 0.6,
+          "texte": "📥BERICHTE DER ABTEILUNGEN (10)Jede Abteilung meldet ihre Lage hoch — hier laufen alle Berichte zusammen.Einsatzleitung\ud83d"
+        },
+        "w270_bericht_geoeffnet": {
+          "ok": true
+        },
+        "w270_blr_1280": {
+          "da": true,
+          "feldDa": true,
+          "feldDisplay": "none",
+          "knopfDa": true,
+          "knopfText": "📎 Dateien wählen",
+          "knopfAlign": "flex-start",
+          "knopfBoite": {
+            "w": 151,
+            "h": 44
+          },
+          "knopfGesperrt": false,
+          "knopfGrund": ""
+        },
+        "w270_blr_375": {
+          "da": true,
+          "feldDa": true,
+          "feldDisplay": "none",
+          "knopfDa": true,
+          "knopfText": "📎 Dateien wählen",
+          "knopfAlign": "stretch",
+          "knopfBoite": {
+            "w": 303,
+            "h": 44
+          },
+          "knopfGesperrt": false,
+          "knopfGrund": ""
+        },
+        "navi_wahl_planung_baustellen_postfach": {
+          "wo": "data-view",
+          "imGruppe": 10,
+          "imMenu": 63
+        },
+        "w270_navi_postfach": {
+          "ok": true,
+          "aktiv": "Baustellen-Postfach",
+          "gewollt": "Baustellen-Postfach"
+        },
+        "w270_postfach_geladen": {
+          "pret": true,
+          "s": 0.5,
+          "texte": "🔎 Suche🗂 BaustelleVT2609-B01 Frankfurt · 24.09.26 · DB InfraGO · RB MitteVT2609-B01 Frankfurt · 24.09.26 · DB InfraGO "
+        },
+        "w270_kontrolle_geoeffnet": {
+          "ok": true
+        },
+        "w270_freigabe": {
+          "da": true,
+          "stand": "offen",
+          "standKlasse": "kvb-wert offen",
+          "freigebenText": "✓ Vorlage freigeben · Version 2.0",
+          "zurueckText": null,
+          "werText": null,
+          "zoneBoite": {
+            "w": 926,
+            "h": 44
+          }
+        },
+        "w270_akte_geoeffnet": {
+          "ok": true
+        },
+        "w270_audit_avant": {
+          "da": true,
+          "hauteur": 149,
+          "departText": "Noch nicht geprüft — die Audit-Probe liest nichts von selbst.",
+          "gesten": [
+            {
+              "anker": "akte.audit-probe-starten",
+              "t": "Audit-Probe",
+              "dis": false
+            },
+            {
+              "anker": "akte.audit-paket-vorbereiten",
+              "t": "Nachweis-Paket vorbereiten",
+              "dis": false
+            }
+          ],
+          "zeilen": null,
+          "bilanText": null,
+          "sagtVollstaendig": false
+        },
+        "w270_audit_geste": {
+          "ok": true,
+          "boite": {
+            "x": 177,
+            "y": 641,
+            "w": 106,
+            "h": 44
+          }
+        },
+        "w270_audit_apres": {
+          "da": true,
+          "hauteur": 729,
+          "departText": null,
+          "gesten": [
+            {
+              "anker": "akte.audit-probe-starten",
+              "t": "Audit-Probe",
+              "dis": false
+            },
+            {
+              "anker": "akte.audit-paket-vorbereiten",
+              "t": "Nachweis-Paket vorbereiten",
+              "dis": false
+            }
+          ],
+          "zeilen": [
+            {
+              "punkt": "leistungen",
+              "bezeichnung": "Erbrachte Leistungen",
+              "stand": "nicht bewertet",
+              "ergebnis": "0 Schicht(en) festgestellt · 30 ohne Feststellung · Die Feststellungen (Zeitbefund) wurden für diesen Zeitraum nicht gelesen."
+            },
+            {
+              "punkt": "ln_deckung",
+              "bezeichnung": "LN-Deckung",
+              "stand": "offen",
+              "ergebnis": "0 Schicht(en) durch akzeptierte Versionen gedeckt · 30 offen"
+            },
+            {
+              "punkt": "qualifikationen",
+              "bezeichnung": "Qualifikationen zum Zeitpunkt der Leistungen",
+              "stand": "offen",
+              "ergebnis": "4 Nachweis(e) am Tag der Leistung nicht gültig"
+            },
+            {
+              "punkt": "einweisung",
+              "bezeichnung": "Einweisung",
+              "stand": "nicht bewertet",
+              "ergebnis": "Die Einweisungsnachweise wurden nicht gelesen."
+            },
+            {
+              "punkt": "kontrolle",
+              "bezeichnung": "Baustellenkontrolle",
+              "stand": "offen",
+              "ergebnis": "Keine Baustellenkontrolle in diesem Zeitraum: kein Mangel bedeutet hier nicht, dass keiner besteht."
+            },
+            {
+              "punkt": "verlauf",
+              "bezeichnung": "Verlauf",
+              "stand": "nicht bewertet",
+              "ergebnis": "Der Verlauf wurde nicht gelesen."
+            }
+          ],
+          "bilanText": "Gedeckt: 0 · offen: 3 · nicht bewertet: 3",
+          "sagtVollstaendig": false
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 2.1,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "maOhneAkte": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-10-01T07:53:46.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false,
+    "ladewache": null
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

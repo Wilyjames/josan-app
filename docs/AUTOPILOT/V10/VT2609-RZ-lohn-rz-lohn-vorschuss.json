@@ -1,0 +1,496 @@
+{
+  "joue_le": "2026-09-12T19:49:31.938Z",
+  "rapport": "VT2609-RZ-lohn-rz-lohn-vorschuss.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lohn --filtre rz-lohn-vorschuss",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 2,
+  "sondes": [
+    {
+      "nom": "rz-lohn-vorschuss-abziehen",
+      "origine": "VT2609 · la retenue du Vorschuss sur le salaire du 15 (Drehbuch, profil lohn)",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Lohn connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Lohn (automatisch) atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "onglet « Abzüge » cliqué"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-07|lohn|0 · Vorschuss de M01 (300 €) retenu sur 2026-10 (n°115) : PASS — la retenue était déjà posée"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-07|lohn|1 · Vorschuss de M04 (200 €) retenu sur 2026-10 (n°115) : PASS — la retenue était déjà posée"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-07|lohn|2 · Vorschuss de M07 (250 €) retenu sur 2026-10 (n°115) : PASS — la retenue était déjà posée"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-07|lohn|3 · Vorschuss de M12 (150 €) retenu sur 2026-10 (n°115) : PASS — la retenue était déjà posée"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-07|lohn|4 · Vorschuss de M14 (400 €) retenu sur 2026-10 (n°115) : PASS — la retenue était déjà posée"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "CWr087Vg",
+          "seite": "CWr087Vg",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "navi_wahl_verwaltung_lohn_automatisch_": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 20
+        },
+        "geste:2026-10-07|lohn|0": {
+          "statut": "PASS",
+          "lu": {
+            "gefunden": true,
+            "texte": "M01 Jonas Weber 300,00 € 24.09.2026 06:00 24.09.2026 06:00 2026-10-15 — chefin ✂ ABGEZOGEN · 2026-10 Lohnbuchhaltung ↩ 300,00 € · 2026-10",
+            "boutons": [
+              "↩ 300,00 € · 2026-10"
+            ],
+            "rechtVerweigert": null,
+            "abgezogen": true,
+            "pastillen": [
+              "✂ ABGEZOGEN · 2026-10"
+            ]
+          },
+          "grund": "la retenue était déjà posée"
+        },
+        "geste:2026-10-07|lohn|1": {
+          "statut": "PASS",
+          "lu": {
+            "gefunden": true,
+            "texte": "M04 Oliver Grant 200,00 € 25.09.2026 06:00 25.09.2026 06:00 2026-10-15 — chefin ✂ ABGEZOGEN · 2026-10 Lohnbuchhaltung ↩ 200,00 € · 2026-10",
+            "boutons": [
+              "↩ 200,00 € · 2026-10"
+            ],
+            "rechtVerweigert": null,
+            "abgezogen": true,
+            "pastillen": [
+              "✂ ABGEZOGEN · 2026-10"
+            ]
+          },
+          "grund": "la retenue était déjà posée"
+        },
+        "geste:2026-10-07|lohn|2": {
+          "statut": "PASS",
+          "lu": {
+            "gefunden": true,
+            "texte": "M07 Kamil Nowak 250,00 € 25.09.2026 06:00 25.09.2026 06:00 2026-10-15 — chefin ✂ ABGEZOGEN · 2026-10 Lohnbuchhaltung ↩ 250,00 € · 2026-10",
+            "boutons": [
+              "↩ 250,00 € · 2026-10"
+            ],
+            "rechtVerweigert": null,
+            "abgezogen": true,
+            "pastillen": [
+              "✂ ABGEZOGEN · 2026-10"
+            ]
+          },
+          "grund": "la retenue était déjà posée"
+        },
+        "geste:2026-10-07|lohn|3": {
+          "statut": "PASS",
+          "lu": {
+            "gefunden": true,
+            "texte": "M12 Ioana Dumitru 150,00 € 28.09.2026 06:00 28.09.2026 06:00 2026-10-15 — chefin ✂ ABGEZOGEN · 2026-10 Lohnbuchhaltung ↩ 150,00 € · 2026-10",
+            "boutons": [
+              "↩ 150,00 € · 2026-10"
+            ],
+            "rechtVerweigert": null,
+            "abgezogen": true,
+            "pastillen": [
+              "✂ ABGEZOGEN · 2026-10"
+            ]
+          },
+          "grund": "la retenue était déjà posée"
+        },
+        "geste:2026-10-07|lohn|4": {
+          "statut": "PASS",
+          "lu": {
+            "gefunden": true,
+            "texte": "M14 Stefan Huber 400,00 € 24.09.2026 06:00 24.09.2026 06:00 2026-10-15 — chefin ✂ ABGEZOGEN · 2026-10 Lohnbuchhaltung ↩ 400,00 € · 2026-10",
+            "boutons": [
+              "↩ 400,00 € · 2026-10"
+            ],
+            "rechtVerweigert": null,
+            "abgezogen": true,
+            "pastillen": [
+              "✂ ABGEZOGEN · 2026-10"
+            ]
+          },
+          "grund": "la retenue était déjà posée"
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    },
+    {
+      "nom": "rz-lohn-vorschuss",
+      "origine": "VT2609 · famille lohn-vorschuss (Drehbuch, profil lohn) — la retenue se lit au Lohn-Monat, colonne Abzüge (FragmentRow, LohnBereich.jsx)",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Lohn (automatisch) atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-07|lohn|0 · Vorschuss de M01 (300 €) retenu sur 2026-10 (n°115) : PASS — détail non affiché (une seule retenue ce mois-ci) — total conforme"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-07|lohn|1 · Vorschuss de M04 (200 €) retenu sur 2026-10 (n°115) : PASS — détail non affiché (une seule retenue ce mois-ci) — total conforme"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-07|lohn|2 · Vorschuss de M07 (250 €) retenu sur 2026-10 (n°115) : PASS — détail non affiché (une seule retenue ce mois-ci) — total conforme"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-07|lohn|3 · Vorschuss de M12 (150 €) retenu sur 2026-10 (n°115) : PASS — détail non affiché (une seule retenue ce mois-ci) — total conforme"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-07|lohn|4 · Vorschuss de M14 (400 €) retenu sur 2026-10 (n°115) : PASS — détail non affiché (une seule retenue ce mois-ci) — total conforme"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "CWr087Vg",
+          "seite": "CWr087Vg",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "navi_wahl_verwaltung_lohn_automatisch_": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 20
+        },
+        "mois_2026-10-07|lohn|0": {
+          "trouve": true,
+          "mois": "Oktober 2026",
+          "zeilen": 15,
+          "visites": [
+            "Oktober 2026"
+          ],
+          "bloque": false,
+          "budget_depasse": false,
+          "fehler": null,
+          "dauer_ms": 15
+        },
+        "ligne_2026-10-07|lohn|0": {
+          "zeile": [
+            "M01 Jonas Weber🤒 1 KRANK🏖 1 URLAUBABW. BEZ. 787,20 €",
+            "5",
+            "43:14",
+            "2173,28 €",
+            "976,80 €",
+            "3937,28 €",
+            "−300,00 €",
+            "3637,28 €",
+            "💶 Lohn freigeben ▾"
+          ],
+          "total": "−300,00 €",
+          "positions": []
+        },
+        "geste:2026-10-07|lohn|0": {
+          "statut": "PASS",
+          "lu": {
+            "zeile": [
+              "M01 Jonas Weber🤒 1 KRANK🏖 1 URLAUBABW. BEZ. 787,20 €",
+              "5",
+              "43:14",
+              "2173,28 €",
+              "976,80 €",
+              "3937,28 €",
+              "−300,00 €",
+              "3637,28 €",
+              "💶 Lohn freigeben ▾"
+            ],
+            "total": "−300,00 €",
+            "positions": []
+          },
+          "grund": "détail non affiché (une seule retenue ce mois-ci) — total conforme"
+        },
+        "mois_2026-10-07|lohn|1": {
+          "trouve": true,
+          "mois": "Oktober 2026",
+          "zeilen": 15,
+          "visites": [
+            "Oktober 2026"
+          ],
+          "bloque": false,
+          "budget_depasse": false,
+          "fehler": null,
+          "dauer_ms": 2
+        },
+        "ligne_2026-10-07|lohn|1": {
+          "zeile": [
+            "M04 Oliver Grant🤒 1 KRANK🏖 1 URLAUB🎓 1 UPABW. BEZ. 1238,40 €",
+            "4",
+            "27:10",
+            "1447,60 €",
+            "848,10 €",
+            "3534,10 €",
+            "−200,00 €",
+            "3334,10 €",
+            "💶 Lohn freigeben ▾"
+          ],
+          "total": "−200,00 €",
+          "positions": []
+        },
+        "geste:2026-10-07|lohn|1": {
+          "statut": "PASS",
+          "lu": {
+            "zeile": [
+              "M04 Oliver Grant🤒 1 KRANK🏖 1 URLAUB🎓 1 UPABW. BEZ. 1238,40 €",
+              "4",
+              "27:10",
+              "1447,60 €",
+              "848,10 €",
+              "3534,10 €",
+              "−200,00 €",
+              "3334,10 €",
+              "💶 Lohn freigeben ▾"
+            ],
+            "total": "−200,00 €",
+            "positions": []
+          },
+          "grund": "détail non affiché (une seule retenue ce mois-ci) — total conforme"
+        },
+        "mois_2026-10-07|lohn|2": {
+          "trouve": true,
+          "mois": "Oktober 2026",
+          "zeilen": 15,
+          "visites": [
+            "Oktober 2026"
+          ],
+          "bloque": false,
+          "budget_depasse": false,
+          "fehler": null,
+          "dauer_ms": 1
+        },
+        "ligne_2026-10-07|lohn|2": {
+          "zeile": [
+            "M07 Kamil Nowak🏖 1 URLAUB🎓 1 UPABW. BEZ. 825,60 €",
+            "5",
+            "43:00",
+            "2278,20 €",
+            "1039,50 €",
+            "4143,30 €",
+            "−250,00 €",
+            "3893,30 €",
+            "💶 Lohn freigeben ▾"
+          ],
+          "total": "−250,00 €",
+          "positions": []
+        },
+        "geste:2026-10-07|lohn|2": {
+          "statut": "PASS",
+          "lu": {
+            "zeile": [
+              "M07 Kamil Nowak🏖 1 URLAUB🎓 1 UPABW. BEZ. 825,60 €",
+              "5",
+              "43:00",
+              "2278,20 €",
+              "1039,50 €",
+              "4143,30 €",
+              "−250,00 €",
+              "3893,30 €",
+              "💶 Lohn freigeben ▾"
+            ],
+            "total": "−250,00 €",
+            "positions": []
+          },
+          "grund": "détail non affiché (une seule retenue ce mois-ci) — total conforme"
+        },
+        "mois_2026-10-07|lohn|3": {
+          "trouve": true,
+          "mois": "Oktober 2026",
+          "zeilen": 15,
+          "visites": [
+            "Oktober 2026"
+          ],
+          "bloque": false,
+          "budget_depasse": false,
+          "fehler": null,
+          "dauer_ms": 1
+        },
+        "ligne_2026-10-07|lohn|3": {
+          "zeile": [
+            "M12 Ioana Dumitru🏖 1 URLAUBABW. BEZ. 345,60 €",
+            "4",
+            "38:30",
+            "1698,40 €",
+            "855,80 €",
+            "2899,80 €",
+            "−150,00 €",
+            "2749,80 €",
+            "💶 Lohn freigeben ▾"
+          ],
+          "total": "−150,00 €",
+          "positions": []
+        },
+        "geste:2026-10-07|lohn|3": {
+          "statut": "PASS",
+          "lu": {
+            "zeile": [
+              "M12 Ioana Dumitru🏖 1 URLAUBABW. BEZ. 345,60 €",
+              "4",
+              "38:30",
+              "1698,40 €",
+              "855,80 €",
+              "2899,80 €",
+              "−150,00 €",
+              "2749,80 €",
+              "💶 Lohn freigeben ▾"
+            ],
+            "total": "−150,00 €",
+            "positions": []
+          },
+          "grund": "détail non affiché (une seule retenue ce mois-ci) — total conforme"
+        },
+        "mois_2026-10-07|lohn|4": {
+          "trouve": true,
+          "mois": "Oktober 2026",
+          "zeilen": 15,
+          "visites": [
+            "Oktober 2026"
+          ],
+          "bloque": false,
+          "budget_depasse": false,
+          "fehler": null,
+          "dauer_ms": 4
+        },
+        "ligne_2026-10-07|lohn|4": {
+          "zeile": [
+            "M14 Stefan Huber🏖 1 URLAUBABW. BEZ. 480,00 €",
+            "5",
+            "41:22",
+            "2497,40 €",
+            "1271,90 €",
+            "4249,30 €",
+            "−400,00 €",
+            "3849,30 €",
+            "💶 Lohn freigeben ▾"
+          ],
+          "total": "−400,00 €",
+          "positions": []
+        },
+        "geste:2026-10-07|lohn|4": {
+          "statut": "PASS",
+          "lu": {
+            "zeile": [
+              "M14 Stefan Huber🏖 1 URLAUBABW. BEZ. 480,00 €",
+              "5",
+              "41:22",
+              "2497,40 €",
+              "1271,90 €",
+              "4249,30 €",
+              "−400,00 €",
+              "3849,30 €",
+              "💶 Lohn freigeben ▾"
+            ],
+            "total": "−400,00 €",
+            "positions": []
+          },
+          "grund": "détail non affiché (une seule retenue ce mois-ci) — total conforme"
+        },
+        "schreibungen_vor_schliessen": {
+          "sekunden": 1.5,
+          "noch_in_flug": 0
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lohn",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 0,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-12T20:17:39.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lohn\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 5,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 2,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 40,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

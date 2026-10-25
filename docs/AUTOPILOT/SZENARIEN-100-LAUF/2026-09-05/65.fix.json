@@ -1,0 +1,90 @@
+{
+  "nr": "S65",
+  "titre": "Die Note, die einer Entscheidung folgt — nie umgekehrt",
+  "role": "correcteur (Opus), 2026-09-05",
+  "lecture_du_rouge": "Les huit rouges du mesureur portent tous « gelesen: non lue » et ecran_manquant=false : rien n'a été mesuré, l'homme n'ayant jamais été porté sur une Schicht (même garde documentaire dure qu'en S63). Trois d'entre eux ne pouvaient PAS être mesurés même avec le sol en place, parce que la chose à lire n'existait nulle part dans le dépôt — c'est ce qui est réparé ici. Les cinq autres tiennent par construction ou relèvent d'une règle de fond rendue à Wilfrid.",
+  "repariert": [
+    {
+      "was": "La réponse du Mitarbeiter à une Stellungnahme n'avait AUCUNE place dans l'affaire : pas de champ, pas de trace, pas de cloche de retour. Le n°205 avait donné une destination à la QUESTION (formulaire Gespräch) ; le texte repartait ensuite en Antrag libre, détaché du dossier. Celui qui doit trancher la Schuldfrage lisait « offen », voyait le bouton ⚖, et décidait sans la version de l'intéressé — que l'app avait pourtant réclamée. Porte posée : `notationRepository.stellungnahmeAntworten({ id, mitarbeiterId, text, sprache, wer, eingegangenAm })`, avec les quatre gardes dans la PORTE (affaire existante · homme NOMMÉ · texte non vide · horodatage de saisie accepté, jamais exigé).",
+      "wo": "src/modules/notation/repository.js (stellungnahmeAntworten, MELDUNG_ANTWORT), src/modules/notation/logic.js (stellungnahmeAntwortFehler, unbeantwortetVon)",
+      "beweis": "agenten-szenario-s65-die-antwort-fand-nicht-zurueck.test.js — « Notation (Stellungnahme) : le texte, la date et la langue sont conservés » : texte pl rendu tel quel, beantwortetAm = 2026-09-22T06:05:00.000Z (l'heure de SAISIE, pas celle d'arrivée). 15 tests verts."
+    },
+    {
+      "was": "Cellule « statut offen → erledigt » : le statut ne se fermait que par un clic manuel « Erledigt », sans lien avec le fait qu'une réponse soit arrivée. Il se ferme désormais quand plus PERSONNE n'est attendu (`unbeantwortetVon`) — une affaire à trois hommes ne devient pas erledigt parce que le premier a parlé.",
+      "wo": "src/modules/notation/repository.js, stellungnahmeAntworten",
+      "beweis": "tests « le statut passe offen → erledigt quand plus personne n'est attendu » et « une affaire à deux hommes ne se ferme pas sur la voix du premier » — verts."
+    },
+    {
+      "was": "Cellule Verlauf « stellungnahme_beantwortet » : l'action n'existait pas (le dépôt n'émettait que stellungnahme_erstellt / _geaendert / _status_geaendert / _geloescht). Trace posée au journal universel avec ancien → nouveau statut (n°158), et le libellé allemand ajouté à la table des actions pour que l'écran Verlauf ne retombe pas sur le repli brut. Wortlaut 32 respecté : le journal dit que la version existe (longueur, langue, date), jamais ce qu'elle dit.",
+      "wo": "src/modules/notation/repository.js (spure), src/modules/verlauf/aktionen.js (AKTION_LABEL.stellungnahme_beantwortet)",
+      "beweis": "test « Verlauf : `stellungnahme_beantwortet`, ancien → nouveau (n°158) » : 1 ligne, vorher=offen, nachher=erledigt, details.sprache=pl, et JSON.stringify de la ligne ne contient pas « Pociąg ». Le banc voisin k1676 ne liste plus ce code parmi les codes sans libellé."
+    },
+    {
+      "was": "Cellule Notifications « 2 cloches, jamais 4 » : la 2e cloche (réponse reçue) n'existait pas, et la 1re (demande) restait posée après la réponse. Désormais : répondre RETIRE la demande (MELDUNG_BITTE) et envoie UNE cloche `info` au demandeur (`dispo:<erstelltVon>`, ziel { view: \"notation\" }), id DÉRIVÉ `stellungnahme-antwort:<stId>:<maId>` — répondre deux fois ne fait pas deux cloches.",
+      "wo": "src/modules/notation/repository.js, MELDUNG_ANTWORT + stellungnahmeAntworten",
+      "beweis": "test « Notifications : 2 cloches — la demande, puis la réponse. Jamais 4 » : après deux réponses, meldungen.size === 1 (la demande retirée, la réponse unique). Test voisin : la cloche de retour ne contient ni note ni bewertung (Wortlaut 32)."
+    },
+    {
+      "was": "La réponse ne se lisait nulle part à l'écran. Ajouté dans `SchuldZeile` : un chip d'état (« 💬 beantwortet » / « 💬 Antwort steht aus ») visible AVANT le bouton ⚖ — trancher sans la version de l'homme, c'est décider à sa place ; le texte, sa date et sa langue rendus sous la ligne ; et un formulaire « Antwort erfassen » (textarea + DatumFeld « Eingegangen am ») côté Disposition. Les affaires closes gardent la version relue sous la décision.",
+      "wo": "src/modules/notation/components/StellungnahmeBereich.jsx (SchuldZeile, liste offen, liste erledigt), src/modules/notation/hooks.js (stellungnahmeAntworten)",
+      "beweis": "npx eslint sur les six fichiers : aucune sortie. Les 21 fichiers de bancs du module notation (260 tests, dont les deux bancs .test.jsx qui RENDENT l'écran) passent."
+    },
+    {
+      "was": "Symétrie avec la décision : retirer quelqu'un de la liste des `verursacher` effaçait déjà sa décision et son malus, mais aurait laissé sa déposition dans un dossier qui ne le concerne plus. `stellungnahmeSpeichern` ne conserve désormais que les réponses des gens encore nommés.",
+      "wo": "src/modules/notation/repository.js, stellungnahmeSpeichern",
+      "beweis": "test « retiré de la liste, sa version part avec lui » — vert."
+    }
+  ],
+  "offen": [
+    {
+      "was": "RÈGLE DE FOND — la note SUIT-ELLE la décision pour la PONCTUALITÉ ? Le scénario exige que l'app « PROPOSE » un événement `quelle: puenktlichkeit` en attente d'une décision humaine, et pose comme signature d'échec « la note tombe à 96 AVANT toute décision humaine ». L'app fait aujourd'hui l'inverse, et c'est ÉCRIT : `AUTO_QUELLEN` (logic.js l.32) range `puenktlichkeit` parmi les composantes OBJECTIVES « calculées automatiquement, pas la main humaine », et `puenktlichkeitBuchen` (repository.js) pose son delta immédiatement, en cascade du check-in (`antraege#checkinKorrigieren`). Le modèle « proposition → décision » n'existe que pour la Schuldfrage (décision 08.08.2026 : « nommer quelqu'un n'abaisse plus sa note »). Les portes `notationRepository.ereignisVorschlagen` / `entscheiden` que le scénario nomme N'EXISTENT PAS.",
+      "chiffres": "Chemin actuel : retard 38 min → puenktlichkeitDelta(38) → −5 (barème standard : toleranz 5 min, leicht ≤ 15 min = −2, au-delà starkDelta = −5) → note 100 → 95, sans aucun clic. Chemin annulation : le point se reprend à l'écran (NotenPosten → ↺ Zurücknehmen, motif obligatoire + frage(), rôles master/chefin/teamleiter/einsatzleiter) → note rendue à 100. Coût d'un basculement en mode proposition : `puenktlichkeitBuchen`, `puenktlichkeitStornieren`, la cascade antraege l.1198/1272/1274, `notationFuerMa`, `zuverlaessigkeitWert` et l'assistant de planification (einsatzsteuerung/logic.js l.1427).",
+      "pour": "Wilfrid tranche : la ponctualité reste-t-elle une composante OBJECTIVE appliquée d'emblée (doctrine actuelle, écrite) ou devient-elle une PROPOSITION en attente de décision (doctrine S65) ? Je n'ai pas tranché."
+    },
+    {
+      "was": "RÈGLE DE FOND — le barème du scénario contredit celui de la maison. S65 attend `puenktlichkeitDelta(38) → −4` et le bord (2) parle d'un réglage « puenktlichkeit −4 → −8 ». Le barème standard de la maison n'a pas de palier à −4 : bonus +1, tolérance 5 min, léger ≤ 15 min = −2, fort = −5.",
+      "chiffres": "38 min → starkDelta = −5 aujourd'hui (note 100 → 95, pas 96). Un −4 est atteignable en réglant `puenktlichkeit.starkDelta = -4` dans le panneau Barème de l'écran Notation — donc ce n'est pas un défaut, c'est un réglage d'entreprise que le scénario suppose déjà posé.",
+      "pour": "Wilfrid : faut-il changer le barème standard, ou le scénario doit-il poser son réglage avant de mesurer ?"
+    },
+    {
+      "was": "DOCTRINE — le scénario demande de jouer `StellungnahmeBanner` « en mitarbeiter, langue pl ». Ce composant est un bandeau de PLANIFICATION rendu dans le Kasten (App.jsx l.4860), côté Disposition ; il montre « Verschulden festgestellt » et « Schuldfrage offen ». Le Wortlaut n°32 est cité trois fois dans le module : « la note reste interne », « Nur für Disposition & Leitung sichtbar — nie für den Mitarbeiter », et le n°205 a explicitement choisi le formulaire Gespräch pour la réponse afin de NE PAS charger le magasin des notations dans le navigateur du salarié. Je n'ai pas construit d'écran Stellungnahme côté mitarbeiter : ce serait contredire une doctrine écrite.",
+      "chiffres": "Conséquence pratique : la réponse se saisit aujourd'hui côté Disposition (« Antwort erfassen ») avec l'horodatage de SAISIE de l'homme, ou arrive par le Gespräch et se recopie dans l'affaire. Un chemin automatique Gespräch → Stellungnahme demanderait de porter la référence de l'affaire dans l'Antrag (App.jsx partagé + antraege/repository.js).",
+      "pour": "Wilfrid : la réponse du Mitarbeiter doit-elle remonter AUTOMATIQUEMENT du Gespräch dans l'affaire (référence portée par l'Antrag), ou la Disposition la consigne-t-elle ?"
+    },
+    {
+      "was": "BLOCAGE DE TERRAIN, non réparé et non de mon ressort ici : un Mitarbeiter fraîchement semé ne peut être planifié sur aucune Schicht tant que ses six documents obligatoires manquent (garde dur, App.jsx l.1271/3780/4061). C'est ce qui a rendu S63 et S65 immesurables au geste. Le garde est correct ; ce qui manque au mesureur, c'est un semis de documents (les 6 types existent en base).",
+      "chiffres": "6 documents × 1 homme = 6 dépôts avant toute planification.",
+      "pour": "Wilfrid / le mesureur : semer les six documents Pflicht fait partie du sol de tout scénario qui planifie un P-KETTE."
+    },
+    {
+      "was": "ROUGE ÉTRANGER, apparu pendant cette session : le banc verlauf/k1676 (« CHAQUE code émis par le dépôt a son libellé allemand ») rougit sur `fahrer_zurueck` (fahrgemeinschaft/repository.js l.401 et l.930) et `foto_verschoben` (dateien/repository.js l.478). Deux codes neufs posés par d'autres correcteurs sans libellé dans AKTION_LABEL. Je n'y ai pas touché : deux mains ajoutant la même clé au même objet littéral produiraient une clé en double.",
+      "chiffres": "2 codes sans libellé ; ma propre action `stellungnahme_beantwortet` est bien listée et ne figure pas parmi les manquants.",
+      "pour": "Les correcteurs de fahrgemeinschaft et de dateien : une ligne chacun dans src/modules/verlauf/aktionen.js."
+    }
+  ],
+  "non_repare_car_deja_juste": [
+    "Cellule « Durchführung inchangée après l'annulation » : la Durchführung ne lit rien de la notation (aucun import notation dans durchfuehrung) — le retard 07:38–15:00 / 38 min ne peut pas bouger quand un point de note tombe. Tient par construction.",
+    "Cellule « Lohn inchangé » : le Lohn se calcule sur les Ist-Zeiten ; aucun module de paie n'importe la notation. Une note ne touche pas un salaire — tient par construction.",
+    "Cellule « Wochenplan : Tomasz redevient proposable » : l'assistant ne l'EXCLUT pas, il le CLASSE — `zuverlaessigkeitsDimension` (einsatzsteuerung/logic.js l.1409) recalcule `zuverlaessigkeitWert(ereignisse)` à chaque lecture. L'événement retiré, la valeur remonte d'elle-même. Aucun état figé à défaire.",
+    "Bord (1) « annuler deux fois → une seule ligne de Verlauf » : `puenktlichkeitStornieren` sort avant toute écriture si plus rien à retirer (`if (!weg.length) return`), et `schuldEntscheiden` remplace le malus au lieu de l'empiler. Mesuré au banc (« décider deux fois ne double rien »).",
+    "Bord (2) « le barème modifié ne réécrit pas le passé » : chaque événement porte son propre `delta`, figé à l'écriture (logic.js l.44, banc S75 déjà vert)."
+  ],
+  "fichiers": [
+    "src/modules/notation/logic.js",
+    "src/modules/notation/repository.js",
+    "src/modules/notation/hooks.js",
+    "src/modules/notation/components/StellungnahmeBereich.jsx",
+    "src/modules/verlauf/aktionen.js",
+    "src/modules/notation/__tests__/agenten-szenario-s65-die-antwort-fand-nicht-zurueck.test.js"
+  ],
+  "tests_verts": true,
+  "tests": "npx vitest run src/modules/notation --no-file-parallelism → 21 fichiers, 260 tests, 0 rouge (dont les 15 du banc S65 neuf). npx vitest run src/modules/verlauf → 86 verts, 1 rouge ÉTRANGER (fahrer_zurueck / foto_verschoben, voir offen). npx eslint sur les 6 fichiers : aucune sortie.",
+  "i18n_manquant": [
+    "Antwort erfassen", "Antwort steht aus", "beantwortet",
+    "Antwort des Mitarbeiters", "Antwort des Mitarbeiters — im Wortlaut",
+    "Antwort speichern", "Eingegangen am", "Stellungnahme beantwortet",
+    "Antworttext ist Pflicht"
+  ],
+  "css_manquant": [],
+  "notes": "Aucun style neuf : le bloc réutilise .kf-item-z, .kf-item-g, .kf-chip, .kf-lt-akt, .inp.ta, .btn-ghost.sm, .linkbtn, .lbl, .fns, .no-print, .grow. Toute date passe par DatumFeld (src/components/DatumFeld.jsx). App.jsx n'a PAS été touché — l'écran Notation y est déjà monté (l.2678) et reçoit déjà akteur={drole}."
+}

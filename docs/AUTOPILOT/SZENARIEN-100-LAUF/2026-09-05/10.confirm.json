@@ -1,0 +1,55 @@
+{
+  "nr": "S10",
+  "titre": "Der Vorschuss, der im September geschnitten wird — PASSAGE DE CONFIRMATION (voie4)",
+  "verdikt": "ROUGE",
+  "motif": "REJOUE REELLEMENT (pas relu au code) : le defaut CORRIGE par 10.fix.json — le double clic d'envoi du Vorschuss creant DEUX Antraege — a ete rejoue mot pour mot depuis le vrai portail mobile mitarbeiter (compte temoin p-rolle-mitarbeiter, lie a P-R01-VOLLZEIT, motif P-KETTE-S10 Miete) : MÊME geste (remplissage 300 EUR, clic « gönder » une premiere fois, puis tentative d'un second clic) qui avait produit deux Antraege identiques dans le premier lauf. CETTE FOIS, le second clic ne trouve PLUS le bouton (« trouve: false » — la porte s'est deja fermee, « Wird gesendet … »), et la liste MEINE VORSCHÜSSE du mitarbeiter ne porte QU'UNE seule ligne fraiche « 300 € · BEANTRAGT · P-KETTE-S10 Miete » pour ce geste (les deux autres lignes 300 EUR visibles dans la meme liste, deja au statut GENEHMIGT, sont le RESIDU du defaut d'AVANT la correction, laisse par le lauf precedent — pas un nouveau doublon). LE DEFAUT CORRIGE EST DONC CONFIRME FIXE A L'ECRAN. La doctrine « l'einsatzleiter ne peut pas accorder d'argent » a ete rejouee independamment et reste conforme (meme bandeau exact). En revanche, deux points du tableau d'impact restent NON LUS ce passage : (1) la session p-rolle-lohn n'a pas abouti a l'ecran Lohn-Monat cette fois (le formulaire de connexion restait present apres soumission — contention probable sur le compte de role partage entre plusieurs voies mesurant en parallele, pas une erreur affichee par l'app), donc la coupe reelle (Brutto/Abzuege/Auszahlung) n'a pas ete relue ; (2) le second defaut corrige par 10.fix.json — la file d'ecriture `schreibfile.js` qui rattrape la frappe perdue au depart de la page (semis du Kasten BS-KETTE-NORD/KW37 pour Hasan Yilmaz) — N'A PAS ETE REJOUE ce passage, faute de temps dans un lot de trois scenarios. Conformement a la regle du lot (jamais SANS_MESURE pour manque de temps), le verdict du scenario reste ROUGE avec ces cellules nommees « non lues », MAIS le defaut precis qui avait motive le premier ROUGE (le doublon d'Antrag) est, lui, mesure CORRIGE.",
+  "sonde": "scripts/v10/schirm/proben/s10-vorschuss-flux.schirm.mjs (sonde existante de la premiere vague, rejouee telle quelle — aucune modification necessaire, elle mesurait deja exactement le bon geste)",
+  "akte": [
+    {
+      "akt": "Session Administrator : connexion et role actif, prealable",
+      "bildschirm": "barre laterale / Profil wählen",
+      "knopf": "n/a",
+      "gelesen": "session vivante, role Administrator actif",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Session p-rolle-mitarbeiter (portail mobile) : ferme le modal d'accueil, ouvre le bloc 💶 Vorschuss/Avans, remplit MONTANT=300 / MOTIF='P-KETTE-S10 Miete', clique le bouton d'envoi UNE fois, retente un second clic",
+      "bildschirm": "Anträge — portail mitarbeiter mobile, formulaire VORSCHUSS BEANTRAGEN",
+      "knopf": "bouton d'envoi (gönder/senden) — present et actionne au 1er clic ; ABSENT au moment du 2e clic (« Wird gesendet … » ferme la porte pendant l'envoi)",
+      "gelesen": "liste MEINE VORSCHÜSSE (7) : exactement UNE ligne fraiche « 💶 Vorschuss · 300 € · BEANTRAGT · P-KETTE-S10 Miete » pour ce geste ; les 2 lignes « 300 € · GENEHMIGT · P-KETTE-S10 Miete » plus bas dans la meme liste sont le residu du defaut D'AVANT la correction (lauf precedent), pas un nouveau doublon de ce passage",
+      "verdikt": "VERT — LE DEFAUT CORRIGE EST CONFIRME REPARE : le double geste d'envoi ne cree plus qu'UN Antrag, la porte se ferme pendant l'envoi et le second clic ne trouve rien a cliquer"
+    },
+    {
+      "akt": "Session p-rolle-lohn : tentative d'atteindre VERWALTUNG > Lohn (automatisque) > Abzüge pour lire la coupe reelle",
+      "bildschirm": "ecran de connexion du role lohn",
+      "knopf": "n/a",
+      "gelesen": "le formulaire de connexion est encore present apres la soumission des identifiants (contention probable : le compte p-rolle-lohn est partage entre plusieurs voies mesurant en parallele ce jour-la) — aucun message d'erreur affiche par l'app",
+      "verdikt": "non lue — session non atteinte ce passage, pas un defaut mesure de l'app"
+    },
+    {
+      "akt": "Session p-rolle-einsatzleiter : navigation vers Anträge, lecture du bandeau de refus",
+      "bildschirm": "Anträge, vue einsatzleiter",
+      "knopf": "n/a — le bloc Vorschuss n'apparait toujours pas sur cet ecran pour ce role",
+      "gelesen": "bandeau identique au premier passage : « Einsatzleiter-Zugriff: nur Urlaub / Abwesenheit und Krankmeldungen (inkl. AU-Download & Entscheidung). Vorschüsse und Gespräche bearbeitet die Chefin. »",
+      "verdikt": "VERT — doctrine reconfirmee a l'identique"
+    },
+    {
+      "akt": "Verification du second defaut corrige (schreibfile.js — persistance du semis du Kasten BS-KETTE-NORD pour Hasan Yilmaz)",
+      "bildschirm": "non atteint ce passage",
+      "knopf": "n/a",
+      "gelesen": "non rejoue, faute de temps dans le lot de trois scenarios",
+      "verdikt": "non lue"
+    }
+  ],
+  "rot": [
+    {
+      "was": "cellules non lues, marquees explicitement plutot que devinees",
+      "wo": "Lohn-Monat 2026-09 (coupe reelle Hasan), export DATEV/CSV, Verlauf detaille (4 lignes avant/apres), Notifications multilingues, note Verwaltung/Personalakte, Statistique de chantier ; et la verification a l'ecran de la persistance du semis (schreibfile.js) sur le Kasten BS-KETTE-NORD/KW37",
+      "erwartet": "voir tableau d'impact S10 (648,00/300,00/348,00 EUR etc.) et la persistance des 4 noms 'Hasan Yilmaz' sur le Kasten apres navigation fraiche",
+      "gelesen": "non lues ce passage : session p-rolle-lohn non atteinte (contention de compte partage), et le second geste corrige (semis du Kasten) non rejoue faute de temps",
+      "ecran_manquant": false
+    }
+  ],
+  "sol": "Objet laisse (partage/troupe, non rendu, sera balaye par reset-september) : +1 Antrag Vorschuss 300,00 EUR, motif 'P-KETTE-S10 Miete', statut BEANTRAGT, sur le compte temoin P-R01-VOLLZEIT (portail p-rolle-mitarbeiter). Identifiable sans ambiguite par le prefixe P-KETTE-S10.",
+  "joue_par": "voie4 (Sonnet, mesureur), 2026-09-05 — passage de confirmation apres 10.fix.json"
+}

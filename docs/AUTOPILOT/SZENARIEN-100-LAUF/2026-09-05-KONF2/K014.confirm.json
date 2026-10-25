@@ -1,0 +1,20 @@
+{
+ "nr": "K014",
+ "lot": "K001-K016 (territoire phase1-3 · vert)",
+ "role": "MESUREUR (Sonnet), voie5 — CONFIRMATION KONF2 du registre KORREKTUREN-REGISTER.json",
+ "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/KORREKTUREN-REGISTER.json, ligne K014",
+ "verdikt": "VERT",
+ "motif": "La ligne promet que les deux lignes de la relance 168h (S98) sont NOMMEES `drow nachfass` (jamais un simple `drow` nu), pour que la garde « aucune ligne d'alerte muette » les distingue. Lu reellement a l'ecran (lecture seule, sur un temoin EXISTANT laisse par une vague precedente — P-KETTE-S98-CONFIRM-A — sans creation ni ecriture nouvelle) : UNTERKUNFT & FAHRTEN > Unterkunft porte plusieurs lignes portant EXACTEMENT la classe `drow nachfass`, des DEUX varietes attendues — les « SCHARF » (relance active, avec compte a rebours) et les « STUMM » (silencieuses, « keine Nachfrage »). La classe .drow nue n'a pas ete cherchee en negatif (hors budget), mais la ligne ne promettait que la presence de `drow nachfass` sur ces lignes-la, precisement ce qui est lu.",
+ "akte": [
+  {
+   "akt": "Navigation UNTERKUNFT & FAHRTEN > Unterkunft (role Administrator) ; lecture DOM directe de `.drow.nachfass` (lecture seule, aucune donnee creee ni modifiee).",
+   "bildschirm": "UNTERKUNFT & FAHRTEN > Unterkunft (UnterkunftUebersicht.jsx)",
+   "knopf": "n/a (lecture de className + texte)",
+   "gelesen": "Plusieurs lignes className=\"drow nachfass\" lues, par exemple : « SCHARF P-UK-HAUS-ROSSDORF ohne Bett · P-KETTE-S98-CONFIRM-A · 2026-09-01 → 2026-09-10 in 2 Tagen ⏰ Noch aktuell » et « STUMM P-UK-HAUS-ROSSDORF B1 · B3 · B4 — frei, keine Nachfrage 3 » — les deux varietes (relance active ET silencieuse) portent la classe composee, jamais un `drow` nu.",
+   "verdikt": "VERT"
+  }
+ ],
+ "rot": [],
+ "sonde": "scripts/v10/schirm/proben/k001-k016-konf2-voie5.schirm.mjs (phase 9)",
+ "joue_par": "voie5 (Sonnet, mesureur), 2026-09-06, KONF2"
+}

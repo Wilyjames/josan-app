@@ -1,0 +1,99 @@
+{
+ "am": "2026-08-29T10:57:18.903Z",
+ "fehler": null,
+ "langues": {
+  "de_baseline": {
+   "titres": [
+    "WER IST NICHT PLANBAR (70)",
+    "LÄUFT DEMNÄCHST AB (0)",
+    "ÜBERSICHT — ALLE MITARBEITER × DOKUMENTTYPEN",
+    "DOKUMENTTYPEN — REGISTER (6)",
+    "UNTERLAGENKASTEN — JE MITARBEITER"
+   ],
+   "premierMotif": "🔒 Bahnarzt-Untersuchung (fehlt) · Ausbildungs- & FIT-Zertifikate (fehlt) · Aufenthaltstitel (fehlt) · Arbeitserlaubnis (fehlt) · Psychologische Untersuchung (fehlt)",
+   "langSelect": "de"
+  },
+  "fr": {
+   "selectVaut": "fr",
+   "titres": [
+    "QUI NE PEUT PAS ÊTRE PLANIFIÉ (70)",
+    "EXPIRE BIENTÔT (0)",
+    "APERÇU — TOUS LES EMPLOYÉS × TYPES DE DOCUMENTS",
+    "TYPES DE DOCUMENTS — REGISTRES (6)",
+    "BOÎTE À DOCUMENTS — PAR EMPLOYÉ"
+   ],
+   "premierMotif": "🔒 Bahnarzt-Untersuchung (manquante) · Ausbildungs- & FIT-Zertifikate (manquante) · Aufenthaltstitel (manquante) · Arbeitserlaubnis (manquante) · Psychologische Untersuchung (manquante)",
+   "titrePlanbarTraduit": true,
+   "titreAbTraduit": true,
+   "titreTypenTraduit": true,
+   "resteAllemandAuLieuDeTraduire": false,
+   "vert": true
+  },
+  "en": {
+   "selectVaut": "en",
+   "titres": [
+    "WHO CAN'T BE PLANNED (70)",
+    "EXPIRES SOON (0)",
+    "OVERVIEW — ALL EMPLOYEES × DOCUMENT TYPES",
+    "DOCUMENT TYPES — REGISTERS (6)",
+    "DOCUMENT BOX — PER EMPLOYEE"
+   ],
+   "premierMotif": "🔒 Bahnarzt-Untersuchung (missing) · Ausbildungs- & FIT-Zertifikate (missing) · Aufenthaltstitel (missing) · Arbeitserlaubnis (missing) · Psychologische Untersuchung (missing)",
+   "titrePlanbarTraduit": true,
+   "titreAbTraduit": true,
+   "titreTypenTraduit": true,
+   "resteAllemandAuLieuDeTraduire": false,
+   "vert": true
+  },
+  "tr": {
+   "selectVaut": "tr",
+   "titres": [
+    "KİMLER PLANLANAMAZ (70)",
+    "YAKINDA SÜRESİ BİTECEK (0)",
+    "GENEL BAKIŞ — TÜM ÇALIŞANLAR × BELGE TÜRLERİ",
+    "BELGE TÜRLERİ — KAYITLAR (6)",
+    "BELGE KUTUSU — ÇALIŞAN BAŞINA"
+   ],
+   "premierMotif": "🔒 Bahnarzt-Untersuchung (kayıp) · Ausbildungs- & FIT-Zertifikate (kayıp) · Aufenthaltstitel (kayıp) · Arbeitserlaubnis (kayıp) · Psychologische Untersuchung (kayıp)",
+   "titrePlanbarTraduit": true,
+   "titreAbTraduit": true,
+   "titreTypenTraduit": true,
+   "resteAllemandAuLieuDeTraduire": false,
+   "vert": true
+  },
+  "pl": {
+   "selectVaut": "pl",
+   "titres": [
+    "KOGO NIE DA SIĘ PLANOWAĆ (70)",
+    "WKRÓTCE WYGASA (0)",
+    "PRZEGLĄD — WSZYSCY PRACOWNICY × TYPY DOKUMENTÓW",
+    "RODZAJE DOKUMENTÓW – REJESTRY (6)",
+    "SKRZYNKA NA DOKUMENTY — NA PRACOWNIKA"
+   ],
+   "premierMotif": "🔒 Bahnarzt-Untersuchung (brak) · Ausbildungs- & FIT-Zertifikate (brak) · Aufenthaltstitel (brak) · Arbeitserlaubnis (brak) · Psychologische Untersuchung (brak)",
+   "titrePlanbarTraduit": true,
+   "titreAbTraduit": true,
+   "titreTypenTraduit": true,
+   "resteAllemandAuLieuDeTraduire": false,
+   "vert": true
+  },
+  "ro": {
+   "selectVaut": "ro",
+   "titres": [
+    "CINE NU POATE FI PLANIFICAT (70)",
+    "EXPIRĂ ÎN CURÂND (0)",
+    "PREZENTARE GENERALĂ — TOȚI ANGAJĂȚII × TIPURI DE DOCUMENTE",
+    "TIPURI DE DOCUMENTE — REGISTRE (6)",
+    "CUTIE DE DOCUMENTE — PE ANGAJAT"
+   ],
+   "premierMotif": "🔒 Bahnarzt-Untersuchung (lipsă) · Ausbildungs- & FIT-Zertifikate (lipsă) · Aufenthaltstitel (lipsă) · Arbeitserlaubnis (lipsă) · Psychologische Untersuchung (lipsă)",
+   "titrePlanbarTraduit": true,
+   "titreAbTraduit": true,
+   "titreTypenTraduit": true,
+   "resteAllemandAuLieuDeTraduire": false,
+   "vert": true
+  }
+ },
+ "console": [],
+ "restaure_de": true
+}

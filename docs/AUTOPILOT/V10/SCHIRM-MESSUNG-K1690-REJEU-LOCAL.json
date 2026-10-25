@@ -1,0 +1,25 @@
+{
+  "am": "2026-09-03T19:36:24.720Z",
+  "cible": "http://localhost:4192/ (build local, code d'aujourd'hui)",
+  "console": [],
+  "reseau_echecs": [],
+  "avant": {
+    "state:lohn": {
+      "da": true,
+      "version": 33,
+      "octets": 2
+    },
+    "state:material": {
+      "da": true,
+      "version": 239,
+      "octets": 254844
+    },
+    "state:eventlog": {
+      "da": true,
+      "version": 2269,
+      "octets": 153852
+    }
+  },
+  "baustelle_presente_avant": 0,
+  "ERREUR": "TypeError: Illegal invocation\n    at evaluate (evaluate at file:///C:/Users/wilfr/josan-app/scripts/v10/tmp/messung-k1690-r08-c77-rejeu-local.mjs:95:14, <anonymous>:3:6)\n    at #evaluate (file:///C:/Users/wilfr/josan-app/node_modules/puppeteer-core/lib/puppeteer/cdp/ExecutionContext.js:388:19)\n    at async ExecutionContext.evaluate (file:///C:/Users/wilfr/josan-app/node_modules/puppeteer-core/lib/puppeteer/cdp/ExecutionContext.js:274:16)\n    at async IsolatedWorld.evaluate (file:///C:/Users/wilfr/josan-app/node_modules/puppeteer-core/lib/puppeteer/cdp/IsolatedWorld.js:102:16)\n    at async CdpFrame.evaluate (file:///C:/Users/wilfr/josan-app/node_modules/puppeteer-core/lib/puppeteer/api/Frame.js:359:20)\n    at async CdpPage.evaluate (file:///C:/Users/wilfr/josan-app/node_modules/puppeteer-core/lib/puppeteer/api/Page.js:826:20)\n    at async file:///C:/Users/wilfr/josan-app/scripts/v10/tmp/messung-k1690-r08-c77-rejeu-local.mjs:95:3"
+}

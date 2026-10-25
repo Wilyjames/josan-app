@@ -1,0 +1,360 @@
+{
+  "joue_le": "2026-09-25T06:22:34.666Z",
+  "rapport": "VT2609-RZ-m02-rz-be-fuhrpark.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m02 --filtre rz-be-fuhrpark",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-be-fuhrpark",
+      "origine": "VT2609 · bloc BE (BE-PLAN.json, profil fuhrpark)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "compte Mitarbeiter : la coquille .maapp / nav.tabbar n'a ni barre latérale ni bascule de profil, rien à assurer"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|fuhrpark|fuhrpark-panne-melden-ma · (côté Mitarbeiter) Mein Fahrzeug › ⚠ Panne melden : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "1 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "BKm7GcEu",
+          "seite": "BKm7GcEu",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "sw_ruhe": {
+          "ok": true,
+          "navigiert": false,
+          "s": 0,
+          "stand": {
+            "seite": "BKm7GcEu",
+            "marke": "muxthuu39x7ao",
+            "servi": "BKm7GcEu",
+            "sw": "da",
+            "aktiv": true,
+            "installing": false,
+            "waiting": false,
+            "build": "BKm7GcEu",
+            "kontrolliert": true
+          },
+          "servi": "BKm7GcEu",
+          "wie": "service worker au build de la page (BKm7GcEu)"
+        },
+        "ladewache_geschlossen": {
+          "geschlossen": true,
+          "wo": "anfang",
+          "seit_navigation_ms": 2519,
+          "geprueft": 2,
+          "x": 6,
+          "y": 450,
+          "ziel": "DIV.maapp",
+          "druck_auf": "DIV.maapp",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "profil_einzig": "mitarbeiter",
+        "bloc-be": {
+          "profil": "fuhrpark",
+          "gefragt": 1,
+          "bekannt": 35
+        },
+        "geste:BE|fuhrpark|fuhrpark-panne-melden-ma": {
+          "statut": "PASS",
+          "lu": {
+            "anker": "fuhrpark-panne-melden-ma",
+            "stempel": "KQBDP",
+            "schale": {
+              "dispo": false,
+              "mitarbeiter": true,
+              "nurLesen": false,
+              "mvs": false,
+              "tabs": [
+                "Planı",
+                "Saatler",
+                "Sohbet 13",
+                "Malzeme 2",
+                "Talepler",
+                "Profil"
+              ],
+              "wer": null
+            },
+            "reiter_profil": {
+              "ok": true
+            },
+            "mein_fahrzeug": {
+              "sektion": true,
+              "laedt": false,
+              "hat_fahrzeug": true,
+              "titel": "🚗 BE-FP1 A · BE-FP1 Prüfwagen",
+              "kennzeichen": "BE-FP1 A",
+              "chip": "BENİMLE",
+              "hinweis": "",
+              "knoepfe": [
+                {
+                  "text": "📝 Geri Dön/Günlük",
+                  "aus": false,
+                  "titel": ""
+                },
+                {
+                  "text": "⚠ Bir dökümü bildirin",
+                  "aus": false,
+                  "titel": ""
+                },
+                {
+                  "text": "🙋 Araç hakkında bilgi isteyin",
+                  "aus": false,
+                  "titel": ""
+                }
+              ],
+              "abgelaufen": false,
+              "wartefrist_s": 45,
+              "gewartet_s": 0
+            },
+            "klick": {
+              "ok": true,
+              "text": "⚠ Bir dökümü bildirin",
+              "im_fenster": true,
+              "rect": {
+                "x": 265,
+                "y": 432,
+                "b": 151,
+                "h": 36
+              }
+            },
+            "box": {
+              "titel": "Bir dökümü bildirin",
+              "text": "BE-FP1 A · BE-FP1 Prüfwagen",
+              "details": "",
+              "ganz": "? Bir dökümü bildirin × BE-FP1 A · BE-FP1 Prüfwagen Ne bozuldu/ne oldu? (Zorunlu — filo daha sonra onarım maliyetlerini tahmin eder) İptal Bildir",
+              "eingabe": {
+                "tag": "TEXTAREA",
+                "mehrzeilig": true,
+                "label": "Ne bozuldu/ne oldu? (Zorunlu — filo daha sonra onarım maliyetlerini tahmin eder)",
+                "wert": ""
+              },
+              "wort": null,
+              "felder": 1,
+              "okLabel": "Bildir",
+              "okGesperrt": true,
+              "okTitel": "Lütfen zorunlu alanı doldurun",
+              "gefahr": false,
+              "ic": "?"
+            },
+            "pflicht_bord": {
+              "ok_gesperrt_leer": true,
+              "titel": "Lütfen zorunlu alanı doldurun"
+            },
+            "box_nennt_fahrzeug": {
+              "karte": "🚗 BE-FP1 A · BE-FP1 Prüfwagen",
+              "kennzeichen": "BE-FP1 A",
+              "name_auf_der_karte": "BE-FP1 Prüfwagen",
+              "box_text": "BE-FP1 A · BE-FP1 Prüfwagen",
+              "nennt_kennzeichen": true,
+              "nennt_name": true
+            },
+            "text": "VT2609-BE-FP4 KQBDP — Getriebe schlägt beim Anfahren, Werkstatt noch nicht verständigt.",
+            "box_nach_eingabe": {
+              "titel": "Bir dökümü bildirin",
+              "text": "BE-FP1 A · BE-FP1 Prüfwagen",
+              "details": "",
+              "ganz": "? Bir dökümü bildirin × BE-FP1 A · BE-FP1 Prüfwagen Ne bozuldu/ne oldu? (Zorunlu — filo daha sonra onarım maliyetlerini tahmin eder) İptal Bildir",
+              "eingabe": {
+                "tag": "TEXTAREA",
+                "mehrzeilig": true,
+                "label": "Ne bozuldu/ne oldu? (Zorunlu — filo daha sonra onarım maliyetlerini tahmin eder)",
+                "wert": "VT2609-BE-FP4 KQBDP — Getriebe schlägt beim Anfahren, Werkstatt noch nicht verständigt."
+              },
+              "wort": null,
+              "felder": 1,
+              "okLabel": "Bildir",
+              "okGesperrt": false,
+              "okTitel": "",
+              "gefahr": false,
+              "ic": "?"
+            },
+            "toasts_vorher_geleert": [],
+            "bestaetigt": {
+              "ok": true,
+              "gelesen": {
+                "titel": "Bir dökümü bildirin",
+                "text": "BE-FP1 A · BE-FP1 Prüfwagen",
+                "details": "",
+                "ganz": "? Bir dökümü bildirin × BE-FP1 A · BE-FP1 Prüfwagen Ne bozuldu/ne oldu? (Zorunlu — filo daha sonra onarım maliyetlerini tahmin eder) İptal Bildir",
+                "eingabe": {
+                  "tag": "TEXTAREA",
+                  "mehrzeilig": true,
+                  "label": "Ne bozuldu/ne oldu? (Zorunlu — filo daha sonra onarım maliyetlerini tahmin eder)",
+                  "wert": "VT2609-BE-FP4 KQBDP — Getriebe schlägt beim Anfahren, Werkstatt noch nicht verständigt."
+                },
+                "wort": null,
+                "felder": 1,
+                "okLabel": "Bildir",
+                "okGesperrt": false,
+                "okTitel": "",
+                "gefahr": false,
+                "ic": "?"
+              },
+              "gefuellt": {
+                "ok": true,
+                "felder": 1,
+                "grund_feld": {
+                  "tag": "TEXTAREA",
+                  "label": "Ne bozuldu/ne oldu? (Zorunlu — filo daha sonra onarım maliyetlerini tahmin eder)",
+                  "vorher": "VT2609-BE-FP4 KQBDP — Getriebe schlägt beim Anfahren, Werkstatt noch nicht verständigt.",
+                  "geschrieben": false,
+                  "wert": "VT2609-BE-FP4 KQBDP — Getriebe schlägt beim Anfahren, Werkstatt noch nicht verständigt."
+                },
+                "wort_feld": null
+              },
+              "rect": {
+                "x": 698,
+                "y": 584,
+                "b": 150,
+                "h": 45
+              }
+            },
+            "toasts": [
+              {
+                "typ": "ok",
+                "text": "✓ Arıza bildirildi - filoya bilgi verildi"
+              }
+            ],
+            "toast_nach_s": 12,
+            "schreibungen_nach_der_geste": null,
+            "antwort_toast": {
+              "typ": "ok",
+              "text": "✓ Arıza bildirildi - filoya bilgi verildi"
+            },
+            "neu_geladen": {
+              "ok": true,
+              "schreibungen": {
+                "ok": true,
+                "sekunden": 0,
+                "inFlight": 0
+              }
+            },
+            "mein_fahrzeug_nachher": {
+              "sektion": true,
+              "laedt": false,
+              "hat_fahrzeug": true,
+              "titel": "🚗 BE-FP1 A · BE-FP1 Prüfwagen",
+              "kennzeichen": "BE-FP1 A",
+              "chip": "BENİMLE",
+              "hinweis": "",
+              "knoepfe": [
+                {
+                  "text": "📝 Geri Dön/Günlük",
+                  "aus": false,
+                  "titel": ""
+                },
+                {
+                  "text": "⚠ Bir dökümü bildirin",
+                  "aus": false,
+                  "titel": ""
+                },
+                {
+                  "text": "🙋 Araç hakkında bilgi isteyin",
+                  "aus": false,
+                  "titel": ""
+                }
+              ],
+              "abgelaufen": false,
+              "wartefrist_s": 45,
+              "gewartet_s": 0
+            },
+            "relecture_grenze": "aucun ecran de la coquille du Mitarbeiter ne relit un Ereignis pose : ni liste, ni statut, ni cloche (panneMelden notifie `dispo:fuhrpark`, jamais `ma:<id>`). La carte du cycle Panne se relit sous le profil fuhrpark, ecran « Ereignisse » (lot 3)."
+          },
+          "grund": "",
+          "be": [
+            "fuhrpark-panne-melden-ma"
+          ]
+        }
+      },
+      "console_erreurs": [
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+      ],
+      "ladungen": 3
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m02",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
+    "zustand": "angemeldet_ma",
+    "sekunden": 2,
+    "gesehen": {
+      "seitenleiste": false,
+      "maApp": true,
+      "maOhneAkte": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "M · Günaydın, M02 👋 · M02 Emre Kaya"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-25T07:22:35.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m02\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false,
+    "ladewache": null
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 4,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 3,
+    "hochrechnung_je_tag": 32,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "joue_le": "2026-09-11T01:24:31.476Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-m01",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-30T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-30|mitarbeiter|0 · M01 : Sicherheitsunterweisung (UP) du 30.09. : BLOCKED — l'écran Anträge du Mitarbeiter n'ouvre aucune porte de type Sicherheitsunterweisung (9 boutons fixes : Kraftstoff/LN/Urlaub/Krankmeldung/Gespräch/Sonstiger Antrag/Tausch/Vorschuss/Check-in) — la Schulung se pose côté Verwaltung (REZEPTE.md §7.9)"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-30|mitarbeiter|20#startpunkt · Startpunkt change : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-30|mitarbeiter|20#f5 · F5 : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-30|mitarbeiter|20#doubleclic · double clic : PASS"
+        }
+      ],
+      "mesures": {
+        "geste:2026-09-30|mitarbeiter|0": {
+          "statut": "BLOCKED",
+          "lu": {
+            "boutons": [
+              "⛽ Kraftstoff",
+              "⭐ Leistungsnachweise",
+              "🏖 Urlaub",
+              "🤒 Krankmeldung",
+              "💬 Gespräch",
+              "📝 Sonstiger Antrag",
+              "🔄 Schicht-Tausch Eigener Bereich",
+              "💶 Vorschuss Eigener Bereich",
+              "📍 Check-in Ich bin vor Ort"
+            ]
+          },
+          "grund": "l'écran Anträge du Mitarbeiter n'ouvre aucune porte de type Sicherheitsunterweisung (9 boutons fixes : Kraftstoff/LN/Urlaub/Krankmeldung/Gespräch/Sonstiger Antrag/Tausch/Vorschuss/Check-in) — la Schulung se pose côté Verwaltung (REZEPTE.md §7.9)"
+        },
+        "geste:2026-09-30|mitarbeiter|20#startpunkt": {
+          "statut": "PASS",
+          "lu": {
+            "avant": {
+              "present": true,
+              "valeur": "Bahnhofstr. 23, 64372 Ober-Ramstadt"
+            },
+            "toastVu": "Startpunkt aktualisiert — Stammdaten angepasst ✓",
+            "apres": {
+              "present": true,
+              "valeur": "Teststr. 5, 64372 Ober-Ramstadt (VT2609 geste libre)"
+            },
+            "nouvelle": "Teststr. 5, 64372 Ober-Ramstadt (VT2609 geste libre)"
+          },
+          "grund": ""
+        },
+        "geste:2026-09-30|mitarbeiter|20#f5": {
+          "statut": "PASS",
+          "lu": {
+            "avant": {
+              "nom": "M01 Jonas Weber"
+            },
+            "apres": {
+              "nom": "M01 Jonas Weber",
+              "maapp": true
+            }
+          },
+          "grund": ""
+        },
+        "geste:2026-09-30|mitarbeiter|20#doubleclic": {
+          "statut": "PASS",
+          "lu": {
+            "avant": {
+              "lignes": [
+                "🏖 Urlaub / Abwesenheit Urlaub · 2026-10-05→2026-10-05 GENEHMIGT",
+                "🤒 Krankmeldung (AU) Krank 2026-10-02 · 2026-10-02→2026-10-02 GENEHMIGT"
+              ]
+            },
+            "apres": {
+              "lignes": [
+                "🏖 Urlaub / Abwesenheit Urlaub · 2026-10-05→2026-10-05 GENEHMIGT",
+                "🤒 Krankmeldung (AU) Krank 2026-10-02 · 2026-10-02→2026-10-02 GENEHMIGT",
+                "📝 Sonstiger Antrag Double-clic — test VT2609 1789089868457 EINGEREICHT"
+              ]
+            },
+            "occurrences": 1
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

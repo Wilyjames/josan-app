@@ -1,0 +1,82 @@
+{
+  "joue_le": "2026-09-11T01:08:25.566Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-projektmanager",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-projektmanager",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-25T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-projektmanager",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session projektmanager connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-25|projektmanager|0 · Soll des 7 Projekte relu ; premières Abweichungen surveillées : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-04|projektmanager|0 · Nachträge eingereicht (Stunden über Soll, zusätzliches Fahrzeug, Mater : FAIL — bouton « einreichen » introuvable ou désactivé après la pose du Nachtrag"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_projektmanagement_projekte_nachtr_ge": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 12
+        },
+        "navi_gruppe_fehlt_projektmanagement": [],
+        "geste:2026-09-25|projektmanager|0": {
+          "statut": "PASS",
+          "lu": {
+            "baustellen_vues": [
+              "B01",
+              "B02",
+              "B03",
+              "B04",
+              "B05",
+              "B06",
+              "B07"
+            ],
+            "nb": 7,
+            "crees_a_l_ecran": [
+              "B02",
+              "B01",
+              "B04",
+              "B06",
+              "B07"
+            ],
+            "soll_poses": [
+              {
+                "baustelle": "B01",
+                "soll_pose": true,
+                "abweichung_lue": false
+              },
+              {
+                "baustelle": "B04",
+                "soll_pose": true,
+                "abweichung_lue": false
+              }
+            ],
+            "cartes_extrait": []
+          },
+          "grund": ""
+        },
+        "geste:2026-10-04|projektmanager|0": {
+          "statut": "FAIL",
+          "lu": {
+            "pose_via": "Als Nachtrag erfassen",
+            "soumis": false,
+            "extrait": "📁 VT2609-B04 Saarbrücken 📄 PDF 🗑 Löschen ← Alle Projekte 💼 Saarbahn GmbH A-Nr: A-VT2609-9004 BUDGET — SOLL 5,0 h IST 236,1 h ABWEICHUNG +231,1 h VERBRAUCHT 0,00 € REST — Kein Budget gesetzt Marge gesichert: 0,00 € 🛠 BAUSTELLEN DES PROJEKTS A-Nr A-VT2609-9"
+          },
+          "grund": "bouton « einreichen » introuvable ou désactivé après la pose du Nachtrag"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

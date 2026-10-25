@@ -1,0 +1,123 @@
+{
+ "tor": "dokumentregisterZeigerRepository.zeigerSetzenViele",
+ "herkunft": "src/diagnose/gate-sweep.json#dokumentregisterZeigerRepository.zeigerSetzenViele (src/modules/datencenter/registerRepository.js:484)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "liste": 5,
+  "von": 5,
+  "jetzt": 5,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "master: aucun écran : semis automatique (registerSaat, relancé par registerNachfuehrung quand une source est écrite)",
+  "master: verlauf",
+  "master: glocke",
+  "statistiker: aucun écran : semis automatique (registerSaat, relancé par registerNachfuehrung quand une source est écrite)",
+  "gf: aucun écran : semis automatique (registerSaat, relancé par registerNachfuehrung quand une source est écrite)",
+  "lnb: aucun écran : semis automatique (registerSaat, relancé par registerNachfuehrung quand une source est écrite)"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-28|master|passage|dokumentregisterZeigerRepository.zeigerSetzenViele#kontrolle",
+  "akteur": {
+   "profil": "master",
+   "konto": "p-rolle-master"
+  },
+  "eingabe": {
+   "liste": [
+    {
+     "wurzel": "dr:q:re:RE-VT2609-9001",
+     "ziel": {
+      "art": "kasten",
+      "id": "VT2609-B01"
+     },
+     "rolle": "weistNach",
+     "herkunft": "hand"
+    }
+   ],
+   "von": "Wilfrid Nya",
+   "jetzt": "2026-11-28T09:00:10.000Z",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:dokumentregister_zeiger"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Wilfrid Nya : un lot de Zeiger du registre (le semis), une lecture, une écriture et le compte de ce qui a été fait ; un Zeiger dont la fiche manque est refusé et nommé (dokumentregisterZeigerRepository.zeigerSetzenViele), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-28|master|passage|dokumentregisterZeigerRepository.zeigerSetzenViele#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "liste",
+    "von",
+    "jetzt",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|statistiker|falscher-akteur|dokumentregisterZeigerRepository.zeigerSetzenViele#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "liste",
+    "von",
+    "jetzt",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|gf|veraltet|dokumentregisterZeigerRepository.zeigerSetzenViele#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "liste",
+    "von",
+    "jetzt",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-04|lnb|recht-entzogen|dokumentregisterZeigerRepository.zeigerSetzenViele#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "liste",
+    "von",
+    "jetzt",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|master|ohne-m2|dokumentregisterZeigerRepository.zeigerSetzenViele#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "liste",
+    "von",
+    "jetzt",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

@@ -1,0 +1,171 @@
+{
+  "joue_le": "2026-10-01T16:20:43.960Z",
+  "rapport": "POSTFACH-375-NACH-311.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre lese-postfach-375",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "lese-postfach-375-nach-311",
+      "origine": "Clause 311 — preuve EN PRODUCTION que le texte du Baustellen-Postfach ne s ecrit plus a la verticale a 375 px (capture de Wilfrid du 01.10 a 17h02), en LECTURE SEULE",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil arrive connecte (barre laterale)"
+        },
+        {
+          "ok": true,
+          "phrase": "le role Administrator est actif"
+        },
+        {
+          "ok": true,
+          "phrase": "le Baustellen-Postfach s ouvre"
+        },
+        {
+          "ok": true,
+          "phrase": "masque pose : 0 remplacement(s)"
+        },
+        {
+          "ok": true,
+          "phrase": "l ecran rend 1 colonne(s) de texte a 375 px"
+        },
+        {
+          "ok": true,
+          "phrase": "AUCUNE colonne serree (moins de 60 % de sa rangee et plus de six lignes) — trouvees : []"
+        },
+        {
+          "ok": true,
+          "phrase": "la page ne deborde pas a l horizontale (375 px pour 375)"
+        },
+        {
+          "ok": true,
+          "phrase": "les quatre plus hautes colonnes : [{\"largeur\":216,\"rangee\":329,\"partPourCent\":66,\"lignes\":4,\"minWidth\":\"min(100%, 147.621px)\",\"debut\":\"PDF oder Foto des Leistungsn\"}]"
+        },
+        {
+          "ok": true,
+          "phrase": "capture rangee (sol de campagne, personnes fabriquees : sans masque, decision de la fenetre 1)"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": null,
+          "seite": "KhYyBfGT",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "ladewache_geschlossen": {
+          "geschlossen": true,
+          "wo": "navi",
+          "seit_navigation_ms": 15231,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "navi_wahl_planung_baustellen_postfach": {
+          "wo": "data-view",
+          "imGruppe": 10,
+          "imMenu": 63
+        },
+        "postfach_navi": {
+          "ok": true,
+          "aktiv": "Baustellen-Postfach 1",
+          "gewollt": "Baustellen-Postfach"
+        },
+        "postfach_masques": 0,
+        "postfach_375": {
+          "nbColonnes": 1,
+          "serres": [],
+          "pires": [
+            {
+              "largeur": 216,
+              "rangee": 329,
+              "partPourCent": 66,
+              "lignes": 4,
+              "minWidth": "min(100%, 147.621px)",
+              "debut": "PDF oder Foto des Leistungsn"
+            }
+          ],
+          "pageDeborde": false,
+          "scrollW": 375,
+          "innerW": 375
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 4.2,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "maOhneAkte": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Abend 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-10-01T16:54:35.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false,
+    "ladewache": null
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

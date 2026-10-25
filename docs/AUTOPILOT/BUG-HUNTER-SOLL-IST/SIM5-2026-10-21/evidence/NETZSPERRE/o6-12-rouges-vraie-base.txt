@@ -1,0 +1,12 @@
+     × AUCUNE saisie de l'app ne crie — sans exception, sans liste blanche 
+     × LNView reçoit `nurLesen` : les SEPT écritures de Klassisch sont fermées 
+     × le monolithe lui-même est mesuré, et il est muet 
+     × les seules saisies qui crient encore sont NOMMÉES dans la liste blanche, avec leur raison 
+     × ① LE GESTE MESURE — le montage ecrit, l'hote ne repond pas, et Speichern reste MUET 
+     × ① les fichiers de jour sont exactement ce que le générateur rend 
+     × ② `sSet` seul : un client double dont la requete reste pendante ne rend pas la seconde ecriture MUETTE 
+     × ③ chacun des contrôles est couvert exactement une fois, aucun n'est inventé 
+     × ③ la clef est LIBEREE : ce qui vient apres le retour du reseau passe pour de bon 
+     × ⑦ le registre écrit est complet, et ses lignes valent encore dans le code d'aujourd'hui 
+     × ⑨ les écrans qui ne peignent RIEN sont exactement ceux-ci, et chacun a sa raison 
+     × ⑬ l'artefact sur disque est au niveau de son générateur 

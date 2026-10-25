@@ -1,0 +1,35 @@
+{
+  "am": "2026-08-29T05:16:35.449Z",
+  "rolle": "p-rolle-einsatzleiter@josan-test.invalid",
+  "erreurs_console": [],
+  "avant": {
+    "version": 31,
+    "treffer": []
+  },
+  "apres_jour_on": {
+    "version": 31,
+    "treffer": []
+  },
+  "apres_mitarbeiter": {
+    "version": 31,
+    "treffer": []
+  },
+  "confirmation_demandee_a_la_desactivation": null,
+  "dialogue_ouvert_avant_clic_off": false,
+  "okMoOffJoue": true,
+  "apres_jour_off": {
+    "version": 31,
+    "treffer": []
+  },
+  "k2_empty_visible": true,
+  "kanal_tab_ouvert": false,
+  "select_baustelle_kanal": {
+    "trouve": false
+  },
+  "acte6_croix_cliquee": false,
+  "acte6_boite": null,
+  "sol_rendu": {
+    "version": 31,
+    "treffer": []
+  }
+}

@@ -1,0 +1,20 @@
+fuseau : Europe/Berlin | taux : 20 EUR/h
+
+=== OCTOBRE · nuit de 25 h (24→25.10.2026) ===
+  brut HORLOGE 480 min | brut ECOULE 540 min | net (deja ecoule) 495 min
+    Nachtzuschlag · 8.2500 h · 41.2500 EUR
+    Sonntagszuschlag · 6.4167 h · 64.1667 EUR
+    somme : 105.4167 EUR
+
+=== MARS · nuit de 23 h (28→29.03.2026) ===
+  brut HORLOGE 480 min | brut ECOULE 420 min | net (deja ecoule) 390 min
+    Nachtzuschlag · 6.5000 h · 32.5000 EUR
+    Sonntagszuschlag · 4.6429 h · 46.4286 EUR
+    somme : 78.9286 EUR
+
+=== TEMOIN · nuit ordinaire (17→18.10.2026) ===
+  brut HORLOGE 480 min | brut ECOULE 480 min | net (deja ecoule) 450 min
+    Nachtzuschlag · 7.5000 h · 37.5000 EUR
+    Sonntagszuschlag · 5.6250 h · 56.2500 EUR
+    somme : 93.7500 EUR
+

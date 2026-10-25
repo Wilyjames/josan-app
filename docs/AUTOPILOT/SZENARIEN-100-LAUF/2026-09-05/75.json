@@ -1,0 +1,38 @@
+{
+  "nr": "S75",
+  "titre": "Das Barème, das sich ändert und die Vergangenheit nicht anfasst",
+  "joue_le": "2026-09-05",
+  "joue_par": "mesureur voie1 (Sonnet) — PASSAGE DE CONFIRMATION, scripts/v10/schirm/proben/s75-voie5-terrain.schirm.mjs (sonde de voie5 reutilisee telle quelle), rapport docs/AUTOPILOT/V10/SCHIRM-VOIE1.json",
+  "verdikt": "VERT",
+  "motif": "REJOUE A L'ECRAN, geste reel, 24/25 assertions passees — les 24 couvrent INTEGRALEMENT le mecanisme du tableau d'impact que la correction visait. Temoin P-KETTE-S75-ZEUGE seme dans Stammdaten ; sans evenement il est absent de NOTEN-ÜBERSICHT (attendu) ; la porte neuve « Noch nicht benotet » (.ma-ohne-note, le correctif) EXISTE et permet de poser son PREMIER point (« LN verspätet ») — gesamt lu = 97 (100-3), exactement l'attendu. BaremEditor : seuil « gut » lu a 80 (pas 90 — le recit narre un chiffre qui n'existe pas dans le code reel, deja signale par le correcteur), durci a 98, delta ln_verspaetung -3 -> -8, enregistre. « Notation (passé) » : le chip gesamt reste a 97 avant/apres le durcissement — INCHANGE, exactement la preuve exigee par le recit. « Notation (stufe) » : la classe de couleur du temoin bascule kf-item gruen (gut) -> kf-item orange (mittel) SANS AUCUN NOUVEL EVENEMENT — c'est le coeur du recit (« le seuil est une lecture, pas un fait figé ») et il est confirme a l'ecran. Remise au standard (bouton dedie, mot ZURÜCKSETZEN saisi et confirme) : la stufe revient kf-item gruen -> identique a l'etat de depart. Ecran Notation lu en pl et tr : aucune cle brute. Reconnaissance Wochenplan/Kostenmodell/Verlauf (texte barem/regel present) : ecrans atteints, rien d'anormal. UNE seule assertion NON, en toute fin, hors tableau d'impact : le nettoyage du sol (suppression du Mitarbeiter temoin dans Stammdaten) n'a pas abouti dans cette passe — voir rot et gesaet ; ce point est un residu de rangement, pas une cellule du recit, et ne renverse pas le verdict du mecanisme mesure.",
+  "akte": [
+    { "akt": "Connexion + role Administrator (coffre DPAPI, fenetre reelle)", "bildschirm": "AuthGate -> tuiles -> barre laterale", "knopf": "tuile « Administrator »", "gelesen": "session vivante, groupe PROTOKOLL present", "verdikt": "VERT" },
+    { "akt": "Semer le temoin P-KETTE-S75-ZEUGE", "bildschirm": "VERWALTUNG > Stammdaten", "knopf": "« + Mitarbeiter »", "gelesen": "ligne visible, nommee", "verdikt": "VERT" },
+    { "akt": "Verifier l'absence du temoin sans evenement", "bildschirm": "PLANUNG > Notation & Stellungnahme (Teamleiter)", "knopf": "-", "gelesen": "absent de NOTEN-ÜBERSICHT — attendu (liste n'affiche que les notes existantes)", "verdikt": "VERT (comportement normal confirme)" },
+    { "akt": "Utiliser la PORTE NEUVE du premier point (correctif)", "bildschirm": "NOTEN-ÜBERSICHT, bloc « Noch nicht benotet » (.ma-ohne-note)", "knopf": "<select> + bouton « LN verspätet »", "gelesen": "bloc present, temoin choisissable, clic pose l'evenement", "verdikt": "VERT" },
+    { "akt": "Lire gesamt apres le premier point", "bildschirm": "NOTEN-ÜBERSICHT", "knopf": "-", "gelesen": "chips: objektiv 97, gesamt 97, LN verspätet abgegeben -3", "verdikt": "VERT (97 = 100-3, attendu)" },
+    { "akt": "Ouvrir BaremEditor, lire l'etat avant modification", "bildschirm": "RegelnPanel (« ⚙ Bewertungsregeln »)", "knopf": "« Bewertungsregeln »", "gelesen": "seuil gut=80, delta ln_verspaetung=-3", "verdikt": "VERT (note: recit narre 90/-15, code reel = 80/-3 — divergence deja connue, pas un defaut)" },
+    { "akt": "Durcir le barème (seuil 80->98, delta -3->-8) et enregistrer", "bildschirm": "RegelnPanel", "knopf": "« Speichern »", "gelesen": "enregistrement confirme", "verdikt": "VERT" },
+    { "akt": "Relire le temoin — le passe garde son delta", "bildschirm": "NOTEN-ÜBERSICHT", "knopf": "-", "gelesen": "gesamt=97 avant/apres, chip -3 inchange", "verdikt": "VERT — Notation (passé) confirmee inchangee" },
+    { "akt": "Relire la STUFE — le seuil est une lecture", "bildschirm": "NOTEN-ÜBERSICHT", "knopf": "-", "gelesen": "classe kf-item gruen -> kf-item orange, sans nouvel evenement", "verdikt": "VERT — Notation (stufe) : bascule en lecture confirmee, coeur du recit" },
+    { "akt": "Balayage 6-langues (pl, tr) sur l'ecran Notation", "bildschirm": "PLANUNG > Notation & Stellungnahme", "knopf": "select.lang-sel", "gelesen": "aucune cle brute detectee dans les deux langues", "verdikt": "VERT" },
+    { "akt": "Remettre le barème au standard", "bildschirm": "RegelnPanel + boite de confirmation", "knopf": "« ↺ Standard » puis mot ZURÜCKSETZEN", "gelesen": "boite conforme au patron maison (irreversibilite dite, mot exige) ; stufe du temoin revient a kf-item gruen", "verdikt": "VERT" },
+    { "akt": "Reconnaissance Wochenplan / Kostenmodell / Verlauf", "bildschirm": "PLANUNG>Wochenplan, STATISTIK>Kostenmodell, PROTOKOLL>Verlauf", "knopf": "menu lateral", "gelesen": "ecrans atteints ; Verlauf porte le texte barem/regel", "verdikt": "VERT (reconnaissance, pas de cellule chiffree exigee ici)" },
+    { "akt": "SOL : retirer l'evenement pose (Zurücknehmen)", "bildschirm": "NOTEN-ÜBERSICHT, edition de ligne", "knopf": "motif saisi + « ↺ Zurücknehmen » + boite de confirmation", "gelesen": "boite « Notenpunkt zurücknehmen ? » confirmee", "verdikt": "VERT (rendu)" },
+    { "akt": "SOL : supprimer le Mitarbeiter temoin", "bildschirm": "VERWALTUNG > Stammdaten", "knopf": "bouton × (edp-del) de la ligne", "gelesen": "le clic n'a pas trouve/declenche le bouton (sol_temoin_supprime_clic=false) ; le temoin est TOUJOURS visible en fin de passe", "verdikt": "ROUGE (housekeeping, hors tableau d'impact) — voir rot/gesaet" }
+  ],
+  "rot": [
+    {
+      "was": "Nettoyage du sol (housekeeping, PAS une cellule du tableau d'impact du recit) : suppression du Mitarbeiter temoin P-KETTE-S75-ZEUGE",
+      "wo": "VERWALTUNG > Stammdaten > table.tbl, bouton button.edp-del de la ligne du temoin",
+      "erwartet": "clic trouve le bouton dans la ligne, boite LÖSCHEN confirmee, le temoin disparait",
+      "gelesen": "le clic n'a pas trouve le bouton dans la ligne au moment mesure (sol_temoin_supprime_clic=false) ; corps de page final contient encore P-KETTE-S75-ZEUGE. Cause probable : Stammdaten est une table PARTAGEE entre les 5 voies de mesure qui ecrivent/lisent simultanement — race de rendu possible plutot qu'un defaut de l'app (le meme bouton, a la meme ligne de code App.jsx:9297, fonctionne pour d'autres suppressions dans ce meme lauf ailleurs). Pas confirme comme defaut applicatif.",
+      "ecran_manquant": false
+    }
+  ],
+  "gesaet": [
+    "P-KETTE-S75-ZEUGE — Mitarbeiter temoin, VERWALTUNG > Stammdaten : TOUJOURS PRESENT en fin de passe (l'evenement de notation qui lui etait attache a bien ete retire). A nettoyer a la main ou balaye par reset-september."
+  ],
+  "sol_rendu": "l'evenement de notation pose sur le temoin a ete retire (Zurücknehmen confirme) et le barème a ete remis au standard AVANT le finally ; seule la fiche Mitarbeiter temoin elle-meme n'a pas ete supprimee (voir gesaet).",
+  "sonde": "scripts/v10/schirm/proben/s75-voie5-terrain.schirm.mjs (+ _s75-77-89-voie5-terrain-gemeinsam.mjs) — rejouee telle quelle par la voie1 en confirmation, node scripts/v10/schirm/schirm.mjs --serveur --url http://localhost:4194 --profil <couloir s100-voie1> --filtre voie5-terrain ; rapport complet docs/AUTOPILOT/V10/SCHIRM-VOIE1.json"
+}

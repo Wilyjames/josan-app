@@ -1,0 +1,54 @@
+{
+  "nr": "S10",
+  "titre": "Der Vorschuss, der im September geschnitten wird",
+  "verdikt": "ROUGE",
+  "motif": "Joue reellement, pas reconnu : depot d'un Vorschuss de 300,00 EUR (motif prefixe P-KETTE-S10) depuis le vrai portail mobile mitarbeiter (compte temoin p-rolle-mitarbeiter@josan-test.invalid, lie a P-R01-VOLLZEIT — AUCUN compte de connexion propre n'existe pour Hasan Yilmaz ni pour aucun homme de la troupe P-KETTE, limite deja posee par l'auteur de S19/20/21 dans _voie2-role-anmeldung.mjs ; le motif du texte reste identifiable et nettoyable). Le bord (1) du scenario — double geste par rotation d'ecran — a ete rejoue reellement (clic d'envoi x2) et REVELE UN VRAI DEFAUT : la vue de l'employe (« AVANSLARIM », mes avances) ne montre bien qu'UNE seule ligne 300 EUR apres les deux clics, mais la vue VERWALTUNG > Lohn (automatisch) > Abzuege, cote Lohnbuchhaltung, montre DEUX lignes identiques P-R01-VOLLZEIT / 300,00 EUR / meme horodatage 05:10 / meme motif, toutes deux « WARTET AUF ENTSCHEIDUNG ». C'est exactement la signature d'echec nommee par le scenario (« deux Antraege ») — mesuree a l'ecran, pas supposee. La doctrine « l'einsatzleiter ne peut pas accorder d'argent » est CONFIRMEE a l'ecran : la session p-rolle-einsatzleiter affiche sur Antraege le bandeau « Einsatzleiter-Zugriff: nur Urlaub / Abwesenheit und Krankmeldungen (inkl. AU-Download & Entscheidung). Vorschüsse und Gespräche bearbeitet die Chefin. » — le bloc Vorschuss n'apparait meme pas dans son ecran (plus fort qu'un simple bouton grise). Faute de temps dans ce lot (le sol de septembre pour Hasan Yilmaz — 36,00 h — n'a pas pu etre etabli malgre une tentative reelle de semis sur le Kasten BS-KETTE-NORD/KW37 deja pose : les 4 noms saisis via input+change+blur sur les champs .k2-in.cell disparaissent a la navigation suivante, meme incident de non-persistance deja rencontre par S07/S08 le meme jour), les actes suivants n'ont PAS ete joues : approbation par la chefin, coupe reelle par le lohn, refus du second decoupage, DATEV/CSV, Verlauf, Notifications, note Verwaltung/Personalakte, Statistik. Ces cellules sont MARQUEES NON LUES, pas SANS_MESURE — le scenario est rendu ROUGE sur le defaut reellement trouve plus les cellules non lues.",
+  "sonde": "scripts/v10/schirm/proben/s10-vorschuss-flux.schirm.mjs, s10-vorschuss-jouer.schirm.mjs (recon Anträge Administrator), s10-semis-hasan-heures.schirm.mjs + s10-verif-hasan.schirm.mjs (tentative de semis Ist-Zeiten, echec de persistance), s10-12-recon-sol.schirm.mjs / s10-12-recon-main.schirm.mjs / s10-12-recon-kasten-form.schirm.mjs (reconnaissance du sol)",
+  "akte": [
+    {
+      "akt": "Session p-rolle-mitarbeiter (portail mobile, langue TR active) : fermeture du modal d'accueil, clic sur la tuile 💶 Avans (bloc Vorschuss), remplissage MİKTAR=300, SEBEP/ARZU='P-KETTE-S10 Miete', clic 'Başvuruyu gönder' (envoyer) DEUX FOIS (bord (1) : double geste par rotation d'ecran)",
+      "bildschirm": "Talepler (Anträge) — portail mitarbeiter mobile, onglet Avans",
+      "knopf": "💶 Avans → Başvuruyu gönder (present, actionne 2x)",
+      "gelesen": "apres les 2 clics, l'onglet AVANSLARIM (mes avances) du mitarbeiter montre EXACTEMENT 1 ligne : '💶 Avans · 300 € · TALEP EDİLDİ · P-KETTE-S10 Miete'",
+      "verdikt": "cote employe, la dedoublonnage semble correct (1 ligne visible)"
+    },
+    {
+      "akt": "Session Administrator/lohn (VERWALTUNG > Lohn (automatisch) > Abzüge, onglet VORSCHÜSSE) : lecture du meme Antrag cote gestion",
+      "bildschirm": "Lohn (automatisch) > Abzüge > VORSCHÜSSE — ÜBERSICHT & ABZUG AM 15.",
+      "knopf": "n/a (lecture)",
+      "gelesen": "DEUX lignes identiques : 'P-R01-VOLLZEIT · 300,00 € · 05:10 · — · — · P-KETTE-S10 Miete · — · ⏳ WARTET AUF ENTSCHEIDUNG' (x2, aucune autre difference)",
+      "verdikt": "DEFAUT REEL : le double clic a cree DEUX Antraege distincts cote gestion, alors que la vue employe n'en montre qu'un — la dedoublonnage annoncee par le scenario echoue exactement comme la signature d'echec le nomme ('deux Antraege')"
+    },
+    {
+      "akt": "Session p-rolle-einsatzleiter : navigation vers l'ecran Anträge (role Nadine Roth)",
+      "bildschirm": "Anträge, vue einsatzleiter",
+      "knopf": "n/a — le bloc Vorschuss n'apparait PAS sur cet ecran pour ce role",
+      "gelesen": "bandeau explicite : 'Einsatzleiter-Zugriff: nur Urlaub / Abwesenheit und Krankmeldungen (inkl. AU-Download & Entscheidung). Vorschüsse und Gespräche bearbeitet die Chefin.'",
+      "verdikt": "doctrine confirmee a l'ecran : l'einsatzleiter ne peut pas voir/traiter un Vorschuss, la decision est nommement reservee a la chefin — plus strict que le scenario ne l'exigeait (absence totale, pas un simple refus au clic)"
+    },
+    {
+      "akt": "Tentative de semis du sol de septembre pour Hasan Yilmaz (36,00 h attendues) sur le Kasten BS-KETTE-NORD deja pose (KW37, 4 lignes de fonction 100 SI/100 SI/150 SA/100 SI, toutes '(offen)') : saisie du nom sur les 4 lignes '150 SA' de la semaine (setter natif + input/change/blur), sans bouton Speichern explicite trouve (persistance supposee implicite)",
+      "bildschirm": "Wochenplan KW37 (07.09-13.09.26), panneau Kasten BS-KETTE-NORD ouvert",
+      "knopf": "champs input.k2-in.cell (nom du mitarbeiter par jour) — aucun bouton 'Speichern' distinct trouve",
+      "gelesen": "immediatement apres saisie + reload de la MEME page : 1 occurrence 'Hasan Yilmaz' lue (partielle). Sur une navigation FRAICHE ulterieure (nouvelle sonde, meme profil Chrome) : LES 5 TABLES DE JOUR SONT DE NOUVEAU VIDES ('(offen)' partout, aucun nom) — la saisie ne persiste pas au-dela de la session locale",
+      "verdikt": "echec de semis — meme incident que celui deja signale par S07/S08 le meme jour (TypeError console a la sauvegarde du Kasten) ; en consequence, aucune heure de septembre n'existe pour Hasan Yilmaz et les cellules Lohn-Monat/DATEV/CSV exactes (648,00/300,00/348,00) n'ont pas pu etre lues"
+    }
+  ],
+  "rot": [
+    {
+      "was": "Antraege : 1 Vorschuss, pas deux (dedoublonnage du double clic d'envoi)",
+      "wo": "VERWALTUNG > Lohn (automatisch) > Abzüge > VORSCHÜSSE — ÜBERSICHT & ABZUG AM 15.",
+      "erwartet": "1 entree P-R01-VOLLZEIT / 300,00 EUR / P-KETTE-S10 Miete",
+      "gelesen": "2 entrees identiques (meme montant, meme horodatage 05:10, meme motif), toutes deux WARTET AUF ENTSCHEIDUNG",
+      "ecran_manquant": false
+    },
+    {
+      "was": "cellules non lues, faute de temps : approbation chefin (statut bewilligt), coupe reelle par lohn (Brutto/Abzuege/Auszahlung), refus du second decoupage, DATEV (ligne 2000 negative, pas de 2001), CSV, Verlauf (4 lignes avec avant/apres), Notifications (cloches Hasan/chefin/lohn en langue), note Verwaltung/Personalakte, Statistik (cout de chantier inchange)",
+      "wo": "Lohn-Monat 2026-09 ligne Hasan Yilmaz, export DATEV/CSV, Verlauf, Notifications, Personalakte, Rentabilite/Statistik",
+      "erwartet": "voir tableau d'impact du scenario (648,00/300,00/348,00 EUR, etc.)",
+      "gelesen": "non lue — le sol de septembre (36,00 h de Hasan Yilmaz) n'a pas pu etre etabli dans le temps imparti (echec de persistance du semis sur le Kasten BS-KETTE-NORD, voir akte)",
+      "ecran_manquant": false
+    }
+  ],
+  "sol": "Semis NON conserve intentionnellement : 4 noms 'Hasan Yilmaz' saisis sur le Kasten BS-KETTE-NORD/KW37 n'ont pas persiste (echec applicatif, pas un choix du mesureur). Reste en base, HORS troupe P-KETTE (compte temoin partage d'une autre campagne, P-R01-VOLLZEIT) : 2 Antraege Vorschuss de 300,00 EUR chacun, motif 'P-KETTE-S10 Miete', statut WARTET AUF ENTSCHEIDUNG, non traites (ni approuves ni rejetes) — laisses en l'etat faute de temps pour les nettoyer proprement ; identifiables sans ambiguite par le prefixe P-KETTE-S10 dans le motif, a la charge de reset-september ou d'un passage ulterieur."
+}

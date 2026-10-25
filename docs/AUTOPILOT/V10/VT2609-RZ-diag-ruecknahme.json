@@ -1,0 +1,121 @@
+{
+  "joue_le": "2026-09-11T09:33:10.833Z",
+  "rapport": "VT2609-RZ-diag-ruecknahme.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-unterkunft --filtre rz-uk-auszug-ruecknahme",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-uk-auszug-ruecknahme",
+      "origine": "VT2609 · famille unterkunft, 30.09 (3/4 : Auszug zurücknehmen) — UnterkunftHaeuser.jsx, repository.js#belegungWiederOeffnen",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Unterkunft atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Unterkunft atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "diag2|unterkunft|0 · diagnostic auszug-ruecknahme : PASS"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_unterkunft_unterkunft": {
+          "wo": "gruppe",
+          "imGruppe": 2,
+          "imMenu": 13
+        },
+        "geste:diag2|unterkunft|0:avant_reprise": {
+          "gefunden": true,
+          "lignes": [
+            "VT2609-TEST Auszug Ruecknahme — Mi., 30.09.2026 📅 Mi., 30.09.2026 📅 ↺ Auszug zurücknehmen",
+            "VT2609-TEST Auszug Ruecknahme — Mi., 30.09.2026 📅 Datum wählen 📅 ↩ auszieht heute"
+          ]
+        },
+        "geste:diag2|unterkunft|0:frage": {
+          "da": true,
+          "ok": true,
+          "titel": "Auszug zurücknehmen — warum? (Pflicht)"
+        },
+        "geste:diag2|unterkunft|0": {
+          "statut": "PASS",
+          "lu": {
+            "ligne": "VT2609-TEST Auszug Ruecknahme — Mi., 30.09.2026 📅 Datum wählen 📅 ↩ auszieht heute",
+            "motif": "VT2609 · campagne : l'Auszug était un essai, la Belegung continue (rz-uk-auszug-ruecknahme).",
+            "toasts": []
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-unterkunft",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 5,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · JOSAN"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-11T09:58:15.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-unterkunft\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

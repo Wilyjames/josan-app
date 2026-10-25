@@ -1,0 +1,183 @@
+{
+ "am": "2026-08-28T23:40:41.760Z",
+ "fahrzeug": "P-R12-FLOTTE",
+ "rollen": {
+  "fuhrpark": {
+   "attendu": "ECRIT",
+   "konsole": [],
+   "postfach": {
+    "bandeau_nur_lesen": false,
+    "fieldset_disabled": false,
+    "vehicule_visible": true,
+    "chip_compte_documents": "2",
+    "carte_texte_rendu": "🚗 P-R12-FLOTTE 2 DOKUMENT(E) 📮 Postfach öffnen",
+    "bouton_ouvrir_present": true,
+    "bouton_ouvrir_balise": "span",
+    "bouton_ouvrir_disabled": false,
+    "apres_clic": {
+     "boite_ouverte": true,
+     "documents_lisibles": [
+      "📄 r12-adac-ausweis-2.pdf",
+      "📄 r12-adac-ausweis.pdf"
+     ],
+     "bouton_oeffnen_visible": true,
+     "dedans_hochladen": {
+      "attribut": false,
+      "reellement_inerte": false
+     },
+     "dedans_loeschen": {
+      "attribut": false,
+      "reellement_inerte": false
+     },
+     "dedans_select_art": {
+      "attribut": false,
+      "reellement_inerte": false
+     }
+    },
+    "corbeille_cliquee": {
+     "bouton_absent": false,
+     "frage_apparue": true,
+     "documents_apres": [
+      "📄 r12-adac-ausweis-2.pdf",
+      "📄 r12-adac-ausweis.pdf"
+     ]
+    }
+   },
+   "adac": {
+    "bandeau_nur_lesen": false,
+    "fieldset_disabled": false,
+    "vehicule_visible": true,
+    "numero_adac_lisible": true,
+    "validite_lisible": true,
+    "bouton_bearbeiten": {
+     "attribut": false,
+     "reellement_inerte": false
+    },
+    "bouton_ausweis_hochladen": {
+     "attribut": false,
+     "reellement_inerte": false
+    }
+   },
+   "versicherung": {
+    "bandeau_nur_lesen": false,
+    "fieldset_disabled": false,
+    "ligne_visible": true,
+    "numero_contrat_lisible": true,
+    "periode_lisible": true,
+    "ligne_texte_rendu": "🚗 P-R12-FLOTTE P-R12-VERS-001 01.01.26 → 31.12.27 0,00 € 0,00 € AKTIV ✎ 🗑",
+    "bouton_ajouter": {
+     "attribut": false,
+     "reellement_inerte": false
+    }
+   }
+  },
+  "kraftstoff": {
+   "attendu": "LECTURE-SEULE",
+   "konsole": [],
+   "postfach": {
+    "bandeau_nur_lesen": true,
+    "fieldset_disabled": true,
+    "vehicule_visible": true,
+    "chip_compte_documents": "2",
+    "carte_texte_rendu": "🚗 P-R12-FLOTTE 2 DOKUMENT(E) 📮 Postfach öffnen",
+    "bouton_ouvrir_present": true,
+    "bouton_ouvrir_balise": "span",
+    "bouton_ouvrir_disabled": false,
+    "apres_clic": {
+     "boite_ouverte": true,
+     "documents_lisibles": [
+      "📄 r12-adac-ausweis-2.pdf",
+      "📄 r12-adac-ausweis.pdf"
+     ],
+     "bouton_oeffnen_visible": true,
+     "dedans_hochladen": {
+      "attribut": false,
+      "reellement_inerte": true
+     },
+     "dedans_loeschen": {
+      "attribut": false,
+      "reellement_inerte": true
+     },
+     "dedans_select_art": {
+      "attribut": false,
+      "reellement_inerte": true
+     }
+    },
+    "corbeille_cliquee": {
+     "bouton_absent": false,
+     "frage_apparue": false,
+     "documents_apres": [
+      "📄 r12-adac-ausweis-2.pdf",
+      "📄 r12-adac-ausweis.pdf"
+     ]
+    }
+   },
+   "adac": {
+    "bandeau_nur_lesen": true,
+    "fieldset_disabled": true,
+    "vehicule_visible": true,
+    "numero_adac_lisible": true,
+    "validite_lisible": true,
+    "bouton_bearbeiten": {
+     "attribut": false,
+     "reellement_inerte": true
+    },
+    "bouton_ausweis_hochladen": {
+     "attribut": false,
+     "reellement_inerte": true
+    }
+   },
+   "versicherung": {
+    "bandeau_nur_lesen": true,
+    "fieldset_disabled": true,
+    "ligne_visible": true,
+    "numero_contrat_lisible": true,
+    "periode_lisible": true,
+    "ligne_texte_rendu": "🚗 P-R12-FLOTTE P-R12-VERS-001 01.01.26 → 31.12.27 0,00 € 0,00 € AKTIV ✎ 🗑",
+    "bouton_ajouter": {
+     "attribut": false,
+     "reellement_inerte": true
+    }
+   }
+  }
+ },
+ "urteil": {
+  "differentiel_postfach": {
+   "fuhrpark_ouvre_la_boite": true,
+   "fuhrpark_documents": [
+    "📄 r12-adac-ausweis-2.pdf",
+    "📄 r12-adac-ausweis.pdf"
+   ],
+   "kraftstoff_ouvre_la_boite": true,
+   "kraftstoff_documents": [
+    "📄 r12-adac-ausweis-2.pdf",
+    "📄 r12-adac-ausweis.pdf"
+   ]
+  },
+  "moitie_ne_modifie_rien": true,
+  "moitie_voit_tout": {
+   "adac": true,
+   "versicherung": true,
+   "postfach_documents": true
+  },
+  "dedans_la_boite_rien_ne_secrit": {
+   "hochladen_inerte": true,
+   "loeschen_inerte": true,
+   "select_art_inerte": true,
+   "corbeille_sans_effet": true
+  },
+  "k0074_non_regression": {
+   "chip_adac": true,
+   "ligne_versicherung": true,
+   "postfach_deux_documents": true
+  }
+ },
+ "bilder": [
+  "r12-lesen-fuhrpark-A-postfach.jpeg",
+  "r12-lesen-fuhrpark-B-adac.jpeg",
+  "r12-lesen-fuhrpark-C-versicherung.jpeg",
+  "r12-lesen-kraftstoff-A-postfach.jpeg",
+  "r12-lesen-kraftstoff-B-adac.jpeg",
+  "r12-lesen-kraftstoff-C-versicherung.jpeg"
+ ]
+}

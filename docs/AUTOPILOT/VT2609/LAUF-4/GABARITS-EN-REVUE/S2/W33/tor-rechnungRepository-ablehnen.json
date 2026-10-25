@@ -1,0 +1,13 @@
+{
+  "familie": "tor-rechnungRepository-ablehnen",
+  "schirm": "ln",
+  "braucht": ["nr", "baustelle", "grund"],
+  "toren": ["rechnungRepository.ablehnen"],
+  "schritte": [
+    { "klick": "button:has-text(\"Rechnungen\")", "nav": true },
+    { "klick": ".rg-card.vorschlag:has-text(\"${eingabe.baustelle}\"):has-text(\"${eingabe.nr}\") button:has-text(\"Vorschlag ablehnen\")" },
+    { "fuelle": ".frage-box .frage-voll", "wert": "$eingabe.grund" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "src/modules/ln/components/LnManagementView.jsx:1125 : onglet « Rechnungen » (pas de data-anker, seulement le texte — même limite déjà acceptée pour d'autres onglets sans ancre de ce même écran). RechnungAbgleich.jsx:327-345 : chaque Vorschlag 1:1 est une .rg-card.vorschlag qui affiche e.title (Baustelle, en clair) et e.vorschlag.nr (en clair) ; bouton ✕ « Vorschlag ablehnen » → hooks.js:997-1012 rechnungVorschlagAblehnen(e) → frage({titel:\"Vorschlag ablehnen?\", eingabe:{label:\"Grund (Pflicht)\", pflicht:true}}) (même boîte .frage-box .frage-voll + bestaetige que bestaetigungRepository.zuruecknehmen, W32) → rechnungRepository.ablehnen({key:e.key, nr:e.vorschlag.nr, betrag:e.vorschlag.betrag, akteur, baustelle:e.title, grund:a.text.trim()}) — nr/betrag sont relus du Vorschlag affiché (donc garantis identiques à ceux du geste mesuré une fois la bonne carte visée par nr+baustelle, pas de risque faux vert). akteur (nom lisible, ex. « Carla Ihde ») n'est PAS un champ d'écran : c'est ref.current.akteur (l'identité de l'acteur jouant le geste), jamais lu d'eingabe — ni cité ni dans braucht. schirmHints « lnb: glocke »/« master: verlauf » : chemins de NAVIGATION alternatifs (deep-link cloche, vue historique en lecture) vers le MÊME bouton/la MÊME écriture, pas un second mécanisme d'écriture — pas de RÜCKWEG. Catalogue vérifié sans doublon avant écriture."
+}

@@ -1,0 +1,39 @@
+{
+  "nr": "S56",
+  "titre": "Das Baustellen-Postfach im September",
+  "role": "MESUREUR (Sonnet), voie4 — CONFIRMATION A L'ECRAN des lignes repariert[] (ordre de Wilfrid 05.09 19h50 : ne pas rejouer le scenario, ne pas lire le tableau d'impact entier ; ordre du 05.09 19h30 : retester meme les correctifs deja verts)",
+  "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/S56.fix.json (repariert[0..2], correcteur Opus)",
+  "verdikt": "VERT",
+  "motif": "Les 3 lignes repariert[] sont VRAIES a l'ecran, construites sur DEUX Kasten frais a moi seul (P-KETTE-S56K2V4-BAHNHOF/BRUECKE, jamais utilises par une autre voie) : la porte fotoVerschieben deplace reellement une photo entiere (motif obligatoire, trace au Verlauf datee et signee de mon motif exact), le bouton « ↪ verschieben » absent au lauf d'origine est present et ouvre un choix de destination + une boite qui nomme les deux chantiers, et la boite de suppression nomme desormais nom+date+auteur (3 parties) au lieu du seul nom. Un seul point d'instrument note pour memoire, non contraire a la promesse : la vue du Postfach SOURCE, restee ouverte depuis avant le geste, ne s'est pas repeinte seule (compteur lu a 1 au lieu de 0) — fermer puis rouvrir ce meme Kasten a immediatement montre 0, le chiffre correct existe et se lit, seule une vue deja montee ne se rafraichit pas d'elle-meme.",
+  "akte": [
+    {
+      "akt": "REPARIERT[0] — Einsatzleitung cree 2 Kasten frais (P-KETTE-S56K2V4-BAHNHOF/BRUECKE), depose une photo reelle dans BAHNHOF (input[type=file][accept=image/*]), clique « ↪ verschieben », choisit EXPLICITEMENT BRUECKE comme cible (le <select> de destination liste tous les Kasten du plan partage par 5 voies ; son option par defaut a pointe un Kasten etranger a un autre passage — defaut d'ordre du <select>, pas de la porte), remplit le motif obligatoire et valide.",
+      "bildschirm": "Baustellen-Postfach (BAHNHOF) — boite de confirmation du deplacement — puis PROTOKOLL > Verlauf",
+      "knopf": "[data-testid^=foto-verschieben-] -> [data-testid^=foto-ziel-] -> [data-testid^=foto-umzug-ok-] -> .m-actions .btn-prim",
+      "gelesen": "Boite lue AVANT saisie : titel=« Foto in ein anderes Baustellen-Postfach verschieben? », text=« s56-foto-test.png », details=« P-KETTE-S56K2V4-BAHNHOF → P-KETTE-S56K2V4-BRUECKE\\nDas Foto behält seinen Urheber und seine Aufnahmezeit — es wird verschoben, nicht neu hochgeladen... », Grund marque Pflicht, bouton OK desactive tant que vide ; validation ok=true. Verlauf : ligne « 📎 Dateien Foto verschoben 👤 wilfried_r@yahoo.fr · Einsatzleitung » horodatee 06.09.2026 01:18, portant mon motif exact « S56 confirmation KONF2 voie4 — deplacement Postfach (Ritter->Einsatzleitung, decision en attente) » et le fichier « s56-foto-test.png ». Compteur BAHNHOF : 1 sur la vue restee ouverte depuis avant le geste (vue figee) ; ferme + rouvre le MEME Kasten -> 0 (vue neuve). Compteur BRUECKE : 1 des sa premiere ouverture.",
+      "verdikt": "VERT — la porte deplace reellement la piece entiere (motif exige, trace Verlauf nommee et datee, compteurs -1/+1 confirmes des la reouverture) ; la vue deja ouverte de la SOURCE ne se repeint pas seule sans reouverture, note pour memoire, jamais contraire a la promesse (le chiffre existe et se lit juste)"
+    },
+    {
+      "akt": "REPARIERT[1] — meme geste : lecture du bouton « ↪ verschieben » sur la vignette (absent au lauf d'origine), du choix de destination et de la provenance affichee sur la vignette d'arrivee.",
+      "bildschirm": "Baustellen-Postfach (BAHNHOF puis BRUECKE)",
+      "knopf": "[data-testid^=foto-verschieben-<id>], [data-testid^=foto-ziel-<id>] (select), [data-umzug] sur la vignette d'arrivee",
+      "gelesen": "Bouton « ↪ verschieben » PRESENT et cliquable sur la vignette (repare). Le select de destination liste les autres Kasten du plan ; option choisie par son NOM exact « P-KETTE-S56K2V4-BRUECKE · 31.08.26 » (le suffixe de date vient du jour actif du Kasten cible, pas d'un choix de ma part). Motif (Grund) marque « Pflicht », bouton de confirmation desactive tant qu'il est vide. Sur la vignette d'arrivee a BRUECKE, texte de provenance lu : « ↪ verschoben · Einsatzleitung ».",
+      "verdikt": "VERT — bouton repare, choix de cible fonctionnel, motif Pflicht applique, provenance lisible a l'arrivee"
+    },
+    {
+      "akt": "REPARIERT[2] — sur la vignette arrivee a BRUECKE, clic sur le bouton de suppression (button.pf-foto-akt.del), lecture de la boite de confirmation AVANT saisie du motif.",
+      "bildschirm": "Baustellen-Postfach (BRUECKE)",
+      "knopf": "button.pf-foto-akt.del",
+      "gelesen": "titel=« Dieses Foto wirklich entfernen? », text=« s56-foto-test.png · 06.09.26 · Einsatzleitung » — 3 parties jointes par « · » (nom de fichier, date, auteur), exactement les trois elements promis (la boite d'avant ne nommait que le fichier) ; details=« Das Foto wandert in den Papierkorb dieses Kastens... » ; Grund Pflicht ; validee, ok=true.",
+      "verdikt": "VERT — la boite nomme desormais nom+date+auteur, comme promis"
+    }
+  ],
+  "rot": [],
+  "sonde": "scripts/v10/schirm/proben/s56-58-konf2-voie4.schirm.mjs",
+  "gesaet": [
+    "Kasten Wochenplan « P-KETTE-S56K2V4-BAHNHOF » — cree puis supprime (LÖSCHEN confirme, wortRempli+clicOk=true)",
+    "Kasten Wochenplan « P-KETTE-S56K2V4-BRUECKE » — cree puis supprime (LÖSCHEN confirme, wortRempli+clicOk=true)",
+    "1 photo reelle (s56-foto-test.png) deposee dans BAHNHOF, deplacee vers BRUECKE, puis mise au Papierkorb — disparait avec la suppression en cascade des deux Kasten"
+  ],
+  "joue_par": "voie4 (Sonnet, mesureur), 2026-09-06 00h-01h20 — 5 passages reels via coffre DPAPI (couloir s100k2-voie4, sans session copiee), port 4197, dist/ servi tel quel (aucune recompilation) ; verdict stable sur les 2 derniers passages consecutifs"
+}

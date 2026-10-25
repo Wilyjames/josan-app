@@ -1,0 +1,163 @@
+{
+  "joue_le": "2026-09-05T21:30:40.095Z",
+  "rapport": "SCHIRM-KONF2-S29N-D.json",
+  "aufruf": "--serveur --url http://localhost:4198 --profil C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie5 --filtre s29-kaskade-konf2",
+  "base": "http://localhost:4198",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "s29-kaskade-konf2-nachmessung",
+      "origine": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/S29.confirm.json (ROUGE) + S29.fix.json (correcteur) — ligne repariert (2) seule",
+      "verdict": "OHNE MESSUNG",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "la session du couloir arrive connectee"
+        },
+        {
+          "ok": true,
+          "phrase": "le role Administrator est actif au depart"
+        },
+        {
+          "ok": true,
+          "phrase": "fiche — ecran « VERWALTUNG > Stammdaten » atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "fiche — « P-KETTE-S29-K2 » porte l'adresse du compte de role (aucune invitation, admin-accounts jamais appele)"
+        },
+        {
+          "ok": true,
+          "phrase": "Kasten — ecran « PLANUNG > Wochenplan » atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "temoin — la session de p-rolle-mitarbeiter@josan-test.invalid s'ouvre"
+        },
+        {
+          "ok": true,
+          "phrase": "temoin — le compte a bien rejoint sa fiche (pas d'ecran « Kein Mitarbeiter-Datensatz »)"
+        },
+        {
+          "ok": null,
+          "ohne_messung": true,
+          "phrase": "S29(2) — le <select> « Welche Schicht » n'offre AUCUNE case au temoin : le Kasten n'est pas dans la semaine que son ecran connait (App.jsx l.13432, weekIndexForDate). Rien n'est depose."
+        }
+      ],
+      "mesures": {
+        "coffre_roles": {
+          "da": true,
+          "longueur": 29,
+          "motif": null
+        },
+        "fiche_deja_presente": true,
+        "fiche_email_remis": {
+          "ok": true
+        },
+        "fiche_lue": {
+          "nom": true,
+          "email": "p-rolle-mitarbeiter@josan-test.invalid",
+          "bonEmail": true
+        },
+        "kasten_semaine_affichee": "Wochenplan ‹ KW 32 · 03.08-09.08.26 KW 33 · 10.08-16.08.26 KW 34 · 17.08-23.08.26 KW 35 · 24.08-30.08.26 KW 36 · 31.08-06.09.26 KW 37 · 07.09-13.09.26 KW 53 · 2",
+        "kasten_slot_clic": false,
+        "temoin_login": {
+          "ok": true,
+          "etat": {
+            "form": false,
+            "corps": "Profil wird geladen …"
+          }
+        },
+        "temoin_ecran_initial": "JOSAN COCKPIT WIRD GELADEN",
+        "temoin_select_schicht": {
+          "da": false
+        },
+        "retour_administrator": {
+          "ok": false,
+          "grund": "aucune barre de travail en 15s — dernier ecran lu : « P-R01-VOLLZEIT Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 37 P Plan Stunden Chat 2 Material 2 Anträge Profil ‹ KW 32 · 03.08-09.08. »"
+        },
+        "storno_saute": "aucun Tausch depose — le storno ne prouverait rien",
+        "sol_non_rendu": "Stammdaten non atteint pour le nettoyage — retirer l'e-mail de la fiche a la main"
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "OHNE MESSUNG",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie5",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 0,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": false,
+    "cle": null,
+    "echeance": null,
+    "perime": false,
+    "relevable": false,
+    "motif": "aucune cle sb-<ref>-auth-token portant un access_token non vide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": true,
+    "code": "ja",
+    "grund": "couloir « s100k2-voie5 » sans session copiee, formulaire de connexion tenu, coffre pose : la session naitra DANS cette fenetre, avec sa propre famille de refresh token — le maitre de Wilfrid n'est pas touche (K-1715 §2)",
+    "karte": "carte de couloir « s100k2-voie5 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-05T21:30:31.294Z (session copiee : non)",
+    "versucht": true,
+    "geste": "angemeldet",
+    "ergebnis": {
+      "lebt": true,
+      "zustand": "angemeldet",
+      "grund": "la barre laterale est rendue apres le collage",
+      "sekunden": 27.5
+    }
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": false
+  },
+  "ohne_messung": {
+    "warum": "SANS MESURE : 1 sonde(s) sur 1 ont joue SANS TROUVER D'OBJET a mesurer — la premiere : s29-kaskade-konf2-nachmessung (K-1928 : un vert obtenu sur zero objet n'est pas une preuve, c'est une absence de mesure deguisee en preuve)",
+    "uebersprungen": 0,
+    "ohne_objekt": 1,
+    "ohne_objekt_sondes": [
+      "s29-kaskade-konf2-nachmessung"
+    ],
+    "daumen_ohne_zaehlung": [],
+    "gespielt": 1,
+    "geplant": 1,
+    "fuer_den_leser": "SANS MESURE n'est ni un vert ni un rouge de l'app : c'est un ROUGE D'INSTRUMENT. La Porte (P5/P7) et la ronde du couloir A ne deploient rien sur ce lauf et ne concluent rien de la production."
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

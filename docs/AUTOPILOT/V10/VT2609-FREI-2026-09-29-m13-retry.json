@@ -1,0 +1,40 @@
+{
+  "joue_le": "2026-09-11T01:20:21.899Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-m13",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-29T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-29|mitarbeiter|18#unterkunft-m13-retry · Unterkunft Problem retente sous M13 (diagnostic) : FAIL — aucun toast de confirmation lu après l'envoi (boîte fermée : true, toasts vus : [])"
+        }
+      ],
+      "mesures": {
+        "geste:2026-09-29|mitarbeiter|18#unterkunft-m13-retry": {
+          "statut": "FAIL",
+          "lu": {
+            "avant": {
+              "present": true,
+              "texte": "🏠 MOJE ZAKWATEROWANIE Gdzie jesteś zakwaterowany — okres i kontakt. Pytania o zakwaterowanie: do administracji. Obecnie nie masz przydzielonego zakwaterowania. ⚠ Zgłoś problem",
+              "aBoutonProblem": true
+            },
+            "toasts": [],
+            "boiteFermee": true
+          },
+          "grund": "aucun toast de confirmation lu après l'envoi (boîte fermée : true, toasts vus : [])"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

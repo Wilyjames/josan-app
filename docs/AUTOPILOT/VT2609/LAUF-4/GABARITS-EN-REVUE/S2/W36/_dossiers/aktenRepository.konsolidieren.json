@@ -1,0 +1,138 @@
+{
+ "tor": "aktenRepository.konsolidieren",
+ "herkunft": "src/diagnose/gate-sweep.json#aktenRepository.konsolidieren (src/modules/projekte/repository.js:139)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "gruppe": 5,
+  "kunde": 5,
+  "jetzt": 5,
+  "optionen": 5,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "lnb: ln",
+  "master: verlauf",
+  "lnb: glocke",
+  "mitarbeiter: ln",
+  "gf: ln"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-28|lnb|passage|aktenRepository.konsolidieren#kontrolle",
+  "akteur": {
+   "profil": "lnb",
+   "konto": "p-rolle-lnb"
+  },
+  "eingabe": {
+   "gruppe": {
+    "baustelle": "VT2609-B01 Frankfurt",
+    "namen": [
+     "VT2609-B01 Frankfurt"
+    ],
+    "anrs": [
+     "A9001001"
+    ],
+    "pnrs": []
+   },
+   "kunde": "DB InfraGO · RB Mitte",
+   "jetzt": "2026-11-28T10:00:00.000Z",
+   "optionen": {
+    "drole": "lnb",
+    "akteur": "Carla Ihde",
+    "grund": ""
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Carla Ihde : le registre des AKTE : ouvre (ou retrouve) le dossier AKTE-<année>-<nnnn> d'un groupe de Kästen, numéro tiré au compteur de la maison (state:akten et carnet des documentations) (aktenRepository.konsolidieren), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-28|lnb|passage|aktenRepository.konsolidieren#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "gruppe",
+    "kunde",
+    "jetzt",
+    "optionen"
+   ]
+  },
+  {
+   "id": "2026-11-28|mitarbeiter|falscher-akteur|aktenRepository.konsolidieren#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "gruppe",
+    "kunde",
+    "jetzt",
+    "optionen"
+   ]
+  },
+  {
+   "id": "2026-11-28|gf|veraltet|aktenRepository.konsolidieren#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "gruppe",
+    "kunde",
+    "jetzt",
+    "optionen",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-28|lnb|recht-entzogen|aktenRepository.konsolidieren#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "gruppe",
+    "kunde",
+    "jetzt",
+    "optionen"
+   ]
+  },
+  {
+   "id": "2026-12-04|lnb|ohne-m2|aktenRepository.konsolidieren#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "gruppe",
+    "kunde",
+    "jetzt",
+    "optionen"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-29|einsatzleiter|funktion|baustellen-checkliste-r2#v3",
+   "rezept": {
+    "familie": "u-baustellen-checkliste.schirm.mjs",
+    "anker": [
+     "baustellen-checkliste-r2"
+    ]
+   },
+   "eingabe": {
+    "drole": "einsatzleiter",
+    "akteur": "p-rolle-einsatzleiter",
+    "grund": "VT2609 · Baustellen-Checkliste › Sans AKTE"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "einsatzleiter",
+   "funktion": "Baustellen-Checkliste › Sans AKTE",
+   "input": "Sans AKTE : checkliste.akte-anlegen existe ; le cliquer fait apparaître un numéro dans checkliste.abgleich.",
+   "anker": "baustellen-checkliste-r2",
+   "szenario": "U|baustellen-checkliste|baustellen-checkliste-r2"
+  }
+ ]
+}

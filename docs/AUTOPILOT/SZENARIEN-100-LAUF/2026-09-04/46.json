@@ -1,0 +1,22 @@
+{
+  "nr": "S46",
+  "titre": "Das Auto geht, die Leiter bleibt",
+  "verdikt": "SANS_MESURE",
+  "motif": "Les six ecrans du tableau d'impact existent et repondent (verifie a l'ecran, roles master/Administrator, Fuhrpark, Materialwirtschaft, Fahrgemeinschaft, Statistiker — les quatre tuiles de role sont directement accessibles depuis la session maitre, aucune substitution n'a ete necessaire) : FUHRPARK > Fahrzeugliste (bouton de suppression present), FUHRPARK > Ereignisse, FUHRPARK > Fahrzeugpostfach, PLANUNG > Material-QR, UNTERKUNFT & FAHRTEN > Fahrgemeinschaft, STATISTIK > Kostenmodell, PROTOKOLL > Verlauf. Aucun ecran/bouton manquant. Aucun vehicule P-* n'a ete seme a ce passage (narration sur plusieurs jours, 50 min de mesureur pour cinq scenarios) : la panne reelle, l'evenement atelier a 1480,00 EUR, la suppression du vehicule avec sa boite de confirmation nommant la cible en clair et son emport (1 protocole, 2 documents, 1 demande), la cascade sans orphelin, la preuve d'immobilite de l'echelle P-LT-03 et le report chiffre de covoiturage n'ont pas ete rejoues au geste. Verdict rendu SANS_MESURE plutot que fabrique.",
+  "akte": [
+    { "akt": "master/Administrator navigue FUHRPARK > Fahrzeugliste", "bildschirm": "Fahrzeugliste", "knopf": "bouton « löschen »/« entfernen » — PRESENT", "gelesen": "ecran atteint, aucun vehicule P-* seme a ce passage", "verdikt": "ecran atteint ; suppression non rejouee" },
+    { "akt": "Fuhrpark navigue FUHRPARK > Ereignisse puis Fahrzeugpostfach", "bildschirm": "Ereignisse / Fahrzeugpostfach", "knopf": "n/a (lecture)", "gelesen": "navigation reussie sur les deux ecrans", "verdikt": "ecran atteint ; panne/evenement non saisis" },
+    { "akt": "Materialwirtschaft navigue PLANUNG > Material-QR", "bildschirm": "Material-QR (matverfolgung)", "knopf": "n/a (lecture)", "gelesen": "navigation reussie", "verdikt": "ecran atteint ; preuve d'immobilite de l'echelle non mesuree (rien seme)" },
+    { "akt": "Fahrgemeinschaft navigue UNTERKUNFT & FAHRTEN > Fahrgemeinschaft", "bildschirm": "Fahrgemeinschaft", "knopf": "n/a (lecture)", "gelesen": "navigation reussie ; motif « nicht aktuell/nicht optimiert » present dans le texte de l'ecran (mecanisme du module, pas une ligne d'equipage rejouee)", "verdikt": "ecran atteint ; equipage/report non rejoues" },
+    { "akt": "Statistiker navigue STATISTIK > Kostenmodell", "bildschirm": "Kostenmodell (statkosten)", "knopf": "n/a (lecture)", "gelesen": "navigation reussie", "verdikt": "ecran atteint ; poste de cout 1480,00 EUR non saisi" },
+    { "akt": "Administrator navigue PROTOKOLL > Verlauf", "bildschirm": "Verlauf", "knopf": "n/a", "gelesen": "navigation reussie ; aucune ligne fahrzeug_geloescht a lire (rien seme)", "verdikt": "ecran atteint" }
+  ],
+  "rot": [
+    { "was": "Boite de suppression nommant la cible en clair (« VW Crafter P-FZ-... ») et son emport (1 protocole, 2 documents, 1 demande)", "wo": "FUHRPARK > Fahrzeugliste, boite de confirmation", "erwartet": "cible nommee en clair + liste de l'emport", "gelesen": "non mesure (aucun vehicule seme)", "ecran_manquant": false },
+    { "was": "Cascade sans orphelin (protokolle/dokumente/fahrzeugAnfragen retires avec le vehicule)", "wo": "FUHRPARK > Übergabe-Protokolle, Fahrzeugpostfach", "erwartet": "0 ligne pour le vehicule dans les trois", "gelesen": "non rejoue", "ecran_manquant": false },
+    { "was": "Preuve d'immobilite : l'echelle P-LT-03 reste au nom du porteur apres la suppression du vehicule", "wo": "PLANUNG > Material-QR, ligne de l'unite", "erwartet": "avant = apres", "gelesen": "non mesure", "ecran_manquant": false }
+  ],
+  "sol": "Aucune ecriture serveur effectuee (reconnaissance d'ecran seule, aucun objet P-KETTE-S46 seme). Rien a rendre.",
+  "sonde": "scripts/v10/schirm/proben/s46-auto-leiter-voie5.schirm.mjs (+ _s46-50-logistik-gemeinsam.mjs)",
+  "joue_par": "voie5 (Sonnet, mesureur), 2026-09-04/05 nuit"
+}

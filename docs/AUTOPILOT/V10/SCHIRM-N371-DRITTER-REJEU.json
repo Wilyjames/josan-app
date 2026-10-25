@@ -1,0 +1,123 @@
+{
+  "joue_le": "2026-08-27T15:03:22.730Z",
+  "base": "https://josan-cockpit.de",
+  "mode": "PRODUKTION",
+  "sondes": [
+    {
+      "nom": "lohn-absenzen-kategorien",
+      "origine": "R01 · TEST 45 (UP, KRANK, URLAUB, FEIERTAG)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil V10 arrive connecté (aucun formulaire de connexion)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'onglet Nachweis (Lohn automatisch) se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-VOLLZEIT porte une ligne Krank en 2026-08 (semis du 27.08)"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-VOLLZEIT (Vollzeit) : Krank PAYÉ (standard n°64/104) — lu satz=15,00 €, summe=240,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-TEILZEIT80 porte une ligne Krank en 2026-08 (documentée même si non payée — n°104)"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-TEILZEIT80 (non-Vollzeit) : Krank NON PAYÉ (standard n°64/104) — lu satz=—, summe=—"
+        },
+        {
+          "ok": false,
+          "phrase": "P-R01-TEILZEIT80 : Urlaub PAYÉ malgré le contrat non-Vollzeit (standard écrit n°64/104 : Urlaub payé pour tous) — lu {\"existe\":true,\"stunden\":\"16\",\"satz\":\"—\",\"summe\":\"—\"}"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-GERING36 : UP (Schulung) PAYÉ, payé pour tous (n°104) — lu {\"existe\":true,\"stunden\":\"8\",\"satz\":\"18,00 €\",\"summe\":\"144,00 €\"}"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-VOLLZEIT (chantier, AUCUN Einsatz le 25.12) : AUCUNE ligne Feiertag — cas ② du n°152 (lu: {\"existe\":false})"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-BUERO (jour Büro validé ce mois) : Feiertag PAYÉ — cas ③ du n°152 (lu: {\"existe\":true,\"stunden\":\"8\",\"satz\":\"20,00 €\",\"summe\":\"160,00 €\"})"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-BUERO 2026-12 : Lohnkosten-Gesamt non nul (Büro-Tag + Feiertag) — lu 280,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "l'écran Lohn-Monat (module) se rend et retrouve P-R01-VOLLZEIT par la recherche"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-VOLLZEIT apparaît dans le Lohn-Monat"
+        },
+        {
+          "ok": true,
+          "phrase": "Wortlaut 63 : le Lohn-Monat porte AUSSI le chip « Abw. bez. » (les statuts remontent, pas seulement au Nachweis) — lu {\"existe\":true,\"abwBez\":\"ABW. BEZ. 240,00 €\",\"zeile\":\"p-r01-vollzeitABW. BEZ. 240,00 €\\t0\\t0:00\\t0,00 €\\t–\\t240,00 €\\t | \\t▾\"}"
+        }
+      ],
+      "mesures": {
+        "krank_vollzeit_2026_08": {
+          "existe": true,
+          "stunden": "16",
+          "satz": "15,00 €",
+          "summe": "240,00 €"
+        },
+        "krank_teilzeit80_2026_08": {
+          "existe": true,
+          "stunden": "8",
+          "satz": "—",
+          "summe": "—"
+        },
+        "urlaub_teilzeit80_2026_08": {
+          "existe": true,
+          "stunden": "16",
+          "satz": "—",
+          "summe": "—"
+        },
+        "up_gering36_2026_08": {
+          "existe": true,
+          "stunden": "8",
+          "satz": "18,00 €",
+          "summe": "144,00 €"
+        },
+        "feiertag_vollzeit_2026_12": {
+          "existe": false
+        },
+        "feiertag_buero_2026_12": {
+          "existe": true,
+          "stunden": "8",
+          "satz": "20,00 €",
+          "summe": "160,00 €"
+        },
+        "lohnkosten_gesamt_buero_2026_12": "280,00 €",
+        "lohnmonat_abw_bez_vollzeit": {
+          "existe": true,
+          "abwBez": "ABW. BEZ. 240,00 €",
+          "zeile": "p-r01-vollzeitABW. BEZ. 240,00 €\t0\t0:00\t0,00 €\t–\t240,00 €\t | \t▾"
+        }
+      },
+      "console_erreurs": []
+    }
+  ],
+  "verdict": "ROUGE",
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr/JosanV10/profil",
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-08-27T15:31:14.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  }
+}

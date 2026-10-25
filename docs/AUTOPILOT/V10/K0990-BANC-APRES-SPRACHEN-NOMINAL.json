@@ -1,0 +1,313 @@
+{
+  "sonde": "C:/Users/wilfr/josan-app/scripts/v10/schirm/proben/anmeldung-sprachen.schirm.mjs",
+  "nom": "anmeldung-sprachen",
+  "cpu": 1,
+  "reseau": "nominal",
+  "base": "https://josan-cockpit.de",
+  "tours": [
+    {
+      "tour": 1,
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le choix de langue offre 6 entrees (lu: 6)"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « Deutsch » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « Français » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « English » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « Türkçe » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « Polski » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « Română » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune cle brute du dictionnaire en allemand"
+        },
+        {
+          "ok": true,
+          "phrase": "passer au francais change le texte de l'ecran"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune cle brute en francais"
+        },
+        {
+          "ok": true,
+          "phrase": "passer au turc change le texte de l'ecran"
+        },
+        {
+          "ok": true,
+          "phrase": "le turc porte ses signes (hors le nom de la langue)"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune cle brute en turc"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune cle brute en roumain"
+        },
+        {
+          "ok": true,
+          "phrase": "le retour a l'allemand rend l'ecran de depart, caractere pour caractere"
+        },
+        {
+          "ok": true,
+          "phrase": "l'ecran a bien ete veille en continu depuis sa creation (echantillons: 16)"
+        },
+        {
+          "ok": true,
+          "phrase": "a AUCUN instant du voyage une cle brute du dictionnaire n'a paru a l'ecran (vue: jamais)"
+        }
+      ],
+      "mesures": {
+        "navigation_ms": 6270,
+        "navigation_plafond_franchi_ms": null,
+        "rendu_du_choix_ms": 4686,
+        "options_langue": [
+          "Deutsch",
+          "Français",
+          "English",
+          "Türkçe",
+          "Polski",
+          "Română"
+        ],
+        "longueurs": {
+          "de": 262,
+          "fr": 279,
+          "tr": 259,
+          "ro": 259
+        },
+        "veille_echantillons": 16,
+        "veille_langues_max": 6,
+        "veille_cle_brute_vue": null
+      },
+      "console_erreurs": [],
+      "duree_ms": 19642,
+      "sur": 17,
+      "ok": 17,
+      "fehl": []
+    },
+    {
+      "tour": 2,
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le choix de langue offre 6 entrees (lu: 6)"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « Deutsch » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « Français » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « English » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « Türkçe » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « Polski » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « Română » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune cle brute du dictionnaire en allemand"
+        },
+        {
+          "ok": true,
+          "phrase": "passer au francais change le texte de l'ecran"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune cle brute en francais"
+        },
+        {
+          "ok": true,
+          "phrase": "passer au turc change le texte de l'ecran"
+        },
+        {
+          "ok": true,
+          "phrase": "le turc porte ses signes (hors le nom de la langue)"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune cle brute en turc"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune cle brute en roumain"
+        },
+        {
+          "ok": true,
+          "phrase": "le retour a l'allemand rend l'ecran de depart, caractere pour caractere"
+        },
+        {
+          "ok": true,
+          "phrase": "l'ecran a bien ete veille en continu depuis sa creation (echantillons: 32)"
+        },
+        {
+          "ok": true,
+          "phrase": "a AUCUN instant du voyage une cle brute du dictionnaire n'a paru a l'ecran (vue: jamais)"
+        }
+      ],
+      "mesures": {
+        "navigation_ms": 25851,
+        "navigation_plafond_franchi_ms": null,
+        "rendu_du_choix_ms": 60380,
+        "options_langue": [
+          "Deutsch",
+          "Français",
+          "English",
+          "Türkçe",
+          "Polski",
+          "Română"
+        ],
+        "longueurs": {
+          "de": 262,
+          "fr": 279,
+          "tr": 259,
+          "ro": 259
+        },
+        "veille_echantillons": 32,
+        "veille_langues_max": 6,
+        "veille_cle_brute_vue": null
+      },
+      "console_erreurs": [],
+      "duree_ms": 93721,
+      "sur": 17,
+      "ok": 17,
+      "fehl": []
+    },
+    {
+      "tour": 3,
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le choix de langue offre 6 entrees (lu: 6)"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « Deutsch » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « Français » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « English » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « Türkçe » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « Polski » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue « Română » est offerte, avec ses signes"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune cle brute du dictionnaire en allemand"
+        },
+        {
+          "ok": true,
+          "phrase": "passer au francais change le texte de l'ecran"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune cle brute en francais"
+        },
+        {
+          "ok": true,
+          "phrase": "passer au turc change le texte de l'ecran"
+        },
+        {
+          "ok": true,
+          "phrase": "le turc porte ses signes (hors le nom de la langue)"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune cle brute en turc"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune cle brute en roumain"
+        },
+        {
+          "ok": true,
+          "phrase": "le retour a l'allemand rend l'ecran de depart, caractere pour caractere"
+        },
+        {
+          "ok": true,
+          "phrase": "l'ecran a bien ete veille en continu depuis sa creation (echantillons: 11)"
+        },
+        {
+          "ok": true,
+          "phrase": "a AUCUN instant du voyage une cle brute du dictionnaire n'a paru a l'ecran (vue: jamais)"
+        }
+      ],
+      "mesures": {
+        "navigation_ms": 5381,
+        "navigation_plafond_franchi_ms": null,
+        "rendu_du_choix_ms": 3635,
+        "options_langue": [
+          "Deutsch",
+          "Français",
+          "English",
+          "Türkçe",
+          "Polski",
+          "Română"
+        ],
+        "longueurs": {
+          "de": 262,
+          "fr": 279,
+          "tr": 259,
+          "ro": 259
+        },
+        "veille_echantillons": 11,
+        "veille_langues_max": 6,
+        "veille_cle_brute_vue": null
+      },
+      "console_erreurs": [],
+      "duree_ms": 9381,
+      "sur": 17,
+      "ok": 17,
+      "fehl": []
+    }
+  ],
+  "tours_rouges": 0
+}

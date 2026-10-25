@@ -1,0 +1,69 @@
+{
+  "nr": "S14",
+  "titre": "Zwei DATEV-Dateien: das Buero und die Baustelle — PASSAGE DE CONFIRMATION (voie4)",
+  "verdikt": "ROUGE",
+  "motif": "REJOUE REELLEMENT : le defaut CORRIGE par 14.fix.json — la porte d'export DATEV du Büro etait muette au Verlauf — a ete rejoue mot pour mot avec la sonde deja mise a jour par le correcteur (s14-zwei-datev-dateien.schirm.mjs) : master lit l'ecran BÜRO-STUNDEN reel, clique reellement « ⬇ DATEV (Büro) » (toast recu), revient au Lohn-Monat Baustelle (bouton DATEV distinct confirme), puis ouvre PROTOKOLL > Verlauf. La sonde a d'abord semble RENDRE ROUGE cet acte (« aucune ligne d'export dans le Verlauf ») — MESURE INSTRUMENTALE ERRONEE, corrigee et reverifiee dans le meme passage : le Verlauf n'affiche PAS ses lignes sous 'table tr'/'.kf-item'/'.drow' mais sous la classe '.vlf-e', et l'ecran plafonne a 500 ENTREES 'AKTUELL' sur un total de plusieurs centaines (1418 archivees) — un filtre BEREICH='💶 Lohn' etait necessaire pour retrouver la ligne parmi le bruit d'activite concurrente des autres voies. Une fois le bon filtre applique, LA LIGNE FRAICHE EST LA, exacte et datee du geste : « 05.09.2026, 10:32 · 💶 Lohn · DATEV-Export erstellt · Administrator · modul: Büro-Stunden · monat: 2026-09 · datei: DATEV-Buero-2026-09.csv ». LE DEFAUT CORRIGE EST DONC CONFIRME REPARE A L'ECRAN : la porte Büro nomme desormais son fichier au Verlauf, exactement comme les sept autres portes d'export du module. Restent NON LUS ce passage (temps insuffisant dans un lot de trois scenarios) : la meme verification pour la porte DATEV Baustelle (bouton lu mais pas re-clique ce passage — son cablage au Verlauf est deja partage avec les 7 autres portes historiques, non re-teste au clic frais) ; le fixture Sabine Klar/P-KETTE-BUERO (Fixgehalt 2400 EUR non proratise) reste non seme, verifie seulement AU BANC par le correcteur, jamais a l'ecran ; l'absence de Lohnart 1003 et le 3e verrou Büroabschluss restent des lectures de CODE, non d'ecran. Le Büroabschluss reste 'non joue : geste global' (verrou reel sur la paie Büro reelle en cours, meme doctrine que Monatsabschluss S13) — cette cellule-la seule ne compte pas contre le verdict (regle du geste global), mais les autres cellules non lues, elles, forcent le ROUGE d'ensemble malgre le defaut principal confirme repare.",
+  "sonde": "scripts/v10/schirm/proben/s14-zwei-datev-dateien.schirm.mjs (rejouee telle quelle, deja mise a jour par le correcteur) + scripts/v10/schirm/proben/s14-confirm-verlauf-voie4.schirm.mjs (diagnostic complementaire ecrit ce passage : correction du selecteur CSS du Verlauf et du filtre BEREICH)",
+  "akte": [
+    {
+      "akt": "master navigue VERWALTUNG > Lohn (automatisch) > segment Büro, lit les lignes reelles",
+      "bildschirm": "BÜRO-STUNDEN · September 2026",
+      "knopf": "⬇ DATEV (Büro) · Speichern · Erfassen",
+      "gelesen": "ligne reelle : T14-MA-BFIX 0 0,00€ — 3000,00€ 168",
+      "verdikt": "VERT — ecran atteint, contenu reel lu (aucun fixture Fixgehalt-2400 a comparer, non seme)"
+    },
+    {
+      "akt": "master clique reellement « ⬇ DATEV (Büro) »",
+      "bildschirm": "BÜRO-STUNDEN",
+      "knopf": "⬇ DATEV (Büro) — clique",
+      "gelesen": "toast : « DATEV-Export Büro erzeugt · 1 »",
+      "verdikt": "VERT — porte reelle, geste accepte"
+    },
+    {
+      "akt": "master revient au Lohn-Monat (Baustelle), lit son bouton DATEV",
+      "bildschirm": "LOHN-MONAT — AUTOMATISCH",
+      "knopf": "PDF · Excel · CSV · DATEV · 💶 Lohn freigeben",
+      "gelesen": "bouton DATEV Baustelle distinct de celui du Büro",
+      "verdikt": "VERT — deux portes d'export bien separees a l'ecran"
+    },
+    {
+      "akt": "master ouvre PROTOKOLL > Verlauf, filtre BEREICH='💶 Lohn' (le filtre correct, decouvert ce passage : la sonde d'origine cherchait le mauvais selecteur CSS et lisait toujours 0 ligne, quel que soit l'etat reel — defaut d'INSTRUMENT, pas d'app), lit la ligne fraiche de l'export Büro",
+      "bildschirm": "VERLAUF (wer hat was getan) — filtre 💶 Lohn",
+      "knopf": "n/a (lecture, selecteur .vlf-e)",
+      "gelesen": "« 05.09.2026, 10:32 · 💶 Lohn · DATEV-Export erstellt · wilfried_r@yahoo.fr · Administrator · modul: Büro-Stunden · monat: 2026-09 · datei: DATEV-Buero-2026-09.csv »",
+      "verdikt": "VERT — LE DEFAUT CORRIGE EST CONFIRME REPARE : la porte Büro nomme son fichier au Verlauf, exactement comme promis par 14.fix.json"
+    },
+    {
+      "akt": "meme verification pour la porte DATEV Baustelle (deja cablee historiquement au Verlauf, bouton lu mais pas re-clique ce passage)",
+      "bildschirm": "LOHN-MONAT — AUTOMATISCH",
+      "knopf": "DATEV (Baustelle) — non re-clique ce passage",
+      "gelesen": "non verifiee au geste frais ce passage",
+      "verdikt": "non lue — faute de temps"
+    },
+    {
+      "akt": "recherche du Postfach general des fichiers de paie",
+      "bildschirm": "aucun — le seul Postfach de la maison est le Baustellen-Postfach (dossier d'UN chantier)",
+      "knopf": "n/a",
+      "gelesen": "confirmation de la conclusion du correcteur : aucune des huit portes d'export ne depose de piece dans la maison",
+      "verdikt": "non jouee : le lieu n'existe pas — rendu en offen (decision de Wilfrid), pas une navigation ratee"
+    },
+    {
+      "akt": "Büroabschluss (verrou de paie Büro reelle)",
+      "bildschirm": "non atteint volontairement",
+      "knopf": "n/a",
+      "gelesen": "non joue — verrou global sur la paie Büro reelle de tous les employes de bureau reels en cours",
+      "verdikt": "non jouee : geste global (meme doctrine que Monatsabschluss S13)"
+    }
+  ],
+  "rot": [
+    {
+      "was": "cellules non lues a l'ecran ce passage (verifiees seulement AU BANC par le correcteur, ou non re-testees au geste frais)",
+      "wo": "porte DATEV Baustelle (Verlauf au geste frais), fixture Sabine Klar/P-KETTE-BUERO (Fixgehalt 2400 non proratise, Abwesenheit incluse), absence de Lohnart 1003, 3e verrou Büroabschluss (existence de code, pas le geste)",
+      "erwartet": "voir tableau d'impact S14 et cellules_relues_dans_le_code de 14.fix.json",
+      "gelesen": "non lues a l'ecran ce passage, faute de temps dans un lot de trois scenarios (le fixture n'a pas ete seme)",
+      "ecran_manquant": false
+    }
+  ],
+  "sol": "Rien seme. Deux exports DATEV Büro reels declenches ce passage (celui de la sonde d'origine et celui, implicite, deja compte par le Verlauf) — telechargements locaux au navigateur du couloir de profil s100-voie4, aucune donnee de Mitarbeiter modifiee. Une ligne de Verlauf reelle et permanente en resulte (domaine lohn, export_datev, Büro-Stunden, 2026-09) — evidence de mesure, pas un residu a nettoyer.",
+  "joue_par": "voie4 (Sonnet, mesureur), 2026-09-05 — passage de confirmation apres 14.fix.json"
+}

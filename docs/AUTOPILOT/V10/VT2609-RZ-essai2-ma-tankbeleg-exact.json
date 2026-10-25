@@ -1,0 +1,45 @@
+{
+  "joue_le": "2026-09-10T20:38:03.062Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-ma-tankbeleg",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m09",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-24T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-ma-tankbeleg",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter connectée à l'écran"
+        },
+        {
+          "ok": true,
+          "phrase": "essai2|m09|0 · M09 depose le Tankbeleg de lAnfrage nr 5 : 350 EUR (exact) : PASS"
+        }
+      ],
+      "mesures": {
+        "geste:essai2|m09|0:carte": {
+          "idx": 0,
+          "total": 1,
+          "texte": "🛠 VT2609-B02 Mannheim KABUL EDİLDİ 🧾 YAKIT MAKBUZU EKSİK 06:00 Perşembe 24.09.26 · 06:00-18:16 ● Bahnhofstraße 1, 68161 Mannheim ◉ Bahnhofstraße 1, 68161 Mannheim ≈ 0 km ⇄ Öneri: 0,00 € ✓ Onaylandı: 350,00 € Gönderildi: 350,00 € 🧾 Yakıt makbuzu eksik — lütfen foto + tutar gönder 📷 Makbuz veya PDF ekle BU TANK HANGİ ŞANTİYE(LER) İÇİN DOLDURULDU? VT2609-B02 Mannheim GÜZERGÂH / NOT KİLOMETRE OKUM"
+        },
+        "geste:essai2|m09|0:carte_apres": {
+          "apres": "🛠 VT2609-B02 Mannheim FİŞ ALINDI 06:00 Perşembe 24.09.26 · 06:00-18:16 ● Bahnhofstraße 1, 68161 Mannheim ◉ Bahnhofstraße 1, 68161 Mannheim ≈ 0 km ⇄ Öneri: 0,00 € ✓ Onaylandı: 350,00 € Gönderildi: 350,00 € 💬 Yakıt alındı mesajları (0) ▾ 🧾 Fiş: 350,00 €📎 1➕ Belgeyi sonradan ekle",
+          "formulaireParti": true
+        },
+        "geste:essai2|m09|0": {
+          "statut": "PASS",
+          "lu": {
+            "carte": "🛠 VT2609-B02 Mannheim FİŞ ALINDI 06:00 Perşembe 24.09.26 · 06:00-18:16 ● Bahnhofstraße 1, 68161 Mannheim ◉ Bahnhofstraße 1, 68161 Mannheim ≈ 0 km ⇄ Öneri: 0,00 € ✓ Onaylandı: 350,00 € Gönderildi: 350,00 € 💬 Yakıt alındı mesajları (0) ▾ 🧾 Fiş: 350,00 €📎 1➕ Belgeyi sonradan ekle",
+            "beleg": "350,00 €",
+            "identifiant_ecran": "Mitarbeiter=M09 Mehmet Yıldız · Baustelle=VT2609-B02 Mannheim"
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

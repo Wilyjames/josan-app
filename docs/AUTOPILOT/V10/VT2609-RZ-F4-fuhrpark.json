@@ -1,0 +1,250 @@
+{
+  "joue_le": "2026-09-11T15:59:22.312Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-fp-frei",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-fuhrpark",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-29T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-fp-frei",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Fuhrpark connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-29|fuhrpark|2 · Panne B06 (Sprinter Nürnberg) : Ereignis, Kosten schätzen, Werkstatt,  : BLOCKED — l'écran n'offre pas : la carte de la Panne ; le bouton « 💶 Kosten schätzen » ; le bouton « ➡ Rechnung an die Leitung senden » — le cycle de la panne (gemeldet → geschaetzt → an_leitung) ne se rend que sur un Ereignis portant un « panneStatus », et seule la porte du Mitarbeiter (panneMelden) en pose un ; l'Ereignis saisi par le Fuhrpark (ereignisSpeichern) n'en a aucun"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-01|fuhrpark|11 · TÜV du Kombi Saarbrücken expiré : Kraftstoff refuse (nr 29) ; Fahrzeug : BLOCKED — l'écran du Fuhrpark n'offre pas : l'écran Kraftstoff (hors du menu du profil fuhrpark : le refus nr 29 se lit sous le profil kraftstoff) ; une « Fahrzeug-Anfrage » ouverte à traiter (aucune n'a été posée : ce geste appartient au Mitarbeiter, App.jsx « 🙋 Fahrzeug anfragen »)"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-05|fuhrpark|0 · Ereignis tuev · KL-VT 2607 Kombi Kaiserslautern · TÜV-Nachuntersuchung : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-05|fuhrpark|2 · TÜV-Nachuntersuchung du Kombi Kaiserslautern ; Effizienz Fahrzeug ; Üb : PASS"
+        }
+      ],
+      "mesures": {
+        "uhr:2026-09-29|fuhrpark|2": "2026-09-29T04:00:03.592Z",
+        "navi_wahl_fuhrpark_ereignisse": {
+          "wo": "gruppe",
+          "imGruppe": 11,
+          "imMenu": 23
+        },
+        "navi_wahl_fuhrpark_fahrzeugliste": {
+          "wo": "gruppe",
+          "imGruppe": 11,
+          "imMenu": 23
+        },
+        "geste:2026-09-29|fuhrpark|2": {
+          "statut": "BLOCKED",
+          "lu": {
+            "uhr": "2026-09-29T04:00:03.593Z",
+            "ereignisse": {
+              "n": 0,
+              "kosten_gesamt": "0,00 €",
+              "karten": []
+            },
+            "karte_panne": null,
+            "zyklus": null,
+            "kosten_schaetzen_angeboten": false,
+            "rechnung_an_leitung_angeboten": false,
+            "fahrzeug_vorher": "🚐 N-VT 2606 · Sprinter Nürnberg VERFÜGBAR TÜV 28.02.27 ⛽ 10,5 l/100 km 👤 M14 Stefan Huber · seit 23.09.26 ✎ Bearbeiten 🗑 Löschen",
+            "form_status": {
+              "ok": true
+            },
+            "form_notiz": {
+              "ok": true
+            },
+            "toast": [],
+            "fahrzeug_nachher": "🚐 N-VT 2606 · Sprinter Nürnberg WERKSTATT TÜV 28.02.27 ⛽ 10,5 l/100 km 👤 M14 Stefan Huber · seit 23.09.26 📝 Getriebeschaden — Werkstatt Nürnberg, Reparatur 2200 € (VT2609) ✎ Bearbeiten 🗑 Löschen",
+            "werkstatt_gelesen": true,
+            "glocke": {
+              "cloche": true,
+              "panneau": true,
+              "texte": "Benachrichtigungen Alle als gelesen markieren ↩ Alle-gelesen zurücknehmen 🧹 Erledigte aufräumen ✕ Heute Woche Monat Alle ➜ ALS NÄCHSTES 4× TÜV läuft JETZT ab kritisch deklariert ZU ERLEDIGEN 4 TÜV läuft JETZT ab SB-VT 2604 · Kombi Saarbrücken — TÜV läuft in weniger als 1 Woche ab (2026-10-01). Jetzt ✓ Zur Kenntnis genommen Öffnen ⏰ Erinnerung ⏰ 24 h TÜV läuft JETZT ab KL-VT 2607 · Kombi Kaiserslautern — TÜV läuft in weniger als 1 Woche ab (2026-10-05). Jetzt ✓ Zur Kenntnis genommen Öffnen ⏰ Erinnerung ⏰ 24 h TÜV-Termin planen SB-VT 2604 · Kombi Saarbrücken — TÜV läuft in weniger als 1 Monat ab (2026-10-01). Jetzt Öffnen ⏰ Erinnerung ⏰ 24 h TÜV-Termin planen KL-VT 2607 · Kombi Kaiserslautern — TÜV läuft in weniger als 1 Monat ab (2026-10-05). Jetzt Öffnen ⏰ Erinnerung ⏰ 24 h INFOS Fahrgemeinschaft bestätigt VT2609-B05 Darmstadt am 2026-10-07 · Abfahrt 07:42 · Treffpunkt: Sammelplatz VT2609 Darmstadt · Fahrzeug DA-VT 2605 · Fahrzeug DA-VT 2605 Jetzt Öffnen ⏰ Erinnerung ⏰ 24 h Fahrgemeinschaft bestätigt VT2609-B03 Karlsruhe am 2026-10-07 · Abfahrt 07:42 · Treffpunkt: Sammelplatz VT2609 Karlsruhe · Fahrzeug KA-VT 2603 · Fahrzeug KA-VT 2603 Jetzt Öffnen ⏰ Erinnerung ⏰ 24 h Fahrgemeinschaft bestätigt VT2609-B02 Mannheim am 2026-10-07 · Abfahrt 07:41 · Treffpunkt: Sammelplatz VT2609 Mannheim · Fahrzeug MA-VT 2602 · Fahrzeug MA-VT 2602 Jetzt Öffnen ⏰ Erinnerung ⏰ 24 h Fahrgemeinschaft bestätigt VT2609-B01 Frankfurt am 2026-10-07 · Abfahrt 07:42 · Treffpunkt: Sammelplatz VT2609 Frankfurt · Fahrzeug F-VT 2601 · Fahrzeug F-VT 2601 Jetzt Öffnen ⏰ Erinnerung ⏰ 24 h Fahrgemeinschaft bestätigt VT2609-B05 Darmstadt am 2026-10-04 · Abfahrt 06:00 · Treffpunkt: Sammelplatz VT2609 Darmstadt · Fahrzeug DA-VT 2605 · Fahrzeug DA-VT 2605 Jetzt Öffnen ⏰ Erinnerung ⏰ 24 h Fahrgemeinschaft bestätigt VT2609-B03 Karlsruhe am 2026-10-04 · Abfahrt 05:42 · Treffpunkt: Sammelplatz VT2609 Karlsruhe · Fahrzeug KA-VT 2603 · Fahrzeug KA-VT 2603 Jetzt Öffnen ⏰ Erinnerung ⏰ 24 h Fahrgemeinschaft bestätigt VT2609-B02 Mannheim am 2026-10-04 · Abfahrt 05:41 · Treffpunkt: Sammelplatz VT2609 Mannheim · Fahrzeug MA-VT 2602 · Fahrzeug MA-VT 2602 Jetzt Öffnen ⏰ Erinnerung ⏰ 24 h Fahrgemeinschaft bestätigt V"
+            },
+            "glocke_rechnung": false
+          },
+          "grund": "l'écran n'offre pas : la carte de la Panne ; le bouton « 💶 Kosten schätzen » ; le bouton « ➡ Rechnung an die Leitung senden » — le cycle de la panne (gemeldet → geschaetzt → an_leitung) ne se rend que sur un Ereignis portant un « panneStatus », et seule la porte du Mitarbeiter (panneMelden) en pose un ; l'Ereignis saisi par le Fuhrpark (ereignisSpeichern) n'en a aucun"
+        },
+        "uhr:2026-10-01|fuhrpark|11": "2026-10-01T04:00:03.718Z",
+        "navi_wahl_fuhrpark_t_v_wartung": {
+          "wo": "gruppe",
+          "imGruppe": 11,
+          "imMenu": 23
+        },
+        "navi_wahl_fuhrpark_bergabe_protokolle": {
+          "wo": "gruppe",
+          "imGruppe": 11,
+          "imMenu": 23
+        },
+        "geste:2026-10-01|fuhrpark|11": {
+          "statut": "BLOCKED",
+          "lu": {
+            "uhr": "2026-10-01T04:00:03.771Z",
+            "menue": [
+              "Monat & Statistik",
+              "Wochenplan",
+              "Wochen-Übersicht",
+              "Wochenbilanz",
+              "Baustellen-Postfach",
+              "Datencenter",
+              "Mitteilungen",
+              "Meine Aufgaben",
+              "Fahrgemeinschaft",
+              "Fahrzeugliste",
+              "Auto ↔ Mitarbeiter",
+              "Übergabe-Protokolle",
+              "Fahrzeugpostfach",
+              "Führerscheine",
+              "ADAC",
+              "TÜV & Wartung",
+              "Ereignisse",
+              "Fahrten je Fahrzeug",
+              "Versicherung",
+              "Kfz-Kosten",
+              "Dokumentation",
+              "Mein Konto",
+              "Showroom"
+            ],
+            "tuev_ecran": "⏰ TÜV FÄLLIG / DEMNÄCHST (2) Erinnerung J-60 / J-30: orange ≤ 60 Tage · rot ≤ 30 Tage oder abgelaufen. 🚗 SB-VT 2604 · Kombi Saarbrücken TÜV IN 0 TAGEN 📅 01.10.26 🚗 KL-VT 2607 · Kombi Kaiserslautern TÜV IN 4 TAGEN 📅 05.10.26 📋 ALLE TÜV-TERMINE (8) FAHRZEUG STATUS TÜV BIS ERINNERUNG 🚗 SB-VT 2604 · Kombi Saarbrücken VERFÜGBAR 01.10.26 0 TAGE 🚗 KL-VT 2607 · Kombi Kaiserslautern VERFÜGBAR 05.10.26 4 TAGE 🚗 KA-VT 2603 · Pritsche Karlsruhe VERFÜGBAR 31.12.26 ✓ IN ORDNUNG 🚐 N-VT 2606 · Sprinter Nürnberg WERKSTATT 28.02.27 ✓ IN ORDNUNG 🚗 MA-VT 2602 · Kombi Mannheim VERFÜGBAR 31.03.27 ✓ IN ORDNUNG 🚐 F-VT 2601 · Transporter Frankfurt VERFÜGBAR 31.05.27 ✓ IN ORDNUNG 🚗 AB-VT 2608 · Pritsche Aschaffenburg VERFÜGBAR 30.06.27 ✓ IN ORDNUNG 🚐 DA-VT 2605 · Transporter Darmstadt VERFÜGBAR 31.08.27 ✓ IN ORDNUNG 🔧 WARTUNGEN & TÜV-EREIGNISSE (0) Noch keine Wartungs-/TÜV-Ereignisse erfasst — im Menü „Ereignisse“ hinzufügen.",
+            "tuev_sb": "SB-VT 2604 · Kombi Saarbrücken TÜV IN 0 TAGEN ",
+            "fahrzeug_sb": "🚗 SB-VT 2604 · Kombi Saarbrücken VERFÜGBAR TÜV 01.10.26 · 0 TAGE ⛽ 6,5 l/100 km 👤 M13 Piotr Zieliński · seit 23.09.26 ✎ Bearbeiten 🗑 Löschen",
+            "kraftstoff_im_menue": false,
+            "anfragen_abschnitt": null,
+            "anfragen_offen": false
+          },
+          "grund": "l'écran du Fuhrpark n'offre pas : l'écran Kraftstoff (hors du menu du profil fuhrpark : le refus nr 29 se lit sous le profil kraftstoff) ; une « Fahrzeug-Anfrage » ouverte à traiter (aucune n'a été posée : ce geste appartient au Mitarbeiter, App.jsx « 🙋 Fahrzeug anfragen »)"
+        },
+        "uhr:2026-10-05|fuhrpark|0": "2026-10-05T04:00:05.397Z",
+        "geste:2026-10-05|fuhrpark|0": {
+          "statut": "PASS",
+          "lu": {
+            "uhr": "2026-10-05T04:00:05.655Z",
+            "vorher": {
+              "n": 0,
+              "kosten_gesamt": "0,00 €",
+              "karten": []
+            },
+            "formulaire": {
+              "ok": true
+            },
+            "toast": [
+              "✓ Ereignis gespeichert"
+            ],
+            "nachher": {
+              "n": 1,
+              "kosten_gesamt": "0,00 €",
+              "karten": [
+                "📋 TÜV / HU · KL-VT 2607 · Kombi Kaiserslautern 📅 05.10.26 ✎ 🗑 TÜV-Nachuntersuchung"
+              ]
+            },
+            "karte": "📋 TÜV / HU · KL-VT 2607 · Kombi Kaiserslautern 📅 05.10.26 ✎ 🗑 TÜV-Nachuntersuchung"
+          },
+          "grund": ""
+        },
+        "uhr:2026-10-05|fuhrpark|2": "2026-10-05T04:00:03.679Z",
+        "navi_wahl_fuhrpark_fahrten_je_fahrzeug": {
+          "wo": "gruppe",
+          "imGruppe": 11,
+          "imMenu": 23
+        },
+        "geste:2026-10-05|fuhrpark|2": {
+          "statut": "PASS",
+          "lu": {
+            "uhr": "2026-10-05T04:00:03.680Z",
+            "karte_vorher": "🚗 KL-VT 2607 · Kombi Kaiserslautern VERFÜGBAR TÜV 05.10.26 · 0 TAGE ⛽ 6,9 l/100 km 👤 M05 Lukas Brandt · seit 23.09.26 ✎ Bearbeiten 🗑 Löschen",
+            "tuev_gesetzt": {
+              "ok": true
+            },
+            "toast_tuev": [
+              "✓ Fahrzeug gespeichert"
+            ],
+            "karte_nachher": "🚗 KL-VT 2607 · Kombi Kaiserslautern VERFÜGBAR TÜV 05.10.28 ⛽ 6,9 l/100 km 👤 M05 Lukas Brandt · seit 23.09.26 📝 TÜV-Nachuntersuchung bestanden am 05.10.2026 (VT2609) ✎ Bearbeiten 🗑 Löschen",
+            "tuev_gelesen": true,
+            "effizienz": "WAS DER FUHRPARK UNNÖTIG KOSTET (8) Vorschläge aus den eigenen Zahlen des Fuhrparks — entschieden wird hier, nicht automatisch. N-VT 2606 N-VT 2606: 2300,00 €/Monat ohne gefahrene Kilometer → stilllegen, abgeben oder umsetzen 2300,00 €/MONAT KA-VT 2603 KA-VT 2603: 420,00 €/Monat ohne gefahrene Kilometer → stilllegen, abgeben oder umsetzen 420,00 €/MONAT DA-VT 2605 DA-VT 2605: 400,00 €/Monat ohne gefahrene Kilometer → stilllegen, abgeben oder umsetzen 400,00 €/MONAT F-VT 2601 F-VT 2601: 400,00 €/Monat ohne gefahrene Kilometer → stilllegen, abgeben oder umsetzen 400,00 €/MONAT KL-VT 2607 KL-VT 2607: 360,00 €/Monat ohne gefahrene Kilometer → stilllegen, abgeben oder umsetzen 360,00 €/MONAT AB-VT 2608 AB-VT 2608: 260,00 €/Monat ohne gefahrene Kilometer → stilllegen, abgeben oder umsetzen 260,00 €/MONAT MA-VT 2602 MA-VT 2602: 100,00 €/Monat ohne gefahrene Kilometer → stilllegen, abgeben oder umsetzen 100,00 €/MONAT SB-VT 2",
+            "effizienz_kl": "KL-VT 2607 KL-VT 2607: 360,00 €/Monat ohne gefahrene Kilometer → stilllegen, abgeben oder umsetzen 360,00 €/MONAT AB-VT 2608 AB-VT 2608: 260,00 €/Monat ohne gefahrene Kil",
+            "fahrten_kl": "KL-VT 2607 · Kombi Kaiserslautern (0) Keine Fahrten in diesem Zeitraum. 🚗 MA-VT 2602 · Kombi Mannheim (0) Keine Fahrten in diesem Zeitraum. 🚐 N-VT 2606 · Sprinter Nürnberg (0) Keine Fahrten in diesem Zeitraum. 🚗 SB-VT 2604 · Kombi Saarbrücken (0) Keine Fahrten in diesem Zeitraum.",
+            "protokolle_vorher": [],
+            "rueckgabe": {
+              "art": "rueckgabe",
+              "umschalten": true,
+              "sperren": [],
+              "ma": {
+                "ok": true
+              },
+              "km": {
+                "ok": true
+              },
+              "tank": {
+                "ok": true
+              },
+              "zustand": {
+                "ok": true
+              },
+              "signatur": {
+                "ok": true,
+                "etat": "✓ unterschrieben Löschen"
+              },
+              "knopf": {
+                "da": true,
+                "text": "✓ Rückgabe verbindlich unterschreiben"
+              },
+              "fehler": null,
+              "offen": true
+            },
+            "protokolle_nach_rueckgabe": "ÜBERGABE / RÜCKGABE JE FAHRZEUG (8) Übergabe und Rückgabe finden im Betrieb statt: Protokoll in der App, Unterschrift auf dem Telefon — oder das PAPIER-Protokoll hier hochladen. Der QR am Fahrzeug erlaubt die Übernahme, wenn der Manager nicht da ist. 🚗 AB-VT 2608 · Pritsche Aschaffenburg 👤 M07 KAMIL NOWAK 📝 Protokoll unterschreiben 📥 Papier-Protokoll hochladen 🖨 Fahrzeug-QR 🚗 DA-VT 2605 · Transporter Darmstadt 👤 M01 JONAS WEBER 📝 Protokoll unterschreiben 📥 Papier-Protokoll hochladen 🖨 Fahrzeug-QR 🚗 F-VT 2601 · Tran",
+            "uebernahme": {
+              "art": "uebernahme",
+              "umschalten": true,
+              "sperren": [],
+              "ma": {
+                "ok": true
+              },
+              "km": {
+                "ok": true
+              },
+              "tank": {
+                "ok": true
+              },
+              "zustand": {
+                "ok": true
+              },
+              "bedingungen": {
+                "ok": true
+              },
+              "check1": 2,
+              "signatur": {
+                "ok": true,
+                "etat": "✓ unterschrieben Löschen"
+              },
+              "knopf": {
+                "da": true,
+                "text": "✓ Übernahme verbindlich unterschreiben"
+              },
+              "fehler": null,
+              "offen": true
+            },
+            "protokolle_schluss": "KL-VT 2607 · Kombi Kaiserslautern 👤 M05 LUKAS BRANDT 📝 Protokoll unterschreiben 📥 Papier-Protokoll hochladen 🖨 Fahrzeug-QR 🚗 MA-VT 2602 · Kombi Mannheim 👤 M09 MEHMET YILDIZ 📝 Protokoll unterschreiben 📥 Papier-Protokoll hochladen 🖨 Fahrzeug-QR 🚗 N-VT 2606 · Spr",
+            "protokoll_tabelle": [
+              "05.10.26 KL-VT 2607 ↩ Rückgabe M05 Lukas Brandt 84200 voll Betrieb ✍ Unterschrift↩ Widerrufen",
+              "05.10.26 KL-VT 2607 ➡ Übernahme M05 Lukas Brandt 84210 voll Betrieb ✔ Schäden/Strafen übernommen ✍ Unterschrift↩ Widerrufen"
+            ],
+            "zeile_rueckgabe": "05.10.26 KL-VT 2607 ↩ Rückgabe M05 Lukas Brandt 84200 voll Betrieb ✍ Unterschrift↩ Widerrufen",
+            "zeile_uebernahme": "05.10.26 KL-VT 2607 ➡ Übernahme M05 Lukas Brandt 84210 voll Betrieb ✔ Schäden/Strafen übernommen ✍ Unterschrift↩ Widerrufen"
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "entscheidungRepository.vorschlagen": { "etat": "ecrit" },
+  "faelleRepository.antworten": { "etat": "ecrit" },
+  "lnAnfrageRepository.anfordern": { "etat": "ecrit" },
+  "aktenRepository.konsolidieren": { "etat": "ecrit" },
+  "entscheidungRepository.korrigieren": {
+    "etat": "non", "cause": "ii",
+    "note": "eingabe.id = « {id de la proposition posée par vorschlagen} » — id de remplacement ; felder.massnahme est le texte CORRIGÉ (nouveau), pas l'original à chercher sur l'écran, et aucun autre champ lisible (ni baustelle ni problem) ne figure dans l'eingabe pour retrouver la bonne carte du centre de décisions."
+  },
+  "lnAnfrageRepository.erledigen": {
+    "etat": "non", "cause": "i",
+    "note": "hooks.js:691/733 : SEUL appelant, avec grund TOUJOURS littéral (\"aus_datencenter\" ou \"hochgeladen\") — jamais saisi. eingabe={key,grund:\"hochgeladen\"} correspond au chemin lnSelbstHochladen (dépôt d'un fichier par le Mitarbeiter/Sakra lui-même) : exige un vrai dépôt (pas de champ baustelle/tag séparé pour cibler l'écran, contrairement à lnAnfrageRepository.anfordern du même module) ET le pas DSL `lade` jamais utilisé dans ce catalogue (même réserve que lnRepository.einreichen, W35) — double obstacle, décliné."
+  },
+  "datencenterRepository.einstellungenSpeichern": {
+    "etat": "non", "cause": "i",
+    "note": "Deux appelants réels trouvés (hooks.js:178-179 : sortSetzen/kategorienSetzen) mais AUCUN ne correspond à la forme mesurée : eingabe.patch={dokumente:{\"md:<id du premier Dokument de m06>\":{...}}} — la clé de l'objet patch.dokumente EST ELLE-MÊME un id de remplacement. Le DSL ne sait construire une clé d'objet dynamique dans aucun pas (fuelle/waehle posent des VALEURS, jamais un nom de propriété) — obstacle structurel, pas seulement un id manquant."
+  },
+  "datencenterRepository.unterlageAnfordern": {
+    "etat": "non", "cause": "iv",
+    "note": "Appelant réel trouvé (DatencenterView.jsx:653, bouton 🔍 « Prüfen » sur la ligne d'un document, data-testid=\"pruefen-\"+d.id) : le tableau affiche d.name (\"Führerschein\") en clair, MAIS ce nom de catégorie de document est probablement partagé par DE NOMBREUX employés (chaque Mitarbeiter a son propre permis) — eingabe ne porte que herkunft.id=\"m06\" (id interne du Mitarbeiter), jamais son nom affiché, pour désambiguïser laquelle des lignes \"Führerschein\" cibler."
+  },
+  "aktenRepository.setzen": {
+    "etat": "non", "cause": "v",
+    "note": "Alias vérifié : AUCUN appelant nulle part dans src/ hors sa propre définition — confirme le schirmHint « aucun appelant dans l'app hors tests (le registre s'ouvre par konsolidieren) »."
+  },
+  "faelleRepository.entfernenWo": {
+    "etat": "non", "cause": "i",
+    "note": "SEUL appelant réel : SaatPanel.jsx:296, un outil d'ADMINISTRATION qui purge les Fälle issus du semis de test (akteur=\"saat-panel\", pas un rôle humain). eingabe.pruefer est littéralement la DESCRIPTION d'une fonction de filtre (\"fonction : la clé du fil contient l'identifiant du semis\"), pas une valeur saisissable — le DSL ne sait pas poser une fonction comme valeur d'un champ. Même si l'écran existe, ce n'est pas un geste métier normal mais un outil de purge de données de test."
+  },
+  "todoRepository.aufgabeErinnerungenSenden": {
+    "etat": "non", "cause": "v",
+    "note": "Alias vérifié : AUCUN appelant .jsx nulle part dans src/, seulement la définition dans todo/repository.js — confirme le schirmHint."
+  },
+  "todoRepository.aufgabeErinnerungenZuruecknehmen": {
+    "etat": "non", "cause": "v",
+    "note": "Même vérification : aucun appelant .jsx — cohérent avec aufgabeErinnerungenSenden qui n'a elle-même aucun déclencheur d'écran (on ne retire pas ce qu'aucun écran n'envoie)."
+  }
+}

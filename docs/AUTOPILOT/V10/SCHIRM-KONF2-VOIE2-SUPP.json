@@ -1,0 +1,215 @@
+{
+  "joue_le": "2026-09-06T00:48:19.631Z",
+  "rapport": "SCHIRM-KONF2-VOIE2-SUPP.json",
+  "aufruf": "--serveur --url http://localhost:4195 --profil C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie2 --filtre s62-supplement-konf2-voie2",
+  "base": "http://localhost:4195",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "s62-supplement-konf2-voie2",
+      "origine": "62.fix.json — supplement repariert②, queue de repariert④, rendu du sol (voie2)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "S62supp : la session arrive connectee"
+        },
+        {
+          "ok": true,
+          "phrase": "S62supp : le role Administrator est actif au depart"
+        },
+        {
+          "ok": true,
+          "phrase": "s62supp : role « Einsatzleitung » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "s62supp_brett : ecran « KOMMUNIKATION > Mitteilungen » atteint sous Einsatzleitung"
+        },
+        {
+          "ok": false,
+          "phrase": "s62supp : la carte « alle » du passage precedent est toujours la — {\"trouve\":false}"
+        },
+        {
+          "ok": true,
+          "phrase": "s62supp_creer_sakra : titre « P-KETTE-S62-KONF2C-Sakra » saisi"
+        },
+        {
+          "ok": true,
+          "phrase": "s62supp_creer_sakra : Zielgruppe « sakra » selectionnee"
+        },
+        {
+          "ok": true,
+          "phrase": "s62supp_creer_sakra : bouton « Veröffentlichen » clique"
+        },
+        {
+          "ok": true,
+          "phrase": "s62supp_creer_sakra : « P-KETTE-S62-KONF2C-Sakra » visible apres publication"
+        },
+        {
+          "ok": true,
+          "phrase": "s62supp2 : role « Einsatzleitung » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "s62supp_brett2 : ecran « KOMMUNIKATION > Mitteilungen » atteint sous Einsatzleitung"
+        },
+        {
+          "ok": true,
+          "phrase": "s62 repariert② (sakra) : la carte existe (bilan present pour la gestion) mais AUCUNE signature n'est demandee a Nina (Einsatzleitung n'est pas Sakra) — {\"presentSakra\":true,\"trouve\":true,\"bilanTexte\":null,\"niemandAngesprochen\":true,\"boutonLecturePresent\":false,\"chipVertPresent\":false,\"boutonRetraitPresent\":false}"
+        },
+        {
+          "ok": true,
+          "phrase": "s62supp_creer_exp : titre « P-KETTE-S62-KONF2C-Expire » saisi"
+        },
+        {
+          "ok": true,
+          "phrase": "s62supp_creer_exp : bouton « Veröffentlichen » clique"
+        },
+        {
+          "ok": true,
+          "phrase": "s62supp_creer_exp : « P-KETTE-S62-KONF2C-Expire » visible apres publication"
+        },
+        {
+          "ok": true,
+          "phrase": "s62supp_expirer : bouton d'edition (✎) de l'avis-temoin trouve et clique"
+        },
+        {
+          "ok": true,
+          "phrase": "s62supp3 : role « Einsatzleitung » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "s62supp_brett3 : ecran « KOMMUNIKATION > Mitteilungen » atteint sous Einsatzleitung"
+        },
+        {
+          "ok": false,
+          "phrase": "s62 repariert② (expire) : la carte existe mais ne redemande PLUS de signature a Nina une fois perimee — {\"presentExp\":true,\"trouve\":true,\"bilanTexte\":\"0/138 gelesen · 0/14 Dispositiongelesen & verstanden ✓▸ 152 ohne \",\"niemandAngesprochen\":false,\"boutonLecturePresent\":true,\"chipVertPresent\":false,\"boutonRetraitPresent\":false}"
+        },
+        {
+          "ok": true,
+          "phrase": "s62supp : les trois temoins de ce passage sont purges, confirme apres reload independant — {\"alle\":true,\"sakra\":true,\"expire\":true}"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_kommunikation_mitteilungen": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 30
+        },
+        "s62supp_alle_etat_a_froid": {
+          "trouve": false
+        },
+        "s62supp_sakra_present_apres_reload": true,
+        "s62supp_r2_carte_sakra": {
+          "trouve": true,
+          "bilanTexte": null,
+          "niemandAngesprochen": true,
+          "boutonLecturePresent": false,
+          "chipVertPresent": false,
+          "boutonRetraitPresent": false
+        },
+        "s62supp_expirer_sauve": false,
+        "s62supp_exp_present_apres_reload": true,
+        "s62supp_r2_carte_expire": {
+          "trouve": true,
+          "bilanTexte": "0/138 gelesen · 0/14 Dispositiongelesen & verstanden ✓▸ 152 ohne ",
+          "niemandAngesprochen": false,
+          "boutonLecturePresent": true,
+          "chipVertPresent": false,
+          "boutonRetraitPresent": false
+        },
+        "s62supp_rendu_P-KETTE-S62-KONF2B-Alle": {
+          "tente": false,
+          "supprime": true
+        },
+        "s62supp_rendu_P-KETTE-S62-KONF2C-Sakra": {
+          "tente": true,
+          "supprime": true
+        },
+        "s62supp_rendu_P-KETTE-S62-KONF2C-Expire": {
+          "tente": true,
+          "supprime": false
+        },
+        "s62supp_rendu_final_apres_reload": {
+          "alle": true,
+          "sakra": true,
+          "expire": true
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 4,
+      "console_absorbiert": [
+        {
+          "zeile": "[realtime] anschlaege : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz Unauthorized: You do not have permissions to read from this Channel topic: anschlaege @ http://localhost:4195/assets/kanalstatus-BKidPGae.js",
+          "warum": "n°342 (CLOSED) : le canal temps réel `app_state_rt` — souscrit une seule fois pour TOUTE l'app, par src/supabase.js — journalise son refus au niveau error PAR DÉCISION, pour qu'un canal mort cesse de ressembler à un canal vivant. Le filet des 15 s a été mesuré à l'écran en production (RETEST P2, 26.08) : les données passent, rien n'est perdu. La ligne n'accuse donc jamais le code de la sonde qu'elle traverse ; elle reste comptée au rapport, et un canal qui refuse sans arrêt franchit ce plafond et rougit."
+        },
+        {
+          "zeile": "[realtime] anschlaege : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz Unauthorized: You do not have permissions to read from this Channel topic: anschlaege @ http://localhost:4195/assets/kanalstatus-BKidPGae.js",
+          "warum": "n°342 (CLOSED) : le canal temps réel `app_state_rt` — souscrit une seule fois pour TOUTE l'app, par src/supabase.js — journalise son refus au niveau error PAR DÉCISION, pour qu'un canal mort cesse de ressembler à un canal vivant. Le filet des 15 s a été mesuré à l'écran en production (RETEST P2, 26.08) : les données passent, rien n'est perdu. La ligne n'accuse donc jamais le code de la sonde qu'elle traverse ; elle reste comptée au rapport, et un canal qui refuse sans arrêt franchit ce plafond et rougit."
+        },
+        {
+          "zeile": "[realtime] anschlaege : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz Unauthorized: You do not have permissions to read from this Channel topic: anschlaege @ http://localhost:4195/assets/kanalstatus-BKidPGae.js",
+          "warum": "n°342 (CLOSED) : le canal temps réel `app_state_rt` — souscrit une seule fois pour TOUTE l'app, par src/supabase.js — journalise son refus au niveau error PAR DÉCISION, pour qu'un canal mort cesse de ressembler à un canal vivant. Le filet des 15 s a été mesuré à l'écran en production (RETEST P2, 26.08) : les données passent, rien n'est perdu. La ligne n'accuse donc jamais le code de la sonde qu'elle traverse ; elle reste comptée au rapport, et un canal qui refuse sans arrêt franchit ce plafond et rougit."
+        }
+      ]
+    }
+  ],
+  "verdict": "ROUGE",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie2",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 4.5,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-06T01:28:19.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_formular",
+    "grund": "l'ecran ne montre pas le formulaire de connexion (etat « angemeldet ») : il n'y a rien a connecter",
+    "karte": "carte de couloir « s100k2-voie2 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-05T23:58:56.953Z (session copiee : non)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 5,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 4,
+    "hochrechnung_je_tag": 40,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

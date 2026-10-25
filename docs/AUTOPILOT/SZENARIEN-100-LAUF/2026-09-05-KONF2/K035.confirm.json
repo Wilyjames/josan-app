@@ -1,0 +1,29 @@
+{
+  "nr": "K035",
+  "titre": "S45 — LE DROIT VOYAGE JUSQU'À LA PORTE (injection unique FuhrparkBereich)",
+  "quelle": "KORREKTUREN-REGISTER.json — K035 (territoire kraftstoff & fuhrpark)",
+  "verdikt": "ROUGE",
+  "motif": "Le point d'injection unique (`FuhrparkBereich.jsx:1922-1964` : `useFuhrpark()` enveloppé une fois, `{rolle:drole, schreibRechte}` injecté aux quatre portes) est lu verbatim en source, à l'identique de `useLeitstand` après S71. Le VOLET POSITIF est cohérent : sous Administrator, aucune des interactions de ce passage (Zuordnung, Führerschein) n'a été bloquée par un `<fieldset disabled>`, ce qui est attendu puisque master a toujours le droit. Mais la ligne porte spécifiquement sur le fait que « le fieldset ne remplaçait pas un magasin qui refuse » (n°403) — c'est-à-dire la DISTINCTION entre écran et réseau, dont la preuve décisive est le refus réseau lui-même (même cellule que K033), non déclenché ce passage pour la même raison opérationnelle (rôle partagé p-rolle-fuhrpark, risque non assumé).",
+  "akte": [
+    {
+      "akt": "Interactions sous Administrator (droit présent) — aucun fieldset bloquant rencontré",
+      "bildschirm": "FUHRPARK > Auto ↔ Mitarbeiter, Führerscheine",
+      "knopf": "select, bouton Speichern",
+      "gelesen": "Toutes les interactions du passage ont atteint leur porte normalement (aucun `fieldset[disabled]` rencontré) — cohérent avec un rôle qui a le droit",
+      "verdikt": "ROUGE (au sens strict) — cohérent mais ne prouve pas la distinction écran/réseau que la ligne affirme ; la preuve décisive (le fieldset NE remplace PAS un refus réseau pour un rôle SANS le droit) n'a pas été observée"
+    }
+  ],
+  "rot": [
+    {
+      "was": "Distinction écran/réseau : un rôle sans droit voit le fieldset désactivé ET, si contourné, le réseau refuse quand même (le fieldset ne « remplace » pas le magasin)",
+      "wo": "FUHRPARK > Auto ↔ Mitarbeiter, quatre portes",
+      "erwartet": "Refus réseau distinct du simple fieldset désactivé",
+      "gelesen": "Non déclenché ce passage — même réserve que K033 (rôle partagé, risque non assumé)",
+      "ecran_manquant": false
+    }
+  ],
+  "sonde": "scripts/v10/schirm/proben/k025-040-konf2-voie2.schirm.mjs",
+  "joue_par": "voie2 (Sonnet, mesureur), 06.09.2026 ~02h45-05h00, port 4195, dist/ servi TEL QUEL (index-CN_pofE6.js, commit d1e284dd, build ~01h50) — AUCUNE recompilation",
+  "gesaet": [],
+  "notes": "Groupée avec K033/K034 : même territoire, même cellule décisive laissée ouverte par la même prudence opérationnelle assumée."
+}

@@ -1,0 +1,8 @@
+Phase 1 (paie) terminée — 14 oracles mesurés.
+Phase 2a (rentabilité BASE) terminée — 32 oracles mesurés au total.
+Phase 2b (C-EXTENSION) terminée — 44 oracles mesurés au total.
+=== RÉSULTAT ===
+oracles mesurés   : 56 / 56
+manquants         : []
+concordants       : 56
+écarts            : 0

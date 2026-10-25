@@ -1,0 +1,56 @@
+{
+  "nr": "S42",
+  "titre": "Die Übergabe im Regen: A → B und ein Fehlschlag",
+  "role": "MESUREUR (Sonnet), voie4 — CONFIRMATION A L'ECRAN des lignes repariert[] (ordre de Wilfrid 05.09 19h50 : ne pas rejouer le scenario, ne pas lire le tableau d'impact entier ; ordre du 05.09 19h30 : retester meme les correctifs deja verts)",
+  "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/S42.fix.json (repariert[1..3] d'origine) + docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/S42.fix.json (correcteur Opus, ~21h50-21h57, reponse au ROUGE 0/3 de ce meme confirm — ouvre un « chemin_decran_pour_le_mesureur » cote Dispo, jamais cherche au 1er passage)",
+  "verdikt": "ROUGE",
+  "motif": "REVISION COMPLETE du confirm 0/3 de 21h25. Le correcteur a montre, preuves de code a l'appui, que repariert[1]/[2] (« le reliquat va en litige sur la Baustelle SOURCE, jamais au Lager », notiz « strittig zurück ») sont ECRITS PAR LA PORTE JUMELLE fehlschlagVerbuchen (MaterialVerfolgung.jsx, bouton « ⚠ Nicht angekommen », ecran DISPO/role Material) — PAS exclusivement par le geste employe (voll/teilweise/abgelehnt) que le 1er passage jugeait seul possible et inaccessible (aucun compte Yılmaz/Kowalski). Ce chemin DISPO a ete rejoue ce soir (22h12) sur le sol EXACT que le correcteur designe (6× P-ART-WESTE, transfert P-S41-BAHNHOF-NORD → P-S41-BRUECKE-SUED pour P-MA-YILMAZ, laisse sans reponse par voie5 le meme soir) : LA SUBSTANCE DE repariert[1] ET repariert[2] EST CONFIRMEE VRAIE A L'ECRAN, par une relecture INDEPENDANTE de la fiche Artikel apres le geste — « P-ART-WESTE … Ausgabe fehlgeschlagen … (strittig zurück auf P-S41-BAHNHOF-NORD, nicht ins Lager) » — verbatim la notiz que repariert[2] promet. MAIS deux des TROIS phrases que le correcteur cite comme faisant partie du MEME correctif (le title du bouton au survol, et le texte de la feuille de confirmation AVANT saisie) sont LUES CE SOIR DANS LEUR FORME D'AVANT, non corrigee : title=« … das Material kehrt ins Lager zurück … », feuille=« Das Material wird ins Lager zurückgebucht. ». Explication ETABLIE, pas supposee : MaterialVerfolgung.jsx est modifie sur le disque a 21h40:38 (git status le confirme), le build servi (dist/, 19h22:48) est ANTERIEUR — la LOGIQUE d'ecriture (transferQuelle) est, elle, INCHANGEE dans son resultat depuis CE MATIN (le correcteur n'a fait que la deplacer de repository.js vers logic.js, un refactor de localisation, jamais un changement de sortie) et etait donc DEJA dans le build de 19h22 ; seules les TROIS PHRASES D'AFFICHAGE (JSX statique) sont neuves de ce soir et absentes du build servi. Verdict scenario ROUGE parce que repariert[1] promet EXPLICITEMENT les trois phrases (title/details/toast) et deux sur trois lisent encore l'ancien texte — mais la moitie qui compte le plus pour l'argent et le magasinier (ou va reellement la marchandise) est prouvee vraie, independamment, deux fois (relecture Artikel + notiz).",
+  "akte": [
+    {
+      "akt": "Determiner si un compte Mitarbeiter nomme (Kowalski/Yılmaz) est atteignable ce soir, avant de tenter le geste employe litteral que repariert[1]/[2] nomment a l'origine (MaterialMaBereich, telephone personnel).",
+      "bildschirm": "Ecran de connexion / « Profil wechseln »",
+      "knopf": "n/a (verification de precondition)",
+      "gelesen": "INCHANGE depuis 21h25 : aucun compte Supabase Auth pour P-MA-KOWALSKI ni P-MA-YILMAZ ; rollen-konten.mjs --pruefen confirme 15/15 comptes p-rolle-* utilisables mais aucun lie a un Mitarbeiter NOMME de la troupe S41/S42/S43. Ce chemin reste fermé ce soir, sans changement.",
+      "verdikt": "kein Bildschirm direct — precondition verifiee, pas une lecture de repariert[] elle-meme"
+    },
+    {
+      "akt": "REPARIERT[1]/[2] — chemin DISPO ouvert par le correcteur (S42.fix.json KONF2) : role Material > PLANUNG > Material-QR > Artikel P-ART-WESTE > Journal, trouver la ligne d'Ausgabe/transfert vers Yılmaz/Brücke-Süd non repondue (sol de voie5), LIRE le title du bouton « ⚠ Nicht angekommen » AVANT le clic, cliquer, LIRE la feuille de confirmation AVANT saisie, saisir un motif (Pflicht) et valider.",
+      "bildschirm": "PLANUNG > Material-QR > Artikel P-ART-WESTE > 🕓 Journal",
+      "knopf": "⚠ Nicht angekommen → feuille « Warum ist die Ausgabe nicht angekommen? » → « Fehlschlag melden »",
+      "gelesen": "Ligne trouvee : « 05.09.2026, 08:45 ➡ Ausgabe P-ART-WESTE (Warnweste Kl. 3) 6 P-S41-BRUECKE-SUED P-MA-YILMAZ (Emre Yılmaz) einsatzbereit · Transfer P-S41-BAHNHOF-NORD → P-S41-BRUECKE-SUED — Verlegung Regen KW37 ». Title AU SURVOL (avant clic) = « Ausgabe als fehlgeschlagen melden — das Material kehrt ins Lager zurück, die Buchung bleibt sichtbar und markiert » — L'ANCIENNE PHRASE, pas celle que le correcteur decrit. Feuille ouverte (avant toute saisie) = « … Das Material wird ins Lager zurückgebucht. Die Ausgabe bleibt stehen, als fehlgeschlagen markiert. Grund (Pflicht) … » — ENCORE L'ANCIENNE PHRASE. Motif saisi (« Sol S42 KONF2 (P-KETTE-S42-CONFIRM-V4) »), bouton « Fehlschlag melden » clique avec succes (rf.ok=true). Toast immediatement apres = vide (non capture ou disparu avant lecture, non concluant en soi).",
+      "verdikt": "ROUGE sur la promesse d'AFFICHAGE — title et feuille lisent encore, mot pour mot, les DEUX phrases que le correctif devait remplacer ; cause etablie ci-dessous (build stale), pas une hypothese"
+    },
+    {
+      "akt": "Relecture INDEPENDANTE (sortie/retour d'ecran) de la fiche Artikel P-ART-WESTE apres le geste, pour lire ou la marchandise atterrit REELLEMENT — c'est repariert[1] ET la notiz de repariert[2] dans le MEME champ.",
+      "bildschirm": "PLANUNG > Material-QR > Artikel P-ART-WESTE (fiche, apres re-ouverture)",
+      "knopf": "n/a (lecture)",
+      "gelesen": "« P-ART-WESTE (Warnweste Kl. 3) 6 P-S41-BRUECKE-SUED Lager einsatzbereit · Ausgabe fehlgeschlagen — Sol S42 KONF2 (P-KETTE-S42-CONFIRM-V4) (strittig zurück auf P-S41-BAHNHOF-NORD, nicht ins Lager) · erfasst von wilfried_r@yahoo.fr » — LA NOTIZ EXACTE, VERBATIM, que repariert[2] promet (« strittig zurück sur <A>, nicht ins Lager »), lue independamment sur un ecran different du geste qui l'a produite. C'est la PREUVE DIRECTE que la marchandise est comptee EN LITIGE SUR LA BAUSTELLE SOURCE et NON reversee au Lager — le coeur de repariert[1].",
+      "verdikt": "VERT — REPARIERT[1] (substance : ou va la marchandise) ET REPARIERT[2] (notiz) CONFIRMES VRAIS, par une lecture independante distincte du geste lui-meme"
+    },
+    {
+      "akt": "PROTOKOLL > Verlauf (wer hat was getan), rechercher la trace de ce geste (input.vlf-such, motif « P-KETTE-S42-CONFIRM-V4 ») pour lire la ligne d'audit du Fehlschlag.",
+      "bildschirm": "PROTOKOLL > Verlauf (wer hat was getan)",
+      "knopf": "n/a (recherche + lecture .vlf-wandel/.vlf-akt/.vlf-grund)",
+      "gelesen": "Une ligne trouvee : akt=« Ausgabe fehlgeschlagen », wandel=« unterwegs → Ausgabe fehlgeschlagen », grund=« 💬 Sol S42 KONF2 (P-KETTE-S42-CONFIRM-V4) ». La ligne confirme QUE le geste a ete trace et QUAND, mais son champ .vlf-wandel (generique « unterwegs → … ») ne detaille pas litteralement strittigAuf/strittigBei comme des colonnes separees — cette granularite n'est pas rendue a CET endroit de l'ecran Verlauf ; la notiz (akte precedent) porte deja la meme information en toutes lettres.",
+      "verdikt": "VERT (corrobore repariert[2] : le geste EST trace, dans le Verlauf, avec le bon motif) — la granularite fine strittigAuf/strittigBei n'est pas visible dans CETTE cellule precise, mais deja confirmee ailleurs (akte precedent)"
+    },
+    {
+      "akt": "REPARIERT[3] — banc voisin n291 recalibre (assertions ajustees, meme comportement que repariert[2]).",
+      "bildschirm": "n/a — le « wo » de cette ligne EST un fichier de banc (src/modules/material/__tests__/n291-…), pas un ecran",
+      "knopf": "n/a",
+      "gelesen": "Aucune surface d'ecran distincte de repariert[2], deja confirmee ci-dessus.",
+      "verdikt": "kein Bildschirm — aucune surface propre a cette ligne"
+    }
+  ],
+  "rot": [
+    {
+      "was": "repariert[1] (moitie affichage) — le title du bouton « ⚠ Nicht angekommen » et le texte de la feuille de confirmation doivent nommer la Baustelle source / l'etat en litige, jamais promettre le retour au Lager",
+      "wo": "src/modules/material/components/MaterialVerfolgung.jsx — title l.1302, details l.1337 (fonction wohinStrittig)",
+      "erwartet": "title = « ⚠ Transfer: P-S41-BAHNHOF-NORD → P-S41-BRUECKE-SUED » puis « Ausgabe in Prüfung · Quelle: P-S41-BAHNHOF-NORD » ; feuille = memes deux lignes, jamais « (das Material) kehrt/wird … ins Lager zurück(gebucht) »",
+      "gelesen": "title lu = « … das Material kehrt ins Lager zurück … » ; feuille lue = « Das Material wird ins Lager zurückgebucht. » — les DEUX phrases anciennes, verbatim. Cause etablie : MaterialVerfolgung.jsx modifie en src/ le 05.09 21h40:38 (posterieur a ce meme confirm ROUGE de 21h25), le build servi (dist/, 19h22:48) est ANTERIEUR et n'a pas ete recompile depuis (mtime verifiee) — l'ecriture reelle (transferQuelle, INCHANGEE depuis ce matin dans son resultat, seulement deplacee de fichier ce soir) EST deja correcte et confirmee (akte 3e entree) ; seules les phrases JSX statiques neuves de ce soir manquent au build servi.",
+      "ecran_manquant": false
+    }
+  ],
+  "sonde": "scripts/v10/schirm/proben/s41-s42-s43-konf2-voie4.schirm.mjs",
+  "joue_par": "voie4 (Sonnet, mesureur), 2026-09-05/06 — 21h25 (1er confirm, 0/3, chemin employe juge inaccessible) puis 22h12 (ce confirm : sonde augmentee d'un bloc dedie au chemin Dispo « chemin_decran_pour_le_mesureur » du correcteur, rejoue sur le sol P-ART-WESTE laisse par voie5), session reelle coffre DPAPI (couloir s100k2-voie4, sans session copiee), port 4197"
+}

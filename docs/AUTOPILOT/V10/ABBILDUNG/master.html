@@ -1,0 +1,582 @@
+<section class="profil" id="p-master">
+<h2>👑 Master — Administrator</h2>
+<p class="lead">Le Master porte le rôle interne <code>master</code>, affiché à l'écran « Administrator » (<span class="k">DROLE_LABEL.master</span>, src/lib/roles.js:19). Il ouvre <b>tous</b> les écrans de la Disposition — sa liste <span class="k">DISPO_ALLOW.master</span> (src/lib/roles.js:144) compte 59 vues, deux de plus que celle de la Geschäftsführung : <code>cockpit</code> (le Cockpit opérationnel, en plus de <code>gfcockpit</code>) et surtout <code>diagnose</code> — le Cockpit « System-Health / Diagnose », qui n'apparaît dans AUCUNE autre liste de <span class="k">DISPO_ALLOW</span> (src/lib/roles.js:141-143). Son accueil (<span class="k">startAnsicht("master")</span>) est <code>"datencenter"</code> — « aucun métier unique : l'Administrator voit tout » (src/lib/roles.js:315). <span class="k">istAdmin(drole)</span> rend vrai pour <code>master</code> ET <code>chefin</code> (src/lib/roles.js:497-498) : sur les comptes, les rôles, la matrice d'écriture, les deux profils ont la même main — sauf sur l'écran Diagnose lui-même, gardé deux fois : par <span class="k">DISPO_ALLOW</span> (absent de <code>chefin</code>) ET par une deuxième garde en dur dans l'écran, <code>drole==="master"</code> (src/legacy/App.jsx:2705). C'est le seul territoire qui reste à lui seul, même face à la GF. Deux portes vont plus loin encore : allumer/éteindre la Démo globale et lancer le Werksreset exigent littéralement <code>rolle==="master"</code>, chefin exclue (<span class="k">nurMaster</span>, src/modules/demo/global.js:37-39). Poste de travail : ordinateur de bureau, écran large — l'app est pensée mobile-first pour le Mitarbeiter, mais l'écran Diagnose (tableaux, JSON, matrice de treize domaines) se lit sur un poste fixe. Langue : celle que son compte porte dans les paramètres du navigateur ; <span class="k">tt()</span> traduit l'interface en de/fr/en/tr/pl/ro (src/i18n.js).</p>
+
+<h3>Une journée ordinaire</h3>
+<p>08 h 00 — connexion. L'app ouvre le <b>Datencenter</b> (<span class="k">startAnsicht("master")</span>), pas un tableau de bord personnel : le Master n'a pas de « son » chantier, il regarde toute la maison. 08 h 15 — un clic sur <b>Diagnose</b> (menu SYSTEM) : la carte « Gesamtzustand der App » affiche 🟢 ou 🟠 selon les erreurs <code>window.onerror</code> capturées dans la nuit, le pourcentage de <code>Speicher/Quota</code> et l'état de la synchro (src/modules/diagnose/components/DiagnoseView.jsx:801-824). 08 h 20 — il ouvre « AUTOMATISCHE PRÜFUNGEN » : onze contrôles techniques et métier tournent (doublons de Schicht, écarts au centime entre Brutto et lignes DATEV, comptes aux rôles incohérents…) — deux colonnes, ce qui se répare seul et ce qui attend un responsable (src/modules/diagnose/components/DiagnoseView.jsx:135-200). 09 h 05 — Mein Konto → Team & Rollen : une nouvelle Einsatzleitung doit entrer ; il tape l'e-mail, choisit « Einsatzleiter », clique <b>Einladen</b> — une invitation part, une ligne <code>zugang_eingeladen</code> s'écrit au Verlauf (src/legacy/App.jsx:10709-10720). 10 h 30 — Stammdaten → Schreibrechte : la Geschäftsführung lui a demandé que <code>kraftstoff</code> redevienne écriture exclusive du profil Kraftstoff ; il décoche <code>teamleiter</code> dans la ligne, une cloche <code>recht_geaendert</code> part au Teamleiter concerné et une autre, plus discrète, à lui-même et à la chefin (src/legacy/App.jsx:11167-11205). 11 h 00 — un Mitarbeiter signale une photo de profil déplacée par erreur ; il ouvre « Aus Datei wiederherstellen » et pose la question avant d'agir. 14 h 00 — fin de mois de recette : il déclenche <b>Werksreset</b> depuis Diagnose, motif obligatoire tapé, le mot WERKSRESET recopié — une sauvegarde complète part d'abord, puis les saisies de test s'effacent (src/modules/demo/global.js:411-555). 16 h 00 — il télécharge un Backup avant une démonstration client, puis bascule la <b>Démo globale</b> ON : toute la Disposition travaille désormais dans une copie, rien ne compte (src/modules/demo/global.js:49-86). 17 h 30 — démonstration finie, il rebascule OFF : chacun retrouve le réel intact (src/modules/demo/global.js:182-225). Pendant ce temps, aucun autre profil — pas même la chefin — n'a vu l'écran Diagnose qu'il vient de fermer.</p>
+
+<h3>Ses fonctions, une par une</h3>
+
+<article class="fn" id="master-demo-globale-on">
+<h4>Diagnose › MASTER-SCHALTER › Demo einschalten</h4>
+<dl>
+<dt>Quand</dt><dd>Avant une démonstration client, une formation, ou un test qui ne doit toucher aucune donnée réelle.</dd>
+<dt>Avant</dt><dd>Réservé au rôle <code>master</code> au sens strict — <span class="k">nurMaster(rolle)</span> jette « Nur der Administrator (Master) darf das. » si <code>rolle!=="master"</code>, même la chefin est refusée (src/modules/demo/global.js:37-39, 49-50). Rien d'autre à préparer : le geste est idempotent — un second clic pendant que le drapeau serveur dit déjà « aktiv » ne refait rien et rend <code>{kopiert:0, schonAktiv:true}</code> (03.09, décision Q2, src/modules/demo/global.js:70-77).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran Diagnose → carte « MASTER-SCHALTER » → bouton « Demo einschalten ».</li>
+<li>Question <span class="k">frage()</span> titre « Globale Demo EINSCHALTEN? », détail « Alle Benutzer arbeiten dann in einer Kopie — nichts davon zählt im echten Betrieb. » (src/modules/diagnose/components/DiagnoseView.jsx:688-690).</li>
+<li>Porte <span class="k">globalDemoAktivieren(wer, "master")</span> → <span class="k">demoWeltFotografieren</span> : copie profonde (<code>structuredClone</code> maison) de tous les magasins <span class="k">BACKUP_KEYS</span>, des Stammdaten, de chaque semaine du plan, des conversations, des fichiers et des avatars — Mitarbeiter ET accès Dispo — vers l'espace préfixé <code>demo:</code> (src/modules/demo/global.js:109-178).</li>
+<li>Écrit <span class="k">GLOBAL_DEMO_KEY</span> = <code>{aktiv:true, von:akteur, ts}</code> (hors de tout préfixe démo) et lève le drapeau local <span class="k">setGlobalDemo(true)</span>.</li>
+<li>Trace Verlauf : <code>logEreignis({domaene:"system", aktion:"demo_global_an", akteur, details:{kopiert, dateien}})</code> — libellé <span class="k">AKTION_LABEL.demo_global_an</span> = « Demo-Modus eingeschaltet » (src/modules/verlauf/aktionen.js:128).</li>
+<li>Aucune cloche : le passage en démo se lit au journal, pas par notification.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Chaque navigateur ouvert (Mitarbeiter et Dispo) bascule seul, au prochain boot ou au temps réel — le monde qu'il voit devient une copie datée, ses propres saisies dans la démo ne comptent nulle part ailleurs.</dd>
+<dt>Et ensuite</dt><dd>Toutes les portes de l'app continuent de lire/écrire normalement, mais préfixées <code>demo:</code> (<span class="k">DEMO</span>/<span class="k">inDemoWelt</span>, src/lib/storage.js) — aucun module n'a besoin d'être averti.</dd>
+<dt>Bords</dt><dd>Double clic pendant que la photo se prend : le drapeau LOCAL est baissé avant l'écriture (R25, 03.09), donc un second clic ne referme pas sur elle-même. Si la photographie échoue, le drapeau retrouve sa valeur d'avant plutôt que de laisser croire que la démo tourne (src/modules/demo/global.js:80-85).</dd>
+<dt>Sources</dt><dd>src/modules/demo/global.js:37-178 · src/modules/diagnose/components/DiagnoseView.jsx:670-697</dd>
+</dl>
+</article>
+
+<article class="fn" id="master-demo-globale-off">
+<h4>Diagnose › MASTER-SCHALTER › Demo AUSSCHALTEN</h4>
+<dl>
+<dt>Quand</dt><dd>La démonstration ou le test est terminé, tout le monde doit retrouver l'exploitation réelle.</dd>
+<dt>Avant</dt><dd>Même garde <span class="k">nurMaster</span> — chefin refusée. Aucune confirmation à l'écran (contrairement à l'allumage) : le bouton devient rouge et porte directement « Demo AUSSCHALTEN » (src/modules/diagnose/components/DiagnoseView.jsx:772-773).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Bouton rouge « Demo AUSSCHALTEN ».</li>
+<li>Porte <span class="k">globalDemoDeaktivieren(wer,"master")</span> : si le drapeau durable dit déjà éteint, rabaisse juste le local et rend <code>{schonAus:true}</code> — idempotent (src/modules/demo/global.js:201-202).</li>
+<li>Sinon, écrit <code>GLOBAL_DEMO_KEY={aktiv:false, von, ts}</code> AVANT de rabaisser le drapeau local (l'ordre a été inversé le 03.09 pour ne jamais laisser une page « réelle » pendant que le serveur croit encore la démo active, R25 A7, src/modules/demo/global.js:203-219).</li>
+<li>Trace <code>logEreignis({domaene:"system", aktion:"demo_global_aus", akteur})</code> — « Demo-Modus ausgeschaltet » (src/modules/verlauf/aktionen.js:129).</li>
+<li>L'espace <code>demo:</code> N'EST PAS effacé — il reste en place, la prochaine activation le re-photographie (src/modules/demo/global.js:180-181).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Chaque écran retrouve le monde réel exactement comme il était avant l'activation — aucune saisie faite pendant la démo ne survit côté réel.</dd>
+<dt>Et ensuite</dt><dd><span class="k">queryClient.invalidateQueries()</span> force chaque écran ouvert à relire ses données au prochain rendu.</dd>
+<dt>Bords</dt><dd>Deux masters qui éteignent en même temps, ou un clic sur un écran lent qui reclique : la garde d'idempotence (03.09) empêche une double ligne « demo_global_aus » et empêche que le <code>von</code>/<code>ts</code> du drapeau nomme le mauvais acteur (src/modules/demo/global.js:184-201).</dd>
+<dt>Sources</dt><dd>src/modules/demo/global.js:182-225</dd>
+</dl>
+</article>
+
+<article class="fn" id="master-werksreset">
+<h4>Diagnose › MASTER-SCHALTER › Werksreset ausführen (Sortie d'usine)</h4>
+<dt>Quand</dt><dd>Fin d'une phase de recette/test : « tout ce que j'ai mis fictivement pour tester doit être effacé » (Wortlaut 41).</dd>
+<dt>Avant</dt><dd><span class="k">nurMaster</span> strict. Le bouton est physiquement désactivé si la Démo globale est active (<code>disabled={busy6||demoAn}</code>, titre « Erst die Demo ausschalten », src/modules/diagnose/components/DiagnoseView.jsx:795) et la porte elle-même refuse : « Erst die globale Demo ausschalten — der Reset gilt der echten Welt. » (src/modules/demo/global.js:442-443). Un motif est OBLIGATOIRE, en plus du mot à recopier « WERKSRESET » (src/modules/diagnose/components/DiagnoseView.jsx:708-738).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Question <span class="k">frage()</span> : « Werksreset ausführen? », détail complet — ce qui reste (Stammdaten, Fuhrpark, Lager, Unterkünfte, Konten), ce qui bascule (🔒 Monat geschlossen → offen — un mois clos se rouvre !), le rappel que la sauvegarde préalable rend l'acte réversible, « ohne dieses Backup ist der Schritt unwiderruflich », champ Grund obligatoire, mot WERKSRESET (src/modules/diagnose/components/DiagnoseView.jsx:708-738).</li>
+<li>Porte <span class="k">werksReset(akteur, "master", grund)</span> : ① sauvegarde COMPLÈTE (<span class="k">sicherungAblegen(WERKSRESET_BACKUP_KEY, sammleBackup())</span> — la plus pleine des deux dernières photos reste) ; ② vide l'espace démo (<span class="k">demoRaumLeeren</span>, AVANT que les index réels ne soient vidés, sinon des blobs orphelins survivraient) ; ③ efface les blobs de fichiers et de conversations pointés par <code>state:chatindex</code>/<code>state:fileindex</code> ; ④ vide les ~54 magasins de <span class="k">KOMPLETT_LEEREN</span> (plan, Bestätigungen, LN, Belege, Chats, Protokolle, <b>y compris <code>state:monatsabschluss</code></b> — un mois clos redevient ouvert) ; ⑤ vide « en mixte » Material/Fuhrpark/Verwaltung/Statistik/Kraftstoff/Unterkunft/Koordination (la config reste, les opérations partent) ; ⑥ vide toutes les semaines du plan (src/modules/demo/global.js:411-530).</li>
+<li>Trace unique, l'acte fondateur du nouveau journal : <code>logEreignis({domaene:"system", aktion:"werksreset", akteur, grund, vorher:"Betrieb mit Testdaten", nachher:"Werkszustand"})</code> — libellé « Werkseinstellungen wiederhergestellt » (src/modules/verlauf/aktionen.js:352).</li>
+<li>Cloche : <code>notificationsRepository.sende({an:"dispo:chefin", typ:"werksreset", prioritaet:"hoch", titel:"Werksreset ausgeführt", text:`${akteur} — ${grund}`, ziel:{view:"verlauf"}})</code> — best-effort, une cloche cassée ne défait pas le reset (src/modules/demo/global.js:539-549).</li>
+<li>Le toast lit la VRAIE photo écrite (<span class="k">werksresetToastZeile</span>) et nomme sa date, jamais la clé technique (src/modules/diagnose/components/DiagnoseView.jsx:750-757).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>La chefin reçoit la cloche « Werksreset ausgeführt » (priorité haute, cible Verlauf). Tout Mitarbeiter et toute Dispo ouvrant l'app retrouve un plan vide, aucune Schicht, aucune Bestätigung — « l'app démarre vide ».</dd>
+<dt>Et ensuite</dt><dd>Le Lohn-Monat d'un mois précédemment clos redevient éditable (aucun mois n'est plus « geschlossen » nulle part) ; la Diagnose elle-même se relit (<code>bump</code>) et l'onglet « Stand vor letztem Reset wiederherstellen » apparaît.</dd>
+<dt>Bords</dt><dd>Un index d'orphelins (visite en démo qui a désindexé un blob) reste hors de portée des deux index réunis — nommé, pas caché (R25 A10, src/modules/demo/global.js:344-370). Refus si un motif vide (blancs compris) est soumis — rien ne bouge.</dd>
+<dt>Sources</dt><dd>src/modules/demo/global.js:227-555 · src/modules/diagnose/components/DiagnoseView.jsx:698-758</dd>
+</dl>
+</article>
+
+<article class="fn" id="master-auto-pruefungen">
+<h4>Diagnose › AUTOMATISCHE PRÜFUNGEN — les onze auto-contrôles</h4>
+<dl>
+<dt>Quand</dt><dd>Contrôle de routine, ou après un incident (une facture qui ne tombe pas juste, un compte qui semble mal relié).</dd>
+<dt>Avant</dt><dd>Lecture seule — aucun droit d'écriture requis au-delà de celui d'ouvrir Diagnose.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Onze contrôles s'exécutent sur ce qui est réellement chargé (<span class="k">diagnose(diagnoseDaten)</span>, src/lib/diagnose.js) : références mortes, doublons de Schicht, conflits d'horaires, coûts sans imputation, notifications sans destinataire, actions sans ligne de Verlauf, traces de démo dans le réel, erreurs de synchro, clés hors schéma, format legacy, <b>et l'écart au centime entre le Brutto d'un homme et la somme de ses lignes DATEV</b> (src/lib/diagnose.js:60-186).</li>
+<li>Chaque contrôle rend un <code>befund</code> classé <code>fehler</code>/<code>warnung</code>/<code>hinweis</code>, avec le détail des identifiants touchés (« Details (n) », plafonné à 50 lignes affichées).</li>
+<li>Ce qui n'est PAS chargé répond « nicht geprüft » plutôt que « en ordre » — l'écran ne ment jamais par omission (src/modules/diagnose/components/DiagnoseView.jsx:282-284).</li>
+<li>Deux colonnes de conclusion : « technisch reparierbar » vs « braucht eine Freigabe » — l'app ne corrige jamais seule un fait métier (un euro, une heure) : « un outil qui répare une heure de travail ou un euro tout seul n'a rien réparé : il a effacé la trace d'un problème que quelqu'un devait voir » (src/modules/diagnose/components/DiagnoseView.jsx:135-141).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien — cet écran n'écrit rien, aucune cloche, aucune trace de Verlauf : c'est un témoin, pas un acteur.</dd>
+<dt>Et ensuite</dt><dd>Un « fehler » de type <code>lohn_cent</code> pousse le Master vers le Lohn-Monat pour corriger à la main ; un « rollen » incohérent le pousse vers Mein Konto → Team & Rollen.</dd>
+<dt>Bords</dt><dd>Le bouton « ↻ neu prüfen » relance tout sans recharger la page (<span class="k">bump</span>).</dd>
+<dt>Sources</dt><dd>src/lib/diagnose.js:1-233 · src/modules/diagnose/components/DiagnoseView.jsx:135-200, 282-299</dd>
+</dl>
+</article>
+
+<article class="fn" id="master-journal-leeren">
+<h4>Diagnose › FEHLER & BUGS › Journal leeren</h4>
+<dl>
+<dt>Quand</dt><dd>Le journal des erreurs techniques (<code>window.onerror</code> + rejets de Promise non traités) devient bruyant après une correction et doit repartir propre.</dd>
+<dt>Avant</dt><dd>Aucune garde de rôle au-delà de l'accès à Diagnose ; le bouton n'apparaît que si <code>fehler.length&gt;0</code>.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Bouton « Journal leeren » à côté du titre FEHLER &amp; BUGS.</li>
+<li>Question <span class="k">frage()</span> : titre « Fehler-Journal wirklich leeren? », texte « N Einträge », détail « Das Journal ist die einzige Spur der letzten Fehler — es wird nicht gesichert. Dieser Schritt kann nicht rückgängig gemacht werden. » (src/modules/diagnose/components/DiagnoseView.jsx:311-316).</li>
+<li><span class="k">clearFehler()</span> — vide le journal en mémoire (src/modules/diagnose/errorLog.js) ; pas de sauvegarde, pas de trace Verlauf, pas de cloche.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Personne d'autre : ce journal n'est visible que dans Diagnose, donc seul le Master le voit disparaître.</dd>
+<dt>Et ensuite</dt><dd>La carte « Gesamtzustand » repasse au vert si le journal était la seule source d'alerte.</dd>
+<dt>Bords</dt><dd>Aucun filet — le texte le dit explicitement, contrairement aux autres effacements de la même famille (protocoles, dashboards) qui, eux, prennent un backup automatique avant d'agir.</dd>
+<dt>Sources</dt><dd>src/modules/diagnose/components/DiagnoseView.jsx:305-320</dd>
+</dl>
+</article>
+
+<article class="fn" id="master-warnungen-bereiche">
+<h4>Diagnose › WARNUNGEN ALLER BEREICHE</h4>
+<dl>
+<dt>Quand</dt><dd>Vue d'ensemble rapide : combien de Belege manquants, de documents qui expirent, de LN en attente, de Schichten non confirmées, d'Anträge en attente — sans ouvrir chaque module.</dd>
+<dt>Avant</dt><dd>Lecture seule ; réutilise les MÊMES compteurs que le coin todo et le cockpit Teamleiter — « on n'en recalcule aucun » (src/modules/diagnose/components/DiagnoseView.jsx:9-10).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Agrège <span class="k">belegeFehlen</span> (kraftstoff), <span class="k">dokAblauf</span>/<span class="k">dokAbgelaufen</span> (Verwaltung), <span class="k">lnOffen</span> (LN), <span class="k">schichtUnbestaetigt</span> (Bestätigung), <span class="k">antraegeOffen</span> (src/modules/diagnose/components/DiagnoseView.jsx:237-250).</li>
+<li>Affiche une grille de cartes chiffrées, couleur selon la sévérité.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien de nouveau — ce sont les mêmes chiffres déjà visibles ailleurs, réunis ici.</dd>
+<dt>Et ensuite</dt><dd>Chaque carte oriente vers le module concerné.</dd>
+<dt>Bords</dt><dd>—</dd>
+<dt>Sources</dt><dd>src/modules/diagnose/components/DiagnoseView.jsx:232-256, 842-856</dd>
+</dl>
+</article>
+
+<article class="fn" id="master-backfill-tables">
+<h4>Diagnose › SYNCHRO › Tables aus KV befüllen (Backfill)</h4>
+<dl>
+<dt>Quand</dt><dd>Migration technique en cours vers le backend « tables » : rapatrier ce qui vit encore dans le KV.</dd>
+<dt>Avant</dt><dd>Indisponible en mode Démo (« Im Demo-Modus nicht verfügbar »). Idempotent — relançable sans doublon (upserts par <code>source_key</code>).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Question <span class="k">frage()</span> « Tables aus dem KV befüllen? », détail « Idempotent — kann mehrfach laufen. » (src/modules/diagnose/components/DiagnoseView.jsx:329-330).</li>
+<li>Appelle l'Edge Function <code>backfill</code> (service_role côté serveur) en phase « alle ».</li>
+<li>Affiche les compteurs atteints même en cas d'échec partiel (<code>data.stats</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Aucun effet direct visible ailleurs — c'est un geste d'infrastructure, pas métier.</dd>
+<dt>Et ensuite</dt><dd>Prépare le terrain pour basculer un domaine sur « Tables » via le Lese-Umschalter.</dd>
+<dt>Bords</dt><dd>Erreur serveur affichée via <span class="k">edgeFehler</span>, avec les compteurs atteints avant la panne.</dd>
+<dt>Sources</dt><dd>src/modules/diagnose/components/DiagnoseView.jsx:322-347</dd>
+</dl>
+</article>
+
+<article class="fn" id="master-lese-umschalter">
+<h4>Diagnose › SYNCHRO › Lese-Umschalter (Team) — bascule KV/Tables par domaine</h4>
+<dl>
+<dt>Quand</dt><dd>Décider, domaine par domaine (planung, notifications, chat, kraftstoff), si TOUTE l'équipe lit depuis le KV ou depuis les Tables.</dd>
+<dt>Avant</dt><dd>« Bereitschaft prüfen » d'abord : lit l'état RLS/JWT (<code>pruefeBereitschaft</code>, <code>pruefeJwtRolle</code>) et affiche si le hook « Custom Access Token » est actif côté Supabase — sans lui, <code>authorize()</code> échoue et les écrans se vident (src/modules/diagnose/components/DiagnoseView.jsx:906-913). Basculer un domaine « non prêt » déclenche un avertissement supplémentaire : « ACHTUNG — dieser Bereich ist laut Prüfung NICHT bereit / Einige Konten würden leere Listen sehen. » (src/modules/diagnose/components/DiagnoseView.jsx:400-402).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Question « Lesequelle für das GANZE Team umstellen? », mot « UMSTELLEN » à taper (src/modules/diagnose/components/DiagnoseView.jsx:403-404).</li>
+<li>Porte <span class="k">setzeReadFrom(domain, wert)</span> — écrit dans <code>app_config.read_from</code>, protégé côté RLS (write = Admin/GF).</li>
+<li>« Gilt für das GANZE Team beim nächsten Laden (max. 5 Min). Zurück auf KV = sofortiger Rollback. »</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Toute la Dispo et tous les Mitarbeiter changent de source de lecture au chargement suivant, sans le savoir — c'est un levier invisible à l'écran, sauf ici.</dd>
+<dt>Et ensuite</dt><dd>Un retour immédiat sur « KV » agit comme rollback.</dd>
+<dt>Bords</dt><dd>—</dd>
+<dt>Sources</dt><dd>src/modules/diagnose/components/DiagnoseView.jsx:349-412, 883-941</dd>
+</dl>
+</article>
+
+<article class="fn" id="master-v2-rollen">
+<h4>Diagnose › SYNCHRO › v2-Rollen simulieren / setzen</h4>
+<dl>
+<dt>Quand</dt><dd>Attribuer à chaque compte serveur son rôle « v2 » (le rôle que le token JWT doit porter pour que l'autorisation côté serveur fonctionne).</dd>
+<dt>Avant</dt><dd>« v2-Rollen simulieren » (lecture, <code>trocken:true</code>) est toujours possible ; « v2-Rollen jetzt setzen » n'apparaît que si la simulation a trouvé des comptes à changer (<code>rvPlan.geaendert&gt;0</code>).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Simulation d'abord — <span class="k">setzeRollenV2({trocken:true})</span> — rend le plan, ligne par ligne (compte : ancien rôle → nouveau).</li>
+<li>Question « v2-Rollen für alle aktiven Konten setzen? », détail « Ändert NICHTS an der App, nur Server-Rechte. »</li>
+<li>Application — « … Konten aktualisiert — neu anmelden oder ~1 h bis Token-Refresh ».</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien d'immédiat — les comptes touchés doivent se reconnecter ou attendre le rafraîchissement horaire de leur jeton pour que leurs écrans reflètent le nouveau rôle.</dd>
+<dt>Et ensuite</dt><dd>Relance automatiquement « Bereitschaft prüfen » après application.</dd>
+<dt>Bords</dt><dd>—</dd>
+<dt>Sources</dt><dd>src/modules/diagnose/components/DiagnoseView.jsx:372-392</dd>
+</dl>
+</article>
+
+<article class="fn" id="master-lupe-sentinelle">
+<h4>Diagnose › SYSTEM-LUPE › Sentinelle (Konstate)</h4>
+<dl>
+<dt>Quand</dt><dd>Vérifier si un fait grave (l'écart au centime Brutto/DATEV, une porte de planning qui bloque TOUS les hommes d'un coup, une écriture survenue dès le chargement) s'est produit — un témoin qui tournait déjà, sans écran.</dd>
+<dt>Avant</dt><dd>Réservé au master via le seul droit d'ouvrir Diagnose — aucune autre garde, car cet écran n'agit jamais : « la Sentinelle ne corrige rien et n'écrit rien d'autre que ses constats : elle est un témoin, pas un acteur » (src/modules/diagnose/components/SystemLupe.jsx:30-36).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Lit <span class="k">liesKonstate()</span> (src/lib/sentinelle.js) — les trois natures nommées par <span class="k">KONSTAT_WORT</span> : <code>lohn_cent</code>, <code>alle_gesperrt</code>, <code>schreiben_beim_laden</code> (src/modules/diagnose/components/SystemLupe.jsx:57-61).</li>
+<li>Affiche une puce verte/orange/rouge par constat.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien — lecture seule, aucun autre écran ne montre ces trois constats.</dd>
+<dt>Et ensuite</dt><dd>Un <code>lohn_cent</code> renvoie vers le Lohn-Monat pour trouver l'écart à la main.</dd>
+<dt>Bords</dt><dd>—</dd>
+<dt>Sources</dt><dd>src/modules/diagnose/components/SystemLupe.jsx:1-90 · src/lib/sentinelle.js</dd>
+</dl>
+</article>
+
+<article class="fn" id="master-lupe-datei">
+<h4>Diagnose › SYSTEM-LUPE › Datei-Integrität</h4>
+<dl>
+<dt>Quand</dt><dd>Vérifier l'invariant « aucune ligne d'index sans fichier, aucun fichier sans ligne » avant une sauvegarde ou une restauration.</dd>
+<dt>Avant</dt><dd>Lecture seule, master uniquement (accès Diagnose).</dd>
+<dt>Étapes</dt><dd><ol>
+<li><span class="k">fileindexZeilenPruefen</span> croise <code>state:fileindex</code> avec les binaires réels dans les deux sens (src/lib/fileindex.js).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien.</dd>
+<dt>Et ensuite</dt><dd>Une ligne morte détectée ici expliquerait un échec de restauration ; un fichier sans ligne serait perdu au prochain Werksreset — les deux sens s'y lisent avant que ça n'arrive.</dd>
+<dt>Bords</dt><dd>—</dd>
+<dt>Sources</dt><dd>src/modules/diagnose/components/SystemLupe.jsx:16-21, 44-51</dd>
+</dl>
+</article>
+
+<article class="fn" id="master-lupe-warteschlange">
+<h4>Diagnose › SYSTEM-LUPE › Warteschlange</h4>
+<dl>
+<dt>Quand</dt><dd>Comprendre ce qui n'est pas parti : écritures en attente de confirmation humaine, écritures qui n'ont pu être garées que dans la mémoire volatile (perdues à un rechargement), écritures garées pour un autre compte, corbeille de la file.</dd>
+<dt>Avant</dt><dd>Lecture seule, master.</dd>
+<dt>Étapes</dt><dd><ol>
+<li><span class="k">ausstehendeSchreibungen</span>, <span class="k">ausstehendeFremdeKonten</span>, <span class="k">verworfeneSchreibungen</span> (src/lib/storage.js), résumées par <span class="k">warteschlangeUebersicht</span>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le pied de menu de chaque utilisateur donne déjà un chiffre de file d'attente ; cet écran seul dit d'où il vient et ce qu'il contient.</dd>
+<dt>Et ensuite</dt><dd>Oriente vers le Mitarbeiter ou le compte concerné pour relancer sa saisie hors ligne.</dd>
+<dt>Bords</dt><dd>—</dd>
+<dt>Sources</dt><dd>src/modules/diagnose/components/SystemLupe.jsx:23-28, 46-51</dd>
+</dl>
+</article>
+
+<article class="fn" id="master-backup-herunterladen">
+<h4>Diagnose › DATENSICHERUNG › Backup herunterladen</h4>
+<dl>
+<dt>Quand</dt><dd>Avant tout geste lourd non couvert par un filet automatique, ou simplement en routine — « une photo qui ne quitte l'app que si quelqu'un la télécharge ».</dd>
+<dt>Avant</dt><dd>Réservé au master (Cockpit Diagnose). Le fichier reste local — « aucune donnée n'est envoyée ailleurs » (src/lib/backup.js:7-8).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Bouton « ⬇ Backup herunterladen » — le libellé passe à « ⏳ Backup wird erstellt … » pendant la collecte (le geste peut prendre plusieurs secondes, S100, src/modules/diagnose/components/DiagnoseView.jsx:974-981).</li>
+<li>Porte <span class="k">backupHerunterladen({wer:adminName()})</span> — rassemble TOUT le KV (<span class="k">STATE_KEYS</span> + <span class="k">ZUSATZ_BACKUP_KEYS</span> + Stammdaten + toutes les semaines de plan + tous les blobs fichiers/chat/photos), produit un JSON téléchargeable (src/lib/backup.js:56-100, 476).</li>
+<li>Trace <code>backupSpur</code> nommant l'humain (jamais « Administrator » seul) — au Verlauf ET relisible directement sur la carte (« Letztes Vollbackup heruntergeladen: date · qui · N entrées · N semaines »).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Personne — le fichier ne quitte que le poste du Master.</dd>
+<dt>Et ensuite</dt><dd>Ce fichier peut être rechargé plus tard via « Aus Datei wiederherstellen », sur ce poste ou un autre.</dd>
+<dt>Bords</dt><dd>Le bouton grisé ne restait pas muet plus longtemps que nécessaire : mesuré à 1,8 s sans indication de progrès, corrigé pour dire « … wird erstellt » pendant l'attente (S100).</dd>
+<dt>Sources</dt><dd>src/lib/backup.js:1-100, 476 · src/modules/diagnose/components/DiagnoseView.jsx:414-439, 970-1021</dd>
+</dl>
+</article>
+
+<article class="fn" id="master-backup-restaurer">
+<h4>Diagnose › DATENSICHERUNG › Aus Datei wiederherstellen</h4>
+<dl>
+<dt>Quand</dt><dd>Un incident, une mauvaise manipulation, ou le retour volontaire à un état antérieur connu par fichier.</dd>
+<dt>Avant</dt><dd>Master uniquement. Le fichier chargé est vérifié : <span class="k">backupPruefen(obj, {leerVerbieten:true})</span> refuse un JSON illisible ET une photo « bien formée et parfaitement vide » (une photo vide ne doit jamais écraser un état plein), <code>backupPruefen</code> relit aussi la version du fichier (src/modules/diagnose/components/DiagnoseView.jsx:440-469).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Lien « ♻ Aus Datei wiederherstellen » → sélection de fichier.</li>
+<li>Si le JSON est invalide : <span class="k">backupAbgelehnt({grund:"Datei ist kein gültiges JSON.", datei, wer})</span> — la tentative laisse SA ligne au Verlauf, même refusée (S93).</li>
+<li>Si valide : question <span class="k">frage()</span> « Backup wiederherstellen? », date du backup affichée, « Bestehende Daten werden überschrieben. », mot WIEDERHERSTELLEN.</li>
+<li>Porte <span class="k">backupWiederherstellen(obj,{wer})</span> — rend l'état de la photo, ce qui est né après part, les blobs s'écrivent AVANT leurs index (src/lib/backup.js:1031 et suivants).</li>
+<li>Rechargement automatique de l'app 1,2 s après le toast de succès.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Tout ce qui a été saisi après la date de la photo disparaît, sur tous les écrans, dès leur prochain chargement.</dd>
+<dt>Et ensuite</dt><dd>La carte affiche un bouton « ↩ Letzte Wiederherstellung rückgängig » — un chemin de retour est ouvert (voir fonction suivante).</dd>
+<dt>Bords</dt><dd>Restauration coupée (disque plein, collision) : un bandeau persistant (pas seulement un toast) reste affiché tant que la coupure n'est pas acquittée — « Wiederherstellung abgebrochen », avec le compte de clés écrites/restantes (S94, src/modules/diagnose/components/DiagnoseView.jsx:1022-1067).</dd>
+<dt>Sources</dt><dd>src/lib/backup.js:900-1031+ · src/modules/diagnose/components/DiagnoseView.jsx:440-490</dd>
+</dl>
+</article>
+
+<article class="fn" id="master-backup-rueckgaengig">
+<h4>Diagnose › DATENSICHERUNG › Letzte Wiederherstellung rückgängig</h4>
+<dl>
+<dt>Quand</dt><dd>La restauration qui vient d'être faite était la mauvaise photo, ou trop tôt.</dd>
+<dt>Avant</dt><dd>N'apparaît que si un point de restauration « avant la dernière restauration » existe (<code>vorWiederherstellungBackup()</code>).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Bouton « ↩ Letzte Wiederherstellung rückgängig ».</li>
+<li>Question, motif OBLIGATOIRE (« Grund (Pflicht) »), mot ZURÜCK.</li>
+<li>Porte <span class="k">letzteWiederherstellungRueckgaengig({wer, grund})</span> — remet l'état d'avant, en le photographiant lui aussi d'abord, « le chemin retour reste ouvert ».</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rechargement de l'app pour tous, retour à l'état d'avant la restauration précédente.</dd>
+<dt>Et ensuite</dt><dd>—</dd>
+<dt>Bords</dt><dd>—</dd>
+<dt>Sources</dt><dd>src/modules/diagnose/components/DiagnoseView.jsx:519-540</dd>
+</dl>
+</article>
+
+<article class="fn" id="master-backup-mois-reouvert">
+<h4>Diagnose › DATENSICHERUNG › Stand vor Monats-Wiedereröffnung wiederherstellen</h4>
+<dl>
+<dt>Quand</dt><dd>Un mois de paie a été rouvert par erreur, ou la correction envisagée s'avère mauvaise.</dd>
+<dt>Avant</dt><dd>N'apparaît que si <code>vorMonatOeffnenBackup()</code> trouve une photo — posée automatiquement par <span class="k">abschlussRepository.oeffnen</span> AVANT chaque réouverture de mois clos (voir fonction « Lohn-Monat wieder öffnen »).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Question, date + mois + motif affichés, mot WIEDERHERSTELLEN.</li>
+<li>Porte <span class="k">backupWiederherstellen(vorMonat,{wer})</span>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le mois redevient « geschlossen » comme avant la réouverture, pour toute la paie.</dd>
+<dt>Et ensuite</dt><dd>—</dd>
+<dt>Bords</dt><dd>—</dd>
+<dt>Sources</dt><dd>src/modules/diagnose/components/DiagnoseView.jsx:568-595 · src/modules/abschluss/repository.js:173-224</dd>
+</dl>
+</article>
+
+<article class="fn" id="master-dashboards-zuruecksetzen">
+<h4>Diagnose › ADMINISTRATOR-WERKZEUGE › Alle Dashboards zurücksetzen</h4>
+<dl>
+<dt>Quand</dt><dd>Vider tous les tableaux opérationnels sans toucher à la planification, aux Stammdaten, aux véhicules ni à l'inventaire — un reset plus léger que le Werksreset.</dd>
+<dt>Avant</dt><dd>Master (ou chefin, la porte accepte tout appelant qui lui fournit <code>wer</code>/<code>grund</code> — la garde de rôle est côté écran, pas côté fonction). Motif OBLIGATOIRE, blancs compris (« Grund ist Pflicht »).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Une seule boîte remplace trois anciennes fenêtres : motif obligatoire + mot ZURÜCKSETZEN (src/modules/diagnose/components/DiagnoseView.jsx:492-503).</li>
+<li>Porte <span class="k">dashboardsZuruecksetzen({wer,grund})</span> : sauvegarde automatique d'abord (la plus pleine des deux dernières reste) ; vide <span class="k">STATE_KEYS</span> SAUF <code>state:dispoprofiles</code>, <code>state:lohnkonfig</code>, <code>state:personalakte</code>, <code>state:qualis</code> ; le Material garde son inventaire et ses réglages QR (seules Bewegungen/Rückgaben/audit partent) ; le Fuhrpark garde ses véhicules ; la Verwaltung garde le droit à congé paramétré et les documents, perd formations/coûts/PSA de test (src/lib/backup.js:541-605).</li>
+<li>Écrit une entrée d'audit séparée, JAMAIS effacée par ce geste (<code>ADMIN_RESET_AUDIT_KEY</code>) — puis, APRÈS le vidage, une ligne Verlauf <code>dashboards_zurueckgesetzt</code> (libellé « Dashboards zurückgesetzt », src/modules/verlauf/aktionen.js:569).</li>
+<li>Cloche <code>an:"dispo:chefin", typ:"dashboards_zurueckgesetzt", prioritaet:"hoch"</code>, id déterministe (une réémission n'en fait pas deux) (src/lib/backup.js:659-667).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>La chefin reçoit la cloche même si elle n'a pas ouvert Diagnose (qui lui est fermée) ; tous les écrans opérationnels (Material, Kraftstoff, Finanzen…) se vident au rechargement.</dd>
+<dt>Et ensuite</dt><dd>Rechargement automatique 1,2 s après le toast.</dd>
+<dt>Bords</dt><dd>Contrairement au Werksreset, NE touche PAS à <code>state:monatsabschluss</code> — un mois clos le reste : « le verrou suit la matière qu'il ferme », deux boutons, deux règles écrites côte à côte (src/modules/demo/global.js:274-311).</dd>
+<dt>Sources</dt><dd>src/lib/backup.js:541-669 · src/modules/diagnose/components/DiagnoseView.jsx:492-517</dd>
+</dl>
+</article>
+
+<article class="fn" id="master-baustellen-waisen">
+<h4>Diagnose › ADMINISTRATOR-WERKZEUGE › Verwaiste Baustellendaten löschen</h4>
+<dl>
+<dt>Quand</dt><dd>Nettoyer les données rattachées à des chantiers qui ne figurent plus dans aucune semaine de plan chargée.</dd>
+<dt>Avant</dt><dd>Master. La boîte MONTRE d'abord ce qui va être touché — liste des chantiers, jusqu'à 12 noms affichés + compte du reste — avant de demander le mot LÖSCHEN (n°122 : « on ne fait pas taper un mot magique pour un acte dont on cache l'ampleur »).</dd>
+<dt>Étapes</dt><dd><ol>
+<li><span class="k">verwaisteBaustellenFinden(weeks)</span> — si aucun résultat, toast « Keine verwaisten Baustellendaten gefunden ».</li>
+<li>Question détaillée : liste des chantiers, « Fuhrpark, Material/QR, Kosten, Kraftstoff, Dateien und Benachrichtigungen werden bereinigt. », « Betroffen ist ALLES, was nicht in den geladenen Planwochen steht — auch alte, echte Baustellen. », « Vorher wird automatisch ein Backup erstellt. », « Ohne dieses Backup ist der Schritt unwiderruflich. » (src/modules/diagnose/components/DiagnoseView.jsx:632-655).</li>
+<li>Porte <span class="k">verwaisteBaustellendatenBereinigen(weeks,{wer})</span> (src/lib/baustelleCascade.js).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Les modules Fuhrpark, Material, Kraftstoff, Kosten, Dateien perdent silencieusement toute trace des chantiers cités — leurs écrans se rechargent sans elles.</dd>
+<dt>Et ensuite</dt><dd>Rechargement automatique.</dd>
+<dt>Bords</dt><dd>Mesuré en production : 215 chantiers auraient pu être touchés dont un seul de test — d'où l'exigence de montrer la liste avant de demander confirmation.</dd>
+<dt>Sources</dt><dd>src/modules/diagnose/components/DiagnoseView.jsx:632-668 · src/lib/baustelleCascade.js</dd>
+</dl>
+</article>
+
+<article class="fn" id="master-protokolle-leeren">
+<h4>Diagnose › ADMINISTRATOR-WERKZEUGE › Nur Protokolle leeren</h4>
+<dl>
+<dt>Quand</dt><dd>Vider le journal d'événements technique (<code>state:eventlog</code>, son archive) et l'audit du Material, sans toucher au reste.</dd>
+<dt>Avant</dt><dd>Motif OBLIGATOIRE, blancs compris — même exigence que sa carte voisine depuis la décision Q3 du 03.09 (auparavant : mot seul, aucun motif, l'audit portait <code>grund:null</code>).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Question « Alle System- und Materialprotokolle endgültig leeren? », champ Grund (Pflicht), mot LÖSCHEN.</li>
+<li>Porte <span class="k">adminProtokolleLoeschen({wer,grund})</span> : backup automatique d'abord, vide <code>state:eventlog</code> + <code>state:eventlog_archiv</code> + <code>material.audit</code>, écrit une entrée d'audit séparée (<code>protokolle_geloescht</code>), PUIS une ligne Verlauf — « la PREMIÈRE entrée du journal neuf est celle de son propre effacement » (src/lib/backup.js:764-821).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd><b>Personne</b> — contrairement à ses deux voisins (Dashboards, Werksreset), cette porte n'envoie AUCUNE cloche à la chefin.</dd>
+<dt>Et ensuite</dt><dd>L'écran RELIT l'audit au lieu de le vider en local — la liste « Protokoll der Zurücksetzungen » reste visible immédiatement après (choix le plus prudent, non tranché par Wilfrid).</dd>
+<dt>Bords</dt><dd>L'audit des remises à zéro (<code>ADMIN_RESET_AUDIT_KEY</code>) N'est PAS effacé par ce geste — « un journal qu'on efface ne prouve plus rien », il survit précisément pour dire qui a vidé le journal du dessus.</dd>
+<dt>Sources</dt><dd>src/lib/backup.js:759-822 · src/modules/diagnose/components/DiagnoseView.jsx:597-630</dd>
+</dl>
+</article>
+
+<article class="fn" id="master-einladen">
+<h4>Mein Konto › Team &amp; Rollen › Einladen</h4>
+<dl>
+<dt>Quand</dt><dd>Un nouveau membre de la Disposition doit entrer — « Zugang nur auf Einladung — niemand kann sich selbst registrieren » (src/legacy/App.jsx:10904).</dd>
+<dt>Avant</dt><dd><span class="k">istAdmin(drole)</span> — master OU chefin (src/lib/roles.js:497-498) ; le Teamleiter ne voit pas cette section. Une même adresse e-mail n'est jamais réinvitée deux fois (l'Auth du serveur le refuserait) — on édite ses rôles plutôt (hint à l'écran, src/legacy/App.jsx:10911).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Champ e-mail + sélecteur de rôle (14 profils + master) → bouton « Einladen ».</li>
+<li>Porte serveur <code>admin-accounts</code> action <code>invite</code>, <code>redirectTo:location.origin</code> (src/legacy/App.jsx:10696, 10711).</li>
+<li>Trace Verlauf <code>logEreignis({domaene:"zugaenge", aktion:"zugang_eingeladen", vorher:"kein Zugang", nachher:role, details:{email,rollen}})</code> — libellé « Zugang eingeladen » (src/modules/verlauf/aktionen.js:422).</li>
+<li>Toast : « Einladung an den E-Mail-Server übergeben. Bitte auch den Spam-Ordner prüfen. » si le SMTP a seulement accepté (pas confirmé) l'envoi, sinon « Einladung gesendet ».</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>La personne invitée reçoit un e-mail, choisit elle-même son mot de passe ; jusque-là son entrée apparaît « ⏳ Eingeladen » dans la liste des comptes.</dd>
+<dt>Et ensuite</dt><dd>Une fois confirmée, la personne se connecte avec le rôle choisi et voit le menu <span class="k">DISPO_ALLOW</span> correspondant.</dd>
+<dt>Bords</dt><dd>« n°169 — ACCORDER un accès est l'acte le plus lourd de toute l'app : il crée un droit d'entrer, avec un rôle. Il ne laissait aucune trace. » — corrigé, la ligne existe désormais.</dd>
+<dt>Sources</dt><dd>src/legacy/App.jsx:10693-10720, 10903-10911</dd>
+</dl>
+</article>
+
+<article class="fn" id="master-rollen-editer">
+<h4>Mein Konto › Team &amp; Rollen › ✎ Rollen (changer les profils d'un compte)</h4>
+<dl>
+<dt>Quand</dt><dd>Un compte existant doit porter un ou plusieurs profils différents — multi-profils possible depuis le 18.07 (Wortlaut).</dd>
+<dt>Avant</dt><dd><span class="k">istAdmin</span>. Garde-fou anti-lock-out : sur SON PROPRE compte, impossible d'enregistrer une sélection qui ne contient ni <code>master</code> ni <code>chefin</code> — « Du musst Administrator oder Geschäftsführung behalten, sonst verlierst du den Zugang. » (src/legacy/App.jsx:10804-10805). Au moins une rôle doit rester coché (« Mindestens eine Rolle wählen »).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>« ✎ Rollen » sur la ligne du compte → cases à cocher, un profil par colonne.</li>
+<li>Porte <code>admin-accounts</code> action <code>setDroles</code>.</li>
+<li>Trace Verlauf <code>rollen_geaendert</code>, <code>vorher</code>/<code>nachher</code> = liste complète des rôles avant/après (src/legacy/App.jsx:10816-10822).</li>
+<li>Pour CHAQUE domaine de <span class="k">SCHREIB_BEREICHE</span> réellement perdu par le retrait d'un rôle (pas simplement le rôle en moins, mais le DROIT D'ÉCRITURE effectivement perdu, compte tenu des autres rôles restants), une cloche <code>recht_entzogen</code> part au compte concerné SEUL (<code>konto:&lt;id&gt;</code>, jamais <code>dispo:&lt;rolle&gt;</code> qui préviendrait tout le monde) (src/legacy/App.jsx:10849-10861, Q21 03.09).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le compte touché reçoit une cloche nommant précisément les domaines d'écriture perdus ; sa session reste ouverte mais son menu change au prochain changement d'écran — <code>go()</code> relit les droits à chaque navigation, pas seulement à la reconnexion (Q20).</dd>
+<dt>Et ensuite</dt><dd>Un droit AJOUTÉ ne sonne jamais — seule la perte est annoncée.</dd>
+<dt>Bords</dt><dd>Deux retraits d'un même geste écrivent deux cloches distinctes (pas d'id déterministe côté payload) — le second n'efface pas le premier.</dd>
+<dt>Sources</dt><dd>src/legacy/App.jsx:10794-10863</dd>
+</dl>
+</article>
+
+<article class="fn" id="master-passwort-reset">
+<h4>Mein Konto › Team &amp; Rollen › Passwort zurücksetzen</h4>
+<dl>
+<dt>Quand</dt><dd>Un membre de la Dispo a perdu son mot de passe, ou son compte doit être ré-armé après un doute de sécurité.</dd>
+<dt>Avant</dt><dd><span class="k">istAdmin</span>. Refusé si le compte n'existe pas encore (« Noch kein Konto — zuerst einladen. »).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Question « Passwort zurücksetzen? », détail « Das bisherige Passwort gilt sofort nicht mehr. Die Person muss das neue Passwort erhalten. » (src/legacy/App.jsx:10774-10776).</li>
+<li>Génère un mot de passe temporaire (<code>"J"+random+2 chiffres</code>), porte <code>resetPassword</code>.</li>
+<li>Trace Verlauf <code>passwort_zurueckgesetzt</code> — le mot de passe LUI-MÊME n'entre JAMAIS au journal, seul le geste (src/legacy/App.jsx:10782-10783).</li>
+<li>Le nouveau mot de passe s'affiche en lecture seule, copiable, dans une boîte qui ne se ferme ni par Échap ni par un clic à côté — il est déjà posé côté serveur au moment où la boîte s'ouvre.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>L'ancien mot de passe cesse de fonctionner immédiatement — la personne doit recevoir le mot de passe temporaire par un canal hors app (le Master le transmet lui-même) puis le changer sous « Mein Konto → Passwort ändern ».</dd>
+<dt>Et ensuite</dt><dd>—</dd>
+<dt>Bords</dt><dd>—</dd>
+<dt>Sources</dt><dd>src/legacy/App.jsx:10770-10792</dd>
+</dl>
+</article>
+
+<article class="fn" id="master-aktivieren-deaktivieren">
+<h4>Mein Konto › Team &amp; Rollen › Aktivieren / Deaktivieren</h4>
+<dl>
+<dt>Quand</dt><dd>Suspendre temporairement un accès (départ en congé prolongé, doute) sans le supprimer.</dd>
+<dt>Avant</dt><dd><span class="k">istAdmin</span> ; le bouton n'apparaît PAS sur sa propre ligne (<code>!mine(p)</code>, src/legacy/App.jsx:10939) — on ne peut pas se désactiver soi-même.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Bouton « Aktivieren »/« Deaktivieren » → porte <code>setActive</code>.</li>
+<li>Trace Verlauf <code>zugang_aktiviert</code>/<code>zugang_deaktiviert</code>, <code>vorher</code>/<code>nachher</code> = « aktiv »/« inaktiv » (src/legacy/App.jsx:10753-10756).</li>
+<li>Si désactivé : cloche <span class="k">meldeZugangEntzug</span> au compte lui-même — « Dein Zugang wurde deaktiviert. Du kannst dich nicht mehr anmelden und verlierst alle Rechte, bis er wieder aktiviert wird. » (src/legacy/App.jsx:10649-10653).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>La personne désactivée ne peut plus se connecter — elle l'apprend par la cloche si elle avait encore un onglet ouvert, sinon au prochain essai de connexion.</dd>
+<dt>Et ensuite</dt><dd>Réactiver ne sonne pas (seule la perte est annoncée, même doctrine que le retrait de rôle).</dd>
+<dt>Bords</dt><dd>« S-139 : un compte est désactivé → il ne peut plus rien, ET ON SAIT QUAND » — corrigé après un test en production où le Verlauf ne gardait rien du tout (n°127).</dd>
+<dt>Sources</dt><dd>src/legacy/App.jsx:10721-10760</dd>
+</dl>
+</article>
+
+<article class="fn" id="master-compte-supprimer">
+<h4>Mein Konto › Team &amp; Rollen › Löschen (supprimer un accès)</h4>
+<dl>
+<dt>Quand</dt><dd>Un accès Dispo doit disparaître définitivement — départ, erreur de création.</dd>
+<dt>Avant</dt><dd><span class="k">istAdmin</span> ; jamais sur son propre compte (<code>!mine(p)</code>). Question avec mot LÖSCHEN, détail « Die Person kann sich danach nicht mehr anmelden. » (src/legacy/App.jsx:10762-10763).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Porte <code>admin-accounts</code> action <code>delete</code>.</li>
+<li>Trace Verlauf <code>zugang_geloescht</code>.</li>
+<li>Cloche <span class="k">meldeZugangEntzug</span> — « Dein Zugang wurde gelöscht. Du kannst dich nicht mehr anmelden, alle Rechte sind entzogen. »</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Disparition immédiate et sans retour de la ligne du compte ; l'e-mail redevient disponible pour une nouvelle invitation.</dd>
+<dt>Et ensuite</dt><dd>Sans retour — contrairement à la désactivation, aucun bouton ne réactive un compte supprimé.</dd>
+<dt>Bords</dt><dd>—</dd>
+<dt>Sources</dt><dd>src/legacy/App.jsx:10761-10769</dd>
+</dl>
+</article>
+
+<article class="fn" id="master-ma-konto-einladen">
+<h4>Stammdaten › Mitarbeiter › Konto › Einladen (compte du Mitarbeiter)</h4>
+<dl>
+<dt>Quand</dt><dd>Un Mitarbeiter fraîchement créé dans les Stammdaten doit accéder à sa propre app.</dd>
+<dt>Avant</dt><dd>Colonne « Konto » visible seulement si <span class="k">isAdmin</span> (master/chefin). Bouton désactivé si le Mitarbeiter n'a pas d'e-mail, ou si la liste des comptes n'a pas pu être lue (<code>kontenFehler</code> — S32 : « échec ≠ absence », on ne propose pas d'inviter tant qu'on ne sait pas si un compte existe déjà, src/legacy/App.jsx:11573-11580).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Bouton « Einladen » sur la ligne du Mitarbeiter → même porte <code>admin-accounts</code> <code>invite</code>, rôle <code>mitarbeiter</code>, lié à <code>mitarbeiter_id</code>.</li>
+<li>« Ein Mitarbeiter-Konto ist strikt an diesen Namen gebunden. » (src/legacy/App.jsx:11583).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Mitarbeiter reçoit son e-mail d'invitation, choisit son mot de passe, retrouve à la connexion son planning, ses heures et son profil déjà remplis par les Stammdaten.</dd>
+<dt>Et ensuite</dt><dd>Le statut passe de « ⏳ Eingel. » à « ✓ Aktiv » dès confirmation.</dd>
+<dt>Bords</dt><dd>Reset/Löschen du compte MA disponibles sur la même ligne, mêmes portes que côté Dispo.</dd>
+<dt>Sources</dt><dd>src/legacy/App.jsx:11545, 11573-11583</dd>
+</dl>
+</article>
+
+<article class="fn" id="master-schreibrecht-case">
+<h4>Stammdaten › Schreibrechte › cocher/décocher une case</h4>
+<dl>
+<dt>Quand</dt><dd>Le droit d'écrire dans un des treize domaines réglables (Einsatztabelle, Material, Fuhrpark, Bestätigungen, Durchführung, Nachträge, Monatsabschluss, Leistungsnachweise, Einsatz-Freigabe, Büro-Stunden, Kraftstoff, Unterkunft, Fahrgemeinschaften, Dateien, Schwarzes Brett, Kosten-Zuordnung, Entscheidungen, Lohn/Abzüge/Export…) doit changer par rapport au Wortlaut standard.</dd>
+<dt>Avant</dt><dd><span class="k">DARF_RECHTE_AENDERN</span> = master, chefin, teamleiter (src/lib/roles.js:885) — le Teamleiter peut donc régler la même matrice que le Master. La case « master » de CHAQUE domaine est TOUJOURS désactivée (<span class="k">unentziehbar(bereich)</span> — les rôles du cercle des trois restent là où le standard les porte déjà, Q9 03.09) ; même sans cette garde visuelle, <span class="k">schreibRollen</span> réinjecte <code>master</code> dans toute liste effective qui ne le contient pas (src/lib/roles.js:898) — <b>personne, pas même le Master lui-même via un décochage, ne peut retirer « master » d'un domaine</b>.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran Stammdaten → table « SCHREIBRECHTE — WER DARF IN WELCHEM BEREICH SCHREIBEN » → case par rôle/domaine.</li>
+<li>Refus AVANT écriture si la liste finale est invalide : <span class="k">schreibRechteFehler</span> — « Mindestens eine Rolle wählen », « Unbekannte Rolle », ou « Diese Profile behalten ihr Schreibrecht: … » (src/lib/roles.js:931-940).</li>
+<li>Écriture dans <code>stammdaten.schreibrechte[bereich]</code>.</li>
+<li>Trace Verlauf <code>schreibrechte_geaendert</code>, <code>ref</code> = domaine + libellé traduit (S19, pour que le libellé apparaisse en clair dans le journal, pas seulement la clé technique).</li>
+<li>Cloche à <code>master</code> ET <code>chefin</code> (typ <code>recht_geaendert</code>, priorité « wichtig ») — « ceux qui répondent de la maison » (S83) — PLUS une cloche « kritisch » à chaque profil directement touché, dans le sens perdu (« Schreibrecht entzogen ») ou gagné (« Schreibrecht erhalten »), jamais à master/chefin en double (S31).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le profil qui perd le droit voit son bouton d'écriture disparaître au prochain écran (pas F5, la relecture se fait à chaque navigation) — mais SA session reste ouverte : « une vue empruntée n'écrit jamais » n'est pas le sujet ici, c'est le droit réel qui change en vivant.</dd>
+<dt>Et ensuite</dt><dd>Impacte directement <span class="k">darfSchreiben(bereich, drole, overrides)</span>, consultée à chaque porte du dépôt concerné (kraftstoff, unterkunft, ln, abschluss…).</dd>
+<dt>Bords</dt><dd>Une surcharge vide retombe TOUJOURS sur le standard du Wortlaut, jamais sur « personne » (03.09, défaut ⑤ corrigé).</dd>
+<dt>Sources</dt><dd>src/lib/roles.js:702-885, 887-941 · src/legacy/App.jsx:11096, 11119-11223, 11502-11524</dd>
+</dl>
+</article>
+
+<article class="fn" id="master-schreibrecht-standard">
+<h4>Stammdaten › Schreibrechte › Standard (effacer une surcharge)</h4>
+<dl>
+<dt>Quand</dt><dd>Revenir à la règle par défaut du Wortlaut pour un domaine, après une surcharge devenue inutile.</dd>
+<dt>Avant</dt><dd>Le bouton « Standard » n'apparaît que si une surcharge existe réellement pour ce domaine (<code>eigen</code>, une liste non vide dans <code>sd.schreibrechte[b]</code>).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Bouton « Standard » sur la ligne du domaine.</li>
+<li>Supprime la clé de <code>sd.schreibrechte</code> — la fonction <span class="k">schreibRollen</span> retombe alors sur <code>SCHREIB_BEREICHE[bereich].standard</code>.</li>
+<li>Même trace/cloche que le décochage (<span class="k">rechteSpur</span>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Idem qu'un changement de case — cloches aux profils qui gagnent ou perdent par rapport à la surcharge effacée.</dd>
+<dt>Et ensuite</dt><dd>—</dd>
+<dt>Bords</dt><dd>—</dd>
+<dt>Sources</dt><dd>src/legacy/App.jsx:11218-11223, 11523</dd>
+</dl>
+</article>
+
+<article class="fn" id="master-sperrregel">
+<h4>Stammdaten › Nachweise › Sperrregel für die Planung</h4>
+<dl>
+<dt>Quand</dt><dd>Décider si un Mitarbeiter sans document à jour reste planifiable (règle « Standard ») ou est bloqué dès qu'un document requis manque, même non expiré (règle « auch_fehlend »).</dd>
+<dt>Avant</dt><dd><span class="k">darfDokumentRegel(drole)</span> — pas la même garde que la matrice : elle inclut la Verwaltung (S35, 04.09.2026 : « c'est son métier, et le scénario l'envoie basculer le régime »), en plus de master/chefin/teamleiter.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Question <span class="k">frage()</span>, <code>gefahr:true</code> si passage au régime strict, détail explicite sur ce que chaque régime bloque (src/legacy/App.jsx:11106-11111).</li>
+<li>Porte <span class="k">dokumentRegelSetzen(r,{drole, stammdaten, schreiben})</span> — si des Mitarbeiter deviennent nouvellement bloqués, toast « N Mitarbeiter neu gesperrt ».</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Les Mitarbeiter nouvellement bloqués reçoivent une cloche (portée par <code>dokumentRegelSetzen</code>) ; l'Einsatzleitung/Teamleiter les voit disparaître de la liste des planifiables dans la Disposition.</dd>
+<dt>Et ensuite</dt><dd>« Ein erneuerter Nachweis hebt die Sperre sofort auf. »</dd>
+<dt>Bords</dt><dd>—</dd>
+<dt>Sources</dt><dd>src/legacy/App.jsx:11097-11118, 11484-11495</dd>
+</dl>
+</article>
+
+<article class="fn" id="master-mitarbeiter-crud">
+<h4>Stammdaten › Mitarbeiter › ajouter / retirer un Mitarbeiter</h4>
+<dl>
+<dt>Quand</dt><dd>Une embauche ou un départ.</dd>
+<dt>Avant</dt><dd>Toute personne qui ouvre Stammdaten peut ajouter/retirer une ligne — ce n'est PAS gardé par <code>darfRegelnAendern</code> ni <code>isAdmin</code> dans ce fragment (contrairement à la colonne Konto, elle bien réservée à <span class="k">isAdmin</span>) : Teamleiter et Verwaltung, qui voient aussi <code>stamm</code>, peuvent créer/retirer un Mitarbeiter au même titre que le Master.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>« + Mitarbeiter » → <span class="k">neuerMitarbeiterMitSpur()</span> crée une fiche vide et trace <code>mitarbeiter_angelegt</code> dès la création (02.09, avant : aucune trace de naissance d'un Mitarbeiter).</li>
+<li>« × » sur une ligne → question, détail « Der Eintrag, sein Stundenlohn und seine Dokumente verschwinden (Dokumente werden archiviert, im Verlauf nachlesbar). Geleistete Schichten, Nachweise und der Verlauf bleiben. », « Dieser Schritt ist unwiderruflich. », mot LÖSCHEN.</li>
+<li><span class="k">mitarbeiterEntfernen(sd,i)</span> retire la fiche et le taux horaire ; trace <code>mitarbeiter_entfernt</code> avec le taux horaire ET la date de sortie inscrite (<code>sd.austritte</code>) ; <span class="k">verwaltungRepository.mitarbeiterEntfernt</span> archive ses documents (jamais orphelins).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Lohn-Monat porte désormais la date de sortie sous le nom de la personne ; le plan ne propose plus cette personne.</dd>
+<dt>Et ensuite</dt><dd>Les Nachweise/qualifications archivées libèrent le Dokumenttyp s'il n'est plus utilisé par personne.</dd>
+<dt>Bords</dt><dd>Toute modification de champ (nom, adresse, téléphone…) trace <code>mitarbeiter_geaendert</code> ; changer l'adresse de départ invalide les distances déjà calculées vers cette personne (<span class="k">distanzRepository.adresseGeaendert</span>).</dd>
+<dt>Sources</dt><dd>src/legacy/App.jsx:11243-11330, 11525-11582</dd>
+</dl>
+</article>
+
+<article class="fn" id="master-speicher-freigeben">
+<h4>Speicher › libérer les fichiers (LN, AU, Lohn)</h4>
+<dl>
+<dt>Quand</dt><dd>L'espace de stockage se rapproche de la limite (visible aussi dans la carte « Speicher/Quota » de Diagnose).</dd>
+<dt>Avant</dt><dd>Vue partagée avec <code>chefin</code> et <code>lohn</code> ; <code>vollzugriff</code> (libération des Anträge et fiches de paie, pas seulement les LN) réservé à <code>["master","chefin"].includes(drole)</code> (src/legacy/App.jsx:8298).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>« Belegt (Dateien gesamt) » — total mesuré via <span class="k">state:fileindex</span>, réunion de TOUTES les catégories connues + l'index complet (corrigé n°171, un fichier de Datencenter affichait 0 KB avant cette réunion).</li>
+<li>Libération semaine par semaine des LN non validés (question si des LN ne sont pas encore « geprüft », puis mot LÖSCHEN) ; libération globale des AU (Anträge) et des fiches de paie pour <code>vollzugriff</code>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le statut/nom des pièces reste visible, seul le binaire disparaît (« Status &amp; Namen bleiben erhalten »).</dd>
+<dt>Et ensuite</dt><dd>—</dd>
+<dt>Bords</dt><dd>Un id de fichier dont le binaire n'existe déjà plus n'est pas compté deux fois.</dd>
+<dt>Sources</dt><dd>src/legacy/App.jsx:8297-8370</dd>
+</dl>
+</article>
+
+<article class="fn" id="master-mois-reouvrir">
+<h4>Lohn-Monat › Monat wieder öffnen (réouverture d'un mois clos)</h4>
+<dl>
+<dt>Quand</dt><dd>Un mois de paie déjà clôturé doit être corrigé (heures, taux, suppléments).</dd>
+<dt>Avant</dt><dd><span class="k">darfSchreiben("abschluss", drole, schreibRechte)</span> — standard <code>["master","chefin","lohn"]</code> (src/lib/roles.js:718) : le Master partage EXACTEMENT ce droit avec chefin et lohn, il n'y est pas seul. Un motif est obligatoire ; le mois doit être <code>"geschlossen"</code> (sinon « Monat ist nicht geschlossen »).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran Lohn-Monat → bouton « Monat wieder öffnen » → question détaillant « Die Stunden und Sätze dieses Monats werden wieder änderbar. Der Vorgang steht mit deinem Namen und diesem Grund im Verlauf, und der Mitarbeiter wird benachrichtigt. » (src/modules/abschluss/components/MonatsAbschluss.jsx:165-172).</li>
+<li>Porte <span class="k">abschlussRepository.oeffnen({monat, grund, rolle, akteur})</span> : pose D'ABORD un point de restauration (<span class="k">monatOeffnenSicherung</span>, S13 — c'était le SEUL geste de cette famille sans filet avant le 05.09) — best-effort : si le point échoue, la réouverture se fait quand même, mais la ligne de Verlauf porte <code>sicherungVom:null</code> ET le motif de l'échec, jamais un filet fantôme (src/modules/abschluss/repository.js:173-201).</li>
+<li>Écrit <code>status:"offen"</code>, efface <code>geschlossenVon/geschlossenAm/erzwungen</code>, garde un historique complet dans <code>verlauf[]</code> du mois lui-même.</li>
+<li>Trace Verlauf <code>lohn_monat_wieder_geoeffnet</code> (libellé « Lohnmonat wieder geöffnet », src/modules/verlauf/aktionen.js:227).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd><b>Aucune cloche n'est envoyée</b> — malgré le texte affiché à l'écran (« der Mitarbeiter wird benachrichtigt »), la porte <span class="k">abschlussRepository.oeffnen</span> n'appelle aucune fonction de notification : ni <code>melde</code> ni <code>notificationsRepository.sende</code> n'apparaissent dans son corps (src/modules/abschluss/repository.js:166-238). C'est une promesse d'écran non tenue par la porte.</dd>
+<dt>Et ensuite</dt><dd>Le Lohn du mois redevient éditable pour tous les Mitarbeiter concernés ; le point de restauration créé ici est celui que Diagnose propose de rendre (voir « Stand vor Monats-Wiedereröffnung wiederherstellen »).</dd>
+<dt>Bords</dt><dd>Le texte du bouton de CLÔTURE dit « nur die Geschäftsführung kann den Monat wieder öffnen » (src/modules/abschluss/components/MonatsAbschluss.jsx:128) — plus étroit que la réalité de la porte, qui accepte aussi <code>lohn</code> (et <code>master</code>).</dd>
+<dt>Sources</dt><dd>src/modules/abschluss/repository.js:160-239 · src/modules/abschluss/components/MonatsAbschluss.jsx:148-183 · src/lib/roles.js:718</dd>
+</dl>
+</article>
+
+<article class="fn" id="master-personalakte-trennen">
+<h4>Verwaltung › Personalakte trennen (migration automatique, PAS un bouton du Master)</h4>
+<dl>
+<dt>Quand</dt><dd>À CHAQUE ouverture de l'écran Verwaltung — pas sur décision explicite du Master.</dd>
+<dt>Avant</dt><dd>N'importe quel rôle qui peut voir la Verwaltung déclenche cette migration au montage de l'écran — <code>vw.personalakteTrennen && vw.personalakteTrennen().catch(()=>{})</code> (src/modules/verwaltung/components/VerwaltungBereich.jsx:72). D'après la migration SQL sœur, les trois rôles habilités à lire la part sensible (<code>personal.select</code>) sont <code>verwaltung</code>, <code>geschaeftsfuehrung</code>, <code>administrator</code> — donc le Master n'est qu'UN des trois déclencheurs possibles, pas un geste qui lui est réservé.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Porte <span class="k">verwaltungRepository.personalakteTrennen()</span> : relit <code>state:verwaltung</code>, repère chaque document qui porte encore une part sensible (fichier, nom, note) ou un accès médical.</li>
+<li>Si rien à déplacer : rend <code>{verschoben:0}</code> SANS écrire — idempotent (src/modules/verwaltung/repository.js:344).</li>
+<li>Sinon, déménage la part sensible vers <code>state:personalakte</code> (fermée par RLS aux trois rôles ci-dessus), laisse dans <code>state:verwaltung</code> ce qui sert à planifier (échéances, statut de contrôle sans le motif).</li>
+<li>Trace <code>spure({aktion:"personalakte_getrennt", akteur:"System", details:{dokumente, medizinischZugriffe}})</code> — libellé « Personalakte getrennt » (src/modules/verlauf/aktionen.js:255) — l'acteur écrit est littéralement « System », pas le nom du Master connecté.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien de visible pour un rôle SANS <code>personal.select</code> (kraftstoff, par exemple) : la lecture réunie (<span class="k">uebersicht()</span>) lui rend les mêmes échéances et le même verrou de planification qu'avant — sans la part sensible.</dd>
+<dt>Et ensuite</dt><dd>—</dd>
+<dt>Bords</dt><dd>Un second passage ne redéplace rien (<code>{verschoben:0}</code>) — la migration est sans effet répété.</dd>
+<dt>Sources</dt><dd>src/modules/verwaltung/repository.js:326-361 · src/modules/verwaltung/hooks.js:100 · src/modules/verwaltung/components/VerwaltungBereich.jsx:72 · src/modules/verwaltung/__tests__/n403-die-personalakte-hat-ihre-eigene-tuer.test.js:125-137</dd>
+</dl>
+</article>
+
+<h3>Ce que ce profil ne peut pas faire, et pourquoi</h3>
+<ul>
+<li><b>Se retirer lui-même l'accès admin.</b> Sur son propre compte, une sélection de rôles sans <code>master</code> ni <code>chefin</code> est refusée à l'écran : « Du musst Administrator oder Geschäftsführung behalten, sonst verlierst du den Zugang. » (src/legacy/App.jsx:10804-10805) — un garde-fou anti-lock-out.</li>
+<li><b>Se désactiver ou se supprimer lui-même.</b> Les boutons « Deaktivieren » et « Löschen » n'apparaissent pas sur sa propre ligne (<code>!mine(p)</code>, src/legacy/App.jsx:10939-10940).</li>
+<li><b>Décocher « master » d'un domaine de la matrice Schreibrechte.</b> La case est toujours désactivée (<span class="k">unentziehbar</span>) et même une surcharge qui l'omettrait serait réinjectée automatiquement par <span class="k">schreibRollen</span> (src/lib/roles.js:898, 925-928).</li>
+<li><b>Lancer un Werksreset pendant que la Démo globale tourne.</b> La porte refuse : « Erst die globale Demo ausschalten — der Reset gilt der echten Welt. » (src/modules/demo/global.js:442-443).</li>
+<li><b>Vider les tableaux, les protocoles ou lancer un Werksreset sans motif.</b> Les trois portes jettent « Grund ist Pflicht » — même les blancs seuls sont refusés.</li>
+<li><b>Écraser un état avec une photo vide.</b> <span class="k">backupPruefen(obj,{leerVerbieten:true})</span> refuse une restauration manuelle « bien formée et parfaitement vide » ; les photos automatiques comparent le CONTENU, pas seulement le nombre de clés, avant de remplacer la précédente (règle « la plus pleine reste »).</li>
+<li><b>Voir un compte Dispo sans que la liste des comptes ait pu être lue.</b> En cas d'échec réseau (401/403), l'écran affiche le motif exact au lieu de proposer « Einladen » à tort — <span class="k">kontenFehler</span> (S32).</li>
+<li><b>Réouvrir un mois clos SEUL.</b> Malgré la porte technique partagée avec <code>chefin</code>/<code>lohn</code>, le texte affiché au moment de fermer un mois dit explicitement que seule la « Geschäftsführung » rouvre — un raccourci de l'écran, pas une garde de la porte, mais c'est ce que le Master lit avant de fermer un mois.</li>
+</ul>
+
+<h3>Interactions avec les autres profils</h3>
+<div class="table-scroll"><table>
+<tr><th>Avec</th><th>Il lui envoie</th><th>Il reçoit de lui</th><th>Par quel canal</th></tr>
+<tr><td>Geschäftsführung (chefin)</td><td>Cloches <code>werksreset</code>, <code>dashboards_zurueckgesetzt</code>, <code>recht_geaendert</code> (les deux répondent de la maison) ; partage exact des droits <code>istAdmin</code> (comptes, matrice) et du domaine <code>abschluss</code></td><td>Rien d'automatique — la chefin n'a pas accès à Diagnose, donc aucune cloche ne remonte de cet écran vers le Master</td><td>notifications typ <code>werksreset</code>/<code>dashboards_zurueckgesetzt</code>/<code>recht_geaendert</code>, priorité haute/wichtig, cible <code>view:"verlauf"</code></td></tr>
+<tr><td>Teamleiter</td><td>Cloche <code>recht_geaendert</code> si son droit change ; peut être invité/désactivé/supprimé par le Master</td><td>Peut lui-même régler la même matrice Schreibrechte (<span class="k">DARF_RECHTE_AENDERN</span>)</td><td>Verlauf domaine <code>zugaenge</code>/<code>stammdaten</code>, cloches <code>recht_geaendert</code></td></tr>
+<tr><td>Verwaltung</td><td>Peut être invitée/désactivée ; partage le droit de régler la Sperrregel des documents (<span class="k">darfDokumentRegel</span>)</td><td>Déclenche elle aussi <code>personalakteTrennen</code> à l'ouverture de son écran (acteur « System », pas nominatif)</td><td>Verlauf <code>zugaenge</code>/<code>stammdaten</code></td></tr>
+<tr><td>Lohn (Lohnbuchhaltung)</td><td>Peut lui retirer/donner le droit <code>abschluss</code>/<code>lohn_export</code> via la matrice</td><td>Partage à l'identique le droit de fermer/rouvrir un Lohn-Monat</td><td>Verlauf domaine <code>lohn</code>, cloches <code>recht_geaendert</code></td></tr>
+<tr><td>Mitarbeiter</td><td>Crée son compte (Einladen), réinitialise son mot de passe, l'archive à son départ, ajuste son taux horaire et sa fiche</td><td>Rien de direct — le Mitarbeiter ne peut pas contacter le Master par un canal dédié</td><td>e-mail d'invitation, Verlauf <code>stammdaten</code>/<code>zugaenge</code></td></tr>
+<tr><td>Tout profil touché par la matrice</td><td>Cloche <code>recht_geaendert</code> (kritisch) nommant le domaine perdu ou gagné</td><td>—</td><td>notifications, cible <code>view:"konto"</code></td></tr>
+</table></div>
+</section>

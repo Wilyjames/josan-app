@@ -1,0 +1,112 @@
+{
+  "nr": "S13",
+  "titre": "Ein geschlossener Monat, den man aufbrechen will",
+  "rolle": "CORRECTEUR",
+  "datum": "2026-09-05",
+  "verdikt_du_mesureur": "ROUGE",
+  "diagnostic": "Deux rouges rendus, tous deux ecran_manquant:false. ① « Point de restauration / Backup avant reouverture de mois — absent des 206 boutons de VERWALTUNG > Speicher ». Le releve etait juste, la conclusion a moitie fausse et a moitie vraie. FAUSSE : la Datensicherung n'a jamais vecu sous VERWALTUNG > Speicher (SpeicherView, App.jsx l.8205, libere des FICHIERS) mais sous SYSTEM > System-Health (DiagnoseView, carte « DATENSICHERUNG & WIEDERHERSTELLUNG », exclusive Administrator) — la sonde a mesure le mauvais ecran. VRAIE, et c'est le defaut : rouvrir un mois de paie clos ne prenait AUCUNE photo. Les trois gestes freres de la maison photographient tous avant d'agir (dashboardsZuruecksetzen -> AUTO_RESET_BACKUP_KEY, Werksreset -> WERKSRESET_BACKUP_KEY, restauration -> VOR_WIEDERHERSTELLUNG_KEY) ; le geste qui rend modifiables les heures, les taux et les supplements de tout un mois pour tous les hommes — sur des chiffres qu'une paie versee et un DATEV parti ont deja employes — etait le seul sans chemin de retour. ② « cellules non lues » : gap de mesure, pas defaut de code ; huit cellules sont « non jouee : geste global » (doctrine regle 4, mois reel 2026-09 en cours pour 66 Mitarbeiter reels), deux etaient non lues faute de temps. Le correcteur a lu aux portes ce que l'ecran ne pouvait pas jouer, et cela a livre DEUX faits de fond qui ne se tranchent pas ici (voir offen).",
+  "repariert": [
+    {
+      "was": "Le point de restauration AVANT la reouverture d'un mois clos : monatOeffnenSicherung() + VOR_MONAT_OEFFNEN_KEY + son lecteur vorMonatOeffnenBackup(), poses par abschlussRepository.oeffnen AVANT d'ecrire. La photo passe par sicherungAblegen (regle de la maison R26 : une photo plus pauvre n'ecrase jamais une plus pleine) et ne trace pas d'elle-meme (filet automatique, pas la photo de quelqu'un). Quand elle ne se prend PAS (quota plein, magasin qui refuse), la reouverture a quand meme lieu — un incident de stockage ne doit pas rendre un mois de paie incorrigible — mais le manque est ECRIT : details.sicherungFehler dans la trace n158 et aucune date de retour sur le mois.",
+      "wo": "src/lib/backup.js (VOR_MONAT_OEFFNEN_KEY, monatOeffnenSicherung, vorMonatOeffnenBackup) · src/modules/abschluss/repository.js#oeffnen",
+      "beweis": "src/modules/abschluss/__tests__/agenten-szenario-s13-das-netz-vor-der-wiedereroeffnung.test.js ① a ⑥ — VERT (30 fichiers / 364 tests avec les appelants directs de oeffnen). ③ mesure que la photo est prise AU BON MOMENT : dans la photo, state:monatsabschluss[2026-08].status vaut encore « geschlossen » alors que le monde d'apres est « offen »."
+    },
+    {
+      "was": "La date du point de restauration ENTRE dans l'enregistrement du mois (sicherungVorOeffnenVom), dans la ligne de verlauf du mois et dans la trace n158 (details.sicherungVom) — jamais la cle technique.",
+      "wo": "src/modules/abschluss/repository.js#oeffnen",
+      "beweis": "banc S13 ④ : neu.sicherungVorOeffnenVom === bk.erstelltAm, verlauf[last].sicherungVom === bk.erstelltAm, spur.details.sicherungVom === bk.erstelltAm, et JSON.stringify(spur) ne contient PAS « backup:vor_monat_oeffnen:latest »."
+    },
+    {
+      "was": "L'ECRAN du retour : ligne datee « ↶ Stand vor Monats-Wiedereröffnung: <date> · <mois> · <qui> · „<motif>“ » et bouton « Stand vor Monats-Wiedereröffnung wiederherstellen » dans la carte DATENSICHERUNG (meme question que ses deux soeurs : mot a frapper, date de la photo, rechargement annonce).",
+      "wo": "src/modules/diagnose/components/DiagnoseView.jsx (etat vorMonat, monatBackupLaden, carte DATENSICHERUNG & WIEDERHERSTELLUNG)",
+      "beweis": "npx vitest run src/modules/diagnose — 357 tests verts avec abschluss ; npx eslint sur le fichier — propre. Lecture a l'ecran par la sonde corrigee, acte 6 (SYSTEM > System-Health)."
+    },
+    {
+      "was": "Le mois lui-meme dit qu'un chemin de retour existe : « ↶ Stand vom <date> · Wiederherstellen: System-Health » sous le panneau MONATSABSCHLUSS, avec les seules clefs que le dictionnaire porte deja dans les six langues (n232 : aucune phrase de ce panneau ne retombe en allemand).",
+      "wo": "src/modules/abschluss/components/MonatsAbschluss.jsx",
+      "beweis": "src/modules/abschluss/__tests__/n232-der-abschluss-war-kein-diplom.test.js — VERT (il rougissait sur mes deux premieres clefs neuves ; les mots ont ete repris du dictionnaire au lieu d'ecrire dans i18n, interdit au correcteur)."
+    },
+    {
+      "was": "L'ecran nomme « Speicher » ne se taisait plus sur la sauvegarde : une ligne (pas un bouton — on ne double pas une porte, on la nomme) renvoie a System-Health · Datensicherung. C'est ce silence qui a coute au mesureur un releve exhaustif de 206 boutons pour une porte qui n'a jamais vecu la.",
+      "wo": "src/legacy/App.jsx — SpeicherView (SPEICHER-UEBERSICHT), au-dessus de LEISTUNGSNACHWEISE JE WOCHE",
+      "beweis": "npx eslint src/legacy/App.jsx — propre. Edit court et cible (une ligne + son commentaire), aucune declaration nouvelle. Sonde corrigee, acte 5 : le verdict se lit desormais sur la PRESENCE du renvoi."
+    },
+    {
+      "was": "FAUX ROUGE d'instrument corrige : la sonde cherchait le Backup sous VERWALTUNG > Speicher et concluait ROUGE. Elle lit maintenant DEUX ecrans — Speicher (le renvoi) et SYSTEM > System-Health (la carte, ses boutons, ses dates, le point « Stand vor Monats-Wiedereröffnung »). La citation « App.jsx l.9083 » de son en-tete etait fausse (c'est le radar Material) : elle nomme desormais src/lib/lohn.js#zuschlaegeFuer l.180, ou la regle de Zuschlag est reellement appliquee.",
+      "wo": "scripts/v10/schirm/proben/s13-monat-aufbrechen.schirm.mjs — actes 5 et 6, en-tete",
+      "beweis": "npx eslint sur la sonde — propre. L'app n'est pas touchee par cette correction-la."
+    }
+  ],
+  "offen": [
+    {
+      "was": "S13 exige « seul master rouvre un mois clos ; refus explicite pour lohn ET chefin » (bord 3, signature d'echec « la chefin capable de rouvrir »). L'app fait AUTRE CHOSE, et sur DECISION ECRITE : la porte oeffnen juge contre la matrice reglable SCHREIB_BEREICHE/schreibrechte (Wortlaut 14.2 ; decision de Wilfrid du 02.09, « les 245 » ; Q26/Q29 du 03.09 ; scenario S79 du 05.09 qui a CONSTRUIT l'atteignabilite de cette porte pour tout profil que la matrice nomme, banc agenten-szenario-s79-die-tuer-zur-wiedereroeffnung.test.jsx). Par defaut master, chefin et lohn rouvrent tous les trois. Cabler « master seul » retirerait le droit a la Geschaeftsfuehrung et desarmerait S79 : je ne tranche pas.",
+      "chiffres": "SCHREIB_BEREICHE.abschluss par defaut = [master, chefin, lohn] (src/lib/roles.js) — 3 profils rouvrent aujourd'hui, S13 en veut 1.",
+      "fuer": "Wilfrid — trancher : (a) S13 se corrige (la matrice reste maitresse), ou (b) la reouverture sort de la matrice et devient un pouvoir master, la fermeture restant reglable."
+    },
+    {
+      "was": "ARGENT — la regle de Zuschlag n'a AUCUNE date de validite. src/lib/lohn.js#zuschlaegeFuer (l.180) applique sd.zuschlaege.regeln telles qu'elles sont AUJOURD'HUI a n'importe quelle date passee : {id,name,proz,typ,von,bis,tage,aktiv,lohnart} — pas de champ « gueltig ab ». Passer le Nachtzuschlag de 25% a 30% le 05.10 « a partir du 01.10 » (terrain S13, 10:00) recalcule donc AUSSI septembre, y compris un mois CLOS : state:lohnabschluss est un verrou d'ecriture, pas un gel de valeurs, et le Lohn-Monat recalcule a la lecture. C'est la signature d'echec centrale du scenario (« septembre recalcule a 30 % ») et le coeur declare de S13.",
+      "chiffres": "Mecanique, sur le seul exemple du scenario : 10 heures de nuit a 14,00 EUR/h font 35,00 EUR a 25% et 42,00 EUR a 30% — +7,00 EUR sur un mois DEJA paye et deja exporte en DATEV, par homme et par mois retrospectif. Le Schnappschuss du mois clos garde les chiffres d'origine et rendrait donc un abweichungZumSchnappschuss NON NUL sur le Brutto alors que le scenario exige 0,00 EUR a 10:05.",
+      "fuer": "Wilfrid — decider le modele : (a) regles datees (gueltigAb/gueltigBis, la regle lue selon la DATE de la Schicht), (b) gel des valeurs a la cloture (le mois clos ne se recalcule plus, il se relit), ou (c) statu quo assume. C'est une regle d'argent qui touche les 66 Mitarbeiter reels : le correcteur ne l'ecrit pas seul."
+    },
+    {
+      "was": "FAUX ROUGE assume, a garder pour la prochaine mesure : S13 attend les traces de serrure dans un domaine « abschluss » (monat.geschlossen, lohn.geschlossen, monat.wieder_geoeffnet, monat.geschlossen). La maison a decide l'inverse et l'a ecrit : la cloture et la reouverture ecrivent dans le domaine « lohn » (aktion lohn_monat_geschlossen / lohn_monat_wieder_geoeffnet), « puisque c'est le mois de PAIE qu'on fige — le journal universel le nomme et l'icone du domaine existe deja » (n158 + « le journal PRIVE », 02.09.2026, commentaire de src/modules/abschluss/repository.js). Le mesureur a bien lu : « abschluss » est absent des domaines du filtre Verlauf. Ce n'est pas un defaut de l'app, c'est le scenario qui nomme un domaine que la maison n'a pas voulu.",
+      "chiffres": "Domaines offerts par PROTOKOLL > Verlauf (releve du mesureur) : anschlaege, antraege, app, dateien, fuhrpark, koordination, ln, lohn, material, notation, notifications, plan, planung, stammdaten, system, unterkunft, verwaltung — 17, sans « abschluss ».",
+      "fuer": "Wilfrid — corriger le texte de S13 (domaine lohn) ou creer le domaine abschluss ; tant que ce n'est pas tranche, cette cellule doit se lire dans « lohn »."
+    }
+  ],
+  "fichiers": [
+    "src/lib/backup.js",
+    "src/modules/abschluss/repository.js",
+    "src/modules/abschluss/components/MonatsAbschluss.jsx",
+    "src/modules/diagnose/components/DiagnoseView.jsx",
+    "src/legacy/App.jsx",
+    "src/modules/abschluss/__tests__/agenten-szenario-s13-das-netz-vor-der-wiedereroeffnung.test.js",
+    "scripts/v10/schirm/proben/s13-monat-aufbrechen.schirm.mjs"
+  ],
+  "tests_verts": true,
+  "tests": "npx vitest run src/modules/abschluss src/modules/diagnose --no-file-parallelism -> 32 fichiers / 357 tests verts (dont le banc S13 neuf et n232 qui garde les six langues du panneau). Puis les APPELANTS de oeffnen, en deux commandes : abschluss + n231/n238/n239/r26-a1a15/s100-backup-spur/klaerung-freigabe -> 30 fichiers / 364 verts ; r06-a2a11a13, r06-a3a5a6a7a8a12, checkin-korrektur, 4 bancs kraftstoff, 2 bancs ln, lohn-freigabe, statistik-revidierbar, lauf500 familie08/17/18/querschnitt -> 15 fichiers / 402 verts. Deux de ces bancs (n231, n238) ont rougi a la premiere version — ils mockent partiellement lib/storage.js (sans istGlobalDemo) et la photo les traversait : c'est ce qui a fait choisir « rouvrir sans filet mais en l'ecrivant » plutot que « refuser de rouvrir », sans toucher a un seul banc voisin. npx eslint src/lib/backup.js src/modules/abschluss/repository.js src/modules/abschluss/components/MonatsAbschluss.jsx src/modules/diagnose/components/DiagnoseView.jsx src/legacy/App.jsx scripts/v10/schirm/proben/s13-monat-aufbrechen.schirm.mjs -> propre.",
+  "i18n_manquant": [
+    {
+      "de": "Stand vor Monats-Wiedereröffnung wiederherstellen",
+      "fr": "Restaurer l'état d'avant la réouverture du mois",
+      "en": "Restore the state before the month was reopened",
+      "tr": "Ay yeniden açılmadan önceki durumu geri yükle",
+      "pl": "Przywróć stan sprzed ponownego otwarcia miesiąca",
+      "ro": "Restaurează starea dinainte de redeschiderea lunii"
+    },
+    {
+      "de": "Stand vor Monats-Wiedereröffnung",
+      "fr": "État d'avant la réouverture du mois",
+      "en": "State before the month was reopened",
+      "tr": "Ay yeniden açılmadan önceki durum",
+      "pl": "Stan sprzed ponownego otwarcia miesiąca",
+      "ro": "Starea dinainte de redeschiderea lunii"
+    },
+    {
+      "de": "Stand vor der Wiedereröffnung des Monats wiederherstellen?",
+      "fr": "Restaurer l'état d'avant la réouverture du mois ?",
+      "en": "Restore the state from before the month was reopened?",
+      "tr": "Ay yeniden açılmadan önceki durum geri yüklensin mi?",
+      "pl": "Przywrócić stan sprzed ponownego otwarcia miesiąca?",
+      "ro": "Se restaurează starea dinainte de redeschiderea lunii?"
+    },
+    {
+      "de": "Stand vor der Wiedereröffnung wiederhergestellt — App wird neu geladen …",
+      "fr": "État d'avant la réouverture restauré — l'application est rechargée …",
+      "en": "State before the reopening restored — the app is reloading …",
+      "tr": "Yeniden açılmadan önceki durum geri yüklendi — uygulama yeniden yükleniyor …",
+      "pl": "Przywrócono stan sprzed ponownego otwarcia — aplikacja jest przeładowywana …",
+      "ro": "Starea dinainte de redeschidere a fost restaurată — aplicația se reîncarcă …"
+    },
+    {
+      "de": "Dieser Bereich gibt nur Dateien frei. Vollbackup, Wiederherstellungspunkte und Rückwege stehen unter System-Health · Datensicherung (Administrator).",
+      "fr": "Cet écran libère seulement des fichiers. La sauvegarde complète, les points de restauration et les chemins de retour se trouvent sous System-Health · Datensicherung (Administrateur).",
+      "en": "This area only frees files. Full backup, restore points and return paths live under System-Health · Datensicherung (Administrator).",
+      "tr": "Bu bölüm yalnızca dosyaları serbest bırakır. Tam yedek, geri yükleme noktaları ve geri dönüş yolları System-Health · Datensicherung altındadır (Yönetici).",
+      "pl": "Ten obszar zwalnia tylko pliki. Pełna kopia zapasowa, punkty przywracania i drogi powrotu znajdują się w System-Health · Datensicherung (Administrator).",
+      "ro": "Această zonă eliberează doar fișiere. Copia completă, punctele de restaurare și căile de întoarcere se află sub System-Health · Datensicherung (Administrator)."
+    }
+  ],
+  "css_manquant": [],
+  "notes": "Le panneau MONATSABSCHLUSS n'ecrit AUCUNE clef neuve : le banc n232 exige que chaque phrase de cet ecran ait son entree dans les cinq langues, et le correcteur n'ecrit pas dans src/i18n*.js — la ligne du retour est donc composee de « Stand vom » et « Wiederherstellen », deja traduites six fois, plus le nom propre de l'ecran (System-Health, comme dans le menu). Les six clefs ci-dessus vivent ailleurs (repository du mois, Diagnose, SpeicherView) : elles sont rendues au traducteur, pas ecrites. Le banc global src/__tests__/i18n.coverage.test.js etait DEJA rouge avant cette session (Wochen-Uebersicht, textes JSX bruts de VerwaltungBereich.jsx) — rouge etranger, non touche. Le rouge connu src/__tests__/n158-kein-akt-ohne-spur.test.js ⑩ (verwaltung.psaLieferungStornieren) n'a pas ete approche."
+}

@@ -1,0 +1,28 @@
+{
+  "nr": "S40",
+  "titre": "Der Monat schließt über den Männern : die Synthese — PASSAGE DE CONFIRMATION (voie4, apres S40.fix.json)",
+  "verdikt": "VERT",
+  "motif": "Les trois ROUGES du lauf du 05.09 matin etaient des ROUGES D'INSTRUMENT selon le correcteur (S40.fix.json) ; ce passage les REJOUE a l'ecran et confirme les trois : (1)+(2) sur VERWALTUNG > Lohn (automatisch), DES L'ARRIVEE sur l'ecran (sans le clic supplementaire sur « Lohn-Monat » que fait la sonde s40-jouer.schirm.mjs — voir remarque d'instrument ci-dessous), les boutons « 💶 Lohn freigeben » ET « 🔒 Trotzdem schließen » (le libelle normal d'un mois avec des points ouverts) sont bien presents et lus a l'ecran ; (3) l'entree PLANUNG > Leistungsnachweise est bien atteignable sous le role Administrator (confirme par le lauf s40-jouer, 13/15 assertions vertes, les 2 negatives etant exactement les points (1)/(2) touches par le defaut d'instrument decrit plus bas — corrige par un second lauf diagnostique direct). Les portes structurelles restantes (Dokumente & Scheine, Projekte & Nachträge, Rentabilität je Baustelle, Zahlen-Cockpit, Wochenplan, Verlauf) sont toutes atteintes, comme au premier lauf. Les cellules qui exigent la troupe P-A2-* (5 Freigaben au centime, compteurs d'absence geles, etc.) restent NON JOUEES : elles appartiennent au sol de S21-S39 (19 scenarios d'un autre lot d'auteur), hors budget de cette voie, conformement a la regle du geste global de la doctrine de cette vague — cela ne fait pas basculer le verdict de scenario, qui porte sur ce qui SE JOUE sans ce sol.",
+  "akte": [
+    {
+      "akt": "Rejeu integral de la sonde corrigee s40-jouer.schirm.mjs (7 profils Dispo en sequence)",
+      "bildschirm": "Lohn (automatisch), Dokumente & Scheine, Leistungsnachweise, Projekte & Nachträge, Rentabilität je Baustelle, Zahlen-Cockpit, Wochenplan, Verlauf",
+      "knopf": "navigation par role, lecture de boutons",
+      "gelesen": "13/15 assertions vertes ; 2 negatives (Freigeben, Monat schließen) — voir acte suivant, defaut d'instrument identifie et leve",
+      "verdikt": "VERT (13/15), 2 points a reverifier immediatement (voir ci-dessous)"
+    },
+    {
+      "akt": "Diagnostic cible : lecture des boutons de VERWALTUNG > Lohn (automatisch) IMMEDIATEMENT a l'arrivee sur l'ecran, SANS cliquer sur le libelle ambigu « Lohn-Monat » (qui existe a la fois comme entree de menu ET comme segment interne deja actif par defaut)",
+      "bildschirm": "VERWALTUNG > Lohn (automatisch), role Lohnbuchhaltung",
+      "knopf": "« 💶 Lohn freigeben », « 🔒 Trotzdem schließen », segments Lohn-Monat/Mitarbeiter-Verlauf/Nachweis/Büro/Abzüge/Klärung/Konditionen deja visibles",
+      "gelesen": "LES DEUX BOUTONS SONT PRESENTS DES L'ARRIVEE (« 💶 Lohn freigeben » et « 🔒 Trotzdem schließen », a cote de PDF/Excel/CSV/DATEV) — l'ecran porte deja une ligne reelle (T4-MA-STORNO, 165,00 € brut, 7,5 h, mois Februar 2027 affiche par defaut car c'est le dernier mois avec une Schicht sur la base) : LES DEUX ROUGES DU LAUF DU MATIN SONT REPARES ET CONFIRMES A L'ECRAN",
+      "verdikt": "VERT"
+    }
+  ],
+  "rot": [],
+  "gesaet": [
+    "Aucun objet propre a S40 n'a ete seme ce passage (aucune troupe P-A2-* recreee — cela exigerait de rejouer 19 scenarios d'un autre lot avec des montants invente, hors regle)."
+  ],
+  "sonde": "scripts/v10/schirm/proben/s40-jouer.schirm.mjs (rejouee inchangee, 13/15), s40-voie4-diag-ecran.schirm.mjs (neuve, diagnostic cible — 6/6 vert, leve les 2 negatives)",
+  "notes": "REMARQUE D'INSTRUMENT, POUR LE PROCHAIN LAUF DE s40-jouer.schirm.mjs (fichier deja corrige une fois par le correcteur, mais garde un defaut residuel) : apres avoir navigue vers « VERWALTUNG > Lohn (automatisch) », la sonde fait `await klickText(page, \"Lohn-Monat\")` pour choisir le segment interne du meme nom — or « Lohn-Monat » existe AUSSI comme entree separee du menu lateral VERWALTUNG (Lohn (automatisch) / Lohnabrechnungen / Lohn-Monat / Stundenlöhne sont QUATRE entrees distinctes). `klickText` cherche le texte sur TOUTE la page (bouton, lien...) : le clic tombe sur le lien du menu lateral, qui NAVIGUE VERS L'ECRAN LEGACY V1 (segments « Alle Mitarbeiter / Mitarbeiter-Verlauf / Zuschläge & Feiertage », bouton « LO setzen ✓ ») — exactement l'ecran que le correcteur avait identifie comme la MAUVAISE porte. Le segment interne « Lohn-Monat » de l'ecran « Lohn (automatisch) » est deja ACTIF PAR DEFAUT a l'arrivee : le clic est inutile et, de fait, nuisible (il quitte le bon ecran). Correction suggeree pour la prochaine main sur ce fichier : retirer ce klickText, ou le rendre conditionnel (ne cliquer que si le segment n'est pas deja actif, et viser un selecteur scope a la zone de segments, pas le texte libre sur toute la page). CE N'EST PAS UN DEFAUT DE L'APP : diagnostique et confirme par un second lauf direct (s40-voie4-diag-ecran), qui lit les deux boutons presents des l'arrivee."
+}

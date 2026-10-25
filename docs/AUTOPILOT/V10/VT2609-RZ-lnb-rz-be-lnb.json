@@ -1,0 +1,352 @@
+{
+  "joue_le": "2026-10-01T13:42:06.409Z",
+  "rapport": "VT2609-RZ-lnb-rz-be-lnb.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lnb --filtre rz-be-lnb",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-be-lnb",
+      "origine": "VT2609 · bloc BE (BE-PLAN.json, profil lnb)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|lnb|lnb-rechnung-abgleich · Rechnung › Bestätigen & RE setzen / Ablehnen / Wiederherstellen : BLOCKED — aucun Kasten marque « BE-EL2 » n est offert a l onglet Rechnungen de la semaine KW 41 · 05.10-11.10.26 — ni comme Vorschlag, ni comme ligne ZUGEORDNET — et les trois boutons de l ancre (« ✕ Vorschlag ablehnen », « ↩ Wieder als Vorschlag », « ✓ Bestätigen & RE setzen ») ne se jouent PAS sur un chantier de la campagne. (a) CE QUE LE REFAIRE ECRIRAIT DE NEUF, champ par champ : « ✕ Vorschlag ablehnen » (src/modules/ln/rechnungRepository.js, ancre « async ablehnen( ») ne marque pas la fiche du Kasten, elle la REMPLACE — « const neu = { ...(z || {}), [key]: rec } » — par un rec qui porte « abgelehnt_von », « abgelehnt_am », « von » et « ts » de la SONDE ; « ↩ Wieder als Vorschlag » (ancre « async vorschlagWiederherstellen( ») ne repose rien, elle fait « delete neu[key] » ; et « ✓ Bestätigen & RE setzen » (ancre « async bestaetigen( ») ecrit un rec neuf avec « von: akteur || \"LN-Management\" » et « ts: new Date().toISOString() ». Ce qui disparait est la memoire de la campagne sur ce Kasten : « bestaetigt », l acteur qui avait tranche, son « ts », et selon le cas « manuell », « zeitraum », « zr_von », « zr_bis », « anr ». Et rien ne la repose : « async aufheben( » commence par « if (!clean(grund)) throw new Error(\"Grund ist Pflicht\") » et aucun de ses quatre appelants ne lui passe de grund (grep « rechnungRepository.aufheben »), donc la fiche d audit est indelebile depuis l ecran. La destruction se VERRAIT a l ecran : la ligne ZUGEORDNET rend « · bestätigt · <acteur> » (src/modules/ln/components/RechnungAbgleich.jsx, ancre « e.bestaetigt && e.zrec ») et lit aujourd hui : « VT2609-B07 Kaiserslautern NR. RE-VT2609-9007 18700,00 € · im Register · manuell · LN-Management RE ✓ ✕ aufheben » | « VT2609-B05 Darmstadt NR. RE-VT2609-9005 21000,00 € · im Register · manuell · LN-Management RE ✓ ✕ aufheben » | « VT2609-B03 Karlsruhe NR. RE-VT2609-9003-N1 2600,00 € · im Register · manuell · LN-Management RE ✓ ✕ aufheben ». (b) PRECONDITION QUI RENDRAIT LE GESTE JOUABLE — un Kasten fabrique et marque par les lots BE (titre portant « BE-EL2 »), ET une ligne du Rechnungsausgang qui ne touche QUE lui, par son A-Nummer ou par son titre exact. Les deux ensemble, sans quoi l ecran n offre pas le geste : src/modules/ln/rechnung.js ne classe un Kasten « vorschlag » que si « valide.length === 1 » (branche « klasse: \"vorschlag\" »), et « const istMultiChantier » ecarte toute facture dont la ligne du registre touche deux Kästen ; sans aucune ligne au registre le Kasten tombe en « offen » et n offre aucun des trois boutons. (c) QUI LA POSE (24.09.2026) — le Kasten : « BE-EL2 LNB-Rechnung <jour> », seul le dimanche de la semaine du geste, A-Nummer BE-LNB-A1, pose par le semoir SAAT « lnb-boxen » du lot einsatzleiter-2. La ligne du registre (BE-LNB-RE1) : dans la FENETRE de la sequence finale seulement (fragment docs/AUTOPILOT/VT2609/BE-SCHLUSS.d/lnb.json, compte chefin, JOSAN_V10_SCHLUSSSEQUENZ=spielen) — la seule porte qui ecrit « state:rechnreg » est le televersement du Rechnungsausgang (src/legacy/App.jsx, ancre « const upReg »), et elle REMPLACE le registre entier (« setRechnreg({ stand: ..., rows }) » apres « parseRegister ») ; hors fenetre elle effacerait celui de la campagne, dans la fenetre la restauration de la photo A le rend."
+        },
+        {
+          "ok": false,
+          "phrase": "BE|lnb|lnb-tankbeleg · Tankbelege › Zuordnen (manuell / Zeitraum / A-Nr), freigeben / verwerf : FAIL — mode « Leistungszeitraum » de la fiche de Zuordnung : « Zuordnen » clique et la porte a repondu « Tankbeleg per Zeitraum → 43 Baustellen ✓ » apres 12.6 s, mais l ecran ne relit pas le fait 90 s apres — aucune ligne du Tankbeleg d essai ne relit sa nouvelle note « BE-LNB3 TB 2026-10-07 zeitraum » (lue : « aucune », 0 Kasten/Kästen)"
+        },
+        {
+          "ok": false,
+          "phrase": "12 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": null,
+          "seite": "FVMdxoLn",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "sw_ruhe": {
+          "ok": true,
+          "navigiert": false,
+          "s": 0.1,
+          "stand": {
+            "seite": "FVMdxoLn",
+            "marke": "muxti7kgaesq5",
+            "servi": "FVMdxoLn",
+            "sw": "da",
+            "aktiv": true,
+            "installing": false,
+            "waiting": false,
+            "build": "FVMdxoLn",
+            "kontrolliert": true
+          },
+          "servi": "FVMdxoLn",
+          "wie": "service worker au build de la page (FVMdxoLn)"
+        },
+        "ladewache_geschlossen": {
+          "geschlossen": true,
+          "wo": "anfang",
+          "seit_navigation_ms": 10323,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "bloc-be": {
+          "profil": "lnb",
+          "gefragt": 2,
+          "bekannt": 25
+        },
+        "geste:BE|lnb|lnb-rechnung-abgleich": {
+          "statut": "BLOCKED",
+          "lu": {
+            "woche": "KW 41 · 05.10-11.10.26",
+            "zugeordnet_vorher": [
+              "VT2609-B07 Kaiserslautern · RE-VT2609-9007 · RE ✓",
+              "VT2609-B05 Darmstadt · RE-VT2609-9005 · RE ✓",
+              "VT2609-B03 Karlsruhe · RE-VT2609-9003-N1 · RE ✓"
+            ],
+            "zugeordnet_mit_pruefspur": [
+              "VT2609-B07 Kaiserslautern NR. RE-VT2609-9007 18700,00 € · im Register · manuell · LN-Management RE ✓ ✕ aufheben",
+              "VT2609-B05 Darmstadt NR. RE-VT2609-9005 21000,00 € · im Register · manuell · LN-Management RE ✓ ✕ aufheben",
+              "VT2609-B03 Karlsruhe NR. RE-VT2609-9003-N1 2600,00 € · im Register · manuell · LN-Management RE ✓ ✕ aufheben"
+            ],
+            "vorschlaege": [],
+            "abgelehnte": [],
+            "manuelle_liste": [
+              "VT2609-B01 Frankfurt : Sammelrechnung (mehrere Baustellen)",
+              "VT2609-B01 Frankfurt : Sammelrechnung (mehrere Baustellen)",
+              "VT2609-B02 Mannheim : Sammelrechnung (mehrere Baustellen)",
+              "VT2609-B07 Kaiserslautern : Sammelrechnung (mehrere Baustellen)",
+              "VT2609-B04 Saarbrücken : Sammelrechnung (mehrere Baustellen)",
+              "VT2609-B03 Karlsruhe : Sammelrechnung (mehrere Baustellen)",
+              "VT2609-B07 Kaiserslautern : Sammelrechnung (mehrere Baustellen)",
+              "VT2609-B04 Saarbrücken : Sammelrechnung (mehrere Baustellen)",
+              "VT2609-B06 Nürnberg : Sammelrechnung (mehrere Baustellen)",
+              "VT2609-B05 Darmstadt : Sammelrechnung (mehrere Baustellen)",
+              "VT2609-B05 Darmstadt : Sammelrechnung (mehrere Baustellen)",
+              "VT2609-B01 Frankfurt : Sammelrechnung (mehrere Baustellen)",
+              "VT2609-B01 Frankfurt : Sammelrechnung (mehrere Baustellen)",
+              "VT2609-B01 Frankfurt : Sammelrechnung (mehrere Baustellen)",
+              "VT2609-B02 Mannheim : Sammelrechnung (mehrere Baustellen)",
+              "VT2609-B06 Nürnberg : Sammelrechnung (mehrere Baustellen)",
+              "VT2609-B03 Karlsruhe : Sammelrechnung (mehrere Baustellen)",
+              "VT2609-B02 Mannheim : Sammelrechnung (mehrere Baustellen)",
+              "VT2609-B02 Mannheim : Sammelrechnung (mehrere Baustellen)",
+              "VT2609-B03 Karlsruhe : Sammelrechnung (mehrere Baustellen)",
+              "VT2609-B04 Saarbrücken : Sammelrechnung (mehrere Baustellen)",
+              "VT2609-B04 Saarbrücken : Sammelrechnung (mehrere Baustellen)",
+              "VT2609-B06 Nürnberg : Sammelrechnung (mehrere Baustellen)"
+            ],
+            "kpi": {
+              "OHNE LN": "39",
+              "OHNE RE": "42",
+              "ZU PRÜFEN": "2",
+              "KOMPLETT (LN & RE)": "0/45",
+              "ZUGEORDNET": "3/43",
+              "VORSCHLÄGE (1:1)": "0",
+              "MANUELL (STORNO/SAMMEL)": "23",
+              "ABGELEHNT": "0",
+              "OHNE RECHNUNG": "17"
+            },
+            "eigene_kaesten": []
+          },
+          "grund": "aucun Kasten marque « BE-EL2 » n est offert a l onglet Rechnungen de la semaine KW 41 · 05.10-11.10.26 — ni comme Vorschlag, ni comme ligne ZUGEORDNET — et les trois boutons de l ancre (« ✕ Vorschlag ablehnen », « ↩ Wieder als Vorschlag », « ✓ Bestätigen & RE setzen ») ne se jouent PAS sur un chantier de la campagne. (a) CE QUE LE REFAIRE ECRIRAIT DE NEUF, champ par champ : « ✕ Vorschlag ablehnen » (src/modules/ln/rechnungRepository.js, ancre « async ablehnen( ») ne marque pas la fiche du Kasten, elle la REMPLACE — « const neu = { ...(z || {}), [key]: rec } » — par un rec qui porte « abgelehnt_von », « abgelehnt_am », « von » et « ts » de la SONDE ; « ↩ Wieder als Vorschlag » (ancre « async vorschlagWiederherstellen( ») ne repose rien, elle fait « delete neu[key] » ; et « ✓ Bestätigen & RE setzen » (ancre « async bestaetigen( ») ecrit un rec neuf avec « von: akteur || \"LN-Management\" » et « ts: new Date().toISOString() ». Ce qui disparait est la memoire de la campagne sur ce Kasten : « bestaetigt », l acteur qui avait tranche, son « ts », et selon le cas « manuell », « zeitraum », « zr_von », « zr_bis », « anr ». Et rien ne la repose : « async aufheben( » commence par « if (!clean(grund)) throw new Error(\"Grund ist Pflicht\") » et aucun de ses quatre appelants ne lui passe de grund (grep « rechnungRepository.aufheben »), donc la fiche d audit est indelebile depuis l ecran. La destruction se VERRAIT a l ecran : la ligne ZUGEORDNET rend « · bestätigt · <acteur> » (src/modules/ln/components/RechnungAbgleich.jsx, ancre « e.bestaetigt && e.zrec ») et lit aujourd hui : « VT2609-B07 Kaiserslautern NR. RE-VT2609-9007 18700,00 € · im Register · manuell · LN-Management RE ✓ ✕ aufheben » | « VT2609-B05 Darmstadt NR. RE-VT2609-9005 21000,00 € · im Register · manuell · LN-Management RE ✓ ✕ aufheben » | « VT2609-B03 Karlsruhe NR. RE-VT2609-9003-N1 2600,00 € · im Register · manuell · LN-Management RE ✓ ✕ aufheben ». (b) PRECONDITION QUI RENDRAIT LE GESTE JOUABLE — un Kasten fabrique et marque par les lots BE (titre portant « BE-EL2 »), ET une ligne du Rechnungsausgang qui ne touche QUE lui, par son A-Nummer ou par son titre exact. Les deux ensemble, sans quoi l ecran n offre pas le geste : src/modules/ln/rechnung.js ne classe un Kasten « vorschlag » que si « valide.length === 1 » (branche « klasse: \"vorschlag\" »), et « const istMultiChantier » ecarte toute facture dont la ligne du registre touche deux Kästen ; sans aucune ligne au registre le Kasten tombe en « offen » et n offre aucun des trois boutons. (c) QUI LA POSE (24.09.2026) — le Kasten : « BE-EL2 LNB-Rechnung <jour> », seul le dimanche de la semaine du geste, A-Nummer BE-LNB-A1, pose par le semoir SAAT « lnb-boxen » du lot einsatzleiter-2. La ligne du registre (BE-LNB-RE1) : dans la FENETRE de la sequence finale seulement (fragment docs/AUTOPILOT/VT2609/BE-SCHLUSS.d/lnb.json, compte chefin, JOSAN_V10_SCHLUSSSEQUENZ=spielen) — la seule porte qui ecrit « state:rechnreg » est le televersement du Rechnungsausgang (src/legacy/App.jsx, ancre « const upReg »), et elle REMPLACE le registre entier (« setRechnreg({ stand: ..., rows }) » apres « parseRegister ») ; hors fenetre elle effacerait celui de la campagne, dans la fenetre la restauration de la photo A le rend.",
+          "be": [
+            "lnb-rechnung-abgleich"
+          ]
+        },
+        "navi_wahl_planung_baustellen_postfach": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 13
+        },
+        "navi_wahl_planung_leistungsnachweise": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 13
+        },
+        "geste:BE|lnb|lnb-tankbeleg": {
+          "statut": "FAIL",
+          "lu": {
+            "vorbedingung": "Tankbeleg d essai cree au Baustellen-Postfach de « VT2609-B01 Frankfurt » (0,07 €, note « BE-LNB3 TB 2026-10-07 », 3 cible(s)) : ⛽ — 0,07 € 📝 „BE-LNB3 TB 2026-10-07 · Einsatzzeitraum 07.10.26 – 07.10.26“ · LN-Management · 07.10.26 📎 öffnen 🗑",
+            "aus_tour_vorher": false,
+            "woche": "KW 41 · 05.10-11.10.26",
+            "kpi_vorher": {
+              "OHNE LN": "39",
+              "OHNE RE": "42",
+              "ZU PRÜFEN": "2",
+              "KOMPLETT (LN & RE)": "0/45",
+              "TANKBELEGE GESAMT": "29",
+              "OHNE KASTEN": "1",
+              "BAUSTELLENKÄSTEN BELEGT": "28"
+            },
+            "aufheben": {
+              "knopf": "✕ aufheben",
+              "frage": "Zuordnung des Tankbelegs aufheben?",
+              "frage_details": "Der Tankbeleg zählt danach nicht mehr zu dieser Baustelle. Die Kosten verschwinden aus ihrer Auswertung. Der Beleg selbst bleibt erhalten und kann neu zugeordnet werden.",
+              "bestaetigt_mit": "Zuordnung aufheben",
+              "karte": "⛽ — BELEG 0,07 € OHNE KASTEN 🛠 Baustellenkasten zuordnen ⬇ öffnen 🗑 Datei löschen",
+              "notiz_weg": true,
+              "dauer_s": 3.3
+            },
+            "knopfe_der_karte": [
+              "🛠 Baustellenkasten zuordnen",
+              "⬇ öffnen",
+              "🗑 Datei löschen"
+            ],
+            "freigabe_knopf_indiz": null,
+            "karte_knopfe": [
+              "🛠 Baustellenkasten zuordnen",
+              "⬇ öffnen",
+              "🗑 Datei löschen"
+            ],
+            "manuell": {
+              "knopf": "Zuordnen",
+              "kasten": "VT2609-B01 Frankfurt",
+              "kasten_cle": "05.10-11.10.26|14",
+              "notiz": "BE-LNB3 TB 2026-10-07 manuell",
+              "zeile": "⛽ — 0,07 € 📝 „BE-LNB3 TB 2026-10-07 manuell“ ✎ ändern ⬇ öffnen ✕ aufheben",
+              "dauer_s": 6.8
+            },
+            "fiche": {
+              "da": true,
+              "modus": "🗓 Leistungszeitraum",
+              "selects": [
+                {
+                  "i": 0,
+                  "gewaehlt": "Mo 05.10.26",
+                  "anzahl": 7
+                },
+                {
+                  "i": 1,
+                  "gewaehlt": "So 11.10.26",
+                  "anzahl": 7
+                }
+              ],
+              "betroffene": [
+                "🛠 VT2609-B01 FRANKFURT · 1 TAGE",
+                "🛠 VT2609-B07 KAISERSLAUTERN · 1 TAGE",
+                "🛠 VT2609-B01 FRANKFURT · 1 TAGE",
+                "🛠 VT2609-B05 DARMSTADT · 1 TAGE",
+                "🛠 VT2609-B02 MANNHEIM · 1 TAGE",
+                "🛠 VT2609-B07 KAISERSLAUTERN · 1 TAGE",
+                "🛠 VT2609-B03 KARLSRUHE · 1 TAGE",
+                "🛠 VT2609-B04 SAARBRÜCKEN · 1 TAGE",
+                "🛠 VT2609-B03 KARLSRUHE · 1 TAGE",
+                "🛠 VT2609-B07 KAISERSLAUTERN · 1 TAGE",
+                "🛠 VT2609-B04 SAARBRÜCKEN · 1 TAGE",
+                "🛠 VT2609-B06 NÜRNBERG · 1 TAGE",
+                "🛠 VT2609-B05 DARMSTADT · 1 TAGE",
+                "🛠 VT2609-B05 DARMSTADT · 1 TAGE",
+                "🛠 VT2609-B01 FRANKFURT · 1 TAGE",
+                "🛠 VT2609-B01 FRANKFURT · 1 TAGE",
+                "🛠 VT2609-B01 FRANKFURT · 1 TAGE",
+                "🛠 VT2609-B02 MANNHEIM · 1 TAGE",
+                "🛠 VT2609-B06 NÜRNBERG · 1 TAGE",
+                "🛠 VT2609-B03 KARLSRUHE · 1 TAGE",
+                "🛠 VT2609-B02 MANNHEIM · 1 TAGE",
+                "🛠 VT2609-B02 MANNHEIM · 1 TAGE",
+                "🛠 VT2609-B03 KARLSRUHE · 1 TAGE",
+                "🛠 VT2609-B04 SAARBRÜCKEN · 1 TAGE",
+                "🛠 VT2609-B04 SAARBRÜCKEN · 1 TAGE",
+                "🛠 VT2609-B06 NÜRNBERG · 1 TAGE",
+                "🛠 BE-S63-TL PROBE-KASTEN · 1 TAGE",
+                "🛠 BE-EL2 PROBEKASTEN 2026-10-07 · 3 TAGE",
+                "🛠 BE-EL2 ZIELKASTEN 2026-10-07 · 1 TAGE",
+                "🛠 BE-EL2 ANFORDERUNGSKASTEN 2026-10-07 · 1 TAGE",
+                "🛠 BE-EL2 LNB-POSTFACH 2026-10-07 · 1 TAGE",
+                "🛠 BE-EL2 LNB-RECHNUNG 2026-10-07 · 1 TAGE",
+                "🛠 BAUSTELLE 33 · 1 TAGE",
+                "🛠 BAUSTELLE 34 · 1 TAGE",
+                "🛠 BE-EL2 LNB-ZURUECKNEHMEN 2026-10-07 · 1 TAGE",
+                "🛠 BAUSTELLE 36 · 1 TAGE",
+                "🛠 BE-EL2 LNB-TAG-QUELLE 2026-10-07 · 1 TAGE",
+                "🛠 BE-EL2 LNB-TAG-ZIEL 2026-10-07 · 1 TAGE",
+                "🛠 BE-EL2 LNB-HOCHLADEN 2026-10-07 · 1 TAGE",
+                "🛠 BE-EL2 LNB-ERHALTEN 2026-10-07 · 1 TAGE",
+                "🛠 BE-EL2 LNB-AUFHEBEN 2026-10-07 · 1 TAGE",
+                "🛠 BE-EL2 LNB-BOX-QUELLE 2026-10-07 · 1 TAGE",
+                "🛠 BE-EL2 LNB-BOX-ZIEL 2026-10-07 · 1 TAGE"
+              ],
+              "sendenText": "Zuordnen",
+              "sendenAus": false
+            },
+            "toasts": [
+              {
+                "typ": "ok",
+                "text": "Tankbeleg per Zeitraum → 43 Baustellen ✓",
+                "zeit": 1791360095436
+              }
+            ],
+            "aufgeraeumt": "rerattachee au Kasten d essai, puis 🗑 du dossier confirme"
+          },
+          "grund": "mode « Leistungszeitraum » de la fiche de Zuordnung : « Zuordnen » clique et la porte a repondu « Tankbeleg per Zeitraum → 43 Baustellen ✓ » apres 12.6 s, mais l ecran ne relit pas le fait 90 s apres — aucune ligne du Tankbeleg d essai ne relit sa nouvelle note « BE-LNB3 TB 2026-10-07 zeitraum » (lue : « aucune », 0 Kasten/Kästen)",
+          "be": [
+            "lnb-tankbeleg"
+          ]
+        }
+      },
+      "console_erreurs": [
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
+      ],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lnb",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 1.1,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "maOhneAkte": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-10-01T14:38:31.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lnb\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false,
+    "ladewache": null
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

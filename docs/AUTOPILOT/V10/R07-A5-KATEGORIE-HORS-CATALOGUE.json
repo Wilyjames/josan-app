@@ -1,0 +1,113 @@
+{
+ "am": "2026-08-28T12:57:54.910Z",
+ "etapes": [
+  {
+   "pas": "etat_avant",
+   "ok": true
+  },
+  {
+   "pas": "creation_type_non_pflicht",
+   "ok": true
+  },
+  {
+   "pas": "pflicht_bascule_bloque_tous",
+   "ok": true
+  },
+  {
+   "pas": "pflicht_retiree_debloque_tous",
+   "ok": true
+  },
+  {
+   "pas": "contre_epreuve",
+   "ok": true
+  }
+ ],
+ "session_ok": true,
+ "avant_storage": {
+  "dokumentTypenAnzahl": 6,
+  "mitarbeiterAnzahl": 75,
+  "typPresent": false,
+  "typKategorie": null,
+  "typPflicht": null
+ },
+ "avant_ecran": {
+  "gesperrt_titre": "WER IST NICHT PLANBAR (70)",
+  "gesperrt_total": 70,
+  "gesperrt_avec_motif_typ": 0,
+  "register_titre": "DOKUMENTTYPEN — REGISTER (6)",
+  "ligne_typ_presente": false,
+  "ligne_typ_bouton": null,
+  "colonne_uebersicht_presente": false
+ },
+ "apres_creation_storage": {
+  "dokumentTypenAnzahl": 7,
+  "mitarbeiterAnzahl": 75,
+  "typPresent": true,
+  "typKategorie": "sonstiges",
+  "typPflicht": false
+ },
+ "apres_creation_ecran": {
+  "gesperrt_titre": "WER IST NICHT PLANBAR (70)",
+  "gesperrt_total": 70,
+  "gesperrt_avec_motif_typ": 0,
+  "register_titre": "DOKUMENTTYPEN — REGISTER (7)",
+  "ligne_typ_presente": true,
+  "ligne_typ_bouton": "·",
+  "colonne_uebersicht_presente": true
+ },
+ "apres_pflicht_storage": {
+  "dokumentTypenAnzahl": 7,
+  "mitarbeiterAnzahl": 75,
+  "typPresent": true,
+  "typKategorie": "sonstiges",
+  "typPflicht": true
+ },
+ "apres_pflicht_ecran": {
+  "gesperrt_titre": "WER IST NICHT PLANBAR (75)",
+  "gesperrt_total": 75,
+  "gesperrt_avec_motif_typ": 75,
+  "register_titre": "DOKUMENTTYPEN — REGISTER (7)",
+  "ligne_typ_presente": true,
+  "ligne_typ_bouton": "⚠ Pflicht",
+  "colonne_uebersicht_presente": true
+ },
+ "apres_retour_storage": {
+  "dokumentTypenAnzahl": 7,
+  "mitarbeiterAnzahl": 75,
+  "typPresent": true,
+  "typKategorie": "sonstiges",
+  "typPflicht": false
+ },
+ "apres_retour_ecran": {
+  "gesperrt_titre": "WER IST NICHT PLANBAR (70)",
+  "gesperrt_total": 70,
+  "gesperrt_avec_motif_typ": 0,
+  "register_titre": "DOKUMENTTYPEN — REGISTER (7)",
+  "ligne_typ_presente": true,
+  "ligne_typ_bouton": "·",
+  "colonne_uebersicht_presente": true
+ },
+ "boite_confirmation_suppression": {
+  "titre": "Dokumenttyp löschen?",
+  "exige_un_mot": false,
+  "bouton_disponible": true
+ },
+ "final_storage": {
+  "dokumentTypenAnzahl": 6,
+  "mitarbeiterAnzahl": 75,
+  "typPresent": false,
+  "typKategorie": null,
+  "typPflicht": null
+ },
+ "final_ecran": {
+  "gesperrt_titre": "WER IST NICHT PLANBAR (70)",
+  "gesperrt_total": 70,
+  "gesperrt_avec_motif_typ": 0,
+  "register_titre": "DOKUMENTTYPEN — REGISTER (6)",
+  "ligne_typ_presente": false,
+  "ligne_typ_bouton": null,
+  "colonne_uebersicht_presente": false
+ },
+ "verdict": "VERT",
+ "erreurs_console": []
+}

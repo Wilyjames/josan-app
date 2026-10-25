@@ -1,0 +1,12 @@
+{
+  "familie": "tor-durchfuehrungRepository-alleDurchgefuehrt",
+  "schirm": "durchfuehrung",
+  "braucht": ["tag"],
+  "toren": ["durchfuehrungRepository.alleDurchgefuehrt"],
+  "schritte": [
+    { "waehle": ".wp .jw-knopf", "text": "${eingabe.tag}" },
+    { "klick": "[data-anker=\"df.alle-bestaetigen\"]" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "Même famille que tor-bestaetigungRepository-wocheBestaetigen (W32) : bouton de masse à ancre réelle (data-anker=\"df.alle-bestaetigen\", DurchfuehrungBoard.jsx:478-484) → alleBestaetigen() → frage({titel:\"Alle noch offenen Schichten als durchgeführt bestätigen?\", gefahr:false}) SANS champ de saisie (pas d'option eingabe passée à frage — juste une confirmation, bestaetige:true suffit, aucun fuelle nécessaire) → df.alleDurchgefuehrt({tag:week.tag, eintraege:offene, akteur}) où `offene` = machbareOffene.map(...), CALCULÉ par l'écran à partir de l'état réel (tout ce qui est encore « offen » dans la semaine affichée et hors mois clos) — jamais une sélection manuelle. eingabe.eintraege décrit par construction ce que CE calcul produit dans le monde mesuré une fois la bonne semaine affichée, pas une saisie (braucht=[tag] seul). RÈGLE 5 QUATER : écran durchfuehrung partage le WeekPicker global (.wp), réglé en premier sur ${eingabe.tag}. Catalogue vérifié sans doublon."
+}

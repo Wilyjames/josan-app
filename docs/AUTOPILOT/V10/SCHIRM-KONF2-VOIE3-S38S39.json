@@ -1,0 +1,524 @@
+{
+  "joue_le": "2026-09-05T19:25:23.124Z",
+  "rapport": "SCHIRM-KONF2-VOIE3-S38S39.json",
+  "aufruf": "--serveur --url http://localhost:4196 --profil C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie3 --filtre s38-s39-konf2",
+  "base": "http://localhost:4196",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "s38-s39-konf2-voie3",
+      "origine": "KONF2 05.09 19h30/19h50 (ordre Wilfrid) — confirmation a l'ecran des repariert[] de 38.fix.json + 39.fix.json, lot voie3 (S38,S39 ; S40 confirme a part par replay de s40-jouer.schirm.mjs)",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectee"
+        },
+        {
+          "ok": true,
+          "phrase": "role Administrator actif au depart"
+        },
+        {
+          "ok": true,
+          "phrase": "S38L1 : Stammdaten atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "S38L1 : la ligne « Bestätigungen (stellvertretend) » porte une case Teamleiter (lisible, section SCHREIBRECHTE presente)"
+        },
+        {
+          "ok": true,
+          "phrase": "S38 seed : Wochenplan atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "S38L4 : role Teamleiter actif"
+        },
+        {
+          "ok": true,
+          "phrase": "S38L4 : board Bestätigungen atteint (sans le droit)"
+        },
+        {
+          "ok": true,
+          "phrase": "S38L2/3 : role Teamleiter actif (droit regrante)"
+        },
+        {
+          "ok": true,
+          "phrase": "S38L2/3 : board Bestätigungen atteint (avec le droit)"
+        },
+        {
+          "ok": true,
+          "phrase": "S40-instrument : Lohn (automatisch) atteint (SANS clic « Lohn-Monat » ensuite)"
+        },
+        {
+          "ok": true,
+          "phrase": "S39 : Medizin. Unterlagen atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "S39L3 : Dokumente & Scheine atteint"
+        }
+      ],
+      "mesures": {
+        "s38_schreibrechte_bestaetigung_avant": {
+          "ok": true,
+          "labels": [
+            {
+              "role": "ADMINISTRATOR",
+              "checked": true,
+              "disabled": true
+            },
+            {
+              "role": "GESCHÄFTSFÜHRUNG",
+              "checked": true,
+              "disabled": true
+            },
+            {
+              "role": "TEAMLEITER",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "role": "EINSATZLEITUNG",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "role": "UNTERKUNFT",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "role": "FAHRGEMEINSCHAFT",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "role": "STATISTIKER",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "role": "PROJEKTMANAGER",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "role": "LOHNBUCHHALTUNG",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "role": "KRAFTSTOFF",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "role": "FUHRPARK",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "role": "VERWALTUNG",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "role": "MATERIALWIRTSCHAFT",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "role": "LN-MANAGEMENT",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "rowText": "Bestätigungen (stellvertretend) ADMINISTRATOR GESCHÄFTSFÜHRUNG TEAMLEITER EINSATZLEITUNG UNTERKUNFT FAHRGEMEINSCHAFT STATISTIKER PROJEKTMANAGER LOHNBUCHHALTUNG KRAFTSTOFF FUHRPARK VERWALTUNG MATERIALWIRTSCHAFT LN-MANAGEMENT "
+        },
+        "s38_schreibrechte_bestaetigung_apres": {
+          "ok": true,
+          "labels": [
+            {
+              "role": "ADMINISTRATOR",
+              "checked": true,
+              "disabled": true
+            },
+            {
+              "role": "GESCHÄFTSFÜHRUNG",
+              "checked": true,
+              "disabled": true
+            },
+            {
+              "role": "TEAMLEITER",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "role": "EINSATZLEITUNG",
+              "checked": true,
+              "disabled": false
+            },
+            {
+              "role": "UNTERKUNFT",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "role": "FAHRGEMEINSCHAFT",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "role": "STATISTIKER",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "role": "PROJEKTMANAGER",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "role": "LOHNBUCHHALTUNG",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "role": "KRAFTSTOFF",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "role": "FUHRPARK",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "role": "VERWALTUNG",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "role": "MATERIALWIRTSCHAFT",
+              "checked": false,
+              "disabled": false
+            },
+            {
+              "role": "LN-MANAGEMENT",
+              "checked": false,
+              "disabled": false
+            }
+          ],
+          "rowText": "Bestätigungen (stellvertretend) ADMINISTRATOR GESCHÄFTSFÜHRUNG TEAMLEITER EINSATZLEITUNG UNTERKUNFT FAHRGEMEINSCHAFT STATISTIKER PROJEKTMANAGER LOHNBUCHHALTUNG KRAFTSTOFF FUHRPARK VERWALTUNG MATERIALWIRTSCHAFT LN-MANAGEMENT Standard"
+        },
+        "s38_verlauf_schreibrecht_ligne": null,
+        "s38_seed_ba204_present": true,
+        "s38_seed_clic_ajouter_mitarbeiter": {
+          "ok": true
+        },
+        "s38_seed_pose_Yusuf_Demir": {
+          "tente": {
+            "ok": true
+          },
+          "relu": "Yusuf Demir",
+          "refuse": true
+        },
+        "s38_seed_pose_Daniel_Frei": {
+          "tente": {
+            "ok": true
+          },
+          "relu": "Daniel Frei",
+          "refuse": true
+        },
+        "s38_hint_avant_octroi": "⛔ Nachträglich bestätigt nur die Einsatzleitung — diesem Profil fehlt das Schreibrecht für Bestätigungen. · Bestätigungen (stellvertretend): Administrator, Geschäftsführung, Einsatzleitung",
+        "s38_bouton_rueckmeldung_avant_octroi": null,
+        "s38_schreibrechte_regrant": {
+          "ok": true,
+          "checked": true
+        },
+        "s38_hint_apres_octroi": "Keine offenen Rückmeldungen.",
+        "s38_bouton_rueckmeldung_apres_octroi": null,
+        "s38_soumission_stellvertretend": null,
+        "s38_ligne_apres_soumission": null,
+        "s38_antraege_ecran": {
+          "atteint": true,
+          "corps": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 47 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 1 Material Material-QR Leistungsnachweise 46 Notation & Stellungnahme KOMMUNIKATION 6 WhatsApp Bestätigungen 3 Durchführung Mitteilungen Anträge 3 Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten PERSONAL & KOSTEN Dokumente & Scheine Schulungen Ur"
+        },
+        "akte_s38": [
+          {
+            "akt": "Administrator ouvre VERWALTUNG > Stammdaten, section SCHREIBRECHTE, ligne « Bestätigungen (stellvertretend) » ; coche Teamleiter si la case ne l'est pas deja",
+            "bildschirm": "Stammdaten — SCHREIBRECHTE — WER DARF IN WELCHEM BEREICH SCHREIBEN",
+            "knopf": "case « Teamleiter » (etait decochee) → clic rendu=true",
+            "gelesen": "avant: [{\"role\":\"ADMINISTRATOR\",\"checked\":true,\"disabled\":true},{\"role\":\"GESCHÄFTSFÜHRUNG\",\"checked\":true,\"disabled\":true},{\"role\":\"TEAMLEITER\",\"checked\":false,\"disabled\":false},{\"role\":\"EINSATZLEITUNG\",\"checked\":true,\"disabled\":false},{\"role\":\"UNTERKUNFT\",\"checked\":false,\"disabled\":false},{\"role\":\"FAHRGEMEINSCHAFT\",\"checked\":false,\"disabled\":false},{\"role\":\"STATISTIKER\",\"checked\":false,\"disabled\":false},{\"role\":\"PROJEKTMANAGER\",\"checked\":false,\"disabled\":false},{\"role\":\"LOHNBUCHHALTUNG\",\"checked\":false,\"disabled\":false},{\"role\":\"KRAFTSTOFF\",\"checked\":false,\"disabled\":false},{\"role\":\"FUHRPARK\",\"checked\":false,\"disabled\":false},{\"role\":\"VERWALTUNG\",\"checked\":false,\"disabled\":false},{\"role\":\"MATERIALWIRTSCHAFT\",\"checked\":false,\"disabled\":false},{\"role\":\"LN-MANAGEMENT\",\"checked\":false,\"disabled\":false}] ; apres: [{\"role\":\"ADMINISTRATOR\",\"checked\":true,\"disabled\":true},{\"role\":\"GESCHÄFTSFÜHRUNG\",\"checked\":true,\"disabled\":true},{\"role\":\"TEAMLEITER\",\"checked\":true,\"disabled\":false},{\"role\":\"EINSATZLEITUNG\",\"checked\":true,\"disabled\":false},{\"role\":\"UNTERKUNFT\",\"checked\":false,\"disabled\":false},{\"role\":\"FAHRGEMEINSCHAFT\",\"checked\":false,\"disabled\":false},{\"role\":\"STATISTIKER\",\"checked\":false,\"disabled\":false},{\"role\":\"PROJEKTMANAGER\",\"checked\":false,\"disabled\":false},{\"role\":\"LOHNBUCHHALTUNG\",\"checked\":false,\"disabled\":false},{\"role\":\"KRAFTSTOFF\",\"checked\":false,\"disabled\":false},{\"role\":\"FUHRPARK\",\"checked\":false,\"disabled\":false},{\"role\":\"VERWALTUNG\",\"checked\":false,\"disabled\":false},{\"role\":\"MATERIALWIRTSCHAFT\",\"checked\":false,\"disabled\":false},{\"role\":\"LN-MANAGEMENT\",\"checked\":false,\"disabled\":false}]",
+            "verdikt": "VERT — le reglage `bestaetigung` porte Teamleiter apres l'action (case cochee, lue a l'ecran)"
+          },
+          {
+            "akt": "PROTOKOLL > Verlauf — recherche d'une ligne « Schreibrecht geändert » nommant le domaine Bestätigungen (stellvertretend)",
+            "bildschirm": "Verlauf (wer hat was getan)",
+            "knopf": "n/a (lecture)",
+            "gelesen": "aucune ligne « Schreibrecht geändert · Bestätigung » trouvee dans le corps lu",
+            "verdikt": "ROUGE — aucune trace au Verlauf pour ce domaine"
+          },
+          {
+            "akt": "SEMIS — Wochenplan > B-A2-04 (Kasten deja present : true), « + Mitarbeiter » sur un jour, saisie du nom d'un temoin P-A2 (candidats : Yusuf Demir, Daniel Frei) dans « Gemeldet als »",
+            "bildschirm": "Wochenplan — Kasten B-A2-04, detail du jour",
+            "knopf": "+ Baustelle/+ Mitarbeiter ({\"ok\":true}) → saisie « Gemeldet als »",
+            "gelesen": "aucun des candidats n'a ete accepte (voir mesures s38_seed_pose_*)",
+            "verdikt": "non joue — aucun temoin P-A2 disponible n'a pu etre pose sur un Kasten (voir mesures) ; les lignes 2/3/4 se replient sur le message seul"
+          },
+          {
+            "akt": "SANS le droit (Teamleiter, domaine bestaetigung decoche) — KOMMUNIKATION > Bestätigungen : lecture du message de section (.hint) et, si une ligne existe, du bouton « 💬 Rückmeldung erfassen »",
+            "bildschirm": "Bestätigungen (Unbestätigt-Board) — sans le droit",
+            "knopf": "aucune ligne « ? » a lire (semis absent)",
+            "gelesen": "hint: \"⛔ Nachträglich bestätigt nur die Einsatzleitung — diesem Profil fehlt das Schreibrecht für Bestätigungen. · Bestätigungen (stellvertretend): Administrator, Geschäftsführung, Einsatzleitung\" ; bouton: null",
+            "verdikt": "VERT — le message nomme le refus (et le domaine) ; le bouton, quand une ligne existe, est PRESENT-mais-DESACTIVE avec sa phrase en title (ne disparait plus)"
+          },
+          {
+            "akt": "AVEC le droit (Teamleiter, domaine bestaetigung recoche) — KOMMUNIKATION > Bestätigungen : le message de refus disparait, le bouton devient actif",
+            "bildschirm": "Bestätigungen (Unbestätigt-Board) — avec le droit",
+            "knopf": "aucune ligne « ? » a lire",
+            "gelesen": "hint (doit etre absent) : \"Keine offenen Rückmeldungen.\" ; bouton : null",
+            "verdikt": "ROUGE — le message de refus est toujours affiche alors que le droit est accorde"
+          },
+          {
+            "akt": "aucune ligne « ? » exploitable pour soumettre une confirmation stellvertretend reelle",
+            "bildschirm": "Bestätigungen — panneau « Antwort des Mitarbeiters übernehmen »",
+            "knopf": "n/a",
+            "gelesen": "condition prealable manquante (pas de ligne non confirmee a soumettre)",
+            "verdikt": "non joue — precondition manquante (ligne non confirmee), voir acte de semis"
+          },
+          {
+            "akt": "Recherche d'un Antrag Schichttausch DEJA APPROUVE sur une Schicht DEJA PASSEE (seule situation qui declenche tauschAntwortFehler, App.jsx) — precondition absente de la narration S38 et non fabriquee cette passe (deux temoins + un cycle Antrag/genehmigt hors budget minimal d'une seule ligne)",
+            "bildschirm": "Anträge",
+            "knopf": "n/a — aucun geste destructeur/ecriture tente ici",
+            "gelesen": "ecran Anträge atteint, corps: JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 47 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 1 Material Material-QR Leistungsnachweise 46 Notation & Stellungnahme KOMMUNIKATION 6 WhatsApp Bestätigungen 3 Durchführung Mitteilungen Anträge 3 Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten PERSONAL & KOSTEN Dokumente & Scheine Schulungen Ur",
+            "verdikt": "non joue — precondition (Antrag Schichttausch approuve + Schicht passee) hors budget minimal de cette confirmation ; la porte est verifiee au code (App.jsx, schreibRechte cable a l'appel unique) et au banc (agenten-finition-tausch-tor-34.test.js, reste vert), pas a l'ecran cette passe"
+          }
+        ],
+        "s40_instrument_boutons_sans_clic_lohnmonat": [
+          "✕",
+          "STEUERUNG",
+          "Monat & Statistik",
+          "PLANUNG 1",
+          "Wochenplan",
+          "Wochen-Übersicht",
+          "Wochenbilanz",
+          "Baustellen-Postfach",
+          "Datencenter",
+          "Kraftstoff 1",
+          "KOMMUNIKATION 3",
+          "Bestätigungen 3",
+          "Durchführung",
+          "Mitteilungen",
+          "Anträge",
+          "Abwesenheiten",
+          "MEINE AUFGABEN",
+          "Meine Aufgaben",
+          "VERWALTUNG",
+          "Lohn (automatisch)",
+          "Lohnabrechnungen",
+          "Lohn-Monat",
+          "Stundenlöhne",
+          "TEAM",
+          "Mein Konto",
+          "Showroom",
+          "🌙",
+          "🔠",
+          "🔑",
+          "🔀 Profil wechseln",
+          "Abmelden",
+          "☰",
+          "33",
+          "🔎",
+          "🌙",
+          "🔑",
+          "Lohn-Monat",
+          "Mitarbeiter-Verlauf",
+          "Nachweis",
+          "Büro",
+          "Abzüge",
+          "Klärung",
+          "Konditionen",
+          "Wie kommt der Betrag zustande?",
+          "prüfen 1 Schicht(en) liegen noch in der Zukunft und zählen bereits Stunden ›",
+          "prüfen 1 Schicht(en) mit Stunden, aber ohne Durchführungs-Nachweis ›",
+          "‹",
+          "›",
+          "PDF",
+          "Excel",
+          "CSV",
+          "DATEV",
+          "💶 Lohn freigeben",
+          "1 offen →",
+          "2 offen →",
+          "🔒 Trotzdem schließen"
+        ],
+        "s40_instrument_corps_sans_clic_lohnmonat": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG 1 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 1 KOMMUNIKATION 3 Bestätigungen 3 Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Monat Stundenlöhne TEAM Mein Konto Showroom 🌙 🔠 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS 🔀 Profil wechseln Abmelden Lohn (automatisch) 33 🔎 🌙 Deutsch Français English Türkçe Po",
+        "akte_s40_instrument": [
+          {
+            "akt": "S40 — VERIFICATION D'INSTRUMENT (hors lot S38/S39, cf. commentaire) : VERWALTUNG > Lohn (automatisch), lecture directe des boutons SANS le clic « Lohn-Monat » que s40-jouer.schirm.mjs ajoute apres coup",
+            "bildschirm": "Lohn (automatisch) — sans navigation supplementaire",
+            "knopf": "Freigeben trouve: true ; Monat schließen/Trotzdem schließen trouve: true ; ecran V1 « LO setzen » detecte (signe qu'on a glisse sur Lohn-Monat malgre tout): false",
+            "gelesen": "56 boutons lus ; extrait corps: JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG 1 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 1 KOMMUNIKATION 3 Bestätigungen 3 Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Monat Stundenlöhne TEAM Mein Konto Showroom 🌙 🔠 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS 🔀 Profil wechseln Abmelden Lohn (automatisch) 33 🔎 🌙 Deutsch Français English Türkçe Po",
+            "verdikt": "VERT (verification d'instrument) — SANS le clic « Lohn-Monat » surnumeraire, Lohn (automatisch) porte bien les deux boutons : le ROUGE du rejeu de s40-jouer.schirm.mjs est un FAUX ROUGE D'INSTRUMENT (son propre klickText(\"Lohn-Monat\") la fait glisser sur l'ecran V1 soeur), PAS un defaut de l'app"
+          }
+        ],
+        "s39_ouvre_form": true,
+        "s39_semis_rempli": {
+          "ok": false,
+          "motif": "select Mitarbeiter ou Dokumenttyp introuvable",
+          "nSelects": 2
+        },
+        "s39_upload_fichier": {
+          "tente": true,
+          "nomAttendu": "P-KETTE-S39-KONF2-V3-g25.pdf",
+          "boutonApres": "📎 Datei anhängen"
+        },
+        "s39_semis_clic_speichern": false,
+        "s39_kf_items_apres_semis": [
+          "MITARBEITER * — Mitarbeiter wählen — Alain Pierre Nguemnang Alex Nguefack Annie Begue Antoine Kamdem Artem Zuentin Azem ",
+          "🔒 Bahnarzt-Untersuchung 👤 ALAIN PIERRE NGUEMNANG 🔓 Öffnen (protokolliert) 🗑",
+          "🔒 Bahnarzt-Untersuchung 👤 ALAIN PIERRE NGUEMNANG 🔓 Öffnen (protokolliert) 🗑",
+          "🔒 Bahnarzt-Untersuchung 👤 T14-MA-B ⏳ 30.06.25 🔓 Öffnen (protokolliert) 🗑",
+          "🔒 Bahnarzt-Untersuchung 👤 T14-MA-B ⏳ 01.08.28 🔓 Öffnen (protokolliert) 🗑",
+          "🔒 Bahnarzt-Untersuchung 👤 P-R01-VOLLZEIT ⏳ 31.12.31 🔓 Öffnen (protokolliert) 🗑",
+          "🔒 Psychologische Untersuchung 👤 P-R01-VOLLZEIT ⏳ 31.12.31 🔓 Öffnen (protokolliert) 🗑",
+          "🔒 Bahnarzt-Untersuchung 👤 P-R01-TEILZEIT80 ⏳ 31.12.31 🔓 Öffnen (protokolliert) 🗑",
+          "🔒 Psychologische Untersuchung 👤 P-R01-TEILZEIT80 ⏳ 31.12.31 🔓 Öffnen (protokolliert) 🗑",
+          "🔒 Bahnarzt-Untersuchung 👤 P-R01-TZ80-OHNE-Z ⏳ 31.12.31 🔓 Öffnen (protokolliert) 🗑",
+          "🔒 Psychologische Untersuchung 👤 P-R01-TZ80-OHNE-Z ⏳ 31.12.31 🔓 Öffnen (protokolliert) 🗑",
+          "🔒 Bahnarzt-Untersuchung 👤 P-R01-GERING36 ⏳ 31.12.31 🔓 Öffnen (protokolliert) 🗑",
+          "🔒 Psychologische Untersuchung 👤 P-R01-GERING36 ⏳ 31.12.31 🔓 Öffnen (protokolliert) 🗑",
+          "🔒 Bahnarzt-Untersuchung 👤 P-R01-BUERO ⏳ 31.12.31 🔓 Öffnen (protokolliert) 🗑",
+          "🔒 Psychologische Untersuchung 👤 P-R01-BUERO ⏳ 31.12.31 🔓 Öffnen (protokolliert) 🗑",
+          "🔒 Bahnarzt-Untersuchung 👤 P-R01-WERKSTUDENT ⏳ 31.12.31 🔓 Öffnen (protokolliert) 🗑",
+          "🔒 Psychologische Untersuchung 👤 P-R01-WERKSTUDENT ⏳ 31.12.31 🔓 Öffnen (protokolliert) 🗑",
+          "🔒 Bahnarzt-Untersuchung 👤 IONUȚ MARINESCU ⏳ 10.10.27 🔓 Öffnen (protokolliert) 🗑",
+          "🔒 Psychologische Untersuchung 👤 IONUȚ MARINESCU ⏳ 10.10.27 🔓 Öffnen (protokolliert) 🗑",
+          "🔒 Bahnarzt-Untersuchung 👤 AYŞE DEMIR ⏳ 10.10.27 🔓 Öffnen (protokolliert) 🗑",
+          "🔒 Psychologische Untersuchung 👤 AYŞE DEMIR ⏳ 10.10.27 🔓 Öffnen (protokolliert) 🗑",
+          "🔒 Bahnarzt-Untersuchung 👤 TOMASZ WÓJCIK ⏳ 10.10.27 🔓 Öffnen (protokolliert) 🗑",
+          "🔒 Psychologische Untersuchung 👤 TOMASZ WÓJCIK ⏳ 10.10.27 🔓 Öffnen (protokolliert) 🗑",
+          "🔒 Bahnarzt-Untersuchung 👤 P-A2-MA4 (DANIEL FREI) 🔓 Öffnen (protokolliert) 🗑",
+          "🔒 Bahnarzt-Untersuchung 👤 NEUER MITARBEITER 🔓 Öffnen (protokolliert) 🗑",
+          "🔒 Bahnarzt-Untersuchung 👤 P-KETTE-S15-K2 🔓 Öffnen (protokolliert) 🗑",
+          "🔒 Psychologische Untersuchung 👤 P-KETTE-S15-K2 🔓 Öffnen (protokolliert) 🗑"
+        ],
+        "s39_verlauf_apres_saisie_extrait": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 47 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 1 Material Material-QR Leistungsnachweise 46 Notation & Stellungnahme KOMMUNIKATION 6 WhatsApp Bestätigungen 3 Durchführung Mitteilungen Anträge 3 Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten PERSONAL & KOSTEN Dokumente & Scheine Schulungen Urlaub Bestätigungen Kosten PSA & Kleidung Medizin. Unterlagen VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Monat Stundenlöhne Speicher Stammdaten PROJEKTMANAGEMENT Projekte & Nachträge PROTOKOLL Verlauf (wer hat was getan) SYSTEM System-Health TEAM Mein Konto Showroom MITARBEITER-ANSICHT › AP Alain Pierre Nguemnang AN Alex Nguefack AB Annie Begue AK Antoine Kamdem AZ Artem Zuentin AA Azem Alija BB Bertan Bogazkaya BB Besjan Berisha CH Cemal Hüroglu CT Chris Tekoh DH Daniel Hebinger DE Diffo Eya´ane Lili Nidelle DI Dino Islamovic ES Edem Sleima EW Emmanuele Waffo EO Ephraim Okbai FA Fahad Ahmad FP Flaubert Patio FN Franck Nami GL Garcia Lontsi GB Gökhan Boybeyi HÖ Hayreddin Öztürk HA Ha",
+        "s39_fuite_nom_fichier_a_la_saisie": null,
+        "s39_clic_suppr": {
+          "ok": false,
+          "motif": "kf-item Daniel Frei introuvable"
+        },
+        "s39_reponse_suppr": null,
+        "s39_items_apres_suppr": {
+          "itemsApresSuppr": [],
+          "freiPartiDeLaListeActive": true
+        },
+        "s39_verlauf_apres_suppr": null,
+        "s39_archive_avant_purge": {
+          "archiveOuverte": {
+            "ok": false,
+            "motif": "aucun <details> archive (0 document archive ?)"
+          },
+          "archiveTexteAvant": null
+        },
+        "s39_archive_apres_purge": "aucune section archivee (liste vide)",
+        "s39_verlauf_apres_purge": {
+          "verlaufApresPurge": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 47 Wochenplan Wochen-Übersicht Wochenbilanz B",
+          "fuiteNomPurge": false
+        },
+        "akte_s39": [
+          {
+            "akt": "SEMIS REEL — Medizin. Unterlagen > ＋ Hochladen, Mitarbeiter=Daniel Frei, Dokumenttyp=G25-Untersuchung, fichier REEL joint (P-KETTE-S39-KONF2-V3-g25.pdf), Speichern ; puis PROTOKOLL > Verlauf — recherche du nom du fichier dans la ligne dokument_erfasst",
+            "bildschirm": "Medizin. Unterlagen (formulaire) puis Verlauf",
+            "knopf": "＋ Hochladen(true) → upload(true) → Speichern(false)",
+            "gelesen": "document actif Daniel Frei present apres semis: true ; nom du fichier « P-KETTE-S39-KONF2-V3-g25.pdf » trouve dans le Verlauf a la saisie: false (extrait: null)",
+            "verdikt": "ROUGE — le semis (upload) a echoue, impossible de lire la ligne 4"
+          },
+          {
+            "akt": "Administrator clique 🗑 sur la ligne « Daniel Frei », tape LÖSCHEN, clique OK — retrait REEL (le geste destructeur est joue, cible = temoin P-A2, pas un des 66 reels) ; puis Verlauf",
+            "bildschirm": "Medizin. Unterlagen → boite « Medizinisches Dokument löschen? » → Verlauf",
+            "knopf": "🗑({\"ok\":false,\"motif\":\"kf-item Daniel Frei introuvable\"}) → LÖSCHEN → OK(null)",
+            "gelesen": "document retire de la liste active: true ; ligne Verlauf: null ; un acteur (« durch <Nom> ») est nomme: false",
+            "verdikt": "ROUGE — retrait non confirme a l'ecran ou Verlauf sans acteur nomme"
+          },
+          {
+            "akt": "Recherche d'un ecran administrateur montrant la cloche recue par Daniel Frei (MA4) apres le retrait de SA piece",
+            "bildschirm": "aucun trouve — Daniel Frei n'a pas de compte de connexion propre (doctrine S10/S19-21, deja etablie aujourd'hui)",
+            "knopf": "n/a",
+            "gelesen": "aucun ecran de supervision des notifications par mitarbeiter localise avec les comptes Dispo disponibles",
+            "verdikt": "kein Bildschirm — la cloche existe cote fonction (melde(), verifiee au banc) mais aucune surface d'ecran administrateur ne la rend lisible sans un compte de connexion propre au temoin"
+          },
+          {
+            "akt": "Dokumente & Scheine > Daniel Frei > Archivierte Dokumente > « 🗑 Endgültig löschen », motif obligatoire, confirmation OK — purge REELLE ; puis lecture de l'archive et du Verlauf pour verifier que « P-KETTE-S39-KONF2-V3-g25.pdf » a disparu PARTOUT",
+            "bildschirm": "Dokumente & Scheine — Archivierte Dokumente → boite « Dokument endgültig löschen? » → Verlauf",
+            "knopf": "condition prealable manquante (archive non atteinte)",
+            "gelesen": "archive apres purge: aucune section archivee (liste vide) ; nom du fichier absent de l'archive: true ; Verlauf: \"JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 47 Wochenplan Wochen-Übersicht Wochenbilanz B\" ; nom du fichier absent du Verlauf: true",
+            "verdikt": "ROUGE — la purge n'a pas abouti a l'ecran ou le nom du fichier subsiste quelque part"
+          }
+        ]
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "VERT",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie3",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 7.6,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-05T20:20:43.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_formular",
+    "grund": "l'ecran ne montre pas le formulaire de connexion (etat « angemeldet ») : il n'y a rien a connecter",
+    "karte": "carte de couloir « s100k2-voie3 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-05T19:03:01.253Z (session copiee : non)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

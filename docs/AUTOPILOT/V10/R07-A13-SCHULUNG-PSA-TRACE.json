@@ -1,0 +1,119 @@
+{
+ "am": "2026-08-29T05:54:07.745Z",
+ "etapes": [
+  {
+   "pas": "schulung_creation_tracee",
+   "ok": true
+  },
+  {
+   "pas": "schulung_suppression_tracee_et_contre_epreuve",
+   "ok": true
+  },
+  {
+   "pas": "psa_artikel_creation_tracee",
+   "ok": false
+  },
+  {
+   "pas": "psa_bestellung_creation_tracee",
+   "ok": false
+  },
+  {
+   "pas": "psa_livraison_bascule_effective_avant_jugement_trace",
+   "ok": true
+  },
+  {
+   "pas": "psa_livraison_tracee",
+   "ok": false
+  },
+  {
+   "pas": "contre_epreuve_finale_rien_ne_reste",
+   "ok": false
+  }
+ ],
+ "session_ok": true,
+ "schulung_creation": {
+  "id": "57adb6c2-866f-4187-86f5-0416055930b8",
+  "eventlog_pour_cette_schulung": [
+   {
+    "id": "8c693569-0c83-4280-acf1-4af989e40c63",
+    "ts": "2026-08-29T05:54:33.808Z",
+    "domaene": "verwaltung",
+    "aktion": "schulung_angelegt",
+    "akteur": "p-rolle-master@josan-test.invalid",
+    "rolle": "master",
+    "vorher": null,
+    "nachher": "P-R07-A13-TRACE-SCHULUNG",
+    "ref": "57adb6c2-866f-4187-86f5-0416055930b8",
+    "details": {
+     "thema": "P-R07-A13-TRACE-SCHULUNG",
+     "von": "2027-03-17",
+     "bis": "2027-03-17",
+     "kosten": 0,
+     "mitarbeiterId": "w3a8s42"
+    },
+    "demo": false
+   }
+  ]
+ },
+ "schulung_suppression": {
+  "encore_presente": false,
+  "eventlog_pour_cette_schulung_apres": [
+   {
+    "id": "8c693569-0c83-4280-acf1-4af989e40c63",
+    "ts": "2026-08-29T05:54:33.808Z",
+    "domaene": "verwaltung",
+    "aktion": "schulung_angelegt",
+    "akteur": "p-rolle-master@josan-test.invalid",
+    "rolle": "master",
+    "vorher": null,
+    "nachher": "P-R07-A13-TRACE-SCHULUNG",
+    "ref": "57adb6c2-866f-4187-86f5-0416055930b8",
+    "details": {
+     "thema": "P-R07-A13-TRACE-SCHULUNG",
+     "von": "2027-03-17",
+     "bis": "2027-03-17",
+     "kosten": 0,
+     "mitarbeiterId": "w3a8s42"
+    },
+    "demo": false
+   },
+   {
+    "id": "b07dcc02-0d63-4d55-a89a-7d299520432c",
+    "ts": "2026-08-29T05:54:44.936Z",
+    "domaene": "verwaltung",
+    "aktion": "schulung_geloescht",
+    "akteur": "p-rolle-master@josan-test.invalid",
+    "rolle": "master",
+    "vorher": "P-R07-A13-TRACE-SCHULUNG",
+    "nachher": null,
+    "ref": "57adb6c2-866f-4187-86f5-0416055930b8",
+    "details": {
+     "thema": "P-R07-A13-TRACE-SCHULUNG",
+     "von": "2027-03-17",
+     "kosten": 0
+    },
+    "demo": false
+   }
+  ]
+ },
+ "psa_artikel_creation": {
+  "id": "bac74d6f-d991-4eab-ba2c-6bff6e55cf38",
+  "eventlog_pour_cet_artikel": []
+ },
+ "psa_bestellung_creation": {
+  "id": "abfd3964-25ec-43a1-b4b7-2b3f5b02fe6a",
+  "eventlog_pour_cette_bestellung": []
+ },
+ "psa_bestellung_livraison": {
+  "bascule_effective": true,
+  "eventlog_pour_cette_bestellung_apres_buchen": []
+ },
+ "contre_epreuve_finale": {
+  "schulung_absente": true,
+  "artikel_absent": true,
+  "bestellung_absente": false,
+  "kosten_psa_absente": false
+ },
+ "verdict": "A_EXAMINER",
+ "erreurs_console": []
+}

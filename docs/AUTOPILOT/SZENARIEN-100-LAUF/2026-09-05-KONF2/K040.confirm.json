@@ -1,0 +1,13 @@
+{
+  "nr": "K040",
+  "titre": "Quatre bancs voisins resserrés, jamais désarmés",
+  "quelle": "KORREKTUREN-REGISTER.json — K040 (territoire kraftstoff & fuhrpark)",
+  "verdikt": "ANNULE",
+  "motif": "kein Bildschirm — la ligne décrit quatre resserrements d'assertions dans des fichiers de bancs déjà existants (messung-r12-l238-tuev-warnung-bedingung, projektion-fahrzeuge, agenten-szenario-s46, n390-das-auto-ging-die-papiere-blieben). Aucune de ces quatre clauses ne nomme un écran, un bouton ou une trace qui lui soit propre : leurs COMPORTEMENTS sont ceux déjà mesurés à l'écran par K027/K030 (source unique `tuevAnfrageSperre`, chaîne écran → serrure → projection) et par K037/K038 (la demande générale ne bouge pas — vérifié négativement ci-dessus, précondition inatteignable pour la même raison que K036).",
+  "akte": [],
+  "rot": [],
+  "sonde": "scripts/v10/schirm/proben/k025-040-konf2-voie2.schirm.mjs",
+  "joue_par": "voie2 (Sonnet, mesureur), 06.09.2026 ~02h45-05h00, port 4195, dist/ servi TEL QUEL (index-CN_pofE6.js, commit d1e284dd, build ~01h50) — AUCUNE recompilation",
+  "gesaet": [],
+  "notes": "Vérifié par lecture directe des quatre resserrements cités : chacun porte sur un fichier de banc, aucun sur un écran propre."
+}

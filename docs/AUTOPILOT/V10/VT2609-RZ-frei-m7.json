@@ -1,0 +1,53 @@
+{
+  "joue_le": "2026-09-11T03:03:17.003Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-master",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-07T07:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-master",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session master connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif (groupe PROTOKOLL visible)"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-07|master|0 · Gate Sweep des 604 portes et de leurs onze contrôles ; registre de cou : BLOCKED — Gate Sweep des 604 portes et registre de couverture des 191 pages sont des opérations de banc (FREIE-GESTEN.md, KAMPAGNE.md §7.5) : aucun composant ne les porte, jamais un geste à l'écran — non tentés. Le nettoyage par le manifeste VT2609 et la « feuille de validation (Annexe B) » relèvent du même bilan de fin de campagne, hors écran. Seule la Diagnose « zéro résidu » a été rejouée (« lu »), mais le geste nomme cinq faits : quatre restent hors de portée d'une sonde d'écran, ce n'est donc pas un PASS."
+        }
+      ],
+      "mesures": {
+        "navi_wahl_system_system_health": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 61
+        },
+        "geste:2026-10-07|master|0": {
+          "statut": "BLOCKED",
+          "lu": {
+            "diagnose_zero_residu": {
+              "ok": true,
+              "rejoue": true,
+              "gesamt": "System-Health / Diagnose ↻ neu prüfen Gesamtzustand der App — Fehler, Warnungen, Speicher und Synchronisation. Nur für den Administrator. 🟠 Einige Punkte beachten 0 Fehler · 40 Warnungen · Speicher 40% 🐛 FEHLER & BUGS window.onerror + unbehandelte Promise-Ab",
+              "onze_controles": "AUTOMATISCHE PRÜFUNGEN 🟢 NICHTS GEFUNDEN — ABER 6 PRÜFUNG(EN) KONNTEN NICHT LAUFEN Technische Befunde lassen sich gefahrlos reparieren. Fachliche NIE automatisch — dahinter steht immer eine Entscheidung, die jemand verantworten muss. 🟢 keine Doppelerfassung 🟢 keine Zeitkonflikte 🟢 keine Demo-Spuren in den Echtdaten 🟢 alle Schlüssel folgen dem Schema 🟢 kein Altformat mehr im Bestand ⓘ Nicht geprüft (keine Daten geladen): Referenzen, Kosten, Meldungen, Aktionen, Sync, Rollen 0 technisch reparierbar, 0 brauchen eine Entscheidung 🎛 MASTER-SCHALTER 🧪 Globale Demo Eingeschaltet arbeiten ALLE Benutzer in einer Online-Kopie (Momentaufnahme des echten Bestands) — nichts davon zählt. Ausgeschaltet ist der echte Betrieb unberührt zurück. Demo einschalten 🏭 Sortie d'usine Werksreset: Test-Eingaben weg, Referenz-Daten (Mitarbeiter, Funktionen, Fuhrpark, Lager, Unterkünfte, Konten, Einstellun",
+              "sentinelle_konstate": "SENTINELLE — KONSTATE 🟠 Was die App an sich selbst gemessen hat. Sie korrigiert nichts — sie stellt fest. Konstate: 200 davon Lohn-Cent: 0 Schreiben schon beim Laden (vor der ersten Geste) · 200 Schreiben schon beim Laden (vor der ersten Geste) 19:16 state:eventlog une écriture de base est partie avant le premier geste de l'utilisateur (famille i) Schreiben schon beim Laden (vor der ersten Geste) 19:16 state:eventlog_archiv une écriture de base est partie avant le premier geste de l'utilisateur",
+              "datei_integritaet": "DATEI-INTEGRITÄT 🟠 Der Datei-Index und die echten Dateien im Abgleich: keine Zeile ohne Datei, keine Datei ohne Zeile. Zeilen: 36 eindeutig: 36 Dateien vorhanden: 36 ✓ 36 Dateien, Index stimmt Verwaiste Dateien (kein Leser mehr) 5 verwaiste Datei(en) bcf043e2-c51a-48f1-8df4-a5ae897ca2f7 d2ea5a7f-7784-4886-a569-a50a286a9d0a f4976d17-41a6-43e0-b32e-bc55f328180f db3dabf0-366c-41d7-b690-138a8de7bfae 731c36ac-094f-4d2c-be2f-994a1c64eaec ⓘ Diese Ansicht liest nur — nichts wird gelöscht oder repariert",
+              "contient_fehler_bugs": true,
+              "contient_speicher": true,
+              "contient_synchro": true
+            }
+          },
+          "grund": "Gate Sweep des 604 portes et registre de couverture des 191 pages sont des opérations de banc (FREIE-GESTEN.md, KAMPAGNE.md §7.5) : aucun composant ne les porte, jamais un geste à l'écran — non tentés. Le nettoyage par le manifeste VT2609 et la « feuille de validation (Annexe B) » relèvent du même bilan de fin de campagne, hors écran. Seule la Diagnose « zéro résidu » a été rejouée (« lu »), mais le geste nomme cinq faits : quatre restent hors de portée d'une sonde d'écran, ce n'est donc pas un PASS."
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

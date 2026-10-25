@@ -1,0 +1,1874 @@
+{
+ "kasten-1280-light": {
+  "wurzel": "div.k2-detail",
+  "elemente": 631,
+  "texte": 230,
+  "groessenAusserSkala": 7,
+  "groessenBsp": [
+   [
+    "16px span.k2-ic",
+    7
+   ]
+  ],
+  "fw900": 20,
+  "fw900Bsp": [
+   [
+    "span.k2-ic",
+    7
+   ],
+   [
+    "button.daychip",
+    4
+   ],
+   [
+    "button.daychip.on",
+    3
+   ],
+   [
+    "span.sakra-chip",
+    2
+   ],
+   [
+    "b",
+    2
+   ],
+   [
+    "span.k2-span",
+    1
+   ],
+   [
+    "button.k2-close",
+    1
+   ]
+  ],
+  "fw700": 26,
+  "fw700Bsp": [
+   [
+    "b",
+    8
+   ],
+   [
+    "label.k2-marke",
+    6
+   ],
+   [
+    "button.btn-addp",
+    6
+   ],
+   [
+    "b.k2-dn",
+    3
+   ],
+   [
+    "button.bei-seg-b",
+    2
+   ],
+   [
+    "button.bei-seg-b.on",
+    1
+   ]
+  ],
+  "fwAnders": 26,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 0,
+  "liserBsp": [],
+  "ziele": 151,
+  "zieleUnter44": 144,
+  "zieleBsp": [
+   [
+    "input.nwahl-in.k2-in.cell 32",
+    20
+   ],
+   [
+    "input.k2-in.s 32",
+    12
+   ],
+   [
+    "input 31",
+    12
+   ],
+   [
+    "select.k2-in.cell 34",
+    10
+   ],
+   [
+    "input.k2-in.cell.mat-mg 32",
+    8
+   ],
+   [
+    "button.btn-ghost 32",
+    6
+   ],
+   [
+    "button.linkbtn 16",
+    6
+   ],
+   [
+    "input.k2-in.grow 32",
+    6
+   ]
+  ],
+  "ueberlauf": 0,
+  "ueberlaufBsp": [],
+  "hscroll": false
+ },
+ "postfach-1280-light": {
+  "wurzel": "main.main",
+  "elemente": 457,
+  "texte": 280,
+  "groessenAusserSkala": 0,
+  "groessenBsp": [],
+  "fw900": 8,
+  "fw900Bsp": [
+   [
+    "label.lbl",
+    5
+   ],
+   [
+    "div.kv",
+    2
+   ],
+   [
+    "label.lbl.grow",
+    1
+   ]
+  ],
+  "fw700": 44,
+  "fw700Bsp": [
+   [
+    "b",
+    13
+   ],
+   [
+    "span.sec-n",
+    11
+   ],
+   [
+    "th",
+    8
+   ],
+   [
+    "span.team-pill",
+    3
+   ],
+   [
+    "em.fns",
+    3
+   ],
+   [
+    "th.r",
+    3
+   ],
+   [
+    "h4.ln-h4",
+    2
+   ],
+   [
+    "b.ln-card-t",
+    1
+   ]
+  ],
+  "fwAnders": 44,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 0,
+  "liserBsp": [],
+  "ziele": 65,
+  "zieleUnter44": 20,
+  "zieleBsp": [
+   [
+    "button.linkbtn 16",
+    4
+   ],
+   [
+    "button.btn-ghost 38",
+    3
+   ],
+   [
+    "button.mbt 38",
+    2
+   ],
+   [
+    "button.mbt.m-dup 38",
+    2
+   ],
+   [
+    "a.ca-btn.ca-sm.ca-wa 23",
+    2
+   ],
+   [
+    "div.drow.klickbar 34",
+    2
+   ],
+   [
+    "button.nbell.has 37",
+    1
+   ],
+   [
+    "select.mbt-lang 38",
+    1
+   ]
+  ],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ },
+ "lage-1280-light": {
+  "wurzel": "main.main",
+  "elemente": 598,
+  "texte": 402,
+  "groessenAusserSkala": 0,
+  "groessenBsp": [],
+  "fw900": 0,
+  "fw900Bsp": [],
+  "fw700": 0,
+  "fw700Bsp": [],
+  "fwAnders": 0,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 0,
+  "liserBsp": [],
+  "ziele": 90,
+  "zieleUnter44": 79,
+  "zieleBsp": [
+   [
+    "button.btn-prim 36",
+    26
+   ],
+   [
+    "button.btn-ghost 38",
+    26
+   ],
+   [
+    "button.jd-g 32",
+    16
+   ],
+   [
+    "button.jd-g.jd-g-tun 32",
+    5
+   ],
+   [
+    "button.mbt 38",
+    2
+   ],
+   [
+    "button.mbt.m-dup 38",
+    2
+   ],
+   [
+    "button.nbell.has 37",
+    1
+   ],
+   [
+    "select.mbt-lang 38",
+    1
+   ]
+  ],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ },
+ "zahlen-cockpit-1280-light": {
+  "wurzel": "main.main",
+  "elemente": 897,
+  "texte": 606,
+  "groessenAusserSkala": 1,
+  "groessenBsp": [
+   [
+    "16px b",
+    1
+   ]
+  ],
+  "fw900": 52,
+  "fw900Bsp": [
+   [
+    "span.kf-chip.grau.d4-stumm-chip",
+    14
+   ],
+   [
+    "span.kf-chip.orange",
+    13
+   ],
+   [
+    "span.kf-chip.grau",
+    10
+   ],
+   [
+    "span.lbl",
+    6
+   ],
+   [
+    "span.kf-chip.rot",
+    6
+   ],
+   [
+    "div.gf-kachel-haupt",
+    3
+   ]
+  ],
+  "fw700": 100,
+  "fw700Bsp": [
+   [
+    "b.kf-item-t",
+    37
+   ],
+   [
+    "span",
+    29
+   ],
+   [
+    "b",
+    16
+   ],
+   [
+    "span.gf-metrik.alarm",
+    8
+   ],
+   [
+    "span.sec-n",
+    5
+   ],
+   [
+    "th",
+    2
+   ],
+   [
+    "th.r",
+    2
+   ],
+   [
+    "b.koo-zahl.neg",
+    1
+   ]
+  ],
+  "fwAnders": 100,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 8,
+  "liserBsp": [
+   [
+    "div.kf-item.rot.klickbar",
+    7
+   ],
+   [
+    "div.kf-item.gruen.klickbar",
+    1
+   ]
+  ],
+  "ziele": 81,
+  "zieleUnter44": 73,
+  "zieleBsp": [
+   [
+    "button.btn-ghost.sm.no-print 35",
+    32
+   ],
+   [
+    "button.btn-prim 36",
+    29
+   ],
+   [
+    "tr.klickbar 35",
+    5
+   ],
+   [
+    "button.mbt 38",
+    2
+   ],
+   [
+    "button.mbt.m-dup 38",
+    2
+   ],
+   [
+    "button.nbell.has 37",
+    1
+   ],
+   [
+    "select.mbt-lang 38",
+    1
+   ],
+   [
+    "button.btn-ghost.sm.no-print 36",
+    1
+   ]
+  ],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ },
+ "stammdaten-1280-light": {
+  "wurzel": "main.main",
+  "elemente": 3490,
+  "texte": 1131,
+  "groessenAusserSkala": 0,
+  "groessenBsp": [],
+  "fw900": 762,
+  "fw900Bsp": [
+   [
+    "span",
+    735
+   ],
+   [
+    "div.psa-fn",
+    13
+   ],
+   [
+    "label.lbl",
+    9
+   ],
+   [
+    "b",
+    2
+   ],
+   [
+    "span.fns",
+    2
+   ],
+   [
+    "div.lbl",
+    1
+   ]
+  ],
+  "fw700": 188,
+  "fw700Bsp": [
+   [
+    "b",
+    71
+   ],
+   [
+    "th.r",
+    36
+   ],
+   [
+    "small",
+    34
+   ],
+   [
+    "th",
+    25
+   ],
+   [
+    "span.sec-n",
+    20
+   ],
+   [
+    "th.num",
+    1
+   ],
+   [
+    "button.btn-addp",
+    1
+   ]
+  ],
+  "fwAnders": 188,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 0,
+  "liserBsp": [],
+  "ziele": 987,
+  "zieleUnter44": 942,
+  "zieleBsp": [
+   [
+    "input 19",
+    735
+   ],
+   [
+    "input.inp.cell.lohn 30",
+    91
+   ],
+   [
+    "input.inp.cell 32",
+    16
+   ],
+   [
+    "select.inp.cell 34",
+    14
+   ],
+   [
+    "button.edp-del 32",
+    12
+   ],
+   [
+    "button.btn-ghost 39",
+    7
+   ],
+   [
+    "input.inp.pause-in 43",
+    6
+   ],
+   [
+    "button.btn-ghost.sm 35",
+    6
+   ]
+  ],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ },
+ "kasten-1280-dark": {
+  "wurzel": "div.k2-detail",
+  "elemente": 631,
+  "texte": 230,
+  "groessenAusserSkala": 7,
+  "groessenBsp": [
+   [
+    "16px span.k2-ic",
+    7
+   ]
+  ],
+  "fw900": 20,
+  "fw900Bsp": [
+   [
+    "span.k2-ic",
+    7
+   ],
+   [
+    "button.daychip",
+    4
+   ],
+   [
+    "button.daychip.on",
+    3
+   ],
+   [
+    "span.sakra-chip",
+    2
+   ],
+   [
+    "b",
+    2
+   ],
+   [
+    "span.k2-span",
+    1
+   ],
+   [
+    "button.k2-close",
+    1
+   ]
+  ],
+  "fw700": 26,
+  "fw700Bsp": [
+   [
+    "b",
+    8
+   ],
+   [
+    "label.k2-marke",
+    6
+   ],
+   [
+    "button.btn-addp",
+    6
+   ],
+   [
+    "b.k2-dn",
+    3
+   ],
+   [
+    "button.bei-seg-b",
+    2
+   ],
+   [
+    "button.bei-seg-b.on",
+    1
+   ]
+  ],
+  "fwAnders": 26,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 0,
+  "liserBsp": [],
+  "ziele": 151,
+  "zieleUnter44": 144,
+  "zieleBsp": [
+   [
+    "input.nwahl-in.k2-in.cell 32",
+    20
+   ],
+   [
+    "input.k2-in.s 32",
+    12
+   ],
+   [
+    "input 31",
+    12
+   ],
+   [
+    "select.k2-in.cell 34",
+    10
+   ],
+   [
+    "input.k2-in.cell.mat-mg 32",
+    8
+   ],
+   [
+    "button.btn-ghost 32",
+    6
+   ],
+   [
+    "button.linkbtn 16",
+    6
+   ],
+   [
+    "input.k2-in.grow 32",
+    6
+   ]
+  ],
+  "ueberlauf": 0,
+  "ueberlaufBsp": [],
+  "hscroll": false
+ },
+ "postfach-1280-dark": {
+  "wurzel": "main.main",
+  "elemente": 457,
+  "texte": 280,
+  "groessenAusserSkala": 0,
+  "groessenBsp": [],
+  "fw900": 8,
+  "fw900Bsp": [
+   [
+    "label.lbl",
+    5
+   ],
+   [
+    "div.kv",
+    2
+   ],
+   [
+    "label.lbl.grow",
+    1
+   ]
+  ],
+  "fw700": 44,
+  "fw700Bsp": [
+   [
+    "b",
+    13
+   ],
+   [
+    "span.sec-n",
+    11
+   ],
+   [
+    "th",
+    8
+   ],
+   [
+    "span.team-pill",
+    3
+   ],
+   [
+    "em.fns",
+    3
+   ],
+   [
+    "th.r",
+    3
+   ],
+   [
+    "h4.ln-h4",
+    2
+   ],
+   [
+    "b.ln-card-t",
+    1
+   ]
+  ],
+  "fwAnders": 44,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 0,
+  "liserBsp": [],
+  "ziele": 65,
+  "zieleUnter44": 20,
+  "zieleBsp": [
+   [
+    "button.linkbtn 16",
+    4
+   ],
+   [
+    "button.btn-ghost 38",
+    3
+   ],
+   [
+    "button.mbt 38",
+    2
+   ],
+   [
+    "button.mbt.m-dup 38",
+    2
+   ],
+   [
+    "a.ca-btn.ca-sm.ca-wa 23",
+    2
+   ],
+   [
+    "div.drow.klickbar 34",
+    2
+   ],
+   [
+    "button.nbell.has 37",
+    1
+   ],
+   [
+    "select.mbt-lang 38",
+    1
+   ]
+  ],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ },
+ "lage-1280-dark": {
+  "wurzel": "main.main",
+  "elemente": 598,
+  "texte": 402,
+  "groessenAusserSkala": 0,
+  "groessenBsp": [],
+  "fw900": 0,
+  "fw900Bsp": [],
+  "fw700": 0,
+  "fw700Bsp": [],
+  "fwAnders": 0,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 0,
+  "liserBsp": [],
+  "ziele": 90,
+  "zieleUnter44": 79,
+  "zieleBsp": [
+   [
+    "button.btn-prim 36",
+    26
+   ],
+   [
+    "button.btn-ghost 38",
+    26
+   ],
+   [
+    "button.jd-g 32",
+    16
+   ],
+   [
+    "button.jd-g.jd-g-tun 32",
+    5
+   ],
+   [
+    "button.mbt 38",
+    2
+   ],
+   [
+    "button.mbt.m-dup 38",
+    2
+   ],
+   [
+    "button.nbell.has 37",
+    1
+   ],
+   [
+    "select.mbt-lang 38",
+    1
+   ]
+  ],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ },
+ "zahlen-cockpit-1280-dark": {
+  "wurzel": "main.main",
+  "elemente": 897,
+  "texte": 606,
+  "groessenAusserSkala": 1,
+  "groessenBsp": [
+   [
+    "16px b",
+    1
+   ]
+  ],
+  "fw900": 52,
+  "fw900Bsp": [
+   [
+    "span.kf-chip.grau.d4-stumm-chip",
+    14
+   ],
+   [
+    "span.kf-chip.orange",
+    13
+   ],
+   [
+    "span.kf-chip.grau",
+    10
+   ],
+   [
+    "span.lbl",
+    6
+   ],
+   [
+    "span.kf-chip.rot",
+    6
+   ],
+   [
+    "div.gf-kachel-haupt",
+    3
+   ]
+  ],
+  "fw700": 100,
+  "fw700Bsp": [
+   [
+    "b.kf-item-t",
+    37
+   ],
+   [
+    "span",
+    29
+   ],
+   [
+    "b",
+    16
+   ],
+   [
+    "span.gf-metrik.alarm",
+    8
+   ],
+   [
+    "span.sec-n",
+    5
+   ],
+   [
+    "th",
+    2
+   ],
+   [
+    "th.r",
+    2
+   ],
+   [
+    "b.koo-zahl.neg",
+    1
+   ]
+  ],
+  "fwAnders": 100,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 8,
+  "liserBsp": [
+   [
+    "div.kf-item.rot.klickbar",
+    7
+   ],
+   [
+    "div.kf-item.gruen.klickbar",
+    1
+   ]
+  ],
+  "ziele": 81,
+  "zieleUnter44": 73,
+  "zieleBsp": [
+   [
+    "button.btn-ghost.sm.no-print 35",
+    32
+   ],
+   [
+    "button.btn-prim 36",
+    29
+   ],
+   [
+    "tr.klickbar 35",
+    5
+   ],
+   [
+    "button.mbt 38",
+    2
+   ],
+   [
+    "button.mbt.m-dup 38",
+    2
+   ],
+   [
+    "button.nbell.has 37",
+    1
+   ],
+   [
+    "select.mbt-lang 38",
+    1
+   ],
+   [
+    "button.btn-ghost.sm.no-print 36",
+    1
+   ]
+  ],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ },
+ "stammdaten-1280-dark": {
+  "wurzel": "main.main",
+  "elemente": 3645,
+  "texte": 1219,
+  "groessenAusserSkala": 7,
+  "groessenBsp": [
+   [
+    "16px span",
+    7
+   ]
+  ],
+  "fw900": 762,
+  "fw900Bsp": [
+   [
+    "span",
+    735
+   ],
+   [
+    "div.psa-fn",
+    13
+   ],
+   [
+    "label.lbl",
+    9
+   ],
+   [
+    "b",
+    2
+   ],
+   [
+    "span.fns",
+    2
+   ],
+   [
+    "div.lbl",
+    1
+   ]
+  ],
+  "fw700": 193,
+  "fw700Bsp": [
+   [
+    "b",
+    76
+   ],
+   [
+    "th.r",
+    36
+   ],
+   [
+    "small",
+    34
+   ],
+   [
+    "th",
+    25
+   ],
+   [
+    "span.sec-n",
+    20
+   ],
+   [
+    "th.num",
+    1
+   ],
+   [
+    "button.btn-addp",
+    1
+   ]
+  ],
+  "fwAnders": 193,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 1,
+  "liserBsp": [
+   [
+    "input",
+    1
+   ]
+  ],
+  "ziele": 1023,
+  "zieleUnter44": 942,
+  "zieleBsp": [
+   [
+    "input 19",
+    735
+   ],
+   [
+    "input.inp.cell.lohn 30",
+    91
+   ],
+   [
+    "input.inp.cell 32",
+    16
+   ],
+   [
+    "select.inp.cell 34",
+    14
+   ],
+   [
+    "button.edp-del 32",
+    12
+   ],
+   [
+    "button.btn-ghost 39",
+    7
+   ],
+   [
+    "input.inp.pause-in 43",
+    6
+   ],
+   [
+    "button.btn-ghost.sm 35",
+    6
+   ]
+  ],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ },
+ "kasten-375-light": {
+  "wurzel": "div.k2-detail",
+  "elemente": 631,
+  "texte": 230,
+  "groessenAusserSkala": 7,
+  "groessenBsp": [
+   [
+    "16px span.k2-ic",
+    7
+   ]
+  ],
+  "fw900": 20,
+  "fw900Bsp": [
+   [
+    "span.k2-ic",
+    7
+   ],
+   [
+    "button.daychip",
+    4
+   ],
+   [
+    "button.daychip.on",
+    3
+   ],
+   [
+    "span.sakra-chip",
+    2
+   ],
+   [
+    "b",
+    2
+   ],
+   [
+    "span.k2-span",
+    1
+   ],
+   [
+    "button.k2-close",
+    1
+   ]
+  ],
+  "fw700": 26,
+  "fw700Bsp": [
+   [
+    "b",
+    8
+   ],
+   [
+    "label.k2-marke",
+    6
+   ],
+   [
+    "button.btn-addp",
+    6
+   ],
+   [
+    "b.k2-dn",
+    3
+   ],
+   [
+    "button.bei-seg-b",
+    2
+   ],
+   [
+    "button.bei-seg-b.on",
+    1
+   ]
+  ],
+  "fwAnders": 26,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 0,
+  "liserBsp": [],
+  "ziele": 151,
+  "zieleUnter44": 5,
+  "zieleBsp": [
+   [
+    "input 24",
+    5
+   ]
+  ],
+  "ueberlauf": 0,
+  "ueberlaufBsp": [],
+  "hscroll": false
+ },
+ "postfach-375-light": {
+  "wurzel": "main.main",
+  "elemente": 441,
+  "texte": 268,
+  "groessenAusserSkala": 1,
+  "groessenBsp": [
+   [
+    "16px span",
+    1
+   ]
+  ],
+  "fw900": 8,
+  "fw900Bsp": [
+   [
+    "label.lbl",
+    5
+   ],
+   [
+    "div.kv",
+    2
+   ],
+   [
+    "label.lbl.grow",
+    1
+   ]
+  ],
+  "fw700": 33,
+  "fw700Bsp": [
+   [
+    "b",
+    13
+   ],
+   [
+    "span.sec-n",
+    11
+   ],
+   [
+    "span.team-pill",
+    3
+   ],
+   [
+    "em.fns",
+    3
+   ],
+   [
+    "h4.ln-h4",
+    2
+   ],
+   [
+    "b.ln-card-t",
+    1
+   ]
+  ],
+  "fwAnders": 33,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 0,
+  "liserBsp": [],
+  "ziele": 64,
+  "zieleUnter44": 0,
+  "zieleBsp": [],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ },
+ "lage-375-light": {
+  "wurzel": "main.main",
+  "elemente": 597,
+  "texte": 401,
+  "groessenAusserSkala": 0,
+  "groessenBsp": [],
+  "fw900": 0,
+  "fw900Bsp": [],
+  "fw700": 0,
+  "fw700Bsp": [],
+  "fwAnders": 0,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 0,
+  "liserBsp": [],
+  "ziele": 89,
+  "zieleUnter44": 0,
+  "zieleBsp": [],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ },
+ "zahlen-cockpit-375-light": {
+  "wurzel": "main.main",
+  "elemente": 894,
+  "texte": 605,
+  "groessenAusserSkala": 1,
+  "groessenBsp": [
+   [
+    "16px b",
+    1
+   ]
+  ],
+  "fw900": 52,
+  "fw900Bsp": [
+   [
+    "span.kf-chip.grau.d4-stumm-chip",
+    14
+   ],
+   [
+    "span.kf-chip.orange",
+    13
+   ],
+   [
+    "span.kf-chip.grau",
+    10
+   ],
+   [
+    "span.lbl",
+    6
+   ],
+   [
+    "span.kf-chip.rot",
+    6
+   ],
+   [
+    "div.gf-kachel-haupt",
+    3
+   ]
+  ],
+  "fw700": 100,
+  "fw700Bsp": [
+   [
+    "b.kf-item-t",
+    37
+   ],
+   [
+    "span",
+    29
+   ],
+   [
+    "b",
+    16
+   ],
+   [
+    "span.gf-metrik.alarm",
+    8
+   ],
+   [
+    "span.sec-n",
+    5
+   ],
+   [
+    "th",
+    2
+   ],
+   [
+    "th.r",
+    2
+   ],
+   [
+    "b.koo-zahl.neg",
+    1
+   ]
+  ],
+  "fwAnders": 100,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 8,
+  "liserBsp": [
+   [
+    "div.kf-item.rot.klickbar",
+    7
+   ],
+   [
+    "div.kf-item.gruen.klickbar",
+    1
+   ]
+  ],
+  "ziele": 80,
+  "zieleUnter44": 0,
+  "zieleBsp": [],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ },
+ "stammdaten-375-light": {
+  "wurzel": "main.main",
+  "elemente": 3642,
+  "texte": 1218,
+  "groessenAusserSkala": 7,
+  "groessenBsp": [
+   [
+    "16px span",
+    7
+   ]
+  ],
+  "fw900": 762,
+  "fw900Bsp": [
+   [
+    "span",
+    735
+   ],
+   [
+    "div.psa-fn",
+    13
+   ],
+   [
+    "label.lbl",
+    9
+   ],
+   [
+    "b",
+    2
+   ],
+   [
+    "span.fns",
+    2
+   ],
+   [
+    "div.lbl",
+    1
+   ]
+  ],
+  "fw700": 193,
+  "fw700Bsp": [
+   [
+    "b",
+    76
+   ],
+   [
+    "th.r",
+    36
+   ],
+   [
+    "small",
+    34
+   ],
+   [
+    "th",
+    25
+   ],
+   [
+    "span.sec-n",
+    20
+   ],
+   [
+    "th.num",
+    1
+   ],
+   [
+    "button.btn-addp",
+    1
+   ]
+  ],
+  "fwAnders": 193,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 1,
+  "liserBsp": [
+   [
+    "input",
+    1
+   ]
+  ],
+  "ziele": 1022,
+  "zieleUnter44": 0,
+  "zieleBsp": [],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ },
+ "kasten-375-dark": {
+  "wurzel": "div.k2-detail",
+  "elemente": 631,
+  "texte": 230,
+  "groessenAusserSkala": 7,
+  "groessenBsp": [
+   [
+    "16px span.k2-ic",
+    7
+   ]
+  ],
+  "fw900": 20,
+  "fw900Bsp": [
+   [
+    "span.k2-ic",
+    7
+   ],
+   [
+    "button.daychip",
+    4
+   ],
+   [
+    "button.daychip.on",
+    3
+   ],
+   [
+    "span.sakra-chip",
+    2
+   ],
+   [
+    "b",
+    2
+   ],
+   [
+    "span.k2-span",
+    1
+   ],
+   [
+    "button.k2-close",
+    1
+   ]
+  ],
+  "fw700": 26,
+  "fw700Bsp": [
+   [
+    "b",
+    8
+   ],
+   [
+    "label.k2-marke",
+    6
+   ],
+   [
+    "button.btn-addp",
+    6
+   ],
+   [
+    "b.k2-dn",
+    3
+   ],
+   [
+    "button.bei-seg-b",
+    2
+   ],
+   [
+    "button.bei-seg-b.on",
+    1
+   ]
+  ],
+  "fwAnders": 26,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 0,
+  "liserBsp": [],
+  "ziele": 151,
+  "zieleUnter44": 5,
+  "zieleBsp": [
+   [
+    "input 24",
+    5
+   ]
+  ],
+  "ueberlauf": 0,
+  "ueberlaufBsp": [],
+  "hscroll": false
+ },
+ "postfach-375-dark": {
+  "wurzel": "main.main",
+  "elemente": 441,
+  "texte": 268,
+  "groessenAusserSkala": 1,
+  "groessenBsp": [
+   [
+    "16px span",
+    1
+   ]
+  ],
+  "fw900": 8,
+  "fw900Bsp": [
+   [
+    "label.lbl",
+    5
+   ],
+   [
+    "div.kv",
+    2
+   ],
+   [
+    "label.lbl.grow",
+    1
+   ]
+  ],
+  "fw700": 33,
+  "fw700Bsp": [
+   [
+    "b",
+    13
+   ],
+   [
+    "span.sec-n",
+    11
+   ],
+   [
+    "span.team-pill",
+    3
+   ],
+   [
+    "em.fns",
+    3
+   ],
+   [
+    "h4.ln-h4",
+    2
+   ],
+   [
+    "b.ln-card-t",
+    1
+   ]
+  ],
+  "fwAnders": 33,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 0,
+  "liserBsp": [],
+  "ziele": 64,
+  "zieleUnter44": 0,
+  "zieleBsp": [],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ },
+ "lage-375-dark": {
+  "wurzel": "main.main",
+  "elemente": 597,
+  "texte": 401,
+  "groessenAusserSkala": 0,
+  "groessenBsp": [],
+  "fw900": 0,
+  "fw900Bsp": [],
+  "fw700": 0,
+  "fw700Bsp": [],
+  "fwAnders": 0,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 0,
+  "liserBsp": [],
+  "ziele": 89,
+  "zieleUnter44": 0,
+  "zieleBsp": [],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ },
+ "zahlen-cockpit-375-dark": {
+  "wurzel": "main.main",
+  "elemente": 894,
+  "texte": 605,
+  "groessenAusserSkala": 1,
+  "groessenBsp": [
+   [
+    "16px b",
+    1
+   ]
+  ],
+  "fw900": 52,
+  "fw900Bsp": [
+   [
+    "span.kf-chip.grau.d4-stumm-chip",
+    14
+   ],
+   [
+    "span.kf-chip.orange",
+    13
+   ],
+   [
+    "span.kf-chip.grau",
+    10
+   ],
+   [
+    "span.lbl",
+    6
+   ],
+   [
+    "span.kf-chip.rot",
+    6
+   ],
+   [
+    "div.gf-kachel-haupt",
+    3
+   ]
+  ],
+  "fw700": 100,
+  "fw700Bsp": [
+   [
+    "b.kf-item-t",
+    37
+   ],
+   [
+    "span",
+    29
+   ],
+   [
+    "b",
+    16
+   ],
+   [
+    "span.gf-metrik.alarm",
+    8
+   ],
+   [
+    "span.sec-n",
+    5
+   ],
+   [
+    "th",
+    2
+   ],
+   [
+    "th.r",
+    2
+   ],
+   [
+    "b.koo-zahl.neg",
+    1
+   ]
+  ],
+  "fwAnders": 100,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 8,
+  "liserBsp": [
+   [
+    "div.kf-item.rot.klickbar",
+    7
+   ],
+   [
+    "div.kf-item.gruen.klickbar",
+    1
+   ]
+  ],
+  "ziele": 80,
+  "zieleUnter44": 0,
+  "zieleBsp": [],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ },
+ "stammdaten-375-dark": {
+  "wurzel": "main.main",
+  "elemente": 3642,
+  "texte": 1218,
+  "groessenAusserSkala": 7,
+  "groessenBsp": [
+   [
+    "16px span",
+    7
+   ]
+  ],
+  "fw900": 762,
+  "fw900Bsp": [
+   [
+    "span",
+    735
+   ],
+   [
+    "div.psa-fn",
+    13
+   ],
+   [
+    "label.lbl",
+    9
+   ],
+   [
+    "b",
+    2
+   ],
+   [
+    "span.fns",
+    2
+   ],
+   [
+    "div.lbl",
+    1
+   ]
+  ],
+  "fw700": 193,
+  "fw700Bsp": [
+   [
+    "b",
+    76
+   ],
+   [
+    "th.r",
+    36
+   ],
+   [
+    "small",
+    34
+   ],
+   [
+    "th",
+    25
+   ],
+   [
+    "span.sec-n",
+    20
+   ],
+   [
+    "th.num",
+    1
+   ],
+   [
+    "button.btn-addp",
+    1
+   ]
+  ],
+  "fwAnders": 193,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 1,
+  "liserBsp": [
+   [
+    "input",
+    1
+   ]
+  ],
+  "ziele": 1022,
+  "zieleUnter44": 0,
+  "zieleBsp": [],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ }
+}

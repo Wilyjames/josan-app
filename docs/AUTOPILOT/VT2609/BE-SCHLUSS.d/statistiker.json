@@ -1,0 +1,15 @@
+{
+ "_lire": "Fragment statistiker de la sequence finale (BE-SCHLUSS.md). L etape arme la branche JOSAN_V10_SCHLUSSSEQUENZ=spielen de be/statistiker-1.mjs, qui refuse de jouer hors du staging (stagingWache) et quand le profil ecrit aussi dans les tables serveur (localStorage v2:write_to = tables), et rend son PASS sur la relecture des compteurs, sans retrait : le retrait est la restauration de la photo A.",
+ "stand": "24.09.2026, sur la tete 55bf4203.",
+ "schritte": [
+  {
+   "profil": "statistiker",
+   "anker": "statistiker-alle-zuruecksetzen",
+   "env": { "JOSAN_V10_SCHLUSSSEQUENZ": "spielen" },
+   "vor": "restauration",
+   "rang": 4,
+   "warum": "Hors fenetre, le geste refuse avant le premier clic des que ✅ porte une decision du monde : defaire efface zuordnungen[kostenId] et le refaire ecrirait l auteur et la date du jour a la place de 27 decisions de la campagne. Dans la fenetre (state:statistik est dans STATE_KEYS) le geste GLOBAL « ↩ Alle Zuordnungen zurücksetzen » se joue : boite relue (elle DOIT exiger un motif), motif marque, puis les compteurs ✅ et 📥 relus dans la meme lecture, 240 s ; les positions d un mois clos sautees sont comptees et dites. APRES chefin-kosten-zuordnung (fragment gf, rang 3), AVANT la cloture de 2026-10 (rangs 89 et plus).",
+   "schreibt": ["state:statistik (zuordnungen defaites : clefs effacees)", "state:notifv2 (cloche dispo:statistiker)", "state:eventlog (kosten_zuordnung_zurueckgesetzt)"]
+  }
+ ]
+}

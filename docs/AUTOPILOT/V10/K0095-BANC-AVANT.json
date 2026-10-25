@@ -1,0 +1,41 @@
+{
+  "sonde": "scripts/v10/tmp/k0095-sonde-AVANT.schirm.mjs",
+  "cpu": 20,
+  "reseau": "lent",
+  "tours_rouges": 3,
+  "tours": [
+    {
+      "tour": 1,
+      "verdict": "ROUGE",
+      "duree_ms": 30010,
+      "sur": 1,
+      "ok": 0,
+      "fehl": [
+        "exception: TimeoutError: Navigation timeout of 30000 ms exceeded"
+      ],
+      "mesures": {}
+    },
+    {
+      "tour": 2,
+      "verdict": "ROUGE",
+      "duree_ms": 30009,
+      "sur": 1,
+      "ok": 0,
+      "fehl": [
+        "exception: TimeoutError: Navigation timeout of 30000 ms exceeded"
+      ],
+      "mesures": {}
+    },
+    {
+      "tour": 3,
+      "verdict": "ROUGE",
+      "duree_ms": 30002,
+      "sur": 1,
+      "ok": 0,
+      "fehl": [
+        "exception: TimeoutError: Navigation timeout of 30000 ms exceeded"
+      ],
+      "mesures": {}
+    }
+  ]
+}

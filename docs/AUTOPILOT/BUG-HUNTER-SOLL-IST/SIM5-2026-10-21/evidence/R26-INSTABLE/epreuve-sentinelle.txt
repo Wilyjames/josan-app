@@ -1,0 +1,12 @@
+# EPREUVE DE LA SENTINELLE — netzAus() RETIRE du banc (worktree jetable sur HEAD).
+#
+# Rien ne part pour autant : fetch echoue depuis la CONFIGURATION, hors du banc
+# et sans etre compte par lui. C'est l'etat exact que la sentinelle doit voir si
+# son bouchon disparaissait un jour — et l'interdit de campagne « jamais la
+# production » est tenu : aucune requete n'est envoyee a l'hote.
+
+     × LA SENTINELLE — l'etage des tables est bien TENTE, et il est INTERCEPTE : aucun socket ne sort 11ms
+AssertionError: la photo-filet tente bien l'etage des tables — si ce compte est nul, le bouchon n'est plus sur le chemin: expected 0 to be greater than 0
+      Tests  1 failed | 5 passed (6)
+
+# => LA SENTINELLE TOMBE. Avec le bouchon en place : 6 passed (6).

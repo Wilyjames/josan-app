@@ -1,0 +1,63 @@
+{
+  "joue_le": "2026-09-11T16:19:45.009Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-m01",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-30T09:30:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-30|mitarbeiter|20#startpunkt · Startpunkt change : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-30|mitarbeiter|20#startpunkt-zurueck · Startpunkt remis à celui du monde : PASS"
+        }
+      ],
+      "mesures": {
+        "geste:2026-09-30|mitarbeiter|20#startpunkt": {
+          "statut": "PASS",
+          "lu": {
+            "avant": {
+              "present": true,
+              "valeur": "Rheinstr. 5, 64293 Darmstadt"
+            },
+            "toastVu": "Startpunkt aktualisiert — Stammdaten angepasst ✓",
+            "apres": {
+              "present": true,
+              "valeur": "Kasinostr. 12, 64293 Darmstadt (VT2609 geste libre)"
+            },
+            "nouvelle": "Kasinostr. 12, 64293 Darmstadt (VT2609 geste libre)"
+          },
+          "grund": ""
+        },
+        "geste:2026-09-30|mitarbeiter|20#startpunkt-zurueck": {
+          "statut": "PASS",
+          "lu": {
+            "avant": {
+              "present": true,
+              "valeur": "Kasinostr. 12, 64293 Darmstadt (VT2609 geste libre)"
+            },
+            "toastVu": "Startpunkt aktualisiert — Stammdaten angepasst ✓",
+            "apres": {
+              "present": true,
+              "valeur": "Rheinstr. 5, 64293 Darmstadt"
+            },
+            "nouvelle": "Rheinstr. 5, 64293 Darmstadt"
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "joue_le": "2026-09-11T00:47:09.957Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-vw-frei",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-verwaltung",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-01T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-vw-frei",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Verwaltung connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-01|verwaltung|renouvellement-m06 · Renouvellement du document de M06 (Psychologische Untersuchung) apres  : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-05|verwaltung|renouvellement-m12 · Renouvellement du document de M12 (Bahnarzt-Untersuchung) apres expira : PASS"
+        }
+      ],
+      "mesures": {
+        "uhr:2026-10-01|verwaltung|renouvellement-m06": "2026-10-01T04:00:03.462Z",
+        "navi_wahl_personal_kosten_dokumente_scheine": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 23
+        },
+        "geste:2026-10-01|verwaltung|renouvellement-m06": {
+          "statut": "PASS",
+          "lu": {
+            "uhr": "2026-10-01T04:00:08.695Z",
+            "radar_vorher": {
+              "nicht_planbar_n": 1,
+              "laeuft_ab_n": 2,
+              "nicht_planbar": "🚫 WER IST NICHT PLANBAR (1) 👤 M06 Andrei Popescu GESPERRT 🔒 Psychologische Untersuchung (abgelaufen 30.09.2026)",
+              "laeuft_ab": "⏳ LÄUFT DEMNÄCHST AB (2) 🔒 Psychologische Untersuchung ABGELAUFEN · 1 TAGE ÜBERFÄLLIG 👤 M06 Andrei Popescu 📅 bis 30.09.26 🔒 Bahnarzt-Untersuchung LÄUFT AB · 3 TAGE 👤 M12 Ioana Dumitru 📅 bis 04.10.26"
+            },
+            "kasten_vorher": [
+              "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG ABGELAUFEN · 1 TAGE ÜBERFÄLLIG 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 30.09.26 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig 🔒 Medizinisch",
+              "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig",
+              "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig 🔒 Medizinisch — Inhalt nur im Menü „Medizin",
+              "📄 Prüfungsschein ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig"
+            ],
+            "stift_da": [
+              "🗑",
+              "? unklar",
+              "✕ ungültig"
+            ],
+            "form_typ": {
+              "ok": true
+            },
+            "form_ausgestellt": {
+              "ok": true
+            },
+            "form_ablauf": {
+              "ok": true
+            },
+            "form_notiz": {
+              "ok": true
+            },
+            "toast_speichern": [
+              "✓ Dokument gespeichert",
+              "✓ Dokument gespeichert"
+            ],
+            "kasten_nach_anlage": [
+              "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG ABGELAUFEN · 1 TAGE ÜBERFÄLLIG 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 30.09.26 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig 🔒 Medizinisch",
+              "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig",
+              "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig 🔒 Medizinisch — Inhalt nur im Menü „Medizin",
+              "📄 Prüfungsschein ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig",
+              "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausgestellt: 01.10.26 ⏳ bis: 30.06.27 ⚠ NOCH NICHT KONTROLLIERT ✓ geprüft? unklar✕ ungültig 🔒 Medizinisch — Inhalt nur im Menü „Medizinische Unterlagen“ (proto"
+            ],
+            "pruefung": {
+              "ok": true,
+              "geklickt": true
+            },
+            "kasten_nachher": [
+              "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG ABGELAUFEN · 1 TAGE ÜBERFÄLLIG 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 30.09.26 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig 🔒 Medizinisch",
+              "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig",
+              "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig 🔒 Medizinisch — Inhalt nur im Menü „Medizin",
+              "📄 Prüfungsschein ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig",
+              "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausgestellt: 01.10.26 ⏳ bis: 30.06.27 ✓ GEPRÜFT · P-ROLLE-VERWALTUNG@JOSAN-TEST.INVALID · 01.10.2026, 06:00 ? unklar✕ ungültig 🔒 Medizinisch — Inhalt nur im Me"
+            ],
+            "radar_nachher": {
+              "nicht_planbar_n": 0,
+              "laeuft_ab_n": 1,
+              "nicht_planbar": "🚫 WER IST NICHT PLANBAR (0) ✅ Alle Mitarbeiter sind planbar — kein Voraussetzungs-Dokument abgelaufen.",
+              "laeuft_ab": "⏳ LÄUFT DEMNÄCHST AB (1) 🔒 Bahnarzt-Untersuchung LÄUFT AB · 3 TAGE 👤 M12 Ioana Dumitru 📅 bis 04.10.26"
+            },
+            "carte_neuve": "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausgestellt: 01.10.26 ⏳ bis: 30.06.27 ✓ GEPRÜFT · P-ROLLE-VERWALTUNG@JOSAN-TEST.INVALID · 01.10.2026, 06:00 ? unklar✕ ungültig 🔒 Medizinisch — Inhalt nur im Me"
+          },
+          "grund": ""
+        },
+        "uhr:2026-10-05|verwaltung|renouvellement-m12": "2026-10-05T04:00:03.464Z",
+        "geste:2026-10-05|verwaltung|renouvellement-m12": {
+          "statut": "PASS",
+          "lu": {
+            "uhr": "2026-10-05T04:00:08.676Z",
+            "radar_vorher": {
+              "nicht_planbar_n": 1,
+              "laeuft_ab_n": 1,
+              "nicht_planbar": "🚫 WER IST NICHT PLANBAR (1) 👤 M12 Ioana Dumitru GESPERRT 🔒 Bahnarzt-Untersuchung (abgelaufen 04.10.2026)",
+              "laeuft_ab": "⏳ LÄUFT DEMNÄCHST AB (1) 🔒 Bahnarzt-Untersuchung ABGELAUFEN · 1 TAGE ÜBERFÄLLIG 👤 M12 Ioana Dumitru 📅 bis 04.10.26"
+            },
+            "kasten_vorher": [
+              "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG ABGELAUFEN · 1 TAGE ÜBERFÄLLIG 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 04.10.26 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig 🔒 Medizinisch — Inh",
+              "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig",
+              "📄 Prüfungsschein ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig",
+              "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig 🔒 Medizinisch — Inhalt nur im Menü „M"
+            ],
+            "stift_da": [
+              "🗑",
+              "? unklar",
+              "✕ ungültig"
+            ],
+            "form_typ": {
+              "ok": true
+            },
+            "form_ausgestellt": {
+              "ok": true
+            },
+            "form_ablauf": {
+              "ok": true
+            },
+            "form_notiz": {
+              "ok": true
+            },
+            "toast_speichern": [],
+            "kasten_nach_anlage": [
+              "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG ABGELAUFEN · 1 TAGE ÜBERFÄLLIG 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 04.10.26 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig 🔒 Medizinisch — Inh",
+              "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig",
+              "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausgestellt: 05.10.26 ⏳ bis: 30.06.27 ⚠ NOCH NICHT KONTROLLIERT ✓ geprüft? unklar✕ ungültig 🔒 Medizinisch — Inhalt nur im Menü „Medizinische Unterlagen“ (protokollie",
+              "📄 Prüfungsschein ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig",
+              "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig 🔒 Medizinisch — Inhalt nur im Menü „M"
+            ],
+            "pruefung": {
+              "ok": true,
+              "geklickt": true
+            },
+            "kasten_nachher": [
+              "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG ABGELAUFEN · 1 TAGE ÜBERFÄLLIG 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 04.10.26 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig 🔒 Medizinisch — Inh",
+              "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig",
+              "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausgestellt: 05.10.26 ⏳ bis: 30.06.27 ✓ GEPRÜFT · P-ROLLE-VERWALTUNG@JOSAN-TEST.INVALID · 05.10.2026, 06:00 ? unklar✕ ungültig 🔒 Medizinisch — Inhalt nur im Menü „Me",
+              "📄 Prüfungsschein ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig",
+              "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig 🔒 Medizinisch — Inhalt nur im Menü „M"
+            ],
+            "radar_nachher": {
+              "nicht_planbar_n": 0,
+              "laeuft_ab_n": 0,
+              "nicht_planbar": "🚫 WER IST NICHT PLANBAR (0) ✅ Alle Mitarbeiter sind planbar — kein Voraussetzungs-Dokument abgelaufen.",
+              "laeuft_ab": "⏳ LÄUFT DEMNÄCHST AB (0) ⏳ Kein Dokument in der Warnfenster-Zone (J-30/J-7)."
+            },
+            "carte_neuve": "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausgestellt: 05.10.26 ⏳ bis: 30.06.27 ✓ GEPRÜFT · P-ROLLE-VERWALTUNG@JOSAN-TEST.INVALID · 05.10.2026, 06:00 ? unklar✕ ungültig 🔒 Medizinisch — Inhalt nur im Menü „Me"
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

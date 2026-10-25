@@ -1,0 +1,245 @@
+{
+  "joue_le": "2026-09-13T06:31:47.392Z",
+  "rapport": "VT2609-RZ-m07-rz-ma-schicht.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m07 --filtre rz-ma-schicht",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-ma-schicht",
+      "origine": "VT2609 · famille ma-tag, pas 1 (Drehbuch, profil mNN) — Bestätigung, Check-in, Feierabend sur l'écran Mitarbeiter",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "écran Mitarbeiter atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-06|einsatzleiter|3 · Bestätigung déjà acquise avant ce geste"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-06|einsatzleiter|3 · la Schicht relit « ✓ bestätigt » (pastille lue : « ✓ potwierdzono »)"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-06|einsatzleiter|3 · Check-in joué (unterwegs oui, vor Ort oui)"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-06|einsatzleiter|3 · l'état « 🏁 Feierabend » se relit sur la Schicht (boutons lus : [{\"texte\":\"🚗 w trasie\",\"on\":false},{\"texte\":\"🟢 na miejscu\",\"on\":false},{\"texte\":\"🏁 feierabend\",\"on\":true}])"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-06|einsatzleiter|3 · Schicht M07 · VT2609-B07 Kaiserslautern · 100 SI · 08:00-17:25 · Ausgl : PASS"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "COVlNF1A",
+          "seite": "COVlNF1A",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "ecran_mitarbeiter": {
+          "ok": true
+        },
+        "ma_header_nom": "M07 Kamil Nowak",
+        "erst_login_ferme": {
+          "present": false
+        },
+        "geste:2026-10-06|einsatzleiter|3": {
+          "statut": "PASS",
+          "lu": {
+            "avant": {
+              "gefunden": true,
+              "jour_quelle": "quantieme",
+              "jours_a_l_ecran": 3,
+              "baustelle_lu": "VT2609-B07 Kaiserslautern",
+              "horaire_lu": "08:00-17:25",
+              "bst_pill": "✓ potwierdzono",
+              "bst_boutons": [
+                "✕ Odrzuć"
+              ],
+              "anw_boutons": [
+                {
+                  "texte": "🚗 w trasie",
+                  "on": false
+                },
+                {
+                  "texte": "🟢 na miejscu",
+                  "on": false
+                },
+                {
+                  "texte": "🏁 feierabend",
+                  "on": true
+                }
+              ]
+            },
+            "apres_bestaetigung": {
+              "gefunden": true,
+              "jour_quelle": "quantieme",
+              "jours_a_l_ecran": 3,
+              "baustelle_lu": "VT2609-B07 Kaiserslautern",
+              "horaire_lu": "08:00-17:25",
+              "bst_pill": "✓ potwierdzono",
+              "bst_boutons": [
+                "✕ Odrzuć"
+              ],
+              "anw_boutons": [
+                {
+                  "texte": "🚗 w trasie",
+                  "on": false
+                },
+                {
+                  "texte": "🟢 na miejscu",
+                  "on": false
+                },
+                {
+                  "texte": "🏁 feierabend",
+                  "on": true
+                }
+              ]
+            },
+            "apres_checkin": {
+              "gefunden": true,
+              "jour_quelle": "quantieme",
+              "jours_a_l_ecran": 3,
+              "baustelle_lu": "VT2609-B07 Kaiserslautern",
+              "horaire_lu": "08:00-17:25",
+              "bst_pill": "✓ potwierdzono",
+              "bst_boutons": [
+                "✕ Odrzuć"
+              ],
+              "anw_boutons": [
+                {
+                  "texte": "🚗 w trasie",
+                  "on": false
+                },
+                {
+                  "texte": "🟢 na miejscu",
+                  "on": true
+                },
+                {
+                  "texte": "🏁 feierabend",
+                  "on": false
+                }
+              ]
+            },
+            "apres_feierabend": {
+              "gefunden": true,
+              "jour_quelle": "quantieme",
+              "jours_a_l_ecran": 3,
+              "baustelle_lu": "VT2609-B07 Kaiserslautern",
+              "horaire_lu": "08:00-17:25",
+              "bst_pill": "✓ potwierdzono",
+              "bst_boutons": [
+                "✕ Odrzuć"
+              ],
+              "anw_boutons": [
+                {
+                  "texte": "🚗 w trasie",
+                  "on": false
+                },
+                {
+                  "texte": "🟢 na miejscu",
+                  "on": false
+                },
+                {
+                  "texte": "🏁 feierabend",
+                  "on": true
+                }
+              ]
+            },
+            "clics": {
+              "bestaetigen": {
+                "ok": true,
+                "texte": "déjà bestätigt (rejeu)"
+              },
+              "unterwegs": {
+                "ok": true,
+                "texte": "🚗 w trasie"
+              },
+              "vor_ort": {
+                "ok": true,
+                "texte": "🟢 na miejscu"
+              },
+              "feierabend": {
+                "ok": true,
+                "texte": "🏁 feierabend"
+              }
+            }
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m07",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
+    "zustand": "angemeldet_ma",
+    "sekunden": 1.1,
+    "gesehen": {
+      "seitenleiste": false,
+      "maApp": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "M · Dzień dobry, M07 👋 · M07 Kamil Nowak"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-13T06:57:02.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m07\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

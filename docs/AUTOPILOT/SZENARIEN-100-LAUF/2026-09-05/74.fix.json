@@ -1,0 +1,55 @@
+{
+  "nr": "S74",
+  "titre": "Ein Ziel, das erreicht bleibt — und die Eskalation, wenn nichts kommt",
+  "role": "correcteur (Opus), 2026-09-05",
+  "repariert": [
+    {
+      "was": "Le Ziel ne portait AUCUNE date de verdict : `zielStatus` n'ecrivait que le mot `status`. La ligne du Ziel ne POUVAIT donc pas afficher « erreicht am 25.09.2026 » — la valeur exacte que le tableau d'impact de S74 demande de lire sur cette ligne-la ; le QUAND ne vivait qu'au Verlauf, un ecran plus loin. Ajout de `erreichtAm` / `erreichtVon` (ecrits UNE fois, jamais reecrits — c'est le passe que le scenario interdit de toucher) et de `entschiedenAm` / `entschiedenVon` (le dernier verdict, revisable, R6). La date d'atteinte survit donc a un retour `offen` comme a un `verfehlt` posterieur : la signature d'echec « le Ziel repasse in Arbeit le 28.09 » ne peut plus effacer le 25.09.",
+      "wo": "src/modules/koordination/repository.js (zielStatus) + src/modules/koordination/components/TeamleiterBereich.jsx (ligne du Ziel) + src/modules/koordination/components/MeineZiele.jsx (boite de l'Abteilung)",
+      "beweis": "agenten-szenario-s74-das-ziel-das-erreicht-bleibt.test.js ① — 4 tests : la date s'ecrit au verdict, elle survit a `offen` puis a `verfehlt`, une seconde atteinte ne la redate pas, et le Verlauf la porte AVEC chaque verdict (details.erreichtAm)."
+    },
+    {
+      "was": "L'alarme ne nommait pas son objet, et la population `ohneLn` n'avait AUCUNE ligne de radar. `eskalationen()` ne rendait que des NOMBRES (« 3 LN abgelehnt ») : le Teamleiter lisait un compte et repartait chercher lesquels. Pire, `mgmtBilanz(...).ohneLn` — les chantiers-jours SANS Nachweis, exactement la population que S74 nomme — n'alimentait qu'un booleen (« alle Anfragen beantwortet ») et n'etait annoncee nulle part. Ajout : ① une alarme DISTINCTE `LN fehlt (n)` alimentee par `lnFehlt` ; ② `objekte[]` sur chaque entree du radar (les noms voyagent HORS du texte : un nom de chantier ne se traduit pas et n'a rien a faire dans une cle de dictionnaire, donc la phrase reste lisible dans les six langues, forme « TITEL (3) » du n°334) ; ③ `eskalationsNamen()` deduplique et coupe a ESK_NENN_MAX avec un « +n ».",
+      "wo": "src/modules/koordination/logic.js (eskalationen, eskalationsNamen, ESK_NENN_MAX) + src/modules/koordination/components/TeamleiterBereich.jsx (useKennzahlen -> lnFehlt ; rendu des objekte sous la phrase)",
+      "beweis": "agenten-szenario-s74-...test.js ② — 5 tests : l'alarme LN fehlt existe, elle est `rot`, elle porte objekte=[P-KETTE-S74-4105] ; cinq jours du meme chantier = UNE alarme et UN nom ; le LN refuse 2x nomme sans perdre son compte ; le debordement rend « +3 » ; rien a nommer = rien d'invente."
+    },
+    {
+      "was": "PORTE MANQUANTE construite : aucune cloche n'existait pour une Aufgabe restee SANS REPONSE. Une tache donnee a une Abteilung qui ne dit rien — ni organisation proposee, ni statut touche — ne reveillait personne : le seul canal etait « N Aufgabe(n) überfällig », un COMPTE, sur l'ecran du seul Teamleiter, et seulement s'il l'ouvrait. Ni le poseur qui attend, ni la Geschaeftsfuehrung n'etaient appeles. Famille (iii), le declencheur manquant. Construit selon le patron des quatre sentinelles existantes (Material / Fuhrpark / Kraftstoff / Abwesenheit) : la REGLE dans le module (`eskalationsFaelligeAufgaben`, 24 h depuis `createdAt`, delai parametre), la FABRIQUE chez les notifications (`aufgabeEskalationNotifikationen` : `kritisch`, texte NOMMANT la tache, deux destinataires — le poseur ET `chefin`, dedupliques si c'est la meme personne), la sentinelle invisible qui emet ET retire (§11.1 raeumeAuf sur sollIds).",
+      "wo": "src/modules/koordination/logic.js (eskalationsFaelligeAufgaben, AUFGABE_ESKALATION_STUNDEN) + src/modules/notifications/ereignisse.js (aufgabeEskalationNotifikationen, aufgabeEskalationId, AUFGABE_ESKALATION_PRAEFIX/TYP/UEBER) + src/modules/koordination/components/KoordinationWaechter.jsx (neuf) + src/modules/koordination/index.js + src/legacy/App.jsx (montage a cote des quatre autres sentinelles)",
+      "beweis": "agenten-szenario-s74-...test.js ③ — 10 tests. Les trois signatures d'echec du scenario sont fermees : (a) « l'escalade sonne 24 fois en 24 h » — le banc envoie le lot 24 fois et relit la cloche : UNE entree chez le teamleiter, UNE chez la chefin, id deterministe `aufgabe-eskal:<id>:<role>` ; (b) « l'escalade n'arrive qu'a Jörg et pas a Sabine » — an = [dispo:chefin, dispo:teamleiter] ; (c) l'escalade nomme l'objet en clair. Plus les bords : a 23 h rien ; une organisation proposee ou un statut touche EST une reponse (pas d'escalade) ; une tache fermee ou prise pour soi ne reveille personne ; la reponse arrivee vide le soll (la cloche est retiree)."
+    }
+  ],
+  "offen": [
+    {
+      "was": "REGLE D'ARGENT — ou le Statistiker lit-il un Nachtrag `eingereicht` ? Le tableau d'impact de S74 demande : « Erlös offen de P-4104 +3 480,00 €, lu au WirtschaftCockpit, colonne `offen` ; `ist` inchange — et c'est la preuve ». La DOCTRINE est deja construite et juste : `forecast()` (src/modules/projekte/nachtrag.js:204-218) met tout Nachtrag non genehmigt dans `erloesMoeglichCt` et JAMAIS dans `erloesSicherCt` — les 3 480,00 € ne peuvent pas atterrir en `ist`. MAIS elle n'est lue que sur l'ecran PROJEKTMANAGEMENT (ProjekteBereich.jsx:670, chip « möglich bis »). La colonne `offen` du WirtschaftCockpit du Statistiker (WirtschaftCockpit.jsx:75-87) est construite UNIQUEMENT a partir de `geld.forderungen` (`f.offen` par Baustelle) et son infobulle dit « davon offene Forderungen — kein verfügbares Geld » : une Forderung est FACTUREE et impayee ; un Nachtrag eingereicht n'est pas facture. Les 3 480,00 € n'atteignent donc jamais Ana. Je ne tranche pas : (a) verser les Nachträge non genehmigt dans `erloesOffen` ferait mentir le nom de la colonne et le texte de `ursachenAusVergleich` (« Erlöse noch nicht gesichert » deviendrait un melange facture/non facture) ; (b) leur donner leur propre colonne au WirtschaftCockpit est une decision d'ecran ET d'argent. Chiffres du scenario : Nachtrag N-2026-017 = 3 480,00 € ; attendu `offen +3 480,00 €`, `ist` inchange. QUESTION A WILFRID : (a) ou (b) ?"
+    },
+    {
+      "was": "Le tableau d'impact de S74 attend une ligne de Verlauf `aufgabe_eskaliert`. La sentinelle construite ci-dessus emet la CLOCHE (une seule par tache, id deterministe) mais n'ecrit PAS au Verlauf : une sentinelle qui repasse a chaque render ecrirait une ligne par passage, et le seul moyen honnete d'ecrire UNE fois est de porter un etat « deja escaladee » sur la tache elle-meme (un champ `eskaliertAm`). C'est une ecriture de plus dans `state:koordination`, sur un fichier partage cette nuit avec d'autres correcteurs — je ne l'ai pas prise seul. A trancher : ajouter `eskaliertAm` sur le todo (ecrit une fois par la sentinelle, puis trace `aufgabe_eskaliert` au Verlauf), ou laisser la cloche `kritisch` etre la seule trace."
+    },
+    {
+      "was": "Le Ziel de S74 est DERIVE d'une mesure (« LN-Quote ≥ 95 % ») : le scenario le fait basculer TOUT SEUL le 25.09 quand la quote passe 96 %. Dans l'app, le cycle du Ziel est entierement HUMAIN (offen -> gemeldet -> erreicht/unzureichend/verfehlt, koordination/logic.js l.315-360, decision de Wilfrid du 04.09 19 h 55) : aucun objectif ne porte de `messgroesse`/`zielwert`, et rien ne le bascule automatiquement. Ce n'est PAS un defaut de ce qui existe — c'est une fonction que la maison n'a jamais decidee, et la doctrine du 04.09 dit meme le contraire (« ni gemeldet ni unzureichend ne sont atteints : tant que le poseur n'a pas prüfé, rien n'est atteint »). Ma correction rend donc le fait MESURABLE (date d'atteinte ecrite et conservee) sans inventer l'automate. A trancher par Wilfrid : un Ziel doit-il pouvoir porter une mesure et une valeur-cible qui le bascule sans main humaine ?"
+    }
+  ],
+  "fichiers": [
+    "src/modules/koordination/logic.js",
+    "src/modules/koordination/repository.js",
+    "src/modules/koordination/index.js",
+    "src/modules/koordination/components/KoordinationWaechter.jsx",
+    "src/modules/koordination/components/TeamleiterBereich.jsx",
+    "src/modules/koordination/components/MeineZiele.jsx",
+    "src/modules/notifications/ereignisse.js",
+    "src/legacy/App.jsx",
+    "src/modules/koordination/__tests__/agenten-szenario-s74-das-ziel-das-erreicht-bleibt.test.js"
+  ],
+  "tests_verts": true,
+  "tests": "npx vitest run src/modules/koordination src/modules/notifications --no-file-parallelism -> 58 fichiers, 918 tests verts (dont les 19 du banc S74). Plus les 4 fichiers voisins qui consomment eskalationen() : audit.problem-schicht, szenario.27b-01-koordination, 27b-P11-gf, 27b-P14-alltag -> 212 tests verts. npx eslint sur les 9 fichiers -> 0.",
+  "i18n_manquant": [
+    { "de": "erreicht am", "fr": "atteint le", "en": "achieved on", "tr": "ulaşıldı", "pl": "osiągnięto dnia", "ro": "atins la" },
+    { "de": "LN fehlt", "fr": "LN manquant", "en": "LN missing", "tr": "LN eksik", "pl": "Brak LN", "ro": "LN lipsește" },
+    { "de": "Aufgabe eskaliert — keine Rückmeldung", "fr": "Tâche escaladée — aucune réponse", "en": "Task escalated — no response", "tr": "Görev yükseltildi — geri bildirim yok", "pl": "Zadanie eskalowane — brak odpowiedzi", "ro": "Sarcină escaladată — niciun răspuns" },
+    { "de": "hat seit über 24 Stunden nicht reagiert: keine Organisation vorgeschlagen, kein Status gesetzt.", "fr": "n'a pas réagi depuis plus de 24 heures : aucune organisation proposée, aucun statut posé.", "en": "has not responded for over 24 hours: no organisation proposed, no status set.", "tr": "24 saatten uzun süredir yanıt vermedi: organizasyon önerilmedi, durum ayarlanmadı.", "pl": "nie zareagował od ponad 24 godzin: nie zaproponowano organizacji, nie ustawiono statusu.", "ro": "nu a reacționat de peste 24 de ore: nicio organizare propusă, niciun statut setat." },
+    { "de": "die zuständige Abteilung", "fr": "le service responsable", "en": "the responsible department", "tr": "sorumlu departman", "pl": "odpowiedzialny dział", "ro": "departamentul responsabil" }
+  ],
+  "css_manquant": [],
+  "notes": "Aucun faux rouge parmi les quatre : le mesureur n'a rien mal lu, il n'a simplement pas joue ces quatre cellules (temps). J'ai donc lu le code aux endroits que les rouges nomment et j'y ai trouve trois defauts francs, tous reparés, et une question d'argent que je ne tranche pas. Le rouge (3) « escalade a 24 h » etait le seul veritable ecran/porte MANQUANT : construit de bout en bout. Le rouge (1) etait un defaut de ce qui existe (verdict sans date). Le rouge (2) etait un defaut double (aucune alarme pour la population `ohneLn` + aucune alarme ne nomme son objet). Le rouge (4) est la seule ou la doctrine ecrite (`forecast` : « L'ERLÖS N'EXISTE QUE SI C'EST GENEHMIGT », nachtrag.js l.15) rend le chemin correct mais l'ecran du Statistiker aveugle — rendu dans offen avec les chiffres. Rien de ce que j'ai ecrit ne seme dans la base d'exploitation : le banc vit dans MEM (setDemo(true)) et tous ses objets portent P-KETTE."
+}

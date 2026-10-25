@@ -1,0 +1,59 @@
+{
+  "nr": "S42",
+  "titre": "Die Übergabe im Regen : A → B et un Fehlschlag",
+  "role": "correcteur",
+  "repariert": [
+    {
+      "was": "LE RELIQUAT D'UN TRANSFERT RENTRAIT AU COMPTOIR ALORS QU'IL N'Y AVAIT JAMAIS ÉTÉ — deux gilets créés de rien. `uebergabeBestaetigen` appliquait le Bloc 21 (« le refus et le reliquat d'une réception partielle REVIENNENT au Lager ») à TOUTES les remises. Cette règle est juste pour une sortie DU LAGER : la marchandise y était encore, l'homme n'en a pris qu'une part. Un TRANSFERT part d'une Baustelle, pas du comptoir : le reliquat n'y était plus, il ne peut pas y revenir. Le reliquat retourne désormais EN LITIGE sur la Baustelle SOURCE, au nom de l'homme qui l'y portait, en remise NON RÉPONDUE (`uebergabeArt: depot`, `quelle: transfer_strittig`) — donc encore soldable par `fehlschlagVerbuchen` ou par une Rückgabe, et lisible « Ausgabe in Prüfung » à l'écran. Écriture double, net ZÉRO sur le Lager : la contre-écriture retire le reliquat de B, la contre-sortie le repose sur A. `transferBuchen` note maintenant sur l'écriture d'arrivée d'où elle vient (`vonBaustelle`) et qui remettait (`absender`/`absenderId`, lu par `positionsTraeger` AVANT que la contre-écriture du transfert ne décharge l'homme de A). `annahmeKorrigieren` déplace ce litige au lieu d'en empiler un second, et REFUSE EN LE DISANT de démentir une réponse dont le litige a déjà été soldé par un autre (Fehlschlag, Storno, annahme).",
+      "wo": "src/modules/material/repository.js — `uebergabeBestaetigen` (bloc `ausTransfer` / `strittig` / `zurueckAufQuelle`), `transferBuchen` (`absender`, `vonBaustelle`), `annahmeKorrigieren` (`altStrittig`, `korrStrittig`, `strittigNeu`)",
+      "beweis": "MESURÉ AVANT, sur exactement la séquence du scénario (24 au Lager, 6 dehors sur A au nom de Kowalski, transfert des 6 vers B pour Yılmaz, réception partielle de 4) : après le transfert imLager 18 · A 0 · B 6 (juste) ; APRÈS LA RÉCEPTION PARTIELLE imLager 20 · A 0 · B 4 — DEUX DE TROP, exactement la signature d'échec que S42 nomme (« les 2 gilets manquants rentrent au Lager, Bestand qui remonte à 20 dès le 08.09 »). MESURÉ APRÈS : après le transfert imLager 18 · B 6 ; après la réception partielle imLager 18 · B 4 · A 2 « Ausgabe in Prüfung » au nom de Tomasz Kowalski — les deux cellules du tableau d'impact (Material transfert « B : 4 · A : 2 in Prüfung » et Material Lager « 18 avant, 18 après le transfert ») lues à la valeur attendue. Banc : src/modules/material/__tests__/agenten-szenario-s42-die-uebergabe-im-regen.test.js — 15 mesures vertes, dont le refus ENTIER (6 en litige sur A, Lager à 18), le reliquat signalé defekt (le compteur `defekt` du comptoir reste à 0 : rien n'y est arrivé), le Fehlschlag de Kowalski posé sur la ligne en litige avec son motif, le motif Pflicht qui n'écrit rien sans lui, et DEUX gardes de non-régression : une sortie DU LAGER garde le Bloc 21 (reliquat au comptoir, 18 → 20) et une réception entière n'invente aucun litige."
+    },
+    {
+      "was": "La contre-écriture ne dit plus en silence où part la marchandise : sa `notiz` porte « (strittig zurück auf <A>, nicht ins Lager) », l'audit du module et le Verlauf portent `strittigAuf` (la Baustelle) et `strittigBei` (l'homme).",
+      "wo": "src/modules/material/repository.js — `uebergabeBestaetigen` (audit `nachher`, `logEreignis` details), `annahmeKorrigieren` (idem)",
+      "beweis": "Banc S42 ⑥ et ⑦ : `gegen.notiz` contient « strittig zurück auf P-S41-BAHNHOF-NORD » et « nicht ins Lager » ; la ligne d'audit `uebergabe_teilweise` porte `nachher.strittigAuf = P-S41-BAHNHOF-NORD`, `nachher.strittigBei = Tomasz Kowalski`, `mengeAbgelehnt = 2`, `mengeErhalten = 4`."
+    },
+    {
+      "was": "BANC VOISIN RECALÉ, PAS DÉSARMÉ — n°291 (« le magasin exige le motif ») : son fixture refuse un TRANSFERT C → A, et deux de ses assertions gardaient le chemin de production du 20.08 (« 4 → 6 im Lager », `notiz` égale mot pour mot). Le sujet du banc (motif Pflicht, rien écrit sans lui, contre-écriture existante portant le motif) est mesuré à l'identique et RENFORCÉ : ④ exige toujours le motif dans la `notiz` (`toContain`) ET exige en plus qu'elle dise où la marchandise repart ; ⑪ garde la même conservation (10 pièces, aucune perdue, aucune inventée) sur le chemin corrigé : imLager 4, draußen 6, A 0, C 6.",
+      "wo": "src/modules/material/__tests__/n291-der-schirm-verlangte-den-grund-nie.test.js — ④ et ⑪",
+      "beweis": "npx vitest run src/modules/material --no-file-parallelism : 61 fichiers, 845 mesures, TOUTES vertes. Points ①②③⑤-⑩⑫ de n°291 intacts, non touchés."
+    }
+  ],
+  "offen": [
+    {
+      "was": "LE FEHLSCHLAG REND LA MARCHANDISE AU COMPTOIR MÊME QUAND SON PROPRE MOTIF DIT QU'ELLE EST AILLEURS — question de FOND, non tranchée par le correcteur.",
+      "chiffres": "Mesuré après la correction, sur la suite du scénario : Mer. 09.09 07:10, Kowalski déclare le Fehlschlag « im Regen im Container geblieben, Container verschlossen » sur la ligne en litige (2 gilets). `fehlschlagVerbuchen` écrit alors une Rückgabe de 2 sur A et le comptoir passe à imLager 20 — LE 09.09, alors que les gilets sont dans un container fermé sur le chantier. Le tableau d'impact de S42 attend 20 seulement « après le retour du 10.09 » (Jeu. 10.09 16:20, `rueckgabeEinreichen` puis `rueckgabeEntscheiden` voll). Écart : 2 × 18,90 € = 37,80 € de valeur de stock comptée au comptoir pendant ~26 h, et 2 gilets réputés disponibles au radar du Mindestbestand (10) alors qu'ils sont sous clé.",
+      "pourquoi_non_tranche": "Le Bloc 22 écrit que « une Ausgabe qui N'A PAS eu lieu ou a ÉCHOUÉ — le matériel retourne au Lager », et c'est JUSTE pour le cas d'origine : l'homme n'est jamais venu chercher au dépôt, la marchandise y était encore. La veille AUTOMATIQUE des 14 jours (MaterialVerfolgung, signée « System (automatisch) ») appelle cette même porte SEULE, et les défauts n°311/n°312 ont été construits sur ce remboursement. Distinguer « le matériel n'est jamais parti » de « le matériel est parti et n'est pas arrivé » change la doctrine d'un geste posé par un automate sur la ligne d'un homme. Ce n'est pas une décision de correcteur.",
+      "deux_voies": "① garder le Fehlschlag tel quel (le comptoir reprend le compte, la trace nomme le motif) ; ② un Fehlschlag dont le matériel est SITUÉ ailleurs ne rembourse pas le comptoir mais laisse la position ouverte, soldée seulement par la Rückgabe réelle — ce qui exige que la porte demande OÙ est la marchandise, et donc un champ de plus à l'écran de Kowalski."
+    },
+    {
+      "was": "DETTE i18n NOMMÉE, une phrase (voir i18n_manquant). Elle est inscrite dans `DETTE_SANS_UEBERSETZUNG` du banc A8 (« les six langues du magasin ») avec son motif daté, exactement comme la ronde ABC du 04.09 l'a fait pour ses neuf phrases, et le compte exact du banc passe de 0 à 1. Les deux promesses du banc tiennent : une DEUXIÈME phrase non nommée rougirait encore, et le jour où la session pose les cinq langues le banc EXIGE que celle-ci sorte de la liste.",
+      "chiffres": "1 phrase, 5 langues à poser dans src/i18n.auto.js — fichier qui n'est pas la propriété du correcteur."
+    }
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/src/modules/material/repository.js",
+    "C:/Users/wilfr/josan-app/src/modules/material/__tests__/agenten-szenario-s42-die-uebergabe-im-regen.test.js",
+    "C:/Users/wilfr/josan-app/src/modules/material/__tests__/n291-der-schirm-verlangte-den-grund-nie.test.js",
+    "C:/Users/wilfr/josan-app/src/modules/material/__tests__/agenten-axe-r11-a8-die-sechs-sprachen-des-lagers.test.js",
+    "C:/Users/wilfr/josan-app/docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/S42.fix.json"
+  ],
+  "tests_verts": true,
+  "tests_gelaufen": [
+    "npx vitest run src/modules/material --no-file-parallelism → 61 fichiers, 845 mesures, 0 rouge",
+    "npx vitest run (9 bancs hors module citant transferBuchen / uebergabeBestaetigen / annahmeKorrigieren : interaktion.material-empfaenger, lauf500.familie07, szenario.01-mitarbeiter, szenario.08-material, szenario.27b-P03/P09/P14/P15, szenario200.03-tag) --no-file-parallelism → 379 mesures, 0 rouge",
+    "npx eslint sur les 4 fichiers touchés → 0 message"
+  ],
+  "i18n_manquant": [
+    {
+      "de": "Der strittige Rücklauf auf der Quell-Baustelle wurde bereits verbucht — diese Annahme lässt sich nicht mehr korrigieren",
+      "fr": "Le retour en litige sur le chantier d'origine a déjà été enregistré — cette réception ne peut plus être corrigée",
+      "en": "The disputed return on the source site has already been booked — this acceptance can no longer be corrected",
+      "tr": "Kaynak şantiyedeki ihtilaflı iade zaten kaydedildi — bu teslim alma artık düzeltilemez",
+      "pl": "Sporny zwrot na budowie źródłowej został już zaksięgowany — tego przyjęcia nie można już skorygować",
+      "ro": "Returul în litigiu de pe șantierul sursă a fost deja înregistrat — această recepție nu mai poate fi corectată"
+    }
+  ],
+  "css_manquant": [],
+  "notes": "① LE ROUGE DU MESUREUR N'ÉTAIT PAS UN DÉFAUT MAIS UNE NON-MESURE : « Le Transfer A→B n'a pas été joué — budget de temps épuisé », `ecran_manquant: false`. Il ne nomme donc ni une porte cassée, ni un écran manquant, ni une fausse lecture. Le correcteur a fait ce que le rendu ne permettait pas de trancher autrement : REJOUER la séquence centrale de S42 par le vrai magasin (`materialRepository` sur le stockage en mémoire, chaque nombre relu par `artikelStand`, le lecteur des écrans) et LIRE les cellules du tableau d'impact. Le défaut y était, et c'était précisément la signature d'échec que le scénario avait écrite d'avance. ② CE QUE LE DÉFAUT COÛTAIT : deux gilets créés de rien au comptoir à chaque réception partielle d'un transfert. Le radar du Mindestbestand les comptait, la valeur du stock les comptait, on pouvait les ressortir le lendemain — et PERSONNE, en face, n'en était plus comptable : l'homme de A avait été déchargé par le transfert, celui de B ne les avait jamais reçus. C'est la forme la plus discrète de la perte : elle ne fait pas de trou, elle fait un surplus. ③ AUCUN ÉCRAN CONSTRUIT, ET C'EST VOULU : la ligne en litige est une Ausgabe `depot` non répondue, que `verlaufZeilen` (logic.js, n°258) étiquette déjà « Ausgabe in Prüfung » et que MaterialVerfolgung peint déjà. La cellule « A : 2 in Prüfung » se lit sans une ligne de JSX neuve — le formulaire de transfert lui-même (MaterialVerfolgung, `transferFormular`) existe et porte ses six champs étiquetés. ④ App.jsx N'A PAS ÉTÉ TOUCHÉ (fichier partagé avec les autres correcteurs). ⑤ CE QUI RESTE NON JOUÉ À L'ÉCRAN, et qui appartient au mesureur, pas au correcteur : la bascule turque du MaterialAktionSheet, la photo au Postfach de B, le message de Ritter dans le TransaktionsChat, les deux cloches du Fehlschlag, la concurrence 07:11/08:02, le F5 en pleine remise partielle, et les cellules « inchangé » (Wochenplan, Durchführung, Fahrgemeinschaft). Le correcteur ne rend pas un verdict de scénario : il rend une porte réparée et sa preuve chiffrée."
+}

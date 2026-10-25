@@ -1,0 +1,86 @@
+{
+  "joue_le": "2026-09-10T19:37:20.668Z",
+  "rapport": "VT2609-RZ-essai-gate-m03.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m03 --filtre vt2609-uhr",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "vt2609-uhr",
+      "origine": "VT2609 · horloge de test (KAMPAGNE.md, temps compressé décidé par Wilfrid le 10.09 au soir)",
+      "verdict": "UEBERSPRUNGEN",
+      "assertions": [],
+      "mesures": {},
+      "console_erreurs": [],
+      "motif": "SANS MESURE : ecran INDECIS apres 150.4 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton encore valide) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)",
+      "ohne_messung": true
+    }
+  ],
+  "verdict": "OHNE MESSUNG",
+  "sitzung": "UNBEKANNT",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m03",
+  "sitzung_schirm": {
+    "gesetzt": false,
+    "lebt": false,
+    "zustand": "unentschieden",
+    "sekunden": 150.4,
+    "gesehen": {
+      "seitenleiste": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "M03 Camille Perrin · Josan-Bahnbetrieb · 🇩🇪 DE"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": true,
+    "grund": "l'ecran n'a pas fini de se poser en 150 s (dernier etat lu : unentschieden)",
+    "sprungGrund": "SANS MESURE : ecran INDECIS apres 150.4 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton encore valide) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)"
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-10T20:10:12.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m03\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "ohne_messung": {
+    "warum": "SANS MESURE : ecran INDECIS apres 150.4 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton encore valide) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)",
+    "uebersprungen": 1,
+    "ohne_objekt": 0,
+    "ohne_objekt_sondes": [],
+    "daumen_ohne_zaehlung": [],
+    "gespielt": 0,
+    "geplant": 1,
+    "fuer_den_leser": "SANS MESURE n'est ni un vert ni un rouge de l'app : c'est un ROUGE D'INSTRUMENT. La Porte (P5/P7) et la ronde du couloir A ne deploient rien sur ce lauf et ne concluent rien de la production."
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 1,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 0,
+    "je_sonde": 0,
+    "hochrechnung_je_tag": 8,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

@@ -1,0 +1,825 @@
+{
+  "joue_le": "2026-09-12T04:20:00.723Z",
+  "rapport": "RZ-DOK-SENDEN-DREI.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lohn --profilname dok-senden-lohn --filtre rz-dok-senden-drei",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-dok-senden-drei",
+      "origine": "Wortlaut 197 bis (12.09.2026) · l'envoi du Lohnbuch aux trois destinataires, avant la lecture de leurs cloches",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Lohnbuchhaltung"
+        },
+        {
+          "ok": true,
+          "phrase": "écran « PROTOKOLL › Dokumentation » atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "« 💶 Lohnbuchhaltung » est offerte au profil (lu : [\"🏗 Durchführung\",\"💶 Lohnbuchhaltung\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "la Woche est offerte comme période (décision ⑦ ; lu : [\"Tag\",\"Woche\",\"Monat\",\"Jahr\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "le destinataire « Geschäftsführung » est offert (lu : [\"Geschäftsführung\",\"Teamleiter\",\"Administrator\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "le destinataire « Teamleiter » est offert (lu : [\"Geschäftsführung\",\"Teamleiter\",\"Administrator\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "le destinataire « Administrator » est offert (lu : [\"Geschäftsführung\",\"Teamleiter\",\"Administrator\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "l'Abteilung « 💶 Lohnbuchhaltung » est choisie"
+        },
+        {
+          "ok": true,
+          "phrase": "le jour 2026-09-25 est posé"
+        },
+        {
+          "ok": true,
+          "phrase": "la période « Monat » est choisie"
+        },
+        {
+          "ok": true,
+          "phrase": "l'écran annonce « Josan_Dokumentation_Lohnbuchhaltung_Monat_2026-09.pdf » (lu : « Josan_Dokumentation_Lohnbuchhaltung_Monat_2026-09.pdf »)"
+        },
+        {
+          "ok": true,
+          "phrase": "la documentation est lue à l'écran avant l'envoi (clause 191)"
+        },
+        {
+          "ok": true,
+          "phrase": "la feuille du document est rendue"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune colonne « Weitere Angaben » (concept §7)"
+        },
+        {
+          "ok": true,
+          "phrase": "les Kennzahlen sont celles du métier, pas des comptes de journal (lu : [\"MITARBEITER 15\",\"STUNDEN (EINSÄTZE) 824:29 h\",\"BÜRO-STUNDEN 60.5 h\",\"BRUTTO 54192,54 €\",\"ABZÜGE 260,00 €\",\"FREIGABEN 3 von 15\",\"KLÄRUNGSFÄLLE OFFEN 0\",\"MONATE ABGESCHLOSSEN 1 von 1\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "le Stand (vorläufig / endgültig) est dit (lu : [\"ABTEILUNG Lohnbuchhaltung\",\"ZEITRAUM 01.09.2026 – 30.09.2026\",\"ERSTELLT VON —\",\"ROLLE Lohnbuchhaltung\",\"DATENSTAND 30.09.2026 06:00\",\"STAND endgültig\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "« Senden an » = « Geschäftsführung »"
+        },
+        {
+          "ok": true,
+          "phrase": "le destinataire lu à l'écran est « Geschäftsführung » (lu : « Geschäftsführung »)"
+        },
+        {
+          "ok": true,
+          "phrase": "« 📨 Senden » se clique pour « Geschäftsführung »"
+        },
+        {
+          "ok": true,
+          "phrase": "le toast « ✓ Dokumentation an Geschäftsführung gesendet » paraît (lu : [\"✓ Dokumentation an Geschäftsführung gesendet\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "l'envoi à « Geschäftsführung » est un succès (texte : « ✓ Dokumentation an Geschäftsführung gesendet », type « ok »)"
+        },
+        {
+          "ok": true,
+          "phrase": "les écritures de l'envoi à « Geschäftsführung » sont parties (0s, en vol : 0)"
+        },
+        {
+          "ok": true,
+          "phrase": "« Senden an » = « Teamleiter »"
+        },
+        {
+          "ok": true,
+          "phrase": "le destinataire lu à l'écran est « Teamleiter » (lu : « Teamleiter »)"
+        },
+        {
+          "ok": true,
+          "phrase": "« 📨 Senden » se clique pour « Teamleiter »"
+        },
+        {
+          "ok": true,
+          "phrase": "le toast « ✓ Dokumentation an Teamleiter gesendet » paraît (lu : [\"✓ Dokumentation an Teamleiter gesendet\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "l'envoi à « Teamleiter » est un succès (texte : « ✓ Dokumentation an Teamleiter gesendet », type « ok »)"
+        },
+        {
+          "ok": true,
+          "phrase": "les écritures de l'envoi à « Teamleiter » sont parties (0s, en vol : 0)"
+        },
+        {
+          "ok": true,
+          "phrase": "« Senden an » = « Administrator »"
+        },
+        {
+          "ok": true,
+          "phrase": "le destinataire lu à l'écran est « Administrator » (lu : « Administrator »)"
+        },
+        {
+          "ok": true,
+          "phrase": "« 📨 Senden » se clique pour « Administrator »"
+        },
+        {
+          "ok": true,
+          "phrase": "le toast « ✓ Dokumentation an Administrator gesendet » paraît (lu : [\"✓ Dokumentation an Administrator gesendet\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "l'envoi à « Administrator » est un succès (texte : « ✓ Dokumentation an Administrator gesendet », type « ok »)"
+        },
+        {
+          "ok": true,
+          "phrase": "les écritures de l'envoi à « Administrator » sont parties (0s, en vol : 0)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'archive de la Lohnbuchhaltung porte une pièce numérotée DOK-<Jahr>-LO-nnnn (décision ⑮ ; lu : 🗂 Archiv der Dokumentationen 3 NUMMER VERSION ZEITRAUM FASSUNG ERSTELLT AM ERSTELLT VON STAND GEÄNDERT DOK-2026-LO-0002 1 Monat 2026-09 Fassung ohne Beträge 08.10.2026 — vorläufig Version 1 📄 Öffnen)"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "CGclL3Mh",
+          "seite": "CGclL3Mh",
+          "nachgeladen": 0
+        },
+        "anfang": {
+          "ok": true,
+          "gruppen": [
+            "STEUERUNG",
+            "PLANUNG 2",
+            "KOMMUNIKATION",
+            "MEINE AUFGABEN",
+            "VERWALTUNG",
+            "PROTOKOLL",
+            "TEAM"
+          ],
+          "eintraege": [
+            "Monat & Statistik",
+            "Wochenplan",
+            "Wochen-Übersicht",
+            "Wochenbilanz",
+            "Baustellen-Postfach",
+            "Datencenter",
+            "Kraftstoff 2",
+            "Bestätigungen",
+            "Durchführung",
+            "Mitteilungen",
+            "Anträge",
+            "Abwesenheiten",
+            "Meine Aufgaben",
+            "Lohn (automatisch)",
+            "Lohnabrechnungen",
+            "Lohn-Monat",
+            "Stundenlöhne",
+            "Dokumentation",
+            "Mein Konto",
+            "Showroom"
+          ]
+        },
+        "navi_wahl_protokoll_dokumentation": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 20
+        },
+        "schirm": {
+          "titel": "DOKUMENTATION DER ABTEILUNG",
+          "untertitel": "Alles, was in diesem Zeitraum getan wurde: das Buch der Abteilung — geplant und geschehen, Abweichungen mit Grund, offene Posten, Belege.",
+          "rollenChip": "LOHNBUCHHALTUNG",
+          "abteilungen": [
+            {
+              "value": "durchfuehrung",
+              "text": "🏗 Durchführung"
+            },
+            {
+              "value": "lohn",
+              "text": "💶 Lohnbuchhaltung"
+            }
+          ],
+          "abteilungGewaehlt": "🏗 Durchführung",
+          "abteilungWert": "durchfuehrung",
+          "zeitraeume": [
+            {
+              "value": "tag",
+              "text": "Tag"
+            },
+            {
+              "value": "woche",
+              "text": "Woche"
+            },
+            {
+              "value": "monat",
+              "text": "Monat"
+            },
+            {
+              "value": "jahr",
+              "text": "Jahr"
+            }
+          ],
+          "zeitraumGewaehlt": "Tag",
+          "empfaenger": [
+            {
+              "value": "chefin",
+              "text": "Geschäftsführung"
+            },
+            {
+              "value": "teamleiter",
+              "text": "Teamleiter"
+            },
+            {
+              "value": "master",
+              "text": "Administrator"
+            }
+          ],
+          "empfaengerGewaehlt": "Geschäftsführung",
+          "datumWert": "2026-10-08",
+          "hinweise": [
+            ""
+          ],
+          "dateiname": "Josan_Dokumentation_Durchf-hrung_Tag_2026-10-08.pdf",
+          "knoepfe": {
+            "anzeigen": {
+              "text": "👁 Inhalt anzeigen",
+              "aus": false
+            },
+            "pdf": {
+              "text": "📄 Als PDF herunterladen",
+              "aus": true
+            },
+            "senden": {
+              "text": "📨 Senden",
+              "aus": true
+            }
+          },
+          "volltext": "📘 DOKUMENTATION DER ABTEILUNG LOHNBUCHHALTUNG Alles, was in diesem Zeitraum getan wurde: das Buch der Abteilung — geplant und geschehen, Abweichungen mit Grund, offene Posten, Belege. 1 Auswahl: Abteilung · Zeitraum · Datum · Fokus 2 Vorschau: Inhalt anzeigen 3 Als PDF herunterladen · Senden ABTEILUNG 🏗 Durchführung 💶 Lohnbuchhaltung ZEITRAUM Tag Woche Monat Jahr DATUM Do., 08.10.2026 📅 FOKUS MIT VORGANGSPROTOKOLL (ANHANG) MIT BELEGEN (ZIP) KLEINE BILDER IM PDF Erfasster Zeitraum: 08.10.2026 – 08.10.2026 Datei: Josan_Dokumentation_Durchf-hrung_Tag_2026-10-08.pdf 👁 Inhalt anzeigen Zuerst „Inhalt anzeigen“: die Dokumentation wird vor dem Herunterladen oder Senden auf dem Bildschirm gelesen. 📄 Als PDF herunterladen SENDEN AN Geschäftsführung Teamleiter Administrator 📨 Senden 🗂 Archiv der Dokumentationen Nummer und Version werden beim Herunterladen oder Senden vergeben."
+        },
+        "perioden": [
+          "Tag",
+          "Woche",
+          "Monat",
+          "Jahr"
+        ],
+        "dateiname": "Josan_Dokumentation_Lohnbuchhaltung_Monat_2026-09.pdf",
+        "vorschau": {
+          "kopfTitel": "📘 Lohnbuchhaltung · September 2026",
+          "kopfChips": [
+            {
+              "text": "ENDGÜLTIG",
+              "klasse": "kf-chip gruen"
+            },
+            {
+              "text": "12 AUFFÄLLIGKEITEN",
+              "klasse": "kf-chip orange"
+            },
+            {
+              "text": "12 OFFENE POSTEN",
+              "klasse": "kf-chip blau"
+            }
+          ],
+          "abschnitte": [
+            {
+              "titel": "M01 Jonas Weber",
+              "chip": "20",
+              "klasse": "kf-chip gruen"
+            },
+            {
+              "titel": "M02 Emre Kaya",
+              "chip": "19",
+              "klasse": "kf-chip gruen"
+            },
+            {
+              "titel": "M03 Camille Perrin",
+              "chip": "20",
+              "klasse": "kf-chip gruen"
+            },
+            {
+              "titel": "M04 Oliver Grant",
+              "chip": "21",
+              "klasse": "kf-chip gruen"
+            },
+            {
+              "titel": "M05 Lukas Brandt",
+              "chip": "20",
+              "klasse": "kf-chip gruen"
+            },
+            {
+              "titel": "M06 Andrei Popescu",
+              "chip": "19",
+              "klasse": "kf-chip gruen"
+            },
+            {
+              "titel": "M07 Kamil Nowak",
+              "chip": "20",
+              "klasse": "kf-chip gruen"
+            },
+            {
+              "titel": "M08 Léa Martin",
+              "chip": "20",
+              "klasse": "kf-chip gruen"
+            },
+            {
+              "titel": "M09 Mehmet Yıldız",
+              "chip": "20",
+              "klasse": "kf-chip gruen"
+            },
+            {
+              "titel": "M10 Tobias Reim",
+              "chip": "20",
+              "klasse": "kf-chip gruen"
+            },
+            {
+              "titel": "M11 Sarah Collins",
+              "chip": "20",
+              "klasse": "kf-chip gruen"
+            },
+            {
+              "titel": "M12 Ioana Dumitru",
+              "chip": "19",
+              "klasse": "kf-chip gruen"
+            },
+            {
+              "titel": "M13 Piotr Zieliński",
+              "chip": "20",
+              "klasse": "kf-chip gruen"
+            },
+            {
+              "titel": "M14 Stefan Huber",
+              "chip": "19",
+              "klasse": "kf-chip gruen"
+            },
+            {
+              "titel": "M15 Burak Şahin",
+              "chip": "18",
+              "klasse": "kf-chip gruen"
+            },
+            {
+              "titel": "Monatsabschluss (Lohn und Büro)",
+              "chip": "1",
+              "klasse": "kf-chip gruen"
+            }
+          ],
+          "leerHinweis": ""
+        },
+        "blatt": {
+          "titel": "📄 Dokumentation — Lohnbuchhaltung",
+          "meta": [
+            "ABTEILUNG Lohnbuchhaltung",
+            "ZEITRAUM 01.09.2026 – 30.09.2026",
+            "ERSTELLT VON —",
+            "ROLLE Lohnbuchhaltung",
+            "DATENSTAND 30.09.2026 06:00",
+            "STAND endgültig"
+          ],
+          "abschnitte": [
+            "📄 Dokumentation — Lohnbuchhaltung",
+            "Eröffnung und Schluss",
+            "Auffälligkeiten",
+            "M01 Jonas Weber",
+            "Einsätze September 2026",
+            "Büro-Stunden September 2026 (eigene Abrechnung)",
+            "September 2026 — M01 Jonas Weber",
+            "M02 Emre Kaya",
+            "Einsätze September 2026",
+            "Büro-Stunden September 2026 (eigene Abrechnung)",
+            "September 2026 — M02 Emre Kaya",
+            "M03 Camille Perrin",
+            "Einsätze September 2026",
+            "Büro-Stunden September 2026 (eigene Abrechnung)",
+            "September 2026 — M03 Camille Perrin",
+            "M04 Oliver Grant",
+            "Einsätze September 2026",
+            "Büro-Stunden September 2026 (eigene Abrechnung)",
+            "September 2026 — M04 Oliver Grant",
+            "M05 Lukas Brandt",
+            "Einsätze September 2026",
+            "Büro-Stunden September 2026 (eigene Abrechnung)",
+            "September 2026 — M05 Lukas Brandt",
+            "M06 Andrei Popescu",
+            "Einsätze September 2026",
+            "Büro-Stunden September 2026 (eigene Abrechnung)",
+            "September 2026 — M06 Andrei Popescu",
+            "M07 Kamil Nowak",
+            "Einsätze September 2026",
+            "Büro-Stunden September 2026 (eigene Abrechnung)",
+            "September 2026 — M07 Kamil Nowak",
+            "M08 Léa Martin",
+            "Einsätze September 2026",
+            "Büro-Stunden September 2026 (eigene Abrechnung)",
+            "September 2026 — M08 Léa Martin",
+            "M09 Mehmet Yıldız",
+            "Einsätze September 2026",
+            "Büro-Stunden September 2026 (eigene Abrechnung)",
+            "September 2026 — M09 Mehmet Yıldız",
+            "M10 Tobias Reim"
+          ],
+          "kopfzeilen": [
+            "POSTEN",
+            "AM ANFANG",
+            "AM ENDE",
+            "DATUM",
+            "REGEL",
+            "OBJEKT",
+            "SEIT",
+            "HINWEIS",
+            "DATUM",
+            "BAUSTELLE",
+            "FUNKTION",
+            "UHRZEIT",
+            "STUNDEN",
+            "STATUS",
+            "BETRAG",
+            "DATUM",
+            "VON",
+            "BIS",
+            "STUNDEN",
+            "NOTIZ",
+            "ERFASST VON",
+            "POSTEN",
+            "WERT",
+            "DATUM",
+            "BAUSTELLE",
+            "FUNKTION",
+            "UHRZEIT",
+            "STUNDEN",
+            "STATUS",
+            "BETRAG",
+            "DATUM",
+            "VON",
+            "BIS",
+            "STUNDEN",
+            "NOTIZ",
+            "ERFASST VON",
+            "POSTEN",
+            "WERT",
+            "DATUM",
+            "BAUSTELLE",
+            "FUNKTION",
+            "UHRZEIT",
+            "STUNDEN",
+            "STATUS",
+            "BETRAG",
+            "DATUM",
+            "VON",
+            "BIS",
+            "STUNDEN",
+            "NOTIZ",
+            "ERFASST VON",
+            "POSTEN",
+            "WERT",
+            "DATUM",
+            "BAUSTELLE",
+            "FUNKTION",
+            "UHRZEIT",
+            "STUNDEN",
+            "STATUS",
+            "BETRAG",
+            "DATUM",
+            "VON",
+            "BIS",
+            "STUNDEN",
+            "NOTIZ",
+            "ERFASST VON",
+            "POSTEN",
+            "WERT",
+            "DATUM",
+            "BAUSTELLE",
+            "FUNKTION",
+            "UHRZEIT",
+            "STUNDEN",
+            "STATUS",
+            "BETRAG",
+            "DATUM",
+            "VON",
+            "BIS",
+            "STUNDEN",
+            "NOTIZ",
+            "ERFASST VON",
+            "POSTEN",
+            "WERT",
+            "DATUM",
+            "BAUSTELLE",
+            "FUNKTION",
+            "UHRZEIT",
+            "STUNDEN",
+            "STATUS",
+            "BETRAG",
+            "DATUM",
+            "VON",
+            "BIS",
+            "STUNDEN",
+            "NOTIZ",
+            "ERFASST VON",
+            "POSTEN",
+            "WERT",
+            "DATUM",
+            "BAUSTELLE",
+            "FUNKTION",
+            "UHRZEIT",
+            "STUNDEN",
+            "STATUS",
+            "BETRAG",
+            "DATUM",
+            "VON",
+            "BIS",
+            "STUNDEN",
+            "NOTIZ",
+            "ERFASST VON",
+            "POSTEN",
+            "WERT",
+            "DATUM",
+            "BAUSTELLE",
+            "FUNKTION",
+            "UHRZEIT",
+            "STUNDEN",
+            "STATUS",
+            "BETRAG",
+            "DATUM",
+            "VON",
+            "BIS",
+            "STUNDEN",
+            "NOTIZ",
+            "ERFASST VON",
+            "POSTEN",
+            "WERT",
+            "DATUM",
+            "BAUSTELLE",
+            "FUNKTION",
+            "UHRZEIT",
+            "STUNDEN",
+            "STATUS",
+            "BETRAG",
+            "DATUM",
+            "VON",
+            "BIS",
+            "STUNDEN",
+            "NOTIZ",
+            "ERFASST VON",
+            "POSTEN",
+            "WERT",
+            "DATUM",
+            "BAUSTELLE",
+            "FUNKTION",
+            "UHRZEIT",
+            "STUNDEN",
+            "STATUS",
+            "BETRAG",
+            "DATUM",
+            "VON",
+            "BIS",
+            "STUNDEN",
+            "NOTIZ",
+            "ERFASST VON",
+            "POSTEN",
+            "WERT",
+            "DATUM",
+            "BAUSTELLE",
+            "FUNKTION",
+            "UHRZEIT",
+            "STUNDEN",
+            "STATUS",
+            "BETRAG",
+            "DATUM",
+            "VON",
+            "BIS",
+            "STUNDEN",
+            "NOTIZ",
+            "ERFASST VON",
+            "POSTEN",
+            "WERT",
+            "DATUM",
+            "BAUSTELLE",
+            "FUNKTION",
+            "UHRZEIT",
+            "STUNDEN",
+            "STATUS",
+            "BETRAG",
+            "DATUM",
+            "VON",
+            "BIS",
+            "STUNDEN",
+            "NOTIZ",
+            "ERFASST VON",
+            "POSTEN",
+            "WERT",
+            "DATUM",
+            "BAUSTELLE",
+            "FUNKTION",
+            "UHRZEIT",
+            "STUNDEN",
+            "STATUS",
+            "BETRAG",
+            "DATUM",
+            "VON",
+            "BIS",
+            "STUNDEN",
+            "NOTIZ",
+            "ERFASST VON",
+            "POSTEN",
+            "WERT",
+            "DATUM",
+            "BAUSTELLE",
+            "FUNKTION",
+            "UHRZEIT",
+            "STUNDEN",
+            "STATUS",
+            "BETRAG",
+            "DATUM",
+            "VON",
+            "BIS",
+            "STUNDEN",
+            "NOTIZ",
+            "ERFASST VON",
+            "POSTEN",
+            "WERT",
+            "DATUM",
+            "BAUSTELLE",
+            "FUNKTION",
+            "UHRZEIT",
+            "STUNDEN",
+            "STATUS",
+            "BETRAG",
+            "DATUM",
+            "VON",
+            "BIS",
+            "STUNDEN",
+            "NOTIZ",
+            "ERFASST VON",
+            "POSTEN",
+            "WERT",
+            "MONAT",
+            "LOHN-MONAT",
+            "DURCH",
+            "AM",
+            "BÜRO-MONAT",
+            "MITARBEITER",
+            "FREIGEGEBEN",
+            "WAS",
+            "OBJEKT",
+            "SEIT",
+            "WER"
+          ],
+          "kpis": [
+            "MITARBEITER 15",
+            "STUNDEN (EINSÄTZE) 824:29 h",
+            "BÜRO-STUNDEN 60.5 h",
+            "BRUTTO 54192,54 €",
+            "ABZÜGE 260,00 €",
+            "FREIGABEN 3 von 15",
+            "KLÄRUNGSFÄLLE OFFEN 0",
+            "MONATE ABGESCHLOSSEN 1 von 1"
+          ],
+          "text": "📄 Dokumentation — Lohnbuchhaltung Monat: September 2026 ABTEILUNG Lohnbuchhaltung ZEITRAUM 01.09.2026 – 30.09.2026 ERSTELLT VON — ROLLE Lohnbuchhaltung DATENSTAND 30.09.2026 06:00 STAND endgültig Das ist Seite für Seite die Datei, die heruntergeladen oder gesendet wird. MITARBEITER 15 STUNDEN (EINSÄTZE) 824:29 h BÜRO-STUNDEN 60.5 h BRUTTO 54192,54 € ABZÜGE 260,00 € FREIGABEN 3 von 15 KLÄRUNGSFÄLLE OFFEN 0 MONATE ABGESCHLOSSEN 1 von 1 Eröffnung und Schluss 2 POSTEN AM ANFANG AM ENDE Klärungsfälle offen 0 0 Monate ohne Abschluss (bis dahin) 0 0 Auffälligkeiten Was eine Handlung verlangt — nach den Regeln und Schwellen der Geschäftsführung. DATUM REGEL OBJEKT SEIT HINWEIS 01.09.2026 Lohn-Freigabe fehlt M04 Oliver Grant · September 2026 01.09.2026 Der Monat ist vorbei, der Lohn ist nicht freigegeben. 01.09.2026 Lohn-Freigabe fehlt M05 Lukas Brandt · September 2026 01.09.2026 Der Monat ist vorbei, der Lohn ist nicht freigegeben. 01.09.2026 Lohn-Freigabe fehlt M06 Andrei Popescu · September 2026 01.09.2026 Der Monat ist vorbei, der Lohn ist nicht freigegeben. 01.09.2026 Lohn-Freigabe fehlt M07 Kamil Nowak · September 2026 01.09.2026 Der Monat ist vorbei, der Lohn ist nicht freigegeben. 01.09.2026 Lohn-Freigabe fehlt M08 Léa Martin · September 2026 01.09.2026 Der Monat ist vorbei, der Lohn ist nicht freigegeben. 01.09.2026 Lohn-Freigabe fehlt M09 Mehmet Yıldız · September 2026 01.09.2026 Der Monat ist vorbei, der Lohn ist nicht freigegeben. 01.09.2026 Lohn-Freigabe fehlt M10 Tobias Reim · September 2026 01.09.2026 Der Monat ist vorbei, der Lohn ist nicht freigegeben. 01.09.2026 Lohn-Freigabe fehlt M11 Sarah Collins · September 2026 01.09.2026 Der Monat ist vorbei, der Lohn ist nicht freigegeben. 01.09.2026 Lohn-Freigabe fehlt M12 Ioana Dumitru · September 2026 01.09.2026 Der Monat ist vorbei, der Lohn ist nicht freigegeben. 01.09.2026 Lohn-Freigabe fehlt M13 Piotr Zieliński · September 2026 01.09.2026 Der Monat ist vorbei, der Lohn ist nicht freigegeben. 01.09.2026 Lohn-Freigabe fehlt M14 Stefan Huber · September 2026 01.09.2026 Der Monat ist vorbei, der Lohn ist nicht freigegeben. 01.09.2026 Lohn-Freigabe fehlt M15 Burak Şahin · September 2026 01.09.2026 Der Monat ist vorbei, der Lohn ist nicht freigegeben. M01 Jonas Weber 1 Monat(e) · 60:58 h · Brutto 3964,92 € Einsätze September 2026 6 DATUM BAUSTELLE FUNKTION UHRZEIT STUNDEN STATUS BETRAG 24.09.2026 VT2609-B05 Darmstadt 100 SI 06:00-18:00 11:00 durchgeführt 541,20 € 25.09.2026 VT2609-B01 Frankfurt 150 SA 06:00-18:12 11:12 durchgeführt 564,48 € 26.09.2026 VT2609-B05 Darmstadt 250 BE 06:00-18:16 11:16 durchgeführt 567,84 € 27.09.2026 VT2609-B01 Frankfurt 300 SAS 06:00-18:00 11:00 durchgeführt 851,40 € 28.09.2026 VT2609-B01 Frankfurt 325 BÜP 06:00-18:00 11:00 durchgeführt 554,40 € 29.09.2026 VT2609-B05 Darmstadt 100 SI 13:00-19:00 5:30 durchgeführt 270,60 € Büro-Stunden September 2026 (eigene Abrechnung) 1 DATUM VON BIS STUNDEN NOTIZ ERFASST VON 29.09.2026 08:00 12:30 4.5 VT2609 Lohnbüro September 2026 — M01 Jonas Weber 13 POSTEN WERT Einsatztage 6 Stunden (Einsätze) 60:58 h Ausfall bezahlt — Kategorien (Urlaub, Krank, Feiertag, UP) 0:12.5 h Büro-Stunden (separate Abrechnung) 4.5 h Grundlohn 3066,12 € Zuschläge 283,80 € Kategorien (Betrag) 615,00 € VMA — Abzüge 0,00 € Brutto 3964,92 € Freigabe freigegeben von Lohnbuchhaltung Klärungsfälle keine M02 Emre Kaya 1 Monat(e) · 47:31 h · Brutto 3487,40 € Einsätze September 2026 5 DATUM BAUSTELLE FUNKTION UHRZEIT STUNDEN STATUS BETRAG 24.09.2026 VT2609-B05 Darmstadt 100 SI 06:00-18:00 11:00 durchgeführt 514,80 € 25.09.2026 VT2609-B05 Darmstadt 175 SA W 13:00-19:00 5:30 durchgeführt 264,00 € 26.09.2026 VT2609-B05 Darmstadt 250 BE 06:00-18:01 11:01 durchgeführt 528,80 € 27.09.2026 VT2609-B05 Darmstadt 350 HBÜP 06:00-18:00 11:00 durchgeführt 811,80 € 28.09.2026 VT2609-B05 Darmstadt 375 HIB 06:00-16:00 9:00 durchgeführt 432,00 € Büro-Stunden September 2026 (eigene Abrechnung) 1 DATUM VON BIS STUNDEN NOTIZ ERFASST VON 25.09.2026 08:00 12:00 4 VT2609 Lohnbüro September 2026 — M02 Emre Kaya 13 POSTEN WERT Einsatztage 5 Stunden (Einsätze) 47:31 h Ausfall bezahlt — Kategorien (Urlaub, Krank, Feiertag, UP) 0:20 h Büro-Stunden (separate Abrechnung) 4 h Grundlohn 2280,80 € Zuschläge 270,60 € Kategorien (Betrag) 936,00 € VMA — Abzüge 0,00 € Brutto 3487,40 € Freigabe freigegeben von Lohnbuchhaltung Klärungsfälle keine M03 Camille Perrin 1 Monat(e) · 60:22 h · Brutto 3643,12 € Einsätze September 2026 6 DATUM BAUSTELLE FUNKTION UHRZEIT STUNDEN STATUS BETRAG 24.09.2026 VT2609-B01 Frankfurt 150 SA 06:00-18:00 11:00 durchgeführt 514,80 € 25.09.2026 VT2609-B01 Frankfurt 200 ARB 06:00-17:52 10:52 durchgeführt 495,52 € 26.09.2026 VT2609-B01 Frankfurt 275 MO LF 06:00-18:00 11:00 durchgeführt 528,00 € 27.09.2026 VT2609-B01 Frankfurt 325 BÜP 06:00-18:00 11:00 durchgeführt 772,20 € 28.09.2026 VT2609-B01 Frankfurt 400 ATWS B 06:00-18:00 11:00 durchgeführt 528,00 € 30.09.2026 VT2609-B01 Frankfurt 150 SA 13:00-19:00 5:30 durchgeführt 257,40 € Büro-Stunden September 2026 (eigene Abrechnung) 1 DATUM VON BIS STUNDEN NOTIZ ERFASST VON 30.09.2026 08:00 12:00 4 VT2609 Lohnbüro September 2026 — M03 Camille Perrin 13 POSTEN WERT Einsatztage 6 Stunden (Einsätze) 60:22 h Ausfall bezahlt — Kategorien (Urlaub, Krank, Feiertag, UP) 0:12 h Büro-Stunden (separate Abrechnung) 4 h Grundlohn 2838,52 € Zuschläge 257,40 € Kategorien (Betrag) 547,20 € VMA — Abzüge 50,00 € Brutto 3643,12 € Freigabe freigegeben von Lohnbuchhaltung Klärungsfälle keine M04 Oliver Grant 1 Monat(e) · 71:29 h · Brutto 4310,70 € Einsätze September 2026 7 DATUM BAUSTELLE FUNKTION UHRZEIT STUNDEN STATUS BETRAG 24.09.2026 VT2609-B01 Frankfurt 175 SA W 06:00-18:00 11:00 durchgeführt 580,80 € 25.09.2026 VT2609-B01 Frankfurt 225 ARB W 13:00-19:00 5:30 durchgeführt 288,20 € 26.09.2026 VT2609-B01 Frankfurt 300 SAS 06:00-18:04 11:04 durchgeführt 597,60 € 27.09.2026 VT2609-B01 Frankfurt 300 SAS 06:00-18:00 11:00 durchgeführt 891,00 € 28.09.2026 VT2609-B07 Kaiserslautern 425 WS HFE 06"
+        },
+        "toasts_Geschäftsführung": [
+          {
+            "typ": "ok",
+            "text": "✓ Dokumentation an Geschäftsführung gesendet"
+          }
+        ],
+        "senden_dauer_s_Geschäftsführung": 13.7,
+        "schreibungen_Geschäftsführung": {
+          "ok": true,
+          "sekunden": 0,
+          "inFlight": 0
+        },
+        "toasts_Teamleiter": [
+          {
+            "typ": "ok",
+            "text": "✓ Dokumentation an Teamleiter gesendet"
+          }
+        ],
+        "senden_dauer_s_Teamleiter": 10.3,
+        "schreibungen_Teamleiter": {
+          "ok": true,
+          "sekunden": 0,
+          "inFlight": 0
+        },
+        "toasts_Administrator": [
+          {
+            "typ": "ok",
+            "text": "✓ Dokumentation an Administrator gesendet"
+          }
+        ],
+        "senden_dauer_s_Administrator": 9.8,
+        "schreibungen_Administrator": {
+          "ok": true,
+          "sekunden": 0,
+          "inFlight": 0
+        },
+        "archiv": {
+          "text": "🗂 Archiv der Dokumentationen 3 NUMMER VERSION ZEITRAUM FASSUNG ERSTELLT AM ERSTELLT VON STAND GEÄNDERT DOK-2026-LO-0002 1 Monat 2026-09 Fassung ohne Beträge 08.10.2026 — vorläufig Version 1 📄 Öffnen DOK-2026-LO-0002 2 Monat 2026-09 Fassung ohne Beträge 08.10.2026 — vorläufig 📄 Öffnen DOK-2026-LO-0001 1 Monat 2026-09 — 08.10.2026 — endgültig Version 1 📄 Öffnen",
+          "zeilen": [
+            [
+              "DOK-2026-LO-0002",
+              "1",
+              "Monat 2026-09",
+              "Fassung ohne Beträge",
+              "08.10.2026",
+              "—",
+              "vorläufig",
+              "Version 1",
+              "📄 Öffnen"
+            ],
+            [
+              "DOK-2026-LO-0002",
+              "2",
+              "Monat 2026-09",
+              "Fassung ohne Beträge",
+              "08.10.2026",
+              "—",
+              "vorläufig",
+              "",
+              "📄 Öffnen"
+            ],
+            [
+              "DOK-2026-LO-0001",
+              "1",
+              "Monat 2026-09",
+              "—",
+              "08.10.2026",
+              "—",
+              "endgültig",
+              "Version 1",
+              "📄 Öffnen"
+            ]
+          ]
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lohn",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 0.1,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · JOSAN"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-12T05:13:58.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lohn\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "dok-senden-lohn",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

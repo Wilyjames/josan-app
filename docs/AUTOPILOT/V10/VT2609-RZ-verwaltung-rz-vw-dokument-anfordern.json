@@ -1,0 +1,163 @@
+{
+  "joue_le": "2026-09-13T15:27:03.788Z",
+  "rapport": "VT2609-RZ-verwaltung-rz-vw-dokument-anfordern.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-verwaltung --filtre rz-vw-dokument-anfordern",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-vw-dokument-anfordern",
+      "origine": "VT2609 · geste 29.09.2026, profil verwaltung (Drehbuch, ref: null) — « Dokument M06 à J-7 → nicht planbar → Dokument anfordern ; AU J+3 relancée (M02) » (verwaltung/{repository,logic,components/VerwaltungBereich}.js, abwesenheit/{logic,components/AbwesenheitenView}.js)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-29|verwaltung|3-j7-nicht-planbar · Dokument M06 à J-7 (radar « LÄUFT DEMNÄCHST AB ») : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-29|verwaltung|3-dokument-anfordern · Dokument anfordern (cloche automatique) : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-29|verwaltung|3-au-j3-m02 · AU J+3 relancée (M02) : BLOCKED — la Krankmeldung de M02 sans AU n'atteint pas (encore) le palier J+3 à l'écran « KRANKMELDUNG OHNE AU-BESCHEINIGUNG » — au 29.09 la seule Krankmeldung de M02 classée par le joueur date du 30.09 (un jour plus tard) et la « première Krankmeldung SANS AU (M02) » du 24.09 est un geste « frei » composite jamais posé (voir l'en-tête, écart constaté et non deviné)"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-29|verwaltung|3 · Dokument M06 à J-7 → nicht planbar → Dokument anfordern ; AU J+3 relan : BLOCKED — Dokument M06 à J-7 et Dokument anfordern posés et relus ; « AU J+3 relancée (M02) » sans objet à ce jour (voir l'acte, motif détaillé)"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "AmdIjOH3",
+          "seite": "AmdIjOH3",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "navi_wahl_personal_kosten_dokumente_scheine": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 24
+        },
+        "geste:2026-09-29|verwaltung|3-j7-nicht-planbar": {
+          "radar": {
+            "nicht_planbar_n": 0,
+            "laeuft_ab_n": 2,
+            "nicht_planbar": "🚫 WER IST NICHT PLANBAR (0) ✅ Alle Mitarbeiter sind planbar — kein Voraussetzungs-Dokument abgelaufen.",
+            "laeuft_ab": "⏳ LÄUFT DEMNÄCHST AB (2) 🔒 Psychologische Untersuchung LÄUFT AB · 1 TAGE 👤 M06 Andrei Popescu 📅 bis 30.09.26 🔒 Bahnarzt-Untersuchung LÄUFT AB · 5 TAGE 👤 M12 Ioana Dumitru 📅 bis 04.10.26"
+          },
+          "m06AuRadar": true,
+          "maId": "M06"
+        },
+        "geste:2026-09-29|verwaltung|3-dokument-anfordern": {
+          "cloche": true,
+          "panneau": true,
+          "texte": "Benachrichtigungen Alle als gelesen markieren ↩ Alle-gelesen zurücknehmen 🧹 Erledigte aufräumen ✕ Heute Woche Monat Alle ➜ ALS NÄCHSTES 6× Dokument ABGELAUFEN 17 Tage alt · wichtig deklariert ZU ERLEDIGEN 30 einzeln zeigen 6× Dokument ABGELAUFEN 17 Tage alt · wichtig deklariert ▸ 2× Miete Überfällig: VT2609-U01 Mannheim wichtig deklariert ▸ 19× Neu: Urlaubsantrag wichtig deklariert ▸ 3× Neue Aufgabe zugewiesen wichtig deklariert ▸ INFOS Belegung ohne Mitarbeiter-Konto VT2609-TEST Konflikt B 1789236104924: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → offen. Diese Person wurde NICHT benachrichtigt. Jetzt Öffnen ⏰ Erinnerung ⏰ 24 h Belegung ohne Mitarbeiter-Konto VT2609-TEST Auszug Ruecknahme 1789303826662: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → offen. Diese Person wurde NICHT benachrichtigt. Jetzt Öffnen ⏰ Erinnerung ⏰ 24 h Belegung ohne Mitarbeiter-Konto VT2609-TEST Konflikt A 1789236104924: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → 2026-09-30. Diese Person wurde NICHT benachrichtigt. Jetzt Öffnen ⏰ Erinnerung ⏰ 24 h Belegung ohne Mitarbeiter-Konto VT2609-TEST Auszug Heute 1789303768717: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → offen. Diese Person wurde NICHT benachrichtigt. Jetzt Öffnen ⏰ Erinnerung ⏰ 24 h Belegung ohne Mitarbeiter-Konto VT2609-TEST Auszug Ruecknahme 1789312388649: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → offen. Diese Person wurde NICHT benachrichtigt. Jetzt Öffnen ⏰ Erinnerung ⏰ 24 h Belegung ohne Mitarbeiter-Konto VT2609-TEST Auszug Ruecknahme 1789236219670: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → offen. Diese Person wurde NICHT benachrichtigt. Jetzt Öffnen ⏰ Erinnerung ⏰ 24 h Belegung ohne Mitarbeiter-Konto VT2609-TEST Auszug Heute 1789312341688: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → offen. Diese Person wurde NICHT benachrichtigt. Jetzt Öffnen ⏰ Erinnerung ⏰ 24 h Belegung ohne Mitarbeiter-Konto VT2609-TEST Auszug Heute 1789236184117: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → offen. Diese Person wurde NICHT benachrichtigt. Jetzt Öffnen ⏰ Erinnerung ⏰ 24 h"
+        },
+        "navi_wahl_kommunikation_abwesenheiten": {
+          "wo": "gruppe",
+          "imGruppe": 3,
+          "imMenu": 24
+        },
+        "geste:2026-09-29|verwaltung|3-au-j3-m02": {
+          "au": "📎 KRANKMELDUNG OHNE AU-BESCHEINIGUNG (15) Die Krankmeldung gilt — die AU darf nachgereicht werden. Nichts wird blockiert und nichts einbehalten; erinnert wird nach 3, 7 und 14 Tagen. Diese Liste zeigt AUCH vergangene Zeiträume: ein Vorgang ohne Beleg verschwindet nicht, weil das Datum vorbei ist. 🤒 M10 Tobias Reim · 25.09.26 – 25.09.26 · 4 Tage ohne AU ERINNERT · 3 TAGE 📎 AU nachreichen 🤒 M06 Andrei Popescu · 28.09.26 – 28.09.26 · 1 Tage ohne AU 📎 AU nachreichen 🤒 M05 Lukas Brandt · 29.09.26 – 29.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M07 Kamil Nowak · 29.09.26 – 29.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M11 Sarah Collins · 29.09.26 – 29.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M14 Stefan Huber · 29.09.26 – 29.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M15 Burak Şahin · 29.09.26 – 29.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M02 Emre Kaya · 30.09.26 – 30.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M08 Léa Martin · 30.09.26 – 30.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M09 Mehmet Yıldız · 30.09.26 – 30.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M12 Ioana Dumitru · 30.09.26 – 30.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M01 Jonas Weber · 02.10.26 – 02.10.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M03 Camille Perrin · 02.10.26 – 02.10.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M13 Piotr Zieliński · 02.10.26 – 02.10.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M04 Oliver Grant · 05.10.26 – 05.10.26 · 0 Tage ohne AU 📎 AU nachreichen",
+          "auM02": null
+        },
+        "geste:2026-09-29|verwaltung|3": {
+          "statut": "BLOCKED",
+          "lu": {
+            "radar": {
+              "nicht_planbar_n": 0,
+              "laeuft_ab_n": 2,
+              "nicht_planbar": "🚫 WER IST NICHT PLANBAR (0) ✅ Alle Mitarbeiter sind planbar — kein Voraussetzungs-Dokument abgelaufen.",
+              "laeuft_ab": "⏳ LÄUFT DEMNÄCHST AB (2) 🔒 Psychologische Untersuchung LÄUFT AB · 1 TAGE 👤 M06 Andrei Popescu 📅 bis 30.09.26 🔒 Bahnarzt-Untersuchung LÄUFT AB · 5 TAGE 👤 M12 Ioana Dumitru 📅 bis 04.10.26"
+            },
+            "m06AuRadar": true,
+            "cloche": {
+              "cloche": true,
+              "panneau": true,
+              "texte": "Benachrichtigungen Alle als gelesen markieren ↩ Alle-gelesen zurücknehmen 🧹 Erledigte aufräumen ✕ Heute Woche Monat Alle ➜ ALS NÄCHSTES 6× Dokument ABGELAUFEN 17 Tage alt · wichtig deklariert ZU ERLEDIGEN 30 einzeln zeigen 6× Dokument ABGELAUFEN 17 Tage alt · wichtig deklariert ▸ 2× Miete Überfällig: VT2609-U01 Mannheim wichtig deklariert ▸ 19× Neu: Urlaubsantrag wichtig deklariert ▸ 3× Neue Aufgabe zugewiesen wichtig deklariert ▸ INFOS Belegung ohne Mitarbeiter-Konto VT2609-TEST Konflikt B 1789236104924: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → offen. Diese Person wurde NICHT benachrichtigt. Jetzt Öffnen ⏰ Erinnerung ⏰ 24 h Belegung ohne Mitarbeiter-Konto VT2609-TEST Auszug Ruecknahme 1789303826662: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → offen. Diese Person wurde NICHT benachrichtigt. Jetzt Öffnen ⏰ Erinnerung ⏰ 24 h Belegung ohne Mitarbeiter-Konto VT2609-TEST Konflikt A 1789236104924: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → 2026-09-30. Diese Person wurde NICHT benachrichtigt. Jetzt Öffnen ⏰ Erinnerung ⏰ 24 h Belegung ohne Mitarbeiter-Konto VT2609-TEST Auszug Heute 1789303768717: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → offen. Diese Person wurde NICHT benachrichtigt. Jetzt Öffnen ⏰ Erinnerung ⏰ 24 h Belegung ohne Mitarbeiter-Konto VT2609-TEST Auszug Ruecknahme 1789312388649: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → offen. Diese Person wurde NICHT benachrichtigt. Jetzt Öffnen ⏰ Erinnerung ⏰ 24 h Belegung ohne Mitarbeiter-Konto VT2609-TEST Auszug Ruecknahme 1789236219670: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → offen. Diese Person wurde NICHT benachrichtigt. Jetzt Öffnen ⏰ Erinnerung ⏰ 24 h Belegung ohne Mitarbeiter-Konto VT2609-TEST Auszug Heute 1789312341688: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → offen. Diese Person wurde NICHT benachrichtigt. Jetzt Öffnen ⏰ Erinnerung ⏰ 24 h Belegung ohne Mitarbeiter-Konto VT2609-TEST Auszug Heute 1789236184117: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → offen. Diese Person wurde NICHT benachrichtigt. Jetzt Öffnen ⏰ Erinnerung ⏰ 24 h"
+            },
+            "au": "📎 KRANKMELDUNG OHNE AU-BESCHEINIGUNG (15) Die Krankmeldung gilt — die AU darf nachgereicht werden. Nichts wird blockiert und nichts einbehalten; erinnert wird nach 3, 7 und 14 Tagen. Diese Liste zeigt AUCH vergangene Zeiträume: ein Vorgang ohne Beleg verschwindet nicht, weil das Datum vorbei ist. 🤒 M10 Tobias Reim · 25.09.26 – 25.09.26 · 4 Tage ohne AU ERINNERT · 3 TAGE 📎 AU nachreichen 🤒 M06 Andrei Popescu · 28.09.26 – 28.09.26 · 1 Tage ohne AU 📎 AU nachreichen 🤒 M05 Lukas Brandt · 29.09.26 – 29.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M07 Kamil Nowak · 29.09.26 – 29.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M11 Sarah Collins · 29.09.26 – 29.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M14 Stefan Huber · 29.09.26 – 29.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M15 Burak Şahin · 29.09.26 – 29.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M02 Emre Kaya · 30.09.26 – 30.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M08 Léa Martin · 30.09.26 – 30.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M09 Mehmet Yıldız · 30.09.26 – 30.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M12 Ioana Dumitru · 30.09.26 – 30.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M01 Jonas Weber · 02.10.26 – 02.10.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M03 Camille Perrin · 02.10.26 – 02.10.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M13 Piotr Zieliński · 02.10.26 – 02.10.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M04 Oliver Grant · 05.10.26 – 05.10.26 · 0 Tage ohne AU 📎 AU nachreichen",
+            "auM02": null
+          },
+          "grund": "Dokument M06 à J-7 et Dokument anfordern posés et relus ; « AU J+3 relancée (M02) » sans objet à ce jour (voir l'acte, motif détaillé)"
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-verwaltung",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 1.1,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-13T16:06:23.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-verwaltung\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

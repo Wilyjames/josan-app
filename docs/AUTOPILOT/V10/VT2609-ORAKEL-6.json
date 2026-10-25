@@ -1,0 +1,4116 @@
+{
+  "joue_le": "2026-09-11T06:37:26.353Z",
+  "rapport": "VT2609-ORAKEL-6.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre vt2609-",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 10,
+  "sondes": [
+    {
+      "nom": "vt2609-datev-export",
+      "origine": "VT2609 · orakel.json bruttoJeMitarbeiter (2026-09, 2026-10) · TEST 53 (porte DATEV du Lohn-Monat) — cahier §3",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Lohn (automatisch) atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "la barre des mois s'ouvre sur September 2026"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09 : la ligne Summe porte le Brutto total 52348,74 € (oracle) — lu Summe | 85 | 824:29 | 40529,64 € | 4177,50 € | 52348,74 € | −85,00 € | 52263,74 € | "
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09 : le bouton DATEV du Lohn-Monat est offert et actif (lu {\"section\":true,\"knopf\":true,\"disabled\":false,\"title\":\"Eine Zeile je Mitarbeiter und Lohnart — für DATEV/Steuerberater\"})"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09 : la porte a demandé « Zeilen ohne Lohn-Freigabe bleiben draußen » avant d'exporter — lu \"🗑 DATEV-Export × Zeilen ohne Lohn-Freigabe bleiben draußen. Die Datei nennt ihre Zahl. 14 / 15 — M02 Emre Kaya, M03 Camille Perrin, M04 Oliver Grant, M05 Lukas Brandt, M06 Andrei Popescu, M07 Kamil Nowak, M08 Léa Martin, M09 Mehmet Yıldız,\""
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09 : l'export DATEV se déclenche et le toast dit « DATEV-Export erstellt » sans erreur — lu {\"texte\":\"DATEV-Export erstellt\",\"type\":\"toast ok\"}"
+        },
+        {
+          "ok": true,
+          "phrase": "la barre des mois s'ouvre sur Oktober 2026"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10 : la ligne Summe porte le Brutto total 55999,26 € (oracle) — lu Summe | 77 | 669:33 | 32576,46 € | 14216,40 € | 55999,26 € | −1300,00 € | 54699,26 € | "
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10 : le bouton DATEV du Lohn-Monat est offert et actif (lu {\"section\":true,\"knopf\":true,\"disabled\":false,\"title\":\"Eine Zeile je Mitarbeiter und Lohnart — für DATEV/Steuerberater\"})"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10 : la porte a demandé « Zeilen ohne Lohn-Freigabe bleiben draußen » avant d'exporter — lu \"🗑 DATEV-Export × Zeilen ohne Lohn-Freigabe bleiben draußen. Die Datei nennt ihre Zahl. 15 / 15 — M01 Jonas Weber, M02 Emre Kaya, M03 Camille Perrin, M04 Oliver Grant, M05 Lukas Brandt, M06 Andrei Popescu, M07 Kamil Nowak, M08 Léa Martin, M\""
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10 : l'export DATEV se déclenche et le toast dit « DATEV-Export erstellt » sans erreur — lu {\"texte\":\"DATEV-Export erstellt\",\"type\":\"toast ok\"}"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_verwaltung_lohn_automatisch_": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 61
+        },
+        "monat_2026-09": {
+          "trouve": true,
+          "mois": "September 2026",
+          "zeilen": 15,
+          "visites": [
+            "September 2026"
+          ],
+          "bloque": false,
+          "budget_depasse": false,
+          "fehler": null,
+          "dauer_ms": 3
+        },
+        "summe_2026-09": [
+          "Summe",
+          "85",
+          "824:29",
+          "40529,64 €",
+          "4177,50 €",
+          "52348,74 €",
+          "−85,00 €",
+          "52263,74 €",
+          ""
+        ],
+        "knopf_2026-09": {
+          "section": true,
+          "knopf": true,
+          "disabled": false,
+          "title": "Eine Zeile je Mitarbeiter und Lohnart — für DATEV/Steuerberater"
+        },
+        "frage_2026-09": {
+          "gestellt": true,
+          "texte": "🗑 DATEV-Export × Zeilen ohne Lohn-Freigabe bleiben draußen. Die Datei nennt ihre Zahl. 14 / 15 — M02 Emre Kaya, M03 Camille Perrin, M04 Oliver Grant, M05 Lukas Brandt, M06 Andrei Popescu, M07 Kamil Nowak, M08 Léa Martin, M09 Mehmet Yıldız,"
+        },
+        "toast_2026-09": {
+          "texte": "DATEV-Export erstellt",
+          "type": "toast ok"
+        },
+        "monat_2026-10": {
+          "trouve": true,
+          "mois": "Oktober 2026",
+          "zeilen": 15,
+          "visites": [
+            "September 2026",
+            "Oktober 2026"
+          ],
+          "bloque": false,
+          "budget_depasse": false,
+          "fehler": null,
+          "dauer_ms": 765
+        },
+        "summe_2026-10": [
+          "Summe",
+          "77",
+          "669:33",
+          "32576,46 €",
+          "14216,40 €",
+          "55999,26 €",
+          "−1300,00 €",
+          "54699,26 €",
+          ""
+        ],
+        "knopf_2026-10": {
+          "section": true,
+          "knopf": true,
+          "disabled": false,
+          "title": "Eine Zeile je Mitarbeiter und Lohnart — für DATEV/Steuerberater"
+        },
+        "frage_2026-10": {
+          "gestellt": true,
+          "texte": "🗑 DATEV-Export × Zeilen ohne Lohn-Freigabe bleiben draußen. Die Datei nennt ihre Zahl. 15 / 15 — M01 Jonas Weber, M02 Emre Kaya, M03 Camille Perrin, M04 Oliver Grant, M05 Lukas Brandt, M06 Andrei Popescu, M07 Kamil Nowak, M08 Léa Martin, M"
+        },
+        "toast_2026-10": {
+          "texte": "DATEV-Export erstellt",
+          "type": "toast ok"
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    },
+    {
+      "nom": "vt2609-kraftstoff-oracle",
+      "origine": "VT2609 · datensatz.json kosten[quelle=kraftstoff] (32 Anfragen), orakel.json kosten.kraftstoff = 8 400 €",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Kraftstoff (Leitstand) atteint"
+        },
+        {
+          "ok": false,
+          "phrase": "Σ Freigegeben gesamt du Bericht = 8690,00 €, la somme des 27 Anfragen libérées du monde — lu non"
+        },
+        {
+          "ok": false,
+          "phrase": "l'onglet Belege porte un Beleg par Anfrage libérée : 27 attendus, 21 lus"
+        },
+        {
+          "ok": false,
+          "phrase": "la somme des Belege lus, 6600,00 €, est le coût Kraftstoff du monde, 8400,00 € (oracle kosten.kraftstoff, ce qui arrive en Statistik)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'écart Freigegeben moins Belege, 290,00 €, est la somme des Rückzahlungen et Lohnabzüge du monde"
+        },
+        {
+          "ok": false,
+          "phrase": "l'onglet Rückzahlungen compte 3 quittances erledigt (le monde en a 3)"
+        },
+        {
+          "ok": true,
+          "phrase": "M09 Mehmet Yıldız : la Rückzahlung de 100,00 € est quittancée dans l'onglet Rückzahlungen"
+        },
+        {
+          "ok": true,
+          "phrase": "M13 Piotr Zieliński : la Rückzahlung de 50,00 € est quittancée dans l'onglet Rückzahlungen"
+        },
+        {
+          "ok": true,
+          "phrase": "M02 Emre Kaya : la Rückzahlung de 30,00 € est quittancée dans l'onglet Rückzahlungen"
+        },
+        {
+          "ok": true,
+          "phrase": "M03 Camille Perrin apparaît au Leitstand Kraftstoff"
+        },
+        {
+          "ok": true,
+          "phrase": "M05 Lukas Brandt apparaît au Leitstand Kraftstoff"
+        },
+        {
+          "ok": true,
+          "phrase": "M01 Jonas Weber apparaît au Leitstand Kraftstoff"
+        },
+        {
+          "ok": true,
+          "phrase": "M09 Mehmet Yıldız apparaît au Leitstand Kraftstoff"
+        },
+        {
+          "ok": true,
+          "phrase": "M06 Andrei Popescu apparaît au Leitstand Kraftstoff"
+        },
+        {
+          "ok": true,
+          "phrase": "M10 Tobias Reim apparaît au Leitstand Kraftstoff"
+        },
+        {
+          "ok": true,
+          "phrase": "M11 Sarah Collins apparaît au Leitstand Kraftstoff"
+        },
+        {
+          "ok": true,
+          "phrase": "M08 Léa Martin apparaît au Leitstand Kraftstoff"
+        },
+        {
+          "ok": true,
+          "phrase": "M13 Piotr Zieliński apparaît au Leitstand Kraftstoff"
+        },
+        {
+          "ok": true,
+          "phrase": "M12 Ioana Dumitru apparaît au Leitstand Kraftstoff"
+        },
+        {
+          "ok": true,
+          "phrase": "M02 Emre Kaya apparaît au Leitstand Kraftstoff"
+        },
+        {
+          "ok": true,
+          "phrase": "M14 Stefan Huber apparaît au Leitstand Kraftstoff"
+        },
+        {
+          "ok": true,
+          "phrase": "M07 Kamil Nowak apparaît au Leitstand Kraftstoff"
+        },
+        {
+          "ok": true,
+          "phrase": "M15 Burak Şahin apparaît au Leitstand Kraftstoff"
+        },
+        {
+          "ok": true,
+          "phrase": "M04 Oliver Grant apparaît au Leitstand Kraftstoff"
+        },
+        {
+          "ok": true,
+          "phrase": "au moins la moitié des montants distincts acceptés (9) se lisent dans les vues du Leitstand (vus : 8)"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_planung_kraftstoff": {
+          "wo": "gruppe",
+          "imGruppe": 10,
+          "imMenu": 61
+        },
+        "texte_leitstand": "⛽ Leitstand (Anfragen & Belege) 📊 Auswertung (Wochen-Tabelle) ⛽ Anfragen5 🧾 Belege & Konten 🛠 Zuordnung ↩ Rückzahlungen Σ Bericht ⛽ ANFRAGEN — FREIGABE (5 offen) 5015,00 € bisher diesen Monat 13677,27 € hochgerechnet auf den Monat 2685,00 € mit Fahrgemeinschaft vermeidbar vt2609-fz-08 teuerstes Fahrzeug · 1530,00 € Hochrechnung aus dem bisherigen Verlauf des Monats — eine Schätzung, keine Rechnung. M05 Lukas Brandt EINGEREICHT 25.09.2026 06:00 🛠 Schicht: VT2609-B07 Kaiserslautern · Freitag 25.09.26 · 06:00-18:11 ● Bahnhofstraße 1, 65189 Wiesbaden ◉ Bahnhofstraße 1, 67655 Kaiserslautern ↩ … und zurück 🚗 Auto · KL-VT 2607 · Kombi Kaiserslautern ≈ 181,8 km VORSCHLAG 25,09 € FREIGEGEBEN ✓ Annehmen ✕ Ablehnen M14 Stefan Huber EINGEREICHT UNGEWÖHNLICH 26.09.2026 06:00 DIESE STRECKE WURDE FÜR DEN TAG BEREITS VERGÜTET 🛠 Schicht: VT2609-B06 Nürnberg · Donnerstag 24.09.26 · 06:00-18:00 ● Bahnhofstraße 1, 90443 Nürnberg ◉ Bahnhofstraße 1, 90443 Nürnberg ↩ … und zurück 🚐 Bus · N-VT 2606 · Sprinter Nürnberg ≈ 0 km VORSCHLAG 0,00 € FREIGEGEBEN ✓ Annehmen ✕ Ablehnen M04 Oliver Grant EINGEREICHT 29.09.2026 06:00 🛠 Schicht: VT2609-B07 Kaiserslautern · Montag 28/09/26 · 06:00-18:00 ● Bahnhofstraße 1, 55116 Mainz ◉ Bahnhofstraße 1, 67655 Kaiserslautern ↩ … und zurück 🚗 Auto · AB-VT 2608 · Pritsche Aschaffenburg ≈ 158,6 km VORSCHLAG 25,38 € FREIGEGEBEN ✓ Annehmen ✕ Ablehnen M01 Jonas Weber EINGEREICHT UNGEWÖHNLICH 01.10.2026 06:00 DIESE STRECKE WURDE FÜR DEN TAG BEREITS VERGÜTET 🛠 Schicht: VT2609-B05 Darmstadt · Donnerstag 24.09.26 · 06:00-18:00 ● Bahnhofstraße 1, 64372 Ober-Ramstadt ◉ Bahnhofstraße 1, 64293 Darmstadt ↩ … und zurück 🚐 Bus · DA-VT 2605 · Transporter Darmstadt ≈ 23,8 km VORSCHLAG 4,66 € FREIGEGEBEN ✓ Annehmen ✕ Ablehnen M07 Kamil Nowak EINGEREICHT 05.10.2026 06:00 🛠 Schicht: VT2609-B07 Kaiserslautern · Montag 28.09.26 · 06:00-18:05 ● Bahnhofstraße 1, 63739 Aschaffenburg ◉ Bahnhofstraße 1, 67655 Kaiserslautern ↩ … und zurück 🚗 Auto · AB-VT 2608 · Pritsche Aschaffenburg ≈ 300,6 km VORSCHLAG 48,10 € FREIGEGEBEN ✓ Annehmen ✕ Ablehnen M11 Sarah Collins ABGESCHLOSSEN 05.10.2026 06:00 🛠 Schicht: VT2609-B03 Karlsruhe · Donnerstag 24/09/26 · 06:00-18:00 ● Bahnhofstraße 1, 76137 Karlsruhe ◉ Bahnhofstraße 1, 76137 Karlsruhe ↩ … und zurück 🚗 Auto · KA-VT 2603 · Pritsche Karlsruhe ≈ 0 km VORSCHLAG 0,00 € FREIGEGEBEN 500,00 € 📝 Freigegeben gemäß Fahrtantrag (VT2609). M03 Camille Perrin ABGELEHNT 04.10.2026 06:00 🛠 Schicht: VT2609-B01 Frankfurt · Donnerstag 2",
+        "onglet_belege": {
+          "ok": true,
+          "texte": "⛽ Leitstand (Anfragen & Belege) 📊 Auswertung (Wochen-Tabelle) ⛽ Anfragen5 🧾 Belege & Konten 🛠 Zuordnung ↩ Rückzahlungen Σ Bericht ⏳ 5 Anfrage(n) warten auf Freigabe — Reiter „Anfragen“. 🧾 FREIGEGEBEN — BELEG FEHLT (0) Nichts in dieser Stufe. 🔍 BELEG ERHALTEN — PRÜFUNG (0) Nichts in dieser Stufe. ✓ ABGESCHLOSSEN (21) M11 Sarah Collins 🛠 VT2609-B03 Karlsruhe 05.10.2026 06:00 Vorschlag: 0,00 € Freigegeben: 500,00 € Gesendet: 500,00 € 🧾 Beleg: 500,00 € ✓ geprüft · 07.10.2026 06:00 ↩ Prüfung w"
+        },
+        "onglet_zuordnung": {
+          "ok": true,
+          "texte": "⛽ Leitstand (Anfragen & Belege) 📊 Auswertung (Wochen-Tabelle) ⛽ Anfragen5 🧾 Belege & Konten 🛠 Zuordnung ↩ Rückzahlungen Σ Bericht Σ PAUSCHALE BESONDERE FAHRTEN 0,00 € Keine pauschalisierten Tankbelege — alles ist zugeordnet oder zuordenbar. 🛠 ZUGEORDNET (21) ⛽ M11 Sarah Collins 🛠 VT2609-B03 Karlsruhe 🛠 MANUELL ZUGEORDNET 500,00 € 🛠 VT2609-B03 Karlsruhe · M11 Sarah Collins · 06.10.26 🧾 Beleg: 500,00 € 📎 Beleg-Foto ▾ ✎ Zuordnung ändern ✕ Zuordnung aufheben ⛽ M15 Burak Şahin 🛠 VT2609-B06 "
+        },
+        "onglet_bericht": {
+          "ok": true,
+          "texte": "⛽ Leitstand (Anfragen & Belege) 📊 Auswertung (Wochen-Tabelle) ⛽ Anfragen5 🧾 Belege & Konten 🛠 Zuordnung ↩ Rückzahlungen Σ Bericht Σ BERICHT — BAUSTELLEN vs BESONDERHEITEN Tag Woche Monat Jahr 6865,00 € 🛠 BAUSTELLEN (MIT SCHICHT) 26 ANFRAGEN · VORSCHLAG 370,48 € 0,00 € ⭐ BESONDERHEITEN 0 ANFRAGEN · VORSCHLAG 0,00 € 6865,00 € Σ FREIGEGEBEN GESAMT 5 NOCH OHNE FREIGABE ZEITRAUM 🛠 BAUSTELLEN ⭐ BESONDERHEITEN Σ FREIGEGEBEN N VORSCHLAG FREIGEGEBEN N VORSCHLAG FREIGEGEBEN ▸ KW 41/2026 2 48,10 € 500"
+        },
+        "onglet_rckzahlungen": {
+          "ok": true,
+          "texte": "⛽ Leitstand (Anfragen & Belege) 📊 Auswertung (Wochen-Tabelle) ⛽ Anfragen5 🧾 Belege & Konten 🛠 Zuordnung ↩ Rückzahlungen Σ Bericht 🔎 ERKANNTE FÄLLE — GELD MUSS ZURÜCK (0) Automatisch aus dem Einsatzplan erkannt: Kraftstoff wurde ausgezahlt, aber die Schicht ist storniert / Ausfall, oder der Mitarbeiter ist nicht (mehr) eingeplant. ✓ Kein offener Fall — alles sauber. 🧾 BELEGDIFFERENZEN — AUF DEM KRAFTSTOFF-KONTO (3) Beleg niedriger als der ausgezahlte Betrag: die Differenz steht bereits als S"
+        },
+        "onglet_anfragen": {
+          "ok": true,
+          "texte": "⛽ Leitstand (Anfragen & Belege) 📊 Auswertung (Wochen-Tabelle) ⛽ Anfragen5 🧾 Belege & Konten 🛠 Zuordnung ↩ Rückzahlungen Σ Bericht ⛽ ANFRAGEN — FREIGABE (5 offen) 5015,00 € bisher diesen Monat 13677,27 € hochgerechnet auf den Monat 2685,00 € mit Fahrgemeinschaft vermeidbar vt2609-fz-08 teuerstes Fahrzeug · 1530,00 € Hochrechnung aus dem bisherigen Verlauf des Monats — eine Schätzung, keine Rechnung. M05 Lukas Brandt EINGEREICHT 25.09.2026 06:00 🛠 Schicht: VT2609-B07 Kaiserslautern · Freitag 2"
+        },
+        "welt_freigegeben": 8690,
+        "oracle_kraftstoff": 8400,
+        "belege_gelesen": {
+          "n": 21,
+          "summe": 6600
+        },
+        "rueckzahlungen": {
+          "welt": [
+            [
+              "m09",
+              100
+            ],
+            [
+              "m13",
+              50
+            ],
+            [
+              "m02",
+              30
+            ]
+          ],
+          "texte": "⛽ Leitstand (Anfragen & Belege) 📊 Auswertung (Wochen-Tabelle) ⛽ Anfragen5 🧾 Belege & Konten 🛠 Zuordnung ↩ Rückzahlungen Σ Bericht 🔎 ERKANNTE FÄLLE — GELD MUSS ZURÜCK (0) Automatisch aus dem Einsatzplan erkannt: Kraftstoff wurde ausgezahlt, aber die Schicht ist storniert / Ausfall, oder der Mitarbeiter ist nicht (mehr) eingeplant. ✓ Kein offener Fall — alles sauber. 🧾 BELEGDIFFERENZEN — AUF DEM KRAFTSTOFF-KONTO (3) Beleg niedriger als der ausgezahlte Betrag: die Differenz steht bereits als Schuld auf dem Kraftstoff-Konto des Mitarbeiters. Sie wird hier nur ANGEZEIGT — abgerechnet wird sie "
+        },
+        "mitarbeiter_impliques": [
+          "m03",
+          "m05",
+          "m01",
+          "m09",
+          "m06",
+          "m10",
+          "m11",
+          "m08",
+          "m13",
+          "m12",
+          "m02",
+          "m14",
+          "m07",
+          "m15",
+          "m04"
+        ],
+        "betraege_distincts": [
+          300,
+          250,
+          350,
+          400,
+          335,
+          500,
+          200,
+          230,
+          225
+        ],
+        "betraege_vus": [
+          300,
+          250,
+          350,
+          400,
+          335,
+          500,
+          200,
+          230
+        ]
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    },
+    {
+      "nom": "vt2609-lohn-monat-oracle",
+      "origine": "VT2609 · orakel.json (bruttoJeMitarbeiter, abzuege, auszahlung) — cahier §2/§3 module Lohn",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Lohn (automatisch) atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "la barre des mois s'ouvre sur September 2026"
+        },
+        {
+          "ok": true,
+          "phrase": "M01 Jonas Weber · 2026-09 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "M01 Jonas Weber · 2026-09 : Brutto = 3743,52 € (oracle) — lu 3743,52 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M01 Jonas Weber · 2026-09 : Auszahlung = 3743,52 € (oracle) — lu 3743,52 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M02 Emre Kaya · 2026-09 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "M02 Emre Kaya · 2026-09 : Brutto = 3300,20 € (oracle) — lu 3300,20 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M02 Emre Kaya · 2026-09 : Auszahlung = 3300,20 € (oracle) — lu 3300,20 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M03 Camille Perrin · 2026-09 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "M03 Camille Perrin · 2026-09 : Brutto = 3460,72 € (oracle) — lu 3460,72 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M03 Camille Perrin · 2026-09 : Auszahlung = 3410,72 € (oracle) — lu 3410,72 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M03 Camille Perrin · 2026-09 : Abzüge = 50,00 € (oracle) — lu −50,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M04 Oliver Grant · 2026-09 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "M04 Oliver Grant · 2026-09 : Brutto = 4104,30 € (oracle) — lu 4104,30 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M04 Oliver Grant · 2026-09 : Auszahlung = 4104,30 € (oracle) — lu 4104,30 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M05 Lukas Brandt · 2026-09 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "M05 Lukas Brandt · 2026-09 : Brutto = 3581,70 € (oracle) — lu 3581,70 €"
+        },
+        {
+          "ok": false,
+          "phrase": "M05 Lukas Brandt · 2026-09 : Auszahlung = 3556,70 € (oracle) — lu 3581,70 €"
+        },
+        {
+          "ok": false,
+          "phrase": "M05 Lukas Brandt · 2026-09 : Abzüge = 25,00 € (oracle) — lu –"
+        },
+        {
+          "ok": true,
+          "phrase": "M06 Andrei Popescu · 2026-09 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "M06 Andrei Popescu · 2026-09 : Brutto = 3202,24 € (oracle) — lu 3202,24 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M06 Andrei Popescu · 2026-09 : Auszahlung = 3202,24 € (oracle) — lu 3202,24 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M07 Kamil Nowak · 2026-09 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "M07 Kamil Nowak · 2026-09 : Brutto = 3895,10 € (oracle) — lu 3895,10 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M07 Kamil Nowak · 2026-09 : Auszahlung = 3895,10 € (oracle) — lu 3895,10 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M08 Léa Martin · 2026-09 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "M08 Léa Martin · 2026-09 : Brutto = 3367,00 € (oracle) — lu 3367,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M08 Léa Martin · 2026-09 : Auszahlung = 3367,00 € (oracle) — lu 3367,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M09 Mehmet Yıldız · 2026-09 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "M09 Mehmet Yıldız · 2026-09 : Brutto = 3322,70 € (oracle) — lu 3322,70 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M09 Mehmet Yıldız · 2026-09 : Auszahlung = 3322,70 € (oracle) — lu 3322,70 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M10 Tobias Reim · 2026-09 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "M10 Tobias Reim · 2026-09 : Brutto = 3251,52 € (oracle) — lu 3251,52 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M10 Tobias Reim · 2026-09 : Auszahlung = 3251,52 € (oracle) — lu 3251,52 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M11 Sarah Collins · 2026-09 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "M11 Sarah Collins · 2026-09 : Brutto = 3863,60 € (oracle) — lu 3863,60 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M11 Sarah Collins · 2026-09 : Auszahlung = 3828,60 € (oracle) — lu 3828,60 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M11 Sarah Collins · 2026-09 : Abzüge = 35,00 € (oracle) — lu −35,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M12 Ioana Dumitru · 2026-09 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "M12 Ioana Dumitru · 2026-09 : Brutto = 2784,68 € (oracle) — lu 2784,68 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M12 Ioana Dumitru · 2026-09 : Auszahlung = 2784,68 € (oracle) — lu 2784,68 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M13 Piotr Zieliński · 2026-09 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "M13 Piotr Zieliński · 2026-09 : Brutto = 3118,80 € (oracle) — lu 3118,80 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M13 Piotr Zieliński · 2026-09 : Auszahlung = 3118,80 € (oracle) — lu 3118,80 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M14 Stefan Huber · 2026-09 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "M14 Stefan Huber · 2026-09 : Brutto = 4390,70 € (oracle) — lu 4390,70 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M14 Stefan Huber · 2026-09 : Auszahlung = 4390,70 € (oracle) — lu 4390,70 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M15 Burak Şahin · 2026-09 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "M15 Burak Şahin · 2026-09 : Brutto = 2961,96 € (oracle) — lu 2961,96 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M15 Burak Şahin · 2026-09 : Auszahlung = 2961,96 € (oracle) — lu 2961,96 €"
+        },
+        {
+          "ok": true,
+          "phrase": "la barre des mois s'ouvre sur Oktober 2026"
+        },
+        {
+          "ok": true,
+          "phrase": "M01 Jonas Weber · 2026-10 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "M01 Jonas Weber · 2026-10 : Brutto = 3937,28 € (oracle) — lu 3937,28 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M01 Jonas Weber · 2026-10 : Auszahlung = 3637,28 € (oracle) — lu 3637,28 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M01 Jonas Weber · 2026-10 : Abzüge = 300,00 € (oracle) — lu −300,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M02 Emre Kaya · 2026-10 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "M02 Emre Kaya · 2026-10 : Brutto = 4023,00 € (oracle) — lu 4023,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M02 Emre Kaya · 2026-10 : Auszahlung = 4023,00 € (oracle) — lu 4023,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M03 Camille Perrin · 2026-10 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "M03 Camille Perrin · 2026-10 : Brutto = 3733,68 € (oracle) — lu 3733,68 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M03 Camille Perrin · 2026-10 : Auszahlung = 3733,68 € (oracle) — lu 3733,68 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M04 Oliver Grant · 2026-10 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "M04 Oliver Grant · 2026-10 : Brutto = 3534,10 € (oracle) — lu 3534,10 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M04 Oliver Grant · 2026-10 : Auszahlung = 3334,10 € (oracle) — lu 3334,10 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M04 Oliver Grant · 2026-10 : Abzüge = 200,00 € (oracle) — lu −200,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M05 Lukas Brandt · 2026-10 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "M05 Lukas Brandt · 2026-10 : Brutto = 3541,50 € (oracle) — lu 3541,50 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M05 Lukas Brandt · 2026-10 : Auszahlung = 3541,50 € (oracle) — lu 3541,50 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M06 Andrei Popescu · 2026-10 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "M06 Andrei Popescu · 2026-10 : Brutto = 3763,36 € (oracle) — lu 3763,36 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M06 Andrei Popescu · 2026-10 : Auszahlung = 3763,36 € (oracle) — lu 3763,36 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M07 Kamil Nowak · 2026-10 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "M07 Kamil Nowak · 2026-10 : Brutto = 4143,30 € (oracle) — lu 4143,30 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M07 Kamil Nowak · 2026-10 : Auszahlung = 3893,30 € (oracle) — lu 3893,30 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M07 Kamil Nowak · 2026-10 : Abzüge = 250,00 € (oracle) — lu −250,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M08 Léa Martin · 2026-10 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "M08 Léa Martin · 2026-10 : Brutto = 3827,40 € (oracle) — lu 3827,40 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M08 Léa Martin · 2026-10 : Auszahlung = 3827,40 € (oracle) — lu 3827,40 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M09 Mehmet Yıldız · 2026-10 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "M09 Mehmet Yıldız · 2026-10 : Brutto = 3542,90 € (oracle) — lu 3542,90 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M09 Mehmet Yıldız · 2026-10 : Auszahlung = 3542,90 € (oracle) — lu 3542,90 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M10 Tobias Reim · 2026-10 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "M10 Tobias Reim · 2026-10 : Brutto = 3958,08 € (oracle) — lu 3958,08 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M10 Tobias Reim · 2026-10 : Auszahlung = 3958,08 € (oracle) — lu 3958,08 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M11 Sarah Collins · 2026-10 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "M11 Sarah Collins · 2026-10 : Brutto = 4103,60 € (oracle) — lu 4103,60 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M11 Sarah Collins · 2026-10 : Auszahlung = 4103,60 € (oracle) — lu 4103,60 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M12 Ioana Dumitru · 2026-10 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "M12 Ioana Dumitru · 2026-10 : Brutto = 3806,52 € (oracle) — lu 3806,52 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M12 Ioana Dumitru · 2026-10 : Auszahlung = 3656,52 € (oracle) — lu 3656,52 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M12 Ioana Dumitru · 2026-10 : Abzüge = 150,00 € (oracle) — lu −150,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M13 Piotr Zieliński · 2026-10 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "M13 Piotr Zieliński · 2026-10 : Brutto = 3460,40 € (oracle) — lu 3460,40 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M13 Piotr Zieliński · 2026-10 : Auszahlung = 3460,40 € (oracle) — lu 3460,40 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M14 Stefan Huber · 2026-10 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "M14 Stefan Huber · 2026-10 : Brutto = 4249,30 € (oracle) — lu 4249,30 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M14 Stefan Huber · 2026-10 : Auszahlung = 3849,30 € (oracle) — lu 3849,30 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M14 Stefan Huber · 2026-10 : Abzüge = 400,00 € (oracle) — lu −400,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M15 Burak Şahin · 2026-10 : la ligne du Lohn-Monat porte ses colonnes (lu 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "M15 Burak Şahin · 2026-10 : Brutto = 2374,84 € (oracle) — lu 2374,84 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M15 Burak Şahin · 2026-10 : Auszahlung = 2374,84 € (oracle) — lu 2374,84 €"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_verwaltung_lohn_automatisch_": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 61
+        },
+        "monat_2026-09": {
+          "trouve": true,
+          "mois": "September 2026",
+          "zeilen": 15,
+          "visites": [
+            "September 2026"
+          ],
+          "bloque": false,
+          "budget_depasse": false,
+          "fehler": null,
+          "dauer_ms": 2
+        },
+        "ligne_2026-09_m01": [
+          "M01 Jonas Weber🎓 1 UPABW. BEZ. 393,60 €",
+          "6",
+          "60:58",
+          "3066,12 €",
+          "283,80 €",
+          "3743,52 €",
+          "–",
+          "3743,52 €",
+          "🔒 FREIGEGEBEN↩ Freigabe zurücknehmen ▾"
+        ],
+        "ligne_2026-09_m02": [
+          "M02 Emre Kaya🤒 1 KRANK🎓 1 UPABW. BEZ. 748,80 €",
+          "5",
+          "47:31",
+          "2280,80 €",
+          "270,60 €",
+          "3300,20 €",
+          "–",
+          "3300,20 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-09_m03": [
+          "M03 Camille Perrin🎓 1 UPABW. BEZ. 364,80 €",
+          "6",
+          "60:22",
+          "2838,52 €",
+          "257,40 €",
+          "3460,72 €",
+          "−50,00 €",
+          "3410,72 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-09_m04": [
+          "M04 Oliver Grant",
+          "7",
+          "71:29",
+          "3807,30 €",
+          "297,00 €",
+          "4104,30 €",
+          "–",
+          "4104,30 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-09_m05": [
+          "M05 Lukas Brandt🤒 1 KRANKABW. BEZ. 374,40 €",
+          "6",
+          "60:46",
+          "2936,70 €",
+          "270,60 €",
+          "3581,70 €",
+          "–",
+          "3581,70 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-09_m06": [
+          "M06 Andrei Popescu🤒 1 KRANK🎓 1 UPABW. BEZ. 710,40 €",
+          "5",
+          "49:29",
+          "2241,04 €",
+          "250,80 €",
+          "3202,24 €",
+          "–",
+          "3202,24 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-09_m07": [
+          "M07 Kamil Nowak🤒 1 KRANKABW. BEZ. 412,80 €",
+          "6",
+          "60:20",
+          "3185,30 €",
+          "297,00 €",
+          "3895,10 €",
+          "–",
+          "3895,10 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-09_m08": [
+          "M08 Léa Martin🤒 1 KRANKABW. BEZ. 364,80 €",
+          "6",
+          "58:17",
+          "2744,80 €",
+          "257,40 €",
+          "3367,00 €",
+          "–",
+          "3367,00 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-09_m09": [
+          "M09 Mehmet Yıldız🤒 1 KRANKABW. BEZ. 355,20 €",
+          "6",
+          "57:10",
+          "2631,20 €",
+          "336,30 €",
+          "3322,70 €",
+          "–",
+          "3322,70 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-09_m10": [
+          "M10 Tobias Reim🤒 1 KRANKABW. BEZ. 403,20 €",
+          "6",
+          "49:42",
+          "2564,52 €",
+          "283,80 €",
+          "3251,52 €",
+          "–",
+          "3251,52 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-09_m11": [
+          "M11 Sarah Collins🤒 1 KRANK🎓 1 UPABW. BEZ. 844,80 €",
+          "6",
+          "49:40",
+          "2715,20 €",
+          "303,60 €",
+          "3863,60 €",
+          "−35,00 €",
+          "3828,60 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-09_m12": [
+          "M12 Ioana Dumitru🤒 1 KRANK🎓 1 UPABW. BEZ. 345,60 €",
+          "5",
+          "49:32",
+          "2188,28 €",
+          "250,80 €",
+          "2784,68 €",
+          "–",
+          "2784,68 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-09_m13": [
+          "M13 Piotr Zieliński🎓 1 UPABW. BEZ. 326,40 €",
+          "6",
+          "60:40",
+          "2561,40 €",
+          "231,00 €",
+          "3118,80 €",
+          "–",
+          "3118,80 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-09_m14": [
+          "M14 Stefan Huber🤒 1 KRANK🎓 1 UPABW. BEZ. 960,00 €",
+          "5",
+          "50:15",
+          "3087,50 €",
+          "343,20 €",
+          "4390,70 €",
+          "–",
+          "4390,70 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-09_m15": [
+          "M15 Burak Şahin🤒 1 KRANK🏖 1 URLAUB🎓 1 UPABW. BEZ. 1036,80 €",
+          "4",
+          "38:18",
+          "1680,96 €",
+          "244,20 €",
+          "2961,96 €",
+          "–",
+          "2961,96 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "monat_2026-10": {
+          "trouve": true,
+          "mois": "Oktober 2026",
+          "zeilen": 15,
+          "visites": [
+            "September 2026",
+            "Oktober 2026"
+          ],
+          "bloque": false,
+          "budget_depasse": false,
+          "fehler": null,
+          "dauer_ms": 742
+        },
+        "ligne_2026-10_m01": [
+          "M01 Jonas Weber🤒 1 KRANK🏖 1 URLAUBABW. BEZ. 787,20 €",
+          "5",
+          "43:14",
+          "2173,28 €",
+          "976,80 €",
+          "3937,28 €",
+          "−300,00 €",
+          "3637,28 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-10_m02": [
+          "M02 Emre Kaya🏖 1 URLAUBABW. BEZ. 374,40 €",
+          "6",
+          "56:40",
+          "2718,00 €",
+          "930,60 €",
+          "4023,00 €",
+          "–",
+          "4023,00 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-10_m03": [
+          "M03 Camille Perrin🤒 1 KRANK🏖 1 URLAUBABW. BEZ. 729,60 €",
+          "5",
+          "43:31",
+          "2027,58 €",
+          "976,50 €",
+          "3733,68 €",
+          "–",
+          "3733,68 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-10_m04": [
+          "M04 Oliver Grant🤒 1 KRANK🏖 1 URLAUB🎓 1 UPABW. BEZ. 1238,40 €",
+          "4",
+          "27:10",
+          "1447,60 €",
+          "848,10 €",
+          "3534,10 €",
+          "−200,00 €",
+          "3334,10 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-10_m05": [
+          "M05 Lukas Brandt🏖 1 URLAUB🎓 1 UPABW. BEZ. 748,80 €",
+          "5",
+          "38:10",
+          "1845,60 €",
+          "947,10 €",
+          "3541,50 €",
+          "–",
+          "3541,50 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-10_m06": [
+          "M06 Andrei Popescu🏖 1 URLAUBABW. BEZ. 355,20 €",
+          "6",
+          "55:54",
+          "2530,36 €",
+          "877,80 €",
+          "3763,36 €",
+          "–",
+          "3763,36 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-10_m07": [
+          "M07 Kamil Nowak🏖 1 URLAUB🎓 1 UPABW. BEZ. 825,60 €",
+          "5",
+          "43:00",
+          "2278,20 €",
+          "1039,50 €",
+          "4143,30 €",
+          "−250,00 €",
+          "3893,30 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-10_m08": [
+          "M08 Léa Martin🏖 1 URLAUB🎓 1 UPABW. BEZ. 729,60 €",
+          "5",
+          "46:10",
+          "2180,40 €",
+          "917,40 €",
+          "3827,40 €",
+          "–",
+          "3827,40 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-10_m09": [
+          "M09 Mehmet Yıldız🏖 1 URLAUB🎓 1 UPABW. BEZ. 710,40 €",
+          "5",
+          "43:05",
+          "1960,20 €",
+          "872,30 €",
+          "3542,90 €",
+          "–",
+          "3542,90 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-10_m10": [
+          "M10 Tobias Reim🏖 1 URLAUB🎓 1 UPABW. BEZ. 806,40 €",
+          "5",
+          "42:22",
+          "2168,28 €",
+          "983,40 €",
+          "3958,08 €",
+          "–",
+          "3958,08 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-10_m11": [
+          "M11 Sarah Collins🏖 1 URLAUBABW. BEZ. 422,40 €",
+          "6",
+          "47:46",
+          "2618,60 €",
+          "1062,60 €",
+          "4103,60 €",
+          "–",
+          "4103,60 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-10_m12": [
+          "M12 Ioana Dumitru🏖 1 URLAUBABW. BEZ. 345,60 €",
+          "6",
+          "59:11",
+          "2605,12 €",
+          "855,80 €",
+          "3806,52 €",
+          "−150,00 €",
+          "3656,52 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-10_m13": [
+          "M13 Piotr Zieliński🤒 1 KRANK🏖 1 URLAUBABW. BEZ. 652,80 €",
+          "5",
+          "47:17",
+          "1999,10 €",
+          "808,50 €",
+          "3460,40 €",
+          "–",
+          "3460,40 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-10_m14": [
+          "M14 Stefan Huber🏖 1 URLAUBABW. BEZ. 480,00 €",
+          "5",
+          "41:22",
+          "2497,40 €",
+          "1271,90 €",
+          "4249,30 €",
+          "−400,00 €",
+          "3849,30 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "ligne_2026-10_m15": [
+          "M15 Burak Şahin",
+          "4",
+          "34:41",
+          "1526,74 €",
+          "848,10 €",
+          "2374,84 €",
+          "–",
+          "2374,84 €",
+          "💶 Lohn freigeben ▾"
+        ]
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    },
+    {
+      "nom": "vt2609-material-oracle",
+      "origine": "VT2609 · datensatz.json material (artikel, ausgaben avec rueckgabe/schaden/verlust) — cahier chaîne Material",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Material atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "l'onglet « Bestand & Radar » s'ouvre"
+        },
+        {
+          "ok": true,
+          "phrase": "article « VT2609 ATWS-Set » à l'écran"
+        },
+        {
+          "ok": true,
+          "phrase": "« VT2609 ATWS-Set » porte son prix 850,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "article « VT2609 Absperrmaterial » à l'écran"
+        },
+        {
+          "ok": true,
+          "phrase": "« VT2609 Absperrmaterial » porte son prix 100,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "article « VT2609 Signalmittel » à l'écran"
+        },
+        {
+          "ok": true,
+          "phrase": "« VT2609 Signalmittel » porte son prix 80,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "article « VT2609 Werkzeugkoffer » à l'écran"
+        },
+        {
+          "ok": true,
+          "phrase": "« VT2609 Werkzeugkoffer » porte son prix 800,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "article « VT2609 BE-Set » à l'écran"
+        },
+        {
+          "ok": true,
+          "phrase": "« VT2609 BE-Set » porte son prix 700,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "article « VT2609 Funkgerät » à l'écran"
+        },
+        {
+          "ok": true,
+          "phrase": "« VT2609 Funkgerät » porte son prix 150,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "article « VT2609 Verbrauchsmaterial » à l'écran"
+        },
+        {
+          "ok": true,
+          "phrase": "« VT2609 Verbrauchsmaterial » porte son prix 50,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "article « VT2609 Warnmittel » à l'écran"
+        },
+        {
+          "ok": true,
+          "phrase": "« VT2609 Warnmittel » porte son prix 60,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "la ligne de « VT2609 ATWS-Set » se lit dans le tableau du stock"
+        },
+        {
+          "ok": true,
+          "phrase": "« VT2609 ATWS-Set » porte un stock lisible (attendu 3 disponibles, 4 posées ; lu [4,1,3,1,850])"
+        },
+        {
+          "ok": true,
+          "phrase": "la ligne de « VT2609 Absperrmaterial » se lit dans le tableau du stock"
+        },
+        {
+          "ok": true,
+          "phrase": "« VT2609 Absperrmaterial » porte un stock lisible (attendu 24 disponibles, 30 posées ; lu [2609,30,6,24,5,100])"
+        },
+        {
+          "ok": true,
+          "phrase": "la ligne de « VT2609 Signalmittel » se lit dans le tableau du stock"
+        },
+        {
+          "ok": true,
+          "phrase": "« VT2609 Signalmittel » porte un stock lisible (attendu 30 disponibles, 40 posées ; lu [2609,40,10,30,5,80])"
+        },
+        {
+          "ok": true,
+          "phrase": "la ligne de « VT2609 Werkzeugkoffer » se lit dans le tableau du stock"
+        },
+        {
+          "ok": true,
+          "phrase": "« VT2609 Werkzeugkoffer » porte un stock lisible (attendu 5 disponibles, 6 posées ; lu [2609,5,5,1,800])"
+        },
+        {
+          "ok": true,
+          "phrase": "la ligne de « VT2609 BE-Set » se lit dans le tableau du stock"
+        },
+        {
+          "ok": true,
+          "phrase": "« VT2609 BE-Set » porte un stock lisible (attendu 2 disponibles, 3 posées ; lu [3,1,2,1,700])"
+        },
+        {
+          "ok": true,
+          "phrase": "la ligne de « VT2609 Funkgerät » se lit dans le tableau du stock"
+        },
+        {
+          "ok": true,
+          "phrase": "« VT2609 Funkgerät » porte un stock lisible (attendu 16 disponibles, 20 posées ; lu [2609,16,16,4,150])"
+        },
+        {
+          "ok": true,
+          "phrase": "la ligne de « VT2609 Verbrauchsmaterial » se lit dans le tableau du stock"
+        },
+        {
+          "ok": true,
+          "phrase": "« VT2609 Verbrauchsmaterial » porte un stock lisible (attendu 40 disponibles, 60 posées ; lu [2609,60,20,40,10,50])"
+        },
+        {
+          "ok": true,
+          "phrase": "la ligne de « VT2609 Warnmittel » se lit dans le tableau du stock"
+        },
+        {
+          "ok": true,
+          "phrase": "« VT2609 Warnmittel » porte un stock lisible (attendu 20 disponibles, 30 posées ; lu [2609,30,10,20,5,60])"
+        },
+        {
+          "ok": true,
+          "phrase": "au moins la moitié des chantiers qui ont encore du matériel dehors (7) se lisent — vus : VT2609-B01 Frankfurt, VT2609-B02 Mannheim, VT2609-B03 Karlsruhe, VT2609-B04 Saarbrücken, VT2609-B05 Darmstadt, VT2609-B06 Nürnberg, VT2609-B07 Kaiserslautern"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_planung_material": {
+          "wo": "gruppe",
+          "imGruppe": 10,
+          "imMenu": 61
+        },
+        "texte_material": "Woche (bearbeiten) Verlauf Bestand & Radar 📷 QR-Verfolgung 📉 Lage & Analyse ARTIKEL IM LAGER 31 AKTUELL DRAUSSEN 46 UNTER MINDEST 0 LAGERWERT 22900,00 € 📦 INVENTAR — LAGERBESTAND (31) Alle Artikel des Lagers mit Bestand. Verfügbar = Gesamtbestand − aktuell auf Baustellen/bei Mitarbeitern − als defekt zurückgegeben (aus dem Verlauf, in Echtzeit). Defektes bleibt im Lager, zählt aber nicht als einsatzbereit. Fällt „Verfügbar“ unter den Mindestbestand, schlägt der Nachbestell-Radar an. + Artikel Alle 🏗 Baustellen-Lager 🏢 Büro & Firmen-Inventar ARTIKEL KATEGORIE GRUPPE GESAMT DRAUSSEN DEFEKT VERFÜGBAR MINDEST WERT € STANDORT 🏢 Aktenschrank Büromöbel & Ausstattung Möbel 0 Stück – – 0 0 – Büro ✎ 🗑 ATWS SE ATWS / Warnsysteme ATWS 0 Stück – – 0 0 – Lager ✎ 🗑 ATWS SE TD ATWS / Warnsysteme ATWS 0 Stück – – 0 0 – Lager ✎ 🗑 ATWS Zollner ATWS / Warnsysteme ATWS 0 Stück – – 0 0 – Lager ✎ 🗑 ATWS Zollner TD ATWS / Warnsysteme ATWS 0 Stück – – 0 0 – Lager ✎ 🗑 🏢 Besprechungstisch Büromöbel & Ausstattung Möbel 0 Stück – – 0 0 – Büro ✎ 🗑 Box Sonstiges Boxen 0 Stück – – 0 0 – Lager ✎ 🗑 🏢 Bürostuhl Büromöbel & Ausstattung Möbel 0 Stück – – 0 0 – Büro ✎ 🗑 🏢 Computer / Laptop IT & Technik",
+        "tabelle_kopf": [
+          "ARTIKEL",
+          "KATEGORIE",
+          "GRUPPE",
+          "GESAMT",
+          "DRAUSSEN",
+          "DEFEKT",
+          "VERFÜGBAR",
+          "MINDEST",
+          "WERT €",
+          "STANDORT",
+          ""
+        ],
+        "zeile_vt2609-art-atws": [
+          "VT2609 ATWS-Set",
+          "Sonstiges",
+          "Sonstiges",
+          "4 Set",
+          "–",
+          "1",
+          "3",
+          "1",
+          "850,00 €",
+          "–",
+          "✎ 🗑"
+        ],
+        "zahlen_vt2609-art-atws": {
+          "zahlen": [
+            4,
+            1,
+            3,
+            1,
+            850
+          ],
+          "candidats": [
+            3,
+            4,
+            1
+          ]
+        },
+        "zeile_vt2609-art-absperr": [
+          "VT2609 Absperrmaterial",
+          "Absperrung",
+          "Absperrung",
+          "30 Paket",
+          "6",
+          "–",
+          "24",
+          "5",
+          "100,00 €",
+          "–",
+          "✎ 🗑"
+        ],
+        "zahlen_vt2609-art-absperr": {
+          "zahlen": [
+            2609,
+            30,
+            6,
+            24,
+            5,
+            100
+          ],
+          "candidats": [
+            24,
+            30,
+            8
+          ]
+        },
+        "zeile_vt2609-art-signal": [
+          "VT2609 Signalmittel",
+          "Sonstiges",
+          "Sonstiges",
+          "40 Satz",
+          "10",
+          "–",
+          "30",
+          "5",
+          "80,00 €",
+          "–",
+          "✎ 🗑"
+        ],
+        "zahlen_vt2609-art-signal": {
+          "zahlen": [
+            2609,
+            40,
+            10,
+            30,
+            5,
+            80
+          ],
+          "candidats": [
+            30,
+            40,
+            12
+          ]
+        },
+        "zeile_vt2609-art-koffer": [
+          "VT2609 Werkzeugkoffer",
+          "Werkzeug & Geräte",
+          "Werkzeug",
+          "5 Stück",
+          "–",
+          "–",
+          "5",
+          "1",
+          "800,00 €",
+          "–",
+          "✎ 🗑"
+        ],
+        "zahlen_vt2609-art-koffer": {
+          "zahlen": [
+            2609,
+            5,
+            5,
+            1,
+            800
+          ],
+          "candidats": [
+            5,
+            6,
+            2
+          ]
+        },
+        "zeile_vt2609-art-be": [
+          "VT2609 BE-Set",
+          "Sonstiges",
+          "Sonstiges",
+          "3 Set",
+          "–",
+          "1",
+          "2",
+          "1",
+          "700,00 €",
+          "–",
+          "✎ 🗑"
+        ],
+        "zahlen_vt2609-art-be": {
+          "zahlen": [
+            3,
+            1,
+            2,
+            1,
+            700
+          ],
+          "candidats": [
+            2,
+            3,
+            1
+          ]
+        },
+        "zeile_vt2609-art-funk": [
+          "VT2609 Funkgerät",
+          "Sonstiges",
+          "Sonstiges",
+          "16 Stück",
+          "–",
+          "–",
+          "16",
+          "4",
+          "150,00 €",
+          "–",
+          "✎ 🗑"
+        ],
+        "zahlen_vt2609-art-funk": {
+          "zahlen": [
+            2609,
+            16,
+            16,
+            4,
+            150
+          ],
+          "candidats": [
+            16,
+            20,
+            8
+          ]
+        },
+        "zeile_vt2609-art-verbrauch": [
+          "VT2609 Verbrauchsmaterial",
+          "Verbrauchsmaterial",
+          "Verbrauch",
+          "60 Karton",
+          "20",
+          "–",
+          "40",
+          "10",
+          "50,00 €",
+          "–",
+          "✎ 🗑"
+        ],
+        "zahlen_vt2609-art-verbrauch": {
+          "zahlen": [
+            2609,
+            60,
+            20,
+            40,
+            10,
+            50
+          ],
+          "candidats": [
+            40,
+            60,
+            20
+          ]
+        },
+        "zeile_vt2609-art-warn": [
+          "VT2609 Warnmittel",
+          "Sonstiges",
+          "Sonstiges",
+          "30 Satz",
+          "10",
+          "–",
+          "20",
+          "5",
+          "60,00 €",
+          "–",
+          "✎ 🗑"
+        ],
+        "zahlen_vt2609-art-warn": {
+          "zahlen": [
+            2609,
+            30,
+            10,
+            20,
+            5,
+            60
+          ],
+          "candidats": [
+            20,
+            30,
+            12
+          ]
+        },
+        "baustellen_dehors_attendues": [
+          "B01",
+          "B02",
+          "B03",
+          "B04",
+          "B05",
+          "B06",
+          "B07"
+        ],
+        "navi_wahl_planung_material_qr": {
+          "wo": "gruppe",
+          "imGruppe": 10,
+          "imMenu": 61
+        },
+        "nav_verfolgung": {
+          "ok": true,
+          "aktiv": "Material-QR",
+          "gewollt": "Material-QR"
+        },
+        "baustellen_dehors_vues": [
+          "VT2609-B01 Frankfurt",
+          "VT2609-B02 Mannheim",
+          "VT2609-B03 Karlsruhe",
+          "VT2609-B04 Saarbrücken",
+          "VT2609-B05 Darmstadt",
+          "VT2609-B06 Nürnberg",
+          "VT2609-B07 Kaiserslautern"
+        ]
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    },
+    {
+      "nom": "vt2609-nachweis-oracle",
+      "origine": "VT2609 · orakel.json nachweis.stdUndZulagen (30 documents, delta Nachweis ↔ Lohn = 0,00)",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Lohn (automatisch) atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "l'onglet Nachweis (Stundenzettel) s'ouvre"
+        },
+        {
+          "ok": true,
+          "phrase": "M01 Jonas Weber · 2026-09 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M01 Jonas Weber · 2026-09 : Lohnkosten-Gesamt = 3743,52 € (oracle) — lu 3743,52 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M01 Jonas Weber · 2026-10 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M01 Jonas Weber · 2026-10 : Lohnkosten-Gesamt = 3937,28 € (oracle) — lu 3937,28 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M02 Emre Kaya · 2026-09 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M02 Emre Kaya · 2026-09 : Lohnkosten-Gesamt = 3300,20 € (oracle) — lu 3300,20 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M02 Emre Kaya · 2026-10 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M02 Emre Kaya · 2026-10 : Lohnkosten-Gesamt = 4023,00 € (oracle) — lu 4023,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M03 Camille Perrin · 2026-09 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M03 Camille Perrin · 2026-09 : Lohnkosten-Gesamt = 3460,72 € (oracle) — lu 3460,72 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M03 Camille Perrin · 2026-10 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M03 Camille Perrin · 2026-10 : Lohnkosten-Gesamt = 3733,68 € (oracle) — lu 3733,68 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M04 Oliver Grant · 2026-09 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M04 Oliver Grant · 2026-09 : Lohnkosten-Gesamt = 4104,30 € (oracle) — lu 4104,30 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M04 Oliver Grant · 2026-10 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M04 Oliver Grant · 2026-10 : Lohnkosten-Gesamt = 3534,10 € (oracle) — lu 3534,10 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M05 Lukas Brandt · 2026-09 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M05 Lukas Brandt · 2026-09 : Lohnkosten-Gesamt = 3581,70 € (oracle) — lu 3581,70 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M05 Lukas Brandt · 2026-10 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M05 Lukas Brandt · 2026-10 : Lohnkosten-Gesamt = 3541,50 € (oracle) — lu 3541,50 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M06 Andrei Popescu · 2026-09 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M06 Andrei Popescu · 2026-09 : Lohnkosten-Gesamt = 3202,24 € (oracle) — lu 3202,24 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M06 Andrei Popescu · 2026-10 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M06 Andrei Popescu · 2026-10 : Lohnkosten-Gesamt = 3763,36 € (oracle) — lu 3763,36 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M07 Kamil Nowak · 2026-09 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M07 Kamil Nowak · 2026-09 : Lohnkosten-Gesamt = 3895,10 € (oracle) — lu 3895,10 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M07 Kamil Nowak · 2026-10 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M07 Kamil Nowak · 2026-10 : Lohnkosten-Gesamt = 4143,30 € (oracle) — lu 4143,30 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M08 Léa Martin · 2026-09 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M08 Léa Martin · 2026-09 : Lohnkosten-Gesamt = 3367,00 € (oracle) — lu 3367,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M08 Léa Martin · 2026-10 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M08 Léa Martin · 2026-10 : Lohnkosten-Gesamt = 3827,40 € (oracle) — lu 3827,40 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M09 Mehmet Yıldız · 2026-09 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M09 Mehmet Yıldız · 2026-09 : Lohnkosten-Gesamt = 3322,70 € (oracle) — lu 3322,70 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M09 Mehmet Yıldız · 2026-10 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M09 Mehmet Yıldız · 2026-10 : Lohnkosten-Gesamt = 3542,90 € (oracle) — lu 3542,90 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M10 Tobias Reim · 2026-09 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M10 Tobias Reim · 2026-09 : Lohnkosten-Gesamt = 3251,52 € (oracle) — lu 3251,52 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M10 Tobias Reim · 2026-10 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M10 Tobias Reim · 2026-10 : Lohnkosten-Gesamt = 3958,08 € (oracle) — lu 3958,08 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M11 Sarah Collins · 2026-09 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M11 Sarah Collins · 2026-09 : Lohnkosten-Gesamt = 3863,60 € (oracle) — lu 3863,60 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M11 Sarah Collins · 2026-10 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M11 Sarah Collins · 2026-10 : Lohnkosten-Gesamt = 4103,60 € (oracle) — lu 4103,60 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M12 Ioana Dumitru · 2026-09 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M12 Ioana Dumitru · 2026-09 : Lohnkosten-Gesamt = 2784,68 € (oracle) — lu 2784,68 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M12 Ioana Dumitru · 2026-10 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M12 Ioana Dumitru · 2026-10 : Lohnkosten-Gesamt = 3806,52 € (oracle) — lu 3806,52 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M13 Piotr Zieliński · 2026-09 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M13 Piotr Zieliński · 2026-09 : Lohnkosten-Gesamt = 3118,80 € (oracle) — lu 3118,80 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M13 Piotr Zieliński · 2026-10 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M13 Piotr Zieliński · 2026-10 : Lohnkosten-Gesamt = 3460,40 € (oracle) — lu 3460,40 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M14 Stefan Huber · 2026-09 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M14 Stefan Huber · 2026-09 : Lohnkosten-Gesamt = 4390,70 € (oracle) — lu 4390,70 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M14 Stefan Huber · 2026-10 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M14 Stefan Huber · 2026-10 : Lohnkosten-Gesamt = 4249,30 € (oracle) — lu 4249,30 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M15 Burak Şahin · 2026-09 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M15 Burak Şahin · 2026-09 : Lohnkosten-Gesamt = 2961,96 € (oracle) — lu 2961,96 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M15 Burak Şahin · 2026-10 : le Stundenzettel se pose sur l'homme et le mois"
+        },
+        {
+          "ok": true,
+          "phrase": "M15 Burak Şahin · 2026-10 : Lohnkosten-Gesamt = 2374,84 € (oracle) — lu 2374,84 €"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_verwaltung_lohn_automatisch_": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 61
+        },
+        "wahl_m01_2026-09": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M01 Jonas Weber",
+          "moisPose": "2026-09"
+        },
+        "lohnkosten_m01_2026-09": "3743,52 €",
+        "wahl_m01_2026-10": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M01 Jonas Weber",
+          "moisPose": "2026-10"
+        },
+        "lohnkosten_m01_2026-10": "3937,28 €",
+        "wahl_m02_2026-09": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M02 Emre Kaya",
+          "moisPose": "2026-09"
+        },
+        "lohnkosten_m02_2026-09": "3300,20 €",
+        "wahl_m02_2026-10": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M02 Emre Kaya",
+          "moisPose": "2026-10"
+        },
+        "lohnkosten_m02_2026-10": "4023,00 €",
+        "wahl_m03_2026-09": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M03 Camille Perrin",
+          "moisPose": "2026-09"
+        },
+        "lohnkosten_m03_2026-09": "3460,72 €",
+        "wahl_m03_2026-10": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M03 Camille Perrin",
+          "moisPose": "2026-10"
+        },
+        "lohnkosten_m03_2026-10": "3733,68 €",
+        "wahl_m04_2026-09": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M04 Oliver Grant",
+          "moisPose": "2026-09"
+        },
+        "lohnkosten_m04_2026-09": "4104,30 €",
+        "wahl_m04_2026-10": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M04 Oliver Grant",
+          "moisPose": "2026-10"
+        },
+        "lohnkosten_m04_2026-10": "3534,10 €",
+        "wahl_m05_2026-09": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M05 Lukas Brandt",
+          "moisPose": "2026-09"
+        },
+        "lohnkosten_m05_2026-09": "3581,70 €",
+        "wahl_m05_2026-10": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M05 Lukas Brandt",
+          "moisPose": "2026-10"
+        },
+        "lohnkosten_m05_2026-10": "3541,50 €",
+        "wahl_m06_2026-09": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M06 Andrei Popescu",
+          "moisPose": "2026-09"
+        },
+        "lohnkosten_m06_2026-09": "3202,24 €",
+        "wahl_m06_2026-10": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M06 Andrei Popescu",
+          "moisPose": "2026-10"
+        },
+        "lohnkosten_m06_2026-10": "3763,36 €",
+        "wahl_m07_2026-09": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M07 Kamil Nowak",
+          "moisPose": "2026-09"
+        },
+        "lohnkosten_m07_2026-09": "3895,10 €",
+        "wahl_m07_2026-10": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M07 Kamil Nowak",
+          "moisPose": "2026-10"
+        },
+        "lohnkosten_m07_2026-10": "4143,30 €",
+        "wahl_m08_2026-09": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M08 Léa Martin",
+          "moisPose": "2026-09"
+        },
+        "lohnkosten_m08_2026-09": "3367,00 €",
+        "wahl_m08_2026-10": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M08 Léa Martin",
+          "moisPose": "2026-10"
+        },
+        "lohnkosten_m08_2026-10": "3827,40 €",
+        "wahl_m09_2026-09": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M09 Mehmet Yıldız",
+          "moisPose": "2026-09"
+        },
+        "lohnkosten_m09_2026-09": "3322,70 €",
+        "wahl_m09_2026-10": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M09 Mehmet Yıldız",
+          "moisPose": "2026-10"
+        },
+        "lohnkosten_m09_2026-10": "3542,90 €",
+        "wahl_m10_2026-09": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M10 Tobias Reim",
+          "moisPose": "2026-09"
+        },
+        "lohnkosten_m10_2026-09": "3251,52 €",
+        "wahl_m10_2026-10": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M10 Tobias Reim",
+          "moisPose": "2026-10"
+        },
+        "lohnkosten_m10_2026-10": "3958,08 €",
+        "wahl_m11_2026-09": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M11 Sarah Collins",
+          "moisPose": "2026-09"
+        },
+        "lohnkosten_m11_2026-09": "3863,60 €",
+        "wahl_m11_2026-10": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M11 Sarah Collins",
+          "moisPose": "2026-10"
+        },
+        "lohnkosten_m11_2026-10": "4103,60 €",
+        "wahl_m12_2026-09": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M12 Ioana Dumitru",
+          "moisPose": "2026-09"
+        },
+        "lohnkosten_m12_2026-09": "2784,68 €",
+        "wahl_m12_2026-10": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M12 Ioana Dumitru",
+          "moisPose": "2026-10"
+        },
+        "lohnkosten_m12_2026-10": "3806,52 €",
+        "wahl_m13_2026-09": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M13 Piotr Zieliński",
+          "moisPose": "2026-09"
+        },
+        "lohnkosten_m13_2026-09": "3118,80 €",
+        "wahl_m13_2026-10": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M13 Piotr Zieliński",
+          "moisPose": "2026-10"
+        },
+        "lohnkosten_m13_2026-10": "3460,40 €",
+        "wahl_m14_2026-09": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M14 Stefan Huber",
+          "moisPose": "2026-09"
+        },
+        "lohnkosten_m14_2026-09": "4390,70 €",
+        "wahl_m14_2026-10": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M14 Stefan Huber",
+          "moisPose": "2026-10"
+        },
+        "lohnkosten_m14_2026-10": "4249,30 €",
+        "wahl_m15_2026-09": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M15 Burak Şahin",
+          "moisPose": "2026-09"
+        },
+        "lohnkosten_m15_2026-09": "2961,96 €",
+        "wahl_m15_2026-10": {
+          "section": true,
+          "nomOffert": true,
+          "moisOffert": true,
+          "nomPose": "M15 Burak Şahin",
+          "moisPose": "2026-10"
+        },
+        "lohnkosten_m15_2026-10": "2374,84 €"
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    },
+    {
+      "nom": "vt2609-rechnungen-oracle",
+      "origine": "VT2609 · datensatz.json rechnungen (8), orakel.json statistik + vorRechnungen (B05/B07) — cahier chaîne Rechnungen",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "le monde porte 8 Rechnungen RE-VT2609 (oracle welt.rechnungen) — lu 8"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Kosten & Erlöse atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "RE-VT2609-9001 (B01) : « Nr. RE-VT2609-9001 · 34400,00 € · bezahlt » se lit sur la carte de la Baustelle (2026-10)"
+        },
+        {
+          "ok": true,
+          "phrase": "RE-VT2609-9002 (B02) : « Nr. RE-VT2609-9002 · 27500,00 € · bezahlt » se lit sur la carte de la Baustelle (2026-10)"
+        },
+        {
+          "ok": true,
+          "phrase": "RE-VT2609-9003 (B03) : « Nr. RE-VT2609-9003 · 28000,00 € · bezahlt » se lit sur la carte de la Baustelle (2026-10)"
+        },
+        {
+          "ok": false,
+          "phrase": "RE-VT2609-9003-N1 (B03) : « Nr. RE-VT2609-9003-N1 · 2600,00 € · bezahlt » se lit sur la carte de la Baustelle"
+        },
+        {
+          "ok": true,
+          "phrase": "RE-VT2609-9004 (B04) : « Nr. RE-VT2609-9004 · 18500,00 € · bezahlt » se lit sur la carte de la Baustelle (2026-10)"
+        },
+        {
+          "ok": false,
+          "phrase": "RE-VT2609-9005 (B05) : « Nr. RE-VT2609-9005 · 21000,00 € · bezahlt » se lit sur la carte de la Baustelle"
+        },
+        {
+          "ok": true,
+          "phrase": "RE-VT2609-9006 (B06) : « Nr. RE-VT2609-9006 · 38600,00 € · bezahlt » se lit sur la carte de la Baustelle (2026-10)"
+        },
+        {
+          "ok": false,
+          "phrase": "RE-VT2609-9007 (B07) : « Nr. RE-VT2609-9007 · 18700,00 € · bezahlt » se lit sur la carte de la Baustelle"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Rentabilität je Baustelle atteint"
+        },
+        {
+          "ok": false,
+          "phrase": "sans Rechnungsausgang chargé, la section « RECHNUNGEN — LEISTUNGSZEITRAUM (VORSCHLAG) » ne se rend pas (elle ne lit que le register, jamais les Rechnungen manuelles)"
+        },
+        {
+          "ok": true,
+          "phrase": "la Rentabilität rend ses lignes (lu 7)"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B01 Frankfurt : pas déficitaire (ligne sans st-neg) — oracle gewinn 16067.59 — lu \"\""
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B02 Mannheim : pas déficitaire (ligne sans st-neg) — oracle gewinn 9160.1 — lu \"\""
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B03 Karlsruhe : pas déficitaire (ligne sans st-neg) — oracle gewinn 8767.16 — lu \"\""
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B04 Saarbrücken : DÉFICITAIRE (ligne st-neg) — oracle gewinn -1943.72 — lu \"st-neg\""
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B05 Darmstadt : pas déficitaire (ligne sans st-neg) — oracle gewinn 8614.87 — lu \"\""
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B06 Nürnberg : pas déficitaire (ligne sans st-neg) — oracle gewinn 11643.73 — lu \"\""
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B07 Kaiserslautern : pas déficitaire (ligne sans st-neg) — oracle gewinn 6160.27 — lu \"\""
+        },
+        {
+          "ok": true,
+          "phrase": "le bandeau compte 1 Baustelle(n) im Minus (oracle summe.defizitaer)"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune Baustelle « ohne erfassten Erlös » — B05 et B07 ont déjà reçu leur Rechnung (oracle summe.erloesFehlt = 0)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'oracle atteste que VT2609-B05 Darmstadt sans Rechnung (au 2026-10-03) est « Erlös fehlt » et non « Defizit » — l'écran d'après la Rechnung est cohérent avec lui"
+        },
+        {
+          "ok": true,
+          "phrase": "l'oracle atteste que VT2609-B07 Kaiserslautern sans Rechnung (au 2026-10-03) est « Erlös fehlt » et non « Defizit » — l'écran d'après la Rechnung est cohérent avec lui"
+        }
+      ],
+      "mesures": {
+        "rechnungen_monde": [
+          [
+            "RE-VT2609-9001",
+            "B01",
+            34400,
+            true,
+            "A1"
+          ],
+          [
+            "RE-VT2609-9002",
+            "B02",
+            27500,
+            true,
+            "A1"
+          ],
+          [
+            "RE-VT2609-9003",
+            "B03",
+            28000,
+            true,
+            "A1"
+          ],
+          [
+            "RE-VT2609-9003-N1",
+            "B03",
+            2600,
+            true,
+            "A3"
+          ],
+          [
+            "RE-VT2609-9004",
+            "B04",
+            18500,
+            true,
+            "A1"
+          ],
+          [
+            "RE-VT2609-9005",
+            "B05",
+            21000,
+            true,
+            "A3"
+          ],
+          [
+            "RE-VT2609-9006",
+            "B06",
+            38600,
+            true,
+            "A1"
+          ],
+          [
+            "RE-VT2609-9007",
+            "B07",
+            18700,
+            true,
+            "A3"
+          ]
+        ],
+        "navi_wahl_steuerung_kosten_erl_se": {
+          "wo": "gruppe",
+          "imGruppe": 3,
+          "imMenu": 61
+        },
+        "monat_2026-10": {
+          "select": true,
+          "wert": "2026-10"
+        },
+        "schirm_2026-10": {
+          "karten": 77,
+          "tab": [
+            "Baustellen",
+            "Monat"
+          ],
+          "auszuege": [
+            "77 MIT ERLÖS 0 NOCH OHNE ERLÖS 85052,09 € ERLÖS DER PERIODE VT2609-B01 Frankfurt 05.10-11.10.26 · 05.10.26–05.10.26 · DB InfraGO · RB Mitte · A-VT2609-9001 · 5.5 h ⬇ 754,79 € ⬆ 257,40 € GEWINN 497,39 € TAG ⬇ EI",
+            "39 € 1 · Automatisch: Rechnungs-Nr. (Kasten) Vorschlag: Nr. RE-VT2609-9001 (34400,00 €) übernehmen 2 · Manuell: Betrag für Einsatzzeitraum eintragen … Manuell erfasst: NR. RE-VT2609-9001 · 34400,00 € · BEZAHLT",
+            "→ offen× VT2609-B01 Frankfurt 05.10-11.10.26 · 06.10.26–06.10.26 · DB InfraGO · RB Mitte · A-VT2609-9001 · 10.8 h ⬇ 1477,55 € ⬆ 529,72 € GEWINN 947,83 € TAG ⬇ ",
+            "83 € 1 · Automatisch: Rechnungs-Nr. (Kasten) Vorschlag: Nr. RE-VT2609-9001 (34400,00 €) übernehmen 2 · Manuell: Betrag für Einsatzzeitraum eintragen … Manuell erfasst: NR. RE-VT2609-9001 · 34400,00 € · BEZAHLT",
+            "→ offen× VT2609-B01 Frankfurt 05.10-11.10.26 · 07.10.26–07.10.26 · DB InfraGO · RB Mitte · A-VT2609-9001 · 8.5 h ⬇ 1168,78 € ⬆ 398,58 € GEWINN 770,20 € TAG ⬇ E",
+            "20 € 1 · Automatisch: Rechnungs-Nr. (Kasten) Vorschlag: Nr. RE-VT2609-9001 (34400,00 €) übernehmen 2 · Manuell: Betrag für Einsatzzeitraum eintragen … Manuell erfasst: NR. RE-VT2609-9001 · 34400,00 € · BEZAHLT"
+          ]
+        },
+        "monat_2026-09": {
+          "select": true,
+          "wert": "2026-09"
+        },
+        "schirm_2026-09": {
+          "karten": 85,
+          "tab": [
+            "Baustellen",
+            "Monat"
+          ],
+          "auszuege": [
+            "5 MIT ERLÖS 0 NOCH OHNE ERLÖS 104247,91 € ERLÖS DER PERIODE VT2609-B01 Frankfurt 21.09-27.09.26 · 24.09.26–24.09.26 · DB InfraGO · RB Mitte · A-VT2609-9001 · 11.0 h ⬇ 1509,57 € ⬆ 514,80 € GEWINN 994,77 € TAG ⬇ ",
+            "77 € 1 · Automatisch: Rechnungs-Nr. (Kasten) Vorschlag: Nr. RE-VT2609-9001 (34400,00 €) übernehmen 2 · Manuell: Betrag für Einsatzzeitraum eintragen … Manuell erfasst: NR. RE-VT2609-9001 · 34400,00 € · BEZAHLT",
+            "→ offen× VT2609-B01 Frankfurt 21.09-27.09.26 · 24.09.26–24.09.26 · DB InfraGO · RB Mitte · A-VT2609-9001 · 11.0 h ⬇ 1509,57 € ⬆ 580,80 € GEWINN 928,77 € TAG ⬇ ",
+            "77 € 1 · Automatisch: Rechnungs-Nr. (Kasten) Vorschlag: Nr. RE-VT2609-9001 (34400,00 €) übernehmen 2 · Manuell: Betrag für Einsatzzeitraum eintragen … Manuell erfasst: NR. RE-VT2609-9001 · 34400,00 € · BEZAHLT",
+            "→ offen× VT2609-B01 Frankfurt 21.09-27.09.26 · 24.09.26–24.09.26 · DB InfraGO · RB Mitte · A-VT2609-9001 · 5.5 h ⬇ 754,79 € ⬆ 257,40 € GEWINN 497,39 € TAG ⬇ EI",
+            "39 € 1 · Automatisch: Rechnungs-Nr. (Kasten) Vorschlag: Nr. RE-VT2609-9001 (34400,00 €) übernehmen 2 · Manuell: Betrag für Einsatzzeitraum eintragen … Manuell erfasst: NR. RE-VT2609-9001 · 34400,00 € · BEZAHLT"
+          ]
+        },
+        "rechnungen_gesehen": {
+          "RE-VT2609-9001": "2026-10",
+          "RE-VT2609-9002": "2026-10",
+          "RE-VT2609-9003": "2026-10",
+          "RE-VT2609-9004": "2026-10",
+          "RE-VT2609-9006": "2026-10"
+        },
+        "navi_wahl_statistik_rentabilit_t_je_baustelle": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 61
+        },
+        "vorschlag_section": true,
+        "rentab_zeilen": [
+          {
+            "name": "VT2609-B04 Saarbrücken",
+            "klasse": "st-neg"
+          },
+          {
+            "name": "VT2609-B07 Kaiserslautern",
+            "klasse": ""
+          },
+          {
+            "name": "VT2609-B05 Darmstadt",
+            "klasse": ""
+          },
+          {
+            "name": "VT2609-B02 Mannheim",
+            "klasse": ""
+          },
+          {
+            "name": "VT2609-B03 Karlsruhe",
+            "klasse": ""
+          },
+          {
+            "name": "VT2609-B06 Nürnberg",
+            "klasse": ""
+          },
+          {
+            "name": "VT2609-B01 Frankfurt",
+            "klasse": ""
+          }
+        ],
+        "vor_rechnung_B05": {
+          "erloes": 0,
+          "erloesFehlt": true,
+          "defizit": false,
+          "lohn": 7429.04,
+          "kosten": 9814.17
+        },
+        "vor_rechnung_B07": {
+          "erloes": 0,
+          "erloesFehlt": true,
+          "defizit": false,
+          "lohn": 6610.6,
+          "kosten": 9710.33
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    },
+    {
+      "nom": "vt2609-statistik-oracle",
+      "origine": "VT2609 · orakel.json statistik (B01…B07, summe) — cahier §5 I/J (189 300 € Erlös)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Rentabilität je Baustelle atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "le tableau Baustelle · Erlös · Lohn · Kraftstoff · Material · … · Kosten · Gewinn est rendu"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B01 Frankfurt : une ligne de Rentabilität"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B01 Frankfurt · erloes = 34400 (oracle) — lu 34400,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B01 Frankfurt · lohn = 14800 (oracle) — lu 14800,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B01 Frankfurt · kraftstoff = 1100 (oracle) — lu 1100,00 €"
+        },
+        {
+          "ok": false,
+          "phrase": "VT2609-B01 Frankfurt · material = 671.03 (oracle) — lu 1296,03 €"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B01 Frankfurt : Kosten = Lohn + Kraftstoff + Material + Sonstige + Pauschal-Umlage à l'écran (19290.74)"
+        },
+        {
+          "ok": true,
+          "phrase": "la colonne de la Pauschal ne dit plus « davon » (lu « PAUSCHAL-UMLAGE »)"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B01 Frankfurt : Gewinn = Erlös − Kosten à l'écran (15109.26)"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B02 Mannheim : une ligne de Rentabilität"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B02 Mannheim · erloes = 27500 (oracle) — lu 27500,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B02 Mannheim · lohn = 13600 (oracle) — lu 13600,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B02 Mannheim · kraftstoff = 1300 (oracle) — lu 1300,00 €"
+        },
+        {
+          "ok": false,
+          "phrase": "VT2609-B02 Mannheim · material = 928.33 (oracle) — lu 1303,33 €"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B02 Mannheim : Kosten = Lohn + Kraftstoff + Material + Sonstige + Pauschal-Umlage à l'écran (18498.23)"
+        },
+        {
+          "ok": true,
+          "phrase": "la colonne de la Pauschal ne dit plus « davon » (lu « PAUSCHAL-UMLAGE »)"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B02 Mannheim : Gewinn = Erlös − Kosten à l'écran (9001.77)"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B03 Karlsruhe : une ligne de Rentabilität"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B03 Karlsruhe · erloes = 30600 (oracle) — lu 30600,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B03 Karlsruhe · lohn = 14900 (oracle) — lu 14900,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B03 Karlsruhe · kraftstoff = 1500 (oracle) — lu 1500,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B03 Karlsruhe · material = 1219.4 (oracle) — lu 1219,40 €"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B03 Karlsruhe : Kosten = Lohn + Kraftstoff + Material + Sonstige + Pauschal-Umlage à l'écran (21566.17)"
+        },
+        {
+          "ok": true,
+          "phrase": "la colonne de la Pauschal ne dit plus « davon » (lu « PAUSCHAL-UMLAGE »)"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B03 Karlsruhe : Gewinn = Erlös − Kosten à l'écran (9033.83)"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B04 Saarbrücken : une ligne de Rentabilität"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B04 Saarbrücken · erloes = 18500 (oracle) — lu 18500,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B04 Saarbrücken · lohn = 12400 (oracle) — lu 12400,00 €"
+        },
+        {
+          "ok": false,
+          "phrase": "VT2609-B04 Saarbrücken · kraftstoff = 1200 (oracle) — lu 900,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B04 Saarbrücken · material = 816.14 (oracle) — lu 816,14 €"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B04 Saarbrücken : Kosten = Lohn + Kraftstoff + Material + Sonstige + Pauschal-Umlage à l'écran (19677.05)"
+        },
+        {
+          "ok": true,
+          "phrase": "la colonne de la Pauschal ne dit plus « davon » (lu « PAUSCHAL-UMLAGE »)"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B04 Saarbrücken : Gewinn = Erlös − Kosten à l'écran (-1177.05)"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B05 Darmstadt : une ligne de Rentabilität"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B05 Darmstadt · erloes = 21000 (oracle) — lu 21000,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B05 Darmstadt · lohn = 10200 (oracle) — lu 10200,00 €"
+        },
+        {
+          "ok": false,
+          "phrase": "VT2609-B05 Darmstadt · kraftstoff = 600 (oracle) — lu 400,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B05 Darmstadt · material = 427.93 (oracle) — lu 427,93 €"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B05 Darmstadt : Kosten = Lohn + Kraftstoff + Material + Sonstige + Pauschal-Umlage à l'écran (12518.47)"
+        },
+        {
+          "ok": true,
+          "phrase": "la colonne de la Pauschal ne dit plus « davon » (lu « PAUSCHAL-UMLAGE »)"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B05 Darmstadt : Gewinn = Erlös − Kosten à l'écran (8481.53)"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B06 Nürnberg : une ligne de Rentabilität"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B06 Nürnberg · erloes = 38600 (oracle) — lu 38600,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B06 Nürnberg · lohn = 16700 (oracle) — lu 16700,00 €"
+        },
+        {
+          "ok": false,
+          "phrase": "VT2609-B06 Nürnberg · kraftstoff = 1900 (oracle) — lu 1400,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B06 Nürnberg · material = 1322.19 (oracle) — lu 1322,19 €"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B06 Nürnberg : Kosten = Lohn + Kraftstoff + Material + Sonstige + Pauschal-Umlage à l'écran (25811.83)"
+        },
+        {
+          "ok": true,
+          "phrase": "la colonne de la Pauschal ne dit plus « davon » (lu « PAUSCHAL-UMLAGE »)"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B06 Nürnberg : Gewinn = Erlös − Kosten à l'écran (12788.17)"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B07 Kaiserslautern : une ligne de Rentabilität"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B07 Kaiserslautern · erloes = 18700 (oracle) — lu 18700,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B07 Kaiserslautern · lohn = 8900 (oracle) — lu 8900,00 €"
+        },
+        {
+          "ok": false,
+          "phrase": "VT2609-B07 Kaiserslautern · kraftstoff = 800 (oracle) — lu 0,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B07 Kaiserslautern · material = 714.98 (oracle) — lu 714,98 €"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B07 Kaiserslautern : Kosten = Lohn + Kraftstoff + Material + Sonstige + Pauschal-Umlage à l'écran (11617.51)"
+        },
+        {
+          "ok": true,
+          "phrase": "la colonne de la Pauschal ne dit plus « davon » (lu « PAUSCHAL-UMLAGE »)"
+        },
+        {
+          "ok": true,
+          "phrase": "VT2609-B07 Kaiserslautern : Gewinn = Erlös − Kosten à l'écran (7082.49)"
+        },
+        {
+          "ok": true,
+          "phrase": "le total d'Erlös du monde, 189300 € (oracle statistik.summe.erloes), se lit à l'écran"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_statistik_rentabilit_t_je_baustelle": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 61
+        },
+        "periode": "Jahr (bouton)",
+        "tabelle_kopf": [
+          "BAUSTELLE",
+          "KUNDE",
+          "ERLÖS",
+          "LOHN",
+          "KRAFTSTOFF",
+          "MATERIAL",
+          "SONSTIGE",
+          "PAUSCHAL-UMLAGE",
+          "KOSTEN",
+          "GEWINN",
+          "MARGE",
+          ""
+        ],
+        "colonnes": {
+          "erloes": 2,
+          "lohn": 3,
+          "kraftstoff": 4,
+          "material": 5,
+          "kosten": 8,
+          "gewinn": 9
+        },
+        "zeile_B01": [
+          "VT2609-B01 Frankfurt",
+          "DB InfraGO · RB Mitte",
+          "34400,00 €",
+          "14800,00 €",
+          "1100,00 €",
+          "1296,03 €",
+          "1761,38 €",
+          "333,33 €",
+          "19290,74 €",
+          "▲ 15109,26 €",
+          "43,9 %",
+          "Details"
+        ],
+        "arithmetik_B01": {
+          "lohn": 14800,
+          "ks": 1100,
+          "mat": 1296.03,
+          "sonst": 1761.38,
+          "pausch": 333.33,
+          "kosten": 19290.74,
+          "gewinn": 15109.26,
+          "erloes": 34400,
+          "oracle": {
+            "kosten": 18332.41,
+            "gewinn": 16067.59,
+            "sonstige": 1761.38
+          }
+        },
+        "zeile_B02": [
+          "VT2609-B02 Mannheim",
+          "DB InfraGO · RB Südwest",
+          "27500,00 €",
+          "13600,00 €",
+          "1300,00 €",
+          "1303,33 €",
+          "1961,57 €",
+          "333,33 €",
+          "18498,23 €",
+          "▲ 9001,77 €",
+          "32,7 %",
+          "Details"
+        ],
+        "arithmetik_B02": {
+          "lohn": 13600,
+          "ks": 1300,
+          "mat": 1303.33,
+          "sonst": 1961.57,
+          "pausch": 333.33,
+          "kosten": 18498.23,
+          "gewinn": 9001.77,
+          "erloes": 27500,
+          "oracle": {
+            "kosten": 18339.9,
+            "gewinn": 9160.1,
+            "sonstige": 2511.57
+          }
+        },
+        "zeile_B03": [
+          "VT2609-B03 Karlsruhe",
+          "AVG Karlsruhe",
+          "30600,00 €",
+          "14900,00 €",
+          "1500,00 €",
+          "1219,40 €",
+          "3613,44 €",
+          "333,33 €",
+          "21566,17 €",
+          "▲ 9033,83 €",
+          "29,5 %",
+          "Details"
+        ],
+        "arithmetik_B03": {
+          "lohn": 14900,
+          "ks": 1500,
+          "mat": 1219.4,
+          "sonst": 3613.44,
+          "pausch": 333.33,
+          "kosten": 21566.17,
+          "gewinn": 9033.83,
+          "erloes": 30600,
+          "oracle": {
+            "kosten": 21832.84,
+            "gewinn": 8767.16,
+            "sonstige": 4213.44
+          }
+        },
+        "zeile_B04": [
+          "VT2609-B04 Saarbrücken",
+          "Saarbahn GmbH",
+          "18500,00 €",
+          "12400,00 €",
+          "900,00 €",
+          "816,14 €",
+          "5227,58 €",
+          "333,33 €",
+          "19677,05 €",
+          "▼ -1177,05 €",
+          "-6,4 %",
+          "Analysieren"
+        ],
+        "arithmetik_B04": {
+          "lohn": 12400,
+          "ks": 900,
+          "mat": 816.14,
+          "sonst": 5227.58,
+          "pausch": 333.33,
+          "kosten": 19677.05,
+          "gewinn": -1177.05,
+          "erloes": 18500,
+          "oracle": {
+            "kosten": 20443.72,
+            "gewinn": -1943.72,
+            "sonstige": 6027.58
+          }
+        },
+        "zeile_B05": [
+          "VT2609-B05 Darmstadt",
+          "HEAG mobilo",
+          "21000,00 €",
+          "10200,00 €",
+          "400,00 €",
+          "427,93 €",
+          "1157,20 €",
+          "333,34 €",
+          "12518,47 €",
+          "▲ 8481,53 €",
+          "40,4 %",
+          "Details"
+        ],
+        "arithmetik_B05": {
+          "lohn": 10200,
+          "ks": 400,
+          "mat": 427.93,
+          "sonst": 1157.2,
+          "pausch": 333.34,
+          "kosten": 12518.47,
+          "gewinn": 8481.53,
+          "erloes": 21000,
+          "oracle": {
+            "kosten": 12385.13,
+            "gewinn": 8614.87,
+            "sonstige": 1157.2
+          }
+        },
+        "zeile_B06": [
+          "VT2609-B06 Nürnberg",
+          "DB InfraGO · RB Süd",
+          "38600,00 €",
+          "16700,00 €",
+          "1400,00 €",
+          "1322,19 €",
+          "6084,08 €",
+          "305,56 €",
+          "25811,83 €",
+          "▲ 12788,17 €",
+          "33,1 %",
+          "Details"
+        ],
+        "arithmetik_B06": {
+          "lohn": 16700,
+          "ks": 1400,
+          "mat": 1322.19,
+          "sonst": 6084.08,
+          "pausch": 305.56,
+          "kosten": 25811.83,
+          "gewinn": 12788.17,
+          "erloes": 38600,
+          "oracle": {
+            "kosten": 26956.27,
+            "gewinn": 11643.73,
+            "sonstige": 7034.08
+          }
+        },
+        "zeile_B07": [
+          "VT2609-B07 Kaiserslautern",
+          "DB InfraGO · RB Südwest",
+          "18700,00 €",
+          "8900,00 €",
+          "0,00 €",
+          "714,98 €",
+          "1724,75 €",
+          "277,78 €",
+          "11617,51 €",
+          "▲ 7082,49 €",
+          "37,9 %",
+          "Details"
+        ],
+        "arithmetik_B07": {
+          "lohn": 8900,
+          "ks": 0,
+          "mat": 714.98,
+          "sonst": 1724.75,
+          "pausch": 277.78,
+          "kosten": 11617.51,
+          "gewinn": 7082.49,
+          "erloes": 18700,
+          "oracle": {
+            "kosten": 12539.73,
+            "gewinn": 6160.27,
+            "sonstige": 2124.75
+          }
+        },
+        "zeile_summe": null
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    },
+    {
+      "nom": "vt2609-uhr",
+      "origine": "VT2609 · horloge de test (KAMPAGNE.md, temps compressé décidé par Wilfrid le 10.09 au soir)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": false,
+          "phrase": "JOSAN_V10_UHR est posée (absente)"
+        }
+      ],
+      "mesures": {},
+      "console_erreurs": [],
+      "ladungen": 1
+    },
+    {
+      "nom": "vt2609-vier-schirme",
+      "origine": "VT2609 · datensatz.json (mitarbeiter, baustellen, kalender.sonder) — cahier §2 (le monde)",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Stammdaten atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "Stammdaten : les 15 Mitarbeiter VT2609 sont là (vus : 15)"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Wochenplan atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "la semaine 21.09-27.09.26 se choisit dans le Wochenplan"
+        },
+        {
+          "ok": true,
+          "phrase": "Wochenplan 21.09-27.09.26 : les Baustellen VT2609 de cette semaine sont posées (attendues 7, vues : VT2609-B05 Darmstadt, VT2609-B01 Frankfurt, VT2609-B07 Kaiserslautern, VT2609-B02 Mannheim, VT2609-B06 Nürnberg, VT2609-B03 Karlsruhe, VT2609-B04 Saarbrücken)"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Lohn-Monat atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "Lohn-Monat September 2026 : les Mitarbeiter VT2609 y ont une ligne (mois à l'écran, vus : 15/15)"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Rentabilität atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "Rentabilität : les Baustellen VT2609 apparaissent (vues : VT2609-B01 Frankfurt, VT2609-B02 Mannheim, VT2609-B03 Karlsruhe, VT2609-B04 Saarbrücken, VT2609-B05 Darmstadt, VT2609-B06 Nürnberg, VT2609-B07 Kaiserslautern)"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_verwaltung_stammdaten": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 61
+        },
+        "stammdaten_vt2609": [
+          "M01 Jonas Weber",
+          "M02 Emre Kaya",
+          "M03 Camille Perrin",
+          "M04 Oliver Grant",
+          "M05 Lukas Brandt",
+          "M06 Andrei Popescu",
+          "M07 Kamil Nowak",
+          "M08 Léa Martin",
+          "M09 Mehmet Yıldız",
+          "M10 Tobias Reim",
+          "M11 Sarah Collins",
+          "M12 Ioana Dumitru",
+          "M13 Piotr Zieliński",
+          "M14 Stefan Huber",
+          "M15 Burak Şahin"
+        ],
+        "navi_wahl_planung_wochenplan": {
+          "wo": "gruppe",
+          "imGruppe": 10,
+          "imMenu": 61
+        },
+        "woche_gewaehlt": {
+          "ok": true,
+          "libelle": "KW 39 · 21.09-27.09.26"
+        },
+        "wochenplan_baustellen": {
+          "attendues": [
+            "VT2609-B05 Darmstadt",
+            "VT2609-B01 Frankfurt",
+            "VT2609-B07 Kaiserslautern",
+            "VT2609-B02 Mannheim",
+            "VT2609-B06 Nürnberg",
+            "VT2609-B03 Karlsruhe",
+            "VT2609-B04 Saarbrücken"
+          ],
+          "vues": [
+            "VT2609-B05 Darmstadt",
+            "VT2609-B01 Frankfurt",
+            "VT2609-B07 Kaiserslautern",
+            "VT2609-B02 Mannheim",
+            "VT2609-B06 Nürnberg",
+            "VT2609-B03 Karlsruhe",
+            "VT2609-B04 Saarbrücken"
+          ]
+        },
+        "navi_wahl_verwaltung_lohn_monat": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 61
+        },
+        "lohnmonat_premier_mois": {
+          "ok": false,
+          "grund": "aucun sélecteur de mois avec 2026-09"
+        },
+        "lohnmonat_vt2609": [
+          "M01 Jonas Weber",
+          "M02 Emre Kaya",
+          "M03 Camille Perrin",
+          "M04 Oliver Grant",
+          "M05 Lukas Brandt",
+          "M06 Andrei Popescu",
+          "M07 Kamil Nowak",
+          "M08 Léa Martin",
+          "M09 Mehmet Yıldız",
+          "M10 Tobias Reim",
+          "M11 Sarah Collins",
+          "M12 Ioana Dumitru",
+          "M13 Piotr Zieliński",
+          "M14 Stefan Huber",
+          "M15 Burak Şahin"
+        ],
+        "navi_wahl_statistik_rentabilit_t_je_baustelle": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 61
+        },
+        "rentabilitaet_vt2609": [
+          "VT2609-B01 Frankfurt",
+          "VT2609-B02 Mannheim",
+          "VT2609-B03 Karlsruhe",
+          "VT2609-B04 Saarbrücken",
+          "VT2609-B05 Darmstadt",
+          "VT2609-B06 Nürnberg",
+          "VT2609-B07 Kaiserslautern"
+        ]
+      },
+      "console_erreurs": [],
+      "ladungen": 1,
+      "console_absorbiert": [
+        {
+          "zeile": "[realtime] app_state_rt : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz socket closed: 1006 @ https://josan-app-staging.josan-cockpit.workers.dev/assets/kanalstatus-BKidPGae.js",
+          "warum": "n°342 (CLOSED) : le canal temps réel `app_state_rt` — souscrit une seule fois pour TOUTE l'app, par src/supabase.js — journalise son refus au niveau error PAR DÉCISION, pour qu'un canal mort cesse de ressembler à un canal vivant. Le filet des 15 s a été mesuré à l'écran en production (RETEST P2, 26.08) : les données passent, rien n'est perdu. La ligne n'accuse donc jamais le code de la sonde qu'elle traverse ; elle reste comptée au rapport, et un canal qui refuse sans arrêt franchit ce plafond et rougit."
+        }
+      ]
+    },
+    {
+      "nom": "vt2609-zuschlaege-absenzen-oracle",
+      "origine": "VT2609 · orakel.json zuschlaege (18 393,90 €), absenzenBezahlt (16 848 €) — cahier §3",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Lohn (automatisch) atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "la barre des mois s'ouvre sur September 2026"
+        },
+        {
+          "ok": true,
+          "phrase": "M01 Jonas Weber · 2026-09 : Zuschläge = 283,80 € (oracle) — lu 283,80 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M01 Jonas Weber · 2026-09 : la puce « Abw. bez. 393,60 € » est à l'écran (oracle absenzenBezahlt) — lu « M01 Jonas Weber🎓 1 UPABW. BEZ. 393,60 € »"
+        },
+        {
+          "ok": true,
+          "phrase": "M01 Jonas Weber · 2026-09 : la Lohnart « Sonntagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M01 Jonas Weber · 2026-09 : « Sonntagszuschlag » porte 283,80 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "M02 Emre Kaya · 2026-09 : Zuschläge = 270,60 € (oracle) — lu 270,60 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M02 Emre Kaya · 2026-09 : la puce « Abw. bez. 748,80 € » est à l'écran (oracle absenzenBezahlt) — lu « M02 Emre Kaya🤒 1 KRANK🎓 1 UPABW. BEZ. 748,80 € »"
+        },
+        {
+          "ok": true,
+          "phrase": "M02 Emre Kaya · 2026-09 : la Lohnart « Sonntagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M02 Emre Kaya · 2026-09 : « Sonntagszuschlag » porte 270,60 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "M03 Camille Perrin · 2026-09 : Zuschläge = 257,40 € (oracle) — lu 257,40 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M03 Camille Perrin · 2026-09 : la puce « Abw. bez. 364,80 € » est à l'écran (oracle absenzenBezahlt) — lu « M03 Camille Perrin🎓 1 UPABW. BEZ. 364,80 € »"
+        },
+        {
+          "ok": true,
+          "phrase": "M03 Camille Perrin · 2026-09 : la Lohnart « Sonntagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M03 Camille Perrin · 2026-09 : « Sonntagszuschlag » porte 257,40 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "M04 Oliver Grant · 2026-09 : Zuschläge = 297,00 € (oracle) — lu 297,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M04 Oliver Grant · 2026-09 : aucune absence payée (oracle) — pas de puce « Abw. bez. » (lu « M04 Oliver Grant »)"
+        },
+        {
+          "ok": true,
+          "phrase": "M04 Oliver Grant · 2026-09 : la Lohnart « Sonntagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M04 Oliver Grant · 2026-09 : « Sonntagszuschlag » porte 297,00 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "M05 Lukas Brandt · 2026-09 : Zuschläge = 270,60 € (oracle) — lu 270,60 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M05 Lukas Brandt · 2026-09 : la puce « Abw. bez. 374,40 € » est à l'écran (oracle absenzenBezahlt) — lu « M05 Lukas Brandt🤒 1 KRANKABW. BEZ. 374,40 € »"
+        },
+        {
+          "ok": true,
+          "phrase": "M05 Lukas Brandt · 2026-09 : la Lohnart « Sonntagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M05 Lukas Brandt · 2026-09 : « Sonntagszuschlag » porte 270,60 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "M06 Andrei Popescu · 2026-09 : Zuschläge = 250,80 € (oracle) — lu 250,80 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M06 Andrei Popescu · 2026-09 : la puce « Abw. bez. 710,40 € » est à l'écran (oracle absenzenBezahlt) — lu « M06 Andrei Popescu🤒 1 KRANK🎓 1 UPABW. BEZ. 710,40 € »"
+        },
+        {
+          "ok": true,
+          "phrase": "M06 Andrei Popescu · 2026-09 : la Lohnart « Sonntagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M06 Andrei Popescu · 2026-09 : « Sonntagszuschlag » porte 250,80 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "M07 Kamil Nowak · 2026-09 : Zuschläge = 297,00 € (oracle) — lu 297,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M07 Kamil Nowak · 2026-09 : la puce « Abw. bez. 412,80 € » est à l'écran (oracle absenzenBezahlt) — lu « M07 Kamil Nowak🤒 1 KRANKABW. BEZ. 412,80 € »"
+        },
+        {
+          "ok": true,
+          "phrase": "M07 Kamil Nowak · 2026-09 : la Lohnart « Sonntagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M07 Kamil Nowak · 2026-09 : « Sonntagszuschlag » porte 297,00 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "M08 Léa Martin · 2026-09 : Zuschläge = 257,40 € (oracle) — lu 257,40 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M08 Léa Martin · 2026-09 : la puce « Abw. bez. 364,80 € » est à l'écran (oracle absenzenBezahlt) — lu « M08 Léa Martin🤒 1 KRANKABW. BEZ. 364,80 € »"
+        },
+        {
+          "ok": true,
+          "phrase": "M08 Léa Martin · 2026-09 : la Lohnart « Sonntagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M08 Léa Martin · 2026-09 : « Sonntagszuschlag » porte 257,40 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "M09 Mehmet Yıldız · 2026-09 : Zuschläge = 336,30 € (oracle) — lu 336,30 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M09 Mehmet Yıldız · 2026-09 : la puce « Abw. bez. 355,20 € » est à l'écran (oracle absenzenBezahlt) — lu « M09 Mehmet Yıldız🤒 1 KRANKABW. BEZ. 355,20 € »"
+        },
+        {
+          "ok": true,
+          "phrase": "M09 Mehmet Yıldız · 2026-09 : la Lohnart « Sonntagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M09 Mehmet Yıldız · 2026-09 : « Sonntagszuschlag » porte 250,80 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "M09 Mehmet Yıldız · 2026-09 : la Lohnart « Nachtzuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M09 Mehmet Yıldız · 2026-09 : « Nachtzuschlag » porte 85,50 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "M10 Tobias Reim · 2026-09 : Zuschläge = 283,80 € (oracle) — lu 283,80 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M10 Tobias Reim · 2026-09 : la puce « Abw. bez. 403,20 € » est à l'écran (oracle absenzenBezahlt) — lu « M10 Tobias Reim🤒 1 KRANKABW. BEZ. 403,20 € »"
+        },
+        {
+          "ok": true,
+          "phrase": "M10 Tobias Reim · 2026-09 : la Lohnart « Sonntagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M10 Tobias Reim · 2026-09 : « Sonntagszuschlag » porte 283,80 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "M11 Sarah Collins · 2026-09 : Zuschläge = 303,60 € (oracle) — lu 303,60 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M11 Sarah Collins · 2026-09 : la puce « Abw. bez. 844,80 € » est à l'écran (oracle absenzenBezahlt) — lu « M11 Sarah Collins🤒 1 KRANK🎓 1 UPABW. BEZ. 844,80 € »"
+        },
+        {
+          "ok": true,
+          "phrase": "M11 Sarah Collins · 2026-09 : la Lohnart « Sonntagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M11 Sarah Collins · 2026-09 : « Sonntagszuschlag » porte 303,60 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "M12 Ioana Dumitru · 2026-09 : Zuschläge = 250,80 € (oracle) — lu 250,80 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M12 Ioana Dumitru · 2026-09 : la puce « Abw. bez. 345,60 € » est à l'écran (oracle absenzenBezahlt) — lu « M12 Ioana Dumitru🤒 1 KRANK🎓 1 UPABW. BEZ. 345,60 € »"
+        },
+        {
+          "ok": true,
+          "phrase": "M12 Ioana Dumitru · 2026-09 : la Lohnart « Sonntagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M12 Ioana Dumitru · 2026-09 : « Sonntagszuschlag » porte 250,80 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "M13 Piotr Zieliński · 2026-09 : Zuschläge = 231,00 € (oracle) — lu 231,00 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M13 Piotr Zieliński · 2026-09 : la puce « Abw. bez. 326,40 € » est à l'écran (oracle absenzenBezahlt) — lu « M13 Piotr Zieliński🎓 1 UPABW. BEZ. 326,40 € »"
+        },
+        {
+          "ok": true,
+          "phrase": "M13 Piotr Zieliński · 2026-09 : la Lohnart « Sonntagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M13 Piotr Zieliński · 2026-09 : « Sonntagszuschlag » porte 231,00 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "M14 Stefan Huber · 2026-09 : Zuschläge = 343,20 € (oracle) — lu 343,20 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M14 Stefan Huber · 2026-09 : la puce « Abw. bez. 960,00 € » est à l'écran (oracle absenzenBezahlt) — lu « M14 Stefan Huber🤒 1 KRANK🎓 1 UPABW. BEZ. 960,00 € »"
+        },
+        {
+          "ok": true,
+          "phrase": "M14 Stefan Huber · 2026-09 : la Lohnart « Sonntagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M14 Stefan Huber · 2026-09 : « Sonntagszuschlag » porte 343,20 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "M15 Burak Şahin · 2026-09 : Zuschläge = 244,20 € (oracle) — lu 244,20 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M15 Burak Şahin · 2026-09 : la puce « Abw. bez. 1036,80 € » est à l'écran (oracle absenzenBezahlt) — lu « M15 Burak Şahin🤒 1 KRANK🏖 1 URLAUB🎓 1 UPABW. BEZ. 1036,80 € »"
+        },
+        {
+          "ok": true,
+          "phrase": "M15 Burak Şahin · 2026-09 : la Lohnart « Sonntagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M15 Burak Şahin · 2026-09 : « Sonntagszuschlag » porte 244,20 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "la barre des mois s'ouvre sur Oktober 2026"
+        },
+        {
+          "ok": true,
+          "phrase": "M01 Jonas Weber · 2026-10 : Zuschläge = 976,80 € (oracle) — lu 976,80 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M01 Jonas Weber · 2026-10 : la puce « Abw. bez. 787,20 € » est à l'écran (oracle absenzenBezahlt) — lu « M01 Jonas Weber🤒 1 KRANK🏖 1 URLAUBABW. BEZ. 787,20 € »"
+        },
+        {
+          "ok": true,
+          "phrase": "M01 Jonas Weber · 2026-10 : la Lohnart « Feiertagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M01 Jonas Weber · 2026-10 : « Feiertagszuschlag » porte 693,00 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "M01 Jonas Weber · 2026-10 : la Lohnart « Sonntagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M01 Jonas Weber · 2026-10 : « Sonntagszuschlag » porte 283,80 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "M02 Emre Kaya · 2026-10 : Zuschläge = 930,60 € (oracle) — lu 930,60 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M02 Emre Kaya · 2026-10 : la puce « Abw. bez. 374,40 € » est à l'écran (oracle absenzenBezahlt) — lu « M02 Emre Kaya🏖 1 URLAUBABW. BEZ. 374,40 € »"
+        },
+        {
+          "ok": true,
+          "phrase": "M02 Emre Kaya · 2026-10 : la Lohnart « Feiertagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M02 Emre Kaya · 2026-10 : « Feiertagszuschlag » porte 660,00 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "M02 Emre Kaya · 2026-10 : la Lohnart « Sonntagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M02 Emre Kaya · 2026-10 : « Sonntagszuschlag » porte 270,60 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "M03 Camille Perrin · 2026-10 : Zuschläge = 976,50 € (oracle) — lu 976,50 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M03 Camille Perrin · 2026-10 : la puce « Abw. bez. 729,60 € » est à l'écran (oracle absenzenBezahlt) — lu « M03 Camille Perrin🤒 1 KRANK🏖 1 URLAUBABW. BEZ. 729,60 € »"
+        },
+        {
+          "ok": true,
+          "phrase": "M03 Camille Perrin · 2026-10 : la Lohnart « Nachtzuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M03 Camille Perrin · 2026-10 : « Nachtzuschlag » porte 85,50 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "M03 Camille Perrin · 2026-10 : la Lohnart « Feiertagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M03 Camille Perrin · 2026-10 : « Feiertagszuschlag » porte 627,00 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "M03 Camille Perrin · 2026-10 : la Lohnart « Sonntagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M03 Camille Perrin · 2026-10 : « Sonntagszuschlag » porte 264,00 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "M04 Oliver Grant · 2026-10 : Zuschläge = 848,10 € (oracle) — lu 848,10 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M04 Oliver Grant · 2026-10 : la puce « Abw. bez. 1238,40 € » est à l'écran (oracle absenzenBezahlt) — lu « M04 Oliver Grant🤒 1 KRANK🏖 1 URLAUB🎓 1 UPABW. BEZ. 1238,40 € »"
+        },
+        {
+          "ok": true,
+          "phrase": "M04 Oliver Grant · 2026-10 : la Lohnart « Feiertagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M04 Oliver Grant · 2026-10 : « Feiertagszuschlag » porte 742,50 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "M04 Oliver Grant · 2026-10 : la Lohnart « Sonntagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M04 Oliver Grant · 2026-10 : « Sonntagszuschlag » porte 105,60 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "M05 Lukas Brandt · 2026-10 : Zuschläge = 947,10 € (oracle) — lu 947,10 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M05 Lukas Brandt · 2026-10 : la puce « Abw. bez. 748,80 € » est à l'écran (oracle absenzenBezahlt) — lu « M05 Lukas Brandt🏖 1 URLAUB🎓 1 UPABW. BEZ. 748,80 € »"
+        },
+        {
+          "ok": true,
+          "phrase": "M05 Lukas Brandt · 2026-10 : la Lohnart « Feiertagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M05 Lukas Brandt · 2026-10 : « Feiertagszuschlag » porte 676,50 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "M05 Lukas Brandt · 2026-10 : la Lohnart « Sonntagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M05 Lukas Brandt · 2026-10 : « Sonntagszuschlag » porte 270,60 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "M06 Andrei Popescu · 2026-10 : Zuschläge = 877,80 € (oracle) — lu 877,80 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M06 Andrei Popescu · 2026-10 : la puce « Abw. bez. 355,20 € » est à l'écran (oracle absenzenBezahlt) — lu « M06 Andrei Popescu🏖 1 URLAUBABW. BEZ. 355,20 € »"
+        },
+        {
+          "ok": true,
+          "phrase": "M06 Andrei Popescu · 2026-10 : la Lohnart « Feiertagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M06 Andrei Popescu · 2026-10 : « Feiertagszuschlag » porte 627,00 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "M06 Andrei Popescu · 2026-10 : la Lohnart « Sonntagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M06 Andrei Popescu · 2026-10 : « Sonntagszuschlag » porte 250,80 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "M07 Kamil Nowak · 2026-10 : Zuschläge = 1039,50 € (oracle) — lu 1039,50 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M07 Kamil Nowak · 2026-10 : la puce « Abw. bez. 825,60 € » est à l'écran (oracle absenzenBezahlt) — lu « M07 Kamil Nowak🏖 1 URLAUB🎓 1 UPABW. BEZ. 825,60 € »"
+        },
+        {
+          "ok": true,
+          "phrase": "M07 Kamil Nowak · 2026-10 : la Lohnart « Feiertagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M07 Kamil Nowak · 2026-10 : « Feiertagszuschlag » porte 742,50 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "M07 Kamil Nowak · 2026-10 : la Lohnart « Sonntagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M07 Kamil Nowak · 2026-10 : « Sonntagszuschlag » porte 297,00 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "M08 Léa Martin · 2026-10 : Zuschläge = 917,40 € (oracle) — lu 917,40 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M08 Léa Martin · 2026-10 : la puce « Abw. bez. 729,60 € » est à l'écran (oracle absenzenBezahlt) — lu « M08 Léa Martin🏖 1 URLAUB🎓 1 UPABW. BEZ. 729,60 € »"
+        },
+        {
+          "ok": true,
+          "phrase": "M08 Léa Martin · 2026-10 : la Lohnart « Feiertagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M08 Léa Martin · 2026-10 : « Feiertagszuschlag » porte 660,00 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "M08 Léa Martin · 2026-10 : la Lohnart « Sonntagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M08 Léa Martin · 2026-10 : « Sonntagszuschlag » porte 257,40 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "M09 Mehmet Yıldız · 2026-10 : Zuschläge = 872,30 € (oracle) — lu 872,30 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M09 Mehmet Yıldız · 2026-10 : la puce « Abw. bez. 710,40 € » est à l'écran (oracle absenzenBezahlt) — lu « M09 Mehmet Yıldız🏖 1 URLAUB🎓 1 UPABW. BEZ. 710,40 € »"
+        },
+        {
+          "ok": true,
+          "phrase": "M09 Mehmet Yıldız · 2026-10 : la Lohnart « Feiertagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M09 Mehmet Yıldız · 2026-10 : « Feiertagszuschlag » porte 621,50 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "M09 Mehmet Yıldız · 2026-10 : la Lohnart « Sonntagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M09 Mehmet Yıldız · 2026-10 : « Sonntagszuschlag » porte 250,80 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "M10 Tobias Reim · 2026-10 : Zuschläge = 983,40 € (oracle) — lu 983,40 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M10 Tobias Reim · 2026-10 : la puce « Abw. bez. 806,40 € » est à l'écran (oracle absenzenBezahlt) — lu « M10 Tobias Reim🏖 1 URLAUB🎓 1 UPABW. BEZ. 806,40 € »"
+        },
+        {
+          "ok": true,
+          "phrase": "M10 Tobias Reim · 2026-10 : la Lohnart « Sonntagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M10 Tobias Reim · 2026-10 : « Sonntagszuschlag » porte 290,40 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "M10 Tobias Reim · 2026-10 : la Lohnart « Feiertagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M10 Tobias Reim · 2026-10 : « Feiertagszuschlag » porte 693,00 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "M11 Sarah Collins · 2026-10 : Zuschläge = 1062,60 € (oracle) — lu 1062,60 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M11 Sarah Collins · 2026-10 : la puce « Abw. bez. 422,40 € » est à l'écran (oracle absenzenBezahlt) — lu « M11 Sarah Collins🏖 1 URLAUBABW. BEZ. 422,40 € »"
+        },
+        {
+          "ok": true,
+          "phrase": "M11 Sarah Collins · 2026-10 : la Lohnart « Feiertagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M11 Sarah Collins · 2026-10 : « Feiertagszuschlag » porte 759,00 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "M11 Sarah Collins · 2026-10 : la Lohnart « Sonntagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M11 Sarah Collins · 2026-10 : « Sonntagszuschlag » porte 303,60 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "M12 Ioana Dumitru · 2026-10 : Zuschläge = 855,80 € (oracle) — lu 855,80 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M12 Ioana Dumitru · 2026-10 : la puce « Abw. bez. 345,60 € » est à l'écran (oracle absenzenBezahlt) — lu « M12 Ioana Dumitru🏖 1 URLAUBABW. BEZ. 345,60 € »"
+        },
+        {
+          "ok": true,
+          "phrase": "M12 Ioana Dumitru · 2026-10 : la Lohnart « Feiertagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M12 Ioana Dumitru · 2026-10 : « Feiertagszuschlag » porte 605,00 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "M12 Ioana Dumitru · 2026-10 : la Lohnart « Sonntagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M12 Ioana Dumitru · 2026-10 : « Sonntagszuschlag » porte 250,80 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "M13 Piotr Zieliński · 2026-10 : Zuschläge = 808,50 € (oracle) — lu 808,50 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M13 Piotr Zieliński · 2026-10 : la puce « Abw. bez. 652,80 € » est à l'écran (oracle absenzenBezahlt) — lu « M13 Piotr Zieliński🤒 1 KRANK🏖 1 URLAUBABW. BEZ. 652,80 € »"
+        },
+        {
+          "ok": true,
+          "phrase": "M13 Piotr Zieliński · 2026-10 : la Lohnart « Feiertagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M13 Piotr Zieliński · 2026-10 : « Feiertagszuschlag » porte 577,50 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "M13 Piotr Zieliński · 2026-10 : la Lohnart « Sonntagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M13 Piotr Zieliński · 2026-10 : « Sonntagszuschlag » porte 231,00 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "M14 Stefan Huber · 2026-10 : Zuschläge = 1271,90 € (oracle) — lu 1271,90 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M14 Stefan Huber · 2026-10 : la puce « Abw. bez. 480,00 € » est à l'écran (oracle absenzenBezahlt) — lu « M14 Stefan Huber🏖 1 URLAUBABW. BEZ. 480,00 € »"
+        },
+        {
+          "ok": true,
+          "phrase": "M14 Stefan Huber · 2026-10 : la Lohnart « Nachtzuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M14 Stefan Huber · 2026-10 : « Nachtzuschlag » porte 112,50 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "M14 Stefan Huber · 2026-10 : la Lohnart « Feiertagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M14 Stefan Huber · 2026-10 : « Feiertagszuschlag » porte 825,00 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "M14 Stefan Huber · 2026-10 : la Lohnart « Sonntagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M14 Stefan Huber · 2026-10 : « Sonntagszuschlag » porte 334,40 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "M15 Burak Şahin · 2026-10 : Zuschläge = 848,10 € (oracle) — lu 848,10 €"
+        },
+        {
+          "ok": true,
+          "phrase": "M15 Burak Şahin · 2026-10 : aucune absence payée (oracle) — pas de puce « Abw. bez. » (lu « M15 Burak Şahin »)"
+        },
+        {
+          "ok": true,
+          "phrase": "M15 Burak Şahin · 2026-10 : la Lohnart « Feiertagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M15 Burak Şahin · 2026-10 : « Feiertagszuschlag » porte 610,50 € (oracle)"
+        },
+        {
+          "ok": true,
+          "phrase": "M15 Burak Şahin · 2026-10 : la Lohnart « Sonntagszuschlag » est nommée dans le détail"
+        },
+        {
+          "ok": true,
+          "phrase": "M15 Burak Şahin · 2026-10 : « Sonntagszuschlag » porte 237,60 € (oracle)"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_verwaltung_lohn_automatisch_": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 61
+        },
+        "monat_2026-09": {
+          "trouve": true,
+          "mois": "September 2026",
+          "zeilen": 15,
+          "visites": [
+            "September 2026"
+          ],
+          "bloque": false,
+          "budget_depasse": false,
+          "fehler": null,
+          "dauer_ms": 2
+        },
+        "ligne_2026-09_m01": [
+          "M01 Jonas Weber🎓 1 UPABW. BEZ. 393,60 €",
+          "6",
+          "60:58",
+          "3066,12 €",
+          "283,80 €",
+          "3743,52 €",
+          "–",
+          "3743,52 €",
+          "🔒 FREIGEGEBEN↩ Freigabe zurücknehmen ▾"
+        ],
+        "detail_2026-09_m01": "Do 24.09.26 · VT2609-B05 Darmstadt 100 SI 06:00-18:00 · 11:00 541,20 € 49,20 €/h · 49,20 € geerbt – 541,20 € Fr 25.09.26 · VT2609-B01 Frankfurt 150 SA 06:00-18:12 · 11:12 564,48 € 50,40 €/h · 49,20 € geerbt + 1,20 € Ausgangswert – 564,48 € Sa 26.09.26 · VT2609-B05 Darmstadt 250 BE 06:00-18:16 · 11:16 567,84 € 50,40 €/h · 49,20 € geerbt + 1,20 € Ausgangswert – 567,84 € So 27.09.26 · VT2609-B01 Fran",
+        "ligne_2026-09_m02": [
+          "M02 Emre Kaya🤒 1 KRANK🎓 1 UPABW. BEZ. 748,80 €",
+          "5",
+          "47:31",
+          "2280,80 €",
+          "270,60 €",
+          "3300,20 €",
+          "–",
+          "3300,20 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "detail_2026-09_m02": "Do 24.09.26 · VT2609-B05 Darmstadt 100 SI 06:00-18:00 · 11:00 514,80 € 46,80 €/h · 46,80 € geerbt – 514,80 € Fr 25.09.26 · VT2609-B05 Darmstadt 175 SA W 13:00-19:00 · 5:30 264,00 € 48,00 €/h · 46,80 € geerbt + 1,20 € Ausgangswert – 264,00 € Sa 26.09.26 · VT2609-B05 Darmstadt 250 BE 06:00-18:01 · 11:01 528,80 € 48,00 €/h · 46,80 € geerbt + 1,20 € Ausgangswert – 528,80 € So 27.09.26 · VT2609-B05 Dar",
+        "ligne_2026-09_m03": [
+          "M03 Camille Perrin🎓 1 UPABW. BEZ. 364,80 €",
+          "6",
+          "60:22",
+          "2838,52 €",
+          "257,40 €",
+          "3460,72 €",
+          "−50,00 €",
+          "3410,72 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "detail_2026-09_m03": "Do 24.09.26 · VT2609-B01 Frankfurt 150 SA 06:00-18:00 · 11:00 514,80 € 46,80 €/h · 45,60 € geerbt + 1,20 € Ausgangswert – 514,80 € Fr 25.09.26 · VT2609-B01 Frankfurt 200 ARB 06:00-17:52 · 10:52 495,52 € 45,60 €/h · 45,60 € geerbt – 495,52 € Sa 26.09.26 · VT2609-B01 Frankfurt 275 MO LF 06:00-18:00 · 11:00 528,00 € 48,00 €/h · 45,60 € geerbt + 2,40 € Ausgangswert – 528,00 € So 27.09.26 · VT2609-B01 ",
+        "ligne_2026-09_m04": [
+          "M04 Oliver Grant",
+          "7",
+          "71:29",
+          "3807,30 €",
+          "297,00 €",
+          "4104,30 €",
+          "–",
+          "4104,30 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "detail_2026-09_m04": "Do 24.09.26 · VT2609-B01 Frankfurt 175 SA W 06:00-18:00 · 11:00 580,80 € 52,80 €/h · 51,60 € geerbt + 1,20 € Ausgangswert – 580,80 € Fr 25.09.26 · VT2609-B01 Frankfurt 225 ARB W 13:00-19:00 · 5:30 288,20 € 52,40 €/h · 51,60 € geerbt + 0,80 € Ausgangswert – 288,20 € Sa 26.09.26 · VT2609-B01 Frankfurt 300 SAS 06:00-18:04 · 11:04 597,60 € 54,00 €/h · 51,60 € geerbt + 2,40 € Ausgangswert – 597,60 € So",
+        "ligne_2026-09_m05": [
+          "M05 Lukas Brandt🤒 1 KRANKABW. BEZ. 374,40 €",
+          "6",
+          "60:46",
+          "2936,70 €",
+          "270,60 €",
+          "3581,70 €",
+          "–",
+          "3581,70 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "detail_2026-09_m05": "Do 24.09.26 · VT2609-B01 Frankfurt 100 SI 13:00-19:00 · 5:30 257,40 € 46,80 €/h · 46,80 € geerbt – 257,40 € Fr 25.09.26 · VT2609-B07 Kaiserslautern 150 SA 06:00-18:11 · 11:11 536,80 € 48,00 €/h · 46,80 € geerbt + 1,20 € Ausgangswert – 536,80 € Sa 26.09.26 · VT2609-B01 Frankfurt 275 MO LF 06:00-18:05 · 11:05 545,30 € 49,20 €/h · 46,80 € geerbt + 2,40 € Ausgangswert – 545,30 € So 27.09.26 · VT2609-B",
+        "ligne_2026-09_m06": [
+          "M06 Andrei Popescu🤒 1 KRANK🎓 1 UPABW. BEZ. 710,40 €",
+          "5",
+          "49:29",
+          "2241,04 €",
+          "250,80 €",
+          "3202,24 €",
+          "–",
+          "3202,24 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "detail_2026-09_m06": "Do 24.09.26 · VT2609-B02 Mannheim 200 ARB 06:00-18:00 · 11:00 488,40 € 44,40 €/h · 44,40 € geerbt – 488,40 € Fr 25.09.26 · VT2609-B02 Mannheim 225 ARB W 13:00-19:00 · 5:30 248,60 € 45,20 €/h · 44,40 € geerbt + 0,80 € Ausgangswert – 248,60 € Sa 26.09.26 · VT2609-B02 Mannheim 250 BE 06:00-17:59 · 10:59 500,84 € 45,60 €/h · 44,40 € geerbt + 1,20 € Ausgangswert – 500,84 € So 27.09.26 · VT2609-B02 Mann",
+        "ligne_2026-09_m07": [
+          "M07 Kamil Nowak🤒 1 KRANKABW. BEZ. 412,80 €",
+          "6",
+          "60:20",
+          "3185,30 €",
+          "297,00 €",
+          "3895,10 €",
+          "–",
+          "3895,10 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "detail_2026-09_m07": "Do 24.09.26 · VT2609-B06 Nürnberg 100 SI 06:00-18:00 · 11:00 567,60 € 51,60 €/h · 51,60 € geerbt – 567,60 € Fr 25.09.26 · VT2609-B06 Nürnberg 175 SA W 13:00-19:00 · 5:30 290,40 € 52,80 €/h · 51,60 € geerbt + 1,20 € Ausgangswert – 290,40 € Sa 26.09.26 · VT2609-B06 Nürnberg 300 SAS 06:00-17:45 · 10:45 580,50 € 54,00 €/h · 51,60 € geerbt + 2,40 € Ausgangswert – 580,50 € So 27.09.26 · VT2609-B06 Nürnb",
+        "ligne_2026-09_m08": [
+          "M08 Léa Martin🤒 1 KRANKABW. BEZ. 364,80 €",
+          "6",
+          "58:17",
+          "2744,80 €",
+          "257,40 €",
+          "3367,00 €",
+          "–",
+          "3367,00 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "detail_2026-09_m08": "Do 24.09.26 · VT2609-B03 Karlsruhe 150 SA 06:00-18:00 · 11:00 514,80 € 46,80 €/h · 45,60 € geerbt + 1,20 € Ausgangswert – 514,80 € Fr 25.09.26 · VT2609-B03 Karlsruhe 200 ARB 13:00-19:00 · 5:30 250,80 € 45,60 €/h · 45,60 € geerbt – 250,80 € Sa 26.09.26 · VT2609-B03 Karlsruhe 275 MO LF 06:00-17:47 · 10:47 517,60 € 48,00 €/h · 45,60 € geerbt + 2,40 € Ausgangswert – 517,60 € So 27.09.26 · VT2609-B03 K",
+        "ligne_2026-09_m09": [
+          "M09 Mehmet Yıldız🤒 1 KRANKABW. BEZ. 355,20 €",
+          "6",
+          "57:10",
+          "2631,20 €",
+          "336,30 €",
+          "3322,70 €",
+          "–",
+          "3322,70 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "detail_2026-09_m09": "Do 24.09.26 · VT2609-B02 Mannheim 425 WS HFE 06:00-18:16 · 11:16 527,28 € 46,80 €/h · 44,40 € geerbt + 2,40 € eigen – 527,28 € Fr 25.09.26 · VT2609-B02 Mannheim 225 ARB W 13:00-19:00 · 5:30 248,60 € 45,20 €/h · 44,40 € geerbt + 0,80 € Ausgangswert – 248,60 € Sa 26.09.26 · VT2609-B02 Mannheim 250 BE 06:00-18:00 · 11:00 501,60 € 45,60 €/h · 44,40 € geerbt + 1,20 € Ausgangswert – 501,60 € So 27.09.26",
+        "ligne_2026-09_m10": [
+          "M10 Tobias Reim🤒 1 KRANKABW. BEZ. 403,20 €",
+          "6",
+          "49:42",
+          "2564,52 €",
+          "283,80 €",
+          "3251,52 €",
+          "–",
+          "3251,52 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "detail_2026-09_m10": "Do 24.09.26 · VT2609-B02 Mannheim 100 SI 13:00-19:00 · 5:30 277,20 € 50,40 €/h · 50,40 € geerbt – 277,20 € So 27.09.26 · VT2609-B03 Karlsruhe 150 SA 06:00-18:00 · 11:00 567,60 € 51,60 €/h · 50,40 € geerbt + 1,20 € Ausgangswert Sonntagszuschlag 283,80 € 851,40 € Mo 28.09.26 · VT2609-B02 Mannheim 150 SA 06:00-17:56 · 10:56 564,16 € 51,60 €/h · 50,40 € geerbt + 1,20 € Ausgangswert – 564,16 € Di 29.09",
+        "ligne_2026-09_m11": [
+          "M11 Sarah Collins🤒 1 KRANK🎓 1 UPABW. BEZ. 844,80 €",
+          "6",
+          "49:40",
+          "2715,20 €",
+          "303,60 €",
+          "3863,60 €",
+          "−35,00 €",
+          "3828,60 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "detail_2026-09_m11": "Do 24.09.26 · VT2609-B03 Karlsruhe 175 SA W 06:00-18:00 · 11:00 594,00 € 54,00 €/h · 52,80 € geerbt + 1,20 € Ausgangswert – 594,00 € Fr 25.09.26 · VT2609-B03 Karlsruhe 250 BE 13:00-19:00 · 5:30 297,00 € 54,00 €/h · 52,80 € geerbt + 1,20 € Ausgangswert – 297,00 € Sa 26.09.26 · VT2609-B03 Karlsruhe 275 MO LF 06:00-18:10 · 11:10 616,40 € 55,20 €/h · 52,80 € geerbt + 2,40 € Ausgangswert – 616,40 € So ",
+        "ligne_2026-09_m12": [
+          "M12 Ioana Dumitru🤒 1 KRANK🎓 1 UPABW. BEZ. 345,60 €",
+          "5",
+          "49:32",
+          "2188,28 €",
+          "250,80 €",
+          "2784,68 €",
+          "–",
+          "2784,68 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "detail_2026-09_m12": "Do 24.09.26 · VT2609-B04 Saarbrücken 100 SI 06:00-18:00 · 11:00 475,20 € 43,20 €/h · 43,20 € geerbt – 475,20 € Fr 25.09.26 · VT2609-B04 Saarbrücken 200 ARB 13:00-19:00 · 5:30 237,60 € 43,20 €/h · 43,20 € geerbt – 237,60 € Sa 26.09.26 · VT2609-B04 Saarbrücken 225 ARB W 06:00-18:00 · 11:00 484,00 € 44,00 €/h · 43,20 € geerbt + 0,80 € Ausgangswert – 484,00 € So 27.09.26 · VT2609-B04 Saarbrücken 300 S",
+        "ligne_2026-09_m13": [
+          "M13 Piotr Zieliński🎓 1 UPABW. BEZ. 326,40 €",
+          "6",
+          "60:40",
+          "2561,40 €",
+          "231,00 €",
+          "3118,80 €",
+          "–",
+          "3118,80 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "detail_2026-09_m13": "Do 24.09.26 · VT2609-B04 Saarbrücken 150 SA 06:00-18:00 · 11:00 462,00 € 42,00 €/h · 40,80 € geerbt + 1,20 € Ausgangswert – 462,00 € Fr 25.09.26 · VT2609-B04 Saarbrücken 175 SA W 13:00-19:00 · 5:30 231,00 € 42,00 €/h · 40,80 € geerbt + 1,20 € Ausgangswert – 231,00 € Sa 26.09.26 · VT2609-B04 Saarbrücken 250 BE 06:00-18:00 · 11:00 462,00 € 42,00 €/h · 40,80 € geerbt + 1,20 € Ausgangswert – 462,00 € ",
+        "ligne_2026-09_m14": [
+          "M14 Stefan Huber🤒 1 KRANK🎓 1 UPABW. BEZ. 960,00 €",
+          "5",
+          "50:15",
+          "3087,50 €",
+          "343,20 €",
+          "4390,70 €",
+          "–",
+          "4390,70 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "detail_2026-09_m14": "Do 24.09.26 · VT2609-B06 Nürnberg 100 SI 06:00-18:00 · 11:00 660,00 € 60,00 €/h · 60,00 € geerbt – 660,00 € Fr 25.09.26 · VT2609-B06 Nürnberg 225 ARB W 13:00-19:00 · 5:30 334,40 € 60,80 €/h · 60,00 € geerbt + 0,80 € Ausgangswert – 334,40 € Sa 26.09.26 · VT2609-B06 Nürnberg 275 MO LF 06:00-17:45 · 10:45 657,90 € 61,20 €/h · 60,00 € geerbt + 1,20 € eigen – 657,90 € So 27.09.26 · VT2609-B06 Nürnberg ",
+        "ligne_2026-09_m15": [
+          "M15 Burak Şahin🤒 1 KRANK🏖 1 URLAUB🎓 1 UPABW. BEZ. 1036,80 €",
+          "4",
+          "38:18",
+          "1680,96 €",
+          "244,20 €",
+          "2961,96 €",
+          "–",
+          "2961,96 €",
+          "💶 Lohn freigeben ▾"
+        ],
+        "detail_2026-09_m15": "Do 24.09.26 · VT2609-B06 Nürnberg 200 ARB 06:00-17:48 · 10:48 466,56 € 43,20 €/h · 43,20 € geerbt – 466,56 € Fr 25.09.26 · VT2609-B06 Nürnberg 200 ARB 13:00-19:00 · 5:30 237,60 € 43,20 €/h · 43,20 € geerbt – 237,60 € Sa 26.09.26 · VT2609-B06 Nürnberg 250 BE 06:00-18:00 · 11:00 488,40 € 44,40 €/h · 43,20 € geerbt + 1,20 € Ausgangswert – 488,40 € So 27.09.26 · VT2609-B06 Nürnberg 375 HIB 06:00-18:00",
+        "monat_2026-10": {
+          "trouve": true,
+          "mois": "Oktober 2026",
+          "zeilen": 15,
+          "visites": [
+            "September 2026",
+            "Oktober 2026"
+          ],
+          "bloque": false,
+          "budget_depasse": false,
+          "fehler": null,
+          "dauer_ms": 803
+        },
+        "ligne_2026-10_m01": [
+          "M01 Jonas Weber🤒 1 KRANK🏖 1 URLAUBABW. BEZ. 787,20 €",
+          "5",
+          "43:14",
+          "2173,28 €",
+          "976,80 €",
+          "3937,28 €",
+          "−300,00 €",
+          "3637,28 €",
+          "💶 Lohn freigeben ▴"
+        ],
+        "detail_2026-10_m01": "Do 01.10.26 · VT2609-B05 Darmstadt 150 SA 13:00-19:00 · 5:30 277,20 € 50,40 €/h · 49,20 € geerbt + 1,20 € Ausgangswert – 277,20 € Sa 03.10.26 · VT2609-B05 Darmstadt 250 BE 06:00-18:00 · 11:00 554,40 € 50,40 €/h · 49,20 € geerbt + 1,20 € Ausgangswert Feiertagszuschlag 693,00 € 1247,40 € So 04.10.26 · VT2609-B05 Darmstadt 300 SAS 06:00-18:00 · 11:00 567,60 € 51,60 €/h · 49,20 € geerbt + 2,40 € Ausga",
+        "ligne_2026-10_m02": [
+          "M02 Emre Kaya🏖 1 URLAUBABW. BEZ. 374,40 €",
+          "6",
+          "56:40",
+          "2718,00 €",
+          "930,60 €",
+          "4023,00 €",
+          "–",
+          "4023,00 €",
+          "💶 Lohn freigeben ▴"
+        ],
+        "detail_2026-10_m02": "Do 01.10.26 · VT2609-B05 Darmstadt 100 SI 13:00-19:00 · 5:30 257,40 € 46,80 €/h · 46,80 € geerbt – 257,40 € Fr 02.10.26 · VT2609-B05 Darmstadt 175 SA W 06:00-18:00 · 11:00 528,00 € 48,00 €/h · 46,80 € geerbt + 1,20 € Ausgangswert – 528,00 € Sa 03.10.26 · VT2609-B05 Darmstadt 250 BE 06:00-18:00 · 11:00 528,00 € 48,00 €/h · 46,80 € geerbt + 1,20 € Ausgangswert Feiertagszuschlag 660,00 € 1188,00 € So",
+        "ligne_2026-10_m03": [
+          "M03 Camille Perrin🤒 1 KRANK🏖 1 URLAUBABW. BEZ. 729,60 €",
+          "5",
+          "43:31",
+          "2027,58 €",
+          "976,50 €",
+          "3733,68 €",
+          "–",
+          "3733,68 €",
+          "💶 Lohn freigeben ▴"
+        ],
+        "detail_2026-10_m03": "Do 01.10.26 · VT2609-B01 Frankfurt 200 ARB 22:00-06:00 · 7:30 342,00 € 45,60 €/h · 45,60 € geerbt Nachtzuschlag 85,50 € 427,50 € Sa 03.10.26 · VT2609-B01 Frankfurt 200 ARB 06:00-18:00 · 11:00 501,60 € 45,60 €/h · 45,60 € geerbt Feiertagszuschlag 627,00 € 1128,60 € So 04.10.26 · VT2609-B01 Frankfurt 275 MO LF 06:00-18:00 · 11:00 528,00 € 48,00 €/h · 45,60 € geerbt + 2,40 € Ausgangswert Sonntagszusc",
+        "ligne_2026-10_m04": [
+          "M04 Oliver Grant🤒 1 KRANK🏖 1 URLAUB🎓 1 UPABW. BEZ. 1238,40 €",
+          "4",
+          "27:10",
+          "1447,60 €",
+          "848,10 €",
+          "3534,10 €",
+          "−200,00 €",
+          "3334,10 €",
+          "💶 Lohn freigeben ▴"
+        ],
+        "detail_2026-10_m04": "Do 01.10.26 · VT2609-B01 Frankfurt 250 BE 13:00-19:00 · 5:30 290,40 € 52,80 €/h · 51,60 € geerbt + 1,20 € Ausgangswert – 290,40 € Sa 03.10.26 · VT2609-B07 Kaiserslautern 300 SAS 06:00-18:00 · 11:00 594,00 € 54,00 €/h · 51,60 € geerbt + 2,40 € Ausgangswert Feiertagszuschlag 742,50 € 1336,50 € So 04.10.26 · VT2609-B07 Kaiserslautern 175 SA W 08:00-12:00 · 4:00 211,20 € 52,80 €/h · 51,60 € geerbt + 1",
+        "ligne_2026-10_m05": [
+          "M05 Lukas Brandt🏖 1 URLAUB🎓 1 UPABW. BEZ. 748,80 €",
+          "5",
+          "38:10",
+          "1845,60 €",
+          "947,10 €",
+          "3541,50 €",
+          "–",
+          "3541,50 €",
+          "💶 Lohn freigeben ▴"
+        ],
+        "detail_2026-10_m05": "Do 01.10.26 · VT2609-B01 Frankfurt 150 SA 13:00-19:00 · 5:30 264,00 € 48,00 €/h · 46,80 € geerbt + 1,20 € Ausgangswert – 264,00 € Sa 03.10.26 · VT2609-B01 Frankfurt 275 MO LF 06:00-18:00 · 11:00 541,20 € 49,20 €/h · 46,80 € geerbt + 2,40 € Ausgangswert Feiertagszuschlag 676,50 € 1217,70 € So 04.10.26 · VT2609-B07 Kaiserslautern 350 HBÜP 06:00-18:00 · 11:00 541,20 € 49,20 €/h · 46,80 € geerbt + 2,4",
+        "ligne_2026-10_m06": [
+          "M06 Andrei Popescu🏖 1 URLAUBABW. BEZ. 355,20 €",
+          "6",
+          "55:54",
+          "2530,36 €",
+          "877,80 €",
+          "3763,36 €",
+          "–",
+          "3763,36 €",
+          "💶 Lohn freigeben ▴"
+        ],
+        "detail_2026-10_m06": "Do 01.10.26 · VT2609-B02 Mannheim 200 ARB 13:00-19:00 · 5:30 244,20 € 44,40 €/h · 44,40 € geerbt – 244,20 € Fr 02.10.26 · VT2609-B02 Mannheim 225 ARB W 06:00-18:00 · 11:00 497,20 € 45,20 €/h · 44,40 € geerbt + 0,80 € Ausgangswert – 497,20 € Sa 03.10.26 · VT2609-B02 Mannheim 250 BE 06:00-18:00 · 11:00 501,60 € 45,60 €/h · 44,40 € geerbt + 1,20 € Ausgangswert Feiertagszuschlag 627,00 € 1128,60 € So ",
+        "ligne_2026-10_m07": [
+          "M07 Kamil Nowak🏖 1 URLAUB🎓 1 UPABW. BEZ. 825,60 €",
+          "5",
+          "43:00",
+          "2278,20 €",
+          "1039,50 €",
+          "4143,30 €",
+          "−250,00 €",
+          "3893,30 €",
+          "💶 Lohn freigeben ▴"
+        ],
+        "detail_2026-10_m07": "Do 01.10.26 · VT2609-B06 Nürnberg 175 SA W 13:00-19:00 · 5:30 290,40 € 52,80 €/h · 51,60 € geerbt + 1,20 € Ausgangswert – 290,40 € Sa 03.10.26 · VT2609-B06 Nürnberg 300 SAS 06:00-18:00 · 11:00 594,00 € 54,00 €/h · 51,60 € geerbt + 2,40 € Ausgangswert Feiertagszuschlag 742,50 € 1336,50 € So 04.10.26 · VT2609-B06 Nürnberg 350 HBÜP 06:00-18:00 · 11:00 594,00 € 54,00 €/h · 51,60 € geerbt + 2,40 € Ausg",
+        "ligne_2026-10_m08": [
+          "M08 Léa Martin🏖 1 URLAUB🎓 1 UPABW. BEZ. 729,60 €",
+          "5",
+          "46:10",
+          "2180,40 €",
+          "917,40 €",
+          "3827,40 €",
+          "–",
+          "3827,40 €",
+          "💶 Lohn freigeben ▴"
+        ],
+        "detail_2026-10_m08": "Do 01.10.26 · VT2609-B03 Karlsruhe 200 ARB 13:00-19:00 · 5:30 250,80 € 45,60 €/h · 45,60 € geerbt – 250,80 € Sa 03.10.26 · VT2609-B03 Karlsruhe 275 MO LF 06:00-18:00 · 11:00 528,00 € 48,00 €/h · 45,60 € geerbt + 2,40 € Ausgangswert Feiertagszuschlag 660,00 € 1188,00 € So 04.10.26 · VT2609-B03 Karlsruhe 325 BÜP 06:00-18:00 · 11:00 514,80 € 46,80 €/h · 45,60 € geerbt + 1,20 € Ausgangswert Sonntagszu",
+        "ligne_2026-10_m09": [
+          "M09 Mehmet Yıldız🏖 1 URLAUB🎓 1 UPABW. BEZ. 710,40 €",
+          "5",
+          "43:05",
+          "1960,20 €",
+          "872,30 €",
+          "3542,90 €",
+          "–",
+          "3542,90 €",
+          "💶 Lohn freigeben ▴"
+        ],
+        "detail_2026-10_m09": "Fr 02.10.26 · VT2609-B02 Mannheim 175 SA W 13:00-19:00 · 5:30 250,80 € 45,60 €/h · 44,40 € geerbt + 1,20 € Ausgangswert – 250,80 € Sa 03.10.26 · VT2609-B02 Mannheim 225 ARB W 06:00-18:00 · 11:00 497,20 € 45,20 €/h · 44,40 € geerbt + 0,80 € Ausgangswert Feiertagszuschlag 621,50 € 1118,70 € So 04.10.26 · VT2609-B02 Mannheim 250 BE 06:00-18:00 · 11:00 501,60 € 45,60 €/h · 44,40 € geerbt + 1,20 € Ausg",
+        "ligne_2026-10_m10": [
+          "M10 Tobias Reim🏖 1 URLAUB🎓 1 UPABW. BEZ. 806,40 €",
+          "5",
+          "42:22",
+          "2168,28 €",
+          "983,40 €",
+          "3958,08 €",
+          "–",
+          "3958,08 €",
+          "💶 Lohn freigeben ▴"
+        ],
+        "detail_2026-10_m10": "Do 01.10.26 · VT2609-B02 Mannheim 150 SA 13:00-19:00 · 5:30 283,80 € 51,60 €/h · 50,40 € geerbt + 1,20 € Ausgangswert – 283,80 € Sa 03.10.26 · VT2609-B03 Karlsruhe 200 ARB 06:00-18:00 · 11:00 554,40 € 50,40 €/h · 50,40 € geerbt Feiertagszuschlag 693,00 € 1247,40 € So 04.10.26 · VT2609-B02 Mannheim 300 SAS 06:00-18:00 · 11:00 580,80 € 52,80 €/h · 50,40 € geerbt + 2,40 € Ausgangswert Sonntagszuschla",
+        "ligne_2026-10_m11": [
+          "M11 Sarah Collins🏖 1 URLAUBABW. BEZ. 422,40 €",
+          "6",
+          "47:46",
+          "2618,60 €",
+          "1062,60 €",
+          "4103,60 €",
+          "–",
+          "4103,60 €",
+          "💶 Lohn freigeben ▴"
+        ],
+        "detail_2026-10_m11": "Do 01.10.26 · VT2609-B03 Karlsruhe 250 BE 13:00-19:00 · 5:30 297,00 € 54,00 €/h · 52,80 € geerbt + 1,20 € Ausgangswert – 297,00 € Fr 02.10.26 · VT2609-B07 Kaiserslautern 175 SA W 08:00-11:58 · 3:58 214,20 € 54,00 €/h · 52,80 € geerbt + 1,20 € Ausgangswert – 214,20 € Sa 03.10.26 · VT2609-B03 Karlsruhe 275 MO LF 06:00-18:00 · 11:00 607,20 € 55,20 €/h · 52,80 € geerbt + 2,40 € Ausgangswert Feiertagsz",
+        "ligne_2026-10_m12": [
+          "M12 Ioana Dumitru🏖 1 URLAUBABW. BEZ. 345,60 €",
+          "6",
+          "59:11",
+          "2605,12 €",
+          "855,80 €",
+          "3806,52 €",
+          "−150,00 €",
+          "3656,52 €",
+          "💶 Lohn freigeben ▴"
+        ],
+        "detail_2026-10_m12": "Do 01.10.26 · VT2609-B04 Saarbrücken 100 SI 13:00-19:00 · 5:30 237,60 € 43,20 €/h · 43,20 € geerbt – 237,60 € Fr 02.10.26 · VT2609-B04 Saarbrücken 200 ARB 06:00-18:00 · 11:00 475,20 € 43,20 €/h · 43,20 € geerbt – 475,20 € Sa 03.10.26 · VT2609-B04 Saarbrücken 225 ARB W 06:00-18:00 · 11:00 484,00 € 44,00 €/h · 43,20 € geerbt + 0,80 € Ausgangswert Feiertagszuschlag 605,00 € 1089,00 € So 04.10.26 · VT",
+        "ligne_2026-10_m13": [
+          "M13 Piotr Zieliński🤒 1 KRANK🏖 1 URLAUBABW. BEZ. 652,80 €",
+          "5",
+          "47:17",
+          "1999,10 €",
+          "808,50 €",
+          "3460,40 €",
+          "–",
+          "3460,40 €",
+          "💶 Lohn freigeben ▴"
+        ],
+        "detail_2026-10_m13": "Do 01.10.26 · VT2609-B04 Saarbrücken 175 SA W 13:00-19:00 · 5:30 231,00 € 42,00 €/h · 40,80 € geerbt + 1,20 € Ausgangswert – 231,00 € Sa 03.10.26 · VT2609-B04 Saarbrücken 250 BE 06:00-18:00 · 11:00 462,00 € 42,00 €/h · 40,80 € geerbt + 1,20 € Ausgangswert Feiertagszuschlag 577,50 € 1039,50 € So 04.10.26 · VT2609-B04 Saarbrücken 325 BÜP 06:00-18:00 · 11:00 462,00 € 42,00 €/h · 40,80 € geerbt + 1,20",
+        "ligne_2026-10_m14": [
+          "M14 Stefan Huber🏖 1 URLAUBABW. BEZ. 480,00 €",
+          "5",
+          "41:22",
+          "2497,40 €",
+          "1271,90 €",
+          "4249,30 €",
+          "−400,00 €",
+          "3849,30 €",
+          "💶 Lohn freigeben ▴"
+        ],
+        "detail_2026-10_m14": "Do 01.10.26 · VT2609-B06 Nürnberg 100 SI 22:00-06:00 · 7:30 450,00 € 60,00 €/h · 60,00 € geerbt Nachtzuschlag 112,50 € 562,50 € Sa 03.10.26 · VT2609-B06 Nürnberg 100 SI 06:00-18:00 · 11:00 660,00 € 60,00 €/h · 60,00 € geerbt Feiertagszuschlag 825,00 € 1485,00 € So 04.10.26 · VT2609-B06 Nürnberg 225 ARB W 06:00-18:00 · 11:00 668,80 € 60,80 €/h · 60,00 € geerbt + 0,80 € Ausgangswert Sonntagszuschlag",
+        "ligne_2026-10_m15": [
+          "M15 Burak Şahin",
+          "4",
+          "34:41",
+          "1526,74 €",
+          "848,10 €",
+          "2374,84 €",
+          "–",
+          "2374,84 €",
+          "💶 Lohn freigeben ▴"
+        ],
+        "detail_2026-10_m15": "Do 01.10.26 · VT2609-B06 Nürnberg 425 WS HFE 13:00-19:00 · 5:30 244,20 € 44,40 €/h · 43,20 € geerbt + 1,20 € Ausgangswert – 244,20 € Fr 02.10.26 · VT2609-B06 Nürnberg 150 SA 08:00-15:41 · 7:11 318,94 € 44,40 €/h · 43,20 € geerbt + 1,20 € Ausgangswert – 318,94 € Sa 03.10.26 · VT2609-B06 Nürnberg 150 SA 06:00-18:00 · 11:00 488,40 € 44,40 €/h · 43,20 € geerbt + 1,20 € Ausgangswert Feiertagszuschlag 6"
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "ROUGE",
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 0.2,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · JOSAN"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-11T07:14:26.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 11,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 10,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 88,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

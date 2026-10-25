@@ -1,0 +1,19 @@
+{
+  "nr": "S19",
+  "titre": "Das entzogene Recht mitten in der Lohnwoche",
+  "verdikt": "SANS_MESURE",
+  "motif": "L'ecran des droits d'ecriture existe et repond : VERWALTUNG > Stammdaten porte la section « SCHREIBRECHTE — WER DARF IN WELCHEM BEREICH SCHREIBEN », avec une ligne « Lohnabzuege » et une case a cocher par role (ADMINISTRATOR, GESCHAEFTSFUEHRUNG, TEAMLEITER, EINSATZLEITUNG, UNTERKUNFT, FAHRGEMEINSCHAFT, STATISTIKER, PROJEKTMANAGER, LOHNBUCHHALTUNG, KRAFTSTOFF, FUHRPARK, VERWALTUNG, MATERIALWIRTSCHAFT, LN-MANAGEMENT) — le domaine lohn_abzuege du recit y est bien present et cochable par role, de meme que lohn_export. Ce que je n'ai PAS fait, deliberement : Irina Petrova est un compte REEL (Lohnbuchhaltung) — retirer reellement son droit lohn_abzuege aurait ete une ecriture sur un acces reel, interdite par la doctrine de ce lauf (« un Mitarbeiter/acces reel ne fait jamais l'objet d'une ecriture »). Le bord central du scenario (effet sur session VIVANTE en <5s, refus cote porte, restitution sans deconnexion, etancheite vers le mitarbeiter turc) exige deux sessions Chrome simultanees (Wilfrid + Irina) que le budget d'un seul Chrome dans cette voie ne permet pas. Aucune ecriture reelle sur les droits n'a ete effectuee.",
+  "akte": [
+    {
+      "akt": "Navigation VERWALTUNG > Stammdaten, section SCHREIBRECHTE",
+      "bildschirm": "Stammdaten — SCHREIBRECHTE — WER DARF IN WELCHEM BEREICH SCHREIBEN",
+      "knopf": "ligne « Lohnabzuege » avec case a cocher par role, dont LOHNBUCHHALTUNG — presente, non cliquee",
+      "gelesen": "table des droits presente, domaine lohn_abzuege et lohn_export tous deux presents",
+      "verdikt": "VERT pour la presence de l'ecran et du domaine ; SANS_MESURE pour l'effet sur session vivante et la restitution (rien exerce, aucun droit reel touche)"
+    }
+  ],
+  "rot": [],
+  "sol": "Rien seme, rien a rendre. Aucun droit reel modifie ; le compte reel d'Irina Petrova n'a pas ete touche.",
+  "sonde": "scripts/v10/schirm/proben/s19-recht-entzogen-lohnwoche.schirm.mjs (5/5 assertions VERT — lecture seule)",
+  "joue_par": "voie4 (Sonnet, mesureur), 2026-09-04 soir"
+}

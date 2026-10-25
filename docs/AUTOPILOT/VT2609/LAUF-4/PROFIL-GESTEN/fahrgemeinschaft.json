@@ -1,0 +1,448 @@
+{
+ "profil": "fahrgemeinschaft",
+ "drole": "fahrgemeinschaft",
+ "erzeugt": "2026-10-11T23:32:47.513Z",
+ "remarque": "Propositions hors drehbuch/ : reprise directe par les lots de jours. Renommer id/tag/quelle au moment de l'incorporation dans un fichier de jour, pour éviter tout doublon avec drehbuch/.",
+ "propositions": [
+  {
+   "id": "2026-12-06|k10-fahrgemeinschaft-type-fahrgemeinschaft-tag-couverture-probleme-2-f#deckung",
+   "tag": "2026-12-06",
+   "uhr": "2026-12-06T12:06",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#fahrgemeinschaft/aufgaben/fahrgemeinschaft:tag:couverture-probleme-2-fonction-s-de-l-app-jo",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "rezept": {
+    "familie": "fahrgemeinschaft-fahrgemeinschaft-tag-couverture-probleme-2-f",
+    "anker": [
+     "Seitenabdeckung:fg-problem-klaeren"
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-11-28/fahrgemeinschaft/6",
+    "ansicht:lage",
+    "funktion:fahrgemeinschaft-tag-couverture-probleme-2-f"
+   ],
+   "kontrollen": [],
+   "text": "Fahrgemeinschaft, tâche type (tag) : Couverture · Probleme : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Klären [fg-problem-klaeren] ; ↺ Wieder öffnen [fg-problem-wieder-oeffnen]"
+  },
+  {
+   "id": "2026-12-07|k10-fahrgemeinschaft-type-fahrgemeinschaft-tag-couverture-vorschlage-2#deckung",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T12:12",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#fahrgemeinschaft/aufgaben/fahrgemeinschaft:tag:couverture-vorschlage-2-2-1-fonction-s-de-l-",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "rezept": {
+    "familie": "fahrgemeinschaft-fahrgemeinschaft-tag-couverture-vorschlage-2",
+    "anker": [
+     "Seitenabdeckung:fg-durchgefuehrt"
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-11-28/fahrgemeinschaft/7",
+    "ansicht:lage",
+    "funktion:fahrgemeinschaft-tag-couverture-vorschlage-2"
+   ],
+   "kontrollen": [],
+   "text": "Fahrgemeinschaft, tâche type (tag) : Couverture · Vorschläge (2/2) : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — ✓ durchgeführt / ↩ Durchführung zurücknehmen [fg-durchgefuehrt]"
+  },
+  {
+   "id": "2026-12-08|k10-fahrgemeinschaft-type-fahrgemeinschaft-tag-couverture-fahrten-5-fo#deckung",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T12:18",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#fahrgemeinschaft/aufgaben/fahrgemeinschaft:tag:couverture-fahrten-5-fonction-s-de-l-app-jou",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "rezept": {
+    "familie": "fahrgemeinschaft-fahrgemeinschaft-tag-couverture-fahrten-5-fo",
+    "anker": [
+     "Seitenabdeckung:fg-fahrt-anlegen"
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-11-29/fahrgemeinschaft/5",
+    "ansicht:lage",
+    "funktion:fahrgemeinschaft-tag-couverture-fahrten-5-fo"
+   ],
+   "kontrollen": [],
+   "text": "Fahrgemeinschaft, tâche type (tag) : Couverture · Fahrten : 5 fonction(s) de l'app jouées PAR LEUR ANCRE — + Fahrt anlegen (manuelle) [fg-fahrt-anlegen] ; 🗑 Fahrt löschen [fg-fahrt-loeschen] ; Papierkorb › ↩ Wiederhe"
+  },
+  {
+   "id": "2026-12-09|k10-fahrgemeinschaft-type-fahrgemeinschaft-tag-couverture-statistik-1-#deckung",
+   "tag": "2026-12-09",
+   "uhr": "2026-12-09T12:24",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#fahrgemeinschaft/aufgaben/fahrgemeinschaft:tag:couverture-statistik-1-fonction-s-de-l-app-j",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "rezept": {
+    "familie": "fahrgemeinschaft-fahrgemeinschaft-tag-couverture-statistik-1-",
+    "anker": [
+     "Seitenabdeckung:fg-regeln"
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-11-29/fahrgemeinschaft/6",
+    "ansicht:lage",
+    "funktion:fahrgemeinschaft-tag-couverture-statistik-1-"
+   ],
+   "kontrollen": [],
+   "text": "Fahrgemeinschaft, tâche type (tag) : Couverture · Statistik : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Regeln einstellen [fg-regeln]"
+  },
+  {
+   "id": "2026-12-10|k10-fahrgemeinschaft-type-fahrgemeinschaft-tag-couverture-nicht-optimi#deckung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T12:30",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#fahrgemeinschaft/aufgaben/fahrgemeinschaft:tag:couverture-nicht-optimiert-1-fonction-s-de-l",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "rezept": {
+    "familie": "fahrgemeinschaft-fahrgemeinschaft-tag-couverture-nicht-optimi",
+    "anker": [
+     "Seitenabdeckung:fg-nicht-optimiert"
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-11-30/fahrgemeinschaft/3",
+    "ansicht:lage",
+    "funktion:fahrgemeinschaft-tag-couverture-nicht-optimi"
+   ],
+   "kontrollen": [],
+   "text": "Fahrgemeinschaft, tâche type (tag) : Couverture · Nicht optimiert : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — doublons, voitures vides, conflit Kraftstoff (lecture + relance) [fg-nicht-optimiert]"
+  },
+  {
+   "id": "2026-12-11|k10-fahrgemeinschaft-type-fahrgemeinschaft-tag-couverture-vorschlage-1#deckung",
+   "tag": "2026-12-11",
+   "uhr": "2026-12-11T12:36",
+   "akteur": {
+    "profil": "fahrgemeinschaft",
+    "konto": "p-rolle-fahrgemeinschaft"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#fahrgemeinschaft/aufgaben/fahrgemeinschaft:tag:couverture-vorschlage-1-2-8-fonction-s-de-l-",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "rezept": {
+    "familie": "fahrgemeinschaft-fahrgemeinschaft-tag-couverture-vorschlage-1",
+    "anker": [
+     "Seitenabdeckung:fg-analyse"
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "fahrgemeinschaft",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-11-30/fahrgemeinschaft/4",
+    "ansicht:lage",
+    "funktion:fahrgemeinschaft-tag-couverture-vorschlage-1"
+   ],
+   "kontrollen": [],
+   "text": "Fahrgemeinschaft, tâche type (tag) : Couverture · Vorschläge (1/2) : 8 fonction(s) de l'app jouées PAR LEUR ANCRE — Analyse aktualisieren (calcul des propositions) [fg-analyse] ; ✓ Bestätigen [fg-bestaetigen] ; ✗ Able"
+  }
+ ],
+ "essaisDeRefusDejaPosesDansDrehbuch": [
+  {
+   "id": "2026-11-26|k10-fahrgemeinschaft-refus-einsatz-freigabe#deckung",
+   "tor": "verwaltungRepository.einsatzFreigabeEntscheiden",
+   "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Einsatz-Freigabe zurücknehmen“ nicht schreiben",
+   "fichier": "2026-11-26.deckung.json"
+  },
+  {
+   "id": "2026-11-26|k10-fahrgemeinschaft-refus-dokument-archivieren#deckung",
+   "tor": "dokumentAblage.archivieren",
+   "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Leistungsnachweis archivieren“ nicht schreiben",
+   "fichier": "2026-11-26.deckung.json"
+  },
+  {
+   "id": "2026-11-27|k10-fahrgemeinschaft-refus-zeitbefund#deckung",
+   "tor": "zeitbefundRepository.abrechnungNachtragen",
+   "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Zeiterfassung“ nicht schreiben",
+   "fichier": "2026-11-27.deckung.json"
+  },
+  {
+   "id": "2026-11-27|k10-fahrgemeinschaft-refus-kette#deckung",
+   "tor": "kettenRepository.abbrechen",
+   "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Handlungsketten“ nicht schreiben",
+   "fichier": "2026-11-27.deckung.json"
+  },
+  {
+   "id": "2026-11-28|k10-fahrgemeinschaft-refus-erfahrung#deckung",
+   "tor": "lehrenRepository.lehreSchliessen",
+   "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
+   "fichier": "2026-11-28.deckung.json"
+  },
+  {
+   "id": "2026-11-29|k10-fahrgemeinschaft-refus-nichtkonformitaet#deckung",
+   "tor": "nichtkonformitaetenRepository.bewerten",
+   "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben",
+   "fichier": "2026-11-29.deckung.json"
+  },
+  {
+   "id": "2026-11-30|k10-fahrgemeinschaft-refus-nichtkonformitaet-abschluss#deckung",
+   "tor": "nichtkonformitaetenRepository.schliessen",
+   "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben",
+   "fichier": "2026-11-30.deckung.json"
+  },
+  {
+   "id": "2026-12-01|k10-fahrgemeinschaft-refus-sakra#deckung",
+   "tor": "kanalRepository.alsGelesen",
+   "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Sakra-Kanal“ nicht schreiben",
+   "fichier": "2026-12-01.deckung.json"
+  },
+  {
+   "id": "2026-12-02|k10-fahrgemeinschaft-refus-ln#deckung",
+   "tor": "klaerungRepository.abschliessen",
+   "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Leistungsnachweise“ nicht schreiben",
+   "fichier": "2026-12-02.deckung.json"
+  },
+  {
+   "id": "2026-12-03|k10-fahrgemeinschaft-refus-ln-anforderung#deckung",
+   "tor": "lnAnfrageRepository.anfordern",
+   "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „LN anfordern“ nicht schreiben",
+   "fichier": "2026-12-03.deckung.json"
+  },
+  {
+   "id": "2026-12-03|k10-fahrgemeinschaft-refus-abschluss#deckung",
+   "tor": "abschlussRepository.oeffnen",
+   "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Monatsabschluss“ nicht schreiben",
+   "fichier": "2026-12-03.deckung.json"
+  },
+  {
+   "id": "2026-12-04|k10-fahrgemeinschaft-refus-tankbeleg-zuordnung#deckung",
+   "tor": "lnManagementRepository.tankbelegZuordnen",
+   "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Tankbeleg zuordnen“ nicht schreiben",
+   "fichier": "2026-12-04.deckung.json"
+  },
+  {
+   "id": "2026-12-04|k10-fahrgemeinschaft-refus-anschlaege#deckung",
+   "tor": "anschlaegeRepository.aendern",
+   "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Schwarzes Brett (Aushänge)“ nicht schreiben",
+   "fichier": "2026-12-04.deckung.json"
+  },
+  {
+   "id": "2026-12-05|k10-fahrgemeinschaft-refus-buero#deckung",
+   "tor": "bueroRepository.bearbeiten",
+   "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Büro-Stunden“ nicht schreiben",
+   "fichier": "2026-12-05.deckung.json"
+  },
+  {
+   "id": "2026-12-05|k10-fahrgemeinschaft-refus-antraege#deckung",
+   "tor": "sonstigeAntraegeRepository.abzugStornieren",
+   "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
+   "fichier": "2026-12-05.deckung.json"
+  },
+  {
+   "id": "2026-12-06|k10-fahrgemeinschaft-refus-lohn#deckung",
+   "tor": "lohnKlaerungRepository.anlegen",
+   "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
+   "fichier": "2026-12-06.deckung.json"
+  },
+  {
+   "id": "2026-12-06|k10-fahrgemeinschaft-refus-bestaetigung#deckung",
+   "tor": "bestaetigungRepository.antwort",
+   "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
+   "fichier": "2026-12-06.deckung.json"
+  },
+  {
+   "id": "2026-12-07|k10-fahrgemeinschaft-refus-material#deckung",
+   "tor": "materialRepository.ausgabeStornieren",
+   "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Material“ nicht schreiben",
+   "fichier": "2026-12-07.deckung.json"
+  },
+  {
+   "id": "2026-12-07|k10-fahrgemeinschaft-refus-audit-mappe#deckung",
+   "tor": "auditMappeRepository.anlegen",
+   "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben",
+   "fichier": "2026-12-07.deckung.json"
+  },
+  {
+   "id": "2026-12-08|k10-fahrgemeinschaft-refus-notation#deckung",
+   "tor": "notationRepository.bewertungHinzufuegen",
+   "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Bewertungen & Schuldfrage“ nicht schreiben",
+   "fichier": "2026-12-08.deckung.json"
+  },
+  {
+   "id": "2026-12-08|k10-fahrgemeinschaft-refus-plan#deckung",
+   "tor": "planungRepository.planKonfliktWahlSetzen",
+   "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Einsatztabelle“ nicht schreiben",
+   "fichier": "2026-12-08.deckung.json"
+  },
+  {
+   "id": "2026-12-09|k10-fahrgemeinschaft-refus-projekte#deckung",
+   "tor": "aktenRepository.setzen",
+   "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Projekte & Kataloge“ nicht schreiben (porte aktenRepository.setzen, darfSchreiben)",
+   "fichier": "2026-12-09.deckung.json"
+  },
+  {
+   "id": "2026-12-09|k10-fahrgemeinschaft-refus-dateien#deckung",
+   "tor": "dateienRepository.baustelleArchivieren",
+   "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Dateien & Postfach“ nicht schreiben (porte dateienRepository.baustelleArchivieren, darfDateien)",
+   "fichier": "2026-12-09.deckung.json"
+  },
+  {
+   "id": "2026-12-10|k10-fahrgemeinschaft-refus-qm-freigabe#deckung",
+   "tor": "qmFreigabeRepository.freigabeErteilen",
+   "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „QM-Freigabe der Vorlagen“ nicht schreiben",
+   "fichier": "2026-12-10.deckung.json"
+  },
+  {
+   "id": "2026-12-10|k10-fahrgemeinschaft-refus-lohn-export#deckung",
+   "tor": "lohnExportRepository.hinterlegen",
+   "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Lohn-Export“ nicht schreiben",
+   "fichier": "2026-12-10.deckung.json"
+  },
+  {
+   "id": "2026-12-11|k10-fahrgemeinschaft-refus-kosten#deckung",
+   "tor": "befundRepository.aufgabeTrennen",
+   "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
+   "fichier": "2026-12-11.deckung.json"
+  },
+  {
+   "id": "2026-12-11|k10-fahrgemeinschaft-refus-durchfuehrung#deckung",
+   "tor": "durchfuehrungRepository.alleDurchgefuehrt",
+   "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Durchführung“ nicht schreiben",
+   "fichier": "2026-12-11.deckung.json"
+  },
+  {
+   "id": "2026-12-12|k10-fahrgemeinschaft-refus-entscheidung-vorschlag#deckung",
+   "tor": "entscheidungRepository.korrigieren",
+   "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Entscheidungen vorschlagen & berichtigen“ nicht schreiben",
+   "fichier": "2026-12-12.deckung.json"
+  },
+  {
+   "id": "2026-12-12|k10-fahrgemeinschaft-refus-fuhrpark#deckung",
+   "tor": "fuhrparkRepository.einstellungenSpeichern",
+   "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Fuhrpark“ nicht schreiben",
+   "fichier": "2026-12-12.deckung.json"
+  },
+  {
+   "id": "2026-12-13|k10-fahrgemeinschaft-refus-entscheidung#deckung",
+   "tor": "entscheidungRepository.statusSetzen",
+   "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Entscheidungen umsetzen“ nicht schreiben",
+   "fichier": "2026-12-13.deckung.json"
+  },
+  {
+   "id": "2026-12-13|k10-fahrgemeinschaft-refus-berichte-lesen#deckung",
+   "tor": "koordinationRepository.berichtAlsGelesen",
+   "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Berichte lesen“ nicht schreiben",
+   "fichier": "2026-12-13.deckung.json"
+  },
+  {
+   "id": "2026-12-14|k10-fahrgemeinschaft-refus-unterkunft#deckung",
+   "tor": "unterkunftEntscheidungRegelnRepository.parameterSetzen",
+   "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Unterkunft“ nicht schreiben",
+   "fichier": "2026-12-14.deckung.json"
+  },
+  {
+   "id": "2026-12-14|k10-fahrgemeinschaft-refus-ziele#deckung",
+   "tor": "koordinationRepository.zielLoeschen",
+   "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben",
+   "fichier": "2026-12-14.deckung.json"
+  },
+  {
+   "id": "2026-12-15|k10-fahrgemeinschaft-refus-verlauf#deckung",
+   "tor": "verlaufRepository.richtigstellen",
+   "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Verlauf richtigstellen“ nicht schreiben (porte verlaufRepository.richtigstellen, darfSchreiben)",
+   "fichier": "2026-12-15.deckung.json"
+  },
+  {
+   "id": "2026-12-15|k10-fahrgemeinschaft-refus-kraftstoff#deckung",
+   "tor": "kraftstoffRepository.ablehnen",
+   "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Kraftstoff“ nicht schreiben",
+   "fichier": "2026-12-15.deckung.json"
+  },
+  {
+   "id": "2026-12-16|k10-fahrgemeinschaft-refus-verwaltung#deckung",
+   "tor": "funktionenRepository.funktionenBestaetigen",
+   "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+   "fichier": "2026-12-16.deckung.json"
+  },
+  {
+   "id": "2026-12-16|k10-fahrgemeinschaft-refus-lohn-abzuege#deckung",
+   "tor": "kraftstoffRepository.lohnabzugAblehnen",
+   "motif": "Keine Berechtigung: Rolle „Fahrgemeinschaft“ darf im Bereich „Lohnabzüge“ nicht schreiben",
+   "fichier": "2026-12-16.deckung.json"
+  }
+ ]
+}

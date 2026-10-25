@@ -1,0 +1,247 @@
+{
+  "joue_le": "2026-09-10T15:08:52.721Z",
+  "rapport": "VT10F-NEU-vt10f-rechnungen.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-staging --filtre vt10f-rechnungen",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "vt10f-rechnungen-oracle",
+      "origine": "VT10F · WELT-DUMP state:finanzen.rechnungen (RE-VT10F-8001…8004), orakel.json statistik.B03/B04 + b04VorRechnung — CONTRAT.md chaîne C6",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "le monde porte quatre Rechnungen RE-VT10F (lu 4)"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Kosten & Erlöse atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "RE-VT10F-8001 (VT10F-B01 Frankfurt) : « Nr. RE-VT10F-8001 · 20000,00 € · bezahlt » se lit sur la carte de la Baustelle (2026-10)"
+        },
+        {
+          "ok": true,
+          "phrase": "RE-VT10F-8002 (VT10F-B02 Mannheim) : « Nr. RE-VT10F-8002 · 15000,00 € · bezahlt » se lit sur la carte de la Baustelle (2026-10)"
+        },
+        {
+          "ok": true,
+          "phrase": "RE-VT10F-8003 (VT10F-B03 Karlsruhe) : « Nr. RE-VT10F-8003 · 9000,00 € · bezahlt » se lit sur la carte de la Baustelle (2026-10)"
+        },
+        {
+          "ok": true,
+          "phrase": "RE-VT10F-8004 (VT10F-B04 Stuttgart) : « Nr. RE-VT10F-8004 · 8000,00 € · bezahlt » se lit sur la carte de la Baustelle (2026-10)"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Rentabilität je Baustelle atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "sans Rechnungsausgang chargé, la section « RECHNUNGEN — LEISTUNGSZEITRAUM (VORSCHLAG) » ne se rend pas (elle ne lit que le register, jamais les Rechnungen manuelles)"
+        },
+        {
+          "ok": true,
+          "phrase": "la Rentabilität rend ses lignes (lu 6)"
+        },
+        {
+          "ok": true,
+          "phrase": "VT10F-B01 Frankfurt : pas déficitaire (ligne sans st-neg) — oracle gewinn 10000 — lu \"\""
+        },
+        {
+          "ok": true,
+          "phrase": "VT10F-B02 Mannheim : pas déficitaire (ligne sans st-neg) — oracle gewinn 5000 — lu \"\""
+        },
+        {
+          "ok": true,
+          "phrase": "VT10F-B03 Karlsruhe : DÉFICITAIRE (ligne st-neg) — oracle gewinn -1000 — lu \"st-neg\""
+        },
+        {
+          "ok": true,
+          "phrase": "VT10F-B04 Stuttgart : pas déficitaire (ligne sans st-neg) — oracle gewinn 2000 — lu \"\""
+        },
+        {
+          "ok": true,
+          "phrase": "le bandeau compte 1 Baustelle(n) im Minus (oracle summe.defizitaer)"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune Baustelle « ohne erfassten Erlös » — la Rechnung de B04 est tombée (b04VorRechnung : avant le 09.10, B04 aurait été « Erlös fehlt », jamais « Defizit »)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'oracle atteste que B04 sans Rechnung est « Erlös fehlt » et non « Defizit » (S-116/S-120) — l'écran d'après la Rechnung est cohérent avec lui"
+        }
+      ],
+      "mesures": {
+        "rechnungen_monde": [
+          [
+            "RE-VT10F-8001",
+            "A-VT10F-8001",
+            "VT10F-B01 Frankfurt",
+            20000,
+            true
+          ],
+          [
+            "RE-VT10F-8002",
+            "A-VT10F-8002",
+            "VT10F-B02 Mannheim",
+            15000,
+            true
+          ],
+          [
+            "RE-VT10F-8003",
+            "A-VT10F-8003",
+            "VT10F-B03 Karlsruhe",
+            9000,
+            true
+          ],
+          [
+            "RE-VT10F-8004",
+            "A-VT10F-8004",
+            "VT10F-B04 Stuttgart",
+            8000,
+            true
+          ]
+        ],
+        "navi_wahl_steuerung_kosten_erl_se": {
+          "wo": "gruppe",
+          "imGruppe": 3,
+          "imMenu": 61
+        },
+        "monat_2026-10": {
+          "select": true,
+          "wert": "2026-10"
+        },
+        "schirm_2026-10": {
+          "karten": 18,
+          "tab": [
+            "Baustellen",
+            "Monat"
+          ],
+          "auszuege": [
+            "18 MIT ERLÖS 0 NOCH OHNE ERLÖS 22630,70 € ERLÖS DER PERIODE VT10F-B01 Frankfurt 05.10-11.10.26 · 05.10.26–06.10.26 · DB Netz AG · RB Mitte · A-VT10F-8001 · 22.0 h ⬇ 1382,05 € ⬆ 554,40 € GEWINN 827,65 € TAG ⬇ E",
+            "Kasten) 2 · Manuell: Betrag für Einsatzzeitraum eintragen … Manuell erfasst: NR. RE-VT10F-8001 · 20000,00 € · BEZAHLT→ offen× VT10F-B01 Frankfurt 05.10-11.10.26 · 05.10.26–10.10.26 · DB Netz AG · RB Mitte · A-VT10F-",
+            "Kasten) 2 · Manuell: Betrag für Einsatzzeitraum eintragen … Manuell erfasst: NR. RE-VT10F-8001 · 20000,00 € · BEZAHLT→ offen× VT10F-B01 Frankfurt 05.10-11.10.26 · 07.10.26–10.10.26 · DB Netz AG · RB Mitte · A-VT10F-",
+            "Kasten) 2 · Manuell: Betrag für Einsatzzeitraum eintragen … Manuell erfasst: NR. RE-VT10F-8001 · 20000,00 € · BEZAHLT→ offen× VT10F-B01 Frankfurt 05.10-11.10.26 · 07.10.26–10.10.26 · DB Netz AG · RB Mitte · A-VT10F-",
+            "Kasten) 2 · Manuell: Betrag für Einsatzzeitraum eintragen … Manuell erfasst: NR. RE-VT10F-8001 · 20000,00 € · BEZAHLT→ offen× VT10F-B02 Mannheim 05.10-11.10.26 · 05.10.26–06.10.26 · DB Netz AG · RB Südwest · A-VT10F",
+            "Kasten) 2 · Manuell: Betrag für Einsatzzeitraum eintragen … Manuell erfasst: NR. RE-VT10F-8002 · 15000,00 € · BEZAHLT→ offen× VT10F-B02 Mannheim 05.10-11.10.26 · 05.10.26–09.10.26 · DB Netz AG · RB Südwest · A-VT10F"
+          ]
+        },
+        "rechnungen_gesehen": {
+          "RE-VT10F-8001": "2026-10",
+          "RE-VT10F-8002": "2026-10",
+          "RE-VT10F-8003": "2026-10",
+          "RE-VT10F-8004": "2026-10"
+        },
+        "navi_wahl_statistik_rentabilit_t_je_baustelle": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 61
+        },
+        "vorschlag_section": false,
+        "rentab_zeilen": [
+          {
+            "name": "VT10F-B03 Karlsruhe",
+            "klasse": "st-neg"
+          },
+          {
+            "name": "P-KETTE-K5-NOTE",
+            "klasse": ""
+          },
+          {
+            "name": "P-KETTE-V2-S0456",
+            "klasse": ""
+          },
+          {
+            "name": "VT10F-B04 Stuttgart",
+            "klasse": ""
+          },
+          {
+            "name": "VT10F-B02 Mannheim",
+            "klasse": ""
+          },
+          {
+            "name": "VT10F-B01 Frankfurt",
+            "klasse": ""
+          }
+        ],
+        "b04_vor_rechnung": {
+          "bis": "2026-10-03",
+          "erloesFehlt": true,
+          "defizit": false,
+          "kosten": 4868
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "VERT",
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-staging",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 3.4,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-10T16:05:48.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-staging\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

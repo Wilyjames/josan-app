@@ -1,0 +1,256 @@
+{
+  "joue_le": "2026-09-13T15:37:52.793Z",
+  "rapport": "VT2609-RZ-fahrgemeinschaft-rz-fg-team.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-fahrgemeinschaft --filtre rz-fg-team",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-fg-team",
+      "origine": "VT2609 · famille fg-team (Drehbuch, profil fahrgemeinschaft) — FgVorschlaege.jsx",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Fahrgemeinschaft atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Fahrgemeinschaft ré-atteint après rechargement"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-04|fahrgemeinschaft|0 · Fahrgemeinschaft VT2609-B02 Mannheim · 06:00 · Fahrer M09 (MA-VT 2602) : PASS"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "AmdIjOH3",
+          "seite": "AmdIjOH3",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "navi_wahl_unterkunft_fahrten_fahrgemeinschaft": {
+          "wo": "gruppe",
+          "imGruppe": 2,
+          "imMenu": 16
+        },
+        "geste:2026-10-04|fahrgemeinschaft|0": {
+          "statut": "PASS",
+          "lu": {
+            "baustelle": "VT2609-B02 Mannheim",
+            "erwartet": [
+              "M09 Mehmet Yıldız",
+              "M06 Andrei Popescu",
+              "M10 Tobias Reim"
+            ],
+            "treffpunkt": "Sammelplatz VT2609 Mannheim",
+            "baustellen_angeboten": [
+              "VT2609-B02 Mannheim (3 👷)",
+              "VT2609-B06 Nürnberg (3 👷)",
+              "VT2609-B03 Karlsruhe (2 👷)",
+              "VT2609-B04 Saarbrücken (2 👷)",
+              "VT2609-B05 Darmstadt (2 👷)",
+              "VT2609-B07 Kaiserslautern (2 👷)"
+            ],
+            "analyse": {
+              "gewaehlt": true,
+              "lauf": true,
+              "fertig": true,
+              "gesehen": true
+            },
+            "vorschlaege": [
+              "🚗 VT2609-B06 Nürnberg SEHR GUT GEEIGNET 🕓 06:00 🚪 05:44 3 👥 👤 Fahrer: M14 Stefan Huber 🚐 N-VT 2606 🪑 8 Plätze 🏠 Start: VT2609-U04 Nürnberg 👷 M07 Kamil Nowak (+0 km) 🏠 👷 M15 Burak Şahin (+0 ",
+              "🚗 VT2609-B03 Karlsruhe SEHR GUT GEEIGNET 🕓 06:00 🚪 05:42 2 👥 👤 Fahrer: M11 Sarah Collins 🚐 KA-VT 2603 🪑 4 Plätze 🏠 Start: VT2609-U02 Karlsruhe 👷 M08 Léa Martin (+0 km) 🏠 FAHRSTRECKE ab Fahre",
+              "🚗 VT2609-B02 Mannheim SEHR GUT GEEIGNET 🕓 06:00 🚪 05:41 3 👥 👤 Fahrer: M09 Mehmet Yıldız 🚐 MA-VT 2602 🪑 4 Plätze 🏠 Start: VT2609-U01 Mannheim 👷 M10 Tobias Reim (+0 km) 🏠 👷 M06 Andrei Popescu"
+            ],
+            "gewaehlteKarte": "🚗 VT2609-B02 Mannheim SEHR GUT GEEIGNET 🕓 06:00 🚪 05:41 3 👥 👤 Fahrer: M09 Mehmet Yıldız 🚐 MA-VT 2602 🪑 4 Plätze 🏠 Start: VT2609-U01 Mannheim 👷 M10 Tobias Reim (+0 km) 🏠 👷 M06 Andrei Popescu (+0 km) 🏠 FAHRSTRECKE ab Fahrer-Startpunkt · Umweg +0 km 6,6 km ERSPARNIS GESCHÄTZT −13,2 km · 0,9",
+            "mitglieder_gefunden": 3,
+            "bestaetigung": {
+              "ok": true,
+              "felder": {
+                "tp": true,
+                "uz": false,
+                "abfahrt_vorgeschlagen": "05:41",
+                "karte_des_formulars": "🚗 VT2609-B02 Mannheim"
+              },
+              "bestaetigt": true,
+              "klick": [
+                "dom:BUTTON.btn-prim fp-einst-btn:✓ Bestätigen",
+                "react:onClick"
+              ],
+              "knopf": {
+                "karte": "🚗 VT2609-B02 Mannheim",
+                "treffpunkt_dom": "Sammelplatz VT2609 Mannheim",
+                "treffpunkt_react": "Sammelplatz VT2609 Mannheim",
+                "abfahrt_dom": "05:41",
+                "prim_im_dokument": 1,
+                "knopf": "✓ Bestätigen"
+              },
+              "toasts": [
+                {
+                  "typ": "ok",
+                  "text": "Analyse aktualisiert ✓ — 1 Vorschlag/Vorschläge"
+                }
+              ],
+              "bewiesen": true,
+              "dauer_ms": 1057,
+              "magasin": {
+                "warnungen": [],
+                "warteschlange": []
+              }
+            },
+            "toasts": [
+              {
+                "typ": "ok",
+                "text": "Analyse aktualisiert ✓ — 1 Vorschlag/Vorschläge"
+              }
+            ],
+            "wo": "confirmée pendant ce lauf",
+            "klick_gemessen": "dom:BUTTON.btn-prim fp-einst-btn:✓ Bestätigen > react:onClick",
+            "bewiesen_am_schirm": true,
+            "nach_neuladen": {
+              "i": 4,
+              "name": "🚗 VT2609-B02 Mannheim",
+              "chips": [
+                {
+                  "klasse": "wchip green",
+                  "text": "BESTÄTIGT"
+                },
+                {
+                  "klasse": "wchip slate",
+                  "text": "🕓 05:41"
+                },
+                {
+                  "klasse": "wchip slate",
+                  "text": "3 👥"
+                }
+              ],
+              "fakten": [
+                "👤 Fahrer: M09 Mehmet Yıldız · 🚐 MA-VT 2602",
+                "📍 Treffpunkt: Sammelplatz VT2609 Mannheim",
+                "👷 M10 Tobias Reim",
+                "👷 M06 Andrei Popescu"
+              ],
+              "knoepfe": [
+                {
+                  "klasse": "btn-ghost sm",
+                  "text": "↩ Bestätigung zurücknehmen",
+                  "aus": false
+                },
+                {
+                  "klasse": "btn-ghost sm",
+                  "text": "🔁 Fahrer wechseln",
+                  "aus": false
+                },
+                {
+                  "klasse": "btn-ghost sm",
+                  "text": "✓ durchgeführt",
+                  "aus": false
+                },
+                {
+                  "klasse": "btn-ghost sm",
+                  "text": "✏ ändern",
+                  "aus": false
+                },
+                {
+                  "klasse": "btn-ghost sm",
+                  "text": "⚠ Problem melden",
+                  "aus": false
+                },
+                {
+                  "klasse": "btn-ghost sm",
+                  "text": "⏹ beenden",
+                  "aus": false
+                }
+              ],
+              "texte": "🚗 VT2609-B02 Mannheim BESTÄTIGT 🕓 05:41 3 👥 👤 Fahrer: M09 Mehmet Yıldız · 🚐 MA-VT 2602 📍 Treffpunkt: Sammelplatz VT2609 Mannheim 👷 M10 Tobias Reim 👷 M06 Andrei Popescu ERSPARNIS GESCHÄTZT −13,2 km · 0,9 L 1,62 € ↩ Bestätigung zurücknehmen 🔁 Fahrer wechseln ✓ durchgeführt ✏ ändern ⚠ Problem melden ⏹ beenden"
+            },
+            "entschieden_am_tag": [
+              "🚗 VT2609-B02 Mannheim | BEENDET",
+              "🚗 VT2609-B05 Darmstadt | BESTÄTIGT",
+              "🚗 VT2609-B06 Nürnberg | PROBLEM",
+              "🚗 VT2609-B03 Karlsruhe | BESTÄTIGT",
+              "🚗 VT2609-B02 Mannheim | BESTÄTIGT"
+            ],
+            "status_gruen": true,
+            "personen": 3,
+            "personen_erwartet": 3,
+            "treffpunkt_gelesen": true
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 3
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-fahrgemeinschaft",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 0,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-13T16:19:17.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-fahrgemeinschaft\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 4,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 3,
+    "hochrechnung_je_tag": 32,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

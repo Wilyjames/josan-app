@@ -1,0 +1,81 @@
+{
+  "nr": "S05",
+  "titre": "Praesenz-Kontrolle : der Mann, der nicht kam",
+  "verdikt": "ROUGE",
+  "motif": "S05 partage exactement le meme socle materiel que S04 : le Kasten BS-KETTE-NORD (KW37, Freitag 11.09) sur lequel il se joue, et l'ecran qui porte l'acte central. La Praesenz-Kontrolle vit sur le MEME composant que Durchfuehrung (KOMMUNIKATION > Durchfuehrung, bloc bas 'PRAESENZ-KONTROLLE — PLAN <-> REALITAET'), lui aussi cadre sur 'diese Woche' calendaire reelle (KW36, 31.08-06.09.26) sans aucun selecteur de semaine — verifie a l'ecran, dump integral, deux passages. Lu directement : 'Keine zaehlenden Schichten in dieser Woche.' Le Vendredi 11.09 (KW37) n'est donc pas atteignable pour y jouer l'appel, l'absence de Piotr Kowal, ni la correction en Krank (AU). Cote Abwesenheiten (module voisin, ecran distinct et INDEPENDANT de la semaine plan), la lecture EST possible et a ete faite reellement : l'ecran est fonctionnel, vide (0 absence, 0 Krank, 0 indisponibilite) — coherent avec le fait qu'aucune Praesenz-Kontrolle n'a pu etre jouee pour generer une absence. Les postes du Kasten Freitag sont eux aussi vides de noms (meme constat que S04 : 100 SI/325 BUEP/150 SA/100 SI tous a '(offen)'), ce qui aurait de toute facon empeche de designer nommement 'Piotr Kowal absent' meme si l'ecran de semaine avait ete atteignable. Le sol partage (Kasten, jours Mo-Fr) a ete verifie intact apres l'incident/reparation de S04 (meme Kasten) — capture docs/AUTOPILOT/V10/BILDER/2026-09-05/s04-reparation-finale.png fait foi aussi pour Freitag (colonne 11 FR visible sur la capture avec BS-KETTE-NORD). Verdict ROUGE par cellules non lues, cause structurelle identique a S04 et mesuree independamment sur l'ecran Abwesenheiten.",
+  "sonde": "scripts/v10/schirm/proben/s04-sol-check2.schirm.mjs (Durchfuehrung/Bestaetigung dumps partages), s05-s06-lecture.schirm.mjs, s04-reparation-finale.schirm.mjs (capture du Kasten Freitag intact)",
+  "akte": [
+    {
+      "akt": "Administrator ouvre KOMMUNIKATION > Abwesenheiten",
+      "bildschirm": "Abwesenheiten",
+      "knopf": "n/a (lecture)",
+      "gelesen": "'ABWESENHEITEN — WER FEHLT WANN' ; 'Heute abwesend (0): niemand — alle an Bord' ; URLAUB (0), KRANK BESTAETIGT (0), NICHT VERFUEGBAR (0) — trois blocs presents et fonctionnels, tous vides",
+      "verdikt": "ecran atteint, fonctionnel, aucune donnee (coherent avec l'absence de Praesenz-Kontrolle jouable)"
+    },
+    {
+      "akt": "Verification (heritee de S04, meme Kasten) de la colonne Freitag 11.09 du Wochenplan apres reparation",
+      "bildschirm": "Wochenplan, colonne 11 FR",
+      "knopf": "n/a (lecture, capture d'ecran)",
+      "gelesen": "BS-KETTE-NORD present, badge MO-FR DURCHGEHEND, 07:00-15:00, 4 postes '(offen)' sans nom (100 SI/325 BUEP visibles en tete de colonne)",
+      "verdikt": "sol present pour le jour vise mais sans staffage nomme"
+    },
+    {
+      "akt": "Verification du composant Durchfuehrung/Praesenz-Kontrolle (partagee avec S04) pour la semaine reelle en cours",
+      "bildschirm": "Durchfuehrung (bloc Praesenz-Kontrolle)",
+      "knopf": "toggle 'Alle'",
+      "gelesen": "'PRAESENZ-KONTROLLE — PLAN <-> REALITAET ... Keine zaehlenden Schichten in dieser Woche.' Aucun selecteur de semaine dans le DOM",
+      "verdikt": "ecran atteint, fonctionnel, cadre sur KW36 (reelle) — KW37 hors de portee depuis cet ecran aujourd'hui"
+    }
+  ],
+  "rot": [
+    {
+      "was": "Durchfuehrung (Praesenz) : Piotr Kowal 'abwesend' puis corrige 'Krank (AU)', motif obligatoire",
+      "wo": "Praesenz-Kontrolle 11.09 (KOMMUNIKATION > Durchfuehrung)",
+      "erwartet": "etat abwesend -> Krank(AU), motif jamais vide",
+      "gelesen": "non lue — l'ecran ne porte aucune Schicht pour KW37 aujourd'hui (cadre sur la semaine calendaire reelle), et le poste Piotr n'est de toute facon pas nomme sur ce Kasten",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Abwesenheit > Krank : 1 jour AU 11.09.2026 avec piece jointe, compteur +1",
+      "wo": "Abwesenheiten > Krank",
+      "erwartet": "1 entree, piece jointe presente",
+      "gelesen": "0 entree — ecran verifie fonctionnel et vide, aucune saisie n'a pu naitre faute de Praesenz-Kontrolle jouable",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Lohn-Monat 2026-09 ligne Piotr Kowal : 0,00 EUR ce jour (Krank non paye en Teilzeit)",
+      "wo": "Lohn-Monat 2026-09",
+      "erwartet": "0,00 EUR, aucune Lohnart 1002",
+      "gelesen": "non lue — aucune donnee de Praesenz/Krank a alimenter ce calcul aujourd'hui",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Fuhrpark > Fahrten je Fahrzeug H-JS 412 : 3 occupants au lieu de 4",
+      "wo": "Fahrten je Fahrzeug",
+      "erwartet": "3 occupants",
+      "gelesen": "non lue — module non visite dans ce lot (temps insuffisant apres la reparation du sol de S04) ; par ailleurs aucune Fahrgemeinschaft FG-2026-0907-NORD n'a ete confirmee dans l'etat de sol trouve",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Notation & Stellungnahme : evenement ouvert 06:02 puis referme 09:34 avec motif medical",
+      "wo": "Notation & Stellungnahme",
+      "erwartet": "1 evenement ouvert puis clos",
+      "gelesen": "non lue — depend de l'appel de Praesenz-Kontrolle, non jouable aujourd'hui",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Notifications : cloche verwaltung 'AU eingegangen · Piotr Kowal · 11.09'",
+      "wo": "cloche profil verwaltung",
+      "erwartet": "1 cloche ciblee",
+      "gelesen": "non lue — aucune AU saisie",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Verlauf : 3 lignes (praesenz.gesetzt, abwesenheit.krank.erfasst, praesenz.korrigiert), aucune ecrasee",
+      "wo": "Verlauf global",
+      "erwartet": "3 lignes distinctes avec avant/apres",
+      "gelesen": "non lue — memes causes",
+      "ecran_manquant": false
+    }
+  ]
+}

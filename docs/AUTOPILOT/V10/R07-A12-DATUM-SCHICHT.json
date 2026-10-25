@@ -1,0 +1,19 @@
+{
+ "am": "2026-08-29T10:50:02.792Z",
+ "etapes": [],
+ "session_ok": true,
+ "date_kasten_aujourdhui": "2026-08-29",
+ "week_picker_avant": {
+  "options_total": 17,
+  "index_actuel": 3,
+  "option_actuelle_texte": "KW 35 · 24.08-30.08.26",
+  "bouton_suivant_present": true,
+  "bouton_suivant_disabled": false,
+  "bouton_precedent_disabled": false
+ },
+ "date_kasten_semaine_suivante": null,
+ "infrastructure_insuffisante": true,
+ "raison": "aucun Kasten P-R08-BAUSTELLE date differemment d'aujourd'hui n'est deja present dans l'app (WeekPicker {\"options_total\":17,\"index_actuel\":3,\"option_actuelle_texte\":\"KW 35 · 24.08-30.08.26\",\"bouton_suivant_present\":true,\"bouton_suivant_disabled\":false,\"bouton_precedent_disabled\":false}, date_semaine_suivante=null) — le volet 'schicht futur' de A12 demande un semis Woche/Kasten dedie, hors de portee de cette main (aucune ecriture faite).",
+ "verdict": "RESTE_OUVERT",
+ "erreurs_console": []
+}

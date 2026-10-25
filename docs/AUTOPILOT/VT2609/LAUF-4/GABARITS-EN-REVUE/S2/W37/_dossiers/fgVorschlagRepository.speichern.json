@@ -1,0 +1,233 @@
+{
+ "tor": "fgVorschlagRepository.speichern",
+ "herkunft": "src/diagnose/gate-sweep.json#fgVorschlagRepository.speichern (src/modules/fahrgemeinschaft/repository.js:645)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "datum": 5,
+  "baustelle": 5,
+  "vorschlaege": 5,
+  "akteur": 5,
+  "basis": 3,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "fahrgemeinschaft: fahrgemeinschaft",
+  "master: verlauf",
+  "fahrgemeinschaft: glocke",
+  "einsatzleiter: glocke",
+  "qm: fahrgemeinschaft",
+  "gf: fahrgemeinschaft"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|fahrgemeinschaft|passage|fgVorschlagRepository.speichern#kontrolle",
+  "akteur": {
+   "profil": "fahrgemeinschaft",
+   "konto": "p-rolle-fahrgemeinschaft"
+  },
+  "eingabe": {
+   "datum": "2026-11-26",
+   "baustelle": "VT2609-B01 Frankfurt",
+   "vorschlaege": [
+    {
+     "datum": "2026-11-26",
+     "baustelle": "VT2609-B01 Frankfurt",
+     "uhrzeit": "13:00",
+     "fahrer": {
+      "maId": "m03",
+      "name": "Camille Perrin",
+      "start": "Im Hauptbahnhof, 60329 Frankfurt",
+      "startQuelle": "wohnort"
+     },
+     "fahrzeugId": "vt2609-fz-01",
+     "fahrzeugArt": "dienst",
+     "kennzeichen": "F-VT 2601",
+     "plaetze": 8,
+     "mitfahrer": [
+      {
+       "maId": "m05",
+       "name": "Lukas Brandt",
+       "start": "Mainzer Landstr. 10, 60329 Frankfurt",
+       "startQuelle": "wohnort"
+      }
+     ],
+     "treffpunkt": "",
+     "abfahrtEmpfohlen": "12:30",
+     "simulation": false
+    }
+   ],
+   "akteur": "Nils Broder",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:fahrgemeinschaft_vorschlaege"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Nils Broder : les Vorschläge d'un jour et d'un chantier (remplacés par le calcul frais, ids déterministes fgv:jour:chantier:conducteur) (fgVorschlagRepository.speichern), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|fahrgemeinschaft|passage|fgVorschlagRepository.speichern#kontrolle",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "baustelle",
+    "vorschlaege",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|qm|falscher-akteur|fgVorschlagRepository.speichern#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "datum",
+    "baustelle",
+    "vorschlaege",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|veraltet|fgVorschlagRepository.speichern#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "baustelle",
+    "vorschlaege",
+    "akteur",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fgVorschlagRepository.speichern#kontrolle",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "datum",
+    "baustelle",
+    "vorschlaege",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-03|fahrgemeinschaft|monat-zu|fgVorschlagRepository.speichern#kontrolle",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "datum",
+    "baustelle",
+    "vorschlaege",
+    "akteur"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-30|fahrgemeinschaft|funktion|fg-analyse#v3",
+   "rezept": {
+    "familie": "be/fahrgemeinschaft-1.mjs",
+    "anker": [
+     "fg-analyse"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-30",
+    "baustelle": "VT2609-B02 Mannheim",
+    "akteur": "p-rolle-fahrgemeinschaft"
+   }
+  },
+  {
+   "id": "2026-12-11|fahrgemeinschaft|analyse|B08-2027-01-04#woche3",
+   "rezept": {
+    "familie": "analyse",
+    "schirm": "fahrgemeinschaft",
+    "schritte": [
+     {
+      "klick": "fg-analyse"
+     }
+    ],
+    "quelle": "fiche BE|fahrgemeinschaft|fg-analyse de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste",
+    "ankerVorschlag": [
+     "fg-analyse"
+    ]
+   },
+   "eingabe": {
+    "ansicht": "Fahrgemeinschaft › Vorschläge",
+    "datum": "2027-01-04",
+    "baustelle": "VT2609-B08 Ludwigshafen",
+    "geste": "Analyse aktualisieren"
+   }
+  },
+  {
+   "id": "2026-12-14|fahrgemeinschaft|analyse|B08-2027-01-05#woche3",
+   "rezept": {
+    "familie": "analyse",
+    "schirm": "fahrgemeinschaft",
+    "schritte": [
+     {
+      "klick": "fg-analyse"
+     }
+    ],
+    "quelle": "fiche BE|fahrgemeinschaft|fg-analyse de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste",
+    "ankerVorschlag": [
+     "fg-analyse"
+    ]
+   },
+   "eingabe": {
+    "datum": "2027-01-05",
+    "baustelle": "VT2609-B08 Ludwigshafen",
+    "geste": "Analyse aktualisieren"
+   }
+  },
+  {
+   "id": "2026-12-16|fahrgemeinschaft|analyse|B08-2027-01-07#woche3",
+   "rezept": {
+    "familie": "analyse",
+    "schirm": "fahrgemeinschaft",
+    "schritte": [
+     {
+      "klick": "fg-analyse"
+     }
+    ],
+    "quelle": "fiche BE|fahrgemeinschaft|fg-analyse de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste",
+    "ankerVorschlag": [
+     "fg-analyse"
+    ]
+   },
+   "eingabe": {
+    "datum": "2027-01-07",
+    "baustelle": "VT2609-B08 Ludwigshafen",
+    "knopf": "Analyse aktualisieren"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "fahrgemeinschaft",
+   "funktion": "Vorschläge › Analyse aktualisieren (calcul des propositions)",
+   "input": "Écran Vorschläge, sélection du chantier, bouton « Analyse aktualisieren ✓ ». fgAnalyse({datum, baustelle, mitarbeiter, unterkuenfte, fuehrerscheine, …",
+   "anker": "fg-analyse",
+   "szenario": "BE|fahrgemeinschaft|fg-analyse"
+  }
+ ]
+}

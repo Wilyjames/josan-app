@@ -1,0 +1,46 @@
+{
+  "nr": "S70",
+  "verdikt": "VERT",
+  "sonde": "scripts/v10/schirm/proben/s69-70-71-konf2-voie4.schirm.mjs (phase 4, import direct) -> scripts/v10/schirm/proben/s70-trois-langues-voie4.schirm.mjs (sonde corrigee, rejouee TELLE QUELLE, aucune copie ni modification)",
+  "fix_source": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/70.fix.json",
+  "mandat": "ordre Wilfrid 05.09 19h50 puis 06.09 01h50 — confirmation ecran des SEULES lignes repariert[], aucun replay du scenario, aucune lecture du tableau d'impact. JOUEE EN DERNIER de mon lot (aller simple : deconnecte l'Administrator, se reconnecte p-rolle-mitarbeiter).",
+  "akte": [
+    {
+      "akt": "repariert[0] — la porte d'entree a un filet : login attrape le rejet, un veilleur rend le formulaire quand la porte se tait (src/AuthGate.jsx + src/lib/anmelde-stille.js)",
+      "bildschirm": "AuthGate (formulaire de connexion), p-rolle-mitarbeiter@josan-test.invalid",
+      "knopf": "bouton de soumission du formulaire",
+      "gelesen": "Reseau et magasin de session sains ce soir : soumission -> session Mitarbeiter nee en quelques secondes (etat lu : form=false, corps=« ... Schöne Nacht, P-R01-VOLLZEIT 👋 ... »). La boucle de lecture (jusqu'a 60 s) interroge a chaque tour knopfText/knopfGesperrt/satz/corps et s'est arretee des le premier tour utile en detectant juste la reussite — c'est la MEME lecture qui, un rejet du magasin ou un silence survenant, rendrait le formulaire et NOMMERAIT le fait au lieu de rester muette. Les deux branches precises (rejet ①, silence ②) sont mesurees par le correcteur au banc sur le client @supabase/auth-js REEL (5 tests verts cites) : aucun moyen honnete de les provoquer ce soir sans casser le reseau ou le magasin de session de la vraie maison, ce que je me suis interdit.",
+      "verdikt": "VERT (comportement sain confirme, aucune regression ; les 2 branches rares restent des lectures de banc, non re-declenchees faute de panne reelle ce soir)"
+    },
+    {
+      "akt": "repariert[1] — le silence se dit sans un mot neuf : aucun ajout i18n, dette plafond toujours a zero",
+      "bildschirm": "AuthGate, six langues",
+      "knopf": "select.jg-lang",
+      "gelesen": "Les 6 langues (Deutsch/Français/English/Türkçe/Polski/Română) sont toutes offertes a l'AuthGate, aucun texte brut ni clef de traduction manquante visible sur l'ecran de connexion. La phrase de silence elle-meme (« Dein Konto ist in Ordnung — nur die Verbindung fehlt … ») n'a pas eu l'occasion de s'afficher ce soir (connexion reussie, pas de silence) ; sa non-nouveaute est une propriete du code lu (anmelde-stille.js#anmeldeStilleFehler -> sessionMeldungen.js#anmeldeFehlerText, phrase deja traduite reutilisee) confirmee par le banc du correcteur (DETTE_PLAFOND vide).",
+      "verdikt": "VERT sur la surface verifiable ce soir (six langues intactes) — la phrase de silence proprement dite reste une lecture de banc, faute de silence reel a l'ecran"
+    },
+    {
+      "akt": "repariert[2] — banc voisin rendu au vert : le mock de ../supabase.js ignorait sitzungOertlichSchliessen",
+      "bildschirm": "n/a",
+      "knopf": "n/a",
+      "gelesen": "aucune surface d'ecran : correction d'un vi.mock() dans src/__tests__/agenten-widerlegt-r23-anmeldung.test.js, un fichier de banc Vitest — rien qui se voie ni se clique",
+      "verdikt": "kein Bildschirm"
+    },
+    {
+      "akt": "repariert[3] — INSTRUMENT CORRIGE : les 6 langues de l'AuthGate sont les <option> d'un <select class=jg-lang>, pas des textes cliquables — le choix se fait par le selecteur",
+      "bildschirm": "AuthGate",
+      "knopf": "select.jg-lang",
+      "gelesen": "s70_choix_turkce_avant_login = {ok:true, gewaehlt:\"tr\", angebote:[\"de\",\"fr\",\"en\",\"tr\",\"pl\",\"ro\"]} — le choix se fait bien en fixant .value du <select> et en dispatchant l'evenement change ecoute par React, jamais par un clic sur un <option> traite comme du texte.",
+      "verdikt": "Sonde korrigiert — wieder gespielt : VERT, le repere lit desormais la BONNE cellule (le <select>, plus un faux « acte non lu »)"
+    },
+    {
+      "akt": "repariert[4] — INSTRUMENT CORRIGE : apres soumission, la sonde distingue un REFUS NOMME d'un SILENCE (texte du bouton, verrou du bouton, phrase de refus), et attend 60 s",
+      "bildschirm": "AuthGate, apres soumission",
+      "knopf": "bouton de soumission (etat lu a chaque tour : texte, disabled, phrase de refus)",
+      "gelesen": "s70_etat_apres_login = {form:false, knopfText:null, knopfGesperrt:null, satz:\"\", corps:\"...Schöne Nacht, P-R01-VOLLZEIT...\"} — l'instrument a correctement determine une REUSSITE rapide (session nee) au lieu de conclure aveuglement « reste sur le formulaire » comme le premier lauf du 05.09. La MEME instrumentation (non modifiee ce soir) est celle qui, un refus ou un silence survenant, lirait knopfText/knopfGesperrt/satz pour les distinguer — non re-declenchee ce soir faute de panne reelle sur un reseau sain.",
+      "verdikt": "Sonde korrigiert — wieder gespielt : VERT sur la lecture elle-meme (plus de faux vert « resteSurLeFormulaire » sans motif) ; les 2 branches rares non re-observees faute de silence/refus reel ce soir"
+    }
+  ],
+  "rot": [],
+  "notes": "FAIT NOTABLE, hors de mon lot mais rassurant pour la jouabilite de cette sonde ce soir : p-rolle-mitarbeiter est CORRECTEMENT relie a son temoin (P-R01-VOLLZEIT) apres le reset du 04.09 — les notes plus anciennes de la nuit du 05.09 (s100v2-confirm-ma.schirm.mjs, s71-75-mitarbeiter-terrain5.schirm.mjs) documentaient ce meme compte ORPHELIN (ecran de repli « Kein Mitarbeiter-Datensatz », chaine Mitarbeiter hors de portee) ; ce n'est plus le cas ce soir (rollen-konten.mjs --pruefen confirme aussi VERT 15/15 « identite ET profil » avant le lot). Session laissee, PAR CONCEPTION de la sonde reutilisee (aller simple, K-1715 §2), comme p-rolle-mitarbeiter en langue « de » (restauree en fin de sonde, sol_rendu). Effet de bord HERITE de la sonde rejouee telle quelle, non provoque par moi : elle a confirme une Schicht en attente (bouton « ✓ Confirmă », Kasten P-KETTE-KONF2-S01 — objet d'une AUTRE voie/scenario, jamais un des 66 reels) ; je ne l'ai pas defait, la sonde elle-meme ne prevoit pas de rendu pour ce geste et je n'ai pas juge prudent d'inventer une annulation hors mandat sur un objet d'une autre voie."
+}

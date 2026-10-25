@@ -1,0 +1,38 @@
+{
+  "nr": "S04",
+  "voie": 2,
+  "verdikt": "ROUGE",
+  "motif": "2 lignes repariert sur 3 confirmees vraies a l'ecran (WeekPicker present sur Durchführung ; le bouton natif '+ Baustelle' cree et ouvre le Kasten sans jamais casser l'app). La 3e ligne (la Differenz '+0:40' en clair) n'a pas pu etre lue : la cellule qu'elle promet n'existe qu'APRES la saisie d'une Ist-Zeit sur une ligne Praesenz-Kontrolle, et AUCUNE ligne de ce type n'a pu naitre — quatre acteurs P-KETTE differents essayes (P-KETTE-S75-ZEUGE, P-KETTE-S55-NOWAK, T14-MA-B, P-KETTE-S15CONF), tous refuses A LA PORTE DE PLANIFICATION du Wochenplan avec un motif ecrit en toutes lettres a l'ecran (documents Pflicht manquants — decision 13 de Wilfrid : 'auch_fehlend RESTE'). Ce n'est pas un defaut du correctif S04 (le code de la difference est verifie par ailleurs, cf. akte#2) : c'est une porte VOISINE, correcte et voulue, qui empeche de construire le sol minimal necessaire a CETTE lecture precise.",
+  "akte": [
+    {
+      "akt": "Administrator navigue KOMMUNIKATION > Durchführung (semaine par defaut, la meme que le Wochenplan) et lit l'en-tete de l'ecran.",
+      "bildschirm": "Durchführung (Durchfuehrung-Board + Praesenz-Kontrolle)",
+      "knopf": "n/a (lecture DOM de l'en-tete)",
+      "gelesen": "Un selecteur de semaine EST present : <select> a 8 options (KW32..KW39 etc.) + deux fleches ‹ › ; valeur active lue : « KW 36 · 31.08-06.09.26 ». Confirme identiquement sur 8 lauf successifs de la sonde. Captures : docs/AUTOPILOT/V10/BILDER/2026-09-05-KONF2/voie2-s04-p1-durchfuehrung-weekpicker.png.",
+      "verdikt": "vrai — le rouge d'origine du mesureur ('aucun selecteur de semaine trouve dans le DOM, dump integral, 3702 caracteres') est leve ; l'ecran n'est plus cadre sur une seule semaine imposee."
+    },
+    {
+      "akt": "Sur le Wochenplan (semaine KW36), Administrator clique le bouton '+ Baustelle' d'une colonne de jour ; le panneau s'ouvre ; nomme le Kasten P-KETTE-V2-S0456 ; ajoute une ligne FUNKTION ; pose le statut de la journee a 'Erfolgreich' ; ferme le panneau. Geste rejoue 7 fois de suite (une par lauf de mise au point de cette sonde).",
+      "bildschirm": "Wochenplan > grille des Kästen puis panneau de detail du Kasten",
+      "knopf": "button.wm-slot type=\"button\" (libelle '+ Baustelle', titre 'Baustelle hinzufügen')",
+      "gelesen": "A chaque tentative (7/7) : le clic ouvre effectivement le panneau (BAUSTELLEN-NAME, jours Mo-So, tableau FUNKTION/GEMELDET ALS/ABGERECHNET ALS, bouton '+ Mitarbeiter', selecteur de Status), le champ input.k2-name accepte 'P-KETTE-V2-S0456', le <select> de statut accepte 'Erfolgreich', et la fermeture ('Zuklappen') laisse la carte visible sur le Wochenplan. Aucune erreur de rendu a aucun moment : session connectee, Administrator actif, 8 ecrans differents navigues et 3 bascules de profil reussies AU COURS DE LA MEME SESSION QUE CE CLIC — preuve directe que le fichier se parse et que l'app entiere se compile. Capture : docs/AUTOPILOT/V10/BILDER/2026-09-05-KONF2/voie2-s04-p3-panneau-ouvert.png.",
+      "verdikt": "vrai — le geste que le rouge du 05.09 disait impossible ('Unexpected token key', app entiere non compilee) fonctionne integralement et de facon repetee."
+    },
+    {
+      "akt": "Sur la ligne FUNKTION du Kasten P-KETTE-V2-S0456 (jour Samstag 05.09.2026), taper un nom d'acteur P-KETTE dans le champ 'Gemeldet als', dans le but d'atteindre ensuite Durchführung > Praesenz-Kontrolle, saisir une Ist-Zeit differente du Soll (07:00-15:00), et lire la puce Differenz.",
+      "bildschirm": "Wochenplan > panneau du Kasten (champ StabilesFeld 'Gemeldet als'), puis (jamais atteint) Durchführung > Praesenz-Kontrolle",
+      "knopf": "input StabilesFeld 'Gemeldet als' (colonne 2 du tableau FUNKTION) ; select Funktion (colonne 1, essaye avec '100 SI' puis '200 ARB')",
+      "gelesen": "non lue — LA CELLULE VISEE N'A JAMAIS PU EXISTER. Chaque nom tape (frappe clavier reelle, Puppeteer .type()) s'affiche un instant dans le champ (lu : 'P-KETTE-S75-ZEUGE', 'P-KETTE-S55-NOWAK', 'T14-MA-B', 'P-KETTE-S15CONF' — quatre essais distincts) puis DISPARAIT au blur, et un toast d'ecran nomme le motif EXACT a chaque fois : « ⛔ <nom> kann nicht eingeplant werden — Bahnarzt-Untersuchung (fehlt), Ausbildungs- & FIT-Zertifikate (fehlt), Aufenthaltstitel (fehlt), Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Psychologische Untersuchung (fehlt) » (T14-MA-B : 5 sur 6, il possede deja le Bahnarzt). Consequence : Durchführung/Praesenz-Kontrolle n'a jamais porte de ligne pour un acteur P-KETTE (4 lignes lues sur cet ecran a chaque fois, 0 concernant un semis de cette sonde) — la puce '.wchip' Differenz n'a donc jamais pu etre atteinte pour etre lue. Le CODE, lui, est verifie par ailleurs (lecture directe de src/modules/durchfuehrung/differenz.js : istAbweichung/abweichungText produisent bien '+0:40' ; src/modules/durchfuehrung/components/PraesenzKontrolle.jsx l.357-361 rend bien `<span className='wchip ...'>{tt('Differenz')} {abw.text}</span>` uniquement quand plan ET reel existent tous deux) — mais un verdict de mesureur se rend sur l'ecran, pas sur la source.",
+      "verdikt": "non lue — ecran (Durchführung/Praesenz-Kontrolle) atteignable et fonctionnel, mais la cellule precise n'a jamais pu se former : aucun acteur P-KETTE ne franchit la porte documentaire de planification (decision 13)"
+    }
+  ],
+  "rot": [
+    {
+      "was": "Durchfuehrung-Board / Praesenz-Kontrolle : une ligne portant un acteur P-KETTE avec Ist saisie et puce 'Differenz +0:40' en clair",
+      "wo": "Durchführung > Praesenz-Kontrolle, ligne du poste P-KETTE-V2-S0456 (jour Samstag 05.09.2026)",
+      "erwartet": "apres saisie Ist von=07:00 / Ist bis=15:40 (Soll 07:00-15:00), la ligne affiche le chip 'Differenz +0:40'",
+      "gelesen": "aucune ligne portant un acteur P-KETTE n'existe sur cet ecran — quatre acteurs P-KETTE essayes (P-KETTE-S75-ZEUGE, P-KETTE-S55-NOWAK, T14-MA-B, P-KETTE-S15CONF), tous refuses a la porte 'kann nicht eingeplant werden' (documents Pflicht manquants, decision 13) avant meme d'atteindre le plan ; 4 lignes lues sur l'ecran, aucune ne correspond au semis de cette sonde",
+      "ecran_manquant": false
+    }
+  ]
+}

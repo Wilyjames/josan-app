@@ -1,0 +1,229 @@
+{
+ "tor": "kettenRepository.abbrechen",
+ "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.abbrechen (src/lib/ketten/repository.js:961)",
+ "gestenSansRecette": 14,
+ "eingabeKeysFrequence": {
+  "basis": 12,
+  "ketteId": 7,
+  "grund": 7,
+  "von": 7,
+  "drole": 7,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "fahrgemeinschaft: lage",
+  "projektmanager: lage",
+  "einsatzleiter: Aucun écran, aucune interface n'appelle kettenRepository.abbrechen (recherche exhaustive dans src/ ; seul src/diagnose/gate-sweep.json, le squelette du balayage, la cite)",
+  "master: verlauf",
+  "einsatzleiter: glocke",
+  "statistiker: Aucun écran, aucune interface n'appelle kettenRepository.abbrechen (recherche exhaustive dans src/ ; seul src/diagnose/gate-sweep.json, le squelette du balayage, la cite)",
+  "gf: Aucun écran, aucune interface n'appelle kettenRepository.abbrechen (recherche exhaustive dans src/ ; seul src/diagnose/gate-sweep.json, le squelette du balayage, la cite)",
+  "einsatzleiter: plan",
+  "unterkunft: lage",
+  "lnb: lage",
+  "verwaltung: lage",
+  "statistiker: lage"
+ ],
+ "exemplePassage": {
+  "id": "2026-12-02|einsatzleiter|passage|kettenRepository.abbrechen#kontrolle",
+  "akteur": {
+   "profil": "einsatzleiter",
+   "konto": "p-rolle-einsatzleiter"
+  },
+  "eingabe": {
+   "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
+   "grund": "LAUF 4, essai : abandon du dossier Ersatz",
+   "von": null,
+   "drole": "einsatzleiter",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:ketten"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marek Wolf : l'abandon motivé du dossier entier : les étapes déjà erledigt restent inchangées, le dossier porte désormais abgebrochen (kettenRepository.abbrechen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-27|k10-fahrgemeinschaft-refus-kette#deckung",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lage"
+   ]
+  },
+  {
+   "id": "2026-11-29|k10-projektmanager-refus-kette#deckung",
+   "profil": "projektmanager",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lage"
+   ]
+  },
+  {
+   "id": "2026-12-02|einsatzleiter|recht-entzogen|kettenRepository.abbrechen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "ketteId",
+    "grund",
+    "von",
+    "drole",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-02|einsatzleiter|ohne-grund|kettenRepository.abbrechen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "ketteId",
+    "grund",
+    "von",
+    "drole",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-02|einsatzleiter|passage|kettenRepository.abbrechen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "ketteId",
+    "grund",
+    "von",
+    "drole",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-02|statistiker|falscher-akteur|kettenRepository.abbrechen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "ketteId",
+    "grund",
+    "von",
+    "drole",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-02|gf|veraltet|kettenRepository.abbrechen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "ketteId",
+    "grund",
+    "von",
+    "drole",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-02|einsatzleiter|rueckweg|kettenRepository.starten#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "ketteId",
+    "grund",
+    "von",
+    "drole"
+   ],
+   "rezeptAnker": [
+    "kette.start"
+   ]
+  },
+  {
+   "id": "2026-12-03|k10-unterkunft-refus-kette#deckung",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lage"
+   ]
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|ohne-m2|kettenRepository.abbrechen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "ketteId",
+    "grund",
+    "von",
+    "drole",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-07|k10-lnb-refus-kette#deckung",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lage"
+   ]
+  },
+  {
+   "id": "2026-12-10|k10-verwaltung-refus-kette#deckung",
+   "profil": "verwaltung",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lage"
+   ]
+  },
+  {
+   "id": "2026-12-14|k10-statistiker-refus-kette#deckung",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lage"
+   ]
+  },
+  {
+   "id": "2026-12-14|k10-qm-refus-kette#deckung",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lage"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

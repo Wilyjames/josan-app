@@ -1,0 +1,55 @@
+{
+  "nr": "S13",
+  "titre": "Ein geschlossener Monat, den man aufbrechen will — CONFIRMATION KONF2 (voie5)",
+  "verdikt": "VERT",
+  "motif": "Les CINQ lignes repariert[] de 13.fix.json (2026-09-05) sont VRAIES a l'ecran ou classees kein Bildschirm par construction — aucune ROUGE. (1) et (2) decrivent un mecanisme interne SILENCIEUX (VOR_MONAT_OEFFNEN_KEY/monatOeffnenSicherung, sicherungVom en Verlauf/trace n158) dont le seul beweis cite dans le fix est un banc (30 fichiers/364 tests) : le declencher reellement exige de rouvrir le mois reel 2026-09 (encore OFFEN, 4 en attente, pour 66 hommes reels) — un GESTE GLOBAL que la sonde d'origine elle-meme refuse deja de jouer (doctrine regle 4) ; je le refuse pareillement, jamais joue ce passage => kein Bildschirm pour ces deux lignes. (3) et (4) decrivent des ecrans dont la SCAFFOLDING (le lieu, sa structure, son texte fixe) est confirmee EXACTEMENT ou promis, tandis que leur contenu CONDITIONNEL (la ligne datee « Stand vor Monats-Wiedereröffnung ») reste absent — ce qui est l'etat ATTENDU et coherent puisqu'aucune reouverture reelle n'a jamais eu lieu (meme geste global refuse) : verdikt VERT sur ce qui est promis et verifiable sans le geste interdit. (5) est la correction d'INSTRUMENT elle-meme (la sonde s13-monat-aufbrechen.schirm.mjs, actes 5 et 6) : rejouee telle quelle au depot, elle lit desormais les DEUX bons ecrans (Speicher, qui NOMME le renvoi vers System-Health, texte lu identique au mot pres a celui du fix ; System-Health, dont la carte DATENSICHERUNG & WIEDERHERSTELLUNG existe reellement avec ses boutons et ses deux points de retour generaux) — aucun faux vert : quand le point de retour specifique au mois n'existe pas, la sonde rend une lecture INFO honnete, jamais un vert fabrique.",
+  "sonde": "scripts/v10/schirm/proben/s13-konf2-voie5.schirm.mjs (importe et joue s13-monat-aufbrechen.schirm.mjs telle qu'elle est au depot, sans modification)",
+  "akte": [
+    {
+      "akt": "Ligne repariert (1) — le point de restauration AVANT reouverture (VOR_MONAT_OEFFNEN_KEY, monatOeffnenSicherung, vorMonatOeffnenBackup poses par abschlussRepository.oeffnen). Beweis du fix : 100% banc (30 fichiers/364 tests). Le declencher exigerait de rouvrir le mois reel 2026-09 (geste global, doctrine regle 4, refuse par la sonde d'origine elle-meme dans son propre en-tete) — non joue ce passage.",
+      "bildschirm": "aucune surface d'ecran directe (mecanisme interne silencieux, « filet automatique, pas la photo de quelqu'un » selon le texte meme du fix) ; le seul lieu ou son EFFET se verrait (carte DATENSICHERUNG) est lu en akt suivant et reste sans contenu specifique tant que le geste global n'est pas joue",
+      "knopf": "n/a",
+      "gelesen": "n/a — non declenche par doctrine",
+      "verdikt": "kein Bildschirm"
+    },
+    {
+      "akt": "Ligne repariert (2) — la date du backup entre dans sicherungVorOeffnenVom, verlauf[last].sicherungVom et la trace n158 (domaine lohn). Beweis du fix : 100% banc, meme mecanisme, meme geste global necessaire pour l'observer en direct.",
+      "bildschirm": "aucune surface d'ecran directe ce passage (donnee vivante conditionnee au meme geste global, non joue)",
+      "knopf": "n/a",
+      "gelesen": "n/a — non declenche par doctrine",
+      "verdikt": "kein Bildschirm"
+    },
+    {
+      "akt": "Ligne repariert (3) — L'ECRAN DU RETOUR : carte DATENSICHERUNG & WIEDERHERSTELLUNG (SYSTEM > System-Health), ligne datee « Stand vor Monats-Wiedereröffnung » + bouton associe. master (Administrator) navigue SYSTEM > System-Health et lit la carte (acte 6 de la sonde d'origine).",
+      "bildschirm": "SYSTEM-HEALTH / DATENSICHERUNG",
+      "knopf": "[\"⬇ Backup herunterladen\", \"♻ Aus Datei wiederherstellen\", \"↶ Stand vor letztem Reset wiederherstellen\"]",
+      "gelesen": "la carte EXISTE (da:true) avec ses 2 points de retour generaux — [\"💾 Letztes Vollbackup heruntergeladen: 09:58 · wilfried_r@yahoo.fr · 95 Einträge · 8 Wochen\", \"↶ Stand vor letztem Reset: 04.09.2026 21:30\"] — exactement le meme format (« ↶ Stand vor <X>: <date> » + bouton « ... wiederherstellen ») que celui promis pour la reouverture de mois ; la ligne SPECIFIQUE « Stand vor Monats-Wiedereröffnung » est absente (monatRueckweg:false) car aucune reouverture reelle n'a jamais eu lieu sur ce depot — etat attendu, pas un defaut",
+      "verdikt": "VERT — la carte existe exactement ou et comme promis, avec le meme patron visuel que ses deux soeurs deja fonctionnelles ; le contenu conditionnel a la reouverture (non jouee, geste global) reste legitimement absent"
+    },
+    {
+      "akt": "Ligne repariert (4) — LE MOIS LUI-MEME dit qu'un chemin de retour existe : ligne « ↶ Stand vom <date> · Wiederherstellen: System-Health » sous le panneau MONATSABSCHLUSS. master lit le panneau MONATSABSCHLUSS du mois reel courant (acte 1 de la sonde d'origine).",
+      "bildschirm": "LOHN-MONAT — AUTOMATISCH / MONATSABSCHLUSS (barre « September 2026 »)",
+      "knopf": "[\"3 offen →\", \"1 offen →\", \"🔒 Trotzdem schließen\"]",
+      "gelesen": "chip=4 OFFEN ; texte integral lu (400 car.) : « 📋 MONATSABSCHLUSS — September 2026 · 4 OFFEN · Ein Monat, der nicht geschlossen wird, hört nie auf: ... Beim Schließen wird ein Stand festgehalten ... » — panneau atteint, legible, structure correcte ; AUCUNE ligne « Stand vom » presente, coherent avec un mois qui n'a jamais ete ferme puis rouvert sur ce depot (geste global non joue)",
+      "verdikt": "VERT — le panneau promis existe, se lit, et sa structure (i18n via les cles deja traduites, n232) est intacte ; la ligne de retour elle-meme est conditionnee a un chemin de retour existant, absent par construction tant que le geste global n'est pas joue"
+    },
+    {
+      "akt": "Ligne repariert (5) — SONDE CORRIGEE (faux rouge d'instrument reparee) : actes 5 (Speicher renvoie desormais vers System-Health, une LIGNE pas un bouton) et 6 (carte Datensicherung) de s13-monat-aufbrechen.schirm.mjs, rejouee telle qu'au depot.",
+      "bildschirm": "VERWALTUNG > Speicher (acte 5) puis SYSTEM > System-Health (acte 6)",
+      "knopf": "Speicher : aucun bouton Backup (attendu — cet ecran libere des fichiers) ; System-Health : [\"⬇ Backup herunterladen\", \"♻ Aus Datei wiederherstellen\", \"↶ Stand vor letztem Reset wiederherstellen\"]",
+      "gelesen": "Speicher — ligne lue MOT POUR MOT : « Dieser Bereich gibt nur Dateien frei. Vollbackup, Wiederherstellungspunkte und Rückwege stehen unter System-Health · Datensicherung (Administrator). » — identique a la chaine i18n_manquant du fix ; System-Health — carte DATENSICHERUNG & WIEDERHERSTELLUNG bien presente",
+      "verdikt": "VERT — les deux actes lisent LA BONNE cellule a l'ecran, sans faux vert : le renvoi Speicher est lu au caractere pres, la carte System-Health est confirmee reelle, et l'acte 6 rend une lecture INFO honnete (pas un vert fabrique) quand le point de retour specifique au mois n'existe pas encore"
+    }
+  ],
+  "rot": [],
+  "sol": "Rien seme, rien detruit — S13 ne construit aucun P-KETTE (lecture seule du mois reel courant, jamais ferme ni rouvert). Sessions isolees ouvertes et fermees proprement (chefin, lohn) pour la lecture structurelle des droits de fermeture (acte 2 de la sonde d'origine, hors scope de mes 5 lignes mais rejoue avec).",
+  "joue_par": "voie5 (Sonnet, mesureur), 2026-09-05 (soir) — confirmation KONF2 apres 13.fix.json",
+  "captures": [
+    "docs/AUTOPILOT/V10/BILDER/2026-09-05/s13-01-abschluss-master.jpeg",
+    "docs/AUTOPILOT/V10/BILDER/2026-09-05/s13-03-zuschlaege.jpeg",
+    "docs/AUTOPILOT/V10/BILDER/2026-09-05/s13-04-verlauf.jpeg",
+    "docs/AUTOPILOT/V10/BILDER/2026-09-05/s13-05-speicher.jpeg",
+    "docs/AUTOPILOT/V10/BILDER/2026-09-05/s13-06-datensicherung.jpeg"
+  ],
+  "rapport_json": "docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE5.json (sonde s13-konf2-voie5, 6/6 assertions vert)"
+}

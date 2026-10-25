@@ -1,0 +1,287 @@
+{
+ "start": "2026-10-07T23:44:39.916Z",
+ "messungen": [
+  {
+   "breite": 375,
+   "schirm": "lage",
+   "pfad": "/lage",
+   "hscroll": false,
+   "anker": [
+    "lage.dossiers.oeffnen"
+   ],
+   "texte": 48,
+   "klein": [],
+   "ueberlauf": 1,
+   "hoehe": 73
+  },
+  {
+   "breite": 375,
+   "schirm": "dossier-offen",
+   "pfad": "/lage/dossier-1sh6ip6",
+   "hscroll": false,
+   "anker": [
+    "dossier.zur-liste",
+    "dossier.schliessen",
+    "dossier.schirm",
+    "dossier.zustand",
+    "dossier.gesten",
+    "dossier.geste",
+    "dossier.kopf",
+    "dossier.stand",
+    "dossier.ursprung",
+    "dossier.folgen",
+    "dossier.folge-gruppe",
+    "dossier.gehzu",
+    "dossier.kette",
+    "dossier.beteiligte",
+    "dossier.abschluss",
+    "dossier.aufschub",
+    "dossier.entscheidungen",
+    "dossier.verlauf"
+   ],
+   "texte": 1055,
+   "klein": [],
+   "ueberlauf": 0,
+   "hoehe": 812
+  },
+  {
+   "breite": 375,
+   "schirm": "liste-offen",
+   "pfad": "/lage/dossiers-offen",
+   "hscroll": false,
+   "anker": [
+    "dossiers.schliessen",
+    "dossiers.schirm",
+    "dossiers.reiter",
+    "dossiers.zeile"
+   ],
+   "texte": 133,
+   "klein": [],
+   "ueberlauf": 0,
+   "hoehe": 812
+  },
+  {
+   "breite": 375,
+   "schirm": "liste-erledigt",
+   "pfad": "/lage/dossiers-erledigt",
+   "hscroll": false,
+   "anker": [
+    "dossiers.schliessen",
+    "dossiers.schirm",
+    "dossiers.reiter",
+    "dossiers.leer"
+   ],
+   "texte": 143,
+   "klein": [],
+   "ueberlauf": 0,
+   "hoehe": 812
+  },
+  {
+   "breite": 375,
+   "schirm": "retour",
+   "pfad": "/lage/dossiers-offen"
+  },
+  {
+   "breite": 1280,
+   "schirm": "lage",
+   "pfad": "/lage",
+   "hscroll": false,
+   "anker": [
+    "lage.dossiers.oeffnen"
+   ],
+   "texte": 48,
+   "klein": [],
+   "ueberlauf": 0,
+   "hoehe": 77
+  },
+  {
+   "breite": 1280,
+   "schirm": "dossier-offen",
+   "pfad": "/lage/dossier-1sh6ip6",
+   "hscroll": false,
+   "anker": [
+    "dossier.zur-liste",
+    "dossier.schliessen",
+    "dossier.schirm",
+    "dossier.zustand",
+    "dossier.gesten",
+    "dossier.geste",
+    "dossier.kopf",
+    "dossier.stand",
+    "dossier.ursprung",
+    "dossier.folgen",
+    "dossier.folge-gruppe",
+    "dossier.gehzu",
+    "dossier.kette",
+    "dossier.beteiligte",
+    "dossier.abschluss",
+    "dossier.aufschub",
+    "dossier.entscheidungen",
+    "dossier.verlauf"
+   ],
+   "texte": 1078,
+   "klein": [
+    "dossier.zur-liste 32px",
+    "dossier.schliessen 32px",
+    "dossier.geste 38px",
+    "dossier.geste 38px",
+    "dossier.geste 38px",
+    "dossier.gehzu 34px",
+    "dossier.gehzu 34px"
+   ],
+   "ueberlauf": 0,
+   "hoehe": 900
+  },
+  {
+   "breite": 1280,
+   "schirm": "dossier-nach-notiz",
+   "stand": "ds-stand-chip ds-stand-offen"
+  },
+  {
+   "breite": 1280,
+   "schirm": "dossier-aufgeschoben",
+   "pfad": "/lage/dossier-1sh6ip6",
+   "hscroll": false,
+   "anker": [
+    "dossier.zur-liste",
+    "dossier.schliessen",
+    "dossier.schirm",
+    "dossier.zustand",
+    "dossier.vertagt",
+    "dossier.gesten",
+    "dossier.geste",
+    "dossier.quittung",
+    "dossier.kopf",
+    "dossier.stand",
+    "dossier.ursprung",
+    "dossier.folgen",
+    "dossier.folge-gruppe",
+    "dossier.gehzu",
+    "dossier.kette",
+    "dossier.beteiligte",
+    "dossier.abschluss",
+    "dossier.aufschub",
+    "dossier.entscheidungen",
+    "dossier.verlauf"
+   ],
+   "texte": 1364,
+   "klein": [
+    "dossier.zur-liste 32px",
+    "dossier.schliessen 32px",
+    "dossier.geste 38px",
+    "dossier.geste 38px",
+    "dossier.geste 38px",
+    "dossier.gehzu 34px",
+    "dossier.gehzu 34px"
+   ],
+   "ueberlauf": 0,
+   "hoehe": 900
+  },
+  {
+   "breite": 1280,
+   "schirm": "dossier-erledigt",
+   "pfad": "/lage/dossier-1sh6ip6",
+   "hscroll": false,
+   "anker": [
+    "dossier.zur-liste",
+    "dossier.schliessen",
+    "dossier.schirm",
+    "dossier.zustand",
+    "dossier.erledigt-vermerk",
+    "dossier.aus-akte",
+    "dossier.gesten",
+    "dossier.geste",
+    "dossier.quittung",
+    "dossier.kopf",
+    "dossier.stand",
+    "dossier.ursprung",
+    "dossier.folgen",
+    "dossier.folge-gruppe",
+    "dossier.gehzu",
+    "dossier.kette",
+    "dossier.beteiligte",
+    "dossier.abschluss",
+    "dossier.aufschub",
+    "dossier.entscheidungen",
+    "dossier.verlauf"
+   ],
+   "texte": 1629,
+   "klein": [
+    "dossier.zur-liste 32px",
+    "dossier.schliessen 32px",
+    "dossier.geste 38px",
+    "dossier.gehzu 34px",
+    "dossier.gehzu 34px"
+   ],
+   "ueberlauf": 0,
+   "hoehe": 900
+  },
+  {
+   "breite": 1280,
+   "schirm": "liste-offen",
+   "pfad": "/lage/dossiers-offen",
+   "hscroll": false,
+   "anker": [
+    "dossiers.schliessen",
+    "dossiers.schirm",
+    "dossiers.reiter",
+    "dossiers.leer"
+   ],
+   "texte": 166,
+   "klein": [
+    "dossiers.schliessen 32px",
+    "dossiers.reiter 38px",
+    "dossiers.reiter 38px",
+    "dossiers.reiter 38px",
+    "ds-geh 34px"
+   ],
+   "ueberlauf": 0,
+   "hoehe": 900
+  },
+  {
+   "breite": 1280,
+   "schirm": "liste-erledigt",
+   "pfad": "/lage/dossiers-erledigt",
+   "hscroll": false,
+   "anker": [
+    "dossiers.schliessen",
+    "dossiers.schirm",
+    "dossiers.reiter",
+    "dossiers.zeile"
+   ],
+   "texte": 143,
+   "klein": [
+    "dossiers.schliessen 32px",
+    "dossiers.reiter 38px",
+    "dossiers.reiter 38px",
+    "dossiers.reiter 38px"
+   ],
+   "ueberlauf": 0,
+   "hoehe": 900
+  },
+  {
+   "breite": 1280,
+   "schirm": "retour",
+   "pfad": "/lage/dossiers-offen"
+  }
+ ],
+ "gesten": [
+  {
+   "art": "entscheiden (ohne erledigen)",
+   "r": true
+  },
+  {
+   "art": "aufschieben",
+   "r": true
+  },
+  {
+   "art": "wieder öffnen",
+   "r": true
+  },
+  {
+   "art": "entscheiden (erledigen)",
+   "r": true
+  }
+ ],
+ "ende": "2026-10-07T23:48:05.123Z"
+}

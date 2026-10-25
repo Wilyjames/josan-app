@@ -1,0 +1,145 @@
+{
+  "joue_le": "2026-09-13T10:03:38.720Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-ks-m11-lesen",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-kraftstoff",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-07T09:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-ks-m11-lesen",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectee"
+        },
+        {
+          "ok": true,
+          "phrase": "ecran Kraftstoff (Leitstand) atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "onglet « ⛽ » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "onglet ⛽ : 4 carte(s) « M11 Sarah Collins · VT2609-B03 Karlsruhe » sur 38 au total"
+        },
+        {
+          "ok": false,
+          "phrase": "onglet « 🧾 » actif — actif : ⛽ Leitstand (Anfragen & Belege)"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_planung_kraftstoff": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 23
+        },
+        "onglet_anfragen": {
+          "ok": true,
+          "actif": "⛽ Leitstand (Anfragen & Belege)"
+        },
+        "anfragen_vu": {
+          "kf_item_total": 38,
+          "cet_homme": 4,
+          "onglet_actif": "⛽ Leitstand (Anfragen & Belege)",
+          "cartes": [
+            {
+              "i": 0,
+              "titre": "M11 Sarah Collins",
+              "chips": [
+                {
+                  "klasse": "kf-chip orange",
+                  "text": "EINGEREICHT"
+                },
+                {
+                  "klasse": "kf-chip orange",
+                  "text": "UNGEWÖHNLICH"
+                },
+                {
+                  "klasse": "kf-chip rot",
+                  "text": "DIESE STRECKE WURDE FÜR DEN TAG BEREITS VERGÜTET"
+                }
+              ],
+              "horodatage": "24.09.2026 06:00",
+              "schicht": "🛠 Schicht: VT2609-B03 Karlsruhe · Donnerstag 24/09/26 · 06:00-18:00",
+              "pruefung_offen": false,
+              "beleg_ok": false,
+              "knoepfe": [
+                "✓ Annehmen",
+                "✕ Ablehnen"
+              ],
+              "texte": "M11 Sarah Collins EINGEREICHT UNGEWÖHNLICH 24.09.2026 06:00 DIESE STRECKE WURDE FÜR DEN TAG BEREITS VERGÜTET 🛠 Schicht: VT2609-B03 Karlsruhe · Donnerstag 24/09/26 · 06:00-18:00 ● Bahnhofstraße 1, 76137 Karlsruhe ◉ Bahnhofstraße 1, 76137 Karlsruhe ↩ … und zurück 🚗 Auto · KA-VT 2603 · Pritsche Karlsruhe ≈ 0 km VORSCHLAG 0,00 € FREIGEGEBEN ✓ Annehmen ✕ Ablehnen"
+            },
+            {
+              "i": 1,
+              "titre": "M11 Sarah Collins",
+              "chips": [
+                {
+                  "klasse": "kf-chip orange",
+                  "text": "EINGEREICHT"
+                },
+                {
+                  "klasse": "kf-chip orange",
+                  "text": "UNGEWÖHNLICH"
+                },
+                {
+                  "klasse": "kf-chip rot",
+                  "text": "DIESE STRECKE WURDE FÜR DEN TAG BEREITS VERGÜTET"
+                }
+              ],
+              "horodatage": "05.10.2026 06:00",
+              "schicht": "🛠 Schicht: VT2609-B03 Karlsruhe · Donnerstag 24/09/26 · 06:00-18:00",
+              "pruefung_offen": false,
+              "beleg_ok": false,
+              "knoepfe": [
+                "✓ Annehmen",
+                "✕ Ablehnen"
+              ],
+              "texte": "M11 Sarah Collins EINGEREICHT UNGEWÖHNLICH 05.10.2026 06:00 DIESE STRECKE WURDE FÜR DEN TAG BEREITS VERGÜTET 🛠 Schicht: VT2609-B03 Karlsruhe · Donnerstag 24/09/26 · 06:00-18:00 ● Bahnhofstraße 1, 76137 Karlsruhe ◉ Bahnhofstraße 1, 76137 Karlsruhe ↩ … und zurück 🚗 Auto · KA-VT 2603 · Pritsche Karlsruhe ≈ 0 km VORSCHLAG 0,00 € FREIGEGEBEN ✓ Annehmen ✕ Ablehnen"
+            },
+            {
+              "i": 2,
+              "titre": "M11 Sarah Collins",
+              "chips": [
+                {
+                  "klasse": "kf-chip grau",
+                  "text": "ABGESCHLOSSEN"
+                }
+              ],
+              "horodatage": "26.09.2026 06:00",
+              "schicht": "🛠 Schicht: VT2609-B03 Karlsruhe · Samstag 26/09/26 · 06:00-18:10",
+              "pruefung_offen": false,
+              "beleg_ok": false,
+              "knoepfe": [],
+              "texte": "M11 Sarah Collins ABGESCHLOSSEN 26.09.2026 06:00 🛠 Schicht: VT2609-B03 Karlsruhe · Samstag 26/09/26 · 06:00-18:10 ● Bahnhofstraße 1, 76137 Karlsruhe ◉ Bahnhofstraße 1, 76137 Karlsruhe ↩ … und zurück 🚗 Auto · KA-VT 2603 · Pritsche Karlsruhe ≈ 0 km VORSCHLAG 0,00 € FREIGEGEBEN 335,00 € 📝 Freigegeben gemäß Fahrtantrag (VT2609)."
+            },
+            {
+              "i": 3,
+              "titre": "M11 Sarah Collins",
+              "chips": [
+                {
+                  "klasse": "kf-chip grau",
+                  "text": "ABGESCHLOSSEN"
+                }
+              ],
+              "horodatage": "24.09.2026 06:00",
+              "schicht": "🛠 Schicht: VT2609-B03 Karlsruhe · Donnerstag 24/09/26 · 06:00-18:00",
+              "pruefung_offen": false,
+              "beleg_ok": false,
+              "knoepfe": [],
+              "texte": "M11 Sarah Collins ABGESCHLOSSEN 24.09.2026 06:00 🛠 Schicht: VT2609-B03 Karlsruhe · Donnerstag 24/09/26 · 06:00-18:00 ● Bahnhofstraße 1, 76137 Karlsruhe ◉ Bahnhofstraße 1, 76137 Karlsruhe ↩ … und zurück 🚗 Auto · KA-VT 2603 · Pritsche Karlsruhe ≈ 0 km VORSCHLAG 0,00 € FREIGEGEBEN 300,00 € 📝 Freigegeben gemäß Fahrtantrag (VT2609)."
+            }
+          ]
+        },
+        "onglet_belege": {
+          "ok": false,
+          "actif": "⛽ Leitstand (Anfragen & Belege)"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

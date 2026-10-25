@@ -1,0 +1,23 @@
+{
+ "am": "2026-08-29T05:58:21.267Z",
+ "kennzeichen": "P-R12-FLOTTE",
+ "fehler": null,
+ "menuVu": true,
+ "surListe": true,
+ "carteFahrzeugliste": {
+  "trouve": true,
+  "classe": "kf-item gruen",
+  "chipTuev": "kf-chip rot :: TÜV 17.08.26 · ABGELAUFEN",
+  "texte": "🚗 P-R12-FLOTTE VERFÜGBAR 🛟 ADAC TÜV 17.08.26 · ABGELAUFEN ⛽ 8 l/100 km (Standard) 👤 niemand zugeordnet ✎ Bearbeiten 🗑 Löschen"
+ },
+ "surWartung": true,
+ "ligneWartung": {
+  "trouve": true,
+  "classe": "kf-item rot",
+  "chipTuev": "kf-chip rot :: TÜV ABGELAUFEN · 12 TAGE ÜBERFÄLLIG",
+  "texte": "🚗 P-R12-FLOTTE TÜV ABGELAUFEN · 12 TAGE ÜBERFÄLLIG 📅 17.08.26"
+ },
+ "solTenu": true,
+ "verdict": "VERT — le sol promis par K-0082 existe reellement en production : TÜV 17.08.26 ABGELAUFEN, nomme des DEUX cotes. Le prochain tick peut jouer l.237/l.238 sans refabriquer.",
+ "konsolenfehler": []
+}

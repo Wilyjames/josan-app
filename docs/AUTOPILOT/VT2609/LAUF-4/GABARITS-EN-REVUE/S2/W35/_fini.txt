@@ -1,0 +1,41 @@
+S2 · W35 · fini
+
+Aucun défaut de l'app croisé dans le périmètre lu de ce lot. Aucune porte destructrice/irréversible
+de masse rencontrée — pas de sous-dossier destructeur/.
+
+Chiffres (fenêtre complète, _outils/regress.mjs, avant=_vide, après=W35) :
+jouables 3183 -> 3203 ; devenus jouables 20 ; DEVENUS FAUTIFS 0 ; fautes nouvelles sur gestes déjà
+fautifs 2 (reclassement attendu et analysé, voir wirtschaftRegelnRepository.setzen ci-dessous — pas
+un faux vert).
+trockensplit.mjs : nurTrocken 288 -> 288, 0 quitte.
+ancres.mjs : toutes les ancres résolues se retrouvent dans src/ (aucun faux positif cette fois, aucun
+gabarit n'interpole ${eingabe.x} dans un texte littéral cette fois).
+pruefen.mjs --rezepte : aucune ligne « gabarit refusé ».
+
+4 gabarits écrits (4 portes) :
+- kanalRepository.alsGelesen — porte qui s'écrit seule à l'ouverture de l'onglet Sakra-Kanal (useEffect
+  de montage), michId lu de l'acteur courant.
+- kanalRepository.senden — textarea + bouton Senden du même onglet, cas simple (aucun destinataire
+  ni Baustelle ciblés).
+- wirtschaftRegelnRepository.setzen — formulaire plat « Regeln ändern » (écran rentab), pré-rempli ;
+  seuls les champs cités dans eingabe.patch sont réglés, les autres restent à leur valeur courante.
+- wirtschaftRegelnRepository.zuruecksetzen — boîte frage() standard avec motif Pflicht.
+
+8 portes non écrites — détail ligne à ligne dans _registre.txt :
+- ln.sakraAnschreiben (i) : appelant réel trouvé, mais l'écran est bound au WeekPicker et eingabe.key
+  est un composite weekTag|bi que le DSL ne sait pas découper pour régler la semaine.
+- lnDossierRepository.phaseSetzen/phaseZuruecknehmen (i) : écran NON bound au WeekPicker (dossier par
+  Baustelle sur tout son Leistungszeitraum) mais aucun champ lisible dans eingabe pour savoir QUEL
+  dossier sélectionner (ni Baustelle ni Kunde), et le key composite (3 segments) reste de toute façon
+  non découpable.
+- lnRepository.entfernen (i) : composite key sans champ lisible alternatif (contrairement à einreichen,
+  même module, dont l'eingabe porte baustelle/datumLabel séparément).
+- lnRepository.einreichen (vi) : le candidat structurellement le plus prometteur du lot (eingabe riche
+  et lisible), mais exige un vrai dépôt de fichier — le pas DSL `lade` existe dans le vocabulaire mais
+  n'a JAMAIS été utilisé dans ce catalogue (zéro précédent), décliné par prudence plutôt que de deviner
+  sa sémantique sans pouvoir la vérifier.
+- lehrenRepository.lehreSchreiben (iv) : formulaire réel et quelle.verlaufIds se remplit seul par
+  défaut (tous les candidats pré-cochés — pas besoin de résoudre son placeholder), mais la sélection
+  du box LNW préalable n'a pas de champ lisible fiable dans eingabe (seul « kunde » est cité, jamais
+  la Baustelle).
+- lehrenRepository.lehreSchliessen/lehreWiederoeffnen (ii) : id de remplacement.

@@ -1,0 +1,3332 @@
+{
+  "erzeugt": "2026-10-12T22:37:09.552Z",
+  "quoi": "LAUF 4, lot K9 : la répétition à sec de l'écran, SANS NAVIGATEUR. La scène est construite depuis chaque geste (chaque ancre nommée est déclarée présente, chaque valeur attendue est déclarée telle quelle), donc tout rouge ici est une faute du Drehbuch ou de l'exécuteur, jamais de l'app, et un vert ne dit rien de l'app. Le jeu à blanc réel (spielen.mjs --trocken) demande la copie figée, les trente états de session et un Chrome : il se joue sur le PC.",
+  "tage": [
+    "2026-11-26",
+    "2026-11-27",
+    "2026-11-28",
+    "2026-11-29",
+    "2026-11-30",
+    "2026-12-01",
+    "2026-12-02",
+    "2026-12-03",
+    "2026-12-04",
+    "2026-12-05",
+    "2026-12-06",
+    "2026-12-07",
+    "2026-12-08",
+    "2026-12-09",
+    "2026-12-10",
+    "2026-12-11",
+    "2026-12-12",
+    "2026-12-13",
+    "2026-12-14",
+    "2026-12-15",
+    "2026-12-16",
+    "2026-12-24",
+    "2026-12-25",
+    "2026-12-26",
+    "2026-12-31",
+    "2027-01-04",
+    "2027-01-06",
+    "2027-01-07"
+  ],
+  "anzahl": 7267,
+  "zaehler": {
+    "SKIP": 1455,
+    "ANKER_OK": 2487,
+    "ANKER_FEHLT": 204,
+    "BLOCKED": 3121
+  },
+  "netz": {
+    "abgewiesen": 0,
+    "durchgelassen": 0
+  },
+  "nach_ursache": {
+    "BLOCKED/rezept": 3121,
+    "SKIP/non jouable à l'écran": 1455,
+    "ANKER_FEHLT/objekt": 204
+  },
+  "berichte": [
+    {
+      "tag": "2026-11-26",
+      "anzahl": 983,
+      "schema": [],
+      "zaehler": {
+        "SKIP": 236,
+        "ANKER_OK": 129,
+        "ANKER_FEHLT": 2,
+        "BLOCKED": 616
+      },
+      "unlesbar": [
+        ".fp-form input.inp[inputmode='decimal']",
+        ".fp-form textarea.inp.ta"
+      ],
+      "ursachen_zahl": 854,
+      "ursachen": [
+        {
+          "id": "2026-11-26|mitarbeiter|anmeldung-lesen|M01#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : l ecran de connexion est hors de l inventaire des 130 vues (il vit avant la navigation de l app, src/AuthGate.jsx) ; aucun schirm de l inventaire ne le couvre"
+        },
+        {
+          "id": "2026-11-26|einsatzleiter|schicht-setzen|M01-B05-1300#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-26|einsatzleiter|schicht-setzen|M02-B05-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-26|einsatzleiter|schicht-setzen|M03-B01-1300#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-26|einsatzleiter|schicht-setzen|M04-B01-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-26|einsatzleiter|schicht-setzen|M04-B07-1300#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-26|einsatzleiter|schicht-setzen|M05-B01-1300#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-26|einsatzleiter|schicht-setzen|M06-B02-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-26|einsatzleiter|schicht-setzen|M07-B06-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-26|einsatzleiter|schicht-setzen|M08-B03-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-26|einsatzleiter|schicht-setzen|M09-B02-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-26|einsatzleiter|schicht-setzen|M10-B02-1300#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-26|einsatzleiter|referenz-schicht-lesen|B01#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : lecteur sur un écran P5 sans chemin d'ouverture confirmé (P5-A-OUVRIR.json : hôte deviné du titre, « A CONFIRMER », ouverture:null pour les 42 écrans) : deviner l'ancre invente"
+        },
+        {
+          "id": "2026-11-26|einsatzleiter|schicht-setzen|M11-B03-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-26|einsatzleiter|schicht-setzen|M12-B04-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-26|einsatzleiter|schicht-setzen|M13-B04-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-26|einsatzleiter|schicht-setzen|M14-B06-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-26|einsatzleiter|schicht-setzen|M15-B06-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-26|einsatzleiter|bestaetigung-erinnern|kw48#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : rueckRepository.erinnern (src/modules/bestaetigung/repository.js:546) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur le"
+        },
+        {
+          "id": "2026-11-26|mitarbeiter|fg-problem-melden|B06#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep dispoNachricht.senden (src/legacy/App.jsx:1928) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inve"
+        },
+        {
+          "id": "2026-11-26|fahrgemeinschaft|fg-problem-erfassen|B06-M15#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : fgProblemRepository.melden (src/modules/fahrgemeinschaft/repository.js:1447) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté"
+        },
+        {
+          "id": "2026-11-26|mitarbeiter|psa-vollstaendig|M02#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep psa.melden (src/legacy/App.jsx:20513) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inventer un"
+        },
+        {
+          "id": "2026-11-26|mitarbeiter|anwesenheit-unterwegs|M02-B05-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-11-26|mitarbeiter|anwesenheit-unterwegs|M04-B01-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-11-26|mitarbeiter|anwesenheit-unterwegs|M06-B02-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        }
+      ],
+      "netz": {
+        "abgewiesen": 0,
+        "durchgelassen": 0
+      },
+      "konten": 30,
+      "beweis": 983
+    },
+    {
+      "tag": "2026-11-27",
+      "anzahl": 541,
+      "schema": [],
+      "zaehler": {
+        "SKIP": 219,
+        "ANKER_OK": 98,
+        "ANKER_FEHLT": 3,
+        "BLOCKED": 221
+      },
+      "unlesbar": [
+        ".fp-form input.inp[inputmode='decimal']",
+        ".fp-form textarea.inp.ta"
+      ],
+      "ursachen_zahl": 443,
+      "ursachen": [
+        {
+          "id": "2026-11-27|einsatzleiter|schicht-setzen|M01-B01-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-27|einsatzleiter|schicht-setzen|M02-B05-1300#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-27|einsatzleiter|schicht-setzen|M03-B01-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-27|einsatzleiter|schicht-setzen|M04-B01-1300#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-27|einsatzleiter|schicht-setzen|M05-B07-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-27|einsatzleiter|schicht-setzen|M06-B02-1300#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-27|einsatzleiter|schicht-setzen|M07-B06-1300#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-27|einsatzleiter|schicht-setzen|M08-B03-1300#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-27|einsatzleiter|schicht-setzen|M09-B02-1300#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-27|einsatzleiter|schicht-setzen|M11-B03-1300#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-27|einsatzleiter|schicht-setzen|M12-B04-1300#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-27|einsatzleiter|schicht-setzen|M13-B04-1300#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-27|einsatzleiter|schicht-setzen|M14-B06-1300#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-27|einsatzleiter|schicht-setzen|M15-B06-1300#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-27|fahrgemeinschaft|startpunkt-lesen|erste-fahrten#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : lecteur mitarbeiter sans konto nommé : le geste (une passe de couverture générique) ne vise aucun homme précis, aucune source dans eingabe ni dans l'id pour en nommer un sans e"
+        },
+        {
+          "id": "2026-11-27|mitarbeiter|anwesenheit-unterwegs|M01-B01-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-11-27|mitarbeiter|anwesenheit-unterwegs|M03-B01-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-11-27|mitarbeiter|anwesenheit-unterwegs|M05-B07-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-11-27|mitarbeiter|abwesenheit-krank|M10#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte abwesenheitTor.erfassen (src/modules/abwesenheit/repository.js) : les deux chemins réels d'écriture, src/legacy/App.jsx — AntragModal (l.21338-21515, ouvert depuis l'ongl"
+        },
+        {
+          "id": "2026-11-27|mitarbeiter|krank-ohne-au|M06#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : même motif qu'au banc"
+        },
+        {
+          "id": "2026-11-27|mitarbeiter|anwesenheit-vorort|M01-B01-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-11-27|mitarbeiter|anwesenheit-vorort|M03-B01-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-11-27|mitarbeiter|anwesenheit-vorort|M05-B07-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-11-27|mitarbeiter|kraftstoff-anfrage|nr4#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : kraftstoffRepository.einreichen : le Stepper du Mitarbeiter (src/modules/kraftstoff/components/KraftstoffAnfrage.jsx) ne porte AUCUNE ancre sur le bouton d'une Schicht de la li"
+        },
+        {
+          "id": "2026-11-27|mitarbeiter|kraftstoff-anfrage|nr6#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : kraftstoffRepository.einreichen : le Stepper du Mitarbeiter (src/modules/kraftstoff/components/KraftstoffAnfrage.jsx) ne porte AUCUNE ancre sur le bouton d'une Schicht de la li"
+        }
+      ],
+      "netz": {
+        "abgewiesen": 0,
+        "durchgelassen": 0
+      },
+      "konten": 30,
+      "beweis": 541
+    },
+    {
+      "tag": "2026-11-28",
+      "anzahl": 816,
+      "schema": [],
+      "zaehler": {
+        "SKIP": 248,
+        "ANKER_OK": 116,
+        "ANKER_FEHLT": 1,
+        "BLOCKED": 451
+      },
+      "unlesbar": [],
+      "ursachen_zahl": 700,
+      "ursachen": [
+        {
+          "id": "2026-11-28|einsatzleiter|schicht-setzen|M01-B05-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-28|einsatzleiter|schicht-setzen|M02-B05-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-28|einsatzleiter|schicht-setzen|M03-B01-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-28|einsatzleiter|schicht-setzen|M04-B01-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-28|einsatzleiter|schicht-setzen|M05-B01-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-28|einsatzleiter|schicht-setzen|M06-B02-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-28|einsatzleiter|schicht-setzen|M07-B06-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-28|einsatzleiter|schicht-setzen|M08-B03-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-28|einsatzleiter|schicht-setzen|M09-B02-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-28|einsatzleiter|schicht-setzen|M11-B03-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-28|einsatzleiter|schicht-setzen|M12-B04-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-28|einsatzleiter|schicht-setzen|M13-B04-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-28|einsatzleiter|schicht-setzen|M14-B06-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-28|einsatzleiter|schicht-setzen|M15-B06-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-28|mitarbeiter|fg-problem-melden|B06#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep dispoNachricht.senden (src/legacy/App.jsx:1928) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inve"
+        },
+        {
+          "id": "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M01-B05-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M02-B05-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M03-B01-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M04-B01-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M05-B01-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M06-B02-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M07-B06-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M08-B03-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M09-B02-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-11-28|mitarbeiter|anwesenheit-unterwegs|M11-B03-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        }
+      ],
+      "netz": {
+        "abgewiesen": 0,
+        "durchgelassen": 0
+      },
+      "konten": 30,
+      "beweis": 816
+    },
+    {
+      "tag": "2026-11-29",
+      "anzahl": 818,
+      "schema": [],
+      "zaehler": {
+        "SKIP": 282,
+        "ANKER_OK": 139,
+        "ANKER_FEHLT": 1,
+        "BLOCKED": 396
+      },
+      "unlesbar": [],
+      "ursachen_zahl": 679,
+      "ursachen": [
+        {
+          "id": "2026-11-29|einsatzleiter|schicht-setzen|M01-B01-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-29|einsatzleiter|schicht-setzen|M02-B05-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-29|einsatzleiter|schicht-setzen|M03-B01-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-29|einsatzleiter|schicht-setzen|M04-B01-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-29|einsatzleiter|schicht-setzen|M05-B07-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-29|einsatzleiter|schicht-setzen|M06-B02-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-29|einsatzleiter|schicht-setzen|M07-B06-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-29|einsatzleiter|schicht-setzen|M08-B03-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-29|einsatzleiter|schicht-setzen|M09-B02-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-29|einsatzleiter|schicht-setzen|M10-B03-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-29|einsatzleiter|schicht-setzen|M11-B03-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-29|einsatzleiter|schicht-setzen|M12-B04-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-29|einsatzleiter|schicht-setzen|M13-B04-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-29|einsatzleiter|schicht-setzen|M14-B06-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-29|einsatzleiter|schicht-setzen|M15-B06-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-29|einsatzleiter|bestaetigung-erinnern|alle-29-11#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : rueckRepository.erinnern (src/modules/bestaetigung/repository.js:546) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur le"
+        },
+        {
+          "id": "2026-11-29|einsatzleiter|bestaetigung-stellvertretend|M15-B06-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : rueckRepository.erfassen (src/modules/bestaetigung/repository.js:487) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur le"
+        },
+        {
+          "id": "2026-11-29|einsatzleiter|bestaetigung-validieren|M15-B06-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : rueckRepository.validieren (src/modules/bestaetigung/repository.js:575) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté sur "
+        },
+        {
+          "id": "2026-11-29|mitarbeiter|fg-problem-melden|B06-M15#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : fgProblemRepository.melden (src/modules/fahrgemeinschaft/repository.js:1447) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a porté"
+        },
+        {
+          "id": "2026-11-29|fahrgemeinschaft|fg-problem-klaeren|B06-M15#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : fgProblemRepository.geklaert (src/modules/fahrgemeinschaft/repository.js:1471) : porte de la longue traîne (Part B) non relue individuellement dans cette passe — l'effort a por"
+        },
+        {
+          "id": "2026-11-29|mitarbeiter|anwesenheit-unterwegs|M01-B01-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-11-29|mitarbeiter|anwesenheit-unterwegs|M02-B05-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-11-29|mitarbeiter|anwesenheit-unterwegs|M03-B01-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-11-29|mitarbeiter|anwesenheit-unterwegs|M04-B01-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-11-29|mitarbeiter|anwesenheit-unterwegs|M05-B07-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        }
+      ],
+      "netz": {
+        "abgewiesen": 0,
+        "durchgelassen": 0
+      },
+      "konten": 30,
+      "beweis": 818
+    },
+    {
+      "tag": "2026-11-30",
+      "anzahl": 728,
+      "schema": [],
+      "zaehler": {
+        "SKIP": 237,
+        "ANKER_OK": 101,
+        "ANKER_FEHLT": 1,
+        "BLOCKED": 389
+      },
+      "unlesbar": [
+        ".fp-form input.inp[inputmode='decimal']",
+        ".fp-form textarea.inp.ta"
+      ],
+      "ursachen_zahl": 627,
+      "ursachen": [
+        {
+          "id": "2026-11-30|einsatzleiter|schicht-setzen|M01-B01-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-30|einsatzleiter|schicht-setzen|M02-B05-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-30|einsatzleiter|schicht-setzen|M03-B01-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-30|einsatzleiter|schicht-setzen|M04-B07-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-30|einsatzleiter|schicht-setzen|M05-B01-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-30|einsatzleiter|schicht-setzen|M07-B07-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-30|einsatzleiter|schicht-setzen|M08-B03-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-30|einsatzleiter|schicht-setzen|M09-B04-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-30|einsatzleiter|schicht-setzen|M10-B02-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-30|einsatzleiter|schicht-setzen|M11-B03-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-30|einsatzleiter|schicht-setzen|M12-B04-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-30|einsatzleiter|schicht-setzen|M13-B04-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-30|einsatzleiter|schicht-setzen|M14-B06-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-11-30|mitarbeiter|fg-problem-melden|B04#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep dispoNachricht.senden (src/legacy/App.jsx:1928) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans en inve"
+        },
+        {
+          "id": "2026-11-30|mitarbeiter|anwesenheit-unterwegs|M01-B01-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-11-30|mitarbeiter|anwesenheit-unterwegs|M02-B05-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-11-30|mitarbeiter|anwesenheit-unterwegs|M03-B01-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-11-30|mitarbeiter|anwesenheit-unterwegs|M04-B07-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-11-30|mitarbeiter|anwesenheit-unterwegs|M05-B01-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-11-30|mitarbeiter|abwesenheit-krank|M06#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte abwesenheitTor.erfassen (src/modules/abwesenheit/repository.js) : les deux chemins réels d'écriture, src/legacy/App.jsx — AntragModal (l.21338-21515, ouvert depuis l'ongl"
+        },
+        {
+          "id": "2026-11-30|mitarbeiter|anwesenheit-unterwegs|M07-B07-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-11-30|mitarbeiter|anwesenheit-unterwegs|M08-B03-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-11-30|mitarbeiter|anwesenheit-unterwegs|M09-B04-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-11-30|mitarbeiter|anwesenheit-unterwegs|M10-B02-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-11-30|mitarbeiter|anwesenheit-unterwegs|M11-B03-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        }
+      ],
+      "netz": {
+        "abgewiesen": 0,
+        "durchgelassen": 0
+      },
+      "konten": 30,
+      "beweis": 728
+    },
+    {
+      "tag": "2026-12-01",
+      "anzahl": 217,
+      "schema": [],
+      "zaehler": {
+        "SKIP": 122,
+        "ANKER_OK": 74,
+        "BLOCKED": 21
+      },
+      "unlesbar": [
+        "[data-anker=\"ma.abweichung.oeffnen\"]",
+        "[data-anker=\"ma.abweichung.senden\"]",
+        "[data-anker=\"ma.abweichung.text\"] textarea",
+        "[data-anker=\"ma.abweichung.wann\"] input[type=\"date\"]",
+        "[data-anker=\"ma.abweichung.was\"] input",
+        "[data-anker=\"ma.abweichung.wo\"] input"
+      ],
+      "ursachen_zahl": 143,
+      "ursachen": [
+        {
+          "id": "2026-12-01|einsatzleiter|schicht-setzen|M01-B05-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-12-01|einsatzleiter|schicht-setzen|M04-B07-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-12-01|einsatzleiter|schicht-setzen|M06-B02-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-12-01|einsatzleiter|schicht-setzen|M08-B03-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-12-01|einsatzleiter|schicht-setzen|M09-B02-2200#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-12-01|einsatzleiter|schicht-setzen|M10-B02-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-12-01|einsatzleiter|schicht-setzen|M10-B03-1300#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-12-01|einsatzleiter|schicht-setzen|M13-B04-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-12-01|mitarbeiter|anwesenheit-unterwegs|M01-B05-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-12-01|mitarbeiter|anwesenheit-unterwegs|M04-B07-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-12-01|mitarbeiter|abwesenheit-krank|M05#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte abwesenheitTor.erfassen (src/modules/abwesenheit/repository.js) : les deux chemins réels d'écriture, src/legacy/App.jsx — AntragModal (l.21338-21515, ouvert depuis l'ongl"
+        },
+        {
+          "id": "2026-12-01|mitarbeiter|anwesenheit-unterwegs|M06-B02-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-12-01|mitarbeiter|anwesenheit-unterwegs|M08-B03-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-12-01|mitarbeiter|anwesenheit-unterwegs|M10-B02-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-12-01|mitarbeiter|anwesenheit-unterwegs|M13-B04-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-12-01|mitarbeiter|abwesenheit-krank|M07#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte abwesenheitTor.erfassen (src/modules/abwesenheit/repository.js) : les deux chemins réels d'écriture, src/legacy/App.jsx — AntragModal (l.21338-21515, ouvert depuis l'ongl"
+        },
+        {
+          "id": "2026-12-01|mitarbeiter|abwesenheit-krank|M11#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte abwesenheitTor.erfassen (src/modules/abwesenheit/repository.js) : les deux chemins réels d'écriture, src/legacy/App.jsx — AntragModal (l.21338-21515, ouvert depuis l'ongl"
+        },
+        {
+          "id": "2026-12-01|mitarbeiter|abwesenheit-krank|M14#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte abwesenheitTor.erfassen (src/modules/abwesenheit/repository.js) : les deux chemins réels d'écriture, src/legacy/App.jsx — AntragModal (l.21338-21515, ouvert depuis l'ongl"
+        },
+        {
+          "id": "2026-12-01|mitarbeiter|abwesenheit-krank|M15#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte abwesenheitTor.erfassen (src/modules/abwesenheit/repository.js) : les deux chemins réels d'écriture, src/legacy/App.jsx — AntragModal (l.21338-21515, ouvert depuis l'ongl"
+        },
+        {
+          "id": "2026-12-01|mitarbeiter|anwesenheit-vorort|M01-B05-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-12-01|mitarbeiter|anwesenheit-vorort|M04-B07-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-12-01|mitarbeiter|anwesenheit-vorort|M06-B02-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-12-01|mitarbeiter|anwesenheit-vorort|M08-B03-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-12-01|mitarbeiter|anwesenheit-vorort|M10-B02-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-12-01|mitarbeiter|anwesenheit-vorort|M13-B04-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        }
+      ],
+      "netz": {
+        "abgewiesen": 0,
+        "durchgelassen": 0
+      },
+      "konten": 30,
+      "beweis": 217
+    },
+    {
+      "tag": "2026-12-02",
+      "anzahl": 206,
+      "schema": [],
+      "zaehler": {
+        "SKIP": 80,
+        "ANKER_OK": 76,
+        "BLOCKED": 50
+      },
+      "unlesbar": [],
+      "ursachen_zahl": 130,
+      "ursachen": [
+        {
+          "id": "2026-12-02|einsatzleiter|schicht-setzen|M03-B01-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-12-02|einsatzleiter|schicht-setzen|M04-B07-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-12-02|einsatzleiter|schicht-setzen|M05-B01-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-12-02|einsatzleiter|schicht-setzen|M07-B07-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-12-02|einsatzleiter|schicht-setzen|M10-B03-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte planungRepository.writeWeek(Zusammengefuehrt) : l'écran qui pose/modifie une Schicht (src/legacy/App.jsx, grille du Kasten dans le Wochenplan, ~l.9650-10560, écriture tra"
+        },
+        {
+          "id": "2026-12-02|mitarbeiter|abwesenheit-krank|M02#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte abwesenheitTor.erfassen (src/modules/abwesenheit/repository.js) : les deux chemins réels d'écriture, src/legacy/App.jsx — AntragModal (l.21338-21515, ouvert depuis l'ongl"
+        },
+        {
+          "id": "2026-12-02|mitarbeiter|anwesenheit-unterwegs|M03-B01-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-12-02|mitarbeiter|anwesenheit-unterwegs|M04-B07-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-12-02|mitarbeiter|anwesenheit-unterwegs|M05-B01-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-12-02|mitarbeiter|anwesenheit-unterwegs|M07-B07-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-12-02|mitarbeiter|anwesenheit-unterwegs|M10-B03-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-12-02|mitarbeiter|abwesenheit-krank|M08#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte abwesenheitTor.erfassen (src/modules/abwesenheit/repository.js) : les deux chemins réels d'écriture, src/legacy/App.jsx — AntragModal (l.21338-21515, ouvert depuis l'ongl"
+        },
+        {
+          "id": "2026-12-02|mitarbeiter|abwesenheit-krank|M09#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte abwesenheitTor.erfassen (src/modules/abwesenheit/repository.js) : les deux chemins réels d'écriture, src/legacy/App.jsx — AntragModal (l.21338-21515, ouvert depuis l'ongl"
+        },
+        {
+          "id": "2026-12-02|mitarbeiter|abwesenheit-krank|M12#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte abwesenheitTor.erfassen (src/modules/abwesenheit/repository.js) : les deux chemins réels d'écriture, src/legacy/App.jsx — AntragModal (l.21338-21515, ouvert depuis l'ongl"
+        },
+        {
+          "id": "2026-12-02|mitarbeiter|anwesenheit-feierabend|M09-B02-2200#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-12-02|mitarbeiter|anwesenheit-vorort|M03-B01-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-12-02|mitarbeiter|anwesenheit-vorort|M04-B07-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-12-02|mitarbeiter|anwesenheit-vorort|M05-B01-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-12-02|mitarbeiter|anwesenheit-vorort|M07-B07-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-12-02|mitarbeiter|anwesenheit-vorort|M10-B03-0600#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte hors Sweep anwesenheit.fahrtStatusMelden (src/legacy/App.jsx:2113) : écrite par un setter d'état brut sans data-anker (vérifié au code) ; aucun pas ne peut s'y poser sans"
+        },
+        {
+          "id": "2026-12-02|mitarbeiter|fremde-queue|M13#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : scénario de file/queue étrangère : aucune ancre d'action vérifiée"
+        },
+        {
+          "id": "2026-12-02|mitarbeiter|kraftstoff-anfrage|nr28#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : kraftstoffRepository.einreichen : le Stepper du Mitarbeiter (src/modules/kraftstoff/components/KraftstoffAnfrage.jsx) ne porte AUCUNE ancre sur le bouton d'une Schicht de la li"
+        },
+        {
+          "id": "2026-12-02|material|zurueckziehen-ohne-grund|B07-signal#stoerung",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : aucun écran n'appelle materialRepository.nichtErhaltenZuruecknehmen (exposé par material/hooks.js:69 seulement) : défaut rapporté, à signer comme exclusion tant qu'il n'est pas"
+        },
+        {
+          "id": "2026-12-02|material|zurueckziehen|B07-signal#stoerung",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : aucun écran n'appelle materialRepository.nichtErhaltenZuruecknehmen (material/hooks.js:69) : le Rückweg ne se joue qu'au banc, défaut rapporté"
+        },
+        {
+          "id": "2026-12-02|mitarbeiter|chat-gruppe|M03-B01#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : porte chatRepository.senden (src/modules/chat/repository.js, appelée depuis src/modules/chat/hooks.js:46) : le composeur réel du Mitarbeiter, src/modules/chat/components/MaChat"
+        }
+      ],
+      "netz": {
+        "abgewiesen": 0,
+        "durchgelassen": 0
+      },
+      "konten": 30,
+      "beweis": 206
+    },
+    {
+      "tag": "2026-12-03",
+      "anzahl": 444,
+      "schema": [],
+      "zaehler": {
+        "ANKER_OK": 175,
+        "ANKER_FEHLT": 39,
+        "BLOCKED": 230
+      },
+      "unlesbar": [
+        ".bub-akt .linkbtn",
+        ".bub-edit .btn-ghost.sm",
+        ".bub-edit textarea",
+        ".kf-beleg-row .btn-prim",
+        ".kfs .btn-prim:not(.kfs-weiter)",
+        ".mat-aktion-sheet .btn-prim",
+        ".seg button:nth-of-type(3)",
+        ".seg button:nth-of-type(4)",
+        ".seg button:nth-of-type(5)",
+        ".seg button:nth-of-type(6)",
+        ".seg button:nth-of-type(7)",
+        "[data-anker=\"kraftstoff.saldo\"] .btn-ghost",
+        "section:has([data-anker=\"buero-erfassungsart\"]) .btn-prim",
+        "td .btn-mini"
+      ],
+      "ursachen_zahl": 269,
+      "ursachen": [
+        {
+          "id": "2026-12-03|material|ausgabe-qr|M02-absperrmaterial#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 2 (klick .mat-aktion-sheet .btn-prim) : ancre absente avant l'action — ancre absente (.mat-aktion-sheet .btn-prim)"
+        },
+        {
+          "id": "2026-12-03|material|ausgabe-qr|M14-warnmittel#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 2 (klick .mat-aktion-sheet .btn-prim) : ancre absente avant l'action — ancre absente (.mat-aktion-sheet .btn-prim)"
+        },
+        {
+          "id": "2026-12-03|mitarbeiter|kraftstoff-anfrage|nr19#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 7 (klick .kfs .btn-prim:not(.kfs-weiter)) : ancre absente avant l'action — ancre absente (.kfs .btn-prim:not(.kfs-weiter))"
+        },
+        {
+          "id": "2026-12-03|mitarbeiter|kraftstoff-anfrage|nr22#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 7 (klick .kfs .btn-prim:not(.kfs-weiter)) : ancre absente avant l'action — ancre absente (.kfs .btn-prim:not(.kfs-weiter))"
+        },
+        {
+          "id": "2026-12-03|mitarbeiter|kraftstoff-anfrage|nr23#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 7 (klick .kfs .btn-prim:not(.kfs-weiter)) : ancre absente avant l'action — ancre absente (.kfs .btn-prim:not(.kfs-weiter))"
+        },
+        {
+          "id": "2026-12-03|lohn|klaerung-fragen|2026-11#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (klick .seg button:nth-of-type(6)) : ancre .seg button:nth-of-type(6) absente ou invisible — cause : ancre absente (.seg button:nth-of-type(6))"
+        },
+        {
+          "id": "2026-12-03|lohn|nachweise-erzeugen|2026-11#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (klick .seg button:nth-of-type(3)) : ancre .seg button:nth-of-type(3) absente ou invisible — cause : ancre absente (.seg button:nth-of-type(3))"
+        },
+        {
+          "id": "2026-12-03|kraftstoff|lohnabzug-vorschlagen|M02#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 3 (klick [data-anker=\"kraftstoff.saldo\"] .btn-ghost) : ancre absente avant l'action — ancre absente ([data-anker=\"kraftstoff.saldo\"] .btn-ghost)"
+        },
+        {
+          "id": "2026-12-03|lohn|lohnabzug-bestaetigen|M02#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (klick .seg button:nth-of-type(5)) : ancre .seg button:nth-of-type(5) absente ou invisible — cause : ancre absente (.seg button:nth-of-type(5))"
+        },
+        {
+          "id": "2026-12-03|lohn|lohnsatz-gueltig-ab|M03#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (klick .seg button:nth-of-type(7)) : ancre .seg button:nth-of-type(7) absente ou invisible — cause : ancre absente (.seg button:nth-of-type(7))"
+        },
+        {
+          "id": "2026-12-03|lohn|lohnsatz-gueltig-ab|M08#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (klick .seg button:nth-of-type(7)) : ancre .seg button:nth-of-type(7) absente ou invisible — cause : ancre absente (.seg button:nth-of-type(7))"
+        },
+        {
+          "id": "2026-12-03|lohn|buero-erfassen|M01#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (klick .seg button:nth-of-type(4)) : ancre .seg button:nth-of-type(4) absente ou invisible — cause : ancre absente (.seg button:nth-of-type(4))"
+        },
+        {
+          "id": "2026-12-03|lohn|buero-pruefen|M01#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (klick .seg button:nth-of-type(4)) : ancre .seg button:nth-of-type(4) absente ou invisible — cause : ancre absente (.seg button:nth-of-type(4))"
+        },
+        {
+          "id": "2026-12-03|lohn|buero-erfassen|M02#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (klick .seg button:nth-of-type(4)) : ancre .seg button:nth-of-type(4) absente ou invisible — cause : ancre absente (.seg button:nth-of-type(4))"
+        },
+        {
+          "id": "2026-12-03|lohn|buero-pruefen|M02#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (klick .seg button:nth-of-type(4)) : ancre .seg button:nth-of-type(4) absente ou invisible — cause : ancre absente (.seg button:nth-of-type(4))"
+        },
+        {
+          "id": "2026-12-03|lohn|buero-erfassen|M04#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (klick .seg button:nth-of-type(4)) : ancre .seg button:nth-of-type(4) absente ou invisible — cause : ancre absente (.seg button:nth-of-type(4))"
+        },
+        {
+          "id": "2026-12-03|lohn|buero-pruefen|M04#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (klick .seg button:nth-of-type(4)) : ancre .seg button:nth-of-type(4) absente ou invisible — cause : ancre absente (.seg button:nth-of-type(4))"
+        },
+        {
+          "id": "2026-12-03|lohn|buero-erfassen|M05#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (klick .seg button:nth-of-type(4)) : ancre .seg button:nth-of-type(4) absente ou invisible — cause : ancre absente (.seg button:nth-of-type(4))"
+        },
+        {
+          "id": "2026-12-03|lohn|buero-pruefen|M05#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (klick .seg button:nth-of-type(4)) : ancre .seg button:nth-of-type(4) absente ou invisible — cause : ancre absente (.seg button:nth-of-type(4))"
+        },
+        {
+          "id": "2026-12-03|lohn|buero-erfassen|M06#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (klick .seg button:nth-of-type(4)) : ancre .seg button:nth-of-type(4) absente ou invisible — cause : ancre absente (.seg button:nth-of-type(4))"
+        },
+        {
+          "id": "2026-12-03|lohn|buero-pruefen|M06#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (klick .seg button:nth-of-type(4)) : ancre .seg button:nth-of-type(4) absente ou invisible — cause : ancre absente (.seg button:nth-of-type(4))"
+        },
+        {
+          "id": "2026-12-03|lohn|buero-erfassen|M07#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (klick .seg button:nth-of-type(4)) : ancre .seg button:nth-of-type(4) absente ou invisible — cause : ancre absente (.seg button:nth-of-type(4))"
+        },
+        {
+          "id": "2026-12-03|lohn|buero-pruefen|M07#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (klick .seg button:nth-of-type(4)) : ancre .seg button:nth-of-type(4) absente ou invisible — cause : ancre absente (.seg button:nth-of-type(4))"
+        },
+        {
+          "id": "2026-12-03|lohn|buero-erfassen|M08#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (klick .seg button:nth-of-type(4)) : ancre .seg button:nth-of-type(4) absente ou invisible — cause : ancre absente (.seg button:nth-of-type(4))"
+        },
+        {
+          "id": "2026-12-03|lohn|buero-pruefen|M08#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (klick .seg button:nth-of-type(4)) : ancre .seg button:nth-of-type(4) absente ou invisible — cause : ancre absente (.seg button:nth-of-type(4))"
+        }
+      ],
+      "netz": {
+        "abgewiesen": 0,
+        "durchgelassen": 0
+      },
+      "konten": 30,
+      "beweis": 444
+    },
+    {
+      "tag": "2026-12-04",
+      "anzahl": 575,
+      "schema": [],
+      "zaehler": {
+        "ANKER_OK": 126,
+        "ANKER_FEHLT": 14,
+        "BLOCKED": 435
+      },
+      "unlesbar": [
+        ".antrag-btns .ok",
+        ".fp-form .btn-prim",
+        ".kf-lt-akt button",
+        ".kfs .btn-prim:not(.kfs-weiter)",
+        ".modal-bg .btn-prim",
+        ".seg button:nth-of-type(4)",
+        ".seg button:nth-of-type(6)",
+        "section:has([data-anker=\"buero-erfassungsart\"]) .btn-prim",
+        "td .btn-mini"
+      ],
+      "ursachen_zahl": 449,
+      "ursachen": [
+        {
+          "id": "2026-12-04|mitarbeiter|antrag-krank|M01#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 2 (klick .modal-bg .btn-prim) : ancre absente avant l'action — ancre absente (.modal-bg .btn-prim)"
+        },
+        {
+          "id": "2026-12-04|mitarbeiter|antrag-krank|M05#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 2 (klick .modal-bg .btn-prim) : ancre absente avant l'action — ancre absente (.modal-bg .btn-prim)"
+        },
+        {
+          "id": "2026-12-04|mitarbeiter|antrag-krank|M03#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 2 (klick .modal-bg .btn-prim) : ancre absente avant l'action — ancre absente (.modal-bg .btn-prim)"
+        },
+        {
+          "id": "2026-12-04|mitarbeiter|kraftstoff-anfrage|nr15#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 7 (klick .kfs .btn-prim:not(.kfs-weiter)) : ancre absente avant l'action — ancre absente (.kfs .btn-prim:not(.kfs-weiter))"
+        },
+        {
+          "id": "2026-12-04|mitarbeiter|antrag-krank|M13#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 2 (klick .modal-bg .btn-prim) : ancre absente avant l'action — ancre absente (.modal-bg .btn-prim)"
+        },
+        {
+          "id": "2026-12-04|mitarbeiter|kraftstoff-anfrage|nr16#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 7 (klick .kfs .btn-prim:not(.kfs-weiter)) : ancre absente avant l'action — ancre absente (.kfs .btn-prim:not(.kfs-weiter))"
+        },
+        {
+          "id": "2026-12-04|gf|antrag-entscheiden|M01-krank#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 2 (klick .antrag-btns .ok) : ancre absente avant l'action — ancre absente (.antrag-btns .ok)"
+        },
+        {
+          "id": "2026-12-04|gf|antrag-entscheiden|M03-krank#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 2 (klick .antrag-btns .ok) : ancre absente avant l'action — ancre absente (.antrag-btns .ok)"
+        },
+        {
+          "id": "2026-12-04|gf|antrag-entscheiden|M13-krank#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 2 (klick .antrag-btns .ok) : ancre absente avant l'action — ancre absente (.antrag-btns .ok)"
+        },
+        {
+          "id": "2026-12-04|lohn|klaerung-geklaert|2026-11#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (klick .seg button:nth-of-type(6)) : ancre .seg button:nth-of-type(6) absente ou invisible — cause : ancre absente (.seg button:nth-of-type(6))"
+        },
+        {
+          "id": "2026-12-04|fuhrpark|kfz-kosten|N-VT2606#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 2 (klick .fp-form .btn-prim) : ancre absente avant l'action — ancre absente (.fp-form .btn-prim)"
+        },
+        {
+          "id": "2026-12-04|kraftstoff|tankbeleg-wiederherstellen|B06#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 3 (klick .kf-lt-akt button) : ancre absente avant l'action — ancre absente (.kf-lt-akt button)"
+        },
+        {
+          "id": "2026-12-04|lohn|buero-erfassen|M09#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (klick .seg button:nth-of-type(4)) : ancre .seg button:nth-of-type(4) absente ou invisible — cause : ancre absente (.seg button:nth-of-type(4))"
+        },
+        {
+          "id": "2026-12-04|lohn|buero-pruefen|M09#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (klick .seg button:nth-of-type(4)) : ancre .seg button:nth-of-type(4) absente ou invisible — cause : ancre absente (.seg button:nth-of-type(4))"
+        },
+        {
+          "id": "2026-12-04|master|passage|dokumentregisterZeigerRepository.vorschlagBestaetigen#kontrolle",
+          "statut": "BLOCKED",
+          "ursache": "rezept",
+          "klasse": "I",
+          "grund": "aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte dokumentregisterZeigerRepository.vorschlagBestaetigen. L'exécu"
+        },
+        {
+          "id": "2026-12-04|statistiker|falscher-akteur|dokumentregisterZeigerRepository.vorschlagBestaetigen#kontrolle",
+          "statut": "BLOCKED",
+          "ursache": "rezept",
+          "klasse": "I",
+          "grund": "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)"
+        },
+        {
+          "id": "2026-12-04|gf|veraltet|dokumentregisterZeigerRepository.vorschlagBestaetigen#kontrolle",
+          "statut": "BLOCKED",
+          "ursache": "rezept",
+          "klasse": "I",
+          "grund": "aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte dokumentregisterZeigerRepository.vorschlagBestaetigen. L'exécu"
+        },
+        {
+          "id": "2026-12-04|master|ohne-g0|dokumentregisterZeigerRepository.zeigerSchliessen#kontrolle",
+          "statut": "BLOCKED",
+          "ursache": "rezept",
+          "klasse": "I",
+          "grund": "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)"
+        },
+        {
+          "id": "2026-12-04|master|passage|dokumentregisterZeigerRepository.zeigerSchliessen#kontrolle",
+          "statut": "BLOCKED",
+          "ursache": "rezept",
+          "klasse": "I",
+          "grund": "aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte dokumentregisterZeigerRepository.zeigerSchliessen. L'exécuteur"
+        },
+        {
+          "id": "2026-12-04|statistiker|falscher-akteur|dokumentregisterZeigerRepository.zeigerSchliessen#kontrolle",
+          "statut": "BLOCKED",
+          "ursache": "rezept",
+          "klasse": "I",
+          "grund": "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)"
+        },
+        {
+          "id": "2026-12-04|gf|veraltet|dokumentregisterZeigerRepository.zeigerSchliessen#kontrolle",
+          "statut": "BLOCKED",
+          "ursache": "rezept",
+          "klasse": "I",
+          "grund": "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)"
+        },
+        {
+          "id": "2026-12-04|master|passage|dokumentregisterZeigerRepository.zeigerSetzen#kontrolle",
+          "statut": "BLOCKED",
+          "ursache": "rezept",
+          "klasse": "I",
+          "grund": "aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte dokumentregisterZeigerRepository.zeigerSetzen. L'exécuteur gén"
+        },
+        {
+          "id": "2026-12-04|statistiker|falscher-akteur|dokumentregisterZeigerRepository.zeigerSetzen#kontrolle",
+          "statut": "BLOCKED",
+          "ursache": "rezept",
+          "klasse": "I",
+          "grund": "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)"
+        },
+        {
+          "id": "2026-12-04|gf|veraltet|dokumentregisterZeigerRepository.zeigerSetzen#kontrolle",
+          "statut": "BLOCKED",
+          "ursache": "rezept",
+          "klasse": "I",
+          "grund": "aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte dokumentregisterZeigerRepository.zeigerSetzen. L'exécuteur gén"
+        },
+        {
+          "id": "2026-12-04|mitarbeiter|passage|nichtkonformitaetenRepository.erklaerungAbgeben#kontrolle",
+          "statut": "BLOCKED",
+          "ursache": "rezept",
+          "klasse": "I",
+          "grund": "aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte nichtkonformitaetenRepository.erklaerungAbgeben. L'exécuteur g"
+        }
+      ],
+      "netz": {
+        "abgewiesen": 0,
+        "durchgelassen": 0
+      },
+      "konten": 30,
+      "beweis": 575
+    },
+    {
+      "tag": "2026-12-05",
+      "anzahl": 210,
+      "schema": [],
+      "zaehler": {
+        "ANKER_FEHLT": 31,
+        "ANKER_OK": 143,
+        "SKIP": 2,
+        "BLOCKED": 34
+      },
+      "unlesbar": [
+        ".bub-edit .btn-ghost.sm",
+        ".bub.me .bub-akt .linkbtn:first-child",
+        ".bub.me .bub-akt .linkbtn:last-child",
+        ".frage-box .frage-voll",
+        ".k2-day .btn-addp",
+        ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
+        ".k2-day tbody tr:last-child select.k2-in.cell",
+        ".kf-item.blau .kf-lt-akt .btn-ghost.sm",
+        ".kf-item.blau .kf-lt-akt .btn-ghost.sm:last-child",
+        ".kf-lt-form .bst-ok",
+        ".kf-lt-form .jw-knopf",
+        ".kf-lt-form textarea.inp.ta",
+        ".kfs .btn-prim:not(.kfs-weiter)",
+        ".ln-panel .btn-mini",
+        ".wm-zelle.wm-neu.today .wm-slot",
+        "button.btn-prim:not(.kfs-weiter):not(.kf-beleg-send)"
+      ],
+      "ursachen_zahl": 67,
+      "ursachen": [
+        {
+          "id": "2026-12-05|einsatzleiter|schicht-planen|M01#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .wm-zelle.wm-neu.today .wm-slot) : ancre absente avant l'action — ancre absente (.wm-zelle.wm-neu.today .wm-slot)"
+        },
+        {
+          "id": "2026-12-05|einsatzleiter|schicht-planen|M02#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .wm-zelle.wm-neu.today .wm-slot) : ancre absente avant l'action — ancre absente (.wm-zelle.wm-neu.today .wm-slot)"
+        },
+        {
+          "id": "2026-12-05|einsatzleiter|schicht-planen|M03#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .wm-zelle.wm-neu.today .wm-slot) : ancre absente avant l'action — ancre absente (.wm-zelle.wm-neu.today .wm-slot)"
+        },
+        {
+          "id": "2026-12-05|einsatzleiter|schicht-planen|M04#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .wm-zelle.wm-neu.today .wm-slot) : ancre absente avant l'action — ancre absente (.wm-zelle.wm-neu.today .wm-slot)"
+        },
+        {
+          "id": "2026-12-05|einsatzleiter|schicht-planen|M05#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .wm-zelle.wm-neu.today .wm-slot) : ancre absente avant l'action — ancre absente (.wm-zelle.wm-neu.today .wm-slot)"
+        },
+        {
+          "id": "2026-12-05|einsatzleiter|schicht-planen|M06#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .wm-zelle.wm-neu.today .wm-slot) : ancre absente avant l'action — ancre absente (.wm-zelle.wm-neu.today .wm-slot)"
+        },
+        {
+          "id": "2026-12-05|einsatzleiter|schicht-planen|M07#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .wm-zelle.wm-neu.today .wm-slot) : ancre absente avant l'action — ancre absente (.wm-zelle.wm-neu.today .wm-slot)"
+        },
+        {
+          "id": "2026-12-05|einsatzleiter|schicht-planen|M08#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .wm-zelle.wm-neu.today .wm-slot) : ancre absente avant l'action — ancre absente (.wm-zelle.wm-neu.today .wm-slot)"
+        },
+        {
+          "id": "2026-12-05|einsatzleiter|schicht-planen|M09#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .wm-zelle.wm-neu.today .wm-slot) : ancre absente avant l'action — ancre absente (.wm-zelle.wm-neu.today .wm-slot)"
+        },
+        {
+          "id": "2026-12-05|einsatzleiter|schicht-planen|M10#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .wm-zelle.wm-neu.today .wm-slot) : ancre absente avant l'action — ancre absente (.wm-zelle.wm-neu.today .wm-slot)"
+        },
+        {
+          "id": "2026-12-05|einsatzleiter|schicht-planen|M11#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .wm-zelle.wm-neu.today .wm-slot) : ancre absente avant l'action — ancre absente (.wm-zelle.wm-neu.today .wm-slot)"
+        },
+        {
+          "id": "2026-12-05|einsatzleiter|schicht-planen|M12#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .wm-zelle.wm-neu.today .wm-slot) : ancre absente avant l'action — ancre absente (.wm-zelle.wm-neu.today .wm-slot)"
+        },
+        {
+          "id": "2026-12-05|einsatzleiter|schicht-planen|M13#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .wm-zelle.wm-neu.today .wm-slot) : ancre absente avant l'action — ancre absente (.wm-zelle.wm-neu.today .wm-slot)"
+        },
+        {
+          "id": "2026-12-05|einsatzleiter|schicht-planen|M14#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .wm-zelle.wm-neu.today .wm-slot) : ancre absente avant l'action — ancre absente (.wm-zelle.wm-neu.today .wm-slot)"
+        },
+        {
+          "id": "2026-12-05|einsatzleiter|schicht-planen|M15#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .wm-zelle.wm-neu.today .wm-slot) : ancre absente avant l'action — ancre absente (.wm-zelle.wm-neu.today .wm-slot)"
+        },
+        {
+          "id": "2026-12-05|mitarbeiter|fg-antworten|M03#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .kf-item.blau .kf-lt-akt .btn-ghost.sm) : ancre absente avant l'action — ancre absente (.kf-item.blau .kf-lt-akt .btn-ghost.sm)"
+        },
+        {
+          "id": "2026-12-05|mitarbeiter|fg-antworten|M05#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .kf-item.blau .kf-lt-akt .btn-ghost.sm) : ancre absente avant l'action — ancre absente (.kf-item.blau .kf-lt-akt .btn-ghost.sm)"
+        },
+        {
+          "id": "2026-12-05|mitarbeiter|fg-antworten|M09#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .kf-item.blau .kf-lt-akt .btn-ghost.sm) : ancre absente avant l'action — ancre absente (.kf-item.blau .kf-lt-akt .btn-ghost.sm)"
+        },
+        {
+          "id": "2026-12-05|mitarbeiter|fg-antworten|M06#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .kf-item.blau .kf-lt-akt .btn-ghost.sm) : ancre absente avant l'action — ancre absente (.kf-item.blau .kf-lt-akt .btn-ghost.sm)"
+        },
+        {
+          "id": "2026-12-05|mitarbeiter|fg-antworten|M11#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .kf-item.blau .kf-lt-akt .btn-ghost.sm) : ancre absente avant l'action — ancre absente (.kf-item.blau .kf-lt-akt .btn-ghost.sm)"
+        },
+        {
+          "id": "2026-12-05|mitarbeiter|fg-antworten|M08#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .kf-item.blau .kf-lt-akt .btn-ghost.sm) : ancre absente avant l'action — ancre absente (.kf-item.blau .kf-lt-akt .btn-ghost.sm)"
+        },
+        {
+          "id": "2026-12-05|mitarbeiter|fg-antworten|M01#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .kf-item.blau .kf-lt-akt .btn-ghost.sm) : ancre absente avant l'action — ancre absente (.kf-item.blau .kf-lt-akt .btn-ghost.sm)"
+        },
+        {
+          "id": "2026-12-05|mitarbeiter|fg-antworten|M02#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .kf-item.blau .kf-lt-akt .btn-ghost.sm) : ancre absente avant l'action — ancre absente (.kf-item.blau .kf-lt-akt .btn-ghost.sm)"
+        },
+        {
+          "id": "2026-12-05|mitarbeiter|fg-antworten|M14#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .kf-item.blau .kf-lt-akt .btn-ghost.sm) : ancre absente avant l'action — ancre absente (.kf-item.blau .kf-lt-akt .btn-ghost.sm)"
+        },
+        {
+          "id": "2026-12-05|mitarbeiter|fg-antworten|M07#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .kf-item.blau .kf-lt-akt .btn-ghost.sm) : ancre absente avant l'action — ancre absente (.kf-item.blau .kf-lt-akt .btn-ghost.sm)"
+        }
+      ],
+      "netz": {
+        "abgewiesen": 0,
+        "durchgelassen": 0
+      },
+      "konten": 30,
+      "beweis": 210
+    },
+    {
+      "tag": "2026-12-06",
+      "anzahl": 266,
+      "schema": [],
+      "zaehler": {
+        "ANKER_FEHLT": 42,
+        "SKIP": 3,
+        "ANKER_OK": 145,
+        "BLOCKED": 76
+      },
+      "unlesbar": [
+        ".btn-ghost.sm.no-print[title*=\"15b\"]",
+        ".btn[title*=\"DATEV\"]",
+        ".fgrid .fakt .btn-dark",
+        ".fgrid label:nth-child(1) .inp",
+        ".fgrid label:nth-child(5) .inp",
+        ".frage-box .frage-voll",
+        ".inp.ta, textarea.inp",
+        ".k2-day .btn-addp",
+        ".k2-day tbody tr:last-child [data-anker=\"k2-gemeldet-feld\"]",
+        ".k2-day tbody tr:last-child select.k2-in.cell",
+        ".kf-beleg-row .btn-ghost.sm",
+        ".kf-beleg-row .btn-prim",
+        ".kf-item.blau .kf-lt-akt .btn-ghost.sm",
+        ".kf-item.blau .kf-lt-akt .btn-ghost.sm:last-child",
+        ".kf-lt-form .bst-nein.solid",
+        ".kf-lt-form .bst-ok",
+        ".kf-lt-form textarea.inp.ta",
+        ".ln-panel .jw-knopf",
+        ".ln-panel .rowbtns ~ .inp",
+        ".ln-panel .rowbtns ~ .rowbtns .btn-mini.green",
+        ".lohn-bar .seg2 button:nth-of-type(1)",
+        ".lohn-bar .seg2 button:nth-of-type(3)",
+        ".lohn-bar .seg2 button:nth-of-type(4)",
+        ".lohn-zeile-akt .linkbtn",
+        ".pj-abstand .btn-ghost.sm",
+        ".rowbtns .btn-mini",
+        ".rowbtns.no-print .btn-mini:nth-of-type(2)",
+        ".st-akt .btn-ghost.sm",
+        ".st-schuld-akt .btn-ghost.sm",
+        ".st-schuld-akt .btn-ghost.sm:nth-of-type(2)",
+        ".st-schuld-akt .inp.sm.w-kurz",
+        ".uk-karte .fakt .btn-mini",
+        ".uk-karte .linkbtn",
+        ".uk-karte .rowbtns .btn-mini",
+        ".uk-karte textarea.inp.ta",
+        ".wm-zelle.wm-neu.today .wm-slot",
+        "button.btn-prim:not(.kfs-weiter):not(.kf-beleg-send)",
+        "label.lbl textarea.inp.ta",
+        "section.sec .linkbtn",
+        "td .btn-ghost.sm.no-print"
+      ],
+      "ursachen_zahl": 121,
+      "ursachen": [
+        {
+          "id": "2026-12-06|einsatzleiter|schicht-planen|M01#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .wm-zelle.wm-neu.today .wm-slot) : ancre absente avant l'action — ancre absente (.wm-zelle.wm-neu.today .wm-slot)"
+        },
+        {
+          "id": "2026-12-06|einsatzleiter|schicht-planen|M02#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .wm-zelle.wm-neu.today .wm-slot) : ancre absente avant l'action — ancre absente (.wm-zelle.wm-neu.today .wm-slot)"
+        },
+        {
+          "id": "2026-12-06|einsatzleiter|schicht-planen|M03#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .wm-zelle.wm-neu.today .wm-slot) : ancre absente avant l'action — ancre absente (.wm-zelle.wm-neu.today .wm-slot)"
+        },
+        {
+          "id": "2026-12-06|einsatzleiter|schicht-planen|M05#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .wm-zelle.wm-neu.today .wm-slot) : ancre absente avant l'action — ancre absente (.wm-zelle.wm-neu.today .wm-slot)"
+        },
+        {
+          "id": "2026-12-06|einsatzleiter|schicht-planen|M06#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .wm-zelle.wm-neu.today .wm-slot) : ancre absente avant l'action — ancre absente (.wm-zelle.wm-neu.today .wm-slot)"
+        },
+        {
+          "id": "2026-12-06|einsatzleiter|schicht-planen|M07#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .wm-zelle.wm-neu.today .wm-slot) : ancre absente avant l'action — ancre absente (.wm-zelle.wm-neu.today .wm-slot)"
+        },
+        {
+          "id": "2026-12-06|einsatzleiter|schicht-planen|M08#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .wm-zelle.wm-neu.today .wm-slot) : ancre absente avant l'action — ancre absente (.wm-zelle.wm-neu.today .wm-slot)"
+        },
+        {
+          "id": "2026-12-06|einsatzleiter|schicht-planen|M09#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .wm-zelle.wm-neu.today .wm-slot) : ancre absente avant l'action — ancre absente (.wm-zelle.wm-neu.today .wm-slot)"
+        },
+        {
+          "id": "2026-12-06|einsatzleiter|schicht-planen|M10#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .wm-zelle.wm-neu.today .wm-slot) : ancre absente avant l'action — ancre absente (.wm-zelle.wm-neu.today .wm-slot)"
+        },
+        {
+          "id": "2026-12-06|einsatzleiter|schicht-planen|M11#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .wm-zelle.wm-neu.today .wm-slot) : ancre absente avant l'action — ancre absente (.wm-zelle.wm-neu.today .wm-slot)"
+        },
+        {
+          "id": "2026-12-06|einsatzleiter|schicht-planen|M12#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .wm-zelle.wm-neu.today .wm-slot) : ancre absente avant l'action — ancre absente (.wm-zelle.wm-neu.today .wm-slot)"
+        },
+        {
+          "id": "2026-12-06|mitarbeiter|mitfahrt-absagen-ohne-grund|B05-M02#stoerung",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : le bouton « ✗ Kann nicht mitfahren » (src/legacy/App.jsx:19769) ne porte ni data-anker ni data-testid ni id : aucune ancre ne le presse. Le banc le joue, l écran non. Défaut re"
+        },
+        {
+          "id": "2026-12-06|einsatzleiter|schicht-planen|M13#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .wm-zelle.wm-neu.today .wm-slot) : ancre absente avant l'action — ancre absente (.wm-zelle.wm-neu.today .wm-slot)"
+        },
+        {
+          "id": "2026-12-06|einsatzleiter|schicht-planen|M14#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .wm-zelle.wm-neu.today .wm-slot) : ancre absente avant l'action — ancre absente (.wm-zelle.wm-neu.today .wm-slot)"
+        },
+        {
+          "id": "2026-12-06|einsatzleiter|schicht-planen|M15#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .wm-zelle.wm-neu.today .wm-slot) : ancre absente avant l'action — ancre absente (.wm-zelle.wm-neu.today .wm-slot)"
+        },
+        {
+          "id": "2026-12-06|fahrgemeinschaft|status-bestaetigt|B05#stoerung",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : meme raison : FahrgemeinschaftBereich.jsx n a d ancre que sur ses onglets ; le statut d une Fahrt se change sans ancre"
+        },
+        {
+          "id": "2026-12-06|mitarbeiter|fg-antworten|M09#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .kf-item.blau .kf-lt-akt .btn-ghost.sm) : ancre absente avant l'action — ancre absente (.kf-item.blau .kf-lt-akt .btn-ghost.sm)"
+        },
+        {
+          "id": "2026-12-06|mitarbeiter|fg-antworten|M06#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .kf-item.blau .kf-lt-akt .btn-ghost.sm) : ancre absente avant l'action — ancre absente (.kf-item.blau .kf-lt-akt .btn-ghost.sm)"
+        },
+        {
+          "id": "2026-12-06|mitarbeiter|fg-antworten|M10#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .kf-item.blau .kf-lt-akt .btn-ghost.sm) : ancre absente avant l'action — ancre absente (.kf-item.blau .kf-lt-akt .btn-ghost.sm)"
+        },
+        {
+          "id": "2026-12-06|mitarbeiter|fg-antworten|M11#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .kf-item.blau .kf-lt-akt .btn-ghost.sm) : ancre absente avant l'action — ancre absente (.kf-item.blau .kf-lt-akt .btn-ghost.sm)"
+        },
+        {
+          "id": "2026-12-06|mitarbeiter|fg-antworten|M08#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .kf-item.blau .kf-lt-akt .btn-ghost.sm) : ancre absente avant l'action — ancre absente (.kf-item.blau .kf-lt-akt .btn-ghost.sm)"
+        },
+        {
+          "id": "2026-12-06|mitarbeiter|fg-antworten|M01#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .kf-item.blau .kf-lt-akt .btn-ghost.sm) : ancre absente avant l'action — ancre absente (.kf-item.blau .kf-lt-akt .btn-ghost.sm)"
+        },
+        {
+          "id": "2026-12-06|mitarbeiter|fg-antworten|M02#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .kf-item.blau .kf-lt-akt .btn-ghost.sm) : ancre absente avant l'action — ancre absente (.kf-item.blau .kf-lt-akt .btn-ghost.sm)"
+        },
+        {
+          "id": "2026-12-06|mitarbeiter|fg-antworten|M14#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .kf-item.blau .kf-lt-akt .btn-ghost.sm) : ancre absente avant l'action — ancre absente (.kf-item.blau .kf-lt-akt .btn-ghost.sm)"
+        },
+        {
+          "id": "2026-12-06|mitarbeiter|fg-antworten|M07#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 0 (klick .kf-item.blau .kf-lt-akt .btn-ghost.sm) : ancre absente avant l'action — ancre absente (.kf-item.blau .kf-lt-akt .btn-ghost.sm)"
+        }
+      ],
+      "netz": {
+        "abgewiesen": 0,
+        "durchgelassen": 0
+      },
+      "konten": 30,
+      "beweis": 266
+    },
+    {
+      "tag": "2026-12-07",
+      "anzahl": 236,
+      "schema": [],
+      "zaehler": {
+        "ANKER_OK": 93,
+        "ANKER_FEHLT": 32,
+        "SKIP": 6,
+        "BLOCKED": 105
+      },
+      "unlesbar": [
+        ".akte-zeile button, .doktab-zeile button",
+        ".akte-zeile, .doktab-zeile",
+        ".antr-btns .antr-checkin",
+        ".antrag-row button.ok",
+        ".fgrid button.btn-prim, .sec button.btn-prim",
+        ".ma-mat-karte button.btn-prim, .modal-bg .m-actions button.btn-prim",
+        ".modal-bg .m-actions button.btn-prim",
+        ".modal-bg .row2 div:nth-child(2) input[type='date']",
+        ".modal-bg input[type='date']",
+        ".mv-journal .bst-ok, .mv-journal button",
+        ".sec button.btn-ghost.sm",
+        ".sec button.btn-ghost.sm.no-print",
+        ".sec button.btn-prim, .sec button.btn",
+        ".st-actions button.btn",
+        ".st-actions button.btn.green, .st-actions button.btn.ok",
+        ".uk-bett-zeile .linkbtn, td .linkbtn",
+        ".uk-karte button.btn-ghost, .sec button.btn-ghost",
+        ".uk-karte button.btn-prim, .sec button.btn-prim",
+        ".zuordnung-zeile .linkbtn, .rechnung-zeile .linkbtn",
+        "[data-anker='fp.uebergabe'] button.btn-prim.fp-einst-btn",
+        "input.inp[type='number']",
+        "input[inputmode='decimal']",
+        "input[type='time']"
+      ],
+      "ursachen_zahl": 143,
+      "ursachen": [
+        {
+          "id": "2026-12-07|fuhrpark|uebergabe|KL-VT2607#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 2 (klick [data-anker='fp.uebergabe'] button.btn-prim.fp-einst-btn) : ancre absente avant l'action — ancre absente ([data-anker='fp.uebergabe'] button.btn-prim.fp-einst-btn)"
+        },
+        {
+          "id": "2026-12-07|mitarbeiter|check-in|M05#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (klick .antr-btns .antr-checkin) : ancre .antr-btns .antr-checkin absente ou invisible — cause : ancre absente (.antr-btns .antr-checkin)"
+        },
+        {
+          "id": "2026-12-07|gf|antrag-entscheiden|M01-urlaub#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 3 (klick .antrag-row button.ok) : ancre absente avant l'action — ancre absente (.antrag-row button.ok)"
+        },
+        {
+          "id": "2026-12-07|gf|antrag-entscheiden|M02-urlaub#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 3 (klick .antrag-row button.ok) : ancre absente avant l'action — ancre absente (.antrag-row button.ok)"
+        },
+        {
+          "id": "2026-12-07|gf|antrag-entscheiden|M04-krank#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 3 (klick .antrag-row button.ok) : ancre absente avant l'action — ancre absente (.antrag-row button.ok)"
+        },
+        {
+          "id": "2026-12-07|gf|antrag-entscheiden|M06-urlaub#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 3 (klick .antrag-row button.ok) : ancre absente avant l'action — ancre absente (.antrag-row button.ok)"
+        },
+        {
+          "id": "2026-12-07|gf|antrag-entscheiden|M07-urlaub#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 3 (klick .antrag-row button.ok) : ancre absente avant l'action — ancre absente (.antrag-row button.ok)"
+        },
+        {
+          "id": "2026-12-07|gf|antrag-entscheiden|M08-urlaub#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 3 (klick .antrag-row button.ok) : ancre absente avant l'action — ancre absente (.antrag-row button.ok)"
+        },
+        {
+          "id": "2026-12-07|gf|antrag-entscheiden|M09-urlaub#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 3 (klick .antrag-row button.ok) : ancre absente avant l'action — ancre absente (.antrag-row button.ok)"
+        },
+        {
+          "id": "2026-12-07|mitarbeiter|tankbeleg-hochladen|nr12#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 2 (fuelle input[inputmode='decimal']) : ancre absente avant l'action — ancre absente (input[inputmode='decimal'])"
+        },
+        {
+          "id": "2026-12-07|gf|antrag-entscheiden|M10-urlaub#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 3 (klick .antrag-row button.ok) : ancre absente avant l'action — ancre absente (.antrag-row button.ok)"
+        },
+        {
+          "id": "2026-12-07|gf|antrag-entscheiden|M11-urlaub#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 3 (klick .antrag-row button.ok) : ancre absente avant l'action — ancre absente (.antrag-row button.ok)"
+        },
+        {
+          "id": "2026-12-07|gf|antrag-entscheiden|M12-urlaub#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 3 (klick .antrag-row button.ok) : ancre absente avant l'action — ancre absente (.antrag-row button.ok)"
+        },
+        {
+          "id": "2026-12-07|gf|antrag-entscheiden|M13-urlaub#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 3 (klick .antrag-row button.ok) : ancre absente avant l'action — ancre absente (.antrag-row button.ok)"
+        },
+        {
+          "id": "2026-12-07|gf|antrag-entscheiden|M14-urlaub#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 3 (klick .antrag-row button.ok) : ancre absente avant l'action — ancre absente (.antrag-row button.ok)"
+        },
+        {
+          "id": "2026-12-07|fuhrpark|kfz-kosten|KL-VT2607#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (fuelle input.inp[type='number']) : ancre absente avant l'action — ancre absente (input.inp[type='number'])"
+        },
+        {
+          "id": "2026-12-07|verwaltung|austritt-kaskade|M15#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : concept du LAUF 4, §12 décision 4 : l'Austritt se joue sur une personne U310 en troisième semaine (chaîne T17, lot K7), M15 reste entier ; les données de test ne s'effacent pas"
+        },
+        {
+          "id": "2026-12-07|verwaltung|personalakte-medizinisch|M15#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (lies .akte-zeile, .doktab-zeile) : relecture de .akte-zeile, .doktab-zeile en cours de geste : rien — cause : ancre absente (.akte-zeile, .doktab-zeile)"
+        },
+        {
+          "id": "2026-12-07|statistiker|kosten-zuordnen|bremsen-hinten#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (klick .st-actions button.btn) : ancre .st-actions button.btn absente ou invisible — cause : ancre absente (.st-actions button.btn)"
+        },
+        {
+          "id": "2026-12-07|verwaltung|akte-archiv-restore-purge|M15#v3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : concept du LAUF 4, §12 décision 4 : l'Austritt se joue sur une personne U310 en troisième semaine (chaîne T17, lot K7), M15 reste entier ; les données de test ne s'effacent pas"
+        },
+        {
+          "id": "2026-12-07|lnb|rechnung-9007s-storno|RE-VT2609-9007-S#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (klick .zuordnung-zeile .linkbtn, .rechnung-zeile .linkbtn) : ancre absente avant l'action — ancre absente (.zuordnung-zeile .linkbtn, .rechnung-zeile .linkbtn)"
+        },
+        {
+          "id": "2026-12-07|unterkunft|t9-8-auszug|M14#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 2 (klick .uk-bett-zeile .linkbtn, td .linkbtn) : ancre absente avant l'action — ancre absente (.uk-bett-zeile .linkbtn, td .linkbtn)"
+        },
+        {
+          "id": "2026-12-07|unterkunft|t9-8-auszug-zuruecknehmen|M14#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 2 (klick .uk-bett-zeile .linkbtn, td .linkbtn) : ancre absente avant l'action — ancre absente (.uk-bett-zeile .linkbtn, td .linkbtn)"
+        },
+        {
+          "id": "2026-12-07|lohn|buero-erfassen|M03#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 2 (fuelle input[type='time']) : ancre absente avant l'action — ancre absente (input[type='time'])"
+        },
+        {
+          "id": "2026-12-07|lohn|buero-pruefen|M03#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 2 (klick .uk-karte button.btn-ghost, .sec button.btn-ghost) : ancre absente avant l'action — ancre absente (.uk-karte button.btn-ghost, .sec button.btn-ghost)"
+        }
+      ],
+      "netz": {
+        "abgewiesen": 0,
+        "durchgelassen": 0
+      },
+      "konten": 30,
+      "beweis": 236
+    },
+    {
+      "tag": "2026-12-08",
+      "anzahl": 221,
+      "schema": [],
+      "zaehler": {
+        "ANKER_OK": 126,
+        "ANKER_FEHLT": 38,
+        "BLOCKED": 52,
+        "SKIP": 5
+      },
+      "unlesbar": [
+        ".antr-btns .antr-checkin",
+        ".antrag-row button.ok",
+        ".ma-mat-karte button.btn-prim, .modal-bg .m-actions button.btn-prim",
+        ".modal-bg .m-actions button.btn-prim",
+        ".modal-bg .row2 div:nth-child(2) input[type='date']",
+        ".modal-bg input[type='date']",
+        ".mv-journal .bst-ok, .mv-journal button",
+        ".sec .kf-item button",
+        ".sec button.btn-ghost.sm",
+        ".sec button.btn-prim",
+        ".sec button.linkbtn",
+        ".st-actions button.btn",
+        ".st-actions button.btn.green, .st-actions button.btn.ok",
+        ".uk-karte button.btn-ghost, .sec button.btn-ghost",
+        ".uk-karte button.btn-prim, .sec button.btn-prim",
+        "button[aria-label*='bearbeiten']",
+        "button[aria-label*='zurück'], button[aria-label*='löschen']",
+        "input.inp[type='number']",
+        "input[type='time']"
+      ],
+      "ursachen_zahl": 95,
+      "ursachen": [
+        {
+          "id": "2026-12-08|mitarbeiter|check-in|M02#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (klick .antr-btns .antr-checkin) : ancre .antr-btns .antr-checkin absente ou invisible — cause : ancre absente (.antr-btns .antr-checkin)"
+        },
+        {
+          "id": "2026-12-08|mitarbeiter|check-in|M06#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (klick .antr-btns .antr-checkin) : ancre .antr-btns .antr-checkin absente ou invisible — cause : ancre absente (.antr-btns .antr-checkin)"
+        },
+        {
+          "id": "2026-12-08|mitarbeiter|check-in|M08#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (klick .antr-btns .antr-checkin) : ancre .antr-btns .antr-checkin absente ou invisible — cause : ancre absente (.antr-btns .antr-checkin)"
+        },
+        {
+          "id": "2026-12-08|mitarbeiter|check-in|M11#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (klick .antr-btns .antr-checkin) : ancre .antr-btns .antr-checkin absente ou invisible — cause : ancre absente (.antr-btns .antr-checkin)"
+        },
+        {
+          "id": "2026-12-08|mitarbeiter|check-in|M12#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (klick .antr-btns .antr-checkin) : ancre .antr-btns .antr-checkin absente ou invisible — cause : ancre absente (.antr-btns .antr-checkin)"
+        },
+        {
+          "id": "2026-12-08|mitarbeiter|check-in|M13#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (klick .antr-btns .antr-checkin) : ancre .antr-btns .antr-checkin absente ou invisible — cause : ancre absente (.antr-btns .antr-checkin)"
+        },
+        {
+          "id": "2026-12-08|mitarbeiter|chat-bearbeiten|M12#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (klick button[aria-label*='bearbeiten']) : ancre button[aria-label*='bearbeiten'] absente ou invisible — cause : ancre absente (button[aria-label*='bearbeiten'])"
+        },
+        {
+          "id": "2026-12-08|mitarbeiter|chat-loeschen|M12#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (klick button[aria-label*='zurück'], button[aria-label*='löschen']) : ancre absente avant l'action — ancre absente (button[aria-label*='zurück'], button[aria-label*='löschen'])"
+        },
+        {
+          "id": "2026-12-08|mitarbeiter|check-in|M01#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (klick .antr-btns .antr-checkin) : ancre .antr-btns .antr-checkin absente ou invisible — cause : ancre absente (.antr-btns .antr-checkin)"
+        },
+        {
+          "id": "2026-12-08|mitarbeiter|check-in|M07#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (klick .antr-btns .antr-checkin) : ancre .antr-btns .antr-checkin absente ou invisible — cause : ancre absente (.antr-btns .antr-checkin)"
+        },
+        {
+          "id": "2026-12-08|mitarbeiter|check-in|M09#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (klick .antr-btns .antr-checkin) : ancre .antr-btns .antr-checkin absente ou invisible — cause : ancre absente (.antr-btns .antr-checkin)"
+        },
+        {
+          "id": "2026-12-08|mitarbeiter|check-in|M10#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (klick .antr-btns .antr-checkin) : ancre .antr-btns .antr-checkin absente ou invisible — cause : ancre absente (.antr-btns .antr-checkin)"
+        },
+        {
+          "id": "2026-12-08|gf|antrag-entscheiden|M03-urlaub#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 3 (klick .antrag-row button.ok) : ancre absente avant l'action — ancre absente (.antrag-row button.ok)"
+        },
+        {
+          "id": "2026-12-08|gf|antrag-entscheiden|M04-urlaub#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 3 (klick .antrag-row button.ok) : ancre absente avant l'action — ancre absente (.antrag-row button.ok)"
+        },
+        {
+          "id": "2026-12-08|teamleiter|aufgabe-unzureichend|aufgabe#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (klick .sec .kf-item button) : ancre absente avant l'action — ancre absente (.sec .kf-item button)"
+        },
+        {
+          "id": "2026-12-08|gf|antrag-entscheiden|M05-urlaub#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 3 (klick .antrag-row button.ok) : ancre absente avant l'action — ancre absente (.antrag-row button.ok)"
+        },
+        {
+          "id": "2026-12-08|fuhrpark|kfz-kosten|AB-VT2608#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (fuelle input.inp[type='number']) : ancre absente avant l'action — ancre absente (input.inp[type='number'])"
+        },
+        {
+          "id": "2026-12-08|statistiker|kosten-zuordnen|innenreinigung#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (klick .st-actions button.btn) : ancre .st-actions button.btn absente ou invisible — cause : ancre absente (.st-actions button.btn)"
+        },
+        {
+          "id": "2026-12-08|verwaltung|psa-liefern|bestellung#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (klick .sec button.btn-ghost.sm) : ancre absente avant l'action — ancre absente (.sec button.btn-ghost.sm)"
+        },
+        {
+          "id": "2026-12-08|verwaltung|psa-lieferung-zuruecknehmen|bestellung#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (klick .sec button.btn-ghost.sm) : ancre absente avant l'action — ancre absente (.sec button.btn-ghost.sm)"
+        },
+        {
+          "id": "2026-12-08|teamleiter|aufgabe-erledigt|aufgabe#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (klick .sec .kf-item button) : ancre absente avant l'action — ancre absente (.sec .kf-item button)"
+        },
+        {
+          "id": "2026-12-08|verwaltung|psa-liefern-erneut|bestellung#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (klick .sec button.btn-ghost.sm) : ancre absente avant l'action — ancre absente (.sec button.btn-ghost.sm)"
+        },
+        {
+          "id": "2026-12-08|teamleiter|aufgabe-geprueft|aufgabe#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (klick .sec .kf-item button) : ancre absente avant l'action — ancre absente (.sec .kf-item button)"
+        },
+        {
+          "id": "2026-12-08|teamleiter|bericht-archivieren|KW49#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (klick .sec button.btn-ghost.sm) : ancre absente avant l'action — ancre absente (.sec button.btn-ghost.sm)"
+        },
+        {
+          "id": "2026-12-08|teamleiter|bericht-wiederherstellen|KW49#v3",
+          "statut": "ANKER_FEHLT",
+          "ursache": "objekt",
+          "klasse": "M",
+          "grund": "pas 1 (klick .sec button.btn-ghost.sm) : ancre absente avant l'action — ancre absente (.sec button.btn-ghost.sm)"
+        }
+      ],
+      "netz": {
+        "abgewiesen": 0,
+        "durchgelassen": 0
+      },
+      "konten": 29,
+      "beweis": 221
+    },
+    {
+      "tag": "2026-12-09",
+      "anzahl": 235,
+      "schema": [],
+      "zaehler": {
+        "ANKER_OK": 196,
+        "BLOCKED": 37,
+        "SKIP": 2
+      },
+      "unlesbar": [],
+      "ursachen_zahl": 39,
+      "ursachen": [
+        {
+          "id": "2026-12-09|qm|passage|auditMappeRepository.anlegen#kontrolle",
+          "statut": "BLOCKED",
+          "ursache": "rezept",
+          "klasse": "I",
+          "grund": "aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte auditMappeRepository.anlegen. L'exécuteur générique ne devine "
+        },
+        {
+          "id": "2026-12-09|statistiker|falscher-akteur|auditMappeRepository.anlegen#kontrolle",
+          "statut": "BLOCKED",
+          "ursache": "rezept",
+          "klasse": "I",
+          "grund": "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)"
+        },
+        {
+          "id": "2026-12-09|gf|veraltet|auditMappeRepository.anlegen#kontrolle",
+          "statut": "BLOCKED",
+          "ursache": "rezept",
+          "klasse": "I",
+          "grund": "aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte auditMappeRepository.anlegen. L'exécuteur générique ne devine "
+        },
+        {
+          "id": "2026-12-09|qm|ohne-g0|auditMappeRepository.befundSetzen#kontrolle",
+          "statut": "BLOCKED",
+          "ursache": "rezept",
+          "klasse": "I",
+          "grund": "aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte auditMappeRepository.befundSetzen. L'exécuteur générique ne de"
+        },
+        {
+          "id": "2026-12-09|qm|passage|auditMappeRepository.befundSetzen#kontrolle",
+          "statut": "BLOCKED",
+          "ursache": "rezept",
+          "klasse": "I",
+          "grund": "aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte auditMappeRepository.befundSetzen. L'exécuteur générique ne de"
+        },
+        {
+          "id": "2026-12-09|statistiker|falscher-akteur|auditMappeRepository.befundSetzen#kontrolle",
+          "statut": "BLOCKED",
+          "ursache": "rezept",
+          "klasse": "I",
+          "grund": "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)"
+        },
+        {
+          "id": "2026-12-09|gf|veraltet|auditMappeRepository.befundSetzen#kontrolle",
+          "statut": "BLOCKED",
+          "ursache": "rezept",
+          "klasse": "I",
+          "grund": "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)"
+        },
+        {
+          "id": "2026-12-09|qm|passage|auditMappeRepository.gleisSetzen#kontrolle",
+          "statut": "BLOCKED",
+          "ursache": "rezept",
+          "klasse": "I",
+          "grund": "aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte auditMappeRepository.gleisSetzen. L'exécuteur générique ne dev"
+        },
+        {
+          "id": "2026-12-09|statistiker|falscher-akteur|auditMappeRepository.gleisSetzen#kontrolle",
+          "statut": "BLOCKED",
+          "ursache": "rezept",
+          "klasse": "I",
+          "grund": "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)"
+        },
+        {
+          "id": "2026-12-09|gf|veraltet|auditMappeRepository.gleisSetzen#kontrolle",
+          "statut": "BLOCKED",
+          "ursache": "rezept",
+          "klasse": "I",
+          "grund": "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)"
+        },
+        {
+          "id": "2026-12-09|qm|passage|auditMappeRepository.umfangSetzen#kontrolle",
+          "statut": "BLOCKED",
+          "ursache": "rezept",
+          "klasse": "I",
+          "grund": "aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte auditMappeRepository.umfangSetzen. L'exécuteur générique ne de"
+        },
+        {
+          "id": "2026-12-09|statistiker|falscher-akteur|auditMappeRepository.umfangSetzen#kontrolle",
+          "statut": "BLOCKED",
+          "ursache": "rezept",
+          "klasse": "I",
+          "grund": "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)"
+        },
+        {
+          "id": "2026-12-09|gf|veraltet|auditMappeRepository.umfangSetzen#kontrolle",
+          "statut": "BLOCKED",
+          "ursache": "rezept",
+          "klasse": "I",
+          "grund": "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)"
+        },
+        {
+          "id": "2026-12-09|master|rechte-entzug|audit_mappe|qm#kontrolle",
+          "statut": "BLOCKED",
+          "ursache": "rezept",
+          "klasse": "I",
+          "grund": "aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte rechte.schreibrechtSetzen. L'exécuteur générique ne devine pas"
+        },
+        {
+          "id": "2026-12-09|qm|recht-entzogen|auditMappeRepository.anlegen#kontrolle",
+          "statut": "BLOCKED",
+          "ursache": "rezept",
+          "klasse": "I",
+          "grund": "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)"
+        },
+        {
+          "id": "2026-12-09|qm|recht-entzogen|auditMappeRepository.befundSetzen#kontrolle",
+          "statut": "BLOCKED",
+          "ursache": "rezept",
+          "klasse": "I",
+          "grund": "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)"
+        },
+        {
+          "id": "2026-12-09|qm|recht-entzogen|auditMappeRepository.gleisSetzen#kontrolle",
+          "statut": "BLOCKED",
+          "ursache": "rezept",
+          "klasse": "I",
+          "grund": "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)"
+        },
+        {
+          "id": "2026-12-09|qm|recht-entzogen|auditMappeRepository.umfangSetzen#kontrolle",
+          "statut": "BLOCKED",
+          "ursache": "rezept",
+          "klasse": "I",
+          "grund": "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)"
+        },
+        {
+          "id": "2026-12-09|qm|recht-entzogen|auditMappeRepository.wiederherstellen#kontrolle",
+          "statut": "BLOCKED",
+          "ursache": "rezept",
+          "klasse": "I",
+          "grund": "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)"
+        },
+        {
+          "id": "2026-12-09|qm|recht-entzogen|auditMappeRepository.zurueckziehen#kontrolle",
+          "statut": "BLOCKED",
+          "ursache": "rezept",
+          "klasse": "I",
+          "grund": "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)"
+        },
+        {
+          "id": "2026-12-09|master|rechte-rueckgabe|audit_mappe|qm#kontrolle",
+          "statut": "BLOCKED",
+          "ursache": "rezept",
+          "klasse": "I",
+          "grund": "aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte rechte.schreibrechtSetzen. L'exécuteur générique ne devine pas"
+        },
+        {
+          "id": "2026-12-09|qm|ohne-m2|auditMappeRepository.anlegen#kontrolle",
+          "statut": "BLOCKED",
+          "ursache": "rezept",
+          "klasse": "I",
+          "grund": "aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte auditMappeRepository.anlegen. L'exécuteur générique ne devine "
+        },
+        {
+          "id": "2026-12-09|qm|ohne-m2|auditMappeRepository.befundSetzen#kontrolle",
+          "statut": "BLOCKED",
+          "ursache": "rezept",
+          "klasse": "I",
+          "grund": "aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte auditMappeRepository.befundSetzen. L'exécuteur générique ne de"
+        },
+        {
+          "id": "2026-12-09|qm|ohne-m2|auditMappeRepository.gleisSetzen#kontrolle",
+          "statut": "BLOCKED",
+          "ursache": "rezept",
+          "klasse": "I",
+          "grund": "aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte auditMappeRepository.gleisSetzen. L'exécuteur générique ne dev"
+        },
+        {
+          "id": "2026-12-09|qm|ohne-m2|auditMappeRepository.umfangSetzen#kontrolle",
+          "statut": "BLOCKED",
+          "ursache": "rezept",
+          "klasse": "I",
+          "grund": "aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte auditMappeRepository.umfangSetzen. L'exécuteur générique ne de"
+        }
+      ],
+      "netz": {
+        "abgewiesen": 0,
+        "durchgelassen": 0
+      },
+      "konten": 29,
+      "beweis": 235
+    },
+    {
+      "tag": "2026-12-10",
+      "anzahl": 117,
+      "schema": [],
+      "zaehler": {
+        "ANKER_OK": 115,
+        "SKIP": 2
+      },
+      "unlesbar": [],
+      "ursachen_zahl": 2,
+      "ursachen": [
+        {
+          "id": "2026-12-10|lohn|chat-antwort|M06#woche3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : aucune ancre sur l envoi d un message : src/modules/chat/components/DispoChatFaeden.jsx, DispoPosteingang.jsx et MaChatSchichten.jsx n en portent aucune, et l inventaire ne nom"
+        },
+        {
+          "id": "2026-12-10|fahrgemeinschaft|fg-aufloesen|B03#woche3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx ne porte que les cinq ancres de ses onglets (fg.reiter-*) : le statut d une Fahrt se change sans ancre"
+        }
+      ],
+      "netz": {
+        "abgewiesen": 0,
+        "durchgelassen": 0
+      },
+      "konten": 24,
+      "beweis": 117
+    },
+    {
+      "tag": "2026-12-11",
+      "anzahl": 129,
+      "schema": [],
+      "zaehler": {
+        "ANKER_OK": 125,
+        "SKIP": 4
+      },
+      "unlesbar": [],
+      "ursachen_zahl": 4,
+      "ursachen": [
+        {
+          "id": "2026-12-11|k10-mitarbeiter-refus-antr-notationrepository-stellungnahmeantworte#deckung",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : src/modules/notation/components/StellungnahmeBereich.jsx ne porte aucun data-anker : la reponse a une Stellungnahme n a pas d ancre"
+        },
+        {
+          "id": "2026-12-11|unterkunft|kandidat|M04-B08#woche3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : src/modules/unterkunft/components/UnterkunftWaechter.jsx ne porte aucun data-anker ; l inventaire n a pour cet ecran que des regles (ue-r1, ue-r2), qui ne se cliquent pas"
+        },
+        {
+          "id": "2026-12-11|unterkunft|unterkunft-entscheidung|team-B08#woche3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : meme raison : UnterkunftWaechter.jsx sans ancre, et l inventaire n y donne que des regles (ue-r2)"
+        },
+        {
+          "id": "2026-12-11|k10-material-refus-datencenter-datencenterrepository-dokumentsetzen#deckung",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : les boutons qui retirent et rendent un document ne portent aucune ancre : src/modules/datencenter/components/DatencenterView.jsx:241 et :245 (le fichier n a d ancre que sur ses"
+        }
+      ],
+      "netz": {
+        "abgewiesen": 0,
+        "durchgelassen": 0
+      },
+      "konten": 26,
+      "beweis": 129
+    },
+    {
+      "tag": "2026-12-12",
+      "anzahl": 80,
+      "schema": [],
+      "zaehler": {
+        "ANKER_OK": 79,
+        "SKIP": 1
+      },
+      "unlesbar": [],
+      "ursachen_zahl": 1,
+      "ursachen": [
+        {
+          "id": "2026-12-12|unterkunft|vertrag-beenden|U03#woche3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : l'écran Verträge passe toujours heute() comme terme (UnterkunftVertraege.jsx:64) sans champ de date : un terme au 31.12 décidé le 12.12 ne se saisit pas à l'écran, il finirait "
+        }
+      ],
+      "netz": {
+        "abgewiesen": 0,
+        "durchgelassen": 0
+      },
+      "konten": 22,
+      "beweis": 80
+    },
+    {
+      "tag": "2026-12-13",
+      "anzahl": 74,
+      "schema": [],
+      "zaehler": {
+        "ANKER_OK": 73,
+        "SKIP": 1
+      },
+      "unlesbar": [],
+      "ursachen_zahl": 1,
+      "ursachen": [
+        {
+          "id": "2026-12-13|k10-material-refus-datencenter-dateienrepository-statusentfernen#deckung",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : le retrait d un statut de fichier n a pas d ancre : appele depuis DatencenterView.jsx, dont aucune balise d action n est balisee pour ce geste"
+        }
+      ],
+      "netz": {
+        "abgewiesen": 0,
+        "durchgelassen": 0
+      },
+      "konten": 21,
+      "beweis": 74
+    },
+    {
+      "tag": "2026-12-14",
+      "anzahl": 111,
+      "schema": [],
+      "zaehler": {
+        "ANKER_OK": 111
+      },
+      "unlesbar": [],
+      "ursachen_zahl": 0,
+      "ursachen": [],
+      "netz": {
+        "abgewiesen": 0,
+        "durchgelassen": 0
+      },
+      "konten": 29,
+      "beweis": 111
+    },
+    {
+      "tag": "2026-12-15",
+      "anzahl": 117,
+      "schema": [],
+      "zaehler": {
+        "ANKER_OK": 108,
+        "SKIP": 1,
+        "BLOCKED": 8
+      },
+      "unlesbar": [],
+      "ursachen_zahl": 9,
+      "ursachen": [
+        {
+          "id": "2026-12-15|lohn|antwort|M03#woche3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : meme raison que le geste du 10.12 : aucune ancre sur l envoi d un message (chat/components, trois fichiers sans data-anker) et aucune commande nommee pour le profil lohn"
+        },
+        {
+          "id": "2026-12-15|verwaltung|ohne-v1|fahrgemeinschaftenRepository.mitarbeiterEntfernt#kontrolle",
+          "statut": "BLOCKED",
+          "ursache": "rezept",
+          "klasse": "I",
+          "grund": "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)"
+        },
+        {
+          "id": "2026-12-15|verwaltung|ohne-v1|fahrgemeinschaftRepository.mitarbeiterEntfernt#kontrolle",
+          "statut": "BLOCKED",
+          "ursache": "rezept",
+          "klasse": "I",
+          "grund": "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)"
+        },
+        {
+          "id": "2026-12-15|verwaltung|ohne-m3|fahrgemeinschaftenRepository.mitarbeiterEntfernt#kontrolle",
+          "statut": "BLOCKED",
+          "ursache": "rezept",
+          "klasse": "I",
+          "grund": "aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte verwaltungRepository.mitarbeiterEntfernt. L'exécuteur génériqu"
+        },
+        {
+          "id": "2026-12-15|verwaltung|ohne-m3|fahrgemeinschaftRepository.mitarbeiterEntfernt#kontrolle",
+          "statut": "BLOCKED",
+          "ursache": "rezept",
+          "klasse": "I",
+          "grund": "aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte verwaltungRepository.mitarbeiterEntfernt. L'exécuteur génériqu"
+        },
+        {
+          "id": "2026-12-15|gf|veraltet|fahrgemeinschaftenRepository.mitarbeiterEntfernt#kontrolle",
+          "statut": "BLOCKED",
+          "ursache": "rezept",
+          "klasse": "I",
+          "grund": "aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte fahrgemeinschaftenRepository.mitarbeiterEntfernt. L'exécuteur "
+        },
+        {
+          "id": "2026-12-15|einsatzleiter|ohne-w0|fahrgemeinschaftenRepository.mitarbeiterEntfernt#kontrolle",
+          "statut": "BLOCKED",
+          "ursache": "rezept",
+          "klasse": "I",
+          "grund": "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)"
+        },
+        {
+          "id": "2026-12-15|gf|veraltet|fahrgemeinschaftRepository.mitarbeiterEntfernt#kontrolle",
+          "statut": "BLOCKED",
+          "ursache": "rezept",
+          "klasse": "I",
+          "grund": "aucune recette d'écran : rezept.schritte absent ; eingabe.schritte absent ; rezept.familie non nommée ; aucun gabarit ne déclare la porte fahrgemeinschaftRepository.mitarbeiterEntfernt. L'exécuteur gé"
+        },
+        {
+          "id": "2026-12-15|einsatzleiter|ohne-w0|fahrgemeinschaftRepository.mitarbeiterEntfernt#kontrolle",
+          "statut": "BLOCKED",
+          "ursache": "rezept",
+          "klasse": "I",
+          "grund": "geste interdit sans ancre d'action (rezept.schritte, rezept.anker, ou le gabarit de sa porte)"
+        }
+      ],
+      "netz": {
+        "abgewiesen": 0,
+        "durchgelassen": 0
+      },
+      "konten": 26,
+      "beweis": 117
+    },
+    {
+      "tag": "2026-12-16",
+      "anzahl": 133,
+      "schema": [],
+      "zaehler": {
+        "ANKER_OK": 129,
+        "SKIP": 4
+      },
+      "unlesbar": [],
+      "ursachen_zahl": 4,
+      "ursachen": [
+        {
+          "id": "2026-12-16|master|schreibrecht-entziehen|kosten#stoerung",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : la matrice des droits d ecriture en Stammdaten ne porte aucune ancre (aucun data-anker ne contient « recht ») ; le nom de la porte est d ailleurs un nom SIGNE le 12.10, dont la"
+        },
+        {
+          "id": "2026-12-16|master|schreibrecht-standard|kosten#stoerung",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : meme raison : aucune ancre sur la matrice des droits, et le nom est un nom signe dont la porte reste a creer"
+        },
+        {
+          "id": "2026-12-16|lohn|chat-antwort|M01#woche3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : aucune ancre sur l envoi du Dispo-Chat : src/modules/chat/components/DispoChatFaeden.jsx ne porte aucun data-anker"
+        },
+        {
+          "id": "2026-12-16|einsatzleiter|bautagebuch|B08#woche3",
+          "statut": "SKIP",
+          "ursache": null,
+          "klasse": null,
+          "grund": "non jouable à l'écran : src/modules/dokumentation/components/DokumentationBereich.jsx balise la zone et la pre-lecture (dokumentation.vorschau, dokumentation.anzeigen) mais aucun des trois boutons qui"
+        }
+      ],
+      "netz": {
+        "abgewiesen": 0,
+        "durchgelassen": 0
+      },
+      "konten": 25,
+      "beweis": 133
+    },
+    {
+      "tag": "2026-12-24",
+      "anzahl": 1,
+      "schema": [],
+      "zaehler": {
+        "ANKER_OK": 1
+      },
+      "unlesbar": [],
+      "ursachen_zahl": 0,
+      "ursachen": [],
+      "netz": {
+        "abgewiesen": 0,
+        "durchgelassen": 0
+      },
+      "konten": 2,
+      "beweis": 1
+    },
+    {
+      "tag": "2026-12-25",
+      "anzahl": 1,
+      "schema": [],
+      "zaehler": {
+        "ANKER_OK": 1
+      },
+      "unlesbar": [],
+      "ursachen_zahl": 0,
+      "ursachen": [],
+      "netz": {
+        "abgewiesen": 0,
+        "durchgelassen": 0
+      },
+      "konten": 1,
+      "beweis": 1
+    },
+    {
+      "tag": "2026-12-26",
+      "anzahl": 1,
+      "schema": [],
+      "zaehler": {
+        "ANKER_OK": 1
+      },
+      "unlesbar": [],
+      "ursachen_zahl": 0,
+      "ursachen": [],
+      "netz": {
+        "abgewiesen": 0,
+        "durchgelassen": 0
+      },
+      "konten": 2,
+      "beweis": 1
+    },
+    {
+      "tag": "2026-12-31",
+      "anzahl": 1,
+      "schema": [],
+      "zaehler": {
+        "ANKER_OK": 1
+      },
+      "unlesbar": [],
+      "ursachen_zahl": 0,
+      "ursachen": [],
+      "netz": {
+        "abgewiesen": 0,
+        "durchgelassen": 0
+      },
+      "konten": 2,
+      "beweis": 1
+    },
+    {
+      "tag": "2027-01-04",
+      "anzahl": 2,
+      "schema": [],
+      "zaehler": {
+        "ANKER_OK": 2
+      },
+      "unlesbar": [],
+      "ursachen_zahl": 0,
+      "ursachen": [],
+      "netz": {
+        "abgewiesen": 0,
+        "durchgelassen": 0
+      },
+      "konten": 4,
+      "beweis": 2
+    },
+    {
+      "tag": "2027-01-06",
+      "anzahl": 3,
+      "schema": [],
+      "zaehler": {
+        "ANKER_OK": 3
+      },
+      "unlesbar": [],
+      "ursachen_zahl": 0,
+      "ursachen": [],
+      "netz": {
+        "abgewiesen": 0,
+        "durchgelassen": 0
+      },
+      "konten": 4,
+      "beweis": 3
+    },
+    {
+      "tag": "2027-01-07",
+      "anzahl": 1,
+      "schema": [],
+      "zaehler": {
+        "ANKER_OK": 1
+      },
+      "unlesbar": [],
+      "ursachen_zahl": 0,
+      "ursachen": [],
+      "netz": {
+        "abgewiesen": 0,
+        "durchgelassen": 0
+      },
+      "konten": 1,
+      "beweis": 1
+    }
+  ]
+}

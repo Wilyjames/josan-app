@@ -1,0 +1,848 @@
+{
+  "joue_le": "2026-09-11T07:20:08.919Z",
+  "rapport": "VT2609-RZ-essai-team.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:/Users/wilfr/JosanV10/profil-vt2609-einsatzleiter --filtre rz-el-schicht",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-el-schicht",
+      "origine": "VT2609 · famille schicht (DREHBUCH-14-TAGE.json, profil einsatzleiter) — les Schichten du jour posées au Wochenplan, une ligne par homme dans le Kasten de son équipe, relues après rechargement",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "la session de l'Einsatzleitung est vivante"
+        },
+        {
+          "ok": true,
+          "phrase": "le Wochenplan de la semaine du 2026-10-12 est ouvert (déjà affichée)"
+        },
+        {
+          "ok": true,
+          "phrase": "la colonne du 2026-10-12 porte au moins 2 carte(s) après rechargement (lu 2)"
+        },
+        {
+          "ok": true,
+          "phrase": "le Kasten « VT2609-B01 Frankfurt » 06:00-18:00 du 2026-10-12 porte ses 3 ligne(s) d'équipe après rechargement (lu 3 : M03 Camille Perrin, M04 Oliver Grant, M05 Lukas Brandt)"
+        },
+        {
+          "ok": true,
+          "phrase": "essai|einsatzleiter|0 · ESSAI Schicht M03 · VT2609-B01 Frankfurt · 200 ARB · 06:00-18:00 : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "essai|einsatzleiter|1 · ESSAI Schicht M04 · VT2609-B01 Frankfurt · 250 BE · 06:00-18:00 : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "essai|einsatzleiter|2 · ESSAI Schicht M05 · VT2609-B01 Frankfurt · 150 SA · 06:00-18:00 : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "le Kasten « VT2609-B01 Frankfurt » 13:00-19:00 du 2026-10-12 porte ses 1 ligne(s) d'équipe après rechargement (lu 1 : M01 Jonas Weber)"
+        },
+        {
+          "ok": true,
+          "phrase": "essai|einsatzleiter|3 · ESSAI Schicht M01 · VT2609-B01 Frankfurt · 100 SI · 13:00-19:00 : PASS"
+        }
+      ],
+      "mesures": {
+        "rz_gesten": [
+          {
+            "id": "essai|einsatzleiter|0",
+            "tag": "2026-10-12",
+            "params": {
+              "maId": "m03",
+              "baustelle": "B01",
+              "code": "200 ARB",
+              "von": "06:00",
+              "bis": "18:00"
+            }
+          },
+          {
+            "id": "essai|einsatzleiter|1",
+            "tag": "2026-10-12",
+            "params": {
+              "maId": "m04",
+              "baustelle": "B01",
+              "code": "250 BE",
+              "von": "06:00",
+              "bis": "18:00"
+            }
+          },
+          {
+            "id": "essai|einsatzleiter|2",
+            "tag": "2026-10-12",
+            "params": {
+              "maId": "m05",
+              "baustelle": "B01",
+              "code": "150 SA",
+              "von": "06:00",
+              "bis": "18:00"
+            }
+          },
+          {
+            "id": "essai|einsatzleiter|3",
+            "tag": "2026-10-12",
+            "params": {
+              "maId": "m01",
+              "baustelle": "B01",
+              "code": "100 SI",
+              "von": "13:00",
+              "bis": "19:00"
+            }
+          }
+        ],
+        "rz_anfang": {
+          "ok": true,
+          "gruppen": [
+            "STEUERUNG",
+            "PLANUNG",
+            "KOMMUNIKATION 5",
+            "MEINE AUFGABEN",
+            "UNTERKUNFT & FAHRTEN",
+            "FUHRPARK",
+            "VERWALTUNG",
+            "TEAM"
+          ],
+          "eintraege": [
+            "Cockpit",
+            "Monat & Statistik",
+            "Wochenplan",
+            "Wochen-Übersicht",
+            "Wochenbilanz",
+            "Baustellen-Postfach",
+            "Datencenter",
+            "Material-QR",
+            "Notation & Stellungnahme",
+            "WhatsApp",
+            "Bestätigungen",
+            "Durchführung",
+            "Mitteilungen 2",
+            "Anträge 3",
+            "Abwesenheiten",
+            "Meine Aufgaben",
+            "Unterkunft",
+            "Fahrgemeinschaft",
+            "Fahrzeugliste",
+            "Auto ↔ Mitarbeiter",
+            "Übergabe-Protokolle",
+            "Fahrzeugpostfach",
+            "Führerscheine",
+            "ADAC",
+            "TÜV & Wartung",
+            "Ereignisse",
+            "Fahrten je Fahrzeug",
+            "Lohn (automatisch)",
+            "Mein Konto",
+            "Showroom"
+          ]
+        },
+        "rz_kaesten_soll": [
+          {
+            "baustelle": "VT2609-B01 Frankfurt",
+            "zeit": "06:00-18:00",
+            "gesten": 3,
+            "team": [
+              "M03 Camille Perrin · 200 ARB",
+              "M04 Oliver Grant · 250 BE",
+              "M05 Lukas Brandt · 150 SA"
+            ]
+          },
+          {
+            "baustelle": "VT2609-B01 Frankfurt",
+            "zeit": "13:00-19:00",
+            "gesten": 1,
+            "team": [
+              "M01 Jonas Weber · 100 SI"
+            ]
+          }
+        ],
+        "navi_wahl_planung_wochenplan": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 30
+        },
+        "rz_ankunft": {
+          "ok": true,
+          "nav": {
+            "ok": true,
+            "aktiv": "Wochenplan",
+            "gewollt": "Wochenplan"
+          },
+          "woche": {
+            "ok": true,
+            "wie": "déjà affichée",
+            "kopf": {
+              "da": true,
+              "kw": "KW 42",
+              "spanne": "Montag 12.10 – Sonntag 18.10.2026",
+              "tage": [
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18
+              ],
+              "wochen": [
+                "KW 37 · 07.09-13.09.26",
+                "KW 39 · 21.09-27.09.26",
+                "KW 40 · 28.09-04.10.26",
+                "KW 41 · 05.10-11.10.26",
+                "KW 42 · 12.10-18.10.26"
+              ],
+              "gewaehlt": 4,
+              "leer": false
+            }
+          }
+        },
+        "rz_karten_vorher": {
+          "spalten": 7,
+          "kopf": "12 MO HEUTE",
+          "karten": []
+        },
+        "rz_posen": {
+          "VT2609-B01 Frankfurt|06:00-18:00": {
+            "ok": true,
+            "beansprucht": [],
+            "schritte": {
+              "baustelle": "VT2609-B01 Frankfurt",
+              "zeit": "06:00-18:00",
+              "team": [
+                "M03 Camille Perrin · 200 ARB",
+                "M04 Oliver Grant · 250 BE",
+                "M05 Lukas Brandt · 150 SA"
+              ],
+              "angelegt": {
+                "ok": true,
+                "wie": "tuile ＋ Baustelle"
+              },
+              "kasten_neu": {
+                "offen": true,
+                "id": "kasten-4-0",
+                "uhrzeit": "07:00-15:00",
+                "zeilen": 0
+              },
+              "abschnitt_kopf": {
+                "ok": true,
+                "index": 0,
+                "abschnitte": 1,
+                "tageAn": [
+                  0
+                ]
+              },
+              "name": true,
+              "uhrzeit": {
+                "ok": true
+              },
+              "kunde": {
+                "ok": true
+              },
+              "anr": {
+                "ok": true
+              },
+              "abschnitt": {
+                "ok": true,
+                "index": 0,
+                "abschnitte": 1,
+                "tageAn": [
+                  0
+                ]
+              },
+              "zeilen": [
+                {
+                  "nom": "M03 Camille Perrin",
+                  "code": "200 ARB",
+                  "funktion": {
+                    "ok": true
+                  },
+                  "gemeldet": {
+                    "ok": true
+                  }
+                },
+                {
+                  "nom": "M04 Oliver Grant",
+                  "code": "250 BE",
+                  "funktion": {
+                    "ok": true
+                  },
+                  "gemeldet": {
+                    "ok": true
+                  }
+                },
+                {
+                  "nom": "M05 Lukas Brandt",
+                  "code": "150 SA",
+                  "funktion": {
+                    "ok": true
+                  },
+                  "gemeldet": {
+                    "ok": true
+                  }
+                }
+              ],
+              "gelesen": {
+                "offen": true,
+                "id": "kasten-4-0",
+                "abschnitt": 0,
+                "titel": "VT2609-B01 Frankfurt",
+                "uhrzeit": "06:00-18:00",
+                "kunde": "DB InfraGO · RB Mitte",
+                "anr": "A-VT2609-9001",
+                "status": "",
+                "tageAn": [
+                  "Mo"
+                ],
+                "zeilen": [
+                  {
+                    "funktion": "200 ARB",
+                    "gemeldet": "M03 Camille Perrin",
+                    "abgerechnet": "",
+                    "marken": [
+                      "Σ 11:00 H/W",
+                      "⚠ >10H"
+                    ]
+                  },
+                  {
+                    "funktion": "250 BE",
+                    "gemeldet": "M04 Oliver Grant",
+                    "abgerechnet": "",
+                    "marken": [
+                      "Σ 11:00 H/W",
+                      "⚠ >10H"
+                    ]
+                  },
+                  {
+                    "funktion": "150 SA",
+                    "gemeldet": "M05 Lukas Brandt",
+                    "abgerechnet": "",
+                    "marken": [
+                      "Σ 11:00 H/W",
+                      "⚠ >10H"
+                    ]
+                  }
+                ]
+              }
+            },
+            "toasts": [],
+            "versuch": 1
+          },
+          "VT2609-B01 Frankfurt|13:00-19:00": {
+            "ok": true,
+            "beansprucht": [],
+            "schritte": {
+              "baustelle": "VT2609-B01 Frankfurt",
+              "zeit": "13:00-19:00",
+              "team": [
+                "M01 Jonas Weber · 100 SI"
+              ],
+              "angelegt": {
+                "ok": true,
+                "wie": "tuile ＋ Baustelle"
+              },
+              "kasten_neu": {
+                "offen": true,
+                "id": "kasten-4-1",
+                "uhrzeit": "07:00-15:00",
+                "zeilen": 0
+              },
+              "abschnitt_kopf": {
+                "ok": true,
+                "index": 0,
+                "abschnitte": 1,
+                "tageAn": [
+                  0
+                ]
+              },
+              "name": true,
+              "uhrzeit": {
+                "ok": true
+              },
+              "kunde": {
+                "ok": true
+              },
+              "anr": {
+                "ok": true
+              },
+              "abschnitt": {
+                "ok": true,
+                "index": 0,
+                "abschnitte": 1,
+                "tageAn": [
+                  0
+                ]
+              },
+              "zeilen": [
+                {
+                  "nom": "M01 Jonas Weber",
+                  "code": "100 SI",
+                  "funktion": {
+                    "ok": true
+                  },
+                  "gemeldet": {
+                    "ok": true
+                  }
+                }
+              ],
+              "gelesen": {
+                "offen": true,
+                "id": "kasten-4-1",
+                "abschnitt": 0,
+                "titel": "VT2609-B01 Frankfurt",
+                "uhrzeit": "13:00-19:00",
+                "kunde": "DB InfraGO · RB Mitte",
+                "anr": "A-VT2609-9001",
+                "status": "",
+                "tageAn": [
+                  "Mo"
+                ],
+                "zeilen": [
+                  {
+                    "funktion": "100 SI",
+                    "gemeldet": "M01 Jonas Weber",
+                    "abgerechnet": "",
+                    "marken": [
+                      "Σ 5:30 H/W"
+                    ]
+                  }
+                ]
+              }
+            },
+            "toasts": [],
+            "versuch": 1
+          }
+        },
+        "rz_ankunft_nach_reload": {
+          "ok": true,
+          "nav": {
+            "ok": true,
+            "aktiv": "Wochenplan",
+            "gewollt": "Wochenplan"
+          },
+          "woche": {
+            "ok": true,
+            "wie": "déjà affichée",
+            "kopf": {
+              "da": true,
+              "kw": "KW 42",
+              "spanne": "Montag 12.10 – Sonntag 18.10.2026",
+              "tage": [
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18
+              ],
+              "wochen": [
+                "KW 37 · 07.09-13.09.26",
+                "KW 39 · 21.09-27.09.26",
+                "KW 40 · 28.09-04.10.26",
+                "KW 41 · 05.10-11.10.26",
+                "KW 42 · 12.10-18.10.26"
+              ],
+              "gewaehlt": 4,
+              "leer": false
+            }
+          }
+        },
+        "rz_karten_nachher": {
+          "spalten": 7,
+          "kopf": "12 MO HEUTE",
+          "karten": [
+            {
+              "i": 0,
+              "titel": "VT2609-B01 Frankfurt",
+              "zustand": "",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "DB InfraGO · RB Mitte",
+              "anr": "A-VT2609-9001",
+              "team": [
+                {
+                  "nm": "M03 Camille Perrin",
+                  "fn": "200 ARB"
+                },
+                {
+                  "nm": "M04 Oliver Grant",
+                  "fn": "250 BE"
+                },
+                {
+                  "nm": "M05 Lukas Brandt",
+                  "fn": "150 SA"
+                }
+              ]
+            },
+            {
+              "i": 1,
+              "titel": "VT2609-B01 Frankfurt",
+              "zustand": "",
+              "uhrzeit": "13:00-19:00",
+              "kunde": "DB InfraGO · RB Mitte",
+              "anr": "A-VT2609-9001",
+              "team": [
+                {
+                  "nm": "M01 Jonas Weber",
+                  "fn": "100 SI"
+                }
+              ]
+            }
+          ]
+        },
+        "statut:2026-10-12|VT2609-B01 Frankfurt|06:00-18:00": {
+          "abschnitt": {
+            "ok": true,
+            "index": 0,
+            "abschnitte": 1,
+            "tageAn": [
+              0
+            ]
+          },
+          "statut": "Erfolgreich",
+          "gesetzt": {
+            "ok": true
+          }
+        },
+        "geste:essai|einsatzleiter|0": {
+          "statut": "PASS",
+          "lu": {
+            "karte": {
+              "titel": "VT2609-B01 Frankfurt",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "DB InfraGO · RB Mitte",
+              "anr": "A-VT2609-9001",
+              "team": [
+                {
+                  "nm": "M03 Camille Perrin",
+                  "fn": "200 ARB"
+                },
+                {
+                  "nm": "M04 Oliver Grant",
+                  "fn": "250 BE"
+                },
+                {
+                  "nm": "M05 Lukas Brandt",
+                  "fn": "150 SA"
+                }
+              ]
+            },
+            "kasten": {
+              "id": "kasten-4-0",
+              "titel": "VT2609-B01 Frankfurt",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "DB InfraGO · RB Mitte",
+              "anr": "A-VT2609-9001",
+              "status": "Erfolgreich",
+              "zeilen": [
+                {
+                  "funktion": "200 ARB",
+                  "gemeldet": "M03 Camille Perrin",
+                  "abgerechnet": "",
+                  "marken": [
+                    "Σ 11:00 H/W",
+                    "⚠ >10H"
+                  ]
+                },
+                {
+                  "funktion": "250 BE",
+                  "gemeldet": "M04 Oliver Grant",
+                  "abgerechnet": "",
+                  "marken": [
+                    "Σ 11:00 H/W",
+                    "⚠ >10H"
+                  ]
+                },
+                {
+                  "funktion": "150 SA",
+                  "gemeldet": "M05 Lukas Brandt",
+                  "abgerechnet": "",
+                  "marken": [
+                    "Σ 11:00 H/W",
+                    "⚠ >10H"
+                  ]
+                }
+              ]
+            },
+            "zeile": {
+              "funktion": "200 ARB",
+              "gemeldet": "M03 Camille Perrin",
+              "abgerechnet": "",
+              "marken": [
+                "Σ 11:00 H/W",
+                "⚠ >10H"
+              ]
+            }
+          },
+          "grund": ""
+        },
+        "geste:essai|einsatzleiter|1": {
+          "statut": "PASS",
+          "lu": {
+            "karte": {
+              "titel": "VT2609-B01 Frankfurt",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "DB InfraGO · RB Mitte",
+              "anr": "A-VT2609-9001",
+              "team": [
+                {
+                  "nm": "M03 Camille Perrin",
+                  "fn": "200 ARB"
+                },
+                {
+                  "nm": "M04 Oliver Grant",
+                  "fn": "250 BE"
+                },
+                {
+                  "nm": "M05 Lukas Brandt",
+                  "fn": "150 SA"
+                }
+              ]
+            },
+            "kasten": {
+              "id": "kasten-4-0",
+              "titel": "VT2609-B01 Frankfurt",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "DB InfraGO · RB Mitte",
+              "anr": "A-VT2609-9001",
+              "status": "Erfolgreich",
+              "zeilen": [
+                {
+                  "funktion": "200 ARB",
+                  "gemeldet": "M03 Camille Perrin",
+                  "abgerechnet": "",
+                  "marken": [
+                    "Σ 11:00 H/W",
+                    "⚠ >10H"
+                  ]
+                },
+                {
+                  "funktion": "250 BE",
+                  "gemeldet": "M04 Oliver Grant",
+                  "abgerechnet": "",
+                  "marken": [
+                    "Σ 11:00 H/W",
+                    "⚠ >10H"
+                  ]
+                },
+                {
+                  "funktion": "150 SA",
+                  "gemeldet": "M05 Lukas Brandt",
+                  "abgerechnet": "",
+                  "marken": [
+                    "Σ 11:00 H/W",
+                    "⚠ >10H"
+                  ]
+                }
+              ]
+            },
+            "zeile": {
+              "funktion": "250 BE",
+              "gemeldet": "M04 Oliver Grant",
+              "abgerechnet": "",
+              "marken": [
+                "Σ 11:00 H/W",
+                "⚠ >10H"
+              ]
+            }
+          },
+          "grund": ""
+        },
+        "geste:essai|einsatzleiter|2": {
+          "statut": "PASS",
+          "lu": {
+            "karte": {
+              "titel": "VT2609-B01 Frankfurt",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "DB InfraGO · RB Mitte",
+              "anr": "A-VT2609-9001",
+              "team": [
+                {
+                  "nm": "M03 Camille Perrin",
+                  "fn": "200 ARB"
+                },
+                {
+                  "nm": "M04 Oliver Grant",
+                  "fn": "250 BE"
+                },
+                {
+                  "nm": "M05 Lukas Brandt",
+                  "fn": "150 SA"
+                }
+              ]
+            },
+            "kasten": {
+              "id": "kasten-4-0",
+              "titel": "VT2609-B01 Frankfurt",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "DB InfraGO · RB Mitte",
+              "anr": "A-VT2609-9001",
+              "status": "Erfolgreich",
+              "zeilen": [
+                {
+                  "funktion": "200 ARB",
+                  "gemeldet": "M03 Camille Perrin",
+                  "abgerechnet": "",
+                  "marken": [
+                    "Σ 11:00 H/W",
+                    "⚠ >10H"
+                  ]
+                },
+                {
+                  "funktion": "250 BE",
+                  "gemeldet": "M04 Oliver Grant",
+                  "abgerechnet": "",
+                  "marken": [
+                    "Σ 11:00 H/W",
+                    "⚠ >10H"
+                  ]
+                },
+                {
+                  "funktion": "150 SA",
+                  "gemeldet": "M05 Lukas Brandt",
+                  "abgerechnet": "",
+                  "marken": [
+                    "Σ 11:00 H/W",
+                    "⚠ >10H"
+                  ]
+                }
+              ]
+            },
+            "zeile": {
+              "funktion": "150 SA",
+              "gemeldet": "M05 Lukas Brandt",
+              "abgerechnet": "",
+              "marken": [
+                "Σ 11:00 H/W",
+                "⚠ >10H"
+              ]
+            }
+          },
+          "grund": ""
+        },
+        "statut:2026-10-12|VT2609-B01 Frankfurt|13:00-19:00": {
+          "abschnitt": {
+            "ok": true,
+            "index": 0,
+            "abschnitte": 1,
+            "tageAn": [
+              0
+            ]
+          },
+          "statut": "Erfolgreich",
+          "gesetzt": {
+            "ok": true
+          }
+        },
+        "geste:essai|einsatzleiter|3": {
+          "statut": "PASS",
+          "lu": {
+            "karte": {
+              "titel": "VT2609-B01 Frankfurt",
+              "uhrzeit": "13:00-19:00",
+              "kunde": "DB InfraGO · RB Mitte",
+              "anr": "A-VT2609-9001",
+              "team": [
+                {
+                  "nm": "M01 Jonas Weber",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            "kasten": {
+              "id": "kasten-4-1",
+              "titel": "VT2609-B01 Frankfurt",
+              "uhrzeit": "13:00-19:00",
+              "kunde": "DB InfraGO · RB Mitte",
+              "anr": "A-VT2609-9001",
+              "status": "Erfolgreich",
+              "zeilen": [
+                {
+                  "funktion": "100 SI",
+                  "gemeldet": "M01 Jonas Weber",
+                  "abgerechnet": "",
+                  "marken": [
+                    "Σ 5:30 H/W"
+                  ]
+                }
+              ]
+            },
+            "zeile": {
+              "funktion": "100 SI",
+              "gemeldet": "M01 Jonas Weber",
+              "abgerechnet": "",
+              "marken": [
+                "Σ 5:30 H/W"
+              ]
+            }
+          },
+          "grund": ""
+        },
+        "rz_verlauf_am_schirm": null,
+        "rz_seitentext": "Baustelle Woche kopieren → +7 Tage Drucken 📄 Plan als PDF 📊 Excel (Baukasten) ✓ 0/4 bestätigt · 0:00 h Datum wählen 📅 + Woche 🔍 ⚙ Filter 0 🕒 38:30 h geplant · Lohn ≈ 0,00 € · Rechnungen (A-Nr. der Woche) 34400,00 € · Saldo 34400,00 € Planungsqualität 1 × >10h 2 × Entfernung nicht berechnet Entfernungs-Matrix nichts zu berechnen KEINE BAUSTELLEN-ADRESSE HINTERLEGT 15 / 15 MIT STARTADRESSE Adressen erfassen ▸ ✎ Entfernung korrigieren Barème Kein Barème hinterlegt — Standardgewichte Ausgewogen Günstig Wenigste Änderungen Benutzerdefiniert Optimierbar 0 / 2 2× LOHN + ZUSCHLÄGE 2× FAHRZEUGANTE"
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "VERT",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-einsatzleiter",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 3.2,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · JOSAN"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-11T07:31:47.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-einsatzleiter\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

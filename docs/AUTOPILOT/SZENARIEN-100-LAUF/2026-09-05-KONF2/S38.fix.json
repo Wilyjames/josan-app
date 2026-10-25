@@ -1,0 +1,117 @@
+{
+  "nr": "S38",
+  "passe": 2,
+  "rolle": "korrektor (banc — aucune sonde, aucun navigateur, aucun serveur)",
+  "datum": "2026-09-06, 01 h",
+  "szenario": "docs/AUTOPILOT/SZENARIEN-100-TERRAIN.md l.1478 — Die Matrix wird geregelt : wer bestätigt STELLVERTRETEND",
+  "vorgaenger": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/S38.fix.passe-1-22h11.json",
+  "eingang": {
+    "confirm": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/S38.confirm.json — ROUGE de COUVERTURE NULLE (2e tour, voie3)",
+    "was_der_messer_gesagt_hat": "Aucune des quatre lignes repariert[] de la passe 1 n'est démentie, et aucune n'est confirmée : le geste unique dont elles dépendent toutes — approuver un Antrag Schichttausch puis cliquer « Tausch jetzt im Plan eintragen » sous Teamleiter, avant/après l'octroi du domaine bestaetigung — n'a PAS pu être construit. Obstacle nommé : aucun mot de passe obtenu pour les deux témoins Mitarbeiter nécessaires (acte ④), et un 400 sur l'invitation d'un témoin neuf (acte ⑤).",
+    "verdikt_du_correcteur": "L'obstacle N'EST PAS une absence d'écran : le contrôle d'accès existe, il est à trois clics, et la sonde ne pouvait pas le voir avec un repère de TEXTE (faux_rouge ① ci-dessous, avec la recette exacte). Et en construisant ce geste ligne à ligne au banc, un DÉFAUT NEUF apparaît — sur le geste même de S38, jamais vu par les six vagues ni par les deux confirmations : LA PORTE JUGEAIT APRÈS QUE LE PLAN AVAIT DÉJÀ CHANGÉ DE MAIN."
+  },
+  "repariert": [
+    {
+      "was": "LA PORTE JUGEAIT APRÈS QUE LE PLAN AVAIT DÉJÀ CHANGÉ DE MAIN. Dans `tauschAnwenden`, `props.updateWeek(i, w => tauschImPlan(w, r, ma.name))` vivait DIX-HUIT lignes AU-DESSUS de `tauschAntwortFehler`. Et `updateWeek` (App.jsx l.1300-1302) n'est pas un brouillon : il mute la semaine, la pose dans l'état de l'écran ET appelle `saveWeekDebounced(w)` — la file d'écriture, que le `throw` qui suit ne rappelle pas (l'update React est déjà en file ; l'exception ne l'annule pas — la leçon du n°71, retournée). LE GESTE DE S38, MOT POUR MOT : un Teamleiter SANS le domaine `bestaetigung` clique « 🔄 Tausch jetzt im Plan eintragen » ; il lit le refus exact « Nachträglich bestätigt nur die Einsatzleitung — diesem Profil fehlt das Schreibrecht für Bestätigungen. » PENDANT QUE la case du Wochenplan porte déjà le repreneur. Refus lu, échange fait. L'état laissé derrière est le n°70 ressuscité par un REFUS : `weekEinsaetze` compte la Schicht au repreneur (`name = abgerechnet || gemeldet`), `conf2` n'a AUCUNE confirmation, l'Antrag reste « genehmigt » — l'heure n'est plus à personne. LA RÉPARATION EST UN ORDRE, PAS UNE RÈGLE NEUVE : le verdict se prend déjà sur un DOUBLE du plan (n°71, l.2621 — décision pure, aucun effet) et c'est lui qui donne `verdikt.snap` dont la porte a besoin ; rien n'empêchait de juger avant d'écrire. Ordre désormais : verdict (pur) → porte → plan → magasin.",
+      "wo": "src/legacy/App.jsx — `tauschAnwenden` : la porte et son `throw` à :2690-2694, l'écriture du plan descendue à :2697 (elle était à :2634) ; le commentaire du défaut à :2662-2688",
+      "beweis": "banc agenten-konf2-S38-die-prokura-des-tauschs ④ (7 it(), valeurs réelles, magasin mémoire) : (a) prémisse — le verdict pris sur le double rend `ok:true` et `snap.b === « P-KETTE-B-A2-04 »` sans que la vraie semaine bouge ; (b) LE DÉFAUT rejoué — ancien ordre, Teamleiter sans droit : le refus vaut le REFUS littéral ET `zelle.gemeldet === « P-KETTE-MA2-V0 Öztürk »` (le plan a dit oui pendant que l'écran disait non) ; (c) RÉPARÉ — même refus, `zelle.gemeldet === « P-KETTE-MA1 Yilmaz »`, pas un caractère bougé ; (d) après l'octroi (`{bestaetigung:[…,\"teamleiter\"]}`) l'échange s'écrit vraiment ; (e) l'Einsatzleitung écrit dans les DEUX ordres — la réparation ne ferme rien à personne ; (f) L'ARGENT sous l'ancien ordre : `weekEinsaetze(w).find(tag===3).name === MA` ET `conf2` vide — la Schicht sort de la paie de l'ancien sans entrer dans celle du neuf ; (g) L'ARGENT sous l'ordre réparé : `name === « P-KETTE-MA1 Yilmaz »`, la Schicht reste entière chez l'ancien"
+    },
+    {
+      "was": "LE BANC ③ DE LA PASSE 1 MESURAIT LA MOITIÉ D'UN ORDRE — et c'est pour cela que le défaut ci-dessus a survécu à ma propre vague. Il n'affirmait que « porte < magasin » : vrai, et trop court. Entre les deux vit une TROISIÈME écriture — le plan — et un banc qui mesure la moitié d'un ordre laisse passer l'autre. Le repère manquant est posé : les quatre points sont lus et enchaînés (verdict → porte → plan → magasin), l'unicité du repère du plan est vérifiée (deux écritures du plan, et l'ordre ne veut plus rien dire), et le `throw` du refus est épinglé entre la porte et le plan — juger ne suffit pas, il faut sortir avant d'écrire.",
+      "wo": "src/__tests__/agenten-konf2-S38-die-prokura-des-tauschs.test.js — nouveau bloc ⑤ (3 it()) ; le ③ d'origine reste, inchangé",
+      "beweis": "banc ⑤ : `iVerdikt < iTor < iPlan < iMagasin` sur la source d'App.jsx ; `APP.indexOf(plan, iPlan+1) === -1` (une seule écriture du plan) ; `iTor < iThrow < iPlan`. AVANT la réparation ces trois it() étaient ROUGES : le plan était à l'index de la l.2634 et la porte à celui de la l.2661 — `expect(iTor).toBeLessThan(iPlan)` tombait"
+    }
+  ],
+  "faux_rouge": [
+    {
+      "was": "« ROUGE d'INSTRUMENT — l'onglet Zugänge (où vit le contrôle d'accès) n'a pas été localisé ce soir malgré plusieurs stratégies (table.tbl scopée, page entière, clic explicite sur « Zugänge », élargissement du texte de bouton) ; sans mot de passe pour AUCUN des deux témoins, aucune des quatre lignes n'a pu être construite » (S38.confirm.json, acte ④).",
+      "verdikt": "FAUX ROUGE D'INSTRUMENT — le bouton EXISTE, il est à trois clics, et la sonde ne pouvait pas le voir : elle cherchait un NOM dans le TEXTE de la page, or le nom d'un Mitarbeiter vit dans la VALEUR d'un `<input>` et n'est dans aucun nœud de texte.",
+      "warum": "Il n'y a AUCUN onglet « Zugänge » dans le menu (NAVG, App.jsx l.1820-1867) : il y a deux endroits, et deux seulement. ① VERWALTUNG → Stammdaten : le tableau des Mitarbeiter porte une colonne « Konto » (rendue seulement pour `isAdmin`) ; si un compte existe pour la ligne, la cellule contient `<span class=\"konto-st\">` + l'état (⛔ / ✓ Aktiv / ⏳ Eingel.) + `<button class=\"linkbtn\">Reset</button>` + `<button class=\"linkbtn del\">Löschen</button>` (App.jsx l.12379) ; sinon un `<button class=\"btn-ghost sm\">Einladen</button>`. ② TEAM → Mein Konto, section « 🔐 TEAM & ROLLEN » : même bouton Reset, mais UNIQUEMENT pour les comptes de rôle Disposition (`roleKonten = konten.filter(p => p.role === \"disposition\")`, l.11431) — un Mitarbeiter n'y figure JAMAIS. Ce que la sonde a cliqué sous le nom « Zugänge » est la section-panneau des Stammdaten « 🔐 DISPOSITION-ZUGÄNGE — TEAM-ROLLEN », dont tout le contenu est un panneau indicateur : « Umgezogen … findest du jetzt im Menüpunkt Mein Konto ». Et dans le bon tableau, le nom cherché est `<input class=\"inp cell\" value={m.name}>` : `innerText` ne le contient pas, une recherche par texte non plus. Le seul endroit où le nom d'un Mitarbeiter apparaît en TEXTE dans les Stammdaten est le réglage de paie « ± Zusätze » — exactement, et uniquement, ce que la sonde a trouvé.",
+      "was_der_naechste_messer_tun_muss": "LA RECETTE, vérifiée sur la source : ① profil Administrator (ou Geschäftsführung) — la colonne Konto n'est rendue que pour `isAdmin` ; ② menu VERWALTUNG → Stammdaten ; ③ ancrer sur la VALEUR, jamais sur le texte : `const tr = [...document.querySelectorAll(\"table.tbl-karten tbody tr\")].find(r => (r.querySelector(\"input.inp.cell\")||{}).value === \"P-KETTE-MA2-V5\")` — le premier `<input>` de la ligne EST le nom ; ④ `const knopf = [...tr.querySelectorAll(\"button.linkbtn\")].find(b => b.textContent.trim() === \"Reset\")` ; ⑤ le clic ouvre une demande de confirmation (« Passwort zurücksetzen? », bouton « Ja, zurücksetzen »), PUIS une seconde fenêtre qui MONTRE le mot de passe neuf sous le libellé « Neues Passwort — jetzt notieren oder kopieren ».",
+      "le_point_qui_debloque_toute_la_campagne": "Ce chemin N'A BESOIN D'AUCUNE BOÎTE AUX LETTRES et fonctionne sur un compte encore « ⏳ Eingel. » que personne n'a jamais ouvert : la fonction serveur pose `email_confirm: true` en même temps que le mot de passe et répond `{ok:true, loginReady:true}` (supabase/functions/admin-accounts/index.ts l.162-172, commentaire « le compte devient alors immédiatement utilisable »). Il ne dépend pas non plus du quota d'e-mails qui a rendu 400 à l'acte ⑤ — c'est écrit en tête de la branche : « l'admin fixe directement un mot de passe temporaire (sans e-mail, non limité par le quota) ». LA POIGNÉE DE MAIN À DEUX HOMMES (S28, S29, S30, S36, S97 et S38) est donc constructible sans invitation neuve : il suffit de faire Reset sur DEUX Mitarbeiter P-KETTE déjà semés."
+    },
+    {
+      "was": "Ma propre `faux_rouge` ① de la passe 1 : « les trois témoins ont été refusés par `darfEingeplantWerden` sous `auch_fehlend` (décision 13) ; la base des 66 est sans pièces, donc tous inplanifiables ».",
+      "verdikt": "MON DIAGNOSTIC ÉTAIT TROP LARGE — le mesureur a fait ce que je demandais (lire le toast EN ENTIER) et le motif lu n'est PAS celui-là.",
+      "warum": "Acte ② du 2e tour : « Daniel Frei : ⛔ … kann nicht eingeplant werden — Kein Mitarbeiter mit diesem Namen » — c'est la porte du NOM, pas celle des documents ; et sur sept candidats balayés, P-KETTE-MA2-V5 est PASSÉ sans un refus. Un témoin au moins est donc planifiable : la thèse « les 66 sont tous bloqués par auch_fehlend » n'est PAS établie par la mesure, et je la retire sous cette forme. Ce qui reste vrai et vérifié au code : `maPlanbar` (verwaltung/logic.js l.229-234) pousse un motif `fehlt` par type exigé et non déposé, et `darfEingeplantWerden` (einsatzsteuerung/logic.js l.504-512) le remonte en `SPERRE.DOKUMENT` — mais aucune mesure ne dit aujourd'hui combien des 66 tombent dessus. La question redevient ouverte, sans chiffre (voir `offen`, art `regel_des_hauses`).",
+      "was_der_naechste_messer_tun_muss": "Ne plus semer à l'aveugle : le toast NOMME sa cause à droite du tiret, et il y a au moins quatre causes (nom inconnu, document Pflicht manquant, congé approuvé, Gruppenschulung). Copier le toast ENTIER dans `gelesen`, comme le 2e tour l'a fait."
+    }
+  ],
+  "offen": [
+    {
+      "was": "LA FENÊTRE QUI RESTE : entre le plan et le magasin il n'y a toujours pas de filet. Après la réparation l'ordre est verdict → porte → plan → magasin ; si `bestaetigungRepository.antwort` échoue (réseau, refus du magasin), le plan a changé et `conf2` reste vide — le même état à demi que celui que je viens de fermer, mais désormais sur une PANNE seulement, plus sur un REFUS.",
+      "wo": "src/legacy/App.jsx:2697 (plan) → :2726 (magasin)",
+      "zahlen": "Fenêtre d'exposition : 1 `await`. Conséquence mesurable : `weekEinsaetze` compte la Schicht au repreneur, `conf2` n'a aucune ligne — 1 Schicht ni payée à l'ancien ni confirmée au neuf, tant que le geste n'est pas rejoué.",
+      "folge": "Rattrapable, et c'est la seule bonne nouvelle : `tauschUmsetzen` ne marque l'Antrag qu'après (repository.js l.651-661 — la marque `planGeschrieben` est retirée quand `anwenden` lève), et un rejeu repasse : `schonEingeplantAmTag` SAUTE la case qu'on échange (antraege/logic.js l.512), donc le second passage ne tombe pas en `doppelt`. L'Antrag reste « genehmigt », la cloche « jetzt im Plan eintragen » reste posée : le travail se retrouve.",
+      "warum_nicht_repariert": "Une écriture atomique plan+confirmation n'existe pas dans la maison (deux magasins, deux clés) et l'inventer ici serait une règle neuve écrite par un correcteur, sur un chemin que personne n'a encore mesuré en panne. Le fait est chiffré, pas maquillé.",
+      "vorschlag": "À l'occasion du renvoi ci-dessous (déplacer la porte dans `modules/bestaetigung/befehle.js`), y porter le geste entier : le module sait déjà retirer une marque après un `anwenden` qui lève.",
+      "art": "regel_doppelt"
+    },
+    {
+      "was": "DEUX PORTES POUR LE MÊME GESTE, ET L'UNE EST D'UNE EXIGENCE PLUS COURTE QUE L'AUTRE. Renvoi de la passe 1, TOUJOURS OUVERT.",
+      "wo": "src/legacy/App.jsx:2011-2036 (`tauschAntwortFehler`) contre src/modules/bestaetigung/befehle.js:145-150 (`schichtBestaetigen.pruefen`)",
+      "zahlen": "La porte du module exige TROIS choses d'une confirmation stellvertretend : `erfasstVon` (« Wer trägt nach? Eine stellvertretende Bestätigung braucht den Namen der Einsatzleitung »), puis motif et source. La porte d'App.jsx n'en exige que DEUX. Une exigence sur trois manque.",
+      "folge": "Sans conséquence de production aujourd'hui — le call-site fournit TOUJOURS un nom non vide (`akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||\"Disposition\"`, l.2725). Mais la règle reste écrite à deux endroits avec deux contenus.",
+      "warum_nicht_repariert": "Ajouter l'exigence ici rendrait ROUGE un banc voisin et vert (`agenten-finition-tausch-tor-34` ① et ③ appellent la porte avec un objet OK sans `erfasstVon` et attendent `null`). Adapter le banc d'un autre à mon code est précisément ce qu'un correcteur ne fait pas.",
+      "vorschlag": "Exécuter le renvoi déjà écrit par la maison à App.jsx l.1989 : déplacer `tauschAntwortFehler` dans `modules/bestaetigung/befehle.js` et n'en garder ici que l'appel. Les deux portes deviennent UNE, l'exigence manquante disparaît d'elle-même, et le banc voisin se réécrit une seule fois, par le propriétaire du module.",
+      "art": "regel_doppelt"
+    },
+    {
+      "was": "FOND — combien des 66 Mitarbeiter réels sont aujourd'hui inplanifiables sous `auch_fehlend` (décision 13) ? LA QUESTION REDEVIENT OUVERTE, SANS CHIFFRE : ma réponse de la passe 1 (« tous ») a été démentie par la mesure du 2e tour.",
+      "zahlen": "MESURÉ : 7 candidats balayés sur le Kasten B-A2-04, 1 accepté (P-KETTE-MA2-V5, un témoin P-KETTE), 1 refusé pour « Kein Mitarbeiter mit diesem Namen » (Daniel Frei — la porte du NOM, pas celle des documents) ; les cinq autres refus ne sont pas cités avec leur motif. Aucun chiffre sur les 66 réels. VÉRIFIÉ AU CODE : `maPlanbar` pousse un motif `fehlt` par type de document exigé et non déposé ; `darfEingeplantWerden` refuse au premier.",
+      "folge": "Tant que le chiffre n'existe pas, aucune sonde ne peut décider si semer un témoin avec ses pièces est nécessaire ou superflu — et c'est un coût d'instrument sur toute la campagne, pas seulement sur S38.",
+      "vorschlag": "Une mesure de dix minutes le donnerait : ouvrir PLANUNG → Wochenplan, tenter DIX des 66 sur une case libre, copier les dix toasts ENTIERS. Ensuite seulement Wilfrid tranche (charger les pièces des 66, ou basculer temporairement sur `nur_abgelaufen` — un clic réversible et tracé). Le correcteur ne tranche pas une règle de fond.",
+      "art": "regel_des_hauses"
+    },
+    {
+      "was": "ARGENT — la ligne Lohn de S38 reste non tranchée, et aucune des 30 décisions ne la couvre. Renvoi de 38.fix.json et de la passe 1, inchangé.",
+      "zahlen": "S38 annonce « 8,08 h ≈ 8,08 × 13,80 = 111,50 € ». L'Ist du scénario est 08:00–16:05 = 8 h 05 = 8,08333 h. Sur l'Ist ARRONDI au centième d'heure : 8,08 × 13,80 = 111,504 → 111,50 €. Sur les MINUTES exactes : 8,08333 × 13,80 = 111,55 €. Écart : 0,05 € par Schicht.",
+      "warum_offen": "Le correcteur ne tranche pas une règle d'argent. Le taux 13,80 €/h n'est celui d'aucun des 66 réels (personnage P-A2 de la première vague). S38 ne peut pas être rendu VERT en entier tant que Wilfrid n'a pas dit quel arrondi fait foi.",
+      "art": "geld"
+    },
+    {
+      "was": "LA RÈGLE DE LA LIGNE (4) N'EST APPLIQUÉE QU'À UNE SURFACE SUR DEUX. Le domaine `bestaetigung` commande un SECOND bouton — « Bestätigung je Tag zurücknehmen » (S03) — et celui-là DISPARAÎT encore pour qui n'a pas le droit, au lieu de rester en place et de dire son refus. Renvoi de la passe 1, TOUJOURS OUVERT.",
+      "wo": "src/legacy/App.jsx:7314 environ — `{darfBest&&tagesZeilen.length>0&&<div className=\"wax-tage\">…}` ; le commentaire au-dessus déclare l'effacement VOLONTAIRE",
+      "zahlen": "La porte du domaine y est correcte (`darfBest` lit bien la surcharge `data.stammdaten.schreibrechte` — ce n'est pas une cinquième copie de la liste). Ce qui manque est la MOITIÉ ÉCRAN : 1 des 2 surfaces du domaine applique la règle, l'autre non.",
+      "folge": "S38 demande le contraire en toutes lettres : « le refus doit se dire aux TROIS endroits : le bouton, le message d'écran, la réponse réseau ». Un vide se lit comme une panne, pas comme un refus — doctrine n°191.",
+      "warum_nicht_repariert": "Le commentaire en place DÉCLARE l'effacement comme une décision, et le banc n°191 est vert en l'état : c'est un choix écrit, qu'un correcteur ne renverse pas sans Wilfrid. Le geste concerné (retirer une confirmation) n'est pas non plus celui que S38 raconte (en inscrire une).",
+      "vorschlag": "Aligner sur la ligne (4) — section rendue, boutons `disabled`, la phrase déjà traduite (« Für diesen Bereich hast du kein Schreibrecht. ») portée en `title` et redite une fois en `.hint` avec les détenteurs du domaine (`schreibRollen(\"bestaetigung\", surcharge)`), exactement comme UnbestaetigtBoard. Aucun libellé neuf.",
+      "art": "ecran_stumm"
+    }
+  ],
+  "renvois_geschlossen": [
+    {
+      "was": "CSS — « `.btn-ghost:disabled` n'a aucune règle : un bouton ghost refusé est visuellement identique à un bouton actif, et son `:hover` le soulève encore ». Renvoi ouvert depuis 38.fix.json et repris par la passe 1.",
+      "verdikt": "FERMÉ PAR UNE AUTRE VAGUE — vérifié, et retiré de `css_manquant`.",
+      "beweis": "src/styles.js l.4604-4605 : `.btn-dark:disabled,.btn-ghost:disabled,.btn-prim:disabled,.linkbtn:disabled,.iconbtn:disabled{opacity:.45;transform:none;box-shadow:none;cursor:not-allowed}` — et l.4601 `.btn-ghost:hover:not(:disabled){box-shadow:var(--sh-2)}`. La feuille est UN seul littéral (`export const css` l.40 → l.7055), donc la règle de la l.4604 est postérieure aux `:hover` des l.73 et l.943 et l'emporte à spécificité égale : un ghost désactivé est à 45 % d'opacité, ne se soulève plus au survol, et porte le curseur d'interdit. L'ŒIL voit désormais que le bouton est fermé — la moitié BOUTON de la ligne (4) est jouable telle quelle par le prochain mesureur."
+    }
+  ],
+  "nicht_ein_fehler": [
+    {
+      "was": "`tauschUmsetzen({ umgesetztVon: drole })` (SonstigeAntraegeBereich.jsx l.90) passe un RÔLE là où le n°159 dit qu'un rôle n'est jamais un auteur — et il part droit dans `spure({akteur: umgesetztVon})`.",
+      "verdikt": "VÉRIFIÉ, PAS UN DÉFAUT — la garde de la maison l'attrape à l'arrivée.",
+      "warum": "`logEreignis` (lib/verlauf.js l.120-122) écrit `akteur: akteurPerson(akteur) || AKTEUR.name || \"System\"` et range le mot de rôle dans sa vraie colonne `rolle`. La ligne de Verlauf porte donc la PERSONNE de la session, le rôle à côté. Sur la carte de l'Antrag, `rolleLabel(a.umgesetztVon)` affiche « ✓ Im Plan getauscht — Teamleiter » : c'est la FONCTION, annoncée comme telle, pas une personne inventée. Consigné pour que personne ne rechasse ce lièvre."
+    }
+  ],
+  "fichiers": [
+    "src/legacy/App.jsx",
+    "src/__tests__/agenten-konf2-S38-die-prokura-des-tauschs.test.js",
+    "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/S38.fix.json",
+    "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/S38.fix.passe-1-22h11.json"
+  ],
+  "tests": {
+    "kommando": "npx vitest run src/__tests__/agenten-konf2-S38-die-prokura-des-tauschs.test.js --no-file-parallelism",
+    "ergebnis": "1 fichier · 25 tests · tous verts (15 de la passe 1 + 10 neufs)",
+    "nachbarn": "agenten-finition-tausch-tor-34 · agenten-szenario-s38-die-matrix-der-stellvertretung · src/modules/antraege/__tests__ · src/modules/bestaetigung/__tests__ → 72 fichiers / 902 tests verts ; puis n158-kein-akt-ohne-spur · n191-ein-toter-knopf-sagt-nichts · agenten-spur-stille-schreibungen · architektur.befehle → 4 fichiers / 56 tests verts",
+    "eslint": "npx eslint src/legacy/App.jsx src/__tests__/agenten-konf2-S38-die-prokura-des-tauschs.test.js — aucun avertissement (seule la note Babel « max of 500KB » sur App.jsx)",
+    "gruen": true
+  },
+  "i18n_manquant": [],
+  "css_manquant": [],
+  "was_der_naechste_messer_lesen_muss": [
+    "LE MOT DE PASSE D'UN TÉMOIN NE DEMANDE NI BOÎTE AUX LETTRES NI INVITATION NEUVE. Administrator → VERWALTUNG → Stammdaten → tableau des Mitarbeiter → colonne « Konto » → bouton « Reset ». Le nom de la ligne est dans `input.inp.cell`.value, PAS dans le texte de la page : une recherche de texte ancrée sur lui ne trouvera jamais rien — c'est ce qui a coûté le 2e tour. Le serveur pose `email_confirm:true` avec le mot de passe : le compte est utilisable dans la seconde, même « ⏳ Eingel. ».",
+    "LE DÉFAUT RÉPARÉ CE TOUR A UNE SURFACE D'ÉCRAN À LUI, ET C'EST LA PLUS SIMPLE DE TOUTES : sous un Teamleiter SANS le domaine `bestaetigung`, cliquer « 🔄 Tausch jetzt im Plan eintragen » sur un Antrag genehmigt, lire le refus — puis RETOURNER AU WOCHENPLAN et regarder la case. Elle doit porter l'ANCIEN nom. Si elle porte le repreneur, la réparation n'a pas pris. Après l'octroi du domaine, le même clic doit écrire les deux : la case ET la ligne de Bestätigung.",
+    "Les quatre lignes de la passe 1 restent à confirmer, et elles se lisent APRÈS un tausch réellement appliqué : Verlauf (`akteur` = qui a cliqué, `ref.name` = le salarié repreneur) et VERWALTUNG → Personalakte du repreneur, onglet Bestätigungen, colonne « wer hat bestätigt » — elle doit dire STELLVERTRETEND et NOMMER le profil qui a cliqué.",
+    "Le toast de refus du Wochenplan NOMME sa cause à droite du tiret, et il y a au moins quatre causes possibles (nom inconnu, document Pflicht manquant, congé approuvé, Gruppenschulung). Le copier ENTIER dans `gelesen` — le 2e tour l'a fait, et a corrigé du même coup un diagnostic du correcteur."
+  ]
+}

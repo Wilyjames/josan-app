@@ -1,0 +1,11 @@
+{
+  "familie": "tor-planungRepository-planKonfliktWahlSetzen",
+  "schirm": "plan",
+  "braucht": ["wahl"],
+  "toren": ["planungRepository.planKonfliktWahlSetzen"],
+  "schritte": [
+    { "warte": "plan-konflikte-tuer" },
+    { "klick": "plan-konflikt-0-nimm-${eingabe.wahl}" }
+  ],
+  "anmerkung": "src/modules/einsatzsteuerung/components/PlanKonflikte.jsx:146,161-176 : chaque conflit `k.pfad` porte deux boutons data-anker=`plan-konflikt-${i}-nimm-meins` (ligne 161) et `plan-konflikt-${i}-nimm-server` (ligne ~172) ; `i` est l'index du conflit dans la liste (on suppose un seul conflit ouvert à la fois, i=0). App.jsx:11825 (data-anker=\"plan-konflikte-tuer\") héberge le panneau. MISE À JOUR (CET, K9 24b210fd1) : ${eingabe.wahl} s'interpole DANS l'ancre — eingabe.wahl vaut exactement « meins » ou « server » (exemple du dossier : wahl=\"meins\"), identique au suffixe de l'ancre : plan-konflikt-0-nimm-${eingabe.wahl} résout donc le BON bouton selon la variante, ce qu'un seul gabarit fixe ne pouvait pas faire avant l'interpolation. NOTE OUTIL : _outils/ancres.mjs signale « ancre introuvable » pour « plan-konflikt-0-nimm-${eingabe.wahl} » — ce script ne résout pas le gabarit ${eingabe.x} (ajouté par K9 après son écriture) ; vérifié à la main que wertAufloesen('plan-konflikt-0-nimm-${eingabe.wahl}', {wahl:'meins'|'server'}) rend bien 'plan-konflikt-0-nimm-meins'/'-server', les deux ancres littérales citées ci-dessus. Le juge pruefen.mjs (qui résout l'interpolation) ne signale aucune faute pour cette porte. DOUTE : `grund` passé à la porte (PlanKonflikte.jsx:164,174 : onClick={()=>waehlen(k.pfad,\"meins\",\"meine Eingabe behalten\")}) est un texte FIXE côté UI, jamais lu de eingabe — le grund réellement écrit par ce clic (« meine Eingabe behalten » / l'équivalent côté serveur) peut différer du grund narratif du dossier (ex. « ma saisie … reste ») ; braucht ne porte pas grund (aucun pas ne le lit)."
+}

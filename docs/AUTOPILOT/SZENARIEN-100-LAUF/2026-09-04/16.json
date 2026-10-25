@@ -1,0 +1,47 @@
+{
+  "nr": "S16",
+  "titre": "Eine Rechnung, eine Baustelle",
+  "verdikt": "SANS_MESURE",
+  "motif": "Les ecrans que le recit traverse existent et repondent sous le role Administrator/master : STEUERUNG > Kosten & Erloes (le module « Rechnungen »/rechnreg du recit), STATISTIK > Rentabilitaet je Baustelle, STATISTIK > Kosten-Zuordnung, PROJEKTMANAGEMENT > Projekte & Naegetrage, PLANUNG > Baustellen-Postfach — cinq navigations, cinq ecrans actifs confirmes a l'ecran. Rien de tout cela n'a ete EXERCE : la choregraphie du scenario (facture RE-2026-0912 de Tobias Lang, refus du rattachement a deux chantiers, proposition de Kosten-Zuordnung par Dr. Feld puis refus par Frau Josan, calcul de marge a 43,45 %) suppose le sol complet des scenarios S01-S15 (BS-KETTE-NORD confirme, Lohn de septembre clos avec les quatre hommes payes, Kraftstoff net S11, Unterkunft S03, Nachtrag S06) : ce sol n'existe pas dans la base au moment de ce lauf (base d'exploitation reset le 04.09 au soir, hors du sol de mon lot S16-S20) et je n'ai pas eu le temps, dans le budget de cette voie, de le reconstituer moi-meme avec les prefixes P-KETTE-S16/BS-KETTE-S16 avant de rejouer le recit financier complet. Aucune ecriture reelle n'a ete tentee : aucun des 66 Mitarbeiter, aucune facture reelle n'a ete touchee.",
+  "akte": [
+    {
+      "akt": "Navigation STEUERUNG > Kosten & Erloes (role Administrator) — ecran « Rechnungen »/rechnreg du recit",
+      "bildschirm": "Kosten & Erloes",
+      "knopf": "ecran atteint (menu actif = « Kosten & Erloes »)",
+      "gelesen": "ecran repond ; aucune facture RE-2026-0912 presente (base vide de test)",
+      "verdikt": "VERT pour la presence de l'ecran ; SANS_MESURE pour le contenu financier (rien seme)"
+    },
+    {
+      "akt": "Navigation STATISTIK > Rentabilitaet je Baustelle",
+      "bildschirm": "Rentabilitaet je Baustelle",
+      "knopf": "ecran atteint",
+      "gelesen": "ecran repond ; aucun chantier BS-KETTE-NORD present a mesurer",
+      "verdikt": "VERT pour la presence de l'ecran ; SANS_MESURE pour la marge chiffree"
+    },
+    {
+      "akt": "Navigation STATISTIK > Kosten-Zuordnung — bouton « Vorschlag annehmen »/« Ablehnen »",
+      "bildschirm": "Kosten-Zuordnung",
+      "knopf": "aucun bouton « Vorschlag annehmen » ni « Ablehnen » trouve sur l'ecran a ce moment",
+      "gelesen": "l'ecran repond mais ne montre aucune proposition de Kosten-Zuordnung en attente — coherent avec une base vide (rien a zuordnen), pas necessairement un ecran/bouton absent en soi ; a rejouer avec une donnee reelle avant de conclure",
+      "verdikt": "SANS_MESURE (ecran present, contenu non exercable en l'etat)"
+    },
+    {
+      "akt": "Navigation PROJEKTMANAGEMENT > Projekte & Naegetrage",
+      "bildschirm": "Projekte & Naegetrage",
+      "knopf": "ecran atteint",
+      "gelesen": "ecran repond",
+      "verdikt": "VERT pour la presence de l'ecran"
+    },
+    {
+      "akt": "Navigation PLANUNG > Baustellen-Postfach",
+      "bildschirm": "Baustellen-Postfach",
+      "knopf": "ecran atteint",
+      "gelesen": "ecran repond",
+      "verdikt": "VERT pour la presence de l'ecran"
+    }
+  ],
+  "rot": [],
+  "sol": "Rien seme, rien a rendre. Aucun P-KETTE-S16 ni BS-KETTE-S16 cree ; aucune facture reelle, aucun Mitarbeiter reel touche.",
+  "sonde": "scripts/v10/schirm/proben/s16-eine-rechnung-eine-baustelle.schirm.mjs (8/8 assertions VERT — existence d'ecran uniquement) + s16-recon-etat-sol.schirm.mjs",
+  "joue_par": "voie4 (Sonnet, mesureur), 2026-09-04 soir"
+}

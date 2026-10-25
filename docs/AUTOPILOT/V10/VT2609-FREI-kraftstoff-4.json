@@ -1,0 +1,66 @@
+{
+  "joue_le": "2026-09-11T01:28:36.003Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-kraftstoff",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-kraftstoff",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-04T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-kraftstoff",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-04|kraftstoff|4 · Offline sans km : refus (nr 31) : PASS"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_planung_kraftstoff": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 22
+        },
+        "geste:2026-10-04|kraftstoff|4:bascule": {
+          "bascule": true,
+          "actifApres": "⛽ Leitstand (Anfragen & Belege)"
+        },
+        "geste:2026-10-04|kraftstoff|4:diag": {
+          "total_nom": 3,
+          "memeBs": [
+            "M03 Camille Perrin ABGELEHNT 06:00 🛠 Schicht: VT2609-B01 Frankfurt · Donnerstag 24/09/26 · 06:00-18:00 ● Bahnhofstraße 1, 60329 Frankfurt ◉ Bahnhofstraße 1, 60329 Frankfurt ↩ … und zurück 🚐 Bus · F-VT 2601 · Transporter Frankfurt ≈ 0 km VORSCHLAG 0,00 € FREIGEGEBEN — ✕ Ablehnungsgrund: offline san",
+            "M03 Camille Perrin ABGESCHLOSSEN 26.09.2026 06:00 🛠 Schicht: VT2609-B01 Frankfurt · Donnerstag 24/09/26 · 06:00-18:00 ● Bahnhofstraße 1, 60329 Frankfurt ◉ Bahnhofstraße 1, 60329 Frankfurt ↩ … und zurück 🚐 Bus · F-VT 2601 · Transporter Frankfurt ≈ 0 km VORSCHLAG 0,00 € FREIGEGEBEN 300,00 € 📝 Freig",
+            "M03 Camille Perrin ABGESCHLOSSEN 24.09.2026 06:00 🛠 Schicht: VT2609-B01 Frankfurt · Donnerstag 24/09/26 · 06:00-18:00 ● Bahnhofstraße 1, 60329 Frankfurt ◉ Bahnhofstraße 1, 60329 Frankfurt ↩ … und zurück 🚐 Bus · F-VT 2601 · Transporter Frankfurt ≈ 0 km VORSCHLAG 0,00 € FREIGEGEBEN 300,00 € 📝 Freig"
+          ],
+          "avecAbl": [
+            "M03 Camille Perrin ABGELEHNT 06:00 🛠 Schicht: VT2609-B01 Frankfurt · Donnerstag 24/09/26 · 06:00-18:00 ● Bahnhofstraße 1, 60329 Frankfurt ◉ Bahnhofstraße 1, 60329 Frankfurt ↩ … und zurück 🚐 Bus · F-VT 2601 · Transporter Frankfurt ≈ 0 km VORSCHLAG 0,00 € FREIGEGEBEN — ✕ Ablehnungsgrund: offline san"
+          ]
+        },
+        "geste:2026-10-04|kraftstoff|4": {
+          "statut": "PASS",
+          "lu": {
+            "diag": {
+              "total_nom": 3,
+              "memeBs": [
+                "M03 Camille Perrin ABGELEHNT 06:00 🛠 Schicht: VT2609-B01 Frankfurt · Donnerstag 24/09/26 · 06:00-18:00 ● Bahnhofstraße 1, 60329 Frankfurt ◉ Bahnhofstraße 1, 60329 Frankfurt ↩ … und zurück 🚐 Bus · F-VT 2601 · Transporter Frankfurt ≈ 0 km VORSCHLAG 0,00 € FREIGEGEBEN — ✕ Ablehnungsgrund: offline san",
+                "M03 Camille Perrin ABGESCHLOSSEN 26.09.2026 06:00 🛠 Schicht: VT2609-B01 Frankfurt · Donnerstag 24/09/26 · 06:00-18:00 ● Bahnhofstraße 1, 60329 Frankfurt ◉ Bahnhofstraße 1, 60329 Frankfurt ↩ … und zurück 🚐 Bus · F-VT 2601 · Transporter Frankfurt ≈ 0 km VORSCHLAG 0,00 € FREIGEGEBEN 300,00 € 📝 Freig",
+                "M03 Camille Perrin ABGESCHLOSSEN 24.09.2026 06:00 🛠 Schicht: VT2609-B01 Frankfurt · Donnerstag 24/09/26 · 06:00-18:00 ● Bahnhofstraße 1, 60329 Frankfurt ◉ Bahnhofstraße 1, 60329 Frankfurt ↩ … und zurück 🚐 Bus · F-VT 2601 · Transporter Frankfurt ≈ 0 km VORSCHLAG 0,00 € FREIGEGEBEN 300,00 € 📝 Freig"
+              ],
+              "avecAbl": [
+                "M03 Camille Perrin ABGELEHNT 06:00 🛠 Schicht: VT2609-B01 Frankfurt · Donnerstag 24/09/26 · 06:00-18:00 ● Bahnhofstraße 1, 60329 Frankfurt ◉ Bahnhofstraße 1, 60329 Frankfurt ↩ … und zurück 🚐 Bus · F-VT 2601 · Transporter Frankfurt ≈ 0 km VORSCHLAG 0,00 € FREIGEGEBEN — ✕ Ablehnungsgrund: offline san"
+              ]
+            },
+            "carte31": "M03 Camille Perrin ABGELEHNT 06:00 🛠 Schicht: VT2609-B01 Frankfurt · Donnerstag 24/09/26 · 06:00-18:00 ● Bahnhofstraße 1, 60329 Frankfurt ◉ Bahnhofstraße 1, 60329 Frankfurt ↩ … und zurück 🚐 Bus · F-VT 2601 · Transporter Frankfurt ≈ 0 km VORSCHLAG 0,00 € FREIGEGEBEN — ✕ Ablehnungsgrund: offline san",
+            "ok": true
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

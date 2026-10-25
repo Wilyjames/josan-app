@@ -1,0 +1,91 @@
+{
+  "joue_le": "2026-09-11T01:31:44.234Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-gf",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-chefin",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-24T09:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-gf",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Geschäftsführung connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|gf|2 · Morgen-Digest ; 20 Ziele posés (Alle LN des Abschnitts 1 vollständig,  : PASS"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_gesch_ftsf_hrung_zahlen_cockpit": {
+          "wo": "gruppe",
+          "imGruppe": 2,
+          "imMenu": 60
+        },
+        "navi_wahl_koordination_ziele": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 60
+        },
+        "geste:2026-09-24|gf|2": {
+          "statut": "PASS",
+          "lu": {
+            "digest_lu": true,
+            "digest_extrait": "MORGEN-DIGEST (3) Guten Morgen · Donnerstag, 24. September ✅ Heute zuerst: 58 Baustelle(n) ohne LN 📄 2 Dokument(e) laufen ab oder sind abgelaufen Öffnen ✅ 58 Baustelle(n) ohne LN Öffnen 🧾 2 Baustelle(n) ohne erfassten Erlös (Rechnung fehlt) Öffnen 📊 DASHBOA",
+            "ziele_poses": 6,
+            "ziele_nommes_sur_20": 6,
+            "detail": [
+              {
+                "titel": "Alle LN des Abschnitts 1 vollständig",
+                "ok": true,
+                "sauve": true,
+                "relu": true,
+                "refermee": true
+              },
+              {
+                "titel": "Keine kritische Schicht unbestätigt",
+                "ok": true,
+                "sauve": true,
+                "relu": true,
+                "refermee": true
+              },
+              {
+                "titel": "Keine Lohnfreigabe durch Dokumente blockiert",
+                "ok": true,
+                "sauve": true,
+                "relu": true,
+                "refermee": true
+              },
+              {
+                "titel": "Tankbelege über 3 Tage klären",
+                "ok": true,
+                "sauve": true,
+                "relu": true,
+                "refermee": true
+              },
+              {
+                "titel": "Material-Rückgaben klären",
+                "ok": true,
+                "sauve": true,
+                "relu": true,
+                "refermee": true
+              },
+              {
+                "titel": "B04 Defizitmaßnahme einleiten",
+                "ok": true,
+                "sauve": true,
+                "relu": true,
+                "refermee": true
+              }
+            ]
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

@@ -1,0 +1,268 @@
+{
+  "joue_le": "2026-09-11T09:05:40.890Z",
+  "rapport": "VT2609-RZ-lohn.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lohn --filtre rz-lohn-buero",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-lohn-buero",
+      "origine": "VT2609 · famille lohn-buero (Drehbuch, profil lohn) — Bloc 15 : Bürotag saisi puis contrôlé (BueroTab.jsx)",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Lohn (automatisch) atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "onglet « Büro » cliqué sur l'écran Lohn (automatisch)"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|lohn|0 · Bürotag M05 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15) : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|lohn|1 · Bürotag M10 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15) : PASS"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_verwaltung_lohn_automatisch_": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 19
+        },
+        "champ_mitarbeiter_2026-09-24|lohn|0": {
+          "ok": true,
+          "texte": "M05 Lukas Brandt"
+        },
+        "champ_datum_2026-09-24|lohn|0": {
+          "ok": true
+        },
+        "avant_clic_2026-09-24|lohn|0": {
+          "ok": true,
+          "maId": "m05",
+          "datum": "2026-09-24",
+          "texteInputs": [
+            "08:00",
+            "12:00",
+            "",
+            "VT2609"
+          ]
+        },
+        "clic_erfassen_2026-09-24|lohn|0": {
+          "ok": true
+        },
+        "toasts_erfassen_2026-09-24|lohn|0": [],
+        "apres_saisie_2026-09-24|lohn|0": {
+          "section": true,
+          "table": true,
+          "lignes": [
+            {
+              "tds": [
+                "2026-09-24",
+                "M05 Lukas Brandt",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "Validieren",
+                "✎ Korrigieren×"
+              ],
+              "valide": false,
+              "chipTexte": null,
+              "aBoutonValider": true
+            }
+          ]
+        },
+        "clic_validieren_2026-09-24|lohn|0": {
+          "ok": true
+        },
+        "apres_controle_2026-09-24|lohn|0": {
+          "section": true,
+          "table": true,
+          "lignes": [
+            {
+              "tds": [
+                "2026-09-24",
+                "M05 Lukas Brandt",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren×"
+              ],
+              "valide": true,
+              "chipTexte": "✓ LOHNBÜRO",
+              "aBoutonValider": false
+            }
+          ]
+        },
+        "geste:2026-09-24|lohn|0": {
+          "statut": "PASS",
+          "lu": {
+            "ligne": [
+              "2026-09-24",
+              "M05 Lukas Brandt",
+              "4",
+              "VT2609",
+              "Lohnbüro",
+              "✓ LOHNBÜRO↩ Entscheidung zurücknehmen",
+              "✎ Korrigieren×"
+            ],
+            "controle": "✓ LOHNBÜRO"
+          },
+          "grund": ""
+        },
+        "champ_mitarbeiter_2026-09-24|lohn|1": {
+          "ok": true,
+          "texte": "M10 Tobias Reim"
+        },
+        "champ_datum_2026-09-24|lohn|1": {
+          "ok": true
+        },
+        "avant_clic_2026-09-24|lohn|1": {
+          "ok": true,
+          "maId": "m10",
+          "datum": "2026-09-24",
+          "texteInputs": [
+            "08:00",
+            "12:00",
+            "",
+            "VT2609"
+          ]
+        },
+        "clic_erfassen_2026-09-24|lohn|1": {
+          "ok": true
+        },
+        "toasts_erfassen_2026-09-24|lohn|1": [
+          "Validiert ✓"
+        ],
+        "apres_saisie_2026-09-24|lohn|1": {
+          "section": true,
+          "table": true,
+          "lignes": [
+            {
+              "tds": [
+                "2026-09-24",
+                "M10 Tobias Reim",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "Validieren",
+                "✎ Korrigieren×"
+              ],
+              "valide": false,
+              "chipTexte": null,
+              "aBoutonValider": true
+            }
+          ]
+        },
+        "clic_validieren_2026-09-24|lohn|1": {
+          "ok": true
+        },
+        "apres_controle_2026-09-24|lohn|1": {
+          "section": true,
+          "table": true,
+          "lignes": [
+            {
+              "tds": [
+                "2026-09-24",
+                "M10 Tobias Reim",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren×"
+              ],
+              "valide": true,
+              "chipTexte": "✓ LOHNBÜRO",
+              "aBoutonValider": false
+            }
+          ]
+        },
+        "geste:2026-09-24|lohn|1": {
+          "statut": "PASS",
+          "lu": {
+            "ligne": [
+              "2026-09-24",
+              "M10 Tobias Reim",
+              "4",
+              "VT2609",
+              "Lohnbüro",
+              "✓ LOHNBÜRO↩ Entscheidung zurücknehmen",
+              "✎ Korrigieren×"
+            ],
+            "controle": "✓ LOHNBÜRO"
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lohn",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 2.1,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · JOSAN"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-11T10:05:43.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lohn\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

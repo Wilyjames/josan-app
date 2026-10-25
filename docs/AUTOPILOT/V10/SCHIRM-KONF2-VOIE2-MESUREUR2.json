@@ -1,0 +1,587 @@
+{
+  "joue_le": "2026-09-05T21:14:00.377Z",
+  "rapport": "SCHIRM-KONF2-VOIE2-MESUREUR2.json",
+  "aufruf": "--serveur --url http://localhost:4195 --profil C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie2 --filtre s21-supplement4-konf2",
+  "base": "http://localhost:4195",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "s21-supplement4-konf2-voie2",
+      "origine": "complement 4 KONF2 voie2 — lecture seule de la colonne Sprache (S21 L4) sur Elena Popa deja seme ; instrument corrige la nuit du 05.09",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "SUPP4 : session connectee"
+        },
+        {
+          "ok": true,
+          "phrase": "SUPP4 : role Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "SUPP4 : VERWALTUNG > Stammdaten atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "SUPP4 : la ligne d'Elena Popa est LUE dans la table MITARBEITER (nom cherche dans les champs de saisie, pas dans le texte)"
+        },
+        {
+          "ok": true,
+          "phrase": "SUPP4 : colonne « Sprache » identifiee par le selecteur des six langues (colonne 5) ; rang de l'en-tete dans SA table : 5"
+        },
+        {
+          "ok": true,
+          "phrase": "SUPP4 : la cellule porte bien son data-lbl « Sprache / Language » (troisieme repere, celui de la forme carte sous 620 px)"
+        },
+        {
+          "ok": true,
+          "phrase": "SUPP4 : langue d'Elena Popa lue « ro » dans SA ligne (lu: « ro », table « tbl tbl-karten », extrait: \"Datum wählen📅DEFRENTRPLROEinladen×\")"
+        }
+      ],
+      "mesures": {
+        "supp4_s21_instantane_stammdaten": {
+          "nom": "Elena Popa",
+          "entetesGlobales": [
+            "Bereich",
+            "Rollen",
+            "",
+            "Name",
+            "Startpunkt",
+            "Telefon",
+            "Geburtstag",
+            "E-Mail",
+            "Sprache / Language",
+            "Urlaub/J.",
+            "Konto",
+            "",
+            "100SI",
+            "150SA",
+            "175SA W",
+            "200ARB",
+            "225ARB W",
+            "250BE",
+            "275MO LF",
+            "300SAS",
+            "325BÜP",
+            "350HBÜP",
+            "375HIB",
+            "400ATWS B",
+            "425WS HFE",
+            "Geringfügig36 h (SAKRA)",
+            "Geringfügig40 h",
+            "Teilzeit80 h",
+            "Teilzeit80 h · ohne Zuschläge",
+            "Teilzeit100 h",
+            "Teilzeit100 h · ohne Zuschläge",
+            "Werkstudent80 h",
+            "Vollzeit168 h",
+            "Mitarbeiter",
+            "Vertrag",
+            "StKl.",
+            "Std.",
+            "100SI",
+            "150SA",
+            "175SA W",
+            "200ARB",
+            "225ARB W",
+            "250BE",
+            "275MO LF",
+            "300SAS",
+            "325BÜP",
+            "350HBÜP",
+            "375HIB",
+            "400ATWS B",
+            "425WS HFE",
+            "Mitarbeiter",
+            "Std.",
+            "Funktionen",
+            "Zusätze",
+            ""
+          ],
+          "boutonsTotal": 634,
+          "indexBoutonAjout": 499,
+          "tables": [
+            {
+              "idx": 0,
+              "classe": "tbl",
+              "entetes": [
+                "Bereich",
+                "Rollen",
+                ""
+              ],
+              "nLignes": 22,
+              "ligneParInput": null,
+              "ligneParTexte": null
+            },
+            {
+              "idx": 1,
+              "classe": "tbl tbl-karten",
+              "entetes": [
+                "Name",
+                "Startpunkt",
+                "Telefon",
+                "Geburtstag",
+                "E-Mail",
+                "Sprache / Language",
+                "Urlaub/J.",
+                "Konto",
+                ""
+              ],
+              "nLignes": 130,
+              "ligneParInput": {
+                "extrait": "Datum wählen📅DEFRENTRPLROEinladen×",
+                "cellules": [
+                  {
+                    "i": 0,
+                    "lbl": "Name",
+                    "texte": "",
+                    "inputs": [
+                      "Elena Popa"
+                    ],
+                    "selects": []
+                  },
+                  {
+                    "i": 1,
+                    "lbl": "Startpunkt",
+                    "texte": "",
+                    "inputs": [
+                      ""
+                    ],
+                    "selects": []
+                  },
+                  {
+                    "i": 2,
+                    "lbl": "Telefon",
+                    "texte": "",
+                    "inputs": [
+                      ""
+                    ],
+                    "selects": []
+                  },
+                  {
+                    "i": 3,
+                    "lbl": "Geburtstag",
+                    "texte": "Datum wählen📅",
+                    "inputs": [
+                      ""
+                    ],
+                    "selects": []
+                  },
+                  {
+                    "i": 4,
+                    "lbl": "E-Mail",
+                    "texte": "",
+                    "inputs": [
+                      ""
+                    ],
+                    "selects": []
+                  },
+                  {
+                    "i": 5,
+                    "lbl": "Sprache / Language",
+                    "texte": "DEFRENTRPLRO",
+                    "inputs": [],
+                    "selects": [
+                      {
+                        "valeur": "ro",
+                        "optionsValeurs": [
+                          "de",
+                          "fr",
+                          "en",
+                          "tr",
+                          "pl",
+                          "ro"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "i": 6,
+                    "lbl": "Urlaub/J.",
+                    "texte": "",
+                    "inputs": [
+                      ""
+                    ],
+                    "selects": []
+                  },
+                  {
+                    "i": 7,
+                    "lbl": "Konto",
+                    "texte": "Einladen",
+                    "inputs": [],
+                    "selects": []
+                  },
+                  {
+                    "i": 8,
+                    "lbl": "",
+                    "texte": "×",
+                    "inputs": [],
+                    "selects": []
+                  }
+                ]
+              },
+              "ligneParTexte": null
+            },
+            {
+              "idx": 2,
+              "classe": "tbl loehne",
+              "entetes": [
+                "100SI",
+                "150SA",
+                "175SA W",
+                "200ARB",
+                "225ARB W",
+                "250BE",
+                "275MO LF",
+                "300SAS",
+                "325BÜP",
+                "350HBÜP",
+                "375HIB",
+                "400ATWS B",
+                "425WS HFE"
+              ],
+              "nLignes": 2,
+              "ligneParInput": null,
+              "ligneParTexte": null
+            },
+            {
+              "idx": 3,
+              "classe": "tbl loehne",
+              "entetes": [
+                "Geringfügig36 h (SAKRA)",
+                "Geringfügig40 h",
+                "Teilzeit80 h",
+                "Teilzeit80 h · ohne Zuschläge",
+                "Teilzeit100 h",
+                "Teilzeit100 h · ohne Zuschläge",
+                "Werkstudent80 h",
+                "Vollzeit168 h"
+              ],
+              "nLignes": 1,
+              "ligneParInput": null,
+              "ligneParTexte": null
+            },
+            {
+              "idx": 4,
+              "classe": "tbl loehne",
+              "entetes": [
+                "Mitarbeiter",
+                "Vertrag",
+                "StKl.",
+                "Std.",
+                "100SI",
+                "150SA",
+                "175SA W",
+                "200ARB",
+                "225ARB W",
+                "250BE",
+                "275MO LF",
+                "300SAS",
+                "325BÜP",
+                "350HBÜP",
+                "375HIB",
+                "400ATWS B",
+                "425WS HFE"
+              ],
+              "nLignes": 130,
+              "ligneParInput": null,
+              "ligneParTexte": {
+                "extrait": "Elena Popa± Zusätze— kein Vertrag —Geringfügig 36 h (SAKRA)Geringfügig 40 hTeilzeit 80 hTeilzeit 80 h · ohne ZuschlägeTeilzeit 100 hTeilzeit 100 h · ohne ZuschlägeWerkstudent 80 hVollzeit 168 h → 168 ",
+                "cellules": [
+                  {
+                    "i": 0,
+                    "lbl": "",
+                    "texte": "Elena Popa± Zusätze",
+                    "inputs": [],
+                    "selects": []
+                  },
+                  {
+                    "i": 1,
+                    "lbl": "",
+                    "texte": "— kein Vertrag —Geringfügig 36 h (SAKRA)Geringfügig 40 hTeil",
+                    "inputs": [],
+                    "selects": [
+                      {
+                        "valeur": "",
+                        "optionsValeurs": [
+                          "",
+                          "geringfuegig_36",
+                          "geringfuegig_40",
+                          "teilzeit_80",
+                          "teilzeit_80_oz",
+                          "teilzeit_100",
+                          "teilzeit_100_oz",
+                          "werkstudent_80",
+                          "vollzeit_168"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "i": 2,
+                    "lbl": "",
+                    "texte": "—1 — ledig / geschieden / verwitwet2 — alleinerziehend (Entl",
+                    "inputs": [],
+                    "selects": [
+                      {
+                        "valeur": "",
+                        "optionsValeurs": [
+                          "",
+                          "1",
+                          "2",
+                          "3",
+                          "4",
+                          "5",
+                          "6"
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "i": 3,
+                    "lbl": "",
+                    "texte": "",
+                    "inputs": [
+                      ""
+                    ],
+                    "selects": []
+                  },
+                  {
+                    "i": 4,
+                    "lbl": "",
+                    "texte": "",
+                    "inputs": [
+                      ""
+                    ],
+                    "selects": []
+                  },
+                  {
+                    "i": 5,
+                    "lbl": "",
+                    "texte": "",
+                    "inputs": [
+                      ""
+                    ],
+                    "selects": []
+                  },
+                  {
+                    "i": 6,
+                    "lbl": "",
+                    "texte": "",
+                    "inputs": [
+                      ""
+                    ],
+                    "selects": []
+                  },
+                  {
+                    "i": 7,
+                    "lbl": "",
+                    "texte": "",
+                    "inputs": [
+                      ""
+                    ],
+                    "selects": []
+                  },
+                  {
+                    "i": 8,
+                    "lbl": "",
+                    "texte": "",
+                    "inputs": [
+                      ""
+                    ],
+                    "selects": []
+                  },
+                  {
+                    "i": 9,
+                    "lbl": "",
+                    "texte": "",
+                    "inputs": [
+                      ""
+                    ],
+                    "selects": []
+                  },
+                  {
+                    "i": 10,
+                    "lbl": "",
+                    "texte": "",
+                    "inputs": [
+                      ""
+                    ],
+                    "selects": []
+                  },
+                  {
+                    "i": 11,
+                    "lbl": "",
+                    "texte": "",
+                    "inputs": [
+                      ""
+                    ],
+                    "selects": []
+                  },
+                  {
+                    "i": 12,
+                    "lbl": "",
+                    "texte": "",
+                    "inputs": [
+                      ""
+                    ],
+                    "selects": []
+                  },
+                  {
+                    "i": 13,
+                    "lbl": "",
+                    "texte": "",
+                    "inputs": [
+                      ""
+                    ],
+                    "selects": []
+                  },
+                  {
+                    "i": 14,
+                    "lbl": "",
+                    "texte": "",
+                    "inputs": [
+                      ""
+                    ],
+                    "selects": []
+                  },
+                  {
+                    "i": 15,
+                    "lbl": "",
+                    "texte": "",
+                    "inputs": [
+                      ""
+                    ],
+                    "selects": []
+                  },
+                  {
+                    "i": 16,
+                    "lbl": "",
+                    "texte": "",
+                    "inputs": [
+                      ""
+                    ],
+                    "selects": []
+                  }
+                ]
+              }
+            },
+            {
+              "idx": 5,
+              "classe": "tbl loehne",
+              "entetes": [
+                "Mitarbeiter",
+                "Std.",
+                "Funktionen",
+                "Zusätze",
+                ""
+              ],
+              "nLignes": 2,
+              "ligneParInput": null,
+              "ligneParTexte": null
+            }
+          ]
+        },
+        "supp4_s21_lecture_juste": {
+          "lisible": true,
+          "valeur": "ro",
+          "nom": "Elena Popa",
+          "colIdx": 5,
+          "parEntete": 5,
+          "parOptions": 5,
+          "tableClasse": "tbl tbl-karten",
+          "entete": "Sprache / Language",
+          "lblConcorde": true,
+          "lbl": "Sprache / Language",
+          "extrait": "Datum wählen📅DEFRENTRPLROEinladen×",
+          "motif": ""
+        },
+        "supp4_s21_lecture_ancienne_piece_a_conviction": {
+          "lisible": false,
+          "colIdx": 8,
+          "tableClasse": "tbl loehne",
+          "valeur": null,
+          "extrait": "Elena Popa± Zusätze— kein Vertrag —Geringfügig 36 h (SAKRA)Geringfügig 40 hTeilzeit 80 hTeilzeit 80 h · ohne ZuschlägeTeilzeit 100 hTeilzeit 100 h · ohne ZuschlägeWerkstudent 80 hVollzeit 168 h → 168 ",
+          "motif": "la cellule visee ne porte pas de selecteur — colonne manquee",
+          "nom": "Elena Popa"
+        },
+        "supp4_s21_les_deux_tables": {
+          "juste": "tbl tbl-karten",
+          "ancienne": "tbl loehne",
+          "memeTable": false,
+          "entetesGlobales_nombre": 55,
+          "rang_sprache_page_entiere": 8,
+          "rang_sprache_dans_sa_table": 5
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "VERT",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie2",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 0.1,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": false,
+    "cle": null,
+    "echeance": null,
+    "perime": false,
+    "relevable": false,
+    "motif": "aucune cle sb-<ref>-auth-token portant un access_token non vide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": true,
+    "code": "ja",
+    "grund": "couloir « s100k2-voie2 » sans session copiee, formulaire de connexion tenu, coffre pose : la session naitra DANS cette fenetre, avec sa propre famille de refresh token — le maitre de Wilfrid n'est pas touche (K-1715 §2)",
+    "karte": "carte de couloir « s100k2-voie2 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-05T21:13:40.455Z (session copiee : non)",
+    "versucht": true,
+    "geste": "angemeldet",
+    "ergebnis": {
+      "lebt": true,
+      "zustand": "angemeldet",
+      "grund": "la barre laterale est rendue apres le collage",
+      "sekunden": 28.1
+    }
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

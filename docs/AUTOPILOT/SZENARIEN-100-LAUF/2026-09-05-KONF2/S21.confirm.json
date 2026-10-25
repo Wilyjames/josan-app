@@ -1,0 +1,60 @@
+{
+  "nr": "S21",
+  "titre": "Der neue Mann : von der Stammdaten bis zur ersten Schicht — CONFIRMATION KONF2 (voie2, second passage du soir)",
+  "verdikt": "VERT",
+  "motif": "Deux fix.json existent pour S21 : le fix de base (docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/S21.fix.json, 6 lignes repariert L1-L6) et un fix KONF2 (docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/S21.fix.json) ecrit EN REPONSE au ROUGE que cette meme voie avait rendu au passage precedent de ce soir (S21.confirm.json ~20h57 : L4 non lue de facon fiable, L5/L6 non rejouees faute de sol propre). Le correcteur y est explicite : `src_touche: false` — AUCUN fichier de src/ n'a ete modifie, seul un defaut d'INSTRUMENT etait en cause (mauvaise table lue, en-tetes de plusieurs tables concatenes, mesure L5/L6 coincee dans un bloc idempotent). Rejoue INTEGRALEMENT ce passage, au geste reel, avec les DEUX commandes exactes fournies par le correcteur (`--filtre s21-supplement4-konf2` et `--filtre s21-hommes-lot`) : les SIX lignes repariert sont maintenant VRAIES a l'ecran. L1 et L2 relues en direct ce passage (fraiches). L3 (Medizinisch) reprend une lecture VERTE deja faite CE MEME SOIR par cette voie (8/8 assertions, docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE2-SUPP3.json) — non rejouee une seconde fois car aucun src/ n'a bouge sur ce point (confirme par le correcteur). L4, L5 et L6 sont confirmees par DEUX mesures independantes convergentes : une relecture d'Elena Popa avec l'instrument corrige, ET la creation-lecture-suppression d'un temoin jetable neuf (P-KETTE-S21-NEU-V2-211627) dans le MEME passage — la valeur exacte predite par le correcteur (colonne 5, table « tbl tbl-karten », rang du bouton > 130) est retrouvee au chiffre pres, et la lecture fautive de l'ancien instrument est reproduite cote a cote (colonne 8, table « tbl loehne », valeur null) pour prouver que c'est bien elle qui etait en cause, jamais l'application.",
+  "sonde": "scripts/v10/schirm/proben/s21-hommes-lot-voie5.schirm.mjs (sonde corrigee, rejouee integralement ce passage — docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE2-MESUREUR2B.json) + scripts/v10/schirm/proben/s21-supplement4-konf2-voie2.schirm.mjs (rejouee ce passage, commande exacte fournie par le correcteur — docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE2-MESUREUR2.json) + scripts/v10/schirm/proben/_s21-stammdaten-lesen.mjs (module de lecture neuf, instrument exerce par les deux sondes ci-dessus, jamais joue seul). L3 reprend scripts/v10/schirm/proben/s21-supplement3-konf2-voie2.schirm.mjs, DEJA rejouee ce meme soir par cette voie (non rejouee une seconde fois : aucun fix.json neuf ne la concerne, src_touche:false).",
+  "akte": [
+    {
+      "akt": "Repariert L1 — l'Unterlagenkasten de Dokumente & Scheine ne s'ouvre plus tout seul sur un salarie reel par defaut ; le porteur se choisit par un clic explicite.",
+      "bildschirm": "VERWALTUNG > Dokumente & Scheine (role Verwaltung) — Unterlagenkasten JE MITARBEITER",
+      "knopf": "selecteur/ligne « Elena Popa »",
+      "gelesen": "Apres clic sur « Elena Popa », le Kasten ouvert lit bien « Elena Popa » comme porteur (clic:true, surElena confirme). Mesure fraiche de ce passage (SCHIRM-KONF2-VOIE2-MESUREUR2B.json).",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Repariert L2 — le formulaire de depot de document s'ouvre avec un type VIDE (« — wählen — ») et refuse d'ecrire avant qu'un type reel ne soit choisi.",
+      "bildschirm": "Dokumente & Scheine > Unterlagenkasten d'Elena Popa > ＋ Dokument hinzufügen",
+      "knopf": "select Dokumenttyp",
+      "gelesen": "Catalogue reel lu : [— wählen —, Bahnarzt-Untersuchung, Ausbildungs- & FIT-Zertifikate, Aufenthaltstitel, Arbeitserlaubnis, Prüfungsschein, Psychologische Untersuchung, P-KETTE-S22-WARN60] — ni « Sicherungsposten » ni « Erste-Hilfe » (absence du catalogue de la maison reelle, hors perimetre de cette ligne, deja documentee comme geste global non joue). Type introuvable => depot ABANDONNE, 0/2 documents ecrits : exactement le comportement protecteur promis (jamais enregistrer un formulaire dont le type n'a pas ete pose). Mesure fraiche de ce passage.",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Repariert L3 — meme garde (mitarbeiterId + typId vides par defaut, bouton Speichern ferme tant que les deux manquent) sur l'onglet MEDIZINISCH (Art. 9 DSGVO).",
+      "bildschirm": "VERWALTUNG > Medizin. Unterlagen (role Verwaltung), formulaire ouvert par « ＋ Hochladen »",
+      "knopf": "deux selects (Mitarbeiter, Dokumenttyp) + bouton « Speichern »",
+      "gelesen": "Lecture reprise, faite CE MEME SOIR par cette voie (non rejouee une seconde fois — src/ non touche depuis, confirme par le fix.json KONF2) : selMaValeur=«», selTypValeur=«» (les deux vides), boutonTexte=« Speichern », disabled=true — le bouton est reellement ferme tant que les deux champs manquent.",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Repariert L4 — cause racine nommee et corrigee dans l'INSTRUMENT (pas l'app) : la colonne « Sprache / Language » existe et se relit desormais correctement, avec deux reperes independants (en-tete de SA table + selecteur des six codes de langue) et un refus nomme si les reperes ne concordent pas.",
+      "bildschirm": "VERWALTUNG > Stammdaten, table MITARBEITER",
+      "knopf": "colonne « Sprache / Language » (select 6 codes de langue : de/fr/en/tr/pl/ro)",
+      "gelesen": "DEUX lectures independantes ce passage. (a) Elena Popa (deja semee) : lisible=true, valeur=« ro », colonne 5, table « tbl tbl-karten », data-lbl concordant — cote a cote, la lecture fautive de l'ANCIEN instrument est reproduite sur le meme instantane : colonne 8, table « tbl loehne », valeur=null (preuve que le defaut etait dans l'instrument, jamais dans l'ecran). (b) Temoin neuf P-KETTE-S21-NEU-V2-211627 (cree ce passage, langue posee « ro » a la creation) : lisible=true, valeur=« ro » — preuve que l'app pose ET relit correctement la langue des la creation, pas seulement sur une valeur deja ancienne en base.",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Repariert L5 — SONDE CORRIGEE : la mesure du rang du bouton « + Mitarbeiter » est sortie du bloc idempotent (elle se rejoue meme quand Elena existe deja) et la coupe de recherche passe de 100 a 600 boutons.",
+      "bildschirm": "VERWALTUNG > Stammdaten (chemin de creation)",
+      "knopf": "button.btn-addp « + Mitarbeiter »",
+      "gelesen": "Bouton trouve au rang 499 sur 634 boutons de l'ecran. L'ancienne coupe (100) ne l'aurait PAS vu (ancienneCoupe.suffisante=false) ; la coupe actuelle (600) le trouve (coupeActuelle.suffisante=true) — le faux rouge d'origine est reproduit ET sa reparation confirmee dans la MEME mesure.",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Repariert L6 — SONDE CORRIGEE : le geste de creation se rejoue desormais sur un temoin jetable (cree et rendu dans le meme passage, prefixe garde), mesure la FORME reelle du geste (une ligne, jamais un modal), et une garde `darfEntfernen` protege le retrait destructeur.",
+      "bildschirm": "VERWALTUNG > Stammdaten (chemin de creation)",
+      "knopf": "n/a — ligne « Neuer Mitarbeiter » directement dans la table, pas de modal",
+      "gelesen": "ligneUsineTrouvee=true, modalOuverte=false, boutonSpeichernDansUnModal=false — la creation est bien une LIGNE qui s'enregistre a la frappe. Le temoin cree porte le nom attendu « P-KETTE-S21-NEU-V2-211627 » (table « tbl tbl-karten », 131 lignes). Sol rendu en fin de mesure : tente=true, garde=true (darfEntfernen verifie AVANT le clic destructeur), supprime=true — rien ne reste.",
+      "verdikt": "VERT"
+    }
+  ],
+  "rot": [],
+  "sol": "Aucune troupe neuve semee (Elena Popa/P-A2 preexistaient, semees par une vague anterieure du meme jour, troupe partagee reutilisee par S22+, doctrine de la mission). Un seul objet cree ce passage : le temoin jetable Mitarbeiter « P-KETTE-S21-NEU-V2-211627 » (prefixe P-KETTE respecte), cree, langue « ro » posee et relue, PUIS SUPPRIME dans le meme passage (garde de prefixe verifiee avant le clic ×, mot LÖSCHEN tape) — confirme supprime=true. Rien seme, rien laisse. Compteur « nicht planbar » lu avant (102) et apres (102) ce passage : inchange, coherent (aucun document Pflicht n'a change d'etat).",
+  "hors_lot_pour_information": "Le fix.json KONF2 rappelle qu'un incident du 05.09 reste NON RESOLU, hors de mes six lignes repariert : deux documents fictifs « Bahnarzt-Untersuchung » (Art. 9 DSGVO) deposes par une sonde anterieure sur la Personalakte d'un salarie REEL (Alain Pierre Nguemnang). Le correcteur note explicitement que leur retrait « appartient a Wilfrid » (le correcteur n'ecrit pas dans la base d'exploitation) et que rien dans les confirmations KONF2 ne dit qu'ils ont ete retires. Non verifie ni touche ce passage (aucune des six lignes repariert de mon lot ne le decrit) — signale pour visibilite, pas pour verdict.",
+  "joue_par": "voie2 (Sonnet, mesureur), 2026-09-05 nuit — second passage de confirmation KONF2, avec les commandes de rejeu exactes fournies par le correcteur dans S21.fix.json (KONF2)",
+  "rapports_json": [
+    "docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE2-MESUREUR2.json (s21-supplement4-konf2, ce passage — 7/7 assertions VERT : lecture juste colonne 5/« tbl tbl-karten » vs lecture fautive reproduite colonne 8/« tbl loehne »)",
+    "docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE2-MESUREUR2B.json (s21-hommes-lot-voie5, ce passage — 24/28 assertions ; les 4 NON sont toutes le meme sujet doctrine-connu T1/T3 absents du catalogue reel, aucune ne porte sur L1-L6)",
+    "docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE2-SUPP3.json (L3 Medizinisch, repris de ce meme soir — 8/8 assertions VERT, non rejoue ce passage)"
+  ]
+}

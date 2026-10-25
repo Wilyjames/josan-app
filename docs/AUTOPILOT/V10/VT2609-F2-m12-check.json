@@ -1,0 +1,32 @@
+{
+  "joue_le": "2026-09-11T16:26:13.160Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-m12",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-30T10:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": false,
+          "phrase": "session Mitarbeiter connectée — formulaire de connexion — la session n'est pas vivante"
+        },
+        {
+          "ok": false,
+          "phrase": "check|m12|0 · contrôle de session : BLOCKED — session absente : formulaire de connexion — la session n'est pas vivante"
+        }
+      ],
+      "mesures": {
+        "geste:check|m12|0": {
+          "statut": "BLOCKED",
+          "lu": null,
+          "grund": "session absente : formulaire de connexion — la session n'est pas vivante"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

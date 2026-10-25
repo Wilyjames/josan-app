@@ -1,0 +1,15 @@
+# ROUGE D'ABORD — 23.10.2026, branche sim5/korrektur-o4
+# banc écrit AVANT toute borne
+
+$ npx vitest run src/lib/__tests__/sim5-opt-01-das-journal-liest-nur-die-gezeigte-spanne.test.js --maxWorkers=1
+     × un mois affiche ne fait plus lire que le mois, elargi d'un jour de chaque cote
+     × les bornes demandees sont bien le mois elargi d'un jour, et pas le mois nu
+ Test Files  1 failed (1)
+      Tests  2 failed | 4 passed (6)
+
+# Les quatre vertes dès le rouge sont des MESURES de l'état d'alors, pas des
+# gardes : ① la lecture par préfixe rend bien les 400 jours ; ③ l'ensemble des
+# entrées ; ④ le piège du fuseau (l'entrée du 30.04 à 23 h 30 UTC EST rendue
+# aujourd'hui, précisément parce qu'on lit tout) ; ⑤ le repli.
+# ③ ④ ⑤ sont les clauses d'ÉQUIVALENCE : elles doivent rester vertes après,
+# et ce sont elles qui interdisent de gagner des octets en perdant une entrée.

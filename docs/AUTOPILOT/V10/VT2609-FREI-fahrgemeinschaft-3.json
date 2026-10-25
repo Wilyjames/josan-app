@@ -1,0 +1,146 @@
+{
+  "joue_le": "2026-09-11T01:35:28.862Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-fahrgemeinschaft",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-fahrgemeinschaft",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-25T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-fahrgemeinschaft",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-25|fahrgemeinschaft|0 · Premières Fahrten : Startpunkt = Unterkunft quand un lit est actif ; a : BLOCKED — aucune des 5 Baustelle(s) essayée(s) (VT2609-B01 Frankfurt (3 👷), VT2609-B06 Nürnberg (3 👷), VT2609-B02 Mannheim (2 👷), VT2609-B03 Karlsruhe (2 👷), VT2609-B04 Saarbrücken (2 👷)) ne rend un Vorschlag le 25.09 : 🎯 Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden."
+        }
+      ],
+      "mesures": {
+        "navi_wahl_unterkunft_fahrten_fahrgemeinschaft": {
+          "wo": "gruppe",
+          "imGruppe": 2,
+          "imMenu": 15
+        },
+        "geste:2026-09-25|fahrgemeinschaft|0:date_posee": true,
+        "geste:2026-09-25|fahrgemeinschaft|0:baustellen": [
+          {
+            "value": "VT2609-B01 Frankfurt",
+            "text": "VT2609-B01 Frankfurt (3 👷)"
+          },
+          {
+            "value": "VT2609-B06 Nürnberg",
+            "text": "VT2609-B06 Nürnberg (3 👷)"
+          },
+          {
+            "value": "VT2609-B02 Mannheim",
+            "text": "VT2609-B02 Mannheim (2 👷)"
+          },
+          {
+            "value": "VT2609-B03 Karlsruhe",
+            "text": "VT2609-B03 Karlsruhe (2 👷)"
+          },
+          {
+            "value": "VT2609-B04 Saarbrücken",
+            "text": "VT2609-B04 Saarbrücken (2 👷)"
+          }
+        ],
+        "geste:2026-09-25|fahrgemeinschaft|0:essais_baustellen": [
+          {
+            "baustelle": "VT2609-B01 Frankfurt (3 👷)",
+            "analyse": true,
+            "total": 0
+          },
+          {
+            "baustelle": "VT2609-B06 Nürnberg (3 👷)",
+            "analyse": false,
+            "total": 0
+          },
+          {
+            "baustelle": "VT2609-B02 Mannheim (2 👷)",
+            "analyse": true,
+            "total": 0
+          },
+          {
+            "baustelle": "VT2609-B03 Karlsruhe (2 👷)",
+            "analyse": false,
+            "total": 0
+          },
+          {
+            "baustelle": "VT2609-B04 Saarbrücken (2 👷)",
+            "analyse": true,
+            "total": 0
+          }
+        ],
+        "geste:2026-09-25|fahrgemeinschaft|0:vorschlaege": [],
+        "geste:2026-09-25|fahrgemeinschaft|0:pourquoi": {
+          "panel": "Nicht vorgeschlagen — und warum ALLEIN M06 Andrei Popescu niemand aus derselben Gegend zur selben Zeit ALLEIN M09 Mehmet Yıldız niemand aus derselben Gegend zur selben Zeit",
+          "vide": "🎯 Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden."
+        },
+        "geste:2026-09-25|fahrgemeinschaft|0": {
+          "statut": "BLOCKED",
+          "lu": {
+            "baustellen": [
+              {
+                "value": "VT2609-B01 Frankfurt",
+                "text": "VT2609-B01 Frankfurt (3 👷)"
+              },
+              {
+                "value": "VT2609-B06 Nürnberg",
+                "text": "VT2609-B06 Nürnberg (3 👷)"
+              },
+              {
+                "value": "VT2609-B02 Mannheim",
+                "text": "VT2609-B02 Mannheim (2 👷)"
+              },
+              {
+                "value": "VT2609-B03 Karlsruhe",
+                "text": "VT2609-B03 Karlsruhe (2 👷)"
+              },
+              {
+                "value": "VT2609-B04 Saarbrücken",
+                "text": "VT2609-B04 Saarbrücken (2 👷)"
+              }
+            ],
+            "essais": [
+              {
+                "baustelle": "VT2609-B01 Frankfurt (3 👷)",
+                "analyse": true,
+                "total": 0
+              },
+              {
+                "baustelle": "VT2609-B06 Nürnberg (3 👷)",
+                "analyse": false,
+                "total": 0
+              },
+              {
+                "baustelle": "VT2609-B02 Mannheim (2 👷)",
+                "analyse": true,
+                "total": 0
+              },
+              {
+                "baustelle": "VT2609-B03 Karlsruhe (2 👷)",
+                "analyse": false,
+                "total": 0
+              },
+              {
+                "baustelle": "VT2609-B04 Saarbrücken (2 👷)",
+                "analyse": true,
+                "total": 0
+              }
+            ],
+            "pourquoi": {
+              "panel": "Nicht vorgeschlagen — und warum ALLEIN M06 Andrei Popescu niemand aus derselben Gegend zur selben Zeit ALLEIN M09 Mehmet Yıldız niemand aus derselben Gegend zur selben Zeit",
+              "vide": "🎯 Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden."
+            }
+          },
+          "grund": "aucune des 5 Baustelle(s) essayée(s) (VT2609-B01 Frankfurt (3 👷), VT2609-B06 Nürnberg (3 👷), VT2609-B02 Mannheim (2 👷), VT2609-B03 Karlsruhe (2 👷), VT2609-B04 Saarbrücken (2 👷)) ne rend un Vorschlag le 25.09 : 🎯 Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden."
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "nr": "S86",
+  "titel": "Die Warteschlange gehört dem Konto, nicht dem Telefon",
+  "korrektor": "Opus — 05.09.2026, 01 h",
+  "urteil_ueber_das_rot": "FAUX ROUGE sur l'acte central + DEUX DÉFAUTS RÉELS trouvés à côté",
+  "faux_rouge": {
+    "was_gemeldet_wurde": "« WarteschlangeFuss absent du dist servi (fuss_warte/fuss_fremd absents à l'écran ET par grep sur dist/assets) » — ecran_manquant=true",
+    "warum_es_falsch_war": [
+      "(a) LE COMPOSANT EST MONTÉ. src/legacy/App.jsx l.1849 définit WarteschlangeFuss, l.2341 le monte dans .side-foot. Ses QUATRE blocs sont CONDITIONNELS : {offen>0&&<div className=\"fuss-warte\">}, halt.map, {korb.length>0&&<div className=\"fuss-korb\">}, fremd.map. Sur une session en ligne, file vide et garage vide, le pied ne rend QUE son enfant inconditionnel, le bouton .side-out (Abmelden) — exactement ce que la sonde a lu. Un écran ne crie pas un compteur à zéro : l'absence mesurée EST le comportement juste.",
+      "(b) LE DIST LES PORTE. `grep -o \"fuss-[a-z-]*\" dist/assets/index-xQpy_X_3.js` rend les neuf classes (fuss-warte, fuss-warte-halt, fuss-fremd, fuss-halt, fuss-korb, fuss-korb-kopf, fuss-verwerfen, fuss-konto, fuss-grund) ; dist/assets/styles-B5Ps5qhN.js rend les neuf règles. Le grep du lauf a cherché « WarteschlangeFuss » — un NOM DE FONCTION, que la minification efface : il ne prouvait pas l'absence.",
+      "(c) Le tableau d'impact de S86 ne lit d'ailleurs JAMAIS le pied à vide. Sa première ligne dit : « Speicher/file → Diagnose → Warteschlange → 3 (Osman) garées, 1 (Ibrahim) active »."
+    ],
+    "app_nicht_angefasst_wegen": "src/legacy/App.jsx et src/lib/storage.js n'ont PAS été touchés : la mécanique du garage par compte (AUSSTAND_FREMD_KEY, kontoAngleichen, ausstehendeFremdeKonten) et le pied de barre latérale tenaient déjà."
+  },
+  "repariert": [
+    {
+      "was": "« ✓ Warteschlange leer » ne se dit plus quand des entrées sont GARÉES au compte d'un autre. La condition ne regardait que MA file et MON Papierkorb : sur le téléphone de chantier où trois saisies d'Osman dorment sous `ausstand:fremd`, la Diagnose disait à Ibrahim que la file était vide. Ce qui est garé n'est PAS parti.",
+      "wo": "src/modules/diagnose/components/SystemLupe.jsx — Warteschlange(), carte 📬 WARTESCHLANGE (Diagnose → SYSTEM > System-Health)",
+      "beweis": "src/modules/diagnose/__tests__/agenten-szenario-s86-warteschlange-konto.test.js — « 06:26 — file d'Ibrahim vide, 3 entrées d'Osman garées : la carte NE dit PAS « leer » », « 06:31 — … toujours pas « leer » », « 07:40 — Osman revient … « leer » redevient dicible », + le banc voisin du Papierkorb non désarmé. 9 fichiers de test verts (112 cas), dont agenten-bauB-backup-spur-werksreset-lupe.test.js inchangé."
+    },
+    {
+      "was": "LE GARAGE SE NOMME, COMPTE PAR COMPTE. La carte donnait deux nombres agrégés (« Fremde Konten : 1 (3) ») : on savait que trois entrées étaient garées, jamais À QUI. Le tableau d'impact de S86 lit ici « 3 (Osman) garées, 1 (Ibrahim) active » — il faut donc le compte en face du nombre. `ausstehendeFremdeKonten()` rend déjà `[{konto, anzahl}]` : la donnée était là, l'écran ne la montrait pas.",
+      "wo": "src/modules/diagnose/components/SystemLupe.jsx — Warteschlange(), nouveau bloc .kf-item-g « Fremde Konten » (compte · nombre · phrase de la maison), au-dessus du Papierkorb",
+      "beweis": "même banc : « trois entrées garées au compte d'Osman : le COMPTE et le NOMBRE sont à l'écran », « une seule entrée garée se dit au SINGULIER », « deux comptes garés sur le même téléphone se distinguent », « aucun garage : pas de bloc — la carte ne montre pas une liste vide »."
+    },
+    {
+      "was": "LA SONDE CORRIGÉE (faux rouge). Son attendu exigeait le compteur « MEME A VIDE », ce qui contredit la forme du composant ; et son bilan concluait à un écran manquant sur un grep de nom de fonction minifié. Elle mesure désormais (1) que le pied est MONTÉ (.side-nav + .side-out, seul enfant inconditionnel de WarteschlangeFuss) en disant que les compteurs sont conditionnels, et (2) la cellule que le scénario nomme vraiment : Diagnose → SYSTEM > System-Health → carte WARTESCHLANGE, avec l'invariant « jamais « leer » alors qu'un compte tiers est nommé ».",
+      "wo": "scripts/v10/schirm/proben/_s86-90-transversal-voie3-gemeinsam.mjs — en-tête (note de correction datée), acte (1) et nouvel acte (7) + bilan de s86",
+      "beweis": "node --check et npx eslint : tous deux exit 0. Sonde non rejouée (l'écluse CHROME appartient au mesureur ; le correcteur ne joue pas)."
+    }
+  ],
+  "offen": [
+    "S86 joué au GESTE reste dû : deux comptes mitarbeiter distincts sur la MÊME fenêtre, coupure réseau réelle, rejeu au retour, ordre des quatre cloches. Le cadre SCHIRM n'offre ni bridage réseau ni seconde session simultanée — le mesureur l'a dit et ne l'a pas compté vert. Rien à construire dans l'app pour cela : la mécanique (storage.js `kontoAngleichen`, `ausstand:fremd`) et les deux écrans (pied de barre latérale, carte Diagnose) sont là et bancés.",
+    "ÉTRANGER À S86 — src/__tests__/n158-kein-akt-ohne-spur.test.js échoue en ce moment : « dispense inutile — ces méthodes tracent, leur nom doit sortir de BEKANNT : verwaltung.psaLieferungStornieren ». C'est un correcteur voisin qui a ajouté la trace à `verwaltung.psaLieferungStornieren` (src/modules/verwaltung/repository.js, modifié à 00 h 17 ce soir) sans retirer son nom de la liste BEKANNT. Non touché : ce n'est pas mon module et la liste est partagée. À lui de la nettoyer avant le déploiement de la session."
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/src/modules/diagnose/components/SystemLupe.jsx",
+    "C:/Users/wilfr/josan-app/src/modules/diagnose/__tests__/agenten-szenario-s86-warteschlange-konto.test.js",
+    "C:/Users/wilfr/josan-app/scripts/v10/schirm/proben/_s86-90-transversal-voie3-gemeinsam.mjs"
+  ],
+  "tests_verts": true,
+  "tests_kommando": "npx vitest run src/modules/diagnose src/__tests__/n158-kein-akt-ohne-spur.test.js src/__tests__/agenten-responsive-shell.test.jsx --no-file-parallelism → 9 fichiers verts / 1 rouge étranger (n158, cf. offen) ; 111 cas verts sur 112",
+  "eslint": "npx eslint src/modules/diagnose/components/SystemLupe.jsx src/modules/diagnose/__tests__/agenten-szenario-s86-warteschlange-konto.test.js scripts/v10/schirm/proben/_s86-90-transversal-voie3-gemeinsam.mjs → exit 0",
+  "i18n_manquant": [],
+  "css_manquant": [],
+  "gesaeht": [],
+  "notes": "Aucune porte nouvelle, aucun repository touché : les deux défauts étaient dans l'AFFICHAGE d'une carte en lecture seule (« Diese Ansicht liest nur — nichts wird gesendet oder verworfen. »), donc ni trace n°158, ni garde de rôle, ni mois clos, ni cloche à poser — rien n'est écrit. Aucun semis : le banc nourrit le composant par ses props (wartend/fremd/verworfen), il ne touche ni la base ni le localStorage ; la production reste au sol rendu par le reset du 04.09. Zéro i18n manquant : les deux phrases du nouveau bloc (« Fremde Konten », « Eintrag ist / Einträge sind auf einem anderen Konto geparkt ») existent déjà dans les cinq langues de src/i18n.auto.js — elles ont été choisies pour cela, puisque le correcteur n'édite pas i18n. Zéro CSS manquant : .kf-item-g et .fns sont des classes de la maison déjà servies. src/legacy/App.jsx N'A PAS été ouvert en écriture (partagé ce soir avec d'autres correcteurs)."
+}

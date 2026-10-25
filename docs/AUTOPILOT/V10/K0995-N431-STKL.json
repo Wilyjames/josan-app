@@ -1,0 +1,342 @@
+{
+  "joue_le": "2026-09-02T11:22:17.507Z",
+  "rapport": "K0995-N431-STKL.json",
+  "aufruf": "--produktion --filtre lohn-vertragsart-steuerklasse --profil C:\\Users\\wilfr\\JosanV10\\couloirs\\profil-R01",
+  "base": "https://josan-cockpit.de",
+  "mode": "PRODUKTION",
+  "sondes": [
+    {
+      "nom": "lohn-vertragsart-steuerklasse",
+      "origine": "R01 · TEST 46 (VERTRAGSART ET LOHNSTEUER)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil V10 arrive connecté (aucun formulaire de connexion)"
+        },
+        {
+          "ok": true,
+          "phrase": "la section STUNDENLÖHNE JE MITARBEITER & FUNKTION est rendue"
+        },
+        {
+          "ok": true,
+          "phrase": "le sélecteur Vertrag porte les 8 contrats du catalogue + « — kein Vertrag — » (lu: 9)"
+        },
+        {
+          "ok": true,
+          "phrase": "chaque contrat du catalogue source (src/lib/vertrag.js) apparaît, dans l'ordre, avec son libellé"
+        },
+        {
+          "ok": true,
+          "phrase": "le sélecteur StKl. porte les 6 classes + « — » (lu: 7)"
+        },
+        {
+          "ok": true,
+          "phrase": "chaque Lohnsteuerklasse porte son libellé légal exact (§38b EStG)"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-VOLLZEIT existe toujours à l'écran (semis Wortlaut 174+175, jamais effacé)"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-VOLLZEIT porte toujours contrat=vollzeit_168, StKl=1, Grundlohn=15 (lu: {\"name\":\"P-R01-VOLLZEIT\",\"vertrag\":\"vollzeit_168\",\"stkl\":\"1\",\"std\":\"15\"})"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-TEILZEIT80 existe toujours à l'écran (semis Wortlaut 174+175, jamais effacé)"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-TEILZEIT80 porte toujours contrat=teilzeit_80, StKl=1, Grundlohn=16 (lu: {\"name\":\"P-R01-TEILZEIT80\",\"vertrag\":\"teilzeit_80\",\"stkl\":\"1\",\"std\":\"16\"})"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-TZ80-OHNE-Z existe toujours à l'écran (semis Wortlaut 174+175, jamais effacé)"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-TZ80-OHNE-Z porte toujours contrat=teilzeit_80_oz, StKl=4, Grundlohn=17 (lu: {\"name\":\"P-R01-TZ80-OHNE-Z\",\"vertrag\":\"teilzeit_80_oz\",\"stkl\":\"4\",\"std\":\"17\"})"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-GERING36 existe toujours à l'écran (semis Wortlaut 174+175, jamais effacé)"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-GERING36 porte toujours contrat=geringfuegig_36, StKl=6, Grundlohn=18 (lu: {\"name\":\"P-R01-GERING36\",\"vertrag\":\"geringfuegig_36\",\"stkl\":\"6\",\"std\":\"18\"})"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-WERKSTUDENT existe toujours à l'écran (semis Wortlaut 174+175, jamais effacé)"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-WERKSTUDENT porte toujours contrat=werkstudent_80, StKl=1, Grundlohn=19 (lu: {\"name\":\"P-R01-WERKSTUDENT\",\"vertrag\":\"werkstudent_80\",\"stkl\":\"1\",\"std\":\"19\"})"
+        },
+        {
+          "ok": true,
+          "phrase": "les trois volumes de contrat testés se lisent (Vollzeit=168, Teilzeit80=80, Gering36=36)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'onglet Nachweis (Lohn automatisch) se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "le Nachweis de P-R01-VOLLZEIT se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-VOLLZEIT : Sollstunden (Vertrag) = 168 h, l'heure contractuelle de son contrat (lu: 168)"
+        },
+        {
+          "ok": true,
+          "phrase": "le Nachweis de P-R01-TEILZEIT80 se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-TEILZEIT80 : Sollstunden (Vertrag) = 80 h, l'heure contractuelle de son contrat (lu: 80)"
+        },
+        {
+          "ok": true,
+          "phrase": "le Nachweis de P-R01-GERING36 se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-GERING36 : Sollstunden (Vertrag) = 36 h, l'heure contractuelle de son contrat (lu: 36)"
+        },
+        {
+          "ok": true,
+          "phrase": "le Lohnkosten-Gesamt de P-R01-VOLLZEIT (référence AVANT) a été lu"
+        },
+        {
+          "ok": true,
+          "phrase": "retour sur Stundenlöhne (pour changer la classe)"
+        },
+        {
+          "ok": true,
+          "phrase": "la classe de P-R01-VOLLZEIT passe de 1 à 5 (lu: 5)"
+        },
+        {
+          "ok": true,
+          "phrase": "Lohnkosten-Gesamt INCHANGÉ par le seul changement de classe (avant: 0,00 €, après: 0,00 €) — n°102 : la classe VOYAGE, elle ne calcule rien"
+        },
+        {
+          "ok": true,
+          "phrase": "retour sur Stundenlöhne (pour rendre le sol)"
+        },
+        {
+          "ok": false,
+          "phrase": "sol rendu : P-R01-VOLLZEIT reprend son Lohnsteuerklasse CANONIQUE 1, pas une lecture de départ (lu: 5)"
+        }
+      ],
+      "mesures": {
+        "catalogue_vertrag": [
+          {
+            "value": "",
+            "text": "— kein Vertrag —"
+          },
+          {
+            "value": "geringfuegig_36",
+            "text": "Geringfügig 36 h (SAKRA)"
+          },
+          {
+            "value": "geringfuegig_40",
+            "text": "Geringfügig 40 h"
+          },
+          {
+            "value": "teilzeit_80",
+            "text": "Teilzeit 80 h"
+          },
+          {
+            "value": "teilzeit_80_oz",
+            "text": "Teilzeit 80 h · ohne Zuschläge"
+          },
+          {
+            "value": "teilzeit_100",
+            "text": "Teilzeit 100 h"
+          },
+          {
+            "value": "teilzeit_100_oz",
+            "text": "Teilzeit 100 h · ohne Zuschläge"
+          },
+          {
+            "value": "werkstudent_80",
+            "text": "Werkstudent 80 h"
+          },
+          {
+            "value": "vollzeit_168",
+            "text": "Vollzeit 168 h → 168 h"
+          }
+        ],
+        "catalogue_stkl": [
+          {
+            "value": "",
+            "text": "—"
+          },
+          {
+            "value": "1",
+            "text": "1 — ledig / geschieden / verwitwet"
+          },
+          {
+            "value": "2",
+            "text": "2 — alleinerziehend (Entlastungsbetrag)"
+          },
+          {
+            "value": "3",
+            "text": "3 — verheiratet — höheres Einkommen (mit V)"
+          },
+          {
+            "value": "4",
+            "text": "4 — verheiratet — beide ähnlich"
+          },
+          {
+            "value": "5",
+            "text": "5 — verheiratet — geringeres Einkommen (mit III)"
+          },
+          {
+            "value": "6",
+            "text": "6 — zweites Arbeitsverhältnis"
+          }
+        ],
+        "semis_avant": [
+          {
+            "name": "P-R01-VOLLZEIT",
+            "vertrag": "vollzeit_168",
+            "stkl": "1",
+            "std": "15"
+          },
+          {
+            "name": "P-R01-TEILZEIT80",
+            "vertrag": "teilzeit_80",
+            "stkl": "1",
+            "std": "16"
+          },
+          {
+            "name": "P-R01-TZ80-OHNE-Z",
+            "vertrag": "teilzeit_80_oz",
+            "stkl": "4",
+            "std": "17"
+          },
+          {
+            "name": "P-R01-GERING36",
+            "vertrag": "geringfuegig_36",
+            "stkl": "6",
+            "std": "18"
+          },
+          {
+            "name": "P-R01-WERKSTUDENT",
+            "vertrag": "werkstudent_80",
+            "stkl": "1",
+            "std": "19"
+          },
+          {
+            "name": "P-R01-BUERO",
+            "vertrag": "vollzeit_168",
+            "stkl": "3",
+            "std": "20"
+          }
+        ],
+        "vertragsvolumen": [
+          {
+            "label": "Geringfügig 36 h (SAKRA)",
+            "valeur": "",
+            "defaut": "36"
+          },
+          {
+            "label": "Geringfügig 40 h",
+            "valeur": "",
+            "defaut": "40"
+          },
+          {
+            "label": "Teilzeit 80 h",
+            "valeur": "",
+            "defaut": "80"
+          },
+          {
+            "label": "Teilzeit 80 h · ohne Zuschläge",
+            "valeur": "",
+            "defaut": "80"
+          },
+          {
+            "label": "Teilzeit 100 h",
+            "valeur": "",
+            "defaut": "100"
+          },
+          {
+            "label": "Teilzeit 100 h · ohne Zuschläge",
+            "valeur": "",
+            "defaut": "100"
+          },
+          {
+            "label": "Werkstudent 80 h",
+            "valeur": "",
+            "defaut": "80"
+          },
+          {
+            "label": "Vollzeit 168 h",
+            "valeur": "168",
+            "defaut": "168"
+          }
+        ],
+        "test46_steuerklasse_gefunden": {
+          "ma": "P-R01-VOLLZEIT",
+          "trouve": "1",
+          "soll": "1",
+          "glissement": false
+        },
+        "nachweis_P-R01-VOLLZEIT": {
+          "gesamt": "0,00 €",
+          "soll": "168"
+        },
+        "nachweis_P-R01-TEILZEIT80": {
+          "gesamt": "0,00 €",
+          "soll": "80"
+        },
+        "nachweis_P-R01-GERING36": {
+          "gesamt": "0,00 €",
+          "soll": "36"
+        },
+        "nachweis_P-R01-VOLLZEIT_apres_classe": {
+          "gesamt": "0,00 €",
+          "soll": "168"
+        },
+        "test46_steuerklasse_sol_rendu": {
+          "ma": "P-R01-VOLLZEIT",
+          "soll": "1",
+          "rendu": "5"
+        }
+      },
+      "console_erreurs": []
+    }
+  ],
+  "verdict": "ROUGE",
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\couloirs\\profil-R01",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "l'ecran « Profil wählen » est rendu : la session vit, le profil reste a choisir",
+    "zustand": "profilwahl",
+    "sekunden": 4.1,
+    "gesehen": {
+      "seitenleiste": false,
+      "profilwahl": true,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "Profil wählen · Wähle dein Profil, um fortzufahren. · 👑"
+    },
+    "profilwahlDurchschritten": false
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-02T12:21:53.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  }
+}

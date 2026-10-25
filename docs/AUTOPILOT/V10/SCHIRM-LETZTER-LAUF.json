@@ -1,0 +1,674 @@
+{
+  "joue_le": "2026-09-13T08:55:37.357Z",
+  "rapport": "SCHIRM-LETZTER-LAUF.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre kein-wortbruch",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-kein-wortbruch",
+      "origine": "Aucun écran ne coupe un mot en deux (ordre de Wilfrid du 13.09, capture « GESPERR / T FÜR / BÜP »)",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "le menu se parcourt : 62 écran(s) atteint(s) sur 62 entrée(s)"
+        },
+        {
+          "ok": true,
+          "phrase": "aucun mot coupé en deux sur 62 écran(s) × 2 largeur(s)"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "D0g6b5vb",
+          "seite": "D0g6b5vb",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "cibles": [
+          {
+            "gruppe": "GESCHÄFTSFÜHRUNG",
+            "eintrag": "Zahlen-Cockpit"
+          },
+          {
+            "gruppe": "GESCHÄFTSFÜHRUNG",
+            "eintrag": "Berichte"
+          },
+          {
+            "gruppe": "KOORDINATION",
+            "eintrag": "Koordination"
+          },
+          {
+            "gruppe": "KOORDINATION",
+            "eintrag": "Alle Aufgaben"
+          },
+          {
+            "gruppe": "KOORDINATION",
+            "eintrag": "Ziele"
+          },
+          {
+            "gruppe": "KOORDINATION",
+            "eintrag": "Überwachung"
+          },
+          {
+            "gruppe": "STEUERUNG",
+            "eintrag": "Cockpit"
+          },
+          {
+            "gruppe": "STEUERUNG",
+            "eintrag": "Monat & Statistik"
+          },
+          {
+            "gruppe": "STEUERUNG",
+            "eintrag": "Kosten & Erlöse"
+          },
+          {
+            "gruppe": "STATISTIK",
+            "eintrag": "Rentabilität je Baustelle"
+          },
+          {
+            "gruppe": "STATISTIK",
+            "eintrag": "Kosten-Zuordnung"
+          },
+          {
+            "gruppe": "STATISTIK",
+            "eintrag": "Kostenmodell"
+          },
+          {
+            "gruppe": "STATISTIK",
+            "eintrag": "Defizit-Analyse"
+          },
+          {
+            "gruppe": "PLANUNG",
+            "eintrag": "Wochenplan"
+          },
+          {
+            "gruppe": "PLANUNG",
+            "eintrag": "Wochen-Übersicht"
+          },
+          {
+            "gruppe": "PLANUNG",
+            "eintrag": "Wochenbilanz"
+          },
+          {
+            "gruppe": "PLANUNG",
+            "eintrag": "Baustellen-Postfach"
+          },
+          {
+            "gruppe": "PLANUNG",
+            "eintrag": "Datencenter"
+          },
+          {
+            "gruppe": "PLANUNG",
+            "eintrag": "Kraftstoff"
+          },
+          {
+            "gruppe": "PLANUNG",
+            "eintrag": "Material"
+          },
+          {
+            "gruppe": "PLANUNG",
+            "eintrag": "Material-QR"
+          },
+          {
+            "gruppe": "PLANUNG",
+            "eintrag": "Leistungsnachweise"
+          },
+          {
+            "gruppe": "PLANUNG",
+            "eintrag": "Notation & Stellungnahme"
+          },
+          {
+            "gruppe": "KOMMUNIKATION",
+            "eintrag": "WhatsApp"
+          },
+          {
+            "gruppe": "KOMMUNIKATION",
+            "eintrag": "Bestätigungen"
+          },
+          {
+            "gruppe": "KOMMUNIKATION",
+            "eintrag": "Durchführung"
+          },
+          {
+            "gruppe": "KOMMUNIKATION",
+            "eintrag": "Mitteilungen"
+          },
+          {
+            "gruppe": "KOMMUNIKATION",
+            "eintrag": "Anträge"
+          },
+          {
+            "gruppe": "KOMMUNIKATION",
+            "eintrag": "Abwesenheiten"
+          },
+          {
+            "gruppe": "MEINE AUFGABEN",
+            "eintrag": "Meine Aufgaben"
+          },
+          {
+            "gruppe": "UNTERKUNFT & FAHRTEN",
+            "eintrag": "Unterkunft"
+          },
+          {
+            "gruppe": "UNTERKUNFT & FAHRTEN",
+            "eintrag": "Fahrgemeinschaft"
+          },
+          {
+            "gruppe": "FUHRPARK",
+            "eintrag": "Fahrzeugliste"
+          },
+          {
+            "gruppe": "FUHRPARK",
+            "eintrag": "Auto ↔ Mitarbeiter"
+          },
+          {
+            "gruppe": "FUHRPARK",
+            "eintrag": "Übergabe-Protokolle"
+          },
+          {
+            "gruppe": "FUHRPARK",
+            "eintrag": "Fahrzeugpostfach"
+          },
+          {
+            "gruppe": "FUHRPARK",
+            "eintrag": "Führerscheine"
+          },
+          {
+            "gruppe": "FUHRPARK",
+            "eintrag": "ADAC"
+          },
+          {
+            "gruppe": "FUHRPARK",
+            "eintrag": "TÜV & Wartung"
+          },
+          {
+            "gruppe": "FUHRPARK",
+            "eintrag": "Ereignisse"
+          },
+          {
+            "gruppe": "FUHRPARK",
+            "eintrag": "Fahrten je Fahrzeug"
+          },
+          {
+            "gruppe": "FUHRPARK",
+            "eintrag": "Versicherung"
+          },
+          {
+            "gruppe": "FUHRPARK",
+            "eintrag": "Kfz-Kosten"
+          },
+          {
+            "gruppe": "PERSONAL & KOSTEN",
+            "eintrag": "Dokumente & Scheine"
+          },
+          {
+            "gruppe": "PERSONAL & KOSTEN",
+            "eintrag": "Schulungen"
+          },
+          {
+            "gruppe": "PERSONAL & KOSTEN",
+            "eintrag": "Urlaub"
+          },
+          {
+            "gruppe": "PERSONAL & KOSTEN",
+            "eintrag": "Bestätigungen"
+          },
+          {
+            "gruppe": "PERSONAL & KOSTEN",
+            "eintrag": "Kosten"
+          },
+          {
+            "gruppe": "PERSONAL & KOSTEN",
+            "eintrag": "PSA & Kleidung"
+          },
+          {
+            "gruppe": "PERSONAL & KOSTEN",
+            "eintrag": "Medizin. Unterlagen"
+          },
+          {
+            "gruppe": "VERWALTUNG",
+            "eintrag": "Lohn (automatisch)"
+          },
+          {
+            "gruppe": "VERWALTUNG",
+            "eintrag": "Lohnabrechnungen"
+          },
+          {
+            "gruppe": "VERWALTUNG",
+            "eintrag": "Lohn-Monat"
+          },
+          {
+            "gruppe": "VERWALTUNG",
+            "eintrag": "Stundenlöhne"
+          },
+          {
+            "gruppe": "VERWALTUNG",
+            "eintrag": "Speicher"
+          },
+          {
+            "gruppe": "VERWALTUNG",
+            "eintrag": "Stammdaten"
+          },
+          {
+            "gruppe": "PROJEKTMANAGEMENT",
+            "eintrag": "Projekte & Nachträge"
+          },
+          {
+            "gruppe": "PROTOKOLL",
+            "eintrag": "Dokumentation"
+          },
+          {
+            "gruppe": "PROTOKOLL",
+            "eintrag": "Verlauf (wer hat was getan)"
+          },
+          {
+            "gruppe": "SYSTEM",
+            "eintrag": "System-Health"
+          },
+          {
+            "gruppe": "TEAM",
+            "eintrag": "Mein Konto"
+          },
+          {
+            "gruppe": "TEAM",
+            "eintrag": "Showroom"
+          }
+        ],
+        "navi_wahl_gesch_ftsf_hrung_zahlen_cockpit": {
+          "wo": "gruppe",
+          "imGruppe": 2,
+          "imMenu": 62
+        },
+        "navi_wahl_gesch_ftsf_hrung_berichte": {
+          "wo": "gruppe",
+          "imGruppe": 2,
+          "imMenu": 62
+        },
+        "navi_wahl_koordination_koordination": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 62
+        },
+        "navi_wahl_koordination_alle_aufgaben": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 62
+        },
+        "navi_wahl_koordination_ziele": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 62
+        },
+        "navi_wahl_koordination_berwachung": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 62
+        },
+        "navi_wahl_steuerung_cockpit": {
+          "wo": "gruppe",
+          "imGruppe": 3,
+          "imMenu": 62
+        },
+        "navi_wahl_steuerung_monat_statistik": {
+          "wo": "gruppe",
+          "imGruppe": 3,
+          "imMenu": 62
+        },
+        "navi_wahl_steuerung_kosten_erl_se": {
+          "wo": "gruppe",
+          "imGruppe": 3,
+          "imMenu": 62
+        },
+        "navi_wahl_statistik_rentabilit_t_je_baustelle": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 62
+        },
+        "navi_wahl_statistik_kosten_zuordnung": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 62
+        },
+        "navi_wahl_statistik_kostenmodell": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 62
+        },
+        "navi_wahl_statistik_defizit_analyse": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 62
+        },
+        "navi_wahl_planung_wochenplan": {
+          "wo": "gruppe",
+          "imGruppe": 10,
+          "imMenu": 62
+        },
+        "navi_wahl_planung_wochen_bersicht": {
+          "wo": "gruppe",
+          "imGruppe": 10,
+          "imMenu": 62
+        },
+        "navi_wahl_planung_wochenbilanz": {
+          "wo": "gruppe",
+          "imGruppe": 10,
+          "imMenu": 62
+        },
+        "navi_wahl_planung_baustellen_postfach": {
+          "wo": "gruppe",
+          "imGruppe": 10,
+          "imMenu": 62
+        },
+        "navi_wahl_planung_datencenter": {
+          "wo": "gruppe",
+          "imGruppe": 10,
+          "imMenu": 62
+        },
+        "navi_wahl_planung_kraftstoff": {
+          "wo": "gruppe",
+          "imGruppe": 10,
+          "imMenu": 62
+        },
+        "navi_wahl_planung_material": {
+          "wo": "gruppe",
+          "imGruppe": 10,
+          "imMenu": 62
+        },
+        "navi_wahl_planung_material_qr": {
+          "wo": "gruppe",
+          "imGruppe": 10,
+          "imMenu": 62
+        },
+        "navi_wahl_planung_leistungsnachweise": {
+          "wo": "gruppe",
+          "imGruppe": 10,
+          "imMenu": 62
+        },
+        "navi_wahl_planung_notation_stellungnahme": {
+          "wo": "gruppe",
+          "imGruppe": 10,
+          "imMenu": 62
+        },
+        "navi_wahl_kommunikation_whatsapp": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 62
+        },
+        "navi_wahl_kommunikation_best_tigungen": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 62
+        },
+        "navi_wahl_kommunikation_durchf_hrung": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 62
+        },
+        "navi_wahl_kommunikation_mitteilungen": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 62
+        },
+        "navi_wahl_kommunikation_antr_ge": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 62
+        },
+        "navi_wahl_kommunikation_abwesenheiten": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 62
+        },
+        "navi_wahl_meine_aufgaben_meine_aufgaben": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 62
+        },
+        "navi_wahl_unterkunft_fahrten_unterkunft": {
+          "wo": "gruppe",
+          "imGruppe": 2,
+          "imMenu": 62
+        },
+        "navi_wahl_unterkunft_fahrten_fahrgemeinschaft": {
+          "wo": "gruppe",
+          "imGruppe": 2,
+          "imMenu": 62
+        },
+        "navi_wahl_fuhrpark_fahrzeugliste": {
+          "wo": "gruppe",
+          "imGruppe": 11,
+          "imMenu": 62
+        },
+        "navi_wahl_fuhrpark_auto_mitarbeiter": {
+          "wo": "gruppe",
+          "imGruppe": 11,
+          "imMenu": 62
+        },
+        "navi_wahl_fuhrpark_bergabe_protokolle": {
+          "wo": "gruppe",
+          "imGruppe": 11,
+          "imMenu": 62
+        },
+        "navi_wahl_fuhrpark_fahrzeugpostfach": {
+          "wo": "gruppe",
+          "imGruppe": 11,
+          "imMenu": 62
+        },
+        "navi_wahl_fuhrpark_f_hrerscheine": {
+          "wo": "gruppe",
+          "imGruppe": 11,
+          "imMenu": 62
+        },
+        "navi_wahl_fuhrpark_adac": {
+          "wo": "gruppe",
+          "imGruppe": 11,
+          "imMenu": 62
+        },
+        "navi_wahl_fuhrpark_t_v_wartung": {
+          "wo": "gruppe",
+          "imGruppe": 11,
+          "imMenu": 62
+        },
+        "navi_wahl_fuhrpark_ereignisse": {
+          "wo": "gruppe",
+          "imGruppe": 11,
+          "imMenu": 62
+        },
+        "navi_wahl_fuhrpark_fahrten_je_fahrzeug": {
+          "wo": "gruppe",
+          "imGruppe": 11,
+          "imMenu": 62
+        },
+        "navi_wahl_fuhrpark_versicherung": {
+          "wo": "gruppe",
+          "imGruppe": 11,
+          "imMenu": 62
+        },
+        "navi_wahl_fuhrpark_kfz_kosten": {
+          "wo": "gruppe",
+          "imGruppe": 11,
+          "imMenu": 62
+        },
+        "navi_wahl_personal_kosten_dokumente_scheine": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 62
+        },
+        "navi_wahl_personal_kosten_schulungen": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 62
+        },
+        "navi_wahl_personal_kosten_urlaub": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 62
+        },
+        "navi_wahl_personal_kosten_best_tigungen": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 62
+        },
+        "navi_wahl_personal_kosten_kosten": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 62
+        },
+        "navi_wahl_personal_kosten_psa_kleidung": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 62
+        },
+        "navi_wahl_personal_kosten_medizin_unterlagen": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 62
+        },
+        "navi_wahl_verwaltung_lohn_automatisch_": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 62
+        },
+        "navi_wahl_verwaltung_lohnabrechnungen": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 62
+        },
+        "navi_wahl_verwaltung_lohn_monat": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 62
+        },
+        "navi_wahl_verwaltung_stundenl_hne": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 62
+        },
+        "navi_wahl_verwaltung_speicher": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 62
+        },
+        "navi_wahl_verwaltung_stammdaten": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 62
+        },
+        "navi_wahl_projektmanagement_projekte_nachtr_ge": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 62
+        },
+        "navi_wahl_protokoll_dokumentation": {
+          "wo": "gruppe",
+          "imGruppe": 2,
+          "imMenu": 62
+        },
+        "navi_wahl_protokoll_verlauf_wer_hat_was_getan_": {
+          "wo": "gruppe",
+          "imGruppe": 2,
+          "imMenu": 62
+        },
+        "navi_wahl_system_system_health": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 62
+        },
+        "navi_wahl_team_mein_konto": {
+          "wo": "gruppe",
+          "imGruppe": 2,
+          "imMenu": 62
+        },
+        "navi_wahl_team_showroom": {
+          "wo": "gruppe",
+          "imGruppe": 2,
+          "imMenu": 62
+        },
+        "ecrans_parcourus": 62,
+        "wortbrueche": []
+      },
+      "console_erreurs": [],
+      "ladungen": 2,
+      "console_absorbiert": [
+        {
+          "zeile": "[realtime] anschlaege : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz Unauthorized: You do not have permissions to read from this Channel topic: anschlaege @ https://josan-app-staging.josan-cockpit.workers.dev/assets/kanalstatus-BKidPGae.js",
+          "warum": "n°342 (CLOSED) : le canal temps réel `app_state_rt` — souscrit une seule fois pour TOUTE l'app, par src/supabase.js — journalise son refus au niveau error PAR DÉCISION, pour qu'un canal mort cesse de ressembler à un canal vivant. Le filet des 15 s a été mesuré à l'écran en production (RETEST P2, 26.08) : les données passent, rien n'est perdu. La ligne n'accuse donc jamais le code de la sonde qu'elle traverse ; elle reste comptée au rapport, et un canal qui refuse sans arrêt franchit ce plafond et rougit."
+        }
+      ]
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 0,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-13T09:50:15.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

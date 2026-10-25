@@ -1,0 +1,143 @@
+{
+ "tor": "fahrgemeinschaftRepository.loeschen",
+ "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftRepository.loeschen (src/modules/fahrgemeinschaft/repository.js:223)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "id": 6,
+  "akteur": 6,
+  "grund": 6,
+  "rolle": 6,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "fahrgemeinschaft: fahrgemeinschaft",
+  "master: verlauf",
+  "fahrgemeinschaft: glocke",
+  "qm: fahrgemeinschaft",
+  "gf: fahrgemeinschaft"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.loeschen#kontrolle",
+  "akteur": {
+   "profil": "fahrgemeinschaft",
+   "konto": "p-rolle-fahrgemeinschaft"
+  },
+  "eingabe": {
+   "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29}",
+   "akteur": "Nils Broder",
+   "grund": "LAUF 4, essai : Fahrt erronée, la Schicht a changé",
+   "rolle": "fahrgemeinschaft"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Nils Broder : une Fahrt manuelle part au Papierkorb (copie avec geloescht, deletedAt, auteur et motif) et quitte la liste des Fahrten (fahrgemeinschaftRepository.loeschen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-29|fahrgemeinschaft|ohne-grund|fahrgemeinschaftRepository.loeschen#kontrolle",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "akteur",
+    "grund",
+    "rolle"
+   ]
+  },
+  {
+   "id": "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.loeschen#kontrolle",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "akteur",
+    "grund",
+    "rolle"
+   ]
+  },
+  {
+   "id": "2026-11-29|qm|falscher-akteur|fahrgemeinschaftRepository.loeschen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "akteur",
+    "grund",
+    "rolle"
+   ]
+  },
+  {
+   "id": "2026-11-29|gf|veraltet|fahrgemeinschaftRepository.loeschen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "akteur",
+    "grund",
+    "rolle",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftRepository.loeschen#kontrolle",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "akteur",
+    "grund",
+    "rolle"
+   ]
+  },
+  {
+   "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftRepository.loeschen#kontrolle",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "akteur",
+    "grund",
+    "rolle"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-29|fahrgemeinschaft|funktion|fg-fahrt-loeschen#v3",
+   "rezept": {
+    "familie": "be/fahrgemeinschaft-2.mjs",
+    "anker": [
+     "fg-fahrt-loeschen"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-29",
+    "mitarbeiter": "M07",
+    "baustelle": "VT2609-B06 Nürnberg",
+    "anr": "A9001006",
+    "schicht": "06:00-18:00",
+    "text": "VT2609 · Fahrten › 🗑 Fahrt löschen"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "fahrgemeinschaft",
+   "funktion": "Fahrten › 🗑 Fahrt löschen",
+   "input": "Boîte frage() — titre « Fahrt wirklich löschen? » ( FahrgemeinschaftBereich.jsx:386 ). Porte fahrgemeinschaftRepository.loeschen(id, akteur, grund) (…",
+   "anker": "fg-fahrt-loeschen",
+   "szenario": "BE|fahrgemeinschaft|fg-fahrt-loeschen"
+  }
+ ]
+}

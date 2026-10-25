@@ -1,0 +1,244 @@
+{
+  "joue_le": "2026-09-06T02:59:21.562Z",
+  "rapport": "SCHIRM-KONF2-VOIE2B.json",
+  "aufruf": "--serveur --url http://localhost:4195 --profil C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie2 --filtre k025-040-konf2-voie2b",
+  "base": "http://localhost:4195",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "k025-040-konf2-voie2b",
+      "origine": "Complement K025-K040 — K029/K031/K032/K036, voie2",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectee"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif au depart"
+        },
+        {
+          "ok": true,
+          "phrase": "ecran PLANUNG > Kraftstoff atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "ecran PROTOKOLL > Verlauf atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "session p-rolle-mitarbeiter (2e contexte)"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_planung_kraftstoff": {
+          "wo": "gruppe",
+          "imGruppe": 10,
+          "imMenu": 61
+        },
+        "k031_etat_reel_belegdifferenzen": {
+          "sectionPresente": false,
+          "corpsExtrait": "JOSAN\nCOCKPIT\nGESCHÄFTSFÜHRUNG\nZahlen-Cockpit\nBerichte\nKOORDINATION\nKoordination\nAlle Aufgaben\nZiele\nÜberwachung\nSTEUERUNG\nCockpit\nMonat & Statistik\nKosten & Erlöse\nSTATISTIK\nRentabilität je Baustelle\nKosten-Zuordnung\nKostenmodell\nDefizit-Analyse\nPLANUNG\n55\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfach\nDatencenter\nKraftstoff\n9\nMaterial\nMaterial-QR\nLeistungsnachweise\n46\nNotation & St"
+        },
+        "navi_wahl_protokoll_verlauf_wer_hat_was_getan_": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 61
+        },
+        "k029_recherche_elargie": {
+          "total": 150,
+          "hitsTuev": [
+            "06.09.2026, 04:59 • notifications Mitteilung gesendet 👤 P-R01-VOLLZEIT · mitarbeiter — → Notenpunkt vorgeschlagen ✎ Diese Eintragung richtigstellen notenvorschlag:e97e11f8-fd09-4280-a2b2-97f11e57832c",
+            "06.09.2026, 04:58 ⭐ Bewertung Notenpunkt vorgeschlagen 👤 P-R01-VOLLZEIT · mitarbeiter 0 → 1 ✎ Diese Eintragung richtigstellen mitarbeiterId: w3a8s42 · quelle: puenktlichkeit · delta: 1 · minutenVerspaetung: -121 · refId: 8920fe54-ae4b-4de2-90b7-87995b64115e · erneuert: false · #e97e11f8",
+            "06.09.2026, 04:57 🎯 Koordination Bericht erstellt 👤 wilfried_r@yahoo.fr · Administrator — → P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure) ✎ Diese Eintragung richtigstellen titel: P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure) · abteilung: fuhrpark · periode: tag · datum: 2026-09-06 · autor: wilfried_r@yahoo.fr · kennzahlen: 0 · anlagen: 1 · #09c7438a",
+            "06.09.2026, 04:57 🎯 Koordination Bericht erstellt 👤 wilfried_r@yahoo.fr · Fuhrpark — → P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure) ✎ Diese Eintragung richtigstellen titel: P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure) · abteilung: fuhrpark · periode: tag · datum: 2026-09-06 · autor: wilfried_r@yahoo.fr · kennzahlen: 0 · anlagen: 1 · #339a19c7",
+            "06.09.2026, 04:57 🎯 Koordination Bericht gelöscht 👤 wilfried_r@yahoo.fr · Administrator P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure) → — ✎ Diese Eintragung richtigstellen titel: P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure) · abteilung: fuhrpark · periode: tag · datum: 2026-09-06 · #3e4a2a78",
+            "06.09.2026, 04:57 🎯 Koordination Bericht gelöscht 👤 wilfried_r@yahoo.fr · Administrator P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure) → — ✎ Diese Eintragung richtigstellen titel: P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure) · abteilung: fuhrpark · periode: tag · datum: 2026-09-06 · #91a3dfeb",
+            "06.09.2026, 04:55 🎯 Koordination Bericht erstellt 👤 wilfried_r@yahoo.fr — → P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure) ✎ Diese Eintragung richtigstellen titel: P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure) · abteilung: fuhrpark · periode: tag · datum: 2026-09-06 · autor: wilfried_r@yahoo.fr · kennzahlen: 0 · anlagen: 1 · #3e4a2a78",
+            "06.09.2026, 04:54 🎯 Koordination Bericht erstellt 👤 wilfried_r@yahoo.fr · Fuhrpark — → P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure) ✎ Diese Eintragung richtigstellen titel: P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure) · abteilung: fuhrpark · periode: tag · datum: 2026-09-06 · autor: wilfried_r@yahoo.fr · kennzahlen: 0 · anlagen: 1 · #91a3dfeb",
+            "06.09.2026, 04:54 🎯 Koordination Bericht gelöscht 👤 wilfried_r@yahoo.fr · Administrator P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure) → — ✎ Diese Eintragung richtigstellen titel: P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure) · abteilung: fuhrpark · periode: tag · datum: 2026-09-06 · #4474f84d",
+            "06.09.2026, 04:54 🎯 Koordination Bericht gelöscht 👤 wilfried_r@yahoo.fr · Administrator P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure) → — ✎ Diese Eintragung richtigstellen titel: P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure) · abteilung: fuhrpark · periode: tag · datum: 2026-09-06 · #247d6a52",
+            "06.09.2026, 04:52 🎯 Koordination Bericht erstellt 👤 wilfried_r@yahoo.fr · Administrator — → P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure) ✎ Diese Eintragung richtigstellen titel: P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure) · abteilung: fuhrpark · periode: tag · datum: 2026-09-06 · autor: wilfried_r@yahoo.fr · kennzahlen: 0 · anlagen: 1 · #4474f84d",
+            "06.09.2026, 04:52 🎯 Koordination Bericht erstellt 👤 wilfried_r@yahoo.fr · Fuhrpark — → P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure) ✎ Diese Eintragung richtigstellen titel: P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure) · abteilung: fuhrpark · periode: tag · datum: 2026-09-06 · autor: wilfried_r@yahoo.fr · kennzahlen: 0 · anlagen: 1 · #247d6a52",
+            "06.09.2026, 04:51 🎯 Koordination Bericht gelöscht 👤 wilfried_r@yahoo.fr · Administrator P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure) → — ✎ Diese Eintragung richtigstellen titel: P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure) · abteilung: fuhrpark · periode: tag · datum: 2026-09-06 · #03e80657",
+            "06.09.2026, 04:49 📨 Anträge Antrag telefonisch aufgenommen 👤 wilfried_r@yahoo.fr · Administrator — → genehmigt 💬 telefonisch gemeldet — erfasst von Administrator ✎ Diese Eintragung richtigstellen antragId: bhwa3yo · typ: urlaub · name: P-KETTE-K17-V1 · von: 2027-04-12 · bis: 2027-04-14",
+            "06.09.2026, 04:44 🎯 Koordination Bericht-Status geändert 👤 wilfried_r@yahoo.fr · Administrator neu → gelesen ✎ Diese Eintragung richtigstellen titel: P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure) · abteilung: fuhrpark · periode: tag · datum: 2026-09-06 · gelesenAm: 2026-09-06T02:44:36.967Z · #03e80657"
+          ]
+        },
+        "k029_nav_glocke": {
+          "ok": false,
+          "grund": "entree « Glocke » absente du groupe « KOMMUNIKATION »",
+          "eintraege": [
+            "Zahlen-Cockpit",
+            "Berichte",
+            "Koordination",
+            "Alle Aufgaben",
+            "Ziele",
+            "Überwachung",
+            "Cockpit",
+            "Monat & Statistik",
+            "Kosten & Erlöse",
+            "Rentabilität je Baustelle",
+            "Kosten-Zuordnung",
+            "Kostenmodell",
+            "Defizit-Analyse",
+            "Wochenplan",
+            "Wochen-Übersicht",
+            "Wochenbilanz",
+            "Baustellen-Postfach",
+            "Datencenter",
+            "Kraftstoff 9",
+            "Material",
+            "Material-QR",
+            "Leistungsnachweise 46",
+            "Notation & Stellungnahme",
+            "WhatsApp",
+            "Bestätigungen 5",
+            "Durchführung",
+            "Mitteilungen",
+            "Anträge 3",
+            "Abwesenheiten",
+            "Meine Aufgaben",
+            "Unterkunft",
+            "Fahrgemeinschaft",
+            "Fahrzeugliste",
+            "Auto ↔ Mitarbeiter",
+            "Übergabe-Protokolle",
+            "Fahrzeugpostfach",
+            "Führerscheine",
+            "ADAC",
+            "TÜV & Wartung",
+            "Ereignisse",
+            "Fahrten je Fahrzeug",
+            "Versicherung",
+            "Kfz-Kosten",
+            "Dokumente & Scheine",
+            "Schulungen",
+            "Urlaub",
+            "Bestätigungen",
+            "Kosten",
+            "PSA & Kleidung",
+            "Medizin. Unterlagen",
+            "Lohn (automatisch)",
+            "Lohnabrechnungen",
+            "Lohn-Monat",
+            "Stundenlöhne",
+            "Speicher",
+            "Stammdaten",
+            "Projekte & Nachträge",
+            "Verlauf (wer hat was getan)",
+            "System-Health",
+            "Mein Konto"
+          ]
+        },
+        "k036b_tabs": [
+          "Plan",
+          "Stunden",
+          "Chat\n5",
+          "Material\n2",
+          "Anträge",
+          "Profil"
+        ],
+        "k036b_clic_profil": true,
+        "k036b_clic_fza": {
+          "ok": false,
+          "boutonsVus": [
+            "🔎",
+            "🌙",
+            "47",
+            "Plan",
+            "Stunden",
+            "Chat\n5",
+            "Material\n2",
+            "Anträge",
+            "Profil",
+            "×",
+            "Speichern",
+            "SO\n6.9.\n✓",
+            "MO\n7.9.\n✓",
+            "DI\n8.9.\n✓",
+            "MI\n9.9.\n✓",
+            "DO\n10.9.\n✓",
+            "FR\n11.9.\n✓",
+            "SA\n12.9.\n✓",
+            "SO\n13.9.\n✓",
+            "MO\n14.9.\n✓",
+            "DI\n15.9.\n✓",
+            "MI\n16.9.\n✓",
+            "DO\n17.9.\n✓",
+            "FR\n18.9.\n✓",
+            "SA\n19.9.\n✓",
+            "SO\n20.9.\n✓",
+            "MO\n21.9.\n✓",
+            "DI\n22.9.\n✓",
+            "MI\n23.9.\n✓",
+            "DO\n24.9.\n✓"
+          ]
+        },
+        "k036b_boite": {
+          "present": false
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "VERT",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie2",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 3.6,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-06T03:47:29.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_formular",
+    "grund": "l'ecran ne montre pas le formulaire de connexion (etat « angemeldet ») : il n'y a rien a connecter",
+    "karte": "carte de couloir « s100k2-voie2 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-06T02:31:50.787Z (session copiee : non)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

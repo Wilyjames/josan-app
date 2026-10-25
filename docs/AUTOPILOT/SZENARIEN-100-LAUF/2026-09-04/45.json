@@ -1,0 +1,17 @@
+{
+  "nr": "S45",
+  "titre": "Kein Schein, keine Zuordnung",
+  "verdikt": "SANS_MESURE",
+  "motif": "La sonde scripts/v10/schirm/proben/s45-kein-schein-keine-zuordnung.schirm.mjs a ete ECRITE (recon : Fuhrpark sur fzzuord/fzfuehrerschein avec lecture du compteur n/m, Verwaltung sur Dokumente & Scheine, Fahrgemeinschaft conducteur/passager, Wochenplan inchange, Administrator sur Stammdaten pour les droits en session vivante, Verlauf) mais le lauf SCHIRM qui devait la jouer n'a PAS pu se terminer dans le budget de temps de l'agent (meme cause que S42/S43/S44).",
+  "sonde": "scripts/v10/schirm/proben/s45-kein-schein-keine-zuordnung.schirm.mjs (ecrite, non executee a terme)",
+  "akte": [],
+  "rot": [
+    {
+      "was": "Mesure complete du scenario (refus Zuordnung sans/avec permis perime, compteur Führerscheine coherent avec le tableau, conducteur vs passager, retrait de droit en session vivante)",
+      "wo": "FUHRPARK > Auto ↔ Mitarbeiter / Führerscheine, PERSONAL & KOSTEN > Dokumente & Scheine, Fahrgemeinschaft, VERWALTUNG > Stammdaten (droits)",
+      "erwartet": "un lauf SCHIRM complet avec verdicts par ecran",
+      "gelesen": "lauf interrompu par le budget de temps de l'agent avant la fin — aucune donnee d'ecran recueillie",
+      "ecran_manquant": false
+    }
+  ]
+}

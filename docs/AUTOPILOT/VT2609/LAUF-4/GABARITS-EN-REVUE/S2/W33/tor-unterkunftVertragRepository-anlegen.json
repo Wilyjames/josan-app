@@ -1,0 +1,20 @@
+{
+  "familie": "tor-unterkunftVertragRepository-anlegen",
+  "schirm": "unterkunft",
+  "braucht": ["daten"],
+  "toren": ["unterkunftVertragRepository.anlegen"],
+  "schritte": [
+    { "klick": "[data-anker=\"unterkunft.seg-vertraege\"]", "nav": true },
+    { "waehle": "label:has-text(\"Unterkunft\") .jw-knopf", "wert": "$eingabe.daten.unterkunftId" },
+    { "fuelle": "label:has-text(\"Vertragspartner\") input", "wert": "$eingabe.daten.partner" },
+    { "fuelle": "label:has-text(\"von\") input", "wert": "$eingabe.daten.von" },
+    { "fuelle": "label:has-text(\"bis (leer = offen)\") input", "wert": "$eingabe.daten.bis" },
+    { "fuelle": "label:has-text(\"Miete\") input", "wert": "$eingabe.daten.betrag" },
+    { "fuelle": "label:has-text(\"Nebenkosten\") input", "wert": "$eingabe.daten.nebenkosten" },
+    { "fuelle": "label:has-text(\"Kaution\") input", "wert": "$eingabe.daten.kaution" },
+    { "waehle": "label:has-text(\"Zyklus\") .jw-knopf", "wert": "$eingabe.daten.zyklus" },
+    { "fuelle": "label:has-text(\"Kündigungsfrist\") input", "wert": "$eingabe.daten.kuendigungsfristTage" },
+    { "klick": "button:has-text(\"Anlegen\")" }
+  ],
+  "anmerkung": "src/modules/unterkunft/components/UnterkunftBereich.jsx:301 : onglet « Verträge & Zahlungen » (ancre réelle data-anker=\"unterkunft.seg-vertraege\") → UnterkunftVertraege.jsx:317-349, carte « + Neuer Vertrag », formulaire plat (label+input, aucune ancre propre, ciblé par le texte du label — même technique que RechnungAbgleich). JosanWahl « Unterkunft » (:321-325) : option value={u.id}, un id RÉEL (pas un id de remplacement, à la différence de beenden/wiederOeffnen/aendern du même module, dont l'eingabe ne cite que « <id du contrat de ...> », cause ii, non écrits). anlegen(form, akteur) → unterkunftVertragRepository.anlegen(form, akteur) : `form` EST l'objet entier, mêmes clés qu'eingabe.daten (unterkunftId/partner/von/bis/betrag/nebenkosten/kaution/zyklus/kuendigungsfristTage), aucune transformation. Catalogue vérifié sans doublon."
+}

@@ -1,0 +1,85 @@
+{
+  "nr": "S18",
+  "titre": "Die Richtigstellung, die nichts loescht (Garde n158)",
+  "passage": "CONFIRMATION (voie2, 2 sur 5 voies), apres le correctif du correcteur (S18.fix.json) — rejoue le geste, pas une reconnaissance",
+  "verdikt": "ROUGE",
+  "motif": "Le geste que la voie precedente n'avait PAS pu jouer (soumission de la Richtigstellung, bloquee par une concurrence reelle sur le Verlauf partage) a ete rejoue et A ABOUTI cette fois. Le correctif central du 05.09 est CONFIRME a l'ecran : le formulaire de correction porte desormais DEUX champs reels — « Was war falsch? (Pflicht) » ET le champ neuf « Was ist richtig? » (absent au lauf precedent, present et remplissable ici) — et apres soumission, la ligne de correction affiche « richtiggestellt » ET porte la valeur JUSTE saisie par le test (« P-KETTE-S18-CONFIRM (valeur de test) ») dans le texte de l'ecran : la ligne a donc un « apres » REEL, plus jamais `nachher:null`. Le garde-fou « aucune suppression, meme pour master » reste confirme a 0 bouton apres la correction. DEUX cellules du tableau d'impact restent NON LUES a ce passage, honnetement marquees, et le verdict global se rend ROUGE pour cette raison precise (regle du lot : des cellules non lues rendent le scenario ROUGE, jamais SANS_MESURE) : (1) le compteur « EINTRÄGE (AKTUELL) » affiche 500 avant ET apres la soumission reussie — alors que la ligne de correction est visible et distincte a l'ecran ; l'ecart n'a pas ete explique dans le budget de ce passage (KPI possiblement memorise/non rafraichi, a verifier — PAS suppose repare ni suppose casse) ; (2) la cloche « Verlauf-Eintrag richtiggestellt » n'a pas ete vue dans le panneau de master apres la correction — mais la sonde a corrige la PREMIERE ligne offerte par l'ecran (choix arbitraire, non controle), et le correctif du 05.09 route la cloche vers la boite du ROLE DE LA LIGNE CORRIGEE (pas necessairement master) plus une seconde a master SEULEMENT si la ligne n'est pas deja de master (« une ligne ecrite par le master ne sonne qu'une fois ») : la cellule reste donc NON LUE proprement (il aurait fallu identifier a l'avance une ligne dont le role n'est pas master, puis lire LA boite de CE role — non fait ici, faute de temps), et non contredite. Aucune ecriture parasite n'a ete laissee au-dela de la correction elle-meme, qui est le sol LEGITIME du scenario (S18 est cense laisser 1 Richtigstellung : rien a nettoyer).",
+  "akte": [
+    {
+      "akt": "Connexion reelle, role master/Administrator actif, navigation PROTOKOLL > Verlauf",
+      "bildschirm": "Verlauf (wer hat was getan)",
+      "knopf": "ecran atteint",
+      "gelesen": "500 EINTRÄGE (AKTUELL) au depart",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Clic sur « ✎ Diese Eintragung richtigstellen » (150 boutons visibles sur l'ecran, premiere ligne non deja corrigee choisie)",
+      "bildschirm": "Verlauf — ligne ouverte",
+      "knopf": "✎ Diese Eintragung richtigstellen",
+      "gelesen": "le panneau de correction s'ouvre (.vlf-korr-akt), portant DEUX champs",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Lecture du formulaire : le champ neuf « Was ist richtig? » est-il present (correctif du 05.09) ?",
+      "bildschirm": "Verlauf — panneau de correction",
+      "knopf": "input placeholder « Was ist richtig? »",
+      "gelesen": "champ present et visible, aux cotes de « Was war falsch? (Pflicht) » — ABSENT au lauf precedent",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Remplissage des DEUX champs (setter natif + evenement input, React) puis clic sur « ✎ Korrektur eintragen »",
+      "bildschirm": "Verlauf — panneau de correction",
+      "knopf": "✎ Korrektur eintragen",
+      "gelesen": "bouton actif (des le premier champ Pflicht rempli), clic accepte",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Lecture de l'ecran apres soumission (barre laterale masquee pour la lecture, comme l'aide partagee)",
+      "bildschirm": "Verlauf, apres soumission",
+      "knopf": "n/a (lecture)",
+      "gelesen": "« richtiggestellt » visible ; la valeur JUSTE saisie au test (« P-KETTE-S18-CONFIRM (valeur de test) ») apparait dans le texte de l'ecran — la ligne de correction porte un avant/apres reel",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Lecture du compteur d'entrees apres soumission",
+      "bildschirm": "Verlauf, en-tete",
+      "knopf": "n/a (lecture)",
+      "gelesen": "500 EINTRÄGE (AKTUELL) — IDENTIQUE a avant, alors que la correction est visible dans la liste",
+      "verdikt": "NON EXPLIQUE — cellule non lue proprement (voir rot)"
+    },
+    {
+      "akt": "Recherche de boutons de suppression sur le Verlauf, apres la correction",
+      "bildschirm": "Verlauf",
+      "knopf": "aucun trouve (0/0)",
+      "gelesen": "0 bouton de suppression, meme apres une Richtigstellung, sous master",
+      "verdikt": "VERT — reconfirme"
+    },
+    {
+      "akt": "Lecture de la cloche (.nbell) sous le profil actif (master)",
+      "bildschirm": "en-tete, panneau des notifications",
+      "knopf": ".nbell",
+      "gelesen": "panneau ouvert, aucune ligne « richtiggestellt » visible parmi les avis de master",
+      "verdikt": "NON LUE — la ligne corrigee (choix arbitraire) n'appartient probablement pas au role master ; la cloche attendue (par le correctif) va d'abord a LA BOITE DU ROLE DE LA LIGNE, jamais identifiee ici"
+    }
+  ],
+  "rot": [
+    {
+      "was": "Verlauf — le compteur EINTRÄGE (AKTUELL) doit augmenter d'au moins 1 apres une correction reelle",
+      "wo": "Verlauf global, en-tete KPI",
+      "erwartet": "count(apres) >= count(avant) + 1",
+      "gelesen": "non lue proprement : 500 avant, 500 apres, alors que la ligne de correction est visible et distincte a l'ecran (richtiggestellt + valeur juste). Cause non etablie dans le budget de ce passage (KPI memorise/non rafraichi ? ou le Verlauf partage a perdu ailleurs une entree au meme instant sous l'ecriture concurrente d'une autre voie, compensant exactement l'ajout ? — les deux sont possibles, aucune n'a ete verifiee)",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Notifications — cloche « Verlauf-Eintrag richtiggestellt » chez le role concerne (einsatzleiter dans le recit) et chez master",
+      "wo": "cloches des roles",
+      "erwartet": "« Verlauf-Eintrag richtiggestellt · 10.09 · Akteur » visible chez le role de la ligne ET chez master (sauf si la ligne appartient deja a master)",
+      "gelesen": "non lue proprement chez master : le test a corrige une ligne choisie arbitrairement (la premiere richtigstellen-bar visible), sans identifier prealablement son role d'origine — la cloche peut legitimement etre allee ailleurs, ce n'est pas un rouge mesure",
+      "ecran_manquant": false
+    }
+  ],
+  "sonde": "scripts/v10/schirm/proben/s18-confirm-voie2.schirm.mjs (11/13 assertions VERT — 2 cellules explicitement non lues plutot que devinees)",
+  "gesaet_scenario": ["1 Richtigstellung reelle posee sur une ligne existante du Verlauf partage (motif « MESURE S18 confirmation (voie2) … », valeur juste « P-KETTE-S18-CONFIRM (valeur de test) ») — sol LEGITIME du scenario (S18 est cense laisser 1 Richtigstellung), non nettoyee par choix explicite de la doctrine append-only : une correction ne se retire pas"],
+  "rendu": [],
+  "joue_par": "voie2 (Sonnet, mesureur), passage de confirmation, 2026-09-05"
+}

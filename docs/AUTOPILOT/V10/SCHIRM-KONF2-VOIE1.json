@@ -1,0 +1,523 @@
+{
+  "joue_le": "2026-09-06T03:18:52.959Z",
+  "rapport": "SCHIRM-KONF2-VOIE1.json",
+  "aufruf": "--serveur --url http://localhost:4194 --profil C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie1 --filtre k075-084-konf2",
+  "base": "http://localhost:4194",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "k075-084-konf2-voie1",
+      "origine": "KORREKTUREN-REGISTER.json K075-K040 — territoire Wochenplan, Material & cascade, voie1",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectee"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif au depart"
+        },
+        {
+          "ok": true,
+          "phrase": "PLANUNG > Wochenplan atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "« + Baustelle » cree BS1 (P-KETTE-K7X-BS1-8tgxn)"
+        },
+        {
+          "ok": true,
+          "phrase": "deuxieme « + Baustelle » cree BS2 (P-KETTE-K7X-BS2-8tgxn)"
+        },
+        {
+          "ok": true,
+          "phrase": "porteurs P-KETTE crees (A=true, B=true)"
+        },
+        {
+          "ok": true,
+          "phrase": "role Material actif"
+        },
+        {
+          "ok": true,
+          "phrase": "PLANUNG > Material-QR atteint (role Material)"
+        },
+        {
+          "ok": true,
+          "phrase": "BS1 (P-KETTE-K7X-BS1-8tgxn) supprime (cascade)"
+        },
+        {
+          "ok": false,
+          "phrase": "Austritt de P-KETTE-K81-EX-8tgxn (suppression Stammdaten) — echec"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_planung_wochenplan": {
+          "wo": "gruppe",
+          "imGruppe": 10,
+          "imMenu": 61
+        },
+        "k076_semaine_affichee_au_chargement": {
+          "ok": true,
+          "valeur": "4",
+          "libelle": "KW 36 · 31.08-06.09.26",
+          "indexParmi": 4,
+          "total": 9
+        },
+        "k075_remplissage": {
+          "chips": 7,
+          "ajoute": true,
+          "champsAvant": [
+            {
+              "i": 0,
+              "x": 489,
+              "valeur": ""
+            },
+            {
+              "i": 1,
+              "x": 771,
+              "valeur": ""
+            }
+          ],
+          "resultat": [
+            {
+              "colonneX": 489,
+              "nomPose": "P-KETTE-K75-D0-8tgxn",
+              "ok": true
+            },
+            {
+              "colonneX": 771,
+              "nomPose": "P-KETTE-K75-D1-8tgxn",
+              "ok": true
+            }
+          ]
+        },
+        "k075_apres_f5": {
+          "rouvert": true,
+          "k075Apres": []
+        },
+        "k083_bs2": {
+          "ok": true,
+          "addBtnInfo": {
+            "trouve": true,
+            "tag": "BUTTON",
+            "texte": "Baustelle",
+            "disabled": false
+          },
+          "avantTitres": 0,
+          "apresTitres": 2
+        },
+        "navi_wahl_verwaltung_stammdaten": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 61
+        },
+        "k077_mitarbeiter_crees": {
+          "creA": {
+            "ok": true,
+            "lu": "P-KETTE-K77-A-8tgxn"
+          },
+          "creB": {
+            "ok": true,
+            "lu": "P-KETTE-K77-B-8tgxn"
+          }
+        },
+        "navi_wahl_planung_material_qr": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 12
+        },
+        "k077_ouvre_article": {
+          "ok": true,
+          "titre": "FINALTEST Funkgerät"
+        },
+        "k077_ausgabe_a": {
+          "starte": true,
+          "posEmpf": {
+            "ok": false,
+            "mode": "select",
+            "options": [
+              "Direkt an Mitarbeiter / Baustelle",
+              "Am Ausgabeort ablegen — spätere Bestätigung"
+            ]
+          },
+          "finalBtn": {
+            "disabled": true,
+            "titre": "Keine Ausgabe möglich: Dieser Artikel ist nicht im Lager."
+          },
+          "clicOk": false,
+          "toasts": []
+        },
+        "k077_ausgabe_b": {
+          "starte": false,
+          "posEmpf": {
+            "ok": false,
+            "mode": "select",
+            "options": [
+              "Direkt an Mitarbeiter / Baustelle",
+              "Am Ausgabeort ablegen — spätere Bestätigung"
+            ]
+          },
+          "finalBtn": {
+            "disabled": true,
+            "titre": "Keine Ausgabe möglich: Dieser Artikel ist nicht im Lager."
+          },
+          "clicOk": false,
+          "toasts": []
+        },
+        "k077_position_avant_verlust": {
+          "trouve": false
+        },
+        "k077_clic_verlust": {
+          "ok": false,
+          "motif": "ligne introuvable"
+        },
+        "k077_verlust_toast": null,
+        "k077_position_apres_verlust": {
+          "trouve": false
+        },
+        "k079_ouvert_bs1_pour_suppression": true,
+        "k079_clic_del": true,
+        "k079_dlg_suppression": {
+          "presente": true,
+          "titre": "Baustelle wirklich vollständig löschen?",
+          "texte": "P-KETTE-K7X-BS1-8tgxn",
+          "champs": [
+            {
+              "tag": "INPUT",
+              "valeur": "",
+              "placeholder": "LÖSCHEN"
+            }
+          ],
+          "boutons": [
+            {
+              "texte": "Abbrechen",
+              "disabled": false
+            },
+            {
+              "texte": "OK, löschen",
+              "disabled": true
+            }
+          ]
+        },
+        "k079_clic_ok_suppression": {
+          "ok": true
+        },
+        "k079_position_apres_suppression": {
+          "trouve": false
+        },
+        "k079_lager_apres_suppression": "📦 FINALTEST Funkgerät M-4C3708 · Sonstiges Gruppe: Sonstiges 0 im Lager · 6 draußen Ausgeben / Zurücknehmen🖨 Einzeletikett",
+        "k081_courant_avant": {
+          "chips": 7,
+          "ajoute": true,
+          "champsAvant": [
+            {
+              "i": 0,
+              "x": 489,
+              "valeur": ""
+            },
+            {
+              "i": 1,
+              "x": 771,
+              "valeur": ""
+            }
+          ],
+          "resultat": [
+            {
+              "colonneX": 489,
+              "nomPose": "P-KETTE-K81-EX-8tgxn",
+              "ok": true
+            },
+            {
+              "colonneX": 771,
+              "nomPose": "P-KETTE-K81-EX-8tgxn",
+              "ok": true
+            }
+          ]
+        },
+        "k081_bs3_semaine_suivante": {
+          "ok": true,
+          "addBtnInfo": {
+            "trouve": true,
+            "tag": "BUTTON",
+            "texte": "Baustelle",
+            "disabled": false
+          },
+          "avantTitres": 0,
+          "apresTitres": 2
+        },
+        "k081_suivant_avant": {
+          "chips": 7,
+          "ajoute": true,
+          "champsAvant": [
+            {
+              "i": 0,
+              "x": 489,
+              "valeur": ""
+            },
+            {
+              "i": 1,
+              "x": 771,
+              "valeur": ""
+            }
+          ],
+          "resultat": [
+            {
+              "colonneX": 489,
+              "nomPose": "P-KETTE-K81-EX-8tgxn",
+              "ok": true
+            },
+            {
+              "colonneX": 771,
+              "nomPose": "P-KETTE-K81-EX-8tgxn",
+              "ok": true
+            }
+          ]
+        },
+        "k081_austritt_suppression": {
+          "ok": false,
+          "grund": "bouton suppression introuvable sur la ligne"
+        },
+        "k082_clic_cloche": {
+          "ok": false,
+          "motif": "cloche introuvable"
+        },
+        "k082_lecture_cloche": {
+          "clicCloche": {
+            "ok": false,
+            "motif": "cloche introuvable"
+          },
+          "extraitBell": null
+        },
+        "nettoyage_k075_084": "BS2/BS3 + P-KETTE-K77-A/B nettoyes (au mieux)",
+        "k1v1_akte": {
+          "K075": [
+            {
+              "akt": "S02/S03 — LE CHAMP « GEMELDET ALS » QUI REVENAIT VIDE : unpackWeek#perDay complete a SEPT (`sieben`) ; la cause (App.jsx `setP` -> `Object.assign(perDay[d], patch)` sur une ligne plus courte que 7) ne peut plus lever d'exception",
+              "bildschirm": "PLANUNG > Wochenplan > detail du Kasten, colonnes « Gemeldet als » (input[list=k2-manames]), avant/apres F5",
+              "knopf": "input Gemeldet als (toutes colonnes de jour actives)",
+              "gelesen": "{\"chips\":7,\"poses\":[{\"colonneX\":489,\"nomPose\":\"P-KETTE-K75-D0-8tgxn\",\"ok\":true},{\"colonneX\":771,\"nomPose\":\"P-KETTE-K75-D1-8tgxn\",\"ok\":true}],\"apresF5\":[],\"nbAttendu\":2,\"nbRevenu\":0}",
+              "verdikt": "ROUGE — seules 0/2 colonnes relisent leur nom apres F5 (partiel)"
+            }
+          ],
+          "K076": [
+            {
+              "akt": "DECISION 25 CABLEE — `laufendeWocheFehlt`/`indexMitWoche` (ladneplan.js) + App.jsx l.819 : au chargement, `wi` pointe la semaine COURANTE (creee si absente), jamais la plus ancienne (-240 jours)",
+              "bildschirm": "PLANUNG > Wochenplan, au premier chargement — select .wp (WeekPicker)",
+              "knopf": "n/a (lecture)",
+              "gelesen": "{\"ok\":true,\"valeur\":\"4\",\"libelle\":\"KW 36 · 31.08-06.09.26\",\"indexParmi\":4,\"total\":9}",
+              "verdikt": "VERT — la semaine affichee au chargement porte une date de la semaine courante (« KW 36 · 31.08-06.09.26 »), pas une semaine ancienne"
+            }
+          ],
+          "K077": [
+            {
+              "akt": "verlustBuchen({empfaenger}) FACULTATIF et VERIFIE a la porte ; verteilungRejeu decharge (jamais ne sert) verlust/schaden — Kowalski/Muller du banc : porteur nomme perd exactement sa part, l'autre garde la sienne",
+              "bildschirm": "PLANUNG > Material-QR — carte de position ouverte (BS1) avant/apres Verlust ; sheet Verlust (Empfänger prefilled)",
+              "knopf": "✖ Verlust (ligne Journal de A) puis « Verlust buchen »",
+              "gelesen": "{\"empfPrefillAttendu\":\"P-KETTE-K77-A-8tgxn\",\"empfPrefillLu\":null,\"positionAvant\":{\"trouve\":false},\"positionApresVerlust\":{\"trouve\":false},\"aEncoreA\":false,\"aEncoreB\":false}",
+              "verdikt": "ROUGE — empfPrefill=null (attendu P-KETTE-K77-A-8tgxn) ; aEncoreA=false (attendu false) ; aEncoreB=false (attendu true) ; texte lu: "
+            }
+          ],
+          "K078": [
+            {
+              "akt": "Prealable (position BS1 issue du Verlust K077)",
+              "bildschirm": "n/a",
+              "knopf": "n/a",
+              "gelesen": "prealable K077 non atteint",
+              "verdikt": "ROUGE — prealable non construit"
+            }
+          ],
+          "K079": [
+            {
+              "akt": "S77 — CE QUI EST DEHORS NE RENTRE PAS PARCE QU'ON A SUPPRIME LE KASTEN : une position (article × Baustelle) au net > 0 SURVIT ENTIERE, marquee baustelleEntfallen, jamais rendue au Lager",
+              "bildschirm": "PLANUNG > Material-QR — position de BS1 apres suppression du Kasten ; Bestand du Lager (📦 Artikel) avant/apres",
+              "knopf": "🗑 (suppression du Kasten BS1)",
+              "gelesen": "{\"supprBS1\":{\"ok\":true},\"positionApresSuppression\":{\"trouve\":false},\"lagerAvant\":null,\"lagerApresSuppression\":\"📦 FINALTEST Funkgerät M-4C3708 · Sonstiges Gruppe: Sonstiges 0 im Lager · 6 draußen Ausgeben / Zurücknehmen🖨 Einzeletikett\",\"lagerPasGonfle\":null}",
+              "verdikt": "ROUGE — supprBS1.ok=true, survit=false, lagerPasGonfle=null (avant=null, apres=📦 FINALTEST Funkgerät M-4C3708 · Sonstiges Gruppe: Sonstiges 0 im Lager · 6 draußen Ausgeben / Zurücknehmen🖨 Einzeletikett)"
+            }
+          ],
+          "K080": [
+            {
+              "akt": "S77 (suite) — offeneRueckgaben lit la marque et rend baustelleEntfallen/entfallenFrist = date de suppression + RADAR_TAGE (7j calendaires Berlin) ; l'ecran porte le chip « 🚪 Baustelle gelöscht · Frist: … » AVANT le retard",
+              "bildschirm": "PLANUNG > Material-QR — position de BS1, chip orange dans l'en-tete de la carte",
+              "knopf": "n/a (lecture)",
+              "gelesen": "{\"chipVu\":false,\"ueberfaelligVu\":false}",
+              "verdikt": "ROUGE — chipVu=false, ueberfaelligVu=false (texte: )"
+            }
+          ],
+          "K081": [
+            {
+              "akt": "S33 — LA BRANCHE WOCHENPLAN DE LA CASCADE DE L'AUSTRITT : austrittSchichten/austrittZelleLeeren — seules les cases STRICTEMENT APRES le Stichtag (=jour de l'Austritt) partent ; le POSTE reste ouvert",
+              "bildschirm": "PLANUNG > Wochenplan — Kasten BS2 (semaine courante, <= Stichtag) et BS3 (semaine suivante, > Stichtag), colonnes « Gemeldet als » avant/apres l'Austritt",
+              "knopf": "🗑 (suppression Stammdaten de P-KETTE-K81-EX)",
+              "gelesen": "{\"nbCourantAvantRempli\":2,\"nbCourantApresRempli\":0,\"nbSuivantAvantRempli\":2,\"nbSuivantApresVide\":0,\"nbSuivantTotal\":0,\"k081CourantApres\":null,\"k081SuivantApres\":null}",
+              "verdikt": "ROUGE — courant 0/2 (attendu = tout garde) ; suivant vide 0/0 (attendu = tout vide)"
+            }
+          ],
+          "K082": [
+            {
+              "akt": "S63 — « AUSFALL (NICHT BEZAHLT) » N'EST PLUS « STORNIERT » : le titre de la cloche suit le STATUT reel (stornoLabel -> statusWirkung().label) pour la famille Ausfall ; « Baustelle storniert » reste reserve au seul Storniert",
+              "bildschirm": "cloche 🔔 (NotificationCenter) — meldungen groupees pour BS2 (un jour Storniert + un jour Ausfallschicht unbezahlt)",
+              "knopf": "🔔",
+              "gelesen": "{\"statutsPoses\":null,\"clicCloche\":{\"ok\":false,\"motif\":\"cloche introuvable\"},\"extraitBell\":null}",
+              "verdikt": "ROUGE ou lecture incomplete — statutsPoses=null, clicCloche={\"ok\":false,\"motif\":\"cloche introuvable\"}, extrait=«null»"
+            }
+          ],
+          "K083": [
+            {
+              "akt": "« ＋ BAUSTELLE » CLIQUE, AUCUNE BAUSTELLE N'APPARAISSAIT — verrou synchrone useRef (addB), tuile <button> desarmee en lecture seule (S20), commentaire JSX au-dessus du .map (S04), decision 25 (vraie cause du Kasten sur une semaine vieille)",
+              "bildschirm": "PLANUNG > Wochenplan, bouton « ＋ Baustelle »",
+              "knopf": "button.btn-dark (＋ Baustelle)",
+              "gelesen": "{\"ok\":true,\"addBtnInfo\":{\"trouve\":true,\"tag\":\"BUTTON\",\"texte\":\"Baustelle\",\"disabled\":false},\"avantTitres\":0,\"apresTitres\":2}",
+              "verdikt": "ROUGE — {\"ok\":true,\"addBtnInfo\":{\"trouve\":true,\"tag\":\"BUTTON\",\"texte\":\"Baustelle\",\"disabled\":false},\"avantTitres\":0,\"apresTitres\":2}"
+            }
+          ],
+          "K084": [
+            {
+              "akt": "BANCS VOISINS RESSERRES (lauf500.familie13 : 2e suppression n'ajoute aucun effet ; lauf500.querschnitt ACTE10 : comptoir mesure 10-3=7 ; agenten-axe-r11-a8 : phrase neuve nommee, 1->2)",
+              "bildschirm": "n/a — trois fichiers de bancs (vitest)",
+              "knopf": "n/a",
+              "gelesen": "resserrement d'assertions dans des fichiers de test existants ; leur SUJET (suppression d'un chantier ne remplit pas le Lager) est celui mesure a l'ecran par K079/K080",
+              "verdikt": "ANNULE — kein Bildschirm : trois resserrements de bancs existants, zero surface d'ecran qui leur soit propre ; le COMPORTEMENT qu'ils epinglent est deja lu a l'ecran ci-dessus (K079/K080)"
+            }
+          ]
+        },
+        "k1v1_rot": {
+          "K075": [
+            {
+              "was": "Chaque colonne « Gemeldet als » remplie garde son nom apres F5",
+              "wo": "PLANUNG > Wochenplan > Kasten BS1",
+              "erwartet": "2 colonnes non vides",
+              "gelesen": "[]",
+              "ecran_manquant": false
+            }
+          ],
+          "K076": [],
+          "K077": [
+            {
+              "was": "Apres Verlust(2) nomme A : A absent, B present (somme=3)",
+              "wo": "PLANUNG > Material-QR, position BS1",
+              "erwartet": "« P-KETTE-K77-A-8tgxn » absent, « P-KETTE-K77-B-8tgxn » present",
+              "gelesen": "",
+              "ecran_manquant": true
+            }
+          ],
+          "K078": [],
+          "K079": [
+            {
+              "was": "Position BS1 survit, Lager inchange apres suppression du Kasten",
+              "wo": "PLANUNG > Material-QR",
+              "erwartet": "position presente, Bestand identique",
+              "gelesen": "{\"positionApresSuppression\":{\"trouve\":false},\"lagerApres\":null,\"lagerApresSuppression\":\"📦 FINALTEST Funkgerät M-4C3708 · Sonstiges Gruppe: Sonstiges 0 im Lager · 6 draußen Ausgeben / Zurücknehmen🖨 Einzeletikett\"}",
+              "ecran_manquant": false
+            }
+          ],
+          "K080": [
+            {
+              "was": "Chip « 🚪 Baustelle gelöscht · Frist: … », pas encore « überfällig »",
+              "wo": "PLANUNG > Material-QR, position BS1",
+              "erwartet": "chip present, überfällig absent",
+              "gelesen": "(position absente)",
+              "ecran_manquant": true
+            }
+          ],
+          "K081": [
+            {
+              "was": "Semaine courante intacte, semaine suivante videe apres Austritt",
+              "wo": "PLANUNG > Wochenplan, BS2 + BS3",
+              "erwartet": "courant inchange, suivant vide",
+              "gelesen": "{\"nbCourantAvantRempli\":2,\"nbCourantApresRempli\":0,\"nbSuivantAvantRempli\":2,\"nbSuivantApresVide\":0,\"nbSuivantTotal\":0}",
+              "ecran_manquant": false
+            }
+          ],
+          "K082": [
+            {
+              "was": "Titres distincts « Storniert » / « Ausfall (nicht bezahlt) » a la cloche",
+              "wo": "🔔 NotificationCenter",
+              "erwartet": "deux titres distincts pour BS2, jamais fondus sous « Baustelle storniert »",
+              "gelesen": "statutsPoses=null extrait=null",
+              "ecran_manquant": true
+            }
+          ],
+          "K083": [
+            {
+              "was": "Une Baustelle apparait au clic « + Baustelle »",
+              "wo": "PLANUNG > Wochenplan",
+              "erwartet": "exactement 1 tuile nommee apres le clic",
+              "gelesen": "{\"ok\":true,\"addBtnInfo\":{\"trouve\":true,\"tag\":\"BUTTON\",\"texte\":\"Baustelle\",\"disabled\":false},\"avantTitres\":0,\"apresTitres\":2}",
+              "ecran_manquant": false
+            }
+          ],
+          "K084": []
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "ROUGE",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie1",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 0,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": false,
+    "cle": null,
+    "echeance": null,
+    "perime": false,
+    "relevable": false,
+    "motif": "aucune cle sb-<ref>-auth-token portant un access_token non vide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": true,
+    "code": "ja",
+    "grund": "couloir « s100k2-voie1 » sans session copiee, formulaire de connexion tenu, coffre pose : la session naitra DANS cette fenetre, avec sa propre famille de refresh token — le maitre de Wilfrid n'est pas touche (K-1715 §2)",
+    "karte": "carte de couloir « s100k2-voie1 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-06T03:02:06.600Z (session copiee : non)",
+    "versucht": true,
+    "geste": "angemeldet",
+    "ergebnis": {
+      "lebt": true,
+      "zustand": "angemeldet",
+      "grund": "la barre laterale est rendue apres le collage",
+      "sekunden": 20.1
+    }
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

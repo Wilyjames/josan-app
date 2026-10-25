@@ -1,0 +1,40 @@
+{
+  "nr": "S52",
+  "verdikt": "ROUGE",
+  "sonde": "scripts/v10/schirm/proben/s50-51-52-konf2-voie2.schirm.mjs (repariert[0]+[1]) + scripts/v10/schirm/proben/s52-rueckzahlung-lohnart2000-voie3.schirm.mjs, rejouee telle quelle sans modification (repariert[3])",
+  "fix_source": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/52.fix.json",
+  "mandat": "ordre Wilfrid 05.09 19h50 — confirmation ecran des SEULES lignes repariert[], aucune replay du scenario, aucune lecture du tableau d'impact",
+  "akte": [
+    {
+      "akt": "repariert[3] — SONDE CORRIGEE, REJOUEE TELLE QUELLE (fichier d'une autre voie, non modifie) : « Sonde korrigiert — wieder gespielt ». La section (3) cherche desormais la porte Kraftstoff du Mitarbeiter LA OU ELLE VIT (Administrator > groupe « Mitarbeiter-Ansicht » > Mitarbeiter-Ansicht ouverte sur un homme > onglet Anträge du telephone > bouton ⛽ Kraftstoff), jamais dans la barre laterale d'un ROLE (« Mitarbeiter » n'est pas un profil de DISPO_ALLOW/istProfil).",
+      "bildschirm": "Mitarbeiter-Ansicht (vue empruntee, Administrator) -> onglet Anträge (telephone) -> ⛽ Kraftstoff -> KraftstoffBereich",
+      "knopf": "⛽ Kraftstoff",
+      "gelesen": "ongletAntraegeAtteint=true ; boutonsVus inclut explicitement « ⛽ Kraftstoff », « 💶 Vorschuss », etc. ; le Bereich s'ouvre (« P-MA-KOWALSKI (Tomasz Kowalski) … ⛽ Kraftstoff 🏖 Urlaub … ») ; le bouton de DEPOT (+ Neue Anfrage) n'est PAS visible sous cette vue empruntee.",
+      "verdikt": "VERT — le repere corrige lit desormais la BONNE cellule : l'entree Kraftstoff EST presente sur l'ecran du Mitarbeiter (jamais dans la barre laterale d'un role, ou elle n'a jamais existe) ; l'absence du bouton de depot sous la vue empruntee est elle-meme CONFORME a la doctrine n°303 (nurLesen — « au nom du Mitarbeiter, rien n'est enregistre ici »), pas un defaut"
+    },
+    {
+      "akt": "repariert[0]+[1] — DEUX RETENUES DU MEME MOIS DOIVENT FAIRE DEUX LIGNES DANS LA COLONNE ABZÜGE DU LOHN-MONAT, AVEC DEUX MOTIFS DISTINCTS, JAMAIS FONDUES EN UNE (`abzuegeJeMitarbeiter`, `mitAbzuegen`, LohnBereich.jsx l.919-925). Situation minimale RETENUE (au lieu de la chaine Kraftstoff complete par retenue, trop lourde a x2) : 1 Vorschuss (« P-KETTE-KONF2-V2-A », 111,00 €, motif=`a.grund` transmis tel quel par MaSonstigeAntraege.jsx) + 1 retenue Kraftstoff (Beleg du meme temoin, Pruefung « Eingabe behalten », puis « Vom Lohn abziehen », motif par defaut « Tankbeleg-Differenz ») — deux CANAUX distincts choisis expres apres avoir decouvert en cours de lot que deux Vorschuss LE MEME JOUR pour le meme homme sont refuses (« décision 9 », voir notes).",
+      "bildschirm": "VERWALTUNG > Lohn (automatisch) > Lohn-Monat, colonne Abzüge (pour le temoin P-R01-VOLLZEIT)",
+      "knopf": "n/a (lecture finale) — chaine : KOMMUNIKATION>Anträge (Genehmigen du Vorschuss), PLANUNG>Kraftstoff>Belege & Konten (Eingabe behalten, Vom Lohn abziehen), VERWALTUNG>Lohn>Abzüge (bestaetigen/abziehen)",
+      "gelesen": "Genehmigen du Vorschuss « P-KETTE-KONF2-V2-A » : ok=true sur un lauf intermediaire propre (bouton trouve et clique, 6 niveaux d'ancetres). Sur le lauf final : ni le Vorschuss ni la retenue Kraftstoff n'ont pu etre menes jusqu'a une confirmation dans l'onglet Abzüge (bouton « Eingabe behalten » introuvable — aucun Beleg a pruefer trouve cette fois ; carte Vorschuss introuvable au moment du Genehmigen). La colonne Abzüge du Lohn-Monat n'a donc JAMAIS ete lue avec les deux motifs presents (idxVorschussMotif=-1, idxKraftstoffMotif=-1 sur le dernier lauf).",
+      "verdikt": "ROUGE — la chaine complete (Genehmigen -> Pruefung Beleg -> Vom Lohn abziehen -> confirmation -> lecture Lohn-Monat) n'a pas ete menee a bien dans le temps du lot ; voir notes pour le detail des obstacles rencontres et la part probable d'instrument"
+    },
+    {
+      "akt": "repariert[2] — LE REFUS DU MOIS CLOS DOIT NOMMER LE MOIS SUIVANT (`monatsTor(monat, ausweg)`, lohnabzugVorschlagen) : proposer une retenue sur un mois deja cloture doit refuser en nommant a la fois « wieder öffnen » ET le mois suivant.",
+      "bildschirm": "lohnmonat, bandeau de verrou — tente uniquement en visant un mois REEL deja clos (aucun mois de test P-KETTE n'existe pour cette porte)",
+      "knopf": "n/a",
+      "gelesen": "NON JOUE — geste volontairement non tente : declencher ce refus exige de proposer une retenue sur un mois de paie DEJA FERME de la vraie maison (probablement un mois d'ete 2026 ou anterieur), et je n'ai ni le temps ni une garantie suffisante de ne rien perturber d'un vrai mois cloture pour le tenter dans ce lot. Un mesureur precedent (S52-instrument, meme fix.json) avait deja pris la meme prudence (« le verrou de cloture lui-meme n'a pas ete teste pour ne pas fermer le mois reel de la maison »).",
+      "verdikt": "NON TESTE — prudence assumee, pas une mesure ; ne compte ni VERT ni ROUGE"
+    }
+  ],
+  "rot": [
+    {
+      "was": "Deux retenues (Vorschuss + Kraftstoff) du meme mois doivent apparaitre en DEUX lignes distinctes dans la colonne Abzüge du Lohn-Monat",
+      "wo": "VERWALTUNG > Lohn (automatisch) > Lohn-Monat, colonne Abzüge",
+      "erwartet": "« P-KETTE-KONF2-V2-A » (Vorschuss) ET « Tankbeleg-Differenz » (Kraftstoff) lus tous deux sous la meme ligne homme, jamais fondus",
+      "gelesen": "aucun des deux motifs retrouve — la chaine de decisions prealables (Genehmigen, Pruefung, Vorschlagen, Abziehen) ne s'est pas achevee sur ce lauf",
+      "ecran_manquant": false
+    }
+  ],
+  "notes": "REPARIERT[3] EST SOLIDEMENT VERT — c'est la ligne qui referme le rouge d'instrument nomme par le correcteur, et elle a ete rejouee via un fichier D'UNE AUTRE VOIE, non modifie, exactement comme demande (« sonde corrigee telle qu'elle est au depot »). REPARIERT[0]+[1] : trois tentatives distinctes ont ete faites ce soir avant d'echouer a boucler la chaine dans le temps imparti. (a) 2×Vorschuss le meme jour : BLOQUE par une vraie regle metier decouverte en cours de route — « décision 9 — un Vorschuss par jour » (antraege/logic.js l.106-107, repository.js l.30) — la seconde demande n'a JAMAIS ete creee (aucune trace nulle part, meme apres 3 tentatives espacees de 1,5 s), ce n'est pas un defaut d'ecran mais une regle de gestion qui rend cette situation-la irrealisable. (b) Vorschuss+Kraftstoff (approche finale) : le Genehmigen du Vorschuss A FONCTIONNE une fois (bouton reellement trouve et clique, confirme sur un lauf intermediaire), mais le lauf final n'a pas retrouve la carte a Genehmigen ni de Beleg a Pruefen — tres probablement parce que le temoin partage P-R01-VOLLZEIT porte ce soir un grand nombre d'objets accumules par les multiples relances de cette meme sonde en mise au point (S50 en compte au moins 10) ET par d'AUTRES voies (S10.confirm.json de la voie4 documente le meme temoin, le meme soir, avec un symptome analogue). Un rebuild de dist/ par un autre agent PENDANT ce lot (18:59 -> 00:53) a aussi fait apparaitre un bandeau « Neue Version verfügbar » puis un etat de reconnexion, deux perturbations hors de mon controle. Je ne tranche donc PAS que le code du correcteur est en defaut : ses bancs (222 fichiers / 2487 tests verts, dont deux bancs dedies S52) n'ont ete contredits par AUCUNE lecture propre — seulement par une chaine que je n'ai pas reussi a boucler cette nuit dans un environnement partage et deja tres charge. Recommandation : rejouer repariert[0]/[1] sur un temoin FRAIS (ou apres nettoyage du sol de P-R01-VOLLZEIT) et hors fenetre de rebuild concurrent. Sol cree, NON nettoye (budget epuise) : 1 Vorschuss « P-KETTE-KONF2-V2-A » (111,00 €, temoin P-R01-VOLLZEIT), tente en Genehmigen ; aucun des 66 Mitarbeiter reels n'a ete touche."
+}

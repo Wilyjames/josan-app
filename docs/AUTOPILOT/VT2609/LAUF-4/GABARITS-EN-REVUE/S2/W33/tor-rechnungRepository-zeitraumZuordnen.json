@@ -1,0 +1,15 @@
+{
+  "familie": "tor-rechnungRepository-zeitraumZuordnen",
+  "schirm": "postfach",
+  "braucht": ["baustellen", "nr", "von", "bis"],
+  "toren": ["rechnungRepository.zeitraumZuordnen"],
+  "schritte": [
+    { "waehle": ".plan-toolbar .jw-knopf", "text": "${eingabe.baustellen.0}" },
+    { "klick": ".seg button:has-text(\"Rechnung\")" },
+    { "fuelle": "label:has-text(\"Einsatzzeitraum von\") input", "wert": "$eingabe.von" },
+    { "fuelle": "label:has-text(\"Einsatzzeitraum von\") ~ label input", "wert": "$eingabe.bis" },
+    { "waehle": ".drow .jw-knopf", "wert": "$eingabe.nr" },
+    { "klick": ".drow button:has-text(\"Rechnung zuordnen\")" }
+  ],
+  "anmerkung": "RÜCKWEG écarté par mesure, pas par hypothèse (règle 5 bis) : DEUX appelants existent pour cette porte — RechnungAbgleich.jsx:127/sendZeitraum (écran ln, onglet Rechnungen, mode Leistungszeitraum) ET BaustellenPostfach.jsx:300/addRechnung (écran autonome « postfach », panneau ➕ Dokument hinzufügen). Le PREMIER ne peut mathématiquement PAS produire les gestes mesurés : ses Von/Bis (zeitraumAlsTage, rechnung.js:390-409) sont des index de jour 0..6 BORNÉS À LA SEULE semaine affichée (`week`, un seul objet semaine) — il ne peut jamais écrire un keys[] à travers plusieurs semaines. Vérifié sur les 5 gestes #kontrolle (node -e sur le drehbuch) : TOUS portent exactement les 3 mêmes semaines-tags (23.11-29.11.26, 30.11-06.12.26, 07.12-13.12.26) pour UNE seule Baustelle — la signature du SECOND appelant, dont `weeks` (pluriel, toutes les semaines) et `ziele` (`zielBefund`) traversent librement plusieurs semaines via des dates ISO absolues (vD_iso/bD_iso). Pas d'ambiguïté : un seul chemin produit cette forme.\n\nParcours : sélecteur de dossier (.plan-toolbar .jw-knopf, JosanWahl par b.title en clair) → bouton de mode 🧾 Rechnung (.seg, typ passe à \"rechnung\", remonte l'AktionenPanel car `key={kasten.key}` à l'appel, BaustellenPostfach.jsx:1150) → RÈGLE 5 QUATER : Von/Bis de l'AktionenPanel se règlent PAR DÉFAUT sur `isoOf(ersterTag/letzterTag)` — les jours actifs de LA SEULE Baustelle ouverte dans SA PROPRE semaine (BaustellenPostfach.jsx:231-232), jamais le Leistungszeitraum visé par le geste : réglés explicitlement via ${eingabe.von}/${eingabe.bis} sur les deux <input type=\"date\"> natifs de DatumFeld (pas d'ancre propre, ciblés par le texte du <label> parent et son frère immédiat, seule paire Von/Bis affichée une fois le mode Rechnung actif) → Nr choisie dans le JosanWahl réel (option value={r.nr}, pas un id de remplacement) → bouton \"🧾 Rechnung zuordnen\" (:488) → hooks: addRechnung() → rechnungRepository.zeitraumZuordnen({keys:ziele.map(z=>z.key), nr, betrag:row.eingNetto (relu, pas saisi), von:vD_iso, bis:bD_iso, akteur, baustellen:ziele.map(z=>z.title), anr:zielAnr||null}). zielAnr se règle seul sur l'A-Nummer unique de la Baustelle ouverte s'il y en a une (BaustellenPostfach.jsx:230) — sans effet ici puisque la seule cible mesurée est cette même Baustelle (toujours incluse). Catalogue vérifié sans doublon."
+}

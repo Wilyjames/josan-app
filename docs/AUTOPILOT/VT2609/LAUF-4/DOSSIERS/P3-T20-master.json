@@ -1,0 +1,870 @@
+{
+ "porte_3": {
+  "hash_joue": "40737d8e7",
+  "profil": "master",
+  "paquet_servi": {
+   "serveur_lance_comment": "Vite par URL dans mon arbre : node node_modules/vite/bin/vite.js --port 5199 --strictPort ; jamais preview_start par nom",
+   "hash_joue": "40737d8e7",
+   "marqueurs_releves_avant_la_mesure": {
+    "vus": [
+     "josan:wochenplan:dichte",
+     "josan:tutorial:integriert",
+     "josan:navigation",
+     "josan:smart:aufschuebe"
+    ],
+    "sur": 7,
+    "manquants": [
+     "josan:assistent:dauerauftraege",
+     "josan:notify-abgewiesen",
+     "josan:plan-satz"
+    ],
+    "utilisables": true
+   },
+   "identite_ok": null,
+   "entree_servie": "main.jsx",
+   "zero_fiable": true,
+   "serveur": "vite-dev",
+   "barre_qui_s_applique": "① source ou Vite non minifie : les quatre marqueurs de NOMS avec leur compte (kastenFortsetzen, WOCHENPLAN_DICHTE_KEY, uebersetzungenLaden, zeilenOrdnen)"
+  }
+ },
+ "schirme": [
+  {
+   "id": "erfahrung-karte",
+   "ouverture": {
+    "hote": "ln",
+    "route": "harnais ?dev=dispo puis la tuile du profil — l officiel refuse faute d etats de session, qui ne voyagent pas",
+    "mesuree_a_l_ecran": false,
+    "forme": null,
+    "preuve": [
+     {
+      "porte": 1,
+      "pas": [
+       {
+        "anker": "erfahrung.wirt",
+        "present": false,
+        "balise": null,
+        "fait": false,
+        "constat": "PAS_ENCORE_NEE"
+       }
+      ]
+     }
+    ],
+    "note": "mesure SOUS MASTER (decision coordination, train 15) : la regle « LN seul » garde son exception de profil ecrite, einsatzleiter n ayant pas ln a son menu. LE REGISTRE A RATTRAPE, train 20 (40737d8e7) : `profil_conseille` vaut desormais « master ». L hote `ln` est JUSTE — LnwTab.jsx vit dans la vue ln — et mon crible qui exigeait `hote !== ln` etait un faux rouge, corrige. Ce qui reste absent du registre, et que je ne silence pas : la RAISON ecrite de l exception de profil.",
+    "base_attendue": null,
+    "etat_avant": {
+     "url": "http://localhost:5199/ln/kw42-2026?dev=dispo",
+     "voiles": 0,
+     "ancres": 184,
+     "chargement": false
+    },
+    "ancres_avant": {
+     "erfahrung.karte": 0
+    },
+    "etat_apres": {
+     "url": "http://localhost:5199/ln/kw42-2026?dev=dispo",
+     "voiles": 0,
+     "ancres": 184,
+     "chargement": false
+    },
+    "ancres_apres": {
+     "erfahrung.karte": 0
+    },
+    "nouvelles": [],
+    "cause_si_echec": "PORTE_PAS_NEE : aucun maillon de la chaine n etait jouable a l arrivee",
+    "voiles_sortie": {
+     "restants": 0
+    }
+   }
+  },
+  {
+   "id": "buero-kalender",
+   "ouverture": {
+    "hote": "lohnmonat",
+    "route": "harnais ?dev=dispo puis la tuile du profil — l officiel refuse faute d etats de session, qui ne voyagent pas",
+    "mesuree_a_l_ecran": false,
+    "forme": null,
+    "preuve": [
+     {
+      "porte": 1,
+      "pas": [
+       {
+        "anker": "buero-erfassungsart",
+        "present": false,
+        "balise": null,
+        "fait": false,
+        "constat": "PAS_ENCORE_NEE"
+       },
+       {
+        "anker": "buero-erfassung-tag",
+        "present": false,
+        "balise": null,
+        "fait": false,
+        "constat": "PAS_ENCORE_NEE"
+       },
+       {
+        "anker": "buero-erfassung-kalender",
+        "present": false,
+        "balise": null,
+        "fait": false,
+        "constat": "PAS_ENCORE_NEE"
+       },
+       {
+        "anker": "buero-kalender-karte",
+        "present": false,
+        "balise": null,
+        "fait": false,
+        "constat": "PAS_ENCORE_NEE"
+       }
+      ]
+     }
+    ],
+    "note": "hote « kalender » du registre ABSENT du menu master (mesure) ; lohnmonat essaye a sa place, et c est DIT",
+    "base_attendue": null,
+    "etat_avant": {
+     "url": "http://localhost:5199/lohnmonat?dev=dispo",
+     "voiles": 0,
+     "ancres": 147,
+     "chargement": false
+    },
+    "ancres_avant": {
+     "bk": 0,
+     "bk-aktionen": 0
+    },
+    "etat_apres": {
+     "url": "http://localhost:5199/lohnmonat?dev=dispo",
+     "voiles": 0,
+     "ancres": 147,
+     "chargement": false
+    },
+    "ancres_apres": {
+     "bk": 0,
+     "bk-aktionen": 0
+    },
+    "nouvelles": [],
+    "cause_si_echec": "PORTE_PAS_NEE : aucun maillon de la chaine n etait jouable a l arrivee",
+    "voiles_sortie": {
+     "restants": 0
+    }
+   }
+  },
+  {
+   "id": "lnw-vorbereitung",
+   "ouverture": {
+    "hote": "ln",
+    "route": "harnais ?dev=dispo puis la tuile du profil — l officiel refuse faute d etats de session, qui ne voyagent pas",
+    "mesuree_a_l_ecran": false,
+    "forme": null,
+    "preuve": [
+     {
+      "porte": 1,
+      "pas": [
+       {
+        "anker": "ln.lnw-vorbereitung",
+        "present": false,
+        "balise": null,
+        "fait": false,
+        "constat": "PAS_ENCORE_NEE"
+       }
+      ]
+     }
+    ],
+    "note": null,
+    "base_attendue": null,
+    "etat_avant": {
+     "url": "http://localhost:5199/ln/kw42-2026?dev=dispo",
+     "voiles": 0,
+     "ancres": 188,
+     "chargement": false
+    },
+    "ancres_avant": {
+     "lnw.schirm": 0,
+     "lnw.wahl": 0
+    },
+    "etat_apres": {
+     "url": "http://localhost:5199/ln/kw42-2026?dev=dispo",
+     "voiles": 0,
+     "ancres": 188,
+     "chargement": false
+    },
+    "ancres_apres": {
+     "lnw.schirm": 0,
+     "lnw.wahl": 0
+    },
+    "nouvelles": [],
+    "cause_si_echec": "PORTE_PAS_NEE : aucun maillon de la chaine n etait jouable a l arrivee",
+    "voiles_sortie": {
+     "restants": 0
+    }
+   }
+  },
+  {
+   "id": "stammdaten-kombinationen",
+   "ouverture": {
+    "hote": "stamm",
+    "route": "harnais ?dev=dispo puis la tuile du profil — l officiel refuse faute d etats de session, qui ne voyagent pas",
+    "mesuree_a_l_ecran": true,
+    "forme": "OUVERTE_A_L_ARRIVEE",
+    "preuve": [
+     {
+      "porte": 1,
+      "pas": []
+     }
+    ],
+    "note": null,
+    "base_attendue": "conteneur rendu SANS condition ; la LIGNE depend des donnees : compter les combinaisons",
+    "etat_avant": {
+     "url": "http://localhost:5199/stamm?dev=dispo",
+     "voiles": 0,
+     "ancres": 999,
+     "chargement": false
+    },
+    "ancres_avant": {
+     "stammdaten.kombinationen.zeile": 1
+    },
+    "etat_apres": {
+     "url": "http://localhost:5199/stamm?dev=dispo",
+     "voiles": 0,
+     "ancres": 999,
+     "chargement": false
+    },
+    "ancres_apres": {
+     "stammdaten.kombinationen.zeile": 1
+    },
+    "nouvelles": []
+   }
+  },
+  {
+   "id": "kraftstoff-verbrauch-woche",
+   "ouverture": {
+    "hote": "fuel",
+    "route": "harnais ?dev=dispo puis la tuile du profil — l officiel refuse faute d etats de session, qui ne voyagent pas",
+    "mesuree_a_l_ecran": true,
+    "forme": "OUVERT_PAR_NAVIGATION",
+    "preuve": [
+     {
+      "porte": 1,
+      "pas": [
+       {
+        "anker": "kraftstoff.reiter-verbrauch",
+        "present": true,
+        "balise": "button",
+        "fait": true,
+        "acte_de_navigation": true,
+        "nature_mesuree": {
+         "balise": "button",
+         "role": "tab",
+         "dataView": false,
+         "lien": false,
+         "dansCoque": false
+        }
+       }
+      ]
+     }
+    ],
+    "note": null,
+    "base_attendue": null,
+    "etat_avant": {
+     "url": "http://localhost:5199/fuel/kw42-2026?dev=dispo",
+     "voiles": 0,
+     "ancres": 180,
+     "chargement": false
+    },
+    "ancres_avant": {
+     "kraftstoff.verbrauch": 0
+    },
+    "etat_apres": {
+     "url": "http://localhost:5199/fuel/kw42-2026?dev=dispo",
+     "voiles": 0,
+     "ancres": 171,
+     "chargement": false
+    },
+    "ancres_apres": {
+     "kraftstoff.verbrauch": 1
+    },
+    "nouvelles": [
+     "kraftstoff.verbrauch"
+    ],
+    "voiles_sortie": {
+     "restants": 0
+    }
+   }
+  },
+  {
+   "id": "bericht-leser",
+   "ouverture": {
+    "hote": "berichte",
+    "route": "harnais ?dev=dispo puis la tuile du profil — l officiel refuse faute d etats de session, qui ne voyagent pas",
+    "mesuree_a_l_ecran": false,
+    "forme": null,
+    "preuve": [
+     {
+      "porte": 1,
+      "pas": [
+       {
+        "anker": "gf-bericht-leser",
+        "present": false,
+        "balise": null,
+        "fait": false,
+        "constat": "PAS_ENCORE_NEE"
+       }
+      ]
+     }
+    ],
+    "note": null,
+    "base_attendue": null,
+    "etat_avant": {
+     "url": "http://localhost:5199/berichte?dev=dispo",
+     "voiles": 0,
+     "ancres": 150,
+     "chargement": false
+    },
+    "ancres_avant": {
+     "bericht-leser": 0,
+     "bericht-leser-kopf": 0
+    },
+    "etat_apres": {
+     "url": "http://localhost:5199/berichte?dev=dispo",
+     "voiles": 0,
+     "ancres": 150,
+     "chargement": false
+    },
+    "ancres_apres": {
+     "bericht-leser": 0,
+     "bericht-leser-kopf": 0
+    },
+    "nouvelles": [],
+    "cause_si_echec": "PORTE_PAS_NEE : aucun maillon de la chaine n etait jouable a l arrivee",
+    "voiles_sortie": {
+     "restants": 0
+    }
+   }
+  },
+  {
+   "id": "unterkunft-haeuser",
+   "ouverture": {
+    "hote": "unterkunft",
+    "route": "harnais ?dev=dispo puis la tuile du profil — l officiel refuse faute d etats de session, qui ne voyagent pas",
+    "mesuree_a_l_ecran": true,
+    "forme": "OUVERT_PAR_LE_PAS",
+    "preuve": [
+     {
+      "porte": 1,
+      "pas": [
+       {
+        "anker": "unterkunft.seg-haeuser",
+        "present": true,
+        "balise": "button",
+        "fait": true,
+        "acte_de_navigation": false,
+        "nature_mesuree": {
+         "balise": "button",
+         "role": null,
+         "dataView": false,
+         "lien": false,
+         "dansCoque": false
+        }
+       }
+      ]
+     }
+    ],
+    "note": null,
+    "base_attendue": null,
+    "etat_avant": {
+     "url": "http://localhost:5199/unterkunft?dev=dispo",
+     "voiles": 0,
+     "ancres": 1110,
+     "chargement": false
+    },
+    "ancres_avant": {
+     "unterkunft.haeuser": 0
+    },
+    "etat_apres": {
+     "url": "http://localhost:5199/unterkunft?dev=dispo",
+     "voiles": 0,
+     "ancres": 182,
+     "chargement": false
+    },
+    "ancres_apres": {
+     "unterkunft.haeuser": 1
+    },
+    "nouvelles": [
+     "unterkunft.haeuser"
+    ],
+    "voiles_sortie": {
+     "restants": 0
+    }
+   }
+  },
+  {
+   "id": "lnw-bearbeiten",
+   "ouverture": {
+    "hote": "datencenter",
+    "route": "harnais ?dev=dispo puis la tuile du profil — l officiel refuse faute d etats de session, qui ne voyagent pas",
+    "mesuree_a_l_ecran": false,
+    "forme": null,
+    "preuve": [
+     {
+      "porte": 1,
+      "pas": [
+       {
+        "anker": "dokument.bearbeiten",
+        "present": false,
+        "balise": null,
+        "fait": false,
+        "constat": "PAS_ENCORE_NEE"
+       }
+      ]
+     }
+    ],
+    "note": null,
+    "base_attendue": null,
+    "etat_avant": {
+     "url": "http://localhost:5199/datencenter?dev=dispo",
+     "voiles": 0,
+     "ancres": 184,
+     "chargement": false
+    },
+    "ancres_avant": {
+     "lnw-bearbeiten": 0
+    },
+    "etat_apres": {
+     "url": "http://localhost:5199/datencenter?dev=dispo",
+     "voiles": 0,
+     "ancres": 184,
+     "chargement": false
+    },
+    "ancres_apres": {
+     "lnw-bearbeiten": 0
+    },
+    "nouvelles": [],
+    "cause_si_echec": "PORTE_PAS_NEE : aucun maillon de la chaine n etait jouable a l arrivee",
+    "voiles_sortie": {
+     "restants": 0
+    }
+   }
+  },
+  {
+   "id": "datencenter-nachweis-paket",
+   "ouverture": {
+    "hote": "datencenter",
+    "route": "harnais ?dev=dispo puis la tuile du profil — l officiel refuse faute d etats de session, qui ne voyagent pas",
+    "mesuree_a_l_ecran": true,
+    "forme": "OUVERTE_A_L_ARRIVEE",
+    "preuve": [
+     {
+      "porte": 1,
+      "pas": []
+     }
+    ],
+    "note": "deja mesure au train 4 : OUVERTE_A_L_ARRIVEE",
+    "base_attendue": null,
+    "etat_avant": {
+     "url": "http://localhost:5199/datencenter?dev=dispo",
+     "voiles": 0,
+     "ancres": 184,
+     "chargement": false
+    },
+    "ancres_avant": {
+     "datencenter.nachweis-paket": 1
+    },
+    "etat_apres": {
+     "url": "http://localhost:5199/datencenter?dev=dispo",
+     "voiles": 0,
+     "ancres": 184,
+     "chargement": false
+    },
+    "ancres_apres": {
+     "datencenter.nachweis-paket": 1
+    },
+    "nouvelles": []
+   }
+  },
+  {
+   "id": "datencenter-blicke-suche",
+   "ouverture": {
+    "hote": "datencenter",
+    "route": "harnais ?dev=dispo puis la tuile du profil — l officiel refuse faute d etats de session, qui ne voyagent pas",
+    "mesuree_a_l_ecran": true,
+    "forme": "OUVERT_PAR_LE_PAS",
+    "preuve": [
+     {
+      "porte": 1,
+      "pas": [
+       {
+        "anker": "datencenter.suche.volltext",
+        "present": true,
+        "balise": "button",
+        "fait": true,
+        "acte_de_navigation": false,
+        "nature_mesuree": {
+         "balise": "button",
+         "role": null,
+         "dataView": false,
+         "lien": false,
+         "dansCoque": false
+        }
+       }
+      ]
+     }
+    ],
+    "note": "chaine CORRIGEE par la coordination : le registre donnait un onglet de regard et deux ancres creuses",
+    "base_attendue": null,
+    "etat_avant": {
+     "url": "http://localhost:5199/datencenter?dev=dispo",
+     "voiles": 0,
+     "ancres": 184,
+     "chargement": false
+    },
+    "ancres_avant": {
+     "datencenter.suche.stand": 0
+    },
+    "etat_apres": {
+     "url": "http://localhost:5199/datencenter?dev=dispo",
+     "voiles": 0,
+     "ancres": 186,
+     "chargement": false
+    },
+    "ancres_apres": {
+     "datencenter.suche.stand": 1
+    },
+    "nouvelles": [
+     "datencenter.suche.stand"
+    ],
+    "voiles_sortie": {
+     "restants": 0
+    }
+   }
+  },
+  {
+   "id": "datencenter-zu-klaeren",
+   "ouverture": {
+    "hote": "datencenter",
+    "route": "harnais ?dev=dispo puis la tuile du profil — l officiel refuse faute d etats de session, qui ne voyagent pas",
+    "mesuree_a_l_ecran": true,
+    "forme": "OUVERT_PAR_NAVIGATION",
+    "preuve": [
+     {
+      "porte": 1,
+      "pas": [
+       {
+        "anker": "datencenter.blick.situationen",
+        "present": true,
+        "balise": "button",
+        "fait": true,
+        "acte_de_navigation": true,
+        "nature_mesuree": {
+         "balise": "button",
+         "role": "tab",
+         "dataView": false,
+         "lien": false,
+         "dansCoque": false
+        }
+       }
+      ]
+     }
+    ],
+    "note": "deja mesure au train 4 : OUVERT_PAR_NAVIGATION",
+    "base_attendue": null,
+    "etat_avant": {
+     "url": "http://localhost:5199/datencenter?dev=dispo",
+     "voiles": 0,
+     "ancres": 184,
+     "chargement": false
+    },
+    "ancres_avant": {
+     "datencenter.situationen": 0
+    },
+    "etat_apres": {
+     "url": "http://localhost:5199/datencenter/dc-situationen?dev=dispo",
+     "voiles": 0,
+     "ancres": 160,
+     "chargement": false
+    },
+    "ancres_apres": {
+     "datencenter.situationen": 1
+    },
+    "nouvelles": [
+     "datencenter.situationen"
+    ],
+    "adresse_changee": true,
+    "voiles_sortie": {
+     "restants": 0
+    }
+   }
+  },
+  {
+   "id": "datencenter-dossiers",
+   "ouverture": {
+    "hote": "datencenter",
+    "route": "harnais ?dev=dispo puis la tuile du profil — l officiel refuse faute d etats de session, qui ne voyagent pas",
+    "mesuree_a_l_ecran": true,
+    "forme": "OUVERT_PAR_NAVIGATION",
+    "preuve": [
+     {
+      "porte": 1,
+      "pas": [
+       {
+        "anker": "datencenter.blick.dossiers",
+        "present": true,
+        "balise": "button",
+        "fait": true,
+        "acte_de_navigation": true,
+        "nature_mesuree": {
+         "balise": "button",
+         "role": "tab",
+         "dataView": false,
+         "lien": false,
+         "dansCoque": false
+        }
+       }
+      ]
+     }
+    ],
+    "note": null,
+    "base_attendue": null,
+    "etat_avant": {
+     "url": "http://localhost:5199/datencenter?dev=dispo",
+     "voiles": 0,
+     "ancres": 184,
+     "chargement": false
+    },
+    "ancres_avant": {
+     "datencenter.dossiers": 0
+    },
+    "etat_apres": {
+     "url": "http://localhost:5199/datencenter/dc-dossiers?dev=dispo",
+     "voiles": 0,
+     "ancres": 180,
+     "chargement": false
+    },
+    "ancres_apres": {
+     "datencenter.dossiers": 1
+    },
+    "nouvelles": [
+     "datencenter.dossiers"
+    ],
+    "adresse_changee": true,
+    "voiles_sortie": {
+     "restants": 0
+    }
+   }
+  },
+  {
+   "id": "datencenter-fiche",
+   "ouverture": {
+    "hote": "datencenter",
+    "route": "harnais ?dev=dispo puis la tuile du profil — l officiel refuse faute d etats de session, qui ne voyagent pas",
+    "mesuree_a_l_ecran": true,
+    "forme": "OUVERT_PAR_LE_PAS",
+    "preuve": [
+     {
+      "porte": 1,
+      "pas": [
+       {
+        "anker": "datencenter.fiche.oeffnen",
+        "present": true,
+        "balise": "button",
+        "fait": true,
+        "acte_de_navigation": false,
+        "nature_mesuree": {
+         "balise": "button",
+         "role": null,
+         "dataView": false,
+         "lien": false,
+         "dansCoque": false
+        }
+       }
+      ]
+     }
+    ],
+    "note": "deja mesure au train 4 : un PAS, non une navigation",
+    "base_attendue": null,
+    "etat_avant": {
+     "url": "http://localhost:5199/datencenter?dev=dispo",
+     "voiles": 0,
+     "ancres": 184,
+     "chargement": false
+    },
+    "ancres_avant": {
+     "datencenter.fiche": 0
+    },
+    "etat_apres": {
+     "url": "http://localhost:5199/datencenter/dc-dok-11okhv8?dev=dispo",
+     "voiles": 1,
+     "ancres": 191,
+     "chargement": false
+    },
+    "ancres_apres": {
+     "datencenter.fiche": 1
+    },
+    "nouvelles": [
+     "datencenter.fiche"
+    ],
+    "adresse_changee": true,
+    "voiles_sortie": {
+     "restants": 0
+    }
+   }
+  },
+  {
+   "id": "pflichten-deckung",
+   "ouverture": {
+    "hote": "dokumente",
+    "route": "harnais ?dev=dispo puis la tuile du profil — l officiel refuse faute d etats de session, qui ne voyagent pas",
+    "mesuree_a_l_ecran": false,
+    "forme": null,
+    "preuve": [
+     {
+      "porte": 1,
+      "pas": [
+       {
+        "anker": "pflichten.wirt",
+        "present": false,
+        "balise": null,
+        "fait": false,
+        "constat": "PAS_ENCORE_NEE"
+       }
+      ]
+     }
+    ],
+    "note": null,
+    "base_attendue": null,
+    "etat_avant": {
+     "url": "http://localhost:5199/dokumente?dev=dispo",
+     "voiles": 0,
+     "ancres": 164,
+     "chargement": false
+    },
+    "ancres_avant": {
+     "pflichten.deckung": 0
+    },
+    "etat_apres": {
+     "url": "http://localhost:5199/dokumente?dev=dispo",
+     "voiles": 0,
+     "ancres": 164,
+     "chargement": false
+    },
+    "ancres_apres": {
+     "pflichten.deckung": 0
+    },
+    "nouvelles": [],
+    "cause_si_echec": "PORTE_PAS_NEE : aucun maillon de la chaine n etait jouable a l arrivee",
+    "voiles_sortie": {
+     "restants": 0
+    }
+   }
+  },
+  {
+   "id": "qm-uebersicht",
+   "ouverture": {
+    "hote": "qmcockpit",
+    "route": "harnais ?dev=dispo puis la tuile du profil — l officiel refuse faute d etats de session, qui ne voyagent pas",
+    "mesuree_a_l_ecran": true,
+    "forme": "OUVERTE_A_L_ARRIVEE",
+    "preuve": [
+     {
+      "porte": 1,
+      "pas": []
+     }
+    ],
+    "note": null,
+    "base_attendue": null,
+    "etat_avant": {
+     "url": "http://localhost:5199/qmcockpit?dev=dispo",
+     "voiles": 0,
+     "ancres": 294,
+     "chargement": false
+    },
+    "ancres_avant": {
+     "qm.schirm": 1,
+     "qm.kopf": 1
+    },
+    "etat_apres": {
+     "url": "http://localhost:5199/qmcockpit?dev=dispo",
+     "voiles": 0,
+     "ancres": 294,
+     "chargement": false
+    },
+    "ancres_apres": {
+     "qm.schirm": 1,
+     "qm.kopf": 1
+    },
+    "nouvelles": []
+   }
+  },
+  {
+   "id": "audit-mappe",
+   "ouverture": {
+    "hote": "auditmappe",
+    "route": "harnais ?dev=dispo puis la tuile du profil — l officiel refuse faute d etats de session, qui ne voyagent pas",
+    "mesuree_a_l_ecran": true,
+    "forme": "OUVERTE_A_L_ARRIVEE",
+    "preuve": [
+     {
+      "porte": 1,
+      "pas": []
+     }
+    ],
+    "note": null,
+    "base_attendue": null,
+    "etat_avant": {
+     "url": "http://localhost:5199/auditmappe?dev=dispo",
+     "voiles": 0,
+     "ancres": 249,
+     "chargement": false
+    },
+    "ancres_avant": {
+     "auditmappe.schirm": 1
+    },
+    "etat_apres": {
+     "url": "http://localhost:5199/auditmappe?dev=dispo",
+     "voiles": 0,
+     "ancres": 249,
+     "chargement": false
+    },
+    "ancres_apres": {
+     "auditmappe.schirm": 1
+    },
+    "nouvelles": []
+   }
+  },
+  {
+   "id": "bilanz-listen",
+   "ouverture": {
+    "hote": "lage",
+    "route": "harnais ?dev=dispo puis la tuile du profil — l officiel refuse faute d etats de session, qui ne voyagent pas",
+    "mesuree_a_l_ecran": true,
+    "forme": "OUVERTE_A_L_ARRIVEE",
+    "preuve": [
+     {
+      "porte": 1,
+      "pas": []
+     }
+    ],
+    "note": "forme attendue OUVERTE_A_L_ARRIVEE ; BILANZ_PROFILE = master, chefin, teamleiter, qm",
+    "base_attendue": null,
+    "etat_avant": {
+     "url": "http://localhost:5199/lage?dev=dispo",
+     "voiles": 0,
+     "ancres": 461,
+     "chargement": false
+    },
+    "ancres_avant": {
+     "bilanz": 1,
+     "bilanz-ungelesen": 0
+    },
+    "etat_apres": {
+     "url": "http://localhost:5199/lage?dev=dispo",
+     "voiles": 0,
+     "ancres": 461,
+     "chargement": false
+    },
+    "ancres_apres": {
+     "bilanz": 1,
+     "bilanz-ungelesen": 0
+    },
+    "nouvelles": []
+   }
+  }
+ ]
+}

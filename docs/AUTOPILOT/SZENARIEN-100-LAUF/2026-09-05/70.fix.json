@@ -1,0 +1,51 @@
+{
+  "nr": "S70",
+  "titre": "Ein Türke, ein Pole, ein Rumäne — dieselbe Woche, drei Sprachen",
+  "korrektur_am": "2026-09-05",
+  "rot_gelesen": "La coquille Mitarbeiter n'est jamais atteinte : formulaire soumis et confirme, l'ecran reste sur le formulaire jusqu'a 50 s, aucune session ET AUCUNE PHRASE. Douze cellules du tableau d'impact sont restees illisibles derriere cette porte.",
+  "ursache": "La cause avancee par le mesureur (« residu du 403 sur /auth/v1/logout?scope=global ») est REFUTEE : auth-js range 403 parmi les statuts qu'il ignore avant de retirer la session (cf. src/lib/sitzungsmagazin.js, ecrit ce matin sur le meme scenario), et l'ecran de connexion EST bien revenu. La vraie cause est voisine et mesuree au banc sur le client auth-js REEL : `signInWithPassword()` a deux sorties que le `await` de `login` ne savait pas franchir — (1) elle REJETTE (magasin de session refuse pendant `_saveSession`, verrou de navigateur tenu par un autre onglet) : `setBusy(false)` n'est jamais atteint, le bouton reste sur « … » DESACTIVE et `if (busy) return` interdit tout second essai ; (2) elle NE REND JAMAIS RIEN (tunnel ouvert mais muet, portail captif) : auth-js n'arme aucune echeance sur son `fetch`. Dans les deux cas la personne est enfermee devant un formulaire vivant qui ne prend plus rien — exactement les 50 s muettes du mesureur.",
+  "repariert": [
+    {
+      "was": "La porte d'entree a un filet : `login` attrape le rejet, et un veilleur rend le formulaire quand la porte se tait",
+      "wo": "src/AuthGate.jsx (login) + src/lib/anmelde-stille.js (regle-feuille)",
+      "beweis": "src/lib/__tests__/agenten-szenario-s70-anmeldung-ohne-antwort.test.js — 5 verts, dont ① et ② qui MESURENT le defaut sur le client @supabase/auth-js reel (rejet du magasin ; silence sans fond)"
+    },
+    {
+      "was": "Le silence se dit sans un mot neuf : aucun ajout i18n (dette de l'ecran d'accueil inchangee, plafond toujours a zero)",
+      "wo": "src/lib/anmelde-stille.js#anmeldeStilleFehler -> src/lib/sessionMeldungen.js#anmeldeFehlerText (status 0)",
+      "beweis": "agenten-r23-anmeldeschirm-sechs-sprachen.test.js vert (DETTE_PLAFOND vide) ; banc S70 ④"
+    },
+    {
+      "was": "Banc voisin rendu au vert : le mock de ../supabase.js ignorait l'export `sitzungOertlichSchliessen` ajoute ce matin sur ce meme scenario",
+      "wo": "src/__tests__/agenten-widerlegt-r23-anmeldung.test.js (vi.mock)",
+      "beweis": "8 verts (2 rouges avant)"
+    },
+    {
+      "was": "Instrument corrige : les 6 langues de l'AuthGate sont les <option> d'un <select class=jg-lang>, pas des textes cliquables — le choix se fait par le selecteur",
+      "wo": "scripts/v10/schirm/proben/s70-trois-langues-voie4.schirm.mjs",
+      "beweis": "acte « clic Türkçe » etait rendu NON LUE par le mesureur lui-meme ; node --check + eslint verts"
+    },
+    {
+      "was": "Instrument corrige : apres soumission, la sonde distingue un REFUS NOMME d'un SILENCE (texte du bouton, verrou du bouton, phrase de refus), et attend 60 s",
+      "wo": "scripts/v10/schirm/proben/s70-trois-langues-voie4.schirm.mjs",
+      "beweis": "le premier lauf ne disait que « reste sur le formulaire » — les deux etats se soignent autrement"
+    }
+  ],
+  "offen": [
+    "12 cellules du tableau d'impact S70 restent NON LUES (six langues, dates/nombres, Wochenplan KW40, Bestaetigung, 5 cloches, Anschlag ro, Chat P-4105, Unterkunft Mainblick 96,00 EUR, Personalakte tr/pl/ro, choix conserve apres login, Verlauf, Lohn inchange). La porte etant maintenant parlante, le scenario est REJOUABLE et doit l'etre : la sonde s70 corrigee est prete.",
+    "DOCTRINE NON TRANCHEE, deja epinglee par le banc voisin (agenten-nachspiel-abmeldung-die-nicht-stattfand, « NICHT SPIELBAR ») : QUELLE langue gagne entre l'appareil (josan_login_lang, choisi a l'AuthGate) et l'homme (me.sprache de la Personalakte) ? Le S70 exige les DEUX (« choix conserve apres login » ET « la Personalakte est la seule source »). Les deux magasins ne se parlent pas aujourd'hui. Je ne tranche pas : c'est une regle de fond, elle revient a Wilfrid.",
+    "ROUGE ETRANGER CONSTATE, non touche : src/__tests__/i18n.coverage.test.js est rouge sur 4 textes hors tt() et sur la clef « Wochen-Übersicht » — modules abschluss/lohn/verwaltung, travaux concurrents d'autres correcteurs, aucun rapport avec S70 (l'ecran d'accueil n'a recu aucune clef neuve)."
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/src/lib/anmelde-stille.js",
+    "C:/Users/wilfr/josan-app/src/AuthGate.jsx",
+    "C:/Users/wilfr/josan-app/src/lib/__tests__/agenten-szenario-s70-anmeldung-ohne-antwort.test.js",
+    "C:/Users/wilfr/josan-app/src/__tests__/agenten-widerlegt-r23-anmeldung.test.js",
+    "C:/Users/wilfr/josan-app/scripts/v10/schirm/proben/s70-trois-langues-voie4.schirm.mjs"
+  ],
+  "tests_verts": true,
+  "tests_lauf": "npx vitest run (10 fichiers de la famille anmeldung/sitzung) --no-file-parallelism -> 10 fichiers, 114 tests verts. npx eslint sur les 5 fichiers -> aucune remarque.",
+  "i18n_manquant": [],
+  "css_manquant": [],
+  "notes": "Aucune classe ni style neufs (le veilleur reutilise le bandeau d'erreur existant). Aucun mot neuf : le silence emprunte la phrase deja traduite dans les six langues « Dein Konto ist in Ordnung — nur die Verbindung fehlt … », qui n'accuse ni le compte ni le mot de passe. Le veilleur NE COUPE RIEN : une connexion lente de chantier a le droit d'aboutir — si la session arrive apres l'echeance, `onAuthStateChange` change l'ecran quand meme ; l'echeance ne fait que rendre le formulaire et nommer le fait. Elle est posee a 30 s A DESSEIN, au-dela des ~25 s de reprises d'auth-js, pour que la phrase de la bibliotheque (meilleure) passe la premiere."
+}

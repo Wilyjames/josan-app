@@ -1,0 +1,1172 @@
+[
+ {
+  "id": "K001",
+  "phase": "phase1-3",
+  "territoire": "vert",
+  "was": "PASSAGE 1 (13 h 11 → 13 h 24) : 31 fichiers de bancs rouges, 42 tests rouges sur 1307/17263. PASSAGE 2 (14 h 00 → 14 h 12) : 1305 fichiers, 17 259 tests, ZERO rouge. Un seul passage a suffi (limite : quatre). A BLANC de bout en bout — aucune sonde SCHIRM, aucun navigateur, aucun serveur, aucune capture."
+ },
+ {
+  "id": "K002",
+  "phase": "phase1-3",
+  "territoire": "vert",
+  "was": "(a) CODE A MOITIE — `vorschlagEntscheidungFehler` etait APPELEE (notation/repository.js l.409) sans etre importee : import pose."
+ },
+ {
+  "id": "K003",
+  "phase": "phase1-3",
+  "territoire": "vert",
+  "was": "(a) CODE A MOITIE — `ereignisEntscheiden`, la MAIN qui tranche la proposition de note (decision 20), vivait sur le backend kv et n'etait sur AUCUNE facade : « proposition puis decision humaine » se serait lu « proposition puis rien ». Ligne de facade posee, au rang de `schuldEntscheiden`."
+ },
+ {
+  "id": "K004",
+  "phase": "phase1-3",
+  "territoire": "vert",
+  "was": "(a) CODE A MOITIE — `puenktlichkeitStornieren` promettait dans son propre commentaire de « retirer les deux » et ne retirait que l'evenement, donc plus rien depuis que le check-in n'ecrit qu'une PROPOSITION. Elle retire desormais les deux, rend `entfernt`/`punkte`/`vorschlaege` separement, trace le compte, et RETIRE LA CLOCHE de chaque proposition annulee."
+ },
+ {
+  "id": "K005",
+  "phase": "phase1-3",
+  "territoire": "vert",
+  "was": "(a) CODE A MOITIE — deux libelles de journal manquants : `notenvorschlag_erstellt` et `notenvorschlag_entschieden` etaient EMIS et absents d'AKTION_LABEL (jeton brut hors tt(), pour les six langues). Poses."
+ },
+ {
+  "id": "K006",
+  "phase": "phase1-3",
+  "territoire": "vert",
+  "was": "(a) CODE A MOITIE — trois imports morts retires (weekTagFor + today0 dans lib/woche.js, RADAR_TAGE dans material/repository.js)."
+ },
+ {
+  "id": "K007",
+  "phase": "phase1-3",
+  "territoire": "vert",
+  "was": "(a) Deux sondes jetables laissees dans src/ par les vagues coupees, sorties de l'arbre : zz-sonde-s50-probe.test.js (« SONDE TEMPORAIRE — a supprimer », trois expect(...).toBe(\"MONTRE-A\") qui ne peuvent que rougir) et tmp-probe-s43.test.js (exploration qui ecrivait tmp-probe-out.txt, lui aussi retire de la racine)."
+ },
+ {
+  "id": "K008",
+  "phase": "phase1-3",
+  "territoire": "vert",
+  "was": "(b) DECISION 20 (« ponctualite : proposition puis decision humaine », ≠ reco) : 15 tests dans 11 fichiers epinglaient l'ecriture directe check-in → note. Tous RESSERRES : ils mesurent maintenant les DEUX temps (rien avant la decision, exactement le meme delta apres), decision citee en commentaire. Un test NEUF ajoute (le retard deja accepte est rendu, points et question)."
+ },
+ {
+  "id": "K009",
+  "phase": "phase1-3",
+  "territoire": "vert",
+  "was": "(b) DECISION 22 (« deux Fristen : l'acceptee est opposable ») : le banc s64 disait en toutes lettres « decision de fond : elle appartient a Wilfrid ». Tranchee — la Frist acceptee (21.09) rend la tache en retard ; contre-epreuve ajoutee (une date seulement PROPOSEE n'oppose rien)."
+ },
+ {
+  "id": "K010",
+  "phase": "phase1-3",
+  "territoire": "vert",
+  "was": "(b) DECISION 15 (« Ruckfrage : decision suspendue, l'homme est interrogé ») : le banc s25 lisait un `if(k&&k.inKraft){` dans App.jsx ; la regle a quitte l'ecran pour la porte pure `ueberschneidungVerdikt`, desormais JOUEE sur trois cas."
+ },
+ {
+  "id": "K011",
+  "phase": "phase1-3",
+  "territoire": "vert",
+  "was": "(b) ORDRE DE WILFRID 05.09 09 h 05 (berichte_lesen) : la matrice passe de 21 a 22 domaines ; 4 bancs resserres, avec les deux ecrans qui rendent les Berichte (`berichte` pour la GF, `koord` pour le Teamleiter) — la clause « nul n'ecrit un domaine sans en voir l'ecran » tient."
+ },
+ {
+  "id": "K012",
+  "phase": "phase1-3",
+  "territoire": "vert",
+  "was": "(b) S59 — la Defizit-Analyse est en CINQ postes : le banc n247 cherchait « Sonstige », disparu. Il mesure les cinq postes du cahier ET que l'euro du carburant n'est dans AUCUN autre."
+ },
+ {
+  "id": "K013",
+  "phase": "phase1-3",
+  "territoire": "vert",
+  "was": "(b) S50 — le mot exact de la clause du banc speicher (« posee au moment de la mise en file, jamais relue apres ») est garde ; s'y ajoute le second souvenir `spiegelStandLesen` pour le demarrage a froid sans reseau."
+ },
+ {
+  "id": "K014",
+  "phase": "phase1-3",
+  "territoire": "vert",
+  "was": "(c) FORME PREMIUM — UnterkunftUebersicht.jsx : les deux lignes de la relance 168 h (S98) portaient `className=\"drow\"` nu et faisaient rougir la garde « aucune ligne d'alerte muette ». Elles sont NOMMEES `drow nachfass` (la classe .drow n'a pas bouge) : ce ne sont pas des portes, elles portent leur propre geste. Le banc C-10 garde toute sa force et compte desormais les deux."
+ },
+ {
+  "id": "K015",
+  "phase": "phase1-3",
+  "territoire": "vert",
+  "was": "(d) TROIS clefs i18n posees dans les cinq langues (fr/en/tr/pl/ro) : « Notenpunkt vorgeschlagen », « Notenpunkt entschieden », « Diese Tage sind schon erfasst — bitte melde dich: welcher Zeitraum gilt? ». Les cinq langues restent equilibrees a 6 299 clefs ; i18n.doublons / i18n.coverage / i18n.logik verts (digue n337 respectee)."
+ },
+ {
+  "id": "K016",
+  "phase": "phase1-3",
+  "territoire": "vert",
+  "was": "DEUX ROUGES QUI N'ETAIENT PAS DE LA VAGUE, cause trouvee et prouvee. (1) speicher-kollision ⒞ : rouge AUSSI a HEAD (verifie en remettant storage.js a HEAD, le meme test tombe des que le fichier est joue en entier). src/supabase.js installe window.storage A SON EVALUATION (l.327) ; la restauration, via notifications/repository.js et son `await import(\"../../supabase.js\")` (l.974), le faisait evaluer EN COURS DE FICHIER — le client reel ecrasait le stub, l'ecriture suivante partait vers un serveur inexistant (« permission denied for table app_state »), prise pour une session morte, mise en file, second increment jamais pose. Repare par un vi.mock(\"../supabase.js\") DANS LE BANC. (2) s98 ⑤ : le "
+ },
+ {
+  "id": "K017",
+  "phase": "phase1-3",
+  "territoire": "antraege & abwesenheit — decision 9 (un Vorschuss par jour) et decision 15 (l'Antrag cheva",
+  "was": "DECISION 15 — la moitie qui manquait est POSEE. Les vagues coupees avaient ecrit la regle pure (`ueberschneidungVerdikt`, antraege/logic.js), son mot (`RUECKFRAGE_UEBERSCHNEIDUNG`) et l'ecran de decision (App.jsx `setStatus`). Trois trous restaient, tous reels et tous mesures : (a) `antragStatusMeldung` (abwesenheit/logic.js:174) ne connaissait QUE cinq etats — le sixieme tombait dans le repli et l'homme lisait « ℹ Urlaub — rueckfrage », le mot-machine, dans la langue de personne ; (b) l'ecran des Antraege n'avait AUCUN groupe `rueckfrage` (App.jsx:7473) : la demande suspendue DISPARAISSAIT de la vue de celui qui venait de la suspendre ; (c) les boutons de decision ne s'ouvraient que pour `e"
+ },
+ {
+  "id": "K018",
+  "phase": "phase1-3",
+  "territoire": "antraege & abwesenheit — decision 9 (un Vorschuss par jour) et decision 15 (l'Antrag cheva",
+  "was": "PORTE d'abord : `antragStatusMeldung` rend desormais { zeichen:'❓', label:'Rückfrage' } pour l'etat neuf. Aucune clef i18n creee — « Rückfrage » existe deja dans les cinq langues (src/i18n.auto.js, 5/5 verifie) ; elle n'etait simplement pas appelee. C'est le n°219 (« un acte annonce SON nom ») reproduit sur l'etat que la decision 15 a fait naitre."
+ },
+ {
+  "id": "K019",
+  "phase": "phase1-3",
+  "territoire": "antraege & abwesenheit — decision 9 (un Vorschuss par jour) et decision 15 (l'Antrag cheva",
+  "was": "ECRAN ensuite : groupe `rueckfrage` insere ENTRE « In Prüfung » et « Genehmigt » (etat de travail, pas archive) ; branche des boutons Genehmigen/Ablehnen elargie a `rueckfrage` (re-cliquer Genehmigen repasse par la meme garde : tant que l'autre absence est EN VIGUEUR la demande retombe en Rückfrage — l'ecran ne ment pas, il redemande) ; panneau d'impact elargi de meme (celui qui reprend voit ce que l'absence toucherait) ; pastille du Mitarbeiter traduite (App.jsx:13185, seul etat dont le nom-machine n'etait pas un mot allemand)."
+ },
+ {
+  "id": "K020",
+  "phase": "phase1-3",
+  "territoire": "antraege & abwesenheit — decision 9 (un Vorschuss par jour) et decision 15 (l'Antrag cheva",
+  "was": "DECISION 9 — la constante etait deja passee a 24 h dans timeline.js par la vague coupee ; ce qui manquait etait sa PREUVE. Le banc S10 existant mesure la fenetre AVEC la constante (« juste avant ça rapproche, juste apres ça passe ») : cette clause reste verte si quelqu'un remet dix minutes, et la decision de Wilfrid disparaitrait sans qu'un banc rougisse. Banc neuf qui epingle le CHIFFRE (24 h pile, borne fermee a la seconde), rejoue le double clic de 19:41, rejoue ce que dix minutes laissaient passer (11 min, 1 h, 6 h, 18 h, 23 h), verifie que le LENDEMAIN un besoin identique passe (« un par jour », pas « un par mois »), et cite la ligne 9 du tableau des decisions mot pour mot."
+ },
+ {
+  "id": "K021",
+  "phase": "phase1-3",
+  "territoire": "antraege & abwesenheit — decision 9 (un Vorschuss par jour) et decision 15 (l'Antrag cheva",
+  "was": "DEFAUT S37 — migration ecrite : supabase/migrations/20260905130000_s37_sonstiger_antrag_typ_sonstige.sql ouvre `public.sonstiger_antrag_typ` a une troisieme valeur 'sonstige'. Forme idempotente (`add value if not exists`), zero ligne touchee, aucun grant, aucune policy, aucun alter table. NON APPLIQUEE (geste de Wilfrid)."
+ },
+ {
+  "id": "K022",
+  "phase": "phase1-3",
+  "territoire": "antraege & abwesenheit — decision 9 (un Vorschuss par jour) et decision 15 (l'Antrag cheva",
+  "was": "Banc PGlite en DOUBLE (et TRIPLE) application, sur vrai PostgreSQL : l'enum de depart est preleve dans sa migration d'origine (p5), pas recopie ; l'etat denonce est joue AVANT (l'insert 'sonstige' est refuse par le schema) ; apres la 1re passe l'enum porte ['tausch','vorschuss','sonstige'] dans cet ordre (les deux anciennes gardent leur rang, aucune ligne existante ne change de sens) ; la 2e et la 3e passe ne levent rien, ne doublent rien, et la ligne du scenario (« Arbeitshose Größe 52 fehlt seit zwei Wochen ») survit aux rejeux. Une valeur etrangere ('gespraech') reste refusee : ouvrir n'est pas ouvrir a tout."
+ },
+ {
+  "id": "K023",
+  "phase": "phase1-3",
+  "territoire": "antraege & abwesenheit — decision 9 (un Vorschuss par jour) et decision 15 (l'Antrag cheva",
+  "was": "TROIS bancs neufs, tous verts, chacun citant sa decision ou son scenario : agenten-phase2-antraege-entscheidung9-ein-vorschuss-pro-tag.test.js (10), agenten-phase2-antraege-entscheidung15-rueckfrage-lebt-weiter.test.js (13), agenten-phase2-antraege-s37-enum-sonstige.test.js (10). Aucun banc existant desarme : le banc S25 des vagues coupees est conserve tel quel et le mien mesure a cote de lui, sur la portee qu'il ne couvrait pas."
+ },
+ {
+  "id": "K024",
+  "phase": "phase1-3",
+  "territoire": "antraege & abwesenheit — decision 9 (un Vorschuss par jour) et decision 15 (l'Antrag cheva",
+  "was": "Verifie qu'aucun banc etranger ne casse sous mes Edit dans le fichier partage App.jsx : n303, n302, n320, n325, n145, agenten-app-boot, agenten-bau-app-ronde6, bau7-monatsschloss, bauD-zusage, S37 (13/13), plus les cinq bancs qui lisent supabase/migrations (n398 marqueur destructif inclus) — tous verts."
+ },
+ {
+  "id": "K025",
+  "phase": "phase1-3",
+  "territoire": "kraftstoff & fuhrpark — décisions 11 (TÜV refuse la Kraftstoff-Anfrage), 7 (Belegdifferenz",
+  "was": "REPRISE — j'ai d'abord lu `git status --short` et `git diff HEAD` sur mon territoire. La DÉCISION 26c-date ÉTAIT DÉJÀ FAITE sur le disque par la vague coupée (fuhrpark/logic.js : `fsSperrKopt`/`fsSperrKopf` + `FS_SEIT_WORT`, « <Nom> · Führerschein abgelaufen seit 31.07.2026 — … » aux quatre portes, bornes de période en JJ.MM.AAAA) et ses 7 bancs resserrés étaient verts. Je n'y ai RIEN refait ; je l'ai seulement vérifiée au banc (86 fichiers / 1048 tests verts avant de commencer)."
+ },
+ {
+  "id": "K026",
+  "phase": "phase1-3",
+  "territoire": "kraftstoff & fuhrpark — décisions 11 (TÜV refuse la Kraftstoff-Anfrage), 7 (Belegdifferenz",
+  "was": "DÉCISION 11 — LA PORTE. `kraftstoffRepository.einreichen` refuse une demande qui cite un véhicule sans TÜV valable : nouvelle fonction `tuevTor(anfrage)` (src/modules/kraftstoff/repository.js), posée APRÈS l'idempotence et après `torPruefen` (un rejeu d'outbox n'est pas un geste neuf, il ne se re-juge pas). Le refus lève « P-FZ-HAN-JS-207 · TÜV abgelaufen seit 31.08.2026 — Kraftstoff-Anfrage nicht möglich »."
+ },
+ {
+  "id": "K027",
+  "phase": "phase1-3",
+  "territoire": "kraftstoff & fuhrpark — décisions 11 (TÜV refuse la Kraftstoff-Anfrage), 7 (Belegdifferenz",
+  "was": "DÉCISION 11 — LA RÈGLE, ET OÙ ELLE VIT. `tuevAnfrageSperre(fahrzeug, now)` + `tuevAnfrageSperrText(sperre, uebersetzen)` + `TUEV_ANFRAGE_HINWEIS` dans src/modules/fuhrpark/logic.js, à côté de `tuevSperrGrund` (S44) : c'est une règle du VÉHICULE, et `fuhrpark/logic.js` importe déjà `kraftstoff/logic.js` (l.15) — l'inverse aurait fait un cycle d'imports. Mot par `tt()`, date jamais traduite (règle du banc r12-a8 ⑥)."
+ },
+ {
+  "id": "K028",
+  "phase": "phase1-3",
+  "territoire": "kraftstoff & fuhrpark — décisions 11 (TÜV refuse la Kraftstoff-Anfrage), 7 (Belegdifferenz",
+  "was": "DÉCISION 11 — L'EN-TÊTE CONTRAIRE EST CORRIGÉ. `fahrzeugNutzungssperre` disait depuis le 289 « on BLOQUE la Zuordnung et ON AVERTIT à la sélection dans la Kraftstoff-Anfrage » — c'est la doctrine que 44.fix.json opposait au cahier. Elle cite maintenant la décision de Wilfrid. LA SERRURE ELLE-MÊME N'A PAS BOUGÉ D'UN CARACTÈRE (banc n°331, traduite ×6)."
+ },
+ {
+  "id": "K029",
+  "phase": "phase1-3",
+  "territoire": "kraftstoff & fuhrpark — décisions 11 (TÜV refuse la Kraftstoff-Anfrage), 7 (Belegdifferenz",
+  "was": "DÉCISION 11 — LA TRACE ET LA CLOCHE. Code neuf `anfrage_tuev_abgelehnt` (libellé « Anfrage abgelehnt — TÜV abgelaufen » ajouté à AKTION_LABEL, banc k1676) avec véhicule, homme, date du TÜV et montant ; cloche `prioritaet: hoch` au `dispo:fuhrpark` — et RIEN chez le Mitarbeiter (ligne Notifications de S44 : « au Fuhrpark, PAS au Mitarbeiter » — il lit le refus en face)."
+ },
+ {
+  "id": "K030",
+  "phase": "phase1-3",
+  "territoire": "kraftstoff & fuhrpark — décisions 11 (TÜV refuse la Kraftstoff-Anfrage), 7 (Belegdifferenz",
+  "was": "DÉCISION 11 — L'ÉCRAN (Stepper). Étape ④ : ligne de refus EN TÊTE (« refus visible avant le formulaire », tableau d'impact S44), véhicule interdit VISIBLE mais non choisissable (`disabled`) avec sa date ; étape ⑤ : le récapitulatif dit la date et le bouton « Anfrage senden » devient inerte ; `weiter()` et `senden()` refusent (le TÜV peut tomber entre le choix et le clic, et un brouillon repris rentre directement à l'étape ⑤). Une seule source des deux côtés : `tuevAnfrageSperre` — plus aucune condition recopiée (c'est la recopie qui avait laissé l'étape ⑤ muette jusqu'au 09.08)."
+ },
+ {
+  "id": "K031",
+  "phase": "phase1-3",
+  "territoire": "kraftstoff & fuhrpark — décisions 11 (TÜV refuse la Kraftstoff-Anfrage), 7 (Belegdifferenz",
+  "was": "DÉCISION 7 — `belegdifferenzFaelle({anfragen, bewegungen, lohnabzuege})` + `kontoSchuld` + `BELEGDIFFERENZ_GRUND` dans src/modules/kraftstoff/logic.js, et une section « BELEGDIFFERENZEN — AUF DEM KRAFTSTOFF-KONTO » dans LeitstandRueckzahlungen.jsx. Les 12,57 € de S51 s'y lisent, statut `offen`, avec les deux chiffres (100,00 € versés / 87,43 € au ticket)."
+ },
+ {
+  "id": "K032",
+  "phase": "phase1-3",
+  "territoire": "kraftstoff & fuhrpark — décisions 11 (TÜV refuse la Kraftstoff-Anfrage), 7 (Belegdifferenz",
+  "was": "DÉCISION 7 — LE PIÈGE ÉVITÉ, ET IL EST LE CŒUR. Les cas sont DÉRIVÉS, jamais écrits : rien n'entre dans `rueckzahlungen`, aucune porte neuve vers la paie, AUCUN BOUTON dans la section. 51.fix.json avait chiffré le danger : `lohnabzugVorschlagen` lit déjà `schuldVon(bewegungen)` et `rueckzahlungErledigen({art:\"mit Lohn aufgerechnet\"})` est un second chemin vers la paie — une ligne écrite aurait retenu DEUX FOIS le même écart sur le salaire. Le statut se lit sur le compte (`offen` tant que le Kraftstoff-Konto est débiteur, `ausgeglichen` après la retenue confirmée) : un statut stocké aurait pu mentir, celui-ci ne le peut pas. Le banc ⑧ mesure l'invariant : 12,57 € au konto, 0 Rückzahlung, 0 Lo"
+ },
+ {
+  "id": "K033",
+  "phase": "phase1-3",
+  "territoire": "kraftstoff & fuhrpark — décisions 11 (TÜV refuse la Kraftstoff-Anfrage), 7 (Belegdifferenz",
+  "was": "S45 — GARDE DE RÔLE AUX QUATRE PORTES. `fuhrparkRechtFehler(rolle, schreibRechte)` dans src/modules/fuhrpark/repository.js, appliqué à `speichern`, `zuordnen`, `zuordnungPeriodeSpeichern`, `fuehrerscheinSetzen`. Refus : « Kein Schreibrecht „Fuhrpark“ — die Freigabe wurde entzogen »."
+ },
+ {
+  "id": "K034",
+  "phase": "phase1-3",
+  "territoire": "kraftstoff & fuhrpark — décisions 11 (TÜV refuse la Kraftstoff-Anfrage), 7 (Belegdifferenz",
+  "was": "S45 — LA FORME DE LA GARDE, ET POURQUOI PAS LE MODÈLE STRICT. 45.fix.json refusait de la poser parce que le modèle `protokollWiderrufen` (refus dès que `rolle` est absent) aurait rendu rouges ~30 appelants sans rôle (App.jsx, hooks.js, SaatPanel, ~20 bancs, les semis). J'ai repris EXACTEMENT le modèle que la maison a posé la veille pour la MÊME famille de défaut (S71, `kraftstoff/repository.js#entscheidungsRechtFehler`) : LE DOUTE NE REFUSE JAMAIS — un appel sans rôle passe comme avant, ce qui est refusé est un rôle NOMMÉ à qui la maison a retiré le domaine. C'est précisément le geste de S45, dont la session porte un rôle. `protokollWiderrufen` garde sa garde stricte."
+ },
+ {
+  "id": "K035",
+  "phase": "phase1-3",
+  "territoire": "kraftstoff & fuhrpark — décisions 11 (TÜV refuse la Kraftstoff-Anfrage), 7 (Belegdifferenz",
+  "was": "S45 — LE DROIT VOYAGE JUSQU'À LA PORTE. FuhrparkBereich.jsx enveloppe `useFuhrpark()` une seule fois (`fpRoh` → `fp` via useMemo) et injecte `{ rolle: drole, schreibRechte }` dans les quatre portes — un point d'injection au lieu de trente sites d'appel, comme `useLeitstand` après S71. Le `<fieldset disabled>` cache le bouton ; il ne remplaçait pas un magasin qui refuse (n°403)."
+ },
+ {
+  "id": "K036",
+  "phase": "phase1-3",
+  "territoire": "kraftstoff & fuhrpark — décisions 11 (TÜV refuse la Kraftstoff-Anfrage), 7 (Belegdifferenz",
+  "was": "S46 — LA DEMANDE PEUT NOMMER SA VOITURE. `fahrzeugAnfrageStellen({…, fahrzeugId})` optionnel (+ `kennzeichen` figé à la création) ; un id inconnu du parc est ignoré, pas refusé — une demande est un cri d'homme, elle ne se perd pas sur une faute de référence."
+ },
+ {
+  "id": "K037",
+  "phase": "phase1-3",
+  "territoire": "kraftstoff & fuhrpark — décisions 11 (TÜV refuse la Kraftstoff-Anfrage), 7 (Belegdifferenz",
+  "was": "S46 — LA BOÎTE ANNONCE LE TROISIÈME POSTE. `fahrzeugKaskadeUmfang` rend `offeneAnfragen` (à CÔTÉ de FAHRZEUG_KASKADE_ARTEN, qui énumère ce qui est DÉTRUIT) et `fahrzeugKaskadeText` ajoute SA propre phrase : « … 1 offene Fahrzeug-Anfrage wird mit dem Grund „Fahrzeug entfernt“ geschlossen. » Les trois postes du tableau d'impact (1 protocole, 2 documents, 1 demande) sont enfin là."
+ },
+ {
+  "id": "K038",
+  "phase": "phase1-3",
+  "territoire": "kraftstoff & fuhrpark — décisions 11 (TÜV refuse la Kraftstoff-Anfrage), 7 (Belegdifferenz",
+  "was": "S46 — LA CASCADE FERME, ELLE N'EFFACE PAS. `loeschen` clôt les demandes ouvertes qui nomment le véhicule (`status: erledigt`, `antwort: \"Fahrzeug entfernt\"`, `fahrzeugId: null` → aucun orphelin), trace `fahrzeug_anfrage_erledigt` signée par l'auteur de la suppression, et prévient chaque demandeur. Le scénario dit « partent avec lui », mais la doctrine n°168/n°430 que ce dépôt cite lui-même — et S46 EN PERSONNE deux lignes plus haut pour la demande de carburant du même jour (« fermées avec motif, PAS effacées ») — imposent de fermer et de nommer. La demande GÉNÉRALE, elle, ne bouge pas (n°390)."
+ },
+ {
+  "id": "K039",
+  "phase": "phase1-3",
+  "territoire": "kraftstoff & fuhrpark — décisions 11 (TÜV refuse la Kraftstoff-Anfrage), 7 (Belegdifferenz",
+  "was": "QUATRE BANCS NEUFS, 48 tests, qui citent chacun leur décision ou leur scénario : entscheidung-11 (12), entscheidung-07 (12), s45 (10), s46 (14). Ils mesurent aussi les BORDS des scénarios : double dépôt d'un véhicule interdit (zéro écriture), rejeu d'outbox, double clic sur « löschen » (une seule fermeture), retrait du droit sur session vivante avant/après."
+ },
+ {
+  "id": "K040",
+  "phase": "phase1-3",
+  "territoire": "kraftstoff & fuhrpark — décisions 11 (TÜV refuse la Kraftstoff-Anfrage), 7 (Belegdifferenz",
+  "was": "QUATRE BANCS VOISINS RESSERRÉS, jamais désarmés, chacun citant la décision : `messung-r12-l238-tuev-warnung-bedingung` (il exigeait l'avertissement et INTERDISAIT le refus — il exige maintenant une source unique, la date, et le bouton inerte) ; `projektion-fahrzeuge` (il pinnait `tuevInfo(f.tuevBis)` dans l'écran — il suit désormais la chaîne écran → serrure → projection `tuev_bis`) ; `agenten-szenario-s46-…` (il figeait « la demande n'est comptable d'aucun véhicule » en disant que la question était remontée à Wilfrid — elle est redescendue) ; `n390-das-auto-ging-die-papiere-blieben` (sa clause devient la DISTINCTION du champ : la demande générale traverse la cascade, et reste OUVERTE)."
+ },
+ {
+  "id": "K041",
+  "phase": "phase1-3",
+  "territoire": "Territoire « lohn » — reprise et achèvement de la vague coupée : décisions 1 (DATEV/Freiga",
+  "was": "LU D'ABORD CE QUI ÉTAIT SUR LE DISQUE (git status --short + git diff HEAD sur mes fichiers) : la vague coupée avait déjà écrit ~535 lignes chez moi, TOUTES sans un seul banc. Gardé et fini, rien réécrit : lib/lohn.js (gueltigAbVon, regelGiltAm, zuschlagRegelnAm, filtre dans zuschlaegeFuer ; istLohnKosten/lohnMonatSperrtKosten ; LOHNART_GRUNDLOHN), lib/geld.js (lohnTeileBy), statistik/logic.js (décision 4 + 5 postes S59), statistik/repository.js (monatsWache(datum, kosten) + 3 portes de Zuordnung), lohn/logic.js (zuschlagNamen(sd, monat)), lohn/klaerung.js (numéro de cas, frist, klaerungSpur, zugriffVerweigert), legacy/App.jsx (colonne « gültig ab » de l'éditeur Stammdaten)."
+ },
+ {
+  "id": "K042",
+  "phase": "phase1-3",
+  "territoire": "Territoire « lohn » — reprise et achèvement de la vague coupée : décisions 1 (DATEV/Freiga",
+  "was": "DÉCISION 1 — LE DATEV NE SORT QUE CE QUI EST FREIGEGEBEN. Porte : `freigabeAuswahl(res, istFrei)` + `datevZeilen(res, sd, {istFrei})` + `csvDatev(res, sd, abschluss, {istFrei})` (lohn/logic.js:994-1030, 1116). La porte ne devine pas : `istFrei` est une QUESTION que l'appelant apporte ; sans elle le fichier est celui d'avant, à l'octet près (aucun banc, aucune porte legacy ne change). Écran : LohnBereich.jsx:435 construit la question depuis `state:lohnfreigabe` (istFreigegeben, la seule autorité) et NOMME le compte avant de partir par frage() avec okLabel — la porte de Freigabe est née le 04.09, personne n'a encore de ligne, le premier clic produirait sinon un fichier à en-tête seul en silenc"
+ },
+ {
+  "id": "K043",
+  "phase": "phase1-3",
+  "territoire": "Territoire « lohn » — reprise et achèvement de la vague coupée : décisions 1 (DATEV/Freiga",
+  "was": "…ET LE FICHIER LE DIT : deux colonnes `FreigabeGeprueft;OhneFreigabe` après les cinq du n°231, MAIS seulement quand la question a été posée. Une colonne toujours présente et vide se lirait « j'ai vérifié, personne ne manque » aussi bien que « je n'ai pas regardé » ; leur absence ne dit qu'une chose. C'est aussi ce qui laisse intacts les bancs n231 (« les cinq du n°231 sont les cinq dernières »), n238 et buero-getrennt (« le DATEV du Büro a le MÊME en-tête que celui du chantier »)."
+ },
+ {
+  "id": "K044",
+  "phase": "phase1-3",
+  "territoire": "Territoire « lohn » — reprise et achèvement de la vague coupée : décisions 1 (DATEV/Freiga",
+  "was": "DÉCISION 3 — FINIE, ET ELLE MANQUAIT SA MOITIÉ UTILE. Avec la seule date d'effet, les deux gestes possibles étaient faux : dater la règle existante (30 %, gültig ab 01.10) EFFACE le Nachtzuschlag de septembre au lieu de le garder ; ajouter une seconde règle à côté de l'ancienne donne 25+30 = 55 % en octobre. Ajouté `zuschlagAusserKraftAm(regeln, date)` (lib/lohn.js:203) : parmi les règles ACTIVES de même NOM (l'identité que la maison emploie déjà — zuschlagNamen dédoublonne par nom, lohnartFuerZuschlagName retrouve un numéro par nom), seule la dernière entrée en vigueur s'applique. La sélection ne mord QUE sur un groupe dont au moins une version porte une date : aucune configuration d'aujour"
+ },
+ {
+  "id": "K045",
+  "phase": "phase1-3",
+  "territoire": "Territoire « lohn » — reprise et achèvement de la vague coupée : décisions 1 (DATEV/Freiga",
+  "was": "DÉCISION 3, l'écran : la colonne « gültig ab » existait dans l'éditeur Stammdaten legacy et PAS dans l'éditeur Konditionen du module (LohnBereich.jsx:1425). Les deux écrivent la MÊME règle : une date posée d'un côté et invisible de l'autre se modifierait sans qu'on la voie. Colonne ajoutée (DatumFeld, journal `zuschlag_regel_geaendert`, jeton « noch nicht in Kraft »), sans une clef i18n neuve."
+ },
+ {
+  "id": "K046",
+  "phase": "phase1-3",
+  "territoire": "Territoire « lohn » — reprise et achèvement de la vague coupée : décisions 1 (DATEV/Freiga",
+  "was": "DÉCISION 10 — LA CLOCHE À LA CLÔTURE, ET NULLE PART AILLEURS. abschluss/repository.js : `exportZaehler(verlauf, monat)` (l.118) compte les fichiers de paie DÉJÀ sortis en lisant le journal du n°378 (export_csv/datev/pdf/excel, chacun avec son mois dans `ref`) — pas de second registre inventé ; `abschlussMeldungText(dateien, personen)` (l.131) rend « 2 Dateien · 7 Personen », chaque moitié ne paraissant que si elle est CONNUE (un journal illisible fait taire le compte, il ne le remplace pas par zéro) ; l'envoi à `dispo:chefin` ET `dispo:lohn` (l.222) avec des ids déterministes — un mois refermé remplace son avis. Une cloche en panne ne retient jamais la clôture. Zéro clef i18n neuve (Lohnmona"
+ },
+ {
+  "id": "K047",
+  "phase": "phase1-3",
+  "territoire": "Territoire « lohn » — reprise et achèvement de la vague coupée : décisions 1 (DATEV/Freiga",
+  "was": "DÉFAUT S59 — LA DEUXIÈME SERRURE ÉTENDUE AUX QUATRE PORTES QUI RESTAIENT. La vague coupée avait câblé `monatsWache(datum, kosten)` sur les trois portes de Kosten-Zuordnung ; `eigeneKostenSpeichern` (×2 : la position neuve ET celle d'avant), `eigeneKostenLoeschen`, `eigeneKostenWiederherstellen` et les deux `kostenmodell*` posaient encore la garde sans dire la nature du coût — une serrure qui ne s'ouvre que sur une porte sur six n'est pas une règle. Les six portes remettent désormais la position ENTIÈRE (kategorie + kategorieFrei) ou la catégorie réglée."
+ },
+ {
+  "id": "K048",
+  "phase": "phase1-3",
+  "territoire": "Territoire « lohn » — reprise et achèvement de la vague coupée : décisions 1 (DATEV/Freiga",
+  "was": "S59 + DÉCISION 4 — banc neuf statistik/__tests__/agenten-phase2-lohn-s59-… : les deux serrures (Lohn refusé / Kfz, Material, Kraftstoff, Unterkunft acceptés sur 09/2026 clos), la prudence dans ce sens-là seulement (un coût qui ne se nomme pas reste sous la serrure), les CINQ postes du cahier au centime (Lohn 3 640,00 · Unterkunft 800,00 · Kraftstoff 214,20 · Material 62,00 · Kfz 664,00 = 5 380,20 contre 4 100,00, soit −1 280,20 €), la Rentabilität qui garde Sonstige et Pauschal-Umlage inchangés, et l'arrondi de la décision 4 : 269,51 € (la paie) au lieu de 269,52 € (l'arrondi par Schicht), avec la mesure d'avant épinglée à côté."
+ },
+ {
+  "id": "K049",
+  "phase": "phase1-3",
+  "territoire": "Territoire « lohn » — reprise et achèvement de la vague coupée : décisions 1 (DATEV/Freiga",
+  "was": "26b + S12 bord 4 — LA PORTE ÉTAIT FAITE, L'ÉCRAN NON. KlaerungTab.jsx porte maintenant le numéro devant le nom (`K-2026-09-014 · Uwe Pfaff`), le jeton « überfällig », la Frist en fait de la carte et le champ de saisie à l'ouverture d'un cas (DatumFeld, facultatif). Zéro clef i18n neuve (Frist / überfällig existent). Banc neuf : forme et compteur par mois, reprise des cas d'hier À LA LECTURE et DERRIÈRE les numéros déjà pris, numéro intangible et présent dans les huit traces, échéance qui se VOIT sans qu'aucun statut bouge seul."
+ },
+ {
+  "id": "K050",
+  "phase": "phase1-3",
+  "territoire": "Territoire « lohn » — reprise et achèvement de la vague coupée : décisions 1 (DATEV/Freiga",
+  "was": "TROIS BANCS RESSERRÉS, AUCUN DÉSARMÉ, chacun citant la décision dans son texte : statistik/__tests__/agenten-bau-statistik-revidierbar (le bloc « verrou du mois clos » garde chaque refus — sur un poste de PAIE — et gagne sa jumelle S59 : le même geste sur un poste hors paie passe) ; lohn/__tests__/agenten-nachspiel-sain-lohnkern-datev-summe (la citation figée `datevZeilen(resA, sd)` interdisait à la porte de recevoir une question : remplacée par la source + le fait qu'il n'y a qu'UNE porte) ; lohn/klaerung.js (un `spur(` resté dans un COMMENTAIRE faisait rougir le banc du balayage de l'agent voisin — reformulé, son banc repasse au vert)."
+ },
+ {
+  "id": "K051",
+  "phase": "phase1-3",
+  "territoire": "Territoire « lohn » — reprise et achèvement de la vague coupée : décisions 1 (DATEV/Freiga",
+  "was": "VALIDÉ À BLANC, AU BANC SEUL : npx eslint sur tout le territoire = 0 problème ; npx vitest run src/modules/lohn src/modules/abschluss src/modules/statistik src/lib/__tests__ src/__tests__/n158-kein-akt-ohne-spur.test.js src/__tests__/design src/__tests__/i18n --no-file-parallelism = 315 fichiers verts sur 317, 3 580 tests verts sur 3 590. Aucune sonde SCHIRM, aucun navigateur, aucun serveur, aucune capture."
+ },
+ {
+  "id": "K052",
+  "phase": "phase1-3",
+  "territoire": "Territoire « verwaltung, documents & berichte » — la boîte des Berichte reçus (pièce joint",
+  "was": "ÉTAT REPRIS D'ABORD (git status + git diff HEAD) : les agents coupés avaient laissé chez moi la LOGIQUE de la boîte des Berichte (koordination/logic.js : statuts, anlagen, berichteEingang, sichtbareBerichte), `berichte_lesen` dans SCHREIB_BEREICHE + lauf500.familie17, DOKUMENTREGEL_ROLLEN déménagé dans roles.js, la garde du blob dans lohnsaetze.js (S35 ⑥), la cloche du porteur + Bestandsschutz (S22), schulungenKosten(baustelle)/ALLGEMEIN + kommendeSchulungen par tête (S23/décision 19), berlinDatum sur les deux écrans Datencenter (S48). Rien de tout cela n'a été refait ; tout a été FINI."
+ },
+ {
+  "id": "K053",
+  "phase": "phase1-3",
+  "territoire": "Territoire « verwaltung, documents & berichte » — la boîte des Berichte reçus (pièce joint",
+  "was": "LA PORTE DES BERICHTE, qui n'existait pas (koordination/repository.js) : `uebersicht({drole, akteur, schreibRechte})` applique désormais `sichtbareBerichte` — qui se nomme est jugé, qui ne se nomme pas passe (doctrine déjà écrite en tête de la porte du Datencenter) ; `berichtSpeichern` écrit `status: \"neu\"` à la naissance, garde le statut atteint sur correction, et normalise `anlagen` sans jamais les effacer quand l'appelant ne les nomme pas ; nouvelles portes `berichtStatusSetzen`, `berichtGelesen` (idempotente) et `berichtAnlageEntfernen` (archive, jamais détruit) ; `berichtArchivieren`/`berichtWiederherstellen` lisent la surcharge de la GF."
+ },
+ {
+  "id": "K054",
+  "phase": "phase1-3",
+  "territoire": "Territoire « verwaltung, documents & berichte » — la boîte des Berichte reçus (pièce joint",
+  "was": "« GELESEN VON <nom> LE <date> » ET L'ACCUSÉ : la première ouverture appose gelesenAm/gelesenVon/gelesenRolle et n'est jamais réécrite par le second lecteur ; une cloche `bericht:<id>:gelesen` part chez l'Abteilung auteur (titre allemand de source, traduit chez le lecteur), une seule fois ; un no-op ne trace rien et ne sonne rien (Q20) ; trace `bericht_status` et `bericht_anlage_archiviert` au Verlauf, avec leurs libellés dans AKTION_LABEL (n°336)."
+ },
+ {
+  "id": "K055",
+  "phase": "phase1-3",
+  "territoire": "Territoire « verwaltung, documents & berichte » — la boîte des Berichte reçus (pièce joint",
+  "was": "LE DROIT `berichte_lesen` EST OPPOSABLE PARTOUT : `berichtGemeldetNotifs` lit maintenant la matrice (surcharge de la GF comprise) au lieu de la copie gravée BERICHT_LESER ; les portes de classement et d'archive la consultent ; les deux cockpits passent leur profil au hook (`useKoordination({drole, akteur})`, drole dans la clé de cache)."
+ },
+ {
+  "id": "K056",
+  "phase": "phase1-3",
+  "territoire": "Territoire « verwaltung, documents & berichte » — la boîte des Berichte reçus (pièce joint",
+  "was": "LA BOÎTE SE CLASSE À L'ÉCRAN, UNE SEULE FOIS POUR DEUX ÉCRANS : nouveau composant partagé BerichtEingang.jsx (barre état/Abteilung/tri/recherche + compte par état, ligne « gelesen von … », boutons d'état, pièces jointes) monté dans GfCockpit ▸ Berichte ET TeamleiterBereich ▸ Koordination ; le chip d'état rejoint BerichtChips (cinq listes d'un coup) ; ouvrir un rapport le marque lu (best-effort : un droit refusé n'empêche jamais la lecture)."
+ },
+ {
+  "id": "K057",
+  "phase": "phase1-3",
+  "territoire": "Territoire « verwaltung, documents & berichte » — la boîte des Berichte reçus (pièce joint",
+  "was": "LA PIÈCE JOINTE, DE BOUT EN BOUT : téléversement par la porte de fichiers de la maison (prepFile → saveFile, donc compression, plafond et index de sauvegarde) dans le formulaire « BERICHT AN DIE LEITUNG » ; le rapport ne transporte que dateiId + nom + type + poids ; retrait par l'auteur tant que le rapport n'est pas lu, et « retirer » veut dire ARCHIVER ; entrée au DATENCENTER sous la catégorie/origine « Bericht » (12e source de sammleDokumente, clé state:koordination ajoutée à quellen() et aux QUELL_KEYS du temps réel), où elle RESTE une fois retirée du rapport et une fois le rapport archivé."
+ },
+ {
+  "id": "K058",
+  "phase": "phase1-3",
+  "territoire": "Territoire « verwaltung, documents & berichte » — la boîte des Berichte reçus (pièce joint",
+  "was": "L'AUTEUR VOIT SES BERICHTE : la Todo-Ecke lui rend ses trois derniers rapports avec leur état, leur pièce et la phrase « gelesen von … am … » — c'est l'accusé de réception visible que l'ordre demande."
+ },
+ {
+  "id": "K059",
+  "phase": "phase1-3",
+  "territoire": "Territoire « verwaltung, documents & berichte » — la boîte des Berichte reçus (pièce joint",
+  "was": "S35, LE RÉSIDU — LA PORTE RÉSEAU : migration supabase/migrations/20260905093000_s35_dokumentregel_serverseitig.sql. Permission `dokumentregel.write` pour les quatre profils que l'app nomme déjà (aucun droit gagné ni perdu), fonction `stammdaten_regel(text)` et trigger BEFORE INSERT OR UPDATE sur app_state qui refuse le CHANGEMENT du seul champ `dokumentRegel` — pas la clé entière, pour ne pas troquer une faille contre une panne (cascade Baustelle, restauration de sauvegarde, édition d'un salarié passent). Refus avec le MÊME texte que la porte de l'écran, code 42501."
+ },
+ {
+  "id": "K060",
+  "phase": "phase1-3",
+  "territoire": "Territoire « verwaltung, documents & berichte » — la boîte des Berichte reçus (pièce joint",
+  "was": "DÉFAUT TROUVÉ ET CORRIGÉ AU BANC PGlite pendant l'écriture de cette migration : un UPSERT (`insert … on conflict do update`, ce que fait PostgREST) fait tourner le trigger d'abord en INSERT, où `old` est vide — toute écriture d'un client sans droit aurait été refusée même quand le régime ne bouge pas. Le trigger relit donc la ligne existante sur ce chemin-là."
+ },
+ {
+  "id": "K061",
+  "phase": "phase1-3",
+  "territoire": "Territoire « verwaltung, documents & berichte » — la boîte des Berichte reçus (pièce joint",
+  "was": "BANCS ÉCRITS (tous verts) : agenten-phase2-verwaltung-berichte-eingang.test.js (22 cas — droit, porte de lecture, quatre états, tri/filtre/recherche, compteur qui ne déborde pas de la liste autorisée, gelesen von, accusé unique, anlage archivée jamais détruite, entrée au Datencenter, cloche) ; agenten-phase2-verwaltung-s22-s23-s48.test.js (12 cas — Bestandsschutz S22, cloche du porteur en allemand avec date JJ.MM.AAAA et rejeu sans double sonnerie, décision 19 par tête, 1 240,00 € en coût général et 0,00 € sur B-A2-03 avec somme = total, les deux dates du Datencenter) ; agenten-phase2-verwaltung-s35-dokumentregel-rls.test.js (11 cas, PGlite, migration appliquée DEUX fois)."
+ },
+ {
+  "id": "K062",
+  "phase": "phase1-3",
+  "territoire": "Territoire « verwaltung, documents & berichte » — la boîte des Berichte reçus (pièce joint",
+  "was": "TROIS BANCS KETTE RESSERRÉS, jamais désarmés, chacun citant l'ordre du 05.09 (09 h 05) : agenten-jede-abteilung-meldet (la liste des lecteurs se lit à la matrice, mesurée comme ensemble + la surcharge est opposable ; lesen async marque la lecture ; BerichtBox signe), agenten-gf-berichte-lesen (même boîte + marque de lecture ; l'archive passe par berichteEingang), agenten-bericht-tag-oder-woche (exactement trois adresses et pas une quatrième ; le dépôt porte autor et anlagen sans qu'aucun destinataire apparaisse)."
+ },
+ {
+  "id": "K063",
+  "phase": "phase1-3",
+  "territoire": "Territoire « verwaltung, documents & berichte » — la boîte des Berichte reçus (pièce joint",
+  "was": "VALIDÉ : npx eslint propre sur tous les fichiers touchés. npx vitest run verwaltung + datencenter + koordination + verlauf + todo + n158 + design + lauf500.familie17 + le banc S35 → 124 fichiers, 1629 tests verts. Voisins qui appellent mes API (dateien, ln, notation, notifications, audit.*, demo.integritaet, interaktion.repository-surface, szenario.01/04/05) → 84 fichiers, 1021 tests verts."
+ },
+ {
+  "id": "K064",
+  "phase": "phase1-3",
+  "territoire": "Kommunikation, Notation & Klärung — décisions 20 / 22 / 26b finies, deux écarts d'Abbildun",
+  "was": "ÉTAT DES LIEUX D'ABORD (git status + git diff HEAD) : la vague coupée avait déjà écrit chez moi la décision 22 (massgeblicheFrist dans koordination/logic.js + export), la décision 26b (numéro K-AAAA-MM-NNN, reprise à la lecture, frist S12 bord 4 dans lohn/klaerung.js) et la MOITIÉ de la décision 20 (notation/repository.js + logic.js). Rien de cela n'a été refait — j'ai fini ce qui pendait."
+ },
+ {
+  "id": "K065",
+  "phase": "phase1-3",
+  "territoire": "Kommunikation, Notation & Klärung — décisions 20 / 22 / 26b finies, deux écarts d'Abbildun",
+  "was": "DÉCISION 20 (≠ reco, « proposition puis décision humaine ») FINIE. La porte existait, elle n'avait AUCUN écran : `useNotation` ignorait `notenVorschlaege` et n'exposait pas `ereignisEntscheiden` — « proposition puis décision » se lisait « proposition puis rien », la note ne bougeant plus jamais pour un retard. Ajouté : la clef dans le hook ET dans son repli LEER (un écran qui dit « rien à décider » pendant 200 ms ment), l'action `ereignisEntscheiden`, les quatre symboles à la porte du module (index.js), et le panneau « Notenpunkt vorgeschlagen » dans StellungnahmeBereich (composant `VorschlagZeile`, motif OBLIGATOIRE pour accepter et libre pour refuser — même asymétrie que la Schuldfrage : o"
+ },
+ {
+  "id": "K066",
+  "phase": "phase1-3",
+  "territoire": "Kommunikation, Notation & Klärung — décisions 20 / 22 / 26b finies, deux écarts d'Abbildun",
+  "was": "DÉCISION 20, la donnée qui manquait : les deux appels de cascade `antraege#checkinBuchen` / `checkinKorrigieren` passent désormais `baustelle` et `am` à `puenktlichkeitBuchen` — un « −5, à décider » sans chantier ni date ne se tranche pas, il se reporte."
+ },
+ {
+  "id": "K067",
+  "phase": "phase1-3",
+  "territoire": "Kommunikation, Notation & Klärung — décisions 20 / 22 / 26b finies, deux écarts d'Abbildun",
+  "was": "DÉCISION 20, le schéma : migration `20260905150000_e20_noten_vorschlag_vor_der_note.sql` — table `ma_noten_vorschlaege` (AUCUN trigger : une ligne posée là ne touche jamais `mitarbeiter.zuverlaessigkeit`, c'est toute la décision), enum `notenvorschlag_status`, index unique PARTIEL `(quelle, ref_id)` pour qu'un check-in rejoué ne se propose pas deux fois, plus `stellungnahme_antworten` (S65 avait la porte, pas la table). Aucun grant, aucune policy, aucune ligne déplacée. NON APPLIQUÉE (geste de Wilfrid)."
+ },
+ {
+  "id": "K068",
+  "phase": "phase1-3",
+  "territoire": "Kommunikation, Notation & Klärung — décisions 20 / 22 / 26b finies, deux écarts d'Abbildun",
+  "was": "ÉCART ABBILDUNG ① — LES CODES DE LA KLÄRUNG. Ils étaient HUIT, pas cinq, et le banc K-1676 ② était VERT sur des codes qu'il ne voyait pas : l'enveloppe de trace de `lohn/klaerung.js` portait le nom `spur` — celui de la porte de frappe libre du legacy, qui met son code au SECOND rang — donc le balayage lisait un objet et ne récoltait rien. L'écran Verlauf rendait « lohnklaerung beantwortet » par son repli brut, hors tt(), pour les six langues. Réparé en deux gestes : `klaerungSpur: 0` dans EMETTEUR_POSITION, et les huit libellés dans AKTION_LABEL — tous des clefs que la maison porte DÉJÀ dans les cinq autres langues (zéro mot allemand neuf)."
+ },
+ {
+  "id": "K069",
+  "phase": "phase1-3",
+  "territoire": "Kommunikation, Notation & Klärung — décisions 20 / 22 / 26b finies, deux écarts d'Abbildun",
+  "was": "ÉCART ABBILDUNG ② — LE MITARBEITER RÉPOND DEPUIS SON TÉLÉPHONE. `stellungnahmeAntworten` (S65) n'avait qu'UN appelant : l'écran de la Disposition — l'homme dictait sa version à celui-là même qui allait le noter. Construit : porte de lecture ÉTROITE `notationRepository.meineStellungnahmen(maId)` (déclarée `nurLesen`), hook `useMeineStellungnahmen` à CLEF DE CACHE SÉPARÉE, écran `MaStellungnahme.jsx`, rendu sur l'onglet où la cloche du n°205 atterrit déjà (`tab==\"antr\"`). Le n°32 est tenu au banc : ne sortent que id / betreff / baustelle / angefragtAm / status / beantwortet / SA réponse — jamais `verursacher` (les autres noms), jamais `schuldfrage`, jamais un delta, jamais le récit de la Dispo"
+ },
+ {
+  "id": "K070",
+  "phase": "phase1-3",
+  "territoire": "Kommunikation, Notation & Klärung — décisions 20 / 22 / 26b finies, deux écarts d'Abbildun",
+  "was": "S62 — LE BANDEAU DU WOCHENPLAN. Le mot « Unterweisung » n'existait NULLE PART dans src/ : la cellule n'était pas « non lue », elle était absente. Ajouté `offeneLesebestaetigungen()` (pure, qui APPELLE `sichtbarFuer` / `istGueltig` / `lesungGueltig` au lieu d'en refaire une quatrième copie) et le jeton `AushangWarnung`, posé dans le Kasten à côté de « Stellungnahme offen ». La signature d'échec du cahier (« le bandeau BLOQUE ») est écartée par CONSTRUCTION : le composant n'a ni onClick, ni onChange, ni disabled, ni porte d'écriture — il ne peut physiquement qu'avertir."
+ },
+ {
+  "id": "K071",
+  "phase": "phase1-3",
+  "territoire": "Kommunikation, Notation & Klärung — décisions 20 / 22 / 26b finies, deux écarts d'Abbildun",
+  "was": "S63 / CODES DE TRACE : le dernier code muet du dépôt était `woche_angelegt` (décision 25, App.jsx l.828, posé ce matin par un territoire voisin) — il faisait rougir K-1676 ②. Libellé posé avec une clef déjà traduite ×5 ; le banc de la maison est vert."
+ },
+ {
+  "id": "K072",
+  "phase": "phase1-3",
+  "territoire": "Kommunikation, Notation & Klärung — décisions 20 / 22 / 26b finies, deux écarts d'Abbildun",
+  "was": "S95 VÉRIFIÉ, RIEN À FAIRE : la cloche du reset part à `dispo:chefin` SEULE (lib/backup.js l.748), avec un id dérivé de l'entrée d'audit, et son banc `agenten-szenario-s95-glocke-der-tabellen.test.js` est vert (5 tests). Le défaut nommé n'existe plus."
+ },
+ {
+  "id": "K073",
+  "phase": "phase1-3",
+  "territoire": "Kommunikation, Notation & Klärung — décisions 20 / 22 / 26b finies, deux écarts d'Abbildun",
+  "was": "CINQ BANCS NEUFS, chacun citant sa décision ou son scénario : décision 20 (22 tests, dont la mesure du tort — le pointage ne fait plus bouger la note d'un point), Abbildung MA/téléphone (12), migration PGlite en DOUBLE APPLICATION (10), Abbildung codes Klärung (8, dont « chez Ionuț (ro) et Kadir (tr) la ligne n'est plus de l'allemand »), S62 Wochenplan (10)."
+ },
+ {
+  "id": "K074",
+  "phase": "phase1-3",
+  "territoire": "Kommunikation, Notation & Klärung — décisions 20 / 22 / 26b finies, deux écarts d'Abbildun",
+  "was": "DEUX BANCS RESSERRÉS, JAMAIS DÉSARMÉS. `agenten-bauD-notation-frage-kachel-felder` comptait DEUX champs « Begründung » (l'inventaire du jour où il fut écrit) ; il exige désormais que CHAQUE champ porte son étiquette et sa largeur nommée — vrai pour trois comme pour trente. `agenten-szenario-S12-klaerung-haelt-freigabe` citait l'appel `anlegen({…})` mot pour mot à trois champs ; il vérifie maintenant champ par champ, `frist` compris, et rougit encore si l'un se perd en route."
+ },
+ {
+  "id": "K075",
+  "phase": "phase1-3",
+  "territoire": "Wochenplan, Material & cascade — A BLANC : reprise des vagues coupées (S02/S03, S43), corr",
+  "was": "S02/S03 — LE CHAMP « GEMELDET ALS » QUI REVENAIT VIDE. J'ai repris le remède laissé sur le disque par la vague coupée (src/lib/woche.js#unpackWeek l.275 : `perDay` complété à SEPT par `sieben`, comme `titles`/`days` du S60) et je l'ai PROUVÉ. La cause tient en une ligne d'App.jsx : `setP` finit par `Object.assign(w.blocks[bi].pers[pi].perDay[d], e.patch)` — sur une ligne relue plus courte que sept, `perDay[d]` est `undefined`, l'exception est levée DANS l'updater de `setData`, le nom n'atteint jamais le magasin et StabilesFeld rend la cellule à sa valeur réelle (vide). Le banc mesure l'exception en négatif, l'aller-retour packWeek/unpackWeek, la visibilité de la ligne et la présence de l'Ein"
+ },
+ {
+  "id": "K076",
+  "phase": "phase1-3",
+  "territoire": "Wochenplan, Material & cascade — A BLANC : reprise des vagues coupées (S02/S03, S43), corr",
+  "was": "DÉCISION 25 DE WILFRID CÂBLÉE (« Semaine courante absente du plan : créer la semaine courante et y sauter »). Règle PURE dans src/lib/ladeplan.js (`laufendeWocheFehlt` l.110, `indexMitWoche` l.131, `montagVon`), écriture dans src/legacy/App.jsx l.819 : quand `weekIndexForDate` rend −1, `wi` restait à 0 — la semaine la PLUS ANCIENNE de la fenêtre (−240 jours). C'est la cause, lue dans le code par le mesureur de S100, du « Kasten semé puis introuvable » de S99/S100 et du « ＋ Baustelle cliqué, aucune Baustelle apparue » de S53. Deux bords tenus : monde entièrement vide → `leerStarten` garde la main (n°105) ; semaine existante hors fenêtre de chargement → jamais écrasée par une jumelle vide. L'o"
+ },
+ {
+  "id": "K077",
+  "phase": "phase1-3",
+  "territoire": "Wochenplan, Material & cascade — A BLANC : reprise des vagues coupées (S02/S03, S43), corr",
+  "was": "S43 — LE MATÉRIEL PERDU NE RESTE PLUS « BEI MIR » : j'ai fini et prouvé le travail commencé dans material/repository.js. `verlustBuchen` prend un `empfaenger` FACULTATIF, le VÉRIFIE à la porte (un homme qui ne porte rien ici est refusé ; une quantité supérieure à sa part aussi), et `verteilungRejeu` (logic.js) fait DÉCHARGER `verlust`/`schaden` au lieu de les faire SERVIR. Mesuré : deux porteurs (Kowalski 2 servi en premier, Müller 3), Verlust de 2 nommé Kowalski → Kowalski ne doit plus rien, Müller garde ses 3, somme des soldes = 3 (invariant n°295 ; elle valait 5 avant). DÉCISION n°6 respectée à la lettre : nommer le porteur ne déclenche AUCUNE retenue (le banc vérifie qu'aucun magasin d'a"
+ },
+ {
+  "id": "K078",
+  "phase": "phase1-3",
+  "territoire": "Wochenplan, Material & cascade — A BLANC : reprise des vagues coupées (S02/S03, S43), corr",
+  "was": "S42 — LE FEHLSCHLAG LAISSE LA MARCHANDISE OÙ SON MOTIF LA MET. Défaut trouvé et réparé : `uebergabeBestaetigen` avait appris ce matin qu'un TRANSFERT part d'une Baustelle et non du comptoir ; `fehlschlagVerbuchen` (la porte que la veille automatique des 14 jours appelle SEULE, signée « System ») ne l'avait pas appris. Un transfert A→B « nicht angekommen » écrivait une `rueckgabe` pleine : le Lager remontait de 6 gilets qu'il n'a pas, et A perdait les siens en silence. Remède identique à la porte voisine : écriture double, net zéro sur le Lager ; contre-écriture qui DIT dans sa notiz qu'elle ne rentre pas au comptoir, contre-sortie NON RÉPONDUE qui repose la marchandise sur A au nom de l'`abs"
+ },
+ {
+  "id": "K079",
+  "phase": "phase1-3",
+  "territoire": "Wochenplan, Material & cascade — A BLANC : reprise des vagues coupées (S02/S03, S43), corr",
+  "was": "S77 — CE QUI EST DEHORS NE RENTRE PAS PARCE QU'ON A SUPPRIMÉ LE KASTEN. La cascade effaçait les mouvements du chantier, et son propre commentaire le disait : « cela remet automatiquement les quantités concernées au Lager ». Trois casques posés sur un chantier annulé redevenaient du stock que le radar du Mindestbestand compte et que le magasin peut ressortir demain. Doctrine reprise de la branche Material de l'Austritt (S33, même jour) : « RIEN ne se rend tout seul ». Désormais, une POSITION (article × Baustelle) dont le net est encore > 0 survit ENTIÈRE (sorties et décharges — n'en garder qu'une moitié fausserait le net), MARQUÉE `baustelleEntfallen`/`baustelleEntfallenAm`/`baustelleEntfalle"
+ },
+ {
+  "id": "K080",
+  "phase": "phase1-3",
+  "territoire": "Wochenplan, Material & cascade — A BLANC : reprise des vagues coupées (S02/S03, S43), corr",
+  "was": "S77 (suite) — LE RADAR 7 JOURS S'ARME. `offeneRueckgaben` (material/logic.js l.1724) lit la marque et rend `baustelleEntfallen`, `entfallenAm` et `entfallenFrist` = date de suppression + RADAR_TAGE en jours CALENDAIRES de Berlin (n°305 ⑤) ; la position devient `überfällig` une fois l'échéance passée — pas avant, le magasin a ses sept jours. UNION, jamais remplacement (Wortlaut 160). Quatrième motif nommé (`RUECKGABE_GRUND.entfallen`) parce qu'aucun des deux existants ne dit ce cas : le matériel peut être sorti d'hier, et il n'y a plus de plan à lire. L'écran le porte AVANT le retard (chip « 🚪 Baustelle gelöscht · Frist: … » dans MaterialVerfolgung, zéro clef i18n neuve), et après, c'est le "
+ },
+ {
+  "id": "K081",
+  "phase": "phase1-3",
+  "territoire": "Wochenplan, Material & cascade — A BLANC : reprise des vagues coupées (S02/S03, S43), corr",
+  "was": "S33 — LA BRANCHE WOCHENPLAN DE LA CASCADE DE L'AUSTRITT, qui manquait depuis le 04.09 (le correcteur de S33 l'avait rendue en `offen` : « elle demande une porte propre côté einsatzsteuerung, pas un Edit dans le composant »). Porte PURE construite : `austrittSchichten` / `austrittZelleLeeren` / `AUSTRITT_PLAN_GRUND` (einsatzsteuerung/logic.js l.1583). Trois règles, aucune inventée : ① seules les cases STRICTEMENT APRÈS le Stichtag partent — la doctrine de la branche Unterkunft du même jour, et la condition pour que les 62,50 h de septembre survivent (S33/S34) ; ② le POSTE reste ouvert, la `funktion` n'est pas effacée (doctrine de `dupB`) ; ③ la colonne `abgerechnet` ne se touche pas — un dépa"
+ },
+ {
+  "id": "K082",
+  "phase": "phase1-3",
+  "territoire": "Wochenplan, Material & cascade — A BLANC : reprise des vagues coupées (S02/S03, S43), corr",
+  "was": "S63 — « AUSFALL (NICHT BEZAHLT) » N'EST PLUS « STORNIERT ». Le S17 avait séparé le PAYÉ du reste ; il restait deux faits sous un seul titre, et `meldungenGruppieren` groupe PAR TITRE : un jour annulé par le client et un constat « nicht durchgeführt » se rangeaient sous « 2× Baustelle storniert ». Le titre de la cloche devient celui du STATUT (`stornoLabel` → `statusWirkung().label`) pour toute la famille Ausfall ; « Baustelle storniert » reste au seul `Storniert`. Zéro mot muet : les trois clefs sont déjà au catalogue dans les cinq langues (le banc le vérifie sur le fichier réel). Ce qui ne devait pas changer n'a pas changé : `niemandVorOrt` reste vrai pour toute la famille (n°185). 7/7 vert"
+ },
+ {
+  "id": "K083",
+  "phase": "phase1-3",
+  "territoire": "Wochenplan, Material & cascade — A BLANC : reprise des vagues coupées (S02/S03, S43), corr",
+  "was": "S53 — « ＋ BAUSTELLE » CLIQUÉ, AUCUNE BAUSTELLE APPARUE. Trois causes sous une seule phrase, chacune tenue par un banc de source : ① le verrou synchrone d'`addB` (`useRef`, pas `useState` — deux taps du même tick lisent la même valeur), armé AVANT l'écriture et rendu dans un `finally` ; ② la tuile du mosaïque est un vrai `<button>` désarmé en lecture seule (S20), et le commentaire JSX qui empêchait le fichier de se parser (S04) est bien AU-DESSUS du `.map` ; ③ la décision 25, qui est la vraie cause du « Kasten posé dans une semaine vieille de plusieurs mois ». Le refus du mois clos, lui, PARLE déjà (`monatSperrt` toaste avant de rendre `true`). 7/7 verts."
+ },
+ {
+  "id": "K084",
+  "phase": "phase1-3",
+  "territoire": "Wochenplan, Material & cascade — A BLANC : reprise des vagues coupées (S02/S03, S43), corr",
+  "was": "BANCS VOISINS RESSERRÉS, JAMAIS DÉSARMÉS (trois) : lauf500.familie13 (« la 2e suppression ne double aucun effet ») garde son sujet et le mesure PLUS finement — idempotence de la marque et de sa date ; lauf500.querschnitt (ACTE 10, « supprimer un chantier ne vide pas le Lager ») est ÉTENDU : le comptoir est mesuré à 10 − 3 = 7, parce que le défaut n'était pas un Lager vidé mais un Lager REMPLI de pièces qu'il n'a pas ; agenten-axe-r11-a8 (les six langues du magasin) reçoit la phrase neuve dans sa liste de dette NOMMÉE, avec sa décision et sa date, et son compte exact passe de 1 à 2 — une troisième phrase non nommée rougirait encore."
+ },
+ {
+  "id": "K085",
+  "phase": "phase5",
+  "territoire": "numéro de Lohnart — décision 30 (le jeton ambre ne paraît qu'entre règles en vigueur le mê",
+  "was": "src/lib/lohn.js l.337 — `lohnartKollisionen` ne compare plus que des règles QUI SE CHEVAUCHENT DANS LE TEMPS. Elle interroge les seuls jours où la composition peut changer (d'abord le temps d'AVANT toute date d'effet — un jour illisible ne met en vigueur aucune règle datée, `regelGiltAm` —, puis chaque « gültig ab » posé), et à chacun de ces jours elle regarde l'ensemble EN VIGUEUR au sens déjà écrit par la décision 3 (`zuschlagAusserKraftAm` : active, déjà entrée en vigueur, sans version plus récente du même nom). Entre deux dates d'effet cet ensemble est constant : ces quelques jours répondent pour tout le calendrier, sans balayer un jour de plus."
+ },
+ {
+  "id": "K086",
+  "phase": "phase5",
+  "territoire": "numéro de Lohnart — décision 30 (le jeton ambre ne paraît qu'entre règles en vigueur le mê",
+  "was": "Conséquence mesurée au banc : deux versions datées d'une même règle (Nachtzuschlag 25 % sans date + Nachtzuschlag 30 % « gültig ab 2026-10-01 »), portant VOLONTAIREMENT le même numéro 8100 — une seule colonne chez le Steuerberater —, ne sont plus un doublon : `lohnartKollisionen` rend `[]`. Deux règles actives le même jour sur le même numéro collisionnent toujours."
+ },
+ {
+  "id": "K087",
+  "phase": "phase5",
+  "territoire": "numéro de Lohnart — décision 30 (le jeton ambre ne paraît qu'entre règles en vigueur le mê",
+  "was": "src/lib/lohn.js l.337 — la collision rend en plus ses `indizes` (les rangs des règles réellement en litige). Les champs d'avant (`lohnart`, `namen`) sont inchangés, dans le même ordre ; c'est une addition, aucun lecteur d'avant ne perd rien."
+ },
+ {
+  "id": "K088",
+  "phase": "phase5",
+  "territoire": "numéro de Lohnart — décision 30 (le jeton ambre ne paraît qu'entre règles en vigueur le mê",
+  "was": "src/legacy/App.jsx l.9434 et src/modules/lohn/components/LohnBereich.jsx l.1249 — les deux écrans de réglage des Zuschläge posent désormais le jeton ambre sur les RÈGLES en litige (`k.indizes.includes(i)`) au lieu de tout porteur du numéro (`k.lohnart===lohnartFuerRegel(r,i)`). Une version relayée n'est la rivale de personne : elle porte le numéro disputé sans être marquée. Le libellé « Nummer doppelt vergeben » et la classe `wchip amber` sont intacts."
+ },
+ {
+  "id": "K089",
+  "phase": "phase5",
+  "territoire": "numéro de Lohnart — décision 30 (le jeton ambre ne paraît qu'entre règles en vigueur le mê",
+  "was": "src/lib/lohn.js l.369 — `lohnartFuerZuschlagName(sd, name, date)` prend une DATE et rend la version EN VIGUEUR ce jour-là, plus la première qui porte le nom. Sans date : comportement d'avant, mot pour mot (les bancs n292 et axe-r01 l'épinglent et restent verts). Aucune version en vigueur ce jour-là : le repli reste À L'INTÉRIEUR DU MÊME NOM (le numéro de ce Zuschlag-là, jamais celui d'un autre) ; nom inconnu : toujours `null`."
+ },
+ {
+  "id": "K090",
+  "phase": "phase5",
+  "territoire": "numéro de Lohnart — décision 30 (le jeton ambre ne paraît qu'entre règles en vigueur le mê",
+  "was": "src/lib/lohn.js l.175 — `regelStichtag(x)` (neuf, exporté) : le jour auquel une porte juge ses règles. Un mois « YYYY-MM » est jugé à son PREMIER jour — l'instant que la paie retient déjà quand elle range les euros du mois sous un nom (le premier Einsatz du mois donne son numéro à la ligne, `logic.js#berechneLohnMonat`). Construit en heure LOCALE : une lecture ISO nue pose minuit UTC et `isoDay` (n°252) rendrait la VEILLE à l'ouest de Greenwich — une frontière d'argent ne se franchit pas par fuseau."
+ },
+ {
+  "id": "K091",
+  "phase": "phase5",
+  "territoire": "numéro de Lohnart — décision 30 (le jeton ambre ne paraît qu'entre règles en vigueur le mê",
+  "was": "Les DEUX portes DATEV donnent la date au repli : src/modules/lohn/logic.js l.1167 (`datevZeilen` → `res.monat`) et src/legacy/App.jsx l.9836 (`laFor` → `mk`). Ce sont les deux seuls appelants de `lohnartFuerZuschlagName` du dépôt."
+ },
+ {
+  "id": "K092",
+  "phase": "phase5",
+  "territoire": "numéro de Lohnart — décision 30 (le jeton ambre ne paraît qu'entre règles en vigueur le mê",
+  "was": "Banc neuf, 9 mesures, vert : src/modules/lohn/__tests__/agenten-phase2-lohn-entscheidung-30-lohnart-nur-bei-ueberschneidung.test.js — ① deux versions datées ne collisionnent pas (et `zuschlagRegelnAm` prouve qu'elles ne sont jamais en vigueur le même jour) ; ② deux règles du même jour collisionnent (namen + indizes) ; ③ deux règles DATÉES de noms différents finissent par se croiser — un « gültig ab » ouvre une validité, il ne la ferme pas — donc le jeton reparaît ; ④ le jeton ne marque pas la version relayée qui porte pourtant le numéro disputé ; ⑤ le repli par nom rend 8100 en septembre et 8107 en octobre, sur date, sur mois et sur Date ; ⑥ KETTE jusqu'au fichier du Steuerberater — un mois "
+ },
+ {
+  "id": "K093",
+  "phase": "phase5",
+  "territoire": "numéro de Lohnart — décision 30 (le jeton ambre ne paraît qu'entre règles en vigueur le mê",
+  "was": "VALIDÉ à blanc, jamais sur l'application : `npx eslint` sur mes cinq fichiers (aucune remarque sur une seule de mes lignes) et `npx vitest run src/modules/lohn src/lib/__tests__/lohn.test.js --no-file-parallelism` (116 fichiers / 1216 mesures vertes), plus les 8 bancs hors module qui touchent `datevZeilen` / `lohnartKollisionen` / `lohnartFuerZuschlagName` / `zuschlagRegelnAm` (102 mesures vertes)."
+ },
+ {
+  "id": "K094",
+  "phase": "phase5",
+  "territoire": "S62 — « Erinnern » atteint enfin les profils de bureau : une seule fonction de resolution ",
+  "was": "logic.js — UNE SEULE fonction de resolution d adresse, `leserAdresse(adresse, quellen)` (l.424), exportee et testee : `ma:<id>` rend la cle de signature NUE (`<id>`), `dispo:<role>` rend l ensemble des cles sous lesquelles ce bureau peut avoir signe — `drole:<role>` (les lectures d avant le n°54) et `d:<cle de la personne>` (celle que l ecran ecrit aujourd hui). Elle rend aussi `an` (l adresse de la cloche), `art` (ma / dispo), `name` (le nom de l ouvrier, ou le libelle ALLEMAND du profil) et `personen`. Une adresse d aucune des deux formes rend `null` : aucun destinataire invente."
+ },
+ {
+  "id": "K095",
+  "phase": "phase5",
+  "territoire": "S62 — « Erinnern » atteint enfin les profils de bureau : une seule fonction de resolution ",
+  "was": "logic.js — deux aides privees : `dispoProfile(quellen)` (l.382) normalise l annuaire des acces Disposition, accepte la forme sous laquelle la maison le range (objet e-mail -> fiche, `state:dispoprofiles`) comme une liste ; `dispoLesungSchluessel(p)` (l.399) enumere les quatre graphies d une meme personne : `d:<prenom slug>` (celle qu App.jsx pose via `dispoVorname`), `d:<nom entier slug>`, `d:<e-mail slug>` (repli quand le profil n a pas de nom) et `d:<e-mail emLow>` (la cle `dpAvatarId` du reste de la maison). Elles designent toutes la MEME personne : en accepter plusieurs ne melange aucun role."
+ },
+ {
+  "id": "K096",
+  "phase": "phase5",
+  "territoire": "S62 — « Erinnern » atteint enfin les profils de bureau : une seule fonction de resolution ",
+  "was": "logic.js — `offeneLeser` (l.455) reecrit : il part de `anschlagEmpfaenger` (donc de `sichtbarFuer` + `leserTokens`, INCHANGES), passe chaque adresse par `leserAdresse`, et ne garde que ceux dont AUCUNE cle ne porte de signature valable au sens de S72 (`lesungGueltig`). Tri : les ouvriers d abord, le bureau ensuite, par nom a l interieur de chaque population."
+ },
+ {
+  "id": "K097",
+  "phase": "phase5",
+  "territoire": "S62 — « Erinnern » atteint enfin les profils de bureau : une seule fonction de resolution ",
+  "was": "hooks.js — `erinnerungNotifs(anschlag, offen)` (l.41), pure et exportee pour etre mesuree : une cloche par porteur, a SON adresse (`p.an`, plus jamais un `ma:` recolle devant un role) et vers SON ecran — le `ziel` vient de `anschlagNotif`, la meme fabrique que la publication (ouvrier -> onglet Chat, bureau -> ecran Mitteilungen). Id deterministe `anschlag_erinnerung:<id>:<adresse>` : un second rappel remplace le premier."
+ },
+ {
+  "id": "K098",
+  "phase": "phase5",
+  "territoire": "S62 — « Erinnern » atteint enfin les profils de bureau : une seule fonction de resolution ",
+  "was": "hooks.js — `erinnern` (l.209) appelle `offeneLeser` puis `erinnerungNotifs` et rend `{ erinnert: notifs.length }` : le compte rendu du toast est desormais celui du denominateur affiche, plus sa moitie."
+ },
+ {
+  "id": "K099",
+  "phase": "phase5",
+  "territoire": "S62 — « Erinnern » atteint enfin les profils de bureau : une seule fonction de resolution ",
+  "was": "SchwarzesBrett.jsx (l.431) — la liste depliee nomme les deux populations : un ouvrier par son nom propre, un profil de bureau par le libelle de son metier, traduit chez le lecteur (`p.art === \"dispo\" ? tt(p.name) : p.name`). AUCUN mot allemand neuf n entre a l ecran — donc le banc A8 des six langues reste vert."
+ },
+ {
+  "id": "K100",
+  "phase": "phase5",
+  "territoire": "S62 — « Erinnern » atteint enfin les profils de bureau : une seule fonction de resolution ",
+  "was": "App.jsx — deux Edit courts : `MsgsView` destructure `dispoProfiles` (il arrivait deja par `{...props}`, seul le nom manquait), et `empfaengerQuellen` porte `dispoProfile:dispoProfiles`. L annuaire ne CHOISIT personne — la Zielgruppe reste seule a dire qui est vise ; il apprend seulement sous quelle cle chaque bureau signe."
+ },
+ {
+  "id": "K101",
+  "phase": "phase5",
+  "territoire": "S62 — « Erinnern » atteint enfin les profils de bureau : une seule fonction de resolution ",
+  "was": "BANC NEUF src/modules/anschlaege/__tests__/agenten-szenario-s62-erinnern-erreicht-das-buero.test.jsx — 16 mesures, cinq blocs : ① `leserAdresse` (les deux formes, la cle par role sans annuaire, l adresse inconnue qui rend null) ; ② six ouvriers + deux profils de bureau = HUIT au denominateur et HUIT relances, chacune a l adresse de son porteur, cloche menant a un ecran qui existe, ids deterministes ; ③ une signature de bureau (`d:nina`) retire son porteur — sept restent, sa voisine du Lohn reste due ; une lecture ancienne `drole:lohn` compte aussi ; S72 tient (le fond change, les huit doivent relire) ; ④ aucune relance vers un profil non vise (avis au seul Lohn, avis aux seuls Mitarbeiter, a"
+ },
+ {
+  "id": "K102",
+  "phase": "phase5",
+  "territoire": "S62 — « Erinnern » atteint enfin les profils de bureau : une seule fonction de resolution ",
+  "was": "BANC RESSERRE (jamais desarme) agenten-bau7-aushang-korrigierbar.test.jsx — les deux mesures qui epinglaient « aucune Disposition dans cette liste » citent la decision du 05.09 et disent maintenant la verite ENTIERE : la liste rend `[\"Ahmet Y\", \"Administrator\"]`, adresses `[\"ma:ahmet-y\", \"dispo:master\"]`, natures `[\"ma\", \"dispo\"]` — les deux populations sont nommees et ne se confondent toujours pas. Et « personne ne manque » exige desormais que le bureau ait signe lui aussi (`d:wilfrid` + annuaire) avant que la liste se vide."
+ },
+ {
+  "id": "K103",
+  "phase": "phase5",
+  "territoire": "S62 — « Erinnern » atteint enfin les profils de bureau : une seule fonction de resolution ",
+  "was": "VALIDE : npx eslint sur les six fichiers touches — propre. npx vitest run src/modules/anschlaege + i18n.coverage + interaktion.notif-ziele-existent + interaktion.notif-cibles --no-file-parallelism : 18 fichiers / 220 mesures, tout vert. Aussi verts, pour les bancs qui LISENT mes sources : agenten-axe-r16-a8-langues-argent-et-frontieres, agenten-responsive-kommunikation, agenten-responsive-legacy-dispo, agenten-finition-app-reste-der-welle, agenten-bauD-glocke-brett-chat-fragen, les cinq szenario.* et werksreset.rien-ne-casse (5+6 fichiers, 280 mesures)."
+ },
+ {
+  "id": "K104",
+  "phase": "phase5",
+  "territoire": "Décision 28 — le dépôt des fichiers de paie sortis (S14) : chaque export du Lohn s'enregis",
+  "was": "Nouveau magasin `state:lohnexporte` + son repository sérialisé sur SA PROPRE clé (leçon n°250) dans src/modules/dateien/lohnexport.js — le dépôt vit chez le domaine `dateien`, celui de sa garde de rôle ; le Datencenter garde sa doctrine « il agrège, il ne stocke pas »."
+ },
+ {
+  "id": "K105",
+  "phase": "phase5",
+  "territoire": "Décision 28 — le dépôt des fichiers de paie sortis (S14) : chaque export du Lohn s'enregis",
+  "was": "La pièce porte les cinq choses nommées par la décision : `monat`, `typ`, `akteur`, `ts`, `pruefsumme` — plus `herkunft: \"Lohn-Export\"`, `datei`, `personen`, `ohneFreigabe`, `umfang`, `rolle`."
+ },
+ {
+  "id": "K106",
+  "phase": "phase5",
+  "territoire": "Décision 28 — le dépôt des fichiers de paie sortis (S14) : chaque export du Lohn s'enregis",
+  "was": "EMPREINTE nommée `pruefsumme` (lohnexport.js:90) : somme FNV-1a 32 bits + la LONGUEUR du texte (« 3f2a91c7-1842 »). Elle DIT ce qu'elle a pesé — `summeQuelle: \"inhalt\"` pour les trois CSV, dont l'écran a le texte ; `\"angabe\"` pour PDF/Excel/Nachweis, fabriqués dans la bibliothèque d'export dont la maison ne voit pas un octet. Une empreinte qui prétendrait avoir pesé ce qu'elle n'a pas vu vaudrait moins que rien."
+ },
+ {
+  "id": "K107",
+  "phase": "phase5",
+  "territoire": "Décision 28 — le dépôt des fichiers de paie sortis (S14) : chaque export du Lohn s'enregis",
+  "was": "Les SIX types de la décision lus sur le couple (art, modul) que les portes passent déjà au journal du n°378 : DATEV / CSV / PDF / Excel / Nachweis / Verlauf (`exportTyp`, lohnexport.js:110). Une porte inconnue se range sous son propre nom au lieu de disparaître — c'est la leçon du n°378 lui-même."
+ },
+ {
+  "id": "K108",
+  "phase": "phase5",
+  "territoire": "Décision 28 — le dépôt des fichiers de paie sortis (S14) : chaque export du Lohn s'enregis",
+  "was": "REMPLACEMENT sur la clé (mois | type | homme) : `hinterlegen` (lohnexport.js:264) archive la pièce de même clé encore `aktuell` (`status:\"archiviert\"`, `ersetztAm`, `ersetztDurch`), écrit la neuve avec `ersetzt: <id de la remplacée>`, et REND la remplacée à son appelant. Le troisième terme (l'homme) n'étend pas la décision : sans lui, le Verlauf de Popescu archiverait celui de Krug et l'écran annoncerait « ersetzt die Datei vom … » d'une pièce sans rapport."
+ },
+ {
+  "id": "K109",
+  "phase": "phase5",
+  "territoire": "Décision 28 — le dépôt des fichiers de paie sortis (S14) : chaque export du Lohn s'enregis",
+  "was": "ARCHIVAGE, jamais destruction : la pièce remplacée reste dans le magasin avec sa date, son auteur, son fichier et son empreinte, et elle sait par quoi elle a été remplacée."
+ },
+ {
+  "id": "K110",
+  "phase": "phase5",
+  "territoire": "Décision 28 — le dépôt des fichiers de paie sortis (S14) : chaque export du Lohn s'enregis",
+  "was": "L'ÉCRAN LE DIT : `ersetztText(alt)` compose « Ersetzt die Datei vom <date> » en allemand de source, traduit à la lecture par tt(), et le point d'appel le sort en toast `warn` juste après l'export."
+ },
+ {
+  "id": "K111",
+  "phase": "phase5",
+  "territoire": "Décision 28 — le dépôt des fichiers de paie sortis (S14) : chaque export du Lohn s'enregis",
+  "was": "POINT D'APPEL UNIQUE : `exportSpur` (LohnBereich.jsx:196) branche le dépôt UNE fois, juste après le témoin du n°378 — les sept portes d'export du fichier y passent déjà. Le dépôt est lancé sans être attendu, ses ratés sont muets : il ne peut jamais retenir un fichier déjà sur le disque de l'utilisateur."
+ },
+ {
+  "id": "K112",
+  "phase": "phase5",
+  "territoire": "Décision 28 — le dépôt des fichiers de paie sortis (S14) : chaque export du Lohn s'enregis",
+  "was": "QUI dépose : `verlaufAkteur()` — le NOM de la session (n°128 : le nom, jamais l'objet) et son profil, jugé par la matrice `dateien`. Aucun des sept appels n'a eu à apprendre qui il est."
+ },
+ {
+  "id": "K113",
+  "phase": "phase5",
+  "territoire": "Décision 28 — le dépôt des fichiers de paie sortis (S14) : chaque export du Lohn s'enregis",
+  "was": "Les trois portes CSV (Lohn-Monat, DATEV, Verlauf-MA) fabriquent leur texte UNE fois : il part dans le fichier et sert d'empreinte — deux fabrications donneraient deux vérités."
+ },
+ {
+  "id": "K114",
+  "phase": "phase5",
+  "territoire": "Décision 28 — le dépôt des fichiers de paie sortis (S14) : chaque export du Lohn s'enregis",
+  "was": "GARDE DE RÔLE : domaine `dateien` (déjà dans SCHREIB_BEREICHE). Même discipline que ses trois voisines du module — l'appelant muet passe (on ne ferme aucun écran qui marche), celui qui se nomme est jugé, le refus est silencieux et n'écrit rien."
+ },
+ {
+  "id": "K115",
+  "phase": "phase5",
+  "territoire": "Décision 28 — le dépôt des fichiers de paie sortis (S14) : chaque export du Lohn s'enregis",
+  "was": "TRACE n°158 : deux codes NEUFS, `lohn_export_abgelegt` et `lohn_export_ersetzt`, posés dans AKTION_LABEL (verlauf/aktionen.js:266-267) avec leur libellé allemand — deux faits, donc deux codes. La ligne NOMME la pièce (n°129) et la trace part APRÈS l'écriture."
+ },
+ {
+  "id": "K116",
+  "phase": "phase5",
+  "territoire": "Décision 28 — le dépôt des fichiers de paie sortis (S14) : chaque export du Lohn s'enregis",
+  "was": "DATENCENTER : source § 13 dans `sammleDokumente` (datencenter/logic.js:602), lue par `quellen()` et rafraîchie en temps réel (`state:lohnexporte` dans QUELL_KEYS). Catégorie `lohn` — déjà VERTRAULICH, elle n'appartient qu'au service de la paie : aucune catégorie neuve n'entre pour une décision. Statut déduit de la source : `bearbeitet` pour la pièce qui vaut, `archiviert` pour la remplacée — un export n'est pas une tâche, il ne gonfle ni le badge ni le compte des « offen ». `dateiId: null`, l'écran sait déjà le dire."
+ },
+ {
+  "id": "K117",
+  "phase": "phase5",
+  "territoire": "Décision 28 — le dépôt des fichiers de paie sortis (S14) : chaque export du Lohn s'enregis",
+  "was": "LE SECOND NOMBRE DE LA CLOCHE est prêt et exporté : `gehalteneExporte(items, monat)` (lohnexport.js:220) compte ce que la maison GARDE, `exportBilanz` en donne le détail {gehalten, ersetzt, typen}. Il ne remplace pas `exportZaehler` (décision 10), qui compte ce que le journal a vu PARTIR : deux DATEV de septembre = 2 départs, 1 pièce gardée. Deux faits, deux nombres."
+ },
+ {
+  "id": "K118",
+  "phase": "phase5",
+  "territoire": "Décision 28 — le dépôt des fichiers de paie sortis (S14) : chaque export du Lohn s'enregis",
+  "was": "Banc du dépôt : 25 mesures — le dépôt, les six types, le remplacement, l'archivage, le compte de la cloche (les deux nombres côte à côte, avec le vrai `exportZaehler`), la garde de rôle, la trace, l'empreinte, la panne. Banc du centre : 7 mesures — la pièce entre, sa catégorie est confidentielle, elle n'arrive pas « neu », la remplacée reste `archiviert`, on la retrouve à la recherche, le centre la lit par sa source."
+ },
+ {
+  "id": "K119",
+  "phase": "phase5",
+  "territoire": "S77 — les pieces d'un chantier supprime : la moitie DOCUMENTS de la cascade (archiviert au",
+  "was": "S77, moitie DOCUMENTS : la cascade n'a plus le droit de detruire une piece. `src/lib/baustelleCascade.js` RASSEMBLE, avant de purger, les pieces du chantier supprime — LN (`state:ln`, cle `tag|bi|d`), Rechnung (`state:rechnungzuordnung`, cle `tag|bi`), photos (`state:baustellenfotos`) et Tankbelege (`state:tankbelegzuordnung` resolu contre `state:fuelreq.belege`) — avec le MEME predicat que la boucle qui les retire (`entfaellt`, l.634), donc jamais un voisin."
+ },
+ {
+  "id": "K120",
+  "phase": "phase5",
+  "territoire": "S77 — les pieces d'un chantier supprime : la moitie DOCUMENTS de la cascade (archiviert au",
+  "was": "Nouvelle porte du domaine qui archive (decision 18 : « seul Dateien & Postfach archive ») : `dateienRepository.baustelleArchivieren(stuecke, {wer, grund, drole})` — src/modules/dateien/repository.js:270. Elle ecrit `state:dateien_archiv` (la piece entiere + son origine : chantier disparu, vue et clef de la source, date et motif, auteur), pose `archiviert` dans `state:dateien_status`, et trace `dokument_archiviert` (code deja present dans AKTION_LABEL, aucune addition a aktionen.js)."
+ },
+ {
+  "id": "K121",
+  "phase": "phase5",
+  "territoire": "S77 — les pieces d'un chantier supprime : la moitie DOCUMENTS de la cascade (archiviert au",
+  "was": "ORIGINAUX INTACTS : `const fileIds = new Set([...collectFileIds(removed)].filter(id => !bewahrteDateien.has(id)))` — le binaire d'une piece archivee n'est plus mis a null et sa ligne d'index n'est plus retiree. `audit.dateien` et `audit.indexzeilen` comptent donc ce qui a REELLEMENT ete detruit, et deux compteurs neufs disent ce qui est reste : `audit.archiviert` + `details.archiviert` au Verlauf."
+ },
+ {
+  "id": "K122",
+  "phase": "phase5",
+  "territoire": "S77 — les pieces d'un chantier supprime : la moitie DOCUMENTS de la cascade (archiviert au",
+  "was": "L'ADRESSE de la piece archivee bouge, pas la piece : `dokId = \"entfallen:\" + <id d'origine>` (ARCHIV_PRAEFIX). Sans cela, apres la reindexation, `ln:<tag>|1|0` designerait le LN VIVANT du chantier qui herite de la place et l'ancien suivi lui serait colle. Les anciennes clefs de suivi partent avec `wegIds` (l.1010) — c'est pourquoi le banc K-1727 reste vert sans etre touche."
+ },
+ {
+  "id": "K123",
+  "phase": "phase5",
+  "territoire": "S77 — les pieces d'un chantier supprime : la moitie DOCUMENTS de la cascade (archiviert au",
+  "was": "IDEMPOTENCE, doctrine de la moitie MATERIEL : `entfallenAm`/`entfallenGrund`/`archiviertVon` ne se reecrivent jamais (double clic, reprise apres coupure). La date de la premiere marque est la bonne."
+ },
+ {
+  "id": "K124",
+  "phase": "phase5",
+  "territoire": "S77 — les pieces d'un chantier supprime : la moitie DOCUMENTS de la cascade (archiviert au",
+  "was": "LA MOITIE MATERIEL N'A PAS ETE TOUCHEE : `nochDraussen`, `bleibtDraussen`, `baustelleEntfallen*` et le radar sept jours sont lus, pas refaits ; l'archive se branche a cote, avec la meme doctrine (« on marque, on ne detruit pas ») et le meme vocabulaire."
+ },
+ {
+  "id": "K125",
+  "phase": "phase5",
+  "territoire": "S77 — les pieces d'un chantier supprime : la moitie DOCUMENTS de la cascade (archiviert au",
+  "was": "Cote LECTURE, le centre : `datencenterRepository.quellen()` lit l'archive par `dateienRepository.archivList()` et la deroule en `archivierte` ; `sammleDokumente` gagne un § (14) qui rend au centre les pieces dont la SOURCE est morte, avec `startStatus:\"archiviert\"`, `bezug` = le chantier disparu et `herkunft` = la porte d'origine ; `hooks.js` ajoute `state:dateien_archiv` a QUELL_KEYS (l'ecran se rafraichit sans F5)."
+ },
+ {
+  "id": "K126",
+  "phase": "phase5",
+  "territoire": "S77 — les pieces d'un chantier supprime : la moitie DOCUMENTS de la cascade (archiviert au",
+  "was": "PAS DE DOUBLON : le Tankbeleg vit dans `state:fuelreq`, magasin que la cascade ne purge pas — le centre continue de l'agreger sous son id d'origine. Son entree d'archive porte `quelleBleibt:true` : elle garde l'origine, le § (14) ne la rend PAS une seconde fois. 8 pieces, pas 9."
+ },
+ {
+  "id": "K127",
+  "phase": "phase5",
+  "territoire": "S77 — les pieces d'un chantier supprime : la moitie DOCUMENTS de la cascade (archiviert au",
+  "was": "La nouvelle clef est enregistree la ou il faut, sinon elle se perdrait sans bruit : `STATE_KEYS` (donc `BACKUP_KEYS`) et `RESET_DEFAULTS` dans src/lib/backup.js, et `KOMPLETT_LEEREN` dans src/modules/demo/global.js. Le banc de chaine `interaktion.backup-portee` ne la signale pas."
+ },
+ {
+  "id": "K128",
+  "phase": "phase5",
+  "territoire": "S77 — les pieces d'un chantier supprime : la moitie DOCUMENTS de la cascade (archiviert au",
+  "was": "La boite de suppression ne ment plus : une phrase tt() de plus dans `delB` (src/legacy/App.jsx:4320) — Edit court, la liste existante et le titre lu par le banc S77 n'ont pas bouge."
+ },
+ {
+  "id": "K129",
+  "phase": "phase5",
+  "territoire": "S77 — les pieces d'un chantier supprime : la moitie DOCUMENTS de la cascade (archiviert au",
+  "was": "BANC NEUF (9 mesures, portes reelles, magasin en memoire) : src/modules/dateien/__tests__/agenten-phase2-s77-die-akten-der-geloeschten-baustelle.test.js — ① HUIT pieces au centre, toutes `archiviert`, reparties 4 photos / 1 LN / 1 Rechnung / 2 Tankbelege, aucune comptee deux fois ; ② aucune suppression (8 binaires lisibles, index complet, `dateien:0`, `indexzeilen:0`, `archiviert:8`, aucun orphelin) ; ③ origine lisible piece par piece ; ④ le Kasten est bien parti et l'ancienne adresse de suivi avec lui ; ⑤ le voisin ne bouge pas ; ⑥ une seconde cascade ne repousse pas le jour du fait ; ⑦ la trace nomme pieces, auteur, motif, chantier ; ⑧ la limite de la regle (`alles:true` detruit, comme sa "
+ },
+ {
+  "id": "K130",
+  "phase": "phase5",
+  "territoire": "S77 — les pieces d'un chantier supprime : la moitie DOCUMENTS de la cascade (archiviert au",
+  "was": "DEUX BANCS RESSERRES, aucun desarme, chacun citant la decision du 05.09 (16 h) : src/modules/dateien/__tests__/agenten-axe-r21-a1-a8-a10 (« la cascade ARCHIVE la piece, elle ne la detruit plus » — il mesure maintenant zero destruction, une archive, l'origine et l'invariant §IV tenu par l'autre bout) et src/lib/__tests__/agenten-reparatur-r21-dateiindex-und-kaskade (describe ③ garde sa loi mot pour mot, mais sur une piece jointe d'Antrag qui, elle, part vraiment ; la photo passe au ④ neuf, ou rien ne part donc rien ne se retire)."
+ },
+ {
+  "id": "K131",
+  "phase": "phase5",
+  "territoire": "S77 — les pieces d'un chantier supprime : la moitie DOCUMENTS de la cascade (archiviert au",
+  "was": "Le commentaire de src/__tests__/agenten-szenario-s77-die-kaskade-die-noch-arbeitete.test.js disait « ce desaccord part a Wilfrid » : il est mis a jour, la decision est citee et il renvoie au banc de la moitie documents."
+ },
+ {
+  "id": "K132",
+  "phase": "phase5",
+  "territoire": "Exports de la paie — décisions 27 et 29 (à blanc, banc seul)",
+  "was": "DÉCISION 27 · L'AUTORITÉ UNIQUE (src/modules/lohn/logic.js). `freigabeAuswahl(res, istFrei)` porte désormais `summe`, `gesamt` et `teilweise` en plus de `rows`/`ohneFreigabe`/`gefiltert`. Nouveau `freigabeSumme(rows, res)` (l.1114) : refait sur les seules lignes retenues l'arithmétique EXACTE de `berechneLohnMonat` puis `mitAbzuegen` (mêmes champs, même ordre d'accumulation, même arrondi, `bruttoGerundet` recalculé, `auszahlung` laissé à null quand aucune ligne n'en porte pour que les portes retombent sur le Brutto comme avant). Sans question posée, c'est l'objet `res.summe` d'ORIGINE qui ressort — aucune porte, aucun banc, aucun import ne change de comportement."
+ },
+ {
+  "id": "K133",
+  "phase": "phase5",
+  "territoire": "Exports de la paie — décisions 27 et 29 (à blanc, banc seul)",
+  "was": "DÉCISION 27 · LA MENTION, UNE SEULE RÉDACTION POUR DEUX LECTEURS. `FREIGABE_VERMERK_MUSTER = \"teilweise — {n} von {m} freigegeben\"` (logic.js:1096) et `freigabeVermerk(auswahl, uebersetzer = null)` (l.1101). Sans traducteur : allemand, pour le fichier du Steuerberater. Avec (`tt` passé par l'écran) : la langue du lecteur, pour le PDF/Excel. Les deux nombres entrent APRÈS la traduction — le turc et le polonais rangent le compte et le total dans l'autre ordre. Vide quand la question n'a pas été posée ET vide quand tout le monde sort (« rien quand ils le sont tous »)."
+ },
+ {
+  "id": "K134",
+  "phase": "phase5",
+  "territoire": "Exports de la paie — décisions 27 et 29 (à blanc, banc seul)",
+  "was": "DÉCISION 27 · PORTE 1 — CSV DU MOIS. `csvMonat(res, sd, abschluss, { istFrei })` (logic.js:911) : filtre les lignes, écrit la ligne « Summe » depuis `auswahl.summe`, et ajoute la colonne `Freigabe` (FREIGABE_VERMERK_SPALTE) portant la mention sur CHAQUE ligne, pied compris — seulement quand le fichier est amputé. Le vermerk n°231 continue d'être demandé au MOIS entier (`res`) : ses colonnes s'appellent « Monat… », un total de clôture ne rétrécit pas avec le tri."
+ },
+ {
+  "id": "K135",
+  "phase": "phase5",
+  "territoire": "Exports de la paie — décisions 27 et 29 (à blanc, banc seul)",
+  "was": "DÉCISION 27 · PORTES 2 et 3 — PDF et EXCEL (LohnBereich.jsx:545 et :591). Les deux lisent `freigabeAuswahl(resA, istFreiFuerExport)` : KPI (« Mitarbeiter », « Netto-Stunden », « Brutto-Summe »), meta, lignes du tableau ET pied « Summe » viennent tous de la même sélection — le document ne dit plus sept personnes au-dessus d'un tableau qui en porte trois. Mention traduite : `textBlock` supplémentaire au PDF, `untertitel` de l'Excel."
+ },
+ {
+  "id": "K136",
+  "phase": "phase5",
+  "territoire": "Exports de la paie — décisions 27 et 29 (à blanc, banc seul)",
+  "was": "DÉCISION 27 · PORTE 4 — VERLAUF-MA. Nouveaux `verlaufFreigabeAuswahl(verlauf, istFreiMonat)` (logic.js:1323) et `verlaufSumme(rows)` (l.1344) ; `csvVerlauf(verlauf, { istFreiMonat })` (l.1363) filtre et refait son pied. Règle du tout-ou-rien : une rangée ne sort que si TOUS les mois qu'elle touche sont libérés — une année à moitié libérée n'a aucune moitié calculable. Une rangée sans mois connu reste dehors quand la question est posée."
+ },
+ {
+  "id": "K137",
+  "phase": "phase5",
+  "territoire": "Exports de la paie — décisions 27 et 29 (à blanc, banc seul)",
+  "was": "DÉCISION 27 · `maVerlauf` NOMME les mois de chaque rangée (`g.monate`, trié) — remplis aux trois portes qui créent un groupe (Einsätze, catégories payées, mois d'une retenue seule). Sans ce champ la porte devrait deviner le mois d'une clef de semaine, et une semaine du 31.08 au 02.09 lui ferait rendre le mauvais. Champ AJOUTÉ : aucun lecteur d'avant ne le regarde."
+ },
+ {
+  "id": "K138",
+  "phase": "phase5",
+  "territoire": "Exports de la paie — décisions 27 et 29 (à blanc, banc seul)",
+  "was": "DÉCISION 27 · La seconde porte du Verlauf-MA — le PDF (Vorlage) de LohnBereich.jsx:1103 — filtre sa liste de mois sur la Freigabe (une page par mois libéré) ; le compte des mois restés dehors part au journal."
+ },
+ {
+  "id": "K139",
+  "phase": "phase5",
+  "territoire": "Exports de la paie — décisions 27 et 29 (à blanc, banc seul)",
+  "was": "DÉCISION 27 · CINQUIÈME PORTE, hors mandat mais même paie : le PDF « Übersicht » du Verlauf-MA (LohnBereich.jsx:1136) trie ses DEUX tableaux du même geste (rangées de période ET Schichten) — filtrer l'un sans l'autre ferait un document qui se contredit d'un bloc à l'autre. `mitarbeiterVerlaufDokument` (src/modules/lohn/export.js:26) gagne un paramètre `vermerk` (vide par défaut : le document est celui d'avant, bloc pour bloc)."
+ },
+ {
+  "id": "K140",
+  "phase": "phase5",
+  "territoire": "Exports de la paie — décisions 27 et 29 (à blanc, banc seul)",
+  "was": "DÉCISION 27 · UNE SEULE IDENTITÉ POUR LA FREIGABE. `lohnMaId(sd, name)` monte au module (LohnBereich.jsx:104) : le Lohn-Monat et le Verlauf du Mitarbeiter posent maintenant la même question, ils ne peuvent plus avoir deux règles d'identité. Le Verlauf lit `LOHN_FREIGABE_QK` — MÊME queryKey que l'autre onglet, un seul enregistrement, une seule vérité."
+ },
+ {
+  "id": "K141",
+  "phase": "phase5",
+  "territoire": "Exports de la paie — décisions 27 et 29 (à blanc, banc seul)",
+  "was": "DÉCISION 27 · Les cinq témoins d'export (`exportSpur`) portent désormais `ohneFreigabe` — le journal dit combien d'hommes (ou de mois) sont restés dehors à chaque fichier."
+ },
+ {
+  "id": "K142",
+  "phase": "phase5",
+  "territoire": "Exports de la paie — décisions 27 et 29 (à blanc, banc seul)",
+  "was": "DÉCISION 29 · LE CANAL (src/modules/abschluss/repository.js). Nouveaux `EXPORT_KANAELE = [\"baustelle\", \"buero\"]` et `exportKanal(ref)` (lit `ref.modul`, que le témoin n°378 nomme déjà) ; `exportZaehler(verlauf, monat, kanal = null)` — sans canal, il compte comme avant la décision (clause qui laisse vert tout appelant nu et le banc de la décision 10)."
+ },
+ {
+  "id": "K143",
+  "phase": "phase5",
+  "territoire": "Exports de la paie — décisions 27 et 29 (à blanc, banc seul)",
+  "was": "DÉCISION 29 · La cloche du CHANTIER (abschluss/repository.js:255) compte `\"baustelle\"` : un DATEV du Büro ne gonfle plus son « 2 Dateien ». Son identifiant `lohn-monat-geschlossen:<monat>:<an>` est INCHANGÉ (le banc de la décision 10 l'épingle)."
+ },
+ {
+  "id": "K144",
+  "phase": "phase5",
+  "territoire": "Exports de la paie — décisions 27 et 29 (à blanc, banc seul)",
+  "was": "DÉCISION 29 · La cloche du BUREAU, neuve, dans `bueroRepository.monatSchliessen` (src/modules/lohn/buero.js:543) : mêmes deux destinataires nommés par Wilfrid, même texte `abschlussMeldungText` (« <N> Dateien · <N> Personen »), son compte à elle (`kanal: \"buero\"` pour les fichiers, `foto.lohn.mitarbeiter` pour les personnes), `typ: \"buero_monat_geschlossen\"`, titre `tt(\"Büromonat geschlossen\") — <monat>` (clef déjà au dictionnaire, c'est l'AKTION_LABEL du même code). Identifiant déterministe par mois ET par canal : `buero-monat-geschlossen:<monat>:<an>` — un rejeu remplace SON avis, jamais celui du chantier. Aucun geste lié, et une cloche en panne ne retient jamais la clôture."
+ },
+ {
+  "id": "K145",
+  "phase": "phase5",
+  "territoire": "Exports de la paie — décisions 27 et 29 (à blanc, banc seul)",
+  "was": "BANC · src/modules/lohn/__tests__/agenten-phase3-lohn-entscheidung-27-die-vier-tueren-und-ihre-summe.test.js (7 mesures) : ① le total du CSV du mois ÉGALE colonne par colonne la somme de ses lignes retenues (Einsaetze, Grundlohn, Zuschlaege, AbwesenheitBezahlt, Brutto, Abzuege, Auszahlung, Rundung, heures) et n'est plus celui du mois ; ② la mention est sur chaque ligne, et le fichier reste en allemand ; ③ l'arithmétique du PDF et de l'Excel prouvée sur `freigabeSumme` + câblage des deux portes épinglé à la source (elles lisent la sélection, jamais `resA.summe`/`resA.rows`, et traduisent leur mention) ; ④ Verlauf-MA, pied refait et tout-ou-rien sur une année ; ⑤ `maVerlauf` nomme les deux moi"
+ },
+ {
+  "id": "K146",
+  "phase": "phase5",
+  "territoire": "Exports de la paie — décisions 27 et 29 (à blanc, banc seul)",
+  "was": "BANC · src/modules/abschluss/__tests__/agenten-phase3-abschluss-entscheidung-29-zwei-glocken-zwei-zaehler.test.js (6 mesures) : ① la clôture du bureau sonne chez la chefin et chez la paie, sous un titre qui ne se confond pas avec l'autre ; ② chacune compte SES fichiers (3 chantier / 1 bureau sur le même journal, ligne sans module = chantier) ; ③ « 1 Datei · 1 Personen » depuis la photo du BUREAU ; ④ quatre identifiants distincts, et un rejeu rend les mêmes deux ; ⑤ aucun geste lié (fermer le bureau ne touche pas `state:monatsabschluss` et ne fait pas sonner l'autre cloche) ; ⑥ une cloche en panne ne retient jamais la clôture."
+ },
+ {
+  "id": "K147",
+  "phase": "phase5",
+  "territoire": "Cloche material de la cascade (S77, la cinquieme cloche) et atomicite de la cascade (S33 b",
+  "was": "(a) LA CLOCHE material EXISTE ET SURVIT. `baustelleSidecarsLoeschen` envoie desormais la cloche `material` du tableau d'impact S77 (« 3 cloches d'annulation + 1 lnb + 1 material | 5, aucune doublee ») — APRES `lotSchreiben`, c'est-a-dire apres la purge de `state:notifv2` : une cloche posee avant etait effacee par le geste meme qui l'envoie. Fabrique exportee `baustelleMaterialDraussenNotif` (src/lib/baustelleCascade.js:362) : `an:'dispo:material'` (l'equipe du Lager, jamais un homme nomme — Wortlaut 163), `typ:'material_baustelle_entfallen'`, `prioritaet:'wichtig'`, `ziel:{view:'matverfolgung'}`."
+ },
+ {
+  "id": "K148",
+  "phase": "phase5",
+  "territoire": "Cloche material de la cascade (S77, la cinquieme cloche) et atomicite de la cascade (S33 b",
+  "was": "(a) ID DETERMINISTE, AUCUNE DOUBLEE. `baustelle-material-draussen:<slug(nom)>` : deux cascades sur le meme nom (double clic, reprise apres coupure) REMPLACENT au lieu d'empiler. Une cloche PAR CHANTIER, avec SON compte de positions ; aucune cloche quand plus rien n'est dehors. Le compte vient de `nochDraussen` que la cascade calcule deja (autorite du module Materiel), jamais d'une seconde arithmetique."
+ },
+ {
+  "id": "K149",
+  "phase": "phase5",
+  "territoire": "Cloche material de la cascade (S77, la cinquieme cloche) et atomicite de la cascade (S33 b",
+  "was": "(a) SIX LANGUES. La cloche porte `textTeile` (n°163 ②, S17) : nom du chantier et nombre se RECOPIENT, le reste passe par tt(). La retombee allemande plate (`text`) reste pour le push et les exports. Les 4 chaines a poser sont dans i18n_manquant."
+ },
+ {
+  "id": "K150",
+  "phase": "phase5",
+  "territoire": "Cloche material de la cascade (S77, la cinquieme cloche) et atomicite de la cascade (S33 b",
+  "was": "(a) IMPORT DYNAMIQUE, best-effort : le repository des notifications est charge dans la branche (comme les cascades voisines de verwaltung/repository.js), donc aucun elargissement du graphe d'import des bancs existants, et une cloche qui tombe ne fait pas echouer la suppression — mais elle n'est plus SANS SUITE (voir (b) : la branche reste ouverte au journal et la reprise la sonnera)."
+ },
+ {
+  "id": "K151",
+  "phase": "phase5",
+  "territoire": "Cloche material de la cascade (S77, la cinquieme cloche) et atomicite de la cascade (S33 b",
+  "was": "(b) JOURNAL DE CASCADE NEUF — src/lib/kaskade-journal.js. Clef d'etat `state:kaskade_journal`. API : `kaskadeId(art, ziele)` (DETERMINISTE, normalise par `slug`), `absichtSchreiben`, `zweigErledigt`, `zweigGescheitert`, `offeneZweige`, `alleZweigeDa`, `absichtSchliessen`, `offeneKaskaden`, `kaskadeLesen`, `kaskadenWiederaufnahme(art, laeufer)`. Ecritures serialisees par `sSeriell` sur sa clef. Les fermees sont gardees (20) puis taillees : le journal est la liste de ce qui reste A FAIRE."
+ },
+ {
+  "id": "K152",
+  "phase": "phase5",
+  "territoire": "Cloche material de la cascade (S77, la cinquieme cloche) et atomicite de la cascade (S33 b",
+  "was": "(b) LES CINQ BRANCHES SONT NOMMEES ET MARQUEES. `KASKADE_ZWEIGE = ['chat','dateien','dateiindex','speicher','glocke']` (src/lib/baustelleCascade.js:51), dans l'ordre d'execution reel. L'intention s'ecrit AVANT la premiere branche (quoi, qui, quel droit, quelles branches) ; chaque branche marque son achevement ; une branche qui tombe PERD sa marque (`zweigGescheitert`) — un demi-succes d'une tentative precedente ne couvre plus l'echec de celle-ci ; `absichtSchliessen` REFUSE de fermer une intention dont une branche manque."
+ },
+ {
+  "id": "K153",
+  "phase": "phase5",
+  "territoire": "Cloche material de la cascade (S77, la cinquieme cloche) et atomicite de la cascade (S33 b",
+  "was": "(b) LA REPRISE — `baustelleKaskadenWiederaufnehmen(weeks?)` (src/lib/baustelleCascade.js:1251). Elle rejoue les branches non achevees, UNE SEULE FOIS (idempotence par identifiant de cascade : la seconde reprise ne trouve plus rien d'ouvert ; deux reprises SIMULTANEES partagent la meme promesse). Elle reconstruit son plan a partir des NOMS notes au journal et des semaines TELLES QU'ELLES SONT : le Kasten encore la se reindexe une fois et correctement, le Kasten deja parti ne laisse que des purges — la reindexation, qui n'est PAS idempotente, n'est jamais rejouee. Les semaines ne se lisent que s'il y a quelque chose a reprendre (une lecture quand le journal est vide)."
+ },
+ {
+  "id": "K154",
+  "phase": "phase5",
+  "territoire": "Cloche material de la cascade (S77, la cinquieme cloche) et atomicite de la cascade (S33 b",
+  "was": "(b) LA PORTE A UN APPELANT (lecon du Fuhrpark G8 et du n°166). Cablee dans src/components/OfflineLeiste.jsx:114-118 — a l'effet de MONTAGE (le demarrage) et sur l'evenement `online` (le retour du reseau), best-effort, a cote de `ausstandBeimStart`. Un banc KETTE lit le texte du bandeau et l'exige."
+ },
+ {
+  "id": "K155",
+  "phase": "phase5",
+  "territoire": "Cloche material de la cascade (S77, la cinquieme cloche) et atomicite de la cascade (S33 b",
+  "was": "(b) TRACE n158 : nouveau code `kaskade_wiederaufgenommen` (« Kaskade wieder aufgenommen ») pose dans AKTION_LABEL (src/modules/verlauf/aktionen.js:120) — une reprise est un acte, elle a un auteur, une cause, ce qu'elle a rattrape et un resultat (vollstaendig / weiter offen). Banc k1676 vert."
+ },
+ {
+  "id": "K156",
+  "phase": "phase5",
+  "territoire": "Cloche material de la cascade (S77, la cinquieme cloche) et atomicite de la cascade (S33 b",
+  "was": "(b) L'AUDIT DIT TOUT : `kaskade` (l'identifiant), `journalGefuehrt` (false = l'intention n'a pas pu s'ecrire, donc cette cascade-ci n'est PAS rattrapable — nomme au lieu d'etre tu), `kaskadeGeschlossen`, `wiederaufnahme`, `glocken`. Les memes champs voyagent dans les details du Verlauf."
+ },
+ {
+  "id": "K157",
+  "phase": "phase5",
+  "territoire": "Cloche material de la cascade (S77, la cinquieme cloche) et atomicite de la cascade (S33 b",
+  "was": "(b) `state:kaskade_journal` inscrit dans STATE_KEYS (src/lib/backup.js:103-112) : dans la portee du RESET (un Werksreset ne doit pas laisser une cascade fantome se rejouer a la premiere ouverture) et donc aussi dans la portee de SAUVEGARDE — decision 24 de Wilfrid, « une restauration est un retour dans le temps, la purge se rejoue apres ». Le balayage de `interaktion.backup-portee.test.js` confirme que la clef y etait exigee."
+ },
+ {
+  "id": "K158",
+  "phase": "phase5",
+  "territoire": "Cloche material de la cascade (S77, la cinquieme cloche) et atomicite de la cascade (S33 b",
+  "was": "BANC (a) — src/lib/__tests__/agenten-phase2-kaskade-s77-die-fuenfte-glocke.test.js, 6 mesures : ① LE ROUGE, controle indispensable — une cloche qui nomme le chantier et arrive AVANT la cascade est EFFACEE par la purge ; ② la cloche de la cascade, elle, SURVIT (et l'ordre est mesure sur les ecritures : deux ecritures de state:notifv2, la purge puis la cloche) ; ③ deux cascades = une seule cloche ; ④ plus rien dehors = aucune cloche ; ⑤ deux chantiers = une cloche chacun, avec SON compte ; ⑥ les morceaux passent par tt(), le nom et le nombre non."
+ },
+ {
+  "id": "K159",
+  "phase": "phase5",
+  "territoire": "Cloche material de la cascade (S77, la cinquieme cloche) et atomicite de la cascade (S33 b",
+  "was": "BANC (b) — src/lib/__tests__/agenten-phase2-kaskade-s33-rand2-ganz-oder-gar-nicht.test.js, 9 mesures : ① coupure simulee ENTRE deux branches (la panne tombe sur la premiere) — l'intention reste ouverte et dit lesquelles manquent ; ② la reprise rejoue, fait le travail, ferme l'intention et le dit au Verlauf ; ③ DOUBLE REPRISE : la seconde ne fait rien (pas un audit, pas une trace, pas un octet de plus) ; ③bis deux reprises SIMULTANEES n'en font qu'une ; ④ coupure DANS le lot — seule `speicher` manque, et c'est la seule rejouee ; ⑤ deux tentatives n'ouvrent qu'UNE intention (versuche=2) ; ⑥ la reindexation n'est PAS rejouee ; ⑦ le journal lui-meme (une branche qui retombe perd sa marque) ; ⑧ K"
+ },
+ {
+  "id": "K160",
+  "phase": "phase5",
+  "territoire": "Cloche material de la cascade (S77, la cinquieme cloche) et atomicite de la cascade (S33 b",
+  "was": "BANC VOISIN RESSERRE, jamais desarme : src/lib/__tests__/agenten-fix-r08-k1690-die-schreibung-die-nichts-aenderte.test.js — `geschrieben` compte les magasins METIER partis sur le reseau ; le journal d'intention rejoint `BAUSTELLE_DELETE_AUDIT_KEY` et `EVENTLOG_KEY` dans la meme famille d'ecritures de compte rendu. L'egalite EXACTE reste exigee, sur la meme definition qu'avant."
+ },
+ {
+  "id": "K161",
+  "phase": "phase6",
+  "territoire": "S83 — « Ein Recht, das mitten in der Sitzung fällt » : rouge périmé par la décision n° 17,",
+  "was": "Banc NOMINATIF écrit : src/modules/verwaltung/__tests__/agenten-szenario-s83-ein-recht-das-mitten-in-der-sitzung-faellt.test.js — 25 cas, 7 sections, tout sur les portes réelles et le magasin en mémoire (MEM/DEMO), sans réseau ni écran."
+ },
+ {
+  "id": "K162",
+  "phase": "phase6",
+  "territoire": "S83 — « Ein Recht, das mitten in der Sitzung fällt » : rouge périmé par la décision n° 17,",
+  "was": "FAIT ① — le droit retiré vaut IMMÉDIATEMENT pour la PORTE, pas seulement pour l'écran : la porte réelle du magasin (materialRepository.bewegungMengeKorrigieren) refuse au même tick avec le motif « Nur die Materialverwaltung darf eine Buchung korrigieren », et bewegungen[].menge n'a pas bougé. Le mécanisme de la session vivante est en plus épinglé dans App.jsx : schreibRechte relu à chaque render (l.3647), lade(\"app:stammdaten\") dans le cycle de rafraîchissement, cycle réveillé par window.storage.subscribe(planifie)."
+ },
+ {
+  "id": "K163",
+  "phase": "phase6",
+  "territoire": "S83 — « Ein Recht, das mitten in der Sitzung fällt » : rouge périmé par la décision n° 17,",
+  "was": "FAIT ② — le retrait vaut AUSSI après rechargement : une session neuve construite du magasin rend le même verdict sur les deux surfaces ; la surcharge vit dans app:stammdaten, pas dans l'onglet."
+ },
+ {
+  "id": "K164",
+  "phase": "phase6",
+  "territoire": "S83 — « Ein Recht, das mitten in der Sitzung fällt » : rouge périmé par la décision n° 17,",
+  "was": "FAIT ③ — décision n° 17 prouvée : retirer `material` ferme le Lager ET la colonne Material du plan. Pivot mesuré : DISPO_PLAN_SCHREIBT ne contient pas `material` (Silke n'a JAMAIS eu le domaine `plan`), aucun domaine de SCHREIB_BEREICHE ne mêle plan et material, et une seule autorité sert les deux surfaces — materialRechtFehler → darfSchreiben(\"material\", …) au magasin, kannMaterial=darfSchreiben(\"material\",drole,schreibRechte) au plan (readOnly/disabled sur les champs, mutMat qui s'arrête). Les QUATRE portes gardées du magasin refusent, toutes avec le même motif."
+ },
+ {
+  "id": "K165",
+  "phase": "phase6",
+  "territoire": "S83 — « Ein Recht, das mitten in der Sitzung fällt » : rouge périmé par la décision n° 17,",
+  "was": "FAIT ④ — l'aller-retour rend EXACTEMENT l'état de départ : la liste restituée est MATERIAL_SCHREIBT à l'ordre près, les deux surfaces rouvrent ensemble (colonne + correction acceptée), et effacer la surcharge redonne à la matrice ENTIÈRE son état de départ, domaine par domaine."
+ },
+ {
+  "id": "K166",
+  "phase": "phase6",
+  "territoire": "S83 — « Ein Recht, das mitten in der Sitzung fällt » : rouge périmé par la décision n° 17,",
+  "was": "CONTRE-ÉPREUVE — `fuhrpark` intact (FUHRPARK_SCHREIBT entier, darfFuhrparkSchreiben inchangé) ; aucun autre domaine ne perd ni ne gagne un rôle ; le retrait vise UN profil, pas le domaine (einsatzleiter et teamleiter écrivent encore le Material) ; la ligne d'Andrei est identique octet par octet avant / pendant / après le ballet."
+ },
+ {
+  "id": "K167",
+  "phase": "phase6",
+  "territoire": "S83 — « Ein Recht, das mitten in der Sitzung fällt » : rouge périmé par la décision n° 17,",
+  "was": "Protection Q9 tenue : Tobias ne peut retirer ni la Geschäftsführung ni lui-même — unentziehbar(\"material\") = master, chefin, teamleiter, et le refus les nomme."
+ },
+ {
+  "id": "K168",
+  "phase": "phase6",
+  "territoire": "S83 — « Ein Recht, das mitten in der Sitzung fällt » : rouge périmé par la décision n° 17,",
+  "was": "Rendu écrit : docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/83.fix.json (format maison : nr, verdikt, repariert[was/wo/beweis] ×3, faux_rouges ×2, offen ×5, fichiers, tests_verts, tests, i18n_manquant, notes) — il DIT que le rouge est périmé par la décision n° 17 et nomme le banc. JSON validé (ConvertFrom-Json)."
+ },
+ {
+  "id": "K169",
+  "phase": "phase6",
+  "territoire": "S83 — « Ein Recht, das mitten in der Sitzung fällt » : rouge périmé par la décision n° 17,",
+  "was": "Cahier corrigé sur S83 (docs/AUTOPILOT/SZENARIEN-100-TERRAIN.md) — quatre lignes, chacune marquée « (05.09 — décision n° 17) » en fin : l'acte de 08:12 (l.3184), l'acte de 08:14 (l.3186), la cellule « Material » du tableau d'impact (l.3197), et la liste des signatures d'échec (l.3205) qui rangeait la bonne règle parmi les fautes."
+ },
+ {
+  "id": "K170",
+  "phase": "phase6",
+  "territoire": "S83 — « Ein Recht, das mitten in der Sitzung fällt » : rouge périmé par la décision n° 17,",
+  "was": "DÉCOUVERTE hors rendu : la « preuve centrale » de la sonde du 04.09 — lire « nur lesen » à 08:13 — n'est PAS différentielle. Ce bandeau est {nurLesen&&…} (App.jsx:5903-5905) et nurLesen dépend du domaine `plan`, dont `material` est absent en standard : il était déjà affiché à Silke à 08:05, avant tout retrait. Ce qui bascule réellement à 08:12 est kannMaterial (l.3652), qui ne produit aucun texte. Nommé dans faux_rouges ② avec le nouveau repère à lire à l'écran (l'attribut readOnly d'un champ de la colonne Material)."
+ },
+ {
+  "id": "K171",
+  "phase": "phase6",
+  "territoire": "Vorschuss un par jour — la portée réelle de la décision 9 (garde portée à la PORTE `antrag",
+  "was": "CONSTAT REJOUÉ : la fenêtre de 24 h (`VORSCHUSS_WIEDERHOLUNG_MS`) n'était consultée que sous `if (!(a && a.id))` — et l'écran du Mitarbeiter porte un id de brouillon qu'il renouvelle après chaque envoi (`entwurfRef.current = uid()`). La décision 9 ne retenait donc personne : un second Vorschuss identique deux heures plus tard passait."
+ },
+ {
+  "id": "K172",
+  "phase": "phase6",
+  "territoire": "Vorschuss un par jour — la portée réelle de la décision 9 (garde portée à la PORTE `antrag",
+  "was": "NOUVELLE GARDE, PURE : `offenerVorschussAmTag(antraege, neu, jetzt)` dans src/modules/antraege/timeline.js:364 — même homme, même JOUR CIVIL DE BERLIN, Vorschuss encore à décider. Elle ne juge que le typ `vorschuss` ; un Tausch garde sa propre règle."
+ },
+ {
+  "id": "K173",
+  "phase": "phase6",
+  "territoire": "Vorschuss un par jour — la portée réelle de la décision 9 (garde portée à la PORTE `antrag",
+  "was": "STATUTS BLOQUANTS nommés en un seul endroit : `VORSCHUSS_UNENTSCHIEDEN = [\"beantragt\", \"pruefung\", \"rueckfrage\"]` (timeline.js:358). `genehmigt`, `abgelehnt`, `abgezogen`, `entfallen` ne bloquent rien — le besoin peut renaître le jour même. `antragOffen` ne pouvait pas servir : il compte `genehmigt` comme ouvert (il attend la COUPE, plus la décision), ce qui aurait bloqué un second besoin légitime."
+ },
+ {
+  "id": "K174",
+  "phase": "phase6",
+  "territoire": "Vorschuss un par jour — la portée réelle de la décision 9 (garde portée à la PORTE `antrag",
+  "was": "LA GARDE EST À LA PORTE : src/modules/antraege/repository.js:277 — `const heuteSchon = offenerVorschussAmTag(S.antraege, a, jetzt()); if (heuteSchon) throw new Error(vorschussHeuteSchonText(heuteSchon));` — appelée SANS condition d'id, donc quel que soit l'appelant."
+ },
+ {
+  "id": "K175",
+  "phase": "phase6",
+  "territoire": "Vorschuss un par jour — la portée réelle de la décision 9 (garde portée à la PORTE `antrag",
+  "was": "ORDRE DES TROIS SERRURES, choisi et documenté : ① rejeu par `id` (rend la demande déjà déposée) ② ressemblance sans `id` (rend, ne refuse pas — le retry d'un vieil appelant n'est pas une faute) ③ règle du jour (REFUSE). Le double clic ne produit donc JAMAIS un refus ; l'identifiant du brouillon garde exactement son rôle, la règle du jour vient au-dessus."
+ },
+ {
+  "id": "K176",
+  "phase": "phase6",
+  "territoire": "Vorschuss un par jour — la portée réelle de la décision 9 (garde portée à la PORTE `antrag",
+  "was": "LE REFUS NOMME LE PREMIER : `vorschussHeuteSchonText` (timeline.js:392) rend « Heute läuft schon ein Vorschuss-Antrag — bitte diesen ändern statt einen zweiten zu stellen (300,00 € um 19:40 Uhr) ». Le mot fixe est une constante exportée (`VORSCHUSS_HEUTE_SCHON`) et le nommage vit en PARENTHÈSE : `tt()` traduit le titre et garde la parenthèse telle quelle (i18n.js, branche « TITEL (3) »), donc le refus reste traduisible sans gabarit dans le dictionnaire."
+ },
+ {
+  "id": "K177",
+  "phase": "phase6",
+  "territoire": "Vorschuss un par jour — la portée réelle de la décision 9 (garde portée à la PORTE `antrag",
+  "was": "UN SEUL JUGE DU TEMPS : `berlinTag` (logic.js:107) est EXPORTÉ sans changer d'une ligne, et `berlinUhr` (logic.js:129) est ajouté à côté de lui. Aucune seconde lecture du fuseau n'a été recopiée dans timeline.js — même autorité que l'échéance du 15."
+ },
+ {
+  "id": "K178",
+  "phase": "phase6",
+  "territoire": "Vorschuss un par jour — la portée réelle de la décision 9 (garde portée à la PORTE `antrag",
+  "was": "BANC PRINCIPAL RESSERRÉ (jamais désarmé) : agenten-phase2-antraege-entscheidung9-ein-vorschuss-pro-tag.test.js — la clause « PORTÉE » qui épinglait l'ancienne portée nulle est réécrite et mesure désormais la porte, horloge POSÉE (n°170 ⑧). Sept clauses neuves : deux dépôts à 2 h d'écart le même jour → un seul survit + motif nommé (montant, heure, « ändern ») + une seule cloche ; autre montant / autre motif → refusés ; LE LENDEMAIN → passe, et la preuve que le jour est CIVIL et BERLINOIS (22:30 Z le 09.09 = 00:30 le 10 au mur : moins de 5 h après, et pourtant ça passe) ; après `genehmigt` puis après `abgelehnt` → passe le jour même ; double clic (avec et sans brouillon) → toujours un seul, au"
+ },
+ {
+  "id": "K179",
+  "phase": "phase6",
+  "territoire": "Vorschuss un par jour — la portée réelle de la décision 9 (garde portée à la PORTE `antrag",
+  "was": "BANC S10 RESSERRÉ : agenten-szenario-s10-vorschuss-doppelt.test.js — les deux clauses qui épinglaient l'ancienne porte (« une DEUXIÈME demande légitime passe : montant différent, motif différent » et « un `id` EXPLICITE et distinct reste deux dépôts ») mesurent maintenant le refus, avec le renvoi au bilan des 100 § 5 point 6. Les huit bornes de la règle PURE `wiederholterVorschuss` (étage ①) sont intactes : cette fonction n'a pas été touchée."
+ },
+ {
+  "id": "K180",
+  "phase": "phase6",
+  "territoire": "Vorschuss un par jour — la portée réelle de la décision 9 (garde portée à la PORTE `antrag",
+  "was": "DEUX FIXTURES RÉPARÉES, MESURE INCHANGÉE : agenten-axe-r18-a5 (« 240 demandes ») faisait porter 120 Vorschüsse au MÊME homme le même jour — chaque Vorschuss part désormais d'un homme à lui, les Tausch restent à Anna ; agenten-nachspiel-sain-antraege ⑤g (compteur du décideur) donne la seconde avance à Bodo. Dans les deux cas la charge, le rejeu et le compteur sont mesurés à l'identique."
+ },
+ {
+  "id": "K181",
+  "phase": "phase6",
+  "territoire": "Vorschuss un par jour — la portée réelle de la décision 9 (garde portée à la PORTE `antrag",
+  "was": "DETTE i18n DÉCLARÉE par le mécanisme du banc lui-même : agenten-axe-r18-a8-langues-et-a15-wortlaut.test.js:185, `OHNE_UEBERSETZUNG` passe de 0 à 1 avec son motif daté. Le garde reste armé : une phrase NEUVE non déclarée le fait rougir sur-le-champ, et celle-ci doit sortir de la liste le jour où elle est payée."
+ },
+ {
+  "id": "K182",
+  "phase": "phase6",
+  "territoire": "Vorschuss un par jour — la portée réelle de la décision 9 (garde portée à la PORTE `antrag",
+  "was": "VALIDÉ : `npx eslint` propre sur les 8 fichiers ; `npx vitest run src/modules/antraege` → 44 fichiers / 532 mesures VERTES. Blast radius mesuré et VERT : les 34 bancs hors territoire qui touchent `antragStellen`/`sonstigeAntraegeRepository` (data, abwesenheit, einsatzsteuerung, kraftstoff, lohn ×6, notifications ×3, verlauf, verwaltung, et 15 bancs racine dont lauf500.familie10, lauf500.querschnitt, szenario200.03, audit.workflows, demo.integritaet, interaktion.repository-surface/-methodes, werksreset), plus les 4 bancs i18n. Aucun rouge."
+ },
+ {
+  "id": "K183",
+  "phase": "phase6",
+  "territoire": "Vorschuss un par jour — la portée réelle de la décision 9 (garde portée à la PORTE `antrag",
+  "was": "VÉRIFIÉ que le semis de démo ne passe PAS par cette porte (`seedeDemoSonstigeAntraege` écrit par `sSet`, repository.js:1457) et qu'aucun écran hors MaSonstigeAntraege.jsx n'appelle `antragStellen` — la règle ne peut donc pas casser une amorce ni un écran de la Disposition."
+ },
+ {
+  "id": "K184",
+  "phase": "phase6",
+  "territoire": "Vorschuss un par jour — la portée réelle de la décision 9 (garde portée à la PORTE `antrag",
+  "was": "CRLF conservé sur les 8 fichiers (git ne voit que mes lignes, pas de conversion de masse) ; aucune écriture dans src/i18n.auto.js, aucun git, aucune sonde, aucun navigateur."
+ },
+ {
+  "id": "K185",
+  "phase": "phase6",
+  "territoire": "S36 · troisième ouverture — la garde du chevauchement d'absences descend de l'écran dans u",
+  "was": "PORTE CRÉÉE — src/modules/abwesenheit/repository.js (146 lignes, neuf) : `abwesenheitTor`, sérialisé sur `state:antraege` par `seriellesRepository`. Deux méthodes d'écriture, chacune RELIT le magasin (`sGet`) juste avant d'écrire : `erfassen({neu,schreibe})` pour la saisie/le dépôt, `entscheiden({id,status,grund,schreibe})` pour l'accord. C'était la clef qui « n'a pas de repository » (App.jsx) ; elle en a une."
+ },
+ {
+  "id": "K186",
+  "phase": "phase6",
+  "territoire": "S36 · troisième ouverture — la garde du chevauchement d'absences descend de l'écran dans u",
+  "was": "LA PORTE ÉCRIT LA LISTE FRAÎCHE, jamais celle du rendu : ce qu'un autre poste a posé entre le rendu et l'écriture survit (perte silencieuse du 25.07 refermée sur cette clef aussi)."
+ },
+ {
+  "id": "K187",
+  "phase": "phase6",
+  "territoire": "S36 · troisième ouverture — la garde du chevauchement d'absences descend de l'écran dans u",
+  "was": "ELLE NE TIENT PAS LA PLUME — `setAntraege` reste l'UNIQUE écrivain de `state:antraege` (n°213) ; la porte lui passe la liste fraîche et attend son verdict (n°119). Sans écrivain elle refuse de partir (`Diese Tuer schreibt nie allein`), pour ne pas fabriquer une seconde plume."
+ },
+ {
+  "id": "K188",
+  "phase": "phase6",
+  "territoire": "S36 · troisième ouverture — la garde du chevauchement d'absences descend de l'écran dans u",
+  "was": "AUCUNE RÈGLE NEUVE : le chevauchement reste `abwesenheitUeberschneidung` (abwesenheit/logic.js), le verdict reste `ueberschneidungVerdikt` (antraege/logic.js, décision 15). La porte les APPELLE, elle ne les réécrit pas. `src/modules/antraege/` n'a pas été touché."
+ },
+ {
+  "id": "K189",
+  "phase": "phase6",
+  "territoire": "S36 · troisième ouverture — la garde du chevauchement d'absences descend de l'écran dans u",
+  "was": "TROIS GESTES CÂBLÉS dans src/legacy/App.jsx (4 Edits courts) : saisie bureau `telErfassen` (l.7322, devenue async — l.7349) ; dépôt du Mitarbeiter `submit` (l.12039) ; accord du décideur `setStatus` (l.7442). Import l.111."
+ },
+ {
+  "id": "K190",
+  "phase": "phase6",
+  "territoire": "S36 · troisième ouverture — la garde du chevauchement d'absences descend de l'écran dans u",
+  "was": "REFUS / RÜCKFRAGE QUI NOMMENT LA PÉRIODE : la saisie et le dépôt REFUSENT (`ueberschneidungZeitraum(tor.konflikt) + tt(ueberschneidungWort(tor.konflikt))`, l.7351 / l.12042) ; l'accord passe en RÜCKFRAGE selon la décision 15 — la demande reste vivante, la question part avec le message (l.7444, réutilise le chemin déjà bancé `setStatus(id,\"rueckfrage\",frage)`)."
+ },
+ {
+  "id": "K191",
+  "phase": "phase6",
+  "territoire": "S36 · troisième ouverture — la garde du chevauchement d'absences descend de l'écran dans u",
+  "was": "L'ÉCRAN GARDE SON AVERTISSEMENT (l.7332, l.7431, l.12001) : il prévient tôt, avant la pièce jointe, avant le journal, avant la cloche. Ce qu'il perd, c'est le dernier mot et l'écriture."
+ },
+ {
+  "id": "K192",
+  "phase": "phase6",
+  "territoire": "S36 · troisième ouverture — la garde du chevauchement d'absences descend de l'écran dans u",
+  "was": "N°111 INTACT, ET MESURÉ À TRAVERS LA PORTE : un Krank posé dans un Urlaub approuvé passe `erfassen`, et son ACCORD ne se suspend pas dans `entscheiden` — les deux sens sont joués, pas seulement la règle pure."
+ },
+ {
+  "id": "K193",
+  "phase": "phase6",
+  "territoire": "S36 · troisième ouverture — la garde du chevauchement d'absences descend de l'écran dans u",
+  "was": "BANC NEUF — src/modules/abwesenheit/__tests__/agenten-szenario-s36-die-tuer-liest-vor-dem-schreiben.test.js (21 mesures) : ① les deux postes tiennent la MÊME liste du rendu et la garde d'écran ne voit rien (c'est la preuve que la ligne corrigée porte) ② une seule passe, l'autre nomme 05.10–09.10 ③ le refus n'appelle même pas l'écrivain ④ les deux lancées ensemble : la file les sépare ⑤ la ligne de l'autre poste survit ⑥ le rejeu S37 ne fabrique rien ⑦ 12–13.10 passe ⑧ sans écrivain, refus. Décision : ① la garde d'écran du second décideur ne suspend rien ② la porte suspend et nomme 17.09, rien n'est écrit ③ refus/examen/storno passent ④ re-genehmigt ne se suspend pas ⑤ demande disparue. n°111"
+ },
+ {
+  "id": "K194",
+  "phase": "phase6",
+  "territoire": "S36 · troisième ouverture — la garde du chevauchement d'absences descend de l'écran dans u",
+  "was": "BANCS RESSERRÉS, JAMAIS DÉSARMÉS — S36 ⑧ (borne `telErfassen=async`, coupe à la porte) + ⑨ NEUF (« l'écran ne décide plus seul », et il ne pose plus la liste lui-même) ; S25 ③ et ④ (deux bornes MORTES qui faisaient lire toute la queue du fichier — dont ④ déjà cassée depuis S37 le matin même) + ⑦ NEUF ; S37 ⑫ (borne suivie, `erstellt` toujours mesuré) ; R04·transversal (le commentaire qui déclarait « cette frontière n'a AUCUNE porte testable en machine » est daté et corrigé)."
+ },
+ {
+  "id": "K195",
+  "phase": "phase6",
+  "territoire": "S36 · troisième ouverture — la garde du chevauchement d'absences descend de l'écran dans u",
+  "was": "VÉRIFIÉ : npx eslint propre sur tous les fichiers touchés. Arbre ENTIER vert : src/__tests__ 338 fichiers / 5443 mesures ; src/lib+components+data 135 / 1650 ; src/modules 881 / 10731 — 1354 fichiers, 17824 mesures."
+ }
+]

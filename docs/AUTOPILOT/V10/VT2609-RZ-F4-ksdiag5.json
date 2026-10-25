@@ -1,0 +1,44 @@
+{
+  "joue_le": "2026-09-11T15:51:00.696Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-kraftstoff-diag",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-kraftstoff",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-02T18:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-kraftstoff-diag",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session"
+        },
+        {
+          "ok": true,
+          "phrase": "leitstand"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_planung_kraftstoff": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 23
+        },
+        "storage_present": {
+          "storage": "object",
+          "get": true,
+          "cles": [
+            "kontoId",
+            "get",
+            "set",
+            "sitzungBeenden",
+            "subscribe"
+          ]
+        },
+        "belege_direkt": "pas de belege"
+      },
+      "console_erreurs": []
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "familie": "tor-fgRegelnRepository-setzen",
+  "schirm": "fahrgemeinschaft",
+  "braucht": ["patch"],
+  "toren": ["fgRegelnRepository.setzen"],
+  "schritte": [
+    { "klick": "[data-anker=\"fg.reiter-statistik\"]", "nav": true },
+    { "klick": "button:has-text(\"Regeln ändern\")" },
+    { "fuelle": "label:has-text(\"Zeit-Toleranz\") input", "wert": "$eingabe.patch.zeitToleranzMin" },
+    { "fuelle": "label:has-text(\"Umweg-Grenze\") input", "wert": "$eingabe.patch.umwegMaxKm" },
+    { "fuelle": "label:has-text(\"Start-Distanz\") input", "wert": "$eingabe.patch.startDistanzMaxKm" },
+    { "fuelle": "label:has-text(\"Verbrauch\") input", "wert": "$eingabe.patch.verbrauchL100" },
+    { "fuelle": "label:has-text(\"Kraftstoffpreis\") input", "wert": "$eingabe.patch.kraftstoffPreis" },
+    { "fuelle": "label:has-text(\"Mindest-Mitfahrer\") input", "wert": "$eingabe.patch.minMitfahrer" },
+    { "waehle": "label:has-text(\"Dienstwagen zuerst\") .jw-knopf", "text": "ja" },
+    { "waehle": "label:has-text(\"Privatautos erlaubt\") .jw-knopf", "text": "ja" },
+    { "klick": "button:has-text(\"Speichern\")" }
+  ],
+  "anmerkung": "FgStatistik.jsx:170-205 (onglet « Statistik », data-anker=\"fg.reiter-statistik\") : bouton « Regeln ändern » ouvre form pré-rempli ({...regeln}) ; 8 des 9 champs du formulaire sont réglés explicitement (dienstZuerst/privatAutosErlaubt=\"ja\" car eingabe.patch les porte à true). umwegMaxMin N'A PAS de champ dans ce formulaire (absent du JSX, :173-201) — sa valeur dans eingabe.patch (20) correspond au défaut déjà porté par `regeln` au pré-remplissage et traverse non modifiée ; ce n'est pas un champ saisi par ce geste. Catalogue vérifié sans doublon."
+}

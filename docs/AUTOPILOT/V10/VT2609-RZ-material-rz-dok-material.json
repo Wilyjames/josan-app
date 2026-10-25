@@ -1,0 +1,402 @@
+{
+  "joue_le": "2026-09-11T17:27:41.935Z",
+  "rapport": "VT2609-RZ-material-rz-dok-material.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:/Users/wilfr/JosanV10/profil-vt2609-material --filtre rz-dok-material",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-dok-material",
+      "origine": "Wortlaut n°189 (11.09.2026) · preuves 1 et 2 : une seule Abteilung au sélecteur, l'aperçu et ses comptes",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Materialwirtschaft"
+        },
+        {
+          "ok": true,
+          "phrase": "écran « PROTOKOLL › Dokumentation » atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "la section 📘 de la Dokumentation est rendue"
+        },
+        {
+          "ok": true,
+          "phrase": "le sélecteur « Abteilung » n'offre qu'UNE Abteilung (lu : 1 — [\"📦 Materialwirtschaft\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "la seule Abteilung offerte est « 📦 Materialwirtschaft » (lu : « 📦 Materialwirtschaft »)"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune Abteilung d'un autre métier n'est offerte (intrus : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "l'Abteilung choisie d'emblée est la sienne (lu : « 📦 Materialwirtschaft »)"
+        },
+        {
+          "ok": true,
+          "phrase": "les trois périodes du Wortlaut sont offertes (lu : [\"Tag\",\"Monat\",\"Jahr\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "le jour du monde 2026-09-24 est posé dans le champ Datum"
+        },
+        {
+          "ok": true,
+          "phrase": "la période « Monat » est choisie (le mois du cahier, pas le jour d'aujourd'hui)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'écran annonce le nom du fichier AVANT tout téléchargement : « Josan_Dokumentation_Materialwirtschaft_Monat_2026-09.pdf » (lu : « Josan_Dokumentation_Materialwirtschaft_Monat_2026-09.pdf »)"
+        },
+        {
+          "ok": true,
+          "phrase": "« 👁 Inhalt anzeigen » monte l'aperçu en 1.4s"
+        },
+        {
+          "ok": true,
+          "phrase": "l'aperçu porte les 3 sections que le collecteur déclare, plus la tuile d'en-tête (lu : 3 sections, 4 tuiles — [\"Materialbewegungen\",\"Rückgaben\",\"Administrative Vorgänge (Audit des Moduls)\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "la section « Materialbewegungen » est là avec son compte"
+        },
+        {
+          "ok": true,
+          "phrase": "la section « Rückgaben » est là avec son compte"
+        },
+        {
+          "ok": true,
+          "phrase": "la section « Administrative Vorgänge (Audit des Moduls) » est là avec son compte"
+        },
+        {
+          "ok": true,
+          "phrase": "chaque section porte un compte lisible dans sa pastille (lu : [\"25\",\"1\",\"26\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "la pastille « N Vorgänge im Verlauf » est rendue dans l'en-tête de l'aperçu (pastilles lues : [\"8 VORGÄNGE IM VERLAUF\",\"8 AUS DEM ARCHIV\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "la pastille porte un nombre (lu : « 8 VORGÄNGE IM VERLAUF »)"
+        },
+        {
+          "ok": true,
+          "phrase": "la pastille est bleue quand il y a des Vorgänge, grise quand il n'y en a pas (classe lue : « kf-chip blau »)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'en-tête de l'aperçu nomme l'Abteilung et sa période (lu : « 📘 Materialwirtschaft · September 2026 »)"
+        },
+        {
+          "ok": true,
+          "phrase": "la période « Jahr » est choisie pour le témoin d'archive"
+        },
+        {
+          "ok": true,
+          "phrase": "témoin : sur « Jahr 2026 », l'aperçu dit combien de Vorgänge viennent des ARCHIVES du journal (lu : « 13 AUS DEM ARCHIV »)"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "C8sNuizA",
+          "seite": "C8sNuizA",
+          "nachgeladen": 0
+        },
+        "anfang": {
+          "ok": true,
+          "gruppen": [
+            "STEUERUNG",
+            "PLANUNG",
+            "KOMMUNIKATION",
+            "MEINE AUFGABEN",
+            "PROTOKOLL",
+            "TEAM"
+          ],
+          "eintraege": [
+            "Monat & Statistik",
+            "Wochenplan",
+            "Wochen-Übersicht",
+            "Wochenbilanz",
+            "Baustellen-Postfach",
+            "Datencenter",
+            "Material",
+            "Material-QR",
+            "Mitteilungen",
+            "Meine Aufgaben",
+            "Dokumentation",
+            "Mein Konto",
+            "Showroom"
+          ]
+        },
+        "navi_wahl_protokoll_dokumentation": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 13
+        },
+        "navigation": {
+          "ok": true,
+          "aktiv": "Dokumentation",
+          "gewollt": "Dokumentation"
+        },
+        "schirm": {
+          "titel": "DOKUMENTATION DER ABTEILUNG",
+          "untertitel": "Alles, was in diesem Zeitraum getan wurde: die Fachdaten der Abteilung und jeder Vorgang des Verlaufs mit Person, Uhrzeit, Grund und Belegen.",
+          "rollenChip": "MATERIALWIRTSCHAFT",
+          "abteilungen": [
+            {
+              "value": "material",
+              "text": "📦 Materialwirtschaft"
+            }
+          ],
+          "abteilungGewaehlt": "📦 Materialwirtschaft",
+          "abteilungWert": "material",
+          "zeitraeume": [
+            {
+              "value": "tag",
+              "text": "Tag"
+            },
+            {
+              "value": "monat",
+              "text": "Monat"
+            },
+            {
+              "value": "jahr",
+              "text": "Jahr"
+            }
+          ],
+          "zeitraumGewaehlt": "Tag",
+          "empfaenger": [
+            {
+              "value": "chefin",
+              "text": "Geschäftsführung"
+            },
+            {
+              "value": "teamleiter",
+              "text": "Teamleiter"
+            },
+            {
+              "value": "master",
+              "text": "Administrator"
+            }
+          ],
+          "empfaengerGewaehlt": "Geschäftsführung",
+          "datumWert": "2026-10-08",
+          "hinweise": [
+            "Erfasster Zeitraum: 08.10.2026 – 08.10.2026 · Datei: Josan_Dokumentation_Materialwirtschaft_Tag_2026-10-08.pdf"
+          ],
+          "dateiname": "Josan_Dokumentation_Materialwirtschaft_Tag_2026-10-08.pdf",
+          "knoepfe": {
+            "anzeigen": {
+              "text": "👁 Inhalt anzeigen",
+              "aus": false
+            },
+            "pdf": {
+              "text": "📄 Als PDF herunterladen",
+              "aus": false
+            },
+            "senden": {
+              "text": "📨 Senden",
+              "aus": false
+            }
+          },
+          "volltext": "📘 DOKUMENTATION DER ABTEILUNG MATERIALWIRTSCHAFT Alles, was in diesem Zeitraum getan wurde: die Fachdaten der Abteilung und jeder Vorgang des Verlaufs mit Person, Uhrzeit, Grund und Belegen. ABTEILUNG 📦 Materialwirtschaft ZEITRAUM Tag Monat Jahr DATUM Do., 08.10.2026 📅 Erfasster Zeitraum: 08.10.2026 – 08.10.2026 · Datei: Josan_Dokumentation_Materialwirtschaft_Tag_2026-10-08.pdf 👁 Inhalt anzeigen 📄 Als PDF herunterladen SENDEN AN Geschäftsführung Teamleiter Administrator 📨 Senden"
+        },
+        "abteilungen_angeboten": [
+          "📦 Materialwirtschaft"
+        ],
+        "kopfzeile_monat": {
+          "hinweise": [
+            "Erfasster Zeitraum: 01.09.2026 – 30.09.2026 · Datei: Josan_Dokumentation_Materialwirtschaft_Monat_2026-09.pdf"
+          ],
+          "dateiname": "Josan_Dokumentation_Materialwirtschaft_Monat_2026-09.pdf"
+        },
+        "vorschau_monat": {
+          "ok": true,
+          "vorschau": {
+            "kopfTitel": "📘 Materialwirtschaft · September 2026",
+            "kopfChips": [
+              {
+                "text": "8 VORGÄNGE IM VERLAUF",
+                "klasse": "kf-chip blau"
+              },
+              {
+                "text": "8 AUS DEM ARCHIV",
+                "klasse": "kf-chip grau"
+              }
+            ],
+            "abschnitte": [
+              {
+                "titel": "Materialbewegungen",
+                "chip": "25",
+                "klasse": "kf-chip gruen"
+              },
+              {
+                "titel": "Rückgaben",
+                "chip": "1",
+                "klasse": "kf-chip gruen"
+              },
+              {
+                "titel": "Administrative Vorgänge (Audit des Moduls)",
+                "chip": "26",
+                "klasse": "kf-chip gruen"
+              }
+            ],
+            "leerHinweis": ""
+          },
+          "dauer_s": 1.4
+        },
+        "abschnitte": [
+          {
+            "titel": "Materialbewegungen",
+            "chip": "25",
+            "klasse": "kf-chip gruen"
+          },
+          {
+            "titel": "Rückgaben",
+            "chip": "1",
+            "klasse": "kf-chip gruen"
+          },
+          {
+            "titel": "Administrative Vorgänge (Audit des Moduls)",
+            "chip": "26",
+            "klasse": "kf-chip gruen"
+          }
+        ],
+        "kacheln_gesamt": 4,
+        "abschnitt_zaehler": [
+          {
+            "titel": "Materialbewegungen",
+            "chip": "25",
+            "zahl": 25
+          },
+          {
+            "titel": "Rückgaben",
+            "chip": "1",
+            "zahl": 1
+          },
+          {
+            "titel": "Administrative Vorgänge (Audit des Moduls)",
+            "chip": "26",
+            "zahl": 26
+          }
+        ],
+        "chip_vorgaenge": {
+          "text": "8 VORGÄNGE IM VERLAUF",
+          "klasse": "kf-chip blau"
+        },
+        "vorgaenge_monat": 8,
+        "vorschau_jahr": {
+          "ok": true,
+          "vorschau": {
+            "kopfTitel": "📘 Materialwirtschaft · 2026",
+            "kopfChips": [
+              {
+                "text": "13 VORGÄNGE IM VERLAUF",
+                "klasse": "kf-chip blau"
+              },
+              {
+                "text": "13 AUS DEM ARCHIV",
+                "klasse": "kf-chip grau"
+              }
+            ],
+            "abschnitte": [
+              {
+                "titel": "Materialbewegungen",
+                "chip": "33",
+                "klasse": "kf-chip gruen"
+              },
+              {
+                "titel": "Rückgaben",
+                "chip": "8",
+                "klasse": "kf-chip gruen"
+              },
+              {
+                "titel": "Administrative Vorgänge (Audit des Moduls)",
+                "chip": "41",
+                "klasse": "kf-chip gruen"
+              }
+            ],
+            "leerHinweis": ""
+          },
+          "dauer_s": 2.9
+        },
+        "chip_archiv_jahr": {
+          "text": "13 AUS DEM ARCHIV",
+          "klasse": "kf-chip grau"
+        },
+        "kopfchips_jahr": [
+          "13 VORGÄNGE IM VERLAUF",
+          "13 AUS DEM ARCHIV"
+        ]
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-material",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 2.2,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · JOSAN"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-11T18:27:46.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-material\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

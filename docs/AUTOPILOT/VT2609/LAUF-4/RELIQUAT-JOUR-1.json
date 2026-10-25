@@ -1,0 +1,662 @@
+{
+ "quoi": "LAUF 4, phase E : ce que les courses du jour 1 du LAUF 3 (26.11.2026 à l'horloge de test) ont réellement laissé sur le staging, relevé en lecture le 11.10.2026, et le Rückweg que l'app offre pour chaque objet. Rien n'a été défait.",
+ "courses": [
+  {
+   "nom": "première course",
+   "reel_utc": "2026-10-08 21:39 bis 21:58",
+   "preuve": "BEWEIS-2026-11-26.jsonl lignes 1 bis 17 ; 10 lignes de la table notifications (schicht_zuweisung) créées à l'heure réelle 21:39 bis 21:50"
+  },
+  {
+   "nom": "course intermédiaire",
+   "reel_utc": "2026-10-08 22:23",
+   "preuve": "BEWEIS lignes 18 bis 28 (11 pas Einsatzleiter)"
+  },
+  {
+   "nom": "seconde course",
+   "reel_utc": "2026-10-08 22:28 bis 22:56",
+   "preuve": "BEWEIS lignes 29 bis 50 (22 pas, 18 PASS, 4 FAIL)"
+  },
+  {
+   "nom": "sonde d'horloge du 30.11",
+   "horloge": "2026-11-30 17:00 et 22:59 UTC",
+   "preuve": "journal (profil master) ; semaine vide 30.11-06.12.26 créée au chargement"
+  }
+ ],
+ "objets": [
+  {
+   "objet": "Plan de la semaine 23.11 bis 29.11 (KW 48), jeudi 26.11",
+   "ou": "tables plan_wochen, plan_bloecke, schichten, schicht_zeilen (version 3, versées le 10.10 à 00:35 UTC) et copie KV plan:week:23.11-29.11.26 (identiques au champ près)",
+   "valeur": "13 Kästen, 20 lignes de personnes le 26.11, toutes les Kästen au statut « Erfolgreich » (12 actes schicht_status_geaendert à 06:00 de l'horloge, avant la Schicht) ; 16 lignes sont celles du Drehbuch, 4 n'y sont pas",
+   "lignes_hors_drehbuch": [
+    {
+     "kasten": 0,
+     "baustelle": "B05",
+     "uhrzeit": "06:00-18:00",
+     "ma": "M01",
+     "funktion": "100 SI"
+    },
+    {
+     "kasten": 1,
+     "baustelle": "B01",
+     "uhrzeit": "06:00-12:00",
+     "ma": "M03",
+     "funktion": "150 SA"
+    },
+    {
+     "kasten": 1,
+     "baustelle": "B01",
+     "uhrzeit": "06:00-12:00",
+     "ma": "M05",
+     "funktion": "100 SI"
+    },
+    {
+     "kasten": 5,
+     "baustelle": "B02",
+     "uhrzeit": null,
+     "ma": "M06",
+     "funktion": null
+    }
+   ],
+   "heure": "horloge 26.11, 05:00 bis 06:02 heure de Berlin",
+   "rueckweg": [
+    "Ligne hors Drehbuch : la corbeille de la cellule (delP, src/legacy/App.jsx l. 9567 bis 9590), profil einsatzleiter ; trace schicht_entfernt, cloche de retrait à la personne ; la position de la ligne est gardée (jamais de splice au milieu), les Bestätigungen clées par position ne bougent pas.",
+    "Statut « Erfolgreich » posé trop tôt : le sélecteur de statut du Kasten (trace planung/schicht_status_geaendert, src/lib/planspur.js l. 20).",
+    "Journée entière d'un Kasten : la suppression de la Schicht (App.jsx l. 8203, trace schicht_geloescht, cascade du matériel daté du jour).",
+    "Kasten entier : « Kasten löschen » (delB, App.jsx l. 8430) est une cascade dans toute l'application que l'écran dit réparable seulement par un backup ; « Baustelle vollständig löschen » viserait B02 dans toutes les semaines. À ne pas employer comme Rückweg.",
+    "Semaine entière : aucune porte."
+   ]
+  },
+  {
+   "objet": "Bestätigungen de Schicht",
+   "ou": "state:conf2",
+   "valeur": [
+    {
+     "clef": "state:conf2",
+     "eintrag": "23.11-29.11.26_M01",
+     "schicht": "b3:t3:p0",
+     "statut": "bestaetigt",
+     "uhr": "2026-11-26T05:00:09.075Z",
+     "schnappschuss": "2026-11-26|13:00-19:00|VT2609-B05 Darmstadt||100 SI"
+    },
+    {
+     "clef": "state:conf2",
+     "eintrag": "23.11-29.11.26_M02",
+     "schicht": "b0:t3:p1",
+     "statut": "bestaetigt",
+     "uhr": "2026-11-26T05:00:12.842Z",
+     "schnappschuss": "2026-11-26|06:00-18:00|VT2609-B05 Darmstadt||100 SI"
+    },
+    {
+     "clef": "state:conf2",
+     "eintrag": "23.11-29.11.26_M03",
+     "schicht": "b4:t3:p0",
+     "statut": "bestaetigt",
+     "uhr": "2026-11-26T05:00:10.416Z",
+     "schnappschuss": "2026-11-26|13:00-19:00|VT2609-B01 Frankfurt||150 SA"
+    },
+    {
+     "clef": "state:conf2",
+     "eintrag": "23.11-29.11.26_M04",
+     "schicht": "b1:t3:p2",
+     "statut": "bestaetigt",
+     "uhr": "2026-11-26T05:00:15.136Z",
+     "schnappschuss": "2026-11-26|06:00-12:00|VT2609-B01 Frankfurt||175 SA W"
+    },
+    {
+     "clef": "state:conf2",
+     "eintrag": "23.11-29.11.26_M05",
+     "schicht": "b4:t3:p1",
+     "statut": "bestaetigt",
+     "uhr": "2026-11-26T05:00:07.726Z",
+     "schnappschuss": "2026-11-26|13:00-19:00|VT2609-B01 Frankfurt||100 SI"
+    }
+   ],
+   "heure": "horloge 26.11, 06:00:07 bis 06:00:15 heure de Berlin ; journal : 6 schicht_bestaetigt (M01 deux fois)",
+   "rueckweg": [
+    "« Bestätigung zurücknehmen » (Disposition, WhatsApp-Export, App.jsx l. 12423 ; bestaetigungRepository.zuruecknehmen, src/modules/bestaetigung/repository.js l. 349), profils master, chefin, einsatzleiter, motif obligatoire ; efface conf et conf2 de la personne pour la semaine, trace bestaetigung_zurueckgenommen, la semaine repasse à « offen »."
+   ]
+  },
+  {
+   "objet": "Wochenbestätigung",
+   "ou": "state:conf",
+   "valeur": [
+    {
+     "clef": "state:conf",
+     "eintrag": "23.11-29.11.26_M02",
+     "uhr": "2026-11-26T05:00:18.335Z"
+    }
+   ],
+   "heure": "horloge 26.11, 06:00:18 heure de Berlin",
+   "rueckweg": [
+    "La même porte que les Bestätigungen (elle efface les deux magasins)."
+   ]
+  },
+  {
+   "objet": "Statuts de déplacement du téléphone",
+   "ou": "state:anwesen",
+   "valeur": [
+    {
+     "clef": "state:anwesen",
+     "eintrag": "23.11-29.11.26_3_3_0",
+     "ma": "M01",
+     "statut": "vorort",
+     "uhr": "2026-11-26T11:00:01.478Z"
+    },
+    {
+     "clef": "state:anwesen",
+     "eintrag": "23.11-29.11.26_4_3_0",
+     "ma": "M03",
+     "statut": "unterwegs",
+     "uhr": "2026-11-26T12:00:00.415Z"
+    },
+    {
+     "clef": "state:anwesen",
+     "eintrag": "23.11-29.11.26_1_3_2",
+     "ma": "M04",
+     "statut": "feierabend",
+     "uhr": "2026-11-26T11:00:00.408Z"
+    },
+    {
+     "clef": "state:anwesen",
+     "eintrag": "23.11-29.11.26_0_3_1",
+     "ma": "M02",
+     "statut": "vorort",
+     "uhr": "2026-11-26T04:00:01.458Z"
+    }
+   ],
+   "heure": "horloge 26.11, 05:00 bis 13:00 heure de Berlin",
+   "rueckweg": [
+    "Aucune porte : « unterwegs », « vorort » et « feierabend » restent à l'ancienne plume (App.jsx l. 2090 bis 2130, mutiereAnwesen), sans Verlauf ni garde ; seul le bouton suivant de la même personne les remplace. À inscrire dans l'oracle, ou à laisser recouvrir par les gestes du jour 1 qui écrivent les mêmes clefs de position."
+   ]
+  },
+  {
+   "objet": "Vorschuss de M01",
+   "ou": "state:sonstige_antraege",
+   "valeur": [
+    {
+     "clef": "state:sonstige_antraege",
+     "id": "i50wzu2",
+     "ma": "M01",
+     "typ": "vorschuss",
+     "betrag": 300,
+     "statut": "beantragt",
+     "uhr": "2026-11-26T05:00:28.032Z"
+    }
+   ],
+   "heure": "horloge 26.11, 06:00:28 heure de Berlin ; BEWEIS ligne 46 (seconde course, 22:33 UTC le 08.10)",
+   "constat": "Un seul Vorschuss de 300 € daté du 26.11 existe (pas deux). Aucune ligne antrag_gestellt au journal (live, archives du jour, monolithe, table event_log) et aucun avis à la Geschäftsführung ou au Lohn (table et KV) : l'objet existe sans sa trace ni sa cloche.",
+   "rueckweg": [
+    "« Ablehnen » avec motif (src/modules/antraege/components/SonstigeAntraegeBereich.jsx l. 224 ; sonstigeAntraegeRepository.antragBearbeiten, repository.js l. 447), profils gf ou teamleiter ; statut abgelehnt, trace antrag_abgelehnt, jamais retenu sur la paie. L'objet reste, au statut abgelehnt.",
+    "Le Mitarbeiter n'a pas de bouton de retrait pour un Vorschuss (seulement pour un Tausch, MaSonstigeAntraege.jsx l. 445). antragLoeschen (corbeille, motif obligatoire, repository.js l. 1155) existe dans le hook mais aucun bouton ne l'appelle."
+   ]
+  },
+  {
+   "objet": "Leistungsnachweise et Checklisten dérivés du plan",
+   "ou": "state:dokumente",
+   "valeur": {
+    "versions": 45,
+    "le_26_11": 37,
+    "le_30_11": 8,
+    "zeitraum_ln": "24.09.2026 bis 26.11.2026 (16 LN), 25.09.2026 bis 26.11.2026 (1 LN)",
+    "liste": [
+     {
+      "id": "dok-dxttmh3",
+      "version": 2,
+      "vorlage": "baustellen-checkliste",
+      "baustelle": "B03 Karlsruhe",
+      "zeitraum": null,
+      "vorgaenger": "dok-6r5qkbl",
+      "uhr": "2026-11-30T17:00:07.565Z"
+     },
+     {
+      "id": "dok-eojk1a5",
+      "version": 2,
+      "vorlage": "baustellen-checkliste",
+      "baustelle": "B01 Frankfurt",
+      "zeitraum": null,
+      "vorgaenger": "dok-fnyk1it",
+      "uhr": "2026-11-30T17:00:08.449Z"
+     },
+     {
+      "id": "dok-l0010dk",
+      "version": 2,
+      "vorlage": "baustellen-checkliste",
+      "baustelle": "B06 Nürnberg",
+      "zeitraum": null,
+      "vorgaenger": "dok-lhwxee0",
+      "uhr": "2026-11-30T17:00:09.119Z"
+     },
+     {
+      "id": "dok-z0phj10",
+      "version": 2,
+      "vorlage": "baustellen-checkliste",
+      "baustelle": "B02 Mannheim",
+      "zeitraum": null,
+      "vorgaenger": "dok-2fiyatd",
+      "uhr": "2026-11-30T17:00:19.559Z"
+     },
+     {
+      "id": "dok-8liq9th",
+      "version": 3,
+      "vorlage": "baustellen-checkliste",
+      "baustelle": "B03 Karlsruhe",
+      "zeitraum": null,
+      "vorgaenger": "dok-dxttmh3",
+      "uhr": "2026-11-30T17:00:05.405Z"
+     },
+     {
+      "id": "dok-8wadxoe",
+      "version": 3,
+      "vorlage": "baustellen-checkliste",
+      "baustelle": "B01 Frankfurt",
+      "zeitraum": null,
+      "vorgaenger": "dok-eojk1a5",
+      "uhr": "2026-11-30T17:00:06.605Z"
+     },
+     {
+      "id": "dok-plwu3rd",
+      "version": 3,
+      "vorlage": "baustellen-checkliste",
+      "baustelle": "B06 Nürnberg",
+      "zeitraum": null,
+      "vorgaenger": "dok-l0010dk",
+      "uhr": "2026-11-30T17:00:07.893Z"
+     },
+     {
+      "id": "dok-u5whkda",
+      "version": 3,
+      "vorlage": "baustellen-checkliste",
+      "baustelle": "B02 Mannheim",
+      "zeitraum": null,
+      "vorgaenger": "dok-z0phj10",
+      "uhr": "2026-11-30T17:00:09.335Z"
+     },
+     {
+      "id": "dok-po7ndj9",
+      "version": 2,
+      "vorlage": "LNW-FWD",
+      "baustelle": "B05 Darmstadt",
+      "zeitraum": "24.09.2026 bis 26.11.2026",
+      "vorgaenger": "dok-9uhx20k",
+      "uhr": "2026-11-26T04:00:34.185Z"
+     },
+     {
+      "id": "dok-25xne0o",
+      "version": 3,
+      "vorlage": "baustellen-checkliste",
+      "baustelle": "B05 Darmstadt",
+      "zeitraum": null,
+      "vorgaenger": "dok-hyd294h",
+      "uhr": "2026-11-26T04:00:35.331Z"
+     },
+     {
+      "id": "dok-6gld0es",
+      "version": 4,
+      "vorlage": "LNW-INFRAGO",
+      "baustelle": "B01 Frankfurt",
+      "zeitraum": "24.09.2026 bis 26.11.2026",
+      "vorgaenger": "dok-pt45fdw",
+      "uhr": "2026-11-26T04:00:49.320Z"
+     },
+     {
+      "id": "dok-69d6khk",
+      "version": 5,
+      "vorlage": "baustellen-checkliste",
+      "baustelle": "B01 Frankfurt",
+      "zeitraum": null,
+      "vorgaenger": "dok-k9ckuvg",
+      "uhr": "2026-11-26T04:00:50.552Z"
+     },
+     {
+      "id": "dok-emhd4vk",
+      "version": 3,
+      "vorlage": "LNW-FWD",
+      "baustelle": "B05 Darmstadt",
+      "zeitraum": "24.09.2026 bis 26.11.2026",
+      "vorgaenger": "dok-po7ndj9",
+      "uhr": "2026-11-26T04:00:54.523Z"
+     },
+     {
+      "id": "dok-5e62rb9",
+      "version": 4,
+      "vorlage": "baustellen-checkliste",
+      "baustelle": "B05 Darmstadt",
+      "zeitraum": null,
+      "vorgaenger": "dok-25xne0o",
+      "uhr": "2026-11-26T04:00:55.506Z"
+     },
+     {
+      "id": "dok-egxqg21",
+      "version": 5,
+      "vorlage": "LNW-INFRAGO",
+      "baustelle": "B01 Frankfurt",
+      "zeitraum": "24.09.2026 bis 26.11.2026",
+      "vorgaenger": "dok-6gld0es",
+      "uhr": "2026-11-26T04:01:06.199Z"
+     },
+     {
+      "id": "dok-vd79gnn",
+      "version": 6,
+      "vorlage": "baustellen-checkliste",
+      "baustelle": "B01 Frankfurt",
+      "zeitraum": null,
+      "vorgaenger": "dok-69d6khk",
+      "uhr": "2026-11-26T04:01:07.045Z"
+     },
+     {
+      "id": "dok-bngwevo",
+      "version": 3,
+      "vorlage": "LNW-INFRAGO",
+      "baustelle": "B07 Kaiserslautern",
+      "zeitraum": "25.09.2026 bis 26.11.2026",
+      "vorgaenger": "dok-ndvgvwl",
+      "uhr": "2026-11-26T04:01:08.948Z"
+     },
+     {
+      "id": "dok-ttzx2mk",
+      "version": 3,
+      "vorlage": "baustellen-checkliste",
+      "baustelle": "B07 Kaiserslautern",
+      "zeitraum": null,
+      "vorgaenger": "dok-n14i6x3",
+      "uhr": "2026-11-26T04:01:10.231Z"
+     },
+     {
+      "id": "dok-1wpw6jh",
+      "version": 4,
+      "vorlage": "LNW-FWD",
+      "baustelle": "B05 Darmstadt",
+      "zeitraum": "24.09.2026 bis 26.11.2026",
+      "vorgaenger": "dok-emhd4vk",
+      "uhr": "2026-11-26T05:00:38.212Z"
+     },
+     {
+      "id": "dok-v3h0s4m",
+      "version": 5,
+      "vorlage": "baustellen-checkliste",
+      "baustelle": "B05 Darmstadt",
+      "zeitraum": null,
+      "vorgaenger": "dok-5e62rb9",
+      "uhr": "2026-11-26T05:00:39.753Z"
+     },
+     {
+      "id": "dok-h3abopi",
+      "version": 6,
+      "vorlage": "LNW-INFRAGO",
+      "baustelle": "B01 Frankfurt",
+      "zeitraum": "24.09.2026 bis 26.11.2026",
+      "vorgaenger": "dok-egxqg21",
+      "uhr": "2026-11-26T05:00:54.442Z"
+     },
+     {
+      "id": "dok-far5ky7",
+      "version": 7,
+      "vorlage": "baustellen-checkliste",
+      "baustelle": "B01 Frankfurt",
+      "zeitraum": null,
+      "vorgaenger": "dok-vd79gnn",
+      "uhr": "2026-11-26T05:00:55.468Z"
+     },
+     {
+      "id": "dok-innj4ry",
+      "version": 3,
+      "vorlage": "LNW-INFRAGO",
+      "baustelle": "B06 Nürnberg",
+      "zeitraum": "24.09.2026 bis 26.11.2026",
+      "vorgaenger": "dok-eksp4gg",
+      "uhr": "2026-11-26T05:01:35.864Z"
+     },
+     {
+      "id": "dok-x2vja2p",
+      "version": 5,
+      "vorlage": "baustellen-checkliste",
+      "baustelle": "B06 Nürnberg",
+      "zeitraum": null,
+      "vorgaenger": "dok-jmoaqzn",
+      "uhr": "2026-11-26T05:01:37.006Z"
+     },
+     {
+      "id": "dok-m8hk4of",
+      "version": 3,
+      "vorlage": "LNW-INFRAGO",
+      "baustelle": "B02 Mannheim",
+      "zeitraum": "24.09.2026 bis 26.11.2026",
+      "vorgaenger": "dok-tr67tro",
+      "uhr": "2026-11-26T05:01:38.206Z"
+     },
+     {
+      "id": "dok-96lx527",
+      "version": 5,
+      "vorlage": "baustellen-checkliste",
+      "baustelle": "B02 Mannheim",
+      "zeitraum": null,
+      "vorgaenger": "dok-a9i6rum",
+      "uhr": "2026-11-26T05:01:40.748Z"
+     },
+     {
+      "id": "dok-b15q0e7",
+      "version": 2,
+      "vorlage": "LNW-INFRAGO",
+      "baustelle": "B03 Karlsruhe",
+      "zeitraum": "24.09.2026 bis 26.11.2026",
+      "vorgaenger": "dok-8t8acwu",
+      "uhr": "2026-11-26T04:01:16.681Z"
+     },
+     {
+      "id": "dok-t4edq4x",
+      "version": 5,
+      "vorlage": "baustellen-checkliste",
+      "baustelle": "B03 Karlsruhe",
+      "zeitraum": null,
+      "vorgaenger": "dok-oabc3uf",
+      "uhr": "2026-11-26T04:01:19.815Z"
+     },
+     {
+      "id": "dok-vr1v8cn",
+      "version": 4,
+      "vorlage": "LNW-INFRAGO",
+      "baustelle": "B06 Nürnberg",
+      "zeitraum": "24.09.2026 bis 26.11.2026",
+      "vorgaenger": "dok-innj4ry",
+      "uhr": "2026-11-26T04:01:26.362Z"
+     },
+     {
+      "id": "dok-an4r0dm",
+      "version": 6,
+      "vorlage": "baustellen-checkliste",
+      "baustelle": "B06 Nürnberg",
+      "zeitraum": null,
+      "vorgaenger": "dok-x2vja2p",
+      "uhr": "2026-11-26T04:01:29.014Z"
+     },
+     {
+      "id": "dok-x9b8ykp",
+      "version": 4,
+      "vorlage": "LNW-INFRAGO",
+      "baustelle": "B02 Mannheim",
+      "zeitraum": "24.09.2026 bis 26.11.2026",
+      "vorgaenger": "dok-m8hk4of",
+      "uhr": "2026-11-26T04:01:31.384Z"
+     },
+     {
+      "id": "dok-6xm5pa6",
+      "version": 6,
+      "vorlage": "baustellen-checkliste",
+      "baustelle": "B02 Mannheim",
+      "zeitraum": null,
+      "vorgaenger": "dok-96lx527",
+      "uhr": "2026-11-26T04:01:33.367Z"
+     },
+     {
+      "id": "dok-2t6601e",
+      "version": 6,
+      "vorlage": "baustellen-checkliste",
+      "baustelle": "B05 Darmstadt",
+      "zeitraum": null,
+      "vorgaenger": "dok-v3h0s4m",
+      "uhr": "2026-11-26T04:01:40.620Z"
+     },
+     {
+      "id": "dok-g7xj991",
+      "version": 7,
+      "vorlage": "baustellen-checkliste",
+      "baustelle": "B06 Nürnberg",
+      "zeitraum": null,
+      "vorgaenger": "dok-an4r0dm",
+      "uhr": "2026-11-26T04:02:14.211Z"
+     },
+     {
+      "id": "dok-pu18f1t",
+      "version": 5,
+      "vorlage": "LNW-INFRAGO",
+      "baustelle": "B02 Mannheim",
+      "zeitraum": "24.09.2026 bis 26.11.2026",
+      "vorgaenger": "dok-x9b8ykp",
+      "uhr": "2026-11-26T04:02:15.806Z"
+     },
+     {
+      "id": "dok-nwzkwyb",
+      "version": 7,
+      "vorlage": "baustellen-checkliste",
+      "baustelle": "B02 Mannheim",
+      "zeitraum": null,
+      "vorgaenger": "dok-6xm5pa6",
+      "uhr": "2026-11-26T04:02:17.346Z"
+     },
+     {
+      "id": "dok-do27ebl",
+      "version": 2,
+      "vorlage": "LNW-FWD",
+      "baustelle": "B04 Saarbrücken",
+      "zeitraum": "24.09.2026 bis 26.11.2026",
+      "vorgaenger": "dok-3aqmxqa",
+      "uhr": "2026-11-26T04:02:25.397Z"
+     },
+     {
+      "id": "dok-9zuoy8q",
+      "version": 3,
+      "vorlage": "baustellen-checkliste",
+      "baustelle": "B04 Saarbrücken",
+      "zeitraum": null,
+      "vorgaenger": "dok-n5o62lo",
+      "uhr": "2026-11-26T04:02:27.715Z"
+     },
+     {
+      "id": "dok-6w2aaxb",
+      "version": 5,
+      "vorlage": "LNW-FWD",
+      "baustelle": "B05 Darmstadt",
+      "zeitraum": "24.09.2026 bis 26.11.2026",
+      "vorgaenger": "dok-1wpw6jh",
+      "uhr": "2026-11-26T04:01:12.459Z"
+     },
+     {
+      "id": "dok-hint6bq",
+      "version": 7,
+      "vorlage": "baustellen-checkliste",
+      "baustelle": "B05 Darmstadt",
+      "zeitraum": null,
+      "vorgaenger": "dok-2t6601e",
+      "uhr": "2026-11-26T04:01:14.841Z"
+     },
+     {
+      "id": "dok-ecj825u",
+      "version": 3,
+      "vorlage": "LNW-INFRAGO",
+      "baustelle": "B03 Karlsruhe",
+      "zeitraum": "24.09.2026 bis 26.11.2026",
+      "vorgaenger": "dok-b15q0e7",
+      "uhr": "2026-11-26T04:01:26.981Z"
+     },
+     {
+      "id": "dok-fr4588x",
+      "version": 6,
+      "vorlage": "baustellen-checkliste",
+      "baustelle": "B03 Karlsruhe",
+      "zeitraum": null,
+      "vorgaenger": "dok-t4edq4x",
+      "uhr": "2026-11-26T04:01:29.180Z"
+     },
+     {
+      "id": "dok-o8laym4",
+      "version": 6,
+      "vorlage": "LNW-FWD",
+      "baustelle": "B05 Darmstadt",
+      "zeitraum": "24.09.2026 bis 26.11.2026",
+      "vorgaenger": "dok-6w2aaxb",
+      "uhr": "2026-11-26T04:01:52.391Z"
+     },
+     {
+      "id": "dok-6a4smum",
+      "version": 8,
+      "vorlage": "baustellen-checkliste",
+      "baustelle": "B05 Darmstadt",
+      "zeitraum": null,
+      "vorgaenger": "dok-hint6bq",
+      "uhr": "2026-11-26T04:01:54.204Z"
+     },
+     {
+      "id": "dok-vxkfcj4",
+      "version": 9,
+      "vorlage": "baustellen-checkliste",
+      "baustelle": "B05 Darmstadt",
+      "zeitraum": null,
+      "vorgaenger": "dok-6a4smum",
+      "uhr": "2026-11-26T04:00:18.792Z"
+     }
+    ]
+   },
+   "heure": "horloge 26.11 05:00 bis 06:02 et 30.11 18:00 heure de Berlin",
+   "rueckweg": [
+    "Aucune porte ne retire une version. Le planFolger (src/lib/dokument/planFolger.js) relie une version neuve dès que le plan change (dokumentAblage.nachfuehren, src/lib/dokument/ablage.js l. 516, trace ausgangsdokument_version) : défaire le plan défait le contenu, les versions restent dans la chaîne. « archivieren » avec motif (ablage.js l. 1484) sort un document."
+   ]
+  },
+  {
+   "objet": "Avis de la cloche",
+   "ou": "table notifications (source) et copie KV state:notifv2",
+   "valeur": {
+    "avis_kv_dates_26_et_30_11": 42,
+    "lignes_table": 174,
+    "ouvertes": 174,
+    "lignes_heure_reelle_08_10": 10,
+    "types": {
+     "aufgabe_eskaliert": 9,
+     "material_rueckgabe_faellig": 16,
+     "schicht_zuweisung": 9,
+     "unterkunft_bedarf_offen": 2,
+     "zuweisung_status": 6
+    }
+   },
+   "rueckweg": [
+    "L'avis se retire seul quand sa cause disparaît (exemple : schicht-zuweisung de M02 et M04 retirés à leur Bestätigung). Le destinataire le lit ou le quittance ; statusKorrigieren (src/modules/notifications/repository.js l. 548) corrige un statut avec motif. Les alertes nées du chargement à l'horloge du 26.11 (matériel de septembre non rendu, tâches escaladées) reviendront de toute façon au jour 1 du LAUF 4."
+   ]
+  },
+  {
+   "objet": "Journal",
+   "ou": "state:eventlog (162), state:eventlog_archiv_tag_2026-11-26 (81), state:eventlog_archiv_tag_2026-11-30 (9)",
+   "valeur": {
+    "entrees": 252
+   },
+   "rueckweg": [
+    "Aucun, par construction : le Verlauf garde l'historique. À soustraire par le comparateur ou à inscrire dans l'oracle."
+   ]
+  },
+  {
+   "objet": "Semaine vide 30.11 bis 06.12 et index des semaines",
+   "ou": "plan:week:30.11-06.12.26 (0 Kasten), plan:index (9 semaines)",
+   "heure": "horloge 30.11, 23:59 heure de Berlin (sonde d'horloge, profil master)",
+   "constat": "Créée au chargement par la règle de la semaine courante (src/lib/laufendeWoche.js) ; aucune ligne woche_angelegt au journal pour elle.",
+   "rueckweg": [
+    "Aucune porte ne retire une semaine. Inoffensive : le LAUF 4 créera la même au chargement du 30.11."
+   ]
+  },
+  {
+   "objet": "Lohnkosten de la Statistik",
+   "ou": "state:lohnkosten",
+   "heure": "horloge 30.11, 18:00 heure de Berlin (profil master), puis réécrite à l'heure réelle le 10.10 par la session de Wilfrid",
+   "rueckweg": [
+    "Ressaisir l'ancienne valeur dans le même écran (Statistik, Lohnkosten), porte de type R2."
+   ]
+  }
+ ]
+}

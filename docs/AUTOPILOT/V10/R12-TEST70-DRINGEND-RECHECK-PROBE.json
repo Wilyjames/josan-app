@@ -1,0 +1,14 @@
+{
+ "am": "2026-08-28T09:54:02.679Z",
+ "DATE_DRINGEND": "2026-09-01",
+ "SOL_ABGELAUFEN": "2026-08-17",
+ "fehler": null,
+ "chipAvant": "kf-chip rot :: TÜV 17.08.26 · ABGELAUFEN",
+ "chipApresDringendRecheck": "kf-chip rot :: TÜV 01.09.26 · 4 TAGE",
+ "dringendPollEssais": 1,
+ "dringendPollTempsMs": 58,
+ "chipApresRestauration": "kf-chip rot :: TÜV 17.08.26 · ABGELAUFEN",
+ "solRestaure": true,
+ "ecrituresCapturees": 2,
+ "verdict": "VERT — la carte Fahrzeugliste rend bien 'rot' à l'état dringend ; le null du run precedent était une course de rendu au premier Speichern de la session (probe), pas un défaut d'app — confirmé par 1 essai(s) de poll."
+}

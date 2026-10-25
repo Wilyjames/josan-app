@@ -1,0 +1,48 @@
+{
+  "nr": "K054",
+  "titre": "« Gelesen von <nom> le <date> » et l'accusé — jamais réécrit par le second lecteur, tracé au Verlauf",
+  "role": "MESUREUR (Sonnet), voie4 — CONFIRMATION A L'ECRAN",
+  "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/KORREKTUREN-REGISTER.json (K054)",
+  "verdikt": "VERT",
+  "motif": "Mesuré avec DEUX lecteurs réels et distincts (Administrator=master puis Teamleiter), ce que la ligne promet exige : « la première ouverture appose gelesenAm/gelesenVon/gelesenRolle et n'est JAMAIS réécrite par le second lecteur ». Après la première ouverture (Administrator), la ligne « 👁 gelesen von master am 06.09.2026 » apparaît. Chez le Teamleiter, qui ouvre le MÊME rapport ensuite, la ligne lue est EXACTEMENT identique, caractère pour caractère — le second lecteur n'écrase rien. Un SECOND clic « Lesen » par le Teamleiter (relecture délibérée) laisse la ligne strictement inchangée — le no-op de la doctrine Q20 est vérifié : rien ne re-sonne, rien ne se réécrit. Le Verlauf porte la trace sans aucun jeton brut visible (« bericht_erstellt »/« bericht_status » absents en clair — AKTION_LABEL traduit).",
+  "akte": [
+    {
+      "akt": "Avant toute ouverture : lecture de la ligne « gelesen von » sur le rapport fraîchement déposé, côté auteur (Todo-Ecke) et côté premier lecteur potentiel (GF), avant le premier clic.",
+      "bildschirm": "MEINE AUFGABEN > Meine Aufgaben ; GESCHÄFTSFÜHRUNG > Berichte",
+      "knopf": "(aucun — lecture)",
+      "gelesen": "Aucune ligne « gelesen von » aux deux endroits — on n'invente pas un accusé avant une vraie lecture.",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Première ouverture, rôle Administrator (master).",
+      "bildschirm": "GESCHÄFTSFÜHRUNG > Berichte",
+      "knopf": "📖 Lesen (ouvre aussi une boîte frage() qui rend le texte du rapport)",
+      "gelesen": "La boîte de lecture s'ouvre (titre du rapport, texte, bouton Schließen) puis se ferme ; la carte affiche ensuite « 👁 gelesen von master am 06.09.2026 ».",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Lecture du même rapport, rôle Teamleiter (second lecteur, jamais celui qui a ouvert en premier).",
+      "bildschirm": "KOORDINATION > Koordination",
+      "knopf": "(aucun — lecture, avant tout clic)",
+      "gelesen": "Le même rapport (même id, même titre) porte EXACTEMENT « 👁 gelesen von master am 06.09.2026 » — identique au premier lecteur, rien n'a été effacé ni réattribué à Teamleiter.",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Second clic « Lesen » délibéré par le Teamleiter, sur un rapport déjà lu.",
+      "bildschirm": "KOORDINATION > Koordination",
+      "knopf": "📖 Lesen",
+      "gelesen": "La ligne « gelesen von » reste IDENTIQUE (« gelesen von master am 06.09.2026 ») — un no-op ne trace rien et ne re-signe rien (Q20).",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Lecture du Verlauf (PROTOKOLL) après le dépôt et les deux lectures.",
+      "bildschirm": "PROTOKOLL > Verlauf (wer hat was getan)",
+      "knopf": "(aucun — lecture)",
+      "gelesen": "Aucun jeton brut (« bericht_erstellt », « bericht_status ») lisible tel quel — les libellés AKTION_LABEL traduisent bien les actions du cycle du Bericht.",
+      "verdikt": "VERT"
+    }
+  ],
+  "rot": [],
+  "sonde": "scripts/v10/schirm/proben/k052-063-konf2-voie4.schirm.mjs",
+  "joue_par": "voie4 (Sonnet, mesureur), 06.09.2026 — session réelle via coffre DPAPI, port 4197. 35/35 assertions VERTES. Note d'instrument : la boîte de lecture (frage()) n'apparaissait pas dans un premier passage (délai fixe 500-1200 ms) parce que `lesen(b)` attend d'abord l'écriture RÉSEAU réelle (Supabase, jusqu'à plusieurs secondes) avant de l'ouvrir — corrigé par un guet actif (poll jusqu'à 9 s) plutôt qu'un délai fixe ; ROUGE D'INSTRUMENT, jamais un défaut de l'app."
+}

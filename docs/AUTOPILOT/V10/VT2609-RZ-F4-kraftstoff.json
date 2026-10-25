@@ -1,0 +1,293 @@
+{
+  "joue_le": "2026-09-11T15:35:55.739Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-kraftstoff",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-kraftstoff",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-25T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-kraftstoff",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-25|kraftstoff|3 · Multi-files, clientRequestId, brouillon persistant (M14, nr 32), refus : BLOCKED — la file du Leitstand porte 31 Anfrage(s) le 25.09, dont 4 encore EINGEREICHT — le « multi-files » (plusieurs demandes simultanées, chacune sa carte, aucune collision) se relit donc bien. Les trois autres faits de la phrase ne sont PAS des gestes du profil kraftstoff au 25.09 : nr 28 (« adresse invalide → refus ») appartient au 2026-09-30 et à la famille ks-ablehnen ; nr 32 (brouillon de M14, jamais envoyé) appartient au 2026-10-06 et à l'écran du Mitarbeiter (KraftstoffAnfrage) ; clientRequestId (résistance à la double soumission) est un mécanisme de la saisie du Mitarbeiter, invisible depuis le Leitstand. §8.4 : la phrase nomme plusieurs faits, elle se joue en entier ou pas du tout"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-26|kraftstoff|9 · Beleg inférieur → dette au Kraftstoff-Konto (nr 1, nr 6) ; la retenue  : BLOCKED — écart nr 1 relu : true ; écart nr 6 relu : false ; 2 compte(s) des deux hommes au Kraftstoff-Konto ; 2 Fall de Rückzahlung à leur nom (la décision n°7 en veut zéro)"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-28|kraftstoff|8 · Tankbelege > 3 Tage : rappel : BLOCKED — le clic sur « 🔔 Erinnern » (clic true) ne se relit pas : le bouton porte « 🔔 Erinnern » au lieu d'un compteur « N× erinnert »"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-02|kraftstoff|4 · OCR faux (nr 7), Beleg illisible puis nachgereicht (nr 19), Beleg mult : BLOCKED — 4/4 Belege (OCR nr 7, illisible nr 19, multiples nr 4 et 23) relus geprüft ; dépôt direct au Postfach : false ; détachement : null ; retrouvé au Papierkorb : false ; restauré : null ; les deux libellés comparés : false"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-03|kraftstoff|4 · Confirmed shift obligatoire : refus (nr 30) ; Tankbelege > 3 Tage trai : PASS — note : le refus nr 30 est déjà PASS au registre par la famille ks-ablehnen (03.10) — il est ici RELU, pas reposé ; aucun Beleg n'accuse plus de 3 jours de retard au 03.10 (1 Beleg(e) encore attendu(s))"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-04|kraftstoff|4 · Offline sans km : refus (nr 31) : PASS — note : le refus nr 31 est déjà PASS au registre par la famille ks-ablehnen (04.10) — il est ici RELU, pas reposé"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_planung_kraftstoff": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 23
+        },
+        "geste:2026-09-25|kraftstoff|3:file": {
+          "titre": "ANFRAGEN — FREIGABE (4 offen)",
+          "total": 31,
+          "offen": 4,
+          "extrait": [
+            "M11 Sarah Collins EINGEREICHT 26.09.2026 06:00 🛠 Schicht: VT2609-B03 Karlsruhe · Samstag ",
+            "M07 Kamil Nowak EINGEREICHT 29.09.2026 06:00 🛠 Schicht: VT2609-B06 Nürnberg · Donnerstag ",
+            "M12 Ioana Dumitru EINGEREICHT 30.09.2026 06:00 🛠 Schicht: VT2609-B04 Saarbrücken · Donner",
+            "M11 Sarah Collins EINGEREICHT UNGEWÖHNLICH 05.10.2026 06:00 DIESE STRECKE WURDE FÜR DEN TA"
+          ]
+        },
+        "geste:2026-09-25|kraftstoff|3": {
+          "statut": "BLOCKED",
+          "lu": {
+            "file_multiple": {
+              "titre": "ANFRAGEN — FREIGABE (4 offen)",
+              "total": 31,
+              "offen": 4,
+              "extrait": [
+                "M11 Sarah Collins EINGEREICHT 26.09.2026 06:00 🛠 Schicht: VT2609-B03 Karlsruhe · Samstag ",
+                "M07 Kamil Nowak EINGEREICHT 29.09.2026 06:00 🛠 Schicht: VT2609-B06 Nürnberg · Donnerstag ",
+                "M12 Ioana Dumitru EINGEREICHT 30.09.2026 06:00 🛠 Schicht: VT2609-B04 Saarbrücken · Donner",
+                "M11 Sarah Collins EINGEREICHT UNGEWÖHNLICH 05.10.2026 06:00 DIESE STRECKE WURDE FÜR DEN TA"
+              ]
+            },
+            "nr28": {
+              "monde": {
+                "maId": "m05",
+                "baustelle": "B01",
+                "datum": "2026-09-30",
+                "fall": "adresse invalide → refus"
+              }
+            },
+            "nr32": {
+              "monde": {
+                "maId": "m14",
+                "baustelle": "B06",
+                "datum": "2026-10-06",
+                "fall": "brouillon persistant, jamais envoyé"
+              }
+            }
+          },
+          "grund": "la file du Leitstand porte 31 Anfrage(s) le 25.09, dont 4 encore EINGEREICHT — le « multi-files » (plusieurs demandes simultanées, chacune sa carte, aucune collision) se relit donc bien. Les trois autres faits de la phrase ne sont PAS des gestes du profil kraftstoff au 25.09 : nr 28 (« adresse invalide → refus ») appartient au 2026-09-30 et à la famille ks-ablehnen ; nr 32 (brouillon de M14, jamais envoyé) appartient au 2026-10-06 et à l'écran du Mitarbeiter (KraftstoffAnfrage) ; clientRequestId (résistance à la double soumission) est un mécanisme de la saisie du Mitarbeiter, invisible depuis le Leitstand. §8.4 : la phrase nomme plusieurs faits, elle se joue en entier ou pas du tout"
+        },
+        "geste:2026-09-26|kraftstoff|9:belege": {
+          "nr1": "M03 Camille Perrin 🛠 VT2609-B01 Frankfurt 24.09.2026 06:00 Vorschlag: 0,00 € Freigegeben: 300,00 € Gesendet: 300,00 € 🧾 Beleg: 250,00 € ✓ geprüft · 06:00 ↩ Prüfung wieder öffnen 💬 Chat zur Transaktion (0) ▾",
+          "nr6": "M09 Mehmet Yıldız 🛠 VT2609-B02 Mannheim 🧾 BELEG FEHLT SEIT 2 TAGEN 24.09.2026 06:02 Vorschlag: — Freigegeben: 350,00 € Gesendet: 350,00 € 🔔 Erinnern 🚫 Beleg verloren Erinnerung ohne Blockade — neue Anfragen bleiben möglich. 💬 Chat zur Transaktion (0) ▾"
+        },
+        "geste:2026-09-26|kraftstoff|9:konten": {
+          "lignes": [
+            "M09 Mehmet Yıldız -100,00 € Verlauf (1) ▾ Aufrechnung 💶 Vom Lohn abziehen",
+            "M03 Camille Perrin 0,00 € Verlauf (2) ▾ Aufrechnung"
+          ],
+          "toutes": 14,
+          "differenzen": []
+        },
+        "geste:2026-09-26|kraftstoff|9:rueckzahlungen": [
+          "🧾 M09 Mehmet Yıldız 100,00 € BELEGDIFFERENZ OFFEN ausgezahlt 400,00 € laut Beleg 300,00 € ✓ geprüft",
+          "🧾 M03 Camille Perrin 50,00 € BELEGDIFFERENZ AUSGEGLICHEN ⚖ LOHNABZUG · BESTAETIGT ausgezahlt 300,00 € laut Beleg 250,00 € ✓ geprüft"
+        ],
+        "geste:2026-09-26|kraftstoff|9": {
+          "statut": "BLOCKED",
+          "lu": {
+            "nr1": "M03 Camille Perrin 🛠 VT2609-B01 Frankfurt 24.09.2026 06:00 Vorschlag: 0,00 € Freigegeben: 300,00 € Gesendet: 300,00 € 🧾 Beleg: 250,00 € ✓ geprüft · 06:00 ↩ Prüfung wieder öffnen 💬 Chat zur Transaktion (0) ▾",
+            "nr6": "M09 Mehmet Yıldız 🛠 VT2609-B02 Mannheim 🧾 BELEG FEHLT SEIT 2 TAGEN 24.09.2026 06:02 Vorschlag: — Freigegeben: 350,00 € Gesendet: 350,00 € 🔔 Erinnern 🚫 Beleg verloren Erinnerung ohne Blockade — neue Anfragen bleiben möglich. 💬 Chat zur Transaktion (0) ▾",
+            "ecart1": true,
+            "ecart6": false,
+            "konten": [
+              "M09 Mehmet Yıldız -100,00 € Verlauf (1) ▾ Aufrechnung 💶 Vom Lohn abziehen",
+              "M03 Camille Perrin 0,00 € Verlauf (2) ▾ Aufrechnung"
+            ],
+            "differenzen": [],
+            "rueckzahlungen_des_deux": [
+              "🧾 M09 Mehmet Yıldız 100,00 € BELEGDIFFERENZ OFFEN ausgezahlt 400,00 € laut Beleg 300,00 € ✓ geprüft",
+              "🧾 M03 Camille Perrin 50,00 € BELEGDIFFERENZ AUSGEGLICHEN ⚖ LOHNABZUG · BESTAETIGT ausgezahlt 300,00 € laut Beleg 250,00 € ✓ geprüft"
+            ],
+            "retenue_lue": [
+              "M09 Mehmet Yıldız -100,00 € Verlauf (1) ▾ Aufrechnung 💶 Vom Lohn abziehen"
+            ]
+          },
+          "grund": "écart nr 1 relu : true ; écart nr 6 relu : false ; 2 compte(s) des deux hommes au Kraftstoff-Konto ; 2 Fall de Rückzahlung à leur nom (la décision n°7 en veut zéro)"
+        },
+        "geste:2026-09-28|kraftstoff|8:avant": {
+          "banniere": "🚨 1 Tankbeleg(e) FEHLEN — Geld ist ausgezahlt: M09 Mehmet Yıldız → Belege & Konten",
+          "kandidaten": [
+            {
+              "i": 0,
+              "tage": null,
+              "knopf": "🔔 Erinnern",
+              "texte": "M09 Mehmet Yıldız 🛠 VT2609-B02 Mannheim 🧾 BELEG FEHLT SEIT 4 TAGEN 24.09.2026 06:02 Vorschlag: — Freigegeben: 350,00 € Gesendet: 350,00 € 🔔 Erinnern 🚫 Beleg verloren Erinnerung ohne Blockade — neu"
+            }
+          ]
+        },
+        "geste:2026-09-28|kraftstoff|8:apres": {
+          "knopf": "🔔 Erinnern",
+          "toast": [],
+          "carte": "M09 Mehmet Yıldız 🛠 VT2609-B02 Mannheim 🧾 BELEG FEHLT SEIT 4 TAGEN 24.09.2026 06:02 Vorschlag: — Freigegeben: 350,00 € Gesendet: 350,00 € 🔔 Erinnern 🚫 Beleg verloren Erinnerung ohne Blockade — neu"
+        },
+        "geste:2026-09-28|kraftstoff|8": {
+          "statut": "BLOCKED",
+          "lu": {
+            "banniere": "🚨 1 Tankbeleg(e) FEHLEN — Geld ist ausgezahlt: M09 Mehmet Yıldız → Belege & Konten",
+            "cible_avant": {
+              "i": 0,
+              "tage": null,
+              "knopf": "🔔 Erinnern",
+              "texte": "M09 Mehmet Yıldız 🛠 VT2609-B02 Mannheim 🧾 BELEG FEHLT SEIT 4 TAGEN 24.09.2026 06:02 Vorschlag: — Freigegeben: 350,00 € Gesendet: 350,00 € 🔔 Erinnern 🚫 Beleg verloren Erinnerung ohne Blockade — neu"
+            },
+            "apres": {
+              "knopf": "🔔 Erinnern",
+              "toast": [],
+              "carte": "M09 Mehmet Yıldız 🛠 VT2609-B02 Mannheim 🧾 BELEG FEHLT SEIT 4 TAGEN 24.09.2026 06:02 Vorschlag: — Freigegeben: 350,00 € Gesendet: 350,00 € 🔔 Erinnern 🚫 Beleg verloren Erinnerung ohne Blockade — neu"
+            },
+            "compteur_lu": false
+          },
+          "grund": "le clic sur « 🔔 Erinnern » (clic true) ne se relit pas : le bouton porte « 🔔 Erinnern » au lieu d'un compteur « N× erinnert »"
+        },
+        "geste:2026-10-02|kraftstoff|4:cartes": {
+          "c7": "M06 Andrei Popescu 🛠 VT2609-B02 Mannheim 29.09.2026 06:00 Vorschlag: 0,00 € Freigegeben: 350,00 € Gesendet: 350,00 € 🧾 Beleg: 350,00 € ✓ geprüft · 01.10.2026 06:00 ↩ Prüfung wieder öffnen 💬 Chat zur Transaktion (0) ▾",
+          "c19": "M01 Jonas Weber 🛠 VT2609-B05 Darmstadt 24.09.2026 06:05 Vorschlag: 0,00 € Freigegeben: 200,00 € Gesendet: 200,00 € 🧾 Beleg: 200,00 € ✓ geprüft · 26.09.2026 06:00 ↩ Prüfung wieder öffnen 💬 Chat zur Transaktion (0) ▾",
+          "c4": "M01 Jonas Weber 🛠 VT2609-B01 Frankfurt 01.10.2026 06:00 Vorschlag: 13,37 € Freigegeben: 300,00 € Gesendet: 300,00 € 🧾 Beleg: 300,00 € ✓ geprüft · 03.10.2026 06:00 ↩ Prüfung wieder öffnen 💬 Chat zur Transaktion (0) ▾",
+          "c23": "M07 Kamil Nowak 🛠 VT2609-B06 Nürnberg 01.10.2026 06:00 Vorschlag: 0,00 € Freigegeben: 250,00 € Gesendet: 250,00 € 🧾 Beleg: 250,00 € ✓ geprüft · 03.10.2026 06:00 ↩ Prüfung wieder öffnen 💬 Chat zur Transaktion (0) ▾",
+          "casVus": {
+            "nr7_ocr_geprueft": true,
+            "nr19_geprueft": true,
+            "nr4_geprueft": true,
+            "nr23_geprueft": true
+          }
+        },
+        "navi_wahl_planung_baustellen_postfach": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 23
+        },
+        "geste:2026-10-02|kraftstoff|4:depot": {
+          "navPost": true,
+          "ouvert": false,
+          "modeOk": true,
+          "note": "VT2609-F4 Tankbeleg direkt (geste libre 02.10)",
+          "datei_eingaben": 2,
+          "toast": [
+            "Import-Fehler: Keine Wochenblätter gefunden"
+          ],
+          "zeile": null
+        },
+        "geste:2026-10-02|kraftstoff|4:wording": {
+          "direkt": null,
+          "anfrage": {
+            "texte": "🗑 Diesen Tankbeleg wirklich entfernen? × M03 Camille Perrin · 300,00 € · VT2609-B01 Frankfurt Der Beleg gehört zu einer Kraftstoff-Anfrage des Mitarbeiters: nur die Zuordnung zu dieser Baustelle wird aufgehoben, der Beleg und seine Datei bleiben bestehen. Der Betrag zählt danach nicht mehr auf diese Baustelle. Abbrechen Ja, Zuordnung aufheben",
+            "boutons": [
+              "×",
+              "Abbrechen",
+              "Ja, Zuordnung aufheben"
+            ]
+          }
+        },
+        "geste:2026-10-02|kraftstoff|4:detache": null,
+        "geste:2026-10-02|kraftstoff|4:papierkorb": {
+          "present": false
+        },
+        "geste:2026-10-02|kraftstoff|4:recover": null,
+        "geste:2026-10-02|kraftstoff|4": {
+          "statut": "BLOCKED",
+          "lu": {
+            "casVus": {
+              "nr7_ocr_geprueft": true,
+              "nr19_geprueft": true,
+              "nr4_geprueft": true,
+              "nr23_geprueft": true
+            },
+            "depot": {
+              "zeile": null,
+              "toast": [
+                "Import-Fehler: Keine Wochenblätter gefunden"
+              ]
+            },
+            "wording": {
+              "direkt": null,
+              "anfrage": {
+                "texte": "🗑 Diesen Tankbeleg wirklich entfernen? × M03 Camille Perrin · 300,00 € · VT2609-B01 Frankfurt Der Beleg gehört zu einer Kraftstoff-Anfrage des Mitarbeiters: nur die Zuordnung zu dieser Baustelle wird aufgehoben, der Beleg und seine Datei bleiben bestehen. Der Betrag zählt danach nicht mehr auf diese Baustelle. Abbrechen Ja, Zuordnung aufheben",
+                "boutons": [
+                  "×",
+                  "Abbrechen",
+                  "Ja, Zuordnung aufheben"
+                ]
+              }
+            },
+            "detache": null,
+            "papierkorb": {
+              "present": false
+            },
+            "recover": null,
+            "mot_compare": false
+          },
+          "grund": "4/4 Belege (OCR nr 7, illisible nr 19, multiples nr 4 et 23) relus geprüft ; dépôt direct au Postfach : false ; détachement : null ; retrouvé au Papierkorb : false ; restauré : null ; les deux libellés comparés : false"
+        },
+        "geste:2026-10-03|kraftstoff|4:nr30": {
+          "carte30": "M09 Mehmet Yıldız ABGELEHNT 06:00 🛠 Schicht: VT2609-B02 Mannheim · Samstag 03.10.26 · 06:00-18:00 ● Bahnhofstraße 1, 68161 Mannheim ◉ Bahnhofstraße 1, 68161 Mannheim ↩ … und zurück 🚗 Auto · MA-VT 2602 · Kombi Mannheim ≈ 0 km VORSCHLAG 0,00 € FREIGEGEBEN — ✕ Ablehnungsgrund: confirmed shift obligatoire → refus ↩ Entscheidung zurücknehmen",
+          "refusOk": true
+        },
+        "geste:2026-10-03|kraftstoff|4:retard": {
+          "jours": [],
+          "en_attente": 1
+        },
+        "geste:2026-10-03|kraftstoff|4": {
+          "statut": "PASS",
+          "lu": {
+            "carte30": "M09 Mehmet Yıldız ABGELEHNT 06:00 🛠 Schicht: VT2609-B02 Mannheim · Samstag 03.10.26 · 06:00-18:00 ● Bahnhofstraße 1, 68161 Mannheim ◉ Bahnhofstraße 1, 68161 Mannheim ↩ … und zurück 🚗 Auto · MA-VT 2602 · Kombi Mannheim ≈ 0 km VORSCHLAG 0,00 € FREIGEGEBEN — ✕ Ablehnungsgrund: confirmed shift obligatoire → refus ↩ Entscheidung zurücknehmen",
+            "refusOk": true,
+            "retards_restants": [],
+            "belege_en_attente": 1,
+            "tous_dans_les_3_jours": true
+          },
+          "grund": "note : le refus nr 30 est déjà PASS au registre par la famille ks-ablehnen (03.10) — il est ici RELU, pas reposé ; aucun Beleg n'accuse plus de 3 jours de retard au 03.10 (1 Beleg(e) encore attendu(s))"
+        },
+        "geste:2026-10-04|kraftstoff|4:onglet": "⛽ Leitstand (Anfragen & Belege)",
+        "geste:2026-10-04|kraftstoff|4:diag": {
+          "total_nom": 3,
+          "sur_bs": 3,
+          "refusees": 1,
+          "carte": "M03 Camille Perrin ABGELEHNT 06:00 🛠 Schicht: VT2609-B01 Frankfurt · Sonntag 04/10/26 · 06:00-18:00 ● Bahnhofstraße 1, 60329 Frankfurt ◉ Bahnhofstraße 1, 60329 Frankfurt ↩ … und zurück 🚐 Bus · F-VT 2601 · Transporter Frankfurt ≈ 0 km VORSCHLAG 0,00 € FREIGEGEBEN — ✕ Ablehnungsgrund: offline sans km → refus ↩ Entscheidung zurücknehmen"
+        },
+        "geste:2026-10-04|kraftstoff|4": {
+          "statut": "PASS",
+          "lu": {
+            "carte31": "M03 Camille Perrin ABGELEHNT 06:00 🛠 Schicht: VT2609-B01 Frankfurt · Sonntag 04/10/26 · 06:00-18:00 ● Bahnhofstraße 1, 60329 Frankfurt ◉ Bahnhofstraße 1, 60329 Frankfurt ↩ … und zurück 🚐 Bus · F-VT 2601 · Transporter Frankfurt ≈ 0 km VORSCHLAG 0,00 € FREIGEGEBEN — ✕ Ablehnungsgrund: offline sans km → refus ↩ Entscheidung zurücknehmen",
+            "diag": {
+              "total_nom": 3,
+              "sur_bs": 3,
+              "refusees": 1,
+              "carte": "M03 Camille Perrin ABGELEHNT 06:00 🛠 Schicht: VT2609-B01 Frankfurt · Sonntag 04/10/26 · 06:00-18:00 ● Bahnhofstraße 1, 60329 Frankfurt ◉ Bahnhofstraße 1, 60329 Frankfurt ↩ … und zurück 🚐 Bus · F-VT 2601 · Transporter Frankfurt ≈ 0 km VORSCHLAG 0,00 € FREIGEGEBEN — ✕ Ablehnungsgrund: offline sans km → refus ↩ Entscheidung zurücknehmen"
+            }
+          },
+          "grund": "note : le refus nr 31 est déjà PASS au registre par la famille ks-ablehnen (04.10) — il est ici RELU, pas reposé"
+        },
+        "schreibungen_am_ende": {
+          "ok": true,
+          "sekunden": 0,
+          "inFlight": 0
+        },
+        "karten_am_ende": 31
+      },
+      "console_erreurs": []
+    }
+  ]
+}

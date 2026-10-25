@@ -1,0 +1,211 @@
+{
+  "joue_le": "2026-10-01T13:46:51.699Z",
+  "rapport": "VT2609-RZ-statistiker-rz-be-statistiker.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-statistiker --filtre rz-be-statistiker",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-be-statistiker",
+      "origine": "VT2609 · bloc BE (BE-PLAN.json, profil statistiker)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|statistiker|statistiker-alle-zuruecksetzen · Kosten-Zuordnung › Alle Zuordnungen zurücksetzen : BLOCKED — « ↩ Alle Zuordnungen zurücksetzen » emporterait les 28 decision(s) que porte la section ✅, dont 27 appartiennent au monde VT2609 (par exemple « Innenreinigung » · 150,00 € · manuell zugeordnet → VT2609-B07 Kaiserslautern ; « Bremsen hinten » · 250,00 € · manuell zugeordnet → VT2609-B07 Kaiserslautern ; « Reparatur nach Panne — Getriebe » · 2200,00 € · manuell zugeordnet → VT2609-B06 Nürnberg) — le geste est GLOBAL, l application n offre aucune variante sur une selection. (a) CE QUE LE RETOUR ECRIRAIT DE NEUF, CHAMP PAR CHAMP : defaire fait `delete zuordnungen[kostenId]` (`zuordnungenZuruecksetzen`), ce qui DETRUIT `zugeordnetVon`, `zugeordnetAm` et `ts` de chaque decision ; refaire passe par `zuordnungSetzen`, qui compose `{ status, baustelle, ts: new Date().toISOString(), ...herkunftFelder(akteur) }` : `zugeordnetVon` deviendrait le compte de cette sonde, `zugeordnetAm` et `ts` le jour de la manche, et chaque position gagnerait deux lignes de Verlauf (`kosten_zuordnung`) plus la ligne de recapitulatif du geste de masse. L objet ne serait pas revenu : sa memoire aurait ete remplacee — et ni la recette (`passtZuEntscheidung` ne lit que le statut et la cible) ni l ecran (la carte ne montre ni auteur ni date) ne pourraient le constater. (b) PRECONDITION POUR QUE LE GESTE SE JOUE : la section ✅ ne porte QUE des decisions posees par CE lot sur ses propres positions marquees (« BE-ST1 Zuordnung », « BE-ST1 Masse ») — alors le geste global n emporte que des objets fabriques ici, et les reposer avec l horodatage du jour ne remplace la memoire de personne. (c) QUI POSERAIT CETTE PRECONDITION : aucun profil de la campagne ne le peut sans detruire ce qu il faut preserver — c est le pupitre (compte `master`) sur un monde ou aucune decision de Zuordnung n a encore ete prise (sortie d usine du staging, ou lot joue avant la campagne). A defaut, c est une decision de conception pour Wilfrid : un « Auswahl zurücksetzen » sur les cases a cocher, comme en ont deja les deux gestes de refus, rendrait cette fonction jouable sans toucher au monde. Aucun geste n a ete pose."
+        },
+        {
+          "ok": false,
+          "phrase": "8 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "FVMdxoLn",
+          "seite": "FVMdxoLn",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "sw_ruhe": {
+          "ok": true,
+          "navigiert": false,
+          "s": 0.2,
+          "stand": {
+            "seite": "FVMdxoLn",
+            "marke": "muxtjr7a39drt",
+            "servi": "FVMdxoLn",
+            "sw": "da",
+            "aktiv": true,
+            "installing": false,
+            "waiting": false,
+            "build": "FVMdxoLn",
+            "kontrolliert": true
+          },
+          "servi": "FVMdxoLn",
+          "wie": "service worker au build de la page (FVMdxoLn)"
+        },
+        "ladewache_geschlossen": {
+          "geschlossen": true,
+          "wo": "anfang",
+          "seit_navigation_ms": 40591,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "bloc-be": {
+          "profil": "statistiker",
+          "gefragt": 1,
+          "bekannt": 29
+        },
+        "navi_wahl_statistik_kosten_zuordnung": {
+          "wo": "data-view",
+          "imGruppe": 4,
+          "imMenu": 17
+        },
+        "geste:BE|statistiker|statistiker-alle-zuruecksetzen": {
+          "statut": "BLOCKED",
+          "lu": {
+            "entschieden": 28,
+            "davonAusDerWelt": 27,
+            "eigenePositionen": 1,
+            "betroffene": [
+              {
+                "titel": "Innenreinigung",
+                "chip": "manuell zugeordnet",
+                "ziel": "VT2609-B07 Kaiserslautern",
+                "betrag": "150,00 €",
+                "datum": "📅 06.10.26"
+              },
+              {
+                "titel": "Bremsen hinten",
+                "chip": "manuell zugeordnet",
+                "ziel": "VT2609-B07 Kaiserslautern",
+                "betrag": "250,00 €",
+                "datum": "📅 05.10.26"
+              },
+              {
+                "titel": "Reparatur nach Panne — Getriebe",
+                "chip": "manuell zugeordnet",
+                "ziel": "VT2609-B06 Nürnberg",
+                "betrag": "2200,00 €",
+                "datum": "📅 02.10.26"
+              },
+              {
+                "titel": "Leasingrate Oktober",
+                "chip": "manuell zugeordnet",
+                "ziel": "VT2609-B03 Karlsruhe",
+                "betrag": "300,00 €",
+                "datum": "📅 01.10.26"
+              },
+              {
+                "titel": "Kfz-Versicherung Q4",
+                "chip": "manuell zugeordnet",
+                "ziel": "VT2609-B03 Karlsruhe",
+                "betrag": "120,00 €",
+                "datum": "📅 01.10.26"
+              }
+            ],
+            "selbstGelegtePositionEntfernt": null,
+            "selbstGelegteGrund": null
+          },
+          "grund": "« ↩ Alle Zuordnungen zurücksetzen » emporterait les 28 decision(s) que porte la section ✅, dont 27 appartiennent au monde VT2609 (par exemple « Innenreinigung » · 150,00 € · manuell zugeordnet → VT2609-B07 Kaiserslautern ; « Bremsen hinten » · 250,00 € · manuell zugeordnet → VT2609-B07 Kaiserslautern ; « Reparatur nach Panne — Getriebe » · 2200,00 € · manuell zugeordnet → VT2609-B06 Nürnberg) — le geste est GLOBAL, l application n offre aucune variante sur une selection. (a) CE QUE LE RETOUR ECRIRAIT DE NEUF, CHAMP PAR CHAMP : defaire fait `delete zuordnungen[kostenId]` (`zuordnungenZuruecksetzen`), ce qui DETRUIT `zugeordnetVon`, `zugeordnetAm` et `ts` de chaque decision ; refaire passe par `zuordnungSetzen`, qui compose `{ status, baustelle, ts: new Date().toISOString(), ...herkunftFelder(akteur) }` : `zugeordnetVon` deviendrait le compte de cette sonde, `zugeordnetAm` et `ts` le jour de la manche, et chaque position gagnerait deux lignes de Verlauf (`kosten_zuordnung`) plus la ligne de recapitulatif du geste de masse. L objet ne serait pas revenu : sa memoire aurait ete remplacee — et ni la recette (`passtZuEntscheidung` ne lit que le statut et la cible) ni l ecran (la carte ne montre ni auteur ni date) ne pourraient le constater. (b) PRECONDITION POUR QUE LE GESTE SE JOUE : la section ✅ ne porte QUE des decisions posees par CE lot sur ses propres positions marquees (« BE-ST1 Zuordnung », « BE-ST1 Masse ») — alors le geste global n emporte que des objets fabriques ici, et les reposer avec l horodatage du jour ne remplace la memoire de personne. (c) QUI POSERAIT CETTE PRECONDITION : aucun profil de la campagne ne le peut sans detruire ce qu il faut preserver — c est le pupitre (compte `master`) sur un monde ou aucune decision de Zuordnung n a encore ete prise (sortie d usine du staging, ou lot joue avant la campagne). A defaut, c est une decision de conception pour Wilfrid : un « Auswahl zurücksetzen » sur les cases a cocher, comme en ont deja les deux gestes de refus, rendrait cette fonction jouable sans toucher au monde. Aucun geste n a ete pose.",
+          "be": [
+            "statistiker-alle-zuruecksetzen"
+          ]
+        }
+      },
+      "console_erreurs": [
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
+      ],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-statistiker",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 4.2,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "maOhneAkte": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-10-01T14:46:54.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-statistiker\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false,
+    "ladewache": null
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

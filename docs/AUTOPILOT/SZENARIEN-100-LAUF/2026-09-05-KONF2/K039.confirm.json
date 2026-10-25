@@ -1,0 +1,13 @@
+{
+  "nr": "K039",
+  "titre": "Quatre bancs neufs (entscheidung-11, entscheidung-07, s45, s46)",
+  "quelle": "KORREKTUREN-REGISTER.json — K039 (territoire kraftstoff & fuhrpark)",
+  "verdikt": "ANNULE",
+  "motif": "kein Bildschirm — la ligne décrit quatre fichiers de bancs (48 tests vitest) et le dit elle-même par construction (aucun mot d'écran, de navigateur ou de serveur). Les COMPORTEMENTS que ces bancs couvrent (décision 11, décision 7, S45, S46) sont mesurés séparément, chacun à l'écran, par K026/K027/K029/K030 (entscheidung-11), K031/K032 (entscheidung-07), K033/K034/K035 (s45) et K036/K037/K038 (s46) ci-dessus.",
+  "akte": [],
+  "rot": [],
+  "sonde": "scripts/v10/schirm/proben/k025-040-konf2-voie2.schirm.mjs",
+  "joue_par": "voie2 (Sonnet, mesureur), 06.09.2026 ~02h45-05h00, port 4195, dist/ servi TEL QUEL (index-CN_pofE6.js, commit d1e284dd, build ~01h50) — AUCUNE recompilation",
+  "gesaet": [],
+  "notes": "Vérifié par lecture directe : la ligne ne nomme aucun écran, bouton, cloche ou fichier exporté qui lui soit propre, distinct des lignes déjà mesurées ci-dessus."
+}

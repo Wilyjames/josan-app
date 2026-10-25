@@ -1,0 +1,92 @@
+{
+ "arbre": "d3e1828ec",
+ "oracle": "nk-r1",
+ "geste": "Ouvrir nk.schirm AVANT que la lecture du registre ait repondu",
+ "gestes": 0,
+ "images_prises": 7,
+ "fenetre_attrapee": false,
+ "premiere_image": {
+  "t": 2416,
+  "schirm": 1,
+  "ungelesen": null,
+  "leer": 1,
+  "filter": [
+   "Offen · 0 · Wirksamkeit offen · 0 · Nicht wirksam · 0 · Geschlossen · 0 · Alle · 0"
+  ]
+ },
+ "derniere_image": {
+  "t": 2792,
+  "schirm": 1,
+  "ungelesen": null,
+  "leer": 1,
+  "filter": [
+   "Offen · 0 · Wirksamkeit offen · 0 · Nicht wirksam · 0 · Geschlossen · 0 · Alle · 0"
+  ]
+ },
+ "images_avec_nicht_gemessen": [],
+ "images": [
+  {
+   "t": 2416,
+   "schirm": 1,
+   "ungelesen": null,
+   "leer": 1,
+   "filter": [
+    "Offen · 0 · Wirksamkeit offen · 0 · Nicht wirksam · 0 · Geschlossen · 0 · Alle · 0"
+   ]
+  },
+  {
+   "t": 2462,
+   "schirm": 1,
+   "ungelesen": null,
+   "leer": 1,
+   "filter": [
+    "Offen · 0 · Wirksamkeit offen · 0 · Nicht wirksam · 0 · Geschlossen · 0 · Alle · 0"
+   ]
+  },
+  {
+   "t": 2548,
+   "schirm": 1,
+   "ungelesen": null,
+   "leer": 1,
+   "filter": [
+    "Offen · 0 · Wirksamkeit offen · 0 · Nicht wirksam · 0 · Geschlossen · 0 · Alle · 0"
+   ]
+  },
+  {
+   "t": 2610,
+   "schirm": 1,
+   "ungelesen": null,
+   "leer": 1,
+   "filter": [
+    "Offen · 0 · Wirksamkeit offen · 0 · Nicht wirksam · 0 · Geschlossen · 0 · Alle · 0"
+   ]
+  },
+  {
+   "t": 2678,
+   "schirm": 1,
+   "ungelesen": null,
+   "leer": 1,
+   "filter": [
+    "Offen · 0 · Wirksamkeit offen · 0 · Nicht wirksam · 0 · Geschlossen · 0 · Alle · 0"
+   ]
+  },
+  {
+   "t": 2736,
+   "schirm": 1,
+   "ungelesen": null,
+   "leer": 1,
+   "filter": [
+    "Offen · 0 · Wirksamkeit offen · 0 · Nicht wirksam · 0 · Geschlossen · 0 · Alle · 0"
+   ]
+  },
+  {
+   "t": 2792,
+   "schirm": 1,
+   "ungelesen": null,
+   "leer": 1,
+   "filter": [
+    "Offen · 0 · Wirksamkeit offen · 0 · Nicht wirksam · 0 · Geschlossen · 0 · Alle · 0"
+   ]
+  }
+ ]
+}

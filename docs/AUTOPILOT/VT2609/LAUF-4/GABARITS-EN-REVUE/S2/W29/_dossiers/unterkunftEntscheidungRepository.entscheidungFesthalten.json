@@ -1,0 +1,198 @@
+{
+ "tor": "unterkunftEntscheidungRepository.entscheidungFesthalten",
+ "herkunft": "src/diagnose/gate-sweep.json#unterkunftEntscheidungRepository.entscheidungFesthalten (src/modules/unterkunft/repository.js:1738)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "daten": 5,
+  "akteur": 5,
+  "basis": 3,
+  "_zweitesOnglet": 1,
+  "fall": 1,
+  "wahl": 1,
+  "eigeneUnterkunft": 1,
+  "angebotName": 1,
+  "quelle": 1,
+  "preisProNacht": 1,
+  "entschiedenVon": 1
+ },
+ "schirmHints": [
+  "unterkunft: unterkunft",
+  "master: verlauf",
+  "unterkunft: glocke",
+  "verwaltung: glocke",
+  "einsatzleiter: glocke",
+  "qm: unterkunft",
+  "gf: unterkunft",
+  "unterkunft: unterkunft › unterkunft-entscheidung",
+  "einsatzleiter: unterkunft › unterkunft-entscheidung",
+  "verwaltung: unterkunft"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-30|unterkunft|passage|unterkunftEntscheidungRepository.entscheidungFesthalten#kontrolle",
+  "akteur": {
+   "profil": "unterkunft",
+   "konto": "p-rolle-unterkunft"
+  },
+  "eingabe": {
+   "daten": {
+    "mitarbeiterId": "m05",
+    "mitarbeiterName": "Lukas Brandt",
+    "baustelle": "VT2609-B07 Kaiserslautern",
+    "von": "2026-12-01",
+    "bis": "2026-12-09",
+    "wahl": "unterkunft",
+    "angebotName": "Pension Fruchthalle Kaiserslautern",
+    "unterkunftId": "",
+    "quelle": "Angebot per Telefon",
+    "kostenEuro": 540,
+    "naechte": 9,
+    "formel": "9 Nächte x 60 €",
+    "entschiedenVon": "Rita Falk",
+    "notiz": ""
+   },
+   "akteur": "Rita Falk",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:unterkunft_entscheidungen"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Rita Falk : une décision de logement tenue (offre choisie, coût, source, date, décideur) dans state:unterkunft_entscheidungen ; rien ne se réserve tout seul (unterkunftEntscheidungRepository.entscheidungFesthalten), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-30|unterkunft|passage|unterkunftEntscheidungRepository.entscheidungFesthalten#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "daten",
+    "akteur",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "unterkunft-entscheidung.fall.festhalten"
+   ]
+  },
+  {
+   "id": "2026-11-30|qm|falscher-akteur|unterkunftEntscheidungRepository.entscheidungFesthalten#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "daten",
+    "akteur",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "unterkunft-entscheidung.fall.festhalten"
+   ]
+  },
+  {
+   "id": "2026-11-30|gf|veraltet|unterkunftEntscheidungRepository.entscheidungFesthalten#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "daten",
+    "akteur",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "unterkunft-entscheidung.fall.festhalten"
+   ]
+  },
+  {
+   "id": "2026-12-03|unterkunft|monat-zu|unterkunftEntscheidungRepository.entscheidungFesthalten#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "daten",
+    "akteur"
+   ],
+   "rezeptAnker": [
+    "unterkunft-entscheidung.fall.festhalten"
+   ]
+  },
+  {
+   "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftEntscheidungRepository.entscheidungFesthalten#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "daten",
+    "akteur",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "unterkunft-entscheidung.fall.festhalten"
+   ]
+  },
+  {
+   "id": "2026-12-11|unterkunft|unterkunft-entscheidung|team-B08#woche3",
+   "profil": "unterkunft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "fall",
+    "wahl",
+    "eigeneUnterkunft",
+    "angebotName",
+    "quelle",
+    "preisProNacht",
+    "entschiedenVon"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-30|unterkunft|funktion|ue-r2#v3",
+   "rezept": {
+    "familie": "u-unterkunft-entscheidung.schirm.mjs",
+    "anker": [
+     "ue-r2"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-30",
+    "unterkunft": "VT2609-U01 Mannheim",
+    "mitarbeiter": "M10",
+    "monat": "2026-11",
+    "text": "VT2609 · Unterkunft-Entscheidung — le logement se décide avec sa formule, sa source, son économie et son urgence, et rien ne se réserve tout seul (update 13) › Rien ne se réserve tout seul : la décision se tient avec sa raison, se reprend avec un motif, et une offre externe ne fabrique pas de maison"
+   }
+  },
+  {
+   "id": "2026-12-01|unterkunft|entscheidung-festhalten|B02#v3",
+   "rezept": {
+    "familie": "u-unterkunft-entscheidung.schirm.mjs",
+    "anker": [
+     "ue-r2"
+    ]
+   },
+   "eingabe": {
+    "baustelle": "VT2609-B02 Mannheim",
+    "unterkunft": "VT2609-U01 Mannheim"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "unterkunft",
+   "funktion": "Unterkunft-Entscheidung — le logement se décide avec sa formule, sa source, son économie et son urgence, et rien ne se réserve tout seul (update 13) › Rien ne se réserve tout seul : la décision se tient avec sa raison, se reprend avec un motif, et une offre externe ne fabrique pas de maison",
+   "input": "Choisir une offre (unterkunft-entscheidung.fall.wahl.<clé>), poser fall.grund, tenir la décision par fall.festhalten ; puis fall.zuruecknehmen ; enfi…",
+   "anker": "ue-r2",
+   "szenario": "U|unterkunft-entscheidung|ue-r2"
+  }
+ ]
+}

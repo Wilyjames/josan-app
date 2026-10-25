@@ -1,0 +1,56 @@
+{
+  "titre": "R08 · n412 · l'ancre du futur de la Wochen-Uebersicht (plan:index) a derape jusqu'en 2078",
+  "contexte": "Reprise de scripts/v10/oeil/r08-test22-mois-a-cheval-probe.mjs (TEST 22, volet 'semaines a cheval sur deux mois'), ecrit par une main anterieure mais jamais execute avec succes : sa version d'origine dependait de fahrer.mjs/ecran() (session du profil MAITRE), morte au moment de ce tick (ecran de connexion rendu au lieu du menu Wochen-Uebersicht). Reecrit sur le patron de r08-test14-classement-probe.mjs (connexion directe par le compte de role master, coffre DPAPI) — outillage seulement, aucune regle de fond.",
+  "mesure_a_l_ecran": {
+    "premiere_execution": {
+      "zukunft_initiale": 12,
+      "textes": null,
+      "clics_extension": 0,
+      "semaine_ciblee": "＋ KW4 30.01-05.02.78",
+      "entete_semaine_creee": "KW 04 · 30.01-05.02.78",
+      "capture": "r08-t22-a-ubersicht-avant.jpeg (avant), r08-t22-c-semaine-creee-ouverte.jpeg (ouverte)"
+    },
+    "seconde_execution": {
+      "zukunft_initiale": 12,
+      "textes": [
+        "＋ KW5 06.02-12.02.78", "＋ KW6 13.02-19.02.78", "＋ KW7 20.02-26.02.78", "＋ KW8 27.02-05.03.78",
+        "＋ KW9 06.03-12.03.78", "＋ KW10 13.03-19.03.78", "＋ KW11 20.03-26.03.78", "＋ KW12 27.03-02.04.78",
+        "＋ KW13 03.04-09.04.78", "＋ KW14 10.04-16.04.78", "＋ KW15 17.04-23.04.78", "＋ KW16 24.04-30.04.78"
+      ],
+      "clics_extension": 0,
+      "semaine_ciblee": "＋ KW8 27.02-05.03.78",
+      "entete_semaine_creee": "KW 08 · 27.02-05.03.78",
+      "capture": "r08-t22-b-ubersicht-etendue.jpeg"
+    },
+    "constat_immediat": "Sans AUCUN clic sur 'weitere Wochen' (+12), les 12 premieres semaines futures proposees par l'ecran portent deja l'annee '78' (2078) — la date reelle d'aujourd'hui est le 29.08.2026. L'ecran ment donc deja au premier regard, pas seulement apres extension."
+  },
+  "lecture_directe_en_base_lecture_seule": {
+    "outil": "scripts/v10/tmp/r08-t22-weeks-tail-lecture.ps1 (jetable, SELECT seuls, aucune colonne de personne)",
+    "cle_reelle": "les semaines ne vivent PAS sous state:wa (qui vaut litteralement '{}' en production et sous sa variante demo) mais sous plan:index (la liste des tags, 307 octets) + une entree plan:week:<tag> par semaine (28 documents mesures) — persistAll() delegue a planungRepository.writeIndex/writeWeek, PLAN-V2 §4.1 palier 2.",
+    "plan_index_integral": [
+      "03.08-09.08.26", "10.08-16.08.26", "17.08-23.08.26", "24.08-30.08.26", "31.08-06.09.26",
+      "28.12-03.01.27", "15.02-21.02.27", "01.03-07.03.27", "08.03-14.03.27",
+      "14.08-20.08.28", "11.08-17.08.36", "10.08-16.08.76", "26.07-01.08.77", "02.08-08.08.77",
+      "26.12-01.01.78", "02.01-08.01.78", "30.01-05.02.78", "27.02-05.03.78"
+    ],
+    "anomalie": "A partir de '08.03-14.03.27' (une semaine reelle et proche, coherente), l'entree SUIVANTE saute a '14.08-20.08.28' (~75 semaines plus loin), puis '11.08-17.08.36' (~8 ans plus loin), puis '10.08-16.08.76' (~40 ans plus loin) — une PROGRESSION QUI S'EMBALLE, pas une suite de creations normales (K-0102 n'a cree QUE '28.12-03.01.27', une seule semaine, coherente). A partir de 2077 la marche redevient reguliere (+1 semaine, +20 semaines, +4 semaines — mes deux creations de ce tick) car chaque nouvelle semaine se cree desormais relativement a cette ancre deja cassee.",
+    "semaines_creees_par_ce_tick": ["30.01-05.02.78", "27.02-05.03.78"],
+    "semaines_anterieures_a_ce_tick_deja_cassees": ["14.08-20.08.28", "11.08-17.08.36", "10.08-16.08.76", "26.07-01.08.77", "02.08-08.08.77", "26.12-01.01.78", "02.01-08.01.78"],
+    "origine_non_etablie": "Aucune entree K- du registre ne documente la creation de '14.08-20.08.28' / '11.08-17.08.36' / '10.08-16.08.76' — ni ce tick ni K-0102 (qui n'a touche que le cas Nouvel An 26.12-01.01.78... 27, coherent). Cause plausible, NON PROUVEE : src/legacy/App.jsx l.4950 calcule les candidats futurs comme `basis + k*7 jours` avec `k` allant jusqu'a `zukunftN+120`, et `zukunftN` grandit de 12 a chaque clic sur 'weitere Wochen' (state React, jamais persiste, remis a 12 a chaque rechargement) — un enchainement de clics sur ce bouton PUIS un clic de creation sur une case tres eloignee, dans UNE MEME session jamais journalisee au registre, expliquerait un bond ponctuel ; mais il faudrait des dizaines de clics 'weitere Wochen' pour atteindre k≈2087 (le bond 2036→2076), ce qui ne correspond a aucun geste manuel plausible ni a aucun script connu de la campagne actuelle."
+  },
+  "mecanisme_du_defaut": {
+    "fichier": "src/legacy/App.jsx",
+    "lignes": "4944-4954 (grid.zukunft) + 864-877 (addWeek)",
+    "regle_ecrite": "les mondays futurs proposes sont calcules apres la DERNIERE semaine EXISTANTE (`basis=letzter||...`), jamais apres la date d'AUJOURD'HUI — commentaire l.4944-4945 : « après la DERNIÈRE semaine existante (ou le lundi courant) ».",
+    "consequence": "Cette regle rend TOUTE semaine deja creee par erreur loin dans le futur IRREVERSIBLE PAR L'ECRAN : une fois qu'une semaine anormale existe, elle devient l'ancre PERMANENTE de toutes les propositions futures pour tout le monde, pour toujours — aucun mecanisme ne revient chercher `today0()` si une semaine plus recente que la vraie 'derniere' existe deja. `addWeek` (l.864-877) ne borne l'annee qu'a [2000,2099] (`JAHR_MIN`/`JAHR_MAX`) — un filet bien trop large pour empecher une semaine a +50 ans d'etre acceptee.",
+    "portee": "Wochen-Uebersicht (grid.zukunft, l.4944), ET le bouton '+ Woche' du Wochenplan lui-meme (PlanEdit, l.2492-2497 et l.3946-3952, meme fonction addWeek) — les deux points d'entree partagent la meme absence de garde-fou contre un bond de plusieurs annees."
+  },
+  "impact_mesure": "A la date reelle du 29.08.2026, TOUTE personne ouvrant Wochen-Uebersicht et cliquant 'Woche anlegen' pour planifier la semaine PROCHAINE (rentree de septembre 2026, cas d'usage quotidien de l'Einsatzleitung) se voit desormais proposer des semaines de fevrier-avril 2078 — la fonctionnalite normale de planification a court terme est cassee pour tout le monde tant que l'ancre n'est pas reparee, et le probleme AGGRAVE tout seul a chaque nouvelle semaine creee (l'ecart avec aujourd'hui ne peut que grandir, jamais se resorber).",
+  "sol_apres_mesure": "Aucun nettoyage tente : il n'existe aucune fonction de suppression d'une semaine entiere dans l'app (seule la cascade Baustelle/Schicht existe, entrees 40/77) — supprimer 'a la main' une ligne plan:week:*/plan:index depuis un tick de MESURE sortirait du mandat (donnee de production, pas un semis P-*). Les deux semaines creees par ce tick (30.01-05.02.78, 27.02-05.03.78) sont VIDES (0 bloc, aucun Mitarbeiter, aucune Baustelle reelle) — memes garanties que le geste du 22.08 (K-0102) sur la semaine Nouvel An, deliberement laissees en l'etat par coherence avec ce precedent (« un clic cree la semaine », comportement PREVU par l'entree 62, meme si l'ancre sur laquelle il s'appuie est cassee).",
+  "reste_a_faire_tick_de_jugement": [
+    "Etablir la cause exacte du bond 2028->2036->2076 (log applicatif absent ici ; a defaut, accepter le mecanisme d'App.jsx l.4944-4954/864-877 comme cause SUFFISANTE meme sans rejouer le geste qui l'a declenche : l'absence totale de garde-fou est deja prouvee par le code, independamment de qui a clique quoi).",
+    "Corriger la regle : le futur propose par Wochen-Uebersicht devrait se calculer depuis MAX(dernier lundi existant PLAUSIBLE, aujourd'hui) plutot que depuis le dernier lundi existant sans condition — ou, plus simple et plus sur, borner strictement `addWeek` a une fenetre raisonnable autour d'aujourd'hui (ex. -2 ans / +5 ans) au lieu de [2000,2099].",
+    "Decider du sort des semaines deja fautives dans plan:index/plan:week:* (2028/2036/2076/2077/2078, 9 entrees dont 2 ajoutees par ce tick) — les laisser consultables (rien ne s'efface, Wortlaut archivage) mais les EXCLURE du calcul de `basis`, ou les migrer/marquer.",
+    "Rejouer scripts/v10/oeil/r08-test22-mois-a-cheval-probe.mjs apres correctif : la premiere semaine future proposee doit redevenir proche d'aujourd'hui (septembre 2026), pas 2078."
+  ]
+}

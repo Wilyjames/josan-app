@@ -1,0 +1,75 @@
+{
+  "joue_le": "2026-09-11T01:54:45.584Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-verif-stat-modes",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-statistiker",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-01T09:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-verif-stat-modes",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "session ok"
+        },
+        {
+          "ok": true,
+          "phrase": "kostenmodell atteint"
+        }
+      ],
+      "mesures": {
+        "a9_diag_profil_bascule_absente": true,
+        "navi_wahl_statistik_kostenmodell": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 16
+        },
+        "verteilung_options": [
+          {
+            "value": "",
+            "text": "— Pauschal / global —"
+          },
+          {
+            "value": "VT2609-B01 Frankfurt",
+            "text": "VT2609-B01 Frankfurt"
+          },
+          {
+            "value": "VT2609-B02 Mannheim",
+            "text": "VT2609-B02 Mannheim"
+          },
+          {
+            "value": "VT2609-B03 Karlsruhe",
+            "text": "VT2609-B03 Karlsruhe"
+          },
+          {
+            "value": "VT2609-B04 Saarbrücken",
+            "text": "VT2609-B04 Saarbrücken"
+          },
+          {
+            "value": "VT2609-B05 Darmstadt",
+            "text": "VT2609-B05 Darmstadt"
+          },
+          {
+            "value": "VT2609-B06 Nürnberg",
+            "text": "VT2609-B06 Nürnberg"
+          },
+          {
+            "value": "VT2609-B07 Kaiserslautern",
+            "text": "VT2609-B07 Kaiserslautern"
+          }
+        ]
+      },
+      "console_erreurs": []
+    }
+  ]
+}

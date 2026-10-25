@@ -1,0 +1,42 @@
+{
+ "am": "2026-08-28T13:09:13.376Z",
+ "phase": "vorher",
+ "purge": false,
+ "fehler": null,
+ "zustandVorher": {
+  "version": 224,
+  "fahrzeuge": 47,
+  "dokumente": 4,
+  "protokolle": 4,
+  "testFahrzeuge": [
+   {
+    "id": "b03c14c3-0f4b-4173-8b91-e217a8a22e2e",
+    "kennzeichen": "P-R12-FLOTTE"
+   },
+   {
+    "id": "c4bc5434-c839-4c95-a98f-b26ebaa0e245",
+    "kennzeichen": "P-R12-PROTOKOLL"
+   }
+  ],
+  "dokumenteVerwaist": [
+   {
+    "id": "409d8024-4f3f-44ad-8804-89d0636eb884",
+    "fahrzeugId": "9b25cc23-8a58-470d-96d6-f7a756435819",
+    "art": "uebergabeprotokoll",
+    "titel": "r12-orphelin.pdf",
+    "dateiName": "r12-orphelin.pdf",
+    "ts": "2026-08-28T08:42:10.503Z"
+   }
+  ],
+  "protokolleVerwaist": []
+ },
+ "bildschirm": {
+  "titre": "WAS DER FUHRPARK UNNÖTIG KOSTET (2)",
+  "testKartenSichtbar": [
+   "🚗 P-R12-FLOTTE",
+   "🚗 P-R12-PROTOKOLL"
+  ]
+ },
+ "verdict": "ETAT AVANT ECRIT — 1 document(s) orphelin(s) et 0 protokoll(e) orphelin(s) en production, sur 47 vehicules.",
+ "erreursConsole": []
+}

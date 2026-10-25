@@ -1,0 +1,235 @@
+{
+ "tor": "chatRepository.senden",
+ "herkunft": "src/diagnose/gate-sweep.json#chatRepository.senden (src/modules/chat/repository.js:705)",
+ "gestenSansRecette": 8,
+ "eingabeKeysFrequence": {
+  "konvId": 6,
+  "msg": 5,
+  "optionen": 5,
+  "basis": 4,
+  "_zweitesOnglet": 1,
+  "faden": 2,
+  "text": 2
+ },
+ "schirmHints": [
+  "mitarbeiter: ma:chat",
+  "master: verlauf",
+  "gf: glocke",
+  "einsatzleiter: glocke",
+  "master: glocke",
+  "material: glocke",
+  "teamleiter: glocke",
+  "lohn: ma:chat",
+  "teamleiter: msgs",
+  "lohn: lohn"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|mitarbeiter|passage|chatRepository.senden#kontrolle",
+  "akteur": {
+   "profil": "mitarbeiter",
+   "konto": "p-vt2609-m07"
+  },
+  "eingabe": {
+   "konvId": "b_23-11-29-11-26_b7",
+   "msg": {
+    "vonId": "m07",
+    "vonName": "Kamil Nowak",
+    "text": "Treffpunkt Nürnberg 06:30 am Haupteingang",
+    "baustelle": "VT2609-B06 Nürnberg",
+    "sendeSchluessel": "lauf4-k4-m07-01"
+   },
+   "optionen": {
+    "nurLesen": false
+   },
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.chat:konv:*"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "mitarbeiter : un message dans le fil de chantier (chat:konv:<konvId>) et l'entrée du fil dans state:chatindex ; le bureau est prévenu par cinq cloches (même porte pour le fil d'Abteilung, qui sonne alors chez l'Abteilung) (chatRepository.senden), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|mitarbeiter|passage|chatRepository.senden#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "konvId",
+    "msg",
+    "optionen",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|mitarbeiter|falscher-akteur|chatRepository.senden#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "konvId",
+    "msg",
+    "optionen",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|mitarbeiter|veraltet|chatRepository.senden#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "konvId",
+    "msg",
+    "optionen",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-01|k10-mitarbeiter-refus-chat-chatrepository-senden#deckung",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "mitarbeiter-chat-schicht"
+   ]
+  },
+  {
+   "id": "2026-12-04|mitarbeiter|ohne-m2|chatRepository.senden#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "konvId",
+    "msg",
+    "optionen"
+   ]
+  },
+  {
+   "id": "2026-12-05|lohn|recht-entzogen|chatRepository.senden#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "konvId",
+    "msg",
+    "optionen",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-10|lohn|chat-antwort|M06#woche3",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "faden",
+    "konvId",
+    "text"
+   ]
+  },
+  {
+   "id": "2026-12-15|lohn|antwort|M03#woche3",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "faden",
+    "text"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-26|mitarbeiter|chat-gruppe|M07-B06#v3",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-chat-schicht"
+    ]
+   },
+   "eingabe": {
+    "konversation": "Schicht B06 2026-11-26 06:00-18:00",
+    "text": "VT2609 · M07 an das Team B06"
+   }
+  },
+  {
+   "id": "2026-11-26|mitarbeiter|chat-antwort|M07-B06#v3",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-chat-schicht"
+    ]
+   },
+   "eingabe": {
+    "konversation": "Schicht B06 2026-11-26 06:00-18:00",
+    "text": "VT2609 · M14 antwortet"
+   }
+  },
+  {
+   "id": "2026-11-26|mitarbeiter|chat-privat|M07-B06#v3",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-chat-schicht"
+    ]
+   },
+   "eingabe": {
+    "konversation": "M07 ↔ M14",
+    "text": "VT2609 · privat M07 → M14",
+    "datei": "VT2609-Anhang.pdf"
+   }
+  },
+  {
+   "id": "2026-11-27|mitarbeiter|chat-gruppe|M07-B06#v3",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-chat-schicht"
+    ]
+   },
+   "eingabe": {
+    "konversation": "Schicht B06 2026-11-27 13:00-19:00",
+    "text": "VT2609 · M07 an das Team B06"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "mitarbeiter",
+   "funktion": "Chat › Team-Chat par Schicht (groupe et privé)",
+   "input": "Carte de la Baustelle → oeffneGruppe() résout la conversation par chatRepository.schichtKonvId(s) (l.102-108). Écriture d'un message : textarea → ➤ →…",
+   "anker": "mitarbeiter-chat-schicht",
+   "szenario": "BE|mitarbeiter|mitarbeiter-chat-schicht"
+  },
+  {
+   "profil": "mitarbeiter",
+   "funktion": "Chat › Disposition-Chat (par thème)",
+   "input": "Sélecteur de thème + textarea → ➤ → sendDispo() (l.12888-12891) écrit dans state:msgs , from:\"ma\" , rm:true .",
+   "anker": "mitarbeiter-chat-dispo",
+   "szenario": "BE|mitarbeiter|mitarbeiter-chat-dispo"
+  },
+  {
+   "profil": "einsatzleiter",
+   "funktion": "Mitteilungen — écrire à un Mitarbeiter / diffuser à tous",
+   "input": "Message à un homme sélectionné → send() écrit dans msgs , sonne via mitteilungNotif ( App.jsx:7487-7492 ). « 📢 An ALLE » (visible seulement si elle l…",
+   "anker": "einsatzleiter-msgs-envoyer",
+   "szenario": "BE|einsatzleiter|einsatzleiter-msgs-envoyer"
+  },
+  {
+   "profil": "unterkunft",
+   "funktion": "Mitteilungen › fils « Allgemein » et « Problem »",
+   "input": "Écran Mitteilungen, sélection du fil, saisie, envoi — mécanique commune à tous les profils.",
+   "anker": "unterkunft-msgs",
+   "szenario": "BE|unterkunft|unterkunft-msgs"
+  }
+ ]
+}

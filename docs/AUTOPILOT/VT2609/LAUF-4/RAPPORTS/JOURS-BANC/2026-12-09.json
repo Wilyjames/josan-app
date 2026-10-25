@@ -1,0 +1,647 @@
+{
+  "tag": "2026-12-09",
+  "kopf": null,
+  "gemessenAm": "2026-12-09T22:59:00.000Z",
+  "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-08.json",
+  "banc": {
+    "gesamt": 235,
+    "spielbar": 220,
+    "ausgeschlossen": 15,
+    "ordnung": 0
+  },
+  "schirm": {
+    "spielbar": 215,
+    "ausgeschlossen": 2,
+    "fehlerhaft": 18,
+    "ursachen": {
+      "basis fautif": 16,
+      "valeur de gabarit absente du geste": 2
+    }
+  },
+  "gespielt": 220,
+  "summe": {
+    "FAIL": 69,
+    "PASS": 139,
+    "NICHT_SPIELBAR": 3,
+    "MONDE": 9
+  },
+  "dauer": {
+    "aufbau_ms": 444,
+    "gesten_ms": 108300,
+    "gesamt_ms": 108744
+  },
+  "klassen": {
+    "FAIL": 69,
+    "NICHT_SPIELBAR": 3,
+    "MONDE": 9
+  },
+  "ecarts": [
+    {
+      "id": "2026-12-09|einsatzleiter|schicht-planen|M01#v3",
+      "tor": "planungRepository.writeWeekZusammengefuehrt",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
+    },
+    {
+      "id": "2026-12-09|einsatzleiter|schicht-planen|M02#v3",
+      "tor": "planungRepository.writeWeekZusammengefuehrt",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
+    },
+    {
+      "id": "2026-12-09|einsatzleiter|schicht-planen|M03#v3",
+      "tor": "planungRepository.writeWeekZusammengefuehrt",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
+    },
+    {
+      "id": "2026-12-09|einsatzleiter|schicht-planen|M04#v3",
+      "tor": "planungRepository.writeWeekZusammengefuehrt",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
+    },
+    {
+      "id": "2026-12-09|einsatzleiter|schicht-planen|M05#v3",
+      "tor": "planungRepository.writeWeekZusammengefuehrt",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
+    },
+    {
+      "id": "2026-12-09|einsatzleiter|schicht-planen|M06#v3",
+      "tor": "planungRepository.writeWeekZusammengefuehrt",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
+    },
+    {
+      "id": "2026-12-09|einsatzleiter|schicht-planen|M07#v3",
+      "tor": "planungRepository.writeWeekZusammengefuehrt",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
+    },
+    {
+      "id": "2026-12-09|einsatzleiter|schicht-planen|M08#v3",
+      "tor": "planungRepository.writeWeekZusammengefuehrt",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
+    },
+    {
+      "id": "2026-12-09|einsatzleiter|schicht-planen|M09#v3",
+      "tor": "planungRepository.writeWeekZusammengefuehrt",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
+    },
+    {
+      "id": "2026-12-09|einsatzleiter|schicht-planen|M10#v3",
+      "tor": "planungRepository.writeWeekZusammengefuehrt",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
+    },
+    {
+      "id": "2026-12-09|einsatzleiter|schicht-planen|M11#v3",
+      "tor": "planungRepository.writeWeekZusammengefuehrt",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
+    },
+    {
+      "id": "2026-12-09|einsatzleiter|schicht-planen|M12#v3",
+      "tor": "planungRepository.writeWeekZusammengefuehrt",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
+    },
+    {
+      "id": "2026-12-09|einsatzleiter|schicht-planen|M13#v3",
+      "tor": "planungRepository.writeWeekZusammengefuehrt",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
+    },
+    {
+      "id": "2026-12-09|mitarbeiter|schicht-bestaetigen|M01#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
+    },
+    {
+      "id": "2026-12-09|einsatzleiter|schicht-planen|M14#v3",
+      "tor": "planungRepository.writeWeekZusammengefuehrt",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : AUDIT (aucune entrée au journal)"
+    },
+    {
+      "id": "2026-12-09|mitarbeiter|schicht-bestaetigen|M02#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
+    },
+    {
+      "id": "2026-12-09|mitarbeiter|schicht-bestaetigen|M03#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
+    },
+    {
+      "id": "2026-12-09|mitarbeiter|schicht-bestaetigen|M04#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
+    },
+    {
+      "id": "2026-12-09|mitarbeiter|schicht-bestaetigen|M05#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
+    },
+    {
+      "id": "2026-12-09|mitarbeiter|schicht-bestaetigen|M06#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
+    },
+    {
+      "id": "2026-12-09|mitarbeiter|schicht-bestaetigen|M07#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
+    },
+    {
+      "id": "2026-12-09|mitarbeiter|schicht-bestaetigen|M08#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
+    },
+    {
+      "id": "2026-12-09|mitarbeiter|schicht-bestaetigen|M09#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
+    },
+    {
+      "id": "2026-12-09|mitarbeiter|schicht-bestaetigen|M10#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
+    },
+    {
+      "id": "2026-12-09|mitarbeiter|schicht-bestaetigen|M11#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
+    },
+    {
+      "id": "2026-12-09|mitarbeiter|schicht-bestaetigen|M12#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
+    },
+    {
+      "id": "2026-12-09|mitarbeiter|schicht-bestaetigen|M13#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
+    },
+    {
+      "id": "2026-12-09|mitarbeiter|schicht-bestaetigen|M14#v3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "relecture en échec : plan (balisage : ancre « wochenplan.besetzung » absente de SchichtBestaetigung)"
+    },
+    {
+      "id": "2026-12-09|mitarbeiter|fg-antworten|M03#v3",
+      "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
+      "id": "2026-12-09|mitarbeiter|fg-antworten|M09#v3",
+      "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
+      "id": "2026-12-09|mitarbeiter|fg-antworten|M11#v3",
+      "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
+      "id": "2026-12-09|mitarbeiter|fg-antworten|M01#v3",
+      "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
+      "id": "2026-12-09|mitarbeiter|fg-antworten|M14#v3",
+      "tor": "fahrgemeinschaftenRepository.empfangBestaetigen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : NOTIFICATION (aucun avis n'est parti)"
+    },
+    {
+      "id": "2026-12-09|mitarbeiter|fg-antworten|M07#v3",
+      "tor": "fahrgemeinschaftenRepository.mitfahrtAbsagen",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "Covoiturage : le geste ne nomme aucun identifiant de Fahrgemeinschaft"
+    },
+    {
+      "id": "2026-12-09|k10-fahrgemeinschaft-refus-projekte#deckung",
+      "tor": "aktenRepository.setzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (ohne Rolle) », obtenu « Keine Berechtigung: das AKTE-Register schreibt nur, wer projekte schreiben darf (fahrgemeinschaft) »"
+    },
+    {
+      "id": "2026-12-09|lohn|vorschuss-abziehen|M01#v3",
+      "tor": "sonstigeAntraegeRepository.vorschussAbziehen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Antrag nicht gefunden"
+    },
+    {
+      "id": "2026-12-09|lohn|vorschuss-abziehen|M04#v3",
+      "tor": "sonstigeAntraegeRepository.vorschussAbziehen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Antrag nicht gefunden"
+    },
+    {
+      "id": "2026-12-09|lohn|vorschuss-abziehen|M07#v3",
+      "tor": "sonstigeAntraegeRepository.vorschussAbziehen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Antrag nicht gefunden"
+    },
+    {
+      "id": "2026-12-09|lohn|vorschuss-abziehen|M12#v3",
+      "tor": "sonstigeAntraegeRepository.vorschussAbziehen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Antrag nicht gefunden"
+    },
+    {
+      "id": "2026-12-09|lohn|vorschuss-abziehen|M14#v3",
+      "tor": "sonstigeAntraegeRepository.vorschussAbziehen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Antrag nicht gefunden"
+    },
+    {
+      "id": "2026-12-09|lnb|ln-postfach-lesen|B07-november#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "2 ligne(s) au registre des Leistungsnachweise, aucune ne porte « B07 novembre » (états vus : offen) ; 0 ligne(s) au boîte de l'Abteilung, aucune ne porte « B07 »"
+    },
+    {
+      "id": "2026-12-09|k10-mitarbeiter-refus-antr-sonstigeantraegerepository-tauschkollege#deckung",
+      "tor": "sonstigeAntraegeRepository.tauschKollegeAntwort",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Nur der angefragte Kollege kann zusagen oder ablehnen (src/modules/antraege/repository.js:415) ; Diese Anfrage wartet nicht mehr auf dich (:416) : répondre pour un autre homme est refusé », obtenu « Antrag nicht gefunden »"
+    },
+    {
+      "id": "2026-12-09|lnb|ln-neu-zuordnen-refus|B07-november#stoerung",
+      "tor": "lnManagementRepository.neuZuordnen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+    },
+    {
+      "id": "2026-12-09|lnb|ln-entkoppeln-refus|B07-november#stoerung",
+      "tor": "lnManagementRepository.entkoppeln",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Der Monat 2026-11 ist geschlossen. Monat wieder öffnen », obtenu « LN nicht gefunden »"
+    },
+    {
+      "id": "2026-12-09|lohn|abschluss-lesen|2026-11#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 2026-11 geschlossen » ; 14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « 2026-11 »"
+    },
+    {
+      "id": "2026-12-09|statistiker|erloes-lesen|B07-B01#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "1 ligne(s) au pilotage du Statistiker, aucune ne porte « novembre inchangé » (états vus : summe)"
+    },
+    {
+      "id": "2026-12-09|lohn|t11-6-dokumentation-chronique|2026-11#v3",
+      "tor": "dokumentationRepository.erstellen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Unbekannte Abteilung"
+    },
+    {
+      "id": "2026-12-09|master|nachweis-paket-lesen|B07#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "0 ligne(s) au centre des documents, aucune ne porte « B07 vollständig »"
+    },
+    {
+      "id": "2026-12-09|lohn|lohnmonat-lesen|B07-november#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "14 ligne(s) au Lohn-Monat 2026-12, aucune ne porte « B07 novembre »"
+    },
+    {
+      "id": "2026-12-09|einsatzleiter|postfach-lesen|B07#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "0 ligne(s) au boîte de l'Abteilung, aucune ne porte « B07 »"
+    },
+    {
+      "id": "2026-12-09|k10-fahrgemeinschaft-refus-dateien#deckung",
+      "tor": "dateienRepository.baustelleArchivieren",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+    },
+    {
+      "id": "2026-12-09|mitarbeiter|material-rueckgabe|M11-werkzeugkoffer#v3",
+      "tor": "materialRepository.rueckgabeEinreichen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Rückgabemenge ist höher als die noch zugeordnete Menge"
+    },
+    {
+      "id": "2026-12-09|mitarbeiter|material-rueckgabe|M02-absperrmaterial#v3",
+      "tor": "materialRepository.rueckgabeEinreichen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Rückgabemenge ist höher als die noch zugeordnete Menge"
+    },
+    {
+      "id": "2026-12-09|mitarbeiter|material-rueckgabe|M04-signalmittel#v3",
+      "tor": "materialRepository.rueckgabeEinreichen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Rückgabemenge ist höher als die noch zugeordnete Menge"
+    },
+    {
+      "id": "2026-12-09|material|rueckgabe-annehmen|M11-werkzeugkoffer#v3",
+      "tor": "materialRepository.rueckgabeEntscheiden",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Rückgabe de « VT2609 Werkzeugkoffer » de Sarah Collins au registre (0 en tout)"
+    },
+    {
+      "id": "2026-12-09|material|rueckgabe-annehmen|M02-absperrmaterial#v3",
+      "tor": "materialRepository.rueckgabeEntscheiden",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Rückgabe de « VT2609 Absperrmaterial » de Emre Kaya au registre (0 en tout)"
+    },
+    {
+      "id": "2026-12-09|material|rueckgabe-annehmen|M04-signalmittel#v3",
+      "tor": "materialRepository.rueckgabeEntscheiden",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Rückgabe de « VT2609 Signalmittel » de Oliver Grant au registre (0 en tout)"
+    },
+    {
+      "id": "2026-12-09|qm|passage|auditMappeRepository.anlegen#kontrolle",
+      "tor": "auditMappeRepository.anlegen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "relecture en échec : glocke (11 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+    },
+    {
+      "id": "2026-12-09|qm|ohne-g0|auditMappeRepository.befundSetzen#kontrolle",
+      "tor": "auditMappeRepository.befundSetzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Baustelle gehört nicht zum Umfang der Mappe. · ausser_umfang"
+    },
+    {
+      "id": "2026-12-09|qm|passage|auditMappeRepository.befundSetzen#kontrolle",
+      "tor": "auditMappeRepository.befundSetzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Baustelle gehört nicht zum Umfang der Mappe. · ausser_umfang"
+    },
+    {
+      "id": "2026-12-09|gf|veraltet|auditMappeRepository.befundSetzen#kontrolle",
+      "tor": "auditMappeRepository.befundSetzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « veraltet », obtenu « Diese Baustelle gehört nicht zum Umfang der Mappe. · ausser_umfang »"
+    },
+    {
+      "id": "2026-12-09|qm|passage|auditMappeRepository.gleisSetzen#kontrolle",
+      "tor": "auditMappeRepository.gleisSetzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Baustelle gehört nicht zum Umfang der Mappe. · ausser_umfang"
+    },
+    {
+      "id": "2026-12-09|gf|veraltet|auditMappeRepository.gleisSetzen#kontrolle",
+      "tor": "auditMappeRepository.gleisSetzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « veraltet », obtenu « Diese Baustelle gehört nicht zum Umfang der Mappe. · ausser_umfang »"
+    },
+    {
+      "id": "2026-12-09|qm|passage|auditMappeRepository.umfangSetzen#kontrolle",
+      "tor": "auditMappeRepository.umfangSetzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : state:auditmappen[0].versionen : [{\"am\":\"<zeit>\",\"geste\":\"angelegt\",\"von\":\"VT2609 qm · p-rolle-qm\"},{\"am\":\"<zeit> → [{\"am\":\"<zeit>\",\"geste\":\"angelegt\",\"von\":\"VT2609 qm · p-rolle-qm\"},{\"am\":\"<zeit>) ; IDEMPOTENCE (le geste rejoué change le monde : state:auditmappen[0].versionen : [{\"am\":\"<zeit>\",\"geste\":\"angelegt\",\"von\":\"VT2609 qm · p-rolle-qm\"},{\"am\":\"<zeit> → [{\"am\":\"<zeit>\",\"geste\":\"angelegt\",\"von\":\"VT2609 qm · p-rolle-qm\"},{\"am\":\"<zeit>)"
+    },
+    {
+      "id": "2026-12-09|gf|veraltet|auditMappeRepository.umfangSetzen#kontrolle",
+      "tor": "auditMappeRepository.umfangSetzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+    },
+    {
+      "id": "2026-12-09|master|rechte-entzug|audit_mappe|qm#kontrolle",
+      "tor": "rechte.schreibrechtSetzen",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
+    },
+    {
+      "id": "2026-12-09|qm|recht-entzogen|auditMappeRepository.anlegen#kontrolle",
+      "tor": "auditMappeRepository.anlegen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben », obtenu « Eine Audit-Mappe mit diesem Titel gibt es schon. · schon_angelegt »"
+    },
+    {
+      "id": "2026-12-09|qm|recht-entzogen|auditMappeRepository.befundSetzen#kontrolle",
+      "tor": "auditMappeRepository.befundSetzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+    },
+    {
+      "id": "2026-12-09|qm|recht-entzogen|auditMappeRepository.gleisSetzen#kontrolle",
+      "tor": "auditMappeRepository.gleisSetzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+    },
+    {
+      "id": "2026-12-09|qm|recht-entzogen|auditMappeRepository.umfangSetzen#kontrolle",
+      "tor": "auditMappeRepository.umfangSetzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+    },
+    {
+      "id": "2026-12-09|qm|recht-entzogen|auditMappeRepository.wiederherstellen#kontrolle",
+      "tor": "auditMappeRepository.wiederherstellen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben », obtenu « Diese Audit-Mappe ist nicht zurückgezogen. · nicht_zurueckgezogen »"
+    },
+    {
+      "id": "2026-12-09|qm|recht-entzogen|auditMappeRepository.zurueckziehen#kontrolle",
+      "tor": "auditMappeRepository.zurueckziehen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+    },
+    {
+      "id": "2026-12-09|master|rechte-rueckgabe|audit_mappe|qm#kontrolle",
+      "tor": "rechte.schreibrechtSetzen",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "« rechte.schreibrechtSetzen » est définie dans un composant de l'app (src/modules/kraftstoff/components/LeitstandAnfragen.jsx), pas dans le magasin : ce geste se joue à l'écran"
+    },
+    {
+      "id": "2026-12-09|qm|ohne-m2|auditMappeRepository.befundSetzen#kontrolle",
+      "tor": "auditMappeRepository.befundSetzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Audit-Mappe ist zurückgezogen. Erst wiederherstellen, dann bearbeiten. · zurueckgezogen"
+    },
+    {
+      "id": "2026-12-09|qm|ohne-m2|auditMappeRepository.gleisSetzen#kontrolle",
+      "tor": "auditMappeRepository.gleisSetzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Audit-Mappe ist zurückgezogen. Erst wiederherstellen, dann bearbeiten. · zurueckgezogen"
+    },
+    {
+      "id": "2026-12-09|qm|ohne-m2|auditMappeRepository.umfangSetzen#kontrolle",
+      "tor": "auditMappeRepository.umfangSetzen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Audit-Mappe ist zurückgezogen. Erst wiederherstellen, dann bearbeiten. · zurueckgezogen"
+    },
+    {
+      "id": "2026-12-09|qm|ohne-m2|auditMappeRepository.zurueckziehen#kontrolle",
+      "tor": "auditMappeRepository.zurueckziehen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Diese Audit-Mappe ist schon zurückgezogen. · schon_zurueckgezogen"
+    },
+    {
+      "id": "2026-12-09|qm|passage|auditMappeRepository.zurueckziehen#kontrolle",
+      "tor": "auditMappeRepository.zurueckziehen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "relecture en échec : glocke (11 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+    },
+    {
+      "id": "2026-12-09|gf|veraltet|auditMappeRepository.zurueckziehen#kontrolle",
+      "tor": "auditMappeRepository.zurueckziehen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « veraltet », obtenu « Diese Audit-Mappe ist schon zurückgezogen. · schon_zurueckgezogen »"
+    },
+    {
+      "id": "2026-12-09|qm|passage|auditMappeRepository.wiederherstellen#kontrolle",
+      "tor": "auditMappeRepository.wiederherstellen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "relecture en échec : glocke (11 ligne(s) au cloche, aucune ne porte « aucun avis de ce geste » (états vus : gelesen, ungelesen))"
+    },
+    {
+      "id": "2026-12-09|gf|veraltet|auditMappeRepository.wiederherstellen#kontrolle",
+      "tor": "auditMappeRepository.wiederherstellen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « veraltet », obtenu « Diese Audit-Mappe ist nicht zurückgezogen. · nicht_zurueckgezogen »"
+    }
+  ],
+  "injouables": {
+    "ausgeschlossen": 15,
+    "beispiele": [
+      {
+        "id": "2026-12-09|verwaltung|comptes-inviter|M09#v3",
+        "tor": null,
+        "motif": "la fonction serveur admin-accounts n'est pas en ligne au banc (MEM) : clause 409"
+      },
+      {
+        "id": "2026-12-09|einsatzleiter|erfahrung-375|einsatzleiter#v3",
+        "tor": null,
+        "motif": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+      },
+      {
+        "id": "2026-12-09|mitarbeiter|erfahrung-375|mitarbeiter#v3",
+        "tor": null,
+        "motif": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+      },
+      {
+        "id": "2026-12-09|fuhrpark|erfahrung-375|fuhrpark#v3",
+        "tor": null,
+        "motif": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+      },
+      {
+        "id": "2026-12-09|statistiker|erfahrung-375|statistiker#v3",
+        "tor": null,
+        "motif": "mise en page (375 px, mode sombre, cran 140 %) : le banc n'est pas un navigateur, il rend le balisage sans le mesurer"
+      }
+    ]
+  },
+  "vergleich": {
+    "PASS": 0,
+    "A": 49,
+    "B": 0,
+    "C": 0,
+    "K": 20,
+    "I": 0,
+    "M": 9,
+    "OFFEN": 157
+  }
+}

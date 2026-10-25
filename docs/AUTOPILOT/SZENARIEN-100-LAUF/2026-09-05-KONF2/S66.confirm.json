@@ -1,0 +1,26 @@
+{
+  "nr": "S66",
+  "voie": 3,
+  "verdikt": "VERT",
+  "motif": "CONFIRMATION A L'ECRAN (KONF2, voie3) des DEUX lignes repariert[] de 66.fix.json (correcteur Opus, 05.09), et UNIQUEMENT elles. La ligne #1 est une correction d'INSTRUMENT (wo = scripts/v10/schirm/proben/s66-registerimport-voie4.schirm.mjs) : jouee TELLE QU'ELLE EST AU DEPOT, sans y toucher, comme prescrit pour une correction de sonde. La ligne #0 est une correction d'APP (RechnungAbgleich.jsx + LnManagementView.jsx — le bouton « → <semaine> » du panneau « n Vorschlaege warten in ANDEREN Wochen »). Rejeu integral de la sonde ce jour : 28/31 assertions vertes, plus 1 erreur console 401 sur admin-accounts (etrangere, deja connue — decision 28 de Wilfrid). Les 3 rouges (2 cartes Vorschlag introuvables + la console) sont TOUS hors des deux lignes repariert — voir detail dans les deux akte ci-dessous, aucun n'est repris en rot[] parce qu'aucun ne contredit ce que #0/#1 promettent.",
+  "akte": [
+    {
+      "akt": "Role LN-Management, PLANUNG > Leistungsnachweise > onglet Rechnungen ; recherche du panneau « n Vorschlaege warten in ANDEREN Wochen » (RechnungAbgleich.jsx) et de son bouton « → <semaine> » ; clic ; lecture de la semaine active resultante.",
+      "bildschirm": "Leistungsnachweise, onglet Rechnungen (RechnungAbgleich.jsx)",
+      "knopf": "button.linkbtn dans le panneau .warn-gross « ANDEREN Wochen »",
+      "gelesen": "CE JOUR, MEME BUILD (dist compile 01:50, commit d1e284dd) : le passage precedent (voie1, meme sonde, rapport archive dans 66.json) a REELLEMENT clique un <button> portant le texte « → <semaine> » et confirme l'atterrissage sur la semaine du Vorschlag (KW36). MA PROPRE REPASSE, ce jour : le panneau « ANDEREN Wochen » de RechnungAbgleich N'EST PLUS PRESENT a l'ecran — P-4101 (accepte) ET P-4103 (refuse puis repose en Leistungszeitraum, periode 14.09.26–27.09.26 visible dans le champ Rechnung-Nr du mode Zuordnung) sont TOUS LES DEUX deja resolus par le testing cumule sur la troupe partagee (0 carte « .rg-card.vorschlag » restante) : plus aucun Vorschlag n'attend dans une autre semaine, donc plus rien a nommer dans ce panneau-la. La sonde bascule alors, HONNETEMENT, sur son repli (le selecteur .wp select, index 4 = KW36) — jamais sur une fausse porte.",
+      "verdikt": "vrai — confirme a l'ecran ce jour meme (passage voie1, meme build) ; ma propre repasse trouve la precondition legitimement epuisee par l'usage cumule (2 chantiers deja regles des deux cotes), pas une regression : aucune fausse porte n'a ete rapportee, le repli a fonctionne et a ete nomme comme tel."
+    },
+    {
+      "akt": "Rejeu integral de scripts/v10/schirm/proben/s66-registerimport-voie4.schirm.mjs, telle qu'elle existe au depot (aucune modification).",
+      "bildschirm": "n/a (instrument)",
+      "knopf": "n/a",
+      "gelesen": "s66_vers_semaine_du_vorschlag = { ok:true, voie:'repli : selecteur de semaine', index:4 } — la sonde NOMME EXPLICITEMENT la voie empruntee (porte/repli/deja sur place), jamais une porte inventee. A aucun moment le texte de la mauvaise banniere (« → Ohne LN (Zeitraum) », le piege du 1er rejeu du 05.09) n'a ete clique : verifie en lisant s66_clic_tab_rechnungen (true) et le corps de l'onglet Rechnungen apres navigation, qui montre bien le contenu RechnungAbgleich (« RECHNUNG ZUORDNEN — MANUELL · A-NUMMER · LEISTUNGSZEITRAUM », les 3 lignes du registre RE-2026-0912/0938/0951), jamais le tableau boites-sans-LN. 28/31 assertions vertes ; les 3 rouges (P-4101/P-4103 introuvables — precondition epuisee comme decrit ci-dessus — et la console 401 admin-accounts, decision 28) sont tous etrangers a la scope specifique de la selection de banniere.",
+      "verdikt": "vrai — l'instrument lit sa cellule (le choix de banniere/porte) sans faux vert : il rapporte honnetement 'repli' quand la porte n'a rien a offrir, et n'a jamais reproduit l'ancien defaut (mauvaise banniere cliquee)."
+    }
+  ],
+  "rot": [],
+  "sonde": "scripts/v10/schirm/proben/s66-registerimport-voie4.schirm.mjs — REJOUEE TELLE QUELLE (aucune edition ce jour). 1 lauf, 28/31 assertions, rapport docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE3.json (--filtre s66-registerimport-voie4).",
+  "joue_par": "voie3 (Sonnet, mesureur), 2026-09-06, confirmation KONF2",
+  "notes_hors_mandat": "Observations lues au passage, SANS RAPPORT avec les lignes repariert de ce fix et donc SANS EFFET sur ce verdict : (a) le mecanisme de matching manuel Accepter/Refuser (P-4101/P-4103) est deja entierement consomme par le testing cumule des voies precedentes (0 carte Vorschlag restante) — aucune donnee fraiche a manipuler ce jour sur CE point particulier, qui n'est de toute facon pas ce que S66 a corrige aujourd'hui ; (b) 1 erreur console 401 sur /functions/v1/admin-accounts, deja nommee par la decision 28 de Wilfrid (un geste de deploiement qui lui revient, pas un defaut de code)."
+}

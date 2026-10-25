@@ -1,0 +1,315 @@
+{
+ "feuille_reelle": {
+  "projekte-988": {
+   "A_ecrase": 7,
+   "B_mot_coupe": 0,
+   "premiers": [
+    {
+     "w": 919,
+     "A": true,
+     "B": 0,
+     "rendu": 136,
+     "natur": 144,
+     "rangee": 889
+    },
+    {
+     "w": 920,
+     "A": true,
+     "B": 0,
+     "rendu": 137,
+     "natur": 144,
+     "rangee": 890
+    },
+    {
+     "w": 921,
+     "A": true,
+     "B": 0,
+     "rendu": 138,
+     "natur": 144,
+     "rangee": 891
+    }
+   ],
+   "motsCoupes": []
+  },
+  "wirtschaft-844": {
+   "A_ecrase": 0,
+   "B_mot_coupe": 0,
+   "premiers": [],
+   "motsCoupes": []
+  },
+  "unterkunft-333": {
+   "A_ecrase": 0,
+   "B_mot_coupe": 0,
+   "premiers": [],
+   "motsCoupes": []
+  },
+  "durchfuehrung-390": {
+   "A_ecrase": 19,
+   "B_mot_coupe": 0,
+   "premiers": [
+    {
+     "w": 376,
+     "A": true,
+     "B": 0,
+     "rendu": 308,
+     "natur": 328,
+     "rangee": 348
+    },
+    {
+     "w": 377,
+     "A": true,
+     "B": 0,
+     "rendu": 309,
+     "natur": 328,
+     "rangee": 349
+    },
+    {
+     "w": 378,
+     "A": true,
+     "B": 0,
+     "rendu": 310,
+     "natur": 328,
+     "rangee": 350
+    }
+   ],
+   "motsCoupes": []
+  },
+  "fuhrpark-454": {
+   "A_ecrase": 39,
+   "B_mot_coupe": 0,
+   "premiers": [
+    {
+     "w": 301,
+     "A": true,
+     "B": 0,
+     "rendu": 233,
+     "natur": 253,
+     "rangee": 273
+    },
+    {
+     "w": 302,
+     "A": true,
+     "B": 0,
+     "rendu": 234,
+     "natur": 253,
+     "rangee": 274
+    },
+    {
+     "w": 303,
+     "A": true,
+     "B": 0,
+     "rendu": 235,
+     "natur": 253,
+     "rangee": 275
+    }
+   ],
+   "motsCoupes": []
+  },
+  "stress-3-boutons": {
+   "A_ecrase": 25,
+   "B_mot_coupe": 0,
+   "premiers": [
+    {
+     "w": 354,
+     "A": true,
+     "B": 0,
+     "rendu": 154,
+     "natur": 165,
+     "rangee": 326
+    },
+    {
+     "w": 355,
+     "A": true,
+     "B": 0,
+     "rendu": 155,
+     "natur": 165,
+     "rangee": 327
+    },
+    {
+     "w": 356,
+     "A": true,
+     "B": 0,
+     "rendu": 156,
+     "natur": 165,
+     "rangee": 328
+    }
+   ],
+   "motsCoupes": []
+  }
+ },
+ "temoin_base_0": {
+  "projekte-988": {
+   "A_ecrase": 119,
+   "B_mot_coupe": 89,
+   "premiers": [
+    {
+     "w": 807,
+     "A": true,
+     "B": 10,
+     "rendu": 24,
+     "natur": 144,
+     "rangee": 777
+    },
+    {
+     "w": 808,
+     "A": true,
+     "B": 10,
+     "rendu": 25,
+     "natur": 144,
+     "rangee": 778
+    },
+    {
+     "w": 809,
+     "A": true,
+     "B": 10,
+     "rendu": 26,
+     "natur": 144,
+     "rangee": 779
+    }
+   ],
+   "motsCoupes": [
+    807,
+    808,
+    809
+   ]
+  },
+  "wirtschaft-844": {
+   "A_ecrase": 97,
+   "B_mot_coupe": 0,
+   "premiers": [
+    {
+     "w": 300,
+     "A": true,
+     "B": 0,
+     "rendu": 232,
+     "natur": 329,
+     "rangee": 272
+    },
+    {
+     "w": 301,
+     "A": true,
+     "B": 0,
+     "rendu": 233,
+     "natur": 329,
+     "rangee": 273
+    },
+    {
+     "w": 302,
+     "A": true,
+     "B": 0,
+     "rendu": 234,
+     "natur": 329,
+     "rangee": 274
+    }
+   ],
+   "motsCoupes": []
+  },
+  "unterkunft-333": {
+   "A_ecrase": 0,
+   "B_mot_coupe": 0,
+   "premiers": [],
+   "motsCoupes": []
+  },
+  "durchfuehrung-390": {
+   "A_ecrase": 95,
+   "B_mot_coupe": 0,
+   "premiers": [
+    {
+     "w": 300,
+     "A": true,
+     "B": 0,
+     "rendu": 232,
+     "natur": 328,
+     "rangee": 272
+    },
+    {
+     "w": 301,
+     "A": true,
+     "B": 0,
+     "rendu": 233,
+     "natur": 328,
+     "rangee": 273
+    },
+    {
+     "w": 302,
+     "A": true,
+     "B": 0,
+     "rendu": 234,
+     "natur": 328,
+     "rangee": 274
+    }
+   ],
+   "motsCoupes": []
+  },
+  "fuhrpark-454": {
+   "A_ecrase": 176,
+   "B_mot_coupe": 27,
+   "premiers": [
+    {
+     "w": 300,
+     "A": true,
+     "B": 2,
+     "rendu": 77,
+     "natur": 253,
+     "rangee": 272
+    },
+    {
+     "w": 301,
+     "A": true,
+     "B": 2,
+     "rendu": 78,
+     "natur": 253,
+     "rangee": 273
+    },
+    {
+     "w": 302,
+     "A": true,
+     "B": 2,
+     "rendu": 79,
+     "natur": 253,
+     "rangee": 274
+    }
+   ],
+   "motsCoupes": [
+    300,
+    301,
+    302
+   ]
+  },
+  "stress-3-boutons": {
+   "A_ecrase": 300,
+   "B_mot_coupe": 239,
+   "premiers": [
+    {
+     "w": 300,
+     "A": true,
+     "B": 1,
+     "rendu": 100,
+     "natur": 165,
+     "rangee": 272
+    },
+    {
+     "w": 301,
+     "A": true,
+     "B": 1,
+     "rendu": 101,
+     "natur": 165,
+     "rangee": 273
+    },
+    {
+     "w": 302,
+     "A": true,
+     "B": 1,
+     "rendu": 102,
+     "natur": 165,
+     "rangee": 274
+    }
+   ],
+   "motsCoupes": [
+    300,
+    301,
+    302
+   ]
+  }
+ }
+}

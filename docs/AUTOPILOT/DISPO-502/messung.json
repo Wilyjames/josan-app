@@ -1,0 +1,148 @@
+{
+ "erzeugtAm": "2026-10-08T09:49:38.555Z",
+ "base": "http://localhost:5264",
+ "quelle": "scripts/handbuch/dispo-502-messen.mjs",
+ "klausel": 502,
+ "vorher474": {
+  "rasterTop": 341,
+  "quelle": "docs/AUTOPILOT/RESPONSIVE-474/RELEVE.md"
+ },
+ "zeilen": [
+  {
+   "profil": "Administrator",
+   "fenster": "375x812",
+   "thema": "light",
+   "breite": 375,
+   "hoehe": 812,
+   "seite": 5858,
+   "rasterTop": 1203,
+   "reiheTop": 539,
+   "reiheHoehe": 530,
+   "sucheTop": 1081,
+   "falten": 11,
+   "faltenOffen": 0,
+   "zeilenHoehen": [
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48
+   ],
+   "reihenfolge": [
+    "werkzeug",
+    "dispo",
+    "suche",
+    "plan"
+   ],
+   "ekrane": 1.48
+  },
+  {
+   "profil": "Administrator",
+   "fenster": "375x812",
+   "thema": "dark",
+   "breite": 375,
+   "hoehe": 812,
+   "seite": 5858,
+   "rasterTop": 1203,
+   "reiheTop": 539,
+   "reiheHoehe": 530,
+   "sucheTop": 1081,
+   "falten": 11,
+   "faltenOffen": 0,
+   "zeilenHoehen": [
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48
+   ],
+   "reihenfolge": [
+    "werkzeug",
+    "dispo",
+    "suche",
+    "plan"
+   ],
+   "ekrane": 1.48
+  },
+  {
+   "profil": "Administrator",
+   "fenster": "412x915",
+   "thema": "light",
+   "breite": 412,
+   "hoehe": 915,
+   "seite": 5737,
+   "rasterTop": 1111,
+   "reiheTop": 447,
+   "reiheHoehe": 530,
+   "sucheTop": 989,
+   "falten": 11,
+   "faltenOffen": 0,
+   "zeilenHoehen": [
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48
+   ],
+   "reihenfolge": [
+    "werkzeug",
+    "dispo",
+    "suche",
+    "plan"
+   ],
+   "ekrane": 1.21
+  },
+  {
+   "profil": "Administrator",
+   "fenster": "412x915",
+   "thema": "dark",
+   "breite": 412,
+   "hoehe": 915,
+   "seite": 5737,
+   "rasterTop": 1111,
+   "reiheTop": 447,
+   "reiheHoehe": 530,
+   "sucheTop": 989,
+   "falten": 11,
+   "faltenOffen": 0,
+   "zeilenHoehen": [
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48,
+    48
+   ],
+   "reihenfolge": [
+    "werkzeug",
+    "dispo",
+    "suche",
+    "plan"
+   ],
+   "ekrane": 1.21
+  }
+ ]
+}

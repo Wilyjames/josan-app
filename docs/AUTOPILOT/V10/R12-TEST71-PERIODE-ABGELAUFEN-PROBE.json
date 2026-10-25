@@ -1,0 +1,35 @@
+{
+ "am": "2026-08-28T17:26:28.077Z",
+ "MA_GUELTIG": "P-R01-VOLLZEIT",
+ "KENNZEICHEN": "DA-AB 1350",
+ "FS_BIS_VALIDE": "2029-12-31",
+ "FS_BIS_EXPIRE": "2026-08-27",
+ "fehler": null,
+ "fuehrerscheinAvant": {
+  "nr": "P-R12-FS-0001",
+  "klasse": "B",
+  "bis": "2029-12-31",
+  "statut": "GÜLTIG"
+ },
+ "fuehrerscheinApresExpiration": {
+  "nr": "P-R12-FS-0001",
+  "klasse": "B",
+  "bis": "2026-08-27",
+  "statut": "FÜHRERSCHEIN ABGELAUFEN"
+ },
+ "cartesVuesApresAttente": 47,
+ "optionSelectionnee": "⛔ P-R01-VOLLZEIT — Führerschein abgelaufen",
+ "toastApresTentative": [
+  "P-R01-VOLLZEIT · Führerschein abgelaufen (2026-08-27) — Fahren ist nicht erlaubt — erst den neuen Führerschein eintragen."
+ ],
+ "ecrituresApresTentative": 0,
+ "fuehrerscheinApresRestauration": {
+  "nr": "P-R12-FS-0001",
+  "klasse": "B",
+  "bis": "2029-12-31",
+  "statut": "GÜLTIG"
+ },
+ "solRestaure": true,
+ "ecrituresTotales": 2,
+ "verdict": "VERT — la porte « Neue Periode » refuse un permis ABGELAUFEN, le toast nomme le motif ET porte la date exacte (2026-08-27), zéro écriture réseau. Sol restauré (P-R01-VOLLZEIT · 2029-12-31 · gültig)."
+}

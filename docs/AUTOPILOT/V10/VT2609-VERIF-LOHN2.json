@@ -1,0 +1,55 @@
+{
+  "joue_le": "2026-09-11T02:20:34.085Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-verif-lohn2",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lohn",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-04T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-verif-lohn2",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "session ok"
+        },
+        {
+          "ok": true,
+          "phrase": "lohn atteint"
+        }
+      ],
+      "mesures": {
+        "a9_diag_profil_bascule_absente": true,
+        "navi_wahl_verwaltung_lohn_automatisch_": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 19
+        },
+        "sept": {
+          "trouve": true,
+          "mois": "September 2026",
+          "zeilen": 15,
+          "visites": [
+            "Oktober 2026",
+            "September 2026"
+          ],
+          "bloque": false,
+          "budget_depasse": false,
+          "fehler": null,
+          "dauer_ms": 749
+        },
+        "texte": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG 5 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 5 KOMMUNIKATION Bestätigungen Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Monat Stundenlöhne TEAM Mein Konto Showroom 🌙 🔡 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS Abmelden Lohn (automatisch) 20 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 Lohn-Monat Mitarbeiter-Verlauf Nachweis Büro Abzüge Klärung Konditionen 🔎 PRÜFASSISTENT · 2026-09 ⚠ 5 schwere Punkte offen Nur die Auffälligkeiten — was stimmt, steht hier nicht. Nichts wird automatisch geändert: jede Zeile nennt den Mitarbeiter und was zu prüfen ist. 52348,74 € Brutto gesamt 824.49 h Stunden 0 Null-Euro-Schicht −1300,00 € Vorschüsse offen 51048,74 € voraussichtliche Auszahlung 👤 M01 Jonas Weber 1 Punkt(e) Wie kommt der Betrag zustande? prüfen Vorschuss 300,00 € genehmigt, aber nicht abgezogen › 👤 M04 Oliver Grant 1 Punkt(e) Wie kommt der Betrag zustande? prüfen Vorschuss 200,00 € genehmigt, aber nicht abgezogen › 👤 M07 Kamil Nowak 1 Punkt(e) Wie kommt der Betrag zustande? prüfen Vorschuss 250,00 € genehmigt, aber nicht abgezogen › 👤 M12 Ioana Dumitru 1 Punkt(e) Wie kommt der Betrag zustande? prüfen Vorschuss 150,00 € genehmigt, aber nicht abgezogen › 👤 M14 Stefan Huber 1 Punkt(e) Wie kommt der Betrag zustande? prüfen Vorschuss 400,00 € genehmigt, aber nicht abgezogen › € LOHN-MONAT — AUTOMATISCH ‹ September 2026 › PDF Excel CSV DATEV Grundlohn = Netto-Stunden × Stundensatz je Funktion · Zuschläge nach den Regeln (Reiter Konditionen). Storniert & Ausfall (unbezahlt/offen) zählen nicht · Ausfall (bezahlt) = Grundlohn ohne Zuschläge. Es zählen nur bestätigte Stunden (grün). Bezahlte Abwesenheiten (Urlaub, Krank, UP, Feiertag) zählen im Brutto — nackter Grundlohn, ohne Zuschläge. ℹ Stunden gerundet angezeigt — der Lohn rechnet mit der exakten Dauer. MITARBEITER EINSÄTZE NETTO H GRUNDLOHN ZUSCHLÄGE BRUTTO € ABZÜGE AUSZAHLUNG € M01 Jonas Weber🎓 1 UPABW. BEZ. 393,60 € 6 60:58 3066,12 € 283,80 € 3743,52 € – 3743,52 € 💶 Lohn freigeben ▾ M02 Emre Kaya🤒 1 KRANK🎓 1 UPABW. BEZ. 748,80 € 5 47:31 2280,80 € 270,60 € 3300,20 € – 3300,20 € 💶 Lohn freigeben ▾ M03 Camille Perrin🎓 1 UPABW. BEZ. 364,80 € 6 60:22 2838,52 € 257,40 € 3460,72 € −50,00 € 3410,72 € 💶 Lohn freigeben ▾ M04 Oliver Grant 7 71:29 3807,30 € 297,00 € 4104,30 € – 4104,30 € 💶 Lohn freigeben ▾ M05 Lukas Brandt🤒 1 KRANKABW. BEZ. 374,40 € 6 60:46 2936,70 € 270,60 € 3581,70 € – 3581,70 € 💶 Lohn freigeben ▾ M06 Andrei Popescu🤒 1 KRANK🎓 1 UPABW. BEZ. 710,40 € 5 49:29 2241,04 € 250,80 € 3202,24 € – 3202,24 € 💶 Lohn freigeben ▾ M07 Kamil Nowak🤒 1 KRANKABW. BEZ. 412,80 € 6 60:20 3185,30 € 297,00 € 3895,10 € – 3895,10 € 💶 Lohn freigeben ▾ M08 Léa Martin🤒 1 KRANKABW. BEZ. 364,80 € 6 58:17 2744,80 € 257,40 € 3367,00 € – 3367,00 € 💶 Lohn freigeben ▾ M09 Mehmet Yıldız🤒 1 KRANKABW. BEZ. 355"
+      },
+      "console_erreurs": []
+    }
+  ]
+}

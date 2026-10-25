@@ -1,0 +1,845 @@
+{
+  "erzeugt": "2026-09-30T19:03:53.056Z",
+  "basis": "http://localhost:5173",
+  "schirme": [
+    {
+      "id": "zeiterfassung",
+      "titel": "Zeiterfassung (Durchführung)",
+      "porte": "KOMMUNIKATION › Durchführung › Zeiterfassung",
+      "bilder": [
+        {
+          "datei": "zeiterfassung_1280_hell.png",
+          "breite": 1280,
+          "thema": "hell",
+          "octets": 281331
+        },
+        {
+          "datei": "zeiterfassung_1280_dunkel.png",
+          "breite": 1280,
+          "thema": "dunkel",
+          "octets": 198630
+        },
+        {
+          "datei": "zeiterfassung_768_hell.png",
+          "breite": 768,
+          "thema": "hell",
+          "octets": 148582
+        },
+        {
+          "datei": "zeiterfassung_768_dunkel.png",
+          "breite": 768,
+          "thema": "dunkel",
+          "octets": 127799
+        },
+        {
+          "datei": "zeiterfassung_375_hell.png",
+          "breite": 375,
+          "thema": "hell",
+          "octets": 203272
+        },
+        {
+          "datei": "zeiterfassung_375_dunkel.png",
+          "breite": 375,
+          "thema": "dunkel",
+          "octets": 152731
+        }
+      ],
+      "hinweis": null,
+      "notiz": null
+    },
+    {
+      "id": "buero-kalender",
+      "titel": "Büro — Monatskalender",
+      "porte": "LOHN › Büro › Monatskalender",
+      "bilder": [
+        {
+          "datei": "buero-kalender_1280_hell.png",
+          "breite": 1280,
+          "thema": "hell",
+          "octets": 271541
+        },
+        {
+          "datei": "buero-kalender_1280_dunkel.png",
+          "breite": 1280,
+          "thema": "dunkel",
+          "octets": 194543
+        },
+        {
+          "datei": "buero-kalender_768_hell.png",
+          "breite": 768,
+          "thema": "hell",
+          "octets": 146891
+        },
+        {
+          "datei": "buero-kalender_768_dunkel.png",
+          "breite": 768,
+          "thema": "dunkel",
+          "octets": 129991
+        },
+        {
+          "datei": "buero-kalender_375_hell.png",
+          "breite": 375,
+          "thema": "hell",
+          "octets": 173723
+        },
+        {
+          "datei": "buero-kalender_375_dunkel.png",
+          "breite": 375,
+          "thema": "dunkel",
+          "octets": 148246
+        }
+      ],
+      "hinweis": null,
+      "notiz": null
+    },
+    {
+      "id": "akte",
+      "titel": "Akte",
+      "porte": "Baustellen-Postfach › Akte dieser Baustelle öffnen",
+      "bilder": [
+        {
+          "datei": "akte_1280_hell.png",
+          "breite": 1280,
+          "thema": "hell",
+          "octets": 170872
+        },
+        {
+          "datei": "akte_1280_dunkel.png",
+          "breite": 1280,
+          "thema": "dunkel",
+          "octets": 147060
+        },
+        {
+          "datei": "akte_768_hell.png",
+          "breite": 768,
+          "thema": "hell",
+          "octets": 101849
+        },
+        {
+          "datei": "akte_768_dunkel.png",
+          "breite": 768,
+          "thema": "dunkel",
+          "octets": 92279
+        },
+        {
+          "datei": "akte_375_hell.png",
+          "breite": 375,
+          "thema": "hell",
+          "octets": 168984
+        },
+        {
+          "datei": "akte_375_dunkel.png",
+          "breite": 375,
+          "thema": "dunkel",
+          "octets": 150887
+        }
+      ],
+      "hinweis": null,
+      "notiz": null
+    },
+    {
+      "id": "dokument-ansicht",
+      "titel": "Dokument-Ansicht (Kontrollbogen rangé)",
+      "porte": "Postfach › Kontrolle vorbereiten › Kontrollbogen vorbereiten › Version 1",
+      "bilder": [
+        {
+          "datei": "dokument-ansicht_1280_hell.png",
+          "breite": 1280,
+          "thema": "hell",
+          "octets": 198363
+        },
+        {
+          "datei": "dokument-ansicht_1280_dunkel.png",
+          "breite": 1280,
+          "thema": "dunkel",
+          "octets": 170621
+        },
+        {
+          "datei": "dokument-ansicht_768_hell.png",
+          "breite": 768,
+          "thema": "hell",
+          "octets": 136347
+        },
+        {
+          "datei": "dokument-ansicht_768_dunkel.png",
+          "breite": 768,
+          "thema": "dunkel",
+          "octets": 123381
+        },
+        {
+          "datei": "dokument-ansicht_375_hell.png",
+          "breite": 375,
+          "thema": "hell",
+          "octets": 195876
+        },
+        {
+          "datei": "dokument-ansicht_375_dunkel.png",
+          "breite": 375,
+          "thema": "dunkel",
+          "octets": 175292
+        }
+      ],
+      "hinweis": null,
+      "notiz": null
+    },
+    {
+      "id": "baustellen-checkliste",
+      "titel": "Baustellen-Checkliste",
+      "porte": "Postfach › Baustellen-Checkliste dieser Akte öffnen",
+      "bilder": [
+        {
+          "datei": "baustellen-checkliste_1280_hell.png",
+          "breite": 1280,
+          "thema": "hell",
+          "octets": 209706
+        },
+        {
+          "datei": "baustellen-checkliste_1280_dunkel.png",
+          "breite": 1280,
+          "thema": "dunkel",
+          "octets": 184003
+        },
+        {
+          "datei": "baustellen-checkliste_768_hell.png",
+          "breite": 768,
+          "thema": "hell",
+          "octets": 137744
+        },
+        {
+          "datei": "baustellen-checkliste_768_dunkel.png",
+          "breite": 768,
+          "thema": "dunkel",
+          "octets": 127175
+        },
+        {
+          "datei": "baustellen-checkliste_375_hell.png",
+          "breite": 375,
+          "thema": "hell",
+          "octets": 236815
+        },
+        {
+          "datei": "baustellen-checkliste_375_dunkel.png",
+          "breite": 375,
+          "thema": "dunkel",
+          "octets": 212445
+        }
+      ],
+      "hinweis": null,
+      "notiz": null
+    },
+    {
+      "id": "kontrolle-vorbereiten",
+      "titel": "Kontrolle vorbereiten",
+      "porte": "Postfach › Baustellenkontrolle für diese Baustelle vorbereiten",
+      "bilder": [
+        {
+          "datei": "kontrolle-vorbereiten_1280_hell.png",
+          "breite": 1280,
+          "thema": "hell",
+          "octets": 254412
+        },
+        {
+          "datei": "kontrolle-vorbereiten_1280_dunkel.png",
+          "breite": 1280,
+          "thema": "dunkel",
+          "octets": 230197
+        },
+        {
+          "datei": "kontrolle-vorbereiten_768_hell.png",
+          "breite": 768,
+          "thema": "hell",
+          "octets": 201091
+        },
+        {
+          "datei": "kontrolle-vorbereiten_768_dunkel.png",
+          "breite": 768,
+          "thema": "dunkel",
+          "octets": 190487
+        },
+        {
+          "datei": "kontrolle-vorbereiten_375_hell.png",
+          "breite": 375,
+          "thema": "hell",
+          "octets": 162980
+        },
+        {
+          "datei": "kontrolle-vorbereiten_375_dunkel.png",
+          "breite": 375,
+          "thema": "dunkel",
+          "octets": 146956
+        }
+      ],
+      "hinweis": null,
+      "notiz": null
+    },
+    {
+      "id": "lnw-vorbereitung",
+      "titel": "LNW-Vorbereitung",
+      "porte": "PLANUNG › Leistungsnachweise › LNW-Vorbereitung",
+      "bilder": [
+        {
+          "datei": "lnw-vorbereitung_1280_hell.png",
+          "breite": 1280,
+          "thema": "hell",
+          "octets": 269197
+        },
+        {
+          "datei": "lnw-vorbereitung_1280_dunkel.png",
+          "breite": 1280,
+          "thema": "dunkel",
+          "octets": 188832
+        },
+        {
+          "datei": "lnw-vorbereitung_768_hell.png",
+          "breite": 768,
+          "thema": "hell",
+          "octets": 138655
+        },
+        {
+          "datei": "lnw-vorbereitung_768_dunkel.png",
+          "breite": 768,
+          "thema": "dunkel",
+          "octets": 121381
+        },
+        {
+          "datei": "lnw-vorbereitung_375_hell.png",
+          "breite": 375,
+          "thema": "hell",
+          "octets": 209981
+        },
+        {
+          "datei": "lnw-vorbereitung_375_dunkel.png",
+          "breite": 375,
+          "thema": "dunkel",
+          "octets": 186079
+        }
+      ],
+      "hinweis": null,
+      "notiz": null
+    },
+    {
+      "id": "kunden",
+      "titel": "Kunden — LNW-Typ, Rollencodes, Periodizität",
+      "porte": "VERWALTUNG › Stammdaten › KUNDEN",
+      "bilder": [
+        {
+          "datei": "kunden_1280_hell.png",
+          "breite": 1280,
+          "thema": "hell",
+          "octets": 245470
+        },
+        {
+          "datei": "kunden_1280_dunkel.png",
+          "breite": 1280,
+          "thema": "dunkel",
+          "octets": 169714
+        },
+        {
+          "datei": "kunden_768_hell.png",
+          "breite": 768,
+          "thema": "hell",
+          "octets": 139787
+        },
+        {
+          "datei": "kunden_768_dunkel.png",
+          "breite": 768,
+          "thema": "dunkel",
+          "octets": 127354
+        },
+        {
+          "datei": "kunden_375_hell.png",
+          "breite": 375,
+          "thema": "hell",
+          "octets": 204850
+        },
+        {
+          "datei": "kunden_375_dunkel.png",
+          "breite": 375,
+          "thema": "dunkel",
+          "octets": 176206
+        }
+      ],
+      "hinweis": null,
+      "notiz": null
+    },
+    {
+      "id": "import-vorschau",
+      "titel": "Import-Vorschau",
+      "porte": "PLANUNG › Wochenplan › Excel laden › un classeur",
+      "bilder": [],
+      "hinweis": "1280 px : non photographié : il faut un classeur Excel de Dispo, et le dépôt n'en porte aucun (les classeurs réels contiennent des données personnelles)",
+      "notiz": null
+    },
+    {
+      "id": "schicht-detail",
+      "titel": "Schicht-Detail",
+      "porte": "PLANUNG › Wochenplan › cellule › Schicht-Details",
+      "bilder": [
+        {
+          "datei": "schicht-detail_1280_hell.png",
+          "breite": 1280,
+          "thema": "hell",
+          "octets": 174183
+        },
+        {
+          "datei": "schicht-detail_1280_dunkel.png",
+          "breite": 1280,
+          "thema": "dunkel",
+          "octets": 174901
+        },
+        {
+          "datei": "schicht-detail_768_hell.png",
+          "breite": 768,
+          "thema": "hell",
+          "octets": 105761
+        },
+        {
+          "datei": "schicht-detail_768_dunkel.png",
+          "breite": 768,
+          "thema": "dunkel",
+          "octets": 110256
+        },
+        {
+          "datei": "schicht-detail_375_hell.png",
+          "breite": 375,
+          "thema": "hell",
+          "octets": 125205
+        },
+        {
+          "datei": "schicht-detail_375_dunkel.png",
+          "breite": 375,
+          "thema": "dunkel",
+          "octets": 122607
+        }
+      ],
+      "hinweis": null,
+      "notiz": null
+    },
+    {
+      "id": "nachweis-panel",
+      "titel": "Nachweis dieser Schicht (Status setzen, 262)",
+      "porte": "Schicht-Detail › Nachweis dieser Schicht",
+      "bilder": [
+        {
+          "datei": "nachweis-panel_1280_hell.png",
+          "breite": 1280,
+          "thema": "hell",
+          "octets": 187323
+        },
+        {
+          "datei": "nachweis-panel_1280_dunkel.png",
+          "breite": 1280,
+          "thema": "dunkel",
+          "octets": 188265
+        },
+        {
+          "datei": "nachweis-panel_768_hell.png",
+          "breite": 768,
+          "thema": "hell",
+          "octets": 121954
+        },
+        {
+          "datei": "nachweis-panel_768_dunkel.png",
+          "breite": 768,
+          "thema": "dunkel",
+          "octets": 123873
+        },
+        {
+          "datei": "nachweis-panel_375_hell.png",
+          "breite": 375,
+          "thema": "hell",
+          "octets": 166146
+        },
+        {
+          "datei": "nachweis-panel_375_dunkel.png",
+          "breite": 375,
+          "thema": "dunkel",
+          "octets": 161031
+        }
+      ],
+      "hinweis": null,
+      "notiz": null
+    },
+    {
+      "id": "wochenplan-zelle-zusatz",
+      "titel": "Wochenplan — la bande du Zusatz",
+      "porte": "PLANUNG › Wochenplan › une cellule",
+      "bilder": [
+        {
+          "datei": "wochenplan-zelle-zusatz_1280_hell.png",
+          "breite": 1280,
+          "thema": "hell",
+          "octets": 246064
+        },
+        {
+          "datei": "wochenplan-zelle-zusatz_1280_dunkel.png",
+          "breite": 1280,
+          "thema": "dunkel",
+          "octets": 172757
+        },
+        {
+          "datei": "wochenplan-zelle-zusatz_768_hell.png",
+          "breite": 768,
+          "thema": "hell",
+          "octets": 117481
+        },
+        {
+          "datei": "wochenplan-zelle-zusatz_768_dunkel.png",
+          "breite": 768,
+          "thema": "dunkel",
+          "octets": 108034
+        },
+        {
+          "datei": "wochenplan-zelle-zusatz_375_hell.png",
+          "breite": 375,
+          "thema": "hell",
+          "octets": 159560
+        },
+        {
+          "datei": "wochenplan-zelle-zusatz_375_dunkel.png",
+          "breite": 375,
+          "thema": "dunkel",
+          "octets": 135869
+        }
+      ],
+      "hinweis": null,
+      "notiz": null
+    },
+    {
+      "id": "wochenplan-material",
+      "titel": "Wochenplan — Material de la cellule",
+      "porte": "PLANUNG › Wochenplan › une cellule › Material",
+      "bilder": [
+        {
+          "datei": "wochenplan-material_1280_hell.png",
+          "breite": 1280,
+          "thema": "hell",
+          "octets": 258282
+        },
+        {
+          "datei": "wochenplan-material_1280_dunkel.png",
+          "breite": 1280,
+          "thema": "dunkel",
+          "octets": 181411
+        },
+        {
+          "datei": "wochenplan-material_768_hell.png",
+          "breite": 768,
+          "thema": "hell",
+          "octets": 132398
+        },
+        {
+          "datei": "wochenplan-material_768_dunkel.png",
+          "breite": 768,
+          "thema": "dunkel",
+          "octets": 120116
+        },
+        {
+          "datei": "wochenplan-material_375_hell.png",
+          "breite": 375,
+          "thema": "hell",
+          "octets": 175684
+        },
+        {
+          "datei": "wochenplan-material_375_dunkel.png",
+          "breite": 375,
+          "thema": "dunkel",
+          "octets": 150701
+        }
+      ],
+      "hinweis": null,
+      "notiz": null
+    },
+    {
+      "id": "stammdaten-kombinationen",
+      "titel": "Stammdaten — Kombinationen",
+      "porte": "VERWALTUNG › Stammdaten › KOMBINATIONEN",
+      "bilder": [
+        {
+          "datei": "stammdaten-kombinationen_1280_hell.png",
+          "breite": 1280,
+          "thema": "hell",
+          "octets": 259704
+        },
+        {
+          "datei": "stammdaten-kombinationen_1280_dunkel.png",
+          "breite": 1280,
+          "thema": "dunkel",
+          "octets": 180952
+        },
+        {
+          "datei": "stammdaten-kombinationen_768_hell.png",
+          "breite": 768,
+          "thema": "hell",
+          "octets": 140001
+        },
+        {
+          "datei": "stammdaten-kombinationen_768_dunkel.png",
+          "breite": 768,
+          "thema": "dunkel",
+          "octets": 124334
+        },
+        {
+          "datei": "stammdaten-kombinationen_375_hell.png",
+          "breite": 375,
+          "thema": "hell",
+          "octets": 239921
+        },
+        {
+          "datei": "stammdaten-kombinationen_375_dunkel.png",
+          "breite": 375,
+          "thema": "dunkel",
+          "octets": 206380
+        }
+      ],
+      "hinweis": null,
+      "notiz": null
+    },
+    {
+      "id": "menue",
+      "titel": "Menü (Tiroir)",
+      "porte": "☰ depuis n'importe quel écran",
+      "bilder": [
+        {
+          "datei": "menue_1280_hell.png",
+          "breite": 1280,
+          "thema": "hell",
+          "octets": 319166
+        },
+        {
+          "datei": "menue_1280_dunkel.png",
+          "breite": 1280,
+          "thema": "dunkel",
+          "octets": 211698
+        },
+        {
+          "datei": "menue_768_hell.png",
+          "breite": 768,
+          "thema": "hell",
+          "octets": 183472
+        },
+        {
+          "datei": "menue_768_dunkel.png",
+          "breite": 768,
+          "thema": "dunkel",
+          "octets": 140665
+        },
+        {
+          "datei": "menue_375_hell.png",
+          "breite": 375,
+          "thema": "hell",
+          "octets": 235547
+        },
+        {
+          "datei": "menue_375_dunkel.png",
+          "breite": 375,
+          "thema": "dunkel",
+          "octets": 171010
+        }
+      ],
+      "hinweis": null,
+      "notiz": null
+    },
+    {
+      "id": "mobbar",
+      "titel": "Mobile Leiste",
+      "porte": "sous 430 px, n'importe quel écran",
+      "bilder": [
+        {
+          "datei": "mobbar_375_hell.png",
+          "breite": 375,
+          "thema": "hell",
+          "octets": 201333
+        },
+        {
+          "datei": "mobbar_375_dunkel.png",
+          "breite": 375,
+          "thema": "dunkel",
+          "octets": 162022
+        }
+      ],
+      "hinweis": null,
+      "notiz": null
+    },
+    {
+      "id": "sakra-mappe",
+      "titel": "Sakra-Mappe (vue Mitarbeiter, Heute)",
+      "porte": "vue Mitarbeiter › Heute",
+      "bilder": [
+        {
+          "datei": "sakra-mappe_1280_hell.png",
+          "breite": 1280,
+          "thema": "hell",
+          "octets": 87320
+        },
+        {
+          "datei": "sakra-mappe_1280_dunkel.png",
+          "breite": 1280,
+          "thema": "dunkel",
+          "octets": 77820
+        },
+        {
+          "datei": "sakra-mappe_768_hell.png",
+          "breite": 768,
+          "thema": "hell",
+          "octets": 127231
+        },
+        {
+          "datei": "sakra-mappe_768_dunkel.png",
+          "breite": 768,
+          "thema": "dunkel",
+          "octets": 99382
+        },
+        {
+          "datei": "sakra-mappe_375_hell.png",
+          "breite": 375,
+          "thema": "hell",
+          "octets": 193226
+        },
+        {
+          "datei": "sakra-mappe_375_dunkel.png",
+          "breite": 375,
+          "thema": "dunkel",
+          "octets": 180629
+        }
+      ],
+      "hinweis": null,
+      "notiz": "Thème posé sur la racine (data-theme), comme applyUi : la vue Mitarbeiter de la démo n'a pas de bouton « Hell / Dunkel »."
+    },
+    {
+      "id": "bericht-leser",
+      "titel": "Bericht-Leser",
+      "porte": "GESCHÄFTSFÜHRUNG › Berichte › un rapport",
+      "bilder": [
+        {
+          "datei": "bericht-leser_1280_hell.png",
+          "breite": 1280,
+          "thema": "hell",
+          "octets": 262920
+        },
+        {
+          "datei": "bericht-leser_1280_dunkel.png",
+          "breite": 1280,
+          "thema": "dunkel",
+          "octets": 162295
+        },
+        {
+          "datei": "bericht-leser_768_hell.png",
+          "breite": 768,
+          "thema": "hell",
+          "octets": 121819
+        },
+        {
+          "datei": "bericht-leser_768_dunkel.png",
+          "breite": 768,
+          "thema": "dunkel",
+          "octets": 102226
+        },
+        {
+          "datei": "bericht-leser_375_hell.png",
+          "breite": 375,
+          "thema": "hell",
+          "octets": 173476
+        },
+        {
+          "datei": "bericht-leser_375_dunkel.png",
+          "breite": 375,
+          "thema": "dunkel",
+          "octets": 148116
+        }
+      ],
+      "hinweis": null,
+      "notiz": null
+    },
+    {
+      "id": "wirtschaft",
+      "titel": "Wirtschaft (E1)",
+      "porte": "STATISTIK › Wirtschaft",
+      "bilder": [
+        {
+          "datei": "wirtschaft_1280_hell.png",
+          "breite": 1280,
+          "thema": "hell",
+          "octets": 256471
+        },
+        {
+          "datei": "wirtschaft_1280_dunkel.png",
+          "breite": 1280,
+          "thema": "dunkel",
+          "octets": 176198
+        },
+        {
+          "datei": "wirtschaft_768_hell.png",
+          "breite": 768,
+          "thema": "hell",
+          "octets": 136639
+        },
+        {
+          "datei": "wirtschaft_768_dunkel.png",
+          "breite": 768,
+          "thema": "dunkel",
+          "octets": 117666
+        },
+        {
+          "datei": "wirtschaft_375_hell.png",
+          "breite": 375,
+          "thema": "hell",
+          "octets": 229107
+        },
+        {
+          "datei": "wirtschaft_375_dunkel.png",
+          "breite": 375,
+          "thema": "dunkel",
+          "octets": 177465
+        }
+      ],
+      "hinweis": null,
+      "notiz": null
+    },
+    {
+      "id": "unterkunft-entscheidung",
+      "titel": "Unterkunft — Entscheidung (F2)",
+      "porte": "UNTERKUNFT › Entscheidung",
+      "bilder": [
+        {
+          "datei": "unterkunft-entscheidung_1280_hell.png",
+          "breite": 1280,
+          "thema": "hell",
+          "octets": 253916
+        },
+        {
+          "datei": "unterkunft-entscheidung_1280_dunkel.png",
+          "breite": 1280,
+          "thema": "dunkel",
+          "octets": 182250
+        },
+        {
+          "datei": "unterkunft-entscheidung_768_hell.png",
+          "breite": 768,
+          "thema": "hell",
+          "octets": 131301
+        },
+        {
+          "datei": "unterkunft-entscheidung_768_dunkel.png",
+          "breite": 768,
+          "thema": "dunkel",
+          "octets": 117562
+        },
+        {
+          "datei": "unterkunft-entscheidung_375_hell.png",
+          "breite": 375,
+          "thema": "hell",
+          "octets": 165745
+        },
+        {
+          "datei": "unterkunft-entscheidung_375_dunkel.png",
+          "breite": 375,
+          "thema": "dunkel",
+          "octets": 154885
+        }
+      ],
+      "hinweis": null,
+      "notiz": null
+    }
+  ]
+}

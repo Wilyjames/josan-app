@@ -1,0 +1,170 @@
+{
+  "joue_le": "2026-09-10T19:59:08.557Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-ma-schicht",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-m07",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-24T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-ma-schicht",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "écran Mitarbeiter atteint"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-24|mitarbeiter|batch-m07 · Bestätigung : clic posé — bouton « best.tigen » absent (boutons vus : ✓ Potwierdź | ✕ Odrzuć)"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-24|mitarbeiter|batch-m07 · la Schicht relit « bestätigt » (pastille lue : « · oczekuje »)"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-24|mitarbeiter|batch-m07 · Check-in joué (unterwegs non : bouton « unterwegs » absent (boutons vus : 🚗 w trasie | 🟢 na miejscu | 🏁 feierabend), vor Ort non : bouton « vor.Ort » absent (boutons vus : 🚗 w trasie | 🟢 na miejscu | 🏁 feierabend))"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|mitarbeiter|batch-m07 · l'état « Feierabend » se relit sur la Schicht (boutons lus : [{\"texte\":\"🚗 w trasie\",\"on\":false},{\"texte\":\"🟢 na miejscu\",\"on\":false},{\"texte\":\"🏁 feierabend\",\"on\":true}])"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-24|mitarbeiter|batch-m07 · m07 confirme sa Schicht (B06 06:00-18:00) : FAIL — Bestätigung non relue (pastille « · oczekuje », clic impossible : bouton « best.tigen » absent (boutons vus : ✓ Potwierdź | ✕ Odrzuć))"
+        }
+      ],
+      "mesures": {
+        "ecran_mitarbeiter": {
+          "ok": true
+        },
+        "ma_header_nom": "M07 Kamil Nowak",
+        "erst_login_ferme": {
+          "present": true
+        },
+        "geste:2026-09-24|mitarbeiter|batch-m07": {
+          "statut": "FAIL",
+          "lu": {
+            "avant": {
+              "gefunden": true,
+              "baustelle_lu": "VT2609-B06 Nürnberg",
+              "horaire_lu": "06:00-18:00",
+              "bst_pill": "· oczekuje",
+              "bst_boutons": [
+                "✓ Potwierdź",
+                "✕ Odrzuć"
+              ],
+              "anw_boutons": [
+                {
+                  "texte": "🚗 w trasie",
+                  "on": false
+                },
+                {
+                  "texte": "🟢 na miejscu",
+                  "on": false
+                },
+                {
+                  "texte": "🏁 feierabend",
+                  "on": false
+                }
+              ]
+            },
+            "apres_bestaetigung": {
+              "gefunden": true,
+              "baustelle_lu": "VT2609-B06 Nürnberg",
+              "horaire_lu": "06:00-18:00",
+              "bst_pill": "· oczekuje",
+              "bst_boutons": [
+                "✓ Potwierdź",
+                "✕ Odrzuć"
+              ],
+              "anw_boutons": [
+                {
+                  "texte": "🚗 w trasie",
+                  "on": false
+                },
+                {
+                  "texte": "🟢 na miejscu",
+                  "on": false
+                },
+                {
+                  "texte": "🏁 feierabend",
+                  "on": false
+                }
+              ]
+            },
+            "apres_checkin": {
+              "gefunden": true,
+              "baustelle_lu": "VT2609-B06 Nürnberg",
+              "horaire_lu": "06:00-18:00",
+              "bst_pill": "· oczekuje",
+              "bst_boutons": [
+                "✓ Potwierdź",
+                "✕ Odrzuć"
+              ],
+              "anw_boutons": [
+                {
+                  "texte": "🚗 w trasie",
+                  "on": false
+                },
+                {
+                  "texte": "🟢 na miejscu",
+                  "on": false
+                },
+                {
+                  "texte": "🏁 feierabend",
+                  "on": false
+                }
+              ]
+            },
+            "apres_feierabend": {
+              "gefunden": true,
+              "baustelle_lu": "VT2609-B06 Nürnberg",
+              "horaire_lu": "06:00-18:00",
+              "bst_pill": "· oczekuje",
+              "bst_boutons": [
+                "✓ Potwierdź",
+                "✕ Odrzuć"
+              ],
+              "anw_boutons": [
+                {
+                  "texte": "🚗 w trasie",
+                  "on": false
+                },
+                {
+                  "texte": "🟢 na miejscu",
+                  "on": false
+                },
+                {
+                  "texte": "🏁 feierabend",
+                  "on": true
+                }
+              ]
+            },
+            "clics": {
+              "bestaetigen": {
+                "ok": false,
+                "grund": "bouton « best.tigen » absent (boutons vus : ✓ Potwierdź | ✕ Odrzuć)"
+              },
+              "unterwegs": {
+                "ok": false,
+                "grund": "bouton « unterwegs » absent (boutons vus : 🚗 w trasie | 🟢 na miejscu | 🏁 feierabend)"
+              },
+              "vor_ort": {
+                "ok": false,
+                "grund": "bouton « vor.Ort » absent (boutons vus : 🚗 w trasie | 🟢 na miejscu | 🏁 feierabend)"
+              },
+              "feierabend": {
+                "ok": true,
+                "texte": "🏁 feierabend"
+              }
+            }
+          },
+          "grund": "Bestätigung non relue (pastille « · oczekuje », clic impossible : bouton « best.tigen » absent (boutons vus : ✓ Potwierdź | ✕ Odrzuć))"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

@@ -1,0 +1,1943 @@
+{
+  "joue_le": "2026-09-11T17:30:25.980Z",
+  "rapport": "VT2609-RZ-lnb-rz-dok-lnb-postfach.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:/Users/wilfr/JosanV10/profil-vt2609-lnb --filtre rz-dok-lnb-postfach",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-dok-lnb-postfach",
+      "origine": "Wortlaut n°189 (11.09.2026) · preuve 8 : l'archive du Baustellen-Postfach, son inventaire, et la date des Tankbelege",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session LN-Management"
+        },
+        {
+          "ok": true,
+          "phrase": "écran « PLANUNG › Baustellen-Postfach » atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "le sélecteur de chantier offre des entrées (lu : 120)"
+        },
+        {
+          "ok": true,
+          "phrase": "le chantier « VT2609-B01 Frankfurt · 24.09.26 · DB InfraGO · RB Mitte » est ouvert (1 pièce(s))"
+        },
+        {
+          "ok": true,
+          "phrase": "le bouton « ⬇ Postfach herunterladen (1) » est actif (lu : « ⬇ Postfach herunterladen (1) »)"
+        },
+        {
+          "ok": true,
+          "phrase": "le bouton porte son libellé et son compte (lu : « ⬇ Postfach herunterladen (1) »)"
+        },
+        {
+          "ok": true,
+          "phrase": "le .zip arrive dans C:\\Users\\wilfr\\josan-app\\scripts\\v10\\tmp\\dok\\lnb-postfach-20260911-193434 en 6.4s"
+        },
+        {
+          "ok": true,
+          "phrase": "le fichier porte le nom que la porte promet (lu : « Josan_Postfach_Baustelle_VT2609-B01-Frankfurt_2026-10-08.zip »)"
+        },
+        {
+          "ok": true,
+          "phrase": "le toast « ✓ Postfach heruntergeladen — N Datei(en) » paraît (lu : [\"✓ Postfach heruntergeladen — 2 Datei(en)\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "l'archive commence par la signature « PK\\x03\\x04 » (lu : true, 22108 octets)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'archive contient « 000_Inhaltsverzeichnis.pdf » (entrées : [\"001_vt2609-tankbeleg-2-1789121126009.png\",\"000_Inhaltsverzeichnis.pdf\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "l'archive porte l'inventaire ET au moins une pièce (lu : 2 entrées pour 1 pièce(s) annoncée(s) — une pièce dont le binaire a disparu reste une LIGNE de l'inventaire, jamais un fichier vide)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'inventaire est un vrai PDF (en-tête « %PDF- »)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'inventaire porte son tableau « Inhalt des Postfachs »"
+        },
+        {
+          "ok": true,
+          "phrase": "la colonne Datum est renseignée sur les 1 ligne(s) « Tankbeleg » de l'inventaire (dates lues : [\"27.09.2026\"] ; lignes entières : [[\"27.09.2026\",\"M03 Camille Perrin\",\"300,00 €\",\"JOSAN-BAHNBETRIEB\"]])"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "C8sNuizA",
+          "seite": "C8sNuizA",
+          "nachgeladen": 0
+        },
+        "anfang": {
+          "ok": true,
+          "gruppen": [
+            "STEUERUNG",
+            "PLANUNG 24",
+            "KOMMUNIKATION",
+            "MEINE AUFGABEN",
+            "VERWALTUNG",
+            "PROTOKOLL",
+            "TEAM"
+          ],
+          "eintraege": [
+            "Monat & Statistik",
+            "Wochenplan",
+            "Wochen-Übersicht",
+            "Wochenbilanz",
+            "Baustellen-Postfach",
+            "Datencenter",
+            "Leistungsnachweise 24",
+            "Mitteilungen",
+            "Meine Aufgaben",
+            "Speicher",
+            "Dokumentation",
+            "Mein Konto",
+            "Showroom"
+          ]
+        },
+        "navi_wahl_planung_baustellen_postfach": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 13
+        },
+        "navigation": {
+          "ok": true,
+          "aktiv": "Baustellen-Postfach",
+          "gewollt": "Baustellen-Postfach"
+        },
+        "baustellen": {
+          "anzahl": 120,
+          "optionen": [
+            {
+              "value": "21.09-27.09.26|1",
+              "text": "VT2609-B01 Frankfurt · 24.09.26 · DB InfraGO · RB Mitte"
+            },
+            {
+              "value": "21.09-27.09.26|2",
+              "text": "VT2609-B01 Frankfurt · 24.09.26 · DB InfraGO · RB Mitte"
+            },
+            {
+              "value": "21.09-27.09.26|3",
+              "text": "VT2609-B02 Mannheim · 24.09.26 · DB InfraGO · RB Südwest"
+            },
+            {
+              "value": "21.09-27.09.26|6",
+              "text": "VT2609-B02 Mannheim · 24.09.26 · DB InfraGO · RB Südwest"
+            },
+            {
+              "value": "21.09-27.09.26|7",
+              "text": "VT2609-B02 Mannheim · 24.09.26 · DB InfraGO · RB Südwest"
+            },
+            {
+              "value": "21.09-27.09.26|5",
+              "text": "VT2609-B03 Karlsruhe · 24.09.26 · AVG Karlsruhe"
+            },
+            {
+              "value": "21.09-27.09.26|8",
+              "text": "VT2609-B04 Saarbrücken · 24.09.26 · Saarbahn GmbH"
+            },
+            {
+              "value": "21.09-27.09.26|0",
+              "text": "VT2609-B05 Darmstadt · 24.09.26 · HEAG mobilo"
+            },
+            {
+              "value": "21.09-27.09.26|4",
+              "text": "VT2609-B06 Nürnberg · 24.09.26 · DB InfraGO · RB Süd"
+            },
+            {
+              "value": "21.09-27.09.26|9",
+              "text": "VT2609-B06 Nürnberg · 24.09.26 · DB InfraGO · RB Süd"
+            },
+            {
+              "value": "21.09-27.09.26|10",
+              "text": "VT2609-B01 Frankfurt · 25.09.26 · DB InfraGO · RB Mitte"
+            },
+            {
+              "value": "21.09-27.09.26|12",
+              "text": "VT2609-B01 Frankfurt · 25.09.26 · DB InfraGO · RB Mitte"
+            },
+            {
+              "value": "21.09-27.09.26|13",
+              "text": "VT2609-B01 Frankfurt · 25.09.26 · DB InfraGO · RB Mitte"
+            },
+            {
+              "value": "21.09-27.09.26|15",
+              "text": "VT2609-B02 Mannheim · 25.09.26 · DB InfraGO · RB Südwest"
+            },
+            {
+              "value": "21.09-27.09.26|17",
+              "text": "VT2609-B03 Karlsruhe · 25.09.26 · AVG Karlsruhe"
+            },
+            {
+              "value": "21.09-27.09.26|18",
+              "text": "VT2609-B04 Saarbrücken · 25.09.26 · Saarbahn GmbH"
+            },
+            {
+              "value": "21.09-27.09.26|11",
+              "text": "VT2609-B05 Darmstadt · 25.09.26 · HEAG mobilo"
+            },
+            {
+              "value": "21.09-27.09.26|16",
+              "text": "VT2609-B06 Nürnberg · 25.09.26 · DB InfraGO · RB Süd"
+            },
+            {
+              "value": "21.09-27.09.26|14",
+              "text": "VT2609-B07 Kaiserslautern · 25.09.26 · DB InfraGO · RB Südwest"
+            },
+            {
+              "value": "21.09-27.09.26|21",
+              "text": "VT2609-B01 Frankfurt · 26.09.26 · DB InfraGO · RB Mitte"
+            },
+            {
+              "value": "21.09-27.09.26|22",
+              "text": "VT2609-B01 Frankfurt · 26.09.26 · DB InfraGO · RB Mitte"
+            },
+            {
+              "value": "21.09-27.09.26|23",
+              "text": "VT2609-B01 Frankfurt · 26.09.26 · DB InfraGO · RB Mitte"
+            },
+            {
+              "value": "21.09-27.09.26|24",
+              "text": "VT2609-B02 Mannheim · 26.09.26 · DB InfraGO · RB Südwest"
+            },
+            {
+              "value": "21.09-27.09.26|27",
+              "text": "VT2609-B02 Mannheim · 26.09.26 · DB InfraGO · RB Südwest"
+            },
+            {
+              "value": "21.09-27.09.26|26",
+              "text": "VT2609-B03 Karlsruhe · 26.09.26 · AVG Karlsruhe"
+            },
+            {
+              "value": "21.09-27.09.26|28",
+              "text": "VT2609-B03 Karlsruhe · 26.09.26 · AVG Karlsruhe"
+            },
+            {
+              "value": "21.09-27.09.26|29",
+              "text": "VT2609-B04 Saarbrücken · 26.09.26 · Saarbahn GmbH"
+            },
+            {
+              "value": "21.09-27.09.26|19",
+              "text": "VT2609-B05 Darmstadt · 26.09.26 · HEAG mobilo"
+            },
+            {
+              "value": "21.09-27.09.26|20",
+              "text": "VT2609-B05 Darmstadt · 26.09.26 · HEAG mobilo"
+            },
+            {
+              "value": "21.09-27.09.26|25",
+              "text": "VT2609-B06 Nürnberg · 26.09.26 · DB InfraGO · RB Süd"
+            },
+            {
+              "value": "21.09-27.09.26|30",
+              "text": "VT2609-B06 Nürnberg · 26.09.26 · DB InfraGO · RB Süd"
+            },
+            {
+              "value": "21.09-27.09.26|31",
+              "text": "VT2609-B01 Frankfurt · 27.09.26 · DB InfraGO · RB Mitte"
+            },
+            {
+              "value": "21.09-27.09.26|34",
+              "text": "VT2609-B02 Mannheim · 27.09.26 · DB InfraGO · RB Südwest"
+            },
+            {
+              "value": "21.09-27.09.26|36",
+              "text": "VT2609-B03 Karlsruhe · 27.09.26 · AVG Karlsruhe"
+            },
+            {
+              "value": "21.09-27.09.26|37",
+              "text": "VT2609-B04 Saarbrücken · 27.09.26 · Saarbahn GmbH"
+            },
+            {
+              "value": "21.09-27.09.26|32",
+              "text": "VT2609-B05 Darmstadt · 27.09.26 · HEAG mobilo"
+            },
+            {
+              "value": "21.09-27.09.26|35",
+              "text": "VT2609-B06 Nürnberg · 27.09.26 · DB InfraGO · RB Süd"
+            },
+            {
+              "value": "21.09-27.09.26|33",
+              "text": "VT2609-B07 Kaiserslautern · 27.09.26 · DB InfraGO · RB Südwest"
+            },
+            {
+              "value": "28.09-04.10.26|0",
+              "text": "VT2609-B01 Frankfurt · 28.09.26 · DB InfraGO · RB Mitte"
+            },
+            {
+              "value": "28.09-04.10.26|6",
+              "text": "VT2609-B02 Mannheim · 28.09.26 · DB InfraGO · RB Südwest"
+            },
+            {
+              "value": "28.09-04.10.26|4",
+              "text": "VT2609-B03 Karlsruhe · 28.09.26 · AVG Karlsruhe"
+            },
+            {
+              "value": "28.09-04.10.26|7",
+              "text": "VT2609-B03 Karlsruhe · 28.09.26 · AVG Karlsruhe"
+            },
+            {
+              "value": "28.09-04.10.26|5",
+              "text": "VT2609-B04 Saarbrücken · 28.09.26 · Saarbahn GmbH"
+            },
+            {
+              "value": "28.09-04.10.26|9",
+              "text": "VT2609-B04 Saarbrücken · 28.09.26 · Saarbahn GmbH"
+            },
+            {
+              "value": "28.09-04.10.26|10",
+              "text": "VT2609-B04 Saarbrücken · 28.09.26 · Saarbahn GmbH"
+            },
+            {
+              "value": "28.09-04.10.26|1",
+              "text": "VT2609-B05 Darmstadt · 28.09.26 · HEAG mobilo"
+            },
+            {
+              "value": "28.09-04.10.26|11",
+              "text": "VT2609-B06 Nürnberg · 28.09.26 · DB InfraGO · RB Süd"
+            },
+            {
+              "value": "28.09-04.10.26|2",
+              "text": "VT2609-B07 Kaiserslautern · 28.09.26 · DB InfraGO · RB Südwest"
+            },
+            {
+              "value": "28.09-04.10.26|3",
+              "text": "VT2609-B07 Kaiserslautern · 28.09.26 · DB InfraGO · RB Südwest"
+            },
+            {
+              "value": "28.09-04.10.26|8",
+              "text": "VT2609-B07 Kaiserslautern · 28.09.26 · DB InfraGO · RB Südwest"
+            },
+            {
+              "value": "28.09-04.10.26|14",
+              "text": "VT2609-B02 Mannheim · 29.09.26 · DB InfraGO · RB Südwest"
+            },
+            {
+              "value": "28.09-04.10.26|16",
+              "text": "VT2609-B02 Mannheim · 29.09.26 · DB InfraGO · RB Südwest"
+            },
+            {
+              "value": "28.09-04.10.26|17",
+              "text": "VT2609-B02 Mannheim · 29.09.26 · DB InfraGO · RB Südwest"
+            },
+            {
+              "value": "28.09-04.10.26|15",
+              "text": "VT2609-B03 Karlsruhe · 29.09.26 · AVG Karlsruhe"
+            },
+            {
+              "value": "28.09-04.10.26|18",
+              "text": "VT2609-B03 Karlsruhe · 29.09.26 · AVG Karlsruhe"
+            },
+            {
+              "value": "28.09-04.10.26|19",
+              "text": "VT2609-B04 Saarbrücken · 29.09.26 · Saarbahn GmbH"
+            },
+            {
+              "value": "28.09-04.10.26|12",
+              "text": "VT2609-B05 Darmstadt · 29.09.26 · HEAG mobilo"
+            },
+            {
+              "value": "28.09-04.10.26|13",
+              "text": "VT2609-B07 Kaiserslautern · 29.09.26 · DB InfraGO · RB Südwest"
+            },
+            {
+              "value": "28.09-04.10.26|20",
+              "text": "VT2609-B01 Frankfurt · 30.09.26 · DB InfraGO · RB Mitte"
+            },
+            {
+              "value": "28.09-04.10.26|22",
+              "text": "VT2609-B03 Karlsruhe · 30.09.26 · AVG Karlsruhe"
+            },
+            {
+              "value": "28.09-04.10.26|21",
+              "text": "VT2609-B07 Kaiserslautern · 30.09.26 · DB InfraGO · RB Südwest"
+            },
+            {
+              "value": "28.09-04.10.26|24",
+              "text": "VT2609-B01 Frankfurt · 01.10.26 · DB InfraGO · RB Mitte"
+            },
+            {
+              "value": "28.09-04.10.26|25",
+              "text": "VT2609-B01 Frankfurt · 01.10.26 · DB InfraGO · RB Mitte"
+            },
+            {
+              "value": "28.09-04.10.26|26",
+              "text": "VT2609-B02 Mannheim · 01.10.26 · DB InfraGO · RB Südwest"
+            },
+            {
+              "value": "28.09-04.10.26|28",
+              "text": "VT2609-B03 Karlsruhe · 01.10.26 · AVG Karlsruhe"
+            },
+            {
+              "value": "28.09-04.10.26|29",
+              "text": "VT2609-B04 Saarbrücken · 01.10.26 · Saarbahn GmbH"
+            },
+            {
+              "value": "28.09-04.10.26|23",
+              "text": "VT2609-B05 Darmstadt · 01.10.26 · HEAG mobilo"
+            },
+            {
+              "value": "28.09-04.10.26|27",
+              "text": "VT2609-B06 Nürnberg · 01.10.26 · DB InfraGO · RB Süd"
+            },
+            {
+              "value": "28.09-04.10.26|30",
+              "text": "VT2609-B06 Nürnberg · 01.10.26 · DB InfraGO · RB Süd"
+            },
+            {
+              "value": "28.09-04.10.26|32",
+              "text": "VT2609-B02 Mannheim · 02.10.26 · DB InfraGO · RB Südwest"
+            },
+            {
+              "value": "28.09-04.10.26|33",
+              "text": "VT2609-B02 Mannheim · 02.10.26 · DB InfraGO · RB Südwest"
+            },
+            {
+              "value": "28.09-04.10.26|35",
+              "text": "VT2609-B04 Saarbrücken · 02.10.26 · Saarbahn GmbH"
+            },
+            {
+              "value": "28.09-04.10.26|31",
+              "text": "VT2609-B05 Darmstadt · 02.10.26 · HEAG mobilo"
+            },
+            {
+              "value": "28.09-04.10.26|36",
+              "text": "VT2609-B06 Nürnberg · 02.10.26 · DB InfraGO · RB Süd"
+            },
+            {
+              "value": "28.09-04.10.26|34",
+              "text": "VT2609-B07 Kaiserslautern · 02.10.26 · DB InfraGO · RB Südwest"
+            },
+            {
+              "value": "28.09-04.10.26|38",
+              "text": "VT2609-B01 Frankfurt · 03.10.26 · DB InfraGO · RB Mitte"
+            },
+            {
+              "value": "28.09-04.10.26|40",
+              "text": "VT2609-B02 Mannheim · 03.10.26 · DB InfraGO · RB Südwest"
+            },
+            {
+              "value": "28.09-04.10.26|42",
+              "text": "VT2609-B03 Karlsruhe · 03.10.26 · AVG Karlsruhe"
+            },
+            {
+              "value": "28.09-04.10.26|43",
+              "text": "VT2609-B04 Saarbrücken · 03.10.26 · Saarbahn GmbH"
+            },
+            {
+              "value": "28.09-04.10.26|37",
+              "text": "VT2609-B05 Darmstadt · 03.10.26 · HEAG mobilo"
+            },
+            {
+              "value": "28.09-04.10.26|41",
+              "text": "VT2609-B06 Nürnberg · 03.10.26 · DB InfraGO · RB Süd"
+            },
+            {
+              "value": "28.09-04.10.26|39",
+              "text": "VT2609-B07 Kaiserslautern · 03.10.26 · DB InfraGO · RB Südwest"
+            },
+            {
+              "value": "28.09-04.10.26|45",
+              "text": "VT2609-B01 Frankfurt · 04.10.26 · DB InfraGO · RB Mitte"
+            },
+            {
+              "value": "28.09-04.10.26|48",
+              "text": "VT2609-B02 Mannheim · 04.10.26 · DB InfraGO · RB Südwest"
+            },
+            {
+              "value": "28.09-04.10.26|50",
+              "text": "VT2609-B03 Karlsruhe · 04.10.26 · AVG Karlsruhe"
+            },
+            {
+              "value": "28.09-04.10.26|51",
+              "text": "VT2609-B04 Saarbrücken · 04.10.26 · Saarbahn GmbH"
+            },
+            {
+              "value": "28.09-04.10.26|44",
+              "text": "VT2609-B05 Darmstadt · 04.10.26 · HEAG mobilo"
+            },
+            {
+              "value": "28.09-04.10.26|49",
+              "text": "VT2609-B06 Nürnberg · 04.10.26 · DB InfraGO · RB Süd"
+            },
+            {
+              "value": "28.09-04.10.26|46",
+              "text": "VT2609-B07 Kaiserslautern · 04.10.26 · DB InfraGO · RB Südwest"
+            },
+            {
+              "value": "28.09-04.10.26|47",
+              "text": "VT2609-B07 Kaiserslautern · 04.10.26 · DB InfraGO · RB Südwest"
+            },
+            {
+              "value": "05.10-11.10.26|0",
+              "text": "VT2609-B01 Frankfurt · 05.10.26 · DB InfraGO · RB Mitte"
+            },
+            {
+              "value": "05.10-11.10.26|1",
+              "text": "VT2609-B07 Kaiserslautern · 05.10.26 · DB InfraGO · RB Südwest"
+            },
+            {
+              "value": "05.10-11.10.26|2",
+              "text": "VT2609-B01 Frankfurt · 06.10.26 · DB InfraGO · RB Mitte"
+            },
+            {
+              "value": "05.10-11.10.26|4",
+              "text": "VT2609-B02 Mannheim · 06.10.26 · DB InfraGO · RB Südwest"
+            },
+            {
+              "value": "05.10-11.10.26|6",
+              "text": "VT2609-B03 Karlsruhe · 06.10.26 · AVG Karlsruhe"
+            },
+            {
+              "value": "05.10-11.10.26|8",
+              "text": "VT2609-B03 Karlsruhe · 06.10.26 · AVG Karlsruhe"
+            },
+            {
+              "value": "05.10-11.10.26|7",
+              "text": "VT2609-B04 Saarbrücken · 06.10.26 · Saarbahn GmbH"
+            },
+            {
+              "value": "05.10-11.10.26|10",
+              "text": "VT2609-B04 Saarbrücken · 06.10.26 · Saarbahn GmbH"
+            },
+            {
+              "value": "05.10-11.10.26|3",
+              "text": "VT2609-B05 Darmstadt · 06.10.26 · HEAG mobilo"
+            },
+            {
+              "value": "05.10-11.10.26|11",
+              "text": "VT2609-B06 Nürnberg · 06.10.26 · DB InfraGO · RB Süd"
+            },
+            {
+              "value": "05.10-11.10.26|5",
+              "text": "VT2609-B07 Kaiserslautern · 06.10.26 · DB InfraGO · RB Südwest"
+            },
+            {
+              "value": "05.10-11.10.26|9",
+              "text": "VT2609-B07 Kaiserslautern · 06.10.26 · DB InfraGO · RB Südwest"
+            },
+            {
+              "value": "05.10-11.10.26|14",
+              "text": "VT2609-B01 Frankfurt · 07.10.26 · DB InfraGO · RB Mitte"
+            },
+            {
+              "value": "05.10-11.10.26|15",
+              "text": "VT2609-B01 Frankfurt · 07.10.26 · DB InfraGO · RB Mitte"
+            },
+            {
+              "value": "05.10-11.10.26|16",
+              "text": "VT2609-B01 Frankfurt · 07.10.26 · DB InfraGO · RB Mitte"
+            },
+            {
+              "value": "05.10-11.10.26|17",
+              "text": "VT2609-B02 Mannheim · 07.10.26 · DB InfraGO · RB Südwest"
+            },
+            {
+              "value": "05.10-11.10.26|20",
+              "text": "VT2609-B02 Mannheim · 07.10.26 · DB InfraGO · RB Südwest"
+            },
+            {
+              "value": "05.10-11.10.26|21",
+              "text": "VT2609-B02 Mannheim · 07.10.26 · DB InfraGO · RB Südwest"
+            },
+            {
+              "value": "05.10-11.10.26|19",
+              "text": "VT2609-B03 Karlsruhe · 07.10.26 · AVG Karlsruhe"
+            },
+            {
+              "value": "05.10-11.10.26|22",
+              "text": "VT2609-B03 Karlsruhe · 07.10.26 · AVG Karlsruhe"
+            },
+            {
+              "value": "05.10-11.10.26|23",
+              "text": "VT2609-B04 Saarbrücken · 07.10.26 · Saarbahn GmbH"
+            },
+            {
+              "value": "05.10-11.10.26|24",
+              "text": "VT2609-B04 Saarbrücken · 07.10.26 · Saarbahn GmbH"
+            },
+            {
+              "value": "05.10-11.10.26|12",
+              "text": "VT2609-B05 Darmstadt · 07.10.26 · HEAG mobilo"
+            },
+            {
+              "value": "05.10-11.10.26|13",
+              "text": "VT2609-B05 Darmstadt · 07.10.26 · HEAG mobilo"
+            },
+            {
+              "value": "05.10-11.10.26|18",
+              "text": "VT2609-B06 Nürnberg · 07.10.26 · DB InfraGO · RB Süd"
+            },
+            {
+              "value": "05.10-11.10.26|25",
+              "text": "VT2609-B06 Nürnberg · 07.10.26 · DB InfraGO · RB Süd"
+            },
+            {
+              "value": "12.10-18.10.26|1",
+              "text": "Baustelle 2 · 12.10.26"
+            },
+            {
+              "value": "12.10-18.10.26|2",
+              "text": "Baustelle 3 · 12.10.26"
+            },
+            {
+              "value": "12.10-18.10.26|3",
+              "text": "Baustelle 4 · 12.10.26"
+            },
+            {
+              "value": "12.10-18.10.26|0",
+              "text": "VT10-PSF Prüfschein-Probe · 12.10.26"
+            }
+          ]
+        },
+        "postfaecher": [
+          {
+            "value": "21.09-27.09.26|1",
+            "text": "VT2609-B01 Frankfurt · 24.09.26 · DB InfraGO · RB Mitte",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen (1)",
+              "aus": false,
+              "anzahl": 1,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "21.09-27.09.26|2",
+            "text": "VT2609-B01 Frankfurt · 24.09.26 · DB InfraGO · RB Mitte",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "21.09-27.09.26|3",
+            "text": "VT2609-B02 Mannheim · 24.09.26 · DB InfraGO · RB Südwest",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "21.09-27.09.26|6",
+            "text": "VT2609-B02 Mannheim · 24.09.26 · DB InfraGO · RB Südwest",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen (1)",
+              "aus": false,
+              "anzahl": 1,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "21.09-27.09.26|7",
+            "text": "VT2609-B02 Mannheim · 24.09.26 · DB InfraGO · RB Südwest",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen (1)",
+              "aus": false,
+              "anzahl": 1,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "21.09-27.09.26|5",
+            "text": "VT2609-B03 Karlsruhe · 24.09.26 · AVG Karlsruhe",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen (1)",
+              "aus": false,
+              "anzahl": 1,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "21.09-27.09.26|8",
+            "text": "VT2609-B04 Saarbrücken · 24.09.26 · Saarbahn GmbH",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen (1)",
+              "aus": false,
+              "anzahl": 1,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "21.09-27.09.26|0",
+            "text": "VT2609-B05 Darmstadt · 24.09.26 · HEAG mobilo",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen (1)",
+              "aus": false,
+              "anzahl": 1,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "21.09-27.09.26|4",
+            "text": "VT2609-B06 Nürnberg · 24.09.26 · DB InfraGO · RB Süd",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen (1)",
+              "aus": false,
+              "anzahl": 1,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "21.09-27.09.26|9",
+            "text": "VT2609-B06 Nürnberg · 24.09.26 · DB InfraGO · RB Süd",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "21.09-27.09.26|10",
+            "text": "VT2609-B01 Frankfurt · 25.09.26 · DB InfraGO · RB Mitte",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen (1)",
+              "aus": false,
+              "anzahl": 1,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "21.09-27.09.26|12",
+            "text": "VT2609-B01 Frankfurt · 25.09.26 · DB InfraGO · RB Mitte",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "21.09-27.09.26|13",
+            "text": "VT2609-B01 Frankfurt · 25.09.26 · DB InfraGO · RB Mitte",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "21.09-27.09.26|15",
+            "text": "VT2609-B02 Mannheim · 25.09.26 · DB InfraGO · RB Südwest",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen (1)",
+              "aus": false,
+              "anzahl": 1,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "21.09-27.09.26|17",
+            "text": "VT2609-B03 Karlsruhe · 25.09.26 · AVG Karlsruhe",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "21.09-27.09.26|18",
+            "text": "VT2609-B04 Saarbrücken · 25.09.26 · Saarbahn GmbH",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen (1)",
+              "aus": false,
+              "anzahl": 1,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "21.09-27.09.26|11",
+            "text": "VT2609-B05 Darmstadt · 25.09.26 · HEAG mobilo",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "21.09-27.09.26|16",
+            "text": "VT2609-B06 Nürnberg · 25.09.26 · DB InfraGO · RB Süd",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "21.09-27.09.26|14",
+            "text": "VT2609-B07 Kaiserslautern · 25.09.26 · DB InfraGO · RB Südwest",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen (1)",
+              "aus": false,
+              "anzahl": 1,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "21.09-27.09.26|21",
+            "text": "VT2609-B01 Frankfurt · 26.09.26 · DB InfraGO · RB Mitte",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen (1)",
+              "aus": false,
+              "anzahl": 1,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "21.09-27.09.26|22",
+            "text": "VT2609-B01 Frankfurt · 26.09.26 · DB InfraGO · RB Mitte",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "21.09-27.09.26|23",
+            "text": "VT2609-B01 Frankfurt · 26.09.26 · DB InfraGO · RB Mitte",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "21.09-27.09.26|24",
+            "text": "VT2609-B02 Mannheim · 26.09.26 · DB InfraGO · RB Südwest",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "21.09-27.09.26|27",
+            "text": "VT2609-B02 Mannheim · 26.09.26 · DB InfraGO · RB Südwest",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "21.09-27.09.26|26",
+            "text": "VT2609-B03 Karlsruhe · 26.09.26 · AVG Karlsruhe",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "21.09-27.09.26|28",
+            "text": "VT2609-B03 Karlsruhe · 26.09.26 · AVG Karlsruhe",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "21.09-27.09.26|29",
+            "text": "VT2609-B04 Saarbrücken · 26.09.26 · Saarbahn GmbH",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "21.09-27.09.26|19",
+            "text": "VT2609-B05 Darmstadt · 26.09.26 · HEAG mobilo",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "21.09-27.09.26|20",
+            "text": "VT2609-B05 Darmstadt · 26.09.26 · HEAG mobilo",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "21.09-27.09.26|25",
+            "text": "VT2609-B06 Nürnberg · 26.09.26 · DB InfraGO · RB Süd",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen (1)",
+              "aus": false,
+              "anzahl": 1,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "21.09-27.09.26|30",
+            "text": "VT2609-B06 Nürnberg · 26.09.26 · DB InfraGO · RB Süd",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "21.09-27.09.26|31",
+            "text": "VT2609-B01 Frankfurt · 27.09.26 · DB InfraGO · RB Mitte",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "21.09-27.09.26|34",
+            "text": "VT2609-B02 Mannheim · 27.09.26 · DB InfraGO · RB Südwest",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "21.09-27.09.26|36",
+            "text": "VT2609-B03 Karlsruhe · 27.09.26 · AVG Karlsruhe",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "21.09-27.09.26|37",
+            "text": "VT2609-B04 Saarbrücken · 27.09.26 · Saarbahn GmbH",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "21.09-27.09.26|32",
+            "text": "VT2609-B05 Darmstadt · 27.09.26 · HEAG mobilo",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "21.09-27.09.26|35",
+            "text": "VT2609-B06 Nürnberg · 27.09.26 · DB InfraGO · RB Süd",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "21.09-27.09.26|33",
+            "text": "VT2609-B07 Kaiserslautern · 27.09.26 · DB InfraGO · RB Südwest",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|0",
+            "text": "VT2609-B01 Frankfurt · 28.09.26 · DB InfraGO · RB Mitte",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen (1)",
+              "aus": false,
+              "anzahl": 1,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|6",
+            "text": "VT2609-B02 Mannheim · 28.09.26 · DB InfraGO · RB Südwest",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|4",
+            "text": "VT2609-B03 Karlsruhe · 28.09.26 · AVG Karlsruhe",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|7",
+            "text": "VT2609-B03 Karlsruhe · 28.09.26 · AVG Karlsruhe",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|5",
+            "text": "VT2609-B04 Saarbrücken · 28.09.26 · Saarbahn GmbH",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|9",
+            "text": "VT2609-B04 Saarbrücken · 28.09.26 · Saarbahn GmbH",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|10",
+            "text": "VT2609-B04 Saarbrücken · 28.09.26 · Saarbahn GmbH",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|1",
+            "text": "VT2609-B05 Darmstadt · 28.09.26 · HEAG mobilo",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|11",
+            "text": "VT2609-B06 Nürnberg · 28.09.26 · DB InfraGO · RB Süd",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|2",
+            "text": "VT2609-B07 Kaiserslautern · 28.09.26 · DB InfraGO · RB Südwest",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|3",
+            "text": "VT2609-B07 Kaiserslautern · 28.09.26 · DB InfraGO · RB Südwest",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen (1)",
+              "aus": false,
+              "anzahl": 1,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|8",
+            "text": "VT2609-B07 Kaiserslautern · 28.09.26 · DB InfraGO · RB Südwest",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|14",
+            "text": "VT2609-B02 Mannheim · 29.09.26 · DB InfraGO · RB Südwest",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen (1)",
+              "aus": false,
+              "anzahl": 1,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|16",
+            "text": "VT2609-B02 Mannheim · 29.09.26 · DB InfraGO · RB Südwest",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|17",
+            "text": "VT2609-B02 Mannheim · 29.09.26 · DB InfraGO · RB Südwest",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|15",
+            "text": "VT2609-B03 Karlsruhe · 29.09.26 · AVG Karlsruhe",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen (1)",
+              "aus": false,
+              "anzahl": 1,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|18",
+            "text": "VT2609-B03 Karlsruhe · 29.09.26 · AVG Karlsruhe",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|19",
+            "text": "VT2609-B04 Saarbrücken · 29.09.26 · Saarbahn GmbH",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|12",
+            "text": "VT2609-B05 Darmstadt · 29.09.26 · HEAG mobilo",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|13",
+            "text": "VT2609-B07 Kaiserslautern · 29.09.26 · DB InfraGO · RB Südwest",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen (1)",
+              "aus": false,
+              "anzahl": 1,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|20",
+            "text": "VT2609-B01 Frankfurt · 30.09.26 · DB InfraGO · RB Mitte",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|22",
+            "text": "VT2609-B03 Karlsruhe · 30.09.26 · AVG Karlsruhe",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|21",
+            "text": "VT2609-B07 Kaiserslautern · 30.09.26 · DB InfraGO · RB Südwest",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|24",
+            "text": "VT2609-B01 Frankfurt · 01.10.26 · DB InfraGO · RB Mitte",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|25",
+            "text": "VT2609-B01 Frankfurt · 01.10.26 · DB InfraGO · RB Mitte",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|26",
+            "text": "VT2609-B02 Mannheim · 01.10.26 · DB InfraGO · RB Südwest",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|28",
+            "text": "VT2609-B03 Karlsruhe · 01.10.26 · AVG Karlsruhe",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|29",
+            "text": "VT2609-B04 Saarbrücken · 01.10.26 · Saarbahn GmbH",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|23",
+            "text": "VT2609-B05 Darmstadt · 01.10.26 · HEAG mobilo",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|27",
+            "text": "VT2609-B06 Nürnberg · 01.10.26 · DB InfraGO · RB Süd",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen (1)",
+              "aus": false,
+              "anzahl": 1,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|30",
+            "text": "VT2609-B06 Nürnberg · 01.10.26 · DB InfraGO · RB Süd",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|32",
+            "text": "VT2609-B02 Mannheim · 02.10.26 · DB InfraGO · RB Südwest",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|33",
+            "text": "VT2609-B02 Mannheim · 02.10.26 · DB InfraGO · RB Südwest",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|35",
+            "text": "VT2609-B04 Saarbrücken · 02.10.26 · Saarbahn GmbH",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen (1)",
+              "aus": false,
+              "anzahl": 1,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|31",
+            "text": "VT2609-B05 Darmstadt · 02.10.26 · HEAG mobilo",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|36",
+            "text": "VT2609-B06 Nürnberg · 02.10.26 · DB InfraGO · RB Süd",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen (1)",
+              "aus": false,
+              "anzahl": 1,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|34",
+            "text": "VT2609-B07 Kaiserslautern · 02.10.26 · DB InfraGO · RB Südwest",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|38",
+            "text": "VT2609-B01 Frankfurt · 03.10.26 · DB InfraGO · RB Mitte",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|40",
+            "text": "VT2609-B02 Mannheim · 03.10.26 · DB InfraGO · RB Südwest",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|42",
+            "text": "VT2609-B03 Karlsruhe · 03.10.26 · AVG Karlsruhe",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|43",
+            "text": "VT2609-B04 Saarbrücken · 03.10.26 · Saarbahn GmbH",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|37",
+            "text": "VT2609-B05 Darmstadt · 03.10.26 · HEAG mobilo",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|41",
+            "text": "VT2609-B06 Nürnberg · 03.10.26 · DB InfraGO · RB Süd",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|39",
+            "text": "VT2609-B07 Kaiserslautern · 03.10.26 · DB InfraGO · RB Südwest",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|45",
+            "text": "VT2609-B01 Frankfurt · 04.10.26 · DB InfraGO · RB Mitte",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|48",
+            "text": "VT2609-B02 Mannheim · 04.10.26 · DB InfraGO · RB Südwest",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|50",
+            "text": "VT2609-B03 Karlsruhe · 04.10.26 · AVG Karlsruhe",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|51",
+            "text": "VT2609-B04 Saarbrücken · 04.10.26 · Saarbahn GmbH",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|44",
+            "text": "VT2609-B05 Darmstadt · 04.10.26 · HEAG mobilo",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|49",
+            "text": "VT2609-B06 Nürnberg · 04.10.26 · DB InfraGO · RB Süd",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|46",
+            "text": "VT2609-B07 Kaiserslautern · 04.10.26 · DB InfraGO · RB Südwest",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "28.09-04.10.26|47",
+            "text": "VT2609-B07 Kaiserslautern · 04.10.26 · DB InfraGO · RB Südwest",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "05.10-11.10.26|0",
+            "text": "VT2609-B01 Frankfurt · 05.10.26 · DB InfraGO · RB Mitte",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "05.10-11.10.26|1",
+            "text": "VT2609-B07 Kaiserslautern · 05.10.26 · DB InfraGO · RB Südwest",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "05.10-11.10.26|2",
+            "text": "VT2609-B01 Frankfurt · 06.10.26 · DB InfraGO · RB Mitte",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "05.10-11.10.26|4",
+            "text": "VT2609-B02 Mannheim · 06.10.26 · DB InfraGO · RB Südwest",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "05.10-11.10.26|6",
+            "text": "VT2609-B03 Karlsruhe · 06.10.26 · AVG Karlsruhe",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "05.10-11.10.26|8",
+            "text": "VT2609-B03 Karlsruhe · 06.10.26 · AVG Karlsruhe",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "05.10-11.10.26|7",
+            "text": "VT2609-B04 Saarbrücken · 06.10.26 · Saarbahn GmbH",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "05.10-11.10.26|10",
+            "text": "VT2609-B04 Saarbrücken · 06.10.26 · Saarbahn GmbH",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "05.10-11.10.26|3",
+            "text": "VT2609-B05 Darmstadt · 06.10.26 · HEAG mobilo",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "05.10-11.10.26|11",
+            "text": "VT2609-B06 Nürnberg · 06.10.26 · DB InfraGO · RB Süd",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "05.10-11.10.26|5",
+            "text": "VT2609-B07 Kaiserslautern · 06.10.26 · DB InfraGO · RB Südwest",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "05.10-11.10.26|9",
+            "text": "VT2609-B07 Kaiserslautern · 06.10.26 · DB InfraGO · RB Südwest",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "05.10-11.10.26|14",
+            "text": "VT2609-B01 Frankfurt · 07.10.26 · DB InfraGO · RB Mitte",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "05.10-11.10.26|15",
+            "text": "VT2609-B01 Frankfurt · 07.10.26 · DB InfraGO · RB Mitte",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "05.10-11.10.26|16",
+            "text": "VT2609-B01 Frankfurt · 07.10.26 · DB InfraGO · RB Mitte",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "05.10-11.10.26|17",
+            "text": "VT2609-B02 Mannheim · 07.10.26 · DB InfraGO · RB Südwest",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "05.10-11.10.26|20",
+            "text": "VT2609-B02 Mannheim · 07.10.26 · DB InfraGO · RB Südwest",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "05.10-11.10.26|21",
+            "text": "VT2609-B02 Mannheim · 07.10.26 · DB InfraGO · RB Südwest",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "05.10-11.10.26|19",
+            "text": "VT2609-B03 Karlsruhe · 07.10.26 · AVG Karlsruhe",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "05.10-11.10.26|22",
+            "text": "VT2609-B03 Karlsruhe · 07.10.26 · AVG Karlsruhe",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "05.10-11.10.26|23",
+            "text": "VT2609-B04 Saarbrücken · 07.10.26 · Saarbahn GmbH",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "05.10-11.10.26|24",
+            "text": "VT2609-B04 Saarbrücken · 07.10.26 · Saarbahn GmbH",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "05.10-11.10.26|12",
+            "text": "VT2609-B05 Darmstadt · 07.10.26 · HEAG mobilo",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "05.10-11.10.26|13",
+            "text": "VT2609-B05 Darmstadt · 07.10.26 · HEAG mobilo",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "05.10-11.10.26|18",
+            "text": "VT2609-B06 Nürnberg · 07.10.26 · DB InfraGO · RB Süd",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "05.10-11.10.26|25",
+            "text": "VT2609-B06 Nürnberg · 07.10.26 · DB InfraGO · RB Süd",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "12.10-18.10.26|1",
+            "text": "Baustelle 2 · 12.10.26",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "12.10-18.10.26|2",
+            "text": "Baustelle 3 · 12.10.26",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "12.10-18.10.26|3",
+            "text": "Baustelle 4 · 12.10.26",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          },
+          {
+            "value": "12.10-18.10.26|0",
+            "text": "VT10-PSF Prüfschein-Probe · 12.10.26",
+            "knopf": {
+              "text": "⬇ Postfach herunterladen",
+              "aus": true,
+              "anzahl": 0,
+              "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+            }
+          }
+        ],
+        "gewaehltes_postfach": {
+          "value": "21.09-27.09.26|1",
+          "text": "VT2609-B01 Frankfurt · 24.09.26 · DB InfraGO · RB Mitte",
+          "knopf": {
+            "text": "⬇ Postfach herunterladen (1)",
+            "aus": false,
+            "anzahl": 1,
+            "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+          }
+        },
+        "knopf": {
+          "text": "⬇ Postfach herunterladen (1)",
+          "aus": false,
+          "anzahl": 1,
+          "titel": "Alle Dokumente dieses Postfachs als ZIP-Archiv, mit Inhaltsverzeichnis als PDF."
+        },
+        "download": {
+          "ok": true,
+          "dateien": [
+            {
+              "name": "Josan_Postfach_Baustelle_VT2609-B01-Frankfurt_2026-10-08.zip",
+              "groesse": 22108
+            }
+          ],
+          "ordner": "C:\\Users\\wilfr\\josan-app\\scripts\\v10\\tmp\\dok\\lnb-postfach-20260911-193434",
+          "toasts": [
+            {
+              "typ": "ok",
+              "text": "✓ Postfach heruntergeladen — 2 Datei(en)"
+            }
+          ],
+          "dauer_s": 6.4,
+          "grund": ""
+        },
+        "datei": {
+          "name": "Josan_Postfach_Baustelle_VT2609-B01-Frankfurt_2026-10-08.zip",
+          "groesse": 22108
+        },
+        "toasts_nach_download": [
+          {
+            "typ": "ok",
+            "text": "✓ Postfach heruntergeladen — 2 Datei(en)"
+          }
+        ],
+        "zip": {
+          "groesse": 22108,
+          "pk": true,
+          "motor": "fflate",
+          "namen": [
+            "001_vt2609-tankbeleg-2-1789121126009.png",
+            "000_Inhaltsverzeichnis.pdf"
+          ],
+          "fehler": ""
+        },
+        "verzeichnis_pfad": "C:\\Users\\wilfr\\josan-app\\scripts\\v10\\tmp\\dok\\lnb-postfach-20260911-193434\\000_Inhaltsverzeichnis.pdf",
+        "verzeichnis_pdf": {
+          "groesse": 67593,
+          "kopf": "%PDF-",
+          "seiten": 1,
+          "fehler": "",
+          "textAnfang": "Dieses Verzeichnis liegt dem Archiv bei. Jede Zeile entspricht einer Datei im Archiv; die Nummer am Dateinamen ist die Nummer in dieser Liste. Inhalt des Postfachs Nr. Datei Art Datum Hinterlegt von Bemerkung 1 vt2609-tankbeleg-2-1789121126009.png Tankbeleg 27.09.2026 M03 Camille Perrin 300,00 € JOSAN-BAHNBETRIEB Einsatzplanung & Controlling Baustellen-Postfach VT2609-B01 Frankfurt Stücke: 1 Erstellt von: LN-Management Josan-Bahnbetrieb · Einsatzplanung — automatisch erzeugt aus dem Josan-Cockpi"
+        },
+        "tankbeleg_zeilen": [
+          {
+            "index": 21,
+            "danach": "27.09.2026",
+            "zellen": [
+              "27.09.2026",
+              "M03 Camille Perrin",
+              "300,00 €",
+              "JOSAN-BAHNBETRIEB"
+            ]
+          }
+        ],
+        "tankbeleg_ohne_datum": []
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-lnb",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 1.5,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · JOSAN"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-11T18:30:31.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lnb\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

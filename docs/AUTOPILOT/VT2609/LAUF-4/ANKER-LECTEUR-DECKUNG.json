@@ -1,0 +1,596 @@
+{
+ "_": "LAUF 4 · K7 · TABLE DE PROPOSITIONS A SIGNER, LOT deckung. Meme forme et meme instrument que ANKER-LECTEUR-K7.json. ETAT : EN COURS -- quatrieme/cinquieme table du lecteur, ouverte le 15.10.2026 sur demande de la coordination (deckung et regression n'avaient jamais ete parcourues jusqu'ici). Ce qui est ecrit ici est decide et prouve par lecture directe du code ; ce qui manque est compte en clair ci-dessous, et `encours: true` le dit a l'instrument, qui ne rougit donc pas sur un nom pas encore decide.",
+ "encours": true,
+ "lots": [
+  "deckung"
+ ],
+ "generateur": "scripts/v10/lauf4/leser-anker.mjs --lots deckung",
+ "verdict": "node scripts/v10/lauf4/leser-anker.mjs --lots deckung --pruefen (code de sortie nu)",
+ "transport": "scripts/v10/lauf4/leser-anker-uebertragen.mjs --lots deckung --schreiben",
+ "propositions": {
+  "resolu": "l'app porte vraiment cette ancre ; le générateur rejoue sa preuve (relevé, notation « classe . » / « attribut [ ] », ou preuve signée pour une table gelée).",
+  "ancre-a-poser": "l'écran existe, rend la valeur lue, et aucune ancre ne la couvre. `poser` nomme le fichier et le composant. C'est la liste qu'une fenêtre d'ancres d'app prend.",
+  "ohne-schirm": "le Drehbuch declare lui-meme que le geste n'a pas d'ecran : il se joue AU BANC SEUL et ne doit porter aucun `lesen[].anker`. Ni a poser, ni resolu — compte a part. Decision de la coordination du 14.10.2026 ; le retrait des citations est une ecriture du generateur du Drehbuch, confiee a K4. La proposition se PROUVE : pour chaque ecran du lecteur, ou il ne resout aucune racine, ou son libelle dit lui-meme qu'il n'y en a pas."
+ },
+ "tete": "ddb4f1d77",
+ "tetePortee": "v2-socle, train 80, redate le 15.10.2026. Verdict mesure a cette tete.",
+ "decisions": {
+  "plan": {
+   "proposition": "ancre-a-poser",
+   "motif": "[REPRIS DE ANKER-LECTEUR-KONTROLLE.json, meme ecran, meme pose] CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `plan`, lire `plan` », et il ne lit AUCUNE VALEUR (0 valeur distincte sur 84 citations). Il n'affirme donc pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Mesure sur les 14 noms de cette famille (334 citations) : tous les 14 sont l'id de leur propre ecran, tous lisent zero valeur. L'ECRAN EXISTE ET SE RESOUT (src/legacy/App.jsx#PlanEdit), ET SA RACINE NE PORTE AUCUNE ANCRE. Les ancres qu'il contient nomment des onglets, des champs, des messages — chacune conditionnelle a un segment ou a un etat. En designer une comme preuve que l'ecran est ouvert serait un FAUX COUVERT, la faute de `note_navg` au LAUF 3 : une ancre qui existe et qui ne distingue pas ce qu'on lui demande. RIEN N'EST INVENTE ICI : l'app fait DEJA exactement cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine (`bericht-leser` BerichtLeser.jsx:183, `dokument-ansicht` DokumentAnsicht.jsx:838, `import-vorschau`, `josan-tiroir`, `kontrolle-vorbereiten`…). La proposition est de suivre cette convention pour les 13 ecrans de cette famille qui ne l'ont pas encore.",
+   "poser": {
+    "datei": "src/legacy/App.jsx",
+    "komponente": "PlanEdit",
+    "von": 6931,
+    "bis": 12217,
+    "quoi": "l'ELEMENT RACINE de l'ecran, avec le nom de la vue lui-meme (`data-anker=\"plan\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "dokumentation": {
+   "proposition": "ancre-a-poser",
+   "motif": "[REPRIS DE ANKER-LECTEUR-KONTROLLE.json, meme ecran, meme pose] CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `dokumentation`, lire `dokumentation` », et il ne lit AUCUNE VALEUR (0 valeur distincte sur 37 citations). Il n'affirme donc pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Mesure sur les 14 noms de cette famille (334 citations) : tous les 14 sont l'id de leur propre ecran, tous lisent zero valeur. L'ECRAN EXISTE ET SE RESOUT (src/modules/dokumentation/components/DokumentationBereich.jsx#DokumentationBereich), ET SA RACINE NE PORTE AUCUNE ANCRE. Les ancres qu'il contient nomment des onglets, des champs, des messages — chacune conditionnelle a un segment ou a un etat. En designer une comme preuve que l'ecran est ouvert serait un FAUX COUVERT, la faute de `note_navg` au LAUF 3 : une ancre qui existe et qui ne distingue pas ce qu'on lui demande. RIEN N'EST INVENTE ICI : l'app fait DEJA exactement cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine (`bericht-leser` BerichtLeser.jsx:183, `dokument-ansicht` DokumentAnsicht.jsx:838, `import-vorschau`, `josan-tiroir`, `kontrolle-vorbereiten`…). La proposition est de suivre cette convention pour les 13 ecrans de cette famille qui ne l'ont pas encore.",
+   "poser": {
+    "datei": "src/modules/dokumentation/components/DokumentationBereich.jsx",
+    "komponente": "DokumentationBereich",
+    "von": 1,
+    "bis": 571,
+    "quoi": "l'ELEMENT RACINE de l'ecran, avec le nom de la vue lui-meme (`data-anker=\"dokumentation\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "datencenter": {
+   "proposition": "ancre-a-poser",
+   "motif": "[REPRIS DE ANKER-LECTEUR-KONTROLLE.json, meme ecran, meme pose] CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `datencenter`, lire `datencenter` », et il ne lit AUCUNE VALEUR (0 valeur distincte sur 14 citations). Il n'affirme donc pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Mesure sur les 14 noms de cette famille (334 citations) : tous les 14 sont l'id de leur propre ecran, tous lisent zero valeur. L'ECRAN EXISTE ET SE RESOUT (src/modules/datencenter/components/DatencenterView.jsx#DatencenterView), ET SA RACINE NE PORTE AUCUNE ANCRE. Les ancres qu'il contient nomment des onglets, des champs, des messages — chacune conditionnelle a un segment ou a un etat. En designer une comme preuve que l'ecran est ouvert serait un FAUX COUVERT, la faute de `note_navg` au LAUF 3 : une ancre qui existe et qui ne distingue pas ce qu'on lui demande. RIEN N'EST INVENTE ICI : l'app fait DEJA exactement cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine (`bericht-leser` BerichtLeser.jsx:183, `dokument-ansicht` DokumentAnsicht.jsx:838, `import-vorschau`, `josan-tiroir`, `kontrolle-vorbereiten`…). La proposition est de suivre cette convention pour les 13 ecrans de cette famille qui ne l'ont pas encore.",
+   "poser": {
+    "datei": "src/modules/datencenter/components/DatencenterView.jsx",
+    "komponente": "DatencenterView",
+    "von": 1,
+    "bis": 807,
+    "quoi": "l'ELEMENT RACINE de l'ecran, avec le nom de la vue lui-meme (`data-anker=\"datencenter\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "postfach": {
+   "proposition": "ancre-a-poser",
+   "motif": "[REPRIS DE ANKER-LECTEUR-KONTROLLE.json, meme ecran, meme pose] CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `postfach`, lire `postfach` », et il ne lit AUCUNE VALEUR (0 valeur distincte sur 27 citations). Il n'affirme donc pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Mesure sur les 14 noms de cette famille (334 citations) : tous les 14 sont l'id de leur propre ecran, tous lisent zero valeur. L'ECRAN EXISTE ET SE RESOUT (src/modules/dateien/components/BaustellenPostfach.jsx#BaustellenPostfach), ET SA RACINE NE PORTE AUCUNE ANCRE. Les ancres qu'il contient nomment des onglets, des champs, des messages — chacune conditionnelle a un segment ou a un etat. En designer une comme preuve que l'ecran est ouvert serait un FAUX COUVERT, la faute de `note_navg` au LAUF 3 : une ancre qui existe et qui ne distingue pas ce qu'on lui demande. RIEN N'EST INVENTE ICI : l'app fait DEJA exactement cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine (`bericht-leser` BerichtLeser.jsx:183, `dokument-ansicht` DokumentAnsicht.jsx:838, `import-vorschau`, `josan-tiroir`, `kontrolle-vorbereiten`…). La proposition est de suivre cette convention pour les 13 ecrans de cette famille qui ne l'ont pas encore.",
+   "poser": {
+    "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
+    "komponente": "BaustellenPostfach",
+    "von": 1,
+    "bis": 1481,
+    "quoi": "l'ELEMENT RACINE de l'ecran, avec le nom de la vue lui-meme (`data-anker=\"postfach\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "unterkunft": {
+   "proposition": "ancre-a-poser",
+   "motif": "[REPRIS DE ANKER-LECTEUR-KONTROLLE.json, meme ecran, meme pose] CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `unterkunft`, lire `unterkunft` », et il ne lit AUCUNE VALEUR (0 valeur distincte sur 28 citations). Il n'affirme donc pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Mesure sur les 14 noms de cette famille (334 citations) : tous les 14 sont l'id de leur propre ecran, tous lisent zero valeur. L'ECRAN EXISTE ET SE RESOUT (src/modules/unterkunft/components/UnterkunftBereich.jsx#UnterkunftBereich), ET SA RACINE NE PORTE AUCUNE ANCRE. Les ancres qu'il contient nomment des onglets, des champs, des messages — chacune conditionnelle a un segment ou a un etat. En designer une comme preuve que l'ecran est ouvert serait un FAUX COUVERT, la faute de `note_navg` au LAUF 3 : une ancre qui existe et qui ne distingue pas ce qu'on lui demande. RIEN N'EST INVENTE ICI : l'app fait DEJA exactement cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine (`bericht-leser` BerichtLeser.jsx:183, `dokument-ansicht` DokumentAnsicht.jsx:838, `import-vorschau`, `josan-tiroir`, `kontrolle-vorbereiten`…). La proposition est de suivre cette convention pour les 13 ecrans de cette famille qui ne l'ont pas encore.",
+   "poser": {
+    "datei": "src/modules/unterkunft/components/UnterkunftBereich.jsx",
+    "komponente": "UnterkunftBereich",
+    "von": 1,
+    "bis": 363,
+    "quoi": "l'ELEMENT RACINE de l'ecran, avec le nom de la vue lui-meme (`data-anker=\"unterkunft\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "fuel": {
+   "proposition": "ancre-a-poser",
+   "motif": "[REPRIS DE ANKER-LECTEUR-KONTROLLE.json, meme ecran, meme pose] CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `fuel`, lire `fuel` », et il ne lit AUCUNE VALEUR (0 valeur distincte sur 7 citations). Il n'affirme donc pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Mesure sur les 14 noms de cette famille (334 citations) : tous les 14 sont l'id de leur propre ecran, tous lisent zero valeur. L'ECRAN EXISTE ET SE RESOUT (src/legacy/App.jsx#KraftstoffFuelView), ET SA RACINE NE PORTE AUCUNE ANCRE. Les ancres qu'il contient nomment des onglets, des champs, des messages — chacune conditionnelle a un segment ou a un etat. En designer une comme preuve que l'ecran est ouvert serait un FAUX COUVERT, la faute de `note_navg` au LAUF 3 : une ancre qui existe et qui ne distingue pas ce qu'on lui demande. RIEN N'EST INVENTE ICI : l'app fait DEJA exactement cette pose en 17 endroits — `<section className=\"bz card\" data-anker=\"bilanz\">` (BilanzSchirm.jsx:39) et les 16 ecrans P5 qui portent leur propre nom sur leur racine (`bericht-leser` BerichtLeser.jsx:183, `dokument-ansicht` DokumentAnsicht.jsx:838, `import-vorschau`, `josan-tiroir`, `kontrolle-vorbereiten`…). La proposition est de suivre cette convention pour les 13 ecrans de cette famille qui ne l'ont pas encore.",
+   "poser": {
+    "datei": "src/legacy/App.jsx",
+    "komponente": "KraftstoffFuelView",
+    "von": 14884,
+    "bis": 15022,
+    "quoi": "l'ELEMENT RACINE de l'ecran, avec le nom de la vue lui-meme (`data-anker=\"fuel\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "monat": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `monat`, lire `monat` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Racine seule du composant (lecture directe du dispatch). L'ecran existe et se resout (`src/legacy/App.jsx#MonatView`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"monat\"` sur l'element racine de `MonatView`.",
+   "poser": {
+    "datei": "src/legacy/App.jsx",
+    "komponente": "MonatView",
+    "von": 12411,
+    "quoi": "l'ELEMENT RACINE de l'ecran « monat », avec le nom de la vue lui-meme (`data-anker=\"monat\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "konto": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `konto`, lire `konto` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Racine seule du composant (lecture directe du dispatch). L'ecran existe et se resout (`src/legacy/App.jsx#KontoView`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"konto\"` sur l'element racine de `KontoView`.",
+   "poser": {
+    "datei": "src/legacy/App.jsx",
+    "komponente": "KontoView",
+    "von": 17645,
+    "quoi": "l'ELEMENT RACINE de l'ecran « konto », avec le nom de la vue lui-meme (`data-anker=\"konto\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "quartal": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `quartal`, lire `quartal` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Racine seule du composant (lecture directe du dispatch). L'ecran existe et se resout (`src/legacy/App.jsx#QuartalView`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"quartal\"` sur l'element racine de `QuartalView`.",
+   "poser": {
+    "datei": "src/legacy/App.jsx",
+    "komponente": "QuartalView",
+    "von": 12564,
+    "quoi": "l'ELEMENT RACINE de l'ecran « quartal », avec le nom de la vue lui-meme (`data-anker=\"quartal\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "showroom": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `showroom`, lire `showroom` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Racine seule du composant (lecture directe du dispatch). L'ecran existe et se resout (`src/legacy/App.jsx#ShowroomView`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"showroom\"` sur l'element racine de `ShowroomView`.",
+   "poser": {
+    "datei": "src/legacy/App.jsx",
+    "komponente": "ShowroomView",
+    "von": 18027,
+    "quoi": "l'ELEMENT RACINE de l'ecran « showroom », avec le nom de la vue lui-meme (`data-anker=\"showroom\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "cockpit": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `cockpit`, lire `cockpit` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Racine seule du composant (lecture directe du dispatch). L'ecran existe et se resout (`src/legacy/App.jsx#Cockpit`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"cockpit\"` sur l'element racine de `Cockpit`.",
+   "poser": {
+    "datei": "src/legacy/App.jsx",
+    "komponente": "Cockpit",
+    "von": 6243,
+    "quoi": "l'ELEMENT RACINE de l'ecran « cockpit », avec le nom de la vue lui-meme (`data-anker=\"cockpit\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "speicher": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `speicher`, lire `speicher` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Racine seule du composant (lecture directe du dispatch). L'ecran existe et se resout (`src/legacy/App.jsx#SpeicherView`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"speicher\"` sur l'element racine de `SpeicherView`.",
+   "poser": {
+    "datei": "src/legacy/App.jsx",
+    "komponente": "SpeicherView",
+    "von": 14734,
+    "quoi": "l'ELEMENT RACINE de l'ecran « speicher », avec le nom de la vue lui-meme (`data-anker=\"speicher\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "matverfolgung": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `matverfolgung`, lire `matverfolgung` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Racine seule du composant (lecture directe du dispatch). L'ecran existe et se resout (`src/legacy/App.jsx#MatVerfolgungStandalone`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"matverfolgung\"` sur l'element racine de `MatVerfolgungStandalone`.",
+   "poser": {
+    "datei": "src/legacy/App.jsx",
+    "komponente": "MatVerfolgungStandalone",
+    "von": 15290,
+    "quoi": "l'ELEMENT RACINE de l'ecran « matverfolgung », avec le nom de la vue lui-meme (`data-anker=\"matverfolgung\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "loehne": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `loehne`, lire `loehne` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Racine seule du composant (lecture directe du dispatch). L'ecran existe et se resout (`src/legacy/App.jsx#LohnSaetzeView`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"loehne\"` sur l'element racine de `LohnSaetzeView`.",
+   "poser": {
+    "datei": "src/legacy/App.jsx",
+    "komponente": "LohnSaetzeView",
+    "von": 14141,
+    "quoi": "l'ELEMENT RACINE de l'ecran « loehne », avec le nom de la vue lui-meme (`data-anker=\"loehne\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "lohn": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `lohn`, lire `lohn` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Racine seule du composant (lecture directe du dispatch). L'ecran existe et se resout (`src/legacy/App.jsx#LohnView`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"lohn\"` sur l'element racine de `LohnView`.",
+   "poser": {
+    "datei": "src/legacy/App.jsx",
+    "komponente": "LohnView",
+    "von": 13743,
+    "quoi": "l'ELEMENT RACINE de l'ecran « lohn », avec le nom de la vue lui-meme (`data-anker=\"lohn\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "lohnmonat": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `lohnmonat`, lire `lohnmonat` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Racine seule du composant (lecture directe du dispatch). L'ecran existe et se resout (`src/legacy/App.jsx#LohnMonatView`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"lohnmonat\"` sur l'element racine de `LohnMonatView`.",
+   "poser": {
+    "datei": "src/legacy/App.jsx",
+    "komponente": "LohnMonatView",
+    "von": 16100,
+    "quoi": "l'ELEMENT RACINE de l'ecran « lohnmonat », avec le nom de la vue lui-meme (`data-anker=\"lohnmonat\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "lohnauto": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `lohnauto`, lire `lohnauto` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Racine seule du composant (lecture directe du dispatch). L'ecran existe et se resout (`src/modules/lohn/components/LohnBereich.jsx#LohnBereich`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"lohnauto\"` sur l'element racine de `LohnBereich`.",
+   "poser": {
+    "datei": "src/modules/lohn/components/LohnBereich.jsx",
+    "komponente": "LohnBereich",
+    "von": 2161,
+    "quoi": "l'ELEMENT RACINE de l'ecran « lohnauto », avec le nom de la vue lui-meme (`data-anker=\"lohnauto\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "abweichungen": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `abweichungen`, lire `abweichungen` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Racine seule du composant (lecture directe du dispatch). L'ecran existe et se resout (`src/modules/audit/components/NkRegister.jsx#NkRegister`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"abweichungen\"` sur l'element racine de `NkRegister`.",
+   "poser": {
+    "datei": "src/modules/audit/components/NkRegister.jsx",
+    "komponente": "NkRegister",
+    "von": 125,
+    "quoi": "l'ELEMENT RACINE de l'ecran « abweichungen », avec le nom de la vue lui-meme (`data-anker=\"abweichungen\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "projekte": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `projekte`, lire `projekte` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Racine seule du composant (lecture directe du dispatch). L'ecran existe et se resout (`src/modules/projekte/components/ProjekteBereich.jsx#ProjekteBereich`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"projekte\"` sur l'element racine de `ProjekteBereich`.",
+   "poser": {
+    "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
+    "komponente": "ProjekteBereich",
+    "von": 141,
+    "quoi": "l'ELEMENT RACINE de l'ecran « projekte », avec le nom de la vue lui-meme (`data-anker=\"projekte\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "notation": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `notation`, lire `notation` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Racine seule du composant (lecture directe du dispatch). L'ecran existe et se resout (`src/modules/notation/components/StellungnahmeBereich.jsx#StellungnahmeBereich`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"notation\"` sur l'element racine de `StellungnahmeBereich`.",
+   "poser": {
+    "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
+    "komponente": "StellungnahmeBereich",
+    "von": 597,
+    "quoi": "l'ELEMENT RACINE de l'ecran « notation », avec le nom de la vue lui-meme (`data-anker=\"notation\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "verlauf": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `verlauf`, lire `verlauf` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Racine seule du composant (lecture directe du dispatch). L'ecran existe et se resout (`src/modules/verlauf/components/VerlaufView.jsx#VerlaufView`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"verlauf\"` sur l'element racine de `VerlaufView`.",
+   "poser": {
+    "datei": "src/modules/verlauf/components/VerlaufView.jsx",
+    "komponente": "VerlaufView",
+    "von": 234,
+    "quoi": "l'ELEMENT RACINE de l'ecran « verlauf », avec le nom de la vue lui-meme (`data-anker=\"verlauf\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "auditmappe": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `auditmappe`, lire `auditmappe` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Racine seule du composant (lecture directe du dispatch). L'ecran existe et se resout (`src/modules/audit/components/AuditMappe.jsx#AuditMappe`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"auditmappe\"` sur l'element racine de `AuditMappe`.",
+   "poser": {
+    "datei": "src/modules/audit/components/AuditMappe.jsx",
+    "komponente": "AuditMappe",
+    "von": 193,
+    "quoi": "l'ELEMENT RACINE de l'ecran « auditmappe », avec le nom de la vue lui-meme (`data-anker=\"auditmappe\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "fzliste": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `fzliste`, lire `fzliste` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Confirme par lecture du dispatch interne (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2113-2125, switch(view)) : chaque onglet du Fuhrpark rend SON PROPRE composant, pas la racine commune du fichier. L'ecran existe et se resout (`src/modules/fuhrpark/components/FuhrparkBereich.jsx#FahrzeuglisteTab`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"fzliste\"` sur l'element racine de `FahrzeuglisteTab`.",
+   "poser": {
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "komponente": "FahrzeuglisteTab",
+    "von": 385,
+    "quoi": "l'ELEMENT RACINE de l'ecran « fzliste », avec le nom de la vue lui-meme (`data-anker=\"fzliste\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "fzzuord": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `fzzuord`, lire `fzzuord` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Confirme par lecture du dispatch interne (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2113-2125, switch(view)) : chaque onglet du Fuhrpark rend SON PROPRE composant, pas la racine commune du fichier. L'ecran existe et se resout (`src/modules/fuhrpark/components/FuhrparkBereich.jsx#ZuordnungTab`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"fzzuord\"` sur l'element racine de `ZuordnungTab`.",
+   "poser": {
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "komponente": "ZuordnungTab",
+    "von": 1350,
+    "quoi": "l'ELEMENT RACINE de l'ecran « fzzuord », avec le nom de la vue lui-meme (`data-anker=\"fzzuord\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "fzprotokoll": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `fzprotokoll`, lire `fzprotokoll` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Confirme par lecture du dispatch interne (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2113-2125, switch(view)) : chaque onglet du Fuhrpark rend SON PROPRE composant, pas la racine commune du fichier. L'ecran existe et se resout (`src/modules/fuhrpark/components/FuhrparkBereich.jsx#ProtokollTab`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"fzprotokoll\"` sur l'element racine de `ProtokollTab`.",
+   "poser": {
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "komponente": "ProtokollTab",
+    "von": 1161,
+    "quoi": "l'ELEMENT RACINE de l'ecran « fzprotokoll », avec le nom de la vue lui-meme (`data-anker=\"fzprotokoll\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "fzpostfach": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `fzpostfach`, lire `fzpostfach` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Confirme par lecture du dispatch interne (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2113-2125, switch(view)) : chaque onglet du Fuhrpark rend SON PROPRE composant, pas la racine commune du fichier. L'ecran existe et se resout (`src/modules/fuhrpark/components/FuhrparkBereich.jsx#PostfachTab`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"fzpostfach\"` sur l'element racine de `PostfachTab`.",
+   "poser": {
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "komponente": "PostfachTab",
+    "von": 1265,
+    "quoi": "l'ELEMENT RACINE de l'ecran « fzpostfach », avec le nom de la vue lui-meme (`data-anker=\"fzpostfach\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "fzfuehrerschein": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `fzfuehrerschein`, lire `fzfuehrerschein` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Confirme par lecture du dispatch interne (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2113-2125, switch(view)) : chaque onglet du Fuhrpark rend SON PROPRE composant, pas la racine commune du fichier. L'ecran existe et se resout (`src/modules/fuhrpark/components/FuhrparkBereich.jsx#FuehrerscheinPanel`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"fzfuehrerschein\"` sur l'element racine de `FuehrerscheinPanel`.",
+   "poser": {
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "komponente": "FuehrerscheinPanel",
+    "von": 881,
+    "quoi": "l'ELEMENT RACINE de l'ecran « fzfuehrerschein », avec le nom de la vue lui-meme (`data-anker=\"fzfuehrerschein\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "fzadac": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `fzadac`, lire `fzadac` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Confirme par lecture du dispatch interne (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2113-2125, switch(view)) : chaque onglet du Fuhrpark rend SON PROPRE composant, pas la racine commune du fichier. L'ecran existe et se resout (`src/modules/fuhrpark/components/FuhrparkBereich.jsx#AdacTab`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"fzadac\"` sur l'element racine de `AdacTab`.",
+   "poser": {
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "komponente": "AdacTab",
+    "von": 1299,
+    "quoi": "l'ELEMENT RACINE de l'ecran « fzadac », avec le nom de la vue lui-meme (`data-anker=\"fzadac\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "fzwartung": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `fzwartung`, lire `fzwartung` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Confirme par lecture du dispatch interne (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2113-2125, switch(view)) : chaque onglet du Fuhrpark rend SON PROPRE composant, pas la racine commune du fichier. L'ecran existe et se resout (`src/modules/fuhrpark/components/FuhrparkBereich.jsx#WartungTab`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"fzwartung\"` sur l'element racine de `WartungTab`.",
+   "poser": {
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "komponente": "WartungTab",
+    "von": 1405,
+    "quoi": "l'ELEMENT RACINE de l'ecran « fzwartung », avec le nom de la vue lui-meme (`data-anker=\"fzwartung\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "fzereignis": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `fzereignis`, lire `fzereignis` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Confirme par lecture du dispatch interne (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2113-2125, switch(view)) : chaque onglet du Fuhrpark rend SON PROPRE composant, pas la racine commune du fichier. L'ecran existe et se resout (`src/modules/fuhrpark/components/FuhrparkBereich.jsx#EreignisseTab`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"fzereignis\"` sur l'element racine de `EreignisseTab`.",
+   "poser": {
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "komponente": "EreignisseTab",
+    "von": 1544,
+    "quoi": "l'ELEMENT RACINE de l'ecran « fzereignis », avec le nom de la vue lui-meme (`data-anker=\"fzereignis\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "fzfahrten": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `fzfahrten`, lire `fzfahrten` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Confirme par lecture du dispatch interne (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2113-2125, switch(view)) : chaque onglet du Fuhrpark rend SON PROPRE composant, pas la racine commune du fichier. L'ecran existe et se resout (`src/modules/fuhrpark/components/FuhrparkBereich.jsx#FahrtenTab`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"fzfahrten\"` sur l'element racine de `FahrtenTab`.",
+   "poser": {
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "komponente": "FahrtenTab",
+    "von": 1746,
+    "quoi": "l'ELEMENT RACINE de l'ecran « fzfahrten », avec le nom de la vue lui-meme (`data-anker=\"fzfahrten\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "fzversicherung": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `fzversicherung`, lire `fzversicherung` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Confirme par lecture du dispatch interne (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2113-2125, switch(view)) : chaque onglet du Fuhrpark rend SON PROPRE composant, pas la racine commune du fichier. L'ecran existe et se resout (`src/modules/fuhrpark/components/FuhrparkBereich.jsx#VersicherungTab`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"fzversicherung\"` sur l'element racine de `VersicherungTab`.",
+   "poser": {
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "komponente": "VersicherungTab",
+    "von": 1852,
+    "quoi": "l'ELEMENT RACINE de l'ecran « fzversicherung », avec le nom de la vue lui-meme (`data-anker=\"fzversicherung\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "fzkosten": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `fzkosten`, lire `fzkosten` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Confirme par lecture du dispatch interne (src/modules/fuhrpark/components/FuhrparkBereich.jsx:2113-2125, switch(view)) : chaque onglet du Fuhrpark rend SON PROPRE composant, pas la racine commune du fichier. L'ecran existe et se resout (`src/modules/fuhrpark/components/FuhrparkBereich.jsx#KfzKostenTab`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"fzkosten\"` sur l'element racine de `KfzKostenTab`.",
+   "poser": {
+    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
+    "komponente": "KfzKostenTab",
+    "von": 1905,
+    "quoi": "l'ELEMENT RACINE de l'ecran « fzkosten », avec le nom de la vue lui-meme (`data-anker=\"fzkosten\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "schulungen": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `schulungen`, lire `schulungen` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Confirme par lecture du dispatch interne (src/modules/verwaltung/components/VerwaltungBereich.jsx:2872-2881) : chaque onglet rend SON PROPRE composant. L'ecran existe et se resout (`src/modules/verwaltung/components/VerwaltungBereich.jsx#SchulungenTab`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"schulungen\"` sur l'element racine de `SchulungenTab`.",
+   "poser": {
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "komponente": "SchulungenTab",
+    "von": 1360,
+    "quoi": "l'ELEMENT RACINE de l'ecran « schulungen », avec le nom de la vue lui-meme (`data-anker=\"schulungen\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "urlaubverw": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `urlaubverw`, lire `urlaubverw` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Confirme par lecture du dispatch interne (src/modules/verwaltung/components/VerwaltungBereich.jsx:2872-2881) : chaque onglet rend SON PROPRE composant. L'ecran existe et se resout (`src/modules/verwaltung/components/VerwaltungBereich.jsx#UrlaubTab`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"urlaubverw\"` sur l'element racine de `UrlaubTab`.",
+   "poser": {
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "komponente": "UrlaubTab",
+    "von": 1576,
+    "quoi": "l'ELEMENT RACINE de l'ecran « urlaubverw », avec le nom de la vue lui-meme (`data-anker=\"urlaubverw\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "kosten": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `kosten`, lire `kosten` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Confirme par lecture du dispatch interne (src/modules/verwaltung/components/VerwaltungBereich.jsx:2872-2881) : chaque onglet rend SON PROPRE composant. L'ecran existe et se resout (`src/modules/verwaltung/components/VerwaltungBereich.jsx#KostenTab`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"kosten\"` sur l'element racine de `KostenTab`.",
+   "poser": {
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "komponente": "KostenTab",
+    "von": 2015,
+    "quoi": "l'ELEMENT RACINE de l'ecran « kosten », avec le nom de la vue lui-meme (`data-anker=\"kosten\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "psakleidung": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `psakleidung`, lire `psakleidung` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Confirme par lecture du dispatch interne (src/modules/verwaltung/components/VerwaltungBereich.jsx:2872-2881) : chaque onglet rend SON PROPRE composant. L'ecran existe et se resout (`src/modules/verwaltung/components/VerwaltungBereich.jsx#PsaKleidungTab`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"psakleidung\"` sur l'element racine de `PsaKleidungTab`.",
+   "poser": {
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "komponente": "PsaKleidungTab",
+    "von": 2488,
+    "quoi": "l'ELEMENT RACINE de l'ecran « psakleidung », avec le nom de la vue lui-meme (`data-anker=\"psakleidung\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "medizinisch": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `medizinisch`, lire `medizinisch` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Confirme par lecture du dispatch interne (src/modules/verwaltung/components/VerwaltungBereich.jsx:2872-2881) : chaque onglet rend SON PROPRE composant. L'ecran existe et se resout (`src/modules/verwaltung/components/VerwaltungBereich.jsx#MedizinischTab`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"medizinisch\"` sur l'element racine de `MedizinischTab`.",
+   "poser": {
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "komponente": "MedizinischTab",
+    "von": 2285,
+    "quoi": "l'ELEMENT RACINE de l'ecran « medizinisch », avec le nom de la vue lui-meme (`data-anker=\"medizinisch\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "bestaetigungen": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `bestaetigungen`, lire `bestaetigungen` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Confirme par lecture du dispatch interne (src/modules/verwaltung/components/VerwaltungBereich.jsx:2872-2881) : chaque onglet rend SON PROPRE composant. L'ecran existe et se resout (`src/modules/verwaltung/components/BestaetigungenTab.jsx#BestaetigungenTab`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"bestaetigungen\"` sur l'element racine de `BestaetigungenTab`.",
+   "poser": {
+    "datei": "src/modules/verwaltung/components/BestaetigungenTab.jsx",
+    "komponente": "BestaetigungenTab",
+    "von": 47,
+    "quoi": "l'ELEMENT RACINE de l'ecran « bestaetigungen », avec le nom de la vue lui-meme (`data-anker=\"bestaetigungen\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "dokumente": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `dokumente`, lire `dokumente` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Confirme par lecture du dispatch interne (src/modules/verwaltung/components/VerwaltungBereich.jsx:2872-2881) : chaque onglet rend SON PROPRE composant. L'ecran existe et se resout (`src/modules/verwaltung/components/VerwaltungBereich.jsx#DokumenteTab`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"dokumente\"` sur l'element racine de `DokumenteTab`.",
+   "poser": {
+    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+    "komponente": "DokumenteTab",
+    "von": 159,
+    "quoi": "l'ELEMENT RACINE de l'ecran « dokumente », avec le nom de la vue lui-meme (`data-anker=\"dokumente\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "todosall": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `todosall`, lire `todosall` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Confirme par lecture du dispatch interne (src/modules/koordination/components/TeamleiterBereich.jsx:1726-1732) : chaque onglet rend SON PROPRE composant. L'ecran existe et se resout (`src/modules/koordination/components/TeamleiterBereich.jsx#AlleAufgaben`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"todosall\"` sur l'element racine de `AlleAufgaben`.",
+   "poser": {
+    "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+    "komponente": "AlleAufgaben",
+    "von": 880,
+    "quoi": "l'ELEMENT RACINE de l'ecran « todosall », avec le nom de la vue lui-meme (`data-anker=\"todosall\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "ziele": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `ziele`, lire `ziele` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Confirme par lecture du dispatch interne (src/modules/koordination/components/TeamleiterBereich.jsx:1726-1732) : chaque onglet rend SON PROPRE composant. L'ecran existe et se resout (`src/modules/koordination/components/TeamleiterBereich.jsx#ZieleTab`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"ziele\"` sur l'element racine de `ZieleTab`.",
+   "poser": {
+    "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+    "komponente": "ZieleTab",
+    "von": 1228,
+    "quoi": "l'ELEMENT RACINE de l'ecran « ziele », avec le nom de la vue lui-meme (`data-anker=\"ziele\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "ueberwachung": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `ueberwachung`, lire `ueberwachung` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Confirme par lecture du dispatch interne (src/modules/koordination/components/TeamleiterBereich.jsx:1726-1732) : chaque onglet rend SON PROPRE composant. L'ecran existe et se resout (`src/modules/koordination/components/TeamleiterBereich.jsx#UeberwachungTab`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"ueberwachung\"` sur l'element racine de `UeberwachungTab`.",
+   "poser": {
+    "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+    "komponente": "UeberwachungTab",
+    "von": 1375,
+    "quoi": "l'ELEMENT RACINE de l'ecran « ueberwachung », avec le nom de la vue lui-meme (`data-anker=\"ueberwachung\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "koord": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `koord`, lire `koord` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Confirme par lecture du dispatch interne (src/modules/koordination/components/TeamleiterBereich.jsx:1726-1732) : chaque onglet rend SON PROPRE composant. L'ecran existe et se resout (`src/modules/koordination/components/TeamleiterBereich.jsx#KoordCockpit`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"koord\"` sur l'element racine de `KoordCockpit`.",
+   "poser": {
+    "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+    "komponente": "KoordCockpit",
+    "von": 364,
+    "quoi": "l'ELEMENT RACINE de l'ecran « koord », avec le nom de la vue lui-meme (`data-anker=\"koord\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "berichte": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `berichte`, lire `berichte` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Confirme par lecture du dispatch interne (src/modules/koordination/components/GfCockpit.jsx:1144) ; BerichteTab est sa propre fonction, meme fichier. L'ecran existe et se resout (`src/modules/koordination/components/GfCockpit.jsx#BerichteTab`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"berichte\"` sur l'element racine de `BerichteTab`.",
+   "poser": {
+    "datei": "src/modules/koordination/components/GfCockpit.jsx",
+    "komponente": "BerichteTab",
+    "von": 699,
+    "quoi": "l'ELEMENT RACINE de l'ecran « berichte », avec le nom de la vue lui-meme (`data-anker=\"berichte\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "entscheidungen": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `entscheidungen`, lire `entscheidungen` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Confirme par lecture du dispatch (GfCockpit.jsx:1165) : Entscheidungsfeld est importe de son PROPRE fichier. L'ecran existe et se resout (`src/modules/koordination/components/Entscheidungsfeld.jsx#Entscheidungsfeld`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"entscheidungen\"` sur l'element racine de `Entscheidungsfeld`.",
+   "poser": {
+    "datei": "src/modules/koordination/components/Entscheidungsfeld.jsx",
+    "komponente": "Entscheidungsfeld",
+    "von": 474,
+    "quoi": "l'ELEMENT RACINE de l'ecran « entscheidungen », avec le nom de la vue lui-meme (`data-anker=\"entscheidungen\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "defizit": {
+   "proposition": "resolu",
+   "motif": "CE NOM EST DEJA POSE, SOUS UN AUTRE NOM. Verifie a la source : src/modules/statistik/components/StatistikBereich.jsx:1909, `if (view === \"defizit\") return (<div data-anker=\"statistik.wirtschaft\">...`. Le lecteur cite \"defizit\" (l'id de vue), l'app a pose \"statistik.wirtschaft\" sur la MEME racine, avant que ce lot n'existe. Meme famille que le prop `anker` cuit : la consigne (le nom du lecteur) et la preuve (l'attribut pose) ne portent pas le meme nom.",
+   "anker": [
+    "statistik.wirtschaft"
+   ],
+   "vocabulaire": "nom-de-vue"
+  },
+  "statkosten": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `statkosten`, lire `statkosten` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Confirme par lecture (StatistikBereich.jsx:1901, `if (view === \"statkosten\") return <KostenTab .../>`). L'ecran existe et se resout (`src/modules/statistik/components/StatistikBereich.jsx#KostenTab`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"statkosten\"` sur l'element racine de `KostenTab`.",
+   "poser": {
+    "datei": "src/modules/statistik/components/StatistikBereich.jsx",
+    "komponente": "KostenTab",
+    "von": 1281,
+    "quoi": "l'ELEMENT RACINE de l'ecran « statkosten », avec le nom de la vue lui-meme (`data-anker=\"statkosten\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "statzuord": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `statzuord`, lire `statzuord` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. PARTICULARITE : la racine existe DEJA (StatistikBereich.jsx:1879, `<div className=\"kf-lt stk\">`, qui enveloppe KostenInventar + ZuordnungTab) mais ne porte encore AUCUN data-anker -- il suffit d'y AJOUTER l'attribut, pas de creer un wrapper. L'ecran existe et se resout (`src/modules/statistik/components/StatistikBereich.jsx#(div existant)`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"statzuord\"` sur l'element racine de `(div existant)`.",
+   "poser": {
+    "datei": "src/modules/statistik/components/StatistikBereich.jsx",
+    "komponente": "(div existant, l.1879)",
+    "von": 1879,
+    "quoi": "AJOUTER data-anker=\"statzuord\" au `<div className=\"kf-lt stk\">` DEJA PRESENT (l.1879), qui enveloppe KostenInventar et ZuordnungTab -- pas une nouvelle balise"
+   },
+   "vocabulaire": "nom-de-vue"
+  },
+  "qmcockpit": {
+   "proposition": "resolu",
+   "motif": "CE NOM EST DEJA POSE, SOUS UN AUTRE NOM. Verifie a la source : src/legacy/App.jsx:5729, `{view===\"qmcockpit\"&&<div data-anker=\"qmcockpit.tor\"><QmUebersicht .../></div>}`. Le lecteur cite \"qmcockpit\", l'app a pose \"qmcockpit.tor\" sur la racine de l'ecran -- meme famille que `defizit`/`statistik.wirtschaft`.",
+   "anker": [
+    "qmcockpit.tor"
+   ],
+   "vocabulaire": "nom-de-vue"
+  },
+  "gfcockpit": {
+   "proposition": "ancre-a-poser",
+   "motif": "CE NOM EST L'ID DE LA VUE OU IL EST LU : le geste dit « sur l'ecran `gfcockpit`, lire `gfcockpit` » -- c'est la meme famille que les 14 noms de kontrolle/v3 deja decides ainsi (`plan`, `dokumentation`, `unterkunft`...), vocabulaire `nom-de-vue`. Il n'affirme pas qu'un element est la : il affirme que L'ECRAN EST AFFICHE. Confirme par lecture du dispatch (GfCockpit.jsx:1174, case \"gfcockpit\" / default) : ZahlenCockpit est le cockpit par defaut de la GF, meme fichier. L'ecran existe et se resout (`src/modules/koordination/components/GfCockpit.jsx#ZahlenCockpit`), et sa racine ne porte aucune ancre a ce jour. Suivre la convention deja posee en 17 endroits de l'app (BilanzSchirm.jsx:39 et les 16 ecrans P5) : `data-anker=\"gfcockpit\"` sur l'element racine de `ZahlenCockpit`.",
+   "poser": {
+    "datei": "src/modules/koordination/components/GfCockpit.jsx",
+    "komponente": "ZahlenCockpit",
+    "von": 396,
+    "quoi": "l'ELEMENT RACINE de l'ecran « gfcockpit », avec le nom de la vue lui-meme (`data-anker=\"gfcockpit\"`), comme BilanzSchirm.jsx:39 et les 16 ecrans P5 le font deja"
+   },
+   "vocabulaire": "nom-de-vue"
+  }
+ },
+ "ce_qui_reste": {
+  "compte": "71 noms au total (227 cit. resolues sans table + 497 cit. non resolues) ; 51 decides dans ce push (49 ancre-a-poser + 2 resolu sous un autre nom), 18 restent ouverts, aucun invente.",
+  "ouverts": [
+   "todos : deux rendus simultanes (AufgabeSchirm + TodoEcke, App.jsx:6142/:6146), aucun wrapper commun -- choix de forme a trancher, pas une lecture de plus.",
+   "assistent : trois panneaux DEJA poses sous des noms differents (assistent.tor, katalog.tor, woerterbuch.tor, App.jsx:5989/:6026/:6027) -- choisir lequel represente « l'ecran assistant » pour ce lecteur, ou les citer tous.",
+   "msgs : trois rendus simultanes (DispoChatFaeden + DispoPosteingang + MsgsView, App.jsx:5830/:5839/:5844), meme famille que todos/assistent.",
+   "antr : deux rendus simultanes (Antraege + SonstigeAntraegeBereich, App.jsx:5845), meme famille.",
+   "abwesenheiten, durchfuehrung, unbest, wa : rendu conditionnel a `week` (KeineWoche en repli si aucune semaine) -- a lire en detail avant de trancher une racine unique.",
+   "ln : cinq racines candidates selon le profil citant (LnManagementView, App.jsx#Baustelle/LnDossierMontage/LNView) -- a departager par profil.",
+   "fahrgemeinschaft : racine partagee entre quatre fichiers differents selon le profil citant -- a departager par profil.",
+   "material, finanzen, stamm : plusieurs racines candidates selon le profil, pas encore departagees.",
+   "rentab : AUCUNE racine unique -- StatistikBereich.jsx:1897 rend un Fragment de deux composants cote a cote (WirtschaftCockpit + RentabilitaetTab), sans wrapper. Decision de FORME a prendre (envelopper, ou choisir le premier), pas une lecture de plus.",
+   "heute, ma/antr, ma/heute : onglets du Mitarbeiter (meme famille que `ma:plan`, deja traite dans kontrolle/v3) -- necessitent kopfAufloesen avec le bon profil mitarbeiter.",
+   "teamleiter-aufgabe-organisation : aucune racine resolue par schirmWurzeln -- nom a verifier avec le lot deckung, peut etre une citation d'ecran erronee plutot qu'un vrai trou."
+  ]
+ }
+}

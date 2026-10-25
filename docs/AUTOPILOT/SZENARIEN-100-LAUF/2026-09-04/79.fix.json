@@ -1,0 +1,20 @@
+{
+  "nr": "S79",
+  "rolle": "korrektor",
+  "datum": "2026-09-05",
+  "ausgangs_rot": {
+    "was": "Rôles & droits — « seul abschluss permet la réouverture »",
+    "wo": "VERWALTUNG > Lohn-Monat, menu, role Teamleiter",
+    "gelesen": "entree de menu absente pour ce role — aucune porte ne mene a la reouverture",
+    "ecran_manquant": true
+  },
+  "diagnose": "Le domaine `abschluss` est REGLABLE (roles.js#SCHREIB_BEREICHE, §14.2) : la Geschaeftsfuehrung peut le donner au Teamleiter, et le depot (abschluss/repository.js#oeffnen -> rolleFehler(rolle, schreibRechte)) juge deja la surcharge. Mais le panneau MonatsAbschluss ne vivait QUE dans LohnBereich (vues `lohnauto` / `lohnmonat`), et ces vues sont posees EN DUR dans DISPO_ALLOW. Droit d'ecrire dynamique, visibilite de l'ecran statique : les deux ne se rencontraient jamais. Le banc de la matrice (src/lib/__tests__/agenten-axe-r06-a1-a4-a10-a14-a15-die-matrix.test.js, table TUER) declarait pourtant depuis toujours `abschluss: [\"monat\"]` — une declaration que rien ne verifiait, et qui etait FAUSSE : MonatView (« Monat & Statistik ») n'a jamais porte ce panneau.",
+  "gebaut": [
+    "Le panneau MonatsAbschluss entre dans la vue `monat` (« STEUERUNG > Monat & Statistik »), en mode `nurZustand` : etat du mois (offen/geschlossen), photo deja prise, et LA PORTE DE REOUVERTURE avec son motif obligatoire.",
+    "`monat` est dans STATS_BASE : les quatorze profils l'ont, Teamleiter compris. Aucun droit n'est elargi — le panneau ne rend ses boutons que sous rechteDienst.darf(\"abschluss\", drole, schreibRechte).",
+    "La CLOTURE ne bouge pas : elle photographie le salaire, et le salaire se calcule au Lohn-Monat. En mode `nurZustand` aucun bouton de cloture n'est offert (une photo vide est le cas degrade que repository.js:116-127 decrit et qu'on ne fabrique pas expres) ; l'ecran dit ou la cloture se prend.",
+    "frage() posee devant la REOUVERTURE — le geste qui deverrouille heures, taux et supplements de tout un mois partait au premier clic. Mots repris du voisin (LohnBereich#freigabeZurueck), deja traduits dans les cinq langues : aucune clef neuve, n°232 reste vert."
+  ],
+  "tests_verts": true,
+  "notiz_sonde": "La sonde S79 a cherche l'entree sous VERWALTUNG > Lohn-Monat. La porte est maintenant sous STEUERUNG > Monat & Statistik : c'est la que le Teamleiter (et tout profil que la matrice nomme) lit l'etat du mois et le rouvre."
+}

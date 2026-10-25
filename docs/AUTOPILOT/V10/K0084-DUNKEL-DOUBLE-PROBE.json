@@ -1,0 +1,65 @@
+{
+  "joue_le": "2026-08-29T06:08:27.730Z",
+  "sols": [
+    {
+      "sol": "oeil-local",
+      "base": "http://localhost:4173",
+      "hell": {
+        "dataTheme": null,
+        "mediaDark": false,
+        "lgForm": null,
+        "lgCard": null,
+        "corps": "rgba(0, 0, 0, 0)",
+        "empreinte": "9746d45cbc4c53c2"
+      },
+      "dunkel": {
+        "dataTheme": null,
+        "mediaDark": true,
+        "lgForm": null,
+        "lgCard": null,
+        "corps": "rgba(0, 0, 0, 0)",
+        "empreinte": "9746d45cbc4c53c2"
+      },
+      "force": {
+        "dataTheme": "dark",
+        "mediaDark": true,
+        "lgForm": null,
+        "lgCard": null,
+        "corps": "rgba(0, 0, 0, 0)",
+        "empreinte": "9746d45cbc4c53c2"
+      },
+      "hell_egal_dunkel": true,
+      "force_change_le_rendu": false
+    },
+    {
+      "sol": "production",
+      "base": "https://josan-cockpit.de",
+      "hell": {
+        "dataTheme": null,
+        "mediaDark": false,
+        "lgForm": null,
+        "lgCard": null,
+        "corps": "rgba(0, 0, 0, 0)",
+        "empreinte": "9746d45cbc4c53c2"
+      },
+      "dunkel": {
+        "dataTheme": null,
+        "mediaDark": true,
+        "lgForm": null,
+        "lgCard": null,
+        "corps": "rgba(0, 0, 0, 0)",
+        "empreinte": "9746d45cbc4c53c2"
+      },
+      "force": {
+        "dataTheme": "dark",
+        "mediaDark": true,
+        "lgForm": null,
+        "lgCard": null,
+        "corps": "rgba(0, 0, 0, 0)",
+        "empreinte": "9746d45cbc4c53c2"
+      },
+      "hell_egal_dunkel": true,
+      "force_change_le_rendu": false
+    }
+  ]
+}

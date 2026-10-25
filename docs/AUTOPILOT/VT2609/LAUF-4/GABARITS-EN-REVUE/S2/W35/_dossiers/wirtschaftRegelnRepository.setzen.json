@@ -1,0 +1,164 @@
+{
+ "tor": "wirtschaftRegelnRepository.setzen",
+ "herkunft": "src/diagnose/gate-sweep.json#wirtschaftRegelnRepository.setzen (src/modules/statistik/entscheidungen.js:248)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "patch": 6,
+  "akteur": 6,
+  "basis": 3,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "statistiker: rentab",
+  "master: verlauf",
+  "statistiker: glocke",
+  "projektmanager: rentab",
+  "gf: rentab"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|statistiker|passage|wirtschaftRegelnRepository.setzen#kontrolle",
+  "akteur": {
+   "profil": "statistiker",
+   "konto": "p-rolle-statistiker"
+  },
+  "eingabe": {
+   "patch": {
+    "margeGruen": 15,
+    "margeOrange": 6
+   },
+   "akteur": "Jonas Reuter",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:statistik_wirtschaftregeln"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Jonas Reuter : les seuils économiques Grün et Orange, la qualité minimale et la règle Verwaltungskosten (state:statistik_wirtschaftregeln) (wirtschaftRegelnRepository.setzen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|statistiker|passage|wirtschaftRegelnRepository.setzen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "patch",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|projektmanager|falscher-akteur|wirtschaftRegelnRepository.setzen#kontrolle",
+   "profil": "projektmanager",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "patch",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|veraltet|wirtschaftRegelnRepository.setzen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "patch",
+    "akteur",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-26|statistiker|ohne-r2|wirtschaftRegelnRepository.setzen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "patch",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-11-30|statistiker|recht-entzogen|wirtschaftRegelnRepository.setzen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "patch",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|statistiker|ohne-m2|wirtschaftRegelnRepository.setzen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "patch",
+    "akteur"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-26|statistiker|funktion|statistiker-wirtschaftsregeln-aendern#v3",
+   "rezept": {
+    "familie": "be/statistiker-2.mjs",
+    "anker": [
+     "statistiker-wirtschaftsregeln-aendern"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-26",
+    "monat": "2026-11",
+    "mitarbeiter": "M01",
+    "baustelle": "VT2609-B05 Darmstadt",
+    "text": "VT2609 · Wirtschafts-Cockpit › Wirtschafts-Regeln ändern (seuils Grün/Orange, Verwaltungsmethode)"
+   }
+  },
+  {
+   "id": "2026-12-07|statistiker|wirtschaftsregel|2-prozent#v3",
+   "rezept": {
+    "anker": [
+     "wirtschaft.kosten",
+     "chefin-rentab-defizit"
+    ],
+    "schirm": "defizit",
+    "schritte": [
+     {
+      "geh": "defizit"
+     },
+     {
+      "klick": ".sec button.btn-ghost.sm.no-print",
+      "nav": true
+     },
+     {
+      "klick": ".fgrid button.btn-prim, .sec button.btn-prim"
+     }
+    ]
+   },
+   "eingabe": {
+    "regel": "verwaltungsumlage",
+    "prozent": 2,
+    "betrag": 3786
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "statistiker",
+   "funktion": "Wirtschafts-Cockpit › Wirtschafts-Regeln ändern (seuils Grün/Orange, Verwaltungsmethode)",
+   "input": "Section « WIRTSCHAFTS-REGELN » → « ✏ Regeln ändern » → formulaire : Grün ab Marge (%), Orange ab Marge (%), Qualitäts-Schwelle (%), Verwaltungs-Metho…",
+   "anker": "statistiker-wirtschaftsregeln-aendern",
+   "szenario": "BE|statistiker|statistiker-wirtschaftsregeln-aendern"
+  }
+ ]
+}

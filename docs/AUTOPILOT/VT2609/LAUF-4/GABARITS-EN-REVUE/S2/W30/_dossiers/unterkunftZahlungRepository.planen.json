@@ -1,0 +1,110 @@
+{
+ "tor": "unterkunftZahlungRepository.planen",
+ "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.planen (src/modules/unterkunft/repository.js:1342)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "daten": 5,
+  "akteur": 5,
+  "basis": 3,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "unterkunft: Unterkunft",
+  "master: verlauf",
+  "unterkunft: glocke",
+  "statistiker: Unterkunft",
+  "gf: Unterkunft"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-30|unterkunft|passage|unterkunftZahlungRepository.planen#kontrolle",
+  "akteur": {
+   "profil": "unterkunft",
+   "konto": "p-rolle-unterkunft"
+  },
+  "eingabe": {
+   "daten": {
+    "unterkunftId": "vt2609-uk-03",
+    "vertragId": "<id du contrat de vt2609-uk-03>",
+    "monat": "2026-12",
+    "faelligAm": "2026-12-01",
+    "betragSoll": 700
+   },
+   "akteur": "Rita Falk",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:unterkunft_zahlungen"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Rita Falk : une échéance du plan de paiement d'un contrat (id déterministe uz:{vertragId}:{monat}) dans state:unterkunft_zahlungen (unterkunftZahlungRepository.planen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-30|unterkunft|passage|unterkunftZahlungRepository.planen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "daten",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-30|statistiker|falscher-akteur|unterkunftZahlungRepository.planen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "daten",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-30|gf|veraltet|unterkunftZahlungRepository.planen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "daten",
+    "akteur",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-03|unterkunft|monat-zu|unterkunftZahlungRepository.planen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "daten",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZahlungRepository.planen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "daten",
+    "akteur",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

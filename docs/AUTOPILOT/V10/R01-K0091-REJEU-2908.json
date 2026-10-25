@@ -1,0 +1,136 @@
+{
+  "joue_le": "2026-08-29T08:58:05.644Z",
+  "rapport": "R01-K0091-REJEU-2908.json",
+  "aufruf": "--produktion --profil C:/Users/wilfr/JosanV10/couloirs/profil-R01 --filtre lohn-transversal-konkurrenz",
+  "base": "https://josan-cockpit.de",
+  "mode": "PRODUKTION",
+  "sondes": [
+    {
+      "nom": "lohn-transversal-konkurrenz",
+      "origine": "R01 · IV. LE TRANSVERSAL DU LIEU (concurrence Konditionen, n°307)",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "PAGE A arrive connectée (aucun formulaire de connexion)"
+        },
+        {
+          "ok": true,
+          "phrase": "PAGE B (second onglet, MÊME navigateur/profil — même session) arrive connectée aussi"
+        },
+        {
+          "ok": true,
+          "phrase": "les DEUX onglets atteignent STUNDENLÖHNE JE MITARBEITER, chacun sa propre lecture de l'état"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-GERING36 porte un Grundlohn lisible sur la PAGE A (lu: 18)"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-TZ80-OHNE-Z porte un Grundlohn lisible sur la PAGE B (lu: 17)"
+        },
+        {
+          "ok": true,
+          "phrase": "les deux champs acceptent la frappe concurrente avant tout règlement serveur (A: 19, B: 18)"
+        },
+        {
+          "ok": true,
+          "phrase": "après rechargement franc, STUNDENLÖHNE se retrouve pour lire la vérité serveur"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-GERING36 vaut sa cible ou sa valeur d'avant, jamais autre chose (lu: 18, cible: 19, avant: 18)"
+        },
+        {
+          "ok": true,
+          "phrase": "P-R01-TZ80-OHNE-Z vaut sa cible ou sa valeur d'avant, jamais autre chose (lu: 18, cible: 18, avant: 17)"
+        },
+        {
+          "ok": true,
+          "phrase": "PAGE A n'annonce PAS une collision quand SON écriture a en réalité tenu (aTenu=false, collisionA=true)"
+        },
+        {
+          "ok": true,
+          "phrase": "si l'écriture de A a été refusée (valeur restée à 18), la collision est ANNONCÉE à l'écran, jamais silencieuse — collisionA=true"
+        },
+        {
+          "ok": true,
+          "phrase": "PAGE B n'annonce PAS une collision quand SON écriture a en réalité tenu (aTenu=true, collisionB=false)"
+        },
+        {
+          "ok": true,
+          "phrase": "si l'écriture de B a été refusée (valeur restée à 17), la collision est ANNONCÉE à l'écran, jamais silencieuse — collisionB=false"
+        },
+        {
+          "ok": true,
+          "phrase": "sol rendu : P-R01-GERING36 reprend son Grundlohn d'avant la sonde (lu: 18, attendu: 18)"
+        },
+        {
+          "ok": true,
+          "phrase": "sol rendu : P-R01-TZ80-OHNE-Z reprend son Grundlohn d'avant la sonde (lu: 17, attendu: 17)"
+        }
+      ],
+      "mesures": {
+        "transversal_avant_A": {
+          "ma": "P-R01-GERING36",
+          "valeur": "18"
+        },
+        "transversal_avant_B": {
+          "ma": "P-R01-TZ80-OHNE-Z",
+          "valeur": "17"
+        },
+        "transversal_toasts_A": [
+          {
+            "texte": "Ein anderes Gerät war schneller — deine Änderung wurde NICHT gespeichert. Die Ansicht wird aktualisiert.",
+            "type": "toast err"
+          },
+          {
+            "texte": "Lohnsätze nicht gespeichert — Stammdaten unverändert gelassen.",
+            "type": "toast err"
+          }
+        ],
+        "transversal_toasts_B": [],
+        "transversal_collision": {
+          "A": true,
+          "B": false
+        },
+        "transversal_apres_A": "18",
+        "transversal_apres_B": "18",
+        "transversal_sol_rendu": {
+          "A": "18",
+          "B": "17"
+        }
+      },
+      "console_erreurs": []
+    }
+  ],
+  "verdict": "VERT",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-R01",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "l'ecran « Profil wählen » est rendu : la session vit, le profil reste a choisir",
+    "zustand": "profilwahl",
+    "sekunden": 2,
+    "gesehen": {
+      "seitenleiste": false,
+      "profilwahl": true,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "Profil wählen · Wähle dein Profil, um fortzufahren. · 👑"
+    },
+    "profilwahlDurchschritten": false
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-08-29T09:13:04.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  }
+}

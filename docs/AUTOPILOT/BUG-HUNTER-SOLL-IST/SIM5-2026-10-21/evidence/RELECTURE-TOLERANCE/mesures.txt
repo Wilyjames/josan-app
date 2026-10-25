@@ -1,0 +1,84 @@
+# RELECTURE TOLERANCE KRAFTSTOFF — bcdf94f76 — les mesures, brutes
+
+## LA SUITE, AU COMMIT LUI-MEME (src/modules/kraftstoff + src/modules/diagnose)
+ Test Files  88 passed (88)
+      Tests  991 passed (991)
+-> AUCUNE des sept trouvailles ne rougit nulle part.
+
+## ① LE 1:1
+  VerbrauchWoche.jsx       246 -> 223  (delta -23)   1453 citations par ligne dans docs/
+  KraftstoffLeitstand.jsx  126 -> 138  (delta +12)    519 citations par ligne dans docs/
+  KraftstoffEinstellungen.jsx  neuf, 70 lignes          0 citation
+  hunks VerbrauchWoche      @@ -18,9 +18,6 @@  @@ -68,40 +65,21 @@  @@ -110,7 +88,7 @@  @@ -194,8 +172,7 @@
+  hunks KraftstoffLeitstand @@ -14,7 +14,7 @@  @@ -22,6 +22,10 @@  @@ -39,6 +43,9 @@  @@ -105,6 +112,8 @@  @@ -119,8 +128,11 @@
+  et ANKER-LECTEUR-V3-TABLE.json stocke le NUMERO DE LIGNE dans la cle de l'ancre.
+
+## ② LA PROMESSE NON TENUE — tous les lecteurs de schwelleProzent, mesures
+  src/modules/kraftstoff/components/KraftstoffEinstellungen.jsx:33,38   (ecrit/lit la regle)
+  src/modules/kraftstoff/components/VerbrauchWoche.jsx:77               (affichage seul)
+  src/modules/kraftstoff/repository.js:1085,1091-1120                   (magasin + porte)
+  src/modules/kraftstoff/verbrauchSchaetzung.js:241,244                 (l'alerte)
+  src/modules/kraftstoff/hooks.js:134,140,142                           (le cablage)
+  (src/modules/unterkunft/* : meme NOM de champ, autre domaine, sans rapport)
+  -> AUCUNE Freigabe. L'ecran l.51 et l.64 l'annonce pourtant au PRESENT, en cinq langues.
+  -> Et le commit l'ecrit lui-meme : « Volet SUIVANT (pas celui-ci) ».
+
+## ③ LA PHRASE VRAIE SUPPRIMEE
+  avant : « ... erscheint eine Warnung hier und eine Zeile im Pruefassistenten des Lohns. »
+  verifie VRAI et ENCORE VRAI :
+    verbrauchSchaetzung.js:349-358   verbrauchPruefPunkte -> anomalie « mittel »
+    LohnBereich.jsx:100 (import), :475 (appel)
+    PruefassistentPanel.jsx:40 (le commentaire la nomme)
+
+## ④ LE SCENARIO ENREGISTRE DEVENU INJOUABLE
+  src/diagnose/seiten-abdeckung.json      entree kfv-r3, "datei": ".../VerbrauchWoche.jsx"
+  src/diagnose/schirme-nach-abbildung.json:2080,2081,2109
+  input : « Regler kraftstoff.verbrauch-schwelle a 10 et toucher
+            kraftstoff.verbrauch-schwelle-speichern, sur une semaine payee 15 %
+            au-dessus de son estimation. »
+  dans le CODE apres le commit :
+    kraftstoff.verbrauch-schwelle-speichern -> 0 composant (ne subsiste que dans les registres)
+    kraftstoff.verbrauch-schwelle           -> VerbrauchWoche.jsx:76, sur un <div className="fns"> EN LECTURE SEULE
+  dans docs/ : 147 occurrences de l'ancre d'ecriture, 141 de l'autre.
+  les deux ancres NEUVES (kraftstoff.einstellungen-toleranz / -toleranz-speichern) : 0 registre.
+  ATTENTION : ces JSON sont reecrits par l'outil seul — le remede est dans le SCENARIO, jamais a la main.
+
+## ⑥ LE REFUS
+  repository.js:261-265  « Kein Schreibrecht „Kraftstoff“ — die Freigabe wurde entzogen »
+  traductions dans i18n.auto.js : 0 sur 5
+  son frere « ... — Freigabe und Ablehnung sind entzogen. » : 5 sur 5
+  IMPUTATION : repository.js n'est PAS touche par le commit (0 ligne de diff), et
+  l'ancien controle appelait deja la meme porte avec le meme catch -> PREEXISTANT.
+
+## ⑦ LE VERLAUF
+  repository.js:1115  await sSet(...)
+  repository.js:1116  await logEreignis(...)   <- SANS try
+  idiome de la maison, ecrit : src/modules/ln/repository.js:34-38
+    « Trace best-effort : un journal muet ne fait jamais echouer l'action. »
+  Contenu, lui, COMPLET : qui (details.akteur + gesetztVon), quand (gesetztAm),
+  vorher, nachher — les quatre, et avec la virgule decimale allemande.
+
+## LES CINQ LANGUES — COMPTEES, 5/5 PARTOUT
+  Toleranz: Abweichung Schaetzung <-> Tankgeld                      5
+  Eine einzige Schwelle, in Prozent, fuer zwei Zwecke: ...          5
+  Nichts wird gesperrt: ueber der Schwelle ...                      5
+  Nur der Kraftstoff-Manager aendert die Toleranz.                  5
+  Toleranz                                                          5
+  Alarmschwelle ueber der Wochenschaetzung                          5
+  Zuletzt gesetzt von / Einstellungen / Keine Berechtigung          5
+  Schwelle gespeichert / unveraendert / muss zwischen 1 und 500 %   5
+
+## DEUX HYPOTHESES A MOI, REFUTEES PAR LA MESURE (elles auraient fait deux fausses trouvailles)
+  (a) « l'alerte retomberait en silence sur 20 % pendant le chargement » — FAUX :
+      hooks.js:133 exige regelnQ.isSuccess dans `bereit`, et la memo rend null sans lui.
+  (b) « → Einstellungen n'est traduit nulle part » — FAUX : le code ecrit
+      `→ {tt("Einstellungen")}`, la cle est `Einstellungen`, et elle est la 5 fois.
+      Mon sondage cherchait la mauvaise chaine.
+
+## NOTE DE CONTEXTE, PAS UNE TROUVAILLE
+  plausibilitaet.js:27  toleranzBeleg: 0.1  (utilisee l.69)
+  plausibilitaet.js:42  plausibilitaet(anfrage, umfeld = {}, regeln = null)
+  LeitstandAnfragen.jsx:219  appelle avec DEUX arguments -> le standard, donc 10 % fige.
+  MAIS c'est une AUTRE comparaison (verse vs prouve), pas la meme regle
+  (estimation vs Tankgeld). Signalee seulement parce que le champ neuf
+  s'intitule « Toleranz » tout court.

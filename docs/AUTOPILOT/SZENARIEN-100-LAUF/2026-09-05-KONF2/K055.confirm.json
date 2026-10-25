@@ -1,0 +1,27 @@
+{
+  "nr": "K055",
+  "titre": "Le droit `berichte_lesen` opposable partout — la matrice, pas une copie gravée",
+  "role": "MESUREUR (Sonnet), voie4 — CONFIRMATION A L'ECRAN",
+  "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/KORREKTUREN-REGISTER.json (K055)",
+  "verdikt": "VERT",
+  "motif": "La ligne SCHREIBRECHTE « Berichte lesen » EXISTE aux Stammdaten (elle n'existait pas avant cette vague) et coche exactement les trois profils standard (Administrator/Geschäftsführung/Teamleiter, soit master/chefin/teamleiter — la table affiche le LIBELLE DROLE_LABEL, pas la clef technique, vérifié par lecture directe et non supposé). Les trois cases sont désactivées (protection unentziehbar, Q9) — une GF ne peut pas se retirer elle-même le droit de lire les Berichte, comportement lu à l'écran et non déduit du code. Les DEUX cockpits qui consomment ce droit (GfCockpit ▸ Berichte, TeamleiterBereich ▸ Koordination) montrent bien, à chaque bascule de profil, des données correctement scopées au profil courant — aucun mélange d'un rôle à l'autre observé sur les trois lectures successives (Fuhrpark auteur → Administrator lecteur → Teamleiter lecteur), ce qui est la conséquence observable d'une clé de cache correcte (`drole` dans `useKoordination`). Réserve honnête : je n'ai pas tenté de retirer un des trois profils protégés (les cases sont désactivées, précisément parce qu'ils sont protégés) ni ajouté un 4e rôle pour observer l'extension — la ligne ne l'exige pas explicitement et l'aurait rendue instable pour le reste du lot (les deux cockpits testés dépendent justement de ces trois rôles).",
+  "akte": [
+    {
+      "akt": "Lecture de la ligne SCHREIBRECHTE « Berichte lesen ».",
+      "bildschirm": "VERWALTUNG > Stammdaten > SCHREIBRECHTE",
+      "knopf": "(aucun — lecture)",
+      "gelesen": "Ligne présente ; cases cochées = exactement { Administrator, Geschäftsführung, Teamleiter } ; les trois cases sont `disabled` (protégées, unentziehbar).",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Bascule de profil Fuhrpark → Administrator → Teamleiter, avec lecture du même Bericht à chaque étape.",
+      "bildschirm": "GESCHÄFTSFÜHRUNG > Berichte ; KOORDINATION > Koordination",
+      "knopf": "Profil wechseln",
+      "gelesen": "Chaque cockpit rend le rapport correctement (même id, même titre, même statut, même « gelesen von ») sans bleed d'un rôle à l'autre — cohérent avec `useKoordination({drole, akteur})` scopé par rôle.",
+      "verdikt": "VERT"
+    }
+  ],
+  "rot": [],
+  "sonde": "scripts/v10/schirm/proben/k052-063-konf2-voie4.schirm.mjs",
+  "joue_par": "voie4 (Sonnet, mesureur), 06.09.2026 — session réelle via coffre DPAPI, port 4197. 35/35 assertions VERTES. Note d'instrument corrigée en cours de route : le tableau affiche le LIBELLE humain (DROLE_LABEL) et non la clef de code — un premier passage comparait à tort contre master/chefin/teamleiter en toutes lettres et rougissait à faux (ROUGE D'INSTRUMENT)."
+}

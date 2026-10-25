@@ -1,0 +1,124 @@
+{
+ "marke": "NACH-N392",
+ "am": "2026-08-28T10:12:29.271Z",
+ "bundle": "/assets/index-cMMAAAa4.js",
+ "rollen": {
+  "lohn": {
+   "konsole": [],
+   "porte_app": {
+    "app:stammdaten": {
+     "da": true,
+     "zeichen": 12842,
+     "felder": {
+      "loehne": null,
+      "zuschlaege": null,
+      "funktionsZusaetze": null,
+      "dispoPin": "vorhanden",
+      "chefTel": "vorhanden"
+     },
+     "mitarbeiter": 75,
+     "alleSchluessel": 19
+    },
+    "state:lohnsaetze": {
+     "da": true,
+     "zeichen": 1080,
+     "felder": {
+      "loehne": 12,
+      "zuschlaege": 2,
+      "funktionsZusaetze": 0,
+      "dispoPin": null,
+      "chefTel": null
+     },
+     "mitarbeiter": null,
+     "alleSchluessel": 3
+    }
+   },
+   "porte_rest": {
+    "_jeton": true,
+    "app:stammdaten": {
+     "status": 200,
+     "zeilen": 1,
+     "zeichen": 12842,
+     "felder": {
+      "loehne": null,
+      "zuschlaege": null,
+      "funktionsZusaetze": null,
+      "dispoPin": "vorhanden",
+      "chefTel": "vorhanden"
+     }
+    },
+    "state:lohnsaetze": {
+     "status": 200,
+     "zeilen": 1,
+     "zeichen": 1080,
+     "felder": {
+      "loehne": 12,
+      "zuschlaege": 2,
+      "funktionsZusaetze": 0,
+      "dispoPin": null,
+      "chefTel": null
+     }
+    }
+   },
+   "ecran": {
+    "gefunden": true,
+    "titel": true,
+    "gefuellteFelder": 12,
+    "empreinte": "59c79a0c4e44"
+   },
+   "bild": "v10-n370-nach-n392-lohn.jpeg"
+  },
+  "einsatzleiter": {
+   "konsole": [],
+   "porte_app": {
+    "app:stammdaten": {
+     "da": true,
+     "zeichen": 12842,
+     "felder": {
+      "loehne": null,
+      "zuschlaege": null,
+      "funktionsZusaetze": null,
+      "dispoPin": "vorhanden",
+      "chefTel": "vorhanden"
+     },
+     "mitarbeiter": 75,
+     "alleSchluessel": 19
+    },
+    "state:lohnsaetze": {
+     "da": false
+    }
+   },
+   "porte_rest": {
+    "_jeton": true,
+    "app:stammdaten": {
+     "status": 200,
+     "zeilen": 1,
+     "zeichen": 12842,
+     "felder": {
+      "loehne": null,
+      "zuschlaege": null,
+      "funktionsZusaetze": null,
+      "dispoPin": "vorhanden",
+      "chefTel": "vorhanden"
+     }
+    },
+    "state:lohnsaetze": {
+     "status": 200,
+     "zeilen": 0
+    }
+   },
+   "ecran": null,
+   "suivi": {
+    "gefunden": true,
+    "buero": true,
+    "spalten": false,
+    "zeilenText": 1416,
+    "betraege": 0,
+    "nullBetraege": 0,
+    "empreinte": "e3b0c44298fc"
+   },
+   "suivi_text": "JOSAN\nCOCKPIT\nSTEUERUNG\nCockpit\nMonat & Statistik\nPLANUNG\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfach\nDatencenter\nMaterial-QR\nNotation & Stellungnahme\nKOMMUNIKATION\n3\nWhatsApp\nBestätigungen\n1\nDurchführung\nMitteilungen\n1\nAnträge\n1\nAbwesenheiten\nMEINE AUFGABEN\nMeine Aufgaben\nUNTERKUNFT & FAHRTEN\nUnterkunft\nFahrgemeinschaft\nFUHRPARK\nFahrzeugliste\nAuto ↔ Mitarbeiter\nÜbergabe-Protokolle\nFahrzeugpostfach\nFührerscheine\nADAC\nTÜV & Wartung\nEreignisse\nFahrten je Fahrzeug\nVERWALTUNG\nLohn (automatisch)\nTEAM\nMein Konto\nShowroom\n☀️\n🔠\n🔑\nDeutsch\nFrançais\nEnglish\nTürkçe\nPolski\nRomână\nTEAM-MODUS\nAbmelden\nLohn (automatisch)\n27\n🔎\n☀️\nDeutsch\nFrançais\nEnglish\nTürkçe\nPolski\nRomână\n🔑\nBüro\n🏢\nBÜRO-STUNDEN · August 2026\n⬇ DATEV (Büro)\nCahier §6 + Bloc 15: Baustelle und Büro werden GETRENNT gerechnet. Büro folgt dem, was der Lohnmanager erfasst und VALIDIERT — nur validierte Stunden zählen. Grundlohn oder Fixgehalt, kein Funktionszusatz, keine Zuschläge.\nVentilation — Baustelle und Büro getrennt (Büro: nur validierte Stunden)\n🔒 Beträge nicht sichtbar — die Stundensätze stehen hinter der Lohn-Sperre. Die Stunden stimmen; für die Euro-Spalten fehlt diesem Profil das Recht (lohn.select).\nMITARBEITER\tBAUSTELLE (H)\tBAUSTELLE (€)\tBÜRO (H)\tBÜRO (€)\tBÜRO-SOLL\nP-R01-BUERO\t7,5\t—\t—\t—\t—\nP-R01-GERING36\t7,5\t—\t—\t—\t—\nP-R01-VOLLZEIT\t15\t—\t—\t—\t—\nP-R01-WERKSTUDENT\t7,5\t—\t—\t—\t—\nT14-MA-B\t15\t—\t—\t—\t—\nT4-MA-",
+   "bild": "v10-n370-nach-n392-einsatzleiter.jpeg"
+  }
+ }
+}

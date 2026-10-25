@@ -1,0 +1,20 @@
+{
+ "nr": "K005",
+ "lot": "K001-K016 (territoire phase1-3 · vert)",
+ "role": "MESUREUR (Sonnet), voie5 — CONFIRMATION KONF2 du registre KORREKTUREN-REGISTER.json",
+ "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/KORREKTUREN-REGISTER.json, ligne K005",
+ "verdikt": "VERT",
+ "motif": "La ligne promet que les deux libelles de journal `notenvorschlag_erstellt` et `notenvorschlag_entschieden` (EMIS depuis la decision 20, mais absents d'AKTION_LABEL) sont desormais poses — un lecteur du Verlauf doit voir un MOT, jamais le jeton brut hors tt(). Construit et lu EN DIRECT : un VRAI check-in tardif de P-R01-VOLLZEIT (temoin de mesure) a bien pose une proposition de note (Notenvorschlag) ; PROTOKOLL > Verlauf, filtre sur le nom du temoin, montre la ligne « ⭐ Bewertung — Notenpunkt vorgeschlagen — 👤 P-R01-VOLLZEIT · mitarbeiter — 0 → 1 » — le mot exact, jamais le jeton `notenvorschlag_erstellt` — accompagnee d'une ligne « Mitteilung gesendet ... → Notenpunkt vorgeschlagen » (la cloche porte le meme mot). Recherche exhaustive sur la fenetre de Verlauf : ZERO occurrence du jeton brut `notenvorschlag_erstellt` ou `notenvorschlag_entschieden`.",
+ "akte": [
+  {
+   "akt": "Semis reel : Kasten P-KETTE-K5-NOTE (Wochenplan, aujourd'hui), poste P-R01-VOLLZEIT, check-in reellement pose (Mitarbeiter-session propre, bouton « 📍 Ich bin vor Ort ») — une proposition « vorgeschlagen » en decoule. PROTOKOLL > Verlauf, recherche sur « P-R01-VOLLZEIT ».",
+   "bildschirm": "PROTOKOLL > Verlauf (wer hat was getan)",
+   "knopf": "input.vlf-such (recherche)",
+   "gelesen": "Ligne trouvee : « 06.09.2026, 04:58 ⭐ Bewertung Notenpunkt vorgeschlagen 👤 P-R01-VOLLZEIT · mitarbeiter 0 → 1 ✎ Diese Eintragung richtigstellen » — et une ligne « Mitteilung gesendet ... → Notenpunkt vorgeschlagen ». Balayage complet de la fenetre : aucune occurrence de « notenvorschlag_erstellt » ni « notenvorschlag_entschieden » en clair (jeton brut).",
+   "verdikt": "VERT — le libelle propre remplace le jeton brut, vorher/nachher exacts (0 → 1)."
+  }
+ ],
+ "rot": [],
+ "sonde": "scripts/v10/schirm/proben/k001-k016-konf2-voie5.schirm.mjs (phase 4)",
+ "joue_par": "voie5 (Sonnet, mesureur), 2026-09-06, KONF2"
+}

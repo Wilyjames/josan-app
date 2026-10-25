@@ -1,0 +1,46 @@
+{
+  "joue_le": "2026-09-01T18:16:03.400Z",
+  "rapport": "SCHIRM-K0986-POIDS-3.json",
+  "aufruf": "--produktion --profil C:\\Users\\wilfr\\JosanV10\\profil --filtre lohn-poids-population",
+  "base": "https://josan-cockpit.de",
+  "mode": "PRODUKTION",
+  "sondes": [
+    {
+      "nom": "lohn-poids-population",
+      "origine": "R01 · A14 (LE POIDS)",
+      "verdict": "UEBERSPRUNGEN",
+      "assertions": [],
+      "mesures": {},
+      "console_erreurs": [],
+      "motif": "sonde d'ecran authentifie, le profil fourni ne porte AUCUNE session (n°364) : le geste d'anmeldung reste a faire"
+    }
+  ],
+  "verdict": "VERT",
+  "sitzung": "ABSENTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil",
+  "sitzung_schirm": {
+    "gesetzt": false,
+    "lebt": false,
+    "zustand": "unentschieden",
+    "sekunden": 40.4,
+    "gesehen": {
+      "seitenleiste": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · WIRD GELADEN"
+    },
+    "profilwahlDurchschritten": false,
+    "grund": "l'ecran n'a pas fini de se poser en 40 s (dernier etat lu : unentschieden)"
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-01T19:00:43.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  }
+}

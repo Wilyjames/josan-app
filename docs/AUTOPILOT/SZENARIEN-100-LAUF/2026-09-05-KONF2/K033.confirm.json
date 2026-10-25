@@ -1,0 +1,29 @@
+{
+  "nr": "K033",
+  "titre": "S45 — GARDE DE RÔLE AUX QUATRE PORTES (fuhrparkRechtFehler)",
+  "quelle": "KORREKTUREN-REGISTER.json — K033 (territoire kraftstoff & fuhrpark)",
+  "verdikt": "ROUGE",
+  "motif": "`fuhrparkRechtFehler(rolle, schreibRechte)` (fuhrpark/repository.js:111-115) est lu verbatim en source, appliqué en tête des quatre portes nommées (`speichern` l.202, `zuordnen` l.251, `zuordnungPeriodeSpeichern` l.339-340, `fuehrerscheinSetzen` l.792-793), avec le message exact « Kein Schreibrecht „Fuhrpark“ — die Freigabe wurde entzogen ». Le VOLET POSITIF est observé sans contradiction : sous Administrator (master, toujours autorisé par construction — `schreibRollen` inclut master inconditionnellement, lib/roles.js:961), `fuehrerscheinSetzen` a réussi deux fois (toasts « ✓ Führerschein gespeichert » lus) et aucun refus « Kein Schreibrecht » n'est jamais apparu au cours de ce passage malgré de nombreuses interactions sur ces portes. Mais la cellule DÉCISIVE que la ligne promet — le refus RÉSEAU lui-même, message à l'appui — n'a été déclenchée par AUCUN geste ce passage : le reproduire exigerait de retirer en direct le droit `fuhrpark` du rôle PARTAGÉ p-rolle-fuhrpark (seul rôle, avec master/chefin insécables, à pouvoir le perdre), ce qui muterait la matrice des droits de la maison sur une base que d'autres voies peuvent utiliser au même instant — risque non assumé pour une confirmation (même réserve, mêmes mots, que le mesureur voie5 sur cette même famille de cellule le 05.09 21h-00h40, S45.confirm.json).",
+  "akte": [
+    {
+      "akt": "Interactions répétées sur les portes gardées, sous Administrator (master) — aucun refus observé",
+      "bildschirm": "FUHRPARK > Auto ↔ Mitarbeiter, Führerscheine",
+      "knopf": "select « Aktueller Fahrer (sofort) », bouton « Speichern » (Führerschein)",
+      "gelesen": "« ✓ Führerschein gespeichert » lu deux fois (permis périmé puis valide) ; aucun toast « Kein Schreibrecht „Fuhrpark“ » à aucun moment de ce passage",
+      "verdikt": "ROUGE (au sens strict de la ligne) — le volet positif ne contredit rien, mais le refus lui-même, seule preuve décisive du volet réseau que la ligne promet, n'a pas été déclenché"
+    }
+  ],
+  "rot": [
+    {
+      "was": "Refus RÉSEAU « Kein Schreibrecht „Fuhrpark“ — die Freigabe wurde entzogen » sur l'une des quatre portes, pour un rôle à qui le droit vient d'être retiré en session vivante",
+      "wo": "FUHRPARK > Auto ↔ Mitarbeiter / Führerscheine — les quatre portes",
+      "erwartet": "Toast de refus nommé, exact",
+      "gelesen": "Non déclenché : muter la matrice des droits du rôle partagé p-rolle-fuhrpark en direct sur la base de production aurait pu affecter d'autres voies au même instant — risque non assumé (voir motif)",
+      "ecran_manquant": false
+    }
+  ],
+  "sonde": "scripts/v10/schirm/proben/k025-040-konf2-voie2.schirm.mjs",
+  "joue_par": "voie2 (Sonnet, mesureur), 06.09.2026 ~02h45-05h00, port 4195, dist/ servi TEL QUEL (index-CN_pofE6.js, commit d1e284dd, build ~01h50) — AUCUNE recompilation",
+  "gesaet": [],
+  "notes": "Source vérifiée verbatim et cohérente avec le modèle déjà VERT en production (S71, kraftstoff/repository.js#entscheidungsRechtFehler, K034). Cellule décisive laissée ouverte par prudence opérationnelle assumée, comme le précédent voie5 sur S45."
+}

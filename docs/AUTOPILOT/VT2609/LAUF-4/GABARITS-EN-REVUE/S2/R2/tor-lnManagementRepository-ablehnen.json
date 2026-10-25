@@ -1,0 +1,15 @@
+{
+  "familie": "tor-lnManagementRepository-ablehnen",
+  "schirm": "ln",
+  "braucht": ["baustelle", "rec", "grundId", "note"],
+  "toren": ["lnManagementRepository.ablehnen"],
+  "schritte": [
+    { "klick": "button:has-text(\"Nach Tag\")", "nav": true },
+    { "klick": ".ln-card:has(b.ln-card-t:has-text(\"${eingabe.baustelle}\")):has(.ln-card-z:has-text(\"${eingabe.rec.fname}\")) button.btn-mini.red:has-text(\"Ablehnen\")", "nav": true },
+    { "waehle": ".ln-card:has(b.ln-card-t:has-text(\"${eingabe.baustelle}\")):has(.ln-card-z:has-text(\"${eingabe.rec.fname}\")) .ln-panel .inp", "wert": "$eingabe.grundId" },
+    { "fuelle": ".ln-card:has(b.ln-card-t:has-text(\"${eingabe.baustelle}\")):has(.ln-card-z:has-text(\"${eingabe.rec.fname}\")) .ln-panel textarea.inp", "wert": "$eingabe.note" },
+    { "klick": ".ln-card:has(b.ln-card-t:has-text(\"${eingabe.baustelle}\")):has(.ln-card-z:has-text(\"${eingabe.rec.fname}\")) .ln-panel button.btn-mini.red:has-text(\"Ablehnen & benachrichtigen\")" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "Même carte/scope que neuZuordnen (titre Baustelle + nom de fichier). Bouton rouge « Ablehnen » (:567-569, désactivé tant que mussOeffnen) ouvre .ln-panel (ablehnZiel, :657-669) : JosanWahl grundId (ABLEHNUNG_GRUENDE, valeur réelle) + textarea note → bouton « Ablehnen & benachrichtigen » (:666) → ablehnenSenden (:373-398) : la note du panneau étant déjà écrite (schon=note.trim() vrai), la boîte de confirmation finale se rend SANS champ (frage() booléen, :391-393) — bestaetige:true sans fuelle. La variante gf|veraltet porte note=\"\" (vide) : la boîte de confirmation demanderait alors elle-même la note, cette variante précise resterait non jouable par cette recette plutôt que de cliquer au hasard — accepté (même logique que les variantes #deckung déjà exclues ailleurs). Catalogue vérifié sans doublon."
+}

@@ -1,0 +1,3296 @@
+{
+  "joue_le": "2026-09-03T19:37:13.801Z",
+  "base": "http://localhost:4196",
+  "largeurs": {
+    "handy": {
+      "gel": [
+        {
+          "readyState": 1,
+          "currentTime": 0,
+          "paused": true
+        }
+      ],
+      "textes": [
+        {
+          "id": 0,
+          "balise": "h1",
+          "classe": "jg-in",
+          "texte": "Cockpit",
+          "px": 41,
+          "gras": true,
+          "couleur": "rgb(255, 255, 255)",
+          "oeil_fond": "rgb(10, 21, 35)",
+          "oeil_cause": "fond_opaque_trouve",
+          "oeil_sur": "div.jg-root",
+          "video_dessous": true,
+          "video_est_ancetre": false,
+          "voiles_translucides": 3,
+          "pile": [
+            {
+              "balise": "h1",
+              "classe": "jg-in",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-wrap",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) ",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "repeating-linear-gradient(100deg, rgba(185, 154, 86, 0.06) 0px, rgba(185, 154, 86, 0.06) 2",
+              "opacite": 0.7
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "radial-gradient(circle at 30% 30%, rgba(185, 154, 86, 0.2), rgba(0, 0, 0, 0) 45%), radial-",
+              "opacite": 1
+            },
+            {
+              "balise": "video",
+              "classe": "jg-video",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-root",
+              "fond": "rgb(10, 21, 35)",
+              "alpha": 1,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            }
+          ],
+          "rect": {
+            "x": 61,
+            "y": 254,
+            "w": 268,
+            "h": 40
+          },
+          "seuil": 3,
+          "oeil_ratio": 18.35,
+          "fond_peint": [
+            "rgb(58, 68, 73)",
+            "rgb(44, 54, 70)",
+            "rgb(58, 68, 81)"
+          ],
+          "ratio_peint_pire": 9.88,
+          "ecart_ratio": 8.47,
+          "fond_suppose_est_peint": false,
+          "verdict_peint": "lisible"
+        },
+        {
+          "id": 1,
+          "balise": "span",
+          "classe": "",
+          "texte": "Josan",
+          "px": 41,
+          "gras": true,
+          "couleur": "rgb(185, 154, 86)",
+          "oeil_fond": "rgb(10, 21, 35)",
+          "oeil_cause": "fond_opaque_trouve",
+          "oeil_sur": "div.jg-root",
+          "video_dessous": true,
+          "video_est_ancetre": false,
+          "voiles_translucides": 3,
+          "pile": [
+            {
+              "balise": "span",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "h1",
+              "classe": "jg-in",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-wrap",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) ",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "repeating-linear-gradient(100deg, rgba(185, 154, 86, 0.06) 0px, rgba(185, 154, 86, 0.06) 2",
+              "opacite": 0.7
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "radial-gradient(circle at 30% 30%, rgba(185, 154, 86, 0.2), rgba(0, 0, 0, 0) 45%), radial-",
+              "opacite": 1
+            },
+            {
+              "balise": "video",
+              "classe": "jg-video",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-root",
+              "fond": "rgb(10, 21, 35)",
+              "alpha": 1,
+              "image": "",
+              "opacite": 1
+            }
+          ],
+          "rect": {
+            "x": 61,
+            "y": 249,
+            "w": 115,
+            "h": 50
+          },
+          "seuil": 3,
+          "oeil_ratio": 6.83,
+          "fond_peint": [
+            "rgb(48, 59, 74)",
+            "rgb(38, 46, 63)",
+            "rgb(62, 73, 75)"
+          ],
+          "ratio_peint_pire": 3.46,
+          "ecart_ratio": 3.37,
+          "fond_suppose_est_peint": false,
+          "verdict_peint": "lisible"
+        },
+        {
+          "id": 2,
+          "balise": "p",
+          "classe": "jg-in2",
+          "texte": "Willkommen zurück.",
+          "px": 15,
+          "gras": false,
+          "couleur": "rgb(199, 208, 219)",
+          "oeil_fond": "rgb(10, 21, 35)",
+          "oeil_cause": "fond_opaque_trouve",
+          "oeil_sur": "div.jg-root",
+          "video_dessous": true,
+          "video_est_ancetre": false,
+          "voiles_translucides": 3,
+          "pile": [
+            {
+              "balise": "p",
+              "classe": "jg-in2",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-wrap",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) ",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "repeating-linear-gradient(100deg, rgba(185, 154, 86, 0.06) 0px, rgba(185, 154, 86, 0.06) 2",
+              "opacite": 0.7
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "radial-gradient(circle at 30% 30%, rgba(185, 154, 86, 0.2), rgba(0, 0, 0, 0) 45%), radial-",
+              "opacite": 1
+            },
+            {
+              "balise": "video",
+              "classe": "jg-video",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-root",
+              "fond": "rgb(10, 21, 35)",
+              "alpha": 1,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            }
+          ],
+          "rect": {
+            "x": 122,
+            "y": 304,
+            "w": 146,
+            "h": 19
+          },
+          "seuil": 4.5,
+          "oeil_ratio": 11.77,
+          "fond_peint": [
+            "rgb(46, 52, 59)",
+            "rgb(47, 52, 58)",
+            "rgb(46, 56, 64)"
+          ],
+          "ratio_peint_pire": 7.67,
+          "ecart_ratio": 4.1,
+          "fond_suppose_est_peint": false,
+          "verdict_peint": "lisible"
+        },
+        {
+          "id": 3,
+          "balise": "p",
+          "classe": "jg-in2",
+          "texte": "Planung · Sicherheit · Team — alles im B",
+          "px": 12.5,
+          "gras": false,
+          "couleur": "rgb(138, 151, 166)",
+          "oeil_fond": "rgb(10, 21, 35)",
+          "oeil_cause": "fond_opaque_trouve",
+          "oeil_sur": "div.jg-root",
+          "video_dessous": true,
+          "video_est_ancetre": false,
+          "voiles_translucides": 3,
+          "pile": [
+            {
+              "balise": "p",
+              "classe": "jg-in2",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-wrap",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) ",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "repeating-linear-gradient(100deg, rgba(185, 154, 86, 0.06) 0px, rgba(185, 154, 86, 0.06) 2",
+              "opacite": 0.7
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "radial-gradient(circle at 30% 30%, rgba(185, 154, 86, 0.2), rgba(0, 0, 0, 0) 45%), radial-",
+              "opacite": 1
+            },
+            {
+              "balise": "video",
+              "classe": "jg-video",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-root",
+              "fond": "rgb(10, 21, 35)",
+              "alpha": 1,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            }
+          ],
+          "rect": {
+            "x": 56,
+            "y": 326,
+            "w": 279,
+            "h": 15
+          },
+          "seuil": 4.5,
+          "oeil_ratio": 6.17,
+          "fond_peint": [
+            "rgb(43, 48, 51)",
+            "rgb(40, 44, 43)",
+            "rgb(36, 43, 49)"
+          ],
+          "ratio_peint_pire": 4.49,
+          "ecart_ratio": 1.68,
+          "fond_suppose_est_peint": false,
+          "verdict_peint": "SOUS_LE_SEUIL"
+        },
+        {
+          "id": 4,
+          "balise": "button",
+          "classe": "jg-tab",
+          "texte": "Mitarbeiter",
+          "px": 13,
+          "gras": true,
+          "couleur": "rgb(18, 37, 61)",
+          "oeil_fond": null,
+          "oeil_cause": "image_ou_video",
+          "oeil_sur": "button",
+          "video_dessous": true,
+          "video_est_ancetre": false,
+          "voiles_translucides": 6,
+          "pile": [
+            {
+              "balise": "button",
+              "classe": "jg-tab",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "linear-gradient(135deg, rgb(212, 188, 133), rgb(185, 154, 86))",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-tabs",
+              "fond": "rgba(255, 255, 255, 0.06)",
+              "alpha": 0.06,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "form",
+              "classe": "jg-in3",
+              "fond": "rgba(255, 255, 255, 0.07)",
+              "alpha": 0.07,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-wrap",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) ",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "repeating-linear-gradient(100deg, rgba(185, 154, 86, 0.06) 0px, rgba(185, 154, 86, 0.06) 2",
+              "opacite": 0.7
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "radial-gradient(circle at 30% 30%, rgba(185, 154, 86, 0.2), rgba(0, 0, 0, 0) 45%), radial-",
+              "opacite": 1
+            },
+            {
+              "balise": "video",
+              "classe": "jg-video",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            }
+          ],
+          "rect": {
+            "x": 36,
+            "y": 377,
+            "w": 156,
+            "h": 44
+          },
+          "seuil": 4.5,
+          "oeil_ratio": null,
+          "fond_peint": [
+            "rgb(198, 171, 109)",
+            "rgb(206, 180, 123)",
+            "rgb(191, 162, 97)"
+          ],
+          "ratio_peint_pire": 6.3,
+          "ecart_ratio": null,
+          "fond_suppose_est_peint": false,
+          "verdict_peint": "lisible"
+        },
+        {
+          "id": 5,
+          "balise": "button",
+          "classe": "jg-tab",
+          "texte": "Disposition",
+          "px": 13,
+          "gras": true,
+          "couleur": "rgb(185, 196, 210)",
+          "oeil_fond": "rgb(10, 21, 35)",
+          "oeil_cause": "fond_opaque_trouve",
+          "oeil_sur": "div.jg-root",
+          "video_dessous": true,
+          "video_est_ancetre": false,
+          "voiles_translucides": 5,
+          "pile": [
+            {
+              "balise": "button",
+              "classe": "jg-tab",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-tabs",
+              "fond": "rgba(255, 255, 255, 0.06)",
+              "alpha": 0.06,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "form",
+              "classe": "jg-in3",
+              "fond": "rgba(255, 255, 255, 0.07)",
+              "alpha": 0.07,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-wrap",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) ",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "repeating-linear-gradient(100deg, rgba(185, 154, 86, 0.06) 0px, rgba(185, 154, 86, 0.06) 2",
+              "opacite": 0.7
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "radial-gradient(circle at 30% 30%, rgba(185, 154, 86, 0.2), rgba(0, 0, 0, 0) 45%), radial-",
+              "opacite": 1
+            },
+            {
+              "balise": "video",
+              "classe": "jg-video",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            }
+          ],
+          "rect": {
+            "x": 198,
+            "y": 377,
+            "w": 156,
+            "h": 44
+          },
+          "seuil": 4.5,
+          "oeil_ratio": 10.39,
+          "fond_peint": [
+            "rgb(63, 71, 71)",
+            "rgb(65, 71, 69)",
+            "rgb(62, 70, 70)"
+          ],
+          "ratio_peint_pire": 5.37,
+          "ecart_ratio": 5.02,
+          "fond_suppose_est_peint": false,
+          "verdict_peint": "lisible"
+        },
+        {
+          "id": 6,
+          "balise": "button",
+          "classe": "jg-btn",
+          "texte": "Anmelden",
+          "px": 15,
+          "gras": true,
+          "couleur": "rgb(18, 37, 61)",
+          "oeil_fond": null,
+          "oeil_cause": "image_ou_video",
+          "oeil_sur": "button",
+          "video_dessous": true,
+          "video_est_ancetre": false,
+          "voiles_translucides": 5,
+          "pile": [
+            {
+              "balise": "button",
+              "classe": "jg-btn",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "linear-gradient(135deg, rgb(212, 188, 133), rgb(185, 154, 86))",
+              "opacite": 1
+            },
+            {
+              "balise": "form",
+              "classe": "jg-in3",
+              "fond": "rgba(255, 255, 255, 0.07)",
+              "alpha": 0.07,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-wrap",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) ",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "repeating-linear-gradient(100deg, rgba(185, 154, 86, 0.06) 0px, rgba(185, 154, 86, 0.06) 2",
+              "opacite": 0.7
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "radial-gradient(circle at 30% 30%, rgba(185, 154, 86, 0.2), rgba(0, 0, 0, 0) 45%), radial-",
+              "opacite": 1
+            },
+            {
+              "balise": "video",
+              "classe": "jg-video",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-root",
+              "fond": "rgb(10, 21, 35)",
+              "alpha": 1,
+              "image": "",
+              "opacite": 1
+            }
+          ],
+          "rect": {
+            "x": 31,
+            "y": 562,
+            "w": 328,
+            "h": 50
+          },
+          "seuil": 4.5,
+          "oeil_ratio": null,
+          "fond_peint": [
+            "rgb(199, 171, 110)",
+            "rgb(207, 181, 124)",
+            "rgb(190, 161, 95)"
+          ],
+          "ratio_peint_pire": 6.23,
+          "ecart_ratio": null,
+          "fond_suppose_est_peint": false,
+          "verdict_peint": "lisible"
+        },
+        {
+          "id": 7,
+          "balise": "button",
+          "classe": "jg-link",
+          "texte": "Passwort vergessen?",
+          "px": 12,
+          "gras": true,
+          "couleur": "rgb(174, 185, 198)",
+          "oeil_fond": "rgb(10, 21, 35)",
+          "oeil_cause": "fond_opaque_trouve",
+          "oeil_sur": "div.jg-root",
+          "video_dessous": true,
+          "video_est_ancetre": false,
+          "voiles_translucides": 4,
+          "pile": [
+            {
+              "balise": "button",
+              "classe": "jg-link",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "form",
+              "classe": "jg-in3",
+              "fond": "rgba(255, 255, 255, 0.07)",
+              "alpha": 0.07,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-wrap",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) ",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "repeating-linear-gradient(100deg, rgba(185, 154, 86, 0.06) 0px, rgba(185, 154, 86, 0.06) 2",
+              "opacite": 0.7
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "radial-gradient(circle at 30% 30%, rgba(185, 154, 86, 0.2), rgba(0, 0, 0, 0) 45%), radial-",
+              "opacite": 1
+            },
+            {
+              "balise": "video",
+              "classe": "jg-video",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-root",
+              "fond": "rgb(10, 21, 35)",
+              "alpha": 1,
+              "image": "",
+              "opacite": 1
+            }
+          ],
+          "rect": {
+            "x": 31,
+            "y": 616,
+            "w": 328,
+            "h": 44
+          },
+          "seuil": 4.5,
+          "oeil_ratio": 9.22,
+          "fond_peint": [
+            "rgb(50, 59, 68)",
+            "rgb(56, 63, 69)",
+            "rgb(49, 56, 64)"
+          ],
+          "ratio_peint_pire": 5.37,
+          "ecart_ratio": 3.85,
+          "fond_suppose_est_peint": false,
+          "verdict_peint": "lisible"
+        },
+        {
+          "id": 8,
+          "balise": "div",
+          "classe": "",
+          "texte": "Anmeldung mit E-Mail und Passwort.",
+          "px": 12,
+          "gras": false,
+          "couleur": "rgb(126, 139, 156)",
+          "oeil_fond": "rgb(10, 21, 35)",
+          "oeil_cause": "fond_opaque_trouve",
+          "oeil_sur": "div.jg-root",
+          "video_dessous": true,
+          "video_est_ancetre": false,
+          "voiles_translucides": 4,
+          "pile": [
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "form",
+              "classe": "jg-in3",
+              "fond": "rgba(255, 255, 255, 0.07)",
+              "alpha": 0.07,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-wrap",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) ",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "repeating-linear-gradient(100deg, rgba(185, 154, 86, 0.06) 0px, rgba(185, 154, 86, 0.06) 2",
+              "opacite": 0.7
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "radial-gradient(circle at 30% 30%, rgba(185, 154, 86, 0.2), rgba(0, 0, 0, 0) 45%), radial-",
+              "opacite": 1
+            },
+            {
+              "balise": "video",
+              "classe": "jg-video",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-root",
+              "fond": "rgb(10, 21, 35)",
+              "alpha": 1,
+              "image": "",
+              "opacite": 1
+            }
+          ],
+          "rect": {
+            "x": 31,
+            "y": 672,
+            "w": 328,
+            "h": 18
+          },
+          "seuil": 4.5,
+          "oeil_ratio": 5.3,
+          "fond_peint": [
+            "rgb(51, 59, 70)",
+            "rgb(50, 56, 64)",
+            "rgb(49, 56, 65)"
+          ],
+          "ratio_peint_pire": 3.27,
+          "ecart_ratio": 2.03,
+          "fond_suppose_est_peint": false,
+          "verdict_peint": "SOUS_LE_SEUIL"
+        },
+        {
+          "id": 9,
+          "balise": "div",
+          "classe": "jg-mobile-credit",
+          "texte": "© 2026 · Entwickelt von",
+          "px": 11,
+          "gras": false,
+          "couleur": "rgba(255, 255, 255, 0.55)",
+          "oeil_fond": "rgb(10, 21, 35)",
+          "oeil_cause": "fond_opaque_trouve",
+          "oeil_sur": "div.jg-root",
+          "video_dessous": true,
+          "video_est_ancetre": false,
+          "voiles_translucides": 4,
+          "pile": [
+            {
+              "balise": "div",
+              "classe": "jg-mobile-credit",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "form",
+              "classe": "jg-in3",
+              "fond": "rgba(255, 255, 255, 0.07)",
+              "alpha": 0.07,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-wrap",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) ",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "repeating-linear-gradient(100deg, rgba(185, 154, 86, 0.06) 0px, rgba(185, 154, 86, 0.06) 2",
+              "opacite": 0.7
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "radial-gradient(circle at 30% 30%, rgba(185, 154, 86, 0.2), rgba(0, 0, 0, 0) 45%), radial-",
+              "opacite": 1
+            },
+            {
+              "balise": "video",
+              "classe": "jg-video",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-root",
+              "fond": "rgb(10, 21, 35)",
+              "alpha": 1,
+              "image": "",
+              "opacite": 1
+            }
+          ],
+          "rect": {
+            "x": 31,
+            "y": 692,
+            "w": 328,
+            "h": 17
+          },
+          "seuil": 4.5,
+          "oeil_ratio": 18.35,
+          "fond_peint": [
+            "rgb(51, 59, 70)",
+            "rgb(48, 53, 63)",
+            "rgb(48, 54, 64)"
+          ],
+          "ratio_peint_pire": 11.32,
+          "ecart_ratio": 7.03,
+          "fond_suppose_est_peint": false,
+          "verdict_peint": "lisible"
+        },
+        {
+          "id": 10,
+          "balise": "b",
+          "classe": "",
+          "texte": "Romuald Wilfrid Nya",
+          "px": 11,
+          "gras": true,
+          "couleur": "rgb(212, 188, 133)",
+          "oeil_fond": "rgb(10, 21, 35)",
+          "oeil_cause": "fond_opaque_trouve",
+          "oeil_sur": "div.jg-root",
+          "video_dessous": true,
+          "video_est_ancetre": false,
+          "voiles_translucides": 4,
+          "pile": [
+            {
+              "balise": "b",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-mobile-credit",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "form",
+              "classe": "jg-in3",
+              "fond": "rgba(255, 255, 255, 0.07)",
+              "alpha": 0.07,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-wrap",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) ",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "repeating-linear-gradient(100deg, rgba(185, 154, 86, 0.06) 0px, rgba(185, 154, 86, 0.06) 2",
+              "opacite": 0.7
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "radial-gradient(circle at 30% 30%, rgba(185, 154, 86, 0.2), rgba(0, 0, 0, 0) 45%), radial-",
+              "opacite": 1
+            },
+            {
+              "balise": "video",
+              "classe": "jg-video",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            }
+          ],
+          "rect": {
+            "x": 203,
+            "y": 693,
+            "w": 111,
+            "h": 14
+          },
+          "seuil": 4.5,
+          "oeil_ratio": 9.9,
+          "fond_peint": [
+            "rgb(49, 57, 69)",
+            "rgb(54, 64, 76)",
+            "rgb(48, 54, 64)"
+          ],
+          "ratio_peint_pire": 5.68,
+          "ecart_ratio": 4.22,
+          "fond_suppose_est_peint": false,
+          "verdict_peint": "lisible"
+        }
+      ]
+    },
+    "tablette": {
+      "gel": [
+        {
+          "readyState": 1,
+          "currentTime": 0,
+          "paused": true
+        }
+      ],
+      "textes": [
+        {
+          "id": 0,
+          "balise": "h1",
+          "classe": "jg-in",
+          "texte": "Cockpit",
+          "px": 80.6,
+          "gras": true,
+          "couleur": "rgb(255, 255, 255)",
+          "oeil_fond": "rgb(10, 21, 35)",
+          "oeil_cause": "fond_opaque_trouve",
+          "oeil_sur": "div.jg-root",
+          "video_dessous": true,
+          "video_est_ancetre": false,
+          "voiles_translucides": 3,
+          "pile": [
+            {
+              "balise": "h1",
+              "classe": "jg-in",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-wrap",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) ",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "repeating-linear-gradient(100deg, rgba(185, 154, 86, 0.06) 0px, rgba(185, 154, 86, 0.06) 2",
+              "opacite": 0.7
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "radial-gradient(circle at 30% 30%, rgba(185, 154, 86, 0.2), rgba(0, 0, 0, 0) 45%), radial-",
+              "opacite": 1
+            },
+            {
+              "balise": "video",
+              "classe": "jg-video",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-root",
+              "fond": "rgb(10, 21, 35)",
+              "alpha": 1,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            }
+          ],
+          "rect": {
+            "x": 108,
+            "y": 350,
+            "w": 553,
+            "h": 74
+          },
+          "seuil": 3,
+          "oeil_ratio": 18.35,
+          "fond_peint": [
+            "rgb(48, 57, 69)",
+            "rgb(40, 46, 52)",
+            "rgb(35, 46, 66)"
+          ],
+          "ratio_peint_pire": 11.69,
+          "ecart_ratio": 6.66,
+          "fond_suppose_est_peint": false,
+          "verdict_peint": "lisible"
+        },
+        {
+          "id": 1,
+          "balise": "span",
+          "classe": "",
+          "texte": "Josan",
+          "px": 80.6,
+          "gras": true,
+          "couleur": "rgb(185, 154, 86)",
+          "oeil_fond": "rgb(10, 21, 35)",
+          "oeil_cause": "fond_opaque_trouve",
+          "oeil_sur": "div.jg-root",
+          "video_dessous": true,
+          "video_est_ancetre": false,
+          "voiles_translucides": 3,
+          "pile": [
+            {
+              "balise": "span",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "h1",
+              "classe": "jg-in",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-wrap",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) ",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "repeating-linear-gradient(100deg, rgba(185, 154, 86, 0.06) 0px, rgba(185, 154, 86, 0.06) 2",
+              "opacite": 0.7
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "radial-gradient(circle at 30% 30%, rgba(185, 154, 86, 0.2), rgba(0, 0, 0, 0) 45%), radial-",
+              "opacite": 1
+            },
+            {
+              "balise": "video",
+              "classe": "jg-video",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-root",
+              "fond": "rgb(10, 21, 35)",
+              "alpha": 1,
+              "image": "",
+              "opacite": 1
+            }
+          ],
+          "rect": {
+            "x": 108,
+            "y": 338,
+            "w": 236,
+            "h": 97
+          },
+          "seuil": 3,
+          "oeil_ratio": 6.83,
+          "fond_peint": [
+            "rgb(37, 46, 52)",
+            "rgb(29, 32, 34)",
+            "rgb(59, 68, 76)"
+          ],
+          "ratio_peint_pire": 3.69,
+          "ecart_ratio": 3.14,
+          "fond_suppose_est_peint": false,
+          "verdict_peint": "lisible"
+        },
+        {
+          "id": 2,
+          "balise": "p",
+          "classe": "jg-in2",
+          "texte": "Willkommen zurück.",
+          "px": 19,
+          "gras": false,
+          "couleur": "rgb(199, 208, 219)",
+          "oeil_fond": "rgb(10, 21, 35)",
+          "oeil_cause": "fond_opaque_trouve",
+          "oeil_sur": "div.jg-root",
+          "video_dessous": true,
+          "video_est_ancetre": false,
+          "voiles_translucides": 3,
+          "pile": [
+            {
+              "balise": "p",
+              "classe": "jg-in2",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-wrap",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) ",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "repeating-linear-gradient(100deg, rgba(185, 154, 86, 0.06) 0px, rgba(185, 154, 86, 0.06) 2",
+              "opacite": 0.7
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "radial-gradient(circle at 30% 30%, rgba(185, 154, 86, 0.2), rgba(0, 0, 0, 0) 45%), radial-",
+              "opacite": 1
+            },
+            {
+              "balise": "video",
+              "classe": "jg-video",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-root",
+              "fond": "rgb(10, 21, 35)",
+              "alpha": 1,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            }
+          ],
+          "rect": {
+            "x": 292,
+            "y": 439,
+            "w": 185,
+            "h": 23
+          },
+          "seuil": 4.5,
+          "oeil_ratio": 11.77,
+          "fond_peint": [
+            "rgb(32, 38, 43)",
+            "rgb(42, 48, 43)",
+            "rgb(37, 44, 53)"
+          ],
+          "ratio_peint_pire": 8.66,
+          "ecart_ratio": 3.11,
+          "fond_suppose_est_peint": false,
+          "verdict_peint": "lisible"
+        },
+        {
+          "id": 3,
+          "balise": "p",
+          "classe": "jg-in2",
+          "texte": "Planung · Sicherheit · Team — alles im B",
+          "px": 14.5,
+          "gras": false,
+          "couleur": "rgb(138, 151, 166)",
+          "oeil_fond": "rgb(10, 21, 35)",
+          "oeil_cause": "fond_opaque_trouve",
+          "oeil_sur": "div.jg-root",
+          "video_dessous": true,
+          "video_est_ancetre": false,
+          "voiles_translucides": 3,
+          "pile": [
+            {
+              "balise": "p",
+              "classe": "jg-in2",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-wrap",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) ",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "repeating-linear-gradient(100deg, rgba(185, 154, 86, 0.06) 0px, rgba(185, 154, 86, 0.06) 2",
+              "opacite": 0.7
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "radial-gradient(circle at 30% 30%, rgba(185, 154, 86, 0.2), rgba(0, 0, 0, 0) 45%), radial-",
+              "opacite": 1
+            },
+            {
+              "balise": "video",
+              "classe": "jg-video",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-root",
+              "fond": "rgb(10, 21, 35)",
+              "alpha": 1,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            }
+          ],
+          "rect": {
+            "x": 223,
+            "y": 465,
+            "w": 321,
+            "h": 17
+          },
+          "seuil": 4.5,
+          "oeil_ratio": 6.17,
+          "fond_peint": [
+            "rgb(39, 46, 48)",
+            "rgb(52, 57, 64)",
+            "rgb(42, 48, 55)"
+          ],
+          "ratio_peint_pire": 3.91,
+          "ecart_ratio": 2.26,
+          "fond_suppose_est_peint": false,
+          "verdict_peint": "SOUS_LE_SEUIL"
+        },
+        {
+          "id": 4,
+          "balise": "button",
+          "classe": "jg-tab",
+          "texte": "Mitarbeiter",
+          "px": 13,
+          "gras": true,
+          "couleur": "rgb(18, 37, 61)",
+          "oeil_fond": null,
+          "oeil_cause": "image_ou_video",
+          "oeil_sur": "button",
+          "video_dessous": true,
+          "video_est_ancetre": false,
+          "voiles_translucides": 6,
+          "pile": [
+            {
+              "balise": "button",
+              "classe": "jg-tab",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "linear-gradient(135deg, rgb(212, 188, 133), rgb(185, 154, 86))",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-tabs",
+              "fond": "rgba(255, 255, 255, 0.06)",
+              "alpha": 0.06,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "form",
+              "classe": "jg-in3",
+              "fond": "rgba(255, 255, 255, 0.07)",
+              "alpha": 0.07,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-wrap",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) ",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "repeating-linear-gradient(100deg, rgba(185, 154, 86, 0.06) 0px, rgba(185, 154, 86, 0.06) 2",
+              "opacite": 0.7
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "radial-gradient(circle at 30% 30%, rgba(185, 154, 86, 0.2), rgba(0, 0, 0, 0) 45%), radial-",
+              "opacite": 1
+            },
+            {
+              "balise": "video",
+              "classe": "jg-video",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            }
+          ],
+          "rect": {
+            "x": 224,
+            "y": 532,
+            "w": 157,
+            "h": 44
+          },
+          "seuil": 4.5,
+          "oeil_ratio": null,
+          "fond_peint": [
+            "rgb(199, 171, 110)",
+            "rgb(206, 180, 122)",
+            "rgb(191, 162, 97)"
+          ],
+          "ratio_peint_pire": 6.3,
+          "ecart_ratio": null,
+          "fond_suppose_est_peint": false,
+          "verdict_peint": "lisible"
+        },
+        {
+          "id": 5,
+          "balise": "button",
+          "classe": "jg-tab",
+          "texte": "Disposition",
+          "px": 13,
+          "gras": true,
+          "couleur": "rgb(185, 196, 210)",
+          "oeil_fond": "rgb(10, 21, 35)",
+          "oeil_cause": "fond_opaque_trouve",
+          "oeil_sur": "div.jg-root",
+          "video_dessous": true,
+          "video_est_ancetre": false,
+          "voiles_translucides": 5,
+          "pile": [
+            {
+              "balise": "button",
+              "classe": "jg-tab",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-tabs",
+              "fond": "rgba(255, 255, 255, 0.06)",
+              "alpha": 0.06,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "form",
+              "classe": "jg-in3",
+              "fond": "rgba(255, 255, 255, 0.07)",
+              "alpha": 0.07,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-wrap",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) ",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "repeating-linear-gradient(100deg, rgba(185, 154, 86, 0.06) 0px, rgba(185, 154, 86, 0.06) 2",
+              "opacite": 0.7
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "radial-gradient(circle at 30% 30%, rgba(185, 154, 86, 0.2), rgba(0, 0, 0, 0) 45%), radial-",
+              "opacite": 1
+            },
+            {
+              "balise": "video",
+              "classe": "jg-video",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            }
+          ],
+          "rect": {
+            "x": 387,
+            "y": 532,
+            "w": 157,
+            "h": 44
+          },
+          "seuil": 4.5,
+          "oeil_ratio": 10.39,
+          "fond_peint": [
+            "rgb(60, 68, 70)",
+            "rgb(59, 66, 69)",
+            "rgb(61, 69, 71)"
+          ],
+          "ratio_peint_pire": 5.55,
+          "ecart_ratio": 4.84,
+          "fond_suppose_est_peint": false,
+          "verdict_peint": "lisible"
+        },
+        {
+          "id": 6,
+          "balise": "button",
+          "classe": "jg-btn",
+          "texte": "Anmelden",
+          "px": 15,
+          "gras": true,
+          "couleur": "rgb(18, 37, 61)",
+          "oeil_fond": null,
+          "oeil_cause": "image_ou_video",
+          "oeil_sur": "button",
+          "video_dessous": true,
+          "video_est_ancetre": false,
+          "voiles_translucides": 5,
+          "pile": [
+            {
+              "balise": "button",
+              "classe": "jg-btn",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "linear-gradient(135deg, rgb(212, 188, 133), rgb(185, 154, 86))",
+              "opacite": 1
+            },
+            {
+              "balise": "form",
+              "classe": "jg-in3",
+              "fond": "rgba(255, 255, 255, 0.07)",
+              "alpha": 0.07,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-wrap",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) ",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "repeating-linear-gradient(100deg, rgba(185, 154, 86, 0.06) 0px, rgba(185, 154, 86, 0.06) 2",
+              "opacite": 0.7
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "radial-gradient(circle at 30% 30%, rgba(185, 154, 86, 0.2), rgba(0, 0, 0, 0) 45%), radial-",
+              "opacite": 1
+            },
+            {
+              "balise": "video",
+              "classe": "jg-video",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-root",
+              "fond": "rgb(10, 21, 35)",
+              "alpha": 1,
+              "image": "",
+              "opacite": 1
+            }
+          ],
+          "rect": {
+            "x": 219,
+            "y": 721,
+            "w": 330,
+            "h": 50
+          },
+          "seuil": 4.5,
+          "oeil_ratio": null,
+          "fond_peint": [
+            "rgb(198, 171, 109)",
+            "rgb(207, 181, 124)",
+            "rgb(190, 160, 95)"
+          ],
+          "ratio_peint_pire": 6.17,
+          "ecart_ratio": null,
+          "fond_suppose_est_peint": false,
+          "verdict_peint": "lisible"
+        },
+        {
+          "id": 7,
+          "balise": "button",
+          "classe": "jg-link",
+          "texte": "Passwort vergessen?",
+          "px": 12,
+          "gras": true,
+          "couleur": "rgb(174, 185, 198)",
+          "oeil_fond": "rgb(10, 21, 35)",
+          "oeil_cause": "fond_opaque_trouve",
+          "oeil_sur": "div.jg-root",
+          "video_dessous": true,
+          "video_est_ancetre": false,
+          "voiles_translucides": 4,
+          "pile": [
+            {
+              "balise": "button",
+              "classe": "jg-link",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "form",
+              "classe": "jg-in3",
+              "fond": "rgba(255, 255, 255, 0.07)",
+              "alpha": 0.07,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-wrap",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) ",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "repeating-linear-gradient(100deg, rgba(185, 154, 86, 0.06) 0px, rgba(185, 154, 86, 0.06) 2",
+              "opacite": 0.7
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "radial-gradient(circle at 30% 30%, rgba(185, 154, 86, 0.2), rgba(0, 0, 0, 0) 45%), radial-",
+              "opacite": 1
+            },
+            {
+              "balise": "video",
+              "classe": "jg-video",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-root",
+              "fond": "rgb(10, 21, 35)",
+              "alpha": 1,
+              "image": "",
+              "opacite": 1
+            }
+          ],
+          "rect": {
+            "x": 219,
+            "y": 775,
+            "w": 330,
+            "h": 44
+          },
+          "seuil": 4.5,
+          "oeil_ratio": 9.22,
+          "fond_peint": [
+            "rgb(47, 55, 65)",
+            "rgb(56, 62, 69)",
+            "rgb(53, 60, 67)"
+          ],
+          "ratio_peint_pire": 5.43,
+          "ecart_ratio": 3.79,
+          "fond_suppose_est_peint": false,
+          "verdict_peint": "lisible"
+        },
+        {
+          "id": 8,
+          "balise": "div",
+          "classe": "",
+          "texte": "Anmeldung mit E-Mail und Passwort.",
+          "px": 12,
+          "gras": false,
+          "couleur": "rgb(126, 139, 156)",
+          "oeil_fond": "rgb(10, 21, 35)",
+          "oeil_cause": "fond_opaque_trouve",
+          "oeil_sur": "div.jg-root",
+          "video_dessous": true,
+          "video_est_ancetre": false,
+          "voiles_translucides": 4,
+          "pile": [
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "form",
+              "classe": "jg-in3",
+              "fond": "rgba(255, 255, 255, 0.07)",
+              "alpha": 0.07,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-wrap",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) ",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "repeating-linear-gradient(100deg, rgba(185, 154, 86, 0.06) 0px, rgba(185, 154, 86, 0.06) 2",
+              "opacite": 0.7
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "radial-gradient(circle at 30% 30%, rgba(185, 154, 86, 0.2), rgba(0, 0, 0, 0) 45%), radial-",
+              "opacite": 1
+            },
+            {
+              "balise": "video",
+              "classe": "jg-video",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-root",
+              "fond": "rgb(10, 21, 35)",
+              "alpha": 1,
+              "image": "",
+              "opacite": 1
+            }
+          ],
+          "rect": {
+            "x": 219,
+            "y": 831,
+            "w": 330,
+            "h": 18
+          },
+          "seuil": 4.5,
+          "oeil_ratio": 5.3,
+          "fond_peint": [
+            "rgb(48, 56, 68)",
+            "rgb(51, 57, 65)",
+            "rgb(44, 51, 64)"
+          ],
+          "ratio_peint_pire": 3.36,
+          "ecart_ratio": 1.94,
+          "fond_suppose_est_peint": false,
+          "verdict_peint": "SOUS_LE_SEUIL"
+        },
+        {
+          "id": 9,
+          "balise": "div",
+          "classe": "jg-desktop-credit",
+          "texte": "© 2026 · Entwickelt von",
+          "px": 11,
+          "gras": false,
+          "couleur": "rgba(255, 255, 255, 0.55)",
+          "oeil_fond": "rgb(10, 21, 35)",
+          "oeil_cause": "fond_opaque_trouve",
+          "oeil_sur": "div.jg-root",
+          "video_dessous": true,
+          "video_est_ancetre": false,
+          "voiles_translucides": 3,
+          "pile": [
+            {
+              "balise": "div",
+              "classe": "jg-desktop-credit",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-wrap",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) ",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "repeating-linear-gradient(100deg, rgba(185, 154, 86, 0.06) 0px, rgba(185, 154, 86, 0.06) 2",
+              "opacite": 0.7
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "radial-gradient(circle at 30% 30%, rgba(185, 154, 86, 0.2), rgba(0, 0, 0, 0) 45%), radial-",
+              "opacite": 1
+            },
+            {
+              "balise": "video",
+              "classe": "jg-video",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-root",
+              "fond": "rgb(10, 21, 35)",
+              "alpha": 1,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            }
+          ],
+          "rect": {
+            "x": 260,
+            "y": 892,
+            "w": 248,
+            "h": 14
+          },
+          "seuil": 4.5,
+          "oeil_ratio": 18.35,
+          "fond_peint": [
+            "rgb(25, 29, 37)",
+            "rgb(15, 19, 25)",
+            "rgb(18, 22, 30)"
+          ],
+          "ratio_peint_pire": 16.88,
+          "ecart_ratio": 1.47,
+          "fond_suppose_est_peint": false,
+          "verdict_peint": "lisible"
+        },
+        {
+          "id": 10,
+          "balise": "span",
+          "classe": "",
+          "texte": "Romuald Wilfrid Nya",
+          "px": 11,
+          "gras": true,
+          "couleur": "rgb(212, 188, 133)",
+          "oeil_fond": "rgb(10, 21, 35)",
+          "oeil_cause": "fond_opaque_trouve",
+          "oeil_sur": "div.jg-root",
+          "video_dessous": true,
+          "video_est_ancetre": false,
+          "voiles_translucides": 3,
+          "pile": [
+            {
+              "balise": "span",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-desktop-credit",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-wrap",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) ",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "repeating-linear-gradient(100deg, rgba(185, 154, 86, 0.06) 0px, rgba(185, 154, 86, 0.06) 2",
+              "opacite": 0.7
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "radial-gradient(circle at 30% 30%, rgba(185, 154, 86, 0.2), rgba(0, 0, 0, 0) 45%), radial-",
+              "opacite": 1
+            },
+            {
+              "balise": "video",
+              "classe": "jg-video",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-root",
+              "fond": "rgb(10, 21, 35)",
+              "alpha": 1,
+              "image": "",
+              "opacite": 1
+            }
+          ],
+          "rect": {
+            "x": 394,
+            "y": 892,
+            "w": 114,
+            "h": 14
+          },
+          "seuil": 4.5,
+          "oeil_ratio": 9.9,
+          "fond_peint": [
+            "rgb(28, 33, 40)",
+            "rgb(27, 34, 41)",
+            "rgb(24, 31, 41)"
+          ],
+          "ratio_peint_pire": 8.67,
+          "ecart_ratio": 1.23,
+          "fond_suppose_est_peint": false,
+          "verdict_peint": "lisible"
+        }
+      ]
+    },
+    "arbeitsplatz": {
+      "gel": [
+        {
+          "readyState": 1,
+          "currentTime": 0,
+          "paused": true
+        }
+      ],
+      "textes": [
+        {
+          "id": 0,
+          "balise": "h1",
+          "classe": "jg-in",
+          "texte": "Cockpit",
+          "px": 84,
+          "gras": true,
+          "couleur": "rgb(255, 255, 255)",
+          "oeil_fond": "rgb(10, 21, 35)",
+          "oeil_cause": "fond_opaque_trouve",
+          "oeil_sur": "div.jg-root",
+          "video_dessous": true,
+          "video_est_ancetre": false,
+          "voiles_translucides": 3,
+          "pile": [
+            {
+              "balise": "h1",
+              "classe": "jg-in",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-wrap",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) ",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "repeating-linear-gradient(100deg, rgba(185, 154, 86, 0.06) 0px, rgba(185, 154, 86, 0.06) 2",
+              "opacite": 0.7
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "radial-gradient(circle at 30% 30%, rgba(185, 154, 86, 0.2), rgba(0, 0, 0, 0) 45%), radial-",
+              "opacite": 1
+            },
+            {
+              "balise": "video",
+              "classe": "jg-video",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-root",
+              "fond": "rgb(10, 21, 35)",
+              "alpha": 1,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            }
+          ],
+          "rect": {
+            "x": 432,
+            "y": 283,
+            "w": 577,
+            "h": 77
+          },
+          "seuil": 3,
+          "oeil_ratio": 18.35,
+          "fond_peint": [
+            "rgb(53, 64, 71)",
+            "rgb(42, 55, 75)",
+            "rgb(31, 44, 69)"
+          ],
+          "ratio_peint_pire": 10.63,
+          "ecart_ratio": 7.72,
+          "fond_suppose_est_peint": false,
+          "verdict_peint": "lisible"
+        },
+        {
+          "id": 1,
+          "balise": "span",
+          "classe": "",
+          "texte": "Josan",
+          "px": 84,
+          "gras": true,
+          "couleur": "rgb(185, 154, 86)",
+          "oeil_fond": "rgb(10, 21, 35)",
+          "oeil_cause": "fond_opaque_trouve",
+          "oeil_sur": "div.jg-root",
+          "video_dessous": true,
+          "video_est_ancetre": false,
+          "voiles_translucides": 3,
+          "pile": [
+            {
+              "balise": "span",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "h1",
+              "classe": "jg-in",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-wrap",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) ",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "repeating-linear-gradient(100deg, rgba(185, 154, 86, 0.06) 0px, rgba(185, 154, 86, 0.06) 2",
+              "opacite": 0.7
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "radial-gradient(circle at 30% 30%, rgba(185, 154, 86, 0.2), rgba(0, 0, 0, 0) 45%), radial-",
+              "opacite": 1
+            },
+            {
+              "balise": "video",
+              "classe": "jg-video",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-root",
+              "fond": "rgb(10, 21, 35)",
+              "alpha": 1,
+              "image": "",
+              "opacite": 1
+            }
+          ],
+          "rect": {
+            "x": 432,
+            "y": 271,
+            "w": 247,
+            "h": 101
+          },
+          "seuil": 3,
+          "oeil_ratio": 6.83,
+          "fond_peint": [
+            "rgb(42, 49, 64)",
+            "rgb(49, 59, 72)",
+            "rgb(59, 71, 77)"
+          ],
+          "ratio_peint_pire": 3.56,
+          "ecart_ratio": 3.27,
+          "fond_suppose_est_peint": false,
+          "verdict_peint": "lisible"
+        },
+        {
+          "id": 2,
+          "balise": "p",
+          "classe": "jg-in2",
+          "texte": "Willkommen zurück.",
+          "px": 19,
+          "gras": false,
+          "couleur": "rgb(199, 208, 219)",
+          "oeil_fond": "rgb(10, 21, 35)",
+          "oeil_cause": "fond_opaque_trouve",
+          "oeil_sur": "div.jg-root",
+          "video_dessous": true,
+          "video_est_ancetre": false,
+          "voiles_translucides": 3,
+          "pile": [
+            {
+              "balise": "p",
+              "classe": "jg-in2",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-wrap",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) ",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "repeating-linear-gradient(100deg, rgba(185, 154, 86, 0.06) 0px, rgba(185, 154, 86, 0.06) 2",
+              "opacite": 0.7
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "radial-gradient(circle at 30% 30%, rgba(185, 154, 86, 0.2), rgba(0, 0, 0, 0) 45%), radial-",
+              "opacite": 1
+            },
+            {
+              "balise": "video",
+              "classe": "jg-video",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-root",
+              "fond": "rgb(10, 21, 35)",
+              "alpha": 1,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            }
+          ],
+          "rect": {
+            "x": 628,
+            "y": 374,
+            "w": 185,
+            "h": 23
+          },
+          "seuil": 4.5,
+          "oeil_ratio": 11.77,
+          "fond_peint": [
+            "rgb(39, 45, 50)",
+            "rgb(37, 43, 42)",
+            "rgb(40, 50, 58)"
+          ],
+          "ratio_peint_pire": 8.38,
+          "ecart_ratio": 3.39,
+          "fond_suppose_est_peint": false,
+          "verdict_peint": "lisible"
+        },
+        {
+          "id": 3,
+          "balise": "p",
+          "classe": "jg-in2",
+          "texte": "Planung · Sicherheit · Team — alles im B",
+          "px": 14.5,
+          "gras": false,
+          "couleur": "rgb(138, 151, 166)",
+          "oeil_fond": "rgb(10, 21, 35)",
+          "oeil_cause": "fond_opaque_trouve",
+          "oeil_sur": "div.jg-root",
+          "video_dessous": true,
+          "video_est_ancetre": false,
+          "voiles_translucides": 3,
+          "pile": [
+            {
+              "balise": "p",
+              "classe": "jg-in2",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-wrap",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) ",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "repeating-linear-gradient(100deg, rgba(185, 154, 86, 0.06) 0px, rgba(185, 154, 86, 0.06) 2",
+              "opacite": 0.7
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "radial-gradient(circle at 30% 30%, rgba(185, 154, 86, 0.2), rgba(0, 0, 0, 0) 45%), radial-",
+              "opacite": 1
+            },
+            {
+              "balise": "video",
+              "classe": "jg-video",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-root",
+              "fond": "rgb(10, 21, 35)",
+              "alpha": 1,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            }
+          ],
+          "rect": {
+            "x": 559,
+            "y": 400,
+            "w": 321,
+            "h": 17
+          },
+          "seuil": 4.5,
+          "oeil_ratio": 6.17,
+          "fond_peint": [
+            "rgb(37, 43, 46)",
+            "rgb(53, 58, 64)",
+            "rgb(49, 57, 63)"
+          ],
+          "ratio_peint_pire": 3.86,
+          "ecart_ratio": 2.31,
+          "fond_suppose_est_peint": false,
+          "verdict_peint": "SOUS_LE_SEUIL"
+        },
+        {
+          "id": 4,
+          "balise": "button",
+          "classe": "jg-tab",
+          "texte": "Mitarbeiter",
+          "px": 13,
+          "gras": true,
+          "couleur": "rgb(18, 37, 61)",
+          "oeil_fond": null,
+          "oeil_cause": "image_ou_video",
+          "oeil_sur": "button",
+          "video_dessous": true,
+          "video_est_ancetre": false,
+          "voiles_translucides": 6,
+          "pile": [
+            {
+              "balise": "button",
+              "classe": "jg-tab",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "linear-gradient(135deg, rgb(212, 188, 133), rgb(185, 154, 86))",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-tabs",
+              "fond": "rgba(255, 255, 255, 0.06)",
+              "alpha": 0.06,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "form",
+              "classe": "jg-in3",
+              "fond": "rgba(255, 255, 255, 0.07)",
+              "alpha": 0.07,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-wrap",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) ",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "repeating-linear-gradient(100deg, rgba(185, 154, 86, 0.06) 0px, rgba(185, 154, 86, 0.06) 2",
+              "opacite": 0.7
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "radial-gradient(circle at 30% 30%, rgba(185, 154, 86, 0.2), rgba(0, 0, 0, 0) 45%), radial-",
+              "opacite": 1
+            },
+            {
+              "balise": "video",
+              "classe": "jg-video",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            }
+          ],
+          "rect": {
+            "x": 560,
+            "y": 467,
+            "w": 157,
+            "h": 44
+          },
+          "seuil": 4.5,
+          "oeil_ratio": null,
+          "fond_peint": [
+            "rgb(198, 171, 109)",
+            "rgb(205, 180, 122)",
+            "rgb(191, 161, 96)"
+          ],
+          "ratio_peint_pire": 6.25,
+          "ecart_ratio": null,
+          "fond_suppose_est_peint": false,
+          "verdict_peint": "lisible"
+        },
+        {
+          "id": 5,
+          "balise": "button",
+          "classe": "jg-tab",
+          "texte": "Disposition",
+          "px": 13,
+          "gras": true,
+          "couleur": "rgb(185, 196, 210)",
+          "oeil_fond": "rgb(10, 21, 35)",
+          "oeil_cause": "fond_opaque_trouve",
+          "oeil_sur": "div.jg-root",
+          "video_dessous": true,
+          "video_est_ancetre": false,
+          "voiles_translucides": 5,
+          "pile": [
+            {
+              "balise": "button",
+              "classe": "jg-tab",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-tabs",
+              "fond": "rgba(255, 255, 255, 0.06)",
+              "alpha": 0.06,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "form",
+              "classe": "jg-in3",
+              "fond": "rgba(255, 255, 255, 0.07)",
+              "alpha": 0.07,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-wrap",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) ",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "repeating-linear-gradient(100deg, rgba(185, 154, 86, 0.06) 0px, rgba(185, 154, 86, 0.06) 2",
+              "opacite": 0.7
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "radial-gradient(circle at 30% 30%, rgba(185, 154, 86, 0.2), rgba(0, 0, 0, 0) 45%), radial-",
+              "opacite": 1
+            },
+            {
+              "balise": "video",
+              "classe": "jg-video",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            }
+          ],
+          "rect": {
+            "x": 723,
+            "y": 467,
+            "w": 157,
+            "h": 44
+          },
+          "seuil": 4.5,
+          "oeil_ratio": 10.39,
+          "fond_peint": [
+            "rgb(62, 70, 71)",
+            "rgb(61, 67, 70)",
+            "rgb(61, 69, 71)"
+          ],
+          "ratio_peint_pire": 5.47,
+          "ecart_ratio": 4.92,
+          "fond_suppose_est_peint": false,
+          "verdict_peint": "lisible"
+        },
+        {
+          "id": 6,
+          "balise": "button",
+          "classe": "jg-btn",
+          "texte": "Anmelden",
+          "px": 15,
+          "gras": true,
+          "couleur": "rgb(18, 37, 61)",
+          "oeil_fond": null,
+          "oeil_cause": "image_ou_video",
+          "oeil_sur": "button",
+          "video_dessous": true,
+          "video_est_ancetre": false,
+          "voiles_translucides": 5,
+          "pile": [
+            {
+              "balise": "button",
+              "classe": "jg-btn",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "linear-gradient(135deg, rgb(212, 188, 133), rgb(185, 154, 86))",
+              "opacite": 1
+            },
+            {
+              "balise": "form",
+              "classe": "jg-in3",
+              "fond": "rgba(255, 255, 255, 0.07)",
+              "alpha": 0.07,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-wrap",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) ",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "repeating-linear-gradient(100deg, rgba(185, 154, 86, 0.06) 0px, rgba(185, 154, 86, 0.06) 2",
+              "opacite": 0.7
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "radial-gradient(circle at 30% 30%, rgba(185, 154, 86, 0.2), rgba(0, 0, 0, 0) 45%), radial-",
+              "opacite": 1
+            },
+            {
+              "balise": "video",
+              "classe": "jg-video",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-root",
+              "fond": "rgb(10, 21, 35)",
+              "alpha": 1,
+              "image": "",
+              "opacite": 1
+            }
+          ],
+          "rect": {
+            "x": 555,
+            "y": 656,
+            "w": 330,
+            "h": 50
+          },
+          "seuil": 4.5,
+          "oeil_ratio": null,
+          "fond_peint": [
+            "rgb(198, 171, 109)",
+            "rgb(207, 181, 124)",
+            "rgb(190, 160, 95)"
+          ],
+          "ratio_peint_pire": 6.17,
+          "ecart_ratio": null,
+          "fond_suppose_est_peint": false,
+          "verdict_peint": "lisible"
+        },
+        {
+          "id": 7,
+          "balise": "button",
+          "classe": "jg-link",
+          "texte": "Passwort vergessen?",
+          "px": 12,
+          "gras": true,
+          "couleur": "rgb(174, 185, 198)",
+          "oeil_fond": "rgb(10, 21, 35)",
+          "oeil_cause": "fond_opaque_trouve",
+          "oeil_sur": "div.jg-root",
+          "video_dessous": true,
+          "video_est_ancetre": false,
+          "voiles_translucides": 4,
+          "pile": [
+            {
+              "balise": "button",
+              "classe": "jg-link",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "form",
+              "classe": "jg-in3",
+              "fond": "rgba(255, 255, 255, 0.07)",
+              "alpha": 0.07,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-wrap",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) ",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "repeating-linear-gradient(100deg, rgba(185, 154, 86, 0.06) 0px, rgba(185, 154, 86, 0.06) 2",
+              "opacite": 0.7
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "radial-gradient(circle at 30% 30%, rgba(185, 154, 86, 0.2), rgba(0, 0, 0, 0) 45%), radial-",
+              "opacite": 1
+            },
+            {
+              "balise": "video",
+              "classe": "jg-video",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-root",
+              "fond": "rgb(10, 21, 35)",
+              "alpha": 1,
+              "image": "",
+              "opacite": 1
+            }
+          ],
+          "rect": {
+            "x": 555,
+            "y": 710,
+            "w": 330,
+            "h": 44
+          },
+          "seuil": 4.5,
+          "oeil_ratio": 9.22,
+          "fond_peint": [
+            "rgb(50, 58, 67)",
+            "rgb(56, 62, 67)",
+            "rgb(48, 56, 64)"
+          ],
+          "ratio_peint_pire": 5.45,
+          "ecart_ratio": 3.77,
+          "fond_suppose_est_peint": false,
+          "verdict_peint": "lisible"
+        },
+        {
+          "id": 8,
+          "balise": "div",
+          "classe": "",
+          "texte": "Anmeldung mit E-Mail und Passwort.",
+          "px": 12,
+          "gras": false,
+          "couleur": "rgb(126, 139, 156)",
+          "oeil_fond": "rgb(10, 21, 35)",
+          "oeil_cause": "fond_opaque_trouve",
+          "oeil_sur": "div.jg-root",
+          "video_dessous": true,
+          "video_est_ancetre": false,
+          "voiles_translucides": 4,
+          "pile": [
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "form",
+              "classe": "jg-in3",
+              "fond": "rgba(255, 255, 255, 0.07)",
+              "alpha": 0.07,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-wrap",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) ",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "repeating-linear-gradient(100deg, rgba(185, 154, 86, 0.06) 0px, rgba(185, 154, 86, 0.06) 2",
+              "opacite": 0.7
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "radial-gradient(circle at 30% 30%, rgba(185, 154, 86, 0.2), rgba(0, 0, 0, 0) 45%), radial-",
+              "opacite": 1
+            },
+            {
+              "balise": "video",
+              "classe": "jg-video",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-root",
+              "fond": "rgb(10, 21, 35)",
+              "alpha": 1,
+              "image": "",
+              "opacite": 1
+            }
+          ],
+          "rect": {
+            "x": 555,
+            "y": 766,
+            "w": 330,
+            "h": 18
+          },
+          "seuil": 4.5,
+          "oeil_ratio": 5.3,
+          "fond_peint": [
+            "rgb(51, 59, 70)",
+            "rgb(48, 54, 63)",
+            "rgb(49, 56, 65)"
+          ],
+          "ratio_peint_pire": 3.27,
+          "ecart_ratio": 2.03,
+          "fond_suppose_est_peint": false,
+          "verdict_peint": "SOUS_LE_SEUIL"
+        },
+        {
+          "id": 9,
+          "balise": "div",
+          "classe": "jg-desktop-credit",
+          "texte": "© 2026 · Entwickelt von",
+          "px": 11,
+          "gras": false,
+          "couleur": "rgba(255, 255, 255, 0.55)",
+          "oeil_fond": "rgb(10, 21, 35)",
+          "oeil_cause": "fond_opaque_trouve",
+          "oeil_sur": "div.jg-root",
+          "video_dessous": true,
+          "video_est_ancetre": false,
+          "voiles_translucides": 3,
+          "pile": [
+            {
+              "balise": "div",
+              "classe": "jg-desktop-credit",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-wrap",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) ",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "repeating-linear-gradient(100deg, rgba(185, 154, 86, 0.06) 0px, rgba(185, 154, 86, 0.06) 2",
+              "opacite": 0.7
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "radial-gradient(circle at 30% 30%, rgba(185, 154, 86, 0.2), rgba(0, 0, 0, 0) 45%), radial-",
+              "opacite": 1
+            },
+            {
+              "balise": "video",
+              "classe": "jg-video",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-root",
+              "fond": "rgb(10, 21, 35)",
+              "alpha": 1,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            }
+          ],
+          "rect": {
+            "x": 596,
+            "y": 827,
+            "w": 248,
+            "h": 14
+          },
+          "seuil": 4.5,
+          "oeil_ratio": 18.35,
+          "fond_peint": [
+            "rgb(21, 24, 32)",
+            "rgb(26, 30, 36)",
+            "rgb(28, 33, 40)"
+          ],
+          "ratio_peint_pire": 16.18,
+          "ecart_ratio": 2.17,
+          "fond_suppose_est_peint": false,
+          "verdict_peint": "lisible"
+        },
+        {
+          "id": 10,
+          "balise": "span",
+          "classe": "",
+          "texte": "Romuald Wilfrid Nya",
+          "px": 11,
+          "gras": true,
+          "couleur": "rgb(212, 188, 133)",
+          "oeil_fond": "rgb(10, 21, 35)",
+          "oeil_cause": "fond_opaque_trouve",
+          "oeil_sur": "div.jg-root",
+          "video_dessous": true,
+          "video_est_ancetre": false,
+          "voiles_translucides": 3,
+          "pile": [
+            {
+              "balise": "span",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-desktop-credit",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-wrap",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "linear-gradient(rgba(8, 16, 28, 0.68) 0%, rgba(8, 16, 28, 0.5) 42%, rgba(8, 16, 28, 0.86) ",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "repeating-linear-gradient(100deg, rgba(185, 154, 86, 0.06) 0px, rgba(185, 154, 86, 0.06) 2",
+              "opacite": 0.7
+            },
+            {
+              "balise": "div",
+              "classe": "",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "radial-gradient(circle at 30% 30%, rgba(185, 154, 86, 0.2), rgba(0, 0, 0, 0) 45%), radial-",
+              "opacite": 1
+            },
+            {
+              "balise": "video",
+              "classe": "jg-video",
+              "fond": "rgba(0, 0, 0, 0)",
+              "alpha": 0,
+              "image": "",
+              "opacite": 1
+            },
+            {
+              "balise": "div",
+              "classe": "jg-root",
+              "fond": "rgb(10, 21, 35)",
+              "alpha": 1,
+              "image": "",
+              "opacite": 1
+            }
+          ],
+          "rect": {
+            "x": 730,
+            "y": 827,
+            "w": 114,
+            "h": 14
+          },
+          "seuil": 4.5,
+          "oeil_ratio": 9.9,
+          "fond_peint": [
+            "rgb(23, 29, 36)",
+            "rgb(23, 30, 37)",
+            "rgb(17, 23, 31)"
+          ],
+          "ratio_peint_pire": 9.07,
+          "ecart_ratio": 0.83,
+          "fond_suppose_est_peint": false,
+          "verdict_peint": "lisible"
+        }
+      ]
+    }
+  },
+  "resume": {
+    "handy": {
+      "textes": 11,
+      "sur_video_non_ancetre": 11,
+      "comptes_sans_fond_par_oeil": 2,
+      "fond_suppose_faux": 9,
+      "sous_le_seuil_une_fois_compose": 2
+    },
+    "tablette": {
+      "textes": 11,
+      "sur_video_non_ancetre": 11,
+      "comptes_sans_fond_par_oeil": 2,
+      "fond_suppose_faux": 9,
+      "sous_le_seuil_une_fois_compose": 2
+    },
+    "arbeitsplatz": {
+      "textes": 11,
+      "sur_video_non_ancetre": 11,
+      "comptes_sans_fond_par_oeil": 2,
+      "fond_suppose_faux": 9,
+      "sous_le_seuil_une_fois_compose": 2
+    }
+  }
+}

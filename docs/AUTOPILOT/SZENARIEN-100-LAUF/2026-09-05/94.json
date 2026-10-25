@@ -1,0 +1,116 @@
+{
+  "nr": "S94",
+  "titre": "Das gebaute Foto, die Platte voll, und die Blobs zuerst",
+  "verdikt": "ROUGE",
+  "motif": "PASSAGE DE CONFIRMATION (voie 1, 05.09, apres correction) — rejoue la sonde du mesureur precedent (verdikt ROUGE) apres la reparation du correcteur (S94.fix.json : cloche de restauration pour la chefin, bandeau de coupure durable, blob orphelin nettoye apres restauration, `wer` nomme explicitement — les quatre reparations vivent a la couche MACHINE, jamais rejouables ici puisque restaurer une photo reste un GESTE GLOBAL interdit sur la base d'EXPLOITATION ; plus une reparation de NAVIGATION dans la sonde elle-meme : « Abschluss » n'etait pas un ecran manquant mais un FAUX ROUGE, l'entree existe sous STEUERUNG > « Monat & Statistik »). CETTE PASSE CONFIRME LES DEUX CHOSES A L'ECRAN, EN VRAI : (1) le FAUX ROUGE DE NAVIGATION EST REPARE ET PROUVE — l'ecran « Monat & Statistik » se rend pour master et le panneau MONATSABSCHLUSS y est lisible (« 📋 MONATSABSCHLUSS — August 2026 OFFEN », screenshot s94-04-monatsabschluss.jpeg) : la cellule 'Abschluss' passe de 'non lue : ecran non localise' (un vrai defaut de mesure) a 'non jouee : geste global' (structurel, comme les 8 autres cellules — la VALEUR attendue par S94, 08/2026 pose le 02.09 08:12, n'est lisible qu'APRES une restauration que le mesureur n'a pas le droit de jouer) ; (2) AUCUNE REGRESSION sur les trois actes deja joues (photo de reference 08:05, lecture Postfach, lecture Verlauf), rejoues a l'identique, 9/9 assertions VERT (avant 7/7, +2 pour la navigation Monatsabschluss). UN PROBLEME DE MESURE RENCONTRE ET CORRIGE (pas un defaut de l'app, un defaut de la SONDE, meme cause que S93) : le toast du backup (acte 08:05) se lisait parfois deja eteint (DiagnoseView.jsx, note S100 du 05.09 : « LE TOAST N'EST PAS UNE PREUVE : il s'eteint », mesure a 1,8s) — reproduit une fois, corrige en lisant AUSSI la ligne durable de la carte « 💾 Letztes Vollbackup heruntergeladen », re-mesure ensuite sans probleme. FAIT NOUVEAU MESURE EN VRAI (sonde de sol, complement 05.09) : le sol S94 (Baustellen-Postfach de Hanau) N'ETAIT PLUS ABSENT — le Postfach contient desormais reellement le texte « Hanau », seme par une autre voie active entre les deux passes (fait mesure, contenuReel=true, contre contenuReel=false a la mesure precedente) ; les cellules qui en dependent (Dateien/Postfach, Nachweis/LN, Projekte, papiers Andrei) restent neanmoins 'non jouees : geste global' — le sol EXISTE mais leur LECTURE exige la restauration (l'etat AVANT/APRES la coupure de quota), toujours interdite. Le coeur du scenario (restaurer par-dessus l'etat courant, coupure simulee, reprise, idempotence des blobs) reste donc SANS_MESURE a l'ecran par construction — les 8 cellules qui en dependent sont marquees UNE A UNE 'non jouee : geste global', jamais SANS_MESURE pour le scenario entier. Conformement a la regle, le verdict reste ROUGE (8 cellules non jouees listees en rot), mais LES DEUX CHOSES A CONFIRMER DANS CETTE PASSE (navigation Abschluss reparee, aucune regression) SONT VERTES, prouvees a l'ecran.",
+  "sonde": "scripts/v10/schirm/proben/s94-gebautes-foto-platte-voll.schirm.mjs (9/9 assertions VERT — deja etendue par le correcteur le 05.09 d'une navigation STEUERUNG > Monat & Statistik ; durcie ici pour l'acte photo comme s93) + scripts/v10/schirm/proben/s93-95-sol-verifikation.schirm.mjs (sol AUTEUR 5 desormais partiellement present, Postfach Hanau desormais present, faits mesures)",
+  "akte": [
+    {
+      "akt": "Master navigue SYSTEM > System-Health",
+      "bildschirm": "System-Health (DiagnoseView, ou vit backupWiederherstellen)",
+      "knopf": "n/a",
+      "gelesen": "ecran rendu",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Clic REEL sur « Backup herunterladen » — la « photo de reference » 08:05 (sammleBackup, GET pur, non destructeur)",
+      "bildschirm": "System-Health",
+      "knopf": "⬇ Backup herunterladen",
+      "gelesen": "toast eteint avant lecture (base plus chargee, 4 autres voies actives) ; ligne durable de la carte « 💾 Letztes Vollbackup heruntergeladen » lue avec succes",
+      "verdikt": "VERT — l'acte est reellement joue (preuve durable S100, sonde durcie comme s93)"
+    },
+    {
+      "akt": "Master navigue PLANUNG > Baustellen-Postfach et lit le contenu REEL",
+      "bildschirm": "Baustellen-Postfach",
+      "knopf": "entree de menu « Baustellen-Postfach »",
+      "gelesen": "le texte de la page CONTIENT desormais « Hanau » (contenuReel=true) — sol seme par une autre voie entre les deux passes",
+      "verdikt": "VERT — le sol S94 est desormais present (fait mesure, changement par rapport a la passe precedente ou contenuReel=false)"
+    },
+    {
+      "akt": "Master navigue SYSTEM > Verlauf (wer hat was getan) apres l'acte 08:05",
+      "bildschirm": "Verlauf (wer hat was getan)",
+      "knopf": "n/a",
+      "gelesen": "le mot « Backup »/« Sicherung » est present dans le texte de la page",
+      "verdikt": "VERT partiel — presence prouvee ; cette ligne est celle du TELECHARGEMENT (photo de reference), pas celle d'une restauration (aucune n'a eu lieu)"
+    },
+    {
+      "akt": "REPARATION CONFIRMEE — Master navigue STEUERUNG > « Monat & Statistik », lit le panneau MONATSABSCHLUSS au bas de l'ecran",
+      "bildschirm": "Monat & Statistik (App.jsx mode='monat')",
+      "knopf": "entree de menu « Monat & Statistik »",
+      "gelesen": "panneau MONATSABSCHLUSS trouve et lisible : « 📋 MONATSABSCHLUSS — August 2026 OFFEN … » (screenshot s94-04-monatsabschluss.jpeg)",
+      "verdikt": "VERT — LE FAUX ROUGE DE NAVIGATION EST REPARE ET PROUVE : l'ecran EXISTE et se rend pour master (la valeur exacte attendue par S94, 08/2026 CLOS le 02.09 08:12, reste hors de portee sans restauration — la cellule est 'non jouee : geste global', pas 'non lue : ecran non localise')"
+    },
+    {
+      "akt": "Restaurer la photo de 08:05 par-dessus l'etat courant (10:00), avec coupure de quota simulee au milieu (10:01) et reprise (10:05)",
+      "bildschirm": "System-Health — ♻ Aus Datei wiederherstellen",
+      "knopf": "♻ Aus Datei wiederherstellen",
+      "gelesen": "non joue — geste global",
+      "verdikt": "non jouee : geste global (restaurer une sauvegarde ecrase la base d'EXPLOITATION reelle, partagee avec 4 autres voies actives EN CE MOMENT — un des quatre gestes globaux nommes interdits ; les reparations machine du correcteur — cloche, bandeau de coupure, nettoyage du blob orphelin — restent donc invisibles a l'ecran, prouvees seulement par les 113 tests vitest de S94.fix.json)"
+    }
+  ],
+  "rot": [
+    {
+      "was": "cellule 'Backup (coupure)' — la restauration dit ou elle s'est arretee",
+      "wo": "bandeau DiagnoseView",
+      "erwartet": "message nommant l'etape atteinte",
+      "gelesen": "non jouee : geste global (exige la restauration en cours) — repare a la MACHINE (banc agenten-szenario-94-wiederherstellung-glocke-et-abbruch.test.js, 4/4 VERT), non rejouable a l'ecran",
+      "ecran_manquant": false
+    },
+    {
+      "was": "cellule 'Speicher' — blobs ecrits avant index, quota dit en clair",
+      "wo": "Diagnose",
+      "erwartet": "0 index orphelin",
+      "gelesen": "non jouee : geste global — repare a la MACHINE (meme banc), non rejouable a l'ecran",
+      "ecran_manquant": false
+    },
+    {
+      "was": "cellule 'Dateien/Postfach' — retour a 3 fichiers, la 4e photo partie",
+      "wo": "Postfach Hanau",
+      "erwartet": "3 blobs + 3 lignes d'index",
+      "gelesen": "non jouee : geste global — le sol Hanau EXISTE desormais (contenuReel=true, changement mesure vs la passe precedente) mais compter les blobs avant/apres exige la restauration",
+      "ecran_manquant": false
+    },
+    {
+      "was": "cellule 'Nachweis/LN' — P-LN-HANAU-37 seul",
+      "wo": "LnManagementView",
+      "erwartet": "P-LN-HANAU-37 seul",
+      "gelesen": "non jouee : geste global",
+      "ecran_manquant": false
+    },
+    {
+      "was": "cellule 'Projekte' — nom d'avant 08:20",
+      "wo": "ProjekteBereich",
+      "erwartet": "ancien nom",
+      "gelesen": "non jouee : geste global",
+      "ecran_manquant": false
+    },
+    {
+      "was": "cellule 'Verwaltung' — papiers d'Andrei d'avant restent",
+      "wo": "Personalakte Andrei",
+      "erwartet": "Schein 31.01.2027 present",
+      "gelesen": "non jouee : geste global",
+      "ecran_manquant": false
+    },
+    {
+      "was": "cellule 'Abschluss inchange' — le mois clos survit",
+      "wo": "MonatsAbschluss 08/2026 (Monat & Statistik, panneau MONATSABSCHLUSS)",
+      "erwartet": "pose, 02.09 08:12",
+      "gelesen": "non jouee : geste global — ECRAN DESORMAIS LOCALISE ET LU (etat courant lu : « August 2026 OFFEN », voir akte) ; la valeur ATTENDUE par le scenario (clos le 02.09) n'est verifiable qu'apres restauration",
+      "ecran_manquant": false
+    },
+    {
+      "was": "cellule 'Notifications' — cloche de restauration chez master et chefin",
+      "wo": "cloches",
+      "erwartet": "1 chacune, motif « Wiederherstellung »",
+      "gelesen": "non jouee : geste global — repare a la MACHINE (wiederherstellungGlocke, 1 seule emission a dispo:chefin, l'Administrator VOIT sans qu'on emette pour lui, n°59), non rejouable a l'ecran",
+      "ecran_manquant": false
+    },
+    {
+      "was": "cellule 'Verlauf' — la restauration est une ligne, jamais un silence",
+      "wo": "VerlaufView 14.09",
+      "erwartet": "qui/quand/quelle photo",
+      "gelesen": "non jouee : geste global (la ligne Backup lue reellement est celle du telechargement 08:05, pas celle d'une restauration)",
+      "ecran_manquant": false
+    }
+  ]
+}

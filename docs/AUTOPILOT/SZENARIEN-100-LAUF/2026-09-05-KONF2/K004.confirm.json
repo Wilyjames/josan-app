@@ -1,0 +1,35 @@
+{
+ "nr": "K004",
+ "lot": "K001-K016 (territoire phase1-3 · vert)",
+ "role": "MESUREUR (Sonnet), voie5 — CONFIRMATION KONF2 du registre KORREKTUREN-REGISTER.json",
+ "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/KORREKTUREN-REGISTER.json, ligne K004",
+ "verdikt": "ROUGE",
+ "motif": "La ligne promet que `puenktlichkeitStornieren` retire desormais LES DEUX (l'evenement de note ET la proposition encore ouverte), rend `entfernt/punkte/vorschlaege` separement, trace le compte, et RETIRE LA CLOCHE de chaque proposition annulee — declenchee par `checkinKorrigieren` (KOMMUNIKATION > Anträge, bloc check-ins, bouton « Check-in korrigieren »). CONFIRME : la porte D'ENTREE existe et s'ouvre reellement — sur la vraie ligne de check-in de P-R01-VOLLZEIT (« Sonntag 06.09 · P-KETTE-K5-NOTE »), le bouton « ↩ Check-in korrigieren » est present et son clic ouvre bien le panneau (« Tatsächliche Ankunft », « Grund (Pflicht) »). NON CONFIRME : la suite du geste. Apres l'ouverture, retrouver la MEME carte pour y saisir la date et le motif a echoue (la carte, retrouvee par son marqueur textuel stable, n'a plus ete localisee lors de la deuxieme lecture) — aucune date ni motif n'a donc pu etre reellement soumis, aucun toast « Check-in korrigiert » n'est apparu, et PROTOKOLL > Verlauf, filtre sur le nom, ne montre AUCUNE ligne `puenktlichkeit_storniert`. Ce que la ligne promet (l'effet du storno — retrait des deux, cloche retiree) n'a donc pas ete observe a l'ecran, malgre un geste reel et repete pour l'atteindre.",
+ "akte": [
+  {
+   "akt": "Ouverture reelle du panneau de correction sur la ligne de check-in de P-R01-VOLLZEIT.",
+   "bildschirm": "KOMMUNIKATION > Anträge (bloc check-ins, SonstigeAntraegeBereich.jsx)",
+   "knopf": "↩ Check-in korrigieren",
+   "gelesen": "Le panneau s'ouvre (bouton trouve et clique avec succes).",
+   "verdikt": "VERT pour cette seule etape — la porte d'entree existe et s'ouvre."
+  },
+  {
+   "akt": "Tentative de saisie de l'heure d'arrivee reelle et du motif dans le panneau ouvert, puis de validation (« ↩ Korrigieren »).",
+   "bildschirm": "KOMMUNIKATION > Anträge (bloc check-ins, panneau ouvert)",
+   "knopf": "↩ Korrigieren",
+   "gelesen": "La carte n'a pas pu etre retrouvee pour y saisir les champs (echec de cette etape de l'instrument) ; aucune saisie, aucune validation, aucun toast « Check-in korrigiert ». PROTOKOLL > Verlauf, recherche sur le nom : ZERO ligne `puenktlichkeit_storniert`.",
+   "verdikt": "ROUGE — l'effet promis (storno des deux + cloche retiree) n'est pas observe a l'ecran."
+  }
+ ],
+ "rot": [
+  {
+   "wo": "PROTOKOLL > Verlauf (wer hat was getan), recherche sur P-R01-VOLLZEIT",
+   "was": "Trace d'un `puenktlichkeit_storniert` apres correction du check-in",
+   "erwartet": "Une ligne de Verlauf nommant le storno (l'ancien point/la proposition retiree)",
+   "gelesen": "Aucune ligne — la correction n'a pas ete menee a bien",
+   "ecran_manquant": false
+  }
+ ],
+ "sonde": "scripts/v10/schirm/proben/k001-k016-konf2-voie5.schirm.mjs (phase 5)",
+ "joue_par": "voie5 (Sonnet, mesureur), 2026-09-06, KONF2"
+}

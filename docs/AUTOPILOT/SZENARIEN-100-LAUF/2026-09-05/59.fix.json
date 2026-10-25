@@ -1,0 +1,50 @@
+{
+  "nr": "S59",
+  "rolle": "korrektor",
+  "datum": "2026-09-05",
+  "grundlage": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/59.json (Messung am Bildschirm)",
+  "repariert": [
+    {
+      "was": "Der entzogene Schreibrecht wirkt jetzt AUF DEM BILDSCHIRM: das Kosten-Inventar (obere Haelfte von statzuord, die 9 Zeilen / 297,00 EUR, die der Messer gelesen hat) fragte darfSchreiben(\"kosten\", drole) OHNE die geregelte Matrix. Seine neun Selektoren blieben scharf, waehrend die Vorschlagsliste darunter (ZuordnungTab) die Ueberschreibung schon las. Zwei Haelften eines Bildschirms, zwei Antworten auf dieselbe Frage.",
+      "wo": "src/modules/statistik/components/KostenInventar.jsx:160-176 (neue prop schreibRechte, darfSchreiben mit drittem Argument) + src/modules/statistik/components/StatistikBereich.jsx:1613-1620 (die Matrix wird durchgereicht)",
+      "beweis": "src/modules/statistik/__tests__/agenten-szenario-s59-entzogenes-recht.test.js ① — der <select class=\"inp ki-wahl\"> ist ohne Ueberschreibung offen, mit {kosten:[master,chefin]} disabled, das Reset-Chip ki-reset gar nicht gerendert, und nach Rueckgabe wieder offen. Die Chefin behaelt waehrenddessen die Hand."
+    },
+    {
+      "was": "Der entzogene Schreibrecht wirkt jetzt AUCH AM NETZ: rollenWache(drole) fragte darfSchreiben(\"kosten\", drole) ohne drittes Argument, also gegen die GRAVIERTE Liste (SCHREIB_BEREICHE.kosten.standard enthaelt statistiker). Die Tuer liess die Schreibung eines Profils durch, dem die Geschaeftsfuehrung das Recht soeben entzogen hatte — genau der Umweg, den S59 misst (\"Bouton absent + refus serveur, 1 refus, 0 ecriture\").",
+      "wo": "src/modules/statistik/repository.js:56-107 — rollenWache(drole, schreibRechte) bleibt exportiert und SYNCHRON (sein Bank urteilt so), neu: schreibRechteLesen() + rollenWacheGeregelt(drole), die die Ueberschreibung SELBST aus app:stammdaten liest (gleiche Doktrin wie chat/repository.js); alle elf Tuer-Aufrufe (kostenmodellSetzen/-Zuruecksetzen, zuordnungSetzen, zuordnungenZuruecksetzen/-Entscheiden, rechnungZeitraumSetzen/-Zuruecksetzen, eigeneKostenSpeichern/-Loeschen/-Wiederherstellen) rufen jetzt await rollenWacheGeregelt(...)",
+      "beweis": "agenten-szenario-s59-entzogenes-recht.test.js ② — vier Geldtueren weisen den Statistiker waehrend des Entzugs ab; danach 0 Eintrag in state:statistik UND 0 Zeile im Verlauf; nach Rueckgabe des Rechts geht derselbe Griff durch und wird mit akteur \"Georg Winter\" getraced. Leerer/unlesbarer Speicher faellt auf den STANDARD zurueck, nie auf \"niemand\"; eine Ueberschreibung eines NACHBARdomaenen (plan) schliesst die Kostentuer nicht."
+    }
+  ],
+  "offen": [
+    {
+      "was": "S59 verlangt ZWEI SCHLOESSER: \"La serrure du Lohn refuse un cout Lohn sur 09/2026\" und \"La serrure du Lohn NE BLOQUE PAS un cout Kfz — acceptee, 09/2026\". Die Tuer kennt heute nur EIN Schloss: monatsWache(datum) weist JEDE datierte Statistik-Schreibung im geschlossenen Monat ab, ohne die Kostenart zu fragen (repository.js:104-118, Entscheidung vom 04.09: \"le mois paye le 01.10 se laissait reecrire le 02.10, en silence\"). Das ist eine GELD-REGEL, keine Panne: eine Re-Zuordnung von 332,00 EUR Kfz im abgeschlossenen 09/2026 bewegt die Rentabilitaet eines bereits bezahlten Monats. Nicht entschieden.",
+      "zahlen": "Kfz 664,00 EUR, davon 332,00 EUR zum Bahnhof; Defizit P-S41-TUNNEL-OST -1 280,20 EUR; Monat 09/2026",
+      "frage_an_wilfrid": "Soll der Monatsabschluss (ein LOHN-Schloss) nur lohnnahe Kosten einfrieren und Kfz/Material/Kraftstoff-Zuordnungen offen lassen — oder friert er weiter ALLE Kosten des Monats ein (Stand heute)?"
+    },
+    {
+      "was": "S59 verlangt eine Defizit-Zerlegung in genau die fuenf Posten Lohn / Unterkunft / Kraftstoff / Material / Kfz. defizitAnalyse zerlegt heute in fuenf ANDERE Posten (logic.js:1053): lohn, kraftstoff, material, sonstige, pauschalUmlage. Unterkunft und Kfz haben keinen eigenen Eimer — sie fallen in \"sonstige\" bzw. \"Pauschal-Umlage\". Die Zahlen des Szenarios (Unterkunft 800,00 EUR, Kfz 664,00 EUR) sind auf dem Defizit-Bildschirm also nicht als eigene Zeile lesbar. Eigene Eimer zu schaffen aendert das Geldmodell der ganzen Rentabilitaet (Spalten, CSV, DATEV, Summenzeile) — nicht entschieden.",
+      "zahlen": "Lohn 3 640,00 · Unterkunft 800,00 · Kraftstoff 214,20 · Material 62,00 · Kfz 664,00 = 5 380,20 EUR Kosten gegen 4 100,00 EUR Erloes",
+      "frage_an_wilfrid": "Bekommen Unterkunft und Kfz eigene Kostenspalten in der Rentabilitaet/Defizit-Analyse (5 -> 7 Posten), oder bleibt es bei den fuenf heutigen Eimern und das Szenario wird auf sie umgeschrieben?"
+    },
+    {
+      "was": "\"1 refus trace\": das Haus fuehrt Buch ueber SCHREIBUNGEN (Doktrin n158), nicht ueber ABWEISUNGEN — kein einziger Repository der Maison schreibt heute eine Verlauf-Zeile, wenn eine Rollen-Wache abweist (grep verweigert/zugriff_verweigert: 0 Treffer ausserhalb von ln). Eine Abweis-Spur einzufuehren ist eine hausweite Doktrin-Entscheidung, keine Reparatur an dieser Tuer. Gemessen und geliefert ist der harte Teil der Zelle: Knopf weg + Tuer zu + 0 Schreibung.",
+      "frage_an_wilfrid": "Sollen abgewiesene Schreibversuche (Rolle/geschlossener Monat) eine eigene Verlauf-Zeile bekommen — in allen Modulen, oder nirgends?"
+    },
+    {
+      "was": "Kein echtes Statistiker-Konto: der Messer konnte den Netz-Refus (401/403) einer SEPARATEN Statistiker-Sitzung nicht spielen, weil kein reales p-rolle-statistiker existiert (Feststellung 04.09, am 05.09 nicht widerlegt). Die Tuer weist ihn jetzt ab (Bank ②), aber der Beweis am Bildschirm mit eigener Sitzung fehlt weiterhin.",
+      "frage_an_wilfrid": "Konto p-rolle-statistiker@josan-test.invalid anlegen, damit die Zelle \"refus serveur\" mit einer echten Sitzung gelesen werden kann?"
+    }
+  ],
+  "falsche_rote": [],
+  "fichiers": [
+    "src/modules/statistik/repository.js",
+    "src/modules/statistik/components/KostenInventar.jsx",
+    "src/modules/statistik/components/StatistikBereich.jsx",
+    "src/modules/statistik/__tests__/agenten-szenario-s59-entzogenes-recht.test.js"
+  ],
+  "tests_verts": true,
+  "tests": "npx vitest run src/modules/statistik src/modules/abschluss --no-file-parallelism -> 67 Dateien, 821 Tests gruen (inkl. der 9 neuen). Dazu die zehn fremden Verbraucher der Statistik-Tuer (befehle.metier, DATEV, verlauf-Gesamtprobe, szenario.09 / .16 / .27b-P10 / .27b-P14, r01-datev, demo.integritaet, migrationen) -> 231 Tests gruen. npx eslint auf den vier Dateien: keine Meldung. CRLF erhalten.",
+  "i18n_manquant": [],
+  "css_manquant": [],
+  "notes": "Der rote Punkt des Messers (\"Knopf bleibt trotz Entzug da\") war ECHT und praezise lokalisiert: er stand auf dem Kosten-Inventar, der oberen Haelfte von statzuord, nicht auf der Vorschlagsliste — die las die geregelte Matrix seit der Runde ABC vom 04.09. Die Ursache war in beiden Faellen dasselbe fehlende dritte Argument von darfSchreiben, einmal im Bildschirm und einmal in der Tuer; deshalb sind es zwei Reparaturen und nicht eine. App.jsx wurde NICHT angefasst. Die drei uebrigen roten Punkte sind entweder Geld-/Grundsatzfragen (zwei Schloesser, fuenf Posten), eine hausweite Doktrinfrage (Abweis-Spur) oder eine Bodenfrage (fehlendes Statistiker-Konto) — keine davon wurde hier entschieden."
+}

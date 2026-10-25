@@ -1,0 +1,14 @@
+{
+  "familie": "tor-unterkunftEntscheidungRegelnRepository-parameterSetzen",
+  "schirm": "unterkunft",
+  "braucht": ["patch"],
+  "toren": ["unterkunftEntscheidungRegelnRepository.parameterSetzen"],
+  "schritte": [
+    { "klick": "[data-anker=\"unterkunft.seg-entscheidung\"]", "nav": true },
+    { "klick": "button:has-text(\"Parameter\")", "nav": true },
+    { "klick": "[data-anker=\"unterkunft-entscheidung.parameter.bearbeiten\"]", "nav": true },
+    { "fuelle": "[data-anker=\"unterkunft-parameter-editor.feld.kandidatAbKm\"] input", "wert": "$eingabe.patch.kandidatAbKm" },
+    { "klick": "[data-anker=\"unterkunft-parameter-editor.speichern\"]" }
+  ],
+  "anmerkung": "UnterkunftEntscheidung.jsx:519-552 (onglet Entscheidung, data-anker=\"unterkunft.seg-entscheidung\") : bouton « Parameter » déplie la section, bouton « Parameter bearbeiten » (data-anker=\"unterkunft-entscheidung.parameter.bearbeiten\") ouvre UnterkunftParameterEditor.jsx, champs à ancre réelle (unterkunft-parameter-editor.feld.<feld>). speichern() → bestaetigung=bestaetigungPatch(akteur, heuteIso()) CALCULÉ (jamais saisi) : eingabe.patch.bestaetigtVon/bestaetigtAm sont ce calcul, pas des champs d'écran — seul kandidatAbKm est cité. Catalogue vérifié sans doublon. NOTE OUTIL : _outils/ancres.mjs ne résout pas data-anker={\"unterkunft-parameter-editor.feld.\" + feld} (construit par concaténation, UnterkunftParameterEditor.jsx:70/84/92/100) et rend « attribut introuvable » pour kandidatAbKm — vérifié à la main que ce champ existe bien (parameterFormular.js:38,59) et que l'ancre se résout en \"unterkunft-parameter-editor.feld.kandidatAbKm\" à l'exécution ; même famille de limite que ${eingabe.x}, déjà notée sur d'autres gabarits (ex. tor-lnPostfachRepository-erwartungBestaetigen)."
+}

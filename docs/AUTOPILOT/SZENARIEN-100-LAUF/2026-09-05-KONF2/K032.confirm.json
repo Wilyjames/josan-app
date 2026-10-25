@@ -1,0 +1,21 @@
+{
+  "nr": "K032",
+  "titre": "Décision 7 — le piège évité : cas dérivés, jamais écrits deux fois",
+  "quelle": "KORREKTUREN-REGISTER.json — K032 (territoire kraftstoff & fuhrpark)",
+  "verdikt": "ROUGE",
+  "motif": "Même cause que K031 : sans cas vivant dans la section BELEGDIFFERENZEN (absente à l'écran ce passage — 0 cas qualifiant, tentative de construction non aboutie), aucune carte n'a pu être lue pour en vérifier l'ABSENCE DE BOUTON à l'écran. Le piège lui-même (aucune entrée neuve dans `rueckzahlungen`, statut dérivé du Kraftstoff-Konto jamais stocké) est lu et cohérent en source (LeitstandRueckzahlungen.jsx:124-162 : le bloc BELEGDIFFERENZEN ne rend AUCUN `<button>`, seulement un texte `hint` qui l'explique), mais la règle du lot est claire : jamais VERT sans lecture confirmée à l'écran, et cette lecture n'a pas pu être faite ce passage.",
+  "akte": [],
+  "rot": [
+    {
+      "was": "Absence de bouton dans la carte BELEGDIFFERENZEN (statut dérivé, jamais une seconde créance écrite)",
+      "wo": "PLANUNG > Kraftstoff > Rückzahlungen — section BELEGDIFFERENZEN",
+      "erwartet": "0 bouton dans la carte du témoin",
+      "gelesen": "Section absente à l'écran ce passage (0 cas qualifiant) — aucune carte disponible pour compter ses boutons",
+      "ecran_manquant": true
+    }
+  ],
+  "sonde": "scripts/v10/schirm/proben/k025-040-konf2-voie2.schirm.mjs + scripts/v10/schirm/proben/k025-040-konf2-voie2b.schirm.mjs",
+  "joue_par": "voie2 (Sonnet, mesureur), 06.09.2026 ~02h45-05h00, port 4195, dist/ servi TEL QUEL (index-CN_pofE6.js, commit d1e284dd, build ~01h50) — AUCUNE recompilation",
+  "gesaet": [],
+  "notes": "Voir K031 pour le détail de la tentative de construction et le mécanisme source. À rejouer une fois un cas vivant obtenu."
+}

@@ -1,0 +1,424 @@
+{
+ "tor": "bestaetigungRepository.antwort",
+ "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.antwort (src/modules/bestaetigung/repository.js:303)",
+ "gestenSansRecette": 14,
+ "eingabeKeysFrequence": {
+  "tag": 5,
+  "name": 5,
+  "monday": 5,
+  "schichtKey": 5,
+  "status": 5,
+  "grund": 5,
+  "quelle": 5,
+  "stellvertretend": 5,
+  "erfasstVon": 5,
+  "snap": 5,
+  "alleSchichten": 5,
+  "zuweisungId": 5,
+  "maId": 5,
+  "baustelle": 5,
+  "ziel": 5,
+  "basis": 12,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "mitarbeiter: ma:plan",
+  "master: verlauf",
+  "einsatzleiter: glocke",
+  "statistiker: ma:plan",
+  "verwaltung: plan",
+  "teamleiter: plan",
+  "einsatzleiter: ma:plan",
+  "statistiker: plan",
+  "qm: plan",
+  "fahrgemeinschaft: plan",
+  "projektmanager: plan",
+  "unterkunft: plan"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|mitarbeiter|passage|bestaetigungRepository.antwort#kontrolle",
+  "akteur": {
+   "profil": "mitarbeiter",
+   "konto": "p-vt2609-m03"
+  },
+  "eingabe": {
+   "tag": "23.11-29.11.26",
+   "name": "Camille Perrin",
+   "monday": "2026-11-23",
+   "schichtKey": "b2:t3:p0",
+   "status": "bestaetigt",
+   "grund": null,
+   "quelle": "app",
+   "stellvertretend": false,
+   "erfasstVon": null,
+   "snap": {
+    "d": "2026-11-26",
+    "u": "13:00-19:00",
+    "b": "VT2609-B01 Frankfurt",
+    "t": "",
+    "f": "150 SA"
+   },
+   "alleSchichten": [
+    {
+     "schichtKey": "b2:t3:p0",
+     "snap": {
+      "d": "2026-11-26",
+      "u": "13:00-19:00",
+      "b": "VT2609-B01 Frankfurt",
+      "t": "",
+      "f": "150 SA"
+     }
+    }
+   ],
+   "zuweisungId": null,
+   "maId": "m03",
+   "baustelle": "VT2609-B01 Frankfurt",
+   "ziel": {
+    "weekTag": "23.11-29.11.26",
+    "bi": 2,
+    "tag": 3
+   },
+   "basis": {
+    "art": "rpc",
+    "rpc": "schicht_ablehnen"
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "mitarbeiter : la réponse d'un Mitarbeiter à une Schicht (bestätigt, pendeln ou abgelehnt) dans state:conf2 (bestaetigungRepository.antwort), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|mitarbeiter|passage|bestaetigungRepository.antwort#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "name",
+    "monday",
+    "schichtKey",
+    "status",
+    "grund",
+    "quelle",
+    "stellvertretend",
+    "erfasstVon",
+    "snap",
+    "alleSchichten",
+    "zuweisungId",
+    "maId",
+    "baustelle",
+    "ziel",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|statistiker|falscher-akteur|bestaetigungRepository.antwort#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "tag",
+    "name",
+    "monday",
+    "schichtKey",
+    "status",
+    "grund",
+    "quelle",
+    "stellvertretend",
+    "erfasstVon",
+    "snap",
+    "alleSchichten",
+    "zuweisungId",
+    "maId",
+    "baustelle",
+    "ziel",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|mitarbeiter|veraltet|bestaetigungRepository.antwort#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "name",
+    "monday",
+    "schichtKey",
+    "status",
+    "grund",
+    "quelle",
+    "stellvertretend",
+    "erfasstVon",
+    "snap",
+    "alleSchichten",
+    "zuweisungId",
+    "maId",
+    "baustelle",
+    "ziel",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-28|k10-verwaltung-refus-bestaetigung#deckung",
+   "profil": "verwaltung",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "mitarbeiter-schicht-bestaetigen"
+   ]
+  },
+  {
+   "id": "2026-11-29|k10-teamleiter-refus-bestaetigung#deckung",
+   "profil": "teamleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "mitarbeiter-schicht-bestaetigen"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|recht-entzogen|bestaetigungRepository.antwort#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "tag",
+    "name",
+    "monday",
+    "schichtKey",
+    "status",
+    "grund",
+    "quelle",
+    "stellvertretend",
+    "erfasstVon",
+    "snap",
+    "alleSchichten",
+    "zuweisungId",
+    "maId",
+    "baustelle",
+    "ziel",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-01|k10-statistiker-refus-bestaetigung#deckung",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "mitarbeiter-schicht-bestaetigen"
+   ]
+  },
+  {
+   "id": "2026-12-03|k10-qm-refus-bestaetigung#deckung",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "mitarbeiter-schicht-bestaetigen"
+   ]
+  },
+  {
+   "id": "2026-12-04|mitarbeiter|ohne-m2|bestaetigungRepository.antwort#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "name",
+    "monday",
+    "schichtKey",
+    "status",
+    "grund",
+    "quelle",
+    "stellvertretend",
+    "erfasstVon",
+    "snap",
+    "alleSchichten",
+    "zuweisungId",
+    "maId",
+    "baustelle",
+    "ziel"
+   ]
+  },
+  {
+   "id": "2026-12-06|k10-fahrgemeinschaft-refus-bestaetigung#deckung",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "mitarbeiter-schicht-bestaetigen"
+   ]
+  },
+  {
+   "id": "2026-12-07|k10-projektmanager-refus-bestaetigung#deckung",
+   "profil": "projektmanager",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "mitarbeiter-schicht-bestaetigen"
+   ]
+  },
+  {
+   "id": "2026-12-11|k10-unterkunft-refus-bestaetigung#deckung",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "mitarbeiter-schicht-bestaetigen"
+   ]
+  },
+  {
+   "id": "2026-12-15|k10-mitarbeiter-refus-plan-bestaetigungrepository-antwort#deckung",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "mitarbeiter-schicht-bestaetigen"
+   ]
+  },
+  {
+   "id": "2026-12-16|k10-lnb-refus-bestaetigung#deckung",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "mitarbeiter-schicht-bestaetigen"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-26|mitarbeiter|schicht-ablehnen-ohne-grund|B02-1300-M10#stoerung",
+   "rezept": {
+    "familie": "schicht-ablehnen-ohne-grund",
+    "anker": [
+     "bestaetigung.nein"
+    ]
+   },
+   "eingabe": {
+    "mitarbeiter": "M10 Tobias Reim",
+    "baustelle": "VT2609-B02 Mannheim",
+    "schicht": "26.11.2026 13:00-19:00",
+    "funktion": "100 SI",
+    "woche": "KW48",
+    "antwort": "✕ abgelehnt",
+    "grund": ""
+   }
+  },
+  {
+   "id": "2026-11-26|mitarbeiter|schicht-ablehnen|B02-1300-M10#stoerung",
+   "rezept": {
+    "familie": "schicht-ablehnen",
+    "schirm": "ma:plan",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-schicht-bestaetigen"
+     },
+     {
+      "bestaetige": true
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-schicht-bestaetigen de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Plan › Schicht bestätigen / unsicher / ablehnen »",
+    "ankerVorschlag": [
+     "mitarbeiter-schicht-bestaetigen"
+    ]
+   },
+   "eingabe": {
+    "mitarbeiter": "M10 Tobias Reim",
+    "baustelle": "VT2609-B02 Mannheim",
+    "schicht": "26.11.2026 13:00-19:00",
+    "funktion": "100 SI",
+    "woche": "KW48",
+    "antwort": "✕ abgelehnt",
+    "grund": "Arzttermin am Nachmittag"
+   }
+  },
+  {
+   "id": "2026-11-26|mitarbeiter|schicht-bestaetigen|M01-B05-1300#v3",
+   "rezept": {
+    "familie": "be/mitarbeiter-1.mjs",
+    "anker": [
+     "mitarbeiter-schicht-bestaetigen"
+    ],
+    "schirm": "ma-tab:plan",
+    "schritte": [
+     {
+      "klick": "bestaetigung.ja"
+     }
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-26",
+    "maId": "m01",
+    "baustelle": "B05",
+    "schicht": "13:00-19:00",
+    "antwort": "bestaetigt"
+   }
+  },
+  {
+   "id": "2026-11-26|mitarbeiter|schicht-bestaetigen|M02-B05-0600#v3",
+   "rezept": {
+    "familie": "be/mitarbeiter-1.mjs",
+    "anker": [
+     "mitarbeiter-schicht-bestaetigen"
+    ],
+    "schirm": "ma-tab:plan",
+    "schritte": [
+     {
+      "klick": "bestaetigung.ja"
+     }
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-26",
+    "maId": "m02",
+    "baustelle": "B05",
+    "schicht": "06:00-18:00",
+    "antwort": "bestaetigt"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "mitarbeiter",
+   "funktion": "Plan › Schicht bestätigen / unsicher / ablehnen",
+   "input": "Onglet Plan → carte de la Schicht → bouton ✓, ? ou ✕ ( App.jsx:12489 , antworte() l.12330-12348). Un refus ouvre frage({titel:\"Schicht ablehnen?\"}) —…",
+   "anker": "mitarbeiter-schicht-bestaetigen",
+   "szenario": "BE|mitarbeiter|mitarbeiter-schicht-bestaetigen"
+  },
+  {
+   "profil": "mitarbeiter",
+   "funktion": "Cloche › Bestätigen/Ablehnen directement depuis la notification",
+   "input": "Bouton direct sur la notification → onEntscheidung() résout la Schicht ciblée par ziel → même porte bestaetigungRepository.antwort() que le Plan (l.1…",
+   "anker": "mitarbeiter-cloche",
+   "szenario": "BE|mitarbeiter|mitarbeiter-cloche"
+  }
+ ]
+}

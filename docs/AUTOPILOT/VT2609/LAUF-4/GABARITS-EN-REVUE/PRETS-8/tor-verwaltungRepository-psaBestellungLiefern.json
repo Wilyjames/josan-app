@@ -1,0 +1,11 @@
+{
+  "familie": "tor-verwaltungRepository-psaBestellungLiefern",
+  "schirm": "psakleidung",
+  "braucht": ["id"],
+  "toren": ["verwaltungRepository.psaBestellungLiefern"],
+  "schritte": [
+    { "klick": "[data-verwaltung-key=\"${eingabe.id}\"] [data-anker=\"verwaltung.verwaltung.psa-bestellung-liefern\"]", "nav": true },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "Écran psakleidung, VerwaltungBereich.jsx : rangée `:2692` `data-verwaltung-key={b.id}`, bouton « ✓ Buchen » `:2700` `data-anker=\"verwaltung.verwaltung.psa-bestellung-liefern\"`, rendu seulement si b.status !== \"geliefert\". PAS DE CHAMP DE MOTIF, ET C'EST MESURÉ, PAS SUPPOSÉ : bestLiefern (:2523-2526) appelle frage({titel:\"Bestellung als geliefert buchen?\", gefahr:false, details, okLabel:\"Buchen\"}) SANS clef `eingabe` — or le champ .frage-voll n'est rendu que si la boîte reçoit `eingabe` (src/components/Bestaetigen.jsx:104). D'où deux pas et non trois, et un braucht d'une seule clef : `id` est la seule clef réelle commune aux 5 gestes en faute. C'est aussi ce que la porte reçoit : psaBestellungLiefern(b.id). Son voisin déjà posé tor-verwaltungRepository-psaLieferungStornieren vise la même table par le testId du RueckwegKnopf ; ici le bouton est un bouton ordinaire, d'où la clef de rangée."
+}

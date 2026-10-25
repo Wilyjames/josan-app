@@ -1,0 +1,74 @@
+{
+  "art": "J0-WELT",
+  "quoi": "LAUF 4, lot M5 : les faits du monde staging que le LAUF 4 rencontrera, pour que la phase écran les attende comme des faits du MONDE (classe M, contamination de données de test) et non comme des défauts de l'app. N'efface rien : la décision (aucune suppression sur le staging) est rappelée ci-dessous, pas rouverte.",
+  "tag": "2026-11-25",
+  "decision_rappel": "aucune suppression sur le staging (RAPPORTS/M5-J0.md) ; cette annexe documente l'ecart entre le monde VT2609 attendu et le monde reel, elle ne nettoie rien.",
+  "fenetre": { "von": "2026-11-26", "bis": "2026-12-16" },
+  "faits": [
+    {
+      "id": "fiches-120-vs-18",
+      "classe": "M",
+      "fait": "Le bloc app:stammdaten (et la table mitarbeiter, qui lui est synchronisee) porte 120 fiches actives au lieu des 18 du monde VT2609 ; l'import FIT ELBA a ete joue le 09.10.2026 (journal : 102 'mitarbeiter_angelegt' le 2026-10-09 par Wilfrid ; photos backup:fit-elba-import 12:21 UTC et backup:fit-elba-nachtrag 13:19 UTC), mais la coordination mesure 104 lignes de mitarbeiter dont le created_at SQL vaut 2026-10-10 (requete rejouee le 12.10, cf. echeances_fiches_etrangeres.methode_de_mesure) ; nettoyees (20 retraits) seulement en PRODUCTION le soir du 09.10, jamais sur le staging.",
+      "mesure": { "fiches_avant_import": 18, "fiches_aujourdhui": 120, "fiches_creees_par_import_created_at_10_10": 104, "ecart_non_instrui_par_ce_lot": "18+104=122 ne reconcilie pas exactement avec les 120 actives mesurees par K15 ; ecart de 2, cause non instruite" },
+      "source": "SCHNAPPSCHUSS-STAGING-2026-10-12.json#tabellen.fiches (bloc:120, gilt:kv) ; D0-LAUF-4.json#monde_bouge_depuis_le_j0 (18 -> 120, journal 102 mitarbeiter_angelegt 2026-10-09) ; correction du 12.10 par la coordination (requete SELECT sur mitarbeiter.created_at, staging, lecture seule) : 104 lignes, pas 102, created_at du 10.10 pas du 09.10",
+      "ecran_a_le_droit_de": "afficher les 120 fiches dans toute liste ou selecteur de personnel qui lit le bloc/la table sans filtrer par affectation reelle au monde VT2609 ; ce n'est PAS un defaut de l'app si ces 102 personnes apparaissent dans un selecteur de candidats."
+    },
+    {
+      "id": "listes-selecteurs-dispo",
+      "classe": "M",
+      "fait": "Les listes et selecteurs de personnel de la Disposition (suggestion de candidats pour un Kasten) montreront 120 personnes au lieu des 18 du monde VT2609 : l'einsatzleiter verra une centaine de candidats etrangers au test en affectant les sept chantiers B01-B07.",
+      "source": "src/modules/einsatzsteuerung/components/AssistentPanel.jsx et logic.js (l'Assistent de suggestion de personnel lit l'ensemble des fiches actives, sans filtre de monde)",
+      "ecran_a_le_droit_de": "lister jusqu'a 120 candidats dans l'Assistent/la Disposition ; le Drehbuch doit reconnaitre les siens par leur identifiant (M01-M15), pas par le compte total affiche."
+    },
+    {
+      "id": "mitarbeiterliste-verwaltung",
+      "classe": "M",
+      "fait": "La Mitarbeiterliste de la Verwaltung (Personalakte) affichera 120 lignes au lieu de 18.",
+      "source": "src/modules/verwaltung/components/VerwaltungBereich.jsx (table des 'zeilen', une ligne par fiche active, non filtree par monde)",
+      "ecran_a_le_droit_de": "afficher 120 lignes dans cette liste ; une recherche ou un filtre explicite par chantier/affectation reste correct et ne doit PAS etre compare a 18."
+    },
+    {
+      "id": "comptes-statistik-lohn-globaux",
+      "classe": "M",
+      "fait": "Tout compte GLOBAL non filtre par chantier (effectif total, masse salariale globale) de la Statistik ou du Lohn affichera une base de 120 personnes au lieu de 18-15 ; les comptes PAR CHANTIER restent corrects puisqu'ils suivent les affectations reelles aux sept Baustellen B01-B07, pas l'ensemble des fiches.",
+      "source": "SCHNAPPSCHUSS-STAGING-2026-10-12.json#tabellen.fiches (120 actives) ; le module src/modules/statistik n'a pas ete audite ecran par ecran par ce lot — l'ecran ou le compteur global exact (Statistik/Wirtschaft, src/modules/statistik/components/) n'a pas ete localise a la ligne, a verifier par qui jouera l'ecran.",
+      "ecran_a_le_droit_de": "afficher un total brut de 120 sur un compte non filtre ; a ne PAS lire comme un defaut tant que le compte par chantier (affectations reelles) reste a 15-18."
+    }
+  ],
+  "echeances_fiches_etrangeres": {
+    "classe": "M",
+    "quoi": "Parmi les 104 fiches etrangeres au monde VT2609 (mitarbeiter.created_at du 2026-10-10), celles dont au moins une piece (state:verwaltung.maDokumente) a son ablaufAm dans la fenetre 2026-11-26 a 2026-12-16 : chacune produira une alerte/avis de cloche 'dokument_ablauf' que l'oracle du LAUF 4 doit attendre, sans quoi elle sera lue comme un defaut de l'app.",
+    "mesure_precedente_M2": "M2-PHASE-E.md (11.10.2026) donnait une borne non itemisee : '7 pieces de ces nouvelles personnes expirent dans la fenetre'.",
+    "statut": "MESURE — debloque le 12.10.2026 par la session de coordination (local_40eb6e90), sur ordre explicite de Wilfrid (« joue les deux SELECT toi meme »). Lecture seule depuis le checkout principal (C:\\Users\\wilfr\\josan-app, .env deja present), staging uniquement, rien ecrit. La borne de M2 (« au moins 7 ») est confirmee EXACTE par cette mesure.",
+    "compte_exact": 7,
+    "fiches_distinctes": 7,
+    "toutes_etrangeres_au_monde_vt2609": true,
+    "autres_pieces_dans_la_fenetre": 0,
+    "liste": [
+      { "fiche": "fiche-f01", "type_piece": "Prüfungsschein 100 SI Sicherungsposten", "echeance": "2026-12-12" },
+      { "fiche": "fiche-f02", "type_piece": "Prüfungsschein 150 SA Sakra", "echeance": "2026-12-11" },
+      { "fiche": "fiche-f03", "type_piece": "Prüfungsschein 100 SI Sicherungsposten", "echeance": "2026-12-12" },
+      { "fiche": "fiche-f04", "type_piece": "Prüfungsschein 150 SA Sakra", "echeance": "2026-11-29" },
+      { "fiche": "fiche-f05", "type_piece": "Prüfungsschein 250 BAE Bahnerder", "echeance": "2026-12-12" },
+      { "fiche": "fiche-f06", "type_piece": "Bahnarzt-Untersuchung", "echeance": "2026-12-04" },
+      { "fiche": "fiche-f07", "type_piece": "Bahnarzt-Untersuchung", "echeance": "2026-12-03" }
+    ],
+    "forme_de_l_anonymisation": { "fiche": "fiche-f01..f07 (identifiant sequentiel ANONYME, jamais le mitarbeiterId/source_key reel ni un nom)", "type_piece": "le nom lu au catalogue dokumentTypen (jamais une valeur personnelle)", "echeance": "AAAA-MM-JJ (ablaufAm)" },
+    "methode_de_mesure": {
+      "qui_et_quand": "session de coordination (local_40eb6e90), 12.10.2026, sur ordre de Wilfrid",
+      "ou": "checkout principal C:\\Users\\wilfr\\josan-app (deja .env) ; staging uniquement ; deux SELECT en lecture seule + un filtre Node, rien ecrit sur aucune base",
+      "requete_jouee": [
+        "-- 1) les fiches etrangeres au monde VT2609, par la bonne fenetre de created_at :",
+        "select source_key from public.mitarbeiter where created_at >= '2026-10-10' and created_at < '2026-10-11';",
+        "-- 2) le bloc des pieces, filtre en Node sur maDokumente[].mitarbeiterId == source_key de (1), deletedAt null, ablaufAm entre 2026-11-26 et 2026-12-16 ; le nom de type vient de dokumentTypen du meme bloc :",
+        "select value from public.app_state where key = 'state:verwaltung';"
+      ],
+      "corrections_par_rapport_a_la_requete_preparee_par_m5": [
+        "① created_at de l'import FIT ELBA vaut 2026-10-10 sur le staging, pas 09.10 (104 fiches, pas 102) : la requete de M5 filtrait le mauvais jour et ne rendait rien.",
+        "② la cle de jointure est mitarbeiter.source_key (l'id interne du KV, ex. forme courte type 'adxa5kc'), PAS mitarbeiter.id (un UUID) : M5 proposait id, qui ne correspond a rien dans le bloc.",
+        "③ les pieces vivent dans state:verwaltung.maDokumente (champs mitarbeiterId, typId, ablaufAm, deletedAt), et le nom de type se lit au catalogue dokumentTypen du meme bloc, pas dans une table separee."
+      ],
+      "anonymisation_appliquee": "chaque mitarbeiterId/source_key distinct remplace par fiche-f01 a fiche-f07 (ordre non significatif) avant d'ecrire ce fichier ; aucun identifiant reel ni nom n'a ete committe."
+    }
+  }
+}

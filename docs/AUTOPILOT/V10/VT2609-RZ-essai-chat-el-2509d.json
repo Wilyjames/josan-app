@@ -1,0 +1,222 @@
+{
+  "joue_le": "2026-09-11T09:32:43.936Z",
+  "rapport": "VT2609-RZ-essai-chat-el-2509d.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:/Users/wilfr/JosanV10/profil-vt2609-einsatzleiter --filtre rz-el-chat-lesen",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-el-chat-lesen",
+      "origine": "VT2609 · famille chat-team, pas 3 (Drehbuch, profil einsatzleiter/teamleiter) — DispoChatFaeden.jsx relit le fil de groupe du chantier, jamais un fil privé",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "la session de la Disposition est vivante"
+        },
+        {
+          "ok": true,
+          "phrase": "l'écran « Mitteilungen » (BAUSTELLEN-CHAT) se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-25|mitarbeiter|24 · le Bureau relit, sur le fil « VT2609-B06 Nürnberg », le message de M07 Kamil Nowak (« [VT2609 2026-09-25|mitarbeiter|24] … »)"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-25|mitarbeiter|24 · le Bureau relit aussi la réponse de M14 Stefan Huber sur le même fil"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-25|mitarbeiter|24 · M07 écrit au chat d'équipe (B06 13:00-19:00) avec M14 : message de gro : PASS"
+        }
+      ],
+      "mesures": {
+        "chat_lesen_depart": {
+          "ok": true,
+          "gruppen": [
+            "STEUERUNG",
+            "PLANUNG",
+            "KOMMUNIKATION 13",
+            "MEINE AUFGABEN",
+            "UNTERKUNFT & FAHRTEN",
+            "FUHRPARK",
+            "VERWALTUNG",
+            "TEAM"
+          ],
+          "eintraege": [
+            "Cockpit",
+            "Monat & Statistik",
+            "Wochenplan",
+            "Wochen-Übersicht",
+            "Wochenbilanz",
+            "Baustellen-Postfach",
+            "Datencenter",
+            "Material-QR",
+            "Notation & Stellungnahme",
+            "WhatsApp",
+            "Bestätigungen 13",
+            "Durchführung",
+            "Mitteilungen",
+            "Anträge",
+            "Abwesenheiten",
+            "Meine Aufgaben",
+            "Unterkunft",
+            "Fahrgemeinschaft",
+            "Fahrzeugliste",
+            "Auto ↔ Mitarbeiter",
+            "Übergabe-Protokolle",
+            "Fahrzeugpostfach",
+            "Führerscheine",
+            "ADAC",
+            "TÜV & Wartung",
+            "Ereignisse",
+            "Fahrten je Fahrzeug",
+            "Lohn (automatisch)",
+            "Mein Konto",
+            "Showroom"
+          ]
+        },
+        "navi_wahl_kommunikation_mitteilungen": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 30
+        },
+        "chat_lesen_navi": {
+          "ok": true,
+          "aktiv": "Mitteilungen",
+          "gewollt": "Mitteilungen"
+        },
+        "geste:2026-09-25|mitarbeiter|24:fils_vus": {
+          "ok": true,
+          "cartes": [
+            "🏗 VT2609-B05 Darmstadt ARCHIVIERT 📅 24.09. ⏰ 06:00-18:00 Do 👥 2 Mitarbeiter M01 M02",
+            "🏗 VT2609-B01 Frankfurt ARCHIVIERT 📅 24.09. ⏰ 06:00-18:00 Do 👥 2 Mitarbeiter M03 M04",
+            "🏗 VT2609-B01 Frankfurt ARCHIVIERT 📅 24.09. ⏰ 13:00-19:00 Do 👥 1 Mitarbeiter M05",
+            "🏗 VT2609-B02 Mannheim ARCHIVIERT 📅 24.09. ⏰ 06:00-18:00 Do 👥 1 Mitarbeiter M06",
+            "🏗 VT2609-B06 Nürnberg ARCHIVIERT 📅 24.09. ⏰ 06:00-18:00 Do 👥 2 Mitarbeiter M07 M14",
+            "🏗 VT2609-B03 Karlsruhe ARCHIVIERT 📅 24.09. ⏰ 06:00-18:00 Do 👥 2 Mitarbeiter M08 M11",
+            "🏗 VT2609-B02 Mannheim ARCHIVIERT 📅 24.09. ⏰ 06:00-18:16 Do 👥 1 Mitarbeiter M09",
+            "🏗 VT2609-B02 Mannheim ARCHIVIERT 📅 24.09. ⏰ 13:00-19:00 Do 👥 1 Mitarbeiter M10",
+            "🏗 VT2609-B04 Saarbrücken ARCHIVIERT 📅 24.09. ⏰ 06:00-18:00 Do 👥 2 Mitarbeiter M12 M13",
+            "🏗 VT2609-B06 Nürnberg ARCHIVIERT 📅 24.09. ⏰ 06:00-17:48 Do 👥 1 Mitarbeiter M15",
+            "🏗 VT2609-B01 Frankfurt AKTIV 📅 25.09. ⏰ 06:00-18:12 Fr 👥 1 Mitarbeiter M01",
+            "🏗 VT2609-B05 Darmstadt AKTIV 📅 25.09. ⏰ 13:00-19:00 Fr 👥 1 Mitarbeiter M02",
+            "🏗 VT2609-B01 Frankfurt AKTIV 📅 25.09. ⏰ 06:00-17:52 Fr 👥 1 Mitarbeiter M03",
+            "🏗 VT2609-B01 Frankfurt AKTIV 📅 25.09. ⏰ 13:00-19:00 Fr 👥 1 Mitarbeiter M04",
+            "🏗 VT2609-B07 Kaiserslautern AKTIV 📅 25.09. ⏰ 06:00-18:11 Fr 👥 1 Mitarbeiter M05",
+            "🏗 VT2609-B02 Mannheim AKTIV 📅 25.09. ⏰ 13:00-19:00 Fr 👥 2 Mitarbeiter M06 M09",
+            "🏗 VT2609-B06 Nürnberg AKTIV 📅 25.09. ⏰ 13:00-19:00 Fr 👥 3 Mitarbeiter M07 M14 M15",
+            "🏗 VT2609-B03 Karlsruhe AKTIV 📅 25.09. ⏰ 13:00-19:00 Fr 👥 2 Mitarbeiter M08 M11",
+            "🏗 VT2609-B04 Saarbrücken AKTIV 📅 25.09. ⏰ 13:00-19:00 Fr 👥 2 Mitarbeiter M12 M13",
+            "🏗 VT2609-B05 Darmstadt AKTIV 📅 26.09. ⏰ 06:00-18:16 Sa 👥 1 Mitarbeiter M01",
+            "🏗 VT2609-B05 Darmstadt AKTIV 📅 26.09. ⏰ 06:00-18:01 Sa 👥 1 Mitarbeiter M02",
+            "🏗 VT2609-B01 Frankfurt AKTIV 📅 26.09. ⏰ 06:00-18:00 Sa 👥 1 Mitarbeiter M03",
+            "🏗 VT2609-B01 Frankfurt AKTIV 📅 26.09. ⏰ 06:00-18:04 Sa 👥 1 Mitarbeiter M04",
+            "🏗 VT2609-B01 Frankfurt AKTIV 📅 26.09. ⏰ 06:00-18:05 Sa 👥 1 Mitarbeiter M05",
+            "🏗 VT2609-B02 Mannheim AKTIV 📅 26.09. ⏰ 06:00-17:59 Sa 👥 1 Mitarbeiter M06",
+            "🏗 VT2609-B06 Nürnberg AKTIV 📅 26.09. ⏰ 06:00-17:45 Sa 👥 2 Mitarbeiter M07 M14",
+            "🏗 VT2609-B03 Karlsruhe AKTIV 📅 26.09. ⏰ 06:00-17:47 Sa 👥 1 Mitarbeiter M08",
+            "🏗 VT2609-B02 Mannheim AKTIV 📅 26.09. ⏰ 06:00-18:00 Sa 👥 1 Mitarbeiter M09",
+            "🏗 VT2609-B03 Karlsruhe AKTIV 📅 26.09. ⏰ 06:00-18:10 Sa 👥 1 Mitarbeiter M11",
+            "🏗 VT2609-B04 Saarbrücken AKTIV 📅 26.09. ⏰ 06:00-18:00 Sa 👥 2 Mitarbeiter M12 M13",
+            "🏗 VT2609-B06 Nürnberg AKTIV 📅 26.09. ⏰ 06:00-18:00 Sa 👥 1 Mitarbeiter M15"
+          ],
+          "candidats": 5,
+          "choisie": "🏗 VT2609-B06 Nürnberg AKTIV 📅 25.09. ⏰ 13:00-19:00 Fr 👥 3 Mitarbeiter M07 M14 M15"
+        },
+        "geste:2026-09-25|mitarbeiter|24:bureau_lit": {
+          "luGroupe": {
+            "mine": false,
+            "texte": "[VT2609 2026-09-25|mitarbeiter|24] Bien recu, a tout a l'heure."
+          },
+          "luReponse": {
+            "mine": false,
+            "texte": "[VT2609 2026-09-25|mitarbeiter|24] Bien recu, a tout a l'heure."
+          }
+        },
+        "geste:2026-09-25|mitarbeiter|24": {
+          "statut": "PASS",
+          "lu": {
+            "luGroupe": {
+              "mine": false,
+              "texte": "[VT2609 2026-09-25|mitarbeiter|24] Bien recu, a tout a l'heure."
+            },
+            "luReponse": {
+              "mine": false,
+              "texte": "[VT2609 2026-09-25|mitarbeiter|24] Bien recu, a tout a l'heure."
+            }
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1,
+      "console_absorbiert": [
+        {
+          "zeile": "[realtime] anschlaege : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz Unauthorized: You do not have permissions to read from this Channel topic: anschlaege @ https://josan-app-staging.josan-cockpit.workers.dev/assets/kanalstatus-BKidPGae.js",
+          "warum": "n°342 (CLOSED) : le canal temps réel `app_state_rt` — souscrit une seule fois pour TOUTE l'app, par src/supabase.js — journalise son refus au niveau error PAR DÉCISION, pour qu'un canal mort cesse de ressembler à un canal vivant. Le filet des 15 s a été mesuré à l'écran en production (RETEST P2, 26.08) : les données passent, rien n'est perdu. La ligne n'accuse donc jamais le code de la sonde qu'elle traverse ; elle reste comptée au rapport, et un canal qui refuse sans arrêt franchit ce plafond et rougit."
+        }
+      ]
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-einsatzleiter",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 2,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "Wieder online · 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. · 1 wartet auf dein OK (die Sitzung war abgelaufen, als du sie eingeg"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-11T10:23:56.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-einsatzleiter\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

@@ -1,0 +1,42 @@
+S2 · W26 · fini (mis à jour après le message de CET du 13.10, cf. _registre.txt / lohnRepository.konditionenSetzen)
+
+⚠ PORTE DESTRUCTRICE DANS CE LOT : dateienRepository.baustelleArchivieren. Son gabarit est posé
+dans destructeur/ (PAS dans le lot ordinaire) : il rejoue la suppression COMPLÈTE et IRRÉVERSIBLE
+d'une Baustelle (src/lib/baustelleCascade.js:1437, bouton App.jsx:9759-9761 « Baustelle überall
+löschen: alle Wochen, mit allem, was dazugehört », confirmation qui dit elle-même « Dieser Schritt
+ist unwiderruflich » et « betrifft die ganze Anwendung »). À CET de décider s'il doit être posé au
+catalogue de jeu réel, vu le rayon de l'action (toutes les semaines, tous les magasins) au-delà de
+la seule archive de fichiers que la porte nomme.
+
+Aucun autre défaut de l'app croisé dans le périmètre lu de ce lot.
+
+CORRECTION après le message de CET (fusion de claude/active-cet-environment-72cko6, f7ec660eb) :
+lohnRepository.konditionenSetzen était DÉJÀ déclarée par scripts/v10/lauf4/ecran/rezepte/
+rz-lohn-kondition-setzen.json ; mon propre gabarit (quasi identique) a été retiré avant de pousser
+pour ne pas annuler celui du catalogue. Je n'ai donc écrit AUCUN gabarit dans le lot ordinaire de
+ce lot — seulement celui, destructeur, de baustelleArchivieren.
+
+Chiffres (fenêtre complète, _outils/regress.mjs, avant=_vide, après=W26 SANS destructeur/, après
+le retrait du doublon) : jouables 2751 -> 2751 ; devenus jouables 0 ; DEVENUS FAUTIFS 0 ; fautes
+nouvelles 0 (le lot ordinaire est maintenant vide de gabarit propre).
+destructeur/ seul (jamais mêlé au lot, braucht=[\"stuecke\"] rétabli sans régression grâce au
+correctif K9 a964b4128) : jouables 2751 -> 2751 ; devenus jouables 0 ; DEVENUS FAUTIFS 0 ; fautes
+nouvelles 0 — la porte reste bloquée par des fautes hors de mon ressort (lecteur …, essai par la
+base, WRONG ACTOR : défauts du Drehbuch/FAKTEN, pas de l'écran).
+ancres.mjs : toutes les ancres se retrouvent dans src/ (lot et destructeur/ vérifiés séparément).
+pruefen.mjs --rezepte : aucune ligne « gabarit refusé ».
+
+0 gabarit dans le lot ordinaire ; 1 gabarit DESTRUCTEUR (destructeur/tor-dateienRepository-
+baustelleArchivieren.json) ; 12 portes au registre (_registre.txt), dont lohnRepository.
+konditionenSetzen notée « deja-au-catalogue ».
+
+10 portes non écrites, avec cause (détail dans _registre.txt) :
+- lnPostfachRepository.kwOeffnen — (i) même obstacle que kwSchliessen (W25) : semaine dérivée d'une date, pas de eingabe.kw sans arithmétique (l'interpolation K9 ne fait pas d'arithmétique).
+- dateienRepository.fotoVerschieben, fotoLoeschen, fotoWiederherstellen, fotoHinzufuegen — (iv) baustelleKey est une clef composite opaque (« <week.tag>|<bi> ») sans levier de filtre/recherche pour la résoudre, vérifié à nouveau avec l'interpolation K9 : les ids de photo (data-umzug, data-fotokorb, data-testid) existent bien dans le DOM mais restent scopés AU POSTFACH déjà ouvert — le blocage reste l'ACCÈS au bon postfach, pas le ciblage de la photo ; fotoHinzufuegen suppose en plus un fichier déjà téléversé (aucun pas d'upload dans schritte.mjs).
+- dateienRepository.statusSetzen, statusEntfernen — (iv) dateiId opaque, aucun texte filtrable correspondant dans eingabe, aucun attribut DOM porteur de l'id trouvé (vérifié).
+- lohnRepository.freigabeZuruecknehmen — (iv) mitarbeiterId est un id interne, pas le nom affiché ; aucun attribut DOM porteur de l'id trouvé (vérifié).
+- lohnRepository.konfigSetzen — (iv) case à cocher sans ancre, un clic l'inverse et l'état de départ n'est pas garanti.
+- lohnRepository.vmaRegelSetzen — (iv) champs sans aucune ancre propre, seulement la classe générique .inp partagée par tout l'écran.
+
+Doute principal :
+- baustelleArchivieren (destructeur) : rejoue une cascade réelle, irréversible, à l'échelle de l'application — voir l'avertissement en tête.

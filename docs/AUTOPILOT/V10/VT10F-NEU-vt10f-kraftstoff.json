@@ -1,0 +1,147 @@
+{
+  "joue_le": "2026-09-10T17:18:50.414Z",
+  "rapport": "VT10F-NEU-vt10f-kraftstoff.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-staging --filtre vt10f-kraftstoff",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "vt10f-kraftstoff-oracle",
+      "origine": "VT10F · datensatz.json kosten[quelle=kraftstoff], orakel.json kosten.kraftstoff = 2 000 €, abzuege.t02",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Kraftstoff (Leitstand) atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "« bisher diesen Monat » = 2025,00 € (les cinq Anfragen du monde, dont les 100 € de la Anfrage close) — lu oui"
+        },
+        {
+          "ok": true,
+          "phrase": "T02 Camille Perrin apparaît au Leitstand Kraftstoff"
+        },
+        {
+          "ok": true,
+          "phrase": "T05 Kamil Nowak apparaît au Leitstand Kraftstoff"
+        },
+        {
+          "ok": true,
+          "phrase": "au moins deux des quatre montants acceptes (325, 700, 600, 300 €) se lisent dans les vues du Leitstand (vus : 4)"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_planung_kraftstoff": {
+          "wo": "gruppe",
+          "imGruppe": 10,
+          "imMenu": 61
+        },
+        "texte_leitstand": "⛽ Leitstand (Anfragen & Belege) 📊 Auswertung (Wochen-Tabelle) 🚨 4 Tankbeleg(e) FEHLEN — Geld ist ausgezahlt: T02 Camille Perrin, T02 Camille Perrin, T05 Kamil Nowak, T05 Kamil Nowak → Belege & Konten ⛽ Anfragen6 🧾 Belege & Konten4 🛠 Zuordnung5 ↩ Rückzahlungen Σ Bericht ⛽ ANFRAGEN — FREIGABE (6 offen) 2025,00 € bisher diesen Monat 6075,00 € hochgerechnet auf den Monat Hochrechnung aus dem bisherigen Verlauf des Monats — eine Schätzung, keine Rechnung. P-R01-VOLLZEIT EINGEREICHT 11:36 ⭐ Besonderheit: „P-KETTE-K2V2-TUEV-c18p8 — Sonderfall, confirmation ecran decision 11“ ● Lindenweg 7, 31135 Hildesheim ◉ Bahnhofstraße 12, 30159 Hannover ↩ … und zurück 🚗 Auto ≈ 50,8 km VORSCHLAG 8,13 € FREIGEGEBEN ✓ Annehmen ✕ Ablehnen P-R01-VOLLZEIT EINGEREICHT 12:36 ⭐ Besonderheit: „P-KETTE-K2V2-TUEV-e5jb4 — Sonderfall, confirmation ecran decision 11“ ● Lindenweg 7, 31135 Hildesheim ◉ Bahnhofstraße 12, 30159 Hannover ↩ … und zurück 🚗 Auto ≈ 50,8 km VORSCHLAG 8,13 € FREIGEGEBEN ✓ Annehmen ✕ Ablehnen P-R01-VOLLZEIT EINGEREICHT 13:26 ⭐ Besonderheit: „P-KETTE-K2V2-TUEV-fxhff — Sonderfall, confirmation ecran decision 11“ ● Lindenweg 7, 31135 Hildesheim ◉ Bahnhofstraße 12, 30159 Hannover ↩ … und zurück 🚗 Auto ≈ 50,8 km VORSCHLAG 8,13 € FREIGEGEBEN ✓ Annehmen ✕ Ablehnen P-R01-VOLLZEIT EINGEREICHT 14:29 ⭐ Besonderheit: „P-KETTE-K2V2-TUEV-i644z — Sonderfall, confirmation ecran decision 11“ ● Lindenweg 7, 31135 Hildesheim ◉ Bahnhofstraße 12, 30159 Hannover ↩ … und zurück 🚗 Auto ≈ 50,8 km VORSCHLAG 8,13 € FREIGEGEBEN ✓ Annehmen ✕ Ablehnen P-R01-VOLLZEIT EINGEREICHT 17:24 ⭐ Besonderheit: „P-KETTE-K2V2-TUEV-oeyyl — Sonderfall, confirmation ecran decision 11“ ● Lindenweg 7, 31135 Hildesheim ◉ Bahnhofstraße 12, 30159 Hannover ↩ … und zurück 🚗 Auto ≈ 50,8 km VORSCHLAG 8,13 € FREIGEGEBEN ✓ Annehmen ✕ Ablehnen P-R01-VOLLZEIT EINGEREICHT 18:53 ⭐ Besonderheit: „P-KETTE-K2V2-TUEV-rl9l2 — Sonderfall, confirmation ecran decision 11“ ● Lindenweg 7, 31135 Hildesheim ◉ Bahnhofstraße 12, 30159 Hannover ↩ … und zurück 🚗 Auto ≈ 50,8 km VORSCHLAG 8,13 € FREIGEGEBEN ✓ Annehmen ✕ Ablehnen T05 Kamil Nowak ANGENOMMEN 29.09.2026 00:00 ⭐ Besonderheit: „“ 🚗 Auto Berechnung folgt (offline eingereicht) VORSCHLAG 600,00 € FREIGEGEBEN 600,00 € 📝 Kraftstoff VT10F-B03 ✎ Freigegeben — Korrigieren T05 Kamil Nowak ANGENOMMEN 29.09.2026 00:00 ⭐ Besonderheit: „“ 🚗 Auto Berechnung folgt (offline eingereicht) VORSCHLAG 300,00 € FREIGEGEBEN 300,00 € 📝 Kraftstoff VT10F-B04 ✎ Freigegeben — Korrigieren T02 Camille",
+        "onglet_belege": {
+          "ok": true,
+          "texte": "⛽ Leitstand (Anfragen & Belege) 📊 Auswertung (Wochen-Tabelle) 🚨 4 Tankbeleg(e) FEHLEN — Geld ist ausgezahlt: T02 Camille Perrin, T02 Camille Perrin, T05 Kamil Nowak, T05 Kamil Nowak → Belege & Konten ⛽ Anfragen6 🧾 Belege & Konten4 🛠 Zuordnung5 ↩ Rückzahlungen Σ Bericht ⏳ 6 Anfrage(n) warten auf Freigabe — Reiter „Anfragen“. 🧾 FREIGEGEBEN — BELEG FEHLT (4) T05 Kamil Nowak ⭐ Besonderheit 🧾 BELEG FEHLT SEIT 0 TAGEN 29.09.2026 00:00 Vorschlag: 600,00 € Freigegeben: 600,00 € Gesendet: 600,00 € "
+        },
+        "onglet_zuordnung": {
+          "ok": true,
+          "texte": "⛽ Leitstand (Anfragen & Belege) 📊 Auswertung (Wochen-Tabelle) 🚨 4 Tankbeleg(e) FEHLEN — Geld ist ausgezahlt: T02 Camille Perrin, T02 Camille Perrin, T05 Kamil Nowak, T05 Kamil Nowak → Belege & Konten ⛽ Anfragen6 🧾 Belege & Konten4 🛠 Zuordnung5 ↩ Rückzahlungen Σ Bericht Σ PAUSCHALE BESONDERE FAHRTEN 0,00 € Keine pauschalisierten Tankbelege — alles ist zugeordnet oder zuordenbar. 🔗 Alle automatischen Vorschläge übernehmen (5) Aus der Schicht-Konsum der Mitarbeiter mit Auto — jederzeit einzeln"
+        },
+        "onglet_bericht": {
+          "ok": true,
+          "texte": "⛽ Leitstand (Anfragen & Belege) 📊 Auswertung (Wochen-Tabelle) 🚨 4 Tankbeleg(e) FEHLEN — Geld ist ausgezahlt: T02 Camille Perrin, T02 Camille Perrin, T05 Kamil Nowak, T05 Kamil Nowak → Belege & Konten ⛽ Anfragen6 🧾 Belege & Konten4 🛠 Zuordnung5 ↩ Rückzahlungen Σ Bericht Σ BERICHT — BAUSTELLEN vs BESONDERHEITEN Tag Woche Monat Jahr 0,00 € 🛠 BAUSTELLEN (MIT SCHICHT) 0 ANFRAGEN · VORSCHLAG 0,00 € 2025,00 € ⭐ BESONDERHEITEN 11 ANFRAGEN · VORSCHLAG 2073,78 € 2025,00 € Σ FREIGEGEBEN GESAMT 6 NOCH "
+        },
+        "onglet_anfragen": {
+          "ok": true,
+          "texte": "⛽ Leitstand (Anfragen & Belege) 📊 Auswertung (Wochen-Tabelle) 🚨 4 Tankbeleg(e) FEHLEN — Geld ist ausgezahlt: T02 Camille Perrin, T02 Camille Perrin, T05 Kamil Nowak, T05 Kamil Nowak → Belege & Konten ⛽ Anfragen6 🧾 Belege & Konten4 🛠 Zuordnung5 ↩ Rückzahlungen Σ Bericht ⛽ ANFRAGEN — FREIGABE (6 offen) 2025,00 € bisher diesen Monat 6075,00 € hochgerechnet auf den Monat Hochrechnung aus dem bisherigen Verlauf des Monats — eine Schätzung, keine Rechnung. P-R01-VOLLZEIT EINGEREICHT 11:36 ⭐ Besond"
+        },
+        "liberes_monde": 2025,
+        "betraege_vus": [
+          [
+            "B01",
+            325
+          ],
+          [
+            "B02",
+            700
+          ],
+          [
+            "B03",
+            600
+          ],
+          [
+            "B04",
+            300
+          ]
+        ],
+        "oracle_kraftstoff": 2000
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "VERT",
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-staging",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 3.4,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-10T18:02:06.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-staging\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

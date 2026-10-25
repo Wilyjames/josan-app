@@ -1,0 +1,80 @@
+{
+  "nr": "S03",
+  "titre": "Der Kasten, der sich nach der Bestaetigung bewegt",
+  "role": "correcteur",
+  "date": "2026-09-05",
+  "lecture_du_rendu": "Le mesureur rend ROUGE sur 7 cellules, dont 6 « non joue / non lue, prealable absent » : la chaine S01 (le champ Name/GEMELDET ALS d'une ligne d'Einsatz ne persiste pas) a prive S03 de sa matiere. Ces six-la ne prouvent rien contre l'app et ne se reparent pas ici. La SEPTIEME, en revanche, nomme un bord que le code peut etre interroge sans sol : le doublon du Schichttausch. En lisant le code aux endroits que les rouges nomment, DEUX defauts francs et une trace incomplete sont sortis — tous les trois nommes mot pour mot par les « signatures d'echec » du scenario.",
+  "repariert": [
+    {
+      "was": "Le Schichttausch inscrivait un homme DEJA planifie le meme jour, sans un mot. `tauschImPlan` — la seule porte qui ecrit un echange dans le plan — voyait le bloc, la ligne, la case et le decompte (`abgerechnet`), jamais le reste de la semaine. La regle existait pourtant a l'ecran depuis longtemps : le Wochenplan allume la puce ambre « Doppel: 2x · Am selben Tag mehrfach eingeplant » (dayCount, App.jsx l.3505/5244). Famille du n191 retournee : une regle AFFICHEE qu'aucune porte ne consulte au moment ou le fait arrive. Ajout de `schonEingeplantAmTag(week, ref, name)` (logique pure, semaine entiere, toutes Baustellen) et du motif `TAUSCH_REFUS.doppelt` ; le refus tombe AVANT l'ecriture, sur le double du plan, et NOMME l'homme (`wer`) et le chantier qui l'occupe (`wo`).",
+      "wo": "src/modules/antraege/logic.js (TAUSCH_REFUS, TAUSCH_REFUS_TEXT, schonEingeplantAmTag, tauschImPlan) + src/legacy/App.jsx l.2281-2285 (tauschAnwenden : le message « <Name> ist an diesem Tag bereits eingeplant (<Baustelle>) — zweimal am selben Tag geht nicht »)",
+      "beweis": "src/modules/antraege/__tests__/agenten-szenario-s03-doppelt-am-selben-tag.test.js — 13 cas, VERT. ① Ali<->Hasan refuse avec wer=\"Hasan Yilmaz\", wo=\"BS-KETTE-NORD\" ; ② rien n'a bouge dans le plan ; ③ le rabattement sur Marek est refuse AUSSI (il est au jeudi lui aussi — c'est ce que l'Einsatzleitung doit lire pour choisir un homme libre) ; ④ un homme libre reprend la case ; ⑤ le doublon traverse les Baustellen ; ⑥ le mardi ne gene pas le jeudi ; ⑦ Storniert / Ausfall bezahlt / Ausfall unbezahlt n'occupent personne (niemandVorOrt) ; ⑧ un jour sans Schicht ne double personne ; ⑨ `abgerechnet` compte comme presence ; ⑩ un espace surnumeraire ne fait pas passer le doublon (gleicherName, n319/n320) ; ⑪ se retrouver soi-meme dans la case echangee n'est pas un doublon."
+    },
+    {
+      "was": "La cloche « Schicht geaendert — neu bestaetigen » ne disait JAMAIS quelle heure. Texte envoye, mot pour mot : « <Baustelle> — Zeit/Ort/Datum wurde geaendert. Bitte erneut bestaetigen. » — trois champs sous un seul mot, aucune valeur. C'est la signature d'echec ecrite du scenario (« une cloche qui dit Schicht geaendert sans dire quelle heure ») et l'impact attendu dit l'inverse mot pour mot (« texte qui dit LE FAIT : ancienne heure -> nouvelle heure »). `schichtAenderungNotif` accepte desormais `aenderung = {feld, alt, neu}` et rend « Uhrzeit: 06:00-16:00 -> 13:00-23:00 ». Les morceaux suivent la regle du n163 (`textTeile`/`textAusTeilen`) : les MOTS se traduisent chez le lecteur (cles deja au dictionnaire dans les cinq langues), les VALEURS se recopient — Marek lit en polonais, Hasan en turc, les deux voient les memes chiffres. Sans `aenderung`, l'ancienne phrase est conservee au mot pres : un appelant qui ne sait pas ce qui a bouge ne doit pas se mettre a l'inventer.",
+      "wo": "src/modules/notifications/ereignisse.js (schichtAenderungNotif + AENDERUNG_FELD_WORT) ; src/legacy/App.jsx (setDay : `altWert` lu AVANT `mut` ; meldeAenderung(bi,d,aenderung) ; l'appel `if((f===\"uhrzeit\"||f===\"tp\")&&clean(v))`)",
+      "beweis": "src/modules/notifications/__tests__/agenten-szenario-s03-glocke-nennt-die-stunde.test.js — 8 cas, VERT. ① le texte porte 06:00-16:00 ET 13:00-23:00, dans l'ordre du fait ; ② « Zeit/Ort/Datum » a disparu ; ③ le lecteur turc lit « Saat » et les MEMES chiffres, aucun mot allemand ne reste ; ④ `tp` a son mot a lui (Treffpunkt) ; ⑤ une premiere saisie se dit « — -> 13:00-23:00 » ; ⑥ sans `aenderung`, l'ancienne phrase EXACTE revient (6 formes d'entree incompletes testees) ; ⑦ ciblage/priorite/titre inchanges ; ⑧ un chantier sans nom ne casse rien. Les deux bancs voisins qui montent ce payload (src/__tests__/n191-ein-toter-knopf-sagt-nichts.test.js, src/__tests__/szenario.27b-P02-einsatzleitung.test.js) restent VERTS : 64 tests."
+    },
+    {
+      "was": "Le Verlauf disait « schicht_geaendert » sans dire de quoi a quoi. La ligne portait ses CONSEQUENCES (§12.3 : bestaetigungenZurueck, betroffene, fahrgemeinschaft, notifikationen) et pas le FAIT : les deux colonnes `vorher` / `nachher` du Verlauf restaient VIDES, alors que l'impact attendu du scenario les nomme (« avant 06:00-16:00 apres 13:00-23:00 »). Une trace qui prouve qu'on a touche a une heure sans dire laquelle ne se relit pas trois semaines plus tard. `vorher` / `nachher` / `details.feld` sont desormais ecrits, a partir de la meme valeur d'avant que la cloche.",
+      "wo": "src/legacy/App.jsx, meldeAenderung — logEreignis({domaene:\"planung\",aktion:\"schicht_geaendert\", vorher, nachher, details:{feld, wirkung:{…}}})",
+      "beweis": "Pas de banc unitaire possible (la ligne vit dans un composant qu'aucun test ne monte — c'est la raison meme pour laquelle les deux fautes du n71 y avaient survecu). La valeur ecrite est celle que le banc ② mesure deja de bout en bout : `altWert` est lu au meme endroit et par le meme chemin que celui de la cloche, et il est desormais le seul argument des deux. Lint VERT sur App.jsx."
+    }
+  ],
+  "faux_rouges": [
+    {
+      "was": "Wochenplan — heures du jeudi seul changees",
+      "verdict": "l'ecran et la porte existent (setDay(bi,d,\"uhrzeit\",v), par JOUR, avec garde de mois clos `monatSperrt(d)`). Non joue par le mesureur, faute de sol — rien a reparer."
+    },
+    {
+      "was": "Bestaetigung — 4 verts du jeudi redeviennent gris, 6 intacts",
+      "verdict": "mecanisme present et per-cellule par construction : `gleicherFingerprint` compare l'empreinte {d,u,b,t,f} de CHAQUE Einsatz (lib/woche.js), et `bestaetigungErneutNoetig` (§3.4, modules/bestaetigung/versionierung.js) distingue le change ESSENTIEL du cosmetique. Changer l'heure du jeudi ne peut pas toucher le fingerprint du lundi. Non lue, pas defaillante."
+    },
+    {
+      "was": "Fahrgemeinschaft — proposition du jeudi rouverte, pas supprimee",
+      "verdict": "rien n'est supprime nulle part : une FG **Bestaetigt** devenue douteuse passe en `Problem` avec ses cloches (fahrgemeinschaftenRepository.aktualitaetPruefen), et une **Vorschlag** est RECALCULEE depuis le plan (planVorschlaege({weeks, datumIso})) — l'heure changee produit d'elle-meme une proposition a jour. Dans S03 la FG n'est justement PAS confirmee (S01 : « Il ne confirme pas ce soir »). Voir `offen` pour la divergence de vocabulaire."
+    },
+    {
+      "was": "Unterkunft +1 nuit ; Verlauf 3 lignes ; Durchfuehrung / Lohn-Monat inchanges",
+      "verdict": "portes presentes ; cellules non jouees faute de sol. Le troisieme point (Verlauf) a tout de meme gagne son avant/apres, ci-dessus."
+    }
+  ],
+  "offen": [
+    "DOCTRINE, pas argent — LE DOUBLON : REFUSER OU ALERTER ? Le scenario laisse le choix (« la maison doit refuser ou alerter »). J'ai choisi REFUSER a la porte du Schichttausch, parce que c'est une ecriture faite POUR quelqu'un d'autre, sans que personne ne relise le plan. Mais la SAISIE DIRECTE d'un nom deja planifie le meme jour, elle, reste un simple avertissement ambre (« Doppel: 2x »). Asymetrie voulue ou trou ? Question a Wilfrid : faut-il aussi bloquer la saisie directe, ou l'ambre suffit-elle quand un humain tape sciemment ? Chiffres : 1 porte fermee (tauschImPlan), 1 puce ambre laissee ouverte (App.jsx l.5244).",
+    "DOCTRINE — LE DOUBLON NE REGARDE QUE LE JOUR, JAMAIS LES HORAIRES. Un homme de 06:00-16:00 sur BS-KETTE-NORD et de 21:00-05:00 sur BS-KETTE-NACHT le meme jour est declare doublon et le Tausch est refuse — alors que les deux Schichten ne se chevauchent pas (elles violeraient en revanche le repos de 11 h, deja surveille par `ruheVerstoesse`). J'ai suivi ce que le plan dit DEJA a l'ecran (`dayCount` compte par JOUR) plutot que d'inventer une regle d'horaires ici. Si Wilfrid veut la finesse, la regle se pose une fois, dans `schonEingeplantAmTag`, et la puce du Wochenplan doit la suivre au meme moment.",
+    "VOCABULAIRE — le scenario attend le statut FG « Vorschlag · neu zu pruefen » ; le vocabulaire ecrit de la maison est `FG_STATUS = [Vorschlag, Bestaetigt, Abgelehnt, Aenderung erforderlich, Problem, Beendet]`, et une FG CONFIRMEE devenue douteuse va en `Problem` (jamais en arriere vers `Vorschlag` : reculer effacerait le fait que Bogdan avait confirme). Je n'ai rien tranche. Si l'attendu du scenario fait loi, le mot juste serait `Aenderung erforderlich` — il existe deja dans la liste et n'est ecrit par personne.",
+    "ROUGE ETRANGER, PAS LE MIEN : src/modules/verlauf/__tests__/k1676-aktionen-sprechen-sechs-sprachen.test.js ② est ROUGE sur le code `foto_verschoben`, emis par src/modules/dateien/repository.js l.478 et absent de AKTION_LABEL (src/modules/verlauf/aktionen.js). Travail d'un autre correcteur de la nuit ; il lui faut son libelle allemand PLUS ses cinq traductions, et i18n ne s'edite pas depuis ce siege. Non touche, signale.",
+    "AMONT NON TRAITE ICI (autre correcteur) : la cause qui a vide S03 de sa matiere est le defaut mesure en S01 — le champ « Name … » (GEMELDET ALS, StabilesFeld list=k2-manames, App.jsx l.5244) affiche la saisie et revient VIDE apres rechargement, alors que le select Funktion et la case Auto de la MEME ligne persistent. Corrobore par S16 (0/0 equipe sur BS-KETTE-NORD). Tant qu'il tient, aucune des cellules de S03 ne peut se lire a l'ecran, y compris mes trois corrections."
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/src/modules/antraege/logic.js",
+    "C:/Users/wilfr/josan-app/src/modules/notifications/ereignisse.js",
+    "C:/Users/wilfr/josan-app/src/legacy/App.jsx",
+    "C:/Users/wilfr/josan-app/src/modules/antraege/__tests__/agenten-szenario-s03-doppelt-am-selben-tag.test.js",
+    "C:/Users/wilfr/josan-app/src/modules/notifications/__tests__/agenten-szenario-s03-glocke-nennt-die-stunde.test.js",
+    "C:/Users/wilfr/josan-app/src/modules/antraege/__tests__/tausch-verdikt-avant-ecriture.test.js"
+  ],
+  "tests_verts": true,
+  "tests": "npx vitest run src/modules/antraege src/modules/notifications --no-file-parallelism -> 64 fichiers, 787 tests, VERT. npx vitest run src/__tests__/n191-ein-toter-knopf-sagt-nichts.test.js src/__tests__/szenario.27b-P02-einsatzleitung.test.js -> 64 tests, VERT. npx eslint sur les 6 fichiers -> VERT (seule sortie : la note Babel sur la taille d'App.jsx).",
+  "banc_voisin_ajuste": "src/modules/antraege/__tests__/tausch-verdikt-avant-ecriture.test.js ⑥ epinglait `textes.size === 3` — le NOMBRE DE MOTIFS DU JOUR, pas la regle. Sa regle ecrite est la DISTINCTION (« plus une phrase pour trois causes ») : elle mesure desormais `Object.keys(TAUSCH_REFUS_TEXT).length` (chaque cause a SA phrase) et garde un plancher a 3. Le banc n'est pas desarme : il est plus strict qu'avant sur la regle qu'il porte, et il ne se cassera plus sur l'arrivee d'un motif qui lui obeit.",
+  "i18n_manquant": [
+    {
+      "de": "Zeit/Ort/Datum wurde geändert.",
+      "fr": "L'horaire, le lieu ou la date ont changé.",
+      "en": "Time, place or date has changed.",
+      "tr": "Saat, yer veya tarih değişti.",
+      "pl": "Zmieniono godzinę, miejsce lub datę.",
+      "ro": "Ora, locul sau data s-au modificat."
+    },
+    {
+      "de": "Dieser Kollege ist an diesem Tag bereits eingeplant",
+      "fr": "Ce collègue est déjà planifié ce jour-là",
+      "en": "This colleague is already scheduled on that day",
+      "tr": "Bu çalışan o gün zaten planlanmış",
+      "pl": "Ten kolega jest już zaplanowany na ten dzień",
+      "ro": "Acest coleg este deja planificat în această zi"
+    }
+  ],
+  "css_manquant": [],
+  "notes": "Les mots deja au dictionnaire ont ete reutilises volontairement pour ne PAS creer de mot muet : « Uhrzeit », « Treffpunkt », « Ort », « Datum » (i18n.js, cinq langues) et « bitte diesen Tag erneut bestätigen. » (i18n.auto.js, cinq langues). Les deux entrees ci-dessus sont les seules a manquer : la premiere n'est que la RETOMBEE (l'ancienne phrase, gardee quand l'appelant ne sait pas ce qui a bouge) et la seconde le motif generique du refus de doublon — l'ecran, lui, affiche la forme nommee « <Name> ist an diesem Tag bereits eingeplant (<Baustelle>) », un gabarit dynamique qui ne peut pas etre une cle."
+}

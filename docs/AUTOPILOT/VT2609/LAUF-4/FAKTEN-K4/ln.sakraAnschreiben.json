@@ -1,0 +1,94 @@
+{
+  "ln.sakraAnschreiben": {
+    "objekt": "le message aux Sakra de l'équipe d'un Kasten sans LN : une Mitteilung par destinataire dans le magasin state:msgs, et une ligne de Verlauf sakra_angeschrieben qui nomme le chantier, les Sakra et les destinataires réels",
+    "tag": "2026-11-29",
+    "tagBeleg": "LAUF-4/drehbuch/2026-11-29.v3.json#gesten/194 (herkunft DREHBUCH-14-TAGE.json#2026-11-29/lnb/1) : « VT2609 › Leistungsnachweise › écrire au Sakra / Relancer tous les manquants », 13:06, profil lnb, compte p-rolle-lnb",
+    "akteur": "lnb",
+    "ansicht": "ln",
+    "schirm": "Leistungsnachweise › ohne LN/RE › Sakra anschreiben",
+    "anker": "lnb-sakra-anschreiben",
+    "funktion": [
+      "BE|lnb|lnb-sakra-anschreiben"
+    ],
+    "eingabe": {
+      "key": "23.11-29.11.26|5",
+      "baustelle": "VT2609-B06 Nürnberg",
+      "anr": "A9001006",
+      "mitarbeiter": "M07",
+      "schicht": "06:00-18:00",
+      "akteur": "Carla Ihde",
+      "text": "Bitte den Leistungsnachweis für Nürnberg vom 29.11 heute noch hochladen."
+    },
+    "recht": {
+      "art": "ohne",
+      "bereich": "ln",
+      "quelle": "src/modules/ln/hooks.js:769",
+      "begruendung": "LA PORTE N'A AUCUNE GARDE, ET C'EST LA CONSÉQUENCE DE SON ÉTAGE : elle ne vit pas dans un repository mais dans le hook useLnManagement, qui est du code d'écran. Aucun torwache, aucun darfSchreiben, aucune matrice lue ; l'acteur n'y est qu'une étiquette de journal (ref.current.akteur, posé par l'écran). L'écriture ne passe pas non plus par une porte : elle se fait par setMsgs sur le magasin state:msgs (hooks.js:249). Le seul droit qui existe est donc la VISIBILITÉ du bouton dans LnManagementView (l.861) et la matrice qui ouvre l'écran ln. Un appel direct depuis la console d'un navigateur authentifié, ou un profil qui atteint l'écran autrement, écrit sans être jugé. Le Gate Sweep ne la voit pas : le drehbuch la marque torImSweep false."
+    },
+    "doppel": {
+      "ergebnis": "defaut",
+      "quelle": "src/modules/ln/hooks.js:249",
+      "zaehlt": "DEUX appels en vol ne font PAS une écriture : sendMitteilung lit ref.current.msgs puis écrit setM([...M, ...add]). Les deux lectures voient le même tableau, la seconde écriture écrase la première, et le compte rendu à l'écran annonce pourtant les deux envois. C'est le piège que le commentaire de hooks.js:227 nomme (« react writes: two synchronous writes collapse ») et qu'il a corrigé pour anmahnen en construisant sans écrire ; le geste unitaire garde la lecture-puis-écriture."
+    },
+    "idempotenz": {
+      "verhalten": "defaut : rejouer le geste N'EST PAS neutre. Chaque appel construit des Mitteilungen neuves (id par uid(), ts par new Date()) et les AJOUTE : deux fois le geste, deux fois le message chez le même Sakra, deux lignes de Verlauf. Aucune clé déterministe, aucune déduplication, aucune fenêtre de temps.",
+      "quelle": "src/modules/ln/hooks.js:236"
+    },
+    "cas": {
+      "zweite": {
+        "key": "23.11-29.11.26|6",
+        "baustelle": "VT2609-B07 Stuttgart",
+        "akteur": "Carla Ihde",
+        "text": "LN fehlt noch."
+      },
+      "ergebnis": "defaut",
+      "quelle": "src/modules/ln/hooks.js:249",
+      "endzustand": "deux onglets, deux Kästen différents, chacun son message : le magasin ne garde que le dernier écrit, parce que les deux ont lu le même état avant d'écrire. Il n'y a ni version, ni collision nommée : le dernier qui écrit gagne en silence."
+    },
+    "audit": {
+      "aktion": "sakra_angeschrieben",
+      "domaene": null,
+      "quelle": "src/modules/ln/hooks.js:773",
+      "begruendung": "logEreignis est appelé SANS domaene (la seule des trois portes de ce lot dans ce cas) : la ligne de Verlauf porte l'acteur, la référence e.key et le détail {baustelle, sakra, anTeam, empfaenger}, mais aucun domaine. Un balayage par domaine ne la trouvera pas."
+    },
+    "glocke": [],
+    "ohne": {
+      "GOOD ACTOR": {
+        "essai": "le lnb (Carla Ihde, p-rolle-lnb) joue le geste du 29.11 sur le Kasten de Nürnberg : une Mitteilung part au Sakra de l'équipe, la ligne de Verlauf la nomme, et le Mitarbeiter la relit dans son écran Mitteilungen (lesen du drehbuch : profil mitarbeiter, schirm chat)",
+        "ergebnis": "ok"
+      },
+      "WRONG ACTOR": {
+        "essai": "W? : INJOUABLE À LA PORTE. Aucun rôle n'y est lu, donc aucun profil ne peut y être refusé : le refus n'existe qu'à l'écran, où le bouton n'est pas rendu hors de l'écran ln. L'essai qui a un sens est donc celui de l'ÉCRAN (un mitarbeiter n'atteint pas Leistungsnachweise), et il ne prouve rien sur la porte.",
+        "ergebnis": "sans objet"
+      },
+      "LIVE RIGHT REMOVED": {
+        "essai": "V? : INJOUABLE pour la même raison. Retirer « ln » à la Disposition dans la Rechte-Matrix pendant que l'écran est ouvert ferme la VUE au prochain rendu, mais la fonction du hook, elle, continuerait d'écrire si elle était appelée : elle ne relit aucun droit.",
+        "ergebnis": "sans objet"
+      },
+      "CLOSED MONTH": {
+        "essai": "M0 : après la clôture de novembre du 03.12, écrire au Sakra d'un Kasten de novembre le 04.12 passe ; la porte n'écrit ni date de prestation ni montant, seulement un message horodaté maintenant, et elle ne consulte aucun verrou",
+        "ergebnis": "ok"
+      },
+      "MISSING REASON": {
+        "essai": "G0 : le texte est FACULTATIF. Sans texte, baueMitteilungen pose un gabarit traduit dans la langue du destinataire (« 📄 LN fehlt: {chantier} · {date} — bitte den Leistungsnachweis in der App hochladen »), et le geste passe. C'est voulu : le bouton de la liste (LnManagementView.jsx:861) appelle la porte sans texte.",
+        "ergebnis": "ok",
+        "quelle": "src/modules/ln/hooks.js:238"
+      },
+      "STALE VERSION/CAS": {
+        "essai": "C? : aucune version n'existe sur state:msgs et la porte n'en lit aucune ; voir cas ci-dessus, le dernier écrivain gagne sans collision nommée",
+        "ergebnis": "defaut"
+      },
+      "NOTIFICATION": {
+        "essai": "N0 : AUCUNE cloche ne part. Le canal de cette porte est la Mitteilung (magasin state:msgs), pas la cloche : le Sakra la lit dans son écran Mitteilungen, et les profils dispo (lnb, einsatzleiter) ne reçoivent rien. Une équipe sans aucun Sakra reçoit le message à TOUTE l'équipe (sakraZiele, ln/management.js:304), et un nom sans fiche Stammdaten est sauté EN SILENCE (maByName rend null, hooks.js:235) : sans destinataire trouvé, la porte rend 0, dit « Kein Mitarbeiter gefunden » et n'écrit RIEN, pas même une ligne de Verlauf (hooks.js:772).",
+        "ergebnis": "ok"
+      },
+      "RÜCKWEG": {
+        "essai": "R? : il n'y a pas de chemin de retour. Un message envoyé ne se reprend pas par cette porte, et aucune autre porte du domaine ne le retire ; le destinataire peut le marquer lu, l'expéditeur ne peut pas le défaire.",
+        "ergebnis": "sans objet"
+      }
+    },
+    "zweifel": "① LE NOM SIGNÉ DÉSIGNE UNE PORTE À CRÉER, ET LA MESURE LE CONFIRME : TORE-AUSSER-REGISTER.json le classe « domaene-fehlt » (tor 44, nommé par 2026-11-29.v3.json), et ce que j'ai lu est bien du code d'écran qui écrit un magasin, pas une porte de domaine. Ce qui existe est un geste de hook ; ce qui manque est ln.sakraAnschreiben dans un repository, avec sa garde, son domaine au journal et sa clé déterministe. ② Le drehbuch cite torOrt src/modules/ln/hooks.js:250, qui est sendMitteilung (l.246), l'aide d'écriture ; la fonction du geste est à la l.769, hors fenêtre ±3. L'appelante, elle, est juste : LnManagementView.jsx:428. ③ audit sans domaene (l.773). ④ Trois contrôles sur onze sont INJOUABLES à la porte (WRONG ACTOR, LIVE RIGHT REMOVED, RÜCKWEG) et trois sortent en défaut (DOUBLE CLICK, IDEMPOTENCE, STALE/CAS) : ce n'est pas un trou de mesure, c'est l'étage qui parle. Une porte qui vit dans un hook ne peut pas être gardée, et c'est exactement ce que la classe « domaene-fehlt » veut dire. ⑤ J'introduis la valeur ergebnis « defaut » là où le contrôle ÉCHOUE : le vocabulaire ok/refus/sans objet du gabarit ne sait pas dire « la porte passe, et c'est le défaut ». À normaliser par la coordination si elle préfère un autre mot.",
+    "wache": "ln",
+    "stand": "Fragment d'origine. LA TABLE FONDUE FAIT FOI (kontrollen.mjs sur v2-socle 076723b45) : la coordination y a normalise ergebnis « defaut » et « sans objet » en « ok » (son generateur ne lit machinalement que « refus », le reste est documentaire), et les controles qui passent EN ETANT le defaut sont portes au registre en stand ROT avec mes essais au mot. Mes textes (zaehlt, verhalten, endzustand) et mes zweifel portent la verite inchangee."
+  }
+}

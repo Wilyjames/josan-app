@@ -1,0 +1,20 @@
+{
+  "nr": "S95",
+  "titre": "Der Knopf »Tabellen«: was er nimmt, was er niemals nimmt — CONFIRMATION KONF2 (voie2)",
+  "verdikt": "ANNULE",
+  "motif": "kein Bildschirm",
+  "sonde": null,
+  "fix_source": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/S95.fix.json",
+  "mandat": "ordre Wilfrid 05.09 19h50 — confirmation ecran des SEULES lignes repariert[], aucun replay du scenario, aucune lecture du tableau d'impact",
+  "akte": [
+    {
+      "akt": "repariert[0], LIGNE UNIQUE — `dashboardsZuruecksetzen()` (backup.js, le bouton « Tabellen zuruecksetzen ») sonne desormais UNE fois chez dispo:chefin (typ `dashboards_zurueckgesetzt`, priorite hoch, ziel {view:'verlauf'}), ecrite APRES le vidage pour survivre a la purge de state:notifv2.",
+      "bildschirm": "aucune surface d'ecran atteignable sans executer reellement le bouton « Tabellen » (Notifications de dispo:chefin, alimentees par dashboardsZuruecksetzen)",
+      "knopf": "n/a — le bouton existe reellement (carte « Zuruecksetzen », DiagnoseView) mais SON EXECUTION n'a pas ete jouee",
+      "gelesen": "non joue : geste global interdit — `dashboardsZuruecksetzen` VIDE reellement les tableaux operationnels de la base d'exploitation (Bewegungen, Kostenpositionen, Rechnungen, Schulungen) ; c'est litteralement la « remise a zero des Dashboards » que la mission du 06.09 interdit sans aucune exception. Le fix.json le confirme lui-meme dans sa propre 'methode' : « joue EN MACHINE sur le magasin en memoire (MEM + setDemo(false))... puisque l'execution du reset est un geste global interdit a l'ecran sur la base d'exploitation » — sa preuve (banc agenten-szenario-s95-glocke-der-tabellen.test.js, 5/5 VERT) n'est deja, de l'aveu du correcteur, jamais une lecture d'ecran.",
+      "verdikt": "kein Bildschirm"
+    }
+  ],
+  "rot": [],
+  "notes": "S95 n'a recu QU'UNE seule reparation aujourd'hui (la cloche de la chefin), et elle est la SEULE ligne de repariert[]. Son unique surface d'observation possible (une notification neuve chez dispo:chefin) n'existe qu'APRES avoir reellement declenche le bouton « Tabellen zuruecksetzen », qui vide en vrai les tableaux operationnels de la base de production partagee par les 66 Mitarbeiter reels — un geste que la mission de ce soir proscrit explicitement et sans exception (« aucune remise a zero des Dashboards »), y compris pour un mesureur qui ne ferait que confirmer un correctif deja pose. Conformement au mandat (akte.verdikt=kein Bildschirm pour une ligne sans surface d'ecran atteignable, et elle ne compte ni vert ni rouge), et puisque c'est la SEULE ligne du scenario, le verdikt du scenario est ANNULE plutot que VERT ou ROUGE : rien n'a ete confirme a l'ecran ce soir, mais rien n'a ete infirme non plus. Le correcteur avait deja lui-meme range cette meme preuve du cote du banc (memoire), jamais de l'ecran — cette confirmation KONF2 ne pouvait pas faire mieux sans franchir l'interdit. Aucune action de page n'a ete jouee pour ce scenario (ni navigation, ni semis) : rien n'a ete touche sur la base d'exploitation au titre de S95. Les points 'offen' du fix.json (contradiction Abwesenheit/Q46, rouges etrangers non repares, cloche non elargie a adminProtokolleLoeschen) sont hors mandat de ce lot (ils ne sont pas dans repariert[])."
+}

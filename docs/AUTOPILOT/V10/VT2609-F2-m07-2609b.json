@@ -1,0 +1,150 @@
+{
+  "joue_le": "2026-09-11T16:03:42.049Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-m07",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-26T09:10:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-26|mitarbeiter|17#chat · Chat groupe et privé, pièce jointe, édition < 30 min, suppression < 30 : PASS"
+        }
+      ],
+      "mesures": {
+        "geste:2026-09-26|mitarbeiter|17#chat": {
+          "statut": "PASS",
+          "lu": {
+            "groupe": {
+              "bulleG": {
+                "texte": "Gruppen-Nachricht VT2609 — Material bitte morgen früh mitbringen sob., 09:00 ✎ 🗑",
+                "mine": true,
+                "aPieceJointe": false,
+                "aEditer": false,
+                "aSupprimer": false
+              },
+              "bulleEditG": {
+                "texte": "Gruppen-Nachricht VT2609 — Material bitte morgen früh mitbringen (modifié) sob., 09:05 · edytowano ✎ 🗑",
+                "mine": true,
+                "aPieceJointe": false,
+                "aEditer": false,
+                "aSupprimer": false
+              },
+              "apresSuppG": [
+                {
+                  "texte": "[VT2609 2026-09-26|mitarbeiter|18] Bonjour equipe, Schicht VT2609-B06 Nürnberg 06:00-17:45. Merci de confirmer. sob., 06:00",
+                  "mine": true,
+                  "aPieceJointe": false,
+                  "aEditer": false,
+                  "aSupprimer": false
+                },
+                {
+                  "texte": "MS M14 Stefan Huber [VT2609 2026-09-26|mitarbeiter|18] Bien recu, a tout a l'heure. sob., 06:00",
+                  "mine": false,
+                  "aPieceJointe": false,
+                  "aEditer": false,
+                  "aSupprimer": false
+                },
+                {
+                  "texte": "MS M14 Stefan Huber [VT2609 2026-09-26|mitarbeiter|18] Bien recu, a tout a l'heure. sob., 06:00",
+                  "mine": false,
+                  "aPieceJointe": false,
+                  "aEditer": false,
+                  "aSupprimer": false
+                },
+                {
+                  "texte": "Gruppen-Nachricht VT2609 — Material bitte morgen früh mitbringen sob., 09:00 ✎ 🗑",
+                  "mine": true,
+                  "aPieceJointe": false,
+                  "aEditer": false,
+                  "aSupprimer": false
+                },
+                {
+                  "texte": "Usunięto sob., 09:05 · edytowano",
+                  "mine": true,
+                  "aPieceJointe": false,
+                  "aEditer": false,
+                  "aSupprimer": false
+                },
+                {
+                  "texte": "Gruppen-Nachricht VT2609 — Material bitte morgen früh mitbringen sob., 09:10 ✎ 🗑",
+                  "mine": true,
+                  "aPieceJointe": false,
+                  "aEditer": false,
+                  "aSupprimer": false
+                }
+              ]
+            },
+            "prive": {
+              "bulleP": {
+                "texte": "Private Nachricht VT2609 — fährst du morgen? sob., 09:10 ✎ 🗑",
+                "mine": true,
+                "aPieceJointe": false,
+                "aEditer": false,
+                "aSupprimer": false
+              },
+              "bulleEditP": {
+                "texte": "Private Nachricht VT2609 — fährst du morgen? (modifié) sob., 09:10 · edytowano ✎ 🗑",
+                "mine": true,
+                "aPieceJointe": false,
+                "aEditer": false,
+                "aSupprimer": false
+              },
+              "apresSuppP": [
+                {
+                  "texte": "[VT2609 2026-09-26|mitarbeiter|18] Message prive : on se retrouve au meme point ? sob., 06:00",
+                  "mine": true,
+                  "aPieceJointe": false,
+                  "aEditer": false,
+                  "aSupprimer": false
+                },
+                {
+                  "texte": "[VT2609 2026-09-26|mitarbeiter|18] Photo pour ce chantier. sob., 06:00",
+                  "mine": true,
+                  "aPieceJointe": true,
+                  "aEditer": false,
+                  "aSupprimer": false
+                },
+                {
+                  "texte": "Usunięto sob., 06:00 · edytowano",
+                  "mine": true,
+                  "aPieceJointe": false,
+                  "aEditer": false,
+                  "aSupprimer": false
+                },
+                {
+                  "texte": "[VT2609 2026-09-26|mitarbeiter|18] Message chrono pour la regle des 30 minutes. sob., 06:00",
+                  "mine": true,
+                  "aPieceJointe": false,
+                  "aEditer": false,
+                  "aSupprimer": false
+                },
+                {
+                  "texte": "Private Nachricht VT2609 — fährst du morgen? (modifié) sob., 09:10 · edytowano ✎ 🗑",
+                  "mine": true,
+                  "aPieceJointe": false,
+                  "aEditer": false,
+                  "aSupprimer": false
+                }
+              ]
+            }
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": [
+        "[realtime] anschlaege : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz Unauthorized: You do not have permissions to read from this Channel topic: anschlaege",
+        "[realtime] chat:b_21-09-27-09-26_b25 : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz Unauthorized: You do not have permissions to read from this Channel top",
+        "[realtime] chat:d_b_21-09-27-09-26_b25_m07-kamil-nowak__m14-stefan-huber : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz Unauthorized: You do not have permi"
+      ]
+    }
+  ]
+}

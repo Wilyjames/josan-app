@@ -1,0 +1,15 @@
+{
+  "familie": "tor-dateienRepository-baustelleArchivieren",
+  "schirm": "plan",
+  "braucht": ["stuecke"],
+  "toren": ["dateienRepository.baustelleArchivieren"],
+  "schritte": [
+    { "warte": "wochenplan.raster" },
+    { "fuelle": ".fsearch input", "wert": "$eingabe.stuecke.0.entfalleneBaustelle" },
+    { "klick": "wochenplan.zeile" },
+    { "warte": "k2-detail" },
+    { "klick": "kasten.baustelle-loeschen" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "PORTE DESTRUCTRICE — gabarit posé ici (destructeur/), PAS dans le lot ordinaire, comme demandé par le brief. src/lib/baustelleCascade.js:1437 : dateienRepository.baustelleArchivieren(stuecke,…) fait partie de la cascade de SUPPRESSION COMPLÈTE D'UNE BAUSTELLE (toutes les semaines, tout ce qui s'y rattache) — c'est l'UNIQUE appelant trouvé (grep -rn \"dateienRepository.baustelleArchivieren(\" src). Déclencheur UI : src/legacy/App.jsx:9759-9761, bouton data-anker=\"kasten.baustelle-loeschen\" (title=\"Baustelle überall löschen: alle Wochen, mit allem, was dazugehört\") → delB(bi) (App.jsx:8470). La confirmation (App.jsx:8489-8491, frage()) dit EXPLICITEMENT « Dieser Schritt ist unwiderruflich », « betrifft die ganze Anwendung », exige de taper le mot « LÖSCHEN » — le pas {bestaetige:true} du vocabulaire (schritte.mjs) le couvre. Avant d'ouvrir le Kasten, le champ de recherche .fsearch input (App.jsx:11665) est rempli avec le nom de la Baustelle visée (stuecke[0].entfalleneBaustelle, chemin imbriqué sous eingabe ; braucht=[\"stuecke\"] rétabli (CET, K9 a964b4128 : braucht ne se juge plus d'un essai interdit (refus), donc les 5 variantes refus #deckung, eingabe={basis} seule, ne régressent plus) pour isoler la bonne ligne (wochenplan.zeile, App.jsx:6742) avant le clic de suppression. DOUTE IMPORTANT, à lire avant toute pose au catalogue : cette recette REJOUE la cascade réelle de suppression d'une Baustelle entière, action irréversible à large rayon (toutes les semaines, tous les magasins — Material/QR, Rückgaben, LN, Dateien, Zuordnungen, Benachrichtigungen) ; dans un lot de test partagé, la jouer pour de vrai supprimerait des données au-delà de la seule archive de fichiers que cette porte nomme. À CET de décider si elle doit réellement être posée au catalogue de jeu, ou seulement gardée comme référence."
+}

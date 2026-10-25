@@ -1,0 +1,835 @@
+{
+ "_": "Les ancres que le Drehbuch v3 attend et qu'AUCUNE des trois sources de l'app ne connaît. Elles ne sont pas écrites comme des ancres (champ `ankerVorschlag`, jamais `anker`) : une recette ne doit pas chercher ce qui n'existe pas. À chacune, la fenêtre des recettes nomme l'ancre réelle, ou l'app la pose.",
+ "erzeugt": "2026-10-08",
+ "anzahl": 134,
+ "vorschlaege": [
+  {
+   "anker": "akte",
+   "gesten": [
+    "2026-12-04|verwaltung|T6 7"
+   ]
+  },
+  {
+   "anker": "assistent-befehl",
+   "gesten": [
+    "2026-11-28|einsatzleiter|T12 6"
+   ]
+  },
+  {
+   "anker": "assistent-heute",
+   "gesten": [
+    "2026-11-27|master|T12 4"
+   ]
+  },
+  {
+   "anker": "assistent.profile",
+   "gesten": [
+    "2026-12-09|master|T12 9"
+   ]
+  },
+  {
+   "anker": "assistent.stimme",
+   "gesten": [
+    "2026-11-27|master|T12 5"
+   ]
+  },
+  {
+   "anker": "audit-mappe",
+   "gesten": [
+    "2026-12-09|qm|T7 10"
+   ]
+  },
+  {
+   "anker": "authgate",
+   "gesten": [
+    "2026-11-26|mitarbeiter"
+   ]
+  },
+  {
+   "anker": "baustellen-checkliste.material",
+   "gesten": [
+    "2026-11-26|einsatzleiter|T4 2"
+   ]
+  },
+  {
+   "anker": "bilanz",
+   "gesten": [
+    "2026-11-30|gf|T12 8"
+   ]
+  },
+  {
+   "anker": "buero-kalender",
+   "gesten": [
+    "2026-11-27|lohn|T8 2"
+   ]
+  },
+  {
+   "anker": "cas-zwei-sitzungen",
+   "gesten": [
+    "2026-12-02|master|T14 4"
+   ]
+  },
+  {
+   "anker": "datencenter-nachweis-paket",
+   "gesten": [
+    "2026-11-30|master|T1 11"
+   ]
+  },
+  {
+   "anker": "dokument-regel",
+   "gesten": [
+    "2026-12-02|verwaltung|T6 4"
+   ]
+  },
+  {
+   "anker": "dokumentation",
+   "gesten": [
+    "2026-12-09|lohn|T11 6"
+   ]
+  },
+  {
+   "anker": "dokumentation.bautagebuch",
+   "gesten": [
+    "2026-12-09|einsatzleiter|T11 7"
+   ]
+  },
+  {
+   "anker": "einsatzleiter-antrag-krank",
+   "gesten": [
+    "2026-12-01|einsatzleiter|T5 5"
+   ]
+  },
+  {
+   "anker": "einsatzleiter-durchfuehrung",
+   "gesten": [
+    "2026-11-26|einsatzleiter|T1 4"
+   ]
+  },
+  {
+   "anker": "erfahrung-karte",
+   "gesten": [
+    "2026-12-06|master",
+    "2026-12-06|lohn",
+    "2026-12-06|kraftstoff",
+    "2026-12-06|lnb",
+    "2026-12-07|gf",
+    "2026-12-07|verwaltung",
+    "2026-12-07|unterkunft",
+    "2026-12-07|projektmanager",
+    "2026-12-08|teamleiter",
+    "2026-12-08|material",
+    "2026-12-08|fahrgemeinschaft",
+    "2026-12-08|qm",
+    "2026-12-09|einsatzleiter",
+    "2026-12-09|fuhrpark",
+    "2026-12-09|statistiker",
+    "2026-12-09|mitarbeiter"
+   ]
+  },
+  {
+   "anker": "fg-startpunkt",
+   "gesten": [
+    "2026-11-27|fahrgemeinschaft|T9 3"
+   ]
+  },
+  {
+   "anker": "fuhrpark-ereignis",
+   "gesten": [
+    "2026-12-01|fuhrpark|T10 4"
+   ]
+  },
+  {
+   "anker": "fuhrpark-kosten",
+   "gesten": [
+    "2026-11-30|fuhrpark|T10 2"
+   ]
+  },
+  {
+   "anker": "fuhrpark-nachuntersuchung",
+   "gesten": [
+    "2026-12-07|fuhrpark|T10 7"
+   ]
+  },
+  {
+   "anker": "fuhrpark-postfach",
+   "gesten": [
+    "2026-12-07|fuhrpark|T10 8"
+   ]
+  },
+  {
+   "anker": "fuhrpark-tuev",
+   "gesten": [
+    "2026-12-03|fuhrpark|T10 5"
+   ]
+  },
+  {
+   "anker": "fuhrpark-zuordnung",
+   "gesten": [
+    "2026-11-26|fuhrpark|T10 1"
+   ]
+  },
+  {
+   "anker": "gf-vorschuss",
+   "gesten": [
+    "2026-11-27|gf|T5 3"
+   ]
+  },
+  {
+   "anker": "gf-ziele",
+   "gesten": [
+    "2026-11-26|gf|T11 1"
+   ]
+  },
+  {
+   "anker": "glocke",
+   "gesten": [
+    "2026-12-09|einsatzleiter",
+    "2026-12-09|gf",
+    "2026-12-09|kraftstoff",
+    "2026-12-09|lnb",
+    "2026-12-09|lohn",
+    "2026-12-09|mitarbeiter",
+    "2026-12-09|qm",
+    "2026-12-09|teamleiter",
+    "2026-12-09|unterkunft",
+    "2026-12-09|verwaltung"
+   ]
+  },
+  {
+   "anker": "kasten.loeschen",
+   "gesten": [
+    "2026-12-02|einsatzleiter|T2 11"
+   ]
+  },
+  {
+   "anker": "kraftstoff-anfrage-motiv",
+   "gesten": [
+    "2026-11-26|mitarbeiter|T3 1"
+   ]
+  },
+  {
+   "anker": "kraftstoff-lohnabzug",
+   "gesten": [
+    "2026-11-28|kraftstoff|T3 6"
+   ]
+  },
+  {
+   "anker": "kraftstoff-meine-woche",
+   "gesten": [
+    "2026-11-26|mitarbeiter|T3 2"
+   ]
+  },
+  {
+   "anker": "kraftstoff-verbrauch-woche",
+   "gesten": [
+    "2026-11-26|kraftstoff|T3 3"
+   ]
+  },
+  {
+   "anker": "lage",
+   "gesten": [
+    "2026-11-26|master|T12 1"
+   ]
+  },
+  {
+   "anker": "lnb-rechnung",
+   "gesten": [
+    "2026-12-08|lnb|T1 14"
+   ]
+  },
+  {
+   "anker": "lnw-vorbereitung.bemerkung",
+   "gesten": [
+    "2026-11-27|lnb|T2 6"
+   ]
+  },
+  {
+   "anker": "lohn-absenzen",
+   "gesten": [
+    "2026-12-03|lohn|T5 8"
+   ]
+  },
+  {
+   "anker": "lohn-abzuege",
+   "gesten": [
+    "2026-12-03|lohn|T3 10"
+   ]
+  },
+  {
+   "anker": "lohn-azk",
+   "gesten": [
+    "2026-12-09|lohn|T8 11"
+   ]
+  },
+  {
+   "anker": "lohn-datev",
+   "gesten": [
+    "2026-12-06|lohn|T8 10"
+   ]
+  },
+  {
+   "anker": "lohn-konditionen",
+   "gesten": [
+    "2026-12-03|lohn|T8 7"
+   ]
+  },
+  {
+   "anker": "lohn-monat",
+   "gesten": [
+    "2026-12-03|lohn|T1 12"
+   ]
+  },
+  {
+   "anker": "lohn-sigles",
+   "gesten": [
+    "2026-12-03|lohn|T14 5"
+   ]
+  },
+  {
+   "anker": "lohn-vorschuss-abzug",
+   "gesten": [
+    "2026-12-09|lohn|T5 9"
+   ]
+  },
+  {
+   "anker": "ma-abweichung",
+   "gesten": [
+    "2026-12-01|mitarbeiter|T7 2"
+   ]
+  },
+  {
+   "anker": "ma-chat",
+   "gesten": [
+    "2026-12-05|mitarbeiter|T13 8"
+   ]
+  },
+  {
+   "anker": "ma-tab.baustellen",
+   "gesten": [
+    "2026-11-26|mitarbeiter"
+   ]
+  },
+  {
+   "anker": "ma-tab.bericht",
+   "gesten": [
+    "2026-11-26|mitarbeiter"
+   ]
+  },
+  {
+   "anker": "ma-tab.daten",
+   "gesten": [
+    "2026-11-26|mitarbeiter"
+   ]
+  },
+  {
+   "anker": "ma-tab.dispo",
+   "gesten": [
+    "2026-11-26|mitarbeiter"
+   ]
+  },
+  {
+   "anker": "ma-tab.ma",
+   "gesten": [
+    "2026-11-26|mitarbeiter"
+   ]
+  },
+  {
+   "anker": "ma-tab.profil",
+   "gesten": [
+    "2026-11-26|mitarbeiter"
+   ]
+  },
+  {
+   "anker": "ma-tab.renta",
+   "gesten": [
+    "2026-11-26|mitarbeiter"
+   ]
+  },
+  {
+   "anker": "ma-tab.stunden",
+   "gesten": [
+    "2026-11-26|mitarbeiter"
+   ]
+  },
+  {
+   "anker": "ma-tab.zeit",
+   "gesten": [
+    "2026-11-27|mitarbeiter"
+   ]
+  },
+  {
+   "anker": "machbarkeit",
+   "gesten": [
+    "2026-11-28|projektmanager|T2 8"
+   ]
+  },
+  {
+   "anker": "master-diagnose",
+   "gesten": [
+    "2026-12-09|master|T14 6"
+   ]
+  },
+  {
+   "anker": "master-gate-sweep",
+   "gesten": [
+    "2026-11-29|master|T14 2"
+   ]
+  },
+  {
+   "anker": "master-monat-oeffnen",
+   "gesten": [
+    "2026-12-06|master|T8 9"
+   ]
+  },
+  {
+   "anker": "material-qr",
+   "gesten": [
+    "2026-11-26|material|T4 1"
+   ]
+  },
+  {
+   "anker": "material-schaden",
+   "gesten": [
+    "2026-12-02|mitarbeiter|T4 4"
+   ]
+  },
+  {
+   "anker": "material-storno",
+   "gesten": [
+    "2026-12-02|material|T4 6"
+   ]
+  },
+  {
+   "anker": "material-verlust",
+   "gesten": [
+    "2026-12-02|material|T4 5"
+   ]
+  },
+  {
+   "anker": "menue",
+   "gesten": [
+    "2026-11-29|mitarbeiter|T13 5"
+   ]
+  },
+  {
+   "anker": "mitarbeiter-au-upload",
+   "gesten": [
+    "2026-11-30|mitarbeiter|T5 4"
+   ]
+  },
+  {
+   "anker": "mitarbeiter-krankmeldung",
+   "gesten": [
+    "2026-11-27|mitarbeiter|T5 1"
+   ]
+  },
+  {
+   "anker": "mitarbeiter-rueckgabe",
+   "gesten": [
+    "2026-11-28|mitarbeiter|T4 3"
+   ]
+  },
+  {
+   "anker": "mitarbeiter-tankbeleg",
+   "gesten": [
+    "2026-11-27|mitarbeiter|T3 4"
+   ]
+  },
+  {
+   "anker": "monatsabschluss.buero",
+   "gesten": [
+    "2026-12-03|lohn|T8 4"
+   ]
+  },
+  {
+   "anker": "monatsabschluss.lohn",
+   "gesten": [
+    "2026-12-03|lohn|T8 3"
+   ]
+  },
+  {
+   "anker": "monatsabschluss.oktober",
+   "gesten": [
+    "2026-11-27|lohn|T8 1"
+   ]
+  },
+  {
+   "anker": "monatsabschluss.statistik",
+   "gesten": [
+    "2026-12-03|statistiker|T8 5"
+   ]
+  },
+  {
+   "anker": "nachweis-panel",
+   "gesten": [
+    "2026-11-27|einsatzleiter|T1 6"
+   ]
+  },
+  {
+   "anker": "nav-lupe",
+   "gesten": [
+    "2026-11-29|einsatzleiter|T13 4"
+   ]
+  },
+  {
+   "anker": "navg.bestaetigungen",
+   "gesten": [
+    "2026-11-29|master"
+   ]
+  },
+  {
+   "anker": "navg.datencenter",
+   "gesten": [
+    "2026-11-28|master"
+   ]
+  },
+  {
+   "anker": "navg.defizit",
+   "gesten": [
+    "2026-11-28|master"
+   ]
+  },
+  {
+   "anker": "navg.finanzen",
+   "gesten": [
+    "2026-11-28|master"
+   ]
+  },
+  {
+   "anker": "navg.kosten",
+   "gesten": [
+    "2026-11-30|master"
+   ]
+  },
+  {
+   "anker": "navg.loehne",
+   "gesten": [
+    "2026-11-29|master"
+   ]
+  },
+  {
+   "anker": "navg.lohn",
+   "gesten": [
+    "2026-11-29|master"
+   ]
+  },
+  {
+   "anker": "navg.lohnauto",
+   "gesten": [
+    "2026-11-29|master"
+   ]
+  },
+  {
+   "anker": "navg.material",
+   "gesten": [
+    "2026-11-29|master"
+   ]
+  },
+  {
+   "anker": "navg.monat",
+   "gesten": [
+    "2026-11-28|master"
+   ]
+  },
+  {
+   "anker": "navg.plan",
+   "gesten": [
+    "2026-11-28|master"
+   ]
+  },
+  {
+   "anker": "navg.projekte",
+   "gesten": [
+    "2026-11-29|master"
+   ]
+  },
+  {
+   "anker": "navg.quartal",
+   "gesten": [
+    "2026-11-28|master"
+   ]
+  },
+  {
+   "anker": "navg.rentab",
+   "gesten": [
+    "2026-11-28|master"
+   ]
+  },
+  {
+   "anker": "navg.stamm",
+   "gesten": [
+    "2026-11-29|master"
+   ]
+  },
+  {
+   "anker": "navg.ueberwachung",
+   "gesten": [
+    "2026-11-28|master"
+   ]
+  },
+  {
+   "anker": "navg.unbest",
+   "gesten": [
+    "2026-11-29|master"
+   ]
+  },
+  {
+   "anker": "navigation",
+   "gesten": [
+    "2026-11-28|einsatzleiter|T13 1"
+   ]
+  },
+  {
+   "anker": "navigation.link",
+   "gesten": [
+    "2026-11-28|einsatzleiter|T13 2"
+   ]
+  },
+  {
+   "anker": "neue-version",
+   "gesten": [
+    "2026-12-04|mitarbeiter|T13 6"
+   ]
+  },
+  {
+   "anker": "nk-massnahme",
+   "gesten": [
+    "2026-12-02|qm|T7 5"
+   ]
+  },
+  {
+   "anker": "nk-register",
+   "gesten": [
+    "2026-12-01|qm|T7 3"
+   ]
+  },
+  {
+   "anker": "nk-register.schritte",
+   "gesten": [
+    "2026-12-02|qm|T7 4"
+   ]
+  },
+  {
+   "anker": "nk-wirksamkeit",
+   "gesten": [
+    "2026-12-06|qm|T7 6"
+   ]
+  },
+  {
+   "anker": "notation",
+   "gesten": [
+    "2026-12-06|gf|T11 5"
+   ]
+  },
+  {
+   "anker": "planungsassistent",
+   "gesten": [
+    "2026-11-26|einsatzleiter|T2 1"
+   ]
+  },
+  {
+   "anker": "planungsassistent.ersatz",
+   "gesten": [
+    "2026-12-01|einsatzleiter|T5 6"
+   ]
+  },
+  {
+   "anker": "planungsassistent.woche",
+   "gesten": [
+    "2026-11-26|einsatzleiter|T2 2"
+   ]
+  },
+  {
+   "anker": "pruefassistent",
+   "gesten": [
+    "2026-12-01|lohn|T3 9"
+   ]
+  },
+  {
+   "anker": "push",
+   "gesten": [
+    "2026-12-09|mitarbeiter|T13 9"
+   ]
+  },
+  {
+   "anker": "qm-lohn-lesen",
+   "gesten": [
+    "2026-12-07|qm|T7 9"
+   ]
+  },
+  {
+   "anker": "qm-uebersicht",
+   "gesten": [
+    "2026-12-06|qm|T7 8"
+   ]
+  },
+  {
+   "anker": "rechte-live",
+   "gesten": [
+    "2026-12-01|gf|T14 3"
+   ]
+  },
+  {
+   "anker": "schwarzes-brett",
+   "gesten": [
+    "2026-11-27|gf|T11 4"
+   ]
+  },
+  {
+   "anker": "sitzungswache",
+   "gesten": [
+    "2026-12-09|master"
+   ]
+  },
+  {
+   "anker": "statistik-zuordnung",
+   "gesten": [
+    "2026-11-30|statistiker|T10 3"
+   ]
+  },
+  {
+   "anker": "statistik.fuhrpark",
+   "gesten": [
+    "2026-12-03|statistiker|T10 6"
+   ]
+  },
+  {
+   "anker": "statistik.kosten",
+   "gesten": [
+    "2026-12-03|statistiker|T1 13"
+   ]
+  },
+  {
+   "anker": "statistik.material",
+   "gesten": [
+    "2026-12-03|statistiker|T4 7"
+   ]
+  },
+  {
+   "anker": "statistik.quellen",
+   "gesten": [
+    "2026-12-03|statistiker|T3 11"
+   ]
+  },
+  {
+   "anker": "statistik.unterkunft",
+   "gesten": [
+    "2026-12-03|statistiker|T9 7"
+   ]
+  },
+  {
+   "anker": "tankgeld.alarm",
+   "gesten": [
+    "2026-12-01|mitarbeiter|T3 7"
+   ]
+  },
+  {
+   "anker": "teamleiter-aufgaben",
+   "gesten": [
+    "2026-11-26|teamleiter|T11 2"
+   ]
+  },
+  {
+   "anker": "tutorial",
+   "gesten": [
+    "2026-11-29|master|T13 3"
+   ]
+  },
+  {
+   "anker": "unterkunft-auszug",
+   "gesten": [
+    "2026-12-07|unterkunft|T9 8"
+   ]
+  },
+  {
+   "anker": "unterkunft-belegung",
+   "gesten": [
+    "2026-12-01|unterkunft|T9 5"
+   ]
+  },
+  {
+   "anker": "unterkunft-uebersicht",
+   "gesten": [
+    "2026-11-27|unterkunft|T9 1"
+   ]
+  },
+  {
+   "anker": "unterkunft-vertrag",
+   "gesten": [
+    "2026-12-01|unterkunft|T9 4"
+   ]
+  },
+  {
+   "anker": "unterkunft-zahlung",
+   "gesten": [
+    "2026-12-08|unterkunft|T9 9"
+   ]
+  },
+  {
+   "anker": "unterkunft.entfernung",
+   "gesten": [
+    "2026-11-27|unterkunft|T9 2"
+   ]
+  },
+  {
+   "anker": "unterkunft.monatssperre",
+   "gesten": [
+    "2026-12-03|unterkunft|T8 6"
+   ]
+  },
+  {
+   "anker": "unterkunft.waechter",
+   "gesten": [
+    "2026-12-01|unterkunft|T9 6"
+   ]
+  },
+  {
+   "anker": "verwaltung-dokument-erneuern",
+   "gesten": [
+    "2026-12-04|verwaltung|T6 6"
+   ]
+  },
+  {
+   "anker": "verwaltung-dokumente",
+   "gesten": [
+    "2026-11-27|verwaltung|T6 1"
+   ]
+  },
+  {
+   "anker": "verwaltung-einladen",
+   "gesten": [
+    "2026-12-09|verwaltung"
+   ]
+  },
+  {
+   "anker": "verwaltung-pruefungsschein",
+   "gesten": [
+    "2026-11-27|verwaltung|T6 2"
+   ]
+  },
+  {
+   "anker": "wochenplan.import",
+   "gesten": [
+    "2026-11-28|einsatzleiter|T2 10"
+   ]
+  },
+  {
+   "anker": "wochenplan.refus-dokument",
+   "gesten": [
+    "2026-12-02|einsatzleiter|T6 5"
+   ]
+  },
+  {
+   "anker": "wochenplan.zusatz",
+   "gesten": [
+    "2026-11-27|einsatzleiter|T2 5"
+   ]
+  },
+  {
+   "anker": "zeiterfassung.tabelle",
+   "gesten": [
+    "2026-11-26|einsatzleiter|T1 5"
+   ]
+  }
+ ]
+}

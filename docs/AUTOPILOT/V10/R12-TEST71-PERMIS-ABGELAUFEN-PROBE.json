@@ -1,0 +1,39 @@
+{
+ "am": "2026-08-28T16:49:06.619Z",
+ "MA_GUELTIG": "P-R01-VOLLZEIT",
+ "FZ_LIBRE": "P-R12-PROTOKOLL",
+ "FS_BIS_VALIDE": "2029-12-31",
+ "FS_BIS_EXPIRE": "2026-08-27",
+ "fehler": null,
+ "fuehrerscheinAvant": {
+  "nr": "P-R12-FS-0001",
+  "klasse": "B",
+  "bis": "2029-12-31",
+  "statut": "GÜLTIG"
+ },
+ "fuehrerscheinApresExpiration": {
+  "nr": "P-R12-FS-0001",
+  "klasse": "B",
+  "bis": "2029-12-31",
+  "statut": "GÜLTIG"
+ },
+ "vehiculeAvant": {
+  "trouve": true,
+  "selectValeur": "",
+  "libre": true
+ },
+ "toastApresTentative": [
+  "P-R01-VOLLZEIT · Führerschein abgelaufen (2026-08-27) — Fahren ist nicht erlaubt — erst den neuen Führerschein eintragen."
+ ],
+ "ecrituresApresTentative": 0,
+ "vehiculeApresTentative": "",
+ "fuehrerscheinApresRestauration": {
+  "nr": "P-R12-FS-0001",
+  "klasse": "B",
+  "bis": "2026-08-27",
+  "statut": "FÜHRERSCHEIN ABGELAUFEN"
+ },
+ "solRestaure": false,
+ "ecrituresTotales": 2,
+ "verdict": "ROUGE — écart mesuré, voir le détail (ecrituresApresTentative=0, toastNommeHomme=true, toastPorteDate=true, vehiculeResteLibre=true, solRestaure=false)."
+}

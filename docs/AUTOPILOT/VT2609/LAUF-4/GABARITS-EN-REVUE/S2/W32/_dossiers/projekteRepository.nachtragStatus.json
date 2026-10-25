@@ -1,0 +1,267 @@
+{
+ "tor": "projekteRepository.nachtragStatus",
+ "herkunft": "src/diagnose/gate-sweep.json#projekteRepository.nachtragStatus (src/modules/projekte/repository.js:485)",
+ "gestenSansRecette": 8,
+ "eingabeKeysFrequence": {
+  "id": 8,
+  "status": 8,
+  "akteur": 8,
+  "notiz": 8,
+  "optionen": 7,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "projektmanager: projekte",
+  "master: verlauf",
+  "gf: glocke",
+  "statistiker: glocke",
+  "qm: projekte",
+  "gf: projekte"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|projektmanager|passage|projekteRepository.nachtragStatus#kontrolle",
+  "akteur": {
+   "profil": "projektmanager",
+   "konto": "p-rolle-projektmanager"
+  },
+  "eingabe": {
+   "id": "<id du Nachtrag N-001 de VT2609-B03>",
+   "status": "eingereicht",
+   "akteur": "Ruben Alt",
+   "notiz": "LAUF 4, essai : zur Freigabe an die GF",
+   "optionen": {
+    "istGf": false
+   },
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:nachtraege"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Ruben Alt : le statut d'un Nachtrag dans le circuit erfasst → pruefung → eingereicht → genehmigt/abgelehnt → abgerechnet, avec sa ligne dans le verlauf de l'avenant ; eingereicht sonne chez gf et statistiker (genehmigt/abgelehnt chez projektmanager, genehmigt aussi chez lnb) (projekteRepository.nachtragStatus), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|projektmanager|ohne-g0|projekteRepository.nachtragStatus#kontrolle",
+   "profil": "projektmanager",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "status",
+    "akteur",
+    "notiz",
+    "optionen"
+   ]
+  },
+  {
+   "id": "2026-11-26|projektmanager|passage|projekteRepository.nachtragStatus#kontrolle",
+   "profil": "projektmanager",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "status",
+    "akteur",
+    "notiz",
+    "optionen",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|qm|falscher-akteur|projekteRepository.nachtragStatus#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "status",
+    "akteur",
+    "notiz",
+    "optionen",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|veraltet|projekteRepository.nachtragStatus#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "status",
+    "akteur",
+    "notiz",
+    "optionen",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-26|projektmanager|ohne-r2|projekteRepository.nachtragStatus#kontrolle",
+   "profil": "projektmanager",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "status",
+    "akteur",
+    "notiz",
+    "optionen"
+   ]
+  },
+  {
+   "id": "2026-11-26|projektmanager|rueckweg|projekteRepository.nachtragErfassen#kontrolle",
+   "profil": "projektmanager",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "status",
+    "akteur",
+    "notiz"
+   ]
+  },
+  {
+   "id": "2026-11-28|projektmanager|recht-entzogen|projekteRepository.nachtragStatus#kontrolle",
+   "profil": "projektmanager",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "status",
+    "akteur",
+    "notiz",
+    "optionen",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|projektmanager|ohne-m2|projekteRepository.nachtragStatus#kontrolle",
+   "profil": "projektmanager",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "status",
+    "akteur",
+    "notiz",
+    "optionen",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-26|projektmanager|funktion|pm-nachtrag-circuit#v3",
+   "rezept": {
+    "familie": "be/projektmanager-1.mjs",
+    "anker": [
+     "pm-nachtrag-circuit"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-26",
+    "mitarbeiter": "M01",
+    "baustelle": "VT2609-B05 Darmstadt",
+    "anr": "A9001005",
+    "schicht": "13:00-19:00",
+    "text": "VT2609 · Nachträge › Faire avancer le circuit (Prüfung → Eingereicht)"
+   }
+  },
+  {
+   "id": "2026-11-26|projektmanager|funktion|pm-nachtrag-abrechnen#v3",
+   "rezept": {
+    "familie": "be/projektmanager-1.mjs",
+    "anker": [
+     "pm-nachtrag-abrechnen"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-26",
+    "mitarbeiter": "M01",
+    "baustelle": "VT2609-B05 Darmstadt",
+    "anr": "A9001005",
+    "schicht": "13:00-19:00",
+    "text": "VT2609 · Nachträge › Abrechnet (dernière étape, définitive)"
+   }
+  },
+  {
+   "id": "2026-11-29|gf|funktion|chefin-nachtrag#v3",
+   "rezept": {
+    "familie": "be/gf-2.mjs",
+    "anker": [
+     "chefin-nachtrag"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-29",
+    "mitarbeiter": "M07",
+    "baustelle": "VT2609-B06 Nürnberg",
+    "anr": "A9001006",
+    "schicht": "06:00-18:00",
+    "text": "VT2609 · Projekte › Nachtrag genehmigen / ablehnen"
+   }
+  },
+  {
+   "id": "2026-12-08|gf|nachtrag-genehmigen|B03#v3",
+   "rezept": {
+    "anker": [
+     "pm-nachtrag-decision",
+     "lnb-rechnung-abgleich"
+    ],
+    "schirm": "projekte",
+    "schritte": [
+     {
+      "geh": "projekte"
+     },
+     {
+      "klick": "projekte.nachtrag-status"
+     }
+    ]
+   },
+   "eingabe": {
+    "baustelle": "B03",
+    "status": "genehmigt"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "gf",
+   "funktion": "Projekte › Nachtrag genehmigen / ablehnen",
+   "input": "Écran Projekte ( projekte ) → onglet du chantier → Nachtrag « eingereicht » → boutons « genehmigt (Kunde) » / « abgelehnt (Kunde) » / « abgerechnet »…",
+   "anker": "chefin-nachtrag",
+   "szenario": "BE|gf|chefin-nachtrag"
+  },
+  {
+   "profil": "projektmanager",
+   "funktion": "Nachträge › Faire avancer le circuit (Prüfung → Eingereicht)",
+   "input": "Écran → boutons de transition, libellés AKTION_LABEL (ProjekteBereich.jsx:42) : « zur Prüfung geben », « einreichen ». Porte projekteRepository.nacht…",
+   "anker": "pm-nachtrag-circuit",
+   "szenario": "BE|projektmanager|pm-nachtrag-circuit"
+  },
+  {
+   "profil": "projektmanager",
+   "funktion": "Nachträge › La décision du client — ce que le Projektmanager voit sans pouvoir trancher",
+   "input": "La GF décide depuis SON écran (frage « Bist du sicher? », ProjekteBereich.jsx:360-376, avec le mot « endgültig » réservé au SEUL statut « abgerechnet…",
+   "anker": "pm-nachtrag-decision",
+   "szenario": "BE|projektmanager|pm-nachtrag-decision"
+  },
+  {
+   "profil": "projektmanager",
+   "funktion": "Nachträge › Abrechnet (dernière étape, définitive)",
+   "input": "Écran → bouton « abgerechnet », frage({titel:\"Bist du sicher?\", details:\"Dieser Schritt ist endgültig…\", gefahr:true}) (ProjekteBereich.jsx:365, 372)…",
+   "anker": "pm-nachtrag-abrechnen",
+   "szenario": "BE|projektmanager|pm-nachtrag-abrechnen"
+  }
+ ]
+}

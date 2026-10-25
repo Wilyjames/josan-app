@@ -1,0 +1,388 @@
+{
+  "joue_le": "2026-09-13T09:36:52.553Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-fg-b02-lesen",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-fahrgemeinschaft",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-07T09:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-fg-b02-lesen",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectee"
+        },
+        {
+          "ok": true,
+          "phrase": "ecran Fahrgemeinschaft atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "jour 2026-10-07 pose dans le selecteur de date"
+        },
+        {
+          "ok": true,
+          "phrase": "la section decidee porte 1 carte(s) Mannheim le 2026-10-07"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_unterkunft_fahrten_fahrgemeinschaft": {
+          "wo": "gruppe",
+          "imGruppe": 2,
+          "imMenu": 16
+        },
+        "baustellen_angeboten": [
+          "VT2609-B01 Frankfurt (3 👷)",
+          "VT2609-B02 Mannheim (3 👷)",
+          "VT2609-B03 Karlsruhe (2 👷)",
+          "VT2609-B04 Saarbrücken (2 👷)",
+          "VT2609-B05 Darmstadt (2 👷)",
+          "VT2609-B06 Nürnberg (2 👷)"
+        ],
+        "entschieden_anzahl": 5,
+        "entschieden": [
+          {
+            "i": 0,
+            "name": "🚗 VT2609-B01 Frankfurt",
+            "chips": [
+              {
+                "klasse": "wchip green",
+                "text": "BESTÄTIGT"
+              },
+              {
+                "klasse": "wchip slate",
+                "text": "🕓 07:42"
+              },
+              {
+                "klasse": "wchip slate",
+                "text": "3 👥"
+              }
+            ],
+            "fakten": [
+              "👤 Fahrer: M03 Camille Perrin · 🚐 F-VT 2601",
+              "📍 Treffpunkt: Sammelplatz VT2609 Frankfurt",
+              "👷 M04 Oliver Grant",
+              "👷 M05 Lukas Brandt"
+            ],
+            "knoepfe": [
+              {
+                "klasse": "btn-ghost sm",
+                "text": "↩ Bestätigung zurücknehmen",
+                "aus": false
+              },
+              {
+                "klasse": "btn-ghost sm",
+                "text": "🔁 Fahrer wechseln",
+                "aus": false
+              },
+              {
+                "klasse": "btn-ghost sm",
+                "text": "✓ durchgeführt",
+                "aus": false
+              },
+              {
+                "klasse": "btn-ghost sm",
+                "text": "✏ ändern",
+                "aus": false
+              },
+              {
+                "klasse": "btn-ghost sm",
+                "text": "⚠ Problem melden",
+                "aus": false
+              },
+              {
+                "klasse": "btn-ghost sm",
+                "text": "⏹ beenden",
+                "aus": false
+              }
+            ],
+            "texte": "🚗 VT2609-B01 Frankfurt BESTÄTIGT 🕓 07:42 3 👥 👤 Fahrer: M03 Camille Perrin · 🚐 F-VT 2601 📍 Treffpunkt: Sammelplatz VT2609 Frankfurt 👷 M04 Oliver Grant 👷 M05 Lukas Brandt ERSPARNIS GESCHÄTZT 0 km · 0 L 0,00 € ↩ Bestätigung zurücknehmen 🔁 Fahrer wechseln ✓ durchgeführt ✏ ändern ⚠ Problem melden ⏹ beenden"
+          },
+          {
+            "i": 1,
+            "name": "🚗 VT2609-B02 Mannheim",
+            "chips": [
+              {
+                "klasse": "wchip green",
+                "text": "BESTÄTIGT"
+              },
+              {
+                "klasse": "wchip slate",
+                "text": "🕓 07:41"
+              },
+              {
+                "klasse": "wchip slate",
+                "text": "2 👥"
+              }
+            ],
+            "fakten": [
+              "👤 Fahrer: M09 Mehmet Yıldız · 🚐 MA-VT 2602",
+              "📍 Treffpunkt: Sammelplatz VT2609 Mannheim",
+              "👷 M10 Tobias Reim"
+            ],
+            "knoepfe": [
+              {
+                "klasse": "btn-ghost sm",
+                "text": "↩ Bestätigung zurücknehmen",
+                "aus": false
+              },
+              {
+                "klasse": "btn-ghost sm",
+                "text": "🔁 Fahrer wechseln",
+                "aus": false
+              },
+              {
+                "klasse": "btn-ghost sm",
+                "text": "✓ durchgeführt",
+                "aus": false
+              },
+              {
+                "klasse": "btn-ghost sm",
+                "text": "✏ ändern",
+                "aus": false
+              },
+              {
+                "klasse": "btn-ghost sm",
+                "text": "⚠ Problem melden",
+                "aus": false
+              },
+              {
+                "klasse": "btn-ghost sm",
+                "text": "⏹ beenden",
+                "aus": false
+              }
+            ],
+            "texte": "🚗 VT2609-B02 Mannheim BESTÄTIGT 🕓 07:41 2 👥 👤 Fahrer: M09 Mehmet Yıldız · 🚐 MA-VT 2602 📍 Treffpunkt: Sammelplatz VT2609 Mannheim 👷 M10 Tobias Reim ERSPARNIS GESCHÄTZT −6,6 km · 0,4 L 0,72 € ↩ Bestätigung zurücknehmen 🔁 Fahrer wechseln ✓ durchgeführt ✏ ändern ⚠ Problem melden ⏹ beenden"
+          },
+          {
+            "i": 2,
+            "name": "🚗 VT2609-B03 Karlsruhe",
+            "chips": [
+              {
+                "klasse": "wchip green",
+                "text": "BESTÄTIGT"
+              },
+              {
+                "klasse": "wchip slate",
+                "text": "🕓 07:42"
+              },
+              {
+                "klasse": "wchip slate",
+                "text": "2 👥"
+              }
+            ],
+            "fakten": [
+              "👤 Fahrer: M11 Sarah Collins · 🚐 KA-VT 2603",
+              "📍 Treffpunkt: Sammelplatz VT2609 Karlsruhe",
+              "👷 M08 Léa Martin"
+            ],
+            "knoepfe": [
+              {
+                "klasse": "btn-ghost sm",
+                "text": "↩ Bestätigung zurücknehmen",
+                "aus": false
+              },
+              {
+                "klasse": "btn-ghost sm",
+                "text": "🔁 Fahrer wechseln",
+                "aus": false
+              },
+              {
+                "klasse": "btn-ghost sm",
+                "text": "✓ durchgeführt",
+                "aus": false
+              },
+              {
+                "klasse": "btn-ghost sm",
+                "text": "✏ ändern",
+                "aus": false
+              },
+              {
+                "klasse": "btn-ghost sm",
+                "text": "⚠ Problem melden",
+                "aus": false
+              },
+              {
+                "klasse": "btn-ghost sm",
+                "text": "⏹ beenden",
+                "aus": false
+              }
+            ],
+            "texte": "🚗 VT2609-B03 Karlsruhe BESTÄTIGT 🕓 07:42 2 👥 👤 Fahrer: M11 Sarah Collins · 🚐 KA-VT 2603 📍 Treffpunkt: Sammelplatz VT2609 Karlsruhe 👷 M08 Léa Martin ERSPARNIS GESCHÄTZT −5,4 km · 0,4 L 0,72 € ↩ Bestätigung zurücknehmen 🔁 Fahrer wechseln ✓ durchgeführt ✏ ändern ⚠ Problem melden ⏹ beenden"
+          },
+          {
+            "i": 3,
+            "name": "🚗 VT2609-B05 Darmstadt",
+            "chips": [
+              {
+                "klasse": "wchip green",
+                "text": "BESTÄTIGT"
+              },
+              {
+                "klasse": "wchip slate",
+                "text": "🕓 07:42"
+              },
+              {
+                "klasse": "wchip slate",
+                "text": "2 👥"
+              }
+            ],
+            "fakten": [
+              "👤 Fahrer: M01 Jonas Weber · 🚐 DA-VT 2605",
+              "📍 Treffpunkt: Sammelplatz VT2609 Darmstadt",
+              "👷 M02 Emre Kaya"
+            ],
+            "knoepfe": [
+              {
+                "klasse": "btn-ghost sm",
+                "text": "↩ Bestätigung zurücknehmen",
+                "aus": false
+              },
+              {
+                "klasse": "btn-ghost sm",
+                "text": "🔁 Fahrer wechseln",
+                "aus": false
+              },
+              {
+                "klasse": "btn-ghost sm",
+                "text": "✓ durchgeführt",
+                "aus": false
+              },
+              {
+                "klasse": "btn-ghost sm",
+                "text": "✏ ändern",
+                "aus": false
+              },
+              {
+                "klasse": "btn-ghost sm",
+                "text": "⚠ Problem melden",
+                "aus": false
+              },
+              {
+                "klasse": "btn-ghost sm",
+                "text": "⏹ beenden",
+                "aus": false
+              }
+            ],
+            "texte": "🚗 VT2609-B05 Darmstadt BESTÄTIGT 🕓 07:42 2 👥 👤 Fahrer: M01 Jonas Weber · 🚐 DA-VT 2605 📍 Treffpunkt: Sammelplatz VT2609 Darmstadt 👷 M02 Emre Kaya ERSPARNIS GESCHÄTZT 0 km · 0 L 0,00 € ↩ Bestätigung zurücknehmen 🔁 Fahrer wechseln ✓ durchgeführt ✏ ändern ⚠ Problem melden ⏹ beenden"
+          },
+          {
+            "i": 4,
+            "name": "🚗 VT2609-B06 Nürnberg",
+            "chips": [
+              {
+                "klasse": "wchip red",
+                "text": "PROBLEM"
+              },
+              {
+                "klasse": "wchip slate",
+                "text": "🕓 07:44"
+              },
+              {
+                "klasse": "wchip slate",
+                "text": "2 👥"
+              }
+            ],
+            "fakten": [
+              "👤 Fahrer: M14 Stefan Huber · 🚐 N-VT 2606",
+              "📍 Treffpunkt: Sammelplatz VT2609 Nürnberg",
+              "👷 M07 Kamil Nowak"
+            ],
+            "knoepfe": [
+              {
+                "klasse": "btn-ghost sm",
+                "text": "⏹ beenden",
+                "aus": false
+              }
+            ],
+            "texte": "🚗 VT2609-B06 Nürnberg PROBLEM 🕓 07:44 2 👥 👤 Fahrer: M14 Stefan Huber · 🚐 N-VT 2606 📍 Treffpunkt: Sammelplatz VT2609 Nürnberg 👷 M07 Kamil Nowak ERSPARNIS GESCHÄTZT −2 km · 0,2 L 0,36 € ⏹ beenden"
+          }
+        ],
+        "vorschlaege_anzahl": 1,
+        "vorschlaege": [
+          {
+            "i": 0,
+            "name": "🚗 VT2609-B06 Nürnberg",
+            "texte": "🚗 VT2609-B06 Nürnberg SEHR GUT GEEIGNET 🕓 08:00 🚪 07:44 2 👥 👤 Fahrer: M14 Stefan Huber 🚐 N-VT 2606 🪑 8 Plätze 🏠 Start: VT2609-U04 Nürnberg 👷 M07 Kamil Nowak (+0 km) 🏠 FAHRSTRECKE ab Fahrer-Startpunkt · Umweg +0 km 2 km ERSPARNIS GESCHÄTZT −2 km · 0,2 L 0,36 € ＋ gleiche Unterkunft ＋ gleiche Anfangszeit ＋ kleiner Umweg (0 km) — gleiche Richtung ＋ Dienstfahrzeug schon verfügbar − Kapazität kaum genutzt ✓ Bestätigen (2 👥) ✗ Ablehnen (mit Grund)"
+          }
+        ],
+        "b02_karten": [
+          {
+            "i": 1,
+            "name": "🚗 VT2609-B02 Mannheim",
+            "chips": [
+              {
+                "klasse": "wchip green",
+                "text": "BESTÄTIGT"
+              },
+              {
+                "klasse": "wchip slate",
+                "text": "🕓 07:41"
+              },
+              {
+                "klasse": "wchip slate",
+                "text": "2 👥"
+              }
+            ],
+            "fakten": [
+              "👤 Fahrer: M09 Mehmet Yıldız · 🚐 MA-VT 2602",
+              "📍 Treffpunkt: Sammelplatz VT2609 Mannheim",
+              "👷 M10 Tobias Reim"
+            ],
+            "knoepfe": [
+              {
+                "klasse": "btn-ghost sm",
+                "text": "↩ Bestätigung zurücknehmen",
+                "aus": false
+              },
+              {
+                "klasse": "btn-ghost sm",
+                "text": "🔁 Fahrer wechseln",
+                "aus": false
+              },
+              {
+                "klasse": "btn-ghost sm",
+                "text": "✓ durchgeführt",
+                "aus": false
+              },
+              {
+                "klasse": "btn-ghost sm",
+                "text": "✏ ändern",
+                "aus": false
+              },
+              {
+                "klasse": "btn-ghost sm",
+                "text": "⚠ Problem melden",
+                "aus": false
+              },
+              {
+                "klasse": "btn-ghost sm",
+                "text": "⏹ beenden",
+                "aus": false
+              }
+            ],
+            "texte": "🚗 VT2609-B02 Mannheim BESTÄTIGT 🕓 07:41 2 👥 👤 Fahrer: M09 Mehmet Yıldız · 🚐 MA-VT 2602 📍 Treffpunkt: Sammelplatz VT2609 Mannheim 👷 M10 Tobias Reim ERSPARNIS GESCHÄTZT −6,6 km · 0,4 L 0,72 € ↩ Bestätigung zurücknehmen 🔁 Fahrer wechseln ✓ durchgeführt ✏ ändern ⚠ Problem melden ⏹ beenden"
+          }
+        ],
+        "b02_karte_1_statut": "BESTÄTIGT | 🕓 07:41 | 2 👥",
+        "b02_karte_1_koepfe": "2 👥",
+        "b02_karte_1_knoepfe": [
+          "↩ Bestätigung zurücknehmen",
+          "🔁 Fahrer wechseln",
+          "✓ durchgeführt",
+          "✏ ändern",
+          "⚠ Problem melden",
+          "⏹ beenden"
+        ],
+        "b02_karte_1_fakten": [
+          "👤 Fahrer: M09 Mehmet Yıldız · 🚐 MA-VT 2602",
+          "📍 Treffpunkt: Sammelplatz VT2609 Mannheim",
+          "👷 M10 Tobias Reim"
+        ]
+      },
+      "console_erreurs": []
+    }
+  ]
+}

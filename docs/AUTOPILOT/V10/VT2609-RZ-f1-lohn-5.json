@@ -1,0 +1,184 @@
+{
+  "joue_le": "2026-09-11T15:53:08.119Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-lohn-f1",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-lohn",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-07T18:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-lohn-f1",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-07|lohn|5 · Lohn octobre (partiel), 30 Nachweise, DATEV ; Nachweis-Fuellgrad >= 85 : BLOCKED — l'écran du Lohn d'octobre ne rend pas : la retenue Kraftstoff de 110,00 € (somme lue dans l'onglet Abzüge : 0,00 €) ; l'export DATEV (non déclenché) ; le « Nachweis-Füllgrad » : le mot n'existe dans AUCUN composant de src/ (cherché) ni sur cet écran — l'application ne porte pas cette notion"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_verwaltung_lohn_automatisch_": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 20
+        },
+        "geste:2026-10-07|lohn|5": {
+          "statut": "BLOCKED",
+          "lu": {
+            "navi": {
+              "ok": true,
+              "aktiv": "Lohn (automatisch)",
+              "gewollt": "Lohn (automatisch)"
+            },
+            "monat": {
+              "trouve": true,
+              "mois": "Oktober 2026",
+              "zeilen": 15,
+              "visites": [
+                "Oktober 2026"
+              ],
+              "bloque": false,
+              "budget_depasse": false,
+              "fehler": null,
+              "dauer_ms": 3
+            },
+            "monat_zeilen": 15,
+            "reiter": [
+              "Lohn-Monat",
+              "Mitarbeiter-Verlauf",
+              "Nachweis",
+              "Büro",
+              "Abzüge",
+              "Klärung",
+              "Konditionen"
+            ],
+            "abzuege_anfang": "Lohn-Monat Mitarbeiter-Verlauf Nachweis Büro Abzüge Klärung Konditionen 💸 VORSCHÜSSE — ÜBERSICHT & ABZUG AM 15. (5) Jeder gewährte Vorschuss steht hier mit Name, Datum und Betrag. Er wird beim GEHALT AM 15. abgezogen: bis zum 15. gewährt → 15. dieses Monats; danach → 15. des Folgemonats. Der Klick „am 15. abgezogen“ schließt den Vorgang, hält ihn im Verlauf fest und informiert den Mitarbeiter. MITARBEITER BETRAG BEANTRAGT AM GENEHMIGT AM ABZUG FÄLLIG (15.) GRUND ENTSCHIEDEN VON STATUS M12 Ioana Dumitru 150,00 € 28.09.2026 06:00 28.09.2026 06:00 2026-10-15 — chefin ✂ ABGEZOGEN · 2026-10 Lohnbuchhaltung ↩ 150,00 € · 2026-10 M07 Kamil Nowak 250,00 € 25.09.2026 06:00 25.09.2026 06:00 2026-10-15 — chefin ✂ ABGEZOGEN · 2026-10 Lohnbuchhaltung ↩ 250,00 € · 2026-10 M04 Oliver Grant 200,00 € 25.09.2026 06:00 25.09.2026 06:00 2026-10-15 — chefin ✂ ABGEZOGEN · 2026-10 Lohnbuchhaltung ↩ 200,00 € · 2026-10 M14 Stefan Huber 400,00 € 24.09.2026 06:00 24.09.2026 06:00 2026-10-15 — chefin ✂ ABGEZOGEN · 2026-10 Lohnbuchhaltung ↩ 400,00 € · 2026-10 M01 Jonas Weber 300,00 € 24.09.2026 06:00 24.09.2026 06:00 2026-10-15 — chefin ✂ ABGEZOGEN · 2026-10 Lohnbuchhaltung ↩ 300,00 € · 2026-10 💶 KRAFTSTOFF-A",
+            "abzug_sektionen": [
+              "VORSCHÜSSE — ÜBERSICHT & ABZUG AM 15. (5)",
+              "KRAFTSTOFF-ABZÜGE (5)"
+            ],
+            "vorschuss_summe": 1300,
+            "kraftstoff_summe": 0,
+            "abzug_zeilen": [
+              "M12 Ioana Dumitru 150,00 € 28.09.2026 06:00 28.09.2026 06:00 2026-10-15 — chefin ✂ ABGEZOGEN · 2026-10 Lohnbuchhaltung ↩ 150,00 € · 2026-10",
+              "M07 Kamil Nowak 250,00 € 25.09.2026 06:00 25.09.2026 06:00 2026-10-15 — chefin ✂ ABGEZOGEN · 2026-10 Lohnbuchhaltung ↩ 250,00 € · 2026-10",
+              "M04 Oliver Grant 200,00 € 25.09.2026 06:00 25.09.2026 06:00 2026-10-15 — chefin ✂ ABGEZOGEN · 2026-10 Lohnbuchhaltung ↩ 200,00 € · 2026-10",
+              "M14 Stefan Huber 400,00 € 24.09.2026 06:00 24.09.2026 06:00 2026-10-15 — chefin ✂ ABGEZOGEN · 2026-10 Lohnbuchhaltung ↩ 400,00 € · 2026-10",
+              "M01 Jonas Weber 300,00 € 24.09.2026 06:00 24.09.2026 06:00 2026-10-15 — chefin ✂ ABGEZOGEN · 2026-10 Lohnbuchhaltung ↩ 300,00 € · 2026-10"
+            ],
+            "summe_abzuege": [
+              ". 51684,38",
+              "7274,24",
+              ". 787,20",
+              "14 2173,28",
+              " 976,80",
+              " 3937,28",
+              "300,00",
+              " 3637,28",
+              ". 374,40",
+              "40 2718,00",
+              " 930,60",
+              " 4023,00",
+              " 4023,00",
+              ". 729,60",
+              "31 2027,58",
+              " 976,50",
+              " 3733,68",
+              " 3733,68",
+              ". 1238,40",
+              "10 1447,60",
+              " 848,10",
+              " 3534,10",
+              "200,00",
+              " 3334,10",
+              ". 748,80",
+              "10 1845,60",
+              " 947,10",
+              " 3541,50",
+              " 3541,50",
+              ". 355,20",
+              "00 0,00",
+              " 355,20",
+              " 355,20",
+              ". 825,60",
+              "00 2278,20",
+              " 1039,50",
+              " 4143,30",
+              "250,00",
+              " 3893,30",
+              ". 729,60",
+              "10 2180,40",
+              " 917,40",
+              " 3827,40",
+              " 3827,40",
+              ". 710,40",
+              "05 1960,20",
+              " 872,30",
+              " 3542,90",
+              " 3542,90",
+              ". 806,40",
+              "22 2168,28",
+              " 983,40",
+              " 3958,08",
+              " 3958,08",
+              ". 422,40",
+              "46 2618,60",
+              " 1062,60",
+              " 4103,60",
+              " 4103,60",
+              ". 345,60"
+            ],
+            "a110": false,
+            "a1300": true,
+            "korpus_anfang": "Lohn-Monat Mitarbeiter-Verlauf Nachweis Büro Abzüge Klärung Konditionen 🔎 PRÜFASSISTENT · 2026-10 ⚠ 12 schwere Punkte offen Nur die Auffälligkeiten — was stimmt, steht hier nicht. Nichts wird automatisch geändert: jede Zeile nennt den Mitarbeiter und was zu prüfen ist. 51684,38 € Brutto gesamt 592.98 h Stunden 0 Null-Euro-Schicht +7274,24 € gegenüber Vormonat (16.38 %) 👤 M02 Emre Kaya 1 Punkt(e) Wie kommt der Betrag zustande? prüfen 1 Schicht(en) mit Stunden, aber ohne Durchführungs-Nachweis › 👤 M03 Camille Perrin 1 Punkt(e) Wie kommt der Betrag zustande? prüfen 2 Schicht(en) mit Stunden, aber ohne Durchführungs-Nachweis › 👤 M04 Oliver Grant 1 Punkt(e) Wie kommt der Betrag zustande? prüfen 2 Schicht(en) mit Stunden, aber ohne Durchführungs-Nachweis › 👤 M05 Lukas Brandt 1 Punkt(e) Wie kommt der Betrag zustande? prüfen 3 Schicht(en) mit Stunden, aber ohne Durchführungs-Nachweis › 👤 M",
+            "nachweis_namen": 15,
+            "nachweise": [
+              "Oktober 2026 · M01 Jonas Weber · rendu · 40 lignes",
+              "Oktober 2026 · M02 Emre Kaya · rendu · 39 lignes",
+              "Oktober 2026 · M03 Camille Perrin · rendu · 40 lignes",
+              "Oktober 2026 · M04 Oliver Grant · rendu · 39 lignes",
+              "Oktober 2026 · M05 Lukas Brandt · rendu · 40 lignes",
+              "Oktober 2026 · M06 Andrei Popescu · rendu · 31 lignes",
+              "Oktober 2026 · M07 Kamil Nowak · rendu · 40 lignes",
+              "Oktober 2026 · M08 Léa Martin · rendu · 40 lignes",
+              "Oktober 2026 · M09 Mehmet Yıldız · rendu · 39 lignes",
+              "Oktober 2026 · M10 Tobias Reim · rendu · 41 lignes",
+              "Oktober 2026 · M11 Sarah Collins · rendu · 37 lignes",
+              "Oktober 2026 · M12 Ioana Dumitru · rendu · 38 lignes",
+              "Oktober 2026 · M13 Piotr Zieliński · rendu · 39 lignes",
+              "Oktober 2026 · M14 Stefan Huber · rendu · 38 lignes",
+              "Oktober 2026 · M15 Burak Şahin · rendu · 35 lignes",
+              "September 2026 · M01 Jonas Weber · rendu · 38 lignes",
+              "September 2026 · M02 Emre Kaya · rendu · 37 lignes",
+              "September 2026 · M03 Camille Perrin · rendu · 36 lignes",
+              "September 2026 · M04 Oliver Grant · rendu · 35 lignes",
+              "September 2026 · M05 Lukas Brandt · rendu · 38 lignes",
+              "September 2026 · M06 Andrei Popescu · rendu · 35 lignes",
+              "September 2026 · M07 Kamil Nowak · rendu · 38 lignes",
+              "September 2026 · M08 Léa Martin · rendu · 38 lignes",
+              "September 2026 · M09 Mehmet Yıldız · rendu · 37 lignes",
+              "September 2026 · M10 Tobias Reim · rendu · 38 lignes",
+              "September 2026 · M11 Sarah Collins · rendu · 35 lignes",
+              "September 2026 · M12 Ioana Dumitru · rendu · 36 lignes",
+              "September 2026 · M13 Piotr Zieliński · rendu · 35 lignes",
+              "September 2026 · M14 Stefan Huber · rendu · 39 lignes",
+              "September 2026 · M15 Burak Şahin · rendu · 34 lignes"
+            ],
+            "nachweise_gerendert": 30,
+            "nachweise_erwartet": 30,
+            "fuellgrad_im_schirm": false
+          },
+          "grund": "l'écran du Lohn d'octobre ne rend pas : la retenue Kraftstoff de 110,00 € (somme lue dans l'onglet Abzüge : 0,00 €) ; l'export DATEV (non déclenché) ; le « Nachweis-Füllgrad » : le mot n'existe dans AUCUN composant de src/ (cherché) ni sur cet écran — l'application ne porte pas cette notion"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

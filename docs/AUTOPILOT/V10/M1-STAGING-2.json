@@ -1,0 +1,311 @@
+{
+  "joue_le": "2026-10-01T10:00:29.983Z",
+  "rapport": "M1-STAGING-2.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre m1-sakra-mappe",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "m1-sakra-mappe",
+      "origine": "M1 (Wortlaut 260, 263 ④⑤⑥) — la Sakra ouvre et signe depuis sa Mappe ; mesuree en vue empruntee, sans ecriture",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil arrive connecte (barre laterale)"
+        },
+        {
+          "ok": true,
+          "phrase": "le role Administrator est actif (la Mitarbeiter-Ansicht est a lui)"
+        },
+        {
+          "ok": true,
+          "phrase": "la « Mitarbeiter-Ansicht » propose des personnes (16)"
+        },
+        {
+          "ok": true,
+          "phrase": "① la Sakra-Mappe se rend en vue empruntee (mesuree sur 8 personne(s) ; essais : [[\"BVBE-Probe Verwaltung\",true],[\"MJM01 Jonas Weber\",true],[\"MEM02 Emre Kaya\",true],[\"MCM03 Camille Perrin\",true],[\"MOM04 Oliver Grant\",true],[\"MLM05 Lukas Brandt\",true],[\"MAM06 Andrei Popescu\",true],[\"MKM07 Kamil Nowak\",true]])"
+        },
+        {
+          "ok": true,
+          "phrase": "① une personne SANS Schicht aujourd hui ne se voit proposer aucun document du jour, et la Mappe le dit par « frei » au lieu d une liste vide (lu : [[\"BVBE-Probe Verwaltung\",0]])"
+        },
+        {
+          "ok": true,
+          "phrase": "① la file des documents du jour rend un etat NOMME, jamais un « keine » par defaut : undefined n est pas [] (etats lus : [\"aucune_section\",\"lu_et_vide\"])"
+        },
+        {
+          "ok": false,
+          "phrase": "SANS MESURE — aucune des personnes essayees ne porte de document AUJOURD HUI dans sa Mappe : les gestes ② (la Mappe se retire), ③ (le LNW a 375 px) et ④ (le nom du signataire) n ont pas d objet a l ecran. Ce n est pas un vert. (essais : [[\"BVBE-Probe Verwaltung\",\"aucune_section\",0],[\"MJM01 Jonas Weber\",\"lu_et_vide\",0],[\"MEM02 Emre Kaya\",\"lu_et_vide\",0],[\"MCM03 Camille Perrin\",\"lu_et_vide\",0],[\"MOM04 Oliver Grant\",\"lu_et_vide\",0],[\"MLM05 Lukas Brandt\",\"lu_et_vide\",0],[\"MAM06 Andrei Popescu\",\"lu_et_vide\",0],[\"MKM07 Kamil Nowak\",\"lu_et_vide\",0]])"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "CH87GOqt",
+          "seite": "CH87GOqt",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "m1_ma_liste": {
+          "ok": true,
+          "titre": "Mitarbeiter-Ansicht›",
+          "nb": 16,
+          "premiers": [
+            "BVBE-Probe Verwaltung",
+            "MJM01 Jonas Weber",
+            "MEM02 Emre Kaya",
+            "MCM03 Camille Perrin",
+            "MOM04 Oliver Grant"
+          ]
+        },
+        "m1_essais": [
+          {
+            "nom": "BVBE-Probe Verwaltung",
+            "mappe_la": true,
+            "schichten": 0,
+            "frei": true,
+            "etat": "aucune_section",
+            "docs": 0,
+            "muettes": []
+          },
+          {
+            "nom": "MJM01 Jonas Weber",
+            "mappe_la": true,
+            "schichten": 1,
+            "frei": false,
+            "etat": "lu_et_vide",
+            "docs": 0,
+            "muettes": [
+              "kontakte-stumm",
+              "hinweise-stumm",
+              "eigentum-stumm",
+              "einweisung-stumm",
+              "checkliste-stumm",
+              "material-erwartet-stumm"
+            ]
+          },
+          {
+            "nom": "MEM02 Emre Kaya",
+            "mappe_la": true,
+            "schichten": 1,
+            "frei": false,
+            "etat": "lu_et_vide",
+            "docs": 0,
+            "muettes": [
+              "kontakte-stumm",
+              "hinweise-stumm",
+              "eigentum-stumm",
+              "einweisung-stumm",
+              "checkliste-stumm",
+              "material-erwartet-stumm"
+            ]
+          },
+          {
+            "nom": "MCM03 Camille Perrin",
+            "mappe_la": true,
+            "schichten": 1,
+            "frei": false,
+            "etat": "lu_et_vide",
+            "docs": 0,
+            "muettes": [
+              "kontakte-stumm",
+              "hinweise-stumm",
+              "eigentum-stumm",
+              "einweisung-stumm",
+              "checkliste-stumm",
+              "material-erwartet-stumm"
+            ]
+          },
+          {
+            "nom": "MOM04 Oliver Grant",
+            "mappe_la": true,
+            "schichten": 1,
+            "frei": false,
+            "etat": "lu_et_vide",
+            "docs": 0,
+            "muettes": [
+              "kontakte-stumm",
+              "hinweise-stumm",
+              "eigentum-stumm",
+              "einweisung-stumm",
+              "checkliste-stumm",
+              "material-erwartet-stumm"
+            ]
+          },
+          {
+            "nom": "MLM05 Lukas Brandt",
+            "mappe_la": true,
+            "schichten": 1,
+            "frei": false,
+            "etat": "lu_et_vide",
+            "docs": 0,
+            "muettes": [
+              "kontakte-stumm",
+              "hinweise-stumm",
+              "eigentum-stumm",
+              "einweisung-stumm",
+              "checkliste-stumm",
+              "material-erwartet-stumm"
+            ]
+          },
+          {
+            "nom": "MAM06 Andrei Popescu",
+            "mappe_la": true,
+            "schichten": 1,
+            "frei": false,
+            "etat": "lu_et_vide",
+            "docs": 0,
+            "muettes": [
+              "kontakte-stumm",
+              "hinweise-stumm",
+              "eigentum-stumm",
+              "einweisung-stumm",
+              "checkliste-stumm",
+              "material-erwartet-stumm"
+            ]
+          },
+          {
+            "nom": "MKM07 Kamil Nowak",
+            "mappe_la": true,
+            "schichten": 1,
+            "frei": false,
+            "etat": "lu_et_vide",
+            "docs": 0,
+            "muettes": [
+              "kontakte-stumm",
+              "hinweise-stumm",
+              "eigentum-stumm",
+              "einweisung-stumm",
+              "checkliste-stumm",
+              "material-erwartet-stumm"
+            ]
+          }
+        ],
+        "m1_etats_file": {
+          "etats": [
+            "aucune_section",
+            "lu_et_vide"
+          ],
+          "detail": [
+            [
+              "BVBE-Probe Verwaltung",
+              "aucune_section",
+              0,
+              true
+            ],
+            [
+              "MJM01 Jonas Weber",
+              "lu_et_vide",
+              0,
+              false
+            ],
+            [
+              "MEM02 Emre Kaya",
+              "lu_et_vide",
+              0,
+              false
+            ],
+            [
+              "MCM03 Camille Perrin",
+              "lu_et_vide",
+              0,
+              false
+            ],
+            [
+              "MOM04 Oliver Grant",
+              "lu_et_vide",
+              0,
+              false
+            ],
+            [
+              "MLM05 Lukas Brandt",
+              "lu_et_vide",
+              0,
+              false
+            ],
+            [
+              "MAM06 Andrei Popescu",
+              "lu_et_vide",
+              0,
+              false
+            ],
+            [
+              "MKM07 Kamil Nowak",
+              "lu_et_vide",
+              0,
+              false
+            ]
+          ]
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 3.2,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "maOhneAkte": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "Wieder online · 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. · 1 wartet auf dein OK (die Sitzung war abgelaufen, als du sie eingeg"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-10-01T10:37:03.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false,
+    "ladewache": null
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

@@ -1,0 +1,128 @@
+{
+ "tor": "anschlaegeRepository.loeschen",
+ "herkunft": "src/diagnose/gate-sweep.json#anschlaegeRepository.loeschen (src/modules/anschlaege/repository.js:252)",
+ "gestenSansRecette": 7,
+ "eingabeKeysFrequence": {
+  "id": 7,
+  "grund": 7,
+  "von": 7,
+  "vonRolle": 7,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "projektmanager: msgs",
+  "master: verlauf",
+  "projektmanager: glocke",
+  "statistiker: msgs",
+  "gf: msgs"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|projektmanager|passage|anschlaegeRepository.loeschen#kontrolle",
+  "akteur": {
+   "profil": "projektmanager",
+   "konto": "p-rolle-projektmanager"
+  },
+  "eingabe": {
+   "id": "<id de l'Aushang rendu par erstellen>",
+   "grund": "LAUF 4, essai : Aushang abgelaufen",
+   "von": "Ruben Alt",
+   "vonRolle": "projektmanager"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Ruben Alt : le retrait d'un Aushang du Brett ; ses signatures restent, sa pièce jointe passe au statut archiviert (anschlaegeRepository.loeschen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|projektmanager|recht-entzogen|anschlaegeRepository.loeschen#kontrolle",
+   "profil": "projektmanager",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "von",
+    "vonRolle"
+   ]
+  },
+  {
+   "id": "2026-11-26|projektmanager|ohne-grund|anschlaegeRepository.loeschen#kontrolle",
+   "profil": "projektmanager",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "von",
+    "vonRolle"
+   ]
+  },
+  {
+   "id": "2026-11-26|projektmanager|passage|anschlaegeRepository.loeschen#kontrolle",
+   "profil": "projektmanager",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "von",
+    "vonRolle"
+   ]
+  },
+  {
+   "id": "2026-11-26|statistiker|falscher-akteur|anschlaegeRepository.loeschen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "von",
+    "vonRolle"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|veraltet|anschlaegeRepository.loeschen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "von",
+    "vonRolle",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-26|projektmanager|ohne-r2|anschlaegeRepository.erstellen#kontrolle",
+   "profil": "projektmanager",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "von",
+    "vonRolle"
+   ]
+  },
+  {
+   "id": "2026-12-04|projektmanager|ohne-m2|anschlaegeRepository.loeschen#kontrolle",
+   "profil": "projektmanager",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "von",
+    "vonRolle"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

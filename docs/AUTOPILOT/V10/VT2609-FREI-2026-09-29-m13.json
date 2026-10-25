@@ -1,0 +1,113 @@
+{
+  "joue_le": "2026-09-11T01:19:37.907Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-m13",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-29T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-29|mitarbeiter|12 · M12 : Sicherheitsunterweisung (UP) du 29.09. : BLOCKED — l'écran Anträge du Mitarbeiter n'ouvre aucune porte de type Sicherheitsunterweisung (9 boutons fixes : Kraftstoff/LN/Urlaub/Krankmeldung/Gespräch/Sonstiger Antrag/Tausch/Vorschuss/Check-in) — la Schulung se pose côté Verwaltung (REZEPTE.md §7.9)"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-29|mitarbeiter|18#unterkunft · Unterkunft Problem (VT2609 geste libre) : FAIL — aucun toast de confirmation lu après l'envoi"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-29|mitarbeiter|18#baustelle · Baustellenproblem (VT2609 geste libre) : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-29|mitarbeiter|18#notfall · Notfall 112 teste, Standort senden, GPS indisponible : PASS"
+        }
+      ],
+      "mesures": {
+        "geste:2026-09-29|mitarbeiter|12": {
+          "statut": "BLOCKED",
+          "lu": {
+            "boutons": [
+              "⛽ Paliwo",
+              "⭐ Karty pracy",
+              "🏖 Urlop",
+              "🤒 Zwolnienie lekarskie",
+              "💬 Rozmowa",
+              "📝 Inny wniosek",
+              "🔄 Zamiana zmiany Oddzielna sekcja",
+              "💶 Zaliczka Oddzielna sekcja",
+              "📍 Zgłoszenie obecności Jestem na miejscu"
+            ]
+          },
+          "grund": "l'écran Anträge du Mitarbeiter n'ouvre aucune porte de type Sicherheitsunterweisung (9 boutons fixes : Kraftstoff/LN/Urlaub/Krankmeldung/Gespräch/Sonstiger Antrag/Tausch/Vorschuss/Check-in) — la Schulung se pose côté Verwaltung (REZEPTE.md §7.9)"
+        },
+        "geste:2026-09-29|mitarbeiter|18#unterkunft": {
+          "statut": "FAIL",
+          "lu": {
+            "avant": {
+              "present": true,
+              "texte": "🏠 MOJE ZAKWATEROWANIE Gdzie jesteś zakwaterowany — okres i kontakt. Pytania o zakwaterowanie: do administracji. Obecnie nie masz przydzielonego zakwaterowania. ⚠ Zgłoś problem",
+              "aBoutonProblem": true
+            },
+            "toastVu": null
+          },
+          "grund": "aucun toast de confirmation lu après l'envoi"
+        },
+        "geste:2026-09-29|mitarbeiter|18#baustelle": {
+          "statut": "PASS",
+          "lu": {
+            "avant": {
+              "gefunden": true,
+              "baustelle_lu": "VT2609-B04 Saarbrücken",
+              "horaire_lu": "06:00-18:00",
+              "bst_pill": "✓ potwierdzono",
+              "psa_acc_present": true,
+              "psa_ouvert": false,
+              "psa_checked": null,
+              "boutons_problem": [
+                "⚠ Zgłoś problem na tej budowie",
+                "✋ Nie dam rady — powiadom kierownictwo"
+              ]
+            },
+            "bulles": [
+              {
+                "texte": "⚠ PROBLEM · VT2609-B04 Saarbrücken · Wtorek 29.09.26: Absperrmaterial defekt (VT2609 geste libre) PROBLEM29.09, 06:00 ✎ 🗑",
+                "mine": true,
+                "aPieceJointe": false,
+                "aEditer": false,
+                "aSupprimer": false
+              }
+            ]
+          },
+          "grund": ""
+        },
+        "geste:2026-09-29|mitarbeiter|18#notfall": {
+          "statut": "PASS",
+          "lu": {
+            "bloc": {
+              "present": true,
+              "lien112_href": "tel:112",
+              "lien112_texte": "112",
+              "boutons": [
+                "📍 Wyślij moją lokalizację"
+              ]
+            },
+            "pageStable": true,
+            "gpsOk": "Lokalizacja wysłana do kierownictwa operacyjnego",
+            "gpsIndispo": "Lokalizacja niedostępna"
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

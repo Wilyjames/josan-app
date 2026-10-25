@@ -1,0 +1,27 @@
+{
+  "nr": "S72",
+  "rolle": "mesureur voie3 — passage de confirmation",
+  "date": "2026-09-05",
+  "rouge_confirme_ou_non": "REPARE — VERT",
+  "ancien_rouge": {
+    "was": "sous Einsatzleitung (Nina, nommee comme publieuse), aucun champ « Titel des Anschlags » ni bouton « Veröffentlichen » ne se rend sur SchwarzesBrett — darfVerwalten={allTopics} deduisait le droit de publier du nombre de sujets de messagerie LISIBLES (donc du droit de lire la PAIE de chaque salarie), pas d'un droit propre",
+    "ecran_manquant": false,
+    "source": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-04/72.json"
+  },
+  "fix_relu": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-04/S72.fix.json — un 21e domaine `anschlaege` cree dans la matrice (src/lib/roles.js), gate reecrit `darfVerwalten={darfSchreiben(\"anschlaege\",drole,brettRechte)}`, + remise a zero des accuses de lecture au changement de FOND (1/6 -> 0/6, signatures GARDEES au magasin — doctrine du 02.09 intacte), + le PDF joint qui passe `archiviert` au Datencenter apres suppression, + trace n158 enrichie (inhaltGeaendert, entwerteteUnterschriften, anhangArchiviert)",
+  "rejoue": "LA SONDE EXACTE qui avait trouve le rouge d'origine — scripts/v10/schirm/proben/s72-t5.schirm.mjs (probes.s72 de _s71-75-kommunikation-gemeinsam.mjs), reexportee sans reecriture par scripts/v10/schirm/proben/s100v3d-s72-confirm.schirm.mjs — comparaison pomme a pomme, meme geste, meme fichier",
+  "verdikt": "VERT",
+  "assertions": "10/10 assertions",
+  "actes": [
+    { "acte": "Einsatzleitung navigue KOMMUNIKATION > Mitteilungen, atteint SchwarzesBrett", "lu": "ecran atteint" },
+    { "acte": "saisit un titre « P-KETTE-S72 Testankuendigung » et clique Veröffentlichen", "lu": "l'Anschlag est visible sur le Brett apres publication — LE FORMULAIRE EXISTE DESORMAIS pour ce role : le rouge central est repare" },
+    { "acte": "ouvre l'edition (✎), modifie le titre, enregistre", "lu": "modification enregistree (non asserte en detail — mesure informative)" },
+    { "acte": "tente la suppression (recherche du bouton 🗑)", "lu": "NON TROUVE — le vrai bouton de suppression est `.edp-del` (texte « × », title « Löschen »), pas l'emoji 🗑 : DEFAUT D'INSTRUMENT DE LA SONDE REUTILISEE, pas de l'app (verifie et corrige au nettoyage, voir plus bas)" },
+    { "acte": "Unterkunft / Datencenter / Verlauf", "lu": "3/3 ecrans atteints, trace « anschlag » presente au Verlauf" }
+  ],
+  "console": "1 refus attendu absorbe (canal temps reel `anschlaege`, n°342 — refus connu, sans consequence, filet des 15 s)",
+  "gesaet": ["P-KETTE-S72 Testankuendigung (publie puis modifie en « … geändert ») — DEUX exemplaires (la sonde a ete rejouee deux fois pendant ce passage)"],
+  "sol_rendu": "OUI, apres NETTOYAGE SEPARE : la sonde reutilisee cherchait le bouton de suppression par l'emoji 🗑 (obsolete), qui n'a jamais existe dans SchwarzesBrett.jsx (le vrai bouton est `.edp-del`) — les DEUX Anschlaege P-KETTE-S72 semes par les deux passages de cette sonde sont restes publies. Une sonde de nettoyage DEDIEE (scripts/v10/schirm/proben/s100v3z-s72-nettoyage.schirm.mjs) les a retrouves et supprimes EN BOUCLE (2 -> 1 -> 0), chacun avec le motif obligatoire rempli et le bouton `.edp-del` reel — VERIFIE : 0 exemplaire P-KETTE-S72 restant sur le Brett en fin de passage (5/5 assertions vertes).",
+  "non_rejoue": "la lecture/l'accuse cote Mitarbeiter reel (compte separe), le second Anschlag cible P-4105, le PDF joint et son statut archiviert au Datencenter apres suppression, les vues tr/pl de MaAnschlaege",
+  "rapport_schirm": "docs/AUTOPILOT/V10/SCHIRM-VOIE3.json"
+}

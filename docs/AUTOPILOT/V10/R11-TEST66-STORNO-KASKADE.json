@@ -1,0 +1,49 @@
+{
+  "url_apres_ecran": "https://josan-cockpit.de/",
+  "a_side_nav": true,
+  "a_password_input": false,
+  "texte_court": "JOSAN\nCOCKPIT\nGESCHÄFTSFÜHRUNG\nZahlen-Cockpit\nBerichte\nKOORDINATION\nKoordination\nAlle Aufgaben\nZiele\nÜberwachung\nSTEUERUNG\nCockpit\nMonat & Statistik\nKosten & Erlöse\nSTATISTIK\nRentabilität je Baustelle\nKosten-Zuordnung\nKostenmodell\nDefizit-Analyse\nPLANUNG\n15\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfach\nDatencenter\nKraftstoff\n1\nMaterial\nMaterial-QR\nLeistungsnachweise\n14\nNotation & Stellungnahme\nKOMMUNIKATION\n3\nWhatsApp\nBestätigungen\n1\nDurchführung\nMitteilungen\n1\nAnträge\n1\nAbwesenhe",
+  "material_avant": {
+    "bewegungen": 130,
+    "bestand": 10,
+    "preis": 0
+  },
+  "jour_choisi": {
+    "index": 0,
+    "nom": "Montag",
+    "statut": ""
+  },
+  "ligne_ajoutee": true,
+  "nom_materiel_pose": true,
+  "menge_posee": true,
+  "cascade_avant_storno": false,
+  "storno_pose": true,
+  "modal_grund_texte": "?\nGrund für diesen Status?\n×\n\nP-R11-BAU · Storniert\n\nDer Grund kommt in den Verlauf und in die Benachrichtigung.\nGrund (optional)\nAbbrechen\nSpeichern",
+  "mini_banner_menu_material": "MATERIAL-AUSGANG ANNULLIERT (4)",
+  "cascade_poll_ok": true,
+  "cascade_bloc_avant_clic": "🚨 MATERIAL-AUSGANG ANNULLIERT (4) — 4 Position(en), 2 brauchen eine Handlung\nP-TEST40-Kegel\nMg. 3\nT12-C · Mittwoch 2027-02-17\nBEDARF ENTFÄLLT\nPosition entfernen\nP-TEST40-Kegel\nMg. –\nT12-A · Montag 2027-02-15\nBEREITS VOR ORT — ZURÜCKHOLEN ODER ANDERER BAUSTELLE ZUORDNEN\nRückgabe erfassen\nP-TEST40-Kegel\nMg. 2\nP-R11-BAU · Montag 2026-08-24\nVORBEREITET — ZURÜCK INS LAGER RÄUMEN\nPosition entfernen\nP-TEST17-MATERIAL\nMg. 3\nP-TEST17-STORNO · Mittwoch 2026-08-19\nUNVERÄNDERT\nRückgabe erfassen",
+  "material_pendant_cascade": {
+    "bewegungen": 130,
+    "bestand": 10,
+    "preis": 0
+  },
+  "clic_position_entfernen": true,
+  "modal_confirmation_texte": "🗑\nPosition entfernen?\n×\n\nP-TEST40-Kegel · T12-C\n\nAbbrechen\nOK, löschen",
+  "confirmation_cliquee": true,
+  "cascade_bloc_apres_clic": "🚨 MATERIAL-AUSGANG ANNULLIERT (3) — 3 Position(en), 2 brauchen eine Handlung\nP-TEST40-Kegel\nMg. –\nT12-A · Montag 2027-02-15\nBEREITS VOR ORT — ZURÜCKHOLEN ODER ANDERER BAUSTELLE ZUORDNEN\nRückgabe erfassen\nP-TEST40-Kegel\nMg. 2\nP-R11-BAU · Montag 2026-08-24\nVORBEREITET — ZURÜCK INS LAGER RÄUMEN\nPosition entfernen\nP-TEST17-MATERIAL\nMg. 3\nP-TEST17-STORNO · Mittwoch 2026-08-19\nUNVERÄNDERT\nRückgabe erfassen",
+  "material_apres_suppression": {
+    "bewegungen": 130,
+    "bestand": 10,
+    "preis": 0
+  },
+  "statut_restaure": true,
+  "cascade_apres_nettoyage": false,
+  "material_final": {
+    "bewegungen": 130,
+    "bestand": 10,
+    "preis": 0
+  },
+  "sol_rendu_bewegungen_identiques": true,
+  "sol_rendu_bestand_identique": true,
+  "erreurs_console": []
+}

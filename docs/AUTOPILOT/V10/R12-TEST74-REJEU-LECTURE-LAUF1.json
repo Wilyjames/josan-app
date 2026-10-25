@@ -1,0 +1,71 @@
+{
+ "am": "2026-08-29T12:33:36.646Z",
+ "lectureSeule": true,
+ "fehler": null,
+ "vehiculeExistant": true,
+ "ereignis": {
+  "classe": "kf-item rot",
+  "titre": "💥 Unfall · P-R12-FLOTTE",
+  "grund": "R12 TEST74 sonde — Parkschaden am Heck",
+  "chips": [
+   "📅 28.08.26",
+   "250,00 €"
+  ]
+ },
+ "ereignisSumme": "Kosten gesamt: 610,00 € · Reparaturen fließen zusätzlich als Kfz-Kosten in die Statistik",
+ "kostenLigne": "Reparatur 🚗 P-R12-FLOTTE R12 TEST74 sonde — Werkstattrechnung 28.08.26 99,90 € ✎ 🗑",
+ "kostenGesamt": "228,90 €",
+ "kostenNachArtReparatur": "228,90 €",
+ "fahrten": {
+  "totalVehicules": 48,
+  "vehiculesAvecFahrten": 1,
+  "sectionVehiculeCible": {
+   "titre": "P-R12-FLOTTE (0)",
+   "quelleColonnePresente": false,
+   "enTetes": [],
+   "lignes": [],
+   "hint": "Keine Fahrten in diesem Zeitraum."
+  },
+  "preuveQuelle": {
+   "titre": "DA-AB 1100 · Opel Astra (2)",
+   "quelleColonnePresente": true,
+   "enTetes": [
+    "DATUM",
+    "MITARBEITER",
+    "STRECKE / ZWECK",
+    "KM",
+    "BETRAG",
+    "QUELLE"
+   ],
+   "lignes": [
+    [
+     "14.08.26",
+     "T4-MA-STORNO",
+     "Hauptstr. 12, 67059 Ludwigshafen → Bahnhofstr. 5, 67346 Speyer",
+     "43,6",
+     "6,98 €",
+     "⛽ ANFRAGE"
+    ],
+    [
+     "18.08.26",
+     "T14-MA-B",
+     "Hauptstr. 12, 67059 Ludwigshafen → Bahnhofstr. 5, 67346 Speyer",
+     "53,9",
+     "7,00 €",
+     "⛽ ANFRAGE"
+    ]
+   ],
+   "hint": null
+  }
+ },
+ "ecrituresAppState": 0,
+ "erreursConsole": [],
+ "verdict": "ROUGE — voir ereignis / kostenLigne / fahrten / ecrituresAppState",
+ "details": {
+  "ereignisOk": true,
+  "kostenOk": false,
+  "fahrtenOk": true,
+  "videCorrect": true,
+  "sansEcriture": true
+ }
+}

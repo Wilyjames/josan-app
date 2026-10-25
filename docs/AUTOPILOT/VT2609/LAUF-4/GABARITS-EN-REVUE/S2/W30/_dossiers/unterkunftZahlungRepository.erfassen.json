@@ -1,0 +1,293 @@
+{
+ "tor": "unterkunftZahlungRepository.erfassen",
+ "herkunft": "src/diagnose/gate-sweep.json#unterkunftZahlungRepository.erfassen (src/modules/unterkunft/repository.js:1398)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "id": 5,
+  "zahlung": 5,
+  "akteur": 5,
+  "basis": 3,
+  "_zweitesOnglet": 1,
+  "unterkunft": 1,
+  "monat": 1,
+  "betrag": 1
+ },
+ "schirmHints": [
+  "unterkunft: unterkunft",
+  "master: verlauf",
+  "unterkunft: glocke",
+  "qm: unterkunft",
+  "gf: unterkunft",
+  "unterkunft: unterkunft › Verträge"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-30|unterkunft|passage|unterkunftZahlungRepository.erfassen#kontrolle",
+  "akteur": {
+   "profil": "unterkunft",
+   "konto": "p-rolle-unterkunft"
+  },
+  "eingabe": {
+   "id": "uz:<id du contrat de vt2609-uk-03>:2026-11",
+   "zahlung": {
+    "betrag": 350,
+    "bezahltAm": "2026-11-30",
+    "notiz": "Anzahlung November"
+   },
+   "akteur": "Rita Falk",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:unterkunft_zahlungen"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Rita Falk : un versement ajouté à une échéance (betragIst s'additionne : acompte Teilbezahlt, solde Bezahlt) (unterkunftZahlungRepository.erfassen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-30|unterkunft|passage|unterkunftZahlungRepository.erfassen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "zahlung",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-30|qm|falscher-akteur|unterkunftZahlungRepository.erfassen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "zahlung",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-30|gf|veraltet|unterkunftZahlungRepository.erfassen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "zahlung",
+    "akteur",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-03|unterkunft|monat-zu|unterkunftZahlungRepository.erfassen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "zahlung",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-12-03|unterkunft|t8-6-zahlung-november|U01#v3",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "unterkunft",
+    "monat",
+    "betrag"
+   ],
+   "rezeptAnker": [
+    "unterkunft.haeuser.karte.zahlung"
+   ]
+  },
+  {
+   "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZahlungRepository.erfassen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "zahlung",
+    "akteur",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-12-08|unterkunft|t9-9-teilzahlung|U02#v3",
+   "rezept": {
+    "anker": [
+     "unterkunft.seg-vertraege"
+    ],
+    "schirm": "unterkunft",
+    "schritte": [
+     {
+      "geh": "unterkunft"
+     },
+     {
+      "klick": "unterkunft.seg-vertraege",
+      "nav": true
+     },
+     {
+      "klick": "unterkunft.haeuser.karte.zahlung",
+      "nav": true
+     },
+     {
+      "fuelle": "input.inp[type='number']",
+      "wert": "400"
+     },
+     {
+      "klick": "unterkunft.haeuser.zahlung.speichern"
+     }
+    ]
+   },
+   "eingabe": {
+    "unterkunft": "VT2609-U02 Karlsruhe",
+    "monat": "2026-12",
+    "betrag": 400
+   }
+  },
+  {
+   "id": "2026-12-08|unterkunft|t9-9-restbetrag|U02#v3",
+   "rezept": {
+    "anker": [
+     "unterkunft.seg-vertraege"
+    ],
+    "schirm": "unterkunft",
+    "schritte": [
+     {
+      "geh": "unterkunft"
+     },
+     {
+      "klick": "unterkunft.seg-vertraege",
+      "nav": true
+     },
+     {
+      "klick": "unterkunft.haeuser.karte.zahlung",
+      "nav": true
+     },
+     {
+      "fuelle": "input.inp[type='number']",
+      "wert": "530"
+     },
+     {
+      "klick": "unterkunft.haeuser.zahlung.speichern"
+     }
+    ]
+   },
+   "eingabe": {
+    "unterkunft": "VT2609-U02 Karlsruhe",
+    "monat": "2026-12",
+    "betrag": 530
+   }
+  },
+  {
+   "id": "2026-12-08|unterkunft|t9-9-doppelt|U02#v3",
+   "rezept": {
+    "anker": [
+     "unterkunft.seg-vertraege"
+    ],
+    "schirm": "unterkunft",
+    "schritte": [
+     {
+      "geh": "unterkunft"
+     },
+     {
+      "klick": "unterkunft.seg-vertraege",
+      "nav": true
+     },
+     {
+      "klick": "unterkunft.haeuser.karte.zahlung",
+      "nav": true
+     },
+     {
+      "fuelle": "input.inp[type='number']",
+      "wert": "350"
+     },
+     {
+      "klick": "unterkunft.haeuser.zahlung.speichern"
+     }
+    ]
+   },
+   "eingabe": {
+    "unterkunft": "VT2609-U02 Karlsruhe",
+    "monat": "2026-12",
+    "betrag": 350
+   }
+  },
+  {
+   "id": "2026-12-08|unterkunft|zahlung|U03#v3",
+   "rezept": {
+    "familie": "rz-uk-vertrag-zahlung-voll",
+    "anker": [
+     "unterkunft.seg-vertraege",
+     "uu-r1"
+    ],
+    "schirm": "unterkunft",
+    "schritte": [
+     {
+      "geh": "unterkunft"
+     },
+     {
+      "klick": "unterkunft.seg-vertraege",
+      "nav": true
+     },
+     {
+      "klick": "unterkunft.haeuser.karte.zahlung",
+      "nav": true
+     },
+     {
+      "fuelle": "input.inp[type='number']",
+      "wert": "700"
+     },
+     {
+      "klick": "unterkunft.haeuser.zahlung.speichern"
+     }
+    ]
+   },
+   "eingabe": {
+    "unterkunft": "VT2609-U03 Saarbrücken",
+    "monat": "2026-12",
+    "betrag": 700
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "einsatzleiter",
+   "funktion": "Unterkunft › Verträge & Zahlungen — suivre l'échéancier",
+   "input": "Consultation de l'échéancier (planifié par unterkunftVertragRepository.planen ) et des paiements ( unterkunftZahlungRepository.erfassen ). Correction…",
+   "anker": "einsatzleiter-uk-vertraege",
+   "szenario": "BE|einsatzleiter|einsatzleiter-uk-vertraege"
+  },
+  {
+   "profil": "unterkunft",
+   "funktion": "Unterkünfte › 💶 Zahlung erfassen (encaissement rapide)",
+   "input": "Écran Unterkünfte, carte, 💶 Zahlung erfassen — mois pré-rempli, montant = reste dû. Porte unterkunftZahlungRepository.erfassen(id, {betrag, bezahltAm…",
+   "anker": "unterkunft-zahlung-erfassen-legacy",
+   "szenario": "BE|unterkunft|unterkunft-zahlung-erfassen-legacy"
+  },
+  {
+   "profil": "unterkunft",
+   "funktion": "Verträge › Gezahlten Betrag korrigieren",
+   "input": "Écran Verträge, échéancier, boîte frage() — titre « Gezahlten Betrag korrigieren » ( UnterkunftVertraege.jsx:123 ) puis « Warum wird der Betrag korri…",
+   "anker": "unterkunft-zahlung-korrigieren",
+   "szenario": "BE|unterkunft|unterkunft-zahlung-korrigieren"
+  }
+ ]
+}

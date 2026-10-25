@@ -1,0 +1,36 @@
+{
+ "am": "2026-08-28T16:15:32.381Z",
+ "dejaPresent": false,
+ "compteAvant": 25,
+ "plusArtikelClique": true,
+ "formulaireApresSaisie": [
+  "P-A3-ZYKLUS-KABEL",
+  "sonstiges",
+  "A3-Zyklus",
+  "Stück",
+  "5",
+  "2",
+  "20",
+  "Lager Zentrale A3-Probe"
+ ],
+ "speichernClique": true,
+ "toastApresCreation": "",
+ "formulaireFerme": true,
+ "ligneApresCreation": "P-A3-ZYKLUS-KABEL | Sonstiges | A3-Zyklus | 5 Stück | – | – | 5 | 2 | 20,00 € | Lager Zentrale A3-Probe | ✎ 🗑",
+ "compteApresCreation": 26,
+ "crayonClique": true,
+ "formulaireEditionPreRempli": [
+  "P-A3-ZYKLUS-KABEL",
+  "sonstiges",
+  "A3-Zyklus",
+  "Stück",
+  "5",
+  "2",
+  "20",
+  "Lager Zentrale A3-Probe"
+ ],
+ "speichernEditionClique": true,
+ "toastApresEdition": "",
+ "ligneApresEdition": "P-A3-ZYKLUS-KABEL | Sonstiges | A3-Zyklus | 8 Stück | – | – | 8 | 2 | 20,00 € | Lager Zentrale A3-Probe | ✎ 🗑",
+ "erreursConsole": []
+}

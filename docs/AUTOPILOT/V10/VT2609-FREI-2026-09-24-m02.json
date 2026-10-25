@@ -1,0 +1,152 @@
+{
+  "joue_le": "2026-09-11T00:55:52.357Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-m02",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-24T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|mitarbeiter|17#woche · ganze Woche bestätigen : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|mitarbeiter|17#psa · PSA vollständig : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|mitarbeiter|17#urlaub · premier Antrag Urlaub : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|mitarbeiter|17#fortbildung · premier Antrag Fortbildung : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|mitarbeiter|17#gespraech · premier Antrag Gespräch : PASS"
+        }
+      ],
+      "mesures": {
+        "geste:2026-09-24|mitarbeiter|17#woche": {
+          "statut": "PASS",
+          "lu": {
+            "avant": {
+              "bouton_actif": null,
+              "bouton_vide": null,
+              "deja_confirme": true,
+              "confirme_texte": "✓ Plan onaylandı · teşekkürler"
+            }
+          },
+          "grund": ""
+        },
+        "geste:2026-09-24|mitarbeiter|17#psa": {
+          "statut": "PASS",
+          "lu": {
+            "avant": {
+              "gefunden": true,
+              "baustelle_lu": "VT2609-B05 Darmstadt",
+              "horaire_lu": "06:00-18:00",
+              "bst_pill": "✓ onaylandı",
+              "psa_acc_present": true,
+              "psa_ouvert": false,
+              "psa_checked": null,
+              "boutons_problem": [
+                "⚠ Bu şantiyede sorun bildir",
+                "✋ Gelemiyorum — operasyona haber ver"
+              ]
+            },
+            "apres": {
+              "gefunden": true,
+              "baustelle_lu": "VT2609-B05 Darmstadt",
+              "horaire_lu": "06:00-18:00",
+              "bst_pill": "✓ onaylandı",
+              "psa_acc_present": true,
+              "psa_ouvert": true,
+              "psa_checked": true,
+              "boutons_problem": [
+                "⚠ Bu şantiyede sorun bildir",
+                "✋ Gelemiyorum — operasyona haber ver"
+              ]
+            }
+          },
+          "grund": ""
+        },
+        "geste:2026-09-24|mitarbeiter|17#urlaub": {
+          "statut": "PASS",
+          "lu": {
+            "avant": {
+              "lignes": [
+                "🏖 İzin / devamsızlık Urlaub · 2026-10-05→2026-10-05 ONAYLANDI",
+                "🤒 Hastalık raporu (AU) Krank 2026-09-30 · 2026-09-30→2026-09-30 ONAYLANDI"
+              ]
+            },
+            "apres": {
+              "lignes": [
+                "🏖 İzin / devamsızlık Urlaub · 2026-10-05→2026-10-05 ONAYLANDI",
+                "🤒 Hastalık raporu (AU) Krank 2026-09-30 · 2026-09-30→2026-09-30 ONAYLANDI",
+                "🏖 İzin / devamsızlık Urlaub · 2026-11-16→2026-11-16 GÖNDERİLDİ"
+              ]
+            },
+            "ligne": "🏖 İzin / devamsızlık Urlaub · 2026-11-16→2026-11-16 GÖNDERİLDİ"
+          },
+          "grund": ""
+        },
+        "geste:2026-09-24|mitarbeiter|17#fortbildung": {
+          "statut": "PASS",
+          "lu": {
+            "avant": {
+              "lignes": [
+                "🏖 İzin / devamsızlık Urlaub · 2026-10-05→2026-10-05 ONAYLANDI",
+                "🤒 Hastalık raporu (AU) Krank 2026-09-30 · 2026-09-30→2026-09-30 ONAYLANDI",
+                "🏖 İzin / devamsızlık Urlaub · 2026-11-16→2026-11-16 GÖNDERİLDİ"
+              ]
+            },
+            "apres": {
+              "lignes": [
+                "🏖 İzin / devamsızlık Urlaub · 2026-10-05→2026-10-05 ONAYLANDI",
+                "🤒 Hastalık raporu (AU) Krank 2026-09-30 · 2026-09-30→2026-09-30 ONAYLANDI",
+                "🏖 İzin / devamsızlık Fortbildung · 2026-11-23→2026-11-23 GÖNDERİLDİ",
+                "🏖 İzin / devamsızlık Urlaub · 2026-11-16→2026-11-16 GÖNDERİLDİ"
+              ]
+            },
+            "ligne": "🏖 İzin / devamsızlık Fortbildung · 2026-11-23→2026-11-23 GÖNDERİLDİ"
+          },
+          "grund": ""
+        },
+        "geste:2026-09-24|mitarbeiter|17#gespraech": {
+          "statut": "PASS",
+          "lu": {
+            "avant": {
+              "lignes": [
+                "🏖 İzin / devamsızlık Urlaub · 2026-10-05→2026-10-05 ONAYLANDI",
+                "🤒 Hastalık raporu (AU) Krank 2026-09-30 · 2026-09-30→2026-09-30 ONAYLANDI",
+                "🏖 İzin / devamsızlık Fortbildung · 2026-11-23→2026-11-23 GÖNDERİLDİ",
+                "🏖 İzin / devamsızlık Urlaub · 2026-11-16→2026-11-16 GÖNDERİLDİ"
+              ]
+            },
+            "apres": {
+              "lignes": [
+                "🏖 İzin / devamsızlık Urlaub · 2026-10-05→2026-10-05 ONAYLANDI",
+                "🤒 Hastalık raporu (AU) Krank 2026-09-30 · 2026-09-30→2026-09-30 ONAYLANDI",
+                "💬 Çalışan görüşmesi Gespräch über Einsatzgebiet, gern Di/Mi (VT2609 geste libre) GÖNDERİLDİ",
+                "🏖 İzin / devamsızlık Fortbildung · 2026-11-23→2026-11-23 GÖNDERİLDİ",
+                "🏖 İzin / devamsızlık Urlaub · 2026-11-16→2026-11-16 GÖNDERİLDİ"
+              ]
+            }
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

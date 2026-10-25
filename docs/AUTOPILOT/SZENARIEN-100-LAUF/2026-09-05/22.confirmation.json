@@ -1,0 +1,39 @@
+{
+  "nr": "S22",
+  "titre": "Die Ablauf-Treppe : 60, 30, 7 Tage und die Tür, die zufällt",
+  "rolle": "mesureur voie3 (Sonnet) — PASSAGE DE CONFIRMATION, 2026-09-05",
+  "gelesen": [
+    "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/22.json (mesure d'origine, ROUGE — le rouge nomme : « aucun palier J-60 n'existe dans l'app »)",
+    "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/22.fix.json (correcteur — champ « Warnung (Tage vor Ablauf) » construit au formulaire ET au registre du Dokumenttypen, warnungTageParsen/Text en logic.js, porte dokumentTypSpeichern qui normalise)"
+  ],
+  "verdikt": "ROUGE",
+  "motif": "LE POINT PRECIS DU ROUGE D'ORIGINE EST CONFIRME REPARE, REJOUE AU GESTE : un type P-KETTE-S22-WARN60 (pflicht=false — zero risque sur les 66 Mitarbeiter reels) porte desormais warnungTage=[60,30,7], et l'escalier a TROIS marches distinctes a ete rejoue en entier sur un exemplaire reel depose puis edite deux fois pour Adem Kılıç : 60 Tage (bis 04.11.26) -> 30 Tage (bis 05.10.26) -> 7 Tage (bis 12.09.26), chaque palier LU a l'ecran dans LÄUFT DEMNÄCHST AB avec la valeur exacte attendue. Le champ existe aussi, verifie en LECTURE SEULE (sans rien ecrire), sur le type reel partage « Prüfungsschein » (66 Mitarbeiter reels) : la reparation est generale, pas propre a mon type de test. Le registre affiche EXACTEMENT trois chips « J-60 · J-30 · J-7 » sur la ligne du type neuf. CE VERDICT RESTE ROUGE, NON PAS PARCE QU'UNE VALEUR EST FAUSSE, MAIS PARCE QUE LE TABLEAU D'IMPACT DE S22 N'A PAS ETE ENTIEREMENT REJOUE DANS CE PASSAGE DE CONFIRMATION (budget : 3 scenarios en 60 minutes) — conformement a la doctrine (une cellule non lue rend le scenario ROUGE, jamais SANS_MESURE) : voir rot[] pour les cellules non lues, nommees.",
+  "akte": [
+    { "akt": "role Verwaltung actif, ecran PERSONAL & KOSTEN > Dokumente & Scheine atteint (troupe P-A2 reutilisee, laissee par le lot precedent — non recreee, non rendue)", "bildschirm": "Dokumente & Scheine", "knopf": "n/a", "gelesen": "ecran atteint sous Verwaltung", "verdikt": "VERT" },
+    { "akt": "Lecture SEULE du formulaire d'edition du type REEL partage « Prüfungsschein » (66 Mitarbeiter reels) — ouvert au crayon ✎, PUIS ABANDONNE (Abbrechen), rien ecrit", "bildschirm": "Dokumente & Scheine — registre DOKUMENTTYPEN", "knopf": "✎ puis Abbrechen", "gelesen": "champ present : data-testid=dokumenttyp-warnstufen, valeur actuelle « 30, 7 », apercu « Vorschau : J-30 · J-7 » sous le champ", "verdikt": "VERT — le fix touche aussi les types reels deja partages, sans qu'il faille les toucher pour le verifier" },
+    { "akt": "Creation (ou relance sur type deja cree) du type P-KETTE-S22-WARN60, pflicht=false, warnungTage=« 60, 30, 7 » via ＋ Typ puis Speichern", "bildschirm": "Dokumente & Scheine — registre DOKUMENTTYPEN", "knopf": "＋ Typ / Speichern", "gelesen": "le type est visible au registre ; la colonne « Warnung (Tage vor Ablauf) » (data-testid=dokumenttyp-stufen-<id>) porte EXACTEMENT 3 chips : [\"J-60\",\"J-30\",\"J-7\"]", "verdikt": "VERT" },
+    { "akt": "Dossier d'Adem Kılıç ouvert ; depot d'un exemplaire P-KETTE-S22-WARN60 avec ablaufAm = aujourd'hui+60j", "bildschirm": "Dokumente & Scheine — dossier Adem Kılıç", "knopf": "Dokument hinzufügen / Speichern", "gelesen": "LÄUFT DEMNÄCHST AB : « 📄 P-KETTE-S22-WARN60 · LÄUFT AB · 60 TAGE · 👤 P-A2-MA1 (Adem Kılıç) · 📅 bis 04.11.26 »", "verdikt": "VERT — PALIER J-60 CONFIRME, le point precis du ROUGE d'origine (« aucun mecanisme J-60 dans l'app »)" },
+    { "akt": "Edition de l'exemplaire : ablaufAm -> aujourd'hui+30j (une seconde tentative a ete necessaire pour l'edition suivante, consignee ci-dessous, mais celle-ci a pris du premier coup)", "bildschirm": "Dokumente & Scheine — dossier Adem Kılıç", "knopf": "✎ (edition) puis Speichern", "gelesen": "« 📄 P-KETTE-S22-WARN60 · LÄUFT AB · 30 TAGE · 👤 P-A2-MA1 (Adem Kılıç) · 📅 bis 05.10.26 »", "verdikt": "VERT — palier J-30 exact" },
+    { "akt": "Edition de l'exemplaire : ablaufAm -> aujourd'hui+7j", "bildschirm": "Dokumente & Scheine — dossier Adem Kılıç", "knopf": "✎ (edition) puis Speichern", "gelesen": "premiere tentative non effective (la date affichee restait 2026-10-05 apres le premier clic Speichern — timing d'instrument, pas rejoue une seconde fois par l'app) ; seconde tentative : « 📄 P-KETTE-S22-WARN60 · LÄUFT AB · 7 TAGE · 👤 P-A2-MA1 (Adem Kılıç) · 📅 bis 12.09.26 »", "verdikt": "VERT apres la seconde tentative — palier J-7 exact, TROIS marches distinctes (60->30->7) rejouees en entier" },
+    { "akt": "cellules non lues du tableau d'impact S22 (voir rot)", "bildschirm": "n/a", "knopf": "n/a", "gelesen": "non rejouees dans le temps de ce lot de confirmation", "verdikt": "non lue" }
+  ],
+  "rot": [
+    {
+      "was": "cellules non lues du tableau d'impact S22 (hors la marche J-60, seul point du ROUGE d'origine, qui EST confirmee)",
+      "wo": "Wochenplan (la porte qui juge a la date de la SCHICHT, Kasten B-A2-02 KW40), Notifications (cloche wichtig/kritisch en turc chez Adem), Verlauf (trace du renouvellement 30.09 21:10), Fahrgemeinschaft (FG-A2-01), Bestätigung/Durchführung/Lohn (les trois clauses « inchange » du tableau, non rejouees ce passage)",
+      "erwartet": "toutes les cellules du tableau d'impact S22 lues a la valeur attendue",
+      "gelesen": "seule la cellule Verwaltung (l'escalier 60/30/7) a ete rejouee ce passage — les autres restent non lues, faute de sonde de pose de cellule Kasten au depot et de session individuelle par Mitarbeiter (memes limites structurelles que le passage precedent, non levees par le budget de 60 min/3 scenarios de ce lot)",
+      "ecran_manquant": false
+    }
+  ],
+  "sol": "REUTILISE, jamais rendu (troupe partagee, doctrine reset-september) : P-A2-MA1 (Adem Kılıç), Baustellen P-A2-B01/B02/B03. CREE et LAISSE, propre a ce passage (P-KETTE, jamais rendu non plus) : le type de document « P-KETTE-S22-WARN60 » (pflicht=false, warnungTage=[60,30,7]) et son exemplaire sur Adem Kılıç (etat final : bis 12.09.26, 7 Tage). Le type reel partage « Prüfungsschein » n'a PAS ete touche (edition ouverte puis Abbrechen).",
+  "sonde": "scripts/v10/schirm/proben/s22-ablauf-treppe-voie3-confirm.schirm.mjs",
+  "captures": [
+    "docs/AUTOPILOT/V10/BILDER/2026-09-05/s22c-01-registre-warn60.jpeg",
+    "docs/AUTOPILOT/V10/BILDER/2026-09-05/s22c-02-j60-radar.jpeg",
+    "docs/AUTOPILOT/V10/BILDER/2026-09-05/s22c-03-j30-radar.jpeg",
+    "docs/AUTOPILOT/V10/BILDER/2026-09-05/s22c-04-j7-radar.jpeg"
+  ],
+  "rapport_schirm": "docs/AUTOPILOT/V10/SCHIRM-VOIE3.json (sonde s22-ablauf-treppe-voie3-confirm : 11/11 assertions, VERT)",
+  "joue_par": "voie3 (Sonnet, mesureur, PASSAGE DE CONFIRMATION), 2026-09-05"
+}

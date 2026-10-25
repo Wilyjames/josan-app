@@ -1,0 +1,27 @@
+{
+  "nr": "S53",
+  "titre": "Das Bett folgt dem Plan",
+  "verdikt": "SANS_MESURE",
+  "motif": "Meme sol Auteur 3 absent (P-S41-BAHNHOF-NORD/BRUECKE-SUED, P-UK-HAUS-ROSEN/LINDEN, P-MA-DUMITRU) : ni le Kasten KW38, ni les occupations Rosenstraße/Lindenweg, ni la bannière überplant/andere_baustelle, ni le Vorschlag Fahrgemeinschaft recalcule ne sont verifiables a l'ecran. RECON COMPLETE et POSITIVE (16/16 assertions) : tous les ecrans nommes par le tableau d'impact existent et repondent sous le bon role — Wochenplan (Einsatzleitung), Unterkunft avec ses quatre onglets (Übersicht/Unterkünfte/Baustellen/Verträge & Zahlungen — Baustellen = UnterkunftZuordnungen), Mein Konto (Mitarbeiter, telephone), Fahrgemeinschaft, Abwesenheiten, Kostenmodell, Verlauf. Aucun écran/bouton manquant releve.",
+  "sonde": "scripts/v10/schirm/proben/s53-bett-folgt-plan-voie1.schirm.mjs (recon, lecture seule, aucune ecriture)",
+  "akte": [
+    { "akt": "role bascule sur Einsatzleitung, navigue PLANUNG > Wochenplan", "bildschirm": "Wochenplan", "knopf": "n/a (lecture)", "gelesen": "navigation reussie", "verdikt": "ecran atteint" },
+    { "akt": "role bascule sur Unterkunft, navigue UNTERKUNFT & FAHRTEN > Unterkunft", "bildschirm": "UnterkunftBereich", "knopf": "onglets 📊 Übersicht / 🏠 Unterkünfte / 🏗 Baustellen / 📄 Verträge & Zahlungen", "gelesen": "quatre onglets rendus ; onglet Baustellen (UnterkunftZuordnungen) ouvert, aucune trace de Rosenstraße/Lindenweg/Dumitru (sol absent)", "verdikt": "ecran atteint, structure complete, valeurs non verifiables (sol absent)" },
+    { "akt": "meme ecran, lecture generale du corps pour la terminologie de capacite (überplant/Fälle/andere Baustelle)", "bildschirm": "Übersicht", "knopf": "n/a (lecture)", "gelesen": "aucune mention (attendu sans sol : la bannière ne se rend que sur un cas reel)", "verdikt": "non concluant sans sol, pas un defaut" },
+    { "akt": "role bascule sur Mitarbeiter (telephone), navigue TEAM > Mein Konto", "bildschirm": "Mein Konto (konto)", "knopf": "n/a (lecture)", "gelesen": "navigation reussie", "verdikt": "ecran atteint" },
+    { "akt": "role bascule sur Fahrgemeinschaft, navigue UNTERKUNFT & FAHRTEN > Fahrgemeinschaft", "bildschirm": "Fahrgemeinschaft", "knopf": "n/a (lecture)", "gelesen": "navigation reussie", "verdikt": "ecran atteint" },
+    { "akt": "navigue KOMMUNIKATION > Abwesenheiten (inchangé attendu)", "bildschirm": "Abwesenheiten", "knopf": "n/a (lecture)", "gelesen": "navigation reussie", "verdikt": "ecran atteint" },
+    { "akt": "retour role Administrator, navigue STATISTIK > Kostenmodell et PROTOKOLL > Verlauf", "bildschirm": "Kostenmodell / Verlauf", "knopf": "n/a (lecture)", "gelesen": "navigation reussie sur les deux", "verdikt": "ecran atteint" }
+  ],
+  "rot": [
+    {
+      "was": "Sol prealable de l'Auteur 3 (Kasten KW38, 2 maisons P-UK-*, occupations, Vorschlag Fahrgemeinschaft)",
+      "wo": "Wochenplan, UnterkunftZuordnungen, UnterkunftUebersicht, FgVorschlaege",
+      "erwartet": "la troupe partagee de l'Auteur 3 (voir S51) + le Kasten KW38 propre a S53",
+      "gelesen": "base d'exploitation vide de tout semis P-S41-*/P-UK-*/P-MA-DUMITRU",
+      "ecran_manquant": false
+    }
+  ],
+  "sol": "Aucune ecriture serveur effectuee (reconnaissance d'ecran seule). Rien a rendre.",
+  "joue_par": "voie1 (Sonnet, mesureur), 2026-09-05 nuit"
+}

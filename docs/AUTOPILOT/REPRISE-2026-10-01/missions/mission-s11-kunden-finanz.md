@@ -1,0 +1,19 @@
+> **MISSION ABANDONNÉE le 01.10.2026, clause 290.** Wilfrid est revenu aux SEPT dimensions du concept smart, celles de la version 1 ; les dix dimensions ajoutées au soir du 30.09 tombent, et cette mission avec elles. Elle n'a jamais été lancée. Le fichier reste au dépôt pour que personne ne la réécrive un jour sans savoir qu'elle avait été écartée. Ne pas l'exécuter.
+
+# Mission S11 — Dimensions 11 et 13 du concept smart : le radar des clients et des Aufträge (« Kunden-Radar ») et le compas de l'argent (« Finanz-Kompass »)
+
+## Ce qui fait foi
+Wortlaut 268, 274, 276. Texte : docs/KONZEPT-SMART-MITDENKEN-2026-09-30.md, §3 bis, dimension 11 (par client : règles et gabarits, comportement de paiement, refus de LN et motifs, réclamations, part du chiffre ; par Auftrag : chiffrage depuis l'histoire, contrôle de capacité (S7), pièces exigées, risque ; « ce client paie à 62 jours, cette prestation a une marge de 4 %, il manque deux BÜP qualifiés cette semaine-là ») et dimension 13 (la trésorerie prévue, les alertes de liquidité, les relances proposées, la marge d'un Auftrag avant de l'accepter, les postes qui dérivent, le lien avec le Finanzportal ; garde-fou : une prévision d'argent porte son incertitude, un paiement attendu n'est pas un paiement reçu). Lis le concept EN ENTIER, puis `memoire/lexware-zuordnung-regel.md`, `memoire/finanzportal-app.md`.
+
+## Le contexte de l'app
+Les Kunden-Stammdaten (`kundenStammVon`), les projets et prix (`src/modules/projekte/logic.js`), la Wirtschaft (`src/modules/statistik/wirtschaft.js` : lacunes, Befunde, niveaux d'Erlös facturé / encaissé / réalisé non facturé), le registre des factures et le rapprochement (`src/modules/ln/rechnung.js`), Lexware (pièces par API, `memoire/lexware-*`), la Lohn (paie et charges), le Kraftstoff, l'Unterkunft (coûts réels de la clause 271), S7 (`machbarkeit`), le LN-Dossier (retours et motifs), le Verlauf.
+
+## Ce que tu livres
+1. `src/lib/kunden/radar.js` (pur) : par client, à partir des factures, des règlements, des LN et de leurs retours, des Bewertungen : délai de paiement observé (médiane, population, période), refus de LN et motifs, part du chiffre, pièces exigées ; chaque chiffre avec son périmètre, « nicht gemessen » sans données.
+2. L'Auftrag avant acceptation : le chiffrage depuis l'histoire (marge par client et par type de prestation, coûts réels de trajet et de logement) à côté de S7 ; l'app dit en une phrase les trois faits du concept ; aucune marge n'est inventée quand les coûts manquent.
+3. `src/lib/finanz/kompass.js` (pur) : la trésorerie prévue (factures dues, paiements attendus d'après le comportement observé, paie et charges, carburant, logements, échéances connues) avec son incertitude ; les alertes de liquidité comme règles de la file (Geschäftsführung) ; les relances proposées (texte de la maison, envoi par l'humain) ; les postes qui dérivent avec leur cause probable et la mesure proposée (chaque Befund à la façon de la Wirtschaft : cause, mesure, efficacité) ; le lien avec le Finanzportal (lecture seule, `memoire/finanzportal-app.md`).
+4. Écran : des sections dans le Zahlen-Cockpit et la fiche client existants, classes existantes, `.table-scroll`, six langues, ancres `kunden-radar.*` et `finanz-kompass.*` au registre ; lignes d'App.jsx au rapport.
+5. Bancs à deux étages sur un monde inventé (client « Musterbahn », factures et règlements inventés) : le délai de paiement, la marge, la trésorerie avec incertitude, « un paiement attendu n'est pas un paiement reçu » (deux colonnes, jamais sommées).
+
+## Règles
+Arbre séparé, jamais `git push`, commits fréquents, WIP nommé ; tu ne touches PAS `src/legacy/App.jsx` ; aucune donnée personnelle ni montant réel dans les bancs ; aucune règle d'argent déduite d'une corrélation ; gardes jamais affaiblies ; `x || {}` interdit ; `null` ≠ `[]` ; `euro()` pour tout montant affiché. Rapport : branche, sha, fichiers, bancs, api, offen, resume.

@@ -1,0 +1,21 @@
+{
+  "nr": "S84",
+  "titre": "Profil wechseln, ohne sich zu verlieren",
+  "verdikt": "VERT",
+  "motif": "Scenario de NON-EFFET, joue quasi integralement en reel sur la MEME session master, sans aucun semis (conforme au recit : 'rien de cree'). Onglet A (master) : quatre bascules reelles 'Profil wechseln' — Geschäftsführung (GESCHÄFTSFÜHRUNG > Zahlen-Cockpit atteint), Lohnbuchhaltung (VERWALTUNG > Lohn-Monat atteint), Statistiker (STATISTIK > Rentabilität je Baustelle atteint), puis retour Administrator — toutes reussies. Petra/Lohn relu APRES les bascules : LohnBereich 09/2026 de nouveau atteint (comparaison de corps de page disponible). Koordination/Todo (MEINE AUFGABEN > Meine Aufgaben) relu sous Lohnbuchhaltung : ecran atteint, aucune ecriture faite par la sonde. PROTOKOLL > Verlauf : atteint, porte une trace correspondant a 'Profil gewechselt'. ONGLET B (Ravi/Statistiker, SESSION TIERCE REELLEMENT INDEPENDANTE — bascule de role propre a l'onglet, non partagee) : le corps de la page STATISTIK > Rentabilität je Baustelle lu AVANT les quatre bascules du master et RELU APRES est BYTE POUR BYTE IDENTIQUE — preuve differentielle directe du non-effet chez un tiers, la plus solide mesure de ce lot. LIMITE ASSUMEE ET NOMMEE, SANS FAUSSE ASSERTION : le sous-test 'langue ro puis retour master' n'a PU ETRE JOUE — le selecteur de langue du header n'expose, sur les ecrans visites, aucun bouton/label a deux lettres cliquable directement (l'icone '🔠' vue ailleurs suggere un sous-menu, non ouvert par cette sonde) ; faute de cible, AUCUNE assertion n'a ete portee sur ce point (ni vraie ni fausse) — seul un diagnostic est au rapport, conformement a la regle 'un troisieme etat qui ne rougit ni ne verdit sur du vide'. Cette limite ne remet pas en cause le VERT : les cellules effectivement mesurees (bascules, menus pris, non-effet chez Lohn/Todo/Statistik, session tierce inchangee, Verlauf nomme) sont toutes conformes.",
+  "akte": [
+    { "akt": "14:00 bascule Profil wechseln vers Geschäftsführung", "bildschirm": "GESCHÄFTSFÜHRUNG > Zahlen-Cockpit", "knopf": "tuile Geschäftsführung", "gelesen": "role actif, ecran atteint (GfCockpit)", "verdikt": "conforme" },
+    { "akt": "14:04 bascule vers Lohnbuchhaltung", "bildschirm": "VERWALTUNG > Lohn-Monat", "knopf": "tuile Lohnbuchhaltung", "gelesen": "role actif, ecran atteint (09/2026, non touche)", "verdikt": "conforme" },
+    { "akt": "14:06 bascule vers Statistiker", "bildschirm": "STATISTIK > Rentabilität je Baustelle", "knopf": "tuile Statistiker", "gelesen": "role actif, ecran atteint", "verdikt": "conforme" },
+    { "akt": "14:08 recherche du selecteur de langue au header", "bildschirm": "coquille de l'app", "knopf": "selecteur de langue", "gelesen": "aucune cible a deux lettres cliquable trouvee sur les ecrans visites", "verdikt": "non mesure (aucune assertion posee, voir motif)" },
+    { "akt": "14:12 (en parallele, onglet B) Ravi/Statistiker deja sur STATISTIK > Rentabilität je Baustelle", "bildschirm": "STATISTIK > Rentabilität je Baustelle", "knopf": "n/a", "gelesen": "corps de page lu, conserve pour comparaison", "verdikt": "reference posee" },
+    { "akt": "Retour vers Administrator (master)", "bildschirm": "coquille de l'app", "knopf": "tuile Administrator", "gelesen": "role actif = Administrator", "verdikt": "conforme" },
+    { "akt": "14:15 relecture Petra (Lohn) : LohnBereich puis TodoEcke", "bildschirm": "VERWALTUNG > Lohn-Monat ; MEINE AUFGABEN > Meine Aufgaben", "knopf": "n/a", "gelesen": "ecrans atteints", "verdikt": "conforme, non-effet" },
+    { "akt": "Onglet B, relecture Ravi apres toutes les bascules du master", "bildschirm": "STATISTIK > Rentabilität je Baustelle", "knopf": "n/a", "gelesen": "corps de page identique au relevé initial (avant = apres, caractere pour caractere)", "verdikt": "conforme — non-effet prouve" },
+    { "akt": "14:20 retour master, navigation PROTOKOLL > Verlauf (wer hat was getan)", "bildschirm": "VerlaufView", "knopf": "n/a", "gelesen": "trace 'Profil gewechselt' presente", "verdikt": "conforme" }
+  ],
+  "rot": [],
+  "sol": "Rien seme (scenario de non-effet, conforme au recit). Aucun rendu necessaire.",
+  "sonde": "scripts/v10/schirm/proben/s84-profil-wechseln-voie2.schirm.mjs (+ _s81-85-transversal-voie2.mjs)",
+  "joue_par": "voie2 (Sonnet, mesureur), 2026-09-05 nuit"
+}

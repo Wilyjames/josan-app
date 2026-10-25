@@ -1,0 +1,177 @@
+{
+ "tor": "lnDossierRepository.phaseZuruecknehmen",
+ "herkunft": "src/diagnose/gate-sweep.json#lnDossierRepository.phaseZuruecknehmen (src/modules/ln/dossierRepository.js:164)",
+ "gestenSansRecette": 8,
+ "eingabeKeysFrequence": {
+  "key": 8,
+  "akteur": 8,
+  "rolle": 8,
+  "grund": 8,
+  "basis": 5,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "lnb: ln",
+  "master: verlauf",
+  "lnb: glocke",
+  "qm: ln",
+  "gf: ln"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|lnb|passage|lnDossierRepository.phaseZuruecknehmen#kontrolle",
+  "akteur": {
+   "profil": "lnb",
+   "konto": "p-rolle-lnb"
+  },
+  "eingabe": {
+   "key": "23.11-29.11.26|1|3",
+   "akteur": "Carla Ihde",
+   "rolle": "lnb",
+   "grund": "LAUF 4, essai : brouillon retiré, l'envoi n'a pas lieu",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:ln"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Carla Ihde : le retrait de la phase d'un dossier de Nachweis (rouvrir un dossier archivé ou annuler un renvoi en correction) (lnDossierRepository.phaseZuruecknehmen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|lnb|ohne-grund|lnDossierRepository.phaseZuruecknehmen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "key",
+    "akteur",
+    "rolle",
+    "grund",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lnd-phase-zurueck"
+   ]
+  },
+  {
+   "id": "2026-11-26|lnb|passage|lnDossierRepository.phaseZuruecknehmen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "key",
+    "akteur",
+    "rolle",
+    "grund",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lnd-phase-zurueck"
+   ]
+  },
+  {
+   "id": "2026-11-26|qm|falscher-akteur|lnDossierRepository.phaseZuruecknehmen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "key",
+    "akteur",
+    "rolle",
+    "grund",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lnd-phase-zurueck"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|veraltet|lnDossierRepository.phaseZuruecknehmen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "key",
+    "akteur",
+    "rolle",
+    "grund",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "lnd-phase-zurueck"
+   ]
+  },
+  {
+   "id": "2026-11-26|lnb|ohne-r2|lnDossierRepository.phaseSetzen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "key",
+    "akteur",
+    "rolle",
+    "grund"
+   ],
+   "rezeptAnker": [
+    "lnd-phase-setzen"
+   ]
+  },
+  {
+   "id": "2026-11-26|lnb|ohne-r0|lnDossierRepository.phaseZuruecknehmen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "key",
+    "akteur",
+    "rolle",
+    "grund",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lnd-phase-zurueck"
+   ]
+  },
+  {
+   "id": "2026-11-30|lnb|recht-entzogen|lnDossierRepository.phaseZuruecknehmen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "key",
+    "akteur",
+    "rolle",
+    "grund",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lnd-phase-zurueck"
+   ]
+  },
+  {
+   "id": "2026-12-03|lnb|monat-zu|lnDossierRepository.phaseZuruecknehmen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "key",
+    "akteur",
+    "rolle",
+    "grund"
+   ],
+   "rezeptAnker": [
+    "lnd-phase-zurueck"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

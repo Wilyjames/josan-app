@@ -1,0 +1,40 @@
+{
+  "joue_le": "2026-09-13T15:57:36.269Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-ma-uk-problem",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m07",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-29T09:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-ma-uk-problem",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-29|mitarbeiter|18-uk-fragment · M07 signale un probleme dans son logement : FAIL — aucun toast après l'envoi — rien ne confirme l'écriture"
+        }
+      ],
+      "mesures": {
+        "geste:2026-09-29|mitarbeiter|18-uk-fragment:frage": {
+          "da": true,
+          "ok": true,
+          "titel": "Zgłoś problem w zakwaterowaniu",
+          "valeurFinale": "Heizung defekt (VT2609-UK-PROBLEM-TEST)"
+        },
+        "geste:2026-09-29|mitarbeiter|18-uk-fragment": {
+          "statut": "FAIL",
+          "lu": {
+            "toasts": []
+          },
+          "grund": "aucun toast après l'envoi — rien ne confirme l'écriture"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

@@ -1,0 +1,333 @@
+{
+  "joue_le": "2026-10-01T09:52:11.219Z",
+  "rapport": "LESE-LNW.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre p-lese-lnw",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "p-lese-lnw",
+      "origine": "lecture seule : le Zeitraum et la Baustelle du document seme, et qui a une Schicht AUJOURD HUI sur ce bloc (condition de dokumenteDerSchicht lue par la fenetre 2)",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil arrive connecte"
+        },
+        {
+          "ok": true,
+          "phrase": "le role Administrator est actif"
+        },
+        {
+          "ok": true,
+          "phrase": "l ecran « Leistungsnachweise » se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "le volet LNW-Vorbereitung s ouvre"
+        },
+        {
+          "ok": true,
+          "phrase": "la Baustelle B01 est choisie (valeur du selecteur : 28.09-04.10.26|0)"
+        },
+        {
+          "ok": true,
+          "phrase": "le document seme s ouvre"
+        },
+        {
+          "ok": true,
+          "phrase": "l en-tete du document est lu : Leistungsnachweiszu ergänzenVorlage ohne MusterversionVersion 101.10.2026×"
+        },
+        {
+          "ok": true,
+          "phrase": "le Wochenplan se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "le Wochenplan porte 52 Kasten ; 12 ouverts et lus"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "CH87GOqt",
+          "seite": "CH87GOqt",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "lese_b01": {
+          "ok": true,
+          "option": "VT2609-B01 Frankfurt · DB InfraGO · RB Mitte · 28.09.26",
+          "valeur": "28.09-04.10.26|0"
+        },
+        "lese_dokument": {
+          "kopf_la": true,
+          "kopf": "Leistungsnachweiszu ergänzenVorlage ohne MusterversionVersion 101.10.2026×",
+          "schirm_attrs": {
+            "data-testid": "dokument-ansicht",
+            "data-anker": "dokument.schirm"
+          },
+          "dimensionen": null,
+          "synthese": null
+        },
+        "lese_heute": {
+          "semaine": "KW 40Montag 28.09 – Sonntag 04.10.2026",
+          "kaesten": 52,
+          "blocs": [
+            {
+              "index": 0,
+              "titre": "VT2609-B01 Frankfurt",
+              "detail_la": true,
+              "jours": [
+                {
+                  "jour": "Montag",
+                  "personnes": [
+                    "M01 Jonas Weber",
+                    "on",
+                    "M03 Camille Perrin",
+                    "on",
+                    "M05 Lukas Brandt",
+                    "on"
+                  ],
+                  "texte": "Montag⚙ 87% · Beobachten✔ Nicht abschließbar👥 Team vom Vortag🧠 Assistent: 0 · ⛔ 3🧾🗒Keine Zusatz-Angaben — Kontakte, Hinweise, Einweisung und Eigentum stehen noch offen.Schicht-DetailsFunktionGemeldet alsAbgerechnet als🏠🚗1— Funktion —3"
+                }
+              ]
+            },
+            {
+              "index": 1,
+              "titre": "VT2609-B05 Darmstadt",
+              "detail_la": true,
+              "jours": [
+                {
+                  "jour": "Montag",
+                  "personnes": [
+                    "M02 Emre Kaya",
+                    "on"
+                  ],
+                  "texte": "Montag⚙ 85% · Beobachten✔ Nicht abschließbar👥 Team vom Vortag🧠 Assistent: 0 · ⛔ 3🧾🗒Keine Zusatz-Angaben — Kontakte, Hinweise, Einweisung und Eigentum stehen noch offen.Schicht-DetailsFunktionGemeldet alsAbgerechnet als🏠🚗1— Funktion —3"
+                }
+              ]
+            },
+            {
+              "index": 2,
+              "titre": "VT2609-B07 Kaiserslautern",
+              "detail_la": true,
+              "jours": [
+                {
+                  "jour": "Montag",
+                  "personnes": [
+                    "M04 Oliver Grant",
+                    "on"
+                  ],
+                  "texte": "Montag⚙ 85% · Beobachten✔ Nicht abschließbar👥 Team vom Vortag🧠 Assistent: 0 · ⛔ 3🧾🗒Keine Zusatz-Angaben — Kontakte, Hinweise, Einweisung und Eigentum stehen noch offen.Schicht-DetailsFunktionGemeldet alsAbgerechnet als🏠🚗1— Funktion —4"
+                }
+              ]
+            },
+            {
+              "index": 3,
+              "titre": "VT2609-B07 Kaiserslautern",
+              "detail_la": true,
+              "jours": [
+                {
+                  "jour": "Montag",
+                  "personnes": [
+                    "M07 Kamil Nowak",
+                    "on"
+                  ],
+                  "texte": "Montag⚙ 85% · Beobachten✔ Nicht abschließbar👥 Team vom Vortag🧠 Assistent: 0 · ⛔ 3🧾🗒Keine Zusatz-Angaben — Kontakte, Hinweise, Einweisung und Eigentum stehen noch offen.Schicht-DetailsFunktionGemeldet alsAbgerechnet als🏠1🚗1— Funktion —"
+                }
+              ]
+            },
+            {
+              "index": 4,
+              "titre": "VT2609-B03 Karlsruhe",
+              "detail_la": true,
+              "jours": [
+                {
+                  "jour": "Montag",
+                  "personnes": [
+                    "M08 Léa Martin",
+                    "on"
+                  ],
+                  "texte": "Montag⚙ 100% · Bereit✔ Nicht abschließbar👥 Team vom Vortag🧠 Assistent: 0 · ⛔ 3🧾🗒Keine Zusatz-Angaben — Kontakte, Hinweise, Einweisung und Eigentum stehen noch offen.Schicht-DetailsFunktionGemeldet alsAbgerechnet als🏠🚗— Funktion —400 A"
+                }
+              ]
+            },
+            {
+              "index": 5,
+              "titre": "VT2609-B04 Saarbrücken",
+              "detail_la": true,
+              "jours": [
+                {
+                  "jour": "Montag",
+                  "personnes": [
+                    "M09 Mehmet Yıldız",
+                    "on"
+                  ],
+                  "texte": "Montag⚙ 85% · Beobachten✔ Nicht abschließbar👥 Team vom Vortag🧠 Assistent: 0 · ⛔ 3🧾🗒Keine Zusatz-Angaben — Kontakte, Hinweise, Einweisung und Eigentum stehen noch offen.Schicht-DetailsFunktionGemeldet alsAbgerechnet als🏠1🚗1— Funktion —"
+                }
+              ]
+            },
+            {
+              "index": 6,
+              "titre": "VT2609-B02 Mannheim",
+              "detail_la": true,
+              "jours": [
+                {
+                  "jour": "Montag",
+                  "personnes": [
+                    "M10 Tobias Reim",
+                    "on"
+                  ],
+                  "texte": "Montag⚙ 92% · Beobachten✔ Nicht abschließbar👥 Team vom Vortag🧠 Assistent: 0 · ⛔ 3🧾🗒Keine Zusatz-Angaben — Kontakte, Hinweise, Einweisung und Eigentum stehen noch offen.Schicht-DetailsFunktionGemeldet alsAbgerechnet als🏠🚗1— Funktion —1"
+                }
+              ]
+            },
+            {
+              "index": 7,
+              "titre": "VT2609-B03 Karlsruhe",
+              "detail_la": true,
+              "jours": [
+                {
+                  "jour": "Montag",
+                  "personnes": [
+                    "M11 Sarah Collins",
+                    "on"
+                  ],
+                  "texte": "Montag⚙ 93% · Beobachten✔ Nicht abschließbar👥 Team vom Vortag🧠 Assistent: 0 · ⛔ 3🧾🗒Keine Zusatz-Angaben — Kontakte, Hinweise, Einweisung und Eigentum stehen noch offen.Schicht-DetailsFunktionGemeldet alsAbgerechnet als🏠🚗— Funktion —40"
+                }
+              ]
+            },
+            {
+              "index": 8,
+              "titre": "VT2609-B07 Kaiserslautern",
+              "detail_la": true,
+              "jours": [
+                {
+                  "jour": "Montag",
+                  "personnes": [
+                    "M11 Sarah Collins",
+                    "on"
+                  ],
+                  "texte": "Montag⚙ 86% · Beobachten✔ Nicht abschließbar👥 Team vom Vortag🧠 Assistent: 0 · ⛔ 3🧾🗒Keine Zusatz-Angaben — Kontakte, Hinweise, Einweisung und Eigentum stehen noch offen.Schicht-DetailsFunktionGemeldet alsAbgerechnet als🏠1🚗— Funktion —1"
+                }
+              ]
+            },
+            {
+              "index": 9,
+              "titre": "VT2609-B04 Saarbrücken",
+              "detail_la": true,
+              "jours": [
+                {
+                  "jour": "Montag",
+                  "personnes": [
+                    "M12 Ioana Dumitru",
+                    "on"
+                  ],
+                  "texte": "Montag⚙ 92% · Beobachten✔ Nicht abschließbar👥 Team vom Vortag🧠 Assistent: 0 · ⛔ 3🧾🗒Keine Zusatz-Angaben — Kontakte, Hinweise, Einweisung und Eigentum stehen noch offen.Schicht-DetailsFunktionGemeldet alsAbgerechnet als🏠🚗— Funktion —37"
+                }
+              ]
+            },
+            {
+              "index": 10,
+              "titre": "VT2609-B04 Saarbrücken",
+              "detail_la": true,
+              "jours": [
+                {
+                  "jour": "Montag",
+                  "personnes": [
+                    "M13 Piotr Zieliński",
+                    "on"
+                  ],
+                  "texte": "Montag⚙ 92% · Beobachten✔ Nicht abschließbar👥 Team vom Vortag🧠 Assistent: 0 · ⛔ 3🧾🗒Keine Zusatz-Angaben — Kontakte, Hinweise, Einweisung und Eigentum stehen noch offen.Schicht-DetailsFunktionGemeldet alsAbgerechnet als🏠🚗— Funktion —42"
+                }
+              ]
+            },
+            {
+              "index": 11,
+              "titre": "VT2609-B06 Nürnberg",
+              "detail_la": true,
+              "jours": [
+                {
+                  "jour": "Montag",
+                  "personnes": [
+                    "M14 Stefan Huber",
+                    "on"
+                  ],
+                  "texte": "Montag⚙ 92% · Beobachten✔ Nicht abschließbar👥 Team vom Vortag🧠 Assistent: 0 · ⛔ 3🧾🗒Keine Zusatz-Angaben — Kontakte, Hinweise, Einweisung und Eigentum stehen noch offen.Schicht-DetailsFunktionGemeldet alsAbgerechnet als🏠🚗1— Funktion —4"
+                }
+              ]
+            }
+          ]
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 4.2,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "maOhneAkte": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Hallo 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-10-01T10:37:03.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false,
+    "ladewache": null
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

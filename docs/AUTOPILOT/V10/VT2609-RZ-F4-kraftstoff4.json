@@ -1,0 +1,144 @@
+{
+  "joue_le": "2026-09-11T15:54:02.238Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-kraftstoff",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-kraftstoff",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-02T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-kraftstoff",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-02|kraftstoff|4 · OCR faux (nr 7), Beleg illisible puis nachgereicht (nr 19), Beleg mult : BLOCKED — 4/4 Belege (OCR nr 7, illisible nr 19, multiples nr 4 et 23) relus geprüft ; dépôt direct au Postfach : true ; détachement : true ; retrouvé au Papierkorb : false ; restauré : false ; les deux libellés comparés : true"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_planung_kraftstoff": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 23
+        },
+        "geste:2026-10-02|kraftstoff|4:cartes": {
+          "c7": "M06 Andrei Popescu 🛠 VT2609-B02 Mannheim 29.09.2026 06:00 Vorschlag: 0,00 € Freigegeben: 350,00 € Gesendet: 350,00 € 🧾 Beleg: 350,00 € ✓ geprüft · 01.10.2026 06:00 ↩ Prüfung wieder öffnen 💬 Chat zur Transaktion (0) ▾",
+          "c19": "M01 Jonas Weber 🛠 VT2609-B05 Darmstadt 24.09.2026 06:05 Vorschlag: 0,00 € Freigegeben: 200,00 € Gesendet: 200,00 € 🧾 Beleg: 200,00 € ✓ geprüft · 26.09.2026 06:00 ↩ Prüfung wieder öffnen 💬 Chat zur Transaktion (0) ▾",
+          "c4": "M01 Jonas Weber 🛠 VT2609-B01 Frankfurt 01.10.2026 06:00 Vorschlag: 13,37 € Freigegeben: 300,00 € Gesendet: 300,00 € 🧾 Beleg: 300,00 € ✓ geprüft · 03.10.2026 06:00 ↩ Prüfung wieder öffnen 💬 Chat zur Transaktion (0) ▾",
+          "c23": "M07 Kamil Nowak 🛠 VT2609-B06 Nürnberg 01.10.2026 06:00 Vorschlag: 0,00 € Freigegeben: 250,00 € Gesendet: 250,00 € 🧾 Beleg: 250,00 € ✓ geprüft · 03.10.2026 06:00 ↩ Prüfung wieder öffnen 💬 Chat zur Transaktion (0) ▾",
+          "casVus": {
+            "nr7_ocr_geprueft": true,
+            "nr19_geprueft": true,
+            "nr4_geprueft": true,
+            "nr23_geprueft": true
+          }
+        },
+        "navi_wahl_planung_baustellen_postfach": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 23
+        },
+        "geste:2026-10-02|kraftstoff|4:depot": {
+          "navPost": true,
+          "modeOk": true,
+          "zeilen_avant": 1,
+          "note": true,
+          "datei_gewaehlt": true,
+          "zeile": "⛽ — — 📝 „VT2609-F4 Tankbeleg direkt (geste libre 02.10) · Einsatzzeitraum 24.09.26 – 24.09.26“ · Kraftstoff · 02.10.26 📎 öffnen 🗑",
+          "dauer_s": 6
+        },
+        "geste:2026-10-02|kraftstoff|4:wording": {
+          "anfrage": {
+            "texte": "🗑 Diesen Tankbeleg wirklich entfernen? × M03 Camille Perrin · 300,00 € · VT2609-B01 Frankfurt Der Beleg gehört zu einer Kraftstoff-Anfrage des Mitarbeiters: nur die Zuordnung zu dieser Baustelle wird aufgehoben, der Beleg und seine Datei bleiben bestehen. Der Betrag zählt danach nicht mehr auf diese Baustelle. Abbrechen Ja, Zuordnung aufheben",
+            "boutons": [
+              "×",
+              "Abbrechen",
+              "Ja, Zuordnung aufheben"
+            ]
+          },
+          "direkt": {
+            "texte": "🗑 Diesen Tankbeleg wirklich entfernen? × — · — · VT2609-B01 Frankfurt Dieser Beleg wurde hier erfasst: er wird mit seiner Datei vollständig gelöscht. Dieser Schritt ist unwiderruflich — der Betrag verschwindet aus den Kraftstoffkosten dieser Baustelle. Abbrechen Ja, Beleg löschen",
+            "boutons": [
+              "×",
+              "Abbrechen",
+              "Ja, Beleg löschen"
+            ]
+          }
+        },
+        "geste:2026-10-02|kraftstoff|4:detache": {
+          "confirme": true,
+          "encore_dans_le_dossier": false
+        },
+        "geste:2026-10-02|kraftstoff|4:papierkorb": {
+          "present": false
+        },
+        "geste:2026-10-02|kraftstoff|4:recover": null,
+        "geste:2026-10-02|kraftstoff|4:magasin": {
+          "lisible": true,
+          "belege_total": 27,
+          "direkt": 5,
+          "marques": 4,
+          "geloescht": 0,
+          "datei_geloescht": 0
+        },
+        "geste:2026-10-02|kraftstoff|4": {
+          "statut": "BLOCKED",
+          "lu": {
+            "casVus": {
+              "nr7_ocr_geprueft": true,
+              "nr19_geprueft": true,
+              "nr4_geprueft": true,
+              "nr23_geprueft": true
+            },
+            "depot": {
+              "zeile": "⛽ — — 📝 „VT2609-F4 Tankbeleg direkt (geste libre 02.10) · Einsatzzeitraum 24.09.26 – 24.09.26“ · Kraftstoff · 02.10.26 📎 öffnen 🗑",
+              "dauer_s": 6
+            },
+            "wording": {
+              "anfrage": {
+                "texte": "🗑 Diesen Tankbeleg wirklich entfernen? × M03 Camille Perrin · 300,00 € · VT2609-B01 Frankfurt Der Beleg gehört zu einer Kraftstoff-Anfrage des Mitarbeiters: nur die Zuordnung zu dieser Baustelle wird aufgehoben, der Beleg und seine Datei bleiben bestehen. Der Betrag zählt danach nicht mehr auf diese Baustelle. Abbrechen Ja, Zuordnung aufheben",
+                "boutons": [
+                  "×",
+                  "Abbrechen",
+                  "Ja, Zuordnung aufheben"
+                ]
+              },
+              "direkt": {
+                "texte": "🗑 Diesen Tankbeleg wirklich entfernen? × — · — · VT2609-B01 Frankfurt Dieser Beleg wurde hier erfasst: er wird mit seiner Datei vollständig gelöscht. Dieser Schritt ist unwiderruflich — der Betrag verschwindet aus den Kraftstoffkosten dieser Baustelle. Abbrechen Ja, Beleg löschen",
+                "boutons": [
+                  "×",
+                  "Abbrechen",
+                  "Ja, Beleg löschen"
+                ]
+              }
+            },
+            "detache": {
+              "confirme": true,
+              "encore_dans_le_dossier": false
+            },
+            "papierkorb": {
+              "present": false
+            },
+            "recover": null,
+            "mot_compare": {
+              "direkt_dit_unwiderruflich": true,
+              "anfrage_dit_nur_die_zuordnung": true
+            }
+          },
+          "grund": "4/4 Belege (OCR nr 7, illisible nr 19, multiples nr 4 et 23) relus geprüft ; dépôt direct au Postfach : true ; détachement : true ; retrouvé au Papierkorb : false ; restauré : false ; les deux libellés comparés : true"
+        },
+        "schreibungen_am_ende": {
+          "ok": true,
+          "sekunden": 0,
+          "inFlight": 0
+        },
+        "karten_am_ende": 22
+      },
+      "console_erreurs": []
+    }
+  ]
+}

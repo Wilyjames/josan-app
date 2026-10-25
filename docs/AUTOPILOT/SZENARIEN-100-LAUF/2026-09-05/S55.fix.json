@@ -1,0 +1,62 @@
+{
+  "nr": "S55",
+  "rolle": "correcteur",
+  "quelle": "docs/AUTOPILOT/SZENARIEN-100-TERRAIN.md l.2114 — S55 Die Glocke des Namenlosen",
+  "repariert": [
+    {
+      "was": "La cloche « Belegung ohne Mitarbeiter-Konto » n'atteignait QUE le profil Unterkunft. Elle atteint desormais les TROIS profils que le tableau d'impact de S55 nomme : unterkunft, verwaltung, einsatzleiter (Dispo). L'emission ET le retrait suivent la meme liste, donc ce qui est pose pour trois se retire pour trois (fin d'occupation, tagSetzen qui vide, cascade de suppression de maison).",
+      "wo": "src/modules/unterkunft/repository.js — UNTERKUNFT_BELEGUNG_EMPFAENGER (ex l.1200) : [\"unterkunft\"] -> [\"unterkunft\", \"verwaltung\", \"einsatzleiter\"]",
+      "beweis": "npx vitest run src/modules/unterkunft --no-file-parallelism -> 41 fichiers / 558 tests verts (dont le banc neuf, 8 cas). Batch elargi (unterkunft + notifications + verwaltung S33 + demo.vollstaendig + szenario.17) -> 68 fichiers / 906 tests verts. Le banc nomme les trois profils un par un et verifie l'id deterministe uk-belegt-namenlos:<role>:<belegungId> pour chacun ; il verifie aussi que les trois profils ont bien « unterkunft » dans DISPO_ALLOW (on n'envoie personne devant une porte fermee)."
+    },
+    {
+      "was": "Banc de scenario ecrit a cote : les trois destinataires nommes, l'occupation avec compte qui ne sonne pas, Wortlaut 168 (fin de sejour = la cloche sonne encore), le retrait qui vaut POUR TOUS les destinataires, la cascade de la maison (0 orpheline), et le double-clic sur Loeschen (la porte rend false, elle ne jette pas, et aucune cloche ne revient).",
+      "wo": "src/modules/unterkunft/__tests__/agenten-szenario-s55-glocke-des-namenlosen.test.js (neuf, 8 cas)",
+      "beweis": "8 tests verts ; eslint sans remarque sur les trois fichiers touches."
+    },
+    {
+      "was": "Bancs voisins gardes vivants sous la nouvelle liste : n359 comptait la cloche par un chiffre ecrit a la main (1, 2). Les comptes se lisent maintenant sur UNTERKUNFT_BELEGUNG_EMPFAENGER.length — meme assertion, meme sens, une cloche PAR destinataire. Aucun banc desarme, aucune assertion supprimee.",
+      "wo": "src/modules/unterkunft/__tests__/n359-die-glocke-schweigt-erst-wenn-die-belegung-geht.test.js (② ③ ④ ⑤ ⑦)",
+      "beweis": "les 7 cas de n359 restent verts apres le passage a trois destinataires."
+    },
+    {
+      "was": "Sonde SCHIRM corrigee sur le FAUX ROUGE : elle exigeait le retrait de la cloche des que le compte correspondant existe. Elle mesure desormais la loi (Wortlaut 168 : la cloche sonne tant que l'occupation vit), et elle GARDE les deux roles qui manquaient (o.ok au lieu d'un simple o.mesure sur Verwaltung et Einsatzleitung).",
+      "wo": "scripts/v10/schirm/proben/s55-glocke-namenlosen-voie4.schirm.mjs (l.274-296, l.339-360, l.393-403)",
+      "beweis": "node --check -> SYNTAX_OK. La sonde n'a pas ete rejouee a l'ecran : le correcteur ne mesure pas."
+    }
+  ],
+  "falsche_rote": [
+    {
+      "was": "« La cloche ne se retire PAS quand un compte correspondant par gleicherName est cree en Stammdaten »",
+      "warum_falsch": "C'est la LOI, pas un defaut. WORTLAUT 168 (docs/ANFORDERUNGEN-WORTLAUT.md l.3707, decision de Wilfrid du 26.08, verbatim « q14)b ») : « le probleme est regle quand L'OCCUPATION DISPARAIT (maison supprimee, journee retiree) — pas quand le sejour se termine, PAS QUAND QUELQU'UN A ETE PREVENU AUTREMENT. Une occupation vivante sans compte Mitarbeiter sonne pour toujours : c'est le but. Seuls les gestes qui retirent l'occupation retirent la cloche. » Le tableau d'impact de S55 dit la meme chose deux fois (« La cloche sonne tant que l'occupation existe » et « Seul le retrait de l'occupation retire la cloche · presente apres bis, absente apres suppression »). Seule la ligne de recit du 14.09 09:00 dit l'inverse. Aucun code touche ; la loi est gravee au banc (cas ⑤) et la sonde retournee.",
+      "aussi": "Le mesureur a note « aucun code de reconciliation trouve » : c'est exact et voulu."
+    }
+  ],
+  "offen": [
+    {
+      "was": "CONTRADICTION DANS S55 LUI-MEME — le recit du 14.09 09:00 (« Le compte est reconnu ; la cloche se retire ») contredit le tableau d'impact du meme scenario (« Seul le retrait de l'occupation retire la cloche ») et Wortlaut 168 (ta decision du 26.08, « q14)b »). J'ai suivi le tableau + le Wortlaut : la cloche RESTE. Si tu veux l'autre loi, elle demande une porte neuve (reconciliation a la creation d'un Mitarbeiter en Stammdaten, jugee par gleicherName), et Wortlaut 168 doit etre reecrit — je ne tranche pas.",
+      "chiffres": "aujourd'hui : 1 cloche par occupation et par role, soit 3 par occupation sans compte (avant la reparation : 1)."
+    },
+    {
+      "was": "BOUTON ABSENT, NON RENDU ROUGE PAR LE MESUREUR — le scenario joue « Sommer supprime l'occupation » (15.09 08:05) et son bord ④ nomme un bouton « Belegung entfernen » (double clic). Cet ecran n'a PAS ce bouton : UnterkunftHaeuser ne propose sur une occupation que « auszieht heute » (freigeben) et « Auszug zurucknehmen ». Les seules portes qui retirent vraiment une occupation sont tagSetzen (la colonne jour du plan) et la suppression de la MAISON (cascade) — c'est par la que le mesureur a lu la cellule, et elle est VERTE. Je n'ai pas fabrique le bouton : effacer une occupation efface une trace de logement (le module garde deliberement Vertraege et Zahlungen a la cascade, « traces financieres »), c'est une decision sans retour qui t'appartient.",
+      "chiffres": "UnterkunftHaeuser.jsx l.385-415 : 2 boutons sur la ligne d'occupation, 0 suppression."
+    },
+    {
+      "was": "TROIS CELLULES DU TABLEAU D'IMPACT RESTENT NON LUES (le mesureur les a rendues « non lue avec certitude », faute d'instrument) : Rollen&droits (« le Mitarbeiter voit SON logement » — aucun identifiant de connexion pour un compte fabrique pendant le scenario), Statistik/Kosten (« 24 nuits comptees en septembre »), Unterkunft-argent (« loyer 1 200,00 EUR, avant = apres »). Rien dans mes deux rouges ne les touche : elles demandent une nouvelle passe de mesure, pas une correction.",
+      "chiffres": "3 cellules sur 11."
+    }
+  ],
+  "fichiers": [
+    "src/modules/unterkunft/repository.js",
+    "src/modules/unterkunft/__tests__/agenten-szenario-s55-glocke-des-namenlosen.test.js",
+    "src/modules/unterkunft/__tests__/n359-die-glocke-schweigt-erst-wenn-die-belegung-geht.test.js",
+    "scripts/v10/schirm/proben/s55-glocke-namenlosen-voie4.schirm.mjs"
+  ],
+  "tests_verts": true,
+  "tests_kommando": "npx vitest run src/modules/unterkunft src/modules/notifications src/modules/verwaltung/__tests__/agenten-szenario-s33-austritt-kaskade.test.js src/__tests__/demo.vollstaendig.test.js src/__tests__/szenario.17-cahier-komplett.test.js --no-file-parallelism -> 68 fichiers / 906 tests verts",
+  "i18n_manquant": [],
+  "css_manquant": [],
+  "fremde_rote": [
+    "src/modules/notifications/__tests__/n355-die-titel-der-glocke-sprachen-deutsch.test.js ③ est tombe UNE fois pendant un batch (il lit le TEXTE SOURCE de NotificationCenter.jsx, qu'un autre correcteur editait au meme instant), et repasse vert seul : 3/3. Transitoire, etranger, pas compte."
+  ],
+  "notes": "dist/ n'a PAS ete rebati : la correction vit dans src/ et le prochain mesureur devra rebatir avant de rejouer la sonde a l'ecran (le build du 05.09 01h39 est anterieur). Aucun geste git, aucun deploiement, aucune ecriture en base d'exploitation."
+}

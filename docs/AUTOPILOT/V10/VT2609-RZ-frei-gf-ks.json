@@ -1,0 +1,72 @@
+{
+  "joue_le": "2026-09-11T01:25:36.171Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-gf",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-chefin",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-29T09:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-gf",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Geschäftsführung connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-29|gf|5 · Droit kraftstoff retiré en session vivante : Annehmen refusé sans relo : FAIL — l'effet du retrait/restauration du droit ne se relit pas correctement, sans rechargement, côté kraftstoff — ou la case ne se relit pas comme attendu côté Stammdaten"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_verwaltung_stammdaten": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 60
+        },
+        "geste:2026-09-29|gf|5": {
+          "statut": "FAIL",
+          "lu": {
+            "cote_gf": {
+              "avant_case": {
+                "ok": true,
+                "coche": true,
+                "disabled": false
+              },
+              "apres_retrait_case": {
+                "ok": true,
+                "coche": false,
+                "disabled": false
+              },
+              "apres_restauration_case": {
+                "ok": true,
+                "coche": true,
+                "disabled": false
+              }
+            },
+            "cote_kraftstoff": {
+              "avant": {
+                "trouve": true,
+                "verrou": false,
+                "annehmen_offert": true,
+                "extrait": "M05 Lukas Brandt EINGEREICHT 25.09.2026 06:00 🛠 Schicht: VT2609-B07 Kaiserslautern · Freitag 25.09.26 · 06:00-18:11 ● Bahnhofstraße 1, 65189 Wiesbaden ◉ Bahnhofstraße 1, 67655 Kaiserslautern ↩ … und "
+              },
+              "apres_retrait_sans_reload": {
+                "trouve": false
+              },
+              "apres_restauration_sans_reload": {
+                "trouve": true,
+                "verrou": false,
+                "annehmen_offert": true,
+                "extrait": "M05 Lukas Brandt EINGEREICHT 25.09.2026 06:00 🛠 Schicht: VT2609-B07 Kaiserslautern · Freitag 25.09.26 · 06:00-18:11 ● Bahnhofstraße 1, 65189 Wiesbaden ◉ Bahnhofstraße 1, 67655 Kaiserslautern ↩ … und "
+              }
+            }
+          },
+          "grund": "l'effet du retrait/restauration du droit ne se relit pas correctement, sans rechargement, côté kraftstoff — ou la case ne se relit pas comme attendu côté Stammdaten"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

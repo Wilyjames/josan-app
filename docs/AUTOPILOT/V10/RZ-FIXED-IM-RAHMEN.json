@@ -1,0 +1,455 @@
+{
+  "joue_le": "2026-09-12T04:51:34.352Z",
+  "rapport": "RZ-FIXED-IM-RAHMEN.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-chefin --profilname fixed-rahmen --filtre rz-fixed-im-rahmen",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-fixed-im-rahmen",
+      "origine": "Défaut n°422 (12.09.2026), généralisé : tout voile `position: fixed` rendu sous un ancêtre qui crée un bloc contenant",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Geschäftsführung"
+        },
+        {
+          "ok": true,
+          "phrase": "au moins un relevé a pu être fait (relevés : 7)"
+        },
+        {
+          "ok": true,
+          "phrase": "aucun voile « position: fixed » n'est cadré sur un ancêtre au lieu de l'écran (trouvés : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune fenêtre montée n'a son en-tête hors de l'écran (trouvées : [])"
+        },
+        {
+          "ok": false,
+          "phrase": "3 erreur(s) console qu'aucune declaration n'attendait — la premiere : Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-in"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "B9Tvzo7y",
+          "seite": "B9Tvzo7y",
+          "nachgeladen": 0
+        },
+        "anfang": {
+          "ok": true,
+          "gruppen": [
+            "GESCHÄFTSFÜHRUNG",
+            "KOORDINATION",
+            "STEUERUNG",
+            "STATISTIK",
+            "PLANUNG 26",
+            "KOMMUNIKATION 11",
+            "MEINE AUFGABEN",
+            "UNTERKUNFT & FAHRTEN",
+            "FUHRPARK",
+            "PERSONAL & KOSTEN",
+            "VERWALTUNG",
+            "PROJEKTMANAGEMENT",
+            "PROTOKOLL",
+            "TEAM",
+            "MITARBEITER-ANSICHT ›"
+          ],
+          "eintraege": [
+            "Zahlen-Cockpit",
+            "Berichte",
+            "Koordination",
+            "Alle Aufgaben",
+            "Ziele",
+            "Überwachung",
+            "Cockpit",
+            "Monat & Statistik",
+            "Kosten & Erlöse",
+            "Rentabilität je Baustelle",
+            "Kosten-Zuordnung",
+            "Kostenmodell",
+            "Defizit-Analyse",
+            "Wochenplan",
+            "Wochen-Übersicht",
+            "Wochenbilanz",
+            "Baustellen-Postfach",
+            "Datencenter",
+            "Kraftstoff 2",
+            "Material",
+            "Material-QR",
+            "Leistungsnachweise 24",
+            "Notation & Stellungnahme",
+            "WhatsApp",
+            "Bestätigungen",
+            "Durchführung",
+            "Mitteilungen 2",
+            "Anträge 9",
+            "Abwesenheiten",
+            "Meine Aufgaben",
+            "Unterkunft",
+            "Fahrgemeinschaft",
+            "Fahrzeugliste",
+            "Auto ↔ Mitarbeiter",
+            "Übergabe-Protokolle",
+            "Fahrzeugpostfach",
+            "Führerscheine",
+            "ADAC",
+            "TÜV & Wartung",
+            "Ereignisse"
+          ]
+        },
+        "fixed_startseite": [
+          {
+            "wer": "DIV.",
+            "rect": {
+              "top": 870,
+              "left": 1164,
+              "w": 108,
+              "h": 22
+            },
+            "ahne": null,
+            "grund": null,
+            "deckend": false,
+            "willDecken": false,
+            "durchsichtig": false,
+            "obenAn": 0
+          }
+        ],
+        "fixed_glocke_offen": [
+          {
+            "wer": "DIV.",
+            "rect": {
+              "top": 870,
+              "left": 1164,
+              "w": 108,
+              "h": 22
+            },
+            "ahne": null,
+            "grund": null,
+            "deckend": false,
+            "willDecken": false,
+            "durchsichtig": false,
+            "obenAn": 0
+          }
+        ],
+        "anhang_geoeffnet": true,
+        "fixed_anhang_vorschau": [
+          {
+            "wer": "DIV.",
+            "rect": {
+              "top": 870,
+              "left": 1164,
+              "w": 108,
+              "h": 22
+            },
+            "ahne": null,
+            "grund": null,
+            "deckend": false,
+            "willDecken": false,
+            "durchsichtig": false,
+            "obenAn": 0
+          },
+          {
+            "wer": "DIV.datei-vorschau-bg",
+            "rect": {
+              "top": 0,
+              "left": 0,
+              "w": 1280,
+              "h": 900
+            },
+            "ahne": null,
+            "grund": null,
+            "deckend": true,
+            "willDecken": true,
+            "durchsichtig": false,
+            "obenAn": 0
+          }
+        ],
+        "passwort_knopf_geklickt": true,
+        "fixed_passwort_modal": [
+          {
+            "wer": "DIV.modal-bg",
+            "rect": {
+              "top": 0,
+              "left": 0,
+              "w": 1280,
+              "h": 900
+            },
+            "ahne": null,
+            "grund": null,
+            "deckend": true,
+            "willDecken": true,
+            "durchsichtig": false,
+            "obenAn": 8
+          },
+          {
+            "wer": "DIV.",
+            "rect": {
+              "top": 870,
+              "left": 1164,
+              "w": 108,
+              "h": 22
+            },
+            "ahne": null,
+            "grund": null,
+            "deckend": false,
+            "willDecken": false,
+            "durchsichtig": false,
+            "obenAn": 0
+          }
+        ],
+        "navi_wahl_protokoll_dokumentation": {
+          "wo": "gruppe",
+          "imGruppe": 2,
+          "imMenu": 61
+        },
+        "fixed_dokumentation": [
+          {
+            "wer": "DIV.",
+            "rect": {
+              "top": 870,
+              "left": 1164,
+              "w": 108,
+              "h": 22
+            },
+            "ahne": null,
+            "grund": null,
+            "deckend": false,
+            "willDecken": false,
+            "durchsichtig": false,
+            "obenAn": 0
+          }
+        ],
+        "fixed_telefon": [
+          {
+            "wer": "ASIDE.side.no-print",
+            "rect": {
+              "top": 0,
+              "left": -339,
+              "w": 320,
+              "h": 844
+            },
+            "ahne": null,
+            "grund": null,
+            "deckend": false,
+            "willDecken": false,
+            "durchsichtig": false,
+            "obenAn": 0
+          },
+          {
+            "wer": "DIV.",
+            "rect": {
+              "top": 814,
+              "left": 274,
+              "w": 108,
+              "h": 22
+            },
+            "ahne": null,
+            "grund": null,
+            "deckend": false,
+            "willDecken": false,
+            "durchsichtig": false,
+            "obenAn": 0
+          }
+        ],
+        "fixed_telefon_seitenleiste": [
+          {
+            "wer": "ASIDE.side.no-print",
+            "rect": {
+              "top": 0,
+              "left": 0,
+              "w": 320,
+              "h": 844
+            },
+            "ahne": null,
+            "grund": null,
+            "deckend": false,
+            "willDecken": false,
+            "durchsichtig": false,
+            "obenAn": 0
+          },
+          {
+            "wer": "DIV.side-ov.side-schleier",
+            "rect": {
+              "top": 0,
+              "left": 0,
+              "w": 390,
+              "h": 844
+            },
+            "ahne": null,
+            "grund": null,
+            "deckend": true,
+            "willDecken": true,
+            "durchsichtig": false,
+            "obenAn": 3
+          },
+          {
+            "wer": "DIV.",
+            "rect": {
+              "top": 814,
+              "left": 274,
+              "w": 108,
+              "h": 22
+            },
+            "ahne": null,
+            "grund": null,
+            "deckend": false,
+            "willDecken": false,
+            "durchsichtig": false,
+            "obenAn": 0
+          }
+        ],
+        "uebersicht": [
+          {
+            "was": "startseite",
+            "fenster": {
+              "w": 1280,
+              "h": 900
+            },
+            "fixed": 1,
+            "mitAhne": 0,
+            "verdaechtig": 0,
+            "kopfDraussen": 0
+          },
+          {
+            "was": "glocke_offen",
+            "fenster": {
+              "w": 1280,
+              "h": 900
+            },
+            "fixed": 1,
+            "mitAhne": 0,
+            "verdaechtig": 0,
+            "kopfDraussen": 0
+          },
+          {
+            "was": "anhang_vorschau",
+            "fenster": {
+              "w": 1280,
+              "h": 900
+            },
+            "fixed": 2,
+            "mitAhne": 0,
+            "verdaechtig": 0,
+            "kopfDraussen": 0
+          },
+          {
+            "was": "passwort_modal",
+            "fenster": {
+              "w": 1280,
+              "h": 900
+            },
+            "fixed": 2,
+            "mitAhne": 0,
+            "verdaechtig": 0,
+            "kopfDraussen": 0
+          },
+          {
+            "was": "dokumentation",
+            "fenster": {
+              "w": 1280,
+              "h": 900
+            },
+            "fixed": 1,
+            "mitAhne": 0,
+            "verdaechtig": 0,
+            "kopfDraussen": 0
+          },
+          {
+            "was": "telefon",
+            "fenster": {
+              "w": 390,
+              "h": 844
+            },
+            "fixed": 2,
+            "mitAhne": 0,
+            "verdaechtig": 0,
+            "kopfDraussen": 0
+          },
+          {
+            "was": "telefon_seitenleiste",
+            "fenster": {
+              "w": 390,
+              "h": 844
+            },
+            "fixed": 3,
+            "mitAhne": 0,
+            "verdaechtig": 0,
+            "kopfDraussen": 0
+          }
+        ],
+        "verdaechtig": [],
+        "kopf_draussen": [],
+        "ausnahmen_gesehen": [],
+        "ausnahmen_liste": [],
+        "klick_diebe": []
+      },
+      "console_erreurs": [
+        "Loading the stylesheet 'https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap' violates the following Content Security Policy directive: \"style-src 'self' 'unsafe-in @ https://josan-app-staging.josan-cockpit.workers.dev/",
+        "Connecting to 'data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAKMyAwIG9iago8PC9UeXBlIC9QYWdlCi9QYXJlbnQgMSAwIFIKL1Jlc291cmNlcyAyIDAgUgovTWVkaWFCb3ggWzAgMCA4NDEuODg5OTk5OTk5OTk5OT @ https://josan-app-staging.josan-cockpit.workers.dev/assets/DateiVorschau-CuM9FU_g.js",
+        "Fetch API cannot load data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAKMyAwIG9iago8PC9UeXBlIC9QYWdlCi9QYXJlbnQgMSAwIFIKL1Jlc291cmNlcyAyIDAgUgovTWVkaWFCb3ggWzAgMCA4NDEuODg5OTk5OTk @ https://josan-app-staging.josan-cockpit.workers.dev/assets/DateiVorschau-CuM9FU_g.js"
+      ],
+      "ladungen": 3
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-chefin",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 2.4,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · JOSAN"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-12T05:07:46.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-chefin\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "fixed-rahmen",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 4,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 3,
+    "hochrechnung_je_tag": 32,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

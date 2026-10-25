@@ -1,0 +1,45 @@
+{
+  "nr": "S93",
+  "titre": "Kein Foto der Demo kommt je ins Echte",
+  "verdikt": "SANS_MESURE",
+  "motif": "La couverture reelle atteinte ici est la plus large des cinq scenarios de ce lot — mais reste incomplete au regard de la table d'impact complete, qui exige d'avoir REELLEMENT allume la Demo pour produire une vraie photo estampillee « demo » (interrupteur partage, ecriture non prefixee, interdite au mesureur et au cadre SCHIRM — meme motif que S91/S92). CE QUI A ETE PROUVE EN VRAI, A L'ECRAN, SANS RIEN DETRUIRE : backupPruefen() est une fonction PURE appelee AVANT toute confirmation (DiagnoseView.jsx l.405-421) — j'ai construit trois fichiers de backup SYNTHETIQUES (jamais une photo reelle de l'app) et les ai deposes un a un sur la porte « Aus Datei wiederherstellen » : (1) keys remplace par une chaine → refus « Backup ohne Daten... falsche Form », la boite de confirmation ne s'ouvre JAMAIS ; (2) keys={} (photo vide) → refus nommant « LEER » explicitement, jamais un compte de cles ; (3) welt:\"demo\" alors que le monde courant est reel → refus nommant la DEMO (Q43). Les TROIS refus du terrain (10:10, 10:20, 10:25) sont donc verifies AU CARACTERE PRES, et aucun n'a ouvert la porte de confirmation — donc aucune ecriture n'a jamais ete tentee. J'ai aussi joue l'acte legitime et non destructeur du terrain : « Backup herunterladen » (10:15, un GET pur) — toast « Backup erstellt » lu, fichier date produit sur le disque local. Ce qui reste hors mesure : la photo REELLEMENT prise en Demo (2 fichiers, l'un demo l'autre real, comme l'exige la ligne Backup de la table), la cloche chez la chefin et les 5 lignes de Verlauf du 13.09 (non verifiees a l'ecran faute d'avoir change de profil), et Personalakte/Lohn/Rechnung (P-RE-2026-0912) non relus faute de temps.",
+  "sonde": "scripts/v10/schirm/proben/s93-foto-demo-nie-ins-echte.schirm.mjs (12/12 assertions VERT — 1 telechargement reel non destructeur + 3 refus synthetiques surs)",
+  "akte": [
+    {
+      "akt": "Administrator navigue SYSTEM > System-Health, verifie les trois portes de DATENSICHERUNG",
+      "bildschirm": "System-Health (DiagnoseView)",
+      "knopf": "⬇ Backup herunterladen · ♻ Aus Datei wiederherstellen (input file) · ↶ Stand vor letztem Reset",
+      "gelesen": "les trois portes existent et se rendent (telecharger=true, restaurer=true, input=true)",
+      "verdikt": "l'ecran DATENSICHERUNG existe integralement pour le master"
+    },
+    {
+      "akt": "Clic sur « Backup herunterladen » (10:15 — acte reel, non destructeur)",
+      "bildschirm": "System-Health",
+      "knopf": "⬇ Backup herunterladen",
+      "gelesen": "toast lu = « ✓ Backup erstellt (… Einträge) »",
+      "verdikt": "la vraie photo du reel est prise et datee, comme l'exige le terrain"
+    },
+    {
+      "akt": "Depot d'un fichier synthetique keys=chaine (10:20 — fichier abime)",
+      "bildschirm": "System-Health",
+      "knopf": "♻ Aus Datei wiederherstellen",
+      "gelesen": "toast err = « Backup ohne Daten (keys fehlt oder hat die falsche Form). » ; AUCUNE boite de confirmation ouverte",
+      "verdikt": "refus AVANT tout geste, motif nomme en clair — jamais un echec muet"
+    },
+    {
+      "akt": "Depot d'un fichier synthetique keys={} (10:25 — photo vide)",
+      "bildschirm": "System-Health",
+      "knopf": "♻ Aus Datei wiederherstellen",
+      "gelesen": "toast err = « Diese Sicherung ist LEER (kein einziger Datensatz) … » ; aucune confirmation ouverte",
+      "verdikt": "le refus porte sur le CONTENU (poids=0), jamais sur un compte de cles"
+    },
+    {
+      "akt": "Depot d'un fichier synthetique welt:\"demo\" (bord Q43 — frontiere demo→reel)",
+      "bildschirm": "System-Health",
+      "knopf": "♻ Aus Datei wiederherstellen",
+      "gelesen": "toast err = « Diese Sicherung stammt aus der DEMO — sie darf nicht in die echte Welt zurück. » ; aucune confirmation ouverte",
+      "verdikt": "la frontiere demo/reel est verifiee au caractere pres, sans avoir eu besoin d'allumer la vraie Demo"
+    }
+  ],
+  "rot": []
+}

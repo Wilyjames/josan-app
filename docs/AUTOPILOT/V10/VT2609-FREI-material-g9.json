@@ -1,0 +1,155 @@
+{
+  "joue_le": "2026-09-11T01:42:58.945Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-material",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-material",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-30T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-material",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Material-QR atteint"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-30|material|2 · Verlust Werkzeugkoffer (B06), Funkgeräte (B04) ; Schaden ATWS-Set (B03 : BLOCKED — 0/3 postes (Verlust/Schaden) posés et relus — manque : Werkzeugkoffer/B06 (buchen a échoué) ; Funkgeräte/B04 (buchen a échoué) ; ATWS-Set/B03 (buchen a échoué). double scan / code inconnu / caméra indisponible nécessitent une caméra réelle ou simulée, non rejoués"
+        }
+      ],
+      "mesures": {
+        "a9_diag_profil_bascule_absente": true,
+        "navi_wahl_planung_material_qr": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 12
+        },
+        "geste:2026-09-30|material|2:actions": {
+          "wk": {
+            "trouve": true,
+            "cible": {
+              "idx": 27,
+              "texte": "24.09.2026, 06:00 ➡ Ausgabe VT2609 Werkzeugkoffer 1 VT2609-B06 Nürnberg M14 Stefan Huber einsatzbereit erfasst von p-rolle-material@josan-test.invalid ↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑"
+            },
+            "ouvert": true,
+            "pasDeModal": true,
+            "etatModal": {
+              "modalPresent": false,
+              "modalTexte": null,
+              "toastTexte": "Nichts mehr draußen — bereits zurückgebucht"
+            }
+          },
+          "fk": {
+            "trouve": true,
+            "cible": {
+              "idx": 29,
+              "texte": "24.09.2026, 06:00 ➡ Ausgabe VT2609 Funkgerät 4 VT2609-B04 Saarbrücken M13 Piotr Zieliński einsatzbereit erfasst von p-rolle-material@josan-test.invalid ↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑"
+            },
+            "ouvert": true,
+            "pasDeModal": true,
+            "etatModal": {
+              "modalPresent": false,
+              "modalTexte": null,
+              "toastTexte": "Nichts mehr draußen — bereits zurückgebucht Nichts mehr draußen — bereits zurückgebucht"
+            }
+          },
+          "atws": {
+            "trouve": true,
+            "cible": {
+              "idx": 30,
+              "texte": "24.09.2026, 06:00 ➡ Ausgabe VT2609 ATWS-Set 1 VT2609-B03 Karlsruhe M11 Sarah Collins einsatzbereit erfasst von p-rolle-material@josan-test.invalid ↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑"
+            },
+            "ouvert": true,
+            "pasDeModal": true,
+            "etatModal": {
+              "modalPresent": false,
+              "modalTexte": null,
+              "toastTexte": "Nichts mehr draußen — bereits zurückgebucht Nichts mehr draußen — bereits zurückgebucht Nichts mehr draußen — bereits zurückgebucht"
+            }
+          }
+        },
+        "geste:2026-09-30|material|2:journal_apres": [
+          "07.10.2026, 06:00 ↩ Rückgabe VT2609 Signalmittel 2 VT2609-B07 Kaiserslautern Lager einsatzbereit erfasst von M10 Tobias Reim ✓ Rückgabe freigegeben · p-rolle-material@josan-test.invalid 07.10.2026, 06",
+          "07.10.2026, 06:00 ↩ Rückgabe VT2609 Absperrmaterial 2 VT2609-B05 Darmstadt Lager einsatzbereit erfasst von M02 Emre Kaya ✓ Rückgabe freigegeben · p-rolle-material@josan-test.invalid 07.10.2026, 06:00 ",
+          "07.10.2026, 06:00 ↩ Rückgabe VT2609 Werkzeugkoffer 1 VT2609-B03 Karlsruhe Lager einsatzbereit erfasst von M11 Sarah Collins ✓ Rückgabe freigegeben · p-rolle-material@josan-test.invalid 07.10.2026, 06:",
+          "06.10.2026, 06:00 ↩ Rückgabe VT2609 Warnmittel 2 VT2609-B06 Nürnberg Lager einsatzbereit erfasst von M14 Stefan Huber ✓ Rückgabe freigegeben · p-rolle-material@josan-test.invalid 06.10.2026, 06:00 📎 ",
+          "06.10.2026, 06:00 ↩ Rückgabe VT2609 Funkgerät 2 VT2609-B02 Mannheim Lager einsatzbereit erfasst von M09 Mehmet Yıldız ✓ Rückgabe freigegeben · p-rolle-material@josan-test.invalid 06.10.2026, 06:00 📎 ",
+          "06.10.2026, 06:00 ↩ Rückgabe VT2609 Funkgerät 2 VT2609-B01 Frankfurt Lager einsatzbereit erfasst von M03 Camille Perrin ✓ Rückgabe freigegeben · p-rolle-material@josan-test.invalid 06.10.2026, 06:00 \ud83d",
+          "01.10.2026, 06:00 ➡ Ausgabe VT2609 Warnmittel 2 VT2609-B06 Nürnberg M14 Stefan Huber einsatzbereit erfasst von p-rolle-material@josan-test.invalid ↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑",
+          "01.10.2026, 06:00 ↩ Rückgabe VT2609 BE-Set 1 VT2609-B02 Mannheim Lager defekt erfasst von M06 Andrei Popescu ✓ Rückgabe freigegeben · p-rolle-material@josan-test.invalid 01.10.2026, 06:00 📎 Foto öffn",
+          "30.09.2026, 06:00 ✖ Verlust VT2609 Werkzeugkoffer 1 VT2609-B06 Nürnberg M14 Stefan Huber verloren · Verlust — VT2609 Kampagne · Verlust constaté (VT2609 Werkzeugkoffer · VT2609-B06 Nürnberg · porteur ",
+          "30.09.2026, 06:00 ✖ Verlust VT2609 Funkgerät 4 VT2609-B04 Saarbrücken M13 Piotr Zieliński verloren · Verlust — VT2609 Kampagne · Verlust constaté (VT2609 Funkgerät · VT2609-B04 Saarbrücken · porteur M",
+          "30.09.2026, 06:00 ↩ Rückgabe VT2609 ATWS-Set 1 VT2609-B03 Karlsruhe Lager defekt erfasst von M11 Sarah Collins ✓ Rückgabe freigegeben · p-rolle-material@josan-test.invalid 30.09.2026, 06:00 📎 Foto öf",
+          "29.09.2026, 06:00 ➡ Ausgabe VT2609 Signalmittel 2 VT2609-B07 Kaiserslautern M10 Tobias Reim einsatzbereit erfasst von p-rolle-material@josan-test.invalid ↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑"
+        ],
+        "geste:2026-09-30|material|2": {
+          "statut": "BLOCKED",
+          "lu": {
+            "werkzeugkoffer_b06": {
+              "trouve": true,
+              "cible": {
+                "idx": 27,
+                "texte": "24.09.2026, 06:00 ➡ Ausgabe VT2609 Werkzeugkoffer 1 VT2609-B06 Nürnberg M14 Stefan Huber einsatzbereit erfasst von p-rolle-material@josan-test.invalid ↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑"
+              },
+              "ouvert": true,
+              "pasDeModal": true,
+              "etatModal": {
+                "modalPresent": false,
+                "modalTexte": null,
+                "toastTexte": "Nichts mehr draußen — bereits zurückgebucht"
+              }
+            },
+            "funkgeraete_b04": {
+              "trouve": true,
+              "cible": {
+                "idx": 29,
+                "texte": "24.09.2026, 06:00 ➡ Ausgabe VT2609 Funkgerät 4 VT2609-B04 Saarbrücken M13 Piotr Zieliński einsatzbereit erfasst von p-rolle-material@josan-test.invalid ↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑"
+              },
+              "ouvert": true,
+              "pasDeModal": true,
+              "etatModal": {
+                "modalPresent": false,
+                "modalTexte": null,
+                "toastTexte": "Nichts mehr draußen — bereits zurückgebucht Nichts mehr draußen — bereits zurückgebucht"
+              }
+            },
+            "atws_b03": {
+              "trouve": true,
+              "cible": {
+                "idx": 30,
+                "texte": "24.09.2026, 06:00 ➡ Ausgabe VT2609 ATWS-Set 1 VT2609-B03 Karlsruhe M11 Sarah Collins einsatzbereit erfasst von p-rolle-material@josan-test.invalid ↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑"
+              },
+              "ouvert": true,
+              "pasDeModal": true,
+              "etatModal": {
+                "modalPresent": false,
+                "modalTexte": null,
+                "toastTexte": "Nichts mehr draußen — bereits zurückgebucht Nichts mehr draußen — bereits zurückgebucht Nichts mehr draußen — bereits zurückgebucht"
+              }
+            },
+            "journal_apres": [
+              "07.10.2026, 06:00 ↩ Rückgabe VT2609 Signalmittel 2 VT2609-B07 Kaiserslautern Lager einsatzbereit erfasst von M10 Tobias Reim ✓ Rückgabe freigegeben · p-rolle-material@josan-test.invalid 07.10.2026, 06",
+              "07.10.2026, 06:00 ↩ Rückgabe VT2609 Absperrmaterial 2 VT2609-B05 Darmstadt Lager einsatzbereit erfasst von M02 Emre Kaya ✓ Rückgabe freigegeben · p-rolle-material@josan-test.invalid 07.10.2026, 06:00 ",
+              "07.10.2026, 06:00 ↩ Rückgabe VT2609 Werkzeugkoffer 1 VT2609-B03 Karlsruhe Lager einsatzbereit erfasst von M11 Sarah Collins ✓ Rückgabe freigegeben · p-rolle-material@josan-test.invalid 07.10.2026, 06:",
+              "06.10.2026, 06:00 ↩ Rückgabe VT2609 Warnmittel 2 VT2609-B06 Nürnberg Lager einsatzbereit erfasst von M14 Stefan Huber ✓ Rückgabe freigegeben · p-rolle-material@josan-test.invalid 06.10.2026, 06:00 📎 ",
+              "06.10.2026, 06:00 ↩ Rückgabe VT2609 Funkgerät 2 VT2609-B02 Mannheim Lager einsatzbereit erfasst von M09 Mehmet Yıldız ✓ Rückgabe freigegeben · p-rolle-material@josan-test.invalid 06.10.2026, 06:00 📎 ",
+              "06.10.2026, 06:00 ↩ Rückgabe VT2609 Funkgerät 2 VT2609-B01 Frankfurt Lager einsatzbereit erfasst von M03 Camille Perrin ✓ Rückgabe freigegeben · p-rolle-material@josan-test.invalid 06.10.2026, 06:00 \ud83d"
+            ]
+          },
+          "grund": "0/3 postes (Verlust/Schaden) posés et relus — manque : Werkzeugkoffer/B06 (buchen a échoué) ; Funkgeräte/B04 (buchen a échoué) ; ATWS-Set/B03 (buchen a échoué). double scan / code inconnu / caméra indisponible nécessitent une caméra réelle ou simulée, non rejoués"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

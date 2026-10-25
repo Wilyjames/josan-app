@@ -1,0 +1,123 @@
+{
+  "joue_le": "2026-09-04T23:50:53.524Z",
+  "rapport": "SCHIRM-VOIE2-MA.json",
+  "aufruf": "--serveur --url http://localhost:4195 --profil C:/Users/wilfr/JosanV10/couloirs/profil-s100-voie2 --filtre s100v2-confirm-ma",
+  "base": "http://localhost:4195",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "s100v2-confirm-ma",
+      "origine": "SZENARIEN-100-LAUF/2026-09-04/30.fix.json + 28.fix.json — ecran de repli du Mitarbeiter sans fiche",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le formulaire de connexion revient apres « Abmelden »"
+        },
+        {
+          "ok": true,
+          "phrase": "la session Mitarbeiter est nee (plus de formulaire)"
+        },
+        {
+          "ok": true,
+          "phrase": "S30/S28 ROUGE ecran_manquant : l'ecran ne reste PLUS bloque sur « Lädt … » indefiniment"
+        },
+        {
+          "ok": true,
+          "phrase": "un ecran de repli NOMME le fait (compte sans fiche Mitarbeiter)"
+        },
+        {
+          "ok": null,
+          "ohne_messung": true,
+          "phrase": "S30/S28 : la chaine complete depuis l'ecran Mitarbeiter (depot du Vorschuss/Schicht-Tausch, onglet Anträge) reste HORS DE PORTEE de cette sonde — le compte p-rolle-mitarbeiter n'a TOUJOURS aucune fiche Mitarbeiter liee (fait de provisionnement de cette phase, inchange depuis le reset du 04.09 au soir), donc aucun de ces ecrans n'est atteignable sans rattacher un Mitarbeiter P-KETTE au compte — geste qu'un mesureur seul, sur un compte partage par plusieurs voies EN CE MOMENT, ne prend pas."
+        },
+        {
+          "ok": false,
+          "phrase": "1 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://uvtruhrykxkvjutbzkup.supabase.co/auth/v1/logout?scope=global"
+        }
+      ],
+      "mesures": {
+        "s100v2ma_abmelden_clic": true,
+        "s100v2ma_secret_role_lisible": {
+          "da": true,
+          "longueur": 29
+        },
+        "s100v2ma_soumission": true,
+        "s100v2ma_etat_apres_login": {
+          "form": false,
+          "corps": "Kein Mitarbeiter-Datensatz Dieses Konto ist mit keinem Mitarbeiter verknüpft. Bitte wende dich an die Disposition. p-rolle-mitarbeiter@josan-test.invalid Abmelden"
+        },
+        "s100v2ma_a_vu_ladt_transitoire": false,
+        "s100v2ma_ecran_repli_reconnu": true,
+        "s100v2ma_adresse_compte_affichee": true,
+        "s100v2ma_bouton_abmelden_sur_repli": true,
+        "s100v2ma_deconnecte_en_fin_de_sonde": true,
+        "s100v2ma_bilan": {
+          "seme": [],
+          "rendu": "rien a rendre — la session est deconnectee en fin de sonde, aucune ecriture n'a ete tentee (le compte n'a pas de fiche Mitarbeiter, donc aucun formulaire de depot n'etait atteignable)"
+        }
+      },
+      "console_erreurs": [
+        "Failed to load resource: the server responded with a status of 403 () @ https://uvtruhrykxkvjutbzkup.supabase.co/auth/v1/logout?scope=global"
+      ],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "ROUGE",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-s100-voie2",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 3.4,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-05T00:46:12.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_formular",
+    "grund": "l'ecran ne montre pas le formulaire de connexion (etat « angemeldet ») : il n'y a rien a connecter",
+    "karte": "carte de couloir « s100-voie2 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-04T23:39:46.573Z (session copiee : non)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

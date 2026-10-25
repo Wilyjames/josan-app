@@ -1,0 +1,304 @@
+{
+  "joue_le": "2026-10-01T13:49:18.127Z",
+  "rapport": "VT2609-RZ-chefin-rz-be-gf.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-chefin --filtre rz-be-gf",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-be-gf",
+      "origine": "VT2609 · bloc BE (BE-PLAN.json, profil gf)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|gf|chefin-kosten-zuordnung · Kosten-Zuordnung / Kostenmodell — lire et corriger la répartition : BLOCKED — aucune categorie de l inventaire n est a la fois au standard ET vide sur l annee (sous-ligne sans chiffre, 0,00 €, sans position a regle propre). Regler une categorie qui porte des positions rebascule TOUTES ses positions, toutes dates confondues (grep « kostenmodell: { ...(S.einstellungen.kostenmodell » dans src/modules/statistik/repository.js) : la Rentabilität de chantiers de la campagne changerait le temps de la mesure, et le verrou du mois clos ne l arreterait pas — il est inerte hors periode « monat » (grep « const monat = periode === » dans src/modules/statistik/components/KostenInventar.jsx : le « monat » passe a monatsWache vaut null partout ailleurs)"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "FVMdxoLn",
+          "seite": "FVMdxoLn",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "sw_ruhe": {
+          "ok": true,
+          "navigiert": false,
+          "s": 0.7,
+          "stand": {
+            "seite": "FVMdxoLn",
+            "marke": "muxti601cgl18",
+            "servi": "FVMdxoLn",
+            "sw": "da",
+            "aktiv": true,
+            "installing": false,
+            "waiting": false,
+            "build": "FVMdxoLn",
+            "kontrolliert": true
+          },
+          "servi": "FVMdxoLn",
+          "wie": "service worker au build de la page (FVMdxoLn)"
+        },
+        "ladewache_geschlossen": {
+          "geschlossen": true,
+          "wo": "anfang",
+          "seit_navigation_ms": 10703,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "bloc-be": {
+          "profil": "gf",
+          "gefragt": 1,
+          "bekannt": 33
+        },
+        "navi_wahl_statistik_rentabilit_t_je_baustelle": {
+          "wo": "data-view",
+          "imGruppe": 4,
+          "imMenu": 62
+        },
+        "navi_wahl_statistik_kosten_zuordnung": {
+          "wo": "data-view",
+          "imGruppe": 4,
+          "imMenu": 62
+        },
+        "geste:BE|gf|chefin-kosten-zuordnung": {
+          "statut": "BLOCKED",
+          "lu": {
+            "periode": {
+              "ok": true,
+              "wie": "deja active sur la barre de rentab",
+              "vorher": {
+                "periode": null,
+                "quelle": "aucun marqueur de periode sur cet ecran",
+                "roh": "ni barre .st-period ni section 🧮",
+                "merk": {
+                  "roh": "clef absente",
+                  "wie_das_haus_sie_liest": "jahr (gemerktePeriode retombe la)"
+                }
+              },
+              "nachher": {
+                "periode": "jahr",
+                "quelle": "barre .st-period",
+                "roh": "bouton n°4 « Jahr »",
+                "merk": {
+                  "roh": "clef absente",
+                  "wie_das_haus_sie_liest": "jahr (gemerktePeriode retombe la)"
+                }
+              },
+              "merk": null,
+              "auf_statzuord": {
+                "periode": "jahr",
+                "quelle": "pastille 🧮",
+                "roh": "2026",
+                "merk": {
+                  "roh": "clef absente",
+                  "wie_das_haus_sie_liest": "jahr (gemerktePeriode retombe la)"
+                }
+              },
+              "nachbesserung": null
+            },
+            "nav": "libelle actif",
+            "kostenmodell": {
+              "zeilen": 11,
+              "angepasst_vorher": 0,
+              "kopf": {
+                "inventar": "KOSTEN-INVENTAR (11)",
+                "inventar_chips": [
+                  "2026",
+                  "47358,22 €"
+                ],
+                "vorschlaege": "KOSTEN-ZUORDNUNG — VORSCHLÄGE (117)",
+                "erledigt": "BEREITS ZUGEORDNET (28)"
+              },
+              "kandidaten": [
+                {
+                  "kategorie": "Unterkunft & Miete",
+                  "wirkung": "pauschal_tage",
+                  "standard": true,
+                  "leer": false,
+                  "betrag": "8833,00 €",
+                  "eigene_regel": true
+                },
+                {
+                  "kategorie": "Kraftstoff (tatsächlich ausgezahlt)",
+                  "wirkung": "pauschal_tage",
+                  "standard": true,
+                  "leer": false,
+                  "betrag": "8400,00 €",
+                  "eigene_regel": true
+                },
+                {
+                  "kategorie": "Material",
+                  "wirkung": "direkt",
+                  "standard": true,
+                  "leer": false,
+                  "betrag": "7150,00 €",
+                  "eigene_regel": true
+                },
+                {
+                  "kategorie": "Steuern & Versicherungen (Kfz)",
+                  "wirkung": "pauschal_tage",
+                  "standard": true,
+                  "leer": false,
+                  "betrag": "6640,00 €",
+                  "eigene_regel": true
+                },
+                {
+                  "kategorie": "Fremdleistung",
+                  "wirkung": "pauschal_tage",
+                  "standard": true,
+                  "leer": false,
+                  "betrag": "4481,50 €",
+                  "eigene_regel": true
+                },
+                {
+                  "kategorie": "Verpflegung",
+                  "wirkung": "pauschal_tage",
+                  "standard": true,
+                  "leer": false,
+                  "betrag": "3750,00 €",
+                  "eigene_regel": true
+                },
+                {
+                  "kategorie": "Freie Kategorien",
+                  "wirkung": "pauschal_tage",
+                  "standard": true,
+                  "leer": false,
+                  "betrag": "3728,40 €",
+                  "eigene_regel": true
+                },
+                {
+                  "kategorie": "Leasing & Miete",
+                  "wirkung": "pauschal_tage",
+                  "standard": true,
+                  "leer": false,
+                  "betrag": "1800,00 €",
+                  "eigene_regel": true
+                },
+                {
+                  "kategorie": "Ausbildung & Schulungen",
+                  "wirkung": "pauschal_tage",
+                  "standard": true,
+                  "leer": false,
+                  "betrag": "1472,32 €",
+                  "eigene_regel": true
+                },
+                {
+                  "kategorie": "PSA & Kleidung",
+                  "wirkung": "pauschal_tage",
+                  "standard": true,
+                  "leer": false,
+                  "betrag": "850,00 €",
+                  "eigene_regel": true
+                },
+                {
+                  "kategorie": "Verwaltung",
+                  "wirkung": "pauschal_tage",
+                  "standard": true,
+                  "leer": false,
+                  "betrag": "253,00 €",
+                  "eigene_regel": true
+                }
+              ],
+              "zeilen_ohne_label": 0
+            },
+            "zuordnung": null
+          },
+          "grund": "aucune categorie de l inventaire n est a la fois au standard ET vide sur l annee (sous-ligne sans chiffre, 0,00 €, sans position a regle propre). Regler une categorie qui porte des positions rebascule TOUTES ses positions, toutes dates confondues (grep « kostenmodell: { ...(S.einstellungen.kostenmodell » dans src/modules/statistik/repository.js) : la Rentabilität de chantiers de la campagne changerait le temps de la mesure, et le verrou du mois clos ne l arreterait pas — il est inerte hors periode « monat » (grep « const monat = periode === » dans src/modules/statistik/components/KostenInventar.jsx : le « monat » passe a monatsWache vaut null partout ailleurs)",
+          "be": [
+            "chefin-kosten-zuordnung"
+          ]
+        },
+        "schreibungen_vor_schliessen": {
+          "sekunden": 1.8,
+          "noch_in_flug": 0
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-chefin",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 2.9,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "maOhneAkte": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-10-01T14:17:37.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-chefin\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false,
+    "ladewache": null
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

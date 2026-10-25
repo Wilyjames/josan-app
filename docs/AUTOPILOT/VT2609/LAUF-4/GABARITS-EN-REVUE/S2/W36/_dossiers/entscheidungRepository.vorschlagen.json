@@ -1,0 +1,165 @@
+{
+ "tor": "entscheidungRepository.vorschlagen",
+ "herkunft": "src/diagnose/gate-sweep.json#entscheidungRepository.vorschlagen (src/modules/statistik/entscheidungen.js:60)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "daten": 5,
+  "akteur": 5,
+  "basis": 3,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "statistiker: rentab",
+  "master: verlauf",
+  "kraftstoff: glocke",
+  "projektmanager: rentab",
+  "gf: rentab"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|statistiker|passage|entscheidungRepository.vorschlagen#kontrolle",
+  "akteur": {
+   "profil": "statistiker",
+   "konto": "p-rolle-statistiker"
+  },
+  "eingabe": {
+   "daten": {
+    "baustelle": "VT2609-B04 Saarbrücken",
+    "problem": "Kraftstoff B04 liegt über dem Plan",
+    "massnahme": "Tankbelege je Fahrt prüfen und Fahrgemeinschaft nutzen",
+    "verantwortlich": "Hakan Öz",
+    "bereich": "kraftstoff",
+    "kostenAktuell": 1300,
+    "potenzialKosten": 300,
+    "potenzialErloes": 0,
+    "frist": "2026-12-09",
+    "vertrauen": "mittel"
+   },
+   "akteur": "Jonas Reuter",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:statistik_entscheidungen"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Jonas Reuter : une proposition de décision (problème, mesure, responsable, potentiel) par Baustelle dans state:statistik_entscheidungen (entscheidungRepository.vorschlagen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|statistiker|passage|entscheidungRepository.vorschlagen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "daten",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|projektmanager|falscher-akteur|entscheidungRepository.vorschlagen#kontrolle",
+   "profil": "projektmanager",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "daten",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|veraltet|entscheidungRepository.vorschlagen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "daten",
+    "akteur",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-26|statistiker|recht-entzogen|entscheidungRepository.vorschlagen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "daten",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|statistiker|ohne-m2|entscheidungRepository.vorschlagen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "daten",
+    "akteur"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-26|statistiker|funktion|statistiker-entscheidung-vorschlagen#v3",
+   "rezept": {
+    "familie": "be/statistiker-2.mjs",
+    "anker": [
+     "statistiker-entscheidung-vorschlagen"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-26",
+    "unterkunft": "VT2609-U01 Mannheim",
+    "mitarbeiter": "M01",
+    "monat": "2026-11",
+    "text": "VT2609 · Wirtschafts-Cockpit › Entscheidung vorschlagen"
+   }
+  },
+  {
+   "id": "2026-12-07|statistiker|entscheidung-vorschlagen|B04#v3",
+   "rezept": {
+    "anker": [
+     "chefin-rentab-defizit"
+    ],
+    "schirm": "entscheidungen",
+    "schritte": [
+     {
+      "geh": "entscheidungen"
+     },
+     {
+      "klick": ".sec button.btn-ghost.sm",
+      "nav": true
+     },
+     {
+      "klick": "button.btn-prim.uk-btn"
+     }
+    ]
+   },
+   "eingabe": {
+    "baustelle": "B04",
+    "vorschlag": "Fremdleistung reduzieren"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "statistiker",
+   "funktion": "Wirtschafts-Cockpit › Entscheidung vorschlagen",
+   "input": "Formulaire : Problem, Entscheidung/Maßnahme, Verantwortlich, Bereich (lohn/kraftstoff/fuhrpark/unterkunft/material/erloes/sonstiges), potentiel d'éco…",
+   "anker": "statistiker-entscheidung-vorschlagen",
+   "szenario": "BE|statistiker|statistiker-entscheidung-vorschlagen"
+  }
+ ]
+}

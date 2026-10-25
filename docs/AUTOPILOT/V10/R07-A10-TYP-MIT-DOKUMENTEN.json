@@ -1,0 +1,77 @@
+{
+ "am": "2026-08-29T11:43:49.980Z",
+ "etapes": [
+  {
+   "pas": "etat_avant",
+   "ok": true
+  },
+  {
+   "pas": "type_cree",
+   "ok": true
+  },
+  {
+   "pas": "document_depose",
+   "ok": true
+  },
+  {
+   "pas": "suppression_refusee_tant_que_porte",
+   "ok": true
+  },
+  {
+   "pas": "document_retire",
+   "ok": true
+  },
+  {
+   "pas": "contre_epreuve",
+   "ok": true
+  }
+ ],
+ "session_ok": true,
+ "avant": {
+  "dokumentTypenAnzahl": 6,
+  "typPresent": false,
+  "typId": null,
+  "docsDuTypeAnzahl": 0,
+  "maId": "35th0hq"
+ },
+ "apres_creation": {
+  "dokumentTypenAnzahl": 7,
+  "typPresent": true,
+  "typId": "909aecbc-e9ff-4f0f-9aed-0443cc4f0a07",
+  "docsDuTypeAnzahl": 0,
+  "maId": "35th0hq"
+ },
+ "apres_depot": {
+  "dokumentTypenAnzahl": 7,
+  "typPresent": true,
+  "typId": "909aecbc-e9ff-4f0f-9aed-0443cc4f0a07",
+  "docsDuTypeAnzahl": 1,
+  "maId": "35th0hq"
+ },
+ "toast_refus_texte": null,
+ "toast_refus_vu": false,
+ "apres_tentative1": {
+  "dokumentTypenAnzahl": 7,
+  "typPresent": true,
+  "typId": "909aecbc-e9ff-4f0f-9aed-0443cc4f0a07",
+  "docsDuTypeAnzahl": 1,
+  "maId": "35th0hq"
+ },
+ "apres_retrait_dok": {
+  "dokumentTypenAnzahl": 7,
+  "typPresent": true,
+  "typId": "909aecbc-e9ff-4f0f-9aed-0443cc4f0a07",
+  "docsDuTypeAnzahl": 0,
+  "maId": "35th0hq"
+ },
+ "toast_succes_vu": false,
+ "final": {
+  "dokumentTypenAnzahl": 6,
+  "typPresent": false,
+  "typId": null,
+  "docsDuTypeAnzahl": 0,
+  "maId": "35th0hq"
+ },
+ "verdict": "A_EXAMINER",
+ "erreurs_console": []
+}

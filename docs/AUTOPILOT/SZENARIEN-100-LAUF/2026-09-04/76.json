@@ -1,0 +1,33 @@
+{
+  "nr": "S76",
+  "titre": "Rentabilität über vier Perioden, und das Kostenmodell von Hand",
+  "joue_le": "2026-09-05",
+  "joue_par": "mesureur voie1 (Sonnet), scripts/v10/schirm/proben/s76-voie1.schirm.mjs -> _s76-80-pilotage-gemeinsam.mjs#s76",
+  "verdikt": "ROUGE",
+  "motif": "Un defaut REPRODUIT A L'ECRAN, deux fois de suite avec le meme resultat : le selecteur de periode (tag/woche/monat/jahr) de STATISTIK > Rentabilität je Baustelle ne survit pas a un F5 — bascule sur « Woche », rechargement, retombe sur « Jahr ». Le reste du tableau d'impact (KostenInventar/Kosten-Zuordnung, Kostenmodell, Defizit-Analyse, GfCockpit, Lohn-Monat inchange, Verlauf) a ete atteint a l'ecran sous le role reel — reconnaissance seulement, aucune ecriture chiffree testee : la base d'exploitation est videe de Lohn/Kraftstoff/Unterkunft/Material depuis le reset du 04.09 au soir, et aucun chantier P-4101../4105 de la troupe Auteur4 n'est present dans Stammdaten a l'instant du lauf (aucune autre voie ne l'avait semee non plus).",
+  "akte": [
+    { "akt": "Connexion + role Administrator (master, icone langue-agnostique)", "bildschirm": "AuthGate -> Profil wählen -> barre laterale", "knopf": "tuile 👑 (icone, la langue de depart du couloir etait ro)", "gelesen": "session vivante, groupe PROTOKOLL present", "verdikt": "OK" },
+    { "akt": "Bascule role Statistiker", "bildschirm": "Profil wechseln", "knopf": "tuile « Statistiker »", "gelesen": "role actif", "verdikt": "OK" },
+    { "akt": "Atteindre KostenInventar (Kosten-Zuordnung)", "bildschirm": "STATISTIK > Kosten-Zuordnung", "knopf": "entree de menu", "gelesen": "ecran rendu, KostenInventar + ZuordnungTab presents ; file « offen » vide (base sans Lohn/Kraftstoff/Unterkunft/Material)", "verdikt": "reconnaissance, non contredit" },
+    { "akt": "Lire le selecteur de periode par defaut", "bildschirm": "STATISTIK > Rentabilität je Baustelle", "knopf": "PeriodSwitch", "gelesen": "« Jahr » actif au depart", "verdikt": "OK" },
+    { "akt": "Cliquer « Woche »", "bildschirm": "STATISTIK > Rentabilität je Baustelle", "knopf": "bouton « Woche » du PeriodSwitch", "gelesen": "« Woche » devient actif", "verdikt": "OK" },
+    { "akt": "F5 (rechargement complet) puis retour au meme ecran", "bildschirm": "STATISTIK > Rentabilität je Baustelle (apres reload + re-authentification role)", "knopf": "-", "gelesen": "le PeriodSwitch affiche « Jahr », pas « Woche »", "verdikt": "ROUGE — periode NON memorisee" },
+    { "akt": "Atteindre Kostenmodell", "bildschirm": "STATISTIK > Kostenmodell", "knopf": "entree de menu", "gelesen": "ecran rendu (KostenTab), mention « pauschal » presente", "verdikt": "reconnaissance" },
+    { "akt": "Atteindre Defizit-Analyse", "bildschirm": "STATISTIK > Defizit-Analyse", "knopf": "entree de menu", "gelesen": "ecran rendu (DefizitTab)", "verdikt": "reconnaissance" },
+    { "akt": "Atteindre Zahlen-Cockpit (GfCockpit)", "bildschirm": "GESCHÄFTSFÜHRUNG > Zahlen-Cockpit", "knopf": "entree de menu, sous role Geschäftsführung", "gelesen": "ecran rendu", "verdikt": "reconnaissance" },
+    { "akt": "Atteindre Lohn-Monat (preuve d'inchangement)", "bildschirm": "VERWALTUNG > Lohn-Monat", "knopf": "entree de menu, Administrator", "gelesen": "ecran rendu, aucune ecriture tentee", "verdikt": "OK (inchange, c'est la preuve)" },
+    { "akt": "Atteindre Verlauf", "bildschirm": "PROTOKOLL > Verlauf (wer hat was getan)", "knopf": "entree de menu", "gelesen": "ecran rendu", "verdikt": "reconnaissance" }
+  ],
+  "rot": [
+    {
+      "was": "STATISTIK (Rentabilität) — le selecteur de periode tag/woche/monat/jahr",
+      "wo": "STATISTIK > Rentabilität je Baustelle, PeriodSwitch, role Statistiker",
+      "erwartet": "la periode choisie (« Woche ») reste affichee apres un F5 (bord (3) du recit S76)",
+      "gelesen": "apres F5 (et re-authentification du role), le selecteur retombe sur « Jahr » — reproduit deux fois de suite",
+      "ecran_manquant": false
+    }
+  ],
+  "gesaet": [],
+  "sol_rendu": "aucun semis — reconnaissance et bord de persistance seulement, aucune ecriture",
+  "sonde": "scripts/v10/schirm/proben/_s76-80-pilotage-gemeinsam.mjs#s76 (rapport SCHIRM-VOIE1.json, laufs successifs)"
+}

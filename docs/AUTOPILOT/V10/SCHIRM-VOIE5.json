@@ -1,0 +1,224 @@
+{
+  "joue_le": "2026-09-05T08:37:18.884Z",
+  "rapport": "SCHIRM-VOIE5.json",
+  "aufruf": "--serveur --url http://localhost:4198 --profil C:/Users/wilfr/JosanV10/couloirs/profil-s100-voie5 --filtre s15-confirmation-voie5",
+  "base": "http://localhost:4198",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "s15-confirmation-voie5",
+      "origine": "SZENARIEN-100-TERRAIN.md l.638 — S15, passage de confirmation (docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/15.fix.json)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session vivante au depart"
+        },
+        {
+          "ok": true,
+          "phrase": "role Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "Stammdaten atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "P-KETTE-S15CONF porte un nom lisible dans Stammdaten (semis pour ce passage de confirmation)"
+        },
+        {
+          "ok": true,
+          "phrase": "Wochenplan atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "Durchführung atteint"
+        },
+        {
+          "ok": false,
+          "phrase": "2 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/functions/v1/admin-accounts"
+        }
+      ],
+      "mesures": {
+        "s15c_elena_deja_presente": true,
+        "s15c_diag_deja_seme": "P-KETTE-S15CONF portait deja le sol d'un passage precedent",
+        "s15c_loehne_structure": {
+          "ok": true,
+          "vertragOptions": [
+            {
+              "v": "",
+              "t": "— kein Vertrag —"
+            },
+            {
+              "v": "geringfuegig_36",
+              "t": "Geringfügig 36 h (SAKRA)"
+            },
+            {
+              "v": "geringfuegig_40",
+              "t": "Geringfügig 40 h"
+            },
+            {
+              "v": "teilzeit_80",
+              "t": "Teilzeit 80 h"
+            },
+            {
+              "v": "teilzeit_80_oz",
+              "t": "Teilzeit 80 h · ohne Zuschläge"
+            },
+            {
+              "v": "teilzeit_100",
+              "t": "Teilzeit 100 h"
+            },
+            {
+              "v": "teilzeit_100_oz",
+              "t": "Teilzeit 100 h · ohne Zuschläge"
+            },
+            {
+              "v": "werkstudent_80",
+              "t": "Werkstudent 80 h"
+            },
+            {
+              "v": "vollzeit_168",
+              "t": "Vollzeit 168 h → 168 h"
+            }
+          ],
+          "stklOptions": [
+            "",
+            "1",
+            "2",
+            "3",
+            "4",
+            "5",
+            "6"
+          ],
+          "aStd": true
+        },
+        "s15c_clic_ajouter_baustelle": true,
+        "s15c_kasten": {
+          "kastenOk": true,
+          "jourOk": true,
+          "ligneAjoutee": true,
+          "funktionPosee": false,
+          "nomPose2": true,
+          "persiste": true
+        },
+        "s15c_df_ligne_visible_avant": true,
+        "s15c_durchfuehrung_bulk": {
+          "clicBulk": true,
+          "boiteOk": true
+        },
+        "s15c_ligne_cible_avant_suppression": null,
+        "s15c_datencenter_entfernt": {
+          "mot_entfernt_present": true,
+          "cible_encore_en_tete": true
+        },
+        "s15c_akte": [
+          {
+            "akt": "master seme P-KETTE-S15CONF (Stammdaten > Mitarbeiter, + Vertrag Vollzeit + StKl 1 + Grundlohn 14,00 €/h dans STUNDENLOEHNE)",
+            "bildschirm": "STAMMDATEN",
+            "knopf": "+ Mitarbeiter",
+            "gelesen": "{\"semisOk\":true,\"loehneStructure\":true}",
+            "verdikt": "VERT — fiche et taux poses"
+          },
+          {
+            "akt": "master seme le Kasten BS-KETTE-S15CONF (Wochenplan, semaine courante, jour Di 01.09.2026 reel), y ajoute P-KETTE-S15CONF (Funktion 100 SI)",
+            "bildschirm": "WOCHENPLAN",
+            "knopf": "+ Baustelle puis + Mitarbeiter",
+            "gelesen": "kastenOk=true jourOk=true funktionPosee=false nomPose=true nom encore visible apres saisie (persiste, pas refuse par darfEingeplantWerden) : true",
+            "verdikt": "VERT — Schicht semee, le nom persiste (la fiche existe desormais dans Stammdaten, cf n343/Q17(c))"
+          },
+          {
+            "akt": "master ouvre KOMMUNIKATION > Durchführung et clique « Alle offenen als durchgeführt bestätigen », confirme la boite",
+            "bildschirm": "DURCHFÜHRUNG",
+            "knopf": "✓ Alle offenen als durchgeführt bestätigen",
+            "gelesen": "clic=true boite confirmee=true",
+            "verdikt": "VERT — la Schicht de P-KETTE-S15CONF est marquee durchgeführt (Ist-Zeiten = Plan)"
+          },
+          {
+            "akt": "master ouvre Lohn (automatisch) > Lohn-Monat (mois reel courant) et lit la ligne P-KETTE-S15CONF AVANT toute suppression",
+            "bildschirm": "LOHN-MONAT — AUTOMATISCH",
+            "knopf": "n/a (lecture)",
+            "gelesen": "ligne P-KETTE-S15CONF absente (la Schicht durchgeführt de l'acte 2c n'a pas produit de paie)",
+            "verdikt": "ROUGE — aucune paie a lire malgre le semis+durchführung"
+          },
+          {
+            "akt": "geste de suppression + double tirage DATEV",
+            "bildschirm": "n/a",
+            "knopf": "n/a",
+            "gelesen": "non joue : aucune ligne P-KETTE-S15CONF lisible ce mois",
+            "verdikt": "non lue — condition prealable manquante (voir akte precedent)"
+          },
+          {
+            "akt": "master relit VERWALTUNG > Stammdaten apres la suppression : le mot « entfernt » existe-t-il quelque part, P-KETTE-S15CONF n'est-il plus dans la liste active ?",
+            "bildschirm": "STAMMDATEN",
+            "knopf": "n/a",
+            "gelesen": "{\"mot_entfernt_present\":true,\"cible_encore_en_tete\":true}",
+            "verdikt": "INFO — a verifier sur capture"
+          }
+        ]
+      },
+      "console_erreurs": [
+        "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/functions/v1/admin-accounts",
+        "Failed to load resource: the server responded with a status of 401 () @ https://uvtruhrykxkvjutbzkup.supabase.co/functions/v1/admin-accounts"
+      ],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "ROUGE",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-s100-voie5",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 4.4,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-05T09:15:24.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_formular",
+    "grund": "l'ecran ne montre pas le formulaire de connexion (etat « angemeldet ») : il n'y a rien a connecter",
+    "karte": "carte de couloir « s100-voie5 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-05T08:14:53.761Z (session copiee : non)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

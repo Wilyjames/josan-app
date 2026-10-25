@@ -1,0 +1,44 @@
+{
+  "nr": "S16",
+  "rolle": "korrektor",
+  "datum": "2026-09-05",
+  "repariert": [
+    {
+      "was": "Notifications — la facture posee sur un chantier ne sonnait nulle part. La porte d'attribution (rechnungRepository.bestaetigen), par laquelle passent les TROIS surfaces (LN-Management, Baustellen-Postfach, Finanzen/« Rechnungs-Nr. (Kasten) »), ecrivait le sidecar d'audit + le Verlauf et n'envoyait AUCUN avis. Le tableau d'impact S16 attend deux cloches : chefin et projektmanager, « Rechnung <Nr> · <Betrag> · <Baustelle> ». Ajoute : RECHNUNG_GLOCKE_EMPFAENGER = [chefin, projektmanager], meldeZuordnung() avec id deterministe (un acte = une cloche, un montant corrige remplace l'avis), cible ouvrable ziel.view=postfach (les deux profils l'ont dans DISPO_ALLOW), non bloquante (n°82 : une cloche qui echoue ne defait pas une attribution deja ecrite). zeitraumZuordnen() envoie UNE cloche pour le lot qui NOMME les chantiers touches (n°274 : « tout ecart doit etre VISIBLE »). Sans numero de facture : aucune cloche (n°278).",
+      "wo": "src/modules/ln/rechnungRepository.js — bestaetigen() et zeitraumZuordnen()",
+      "beweis": "banc neuf src/modules/ln/__tests__/agenten-szenario-s16-rechnung-glocke.test.js, 8 cas verts : ② les deux cloches portent RE-2026-0912 · 11305,08 € · BS-KETTE-NORD ; ③ lohn/kraftstoff/material/unterkunft ne recoivent rien ; ④ trois poses du meme geste = une cloche ; ⑤ 11263,54 remplace par 11305,08 ; ⑥ sans numero, zero cloche et l'attribution passe quand meme ; ⑦ Leistungszeitraum = une cloche nommant NORD et SUED ; ⑧ un refus ne sonne pas. npx vitest run src/modules/ln src/modules/notifications src/__tests__/audit.ln-rechnung.test.js n273 n278 --no-file-parallelism : 62 fichiers / 870 tests verts. npx eslint : muet."
+    }
+  ],
+  "offen": [
+    {
+      "was": "« Une facture, un chantier — rattachement multiple REFUSE » : le scenario S16 exige un refus que TROIS regles ecrites de la maison contredisent. (1) Le banc n°274 (src/lib/__tests__/n274-eine-rechnung-zwei-baustellen.test.js, cas ⑦/⑧) mesure en production RK-2026-3 · 337,80 € posee sur deux chantiers : l'argent se coupe au prorata des minutes nettes (225,20 / 112,60), la classe metier reste `zugeordnet` des deux cotes, et le banc ecrit noir sur blanc « c'est le SILENCE qui etait le defaut, pas l'attribution ». (2) rechnungRepository.zeitraumZuordnen() existe pour attribuer UNE Nr a TOUTES les Baustellen d'un Leistungszeitraum (Wortlaut §88). (3) istSammelZeile() (lib/geld.js) accorde une dispense explicite aux Sammelrechnungen (plusieurs A-Nummern ou drapeau `sammel`). Refuser le rattachement multiple casserait ces trois regles et le banc n°274 avec elles. JE NE TRANCHE PAS. Question a Wilfrid : la regle S16 remplace-t-elle le n°274 (refus dur, prorata supprime, zeitraumZuordnen limite a un seul nom de chantier) — ou le scenario doit-il lire « rattachement multiple SIGNALE et nomme » ? Chiffres du cas de reference : 337,80 € → 225,20 / 112,60 ; cas S16 : 11 305,08 € sur BS-KETTE-NORD + BS-KETTE-SUED donnerait un prorata, pas un refus.",
+      "wo": "src/lib/geld.js (doppelteZuordnung, istSammelZeile), src/modules/ln/rechnung.js, src/modules/ln/rechnungRepository.js"
+    },
+    {
+      "was": "Verlauf — le tableau S16 attend 3 lignes (creation · refus de rattachement multiple · refus de la Zuordnung). Deux existent aujourd'hui et sont ecrites : `ln/rechnung_manuell_zugeordnet` (ou `rechnung_manuell_erfasst` sans numero) et `statistik/kosten_zuordnung` avec vorher/nachher + akteur. La troisieme (refus de rattachement) n'existe pas parce que le refus n'existe pas : elle depend du point precedent. Si Wilfrid tranche pour le refus dur, la ligne se pose au meme endroit que les deux autres.",
+      "wo": "src/modules/ln/rechnungRepository.js, src/modules/statistik/repository.js"
+    },
+    {
+      "was": "Unterkunft — « 378,00 € imputes, ligne Unterkunft de la rentabilite ». La rentabilite compose son cout de CINQ parts et de cinq seulement : lohn + kraftstoff + material + sonstige + pauschal (statistik/logic.js l.936, garde par le banc n°77 rentabilitaet-spalten.test.js ①). Les couts d'Unterkunft arrivent bien (sammler.js kostenAusUnterkunft, kategorie `unterkunft`) mais tombent dans `sonstigeCt` : on les lit NOMMES dans le Kosten-Inventar sous « Unterkunft & Miete », pas en colonne propre de la rentabilite. Ajouter une sixieme colonne change la surface de l'argent (ecran + CSV + PDF/Excel, le banc n°77 exige les trois a la fois) : je ne le fais pas de mon chef. Question : sixieme colonne Unterkunft, ou le scenario lit-il le Kosten-Inventar ?",
+      "wo": "src/modules/statistik/logic.js (kostenCt, l.936), src/modules/statistik/components/StatistikBereich.jsx (tbl st-rent), src/modules/statistik/kostenKategorien.js"
+    }
+  ],
+  "falsche_rot": [
+    {
+      "was": "Kraftstoff — « cout net repris, 41,84 €, jamais 89,47 € ». Aucun defaut : betragDerAnfrage() (modules/kraftstoff/logic.js) rend le montant FREIGEGEBEN (effectivement verse) et retombe sur le Vorschlag seulement s'il n'y a pas de decision ; kostenAusKraftstoff() (statistik/sammler.js) ne collecte que les Anfragen genehmigt ; la categorie s'affiche « Kraftstoff (tatsachlich ausgezahlt) ». Le brut 89,47 € du Tankbeleg n'a aucun chemin vers la rentabilite. Cellule non lue faute de sol, pas faute de porte.",
+      "wo": "src/modules/kraftstoff/logic.js, src/modules/statistik/sammler.js"
+    },
+    {
+      "was": "Kosten-Zuordnung — « 1 proposition refusee, statut vorgeschlagen → abgelehnt, decideur Frau Josan ». La porte existe entiere : statistikRepository.zuordnungSetzen({status,'abgelehnt'}) et zuordnungenEntscheiden() (masse), avec herkunftFelder(akteur) (« dans tout les zuordnung il doit avoir le nom et la date »), garde du mois clos (monatsWache), logEreignis domaine `statistik` action `kosten_zuordnung` avec vorher/nachher, invalidation et cloche. Rien a construire : la cellule etait non exercee, pas absente."
+    }
+  ],
+  "fichiers": [
+    "src/modules/ln/rechnungRepository.js",
+    "src/modules/ln/__tests__/agenten-szenario-s16-rechnung-glocke.test.js",
+    "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/S16.fix.json"
+  ],
+  "tests_verts": true,
+  "i18n_manquant": [],
+  "css_manquant": [],
+  "notes": "Le rendu du mesureur porte neuf rouges dont NEUF marques « non lue » : aucun n'est un rouge mesure, tous viennent d'un sol vide (0/0 equipe, aucune facture saisie). Je n'ai donc corrige que ce que le CODE prouve manquant, et signale le reste. Pour le prochain mesureur de S16 : (a) le montant s'ecrit « 11305,08 € » — euro() de lib/format.js ne pose pas de separateur de milliers, ne cherchez pas « 11.305,08 » ; (b) les 378,00 € d'Unterkunft se lisent au Kosten-Inventar sous « Unterkunft & Miete », pas en colonne de la rentabilite ; (c) les deux cloches S16 portent desormais typ `rechnung_zugeordnet`, titre « Rechnung einer Baustelle zugeordnet », cible view `postfach`, chez chefin ET projektmanager ; (d) la facture se pose par l'une des trois portes — LN-Management, Baustellen-Postfach, ou Finanzen « Rechnungs-Nr. (Kasten) » — toutes trois passent par la meme porte de code. Le Kasten sans nom rapporte par le mesureur n'est pas touche : c'est son semis qui n'a pas rempli le titre, et PlanEdit vit dans src/legacy/App.jsx que trois correcteurs editent en meme temps — aucun changement de code n'y etait justifie par une valeur lue. Aucun i18n, aucun style, aucune migration touches."
+}

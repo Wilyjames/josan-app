@@ -1,0 +1,88 @@
+{
+ "_lire": "Fragment gf de la sequence finale (BE-SCHLUSS.md). Chaque etape arme la branche JOSAN_V10_SCHLUSSSEQUENZ=spielen de son lot (be/gf-2.mjs, be/gf-3.mjs, be/gf-4.mjs, et be/mitarbeiter-3.mjs pour le depot du Vorschuss), qui refuse de jouer hors du staging (stagingWache) et rend son PASS sur la relecture du fait, sans retrait : le retrait est la restauration de la photo A. Les rangs ordonnent les chaines entre profils (fragments gf, lohn, statistiker ; et ce qui est attendu des fragments kraftstoff et einsatzleiter, dit dans chaque warum). Tout ecrit dans le magasin (BACKUP_KEYS) ; ce qui reste apres la restauration est dit dans lu.schluss de chaque verdict. L etape mitarbeiter-vorschuss (profil mitarbeiter, sous m01) est portee ICI parce qu elle ouvre la chaine d argent gf/lohn : aucun autre fragment ne doit la reprendre (le banc refuserait le doublon).",
+ "stand": "24.09.2026, sur la tete 55bf4203.",
+ "schritte": [
+  {
+   "profil": "gf",
+   "anker": "chefin-bestaetigung-stellvertretend",
+   "env": { "JOSAN_V10_SCHLUSSSEQUENZ": "spielen" },
+   "vor": "restauration",
+   "rang": 2,
+   "warum": "Hors fenetre le geste rend BLOCKED : les cartes ouvertes a la saisie ne nomment aucune Schicht en attente (elles ne sont la que pour un refus deja recu). Dans la fenetre, le Kern joue d abord ; sur ce BLOCKED seulement, la branche pose une Rückmeldung POSITIVE stellvertretend sur une Schicht A VENIR du monde (bouton ✓ ouvert et sans title avant le motif), motif marque du lot, et relit la carte nouvelle dans la file de validation. Choix le plus sur : une seule entree dans state:warueck, rien au plan tant que l Einsatzleitung ne valide pas ; un Kasten seme ecrirait plan:week et state:conf.",
+   "schreibt": ["state:warueck (une Rückmeldung « bestaetigt », umfang schicht, motif marque BE)"]
+  },
+  {
+   "profil": "gf",
+   "anker": "chefin-kosten-zuordnung",
+   "env": { "JOSAN_V10_SCHLUSSSEQUENZ": "spielen" },
+   "vor": "restauration",
+   "rang": 3,
+   "warum": "Hors fenetre, BLOCKED : aucune categorie n est au standard ET vide sur l annee, et trancher un Vorschlag trouve changerait la Rentabilität de la campagne. Dans la fenetre (state:statistik est dans STATE_KEYS) : A regle une categorie REELLE (au standard, la plus petite en euros), relit « ↺ Standard » et la pastille angepasst+1, puis la rend au standard (seconde boite de la fiche, motif) ; B tranche un Vorschlag gris du monde par « Vorschlag annehmen » et relit sa carte verte dans ✅. Refuse de jouer si le profil ecrit aussi dans les tables serveur (v2:write_to). Avant statistiker-alle-zuruecksetzen (rang 4).",
+   "schreibt": ["state:statistik (einstellungen.kostenmodell pose puis efface ; zuordnungen[kostenId] = bestaetigt)", "state:eventlog (kostenmodell_gesetzt, kostenmodell_zurueckgesetzt, kosten_zuordnung)"]
+  },
+  {
+   "profil": "gf",
+   "anker": "chefin-lohn-freigeben",
+   "env": { "JOSAN_V10_SCHLUSSSEQUENZ": "spielen" },
+   "vor": "restauration",
+   "rang": 10,
+   "warum": "Hors fenetre, BLOCKED : l ecran ne separe pas une ligne jamais liberee d une ligne dont la Freigabe a ete reprise, et poser ecraserait freigegebenVon/freigabeTs. Dans la fenetre (state:lohnfreigabe est dans la photo) la Freigabe se pose sur 2026-10 et se relit au jeton vert. Tant qu un cas de Klärung du mois est ouvert (K-2026-10-002 depuis le tour 4), la porte refuse TOUTE Freigabe : la branche ecarte d abord les cas ouverts de 2026-10 (« ✕ Fall verwerfen », motif). 2026-10 doit etre OUVERT : avant les clotures (rangs 89 a 93). einsatzleiter-durch-klaerung-lohn, s il est joue, doit passer apres lohn-klaerung-fragen (rang 12).",
+   "schreibt": ["state:lohnfreigabe (status FREIGEGEBEN, freigegebenVon, freigabeTs)", "state:lohnklaerung (cas ouverts de 2026-10 ecartes : verworfen, verwerfGrund)", "state:notifv2 (cloche lohn-freigabe:<clef> au Mitarbeiter)", "state:eventlog (lohn_freigegeben, lohnklaerung_verworfen)"]
+  },
+  {
+   "profil": "gf",
+   "anker": "chefin-lohn-freigabe-zurueck",
+   "env": { "JOSAN_V10_SCHLUSSSEQUENZ": "spielen" },
+   "vor": "restauration",
+   "rang": 11,
+   "warum": "Hors fenetre, BLOCKED pour la meme raison que la Freigabe. Dans la fenetre la reprise vise, dans l ordre : la Freigabe que chefin-lohn-freigeben vient de poser (carnet scripts/v10/tmp/schluss-chefin-lohn-freigeben.json), sinon une Freigabe du monde, sinon une Freigabe posee ici meme ; motif obligatoire, PASS sur la disparition du jeton vert. Ce que la reprise ecrase (freigabeZurueckVon/Ts/Grund) est rendu par la restauration.",
+   "schreibt": ["state:lohnfreigabe (status ZURUECKGENOMMEN, freigabeZurueckVon/Ts/Grund)", "state:notifv2 (cloche lohn-freigabe-zurueck:<clef>)", "state:eventlog (lohn_freigabe_zurueckgenommen)"]
+  },
+  {
+   "profil": "gf",
+   "anker": "chefin-lohn-abzuege",
+   "env": { "JOSAN_V10_SCHLUSSSEQUENZ": "spielen" },
+   "vor": "restauration",
+   "rang": 22,
+   "warum": "Hors fenetre, BLOCKED : aucune proposition « vorgeschlagen » et « refaire » ecrit « storniert ». Dans la fenetre (state:fuelreq est dans la photo) : la proposition de m01 (chaine S) si elle attend, sinon la plus recente ; si AUCUNE n attend — la semence S du profil kraftstoff (rang < 20) a ete confirmee par lohn-abzuege-kraftstoff-decide (rang 20) puis reprise par lohn-abzuege-kraftstoff-storno (rang 21), qui a rouvert la dette de l homme —, la chefin, qui porte le domaine kraftstoff, PROPOSE elle-meme la retenue au Leitstand (« 💶 Vom Lohn abziehen », pastille ambre relue), puis l inscrit ; la boite doit nommer l homme, PASS sur la pastille verte relue.",
+   "schreibt": ["state:fuelreq (proposition eventuelle de la chefin, puis retenue bestaetigt : bestaetigtVon/Am, bewegung lohnabzug au compte carburant)", "state:notifv2 (cloche ks-lohnabzug-ma:<id>)", "state:eventlog"]
+  },
+  {
+   "profil": "mitarbeiter",
+   "anker": "mitarbeiter-vorschuss",
+   "spieler": "m01",
+   "env": { "JOSAN_V10_SCHLUSSSEQUENZ": "spielen" },
+   "vor": "restauration",
+   "rang": 29,
+   "warum": "Ouvre la chaine d argent de la fenetre. Hors fenetre, le depot du lot deja la se RELIT (BE-VORSCH-MU55GHEV, deja « genehmigt ») et chefin-vorschuss n a jamais de carte decidable. La porte du jour (offenerVorschussAmTag) ne compte pas un Vorschuss decide : sous la variable, mitarbeiter-3 depose un Vorschuss NEUF de 137 € sous une marque neuve, des qu aucun depot du lot n attend une decision, et relit la carte orange dans « MEINE VORSCHÜSSE ». Suite : chefin-vorschuss (30), lohn-abzuege-vorschuss (31), lohn-abzuege-vorschuss-storno (32).",
+   "schreibt": ["state:sonstige_antraege (Vorschuss « beantragt », 137 €, motif marque BE-VORSCH)", "state:notifv2 (cloches dispo:verwaltung et dispo:lohn)", "state:eventlog"]
+  },
+  {
+   "profil": "gf",
+   "anker": "chefin-vorschuss",
+   "env": { "JOSAN_V10_SCHLUSSSEQUENZ": "spielen" },
+   "vor": "restauration",
+   "rang": 30,
+   "warum": "Tour 5 : BLOCKED « aucune carte Vorschuss decidable ». Dans la fenetre, le Kern trouve le Vorschuss neuf de mitarbeiter-vorschuss (rang 29) et l accorde avec sa notice marquee BE-GF2 (PASS sur le compte des cartes « genehmigt » relu). Repli sous la variable, si aucune carte n est decidable : la branche reprend la decision d une carte Vorschuss tranchee qui offre « ↩ » (motif obligatoire, identite unique, un accord de preference a un refus) puis rejoue le Kern. state:sonstige_antraege est dans STATE_KEYS : la restauration rend la decision d origine.",
+   "schreibt": ["state:sonstige_antraege (accord : status, bearbeitungNotiz, entschiedenVon/Am, abzugFaelligkeit ; repli : decision reprise)", "state:notifv2 (cloches au Mitarbeiter)", "state:eventlog"]
+  },
+  {
+   "profil": "gf",
+   "anker": "chefin-monat-schliessen",
+   "env": { "JOSAN_V10_SCHLUSSSEQUENZ": "spielen" },
+   "vor": "restauration",
+   "rang": 90,
+   "warum": "Ferme 2026-10 POUR DE VRAI par le bouton « 🔒 » que le panneau offre (« Trotzdem schließen » tant que le mois porte des points ouverts), mot SCHLIESSEN lu dans le placeholder ; PASS sur le 🔒 relu apres la reponse de la porte, lignes de Verlauf lohn_monat_geschlossen et dokumentation_monat_archiviert mesurees. La cloture archive « endgueltig » le livre du mois de chaque Abteilung : state:dokumentationen (ZUSATZ_BACKUP_KEYS), file:* et state:fileindex, tous dans la photo, rendus par la restauration. Un mois deja clos a l arrivee = ordre non tenu : BLOCKED. APRES tous les gestes qui ecrivent dans 2026-10 ; chefin-monat-oeffnen le rouvre juste apres.",
+   "schreibt": ["state:monatsabschluss (cloture de 2026-10, photo, erzwungen)", "state:dokumentationen (livres du mois « endgueltig », numeros)", "file:<id> et state:fileindex (PDF des livres)", "state:notifv2 (cloches lohn-monat-geschlossen:2026-10:dispo:chefin et dispo:lohn)", "state:eventlog"]
+  },
+  {
+   "profil": "gf",
+   "anker": "chefin-monat-oeffnen",
+   "env": { "JOSAN_V10_SCHLUSSSEQUENZ": "spielen" },
+   "vor": "restauration",
+   "rang": 91,
+   "warum": "La moitie « rouvrir » de la paire : tour 5, BLOCKED « mois ouvert, rien a rouvrir ». Juste apres chefin-monat-schliessen, le Kern trouve 2026-10 clos et joue sa fonction entiere (lien « Monat wieder öffnen », motif obligatoire, « Öffnen », 📋 relu) ; l enveloppe ajoute la garde d hote et lu.schluss. HORS BACKUP_KEYS : backup:vor_monat_oeffnen:latest, reecrit par cette reouverture puis repris par master-mois-reouvrir (joue apres les gestes). Laisse 2026-10 ouvert pour lohn-abschluss-erzwungen (rang 92).",
+   "schreibt": ["state:monatsabschluss (reouverture de 2026-10, wiedergeoeffnetVon/Am/Grund)", "state:eventlog (lohn_monat_wieder_geoeffnet)", "state:notifv2 (cloches remplacees)"]
+  }
+ ]
+}

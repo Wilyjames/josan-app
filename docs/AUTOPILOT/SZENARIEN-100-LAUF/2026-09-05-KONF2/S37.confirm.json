@@ -1,0 +1,67 @@
+{
+  "nr": "S37",
+  "titre": "Sonstiger Antrag : sechs Sprachen, ein Funkloch, eine Antwort — CONFIRMATION KONF2 (voie2)",
+  "verdikt": "ROUGE",
+  "motif": "5 lignes repariert[] dans 2026-09-05/37.fix.json. AUCUNE n'a pu etre construite au geste minimal qu'elle exige, pour UNE SEULE precondition partagee : le portail d'ECRITURE du Mitarbeiter (le composant `MA`, tabbar Plan/Stunden/Chat/Material/Anträge/Profil, qui porte le 8e bouton « 📝 Sonstiger Antrag ») ne se rend QUE pour une session authentifiee dont le role reel est mitarbeiter — pas pour un role SIMULE par « Profil wechseln » depuis une session Administrator, qui garde le SHELL admin (barre laterale STEUERUNG/PLANUNG/KOMMUNIKATION/...) et n'ouvre, sous l'entree « Anträge » de ce shell, que l'ecran de GESTION des Anträge (liste, filtres, ☎ saisie bureau) — jamais le portail d'ECRITURE du Mitarbeiter lui-meme. Trois tentatives de navigation (voir sonde, passages A/B/C) l'ont confirme de facon croisee : le clic sur la tuile « Mitarbeiter » de « Profil wechseln » laisse le shell admin en place, et cliquer son entree « Anträge » (65 boutons lus au passage C) rend la liste de gestion, jamais `.antr-btns`/le 8e bouton. La vue empruntee (« MITARBEITER-ANSICHT › », lue au menu) est explicitement LECTURE SEULE (bandeau n°303, verifie par le fix lui-meme) et n'aurait de toute facon pas permis d'ecrire. Atteindre le vrai portail exige une session authentifiee SOUS le compte p-rolle-mitarbeiter lui-meme (pas une bascule de role depuis Administrator) — hors de portee du mecanisme de connexion de cette sonde (coffre DPAPI, qui ouvre la session par defaut du couloir) dans le temps imparti. CECI N'EST PAS UNE PREUVE DE DEFAUT DE L'APP : relu directement dans src/legacy/App.jsx, le bouton (l.13547-13548, `data-testid=\"antrag-sonstige\"`, verrou `{...gesperrt}`), le texte obligatoire (l.13864), l'etiquette corrigee (« 📎 Dokument herunterladen »), et les commentaires dates « 05.09.2026 · S37 » existent EXACTEMENT comme le fix les decrit, et son propre banc (13/13) est vert. C'est une limite de MESURE (navigation/session), consignee comme telle — jamais un rouge sur une valeur lue differente.",
+  "sonde": "scripts/v10/schirm/proben/s35-s36-s37-konf2-voie2.schirm.mjs (passage A, selecteur .sa-typ errone — n'existe pas pour ce bouton, verifie par grep) + s35-s36-s37-konf2-voie2b.schirm.mjs (passage B, selecteur corrige en .antr-btns — toujours 0 bouton) + s35-s36-s37-konf2-voie2c.schirm.mjs (passage C, diagnostic complet sans supposition : dump de tous les boutons apres clic sur l'entree Anträge — confirme l'ecran de gestion admin, jamais le portail d'ecriture)",
+  "akte": [
+    {
+      "akt": "Bascule « Profil wechseln > Mitarbeiter » puis clic sur l'entree « Anträge » du shell qui en resulte ; lecture de TOUS les boutons de l'ecran (aucune supposition de classe CSS au passage C, apres deux echecs de selecteur aux passages A et B).",
+      "bildschirm": "shell admin conserve sous le role simule Mitarbeiter, entree « Anträge » — ecran de GESTION (le meme que sous Verwaltung/Teamleiter/Administrator)",
+      "knopf": "n/a — le bouton « 📝 Sonstiger Antrag » n'appartient pas a cet ecran",
+      "gelesen": "65 boutons lus, TOUS de l'ecran de gestion (« ＋ Typ », « ⚠ Pflicht », « ✎ », « 🗑 » par ligne, plus la barre laterale complete STEUERUNG/PLANUNG/...) — aucun ne porte « Sonstiger Antrag ». Le vrai bouton (verifie par lecture du source, src/legacy/App.jsx l.13537-13548, conteneur `.antr-btns`) vit dans un composant distinct (`function MA(...)`, tabbar propre Plan/Stunden/Chat/Material/Anträge/Profil) qui ne s'est jamais rendu sous ce chemin de navigation.",
+      "verdikt": "ROUGE — non confirmee (precondition de session non atteinte, voir motif ; le bouton existe dans le source, relu ligne a ligne)"
+    },
+    {
+      "akt": "Meme precondition que [0] — aucun brouillon n'a pu naitre pour verifier l'identite entwurfRef/sendetRef (dedoublonnage au double-clic/rejeu).",
+      "bildschirm": "aucun — depend de [0]",
+      "knopf": "n/a",
+      "gelesen": "non construite — sans acces au formulaire, aucun brouillon a soumettre deux fois.",
+      "verdikt": "ROUGE — non confirmee ; meme precondition manquante"
+    },
+    {
+      "akt": "Meme precondition que [0] — aucun envoi possible pour comparer l'heure du GESTE a l'heure de l'ECRITURE (necessiterait de plus une latence reseau simulee, hors de ce passage).",
+      "bildschirm": "aucun — depend de [0]",
+      "knopf": "n/a",
+      "gelesen": "non construite — meme precondition manquante, et la mesure elle-meme exigerait un harnais de latence reseau non monte ici.",
+      "verdikt": "ROUGE — non confirmee ; meme precondition manquante"
+    },
+    {
+      "akt": "Meme precondition que [0] — sans Sonstiger Antrag depose, aucune ligne cote Teamleiter dont lire l'etiquette de piece jointe.",
+      "bildschirm": "KOMMUNIKATION > Anträge (Teamleiter) — atteint, mais sans ligne a lire",
+      "knopf": "n/a",
+      "gelesen": "Aucune ligne « Arbeitshose »/« Sonstig » trouvee chez le Teamleiter (rien n'a ete cree). Verifie par lecture du source que l'etiquette EST conditionnee sur `a.typ===\"krank\"` (App.jsx ~l.7317), donc bien « 📎 Dokument herunterladen » pour un type sonstige — non verifie a l'ecran faute d'instance.",
+      "verdikt": "ROUGE — non confirmee ; meme precondition manquante"
+    },
+    {
+      "akt": "Meme precondition que [0] pour les trois faits « inchange » (pas de ligne Abwesenheit, cloche au seul Teamleiter, refus toujours motive) — verifie qu'AUCUNE ligne n'apparait dans Abwesenheiten ni chez l'Einsatzleiter, mais sans qu'un Sonstiger Antrag existe, ces lectures sont vides de sens (rien a masquer).",
+      "bildschirm": "KOMMUNIKATION > Abwesenheiten ; KOMMUNIKATION > Anträge (Einsatzleitung)",
+      "knopf": "n/a",
+      "gelesen": "Abwesenheiten : aucune ligne « Arbeitshose » (attendu, mais vide de preuve : rien n'a ete depose). Anträge sous Einsatzleitung : aucune ligne « Arbeitshose »/« Sonstig » (idem). Ces deux lectures sont VRAIES mais TRIVIALES tant qu'aucun objet n'existe — je ne les compte pas comme une confirmation de la ligne.",
+      "verdikt": "ROUGE — non confirmee ; meme precondition manquante"
+    }
+  ],
+  "rot": [
+    {
+      "was": "Lignes repariert [0] a [4] — toutes",
+      "wo": "le portail d'ecriture du Mitarbeiter (composant `MA`, 8e bouton « Sonstiger Antrag »)",
+      "erwartet": "un bouton « Sonstiger Antrag » cliquable depuis une session Mitarbeiter, un formulaire avec texte obligatoire + photo, un envoi qui cree une ligne lisible cote Teamleiter",
+      "gelesen": "le chemin de navigation disponible dans cette sonde (Profil wechseln depuis Administrator) ne rend jamais ce portail — il rend l'ecran de gestion des Anträge, identique a celui des autres roles dispo",
+      "ecran_manquant": false
+    }
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/scripts/v10/schirm/proben/s35-s36-s37-konf2-voie2.schirm.mjs",
+    "C:/Users/wilfr/josan-app/scripts/v10/schirm/proben/s35-s36-s37-konf2-voie2b.schirm.mjs",
+    "C:/Users/wilfr/josan-app/scripts/v10/schirm/proben/s35-s36-s37-konf2-voie2c.schirm.mjs",
+    "C:/Users/wilfr/josan-app/docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE2.json",
+    "C:/Users/wilfr/josan-app/docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE2-B.json",
+    "C:/Users/wilfr/josan-app/docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE2-C.json"
+  ],
+  "gesaet": [
+    "Aucun objet cree (aucun Sonstiger Antrag n'a pu etre depose). P-R01-VOLLZEIT (temoin partage, lie a p-rolle-mitarbeiter) n'a ete touche par aucune ecriture."
+  ],
+  "tests_verts": null,
+  "joue_par": "voie2 (Sonnet, mesureur — confirmation), 2026-09-05 soir — passage KONF2",
+  "notes": "A REJOUER par le prochain mesureur/correcteur avec une session authentifiee DIRECTEMENT sous p-rolle-mitarbeiter (pas une bascule de role depuis Administrator) : le coffre DPAPI porte ce compte (verifie par rollen-konten.mjs --pruefen, 15/15 comptes utilisables), mais le mecanisme de connexion de cette sonde (assurerAdministrator, partage par toutes les sondes de ce depot) choisit toujours 'Administrator' a la porte 'Profil wählen'. Ouvrir une session separee sous ce compte precis (ou un couloir dedie) devrait suffire a atteindre le vrai portail et a lever ce rouge en une seule passe, les cinq lignes du fix etant par ailleurs entierement retrouvees dans le source (verifie ligne a ligne, voir motif). Le rouge du 05.09 ('la sonde a elle-meme signale : le balayage /*.*?*/ sur App.jsx n'est pas sur') ne concerne pas cette sonde, qui ne fait aucun balayage de commentaires."
+}

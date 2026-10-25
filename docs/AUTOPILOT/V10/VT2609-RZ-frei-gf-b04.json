@@ -1,0 +1,46 @@
+{
+  "joue_le": "2026-09-11T01:32:38.929Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-gf",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-chefin",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-06T09:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-gf",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Geschäftsführung connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-06|gf|3 · La direction tranche B04 : la mesure est exécutée par le profil opérat : PASS"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_projektmanagement_projekte_nachtr_ge": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 60
+        },
+        "geste:2026-10-06|gf|3": {
+          "statut": "PASS",
+          "lu": {
+            "nachtraege_genehmigt": [
+              "N-004 eingereicht Zusätzliches Fahrzeug (VT2609-Sonde) 150,00 € Frei erfasst Fre",
+              "N-004 eingereicht Zusätzliches Fahrzeug (VT2609-Sonde) 150,00 € Frei erfasst Fre",
+              "N-004 eingereicht Zusätzliches Fahrzeug (VT2609-Sonde) 150,00 € Frei erfasst Fre",
+              "N-004 eingereicht Zusätzliches Fahrzeug (VT2609-Sonde) 150,00 € Frei erfasst Fre",
+              "N-004 eingereicht Zusätzliches Fahrzeug (VT2609-Sonde) 150,00 € Frei erfasst Fre"
+            ],
+            "section_nachtraege_apres": "NACHTRÄGE (4) 0,00 € genehmigt, 150,00 € noch offen ➕ Nachtrag frei erfassen N-004 eingereicht Zusätzliches Fahrzeug (VT2609-Sonde) 150,00 € Frei erfasst Frei erfasst GRUND DER ENTSCHEIDUNG (PFLICHT BEI ABLEHNUNG) 📄 PDF (für den Kunden) → genehmigt (Kunde) → abgelehnt (Kunde) → zur Prüfung geben N-002 eingereicht Funktion 150 ist nicht im Soll vereinbart 0,00 € 30.78 h Funktion außerhalb des Solls GRUND DER ENTSCHEIDUNG (PFLICHT BEI ABLEHNUNG) 📄 PDF (für den Kunden) → genehmigt (Kunde) → abgelehnt (Kunde) → zur Prüfung geben N-003 erfasst Funktion 175 ist nicht im Soll vereinbart 0,00 € 19.55 h Funktion außerhalb des Solls 📄 PDF (für den Kunden) → zur Prüfung geben N-001 erfasst Funktion "
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

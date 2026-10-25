@@ -1,0 +1,20 @@
+{
+ "nr": "K007",
+ "lot": "K001-K016 (territoire phase1-3 · vert)",
+ "role": "MESUREUR (Sonnet), voie5 — CONFIRMATION KONF2 du registre KORREKTUREN-REGISTER.json",
+ "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/KORREKTUREN-REGISTER.json, ligne K007",
+ "verdikt": "ANNULE",
+ "motif": "kein Bildschirm — la ligne decrit le retrait de DEUX FICHIERS DE TEST JETABLES laisses dans src/ par les vagues coupees (zz-sonde-s50-probe.test.js et tmp-probe-s43.test.js, ce dernier ecrivant tmp-probe-out.txt a la racine). C'est un geste d'hygiene de depot (arbre de fichiers), jamais un geste d'ecran : aucune cellule, bouton, cloche, export ou ligne de Verlauf ne peut porter la preuve qu'un fichier de test a ete retire du depot. Verifie au depot (lecture, pas mesure d'ecran) : les trois chemins cites (src/__tests__/zz-sonde-s50-probe.test.js, src/__tests__/tmp-probe-s43.test.js, tmp-probe-out.txt) sont bien absents. Conforme a la regle du lot (« un banc » est cite comme exemple explicite de ligne sans surface d'ecran) : ANNULE, jamais VERT.",
+ "akte": [
+  {
+   "akt": "Lecture de la ligne K007 du registre ; verification de repot (ls) — jamais un geste a l'ecran, puisque la ligne ne decrit que le retrait de fichiers de test jetables de l'arbre src/.",
+   "bildschirm": "(aucun — le retrait d'un fichier de test de l'arbre du depot n'a aucune surface d'ecran)",
+   "knopf": "n/a",
+   "gelesen": "« zz-sonde-s50-probe.test.js (... trois expect(...).toBe(\"MONTRE-A\") ...) et tmp-probe-s43.test.js (... ecrivait tmp-probe-out.txt) ... sortis de l'arbre ». Verifie au depot : les trois chemins sont absents (src/__tests__/zz-sonde-s50-probe.test.js, src/__tests__/tmp-probe-s43.test.js, tmp-probe-out.txt).",
+   "verdikt": "kein Bildschirm"
+  }
+ ],
+ "rot": [],
+ "sonde": "aucune (ligne sans surface d'ecran — voir scripts/v10/schirm/proben/k001-k016-konf2-voie5.schirm.mjs pour le reste du lot)",
+ "joue_par": "voie5 (Sonnet, mesureur), 2026-09-06, KONF2"
+}

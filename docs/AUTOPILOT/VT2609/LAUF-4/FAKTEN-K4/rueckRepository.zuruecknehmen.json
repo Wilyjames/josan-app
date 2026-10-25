@@ -1,0 +1,73 @@
+{
+  "rueckRepository.zuruecknehmen": {
+    "objekt": "le retour arrière d'une décision de l'Einsatzleitung : chaque Schicht qu'un retour validé avait écrite (state:conf2) retrouve l'entrée gardée à la validation (vorher), ou redevient offen ; le retour passe à zurueckgenommen (state:warueck) et le Verlauf porte whatsapp_rueckmeldung_zurueckgenommen",
+    "tag": "2026-11-29",
+    "tagBeleg": "docs/AUTOPILOT/VT2609/DREHBUCH-14-TAGE.md:578 (jour 29.11, titre l.523) : la famille Bestätigungen se joue ce jour-là par ses six ancres, dont [einsatzleiter-unbest-valider] ; le retour arrière se joue juste après la validation qu'il défait. Aucune ancre du drehbuch ne nomme encore ce geste (né le 12.10.2026).",
+    "akteur": "einsatzleiter",
+    "ansicht": "unbest",
+    "schirm": "Bestätigungen › Entschieden › ↩ Rückgängig",
+    "anker": null,
+    "funktion": [],
+    "eingabe": {
+      "id": "wr-vt2609-k4-erfassen-1",
+      "week": { "tag": "30.11-06.12.26", "monday": "2026-11-30" },
+      "entschiedenVon": "Marek Wolf",
+      "hinweis": "le retour doit être validé AVANT par rueckRepository.validieren (la même entrée que ses faits, l'essai valider puis reprendre) : la porte ne trouve que les retours à l'état validiert qui portent vorher"
+    },
+    "recht": {
+      "art": "matrix",
+      "bereich": "bestaetigung",
+      "quelle": "src/modules/bestaetigung/befehle.js:322",
+      "zusatz": "La garde de rueckRepository déclare ohneWache: [\"uebersicht\"] seulement : zuruecknehmen est jugée contre le domaine bestaetigung comme ses sœurs (src/modules/bestaetigung/repository.js:806). La commande rueckmeldungZuruecknehmen lit le même droit que rueckmeldungValidieren : qui décide peut revenir sur sa décision."
+    },
+    "doppel": {
+      "ergebnis": "ok",
+      "quelle": "src/modules/bestaetigung/repository.js:577",
+      "zaehlt": "un seul retour zurueckgenommen, une seule réécriture de state:conf2, une seule ligne whatsapp_rueckmeldung_zurueckgenommen : le second appel ne trouve plus de retour à l'état validiert avec cet id et rend null sans écrire"
+    },
+    "idempotenz": {
+      "verhalten": "rejouée, la porte ne trouve plus le retour à l'état validiert (il est zurueckgenommen) et rend null : aucune seconde restauration, aucune seconde ligne de Verlauf",
+      "quelle": "src/modules/bestaetigung/repository.js:578"
+    },
+    "cas": {
+      "zweite": {
+        "id": "wr-vt2609-k4-erfassen-1",
+        "week": { "tag": "30.11-06.12.26", "monday": "2026-11-30" },
+        "entschiedenVon": "Marek Wolf"
+      },
+      "ergebnis": "ok",
+      "quelle": "src/modules/bestaetigung/rueck.js:242",
+      "endzustand": "la décision est reprise une seule fois ; la seconde écriture, rejouée sur l'état frais, ne trouve plus de retour validiert et rend null. Et une réponse posée ENTRE la validation et le retour (l'homme répond dans l'app) n'est pas écrasée : nimmRueckZurueck ne remet que les entrées qui portent encore le rueck_id de ce retour, les autres vont dans uebersprungen."
+    },
+    "audit": {
+      "aktion": "whatsapp_rueckmeldung_zurueckgenommen",
+      "domaene": "bestaetigung",
+      "quelle": "src/modules/bestaetigung/repository.js:590",
+      "begruendung": "la ligne porte l'acteur (entschiedenVon), vorher validiert, nachher zurueckgenommen, la référence {tag, name, rueckId} et le détail {antwort, wiederhergestellt, uebersprungen} : on lit qui a repris quelle décision et combien de Schichten sont revenues"
+    },
+    "hin": {
+      "tor": "rueckRepository.validieren",
+      "begruendung": "zuruecknehmen EST un Rückweg : elle défait la validation d'un retour (posée par « ✓ Validieren & übernehmen » ou par la saisie « Rückmeldung erfassen », qui enchaîne erfassen puis validieren), en remettant l'état que validieren a gardé dans vorher (@rueckweg validieren, src/modules/bestaetigung/repository.js:574)"
+    },
+    "ohne": {
+      "CLOSED MONTH": {
+        "essai": "M2 : après la clôture de novembre (03.12), le 04.12, reprendre la validation d'un retour sur la semaine du 30.11 passe encore : la porte n'écrit ni date de coût, ni mois, ni montant, et aucun verrou de mois n'est consulté",
+        "ergebnis": "ok"
+      },
+      "MISSING REASON": {
+        "essai": "G0 : reprendre sans motif passe ; l'écran demande une confirmation (« Rückgängig? », « Ja, rückgängig machen ») et jamais un motif ; le motif de la décision reprise reste dans le retour (rueck.grund)",
+        "ergebnis": "ok"
+      },
+      "NOTIFICATION": {
+        "essai": "N0 : aucun avis ne part ; l'homme dont la décision est reprise (Emre Kaya, m02), l'Einsatzleitung et le Teamleiter restent sans avis de ce geste, la reprise se lit dans le tri-état et dans « Entschieden »",
+        "ergebnis": "ok"
+      },
+      "RÜCKWEG": {
+        "essai": "R0 : cette porte EST le Rückweg de rueckRepository.validieren ; valider wr-vt2609-k4-erfassen-1 (Emre Kaya, Ganze Woche, bestätigt), puis le reprendre : les Schichten de la semaine retrouvent leur état d'avant (offen), le Unbestätigt-Board relit Emre Kaya dans « Wer hat nicht bestätigt » et la décision « zurückgenommen » dans « Entschieden »",
+        "ergebnis": "ok"
+      }
+    },
+    "zweifel": "① UNE DÉCISION VALIDÉE AVANT LE 12.10.2026 (14 h 10, déploiement du lot 2) NE SE REPREND PAS : son retour ne porte pas vorher, la porte rend null sans rien dire (src/modules/bestaetigung/repository.js:578) ; l'écran cache alors le bouton (zuruecknehmbar, src/modules/bestaetigung/rueck.js:232). ② LA PROJECTION V1 N'EST PAS ÉCRITE PAR LA PORTE : la marque « semaine verte » de state:conf, posée par l'écran après la validation, reste en place ; c'est la commande qui juge la semaine sans elle (ohneProjektion, src/modules/bestaetigung/befehle.js:332) et l'écran qui la retire. Appelée seule, sans l'écran, la porte laisse l'homme vert par le last-write-wins de statusFuer : l'essai R0 doit passer par la commande ou relire state:conf. ③ CLOSED MONTH passe sans verrou, comme validieren : reprendre une décision sur une Schicht d'un mois clos change ce qui compte comme bestätigt dans ce mois. ④ La cloche « Bitte bestätigen » retirée par la validation (Wortlaut 477) n'est pas reposée par la reprise : l'homme redevenu offen n'a plus de cloche qui lui demande de répondre. ⑤ Le geste n'a pas encore d'ancre BE (anker null, funktion vide) : le bouton n'est joué par aucune sonde d'écran.",
+    "wache": "bestaetigung"
+  }
+}

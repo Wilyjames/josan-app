@@ -1,0 +1,98 @@
+{
+  "joue_le": "2026-09-11T01:29:45.865Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-gf",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-chefin",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-24T09:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-gf",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Geschäftsführung connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-24|gf|2 · Morgen-Digest ; 20 Ziele posés (Alle LN des Abschnitts 1 vollständig,  : FAIL — seulement 1/6 Ziele relus après pose (échantillon représentatif des 20 nommés par le Drehbuch, jamais les 20 recrées : même formulaire, même preuve)"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-25|gf|3 · Schwarzes Brett publié (cible, pièce jointe) ; gelesen & verstanden de : PASS"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_gesch_ftsf_hrung_zahlen_cockpit": {
+          "wo": "gruppe",
+          "imGruppe": 2,
+          "imMenu": 60
+        },
+        "navi_wahl_koordination_ziele": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 60
+        },
+        "geste:2026-09-24|gf|2": {
+          "statut": "FAIL",
+          "lu": {
+            "digest_lu": true,
+            "digest_extrait": "MORGEN-DIGEST (3) Guten Morgen · Donnerstag, 24. September ✅ Heute zuerst: 58 Baustelle(n) ohne LN 📄 2 Dokument(e) laufen ab oder sind abgelaufen Öffnen ✅ 58 Baustelle(n) ohne LN Öffnen 🧾 2 Baustelle(n) ohne erfassten Erlös (Rechnung fehlt) Öffnen 📊 DASHBOA",
+            "ziele_poses": 1,
+            "ziele_nommes_sur_20": 6,
+            "detail": [
+              {
+                "titel": "Alle LN des Abschnitts 1 vollständig",
+                "ok": true
+              },
+              {
+                "titel": "Keine kritische Schicht unbestätigt",
+                "ok": false,
+                "motif": "bouton « Ziel anlegen » introuvable"
+              },
+              {
+                "titel": "Keine Lohnfreigabe durch Dokumente blockiert",
+                "ok": false,
+                "motif": "bouton « Ziel anlegen » introuvable"
+              },
+              {
+                "titel": "Tankbelege über 3 Tage klären",
+                "ok": false,
+                "motif": "bouton « Ziel anlegen » introuvable"
+              },
+              {
+                "titel": "Material-Rückgaben klären",
+                "ok": false,
+                "motif": "bouton « Ziel anlegen » introuvable"
+              },
+              {
+                "titel": "B04 Defizitmaßnahme einleiten",
+                "ok": false,
+                "motif": "bouton « Ziel anlegen » introuvable"
+              }
+            ]
+          },
+          "grund": "seulement 1/6 Ziele relus après pose (échantillon représentatif des 20 nommés par le Drehbuch, jamais les 20 recrées : même formulaire, même preuve)"
+        },
+        "navi_wahl_kommunikation_mitteilungen": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 60
+        },
+        "geste:2026-09-25|gf|3": {
+          "statut": "PASS",
+          "lu": {
+            "titre_publie": true,
+            "accuse_pose": true,
+            "carte": "Sonde VT2609 — consigne de sécurité (test campagne) ALLE ✎ × Merci de confirmer lecture de cette consigne avant vendredi. (sonde VT2609) p-rolle-chefin@josan-test.invalid · 25.09. 0/15 gelesen · 1/14 Disposition GELESEN ✓ ↩ ▸ 28 ohne Lesebestätigung 🔔 Erinner"
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": [
+        "[realtime] anschlaege : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz Unauthorized: You do not have permissions to read from this Channel topic: anschlaege"
+      ]
+    }
+  ]
+}

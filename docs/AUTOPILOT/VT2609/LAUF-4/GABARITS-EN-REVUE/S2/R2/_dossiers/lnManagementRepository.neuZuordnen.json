@@ -1,0 +1,210 @@
+{
+ "tor": "lnManagementRepository.neuZuordnen",
+ "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.neuZuordnen (src/modules/ln/managementRepository.js:542)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "vonKey": 6,
+  "zielKey": 6,
+  "rec": 6,
+  "akteur": 6,
+  "vonBaustelle": 6,
+  "zielBaustelle": 6,
+  "monat": 6,
+  "zielMonat": 6,
+  "basis": 3,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "lnb: ln",
+  "master: verlauf",
+  "lnb: glocke",
+  "qm: ln",
+  "gf: ln"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-28|lnb|passage|lnManagementRepository.neuZuordnen#kontrolle",
+  "akteur": {
+   "profil": "lnb",
+   "konto": "p-rolle-lnb"
+  },
+  "eingabe": {
+   "vonKey": "23.11-29.11.26|6|4",
+   "zielKey": "23.11-29.11.26|6|6",
+   "rec": {
+    "st": "hochgeladen",
+    "quelle": "mitarbeiter",
+    "fileId": "ln-vt2609-b07-2026-11-27",
+    "fname": "LN_VT2609-B07_2026-11-27.pdf",
+    "wer": "Lukas Brandt",
+    "verdachtFalschZugeordnet": true
+   },
+   "akteur": "Carla Ihde",
+   "vonBaustelle": "VT2609-B07 Kaiserslautern",
+   "zielBaustelle": "VT2609-B07 Kaiserslautern",
+   "monat": "2026-11",
+   "zielMonat": "2026-11",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:ln"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Carla Ihde : le déplacement d'un LN d'un jour vers un autre (le rec quitte vonKey, arrive à zielKey en st hochgeladen) (lnManagementRepository.neuZuordnen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-28|lnb|passage|lnManagementRepository.neuZuordnen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "vonKey",
+    "zielKey",
+    "rec",
+    "akteur",
+    "vonBaustelle",
+    "zielBaustelle",
+    "monat",
+    "zielMonat",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|qm|falscher-akteur|lnManagementRepository.neuZuordnen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "vonKey",
+    "zielKey",
+    "rec",
+    "akteur",
+    "vonBaustelle",
+    "zielBaustelle",
+    "monat",
+    "zielMonat",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|gf|veraltet|lnManagementRepository.neuZuordnen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "vonKey",
+    "zielKey",
+    "rec",
+    "akteur",
+    "vonBaustelle",
+    "zielBaustelle",
+    "monat",
+    "zielMonat",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-28|lnb|ohne-r2|lnManagementRepository.neuZuordnen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "vonKey",
+    "zielKey",
+    "rec",
+    "akteur",
+    "vonBaustelle",
+    "zielBaustelle",
+    "monat",
+    "zielMonat"
+   ]
+  },
+  {
+   "id": "2026-11-30|lnb|recht-entzogen|lnManagementRepository.neuZuordnen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "vonKey",
+    "zielKey",
+    "rec",
+    "akteur",
+    "vonBaustelle",
+    "zielBaustelle",
+    "monat",
+    "zielMonat",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-03|lnb|monat-zu|lnManagementRepository.neuZuordnen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "vonKey",
+    "zielKey",
+    "rec",
+    "akteur",
+    "vonBaustelle",
+    "zielBaustelle",
+    "monat",
+    "zielMonat"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-28|lnb|funktion|lnb-neu-zuordnen#v3",
+   "rezept": {
+    "familie": "be/lnb-1.mjs",
+    "anker": [
+     "lnb-neu-zuordnen"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-28",
+    "mitarbeiter": "M05",
+    "baustelle": "VT2609-B01 Frankfurt",
+    "anr": "A9001001",
+    "schicht": "06:00-18:00",
+    "text": "VT2609 · Leistungsnachweise › Re-Zuordnung (jour → jour, LN mal affecté)"
+   }
+  },
+  {
+   "id": "2026-12-09|lnb|ln-neu-zuordnen-refus|B07-november#stoerung",
+   "rezept": {
+    "familie": "ln-neu-zuordnen-refus",
+    "anker": [
+     "lnb-neu-zuordnen"
+    ]
+   },
+   "eingabe": {
+    "ln": "LN VT2609-B07 Kaiserslautern, Abschnitt 1 (26.11 bis 30.11)",
+    "von": "VT2609-B07 Kaiserslautern",
+    "monat": "2026-11",
+    "ziel": "VT2609-B01 Frankfurt",
+    "zielMonat": "2026-11"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "lnb",
+   "funktion": "Leistungsnachweise › Re-Zuordnung (jour → jour, LN mal affecté)",
+   "input": "Écran → « ↔ » ouvre le panneau, cible choisie parmi reZuordnungZiele(week, e, lnState, stammdaten) (management.js:744-753, les autres Baustellen-Tage…",
+   "anker": "lnb-neu-zuordnen",
+   "szenario": "BE|lnb|lnb-neu-zuordnen"
+  }
+ ]
+}

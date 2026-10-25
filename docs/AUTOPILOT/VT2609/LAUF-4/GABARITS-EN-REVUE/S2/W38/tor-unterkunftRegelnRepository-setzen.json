@@ -1,0 +1,13 @@
+{
+  "familie": "tor-unterkunftRegelnRepository-setzen",
+  "schirm": "unterkunft",
+  "braucht": ["patch"],
+  "toren": ["unterkunftRegelnRepository.setzen"],
+  "schritte": [
+    { "klick": "[data-anker=\"unterkunft.seg-vertraege\"]", "nav": true },
+    { "klick": "button:has-text(\"Regeln ändern\")" },
+    { "fuelle": "label:has-text(\"Warnung unterbelegt unter\") input", "wert": "$eingabe.patch.warnAuslastung" },
+    { "klick": "button:has-text(\"Speichern\")" }
+  ],
+  "anmerkung": "Même famille que wirtschaftRegelnRepository.setzen (W35) : UnterkunftVertraege.jsx:367-384, section « Regeln » (§17), bouton « Regeln ändern » ouvre regelForm pré-rempli ({...regeln}) ; seul warnAuslastung est cité (eingabe.patch n'en porte qu'un), bedarfAbStufe/vertragWarnTage restent à leur valeur courante pré-remplie. Catalogue vérifié sans doublon."
+}

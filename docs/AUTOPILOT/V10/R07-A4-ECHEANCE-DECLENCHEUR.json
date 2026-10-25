@@ -1,0 +1,133 @@
+{
+ "am": "2026-08-29T10:28:27.588Z",
+ "etapes": [
+  {
+   "pas": "etat_avant",
+   "ok": true
+  },
+  {
+   "pas": "type_cree",
+   "ok": true
+  },
+  {
+   "pas": "31j_gueltig_hors_radar",
+   "ok": true
+  },
+  {
+   "pas": "30j_seuil_exact_declenche",
+   "ok": true
+  },
+  {
+   "pas": "7j_laeuft_ab_tage_exact",
+   "ok": true
+  },
+  {
+   "pas": "abgelaufen_toujours_dans_radar",
+   "ok": true
+  },
+  {
+   "pas": "contre_epreuve",
+   "ok": true
+  }
+ ],
+ "session_ok": true,
+ "avant": {
+  "storage": {
+   "typPresent": false,
+   "typPflicht": null,
+   "warnungTage": null,
+   "maId": "ybldv6a",
+   "exemplairesAnzahl": 0,
+   "exemplaire": null
+  },
+  "ecran": {
+   "gesperrt_titre": "WER IST NICHT PLANBAR (70)",
+   "gesperrt_total": 70,
+   "baldab_titre": "LÄUFT DEMNÄCHST AB (0)",
+   "baldab_compteur": 0,
+   "baldab_items_reels": 0,
+   "candidat_present": false,
+   "candidat_detail": null
+  }
+ },
+ "apres_creation_type": {
+  "typPresent": true,
+  "typPflicht": false,
+  "warnungTage": [
+   30,
+   7
+  ],
+  "maId": "ybldv6a",
+  "exemplairesAnzahl": 0,
+  "exemplaire": null
+ },
+ "j31": {
+  "ablaufAm": "2026-09-29",
+  "ecran": {
+   "gesperrt_titre": "WER IST NICHT PLANBAR (70)",
+   "gesperrt_total": 70,
+   "baldab_titre": "LÄUFT DEMNÄCHST AB (0)",
+   "baldab_compteur": 0,
+   "baldab_items_reels": 0,
+   "candidat_present": false,
+   "candidat_detail": null
+  }
+ },
+ "j30": {
+  "ablaufAm": "2026-09-28",
+  "ecran": {
+   "gesperrt_titre": "WER IST NICHT PLANBAR (70)",
+   "gesperrt_total": 70,
+   "baldab_titre": "LÄUFT DEMNÄCHST AB (1)",
+   "baldab_compteur": 1,
+   "baldab_items_reels": 1,
+   "candidat_present": true,
+   "candidat_detail": "📄 P-R07-A4-KETTE-PRUEFTYP · LÄUFT AB · 30 TAGE · 👤 P-R01-BUERO · 📅 bis 28.09.26"
+  }
+ },
+ "j7": {
+  "ablaufAm": "2026-09-05",
+  "ecran": {
+   "gesperrt_titre": "WER IST NICHT PLANBAR (70)",
+   "gesperrt_total": 70,
+   "baldab_titre": "LÄUFT DEMNÄCHST AB (1)",
+   "baldab_compteur": 1,
+   "baldab_items_reels": 1,
+   "candidat_present": true,
+   "candidat_detail": "📄 P-R07-A4-KETTE-PRUEFTYP · LÄUFT AB · 7 TAGE · 👤 P-R01-BUERO · 📅 bis 05.09.26"
+  }
+ },
+ "hier": {
+  "ablaufAm": "2026-08-28",
+  "ecran": {
+   "gesperrt_titre": "WER IST NICHT PLANBAR (70)",
+   "gesperrt_total": 70,
+   "baldab_titre": "LÄUFT DEMNÄCHST AB (1)",
+   "baldab_compteur": 1,
+   "baldab_items_reels": 1,
+   "candidat_present": true,
+   "candidat_detail": "📄 P-R07-A4-KETTE-PRUEFTYP · ABGELAUFEN · 1 TAGE ÜBERFÄLLIG · 👤 P-R01-BUERO · 📅 bis 28.08.26"
+  }
+ },
+ "final": {
+  "storage": {
+   "typPresent": false,
+   "typPflicht": null,
+   "warnungTage": null,
+   "maId": "ybldv6a",
+   "exemplairesAnzahl": 0,
+   "exemplaire": null
+  },
+  "ecran": {
+   "gesperrt_titre": "WER IST NICHT PLANBAR (70)",
+   "gesperrt_total": 70,
+   "baldab_titre": "LÄUFT DEMNÄCHST AB (0)",
+   "baldab_compteur": 0,
+   "baldab_items_reels": 0,
+   "candidat_present": false,
+   "candidat_detail": null
+  }
+ },
+ "verdict": "VERT",
+ "erreurs_console": []
+}

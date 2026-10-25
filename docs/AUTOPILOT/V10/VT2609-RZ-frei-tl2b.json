@@ -1,0 +1,72 @@
+{
+  "joue_le": "2026-09-11T01:46:32.857Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-teamleiter",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-teamleiter",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-27T09:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-teamleiter",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session teamleiter connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-27|teamleiter|0 · Wochenbericht KW 39 ; Ziele ajustés ; Aufgabe bloquée → Eskalation : FAIL — un des trois volets (Wochenbericht, Ziel ajusté, Aufgabe bloquée → Eskalation) ne se relit pas"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_meine_aufgaben_meine_aufgaben": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 31
+        },
+        "navi_wahl_koordination_ziele": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 31
+        },
+        "navi_wahl_koordination_alle_aufgaben": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 31
+        },
+        "navi_wahl_koordination_koordination": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 31
+        },
+        "geste:2026-09-27|teamleiter|0": {
+          "statut": "FAIL",
+          "lu": {
+            "bericht": {
+              "ok": false,
+              "envoye": true,
+              "relu": false,
+              "titel": "Wochenbericht KW 39 — Koordination (sonde VT2609)",
+              "titel_pose": true,
+              "texte_apres_envoi": "🗒️ MEINE AUFGABEN — Teamleiter 📅 Kalender ≣ Liste ＋ Aufgabe 🗒️ Meine Aufgaben ☀ Mein Arbeitstag ⏳ Fristen OFFEN 0 ÜBERFÄLLIG 0 KRITISCH 0 ERLEDIGT 0 ‹ September 2026 › MO DI MI DO FR SA SO 31 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 "
+            },
+            "ziel_ajuste": {
+              "ok": true,
+              "cible": "Sonde VT2609 — Ziel de la semaine KW39 (à ajuster)"
+            },
+            "aufgabe_bloquee_eskalation": {
+              "ok": false,
+              "pose": true,
+              "bloque": true,
+              "eskalation_lue": true,
+              "extrait": "Eskalation offen. ZIELE HEUTE 1/1 · 100% ZIELE WOCHE 0/0 AUFGABEN OFFEN 7 ÜBERFÄLLIG 2 Nicht alle Anfragen beantwortet: 5 Kraftstoff · 58 LN offen 🚨 ESKALATIONEN & RADAR (3) 📄 LN fehlt (7) Öffnen VT"
+            }
+          },
+          "grund": "un des trois volets (Wochenbericht, Ziel ajusté, Aufgabe bloquée → Eskalation) ne se relit pas"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

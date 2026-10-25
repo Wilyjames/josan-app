@@ -1,0 +1,12 @@
+{
+  "familie": "tor-kettenRepository-vorbereiten",
+  "schirm": "plan",
+  "braucht": ["kontext"],
+  "toren": ["kettenRepository.vorbereiten"],
+  "schritte": [
+    { "klick": "td:has([data-anker=\"kette.oeffnen\"]):has([data-anker=\"k2-abgerechnet\"][data-baustelle=\"${eingabe.kontext.baustelle}\"]):has-text(\"${eingabe.kontext.abwesender}\") [data-anker=\"kette.oeffnen\"]", "nav": true },
+    { "warte": "kette.vorschau" },
+    { "klick": "[data-anker^=\"kette.kandidat-\"]:has-text(\"${eingabe.kontext.ersatz}\") button" }
+  ],
+  "anmerkung": "src/legacy/App.jsx:10600 (bouton wchip 🔁 \"Ersatz vorbereiten\", data-anker=\"kette.oeffnen\", rendu seulement si `a` — absence constatée sur CETTE cellule jour/personne — onClick={()=>setErsatzKette({bi,pi,d})}) ouvre le modal (:11883-11901, data-anker=\"kette.fenster\") qui monte ErsatzKetteHost avec kontext={weekTag,block:bi,tag:d,pi,abwesender:nmw,baustelle,datum,funktion} — EXACTEMENT eingabe.kontext. Ciblage de la cellule : data-baustelle (kennung de NamensWahl \"k2-abgerechnet\", App.jsx:10587, = clean(b.titles[d]), chaîne propre, pas de date) + :has-text(abwesender) — DOUTE : data-tag de cette même cellule est un objet Date non sérialisé en ISO (dayDate(), App.jsx:10125/10587), donc ${eingabe.kontext.datum} (\"2026-12-02\") ne s'y retrouve PAS tel quel ; non utilisé. Le filtre retenu (baustelle + nom affiché + présence du bouton kette.oeffnen, :has() triple) suffit à distinguer la cellule dans les 5 variantes du dossier (une seule absence par monde VT2609 mesuré) mais resterait ambigu si la même personne apparaissait absente deux jours de la même Baustelle. Puis ErsatzVorbereiten.jsx:143-164 (kandidaten.kandidaten.map, chaque candidat dans un data-anker=\"kette.kandidat-\"+rang — rang inconnu de l'eingabe, d'où le préfixe ^= et le filtre par nom affiché k.name) → bouton (texte générique, PAS le nom) → onErsatzWaehlen (ErsatzKetteHost.jsx:105-106) → kettenRepository.vorbereiten({kette:\"abwesenheit\", kontext:{...kontext, ersatz:name}, von, drole}). Les 5 variantes du dossier confirment toutes kette=\"abwesenheit\" (pas de RÜCKWEG)."
+}

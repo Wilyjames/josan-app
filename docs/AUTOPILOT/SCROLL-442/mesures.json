@@ -1,0 +1,2372 @@
+{
+ "bureau-light-lage": {
+  "vorher": {
+   "hscroll": false,
+   "koerper": {
+    ".lage-liste": [
+     {
+      "h": 273,
+      "sh": 273,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     }
+    ],
+    ".kp>.kp-liste": [
+     {
+      "h": 3053,
+      "sh": 3053,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     }
+    ]
+   }
+  },
+  "nachher": {
+   "hscroll": false,
+   "koerper": {
+    ".lage-liste": [
+     {
+      "h": 297,
+      "sh": 297,
+      "max": "468px",
+      "oy": "auto",
+      "hx": false
+     }
+    ],
+    ".kp>.kp-liste": [
+     {
+      "h": 468,
+      "sh": 3122,
+      "max": "468px",
+      "oy": "auto",
+      "hx": false
+     }
+    ]
+   }
+  }
+ },
+ "bureau-light-entscheidungen": {
+  "vorher": {
+   "hscroll": false,
+   "koerper": {
+    ".ef-liste": [
+     {
+      "h": 8506,
+      "sh": 8506,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     }
+    ]
+   }
+  },
+  "nachher": {
+   "hscroll": false,
+   "koerper": {
+    ".ef-liste": [
+     {
+      "h": 612,
+      "sh": 8313,
+      "max": "612px",
+      "oy": "auto",
+      "hx": false
+     }
+    ]
+   }
+  }
+ },
+ "bureau-light-assistent": {
+  "vorher": {
+   "hscroll": false,
+   "koerper": {
+    ".ja-karten": [
+     {
+      "h": 123,
+      "sh": 123,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 58,
+      "sh": 58,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     }
+    ],
+    ".ja-namen": [
+     {
+      "h": 24,
+      "sh": 24,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     }
+    ],
+    ".kat-liste": [
+     {
+      "h": 1382,
+      "sh": 1382,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 920,
+      "sh": 920,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 788,
+      "sh": 788,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 986,
+      "sh": 986,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 656,
+      "sh": 656,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 788,
+      "sh": 788,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 590,
+      "sh": 590,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 656,
+      "sh": 656,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 524,
+      "sh": 524,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 788,
+      "sh": 788,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 656,
+      "sh": 656,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 788,
+      "sh": 788,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 722,
+      "sh": 722,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 458,
+      "sh": 458,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 524,
+      "sh": 524,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 590,
+      "sh": 590,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 999,
+      "sh": 999,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     }
+    ]
+   }
+  },
+  "nachher": {
+   "hscroll": false,
+   "koerper": {
+    ".ja-karten": [
+     {
+      "h": 147,
+      "sh": 147,
+      "max": "396px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 82,
+      "sh": 82,
+      "max": "396px",
+      "oy": "auto",
+      "hx": false
+     }
+    ],
+    ".ja-namen": [
+     {
+      "h": 48,
+      "sh": 48,
+      "max": "396px",
+      "oy": "auto",
+      "hx": false
+     }
+    ],
+    ".kat-liste": [
+     {
+      "h": 396,
+      "sh": 1406,
+      "max": "396px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 396,
+      "sh": 944,
+      "max": "396px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 396,
+      "sh": 812,
+      "max": "396px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 396,
+      "sh": 1010,
+      "max": "396px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 396,
+      "sh": 680,
+      "max": "396px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 396,
+      "sh": 812,
+      "max": "396px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 396,
+      "sh": 614,
+      "max": "396px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 396,
+      "sh": 680,
+      "max": "396px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 396,
+      "sh": 548,
+      "max": "396px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 396,
+      "sh": 812,
+      "max": "396px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 396,
+      "sh": 680,
+      "max": "396px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 396,
+      "sh": 812,
+      "max": "396px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 396,
+      "sh": 746,
+      "max": "396px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 396,
+      "sh": 482,
+      "max": "396px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 396,
+      "sh": 548,
+      "max": "396px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 396,
+      "sh": 614,
+      "max": "396px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 396,
+      "sh": 1006,
+      "max": "396px",
+      "oy": "auto",
+      "hx": false
+     }
+    ]
+   }
+  }
+ },
+ "bureau-light-plan": {
+  "vorher": {
+   "hscroll": false,
+   "koerper": {
+    ".jd-band .jd-liste": [
+     {
+      "h": 164,
+      "sh": 164,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     }
+    ],
+    ".pa2-koerper": [
+     {
+      "h": 504,
+      "sh": 729,
+      "max": "504px",
+      "oy": "auto",
+      "hx": false
+     }
+    ]
+   }
+  },
+  "nachher": {
+   "hscroll": false,
+   "koerper": {
+    ".jd-band .jd-liste": [
+     {
+      "h": 188,
+      "sh": 188,
+      "max": "300px",
+      "oy": "auto",
+      "hx": false
+     }
+    ],
+    ".pa2-koerper": [
+     {
+      "h": 504,
+      "sh": 729,
+      "max": "504px",
+      "oy": "auto",
+      "hx": false
+     }
+    ]
+   }
+  }
+ },
+ "bureau-light-verlauf": {
+  "vorher": {
+   "hscroll": false,
+   "koerper": {
+    ".vlf-koerper": [
+     {
+      "h": 6611,
+      "sh": 6611,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     }
+    ]
+   }
+  },
+  "nachher": {
+   "hscroll": false,
+   "koerper": {
+    ".vlf-koerper": [
+     {
+      "h": 630,
+      "sh": 6649,
+      "max": "630px",
+      "oy": "auto",
+      "hx": false
+     }
+    ]
+   }
+  }
+ },
+ "bureau-light-material": {
+  "vorher": {
+   "hscroll": false,
+   "koerper": {
+    ".jd-band .jd-liste": [
+     {
+      "h": 165,
+      "sh": 165,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     }
+    ],
+    ".mat-engpass-grid": [
+     {
+      "h": 82,
+      "sh": 82,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     }
+    ]
+   }
+  },
+  "nachher": {
+   "hscroll": false,
+   "koerper": {
+    ".jd-band .jd-liste": [
+     {
+      "h": 189,
+      "sh": 189,
+      "max": "300px",
+      "oy": "auto",
+      "hx": false
+     }
+    ],
+    ".mat-engpass-grid": [
+     {
+      "h": 114,
+      "sh": 114,
+      "max": "360px",
+      "oy": "auto",
+      "hx": false
+     }
+    ]
+   }
+  }
+ },
+ "bureau-light-diagnose": {
+  "vorher": {
+   "hscroll": false,
+   "koerper": {
+    ".tbl-wrap": [
+     {
+      "h": 576,
+      "sh": 4346,
+      "max": "576px",
+      "oy": "auto",
+      "hx": true
+     },
+     {
+      "h": 576,
+      "sh": 6091,
+      "max": "576px",
+      "oy": "auto",
+      "hx": false
+     }
+    ],
+    ".dg-err-liste": [
+     {
+      "h": 130,
+      "sh": 130,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     }
+    ]
+   }
+  },
+  "nachher": {
+   "hscroll": false,
+   "koerper": {
+    ".tbl-wrap": [
+     {
+      "h": 576,
+      "sh": 4346,
+      "max": "576px",
+      "oy": "auto",
+      "hx": true
+     },
+     {
+      "h": 576,
+      "sh": 6091,
+      "max": "576px",
+      "oy": "auto",
+      "hx": false
+     }
+    ],
+    ".dg-err-liste": [
+     {
+      "h": 162,
+      "sh": 162,
+      "max": "360px",
+      "oy": "auto",
+      "hx": false
+     }
+    ]
+   }
+  }
+ },
+ "bureau-dark-lage": {
+  "vorher": {
+   "hscroll": false,
+   "koerper": {
+    ".lage-liste": [
+     {
+      "h": 216,
+      "sh": 216,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     }
+    ],
+    ".kp>.kp-liste": [
+     {
+      "h": 2811,
+      "sh": 2811,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     }
+    ]
+   }
+  },
+  "nachher": {
+   "hscroll": false,
+   "koerper": {
+    ".lage-liste": [
+     {
+      "h": 240,
+      "sh": 240,
+      "max": "468px",
+      "oy": "auto",
+      "hx": false
+     }
+    ],
+    ".kp>.kp-liste": [
+     {
+      "h": 468,
+      "sh": 2880,
+      "max": "468px",
+      "oy": "auto",
+      "hx": false
+     }
+    ]
+   }
+  }
+ },
+ "bureau-dark-entscheidungen": {
+  "vorher": {
+   "hscroll": false,
+   "koerper": {
+    ".ef-liste": [
+     {
+      "h": 8506,
+      "sh": 8506,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     }
+    ]
+   }
+  },
+  "nachher": {
+   "hscroll": false,
+   "koerper": {
+    ".ef-liste": [
+     {
+      "h": 612,
+      "sh": 8313,
+      "max": "612px",
+      "oy": "auto",
+      "hx": false
+     }
+    ]
+   }
+  }
+ },
+ "bureau-dark-assistent": {
+  "vorher": {
+   "hscroll": false,
+   "koerper": {
+    ".ja-karten": [
+     {
+      "h": 123,
+      "sh": 123,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 58,
+      "sh": 58,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 38,
+      "sh": 38,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 38,
+      "sh": 38,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 58,
+      "sh": 58,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     }
+    ],
+    ".ja-namen": [
+     {
+      "h": 24,
+      "sh": 24,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     }
+    ],
+    ".kat-liste": [
+     {
+      "h": 1382,
+      "sh": 1382,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 920,
+      "sh": 920,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 788,
+      "sh": 788,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 986,
+      "sh": 986,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 656,
+      "sh": 656,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 788,
+      "sh": 788,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 590,
+      "sh": 590,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 656,
+      "sh": 656,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 524,
+      "sh": 524,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 788,
+      "sh": 788,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 656,
+      "sh": 656,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 788,
+      "sh": 788,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 722,
+      "sh": 722,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 458,
+      "sh": 458,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 524,
+      "sh": 524,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 590,
+      "sh": 590,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 999,
+      "sh": 999,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     }
+    ]
+   }
+  },
+  "nachher": {
+   "hscroll": false,
+   "koerper": {
+    ".ja-karten": [
+     {
+      "h": 147,
+      "sh": 147,
+      "max": "396px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 82,
+      "sh": 82,
+      "max": "396px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 62,
+      "sh": 62,
+      "max": "396px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 62,
+      "sh": 62,
+      "max": "396px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 82,
+      "sh": 82,
+      "max": "396px",
+      "oy": "auto",
+      "hx": false
+     }
+    ],
+    ".ja-namen": [
+     {
+      "h": 48,
+      "sh": 48,
+      "max": "396px",
+      "oy": "auto",
+      "hx": false
+     }
+    ],
+    ".kat-liste": [
+     {
+      "h": 396,
+      "sh": 1406,
+      "max": "396px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 396,
+      "sh": 944,
+      "max": "396px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 396,
+      "sh": 812,
+      "max": "396px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 396,
+      "sh": 1010,
+      "max": "396px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 396,
+      "sh": 680,
+      "max": "396px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 396,
+      "sh": 812,
+      "max": "396px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 396,
+      "sh": 614,
+      "max": "396px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 396,
+      "sh": 680,
+      "max": "396px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 396,
+      "sh": 548,
+      "max": "396px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 396,
+      "sh": 812,
+      "max": "396px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 396,
+      "sh": 680,
+      "max": "396px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 396,
+      "sh": 812,
+      "max": "396px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 396,
+      "sh": 746,
+      "max": "396px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 396,
+      "sh": 482,
+      "max": "396px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 396,
+      "sh": 548,
+      "max": "396px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 396,
+      "sh": 614,
+      "max": "396px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 396,
+      "sh": 1006,
+      "max": "396px",
+      "oy": "auto",
+      "hx": false
+     }
+    ]
+   }
+  }
+ },
+ "bureau-dark-plan": {
+  "vorher": {
+   "hscroll": false,
+   "koerper": {
+    ".jd-band .jd-liste": [
+     {
+      "h": 164,
+      "sh": 164,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     }
+    ],
+    ".pa2-koerper": [
+     {
+      "h": 504,
+      "sh": 729,
+      "max": "504px",
+      "oy": "auto",
+      "hx": false
+     }
+    ]
+   }
+  },
+  "nachher": {
+   "hscroll": false,
+   "koerper": {
+    ".jd-band .jd-liste": [
+     {
+      "h": 188,
+      "sh": 188,
+      "max": "300px",
+      "oy": "auto",
+      "hx": false
+     }
+    ],
+    ".pa2-koerper": [
+     {
+      "h": 504,
+      "sh": 729,
+      "max": "504px",
+      "oy": "auto",
+      "hx": false
+     }
+    ]
+   }
+  }
+ },
+ "bureau-dark-verlauf": {
+  "vorher": {
+   "hscroll": false,
+   "koerper": {
+    ".vlf-koerper": [
+     {
+      "h": 6611,
+      "sh": 6611,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     }
+    ]
+   }
+  },
+  "nachher": {
+   "hscroll": false,
+   "koerper": {
+    ".vlf-koerper": [
+     {
+      "h": 630,
+      "sh": 6649,
+      "max": "630px",
+      "oy": "auto",
+      "hx": false
+     }
+    ]
+   }
+  }
+ },
+ "bureau-dark-material": {
+  "vorher": {
+   "hscroll": false,
+   "koerper": {
+    ".jd-band .jd-liste": [
+     {
+      "h": 165,
+      "sh": 165,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     }
+    ],
+    ".mat-engpass-grid": [
+     {
+      "h": 82,
+      "sh": 82,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     }
+    ]
+   }
+  },
+  "nachher": {
+   "hscroll": false,
+   "koerper": {
+    ".jd-band .jd-liste": [
+     {
+      "h": 189,
+      "sh": 189,
+      "max": "300px",
+      "oy": "auto",
+      "hx": false
+     }
+    ],
+    ".mat-engpass-grid": [
+     {
+      "h": 114,
+      "sh": 114,
+      "max": "360px",
+      "oy": "auto",
+      "hx": false
+     }
+    ]
+   }
+  }
+ },
+ "bureau-dark-diagnose": {
+  "vorher": {
+   "hscroll": false,
+   "koerper": {
+    ".tbl-wrap": [
+     {
+      "h": 576,
+      "sh": 4346,
+      "max": "576px",
+      "oy": "auto",
+      "hx": true
+     },
+     {
+      "h": 576,
+      "sh": 6091,
+      "max": "576px",
+      "oy": "auto",
+      "hx": false
+     }
+    ],
+    ".dg-err-liste": [
+     {
+      "h": 130,
+      "sh": 130,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     }
+    ]
+   }
+  },
+  "nachher": {
+   "hscroll": false,
+   "koerper": {
+    ".tbl-wrap": [
+     {
+      "h": 576,
+      "sh": 4346,
+      "max": "576px",
+      "oy": "auto",
+      "hx": true
+     },
+     {
+      "h": 576,
+      "sh": 6091,
+      "max": "576px",
+      "oy": "auto",
+      "hx": false
+     }
+    ],
+    ".dg-err-liste": [
+     {
+      "h": 162,
+      "sh": 162,
+      "max": "360px",
+      "oy": "auto",
+      "hx": false
+     }
+    ]
+   }
+  }
+ },
+ "telephone-light-lage": {
+  "vorher": {
+   "hscroll": false,
+   "koerper": {
+    ".lage-liste": [
+     {
+      "h": 460,
+      "sh": 460,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     }
+    ],
+    ".kp>.kp-liste": [
+     {
+      "h": 7983,
+      "sh": 7983,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     }
+    ]
+   }
+  },
+  "nachher": {
+   "hscroll": false,
+   "koerper": {
+    ".lage-liste": [
+     {
+      "h": 484,
+      "sh": 484,
+      "max": "519.68px",
+      "oy": "auto",
+      "hx": false
+     }
+    ],
+    ".kp>.kp-liste": [
+     {
+      "h": 520,
+      "sh": 8007,
+      "max": "519.68px",
+      "oy": "auto",
+      "hx": false
+     }
+    ]
+   }
+  }
+ },
+ "telephone-light-entscheidungen": {
+  "vorher": {
+   "hscroll": false,
+   "koerper": {
+    ".ef-liste": [
+     {
+      "h": 13563,
+      "sh": 13563,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     }
+    ]
+   }
+  },
+  "nachher": {
+   "hscroll": false,
+   "koerper": {
+    ".ef-liste": [
+     {
+      "h": 601,
+      "sh": 13142,
+      "max": "600.88px",
+      "oy": "auto",
+      "hx": false
+     }
+    ]
+   }
+  }
+ },
+ "telephone-light-assistent": {
+  "vorher": {
+   "hscroll": false,
+   "koerper": {
+    ".ja-karten": [
+     {
+      "h": 266,
+      "sh": 266,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 61,
+      "sh": 61,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 133,
+      "sh": 133,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 39,
+      "sh": 39,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 61,
+      "sh": 61,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     }
+    ],
+    ".ja-namen": [
+     {
+      "h": 27,
+      "sh": 27,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     }
+    ],
+    ".kat-liste": [
+     {
+      "h": 2240,
+      "sh": 2240,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 1514,
+      "sh": 1514,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 1294,
+      "sh": 1294,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 1646,
+      "sh": 1646,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 1096,
+      "sh": 1096,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 1316,
+      "sh": 1316,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 986,
+      "sh": 986,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 1096,
+      "sh": 1096,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 876,
+      "sh": 876,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 1316,
+      "sh": 1316,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 1096,
+      "sh": 1096,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 1250,
+      "sh": 1250,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 1206,
+      "sh": 1206,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 766,
+      "sh": 766,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 876,
+      "sh": 876,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 986,
+      "sh": 986,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 1686,
+      "sh": 1686,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     }
+    ]
+   }
+  },
+  "nachher": {
+   "hscroll": false,
+   "koerper": {
+    ".ja-karten": [
+     {
+      "h": 290,
+      "sh": 290,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 85,
+      "sh": 85,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 157,
+      "sh": 157,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 63,
+      "sh": 63,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 85,
+      "sh": 85,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     }
+    ],
+    ".ja-namen": [
+     {
+      "h": 51,
+      "sh": 51,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     }
+    ],
+    ".kat-liste": [
+     {
+      "h": 455,
+      "sh": 2108,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 455,
+      "sh": 1430,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 455,
+      "sh": 1226,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 455,
+      "sh": 1550,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 455,
+      "sh": 1040,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 455,
+      "sh": 1244,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 455,
+      "sh": 938,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 455,
+      "sh": 1040,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 455,
+      "sh": 836,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 455,
+      "sh": 1244,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 455,
+      "sh": 1040,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 455,
+      "sh": 1190,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 455,
+      "sh": 1142,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 455,
+      "sh": 734,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 455,
+      "sh": 836,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 455,
+      "sh": 938,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 455,
+      "sh": 1582,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     }
+    ]
+   }
+  }
+ },
+ "telephone-light-plan": {
+  "vorher": {
+   "hscroll": false,
+   "koerper": {
+    ".jd-band .jd-liste": [
+     {
+      "h": 437,
+      "sh": 437,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     }
+    ]
+   }
+  },
+  "nachher": {
+   "hscroll": false,
+   "koerper": {
+    ".jd-band .jd-liste": [
+     {
+      "h": 374,
+      "sh": 461,
+      "max": "373.52px",
+      "oy": "auto",
+      "hx": false
+     }
+    ]
+   }
+  }
+ },
+ "telephone-light-verlauf": {
+  "vorher": {
+   "hscroll": false,
+   "koerper": {
+    ".vlf-koerper": [
+     {
+      "h": 16391,
+      "sh": 16391,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     }
+    ]
+   }
+  },
+  "nachher": {
+   "hscroll": false,
+   "koerper": {
+    ".vlf-koerper": [
+     {
+      "h": 601,
+      "sh": 16429,
+      "max": "600.88px",
+      "oy": "auto",
+      "hx": false
+     }
+    ]
+   }
+  }
+ },
+ "telephone-light-material": {
+  "vorher": {
+   "hscroll": false,
+   "koerper": {
+    ".jd-band .jd-liste": [
+     {
+      "h": 381,
+      "sh": 381,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     }
+    ],
+    ".mat-engpass-grid": [
+     {
+      "h": 214,
+      "sh": 214,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     }
+    ]
+   }
+  },
+  "nachher": {
+   "hscroll": false,
+   "koerper": {
+    ".jd-band .jd-liste": [
+     {
+      "h": 374,
+      "sh": 405,
+      "max": "373.52px",
+      "oy": "auto",
+      "hx": false
+     }
+    ],
+    ".mat-engpass-grid": [
+     {
+      "h": 114,
+      "sh": 114,
+      "max": "422.24px",
+      "oy": "auto",
+      "hx": false
+     }
+    ]
+   }
+  }
+ },
+ "telephone-light-diagnose": {
+  "vorher": {
+   "hscroll": false,
+   "koerper": {
+    ".tbl-wrap": [
+     {
+      "h": 520,
+      "sh": 3674,
+      "max": "519.68px",
+      "oy": "auto",
+      "hx": true
+     },
+     {
+      "h": 520,
+      "sh": 3674,
+      "max": "519.68px",
+      "oy": "auto",
+      "hx": true
+     }
+    ],
+    ".dg-err-liste": [
+     {
+      "h": 169,
+      "sh": 169,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     }
+    ]
+   }
+  },
+  "nachher": {
+   "hscroll": false,
+   "koerper": {
+    ".tbl-wrap": [
+     {
+      "h": 520,
+      "sh": 3674,
+      "max": "519.68px",
+      "oy": "auto",
+      "hx": true
+     },
+     {
+      "h": 520,
+      "sh": 3674,
+      "max": "519.68px",
+      "oy": "auto",
+      "hx": true
+     }
+    ],
+    ".dg-err-liste": [
+     {
+      "h": 201,
+      "sh": 201,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     }
+    ]
+   }
+  }
+ },
+ "telephone-dark-lage": {
+  "vorher": {
+   "hscroll": false,
+   "koerper": {
+    ".lage-liste": [
+     {
+      "h": 448,
+      "sh": 448,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     }
+    ],
+    ".kp>.kp-liste": [
+     {
+      "h": 7562,
+      "sh": 7562,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     }
+    ]
+   }
+  },
+  "nachher": {
+   "hscroll": false,
+   "koerper": {
+    ".lage-liste": [
+     {
+      "h": 472,
+      "sh": 472,
+      "max": "519.68px",
+      "oy": "auto",
+      "hx": false
+     }
+    ],
+    ".kp>.kp-liste": [
+     {
+      "h": 520,
+      "sh": 7507,
+      "max": "519.68px",
+      "oy": "auto",
+      "hx": false
+     }
+    ]
+   }
+  }
+ },
+ "telephone-dark-entscheidungen": {
+  "vorher": {
+   "hscroll": false,
+   "koerper": {
+    ".ef-liste": [
+     {
+      "h": 13061,
+      "sh": 13061,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     }
+    ]
+   }
+  },
+  "nachher": {
+   "hscroll": false,
+   "koerper": {
+    ".ef-liste": [
+     {
+      "h": 601,
+      "sh": 12765,
+      "max": "600.88px",
+      "oy": "auto",
+      "hx": false
+     }
+    ]
+   }
+  }
+ },
+ "telephone-dark-assistent": {
+  "vorher": {
+   "hscroll": false,
+   "koerper": {
+    ".ja-karten": [
+     {
+      "h": 254,
+      "sh": 254,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 58,
+      "sh": 58,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 129,
+      "sh": 129,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 38,
+      "sh": 38,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 58,
+      "sh": 58,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     }
+    ],
+    ".ja-namen": [
+     {
+      "h": 26,
+      "sh": 26,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     }
+    ],
+    ".kat-liste": [
+     {
+      "h": 2162,
+      "sh": 2162,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 1460,
+      "sh": 1460,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 1248,
+      "sh": 1248,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 1586,
+      "sh": 1586,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 1056,
+      "sh": 1056,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 1268,
+      "sh": 1268,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 950,
+      "sh": 950,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 1056,
+      "sh": 1056,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 844,
+      "sh": 844,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 1268,
+      "sh": 1268,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 1056,
+      "sh": 1056,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 1208,
+      "sh": 1208,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 1162,
+      "sh": 1162,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 738,
+      "sh": 738,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 844,
+      "sh": 844,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 950,
+      "sh": 950,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     },
+     {
+      "h": 1570,
+      "sh": 1570,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     }
+    ]
+   }
+  },
+  "nachher": {
+   "hscroll": false,
+   "koerper": {
+    ".ja-karten": [
+     {
+      "h": 278,
+      "sh": 278,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 82,
+      "sh": 82,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 153,
+      "sh": 153,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 62,
+      "sh": 62,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 82,
+      "sh": 82,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     }
+    ],
+    ".ja-namen": [
+     {
+      "h": 50,
+      "sh": 50,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     }
+    ],
+    ".kat-liste": [
+     {
+      "h": 455,
+      "sh": 2030,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 455,
+      "sh": 1376,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 455,
+      "sh": 1180,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 455,
+      "sh": 1490,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 455,
+      "sh": 1000,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 455,
+      "sh": 1196,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 455,
+      "sh": 902,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 455,
+      "sh": 1000,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 455,
+      "sh": 804,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 455,
+      "sh": 1196,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 455,
+      "sh": 1000,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 455,
+      "sh": 1148,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 455,
+      "sh": 1098,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 455,
+      "sh": 706,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 455,
+      "sh": 804,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 455,
+      "sh": 902,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     },
+     {
+      "h": 455,
+      "sh": 1466,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     }
+    ]
+   }
+  }
+ },
+ "telephone-dark-plan": {
+  "vorher": {
+   "hscroll": false,
+   "koerper": {
+    ".jd-band .jd-liste": [
+     {
+      "h": 409,
+      "sh": 409,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     }
+    ]
+   }
+  },
+  "nachher": {
+   "hscroll": false,
+   "koerper": {
+    ".jd-band .jd-liste": [
+     {
+      "h": 374,
+      "sh": 433,
+      "max": "373.52px",
+      "oy": "auto",
+      "hx": false
+     }
+    ]
+   }
+  }
+ },
+ "telephone-dark-verlauf": {
+  "vorher": {
+   "hscroll": false,
+   "koerper": {
+    ".vlf-koerper": [
+     {
+      "h": 15211,
+      "sh": 15211,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     }
+    ]
+   }
+  },
+  "nachher": {
+   "hscroll": false,
+   "koerper": {
+    ".vlf-koerper": [
+     {
+      "h": 601,
+      "sh": 15249,
+      "max": "600.88px",
+      "oy": "auto",
+      "hx": false
+     }
+    ]
+   }
+  }
+ },
+ "telephone-dark-material": {
+  "vorher": {
+   "hscroll": false,
+   "koerper": {
+    ".jd-band .jd-liste": [
+     {
+      "h": 348,
+      "sh": 348,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     }
+    ],
+    ".mat-engpass-grid": [
+     {
+      "h": 214,
+      "sh": 214,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     }
+    ]
+   }
+  },
+  "nachher": {
+   "hscroll": false,
+   "koerper": {
+    ".jd-band .jd-liste": [
+     {
+      "h": 372,
+      "sh": 372,
+      "max": "373.52px",
+      "oy": "auto",
+      "hx": false
+     }
+    ],
+    ".mat-engpass-grid": [
+     {
+      "h": 114,
+      "sh": 114,
+      "max": "422.24px",
+      "oy": "auto",
+      "hx": false
+     }
+    ]
+   }
+  }
+ },
+ "telephone-dark-diagnose": {
+  "vorher": {
+   "hscroll": false,
+   "koerper": {
+    ".tbl-wrap": [
+     {
+      "h": 520,
+      "sh": 3504,
+      "max": "519.68px",
+      "oy": "auto",
+      "hx": true
+     },
+     {
+      "h": 520,
+      "sh": 3497,
+      "max": "519.68px",
+      "oy": "auto",
+      "hx": true
+     }
+    ],
+    ".dg-err-liste": [
+     {
+      "h": 162,
+      "sh": 162,
+      "max": "none",
+      "oy": "visible",
+      "hx": false
+     }
+    ]
+   }
+  },
+  "nachher": {
+   "hscroll": false,
+   "koerper": {
+    ".tbl-wrap": [
+     {
+      "h": 520,
+      "sh": 3504,
+      "max": "519.68px",
+      "oy": "auto",
+      "hx": true
+     },
+     {
+      "h": 520,
+      "sh": 3497,
+      "max": "519.68px",
+      "oy": "auto",
+      "hx": true
+     }
+    ],
+    ".dg-err-liste": [
+     {
+      "h": 194,
+      "sh": 194,
+      "max": "454.72px",
+      "oy": "auto",
+      "hx": false
+     }
+    ]
+   }
+  }
+ }
+}

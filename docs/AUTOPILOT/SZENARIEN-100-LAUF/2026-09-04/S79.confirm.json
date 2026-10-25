@@ -1,0 +1,24 @@
+{
+  "nr": "S79",
+  "rolle": "mesureur voie4 — passage de confirmation",
+  "date": "2026-09-05",
+  "rouge_confirme_ou_non": "REPARE — VERT",
+  "ancien_rouge": {
+    "was": "role Teamleiter — AUCUNE entree de menu ne mene a la reouverture du Monatsabschluss (recherche sous VERWALTUNG > Lohn-Monat)",
+    "ecran_manquant": true,
+    "source": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-04/79.json"
+  },
+  "fix_relu": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-04/S79.fix.json — panneau MonatsAbschluss (mode nurZustand) entre dans la vue « monat », donc sous STEUERUNG > Monat & Statistik (STATS_BASE, tous les profils dont Teamleiter) ; le droit abschluss n'est pas elargi",
+  "rejoue": "sonde neuve scripts/v10/schirm/proben/s79-voie4-confirm.schirm.mjs (Teamleiter + temoin Administrator + temoin Lohn), AUCUN clic sur le bouton de reouverture (agirait sur le mois reel des 66 Mitarbeiter)",
+  "verdikt": "VERT",
+  "assertions": "9/9, 0 erreur console",
+  "detail": {
+    "teamleiter": "ecran « STEUERUNG > Monat & Statistik » atteint (la porte manquante existe desormais) ; panneau MONATSABSCHLUSS — September 2026, chip d'etat lu « offen »",
+    "temoin_administrator": "meme ecran atteint ; etat « offen » lu (mois non ferme a ce jour — donc aucun bouton de reouverture a montrer, comportement correct) ; bouton de reouverture NON CLIQUE (aucun test possible sans un mois deja clos, prudence deliberee)",
+    "temoin_lohn": "VERWALTUNG > Lohn-Monat toujours atteint — la cloture elle-meme reste a cet ecran, inchange"
+  },
+  "limite_de_ce_passage": "le mois de production n'etant pas clos, le bouton « Wieder öffnen » lui-meme n'a pas ete VU a l'ecran (rien a rouvrir) — seule la PORTE (l'entree de menu + le panneau + l'etat lisible) est confirmee, ce qui est exactement ce que le rouge d'origine disait absent. Confirmer le bouton en action exigerait un mois reellement clos sur la base d'exploitation, hors du contrat prudentiel de ce mesureur.",
+  "gesaet": [],
+  "sol_rendu": "aucun semis, aucune ecriture, aucun mois ouvert/ferme — rien a rendre",
+  "rapport_schirm": "docs/AUTOPILOT/V10/SCHIRM-VOIE4.json"
+}

@@ -1,0 +1,18 @@
+{
+  "nr": "S27",
+  "titre": "Übertrag und Verfall : der 30.03, der die Reste tötet",
+  "verdikt": "SANS_MESURE",
+  "motif": "Le mecanisme central du scenario (report d'Urlaub, franchissement 31.12.2026 -> 01.01.2027, avertissement au 29.03.2027, Verfall le 30.03.2027 23:59 -> 31.03 00:01) est structurellement hors de portee d'une session de mesure reelle bornee au 04.09.2026 : aucune horloge pilotee n'est exposee a l'ecran (grep du depot, 04.09, negatif) et une session ne peut pas attendre sept mois reels. Le seul acte immediatement testable sans horloge pilotee — l'affichage « je ne sais pas » (jamais un nombre negatif) pour un Minijob sans droit d'Urlaub derive — n'a pas pu etre verifie non plus : il exige de semer un Mitarbeiter Minijob P-KETTE-S27 puis de lire sa fiche Urlaub, et le seul compte Mitarbeiter de test connectable (p-rolle-mitarbeiter, temoin w3a8s42) reste bloque sur « Lädt … » a l'ecran (voir S26, meme defaut, meme lauf) — ce qui a coupe court a la fois a la creation ET a la lecture cote Mitarbeiter. Cote Disposition, les ecrans porteurs (KOMMUNIKATION>Abwesenheiten, PROTOKOLL>Verlauf) repondent normalement et ne portent aucune trace P-KETTE-S27.",
+  "akte": [
+    { "akt": "Administrator navigue KOMMUNIKATION > Abwesenheiten (attendu : porte aussi le Konto Urlaub lu par la Dispo)", "bildschirm": "Abwesenheiten", "knopf": "bouton « Urlaub » — present a l'ecran", "gelesen": "ecran atteint, aucune fiche P-KETTE-S27, texte de l'ecran ne contient ni « unbekannt » ni de solde negatif visible (aucun compte a solde n'y figure — troupe non semee)", "verdikt": "ecran atteint ; sol non seme" },
+    { "akt": "Deconnexion/connexion p-rolle-mitarbeiter pour semer un Minijob-temoin et lire son Konto via l'onglet Profil", "bildschirm": "ecran suivant la connexion Mitarbeiter", "knopf": "onglet « Profil »", "gelesen": "jamais atteint — meme blocage « Lädt … » que S26", "verdikt": "non joue" },
+    { "akt": "Administrator navigue PROTOKOLL > Verlauf (wer hat was getan)", "bildschirm": "Verlauf (wer hat was getan)", "knopf": "n/a", "gelesen": "ecran atteint, aucune trace P-KETTE-S27", "verdikt": "ecran atteint" }
+  ],
+  "rot": [
+    { "was": "Le mecanisme meme du scenario (report, franchissement d'annee, Verfall du 30.03.2027)", "wo": "Abwesenheit -> Konten, ligne d'un compte P-KETTE-S27", "erwartet": "uebertrag 4 (01.01) -> 0 (31.03), avertissement le 29.03, ecriture Verlauf uebertrag_verfallen", "gelesen": "non atteignable cette session — aucune horloge pilotee exposee a l'ecran", "ecran_manquant": false },
+    { "was": "Affichage « je ne sais pas » pour un Minijob sans droit derive (jamais un nombre negatif)", "wo": "fiche Urlaub d'un Mitarbeiter Minijob P-KETTE-S27 (via Profil Mitarbeiter ou ecran Verwaltung/Urlaub)", "erwartet": "« — » / « unbekannt », jamais Rest -3", "gelesen": "non mesure — le compte Mitarbeiter de test necessaire pour semer/lire reste bloque sur « Lädt … » (meme defaut que S26)", "ecran_manquant": false }
+  ],
+  "sol": "Aucune ecriture effectuee. Rien a rendre.",
+  "sonde": "scripts/v10/schirm/proben/s26-s30-terrain-a2.schirm.mjs, scripts/v10/schirm/proben/s2630-ma-seite.schirm.mjs, scripts/v10/schirm/proben/s2630-dispo-verifie-nettoie.schirm.mjs",
+  "joue_par": "voie1 (Sonnet, mesureur), 2026-09-04/05 nuit"
+}

@@ -1,0 +1,61 @@
+{
+  "nr": "S75",
+  "titre": "Das Barème, das sich ändert und die Vergangenheit nicht anfasst",
+  "role": "MESUREUR (Sonnet), voie5 — PASSAGE DE CONFIRMATION KONF2 (ordre de Wilfrid 05.09 19h50 : confirmer les corrections a l'ecran, ne PAS rejouer le scenario ni lire son tableau d'impact entier)",
+  "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/S75.fix.json (correcteur Opus) — 4 lignes repariert[], TOUTES confirmees en rejouant scripts/v10/schirm/proben/s75-voie5-terrain.schirm.mjs telle qu'elle est au depot (S75 figure dans la liste des scenarios-sonde)",
+  "verdikt": "ROUGE",
+  "motif": "2 des 4 lignes repariert sont ENTIEREMENT vraies a l'ecran (L1 et L4 — la porte du premier point, .ma-ohne-note). Les 2 autres (L2, L3) sont VRAIES POUR MOITIE : une moitie confirmee a l'ecran, l'autre non confirmee — jamais infirmee non plus, simplement pas atteinte. L2 : « Notation (passé) » CONFIRME (gesamt du temoin reste « 97 » identique avant/apres durcissement du barème) ; « Notation (stufe) » NON CONFIRME — classe lue « kf-item orange » AVANT ET APRES le durcissement de cette passe (aucun bascule observe). CAUSE ISOLEE, PAS UN FAUX VERT DE LA SONDE : le Bewertungsregeln (seuil « gut ») etait DEJA a 98 EN ENTRANT dans ce lauf — un residu D'UNE VAGUE ANTERIEURE (une autre voie ou un lauf precedent de cette meme nuit), jamais remis au standard 80. Le geste de « durcissement » REJOUE par cette passe (98 -> 98) est donc un no-op sur un ecran deja hors standard : il ne prouve ni n'infirme le recalcul en lecture de noteStufe100, il n'a simplement pas pu etre mesure proprement faute d'un point de depart standard. L3 : le volet « ↺ Zurücknehmen » (retrait de l'evenement, Begründung + frage()) EST VRAI a l'ecran — Begründung saisie, boite « Notenpunkt zurücknehmen? » lue mot pour mot et confirmee, un seul geste. Le volet « × Stammdaten » (suppression du temoin, mot LÖSCHEN) N'A PAS PU ETRE EPROUVE : le bouton de suppression de la ligne du temoin (selecteur button.edp-del) n'a ete trouve NI par la sonde d'origine NI par une seconde tentative independante (ma propre sonde, meme selecteur) — la boite au mot LÖSCHEN n'a jamais ete atteinte pour CE temoin precis ; ni prouvee ni infirmee. DEUX RESIDUS IMPORTANTS LAISSES PAR CE LAUF (non nommes dans les lignes repariert, donc hors verdict de ligne, mais signales en tete de gesaet/sol par gravite) : le temoin Mitarbeiter P-KETTE-S75-ZEUGE reste present dans Stammdaten (sa suppression n'a pas abouti), et — PLUS GRAVE — le barème Bewertungsregeln (seuil « gut ») reste a 98 au lieu du standard 80 : ceci touche le calcul de stufe100 des 66 Mitarbeiter REELS des maintenant, pas seulement un temoin. Une tentative de remise au standard (boite ZURÜCKSETZEN confirmee) n'a pas abouti (valeur relue toujours 98) — a corriger EN PRIORITE, independamment de ce lot.",
+  "akte": [
+    {
+      "akt": "Teamleiter seme un Mitarbeiter temoin P-KETTE-S75-ZEUGE (Stammdaten), ouvre PLANUNG > Notation & Stellungnahme AVANT tout evenement, verifie son absence de NOTEN-ÜBERSICHT, puis le choisit dans le bloc « Noch nicht benotet » (.ma-ohne-note, <select>) et clique « LN verspätet »",
+      "bildschirm": "PLANUNG > Notation & Stellungnahme (StellungnahmeBereich.jsx, section NOTEN-ÜBERSICHT, bloc .ma-ohne-note)",
+      "knopf": "<select> du bloc .ma-ohne-note (choix du temoin) + bouton « LN verspätet »",
+      "gelesen": "avant tout evenement : temoin ABSENT de NOTEN-ÜBERSICHT (normal — notationFuerMa rend gesamt:null, la liste n'affiche que les notes existantes) ; bloc « Noch nicht benotet » PRESENT, select PRESENT, temoin CHOISISSABLE dedans ; apres clic « LN verspätet » : le temoin APPARAIT dans NOTEN-ÜBERSICHT avec « gesamt: 97 »",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Teamleiter ouvre Bewertungsregeln, durcit le seuil « gut » (98->98, DEJA a 98 en entrant) et le delta LN verspätet (-3->-8), enregistre, puis relit gesamt et la classe de couleur du temoin avant/apres",
+      "bildschirm": "PLANUNG > Notation & Stellungnahme > Bewertungsregeln (BaremEditor)",
+      "knopf": "champ seuil « gut » + champ delta LN verspätet + « Speichern »",
+      "gelesen": "« Notation (passé) » CONFIRME : gesamt reste « gesamt: 97 » identique avant et apres — l'evenement -3 ne bouge pas. « Notation (stufe) » NON CONFIRME : classe lue « kf-item orange » AVANT ET APRES (aucun bascule) — le seuil « gut » etait DEJA a 98 en entrant dans ce lauf (residu d'une vague anterieure), le durcissement de cette passe est donc un no-op observable",
+      "verdikt": "ROUGE (moitie de la ligne : passé confirme, stufe non confirmee — cause isolee dans rot[], pas un defaut prouve du mecanisme)"
+    },
+    {
+      "akt": "Sonde korrigiert — wieder gespielt, sol rendu : (a) l'evenement du temoin est retire via ↺ Zurücknehmen (Begründung saisie, boite frage() confirmee) ; (b) le temoin lui-meme est supprime via le « × » de Stammdaten (mot LÖSCHEN attendu)",
+      "bildschirm": "(a) PLANUNG > Notation & Stellungnahme, ligne du temoin, bouton ↺ Zurücknehmen ; (b) VERWALTUNG > Stammdaten, ligne du temoin, bouton ×",
+      "knopf": "(a) champ Begründung (input.inp.sm.w-kurz) + bouton ↺ Zurücknehmen ; (b) button.edp-del attendu sur la ligne du temoin",
+      "gelesen": "(a) VRAI : Begründung saisie, clic pris en compte, boite « 🗑 Notenpunkt zurücknehmen? × -3 · LN verspätet abgegeben … Der Punkt verschwindet endgültig aus der Note. Der Grund bleibt im Verlauf. » lue mot pour mot et confirmee — la sonde repond desormais correctement a la boite (faux rouge de la premiere vague corrige). (b) NON EPROUVE : le bouton de suppression de la ligne P-KETTE-S75-ZEUGE n'a ETE TROUVE ni par cette sonde ni par une seconde tentative independante (ma propre sonde, meme selecteur button.edp-del sur la meme table) — la boite au mot LÖSCHEN n'a jamais pu etre atteinte pour ce temoin precis",
+      "verdikt": "ROUGE (moitie de la ligne : Zurücknehmen confirme, × Stammdaten non eprouve — voir rot[])"
+    },
+    {
+      "akt": "Sonde korrigiert — wieder gespielt : la sonde joue elle-meme la nouvelle porte (select du bloc .ma-ohne-note) avant tout evenement, puis lit « gesamt: 97 » apres le premier point",
+      "bildschirm": "PLANUNG > Notation & Stellungnahme, bloc .ma-ohne-note",
+      "knopf": "<select> + « LN verspätet »",
+      "gelesen": "identique a l'acte de L1 (meme geste, meme mesure) : temoin choisi dans le select, « gesamt: 97 » lu apres coup — le repere de la sonde lit desormais la BONNE cellule (la porte existe et fonctionne) ; pas un faux vert",
+      "verdikt": "VERT"
+    }
+  ],
+  "rot": [
+    {
+      "was": "S75 L2 — « Notation (stufe) » : le seuil recalcule en LECTURE doit faire basculer la couleur du temoin (gut -> mittel) SANS nouvel evenement, des que le seuil « gut » est durci au-dela de son gesamt",
+      "wo": "PLANUNG > Notation & Stellungnahme, classe CSS de la ligne du temoin (kf-item + couleur, pilotee par NOTE_FARBE[noteStufe100(gesamt, regeln)])",
+      "erwartet": "avant durcissement (seuil standard 80, gesamt=97) : couleur de « gut » ; apres durcissement (seuil porte a 98, gesamt=97) : couleur de « mittel »",
+      "gelesen": "« kf-item orange » AVANT et APRES le durcissement de cette passe — aucun bascule observe. Cause isolee et nommee : le seuil « gut » etait DEJA a 98 en ENTRANT dans ce lauf (mesure : s75_bareme_lu_avant = {seuilGut:\"98\"}) — un residu d'une vague anterieure jamais remis au standard 80 — donc le geste « durcir a 98 » de cette passe est un no-op (98->98, confirme par le texte de l'assertion elle-meme : « seuil gut 98 -> 98 »). Le recalcul en lecture n'a pas ete infirme, il n'a simplement pas pu etre mesure PROPREMENT ce lauf faute d'un point de depart standard.",
+      "ecran_manquant": false
+    },
+    {
+      "was": "S75 L3 — le « × » de Stammdaten doit ouvrir frage({wort:'LÖSCHEN'}) pour supprimer le Mitarbeiter temoin",
+      "wo": "VERWALTUNG > Stammdaten, ligne du Mitarbeiter temoin P-KETTE-S75-ZEUGE",
+      "erwartet": "un bouton de suppression cliquable sur la ligne du temoin, ouvrant la boite au mot LÖSCHEN",
+      "gelesen": "bouton de suppression NON TROUVE sur la ligne (selecteur button.edp-del vide, s75_sol_temoin_supprime_clic puis s75menage_..._suppr_clic tous deux false), DEUX FOIS de suite (la sonde d'origine, puis une seconde tentative independante avec le meme selecteur) — la boite elle-meme n'a jamais ete atteinte pour ce temoin, ni confirmee ni infirmee. Le Mitarbeiter temoin reste visible dans Stammdaten.",
+      "ecran_manquant": false
+    }
+  ],
+  "gesaet": [
+    "PRIORITAIRE, HORS DE CE LOT — Bewertungsregeln (barème global de Notation) : trouve a seuil « gut »=98 EN ENTRANT dans ce lauf (residu d'une vague anterieure, PAS pose par ce mesureur) ; une tentative de remise au standard 80 (boite ZURÜCKSETZEN confirmee, texte lu mot pour mot) N'A PAS ABOUTI — valeur relue toujours 98 apres. CECI TOUCHE LES 66 MITARBEITER REELS (tout calcul de note-stufe en lecture) DES MAINTENANT — ce n'est pas un residu P-KETTE, c'est un reglage global de la maison. A corriger en priorite.",
+    "P-KETTE-S75-ZEUGE — Mitarbeiter temoin (VERWALTUNG > Stammdaten) : 1 evenement ln_verspaetung pose puis RETIRE avec succes (↺ Zurücknehmen, confirme, disparu de la note). Le Mitarbeiter LUI-MEME RESTE PRESENT dans Stammdaten — son bouton de suppression n'a pas ete localise malgre deux tentatives independantes. A SUPPRIMER A LA MAIN (n'affecte aucun des 66 Mitarbeiter reels, c'est une fiche temoin en plus, pas une fiche reelle modifiee)."
+  ],
+  "sol": "Sol PARTIELLEMENT rendu. L'evenement de Notation pose sur le temoin a ete retire avec succes (confirme disparu de sa note). Le Mitarbeiter temoin P-KETTE-S75-ZEUGE reste present dans Stammdaten malgre deux tentatives de suppression independantes (bouton de suppression non localise sur sa ligne) — aucun des 66 Mitarbeiter reels n'a ete touche, seul ce temoin reste a nettoyer a la main. Le barème Bewertungsregeln reste au seuil durci (gut=98) malgre une tentative de remise au standard — ceci affecte la base reelle (66 Mitarbeiter), signale en tete de gesaet pour action immediate, independamment de ce lot de confirmation.",
+  "sonde": "scripts/v10/schirm/proben/s75-voie5-terrain.schirm.mjs (rejouee telle quelle, sans aucune modification) — rapport docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE5.json, 22/25 assertions (+2 erreurs console non liees aux lignes repariert : 401 sur un appel admin-accounts, hors-sujet pour ce role). Menage complementaire (Bewertungsregeln, suppression du temoin Stammdaten) tente par scripts/v10/schirm/proben/s73-75-77-konf2-voie5.schirm.mjs (ma sonde, fonctions menageBaremeStandard/menageTemoinStammdaten) — les deux tentatives de menage ont echoue et restent a corriger a la main (voir gesaet/sol).",
+  "joue_par": "voie5 (Sonnet, mesureur), 2026-09-06 (nuit) — build servi dist/ du 06.09 01:50 (commit d1e284dd), port 4198, couloir s100k2-voie5 (coffre DPAPI, sans session copiee)"
+}

@@ -1,0 +1,45 @@
+
+ RUN  v4.1.11 C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o4
+
+ ❯ src/modules/datencenter/__tests__/sim5-x16-lang-der-schirm-fragt-den-uebersetzer.test.jsx (10 tests | 5 failed) 77ms
+     × la colonne « Von » rend le mot du profil en francais 12ms
+     × le nom que le centre pose lui-meme sort traduit 4ms
+     × le chip du profil rend le mot en francais 2ms
+     × le sous-titre de l'ecran a une entree, dans les cinq langues 3ms
+     × le sous-titre sort en francais a l'ecran 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/datencenter/__tests__/sim5-x16-lang-der-schirm-fragt-den-uebersetzer.test.jsx > SIM5 X16-LANG · l'ecran datencenter DEMANDE la traduction > la colonne « Von » rend le mot du profil en francais
+AssertionError: le mot allemand est encore peint: expected '<div class="kf-lt" data-anker="datenc…' not to contain 'Lohnbuchhaltung'
+
+
+ ❯ src/modules/datencenter/__tests__/sim5-x16-lang-der-schirm-fragt-den-uebersetzer.test.jsx:113:56
+    111|   // profil tel quel.
+    112|   it("la colonne « Von » rend le mot du profil en francais", () => {
+    113|     expect(DC, "le mot allemand est encore peint").not.toContain("Lohn…
+       |                                                        ^
+    114|     expect(DC, "la traduction n'arrive pas a l'ecran").toContain("Comp…
+    115|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/modules/datencenter/__tests__/sim5-x16-lang-der-schirm-fragt-den-uebersetzer.test.jsx > SIM5 X16-LANG · l'ecran datencenter DEMANDE la traduction > le nom que le centre pose lui-meme sort traduit
+AssertionError: le nom pose par la maison est encore allemand: expected '<div class="kf-lt" data-anker="datenc…' not to contain 'Anhang Anfrage'
+
+
+ ❯ src/modules/datencenter/__tests__/sim5-x16-lang-der-schirm-fragt-den-uebersetzer.test.jsx:120:69
+    118|   // quand la source n'en porte aucun (`logic.js`, « Anhang Anfrage »).
+    119|   it("le nom que le centre pose lui-meme sort traduit", () => {
+    120|     expect(DC, "le nom pose par la maison est encore allemand").not.to…
+       |                                                                     ^
+    121|     expect(DC).toContain(ttFor("fr", "Anhang Anfrage"));
+    122|     expect(ttFor("fr", "Anhang Anfrage"), "aucune entree au dictionnai…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/modules/datencenter/__tests__/sim5-x16-lang-der-schirm-fragt-den-uebersetzer.test.jsx > SIM5 X16-LANG · l'ecran dokumentation DEMANDE la traduction > le chip du profil rend le mot en francais
+AssertionError: le mot allemand est encore peint: expected '<div class="jt-tor" data-anker="dokum…' not to contain 'Lohnbuchhaltung'
+
+
+ ❯ src/modules/datencenter/__tests__/sim5-x16-lang-der-schirm-fragt-den-uebersetzer.test.jsx:134:57

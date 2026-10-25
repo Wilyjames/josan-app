@@ -1,0 +1,83 @@
+{
+ "tor": "dokumentationRepository.monatArchivieren",
+ "herkunft": "src/diagnose/gate-sweep.json#dokumentationRepository.monatArchivieren (src/modules/dokumentation/repository.js:1104)",
+ "gestenSansRecette": 4,
+ "eingabeKeysFrequence": {
+  "monat": 4,
+  "akteur": 4,
+  "drole": 4
+ },
+ "schirmHints": [
+  "master: dokumentation",
+  "master: verlauf",
+  "master: glocke",
+  "mitarbeiter: dokumentation",
+  "einsatzleiter: dokumentation"
+ ],
+ "exemplePassage": {
+  "id": "2026-12-06|master|passage|dokumentationRepository.monatArchivieren#kontrolle",
+  "akteur": {
+   "profil": "master",
+   "konto": "p-rolle-master"
+  },
+  "eingabe": {
+   "monat": "2026-11",
+   "akteur": "Wilfrid Nya",
+   "drole": "master"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Wilfrid Nya : l'archivage du mois pour TOUTES les Abteilungen (chaque livre produit et archivé pour lui-même), nommant celles qui échouent (dokumentationRepository.monatArchivieren), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-12-06|master|passage|dokumentationRepository.monatArchivieren#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "monat",
+    "akteur",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-12-06|mitarbeiter|falscher-akteur|dokumentationRepository.monatArchivieren#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "monat",
+    "akteur",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-12-06|einsatzleiter|recht-entzogen|dokumentationRepository.monatArchivieren#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "monat",
+    "akteur",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-12-06|master|ohne-m2|dokumentationRepository.monatArchivieren#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "monat",
+    "akteur",
+    "drole"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

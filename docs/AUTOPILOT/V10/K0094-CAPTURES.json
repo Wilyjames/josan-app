@@ -1,0 +1,20 @@
+{
+  "base": "https://josan-cockpit.de",
+  "preuve": {
+    "A": {
+      "chemin": "/lohn",
+      "pws": 1,
+      "mails": 1,
+      "montants": 0,
+      "texte": "Deutsch Français English Türkçe Polski Română Josan Cockpit Willkommen zurück. Planung · Sicherheit · Team — alles im Blick. Mitarbeiter Disposition 👁 Anmelden"
+    },
+    "B": {
+      "ms": 30171,
+      "chemin": "/lohn",
+      "pws": 0,
+      "mails": 0,
+      "montants": 0,
+      "texte": "JOSAN COCKPIT WIRD GELADEN"
+    }
+  }
+}

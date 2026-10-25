@@ -1,0 +1,178 @@
+{
+  "joue_le": "2026-09-04T23:50:18.299Z",
+  "rapport": "SCHIRM-VOIE2-EL.json",
+  "aufruf": "--serveur --url http://localhost:4195 --profil C:/Users/wilfr/JosanV10/couloirs/profil-s100-voie2 --filtre s100v2-confirm-el",
+  "base": "http://localhost:4195",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "s100v2-confirm-el",
+      "origine": "SZENARIEN-100-LAUF/2026-09-04/35.json + 35.fix.json — precision sur l'acces Einsatzleitung a VERWALTUNG",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "la session arrive connectee"
+        },
+        {
+          "ok": true,
+          "phrase": "le role Administrator est actif au depart"
+        },
+        {
+          "ok": true,
+          "phrase": "role « Einsatzleitung » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "S35 (precision) : le groupe VERWALTUNG est visible dans le menu Einsatzleitung"
+        },
+        {
+          "ok": true,
+          "phrase": "S35 (precision) : sous Einsatzleitung, l'entree « Stammdaten » N'est PAS atteignable dans le groupe VERWALTUNG (regime documentaire hors de portee)"
+        }
+      ],
+      "mesures": {
+        "s35b_groupes_einsatzleitung": [
+          "STEUERUNG",
+          "PLANUNG",
+          "KOMMUNIKATION",
+          "MEINE AUFGABEN",
+          "UNTERKUNFT & FAHRTEN",
+          "FUHRPARK",
+          "VERWALTUNG",
+          "TEAM"
+        ],
+        "s35b_nav_stammdaten_einsatzleitung": {
+          "ok": false,
+          "grund": "entree « Stammdaten » absente du groupe « VERWALTUNG »",
+          "eintraege": [
+            "Cockpit",
+            "Monat & Statistik",
+            "Wochenplan",
+            "Wochen-Übersicht",
+            "Wochenbilanz",
+            "Baustellen-Postfach",
+            "Datencenter",
+            "Material-QR",
+            "Notation & Stellungnahme",
+            "WhatsApp",
+            "Bestätigungen",
+            "Durchführung",
+            "Mitteilungen",
+            "Anträge",
+            "Abwesenheiten",
+            "Meine Aufgaben",
+            "Unterkunft",
+            "Fahrgemeinschaft",
+            "Fahrzeugliste",
+            "Auto ↔ Mitarbeiter",
+            "Übergabe-Protokolle",
+            "Fahrzeugpostfach",
+            "Führerscheine",
+            "ADAC",
+            "TÜV & Wartung",
+            "Ereignisse",
+            "Fahrten je Fahrzeug",
+            "Lohn (automatisch)",
+            "Mein Konto",
+            "Showroom"
+          ]
+        },
+        "s35b_entrees_verwaltung_einsatzleitung": [
+          "Cockpit",
+          "Monat & Statistik",
+          "Wochenplan",
+          "Wochen-Übersicht",
+          "Wochenbilanz",
+          "Baustellen-Postfach",
+          "Datencenter",
+          "Material-QR",
+          "Notation & Stellungnahme",
+          "WhatsApp",
+          "Bestätigungen",
+          "Durchführung",
+          "Mitteilungen",
+          "Anträge",
+          "Abwesenheiten",
+          "Meine Aufgaben",
+          "Unterkunft",
+          "Fahrgemeinschaft",
+          "Fahrzeugliste",
+          "Auto ↔ Mitarbeiter",
+          "Übergabe-Protokolle",
+          "Fahrzeugpostfach",
+          "Führerscheine",
+          "ADAC",
+          "TÜV & Wartung",
+          "Ereignisse",
+          "Fahrten je Fahrzeug",
+          "Lohn (automatisch)",
+          "Mein Konto",
+          "Showroom"
+        ],
+        "s35b_bilan": {
+          "motif": "le groupe VERWALTUNG est visible sous Einsatzleitung parce qu'il porte au moins une autre entree (lohnauto — suivi Lohn-Auto, DISPO_ALLOW einsatzleiter) ; ceci ne contredit pas la doctrine n156 si « Stammdaten » elle-meme reste absente de ce groupe pour ce role — voir s35b_entrees_verwaltung_einsatzleitung."
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "VERT",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-s100-voie2",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 3.4,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-05T00:46:12.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_formular",
+    "grund": "l'ecran ne montre pas le formulaire de connexion (etat « angemeldet ») : il n'y a rien a connecter",
+    "karte": "carte de couloir « s100-voie2 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-04T23:39:46.573Z (session copiee : non)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

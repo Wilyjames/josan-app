@@ -1,0 +1,135 @@
+{
+  "joue_le": "2026-09-11T00:36:01.148Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-vw-recon",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-verwaltung",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-24T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-vw-recon",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Dokumente & Scheine lu (2510 signes)"
+        },
+        {
+          "ok": true,
+          "phrase": "Urlaub lu (2027 signes)"
+        },
+        {
+          "ok": true,
+          "phrase": "Kosten lu (3002 signes)"
+        },
+        {
+          "ok": true,
+          "phrase": "PSA & Kleidung lu (519 signes)"
+        },
+        {
+          "ok": true,
+          "phrase": "Medizin. Unterlagen lu (2918 signes)"
+        }
+      ],
+      "mesures": {
+        "uhr_page": "2026-09-24T04:00:03.621Z",
+        "groupes": [
+          "STEUERUNG",
+          "PLANUNG",
+          "KOMMUNIKATION",
+          "MEINE AUFGABEN",
+          "UNTERKUNFT & FAHRTEN",
+          "FUHRPARK",
+          "PERSONAL & KOSTEN",
+          "VERWALTUNG",
+          "TEAM"
+        ],
+        "entrees": [
+          "Monat & Statistik",
+          "Wochenplan",
+          "Wochen-Übersicht",
+          "Wochenbilanz",
+          "Baustellen-Postfach",
+          "Datencenter",
+          "Mitteilungen",
+          "Anträge",
+          "Abwesenheiten",
+          "Meine Aufgaben",
+          "Unterkunft",
+          "Versicherung",
+          "Kfz-Kosten",
+          "Dokumente & Scheine",
+          "Schulungen",
+          "Urlaub",
+          "Bestätigungen",
+          "Kosten",
+          "PSA & Kleidung",
+          "Medizin. Unterlagen",
+          "Stammdaten",
+          "Mein Konto",
+          "Showroom"
+        ],
+        "navi_wahl_personal_kosten_dokumente_scheine": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 23
+        },
+        "ecran:Dokumente & Scheine": {
+          "nav_ok": true,
+          "aktiv": "Dokumente & Scheine",
+          "grund": null,
+          "texte": "🚫 WER IST NICHT PLANBAR (0) ✅ Alle Mitarbeiter sind planbar — kein Voraussetzungs-Dokument abgelaufen. ⏳ LÄUFT DEMNÄCHST AB (2) 🔒 Psychologische Untersuchung LÄUFT AB · 6 TAGE 👤 M06 Andrei Popescu 📅 bis 30.09.26 🔒 Bahnarzt-Untersuchung LÄUFT AB · 10 TAGE 👤 M12 Ioana Dumitru 📅 bis 04.10.26 📊 ÜBERSICHT — ALLE MITARBEITER × DOKUMENTTYPEN Eine Zeile je Mitarbeiter, eine Spalte je Dokumenttyp. Klick auf die Zeile öffnet seinen Unterlagenkasten. MITARBEITER 🔒 PSYCHOLOGISCHE UNTERSUCHUNG 🔒 BAHNARZT-UNTERSUCHUNG AUFENTHALTSTITEL UND ARBEITSERLAUBNIS PRÜFUNGSSCHEIN 👤 M01 Jonas Weber ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 👤 M02 Emre Kaya ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 👤 M03 Camille Perrin ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 👤 M04 Oliver Grant ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 👤 M05 Lukas Brandt ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 👤 M06 Andrei Popescu ⚠ 30.09.26 ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 👤 M07 Kamil Nowak ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 👤 M08 Léa Martin ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 👤 M09 Mehmet Yıldız ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 👤 M10 Tobias Reim ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 👤 M11 Sarah Collins ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 👤 M12 Ioana Dumitru ✓ 31.12.27 ⚠ 04.10.26 ✓ 31.12.27 ✓ 31.12.27 👤 M13 Piotr Zieliński ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 👤 M14 Stefan Huber ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 👤 M15 Burak Şahin ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 ✓ 31.12.27 🗂️ DOKUMENTTYPEN — REGISTER (4) ＋ Typ Frei programmierbar: Typ anlegen, umbenennen, löschen — jede Spalte der Übersicht kommt von hier. PFLICHT = Voraussetzung: fehlt das Dokument oder ist es abgelaufen/ungeprüft, ist der Mitarbeiter für ALLE Funktionen gesperrt (J-30/J-7 Warnung). DOKUMENTTYP KATEGORIE WARNUNG (TAGE VOR ABLAUF) PFLICHT (SPERRT ALLES) 🔒 Psychologische Untersuchung MEDIZINISCH J-30J-7 ⚠ Pflicht ✎🗑 🔒 Bahnarzt-Untersuchung MEDIZINISCH J-30J-7 ⚠ Pflicht ✎🗑 📄 Aufenthaltstitel und Arbeitserlaubnis AUFENTHALT & ARBEITSERLAUBNIS J-30J-7 ⚠ Pflicht ✎🗑 📄 Prüfungsschein PRÜFUNGSNACHWEIS J-30J-7 ⚠ Pflicht ✎🗑 🗄️ UNTERLAGENKASTEN — JE MITARBEITER — Mitarbeiter wählen — M01 Jonas Weber M02 Emre Kaya M03 Camille Perrin M04 Oliver Grant M05 Lukas Brandt M06 Andrei Popescu M07 Kamil Nowak M08 Léa Martin M09 Mehmet Yıldız M10 Tobias Reim M11 Sarah Collins M12 Ioana Dumitru M13 Piotr Zieliński M14 Stefan Huber M15 Burak Şahin Erst einen Mitarbeiter wählen."
+        },
+        "navi_wahl_personal_kosten_urlaub": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 23
+        },
+        "ecran:Urlaub": {
+          "nav_ok": true,
+          "aktiv": "Urlaub",
+          "grund": null,
+          "texte": "🏖 URLAUB-VERWALTUNG 📄 Urlaubsantrag-Vorlage: noch keine — bitte hochladen; die Mitarbeiter laden sie herunter, füllen sie aus und reichen sie mit dem Antrag ein. 📤 Vorlage hochladen Wird beim Mitarbeiter angezeigt. Anspruch-Standard: Vollzeit 24 · Teilzeit 12 Tage (aus dem Vertrag, von Hand änderbar). Übertrag aus dem Vorjahr verfällt am 30.03 — automatisch, einmal dokumentiert. Urlaubs-Dossier je Mitarbeiter — Antrag, Formular, Entscheidung M01 Jonas Weber M02 Emre Kaya M03 Camille Perrin M04 Oliver Grant M05 Lukas Brandt M06 Andrei Popescu M07 Kamil Nowak M08 Léa Martin M09 Mehmet Yıldız M10 Tobias Reim M11 Sarah Collins M12 Ioana Dumitru M13 Piotr Zieliński M14 Stefan Huber M15 Burak Şahin Anspruch: 28 Genommen: 7 Übertrag: 1 Rest: 21 🏖 05.10.26 – 05.10.26 GENEHMIGT (kein Formular beigefügt) eingereicht: 05.10.2026, 06:00 ✅ entschieden am 05.10.2026, 06:00 — Details im Verlauf (antrag_genehmigt) MITARBEITER ANSPRUCH GENOMMEN ÜBERTRAG REST ÜBERTRAG VERFÄLLT 🏖 M01 Jonas Weber 28 7 1VERFALLEN 21 30.03.2026 ✎ bearbeiten 🏖 M02 Emre Kaya 28 7 1VERFALLEN 21 30.03.2026 ✎ bearbeiten 🏖 M03 Camille Perrin 28 7 1VERFALLEN 21 30.03.2026 ✎ bearbeiten 🏖 M04 Oliver Grant 28 7 1VERFALLEN 21 30.03.2026 ✎ bearbeiten 🏖 M05 Lukas Brandt 28 6 1VERFALLEN 22 30.03.2026 ✎ bearbeiten 🏖 M06 Andrei Popescu 28 7 1VERFALLEN 21 30.03.2026 ✎ bearbeiten 🏖 M07 Kamil Nowak 28 7 1VERFALLEN 21 30.03.2026 ✎ bearbeiten 🏖 M08 Léa Martin 28 7 1VERFALLEN 21 30.03.2026 ✎ bearbeiten 🏖 M09 Mehmet Yıldız 28 6 1VERFALLEN 22 30.03.2026 ✎ bearbeiten 🏖 M10 Tobias Reim 28 6 1VERFALLEN 22 30.03.2026 ✎ bearbeiten 🏖 M11 Sarah Collins 28 6 1VERFALLEN 22 30.03.2026 ✎ bearbeiten 🏖 M12 Ioana Dumitru 14 6 1VERFALLEN 8 30.03.2026 ✎ bearbeiten 🏖 M13 Piotr Zieliński 28 6 1VERFALLEN 22 30.03.2026 ✎ bearbeiten 🏖 M14 Stefan Huber 28 6 1VERFALLEN 22 30.03.2026 ✎ bearbeiten 🏖 M15 Burak Şahin 28 7 1VERFALLEN 21 30.03.2026 ✎ bearbeiten ⚠ Der Verfall des Vorjahres-Übertrags ist für dieses Jahr gebucht · 24.09.2026, 06:00 ↩ Verfall aufheben"
+        },
+        "navi_wahl_personal_kosten_kosten": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 23
+        },
+        "ecran:Kosten": {
+          "nav_ok": true,
+          "aktiv": "Kosten",
+          "grund": null,
+          "texte": "💶 KOSTEN (19) ＋ Kostenposition Diese Kosten fließen automatisch in die Statistik (Statistiker) — pro Baustelle oder pauschal verteilt. Leasing-Fahrzeuge kommen aus dem Fuhrpark. GESAMT 7290,00 € 19 Einträge VERPFLEGUNG 3600,00 € 49,4 % vom Gesamt AUSBILDUNG 1240,00 € 17 % vom Gesamt LEASING (FAHRZEUGE) 600,00 € 8,2 % vom Gesamt SONSTIGES 550,00 € 7,5 % vom Gesamt UNTERKUNFT 400,00 € 5,5 % vom Gesamt PSA & KLEIDUNG 600,00 € 8,2 % vom Gesamt STEUERN & VERSICHERUNG (KFZ) 300,00 € 4,1 % vom Gesamt 🍽 VERPFLEGUNG JE BAUSTELLE direkt der Baustelle zugeordnet VT2609-B01 Frankfurt 400,00 € ＋ VT2609-B02 Mannheim 400,00 € ＋ VT2609-B03 Karlsruhe 600,00 € ＋ VT2609-B04 Saarbrücken 600,00 € ＋ VT2609-B05 Darmstadt 200,00 € ＋ VT2609-B06 Nürnberg 1200,00 € ＋ VT2609-B07 Kaiserslautern 200,00 € ＋ Diese Verpflegungskosten sind der Baustelle DIREKT zugeordnet (nicht geteilt) und fließen beim Statistiker in deren Rentabilität. KATEGORIE BEZEICHNUNG ZUORDNUNG VERTEILUNG DATUM BETRAG SONSTIGES Sonstiges B06 🏗 VT2609-B06 Nürnberg Direkt (Baustelle/global) 06.10.26 250,00 € ✎ 🗑 PSA & KLEIDUNG PSA & Kleidung B04 🏗 VT2609-B04 Saarbrücken Direkt (Baustelle/global) 06.10.26 200,00 € ✎ 🗑 PSA & KLEIDUNG PSA & Kleidung B03 🏗 VT2609-B03 Karlsruhe Direkt (Baustelle/global) 06.10.26 200,00 € ✎ 🗑 PSA & KLEIDUNG PSA & Kleidung B05 🏗 VT2609-B05 Darmstadt Direkt (Baustelle/global) 06.10.26 200,00 € ✎ 🗑 SONSTIGES Sonstiges B07 🏗 VT2609-B07 Kaiserslautern Direkt (Baustelle/global) 06.10.26 300,00 € ✎ 🗑 AUSBILDUNG Ausbildung B06 🏗 VT2609-B06 Nürnberg Direkt (Baustelle/global) 05.10.26 440,00 € ✎ 🗑 AUSBILDUNG Ausbildung B04 🏗 VT2609-B04 Saarbrücken Direkt (Baustelle/global) 05.10.26 400,00 € ✎ 🗑 AUSBILDUNG Schulung B03 🏗 VT2609-B03 Karlsruhe Direkt (Baustelle/global) 05.10.26 400,00 € ✎ 🗑 UNTERKUNFT Unterkunft Sonderkosten B04 🏗 VT2609-B04 Saarbrücken Direkt (Baustelle/global) 02.10.26 400,00 € ✎ 🗑 LEASING (FAHRZEUGE) Leasing Container B06 🏗 VT2609-B06 Nürnberg Direkt (Baustelle/global) 01.10.26 300,00 € ✎ 🗑 LEASING (FAHRZEUGE) Leasing Container B01 🏗 VT2609-B01 Frankfurt Direkt (Baustelle/global) 01.10.26 300,00 € ✎ 🗑 STEUERN & VERSICHERUNG (KFZ) Steuer/Versicherung B02 🏗 VT2609-B02 Mannheim Direkt (Baustelle/global) 01.10.26 300,00 € ✎ 🗑 VERPFLEGUNG Verpflegung B06 🏗 VT2609-B06 Nürnberg Direkt (Baustelle/global) 30.09.26 1200,00 € ✎ 🗑 VERPFLEGUNG Verpflegung B04 🏗 VT2609-B04 Saarbrücken Direkt (Baustelle/global) 30.09.26 600,00 € ✎ 🗑 VERPFLEGUNG Verpflegung B03 🏗 VT2609-B03 Karlsruhe Direkt (Baustelle/global) 30.09.26 600,00 € ✎ 🗑 VERPFLEGUNG Verpflegung B01 🏗 VT2609-B01 Frankfurt Direkt (Baustelle/global) 30.09.26 400,00 € ✎ 🗑 VERPFLEGUNG Verpflegung B02 🏗 VT2609-B02 Mannheim Direkt (Baustelle/global) 30.09.26 400,00 € ✎ 🗑 VERPFLEGUNG Verpflegung B05 🏗 VT2609-B05 Darmstadt Direkt (Baustelle/global) 30.09.26 200,00 € ✎ 🗑 VERPFLEGUNG Verpflegung B07 🏗 VT2609-B07 Kaiserslautern Direkt (Baustelle/global) 30.09.26 200,00 € ✎ 🗑 Gesamt 19 Einträge 7290,00 €"
+        },
+        "navi_wahl_personal_kosten_psa_kleidung": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 23
+        },
+        "ecran:PSA & Kleidung": {
+          "nav_ok": true,
+          "aktiv": "PSA & Kleidung",
+          "grund": null,
+          "texte": "⚠ PSA UNTER MINDESTBESTAND (0) ✓ Alle PSA-Artikel über dem Mindestbestand. 🦺 PSA-BESTAND (SCHUTZAUSRÜSTUNG & KLEIDUNG) (0) ＋ PSA-Artikel Ausgabe & Bestellung von PSA, Warnkleidung und Warnwesten laufen über die Verwaltung. Die Kosten einer Lieferung fließen als „PSA & Kleidung“ in die Statistik. 🦺 Noch kein PSA-Artikel erfasst. ARTIKEL GRÖSSE BESTAND MINDEST 🛒 BESTELLUNGEN (0) ＋ Bestellung OFFEN/BESTELLT 0,00 € GELIEFERT (IN STATISTIK) 0,00 € 🛒 Noch keine Bestellung. ARTIKEL MENGE LIEFERANT DATUM BETRAG STATUS"
+        },
+        "navi_wahl_personal_kosten_medizin_unterlagen": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 23
+        },
+        "ecran:Medizin. Unterlagen": {
+          "nav_ok": true,
+          "aktiv": "Medizin. Unterlagen",
+          "grund": null,
+          "texte": "🔒 MEDIZINISCHE UNTERLAGEN (30) ＋ Hochladen Art. 9 DSGVO — besondere Kategorie. Jeder Zugriff auf den Inhalt wird protokolliert. Der Inhalt erscheint nirgendwo sonst in der App. 🔒 Psychologische Untersuchung 👤 M01 JONAS WEBER ⏳ 31.12.27 🔓 Öffnen (protokolliert) 🗑 🔒 Bahnarzt-Untersuchung 👤 M01 JONAS WEBER ⏳ 31.12.27 🔓 Öffnen (protokolliert) 🗑 🔒 Psychologische Untersuchung 👤 M02 EMRE KAYA ⏳ 31.12.27 🔓 Öffnen (protokolliert) 🗑 🔒 Bahnarzt-Untersuchung 👤 M02 EMRE KAYA ⏳ 31.12.27 🔓 Öffnen (protokolliert) 🗑 🔒 Psychologische Untersuchung 👤 M03 CAMILLE PERRIN ⏳ 31.12.27 🔓 Öffnen (protokolliert) 🗑 🔒 Bahnarzt-Untersuchung 👤 M03 CAMILLE PERRIN ⏳ 31.12.27 🔓 Öffnen (protokolliert) 🗑 🔒 Psychologische Untersuchung 👤 M04 OLIVER GRANT ⏳ 31.12.27 🔓 Öffnen (protokolliert) 🗑 🔒 Bahnarzt-Untersuchung 👤 M04 OLIVER GRANT ⏳ 31.12.27 🔓 Öffnen (protokolliert) 🗑 🔒 Psychologische Untersuchung 👤 M05 LUKAS BRANDT ⏳ 31.12.27 🔓 Öffnen (protokolliert) 🗑 🔒 Bahnarzt-Untersuchung 👤 M05 LUKAS BRANDT ⏳ 31.12.27 🔓 Öffnen (protokolliert) 🗑 🔒 Psychologische Untersuchung 👤 M06 ANDREI POPESCU ⏳ 30.09.26 🔓 Öffnen (protokolliert) 🗑 🔒 Bahnarzt-Untersuchung 👤 M06 ANDREI POPESCU ⏳ 31.12.27 🔓 Öffnen (protokolliert) 🗑 🔒 Psychologische Untersuchung 👤 M07 KAMIL NOWAK ⏳ 31.12.27 🔓 Öffnen (protokolliert) 🗑 🔒 Bahnarzt-Untersuchung 👤 M07 KAMIL NOWAK ⏳ 31.12.27 🔓 Öffnen (protokolliert) 🗑 🔒 Psychologische Untersuchung 👤 M08 LÉA MARTIN ⏳ 31.12.27 🔓 Öffnen (protokolliert) 🗑 🔒 Bahnarzt-Untersuchung 👤 M08 LÉA MARTIN ⏳ 31.12.27 🔓 Öffnen (protokolliert) 🗑 🔒 Psychologische Untersuchung 👤 M09 MEHMET YILDIZ ⏳ 31.12.27 🔓 Öffnen (protokolliert) 🗑 🔒 Bahnarzt-Untersuchung 👤 M09 MEHMET YILDIZ ⏳ 31.12.27 🔓 Öffnen (protokolliert) 🗑 🔒 Psychologische Untersuchung 👤 M10 TOBIAS REIM ⏳ 31.12.27 🔓 Öffnen (protokolliert) 🗑 🔒 Bahnarzt-Untersuchung 👤 M10 TOBIAS REIM ⏳ 31.12.27 🔓 Öffnen (protokolliert) 🗑 🔒 Psychologische Untersuchung 👤 M11 SARAH COLLINS ⏳ 31.12.27 🔓 Öffnen (protokolliert) 🗑 🔒 Bahnarzt-Untersuchung 👤 M11 SARAH COLLINS ⏳ 31.12.27 🔓 Öffnen (protokolliert) 🗑 🔒 Psychologische Untersuchung 👤 M12 IOANA DUMITRU ⏳ 31.12.27 🔓 Öffnen (protokolliert) 🗑 🔒 Bahnarzt-Untersuchung 👤 M12 IOANA DUMITRU ⏳ 04.10.26 🔓 Öffnen (protokolliert) 🗑 🔒 Psychologische Untersuchung 👤 M13 PIOTR ZIELIŃSKI ⏳ 31.12.27 🔓 Öffnen (protokolliert) 🗑 🔒 Bahnarzt-Untersuchung 👤 M13 PIOTR ZIELIŃSKI ⏳ 31.12.27 🔓 Öffnen (protokolliert) 🗑 🔒 Psychologische Untersuchung 👤 M14 STEFAN HUBER ⏳ 31.12.27 🔓 Öffnen (protokolliert) 🗑 🔒 Bahnarzt-Untersuchung 👤 M14 STEFAN HUBER ⏳ 31.12.27 🔓 Öffnen (protokolliert) 🗑 🔒 Psychologische Untersuchung 👤 M15 BURAK ŞAHIN ⏳ 31.12.27 🔓 Öffnen (protokolliert) 🗑 🔒 Bahnarzt-Untersuchung 👤 M15 BURAK ŞAHIN ⏳ 31.12.27 🔓 Öffnen (protokolliert) 🗑 📋 ZUGRIFFSPROTOKOLL (0) 📋 Noch kein protokollierter Zugriff. ZEITPUNKT MITARBEITER ZUGRIFF DURCH"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

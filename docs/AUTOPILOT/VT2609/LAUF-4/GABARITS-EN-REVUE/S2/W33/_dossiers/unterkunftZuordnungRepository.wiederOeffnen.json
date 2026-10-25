@@ -1,0 +1,157 @@
+{
+ "tor": "unterkunftZuordnungRepository.wiederOeffnen",
+ "herkunft": "src/diagnose/gate-sweep.json#unterkunftZuordnungRepository.wiederOeffnen (src/modules/unterkunft/repository.js:1155)",
+ "gestenSansRecette": 7,
+ "eingabeKeysFrequence": {
+  "id": 7,
+  "grund": 7,
+  "akteur": 7,
+  "basis": 3,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "unterkunft: unterkunft",
+  "master: verlauf",
+  "unterkunft: glocke",
+  "einsatzleiter: glocke",
+  "qm: unterkunft",
+  "gf: unterkunft"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.wiederOeffnen#kontrolle",
+  "akteur": {
+   "profil": "unterkunft",
+   "konto": "p-rolle-unterkunft"
+  },
+  "eingabe": {
+   "id": "<id de la Zuordnung B07 de vt2609-uk-01 close par beenden>",
+   "grund": "LAUF 4, essai : Zuordnung irrtümlich beendet",
+   "akteur": "Rita Falk",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:unterkunft_zuordnungen"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Rita Falk : une Zuordnung close rouverte (beendet false, bis d'avant retrouvé), motif obligatoire (unterkunftZuordnungRepository.wiederOeffnen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-28|unterkunft|ohne-g0|unterkunftZuordnungRepository.wiederOeffnen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-11-28|unterkunft|passage|unterkunftZuordnungRepository.wiederOeffnen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|qm|falscher-akteur|unterkunftZuordnungRepository.wiederOeffnen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|gf|veraltet|unterkunftZuordnungRepository.wiederOeffnen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "akteur",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-28|unterkunft|ohne-r2|unterkunftZuordnungRepository.beenden#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-12-03|unterkunft|monat-zu|unterkunftZuordnungRepository.wiederOeffnen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-12-07|unterkunft|recht-entzogen|unterkunftZuordnungRepository.wiederOeffnen#kontrolle",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "akteur",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-28|unterkunft|funktion|unterkunft-zuordnung-wieder-oeffnen#v3",
+   "rezept": {
+    "familie": "be/unterkunft-2.mjs",
+    "anker": [
+     "unterkunft-zuordnung-wieder-oeffnen"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-28",
+    "unterkunft": "VT2609-U01 Mannheim",
+    "mitarbeiter": "M05",
+    "monat": "2026-11",
+    "text": "VT2609 · Baustellen › ↺ Zuordnung wieder öffnen (Beendete Zuordnungen)"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "unterkunft",
+   "funktion": "Baustellen › ↺ Zuordnung wieder öffnen (Beendete Zuordnungen)",
+   "input": "Écran Baustellen, section « Beendete Zuordnungen ». Boîte frage() — titre exact « Zuordnung wieder öffnen — warum? (Pflicht) » ( UnterkunftZuordnunge…",
+   "anker": "unterkunft-zuordnung-wieder-oeffnen",
+   "szenario": "BE|unterkunft|unterkunft-zuordnung-wieder-oeffnen"
+  }
+ ]
+}

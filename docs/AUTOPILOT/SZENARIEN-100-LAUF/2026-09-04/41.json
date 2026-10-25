@@ -1,0 +1,35 @@
+{
+  "nr": "S41",
+  "titre": "Acht Rotlichter am Sonntagabend",
+  "verdikt": "SANS_MESURE",
+  "motif": "(1) La troupe prealable de l'Auteur 3 (Baustelle P-S41-BAHNHOF-NORD, Mitarbeiter P-MA-KOWALSKI/YILMAZ/DUMITRU/BRAUN, Artikel P-ART-ROTLICHT + unites QR P-RL-0041..0048) est ABSENTE de la base d'exploitation (verifie sous VERWALTUNG > Stammdaten : aucun nom trouve). Sans ce sol, aucune des valeurs chiffrees du tableau d'impact (Bestand 8->4->6, radar a J+7, 4 lignes de matverfolgung) n'est verifiable a l'ecran. Je n'ai PAS seme cette troupe moi-meme a ce passage : elle est partagee par tout l'Auteur 3 (S41-S60, plusieurs voies), et la creer a l'aveugle en cours de recon (6 Mitarbeiter, 3 Baustellen, 8 unites QR) sans coordination avec les autres voies aurait risque une base a moitie semee. (2) Le second passage prevu pour re-verifier un point ouvert (voir rot) n'a pas pu se terminer dans le budget de temps de l'agent. Verifie en revanche, et positivement, en RECON (lecture seule, un seul passage complet) : tous les ecrans nommes par le tableau d'impact existent et repondent sous le role attendu, y compris les sept onglets fonctionnels de Material-QR (Scannen/Übersicht/Prüfung/Vorschläge/Bericht/Journal/Artikel) — dont « 🤖 Vorschläge » qui est vraisemblablement le radar de retour attendu par le scenario.",
+  "sonde": "scripts/v10/schirm/proben/s41-acht-rotlichter.schirm.mjs (recon, lecture seule, aucune ecriture)",
+  "akte": [
+    { "akt": "Administrator navigue VERWALTUNG > Stammdaten pour verifier la troupe P-S41-*", "bildschirm": "Stammdaten", "knopf": "n/a (lecture)", "gelesen": "aucun de Kowalski/Yılmaz/BAHNHOF-NORD dans le corps de l'ecran", "verdikt": "ecran atteint, sol absent" },
+    { "akt": "role bascule sur Material (Profil wechseln)", "bildschirm": "bascule de role", "knopf": "tuile « Material »", "gelesen": "bascule reussie", "verdikt": "ok" },
+    { "akt": "Material navigue PLANUNG > Material", "bildschirm": "Material (vue hebdomadaire KW)", "knopf": "n/a (lecture)", "gelesen": "« Material ‹ KW 37 · 07.09-13.09.26 › » — vue de planification hebdomadaire, PAS de colonne Bestand ici (le Bestand vit ailleurs, voir acte suivant)", "verdikt": "ecran atteint, structure differente de l'attendu initial de la sonde (corrige au second passage)" },
+    { "akt": "Material navigue PLANUNG > Material-QR (matverfolgung)", "bildschirm": "Material-QR", "knopf": "onglets 📷 Scannen / 📊 Übersicht / ✅ Prüfung / 🤖 Vorschläge / 📋 Bericht / 🕓 Journal / 📦 Artikel — tous presents", "gelesen": "sept onglets fonctionnels rendus ; « 🤖 Vorschläge » et « 📦 Artikel » correspondent vraisemblablement au radar de retour et au Bestand attendus par S41", "verdikt": "ecran atteint, structure complete (non ouvert onglet par onglet a ce passage, sol absent pour verifier des valeurs)" },
+    { "akt": "role bascule sur Einsatzleitung, navigue PLANUNG > Wochenplan", "bildschirm": "Wochenplan", "knopf": "n/a (lecture)", "gelesen": "navigation reussie", "verdikt": "ecran atteint" },
+    { "akt": "navigue KOMMUNIKATION > Bestätigungen (Board unbest, cense rester inchange)", "bildschirm": "Bestätigungen", "knopf": "n/a (lecture)", "gelesen": "navigation reussie", "verdikt": "ecran atteint" },
+    { "akt": "navigue PLANUNG > Baustellen-Postfach (photo du depot attendue)", "bildschirm": "Baustellen-Postfach", "knopf": "n/a (lecture)", "gelesen": "navigation reussie", "verdikt": "ecran atteint" },
+    { "akt": "role bascule sur Fuhrpark, navigue FUHRPARK > Auto ↔ Mitarbeiter (cense rester inchange)", "bildschirm": "Auto ↔ Mitarbeiter (fzzuord)", "knopf": "n/a (lecture)", "gelesen": "navigation reussie", "verdikt": "ecran atteint" },
+    { "akt": "role bascule sur Mitarbeiter (telephone 390px), navigue PLANUNG > Material-QR", "bildschirm": "MaterialMaBereich attendu", "knopf": "n/a (tentative de navigation)", "gelesen": "entree « Material-QR » ABSENTE du groupe « PLANUNG » sous le role Mitarbeiter — point OUVERT : soit l'employe atteint le scan par un autre chemin (menu simplifie propre au role, non explore a ce passage), soit l'ecran manque reellement pour ce role. La sonde corrigee (recherche dans TOUS les groupes du menu) n'a pas pu etre rejouee dans le temps imparti.", "verdikt": "NON CONCLUANT — a reverifier, ne pas compter comme ecran_manquant confirme" },
+    { "akt": "retour role Administrator, navigue PROTOKOLL > Verlauf (wer hat was getan)", "bildschirm": "Verlauf", "knopf": "n/a (lecture)", "gelesen": "navigation reussie", "verdikt": "ecran atteint" }
+  ],
+  "rot": [
+    {
+      "was": "Sol prealable de l'Auteur 3 (Baustelle P-S41-BAHNHOF-NORD, Mitarbeiter P-MA-*, Artikel P-ART-ROTLICHT + 8 unites QR)",
+      "wo": "Stammdaten, Wochenplan KW37, Material-QR > Artikel",
+      "erwartet": "la troupe partagee de l'Auteur 3 (docs/AUTOPILOT/SZENARIEN-100-TERRAIN.md, section « LA TROUPE DE SEMIS », ligne 1594)",
+      "gelesen": "base d'exploitation vide de tout semis P-S41-*/P-MA-*/P-ART-ROTLICHT",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Chemin d'ecran du role Mitarbeiter vers MaterialMaBereich (scan QR cote employe)",
+      "wo": "menu du role Mitarbeiter, groupe attendu PLANUNG > Material-QR",
+      "erwartet": "un chemin de navigation atteignable (le groupe exact reste a determiner : le menu du role Mitarbeiter differe possiblement de celui des roles Dispo)",
+      "gelesen": "entree absente du groupe PLANUNG ; les autres groupes n'ont pas ete balayes avant la fin du budget de temps",
+      "ecran_manquant": false
+    }
+  ]
+}

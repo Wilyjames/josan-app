@@ -1,0 +1,121 @@
+{
+  "joue_le": "2026-09-11T01:12:26.821Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-einsatzleiter",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-einsatzleiter",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-03T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-einsatzleiter",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Einsatzleitung vivante"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-03|einsatzleiter|16 · Feiertag (FZ) : douze hommes au travail, Durchführung, nicht durchgefü : PASS — note : « douze hommes au travail » est un décompte du monde (Drehbuch), non recompté ligne à ligne ici — l'Ausfall/Klärung de M13 est, lui, posé et relu"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_planung_wochenplan": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 30
+        },
+        "navi_wahl_kommunikation_durchf_hrung": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 30
+        },
+        "geste:2026-10-03|einsatzleiter|16:etat": {
+          "total": 63,
+          "extrait": [
+            "🚧 VT2609-B04 Saarbrücken 03.10.26 1 ABWEICHUNG(EN) • M13 Piotr Zieliński war nicht dabei (krank)",
+            "👤 M06 Andrei Popescu Fr 02.10.26 · 06:00-18:00 · 🛠 VT2609-B02 Mannheim ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt",
+            "👤 M11 Sarah Collins Fr 02.10.26 · 08:00-11:58 · 🛠 VT2609-B07 Kaiserslautern ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt",
+            "👤 M15 Burak Şahin Fr 02.10.26 · 08:00-15:41 · 🛠 VT2609-B06 Nürnberg ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt",
+            "👤 M06 Andrei Popescu Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B02 Mannheim ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt",
+            "👤 M13 Piotr Zieliński Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B04 Saarbrücken ✗ NICHT DURCHGEFÜHRT ⛔ Krank gemeldet · 📝 „Feiertag 03.10 -- Klaerung AH : krank gemeldet le matin meme“ · Einsatzleitung ",
+            "👤 M01 Jonas Weber Mo 28.09.26 · 06:00-18:00 · 🛠 VT2609-B01 Frankfurt ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 28.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+            "👤 M02 Emre Kaya Mo 28.09.26 · 06:00-16:00 · 🛠 VT2609-B05 Darmstadt ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 28.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+            "👤 M03 Camille Perrin Mo 28.09.26 · 06:00-18:00 · 🛠 VT2609-B01 Frankfurt ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 28.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+            "👤 M04 Oliver Grant Mo 28.09.26 · 06:00-18:00 · 🛠 VT2609-B07 Kaiserslautern ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 28.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+            "👤 M05 Lukas Brandt Mo 28.09.26 · 06:00-18:00 · 🛠 VT2609-B01 Frankfurt ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 28.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+            "👤 M07 Kamil Nowak Mo 28.09.26 · 06:00-18:05 · 🛠 VT2609-B07 Kaiserslautern ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 28.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+            "👤 M08 Léa Martin Mo 28.09.26 · 06:00-16:00 · 🛠 VT2609-B03 Karlsruhe ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 28.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+            "👤 M09 Mehmet Yıldız Mo 28.09.26 · 06:00-17:54 · 🛠 VT2609-B04 Saarbrücken ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 28.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+            "👤 M10 Tobias Reim Mo 28.09.26 · 06:00-17:56 · 🛠 VT2609-B02 Mannheim ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 28.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+            "👤 M11 Sarah Collins Mo 28.09.26 · 06:00-12:00 · 🛠 VT2609-B03 Karlsruhe ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 28.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+            "👤 M11 Sarah Collins Mo 28.09.26 · 13:00-19:00 · 🛠 VT2609-B07 Kaiserslautern ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 28.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+            "👤 M12 Ioana Dumitru Mo 28.09.26 · 06:00-18:02 · 🛠 VT2609-B04 Saarbrücken ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 28.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+            "👤 M13 Piotr Zieliński Mo 28.09.26 · 06:00-18:10 · 🛠 VT2609-B04 Saarbrücken ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 28.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+            "👤 M14 Stefan Huber Mo 28.09.26 · 06:00-19:00 · 🛠 VT2609-B06 Nürnberg ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 28.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+            "👤 M01 Jonas Weber Di 29.09.26 · 13:00-19:00 · 🛠 VT2609-B05 Darmstadt ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 30.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+            "👤 M04 Oliver Grant Di 29.09.26 · 06:00-17:55 · 🛠 VT2609-B07 Kaiserslautern ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 30.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+            "👤 M06 Andrei Popescu Di 29.09.26 · 06:00-18:00 · 🛠 VT2609-B02 Mannheim ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 30.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+            "👤 M08 Léa Martin Di 29.09.26 · 06:00-18:00 · 🛠 VT2609-B03 Karlsruhe ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 30.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+            "👤 M09 Mehmet Yıldız Di 29.09.26 · 22:00-06:00 · 🛠 VT2609-B02 Mannheim ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 30.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+            "👤 M10 Tobias Reim Di 29.09.26 · 06:00-12:00 · 🛠 VT2609-B02 Mannheim ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 30.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+            "👤 M10 Tobias Reim Di 29.09.26 · 13:00-19:00 · 🛠 VT2609-B03 Karlsruhe ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 30.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+            "👤 M13 Piotr Zieliński Di 29.09.26 · 06:00-18:00 · 🛠 VT2609-B04 Saarbrücken ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 30.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+            "👤 M03 Camille Perrin Mi 30.09.26 · 13:00-19:00 · 🛠 VT2609-B01 Frankfurt ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 30.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+            "👤 M04 Oliver Grant Mi 30.09.26 · 06:00-18:00 · 🛠 VT2609-B07 Kaiserslautern ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 30.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen"
+          ]
+        },
+        "geste:2026-10-03|einsatzleiter|16": {
+          "statut": "PASS",
+          "lu": {
+            "etat": {
+              "total": 63,
+              "extrait": [
+                "🚧 VT2609-B04 Saarbrücken 03.10.26 1 ABWEICHUNG(EN) • M13 Piotr Zieliński war nicht dabei (krank)",
+                "👤 M06 Andrei Popescu Fr 02.10.26 · 06:00-18:00 · 🛠 VT2609-B02 Mannheim ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt",
+                "👤 M11 Sarah Collins Fr 02.10.26 · 08:00-11:58 · 🛠 VT2609-B07 Kaiserslautern ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt",
+                "👤 M15 Burak Şahin Fr 02.10.26 · 08:00-15:41 · 🛠 VT2609-B06 Nürnberg ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt",
+                "👤 M06 Andrei Popescu Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B02 Mannheim ○ NOCH NICHT BESTÄTIGT ✓ Durchgeführt ✗ Nicht durchgeführt",
+                "👤 M13 Piotr Zieliński Sa 03.10.26 · 06:00-18:00 · 🛠 VT2609-B04 Saarbrücken ✗ NICHT DURCHGEFÜHRT ⛔ Krank gemeldet · 📝 „Feiertag 03.10 -- Klaerung AH : krank gemeldet le matin meme“ · Einsatzleitung ",
+                "👤 M01 Jonas Weber Mo 28.09.26 · 06:00-18:00 · 🛠 VT2609-B01 Frankfurt ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 28.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+                "👤 M02 Emre Kaya Mo 28.09.26 · 06:00-16:00 · 🛠 VT2609-B05 Darmstadt ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 28.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+                "👤 M03 Camille Perrin Mo 28.09.26 · 06:00-18:00 · 🛠 VT2609-B01 Frankfurt ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 28.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+                "👤 M04 Oliver Grant Mo 28.09.26 · 06:00-18:00 · 🛠 VT2609-B07 Kaiserslautern ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 28.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+                "👤 M05 Lukas Brandt Mo 28.09.26 · 06:00-18:00 · 🛠 VT2609-B01 Frankfurt ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 28.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+                "👤 M07 Kamil Nowak Mo 28.09.26 · 06:00-18:05 · 🛠 VT2609-B07 Kaiserslautern ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 28.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+                "👤 M08 Léa Martin Mo 28.09.26 · 06:00-16:00 · 🛠 VT2609-B03 Karlsruhe ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 28.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+                "👤 M09 Mehmet Yıldız Mo 28.09.26 · 06:00-17:54 · 🛠 VT2609-B04 Saarbrücken ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 28.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+                "👤 M10 Tobias Reim Mo 28.09.26 · 06:00-17:56 · 🛠 VT2609-B02 Mannheim ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 28.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+                "👤 M11 Sarah Collins Mo 28.09.26 · 06:00-12:00 · 🛠 VT2609-B03 Karlsruhe ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 28.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+                "👤 M11 Sarah Collins Mo 28.09.26 · 13:00-19:00 · 🛠 VT2609-B07 Kaiserslautern ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 28.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+                "👤 M12 Ioana Dumitru Mo 28.09.26 · 06:00-18:02 · 🛠 VT2609-B04 Saarbrücken ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 28.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+                "👤 M13 Piotr Zieliński Mo 28.09.26 · 06:00-18:10 · 🛠 VT2609-B04 Saarbrücken ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 28.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+                "👤 M14 Stefan Huber Mo 28.09.26 · 06:00-19:00 · 🛠 VT2609-B06 Nürnberg ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 28.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+                "👤 M01 Jonas Weber Di 29.09.26 · 13:00-19:00 · 🛠 VT2609-B05 Darmstadt ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 30.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+                "👤 M04 Oliver Grant Di 29.09.26 · 06:00-17:55 · 🛠 VT2609-B07 Kaiserslautern ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 30.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+                "👤 M06 Andrei Popescu Di 29.09.26 · 06:00-18:00 · 🛠 VT2609-B02 Mannheim ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 30.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+                "👤 M08 Léa Martin Di 29.09.26 · 06:00-18:00 · 🛠 VT2609-B03 Karlsruhe ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 30.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+                "👤 M09 Mehmet Yıldız Di 29.09.26 · 22:00-06:00 · 🛠 VT2609-B02 Mannheim ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 30.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+                "👤 M10 Tobias Reim Di 29.09.26 · 06:00-12:00 · 🛠 VT2609-B02 Mannheim ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 30.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+                "👤 M10 Tobias Reim Di 29.09.26 · 13:00-19:00 · 🛠 VT2609-B03 Karlsruhe ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 30.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+                "👤 M13 Piotr Zieliński Di 29.09.26 · 06:00-18:00 · 🛠 VT2609-B04 Saarbrücken ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 30.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+                "👤 M03 Camille Perrin Mi 30.09.26 · 13:00-19:00 · 🛠 VT2609-B01 Frankfurt ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 30.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen",
+                "👤 M04 Oliver Grant Mi 30.09.26 · 06:00-18:00 · 🛠 VT2609-B07 Kaiserslautern ✓ DURCHGEFÜHRT Erfasst von Einsatzleitung · 30.09.26 ✗ Nicht durchgeführt ↩ Feststellung zurücknehmen"
+              ]
+            },
+            "carteM13": {
+              "idx": 0,
+              "texte": "🚧 VT2609-B04 Saarbrücken 03.10.26 1 ABWEICHUNG(EN) • M13 Piotr Zieliński war nicht dabei (krank)"
+            },
+            "ausfall": {
+              "deja": true,
+              "texte": "🚧 VT2609-B04 Saarbrücken 03.10.26 1 ABWEICHUNG(EN) • M13 Piotr Zieliński war nicht dabei (krank)"
+            }
+          },
+          "grund": "note : « douze hommes au travail » est un décompte du monde (Drehbuch), non recompté ligne à ligne ici — l'Ausfall/Klärung de M13 est, lui, posé et relu"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

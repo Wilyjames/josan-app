@@ -1,0 +1,45 @@
+{
+  "nr": "S37",
+  "titre": "Sonstiger Antrag : sechs Sprachen, ein Funkloch, eine Antwort",
+  "verdikt": "SANS_MESURE",
+  "motif": "Le geste hors-ligne (Service Worker, coupure reseau pilotee, file d'attente PWA liee au compte, photo jointe 1,4 Mo, trois ouvertures d'app) et les six langues (turc/roumain/allemand + relecture turque d'un motif allemand) exigent une session mobile pilotee et un reseau coupe/retabli : hors du budget de ce passage. Aucune demande « sonstige » n'existe en base apres le reset du 04.09 (0 ligne dans Anträge sous Teamleiter) : rien a refuser sans en creer une, donc la loi du refus-sans-motif n'a pas ete eprouvee AU CLIC. Positivement : les cinq ecrans du tableau d'impact sont atteints et fonctionnels (Anträge, PSA & Kleidung, Projekte & Nachträge, WhatsApp, Abwesenheiten), tous sous le role qui les voit ; rien de MANQUANT trouve. Observation hors-perimetre notee dans les notes generales : un bandeau « 1 Änderung wartet / 1 wartet auf dein OK (Sitzung abgelaufen) » est visible sur l'ecran Abwesenheiten du compte partage — probablement un residu d'une autre voie de mesure, non touche.",
+  "sonde": "scripts/v10/schirm/proben/s37-hommes-lot-voie3.schirm.mjs (via _s36-s40-hommes-gemeinsam.mjs), lauf VERT 11/11 assertions — docs/AUTOPILOT/V10/SCHIRM-VOIE3.json",
+  "akte": [
+    {
+      "akt": "Teamleiter (Murat Öztürk) ouvre KOMMUNIKATION > Anträge (destinataire des sonstige)",
+      "bildschirm": "Anträge",
+      "knopf": "aucun bouton d'action de contenu releve (0 demande en base)",
+      "gelesen": "ecran atteint sous role Teamleiter ; boutons captes = uniquement le menu lateral",
+      "verdikt": "ecran atteint, geste non rejoue (aucune demande a traiter)"
+    },
+    {
+      "akt": "Verwaltung (Sabine Reuter) ouvre PERSONAL & KOSTEN > PSA & Kleidung (classement psa_quittung)",
+      "bildschirm": "PSA & Kleidung",
+      "knopf": "n/a (lecture, aucune piece a rattacher ce passage)",
+      "gelesen": "ecran atteint",
+      "verdikt": "ecran atteint"
+    },
+    {
+      "akt": "Projektmanager (Frank Beier) ouvre PROJEKTMANAGEMENT > Projekte & Nachträge (verifier 0 Nachtrag ne)",
+      "bildschirm": "Projekte & Nachträge",
+      "knopf": "n/a (lecture)",
+      "gelesen": "ecran atteint",
+      "verdikt": "ecran atteint"
+    },
+    {
+      "akt": "Administrator ouvre KOMMUNIKATION > WhatsApp — verifie l'INCHANGE (une demande n'est pas un message)",
+      "bildschirm": "WhatsApp",
+      "knopf": "n/a (lecture)",
+      "gelesen": "ecran atteint",
+      "verdikt": "ecran atteint, inchange constate"
+    },
+    {
+      "akt": "Administrator ouvre KOMMUNIKATION > Abwesenheiten — verifie l'INCHANGE",
+      "bildschirm": "Abwesenheiten",
+      "knopf": "n/a (lecture)",
+      "gelesen": "ecran atteint ; bandeau offline « 1 Änderung wartet » visible (hors-perimetre S37, note dans les notes generales)",
+      "verdikt": "ecran atteint, inchange constate pour S37"
+    }
+  ],
+  "rot": []
+}

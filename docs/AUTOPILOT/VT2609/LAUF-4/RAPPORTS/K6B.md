@@ -1,0 +1,11 @@
+# LAUF 4 · K6B : les jours 05 et 06.12 repris du lot K6 (clause 548 : session servie par claude-fable-5, pas Sonnet 5)
+
+Branche `lauf4-k6b-tage` depuis `origin/v2-socle` (9ca2f1ef2), base de chaque jour = l'état corrigé de K6 (`lauf4-k6-tage8-14`, 84d764d45 / 7be25b3b1 : R2 de K11 déjà posée — 0 contrôle de refus sur un « ok » —, schirms de l'inventaire, ancres réelles). Deux fichiers touchés et eux seuls : `drehbuch/2026-12-05.v3.json`, `2026-12-06.v3.json` ; un commit par jour, poussé.
+
+La passe, sur le gabarit du 09.12 durci au juge d'aujourd'hui : chaque geste à porte attendu « ok » reçoit `rezept.schirm` + `rezept.schritte` (05.12 : 94 ; 06.12 : 100), chaque ancre ou classe lue dans le code (fichier:ligne dans la notiz de recette), jamais inventée ; chaque lecteur Mitarbeiter sans compte reçoit son `konto` (05.12 : 42 ; 06.12 : 41, l'homme de `eingabe.maId` ou le `fahrer`) ; les refus attendus gardent motif, ancre d'action et `eingabe.basis` posés par K6. Deux gestes sont écartés de l'écran avec leur motif mesuré : `lnHochladen` (un fichier de l'appareil, aucun pas générique ne le porte) et la Stellungnahme de M13 (aucun onglet MA ne la pose ; le banc joue la porte).
+
+Le 06.12 garde son sens à l'octet près : la réouverture du mois (T8 ⑨ — `abschluss.oeffnen/schliessen`, Büro-Monat, Freigabe, DATEV) et les deux Rechnungen de novembre déplacées là par la décision du 12.10 (RE-VT2609-9005, RE-VT2609-9007) ont été vérifiées champ par champ contre la base : 0 écart sur les 21 gestes critiques, ordre et compte des 141 gestes inchangés.
+
+Le juge (`pruefen.mjs --tag`) : 05.12 = 159 gestes, 149 jouables, 1 écarté, 9 à reprendre ; 06.12 = 174 gestes, 165 jouables, 1 écarté, 8 à reprendre. Les 17 restants vivent TOUS dans `2026-12-0X.deckung.json` (lot K10 : refus sans `eingabe.basis` ni ancre d'action) — pas à ce lot. `geste-schema.mjs` : 3 835 gestes lus, 0 faute.
+
+Limites écrites dans les recettes mêmes : le chemin générique du Wochenplan ouvre un Kasten neuf par geste (la famille `rz-el-schicht` réunit les hommes d'un même (Baustelle, jour, heures)) ; le choix d'une ligne par nom d'homme (Durchführung, Büro, notation) et d'un fil de chat par nom demandent la recette de famille ; ces pas se mesurent à l'écran (`--banc-anker`), le juge ne confronte pas les ancres.

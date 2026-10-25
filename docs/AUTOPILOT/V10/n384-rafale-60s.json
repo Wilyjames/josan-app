@@ -1,0 +1,433 @@
+{
+  "fenetre_s": 60,
+  "total": 71,
+  "rafales": [
+    {
+      "debut": 7156,
+      "fin": 7156,
+      "n": 1
+    },
+    {
+      "debut": 8204,
+      "fin": 8204,
+      "n": 1
+    },
+    {
+      "debut": 10220,
+      "fin": 10220,
+      "n": 1
+    },
+    {
+      "debut": 14236,
+      "fin": 14238,
+      "n": 2
+    },
+    {
+      "debut": 15283,
+      "fin": 15283,
+      "n": 1
+    },
+    {
+      "debut": 17286,
+      "fin": 17286,
+      "n": 1
+    },
+    {
+      "debut": 21305,
+      "fin": 23171,
+      "n": 5
+    },
+    {
+      "debut": 24420,
+      "fin": 25188,
+      "n": 2
+    },
+    {
+      "debut": 28437,
+      "fin": 30287,
+      "n": 6
+    },
+    {
+      "debut": 31640,
+      "fin": 32305,
+      "n": 2
+    },
+    {
+      "debut": 35658,
+      "fin": 40190,
+      "n": 11
+    },
+    {
+      "debut": 42775,
+      "fin": 47284,
+      "n": 12
+    },
+    {
+      "debut": 49902,
+      "fin": 55190,
+      "n": 15
+    },
+    {
+      "debut": 57038,
+      "fin": 59452,
+      "n": 11
+    }
+  ],
+  "tombees": [
+    {
+      "ms": 7156,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 8204,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 10220,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 14236,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 14238,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A03.08-09.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 15283,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A03.08-09.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 17286,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A03.08-09.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 21305,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A03.08-09.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 21369,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A10.08-16.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 22154,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 22409,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A10.08-16.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 23171,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 24420,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A10.08-16.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 25188,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 28437,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A10.08-16.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 28494,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A17.08-23.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 29206,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 29271,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A03.08-09.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 29631,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A17.08-23.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 30287,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A03.08-09.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 31640,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A17.08-23.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 32305,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A03.08-09.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 35658,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A17.08-23.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 35715,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A24.08-30.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 36323,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A03.08-09.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 36387,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A10.08-16.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 36747,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A24.08-30.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 37156,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 37404,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A10.08-16.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 38173,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 38757,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A24.08-30.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 39422,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A10.08-16.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 40190,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 42775,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A24.08-30.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 42840,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A28.12-03.01.27",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 43440,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A10.08-16.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 43504,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A17.08-23.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 43882,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A28.12-03.01.27",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 44201,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 44266,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A03.08-09.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 44522,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A17.08-23.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 45275,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A03.08-09.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 45891,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A28.12-03.01.27",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 46540,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A17.08-23.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 47284,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A03.08-09.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 49902,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A28.12-03.01.27",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 49958,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A15.02-21.02.27",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 50558,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A17.08-23.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 50623,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A24.08-30.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 51001,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A15.02-21.02.27",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 51313,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A03.08-09.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 51386,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A10.08-16.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 51634,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A24.08-30.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 52155,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 52403,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A10.08-16.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 53020,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A15.02-21.02.27",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 53172,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 53645,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A24.08-30.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 54421,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A10.08-16.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 55190,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 57038,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A15.02-21.02.27",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 57103,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A01.03-07.03.27",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 57655,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A24.08-30.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 57719,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A28.12-03.01.27",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 58151,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A01.03-07.03.27",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 58434,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A10.08-16.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 58436,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A17.08-23.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 58735,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A28.12-03.01.27",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 59203,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 59205,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A03.08-09.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    },
+    {
+      "ms": 59452,
+      "url": "https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A17.08-23.08.26",
+      "grund": "net::ERR_INTERNET_DISCONNECTED"
+    }
+  ]
+}

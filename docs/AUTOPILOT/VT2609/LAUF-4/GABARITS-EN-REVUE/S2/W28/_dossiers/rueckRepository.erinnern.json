@@ -1,0 +1,224 @@
+{
+ "tor": "rueckRepository.erinnern",
+ "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.erinnern (src/modules/bestaetigung/repository.js:546)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "basis": 4,
+  "tag": 5,
+  "namen": 5,
+  "jetzt": 5,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "einsatzleiter: unbest",
+  "master: verlauf",
+  "einsatzleiter: glocke",
+  "lohn: unbest",
+  "gf: unbest"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-29|einsatzleiter|passage|rueckRepository.erinnern#kontrolle",
+  "akteur": {
+   "profil": "einsatzleiter",
+   "konto": "p-rolle-einsatzleiter"
+  },
+  "eingabe": {
+   "tag": "30.11-06.12.26",
+   "namen": [
+    "Emre Kaya",
+    "Kamil Nowak"
+   ],
+   "jetzt": "2026-11-29T09:00:00.000Z",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:erinner"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marek Wolf : un cran d'escalade de relance par Mitarbeiter et par semaine (state:erinner), horodaté (rueckRepository.erinnern), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-28|k10-lohn-refus-unbest-rueckrepository-erinnern#deckung",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "einsatzleiter-unbest-board-lecture"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|passage|rueckRepository.erinnern#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "namen",
+    "jetzt",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|lohn|falscher-akteur|rueckRepository.erinnern#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "tag",
+    "namen",
+    "jetzt",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|gf|veraltet|rueckRepository.erinnern#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "namen",
+    "jetzt",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|recht-entzogen|rueckRepository.erinnern#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "tag",
+    "namen",
+    "jetzt",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|ohne-m2|rueckRepository.erinnern#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "namen",
+    "jetzt"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-26|einsatzleiter|bestaetigung-erinnern|kw48#v3",
+   "rezept": {
+    "familie": "be/einsatzleiter-2.mjs",
+    "anker": [
+     "einsatzleiter-unbest-board-lecture"
+    ]
+   },
+   "eingabe": {
+    "woche": "KW 48",
+    "wer": "alle Unbestätigten"
+   }
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|bestaetigung-erinnern|alle-29-11#v3",
+   "rezept": {
+    "familie": "be/einsatzleiter-2.mjs",
+    "anker": [
+     "einsatzleiter-unbest-erinnern"
+    ]
+   },
+   "eingabe": {
+    "woche": "KW 48 (Montag 2026-11-23)",
+    "tag": "2026-11-29",
+    "namen": [
+     "Jonas Weber",
+     "Emre Kaya",
+     "Camille Perrin",
+     "Oliver Grant",
+     "Lukas Brandt",
+     "Andrei Popescu",
+     "Kamil Nowak",
+     "Léa Martin",
+     "Mehmet Yıldız",
+     "Tobias Reim",
+     "Sarah Collins",
+     "Ioana Dumitru",
+     "Piotr Zieliński",
+     "Stefan Huber",
+     "Burak Şahin"
+    ],
+    "hinweis": "Sonntag, Sonntagszuschlag 50 %"
+   }
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|funktion|einsatzleiter-unbest-erinnern#v3",
+   "rezept": {
+    "familie": "be/einsatzleiter-2.mjs",
+    "anker": [
+     "einsatzleiter-unbest-erinnern"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-29",
+    "mitarbeiter": "M07",
+    "baustelle": "VT2609-B06 Nürnberg",
+    "anr": "A9001006",
+    "schicht": "06:00-18:00",
+    "text": "VT2609 · Bestätigungen — relancer tous les non-confirmés (⏰ Alle erinnern)"
+   }
+  },
+  {
+   "id": "2026-12-13|einsatzleiter|unbest-erinnern|KW01-2027-M10#woche3",
+   "rezept": {
+    "familie": "unbest-erinnern",
+    "schirm": "bestaetigungen",
+    "schritte": [
+     {
+      "klick": "einsatzleiter-unbest-board-lecture"
+     }
+    ],
+    "quelle": "fiche BE|einsatzleiter|einsatzleiter-unbest-board-lecture de src/diagnose/seiten-abdeckung.json ; ecran : la vue que le titre de la fiche nomme ; 2 fiches pour cette porte, choisie sur le titre « Bestätigungen › Unbestätigt-Board ; qui n'a pas confirmé »"
+   },
+   "eingabe": {
+    "ansicht": "Bestätigungen",
+    "woche": "04.01-10.01.27",
+    "knopf": "⏰ Alle erinnern (1)",
+    "frage": "Unbestätigte erinnern?",
+    "empfaenger": [
+     "Tobias Reim"
+    ]
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "einsatzleiter",
+   "funktion": "Bestätigungen › Unbestätigt-Board — qui n'a pas confirmé",
+   "input": "Une ligne par homme en attente (offen/pendeln/geändert), avec ancienneté de l'envoi ( gesendetAm ), deadline 24 h, stufe d'escalade (0 à 3, « Eskalat…",
+   "anker": "einsatzleiter-unbest-board-lecture",
+   "szenario": "BE|einsatzleiter|einsatzleiter-unbest-board-lecture"
+  },
+  {
+   "profil": "einsatzleiter",
+   "funktion": "Bestätigungen — relancer tous les non-confirmés (⏰ Alle erinnern)",
+   "input": "Clic « ⏰ Alle erinnern (N) » → frage() nomme tous les destinataires ( UnbestaetigtBoard.jsx:172-181 ). Confirmé → une App-Mitteilung « ⏰ Wochenplan b…",
+   "anker": "einsatzleiter-unbest-erinnern",
+   "szenario": "BE|einsatzleiter|einsatzleiter-unbest-erinnern"
+  }
+ ]
+}

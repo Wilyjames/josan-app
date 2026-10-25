@@ -1,0 +1,538 @@
+{
+  "joue_le": "2026-09-13T13:37:56.308Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-ks-alle-lesen",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-kraftstoff",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-07T09:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-ks-alle-lesen",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectee"
+        },
+        {
+          "ok": true,
+          "phrase": "ecran Kraftstoff (Leitstand) atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "onglet « ⛽ Anfragen » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "38 carte(s) d'Anfrage lues sur l'onglet ⛽"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_planung_kraftstoff": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 23
+        },
+        "cartes": [
+          {
+            "i": 0,
+            "homme": "M01 Jonas Weber",
+            "chips": [
+              "EINGEREICHT",
+              "UNGEWÖHNLICH",
+              "DIESE STRECKE WURDE FÜR DEN TAG BEREITS VERGÜTET"
+            ],
+            "horodatage": "24.09.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B05 Darmstadt · Donnerstag 24.09.26 · 06:00-18:00",
+            "montants": [
+              "0,00 €"
+            ]
+          },
+          {
+            "i": 1,
+            "homme": "M14 Stefan Huber",
+            "chips": [
+              "EINGEREICHT",
+              "UNGEWÖHNLICH",
+              "DIESE STRECKE WURDE FÜR DEN TAG BEREITS VERGÜTET"
+            ],
+            "horodatage": "24.09.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B06 Nürnberg · Donnerstag 24.09.26 · 06:00-18:00",
+            "montants": [
+              "0,00 €"
+            ]
+          },
+          {
+            "i": 2,
+            "homme": "M01 Jonas Weber",
+            "chips": [
+              "EINGEREICHT",
+              "UNGEWÖHNLICH",
+              "DIESE STRECKE WURDE FÜR DEN TAG BEREITS VERGÜTET"
+            ],
+            "horodatage": "01.10.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B01 Frankfurt · Freitag 25.09.26 · 06:00-18:12",
+            "montants": [
+              "13,37 €"
+            ]
+          },
+          {
+            "i": 3,
+            "homme": "M13 Piotr Zieliński",
+            "chips": [
+              "EINGEREICHT",
+              "⛔ TÜV ABGELAUFEN (01.10.2026)"
+            ],
+            "horodatage": "01.10.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B04 Saarbrücken · Donnerstag 01.10.26 · 13:00-19:00",
+            "montants": [
+              "0,00 €"
+            ]
+          },
+          {
+            "i": 4,
+            "homme": "M07 Kamil Nowak",
+            "chips": [
+              "EINGEREICHT",
+              "UNGEWÖHNLICH",
+              "DIESE STRECKE WURDE FÜR DEN TAG BEREITS VERGÜTET"
+            ],
+            "horodatage": "01.10.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B06 Nürnberg · Donnerstag 01.10.26 · 13:00-19:00",
+            "montants": [
+              "0,00 €"
+            ]
+          },
+          {
+            "i": 5,
+            "homme": "M11 Sarah Collins",
+            "chips": [
+              "ABGESCHLOSSEN"
+            ],
+            "horodatage": "05.10.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B03 Karlsruhe · Sonntag 04/10/26 · 06:00-18:00",
+            "montants": [
+              "0,00 €",
+              "500,00 €"
+            ]
+          },
+          {
+            "i": 6,
+            "homme": "M07 Kamil Nowak",
+            "chips": [
+              "ABGESCHLOSSEN"
+            ],
+            "horodatage": "05.10.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B07 Kaiserslautern · Montag 28.09.26 · 06:00-18:05",
+            "montants": [
+              "97,22 €",
+              "300,00 €"
+            ]
+          },
+          {
+            "i": 7,
+            "homme": "M11 Sarah Collins",
+            "chips": [
+              "ABGELEHNT"
+            ],
+            "horodatage": "05.10.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B03 Karlsruhe · Donnerstag 24/09/26 · 06:00-18:00",
+            "montants": [
+              "0,00 €"
+            ]
+          },
+          {
+            "i": 8,
+            "homme": "M03 Camille Perrin",
+            "chips": [
+              "ABGELEHNT"
+            ],
+            "horodatage": "04.10.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B01 Frankfurt · Sonntag 04/10/26 · 06:00-18:00",
+            "montants": [
+              "0,00 €"
+            ]
+          },
+          {
+            "i": 9,
+            "homme": "M09 Mehmet Yıldız",
+            "chips": [
+              "ABGELEHNT"
+            ],
+            "horodatage": "03.10.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B02 Mannheim · Samstag 03.10.26 · 06:00-18:00",
+            "montants": [
+              "0,00 €"
+            ]
+          },
+          {
+            "i": 10,
+            "homme": "M15 Burak Şahin",
+            "chips": [
+              "ABGESCHLOSSEN"
+            ],
+            "horodatage": "02.10.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B06 Nürnberg · Freitag 02.10.26 · 08:00-15:41",
+            "montants": [
+              "0,00 €",
+              "500,00 €"
+            ]
+          },
+          {
+            "i": 11,
+            "homme": "M12 Ioana Dumitru",
+            "chips": [
+              "ABGESCHLOSSEN"
+            ],
+            "horodatage": "02.10.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B04 Saarbrücken · Freitag 02.10.26 · 06:00-18:00",
+            "montants": [
+              "0,00 €",
+              "300,00 €"
+            ]
+          },
+          {
+            "i": 12,
+            "homme": "M10 Tobias Reim",
+            "chips": [
+              "ABGESCHLOSSEN"
+            ],
+            "horodatage": "02.10.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B02 Mannheim · Donnerstag 24.09.26 · 13:00-19:00",
+            "montants": [
+              "0,00 €",
+              "300,00 €"
+            ]
+          },
+          {
+            "i": 13,
+            "homme": "M01 Jonas Weber",
+            "chips": [
+              "ABGESCHLOSSEN"
+            ],
+            "horodatage": "01.10.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B01 Frankfurt · Freitag 25.09.26 · 06:00-18:12",
+            "montants": [
+              "13,37 €",
+              "300,00 €"
+            ]
+          },
+          {
+            "i": 14,
+            "homme": "M13 Piotr Zieliński",
+            "chips": [
+              "ABGELEHNT",
+              "⛔ TÜV ABGELAUFEN (01.10.2026)"
+            ],
+            "horodatage": "01.10.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B04 Saarbrücken · Donnerstag 01.10.26 · 13:00-19:00",
+            "montants": [
+              "0,00 €"
+            ]
+          },
+          {
+            "i": 15,
+            "homme": "M07 Kamil Nowak",
+            "chips": [
+              "ABGESCHLOSSEN"
+            ],
+            "horodatage": "01.10.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B06 Nürnberg · Donnerstag 01.10.26 · 13:00-19:00",
+            "montants": [
+              "0,00 €",
+              "250,00 €"
+            ]
+          },
+          {
+            "i": 16,
+            "homme": "M05 Lukas Brandt",
+            "chips": [
+              "ABGELEHNT",
+              "⛔ TÜV ABGELAUFEN (05.10.2026)"
+            ],
+            "horodatage": "30.09.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B01 Frankfurt · Donnerstag 24.09.26 · 13:00-19:00",
+            "montants": [
+              "0,00 €"
+            ]
+          },
+          {
+            "i": 17,
+            "homme": "M12 Ioana Dumitru",
+            "chips": [
+              "ABGESCHLOSSEN"
+            ],
+            "horodatage": "30.09.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B04 Saarbrücken · Donnerstag 24.09.26 · 06:00-18:00",
+            "montants": [
+              "0,00 €",
+              "300,00 €"
+            ]
+          },
+          {
+            "i": 18,
+            "homme": "M08 Léa Martin",
+            "chips": [
+              "ABGESCHLOSSEN"
+            ],
+            "horodatage": "29.09.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B03 Karlsruhe · Dienstag 29/09/26 · 06:00-18:00",
+            "montants": [
+              "0,00 €",
+              "400,00 €"
+            ]
+          },
+          {
+            "i": 19,
+            "homme": "M06 Andrei Popescu",
+            "chips": [
+              "ABGESCHLOSSEN"
+            ],
+            "horodatage": "29.09.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B02 Mannheim · Dienstag 29.09.26 · 06:00-18:00",
+            "montants": [
+              "0,00 €",
+              "350,00 €"
+            ]
+          },
+          {
+            "i": 20,
+            "homme": "M04 Oliver Grant",
+            "chips": [
+              "ABGESCHLOSSEN"
+            ],
+            "horodatage": "29.09.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B07 Kaiserslautern · Dienstag 29/09/26 · 06:00-17:55",
+            "montants": [
+              "37,09 €",
+              "300,00 €"
+            ]
+          },
+          {
+            "i": 21,
+            "homme": "M07 Kamil Nowak",
+            "chips": [
+              "ABGESCHLOSSEN"
+            ],
+            "horodatage": "29.09.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B06 Nürnberg · Donnerstag 24.09.26 · 06:00-18:00",
+            "montants": [
+              "0,00 €",
+              "250,00 €"
+            ]
+          },
+          {
+            "i": 22,
+            "homme": "M02 Emre Kaya",
+            "chips": [
+              "ABGESCHLOSSEN"
+            ],
+            "horodatage": "28.09.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B05 Darmstadt · Montag 28.09.26 · 06:00-16:00",
+            "montants": [
+              "0,00 €",
+              "230,00 €"
+            ]
+          },
+          {
+            "i": 23,
+            "homme": "M05 Lukas Brandt",
+            "chips": [
+              "ABGESCHLOSSEN",
+              "⛔ TÜV ABGELAUFEN (05.10.2026)"
+            ],
+            "horodatage": "28.09.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B01 Frankfurt · Montag 28.09.26 · 06:00-18:00",
+            "montants": [
+              "0,00 €",
+              "250,00 €"
+            ]
+          },
+          {
+            "i": 24,
+            "homme": "M14 Stefan Huber",
+            "chips": [
+              "ABGESCHLOSSEN"
+            ],
+            "horodatage": "26.09.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B06 Nürnberg · Samstag 26.09.26 · 06:00-17:45",
+            "montants": [
+              "0,00 €",
+              "400,00 €"
+            ]
+          },
+          {
+            "i": 25,
+            "homme": "M11 Sarah Collins",
+            "chips": [
+              "ABGESCHLOSSEN"
+            ],
+            "horodatage": "26.09.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B03 Karlsruhe · Samstag 26/09/26 · 06:00-18:10",
+            "montants": [
+              "0,00 €",
+              "335,00 €"
+            ]
+          },
+          {
+            "i": 26,
+            "homme": "M03 Camille Perrin",
+            "chips": [
+              "ABGESCHLOSSEN"
+            ],
+            "horodatage": "26.09.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B01 Frankfurt · Samstag 26/09/26 · 06:00-18:00",
+            "montants": [
+              "0,00 €",
+              "300,00 €"
+            ]
+          },
+          {
+            "i": 27,
+            "homme": "M13 Piotr Zieliński",
+            "chips": [
+              "ABGESCHLOSSEN",
+              "⛔ TÜV ABGELAUFEN (01.10.2026)"
+            ],
+            "horodatage": "25.09.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B04 Saarbrücken · Freitag 25.09.26 · 13:00-19:00",
+            "montants": [
+              "0,00 €",
+              "350,00 €"
+            ]
+          },
+          {
+            "i": 28,
+            "homme": "M09 Mehmet Yıldız",
+            "chips": [
+              "ABGESCHLOSSEN"
+            ],
+            "horodatage": "25.09.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B02 Mannheim · Freitag 25.09.26 · 13:00-19:00",
+            "montants": [
+              "0,00 €",
+              "400,00 €"
+            ]
+          },
+          {
+            "i": 29,
+            "homme": "M05 Lukas Brandt",
+            "chips": [
+              "ABGESCHLOSSEN",
+              "⛔ TÜV ABGELAUFEN (05.10.2026)"
+            ],
+            "horodatage": "25.09.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B07 Kaiserslautern · Freitag 25.09.26 · 06:00-18:11",
+            "montants": [
+              "31,99 €",
+              "225,00 €"
+            ]
+          },
+          {
+            "i": 30,
+            "homme": "M09 Mehmet Yıldız",
+            "chips": [
+              "ABGELEHNT"
+            ],
+            "horodatage": "24.09.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B02 Mannheim · Donnerstag 24.09.26 · 06:00-18:16",
+            "montants": [
+              "0,00 €"
+            ]
+          },
+          {
+            "i": 31,
+            "homme": "M03 Camille Perrin",
+            "chips": [
+              "ABGESCHLOSSEN"
+            ],
+            "horodatage": "24.09.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B01 Frankfurt · Donnerstag 24/09/26 · 06:00-18:00",
+            "montants": [
+              "300,00 €"
+            ]
+          },
+          {
+            "i": 32,
+            "homme": "M09 Mehmet Yıldız",
+            "chips": [
+              "ABGESCHLOSSEN"
+            ],
+            "horodatage": "24.09.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B02 Mannheim · Donnerstag 24.09.26 · 06:00-18:16",
+            "montants": [
+              "0,00 €",
+              "350,00 €"
+            ]
+          },
+          {
+            "i": 33,
+            "homme": "M11 Sarah Collins",
+            "chips": [
+              "ABGELEHNT"
+            ],
+            "horodatage": "24.09.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B03 Karlsruhe · Donnerstag 24/09/26 · 06:00-18:00",
+            "montants": [
+              "0,00 €"
+            ]
+          },
+          {
+            "i": 34,
+            "homme": "M13 Piotr Zieliński",
+            "chips": [
+              "ABGESCHLOSSEN",
+              "⛔ TÜV ABGELAUFEN (01.10.2026)"
+            ],
+            "horodatage": "24.09.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B04 Saarbrücken · Donnerstag 24.09.26 · 06:00-18:00",
+            "montants": [
+              "0,00 €",
+              "300,00 €"
+            ]
+          },
+          {
+            "i": 35,
+            "homme": "M11 Sarah Collins",
+            "chips": [
+              "ABGESCHLOSSEN"
+            ],
+            "horodatage": "24.09.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B03 Karlsruhe · Donnerstag 24/09/26 · 06:00-18:00",
+            "montants": [
+              "0,00 €",
+              "300,00 €"
+            ]
+          },
+          {
+            "i": 36,
+            "homme": "M14 Stefan Huber",
+            "chips": [
+              "ABGESCHLOSSEN"
+            ],
+            "horodatage": "24.09.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B06 Nürnberg · Donnerstag 24.09.26 · 06:00-18:00",
+            "montants": [
+              "0,00 €",
+              "500,00 €"
+            ]
+          },
+          {
+            "i": 37,
+            "homme": "M01 Jonas Weber",
+            "chips": [
+              "ABGESCHLOSSEN"
+            ],
+            "horodatage": "24.09.2026 06:00",
+            "schicht": "🛠 Schicht: VT2609-B05 Darmstadt · Donnerstag 24.09.26 · 06:00-18:00",
+            "montants": [
+              "0,00 €",
+              "200,00 €"
+            ]
+          }
+        ]
+      },
+      "console_erreurs": []
+    }
+  ]
+}

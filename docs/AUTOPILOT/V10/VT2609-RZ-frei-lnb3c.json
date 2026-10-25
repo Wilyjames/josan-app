@@ -1,0 +1,57 @@
+{
+  "joue_le": "2026-09-11T02:51:36.815Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-lnb",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lnb",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-28T08:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-lnb",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session lnb connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-28|lnb|0 · Fin de l'Abschnitt 1 : 7 LN, états korrekt, digital, fehlt, falsch zug : BLOCKED — un ou plusieurs des quatre états (korrekt/digital/fehlt/falsch_zugeordnet) ou la Klärung ne se relit pas — voir « lu » pour le détail par état"
+        }
+      ],
+      "mesures": {
+        "geste:2026-09-28|lnb|0": {
+          "statut": "BLOCKED",
+          "lu": {
+            "digital": {
+              "statut": "FAIL",
+              "lu": "Do 24.09.26 🛠 VT2609-B04 Saarbrücken 📄 ANGEFORDERT OHNE LN OHNE RE 06:00-18:00 · Saarbahn GmbH · A-VT2609-9004 · Erfolgreich ⭐ M13 Piotr Zieliński 📨 Sakra anschreiben 📱 per WhatsApp erhalten ✓ € RE setzen ✓ ❓ Einsatz",
+              "grund": "après « per WhatsApp erhalten », la carte ne relit pas le chip « Akzeptiert »"
+            },
+            "korrekt": {
+              "statut": "FAIL",
+              "lu": "Do 24.09.26 🛠 VT2609-B06 Nürnberg 📄 ANGEFORDERT OHNE LN OHNE RE 06:00-18:00 · DB InfraGO · RB Süd · A-VT2609-9006 · Erfolgreich Kein Sakra — ganzes Team: M14 Stefan Huber 📨 Team anschreiben 📱 per WhatsApp erhalten ✓ ",
+              "grund": "après « per WhatsApp erhalten », la carte ne relit pas le chip « Akzeptiert »"
+            },
+            "fehlt": {
+              "statut": "PASS",
+              "lu": "Do 24.09.26 🛠 VT2609-B03 Karlsruhe 📄 ANGEFORDERT OHNE LN OHNE RE 06:00-18:00 · AVG Karlsruhe · A-VT2609-9003 · Erfolgreich ⭐ M08 Léa Martin 📨 Sakra anschreiben 📱 per WhatsApp erhalten ✓ € RE setzen ✓ ❓ Einsatzleitung",
+              "grund": ""
+            },
+            "klaerung": {
+              "statut": "PASS",
+              "lu": "Do 24.09.26 🛠 VT2609-B05 Darmstadt 📄 ANGEFORDERT OHNE LN OHNE RE 06:00-18:00 · HEAG mobilo · A-VT2609-9005 · Erfolgreich Kein Sakra — ganzes Team: M01 Jonas Weber 📨 Team anschreiben 📱 per WhatsApp erhalten ✓ € RE setzen ✓ ❓ Einsatzleitung fragen ❓ LN-Manag",
+              "grund": ""
+            },
+            "falsch_zugeordnet": {
+              "statut": "BLOCKED",
+              "grund": "aucune carte « eingereicht » dans la semaine — falsch_zugeordnet n'apparaît que sur ce statut (LnManagementView.jsx), et lnb ne peut pas y amener une carte lui-même (seul « per WhatsApp erhalten » saute direct à « akzeptiert »)"
+            }
+          },
+          "grund": "un ou plusieurs des quatre états (korrekt/digital/fehlt/falsch_zugeordnet) ou la Klärung ne se relit pas — voir « lu » pour le détail par état"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

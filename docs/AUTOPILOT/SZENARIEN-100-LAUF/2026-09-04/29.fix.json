@@ -1,0 +1,57 @@
+{
+  "nr": "S29",
+  "korrektor": "Opus · 05.09.2026 (nuit)",
+  "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-04/29.json (mesureur, ROUGE)",
+  "repariert": [
+    {
+      "was": "Le storno d'une Schicht exige désormais son Grund : la boîte ne se valide plus à vide. Le scénario S29 range « le storno écrit sans Grund » parmi ses signatures d'échec, et ce motif ne sert pas qu'au Verlauf — la cascade schichtStorniert le fait voyager jusqu'au TEXTE DE LA CLOCHE que reçoit le Mitarbeiter dont la demande tombe en entfallen. Un « Grund (optional) » y laissait une chute muette (défaut n°221, déplacé d'un cran).",
+      "wo": "src/legacy/App.jsx — setDay(), la frage « Grund für diesen Status? » : eingabe { label: tt(\"Grund (Pflicht)\"), pflicht: true, mehrzeilig: true }. Même étiquette et même Pflicht que le geste jumeau « Ja, stornieren » ailleurs dans le fichier.",
+      "beweis": "src/components/Bestaetigen.jsx l.46 (textOk = !eingabe || !eingabe.pflicht || !!freitext.trim()) : le bouton OK ne s'arme plus sans texte. Banc voisin déjà vert sur l'étiquette : src/components/__tests__/bestaetigen-label.test.js. Étiquette « Grund (Pflicht) » : 5/5 traductions déjà présentes dans src/i18n.auto.js — aucune dette neuve."
+    },
+    {
+      "was": "Le chaînon que le mesureur n'a PAS pu rejouer (rouge ②) est joué, mesuré et gardé : Tausch en pruefung → la Chefin storne la Schicht avec son motif → entfallen + motif écrit + badge 1 offen → 0 offen + trace n°158 + deux cloches (demandeur, décideur) portant le motif de la Chefin + retrait des cloches devenues sans objet ; puis les deux bords du scénario (répétition « genehmigen » après la chute ; F5/rejeu sur le badge).",
+      "wo": "Banc neuf : src/modules/antraege/__tests__/agenten-szenario-s29-der-tausch-der-entfaellt.test.js (9 it). Portes réelles : sonstigeAntraegeRepository.schichtStorniert / schichtenAbgleichen / antragBearbeiten, planungRepository.writeWeek, lib/verlauf.js.",
+      "beweis": "npx vitest run src/modules/antraege/__tests__/agenten-szenario-s29-der-tausch-der-entfaellt.test.js --no-file-parallelism → 1 fichier, 9 tests, tous verts (3,50 s). Lu : status entfallen, entfallenGrund « Kundenabsage Fwd », entfallenVon « P-A2-CHEFIN », offeneAnzahl(einsatzleiter) 1 → 0, spur antrag_entfallen (vorher pruefung, nachher entfallen, grund), cloche ma: et cloche dispo:einsatzleiter contenant le motif, zurueckziehen(tausch-entscheiden:<id>), refus sur genehmigen après la chute — « von „Entfallen“ direkt nach „Genehmigt“ ist nicht vorgesehen » (ANTRAG_UEBERGANG.entfallen = [], l'état est terminal), rejeu de la cascade = [] et 0 cloche neuve."
+    }
+  ],
+  "nicht_von_mir_repariert_weil_schon_gebaut": [
+    {
+      "was": "Rouge ① du mesureur — « Lädt … » persistant après connexion du compte p-rolle-mitarbeiter.",
+      "wo": "src/legacy/App.jsx, repli maOhneAkte (« Kein Mitarbeiter-Datensatz » + adresse du compte + Abmelden), posé au-dessus du garde « Lädt … ».",
+      "beweis": "Le correcteur de S26/S28 l'a construit avant moi (commentaire daté 04.09.2026 « S26 / S28 : L'HOMME SANS FICHE NE TOURNE PLUS DANS LE VIDE »). Cause exacte confirmée : le routeur ne pose une session ma que s'il retrouve la personne dans les Stammdaten (par mitarbeiter_id, sinon par e-mail) ; sans fiche, routedRef restait faux et le sablier ne finissait jamais. On ne réécrit pas la réparation d'un voisin."
+    }
+  ],
+  "offen": [
+    "L'acte d'origine de S29 (« Yusuf dépose le Tausch en turc ») reste injouable à l'écran tant que la sonde ne SÈME pas une fiche Mitarbeiter P-KETTE-S29 portant l'e-mail p-rolle-mitarbeiter@josan-test.invalid : le routeur retrouve la personne par mitarbeiter_id OU par e-mail, et la base a été vidée le 04.09 au soir. Sans ce semis, l'écran est désormais correct — il dit « Kein Mitarbeiter-Datensatz » — mais ce n'est pas le plan de Yusuf.",
+    "S29 attend « Grzegorz accepte → statut pruefung » ; le magasin pose « beantragt » après la zusage du collègue, et pruefung est le pas suivant (l'Einsatzleitung ouvre l'examen). Différence de VOCABULAIRE, pas de comportement : ANTRAG_UEBERGANG.beantragt inclut pruefung, le badge compte les deux comme ouverts. Rien réparé ; à trancher par Wilfrid si le mot doit changer.",
+    "DEUX BANCS ROUGES QUI NE SONT PAS DE MOI, croisés en jouant la commande de rendu — à rendre à leurs correcteurs : (a) src/modules/antraege/__tests__/agenten-axe-r18-a8-langues-et-a15-wortlaut.test.js (35 traduits sur 36) — le correcteur de S30 a ajouté « Nur die Lohnbuchhaltung zieht einen Vorschuss vom Lohn ab » à antraege/repository.js sans ses cinq traductions (grep src/i18n.auto.js = 0) ; (b) src/__tests__/n158-kein-akt-ohne-spur.test.js — la dispense déclarée pour verwaltung.psaLieferungStornieren est devenue périmée parce qu'une méthode a été ajoutée APRÈS elle dans verwaltung/repository.js (le banc dit lui-même, l. 203-216, que la dispense ne tenait qu'à sa position de DERNIÈRE méthode).",
+    "Les colonnes « inchangé, et c'est la preuve » de S29 (Kraftstoff 0 Anfrage/0 Beleg, LN 0,00 h le 24.09, Lohn brut inchangé, Statistik −8 h en Ist) n'ont pas été rejouées ici : elles appartiennent à d'autres modules et le mesureur ne les a pas non plus atteintes. Aucun défaut constaté, aucune réparation faite."
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/src/legacy/App.jsx",
+    "C:/Users/wilfr/josan-app/src/modules/antraege/__tests__/agenten-szenario-s29-der-tausch-der-entfaellt.test.js",
+    "C:/Users/wilfr/josan-app/docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-04/29.fix.json"
+  ],
+  "tests_verts": true,
+  "tests_kommando": "npx vitest run src/modules/antraege src/__tests__/n158-kein-akt-ohne-spur.test.js --no-file-parallelism → 440 verts, 2 rouges, les DEUX étrangers (voir offen (a) et (b)) ; mon banc S29 : 9/9 verts. npx eslint sur App.jsx et le banc : aucun avertissement.",
+  "i18n_manquant": [
+    {
+      "de": "Kein Mitarbeiter-Datensatz",
+      "fr": "Aucune fiche salarié",
+      "en": "No employee record",
+      "tr": "Çalışan kaydı yok",
+      "pl": "Brak rekordu pracownika",
+      "ro": "Nicio fișă de angajat"
+    },
+    {
+      "de": "Dieses Konto ist mit keinem Mitarbeiter verknüpft. Bitte wende dich an die Disposition.",
+      "fr": "Ce compte n'est lié à aucune fiche salarié. Merci de contacter la planification.",
+      "en": "This account is not linked to any employee. Please contact dispatch.",
+      "tr": "Bu hesap hiçbir çalışana bağlı değil. Lütfen planlama birimine başvur.",
+      "pl": "To konto nie jest powiązane z żadnym pracownikiem. Skontaktuj się z dyspozycją.",
+      "ro": "Acest cont nu este legat de niciun angajat. Te rugăm să contactezi dispeceratul."
+    }
+  ],
+  "css_manquant": [],
+  "notes": "Les deux écrans nommés par le mesureur existent maintenant : celui du Mitarbeiter sans fiche (construit par le correcteur de S26/S28, vérifié ligne à ligne, non réécrit) et celui du Wochenplan qui annule (réparé ici : le Grund devient Pflicht). Ce que je NE fais pas, et pourquoi : S29 écrit « Le Grund est Pflicht — sans lui, rien ne s'écrit ». La seconde moitié contredit une doctrine ÉCRITE dans le fichier même, dix lignes au-dessus de la boîte (src/legacy/App.jsx, setDay : « 1) LA SAISIE, toujours et d'abord » … « LE MOTIF — demandé APRÈS l'écriture, et c'est délibéré. La boîte de la maison est asynchrone : la demander avant rendrait l'enregistrement du statut dépendant d'une réponse, et c'est exactement le bug du 06.08 — “on n'arrive pas à changer le statut, ça bugue” »). J'ai donc pris la moitié qui ne coûte rien à cette doctrine : le CHAMP ne se valide plus à vide (pflicht), l'ORDRE ne change pas. Un abandon de la boîte laisse toujours le statut écrit ; la cascade pose alors son propre motif de maison (ENTFALLEN_SCHICHT_STORNIERT), prouvé par le banc — jamais un entfallen muet. Si Wilfrid veut la lettre du scénario (le statut refusé sans motif), c'est un renversement du 06.08 et cela se tranche, cela ne se glisse pas. Le reste de la chaîne S29 était déjà bâti et je l'ai mesuré au lieu de le réécrire : entfallen terminal (ANTRAG_UEBERGANG.entfallen = []), ANTRAG_ERLEDIGT qui fait redescendre offeneAnzahl, la cascade branchée sur l'écriture réelle du plan (App.jsx, bloc « G8 ① »), les cinq traductions du motif entfallen déjà posées dans src/i18n.auto.js (bord (3), six langues : vérifié, 5/5). App.jsx est partagé ce soir : mes deux passages sont des Edit courts et ciblés, relus juste avant l'écriture (le fichier a bougé sous moi deux fois pendant l'édition), aucun Write du fichier entier. Pour la sonde : le scénario redevient jouable à l'écran dès qu'elle sème une fiche Mitarbeiter P-KETTE-S29 portant l'e-mail du compte de rôle, puis un Wochenplan KW39 avec la case P-KETTE-S29 (Do 24.09, 08:00-16:00) — c'est ce semis qui manquait au lot, pas un écran."
+}

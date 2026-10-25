@@ -1,0 +1,71 @@
+{
+ "am": "2026-09-03T18:11:29.120Z",
+ "rollen": {
+  "fuhrpark": {
+   "attendu": "ECRIT",
+   "verdict": "vert",
+   "vues": {
+    "Fahrzeugliste": {
+     "bandeau": false,
+     "fieldsetDisabled": false,
+     "boutonPresent": true
+    },
+    "Führerscheine": {
+     "bandeau": false,
+     "fieldsetDisabled": false,
+     "boutonPresent": null
+    },
+    "TÜV & Wartung": {
+     "bandeau": false,
+     "fieldsetDisabled": false,
+     "boutonPresent": null
+    }
+   },
+   "motif": "aucune vue ne porte fieldset[disabled] ni le bandeau Nur-Lese-Zugriff ; 'Fahrzeug hinzufügen' present"
+  },
+  "kraftstoff": {
+   "attendu": "LECTURE-SEULE",
+   "verdict": "vert",
+   "vues": {
+    "Fahrzeugliste": {
+     "bandeau": true,
+     "fieldsetDisabled": true,
+     "boutonPresent": true
+    },
+    "Führerscheine": {
+     "bandeau": true,
+     "fieldsetDisabled": true,
+     "boutonPresent": null
+    },
+    "TÜV & Wartung": {
+     "bandeau": true,
+     "fieldsetDisabled": true,
+     "boutonPresent": null
+    }
+   },
+   "motif": "les trois vues portent fieldset[disabled] + le bandeau Nur-Lese-Zugriff"
+  },
+  "einsatzleiter": {
+   "attendu": "LECTURE-SEULE",
+   "verdict": "vert",
+   "vues": {
+    "Fahrzeugliste": {
+     "bandeau": true,
+     "fieldsetDisabled": true,
+     "boutonPresent": true
+    },
+    "Führerscheine": {
+     "bandeau": true,
+     "fieldsetDisabled": true,
+     "boutonPresent": null
+    },
+    "TÜV & Wartung": {
+     "bandeau": true,
+     "fieldsetDisabled": true,
+     "boutonPresent": null
+    }
+   },
+   "motif": "les trois vues portent fieldset[disabled] + le bandeau Nur-Lese-Zugriff"
+  }
+ }
+}

@@ -1,0 +1,28 @@
+{
+  "nr": "S86",
+  "titre": "Die Warteschlange gehört dem Konto, nicht dem Telefon",
+  "verdikt": "ROUGE",
+  "motif": "Reconnaissance d'ecran complete (5 groupes annexes du tableau d'impact atteints, aucun semis P-KETTE-S86 pose). L'ACTE CENTRAL — le pied de la barre laterale (WarteschlangeFuss) gardant les gestes d'un compte invisibles/inenvoyables au compte d'un autre sur le meme telephone — est ABSENT du dist servi (00:36) : verifie a l'ecran (fuss_warte=false, fuss_fremd=false meme file vide) ET par grep sur dist/assets/*.js (aucune occurrence de « fuss-fremd »). Le correctif est deja engage en src/legacy/App.jsx (commentaire date 04.09.2026 nommant S86 explicitement, composant WarteschlangeFuss ligne ~1847), non construit sur ce build — un verdict se rend sur ce que l'ecran a montre, jamais sur une lecture du code. Trouvaille annexe (docs/AUTOPILOT/V10/RUNDEN/ronde-6-offen.md) : meme dans le src en cours d'ecriture, le bandeau hors-ligne OfflineLeiste.jsx ne porte PAS encore le compte 'fremd' (seul WarteschlangeFuss/App.jsx l'a) — deux constructions distinctes, une seule faite.",
+  "akte": [
+    {"akt": "Connexion p-rolle-master, role Administrator, puis Profil wechseln -> Mitarbeiter", "bildschirm": "AuthGate -> Profil wählen -> barre laterale Mitarbeiter", "knopf": "tuile 👑 Administrator / Profil wechseln", "gelesen": "session vivante, role Mitarbeiter actif", "verdikt": "VERT"},
+    {"akt": "Lire le pied de la barre laterale sous Mitarbeiter", "bildschirm": "barre laterale (side-nav), pied", "knopf": "aucun bouton — lecture du DOM (.fuss-warte / .fuss-fremd / .fuss-halt / .side-out)", "gelesen": "side_nav_present=true, abmelden_bouton=true, fuss_warte=false, fuss_fremd=false, fuss_halt=false, fuss_korb=false", "verdikt": "ROUGE"},
+    {"akt": "Atteindre KOMMUNIKATION > Bestätigungen (UnbestaetigtBoard)", "bildschirm": "UnbestaetigtBoard", "knopf": "menu lateral", "gelesen": "ecran atteint, texte rendu", "verdikt": "VERT"},
+    {"akt": "Atteindre KOMMUNIKATION > Abwesenheiten", "bildschirm": "AbwesenheitenView", "knopf": "menu lateral", "gelesen": "ecran atteint, texte rendu", "verdikt": "VERT"},
+    {"akt": "Atteindre PLANUNG > Material", "bildschirm": "MaterialVerfolgung", "knopf": "menu lateral", "gelesen": "ecran atteint, texte rendu", "verdikt": "VERT"},
+    {"akt": "Atteindre PLANUNG > Wochenplan", "bildschirm": "Einsatzplanung", "knopf": "menu lateral", "gelesen": "ecran atteint, texte rendu", "verdikt": "VERT"},
+    {"akt": "Atteindre PROTOKOLL > Verlauf (wer hat was getan)", "bildschirm": "VerlaufView", "knopf": "menu lateral", "gelesen": "ecran atteint, texte rendu", "verdikt": "VERT"}
+  ],
+  "rot": [
+    {
+      "was": "Pied de la barre laterale sous le profil Mitarbeiter (compteur de file + bloc 'gare a un autre compte')",
+      "wo": "barre laterale, pied — composant WarteschlangeFuss attendu (role mitarbeiter, tous ecrans)",
+      "erwartet": "un compteur de file d'attente ET/OU un bloc nommant les entrees garees au compte d'un autre (fuss-warte / fuss-fremd), meme a vide (au repos, absence de fuss-warte est normale, mais le mecanisme lui-meme — le composant — doit exister et se monter dans le DOM)",
+      "gelesen": "aucune trace du composant : ni .fuss-warte, ni .fuss-fremd, ni .fuss-halt, ni .fuss-korb — seul le bouton Abmelden nu (.side-out) est present, sans confirmation ni compte de file",
+      "ecran_manquant": true
+    }
+  ],
+  "sonde": "scripts/v10/schirm/proben/s86to90-warteschlange-konto-voie3.schirm.mjs",
+  "bords_non_rejoues": ["deux comptes reels distincts (Osman/Ibrahim) sur le meme telephone", "coupure reseau reelle", "rejeu au retour reseau", "ordre des quatre cloches"],
+  "sol": "aucun semis pose (reconnaissance d'ecran pure, aucune ecriture) — rien a rendre",
+  "joue_par": "voie3-mesureur, lauf 2026-09-05 00:52 (SCHIRM-VOIE3.json)"
+}

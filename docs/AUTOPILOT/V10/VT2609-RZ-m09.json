@@ -1,0 +1,153 @@
+{
+  "joue_le": "2026-09-11T08:45:18.414Z",
+  "rapport": "VT2609-RZ-m09.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m09 --filtre rz-ma-fahrgemeinschaft",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-ma-fahrgemeinschaft",
+      "origine": "VT2609 · famille fg-team, pas du Mitarbeiter (App.jsx MaFahrgemeinschaftPanel)",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|fahrgemeinschaft|1 · Fahrgemeinschaft VT2609-B02 Mannheim · 06:00 · Fahrer M09 (MA-VT 2602) : PASS"
+        }
+      ],
+      "mesures": {
+        "geste:2026-09-24|fahrgemeinschaft|1": {
+          "statut": "PASS",
+          "lu": {
+            "avant": {
+              "gefunden": true,
+              "titel": "🚗 VT2609-B02 Mannheim · 2026-09-24",
+              "chip": {
+                "klasse": "kf-chip blau",
+                "text": "SEN SÜRÜYORSUN"
+              },
+              "fakten": [
+                "🕓 Kalkış: 05:41",
+                "📍 Buluşma noktası: Sammelplatz VT2609 Mannheim",
+                "🚙 MA-VT 2602",
+                "🧑‍🤝‍🧑 yolcu: M06 Andrei Popescu"
+              ],
+              "knoepfe": [
+                {
+                  "picto": "✓",
+                  "text": "✓ Geliyorum",
+                  "aus": false
+                },
+                {
+                  "picto": "⚠",
+                  "text": "⚠ Sorun bildir",
+                  "aus": false
+                }
+              ],
+              "privatadressen": [],
+              "texte": "🚗 VT2609-B02 Mannheim · 2026-09-24 SEN SÜRÜYORSUN 🕓 Kalkış: 05:41 📍 Buluşma noktası: Sammelplatz VT2609 Mannheim 🚙 MA-VT 2602 🧑‍🤝‍🧑 yolcu: M06 Andrei Popescu ✓ Geliyorum ⚠ Sorun bildir"
+            },
+            "treffpunkt_gelesen": true,
+            "clic": {
+              "ok": true
+            },
+            "apres": {
+              "gefunden": true,
+              "titel": "🚗 VT2609-B02 Mannheim · 2026-09-24",
+              "chip": {
+                "klasse": "kf-chip blau",
+                "text": "SEN SÜRÜYORSUN"
+              },
+              "fakten": [
+                "🕓 Kalkış: 05:41",
+                "📍 Buluşma noktası: Sammelplatz VT2609 Mannheim",
+                "🚙 MA-VT 2602",
+                "🧑‍🤝‍🧑 yolcu: M06 Andrei Popescu"
+              ],
+              "knoepfe": [
+                {
+                  "picto": "↩",
+                  "text": "↩ Yine de gelmiyorum",
+                  "aus": false
+                },
+                {
+                  "picto": "⚠",
+                  "text": "⚠ Sorun bildir",
+                  "aus": false
+                }
+              ],
+              "privatadressen": [],
+              "texte": "🚗 VT2609-B02 Mannheim · 2026-09-24 SEN SÜRÜYORSUN 🕓 Kalkış: 05:41 📍 Buluşma noktası: Sammelplatz VT2609 Mannheim 🚙 MA-VT 2602 🧑‍🤝‍🧑 yolcu: M06 Andrei Popescu ↩ Yine de gelmiyorum ⚠ Sorun bildir"
+            }
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m09",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
+    "zustand": "angemeldet_ma",
+    "sekunden": 3,
+    "gesehen": {
+      "seitenleiste": false,
+      "maApp": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "M · Günaydın, M09 👋 · M09 Mehmet Yıldız"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-11T09:34:12.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m09\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

@@ -1,0 +1,248 @@
+{
+  "joue_le": "2026-10-08T22:43:11.972Z",
+  "rapport": "VT2609-RZ-m03-rz-ma-schicht.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m03 --filtre rz-ma-schicht",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-ma-schicht",
+      "origine": "VT2609 · famille ma-tag, pas 1 (Drehbuch, profil mNN) — Bestätigung, Check-in, Feierabend sur l'écran Mitarbeiter",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "écran Mitarbeiter atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-11-26|mitarbeiter|3 · Bestätigung : clic posé"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-11-26|mitarbeiter|3 · la Schicht relit « ✓ bestätigt » (pastille lue : « ✓ confirmé »)"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-11-26|mitarbeiter|3 · Check-in joué (unterwegs oui, vor Ort non : carte introuvable — colonne du jour : page entiere ; 0 colonne(s) « .mday », 0 carte(s) dans TOUT le document ; onglet actif « ? » ; en-tête « ? » ; écran : « Deutsch ▾ Josan Cockpit Willkommen zurück. Planung · Sicherheit · Team — alles im Blick. Mitarbeiter Disposition 👁 Anmelden Passwort vergessen? Anmeldung mit E »)"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-11-26|mitarbeiter|3 · l'état « 🏁 Feierabend » se relit sur la Schicht (boutons lus : undefined)"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-11-26|mitarbeiter|3 · M03 confirme sa Schicht (B01 13:00-19:00), Check-in, Feierabend ; l'Ei : FAIL — état Feierabend non relu (clic impossible : carte introuvable — colonne du jour : page entiere ; 0 colonne(s) « .mday », 0 carte(s) dans TOUT le document ; onglet actif « ? » ; en-tête « ? » ; écran : « Deutsch ▾ Josan Cockpit Willkommen zurück. Planung · Sicherheit · Team — alles im Blick. Mitarbeiter Disposition 👁 Anmelden Passwort vergessen? Anmeldung mit E »)"
+        },
+        {
+          "ok": false,
+          "phrase": "15 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 401 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aeventlog_archiv_tag_2026-10-07"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "BTfDUD1j",
+          "seite": "BTfDUD1j",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "ecran_mitarbeiter": {
+          "ok": true
+        },
+        "ma_header_nom": "Camille Perrin",
+        "erst_login_ferme": {
+          "present": false
+        },
+        "kontext_zerstoert": 1,
+        "geste:2026-11-26|mitarbeiter|3": {
+          "statut": "FAIL",
+          "lu": {
+            "avant": {
+              "gefunden": true,
+              "jour_quelle": "quantieme",
+              "jours_a_l_ecran": 1,
+              "baustelle_lu": "VT2609-B01 Frankfurt",
+              "horaire_lu": "13:00-19:00",
+              "bst_pill": "· en attente",
+              "bst_boutons": [
+                "✓ Confirmer",
+                "✕ Refuser"
+              ],
+              "anw_boutons": [
+                {
+                  "texte": "🚗 en route",
+                  "on": false
+                },
+                {
+                  "texte": "🟢 sur place",
+                  "on": false
+                },
+                {
+                  "texte": "🏁 feierabend",
+                  "on": false
+                },
+                {
+                  "texte": "🟢 présent",
+                  "on": false
+                },
+                {
+                  "texte": "🔴 absent",
+                  "on": false
+                }
+              ]
+            },
+            "apres_bestaetigung": {
+              "gefunden": true,
+              "jour_quelle": "quantieme",
+              "jours_a_l_ecran": 1,
+              "baustelle_lu": "VT2609-B01 Frankfurt",
+              "horaire_lu": "13:00-19:00",
+              "bst_pill": "✓ confirmé",
+              "bst_boutons": [
+                "✕ Refuser"
+              ],
+              "anw_boutons": [
+                {
+                  "texte": "🚗 en route",
+                  "on": false
+                },
+                {
+                  "texte": "🟢 sur place",
+                  "on": false
+                },
+                {
+                  "texte": "🏁 feierabend",
+                  "on": false
+                },
+                {
+                  "texte": "🟢 présent",
+                  "on": false
+                },
+                {
+                  "texte": "🔴 absent",
+                  "on": false
+                }
+              ]
+            },
+            "apres_checkin": {
+              "gefunden": false,
+              "cartes_vues": [],
+              "jour_quelle": "page entiere",
+              "jours_a_l_ecran": 0
+            },
+            "apres_feierabend": {
+              "gefunden": false,
+              "cartes_vues": [],
+              "jour_quelle": "page entiere",
+              "jours_a_l_ecran": 0
+            },
+            "clics": {
+              "bestaetigen": {
+                "ok": true,
+                "texte": "✓ Confirmer"
+              },
+              "unterwegs": {
+                "ok": true,
+                "texte": "🚗 en route"
+              },
+              "vor_ort": {
+                "ok": false,
+                "grund": "carte introuvable — colonne du jour : page entiere ; 0 colonne(s) « .mday », 0 carte(s) dans TOUT le document ; onglet actif « ? » ; en-tête « ? » ; écran : « Deutsch ▾ Josan Cockpit Willkommen zurück. Planung · Sicherheit · Team — alles im Blick. Mitarbeiter Disposition 👁 Anmelden Passwort vergessen? Anmeldung mit E »"
+              },
+              "feierabend": {
+                "ok": false,
+                "grund": "carte introuvable — colonne du jour : page entiere ; 0 colonne(s) « .mday », 0 carte(s) dans TOUT le document ; onglet actif « ? » ; en-tête « ? » ; écran : « Deutsch ▾ Josan Cockpit Willkommen zurück. Planung · Sicherheit · Team — alles im Blick. Mitarbeiter Disposition 👁 Anmelden Passwort vergessen? Anmeldung mit E »"
+              }
+            }
+          },
+          "grund": "état Feierabend non relu (clic impossible : carte introuvable — colonne du jour : page entiere ; 0 colonne(s) « .mday », 0 carte(s) dans TOUT le document ; onglet actif « ? » ; en-tête « ? » ; écran : « Deutsch ▾ Josan Cockpit Willkommen zurück. Planung · Sicherheit · Team — alles im Blick. Mitarbeiter Disposition 👁 Anmelden Passwort vergessen? Anmeldung mit E »)",
+          "be": []
+        }
+      },
+      "console_erreurs": [
+        "Failed to load resource: the server responded with a status of 401 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aeventlog_archiv_tag_2026-10-07",
+        "Failed to load resource: the server responded with a status of 401 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?key=eq.state%3Aeventlog&version=eq.17175&select=version",
+        "Failed to load resource: the server responded with a status of 401 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aeventlog",
+        "Failed to load resource: the server responded with a status of 401 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aeventlog_archiv_tag_2026-10-07",
+        "Failed to load resource: the server responded with a status of 401 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state",
+        "Failed to load resource: the server responded with a status of 401 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Anotifv2",
+        "Failed to load resource: the server responded with a status of 401 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state",
+        "Failed to load resource: the server responded with a status of 401 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Anotifstatus",
+        "Failed to load resource: the server responded with a status of 401 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aeventlog",
+        "Failed to load resource: the server responded with a status of 401 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aeventlog_archiv_tag_2026-10-07",
+        "Failed to load resource: the server responded with a status of 401 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state",
+        "Failed to load resource: the server responded with a status of 401 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aconf",
+        "Failed to load resource: the server responded with a status of 401 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/push_kette_bereit",
+        "Failed to load resource: the server responded with a status of 401 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aconf2",
+        "Failed to load resource: the server responded with a status of 401 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_config?select=value&key=eq.read_from"
+      ],
+      "ladungen": 3
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m03",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
+    "zustand": "angemeldet_ma",
+    "sekunden": 2.6,
+    "gesehen": {
+      "seitenleiste": false,
+      "maApp": true,
+      "maOhneAkte": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "C · Bonjour, Camille 👋 · BONJOUR"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-10-08T23:43:14.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m03\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false,
+    "ladewache": null
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 4,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 3,
+    "hochrechnung_je_tag": 32,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

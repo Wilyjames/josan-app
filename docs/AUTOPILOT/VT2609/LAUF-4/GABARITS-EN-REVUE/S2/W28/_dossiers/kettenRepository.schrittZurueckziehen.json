@@ -1,0 +1,190 @@
+{
+ "tor": "kettenRepository.schrittZurueckziehen",
+ "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.schrittZurueckziehen (src/lib/ketten/repository.js:891)",
+ "gestenSansRecette": 8,
+ "eingabeKeysFrequence": {
+  "ketteId": 8,
+  "schritt": 8,
+  "grund": 6,
+  "von": 8,
+  "drole": 8,
+  "jetzt": 5,
+  "woche": 7,
+  "basis": 7,
+  "_zweitesOnglet": 1,
+  "tuerKontext": 1,
+  "darfEingeplant": 1,
+  "kundenregelGeprueft": 1,
+  "empfaenger": 1,
+  "wiederholung": 1
+ },
+ "schirmHints": [
+  "einsatzleiter: plan",
+  "master: verlauf",
+  "einsatzleiter: glocke",
+  "statistiker: plan",
+  "gf: plan",
+  "einsatzleiter: Aucun écran, jamais appelée par l'interface ; le bouton « Wiederholen » de Plan › Ersatz vorbereiten rappelle en réalité onSchrittAusfuehren (kettenRepository.schrittAusfuehren SANS wiederholung:true, ErsatzKetteHost.jsx:109-110)"
+ ],
+ "exemplePassage": {
+  "id": "2026-12-02|einsatzleiter|passage|kettenRepository.schrittZurueckziehen#kontrolle",
+  "akteur": {
+   "profil": "einsatzleiter",
+   "konto": "p-rolle-einsatzleiter"
+  },
+  "eingabe": {
+   "ketteId": "abwesenheit:2026-W49_0_2_0:jonas weber",
+   "schritt": "bestaetigung_anfordern",
+   "grund": "LAUF 4, essai : retrait du oui et de l'effet déjà exécuté",
+   "von": null,
+   "drole": "einsatzleiter",
+   "jetzt": null,
+   "woche": null,
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:ketten"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marek Wolf : le retrait d'une étape déjà erledigt (ici bestaetigung_anfordern) : son effet est défait par sa propre porte de retour quand elle existe, l'étape repasse à zu_genehmigen (kettenRepository.schrittZurueckziehen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-12-02|einsatzleiter|recht-entzogen|kettenRepository.schrittZurueckziehen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "ketteId",
+    "schritt",
+    "grund",
+    "von",
+    "drole",
+    "jetzt",
+    "woche",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-02|einsatzleiter|ohne-grund|kettenRepository.schrittZurueckziehen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "ketteId",
+    "schritt",
+    "grund",
+    "von",
+    "drole",
+    "jetzt",
+    "woche",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-02|einsatzleiter|passage|kettenRepository.schrittZurueckziehen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "ketteId",
+    "schritt",
+    "grund",
+    "von",
+    "drole",
+    "jetzt",
+    "woche",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-02|statistiker|falscher-akteur|kettenRepository.schrittZurueckziehen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "ketteId",
+    "schritt",
+    "grund",
+    "von",
+    "drole",
+    "jetzt",
+    "woche",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-02|gf|veraltet|kettenRepository.schrittZurueckziehen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "ketteId",
+    "schritt",
+    "grund",
+    "von",
+    "drole",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-02|einsatzleiter|ohne-r2|kettenRepository.schrittAusfuehren#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "ketteId",
+    "schritt",
+    "von",
+    "drole",
+    "woche",
+    "tuerKontext",
+    "darfEingeplant",
+    "kundenregelGeprueft",
+    "empfaenger",
+    "wiederholung",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-02|einsatzleiter|ohne-r2|kettenRepository.schrittWiederholen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "ketteId",
+    "schritt",
+    "von",
+    "drole",
+    "woche",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|ohne-m2|kettenRepository.schrittZurueckziehen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "ketteId",
+    "schritt",
+    "grund",
+    "von",
+    "drole",
+    "jetzt",
+    "woche",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

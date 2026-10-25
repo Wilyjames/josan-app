@@ -1,0 +1,188 @@
+{
+  "joue_le": "2026-10-01T14:10:15.098Z",
+  "rapport": "M1-LECTURE-B01.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre lese-lnw-b01",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "lese-lnw-b01-baustelle-zeitraum",
+      "origine": "Demande de la fenetre integratrice (M03/M05 ne voient pas la Schicht du mercredi du bloc 28.09-04.10.26|0) — LECTURE SEULE du Leistungsnachweis seme VT2609-B01 Frankfurt",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil arrive connecte (barre laterale)"
+        },
+        {
+          "ok": true,
+          "phrase": "le role Administrator est actif"
+        },
+        {
+          "ok": true,
+          "phrase": "l ecran des Leistungsnachweise s ouvre"
+        },
+        {
+          "ok": true,
+          "phrase": "l onglet LNW-Vorbereitung est la"
+        },
+        {
+          "ok": true,
+          "phrase": "l onglet LNW rend ses ancres (8)"
+        },
+        {
+          "ok": true,
+          "phrase": "ancres : [\"ln-volet-praesenz\",\"ln-volet-postfach\",\"ln-volet-dossier\",\"ln.lnw-vorbereitung\",\"lnw.schirm\",\"lnw.wahl\",\"lnw.baustelle-waehlen\",\"lnw.leer\"]"
+        },
+        {
+          "ok": true,
+          "phrase": "etat vide : OUI — « Wählen Sie die Baustelle, für die der Leistungsnachweis vorbereitet werden soll.\nDie Vorbereitung deckt danach die ganze Akte ab, nicht nur diese Woche. »"
+        },
+        {
+          "ok": true,
+          "phrase": "choix de Baustelle : present, [\"— Baustelle wählen —\",\"VT2609-B01 Frankfurt · DB InfraGO · RB Mitte · 28.09.26\",\"VT2609-B02 Mannheim · DB InfraGO · RB Südwest · 28.09.26\",\"VT2609-B03 Karlsruhe · AVG Karlsruhe · 28.09.26\",\"VT2609-B03 Karlsruhe · AVG Karlsruhe · 28.09.26\",\"VT2609-B04 Saarbrücken · Saarbahn GmbH · 28.09.26\",\"VT2609-B04 Saarbrücken · Saarbahn GmbH · 28.09.26\",\"VT2609-B04 Saarbrücken · Saarbahn GmbH · 28.09.26\",\"VT2609-B05 Darmstadt · HEAG mobilo · 28.09.26\",\"VT2609-B06 Nürnberg · DB InfraGO · RB Süd · 28.09.26\",\"VT2609-B07 Kaiserslautern · DB InfraGO · RB Südwest · 28.09.26\",\"VT2609-B07 Kaiserslautern · DB InfraGO · RB Südwest · 28.09.26\"]"
+        },
+        {
+          "ok": true,
+          "phrase": "mot « Baustelle » present ; mot « Zeitraum » present"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "FVMdxoLn",
+          "seite": "FVMdxoLn",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "ladewache_geschlossen": {
+          "geschlossen": true,
+          "wo": "navi",
+          "seit_navigation_ms": 17849,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "navi_wahl_planung_leistungsnachweise": {
+          "wo": "data-view",
+          "imGruppe": 10,
+          "imMenu": 63
+        },
+        "lese_navi_ln": {
+          "ok": true,
+          "aktiv": "Leistungsnachweise 52",
+          "gewollt": "Leistungsnachweise"
+        },
+        "lese_onglet_lnwv": {
+          "da": true
+        },
+        "lese_ecran_lnw": {
+          "ancres": [
+            "ln-volet-praesenz",
+            "ln-volet-postfach",
+            "ln-volet-dossier",
+            "ln.lnw-vorbereitung",
+            "lnw.schirm",
+            "lnw.wahl",
+            "lnw.baustelle-waehlen",
+            "lnw.leer"
+          ],
+          "aLeer": true,
+          "leerText": "Wählen Sie die Baustelle, für die der Leistungsnachweis vorbereitet werden soll.\nDie Vorbereitung deckt danach die ganze Akte ab, nicht nur diese Woche.",
+          "wahlDa": true,
+          "options": [
+            "— Baustelle wählen —",
+            "VT2609-B01 Frankfurt · DB InfraGO · RB Mitte · 28.09.26",
+            "VT2609-B02 Mannheim · DB InfraGO · RB Südwest · 28.09.26",
+            "VT2609-B03 Karlsruhe · AVG Karlsruhe · 28.09.26",
+            "VT2609-B03 Karlsruhe · AVG Karlsruhe · 28.09.26",
+            "VT2609-B04 Saarbrücken · Saarbahn GmbH · 28.09.26",
+            "VT2609-B04 Saarbrücken · Saarbahn GmbH · 28.09.26",
+            "VT2609-B04 Saarbrücken · Saarbahn GmbH · 28.09.26",
+            "VT2609-B05 Darmstadt · HEAG mobilo · 28.09.26",
+            "VT2609-B06 Nürnberg · DB InfraGO · RB Süd · 28.09.26",
+            "VT2609-B07 Kaiserslautern · DB InfraGO · RB Südwest · 28.09.26",
+            "VT2609-B07 Kaiserslautern · DB InfraGO · RB Südwest · 28.09.26"
+          ],
+          "motBaustelle": true,
+          "motZeitraum": true,
+          "corpsDebut": "🚨 53 Schicht(en) OHNE Leistungsnachweis — solange nicht bearbeitet, warnt es auch beim Mitarbeiter (Sakra/BÜP).\n→ Ohne LN (Zeitraum)\n🚨 36 Schicht(en) ohne LN in ANDEREN Wochen — sie warnen weiter beim Mitarbeiter, auch wenn diese Woche vollständig ist.\n21.09-27.09.26\n🎯\nWOMIT ANFANGEN\nNicht alles gleich dringend: was am meisten Geld blockiert, am längsten liegt oder schon abgelehnt wurde, steht oben. Die Reihenfolge nennt ihre Gründe.\nGEARBEITET, ABER VON KEINEM LN GEDECKT\nEine Schätzung aus den geleisteten Stunden — nie ein gesicherter Erlös. Sie sagt, wo nachzuhaken sich lohnt.\n🚧 VT2609-B01 Frankfurt\n0 H\nVT2609-B01 Frankfurt: 7 erfolgreiche Schicht(en), 0 h ohne LN\n🚧 VT2609-B02 Mannheim\n0 H\nVT2609-B02 Mannheim: 9 erfolgreiche Schicht(en), 0 h ohne LN\n🚧 VT2609-B03 Karlsruhe\n0 H\nVT2609-B03 Karlsruhe: 8 erfolgreiche Schicht(en), 0 h ohne LN\n🚧 VT2609-B04 Saarbrücken\n0 H\nVT2609-B04 Sa"
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 5.2,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "maOhneAkte": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Tag 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-10-01T14:15:40.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false,
+    "ladewache": null
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

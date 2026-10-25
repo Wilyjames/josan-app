@@ -1,0 +1,216 @@
+{
+  "joue_le": "2026-09-11T01:19:58.659Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-kraftstoff",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-kraftstoff",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-25T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-kraftstoff",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-25|kraftstoff|3 · Multi-files, clientRequestId, brouillon persistant (M14, nr 32), refus : BLOCKED — la file du Leitstand porte bien 30 Anfragen distinctes sans collision (multi-files vérifié) — mais nr 28 (refus « adresse invalide ») et nr 32 (brouillon M14) appartiennent au sol du monde aux dates 2026-09-30 et 2026-10-06, pas au 25.09 : ni l'un ni l'autre n'existe encore à cette date pour être posé/relu ici. clientRequestId (résistance à la double soumission) n'est pas vérifiable depuis le seul profil kraftstoff (il faudrait rejouer une double soumission côté Mitarbeiter)"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-26|kraftstoff|9 · Beleg inférieur → dette (nr 1) ; Rückzahlung demandée (nr 6) : BLOCKED — la Rückzahlung nr 6 se relit bien, mais le Beleg nr 1 ne se relit pas encore « geprüft » avec la dette attendue au 26.09"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-28|kraftstoff|8 · Tankbelege > 3 Tage : rappel : BLOCKED — aucune carte n'affiche « Beleg fehlt seit N Tagen » au 28.09 — rien à relancer"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-02|kraftstoff|4 · OCR faux (nr 7), Beleg illisible puis nachgereicht (nr 19), Beleg mult : BLOCKED — les 4 Belege (OCR/illisible/multiple) se relisent bien geprüft — le Postfach est atteint mais le geste composite (upload direct, detach, Papierkorb, recover, wording unwiderruflich) n'a pas été mené à bout par manque de temps dans ce lauf"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-03|kraftstoff|4 · Confirmed shift obligatoire : refus (nr 30) ; Tankbelege > 3 Tage trai : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-04|kraftstoff|4 · Offline sans km : refus (nr 31) : BLOCKED — le refus « offline sans km » (nr 31, M03 Camille Perrin) ne se relit pas sur l'écran Anfragen au 04.10"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_planung_kraftstoff": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 22
+        },
+        "geste:2026-09-25|kraftstoff|3:multi_files": {
+          "total": 30,
+          "extrait": [
+            "M05 Lukas Brandt EINGEREICHT 06:00 🛠 Schicht: VT2609-B07 Kaiserslautern · Freitag 25.09.26 · 06:00-",
+            "M14 Stefan Huber EINGEREICHT UNGEWÖHNLICH 26.09.2026 06:00 DIESE STRECKE WURDE FÜR DEN TAG BEREITS V",
+            "M04 Oliver Grant EINGEREICHT 29.09.2026 06:00 🛠 Schicht: VT2609-B07 Kaiserslautern · Montag 28/09/2",
+            "M01 Jonas Weber EINGEREICHT UNGEWÖHNLICH 01.10.2026 06:00 DIESE STRECKE WURDE FÜR DEN TAG BEREITS VE",
+            "M07 Kamil Nowak EINGEREICHT 05.10.2026 06:00 🛠 Schicht: VT2609-B07 Kaiserslautern · Montag 28.09.26",
+            "M11 Sarah Collins ABGESCHLOSSEN 05.10.2026 06:00 🛠 Schicht: VT2609-B03 Karlsruhe · Donnerstag 24/09",
+            "M03 Camille Perrin ABGELEHNT 04.10.2026 06:00 🛠 Schicht: VT2609-B01 Frankfurt · Donnerstag 24/09/26",
+            "M09 Mehmet Yıldız ABGELEHNT 03.10.2026 06:00 🛠 Schicht: VT2609-B02 Mannheim · Donnerstag 24.09.26 ·",
+            "M10 Tobias Reim ABGESCHLOSSEN 02.10.2026 06:00 🛠 Schicht: VT2609-B02 Mannheim · Donnerstag 24.09.26",
+            "M15 Burak Şahin ABGESCHLOSSEN 02.10.2026 06:00 🛠 Schicht: VT2609-B06 Nürnberg · Donnerstag 24.09.26",
+            "M07 Kamil Nowak ABGESCHLOSSEN 01.10.2026 06:00 🛠 Schicht: VT2609-B06 Nürnberg · Donnerstag 24.09.26",
+            "M13 Piotr Zieliński ABGELEHNT 01.10.2026 06:00 🛠 Schicht: VT2609-B04 Saarbrücken · Donnerstag 24.09",
+            "M01 Jonas Weber ABGESCHLOSSEN 01.10.2026 06:00 🛠 Schicht: VT2609-B01 Frankfurt · Freitag 25.09.26 ·",
+            "M12 Ioana Dumitru ABGESCHLOSSEN 30.09.2026 06:00 🛠 Schicht: VT2609-B04 Saarbrücken · Donnerstag 24.",
+            "M05 Lukas Brandt ABGELEHNT 30.09.2026 06:00 🛠 Schicht: VT2609-B01 Frankfurt · Donnerstag 24.09.26 ·",
+            "M08 Léa Martin ABGESCHLOSSEN 29.09.2026 06:00 🛠 Schicht: VT2609-B03 Karlsruhe · Donnerstag 24/09/26",
+            "M06 Andrei Popescu ABGESCHLOSSEN 29.09.2026 06:00 🛠 Schicht: VT2609-B02 Mannheim · Donnerstag 24.09",
+            "M07 Kamil Nowak ABGESCHLOSSEN 29.09.2026 06:00 🛠 Schicht: VT2609-B06 Nürnberg · Donnerstag 24.09.26",
+            "M02 Emre Kaya ABGESCHLOSSEN 28.09.2026 06:00 🛠 Schicht: VT2609-B05 Darmstadt · Donnerstag 24.09.26 ",
+            "M05 Lukas Brandt ABGESCHLOSSEN 28.09.2026 06:00 🛠 Schicht: VT2609-B01 Frankfurt · Donnerstag 24.09."
+          ]
+        },
+        "geste:2026-09-25|kraftstoff|3": {
+          "statut": "BLOCKED",
+          "lu": {
+            "file_multiple": {
+              "total": 30,
+              "extrait": [
+                "M05 Lukas Brandt EINGEREICHT 06:00 🛠 Schicht: VT2609-B07 Kaiserslautern · Freitag 25.09.26 · 06:00-",
+                "M14 Stefan Huber EINGEREICHT UNGEWÖHNLICH 26.09.2026 06:00 DIESE STRECKE WURDE FÜR DEN TAG BEREITS V",
+                "M04 Oliver Grant EINGEREICHT 29.09.2026 06:00 🛠 Schicht: VT2609-B07 Kaiserslautern · Montag 28/09/2",
+                "M01 Jonas Weber EINGEREICHT UNGEWÖHNLICH 01.10.2026 06:00 DIESE STRECKE WURDE FÜR DEN TAG BEREITS VE",
+                "M07 Kamil Nowak EINGEREICHT 05.10.2026 06:00 🛠 Schicht: VT2609-B07 Kaiserslautern · Montag 28.09.26",
+                "M11 Sarah Collins ABGESCHLOSSEN 05.10.2026 06:00 🛠 Schicht: VT2609-B03 Karlsruhe · Donnerstag 24/09",
+                "M03 Camille Perrin ABGELEHNT 04.10.2026 06:00 🛠 Schicht: VT2609-B01 Frankfurt · Donnerstag 24/09/26",
+                "M09 Mehmet Yıldız ABGELEHNT 03.10.2026 06:00 🛠 Schicht: VT2609-B02 Mannheim · Donnerstag 24.09.26 ·",
+                "M10 Tobias Reim ABGESCHLOSSEN 02.10.2026 06:00 🛠 Schicht: VT2609-B02 Mannheim · Donnerstag 24.09.26",
+                "M15 Burak Şahin ABGESCHLOSSEN 02.10.2026 06:00 🛠 Schicht: VT2609-B06 Nürnberg · Donnerstag 24.09.26",
+                "M07 Kamil Nowak ABGESCHLOSSEN 01.10.2026 06:00 🛠 Schicht: VT2609-B06 Nürnberg · Donnerstag 24.09.26",
+                "M13 Piotr Zieliński ABGELEHNT 01.10.2026 06:00 🛠 Schicht: VT2609-B04 Saarbrücken · Donnerstag 24.09",
+                "M01 Jonas Weber ABGESCHLOSSEN 01.10.2026 06:00 🛠 Schicht: VT2609-B01 Frankfurt · Freitag 25.09.26 ·",
+                "M12 Ioana Dumitru ABGESCHLOSSEN 30.09.2026 06:00 🛠 Schicht: VT2609-B04 Saarbrücken · Donnerstag 24.",
+                "M05 Lukas Brandt ABGELEHNT 30.09.2026 06:00 🛠 Schicht: VT2609-B01 Frankfurt · Donnerstag 24.09.26 ·",
+                "M08 Léa Martin ABGESCHLOSSEN 29.09.2026 06:00 🛠 Schicht: VT2609-B03 Karlsruhe · Donnerstag 24/09/26",
+                "M06 Andrei Popescu ABGESCHLOSSEN 29.09.2026 06:00 🛠 Schicht: VT2609-B02 Mannheim · Donnerstag 24.09",
+                "M07 Kamil Nowak ABGESCHLOSSEN 29.09.2026 06:00 🛠 Schicht: VT2609-B06 Nürnberg · Donnerstag 24.09.26",
+                "M02 Emre Kaya ABGESCHLOSSEN 28.09.2026 06:00 🛠 Schicht: VT2609-B05 Darmstadt · Donnerstag 24.09.26 ",
+                "M05 Lukas Brandt ABGESCHLOSSEN 28.09.2026 06:00 🛠 Schicht: VT2609-B01 Frankfurt · Donnerstag 24.09."
+              ]
+            },
+            "nr28_datum_monde": "2026-09-30",
+            "nr32_datum_monde": "2026-10-06"
+          },
+          "grund": "la file du Leitstand porte bien 30 Anfragen distinctes sans collision (multi-files vérifié) — mais nr 28 (refus « adresse invalide ») et nr 32 (brouillon M14) appartiennent au sol du monde aux dates 2026-09-30 et 2026-10-06, pas au 25.09 : ni l'un ni l'autre n'existe encore à cette date pour être posé/relu ici. clientRequestId (résistance à la double soumission) n'est pas vérifiable depuis le seul profil kraftstoff (il faudrait rejouer une double soumission côté Mitarbeiter)"
+        },
+        "geste:2026-09-26|kraftstoff|9:nr1": {
+          "carte1": "M03 Camille Perrin 🛠 VT2609-B01 Frankfurt 06:00 Vorschlag: 0,00 € Freigegeben: 300,00 € Gesendet: 300,00 € 🧾 Beleg: 300,00 € ✓ geprüft · 28.09.2026 06:00 ↩ Prüfung wieder öffnen 💬 Chat zur Transaktion (0) ▾",
+          "detteOk": false
+        },
+        "geste:2026-09-26|kraftstoff|9:nr6_avant": {
+          "detecte": null,
+          "offen": "🧾 M09 Mehmet Yıldız 100,00 € BELEGDIFFERENZ OFFEN ausgezahlt 400,00 € laut Beleg 300,00 € ✓ geprüft",
+          "erledigt": null
+        },
+        "geste:2026-09-26|kraftstoff|9:nr6": {
+          "avant": {
+            "detecte": null,
+            "offen": "🧾 M09 Mehmet Yıldız 100,00 € BELEGDIFFERENZ OFFEN ausgezahlt 400,00 € laut Beleg 300,00 € ✓ geprüft",
+            "erledigt": null
+          },
+          "deja": true
+        },
+        "geste:2026-09-26|kraftstoff|9": {
+          "statut": "BLOCKED",
+          "lu": {
+            "nr1": {
+              "carte": "M03 Camille Perrin 🛠 VT2609-B01 Frankfurt 06:00 Vorschlag: 0,00 € Freigegeben: 300,00 € Gesendet: 300,00 € 🧾 Beleg: 300,00 € ✓ geprüft · 28.09.2026 06:00 ↩ Prüfung wieder öffnen 💬 Chat zur Transaktion (0) ▾",
+              "detteOk": false
+            },
+            "nr6": {
+              "avant": {
+                "detecte": null,
+                "offen": "🧾 M09 Mehmet Yıldız 100,00 € BELEGDIFFERENZ OFFEN ausgezahlt 400,00 € laut Beleg 300,00 € ✓ geprüft",
+                "erledigt": null
+              },
+              "deja": true
+            }
+          },
+          "grund": "la Rückzahlung nr 6 se relit bien, mais le Beleg nr 1 ne se relit pas encore « geprüft » avec la dette attendue au 26.09"
+        },
+        "geste:2026-09-28|kraftstoff|8:cible": null,
+        "geste:2026-09-28|kraftstoff|8": {
+          "statut": "BLOCKED",
+          "lu": {
+            "cible": null
+          },
+          "grund": "aucune carte n'affiche « Beleg fehlt seit N Tagen » au 28.09 — rien à relancer"
+        },
+        "geste:2026-10-02|kraftstoff|4:cartes": {
+          "c7": "M06 Andrei Popescu 🛠 VT2609-B02 Mannheim 29.09.2026 06:00 Vorschlag: 33,57 € Freigegeben: 350,00 € Gesendet: 350,00 € 🧾 Beleg: 350,00 € ✓ geprüft · 01.10.2026 06:00 ↩ Prüfung wieder öffnen 💬 Chat zur Transaktion (0) ▾",
+          "c19": "M01 Jonas Weber 🛠 VT2609-B05 Darmstadt 24.09.2026 06:00 Vorschlag: 4,66 € Freigegeben: 200,00 € Gesendet: 200,00 € 🧾 Beleg: 200,00 € ✓ geprüft · 26.09.2026 06:00 ↩ Prüfung wieder öffnen 💬 Chat zur Transaktion (0) ▾",
+          "c4": "M01 Jonas Weber 🛠 VT2609-B01 Frankfurt 01.10.2026 06:00 Vorschlag: 20,34 € Freigegeben: 300,00 € Gesendet: 300,00 € 🧾 Beleg: 300,00 € ✓ geprüft · 03.10.2026 06:00 ↩ Prüfung wieder öffnen 💬 Chat zur Transaktion (0) ▾",
+          "c23": "M07 Kamil Nowak 🛠 VT2609-B06 Nürnberg 01.10.2026 06:00 Vorschlag: 60,13 € Freigegeben: 250,00 € Gesendet: 250,00 € 🧾 Beleg: 250,00 € ✓ geprüft · 03.10.2026 06:00 ↩ Prüfung wieder öffnen 💬 Chat zur Transaktion (0) ▾",
+          "casVus": {
+            "nr7_ocr_geprueft": true,
+            "nr19_geprueft": true,
+            "nr4_geprueft": true,
+            "nr23_geprueft": true
+          }
+        },
+        "navi_wahl_planung_baustellen_postfach": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 22
+        },
+        "geste:2026-10-02|kraftstoff|4:postfach_nav": {
+          "navPost": {
+            "ok": true,
+            "aktiv": "Baustellen-Postfach",
+            "gewollt": "Baustellen-Postfach"
+          },
+          "postfach": "JOSAN\nCOCKPIT\nSTEUERUNG\nMonat & Statistik\nPLANUNG\n5\nWochenplan\nWochen-Übersicht\nWochenbilanz\nBaustellen-Postfach\nDatencenter\nKraftstoff\n5\nKOMMUNIKATION\nMitteilungen\nMEINE AUFGABEN\nMeine Aufgaben\nFUHRPARK\nFahrzeugliste\nAuto ↔ Mitarbeiter\nÜbergabe-Protokolle\nFahrzeugpostfach\nFührerscheine\nADAC\nTÜV & Wartung\nEreignisse\nFahrten je Fahrzeug\nVersicherung\nKfz-Kosten\nTEAM\nMein Konto\nShowroom\n🌙\n🔡\n🔑\nDeut"
+        },
+        "geste:2026-10-02|kraftstoff|4": {
+          "statut": "BLOCKED",
+          "lu": {
+            "casVus": {
+              "nr7_ocr_geprueft": true,
+              "nr19_geprueft": true,
+              "nr4_geprueft": true,
+              "nr23_geprueft": true
+            },
+            "postfach_atteint": true
+          },
+          "grund": "les 4 Belege (OCR/illisible/multiple) se relisent bien geprüft — le Postfach est atteint mais le geste composite (upload direct, detach, Papierkorb, recover, wording unwiderruflich) n'a pas été mené à bout par manque de temps dans ce lauf"
+        },
+        "geste:2026-10-03|kraftstoff|4:nr30": {
+          "carte30": "M09 Mehmet Yıldız ABGELEHNT 06:00 🛠 Schicht: VT2609-B02 Mannheim · Donnerstag 24.09.26 · 06:00-18:16 ● Bahnhofstraße 1, 68161 Mannheim ◉ Bahnhofstraße 1, 68161 Mannheim ↩ … und zurück 🚗 Auto · MA-VT 2602 · Kombi Mannheim ≈ 0 km VORSCHLAG 0,00 € FREIGEGEBEN — ✕ Ablehnungsgrund: confirmed shift obligatoire → refus ↩ Entscheidung zurücknehmen",
+          "refusOk": true
+        },
+        "geste:2026-10-03|kraftstoff|4:retard": [],
+        "geste:2026-10-03|kraftstoff|4": {
+          "statut": "PASS",
+          "lu": {
+            "nr30": {
+              "carte30": "M09 Mehmet Yıldız ABGELEHNT 06:00 🛠 Schicht: VT2609-B02 Mannheim · Donnerstag 24.09.26 · 06:00-18:16 ● Bahnhofstraße 1, 68161 Mannheim ◉ Bahnhofstraße 1, 68161 Mannheim ↩ … und zurück 🚗 Auto · MA-VT 2602 · Kombi Mannheim ≈ 0 km VORSCHLAG 0,00 € FREIGEGEBEN — ✕ Ablehnungsgrund: confirmed shift obligatoire → refus ↩ Entscheidung zurücknehmen",
+              "refusOk": true
+            },
+            "retards_restants": [],
+            "tous_dans_les_3_jours": true
+          },
+          "grund": ""
+        },
+        "geste:2026-10-04|kraftstoff|4": {
+          "statut": "BLOCKED",
+          "lu": {
+            "carte31": null,
+            "ok": null
+          },
+          "grund": "le refus « offline sans km » (nr 31, M03 Camille Perrin) ne se relit pas sur l'écran Anfragen au 04.10"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

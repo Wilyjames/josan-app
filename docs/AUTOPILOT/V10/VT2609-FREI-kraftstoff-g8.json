@@ -1,0 +1,64 @@
+{
+  "joue_le": "2026-09-11T01:30:01.013Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-kraftstoff",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-kraftstoff",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-02T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-kraftstoff",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-02|kraftstoff|4 · OCR faux (nr 7), Beleg illisible puis nachgereicht (nr 19), Beleg mult : BLOCKED — 4/4 Belege OCR/illisible/multiple relus geprüft ; Papierkorb absent de l'écran — Tankbeleg direct Postfach / detach Zuordnung / wording « unwiderruflich » non rejoués (écran Baustellen-Postfach non exploré dans ce lauf)"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_planung_kraftstoff": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 22
+        },
+        "geste:2026-10-02|kraftstoff|4:cartes": {
+          "c7": "M06 Andrei Popescu 🛠 VT2609-B02 Mannheim 29.09.2026 06:00 Vorschlag: 33,57 € Freigegeben: 350,00 € Gesendet: 350,00 € 🧾 Beleg: 350,00 € ✓ geprüft · 01.10.2026 06:00 ↩ Prüfung wieder öffnen 💬 Chat zur Transaktion (0) ▾",
+          "c19": "M01 Jonas Weber 🛠 VT2609-B05 Darmstadt 24.09.2026 06:00 Vorschlag: 4,66 € Freigegeben: 200,00 € Gesendet: 200,00 € 🧾 Beleg: 200,00 € ✓ geprüft · 26.09.2026 06:00 ↩ Prüfung wieder öffnen 💬 Chat zur Transaktion (0) ▾",
+          "c4": "M01 Jonas Weber 🛠 VT2609-B01 Frankfurt 01.10.2026 06:00 Vorschlag: 20,34 € Freigegeben: 300,00 € Gesendet: 300,00 € 🧾 Beleg: 300,00 € ✓ geprüft · 03.10.2026 06:00 ↩ Prüfung wieder öffnen 💬 Chat zur Transaktion (0) ▾",
+          "c23": "M07 Kamil Nowak 🛠 VT2609-B06 Nürnberg 01.10.2026 06:00 Vorschlag: 60,13 € Freigegeben: 250,00 € Gesendet: 250,00 € 🧾 Beleg: 250,00 € ✓ geprüft · 03.10.2026 06:00 ↩ Prüfung wieder öffnen 💬 Chat zur Transaktion (0) ▾",
+          "casVus": {
+            "nr7_ocr_geprueft": true,
+            "nr19_geprueft": true,
+            "nr4_geprueft": true,
+            "nr23_geprueft": true
+          }
+        },
+        "geste:2026-10-02|kraftstoff|4:papierkorb_avant": {
+          "present": false
+        },
+        "geste:2026-10-02|kraftstoff|4:recover": null,
+        "geste:2026-10-02|kraftstoff|4": {
+          "statut": "BLOCKED",
+          "lu": {
+            "casVus": {
+              "nr7_ocr_geprueft": true,
+              "nr19_geprueft": true,
+              "nr4_geprueft": true,
+              "nr23_geprueft": true
+            },
+            "papierkorb": {
+              "present": false
+            },
+            "recover": null
+          },
+          "grund": "4/4 Belege OCR/illisible/multiple relus geprüft ; Papierkorb absent de l'écran — Tankbeleg direct Postfach / detach Zuordnung / wording « unwiderruflich » non rejoués (écran Baustellen-Postfach non exploré dans ce lauf)"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

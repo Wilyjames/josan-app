@@ -1,0 +1,89 @@
+{
+ "arbre": "40737d8e7",
+ "tete_de_v2_socle_au_moment_de_la_mesure": "cf8ed842e (train 21 ; registre IDENTIQUE, src/ +1 fichier de test)",
+ "gestes_joues": 0,
+ "sol": {
+  "serveur": "vite-dev",
+  "ok": true,
+  "marqueurs_vus": "4/7",
+  "selbsttest": 0,
+  "garde": 0,
+  "reference": "4fb68befc"
+ },
+ "note": "AUCUNE CHAINE N EST JOUEE : on arrive sur l hote declare, on compte, on repart.",
+ "schirme": [
+  {
+   "id": "bericht-leser",
+   "hote": "berichte",
+   "porte_a_l_arrivee": 0,
+   "preuve_a_l_arrivee": {
+    "bericht-leser": 0,
+    "bericht-leser-kopf": 0
+   },
+   "verdict": "ABSENTE_A_L_ARRIVEE",
+   "ancres": 150,
+   "voiles": 0,
+   "gestes_joues": 0,
+   "source": "scratchpad/arrivees-5.log — passe des arrivees nues, arbre 40737d8e7"
+  },
+  {
+   "id": "pflichten-deckung",
+   "hote": "dokumente",
+   "porte_a_l_arrivee": 0,
+   "preuve_a_l_arrivee": {
+    "pflichten.deckung": 0
+   },
+   "verdict": "ABSENTE_A_L_ARRIVEE",
+   "ancres": 164,
+   "voiles": 0,
+   "gestes_joues": 0,
+   "source": "scratchpad/arrivees-5.log — passe des arrivees nues, arbre 40737d8e7"
+  },
+  {
+   "id": "lnw-vorbereitung",
+   "hote": "ln",
+   "porte_a_l_arrivee": 0,
+   "preuve_a_l_arrivee": {
+    "lnw.schirm": 0,
+    "lnw.wahl": 0
+   },
+   "verdict": "ABSENTE_A_L_ARRIVEE",
+   "ancres": 184,
+   "voiles": 0,
+   "gestes_joues": 0,
+   "source": "scratchpad/arrivees-5.log — passe des arrivees nues, arbre 40737d8e7"
+  },
+  {
+   "id": "erfahrung-karte",
+   "hote": "ln",
+   "porte_a_l_arrivee": 0,
+   "preuve_a_l_arrivee": {
+    "erfahrung.karte": 0,
+    "erfahrung.ungelesen": 0,
+    "erfahrung.statistik": 0,
+    "erfahrung.statistik-aussage": 0,
+    "erfahrung.statistik-keine-aussage": 0,
+    "erfahrung.statistik-definition": 0
+   },
+   "verdict": "ABSENTE_A_L_ARRIVEE",
+   "ancres": 184,
+   "voiles": 0,
+   "gestes_joues": 0,
+   "source": "scratchpad/arrivees-5.log — passe des arrivees nues, arbre 40737d8e7"
+  },
+  {
+   "id": "ma-dokument",
+   "hote": "ma",
+   "mid": "dorian-hellmann",
+   "porte_a_l_arrivee": 0,
+   "preuve_a_l_arrivee": {
+    "ma-dokument": 0
+   },
+   "verdict": "ABSENTE_A_L_ARRIVEE",
+   "ancres": 117,
+   "voiles": 0,
+   "gestes_joues": 0,
+   "source": "scratchpad/portail-ma.json — mesure separee, apres que mid=p-vt2609-m01 (un KONTO, pas un id de Mitarbeiter) a rendu l ecran de refus « Kein Mitarbeiter-Datensatz »"
+  }
+ ]
+}

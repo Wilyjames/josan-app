@@ -1,0 +1,130 @@
+{
+ "tor": "notificationsRepository.erinnern",
+ "herkunft": "src/diagnose/gate-sweep.json#notificationsRepository.erinnern (src/modules/notifications/repository.js:1375)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "who": 5,
+  "id": 5,
+  "stunden": 5,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "einsatzleiter: Glocke (en-tête)",
+  "master: verlauf",
+  "einsatzleiter: glocke",
+  "mitarbeiter: Glocke (en-tête)",
+  "gf: Glocke (en-tête)"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|einsatzleiter|passage|notificationsRepository.erinnern#kontrolle",
+  "akteur": {
+   "profil": "einsatzleiter",
+   "konto": "p-rolle-einsatzleiter"
+  },
+  "eingabe": {
+   "who": {
+    "art": "dispo",
+    "drole": "einsatzleiter"
+   },
+   "id": "chat:b_23-11-29-11-26_b7:c-lauf4-k4-m07-01:dispo:einsatzleiter",
+   "stunden": 3,
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:notifstatus"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marek Wolf : la Frist (deadline) d'une cloche de state:notifv2 repoussée de quelques heures et la cloche remise non lue pour son destinataire (g: null) ; l'accusé b reste ; ligne notification_erinnerung (notificationsRepository.erinnern), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|einsatzleiter|passage|notificationsRepository.erinnern#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "who",
+    "id",
+    "stunden",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "schale-glocke-panel"
+   ]
+  },
+  {
+   "id": "2026-11-26|mitarbeiter|falscher-akteur|notificationsRepository.erinnern#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "who",
+    "id",
+    "stunden",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "schale-glocke-panel"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|veraltet|notificationsRepository.erinnern#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "who",
+    "id",
+    "stunden",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "schale-glocke-panel"
+   ]
+  },
+  {
+   "id": "2026-11-30|einsatzleiter|recht-entzogen|notificationsRepository.erinnern#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "who",
+    "id",
+    "stunden",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "schale-glocke-panel"
+   ]
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|ohne-m2|notificationsRepository.erinnern#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "who",
+    "id",
+    "stunden",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "schale-glocke-panel"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

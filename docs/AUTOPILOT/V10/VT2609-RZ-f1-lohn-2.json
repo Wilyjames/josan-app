@@ -1,0 +1,217 @@
+{
+  "joue_le": "2026-09-11T15:45:27.265Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-lohn-f1",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-lohn",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-02T18:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-lohn-f1",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-02|lohn|1 · Klaerungen corrigees dans les modules source, Lohn recalcule ; double  : FAIL — cycle incomplet : freigegeben=true · double refusée=true · retour=true · re-Freigabe=true · DATEV=false"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-07|lohn|5 · Lohn octobre (partiel), 30 Nachweise, DATEV ; Nachweis-Fuellgrad >= 85 : BLOCKED — l'écran du Lohn d'octobre ne rend pas : la retenue Kraftstoff de 110,00 € ; les Vorschüsse de 1 300,00 € ; l'onglet DATEV — montants lus sur l'écran : . 51684,38 · 7274,24 · . 787,20 · 14 2173,28 ·  976,80 ·  3937,28 · 300,00 ·  3637,28 · . 374,40 · 40 2718,00 ·  930,60 ·  4023,00 ·  4023,00 · . 729,60"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_verwaltung_lohn_automatisch_": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 20
+        },
+        "geste:2026-10-02|lohn|1": {
+          "statut": "FAIL",
+          "lu": {
+            "monat": {
+              "trouve": true,
+              "mois": "September 2026",
+              "zeilen": 15,
+              "visites": [
+                "Oktober 2026",
+                "September 2026"
+              ],
+              "bloque": false,
+              "budget_depasse": false,
+              "fehler": null,
+              "dauer_ms": 740
+            },
+            "cible": {
+              "idx": 1,
+              "texte": "M02 Emre Kaya🤒 1 KRANKABW. BEZ. 374,40 € 5 47:31 2280,80 € 270,60 € 2925,80 € – 2925,80 € 💶 Lohn freigeben ▾",
+              "zeilen": 15,
+              "schon_frei": 1
+            },
+            "clic1": {
+              "ok": true
+            },
+            "frage1": {
+              "texte": "🗑 Lohn für M02 Emre Kaya freigeben? × September 2026 · 2925,80 € Nach der Freigabe sind Stunden und Sätze dieses Monats für diesen Mitarbeiter gesperrt. Die Freigabe ist der Schritt, mit dem das Geld in die Lohnbuchhaltung geht. Abbrechen Lohn freigeben",
+              "hatEingabe": false,
+              "knoepfe": [
+                "Abbrechen",
+                "Lohn freigeben"
+              ]
+            },
+            "ok1": true,
+            "sekunden_freigabe": 12.2,
+            "toast_freigabe": [
+              "Lohn freigegeben"
+            ],
+            "zeile_nach_freigabe": {
+              "texte": "M02 Emre Kaya🤒 1 KRANKABW. BEZ. 374,40 € 5 47:31 2280,80 € 270,60 € 2925,80 € – 2925,80 € 🔒 FREIGEGEBEN↩ Freigabe zurücknehmen ▾",
+              "knoepfe": [
+                "↩ Freigabe zurücknehmen"
+              ],
+              "freigegeben": true
+            },
+            "doppelt": {
+              "ok": false,
+              "grund": "bouton « Lohn freigeben » absent de la ligne",
+              "knoepfe": [
+                "↩ Freigabe zurücknehmen"
+              ]
+            },
+            "doppelt_unmoeglich": true,
+            "clic_zurueck": {
+              "ok": true
+            },
+            "frage_zurueck": {
+              "texte": "🗑 Lohn-Freigabe zurücknehmen × M02 Emre Kaya Die Stunden und Sätze dieses Monats werden wieder änderbar. Der Vorgang steht mit deinem Namen und diesem Grund im Verlauf, und der Mitarbeiter wird benachrichtigt. Grund (Pflicht) Abbrechen Zurücknehmen",
+              "hatEingabe": true,
+              "knoepfe": [
+                "Abbrechen",
+                "Zurücknehmen"
+              ]
+            },
+            "motiv": {
+              "ok": true
+            },
+            "sekunden_zurueck": 10.1,
+            "toast_zurueck": [
+              "Lohn-Freigabe zurückgenommen"
+            ],
+            "zeile_nach_zurueck": {
+              "texte": "M02 Emre Kaya🤒 1 KRANKABW. BEZ. 374,40 € 5 47:31 2280,80 € 270,60 € 2925,80 € – 2925,80 € 💶 Lohn freigeben ▾",
+              "knoepfe": [
+                "💶 Lohn freigeben"
+              ],
+              "freigegeben": false
+            },
+            "clic2": {
+              "ok": true
+            },
+            "frage2": {
+              "texte": "🗑 Lohn für M02 Emre Kaya freigeben? × September 2026 · 2925,80 € Nach der Freigabe sind Stunden und Sätze dieses Monats für diesen Mitarbeiter gesperrt. Die Freigabe ist der Schritt, mit dem das Geld in die Lohnbuchhaltung geht. Abbrechen Lohn freigeben",
+              "hatEingabe": false,
+              "knoepfe": [
+                "Abbrechen",
+                "Lohn freigeben"
+              ]
+            },
+            "ok2": true,
+            "sekunden_refreigabe": 4,
+            "zeile_nach_refreigabe": {
+              "texte": "M02 Emre Kaya🤒 1 KRANKABW. BEZ. 374,40 € 5 47:31 2280,80 € 270,60 € 2925,80 € – 2925,80 € 🔒 FREIGEGEBEN↩ Freigabe zurücknehmen ▾",
+              "knoepfe": [
+                "↩ Freigabe zurücknehmen"
+              ],
+              "freigegeben": true
+            },
+            "toast_refreigabe": [
+              "Lohn freigegeben"
+            ],
+            "datev": "Lohn-Monat Mitarbeiter-Verlauf Nachweis Büro Abzüge Klärung Konditionen 🔎 PRÜFASSISTENT · 2026-09 ⚠ 10 schwere Punkte offen Nur die Auffälligkeiten — was stimmt, steht hier nicht. Nichts wird automatisch geändert: jede Zeile nennt den Mitarbeiter und was zu prüfen ist. 48470,94 € Brutto gesamt 818.99 h Stunden 0 Null-Euro-Schicht −100,00 € Kraftstoff-Abzüge offen 48370,94 € voraussichtliche Auszahlung 👤 M04 Oliver Grant 1 Punkt(e) Wie kommt der Betrag zustande? prüfen 1 Schicht(en) mit Stunden, aber ohne Durchführungs-Nachweis › 👤 M07 Kamil Nowak 1 Punkt(e) Wie kommt der Betrag zustande? prüfen 2 Schicht(en) mit Stunden, aber ohne Durchführungs-Nachweis › 👤 M08 Léa Martin 1 Punkt(e) Wie kommt der Betrag zustande? prüfen 1 Schicht(en) mit Stunden, aber ohne Durchführungs-Nachweis › 👤 M09 Mehmet Yıldız 2 Punkt(e) Wie kommt der Betrag zustande? prüfen 1 Schicht(en) mit Stunden, aber ohne Durchführungs-Nachweis › ansehen Kraftstoff-Abzug 100,00 € steht aus › 👤 M10 Tobias Reim 1 Punkt(e) Wie kommt der Betrag zustande? prüfen 2 Schicht(en) mit Stunden, aber ohne Durchführungs-Nachweis › 👤 M11 Sarah Collins 1 Punkt(e) Wie kommt der Betrag zustande? prüfen 1 Schicht(en) mit Stunden,",
+            "datev_erreicht": false
+          },
+          "grund": "cycle incomplet : freigegeben=true · double refusée=true · retour=true · re-Freigabe=true · DATEV=false"
+        },
+        "geste:2026-10-07|lohn|5": {
+          "statut": "BLOCKED",
+          "lu": {
+            "monat": {
+              "trouve": true,
+              "mois": "Oktober 2026",
+              "zeilen": 15,
+              "visites": [
+                "Oktober 2026"
+              ],
+              "bloque": false,
+              "budget_depasse": false,
+              "fehler": null,
+              "dauer_ms": 8
+            },
+            "monat_zeilen": 15,
+            "abzug_zeilen": [],
+            "summe_abzuege": [
+              ". 51684,38",
+              "7274,24",
+              ". 787,20",
+              "14 2173,28",
+              " 976,80",
+              " 3937,28",
+              "300,00",
+              " 3637,28",
+              ". 374,40",
+              "40 2718,00",
+              " 930,60",
+              " 4023,00",
+              " 4023,00",
+              ". 729,60",
+              "31 2027,58",
+              " 976,50",
+              " 3733,68",
+              " 3733,68",
+              ". 1238,40",
+              "10 1447,60",
+              " 848,10",
+              " 3534,10",
+              "200,00",
+              " 3334,10",
+              ". 748,80",
+              "10 1845,60",
+              " 947,10",
+              " 3541,50",
+              " 3541,50",
+              ". 355,20",
+              "00 0,00",
+              " 355,20",
+              " 355,20",
+              ". 825,60",
+              "00 2278,20",
+              " 1039,50",
+              " 4143,30",
+              "250,00",
+              " 3893,30",
+              ". 729,60"
+            ],
+            "a110": false,
+            "a1300": false,
+            "korpus_anfang": "Lohn-Monat Mitarbeiter-Verlauf Nachweis Büro Abzüge Klärung Konditionen 🔎 PRÜFASSISTENT · 2026-10 ⚠ 12 schwere Punkte offen Nur die Auffälligkeiten — was stimmt, steht hier nicht. Nichts wird automatisch geändert: jede Zeile nennt den Mitarbeiter und was zu prüfen ist. 51684,38 € Brutto gesamt 592.98 h Stunden 0 Null-Euro-Schicht +7274,24 € gegenüber Vormonat (16.38 %) 👤 M02 Emre Kaya 1 Punkt(e) Wie kommt der Betrag zustande? prüfen 1 Schicht(en) mit Stunden, aber ohne Durchführungs-Nachweis › 👤 M03 Camille Perrin 1 Punkt(e) Wie kommt der Betrag zustande? prüfen 2 Schicht(en) mit Stunden, aber ohne Durchführungs-Nachweis › 👤 M04 Oliver Grant 1 Punkt(e) Wie kommt der Betrag zustande? prüfen 2 Schicht(en) mit Stunden, aber ohne Durchführungs-Nachweis › 👤 M05 Lukas Brandt 1 Punkt(e) Wie kommt der Betrag zustande? prüfen 3 Schicht(en) mit Stunden, aber ohne Durchführungs-Nachweis › 👤 M",
+            "nachweis_anfang": "Lohn-Monat Mitarbeiter-Verlauf Nachweis Büro Abzüge Klärung Konditionen 📄 STUNDENZETTEL – ZUSAMMENSTELLUNG Das offizielle Vorlage-Nachweis, von der App gefüllt — je Mitarbeiter, je Monat, mit SEINEN Werten. Storniert, gelöscht oder nicht bestätigt: erscheint hier nie. — Mitarbeiter wählen — M01 Jonas Weber M02 Emre Kaya M03 Camille Perrin M04 Oliver Grant M05 Lukas Brandt M06 Andrei Popescu M07 Kamil Nowak M08 Léa Martin M09 Mehmet Yıldız M10 Tobias Reim M11 Sarah Collins M12 Ioana Dumitru M13 Piotr Zieliński M14 Stefan Huber M15 Burak Şahin Oktober 2026 September 2026 AZK Vormonat (h) Bitte einen Mitarbeiter wählen.",
+            "fuellgrade": [],
+            "fuellgrad_min": null,
+            "nachweis_zeilen": 0,
+            "datev_anfang": "Lohn-Monat Mitarbeiter-Verlauf Nachweis Büro Abzüge Klärung Konditionen 📄 STUNDENZETTEL – ZUSAMMENSTELLUNG Das offizielle Vorlage-Nachweis, von der App gefüllt — je Mitarbeiter, je Monat, mit SEINEN Werten. Storniert, gelöscht oder nicht bestätigt: erscheint hier nie. — Mitarbeiter wählen — M01 Jonas Weber M02 Emre Kaya M03 Camille Perrin M04 Oliver Grant M05 Lukas Brandt M06 Andrei Popescu M07 Kamil Nowak M08 Léa Martin M09 Mehmet Yıldız M10 Tobias Reim M11 Sarah Collins M12 Ioana Dumitru M13 ",
+            "datev_erreicht": false
+          },
+          "grund": "l'écran du Lohn d'octobre ne rend pas : la retenue Kraftstoff de 110,00 € ; les Vorschüsse de 1 300,00 € ; l'onglet DATEV — montants lus sur l'écran : . 51684,38 · 7274,24 · . 787,20 · 14 2173,28 ·  976,80 ·  3937,28 · 300,00 ·  3637,28 · . 374,40 · 40 2718,00 ·  930,60 ·  4023,00 ·  4023,00 · . 729,60"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

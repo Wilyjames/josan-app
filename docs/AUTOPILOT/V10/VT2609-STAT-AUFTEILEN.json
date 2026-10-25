@@ -1,0 +1,65 @@
+{
+  "joue_le": "2026-09-11T01:54:20.452Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-stat-aufteilen",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-statistiker",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-01T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-stat-aufteilen",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "écran « Kostenmodell » atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-01|statistiker|11 · Umlage du Statistiker saisie en aufteilen a quatre decimales : PASS"
+        }
+      ],
+      "mesures": {
+        "a9_diag_profil_bascule_absente": true,
+        "navi_wahl_statistik_kostenmodell": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 16
+        },
+        "stat_aufteilen_depart": 12,
+        "stat_aufteilen_remplir_2026-10-01|statistiker|11": {
+          "okKat": true,
+          "okBez": true,
+          "okBet": true,
+          "okVer": true,
+          "lignes": [
+            {
+              "ok": true
+            },
+            {
+              "ok": true
+            }
+          ]
+        },
+        "geste:2026-10-01|statistiker|11": {
+          "statut": "PASS",
+          "lu": {
+            "nb": 13,
+            "carte": "💶 VT2609 test aufteilen quatre decimales 1000,00 € Material 📅 01.10.26 ✂ VT2609-B01 Frankfurt 62.5001% · VT2609-B02 Mannheim 37.4999% ✏ Bearbeiten Löschen",
+            "cartes_nb": 55
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

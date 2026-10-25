@@ -1,0 +1,142 @@
+{
+  "joue_le": "2026-09-13T16:14:06.112Z",
+  "rapport": "VT2609-RZ-fuhrpark-rz-fp-ereignis.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-fuhrpark --filtre rz-fp-ereignis",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-fp-ereignis",
+      "origine": "VT2609 · famille fp-ereignis (Drehbuch, profil fuhrpark) — écran Ereignisse (FuhrparkBereich.jsx#EreignisseTab)",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "écran « Ereignisse » atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-29|fuhrpark|0 · Ereignis panne · N-VT 2606 Sprinter Nürnberg · Panne auf der Fahrt zur : PASS"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "AmdIjOH3",
+          "seite": "AmdIjOH3",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "warteschlange": {
+          "geleert": true,
+          "avant": "Wieder online 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. 1 wartet auf dein OK (die Sitzung war abgelaufen, als du sie eingegeben",
+          "apres": "Wieder online 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet."
+        },
+        "navi_wahl_fuhrpark_ereignisse": {
+          "wo": "gruppe",
+          "imGruppe": 11,
+          "imMenu": 23
+        },
+        "fp_ereignis_depart": 1,
+        "fp_ereignis_remplir_2026-09-29|fuhrpark|0": {
+          "ok": true,
+          "detail": {
+            "okFz": true,
+            "okTyp": true,
+            "okKosten": true,
+            "okText": true,
+            "selects_nb": 2,
+            "a_textarea": true,
+            "a_kostenInput": true
+          }
+        },
+        "geste:2026-09-29|fuhrpark|0": {
+          "statut": "PASS",
+          "lu": {
+            "nb": 2,
+            "carte": "🛠 Panne · N-VT 2606 · Sprinter Nürnberg 📅 29.09.26 2200,00 € ✎ 🗑 Panne auf der Fahrt zur Baustelle B06 — Getriebe",
+            "cartes_nb": 2
+          },
+          "grund": ""
+        },
+        "schreibungen_vor_schliessen": {
+          "sekunden": 4.3,
+          "noch_in_flug": 0
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-fuhrpark",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 2.1,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-13T17:14:08.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-fuhrpark\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

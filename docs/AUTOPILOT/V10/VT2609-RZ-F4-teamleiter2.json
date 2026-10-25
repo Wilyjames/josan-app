@@ -1,0 +1,200 @@
+{
+  "joue_le": "2026-09-11T16:27:45.607Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-teamleiter",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-teamleiter",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-24T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-teamleiter",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session teamleiter connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|teamleiter|0 · Les Ziele deviennent des Aufgaben : 14/14 comptes reçoivent une Aufgab : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-27|teamleiter|0 · Wochenbericht KW 39 ; Ziele ajustés ; Aufgabe blockiert → Eskalation : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-29|teamleiter|0 · Aufgabe blockiert ; Organisation zurücknehmen ; Prüfung aufheben : FAIL — Aufgabe bloquée ou cycle Prüfung/aufheben non relus"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-04|teamleiter|0 · Wochenbericht KW 40 : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-06|teamleiter|0 · Frist dépassée sur une Aufgabe ; Prüfung : Geprüft / Unzureichend → co : BLOCKED — « supprimés » n'a aucune porte côté Teamleiter (BerichteBlock : le 🗑 reste réservé à la Geschäftsführung et à l'Administrator, vérifié à l'écran — aucun bouton Löschen sur les rapports) ; le reste (Frist dépassée, cycle Prüfung complet, archivage/restauration) a été posé et relu — et une partie de ce reste a elle-même échoué, voir « lu »"
+        }
+      ],
+      "mesures": {
+        "navi_gruppe_fehlt_koordination": [],
+        "navi_wahl_koordination_alle_aufgaben": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 32
+        },
+        "geste:2026-09-24|teamleiter|0": {
+          "statut": "PASS",
+          "lu": {
+            "aufgaben_zugewiesen": [
+              {
+                "role": "einsatzleiter",
+                "ok": true,
+                "sauve": true,
+                "relu": true,
+                "refermee": true
+              },
+              {
+                "role": "verwaltung",
+                "ok": true,
+                "sauve": true,
+                "relu": true,
+                "refermee": true
+              },
+              {
+                "role": "material",
+                "ok": true,
+                "sauve": true,
+                "relu": true,
+                "refermee": true
+              }
+            ],
+            "nb_ok": 3,
+            "nb_nomme_sur_14": 14,
+            "remarque": "System-Aufgabe (quelle auto_vorschlag) et Selbst-Aufgabe (quelle selbst) ne se posent pas par le Teamleiter — elles naissent d'un déclencheur du système ou de l'Abteilung elle-même ; « Organisation vorgeschlagen → akzeptiert » suppose qu'une Abteilung ait déjà répondu à une assignation, ce qu'aucune n'a encore fait ce premier jour de campagne."
+          },
+          "grund": ""
+        },
+        "navi_wahl_meine_aufgaben_meine_aufgaben": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 32
+        },
+        "navi_wahl_koordination_ziele": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 32
+        },
+        "navi_wahl_koordination_koordination": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 32
+        },
+        "geste:2026-09-27|teamleiter|0": {
+          "statut": "PASS",
+          "lu": {
+            "bericht": {
+              "ok": true,
+              "envoye": true,
+              "relu": true,
+              "titel": "Wochenbericht KW 39 — Koordination (sonde VT2609)",
+              "titel_pose": true,
+              "zeitraum_avant_envoi": "📤 BERICHT AN DIE LEITUNG 📤 Bericht 🗓 WOCHENBERICHT KW 39 · 21.09–27.09.2026 ZEITRAUM * ☀ Tagesbericht 🗓 Wochenbericht WOCHE * Mo., 21.09.2026 📅 TITEL * TEXT Wochenbericht: Das Datum wird auf den Montag der gewählten Woche gesetzt. · KW 39 · 21.09–27.09.2026 📎 Datei anhängen Senden Abbrechen",
+              "toast": null,
+              "texte_apres_envoi": "🗒️ MEINE AUFGABEN — Teamleiter 📅 Kalender ≣ Liste ＋ Aufgabe 🗒️ Meine Aufgaben ☀ Mein Arbeitstag ⏳ Fristen OFFEN 0 ÜBERFÄLLIG 0 KRITISCH 0 ERLEDIGT 0 ‹ September 2026 › MO DI MI DO FR SA SO 31 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 1 2 3 4 5 6 7 8 9 10 11 "
+            },
+            "ziel_ajuste": {
+              "ok": true,
+              "cible": "Sonde VT2609 — Ziel de la semaine KW39 (à ajuster)"
+            },
+            "aufgabe_bloquee_eskalation": {
+              "ok": false,
+              "pose": true,
+              "bloque": true,
+              "eskalation_lue": true,
+              "extrait": "Eskalation offen. ZIELE HEUTE 0/2 ZIELE WOCHE 0/0 AUFGABEN OFFEN 7 ÜBERFÄLLIG 1 Nicht alle Anfragen beantwortet: 4 Kraftstoff · 35 LN offen 🚨 ESKALATIONEN & RADAR (4) 📄 LN fehlt (7) Öffnen VT2609-B0"
+            }
+          },
+          "grund": ""
+        },
+        "navi_wahl_koordination_berwachung": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 32
+        },
+        "geste:2026-09-29|teamleiter|0": {
+          "statut": "FAIL",
+          "lu": {
+            "aufgabe_bloquee": {
+              "ok": true,
+              "ouvert": true,
+              "role_choisi": true,
+              "titel_pose": true,
+              "zuweisen_clique": true,
+              "pose_relue": true,
+              "formulaire_referme": false,
+              "blockiert_clique": true
+            },
+            "cycle_pruefung_aufheben": {
+              "ok": false,
+              "pose_relue": true,
+              "geprueftOk": false,
+              "ouvreAufheben": false,
+              "motifInfo": {
+                "trouve": false,
+                "nbCartes": 2
+              },
+              "boutonInfo": {
+                "trouve": false
+              },
+              "aufheben": false,
+              "toastApresAufheben": null,
+              "nonGeprueft": null,
+              "carte_texte_apres_reload": null
+            },
+            "organisation_zuruecknehmen": {
+              "ok": false,
+              "a_des_taches_acceptees": false,
+              "motif": "aucune Organisation « akzeptiert » trouvée à reprendre — aucune Abteilung n'a encore proposé de délai à ce stade de la campagne"
+            }
+          },
+          "grund": "Aufgabe bloquée ou cycle Prüfung/aufheben non relus"
+        },
+        "geste:2026-10-04|teamleiter|0": {
+          "statut": "PASS",
+          "lu": {
+            "ok": true,
+            "envoye": true,
+            "relu": true,
+            "titel": "Wochenbericht KW 40 — Koordination (sonde VT2609)",
+            "titel_pose": true,
+            "zeitraum_avant_envoi": "📤 BERICHT AN DIE LEITUNG 📤 Bericht 🗓 WOCHENBERICHT KW 40 · 28.09–04.10.2026 ZEITRAUM * ☀ Tagesbericht 🗓 Wochenbericht WOCHE * Mo., 28.09.2026 📅 TITEL * TEXT Wochenbericht: Das Datum wird auf den Montag der gewählten Woche gesetzt. · KW 40 · 28.09–04.10.2026 📎 Datei anhängen Senden Abbrechen",
+            "toast": null,
+            "texte_apres_envoi": "🗒️ MEINE AUFGABEN — Teamleiter 📅 Kalender ≣ Liste ＋ Aufgabe 🗒️ Meine Aufgaben ☀ Mein Arbeitstag ⏳ Fristen OFFEN 0 ÜBERFÄLLIG 0 KRITISCH 0 ERLEDIGT 0 ‹ Oktober 2026 › MO DI MI DO FR SA SO 28 29 30 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 1 2 3 4 5 6 7 8 \ud83e"
+          },
+          "grund": ""
+        },
+        "geste:2026-10-06|teamleiter|0": {
+          "statut": "BLOCKED",
+          "lu": {
+            "cycle_pruefung": {
+              "ok": false,
+              "frist_lue": true,
+              "unzureichend_pose": false,
+              "unzureichend_lu": false,
+              "geprueft_final_lu": true
+            },
+            "berichte": {
+              "ok": true,
+              "archive_pose": true,
+              "restaure_tente": false,
+              "bouton_supprimer_offert": false,
+              "titre": "Wochenbericht KW 40 — Koordination (sonde VT2609)"
+            }
+          },
+          "grund": "« supprimés » n'a aucune porte côté Teamleiter (BerichteBlock : le 🗑 reste réservé à la Geschäftsführung et à l'Administrator, vérifié à l'écran — aucun bouton Löschen sur les rapports) ; le reste (Frist dépassée, cycle Prüfung complet, archivage/restauration) a été posé et relu — et une partie de ce reste a elle-même échoué, voir « lu »"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

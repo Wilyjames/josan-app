@@ -1,0 +1,29 @@
+{
+  "nr": "K026",
+  "titre": "Décision 11 — LA PORTE (tuevTor dans kraftstoffRepository.einreichen)",
+  "quelle": "KORREKTUREN-REGISTER.json — K026 (territoire kraftstoff & fuhrpark)",
+  "verdikt": "ROUGE",
+  "motif": "Décision 11 de Wilfrid (« REFUSER la demande à la porte, avec motif »). Le MESSAGE que produit `tuevTor` (« P-FZ-HAN-JS-207 · TÜV abgelaufen seit 31.08.2026 — Kraftstoff-Anfrage nicht möglich ») est vérifié mot pour mot à l'écran (voir K027/K030 — même fonction partagée `tuevAnfrageSperre`/`tuevAnfrageSperrText`, aucune divergence possible entre les deux surfaces puisque c'est le MÊME appel). Le CHEMIN RÉSEAU lui-même (kraftstoff/repository.js:492-497, `await torPruefen(anfrage); await tuevTor(anfrage);`, DANS `einreichen`) est lu verbatim en source, à la bonne place (après l'idempotence). Mais sous un clic normal du Stepper, `senden()` (KraftstoffAnfrage.jsx:284-289) teste `tuevSperrZeile` CÔTÉ ÉCRAN et retourne AVANT d'appeler `kraftstoffRepository.einreichen` — la porte réseau n'est donc, par construction, JAMAIS atteinte par un geste de souris/clavier normal (elle protège un appel direct ou un rejeu d'outbox). Aucun geste construit ce passage n'a réussi à faire exécuter CE chemin précis (voir aussi K029, même cause) : la cellule reste donc non lue à la lettre de ce que la ligne promet (« kraftstoffRepository.einreichen refuse »), malgré un message identique confirmé ailleurs.",
+  "akte": [
+    {
+      "akt": "Lecture du message de refus au Stepper (même geste que K030) + lecture directe du source du chemin réseau",
+      "bildschirm": "Stepper Kraftstoff, étape 4 (brouillon repris avec P-FZ-HAN-JS-207) ; source kraftstoff/repository.js:407-432, 492-497",
+      "knopf": "n/a (lecture) — bouton « Anfrage senden » jamais atteint par la porte réseau sous clic normal",
+      "gelesen": "Message lu à l'écran : « P-FZ-HAN-JS-207 · ⛔ TÜV 8 l/100 km · TÜV abgelaufen seit 31.08.2026 — Kraftstoff-Anfrage nicht möglich » (identique à ce que tuevTor lèverait). Source : `await torPruefen(anfrage); await tuevTor(anfrage);` bien présent, après l'idempotence, dans `einreichen`.",
+      "verdikt": "ROUGE (lecture stricte) — le message est confirmé, le code est lu en source à la bonne place, mais le CHEMIN RÉSEAU précis que la ligne nomme (`kraftstoffRepository.einreichen refuse`) n'a été exécuté par AUCUN geste d'écran ce passage : le garde-fou côté Stepper intercepte systématiquement avant lui sous un clic normal."
+    }
+  ],
+  "rot": [
+    {
+      "was": "kraftstoffRepository.einreichen refuse RÉELLEMENT (exécution du chemin réseau tuevTor), pas seulement le garde-fou d'écran qui porte le même message",
+      "wo": "Stepper Kraftstoff > bouton « Anfrage senden », chemin réseau (repository.js:492-497)",
+      "erwartet": "Un rejet réseau observable distinctement du blocage côté écran (p.ex. un appel qui contournerait le Stepper, ou un rejeu d'outbox après expiration du TÜV)",
+      "gelesen": "Sous clic normal, `senden()` retourne avant `einreichen` dès que `tuevSperrZeile` est vrai (KraftstoffAnfrage.jsx:284-289) — aucun geste de souris/clavier construit ce passage n'a atteint le chemin réseau ; message partagé confirmé identique par ailleurs (voir K027/K030)",
+      "ecran_manquant": false
+    }
+  ],
+  "sonde": "scripts/v10/schirm/proben/k025-040-konf2-voie2.schirm.mjs",
+  "joue_par": "voie2 (Sonnet, mesureur), 06.09.2026 ~02h45-05h00, port 4195, dist/ servi TEL QUEL (index-CN_pofE6.js, commit d1e284dd, build ~01h50) — AUCUNE recompilation",
+  "gesaet": [],
+  "notes": "Même cause racine que K029 (le chemin réseau `tuevTor` n'est atteint que par un appel qui contourne le garde-fou d'écran — appel direct ou rejeu d'outbox — jamais par un clic normal). Le mécanisme est correct en source ; seule son exécution réseau précise reste hors d'atteinte d'un geste d'écran normal dans le budget de ce passage."
+}

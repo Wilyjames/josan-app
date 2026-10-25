@@ -1,0 +1,81 @@
+{
+  "nr": "S12",
+  "titre": "Die Klaerung, die die Freigabe anhaelt",
+  "rolle": "CORRECTEUR",
+  "datum": "2026-09-05",
+  "verdikt_du_mesureur": "ROUGE",
+  "diagnostic": "Les deux rouges du mesureur portent ecran_manquant:false. Le premier (« bouton de soumission du formulaire Fall anlegen non localise ») est un FAUX ROUGE d'instrument : le bouton existe (KlaerungTab.jsx, rangee .fakt de la grille .fgrid de la carte « ⚖ Fall anlegen », onClick -> anlegen({name:fName, schicht:fSchicht, grund:fGrund})). L'ancienne sonde l'excluait EXPLICITEMENT de son repli (!/Fall anlegen$/.test(t)) puis cliquait « le dernier bouton restant » — la cloche. Le libelle « Fall anlegen » sert trois fois sur cet ecran (titre de carte, bouton de chaque candidat du plan, bouton de soumission) : une visee par libelle ne peut pas trancher ; la visee correcte est « main .uk-karte .fgrid .fakt button ». Le second rouge (« cellules non lues ») a ete remesure aux portes reelles par le correcteur — et il a livre un DEFAUT REEL que personne n'avait encore lu : la cellule Notifications du tableau attend TROIS cloches, dont une chez la chefin quand le mois se libere, et la cellule Verlauf attend une QUATRIEME ligne (« abschluss.bereit »). Mesure : fragen sonne chez l'einsatzleiter, antworten sonne chez le lohn, et freigeben — le geste qui fait tomber offeneFaelleImMonat a zero et le point « Lohn-Klaerungen erledigt » de offen:1 a offen:0 — ne sonnait NULLE PART et n'ecrivait AUCUNE trace du fait. Signature d'echec nommee par le cahier : « aucune cloche chez la chefin ». Repare.",
+  "repariert": [
+    {
+      "was": "LA CLOCHE MANQUANTE + LA 4e LIGNE DE VERLAUF — liberer (ou ecarter) le DERNIER cas de Klaerung d'un mois previent la chefin et laisse une trace avant/apres. Nouvelle porte interne monatFreigeraeumt() : elle n'agit que si le cas porte un mois ET que offeneFaelleImMonat tombe a zero ; elle ecrit logEreignis(domaene lohn, aktion abschluss_klaerungen_erledigt, ref=<monat>, vorher « offen: 1 », nachher « offen: 0 ») et sonne an:'dispo:chefin' avec un id deterministe par mois (lohnklaerung-monat-frei:<monat>). Elle N'ANNONCE PAS « le mois est pret » : ce module ne connait qu'un point sur les sept de abschlussPruefung — l'ecran de cloture dit le reste.",
+      "wo": "src/modules/lohn/klaerung.js (helper monatFreigeraeumt + appels dans freigeben et fallVerwerfen)",
+      "beweis": "npx vitest run src/modules/lohn/__tests__/agenten-szenario-S12-klaerung-haelt-freigabe.test.js --no-file-parallelism -> 19 tests passed. Banc ⑥ : apres le circuit complet, les destinataires sont ['dispo:einsatzleiter','dispo:lohn','dispo:chefin'] et aucune cloche au tronc commun 'dispo'. Banc ⑦ : deux cas ouverts + un seul libere -> ZERO cloche chez la chefin (il reste 1 cas ouvert) ; ecarter le dernier cas sonne comme le liberer ; un cas sans mois ne libere aucun mois. Banc ⑧ : le Verlauf du domaine lohn porte lohnklaerung_angelegt, lohnklaerung_beantwortet, lohnklaerung_freigegeben ET abschluss_klaerungen_erledigt (ref=2026-09, vorher 'offen: 1', nachher 'offen: 0')."
+    },
+    {
+      "was": "Banc de scenario S12 (19 mesures) : le circuit a cinq statuts mot a mot, le refus « Erst klaeren, dann freigeben », le point de cloture offen:1 -> offen:0 et bereit false -> true, l'argent immobile (Ausfall bezahlt = Grundlohn NU 148,50 EUR, aucun Zuschlag un mardi de NUIT, montant identique avant et apres la reponse), le distinguo LN Ausfall/Storniert, les trois cloches, les quatre lignes de Verlauf, et l'epinglage du faux rouge par le texte de KlaerungTab.jsx.",
+      "wo": "src/modules/lohn/__tests__/agenten-szenario-S12-klaerung-haelt-freigabe.test.js (neuf)",
+      "beweis": "19/19 verts. Chiffres lus : lohnEinsatz(P-KETTE-S12-ALI 16,50 EUR/h, 22.09.2026 18:00-03:00, 540 min, statut « Ausfallschicht bezahlt ») = 148,50 EUR brutto, somme des Zuschlaege = 0,00 EUR, et 148,50 EUR encore apres anlegen->fragen->antworten->geklaert->freigeben. abschlussPruefung(monat 2026-09, offeneKlaerungen 1) : punkt klaerung label « Lohn-Klaerungen erledigt » offen 1, bereit=false ; avec 0 : offen 0, bereit=true. Point LN : 1 Ausfall bezahlt + 1 Storniert, lnState vide -> ohneLn = 1 (le Storniert reste hors du compte)."
+    },
+    {
+      "was": "Sonde refaite pour le mesureur — visee du bouton de soumission par la STRUCTURE (main .uk-karte .fgrid .fakt button), jamais par le libelle ; le formulaire est toujours rendu (aucun clic « d'ouverture ») ; troupe P-KETTE choisie dans le select par expression reguliere, motif prefixe P-KETTE-S12 ; le circuit se joue carte par carte. En-tete : elle NOMME l'erreur d'instrument du 05.09 pour qu'elle ne se refasse pas.",
+      "wo": "scripts/v10/schirm/proben/s12-klaerung-haelt-freigabe.schirm.mjs (neuf, remplace s11-s12-finir.schirm.mjs pour S12)",
+      "beweis": "npx eslint -> 0 probleme. Bancs de garde des sondes verts : v10.keine-sonde-friert-ein-datum-ein.test.js + porte-lintet-keine-einwegsonden.test.js -> 4/4. NON JOUEE par le correcteur (aucune fenetre Chrome ouverte) : c'est l'instrument rendu au mesureur, aucun verdict d'ecran n'est tire d'elle."
+    },
+    {
+      "was": "Banc voisin adapte sans etre desarme : klaerung.test.js lisait le Verlauf par v.slice(0,5) et se decalait d'un cran a cause de la 4e ligne neuve. Il lit desormais le circuit par son prefixe (aktion commencant par lohnklaerung_) — l'assertion d'origine est intacte, mot pour mot — et VERIFIE EN PLUS que v[0] est abschluss_klaerungen_erledigt.",
+      "wo": "src/modules/lohn/__tests__/klaerung.test.js (lignes 58-72)",
+      "beweis": "npx vitest run src/modules/lohn/__tests__ src/modules/abschluss/__tests__ src/modules/notifications/__tests__ --no-file-parallelism -> 156 fichiers, 1713 tests passed, 0 rouge."
+    }
+  ],
+  "kein_defekt": [
+    {
+      "was": "Le bouton de soumission du formulaire « Fall anlegen » (rouge n°1 du mesureur)",
+      "gemessen": "FAUX ROUGE D'INSTRUMENT. KlaerungTab.jsx rend toujours la carte, sa grille .fgrid (select Mitarbeiter, input Schicht, textarea Grund) et sa rangee .fakt avec UN bouton qui appelle anlegen({name, schicht, grund}). Le depot refuse un cas sans Mitarbeiter (« Mitarbeiter ist Pflicht ») et sans Grund (« Der Grund ist Pflicht ») — bancs ② verts. Aucune retouche de l'app : trois libelles identiques sur un ecran genent une sonde, pas un homme."
+    },
+    {
+      "was": "« Le cas se ferme seul a l'echeance » (signature d'echec, bord 4)",
+      "gemessen": "AUCUN chemin ne ferme un cas tout seul : les cinq transitions sont toutes declenchees par un geste (anlegen/fragen/antworten/geklaert/freigeben), aucune horloge n'entre dans klaerung.js. La signature ne se declenche pas. Ce qui MANQUE est l'inverse (voir offen n°3) : rien ne peut marquer un cas « ueberfaellig », faute de champ Frist."
+    },
+    {
+      "was": "« Le montant d'Ali change apres la reponse » (signature d'echec)",
+      "gemessen": "IMPOSSIBLE PAR CONSTRUCTION, et desormais epingle : un cas de Klaerung ne porte ni betrag, ni summe, ni stunden, ni minuten, ni brutto (banc ④), et aucune porte de la paie ne lit state:lohnklaerung. Mesure : 148,50 EUR avant, 148,50 EUR apres."
+    },
+    {
+      "was": "« Un Zuschlag sur un Ausfall paye » (signature d'echec)",
+      "gemessen": "Le mardi 22.09 en 18:00-03:00 (donc de nuit) rend 0,00 EUR de majorations : statusWirkung('Ausfallschicht bezahlt').zuschl = false et AUSFALL_BEZAHLT_ZUSCHLAEGE vaut false par defaut (§2.7 — bezahlte Abwesenheit = nackter Grundlohn). Banc ④."
+    }
+  ],
+  "offen": [
+    {
+      "frage": "DATEV/CSV : le mot « vorlaeufig », et a quel moment il tombe",
+      "gemessen": "Le tableau S12 attend « mention vorlaeufig avant 08:36, absente apres ». AUCUNE porte d'export ne porte ce mot aujourd'hui (grep : « vorlaeufig » n'existe que dans statistik/WirtschaftCockpit). Ce qui EXISTE (n°231) est le vermerk : csvMonat/csvDatev ajoutent en queue MonatStatus;MonatAbschlussBrutto;MonatAbweichung;MonatAbschlussAuszahlung;MonatAbweichungAuszahlung. Pour un mois JAMAIS ferme (le cas de S12 le 02.10) abschlussVermerk rend null et les cinq colonnes sortent « ;;;; » — le fichier ne dit donc rien du tout de son caractere provisoire. DEUX decisions pour Wilfrid, aucune tranchee ici : (a) le mot — remplir MonatStatus par « vorlaeufig » quand la maison n'a aucun enregistrement pour ce mois contredit la doctrine ecrite du n°231 (« on ne pretend rien d'un mois dont on n'a pas l'enregistrement ; un champ vide est honnete ») : faut-il un 3e etat de MonatStatus, ou une ligne d'entete separee ? (b) le declencheur — le cahier fait tomber la mention a 08:36, quand le mois devient BEREIT ; la maison, elle, ne connait que offen/geschlossen, et un mois bereit n'est pas ferme (S13 le ferme le 05.10 a 09:00). Marquer « definitif » un mois seulement pret ouvrirait la porte que le n°231 avait fermee (aout 2026 clos a 709,29 EUR laissait partir 759,91 EUR)."
+    },
+    {
+      "frage": "Un NUMERO de cas lisible (K-2026-09-014) et les noms de statuts du cahier",
+      "gemessen": "Le tableau attend « K-2026-09-014 · offen -> beantwortet -> fuer Lohn freigegeben ». L'app ne porte AUCUN numero lisible : l'id d'un cas est un crypto.randomUUID (klaerung.js, rid()), et il n'apparait nulle part a l'ecran ni dans la cloche. Ajouter un numero suivi par mois est un changement de forme des donnees (nouveau champ + compteur + reprises), pas une reparation — a trancher. Les deux premiers statuts du cahier (« offen », « beantwortet ») ne sont pas ceux de la maison : le Wortlaut du Bloc 13 en nomme CINQ (Klaerung erforderlich / Frage gesendet / Antwort erhalten / geklaert / fuer Lohn freigegeben) et LOHN_KLAERUNG_STATUS les fige. Le correcteur a suivi le Wortlaut, pas le cahier."
+    },
+    {
+      "frage": "Le delai d'un cas (« delai 05.10 ») et l'etat « ueberfaellig » (bord 4)",
+      "gemessen": "Un cas n'a AUCUN champ de delai : anlegen({name, monat, schicht, grund}) et rien d'autre. Le bord 4 du cahier (« on avance l'horloge au 06.10, le cas doit passer ueberfaellig sans se fermer tout seul ») est donc INJOUABLE : la moitie rassurante tient (rien ne se ferme seul, aucune horloge dans le module), la moitie utile manque. Construire demande : un champ frist pose a l'ouverture (DatumFeld), une derivation ueberfaellig = frist < heute && statut hors FREI, une pastille dans KlaerungTab et — le vrai choix — une cloche de relance a l'einsatzleiter, ou non. Non fait : c'est une regle de conduite (au bout de combien de temps relance-t-on l'Einsatzleitung ?) que le correcteur ne tranche pas."
+    },
+    {
+      "frage": "Statistik : la colonne « Verursacher » de la Rentabilitaet",
+      "gemessen": "Le tableau attend `Rentabilitaet > BS-KETTE-NORD`, colonne Verursacher = « Kunde KD-NORD » apres la reponse, « unbekannt » avant. Mesure : « Verursacher » n'existe que dans le module Notation (la note d'un homme baisse quand il est cause d'un incident) — la Rentabilitaet n'a aucune colonne de ce nom et aucune notion d'imputation. Et c'est une regle d'ARGENT : faire porter les 148,50 EUR du 22.09 au client suppose (a) que la reponse en TEXTE libre de l'Einsatzleitung devienne une DONNEE structuree (client / maison / inconnu), (b) que la Klaerung ecrive dans la Statistik — alors que la doctrine du n°236, ecrite dans klaerung.js, dit exactement l'inverse : « Elle NE retire aucun euro : un cas porte un Mitarbeiter et un mois, pas un montant. Deduire serait inventer une regle. » Le correcteur ne tranche pas. Chiffre en jeu pour la decision : 148,50 EUR de salaire sur BS-KETTE-NORD le 22.09 (S12), que S32 chiffre a 166,50 EUR de deficit avec le lit."
+    }
+  ],
+  "fichiers": [
+    "src/modules/lohn/klaerung.js",
+    "src/modules/lohn/__tests__/agenten-szenario-S12-klaerung-haelt-freigabe.test.js",
+    "src/modules/lohn/__tests__/klaerung.test.js",
+    "scripts/v10/schirm/proben/s12-klaerung-haelt-freigabe.schirm.mjs"
+  ],
+  "tests_verts": true,
+  "tests": "npx vitest run src/modules/lohn/__tests__ src/modules/abschluss/__tests__ src/modules/notifications/__tests__ --no-file-parallelism -> 156 fichiers / 1713 tests verts. + src/__tests__/agenten-bau7-app-monatsschloss-und-rueckwege.test.js, werksreset.rien-ne-casse.test.js, n158-kein-akt-ohne-spur.test.js -> 81 verts (n158 vert dans ce lot). + v10.keine-sonde-friert-ein-datum-ein.test.js, porte-lintet-keine-einwegsonden.test.js -> 4 verts. npx eslint sur les quatre fichiers -> 0 probleme.",
+  "i18n_manquant": [
+    { "de": "Alle Lohn-Klärungen erledigt", "fr": "Toutes les clarifications de paie sont réglées", "en": "All payroll clarifications settled", "tr": "Tüm bordro açıklamaları tamamlandı", "pl": "Wszystkie wyjaśnienia płacowe załatwione", "ro": "Toate clarificările de salariu sunt rezolvate" },
+    { "de": "Kein Fall hält den Monatsabschluss mehr auf.", "fr": "Plus aucun cas ne retient la clôture du mois.", "en": "No case is holding up the month-end closing any more.", "tr": "Ay sonu kapanışını bekleten vaka kalmadı.", "pl": "Żadna sprawa nie wstrzymuje już zamknięcia miesiąca.", "ro": "Niciun caz nu mai reține închiderea lunii." },
+    { "de": "Zuletzt", "fr": "En dernier", "en": "Last", "tr": "Son olarak", "pl": "Ostatnio", "ro": "Ultimul" }
+  ],
+  "css_manquant": [],
+  "notes": "Aucun ecran, aucun bouton, aucune porte ne manquait pour le rouge n°1 : c'est la sonde qui excluait sa propre cible. La regle de visee est ecrite en tete de la sonde neuve pour toute la famille : sur une grille de formulaire de la maison, le bouton de soumission se prend par « .fgrid .fakt button », jamais par son libelle. Le defaut reel trouve en remesurant les cellules non lues (la cloche de la chefin et la 4e ligne de Verlauf quand le mois se libere) touche aussi S13 et S15, qui attendent le meme mois pret. La cloche n'annonce PAS « bereit » : klaerung.js ne connait qu'un point sur sept — le mot bereit reste a abschlussPruefung, qui seul les lit tous. src/legacy/App.jsx n'a pas ete touche. Aucun geste git."
+}

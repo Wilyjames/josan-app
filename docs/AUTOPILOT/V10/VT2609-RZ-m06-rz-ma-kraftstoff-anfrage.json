@@ -1,0 +1,141 @@
+{
+  "joue_le": "2026-09-12T17:36:50.137Z",
+  "rapport": "VT2609-RZ-m06-rz-ma-kraftstoff-anfrage.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m06 --filtre rz-ma-kraftstoff-anfrage",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-ma-kraftstoff-anfrage",
+      "origine": "VT2609 · famille ks-anfrage (Drehbuch, profil mNN) — KraftstoffAnfrage.jsx, stepper 5 étapes",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter connectée à l'écran"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-29|einsatzleiter|8 · Kraftstoff-Anfrage nr 7 pour M06, VT2609-B02 Mannheim, 350 € · OCR err : PASS"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "CWr087Vg",
+          "seite": "CWr087Vg",
+          "nachgeladen": 0
+        },
+        "geste:2026-09-29|einsatzleiter|8:etape1_liste": {
+          "kfs_schicht_da": true
+        },
+        "geste:2026-09-29|einsatzleiter|8:schicht_etat": {
+          "trouve": true,
+          "duJour": true,
+          "bestaetigt": true,
+          "texte": "29.09.26 MARȚI VT2609-B02 Mannheim 06:00-18:00 · 375 HIB"
+        },
+        "geste:2026-09-29|einsatzleiter|8:adresses": {
+          "avant": [
+            "Neckarauer Str. 3, 68161 Mannheim",
+            "Willy-Brandt-Platz 17, 68161 Mannheim"
+          ],
+          "start_pose": "Bahnhofstraße 1, 68161 Mannheim",
+          "ziel_pose": "Bahnhofstraße 1, 68161 Mannheim"
+        },
+        "geste:2026-09-29|einsatzleiter|8:fahrzeug_etat": {
+          "sperre": null,
+          "choisi": "AB-VT 2608 · Pritsche Aschaffenburg 8 l/100 km ✓"
+        },
+        "geste:2026-09-29|einsatzleiter|8:fahrzeug_repli": "AB-VT 2608 · Pritsche Aschaffenburg 8 l/100 km",
+        "geste:2026-09-29|einsatzleiter|8:recap": "M06 Andrei Popescu Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 17 MA Planifică Ore Chat 1 Materiale 1 Cereri Profil ‹ Înapoi la cereri ⛽ Cererile mele + Cerere nouă ✓ TURĂ ✓ ÎNCEPEȚI ✓ OCOLIȘURI ✓ VEHICUL 5 TRIMITE Verifică tot & trimite 🛠 TURĂ VT2609-B02 Mannheim · Marți 29.09.26 · 06:00-18:00 ● Bahnhofstraße 1, 68161 Mannheim ◉ Bahnhofstraße 1, 68161 Mannheim ↩ … și înapoi 🚗 VEHICUL Mașină · AB-VT 2608 · 8 l/100 km 📏 KM ≈ 0 km SUMĂ ESTIMATĂ 0,00 € 💡 Propunere — va fi verificată de dispecerat 📎 Atașează document (opțional) ⛽ Trimite cererea ‹ Înapoi ⚠ STAGING ",
+        "geste:2026-09-29|einsatzleiter|8:meine_anfragen_da": {
+          "carte_du_chantier": true
+        },
+        "geste:2026-09-29|einsatzleiter|8:meine_anfragen": {
+          "trouve": true,
+          "texte": "🛠 VT2609-B02 Mannheim TRIMIS 06:00 Marți 29.09.26 · 06:00-18:00 ● Bahnhofstraße 1, 68161 Mannheim ◉ Bahnhofstraße 1, 68161 Mannheim ≈ 0 km ⇄ Propunere: 0,00 €",
+          "eingereicht": true,
+          "montants_vus": [
+            " 0,00 €"
+          ]
+        },
+        "geste:2026-09-29|einsatzleiter|8": {
+          "statut": "PASS",
+          "lu": {
+            "identifiant_ecran": "Mitarbeiter=M06 Andrei Popescu · Baustelle=VT2609-B02 Mannheim · jour=2026-09-29 — pas de nr à l'écran, la correspondance se fait par ce triplet",
+            "statut_eingereicht": true,
+            "montants_vus": [
+              " 0,00 €"
+            ],
+            "betrag_monde": 350,
+            "nr_monde": 7,
+            "fall": "OCR erroné, montant saisi prioritaire",
+            "carte": "🛠 VT2609-B02 Mannheim TRIMIS 06:00 Marți 29.09.26 · 06:00-18:00 ● Bahnhofstraße 1, 68161 Mannheim ◉ Bahnhofstraße 1, 68161 Mannheim ≈ 0 km ⇄ Propunere: 0,00 €"
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m06",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
+    "zustand": "angemeldet_ma",
+    "sekunden": 0,
+    "gesehen": {
+      "seitenleiste": false,
+      "maApp": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "M · Bună dimineața, M06 👋 · M06 Andrei Popescu"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-12T18:01:48.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m06\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

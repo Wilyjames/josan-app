@@ -1,0 +1,1793 @@
+{
+ "tor": "planungRepository.writeWeekZusammengefuehrt",
+ "herkunft": "src/diagnose/gate-sweep.json#planungRepository.writeWeekZusammengefuehrt (src/data/repositories/planung.js:812)",
+ "gestenSansRecette": 107,
+ "eingabeKeysFrequence": {
+  "tag": 6,
+  "pfad": 1,
+  "wahl": 1,
+  "grund": 1,
+  "week": 5,
+  "datum": 87,
+  "maId": 86,
+  "baustelle": 89,
+  "von": 86,
+  "bis": 85,
+  "funktion": 85,
+  "woche": 1,
+  "angenommen": 2,
+  "nach": 1,
+  "kopiert": 1,
+  "nichtKopiert": 1,
+  "artikel": 1,
+  "menge": 1,
+  "box": 1,
+  "status": 1,
+  "schicht": 2,
+  "artDerArbeit": 1,
+  "betra": 1,
+  "sipla": 1,
+  "interneNr": 1,
+  "basis": 4,
+  "befehl": 1,
+  "zustimmung": 1,
+  "mitarbeiter": 1,
+  "anr": 1,
+  "text": 1,
+  "id": 1,
+  "umgesetztVon": 1,
+  "anwenden": 1,
+  "kasten": 4,
+  "zeile": 2,
+  "bestaetigung": 1,
+  "rueckweg": 1,
+  "sitzung": 2,
+  "feld": 2,
+  "wert": 2
+ },
+ "schirmHints": [
+  "einsatzleiter: Wochenplan › Konflikte (PlanKonflikte) › meine nehmen / die andere behalten",
+  "einsatzleiter: Wochenplan › sauvegarde automatique de la semaine (Kasten posé, nommé, équipe, jour désactivé, copie de semaine)",
+  "master: verlauf",
+  "einsatzleiter: glocke",
+  "statistiker: Wochenplan › sauvegarde automatique de la semaine (Kasten posé, nommé, équipe, jour désactivé, copie de semaine)",
+  "einsatzleiter: ma-tab:plan",
+  "mitarbeiter: ma-tab:plan",
+  "fahrgemeinschaft: fahrgemeinschaft",
+  "lnb: lnw-vorbereitung",
+  "einsatzleiter: schicht-detail",
+  "einsatzleiter: assistent-befehl",
+  "master: assistent-befehl"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|einsatzleiter|passage|planungRepository.writeWeekZusammengefuehrt#kontrolle",
+  "akteur": {
+   "profil": "einsatzleiter",
+   "konto": "p-rolle-einsatzleiter"
+  },
+  "eingabe": {
+   "tag": "23.11-29.11.26",
+   "week": "la semaine 23.11-29.11.26 avec le Kasten B05 de M01 (13:00-19:00, jour 3) posé par l'Einsatzleitung"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marek Wolf : une semaine du plan écrite après fusion avec ce qu'un collègue a enregistré entre-temps (Kasten par Kasten, base retenue à la lecture) ; rend { gespeichert, zusammengefuehrt, woche, konflikte } ; `week` est la semaine dépliée que l'écran tient, non reproduite ici (planungRepository.writeWeekZusammengefuehrt), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|einsatzleiter|ohne-s3|planungRepository.planKonfliktWahlSetzen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "pfad",
+    "wahl",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-11-26|einsatzleiter|passage|planungRepository.writeWeekZusammengefuehrt#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "week"
+   ]
+  },
+  {
+   "id": "2026-11-26|statistiker|falscher-akteur|planungRepository.writeWeekZusammengefuehrt#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "tag",
+    "week"
+   ]
+  },
+  {
+   "id": "2026-11-26|einsatzleiter|ohne-r2|planungRepository.writeWeekZusammengefuehrt#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "week"
+   ]
+  },
+  {
+   "id": "2026-11-26|einsatzleiter|schicht-setzen|M01-B05-1300#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-26|einsatzleiter|schicht-setzen|M02-B05-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-26|einsatzleiter|schicht-setzen|M03-B01-1300#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-26|einsatzleiter|schicht-setzen|M04-B01-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-26|einsatzleiter|schicht-setzen|M04-B07-1300#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-26|einsatzleiter|schicht-setzen|M05-B01-1300#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-26|einsatzleiter|schicht-setzen|M06-B02-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-26|einsatzleiter|schicht-setzen|M07-B06-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-26|einsatzleiter|schicht-setzen|M08-B03-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-26|einsatzleiter|schicht-setzen|M09-B02-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-26|einsatzleiter|schicht-setzen|M10-B02-1300#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-26|einsatzleiter|schicht-setzen|M11-B03-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-26|einsatzleiter|schicht-setzen|M12-B04-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-26|einsatzleiter|schicht-setzen|M13-B04-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-26|einsatzleiter|schicht-setzen|M14-B06-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-26|einsatzleiter|schicht-setzen|M15-B06-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-26|einsatzleiter|vorschlag-annehmen|kw49#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "woche",
+    "angenommen"
+   ]
+  },
+  {
+   "id": "2026-11-27|einsatzleiter|schicht-setzen|M01-B01-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-27|einsatzleiter|schicht-setzen|M02-B05-1300#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-27|einsatzleiter|schicht-setzen|M03-B01-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-27|einsatzleiter|schicht-setzen|M04-B01-1300#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-27|einsatzleiter|schicht-setzen|M05-B07-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-27|einsatzleiter|schicht-setzen|M06-B02-1300#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-27|einsatzleiter|schicht-setzen|M07-B06-1300#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-27|einsatzleiter|schicht-setzen|M08-B03-1300#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-27|einsatzleiter|schicht-setzen|M09-B02-1300#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-27|einsatzleiter|schicht-setzen|M11-B03-1300#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-27|einsatzleiter|schicht-setzen|M12-B04-1300#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-27|einsatzleiter|schicht-setzen|M13-B04-1300#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-27|einsatzleiter|schicht-setzen|M14-B06-1300#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-27|einsatzleiter|schicht-setzen|M15-B06-1300#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-27|einsatzleiter|tag-duplizieren|B03#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "baustelle",
+    "von",
+    "nach",
+    "kopiert",
+    "nichtKopiert"
+   ],
+   "rezeptAnker": [
+    "kasten.tag-duplizieren"
+   ]
+  },
+  {
+   "id": "2026-11-27|einsatzleiter|kasten-material-aendern|B03-atws#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "baustelle",
+    "artikel",
+    "menge",
+    "box",
+    "status"
+   ],
+   "rezeptAnker": [
+    "wochenplan.material"
+   ]
+  },
+  {
+   "id": "2026-11-27|einsatzleiter|schicht-zusatz|B01-M04#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "schicht",
+    "artDerArbeit",
+    "betra",
+    "sipla",
+    "interneNr"
+   ]
+  },
+  {
+   "id": "2026-11-28|k10-fuhrpark-refus-assistent-planungrepository-writeweekzusammengefue#deckung",
+   "profil": "fuhrpark",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "einsatzleiter-plan-kasten-poser"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|recht-entzogen|planungRepository.writeWeekZusammengefuehrt#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "tag",
+    "week"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|schicht-setzen|M01-B05-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|schicht-setzen|M02-B05-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|schicht-setzen|M03-B01-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|schicht-setzen|M04-B01-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|schicht-setzen|M05-B01-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|schicht-setzen|M06-B02-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|schicht-setzen|M07-B06-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|schicht-setzen|M08-B03-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|schicht-setzen|M09-B02-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|schicht-setzen|M11-B03-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|schicht-setzen|M12-B04-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|schicht-setzen|M13-B04-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|schicht-setzen|M14-B06-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|schicht-setzen|M15-B06-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|assistent-delegation|woche#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "befehl",
+    "zustimmung",
+    "angenommen"
+   ]
+  },
+  {
+   "id": "2026-11-28|master|funktion|befehl-r1#v3",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "mitarbeiter",
+    "baustelle",
+    "anr",
+    "schicht",
+    "text"
+   ],
+   "rezeptAnker": [
+    "befehl-r1"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|schicht-setzen|M01-B01-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|schicht-setzen|M02-B05-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|schicht-setzen|M03-B01-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|schicht-setzen|M04-B01-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|schicht-setzen|M05-B07-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|schicht-setzen|M06-B02-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|schicht-setzen|M07-B06-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|schicht-setzen|M08-B03-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|schicht-setzen|M09-B02-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|schicht-setzen|M10-B03-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|schicht-setzen|M11-B03-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|schicht-setzen|M12-B04-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|schicht-setzen|M13-B04-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|schicht-setzen|M14-B06-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|schicht-setzen|M15-B06-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-30|einsatzleiter|ohne-r2|sonstigeAntraegeRepository.tauschUmsetzen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "umgesetztVon",
+    "anwenden"
+   ]
+  },
+  {
+   "id": "2026-11-30|einsatzleiter|schicht-setzen|M01-B01-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-30|einsatzleiter|schicht-setzen|M02-B05-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-30|einsatzleiter|schicht-setzen|M03-B01-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-30|einsatzleiter|schicht-setzen|M04-B07-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-30|einsatzleiter|schicht-setzen|M05-B01-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-30|einsatzleiter|schicht-setzen|M07-B07-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-30|einsatzleiter|schicht-setzen|M08-B03-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-30|einsatzleiter|schicht-setzen|M09-B04-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-30|einsatzleiter|schicht-setzen|M10-B02-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-30|einsatzleiter|schicht-setzen|M11-B03-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-30|einsatzleiter|schicht-setzen|M12-B04-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-30|einsatzleiter|schicht-setzen|M13-B04-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-11-30|einsatzleiter|schicht-setzen|M14-B06-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-12-01|einsatzleiter|schicht-setzen|M01-B05-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-12-01|einsatzleiter|schicht-setzen|M04-B07-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-12-01|einsatzleiter|schicht-setzen|M06-B02-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-12-01|einsatzleiter|schicht-setzen|M08-B03-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-12-01|einsatzleiter|schicht-setzen|M09-B02-2200#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-12-01|einsatzleiter|schicht-setzen|M10-B02-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-12-01|einsatzleiter|schicht-setzen|M10-B03-1300#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-12-01|einsatzleiter|schicht-setzen|M13-B04-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-12-02|k10-material-refus-assistent-planungrepository-writeweekzusammengefue#deckung",
+   "profil": "material",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "einsatzleiter-plan-material-auto"
+   ]
+  },
+  {
+   "id": "2026-12-02|einsatzleiter|schicht-setzen|M03-B01-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-12-02|einsatzleiter|schicht-setzen|M04-B07-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-12-02|einsatzleiter|schicht-setzen|M05-B01-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-12-02|einsatzleiter|schicht-setzen|M07-B07-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-12-02|einsatzleiter|schicht-setzen|M10-B03-0600#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle",
+    "von",
+    "bis",
+    "funktion"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-12-02|einsatzleiter|zeile-loeschen|B05-M02#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "kasten",
+    "zeile",
+    "bestaetigung"
+   ]
+  },
+  {
+   "id": "2026-12-02|einsatzleiter|zeile-wiederherstellen|B05-M02#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "kasten",
+    "zeile",
+    "rueckweg"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-12-02|einsatzleiter|zelle-dokument-refus|M06#v3",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "datum",
+    "maId",
+    "baustelle"
+   ]
+  },
+  {
+   "id": "2026-12-02|master|cas-sitzung-a|plan#v3",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "sitzung",
+    "kasten",
+    "feld",
+    "wert"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-12-02|master|cas-sitzung-b|plan#v3",
+   "profil": "master",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "sitzung",
+    "kasten",
+    "feld",
+    "wert"
+   ],
+   "rezeptAnker": [
+    "wochenplan.zeile"
+   ]
+  },
+  {
+   "id": "2026-12-04|k10-mitarbeiter-refus-material-planungrepository-writeweekzusammengefue#deckung",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "einsatzleiter-plan-material-auto"
+   ]
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|ohne-m2|planungRepository.writeWeekZusammengefuehrt#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "week"
+   ]
+  },
+  {
+   "id": "2026-12-05|k10-kraftstoff-refus-assistent-planungrepository-writeweekzusammengefue#deckung",
+   "profil": "kraftstoff",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "einsatzleiter-plan-kasten-poser"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-26|teamleiter|funktion|teamleiter-plan-kasten#v3",
+   "rezept": {
+    "familie": "be/teamleiter-4.mjs",
+    "anker": [
+     "teamleiter-plan-kasten"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-26",
+    "mitarbeiter": "M01",
+    "baustelle": "VT2609-B05 Darmstadt",
+    "anr": "A9001005",
+    "schicht": "13:00-19:00",
+    "text": "VT2609 · Wochenplan (plan) — poser un Kasten (droit rarement exercé)"
+   }
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|funktion|sd-r2#v3",
+   "rezept": {
+    "familie": "u-schicht-detail.schirm.mjs",
+    "anker": [
+     "sd-r2"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-28",
+    "mitarbeiter": "M05",
+    "baustelle": "VT2609-B01 Frankfurt",
+    "anr": "A9001001",
+    "schicht": "06:00-18:00",
+    "text": "VT2609 · Schicht-Detail — le panneau plein d'une cellule du Wochenplan › Une consigne critique porte sa pastille"
+   }
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|funktion|einsatzleiter-plan-kasten-poser#v3",
+   "rezept": {
+    "familie": "be/einsatzleiter-1.mjs",
+    "anker": [
+     "einsatzleiter-plan-kasten-poser"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-28",
+    "mitarbeiter": "M05",
+    "baustelle": "VT2609-B01 Frankfurt",
+    "anr": "A9001001",
+    "schicht": "06:00-18:00",
+    "text": "VT2609 · Wochenplan › Kasten — poser une nouvelle case de chantier"
+   }
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|funktion|einsatzleiter-plan-kasten-nommer#v3",
+   "rezept": {
+    "familie": "be/einsatzleiter-1.mjs",
+    "anker": [
+     "einsatzleiter-plan-kasten-nommer"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-28",
+    "mitarbeiter": "M05",
+    "baustelle": "VT2609-B01 Frankfurt",
+    "anr": "A9001001",
+    "schicht": "06:00-18:00",
+    "text": "VT2609 · Wochenplan › Kasten — nommer le chantier et son adresse"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "einsatzleiter",
+   "funktion": "Wochenplan › Kasten — poser une nouvelle case de chantier",
+   "input": "Wochenplan → bouton « + Kasten » ou « + » sur un jour → addB() / addForDay(d) ( App.jsx:4010-4011 ). mut(w=>w.blocks.push(emptyBlock())) écrit un Kas…",
+   "anker": "einsatzleiter-plan-kasten-poser",
+   "szenario": "BE|einsatzleiter|einsatzleiter-plan-kasten-poser"
+  },
+  {
+   "profil": "einsatzleiter",
+   "funktion": "Wochenplan › Kasten — nommer le chantier et son adresse",
+   "input": "Champ « Baustelle » du Kasten → setTitle(bi,val) ( App.jsx:4261-4289 ). Si le titre change et qu'une adresse existait sous l'ANCIEN nom ( stammdaten.…",
+   "anker": "einsatzleiter-plan-kasten-nommer",
+   "szenario": "BE|einsatzleiter|einsatzleiter-plan-kasten-nommer"
+  },
+  {
+   "profil": "einsatzleiter",
+   "funktion": "Wochenplan › Kasten — affecter un homme à une cellule (l'équipe)",
+   "input": "Wochenplan → Kasten ouvert → case « Nom » d'un jour → frappe → setP(bi,pi,d,\"gemeldet\",v) ( App.jsx:4739-4827 ). zellenEntscheidung vérifie le nom vi…",
+   "anker": "einsatzleiter-plan-equipe-affecter",
+   "szenario": "BE|einsatzleiter|einsatzleiter-plan-equipe-affecter"
+  },
+  {
+   "profil": "einsatzleiter",
+   "funktion": "Wochenplan › Kasten — désactiver un jour",
+   "input": "Vider l'horaire d'un jour actif → toggleDay(bi,d) ( App.jsx:4300-4334 ). Si des hommes ou du matériel sont posés ce jour-là, une boîte frage() NOMME …",
+   "anker": "einsatzleiter-plan-jour-desactiver",
+   "szenario": "BE|einsatzleiter|einsatzleiter-plan-jour-desactiver"
+  }
+ ]
+}

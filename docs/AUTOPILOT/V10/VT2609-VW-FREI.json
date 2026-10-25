@@ -1,0 +1,691 @@
+{
+  "joue_le": "2026-09-11T00:57:27.318Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-vw-frei",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-verwaltung",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-24T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-vw-frei",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Verwaltung connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-24|verwaltung|0 · Dossiers des quinze relus ; radar J-60 / J-30 / J-7 ; Schulung planifi : FAIL — quinze dossiers lus : 15 ; types portant J-60 : 0 ; lignes d'Urlaubskonto : 15"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-29|verwaltung|3 · Dokument M06 a J-7 -> nicht planbar -> Dokument anfordern ; AU J+3 rel : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-30|verwaltung|6 · Dokument M06 EXPIRE (30.09) : nicht planbar, Lohnfreigabe bloquee ; PS : MESSURE"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-03|verwaltung|0 · AU J+7 relancee : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-05|verwaltung|0 · Austritt M15 : les cascades ; Personalakte, medizinisch / DSGVO, Archi : MESSURE"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-06|verwaltung|0 · Bestellung PSA livree : stock ET Kostenposition ; Lieferung zurueckneh : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-07|verwaltung|0 · AU J+14 mesuree par le temps pilote : PASS"
+        }
+      ],
+      "mesures": {
+        "uhr:2026-09-24|verwaltung|0": "2026-09-24T04:00:03.540Z",
+        "navi_wahl_personal_kosten_dokumente_scheine": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 23
+        },
+        "navi_wahl_personal_kosten_schulungen": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 23
+        },
+        "navi_wahl_personal_kosten_urlaub": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 23
+        },
+        "geste:2026-09-24|verwaltung|0": {
+          "statut": "FAIL",
+          "lu": {
+            "radar_vorher": {
+              "nicht_planbar_n": 0,
+              "laeuft_ab_n": 2,
+              "nicht_planbar": "🚫 WER IST NICHT PLANBAR (0) ✅ Alle Mitarbeiter sind planbar — kein Voraussetzungs-Dokument abgelaufen.",
+              "laeuft_ab": "⏳ LÄUFT DEMNÄCHST AB (2) 🔒 Psychologische Untersuchung LÄUFT AB · 6 TAGE 👤 M06 Andrei Popescu 📅 bis 30.09.26 🔒 Bahnarzt-Untersuchung LÄUFT AB · 10 TAGE 👤 M12 Ioana Dumitru 📅 bis 04.10.26"
+            },
+            "dossiers": {
+              "m01": {
+                "n": 4,
+                "pieces": [
+                  "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜL",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausges",
+                  "📄 Prüfungsschein ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 "
+                ]
+              },
+              "m02": {
+                "n": 4,
+                "pieces": [
+                  "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜL",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausges",
+                  "📄 Prüfungsschein ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 "
+                ]
+              },
+              "m03": {
+                "n": 4,
+                "pieces": [
+                  "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜL",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausges",
+                  "📄 Prüfungsschein ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 "
+                ]
+              },
+              "m04": {
+                "n": 4,
+                "pieces": [
+                  "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜL",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausges",
+                  "📄 Prüfungsschein ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 "
+                ]
+              },
+              "m05": {
+                "n": 4,
+                "pieces": [
+                  "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜL",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausges",
+                  "📄 Prüfungsschein ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 "
+                ]
+              },
+              "m06": {
+                "n": 5,
+                "pieces": [
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG LÄUFT AB ",
+                  "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜL",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausges",
+                  "📄 Prüfungsschein ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 "
+                ]
+              },
+              "m07": {
+                "n": 4,
+                "pieces": [
+                  "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜL",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausges",
+                  "📄 Prüfungsschein ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 "
+                ]
+              },
+              "m08": {
+                "n": 4,
+                "pieces": [
+                  "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜL",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausges",
+                  "📄 Prüfungsschein ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 "
+                ]
+              },
+              "m09": {
+                "n": 4,
+                "pieces": [
+                  "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜL",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausges",
+                  "📄 Prüfungsschein ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 "
+                ]
+              },
+              "m10": {
+                "n": 4,
+                "pieces": [
+                  "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜL",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausges",
+                  "📄 Prüfungsschein ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 "
+                ]
+              },
+              "m11": {
+                "n": 4,
+                "pieces": [
+                  "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜL",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausges",
+                  "📄 Prüfungsschein ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 "
+                ]
+              },
+              "m12": {
+                "n": 5,
+                "pieces": [
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG LÄUFT AB ",
+                  "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜL",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausges",
+                  "📄 Prüfungsschein ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 "
+                ]
+              },
+              "m13": {
+                "n": 4,
+                "pieces": [
+                  "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜL",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausges",
+                  "📄 Prüfungsschein ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 "
+                ]
+              },
+              "m14": {
+                "n": 4,
+                "pieces": [
+                  "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜL",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausges",
+                  "📄 Prüfungsschein ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 "
+                ]
+              },
+              "m15": {
+                "n": 4,
+                "pieces": [
+                  "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜL",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausges",
+                  "📄 Prüfungsschein ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 "
+                ]
+              }
+            },
+            "dossiers_gelesen": 15,
+            "typen_vorher": [
+              "🔒 Psychologische Untersuchung MEDIZINISCH J-30J-7 ⚠ Pflicht ✎🗑",
+              "🔒 Bahnarzt-Untersuchung MEDIZINISCH J-30J-7 ⚠ Pflicht ✎🗑",
+              "📄 Aufenthaltstitel und Arbeitserlaubnis AUFENTHALT & ARBEITSERLAUBNIS J-30J-7 ⚠ Pflicht ✎🗑",
+              "📄 Prüfungsschein PRÜFUNGSNACHWEIS J-30J-7 ⚠ Pflicht ✎🗑"
+            ],
+            "j60": [
+              {
+                "typ": "Psychologische Untersuchung",
+                "ouvert": true,
+                "pose": {
+                  "ok": true
+                },
+                "vorschau": null
+              },
+              {
+                "typ": "Bahnarzt-Untersuchung",
+                "ouvert": true,
+                "pose": {
+                  "ok": true
+                },
+                "vorschau": null
+              }
+            ],
+            "typen_nachher": [
+              "🔒 Psychologische Untersuchung MEDIZINISCH J-30J-7 ⚠ Pflicht ✎🗑",
+              "🔒 Bahnarzt-Untersuchung MEDIZINISCH J-30J-7 ⚠ Pflicht ✎🗑",
+              "📄 Aufenthaltstitel und Arbeitserlaubnis AUFENTHALT & ARBEITSERLAUBNIS J-30J-7 ⚠ Pflicht ✎🗑",
+              "📄 Prüfungsschein PRÜFUNGSNACHWEIS J-30J-7 ⚠ Pflicht ✎🗑"
+            ],
+            "j60_gelesen": 0,
+            "schulungen": "🎓 AUSBILDUNG & SCHULUNGEN (15) 15 KOMMEND ＋ Schulung Kosten gesamt: 0,00 € · fließt in die Statistik (Statistiker, Gewinn je Baustelle)davon allgemein: 0,00 € · davon Baustellen: 0,00 € Während der Schulung (von–bis) ist der Mitarbeiter NICHT planbar — die Planung verweigert die Zuweisung mit Grund und Daten. Die Tage zählen als UP im Nachweis. THEMA MITARBEITER ZEITRAUM (VON – BIS) STATUS KOSTEN BEZAHLT 🎓 Sicherheitsunterweisung (UP) · 8 h M04 Oliver Grant 02.10.26 – 02.10.26 GEPLANT 0,00 € · allgemein ⏳ offen — bezahlt? ✎ 🗑 🎓 Sicherheitsunterweisung (UP) · 8 h M05 Lukas Brandt 02.10.26 – 02.10.26 GEPLANT 0,00 € · allgemein ⏳ offen — bezahlt? ✎ 🗑 🎓 Sicherheitsunterweisung (UP) · 8 h M07 Kamil Nowak 02.10.26 – 02.10.26 GEPLANT 0,00 € · allgemein ⏳ offen — bezahlt? ✎ 🗑 🎓 Sicherheitsunterweisung (UP) · 8 h M08 Léa Martin 02.10.26 – 02.10.26 GEPLANT 0,00 € · allgemein ⏳ offen — bezahlt? ✎ 🗑 🎓 Sicherheitsunterweisung (UP) · 8 h M10 Tobias Reim 02.10.26 – 02.10.26 GEPLANT 0,00 € · allgemein ⏳ offen — bezahlt? ✎ 🗑 🎓 Sicherheitsunterweisung (UP) · 8 h M09 Mehmet Yıldız 01.10.26 – 01.10.26 GEPLANT 0,00 € · allgemein ⏳ offen — bezahlt? ✎ 🗑 🎓 Sicherheitsunterweisung (UP) · 8 h ",
+            "urlaubskonto": "🏖 URLAUB-VERWALTUNG 📄 Urlaubsantrag-Vorlage: noch keine — bitte hochladen; die Mitarbeiter laden sie herunter, füllen sie aus und reichen sie mit dem Antrag ein. 📤 Vorlage hochladen Wird beim Mitarbeiter angezeigt. Anspruch-Standard: Vollzeit 24 · Teilzeit 12 Tage (aus dem Vertrag, von Hand änderbar). Übertrag aus dem Vorjahr verfällt am 30.03 — automatisch, einmal dokumentiert. Urlaubs-Dossier je Mitarbeiter — Antrag, Formular, Entscheidung M01 Jonas Weber M02 Emre Kaya M03 Camille Perrin M04 Oliver Grant M05 Lukas Brandt M06 Andrei Popescu M07 Kamil Nowak M08 Léa Martin M09 Mehmet Yıldız M10 Tobias Reim M11 Sarah Collins M12 Ioana Dumitru M13 Piotr Zieliński M14 Stefan Huber M15 Burak Şahin Anspruch: 28 Genommen: 7 Übertrag: 1 Rest: 21 🏖 05.10.26 – 05.10.26 GENEHMIGT (kein Formular beigefügt) eingereicht: 05.10.2026, 06:00 ✅ entschieden am 05.10.2026, 06:00 — Details im Verlauf (antrag_genehmigt) MITARBEITER ANSPRUCH GENOMMEN ÜBERTRAG REST ÜBERTRAG VERFÄLLT 🏖 M01 Jonas Weber 28 7 1VERFALLEN 21 30.03.2026 ✎ bearbeiten 🏖 M02 Emre Kaya 28 7 1VERFALLEN 21 30.03.2026 ✎ bearbeiten 🏖 M03 Camille Perrin 28 7 1VERFALLEN 21 30.03.2026 ✎ bearbeiten 🏖 M04 Oliver Grant 28 7 1VERFALLEN 21 30.03.2026 ✎ bearbeiten 🏖 M05 Lukas Brandt 28 6 1VERFALLEN 22 30.03.2026 ✎ bearbeiten 🏖 M06 Andrei Popescu 28 7 1VERFALLEN 21 30.03.2026 ✎ bearbeiten 🏖 M07 Kamil Nowak 28 7 1VERFALLEN 21 30.03.",
+            "urlaub_zeilen": 15
+          },
+          "grund": "quinze dossiers lus : 15 ; types portant J-60 : 0 ; lignes d'Urlaubskonto : 15"
+        },
+        "uhr:2026-09-29|verwaltung|3": "2026-09-29T04:00:03.591Z",
+        "navi_wahl_kommunikation_abwesenheiten": {
+          "wo": "gruppe",
+          "imGruppe": 3,
+          "imMenu": 23
+        },
+        "geste:2026-09-29|verwaltung|3": {
+          "statut": "PASS",
+          "lu": {
+            "uhr": "2026-09-29T04:00:08.825Z",
+            "radar": {
+              "nicht_planbar_n": 0,
+              "laeuft_ab_n": 2,
+              "nicht_planbar": "🚫 WER IST NICHT PLANBAR (0) ✅ Alle Mitarbeiter sind planbar — kein Voraussetzungs-Dokument abgelaufen.",
+              "laeuft_ab": "⏳ LÄUFT DEMNÄCHST AB (2) 🔒 Psychologische Untersuchung LÄUFT AB · 1 TAGE 👤 M06 Andrei Popescu 📅 bis 30.09.26 🔒 Bahnarzt-Untersuchung LÄUFT AB · 5 TAGE 👤 M12 Ioana Dumitru 📅 bis 04.10.26"
+            },
+            "glocke": {
+              "cloche": true,
+              "panneau": true,
+              "texte": "Benachrichtigungen Alle als gelesen markieren ↩ Alle-gelesen zurücknehmen 🧹 Erledigte aufräumen ✕ Heute Woche Monat Alle ➜ ALS NÄCHSTES 6× Dokument ABGELAUFEN 18 Tage alt · wichtig deklariert ZU ERLEDIGEN 25 einzeln zeigen 6× Dokument ABGELAUFEN 18 Tage alt · wichtig deklariert ▸ 19× Neu: Urlaubsantrag wichtig deklariert ▸"
+            },
+            "au": "📎 KRANKMELDUNG OHNE AU-BESCHEINIGUNG (15) Die Krankmeldung gilt — die AU darf nachgereicht werden. Nichts wird blockiert und nichts einbehalten; erinnert wird nach 3, 7 und 14 Tagen. Diese Liste zeigt AUCH vergangene Zeiträume: ein Vorgang ohne Beleg verschwindet nicht, weil das Datum vorbei ist. 🤒 M10 Tobias Reim · 25.09.26 – 25.09.26 · 4 Tage ohne AU ERINNERT · 3 TAGE 📎 AU nachreichen 🤒 M06 Andrei Popescu · 28.09.26 – 28.09.26 · 1 Tage ohne AU 📎 AU nachreichen 🤒 M05 Lukas Brandt · 29.09.26 – 29.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M07 Kamil Nowak · 29.09.26 – 29.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M11 Sarah Collins · 29.09.26 – 29.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M14 Stefan Huber · 29.09.26 – 29.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M15 Burak Şahin · 29.09.26 – 29.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M02 Emre Kaya · 30.09.26 – 30.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M08 Léa Martin · 30.09.26 – 30.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M09 Mehmet Yıldız · 30.09.26 – 30.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M12 Ioana Dumitru · 30.09.26 – 30.09.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M01 Jonas Weber · 02.10.26 – 02.10.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M03 Camille Perrin · 02.10.26 – 02.10.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M13 Piotr Zieliński · 02.10.26 – 02.10.26 · 0 Tage ohne AU 📎 AU nachreichen 🤒 M04 Oliver Grant · 05.10.26 – 05.10.26 · 0 Tage ohne AU 📎 AU nachreichen",
+            "au_erinnert_3": true,
+            "au_m02": "M02 Emre Kaya · 30.09.26 – 30.09.26 · 0 Tage ohne AU 📎 AU nachreichen ",
+            "au_ecran": true
+          },
+          "grund": ""
+        },
+        "uhr:2026-09-30|verwaltung|6": "2026-09-30T04:00:03.693Z",
+        "navi_wahl_personal_kosten_kosten": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 23
+        },
+        "geste:2026-09-30|verwaltung|6": {
+          "statut": "MESSURE",
+          "lu": {
+            "uhr": "2026-09-30T04:00:08.917Z",
+            "radar_am_30_09": {
+              "nicht_planbar_n": 0,
+              "laeuft_ab_n": 2,
+              "nicht_planbar": "🚫 WER IST NICHT PLANBAR (0) ✅ Alle Mitarbeiter sind planbar — kein Voraussetzungs-Dokument abgelaufen.",
+              "laeuft_ab": "⏳ LÄUFT DEMNÄCHST AB (2) 🔒 Psychologische Untersuchung LÄUFT AB · 0 TAGE 👤 M06 Andrei Popescu 📅 bis 30.09.26 🔒 Bahnarzt-Untersuchung LÄUFT AB · 4 TAGE 👤 M12 Ioana Dumitru 📅 bis 04.10.26"
+            },
+            "glocke": {
+              "cloche": true,
+              "panneau": true,
+              "texte": "Benachrichtigungen Alle als gelesen markieren ↩ Alle-gelesen zurücknehmen 🧹 Erledigte aufräumen ✕ Heute Woche Monat Alle ➜ ALS NÄCHSTES 6× Dokument ABGELAUFEN 19 Tage alt · wichtig deklariert ZU ERLEDIGEN 25 einzeln zeigen 6× Dokument ABGELAUFEN 19 Tage alt · wichtig deklariert ▸ 19× Neu: Urlaubsantrag wichtig deklariert ▸"
+            },
+            "kosten_psa": "PSA & KLEIDUNG 600,00 € 8,2 %",
+            "kosten_gesamt": "GESAMT 7290,00 €",
+            "kosten_psa_zeilen": [
+              "PSA & KLEIDUNG PSA & Kleidung B04 🏗 VT2609-B04 Saarbrücken Direkt (Baustelle/global) 06.10.26 200,00 € ✎ 🗑",
+              "PSA & KLEIDUNG PSA & Kleidung B03 🏗 VT2609-B03 Karlsruhe Direkt (Baustelle/global) 06.10.26 200,00 € ✎ 🗑",
+              "PSA & KLEIDUNG PSA & Kleidung B05 🏗 VT2609-B05 Darmstadt Direkt (Baustelle/global) 06.10.26 200,00 € ✎ 🗑"
+            ],
+            "menue": [
+              "Monat & Statistik",
+              "Wochenplan",
+              "Wochen-Übersicht",
+              "Wochenbilanz",
+              "Baustellen-Postfach",
+              "Datencenter",
+              "Mitteilungen",
+              "Anträge",
+              "Abwesenheiten",
+              "Meine Aufgaben",
+              "Unterkunft",
+              "Versicherung",
+              "Kfz-Kosten",
+              "Dokumente & Scheine",
+              "Schulungen",
+              "Urlaub",
+              "Bestätigungen",
+              "Kosten",
+              "PSA & Kleidung",
+              "Medizin. Unterlagen",
+              "Stammdaten",
+              "Mein Konto",
+              "Showroom"
+            ],
+            "lohnfreigabe_im_menue": false
+          },
+          "grund": ""
+        },
+        "uhr:2026-10-03|verwaltung|0": "2026-10-03T04:00:03.982Z",
+        "geste:2026-10-03|verwaltung|0": {
+          "statut": "PASS",
+          "lu": {
+            "uhr": "2026-10-03T04:00:03.984Z",
+            "au": "📎 KRANKMELDUNG OHNE AU-BESCHEINIGUNG (15) Die Krankmeldung gilt — die AU darf nachgereicht werden. Nichts wird blockiert und nichts einbehalten; erinnert wird nach 3, 7 und 14 Tagen. Diese Liste zeigt AUCH vergangene Zeiträume: ein Vorgang ohne Beleg verschwindet nicht, weil das Datum vorbei ist. 🤒 M10 Tobias Reim · 25.09.26 – 25.09.26 · 8 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen 🤒 M06 Andrei Popescu · 28.09.26 – 28.09.26 · 5 Tage ohne AU ERINNERT · 3 TAGE 📎 AU nachreichen 🤒 M05 Lukas Brandt · 29.09.26 – 29.09.26 · 4 Tage ohne AU ERINNERT · 3 TAGE 📎 AU nachreichen 🤒 M07 Kamil Nowak · 29.09.26 – 29.09.26 · 4 Tage ohne AU ERINNERT · 3 TAGE 📎 AU nachreichen 🤒 M11 Sarah Collins · 29.09.26 – 29.09.26 · 4 Tage ohne AU ERINNERT · 3 TAGE 📎 AU nachreichen 🤒 M14 Stefan Huber · 29.09.26 – 29.09.26 · 4 Tage ohne AU ERINNERT · 3 TAGE 📎 AU nachreichen 🤒 M15 Burak Şahin · 29.09.26 – 29.09.26 · 4 Tage ohne AU ERINNERT · 3 TAGE 📎 AU nachreichen 🤒 M02 Emre Kaya · 30.09.26 – 30.09.26 · 3 Tage ohne AU ERINNERT · 3 TAGE 📎 AU nachreichen 🤒 M08 Léa Martin · 30.09.26 – 30.09.26 · 3 Tage ohne AU ERINNERT · 3 TAGE 📎 AU nachreichen 🤒 M09 Mehmet Yıldız · 30.09.26 – 30.09.26 · 3 Tage ohne AU ERINNERT · 3 TAGE 📎 AU nachreichen 🤒 M12 Ioana Dumitru · 30.09.26 – 30.09.26 · 3 Tage ohne AU ERINNERT · 3 TAGE 📎 AU nachreichen 🤒 M01 Jonas Weber · 02.10.26 – 02.10.26 · 1 Tage ohne AU 📎 AU nachreichen 🤒 M03 Camille Perrin · 02.10.26 – 02.10.26 · 1 Tage ohne AU 📎 AU nachreichen 🤒 M13 Piotr Zieliński · 02.10.26 – 02.10.26 · 1 Tage ohne AU 📎 AU nachreichen 🤒 M04 Oliver Grant · 05.10.26 – 05.10.26 · 0 Tage ohne AU 📎 AU nachreichen",
+            "stufen": [
+              7,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3
+            ],
+            "hoechste_stufe": 7,
+            "zeilen": [
+              {
+                "ma": "M10 Tobias Reim",
+                "tage": 8,
+                "erinnert": 7
+              },
+              {
+                "ma": "M06 Andrei Popescu",
+                "tage": 5,
+                "erinnert": 3
+              },
+              {
+                "ma": "M05 Lukas Brandt",
+                "tage": 4,
+                "erinnert": 3
+              },
+              {
+                "ma": "M07 Kamil Nowak",
+                "tage": 4,
+                "erinnert": 3
+              },
+              {
+                "ma": "M11 Sarah Collins",
+                "tage": 4,
+                "erinnert": 3
+              },
+              {
+                "ma": "M14 Stefan Huber",
+                "tage": 4,
+                "erinnert": 3
+              },
+              {
+                "ma": "M15 Burak Şahin",
+                "tage": 4,
+                "erinnert": 3
+              },
+              {
+                "ma": "M02 Emre Kaya",
+                "tage": 3,
+                "erinnert": 3
+              },
+              {
+                "ma": "M08 Léa Martin",
+                "tage": 3,
+                "erinnert": 3
+              },
+              {
+                "ma": "M09 Mehmet Yıldız",
+                "tage": 3,
+                "erinnert": 3
+              },
+              {
+                "ma": "M12 Ioana Dumitru",
+                "tage": 3,
+                "erinnert": 3
+              },
+              {
+                "ma": "M01 Jonas Weber",
+                "tage": 1,
+                "erinnert": null
+              },
+              {
+                "ma": "M03 Camille Perrin",
+                "tage": 1,
+                "erinnert": null
+              },
+              {
+                "ma": "M13 Piotr Zieliński",
+                "tage": 1,
+                "erinnert": null
+              },
+              {
+                "ma": "M04 Oliver Grant",
+                "tage": 0,
+                "erinnert": null
+              }
+            ]
+          },
+          "grund": ""
+        },
+        "uhr:2026-10-05|verwaltung|0": "2026-10-05T04:00:03.786Z",
+        "navi_wahl_unterkunft_fahrten_unterkunft": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 23
+        },
+        "navi_wahl_personal_kosten_medizin_unterlagen": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 23
+        },
+        "navi_wahl_verwaltung_stammdaten": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 23
+        },
+        "geste:2026-10-05|verwaltung|0": {
+          "statut": "MESSURE",
+          "lu": {
+            "uhr": "2026-10-05T04:00:03.787Z",
+            "vorher": {
+              "fuhrpark": {
+                "ecran": false,
+                "nennt_m15": null
+              },
+              "unterkunft": {
+                "ecran": true,
+                "nennt_m15": false
+              },
+              "material": {
+                "ecran": false,
+                "nennt_m15": null
+              },
+              "fahrgemeinschaft": {
+                "ecran": false,
+                "nennt_m15": null
+              }
+            },
+            "personalakte_vorher": [
+              "📄 Aufenthaltstitel und Arbeitserlaubnis ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig",
+              "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig 🔒 Medizinisch — Inhalt nur im Menü „Medizin",
+              "📄 Prüfungsschein ⚠ VORAUSSETZUNG GÜLTIG ✎ 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig",
+              "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig 🔒 Medizinisch — Inhalt nur im Menü „M"
+            ],
+            "medizinisch_vorher": "MEDIZINISCHE UNTERLAGEN (32)",
+            "austritt_knopf": {
+              "ligne": false
+            }
+          },
+          "grund": ""
+        },
+        "uhr:2026-10-06|verwaltung|0": "2026-10-06T04:00:04.016Z",
+        "navi_wahl_personal_kosten_psa_kleidung": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 23
+        },
+        "geste:2026-10-06|verwaltung|0": {
+          "statut": "PASS",
+          "lu": {
+            "uhr": "2026-10-06T04:00:09.446Z",
+            "kosten_vorher": {
+              "navi": true,
+              "psa_summe": "600,00",
+              "gesamt": "7290,00",
+              "zeilen_n": 3,
+              "zeilen": [
+                "PSA & KLEIDUNG PSA & Kleidung B04 🏗 VT2609-B04 Saarbrücken Direkt (Baustelle/global) 06.10.26 200,00 € ✎ 🗑",
+                "PSA & KLEIDUNG PSA & Kleidung B03 🏗 VT2609-B03 Karlsruhe Direkt (Baustelle/global) 06.10.26 200,00 € ✎ 🗑",
+                "PSA & KLEIDUNG PSA & Kleidung B05 🏗 VT2609-B05 Darmstadt Direkt (Baustelle/global) 06.10.26 200,00 € ✎ 🗑"
+              ]
+            },
+            "bestand_vorher": "🦺 VT2609 WarnwesteNACHBESTELLEN — 0 Stück 5 ✎ 🗑",
+            "art_name": {
+              "ok": true
+            },
+            "best_artikel": {
+              "ok": true
+            },
+            "best_menge": {
+              "ok": true
+            },
+            "best_betrag": {
+              "ok": true
+            },
+            "best_datum": {
+              "ok": true
+            },
+            "bestellung": "🛒 VT2609 Warnweste 10 VT2609 Lieferant 06.10.26 250,00 € BESTELLT 📦 geliefert✎ 🗑",
+            "dialog_liefern": {
+              "da": true,
+              "titel": "? Bestellung als geliefert buchen? ×",
+              "corps": "? Bestellung als geliefert buchen? × Bestand wird erhöht und die Kosten fließen in die Statistik (PSA & Kleidung). Abbrechen Buchen",
+              "geklickt": "ok"
+            },
+            "bestand_nach_lieferung": "🦺 VT2609 Warnweste — 10 Stück 5 ✎ 🗑",
+            "zeile_nach_lieferung": "🛒 VT2609 Warnweste 10 VT2609 Lieferant 06.10.26 250,00 € GELIEFERT ↩ Lieferung zurücknehmen 🗑",
+            "kosten_nach_lieferung": {
+              "navi": true,
+              "psa_summe": "850,00",
+              "gesamt": "7540,00",
+              "zeilen_n": 4,
+              "zeilen": [
+                "PSA & KLEIDUNG PSA & Kleidung B04 🏗 VT2609-B04 Saarbrücken Direkt (Baustelle/global) 06.10.26 200,00 € ✎ 🗑",
+                "PSA & KLEIDUNG PSA & Kleidung B03 🏗 VT2609-B03 Karlsruhe Direkt (Baustelle/global) 06.10.26 200,00 € ✎ 🗑",
+                "PSA & KLEIDUNG PSA & Kleidung B05 🏗 VT2609-B05 Darmstadt Direkt (Baustelle/global) 06.10.26 200,00 € ✎ 🗑",
+                "PSA & KLEIDUNG PSA-Bestellung: VT2609 Warnweste ×10 global Pauschal (pro Kopf & Tag) 06.10.26 250,00 € ✎ 🗑"
+              ]
+            },
+            "dialog_zurueck": {
+              "da": true,
+              "titel": "? Lieferung zurücknehmen — Grund ist Pflicht ×",
+              "corps": "? Lieferung zurücknehmen — Grund ist Pflicht × VT2609 Warnweste · ×10 · 250,00 € Der Bestand geht um die gelieferte Menge zurück und die Kostenposition verlässt die Statistik. Die Bestellung bleibt bestehen und steht wieder auf „bestellt“. Grund (Pflicht) Abbrechen Zurücknehmen",
+              "geklickt": "ok"
+            },
+            "bestand_nach_ruecknahme": "🦺 VT2609 WarnwesteNACHBESTELLEN — 0 Stück 5 ✎ 🗑",
+            "zeile_nach_ruecknahme": "🛒 VT2609 Warnweste 10 VT2609 Lieferant 06.10.26 250,00 € BESTELLT 📦 geliefert✎ 🗑",
+            "kosten_nach_ruecknahme": {
+              "navi": true,
+              "psa_summe": "600,00",
+              "gesamt": "7290,00",
+              "zeilen_n": 3,
+              "zeilen": [
+                "PSA & KLEIDUNG PSA & Kleidung B04 🏗 VT2609-B04 Saarbrücken Direkt (Baustelle/global) 06.10.26 200,00 € ✎ 🗑",
+                "PSA & KLEIDUNG PSA & Kleidung B03 🏗 VT2609-B03 Karlsruhe Direkt (Baustelle/global) 06.10.26 200,00 € ✎ 🗑",
+                "PSA & KLEIDUNG PSA & Kleidung B05 🏗 VT2609-B05 Darmstadt Direkt (Baustelle/global) 06.10.26 200,00 € ✎ 🗑"
+              ]
+            },
+            "bilanz": {
+              "bestand": [
+                0,
+                10,
+                0
+              ],
+              "kostenzeilen": [
+                3,
+                4,
+                3
+              ]
+            }
+          },
+          "grund": ""
+        },
+        "uhr:2026-10-07|verwaltung|0": "2026-10-07T04:00:03.606Z",
+        "geste:2026-10-07|verwaltung|0": {
+          "statut": "PASS",
+          "lu": {
+            "uhr": "2026-10-07T04:00:03.608Z",
+            "uhr_pilotiert": "2026-10-09T04:00:03.496Z",
+            "au": "📎 KRANKMELDUNG OHNE AU-BESCHEINIGUNG (15) Die Krankmeldung gilt — die AU darf nachgereicht werden. Nichts wird blockiert und nichts einbehalten; erinnert wird nach 3, 7 und 14 Tagen. Diese Liste zeigt AUCH vergangene Zeiträume: ein Vorgang ohne Beleg verschwindet nicht, weil das Datum vorbei ist. 🤒 M10 Tobias Reim · 25.09.26 – 25.09.26 · 14 Tage ohne AU ERINNERT · 14 TAGE 📎 AU nachreichen 🤒 M06 Andrei Popescu · 28.09.26 – 28.09.26 · 11 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen 🤒 M05 Lukas Brandt · 29.09.26 – 29.09.26 · 10 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen 🤒 M07 Kamil Nowak · 29.09.26 – 29.09.26 · 10 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen 🤒 M11 Sarah Collins · 29.09.26 – 29.09.26 · 10 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen 🤒 M14 Stefan Huber · 29.09.26 – 29.09.26 · 10 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen 🤒 M15 Burak Şahin · 29.09.26 – 29.09.26 · 10 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen 🤒 M02 Emre Kaya · 30.09.26 – 30.09.26 · 9 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen 🤒 M08 Léa Martin · 30.09.26 – 30.09.26 · 9 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen 🤒 M09 Mehmet Yıldız · 30.09.26 – 30.09.26 · 9 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen 🤒 M12 Ioana Dumitru · 30.09.26 – 30.09.26 · 9 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen 🤒 M01 Jonas Weber · 02.10.26 – 02.10.26 · 7 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen 🤒 M03 Camille Perrin · 02.10.26 – 02.10.26 · 7 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen 🤒 M13 Piotr Zieliński · 02.10.26 – 02.10.26 · 7 Tage ohne AU ERINNERT · 7 TAGE 📎 AU nachreichen 🤒 M04 Oliver Grant · 05.10.26 – 05.10.26 · 4 Tage ohne AU ERINNERT · 3 TAGE 📎 AU nachreichen",
+            "stufen": [
+              14,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              7,
+              3
+            ],
+            "hoechste_stufe": 14,
+            "zeilen": [
+              {
+                "ma": "M10 Tobias Reim",
+                "tage": 14,
+                "erinnert": 14
+              },
+              {
+                "ma": "M06 Andrei Popescu",
+                "tage": 11,
+                "erinnert": 7
+              },
+              {
+                "ma": "M05 Lukas Brandt",
+                "tage": 10,
+                "erinnert": 7
+              },
+              {
+                "ma": "M07 Kamil Nowak",
+                "tage": 10,
+                "erinnert": 7
+              },
+              {
+                "ma": "M11 Sarah Collins",
+                "tage": 10,
+                "erinnert": 7
+              },
+              {
+                "ma": "M14 Stefan Huber",
+                "tage": 10,
+                "erinnert": 7
+              },
+              {
+                "ma": "M15 Burak Şahin",
+                "tage": 10,
+                "erinnert": 7
+              },
+              {
+                "ma": "M02 Emre Kaya",
+                "tage": 9,
+                "erinnert": 7
+              },
+              {
+                "ma": "M08 Léa Martin",
+                "tage": 9,
+                "erinnert": 7
+              },
+              {
+                "ma": "M09 Mehmet Yıldız",
+                "tage": 9,
+                "erinnert": 7
+              },
+              {
+                "ma": "M12 Ioana Dumitru",
+                "tage": 9,
+                "erinnert": 7
+              },
+              {
+                "ma": "M01 Jonas Weber",
+                "tage": 7,
+                "erinnert": 7
+              },
+              {
+                "ma": "M03 Camille Perrin",
+                "tage": 7,
+                "erinnert": 7
+              },
+              {
+                "ma": "M13 Piotr Zieliński",
+                "tage": 7,
+                "erinnert": 7
+              },
+              {
+                "ma": "M04 Oliver Grant",
+                "tage": 4,
+                "erinnert": 3
+              }
+            ],
+            "glocke": {
+              "cloche": true,
+              "panneau": true,
+              "texte": "Benachrichtigungen Alle als gelesen markieren ↩ Alle-gelesen zurücknehmen 🧹 Erledigte aufräumen ✕ Heute Woche Monat Alle ➜ ALS NÄCHSTES 6× Dokument ABGELAUFEN 28 Tage alt · wichtig deklariert ZU ERLEDIGEN 26 einzeln zeigen 6× Dokument ABGELAUFEN 28 Tage alt · wichtig deklariert ▸ 19× Neu: Urlaubsantrag 15 Tage alt · wichtig deklariert ▸ AU-Bescheinigung seit zwei Wochen offen wichtig deklariert ▸ INFOS PSA-Lieferung zurückgenommen VT2609 Warnweste · VT2609 — essai du retour de livraison (contrat §8) 2 Tg. Öffnen ⏰ Erinnerung ⏰ 24 h"
+            }
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

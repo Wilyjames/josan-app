@@ -1,0 +1,158 @@
+{
+  "joue_le": "2026-08-28T01:57:26.890Z",
+  "mode": "DEPLOY",
+  "etapes": [
+    {
+      "nom": "P1 eslint (code livré)",
+      "ok": true,
+      "exit": 0,
+      "duree_s": 66,
+      "queue": "[BABEL] Note: The code generator has deoptimised the styling of C:\\Users\\wilfr\\josan-app\\src\\legacy\\App.jsx as it exceeds the max of 500KB."
+    },
+    {
+      "nom": "P2 vitest (suite complète)",
+      "ok": true,
+      "exit": 0,
+      "duree_s": 96,
+      "queue": " RUN  v4.1.10 C:/Users/wilfr/josan-app\n Test Files  624 passed (624)\n      Tests  9385 passed (9385)\n   Start at  03:58:34\n   Duration  93.25s (transform 20.18s, setup 0ms, import 168.26s, tests 63.89s, environment 92ms)"
+    },
+    {
+      "nom": "P3 build",
+      "ok": true,
+      "exit": 0,
+      "duree_s": 6,
+      "queue": "\u001b[33m\u001b[33m[PLUGIN_TIMINGS] \u001b[0mYour build spent significant time in plugins. Here is a breakdown:\n  - rolldown:vite-resolve (17%)\n  - vite:css-post (17%)\n  - vite:asset (17%)\n  - vite:build-import-analysis (16%)\n  - vite:terser (14%)\nSee https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details.\n\u001b[39m"
+    },
+    {
+      "nom": "P4 l'Œil (matrice vs référentiel)",
+      "ok": true,
+      "exit": 0,
+      "duree_s": 17,
+      "queue": "  vert  anmeldung.handy.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.handy.dunkel  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.tablette.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.tablette.dunkel  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.arbeitsplatz.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.arbeitsplatz.dunkel  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\nOEIL: VERT. Rapport: docs/AUTOPILOT/V10/OEIL-LETZTER-LAUF.json"
+    },
+    {
+      "nom": "P5 SCHIRM (ticket local)",
+      "ok": true,
+      "exit": 0,
+      "duree_s": 27,
+      "queue": "  vert  lohn-ohne-sitzung  15/15 assertions · 10 refus attendus absorbes\n  saut  lohn-panne  (sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne))\n  saut  lohn-repetition  (sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne))\n  saut  lohn-verlauf-temoin  (sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne))\n  saut  lohn-vertragsart-steuerklasse  (sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne))\n  saut  lohn-zuschlaege-kumul  (sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne))\n  vert  netzwerk-ohne-sitzung  19/19 assertions · 167 refus attendus absorbes\nSCHIRM: VERT (LOKAL). Rapport: docs/AUTOPILOT/V10/SCHIRM-LETZTER-LAUF.json"
+    },
+    {
+      "nom": "P6a deploy-guard",
+      "ok": true,
+      "exit": 0,
+      "duree_s": 0,
+      "queue": "✓ Build vérifié : il parle à uvtruhrykxkvjutbzkup.supabase.co — cohérent avec « produktion » (josan-app)."
+    },
+    {
+      "nom": "P6b wrangler deploy",
+      "ok": true,
+      "exit": 0,
+      "duree_s": 32,
+      "queue": "🌀 Starting asset upload...\nNo updated asset files to upload. Proceeding with deployment...\nTotal Upload: 0.35 KiB / gzip: 0.26 KiB\nUploaded josan-app (10.46 sec)\nDeployed josan-app triggers (7.34 sec)\n  josan-cockpit.de (custom domain)\n  www.josan-cockpit.de (custom domain)\nCurrent Version ID: 1f6b7d67-7a19-4324-83be-02d52fc66e06"
+    },
+    {
+      "nom": "P7 SCHIRM (production, ecrans authentifies compris — voir le detail)",
+      "ok": true,
+      "exit": 0,
+      "duree_s": 441,
+      "queue": "  vert  lohn-ohne-sitzung  15/15 assertions · 10 refus attendus absorbes\n  vert  lohn-panne  15/15 assertions · 29 refus attendus absorbes\n  vert  lohn-repetition  10/10 assertions\n  vert  lohn-verlauf-temoin  18/18 assertions\n  vert  lohn-vertragsart-steuerklasse  29/29 assertions\n  vert  lohn-zuschlaege-kumul  18/18 assertions\n  vert  netzwerk-ohne-sitzung  19/19 assertions · 167 refus attendus absorbes\nSCHIRM: VERT (PRODUKTION). Rapport: docs/AUTOPILOT/V10/SCHIRM-LETZTER-LAUF.json"
+    }
+  ],
+  "verdict": "VERTE",
+  "schirm_befund": [
+    {
+      "marche": "P5",
+      "mode": "LOKAL",
+      "gespielt": 4,
+      "uebersprungen": [
+        {
+          "sonde": "chrome-handy-daumen",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        },
+        {
+          "sonde": "lohn-absenzen-kategorien",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        },
+        {
+          "sonde": "lohn-ausfallschicht",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        },
+        {
+          "sonde": "lohn-bord-mois-un-jour",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        },
+        {
+          "sonde": "lohn-bord-mois-vide-taux-null",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        },
+        {
+          "sonde": "lohn-bord-taux-virgule",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        },
+        {
+          "sonde": "lohn-buerolohn-doppelzugehoerigkeit",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        },
+        {
+          "sonde": "lohn-ecran-oeil",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        },
+        {
+          "sonde": "lohn-etalon-sechs-flaechen",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        },
+        {
+          "sonde": "lohn-export-bleibt-deutsch",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        },
+        {
+          "sonde": "lohn-funktionen-katalog",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        },
+        {
+          "sonde": "lohn-funktionszusatz-je-mann",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        },
+        {
+          "sonde": "lohn-grundlohn-berechnung",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        },
+        {
+          "sonde": "lohn-klaerung",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        },
+        {
+          "sonde": "lohn-monatsabschluss-datev",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        },
+        {
+          "sonde": "lohn-panne",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        },
+        {
+          "sonde": "lohn-repetition",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        },
+        {
+          "sonde": "lohn-verlauf-temoin",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        },
+        {
+          "sonde": "lohn-vertragsart-steuerklasse",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        },
+        {
+          "sonde": "lohn-zuschlaege-kumul",
+          "motif": "sonde d'ecran authentifie, aucun --profil fourni (jamais celui de la campagne)"
+        }
+      ]
+    },
+    {
+      "marche": "P7",
+      "mode": "PRODUKTION",
+      "gespielt": 24,
+      "uebersprungen": []
+    }
+  ]
+}

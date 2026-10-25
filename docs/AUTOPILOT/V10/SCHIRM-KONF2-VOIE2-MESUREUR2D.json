@@ -1,0 +1,124 @@
+{
+  "joue_le": "2026-09-05T21:29:35.857Z",
+  "rapport": "SCHIRM-KONF2-VOIE2-MESUREUR2D.json",
+  "aufruf": "--serveur --url http://localhost:4195 --profil C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie2 --filtre s20-monatview-konf2",
+  "base": "http://localhost:4195",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "s20-monatview-konf2-voie2",
+      "origine": "S20.fix.json (KONF2) repariert #2 — App.jsx#MonatView, troisieme barre .mp",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "S20-MV : session connectee"
+        },
+        {
+          "ok": true,
+          "phrase": "S20-MV : role Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "S20-MV : STEUERUNG > Monat & Statistik (App.jsx#MonatView) atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "S20-MV : une barre des mois « ‹ | span.mp-l | › » est rendue sur MonatView (lu: [{\"i\":0,\"gewaehlt\":\"September 2026\",\"schluessel\":null,\"pfeile\":[{\"pfeil\":\"‹\",\"fuehrtZu\":null,\"gesperrt\":false},{\"pfeil\":\"›\",\"fuehrtZu\":null,\"gesperrt\":false}]}])"
+        },
+        {
+          "ok": true,
+          "phrase": "S20-MV : la barre nomme le mois choisi (lu: « September 2026 »)"
+        },
+        {
+          "ok": false,
+          "phrase": "S20-MV : le libelle porte sa CLE en title — AAAA-MM (lu: null)"
+        },
+        {
+          "ok": false,
+          "phrase": "S20-MV : chaque fleche QUI MENE quelque part porte le mois ou elle mene (2 ouverte(s), 2 sans nom — lu: [{\"pfeil\":\"‹\",\"fuehrtZu\":null,\"gesperrt\":false},{\"pfeil\":\"›\",\"fuehrtZu\":null,\"gesperrt\":false}])"
+        }
+      ],
+      "mesures": {
+        "s20mv_barres_mp": [
+          {
+            "i": 0,
+            "gewaehlt": "September 2026",
+            "schluessel": null,
+            "pfeile": [
+              {
+                "pfeil": "‹",
+                "fuehrtZu": null,
+                "gesperrt": false
+              },
+              {
+                "pfeil": "›",
+                "fuehrtZu": null,
+                "gesperrt": false
+              }
+            ]
+          }
+        ]
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "ROUGE",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie2",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 5,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-05T22:14:43.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_formular",
+    "grund": "l'ecran ne montre pas le formulaire de connexion (etat « angemeldet ») : il n'y a rien a connecter",
+    "karte": "carte de couloir « s100k2-voie2 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-05T21:13:40.455Z (session copiee : non)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

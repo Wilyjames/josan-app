@@ -1,0 +1,146 @@
+{
+ "tor": "rechnungRepository.ablehnen",
+ "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.ablehnen (src/modules/ln/rechnungRepository.js:192)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "key": 6,
+  "nr": 6,
+  "betrag": 6,
+  "akteur": 6,
+  "baustelle": 6,
+  "grund": 6,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "lnb: ln",
+  "master: verlauf",
+  "lnb: glocke",
+  "qm: ln",
+  "gf: ln"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|lnb|passage|rechnungRepository.ablehnen#kontrolle",
+  "akteur": {
+   "profil": "lnb",
+   "konto": "p-rolle-lnb"
+  },
+  "eingabe": {
+   "key": "23.11-29.11.26|2",
+   "nr": "RE-VT2609-9002",
+   "betrag": 27500,
+   "akteur": "Carla Ihde",
+   "baustelle": "VT2609-B02 Mannheim",
+   "grund": "Vorschlag passt nicht zum Leistungszeitraum des Kastens",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:rechnungzuordnung"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Carla Ihde : le refus motivé d'un Vorschlag auto de Rechnung : la clé est marquée abgelehnt dans l'audit rechnungzuordnung, rien n'est attribué (rechnungRepository.ablehnen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|lnb|ohne-grund|rechnungRepository.ablehnen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "key",
+    "nr",
+    "betrag",
+    "akteur",
+    "baustelle",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|lnb|passage|rechnungRepository.ablehnen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "key",
+    "nr",
+    "betrag",
+    "akteur",
+    "baustelle",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|qm|falscher-akteur|rechnungRepository.ablehnen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "key",
+    "nr",
+    "betrag",
+    "akteur",
+    "baustelle",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|veraltet|rechnungRepository.ablehnen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "key",
+    "nr",
+    "betrag",
+    "akteur",
+    "baustelle",
+    "grund",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-30|lnb|recht-entzogen|rechnungRepository.ablehnen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "key",
+    "nr",
+    "betrag",
+    "akteur",
+    "baustelle",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-03|lnb|monat-zu|rechnungRepository.ablehnen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "key",
+    "nr",
+    "betrag",
+    "akteur",
+    "baustelle",
+    "grund"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

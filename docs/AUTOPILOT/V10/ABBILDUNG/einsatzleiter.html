@@ -1,0 +1,801 @@
+<section class="profil" id="p-einsatzleiter">
+<h2>L'Einsatzleitung — planifier la semaine, geste par geste</h2>
+<p class="lead">Le planificateur de la maison — celui qui pose le Kasten, appelle les hommes au chantier et regarde, après coup, si la Schicht a vraiment eu lieu. Son accueil (<code>startAnsicht</code>, <code>DROLE_START.einsatzleiter="cockpit"</code>, <code>src/lib/roles.js:318</code>) est le Cockpit ; sa fiche de profil dit « Cockpit · Planung · Bilanz · Unterkunft &amp; Fahrgemeinschaft · WhatsApp · Mitteilungen · Anträge (nur Urlaub/Krank/Tausch) » (<code>DROLE_DESC.einsatzleiter</code>, <code>roles.js:59</code>). Son menu réel (<code>DISPO_ALLOW.einsatzleiter</code>, <code>roles.js:184</code>, filtré dans <code>NAVG</code>, <code>src/legacy/App.jsx:1701-1748</code>) : <b>STEUERUNG</b> — Cockpit, Monat &amp; Statistik (pas « Kosten &amp; Erlöse », <code>finanzen</code> lui manque) ; <b>PLANUNG</b> — Wochenplan, Wochen-Übersicht, Wochenbilanz, Baustellen-Postfach, Datencenter, Material-QR, Notation &amp; Stellungnahme (ni « Kraftstoff », ni « Material » plein, ni « Leistungsnachweise » — ces trois écrans lui sont fermés) ; <b>KOMMUNIKATION</b> — WhatsApp, Bestätigungen, Durchführung, Mitteilungen, Anträge, Abwesenheiten (le groupe entier) ; <b>MEINE AUFGABEN</b> ; <b>UNTERKUNFT &amp; FAHRTEN</b> — Unterkunft, Fahrgemeinschaft (le groupe entier) ; <b>FUHRPARK</b> — neuf des onze écrans (Fahrzeugliste, Zuordnung, Übergabe-Protokolle, Fahrzeugpostfach, Führerscheine, ADAC, TÜV &amp; Wartung, Ereignisse, Fahrten — mais ni « Versicherung » ni « Kfz-Kosten », les deux seuls qui portent des euros) ; <b>VERWALTUNG</b> — un seul des cinq écrans, « Lohn (automatisch) », en lecture de suivi ; <b>TEAM</b> — Mein Konto, Showroom. Elle n'a ni « Verlauf » (réservé à master/chefin/teamleiter), ni « Koordination/Ziele/Überwachung » (Teamleiter), ni « Stammdaten », ni « Kraftstoff-Anfragen ». La langue d'écran est celle de la session Dispo (<code>tt()</code>, <code>src/i18n.js</code>) ; les cloches vers les Mitarbeiter, elles, partent dans LA LANGUE DE CHACUN (<code>ttFor(m.sprache, …)</code>) — l'Einsatzleitung écrit en allemand, l'homme lit en turc, polonais ou roumain sans qu'elle ait rien à choisir. Aucun appareil imposé : navigateur de bureau au bureau, téléphone sur le chantier — l'écran est le même, seule la mosaïque se replie.</p>
+
+<h3>Une journée ordinaire</h3>
+<p>06 h 40 — Nina ouvre l'app, elle atterrit sur <b>Cockpit</b> : la date, la semaine active, l'anneau « 14/17 bestätigt », les Einsätze du jour triés par heure, et une colonne WARNUNGEN &amp; KONFLIKTE (<code>src/legacy/App.jsx:2782-3014</code>). Une ligne rouge dit « Emil : Arbeitszeit — weniger als 11 Stunden Ruhe » ; elle clique, l'app l'emmène directement dans le Wochenplan sur ce Kasten (<code>oeffneWarnung</code>, <code>App.jsx:2889-2891</code>). 07 h 05 — dans <b>PLANUNG &gt; Wochenplan</b>, elle pose un nouveau Kasten pour KW37 sur « BS-Nord », fixe l'horaire 07:00-15:00, tape les noms de l'équipe case par case ; chaque pose passe la porte <code>tuerFuerName</code> (documents, formations, disponibilités) avant d'écrire (<code>App.jsx:4739-4827</code>). 07 h 20 — elle coche la colonne « mit Auto » pour le conducteur et pose deux sacs de matériel sur le Kasten ; les deux écritures passent par <code>MATERIAL_SCHREIBT</code>, qui l'inclut (<code>roles.js:554</code>). 07 h 40 — un bandeau « ✍ Stellungnahme offen » apparaît sur le Kasten de Piotr : une notation ouverte le suit, où qu'elle le replanifie (<code>App.jsx:4913-4933</code>, <code>4972</code>). 08 h 10 — chaque homme reçoit sa cloche « Neue Schicht zugewiesen » dans sa langue (<code>schichtZuweisungNotif</code>, <code>src/modules/notifications/ereignisse.js:267</code>) ; l'<b>Unbestätigt-Board</b> affiche 5 lignes en attente ; elle clique « ⏰ Alle erinnern (5) » — cinq App-Mitteilungen partent, cinq liens wa.me s'ouvrent en fond (<code>src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:173-197</code>). 12 h 30 — Sven l'appelle : malade, pas d'AU pour l'instant. Elle ouvre <b>Anträge &gt; Telefonisch gemeldet</b>, saisit « Krankmeldung, 12.09 », statut « genehmigt » immédiatement — c'est le seul type qu'elle décide seule (<code>App.jsx:7063-7218</code>). 16 h 45 — sur <b>Durchführung</b>, elle voit qu'une Klärung du Lohnbüro attend une réponse : « warum wird die Schicht Bürklen 27.08 mit 0 Stunden gezeigt ? » ; elle répond depuis le Kasten même (<code>src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:403-432</code>). 17 h 00 — elle clique « ✓ Alle offenen als durchgeführt bestätigen (18) », puis corrige à la main la seule Schicht annulée en « Nicht durchgeführt · Grund : Wetter » — l'homme reçoit sa cloche, la Fahrgemeinschaft de la journée perd automatiquement son conducteur (<code>DurchfuehrungBoard.jsx:255-279</code>, <code>modules/fahrgemeinschaft/repository.js:878-909</code>). 17 h 30 — dans <b>Unterkunft</b>, elle pose un lit pour le remplaçant arrivé la veille, du 15 au 19.09 ; l'app avertit « Bett doppelt belegt », elle laisse passer — Regel 15 dit « melden, jamais bloquer » (<code>modules/unterkunft/repository.js:214-253</code>).</p>
+
+<h3>Ses fonctions, une par une</h3>
+
+<article class="fn" id="einsatzleiter-cockpit-accueil">
+<h4>Cockpit — la vue du jour (Cockpit › Heute im Einsatz / Warnungen)</h4>
+<dl>
+<dt>Quand</dt><dd>Chaque connexion : c'est l'écran d'atterrissage du profil (<code>startAnsicht("einsatzleiter")</code>, <code>roles.js:314-344</code>). Aussi consulté en cours de journée pour voir « qui doit être où maintenant » et « qu'est-ce qui cloche ».</dd>
+<dt>Avant</dt><dd>Aucun droit d'écriture requis pour LIRE le Cockpit — c'est du socle commun (<code>STATS_BASE</code> lui donne <code>plan/quartal/bilanz/monat/postfach/datencenter</code>, <code>roles.js:135,184</code>) plus l'écran <code>cockpit</code> lui-même. Les deux blocs d'action qu'il contient (bestätigung des Ist-Zeiten, marquer la semaine « abgerechnet ») exigent en revanche le profil <code>["master","chefin","einsatzleiter"]</code> pour le premier (<code>App.jsx:2973</code>) et <code>["master","chefin"]</code> seulement pour le second (<code>App.jsx:2958</code>) — le bouton « als abgerechnet markieren » n'apparaît même pas pour elle.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Ouverture du Cockpit → <code>weekIndexForDate</code> retrouve la semaine du jour, <code>computeWeek</code> calcule Schichten/Netto-h/kritisch (<code>App.jsx:2783-2790</code>).</li>
+<li>Neuf familles de WARNUNGEN sont assemblées : Doppelschicht, absent-mais-planifié, Kasten kritisch, Ausfall sans décision, dépassement ArbZG (&gt;10 h/jour, &lt;11 h de repos), document qui expire, message « Problem », Schicht en statut Problem, conflit de disponibilité (<code>App.jsx:2829-2874</code>).</li>
+<li>Chaque ligne porte un <code>ziel:{view:"plan"|"stamm"|"msgs"}</code> — cliquer une warning ouvre directement l'écran concerné (<code>oeffneWarnung</code>, <code>App.jsx:2889-2891</code>), doctrine du 04.09.2026 (« si c'est cliquable, ouvrable, etc. »).</li>
+<li>Aucune porte repository n'est appelée pour LIRE ; l'écran ne trace rien, c'est un tableau de bord.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien côté Mitarbeiter — c'est une vue interne. Master/chefin voient le même Cockpit avec en plus le bouton « als abgerechnet markieren ».</dd>
+<dt>Et ensuite</dt><dd>Chaque tuile chiffrée (Offene Anträge, Neue Mitteilungen, Unbestätigt) mène vers la fonction correspondante (<code>antr</code>, <code>msgs</code>, <code>unbest</code> via <code>goto</code>). Le bloc « Ist-Zeiten bestätigen » alimente directement le Lohn du mois en cours.</dd>
+<dt>Bords</dt><dd>Aucune semaine pour aujourd'hui → « Für heute ist keine Woche angelegt » (<code>App.jsx:2895,2928</code>), rien ne casse. Une warning sans <code>ziel</code> (l'anniversaire) ouvre une boîte de lecture au lieu de naviguer dans le vide (<code>App.jsx:2889-2891</code>).</dd>
+<dt>Sources</dt><dd><code>src/legacy/App.jsx:2782-3014</code> ; <code>src/lib/roles.js:135,184,314-344</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="einsatzleiter-cockpit-ist-zeiten">
+<h4>Cockpit — bestätigen/ablehnen des Ist-Zeiten hors tolérance</h4>
+<dl>
+<dt>Quand</dt><dd>Un Mitarbeiter a saisi une heure réelle qui s'écarte du plan de plus de <code>istToleranz</code> minutes (15 par défaut) — la ligne apparaît dans le bloc « IST-ZEITEN BESTÄTIGEN » du Cockpit.</dd>
+<dt>Avant</dt><dd>Profil dans <code>["master","chefin","einsatzleiter"]</code> (<code>App.jsx:2973</code>) ; une semaine doit exister pour ce jour.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Cockpit → frage(« Ist-Zeiten bestätigen ? ») nomme l'homme, le plan, l'écart (<code>App.jsx:2984-2989</code>).</li>
+<li>OK → <code>setIst({...ist,[id]:{...r,st:"ok"}})</code> — écriture directe de <code>state:ist</code>, pas de porte repository dédiée ici.</li>
+<li>« ablehnen » exige un motif obligatoire (<code>eingabe:{pflicht:true}</code>) → <code>st:"abgelehnt"</code>, motif gardé (<code>App.jsx:2993-2999</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien de notifié explicitement à l'écran de l'homme au moment du clic — l'heure confirmée entre silencieusement dans le calcul du Lohn du mois ; un refus retire l'heure du calcul.</dd>
+<dt>Et ensuite</dt><dd>Une Ist-Zeit confirmée « ok » est « exactement ce que le Lohn paiera » (doctrine citée dans <code>DurchfuehrungBoard.jsx:114-122</code>) — elle nourrit <code>lib/lohn.js</code>.</dd>
+<dt>Bords</dt><dd>Double confirmation : le bloc se vide dès la première écriture, pas de doublon possible depuis cet écran.</dd>
+<dt>Sources</dt><dd><code>src/legacy/App.jsx:2973-3000</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="einsatzleiter-plan-semaine-naviguer">
+<h4>Wochenplan › WeekPicker — choisir la semaine</h4>
+<dl>
+<dt>Quand</dt><dd>Avant toute pose de Kasten : il faut être sur la bonne KW.</dd>
+<dt>Avant</dt><dd>Aucun droit particulier — lecture du socle <code>plan</code> (<code>STATS_BASE</code>). Le sélecteur n'apparaît que si <code>data.weeks.length</code> &gt; 0.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>‹ / › déplacent l'index de semaine (<code>setWi</code>) ; un <code>&lt;select&gt;</code> liste toutes les <code>data.weeks</code> par <code>weekLabel</code> (<code>App.jsx:1684-1691</code>).</li>
+<li>Aucune écriture, aucune trace : c'est une navigation pure.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien — purement local à l'écran de l'Einsatzleitung.</dd>
+<dt>Et ensuite</dt><dd>Détermine la semaine que lisent/écrivent Wochenplan, Wochenbilanz, WhatsApp, Unbestätigt, Kraftstoff (Lesen), Material, LN, Durchführung — tous les écrans du bloc <code>["plan","bilanz","wa","unbest","fuel","material","ln","durchfuehrung"]</code> (<code>App.jsx:2536</code>).</dd>
+<dt>Bords</dt><dd>Bornes désactivées en butée (première/dernière semaine, <code>disabled</code>) — impossible de sortir du tableau.</dd>
+<dt>Sources</dt><dd><code>src/legacy/App.jsx:1677-1692,2536</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="einsatzleiter-plan-kasten-poser">
+<h4>Wochenplan › Kasten — poser une nouvelle case de chantier</h4>
+<dl>
+<dt>Quand</dt><dd>Une nouvelle Baustelle démarre, ou il faut ouvrir un jour supplémentaire pour une équipe.</dd>
+<dt>Avant</dt><dd>Domaine <code>plan</code> — <code>DISPO_PLAN_SCHREIBT=["master","chefin","teamleiter","einsatzleiter"]</code> (<code>roles.js:546,703</code>) ; sans ce droit, <code>nurLesen</code> bloque le geste net (<code>App.jsx:4010</code> : « if(nurLesen)return »). Le mois de la date visée ne doit pas être clos (<code>monatSperrt</code> pour <code>addForDay</code>, <code>App.jsx:4011</code>).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Wochenplan → bouton « + Kasten » ou « + » sur un jour → <code>addB()</code>/<code>addForDay(d)</code> (<code>App.jsx:4010-4011</code>).</li>
+<li><code>mut(w=&gt;w.blocks.push(emptyBlock()))</code> écrit un Kasten VIDE dans <code>state:week:&lt;KW&gt;</code>.</li>
+<li>Trace immédiate : <code>logEreignis({domaene:"plan",aktion:"kasten_angelegt",…})</code>, code lisible « Kasten angelegt » (<code>App.jsx:4007-4009</code>, libellé <code>AKTION_LABEL.kasten_angelegt</code>, <code>modules/verlauf/aktionen.js:196</code>).</li>
+<li>Aucune cloche — le Kasten est encore vide, personne n'y est posé.</li>
+<li><code>openKasten(idx)</code> déroule aussitôt le détail pour la saisie.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien chez le Mitarbeiter tant que personne n'est nommé dessus. La Statistik/le Lohn ne voient rien non plus — un Kasten vide ne pèse nulle part.</dd>
+<dt>Et ensuite</dt><dd>Ouvre la porte à « affecter un homme » (setP), « nommer le chantier » (setTitle/setAddr), « poser du matériel » (mutMat) et — une fois une adresse posée — au calcul de coût du chantier (<code>tagesKosten</code>) que lit le Statistiker.</dd>
+<dt>Bords</dt><dd>Mois clos → refus muet côté <code>addForDay</code> (<code>monatSperrt</code>) ; profil sans le domaine <code>plan</code> → le bouton lui-même n'écrit rien (<code>nurLesen</code>). Pas de double-clic problématique : chaque clic pousse un Kasten distinct dans le tableau, mais la doctrine de la maison veut qu'un double-clic n'en crée qu'un — vérifié dans les Kasten déjà posés (assignation), pas dans la création elle-même.</dd>
+<dt>Sources</dt><dd><code>src/legacy/App.jsx:4007-4011</code> ; <code>src/lib/roles.js:546,703</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="einsatzleiter-plan-kasten-nommer">
+<h4>Wochenplan › Kasten — nommer le chantier et son adresse</h4>
+<dl>
+<dt>Quand</dt><dd>Après la pose d'un Kasten vide, ou pour corriger le nom d'un chantier (renommage, déménagement).</dd>
+<dt>Avant</dt><dd>Domaine <code>plan</code> (même garde que la pose).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Champ « Baustelle » du Kasten → <code>setTitle(bi,val)</code> (<code>App.jsx:4261-4289</code>).</li>
+<li>Si le titre change et qu'une adresse existait sous l'ANCIEN nom (<code>stammdaten.baustellenAdr</code>, une carte clé-par-nom), elle est DÉPLACÉE — jamais dupliquée — vers le nouveau nom ; ligne de Verlauf <code>baustellen_adresse_verschoben</code> (<code>App.jsx:4277-4285</code>).</li>
+<li>Pour chaque jour déjà actif de la Schicht, une notification « aenderung » est armée avant l'écriture (<code>meldeAenderung</code>) — la Bestätigung existante devient caduque.</li>
+<li>Champ « Adresse » → <code>setAddr(bi,v)</code> : écrit l'adresse et invalide TOUS les trajets calculés vers l'ancienne adresse via <code>distanzRepository.adresseGeaendert</code> (<code>App.jsx:4290-4299</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Chaque homme déjà posé sur un jour actif de ce Kasten reçoit une cloche « Zeit/Ort/Datum wurde geändert » nommant CE QUI a changé (Uhrzeit/Treffpunkt/Ort/Datum) et « bitte diesen Tag erneut bestätigen » (<code>src/modules/notifications/ereignisse.js:278-306</code>) ; sa Bestätigung repasse « geändert ».</dd>
+<dt>Et ensuite</dt><dd>Réveille l'Unbestätigt-Board (le jour redevient « à confirmer ») ; l'adresse alimente le calcul de distance/carburant lu par le Statistiker et par Kraftstoff.</dd>
+<dt>Bords</dt><dd>Renommage sans <code>setStammdaten</code> fourni → le déplacement d'adresse est simplement sauté (garde <code>if(!nurLesen&amp;&amp;setStammdaten&amp;&amp;…)</code>) ; aucune double adresse n'est jamais créée pour un même nom.</dd>
+<dt>Sources</dt><dd><code>src/legacy/App.jsx:4261-4299</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="einsatzleiter-plan-equipe-affecter">
+<h4>Wochenplan › Kasten — affecter un homme à une cellule (l'équipe)</h4>
+<dl>
+<dt>Quand</dt><dd>Le geste central de la planification : taper un nom dans une case du Kasten, un jour donné.</dd>
+<dt>Avant</dt><dd>Domaine <code>plan</code>. Le mois de la date visée doit être ouvert (<code>monatSperrt(d)</code>, refus SANS exception, « pas même la colonne mit Auto », <code>App.jsx:4743</code>). La cellule passe la porte <code>zellenEntscheidung</code> (<code>App.jsx:4775-4778</code>), qui appelle <code>tuerFuerName</code> — laquelle refuse un homme dont le document Pflicht manque/a expiré, qui est en congé/malade ce jour-là, ou qui n'est pas <code>planbar</code> selon le régime documentaire (<code>dokumentRegel</code>).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Wochenplan → Kasten ouvert → case « Nom » d'un jour → frappe → <code>setP(bi,pi,d,"gemeldet",v)</code> (<code>App.jsx:4739-4827</code>).</li>
+<li><code>zellenEntscheidung</code> vérifie le nom via <code>tuer(ma,dayDate(week.monday,d),funktion,name)</code> ; refus → <code>zellenRefusText</code> affiche le motif exact en toast rouge, RIEN n'est écrit (<code>App.jsx:4778</code>).</li>
+<li>Accepté : si une personne est retirée de la case, <code>meldeEntfernt</code> avertit celui qui en sort ; trace <code>schicht_entfernt</code> (vorher=nom retiré) (<code>App.jsx:4783-4792</code>, libellé <code>AKTION_LABEL.schicht_entfernt</code>, <code>aktionen.js:290</code>).</li>
+<li>Si une personne est posée, trace <code>schicht_zugewiesen</code> (vorher=ancien occupant, nachher=nom) (<code>App.jsx:4793-4803</code>, libellé <code>aktionen.js:294</code>).</li>
+<li>Une pose NEUVE sur la cellule (pas une simple correction orthographique du même nom) déclenche <code>schichtZuweisungNotif</code> vers <code>ma:&lt;id&gt;</code> (<code>App.jsx:4823-4826</code>).</li>
+<li>Écriture finale de la cellule : <code>mut(w=&gt;Object.assign(w.blocks[bi].pers[pi].perDay[d],e.patch))</code>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Mitarbeiter reçoit « Neue Schicht zugewiesen — bitte bestätigen » (priorité <i>wichtig</i>) dans sa langue, avec un lien direct vers son onglet plan (<code>ereignisse.js:267-276</code>). Le Cockpit/Unbestätigt-Board de l'Einsatzleitung reflète aussitôt un nouveau nom « à confirmer ».</dd>
+<dt>Et ensuite</dt><dd>Déclenche la chaîne Bestätigung → Durchführung → Ist → Lohn ; réveille aussi la colonne 🏠 (Unterkunft) et « mit Auto » (Fahrgemeinschaft/Kraftstoff) pour cette personne ce jour-là.</dd>
+<dt>Bords</dt><dd>Un nom en cours de frappe qui est le PRÉFIXE d'un nom connu n'est pas jugé — la porte attend le nom complet (n°423, <code>App.jsx:4771-4774</code>). Mois clos → refus sur TOUS les champs, même « mit Auto ». Simulation active (<code>sim</code>) → le geste est intercepté et rejoué comme hypothèse, sans écrire réellement (<code>App.jsx:4750-4769</code>).</dd>
+<dt>Sources</dt><dd><code>src/legacy/App.jsx:3819-3873,4739-4827</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="einsatzleiter-plan-jour-desactiver">
+<h4>Wochenplan › Kasten — désactiver un jour</h4>
+<dl>
+<dt>Quand</dt><dd>Un jour du Kasten n'a finalement plus lieu (client annule, pas de personnel).</dd>
+<dt>Avant</dt><dd>Domaine <code>plan</code>.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Vider l'horaire d'un jour actif → <code>toggleDay(bi,d)</code> (<code>App.jsx:4300-4334</code>).</li>
+<li>Si des hommes ou du matériel sont posés ce jour-là, une boîte <code>frage()</code> NOMME qui sera retiré et combien de lignes de matériel partent avec le jour (<code>App.jsx:4321-4328</code>).</li>
+<li>Confirmé → <code>meldeEntfernt</code> pour chaque homme retiré + trace <code>tag_deaktiviert</code> (vorher = noms, nachher = null) (<code>App.jsx:4329-4334</code>, libellé <code>aktionen.js:314</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Chaque homme retiré reçoit « Aus Schicht entfernt » ; le matériel du jour disparaît du plan (Material-Manager le voit sortir de sa liste).</dd>
+<dt>Et ensuite</dt><dd>Réactiver ensuite le même jour (07:00-15:00 par défaut) repasse les anciens confirmés en « geändert » — à re-confirmer.</dd>
+<dt>Bords</dt><dd>Aucune personne ni matériel posés ce jour → désactivation silencieuse, aucune boîte de confirmation.</dd>
+<dt>Sources</dt><dd><code>src/legacy/App.jsx:4300-4338</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="einsatzleiter-plan-schicht-supprimer">
+<h4>Wochenplan › Kasten — supprimer un jour de Schicht (miniature ×)</h4>
+<dl>
+<dt>Quand</dt><dd>Retirer proprement un seul jour d'un Kasten multi-jours, avec cascade documentée.</dd>
+<dt>Avant</dt><dd>Domaine <code>plan</code> ; mois ouvert (<code>monatSperrt</code> refuse AVANT même d'ouvrir la boîte de confirmation, <code>App.jsx:4060-4067</code>).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Clic sur la miniature « × » d'un jour → <code>delSchicht(bi,d)</code> (<code>App.jsx:4060-4098</code>).</li>
+<li>Si c'est le DERNIER jour actif du Kasten, la fonction bascule directement sur <code>delB(bi)</code> — la suppression du dernier jour EST la suppression de la Baustelle (<code>App.jsx:4073</code>, doctrine n°326 : « le même fait que le libellé du bouton »).</li>
+<li>Sinon, <code>frage()</code> nomme : le jour, le titre, combien de personnes seront retirées ET NOMMÉES, combien de lignes de Material datées de ce jour partent avec, et dit « Dieser Schritt ist unwiderruflich » (<code>App.jsx:4089-4098</code>).</li>
+<li>OK → <code>delSchichtAusfuehren(bi,d)</code> : avertit chaque homme retiré, trace <code>schicht_geloescht</code> (vorher = noms, nachher = null, détails : baustelle, personnes, nombre de lignes matériel) (<code>App.jsx:4019-4059</code>, libellé <code>aktionen.js:292</code>), vide le jour et retire le matériel daté (<code>mat=(z.mat||[]).filter(x=&gt;!(…))</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Les hommes retirés reçoivent « Aus Schicht entfernt » ; le Material-Manager voit les lignes du jour disparaître de sa mosaïque.</dd>
+<dt>Et ensuite</dt><dd>Ferme le détail (<code>setOpenBi(null)</code>) ; libère la place pour un nouveau jour éventuel.</dd>
+<dt>Bords</dt><dd>La garde du mois clos est répétée DEUX FOIS (au clic, et à nouveau dans <code>delSchichtAusfuehren</code> rappelé par la boîte) — au cas où la clôture du mois tomberait entre les deux ticks (<code>App.jsx:4023-4024</code>).</dd>
+<dt>Sources</dt><dd><code>src/legacy/App.jsx:4019-4098</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="einsatzleiter-plan-kasten-dupliquer">
+<h4>Wochenplan › Kasten — dupliquer un Kasten</h4>
+<dl>
+<dt>Quand</dt><dd>Une équipe reprend le lendemain sur la même Baustelle : au lieu de tout retaper, on duplique.</dd>
+<dt>Avant</dt><dd>Domaine <code>plan</code>.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Bouton « dupliquer » du Kasten → <code>dupB(bi)</code> (<code>App.jsx:4123-4193</code>).</li>
+<li><code>frage()</code> AVANT toute écriture : « Baustellenkasten duplizieren ? », précise que les fils de chat et Bestätigungen des Kasten suivants se décalent numériquement mais gardent leur Baustelle (<code>App.jsx:4143-4145</code>).</li>
+<li>Confirmé → copie profonde du bloc, jours réinitialisés (status/kritisch/LN/LO/RE vidés) ; CHAQUE nom copié repasse par <code>tuerFuerName</code> sur le MÊME jour — un homme que la porte refuserait (congé, document expiré) est retiré de la copie, son poste RESTE ouvert (<code>App.jsx:4147-4163</code>).</li>
+<li><code>w.blocks.splice(bi+1,0,cp)</code> insère la copie juste après l'original ; trace <code>kasten_dupliziert</code> (nomme aussi qui a été écarté et pourquoi) (<code>App.jsx:4172-4175</code>, libellé <code>aktionen.js:197</code>).</li>
+<li>Les fils de chat ET les Bestätigungen de TOUS les Kasten suivants sont décalés d'un cran par <code>chatRepository.bloeckeVerschieben</code> et <code>bestaetigungRepository.bloeckeVerschieben</code> (<code>App.jsx:4181,4193</code>) — sinon un homme confirmé sur le Kasten voisin retomberait « offen ».</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Un toast liste les personnes écartées de la copie avec leur motif exact (« ⛔ Nom kann nicht eingeplant werden — … »). Les personnes déjà confirmées sur d'autres Kasten de la semaine ne voient RIEN changer côté statut malgré le décalage d'index.</dd>
+<dt>Et ensuite</dt><dd>Le Kasten dupliqué suit le cycle normal (Bestätigung → Durchführung) comme n'importe quel autre.</dd>
+<dt>Bords</dt><dd>Duplication sans confirmation impossible (question posée AVANT toute écriture, rien à rattraper si « Abbrechen »). Duplication en cascade (dupliquer un Kasten déjà dupliqué) fonctionne à l'identique, chaque copie repassant la porte pour son propre jour.</dd>
+<dt>Sources</dt><dd><code>src/legacy/App.jsx:4099-4193</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="einsatzleiter-plan-baustelle-supprimer">
+<h4>Wochenplan › Kasten — supprimer une Baustelle entière (delB, cascade)</h4>
+<dl>
+<dt>Quand</dt><dd>Un chantier s'arrête définitivement, ou un Kasten a été posé par erreur.</dd>
+<dt>Avant</dt><dd>Domaine <code>plan</code>. Aucune restriction de mois côté écran ici (la cascade traite chaque référence individuellement).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>« × » du Kasten (ou dernier jour supprimé) → <code>delB(bi)</code> (<code>App.jsx:4194-4260</code>).</li>
+<li>Verrou SYNCHRONE posé sur <code>loeschLaeuft.current</code> AVANT même la question — un second clic pendant la cascade est ignoré (doctrine S77, « une seule cascade, pas deux », <code>App.jsx:4200-4201,4214</code>).</li>
+<li><code>baustellenLoeschplan(data.weeks,{weekTag,bi,baustelle})</code> calcule TOUS les Kasten de TOUTES les semaines qui portent ce nom de chantier.</li>
+<li><code>frage()</code> exige de TAPER le mot « LÖSCHEN » (<code>wort:tt("LÖSCHEN")</code>) — nomme le nombre de Kasten touchés, et dit « ne se répare que par un backup », « unwiderruflich » (<code>App.jsx:4208-4210</code>).</li>
+<li>Confirmé → <code>baustelleSidecarsLoeschen(plan,{wer,grund})</code> purge ~50 magasins KV : Material/QR, Rückgaben, LN, Dateien, Zuordnungen, notifications (<code>App.jsx:4243</code>). Le Kasten n'est retiré de <code>weeks</code> qu'APRÈS cette purge.</li>
+<li>Chaque homme qui avait un nom sur un des Kasten reçoit <code>baustelleGeloeschtNotif</code>, priorité <i>kritisch</i> (<code>App.jsx:4248-4249</code>, <code>notifications/ereignisse.js:232-241</code>).</li>
+<li>Trace <code>baustelle_geloescht</code> (libellé <code>aktionen.js:99</code>), acteur = la PERSONNE de session, jamais le rôle (doctrine n°130, <code>App.jsx:4242</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Chaque Mitarbeiter concerné reçoit « Baustelle aus dem Plan entfernt » en priorité kritisch. Le Statistiker perd cette Baustelle de son Rentabilitäts-écran ; le LN-Management la voit passer « ohne Baustelle ».</dd>
+<dt>Et ensuite</dt><dd>Cascade croisée avec Material (retours forcés « Rückgabe fällig »), Verlauf (ligne <code>baustelle_geloescht</code> séparée de l'audit courant), Postfach (pièces archivées « Baustelle entfallen », JAMAIS détruites).</dd>
+<dt>Bords</dt><dd>Un second clic sur le « × » pendant la cascade est purement ignoré (verrou synchrone). Échec réseau/collision → <code>schreibFehlerText</code> traduit l'erreur technique en phrase lisible au lieu d'un nom de clef KV brut, ET le verrou se libère dans TOUS les cas (<code>finally</code>, <code>App.jsx:4256-4259</code>) — un Kasten dont la cascade a échoué reste repris.</dd>
+<dt>Sources</dt><dd><code>src/legacy/App.jsx:4194-4260</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="einsatzleiter-plan-semaine-copier">
+<h4>Wochenplan — copier la semaine (+7 jours)</h4>
+<dl>
+<dt>Quand</dt><dd>La semaine suivante reprend globalement le même plan.</dd>
+<dt>Avant</dt><dd>Domaine <code>plan</code>.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Bouton « Woche kopieren → +7 Tage » → <code>copyWeek(wi,tuerFuerName)</code> (<code>App.jsx:5747-5749</code>).</li>
+<li>Chaque nom copié repasse, jour par jour, par la MÊME porte que la pose manuelle — un homme refusé sur le nouveau jour (congé posé entretemps, document qui expire) n'est pas recopié, le poste reste marqué à pourvoir (<code>App.jsx:1279-1297</code>).</li>
+<li>Trace <code>woche_kopiert</code>, nommant ce qui n'a pas suivi la copie et pourquoi.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Chaque homme copié reçoit une nouvelle cloche de Bestätigung sur la semaine +7 comme s'il venait d'être posé.</dd>
+<dt>Et ensuite</dt><dd>Démarre un nouveau cycle Bestätigung → Durchführung pour la semaine copiée.</dd>
+<dt>Bords</dt><dd>Un poste écarté à la copie n'efface pas le Kasten — il reste ouvert, visible « (offen) », à repourvoir à la main.</dd>
+<dt>Sources</dt><dd><code>src/legacy/App.jsx:1279-1297,5747-5749</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="einsatzleiter-plan-material-auto">
+<h4>Wochenplan › Kasten — Material posé et colonne « mit Auto »</h4>
+<dl>
+<dt>Quand</dt><dd>En composant l'équipe d'un jour : qui prend le volant, quel matériel part avec l'équipe.</dd>
+<dt>Avant</dt><dd>Domaine <code>material</code> pour le Material du Kasten — <code>MATERIAL_SCHREIBT=["master","chefin","teamleiter","einsatzleiter","material"]</code> l'inclut (<code>roles.js:554,704</code>) ; la case « mit Auto » relève du domaine <code>plan</code> (elle aussi écrite via <code>setP</code>).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Case « mit Auto » cochée pour une personne du jour → <code>setP(bi,pi,d,"auto",v)</code>, écrite via <code>mutAuto</code> (branche séparée de <code>mut</code>, <code>App.jsx:4827</code>).</li>
+<li>Ligne de Material ajoutée au Kasten → <code>mutMat(fn,tagWert)</code> ; refuse si le mois du jour visé est clos (<code>matSperrt</code>, <code>App.jsx:3974-3982</code>).</li>
+<li>Une notification « Material geplant » part une fois par Schicht-jour et par session (dédup, <code>matNotifiziert</code>, <code>App.jsx:3241</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Kraftstoff LIT la colonne « mit Auto » (Wochenplan en lecture seule, colonne dédiée, <code>DROLE_DESC.kraftstoff</code>) pour savoir qui a un véhicule à ravitailler. Le Material-Manager voit la ligne posée dans SA vue « Material je Woche ».</dd>
+<dt>Et ensuite</dt><dd>« mit Auto » nourrit le calcul de coût carburant du Kasten (<code>tagesKosten</code>, distance × consommation, <code>App.jsx:3339-3462</code>), lu au final par le Statistiker.</dd>
+<dt>Bords</dt><dd>Mois clos → refus qui nomme le mois, sur les deux gestes.</dd>
+<dt>Sources</dt><dd><code>src/legacy/App.jsx:3339-3462,3960-3982,4827</code> ; <code>roles.js:554,704</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="einsatzleiter-plan-stellungnahme-banner">
+<h4>Wochenplan › Kasten — bandeau Stellungnahme ouverte</h4>
+<dl>
+<dt>Quand</dt><dd>Un incident a ouvert une demande de Stellungnahme sur un homme (Notation) — le bandeau le rappelle partout où elle le replanifie, PAS seulement sur le chantier d'origine.</dd>
+<dt>Avant</dt><dd>Lecture seule pour l'Einsatzleitung ; jamais bloquant, jamais montré au Mitarbeiter (décision du 08.08.2026).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Kasten ouvert → <code>hatOffeneStellungnahme(st,title)</code> teste si une Stellungnahme ouverte concerne ce chantier ou une personne posée dessus (<code>App.jsx:4913-4933</code>).</li>
+<li>Si oui, un chip « ✍ Stellungnahme offen (N) » avec les noms concernés, et le message « benannt heißt nicht schuldig » (<code>App.jsx:4932-4933</code>).</li>
+<li><code>&lt;StellungnahmeBanner baustelle={title} mitarbeiter={…}/&gt;</code> détaille le bandeau (<code>App.jsx:4972</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien chez le Mitarbeiter — la Stellungnahme reste une affaire GF/Notation, jamais affichée dans son écran.</dd>
+<dt>Et ensuite</dt><dd>Renvoie vers l'écran « Notation &amp; Stellungnahme » (<code>notation</code>, dans son menu PLANUNG) pour le suivi complet — un module qu'elle voit mais dont la décision finale (Schuldfrage) appartient à la GF.</dd>
+<dt>Bords</dt><dd>Le bandeau suit L'HOMME, pas le chantier d'origine — replanifier ailleurs le montre encore.</dd>
+<dt>Sources</dt><dd><code>src/legacy/App.jsx:174-176,3232,4913-4933,4971-4972</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="einsatzleiter-plan-fuhrpark-lecture">
+<h4>Fuhrpark — lire véhicules et Führerscheine en planifiant</h4>
+<dl>
+<dt>Quand</dt><dd>En composant une équipe : qui a un véhicule disponible, dont le permis n'a pas expiré, dont le TÜV est en règle.</dd>
+<dt>Avant</dt><dd>Neuf des onze vues Fuhrpark sont dans son menu (<code>DISPO_ALLOW.einsatzleiter</code>, <code>roles.js:184</code>) : Fahrzeugliste, Zuordnung Auto↔MA, Übergabe-Protokolle, Fahrzeugpostfach, Führerscheine, ADAC, TÜV &amp; Wartung, Ereignisse, Fahrten. « Versicherung » et « Kfz-Kosten » lui manquent — les deux seuls écrans du groupe qui portent des euros.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Wochenplan → <code>useFuhrpark()</code> charge le parc en même temps que le plan (<code>App.jsx:3288-3290</code>).</li>
+<li>Aucune écriture possible depuis ces vues : <code>FUHRPARK_SCHREIBT=["master","chefin","fuhrpark"]</code> ne la contient pas (<code>roles.js:678</code>) — les onze écrans se montrent, les commandes d'écriture y sont neutralisées.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien — c'est une lecture qui alimente ses propres décisions de plan.</dd>
+<dt>Et ensuite</dt><dd>Un permis expiré ou un véhicule en Werkstatt influence directement qui elle pose « mit Auto » sur un Kasten.</dd>
+<dt>Bords</dt><dd>Toute tentative d'écrire depuis ces écrans (créer/modifier une fiche véhicule) est neutralisée côté commande — c'est le Fuhrpark-Manager qui en répond.</dd>
+<dt>Sources</dt><dd><code>src/lib/roles.js:184,672-678</code> ; <code>src/legacy/App.jsx:3288-3290</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="einsatzleiter-quartal-bilanz-lecture">
+<h4>Wochen-Übersicht &amp; Wochenbilanz — lecture, huit blocs sur neuf</h4>
+<dl>
+<dt>Quand</dt><dd>Vue d'ensemble du trimestre (Kalender de KW cliquables) et bilan chiffré de la semaine.</dd>
+<dt>Avant</dt><dd>Socle commun (<code>STATS_BASE</code>). La Wochenbilanz est découpée en 9 blocs (01 à 09) ; <code>BILANZ_SECS.einsatzleiter=["01","02","03","05","06","07","08","09"]</code> — TOUT SAUF LE BLOC 04, celui qui affiche des euros (Kraftstoff), explicitement refusé « au profil qui planifie » (<code>roles.js:566-569,595</code>).</dd>
+<dt>Étapes</dt><dd><ol>
+<li><code>bilanzAbschnitte("einsatzleiter")</code> rend exactement ces huit codes (<code>roles.js:619-620</code>).</li>
+<li>L'écran <code>showSec</code> (App.jsx) filtre les sections affichées sur cette liste — pas de garde supplémentaire côté composant : la matrice décide seule.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien — lecture pure.</dd>
+<dt>Et ensuite</dt><dd>Ces mêmes chiffres (heures, Einsätze, doubles) sont ceux que consulte le Statistiker pour la Rentabilität, en plus du bloc 04 qui lui reste propre.</dd>
+<dt>Bords</dt><dd>Un profil que la matrice ignorerait ne recevrait RIEN (pas le socle par défaut) — ce n'est pas le cas ici, elle est nommément servie.</dd>
+<dt>Sources</dt><dd><code>src/lib/roles.js:556-620</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="einsatzleiter-unbest-board-lecture">
+<h4>Bestätigungen › Unbestätigt-Board — qui n'a pas confirmé</h4>
+<dl>
+<dt>Quand</dt><dd>Chaque matin, ou après une pose de Kasten, pour savoir qui manque encore à l'appel.</dd>
+<dt>Avant</dt><dd>Vue <code>unbest</code> dans son menu (<code>DISPO_ALLOW.einsatzleiter</code>). Lecture pure.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Une ligne par homme en attente (offen/pendeln/geändert), avec ancienneté de l'envoi (<code>gesendetAm</code>), deadline 24 h, stufe d'escalade (0 à 3, « Eskalation Teamleitung » à partir de 3) — <code>stundenBisNaechste</code> commande l'escalade par le temps qui reste avant la Schicht la plus proche, pas par le nombre de rappels (<code>UnbestaetigtBoard.jsx:43-70,332-370</code>).</li>
+<li>Un chip « N neu seit Bestätigung » signale les Schichten posées APRÈS que l'homme a confirmé sa semaine — elles ne comptent pas comme relancées de son fait (<code>UnbestaetigtBoard.jsx:320-330</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien encore — c'est une lecture qui prépare les gestes de relance/validation.</dd>
+<dt>Et ensuite</dt><dd>Alimente « Alle erinnern », « Rückmeldung erfassen » et la file de validation.</dd>
+<dt>Bords</dt><dd>Sans droit d'écriture (<code>darf=false</code>), le message « Nachträglich bestätigt nur die Einsatzleitung — diesem Profil fehlt das Schreibrecht » s'affiche AU LIEU du bouton disparu (S38) — le refus se dit à l'écran, pas seulement au réseau (<code>UnbestaetigtBoard.jsx:104-105,308-309</code>).</dd>
+<dt>Sources</dt><dd><code>src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:1-104,289-347</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="einsatzleiter-unbest-erinnern">
+<h4>Bestätigungen — relancer tous les non-confirmés (⏰ Alle erinnern)</h4>
+<dl>
+<dt>Quand</dt><dd>Une échéance approche et plusieurs hommes n'ont pas répondu.</dd>
+<dt>Avant</dt><dd>Domaine <code>bestaetigung</code> — <code>["master","chefin","einsatzleiter"]</code> (<code>roles.js:708</code>). Bouton visible seulement s'il reste des « à relancer » (ceux qui ont explicitement refusé ne se relancent pas — ils se REMPLACENT).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Clic « ⏰ Alle erinnern (N) » → <code>frage()</code> nomme tous les destinataires (<code>UnbestaetigtBoard.jsx:172-181</code>).</li>
+<li>Confirmé → une App-Mitteilung « ⏰ Wochenplan bestätigen · KW N offen » part pour chacun, dans SA langue (<code>ttFor</code>), puis <code>rueckRepository.erinnern(week.tag, noms)</code> monte le stufe d'escalade (<code>UnbestaetigtBoard.jsx:184-190</code>).</li>
+<li>Pour chaque homme joignable, un lien wa.me pré-rempli s'ouvre en onglet séparé — l'app ne parle pas à WhatsApp, elle prépare le texte (<code>UnbestaetigtBoard.jsx:192-193</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Chaque homme reçoit la mitteilung et, s'il a un numéro, un message WhatsApp pré-rempli listant ses Schichten en attente.</dd>
+<dt>Et ensuite</dt><dd>Le stufe monté fait passer la ligne au rouge/orange sur l'Unbestätigt-Board, jusqu'à l'escalade Teamleiter.</dd>
+<dt>Bords</dt><dd>Personne à relancer (<code>zuErinnern.length===0</code>) → le bouton n'apparaît pas.</dd>
+<dt>Sources</dt><dd><code>src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:162-198</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="einsatzleiter-unbest-rueckmeldung-erfassen">
+<h4>Bestätigungen — saisir une réponse au nom du Mitarbeiter (stellvertretend)</h4>
+<dl>
+<dt>Quand</dt><dd>Un homme répond par téléphone ou WhatsApp plutôt que dans l'app.</dd>
+<dt>Avant</dt><dd>Domaine <code>bestaetigung</code> (le SEUL profil non-direction à l'avoir : <code>["master","chefin","einsatzleiter"]</code>, <code>roles.js:708</code>). Motif obligatoire si la Schicht concernée est DÉJÀ PASSÉE ou en cas de refus (l'homme ne peut plus répondre lui-même, ou la maison doit dire pourquoi elle n'a pas retenu sa réponse) — pas obligatoire pour un accord à venir (<code>UnbestaetigtBoard.jsx:384-393</code>).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>« 💬 Rückmeldung erfassen » sur une ligne → panneau : source (whatsapp/telefon/…), motif, choix « ganze Woche » ou Schicht par Schicht (<code>UnbestaetigtBoard.jsx:394-441</code>).</li>
+<li><code>rueckmeldungErfassen({week,drole,schreibRechte,rueckmeldung})</code> — la commande de la maison (<code>befehle.js</code>), pas une écriture directe (<code>UnbestaetigtBoard.jsx:206-210</code>).</li>
+<li>Trace <code>whatsapp_rueckmeldung_erfasst</code>, écrite PAR LE REPOSITORY (<code>befehle.js:262-263</code>, libellé <code>aktionen.js:353</code>).</li>
+<li>Rien n'est encore appliqué au plan — la réponse attend en file de VALIDATION (<code>toast(tt("… wartet auf Validierung durch die Einsatzleitung"))</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Aucune cloche à ce stade — c'est une saisie interne qui attend encore la validation.</dd>
+<dt>Et ensuite</dt><dd>Apparaît dans la section « WHATSAPP-RÜCKMELDUNGEN — VALIDIERUNG EINSATZLEITUNG » pour la fonction suivante.</dd>
+<dt>Bords</dt><dd>Sans motif sur une Schicht passée ou un refus → le bouton « Ganze Woche abgelehnt »/« Schicht ✕ » reste désactivé (<code>sperrtAblehnen</code>).</dd>
+<dt>Sources</dt><dd><code>src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:199-215,384-441</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="einsatzleiter-unbest-valider">
+<h4>Bestätigungen — Validieren &amp; übernehmen (appliquer une réponse recueillie)</h4>
+<dl>
+<dt>Quand</dt><dd>Une réponse saisie stellvertretend attend d'être appliquée réellement au plan.</dd>
+<dt>Avant</dt><dd>Domaine <code>bestaetigung</code>.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>« ✓ Validieren &amp; übernehmen » sur une ligne de la file → <code>frage()</code> « Bist du sicher ? » sans mot d'irréversibilité — la réponse reste révisable (<code>UnbestaetigtBoard.jsx:231-241</code>).</li>
+<li><code>rueckmeldungValidieren({week,drole,schreibRechte,id,entschiedenVon})</code> — la commande applique la réponse comme une Bestätigung de l'app.</li>
+<li>Trace <code>whatsapp_rueckmeldung_validiert</code>, avec les compteurs de Schichten touchées (<code>befehle.js:296</code>, libellé <code>aktionen.js:354</code>).</li>
+<li>Le résultat dit « N Schichten übernommen », et « M übersprungen (neuere Entscheidung gilt) » si une décision plus récente de l'app a entretemps pris le dessus (<code>UnbestaetigtBoard.jsx:246-251</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le statut de confirmation de l'homme passe visiblement vert dans le plan, comme s'il avait répondu lui-même dans l'app.</dd>
+<dt>Et ensuite</dt><dd>Compte pour le calcul « bestätigt/gesamt » du Cockpit et débloque la chaîne vers Durchführung.</dd>
+<dt>Bords</dt><dd>« Es gilt immer die ZULETZT getroffene Entscheidung (WhatsApp oder App) » — l'homme peut toujours répondre lui-même après coup et écraser la validation stellvertretend (<code>UnbestaetigtBoard.jsx:499</code>).</dd>
+<dt>Sources</dt><dd><code>src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:217-254</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="einsatzleiter-unbest-verwerfen">
+<h4>Bestätigungen — Verwerfen une réponse (écarter, motif obligatoire)</h4>
+<dl>
+<dt>Quand</dt><dd>Une réponse saisie s'avère fausse ou sur la mauvaise personne.</dd>
+<dt>Avant</dt><dd>Domaine <code>bestaetigung</code>.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>« ✕ Verwerfen » → <code>frage()</code> exige un motif, précise « la parole du Mitarbeiter n'est pas retenue — irréversible, la réponse devra être ressaisie » (<code>UnbestaetigtBoard.jsx:264-274</code>, doctrine A1-20 du 04.09).</li>
+<li><code>rueckRepository.verwerfen({id,entschiedenVon,grund})</code> marque l'entrée « verworfen » — la file ne la reproposera jamais (<code>UnbestaetigtBoard.jsx:278</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien — c'est un geste purement interne, la réponse n'a jamais été appliquée au plan.</dd>
+<dt>Et ensuite</dt><dd>La personne redevient « en attente » sur l'Unbestätigt-Board comme si aucune réponse n'avait été saisie.</dd>
+<dt>Bords</dt><dd>Contrairement à la reprise d'une décision de Freigabe ou de Klärung, il n'existe AUCUNE porte de retour pour un « Verwerfen » — c'est délibérément terminal, la réponse doit être reprise depuis zéro.</dd>
+<dt>Sources</dt><dd><code>src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:255-282</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="einsatzleiter-unbest-fall-erledigt">
+<h4>Bestätigungen — marquer un Planungs-Fall comme résolu</h4>
+<dl>
+<dt>Quand</dt><dd>Un conflit d'écriture (deux décisions collées) a été documenté automatiquement — une fois compris/traité, on le clôt.</dd>
+<dt>Avant</dt><dd>Domaine <code>bestaetigung</code>.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>« ✓ Als entschieden markieren » → <code>rueckRepository.fallErledigt(f.id, wer)</code> (<code>UnbestaetigtBoard.jsx:492-493</code>).</li>
+<li>Trace <code>planungs_fall_entschieden</code> (libellé <code>aktionen.js:256</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien — un miroir d'audit interne.</dd>
+<dt>Et ensuite</dt><dd>Sort de la liste des cas ouverts, reste consultable via le compteur « (N entschieden) ».</dd>
+<dt>Bords</dt><dd>Aucun motif requis — ce n'est pas une décision d'argent ou de congé, juste un constat classé.</dd>
+<dt>Sources</dt><dd><code>src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:484-497</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="einsatzleiter-wa-rueckmeldung">
+<h4>WhatsApp-Rückmeldung — envoyer le plan, relancer, marquer bestätigt, retirer un jour</h4>
+<dl>
+<dt>Quand</dt><dd>Écran dédié (menu KOMMUNIKATION › WhatsApp) pour l'envoi individuel du texte de la semaine à chaque homme, quand l'app elle-même ne suffit pas (homme peu à l'aise avec l'app, préfère WhatsApp).</dd>
+<dt>Avant</dt><dd>« Plan an alle senden » et « Unbestätigte erinnern » exigent <code>["master","chefin","einsatzleiter"]</code> (<code>App.jsx:6898</code>). Le retrait jour-par-jour exige le domaine <code>bestaetigung</code> ET un mois ouvert.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>« 📨 Plan an alle senden » → <code>frage()</code> nomme tous les destinataires → une App-Mitteilung par homme, texte généré par <code>planNachricht</code> (<code>App.jsx:6917-6928</code>).</li>
+<li>« ⏰ Unbestätigte erinnern (N) » → même mécanique ciblée sur les non-confirmés (<code>App.jsx:6930-6938</code>).</li>
+<li>Par homme sélectionné : bouton WhatsApp (<code>waLink</code>) ouvre l'app WhatsApp du navigateur avec le texte pré-rempli ; « ✓ bestätigt » bascule <code>state:conf</code> manuellement quand la réponse est arrivée hors app (<code>App.jsx:6903-6907,7023-7025</code>).</li>
+<li>« ↩ Tag zurücknehmen » (par jour) : <code>frage()</code> exige un motif, refuse si le mois est clos, écrit <code>bestaetigungRepository.antwort({…,status:"offen",…})</code>, avertit l'homme « bitte diesen Tag erneut bestätigen » (<code>App.jsx:6972-6994</code>, S03 du 04.09).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Une App-Mitteilung ou un message WhatsApp avec le récapitulatif de sa semaine ; un retrait de confirmation d'un jour lui redemande explicitement de re-confirmer CE jour, la semaine restant confirmée par ailleurs.</dd>
+<dt>Et ensuite</dt><dd>Alimente le même statut de confirmation que l'Unbestätigt-Board et le Cockpit — une seule source de vérité (<code>useBestaetigung</code>).</dd>
+<dt>Bords</dt><dd>Sans le domaine <code>bestaetigung</code>, le bloc « retrait jour par jour » ne s'affiche pas du tout (<code>darfBest</code>, <code>App.jsx:7030</code>).</dd>
+<dt>Sources</dt><dd><code>src/legacy/App.jsx:6897-7046</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="einsatzleiter-durch-alle-bestaetigen">
+<h4>Durchführung — « Alle offenen als durchgeführt bestätigen »</h4>
+<dl>
+<dt>Quand</dt><dd>En fin de journée/semaine : le cas normal est que tout le monde a fait sa Schicht — un clic la confirme d'un coup, seules les exceptions se saisissent à la main.</dd>
+<dt>Avant</dt><dd>Domaine <code>durchfuehrung</code> — <code>["master","chefin","einsatzleiter","teamleiter","lohn"]</code> (<code>roles.js:713</code>). Les Schichten d'un mois DÉJÀ CLOS sont exclues du lot (<code>machbareOffene</code>) — le geste de masse annonce exactement ce qu'il fera vraiment (<code>DurchfuehrungBoard.jsx:187-189,458-467</code>).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>« ✓ Alle offenen als durchgeführt bestätigen (N) » → <code>frage()</code> NOMME les personnes concernées (<code>DurchfuehrungBoard.jsx:255-270</code>).</li>
+<li><code>df.alleDurchgefuehrt({tag,eintraege,akteur})</code> écrit chaque ligne, saute les Schichten de mois clos et le dit dans le toast final (« M aus abgeschlossenen Monaten übersprungen »).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien de spécifique par homme — les heures constatées entrent dans le pipeline du Lohn du mois.</dd>
+<dt>Et ensuite</dt><dd>Chaque ligne confirmée compte pour le Lohn (« die Schicht zählt für den Lohn »).</dd>
+<dt>Bords</dt><dd>Aucune Schicht ouverte → le bouton ne s'affiche pas.</dd>
+<dt>Sources</dt><dd><code>src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:255-279,433-469</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="einsatzleiter-durch-nicht-durchgefuehrt">
+<h4>Durchführung — « Nicht durchgeführt » (Schicht non payée, motif obligatoire)</h4>
+<dl>
+<dt>Quand</dt><dd>Un homme n'a finalement pas fait sa Schicht (annulation, absence).</dd>
+<dt>Avant</dt><dd>Domaine <code>durchfuehrung</code> ; mois ouvert (sinon un motif de correction est exigé en plus, doctrine §5.2).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>« ✗ Nicht durchgeführt » sur une ligne → formulaire : choix d'un motif dans <code>AUSFALL_GRUENDE</code> (obligatoire — le champ démarre VIDE, pas de valeur par défaut « nicht erschienen » qui accuserait sans qu'on l'ait choisi, doctrine n°072) + note libre (<code>DurchfuehrungBoard.jsx:547-566</code>).</li>
+<li>« ✓ Speichern &amp; Mitarbeiter informieren » → <code>frage()</code> nomme la personne, le jour, dit « Die Schicht wird nicht vergütet. Der Mitarbeiter wird benachrichtigt » (<code>DurchfuehrungBoard.jsx:211-232</code>).</li>
+<li><code>durchfuehrungAbschliessen({…,status:"nicht_durchgefuehrt",grundId,notiz})</code> — la commande de la maison (7 étapes : bereich/rechte/pruefen/schreiben/auswirkungen/verlauf/meldungen) écrit via <code>durchfuehrungRepository.setzen</code> (<code>lib/befehle.metier.js:71-94</code>).</li>
+<li>Effet nommé : « Die Schicht wird nicht vergütet » (<code>befehle.metier.js:86-87</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Mitarbeiter est prévenu (repository, <code>befehle.metier.js:92</code>) ; sa note reçoit une proposition de ponctualité négative liée au motif si le motif l'implique.</dd>
+<dt>Et ensuite</dt><dd>Si CET homme était conducteur d'une Fahrgemeinschaft ce jour-là, la cascade <code>fahrerAusgefallen(maId,datum,…)</code> retire automatiquement son nom de l'équipage, avertit le profil Fahrgemeinschaft, et garde les passagers inscrits « bitte neuen Fahrer setzen » (<code>modules/fahrgemeinschaft/repository.js:878-909</code>, appelée depuis <code>modules/durchfuehrung/repository.js</code>).</dd>
+<dt>Bords</dt><dd>Motif non choisi → bouton désactivé, texte « Zuerst einen Grund wählen » (<code>DurchfuehrungBoard.jsx:561-564</code>). Mois clos → « Korrektur speichern » exige EN PLUS un motif de correction séparé (<code>korrFuer</code>).</dd>
+<dt>Sources</dt><dd><code>src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:211-232,499-567</code> ; <code>src/lib/befehle.metier.js:68-94</code> ; <code>src/modules/fahrgemeinschaft/repository.js:858-909</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="einsatzleiter-durch-zuruecknehmen">
+<h4>Durchführung — « Feststellung zurücknehmen »</h4>
+<dl>
+<dt>Quand</dt><dd>Un constat déjà tranché (durchgeführt ou nicht durchgeführt) se révèle faux — une décision de paie déjà prise doit être défaite, dans un sens comme dans l'autre.</dd>
+<dt>Avant</dt><dd>Domaine <code>durchfuehrung</code>.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>« ↩ Feststellung zurücknehmen » → <code>frage()</code> exige un motif, dit « la décision de paie de cette Schicht tombe et devra être reprise » (<code>DurchfuehrungBoard.jsx:242-253</code>, doctrine A1-8).</li>
+<li><code>setze(z,"offen",{notiz})</code> repasse la ligne à « offen ».</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>La ligne redevient « à traiter » ; le Lohn du mois perd la décision qu'il tenait sur cette Schicht.</dd>
+<dt>Et ensuite</dt><dd>Attend un nouveau geste « Durchgeführt » ou « Nicht durchgeführt ».</dd>
+<dt>Bords</dt><dd>Aucune limite au nombre d'allers-retours — chaque bascule laisse sa ligne de Verlauf avant/après.</dd>
+<dt>Sources</dt><dd><code>src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:234-253</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="einsatzleiter-praesenz-kontrolle">
+<h4>Durchführung › Präsenz-Kontrolle — Plan ⇄ Realität</h4>
+<dl>
+<dt>Quand</dt><dd>Le comparatif complet, chantier par jour : qui était vraiment là, qui a remplacé qui, les heures réelles — avant de clôturer définitivement le contrôle de cette Schicht.</dd>
+<dt>Avant</dt><dd>Même domaine que la Durchführung (<code>rechteDienst.darf("durchfuehrung",drole)</code>, <code>PraesenzKontrolle.jsx:39</code>). Sur un mois CLOS, chaque écriture (présence, Ist-Zeit, clôture) exige en plus un motif — cinq portes distinctes gardées séparément (n°239, la « famille des cinq portes »).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Par groupe Kasten-jour : boutons 🟢 anwesend / 🔴 abwesend par personne → <code>anwesenSetzen(s)</code> ; un passage à « abwesend » exige un MOTIF obligatoire (« unentschuldigt · nicht erschienen », ou une correction du motif existant qui ne l'écrase pas, elle l'ajoute), écrit dans <code>state:anwesen</code> (<code>PraesenzKontrolle.jsx:264-331</code>, doctrine S05 du 05.09).</li>
+<li>Champs « Ist von / Ist bis » par personne → <code>istSetzen(feld,wert)</code> écrit <code>state:ist[pk]={st:"ok",von,bis}</code> (<code>PraesenzKontrolle.jsx:250-263</code>).</li>
+<li>« ✓ Situation bestätigen » ou « 🔒 Kontrolle abschließen » → <code>entscheiden(g,status)</code> ; la clôture EXIGE une confirmation explicite (<code>gefahr:true</code>) disant « Ist-Zeiten et présences seront gesperrt et vont ainsi au Lohn — sans réouverture explicite, ce pas est définitif » (<code>PraesenzKontrolle.jsx:98-126</code>, doctrine A2-24).</li>
+<li>Trace via <code>kontrolleRepository.setzen</code> — aktion dynamique <code>"kontrolle_"+status</code> (libellé <code>aktionen.js:682</code>) ou <code>korrektur_*</code> sur un mois clos.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien de notifié directement — c'est une vérification interne dont le résultat (Ist-Zeiten verrouillées) alimente le Lohn.</dd>
+<dt>Et ensuite</dt><dd>Une fois « abgeschlossen », les champs Ist et les boutons de présence sont VRAIMENT verrouillés (plus de saisie possible sous le statut clos, correction du n°95 — le cadenas d'affichage disait vrai, il en devient un pour de bon). C'est « die Grundlage der LN-Prüfung » — le socle du LN qui suivra.</dd>
+<dt>Bords</dt><dd>« ↩ wieder öffnen » existe toujours, même après clôture — l'irréversible annoncé n'est vrai que « sans réouverture explicite ». Une Klärung du LN-Management liée à ce groupe s'affiche directement sur la carte (« 💬 Klärungen: … »).</dd>
+<dt>Sources</dt><dd><code>src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:1-389</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="einsatzleiter-durch-klaerung-ln">
+<h4>Durchführung › Klärungen des LN-Managements — répondre</h4>
+<dl>
+<dt>Quand</dt><dd>Le LN-Management (lnb) doute d'une Schicht au moment de préparer le Leistungsnachweis (« la nuit entière est-elle couverte ? ») — l'Einsatzleitung est la seule à savoir ce qui s'est vraiment passé sur le terrain.</dd>
+<dt>Avant</dt><dd>Domaine <code>durchfuehrung</code> ; question déjà posée par le LN-Management (statut « offen »).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Section « KLÄRUNGEN DES LN-MANAGEMENTS » en tête de l'écran Durchführung — une carte par question ouverte (<code>DurchfuehrungBoard.jsx:374-402</code>).</li>
+<li>« 💬 Antworten » → zone de texte → <code>klaerungRepository.antworten(k.id, antwortTxt, akteur)</code> (<code>DurchfuehrungBoard.jsx:390-395</code>).</li>
+<li>Toast « Beantwortet — das LN-Management ist benachrichtigt ».</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le LN-Management voit sa question passer « beantwortet » et peut trancher le Leistungsnachweis de la Schicht concernée.</dd>
+<dt>Et ensuite</dt><dd>La réponse reste attachée à LA SCHICHT (pas à une conversation générale) — elle est visible aussi bien depuis la Präsenz-Kontrolle.</dd>
+<dt>Bords</dt><dd>Une réponse vide est refusée par la porte (« Antwort ist Pflicht »).</dd>
+<dt>Sources</dt><dd><code>src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:25-27,374-402</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="einsatzleiter-durch-klaerung-lohn">
+<h4>Durchführung › Klärungen des Lohnbüros — répondre (Bloc 13)</h4>
+<dl>
+<dt>Quand</dt><dd>La Lohnbuchhaltung bute sur un cas qu'elle ne peut pas trancher seule (« Schicht mit Stunden, aber ohne Durchführungs-Nachweis : bezahlen oder nicht ? ») — elle pose la question DEPUIS le cas, l'Einsatzleitung répond DEPUIS son propre écran de travail.</dd>
+<dt>Avant</dt><dd>Domaine <code>durchfuehrung</code> ; le cas doit être au statut « Frage gesendet ». <b>C'est ici, et SEULEMENT ici, que l'Einsatzleitung peut répondre</b> — l'onglet « Klärung » du module Lohn lui-même lui est fermé (<code>LohnBereich.jsx</code>, <code>nurSuivi=drole==="einsatzleiter"</code> masque tout l'onglet, <code>LohnBereich.jsx:1471-1472,1575</code>).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Section « KLÄRUNGEN DES LOHNBÜROS » — une carte par cas au statut « Frage gesendet » (<code>DurchfuehrungBoard.jsx:403-432</code>).</li>
+<li>La cloche qui a amené l'Einsatzleitung ici pointait déjà vers <code>{view:"plan"}</code> (pas un écran Lohn qu'elle n'a pas), titre « Lohn-Klärung: Nom · Schicht » (<code>modules/lohn/klaerung.js:302-318</code>).</li>
+<li>« 💬 Antworten » → <code>lohnKlaerungRepository.antworten(f.id, lohnAntwortTxt, akteur)</code> (<code>DurchfuehrungBoard.jsx:420-424</code>).</li>
+<li>La porte refuse si le cas n'est pas « Frage gesendet » (déjà répondu, ou déjà libéré) : « Keine offene Frage zu diesem Fall » (<code>modules/lohn/klaerung.js:320-336</code>).</li>
+<li>Écriture : statut → « Antwort erhalten », cloche vers <code>dispo:lohn</code> (<code>ziel:{view:"lohn"}</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>La Lohnbuchhaltung voit le cas passer « Antwort erhalten » et peut le « klären », puis le « für Lohn freigeben ». La chefin reçoit une cloche <b>uniquement quand le DERNIER cas ouvert du mois est libéré</b> — « Alle Lohn-Klärungen erledigt » (<code>modules/lohn/klaerung.js:198-243</code>, doctrine S12 du 05.09) : elle apprend ainsi, sans rouvrir l'écran, que le mois peut se fermer.</dd>
+<dt>Et ensuite</dt><dd>Un cas « geklärt » puis « für Lohn freigegeben » cesse de bloquer le Monatsabschluss — c'est la doctrine <code>offeneFaelleImMonat</code>, lue à la fois par l'écran Lohn et par la clôture du mois.</dd>
+<dt>Bords</dt><dd><b>Lacune tracée</b> : les cinq codes de trace de ce circuit (<code>lohnklaerung_gefragt</code>, <code>lohnklaerung_beantwortet</code>, <code>lohnklaerung_geklaert</code>, <code>lohnklaerung_freigegeben</code>, <code>lohnklaerung_freigabe_zurueckgenommen</code>) n'ont AUCUN libellé dans <code>AKTION_LABEL</code> — le Verlauf les affiche donc en repli brut (« lohnklaerung beantwortet »), pas en allemand lisible (<code>modules/verlauf/aktionen.js</code>, absence vérifiée). Un cas écarté par erreur (<code>fallVerwerfen</code>) redonne une cloche à l'Einsatzleitung « Fall verworfen — elle n'a plus à répondre » — mais cette action-là n'a AUCUNE porte visible pour elle : « Fall verwerfen » et sa reprise n'apparaissent qu'à ceux qui ont le domaine <code>abschluss</code> (master/chefin/lohn), pas à elle (<code>KlaerungTab.jsx:55,251,278</code>).</dd>
+<dt>Sources</dt><dd><code>src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx:403-432</code> ; <code>src/modules/lohn/klaerung.js:1-488</code> ; <code>src/modules/lohn/components/LohnBereich.jsx:1471-1472,1567-1597</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="einsatzleiter-antr-krank-decider">
+<h4>Anträge — décider une Krankmeldung (seule exception d'Anträge qu'elle tranche)</h4>
+<dl>
+<dt>Quand</dt><dd>Un homme dépose une Krankmeldung (avec ou sans AU) — il faut souvent trancher vite pour trouver un remplaçant le matin même.</dd>
+<dt>Avant</dt><dd>Règle hors matrice (n°96) : la décision d'un Antrag appartient normalement à la GF ou au Teamleiter — sauf pour le type « krank », où l'Einsatzleitung décide aussi (<code>darfEntscheiden</code>, <code>App.jsx:7065-7070</code>). Si une pièce jointe (AU) existe, elle doit d'abord être OUVERTE (<code>locked</code>) avant que « Bestätigen »/« Ablehnen » soient cliquables (<code>App.jsx:7373,7400-7404</code>).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Anträge → section « EINGEREICHT » (type krank) → « Bestätigen » ou « Ablehnen » (<code>App.jsx:7400-7404,7239-7248</code>).</li>
+<li>Refus → <code>frage()</code> exige un motif obligatoire, envoyé au demandeur (n°214).</li>
+<li>Acceptation → <code>setStatus(id,"genehmigt")</code> : vérifie d'abord qu'aucune absence en vigueur ne chevauche déjà la même période (sinon refus avec le mot exact du conflit) (<code>App.jsx:7263-7269</code>).</li>
+<li>Si des jours d'Urlaub déjà comptés tombent dans cette Krankmeldung, <code>krankImUrlaubWirkung</code> avertit Verwaltung et Lohn : « le Nachweis compte le jour comme Krank — le compte d'Urlaub, pas encore » (<code>App.jsx:7149-7168,7319-7323</code>).</li>
+<li>Trace <code>antrag_genehmigt</code>/<code>antrag_abgelehnt</code> (préfixe dynamique <code>"antrag_"+status</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Mitarbeiter reçoit « ✅ Krankmeldung (AU) — bestätigt » ou « ❌ … abgelehnt : motif » dans sa langue, immédiatement dans ses Mitteilungen (<code>App.jsx:7324-7331</code>).</dd>
+<dt>Et ensuite</dt><dd>Une Krankmeldung confirmée marque l'homme absent dans le plan — le Cockpit avertit si une Schicht le porte encore malgré cela (« krankgemeldet — aber eingeplant », <code>App.jsx:2830-2831</code>).</dd>
+<dt>Bords</dt><dd>Refus sans motif → impossible, le champ est obligatoire. Chevauchement avec une absence déjà en vigueur → refus explicite nommant la période et le mot du conflit.</dd>
+<dt>Sources</dt><dd><code>src/legacy/App.jsx:7063-7168,7239-7331,7400-7432</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="einsatzleiter-antr-urlaub-voir">
+<h4>Anträge — voir un Urlaub ou un Tausch (sans pouvoir décider)</h4>
+<dl>
+<dt>Quand</dt><dd>Un homme dépose un congé ou une demande d'échange de Schicht.</dd>
+<dt>Avant</dt><dd>Elle les VOIT (<code>sees(a)</code> les lui montre, <code>App.jsx:7221-7224</code>) mais <code>darfEntscheiden("urlaub")</code> rend faux pour <code>einsatzleiter</code> — seuls <code>["chefin","teamleiter","master"]</code> décident (<code>App.jsx:7068-7070</code>). L'écran le dit littéralement : « Entscheidung: Geschäftsführung / Teamleiter » (<code>App.jsx:7407</code>).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Un bandeau permanent lui rappelle son périmètre : « Einsatzleiter-Zugriff : nur Urlaub / Abwesenheit und Krankmeldungen … Vorschüsse und Gespräche bearbeitet die Chefin » (<code>App.jsx:7342</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien de spécifique — elle n'agit pas, donc rien ne se déclenche depuis son écran pour ce type.</dd>
+<dt>Et ensuite</dt><dd>Une fois l'Urlaub genehmigt par la GF/le Teamleiter, SI des Schichten planifiées sont touchées, une cloche « Urlaub genehmigt — Einsatz freigeben ? » lui revient — c'est la fonction « Einsatz-Freigabe » ci-dessous, celle où elle DÉCIDE réellement.</dd>
+<dt>Bords</dt><dd>C'est un refus de matrice, pas un bug d'écran — le mot exact affiché le confirme sans détour.</dd>
+<dt>Sources</dt><dd><code>src/legacy/App.jsx:7065-7070,7221-7224,7342,7400-7407</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="einsatzleiter-antr-telephonique">
+<h4>Anträge — saisir une absence signalée par téléphone (« Telefonisch gemeldet »)</h4>
+<dl>
+<dt>Quand</dt><dd>Un homme appelle : malade, empêché — il faut l'écrire quelque part avant qu'il ne se présente pas au chantier.</dd>
+<dt>Avant</dt><dd>Vue <code>antr</code> — accessible dans son menu. Le contrôle de chevauchement (<code>abwesenheitUeberschneidung</code>) refuse une saisie qui doublonnerait un congé déjà approuvé (S36).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>« ☎ Abwesenheit erfassen » → formulaire : Mitarbeiter, Art (Krankmeldung/Urlaub), von/bis, note (<code>App.jsx:7344-7370</code>).</li>
+<li>« ☎ Erfassen » → <code>telErfassen()</code> : si le type est « krank » (qu'elle décide) ou « urlaub » alors que la GF n'est pas là, le statut posé est immédiatement « genehmigt » (« gilt sofort ») ; sinon « eingereicht », en attente (<code>App.jsx:7193-7218</code>).</li>
+<li>Trace <code>antrag_telefonisch</code> (libellé <code>aktionen.js:74</code>).</li>
+<li>Le Mitarbeiter retrouve la saisie dans SES messages, dans SA langue, avec « ✅ telefonisch erfasst » ou « ⏳ erfasst, wartet auf Entscheidung ».</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Mitarbeiter voit apparaître dans ses Mitteilungen la trace de ce qu'elle vient de saisir en son nom.</dd>
+<dt>Et ensuite</dt><dd>Une saisie « krank » immédiate déclenche <code>krankImUrlaubWirkung</code> comme une décision normale.</dd>
+<dt>Bords</dt><dd>Un chevauchement avec une absence déjà posée refuse avec le mot exact de la période en conflit (S36, <code>App.jsx:7186-7192</code>).</dd>
+<dt>Sources</dt><dd><code>src/legacy/App.jsx:7169-7218,7344-7370</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="einsatzleiter-antr-au-fehlt">
+<h4>Anträge — AU manquante encore visible (le dossier reste ouvert)</h4>
+<dl>
+<dt>Quand</dt><dd>Une Krankmeldung a été acceptée sans justificatif joint (« l'AU peut être fournie plus tard ») — quelqu'un doit continuer à la réclamer même une fois la date passée.</dd>
+<dt>Avant</dt><dd>La liste ignore délibérément le filtre « nur aktuelle &amp; kommende » des autres écrans (n°112) — une AU manquante ne disparaît PAS parce que le Krank date de la semaine dernière.</dd>
+<dt>Étapes</dt><dd><ol>
+<li><code>krankOhneAU(antraege)</code> alimente une liste dédiée dans le module Abwesenheit (<code>modules/abwesenheit/components/AbwesenheitenView.jsx:303-334</code>).</li>
+<li>La pièce peut être déposée depuis LE BUREAU (guichet papier) autant que par le Mitarbeiter lui-même — <code>nachreichen</code> accepte un fichier côté Dispo (<code>AbwesenheitenView.jsx:322-334</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le dossier de l'homme reste marqué « AU manquante » côté Verwaltung/Personalakte tant que rien n'est déposé.</dd>
+<dt>Et ensuite</dt><dd>Alimente les paliers de relance (3, 7, 14 jours) gérés côté Verwaltung.</dd>
+<dt>Bords</dt><dd>Un second dépôt le même jour ne peut pas écraser silencieusement le premier — la porte relit ce qui a déjà été déposé avant d'écrire.</dd>
+<dt>Sources</dt><dd><code>src/modules/abwesenheit/components/AbwesenheitenView.jsx:291-334</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="einsatzleiter-freigabe-decider">
+<h4>Abwesenheiten › Einsatz-Freigabe — décider si l'homme sort de ses Schichten planifiées</h4>
+<dl>
+<dt>Quand</dt><dd>Un Urlaub vient d'être approuvé (par la GF/le Teamleiter) et touche des Schichten déjà planifiées — la GF ne sait pas si le chantier tient sans lui ; c'est un fait de terrain que seule l'Einsatzleitung connaît.</dd>
+<dt>Avant</dt><dd>Domaine <code>einsatz_freigabe</code> — <code>["master","chefin","einsatzleiter"]</code> (<code>roles.js:753</code>, miroir exact de <code>EINSATZ_FREIGABE_ROLLEN</code>, <code>modules/verwaltung/repository.js:186</code>). Écran vécu dans « Abwesenheiten » (menu KOMMUNIKATION), section « EINSATZ FREIGEBEN ».</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Une entrée « offen » apparaît par congé approuvé qui touche des Schichten — cloche préalable « Urlaub genehmigt — Einsatz freigeben ? » l'y a menée (<code>App.jsx:7104-7111</code>).</li>
+<li>Chaque Schicht touchée est listée avec sa Baustelle, sa date, et si elle était déjà « ✓ bestätigt » ou « ⏳ nicht bestätigt » (n°110 — la distinction compte pour juger si le chantier tient sans lui) (<code>AbwesenheitenView.jsx:193-207</code>).</li>
+<li>« ✓ Freigeben — er geht aus der Schicht » ou « ✕ Ablehnen — Schicht bleibt » → <code>frage()</code> nomme l'homme, la période, le nombre de Schichten touchées (<code>AbwesenheitenView.jsx:116-152</code>).</li>
+<li><code>verwaltungRepository.einsatzFreigabeEntscheiden({antragId,status,grund,akteur,drole,schreibRechte})</code> (<code>AbwesenheitenView.jsx:140-143</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Mitarbeiter ET la Verwaltung sont prévenus dans les deux cas. Une libération retire réellement l'homme de ses Schichten planifiées — l'Einsatzleitung devra les repourvoir.</dd>
+<dt>Et ensuite</dt><dd>Un refus laisse la Schicht en l'état : l'homme « travaille malgré congé approuvé » (cas rare mais assumé — la Schicht reste inchangée jusqu'à décision).</dd>
+<dt>Bords</dt><dd>Sans le droit (<code>darfEntscheiden</code> faux) → texte « Entscheidung: Einsatzleitung » à la place des boutons (<code>AbwesenheitenView.jsx:238-241</code>). Un congé annulé entretemps (storné) fait passer le cas en « hinfällig » — troisième état distinct de « abgelehnt », pour ne jamais attribuer à l'Einsatzleitung un refus qu'elle n'a jamais fait (n°14 du 03.09).</dd>
+<dt>Sources</dt><dd><code>src/modules/abwesenheit/components/AbwesenheitenView.jsx:80-242</code> ; <code>src/modules/verwaltung/repository.js:178-217</code> ; <code>src/lib/roles.js:753</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="einsatzleiter-freigabe-zuruecknehmen">
+<h4>Abwesenheiten › Einsatz-Freigabe — reprendre une décision déjà tranchée</h4>
+<dl>
+<dt>Quand</dt><dd>Une Freigabe (ou son refus) a été posée par erreur, et doit être rouverte.</dd>
+<dt>Avant</dt><dd>Même domaine <code>einsatz_freigabe</code>. N'apparaît QUE pour une décision humaine (freigegeben/abgelehnt) — jamais pour « hinfällig » ou « entfallen », qui ne sont la décision de personne (<code>AbwesenheitenView.jsx:266-281</code>).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>« ↩ Entscheidung zurücknehmen » → <code>frage()</code> exige un motif AVANT le geste : « le conflit entre le congé approuvé et les Schichten planifiées doit être redécidé » (<code>AbwesenheitenView.jsx:158-166</code>).</li>
+<li><code>verwaltungRepository.einsatzFreigabeZurueckziehen({antragId,grund,akteur,drole,schreibRechte})</code>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Mitarbeiter et la Verwaltung sont prévenus, avec le motif de la reprise.</dd>
+<dt>Et ensuite</dt><dd>Le cas repasse « offen », prêt à être tranché une nouvelle fois par la fonction précédente.</dd>
+<dt>Bords</dt><dd>Aucune limite de rejeu (contrairement au « Verwerfen » de l'Unbestätigt-Board qui est terminal) — la Freigabe reste toujours révisable.</dd>
+<dt>Sources</dt><dd><code>src/modules/abwesenheit/components/AbwesenheitenView.jsx:154-178</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="einsatzleiter-uk-bett-zuweisen">
+<h4>Unterkunft — assigner un lit pour une période (belegen)</h4>
+<dl>
+<dt>Quand</dt><dd>Un homme arrive sur un chantier lointain : il faut lui trouver un lit pour la durée de sa mission.</dd>
+<dt>Avant</dt><dd>Domaine <code>unterkunft</code> — <code>["master","chefin","einsatzleiter","verwaltung","unterkunft"]</code> (<code>roles.js:783</code>). Le début du séjour (<code>von</code>) est le seul champ obligatoire.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Unterkunft › Unterkünfte → fiche d'une maison → poser une occupation → <code>unterkunftRepository.belegen(id,{maId,name,von,bis,bett},akteur)</code> (<code>modules/unterkunft/repository.js:214-313</code>).</li>
+<li>Un lit déjà pris sur les mêmes nuits ne REFUSE PAS le séjour — Règle 15 : « alerte, jamais blocage », un chantier ne se bloque pas à 23 h pour une saisie (<code>repository.js:220-232</code>).</li>
+<li>En cas de conflit de lit, cloche vers <code>dispo:unterkunft</code> et ligne de Verlauf <code>bett_doppelt_belegt</code> (libellé <code>aktionen.js:605</code>) — même si c'est ELLE qui a posé le séjour.</li>
+<li>Si un nom sans compte MA est utilisé (nom libre, Wortlaut 45), une cloche générique avertit que « cette place n'a prévenu personne » (<code>meldeBelegungOhneKonto</code>) — sans <code>maId</code>, aucune boîte aux lettres n'existe.</li>
+<li>Trace <code>belegt</code> (libellé <code>aktionen.js:104</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Si <code>maId</code> est renseigné, l'homme reçoit « Unterkunft zugewiesen » avec l'adresse (<code>repository.js:280-287</code>) — visible aussi dans son bloc « Meine Unterkunft ». Elle voit elle-même le conflit de double-lit remonter DANS SON PROPRE toast, pas seulement dans le Verlauf (S98 du 05.09).</dd>
+<dt>Et ensuite</dt><dd>Alimente le calcul de coût du Kasten (loyer/tête/jour, <code>tagesKosten</code> dans le Wochenplan) et les colonnes 🏠 de la mosaïque.</dd>
+<dt>Bords</dt><dd>Deux maisons pour le même homme les mêmes nuits → seconde alerte, « double loyer » (<code>hausKonflikte</code>). Aucune des deux alertes ne bloque jamais l'écriture.</dd>
+<dt>Sources</dt><dd><code>src/modules/unterkunft/repository.js:214-313</code> ; <code>src/lib/roles.js:783</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="einsatzleiter-uk-vertraege">
+<h4>Unterkunft › Verträge &amp; Zahlungen — suivre l'échéancier</h4>
+<dl>
+<dt>Quand</dt><dd>Suivre un contrat de logement et ses paiements dus.</dd>
+<dt>Avant</dt><dd>Domaine <code>unterkunft</code>, onglet dédié (<code>UnterkunftVertraege.jsx</code>, quatrième onglet du module, <code>UnterkunftBereich.jsx:95,120-126</code>).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Consultation de l'échéancier (planifié par <code>unterkunftVertragRepository.planen</code>) et des paiements (<code>unterkunftZahlungRepository.erfassen</code>).</li>
+<li>Correction du montant versé, suppression d'une échéance, réouverture d'un contrat consultent la même matrice que l'écran des maisons (ronde ABC du 04.09).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le loyer remonte au Statistiker (<code>sammler</code>), éclaté par Baustelle quand une Zuordnung existe, avec le Leerstand (inoccupé) toujours visible.</dd>
+<dt>Et ensuite</dt><dd>Nourrit la Rentabilität par chantier lue par le Statistiker et la GF.</dd>
+<dt>Bords</dt><dd>Non détaillé plus avant dans cette Abbildung — la mécanique fine des Zahlungen relève du profil Unterkunft dédié.</dd>
+<dt>Sources</dt><dd><code>src/modules/unterkunft/components/UnterkunftBereich.jsx:1-129</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="einsatzleiter-fg-vorschlag-valider">
+<h4>Fahrgemeinschaft — valider ou refuser un Vorschlag de covoiturage</h4>
+<dl>
+<dt>Quand</dt><dd>Un covoiturage a été proposé (par calcul automatique ou saisi à la main) pour rejoindre un chantier partagé.</dd>
+<dt>Avant</dt><dd>Domaine <code>fahrgemeinschaft</code> — <code>["master","chefin","einsatzleiter","fuhrpark","fahrgemeinschaft"]</code> (<code>roles.js:784</code>). Le véhicule doit pouvoir rouler AU MOMENT de valider (TÜV/Werkstatt à jour) ; les Schichten non confirmées ne produisent que des SIMULATIONS, jamais une FG définitive (§4).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>« Bestätigen » → <code>fahrgemeinschaftBestaetigen</code> (commande, <code>lib/befehle.metier.js:96-113</code>) ou directement <code>fahrgemeinschaftenRepository.bestaetigen(daten,akteur)</code> (<code>modules/fahrgemeinschaft/repository.js:583-628</code>).</li>
+<li>La porte refuse une collision (deux FG confirmées le même jour pour un même homme, Règles 9/10) et vérifie l'actualité par rapport au planning courant si l'écran la fournit.</li>
+<li>Le dossier validé PERD toute adresse privée — seul le Treffpunkt reste (§12, <code>repository.js:608-614</code>).</li>
+<li>Le Vorschlag source sort de la file (« traité ») ; trace <code>bestaetigt</code>.</li>
+<li>« Ablehnen » exige un motif obligatoire (Règle 18) → statut « Abgelehnt », cloche vers les profils <code>FG_ABLEHNUNG_EMPFAENGER</code> (<code>repository.js:631-647</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Conducteur et passagers reçoivent « Fahrgemeinschaft bestätigt », avec le Treffpunkt (jamais leur adresse privée). Kraftstoff voit l'effet indirect : « weniger Einzelfahrten — les Tank-Anfragen du jour changent » (<code>befehle.metier.js:105-106</code>).</dd>
+<dt>Et ensuite</dt><dd>Une FG confirmée réduit les demandes de carburant individuelles de la journée ; alimente la Statistik (économie de trajets).</dd>
+<dt>Bords</dt><dd>Vorschlag périmé (le planning a changé depuis son calcul) → refus explicite nommant ce qui n'est plus à jour.</dd>
+<dt>Sources</dt><dd><code>src/modules/fahrgemeinschaft/repository.js:578-647</code> ; <code>src/lib/befehle.metier.js:96-113</code> ; <code>src/lib/roles.js:784</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="einsatzleiter-fg-fahrer-fehlt">
+<h4>Fahrgemeinschaft — « Fahrer fehlt » (cascade automatique depuis la Durchführung)</h4>
+<dl>
+<dt>Quand</dt><dd>Elle vient de constater « Nicht durchgeführt » sur la Schicht d'un homme qui était conducteur d'une Fahrgemeinschaft ce jour-là — elle n'appuie sur AUCUN bouton dédié, la cascade se déclenche d'elle-même.</dd>
+<dt>Avant</dt><dd>Conséquence automatique de la fonction « Nicht durchgeführt » ci-dessus — aucun droit distinct à vérifier ici, c'est le repository <code>durchfuehrung</code> qui appelle celui de <code>fahrgemeinschaft</code>.</dd>
+<dt>Étapes</dt><dd><ol>
+<li><code>fahrerAusgefallen(maId,datum,{grund,akteur})</code> — jumelle sur les deux registres du module (Vorschläge ET Fahrgemeinschaften confirmées, « le module tient deux registres », doctrine S63) (<code>modules/fahrgemeinschaft/repository.js:358-368,858-909</code>).</li>
+<li>Le conducteur est retiré (<code>fahrer.maId=null</code>), les passagers RESTENT inscrits.</li>
+<li>Trace <code>fahrer_entfallen</code> (libellé « Fahrer entfallen — Mitarbeiter entfernt », <code>aktionen.js:409</code>).</li>
+<li>Cloche vers <code>dispo:fahrgemeinschaft</code> UNIQUEMENT — jamais aux passagers ni à celui qui manque (« nommer un transport sans conducteur n'est pas accuser quelqu'un ») : « Fahrer fehlt — Schicht nicht durchgeführt … Mitfahrer bleiben eingetragen, bitte neuen Fahrer setzen » (<code>repository.js:901-907</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le profil Fahrgemeinschaft voit la cloche et doit poser un nouveau conducteur (<code>fahrerWechseln</code>) — l'Einsatzleitung, elle, ne reçoit rien de ce côté : la cascade est un fait pour un AUTRE métier.</dd>
+<dt>Et ensuite</dt><dd>Un même id de cloche (<code>fg-fahrer-fehlt:&lt;maId&gt;</code>) évite qu'un retrait par Durchführung ET un retrait par ailleurs (retrait direct du plan) fassent sonner deux fois le même fait le même jour (S63).</dd>
+<dt>Bords</dt><dd>Si le constat « Nicht durchgeführt » est ensuite REPRIS (« Feststellung zurücknehmen »), <code>fahrerZurueck</code> restaure UNIQUEMENT ce que CETTE porte avait retiré — jamais un conducteur remplacé entretemps par quelqu'un d'autre.</dd>
+<dt>Sources</dt><dd><code>src/modules/fahrgemeinschaft/repository.js:858-925</code> ; <code>src/modules/durchfuehrung/repository.js</code> (appelant).</dd>
+</dl>
+</article>
+
+<article class="fn" id="einsatzleiter-msgs-envoyer">
+<h4>Mitteilungen — écrire à un Mitarbeiter / diffuser à tous</h4>
+<dl>
+<dt>Quand</dt><dd>Communication directe avec un homme, ou annonce générale.</dd>
+<dt>Avant</dt><dd>Vue <code>msgs</code> dans son menu. Ses sujets sont limités à <code>["allgemein","problem"]</code> (<code>ROLE_TOPICS.einsatzleiter</code>, <code>roles.js:644</code>) — elle ne lit NI le fil Lohn, NI Kraftstoff, NI Material, NI LN.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Message à un homme sélectionné → <code>send()</code> écrit dans <code>msgs</code>, sonne via <code>mitteilungNotif</code> (<code>App.jsx:7487-7492</code>).</li>
+<li>« 📢 An ALLE » (visible seulement si elle lit les six sujets — n'est PAS son cas, elle n'en lit que deux, donc ce bouton ne s'affiche PAS pour elle, <code>allTopics=allowed.length===Object.keys(TOPICS).length</code>, <code>App.jsx:7508,7534</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Mitarbeiter reçoit la Mitteilung dans son fil, avec cloche (<code>mitteilungNotif</code>, id déterministe par message×personne — un renvoi ne sonne pas deux fois).</dd>
+<dt>Et ensuite</dt><dd>Une réponse du Mitarbeiter au sujet « problem » remonte directement en WARNUNGEN sur son propre Cockpit (<code>App.jsx:2862-2863</code>).</dd>
+<dt>Bords</dt><dd>Profil sans aucun sujet (le Statistiker, à titre de comparaison) recevrait un message explicite « aucun sujet Mitarbeiter n'est ouvert pour ce profil » ; ce n'est pas son cas — elle en a deux.</dd>
+<dt>Sources</dt><dd><code>src/legacy/App.jsx:7439-7530</code> ; <code>src/lib/roles.js:643-645</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="einsatzleiter-brett-publier">
+<h4>Mitteilungen › Schwarzes Brett — publier un Anschlag</h4>
+<dl>
+<dt>Quand</dt><dd>Une annonce générale doit atteindre TOUS les Mitarbeiter, pas un seul fil privé (ex. « le plan de logements a changé »).</dd>
+<dt>Avant</dt><dd>Domaine <code>anschlaege</code> — <code>["master","chefin","teamleiter","einsatzleiter","material","unterkunft","verwaltung","projektmanager"]</code> (<code>roles.js:845-846</code>). Le droit vient DÉSORMAIS de ce domaine réglable, pas du fait de lire les six sujets de messagerie (correction du 05.09, S72 — auparavant le droit de publier au Brett se déduisait, à tort, du droit de lire le fil de PAIE).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>MsgsView monte <code>&lt;SchwarzesBrett darfVerwalten={darfSchreiben("anschlaege",drole,brettRechte)}…/&gt;</code> (<code>App.jsx:7554-7562</code>).</li>
+<li>Titre + texte + cible (tous / une Abteilung) → publication, avec accusé de lecture par personne (identité réelle, jamais par rôle partagé, doctrine n°54).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Chaque Mitarbeiter voit l'Anschlag dans son propre écran, avec un « gelesen ✓ » qui n'apparaît que quand LUI a cliqué.</dd>
+<dt>Et ensuite</dt><dd>Colonne « Wer hat nicht gelesen » permet une relance ciblée (« Erinnern »).</dd>
+<dt>Bords</dt><dd>Sans le domaine <code>anschlaege</code>, ni le champ « Titel » ni le bouton « Veröffentlichen » n'apparaissent — mais elle L'A, ce droit lui est explicitement nommé (scénario terrain S62 : « Nina publie sur le Schwarzes Brett »).</dd>
+<dt>Sources</dt><dd><code>src/legacy/App.jsx:7508-7562</code> ; <code>src/lib/roles.js:813-846</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="einsatzleiter-lohn-suivi-lecture">
+<h4>Lohn (automatisch) — suivi Büro/Baustelle, en lecture, jamais le taux (Q23)</h4>
+<dl>
+<dt>Quand</dt><dd>Vérifier où en est le Lohn du mois pour comprendre une Klärung, ou simplement suivre l'avancement.</dd>
+<dt>Avant</dt><dd>Vue <code>lohnauto</code> — la SEULE des cinq vues Lohn qui lui est ouverte (<code>DISPO_ALLOW.einsatzleiter</code>). Dans <code>LohnBereich.jsx</code>, <code>nurSuivi=drole==="einsatzleiter"</code> (<code>LohnBereich.jsx:1471-1472</code>) réduit ses segments à « buero » par défaut, sans les onglets « Abzüge », « Klärung », « Lohn-Monat » (masqués sous <code>{!nurSuivi &amp;&amp; …}</code>, <code>LohnBereich.jsx:1567-1597</code>).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Elle voit les chiffres calculés (Grundlohn hérité + propre, Zuschläge, Lohnarten) SANS AUCUN bouton d'écriture — les quatre boutons d'export (CSV/DATEV/PDF/Excel) et la saisie des Abzüge sont dans le domaine <code>lohn_export</code>/<code>lohn_abzuege</code>, réservés à <code>["master","chefin","lohn"]</code> (<code>roles.js:880-882</code>) — elle n'y figure pas.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien — c'est une lecture strictement interne.</dd>
+<dt>Et ensuite</dt><dd>Comprendre ce suivi lui permet de mieux répondre aux Klärungen du Lohnbüro (fonction ci-dessus).</dd>
+<dt>Bords</dt><dd><b>C'est la réponse exacte à Q23</b> : elle LIT le Lohn calculé du suivi Büro/Baustelle, elle n'écrit RIEN — ni Abzug, ni export, ni taux nominatif (<code>lohnsatz.select</code> n'est lisible que par master/chefin/lohn, doctrine citée dans la vue d'ensemble).</dd>
+<dt>Sources</dt><dd><code>src/modules/lohn/components/LohnBereich.jsx:1471-1472,1567-1597</code> ; <code>src/lib/roles.js:184,880-882</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="einsatzleiter-postfach-foto">
+<h4>Baustellen-Postfach — ajouter/valider une photo de chantier</h4>
+<dl>
+<dt>Quand</dt><dd>Documenter visuellement l'avancement ou un incident sur un chantier — dossier complet accessible depuis le Kasten lui-même (modal, en lecture pour le reste : LN, Rechnung, Tankbeleg, consommation, matériel).</dd>
+<dt>Avant</dt><dd>Vue <code>postfach</code> (socle commun). L'AJOUT est restreint par catégorie : <code>DARF_FOTO=["master","chefin","teamleiter","einsatzleiter"]</code> — elle est la SEULE à ajouter des photos avec la direction ; <code>DARF_LN</code>, <code>DARF_RECH</code> (lnb/teamleiter) et <code>DARF_TANK</code> (kraftstoff/lnb/teamleiter) NE LA CONTIENNENT PAS (<code>modules/dateien/components/BaustellenPostfach.jsx:60-70</code>).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Depuis un Kasten → « Baustellen-Postfach » → panneau « Dokument hinzufügen » → onglet Photo, Einsatzzeitraum pré-rempli par les jours actifs du Kasten (<code>BaustellenPostfach.jsx:118-129</code>).</li>
+<li>Le suivi de statut (<code>neu → bearbeitet → archiviert</code>) pour la catégorie « Baustellen-Fotos » lui revient — le Datencenter la déclare seule propriétaire de cette catégorie (n°250, <code>BaustellenPostfach.jsx:65-70</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>La photo apparaît dans le dossier du chantier, visible par tous ceux qui lisent le Postfach (Statistiker, LN-Management, etc.).</dd>
+<dt>Et ensuite</dt><dd>Une photo peut illustrer une Stellungnahme ouverte, ou documenter un « Nicht durchgeführt » (météo, dégât).</dd>
+<dt>Bords</dt><dd>Elle ne peut PAS déposer un LN, une Rechnung ni un Tankbeleg depuis ce même panneau — ces trois boutons sont neutralisés pour son profil.</dd>
+<dt>Sources</dt><dd><code>src/modules/dateien/components/BaustellenPostfach.jsx:60-129</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="einsatzleiter-todos-meine-aufgaben">
+<h4>Meine Aufgaben — le coin todo (trois sources, répondre avec Frist)</h4>
+<dl>
+<dt>Quand</dt><dd>Gérer ses propres tâches : celles que le système lui suggère (anomalie LN/Beleg/Dokument/Bestätigung détectée), celles qu'on lui assigne (Teamleiter/GF), celles qu'elle se donne elle-même.</dd>
+<dt>Avant</dt><dd>Vue <code>todos</code> — la SEULE vue que les quatorze profils de la matrice possèdent tous (<code>modules/todo/components/TodoEcke.jsx:19-22</code>).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Trois sources visibles côte à côte : 🤖 System-Vorschlag · 📌 Zugewiesen · ✍️ Selbst (<code>TodoEcke.jsx:5-9</code>).</li>
+<li>Une tâche ASSIGNÉE lui impose un premier geste : proposer une Organisation (comment, jusqu'à quand) → « 📤 An Auftraggeber:in melden » (<code>TodoEcke.jsx:376-385</code>).</li>
+<li>« ▶ In Arbeit » puis « ✓ Erledigt » — sur une tâche assignée, « Erledigt » est une RÜCKMELDUNG : la porte prévient celui qui l'a donnée, qui doit encore PRÜFEN et ABSCHLIESSEN, ou dire « unzureichend » avec ce qui manque (<code>TodoEcke.jsx:390-398</code>, décision du 04.09 20h00).</li>
+<li>Seules SES propres tâches (« selbst ») ont une corbeille, gardée par une question (<code>aufgabeLoeschenMitFrage</code>, <code>TodoEcke.jsx:1,407-408</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le donneur d'ordre (Teamleiter/GF) reçoit la proposition d'organisation, puis le signal « erledigt, à vérifier » — jamais un statut qu'elle se déclarerait toute seule sans passer par lui.</dd>
+<dt>Et ensuite</dt><dd>Un « unzureichend » (jugé insuffisant) revient chez elle en « offen » avec, explicitement, ce qu'il faut compléter — jamais un simple retour muet.</dd>
+<dt>Bords</dt><dd>Une Frist (deadline) une fois acceptée est opposable (décision 22, citée par la vue d'ensemble) — elle ne peut pas la faire glisser sans un nouveau geste d'organisation.</dd>
+<dt>Sources</dt><dd><code>src/modules/todo/components/TodoEcke.jsx:1-49,340-409</code>.</dd>
+</dl>
+</article>
+
+<article class="fn" id="einsatzleiter-todos-ziele-bericht">
+<h4>Meine Aufgaben › Ziele &amp; Bericht — lire ses objectifs, signaler un fait accompli, rendre compte</h4>
+<dl>
+<dt>Quand</dt><dd>Le Teamleiter ou la GF lui a fixé un Ziel (jour/semaine) — elle doit pouvoir le voir sans avoir accès à l'écran « Ziele » lui-même.</dd>
+<dt>Avant</dt><dd>La vue <code>ziele</code> (Tages-/Wochenziele) n'est PAS dans son menu (<code>DISPO_ALLOW.einsatzleiter</code> — réservée à master/chefin/teamleiter, groupe KOORDINATION). Le bloc <code>&lt;MeineZiele/&gt;</code> est monté DANS son écran « Meine Aufgaben » précisément parce que c'est le seul endroit commun aux huit Abteilungen qui, sinon, ne verraient jamais leur propre cible (<code>modules/koordination/components/MeineZiele.jsx:14-28</code>).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Lecture du Ziel qui lui est fixé, avec sa progression (<code>zielFortschritt</code>) — tuile entière cliquable/clavier (<code>klickbar()</code>).</li>
+<li>« Rückmeldung » (une seule porte, <code>zielRueckmelden</code>) : elle signale « c'est fait, viens voir » — elle ne peut PAS se juger elle-même « erreicht » ; le verdict reste entier chez celui qui a posé l'objectif (<code>MeineZiele.jsx:28-33</code>).</li>
+<li>Séparément, un formulaire « BERICHT AN DIE LEITUNG » (Tag ou Woche, refusé si la période est inventée — <code>berichtFehler</code>) envoie sa Lage du jour/de la semaine à la direction, un clic, horodaté (<code>TodoEcke.jsx:53-60,28-32</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le poseur du Ziel (Teamleiter/GF) reçoit sa Rückmeldung dans son écran de Prüfung/Überwachung. La GF voit le Bericht remonter dans son écran « Berichte » consolidé (<code>DISPO_ALLOW.chefin</code> porte « berichte »).</dd>
+<dt>Et ensuite</dt><dd>Le Ziel jugé « erreicht/verfehlt » au trimestre nourrit potentiellement une évaluation de département — hors du périmètre d'écriture de l'Einsatzleitung elle-même.</dd>
+<dt>Bords</dt><dd>« Une Abteilung qui déclarerait elle-même ses objectifs atteints ne serait plus jugée par personne » (doctrine citée dans le code) — c'est un refus assumé, pas un manque : elle SIGNALE, elle ne TRANCHE jamais son propre Ziel.</dd>
+<dt>Sources</dt><dd><code>src/modules/koordination/components/MeineZiele.jsx:1-33</code> ; <code>src/modules/todo/components/TodoEcke.jsx:26-32,53-60</code> ; <code>src/lib/roles.js:184</code> (absence de « ziele »).</dd>
+</dl>
+</article>
+
+<h3>Ce que ce profil ne peut pas faire, et pourquoi</h3>
+<ul>
+<li><b>Décider un Urlaub ou un Schichttausch.</b> <code>darfEntscheiden(t)</code> ne lui ouvre que « krank » — pour tout le reste, l'écran affiche littéralement « Entscheidung: Geschäftsführung / Teamleiter » (<code>App.jsx:7068-7070,7407</code>).</li>
+<li><b>Décider un Vorschuss ou tenir un Mitarbeitergespräch.</b> Le bandeau de l'écran Anträge le dit en toutes lettres : « Vorschüsse und Gespräche bearbeitet die Chefin » (<code>App.jsx:7342</code>).</li>
+<li><b>Toucher au carburant.</b> « fuel » n'est PAS dans son menu (absent de <code>DISPO_ALLOW.einsatzleiter</code>, absent aussi de <code>STATS_BASE</code>) ; le domaine <code>kraftstoff</code> ne la contient pas (<code>roles.js:777</code>) ; le bloc « 04 · AUTO · KRAFTSTOFF » de la Wochenbilanz — le seul avec des euros — lui est explicitement refusé (« que la matrice REFUSE explicitement à l'Einsatzleitung, le profil qui planifie », <code>roles.js:566-569,595</code>).</li>
+<li><b>Écrire dans le Fuhrpark.</b> Elle lit neuf des onze écrans (immatriculation, permis, TÜV, événements, protocoles) mais <code>FUHRPARK_SCHREIBT=["master","chefin","fuhrpark"]</code> ne la contient pas — et « Versicherung »/« Kfz-Kosten » (les deux à euros) lui manquent même en lecture (<code>roles.js:184,678</code>).</li>
+<li><b>Exporter ou modifier la paie.</b> Vue « lohnauto » en <code>nurSuivi</code> seulement — les onglets Abzüge, Klärung (celui du Lohnbüro), Lohn-Monat lui sont masqués ; les domaines <code>lohn</code>, <code>lohn_abzuege</code>, <code>lohn_export</code> ne portent que master/chefin/lohn (<code>LohnBereich.jsx:1471-1472,1567-1597</code> ; <code>roles.js:880-882</code>) — c'est la réponse à Q23.</li>
+<li><b>Fermer ou rouvrir un mois.</b> Domaine <code>abschluss</code> = master/chefin/lohn seulement (<code>roles.js:718</code>) ; la case « als abgerechnet markieren » du Cockpit ne s'affiche même pas pour elle (<code>App.jsx:2958</code>).</li>
+<li><b>Changer les Schreibrechte (la matrice elle-même).</b> <code>DARF_RECHTE_AENDERN=["master","chefin","teamleiter"]</code> ne la contient pas (<code>roles.js:885</code>) — elle ne peut pas s'octroyer un droit qui lui manque.</li>
+<li><b>Poser ou juger ses propres Ziele.</b> L'écran « Ziele » (Tages-/Wochenziele) ne lui est pas ouvert ; elle ne fait que LIRE ce qu'on lui a fixé et SIGNALER l'accompli — jamais se déclarer « erreicht » elle-même (<code>DISPO_ALLOW.einsatzleiter</code> ; <code>MeineZiele.jsx:28-33</code>).</li>
+<li><b>Voir le Verlauf global.</b> « verlauf » (Protokoll) n'est réservé qu'à master/chefin/teamleiter (<code>roles.js:184</code> vs le groupe PROTOKOLL de <code>NAVG</code>, <code>App.jsx:1746</code>) — elle ne relit les traces de ses propres gestes qu'à travers les écrans où ils apparaissent, jamais un journal consolidé.</li>
+<li><b>Écrire dans le module Material plein, ou consulter les Leistungsnachweise.</b> Seule « Material-QR » (matverfolgung) lui est ouverte, pas « Material » (Lager) ; « ln » (Leistungsnachweise) ne figure pas dans son menu — elle ne répond aux Klärungen du LN-Management que via la Durchführung, jamais depuis l'écran LN lui-même.</li>
+<li><b>Déposer un LN, une Rechnung ou un Tankbeleg au Postfach.</b> Seul <code>DARF_FOTO</code> la contient ; <code>DARF_LN</code>/<code>DARF_RECH</code>/<code>DARF_TANK</code> non (<code>BaustellenPostfach.jsx:60-70</code>).</li>
+</ul>
+
+<h3>Interactions avec les autres profils</h3>
+<div class="tablewrap"><table><tr><th>Avec</th><th>Il lui envoie</th><th>Il reçoit de lui</th><th>Par quel canal</th></tr>
+<tr><td>Mitarbeiter</td><td>Zusagen/Absagen de Schicht, Krankmeldung, Anträge, retours WhatsApp, chat, Ist-Zeiten saisies, réponse aux Kraftstoff-Anfragen (indirect)</td><td>Cloches de nouvelle Schicht (<code>schichtZuweisungNotif</code>), de changement d'horaire, la décision de sa Krankmeldung, un Anschlag, l'assignation d'un lit</td><td><code>notifications</code> traduites (<code>ttFor</code>), Mitteilungen, WhatsApp externe (wa.me)</td></tr>
+<tr><td>Teamleiter</td><td>Escalade automatique au stufe 3 de l'Unbestätigt-Board</td><td>Co-écriture du domaine <code>plan</code>, <code>bestaetigung</code> (non — teamleiter absent de ce domaine) et <code>durchfuehrung</code> (partagé)</td><td>Domaines partagés de <code>SCHREIB_BEREICHE</code></td></tr>
+<tr><td>Geschäftsführung (chefin)</td><td>Cloche « Alle Lohn-Klärungen erledigt » quand SA réponse a libéré le dernier cas du mois ; cloche « Urlaub genehmigt — Einsatz freigeben ? » quand la GF a tranché un congé qui touche son plan</td><td>Décisions d'Urlaub/Tausch/Vorschuss qu'elle ne peut pas trancher, marquage « abgerechnet » de la semaine</td><td><code>notifications</code> (<code>an:"dispo:chefin"</code>) ; écrans partagés (Cockpit)</td></tr>
+<tr><td>Lohnbuchhaltung</td><td>Réponses aux Klärungen (Bloc 13), depuis la Durchführung</td><td>Questions « Frage gesendet » sur un cas de paie, le suivi calculé (lohnauto, lecture)</td><td><code>modules/lohn/klaerung.js</code> → cloche <code>ziel:{view:"plan"}</code></td></tr>
+<tr><td>LN-Management (lnb)</td><td>Réponses aux Klärungen LN, depuis la Durchführung</td><td>Questions sur une Schicht avant préparation du Leistungsnachweis</td><td><code>modules/ln/klaerung.js</code></td></tr>
+<tr><td>Verwaltung</td><td>Décision d'Einsatz-Freigabe (libère ou garde un homme dans ses Schichten)</td><td>Décompte d'Urlaub effectué, alerte « Krank im Urlaub », statut planbar/documents</td><td><code>verwaltungRepository</code>, co-écriture du domaine <code>unterkunft</code></td></tr>
+<tr><td>Unterkunft (profil)</td><td>Assignations de lits, cloches de conflit de lit/maison</td><td>Vue lecture Wochenplan, alerte occupation</td><td>Domaine <code>unterkunft</code> partagé</td></tr>
+<tr><td>Fahrgemeinschaft (profil)</td><td>Validation/refus de Vorschläge, cascade « Fahrer fehlt » automatique</td><td>Vue lecture Wochenplan</td><td>Domaine <code>fahrgemeinschaft</code> partagé</td></tr>
+<tr><td>Fuhrpark</td><td>Rien en écriture — lecture seule de son parc</td><td>Rien — Fuhrpark ne lit pas son plan directement</td><td>Vues partagées en lecture (fzliste, fzzuord…)</td></tr>
+<tr><td>Kraftstoff</td><td>Rien directement — la colonne « mit Auto » qu'elle pose est LUE par Kraftstoff</td><td>Rien</td><td>Colonne du Wochenplan, lecture seule côté Kraftstoff</td></tr>
+<tr><td>Material</td><td>Pose de lignes de Material sur le Kasten (droit partagé, <code>MATERIAL_SCHREIBT</code>)</td><td>Rien de spécifique</td><td>Domaine <code>material</code> partagé</td></tr>
+<tr><td>Statistiker</td><td>Rien directement — les coûts du Kasten qu'elle compose alimentent SA Rentabilität</td><td>Rien</td><td>Lecture des mêmes données (Kasten, Unterkunft, Fahrgemeinschaft)</td></tr>
+</table></div>
+</section>

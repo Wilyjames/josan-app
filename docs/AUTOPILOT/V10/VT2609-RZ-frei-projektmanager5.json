@@ -1,0 +1,42 @@
+{
+  "joue_le": "2026-09-11T01:13:10.015Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-projektmanager",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-projektmanager",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-04T09:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-projektmanager",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session projektmanager connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-04|projektmanager|0 · Nachträge eingereicht (Stunden über Soll, zusätzliches Fahrzeug, Mater : FAIL — « eingereicht » ne se relit pas dans la section NACHTRÄGE après les deux pas"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_projektmanagement_projekte_nachtr_ge": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 12
+        },
+        "geste:2026-10-04|projektmanager|0": {
+          "statut": "FAIL",
+          "lu": {
+            "pose_via": "Als Nachtrag erfassen",
+            "vers_pruefung": true,
+            "soumis": true,
+            "autour_nachtraege": "tellen 💡 NACHTRAG-KANDIDATEN — DIE MASCHINE ERKENNT, DER MENSCH ENTSCHEIDET (7) Über das Vereinbarte hinaus gearbeitet — was hier steht, ist noch kein Nachtrag: es ist der Hinweis, dass einer fällig sein könnte. Mehrstunden 220.11 h gemessen 225.11 h geleistet, 5 h vereinbart Funktion außerhalb des Solls Funktion 200 ist nicht im Soll vereinbart BEGRÜNDUNG (KOMMT INS DOKUMENT) ⚖ Als Nachtrag erfa"
+          },
+          "grund": "« eingereicht » ne se relit pas dans la section NACHTRÄGE après les deux pas"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

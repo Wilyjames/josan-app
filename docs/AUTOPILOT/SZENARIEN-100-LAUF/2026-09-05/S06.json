@@ -1,0 +1,90 @@
+{
+  "nr": "S06",
+  "titre": "Der Leistungsnachweis, den der Kunde zurueckschickt — PASSAGE DE CONFIRMATION (voie2, apres S06.fix.json)",
+  "verdikt": "ROUGE",
+  "motif": "S06 depend du sol de S04 (l'Ist 9,67h du Donnerstag qui gonfle le total hebdomadaire a 45,67 h) — sol non atteignable ce passage pour la MEME cause racine que S04/S05, decouverte pendant ce lot : la porte d'affectation du plan refuse tout poste nomme du Kasten BS-KETTE-NORD faute de documents/Scheine valides pour Ali Demir/Marek Nowak/Hasan Yilmaz/Piotr Kowal (toast diagnostique, voir S04.json). Ce que le rejeu a REELLEMENT confirme, positivement : les quatre ecrans structurels independants de cet Ist (Baustellen-Postfach, Koordination, Projekte & Nachträge, Leistungsnachweise) sont TOUS re-verifies atteignables et fonctionnels ce passage (7/7 assertions vertes, sonde s05-s06-lecture rejouee sur le build neuf portant les trois corrections). Le code de S06.fix.json (lnAblehnungEskalieren : deux cloches + 1 entree Koordination des le premier refus ; le <select> de LNView route desormais vers ablehnen() qui exige le motif ; le dialogue de refus nomme le bon Nachweis) est lu dans le depot et coherent avec les exigences du scenario, mais son geste d'ECRAN (refuser un LN reellement pousse par Tobias, avec le motif du client, et lire les deux cloches + l'entree Koordination qui en resultent) n'a pas pu etre rejoue : la Baustellenbox de BS-KETTE-NORD KW37 ne porte encore aucun LN uploade (0 h, faute de Durchfuehrung), donc rien a refuser de reel. Verdict ROUGE par cellules non lues, cause commune au lot, avec confirmation positive des ecrans structurels et de la coherence du code corrige.",
+  "akte": [
+    {
+      "akt": "Rejeu de la sonde partagee s05-s06-lecture (Postfach, Koordination, Projekte, Leistungsnachweise) sur le build neuf portant S04/S05/S06.fix.json",
+      "bildschirm": "Baustellen-Postfach, Koordination, Projekte & Nachträge, Leistungsnachweise",
+      "knopf": "navigation (naviZu), verdict sur .on",
+      "gelesen": "7/7 assertions vertes : les 4 ecrans restent atteignables et rendus apres les corrections de la nuit (App.jsx modifie par 3 correcteurs distincts sur ce lot, aucune regression de navigation constatee)",
+      "verdikt": "VERT — ecrans structurels reconfirmes"
+    },
+    {
+      "akt": "Verification (heritee du diagnostic S04) : le Kasten BS-KETTE-NORD KW37 ne porte toujours aucun poste nomme apres le semis documenté",
+      "bildschirm": "Wochenplan, Leistungsnachweise KW37",
+      "knopf": "n/a (lecture)",
+      "gelesen": "Meme constat que le 04.09 : la Baustellenbox existe et compte les Schichten planifiees (5, coherent avec Mo-Fr), mais 0 h car aucune Durchfuehrung n'a ete saisie — la porte documents/Scheine empeche toute affectation nommee, donc toute Ist-Zeit, donc tout LN reel",
+      "verdikt": "ROUGE (cellule non lue) — cause commune au lot"
+    },
+    {
+      "akt": "Lecture du code corrige par S06.fix.json (lnAblehnungEskalieren, routage du select LNView, dialogue de refus)",
+      "bildschirm": "n/a (lecture de fichier, pas d'ecran)",
+      "knopf": "n/a",
+      "gelesen": "src/modules/ln/managementRepository.js porte bien lnAblehnungEskalieren (2 cloches einsatzleiter+projektmanager, 1 entree Koordination, id deterministe ln-abgelehnt:<key>) ; App.jsx LNView.setStatus route bien vers ablehnen() pour la branche 'abgelehnt' ; le dialogue de ablehnen() utilise r.title/dateLabel(r.dd) au lieu des champs inexistants baustelle/datum",
+      "verdikt": "VERT (lecture code) — coherent avec le scenario, NON CONFIRME A L'ECRAN ce passage faute de LN reel a refuser"
+    }
+  ],
+  "rot": [
+    {
+      "was": "Nachweis/LN : 1 LN, cle KW37|Gleis 4, 4 etats offen->geprueft->abgelehnt->geprueft, total 45,67 h",
+      "wo": "Leistungsnachweise, cle KW37|Gleis 4",
+      "erwartet": "4 etats dans le Verlauf, total 45,67 h",
+      "gelesen": "non lue — la Baustellenbox reste a 0 h (aucune Ist-Zeit), donc aucun LN reel a faire transiter par les 4 etats",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Dateien/Postfach : 1 PDF LN-BS-KETTE-NORD-KW37.pdf, pas de doublon apres re-export",
+      "wo": "Baustellen-Postfach BS-KETTE-NORD",
+      "erwartet": "1 fichier, meme apres double clic sur Exportieren",
+      "gelesen": "non lue — geste d'export non joue (rien de reel a exporter)",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Koordination : 1 entree d'escalade LN abgelehnt (S06.fix.json : lnAblehnungEskalieren), statut ouvert puis clos, auteur lnb, destinataire einsatzleiter",
+      "wo": "Koordination",
+      "erwartet": "1 entree nommee, quelle=auto_vorschlag",
+      "gelesen": "non lue a l'ecran — code lu et coherent (voir akte), mais aucun refus reel n'a pu etre declenche pour verifier la cloche/entree en conditions reelles",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Projekte/Nachtraege : 1 Nachtrag 0,67 h / 41,54 EUR sur AU-2026-0912, eingereicht puis angenommen",
+      "wo": "Projekte & Nachtraege, AU-2026-0912",
+      "erwartet": "1 Nachtrag avec ce montant",
+      "gelesen": "0 projet, 0 Nachtrag — ecran verifie fonctionnel et vide (coherent, confirme dans S06.fix.json comme faux-rouge structurel : la porte existe, le sol tarifaire manque — non tranche par Wilfrid a ce jour)",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Statistik : Erloes BS-KETTE-NORD +41,54 EUR, Kosten inchangees",
+      "wo": "Rentabilitaet > BS-KETTE-NORD",
+      "erwartet": "+41,54 EUR d'Erloes",
+      "gelesen": "non lue — ecran non revisite ce passage, et aucun Nachtrag n'existe de toute facon pour l'alimenter",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Notifications : cloches einsatzleiter et projektmanager « LN KW37 abgelehnt · Grund: Donnerstag 9,00 h »",
+      "wo": "cloches einsatzleiter / projektmanager",
+      "erwartet": "2 cloches ciblees avec ce libelle exact",
+      "gelesen": "non lue — le code de lnAblehnungEskalieren existe (lu) mais n'a pas ete declenche a l'ecran ce passage",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Lohn-Monat 2026-09 ligne Marek Nowak : 9,67 h payees meme LN abgelehnt",
+      "wo": "Lohn-Monat 2026-09",
+      "erwartet": "9,67 h, inchange par le statut du LN",
+      "gelesen": "non lue — aucune donnee d'Ist-Zeiten dans le systeme aujourd'hui pour Marek (voir S04.json) ; observation de code (S06.fix.json) : LohnBereich.jsx n'alimente lnState que vers abschlussPruefung, jamais berechneLohnMonat — coherent avec la doctrine du scenario, non verifie a l'ecran",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Abschluss 2026-09 : point « LN vollstaendig » offen:1 entre 11:20 et 16:40 puis 0",
+      "wo": "Monatsabschluss 2026-09",
+      "erwartet": "bascule 0->1->0",
+      "gelesen": "non lue — ecran Monatsabschluss non revisite ce passage",
+      "ecran_manquant": false
+    }
+  ],
+  "sonde": "scripts/v10/schirm/proben/s05-s06-lecture.schirm.mjs (rejouee, 7/7 vert)",
+  "gesaet": [],
+  "notes": "Meme cause racine que S04/S05 (documents/Scheine manquants pour LA TROUPE, voir S04.json) : aucun LN reel n'existe encore pour BS-KETTE-NORD KW37, donc le refus/reacceptation par Tobias Lang et l'escalade correspondante (coeur de S06.fix.json) n'ont pas pu etre rejoues a l'ecran. Ce qui EST confirme positivement ce passage : (1) les 4 ecrans structurels du scenario restent atteignables et fonctionnels apres les trois corrections de la nuit — aucune regression de navigation ; (2) le code des trois reparations de S06.fix.json est present dans le depot, coherent au mot pres avec les exigences du tableau d'impact (deux cloches + Koordination des le premier refus, select route vers la porte qui exige le motif, dialogue nommant le bon Nachweis). Sa confirmation ECRAN, en conditions reelles (un LN effectivement refuse), reste a faire une fois le sol documents/Scheine seme pour LA TROUPE — recommandation identique a S04/S05 : un semis dedie, hors budget de ce passage de confirmation (60 min / 3 scenarios)."
+}

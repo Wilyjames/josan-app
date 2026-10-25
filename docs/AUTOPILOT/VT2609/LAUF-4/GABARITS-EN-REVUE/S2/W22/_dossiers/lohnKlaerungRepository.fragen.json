@@ -1,0 +1,200 @@
+{
+ "tor": "lohnKlaerungRepository.fragen",
+ "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.fragen (src/modules/lohn/klaerung.js:517)",
+ "gestenSansRecette": 7,
+ "eingabeKeysFrequence": {
+  "id": 7,
+  "frage": 7,
+  "akteur": 7,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "lohn: lohnauto",
+  "master: verlauf",
+  "einsatzleiter: glocke",
+  "qm: lohnauto",
+  "gf: lohnauto",
+  "lohn: durchfuehrung"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-29|lohn|passage|lohnKlaerungRepository.fragen#kontrolle",
+  "akteur": {
+   "profil": "lohn",
+   "konto": "p-rolle-lohn"
+  },
+  "eingabe": {
+   "id": "<id du cas ouvert par anlegen (K-2026-11-001)>",
+   "frage": "LAUF 4, essai : la Schicht du 26.11. a-t-elle bien eu lieu ?",
+   "akteur": "Sabine Krug",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:lohnklaerung"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Sabine Krug : la question du Lohn à l'Einsatzleitung sur un cas : statut « Frage gesendet » (lohnKlaerungRepository.fragen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-29|lohn|passage|lohnKlaerungRepository.fragen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "frage",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|qm|falscher-akteur|lohnKlaerungRepository.fragen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "frage",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|gf|veraltet|lohnKlaerungRepository.fragen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "frage",
+    "akteur",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-29|lohn|ohne-r2|lohnKlaerungRepository.antworten#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "frage",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-11-29|lohn|ohne-r2|lohnKlaerungRepository.fragen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "frage",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-12-03|lohn|recht-entzogen|lohnKlaerungRepository.fragen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "frage",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|lohn|ohne-m2|lohnKlaerungRepository.fragen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "frage",
+    "akteur",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-29|lohn|funktion|lohn-klaerung-fragen#v3",
+   "rezept": {
+    "familie": "be/lohn-1.mjs",
+    "anker": [
+     "lohn-klaerung-fragen"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-29",
+    "monat": "2026-11",
+    "mitarbeiter": "M07",
+    "baustelle": "VT2609-B06 Nürnberg",
+    "text": "VT2609 · Klärung › poser la question à l'Einsatzleitung (« Frage gesendet »)"
+   }
+  },
+  {
+   "id": "2026-12-03|lohn|klaerung-fragen|2026-11#v3",
+   "rezept": {
+    "schirm": "lohnauto › Klärung",
+    "schritte": [
+     {
+      "geh": "lohnauto"
+     },
+     {
+      "klick": ".seg button:nth-of-type(6)",
+      "nav": true
+     },
+     {
+      "klick": ".btn-mini"
+     }
+    ]
+   },
+   "eingabe": {
+    "monat": "2026-11",
+    "frage": "Schicht laut Plan, aber kein Ist : bitte bestätigen"
+   }
+  },
+  {
+   "id": "2026-12-15|lohn|klaerung-fragen|M09-2026-12-14#woche3",
+   "rezept": {
+    "familie": "klaerung-fragen",
+    "schirm": "lohnauto",
+    "schritte": [
+     {
+      "klick": "lohn-klaerung-fragen"
+     }
+    ],
+    "quelle": "fiche BE|lohn|lohn-klaerung-fragen de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste",
+    "ankerVorschlag": [
+     "lohn-klaerung-fragen"
+    ]
+   },
+   "eingabe": {
+    "fall": "M09 14.12",
+    "frage": "Auf welche Kostenstelle zählt der Bürotag von Mehmet Yıldız am 14.12, da keine Baustelle läuft?"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "lohn",
+   "funktion": "Klärung › poser la question à l'Einsatzleitung (« Frage gesendet »)",
+   "input": "Dans le cas ouvert, champ question → bouton d'envoi. Porte lohnKlaerungRepository.fragen(id, frage, akteur) (klaerung.js:303-318) : statut → « Frage …",
+   "anker": "lohn-klaerung-fragen",
+   "szenario": "BE|lohn|lohn-klaerung-fragen"
+  }
+ ]
+}

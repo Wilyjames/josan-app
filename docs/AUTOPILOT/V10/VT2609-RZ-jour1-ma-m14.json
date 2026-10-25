@@ -1,0 +1,68 @@
+{
+  "joue_le": "2026-09-10T20:12:02.683Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-ma-kraftstoff-anfrage",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m14",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-24T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-ma-kraftstoff-anfrage",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter connectée à l'écran"
+        },
+        {
+          "ok": true,
+          "phrase": "j1|m14|0 · Kraftstoff-Anfrage nr 20 pour M14, VT2609-B06 Nuernberg, 500 € : PASS"
+        }
+      ],
+      "mesures": {
+        "geste:j1|m14|0:schicht_etat": {
+          "trouve": true,
+          "bestaetigt": true,
+          "texte": "24.09.26 DONNERSTAG VT2609-B06 Nürnberg 06:00-18:00 · 100 SI"
+        },
+        "geste:j1|m14|0:adresses": {
+          "avant": [
+            "",
+            "Bahnhofsplatz 9, 90443 Nürnberg"
+          ],
+          "start_pose": "Bahnhofstraße 1, 90443 Nürnberg",
+          "ziel_pose": "Bahnhofstraße 1, 90443 Nürnberg"
+        },
+        "geste:j1|m14|0:fahrzeug_etat": {
+          "sperre": null,
+          "choisi": "N-VT 2606 · Sprinter Nürnberg 10,5 l/100 km · ⭐ Dir zugeordnet ✓"
+        },
+        "geste:j1|m14|0:recap": "M14 Stefan Huber Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 3 MS Plan Stunden Chat Material 1 Anträge Profil ‹ Zurück zu den Anträgen ⛽ Meine Anfragen + Neue Anfrage ✓ SCHICHT ✓ START ✓ UMWEGE ✓ FAHRZEUG 5 SENDEN Alles prüfen & senden 🛠 SCHICHT VT2609-B06 Nürnberg · Donnerstag 24.09.26 · 06:00-18:00 ● Bahnhofstraße 1, 90443 Nürnberg ◉ Bahnhofstraße 1, 90443 Nürnberg ↩ … und zurück 🚗 FAHRZEUG Bus · N-VT 2606 · 10,5 l/100 km 📏 KM ≈ 0 km GESCHÄTZTER BETRAG 0,00 € 💡 Vorschlag — wird von der Disposition geprüft 📎 Dokument anhängen (optional) ⛽ Anfrage senden ‹ Zurü",
+        "geste:j1|m14|0:meine_anfragen": {
+          "trouve": true,
+          "texte": "🛠 VT2609-B06 Nürnberg EINGEREICHT 06:00 Donnerstag 24.09.26 · 06:00-18:00 ● Bahnhofstraße 1, 90443 Nürnberg ◉ Bahnhofstraße 1, 90443 Nürnberg ≈ 0 km ⇄ Vorschlag: 0,00 €",
+          "eingereicht": true,
+          "montants_vus": [
+            " 0,00 €"
+          ]
+        },
+        "geste:j1|m14|0": {
+          "statut": "PASS",
+          "lu": {
+            "identifiant_ecran": "Mitarbeiter=M14 Stefan Huber · Baustelle=VT2609-B06 Nürnberg · jour=2026-09-24 — pas de nr à l'écran, la correspondance se fait par ce triplet",
+            "statut_eingereicht": true,
+            "montants_vus": [
+              " 0,00 €"
+            ],
+            "betrag_monde": 500,
+            "nr_monde": 20,
+            "fall": "exact",
+            "carte": "🛠 VT2609-B06 Nürnberg EINGEREICHT 06:00 Donnerstag 24.09.26 · 06:00-18:00 ● Bahnhofstraße 1, 90443 Nürnberg ◉ Bahnhofstraße 1, 90443 Nürnberg ≈ 0 km ⇄ Vorschlag: 0,00 €"
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

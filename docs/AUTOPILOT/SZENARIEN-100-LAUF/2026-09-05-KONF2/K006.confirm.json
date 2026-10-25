@@ -1,0 +1,20 @@
+{
+ "nr": "K006",
+ "lot": "K001-K016 (territoire phase1-3 · vert)",
+ "role": "MESUREUR (Sonnet), voie5 — CONFIRMATION KONF2 du registre KORREKTUREN-REGISTER.json",
+ "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/KORREKTUREN-REGISTER.json, ligne K006",
+ "verdikt": "ANNULE",
+ "motif": "kein Bildschirm — la ligne decrit le retrait de TROIS IMPORTS MORTS (weekTagFor + today0 dans src/lib/woche.js, RADAR_TAGE dans src/modules/material/repository.js). Un import mort est, par construction, un symbole jamais appele : son retrait ne change AUCUN comportement observable et ne peut donc porter aucune surface d'ecran. Verifie au depot (lecture, pas mesure d'ecran) : ni `weekTagFor`, ni `today0`, ni `RADAR_TAGE` ne se trouvent plus dans ces fichiers — la ligne est vraie au DEPOT, mais un depot n'est pas un ecran. Conforme a la regle du lot (« un import » est cite comme exemple explicite de ligne sans surface d'ecran) : ANNULE, jamais VERT.",
+ "akte": [
+  {
+   "akt": "Lecture de la ligne K006 du registre ; verification de repot (grep) — jamais un geste a l'ecran, puisque la ligne ne decrit qu'un retrait d'import mort.",
+   "bildschirm": "(aucun — un import mort n'a par construction aucun effet observable a l'ecran)",
+   "knopf": "n/a",
+   "gelesen": "« trois imports morts retires (weekTagFor + today0 dans lib/woche.js, RADAR_TAGE dans material/repository.js) ». Verifie au depot : aucune des trois occurrences ne subsiste dans src/lib/woche.js ni src/modules/material/repository.js.",
+   "verdikt": "kein Bildschirm"
+  }
+ ],
+ "rot": [],
+ "sonde": "aucune (ligne sans surface d'ecran — voir scripts/v10/schirm/proben/k001-k016-konf2-voie5.schirm.mjs pour le reste du lot)",
+ "joue_par": "voie5 (Sonnet, mesureur), 2026-09-06, KONF2"
+}

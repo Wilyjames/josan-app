@@ -1,0 +1,20 @@
+{
+  "nr": "S50",
+  "titre": "5 Uhr im Transporter: der Stepper und die genaue Adresse",
+  "verdikt": "SANS_MESURE",
+  "motif": "Les quatre ecrans dispo du tableau d'impact existent et repondent (verifie a l'ecran, roles Kraftstoff, Einsatzleitung (substitue Teamleiter — tuile absente des onze comptes de role), Fuhrpark, Fahrgemeinschaft) : PLANUNG > Kraftstoff (le mot « Leitstand/Anfragen » present sur l'ecran), PLANUNG > Wochenplan (colonne « mit Auto » NON trouvee dans les 500 premiers caracteres captures — sol vide, a reverifier une fois seme), FUHRPARK > Auto ↔ Mitarbeiter, UNTERKUNFT & FAHRTEN > Fahrgemeinschaft. Aucun ecran/bouton manquant sur ces quatre-la. Le cinquieme ecran du scenario — le Stepper KraftstoffAnfrage en 5 etapes (Schicht confirmee visible-et-refusee, Zeitraum pre-rempli au bon jour, adresses Straße+Ort obligatoires, vehicule sans TÜV exclu, double soumission a 3s, coupure reseau puis file liee au compte) — vit sous le compte mobile p-rolle-mitarbeiter (telephone, polonais) : il n'a PAS ete atteint a ce passage (bascule vers un second compte/navigateur non jouee dans le temps imparti d'un lot de cinq scenarios), donc ni confirme ni marque manquant — nomme plutot que suppose. Verdict rendu SANS_MESURE plutot que fabrique.",
+  "akte": [
+    { "akt": "Kraftstoff navigue PLANUNG > Kraftstoff", "bildschirm": "Kraftstoff — LeitstandAnfragen", "knopf": "n/a (lecture)", "gelesen": "navigation reussie ; texte « Leitstand/Anfragen » present", "verdikt": "ecran atteint ; les deux panneaux (demandes/budget) non compares en valeur" },
+    { "akt": "Einsatzleitung (substitue Teamleiter) navigue PLANUNG > Wochenplan", "bildschirm": "Wochenplan", "knopf": "n/a (lecture)", "gelesen": "navigation reussie ; « mit Auto » absent des 500 premiers caracteres captures (sol vide)", "verdikt": "ecran atteint ; case cochee non mesuree (rien seme)" },
+    { "akt": "Fuhrpark navigue FUHRPARK > Auto ↔ Mitarbeiter", "bildschirm": "Auto ↔ Mitarbeiter (fzzuord)", "knopf": "n/a (lecture)", "gelesen": "navigation reussie", "verdikt": "ecran atteint ; exclusion du vehicule sans TÜV non mesuree" },
+    { "akt": "Fahrgemeinschaft navigue UNTERKUNFT & FAHRTEN > Fahrgemeinschaft", "bildschirm": "Fahrgemeinschaft", "knopf": "n/a (lecture)", "gelesen": "navigation reussie", "verdikt": "ecran atteint ; fgId porte par une demande non mesure" },
+    { "akt": "NON JOUE : bascule vers le compte p-rolle-mitarbeiter (telephone, PL) sur le Stepper KraftstoffAnfrage", "bildschirm": "KraftstoffAnfrage (mobile)", "knopf": "n/a", "gelesen": "non atteint a ce passage", "verdikt": "ecran non atteint — ni confirme ni manquant, nomme au bilan" }
+  ],
+  "rot": [
+    { "was": "Une seule demande apres double soumission (3s) ET apres coupure reseau/file liee au compte", "wo": "Stepper KraftstoffAnfrage (mobile, p-rolle-mitarbeiter) puis LeitstandAnfragen", "erwartet": "1 seule KA-*, jamais 2", "gelesen": "non mesure (Stepper non atteint a ce passage)", "ecran_manquant": false },
+    { "was": "Zeitraum pre-rempli au bon jour, adresses Straße+Ort obligatoires sur depart ET arrivee, vehicule sans TÜV exclu du selecteur", "wo": "Stepper KraftstoffAnfrage, etapes 2-3-4", "erwartet": "refus tant qu'un Ort manque ; TÜV expire absent/marque", "gelesen": "non rejoue", "ecran_manquant": false }
+  ],
+  "sol": "Aucune ecriture serveur effectuee (reconnaissance d'ecran seule, aucun objet P-KETTE-S50 seme). Rien a rendre.",
+  "sonde": "scripts/v10/schirm/proben/s50-transporter-stepper-voie5.schirm.mjs (+ _s46-50-logistik-gemeinsam.mjs)",
+  "joue_par": "voie5 (Sonnet, mesureur), 2026-09-04/05 nuit"
+}

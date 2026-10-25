@@ -1,0 +1,22 @@
+{
+  "joue_le": "2026-09-11T03:01:10.255Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-diag-master-session",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": null,
+  "sondes": [
+    {
+      "nom": "rz-diag-master-session",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": false,
+          "phrase": "import impossible : Error [ERR_MODULE_NOT_FOUND]: Cannot find module 'C:\\Users\\wilfr\\josan-app\\scripts\\v10\\schirm\\proben\\rz-diag-master-session.schirm.mjs' imported from C:\\Users\\wilfr\\josan-app\\scripts\\v10\\kampagne\\rz-direkt.mjs"
+        }
+      ],
+      "mesures": {},
+      "console_erreurs": []
+    }
+  ]
+}

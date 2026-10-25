@@ -1,0 +1,16 @@
+{
+ "am": "2026-08-29T00:02:23.077Z",
+ "erreurs_console": [],
+ "kostenmodell": {
+  "remontees_section_presente": true,
+  "fuhrpark_visible_dans_remontees": false,
+  "extrait_remontees": " (8)\nVon der Verwaltung erfasste Kosten (Steuern, PSA, Verpflegung, Ausbildung, Leasing …) — hier nur zur Ansicht; Zuordnung im Reiter Kosten-Zuordnung.\n💶 FINALTEST PSA Simulation\n222,00 €\nPSA & Kleidung\n📅 12.08.26\n🎯 Pauschal / global\n💶 FINALTEST Kfz-Steuer Simulation\n111,00 €\nSteuern & Versicherung (Kfz)\n📅 12.08.26\n🎯 Pauschal / global\n💶 FINALTEST Verpflegung Simulation\n333,00 €\nVerpflegung\n📅 12.08.26\n🎯 Pauschal / global\n💶 FINALTEST Schulung Simulation\n444,00 €\nAusbildung\n📅 12.08.26\n🎯 Pauschal / global\n💶 FINALTEST Leasing Simulation\n555,00 €\nLeasing (Fahrzeuge)\n📅 12.08.26\n🎯 Paus"
+ },
+ "kostenZuordnung": {
+  "fuhrpark_visible": true,
+  "extrait_autour_du_match": "annehmen (21)\n💶 PSA-Bestellung: P-R07-A11-KETTE-ARTIKEL ×10\nVORSCHLAG OFFEN\n88,20 €\nPSA & Kleidung\n📅 28.08.26\n↗ Verwaltung\n🎯 Vorschlag: Pauschal auf alle Baustellen (nach Einsatztagen)\nVorschlag annehmen\nManuell zuordnen\nAblehnen → pauschal\n💶 R12 TEST74 sonde — Werkstattrechnung\nVORSCHLAG OFFEN\n99,90 €\nFreie Kategorie\n📅 28.08.26\n↗ Verwaltung\n🎯 Vorschlag: Pauschal auf alle Baustellen (nach Einsatztagen)\nVorschlag annehmen\nManuell zuordnen\nAblehnen → pauschal\n💶 R12 A2 sonde — Ölwechsel\nVORSCHLAG OFFEN\n64,50 €\nFreie Kategorie\n📅 28.08.26\n↗ Verwaltung\n🎯 Vorschlag: Pauschal auf alle Baustel",
+  "extrait_titre_section": "VORSCHLÄGE (21)\nAlle Kosten mit Bezug zu einer Baustelle steigen mit einem Zuordnungs-Vorschlag hier auf. Vorschlag annehmen, oder"
+ },
+ "rentabiliteAccessible": true,
+ "verdict": "ROUGE PARTIEL — le cout Fuhrpark n'a PAS de ligne dans le Kostenmodell (REMONTÉES AUS DEN ABTEILUNGEN, qui ne lit que verwaltungKosten — hooks.js l.123/141), mais IL EST visible dans Kosten-Zuordnung (qui lit alleKosten, hooks.js l.148/171)."
+}

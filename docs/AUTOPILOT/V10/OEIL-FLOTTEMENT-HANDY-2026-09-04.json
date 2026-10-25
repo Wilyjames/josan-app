@@ -1,0 +1,221 @@
+{
+  "couloir": "B",
+  "joue_le": "2026-09-03T23:16:07.764Z",
+  "build": {
+    "fait": true,
+    "code": 0,
+    "sw_code": 0,
+    "ms": 2241,
+    "queue": "dist/assets/excel-LbmRvLGL.js                     431.56 kB │ gzip: 144.60 kB | dist/assets/exceljs.min-BSnPgFSx.js               929.90 kB │ gzip: 256.47 kB | dist/assets/index-a1mm9dyf.js                   2,099.28 kB │ gzip: 580.76 kB | dist/assets/dates-wFkBmKEk.js                   2,119.80 kB │ gzip: 776.95 kB |  | ✓ built in 1.79s",
+    "erreur": "\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/supabase.js is dynamically imported by src/data/backendFlag.js, src/data/broadcast.js, src/data/repositories/planung.js, src/modules/bestaetigung/repository.js, src/modules/chat/repository.js, ... but also statically imported by src/AuthGate.jsx, src/legacy/App.jsx, src/main.jsx, dynamic import will not move module into another chunk.\n\n[plugin builtin:vite"
+  },
+  "laufs": [
+    {
+      "n": 1,
+      "code": 1,
+      "ms": 8007,
+      "base": "http://localhost:4173",
+      "joue_le": "2026-09-03T23:19:06.227Z",
+      "empreintes": {
+        "anmeldung.handy.hell": "1b0c8ff1d77abbef",
+        "anmeldung.tablette.hell": "88c92bc75e6e1efa",
+        "anmeldung.arbeitsplatz.hell": "f461ccc631556c4c"
+      },
+      "handy": {
+        "empreinte": "1b0c8ff1d77abbef",
+        "pixels": "ECART",
+        "gel_derive": false,
+        "L1": true,
+        "L2": true,
+        "L3": true,
+        "L4": true,
+        "L5": true,
+        "L6": true
+      },
+      "rouges": [
+        "anmeldung.handy.hell",
+        "anmeldung.tablette.hell",
+        "anmeldung.arbeitsplatz.hell"
+      ],
+      "verdict": "ROUGE",
+      "queue": "OEIL: sol PROPRE — vite preview 16792 sur http://localhost:4173. |   ROUGE anmeldung.handy.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:ECART |   ROUGE anmeldung.tablette.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:ECART |   ROUGE anmeldung.arbeitsplatz.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:ECART |  | OEIL: ROUGE. Rapport: docs/AUTOPILOT/V10/OEIL-LETZTER-LAUF.json",
+      "png_garde": "C:\\Users\\wilfr\\JosanV10\\couloir-b-ronde5\\handy-1b0c8ff1d77abbef.png"
+    },
+    {
+      "n": 2,
+      "code": 1,
+      "ms": 8413,
+      "base": "http://localhost:4173",
+      "joue_le": "2026-09-03T23:19:14.526Z",
+      "empreintes": {
+        "anmeldung.handy.hell": "1b0c8ff1d77abbef",
+        "anmeldung.tablette.hell": "88c92bc75e6e1efa",
+        "anmeldung.arbeitsplatz.hell": "f461ccc631556c4c"
+      },
+      "handy": {
+        "empreinte": "1b0c8ff1d77abbef",
+        "pixels": "ECART",
+        "gel_derive": false,
+        "L1": true,
+        "L2": true,
+        "L3": true,
+        "L4": true,
+        "L5": true,
+        "L6": true
+      },
+      "rouges": [
+        "anmeldung.handy.hell",
+        "anmeldung.tablette.hell",
+        "anmeldung.arbeitsplatz.hell"
+      ],
+      "verdict": "ROUGE",
+      "queue": "OEIL: sol PROPRE — vite preview 5464 sur http://localhost:4173. |   ROUGE anmeldung.handy.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:ECART |   ROUGE anmeldung.tablette.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:ECART |   ROUGE anmeldung.arbeitsplatz.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:ECART |  | OEIL: ROUGE. Rapport: docs/AUTOPILOT/V10/OEIL-LETZTER-LAUF.json",
+      "png_garde": "C:\\Users\\wilfr\\JosanV10\\couloir-b-ronde5\\handy-1b0c8ff1d77abbef.png"
+    },
+    {
+      "n": 3,
+      "code": 1,
+      "ms": 8182,
+      "base": "http://localhost:4173",
+      "joue_le": "2026-09-03T23:19:22.676Z",
+      "empreintes": {
+        "anmeldung.handy.hell": "1b0c8ff1d77abbef",
+        "anmeldung.tablette.hell": "88c92bc75e6e1efa",
+        "anmeldung.arbeitsplatz.hell": "f461ccc631556c4c"
+      },
+      "handy": {
+        "empreinte": "1b0c8ff1d77abbef",
+        "pixels": "ECART",
+        "gel_derive": false,
+        "L1": true,
+        "L2": true,
+        "L3": true,
+        "L4": true,
+        "L5": true,
+        "L6": true
+      },
+      "rouges": [
+        "anmeldung.handy.hell",
+        "anmeldung.tablette.hell",
+        "anmeldung.arbeitsplatz.hell"
+      ],
+      "verdict": "ROUGE",
+      "queue": "OEIL: sol PROPRE — vite preview 18968 sur http://localhost:4173. |   ROUGE anmeldung.handy.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:ECART |   ROUGE anmeldung.tablette.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:ECART |   ROUGE anmeldung.arbeitsplatz.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:ECART |  | OEIL: ROUGE. Rapport: docs/AUTOPILOT/V10/OEIL-LETZTER-LAUF.json",
+      "png_garde": "C:\\Users\\wilfr\\JosanV10\\couloir-b-ronde5\\handy-1b0c8ff1d77abbef.png"
+    },
+    {
+      "n": 4,
+      "code": 1,
+      "ms": 8255,
+      "base": "http://localhost:4173",
+      "joue_le": "2026-09-03T23:19:31.109Z",
+      "empreintes": {
+        "anmeldung.handy.hell": "1b0c8ff1d77abbef",
+        "anmeldung.tablette.hell": "88c92bc75e6e1efa",
+        "anmeldung.arbeitsplatz.hell": "f461ccc631556c4c"
+      },
+      "handy": {
+        "empreinte": "1b0c8ff1d77abbef",
+        "pixels": "ECART",
+        "gel_derive": false,
+        "L1": true,
+        "L2": true,
+        "L3": true,
+        "L4": true,
+        "L5": true,
+        "L6": true
+      },
+      "rouges": [
+        "anmeldung.handy.hell",
+        "anmeldung.tablette.hell",
+        "anmeldung.arbeitsplatz.hell"
+      ],
+      "verdict": "ROUGE",
+      "queue": "OEIL: sol PROPRE — vite preview 9268 sur http://localhost:4173. |   ROUGE anmeldung.handy.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:ECART |   ROUGE anmeldung.tablette.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:ECART |   ROUGE anmeldung.arbeitsplatz.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:ECART |  | OEIL: ROUGE. Rapport: docs/AUTOPILOT/V10/OEIL-LETZTER-LAUF.json",
+      "png_garde": "C:\\Users\\wilfr\\JosanV10\\couloir-b-ronde5\\handy-1b0c8ff1d77abbef.png"
+    },
+    {
+      "n": 5,
+      "code": 1,
+      "ms": 8141,
+      "base": "http://localhost:4173",
+      "joue_le": "2026-09-03T23:19:39.107Z",
+      "empreintes": {
+        "anmeldung.handy.hell": "1b0c8ff1d77abbef",
+        "anmeldung.tablette.hell": "88c92bc75e6e1efa",
+        "anmeldung.arbeitsplatz.hell": "f461ccc631556c4c"
+      },
+      "handy": {
+        "empreinte": "1b0c8ff1d77abbef",
+        "pixels": "ECART",
+        "gel_derive": false,
+        "L1": true,
+        "L2": true,
+        "L3": true,
+        "L4": true,
+        "L5": true,
+        "L6": true
+      },
+      "rouges": [
+        "anmeldung.handy.hell",
+        "anmeldung.tablette.hell",
+        "anmeldung.arbeitsplatz.hell"
+      ],
+      "verdict": "ROUGE",
+      "queue": "OEIL: sol PROPRE — vite preview 15460 sur http://localhost:4173. |   ROUGE anmeldung.handy.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:ECART |   ROUGE anmeldung.tablette.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:ECART |   ROUGE anmeldung.arbeitsplatz.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:ECART |  | OEIL: ROUGE. Rapport: docs/AUTOPILOT/V10/OEIL-LETZTER-LAUF.json",
+      "png_garde": "C:\\Users\\wilfr\\JosanV10\\couloir-b-ronde5\\handy-1b0c8ff1d77abbef.png"
+    }
+  ],
+  "mobil": {
+    "code": 0,
+    "queue": "vert  M1 {\"verdict\":true,\"supporte\":true,\"actif\":true,\"build\":{\"sw\":\"a1mm9dyf\",\"cache\":\"josan-cockpit-v2\"}} |   vert  M2 {\"verdict\":true,\"wurzel\":true,\"boot_weg\":true,\"kinder\":1,\"titre\":\"JOSAN Cockpit — Einsatzplanung\"} |   vert  M3 {\"verdict\":true,\"wurzel\":true,\"boot_weg\":true,\"kinder\":1,\"titre\":\"JOSAN Cockpit — Einsatzplanung\"} |   vert  M4 {\"verdict\":true,\"total_mo\":11.2,\"code_mo\":9.2,\"medien_mo\":2.1} |  | MOBIL: VERT. Rapport: docs/AUTOPILOT/V10/MOBIL-LETZTER-LAUF.json",
+    "rapport": {
+      "joue_le": "2026-09-03T23:19:47.623Z",
+      "base": "http://localhost:4173",
+      "lois": {
+        "M1": {
+          "verdict": true,
+          "supporte": true,
+          "actif": true,
+          "build": {
+            "sw": "a1mm9dyf",
+            "cache": "josan-cockpit-v2"
+          }
+        },
+        "M2": {
+          "verdict": true,
+          "wurzel": true,
+          "boot_weg": true,
+          "kinder": 1,
+          "titre": "JOSAN Cockpit — Einsatzplanung"
+        },
+        "M3": {
+          "verdict": true,
+          "wurzel": true,
+          "boot_weg": true,
+          "kinder": 1,
+          "titre": "JOSAN Cockpit — Einsatzplanung"
+        },
+        "M4": {
+          "verdict": true,
+          "total_mo": 11.2,
+          "code_mo": 9.2,
+          "medien_mo": 2.1
+        }
+      },
+      "verdict": "VERT",
+      "portees": {
+        "gestes_vitaux": "EN ATTENTE de la session du profil v10 (pointer, scanner, confirmer, chat)",
+        "clavier_virtuel_et_camera": "APPAREIL REEL seulement (jalon)"
+      }
+    }
+  },
+  "diff": {
+    "mesurable": false,
+    "motif": "1 empreinte(s) handy distincte(s) sur 5 laufs — pas deux variantes a diffuser"
+  },
+  "dist_mtime": "2026-09-03T23:19:04.987Z",
+  "empreintes_handy_distinctes": [
+    "1b0c8ff1d77abbef"
+  ]
+}

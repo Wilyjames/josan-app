@@ -1,0 +1,208 @@
+[
+ {
+  "modul": "App.jsx",
+  "dateien": [
+   "src/legacy/App.jsx"
+  ],
+  "n": 20
+ },
+ {
+  "modul": "src/modules/lohn",
+  "dateien": [
+   "src/modules/lohn/components/BueroTab.jsx",
+   "src/modules/lohn/components/KlaerungTab.jsx",
+   "src/modules/lohn/klaerung.js",
+   "src/modules/lohn/buero.js",
+   "src/modules/lohn/repository.js",
+   "src/modules/lohn/components/LohnabzuegeTab.jsx"
+  ],
+  "n": 9
+ },
+ {
+  "modul": "src/divers",
+  "dateien": [
+   "src/legacy/App.jsx (MaChat#sendDispo)",
+   "src/legacy/App.jsx (MaAntraege)",
+   "src/legacy/App.jsx, MaUnterkunftPanel l.13664 a l.13681 et MaFahrgemeinschaftPanel l.13734 a l.13751",
+   "src/legacy/App.jsx, MaProfil section 🎓 MEINE NACHWEISE, l.15038",
+   "src/legacy/App.jsx (fonction Antraege, garde `sees`)",
+   "src/lib/roles.js l.175 et l.848 ; src/modules/statistik/components/WirtschaftCockpit.jsx ; src/legacy/App.jsx l.2683",
+   "src/components/Bestaetigen.jsx",
+   "src/legacy/App.jsx (MaFahrzeugPanel, l.13872 a 13990)"
+  ],
+  "n": 8
+ },
+ {
+  "modul": "src/modules/material",
+  "dateien": [
+   "src/modules/material/components/MaterialMaBereich.jsx",
+   "src/modules/material/hooks.js",
+   "src/modules/material/components/MaterialScan.jsx",
+   "src/modules/material/components/MaterialVerfolgung.jsx",
+   "src/modules/material/repository.js"
+  ],
+  "n": 8
+ },
+ {
+  "modul": "src/modules/kraftstoff",
+  "dateien": [
+   "src/modules/kraftstoff/components/DateiLink.jsx",
+   "src/modules/kraftstoff/components/LeitstandBelege.jsx",
+   "src/modules/kraftstoff/repository.js (tankbelegWiederherstellen) et src/modules/dateien/components/BaustellenPostfach.jsx (delTankbeleg)",
+   "src/modules/kraftstoff/logic.js",
+   "src/modules/kraftstoff/components/KraftstoffAbweichungen.jsx"
+  ],
+  "n": 7
+ },
+ {
+  "modul": "src/modules/fuhrpark",
+  "dateien": [
+   "src/modules/fuhrpark/components/FuhrparkBereich.jsx (composant FahrzeugVorschlag, appel a fahrzeugEmpfehlung)",
+   "src/modules/fuhrpark/components/FuhrparkBereich.jsx (FahrzeuglisteTab, calcul `unnoetig`)",
+   "src/modules/fuhrpark/repository.js",
+   "src/modules/fuhrpark/components/FuhrparkBereich.jsx l.1883 (KfzKostenTab)",
+   "src/modules/fuhrpark/repository.js l.666 a 681 (kfzKostenLoeschen)"
+  ],
+  "n": 6
+ },
+ {
+  "modul": "src/modules/unterkunft",
+  "dateien": [
+   "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+   "src/modules/unterkunft/repository.js",
+   "src/modules/unterkunft/components/UnterkunftZuordnungen.jsx",
+   "src/modules/unterkunft/components/UnterkunftVertraege.jsx"
+  ],
+  "n": 6
+ },
+ {
+  "modul": "src/modules/fahrgemeinschaft",
+  "dateien": [
+   "src/modules/fahrgemeinschaft/repository.js + src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx",
+   "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx",
+   "src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx",
+   "src/modules/fahrgemeinschaft/components/FgProbleme.jsx",
+   "src/modules/fahrgemeinschaft/repository.js",
+   "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx"
+  ],
+  "n": 6
+ },
+ {
+  "modul": "src/modules/koordination",
+  "dateien": [
+   "src/modules/koordination/components/GfCockpit.jsx",
+   "src/modules/koordination/logic.js",
+   "src/modules/koordination/repository.js"
+  ],
+  "n": 5
+ },
+ {
+  "modul": "src/modules/ln",
+  "dateien": [
+   "src/modules/ln/components/LnManagementView.jsx l.732-745",
+   "src/modules/ln/management.js",
+   "src/modules/ln/managementRepository.js"
+  ],
+  "n": 5
+ },
+ {
+  "modul": "src/modules/verwaltung",
+  "dateien": [
+   "src/modules/verwaltung/components/VerwaltungBereich.jsx (KostenTab, formulaire « ＋ Kostenposition »)",
+   "src/modules/verwaltung/repository.js (kostenSpeichern, l. 2302 et suivantes)",
+   "src/modules/verwaltung/components/VerwaltungBereich.jsx (PsaKleidungTab, bestLiefern)",
+   "src/modules/verwaltung/components/VerwaltungBereich.jsx (MedizinischTab, liste des cartes)",
+   "src/modules/verwaltung/repository.js"
+  ],
+  "n": 5
+ },
+ {
+  "modul": "src/modules/anschlaege",
+  "dateien": [
+   "src/modules/anschlaege/components/MaAnschlaege.jsx",
+   "src/modules/anschlaege/components/SchwarzesBrett.jsx",
+   "src/modules/anschlaege/repository.js"
+  ],
+  "n": 4
+ },
+ {
+  "modul": "src/modules/dateien",
+  "dateien": [
+   "src/modules/dateien/components/BaustellenPostfach.jsx",
+   "src/modules/dateien/logic.js"
+  ],
+  "n": 3
+ },
+ {
+  "modul": "src/modules/datencenter",
+  "dateien": [
+   "src/modules/datencenter/components/DokumentPruefDialog.jsx",
+   "src/modules/datencenter/components/DatencenterView.jsx"
+  ],
+  "n": 3
+ },
+ {
+  "modul": "src/modules/abschluss",
+  "dateien": [
+   "src/modules/abschluss/repository.js (l.166-238) et src/modules/abschluss/components/MonatsAbschluss.jsx (l.213-217)",
+   "src/modules/abschluss/components/MonatsAbschluss.jsx (l.176)"
+  ],
+  "n": 2
+ },
+ {
+  "modul": "src/modules/chat",
+  "dateien": [
+   "src/modules/chat/components/MaChatSchichten.jsx"
+  ],
+  "n": 1
+ },
+ {
+  "modul": "src/modules/durchfuehrung",
+  "dateien": [
+   "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx"
+  ],
+  "n": 1
+ },
+ {
+  "modul": "src/modules/abwesenheit",
+  "dateien": [
+   "src/modules/abwesenheit/components/AbwesenheitenView.jsx"
+  ],
+  "n": 1
+ },
+ {
+  "modul": "src/modules/projekte",
+  "dateien": [
+   "src/modules/projekte/components/ProjekteBereich.jsx (fiche d un projet)"
+  ],
+  "n": 1
+ },
+ {
+  "modul": "src/modules/antraege",
+  "dateien": [
+   "src/modules/antraege/repository.js"
+  ],
+  "n": 1
+ },
+ {
+  "modul": "src/modules/verlauf",
+  "dateien": [
+   "src/modules/verlauf/aktionen.js"
+  ],
+  "n": 1
+ },
+ {
+  "modul": "src/modules/statistik",
+  "dateien": [
+   "src/modules/statistik/components/WirtschaftCockpit.jsx"
+  ],
+  "n": 1
+ },
+ {
+  "modul": "src/modules/diagnose",
+  "dateien": [
+   "src/modules/diagnose/components/DiagnoseView.jsx"
+  ],
+  "n": 1
+ }
+]

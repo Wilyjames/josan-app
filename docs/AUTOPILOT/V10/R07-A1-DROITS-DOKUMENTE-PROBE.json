@@ -1,0 +1,157 @@
+{
+ "am": "2026-08-28T13:07:51.972Z",
+ "roles": {
+  "master": {
+   "attendu_menu": true,
+   "menu": {
+    "boutons_total": 151,
+    "vues_presentes": [
+     "Dokumente & Scheine",
+     "Schulungen",
+     "Urlaub",
+     "Kosten",
+     "PSA & Kleidung",
+     "Medizin. Unterlagen"
+    ],
+    "vues_absentes": []
+   },
+   "menu_ok": true,
+   "reseau": {
+    "recu": true,
+    "signes": 28928,
+    "dokumentTypenAnzahl": 6,
+    "maDokumenteAnzahl": 60,
+    "medizinischZugriffeAnzahl": 2,
+    "dokumentsMedicauxLisibles": 14,
+    "exempleDocMedical": {
+     "mitarbeiterId": "3r9br6e",
+     "typId": "4053b387-34d7-4f17-868d-1bb8a5a094f3",
+     "ablaufAm": "2025-06-30"
+    }
+   },
+   "verdict": "vert "
+  },
+  "chefin": {
+   "attendu_menu": true,
+   "menu": {
+    "boutons_total": 149,
+    "vues_presentes": [
+     "Dokumente & Scheine",
+     "Schulungen",
+     "Urlaub",
+     "Kosten",
+     "PSA & Kleidung",
+     "Medizin. Unterlagen"
+    ],
+    "vues_absentes": []
+   },
+   "menu_ok": true,
+   "reseau": {
+    "recu": true,
+    "signes": 28928,
+    "dokumentTypenAnzahl": 6,
+    "maDokumenteAnzahl": 60,
+    "medizinischZugriffeAnzahl": 2,
+    "dokumentsMedicauxLisibles": 14,
+    "exempleDocMedical": {
+     "mitarbeiterId": "3r9br6e",
+     "typId": "4053b387-34d7-4f17-868d-1bb8a5a094f3",
+     "ablaufAm": "2025-06-30"
+    }
+   },
+   "verdict": "vert "
+  },
+  "verwaltung": {
+   "attendu_menu": true,
+   "menu": {
+    "boutons_total": 31,
+    "vues_presentes": [
+     "Dokumente & Scheine",
+     "Schulungen",
+     "Urlaub",
+     "Kosten",
+     "PSA & Kleidung",
+     "Medizin. Unterlagen"
+    ],
+    "vues_absentes": []
+   },
+   "menu_ok": true,
+   "reseau": {
+    "recu": true,
+    "signes": 28928,
+    "dokumentTypenAnzahl": 6,
+    "maDokumenteAnzahl": 60,
+    "medizinischZugriffeAnzahl": 2,
+    "dokumentsMedicauxLisibles": 14,
+    "exempleDocMedical": {
+     "mitarbeiterId": "3r9br6e",
+     "typId": "4053b387-34d7-4f17-868d-1bb8a5a094f3",
+     "ablaufAm": "2025-06-30"
+    }
+   },
+   "erreur": "bouton bascule Pflicht introuvable",
+   "verdict": "ROUGE"
+  },
+  "lohn": {
+   "attendu_menu": false,
+   "menu": {
+    "boutons_total": 25,
+    "vues_presentes": [],
+    "vues_absentes": [
+     "Dokumente & Scheine",
+     "Schulungen",
+     "Urlaub",
+     "Kosten",
+     "PSA & Kleidung",
+     "Medizin. Unterlagen"
+    ]
+   },
+   "menu_ok": true,
+   "reseau": {
+    "recu": true,
+    "signes": 29101,
+    "dokumentTypenAnzahl": 7,
+    "maDokumenteAnzahl": 60,
+    "medizinischZugriffeAnzahl": 2,
+    "dokumentsMedicauxLisibles": 14,
+    "exempleDocMedical": {
+     "mitarbeiterId": "3r9br6e",
+     "typId": "4053b387-34d7-4f17-868d-1bb8a5a094f3",
+     "ablaufAm": "2025-06-30"
+    }
+   },
+   "verdict": "vert "
+  },
+  "einsatzleiter": {
+   "attendu_menu": false,
+   "menu": {
+    "boutons_total": 38,
+    "vues_presentes": [],
+    "vues_absentes": [
+     "Dokumente & Scheine",
+     "Schulungen",
+     "Urlaub",
+     "Kosten",
+     "PSA & Kleidung",
+     "Medizin. Unterlagen"
+    ]
+   },
+   "menu_ok": true,
+   "reseau": {
+    "recu": true,
+    "signes": 29101,
+    "dokumentTypenAnzahl": 7,
+    "maDokumenteAnzahl": 60,
+    "medizinischZugriffeAnzahl": 2,
+    "dokumentsMedicauxLisibles": 14,
+    "exempleDocMedical": {
+     "mitarbeiterId": "3r9br6e",
+     "typId": "4053b387-34d7-4f17-868d-1bb8a5a094f3",
+     "ablaufAm": "2025-06-30"
+    }
+   },
+   "verdict": "vert "
+  }
+ },
+ "verdict": "A_EXAMINER"
+}

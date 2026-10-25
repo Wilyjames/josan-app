@@ -1,0 +1,61 @@
+{
+  "nr": "S28",
+  "titre": "Schichttausch : zwei Männer, zwei Schichten, ein einziger Griff",
+  "rolle": "correcteur (Opus), nuit du 04→05.09.2026",
+  "repariert": [
+    {
+      "was": "ROUGE 1 (ecran_manquant=true) — « L'ecran de travail du Mitarbeiter apres connexion » restait sur « Lädt … » pour toujours. Cause lue dans le code : le routeur d'entree d'App.jsx ne posait une session QUE s'il retrouvait la fiche (`if(m){setSession(...)}`) ; un compte dont le `mitarbeiter_id` ne designe plus personne (le reset du 04.09 au soir a emporte le temoin w3a8s42) n'obtenait ni session, ni ecran, ni un mot — et le garde `account&&!session`, ecrit pour l'INSTANT d'attribution d'une session, servait d'etat FINAL. Repare : un ecran de repli nomme le fait, montre l'adresse du compte et rend « Abmelden ». Il n'INVENTE aucune identite (ni setSession, ni setScreen) : ouvrir le plan d'un voisin serait pire que le sablier.",
+      "wo": "src/legacy/App.jsx (garde `maOhneAkte` + ecran de repli, juste AVANT le garde « Lädt … ») ; la regle elle-meme vit dans src/lib/profil-laden.js#maStartZiel",
+      "beweis": "npx vitest run src/__tests__/agenten-szenario-s28-mitarbeiter-ohne-akte.test.js → 9/9 verts ; ① prouve sur la source que le repli decide PAR maStartZiel (pas un `find` recopie) et qu'il passe AVANT le sablier ; la mesure de controle rejoue le cas du 04.09 (mitarbeiterId w3a8s42 absent de la liste) → ziel « keine_akte »."
+    },
+    {
+      "was": "CONVERGENCE avec le correcteur de S26 (meme rouge, meme nuit) : ma premiere version portait le predicat en clair dans App.jsx ; le correcteur S26 l'a fait DESCENDRE D'UN ETAGE dans src/lib/profil-laden.js#maStartZiel, qui separe les trois faits que « Lädt … » confondait (`warten` / `keine_akte` / `rolle_unbekannt`) et sert MAINTENANT le routeur ET l'ecran de repli. J'ai adopte sa forme ; le texte de l'ecran et le commentaire de cause restent les miens. Aucun doublon de banc : lib/__tests__/agenten-szenario-s26-die-tuer-oeffnete-ins-leere.test.js tient la regle case par case (① a ⑭), mon banc n'en garde que le point que S28 ajoute.",
+      "wo": "src/legacy/App.jsx l.~1378 ; src/lib/profil-laden.js",
+      "beweis": "npx vitest run … src/lib/__tests__/agenten-szenario-s26-die-tuer-oeffnete-ins-leere.test.js → vert ; aucune assertion recopiee entre les deux bancs."
+    },
+    {
+      "was": "ROUGE 2 (ecran_manquant=false) — MESURE : l'ecran de la poignee de main N'EST PAS MANQUANT. Le mesureur a conclu « structurellement hors de portee » faute d'un SECOND temoin Mitarbeiter connectable ; c'est une limite du provisionnement de la phase, pas un manque de l'app. Le formulaire du demandeur (Schicht · Tausch mit · Grund · Antrag senden) ET la reponse du collegue (Zusage/Absage, motif Pflicht sur l'absage) vivent tous deux dans le MEME composant. Rien n'a ete construit : cela existait, et le banc l'atteste pour qu'on ne le reconstruise pas.",
+      "wo": "src/modules/antraege/components/MaSonstigeAntraege.jsx (LEER l.71, `Tausch mit` l.155, `Grund / Wunsch` l.164, `Antrag senden` l.175, ligne du collegue l.194, `tauschKollegeAntwort`)",
+      "beweis": "banc ② et ③ (source) verts."
+    },
+    {
+      "was": "MESURE de l'atomicite et de l'unicite exigees par S28, jouees sur le vrai magasin avec des objets P-KETTE-S28 en memoire : (a) le depot qui NOMME un collegue naît `kollege`, jamais `beantragt` ; (b) `tauschUmsetzen` avec un `anwenden` qui REFUSE laisse l'Antrag en `genehmigt` et retire la marque `planGeschrieben` — jamais un demi-Tausch marque fait ; (c) la seconde soumission sur la MEME Schicht est refusee avec « Für diese Schicht läuft schon ein Antrag », une seule ligne vit.",
+      "wo": "src/modules/antraege/repository.js (antragStellen l.250-253, tauschUmsetzen l.480-556) — LU et mesure, PAS modifie",
+      "beweis": "banc ④, 3 cas verts ; SCHICHT_HAT_SCHON_ANTRAG compare au mot exact du scenario."
+    }
+  ],
+  "offen": [
+    "FAUX ROUGE / ECART DE DOCUMENT — le tableau d'impact de S28 (et de S29) attend `pruefung` apres la Zusage du collegue. La maison dit `beantragt`, et elle a DEJA tranche : le banc vert src/modules/antraege/__tests__/agenten-axe-r18-a2-le-chiffre-suivi-de-bout-en-bout.test.js l.102 porte `expect(z.status, \"sa Zusage rend la demande à l'Einsatzleitung\").toBe(\"beantragt\")`, et `statusInfo(\"pruefung\")` (src/modules/antraege/logic.js:178) se lit « in Prüfung » — un examen COMMENCE, pas une file d'attente. La Zusage rend la demande a l'Einsatzleitung ; elle ne decide pas a sa place que l'examen a commence. Le badge ne bouge pas pour autant : `antragOffen` compte les deux etats, donc « SCHICHT-TAUSCH (1 offen) » de S29 reste juste. L'APP N'A PAS ETE TOUCHEE. C'est le DOCUMENT des scenarios qui doit dire `beantragt`, ou Wilfrid qui doit trancher l'inverse.",
+    "NON MESURE A L'ECRAN — la poignee de main a deux hommes reste injouable tant qu'un SECOND compte Mitarbeiter de test n'est pas provisionne (p-rolle-mitarbeiter-2@josan-test.invalid, lie a un semis P-KETTE-S28-MA4). Le circuit est prouve par le banc sur le magasin, pas par l'oeil. A rejouer a l'ecran des que le second temoin existe — et le premier acte redevient atteignable depuis ce soir, l'ecran de connexion Mitarbeiter ne se bloquant plus.",
+    "NON MESURE, ET NON CONSTRUIT — la ligne « Verwaltung (planbar) : 2 appels maPlanbar, 2 reponses planbar » du tableau d'impact. LU dans le code : le chemin d'accord d'un Tausch (App.jsx l.~2261 `tauschImPlan`, repository `tauschUmsetzen`) consulte la porte de la SCHICHT (`schichtTorFehler`, n°245) mais N'APPELLE JAMAIS `maPlanbar` pour l'un ou l'autre des deux hommes : rien ne verifie que Grzegorz a T1/T3 valables pour B-A2-01, ni Daniel T2 pour B-A2-03. C'est un vrai manque, mais le mesureur ne l'a PAS rapporte (il n'a jamais atteint l'ecran d'examen) : aucun fait d'ecran ne le soutient, et poser une nouvelle porte de refus dans le chemin partage du Tausch a 00 h 30, pendant que d'autres correcteurs ecrivent dans App.jsx, se ferait sur la foi d'un tableau, pas d'une mesure. NOMME ICI pour la ronde suivante : c'est le prochain rouge de S28, et il se mesure avant de se construire.",
+    "FOREIGN RED, PAS LE MIEN — `npx vitest run … src/__tests__/n158-kein-akt-ohne-spur.test.js` rougit sur ⑩ : « dispense inutile : verwaltung.psaLieferungStornieren ». Ce rouge etait DEJA la a ma toute premiere course, avant tout travail de ma part, et je n'ai touche ni src/modules/verwaltung/ ni le banc n158. Il vient d'une ecriture concurrente dans src/modules/verwaltung/repository.js : n158 avait NOMME ce faux positif et PREDIT sa fin (« Le jour ou une methode est ajoutee apres elle dans la facade, ce nom devra ressortir — et la clause ⑩ le reclamera d'elle-meme », l.216 et son commentaire). Le geste est d'un seul mot : retirer \"psaLieferungStornieren\" de BEKANNT_VERWALTUNG. Je ne l'ai PAS fait — le fichier est le territoire du correcteur qui ecrit en ce moment dans verwaltung, et si son changement etait repris la clause ⑦ rougirait a sa place. A lui, ou a la session, de le fermer."
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/src/legacy/App.jsx",
+    "C:/Users/wilfr/josan-app/src/__tests__/agenten-szenario-s28-mitarbeiter-ohne-akte.test.js",
+    "C:/Users/wilfr/josan-app/docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-04/28.fix.json"
+  ],
+  "tests_verts": true,
+  "tests": "npx vitest run src/__tests__/agenten-szenario-s28-mitarbeiter-ohne-akte.test.js src/modules/antraege src/lib/__tests__/agenten-szenario-s26-die-tuer-oeffnete-ins-leere.test.js src/__tests__/n158-kein-akt-ohne-spur.test.js --no-file-parallelism → 481 verts / 482, le seul rouge est le foreign n158 ⑩ nomme ci-dessus (verwaltung, ecriture concurrente). npx eslint src/__tests__/agenten-szenario-s28-mitarbeiter-ohne-akte.test.js → 0 probleme.",
+  "i18n_manquant": [
+    {
+      "de": "Kein Mitarbeiter-Datensatz",
+      "fr": "Aucune fiche salarié",
+      "en": "No employee record",
+      "tr": "Personel kaydı yok",
+      "pl": "Brak kartoteki pracownika",
+      "ro": "Nicio fișă de angajat"
+    },
+    {
+      "de": "Dieses Konto ist mit keinem Mitarbeiter verknüpft. Bitte wende dich an die Disposition.",
+      "fr": "Ce compte n'est lié à aucun salarié. Adresse-toi à la Disposition.",
+      "en": "This account is not linked to any employee. Please contact Disposition.",
+      "tr": "Bu hesap hiçbir personele bağlı değil. Lütfen Disposition ile iletişime geç.",
+      "pl": "To konto nie jest powiązane z żadnym pracownikiem. Zwróć się do Dyspozycji.",
+      "ro": "Acest cont nu este legat de niciun angajat. Adresează-te Dispoziției."
+    }
+  ],
+  "css_manquant": [],
+  "semis": "AUCUN semis en base d'exploitation. Le banc joue sur le magasin EN MEMOIRE (setDemo(true) + MEM vide a chaque cas) ; les objets P-KETTE-S28-MA2 / P-KETTE-S28-MA4 et la Schicht 14.09-20.09.26|0|1 n'existent que dans le processus du test et meurent avec lui. Rien a rendre.",
+  "notes": "Le rouge d'origine de S28 n'avait rien a voir avec les Antraege : c'etait la PORTE D'ENTREE du Mitarbeiter. Elle est reparee (converge avec S26). Les deux autres reds de S28 se resolvent en : un ecran qui existait deja (poignee de main), et un mot du document que la maison a deja tranche autrement (`beantragt` vs `pruefung`). Reste un vrai manque nomme mais NON construit ce soir, faute de mesure : la porte `maPlanbar` n'est jamais consultee pour les deux hommes au moment de l'accord d'un Tausch."
+}

@@ -1,0 +1,146 @@
+{
+ "tor": "planungRepository.praesenzSetzen",
+ "herkunft": "src/diagnose/gate-sweep.json#planungRepository.praesenzSetzen (src/data/repositories/planung.js:931)",
+ "gestenSansRecette": 8,
+ "eingabeKeysFrequence": {
+  "tag": 7,
+  "kasten": 7,
+  "_zweitesOnglet": 1,
+  "basis": 1
+ },
+ "schirmHints": [
+  "einsatzleiter: Wochenplan › pastille de présence du Kasten ouvert",
+  "master: verlauf",
+  "einsatzleiter: glocke",
+  "statistiker: Wochenplan › pastille de présence du Kasten ouvert",
+  "gf: Wochenplan › pastille de présence du Kasten ouvert",
+  "einsatzleiter: Wochenplan › changement de semaine ou sortie de l'écran (la pastille part)"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|einsatzleiter|passage|planungRepository.praesenzSetzen#kontrolle",
+  "akteur": {
+   "profil": "einsatzleiter",
+   "konto": "p-rolle-einsatzleiter"
+  },
+  "eingabe": {
+   "tag": "23.11-29.11.26",
+   "kasten": "VT2609-B05 Darmstadt"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marek Wolf : la pastille « qui plante ce Kasten » d'une semaine (plan:praesenz:<tag>, 90 s) ; la ligne plan_kasten_uebernommen n'est écrite qu'au changement de Kasten (planungRepository.praesenzSetzen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|einsatzleiter|passage|planungRepository.praesenzSetzen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "kasten"
+   ]
+  },
+  {
+   "id": "2026-11-26|statistiker|falscher-akteur|planungRepository.praesenzSetzen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "tag",
+    "kasten"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|veraltet|planungRepository.praesenzSetzen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "kasten",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-26|einsatzleiter|ohne-r2|planungRepository.praesenzSetzen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "kasten"
+   ]
+  },
+  {
+   "id": "2026-11-26|einsatzleiter|ohne-r2|planungRepository.praesenzVerlassen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "kasten"
+   ]
+  },
+  {
+   "id": "2026-11-28|einsatzleiter|recht-entzogen|planungRepository.praesenzSetzen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "tag",
+    "kasten"
+   ]
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|ohne-m2|planungRepository.praesenzSetzen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "kasten"
+   ]
+  },
+  {
+   "id": "2026-12-15|k10-lohn-refus-plan-planungrepository-praesenzsetzen#deckung",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "plan-praesenz-tuer"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-12-12|einsatzleiter|praesenz|KW01-2027-B08#woche3",
+   "rezept": {
+    "familie": "praesenz",
+    "schirm": "plan",
+    "schritte": [
+     {
+      "klick": "plan-praesenz-tuer",
+      "nav": true
+     },
+     {
+      "klick": "plan-praesenz"
+     }
+    ],
+    "quelle": "App.jsx : « plan-praesenz-tuer » (:9654) ouvre la Dispo du plan, « plan-praesenz » porte la saisie"
+   },
+   "eingabe": {
+    "woche": "04.01-10.01.27",
+    "kasten": "VT2609-B08 Ludwigshafen",
+    "sitzung": "Einsatzleitung · Marek Wolf"
+   }
+  }
+ ],
+ "registre": []
+}

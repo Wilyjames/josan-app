@@ -1,0 +1,46 @@
+{
+  "nr": "S71",
+  "verdikt": "VERT",
+  "sonde": "scripts/v10/schirm/proben/s69-70-71-konf2-voie4.schirm.mjs (phase 1, ecran construit pour repariert[0..2]) + scripts/v10/schirm/proben/s71-jouer-voie4.schirm.mjs (import direct, sonde corrigee, repariert[4]+[5]) + scripts/v10/schirm/proben/s71-supplement-konf2-voie4.schirm.mjs (repariert[6], lecture seule)",
+  "fix_source": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/71.fix.json",
+  "mandat": "ordre Wilfrid 05.09 19h50 puis 06.09 01h50 — confirmation ecran des SEULES lignes repariert[], aucun replay du scenario, aucune lecture du tableau d'impact",
+  "akte": [
+    {
+      "akt": "repariert[0]+[1]+[2] — le droit d'ecriture « kraftstoff » retire au tableau SCHREIBRECHTE MORD desormais sur les ecrans du Leitstand (LeitstandAnfragen.jsx darfSchreiben avec surcharge, garde repository.js kv.annehmen/ablehnen + facade, hooks.js#useLeitstand qui transporte enfin rolle+schreibRechte)",
+      "bildschirm": "VERWALTUNG > Stammdaten (SCHREIBRECHTE, ligne Kraftstoff) puis PLANUNG > Kraftstoff (Leitstand, hat « Kraftstoff »), sur les 8 Anfragen « eingereicht » DEJA vivantes de la troupe partagee (lecture seule sur elles)",
+      "knopf": "case a cocher « Kraftstoff » de la ligne Kraftstoff (Stammdaten) ; boutons « ✓ Annehmen » / chip 🔒 (Leitstand)",
+      "gelesen": "AVANT retrait : role Kraftstoff coche (avec Administrator, Geschäftsführung, verrouilles). Retrait clique -> Stammdaten confirme EFFET IMMEDIAT SANS RELOAD (case decochee, reste [\"ADMINISTRATOR\",\"GESCHÄFTSFÜHRUNG\"]). Sous le hat Kraftstoff, Leitstand affiche alors EXACTEMENT le texte du fix.json sur les 8 demandes ouvertes : « 🔒 Kein Schreibrecht „Kraftstoff“ — Freigabe und Ablehnung sind entzogen. » (8 occurrences, une par demande), et boutonsAnnehmen=[] (plus un seul bouton « Annehmen » rendu). Restitution via « Standard » -> Stammdaten confirme le retour (\"KRAFTSTOFF\" recoche) ; retour au hat Kraftstoff : les 8 boutons « ✓ Annehmen » reviennent et le verrou disparait (rejoue une seconde fois, independamment, par le bloc (A) de la sonde s71-jouer-voie4 : meme lecture, memes deux etats).",
+      "verdikt": "VERT — repariert[0] et [2] lus directement et deux fois (mon ecran + le bloc (A) de la sonde reutilisee) ; repariert[1] (garde du magasin, AVANT le RPC) partage la MEME manifestation ecran que [0] — bouton absent, aucun chemin d'ecran pour l'atteindre en dessous — la variante precise « client reste ouvert, droit retire pendant sa session vivante » (deux sessions simultanees) n'a pas ete isolee independamment, comme deja constate par le correcteur lui-meme (\"huit des douze cellules exigent deux sessions vivantes, le couloir n'en offre qu'une\")"
+    },
+    {
+      "akt": "repariert[3] — REGLE DU DOUTE : la garde neuve ne refuse QUE devant un role NOMME ; un appel SANS role (machine, rejeu d'outbox, semis, banc ancien) passe comme avant",
+      "bildschirm": "n/a — aucun geste d'ecran n'omet le role : la Dispo authentifiee envoie toujours son drole",
+      "knopf": "n/a",
+      "gelesen": "aucune surface d'ecran atteignable pour ce cas precis (machine/outbox/banc), exactement comme le nomme la ligne elle-meme",
+      "verdikt": "kein Bildschirm"
+    },
+    {
+      "akt": "repariert[4] — FAUX ROUGE① corrige DANS LA SONDE : le Kraftstoff du Mitarbeiter vit sous « Anträge » (bouton .kf-entry ⛽ Kraftstoff), pas dans la tabbar — chemin corrige Anträge D'ABORD, ⛽ Kraftstoff ENSUITE",
+      "bildschirm": "Mitarbeiter-Ansicht (« voir comme » le temoin P-KETTE-S71-FAHRER, seme par la sonde) -> onglet Anträge -> ⛽ Kraftstoff",
+      "knopf": "onglet « Anträge » puis entree « Kraftstoff »",
+      "gelesen": "s71_ma_antraege_tab_clic=true, s71_ma_kraftstoff_eintrag_clic=true, puis le dump d'ecran montre bien KraftstoffBereich atteint : « ‹ Zurück zu den Anträgen ⛽ Meine Anfragen + Neue Anfrage MEIN KRAFTSTOFF-KONTO 0,00 € … ». Le chemin corrige atteint reellement la bonne cellule, jamais un ecran d'onglet « Kraftstoff » inexistant dans la tabbar.",
+      "verdikt": "Sonde korrigiert — wieder gespielt : VERT, le repere lit la bonne cellule"
+    },
+    {
+      "akt": "repariert[5] — FAUX ROUGE② nomme dans la sonde : « + Neue Anfrage » inerte sous « voir comme » est une DOCTRINE ECRITE (n°303 · Wortlaut 162), pas un ecran manquant ; la sonde enregistre l'etat du bouton (present + desarme + mot du verrou) au lieu de conclure a l'absence",
+      "bildschirm": "KraftstoffBereich, sous Mitarbeiter-Ansicht (nurLesen)",
+      "knopf": "bouton « + Neue Anfrage »",
+      "gelesen": "s71_neue_anfrage_doktrin = {vorhanden:true, gesperrt:true, wort:\"Nur-Ansicht — im Namen des Mitarbeiters wird hier nichts gespeichert.\"} — le bouton est bien PRESENT et DESARME avec son mot du verrou, exactement ce que la ligne promet ; le clic dessus (via klickText, .click() JS) ne fait rien (bouton disabled = aucun onClick React declenche), le Stepper NE s'ouvre PAS, ce qui est la CONFORMITE a la doctrine et non un defaut (schichtChoisie=null, anfrageCreee=false — attendu).",
+      "verdikt": "Sonde korrigiert — wieder gespielt : VERT, plus de faux « introuvable/inatteignable », la doctrine est lue et nommee"
+    },
+    {
+      "akt": "repariert[6] — CELLULE « Kraftstoff — proposé / libéré, les DEUX affiches » : verifiee au banc par le correcteur (aucune correction de code necessaire, cellule « non lue » et non fausse)",
+      "bildschirm": "PLANUNG > Kraftstoff (hat Kraftstoff) > onglet « Belege & Konten »",
+      "knopf": "n/a (lecture)",
+      "gelesen": "Onglet atteint (.kf-liste presente, 4 cartes) ; extrait reel lu : « FREIGEGEBEN — BELEG FEHLT (3) P-R01-VOLLZEIT ⭐ P-KETTE-S50-KONF2-VOIE2 — confirmation, Testfahrt Kraftstoff … Vorschlag: 8,13 € Freigegeben: 8,13 € Gesendet: 8… » — un exemple DEJA VIVANT (objet d'une autre voie, lecture seule) montre bien les DEUX montants affiches ensemble sur une demande decidee ; celui-ci a ete accepte a la valeur proposee (8,13 €=8,13 €), donc ne montre pas de VALEURS DIFFERENTES. Le cas differencie (34,80 €/33,50 €) reste demontre par le banc du correcteur (betragVorschlag=34.8, betragFreigegeben=33.5, revisionen[0].betragAlt=30/betragNeu=33.5) et par la lecture directe du code (LeitstandAnfragen.jsx l.257-273, .kf-lt-betraege : les deux valeurs sont rendues sans condition des qu'elles existent).",
+      "verdikt": "VERT — la structure « les deux, jamais un seul » est lue a l'ecran sur un exemple reel ; le cas de valeurs DIFFERENTES reste une lecture de banc + code, aucun exemple differencie n'etait disponible en lecture seule ce soir"
+    }
+  ],
+  "rot": [],
+  "notes": "Deux lignes du fix.json ne sont pas des repariert[] mais des rappels de doute honnete dans offen[] du correcteur (regle de fond Leitstand-vue-vs-matrice ; 8/12 cellules exigeant deux sessions vivantes) : hors mandat de ce lot (je ne rejoue pas le tableau d'impact), simplement notees ici pour memoire. SOL LAISSE, NON DE MON FAIT INITIAL mais RECONDUIT par la sonde partagee rejouee telle quelle : le Kasten « P-KETTE-S71-BAU » (Wochenplan, semaine courante, jour Mo) est de nouveau present et NON supprime en fin de lauf — c'est la MEME limitation d'instrument deja documentee par le mesureur du 05.09 sur ce meme fichier (« cinq tentatives scriptees d'ouverture du panneau ont toutes echoue ») ; le Mitarbeiter temoin « P-KETTE-S71-FAHRER », lui, a ete cree ET supprime proprement (verifie a l'ecran, disparu des Stammdaten). Aucun des 66 Mitarbeiter reels, aucun des 44 vehicules et aucun des 24 articles n'a ete touche ; le seul reglage global modifie (SCHREIBRECHTE, role Kraftstoff, domaine Kraftstoff) a ete restitue et RELU restitue a l'ecran, deux fois independamment."
+}

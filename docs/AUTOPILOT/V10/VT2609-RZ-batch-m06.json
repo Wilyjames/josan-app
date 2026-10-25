@@ -1,0 +1,170 @@
+{
+  "joue_le": "2026-09-10T19:58:59.093Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-ma-schicht",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-m06",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-24T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-ma-schicht",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "écran Mitarbeiter atteint"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-24|mitarbeiter|batch-m06 · Bestätigung : clic posé — bouton « best.tigen » absent (boutons vus : ✓ Confirmă | ✕ Respinge)"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-24|mitarbeiter|batch-m06 · la Schicht relit « bestätigt » (pastille lue : « · în așteptare »)"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-24|mitarbeiter|batch-m06 · Check-in joué (unterwegs non : bouton « unterwegs » absent (boutons vus : 🚗 pe drum | 🟢 pe site | 🏁 feierabend), vor Ort non : bouton « vor.Ort » absent (boutons vus : 🚗 pe drum | 🟢 pe site | 🏁 feierabend))"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|mitarbeiter|batch-m06 · l'état « Feierabend » se relit sur la Schicht (boutons lus : [{\"texte\":\"🚗 pe drum\",\"on\":false},{\"texte\":\"🟢 pe site\",\"on\":false},{\"texte\":\"🏁 feierabend\",\"on\":true}])"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-24|mitarbeiter|batch-m06 · m06 confirme sa Schicht (B02 06:00-18:00) : FAIL — Bestätigung non relue (pastille « · în așteptare », clic impossible : bouton « best.tigen » absent (boutons vus : ✓ Confirmă | ✕ Respinge))"
+        }
+      ],
+      "mesures": {
+        "ecran_mitarbeiter": {
+          "ok": true
+        },
+        "ma_header_nom": "M06 Andrei Popescu",
+        "erst_login_ferme": {
+          "present": true
+        },
+        "geste:2026-09-24|mitarbeiter|batch-m06": {
+          "statut": "FAIL",
+          "lu": {
+            "avant": {
+              "gefunden": true,
+              "baustelle_lu": "VT2609-B02 Mannheim",
+              "horaire_lu": "06:00-18:00",
+              "bst_pill": "· în așteptare",
+              "bst_boutons": [
+                "✓ Confirmă",
+                "✕ Respinge"
+              ],
+              "anw_boutons": [
+                {
+                  "texte": "🚗 pe drum",
+                  "on": false
+                },
+                {
+                  "texte": "🟢 pe site",
+                  "on": false
+                },
+                {
+                  "texte": "🏁 feierabend",
+                  "on": false
+                }
+              ]
+            },
+            "apres_bestaetigung": {
+              "gefunden": true,
+              "baustelle_lu": "VT2609-B02 Mannheim",
+              "horaire_lu": "06:00-18:00",
+              "bst_pill": "· în așteptare",
+              "bst_boutons": [
+                "✓ Confirmă",
+                "✕ Respinge"
+              ],
+              "anw_boutons": [
+                {
+                  "texte": "🚗 pe drum",
+                  "on": false
+                },
+                {
+                  "texte": "🟢 pe site",
+                  "on": false
+                },
+                {
+                  "texte": "🏁 feierabend",
+                  "on": false
+                }
+              ]
+            },
+            "apres_checkin": {
+              "gefunden": true,
+              "baustelle_lu": "VT2609-B02 Mannheim",
+              "horaire_lu": "06:00-18:00",
+              "bst_pill": "· în așteptare",
+              "bst_boutons": [
+                "✓ Confirmă",
+                "✕ Respinge"
+              ],
+              "anw_boutons": [
+                {
+                  "texte": "🚗 pe drum",
+                  "on": false
+                },
+                {
+                  "texte": "🟢 pe site",
+                  "on": false
+                },
+                {
+                  "texte": "🏁 feierabend",
+                  "on": false
+                }
+              ]
+            },
+            "apres_feierabend": {
+              "gefunden": true,
+              "baustelle_lu": "VT2609-B02 Mannheim",
+              "horaire_lu": "06:00-18:00",
+              "bst_pill": "· în așteptare",
+              "bst_boutons": [
+                "✓ Confirmă",
+                "✕ Respinge"
+              ],
+              "anw_boutons": [
+                {
+                  "texte": "🚗 pe drum",
+                  "on": false
+                },
+                {
+                  "texte": "🟢 pe site",
+                  "on": false
+                },
+                {
+                  "texte": "🏁 feierabend",
+                  "on": true
+                }
+              ]
+            },
+            "clics": {
+              "bestaetigen": {
+                "ok": false,
+                "grund": "bouton « best.tigen » absent (boutons vus : ✓ Confirmă | ✕ Respinge)"
+              },
+              "unterwegs": {
+                "ok": false,
+                "grund": "bouton « unterwegs » absent (boutons vus : 🚗 pe drum | 🟢 pe site | 🏁 feierabend)"
+              },
+              "vor_ort": {
+                "ok": false,
+                "grund": "bouton « vor.Ort » absent (boutons vus : 🚗 pe drum | 🟢 pe site | 🏁 feierabend)"
+              },
+              "feierabend": {
+                "ok": true,
+                "texte": "🏁 feierabend"
+              }
+            }
+          },
+          "grund": "Bestätigung non relue (pastille « · în așteptare », clic impossible : bouton « best.tigen » absent (boutons vus : ✓ Confirmă | ✕ Respinge))"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

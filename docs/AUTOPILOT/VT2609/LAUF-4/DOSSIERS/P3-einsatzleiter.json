@@ -1,0 +1,1139 @@
+{
+ "porte_3": {
+  "hash_joue": "beee16b74",
+  "profil": "einsatzleiter",
+  "paquet_servi": {
+   "serveur_lance_comment": "Vite par URL dans mon arbre : node node_modules/vite/bin/vite.js --port 5199 --strictPort ; jamais preview_start par nom",
+   "hash_joue": "beee16b74",
+   "marqueurs_releves_avant_la_mesure": {
+    "vus": [
+     "josan:wochenplan:dichte",
+     "josan:tutorial:integriert",
+     "josan:navigation",
+     "josan:smart:aufschuebe"
+    ],
+    "sur": 7,
+    "manquants": [
+     "josan:assistent:dauerauftraege",
+     "josan:notify-abgewiesen",
+     "josan:plan-satz"
+    ],
+    "utilisables": true
+   },
+   "identite_ok": null,
+   "entree_servie": "main.jsx",
+   "zero_fiable": true,
+   "serveur": "vite-dev",
+   "barre_qui_s_applique": "① source ou Vite non minifie : les quatre marqueurs de NOMS avec leur compte (kastenFortsetzen, WOCHENPLAN_DICHTE_KEY, uebersetzungenLaden, zeilenOrdnen)"
+  }
+ },
+ "schirme": [
+  {
+   "id": "dokument-ansicht",
+   "ouverture": {
+    "hote": "datencenter",
+    "route": "harnais ?dev=dispo puis la tuile du profil — l officiel refuse faute d etats de session, qui ne voyagent pas",
+    "mesuree_a_l_ecran": false,
+    "forme": null,
+    "preuve": [
+     {
+      "porte": 1,
+      "pas": [
+       {
+        "anker": "phasec.voile",
+        "present": false,
+        "balise": null,
+        "fait": false,
+        "constat": "PAS_ENCORE_NEE"
+       },
+       {
+        "anker": "phasec.panel",
+        "present": false,
+        "balise": null,
+        "fait": false,
+        "constat": "PAS_ENCORE_NEE"
+       }
+      ],
+      "forme": null,
+      "nouvelles": [],
+      "ancres_propres_avant": [],
+      "ancres_propres_apres": []
+     }
+    ],
+    "note": null,
+    "base_attendue": null,
+    "etat_avant": {
+     "url": "http://localhost:5199/datencenter?dev=dispo",
+     "voiles": 0,
+     "ancres": 108,
+     "chargement": false
+    },
+    "ancres_avant": {
+     "dokument.schirm": 0
+    },
+    "etat_apres": {
+     "url": "http://localhost:5199/datencenter?dev=dispo",
+     "voiles": 0,
+     "ancres": 108,
+     "chargement": false
+    },
+    "ancres_apres": {
+     "dokument.schirm": 0
+    },
+    "nouvelles": [],
+    "cause_si_echec": "PORTE_PAS_NEE : aucun maillon de la chaine n etait jouable a l arrivee",
+    "voiles_sortie": {
+     "restants": 0
+    },
+    "porte_qui_ouvre": 1
+   }
+  },
+  {
+   "id": "baustellen-checkliste",
+   "ouverture": {
+    "hote": "plan",
+    "route": "harnais ?dev=dispo puis la tuile du profil — l officiel refuse faute d etats de session, qui ne voyagent pas",
+    "mesuree_a_l_ecran": false,
+    "forme": null,
+    "preuve": [
+     {
+      "porte": 1,
+      "pas": [
+       {
+        "anker": "wochenplan.karte",
+        "present": true,
+        "balise": "div",
+        "fait": true,
+        "prealable": "prealable NOMME au registre depuis le train 15 (bloc prealable.geste : div.wm-card[data-anker=\"wochenplan.karte\"]), avec ma mesure pour provenance",
+        "pourquoi_hors_registre": "prealable NOMME au registre depuis le train 15 (bloc prealable.geste : div.wm-card[data-anker=\"wochenplan.karte\"]), avec ma mesure pour provenance"
+       },
+       {
+        "anker": "phasec.anr-wahl",
+        "present": false,
+        "balise": null,
+        "fait": false,
+        "constat": "PAS_ENCORE_NEE"
+       },
+       {
+        "anker": "phasec.anr-waehlen",
+        "present": false,
+        "balise": null,
+        "fait": false,
+        "constat": "PAS_ENCORE_NEE"
+       }
+      ],
+      "forme": null,
+      "nouvelles": [],
+      "ancres_propres_avant": [],
+      "ancres_propres_apres": []
+     }
+    ],
+    "note": null,
+    "base_attendue": null,
+    "etat_avant": {
+     "url": "http://localhost:5199/plan/kw42-2026/kasten-2?dev=dispo",
+     "voiles": 0,
+     "ancres": 371,
+     "chargement": false
+    },
+    "ancres_avant": {
+     "checkliste.schirm": 0
+    },
+    "etat_apres": {
+     "url": "http://localhost:5199/plan/kw42-2026/kasten-2?dev=dispo",
+     "voiles": 0,
+     "ancres": 371,
+     "chargement": false
+    },
+    "ancres_apres": {
+     "checkliste.schirm": 0
+    },
+    "nouvelles": [],
+    "cause_si_echec": "ancre propre ABSENTE_DU_DOM apres la chaine jouee",
+    "voiles_sortie": {
+     "restants": 0
+    },
+    "porte_qui_ouvre": 1
+   }
+  },
+  {
+   "id": "kontrolle-vorbereiten",
+   "ouverture": {
+    "hote": "plan",
+    "mesuree_a_l_ecran": false,
+    "forme": null,
+    "abstention": true,
+    "cause_si_echec": "cet ecran ECRIT AU MONTAGE, sans clic (brief §4). La seule garde sure est vorbereitung.refus = kein_tag, non prouvee a l ecran.",
+    "route": "harnais ?dev=dispo puis la tuile du profil — l officiel refuse faute d etats de session, qui ne voyagent pas"
+   }
+  },
+  {
+   "id": "import-vorschau",
+   "ouverture": {
+    "hote": "plan",
+    "route": "harnais ?dev=dispo puis la tuile du profil — l officiel refuse faute d etats de session, qui ne voyagent pas",
+    "mesuree_a_l_ecran": false,
+    "forme": null,
+    "preuve": [
+     {
+      "porte": 1,
+      "pas": [
+       {
+        "anker": "plan.import-vorschau",
+        "present": false,
+        "balise": null,
+        "fait": false,
+        "hors_mesure": "ancre-panneau : son fond refermerait la preuve",
+        "constat": "PAS_ENCORE_NEE"
+       }
+      ],
+      "forme": null,
+      "nouvelles": [],
+      "ancres_propres_avant": [],
+      "ancres_propres_apres": []
+     }
+    ],
+    "note": "l ancre de porte EST le fond du modal : constatee, jamais cliquee",
+    "base_attendue": null,
+    "etat_avant": {
+     "url": "http://localhost:5199/plan/kw42-2026?dev=dispo",
+     "voiles": 0,
+     "ancres": 322,
+     "chargement": false
+    },
+    "ancres_avant": {
+     "import-vorschau": 0
+    },
+    "etat_apres": {
+     "url": "http://localhost:5199/plan/kw42-2026?dev=dispo",
+     "voiles": 0,
+     "ancres": 322,
+     "chargement": false
+    },
+    "ancres_apres": {
+     "import-vorschau": 0
+    },
+    "nouvelles": [],
+    "cause_si_echec": "PORTE_PAS_NEE : aucun maillon de la chaine n etait jouable a l arrivee",
+    "voiles_sortie": {
+     "restants": 0
+    },
+    "porte_qui_ouvre": 1
+   }
+  },
+  {
+   "id": "schicht-detail",
+   "ouverture": {
+    "hote": "plan",
+    "route": "harnais ?dev=dispo puis la tuile du profil — l officiel refuse faute d etats de session, qui ne voyagent pas",
+    "mesuree_a_l_ecran": true,
+    "forme": "OUVERT_PAR_LE_PAS",
+    "preuve": [
+     {
+      "porte": 1,
+      "pas": [
+       {
+        "anker": "wochenplan.karte",
+        "present": true,
+        "balise": "div",
+        "fait": true,
+        "prealable": "prealable NOMME au registre depuis le train 15 (bloc prealable.geste : div.wm-card[data-anker=\"wochenplan.karte\"]), avec ma mesure pour provenance",
+        "pourquoi_hors_registre": "prealable NOMME au registre depuis le train 15 (bloc prealable.geste : div.wm-card[data-anker=\"wochenplan.karte\"]), avec ma mesure pour provenance"
+       },
+       {
+        "anker": "plan.schicht-detail",
+        "present": false,
+        "balise": null,
+        "fait": false,
+        "hors_mesure": "ancre-panneau : son fond refermerait la preuve",
+        "constat": "PAS_ENCORE_NEE"
+       },
+       {
+        "anker": "wochenplan.zelle.zusatz.detail",
+        "present": true,
+        "balise": "button",
+        "fait": true
+       }
+      ],
+      "forme": "OUVERT_PAR_LE_PAS",
+      "nouvelles": [
+       "schicht-detail"
+      ],
+      "ancres_propres_avant": [],
+      "ancres_propres_apres": [
+       "schicht-detail"
+      ]
+     }
+    ],
+    "note": "ancre-panneau en tete de chaine : constatee, jamais cliquee",
+    "base_attendue": null,
+    "etat_avant": {
+     "url": "http://localhost:5199/plan/kw42-2026/kasten-2?dev=dispo",
+     "voiles": 0,
+     "ancres": 371,
+     "chargement": false
+    },
+    "ancres_avant": {
+     "schicht-detail": 0
+    },
+    "etat_apres": {
+     "url": "http://localhost:5199/plan/kw42-2026/kasten-2?dev=dispo",
+     "voiles": 1,
+     "ancres": 473,
+     "chargement": false
+    },
+    "ancres_apres": {
+     "schicht-detail": 1
+    },
+    "nouvelles": [
+     "schicht-detail"
+    ],
+    "voiles_sortie": {
+     "restants": 1,
+     "laisse": "plan.schicht-detail",
+     "pourquoi": "voile portant une ancre-panneau : laisse tel quel, son fond est la preuve"
+    },
+    "nature_des_gestes": [
+     {
+      "geste": "wochenplan.karte",
+      "balise": "div",
+      "role": "button",
+      "dataView": false,
+      "href": false,
+      "dansCoque": false,
+      "acte_de_navigation": false
+     },
+     {
+      "geste": "wochenplan.zelle.zusatz.detail",
+      "balise": "button",
+      "role": null,
+      "dataView": false,
+      "href": false,
+      "dansCoque": false,
+      "acte_de_navigation": false
+     }
+    ],
+    "porte_qui_ouvre": 1
+   }
+  },
+  {
+   "id": "nachweis-panel",
+   "ouverture": {
+    "hote": "plan",
+    "route": "harnais ?dev=dispo puis la tuile du profil — l officiel refuse faute d etats de session, qui ne voyagent pas",
+    "mesuree_a_l_ecran": false,
+    "forme": null,
+    "preuve": [
+     {
+      "porte": 1,
+      "pas": [
+       {
+        "anker": "wochenplan.karte",
+        "present": true,
+        "balise": "div",
+        "fait": true,
+        "prealable": "prealable NOMME au registre depuis le train 15 (bloc prealable.geste : div.wm-card[data-anker=\"wochenplan.karte\"]), avec ma mesure pour provenance",
+        "pourquoi_hors_registre": "prealable NOMME au registre depuis le train 15 (bloc prealable.geste : div.wm-card[data-anker=\"wochenplan.karte\"]), avec ma mesure pour provenance"
+       },
+       {
+        "anker": "sd-nachweis",
+        "present": false,
+        "balise": null,
+        "fait": false,
+        "constat": "PAS_ENCORE_NEE"
+       }
+      ],
+      "forme": null,
+      "nouvelles": [],
+      "ancres_propres_avant": [],
+      "ancres_propres_apres": []
+     }
+    ],
+    "note": null,
+    "base_attendue": null,
+    "etat_avant": {
+     "url": "http://localhost:5199/plan/kw42-2026/kasten-2?dev=dispo",
+     "voiles": 0,
+     "ancres": 371,
+     "chargement": false
+    },
+    "ancres_avant": {
+     "nw": 0,
+     "nw-kasten": 0
+    },
+    "etat_apres": {
+     "url": "http://localhost:5199/plan/kw42-2026/kasten-2?dev=dispo",
+     "voiles": 0,
+     "ancres": 371,
+     "chargement": false
+    },
+    "ancres_apres": {
+     "nw": 0,
+     "nw-kasten": 0
+    },
+    "nouvelles": [],
+    "cause_si_echec": "ancre propre ABSENTE_DU_DOM apres la chaine jouee",
+    "voiles_sortie": {
+     "restants": 0
+    },
+    "porte_qui_ouvre": 1
+   }
+  },
+  {
+   "id": "wochenplan-zelle-zusatz",
+   "ouverture": {
+    "hote": "plan",
+    "route": "harnais ?dev=dispo puis la tuile du profil — l officiel refuse faute d etats de session, qui ne voyagent pas",
+    "mesuree_a_l_ecran": true,
+    "forme": "OUVERT_PAR_LE_PAS",
+    "preuve": [
+     {
+      "porte": 1,
+      "pas": [
+       {
+        "anker": "wochenplan.karte",
+        "present": true,
+        "balise": "div",
+        "fait": true,
+        "prealable": "prealable NOMME au registre depuis le train 15 (bloc prealable.geste : div.wm-card[data-anker=\"wochenplan.karte\"]), avec ma mesure pour provenance",
+        "pourquoi_hors_registre": "prealable NOMME au registre depuis le train 15 (bloc prealable.geste : div.wm-card[data-anker=\"wochenplan.karte\"]), avec ma mesure pour provenance"
+       }
+      ],
+      "forme": "OUVERT_PAR_LE_PAS",
+      "nouvelles": [
+       "wochenplan.zelle.zusatz.leer"
+      ],
+      "ancres_propres_avant": [],
+      "ancres_propres_apres": [
+       "wochenplan.zelle.zusatz.leer"
+      ]
+     }
+    ],
+    "note": null,
+    "base_attendue": "l ancre de preuve n apparait QUE SI le Zusatz est VIDE : absente veut dire rempli, pas vide",
+    "etat_avant": {
+     "url": "http://localhost:5199/plan/kw42-2026/kasten-2?dev=dispo",
+     "voiles": 0,
+     "ancres": 371,
+     "chargement": false
+    },
+    "ancres_avant": {
+     "wochenplan.zelle.zusatz.leer": 1
+    },
+    "etat_apres": {
+     "url": "http://localhost:5199/plan/kw42-2026/kasten-2?dev=dispo",
+     "voiles": 0,
+     "ancres": 371,
+     "chargement": false
+    },
+    "ancres_apres": {
+     "wochenplan.zelle.zusatz.leer": 1
+    },
+    "nouvelles": [
+     "wochenplan.zelle.zusatz.leer"
+    ],
+    "nature_des_gestes": [
+     {
+      "geste": "wochenplan.karte",
+      "balise": "div",
+      "role": "button",
+      "dataView": false,
+      "href": false,
+      "dansCoque": false,
+      "acte_de_navigation": false
+     }
+    ],
+    "note_forme": "forme mesuree SUR L ELEMENT (role, data-view, lien, coque) et non sur le NOM de l ancre, comme la doctrine le demande. Mon crible par le nom comptait .seg- et .reiter comme des onglets : mesure faite, ils ne portent pas role=tab.",
+    "ancres_avant_le_prealable": {
+     "wochenplan.zelle.zusatz.leer": 0,
+     "wochenplan.material.zeile": 0,
+     "nw": 0,
+     "nw-kasten": 0,
+     "schicht-detail": 0,
+     "checkliste.schirm": 0
+    },
+    "mesure_du_prealable": "mesure a part, sur l arrivee NUE de l hote plan : wochenplan.zelle.zusatz.leer vaut 0 a l arrivee et 1 apres le prealable wochenplan.karte. L ancre NAIT donc du geste, et la forme OUVERT_PAR_LE_PAS est juste. Mon instrument prenait l etat APRES le prealable, d ou une ligne qui disait « par le pas » sans pouvoir nommer l ancre nee : le juge l a vu, et c etait un defaut de ma mesure, pas de la forme.",
+    "porte_qui_ouvre": 1
+   }
+  },
+  {
+   "id": "wochenplan-material",
+   "ouverture": {
+    "hote": "plan",
+    "route": "harnais ?dev=dispo puis la tuile du profil — l officiel refuse faute d etats de session, qui ne voyagent pas",
+    "mesuree_a_l_ecran": false,
+    "forme": null,
+    "preuve": [
+     {
+      "porte": 1,
+      "pas": [
+       {
+        "anker": "wochenplan.karte",
+        "present": true,
+        "balise": "div",
+        "fait": true,
+        "prealable": "prealable NOMME au registre depuis le train 15 (bloc prealable.geste : div.wm-card[data-anker=\"wochenplan.karte\"]), avec ma mesure pour provenance",
+        "pourquoi_hors_registre": "prealable NOMME au registre depuis le train 15 (bloc prealable.geste : div.wm-card[data-anker=\"wochenplan.karte\"]), avec ma mesure pour provenance"
+       },
+       {
+        "anker": "wochenplan.material",
+        "present": false,
+        "balise": null,
+        "fait": false,
+        "constat": "PAS_ENCORE_NEE"
+       }
+      ],
+      "forme": null,
+      "nouvelles": [],
+      "ancres_propres_avant": [],
+      "ancres_propres_apres": []
+     }
+    ],
+    "note": null,
+    "base_attendue": "le conteneur n est rendu que si rows.length : compter les lignes",
+    "etat_avant": {
+     "url": "http://localhost:5199/plan/kw42-2026/kasten-2?dev=dispo",
+     "voiles": 0,
+     "ancres": 371,
+     "chargement": false
+    },
+    "ancres_avant": {
+     "wochenplan.material.zeile": 0
+    },
+    "etat_apres": {
+     "url": "http://localhost:5199/plan/kw42-2026/kasten-2?dev=dispo",
+     "voiles": 0,
+     "ancres": 371,
+     "chargement": false
+    },
+    "ancres_apres": {
+     "wochenplan.material.zeile": 0
+    },
+    "nouvelles": [],
+    "cause_si_echec": "ancre propre ABSENTE_DU_DOM apres la chaine jouee — a lire avec l etat de la base : le conteneur n est rendu que si rows.length : compter les lignes",
+    "voiles_sortie": {
+     "restants": 0
+    },
+    "porte_qui_ouvre": 1
+   }
+  },
+  {
+   "id": "nav-lupe",
+   "ouverture": {
+    "hote": "plan",
+    "route": "harnais ?dev=dispo puis la tuile du profil — l officiel refuse faute d etats de session, qui ne voyagent pas",
+    "mesuree_a_l_ecran": false,
+    "forme": null,
+    "preuve": [
+     {
+      "porte": 1,
+      "pas": [
+       {
+        "anker": "schale-suche-oeffnen",
+        "present": true,
+        "balise": "button",
+        "fait": true
+       }
+      ],
+      "forme": null,
+      "nouvelles": [],
+      "ancres_propres_avant": [],
+      "ancres_propres_apres": []
+     }
+    ],
+    "note": null,
+    "base_attendue": null,
+    "etat_avant": {
+     "url": "http://localhost:5199/plan/kw42-2026?dev=dispo",
+     "voiles": 0,
+     "ancres": 322,
+     "chargement": false
+    },
+    "ancres_avant": {
+     "schale-suche-josan": 0
+    },
+    "etat_apres": {
+     "url": "http://localhost:5199/plan/kw42-2026?dev=dispo",
+     "voiles": 1,
+     "ancres": 331,
+     "chargement": false
+    },
+    "ancres_apres": {
+     "schale-suche-josan": 0
+    },
+    "nouvelles": [],
+    "cause_si_echec": "ancre COUVERTE : 1 voile(s) a l arrivee",
+    "voiles_sortie": {
+     "restants": 0
+    },
+    "porte_qui_ouvre": 1
+   }
+  },
+  {
+   "id": "nav-favoriten",
+   "ouverture": {
+    "hote": "plan",
+    "route": "harnais ?dev=dispo puis la tuile du profil — l officiel refuse faute d etats de session, qui ne voyagent pas",
+    "mesuree_a_l_ecran": false,
+    "forme": null,
+    "preuve": [
+     {
+      "porte": 1,
+      "pas": [
+       {
+        "anker": "menue-favoriten",
+        "present": false,
+        "balise": null,
+        "fait": false,
+        "constat": "PAS_ENCORE_NEE"
+       }
+      ],
+      "forme": null,
+      "nouvelles": [],
+      "ancres_propres_avant": [],
+      "ancres_propres_apres": []
+     }
+    ],
+    "note": null,
+    "base_attendue": "derriere merk.favoriten.length>0 : sans favori l ancre n existe pas, et la creer ECRIT une preference d appareil",
+    "etat_avant": {
+     "url": "http://localhost:5199/plan/kw42-2026?dev=dispo",
+     "voiles": 0,
+     "ancres": 322,
+     "chargement": false
+    },
+    "ancres_avant": {
+     "menue-favoriten": 0
+    },
+    "etat_apres": {
+     "url": "http://localhost:5199/plan/kw42-2026?dev=dispo",
+     "voiles": 0,
+     "ancres": 322,
+     "chargement": false
+    },
+    "ancres_apres": {
+     "menue-favoriten": 0
+    },
+    "nouvelles": [],
+    "cause_si_echec": "PORTE_PAS_NEE : aucun maillon de la chaine n etait jouable a l arrivee — et l ancre de preuve depend des donnees : derriere merk.favoriten.length>0 : sans favori l ancre n existe pas, et la creer ECRIT une preference d appareil",
+    "voiles_sortie": {
+     "restants": 0
+    },
+    "porte_qui_ouvre": 1
+   }
+  },
+  {
+   "id": "nav-tasten",
+   "ouverture": {
+    "hote": "plan",
+    "route": "harnais ?dev=dispo puis la tuile du profil — l officiel refuse faute d etats de session, qui ne voyagent pas",
+    "mesuree_a_l_ecran": false,
+    "forme": null,
+    "preuve": [
+     {
+      "porte": 1,
+      "pas": [
+       {
+        "anker": "schale-schirm-titel",
+        "present": true,
+        "balise": "div",
+        "fait": false,
+        "hors_mesure": "conteneur <div> sans enfant cliquable : constat",
+        "constat": "PRESENTE"
+       }
+      ],
+      "forme": null,
+      "nouvelles": [],
+      "ancres_propres_avant": [],
+      "ancres_propres_apres": []
+     }
+    ],
+    "note": null,
+    "base_attendue": null,
+    "etat_avant": {
+     "url": "http://localhost:5199/plan/kw42-2026?dev=dispo",
+     "voiles": 0,
+     "ancres": 322,
+     "chargement": false
+    },
+    "ancres_avant": {
+     "nav.tasten": 0
+    },
+    "etat_apres": {
+     "url": "http://localhost:5199/plan/kw42-2026?dev=dispo",
+     "voiles": 0,
+     "ancres": 322,
+     "chargement": false
+    },
+    "ancres_apres": {
+     "nav.tasten": 0
+    },
+    "nouvelles": [],
+    "cause_si_echec": "PORTE_PAS_NEE : aucun maillon de la chaine n etait jouable a l arrivee",
+    "voiles_sortie": {
+     "restants": 0
+    },
+    "porte_qui_ouvre": 1
+   }
+  },
+  {
+   "id": "unterkunft-entscheidung",
+   "ouverture": {
+    "hote": "unterkunft",
+    "route": "harnais ?dev=dispo puis la tuile du profil — l officiel refuse faute d etats de session, qui ne voyagent pas",
+    "mesuree_a_l_ecran": true,
+    "forme": "OUVERTE_A_L_ARRIVEE",
+    "preuve": [
+     {
+      "porte": 1,
+      "pas": [],
+      "forme": "OUVERTE_A_L_ARRIVEE",
+      "nouvelles": [],
+      "ancres_propres_avant": [
+       "unterkunft-entscheidung"
+      ],
+      "ancres_propres_apres": [
+       "unterkunft-entscheidung"
+      ]
+     }
+    ],
+    "note": null,
+    "base_attendue": null,
+    "etat_avant": {
+     "url": "http://localhost:5199/unterkunft?dev=dispo",
+     "voiles": 0,
+     "ancres": 902,
+     "chargement": false
+    },
+    "ancres_avant": {
+     "unterkunft-entscheidung": 1
+    },
+    "etat_apres": {
+     "url": "http://localhost:5199/unterkunft?dev=dispo",
+     "voiles": 0,
+     "ancres": 902,
+     "chargement": false
+    },
+    "ancres_apres": {
+     "unterkunft-entscheidung": 1
+    },
+    "nouvelles": [],
+    "porte_qui_ouvre": 1
+   }
+  },
+  {
+   "id": "unterkunft-uebersicht",
+   "ouverture": {
+    "hote": "unterkunft",
+    "route": "harnais ?dev=dispo puis la tuile du profil — l officiel refuse faute d etats de session, qui ne voyagent pas",
+    "mesuree_a_l_ecran": true,
+    "forme": "OUVERT_PAR_LE_PAS",
+    "preuve": [
+     {
+      "porte": 1,
+      "pas": [
+       {
+        "anker": "unterkunft.seg-uebersicht",
+        "present": true,
+        "balise": "button",
+        "fait": true
+       }
+      ],
+      "forme": "OUVERT_PAR_LE_PAS",
+      "nouvelles": [
+       "unterkunft.uebersicht.alarm"
+      ],
+      "ancres_propres_avant": [],
+      "ancres_propres_apres": [
+       "unterkunft.uebersicht.alarm"
+      ]
+     }
+    ],
+    "note": null,
+    "base_attendue": null,
+    "etat_avant": {
+     "url": "http://localhost:5199/unterkunft?dev=dispo",
+     "voiles": 0,
+     "ancres": 902,
+     "chargement": false
+    },
+    "ancres_avant": {
+     "unterkunft.uebersicht.alarm": 0
+    },
+    "etat_apres": {
+     "url": "http://localhost:5199/unterkunft?dev=dispo",
+     "voiles": 0,
+     "ancres": 128,
+     "chargement": false
+    },
+    "ancres_apres": {
+     "unterkunft.uebersicht.alarm": 6
+    },
+    "nouvelles": [
+     "unterkunft.uebersicht.alarm"
+    ],
+    "voiles_sortie": {
+     "restants": 0
+    },
+    "nature_des_gestes": [
+     {
+      "geste": "unterkunft.seg-uebersicht",
+      "balise": "button",
+      "role": null,
+      "dataView": false,
+      "href": false,
+      "dansCoque": false,
+      "acte_de_navigation": false
+     }
+    ],
+    "note_forme": "forme mesuree SUR L ELEMENT (role, data-view, lien, coque) et non sur le NOM de l ancre, comme la doctrine le demande. Mon crible par le nom comptait .seg- et .reiter comme des onglets : mesure faite, ils ne portent pas role=tab.",
+    "porte_qui_ouvre": 1
+   }
+  },
+  {
+   "id": "ln-postfach",
+   "ouverture": {
+    "hote": "postfach",
+    "route": "harnais ?dev=dispo puis la tuile du profil — l officiel refuse faute d etats de session, qui ne voyagent pas",
+    "mesuree_a_l_ecran": true,
+    "forme": "OUVERTE_A_L_ARRIVEE",
+    "preuve": [
+     {
+      "porte": 1,
+      "pas": [],
+      "forme": "OUVERTE_A_L_ARRIVEE",
+      "nouvelles": [],
+      "ancres_propres_avant": [
+       "ln-postfach"
+      ],
+      "ancres_propres_apres": [
+       "ln-postfach"
+      ]
+     }
+    ],
+    "note": "hote ln ABSENT du menu einsatzleiter (mesure) ; le brief donne dateien en seconde porte",
+    "base_attendue": null,
+    "etat_avant": {
+     "url": "http://localhost:5199/postfach?dev=dispo",
+     "voiles": 0,
+     "ancres": 147,
+     "chargement": false
+    },
+    "ancres_avant": {
+     "ln-postfach": 1
+    },
+    "etat_apres": {
+     "url": "http://localhost:5199/postfach?dev=dispo",
+     "voiles": 0,
+     "ancres": 147,
+     "chargement": false
+    },
+    "ancres_apres": {
+     "ln-postfach": 1
+    },
+    "nouvelles": [],
+    "porte_qui_ouvre": 1
+   }
+  },
+  {
+   "id": "nk-register",
+   "ouverture": {
+    "hote": "abweichungen",
+    "route": "harnais ?dev=dispo puis la tuile du profil — l officiel refuse faute d etats de session, qui ne voyagent pas",
+    "mesuree_a_l_ecran": true,
+    "forme": "OUVERTE_A_L_ARRIVEE",
+    "preuve": [
+     {
+      "porte": 1,
+      "pas": [],
+      "forme": "OUVERTE_A_L_ARRIVEE",
+      "nouvelles": [],
+      "ancres_propres_avant": [
+       "nk.schirm",
+       "nk.kopf"
+      ],
+      "ancres_propres_apres": [
+       "nk.schirm",
+       "nk.kopf"
+      ]
+     }
+    ],
+    "note": null,
+    "base_attendue": null,
+    "etat_avant": {
+     "url": "http://localhost:5199/abweichungen?dev=dispo",
+     "voiles": 0,
+     "ancres": 205,
+     "chargement": false
+    },
+    "ancres_avant": {
+     "nk.schirm": 1,
+     "nk.kopf": 1
+    },
+    "etat_apres": {
+     "url": "http://localhost:5199/abweichungen?dev=dispo",
+     "voiles": 0,
+     "ancres": 205,
+     "chargement": false
+    },
+    "ancres_apres": {
+     "nk.schirm": 1,
+     "nk.kopf": 1
+    },
+    "nouvelles": [],
+    "porte_qui_ouvre": 1
+   }
+  },
+  {
+   "id": "josan-tiroir",
+   "ouverture": {
+    "hote": "plan",
+    "route": "harnais ?dev=dispo puis la tuile du profil — l officiel refuse faute d etats de session, qui ne voyagent pas",
+    "mesuree_a_l_ecran": true,
+    "forme": "OUVERT_PAR_LE_PAS",
+    "preuve": [
+     {
+      "porte": 1,
+      "pas": [
+       {
+        "anker": "josan-tiroir.tor",
+        "present": true,
+        "balise": "div",
+        "fait": true,
+        "descendu_vers": "josan-knopf"
+       }
+      ],
+      "forme": "OUVERT_PAR_LE_PAS",
+      "nouvelles": [
+       "josan-tiroir"
+      ],
+      "ancres_propres_avant": [],
+      "ancres_propres_apres": [
+       "josan-tiroir"
+      ]
+     }
+    ],
+    "note": null,
+    "base_attendue": null,
+    "etat_avant": {
+     "url": "http://localhost:5199/plan/kw42-2026?dev=dispo",
+     "voiles": 0,
+     "ancres": 322,
+     "chargement": false
+    },
+    "ancres_avant": {
+     "josan-tiroir": 0
+    },
+    "etat_apres": {
+     "url": "http://localhost:5199/plan/kw42-2026?dev=dispo",
+     "voiles": 0,
+     "ancres": 350,
+     "chargement": false
+    },
+    "ancres_apres": {
+     "josan-tiroir": 1
+    },
+    "nouvelles": [
+     "josan-tiroir"
+    ],
+    "voiles_sortie": {
+     "restants": 0
+    },
+    "nature_des_gestes": [
+     {
+      "geste": "josan-knopf",
+      "balise": "button",
+      "role": null,
+      "dataView": false,
+      "href": false,
+      "dansCoque": false,
+      "acte_de_navigation": false
+     }
+    ],
+    "porte_qui_ouvre": 1
+   }
+  },
+  {
+   "id": "assistent-heute",
+   "ouverture": {
+    "hote": "assistent",
+    "route": "harnais ?dev=dispo puis la tuile du profil — l officiel refuse faute d etats de session, qui ne voyagent pas",
+    "mesuree_a_l_ecran": true,
+    "forme": "OUVERT_PAR_LE_PAS",
+    "preuve": [
+     {
+      "porte": 1,
+      "pas": [
+       {
+        "anker": "assistent.reiter",
+        "present": true,
+        "balise": "nav",
+        "fait": true,
+        "descendu_vers": "assistent.reiter-heute"
+       }
+      ],
+      "forme": "OUVERT_PAR_LE_PAS",
+      "nouvelles": [
+       "assistent.heute"
+      ],
+      "ancres_propres_avant": [],
+      "ancres_propres_apres": [
+       "assistent.heute"
+      ]
+     }
+    ],
+    "note": null,
+    "base_attendue": null,
+    "etat_avant": {
+     "url": "http://localhost:5199/assistent?dev=dispo",
+     "voiles": 0,
+     "ancres": 362,
+     "chargement": false
+    },
+    "ancres_avant": {
+     "assistent.heute": 0
+    },
+    "etat_apres": {
+     "url": "http://localhost:5199/assistent?dev=dispo",
+     "voiles": 0,
+     "ancres": 331,
+     "chargement": false
+    },
+    "ancres_apres": {
+     "assistent.heute": 1
+    },
+    "nouvelles": [
+     "assistent.heute"
+    ],
+    "voiles_sortie": {
+     "restants": 0
+    },
+    "nature_des_gestes": [
+     {
+      "geste": "assistent.reiter-heute",
+      "balise": "button",
+      "role": null,
+      "dataView": false,
+      "href": false,
+      "dansCoque": false,
+      "acte_de_navigation": false
+     }
+    ],
+    "note_forme": "forme mesuree SUR L ELEMENT (role, data-view, lien, coque) et non sur le NOM de l ancre, comme la doctrine le demande. Mon crible par le nom comptait .seg- et .reiter comme des onglets : mesure faite, ils ne portent pas role=tab.",
+    "porte_qui_ouvre": 1
+   }
+  },
+  {
+   "id": "assistent-befehl",
+   "ouverture": {
+    "hote": "assistent",
+    "route": "harnais ?dev=dispo puis la tuile du profil — l officiel refuse faute d etats de session, qui ne voyagent pas",
+    "mesuree_a_l_ecran": false,
+    "forme": null,
+    "preuve": [
+     {
+      "porte": 1,
+      "pas": [
+       {
+        "anker": "assistent.faden",
+        "present": true,
+        "balise": "div",
+        "fait": true,
+        "descendu_vers": "assistent.vorlesen"
+       }
+      ],
+      "forme": null,
+      "nouvelles": [],
+      "ancres_propres_avant": [],
+      "ancres_propres_apres": []
+     }
+    ],
+    "note": "deja mesure au train 4 : la voie sure est une phrase incomplete, pas un clic",
+    "base_attendue": null,
+    "etat_avant": {
+     "url": "http://localhost:5199/assistent?dev=dispo",
+     "voiles": 0,
+     "ancres": 362,
+     "chargement": false
+    },
+    "ancres_avant": {
+     "assistent.befehl": 0,
+     "assistent.befehl.fehlt": 0
+    },
+    "etat_apres": {
+     "url": "http://localhost:5199/assistent?dev=dispo",
+     "voiles": 0,
+     "ancres": 363,
+     "chargement": false
+    },
+    "ancres_apres": {
+     "assistent.befehl": 0,
+     "assistent.befehl.fehlt": 0
+    },
+    "nouvelles": [],
+    "cause_si_echec": "ancre propre ABSENTE_DU_DOM apres la chaine jouee",
+    "voiles_sortie": {
+     "restants": 0
+    },
+    "porte_qui_ouvre": 1
+   }
+  },
+  {
+   "id": "telefon-hochformat-474",
+   "ouverture": {
+    "hote": "plan",
+    "route": "harnais ?dev=dispo puis la tuile du profil — l officiel refuse faute d etats de session, qui ne voyagent pas",
+    "mesuree_a_l_ecran": false,
+    "forme": null,
+    "preuve": [
+     {
+      "porte": 1,
+      "pas": [
+       {
+        "anker": "wochenplan.raster",
+        "present": true,
+        "balise": "div",
+        "fait": true,
+        "descendu_vers": "wochenplan.zeile"
+       }
+      ],
+      "forme": null,
+      "nouvelles": [],
+      "ancres_propres_avant": [],
+      "ancres_propres_apres": [],
+      "adresse": "http://localhost:5199/plan/kw42-2026?dev=dispo → http://localhost:5199/plan/kw42-2026/kasten-2?dev=dispo"
+     }
+    ],
+    "note": "le brief dit : sa porte plan veut le TELEPHONE EN PORTRAIT",
+    "base_attendue": null,
+    "etat_avant": {
+     "url": "http://localhost:5199/plan/kw42-2026?dev=dispo",
+     "voiles": 0,
+     "ancres": 322,
+     "chargement": false
+    },
+    "ancres_avant": {
+     "dispo.falten": 0,
+     "dispo.falte": 0
+    },
+    "etat_apres": {
+     "url": "http://localhost:5199/plan/kw42-2026/kasten-2?dev=dispo",
+     "voiles": 0,
+     "ancres": 370,
+     "chargement": false
+    },
+    "ancres_apres": {
+     "dispo.falten": 0,
+     "dispo.falte": 0
+    },
+    "nouvelles": [],
+    "adresse_changee": true,
+    "cause_si_echec": "A_NAVIGUE_SANS_LUI : l adresse a change, l arrivee ne porte aucune ancre propre",
+    "voiles_sortie": {
+     "restants": 0
+    },
+    "porte_qui_ouvre": 1
+   }
+  }
+ ]
+}

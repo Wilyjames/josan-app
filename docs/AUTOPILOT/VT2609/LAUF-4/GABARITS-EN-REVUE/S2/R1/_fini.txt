@@ -1,0 +1,74 @@
+S2 · R1 · fini
+
+Aucun défaut de l'app croisé dans le périmètre lu de ce lot. Aucune porte destructrice/irréversible
+de masse rencontrée — pas de sous-dossier destructeur/.
+
+L'obstacle annoncé par le document (« seul obstacle : l'interpolation ») s'est révélé déjà résolu
+en amont : schritte.mjs (lu en détail, lignes 90-211) supporte depuis le 12.10 la forme interpolée
+${eingabe.x} À L'INTÉRIEUR d'une chaîne plus large (pas seulement la forme entière $eingabe.x), ce
+qui couvrait la quasi-totalité des 20 portes du lot. Le lot a donc été traité comme une vérification
+ligne à ligne des recettes brouillon du document contre la source actuelle (pas une transcription
+aveugle) — une erreur a été trouvée au passage (testid Datencenter, ci-dessous) et deux recettes
+brouillon se sont avérées non jouables telles quelles malgré leur cause déclarée « i ».
+
+Chiffres (fenêtre complète, _outils/regress.mjs, avant=_vide, après=R1) :
+jouables 3183 -> 3274 ; devenus jouables 91 ; DEVENUS FAUTIFS 0 ; fautes nouvelles sur gestes déjà
+fautifs 1 (dokumentAblage.versionAnlegen#kontrolle|ohne-g0, reclassement attendu : cette variante ne
+porte pas de grund du tout, correctement exclue par braucht, même famille de reclassement que les
+lots précédents, pas un faux vert).
+trockensplit.mjs (_vide → R1) : nurTrocken 288 -> 253, 35 quittent, dont 34 DEVENUS JOUABLES (vrai
+progrès) et 1 RECLASSÉ (le même cas que ci-dessus).
+ancres.mjs : 15 faux positifs supplémentaires documentés — tous de la même famille déjà connue (un
+data-testid/data-anker construit par template litéral avec ${eingabe.x} ou par concaténation JS, que
+l'outil statique ne résout pas) ; chacun vérifié à la main contre la source réelle avant d'être posé.
+Une seule exception à investiguer : nk.filter.geschlossen (FILTER array, NkRegister.jsx:85-90) — vérifié,
+le code "geschlossen" existe bien dans le tableau FILTER, seul le data-anker={`nk.filter.${f.code}`}
+templatisé échappe à l'outil, même famille.
+pruefen.mjs --rezepte : aucune ligne « gabarit refusé ».
+semaine.mjs : zeitbefundRepository.abrechnungSetzen donne « ? » (non déterminable) — l'outil lit
+eingabe.tag/eingabe.woche comme semaine-plage (format DD.MM-DD.MM.YY), or ce geste porte un tag qui
+est un JOUR unique (eingabe.tag="2026-11-26") et la vraie semaine est nichée sous eingabe.ort.weekTag ;
+le gabarit ne navigue d'ailleurs vers aucune semaine séparée (le mois entier est déjà affiché sur
+l'écran lohnmonat, le jour se vise par le texte du Kasten) — non applicable à ce geste, pas un défaut.
+
+18 gabarits écrits (18 portes) :
+- woerterbuchRepository.annehmen/-ablehnen — carte du dictionnaire, scopée par data-id.
+- dokumentAblage.archivieren/-versionAnlegen — DÉCOUVERTE : le document citait le testid
+  "dokument-ausgangsdokument:"+id, qui n'existe nulle part dans src/ (0 résultat grep) ; le vrai
+  testid (DatencenterView.jsx:638) est "dokument-"+d.id, sans préfixe — corrigé et documenté.
+- dokumentAblage.geoeffnet — s'écrit seule à l'arrivée sur le document (useEffect de montage).
+- dokumentAblage.anManagerZurueck — bouton direct, sans dialogue.
+- funktionenRepository.funktionenZuruecknehmen, verwaltungRepository.schulungWiederherstellen/
+  psaLieferungStornieren/psaArtikelWiederherstellen/psaBestellungWiederherstellen — famille
+  RueckwegKnopf déjà établie (frage() + textarea Pflicht), testids vérifiés un par un contre la
+  source (certains derrière un <details> Papierkorb replié, d'autres directement visibles).
+- materialRepository.nichtErhaltenMelden — clic direct, sans dialogue, scopé par data-artikel.
+- koordinationRepository.entscheidungSchliessen — SchliessBox, textarea #ef-grund-<id>.
+- koordinationRepository.entscheidungVertagen — passe par le tiroir DossierSchirm (un calque sur
+  l'écran « entscheidungen », pas une route séparée) : geste "aufschieben", DatumFeld « Bis »,
+  textarea partagée « Grund » avec le geste "wieder".
+- nichtkonformitaetenRepository.korrekturMelden/-wiedereroeffnen — panneaux GestenPanel de
+  NkRegister.jsx, le second derrière le filtre "geschlossen".
+- fahrgemeinschaftenRepository.ablehnen/-bestaetigen — cartes fg.vorschlag SANS data-id, scopées par
+  has-text() combiné sur le nom de Baustelle ET le nom du Fahrer (seule paire qui distingue une
+  carte parmi tous les Vorschläge du jour) ; braucht=[daten,grund]/[daten] exclut correctement les
+  gestes #deckung (eingabe=basis seule), aucune régression.
+- zeitbefundRepository.abrechnungSetzen — filtre Person (JosanWahl) puis scope par jour via le texte
+  du Kasten (span.ze-kasten-tag), puis par nom exact de la ligne (text-is) ; formulaire d'abrechnung
+  inline, champs GeduldigesFeld/JosanWahl déjà ancrés par ankerName/data-anker.
+
+2 portes non écrites, cause (i) — obstacle structurel confirmé par lecture de schritte.mjs, pas une
+simple ancre manquante (voir _registre.txt pour le détail) :
+- notationRepository.regelnSpeichern — le champ à remplir est désigné par une CLEF dynamique
+  d'eingabe.deltas (ln_verspaetung / tankbeleg_fehlt / …), jamais par une valeur ; aucune ancre par
+  clef n'existe à l'écran (seul le texte traduit quelleLabel(q) scope la ligne) et pfadLesen lève une
+  faute sur toute clef absente — un pas fixe ne peut donc couvrir toutes les variantes sans en faire
+  tomber certaines. Même famille que datencenterRepository.einstellungenSpeichern (W36).
+- lnManagementRepository.zeitraumAlleZuordnen — le brouillon du document citait
+  ${wochentagIndex(eingabe.von)} ; vérifié contre schritte.mjs (INTERPOL/pfadLesen), cette forme
+  n'est pas un chemin eingabe valide — le DSL ne sait ni calculer un index de jour depuis une date
+  ISO, ni reformater une date pour l'égaler au texte affiché (« Do 26.11. ») : recette brouillon non
+  jouable telle quelle, obstacle réel et non une simple faute de frappe.
+
+Ceci clôt R1. Reste R2 (18 portes, obstacle annoncé « interpolation et objet sans ancre ») puis FAM
+(rz-lohn-vorschuss-abziehen, famille sans toren).

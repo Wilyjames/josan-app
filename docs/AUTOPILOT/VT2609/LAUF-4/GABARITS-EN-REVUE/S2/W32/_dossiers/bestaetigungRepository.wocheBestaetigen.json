@@ -1,0 +1,273 @@
+{
+ "tor": "bestaetigungRepository.wocheBestaetigen",
+ "herkunft": "src/diagnose/gate-sweep.json#bestaetigungRepository.wocheBestaetigen (src/modules/bestaetigung/repository.js:327)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "tag": 5,
+  "name": 5,
+  "monday": 5,
+  "faellige": 5,
+  "alleSchichten": 5,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "mitarbeiter: ma:plan",
+  "master: verlauf",
+  "einsatzleiter: glocke",
+  "statistiker: ma:plan",
+  "einsatzleiter: ma:plan"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|mitarbeiter|passage|bestaetigungRepository.wocheBestaetigen#kontrolle",
+  "akteur": {
+   "profil": "mitarbeiter",
+   "konto": "p-vt2609-m05"
+  },
+  "eingabe": {
+   "tag": "23.11-29.11.26",
+   "name": "Lukas Brandt",
+   "monday": "2026-11-23",
+   "faellige": [
+    {
+     "schichtKey": "b5:t3:p0",
+     "snap": {
+      "d": "2026-11-26",
+      "u": "13:00-19:00",
+      "b": "VT2609-B01 Frankfurt",
+      "t": "",
+      "f": "100 SI"
+     },
+     "maId": "m05"
+    },
+    {
+     "schichtKey": "b5:t5:p0",
+     "snap": {
+      "d": "2026-11-28",
+      "u": "06:00-18:00",
+      "b": "VT2609-B01 Frankfurt",
+      "t": "",
+      "f": "275 MO LF"
+     },
+     "maId": "m05"
+    }
+   ],
+   "alleSchichten": [
+    {
+     "schichtKey": "b5:t3:p0",
+     "snap": {
+      "d": "2026-11-26",
+      "u": "13:00-19:00",
+      "b": "VT2609-B01 Frankfurt",
+      "t": "",
+      "f": "100 SI"
+     }
+    },
+    {
+     "schichtKey": "b5:t5:p0",
+     "snap": {
+      "d": "2026-11-28",
+      "u": "06:00-18:00",
+      "b": "VT2609-B01 Frankfurt",
+      "t": "",
+      "f": "275 MO LF"
+     }
+    }
+   ],
+   "basis": {
+    "art": "rpc",
+    "rpc": "woche_bestaetigen"
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "mitarbeiter : la confirmation groupée d'une semaine par un Mitarbeiter (Schichten dues, state:conf2, gedeckt) (bestaetigungRepository.wocheBestaetigen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|mitarbeiter|passage|bestaetigungRepository.wocheBestaetigen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "name",
+    "monday",
+    "faellige",
+    "alleSchichten",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|statistiker|falscher-akteur|bestaetigungRepository.wocheBestaetigen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "tag",
+    "name",
+    "monday",
+    "faellige",
+    "alleSchichten",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|mitarbeiter|veraltet|bestaetigungRepository.wocheBestaetigen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "name",
+    "monday",
+    "faellige",
+    "alleSchichten",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|recht-entzogen|bestaetigungRepository.wocheBestaetigen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "tag",
+    "name",
+    "monday",
+    "faellige",
+    "alleSchichten",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|mitarbeiter|ohne-m2|bestaetigungRepository.wocheBestaetigen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "name",
+    "monday",
+    "faellige",
+    "alleSchichten"
+   ]
+  },
+  {
+   "id": "2026-12-16|k10-mitarbeiter-refus-plan-bestaetigungrepository-wochebestaetigen#deckung",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "mitarbeiter-ganze-woche"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-26|mitarbeiter|ganze-woche-bestaetigen|M02#v3",
+   "rezept": {
+    "familie": "be/mitarbeiter-1.mjs",
+    "anker": [
+     "mitarbeiter-ganze-woche"
+    ]
+   },
+   "eingabe": {
+    "woche": "KW 48",
+    "schichten": "toutes les Schichten de M02 de la semaine"
+   }
+  },
+  {
+   "id": "2026-11-29|mitarbeiter|funktion|mitarbeiter-ganze-woche#v3",
+   "rezept": {
+    "familie": "be/mitarbeiter-1.mjs",
+    "anker": [
+     "mitarbeiter-ganze-woche"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-29",
+    "mitarbeiter": "M07",
+    "baustelle": "VT2609-B06 Nürnberg",
+    "anr": "A9001006",
+    "schicht": "06:00-18:00",
+    "text": "VT2609 · Plan › Ganze Woche bestätigen"
+   }
+  },
+  {
+   "id": "2026-12-13|mitarbeiter|woche-bestaetigen|KW01-2027-M04#woche3",
+   "rezept": {
+    "familie": "woche-bestaetigen",
+    "schirm": "ma:plan",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-ganze-woche"
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-ganze-woche de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme",
+    "ankerVorschlag": [
+     "mitarbeiter-ganze-woche"
+    ]
+   },
+   "eingabe": {
+    "woche": "04.01-10.01.27",
+    "name": "Oliver Grant",
+    "knopf": "✓✓ Ganze Woche bestätigen",
+    "faellige": [
+     "Mo 04.01 06:00-18:00 · VT2609-B08 Ludwigshafen",
+     "Di 05.01 06:00-18:00 · VT2609-B08 Ludwigshafen",
+     "Mi 06.01 06:00-18:00 · VT2609-B08 Ludwigshafen",
+     "Do 07.01 06:00-18:00 · VT2609-B08 Ludwigshafen",
+     "Fr 08.01 06:00-18:00 · VT2609-B08 Ludwigshafen"
+    ],
+    "anzahl": 5
+   }
+  },
+  {
+   "id": "2026-12-13|mitarbeiter|woche-bestaetigen|KW01-2027-M09#woche3",
+   "rezept": {
+    "familie": "woche-bestaetigen",
+    "schirm": "ma:plan",
+    "schritte": [
+     {
+      "klick": "mitarbeiter-ganze-woche"
+     }
+    ],
+    "quelle": "fiche BE|mitarbeiter|mitarbeiter-ganze-woche de src/diagnose/seiten-abdeckung.json ; ecran : l onglet du Mitarbeiter que la fiche nomme",
+    "ankerVorschlag": [
+     "mitarbeiter-ganze-woche"
+    ]
+   },
+   "eingabe": {
+    "woche": "04.01-10.01.27",
+    "name": "Mehmet Yıldız",
+    "knopf": "✓✓ Ganze Woche bestätigen",
+    "faellige": [
+     "Mo 04.01 06:00-18:00 · VT2609-B08 Ludwigshafen",
+     "Di 05.01 06:00-18:00 · VT2609-B08 Ludwigshafen",
+     "Mi 06.01 06:00-18:00 · VT2609-B08 Ludwigshafen",
+     "Do 07.01 06:00-18:00 · VT2609-B08 Ludwigshafen",
+     "Fr 08.01 06:00-18:00 · VT2609-B08 Ludwigshafen"
+    ],
+    "anzahl": 5
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "mitarbeiter",
+   "funktion": "Plan › Ganze Woche bestätigen",
+   "input": "Bouton « Wochenplan bestätigen (N) » ( App.jsx:12650 ) → wocheOk() (l.12352-12360). Porte bestaetigungRepository.wocheBestaetigen() ( src/modules/bes…",
+   "anker": "mitarbeiter-ganze-woche",
+   "szenario": "BE|mitarbeiter|mitarbeiter-ganze-woche"
+  }
+ ]
+}

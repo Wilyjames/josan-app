@@ -1,0 +1,21 @@
+{
+  "nr": "S44",
+  "titre": "Der abgelaufene TÜV sagt nein bis an die Tanksäule",
+  "role": "MESUREUR (Sonnet), voie5 — PASSAGE DE CONFIRMATION KONF2, reprise de nuit (05→06.09, ordre de Wilfrid 19h30/19h50)",
+  "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/44.fix.json — repariert[0], UNIQUEMENT (aucun second fix.json pour S44 dans 2026-09-05-KONF2 : ce correctif n'a pas été retouché par le correcteur ce soir)",
+  "verdikt": "VERT",
+  "motif": "L'UNIQUE ligne repariert[] de 44.fix.json (« LE REFUS DE L'ÜBERNAHME SELF-SERVICE (QR) NE DISAIT NI SON REFUS À L'ENTRÉE, NI SA DATE ») est VRAIE à l'écran, reconfirmée FRAÎCHEMENT ce passage sous une vraie session p-rolle-mitarbeiter (second BrowserContext isolé, deep-link ?fz=<id réel de P-FZ-HAN-JS-207> posé APRÈS connexion par rechargement complet). Le sheet .fp-form s'ouvre et sa PREMIÈRE ligne lit mot pour mot « ⛔ TÜV abgelaufen seit 31.08.2026 — Übernahme nicht möglich », avant tout champ de kilométrage ; le bouton « Übernahme verbindlich unterschreiben » est présent et désactivé (disabled=true). Contraste rejoué en plus : P-FZ-HAN-JS-412 (TÜV valide) ouvre le même sheet SANS ce refus. Ce fichier source (fuhrpark/logic.js §TUEV, FahrzeugProtokollSheet.jsx) n'a pas été touché par les vagues de correction de ce soir (dernière modification bien avant 19h22, l'heure de compilation du build servi) : la cellule est donc vraie à la fois en source et à l'écran, sans réserve.",
+  "akte": [
+    {
+      "akt": "Connexion RÉELLE (second contexte Chrome isolé) comme p-rolle-mitarbeiter@josan-test.invalid, puis rechargement sur l'URL ?fz=<id réel de P-FZ-HAN-JS-207> (id lu au préalable via le <select> de FUHRPARK > Ereignisse sous la session Administrator du contexte principal), avec contraste immédiat sur P-FZ-HAN-JS-412",
+      "bildschirm": "App Mitarbeiter (téléphone) — onglet Profil, section « MEIN FAHRZEUG », sheet FahrzeugProtokollSheet ouvert par le deep-link",
+      "knopf": "Übernahme verbindlich unterschreiben (lu : présent, disabled=true)",
+      "gelesen": "Première ligne du formulaire .fp-form : « ⛔ TÜV abgelaufen seit 31.08.2026 — Übernahme nicht möglich » — texte exact rendu par tuevSperrGrund()/tuevDatumLabel() (src/modules/fuhrpark/logic.js) en tête de FahrzeugProtokollSheet.jsx, avant tout champ de kilométrage. Bouton d'Übernahme présent et désactivé. Contraste : le même sheet ouvert sur P-FZ-HAN-JS-412 (TÜV valide, 30.09.2026) n'affiche AUCUNE mention « TÜV abgelaufen seit ».",
+      "verdikt": "VERT — conforme mot pour mot à ce que repariert[0] promet : refus nommé ET daté, en première ligne, bouton inerte ; le contraste montre que le refus est bien conditionné au TÜV réellement expiré, pas un texte figé."
+    }
+  ],
+  "rot": [],
+  "sonde": "scripts/v10/schirm/proben/s44-45-46-konf2-voie5.schirm.mjs",
+  "joue_par": "voie5 (Sonnet, mesureur), 06.09.2026 ~00h30, session réelle p-rolle-mitarbeiter obtenue par second BrowserContext (connecterCommeRole), port 4198, dist/ servi tel quel (aucune recompilation)",
+  "notes": "Reprise du passage KONF2 antérieur de cette même voie (même jour) : la cellule avait déjà été confirmée VERT une première fois ce soir sur ce même mécanisme ; ce passage la rejoue de zéro, sans recopier l'ancienne lecture, et obtient exactement le même verbatim. Rien semé de global : P-FZ-HAN-JS-207/-412 sont le sol P-* du 04.09, réutilisés en LECTURE seule (aucune écriture sur ces véhicules par ce mesureur) — rien à rendre pour S44."
+}

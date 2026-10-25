@@ -1,0 +1,53 @@
+{
+  "tag": "2026-12-25",
+  "kopf": null,
+  "gemessenAm": "2026-12-25T22:59:00.000Z",
+  "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-24.json",
+  "banc": {
+    "gesamt": 1,
+    "spielbar": 1,
+    "ausgeschlossen": 0,
+    "ordnung": 0
+  },
+  "schirm": {
+    "spielbar": 1,
+    "ausgeschlossen": 0,
+    "fehlerhaft": 0,
+    "ursachen": {}
+  },
+  "gespielt": 1,
+  "summe": {
+    "MONDE": 1
+  },
+  "dauer": {
+    "aufbau_ms": 387,
+    "gesten_ms": 61,
+    "gesamt_ms": 448
+  },
+  "klassen": {
+    "MONDE": 1
+  },
+  "ecarts": [
+    {
+      "id": "2026-12-25|mitarbeiter|feiertag-lesen|M01#regression",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "0 ligne(s) au heures du Mitarbeiter, aucune ne porte « 25.12 : Feiertag, aucune heure de Schicht »"
+    }
+  ],
+  "injouables": {
+    "ausgeschlossen": 0,
+    "beispiele": []
+  },
+  "vergleich": {
+    "PASS": 0,
+    "A": 0,
+    "B": 0,
+    "C": 0,
+    "K": 0,
+    "I": 0,
+    "M": 1,
+    "OFFEN": 0
+  }
+}

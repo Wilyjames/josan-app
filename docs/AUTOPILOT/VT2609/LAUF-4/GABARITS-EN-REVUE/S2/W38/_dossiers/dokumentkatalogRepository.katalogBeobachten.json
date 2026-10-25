@@ -1,0 +1,127 @@
+{
+ "tor": "dokumentkatalogRepository.katalogBeobachten",
+ "herkunft": "src/diagnose/gate-sweep.json#dokumentkatalogRepository.katalogBeobachten (src/modules/datencenter/katalogRepository.js:75)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "katalog": 5,
+  "von": 5,
+  "jetzt": 5,
+  "basis": 3,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "master: datencenter",
+  "master: verlauf",
+  "master: glocke",
+  "statistiker: datencenter",
+  "gf: datencenter",
+  "lnb: datencenter"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-30|master|passage|dokumentkatalogRepository.katalogBeobachten#kontrolle",
+  "akteur": {
+   "profil": "master",
+   "konto": "p-rolle-master"
+  },
+  "eingabe": {
+   "katalog": {
+    "version": "K2-2026-11-30",
+    "anforderungen": [],
+    "fehlendeQuellen": []
+   },
+   "von": "Wilfrid Nya",
+   "jetzt": "2026-11-30T10:00:00.000Z",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:dokumentkatalog"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Wilfrid Nya : l'histoire du catalogue des exigences (state:dokumentkatalog) : une ligne notant la version du catalogue vue avant une décision (dokumentkatalogRepository.katalogBeobachten), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-30|master|passage|dokumentkatalogRepository.katalogBeobachten#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "katalog",
+    "von",
+    "jetzt",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "datencenter.nachweis-paket.vorbereiten"
+   ]
+  },
+  {
+   "id": "2026-11-30|statistiker|falscher-akteur|dokumentkatalogRepository.katalogBeobachten#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "katalog",
+    "von",
+    "jetzt",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "datencenter.nachweis-paket.vorbereiten"
+   ]
+  },
+  {
+   "id": "2026-11-30|gf|veraltet|dokumentkatalogRepository.katalogBeobachten#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "katalog",
+    "von",
+    "jetzt",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "datencenter.nachweis-paket.vorbereiten"
+   ]
+  },
+  {
+   "id": "2026-12-04|lnb|recht-entzogen|dokumentkatalogRepository.katalogBeobachten#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "katalog",
+    "von",
+    "jetzt",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "datencenter.nachweis-paket.vorbereiten"
+   ]
+  },
+  {
+   "id": "2026-12-04|master|ohne-m2|dokumentkatalogRepository.katalogBeobachten#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "katalog",
+    "von",
+    "jetzt"
+   ],
+   "rezeptAnker": [
+    "datencenter.nachweis-paket.vorbereiten"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

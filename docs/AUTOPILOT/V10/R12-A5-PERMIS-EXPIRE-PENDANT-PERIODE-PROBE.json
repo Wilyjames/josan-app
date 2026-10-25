@@ -1,0 +1,52 @@
+{
+ "am": "2026-09-03T18:11:02.409Z",
+ "MA_GUELTIG": "P-R01-VOLLZEIT",
+ "KENNZEICHEN": "DA-AB 1350",
+ "FS_BIS_VALIDE": "2029-12-31",
+ "FS_BIS_DEMAIN": "2026-09-04",
+ "PERIODE_VON": "2026-09-08",
+ "PERIODE_BIS": "2026-09-13",
+ "profil": "C:\\Users\\wilfr\\JosanV10\\couloirs\\profil-r12-a5-12500",
+ "fehler": null,
+ "fuehrerscheinAvant": {
+  "nr": "P-R12-FS-0001",
+  "klasse": "B",
+  "bis": "2029-12-31",
+  "statut": "GÜLTIG"
+ },
+ "fuehrerscheinApresDemain": {
+  "nr": "P-R12-FS-0001",
+  "klasse": "B",
+  "bis": "2026-09-04",
+  "statut": "LÄUFT IN 1 TAGEN AB"
+ },
+ "cartesVuesApresAttente": 48,
+ "optionSelectionnee": "⏳ P-R01-VOLLZEIT — läuft in 1 Tagen ab",
+ "optionDejaBloquee": false,
+ "toastApresTentative": [
+  "P-R01-VOLLZEIT · Führerschein abgelaufen (2026-09-04) — Fahren ist nicht erlaubt — erst den neuen Führerschein eintragen."
+ ],
+ "ecrituresApresTentative": 0,
+ "motifPermis": "P-R01-VOLLZEIT · Führerschein abgelaufen (2026-09-04) — Fahren ist nicht erlaubt — erst den neuen Führerschein eintragen.",
+ "motifChevauchement": null,
+ "toastSucces": false,
+ "suffixeInnerhalbDerPeriode": false,
+ "periodeAcceptee": false,
+ "verdict": "VERT — n°408 tient en production : la période est refusée avec son motif de permis « P-R01-VOLLZEIT · Führerschein abgelaufen (2026-09-04) — Fahren ist nicht erlaubt — erst den neuen Führerschein eintragen. » (0 écriture(s) state:fuhrpark sur le geste).",
+ "restauration": {
+  "periode": {
+   "ok": true,
+   "motif": "aucune période écrite — rien à supprimer"
+  },
+  "fuehrerschein": true
+ },
+ "fuehrerscheinApresRestauration": {
+  "nr": "P-R12-FS-0001",
+  "klasse": "B",
+  "bis": "2029-12-31",
+  "statut": "GÜLTIG"
+ },
+ "solRestaure": true,
+ "ecrituresTotales": 2,
+ "corpsIllisibles": 0
+}

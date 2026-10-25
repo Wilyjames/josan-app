@@ -1,0 +1,151 @@
+{
+ "tor": "lnManagementRepository.alsErhalten",
+ "herkunft": "src/diagnose/gate-sweep.json#lnManagementRepository.alsErhalten (src/modules/ln/managementRepository.js:779)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "key": 5,
+  "rec": 5,
+  "akteur": 5,
+  "baustelle": 5,
+  "wer": 5,
+  "basis": 3,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "lnb: ln",
+  "master: verlauf",
+  "lnb: glocke",
+  "qm: ln",
+  "gf: ln"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-29|lnb|passage|lnManagementRepository.alsErhalten#kontrolle",
+  "akteur": {
+   "profil": "lnb",
+   "konto": "p-rolle-lnb"
+  },
+  "eingabe": {
+   "key": "23.11-29.11.26|3|4",
+   "rec": null,
+   "akteur": "Carla Ihde",
+   "baustelle": "VT2609-B04 Saarbrücken",
+   "wer": "Piotr Zieliński",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:ln"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Carla Ihde : le rec state:ln d'un jour de LN reçu hors de l'app (st whatsapp, avec pruefer) (lnManagementRepository.alsErhalten), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-29|lnb|passage|lnManagementRepository.alsErhalten#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "key",
+    "rec",
+    "akteur",
+    "baustelle",
+    "wer",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|qm|falscher-akteur|lnManagementRepository.alsErhalten#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "key",
+    "rec",
+    "akteur",
+    "baustelle",
+    "wer",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|gf|veraltet|lnManagementRepository.alsErhalten#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "key",
+    "rec",
+    "akteur",
+    "baustelle",
+    "wer",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-30|lnb|recht-entzogen|lnManagementRepository.alsErhalten#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "key",
+    "rec",
+    "akteur",
+    "baustelle",
+    "wer",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|lnb|ohne-m2|lnManagementRepository.alsErhalten#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "key",
+    "rec",
+    "akteur",
+    "baustelle",
+    "wer"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-29|lnb|funktion|lnb-als-erhalten#v3",
+   "rezept": {
+    "familie": "be/lnb-2.mjs",
+    "anker": [
+     "lnb-als-erhalten"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-29",
+    "mitarbeiter": "M07",
+    "baustelle": "VT2609-B06 Nürnberg",
+    "anr": "A9001006",
+    "schicht": "06:00-18:00",
+    "text": "VT2609 · Leistungsnachweise › « per WhatsApp / analog erhalten »"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "lnb",
+   "funktion": "Leistungsnachweise › « per WhatsApp / analog erhalten »",
+   "input": "Écran → « Als erhalten markieren ». Porte alsErhalten({key, rec, akteur, baustelle, wer}) (managementRepository.js:653-664). Écrit st:\"whatsapp\" — st…",
+   "anker": "lnb-als-erhalten",
+   "szenario": "BE|lnb|lnb-als-erhalten"
+  }
+ ]
+}

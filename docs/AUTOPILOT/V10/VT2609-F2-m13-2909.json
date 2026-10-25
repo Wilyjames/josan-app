@@ -1,0 +1,89 @@
+{
+  "joue_le": "2026-09-11T16:09:20.930Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-m13",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-29T09:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-29|mitarbeiter|18#unterkunft · Unterkunft Problem : BLOCKED — section « 🏠 MEINE UNTERKUNFT » absente du Profil"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-29|mitarbeiter|18#baustelle · Baustellenproblem : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-29|mitarbeiter|18#notfall · Notfall 112, Standort senden, GPS indisponible : PASS"
+        }
+      ],
+      "mesures": {
+        "geste:2026-09-29|mitarbeiter|18#unterkunft": {
+          "statut": "BLOCKED",
+          "lu": {
+            "avant": {
+              "present": false
+            }
+          },
+          "grund": "section « 🏠 MEINE UNTERKUNFT » absente du Profil"
+        },
+        "geste:2026-09-29|mitarbeiter|18#baustelle": {
+          "statut": "PASS",
+          "lu": {
+            "avant": {
+              "gefunden": true,
+              "baustelle_lu": "VT2609-B04 Saarbrücken",
+              "horaire_lu": "06:00-18:00",
+              "bst_pill": "✓ potwierdzono",
+              "psa_acc_present": true,
+              "psa_ouvert": false,
+              "psa_checked": null,
+              "boutons_problem": [
+                "⚠ Zgłoś problem na tej budowie",
+                "✋ Nie dam rady — powiadom kierownictwo"
+              ]
+            },
+            "bulles": [
+              {
+                "texte": "⚠ PROBLEM · VT2609-B04 Saarbrücken · Wtorek 29.09.26: Absperrmaterial beschädigt — Ersatz nötig (VT2609) PROBLEM29.09, 09:05 ✎ 🗑",
+                "mine": true,
+                "aPieceJointe": false,
+                "aEditer": false,
+                "aSupprimer": false
+              }
+            ]
+          },
+          "grund": ""
+        },
+        "geste:2026-09-29|mitarbeiter|18#notfall": {
+          "statut": "PASS",
+          "lu": {
+            "bloc": {
+              "present": true,
+              "lien112_href": "tel:112",
+              "lien112_texte": "112",
+              "boutons": [
+                "📍 Wyślij moją lokalizację"
+              ]
+            },
+            "pageStable": true,
+            "gpsOk": "Lokalizacja wysłana do kierownictwa operacyjnego",
+            "gpsIndispo": "Lokalizacja niedostępna"
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

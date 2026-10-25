@@ -1,0 +1,19 @@
+{
+  "revier": "R11",
+  "test": "TEST 65 — SORTIE JAMAIS ARRIVEE",
+  "clause": "le geste n'est pas reserve a l'admin",
+  "date": "2026-08-29",
+  "role_joue": "einsatzleiter (p-rolle-einsatzleiter@josan-test.invalid, DISPO_ALLOW ne lui donne QUE 'matverfolgung', jamais 'material' — istAdmin(drole) est FAUX pour ce role)",
+  "temoin": "P-TEST40-Kegel (M-DAFD86)",
+  "sequence": [
+    "1) Connexion reelle en production sous le compte de role einsatzleiter (contexte navigateur isole, aucun cookie partage).",
+    "2) Navigation Material-QR > Artikel : erreur de ciblage du DOM (piege deja documente K-0131 — bouton pris par ordre au lieu du nom exact) a ouvert P-TEST40-Kegel au lieu du temoin vise P-A3-ZYKLUS-KABEL.",
+    "3) 'Materialausgabe starten' rempli et soumis comme einsatzleiter : Baustelle=P-R01-A12-MITTERNACHT (defaut du formulaire), Menge=1, Uebergabeart=depot, Empfaenger=P-R01-VOLLZEIT, Zustand=einsatzbereit, photo jointe (fichier reutilise). Toast '✓ Ausgegeben an P-R01-A12-MITTERNACHT · 1'. Stock passe de 9/1 a 8/2 (im Lager/draussen).",
+    "4) Material-QR > Journal : ligne trouvee, bouton '⚠ Nicht angekommen' visible et ACTIF pour ce role (aucun garde admin sur ce bouton, verifie au code : MaterialVerfolgung.jsx l.931, contrairement au Storno l.970 qui, lui, est gate par {admin&&}).",
+    "5) Clic 'Nicht angekommen' -> boite frage() 'Warum ist die Ausgabe nicht angekommen ?', motif Pflicht rempli ('R11 test A1/TEST65 — role non-admin einsatzleiter, mesure de campagne'), 'Fehlschlag melden' clique.",
+    "6) Reverification a froid (nouvelle session, profil Administrator) : Journal 137 lignes (135 baseline + Ausgabe + Rueckgabe-Fehlschlag), nouvelle ligne '↩ Rückgabe · P-TEST40-Kegel · 1 · P-R01-A12-MITTERNACHT · Lager · FEHLSCHLAG-RÜCKBUCHUNG · erfasst von p-rolle-einsatzleiter@josan-test.invalid' portant le motif saisi. Stock P-TEST40-Kegel revenu a 9 im Lager / 1 draussen — IDENTIQUE a l'etat d'avant (sol rendu, effet net nul)."
+  ],
+  "verdict": "AUCUN DEFAUT. Le geste 'Fehlschlag melden' (TEST 65) est joue de bout en bout par un role NON-ADMIN en production : ouverture, motif obligatoire, ecriture visible et marquee (FEHLSCHLAG-RÜCKBUCHUNG), acteur exact (n294, qui porte), stock restaure. 0 erreur console sur toute la sequence.",
+  "note_annexe": "K-0106 (A1, 28.08) caracterisait l'acces d'einsatzleiter a Material-QR comme 'suit sans gerer' (lecture seule supposee) — ce tick MESURE au niveau BOUTON (jamais fait avant, explicitement note comme reste a faire) montre que ce role PEUT ecrire (Ausgabe ET Fehlschlag), conforme a MATERIAL_SCHREIBT (src/lib/roles.js l.481) qui l'inclut. Ce n'est pas une regression : c'est la premiere mesure reelle de ce niveau, la caracterisation anterieure etait une hypothese non testee.",
+  "residu": "L'Ausgabe du geste 3 a touche P-TEST40-Kegel au lieu du temoin prevu P-A3-ZYKLUS-KABEL (erreur de ciblage DOM, meme famille que K-0131) — sans consequence : round-trip complet, sol rendu identique a l'avant (9/1), aucun autre temoin (T12-A/n419, T12-C/7-jours) touche."
+}

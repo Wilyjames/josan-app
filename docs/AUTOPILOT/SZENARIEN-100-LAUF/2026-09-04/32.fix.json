@@ -1,0 +1,47 @@
+{
+  "nr": "S32",
+  "titre": "KEIN_PROFIL : der Unbekannte an der Tür, und der Master, der immer noch alles hat",
+  "rolle": "correcteur",
+  "datum": "2026-09-05 (session du 04.09 au soir)",
+  "repariert": [
+    {
+      "was": "L'ECRAN MENTAIT : apres un refus de la porte des comptes (401 mesure sur admin-accounts), la liste des acces etait videe et le tableau affichait « Noch keine Rollen-Zugänge. » — il AFFIRMAIT qu'aucun acces Disposition n'existe a la seconde ou il venait d'echouer a les lire. C'est S32 exactement a l'envers : l'ecran ou la Verwaltung INSCRIT un acces inconnu jurait que la maison n'en a aucun.",
+      "wo": "src/legacy/App.jsx — KontoView > TEAM & ROLLEN (ligne vide du tableau des acces) ; troisieme etat `kontenFehler` pose dans KontoView ET dans Stammdaten (les deux jumeaux)",
+      "beweis": "agenten-szenario-s32-die-liste-luegt-nicht.test.js ② « seul un 200 autorise l'ecran a dire quoi que ce soit sur le NOMBRE d'acces » et ④ « Noch keine Rollen-Zugänge. ne se dit plus que quand la liste A ETE lue » — 16 it verts"
+    },
+    {
+      "was": "LE STATUT HTTP ETAIT JETE, exactement comme au n°339. `callAdmin` (deux exemplaires jumeaux) lisait le CORPS de la reponse et perdait `error.context.status` : 401 (« je ne sais pas qui tu es »), 403 (« je sais, et non ») et 400 (« Unbekannte Rolle ») arrivaient a l'ecran indistinguables, et le 403 recrachait l'identifiant interne du serveur (uid=…) dans un toast.",
+      "wo": "src/legacy/App.jsx `callAdmin` ×2 → nouvelle porte src/lib/kontenFehler.js (`kontenStatus`, `kontenGelesen`, `kontenFehlerText`, `adminAntwortFehler`)",
+      "beweis": "meme banc ① « le statut se lit sur la reponse (context.status), la ou personne ne le lisait », « l'erreur levee porte desormais son statut ET le mot du serveur », « le 403 ne recrache pas l'identifiant interne du serveur a l'ecran »"
+    },
+    {
+      "was": "LE MENSONGE MENAIT A UN ACTE : liste des comptes non lue → `accOf` ne trouve personne → les Stammdaten proposaient « Einladen » sur CHAQUE ligne, y compris pour les gens qui ont deja un acces (l'invitation part alors sur un compte existant).",
+      "wo": "src/legacy/App.jsx — Stammdaten, colonne « Konto », bouton Einladen",
+      "beweis": "meme banc ④ « le bouton Einladen des Stammdaten est inerte tant que la liste est inconnue » (le bouton reste en place, il est seulement inerte, et porte le motif en title)"
+    },
+    {
+      "was": "AUCUNE DETTE MUETTE POSEE : toutes les phrases rendues par la nouvelle porte sont des clefs deja traduites dans les six langues (i18n.auto.js). Le « (HTTP 401) » accole n'est pas un mot.",
+      "wo": "src/lib/kontenFehler.js",
+      "beweis": "meme banc ③ « chaque phrase de la porte des comptes existe deja dans les cinq autres langues » ; i18n_manquant = [] "
+    }
+  ],
+  "offen": [
+    "POURQUOI admin-accounts repond 401 a un master dont la session lit et ecrit app_state sans faute — la cause est SERVEUR (supabase/functions/admin-accounts/index.ts ne rend 401 que sur jeton absent/refuse ; le reste est la passerelle Edge Functions). Hors du mandat du correcteur : pas de deploiement, pas de .env, pas de secrets. L'app ne ment plus quand cela arrive ; elle ne guerit pas la porte. A porter a la session avec le statut et le corps exacts (que l'erreur transporte desormais dans `serverWortlaut`).",
+    "Le bruit console lui-meme (« Failed to load resource: 401 ») ne peut pas etre supprime par du code applicatif : le navigateur journalise toute reponse non-2xx avant que le code ne la voie. Ce qui a ete corrige est ce que l'app en FAIT.",
+    "Les actes du terrain S32 restes SANS MESURE au lauf (connexion reelle d'un acces non inscrit, F5 apres attribution du profil statistiker, bascule Demo au milieu) demandent un compte non inscrit dans le coffre — a semer et rendre par un mesureur, non par le correcteur."
+  ],
+  "faux_rouges": [
+    "« Refus du parametre ?role=master » (bord (3) de S32) : rien dans l'app ne lit un parametre d'URL nomme `role`. La seule porte d'URL qui ait jamais accorde un role est le harnais `?dev=`/`?demo=`, ferme au defaut n°155 (src/lib/dev-harnisch.js : `if (!istEntwicklung) return null;`, la regle prise EN ARGUMENT pour qu'un banc la lise sans navigateur). Rien a construire, rien a reparer.",
+    "« KEIN_PROFIL_TEXT dans les six langues » (bord (5)) : deja vert — agenten-axe-r06-a3-a5-a6-a7-a8-a12-leben-und-quer.test.js, « les mots que l'ecran des roles dit a l'utilisateur parlent les six langues ». Non reecrit (doctrine : ce qu'un banc vert prouve deja ne se reecrit pas).",
+    "« darfSchreiben(b, kein_profil) faux × 15, ansichtenVon(KEIN_PROFIL) = [], startAnsicht(KEIN_PROFIL) = konto » : deja verts (meme banc l.102-105 ; agenten-r06-das-entzogene-recht-wartet-auf-morgen.test.js l.357-360). Non reecrits."
+  ],
+  "fichiers": [
+    "src/lib/kontenFehler.js (nouveau)",
+    "src/lib/__tests__/agenten-szenario-s32-die-liste-luegt-nicht.test.js (nouveau, 16 it)",
+    "src/legacy/App.jsx (5 edits courts et cibles : 1 import, callAdmin ×2, kontenFehler ×2, loadKonten ×2, ligne vide du tableau, bouton Einladen)"
+  ],
+  "tests_verts": true,
+  "i18n_manquant": [],
+  "css_manquant": [],
+  "notes": "npx vitest run src/lib/__tests__/agenten-szenario-s32-die-liste-luegt-nicht.test.js --no-file-parallelism → 16/16 verts. npx eslint sur les deux fichiers neufs ET sur src/legacy/App.jsx → exit 0. ATTENTION, ROUGES VOISINS QUI NE SONT PAS LES MIENS (App.jsx et les modules sont partages avec d'autres correcteurs qui ecrivaient en meme temps ce soir) : (a) src/__tests__/n158-kein-akt-ohne-spur.test.js ⑩ rouge sur `verwaltung.psaLieferungStornieren` (src/modules/verwaltung/repository.js modifie par un voisin, dispense BEKANNT perimee) ; (b) src/__tests__/i18n.coverage.test.js rouge sur la clef « Kein Mitarbeiter-Datensatz » (App.jsx l.1384, travail S26/S28 d'un voisin) ; (c) src/__tests__/i18n.logik.test.js rouge sur 4 libelles de src/modules/verlauf/aktionen.js (travail S33 d'un voisin) ; (d) src/__tests__/agenten-szenario-s28-mitarbeiter-ohne-akte.test.js rouge sur `maStartZiel is not defined` (helper d'un voisin pas encore pose). Aucun de ces quatre ne touche mes fichiers ni mes lignes ; verifie par git status. Ma correction ne desarme aucun banc voisin."
+}

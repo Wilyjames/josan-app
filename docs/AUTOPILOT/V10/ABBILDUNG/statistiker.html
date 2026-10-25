@@ -1,0 +1,558 @@
+<section class="profil" id="p-statistiker">
+<h2>P7 · Statistiker</h2>
+<p class="lead">Le Statistiker (icône 📊, <span class="k">drole="statistiker"</span>) est le seul profil dont le métier est de consolider — jamais de produire — les Kosten des douze autres Abteilungen et de dire, chantier par chantier, ce que ça rapporte. Sa fiche de description : « Rentabilität je Baustelle · Kosten-Zuordnung (Vorschläge) · Kostenmodell · Defizit-Analyse · Gewinn-Cockpit » (<span class="k">src/lib/roles.js:60</span>). Il ouvre l'app sur <b>Rentabilität je Baustelle</b> (<span class="k">DROLE_START.statistiker="rentab"</span>, roles.js:321), jamais sur le Wochenplan comme avant le correctif n°156. Sa sidebar (filtrée par <span class="k">DISPO_ALLOW.statistiker</span>, roles.js:203, sur le squelette de menus <span class="k">App.jsx:1701-1748</span>) :</p>
+<ul>
+<li><b>STATISTIK</b> — Rentabilität je Baustelle (<span class="k">rentab</span>) · Kosten-Zuordnung (<span class="k">statzuord</span>) · Kostenmodell (<span class="k">statkosten</span>) · Defizit-Analyse (<span class="k">defizit</span>) — les quatre vues qui n'existent que pour lui (+ GF/Admin).</li>
+<li><b>STEUERUNG</b> — Monat & Statistik (<span class="k">monat</span>) · Kosten & Erlöse (<span class="k">finanzen</span>) — <i>sans</i> « Cockpit » (absent de son <span class="k">allow</span>).</li>
+<li><b>PLANUNG</b> — Wochenplan (<span class="k">plan</span>, lecture seule) · Wochen-Übersicht (<span class="k">quartal</span>) · Wochenbilanz (<span class="k">bilanz</span>) · Baustellen-Postfach (<span class="k">postfach</span>, lecture) · Datencenter (<span class="k">datencenter</span>, lecture) — sans fuel/material/ln/notation.</li>
+<li><b>KOMMUNIKATION</b> — Mitteilungen (<span class="k">msgs</span>) seul, sans WhatsApp/Bestätigungen/Durchführung/Anträge/Abwesenheiten.</li>
+<li><b>MEINE AUFGABEN</b> — Meine Aufgaben (<span class="k">todos</span>).</li>
+<li><b>PROJEKTMANAGEMENT</b> — Projekte & Nachträge (<span class="k">projekte</span>, lecture seule).</li>
+<li><b>TEAM</b> — Mein Konto (<span class="k">konto</span>) · Showroom (<span class="k">showroom</span>).</li>
+</ul>
+<p class="lead">Son domaine d'écriture propre est <span class="k">kosten</span> (« Kosten-Zuordnung », standard <span class="k">["master","chefin","statistiker"]</span>, roles.js:847) — c'est LA porte qui garde toutes ses écritures d'argent (Zuordnung, Kostenmodell, Eigene Kosten, Leistungszeitraum, Wirtschafts-Regeln). Il n'a en revanche jamais le domaine <span class="k">entscheidung</span> (« Entscheidungen umsetzen », standard <span class="k">["master","chefin","teamleiter"]</span>, roles.js:848) : il propose, il ne décide pas. Interface en allemand (<span class="k">tt()</span>), poste fixe ou tablette de bureau (aucun geste terrain, pas de caméra, pas de GPS).</p>
+
+<h3>Une journée ordinaire</h3>
+<p>07:45 — connexion, l'app ouvre directement sur <b>Rentabilität je Baustelle</b> (<span class="k">DROLE_START.statistiker</span>). Le Wirtschafts-Cockpit affiche en tête les <b>WIRTSCHAFTS-ALARME</b> de la nuit : « Karlsruhe Gbf ist rot — und ohne offene Entscheidung » et « 42,00 € Kosten sind keiner Baustelle zugeordnet — sie warten ». 07:52 — il clique l'alarme rouge : la ligne du <b>BAUSTELLEN-PILOTAGE</b> s'ouvre en dessous avec un halo d'une seconde (<span class="k">.tr-fokus</span>), Ursachen/Kostenstruktur/Entscheidungscenter/Simulation se déplient. 08:05 — bascule sur <b>Kosten-Zuordnung</b> (<span class="k">statzuord</span>) : neuf Vorschläge attendent, remontés automatiquement de la Verwaltung, du Fuhrpark, du Kraftstoff, du Material et de l'Unterkunft. Il clique « ⚡ Alle Vorschläge annehmen » sur les six évidents, garde trois en attente pour vérifier une Baustelle. 08:20 — sur le <b>KOSTEN-INVENTAR</b> en haut du même écran, il bascule la catégorie « Verpflegung » de « Pauschal (Einsatztage) » à « Pauschal (Umsatz) » — la boîte de confirmation nomme les 14 positions et 2 340 € qui vont changer de chantier. 08:35 — dans <b>Kostenmodell</b> (<span class="k">statkosten</span>), il saisit une facture de sous-traitant (« Fremdleistung Sicherung », 480 €) rattachée directement à « Güterbahnhof Karlsruhe ». 08:50 — dans <b>Defizit-Analyse</b> (<span class="k">defizit</span>), il ouvre le pire chantier du mois, lit les postes au-dessus de la médiane (Kraftstoff +38 % vs comparables) et retourne au Cockpit proposer une Entscheidung : « Kraftstoff sur Karlsruhe Gbf trop haut → vérifier trajets » — la cloche part au profil Kraftstoff, lui ne peut pas la faire avancer plus loin. 09:15 — un coup d'œil à la <b>Wochenbilanz</b> (<span class="k">bilanz</span>), les neuf blocs, dont le bloc 04 (carburant en euros) qu'il est un des rares à voir en entier. 09:30 — <b>Mitteilungen</b> reste vide : aucun sujet ne lui est assigné par défaut. En parallèle, la Geschäftsführung reçoit la même alarme rouge que lui (double destinataire) et peut, elle, faire avancer l'Entscheidung qu'il a proposée.</p>
+
+<h3>Ses fonctions, une par une</h3>
+
+<article class="fn" id="statistiker-kostenmodell-aendern">
+<h4>Kosten-Inventar › Wirkung einer Kategorie ändern (Kosten-Zuordnung › panneau du haut)</h4>
+<dl>
+<dt>Quand</dt><dd>Une nouvelle catégorie de coûts arrive régulièrement (ex. « Verpflegung ») et le Statistiker juge que la règle par défaut (pauschalisée sur tous les chantiers au prorata des Einsatztage) ne colle plus — ou l'inverse, un coût jusque-là « direkt » doit devenir pauschal.</dd>
+<dt>Avant</dt><dd>Domaine <span class="k">kosten</span> requis (<span class="k">darfSchreiben("kosten", drole, schreibRechte)</span>, KostenInventar.jsx:174) ; le mois AFFICHÉ ne doit pas être clos (si la période est « monat », le mois calculé est transmis à la porte, KostenInventar.jsx:177-178) ; sinon bouton grisé et message « Nur Geschäftsführung, Administrator und Statistiker … ».</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran Kosten-Zuordnung → sélecteur d'une ligne du Kosten-Inventar (une par catégorie, triée par montant) → changement dans le <span class="k">&lt;select&gt;</span> (KostenInventar.jsx:121-126).</li>
+<li>Question <span class="k">frage()</span> « Kostenmodell ändern? » — nomme la catégorie, l'ancienne et la nouvelle règle, le nombre de positions et le montant total qui vont être déplacés (KostenInventar.jsx:59-66).</li>
+<li>Un refus remet le <span class="k">&lt;select&gt;</span> sur sa valeur d'avant (le rendu React ne le ferait pas tout seul) — KostenInventar.jsx:71.</li>
+<li>Porte <span class="k">statistikRepository.kostenmodellSetzen({kategorie, wirkung, akteur, drole, monat})</span> (repository.js:165-189) → <span class="k">rollenWacheGeregelt</span> relit la matrice réglée, <span class="k">monatsWache</span> refuse si le mois est clos, écrit <span class="k">state:statistik.einstellungen.kostenmodell[kategorie]</span>.</li>
+<li>Trace Verlauf <span class="k">domaene:"statistik", aktion:"kostenmodell_gesetzt"</span> — AKTION_LABEL « Kostenmodell gesetzt » (verlauf/aktionen.js:209) — vorher/nachher portent l'ancienne et la nouvelle Wirkung.</li>
+<li>Aucune cloche : c'est un réglage, pas un événement qu'une autre Abteilung doit apprendre.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien immédiatement chez les autres profils — l'effet est silencieux et global : toutes les positions de cette catégorie, y compris celles déjà réparties dans le passé (hors mois clos), changent de chantier d'atterrissage dès le prochain calcul de Rentabilität.</dd>
+<dt>Et ensuite</dt><dd>Réveille <span class="k">rentabilitaetJeBaustelle</span> (via <span class="k">wirkungFuer</span>, logic.js:231-246) sur tous les écrans qui l'utilisent : Rentabilität, Defizit-Analyse, Wirtschafts-Cockpit, et l'écran GF (GfCockpit) qui lit les mêmes chiffres.</dd>
+<dt>Bords</dt><dd>Une position qui porte SA propre règle (<span class="k">kp.wirkung</span> écrit à la main) échappe au réglage de catégorie — chip « eigene Regel » listée à part (KostenInventar.jsx:141-146). Mois clos → refus « Monat … ist abgeschlossen … zuerst den Monat wieder öffnen ». Droit retiré en session vivante (Schreibrechte décoché par la GF pendant que le Statistiker est connecté) → le <span class="k">&lt;select&gt;</span> repasse <span class="k">disabled</span> dès le prochain rendu (S59, KostenInventar.jsx:160-174).</dd>
+<dt>Sources</dt><dd><span class="k">src/modules/statistik/components/KostenInventar.jsx:56-102,160-174</span> ; <span class="k">src/modules/statistik/repository.js:163-189</span> ; <span class="k">src/modules/statistik/logic.js:216-246</span> ; <span class="k">src/lib/roles.js:847</span></dd>
+</dl>
+</article>
+
+<article class="fn" id="statistiker-kostenmodell-standard">
+<h4>Kosten-Inventar › Auf Standard zurücksetzen</h4>
+<dl>
+<dt>Quand</dt><dd>Un réglage posé par erreur (ou devenu obsolète) doit revenir à la règle de la maison sans que le Statistiker ait à se souvenir laquelle c'était.</dd>
+<dt>Avant</dt><dd>Même garde que ci-dessus : domaine <span class="k">kosten</span>, mois affiché ouvert. Bouton « ↺ Standard » n'apparaît que si la catégorie N'EST PAS déjà au standard (<span class="k">!z.istStandard</span>, KostenInventar.jsx:134-137).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran Kosten-Zuordnung → bouton « ↺ Standard » sur la ligne de la catégorie.</li>
+<li>Question <span class="k">frage()</span> « Auf Standard zurücksetzen? » — nomme la catégorie, la règle actuelle et celle du standard, le nombre de positions et le montant (KostenInventar.jsx:87-94).</li>
+<li>Porte <span class="k">statistikRepository.kostenmodellZuruecksetzen({kategorie, akteur, drole, monat})</span> (repository.js:192-205) : supprime l'entrée de <span class="k">einstellungen.kostenmodell</span> — le standard redevient donc CELUI DE LA MAISON du jour, pas une valeur figée.</li>
+<li>Trace <span class="k">aktion:"kostenmodell_zurueckgesetzt"</span> — AKTION_LABEL « Kostenmodell zurückgesetzt » (verlauf/aktionen.js:210).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien de direct ; effet global sur la Rentabilité comme la fonction précédente, dans l'autre sens.</dd>
+<dt>Et ensuite</dt><dd>Le jour où la maison change son standard de code (<span class="k">KOSTENMODELL_STANDARD</span>, logic.js:195-214), toutes les catégories « revenues au standard » suivent automatiquement — parce que la clé est effacée, pas recopiée.</dd>
+<dt>Bords</dt><dd>Identique à la fonction précédente pour le mois clos et le droit retiré en session.</dd>
+<dt>Sources</dt><dd><span class="k">src/modules/statistik/components/KostenInventar.jsx:80-102</span> ; <span class="k">src/modules/statistik/repository.js:191-205</span></dd>
+</dl>
+</article>
+
+<article class="fn" id="statistiker-vorschlag-entscheiden">
+<h4>Kosten-Zuordnung › un Vorschlag : annehmen / manuell zuordnen / ablehnen</h4>
+<dl>
+<dt>Quand</dt><dd>Chaque coût qui remonte d'une autre Abteilung (Verwaltung, Fuhrpark, Kraftstoff, Material, Unterkunft) apparaît ici avec un Vorschlag automatique de chantier — le Statistiker le confirme, le corrige ou le refuse.</dd>
+<dt>Avant</dt><dd>Domaine <span class="k">kosten</span> requis pour voir les boutons de décision (StatistikBereich.jsx:266-267) ; sinon la carte reste lisible mais sans action.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran Kosten-Zuordnung → carte <span class="k">ZuordnungItem</span> d'un Vorschlag ouvert → « ✓ Übernehmen » / bascule « manuell » + choix d'une Baustelle / « ✗ Ablehnen ».</li>
+<li>Handler <span class="k">entscheide(kp, status, baustelle)</span> (StatistikBereich.jsx:294-321) : pose d'abord <span class="k">monatsWache(kp.datum)</span> côté écran (même autorité que la porte, doublée exprès depuis la ronde 7).</li>
+<li>Commande §14.1 <span class="k">kostenZuordnen({kostenId, status, baustelle, akteur, drole, datum})</span> (lib/befehle.metier.js:268-310) → <span class="k">rechte.fehler("kosten", drole)</span> → <span class="k">statistikRepository.zuordnungSetzen</span> (repository.js:210-240).</li>
+<li>La porte écrit <span class="k">state:statistik.zuordnungen[kostenId] = {status, baustelle, ts, ...herkunftFelder(akteur)}</span> — nom et date sur toute Zuordnung (Wortlaut 24.07).</li>
+<li>Trace <span class="k">aktion:"kosten_zuordnung"</span>, AKTION_LABEL « Kosten zugeordnet » (verlauf/aktionen.js:208) — vorher/nachher au format <span class="k">status → baustelle</span>.</li>
+<li>Sous bascule serveur (<span class="k">dualSchreiben()</span>), la décision part aussi en RPC (<span class="k">kosten_zuordnung_bestaetigen/manuell/ablehnen</span>, repository.js:693-746) ; si le serveur ne suit pas, l'écran affiche « ⚠ Server noch nicht zurückgesetzt — bitte melden » au lieu de se taire.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>La ligne bascule de « Vorschlag offen » (grau) à « bestätigt » (vert) / « manuell zugeordnet » (bleu) / « abgelehnt (pauschal) » (orange) — <span class="k">zuordnungStatusInfo</span>, logic.js:141-149. Aucune cloche vers l'Abteilung source (« une affectation de coût n'attend personne », befehle.metier.js:308) : c'est un fait comptable interne, pas une demande.</dd>
+<dt>Et ensuite</dt><dd>Le chantier visé change immédiatement de coûts et de marge dans Rentabilität je Baustelle, Defizit-Analyse et le Wirtschafts-Cockpit — même calcul, une seule autorité (<span class="k">effektiveZuordnung</span>, logic.js:351-374).</dd>
+<dt>Bords</dt><dd>« manuell » sans Baustelle choisie est refusé (« Baustelle für manuelle Zuordnung wählen »). Mois clos → « Monat … ist abgeschlossen … ». Une position réglée « direkt » sans cible exploitable (A-Nr. inconnue) reste marquée <span class="k">offen</span> — ce n'est jamais une pauschalisation silencieuse (logic.js:332-339, §C.4).</dd>
+<dt>Sources</dt><dd><span class="k">src/modules/statistik/components/StatistikBereich.jsx:254-320,494-565</span> ; <span class="k">src/lib/befehle.metier.js:266-310</span> ; <span class="k">src/modules/statistik/repository.js:210-240</span> ; <span class="k">src/modules/statistik/logic.js:139-149,351-374</span></dd>
+</dl>
+</article>
+
+<article class="fn" id="statistiker-alle-annehmen">
+<h4>Kosten-Zuordnung › Alle offenen Vorschläge annehmen</h4>
+<dl>
+<dt>Quand</dt><dd>Une file de dizaines de Vorschläge évidents (mêmes catégories, même logique) — traiter un par un serait la même décision répétée sans valeur ajoutée.</dd>
+<dt>Avant</dt><dd>Domaine <span class="k">kosten</span> (bouton visible seulement si <span class="k">darfKosten</span>, StatistikBereich.jsx:433) ; il faut au moins un Vorschlag ouvert.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran Kosten-Zuordnung → « ⚡ Alle Vorschläge annehmen (N) ».</li>
+<li>Question <span class="k">frage()</span> « Alle offenen Vorschläge übernehmen? » — nombre de positions (StatistikBereich.jsx:325-329).</li>
+<li><span class="k">alleAnnehmen()</span> boucle sur chaque position : <span class="k">monatsWache(kp.datum)</span> position par position — celles d'un mois clos sont sautées et comptées à part dans <span class="k">gesperrt</span>, jamais avalées (StatistikBereich.jsx:330-347) ; les autres passent par la même commande <span class="k">kostenZuordnen(status:"bestaetigt")</span> que la décision unitaire.</li>
+<li>Toast final : « Alle Vorschläge übernommen (N) · ⚠ M im abgeschlossenen Monat übersprungen » si des positions ont été bloquées.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Chaque position garde SA propre ligne de Verlauf (pas de ligne récapitulative unique pour ce geste-ci) — c'est « bestätigt » position par position dans le journal, lisible individuellement.</dd>
+<dt>Et ensuite</dt><dd>La Rentabilité se recalcule pour tous les chantiers concernés d'un coup.</dd>
+<dt>Bords</dt><dd>Double-clic sans effet destructeur (chaque position passe par la même porte idempotente). Un mois clos au milieu d'une reprise n'arrête pas le geste — il saute la position et continue, et le nomme dans le toast.</dd>
+<dt>Sources</dt><dd><span class="k">src/modules/statistik/components/StatistikBereich.jsx:322-347</span></dd>
+</dl>
+</article>
+
+<article class="fn" id="statistiker-masse-ablehnen">
+<h4>Kosten-Zuordnung › Auswahl ou Alle ablehnen → Pauschal-Umlage</h4>
+<dl>
+<dt>Quand</dt><dd>Un lot de Vorschläge « direkt » n'est en réalité pas propre à un seul chantier (ex. une série de pleins « Besondere Fahrt » mal rattachés) — le Statistiker les sort tous d'un coup vers la répartition pauschale.</dd>
+<dt>Avant</dt><dd>Domaine <span class="k">kosten</span>. Les cases à cocher n'ouvrent AUCUN droit nouveau, elles rétrécissent seulement le lot sur lequel les mêmes gardes s'appliquent (StatistikBereich.jsx:283-289).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran Kosten-Zuordnung → cocher des positions (optionnel) → « 🚫 Alle ablehnen → pauschal (N) » ou « Auswahl ablehnen → pauschal (N) ».</li>
+<li>Question <span class="k">frage()</span> « Ausgewählte Kosten ablehnen → Pauschal-Umlage? », <span class="k">gefahr:true</span>, motif OBLIGATOIRE (« Der Betrag verlässt die vorgeschlagene Baustelle … », StatistikBereich.jsx:396-406).</li>
+<li>Porte <span class="k">statistikRepository.zuordnungenEntscheiden({kostenIds, status:"abgelehnt", akteur, drole, grund, daten})</span> (repository.js:338-385) : rôle demandé UNE fois, mois clos filtré position par position (bloquées → <span class="k">gesperrt</span>, nommées), motif exigé côté porte aussi.</li>
+<li>Chaque position → sa ligne de Verlauf (<span class="k">aktion:"kosten_zuordnung"</span>) + une ligne récapitulative <span class="k">aktion:"kosten_zuordnungen_entschieden"</span> (AKTION_LABEL « Kosten-Zuordnungen entschieden », aktionen.js:613).</li>
+<li>Cloche <span class="k">an:"dispo:statistiker", typ:"statistik_zuordnungen_entschieden", titel:"Kosten abgelehnt → Pauschal-Umlage"</span> — <span class="k">ziel:{view:"statzuord"}</span> (repository.js:373-383).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>La cloche part au Statistiker lui-même (accusé de réception d'un geste de masse) — aucune autre Abteilung n'est notifiée d'un refus de rattachement.</dd>
+<dt>Et ensuite</dt><dd>Les montants basculent dans le pool pauschal (répartis pro-rata Einsatztage/Umsatz/Schichten selon la règle de la catégorie) — visible dans le bandeau « 🔁 Pauschal-Umlage » de Rentabilität.</dd>
+<dt>Bords</dt><dd>« annehmen » en masse (l'autre branche de cette même commande) ne demande PAS de motif — rien ne change de main que ce que le Vorschlag disait déjà.</dd>
+<dt>Sources</dt><dd><span class="k">src/modules/statistik/components/StatistikBereich.jsx:390-423</span> ; <span class="k">src/modules/statistik/repository.js:312-385</span></dd>
+</dl>
+</article>
+
+<article class="fn" id="statistiker-alle-zuruecksetzen">
+<h4>Kosten-Zuordnung › Alle Zuordnungen zurücksetzen</h4>
+<dl>
+<dt>Quand</dt><dd>Un lot de décisions déjà prises doit revenir en file de Vorschläge — par exemple après un changement de modèle qui rend les anciennes affectations manuelles obsolètes.</dd>
+<dt>Avant</dt><dd>Domaine <span class="k">kosten</span> ; au moins une position déjà décidée (<span class="k">erledigt.length</span>).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran Kosten-Zuordnung, section « BEREITS ZUGEORDNET » → « ↩ Alle Zuordnungen zurücksetzen (N) ».</li>
+<li>Question <span class="k">frage()</span>, <span class="k">gefahr:true</span> — nomme le nombre de positions ET la somme en euros qui quitteront leur chantier, motif obligatoire (StatistikBereich.jsx:358-373).</li>
+<li>Porte <span class="k">statistikRepository.zuordnungenZuruecksetzen({kostenIds, akteur, drole, grund, daten})</span> (repository.js:257-310) : mois clos filtré position par position, motif exigé, chaque position → sa ligne de Verlauf (vorher/nachher) + une ligne récapitulative <span class="k">aktion:"kosten_zuordnungen_zurueckgesetzt"</span>.</li>
+<li>Cloche « Zuordnungen zurückgesetzt » vers <span class="k">dispo:statistiker</span>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Les chantiers concernés perdent leur imputation immédiatement — leur Rentabilität recalcule sans ces coûts, qui reviennent dans la file « Vorschlag offen ».</dd>
+<dt>Et ensuite</dt><dd>Ces positions redeviennent traitables une par une ou en masse par la fonction « décider un Vorschlag ».</dd>
+<dt>Bords</dt><dd>Sous bascule serveur, cette opération n'a de RPC dédiée que depuis la migration r7 (<span class="k">kosten_zuordnung_zuruecksetzen</span>) — tant qu'elle n'est pas appliquée côté serveur, l'écran le dit explicitement (« ⚠ Server noch nicht zurückgesetzt ») au lieu de prétendre un succès muet (repository.js:721-743).</dd>
+<dt>Sources</dt><dd><span class="k">src/modules/statistik/components/StatistikBereich.jsx:349-388</span> ; <span class="k">src/modules/statistik/repository.js:242-310,759-774</span></dd>
+</dl>
+</article>
+
+<article class="fn" id="statistiker-leistungszeitraum">
+<h4>Rentabilität › Rechnungen — Leistungszeitraum übernehmen / ändern</h4>
+<dl>
+<dt>Quand</dt><dd>Une facture de sortie (Ausgangsrechnung) a une période de prestation calculée automatiquement ; le Statistiker la confirme ou la corrige quand elle ne colle pas au chantier réel.</dd>
+<dt>Avant</dt><dd>Domaine <span class="k">kosten</span> (StatistikBereich.jsx:583). Corriger une période déjà « übernommen » exige un motif (frage « Grund der Änderung? (Pflicht) », StatistikBereich.jsx:611-616) ; une proposition encore vierge s'accepte sans motif.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Rentabilité je Baustelle → panneau « RECHNUNGEN — LEISTUNGSZEITRAUM (VORSCHLAG) » (déplié/replié) → deux champs date (von/bis) par facture, ou bouton « ✓ Übernehmen ».</li>
+<li>Porte <span class="k">statistikRepository.rechnungZeitraumSetzen({nr, von, bis, akteur, drole, grund, vorher, akzeptiert})</span> (repository.js:401-416) : garde du mois clos sur LES DEUX BORNES (re-dater dans un mois clos y ferait entrer de l'Erlös après la paie ; en sortir l'en retirerait).</li>
+<li>Trace <span class="k">aktion:"rechnung_zeitraum_gesetzt"</span>, AKTION_LABEL « Rechnungszeitraum gesetzt » (aktionen.js:581) — vorher/nachher au format <span class="k">von – bis</span>.</li>
+<li>L'écran n'écrit <span class="k">setFin</span> (le vrai stockage <span class="k">state:finanzen</span>) QUE si la porte a répondu oui — la porte est garde et journal, pas propriétaire de la donnée.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le montant de la facture (Erlös) se répartit désormais sur les chantiers actifs dans la nouvelle période — visible immédiatement dans la colonne Erlös de Rentabilität.</dd>
+<dt>Et ensuite</dt><dd>Réveille le calcul d'Erlös par Baustelle (<span class="k">lib/geld.js:216</span>, <span class="k">F.regZeit[r.nr]</span>) partout où il est lu.</dd>
+<dt>Bords</dt><dd>Rien n'écrit sans l'aval de la porte — si elle refuse (mois clos, motif manquant), <span class="k">setFin</span> n'est jamais appelé, donc aucune donnée fantôme.</dd>
+<dt>Sources</dt><dd><span class="k">src/modules/statistik/components/StatistikBereich.jsx:569-624,647-698</span> ; <span class="k">src/modules/statistik/repository.js:387-416</span></dd>
+</dl>
+</article>
+
+<article class="fn" id="statistiker-leistungszeitraum-reset">
+<h4>Rentabilität › Rechnungen — Leistungszeitraum zurücksetzen</h4>
+<dl>
+<dt>Quand</dt><dd>Une période fixée à la main s'avère fausse — le Statistiker rend la main au Vorschlag automatique.</dd>
+<dt>Avant</dt><dd>Domaine <span class="k">kosten</span>. Motif OBLIGATOIRE dans tous les cas (StatistikBereich.jsx:632-636).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Bouton « ↩ zurücksetzen » sur la ligne de la facture.</li>
+<li>Question <span class="k">frage()</span>, <span class="k">gefahr:true</span> — dit explicitement que la période saisie à la main disparaît de la facture (reste seulement au Verlauf) et qu'il faudra la retaper si besoin.</li>
+<li>Porte <span class="k">statistikRepository.rechnungZeitraumZuruecksetzen({nr, akteur, drole, grund, vorher})</span> (repository.js:418-441) — mois clos sur l'ancienne période, motif exigé.</li>
+<li>Trace <span class="k">aktion:"rechnung_zeitraum_zurueckgesetzt"</span> (aktionen.js:582).</li>
+<li>Cloche <span class="k">an:"dispo:statistiker", typ:"statistik_zeitraum_zurueck", titel:"Leistungszeitraum zurückgesetzt"</span>, <span class="k">ziel:{view:"rentab"}</span>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>La ligne repasse en « Vorschlag (auto) » ; l'Erlös se redistribue selon la logique automatique.</dd>
+<dt>Et ensuite</dt><dd>Aucun automatisme ne réécrit la nouvelle valeur — la position reste ouverte jusqu'à ce qu'un humain (lui) tranche à nouveau.</dd>
+<dt>Bords</dt><dd>Le geste est explicitement présenté sans mot d'irréversibilité fausse (l'ancienne valeur reste au Verlauf) mais avec la conséquence réelle (il faut retaper si on veut la retrouver).</dd>
+<dt>Sources</dt><dd><span class="k">src/modules/statistik/components/StatistikBereich.jsx:625-644</span> ; <span class="k">src/modules/statistik/repository.js:418-441</span></dd>
+</dl>
+</article>
+
+<article class="fn" id="statistiker-periode">
+<h4>Rentabilität / Defizit-Analyse › Zeitraum wählen (Tag/Woche/Monat/Jahr) et trier</h4>
+<dl>
+<dt>Quand</dt><dd>Le Statistiker veut regarder une semaine précise après une alarme, ou comparer l'année entière avant un rendez-vous avec la GF.</dd>
+<dt>Avant</dt><dd>Aucun droit particulier — lecture pure.</dd>
+<dt>Etapes</dt><dd><ol>
+<li><span class="k">PeriodSwitch</span> (StatistikBereich.jsx:199-217) → quatre boutons Tag/Woche/Monat/Jahr + navigation ‹ › + « Heute ».</li>
+<li>Le choix s'écrit dans <span class="k">sessionStorage</span> (<span class="k">statistik:periode</span>, logic.js:56-79) — il SURVIT à un F5 (correctif S76), contrairement à avant où l'écran retombait sur « Jahr » sans le dire.</li>
+<li>Sélecteur « Sortierung » (Gewinn/Erlös/Kosten/Marge/Name, <span class="k">SORT_FELDER</span>, logic.js:1027) — Gewinn par défaut, déficit d'abord.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien — préférence purement locale à cet onglet du navigateur.</dd>
+<dt>Et ensuite</dt><dd>Tous les calculs (Rentabilität, Kosten-Inventar, Defizit-Analyse) se recalculent sur la même ancre de période — un seul état partagé entre les quatre écrans du module.</dd>
+<dt>Bords</dt><dd>En navigation privée ou quota dépassé, l'écriture échoue silencieusement — le choix vit alors le temps de l'écran, sans planter (logic.js:74-78).</dd>
+<dt>Sources</dt><dd><span class="k">src/modules/statistik/components/StatistikBereich.jsx:199-217,1619-1621</span> ; <span class="k">src/modules/statistik/logic.js:44-89</span></dd>
+</dl>
+</article>
+
+<article class="fn" id="statistiker-rentab-export">
+<h4>Rentabilität › Exports (PDF/Excel Premium, CSV, DATEV)</h4>
+<dl>
+<dt>Quand</dt><dd>Rapport pour la GF (PDF navy/or), fichier pour retravailler les chiffres (Excel), ou transmission au Steuerberater (DATEV).</dd>
+<dt>Avant</dt><dd>Aucune garde de rôle sur le bouton lui-même — tout profil qui atteint l'onglet Rentabilität peut exporter ce qu'il voit à l'écran.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Boutons « PDF » / « Excel » / « CSV » / « DATEV Buchungen » / « DATEV Lohn » (StatistikBereich.jsx:927-931).</li>
+<li>PDF/Excel : <span class="k">neuesDokument</span> + <span class="k">erzeugePremiumPdf</span>/<span class="k">erzeugePremiumExcel</span> (gabarit unique de la maison, PLAN-V2 §11) — même KPI, même tableau que l'écran, ligne « Erstellt von » avec le nom du profil et l'horodatage.</li>
+<li>CSV : <span class="k">rentabilitaetCsv(res)</span> — virgule décimale allemande, BOM UTF-8, échappement anti-formule (n°88, logic.js:1095-1125) — même chemin que le DATEV.</li>
+<li>DATEV Buchungen/Lohn : agrège <span class="k">buildGeld</span> sur la période AFFICHÉE (pas all-time), exclut les Schichten storniert/Ausfall unbezahlt, dédoublonne contre le registre entier des factures (n°280).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien dans l'app — ce sont des téléchargements locaux du navigateur, aucune trace de Verlauf n'est posée pour un export (lecture, pas écriture).</dd>
+<dt>Et ensuite</dt><dd>Le fichier DATEV part physiquement (hors app) au cabinet comptable ; rien ici ne l'y envoie automatiquement.</dd>
+<dt>Bords</dt><dd>Échec d'export → toast « Export fehlgeschlagen », rien n'est écrit ; aucune donnée par période sans activité → « Keine Lohn-Daten im Zeitraum » / « Keine Buchungen im Zeitraum ».</dd>
+<dt>Sources</dt><dd><span class="k">src/modules/statistik/components/StatistikBereich.jsx:762-902</span> ; <span class="k">src/modules/statistik/logic.js:1095-1125</span></dd>
+</dl>
+</article>
+
+<article class="fn" id="statistiker-rentab-analysieren">
+<h4>Rentabilität › « Analysieren » / « Details » (ouvrir la Defizit-Analyse d'un chantier)</h4>
+<dl>
+<dt>Quand</dt><dd>Une ligne de la table Rentabilität attire l'œil (déficit, marge faible) — le Statistiker veut le détail chiffré.</dd>
+<dt>Avant</dt><dd>Aucune garde — lecture.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Bouton en bout de ligne — libellé « Analysieren » si <span class="k">r.defizit</span>, sinon « Details » (StatistikBereich.jsx:1022-1024).</li>
+<li><span class="k">analyse(r)</span> écrit le nom de la Baustelle dans <span class="k">sessionStorage["statistik:defizit:baustelle"]</span> puis <span class="k">goto("defizit")</span> (StatistikBereich.jsx:904-907).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien.</dd>
+<dt>Et ensuite</dt><dd>L'écran Defizit-Analyse s'ouvre directement sur ce chantier (<span class="k">DefizitTab</span> relit la même clé de session, StatistikBereich.jsx:1440-1446) — évite de re-sélectionner dans un long menu déroulant.</dd>
+<dt>Bords</dt><dd>Si le chantier n'existe plus dans la période choisie de Defizit-Analyse (changement de Zeitraum entre-temps), l'écran retombe sur le premier déficit ou la première ligne.</dd>
+<dt>Sources</dt><dd><span class="k">src/modules/statistik/components/StatistikBereich.jsx:84,904-907,1440-1446</span></dd>
+</dl>
+</article>
+
+<article class="fn" id="statistiker-alarme">
+<h4>Wirtschafts-Cockpit › lire et ouvrir une alarme</h4>
+<dl>
+<dt>Quand</dt><dd>À chaque ouverture de « Rentabilität je Baustelle », avant même la table — les alarmes de la période affichée s'affichent en premier.</dd>
+<dt>Avant</dt><dd>Lecture pure ; les alarmes sont recalculées côté client à chaque rendu (<span class="k">wirtschaftsAlarme</span>, wirtschaft.js:409-435) puis envoyées en cloche.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran Rentabilität → section « WIRTSCHAFTS-ALARME » en tête (WirtschaftCockpit.jsx:319-348) : rouge (« wichtig ») pour marge en chute, chantier rouge sans Entscheidung, coûts non zugeordnet ; ambre (« info ») pour Erlöse ouverts, données incomplètes.</li>
+<li>Clic sur une alarme qui nomme un chantier connu → <span class="k">alarmOeffnen(name)</span> ouvre la ligne du Pilotage correspondante, la fait défiler au centre et lui donne un halo d'une seconde (<span class="k">.tr-fokus</span>, WirtschaftCockpit.jsx:298-314).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Chaque alarme part AUSSI en cloche, à id déterministe (elle se remplace au lieu de s'empiler) — <span class="k">an:"dispo:statistiker"</span> ET <span class="k">an:"dispo:chefin"</span> (<span class="k">STATISTIK_ALARM_EMPFAENGER</span>, entscheidungen.js:25) : « Le Statistiker instruit, la GF tranche — les deux comptent » (WirtschaftCockpit.jsx:230-244). Titre « Wirtschaftlichkeit: <chantier> », <span class="k">ziel:{view:"rentab"}</span>.</dd>
+<dt>Et ensuite</dt><dd>Ouvre naturellement sur la fonction suivante (Entscheidung vorschlagen) si l'alarme dit « ohne offene Entscheidung ».</dd>
+<dt>Bords</dt><dd>Un chantier écarté à dessein (« nicht umlegen », Gemeinkosten) ne déclenche PLUS d'alarme depuis le n°81 — c'est une décision lue comme un fait, pas un appel à l'action.</dd>
+<dt>Sources</dt><dd><span class="k">src/modules/statistik/components/WirtschaftCockpit.jsx:194-348</span> ; <span class="k">src/modules/statistik/wirtschaft.js:404-435</span> ; <span class="k">src/modules/statistik/entscheidungen.js:21-25</span></dd>
+</dl>
+</article>
+
+<article class="fn" id="statistiker-pilotage">
+<h4>Wirtschafts-Cockpit › ouvrir une ligne du Baustellen-Pilotage</h4>
+<dl>
+<dt>Quand</dt><dd>Consultation régulière (chaque matin), ou déclenchée depuis une alarme.</dd>
+<dt>Avant</dt><dd>Lecture pure.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Table triée rouge → orange → « unvollständig » → vert (WirtschaftCockpit.jsx:350-399) : Erlöse, Kosten, Ergebnis, Marge, Prognose, Status, Potenzial, Entscheidung.</li>
+<li>Clic sur une ligne → <span class="k">setOffenRow</span> déplie <span class="k">BaustellenDetail</span> : Kostenstruktur & Erlöse (indicateurs par Schicht/Einsatztag/Mitarbeiterstunde), Ursachen (écart aux médianes comparables, §I), Entscheidungscenter, Simulation.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien — lecture locale.</dd>
+<dt>Et ensuite</dt><dd>Le statut « rot » (marge sous le seuil Orange OU Prognose qui dégrade — la Prognose ne peut JAMAIS embellir, wirtschaft.js:148-153) est ce qui déclenche l'obligation implicite de proposer une Entscheidung (Regel 13).</dd>
+<dt>Bords</dt><dd>Un statut « unvollständig » (marge non calculable) n'est PAS un déficit — distinction stricte depuis le n°116/120 (logic.js:946-964).</dd>
+<dt>Sources</dt><dd><span class="k">src/modules/statistik/components/WirtschaftCockpit.jsx:350-408</span> ; <span class="k">src/modules/statistik/wirtschaft.js:130-157,336-387</span></dd>
+</dl>
+</article>
+
+<article class="fn" id="statistiker-entscheidung-vorschlagen">
+<h4>Wirtschafts-Cockpit › Entscheidung vorschlagen</h4>
+<dl>
+<dt>Quand</dt><dd>Un chantier déficitaire ou une dérive de coûts identifiée exige une action — le Statistiker documente le problème et propose une mesure chiffrée au responsable du domaine concerné.</dd>
+<dt>Avant</dt><dd>Le bouton « + Entscheidung vorschlagen » est TOUJOURS visible dans <span class="k">BaustellenDetail</span> (hors du bloc <span class="k">{darfEntscheiden &&…}</span>, WirtschaftCockpit.jsx:691-694) : proposer ne demande PAS le domaine <span class="k">entscheidung</span> — seul le faire avancer le demande (voir « Ce que ce profil ne peut pas faire »). Champs obligatoires : problème, mesure, responsable, Baustelle (<span class="k">entscheidungFehler</span>, wirtschaft.js:308-314).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Formulaire : Problem, Entscheidung/Maßnahme, Verantwortlich, Bereich (lohn/kraftstoff/fuhrpark/unterkunft/material/erloes/sonstiges), potentiel d'économie €/mois, potentiel de recette, coût actuel du problème, Vertrauen (hoch/mittel/niedrig), Frist.</li>
+<li>Porte <span class="k">entscheidungRepository.vorschlagen(daten, akteur)</span> (entscheidungen.js:58-89) : écrit <span class="k">state:statistik_entscheidungen</span>, statut initial « Vorgeschlagen », premier pas de <span class="k">verlauf</span>.</li>
+<li>Trace <span class="k">aktion:"entscheidung_vorgeschlagen"</span>, AKTION_LABEL « Entscheidung vorgeschlagen » (aktionen.js:157).</li>
+<li>Cloche ciblée par domaine (<span class="k">BEREICH_DROLE</span>, entscheidungen.js:78-79) : <span class="k">kraftstoff→kraftstoff</span>, <span class="k">fuhrpark→fuhrpark</span>, <span class="k">unterkunft→verwaltung</span>, <span class="k">lohn→chefin</span> ; tout autre Bereich (material, erloes, sonstiges) retombe sur <span class="k">einsatzleiter</span>. Titre « Entscheidung nötig: <Baustelle> », <span class="k">ziel:{view:"rentab"}</span>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le profil du domaine visé reçoit la cloche et voit apparaître la carte « Vorgeschlagen » dans l'Entscheidungscenter de CE chantier — lui seul (ou GF/Teamleiter, domaine <span class="k">entscheidung</span>) peut la faire avancer.</dd>
+<dt>Et ensuite</dt><dd>Le cycle §K continue par les mains d'un autre profil : « In Prüfung » → « Entschieden » → « In Umsetzung » → « Umgesetzt » → mesure de la Wirkung — le Statistiker peut relire chaque pas mais pas le déclencher.</dd>
+<dt>Bords</dt><dd>Tant que le statut reste « Vorgeschlagen », le Statistiker peut encore corriger le texte (fonction suivante) — dès « In Prüfung », le texte se fige définitivement (« … über den entschieden wurde »).</dd>
+<dt>Sources</dt><dd><span class="k">src/modules/statistik/components/WirtschaftCockpit.jsx:686-816</span> ; <span class="k">src/modules/statistik/entscheidungen.js:45-89</span> ; <span class="k">src/lib/roles.js:848</span></dd>
+</dl>
+</article>
+
+<article class="fn" id="statistiker-entscheidung-korrigieren">
+<h4>Wirtschafts-Cockpit › Vorschlag korrigieren (avant qu'un humain n'ait tranché)</h4>
+<dl>
+<dt>Quand</dt><dd>Une faute de frappe dans une proposition qu'il vient de faire (« Untekunft wechseln » au lieu de « Unterkunft wechseln »).</dd>
+<dt>Avant</dt><dd>Le bouton « ✏ Vorschlag korrigieren » n'apparaît QUE si <span class="k">e.status === "Vorgeschlagen"</span> (WirtschaftCockpit.jsx:746-750) — dès qu'un humain a regardé la proposition, elle se fige (repository.js — voir <span class="k">entscheidungen.js:113-140</span>).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Bouton → formulaire Problem/Maßnahme/Verantwortlich/Frist pré-rempli.</li>
+<li>Question <span class="k">frage()</span> « Grund der Korrektur? (Pflicht) ».</li>
+<li>Porte <span class="k">entscheidungRepository.korrigieren({id, felder, grund, akteur})</span> (entscheidungen.js:132-173) : rejoue la MÊME validation que la proposition (règle 14, responsable requis), ajoute un pas « Vorgeschlagen » au <span class="k">verlauf</span> avec la note « Korrektur: … ».</li>
+<li>Trace <span class="k">aktion:"entscheidung_korrigiert"</span>, AKTION_LABEL « Entscheidung korrigiert » (aktionen.js:572).</li>
+<li>Cloche <span class="k">an:"dispo:statistiker"</span> (auto-notification : « le responsable a reçu la proposition telle qu'elle était, il apprend qu'elle a changé »).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le responsable voit le texte corrigé s'il n'a pas encore réagi ; s'il a déjà mis « In Prüfung », le bouton a disparu et la correction est impossible — il faut refuser puis reproposer.</dd>
+<dt>Et ensuite</dt><dd>Rien d'autre ne bouge — ni le statut, ni le <span class="k">verlauf</span> antérieur, ni l'id.</dd>
+<dt>Bords</dt><dd>Ni la Baustelle, ni le statut ne sont corrigeables ici (« changer de chantier n'est pas une correction : c'est une autre décision »).</dd>
+<dt>Sources</dt><dd><span class="k">src/modules/statistik/components/WirtschaftCockpit.jsx:562-586,746-770</span> ; <span class="k">src/modules/statistik/entscheidungen.js:113-173</span></dd>
+</dl>
+</article>
+
+<article class="fn" id="statistiker-wirtschaftsregeln-aendern">
+<h4>Wirtschafts-Cockpit › Wirtschafts-Regeln ändern (seuils Grün/Orange, Verwaltungsmethode)</h4>
+<dl>
+<dt>Quand</dt><dd>Le seuil de marge à partir duquel un chantier passe « rouge » ne correspond plus à la politique du moment, ou une méthode de pauschalisation des frais de Verwaltung doit s'activer.</dd>
+<dt>Avant</dt><dd>Domaine <span class="k">kosten</span> (<span class="k">darfRegeln = darfSchreiben("kosten", drole)</span>, WirtschaftCockpit.jsx:260) — même domaine que la Kosten-Zuordnung, pas un domaine séparé.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Section « WIRTSCHAFTS-REGELN » → « ✏ Regeln ändern » → formulaire : Grün ab Marge (%), Orange ab Marge (%), Qualitäts-Schwelle (%), Verwaltungs-Methode (keine/% vom Erlös/je Schicht/je Monat), Verwaltungs-Wert.</li>
+<li>Porte <span class="k">wirtschaftRegelnRepository.setzen(patch, akteur)</span> (entscheidungen.js:219-240) : valide chaque seuil (positif, cohérence Orange &lt; Grün — « patcher un seul seuil ne doit pas pouvoir inverser l'échelle en douce »).</li>
+<li>Trace <span class="k">aktion:"wirtschaftregeln_geaendert"</span>, AKTION_LABEL « Wirtschaftsregeln geändert » (aktionen.js:356) — vorher/nachher en JSON complet des quatre+deux réglages.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Aucune cloche à ce geste-ci (contrairement au reset ci-dessous) ; l'effet est immédiat et global : TOUTES les Baustellen peuvent changer de couleur au prochain rendu, pour tous les profils qui lisent ce statut (GF, Statistiker).</dd>
+<dt>Et ensuite</dt><dd>Réveille <span class="k">baustellenStatus</span> (wirtschaft.js:140-157) partout — Rentabilität, Pilotage, alarmes.</dd>
+<dt>Bords</dt><dd>Un seuil Grün poussé trop haut « repeindrait TOUTES les Baustellen en rouge » — c'est exactement ce que la fonction suivante permet de défaire.</dd>
+<dt>Sources</dt><dd><span class="k">src/modules/statistik/components/WirtschaftCockpit.jsx:246-260,410-455</span> ; <span class="k">src/modules/statistik/entscheidungen.js:216-240</span></dd>
+</dl>
+</article>
+
+<article class="fn" id="statistiker-wirtschaftsregeln-reset">
+<h4>Wirtschafts-Cockpit › Wirtschafts-Regeln auf Standard zurücksetzen</h4>
+<dl>
+<dt>Quand</dt><dd>Un réglage de seuil posé « un soir de tension » doit revenir à l'état de la maison — sans que le Statistiker doive se souvenir des quatre chiffres d'origine.</dd>
+<dt>Avant</dt><dd>Même domaine <span class="k">kosten</span>. Motif OBLIGATOIRE (WirtschaftCockpit.jsx:262-275) — la boîte affiche AVANT les valeurs actuelles (Grün/Orange/Qualité) pour que le geste ne soit jamais aveugle.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>« ↺ Auf Standard zurücksetzen » → question <span class="k">frage()</span>, <span class="k">gefahr:true</span>, motif requis.</li>
+<li>Porte <span class="k">wirtschaftRegelnRepository.zuruecksetzen({akteur, grund})</span> (entscheidungen.js:256-276) : refuse si les réglages sont DÉJÀ au standard (« Die Regeln stehen bereits auf dem Haus-Standard ») ; sinon efface la clé <span class="k">state:statistik_wirtschaftregeln</span> plutôt que d'y recopier le standard — le jour où la maison change son standard, ce réglage suit tout seul.</li>
+<li>Trace <span class="k">aktion:"wirtschaftregeln_zurueckgesetzt"</span> (aktionen.js:589).</li>
+<li>Cloche à <span class="k">STATISTIK_ALARM_EMPFAENGER</span> (statistiker ET chefin) : « Wirtschafts-Regeln auf Standard zurückgesetzt » avec les nouveaux seuils Grün/Orange.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>La GF reçoit la même cloche — les deux profils qui lisent ces couleurs apprennent le changement en même temps.</dd>
+<dt>Et ensuite</dt><dd>Comme la fonction précédente, réveille tous les statuts de couleur.</dd>
+<dt>Bords</dt><dd>Refuse un second clic sans effet (« déjà au standard »).</dd>
+<dt>Sources</dt><dd><span class="k">src/modules/statistik/components/WirtschaftCockpit.jsx:253-282,424-425</span> ; <span class="k">src/modules/statistik/entscheidungen.js:242-276</span></dd>
+</dl>
+</article>
+
+<article class="fn" id="statistiker-simulation">
+<h4>Wirtschafts-Cockpit › Simulation (§L, « ändert nie die echten Daten »)</h4>
+<dl>
+<dt>Quand</dt><dd>Avant de proposer une Entscheidung, le Statistiker veut chiffrer l'effet d'une mesure hypothétique (« un fahrzeug de moins ») sur le résultat d'un chantier.</dd>
+<dt>Avant</dt><dd>Aucune garde — c'est un calcul pur, rien n'est jamais persisté.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Dans <span class="k">BaustellenDetail</span>, section « SIMULATION » → champs Maßnahme, Betrag (€), type (Ersparnis/Mehrerlös), Bereich → « + hinzufügen ».</li>
+<li>Fonction pure <span class="k">simulation({erloes, kosten, massnahmen, datenQualitaet, regeln})</span> (wirtschaft.js:269-288) : applique chaque mesure en cascade, recalcule Ergebnis/Marge/Status après chaque étape.</li>
+<li>L'écran affiche « vorher → nachher » avec le nouveau statut couleur, chaque « pas » listé, et les modules concernés.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien — état 100 % local au composant, jamais écrit en base ni tracé au Verlauf.</dd>
+<dt>Et ensuite</dt><dd>Sert de base chiffrée pour remplir le formulaire « Entscheidung vorschlagen » (potentiel d'économie/recette).</dd>
+<dt>Bords</dt><dd>« zurücksetzen » vide la liste des mesures sans confirmation (rien de réel n'était en jeu).</dd>
+<dt>Sources</dt><dd><span class="k">src/modules/statistik/components/WirtschaftCockpit.jsx:818-874</span> ; <span class="k">src/modules/statistik/wirtschaft.js:263-288</span></dd>
+</dl>
+</article>
+
+<article class="fn" id="statistiker-eigene-kosten-erfassen">
+<h4>Kostenmodell › Eigene Kosten erfassen</h4>
+<dl>
+<dt>Quand</dt><dd>Un coût que l'app ne fait remonter d'aucune Abteilung (facture de sous-traitant, taxi, hôtel, prestation technique) doit entrer dans la rentabilité.</dd>
+<dt>Avant</dt><dd>Domaine <span class="k">kosten</span> (KostenTab.jsx:1085, « Nur Geschäftsführung, Administrator und Statistiker erfassen Kosten » sinon).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran Kostenmodell (<span class="k">statkosten</span>) → formulaire « EIGENE KOSTEN ERFASSEN » : Kategorie (steuern/psa_kleidung/verpflegung/ausbildung/leasing/material/fremdleistung/verwaltung/frei), Bezeichnung, Kostenart (montant fixe OU Satz €/Einsatztag ou €/Einsatz), Datum, Baustelle (ou « Pauschal / global »), Verteilung (les sept modes du moteur, <span class="k">KOSTEN_WIRKUNG</span>), Rhythmus (einmalig/monatlich/quartalsweise/jährlich).</li>
+<li>Validation client <span class="k">eigeneKostenFehler(k, modell)</span> (logic.js:1280-1300) juge sur la règle EFFECTIVE (position &gt; modèle de la catégorie &gt; standard) — un montant infini ou négatif est refusé, une répartition « aufteilen » dont les pourcentages ne font pas 100 % aussi.</li>
+<li>Porte <span class="k">statistikRepository.eigeneKostenSpeichern(k)</span> (repository.js:444-524) — mêmes gardes rôle + mois clos, réécrit la validation côté serveur (la porte ne fait jamais confiance à l'écran).</li>
+<li>Trace <span class="k">aktion:"eigene_kosten_erfasst"</span>, AKTION_LABEL « Eigene Kosten erfasst » (aktionen.js:148).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien de direct ; le coût entre dans <span class="k">alleKosten</span> et suit la même Kosten-Zuordnung que tout coût remonté (Vorschlag automatique selon sa catégorie).</dd>
+<dt>Et ensuite</dt><dd>Réveille le Kosten-Inventar (une catégorie de plus ou un montant de plus) et la Rentabilität dès que la Zuordnung est décidée.</dd>
+<dt>Bords</dt><dd>Une position « rhythmus » différent de « einmalig » se DÉPLIE en occurrences datées (<span class="k">expandRecurring</span>, logic.js:1222-1242) — un loyer trimestriel saisi une fois compte deux fois dans l'année, sans re-saisie.</dd>
+<dt>Sources</dt><dd><span class="k">src/modules/statistik/components/StatistikBereich.jsx:1078-1300</span> ; <span class="k">src/modules/statistik/repository.js:443-524</span> ; <span class="k">src/modules/statistik/logic.js:1213-1300</span></dd>
+</dl>
+</article>
+
+<article class="fn" id="statistiker-eigene-kosten-korrigieren">
+<h4>Kostenmodell › Eigene Kosten korrigieren</h4>
+<dl>
+<dt>Quand</dt><dd>Une faute de frappe sur un montant déjà enregistré et déjà présent dans une rentabilité (« 1 150,00 € » saisi pour « 1 150,50 € »).</dd>
+<dt>Avant</dt><dd>Domaine <span class="k">kosten</span>. Motif OBLIGATOIRE dès que la position a un <span class="k">id</span> ET un <span class="k">drole</span> (repository.js:457-458).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Bouton « ✏ Bearbeiten » sur une carte « EIGENE KOSTEN » → <span class="k">bearbeiten(k)</span> ouvre le formulaire du haut, pré-rempli (StatistikBereich.jsx:1117-1127).</li>
+<li>« ✏ Korrektur speichern » → question <span class="k">frage()</span> « Grund der Korrektur? (Pflicht) — Der Betrag ist bereits in der Rentabilität » (StatistikBereich.jsx:1096-1105).</li>
+<li>Même porte <span class="k">eigeneKostenSpeichern</span>, cette fois avec <span class="k">id</span> existant → merge des champs, <span class="k">createdAt</span> conservé (contrairement à un supprimer+re-saisir).</li>
+<li>Trace <span class="k">aktion:"eigene_kosten_geaendert"</span>, AKTION_LABEL « Eigene Kosten geändert » (aktionen.js:149) — vorher/nachher au format <span class="k">montant · règle</span>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien de direct — le montant corrigé se répercute dans la Rentabilité au prochain calcul.</dd>
+<dt>Et ensuite</dt><dd>Aucune nouvelle décision de Zuordnung n'est requise si le montant seul change (la Zuordnung existante reste attachée au même id).</dd>
+<dt>Bords</dt><dd>Le mois de la position TELLE QU'ELLE ÉTAIT est vérifié en plus du mois affiché — déplacer une dépense hors d'un mois clos par la correction serait le même trou par l'autre bout (repository.js:459-462).</dd>
+<dt>Sources</dt><dd><span class="k">src/modules/statistik/components/StatistikBereich.jsx:1091-1127</span> ; <span class="k">src/modules/statistik/repository.js:444-524</span></dd>
+</dl>
+</article>
+
+<article class="fn" id="statistiker-eigene-kosten-loeschen">
+<h4>Kostenmodell › Eigene Kosten löschen (→ Papierkorb)</h4>
+<dl>
+<dt>Quand</dt><dd>Une position saisie par erreur, ou un doublon détecté (voir les alarmes « doppelt? »).</dd>
+<dt>Avant</dt><dd>Domaine <span class="k">kosten</span>. Motif OBLIGATOIRE (StatistikBereich.jsx:1128-1139).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Bouton « Löschen » sur une carte → question <span class="k">frage()</span>, <span class="k">gefahr:true</span>, nomme le libellé/montant/date exacts, précise « bleibt im Papierkorb und kann mit Grund zurückgeholt werden ».</li>
+<li>Porte <span class="k">statistikRepository.eigeneKostenLoeschen(id, akteur, {drole, grund})</span> (repository.js:526-560) : retire la position ET sa décision de Zuordnung liée (pas d'orphelin), les met TOUTES DEUX de côté ENTIÈRES dans <span class="k">papierkorb</span> — la trace de suppression garde tout ce qu'il faut pour re-saisir (contrairement à avant le 04.09, où seuls kategorie+betrag survivaient).</li>
+<li>Trace <span class="k">aktion:"eigene_kosten_geloescht"</span>, AKTION_LABEL « Eigene Kosten gelöscht » (aktionen.js:150).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien — la position disparaît des totaux de tous les écrans qui lisent <span class="k">alleKosten</span>.</dd>
+<dt>Et ensuite</dt><dd>La position reste visible dans la section « PAPIERKORB » du même écran, prête pour la fonction suivante.</dd>
+<dt>Bords</dt><dd>Rien n'est réellement perdu tant qu'on ne vide pas explicitement une corbeille (aucune fonction de purge automatique n'existe à ce jour).</dd>
+<dt>Sources</dt><dd><span class="k">src/modules/statistik/components/StatistikBereich.jsx:1128-1144,1364-1400</span> ; <span class="k">src/modules/statistik/repository.js:526-560</span></dd>
+</dl>
+</article>
+
+<article class="fn" id="statistiker-eigene-kosten-wiederherstellen">
+<h4>Kostenmodell › Eigene Kosten wiederherstellen</h4>
+<dl>
+<dt>Quand</dt><dd>Une suppression s'avère une erreur, ou un doublon supposé se révèle être deux vraies factures distinctes.</dd>
+<dt>Avant</dt><dd>Domaine <span class="k">kosten</span>. Motif OBLIGATOIRE (« Wiederherstellen braucht einen Grund », repository.js:568).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Section « PAPIERKORB » → « ↩ Wiederherstellen » sur une position.</li>
+<li>Question <span class="k">frage()</span> — « Der Betrag zählt wieder in der Rentabilität mit. ».</li>
+<li>Porte <span class="k">statistikRepository.eigeneKostenWiederherstellen({id, akteur, drole, grund})</span> (repository.js:566-604) : remet la ligne ET sa Zuordnung d'origine EXACTEMENT comme avant la suppression, vérifie le mois clos de sa date d'origine, refuse si une position du même id existe déjà.</li>
+<li>Trace <span class="k">aktion:"eigene_kosten_wiederhergestellt"</span>, AKTION_LABEL « Eigene Kosten wiederhergestellt » (aktionen.js:401).</li>
+<li>Cloche <span class="k">an:"dispo:statistiker", typ:"statistik_kosten_zurueck"</span>, <span class="k">ziel:{view:"statkosten"}</span>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le Statistiker lui-même est notifié (accusé de son propre geste, pour le retrouver dans la file des cloches).</dd>
+<dt>Et ensuite</dt><dd>La position réapparaît immédiatement dans la Rentabilité, avec la Zuordnung qu'elle portait avant sa suppression.</dd>
+<dt>Bords</dt><dd>Impossible de restaurer deux fois la même ligne — la porte vérifie l'absence préalable dans <span class="k">eigeneKosten</span>.</dd>
+<dt>Sources</dt><dd><span class="k">src/modules/statistik/components/StatistikBereich.jsx:1145-1157,1371-1400</span> ; <span class="k">src/modules/statistik/repository.js:562-604</span></dd>
+</dl>
+</article>
+
+<article class="fn" id="statistiker-remontees">
+<h4>Kostenmodell › Remontées aus den Abteilungen (lecture)</h4>
+<dl>
+<dt>Quand</dt><dd>Le Statistiker veut voir tout ce que les autres Abteilungen ont saisi comme coûts, sans devoir aller ouvrir chaque module.</dd>
+<dt>Avant</dt><dd>Lecture pure — aucun droit d'écriture ici, le renvoi explicite est « Zuordnung im Reiter Kosten-Zuordnung ».</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Section « REMONTÉES AUS DEN ABTEILUNGEN » liste <span class="k">st.verwaltungKosten</span> (Steuern, PSA, Verpflegung, Ausbildung, Leasing…) + <span class="k">st.fuhrparkKosten</span> (Kfz-Kosten, Versicherungen) — n°413 a corrigé l'oubli des coûts Fuhrpark dans cette liste.</li>
+<li>Le hook <span class="k">useStatistik()</span> assemble en parallèle SIX sources : Verwaltung, Fuhrpark, Material, Kraftstoff (<span class="k">FUELREQ_KEY</span>), Unterkunft, plus les Kosten propres — « le Statistiker doit avoir en sa possession TOUT LES KOSTEN » (Wortlaut §20, hooks.js:107-152).</li>
+<li>Chaque source de coût affiche sa provenance réelle (<span class="k">kostenQuelleLabel</span>, logic.js:1311-1322) — « Fuhrpark », « Kraftstoff », « Material », « Unterkunft », « Statistiker (selbst) » ou « Verwaltung » par défaut, jamais un booléen à deux issues (correctif n°414).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien — aucune écriture n'émane de cette section.</dd>
+<dt>Et ensuite</dt><dd>Chaque position remontée alimente l'onglet Kosten-Zuordnung sous forme de Vorschlag ouvert.</dd>
+<dt>Bords</dt><dd>Les positions DÉRIVÉES (matériel consommé/cassé/perdu, carburant réellement libéré, formations, pannes de véhicules) sont RECALCULÉES à chaque lecture, jamais recopiées — un id stable préfixé par module (<span class="k">material:aus:&lt;id&gt;</span>, <span class="k">kraftstoff:anfrage:&lt;id&gt;</span>…) évite tout doublon (sammler.js:1-32).</dd>
+<dt>Sources</dt><dd><span class="k">src/modules/statistik/components/StatistikBereich.jsx:1402-1429</span> ; <span class="k">src/modules/statistik/hooks.js:27-152</span> ; <span class="k">src/modules/statistik/sammler.js</span> ; <span class="k">src/modules/statistik/logic.js:1311-1322</span></dd>
+</dl>
+</article>
+
+<article class="fn" id="statistiker-defizit">
+<h4>Defizit-Analyse › choisir une Baustelle et lire les Maßnahmen chiffrées</h4>
+<dl>
+<dt>Quand</dt><dd>« Si le chantier est déficitaire, le Statistiker doit pouvoir l'analyser … un ensemble de mesures et de chiffres qui lui permette de treffen cet Entscheidung » (Wortlaut §20, logic.js:5-16).</dd>
+<dt>Avant</dt><dd>Lecture pure — pas de droit particulier au-delà de la vue.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>« DEFIZIT — GESAMTÜBERSICHT » : Netto-Ergebnis, Gesamt-Fehlbetrag, nombre « défizitär »/« profitabel », marge moyenne ; liste des chantiers déficitaires (pire d'abord) — chacun cliquable, montre déjà le plus gros poste de coût et la première mesure.</li>
+<li>Sélection d'une Baustelle (clic sur la carte, ou sélecteur ▼/◻/▲) → <span class="k">defizitAnalyse(row, zeilen)</span> (logic.js:1127-1197) : verdict à trois branches (défizitär / unvollständig « pas d'Erlös » / profitabel — jamais une coche verte sur une perte, correctif n°87).</li>
+<li>Tableau « Kostenposten vs médiane comparable » : chaque poste (Lohn/Kraftstoff/Material/Sonstige/Pauschal-Umlage) comparé à la médiane des chantiers du même Kunde (ou de tous, à défaut), avec l'écart en € et en %.</li>
+<li>« MASSNAHMEN & HEBEL » — quatre types de leviers chiffrés, triés par montant décroissant : Erlös manquant, poste au-dessus de la médiane, Pauschal-Umlage significative (&gt;15 % des coûts), marge sous 10 % même sans déficit.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien — pur affichage, aucune écriture. Les alarmes qui pointent vers cette Baustelle (via le Wirtschafts-Cockpit) partent déjà en cloche indépendamment de cette lecture.</dd>
+<dt>Et ensuite</dt><dd>Sert de base à la fonction « Entscheidung vorschlagen » (Wirtschafts-Cockpit) — les mêmes chiffres (postes, médianes) alimentent la section « URSACHEN » de la fiche chantier.</dd>
+<dt>Bords</dt><dd>Un chantier sans AUCUNE recette enregistrée n'est jamais compté comme déficitaire — il est « unvollständig » (correctif n°46/S-116) : chercher une facture n'est pas analyser un déficit, deux gestes distincts.</dd>
+<dt>Sources</dt><dd><span class="k">src/modules/statistik/components/StatistikBereich.jsx:1437-1605</span> ; <span class="k">src/modules/statistik/logic.js:1040-1197</span></dd>
+</dl>
+</article>
+
+<article class="fn" id="statistiker-finanzen-rechnung">
+<h4>Kosten & Erlöse (Finanzen) › Rechnungs-Nr. am Kasten setzen / manuelle Rechnung erfassen</h4>
+<dl>
+<dt>Quand</dt><dd>Une facture de sortie doit être rattachée au bon « Kasten » (bloc chantier/jour du plan) pour que son montant entre dans l'Erlös — soit automatiquement (numéro repris du registre lu par Excel), soit manuellement (numéro + montant saisis à la main).</dd>
+<dt>Avant</dt><dd>Aucune garde de <span class="k">darfSchreiben</span> propre à ce module — le seul filtre est l'accès à la vue <span class="k">finanzen</span> (que Statistiker a). Une facture stornierte se refuse (« Rechnung … ist storniert — kann nicht zugeordnet werden »).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Onglet « Baustellen » de Finanzen (App.jsx:9940, <span class="k">TABS</span> ligne 10189) → ligne d'un Kasten (semaine × chantier) → champ « Rechnungs-Nr. (Kasten) » ou formulaire manuel (Nr. + Betrag + période).</li>
+<li><span class="k">setKasten(r, nr)</span> écrit <span class="k">blocks[bi].rechnr</span> puis <span class="k">reSync</span> recalcule le drapeau « RE » (Rechnung erhalten) des jours couverts (App.jsx:10255-10284).</li>
+<li><span class="k">auditZuordnung</span>/<span class="k">auditManuell</span> posent la trace même quand l'écriture technique n'a « rien trouvé à marquer » (correctifs n°273/278/82/93 — « l'ACTE se raconte, pas son effet de bord réussi »).</li>
+<li>Trace <span class="k">domaene:"ln", aktion:"rechnung_manuell_erfasst"</span> quand aucun numéro n'est saisi ; sinon la voie standard de rattachement.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Le module Leistungsnachweise (LN) voit la même Schicht basculer « OHNE RE » → « zugeordnet » dans la même seconde (miroir du même champ). Le Baustellen-Postfach affiche la provenance de l'attribution (« Administrator · date » ou le nom du Statistiker).</dd>
+<dt>Et ensuite</dt><dd><span class="k">lib/geld.js#rnOf</span> lit ce même <span class="k">blocks[bi].rechnr</span> pour calculer <span class="k">erloes</span> par Einsatz — c'est la source première de la colonne Erlös de Rentabilität je Baustelle.</dd>
+<dt>Bords</dt><dd>Un numéro tapé qui ne correspond à aucune ligne du registre n'est pas traité comme une facture (« Nr. … nicht im Register »). Retirer un numéro rend le drapeau RE par recalcul, jamais par simple effacement visuel.</dd>
+<dt>Sources</dt><dd><span class="k">src/legacy/App.jsx:9940-10005,10210-10284</span></dd>
+</dl>
+</article>
+
+<article class="fn" id="statistiker-bilanz">
+<h4>Wochenbilanz › lire les neuf blocs (dont le bloc 04, Kraftstoff en euros)</h4>
+<dl>
+<dt>Quand</dt><dd>Vérification rapide, hebdomadaire, du volume d'activité et de carburant sans passer par la Rentabilité complète.</dd>
+<dt>Avant</dt><dd>Lecture pure ; <span class="k">bilanzAbschnitte(drole)</span> filtre les blocs visibles.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran Wochenbilanz (<span class="k">bilanz</span>) → <span class="k">BILANZ_SECS.statistiker = ["01".."09"]</span> (roles.js:594) : les NEUF blocs, comme master/chefin — y compris le bloc 04 « AUTO · KRAFTSTOFF », le seul qui porte des euros de carburant, et que la matrice REFUSE explicitement à l'Einsatzleitung (roles.js:594-609).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien — lecture seule, aucun geste.</dd>
+<dt>Et ensuite</dt><dd>Sert de recoupement rapide avec la colonne Kraftstoff de Rentabilität (même source <span class="k">buildGeld</span>, agrégée différemment).</dd>
+<dt>Bords</dt><dd>Un profil non tranché dans <span class="k">BILANZ_SECS</span> retomberait sur RIEN (jamais sur tout) — mais le Statistiker EST nommément tranché, avec le découpage le plus large.</dd>
+<dt>Sources</dt><dd><span class="k">src/lib/roles.js:556-614</span></dd>
+</dl>
+</article>
+
+<article class="fn" id="statistiker-projekte-lecture">
+<h4>Projekte & Nachträge › lecture seule</h4>
+<dl>
+<dt>Quand</dt><dd>Comprendre le contexte contractuel (Budget/Soll, période du projet) d'un chantier qu'il analyse en Rentabilité — les Nachträge genehmigt/abgerechnet apparaissent d'ailleurs directement sur l'écran Rentabilität, en Erlös supplémentaire (« Nachträge (genehmigt) », StatistikBereich.jsx:707-745).</dd>
+<dt>Avant</dt><dd>La vue <span class="k">projekte</span> est dans son <span class="k">DISPO_ALLOW</span>, mais TOUT le formulaire y est <span class="k">disabled={!darfSchreiben}</span>, où <span class="k">darfSchreiben = rechteDienst.darf("nachtrag", drole)</span> — et le domaine <span class="k">nachtrag</span> ne liste que <span class="k">master, chefin, teamleiter, projektmanager</span> (roles.js:715 ; ProjekteBereich.jsx:140).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran Projekte & Nachträge → liste des projets, budget, Soll/Ist, catalogue de prestations — tous les champs verrouillés pour lui, bouton « anlegen » inerte (<span class="k">onClick={() => darfSchreiben && anlegen(v)}</span>, ProjekteBereich.jsx:518).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien — aucune écriture ne peut partir de lui ici.</dd>
+<dt>Et ensuite</dt><dd>Les Nachträge que le Projektmanager fait approuver alimentent automatiquement la Rentabilité qu'il regarde (pont §108, StatistikBereich.jsx:701-745), sans qu'il ait besoin d'agir ici.</dd>
+<dt>Bords</dt><dd>Aucun message d'erreur explicite au clic — les contrôles sont simplement <span class="k">disabled</span>, donc inertes plutôt que refusés bruyamment.</dd>
+<dt>Sources</dt><dd><span class="k">src/modules/projekte/components/ProjekteBereich.jsx:135-143,410-941</span> ; <span class="k">src/lib/roles.js:715</span> ; <span class="k">src/modules/statistik/components/StatistikBereich.jsx:701-745</span></dd>
+</dl>
+</article>
+
+<article class="fn" id="statistiker-mitteilungen">
+<h4>Mitteilungen › un onglet sans sujet assigné</h4>
+<dl>
+<dt>Quand</dt><dd>Le Statistiker ouvre « Mitteilungen » — l'onglet existe dans son menu depuis l'audit du 08.08 (« le Statistiker était le SEUL profil sans « msgs » »), mais reste structurellement vide.</dd>
+<dt>Avant</dt><dd>Aucune garde particulière — c'est la LISTE DES SUJETS qui est vide, pas un refus.</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Écran Mitteilungen → le fil se filtre par <span class="k">ROLE_TOPICS[drole] || Object.keys(TOPICS)</span> (roles.js:643-645) — et <span class="k">ROLE_TOPICS.statistiker = []</span>, un tableau VIDE, donc TRUTHY : le repli sur « tous les sujets » ne s'applique jamais à lui (contrairement à un profil totalement inconnu de la table).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Aucun message « allgemein », « problem », « lohn », « kraftstoff », « material » ou « ln » ne lui parvient par ce canal — les cloches <span class="k">notificationsRepository.sende</span> ciblées <span class="k">an:"dispo:statistiker"</span> (Kosten-Zuordnung, Entscheidungen, Wirtschafts-Regeln) restent, elles, un canal complètement distinct et actif.</dd>
+<dt>Et ensuite</dt><dd>Rien — c'est un état stable, documenté comme un choix possible dans le code (« Zéro sujet (comme le Statistiker) reste possible — c'est la seule part que le banc laisse à Wilfrid »).</dd>
+<dt>Bords</dt><dd>Aujourd'hui l'app NE FAIT PAS lire au Statistiker le moindre fil de Mitteilungen par sujet — seul le Showroom (messagerie directe) et les cloches ciblées le relient aux autres profils.</dd>
+<dt>Sources</dt><dd><span class="k">src/lib/roles.js:621-645</span></dd>
+</dl>
+</article>
+
+<article class="fn" id="statistiker-socle-lecture">
+<h4>Wochenplan, Baustellen-Postfach, Datencenter › lecture seule (le socle STATS_BASE)</h4>
+<dl>
+<dt>Quand</dt><dd>Vérifier qui travaille où avant de juger un chiffre de rentabilité, ou retrouver un document classé (facture, bon de livraison) qui explique un montant.</dd>
+<dt>Avant</dt><dd>Ces trois vues sont dans <span class="k">STATS_BASE</span> (« tout les profils doivent avoir la vue du plannung general et les statistiques », roles.js:129-135), donc ouvertes à tous. L'ÉCRITURE, elle, reste fermée : domaine <span class="k">plan</span> = <span class="k">DISPO_PLAN_SCHREIBT</span> (master/chefin/teamleiter/einsatzleiter, roles.js:546,703) ; domaine <span class="k">dateien</span> (Postfach & statut Datencenter) ne liste pas le Statistiker parmi ses cinq profils « qui écrivent aujourd'hui de fait » (roles.js:805-812).</dd>
+<dt>Etapes</dt><dd><ol>
+<li>Wochenplan (<span class="k">plan</span>) : la grille s'affiche, tout geste d'édition est neutralisé pour lui (PlanEdit gèle la mutation).</li>
+<li>Baustellen-Postfach (<span class="k">postfach</span>) : dossier chantier en lecture — factures, LN, photos classées par chantier.</li>
+<li>Datencenter (<span class="k">datencenter</span>) : toutes les pièces de l'app classées automatiquement par domaine — il les VOIT, ne peut pas en changer le statut (<span class="k">dateienRepository.statusSetzen</span>) ni en supprimer.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>Rien — aucun geste ne part de ces trois écrans pour lui.</dd>
+<dt>Et ensuite</dt><dd>Sert de contexte de lecture pour toutes ses autres fonctions (savoir qu'un chantier tourne encore avant de juger sa marge, retrouver la pièce derrière une facture).</dd>
+<dt>Bords</dt><dd>La Geschäftsführung peut lui ouvrir l'écriture d'un clic (matrice réglable) — ce n'est pas un mur en dur, c'est l'état standard du jour.</dd>
+<dt>Sources</dt><dd><span class="k">src/lib/roles.js:129-135,546,703,805-812</span></dd>
+</dl>
+</article>
+
+<h3>Ce que ce profil ne peut pas faire, et pourquoi</h3>
+<ul>
+<li><b>Faire avancer une Entscheidung</b> (statut, « Ablehnen », « Wirkung erfassen ») — le domaine <span class="k">entscheidung</span> ne liste que <span class="k">master, chefin, teamleiter</span> (roles.js:848). L'écran le dit en toutes lettres : « Nur Geschäftsführung, Administrator und Teamleiter bewegen eine Entscheidung. » (WirtschaftCockpit.jsx:771-772). Il peut seulement PROPOSER — la commande §14.1 <span class="k">entscheidungUmsetzen</span> refuse tout autre profil (befehle.metier.js:315-338).</li>
+<li><b>Éditer le Wochenplan</b> (l'Einsatztabelle elle-même) — domaine <span class="k">plan</span> = <span class="k">DISPO_PLAN_SCHREIBT</span>, quatre profils seulement, le Statistiker n'y est pas (roles.js:546,703). Son Wochenplan est un pur miroir de lecture.</li>
+<li><b>Créer/modifier un Projekt, soumettre ou décider un Nachtrag</b> — domaine <span class="k">nachtrag</span> (master/chefin/teamleiter/projektmanager, roles.js:715) et <span class="k">nachtrag_entscheiden</span> (master/chefin, roles.js:716). L'écran Projekte est entièrement <span class="k">disabled</span> pour lui (ProjekteBereich.jsx:140).</li>
+<li><b>Voir ou régler un salaire nominatif</b> — aucune vue « loehne »/« lohn »/« lohnauto »/« lohnmonat » dans son <span class="k">DISPO_ALLOW</span> (roles.js:203) ; <span class="k">darfLohnsaetze(drole)</span> ne s'ouvre qu'aux profils qui ont la vue « loehne » (lib/lohnsaetze.js:116-123) ; côté serveur, la permission <span class="k">lohnsatz.select</span> ne rend aucune ligne de <span class="k">state:lohnsaetze</span> à qui n'y a pas droit (lohnsaetze.js:94-108). Il lit UNIQUEMENT le Lohn agrégé par chantier, via <span class="k">buildGeld().lohnBy</span> consolidé dans la colonne « Lohn » de Rentabilität — jamais un nom, jamais un taux individuel.</li>
+<li><b>Écrire ou supprimer au Baustellen-Postfach, changer le statut d'un document au Datencenter</b> — domaine <span class="k">dateien</span>, le Statistiker n'y figure pas (roles.js:805-812) ; il « VOIT le Postfach sans y écrire » comme quatre autres profils satellites.</li>
+<li><b>Lire un fil de Mitteilungen par sujet</b> — <span class="k">ROLE_TOPICS.statistiker = []</span> (roles.js:645) : zéro sujet assigné, contrairement au repli qui donnerait « tous les sujets » à un profil inconnu de la table.</li>
+<li><b>Toucher un coût dans un mois clos</b> — chaque écriture datée de son module pose <span class="k">monatsWache</span> avant d'écrire, qui interroge <span class="k">abschlussRepository.istGeschlossen(monat)</span> ; refus : « Monat … ist abgeschlossen — dieser Betrag ist bezahlt und bleibt stehen. » (repository.js:109-121).</li>
+<li><b>Écrire quoi que ce soit dans son propre module si le droit « kosten » lui est retiré</b> — la matrice réglée (Schreibrechte réglés par la GF/Teamleiter dans les Stammdaten) peut, en session vivante, faire disparaître ses boutons (S59) : <span class="k">rollenWacheGeregelt</span> relit cette surcharge à CHAQUE écriture, pas seulement à l'ouverture de l'écran (repository.js:82-107).</li>
+</ul>
+
+<h3>Interactions avec les autres profils</h3>
+<div class="tbl">
+<table>
+<tr><th>Avec</th><th>Il lui envoie</th><th>Il reçoit de lui</th><th>Par quel canal</th></tr>
+<tr><td>Geschäftsführung (chefin)</td><td>Alertes économiques (rouge/orange), Entscheidungen proposées dont le Bereich retombe sur « lohn », changements de Wirtschafts-Regeln</td><td>Les décisions qu'elle fait avancer (domaine <span class="k">entscheidung</span>), le droit d'écrire « kosten » qu'elle peut retirer/redonner en session vivante</td><td>Notifications <span class="k">an:"dispo:chefin"</span> (typ <span class="k">statistik_*</span>) ; <span class="k">STATISTIK_ALARM_EMPFAENGER</span> ; matrice <span class="k">state:stammdaten.schreibrechte</span></td></tr>
+<tr><td>Teamleiter</td><td>Rien de direct (pas de destinataire nommé dans le module statistik)</td><td>Fait avancer ses Entscheidungen proposées (domaine <span class="k">entscheidung</span> commun avec la GF)</td><td>Entscheidungscenter partagé (mêmes cartes, statut lu par tous)</td></tr>
+<tr><td>Verwaltung</td><td>Rien de direct — les Kosten qu'elle saisit sont lues, jamais renvoyées</td><td>Ses <span class="k">kostenPositionen</span> (Steuern, PSA, Verpflegung, Ausbildung, Leasing…) via <span class="k">ausVerwaltung</span> ; les Entscheidungen dont le Bereich est « unterkunft » lui sont adressées</td><td>Lecture directe de <span class="k">verwaltungRepository.uebersicht()</span> ; cloche <span class="k">an:"dispo:verwaltung"</span> (via <span class="k">BEREICH_DROLE</span>)</td></tr>
+<tr><td>Fuhrpark</td><td>Rien de direct</td><td>Ses Kfz-Kosten et Versicherungen (<span class="k">kostenAusFuhrpark</span>) ; les Entscheidungen bereich « fuhrpark »</td><td>Lecture directe de <span class="k">fuhrparkRepository.uebersicht()</span> ; cloche <span class="k">an:"dispo:fuhrpark"</span></td></tr>
+<tr><td>Kraftstoff</td><td>Rien de direct</td><td>Le carburant RÉEL (demandes acceptées, <span class="k">kostenAusKraftstoff</span>), qui fait taire l'estimation hebdomadaire pour ce chantier ; les Entscheidungen bereich « kraftstoff »</td><td>Lecture de <span class="k">FUELREQ_KEY</span> + <span class="k">TANKBELEG_ZUORDNUNG_KEY</span> ; cloche <span class="k">an:"dispo:kraftstoff"</span></td></tr>
+<tr><td>Material</td><td>Rien de direct — les Entscheidungen bereich « material » retombent sur l'Einsatzleitung, faute de correspondance nommée dans <span class="k">BEREICH_DROLE</span></td><td>Matériel consommé/cassé/perdu, valorisé (<span class="k">kostenAusMaterial</span>)</td><td>Lecture de <span class="k">materialRepository.uebersicht()</span></td></tr>
+<tr><td>Unterkunft</td><td>Rien de direct</td><td>Le loyer dû de chaque logement, mois par mois, éclaté par chantier ou en Leerstand visible (<span class="k">kostenAusUnterkunft</span>)</td><td>Lecture de <span class="k">state:unterkunft</span> + zuordnungen + Verträge</td></tr>
+<tr><td>Projektmanager</td><td>Rien de direct</td><td>Les Nachträge genehmigt/abgerechnet, comme Erlös supplémentaire affiché à part (jamais mélangé aux colonnes de la table)</td><td>Lecture de <span class="k">projekteRepository.liste()/nachtraege()</span></td></tr>
+<tr><td>Lohnbuchhaltung (lohn)</td><td>Rien de direct</td><td>La masse salariale agrégée par chantier via <span class="k">buildGeld().lohnBy</span> — jamais un nom, jamais un taux</td><td>Calcul partagé <span class="k">lib/geld.js#buildGeld</span>, aucun accès à <span class="k">state:lohnsaetze</span></td></tr>
+<tr><td>Master (Administrator)</td><td>Rien de spécifique</td><td>Accès complet à tout ce que le Statistiker voit, plus le droit d'écrire partout</td><td>Matrice de rôles (roles.js) — profil hors-catégorie</td></tr>
+</table>
+</div>
+
+</section>

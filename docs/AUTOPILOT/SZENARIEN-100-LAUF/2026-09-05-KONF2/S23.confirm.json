@@ -1,0 +1,33 @@
+{
+  "nr": "S23",
+  "verdikt": "VERT",
+  "motif": "Les trois lignes repariert[] de 23.fix.json (2026-09-05) sont VRAIES a l'ecran. ① La cloche schulungAngekuendigtNotif existe reellement (titre « Schulung angelegt », corps recopiant theme+dates, anti-doublon confirme malgre creation PUIS bezahlt) — lue sur la session p-rolle-mitarbeiter (P-R01-VOLLZEIT), avec un destinataire NOMME pour la Gruppenschulung (jamais « alle ») afin de ne jamais notifier les 66 Mitarbeiter reels ; l'adressage ma:* proprement dit repose donc sur le banc du correcteur. ② belegteTageAusFakten declasse reellement le jour de Gruppenschulung du solde d'Urlaub — chip « GEBUCHT 1 · −1 VERDRÄNGT », title « 2026-10-05 → UP » lus a l'ecran sur PERSONAL & KOSTEN > Urlaub — apres NETTOYAGE d'un Urlaubsantrag CORROMPU par l'instrument d'un lot precedent (date '61005-02-20', frappe segment-par-segment sur un input[type=date] allemand) : storniert avec motif, puis redepose par le setter natif de l'input (jamais par frappe), verifie AVANT envoi. Meme reserve honnete que ① : construit avec un destinataire NOMME, donc le MECANISME general est confirme mais la branche precise du diff (mitarbeiterId vide) reste au banc (agenten-konf2-s23-das-datum-das-keine-tuer-las.test.js). ③ Le Verlauf porte desormais une ligne « Schulung bezahlt » nommant offen→bezahlt (avec thema/von/bis/kosten/mitarbeiterId dans les details), la ou avant elle tracait un « Schulung geändert » muet (vorher=nachher=le theme).",
+  "akte": [
+    {
+      "akt": "Creation (relance : deja presente au dossier) d'une Gruppenschulung P-KETTE-S23-KONF2-CLOCHE (Verwaltung > Schulungen > ＋ Schulung ; destinataire NOMME = P-R01-VOLLZEIT, jamais « alle » — evite de notifier les 66 Mitarbeiter reels ; von 2026-10-05, bis 2026-10-06, 180 €), bascule « ⏳ offen — bezahlt? » -> bezahlt (deja faite), PUIS deconnexion du master et connexion comme p-rolle-mitarbeiter (P-R01-VOLLZEIT, mitarbeiterId w3a8s42) pour lire sa propre cloche.",
+      "bildschirm": "Mitarbeiter (p-rolle-mitarbeiter) — cloche Notifications (button.nbell, .nbell-panel)",
+      "knopf": "button.nbell puis depli des groupes de priorite (.nc-gruppe-h, tous replies par defaut)",
+      "gelesen": "Exactement 1 notification portant ce theme (sur 36 notifications lues au total) : titre « Schulung angelegt » (mot pour mot), corps « P-KETTE-S23-KONF2-CLOCHE von 05.10.2026 bis 06.10.2026 » (theme et dates recopies via textTeile, aucun mot muet). Une seule occurrence malgre la sequence creation PUIS bezahlt effectuee AVANT cette lecture — l'id derive de la Schulung a bien empeche la double sonnerie. Non re-verifie a l'ecran par construction : l'adressage « alle » (ma:*, sans nom) — ce test a deliberement pris l'adressage NOMME (ma:<id>) pour ne jamais notifier les 66 reels — et le clic sur la notification (ziel {tab:'profil'}) n'a pas ete pousse jusqu'a la navigation.",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "NETTOYAGE prealable : storno (KOMMUNIKATION > Anträge, motif saisi « Instrument corrige... », confirme) de l'Urlaubsantrag CORROMPU par l'instrument d'un lot precedent (date affichee « 61005-02-20 »). Puis, depuis la session p-rolle-mitarbeiter : Anträge > Urlaub, depot d'un NOUVEL Antrag sur 2026-10-05 (motif P-KETTE-S23-KONF2-REDO ; les deux champs de date sont poses par le setter natif de l'input puis RELUS avant envoi — jamais par frappe). Retour au master, KOMMUNIKATION > Anträge : la carte de la reprise (marqueur -REDO, ne porte plus « 61005 ») retrouvee, « Genehmigen » clique. Puis Verwaltung > PERSONAL & KOSTEN > Urlaub, fiche P-R01-VOLLZEIT selectionnee au select, lecture du chip pres de « Genommen ».",
+      "bildschirm": "Mitarbeiter > Anträge (depot) ; KOMMUNIKATION > Anträge (storno puis Genehmigen) ; Verwaltung > PERSONAL & KOSTEN > Urlaub (lecture)",
+      "knopf": "→ stornieren (nettoyage) ; Senden (depot) ; Genehmigen ; select Mitarbeiter (lecture)",
+      "gelesen": "Chip lu : « GEBUCHT 1 · −1 VERDRÄNGT », title « 2026-10-05 → UP » — exactement la forme promise (le jour d'Urlaub sous Gruppenschulung est declasse du solde, compte UP). Ligne complete : « Anspruch: 24 (aus Vertrag) · Genommen: 0 GEBUCHT 1 · −1 VERDRÄNGT · Übertrag: — · Rest: 24 » — le jour verdrängt NE consomme PAS le solde (Rest reste a 24). RESERVE HONNETE : la Gruppenschulung utilisee porte un destinataire NOMME (P-R01-VOLLZEIT), jamais « alle » (pour ne pas toucher les 66 reels) — la comparaison ainsi exercee par ce geste (mitarbeiterId === ma.id, « c'est la sienne ») est celle qui fonctionnait DEJA avant la reparation ; la branche precise reparee par le fix (mitarbeiterId VIDE, Gruppenschulung « alle ») n'est prouvee qu'au banc du correcteur. Le MECANISME GENERAL de declassement (belegteTageAusFakten lisant les schulungen d'un Mitarbeiter), lui, est desormais bien VRAI et VISIBLE a l'ecran — la ou le passage precedent n'avait lu que « Genommen: 0, aucun chip » sur un Antrag corrompu par l'instrument (lecture sans valeur probante, ni pour ni contre).",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Sur la ligne de la Gruppenschulung P-KETTE-S23-KONF2-CLOCHE (Verwaltung > Schulungen), bascule « Als bezahlt markieren » (deja faite par un tour precedent, relue ici), puis lecture de PROTOKOLL > Verlauf (recherche sur le theme).",
+      "bildschirm": "Verwaltung > Schulungen (clic) ; PROTOKOLL > Verlauf (wer hat was getan) (lecture)",
+      "knopf": "⏳ offen — bezahlt? puis recherche .vlf-such",
+      "gelesen": "Ligne de Verlauf trouvee, mot pour mot : « Schulung bezahlt · offen → bezahlt · thema: P-KETTE-S23-KONF2-CLOCHE · von: 2026-10-05 · bis: 2026-10-06 · kosten: 180 · mitarbeiterId: w3a8s42 ». Le changement (et seulement lui, pas le theme repete deux fois) est nomme — exactement le defaut cite comme repare par le fix (« avant : schulung_geaendert avec vorher=nachher identiques, donc rien de lisible »). La ligne « Schulung angelegt » de la creation, elle, reste presente juste apres au fil du Verlauf.",
+      "verdikt": "VERT"
+    }
+  ],
+  "rot": [],
+  "sonde": "scripts/v10/schirm/proben/s22-s24-konf2-voie3.schirm.mjs",
+  "rapport_schirm": "docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE3.json (sonde s22-s24-konf2-voie3)",
+  "a_nettoyer_fait": "L'Urlaubsantrag corrompu (« 61005-02-20 », P-R01-VOLLZEIT) signale par le passage precedent a ete storniert ce soir avec motif — plus au dossier en genehmigt.",
+  "joue_par": "voie3 (Sonnet, mesureur, confirmation), 2026-09-05"
+}

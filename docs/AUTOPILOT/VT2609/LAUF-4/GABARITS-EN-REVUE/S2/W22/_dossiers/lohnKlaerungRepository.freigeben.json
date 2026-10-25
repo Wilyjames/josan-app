@@ -1,0 +1,149 @@
+{
+ "tor": "lohnKlaerungRepository.freigeben",
+ "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.freigeben (src/modules/lohn/klaerung.js:577)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "id": 5,
+  "akteur": 5,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "lohn: lohnauto",
+  "master: verlauf",
+  "gf: glocke",
+  "qm: lohnauto",
+  "gf: lohnauto"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-29|lohn|passage|lohnKlaerungRepository.freigeben#kontrolle",
+  "akteur": {
+   "profil": "lohn",
+   "konto": "p-rolle-lohn"
+  },
+  "eingabe": {
+   "id": "<id du cas au statut « geklärt »>",
+   "akteur": "Sabine Krug",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:lohnklaerung"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Sabine Krug : la libération d'un cas pour la paie : statut « für Lohn freigegeben », le cas ne retient plus le mois (lohnKlaerungRepository.freigeben), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-29|lohn|passage|lohnKlaerungRepository.freigeben#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|qm|falscher-akteur|lohnKlaerungRepository.freigeben#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|gf|veraltet|lohnKlaerungRepository.freigeben#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "akteur",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-03|lohn|recht-entzogen|lohnKlaerungRepository.freigeben#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|lohn|ohne-m2|lohnKlaerungRepository.freigeben#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "akteur",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-29|lohn|funktion|lohn-klaerung-freigeben#v3",
+   "rezept": {
+    "familie": "be/lohn-2.mjs",
+    "anker": [
+     "lohn-klaerung-freigeben"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-29",
+    "monat": "2026-11",
+    "mitarbeiter": "M07",
+    "baustelle": "VT2609-B06 Nürnberg",
+    "text": "VT2609 · Klärung › libérer pour la paie (« für Lohn freigegeben »)"
+   }
+  },
+  {
+   "id": "2026-12-15|lohn|klaerung-freigeben|M09-2026-12-14#woche3",
+   "rezept": {
+    "familie": "klaerung-freigeben",
+    "schirm": "lohnauto",
+    "schritte": [
+     {
+      "klick": "lohn-klaerung-freigeben"
+     }
+    ],
+    "quelle": "fiche BE|lohn|lohn-klaerung-freigeben de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste",
+    "ankerVorschlag": [
+     "lohn-klaerung-freigeben"
+    ]
+   },
+   "eingabe": {
+    "fall": "M09 14.12"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "lohn",
+   "funktion": "Klärung › libérer pour la paie (« für Lohn freigegeben »)",
+   "input": "Bouton « für Lohn freigeben » sur un cas « geklärt ». Porte lohnKlaerungRepository.freigeben(id, akteur) (klaerung.js:356-370) : statut → « für Lohn …",
+   "anker": "lohn-klaerung-freigeben",
+   "szenario": "BE|lohn|lohn-klaerung-freigeben"
+  }
+ ]
+}

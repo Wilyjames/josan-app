@@ -1,0 +1,6 @@
+{
+  "rz-lohn-vorschuss-abziehen": {
+    "etat": "pas-de-gabarit-generique-possible",
+    "note": "5 gestes du 09.12 (M01/M04/M07/M12/M14), chacun avec son maId→nom non résoluble par le DSL (lookup, pas un chemin de propriété) : AUCUN gabarit de famille unique ne peut couvrir les cinq, confirmé structurellement (voir rz-lohn-vorschuss-abziehen.json). Les 5 schritte déjà embarqués dans docs/AUTOPILOT/VT2609/LAUF-4/drehbuch/2026-12-09.v3.json sont INCOMPLETS (s'arrêtent avant la confirmation du frage() — le clic n'ouvre qu'une question booléenne, LohnabzuegeTab.jsx:339-351) : 5 corrections proposées (ajout de bestaetige + betrag dans la scopante de la ligne pour éviter l'ambiguïté mesurée par le banc historique scripts/v10/schirm/proben/rz-lohn-vorschuss-abziehen.schirm.mjs), à poser par CET directement dans le drehbuch puisque rezept.schritte y prime toujours sur tout gabarit de catalogue."
+  }
+}

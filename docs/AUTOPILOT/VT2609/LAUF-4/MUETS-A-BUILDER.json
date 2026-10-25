@@ -1,0 +1,1029 @@
+{
+ "zweck": "Les groupes dont la cascade hors ligne ne rend aucune valeur (heritee, ou chemin DOM trop court). Ils demandent un BUILD FRAIS et une mesure des styles CALCULES : la cascade seule ne peut pas les juger. Decision de coordination du 12.10.",
+ "anzahl": 85,
+ "ancre_du_jugement": "2a137d028",
+ "muets": [
+  {
+   "sel": "b",
+   "chemin": "div.sec-b > div.kf-item.pj-abstand > div.kf-liste.pj-abstand > button.linkbtn > b",
+   "ratio_mesure_au_J0": 4.45,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 36,
+   "vues": [
+    "projekte"
+   ]
+  },
+  {
+   "sel": "[data-anker=\"josan-knopf-zahl\"]",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"josan-tiroir.tor\"] > [data-anker=\"josan-knopf\"] > [data-anker=\"josan-knopf-zahl\"]",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 25,
+   "vues": [
+    "lage",
+    "ln",
+    "matverfolgung"
+   ]
+  },
+  {
+   "sel": "td.muted",
+   "chemin": "div.tbl-wrap.ts-karten > table.tbl.st-rent > tbody > tr > td.muted",
+   "ratio_mesure_au_J0": 2.64,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 24,
+   "vues": [
+    "rentab"
+   ]
+  },
+  {
+   "sel": "td.r.tnum.muted",
+   "chemin": "div.tbl-wrap.ts-karten > table.tbl.tbl-karten > tbody > tr.st-neg > td.r.tnum.muted",
+   "ratio_mesure_au_J0": 2.23,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 20,
+   "vues": [
+    "defizit"
+   ]
+  },
+  {
+   "sel": "td.r.tnum.muted",
+   "chemin": "div.tbl-wrap.ts-karten > table.tbl.st-rent > tbody > tr > td.r.tnum.muted",
+   "ratio_mesure_au_J0": 2.64,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 12,
+   "vues": [
+    "rentab"
+   ]
+  },
+  {
+   "sel": "b",
+   "chemin": "table.tbl.st-rent > tbody > tr > td.r.tnum.st-rot > b",
+   "ratio_mesure_au_J0": 2.32,
+   "themes": [
+    "dark"
+   ],
+   "occurrences": 12,
+   "vues": [
+    "rentab"
+   ]
+  },
+  {
+   "sel": "[data-anker=\"barem.satz\"]",
+   "chemin": "main.main > div.content > div > div.geld-banner.no-print.reihe > [data-anker=\"barem.satz\"]",
+   "ratio_mesure_au_J0": 2.72,
+   "themes": [
+    "dark"
+   ],
+   "occurrences": 9,
+   "vues": [
+    "plan"
+   ]
+  },
+  {
+   "sel": "span.b",
+   "chemin": "table.tbl.bst-days > tbody > tr > td.r > span.b",
+   "ratio_mesure_au_J0": 2.32,
+   "themes": [
+    "dark"
+   ],
+   "occurrences": 9,
+   "vues": [
+    "finanzen"
+   ]
+  },
+  {
+   "sel": "[data-anker=\"datencenter.fiche.oeffnen\"]",
+   "chemin": "tbody > tr > td.no-print > div.kf-lt-akt > [data-anker=\"datencenter.fiche.oeffnen\"]",
+   "ratio_mesure_au_J0": 4.45,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 8,
+   "vues": [
+    "datencenter"
+   ]
+  },
+  {
+   "sel": "span.dg-card-ic",
+   "chemin": "div.diagnose > div.dg-cards > div.dg-card > div.dg-card-top > span.dg-card-ic",
+   "ratio_mesure_au_J0": 1.18,
+   "themes": [
+    "dark"
+   ],
+   "occurrences": 8,
+   "vues": [
+    "diagnose"
+   ]
+  },
+  {
+   "sel": "span.dg-card-t",
+   "chemin": "div.diagnose > div.dg-cards > div.dg-card > div.dg-card-top > span.dg-card-t",
+   "ratio_mesure_au_J0": 1.18,
+   "themes": [
+    "dark"
+   ],
+   "occurrences": 8,
+   "vues": [
+    "diagnose"
+   ]
+  },
+  {
+   "sel": "[data-anker=\"fp.protokoll-unterschrift\"]",
+   "chemin": "table.tbl > tbody > tr > td.no-print > [data-anker=\"fp.protokoll-unterschrift\"]",
+   "ratio_mesure_au_J0": 4.45,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 4,
+   "vues": [
+    "fzprotokoll"
+   ]
+  },
+  {
+   "sel": "span.mono",
+   "chemin": "[data-anker=\"ln-postfach.gruppe\"] > [data-anker=\"ln-postfach.zeile\"] > div.lnp-kopf > [data-anker=\"ln-postfach.waehlen\"] > span.mono",
+   "ratio_mesure_au_J0": 1.54,
+   "themes": [
+    "dark"
+   ],
+   "occurrences": 4,
+   "vues": [
+    "postfach"
+   ]
+  },
+  {
+   "sel": "[data-anker=\"ln-postfach.referenz-waehlen\"]",
+   "chemin": "[data-anker=\"ln-postfach\"] > [data-anker=\"ln-postfach.zeitraum\"] > [data-anker=\"ln-postfach.gruppe\"] > [data-anker=\"ln-postfach.referenz\"] > [data-anker=\"ln-postfach.referenz-waehlen\"]",
+   "ratio_mesure_au_J0": 1.54,
+   "themes": [
+    "dark"
+   ],
+   "occurrences": 4,
+   "vues": [
+    "postfach"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.sec-b > div > div > div > span",
+   "ratio_mesure_au_J0": 2.72,
+   "themes": [
+    "dark"
+   ],
+   "occurrences": 4,
+   "vues": [
+    "konto"
+   ]
+  },
+  {
+   "sel": "td.r.tnum.muted",
+   "chemin": "div.tbl-wrap.ts-karten > table.tbl.st-rent > tfoot > tr.st-sum > td.r.tnum.muted",
+   "ratio_mesure_au_J0": 2.34,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 4,
+   "vues": [
+    "rentab"
+   ]
+  },
+  {
+   "sel": "td.r.tnum.muted",
+   "chemin": "div.tbl-wrap.ts-karten > table.tbl.tbl-karten > tbody > tr > td.r.tnum.muted",
+   "ratio_mesure_au_J0": 2.48,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 4,
+   "vues": [
+    "defizit"
+   ]
+  },
+  {
+   "sel": "b",
+   "chemin": "div.kf-lt.stk > section.sec > div.sec-b > div.st-verdict.warn > b",
+   "ratio_mesure_au_J0": 1.03,
+   "themes": [
+    "dark"
+   ],
+   "occurrences": 4,
+   "vues": [
+    "defizit"
+   ]
+  },
+  {
+   "sel": "span.dg-gesamt-ic",
+   "chemin": "div.diagnose > [data-anker=\"dg.system-health\"] > div.sec-b > div.dg-gesamt > span.dg-gesamt-ic",
+   "ratio_mesure_au_J0": 1.13,
+   "themes": [
+    "dark"
+   ],
+   "occurrences": 4,
+   "vues": [
+    "diagnose"
+   ]
+  },
+  {
+   "sel": "b",
+   "chemin": "div.sec-b > div.dg-gesamt > div > div.dg-gesamt-s > b",
+   "ratio_mesure_au_J0": 2.09,
+   "themes": [
+    "dark"
+   ],
+   "occurrences": 4,
+   "vues": [
+    "diagnose"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-datencenter\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 3,
+   "vues": [
+    "datencenter"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-fahrgemeinschaft\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 3,
+   "vues": [
+    "fahrgemeinschaft"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-postfach\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 3,
+   "vues": [
+    "postfach"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-durchfuehrung\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 3,
+   "vues": [
+    "durchfuehrung"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-abwesenheiten\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 3,
+   "vues": [
+    "abwesenheiten"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-assistent\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 3,
+   "vues": [
+    "assistent"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-fuel\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 3,
+   "vues": [
+    "fuel"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-lage\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 2,
+   "vues": [
+    "lage"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-dokumentation\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "dokumentation"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-abweichungen\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "abweichungen"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-cockpit\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "cockpit"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-monat\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "monat"
+   ]
+  },
+  {
+   "sel": "[data-anker=\"barem.satz\"]",
+   "chemin": "[data-anker=\"dispo.falten\"] > [data-anker=\"dispo.falte\"] > [data-anker=\"dispo.falte.koerper\"] > div.geld-banner.no-print.reihe > [data-anker=\"barem.satz\"]",
+   "ratio_mesure_au_J0": 2.72,
+   "themes": [
+    "dark"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "plan"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-quartal\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "quartal"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-bilanz\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "bilanz"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-fzliste\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "fzliste"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-fzzuord\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "fzzuord"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-fzprotokoll\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "fzprotokoll"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-fzpostfach\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "fzpostfach"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-fzfuehrerschein\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "fzfuehrerschein"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-fzadac\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "fzadac"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-fzwartung\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "fzwartung"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-fzereignis\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "fzereignis"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-fzfahrten\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "fzfahrten"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-material\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "material"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-matverfolgung\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "matverfolgung"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-wa\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "wa"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-unbest\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "unbest"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-msgs\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "msgs"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-antr\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "antr"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-lohnauto\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "lohnauto"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-notation\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "notation"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-todos\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "todos"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-konto\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "konto"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-showroom\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "showroom"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-qmcockpit\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "qmcockpit"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-gfcockpit\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "gfcockpit"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-berichte\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "berichte"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-koord\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "koord"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-todosall\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "todosall"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-ziele\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "ziele"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-finanzen\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "finanzen"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-statzuord\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "statzuord"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-statkosten\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "statkosten"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-defizit\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "defizit"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-ln\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "ln"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-speicher\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "speicher"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-verlauf\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "verlauf"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-projekte\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "projekte"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-diagnose\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "diagnose"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-dokumente\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "dokumente"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-schulungen\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "schulungen"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-urlaubverw\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "urlaubverw"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-bestaetigungen\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "bestaetigungen"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-kosten\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "kosten"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-psakleidung\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "psakleidung"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-medizinisch\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "medizinisch"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-entscheidungen\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "entscheidungen"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-auditmappe\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "auditmappe"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-lohn\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "lohn"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-lohnmonat\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "lohnmonat"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-loehne\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "loehne"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.sec-b > div.lohn-form > div.lohn-feld.lohn-feld-datei > label.btn-ghost.filebtn > span",
+   "ratio_mesure_au_J0": 3.78,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "lohn"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-fzversicherung\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "fzversicherung"
+   ]
+  },
+  {
+   "sel": "span",
+   "chemin": "div.app-bg > div.shell > [data-anker=\"mobbar\"] > [data-anker=\"mobbar-fzkosten\"] > span",
+   "ratio_mesure_au_J0": 3.24,
+   "themes": [
+    "light"
+   ],
+   "occurrences": 1,
+   "vues": [
+    "fzkosten"
+   ]
+  }
+ ]
+}

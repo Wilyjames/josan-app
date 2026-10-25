@@ -1,0 +1,526 @@
+{
+  "joue_le": "2026-09-11T17:43:44.652Z",
+  "rapport": "VT2609-RZ-einsatzleiter-rz-vw-pruefungsschein-funktion.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:/Users/wilfr/JosanV10/profil-vt2609-einsatzleiter --filtre rz-vw-pruefungsschein-funktion",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-vw-pruefungsschein-funktion",
+      "origine": "VT2609 · preuve d'écran du « Prüfungsschein par fonction » (ordre du CEO, 11.09.2026) — registre des types, dossier du Mitarbeiter, radar, matrice, cellule du Wochenplan et contre-épreuve Pflicht",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "la session du couloir est vivante (barre laterale)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'étape à jouer est « el-pflicht » (JOSAN_V10_SCHRITT)"
+        },
+        {
+          "ok": true,
+          "phrase": "la session de l'Einsatzleitung est vivante"
+        },
+        {
+          "ok": true,
+          "phrase": "le Wochenplan est atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "la semaine du 2026-10-12 est affichée (sélecteur, option 4)"
+        },
+        {
+          "ok": true,
+          "phrase": "P5b · sous Pflicht fermé, la cellule « 100 SI » REFUSE aussi — lu « ⛔ M02 Emre Kaya kann nicht eingeplant werden — Bahnarzt-Untersuchung (ungültig) »"
+        },
+        {
+          "ok": true,
+          "phrase": "P5b · et le refus ne contient NULLE PART « nicht planbar als » — lu « ⛔ M02 Emre Kaya kann nicht eingeplant werden — Bahnarzt-Untersuchung (ungültig) »"
+        },
+        {
+          "ok": true,
+          "phrase": "P4 · la cellule « 375 HIB » REFUSE M02 Emre Kaya — la cellule reste vide (lu « (vide) »)"
+        },
+        {
+          "ok": true,
+          "phrase": "P4 · le refus se dit dans un toast « err » — 1 toast(s) lu(s)"
+        },
+        {
+          "ok": true,
+          "phrase": "P4 · le refus nomme l'homme et le geste : « ⛔ … kann nicht eingeplant werden — … » — lu « ⛔ M02 Emre Kaya kann nicht eingeplant werden — Bahnarzt-Untersuchung (ungültig), Prüfungsschein 375 HIB Hilfsbediener (ungültig) — nicht planbar als HIB »"
+        },
+        {
+          "ok": true,
+          "phrase": "P4 · et il FINIT par « nicht planbar als HIB » — lu « plant werden — Bahnarzt-Untersuchung (ungültig), Prüfungsschein 375 HIB Hilfsbediener (ungültig) — nicht planbar als HIB »"
+        },
+        {
+          "ok": true,
+          "phrase": "P5b · après rechargement, aucune ligne au nom de M02 Emre Kaya — lu [\"(offen) · 100 SI\"]"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "C8sNuizA",
+          "seite": "C8sNuizA",
+          "nachgeladen": 0
+        },
+        "rz_mann": {
+          "maId": "m02",
+          "name": "M02 Emre Kaya",
+          "codes": [
+            "100",
+            "175",
+            "250",
+            "350",
+            "375"
+          ],
+          "offen": "100",
+          "gesperrt": "375",
+          "wie": "il porte 100 SI et 375 HIB au registre, et aucune de ses pièces Pflicht n'expire dans la fenêtre du monde"
+        },
+        "rz_soll": {
+          "homme": "M02 Emre Kaya",
+          "raison": "il porte 100 SI et 375 HIB au registre, et aucune de ses pièces Pflicht n'expire dans la fenêtre du monde",
+          "fonction_ouverte": "100 SI",
+          "fonction_fermee": "375 HIB",
+          "schein_ouvert": "Prüfungsschein 100 SI Sicherungsposten",
+          "schein_ferme": "Prüfungsschein 375 HIB Hilfsbediener",
+          "pflicht_typ": "Bahnarzt-Untersuchung",
+          "plan_tag": "2026-10-12",
+          "aufraeumen": false
+        },
+        "rz_maison": {
+          "ok": true,
+          "wo": "barre laterale"
+        },
+        "rz_schritt": {
+          "schritt": "el-pflicht",
+          "wie": "JOSAN_V10_SCHRITT"
+        },
+        "el_anfang": {
+          "ok": true,
+          "gruppen": [
+            "STEUERUNG",
+            "PLANUNG",
+            "KOMMUNIKATION 8",
+            "MEINE AUFGABEN",
+            "UNTERKUNFT & FAHRTEN",
+            "FUHRPARK",
+            "VERWALTUNG",
+            "PROTOKOLL",
+            "TEAM"
+          ],
+          "eintraege": [
+            "Cockpit",
+            "Monat & Statistik",
+            "Wochenplan",
+            "Wochen-Übersicht",
+            "Wochenbilanz",
+            "Baustellen-Postfach",
+            "Datencenter",
+            "Material-QR",
+            "Notation & Stellungnahme",
+            "WhatsApp",
+            "Bestätigungen",
+            "Durchführung",
+            "Mitteilungen 2",
+            "Anträge 6",
+            "Abwesenheiten",
+            "Meine Aufgaben",
+            "Unterkunft",
+            "Fahrgemeinschaft",
+            "Fahrzeugliste",
+            "Auto ↔ Mitarbeiter",
+            "Übergabe-Protokolle",
+            "Fahrzeugpostfach",
+            "Führerscheine",
+            "ADAC",
+            "TÜV & Wartung",
+            "Ereignisse",
+            "Fahrten je Fahrzeug",
+            "Lohn (automatisch)",
+            "Dokumentation",
+            "Mein Konto",
+            "Showroom"
+          ]
+        },
+        "navi_wahl_planung_wochenplan": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 31
+        },
+        "el_navi": {
+          "ok": true,
+          "aktiv": "Wochenplan",
+          "gewollt": "Wochenplan"
+        },
+        "el_woche": {
+          "ok": true,
+          "wie": "sélecteur, option 4",
+          "kopf": {
+            "da": true,
+            "kw": "KW 42",
+            "spanne": "Montag 12.10 – Sonntag 18.10.2026",
+            "tage": [
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ],
+            "wochen": [
+              "KW 37 · 07.09-13.09.26",
+              "KW 39 · 21.09-27.09.26",
+              "KW 40 · 28.09-04.10.26",
+              "KW 41 · 05.10-11.10.26",
+              "KW 42 · 12.10-18.10.26"
+            ],
+            "gewaehlt": 4,
+            "leer": false
+          }
+        },
+        "el_karten_vorher": {
+          "spalten": 7,
+          "kopf": "12 MO",
+          "karten": [
+            {
+              "i": 0,
+              "titel": "VT10-PSF Prüfschein-Probe",
+              "zustand": "",
+              "uhrzeit": "07:00-15:00",
+              "kunde": "",
+              "anr": "",
+              "team": [
+                {
+                  "nm": "(offen)",
+                  "fn": "100 SI"
+                },
+                {
+                  "nm": "M02 Emre Kaya",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            {
+              "i": 1,
+              "titel": "—",
+              "zustand": "",
+              "uhrzeit": "07:00-15:00",
+              "kunde": "",
+              "anr": "",
+              "team": []
+            },
+            {
+              "i": 2,
+              "titel": "—",
+              "zustand": "",
+              "uhrzeit": "07:00-15:00",
+              "kunde": "",
+              "anr": "",
+              "team": []
+            },
+            {
+              "i": 3,
+              "titel": "—",
+              "zustand": "",
+              "uhrzeit": "07:00-15:00",
+              "kunde": "",
+              "anr": "",
+              "team": []
+            }
+          ]
+        },
+        "el_abschnitt": {
+          "ok": true,
+          "index": 0,
+          "abschnitte": 1,
+          "tageAn": [
+            0
+          ]
+        },
+        "p5b_alte_zeile_entfernt": {
+          "idx": 1,
+          "ok": true
+        },
+        "p4_offen": {
+          "ok": true,
+          "fn": {
+            "ok": true
+          },
+          "nm": {
+            "ok": true
+          },
+          "toasts": [
+            {
+              "typ": "err",
+              "text": "⛔ M02 Emre Kaya kann nicht eingeplant werden — Bahnarzt-Untersuchung (ungültig)"
+            }
+          ],
+          "kasten": {
+            "offen": true,
+            "id": "kasten-4-0",
+            "abschnitt": 0,
+            "titel": "VT10-PSF Prüfschein-Probe",
+            "uhrzeit": "07:00-15:00",
+            "kunde": "",
+            "anr": "",
+            "status": "",
+            "tageAn": [
+              "Mo"
+            ],
+            "zeilen": [
+              {
+                "funktion": "100 SI",
+                "gemeldet": "",
+                "abgerechnet": "",
+                "marken": []
+              },
+              {
+                "funktion": "100 SI",
+                "gemeldet": "",
+                "abgerechnet": "",
+                "marken": []
+              }
+            ]
+          },
+          "letzte": {
+            "funktion": "100 SI",
+            "gemeldet": "",
+            "abgerechnet": "",
+            "marken": []
+          },
+          "zeilen": [
+            {
+              "funktion": "100 SI",
+              "gemeldet": "",
+              "abgerechnet": "",
+              "marken": []
+            },
+            {
+              "funktion": "100 SI",
+              "gemeldet": "",
+              "abgerechnet": "",
+              "marken": []
+            }
+          ]
+        },
+        "p5b_toast_offen": "⛔ M02 Emre Kaya kann nicht eingeplant werden — Bahnarzt-Untersuchung (ungültig)",
+        "p4_gesperrt": {
+          "ok": true,
+          "fn": {
+            "ok": true
+          },
+          "nm": {
+            "ok": true
+          },
+          "toasts": [
+            {
+              "typ": "err",
+              "text": "⛔ M02 Emre Kaya kann nicht eingeplant werden — Bahnarzt-Untersuchung (ungültig), Prüfungsschein 375 HIB Hilfsbediener (ungültig) — nicht planbar als HIB"
+            }
+          ],
+          "kasten": {
+            "offen": true,
+            "id": "kasten-4-0",
+            "abschnitt": 0,
+            "titel": "VT10-PSF Prüfschein-Probe",
+            "uhrzeit": "07:00-15:00",
+            "kunde": "",
+            "anr": "",
+            "status": "",
+            "tageAn": [
+              "Mo"
+            ],
+            "zeilen": [
+              {
+                "funktion": "100 SI",
+                "gemeldet": "",
+                "abgerechnet": "",
+                "marken": []
+              },
+              {
+                "funktion": "375 HIB",
+                "gemeldet": "",
+                "abgerechnet": "",
+                "marken": []
+              }
+            ]
+          },
+          "letzte": {
+            "funktion": "375 HIB",
+            "gemeldet": "",
+            "abgerechnet": "",
+            "marken": []
+          },
+          "zeilen": [
+            {
+              "funktion": "100 SI",
+              "gemeldet": "",
+              "abgerechnet": "",
+              "marken": []
+            },
+            {
+              "funktion": "375 HIB",
+              "gemeldet": "",
+              "abgerechnet": "",
+              "marken": []
+            }
+          ]
+        },
+        "p4_refus_text": "⛔ M02 Emre Kaya kann nicht eingeplant werden — Bahnarzt-Untersuchung (ungültig), Prüfungsschein 375 HIB Hilfsbediener (ungültig) — nicht planbar als HIB",
+        "p4_leere_zeile_entfernt": {
+          "ok": true
+        },
+        "el_nach_reload": {
+          "nav": {
+            "ok": true,
+            "aktiv": "Wochenplan",
+            "gewollt": "Wochenplan"
+          },
+          "woche": {
+            "ok": true,
+            "wie": "sélecteur, option 4",
+            "kopf": {
+              "da": true,
+              "kw": "KW 42",
+              "spanne": "Montag 12.10 – Sonntag 18.10.2026",
+              "tage": [
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18
+              ],
+              "wochen": [
+                "KW 37 · 07.09-13.09.26",
+                "KW 39 · 21.09-27.09.26",
+                "KW 40 · 28.09-04.10.26",
+                "KW 41 · 05.10-11.10.26",
+                "KW 42 · 12.10-18.10.26"
+              ],
+              "gewaehlt": 4,
+              "leer": false
+            }
+          }
+        },
+        "el_karten_nachher": {
+          "spalten": 7,
+          "kopf": "12 MO",
+          "karten": [
+            {
+              "i": 0,
+              "titel": "VT10-PSF Prüfschein-Probe",
+              "zustand": "",
+              "uhrzeit": "07:00-15:00",
+              "kunde": "",
+              "anr": "",
+              "team": [
+                {
+                  "nm": "(offen)",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            {
+              "i": 1,
+              "titel": "—",
+              "zustand": "",
+              "uhrzeit": "07:00-15:00",
+              "kunde": "",
+              "anr": "",
+              "team": []
+            },
+            {
+              "i": 2,
+              "titel": "—",
+              "zustand": "",
+              "uhrzeit": "07:00-15:00",
+              "kunde": "",
+              "anr": "",
+              "team": []
+            },
+            {
+              "i": 3,
+              "titel": "—",
+              "zustand": "",
+              "uhrzeit": "07:00-15:00",
+              "kunde": "",
+              "anr": "",
+              "team": []
+            }
+          ]
+        },
+        "el_team_nachher": [
+          "(offen) · 100 SI"
+        ],
+        "el_aufraeumen": "non demandé — le Kasten « VT10-PSF Prüfschein-Probe » et sa ligne acceptée restent au 2026-10-12, hors fenêtre de campagne, pour être relus à l'œil"
+      },
+      "console_erreurs": [],
+      "ladungen": 4
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-einsatzleiter",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 1,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · JOSAN"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-11T18:11:24.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-einsatzleiter\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 5,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 4,
+    "hochrechnung_je_tag": 40,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

@@ -1,0 +1,38 @@
+{
+ "am": "2026-08-28T16:43:19.807Z",
+ "cle_de_sonde": "state:lohn-r01-a1-netzwerk-probe",
+ "etapes": {
+  "insert_refuse_verwaltung": {
+   "status": 403,
+   "corps": "{\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"new row violates row-level security policy for table \\\"app_state\\\"\"}"
+  },
+  "insert_refuse_einsatzleiter": {
+   "status": 403,
+   "corps": "{\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"new row violates row-level security policy for table \\\"app_state\\\"\"}"
+  },
+  "insert_accepte_lohn": {
+   "status": 201,
+   "corps": "[{\"key\":\"state:lohn-r01-a1-netzwerk-probe\",\"value\":\"{\\\"marqueur\\\":\\\"r01-a1-netzwerk-probe-1787935399806\\\",\\\"ecrit_par\\\":\\\"lohn\\\"}\",\"updated_at\":\"2026-08-28T16:43:21.354853+00:00\",\"version\":0}]"
+  },
+  "update_refuse_verwaltung": {
+   "status": 200,
+   "lignes_touchees": 0
+  },
+  "update_refuse_einsatzleiter": {
+   "status": 200,
+   "lignes_touchees": 0
+  },
+  "valeur_inchangee_apres_les_deux_update_refuses": {
+   "marqueur": "r01-a1-netzwerk-probe-1787935399806",
+   "ecrit_par": "lohn"
+  },
+  "nettoyage_cle_de_sonde_effacee": {
+   "status": 200,
+   "corps": "[{\"key\":\"state:lohn-r01-a1-netzwerk-probe\",\"value\":\"{\\\"marqueur\\\":\\\"r01-a1-netzwerk-probe-1787935399806\\\",\\\"ecrit_par\\\":\\\"lohn\\\"}\",\"updated_at\":\"2026-08-28T16:4"
+  },
+  "sol_rendu_aucune_ligne_residuelle": {
+   "lignes": 0
+  }
+ },
+ "verdikt": "VERT"
+}

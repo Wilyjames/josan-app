@@ -1,0 +1,34 @@
+{
+  "nr": "S15",
+  "titre": "Export unter Beschuss: Loeschung, Konkurrenz, Sprache",
+  "verdikt": "SANS_MESURE",
+  "motif": "Les mecanismes que ce scenario croise existent structurellement a l'ecran (verifie sous le role Administrator/master) : Stammdaten porte une section « DEMO-MODUS », une section « SCHREIBRECHTE — WER DARF IN WELCHEM BEREICH SCHREIBEN » et une section « DISPOSITION-ZUGÄNGE — TEAM-ROLLEN » (retrait de droit), et des boutons de suppression/retrait (« 🗑 Einsatzplanung entfernen », « Entfernen » ×2, « Löschen » ×3) au sein de la fiche Mitarbeiter. Aucun de ces mecanismes n'a ete exerce reellement : la chorégraphie du scenario (suppression d'un P-KETTE pendant un export en cours, retrait du droit lohn.export sur une session VIVANTE d'un compte p-rolle-lohn, bascule Demo-Modus etanche, session morte en roumain) suppose plusieurs comptes p-rolle-* connectes SIMULTANEMENT dans des fenetres Chrome distinctes — hors de portee d'un seul Chrome/une seule fenetre dans le temps imparti a ce lot. Je n'ai pas touche aux 66 Mitarbeiter reels ni aux comptes p-rolle reels : aucune suppression, aucun retrait de droit reel n'a ete effectue.",
+  "akte": [
+    {
+      "akt": "Navigation VERWALTUNG > Stammdaten (role Administrator)",
+      "bildschirm": "titres releves : DEMO-MODUS · SCHREIBRECHTE — WER DARF IN WELCHEM BEREICH SCHREIBEN · DISPOSITION-ZUGÄNGE — TEAM-ROLLEN · MITARBEITER (67) · NACHWEISE & ZERTIFIKATE JE MITARBEITER",
+      "knopf": "🗑 Einsatzplanung entfernen, Entfernen ×2, Löschen ×3 (presents dans le releve global de la page, non identifies individuellement a une fiche precise, aucun clique)",
+      "gelesen": "toutes les sections attendues sont presentes a l'ecran ; anomalie notee : le compteur affiche « MITARBEITER (67) » alors que la doctrine du soir attend 66 reels — ecart NON EXPLIQUE PAR MOI (aucune creation faite dans ce lauf), a signaler au correcteur/aux autres voies pour verification (possible reliquat d'une autre voie en cours en parallele, ou compteur incluant un objet technique)",
+      "verdikt": "VERT pour la presence des ecrans/sections ; SANS_MESURE pour tout mecanisme (rien exerce)"
+    },
+    {
+      "akt": "Navigation VERWALTUNG > Lohn (automatisch) > segment Lohn-Monat, relecture du bouton DATEV",
+      "bildschirm": "LOHN-MONAT — AUTOMATISCH",
+      "knopf": "DATEV — present, non clique (un second tirage comparatif n'a pas ete fait)",
+      "gelesen": "bouton present",
+      "verdikt": "SANS_MESURE"
+    }
+  ],
+  "rot": [
+    {
+      "was": "Compteur Mitarbeiter",
+      "wo": "VERWALTUNG > Stammdaten, section MITARBEITER",
+      "erwartet": "66 (doctrine du reset du 04.09 au soir)",
+      "gelesen": "67",
+      "ecran_manquant": false
+    }
+  ],
+  "sol": "Rien seme, rien a rendre. Aucun Mitarbeiter reel, aucun compte p-rolle reel n'a ete modifie ou supprime.",
+  "sonde": "scripts/v10/schirm/proben/s1x-voie3-recon.schirm.mjs + s1x-voie3-recon2.schirm.mjs (reconnaissance uniquement)",
+  "joue_par": "voie3 (Sonnet, mesureur), 2026-09-04 soir"
+}

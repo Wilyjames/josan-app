@@ -1,0 +1,162 @@
+{
+  "joue_le": "2026-09-11T15:40:38.217Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-kraftstoff-diag",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-kraftstoff",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-02T18:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-kraftstoff-diag",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session"
+        },
+        {
+          "ok": true,
+          "phrase": "postfach atteint"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_planung_baustellen_postfach": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 23
+        },
+        "ecran_haut": "🔎 SUCHE 🗂 BAUSTELLE VT2609-B01 Frankfurt · 24.09.26 · DB InfraGO · RB Mitte VT2609-B01 Frankfurt · 24.09.26 · DB InfraGO · RB Mitte VT2609-B02 Mannheim · 24.09.26 · DB InfraGO · RB Südwest VT2609-B02 Mannheim · 24.09.26 · DB InfraGO · RB Südwest VT2609-B02 Mannheim · 24.09.26 · DB InfraGO · RB Südwest VT2609-B03 Karlsruhe · 24.09.26 · AVG Karlsruhe VT2609-B04 Saarbrücken · 24.09.26 · Saarbahn GmbH VT2609-B05 Darmstadt · 24.09.26 · HEAG mobilo VT2609-B06 Nürnberg · 24.09.26 · DB InfraGO · RB Süd VT2609-B06 Nürnberg · 24.09.26 · DB InfraGO · RB Süd VT2609-B01 Frankfurt · 25.09.26 · DB InfraGO · RB Mitte VT2609-B01 Frankfurt · 25.09.26 · DB InfraGO · RB Mitte VT2609-B01 Frankfurt · 25.09.26 · DB InfraGO · RB Mitte VT2609-B02 Mannheim · 25.09.26 · DB InfraGO · RB Südwest VT2609-B03 Karlsruhe · 25.09.26 · AVG Karlsruhe VT2609-B04 Saarbrücken · 25.09.26 · Saarbahn GmbH VT2609-B05 Darmstadt · 25.09.26 · HEAG mobilo VT2609-B06 Nürnberg · 25.09.26 · DB InfraGO · RB Süd VT2609-B07 Kaiserslautern · 25.09.26 · DB InfraGO · RB Südwest VT2609-B01 Frankfurt · 26.09.26 · DB InfraGO · RB Mitte VT2609-B01 Frankfurt · 26.09.26 · DB InfraGO · RB Mitte VT2609-B01 Frankfurt · 26.09.26 · DB InfraGO · R",
+        "candidats_B01": [
+          {
+            "tag": "OPTION",
+            "cls": "",
+            "t": "VT2609-B01 Frankfurt · 24.09.26 · DB InfraGO · RB Mitte"
+          },
+          {
+            "tag": "OPTION",
+            "cls": "",
+            "t": "VT2609-B01 Frankfurt · 24.09.26 · DB InfraGO · RB Mitte"
+          },
+          {
+            "tag": "OPTION",
+            "cls": "",
+            "t": "VT2609-B01 Frankfurt · 25.09.26 · DB InfraGO · RB Mitte"
+          },
+          {
+            "tag": "OPTION",
+            "cls": "",
+            "t": "VT2609-B01 Frankfurt · 25.09.26 · DB InfraGO · RB Mitte"
+          },
+          {
+            "tag": "OPTION",
+            "cls": "",
+            "t": "VT2609-B01 Frankfurt · 25.09.26 · DB InfraGO · RB Mitte"
+          },
+          {
+            "tag": "OPTION",
+            "cls": "",
+            "t": "VT2609-B01 Frankfurt · 26.09.26 · DB InfraGO · RB Mitte"
+          },
+          {
+            "tag": "OPTION",
+            "cls": "",
+            "t": "VT2609-B01 Frankfurt · 26.09.26 · DB InfraGO · RB Mitte"
+          },
+          {
+            "tag": "OPTION",
+            "cls": "",
+            "t": "VT2609-B01 Frankfurt · 26.09.26 · DB InfraGO · RB Mitte"
+          },
+          {
+            "tag": "OPTION",
+            "cls": "",
+            "t": "VT2609-B01 Frankfurt · 27.09.26 · DB InfraGO · RB Mitte"
+          },
+          {
+            "tag": "OPTION",
+            "cls": "",
+            "t": "VT2609-B01 Frankfurt · 28.09.26 · DB InfraGO · RB Mitte"
+          },
+          {
+            "tag": "OPTION",
+            "cls": "",
+            "t": "VT2609-B01 Frankfurt · 30.09.26 · DB InfraGO · RB Mitte"
+          },
+          {
+            "tag": "OPTION",
+            "cls": "",
+            "t": "VT2609-B01 Frankfurt · 01.10.26 · DB InfraGO · RB Mitte"
+          }
+        ],
+        "panneau": {
+          "texte": "➕ DOKUMENT HINZUFÜGEN Leistungsnachweis, Rechnung, Tankbeleg oder Foto zu dieser Baustelle hinzufügen — mit Einsatzzeitraum. ⛽ Tankbeleg BAUSTELLE (NAME) — alle Baustellen — VT10-PSF Prüfschein-Probe VT2609-B01 Frankfurt VT2609-B02 Mannheim VT2609-B03 Karlsruhe VT2609-B04 Saarbrücken VT2609-B05 Darmstadt VT2609-B06 Nürnberg VT2609-B07 Kaiserslautern A-NUMMER — alle A-Nr — A-VT2609-9001 A-VT2609-9002 A-VT2609-9003 A-VT2609-9004 A-VT2609-9005 A-VT2609-9006 A-VT2609-9007 EINSATZZEITRAUM VON Do., 24.09.2026 📅 BIS Do., 24.09.2026 📅 🎯 2 BAUSTELLEN BETRAG (€) NOTIZ (ERKLÄREND) 📎 Tankbeleg hochladen",
+          "selects": [
+            {
+              "lbl": "BAUSTELLE (NAME) — alle Baustellen — VT10-PSF Prüfschein-Probe VT2609-B01 Frankfurt VT2609-B02 Mannheim VT2609-B03 Karlsruhe VT2609-B04 Saarbrücken VT2609-B05 Darmstadt VT2609-B06 Nürnberg VT2609-B07 Kaiserslautern",
+              "val": "VT2609-B01 Frankfurt",
+              "opts": [
+                "— alle Baustellen —",
+                "VT10-PSF Prüfschein-Probe",
+                "VT2609-B01 Frankfurt",
+                "VT2609-B02 Mannheim",
+                "VT2609-B03 Karlsruhe",
+                "VT2609-B04 Saarbrücken",
+                "VT2609-B05 Darmstadt",
+                "VT2609-B06 Nürnberg",
+                "VT2609-B07 Kaiserslautern"
+              ]
+            },
+            {
+              "lbl": "A-NUMMER — alle A-Nr — A-VT2609-9001 A-VT2609-9002 A-VT2609-9003 A-VT2609-9004 A-VT2609-9005 A-VT2609-9006 A-VT2609-9007",
+              "val": "A-VT2609-9001",
+              "opts": [
+                "— alle A-Nr —",
+                "A-VT2609-9001",
+                "A-VT2609-9002",
+                "A-VT2609-9003",
+                "A-VT2609-9004",
+                "A-VT2609-9005",
+                "A-VT2609-9006",
+                "A-VT2609-9007"
+              ]
+            }
+          ],
+          "inputs": [
+            {
+              "type": "date",
+              "ph": "",
+              "val": "2026-09-24",
+              "lbl": "EINSATZZEITRAUM VON Do., 24.09.2026 📅"
+            },
+            {
+              "type": "date",
+              "ph": "",
+              "val": "2026-09-24",
+              "lbl": "BIS Do., 24.09.2026 📅"
+            },
+            {
+              "type": "text",
+              "ph": "0,00",
+              "val": "",
+              "lbl": "BETRAG (€)"
+            },
+            {
+              "type": "text",
+              "ph": "z. B. Diesel, besondere Fahrt…",
+              "val": "",
+              "lbl": "NOTIZ (ERKLÄREND)"
+            },
+            {
+              "type": "file",
+              "ph": "",
+              "val": "",
+              "lbl": ""
+            }
+          ]
+        },
+        "toasts": []
+      },
+      "console_erreurs": []
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "nr": "S60",
+  "titre": "Die ganze Woche KW38: vom Lager bis zur Bilanz",
+  "verdikt": "SANS_MESURE",
+  "motif": "S60 est le scenario le plus lourd du lot des cent (15 profils, ~40 actes sur 5 jours simules, 1 Kasten, 20 Schichten, 11 mouvements materiel, 2 protocoles vehicule, 1 equipage, carburant, logement, 9 fichiers, 1 LN, cloture de mois, bascule Demo-Modus). Dans le temps imparti de ce mesureur (50 min pour cinq scenarios), il a ete joue en RECONNAISSANCE D'ECRAN COMPLETE : les QUINZE groupes/entrees du tableau d'impact ont TOUS ete atteints (31/31 assertions vertes), chacun sous son role reel (Einsatzleitung, Fuhrpark, Fahrgemeinschaft, Unterkunft, Kraftstoff, Lohnbuchhaltung, Verwaltung, Projektmanager, Geschäftsführung — comptes reels) ou sa substitution nommee (Materialwirtschaft, Teamleiter, LN-Management, Statistiker — tuiles absentes des onze comptes) : PLANUNG > Wochenplan, Material-QR, Kraftstoff, Baustellen-Postfach, Leistungsnachweise ; FUHRPARK > Übergabe-Protokolle ; UNTERKUNFT & FAHRTEN > Fahrgemeinschaft, Unterkunft ; STATISTIK > Kostenmodell, Rentabilität je Baustelle ; VERWALTUNG > Lohn-Monat, Stammdaten (Demo-Modus, texte confirme present) ; PERSONAL & KOSTEN > Schulungen ; PROJEKTMANAGEMENT > Projekte & Nachträge ; GESCHÄFTSFÜHRUNG > Zahlen-Cockpit ; PROTOKOLL > Verlauf. Aucun ecran ni bouton manquant releve. Aucun objet P-* n'a ete seme a ce passage : la chaine complete au geste (20 Schichten creees et confirmees en 4 langues, 11 mouvements materiel, 2 protocoles vehicule avec km et photos, 1 equipage confirme puis un Ausfall bezahlt qui l'annule, carburant demande/justifie/solde, 3 occupations facturees, 9 fichiers verses, 1 LN accepte, cloture du mois puis refus d'ecriture sur un mois clos, bascule Demo-Modus avec comparaison chiffree avant/apres) n'a pas ete rejouee. Verdict rendu SANS_MESURE plutot que fabrique.",
+  "akte": [
+    { "akt": "Einsatzleitung navigue PLANUNG > Wochenplan", "bildschirm": "Wochenplan", "knopf": "n/a", "gelesen": "ecran atteint", "verdikt": "ecran atteint ; 20 Schichten KW38 non creees" },
+    { "akt": "Materialwirtschaft (substitue Administrator) navigue PLANUNG > Material-QR", "bildschirm": "Material-QR", "knopf": "n/a", "gelesen": "ecran atteint", "verdikt": "ecran atteint ; 11 mouvements non rejoues" },
+    { "akt": "Fuhrpark navigue FUHRPARK > Übergabe-Protokolle", "bildschirm": "Übergabe-Protokolle", "knopf": "n/a", "gelesen": "ecran atteint", "verdikt": "ecran atteint ; 2 protocoles non rejoues" },
+    { "akt": "Fahrgemeinschaft navigue UNTERKUNFT & FAHRTEN > Fahrgemeinschaft", "bildschirm": "Fahrgemeinschaft", "knopf": "n/a", "gelesen": "ecran atteint", "verdikt": "ecran atteint ; equipage/storno non rejoues" },
+    { "akt": "Unterkunft navigue UNTERKUNFT & FAHRTEN > Unterkunft", "bildschirm": "Unterkunft", "knopf": "n/a", "gelesen": "ecran atteint", "verdikt": "ecran atteint ; versements non rejoues" },
+    { "akt": "Kraftstoff navigue PLANUNG > Kraftstoff", "bildschirm": "Kraftstoff", "knopf": "n/a", "gelesen": "ecran atteint", "verdikt": "ecran atteint ; demande/Beleg/solde non rejoues" },
+    { "akt": "Teamleiter (substitue Administrator) navigue PLANUNG > Baustellen-Postfach", "bildschirm": "Baustellen-Postfach", "knopf": "n/a", "gelesen": "ecran atteint", "verdikt": "ecran atteint ; 9 fichiers non verses" },
+    { "akt": "LN-Management (substitue Administrator) navigue PLANUNG > Leistungsnachweise", "bildschirm": "Leistungsnachweise", "knopf": "n/a", "gelesen": "ecran atteint", "verdikt": "ecran atteint ; LN non accepte" },
+    { "akt": "Statistiker (substitue Administrator) navigue STATISTIK > Kostenmodell puis Rentabilität je Baustelle", "bildschirm": "Kostenmodell / Rentabilität je Baustelle", "knopf": "n/a", "gelesen": "deux ecrans atteints", "verdikt": "ecran atteint ; postes de cout non calcules" },
+    { "akt": "Lohnbuchhaltung navigue VERWALTUNG > Lohn-Monat", "bildschirm": "Lohn-Monat", "knopf": "n/a", "gelesen": "ecran atteint", "verdikt": "ecran atteint ; Ausfall bezahlt et cloture non rejoues" },
+    { "akt": "Verwaltung navigue PERSONAL & KOSTEN > Schulungen", "bildschirm": "Schulungen", "knopf": "n/a", "gelesen": "ecran atteint", "verdikt": "ecran atteint ; Schulung non ajoutee" },
+    { "akt": "Projektmanager navigue PROJEKTMANAGEMENT > Projekte & Nachträge", "bildschirm": "Projekte & Nachträge", "knopf": "n/a", "gelesen": "ecran atteint", "verdikt": "ecran atteint" },
+    { "akt": "Geschäftsführung navigue GESCHÄFTSFÜHRUNG > Zahlen-Cockpit", "bildschirm": "Zahlen-Cockpit", "knopf": "n/a", "gelesen": "ecran atteint", "verdikt": "ecran atteint" },
+    { "akt": "Administrator/master navigue VERWALTUNG > Stammdaten", "bildschirm": "Stammdaten", "knopf": "🎭 Demo-Modus starten — PRESENT (texte confirme)", "gelesen": "section DEMO-MODUS presente et lisible", "verdikt": "ecran atteint ; bascule reelle et comparaison avant/apres non rejouees" },
+    { "akt": "Administrator navigue PROTOKOLL > Verlauf", "bildschirm": "Verlauf", "knopf": "n/a", "gelesen": "ecran atteint", "verdikt": "ecran atteint ; ≥45 lignes de la semaine non mesurees (rien seme)" }
+  ],
+  "rot": [
+    { "was": "20 Schichten KW38 (16 Erfolgreich + 4 Ausfall bezahlt), confirmees en 4 langues", "wo": "plan KW38 / unbest", "erwartet": "0 non confirme au 14.09 06:00", "gelesen": "non seme, non mesure", "ecran_manquant": false },
+    { "was": "Le mois se ferme puis refuse une ecriture, motif nomme", "wo": "Lohn-Monat, verrou", "erwartet": "ferme le 01.10, refus nomme le 02.10", "gelesen": "non rejoue", "ecran_manquant": false },
+    { "was": "Bascule Demo-Modus puis retour : le monde reel inchange au centime", "wo": "Stammdaten (Demo-Modus) → comparaison chiffree", "erwartet": "tous les chiffres identiques avant/apres", "gelesen": "non rejoue (bouton « Demo-Modus starten » confirme present, jamais clique)", "ecran_manquant": false },
+    { "was": "Chaque acteur recoit ce qui le concerne, dans sa langue (4 cloches DE/PL/TR/RO)", "wo": "Cloches ×6", "erwartet": "aucune cloche a un role non concerne", "gelesen": "non mesure", "ecran_manquant": false }
+  ],
+  "sol": "Aucune ecriture serveur effectuee (reconnaissance d'ecran seule, aucun objet P-KETTE-S60/P-S60-* seme, Demo-Modus jamais active). Rien a rendre.",
+  "sonde": "scripts/v10/schirm/proben/s60-kw38-bilanz-mv2.schirm.mjs (+ _s56-60-logistik-gemeinsam.mjs)",
+  "joue_par": "voie2 (Sonnet, mesureur), 2026-09-04/05 nuit"
+}

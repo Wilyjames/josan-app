@@ -1,0 +1,20 @@
+{
+  "nr": "S21",
+  "titre": "Der neue Mann : von der Stammdaten bis zur ersten Schicht",
+  "verdikt": "SANS_MESURE",
+  "motif": "Les cinq ecrans du tableau d'impact existent et repondent (verifie a l'ecran, roles master/lohn, Verwaltung, Einsatzleitung, Administrator) : VERWALTUNG>Stammdaten, PERSONAL & KOSTEN>Dokumente & Scheine (radar « nicht planbar » confirme present), PLANUNG>Wochenplan, PLANUNG>Leistungsnachweise, PROTOKOLL>Verlauf. Aucun ecran/bouton manquant. Elena Popa (p-a2-ma6) n'existe pas encore dans Stammdaten ; le bouton d'ajout d'un Mitarbeiter a ete repere et OUVRE (etat de formulaire local uniquement, JAMAIS de clic Speichern — aucune donnee n'a ete envoyee au serveur). La chaine complete du scenario (creation d'Elena avec Funktion/Vertragsart/Steuerklasse/langue/Grundlohn, depot des deux documents T1/T3, F5 en plein controle, refus puis acceptation de la Schicht KW37 avec motifs nommes, confirmation mobile en roumain, ligne LN) n'a pas ete rejouee au geste : le temps du lot (5 scenarios) n'a permis qu'une reconnaissance complete d'ecran plus la verification du radar planbar, pas la saisie multi-champs d'un formulaire de Stammdaten. Verdict rendu SANS_MESURE plutot que fabrique.",
+  "akte": [
+    { "akt": "master navigue VERWALTUNG > Stammdaten", "bildschirm": "Stammdaten", "knopf": "bouton d'ajout d'un Mitarbeiter — PRESENT, repere et OUVERT (aucun Speichern clique)", "gelesen": "« Elena Popa » absente de la liste (base d'exploitation reset le 04.09 au soir)", "verdikt": "ecran atteint ; sol non seme" },
+    { "akt": "Verwaltung navigue PERSONAL & KOSTEN > Dokumente & Scheine", "bildschirm": "Dokumente & Scheine — deux radars (nicht planbar / läuft demnächst ab)", "knopf": "n/a (lecture)", "gelesen": "le radar « nicht planbar » est present a l'ecran ; les libelles T1 (Sicherungsposten) / T3 (Erste-Hilfe) ne sont pas visibles dans les 500 premiers caracteres captures (a affiner)", "verdikt": "ecran atteint, mecanisme visible" },
+    { "akt": "Einsatzleitung navigue PLANUNG > Wochenplan", "bildschirm": "Wochenplan KW37", "knopf": "n/a (lecture seule a ce passage)", "gelesen": "navigation reussie (entree active = Wochenplan)", "verdikt": "ecran atteint ; refus/acceptation avec motif NON rejoues" },
+    { "akt": "Administrator navigue PLANUNG > Leistungsnachweise (compte lnb absent des 11 comptes de role — substitution consignee)", "bildschirm": "Leistungsnachweise", "knopf": "n/a", "gelesen": "navigation reussie", "verdikt": "ecran atteint" },
+    { "akt": "Administrator navigue PROTOKOLL > Verlauf (wer hat was getan)", "bildschirm": "Verlauf", "knopf": "n/a", "gelesen": "navigation reussie", "verdikt": "ecran atteint ; aucune ligne d'Elena a lire (rien seme)" }
+  ],
+  "rot": [
+    { "was": "Compteur « Wer ist nicht planbar » passant de 1 a 0 apres controle des deux documents", "wo": "PERSONAL & KOSTEN > Dokumente & Scheine, tuile nicht planbar", "erwartet": "1 -> 0 apres geprueft T1+T3", "gelesen": "non mesure (Elena non semee)", "ecran_manquant": false },
+    { "was": "Refus du Wochenplan nommant « T1 fehlt · T3 fehlt » puis acceptation", "wo": "Kasten B-A2-01, Wochenplan KW37", "erwartet": "refus motive puis Schicht posee", "gelesen": "non rejoue", "ecran_manquant": false }
+  ],
+  "sol": "Aucune ecriture serveur effectuee (formulaire d'ajout ouvert puis abandonne, jamais de Speichern). Rien a rendre.",
+  "sonde": "scripts/v10/schirm/proben/s21-hommes-lot-voie5.schirm.mjs (+ _s21-25-hommes-gemeinsam.mjs)",
+  "joue_par": "voie5 (Sonnet, mesureur), 2026-09-04 nuit"
+}

@@ -1,0 +1,210 @@
+{
+ "tor": "lohnRepository.konditionenSetzen",
+ "herkunft": "src/diagnose/gate-sweep.json#lohnRepository.konditionenSetzen (src/modules/lohn/repository.js:788)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "kondition": 6,
+  "akteur": 6,
+  "drole": 6,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "lohn: Stundenlöhne › Konditionen mit Gültig-ab",
+  "master: verlauf",
+  "gf: glocke",
+  "lohn: glocke",
+  "qm: Stundenlöhne › Konditionen mit Gültig-ab",
+  "gf: Stundenlöhne › Konditionen mit Gültig-ab"
+ ],
+ "exemplePassage": {
+  "id": "2026-12-03|lohn|passage|lohnRepository.konditionenSetzen#kontrolle",
+  "akteur": {
+   "profil": "lohn",
+   "konto": "p-rolle-lohn"
+  },
+  "eingabe": {
+   "kondition": {
+    "mitarbeiterId": "m03",
+    "art": "grundlohn",
+    "wert": 48,
+    "gueltigAb": "2026-12-01",
+    "notiz": "LAUF 4, Lohnsatz ab 01.12."
+   },
+   "akteur": "Sabine Krug",
+   "drole": "lohn"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Sabine Krug : une version datée du taux horaire (state:lohnkonditionen), série homme|art|fonction, avec sa date d'effet (lohnRepository.konditionenSetzen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-12-03|lohn|passage|lohnRepository.konditionenSetzen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "kondition",
+    "akteur",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-12-03|qm|falscher-akteur|lohnRepository.konditionenSetzen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "kondition",
+    "akteur",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-12-03|gf|veraltet|lohnRepository.konditionenSetzen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "kondition",
+    "akteur",
+    "drole",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-03|lohn|recht-entzogen|lohnRepository.konditionenSetzen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "kondition",
+    "akteur",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-12-03|lohn|monat-zu|lohnRepository.konditionenSetzen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "kondition",
+    "akteur",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-12-03|lohn|ohne-r2|lohnRepository.konditionenSetzen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "kondition",
+    "akteur",
+    "drole"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-12-01|lohn|kondition-doppelklick|M08#stoerung",
+   "rezept": {
+    "familie": "kondition-doppelklick",
+    "schirm": "loehne",
+    "schritte": [
+     {
+      "klick": "lohn-stundenloehne"
+     }
+    ],
+    "quelle": "fiche BE|lohn|lohn-stundenloehne de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste"
+   },
+   "eingabe": {
+    "mitarbeiter": "M08 Léa Martin",
+    "art": "grundlohn",
+    "wert": "44,40",
+    "gueltigAb": "2026-12-01",
+    "clics": 2
+   }
+  },
+  {
+   "id": "2026-12-01|lohn|kondition-oktober|M03#stoerung",
+   "rezept": {
+    "familie": "kondition-oktober",
+    "anker": [
+     "kondition.serie"
+    ]
+   },
+   "eingabe": {
+    "mitarbeiter": "M03 Camille Perrin",
+    "art": "grundlohn",
+    "wert": "48,00",
+    "gueltigAb": "2026-10-01"
+   }
+  },
+  {
+   "id": "2026-12-01|statistiker|kondition-november-falscher-akteur|M08#stoerung",
+   "rezept": {
+    "familie": "kondition-november-falscher-akteur",
+    "schirm": "loehne",
+    "anker": [
+     "kondition.speichern"
+    ],
+    "ankerQuelle": "KonditionenGueltigAb.jsx:271"
+   },
+   "eingabe": {
+    "mitarbeiter": "M08 Léa Martin",
+    "art": "grundlohn",
+    "wert": "44,40",
+    "gueltigAb": "2026-11-26",
+    "weg": "Basis, Sitzung des Statistikers",
+    "basis": {
+     "art": "rpc",
+     "rpc": "lohnsatz_schreiben"
+    }
+   }
+  },
+  {
+   "id": "2026-12-03|lohn|lohnsatz-gueltig-ab|M03#v3",
+   "rezept": {
+    "schirm": "lohnauto › Konditionen",
+    "schritte": [
+     {
+      "geh": "lohnauto"
+     },
+     {
+      "klick": ".seg button:nth-of-type(7)",
+      "nav": true
+     },
+     {
+      "klick": "kondition.neu",
+      "nav": true
+     },
+     {
+      "klick": "kondition.speichern"
+     }
+    ]
+   },
+   "eingabe": {
+    "maId": "m03",
+    "satzAlt": 45.6,
+    "satz": 48,
+    "gueltigAb": "2026-12-01"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "lohn",
+   "funktion": "Konditionen › Stundenlöhne — Grundlohn & Funktionszusatz",
+   "input": "Onglet Konditionen — table « STUNDENSÄTZE (BRUTTO €/H) — JE MITARBEITER & FUNKTION » (LohnBereich.jsx:1347-1378). Colonne « Std. » = Grundlohn de bas…",
+   "anker": "lohn-stundenloehne",
+   "szenario": "BE|lohn|lohn-stundenloehne"
+  }
+ ]
+}

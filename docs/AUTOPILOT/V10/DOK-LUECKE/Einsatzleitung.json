@@ -1,0 +1,5417 @@
+{
+  "rolle": "Einsatzleitung",
+  "gemessenAm": "2026-09-12T02:13:41.538Z",
+  "dauer_s": 64.7,
+  "abteilungen": [
+    "Einsatzleitung",
+    "Bestätigungen",
+    "Durchführung"
+  ],
+  "perioden": [
+    "Tag",
+    "Woche",
+    "Monat",
+    "Jahr"
+  ],
+  "luecken": [
+    {
+      "k": "K05",
+      "titel": "Chronik Objekt für Objekt (Objekt-Titel)"
+    },
+    {
+      "k": "K06",
+      "titel": "Soll und Ist in einer Zeile"
+    },
+    {
+      "k": "K07",
+      "titel": "Teil « Offene Posten » vorhanden"
+    },
+    {
+      "k": "K08",
+      "titel": "Teil « Korrekturen und Rücknahmen » vorhanden"
+    }
+  ],
+  "ergebnisse": [
+    {
+      "abteilung": "Einsatzleitung",
+      "art": "Tag",
+      "datum": "2026-10-05",
+      "angeboten": true,
+      "gewaehlt": true,
+      "aperçu": true,
+      "dauer_s": 3.7,
+      "dateiname": "Josan_Dokumentation_Einsatzleitung_Tag_2026-10-05.pdf",
+      "kriterien": [
+        {
+          "k": "K01",
+          "titel": "Woche als Zeitraum angeboten",
+          "ok": true,
+          "gelesen": "Tag · Woche · Monat · Jahr"
+        },
+        {
+          "k": "K02",
+          "titel": "Kennzahlen des Metiers (keine Verlaufszählung)",
+          "ok": true,
+          "gelesen": "BAUSTELLEN=0 · SCHICHTEN GEPLANT=0 · DURCHGEFÜHRT=0 · NICHT DURCHGEFÜHRT=0 · DURCHFÜHRUNG OFFEN=0 · STUNDEN GEPLANT=0:00 h · STUNDEN IST (ERFASST)=— · MITARBEITER=0 · LEISTUNGSNACHWEISE FEHLEN=0 · ZUSAGEN OFFEN=0"
+        },
+        {
+          "k": "K03",
+          "titel": "Datenstand vorläufig / endgültig genannt",
+          "ok": true,
+          "gelesen": "2026 19:05 STAND vorläufig Das ist Seite für Seite die Datei, die heruntergeladen oder gesendet wird"
+        },
+        {
+          "k": "K04",
+          "titel": "Teil « Auffälligkeiten » vorhanden",
+          "ok": true,
+          "gelesen": "Auffälligkeiten"
+        },
+        {
+          "k": "K05",
+          "titel": "Chronik Objekt für Objekt (Objekt-Titel)",
+          "ok": false,
+          "gelesen": "📄 Dokumentation — Einsatzleitung"
+        },
+        {
+          "k": "K06",
+          "titel": "Soll und Ist in einer Zeile",
+          "ok": false,
+          "gelesen": "POSTEN|AM ANFANG|AM ENDE ‖ DATUM|REGEL|OBJEKT|SEIT|HINWEIS"
+        },
+        {
+          "k": "K07",
+          "titel": "Teil « Offene Posten » vorhanden",
+          "ok": true,
+          "gelesen": "Offene Posten am Ende des Zeitraums"
+        },
+        {
+          "k": "K08",
+          "titel": "Teil « Korrekturen und Rücknahmen » vorhanden",
+          "ok": true,
+          "gelesen": "Korrekturen und Rücknahmen im Zeitraum"
+        },
+        {
+          "k": "K09",
+          "titel": "Teil « Anlagen » gesehen (Information)",
+          "ok": true,
+          "gelesen": "Anlagen"
+        },
+        {
+          "k": "K10",
+          "titel": "Verlauf nicht im Korpus, Vorgangsprotokoll nur auf Wunsch",
+          "ok": true,
+          "gelesen": "Verlauf im Korpus: nein · Option: ja"
+        },
+        {
+          "k": "K11",
+          "titel": "Keine Spalte « Weitere Angaben »",
+          "ok": true,
+          "gelesen": ""
+        },
+        {
+          "k": "K12",
+          "titel": "Fokus (ein Objekt) angeboten",
+          "ok": true,
+          "gelesen": "FOKUS"
+        },
+        {
+          "k": "K13",
+          "titel": "Variante « für den Auftraggeber » (Einsatzleitung)",
+          "ok": true,
+          "gelesen": "📄 Als PDF herunterladen · 🏗 Für den Auftraggeber (PDF)"
+        }
+      ],
+      "luecken": [
+        "K05",
+        "K06"
+      ],
+      "gelesen": {
+        "titel": "📄 Dokumentation — Einsatzleitung",
+        "untertitel": "Tag: 05.10.2026",
+        "meta": [
+          "ABTEILUNG Einsatzleitung",
+          "ZEITRAUM 05.10.2026 – 05.10.2026",
+          "ERSTELLT VON —",
+          "ROLLE Einsatzleitung",
+          "DATENSTAND 05.10.2026 19:05",
+          "STAND vorläufig"
+        ],
+        "titelfolge": [
+          "📄 Dokumentation — Einsatzleitung",
+          "Eröffnung und Schluss",
+          "Auffälligkeiten",
+          "Offene Posten am Ende des Zeitraums",
+          "Korrekturen und Rücknahmen im Zeitraum",
+          "Anlagen"
+        ],
+        "tabellen": [
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "AM ANFANG",
+              "AM ENDE"
+            ],
+            "zeilen": 3,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "REGEL",
+              "OBJEKT",
+              "SEIT",
+              "HINWEIS"
+            ],
+            "zeilen": 1,
+            "leer": false
+          }
+        ],
+        "kpis": [
+          {
+            "typ": "kpi",
+            "label": "BAUSTELLEN",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "SCHICHTEN GEPLANT",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "DURCHGEFÜHRT",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "NICHT DURCHGEFÜHRT",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "DURCHFÜHRUNG OFFEN",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "STUNDEN GEPLANT",
+            "wert": "0:00 h"
+          },
+          {
+            "typ": "kpi",
+            "label": "STUNDEN IST (ERFASST)",
+            "wert": "—"
+          },
+          {
+            "typ": "kpi",
+            "label": "MITARBEITER",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "LEISTUNGSNACHWEISE FEHLEN",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "ZUSAGEN OFFEN",
+            "wert": "0"
+          }
+        ],
+        "hinweise": [
+          "Das ist Seite für Seite die Datei, die heruntergeladen oder gesendet wird.",
+          "In diesem Zeitraum wurde in dieser Abteilung nichts erfasst. Das Dokument bleibt gültig: es belegt, dass keine Vorgänge vorliegen.",
+          "Regel dieser Abteilung (Anordnung vom 11.09.2026): es zählt ausschließlich der Mitarbeiter, der in der Spalte „Abgerechnet als“ steht. Erfasste Schichten im Zeitraum: 2 — davon ohne Eintrag in „Abgerechnet als“ und daher",
+          "Anordnung vom 11.09.2026: In dieser Abteilung zählt ausschließlich der Mitarbeiter, der in „Abgerechnet als“ steht. 2 Name(n), die im Zeitraum nur gemeldet und nie abgerechnet wurden, sind im Vorgangsprotokoll durch „[nu",
+          "Am Ende des Zeitraums ist nichts offen.",
+          "Keine Korrekturen in diesem Zeitraum.",
+          "Keine Belege in diesem Zeitraum."
+        ]
+      },
+      "kommandos": {
+        "labels": [
+          "ABTEILUNG 🧭 Einsatzleitung ✅ Bestätigungen 🏗 Durchführung",
+          "ZEITRAUM Tag Woche Monat Jahr",
+          "DATUM Mo., 05.10.2026 📅",
+          "FOKUS",
+          "MIT VORGANGSPROTOKOLL (ANHANG)",
+          "MIT BELEGEN (ZIP)",
+          "SENDEN AN Geschäftsführung Teamleiter Administrator"
+        ],
+        "checkboxen": [
+          "MIT VORGANGSPROTOKOLL (ANHANG)",
+          "MIT BELEGEN (ZIP)"
+        ],
+        "knoepfe": [
+          {
+            "text": "👁 Inhalt anzeigen",
+            "aus": false
+          },
+          {
+            "text": "📄 Als PDF herunterladen",
+            "aus": false
+          },
+          {
+            "text": "🏗 Für den Auftraggeber (PDF)",
+            "aus": false
+          },
+          {
+            "text": "📨 Senden",
+            "aus": false
+          }
+        ],
+        "inputs": [
+          {
+            "typ": "date",
+            "placeholder": "",
+            "label": "DATUM Mo., 05.10.2026 📅"
+          },
+          {
+            "typ": "text",
+            "placeholder": "Eine Baustelle, ein Fahrzeug, ein Artikel, ein Mitarbeiter — leer = alles",
+            "label": "FOKUS"
+          },
+          {
+            "typ": "checkbox",
+            "placeholder": "",
+            "label": "MIT VORGANGSPROTOKOLL (ANHANG)"
+          },
+          {
+            "typ": "checkbox",
+            "placeholder": "",
+            "label": "MIT BELEGEN (ZIP)"
+          }
+        ]
+      }
+    },
+    {
+      "abteilung": "Einsatzleitung",
+      "art": "Woche",
+      "datum": "2026-10-05",
+      "angeboten": true,
+      "gewaehlt": true,
+      "aperçu": true,
+      "dauer_s": 3.1,
+      "dateiname": "Josan_Dokumentation_Einsatzleitung_Woche_2026-W41.pdf",
+      "kriterien": [
+        {
+          "k": "K01",
+          "titel": "Woche als Zeitraum angeboten",
+          "ok": true,
+          "gelesen": "Tag · Woche · Monat · Jahr"
+        },
+        {
+          "k": "K02",
+          "titel": "Kennzahlen des Metiers (keine Verlaufszählung)",
+          "ok": true,
+          "gelesen": "BAUSTELLEN=0 · SCHICHTEN GEPLANT=0 · DURCHGEFÜHRT=0 · NICHT DURCHGEFÜHRT=0 · DURCHFÜHRUNG OFFEN=0 · STUNDEN GEPLANT=0:00 h · STUNDEN IST (ERFASST)=— · MITARBEITER=0 · LEISTUNGSNACHWEISE FEHLEN=0 · ZUSAGEN OFFEN=0"
+        },
+        {
+          "k": "K03",
+          "titel": "Datenstand vorläufig / endgültig genannt",
+          "ok": true,
+          "gelesen": "2026 09:00 STAND vorläufig Das ist Seite für Seite die Datei, die heruntergeladen oder gesendet wird"
+        },
+        {
+          "k": "K04",
+          "titel": "Teil « Auffälligkeiten » vorhanden",
+          "ok": true,
+          "gelesen": "Auffälligkeiten"
+        },
+        {
+          "k": "K05",
+          "titel": "Chronik Objekt für Objekt (Objekt-Titel)",
+          "ok": false,
+          "gelesen": "📄 Dokumentation — Einsatzleitung"
+        },
+        {
+          "k": "K06",
+          "titel": "Soll und Ist in einer Zeile",
+          "ok": false,
+          "gelesen": "POSTEN|AM ANFANG|AM ENDE ‖ DATUM|REGEL|OBJEKT|SEIT|HINWEIS ‖ DATUM|ZEIT|WER|AKTION|WAS|GRUND"
+        },
+        {
+          "k": "K07",
+          "titel": "Teil « Offene Posten » vorhanden",
+          "ok": true,
+          "gelesen": "Offene Posten am Ende des Zeitraums"
+        },
+        {
+          "k": "K08",
+          "titel": "Teil « Korrekturen und Rücknahmen » vorhanden",
+          "ok": true,
+          "gelesen": "Korrekturen und Rücknahmen im Zeitraum"
+        },
+        {
+          "k": "K09",
+          "titel": "Teil « Anlagen » gesehen (Information)",
+          "ok": true,
+          "gelesen": "Anlagen"
+        },
+        {
+          "k": "K10",
+          "titel": "Verlauf nicht im Korpus, Vorgangsprotokoll nur auf Wunsch",
+          "ok": true,
+          "gelesen": "Verlauf im Korpus: nein · Option: ja"
+        },
+        {
+          "k": "K11",
+          "titel": "Keine Spalte « Weitere Angaben »",
+          "ok": true,
+          "gelesen": ""
+        },
+        {
+          "k": "K12",
+          "titel": "Fokus (ein Objekt) angeboten",
+          "ok": true,
+          "gelesen": "FOKUS"
+        },
+        {
+          "k": "K13",
+          "titel": "Variante « für den Auftraggeber » (Einsatzleitung)",
+          "ok": true,
+          "gelesen": "📄 Als PDF herunterladen · 🏗 Für den Auftraggeber (PDF)"
+        }
+      ],
+      "luecken": [
+        "K05",
+        "K06"
+      ],
+      "gelesen": {
+        "titel": "📄 Dokumentation — Einsatzleitung",
+        "untertitel": "Woche: KW 41/2026",
+        "meta": [
+          "ABTEILUNG Einsatzleitung",
+          "ZEITRAUM 05.10.2026 – 11.10.2026",
+          "ERSTELLT VON —",
+          "ROLLE Einsatzleitung",
+          "DATENSTAND 08.10.2026 09:00",
+          "STAND vorläufig"
+        ],
+        "titelfolge": [
+          "📄 Dokumentation — Einsatzleitung",
+          "Eröffnung und Schluss",
+          "Auffälligkeiten",
+          "Offene Posten am Ende des Zeitraums",
+          "Korrekturen und Rücknahmen im Zeitraum",
+          "Anlagen"
+        ],
+        "tabellen": [
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "AM ANFANG",
+              "AM ENDE"
+            ],
+            "zeilen": 3,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "REGEL",
+              "OBJEKT",
+              "SEIT",
+              "HINWEIS"
+            ],
+            "zeilen": 1,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "ZEIT",
+              "WER",
+              "AKTION",
+              "WAS",
+              "GRUND"
+            ],
+            "zeilen": 7,
+            "leer": false
+          }
+        ],
+        "kpis": [
+          {
+            "typ": "kpi",
+            "label": "BAUSTELLEN",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "SCHICHTEN GEPLANT",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "DURCHGEFÜHRT",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "NICHT DURCHGEFÜHRT",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "DURCHFÜHRUNG OFFEN",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "STUNDEN GEPLANT",
+            "wert": "0:00 h"
+          },
+          {
+            "typ": "kpi",
+            "label": "STUNDEN IST (ERFASST)",
+            "wert": "—"
+          },
+          {
+            "typ": "kpi",
+            "label": "MITARBEITER",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "LEISTUNGSNACHWEISE FEHLEN",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "ZUSAGEN OFFEN",
+            "wert": "0"
+          }
+        ],
+        "hinweise": [
+          "Das ist Seite für Seite die Datei, die heruntergeladen oder gesendet wird.",
+          "In diesem Zeitraum wurde in dieser Abteilung nichts erfasst. Das Dokument bleibt gültig: es belegt, dass keine Vorgänge vorliegen.",
+          "Regel dieser Abteilung (Anordnung vom 11.09.2026): es zählt ausschließlich der Mitarbeiter, der in der Spalte „Abgerechnet als“ steht. Erfasste Schichten im Zeitraum: 27 — davon ohne Eintrag in „Abgerechnet als“ und dahe",
+          "Anordnung vom 11.09.2026: In dieser Abteilung zählt ausschließlich der Mitarbeiter, der in „Abgerechnet als“ steht. 14 Name(n), die im Zeitraum nur gemeldet und nie abgerechnet wurden, sind im Vorgangsprotokoll durch „[n",
+          "Am Ende des Zeitraums ist nichts offen.",
+          "Keine Belege in diesem Zeitraum."
+        ]
+      },
+      "kommandos": {
+        "labels": [
+          "ABTEILUNG 🧭 Einsatzleitung ✅ Bestätigungen 🏗 Durchführung",
+          "ZEITRAUM Tag Woche Monat Jahr",
+          "DATUM Mo., 05.10.2026 📅",
+          "FOKUS",
+          "MIT VORGANGSPROTOKOLL (ANHANG)",
+          "MIT BELEGEN (ZIP)",
+          "SENDEN AN Geschäftsführung Teamleiter Administrator"
+        ],
+        "checkboxen": [
+          "MIT VORGANGSPROTOKOLL (ANHANG)",
+          "MIT BELEGEN (ZIP)"
+        ],
+        "knoepfe": [
+          {
+            "text": "👁 Inhalt anzeigen",
+            "aus": false
+          },
+          {
+            "text": "📄 Als PDF herunterladen",
+            "aus": false
+          },
+          {
+            "text": "🏗 Für den Auftraggeber (PDF)",
+            "aus": false
+          },
+          {
+            "text": "📨 Senden",
+            "aus": false
+          }
+        ],
+        "inputs": [
+          {
+            "typ": "date",
+            "placeholder": "",
+            "label": "DATUM Mo., 05.10.2026 📅"
+          },
+          {
+            "typ": "text",
+            "placeholder": "Eine Baustelle, ein Fahrzeug, ein Artikel, ein Mitarbeiter — leer = alles",
+            "label": "FOKUS"
+          },
+          {
+            "typ": "checkbox",
+            "placeholder": "",
+            "label": "MIT VORGANGSPROTOKOLL (ANHANG)"
+          },
+          {
+            "typ": "checkbox",
+            "placeholder": "",
+            "label": "MIT BELEGEN (ZIP)"
+          }
+        ]
+      }
+    },
+    {
+      "abteilung": "Einsatzleitung",
+      "art": "Monat",
+      "datum": "2026-10-05",
+      "angeboten": true,
+      "gewaehlt": true,
+      "aperçu": true,
+      "dauer_s": 3,
+      "dateiname": "Josan_Dokumentation_Einsatzleitung_Monat_2026-10.pdf",
+      "kriterien": [
+        {
+          "k": "K01",
+          "titel": "Woche als Zeitraum angeboten",
+          "ok": true,
+          "gelesen": "Tag · Woche · Monat · Jahr"
+        },
+        {
+          "k": "K02",
+          "titel": "Kennzahlen des Metiers (keine Verlaufszählung)",
+          "ok": true,
+          "gelesen": "BAUSTELLEN=0 · SCHICHTEN GEPLANT=0 · DURCHGEFÜHRT=0 · NICHT DURCHGEFÜHRT=0 · DURCHFÜHRUNG OFFEN=0 · STUNDEN GEPLANT=0:00 h · STUNDEN IST (ERFASST)=— · MITARBEITER=0 · LEISTUNGSNACHWEISE FEHLEN=0 · ZUSAGEN OFFEN=0"
+        },
+        {
+          "k": "K03",
+          "titel": "Datenstand vorläufig / endgültig genannt",
+          "ok": true,
+          "gelesen": "2026 09:00 STAND vorläufig Das ist Seite für Seite die Datei, die heruntergeladen oder gesendet wird"
+        },
+        {
+          "k": "K04",
+          "titel": "Teil « Auffälligkeiten » vorhanden",
+          "ok": true,
+          "gelesen": "Auffälligkeiten"
+        },
+        {
+          "k": "K05",
+          "titel": "Chronik Objekt für Objekt (Objekt-Titel)",
+          "ok": false,
+          "gelesen": "📄 Dokumentation — Einsatzleitung"
+        },
+        {
+          "k": "K06",
+          "titel": "Soll und Ist in einer Zeile",
+          "ok": false,
+          "gelesen": "POSTEN|AM ANFANG|AM ENDE ‖ DATUM|REGEL|OBJEKT|SEIT|HINWEIS ‖ DATUM|ZEIT|WER|AKTION|WAS|GRUND"
+        },
+        {
+          "k": "K07",
+          "titel": "Teil « Offene Posten » vorhanden",
+          "ok": true,
+          "gelesen": "Offene Posten am Ende des Zeitraums"
+        },
+        {
+          "k": "K08",
+          "titel": "Teil « Korrekturen und Rücknahmen » vorhanden",
+          "ok": true,
+          "gelesen": "Korrekturen und Rücknahmen im Zeitraum"
+        },
+        {
+          "k": "K09",
+          "titel": "Teil « Anlagen » gesehen (Information)",
+          "ok": true,
+          "gelesen": "Anlagen"
+        },
+        {
+          "k": "K10",
+          "titel": "Verlauf nicht im Korpus, Vorgangsprotokoll nur auf Wunsch",
+          "ok": true,
+          "gelesen": "Verlauf im Korpus: nein · Option: ja"
+        },
+        {
+          "k": "K11",
+          "titel": "Keine Spalte « Weitere Angaben »",
+          "ok": true,
+          "gelesen": ""
+        },
+        {
+          "k": "K12",
+          "titel": "Fokus (ein Objekt) angeboten",
+          "ok": true,
+          "gelesen": "FOKUS"
+        },
+        {
+          "k": "K13",
+          "titel": "Variante « für den Auftraggeber » (Einsatzleitung)",
+          "ok": true,
+          "gelesen": "📄 Als PDF herunterladen · 🏗 Für den Auftraggeber (PDF)"
+        }
+      ],
+      "luecken": [
+        "K05",
+        "K06"
+      ],
+      "gelesen": {
+        "titel": "📄 Dokumentation — Einsatzleitung",
+        "untertitel": "Monat: Oktober 2026",
+        "meta": [
+          "ABTEILUNG Einsatzleitung",
+          "ZEITRAUM 01.10.2026 – 31.10.2026",
+          "ERSTELLT VON —",
+          "ROLLE Einsatzleitung",
+          "DATENSTAND 12.10.2026 09:00",
+          "STAND vorläufig"
+        ],
+        "titelfolge": [
+          "📄 Dokumentation — Einsatzleitung",
+          "Eröffnung und Schluss",
+          "Auffälligkeiten",
+          "Offene Posten am Ende des Zeitraums",
+          "Korrekturen und Rücknahmen im Zeitraum",
+          "Anlagen"
+        ],
+        "tabellen": [
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "AM ANFANG",
+              "AM ENDE"
+            ],
+            "zeilen": 3,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "REGEL",
+              "OBJEKT",
+              "SEIT",
+              "HINWEIS"
+            ],
+            "zeilen": 1,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "ZEIT",
+              "WER",
+              "AKTION",
+              "WAS",
+              "GRUND"
+            ],
+            "zeilen": 8,
+            "leer": false
+          }
+        ],
+        "kpis": [
+          {
+            "typ": "kpi",
+            "label": "BAUSTELLEN",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "SCHICHTEN GEPLANT",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "DURCHGEFÜHRT",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "NICHT DURCHGEFÜHRT",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "DURCHFÜHRUNG OFFEN",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "STUNDEN GEPLANT",
+            "wert": "0:00 h"
+          },
+          {
+            "typ": "kpi",
+            "label": "STUNDEN IST (ERFASST)",
+            "wert": "—"
+          },
+          {
+            "typ": "kpi",
+            "label": "MITARBEITER",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "LEISTUNGSNACHWEISE FEHLEN",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "ZUSAGEN OFFEN",
+            "wert": "0"
+          }
+        ],
+        "hinweise": [
+          "Das ist Seite für Seite die Datei, die heruntergeladen oder gesendet wird.",
+          "In diesem Zeitraum wurde in dieser Abteilung nichts erfasst. Das Dokument bleibt gültig: es belegt, dass keine Vorgänge vorliegen.",
+          "Regel dieser Abteilung (Anordnung vom 11.09.2026): es zählt ausschließlich der Mitarbeiter, der in der Spalte „Abgerechnet als“ steht. Erfasste Schichten im Zeitraum: 77 — davon ohne Eintrag in „Abgerechnet als“ und dahe",
+          "Anordnung vom 11.09.2026: In dieser Abteilung zählt ausschließlich der Mitarbeiter, der in „Abgerechnet als“ steht. 15 Name(n), die im Zeitraum nur gemeldet und nie abgerechnet wurden, sind im Vorgangsprotokoll durch „[n",
+          "Am Ende des Zeitraums ist nichts offen.",
+          "Keine Belege in diesem Zeitraum."
+        ]
+      },
+      "kommandos": {
+        "labels": [
+          "ABTEILUNG 🧭 Einsatzleitung ✅ Bestätigungen 🏗 Durchführung",
+          "ZEITRAUM Tag Woche Monat Jahr",
+          "DATUM Mo., 05.10.2026 📅",
+          "FOKUS",
+          "MIT VORGANGSPROTOKOLL (ANHANG)",
+          "MIT BELEGEN (ZIP)",
+          "SENDEN AN Geschäftsführung Teamleiter Administrator"
+        ],
+        "checkboxen": [
+          "MIT VORGANGSPROTOKOLL (ANHANG)",
+          "MIT BELEGEN (ZIP)"
+        ],
+        "knoepfe": [
+          {
+            "text": "👁 Inhalt anzeigen",
+            "aus": false
+          },
+          {
+            "text": "📄 Als PDF herunterladen",
+            "aus": false
+          },
+          {
+            "text": "🏗 Für den Auftraggeber (PDF)",
+            "aus": false
+          },
+          {
+            "text": "📨 Senden",
+            "aus": false
+          }
+        ],
+        "inputs": [
+          {
+            "typ": "date",
+            "placeholder": "",
+            "label": "DATUM Mo., 05.10.2026 📅"
+          },
+          {
+            "typ": "text",
+            "placeholder": "Eine Baustelle, ein Fahrzeug, ein Artikel, ein Mitarbeiter — leer = alles",
+            "label": "FOKUS"
+          },
+          {
+            "typ": "checkbox",
+            "placeholder": "",
+            "label": "MIT VORGANGSPROTOKOLL (ANHANG)"
+          },
+          {
+            "typ": "checkbox",
+            "placeholder": "",
+            "label": "MIT BELEGEN (ZIP)"
+          }
+        ]
+      }
+    },
+    {
+      "abteilung": "Einsatzleitung",
+      "art": "Jahr",
+      "datum": "2026-10-05",
+      "angeboten": true,
+      "gewaehlt": true,
+      "aperçu": true,
+      "dauer_s": 2.2,
+      "dateiname": "Josan_Dokumentation_Einsatzleitung_Jahr_2026.pdf",
+      "kriterien": [
+        {
+          "k": "K01",
+          "titel": "Woche als Zeitraum angeboten",
+          "ok": true,
+          "gelesen": "Tag · Woche · Monat · Jahr"
+        },
+        {
+          "k": "K02",
+          "titel": "Kennzahlen des Metiers (keine Verlaufszählung)",
+          "ok": true,
+          "gelesen": "BAUSTELLEN=1 · SCHICHTEN GEPLANT=1 · DURCHGEFÜHRT=1 · NICHT DURCHGEFÜHRT=0 · DURCHFÜHRUNG OFFEN=0 · STUNDEN GEPLANT=11:00 h · STUNDEN IST (ERFASST)=0:00 h · MITARBEITER=1 · LEISTUNGSNACHWEISE FEHLEN=0 · ZUSAGEN OFFEN=0"
+        },
+        {
+          "k": "K03",
+          "titel": "Datenstand vorläufig / endgültig genannt",
+          "ok": true,
+          "gelesen": "2026 09:00 STAND vorläufig Das ist Seite für Seite die Datei, die heruntergeladen oder gesendet wird"
+        },
+        {
+          "k": "K04",
+          "titel": "Teil « Auffälligkeiten » vorhanden",
+          "ok": true,
+          "gelesen": "Auffälligkeiten"
+        },
+        {
+          "k": "K05",
+          "titel": "Chronik Objekt für Objekt (Objekt-Titel)",
+          "ok": true,
+          "gelesen": "📄 Dokumentation — Einsatzleitung · VT2609-B01 Frankfurt · Monat für Monat · Material auf dieser Baustelle · Kraftstoff-Vorgänge dieser Baustelle · Zusammenfassung VT2609-B01 Frankfurt"
+        },
+        {
+          "k": "K06",
+          "titel": "Soll und Ist in einer Zeile",
+          "ok": false,
+          "gelesen": "POSTEN|AM ANFANG|AM ENDE ‖ DATUM|REGEL|OBJEKT|SEIT|HINWEIS ‖ MONAT|EINSATZTAGE|SCHICHTEN|DURCHGEFÜHRT|NICHT DURCHGEFÜHRT|STD. GEPLANT|STD. IST|LN FEHLT ‖ DATUM|ART|ARTIKEL|MENGE|AN / VON|ZUSTAND ‖ DATUM|MITARBEITER|STATUS ‖ POSTEN|WERT"
+        },
+        {
+          "k": "K07",
+          "titel": "Teil « Offene Posten » vorhanden",
+          "ok": true,
+          "gelesen": "Offene Posten am Ende des Zeitraums"
+        },
+        {
+          "k": "K08",
+          "titel": "Teil « Korrekturen und Rücknahmen » vorhanden",
+          "ok": true,
+          "gelesen": "Korrekturen und Rücknahmen im Zeitraum"
+        },
+        {
+          "k": "K09",
+          "titel": "Teil « Anlagen » gesehen (Information)",
+          "ok": true,
+          "gelesen": "Anlagen"
+        },
+        {
+          "k": "K10",
+          "titel": "Verlauf nicht im Korpus, Vorgangsprotokoll nur auf Wunsch",
+          "ok": true,
+          "gelesen": "Verlauf im Korpus: nein · Option: ja"
+        },
+        {
+          "k": "K11",
+          "titel": "Keine Spalte « Weitere Angaben »",
+          "ok": true,
+          "gelesen": ""
+        },
+        {
+          "k": "K12",
+          "titel": "Fokus (ein Objekt) angeboten",
+          "ok": true,
+          "gelesen": "FOKUS"
+        },
+        {
+          "k": "K13",
+          "titel": "Variante « für den Auftraggeber » (Einsatzleitung)",
+          "ok": true,
+          "gelesen": "📄 Als PDF herunterladen · 🏗 Für den Auftraggeber (PDF)"
+        }
+      ],
+      "luecken": [
+        "K06"
+      ],
+      "gelesen": {
+        "titel": "📄 Dokumentation — Einsatzleitung",
+        "untertitel": "Jahr: 2026",
+        "meta": [
+          "ABTEILUNG Einsatzleitung",
+          "ZEITRAUM 01.01.2026 – 31.12.2026",
+          "ERSTELLT VON —",
+          "ROLLE Einsatzleitung",
+          "DATENSTAND 12.10.2026 09:00",
+          "STAND vorläufig"
+        ],
+        "titelfolge": [
+          "📄 Dokumentation — Einsatzleitung",
+          "Eröffnung und Schluss",
+          "Auffälligkeiten",
+          "VT2609-B01 Frankfurt",
+          "Monat für Monat",
+          "Material auf dieser Baustelle",
+          "Kraftstoff-Vorgänge dieser Baustelle",
+          "Zusammenfassung VT2609-B01 Frankfurt",
+          "Offene Posten am Ende des Zeitraums",
+          "Korrekturen und Rücknahmen im Zeitraum",
+          "Anlagen"
+        ],
+        "tabellen": [
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "AM ANFANG",
+              "AM ENDE"
+            ],
+            "zeilen": 3,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "REGEL",
+              "OBJEKT",
+              "SEIT",
+              "HINWEIS"
+            ],
+            "zeilen": 1,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "MONAT",
+              "EINSATZTAGE",
+              "SCHICHTEN",
+              "DURCHGEFÜHRT",
+              "NICHT DURCHGEFÜHRT",
+              "STD. GEPLANT",
+              "STD. IST",
+              "LN FEHLT"
+            ],
+            "zeilen": 1,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "ART",
+              "ARTIKEL",
+              "MENGE",
+              "AN / VON",
+              "ZUSTAND"
+            ],
+            "zeilen": 6,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "MITARBEITER",
+              "STATUS"
+            ],
+            "zeilen": 6,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "ZEIT",
+              "WER",
+              "AKTION",
+              "WAS",
+              "GRUND"
+            ],
+            "zeilen": 8,
+            "leer": false
+          }
+        ],
+        "kpis": [
+          {
+            "typ": "kpi",
+            "label": "BAUSTELLEN",
+            "wert": "1"
+          },
+          {
+            "typ": "kpi",
+            "label": "SCHICHTEN GEPLANT",
+            "wert": "1"
+          },
+          {
+            "typ": "kpi",
+            "label": "DURCHGEFÜHRT",
+            "wert": "1"
+          },
+          {
+            "typ": "kpi",
+            "label": "NICHT DURCHGEFÜHRT",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "DURCHFÜHRUNG OFFEN",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "STUNDEN GEPLANT",
+            "wert": "11:00 h"
+          },
+          {
+            "typ": "kpi",
+            "label": "STUNDEN IST (ERFASST)",
+            "wert": "0:00 h"
+          },
+          {
+            "typ": "kpi",
+            "label": "MITARBEITER",
+            "wert": "1"
+          },
+          {
+            "typ": "kpi",
+            "label": "LEISTUNGSNACHWEISE FEHLEN",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "ZUSAGEN OFFEN",
+            "wert": "0"
+          }
+        ],
+        "hinweise": [
+          "Das ist Seite für Seite die Datei, die heruntergeladen oder gesendet wird.",
+          "Regel dieser Abteilung (Anordnung vom 11.09.2026): es zählt ausschließlich der Mitarbeiter, der in der Spalte „Abgerechnet als“ steht. Erfasste Schichten im Zeitraum: 162 — davon ohne Eintrag in „Abgerechnet als“ und dah",
+          "Anordnung vom 11.09.2026: In dieser Abteilung zählt ausschließlich der Mitarbeiter, der in „Abgerechnet als“ steht. 14 Name(n), die im Zeitraum nur gemeldet und nie abgerechnet wurden, sind im Vorgangsprotokoll durch „[n",
+          "Am Ende des Zeitraums ist nichts offen.",
+          "Keine Belege in diesem Zeitraum."
+        ]
+      },
+      "kommandos": {
+        "labels": [
+          "ABTEILUNG 🧭 Einsatzleitung ✅ Bestätigungen 🏗 Durchführung",
+          "ZEITRAUM Tag Woche Monat Jahr",
+          "DATUM Mo., 05.10.2026 📅",
+          "FOKUS",
+          "MIT VORGANGSPROTOKOLL (ANHANG)",
+          "MIT BELEGEN (ZIP)",
+          "SENDEN AN Geschäftsführung Teamleiter Administrator"
+        ],
+        "checkboxen": [
+          "MIT VORGANGSPROTOKOLL (ANHANG)",
+          "MIT BELEGEN (ZIP)"
+        ],
+        "knoepfe": [
+          {
+            "text": "👁 Inhalt anzeigen",
+            "aus": false
+          },
+          {
+            "text": "📄 Als PDF herunterladen",
+            "aus": false
+          },
+          {
+            "text": "🏗 Für den Auftraggeber (PDF)",
+            "aus": false
+          },
+          {
+            "text": "📨 Senden",
+            "aus": false
+          }
+        ],
+        "inputs": [
+          {
+            "typ": "date",
+            "placeholder": "",
+            "label": "DATUM Mo., 05.10.2026 📅"
+          },
+          {
+            "typ": "text",
+            "placeholder": "Eine Baustelle, ein Fahrzeug, ein Artikel, ein Mitarbeiter — leer = alles",
+            "label": "FOKUS"
+          },
+          {
+            "typ": "checkbox",
+            "placeholder": "",
+            "label": "MIT VORGANGSPROTOKOLL (ANHANG)"
+          },
+          {
+            "typ": "checkbox",
+            "placeholder": "",
+            "label": "MIT BELEGEN (ZIP)"
+          }
+        ]
+      }
+    },
+    {
+      "abteilung": "Bestätigungen",
+      "art": "Tag",
+      "datum": "2026-10-05",
+      "angeboten": true,
+      "gewaehlt": true,
+      "aperçu": true,
+      "dauer_s": 2.2,
+      "dateiname": "Josan_Dokumentation_Best-tigungen_Tag_2026-10-05.pdf",
+      "kriterien": [
+        {
+          "k": "K01",
+          "titel": "Woche als Zeitraum angeboten",
+          "ok": true,
+          "gelesen": "Tag · Woche · Monat · Jahr"
+        },
+        {
+          "k": "K02",
+          "titel": "Kennzahlen des Metiers (keine Verlaufszählung)",
+          "ok": true,
+          "gelesen": "BAUSTELLEN=2 · SCHICHTEN GEPLANT=2 · DURCHGEFÜHRT=2 · NICHT DURCHGEFÜHRT=0 · DURCHFÜHRUNG OFFEN=0 · STUNDEN GEPLANT=8:10 h · STUNDEN IST (ERFASST)=0:00 h · MITARBEITER=2 · LEISTUNGSNACHWEISE FEHLEN=0 · ZUSAGEN OFFEN=0"
+        },
+        {
+          "k": "K03",
+          "titel": "Datenstand vorläufig / endgültig genannt",
+          "ok": true,
+          "gelesen": "2026 19:05 STAND vorläufig Das ist Seite für Seite die Datei, die heruntergeladen oder gesendet wird"
+        },
+        {
+          "k": "K04",
+          "titel": "Teil « Auffälligkeiten » vorhanden",
+          "ok": true,
+          "gelesen": "Auffälligkeiten"
+        },
+        {
+          "k": "K05",
+          "titel": "Chronik Objekt für Objekt (Objekt-Titel)",
+          "ok": true,
+          "gelesen": "📄 Dokumentation — Bestätigungen · Zusagen je Mitarbeiter · VT2609-B01 Frankfurt · Montag, 05.10.2026 · Zusammenfassung VT2609-B01 Frankfurt · VT2609-B07 Kaiserslautern · Montag, 05.10.2026 · Zusammenfassung VT2609-B07 Kaiserslautern"
+        },
+        {
+          "k": "K06",
+          "titel": "Soll und Ist in einer Zeile",
+          "ok": true,
+          "gelesen": "POSTEN|AM ANFANG|AM ENDE ‖ MITARBEITER|SCHICHTEN|BESTÄTIGT|ABGELEHNT|OFFEN|VORLAUF DER ZUSAGE|GRÜNDE DER ABSAGEN ‖ UHRZEIT|FUNKTION|MITARBEITER|PLAN|ZUSAGE|DURCHFÜHRUNG|LN ‖ POSTEN|WERT ‖ UHRZEIT|FUNKTION|MITARBEITER|PLAN|ZUSAGE|DURCHFÜHRUNG|LN ‖ POSTEN|WERT"
+        },
+        {
+          "k": "K07",
+          "titel": "Teil « Offene Posten » vorhanden",
+          "ok": true,
+          "gelesen": "Offene Posten am Ende des Zeitraums"
+        },
+        {
+          "k": "K08",
+          "titel": "Teil « Korrekturen und Rücknahmen » vorhanden",
+          "ok": true,
+          "gelesen": "Korrekturen und Rücknahmen im Zeitraum"
+        },
+        {
+          "k": "K09",
+          "titel": "Teil « Anlagen » gesehen (Information)",
+          "ok": true,
+          "gelesen": "Anlagen"
+        },
+        {
+          "k": "K10",
+          "titel": "Verlauf nicht im Korpus, Vorgangsprotokoll nur auf Wunsch",
+          "ok": true,
+          "gelesen": "Verlauf im Korpus: nein · Option: ja"
+        },
+        {
+          "k": "K11",
+          "titel": "Keine Spalte « Weitere Angaben »",
+          "ok": true,
+          "gelesen": ""
+        },
+        {
+          "k": "K12",
+          "titel": "Fokus (ein Objekt) angeboten",
+          "ok": true,
+          "gelesen": "FOKUS"
+        },
+        {
+          "k": "K14",
+          "titel": "Bestätigung/Durchführung = Sicht der Einsatzleitungs-Chronik",
+          "ok": true,
+          "gelesen": "📄 Dokumentation — Bestätigungen · Eröffnung und Schluss · Auffälligkeiten · Zusagen je Mitarbeiter · VT2609-B01 Frankfurt · Montag, 05.10.2026 · Zusammenfassung VT2609-B01 Frankfurt · VT2609-B07 Kaiserslautern"
+        }
+      ],
+      "luecken": [],
+      "gelesen": {
+        "titel": "📄 Dokumentation — Bestätigungen",
+        "untertitel": "Tag: 05.10.2026",
+        "meta": [
+          "ABTEILUNG Bestätigungen",
+          "ZEITRAUM 05.10.2026 – 05.10.2026",
+          "ERSTELLT VON —",
+          "ROLLE Einsatzleitung",
+          "DATENSTAND 05.10.2026 19:05",
+          "STAND vorläufig"
+        ],
+        "titelfolge": [
+          "📄 Dokumentation — Bestätigungen",
+          "Eröffnung und Schluss",
+          "Auffälligkeiten",
+          "Zusagen je Mitarbeiter",
+          "VT2609-B01 Frankfurt",
+          "Montag, 05.10.2026",
+          "Zusammenfassung VT2609-B01 Frankfurt",
+          "VT2609-B07 Kaiserslautern",
+          "Montag, 05.10.2026",
+          "Zusammenfassung VT2609-B07 Kaiserslautern",
+          "Offene Posten am Ende des Zeitraums",
+          "Korrekturen und Rücknahmen im Zeitraum",
+          "Anlagen"
+        ],
+        "tabellen": [
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "AM ANFANG",
+              "AM ENDE"
+            ],
+            "zeilen": 3,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "MITARBEITER",
+              "SCHICHTEN",
+              "BESTÄTIGT",
+              "ABGELEHNT",
+              "OFFEN",
+              "VORLAUF DER ZUSAGE",
+              "GRÜNDE DER ABSAGEN"
+            ],
+            "zeilen": 2,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "UHRZEIT",
+              "FUNKTION",
+              "MITARBEITER",
+              "PLAN",
+              "ZUSAGE",
+              "DURCHFÜHRUNG",
+              "LN"
+            ],
+            "zeilen": 1,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "UHRZEIT",
+              "FUNKTION",
+              "MITARBEITER",
+              "PLAN",
+              "ZUSAGE",
+              "DURCHFÜHRUNG",
+              "LN"
+            ],
+            "zeilen": 1,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          }
+        ],
+        "kpis": [
+          {
+            "typ": "kpi",
+            "label": "BAUSTELLEN",
+            "wert": "2"
+          },
+          {
+            "typ": "kpi",
+            "label": "SCHICHTEN GEPLANT",
+            "wert": "2"
+          },
+          {
+            "typ": "kpi",
+            "label": "DURCHGEFÜHRT",
+            "wert": "2"
+          },
+          {
+            "typ": "kpi",
+            "label": "NICHT DURCHGEFÜHRT",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "DURCHFÜHRUNG OFFEN",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "STUNDEN GEPLANT",
+            "wert": "8:10 h"
+          },
+          {
+            "typ": "kpi",
+            "label": "STUNDEN IST (ERFASST)",
+            "wert": "0:00 h"
+          },
+          {
+            "typ": "kpi",
+            "label": "MITARBEITER",
+            "wert": "2"
+          },
+          {
+            "typ": "kpi",
+            "label": "LEISTUNGSNACHWEISE FEHLEN",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "ZUSAGEN OFFEN",
+            "wert": "0"
+          }
+        ],
+        "hinweise": [
+          "Das ist Seite für Seite die Datei, die heruntergeladen oder gesendet wird.",
+          "Spalten ohne jeden Inhalt in diesem Zeitraum — Tabelle: Gründe der Absagen",
+          "Keine Auffälligkeiten in diesem Zeitraum.",
+          "Umplanung: 06:00, p-rolle-einsatzleiter@josan-test.invalid (einsatzleiter): Kasten angelegt — — → Kasten 2",
+          "Umplanung: 06:00, p-rolle-einsatzleiter@josan-test.invalid (einsatzleiter): Schicht zugewiesen — — → M03 Camille Perrin",
+          "Umplanung: 06:00, p-rolle-einsatzleiter@josan-test.invalid (einsatzleiter): Kasten angelegt — — → Kasten 1",
+          "Umplanung: 06:00, p-rolle-einsatzleiter@josan-test.invalid (einsatzleiter): Kasten angelegt — — → Kasten 2",
+          "Umplanung: 06:00, p-rolle-einsatzleiter@josan-test.invalid (einsatzleiter): Schicht zugewiesen — — → M03 Camille Perrin",
+          "Umplanung: 06:00, p-rolle-einsatzleiter@josan-test.invalid (einsatzleiter): Kasten angelegt — — → Kasten 1",
+          "Begleitend: Kraftstoff: 1 Vorgang/Vorgänge (M07 Kamil Nowak)",
+          "Am Ende des Zeitraums ist nichts offen.",
+          "Keine Korrekturen in diesem Zeitraum."
+        ]
+      },
+      "kommandos": {
+        "labels": [
+          "ABTEILUNG 🧭 Einsatzleitung ✅ Bestätigungen 🏗 Durchführung",
+          "ZEITRAUM Tag Woche Monat Jahr",
+          "DATUM Mo., 05.10.2026 📅",
+          "FOKUS",
+          "MIT VORGANGSPROTOKOLL (ANHANG)",
+          "MIT BELEGEN (ZIP)",
+          "SENDEN AN Geschäftsführung Teamleiter Administrator"
+        ],
+        "checkboxen": [
+          "MIT VORGANGSPROTOKOLL (ANHANG)",
+          "MIT BELEGEN (ZIP)"
+        ],
+        "knoepfe": [
+          {
+            "text": "👁 Inhalt anzeigen",
+            "aus": false
+          },
+          {
+            "text": "📄 Als PDF herunterladen",
+            "aus": false
+          },
+          {
+            "text": "📨 Senden",
+            "aus": false
+          }
+        ],
+        "inputs": [
+          {
+            "typ": "date",
+            "placeholder": "",
+            "label": "DATUM Mo., 05.10.2026 📅"
+          },
+          {
+            "typ": "text",
+            "placeholder": "Eine Baustelle, ein Fahrzeug, ein Artikel, ein Mitarbeiter — leer = alles",
+            "label": "FOKUS"
+          },
+          {
+            "typ": "checkbox",
+            "placeholder": "",
+            "label": "MIT VORGANGSPROTOKOLL (ANHANG)"
+          },
+          {
+            "typ": "checkbox",
+            "placeholder": "",
+            "label": "MIT BELEGEN (ZIP)"
+          }
+        ]
+      }
+    },
+    {
+      "abteilung": "Bestätigungen",
+      "art": "Woche",
+      "datum": "2026-10-05",
+      "angeboten": true,
+      "gewaehlt": true,
+      "aperçu": true,
+      "dauer_s": 2.9,
+      "dateiname": "Josan_Dokumentation_Best-tigungen_Woche_2026-W41.pdf",
+      "kriterien": [
+        {
+          "k": "K01",
+          "titel": "Woche als Zeitraum angeboten",
+          "ok": true,
+          "gelesen": "Tag · Woche · Monat · Jahr"
+        },
+        {
+          "k": "K02",
+          "titel": "Kennzahlen des Metiers (keine Verlaufszählung)",
+          "ok": true,
+          "gelesen": "BAUSTELLEN=7 · SCHICHTEN GEPLANT=27 · DURCHGEFÜHRT=27 · NICHT DURCHGEFÜHRT=0 · DURCHFÜHRUNG OFFEN=0 · STUNDEN GEPLANT=215:54 h · STUNDEN IST (ERFASST)=0:00 h · MITARBEITER=14 · LEISTUNGSNACHWEISE FEHLEN=0 · ZUSAGEN OFFEN=0"
+        },
+        {
+          "k": "K03",
+          "titel": "Datenstand vorläufig / endgültig genannt",
+          "ok": true,
+          "gelesen": "2026 09:00 STAND vorläufig Das ist Seite für Seite die Datei, die heruntergeladen oder gesendet wird"
+        },
+        {
+          "k": "K04",
+          "titel": "Teil « Auffälligkeiten » vorhanden",
+          "ok": true,
+          "gelesen": "Auffälligkeiten"
+        },
+        {
+          "k": "K05",
+          "titel": "Chronik Objekt für Objekt (Objekt-Titel)",
+          "ok": true,
+          "gelesen": "📄 Dokumentation — Bestätigungen · Zusagen je Mitarbeiter · VT2609-B01 Frankfurt · Montag, 05.10.2026 · Dienstag, 06.10.2026 · Mittwoch, 07.10.2026 · Zusammenfassung VT2609-B01 Frankfurt · VT2609-B02 Mannheim · Dienstag, 06.10.2026 · Mittwoch, 07.10.2026 · Zusammenfassung VT2609-B02 Mannheim · VT2609-B03 Karlsruhe"
+        },
+        {
+          "k": "K06",
+          "titel": "Soll und Ist in einer Zeile",
+          "ok": true,
+          "gelesen": "POSTEN|AM ANFANG|AM ENDE ‖ MITARBEITER|SCHICHTEN|BESTÄTIGT|ABGELEHNT|OFFEN|VORLAUF DER ZUSAGE|GRÜNDE DER ABSAGEN ‖ UHRZEIT|FUNKTION|MITARBEITER|PLAN|ZUSAGE|DURCHFÜHRUNG|LN ‖ UHRZEIT|FUNKTION|MITARBEITER|PLAN|ZUSAGE|DURCHFÜHRUNG|LN ‖ UHRZEIT|FUNKTION|MITARBEITER|PLAN|ZUSAGE|DURCHFÜHRUNG|LN ‖ POSTEN|WERT"
+        },
+        {
+          "k": "K07",
+          "titel": "Teil « Offene Posten » vorhanden",
+          "ok": false,
+          "gelesen": "Offene Posten am Ende des Zeitraums"
+        },
+        {
+          "k": "K08",
+          "titel": "Teil « Korrekturen und Rücknahmen » vorhanden",
+          "ok": false,
+          "gelesen": "Korrekturen und Rücknahmen im Zeitraum"
+        },
+        {
+          "k": "K09",
+          "titel": "Teil « Anlagen » gesehen (Information)",
+          "ok": false,
+          "gelesen": "Anlagen"
+        },
+        {
+          "k": "K10",
+          "titel": "Verlauf nicht im Korpus, Vorgangsprotokoll nur auf Wunsch",
+          "ok": true,
+          "gelesen": "Verlauf im Korpus: nein · Option: ja"
+        },
+        {
+          "k": "K11",
+          "titel": "Keine Spalte « Weitere Angaben »",
+          "ok": true,
+          "gelesen": ""
+        },
+        {
+          "k": "K12",
+          "titel": "Fokus (ein Objekt) angeboten",
+          "ok": true,
+          "gelesen": "FOKUS"
+        },
+        {
+          "k": "K14",
+          "titel": "Bestätigung/Durchführung = Sicht der Einsatzleitungs-Chronik",
+          "ok": true,
+          "gelesen": "📄 Dokumentation — Bestätigungen · Eröffnung und Schluss · Auffälligkeiten · Zusagen je Mitarbeiter · VT2609-B01 Frankfurt · Montag, 05.10.2026 · Dienstag, 06.10.2026 · Mittwoch, 07.10.2026"
+        }
+      ],
+      "luecken": [
+        "K07",
+        "K08"
+      ],
+      "gelesen": {
+        "titel": "📄 Dokumentation — Bestätigungen",
+        "untertitel": "Woche: KW 41/2026",
+        "meta": [
+          "ABTEILUNG Bestätigungen",
+          "ZEITRAUM 05.10.2026 – 11.10.2026",
+          "ERSTELLT VON —",
+          "ROLLE Einsatzleitung",
+          "DATENSTAND 08.10.2026 09:00",
+          "STAND vorläufig"
+        ],
+        "titelfolge": [
+          "📄 Dokumentation — Bestätigungen",
+          "Eröffnung und Schluss",
+          "Auffälligkeiten",
+          "Zusagen je Mitarbeiter",
+          "VT2609-B01 Frankfurt",
+          "Montag, 05.10.2026",
+          "Dienstag, 06.10.2026",
+          "Mittwoch, 07.10.2026",
+          "Zusammenfassung VT2609-B01 Frankfurt",
+          "VT2609-B02 Mannheim",
+          "Dienstag, 06.10.2026",
+          "Mittwoch, 07.10.2026",
+          "Zusammenfassung VT2609-B02 Mannheim",
+          "VT2609-B03 Karlsruhe",
+          "Dienstag, 06.10.2026",
+          "Mittwoch, 07.10.2026",
+          "Zusammenfassung VT2609-B03 Karlsruhe",
+          "VT2609-B04 Saarbrücken",
+          "Dienstag, 06.10.2026",
+          "Mittwoch, 07.10.2026",
+          "Zusammenfassung VT2609-B04 Saarbrücken",
+          "VT2609-B05 Darmstadt",
+          "Dienstag, 06.10.2026",
+          "Mittwoch, 07.10.2026",
+          "Zusammenfassung VT2609-B05 Darmstadt",
+          "VT2609-B06 Nürnberg",
+          "Dienstag, 06.10.2026",
+          "Mittwoch, 07.10.2026",
+          "Zusammenfassung VT2609-B06 Nürnberg",
+          "VT2609-B07 Kaiserslautern",
+          "Montag, 05.10.2026",
+          "Dienstag, 06.10.2026",
+          "Zusammenfassung VT2609-B07 Kaiserslautern",
+          "Offene Posten am Ende des Zeitraums",
+          "Korrekturen und Rücknahmen im Zeitraum",
+          "Anlagen"
+        ],
+        "tabellen": [
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "AM ANFANG",
+              "AM ENDE"
+            ],
+            "zeilen": 3,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "MITARBEITER",
+              "SCHICHTEN",
+              "BESTÄTIGT",
+              "ABGELEHNT",
+              "OFFEN",
+              "VORLAUF DER ZUSAGE",
+              "GRÜNDE DER ABSAGEN"
+            ],
+            "zeilen": 14,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "UHRZEIT",
+              "FUNKTION",
+              "MITARBEITER",
+              "PLAN",
+              "ZUSAGE",
+              "DURCHFÜHRUNG",
+              "LN"
+            ],
+            "zeilen": 1,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "UHRZEIT",
+              "FUNKTION",
+              "MITARBEITER",
+              "PLAN",
+              "ZUSAGE",
+              "DURCHFÜHRUNG",
+              "LN"
+            ],
+            "zeilen": 1,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "UHRZEIT",
+              "FUNKTION",
+              "MITARBEITER",
+              "PLAN",
+              "ZUSAGE",
+              "DURCHFÜHRUNG",
+              "LN"
+            ],
+            "zeilen": 3,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "UHRZEIT",
+              "FUNKTION",
+              "MITARBEITER",
+              "PLAN",
+              "ZUSAGE",
+              "DURCHFÜHRUNG",
+              "LN"
+            ],
+            "zeilen": 1,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "UHRZEIT",
+              "FUNKTION",
+              "MITARBEITER",
+              "PLAN",
+              "ZUSAGE",
+              "DURCHFÜHRUNG",
+              "LN"
+            ],
+            "zeilen": 3,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "UHRZEIT",
+              "FUNKTION",
+              "MITARBEITER",
+              "PLAN",
+              "ZUSAGE",
+              "DURCHFÜHRUNG",
+              "LN"
+            ],
+            "zeilen": 2,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "UHRZEIT",
+              "FUNKTION",
+              "MITARBEITER",
+              "PLAN",
+              "ZUSAGE",
+              "DURCHFÜHRUNG",
+              "LN"
+            ],
+            "zeilen": 2,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "UHRZEIT",
+              "FUNKTION",
+              "MITARBEITER",
+              "PLAN",
+              "ZUSAGE",
+              "DURCHFÜHRUNG",
+              "LN"
+            ],
+            "zeilen": 3,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "UHRZEIT",
+              "FUNKTION",
+              "MITARBEITER",
+              "PLAN",
+              "ZUSAGE",
+              "DURCHFÜHRUNG",
+              "LN"
+            ],
+            "zeilen": 2,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "UHRZEIT",
+              "FUNKTION",
+              "MITARBEITER",
+              "PLAN",
+              "ZUSAGE",
+              "DURCHFÜHRUNG",
+              "LN"
+            ],
+            "zeilen": 1,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "UHRZEIT",
+              "FUNKTION",
+              "MITARBEITER",
+              "PLAN",
+              "ZUSAGE",
+              "DURCHFÜHRUNG",
+              "LN"
+            ],
+            "zeilen": 2,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "UHRZEIT",
+              "FUNKTION",
+              "MITARBEITER",
+              "PLAN",
+              "ZUSAGE",
+              "DURCHFÜHRUNG",
+              "LN"
+            ],
+            "zeilen": 1,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "UHRZEIT",
+              "FUNKTION",
+              "MITARBEITER",
+              "PLAN",
+              "ZUSAGE",
+              "DURCHFÜHRUNG",
+              "LN"
+            ],
+            "zeilen": 2,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "UHRZEIT",
+              "FUNKTION",
+              "MITARBEITER",
+              "PLAN",
+              "ZUSAGE",
+              "DURCHFÜHRUNG",
+              "LN"
+            ],
+            "zeilen": 1,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "UHRZEIT",
+              "FUNKTION",
+              "MITARBEITER",
+              "PLAN",
+              "ZUSAGE",
+              "DURCHFÜHRUNG",
+              "LN"
+            ],
+            "zeilen": 2,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "ZEIT",
+              "WER",
+              "AKTION",
+              "WAS",
+              "GRUND"
+            ],
+            "zeilen": 7,
+            "leer": false
+          }
+        ],
+        "kpis": [
+          {
+            "typ": "kpi",
+            "label": "BAUSTELLEN",
+            "wert": "7"
+          },
+          {
+            "typ": "kpi",
+            "label": "SCHICHTEN GEPLANT",
+            "wert": "27"
+          },
+          {
+            "typ": "kpi",
+            "label": "DURCHGEFÜHRT",
+            "wert": "27"
+          },
+          {
+            "typ": "kpi",
+            "label": "NICHT DURCHGEFÜHRT",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "DURCHFÜHRUNG OFFEN",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "STUNDEN GEPLANT",
+            "wert": "215:54 h"
+          },
+          {
+            "typ": "kpi",
+            "label": "STUNDEN IST (ERFASST)",
+            "wert": "0:00 h"
+          },
+          {
+            "typ": "kpi",
+            "label": "MITARBEITER",
+            "wert": "14"
+          },
+          {
+            "typ": "kpi",
+            "label": "LEISTUNGSNACHWEISE FEHLEN",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "ZUSAGEN OFFEN",
+            "wert": "0"
+          }
+        ],
+        "hinweise": [
+          "Das ist Seite für Seite die Datei, die heruntergeladen oder gesendet wird.",
+          "Spalten ohne jeden Inhalt in diesem Zeitraum — Tabelle: Gründe der Absagen",
+          "Keine Auffälligkeiten in diesem Zeitraum.",
+          "Umplanung: 06:00, p-rolle-einsatzleiter@josan-test.invalid (einsatzleiter): Kasten angelegt — — → Kasten 2",
+          "Umplanung: 06:00, p-rolle-einsatzleiter@josan-test.invalid (einsatzleiter): Schicht zugewiesen — — → M03 Camille Perrin",
+          "Umplanung: 06:00, p-rolle-einsatzleiter@josan-test.invalid (einsatzleiter): Kasten angelegt — — → Kasten 1",
+          "Umplanung: 06:00, p-rolle-einsatzleiter@josan-test.invalid (einsatzleiter): Schicht zugewiesen — — → M06 Andrei Popescu",
+          "Umplanung: 06:01, p-rolle-einsatzleiter@josan-test.invalid (einsatzleiter): Schicht zugewiesen — — → M11 Sarah Collins",
+          "Umplanung: 06:01, p-rolle-einsatzleiter@josan-test.invalid (einsatzleiter): Kasten angelegt — — → Kasten 10",
+          "Umplanung: 06:01, p-rolle-einsatzleiter@josan-test.invalid (einsatzleiter): Schicht zugewiesen — — → M10 Tobias Reim",
+          "Umplanung: 06:01, p-rolle-einsatzleiter@josan-test.invalid (einsatzleiter): Kasten angelegt — — → Kasten 9",
+          "Umplanung: 06:01, p-rolle-einsatzleiter@josan-test.invalid (einsatzleiter): Schicht zugewiesen — — → M09 Mehmet Yıldız"
+        ]
+      },
+      "kommandos": {
+        "labels": [
+          "ABTEILUNG 🧭 Einsatzleitung ✅ Bestätigungen 🏗 Durchführung",
+          "ZEITRAUM Tag Woche Monat Jahr",
+          "DATUM Mo., 05.10.2026 📅",
+          "FOKUS",
+          "MIT VORGANGSPROTOKOLL (ANHANG)",
+          "MIT BELEGEN (ZIP)",
+          "SENDEN AN Geschäftsführung Teamleiter Administrator"
+        ],
+        "checkboxen": [
+          "MIT VORGANGSPROTOKOLL (ANHANG)",
+          "MIT BELEGEN (ZIP)"
+        ],
+        "knoepfe": [
+          {
+            "text": "👁 Inhalt anzeigen",
+            "aus": false
+          },
+          {
+            "text": "📄 Als PDF herunterladen",
+            "aus": false
+          },
+          {
+            "text": "📨 Senden",
+            "aus": false
+          }
+        ],
+        "inputs": [
+          {
+            "typ": "date",
+            "placeholder": "",
+            "label": "DATUM Mo., 05.10.2026 📅"
+          },
+          {
+            "typ": "text",
+            "placeholder": "Eine Baustelle, ein Fahrzeug, ein Artikel, ein Mitarbeiter — leer = alles",
+            "label": "FOKUS"
+          },
+          {
+            "typ": "checkbox",
+            "placeholder": "",
+            "label": "MIT VORGANGSPROTOKOLL (ANHANG)"
+          },
+          {
+            "typ": "checkbox",
+            "placeholder": "",
+            "label": "MIT BELEGEN (ZIP)"
+          }
+        ]
+      }
+    },
+    {
+      "abteilung": "Bestätigungen",
+      "art": "Monat",
+      "datum": "2026-10-05",
+      "angeboten": true,
+      "gewaehlt": true,
+      "aperçu": true,
+      "dauer_s": 3,
+      "dateiname": "Josan_Dokumentation_Best-tigungen_Monat_2026-10.pdf",
+      "kriterien": [
+        {
+          "k": "K01",
+          "titel": "Woche als Zeitraum angeboten",
+          "ok": true,
+          "gelesen": "Tag · Woche · Monat · Jahr"
+        },
+        {
+          "k": "K02",
+          "titel": "Kennzahlen des Metiers (keine Verlaufszählung)",
+          "ok": true,
+          "gelesen": "BAUSTELLEN=7 · SCHICHTEN GEPLANT=77 · DURCHGEFÜHRT=77 · NICHT DURCHGEFÜHRT=0 · DURCHFÜHRUNG OFFEN=0 · STUNDEN GEPLANT=669:33 h · STUNDEN IST (ERFASST)=0:00 h · MITARBEITER=15 · LEISTUNGSNACHWEISE FEHLEN=0 · ZUSAGEN OFFEN=0"
+        },
+        {
+          "k": "K03",
+          "titel": "Datenstand vorläufig / endgültig genannt",
+          "ok": true,
+          "gelesen": "2026 09:00 STAND vorläufig Das ist Seite für Seite die Datei, die heruntergeladen oder gesendet wird"
+        },
+        {
+          "k": "K04",
+          "titel": "Teil « Auffälligkeiten » vorhanden",
+          "ok": true,
+          "gelesen": "Auffälligkeiten"
+        },
+        {
+          "k": "K05",
+          "titel": "Chronik Objekt für Objekt (Objekt-Titel)",
+          "ok": true,
+          "gelesen": "📄 Dokumentation — Bestätigungen · Zusagen je Mitarbeiter · VT2609-B01 Frankfurt · Tag für Tag · Material auf dieser Baustelle · Kraftstoff-Vorgänge dieser Baustelle · Zusammenfassung VT2609-B01 Frankfurt · VT2609-B02 Mannheim · Tag für Tag · Material auf dieser Baustelle · Kraftstoff-Vorgänge dieser Baustelle · Zusammenfassung VT2609-B02 Mannheim"
+        },
+        {
+          "k": "K06",
+          "titel": "Soll und Ist in einer Zeile",
+          "ok": false,
+          "gelesen": "POSTEN|AM ANFANG|AM ENDE ‖ MITARBEITER|SCHICHTEN|BESTÄTIGT|ABGELEHNT|OFFEN|VORLAUF DER ZUSAGE|GRÜNDE DER ABSAGEN ‖ DATUM|SCHICHTEN|DURCHGEFÜHRT|NICHT DURCHGEFÜHRT|OFFEN|STD. GEPLANT|STD. IST|LN FEHLT|UMPLANUNGEN|MITARBEITER ‖ DATUM|ART|ARTIKEL|MENGE|AN / VON|ZUSTAND ‖ DATUM|MITARBEITER|STATUS ‖ POSTEN|WERT"
+        },
+        {
+          "k": "K07",
+          "titel": "Teil « Offene Posten » vorhanden",
+          "ok": true,
+          "gelesen": "Offene Posten am Ende des Zeitraums"
+        },
+        {
+          "k": "K08",
+          "titel": "Teil « Korrekturen und Rücknahmen » vorhanden",
+          "ok": true,
+          "gelesen": "Korrekturen und Rücknahmen im Zeitraum"
+        },
+        {
+          "k": "K09",
+          "titel": "Teil « Anlagen » gesehen (Information)",
+          "ok": true,
+          "gelesen": "Anlagen"
+        },
+        {
+          "k": "K10",
+          "titel": "Verlauf nicht im Korpus, Vorgangsprotokoll nur auf Wunsch",
+          "ok": true,
+          "gelesen": "Verlauf im Korpus: nein · Option: ja"
+        },
+        {
+          "k": "K11",
+          "titel": "Keine Spalte « Weitere Angaben »",
+          "ok": true,
+          "gelesen": ""
+        },
+        {
+          "k": "K12",
+          "titel": "Fokus (ein Objekt) angeboten",
+          "ok": true,
+          "gelesen": "FOKUS"
+        },
+        {
+          "k": "K14",
+          "titel": "Bestätigung/Durchführung = Sicht der Einsatzleitungs-Chronik",
+          "ok": true,
+          "gelesen": "📄 Dokumentation — Bestätigungen · Eröffnung und Schluss · Auffälligkeiten · Zusagen je Mitarbeiter · VT2609-B01 Frankfurt · Tag für Tag · Material auf dieser Baustelle · Kraftstoff-Vorgänge dieser Baustelle"
+        }
+      ],
+      "luecken": [
+        "K06"
+      ],
+      "gelesen": {
+        "titel": "📄 Dokumentation — Bestätigungen",
+        "untertitel": "Monat: Oktober 2026",
+        "meta": [
+          "ABTEILUNG Bestätigungen",
+          "ZEITRAUM 01.10.2026 – 31.10.2026",
+          "ERSTELLT VON —",
+          "ROLLE Einsatzleitung",
+          "DATENSTAND 12.10.2026 09:00",
+          "STAND vorläufig"
+        ],
+        "titelfolge": [
+          "📄 Dokumentation — Bestätigungen",
+          "Eröffnung und Schluss",
+          "Auffälligkeiten",
+          "Zusagen je Mitarbeiter",
+          "VT2609-B01 Frankfurt",
+          "Tag für Tag",
+          "Material auf dieser Baustelle",
+          "Kraftstoff-Vorgänge dieser Baustelle",
+          "Zusammenfassung VT2609-B01 Frankfurt",
+          "VT2609-B02 Mannheim",
+          "Tag für Tag",
+          "Material auf dieser Baustelle",
+          "Kraftstoff-Vorgänge dieser Baustelle",
+          "Zusammenfassung VT2609-B02 Mannheim",
+          "VT2609-B03 Karlsruhe",
+          "Tag für Tag",
+          "Material auf dieser Baustelle",
+          "Kraftstoff-Vorgänge dieser Baustelle",
+          "Zusammenfassung VT2609-B03 Karlsruhe",
+          "VT2609-B04 Saarbrücken",
+          "Tag für Tag",
+          "Kraftstoff-Vorgänge dieser Baustelle",
+          "Zusammenfassung VT2609-B04 Saarbrücken",
+          "VT2609-B05 Darmstadt",
+          "Tag für Tag",
+          "Material auf dieser Baustelle",
+          "Kraftstoff-Vorgänge dieser Baustelle",
+          "Zusammenfassung VT2609-B05 Darmstadt",
+          "VT2609-B06 Nürnberg",
+          "Tag für Tag",
+          "Material auf dieser Baustelle",
+          "Kraftstoff-Vorgänge dieser Baustelle",
+          "Zusammenfassung VT2609-B06 Nürnberg",
+          "VT2609-B07 Kaiserslautern",
+          "Tag für Tag",
+          "Material auf dieser Baustelle",
+          "Kraftstoff-Vorgänge dieser Baustelle",
+          "Zusammenfassung VT2609-B07 Kaiserslautern",
+          "Offene Posten am Ende des Zeitraums",
+          "Korrekturen und Rücknahmen im Zeitraum"
+        ],
+        "tabellen": [
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "AM ANFANG",
+              "AM ENDE"
+            ],
+            "zeilen": 3,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "MITARBEITER",
+              "SCHICHTEN",
+              "BESTÄTIGT",
+              "ABGELEHNT",
+              "OFFEN",
+              "VORLAUF DER ZUSAGE",
+              "GRÜNDE DER ABSAGEN"
+            ],
+            "zeilen": 15,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "SCHICHTEN",
+              "DURCHGEFÜHRT",
+              "NICHT DURCHGEFÜHRT",
+              "OFFEN",
+              "STD. GEPLANT",
+              "STD. IST",
+              "LN FEHLT",
+              "UMPLANUNGEN",
+              "MITARBEITER"
+            ],
+            "zeilen": 6,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "ART",
+              "ARTIKEL",
+              "MENGE",
+              "AN / VON",
+              "ZUSTAND"
+            ],
+            "zeilen": 1,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "MITARBEITER",
+              "STATUS"
+            ],
+            "zeilen": 2,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "SCHICHTEN",
+              "DURCHGEFÜHRT",
+              "NICHT DURCHGEFÜHRT",
+              "OFFEN",
+              "STD. GEPLANT",
+              "STD. IST",
+              "LN FEHLT",
+              "UMPLANUNGEN",
+              "MITARBEITER"
+            ],
+            "zeilen": 6,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "ART",
+              "ARTIKEL",
+              "MENGE",
+              "AN / VON",
+              "ZUSTAND"
+            ],
+            "zeilen": 2,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "MITARBEITER",
+              "STATUS"
+            ],
+            "zeilen": 2,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "SCHICHTEN",
+              "DURCHGEFÜHRT",
+              "NICHT DURCHGEFÜHRT",
+              "OFFEN",
+              "STD. GEPLANT",
+              "STD. IST",
+              "LN FEHLT",
+              "UMPLANUNGEN",
+              "MITARBEITER"
+            ],
+            "zeilen": 5,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "ART",
+              "ARTIKEL",
+              "MENGE",
+              "AN / VON",
+              "ZUSTAND"
+            ],
+            "zeilen": 1,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "MITARBEITER",
+              "STATUS"
+            ],
+            "zeilen": 1,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "SCHICHTEN",
+              "DURCHGEFÜHRT",
+              "NICHT DURCHGEFÜHRT",
+              "OFFEN",
+              "STD. GEPLANT",
+              "STD. IST",
+              "LN FEHLT",
+              "UMPLANUNGEN",
+              "MITARBEITER"
+            ],
+            "zeilen": 6,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "MITARBEITER",
+              "STATUS"
+            ],
+            "zeilen": 2,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "SCHICHTEN",
+              "DURCHGEFÜHRT",
+              "NICHT DURCHGEFÜHRT",
+              "OFFEN",
+              "STD. GEPLANT",
+              "STD. IST",
+              "LN FEHLT",
+              "UMPLANUNGEN",
+              "MITARBEITER"
+            ],
+            "zeilen": 6,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "ART",
+              "ARTIKEL",
+              "MENGE",
+              "AN / VON",
+              "ZUSTAND"
+            ],
+            "zeilen": 1,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "MITARBEITER",
+              "STATUS"
+            ],
+            "zeilen": 1,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "SCHICHTEN",
+              "DURCHGEFÜHRT",
+              "NICHT DURCHGEFÜHRT",
+              "OFFEN",
+              "STD. GEPLANT",
+              "STD. IST",
+              "LN FEHLT",
+              "UMPLANUNGEN",
+              "MITARBEITER"
+            ],
+            "zeilen": 6,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "ART",
+              "ARTIKEL",
+              "MENGE",
+              "AN / VON",
+              "ZUSTAND"
+            ],
+            "zeilen": 2,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "MITARBEITER",
+              "STATUS"
+            ],
+            "zeilen": 2,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "SCHICHTEN",
+              "DURCHGEFÜHRT",
+              "NICHT DURCHGEFÜHRT",
+              "OFFEN",
+              "STD. GEPLANT",
+              "STD. IST",
+              "LN FEHLT",
+              "UMPLANUNGEN",
+              "MITARBEITER"
+            ],
+            "zeilen": 5,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "ART",
+              "ARTIKEL",
+              "MENGE",
+              "AN / VON",
+              "ZUSTAND"
+            ],
+            "zeilen": 1,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "MITARBEITER",
+              "STATUS"
+            ],
+            "zeilen": 1,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "WAS",
+              "OBJEKT",
+              "SEIT",
+              "WER"
+            ],
+            "zeilen": 1,
+            "leer": false
+          }
+        ],
+        "kpis": [
+          {
+            "typ": "kpi",
+            "label": "BAUSTELLEN",
+            "wert": "7"
+          },
+          {
+            "typ": "kpi",
+            "label": "SCHICHTEN GEPLANT",
+            "wert": "77"
+          },
+          {
+            "typ": "kpi",
+            "label": "DURCHGEFÜHRT",
+            "wert": "77"
+          },
+          {
+            "typ": "kpi",
+            "label": "NICHT DURCHGEFÜHRT",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "DURCHFÜHRUNG OFFEN",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "STUNDEN GEPLANT",
+            "wert": "669:33 h"
+          },
+          {
+            "typ": "kpi",
+            "label": "STUNDEN IST (ERFASST)",
+            "wert": "0:00 h"
+          },
+          {
+            "typ": "kpi",
+            "label": "MITARBEITER",
+            "wert": "15"
+          },
+          {
+            "typ": "kpi",
+            "label": "LEISTUNGSNACHWEISE FEHLEN",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "ZUSAGEN OFFEN",
+            "wert": "0"
+          }
+        ],
+        "hinweise": [
+          "Das ist Seite für Seite die Datei, die heruntergeladen oder gesendet wird.",
+          "Spalten ohne jeden Inhalt in diesem Zeitraum — Tabelle: Gründe der Absagen",
+          "Keine Auffälligkeiten in diesem Zeitraum.",
+          "Keine Belege in diesem Zeitraum."
+        ]
+      },
+      "kommandos": {
+        "labels": [
+          "ABTEILUNG 🧭 Einsatzleitung ✅ Bestätigungen 🏗 Durchführung",
+          "ZEITRAUM Tag Woche Monat Jahr",
+          "DATUM Mo., 05.10.2026 📅",
+          "FOKUS",
+          "MIT VORGANGSPROTOKOLL (ANHANG)",
+          "MIT BELEGEN (ZIP)",
+          "SENDEN AN Geschäftsführung Teamleiter Administrator"
+        ],
+        "checkboxen": [
+          "MIT VORGANGSPROTOKOLL (ANHANG)",
+          "MIT BELEGEN (ZIP)"
+        ],
+        "knoepfe": [
+          {
+            "text": "👁 Inhalt anzeigen",
+            "aus": false
+          },
+          {
+            "text": "📄 Als PDF herunterladen",
+            "aus": false
+          },
+          {
+            "text": "📨 Senden",
+            "aus": false
+          }
+        ],
+        "inputs": [
+          {
+            "typ": "date",
+            "placeholder": "",
+            "label": "DATUM Mo., 05.10.2026 📅"
+          },
+          {
+            "typ": "text",
+            "placeholder": "Eine Baustelle, ein Fahrzeug, ein Artikel, ein Mitarbeiter — leer = alles",
+            "label": "FOKUS"
+          },
+          {
+            "typ": "checkbox",
+            "placeholder": "",
+            "label": "MIT VORGANGSPROTOKOLL (ANHANG)"
+          },
+          {
+            "typ": "checkbox",
+            "placeholder": "",
+            "label": "MIT BELEGEN (ZIP)"
+          }
+        ]
+      }
+    },
+    {
+      "abteilung": "Bestätigungen",
+      "art": "Jahr",
+      "datum": "2026-10-05",
+      "angeboten": true,
+      "gewaehlt": true,
+      "aperçu": true,
+      "dauer_s": 2.3,
+      "dateiname": "Josan_Dokumentation_Best-tigungen_Jahr_2026.pdf",
+      "kriterien": [
+        {
+          "k": "K01",
+          "titel": "Woche als Zeitraum angeboten",
+          "ok": true,
+          "gelesen": "Tag · Woche · Monat · Jahr"
+        },
+        {
+          "k": "K02",
+          "titel": "Kennzahlen des Metiers (keine Verlaufszählung)",
+          "ok": true,
+          "gelesen": "BAUSTELLEN=7 · SCHICHTEN GEPLANT=162 · DURCHGEFÜHRT=161 · NICHT DURCHGEFÜHRT=0 · DURCHFÜHRUNG OFFEN=0 · STUNDEN GEPLANT=1494:02 h · STUNDEN IST (ERFASST)=0:00 h · MITARBEITER=15 · LEISTUNGSNACHWEISE FEHLEN=0 · ZUSAGEN OFFEN=0"
+        },
+        {
+          "k": "K03",
+          "titel": "Datenstand vorläufig / endgültig genannt",
+          "ok": true,
+          "gelesen": "2026 09:00 STAND vorläufig Das ist Seite für Seite die Datei, die heruntergeladen oder gesendet wird"
+        },
+        {
+          "k": "K04",
+          "titel": "Teil « Auffälligkeiten » vorhanden",
+          "ok": true,
+          "gelesen": "Auffälligkeiten"
+        },
+        {
+          "k": "K05",
+          "titel": "Chronik Objekt für Objekt (Objekt-Titel)",
+          "ok": true,
+          "gelesen": "📄 Dokumentation — Bestätigungen · Zusagen je Mitarbeiter · VT2609-B01 Frankfurt · Monat für Monat · Material auf dieser Baustelle · Kraftstoff-Vorgänge dieser Baustelle · Zusammenfassung VT2609-B01 Frankfurt · VT2609-B02 Mannheim · Monat für Monat · Material auf dieser Baustelle · Kraftstoff-Vorgänge dieser Baustelle · Zusammenfassung VT2609-B02 Mannheim"
+        },
+        {
+          "k": "K06",
+          "titel": "Soll und Ist in einer Zeile",
+          "ok": false,
+          "gelesen": "POSTEN|AM ANFANG|AM ENDE ‖ MITARBEITER|SCHICHTEN|BESTÄTIGT|ABGELEHNT|OFFEN|VORLAUF DER ZUSAGE|GRÜNDE DER ABSAGEN ‖ MONAT|EINSATZTAGE|SCHICHTEN|DURCHGEFÜHRT|NICHT DURCHGEFÜHRT|STD. GEPLANT|STD. IST|LN FEHLT ‖ DATUM|ART|ARTIKEL|MENGE|AN / VON|ZUSTAND ‖ DATUM|MITARBEITER|STATUS ‖ POSTEN|WERT"
+        },
+        {
+          "k": "K07",
+          "titel": "Teil « Offene Posten » vorhanden",
+          "ok": true,
+          "gelesen": "Offene Posten am Ende des Zeitraums"
+        },
+        {
+          "k": "K08",
+          "titel": "Teil « Korrekturen und Rücknahmen » vorhanden",
+          "ok": true,
+          "gelesen": "Korrekturen und Rücknahmen im Zeitraum"
+        },
+        {
+          "k": "K09",
+          "titel": "Teil « Anlagen » gesehen (Information)",
+          "ok": true,
+          "gelesen": "Anlagen"
+        },
+        {
+          "k": "K10",
+          "titel": "Verlauf nicht im Korpus, Vorgangsprotokoll nur auf Wunsch",
+          "ok": true,
+          "gelesen": "Verlauf im Korpus: nein · Option: ja"
+        },
+        {
+          "k": "K11",
+          "titel": "Keine Spalte « Weitere Angaben »",
+          "ok": true,
+          "gelesen": ""
+        },
+        {
+          "k": "K12",
+          "titel": "Fokus (ein Objekt) angeboten",
+          "ok": true,
+          "gelesen": "FOKUS"
+        },
+        {
+          "k": "K14",
+          "titel": "Bestätigung/Durchführung = Sicht der Einsatzleitungs-Chronik",
+          "ok": true,
+          "gelesen": "📄 Dokumentation — Bestätigungen · Eröffnung und Schluss · Auffälligkeiten · Zusagen je Mitarbeiter · VT2609-B01 Frankfurt · Monat für Monat · Material auf dieser Baustelle · Kraftstoff-Vorgänge dieser Baustelle"
+        }
+      ],
+      "luecken": [
+        "K06"
+      ],
+      "gelesen": {
+        "titel": "📄 Dokumentation — Bestätigungen",
+        "untertitel": "Jahr: 2026",
+        "meta": [
+          "ABTEILUNG Bestätigungen",
+          "ZEITRAUM 01.01.2026 – 31.12.2026",
+          "ERSTELLT VON —",
+          "ROLLE Einsatzleitung",
+          "DATENSTAND 12.10.2026 09:00",
+          "STAND vorläufig"
+        ],
+        "titelfolge": [
+          "📄 Dokumentation — Bestätigungen",
+          "Eröffnung und Schluss",
+          "Auffälligkeiten",
+          "Zusagen je Mitarbeiter",
+          "VT2609-B01 Frankfurt",
+          "Monat für Monat",
+          "Material auf dieser Baustelle",
+          "Kraftstoff-Vorgänge dieser Baustelle",
+          "Zusammenfassung VT2609-B01 Frankfurt",
+          "VT2609-B02 Mannheim",
+          "Monat für Monat",
+          "Material auf dieser Baustelle",
+          "Kraftstoff-Vorgänge dieser Baustelle",
+          "Zusammenfassung VT2609-B02 Mannheim",
+          "VT2609-B03 Karlsruhe",
+          "Monat für Monat",
+          "Material auf dieser Baustelle",
+          "Kraftstoff-Vorgänge dieser Baustelle",
+          "Zusammenfassung VT2609-B03 Karlsruhe",
+          "VT2609-B04 Saarbrücken",
+          "Monat für Monat",
+          "Material auf dieser Baustelle",
+          "Kraftstoff-Vorgänge dieser Baustelle",
+          "Zusammenfassung VT2609-B04 Saarbrücken",
+          "VT2609-B05 Darmstadt",
+          "Monat für Monat",
+          "Material auf dieser Baustelle",
+          "Kraftstoff-Vorgänge dieser Baustelle",
+          "Zusammenfassung VT2609-B05 Darmstadt",
+          "VT2609-B06 Nürnberg",
+          "Monat für Monat",
+          "Material auf dieser Baustelle",
+          "Kraftstoff-Vorgänge dieser Baustelle",
+          "Zusammenfassung VT2609-B06 Nürnberg",
+          "VT2609-B07 Kaiserslautern",
+          "Monat für Monat",
+          "Material auf dieser Baustelle",
+          "Kraftstoff-Vorgänge dieser Baustelle",
+          "Zusammenfassung VT2609-B07 Kaiserslautern",
+          "Offene Posten am Ende des Zeitraums"
+        ],
+        "tabellen": [
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "AM ANFANG",
+              "AM ENDE"
+            ],
+            "zeilen": 3,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "MITARBEITER",
+              "SCHICHTEN",
+              "BESTÄTIGT",
+              "ABGELEHNT",
+              "OFFEN",
+              "VORLAUF DER ZUSAGE",
+              "GRÜNDE DER ABSAGEN"
+            ],
+            "zeilen": 15,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "MONAT",
+              "EINSATZTAGE",
+              "SCHICHTEN",
+              "DURCHGEFÜHRT",
+              "NICHT DURCHGEFÜHRT",
+              "STD. GEPLANT",
+              "STD. IST",
+              "LN FEHLT"
+            ],
+            "zeilen": 2,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "ART",
+              "ARTIKEL",
+              "MENGE",
+              "AN / VON",
+              "ZUSTAND"
+            ],
+            "zeilen": 6,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "MITARBEITER",
+              "STATUS"
+            ],
+            "zeilen": 6,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "MONAT",
+              "EINSATZTAGE",
+              "SCHICHTEN",
+              "DURCHGEFÜHRT",
+              "NICHT DURCHGEFÜHRT",
+              "STD. GEPLANT",
+              "STD. IST",
+              "LN FEHLT"
+            ],
+            "zeilen": 2,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "ART",
+              "ARTIKEL",
+              "MENGE",
+              "AN / VON",
+              "ZUSTAND"
+            ],
+            "zeilen": 5,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "MITARBEITER",
+              "STATUS"
+            ],
+            "zeilen": 6,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "MONAT",
+              "EINSATZTAGE",
+              "SCHICHTEN",
+              "DURCHGEFÜHRT",
+              "NICHT DURCHGEFÜHRT",
+              "STD. GEPLANT",
+              "STD. IST",
+              "LN FEHLT"
+            ],
+            "zeilen": 2,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "ART",
+              "ARTIKEL",
+              "MENGE",
+              "AN / VON",
+              "ZUSTAND"
+            ],
+            "zeilen": 6,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "MITARBEITER",
+              "STATUS"
+            ],
+            "zeilen": 4,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "MONAT",
+              "EINSATZTAGE",
+              "SCHICHTEN",
+              "DURCHGEFÜHRT",
+              "NICHT DURCHGEFÜHRT",
+              "STD. GEPLANT",
+              "STD. IST",
+              "LN FEHLT"
+            ],
+            "zeilen": 2,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "ART",
+              "ARTIKEL",
+              "MENGE",
+              "AN / VON",
+              "ZUSTAND"
+            ],
+            "zeilen": 3,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "MITARBEITER",
+              "STATUS"
+            ],
+            "zeilen": 5,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "MONAT",
+              "EINSATZTAGE",
+              "SCHICHTEN",
+              "DURCHGEFÜHRT",
+              "NICHT DURCHGEFÜHRT",
+              "STD. GEPLANT",
+              "STD. IST",
+              "LN FEHLT"
+            ],
+            "zeilen": 2,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "ART",
+              "ARTIKEL",
+              "MENGE",
+              "AN / VON",
+              "ZUSTAND"
+            ],
+            "zeilen": 4,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "MITARBEITER",
+              "STATUS"
+            ],
+            "zeilen": 3,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "MONAT",
+              "EINSATZTAGE",
+              "SCHICHTEN",
+              "DURCHGEFÜHRT",
+              "NICHT DURCHGEFÜHRT",
+              "STD. GEPLANT",
+              "STD. IST",
+              "LN FEHLT"
+            ],
+            "zeilen": 2,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "ART",
+              "ARTIKEL",
+              "MENGE",
+              "AN / VON",
+              "ZUSTAND"
+            ],
+            "zeilen": 6,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "MITARBEITER",
+              "STATUS"
+            ],
+            "zeilen": 5,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "MONAT",
+              "EINSATZTAGE",
+              "SCHICHTEN",
+              "DURCHGEFÜHRT",
+              "NICHT DURCHGEFÜHRT",
+              "STD. GEPLANT",
+              "STD. IST",
+              "LN FEHLT"
+            ],
+            "zeilen": 2,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "ART",
+              "ARTIKEL",
+              "MENGE",
+              "AN / VON",
+              "ZUSTAND"
+            ],
+            "zeilen": 4,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "MITARBEITER",
+              "STATUS"
+            ],
+            "zeilen": 3,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          }
+        ],
+        "kpis": [
+          {
+            "typ": "kpi",
+            "label": "BAUSTELLEN",
+            "wert": "7"
+          },
+          {
+            "typ": "kpi",
+            "label": "SCHICHTEN GEPLANT",
+            "wert": "162"
+          },
+          {
+            "typ": "kpi",
+            "label": "DURCHGEFÜHRT",
+            "wert": "161"
+          },
+          {
+            "typ": "kpi",
+            "label": "NICHT DURCHGEFÜHRT",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "DURCHFÜHRUNG OFFEN",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "STUNDEN GEPLANT",
+            "wert": "1494:02 h"
+          },
+          {
+            "typ": "kpi",
+            "label": "STUNDEN IST (ERFASST)",
+            "wert": "0:00 h"
+          },
+          {
+            "typ": "kpi",
+            "label": "MITARBEITER",
+            "wert": "15"
+          },
+          {
+            "typ": "kpi",
+            "label": "LEISTUNGSNACHWEISE FEHLEN",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "ZUSAGEN OFFEN",
+            "wert": "0"
+          }
+        ],
+        "hinweise": [
+          "Das ist Seite für Seite die Datei, die heruntergeladen oder gesendet wird.",
+          "Spalten ohne jeden Inhalt in diesem Zeitraum — Tabelle: Gründe der Absagen",
+          "Keine Auffälligkeiten in diesem Zeitraum.",
+          "Keine Belege in diesem Zeitraum."
+        ]
+      },
+      "kommandos": {
+        "labels": [
+          "ABTEILUNG 🧭 Einsatzleitung ✅ Bestätigungen 🏗 Durchführung",
+          "ZEITRAUM Tag Woche Monat Jahr",
+          "DATUM Mo., 05.10.2026 📅",
+          "FOKUS",
+          "MIT VORGANGSPROTOKOLL (ANHANG)",
+          "MIT BELEGEN (ZIP)",
+          "SENDEN AN Geschäftsführung Teamleiter Administrator"
+        ],
+        "checkboxen": [
+          "MIT VORGANGSPROTOKOLL (ANHANG)",
+          "MIT BELEGEN (ZIP)"
+        ],
+        "knoepfe": [
+          {
+            "text": "👁 Inhalt anzeigen",
+            "aus": false
+          },
+          {
+            "text": "📄 Als PDF herunterladen",
+            "aus": false
+          },
+          {
+            "text": "📨 Senden",
+            "aus": false
+          }
+        ],
+        "inputs": [
+          {
+            "typ": "date",
+            "placeholder": "",
+            "label": "DATUM Mo., 05.10.2026 📅"
+          },
+          {
+            "typ": "text",
+            "placeholder": "Eine Baustelle, ein Fahrzeug, ein Artikel, ein Mitarbeiter — leer = alles",
+            "label": "FOKUS"
+          },
+          {
+            "typ": "checkbox",
+            "placeholder": "",
+            "label": "MIT VORGANGSPROTOKOLL (ANHANG)"
+          },
+          {
+            "typ": "checkbox",
+            "placeholder": "",
+            "label": "MIT BELEGEN (ZIP)"
+          }
+        ]
+      }
+    },
+    {
+      "abteilung": "Durchführung",
+      "art": "Tag",
+      "datum": "2026-10-05",
+      "angeboten": true,
+      "gewaehlt": true,
+      "aperçu": true,
+      "dauer_s": 2.2,
+      "dateiname": "Josan_Dokumentation_Durchf-hrung_Tag_2026-10-05.pdf",
+      "kriterien": [
+        {
+          "k": "K01",
+          "titel": "Woche als Zeitraum angeboten",
+          "ok": true,
+          "gelesen": "Tag · Woche · Monat · Jahr"
+        },
+        {
+          "k": "K02",
+          "titel": "Kennzahlen des Metiers (keine Verlaufszählung)",
+          "ok": true,
+          "gelesen": "BAUSTELLEN=2 · SCHICHTEN GEPLANT=2 · DURCHGEFÜHRT=2 · NICHT DURCHGEFÜHRT=0 · DURCHFÜHRUNG OFFEN=0 · STUNDEN GEPLANT=8:10 h · STUNDEN IST (ERFASST)=0:00 h · MITARBEITER=2 · LEISTUNGSNACHWEISE FEHLEN=0 · ZUSAGEN OFFEN=0"
+        },
+        {
+          "k": "K03",
+          "titel": "Datenstand vorläufig / endgültig genannt",
+          "ok": true,
+          "gelesen": "2026 19:05 STAND vorläufig Das ist Seite für Seite die Datei, die heruntergeladen oder gesendet wird"
+        },
+        {
+          "k": "K04",
+          "titel": "Teil « Auffälligkeiten » vorhanden",
+          "ok": true,
+          "gelesen": "Auffälligkeiten"
+        },
+        {
+          "k": "K05",
+          "titel": "Chronik Objekt für Objekt (Objekt-Titel)",
+          "ok": true,
+          "gelesen": "📄 Dokumentation — Durchführung · Durchführung je Tag · VT2609-B01 Frankfurt · Montag, 05.10.2026 · Zusammenfassung VT2609-B01 Frankfurt · VT2609-B07 Kaiserslautern · Montag, 05.10.2026 · Zusammenfassung VT2609-B07 Kaiserslautern"
+        },
+        {
+          "k": "K06",
+          "titel": "Soll und Ist in einer Zeile",
+          "ok": true,
+          "gelesen": "POSTEN|AM ANFANG|AM ENDE ‖ DATUM|SCHICHTEN|DURCHGEFÜHRT|NICHT DURCHGEFÜHRT|OFFEN|AUSFALLGRÜNDE|ERFASST VON ‖ UHRZEIT|FUNKTION|MITARBEITER|PLAN|ZUSAGE|DURCHFÜHRUNG|AUSFALLGRUND|ERFASST VON|IST-ZEIT|LN ‖ POSTEN|WERT ‖ UHRZEIT|FUNKTION|MITARBEITER|PLAN|ZUSAGE|DURCHFÜHRUNG|AUSFALLGRUND|ERFASST VON|IST-ZEIT|LN ‖ POSTEN|WERT"
+        },
+        {
+          "k": "K07",
+          "titel": "Teil « Offene Posten » vorhanden",
+          "ok": true,
+          "gelesen": "Offene Posten am Ende des Zeitraums"
+        },
+        {
+          "k": "K08",
+          "titel": "Teil « Korrekturen und Rücknahmen » vorhanden",
+          "ok": true,
+          "gelesen": "Korrekturen und Rücknahmen im Zeitraum"
+        },
+        {
+          "k": "K09",
+          "titel": "Teil « Anlagen » gesehen (Information)",
+          "ok": true,
+          "gelesen": "Anlagen"
+        },
+        {
+          "k": "K10",
+          "titel": "Verlauf nicht im Korpus, Vorgangsprotokoll nur auf Wunsch",
+          "ok": true,
+          "gelesen": "Verlauf im Korpus: nein · Option: ja"
+        },
+        {
+          "k": "K11",
+          "titel": "Keine Spalte « Weitere Angaben »",
+          "ok": true,
+          "gelesen": ""
+        },
+        {
+          "k": "K12",
+          "titel": "Fokus (ein Objekt) angeboten",
+          "ok": true,
+          "gelesen": "FOKUS"
+        },
+        {
+          "k": "K14",
+          "titel": "Bestätigung/Durchführung = Sicht der Einsatzleitungs-Chronik",
+          "ok": true,
+          "gelesen": "📄 Dokumentation — Durchführung · Eröffnung und Schluss · Auffälligkeiten · Durchführung je Tag · VT2609-B01 Frankfurt · Montag, 05.10.2026 · Zusammenfassung VT2609-B01 Frankfurt · VT2609-B07 Kaiserslautern"
+        }
+      ],
+      "luecken": [],
+      "gelesen": {
+        "titel": "📄 Dokumentation — Durchführung",
+        "untertitel": "Tag: 05.10.2026",
+        "meta": [
+          "ABTEILUNG Durchführung",
+          "ZEITRAUM 05.10.2026 – 05.10.2026",
+          "ERSTELLT VON —",
+          "ROLLE Einsatzleitung",
+          "DATENSTAND 05.10.2026 19:05",
+          "STAND vorläufig"
+        ],
+        "titelfolge": [
+          "📄 Dokumentation — Durchführung",
+          "Eröffnung und Schluss",
+          "Auffälligkeiten",
+          "Durchführung je Tag",
+          "VT2609-B01 Frankfurt",
+          "Montag, 05.10.2026",
+          "Zusammenfassung VT2609-B01 Frankfurt",
+          "VT2609-B07 Kaiserslautern",
+          "Montag, 05.10.2026",
+          "Zusammenfassung VT2609-B07 Kaiserslautern",
+          "Offene Posten am Ende des Zeitraums",
+          "Korrekturen und Rücknahmen im Zeitraum",
+          "Anlagen"
+        ],
+        "tabellen": [
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "AM ANFANG",
+              "AM ENDE"
+            ],
+            "zeilen": 3,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "SCHICHTEN",
+              "DURCHGEFÜHRT",
+              "NICHT DURCHGEFÜHRT",
+              "OFFEN",
+              "AUSFALLGRÜNDE",
+              "ERFASST VON"
+            ],
+            "zeilen": 1,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "UHRZEIT",
+              "FUNKTION",
+              "MITARBEITER",
+              "PLAN",
+              "ZUSAGE",
+              "DURCHFÜHRUNG",
+              "AUSFALLGRUND",
+              "ERFASST VON",
+              "IST-ZEIT",
+              "LN"
+            ],
+            "zeilen": 1,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "UHRZEIT",
+              "FUNKTION",
+              "MITARBEITER",
+              "PLAN",
+              "ZUSAGE",
+              "DURCHFÜHRUNG",
+              "AUSFALLGRUND",
+              "ERFASST VON",
+              "IST-ZEIT",
+              "LN"
+            ],
+            "zeilen": 1,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          }
+        ],
+        "kpis": [
+          {
+            "typ": "kpi",
+            "label": "BAUSTELLEN",
+            "wert": "2"
+          },
+          {
+            "typ": "kpi",
+            "label": "SCHICHTEN GEPLANT",
+            "wert": "2"
+          },
+          {
+            "typ": "kpi",
+            "label": "DURCHGEFÜHRT",
+            "wert": "2"
+          },
+          {
+            "typ": "kpi",
+            "label": "NICHT DURCHGEFÜHRT",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "DURCHFÜHRUNG OFFEN",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "STUNDEN GEPLANT",
+            "wert": "8:10 h"
+          },
+          {
+            "typ": "kpi",
+            "label": "STUNDEN IST (ERFASST)",
+            "wert": "0:00 h"
+          },
+          {
+            "typ": "kpi",
+            "label": "MITARBEITER",
+            "wert": "2"
+          },
+          {
+            "typ": "kpi",
+            "label": "LEISTUNGSNACHWEISE FEHLEN",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "ZUSAGEN OFFEN",
+            "wert": "0"
+          }
+        ],
+        "hinweise": [
+          "Das ist Seite für Seite die Datei, die heruntergeladen oder gesendet wird.",
+          "Spalten ohne jeden Inhalt in diesem Zeitraum — Tabelle: Ausfallgrund | Tabelle: Ausfallgründe",
+          "Keine Auffälligkeiten in diesem Zeitraum.",
+          "Umplanung: 06:00, p-rolle-einsatzleiter@josan-test.invalid (einsatzleiter): Kasten angelegt — — → Kasten 2",
+          "Umplanung: 06:00, p-rolle-einsatzleiter@josan-test.invalid (einsatzleiter): Schicht zugewiesen — — → M03 Camille Perrin",
+          "Umplanung: 06:00, p-rolle-einsatzleiter@josan-test.invalid (einsatzleiter): Kasten angelegt — — → Kasten 1",
+          "Umplanung: 06:00, p-rolle-einsatzleiter@josan-test.invalid (einsatzleiter): Kasten angelegt — — → Kasten 2",
+          "Umplanung: 06:00, p-rolle-einsatzleiter@josan-test.invalid (einsatzleiter): Schicht zugewiesen — — → M03 Camille Perrin",
+          "Umplanung: 06:00, p-rolle-einsatzleiter@josan-test.invalid (einsatzleiter): Kasten angelegt — — → Kasten 1",
+          "Begleitend: Kraftstoff: 1 Vorgang/Vorgänge (M07 Kamil Nowak)",
+          "Am Ende des Zeitraums ist nichts offen.",
+          "Keine Korrekturen in diesem Zeitraum."
+        ]
+      },
+      "kommandos": {
+        "labels": [
+          "ABTEILUNG 🧭 Einsatzleitung ✅ Bestätigungen 🏗 Durchführung",
+          "ZEITRAUM Tag Woche Monat Jahr",
+          "DATUM Mo., 05.10.2026 📅",
+          "FOKUS",
+          "MIT VORGANGSPROTOKOLL (ANHANG)",
+          "MIT BELEGEN (ZIP)",
+          "SENDEN AN Geschäftsführung Teamleiter Administrator"
+        ],
+        "checkboxen": [
+          "MIT VORGANGSPROTOKOLL (ANHANG)",
+          "MIT BELEGEN (ZIP)"
+        ],
+        "knoepfe": [
+          {
+            "text": "👁 Inhalt anzeigen",
+            "aus": false
+          },
+          {
+            "text": "📄 Als PDF herunterladen",
+            "aus": false
+          },
+          {
+            "text": "📨 Senden",
+            "aus": false
+          }
+        ],
+        "inputs": [
+          {
+            "typ": "date",
+            "placeholder": "",
+            "label": "DATUM Mo., 05.10.2026 📅"
+          },
+          {
+            "typ": "text",
+            "placeholder": "Eine Baustelle, ein Fahrzeug, ein Artikel, ein Mitarbeiter — leer = alles",
+            "label": "FOKUS"
+          },
+          {
+            "typ": "checkbox",
+            "placeholder": "",
+            "label": "MIT VORGANGSPROTOKOLL (ANHANG)"
+          },
+          {
+            "typ": "checkbox",
+            "placeholder": "",
+            "label": "MIT BELEGEN (ZIP)"
+          }
+        ]
+      }
+    },
+    {
+      "abteilung": "Durchführung",
+      "art": "Woche",
+      "datum": "2026-10-05",
+      "angeboten": true,
+      "gewaehlt": true,
+      "aperçu": true,
+      "dauer_s": 2.2,
+      "dateiname": "Josan_Dokumentation_Durchf-hrung_Woche_2026-W41.pdf",
+      "kriterien": [
+        {
+          "k": "K01",
+          "titel": "Woche als Zeitraum angeboten",
+          "ok": true,
+          "gelesen": "Tag · Woche · Monat · Jahr"
+        },
+        {
+          "k": "K02",
+          "titel": "Kennzahlen des Metiers (keine Verlaufszählung)",
+          "ok": true,
+          "gelesen": "BAUSTELLEN=7 · SCHICHTEN GEPLANT=27 · DURCHGEFÜHRT=27 · NICHT DURCHGEFÜHRT=0 · DURCHFÜHRUNG OFFEN=0 · STUNDEN GEPLANT=215:54 h · STUNDEN IST (ERFASST)=0:00 h · MITARBEITER=14 · LEISTUNGSNACHWEISE FEHLEN=0 · ZUSAGEN OFFEN=0"
+        },
+        {
+          "k": "K03",
+          "titel": "Datenstand vorläufig / endgültig genannt",
+          "ok": true,
+          "gelesen": "2026 09:00 STAND vorläufig Das ist Seite für Seite die Datei, die heruntergeladen oder gesendet wird"
+        },
+        {
+          "k": "K04",
+          "titel": "Teil « Auffälligkeiten » vorhanden",
+          "ok": true,
+          "gelesen": "Auffälligkeiten"
+        },
+        {
+          "k": "K05",
+          "titel": "Chronik Objekt für Objekt (Objekt-Titel)",
+          "ok": true,
+          "gelesen": "📄 Dokumentation — Durchführung · Durchführung je Tag · VT2609-B01 Frankfurt · Montag, 05.10.2026 · Dienstag, 06.10.2026 · Mittwoch, 07.10.2026 · Zusammenfassung VT2609-B01 Frankfurt · VT2609-B02 Mannheim · Dienstag, 06.10.2026 · Mittwoch, 07.10.2026 · Zusammenfassung VT2609-B02 Mannheim · VT2609-B03 Karlsruhe"
+        },
+        {
+          "k": "K06",
+          "titel": "Soll und Ist in einer Zeile",
+          "ok": true,
+          "gelesen": "POSTEN|AM ANFANG|AM ENDE ‖ DATUM|SCHICHTEN|DURCHGEFÜHRT|NICHT DURCHGEFÜHRT|OFFEN|AUSFALLGRÜNDE|ERFASST VON ‖ UHRZEIT|FUNKTION|MITARBEITER|PLAN|ZUSAGE|DURCHFÜHRUNG|AUSFALLGRUND|ERFASST VON|IST-ZEIT|LN ‖ UHRZEIT|FUNKTION|MITARBEITER|PLAN|ZUSAGE|DURCHFÜHRUNG|AUSFALLGRUND|ERFASST VON|IST-ZEIT|LN ‖ UHRZEIT|FUNKTION|MITARBEITER|PLAN|ZUSAGE|DURCHFÜHRUNG|AUSFALLGRUND|ERFASST VON|IST-ZEIT|LN ‖ POSTEN|WERT"
+        },
+        {
+          "k": "K07",
+          "titel": "Teil « Offene Posten » vorhanden",
+          "ok": false,
+          "gelesen": "Offene Posten am Ende des Zeitraums"
+        },
+        {
+          "k": "K08",
+          "titel": "Teil « Korrekturen und Rücknahmen » vorhanden",
+          "ok": false,
+          "gelesen": "Korrekturen und Rücknahmen im Zeitraum"
+        },
+        {
+          "k": "K09",
+          "titel": "Teil « Anlagen » gesehen (Information)",
+          "ok": false,
+          "gelesen": "Anlagen"
+        },
+        {
+          "k": "K10",
+          "titel": "Verlauf nicht im Korpus, Vorgangsprotokoll nur auf Wunsch",
+          "ok": true,
+          "gelesen": "Verlauf im Korpus: nein · Option: ja"
+        },
+        {
+          "k": "K11",
+          "titel": "Keine Spalte « Weitere Angaben »",
+          "ok": true,
+          "gelesen": ""
+        },
+        {
+          "k": "K12",
+          "titel": "Fokus (ein Objekt) angeboten",
+          "ok": true,
+          "gelesen": "FOKUS"
+        },
+        {
+          "k": "K14",
+          "titel": "Bestätigung/Durchführung = Sicht der Einsatzleitungs-Chronik",
+          "ok": true,
+          "gelesen": "📄 Dokumentation — Durchführung · Eröffnung und Schluss · Auffälligkeiten · Durchführung je Tag · VT2609-B01 Frankfurt · Montag, 05.10.2026 · Dienstag, 06.10.2026 · Mittwoch, 07.10.2026"
+        }
+      ],
+      "luecken": [
+        "K07",
+        "K08"
+      ],
+      "gelesen": {
+        "titel": "📄 Dokumentation — Durchführung",
+        "untertitel": "Woche: KW 41/2026",
+        "meta": [
+          "ABTEILUNG Durchführung",
+          "ZEITRAUM 05.10.2026 – 11.10.2026",
+          "ERSTELLT VON —",
+          "ROLLE Einsatzleitung",
+          "DATENSTAND 08.10.2026 09:00",
+          "STAND vorläufig"
+        ],
+        "titelfolge": [
+          "📄 Dokumentation — Durchführung",
+          "Eröffnung und Schluss",
+          "Auffälligkeiten",
+          "Durchführung je Tag",
+          "VT2609-B01 Frankfurt",
+          "Montag, 05.10.2026",
+          "Dienstag, 06.10.2026",
+          "Mittwoch, 07.10.2026",
+          "Zusammenfassung VT2609-B01 Frankfurt",
+          "VT2609-B02 Mannheim",
+          "Dienstag, 06.10.2026",
+          "Mittwoch, 07.10.2026",
+          "Zusammenfassung VT2609-B02 Mannheim",
+          "VT2609-B03 Karlsruhe",
+          "Dienstag, 06.10.2026",
+          "Mittwoch, 07.10.2026",
+          "Zusammenfassung VT2609-B03 Karlsruhe",
+          "VT2609-B04 Saarbrücken",
+          "Dienstag, 06.10.2026",
+          "Mittwoch, 07.10.2026",
+          "Zusammenfassung VT2609-B04 Saarbrücken",
+          "VT2609-B05 Darmstadt",
+          "Dienstag, 06.10.2026",
+          "Mittwoch, 07.10.2026",
+          "Zusammenfassung VT2609-B05 Darmstadt",
+          "VT2609-B06 Nürnberg",
+          "Dienstag, 06.10.2026",
+          "Mittwoch, 07.10.2026",
+          "Zusammenfassung VT2609-B06 Nürnberg",
+          "VT2609-B07 Kaiserslautern",
+          "Montag, 05.10.2026",
+          "Dienstag, 06.10.2026",
+          "Zusammenfassung VT2609-B07 Kaiserslautern",
+          "Offene Posten am Ende des Zeitraums",
+          "Korrekturen und Rücknahmen im Zeitraum",
+          "Anlagen"
+        ],
+        "tabellen": [
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "AM ANFANG",
+              "AM ENDE"
+            ],
+            "zeilen": 3,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "SCHICHTEN",
+              "DURCHGEFÜHRT",
+              "NICHT DURCHGEFÜHRT",
+              "OFFEN",
+              "AUSFALLGRÜNDE",
+              "ERFASST VON"
+            ],
+            "zeilen": 3,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "UHRZEIT",
+              "FUNKTION",
+              "MITARBEITER",
+              "PLAN",
+              "ZUSAGE",
+              "DURCHFÜHRUNG",
+              "AUSFALLGRUND",
+              "ERFASST VON",
+              "IST-ZEIT",
+              "LN"
+            ],
+            "zeilen": 1,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "UHRZEIT",
+              "FUNKTION",
+              "MITARBEITER",
+              "PLAN",
+              "ZUSAGE",
+              "DURCHFÜHRUNG",
+              "AUSFALLGRUND",
+              "ERFASST VON",
+              "IST-ZEIT",
+              "LN"
+            ],
+            "zeilen": 1,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "UHRZEIT",
+              "FUNKTION",
+              "MITARBEITER",
+              "PLAN",
+              "ZUSAGE",
+              "DURCHFÜHRUNG",
+              "AUSFALLGRUND",
+              "ERFASST VON",
+              "IST-ZEIT",
+              "LN"
+            ],
+            "zeilen": 3,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "UHRZEIT",
+              "FUNKTION",
+              "MITARBEITER",
+              "PLAN",
+              "ZUSAGE",
+              "DURCHFÜHRUNG",
+              "AUSFALLGRUND",
+              "ERFASST VON",
+              "IST-ZEIT",
+              "LN"
+            ],
+            "zeilen": 1,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "UHRZEIT",
+              "FUNKTION",
+              "MITARBEITER",
+              "PLAN",
+              "ZUSAGE",
+              "DURCHFÜHRUNG",
+              "AUSFALLGRUND",
+              "ERFASST VON",
+              "IST-ZEIT",
+              "LN"
+            ],
+            "zeilen": 3,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "UHRZEIT",
+              "FUNKTION",
+              "MITARBEITER",
+              "PLAN",
+              "ZUSAGE",
+              "DURCHFÜHRUNG",
+              "AUSFALLGRUND",
+              "ERFASST VON",
+              "IST-ZEIT",
+              "LN"
+            ],
+            "zeilen": 2,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "UHRZEIT",
+              "FUNKTION",
+              "MITARBEITER",
+              "PLAN",
+              "ZUSAGE",
+              "DURCHFÜHRUNG",
+              "AUSFALLGRUND",
+              "ERFASST VON",
+              "IST-ZEIT",
+              "LN"
+            ],
+            "zeilen": 2,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "UHRZEIT",
+              "FUNKTION",
+              "MITARBEITER",
+              "PLAN",
+              "ZUSAGE",
+              "DURCHFÜHRUNG",
+              "AUSFALLGRUND",
+              "ERFASST VON",
+              "IST-ZEIT",
+              "LN"
+            ],
+            "zeilen": 3,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "UHRZEIT",
+              "FUNKTION",
+              "MITARBEITER",
+              "PLAN",
+              "ZUSAGE",
+              "DURCHFÜHRUNG",
+              "AUSFALLGRUND",
+              "ERFASST VON",
+              "IST-ZEIT",
+              "LN"
+            ],
+            "zeilen": 2,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "UHRZEIT",
+              "FUNKTION",
+              "MITARBEITER",
+              "PLAN",
+              "ZUSAGE",
+              "DURCHFÜHRUNG",
+              "AUSFALLGRUND",
+              "ERFASST VON",
+              "IST-ZEIT",
+              "LN"
+            ],
+            "zeilen": 1,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "UHRZEIT",
+              "FUNKTION",
+              "MITARBEITER",
+              "PLAN",
+              "ZUSAGE",
+              "DURCHFÜHRUNG",
+              "AUSFALLGRUND",
+              "ERFASST VON",
+              "IST-ZEIT",
+              "LN"
+            ],
+            "zeilen": 2,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "UHRZEIT",
+              "FUNKTION",
+              "MITARBEITER",
+              "PLAN",
+              "ZUSAGE",
+              "DURCHFÜHRUNG",
+              "AUSFALLGRUND",
+              "ERFASST VON",
+              "IST-ZEIT",
+              "LN"
+            ],
+            "zeilen": 1,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "UHRZEIT",
+              "FUNKTION",
+              "MITARBEITER",
+              "PLAN",
+              "ZUSAGE",
+              "DURCHFÜHRUNG",
+              "AUSFALLGRUND",
+              "ERFASST VON",
+              "IST-ZEIT",
+              "LN"
+            ],
+            "zeilen": 2,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "UHRZEIT",
+              "FUNKTION",
+              "MITARBEITER",
+              "PLAN",
+              "ZUSAGE",
+              "DURCHFÜHRUNG",
+              "AUSFALLGRUND",
+              "ERFASST VON",
+              "IST-ZEIT",
+              "LN"
+            ],
+            "zeilen": 1,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "UHRZEIT",
+              "FUNKTION",
+              "MITARBEITER",
+              "PLAN",
+              "ZUSAGE",
+              "DURCHFÜHRUNG",
+              "AUSFALLGRUND",
+              "ERFASST VON",
+              "IST-ZEIT",
+              "LN"
+            ],
+            "zeilen": 2,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "ZEIT",
+              "WER",
+              "AKTION",
+              "WAS",
+              "GRUND"
+            ],
+            "zeilen": 7,
+            "leer": false
+          }
+        ],
+        "kpis": [
+          {
+            "typ": "kpi",
+            "label": "BAUSTELLEN",
+            "wert": "7"
+          },
+          {
+            "typ": "kpi",
+            "label": "SCHICHTEN GEPLANT",
+            "wert": "27"
+          },
+          {
+            "typ": "kpi",
+            "label": "DURCHGEFÜHRT",
+            "wert": "27"
+          },
+          {
+            "typ": "kpi",
+            "label": "NICHT DURCHGEFÜHRT",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "DURCHFÜHRUNG OFFEN",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "STUNDEN GEPLANT",
+            "wert": "215:54 h"
+          },
+          {
+            "typ": "kpi",
+            "label": "STUNDEN IST (ERFASST)",
+            "wert": "0:00 h"
+          },
+          {
+            "typ": "kpi",
+            "label": "MITARBEITER",
+            "wert": "14"
+          },
+          {
+            "typ": "kpi",
+            "label": "LEISTUNGSNACHWEISE FEHLEN",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "ZUSAGEN OFFEN",
+            "wert": "0"
+          }
+        ],
+        "hinweise": [
+          "Das ist Seite für Seite die Datei, die heruntergeladen oder gesendet wird.",
+          "Spalten ohne jeden Inhalt in diesem Zeitraum — Tabelle: Ausfallgrund | Tabelle: Ausfallgründe",
+          "Keine Auffälligkeiten in diesem Zeitraum.",
+          "Umplanung: 06:00, p-rolle-einsatzleiter@josan-test.invalid (einsatzleiter): Kasten angelegt — — → Kasten 2",
+          "Umplanung: 06:00, p-rolle-einsatzleiter@josan-test.invalid (einsatzleiter): Schicht zugewiesen — — → M03 Camille Perrin",
+          "Umplanung: 06:00, p-rolle-einsatzleiter@josan-test.invalid (einsatzleiter): Kasten angelegt — — → Kasten 1",
+          "Umplanung: 06:00, p-rolle-einsatzleiter@josan-test.invalid (einsatzleiter): Schicht zugewiesen — — → M06 Andrei Popescu",
+          "Umplanung: 06:01, p-rolle-einsatzleiter@josan-test.invalid (einsatzleiter): Schicht zugewiesen — — → M11 Sarah Collins",
+          "Umplanung: 06:01, p-rolle-einsatzleiter@josan-test.invalid (einsatzleiter): Kasten angelegt — — → Kasten 10",
+          "Umplanung: 06:01, p-rolle-einsatzleiter@josan-test.invalid (einsatzleiter): Schicht zugewiesen — — → M10 Tobias Reim",
+          "Umplanung: 06:01, p-rolle-einsatzleiter@josan-test.invalid (einsatzleiter): Kasten angelegt — — → Kasten 9",
+          "Umplanung: 06:01, p-rolle-einsatzleiter@josan-test.invalid (einsatzleiter): Schicht zugewiesen — — → M09 Mehmet Yıldız"
+        ]
+      },
+      "kommandos": {
+        "labels": [
+          "ABTEILUNG 🧭 Einsatzleitung ✅ Bestätigungen 🏗 Durchführung",
+          "ZEITRAUM Tag Woche Monat Jahr",
+          "DATUM Mo., 05.10.2026 📅",
+          "FOKUS",
+          "MIT VORGANGSPROTOKOLL (ANHANG)",
+          "MIT BELEGEN (ZIP)",
+          "SENDEN AN Geschäftsführung Teamleiter Administrator"
+        ],
+        "checkboxen": [
+          "MIT VORGANGSPROTOKOLL (ANHANG)",
+          "MIT BELEGEN (ZIP)"
+        ],
+        "knoepfe": [
+          {
+            "text": "👁 Inhalt anzeigen",
+            "aus": false
+          },
+          {
+            "text": "📄 Als PDF herunterladen",
+            "aus": false
+          },
+          {
+            "text": "📨 Senden",
+            "aus": false
+          }
+        ],
+        "inputs": [
+          {
+            "typ": "date",
+            "placeholder": "",
+            "label": "DATUM Mo., 05.10.2026 📅"
+          },
+          {
+            "typ": "text",
+            "placeholder": "Eine Baustelle, ein Fahrzeug, ein Artikel, ein Mitarbeiter — leer = alles",
+            "label": "FOKUS"
+          },
+          {
+            "typ": "checkbox",
+            "placeholder": "",
+            "label": "MIT VORGANGSPROTOKOLL (ANHANG)"
+          },
+          {
+            "typ": "checkbox",
+            "placeholder": "",
+            "label": "MIT BELEGEN (ZIP)"
+          }
+        ]
+      }
+    },
+    {
+      "abteilung": "Durchführung",
+      "art": "Monat",
+      "datum": "2026-10-05",
+      "angeboten": true,
+      "gewaehlt": true,
+      "aperçu": true,
+      "dauer_s": 2.2,
+      "dateiname": "Josan_Dokumentation_Durchf-hrung_Monat_2026-10.pdf",
+      "kriterien": [
+        {
+          "k": "K01",
+          "titel": "Woche als Zeitraum angeboten",
+          "ok": true,
+          "gelesen": "Tag · Woche · Monat · Jahr"
+        },
+        {
+          "k": "K02",
+          "titel": "Kennzahlen des Metiers (keine Verlaufszählung)",
+          "ok": true,
+          "gelesen": "BAUSTELLEN=7 · SCHICHTEN GEPLANT=77 · DURCHGEFÜHRT=77 · NICHT DURCHGEFÜHRT=0 · DURCHFÜHRUNG OFFEN=0 · STUNDEN GEPLANT=669:33 h · STUNDEN IST (ERFASST)=0:00 h · MITARBEITER=15 · LEISTUNGSNACHWEISE FEHLEN=0 · ZUSAGEN OFFEN=0"
+        },
+        {
+          "k": "K03",
+          "titel": "Datenstand vorläufig / endgültig genannt",
+          "ok": true,
+          "gelesen": "2026 09:00 STAND vorläufig Das ist Seite für Seite die Datei, die heruntergeladen oder gesendet wird"
+        },
+        {
+          "k": "K04",
+          "titel": "Teil « Auffälligkeiten » vorhanden",
+          "ok": true,
+          "gelesen": "Auffälligkeiten"
+        },
+        {
+          "k": "K05",
+          "titel": "Chronik Objekt für Objekt (Objekt-Titel)",
+          "ok": true,
+          "gelesen": "📄 Dokumentation — Durchführung · Durchführung je Tag · VT2609-B01 Frankfurt · Tag für Tag · Material auf dieser Baustelle · Kraftstoff-Vorgänge dieser Baustelle · Zusammenfassung VT2609-B01 Frankfurt · VT2609-B02 Mannheim · Tag für Tag · Material auf dieser Baustelle · Kraftstoff-Vorgänge dieser Baustelle · Zusammenfassung VT2609-B02 Mannheim"
+        },
+        {
+          "k": "K06",
+          "titel": "Soll und Ist in einer Zeile",
+          "ok": false,
+          "gelesen": "POSTEN|AM ANFANG|AM ENDE ‖ DATUM|SCHICHTEN|DURCHGEFÜHRT|NICHT DURCHGEFÜHRT|OFFEN|AUSFALLGRÜNDE|ERFASST VON ‖ DATUM|SCHICHTEN|DURCHGEFÜHRT|NICHT DURCHGEFÜHRT|OFFEN|STD. GEPLANT|STD. IST|LN FEHLT|UMPLANUNGEN|MITARBEITER ‖ DATUM|ART|ARTIKEL|MENGE|AN / VON|ZUSTAND ‖ DATUM|MITARBEITER|STATUS ‖ POSTEN|WERT"
+        },
+        {
+          "k": "K07",
+          "titel": "Teil « Offene Posten » vorhanden",
+          "ok": true,
+          "gelesen": "Offene Posten am Ende des Zeitraums"
+        },
+        {
+          "k": "K08",
+          "titel": "Teil « Korrekturen und Rücknahmen » vorhanden",
+          "ok": true,
+          "gelesen": "Korrekturen und Rücknahmen im Zeitraum"
+        },
+        {
+          "k": "K09",
+          "titel": "Teil « Anlagen » gesehen (Information)",
+          "ok": true,
+          "gelesen": "Anlagen"
+        },
+        {
+          "k": "K10",
+          "titel": "Verlauf nicht im Korpus, Vorgangsprotokoll nur auf Wunsch",
+          "ok": true,
+          "gelesen": "Verlauf im Korpus: nein · Option: ja"
+        },
+        {
+          "k": "K11",
+          "titel": "Keine Spalte « Weitere Angaben »",
+          "ok": true,
+          "gelesen": ""
+        },
+        {
+          "k": "K12",
+          "titel": "Fokus (ein Objekt) angeboten",
+          "ok": true,
+          "gelesen": "FOKUS"
+        },
+        {
+          "k": "K14",
+          "titel": "Bestätigung/Durchführung = Sicht der Einsatzleitungs-Chronik",
+          "ok": true,
+          "gelesen": "📄 Dokumentation — Durchführung · Eröffnung und Schluss · Auffälligkeiten · Durchführung je Tag · VT2609-B01 Frankfurt · Tag für Tag · Material auf dieser Baustelle · Kraftstoff-Vorgänge dieser Baustelle"
+        }
+      ],
+      "luecken": [
+        "K06"
+      ],
+      "gelesen": {
+        "titel": "📄 Dokumentation — Durchführung",
+        "untertitel": "Monat: Oktober 2026",
+        "meta": [
+          "ABTEILUNG Durchführung",
+          "ZEITRAUM 01.10.2026 – 31.10.2026",
+          "ERSTELLT VON —",
+          "ROLLE Einsatzleitung",
+          "DATENSTAND 12.10.2026 09:00",
+          "STAND vorläufig"
+        ],
+        "titelfolge": [
+          "📄 Dokumentation — Durchführung",
+          "Eröffnung und Schluss",
+          "Auffälligkeiten",
+          "Durchführung je Tag",
+          "VT2609-B01 Frankfurt",
+          "Tag für Tag",
+          "Material auf dieser Baustelle",
+          "Kraftstoff-Vorgänge dieser Baustelle",
+          "Zusammenfassung VT2609-B01 Frankfurt",
+          "VT2609-B02 Mannheim",
+          "Tag für Tag",
+          "Material auf dieser Baustelle",
+          "Kraftstoff-Vorgänge dieser Baustelle",
+          "Zusammenfassung VT2609-B02 Mannheim",
+          "VT2609-B03 Karlsruhe",
+          "Tag für Tag",
+          "Material auf dieser Baustelle",
+          "Kraftstoff-Vorgänge dieser Baustelle",
+          "Zusammenfassung VT2609-B03 Karlsruhe",
+          "VT2609-B04 Saarbrücken",
+          "Tag für Tag",
+          "Kraftstoff-Vorgänge dieser Baustelle",
+          "Zusammenfassung VT2609-B04 Saarbrücken",
+          "VT2609-B05 Darmstadt",
+          "Tag für Tag",
+          "Material auf dieser Baustelle",
+          "Kraftstoff-Vorgänge dieser Baustelle",
+          "Zusammenfassung VT2609-B05 Darmstadt",
+          "VT2609-B06 Nürnberg",
+          "Tag für Tag",
+          "Material auf dieser Baustelle",
+          "Kraftstoff-Vorgänge dieser Baustelle",
+          "Zusammenfassung VT2609-B06 Nürnberg",
+          "VT2609-B07 Kaiserslautern",
+          "Tag für Tag",
+          "Material auf dieser Baustelle",
+          "Kraftstoff-Vorgänge dieser Baustelle",
+          "Zusammenfassung VT2609-B07 Kaiserslautern",
+          "Offene Posten am Ende des Zeitraums",
+          "Korrekturen und Rücknahmen im Zeitraum"
+        ],
+        "tabellen": [
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "AM ANFANG",
+              "AM ENDE"
+            ],
+            "zeilen": 3,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "SCHICHTEN",
+              "DURCHGEFÜHRT",
+              "NICHT DURCHGEFÜHRT",
+              "OFFEN",
+              "AUSFALLGRÜNDE",
+              "ERFASST VON"
+            ],
+            "zeilen": 7,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "SCHICHTEN",
+              "DURCHGEFÜHRT",
+              "NICHT DURCHGEFÜHRT",
+              "OFFEN",
+              "STD. GEPLANT",
+              "STD. IST",
+              "LN FEHLT",
+              "UMPLANUNGEN",
+              "MITARBEITER"
+            ],
+            "zeilen": 6,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "ART",
+              "ARTIKEL",
+              "MENGE",
+              "AN / VON",
+              "ZUSTAND"
+            ],
+            "zeilen": 1,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "MITARBEITER",
+              "STATUS"
+            ],
+            "zeilen": 2,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "SCHICHTEN",
+              "DURCHGEFÜHRT",
+              "NICHT DURCHGEFÜHRT",
+              "OFFEN",
+              "STD. GEPLANT",
+              "STD. IST",
+              "LN FEHLT",
+              "UMPLANUNGEN",
+              "MITARBEITER"
+            ],
+            "zeilen": 6,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "ART",
+              "ARTIKEL",
+              "MENGE",
+              "AN / VON",
+              "ZUSTAND"
+            ],
+            "zeilen": 2,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "MITARBEITER",
+              "STATUS"
+            ],
+            "zeilen": 2,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "SCHICHTEN",
+              "DURCHGEFÜHRT",
+              "NICHT DURCHGEFÜHRT",
+              "OFFEN",
+              "STD. GEPLANT",
+              "STD. IST",
+              "LN FEHLT",
+              "UMPLANUNGEN",
+              "MITARBEITER"
+            ],
+            "zeilen": 5,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "ART",
+              "ARTIKEL",
+              "MENGE",
+              "AN / VON",
+              "ZUSTAND"
+            ],
+            "zeilen": 1,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "MITARBEITER",
+              "STATUS"
+            ],
+            "zeilen": 1,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "SCHICHTEN",
+              "DURCHGEFÜHRT",
+              "NICHT DURCHGEFÜHRT",
+              "OFFEN",
+              "STD. GEPLANT",
+              "STD. IST",
+              "LN FEHLT",
+              "UMPLANUNGEN",
+              "MITARBEITER"
+            ],
+            "zeilen": 6,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "MITARBEITER",
+              "STATUS"
+            ],
+            "zeilen": 2,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "SCHICHTEN",
+              "DURCHGEFÜHRT",
+              "NICHT DURCHGEFÜHRT",
+              "OFFEN",
+              "STD. GEPLANT",
+              "STD. IST",
+              "LN FEHLT",
+              "UMPLANUNGEN",
+              "MITARBEITER"
+            ],
+            "zeilen": 6,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "ART",
+              "ARTIKEL",
+              "MENGE",
+              "AN / VON",
+              "ZUSTAND"
+            ],
+            "zeilen": 1,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "MITARBEITER",
+              "STATUS"
+            ],
+            "zeilen": 1,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "SCHICHTEN",
+              "DURCHGEFÜHRT",
+              "NICHT DURCHGEFÜHRT",
+              "OFFEN",
+              "STD. GEPLANT",
+              "STD. IST",
+              "LN FEHLT",
+              "UMPLANUNGEN",
+              "MITARBEITER"
+            ],
+            "zeilen": 6,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "ART",
+              "ARTIKEL",
+              "MENGE",
+              "AN / VON",
+              "ZUSTAND"
+            ],
+            "zeilen": 2,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "MITARBEITER",
+              "STATUS"
+            ],
+            "zeilen": 2,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "SCHICHTEN",
+              "DURCHGEFÜHRT",
+              "NICHT DURCHGEFÜHRT",
+              "OFFEN",
+              "STD. GEPLANT",
+              "STD. IST",
+              "LN FEHLT",
+              "UMPLANUNGEN",
+              "MITARBEITER"
+            ],
+            "zeilen": 5,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "ART",
+              "ARTIKEL",
+              "MENGE",
+              "AN / VON",
+              "ZUSTAND"
+            ],
+            "zeilen": 1,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "MITARBEITER",
+              "STATUS"
+            ],
+            "zeilen": 1,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "WAS",
+              "OBJEKT",
+              "SEIT",
+              "WER"
+            ],
+            "zeilen": 1,
+            "leer": false
+          }
+        ],
+        "kpis": [
+          {
+            "typ": "kpi",
+            "label": "BAUSTELLEN",
+            "wert": "7"
+          },
+          {
+            "typ": "kpi",
+            "label": "SCHICHTEN GEPLANT",
+            "wert": "77"
+          },
+          {
+            "typ": "kpi",
+            "label": "DURCHGEFÜHRT",
+            "wert": "77"
+          },
+          {
+            "typ": "kpi",
+            "label": "NICHT DURCHGEFÜHRT",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "DURCHFÜHRUNG OFFEN",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "STUNDEN GEPLANT",
+            "wert": "669:33 h"
+          },
+          {
+            "typ": "kpi",
+            "label": "STUNDEN IST (ERFASST)",
+            "wert": "0:00 h"
+          },
+          {
+            "typ": "kpi",
+            "label": "MITARBEITER",
+            "wert": "15"
+          },
+          {
+            "typ": "kpi",
+            "label": "LEISTUNGSNACHWEISE FEHLEN",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "ZUSAGEN OFFEN",
+            "wert": "0"
+          }
+        ],
+        "hinweise": [
+          "Das ist Seite für Seite die Datei, die heruntergeladen oder gesendet wird.",
+          "Spalten ohne jeden Inhalt in diesem Zeitraum — Tabelle: Ausfallgründe",
+          "Keine Auffälligkeiten in diesem Zeitraum.",
+          "Keine Belege in diesem Zeitraum."
+        ]
+      },
+      "kommandos": {
+        "labels": [
+          "ABTEILUNG 🧭 Einsatzleitung ✅ Bestätigungen 🏗 Durchführung",
+          "ZEITRAUM Tag Woche Monat Jahr",
+          "DATUM Mo., 05.10.2026 📅",
+          "FOKUS",
+          "MIT VORGANGSPROTOKOLL (ANHANG)",
+          "MIT BELEGEN (ZIP)",
+          "SENDEN AN Geschäftsführung Teamleiter Administrator"
+        ],
+        "checkboxen": [
+          "MIT VORGANGSPROTOKOLL (ANHANG)",
+          "MIT BELEGEN (ZIP)"
+        ],
+        "knoepfe": [
+          {
+            "text": "👁 Inhalt anzeigen",
+            "aus": false
+          },
+          {
+            "text": "📄 Als PDF herunterladen",
+            "aus": false
+          },
+          {
+            "text": "📨 Senden",
+            "aus": false
+          }
+        ],
+        "inputs": [
+          {
+            "typ": "date",
+            "placeholder": "",
+            "label": "DATUM Mo., 05.10.2026 📅"
+          },
+          {
+            "typ": "text",
+            "placeholder": "Eine Baustelle, ein Fahrzeug, ein Artikel, ein Mitarbeiter — leer = alles",
+            "label": "FOKUS"
+          },
+          {
+            "typ": "checkbox",
+            "placeholder": "",
+            "label": "MIT VORGANGSPROTOKOLL (ANHANG)"
+          },
+          {
+            "typ": "checkbox",
+            "placeholder": "",
+            "label": "MIT BELEGEN (ZIP)"
+          }
+        ]
+      }
+    },
+    {
+      "abteilung": "Durchführung",
+      "art": "Jahr",
+      "datum": "2026-10-05",
+      "angeboten": true,
+      "gewaehlt": true,
+      "aperçu": true,
+      "dauer_s": 2.2,
+      "dateiname": "Josan_Dokumentation_Durchf-hrung_Jahr_2026.pdf",
+      "kriterien": [
+        {
+          "k": "K01",
+          "titel": "Woche als Zeitraum angeboten",
+          "ok": true,
+          "gelesen": "Tag · Woche · Monat · Jahr"
+        },
+        {
+          "k": "K02",
+          "titel": "Kennzahlen des Metiers (keine Verlaufszählung)",
+          "ok": true,
+          "gelesen": "BAUSTELLEN=7 · SCHICHTEN GEPLANT=162 · DURCHGEFÜHRT=161 · NICHT DURCHGEFÜHRT=0 · DURCHFÜHRUNG OFFEN=0 · STUNDEN GEPLANT=1494:02 h · STUNDEN IST (ERFASST)=0:00 h · MITARBEITER=15 · LEISTUNGSNACHWEISE FEHLEN=0 · ZUSAGEN OFFEN=0"
+        },
+        {
+          "k": "K03",
+          "titel": "Datenstand vorläufig / endgültig genannt",
+          "ok": true,
+          "gelesen": "2026 09:00 STAND vorläufig Das ist Seite für Seite die Datei, die heruntergeladen oder gesendet wird"
+        },
+        {
+          "k": "K04",
+          "titel": "Teil « Auffälligkeiten » vorhanden",
+          "ok": true,
+          "gelesen": "Auffälligkeiten"
+        },
+        {
+          "k": "K05",
+          "titel": "Chronik Objekt für Objekt (Objekt-Titel)",
+          "ok": true,
+          "gelesen": "📄 Dokumentation — Durchführung · Durchführung je Tag · VT2609-B01 Frankfurt · Monat für Monat · Material auf dieser Baustelle · Kraftstoff-Vorgänge dieser Baustelle · Zusammenfassung VT2609-B01 Frankfurt · VT2609-B02 Mannheim · Monat für Monat · Material auf dieser Baustelle · Kraftstoff-Vorgänge dieser Baustelle · Zusammenfassung VT2609-B02 Mannheim"
+        },
+        {
+          "k": "K06",
+          "titel": "Soll und Ist in einer Zeile",
+          "ok": false,
+          "gelesen": "POSTEN|AM ANFANG|AM ENDE ‖ DATUM|SCHICHTEN|DURCHGEFÜHRT|NICHT DURCHGEFÜHRT|OFFEN|AUSFALLGRÜNDE|ERFASST VON ‖ MONAT|EINSATZTAGE|SCHICHTEN|DURCHGEFÜHRT|NICHT DURCHGEFÜHRT|STD. GEPLANT|STD. IST|LN FEHLT ‖ DATUM|ART|ARTIKEL|MENGE|AN / VON|ZUSTAND ‖ DATUM|MITARBEITER|STATUS ‖ POSTEN|WERT"
+        },
+        {
+          "k": "K07",
+          "titel": "Teil « Offene Posten » vorhanden",
+          "ok": true,
+          "gelesen": "Offene Posten am Ende des Zeitraums"
+        },
+        {
+          "k": "K08",
+          "titel": "Teil « Korrekturen und Rücknahmen » vorhanden",
+          "ok": true,
+          "gelesen": "Korrekturen und Rücknahmen im Zeitraum"
+        },
+        {
+          "k": "K09",
+          "titel": "Teil « Anlagen » gesehen (Information)",
+          "ok": true,
+          "gelesen": "Anlagen"
+        },
+        {
+          "k": "K10",
+          "titel": "Verlauf nicht im Korpus, Vorgangsprotokoll nur auf Wunsch",
+          "ok": true,
+          "gelesen": "Verlauf im Korpus: nein · Option: ja"
+        },
+        {
+          "k": "K11",
+          "titel": "Keine Spalte « Weitere Angaben »",
+          "ok": true,
+          "gelesen": ""
+        },
+        {
+          "k": "K12",
+          "titel": "Fokus (ein Objekt) angeboten",
+          "ok": true,
+          "gelesen": "FOKUS"
+        },
+        {
+          "k": "K14",
+          "titel": "Bestätigung/Durchführung = Sicht der Einsatzleitungs-Chronik",
+          "ok": true,
+          "gelesen": "📄 Dokumentation — Durchführung · Eröffnung und Schluss · Auffälligkeiten · Durchführung je Tag · VT2609-B01 Frankfurt · Monat für Monat · Material auf dieser Baustelle · Kraftstoff-Vorgänge dieser Baustelle"
+        }
+      ],
+      "luecken": [
+        "K06"
+      ],
+      "gelesen": {
+        "titel": "📄 Dokumentation — Durchführung",
+        "untertitel": "Jahr: 2026",
+        "meta": [
+          "ABTEILUNG Durchführung",
+          "ZEITRAUM 01.01.2026 – 31.12.2026",
+          "ERSTELLT VON —",
+          "ROLLE Einsatzleitung",
+          "DATENSTAND 12.10.2026 09:00",
+          "STAND vorläufig"
+        ],
+        "titelfolge": [
+          "📄 Dokumentation — Durchführung",
+          "Eröffnung und Schluss",
+          "Auffälligkeiten",
+          "Durchführung je Tag",
+          "VT2609-B01 Frankfurt",
+          "Monat für Monat",
+          "Material auf dieser Baustelle",
+          "Kraftstoff-Vorgänge dieser Baustelle",
+          "Zusammenfassung VT2609-B01 Frankfurt",
+          "VT2609-B02 Mannheim",
+          "Monat für Monat",
+          "Material auf dieser Baustelle",
+          "Kraftstoff-Vorgänge dieser Baustelle",
+          "Zusammenfassung VT2609-B02 Mannheim",
+          "VT2609-B03 Karlsruhe",
+          "Monat für Monat",
+          "Material auf dieser Baustelle",
+          "Kraftstoff-Vorgänge dieser Baustelle",
+          "Zusammenfassung VT2609-B03 Karlsruhe",
+          "VT2609-B04 Saarbrücken",
+          "Monat für Monat",
+          "Material auf dieser Baustelle",
+          "Kraftstoff-Vorgänge dieser Baustelle",
+          "Zusammenfassung VT2609-B04 Saarbrücken",
+          "VT2609-B05 Darmstadt",
+          "Monat für Monat",
+          "Material auf dieser Baustelle",
+          "Kraftstoff-Vorgänge dieser Baustelle",
+          "Zusammenfassung VT2609-B05 Darmstadt",
+          "VT2609-B06 Nürnberg",
+          "Monat für Monat",
+          "Material auf dieser Baustelle",
+          "Kraftstoff-Vorgänge dieser Baustelle",
+          "Zusammenfassung VT2609-B06 Nürnberg",
+          "VT2609-B07 Kaiserslautern",
+          "Monat für Monat",
+          "Material auf dieser Baustelle",
+          "Kraftstoff-Vorgänge dieser Baustelle",
+          "Zusammenfassung VT2609-B07 Kaiserslautern",
+          "Offene Posten am Ende des Zeitraums"
+        ],
+        "tabellen": [
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "AM ANFANG",
+              "AM ENDE"
+            ],
+            "zeilen": 3,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "SCHICHTEN",
+              "DURCHGEFÜHRT",
+              "NICHT DURCHGEFÜHRT",
+              "OFFEN",
+              "AUSFALLGRÜNDE",
+              "ERFASST VON"
+            ],
+            "zeilen": 14,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "MONAT",
+              "EINSATZTAGE",
+              "SCHICHTEN",
+              "DURCHGEFÜHRT",
+              "NICHT DURCHGEFÜHRT",
+              "STD. GEPLANT",
+              "STD. IST",
+              "LN FEHLT"
+            ],
+            "zeilen": 2,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "ART",
+              "ARTIKEL",
+              "MENGE",
+              "AN / VON",
+              "ZUSTAND"
+            ],
+            "zeilen": 6,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "MITARBEITER",
+              "STATUS"
+            ],
+            "zeilen": 6,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "MONAT",
+              "EINSATZTAGE",
+              "SCHICHTEN",
+              "DURCHGEFÜHRT",
+              "NICHT DURCHGEFÜHRT",
+              "STD. GEPLANT",
+              "STD. IST",
+              "LN FEHLT"
+            ],
+            "zeilen": 2,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "ART",
+              "ARTIKEL",
+              "MENGE",
+              "AN / VON",
+              "ZUSTAND"
+            ],
+            "zeilen": 5,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "MITARBEITER",
+              "STATUS"
+            ],
+            "zeilen": 6,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "MONAT",
+              "EINSATZTAGE",
+              "SCHICHTEN",
+              "DURCHGEFÜHRT",
+              "NICHT DURCHGEFÜHRT",
+              "STD. GEPLANT",
+              "STD. IST",
+              "LN FEHLT"
+            ],
+            "zeilen": 2,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "ART",
+              "ARTIKEL",
+              "MENGE",
+              "AN / VON",
+              "ZUSTAND"
+            ],
+            "zeilen": 6,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "MITARBEITER",
+              "STATUS"
+            ],
+            "zeilen": 4,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "MONAT",
+              "EINSATZTAGE",
+              "SCHICHTEN",
+              "DURCHGEFÜHRT",
+              "NICHT DURCHGEFÜHRT",
+              "STD. GEPLANT",
+              "STD. IST",
+              "LN FEHLT"
+            ],
+            "zeilen": 2,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "ART",
+              "ARTIKEL",
+              "MENGE",
+              "AN / VON",
+              "ZUSTAND"
+            ],
+            "zeilen": 3,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "MITARBEITER",
+              "STATUS"
+            ],
+            "zeilen": 5,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "MONAT",
+              "EINSATZTAGE",
+              "SCHICHTEN",
+              "DURCHGEFÜHRT",
+              "NICHT DURCHGEFÜHRT",
+              "STD. GEPLANT",
+              "STD. IST",
+              "LN FEHLT"
+            ],
+            "zeilen": 2,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "ART",
+              "ARTIKEL",
+              "MENGE",
+              "AN / VON",
+              "ZUSTAND"
+            ],
+            "zeilen": 4,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "MITARBEITER",
+              "STATUS"
+            ],
+            "zeilen": 3,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "MONAT",
+              "EINSATZTAGE",
+              "SCHICHTEN",
+              "DURCHGEFÜHRT",
+              "NICHT DURCHGEFÜHRT",
+              "STD. GEPLANT",
+              "STD. IST",
+              "LN FEHLT"
+            ],
+            "zeilen": 2,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "ART",
+              "ARTIKEL",
+              "MENGE",
+              "AN / VON",
+              "ZUSTAND"
+            ],
+            "zeilen": 6,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "MITARBEITER",
+              "STATUS"
+            ],
+            "zeilen": 5,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "MONAT",
+              "EINSATZTAGE",
+              "SCHICHTEN",
+              "DURCHGEFÜHRT",
+              "NICHT DURCHGEFÜHRT",
+              "STD. GEPLANT",
+              "STD. IST",
+              "LN FEHLT"
+            ],
+            "zeilen": 2,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "ART",
+              "ARTIKEL",
+              "MENGE",
+              "AN / VON",
+              "ZUSTAND"
+            ],
+            "zeilen": 4,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "DATUM",
+              "MITARBEITER",
+              "STATUS"
+            ],
+            "zeilen": 3,
+            "leer": false
+          },
+          {
+            "typ": "tabelle",
+            "kopf": [
+              "POSTEN",
+              "WERT"
+            ],
+            "zeilen": 14,
+            "leer": false
+          }
+        ],
+        "kpis": [
+          {
+            "typ": "kpi",
+            "label": "BAUSTELLEN",
+            "wert": "7"
+          },
+          {
+            "typ": "kpi",
+            "label": "SCHICHTEN GEPLANT",
+            "wert": "162"
+          },
+          {
+            "typ": "kpi",
+            "label": "DURCHGEFÜHRT",
+            "wert": "161"
+          },
+          {
+            "typ": "kpi",
+            "label": "NICHT DURCHGEFÜHRT",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "DURCHFÜHRUNG OFFEN",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "STUNDEN GEPLANT",
+            "wert": "1494:02 h"
+          },
+          {
+            "typ": "kpi",
+            "label": "STUNDEN IST (ERFASST)",
+            "wert": "0:00 h"
+          },
+          {
+            "typ": "kpi",
+            "label": "MITARBEITER",
+            "wert": "15"
+          },
+          {
+            "typ": "kpi",
+            "label": "LEISTUNGSNACHWEISE FEHLEN",
+            "wert": "0"
+          },
+          {
+            "typ": "kpi",
+            "label": "ZUSAGEN OFFEN",
+            "wert": "0"
+          }
+        ],
+        "hinweise": [
+          "Das ist Seite für Seite die Datei, die heruntergeladen oder gesendet wird.",
+          "Spalten ohne jeden Inhalt in diesem Zeitraum — Tabelle: Ausfallgründe",
+          "Keine Auffälligkeiten in diesem Zeitraum.",
+          "Keine Belege in diesem Zeitraum."
+        ]
+      },
+      "kommandos": {
+        "labels": [
+          "ABTEILUNG 🧭 Einsatzleitung ✅ Bestätigungen 🏗 Durchführung",
+          "ZEITRAUM Tag Woche Monat Jahr",
+          "DATUM Mo., 05.10.2026 📅",
+          "FOKUS",
+          "MIT VORGANGSPROTOKOLL (ANHANG)",
+          "MIT BELEGEN (ZIP)",
+          "SENDEN AN Geschäftsführung Teamleiter Administrator"
+        ],
+        "checkboxen": [
+          "MIT VORGANGSPROTOKOLL (ANHANG)",
+          "MIT BELEGEN (ZIP)"
+        ],
+        "knoepfe": [
+          {
+            "text": "👁 Inhalt anzeigen",
+            "aus": false
+          },
+          {
+            "text": "📄 Als PDF herunterladen",
+            "aus": false
+          },
+          {
+            "text": "📨 Senden",
+            "aus": false
+          }
+        ],
+        "inputs": [
+          {
+            "typ": "date",
+            "placeholder": "",
+            "label": "DATUM Mo., 05.10.2026 📅"
+          },
+          {
+            "typ": "text",
+            "placeholder": "Eine Baustelle, ein Fahrzeug, ein Artikel, ein Mitarbeiter — leer = alles",
+            "label": "FOKUS"
+          },
+          {
+            "typ": "checkbox",
+            "placeholder": "",
+            "label": "MIT VORGANGSPROTOKOLL (ANHANG)"
+          },
+          {
+            "typ": "checkbox",
+            "placeholder": "",
+            "label": "MIT BELEGEN (ZIP)"
+          }
+        ]
+      }
+    }
+  ]
+}

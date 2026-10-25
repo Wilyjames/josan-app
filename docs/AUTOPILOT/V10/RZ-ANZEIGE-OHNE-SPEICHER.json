@@ -1,0 +1,86 @@
+{
+  "joue_le": "2026-09-12T07:02:25.919Z",
+  "rapport": "RZ-ANZEIGE-OHNE-SPEICHER.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --filtre rz-anzeige-ohne-speicher",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-anzeige-ohne-speicher",
+      "origine": "Wortlaut 208 (12.09.2026) · le cas de bord : stockage refusé, l'app doit démarrer en allemand au lieu de casser",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le stockage du poste est bien refusé pour cette page (sinon la mesure ne prouverait rien)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'app SE REND malgré le refus : la porte de connexion est là (boutons lus : [\"Mitarbeiter\",\"Disposition\",\"👁\",\"Anmelden\",\"Passwort vergessen?\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "l'écran porte du texte lisible (lu : « Deutsch Français English Türkçe Polski Română Josan Cockpit Willkommen zurück. Planung · Sicherheit · Team — alles im Bl »)"
+        },
+        {
+          "ok": true,
+          "phrase": "la page démarre en allemand, la langue de la maison (html lang = « de-DE »)"
+        },
+        {
+          "ok": true,
+          "phrase": "la taille est celle de la maison, aucune surcharge fantôme (--fs-md = « 13px »)"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "CIr6hrDI",
+          "seite": "CIr6hrDI",
+          "nachgeladen": 0
+        },
+        "gelesen": {
+          "blockiert": true,
+          "htmlLang": "de-DE",
+          "datenProzent": "",
+          "fsMd": "13px",
+          "knoten": 44,
+          "text": "Deutsch Français English Türkçe Polski Română Josan Cockpit Willkommen zurück. Planung · Sicherheit · Team — alles im Blick. Mitarbeiter Disposition 👁 Anmelden Passwort vergessen? Anmeldung mit E-Mail und Passwort. © 2026 · Entwickelt von Romuald Wilfrid Nya ImpressumDatenschutz ⚠ STAGING · TEST",
+          "knoepfe": [
+            "Mitarbeiter",
+            "Disposition",
+            "👁",
+            "Anmelden",
+            "Passwort vergessen?"
+          ]
+        },
+        "porte_da": {
+          "anmelden": true,
+          "knoepfe": [
+            "Mitarbeiter",
+            "Disposition",
+            "👁",
+            "Anmelden",
+            "Passwort vergessen?"
+          ],
+          "knoten": 44
+        },
+        "seiten_fehler": 0
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 0,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

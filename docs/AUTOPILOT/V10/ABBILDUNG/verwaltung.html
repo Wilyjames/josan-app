@@ -1,0 +1,648 @@
+<section class="profil" id="p-verwaltung">
+<h2>P5 · Verwaltung — les dossiers du personnel</h2>
+<p class="lead">Dans la maison Josan, la Verwaltung porte le classeur des personnes : Stammdaten, Dokumente &amp; Scheine (les Scheine qui bloquent ou autorisent une Einsatz), Schulungen, Urlaub-Verwaltung, PSA &amp; Kleidung, Kosten, medizinische Unterlagen (Art. 9 DSGVO), et la moitié « contrats » de l'Unterkunft. Son icône est un badge (🪪) — pas un dossier gris comme avant le 10.08 (<code>src/lib/roles.js:38</code>) ; sa fiche de choix de profil dit « Mitarbeiter-Dossiers (inkl. medizinisch) · Schulungen · Urlaub-Verwaltung · Kosten · PSA &amp; Kleidung » (<code>src/lib/roles.js:62</code>). Ses treize vues (<code>DISPO_ALLOW.verwaltung</code>, <code>src/lib/roles.js:244</code>) : <code>unterkunft</code>, le socle commun (<code>plan</code>, <code>quartal</code>, <code>bilanz</code>, <code>monat</code>, <code>postfach</code>, <code>datencenter</code>), puis <code>dokumente</code>, <code>schulungen</code>, <code>urlaubverw</code>, <code>bestaetigungen</code>, <code>kosten</code>, <code>psakleidung</code>, <code>medizinisch</code>, <code>fzversicherung</code>, <code>fzkosten</code>, <code>stamm</code>, <code>antr</code>, <code>abwesenheiten</code>, <code>msgs</code>, <code>todos</code>, <code>konto</code>, <code>showroom</code>. Son écran d'accueil (<code>DROLE_START.verwaltung</code>) est <b>« Dokumente &amp; Scheine »</b>, pas Unterkunft — décision du 15.08 mesurée à l'écran (« Verwaltung → Unterkunft » a été corrigé en « → Dokumente & Scheine » : <code>src/lib/roles.js:326</code>). Sa langue d'écran est celle que porte son propre compte Dispo (<code>tt()</code>/<code>activeLocale()</code>, le mécanisme des six langues) — ce n'est jamais <code>m.sprache</code>, réservé au Mitarbeiter. Son appareil n'est pas contraint dans le code : chaque tableau de son écran bascule en cartes (<code>ts-karten</code>/<code>tbl-karten</code>) sous 620&nbsp;px, elle travaille donc aussi bien au bureau que sur un téléphone au portail.</p>
+
+<h3>Une journée ordinaire</h3>
+<p>08&nbsp;h&nbsp;00 — elle se connecte, l'app l'ouvre directement sur <b>Dokumente &amp; Scheine</b> (<code>src/lib/roles.js:326</code>). Deux effets silencieux se déclenchent au premier rendu : <code>vw.standardTypenSicherstellen()</code> vérifie que les cinq types Bloc&nbsp;9 existent toujours au catalogue, et <code>vw.personalakteTrennen()</code> range dans la Personalakte fermée (<code>state:personalakte</code>) tout ce qui traînerait encore de sensible dans <code>state:verwaltung</code> (<code>VerwaltungBereich.jsx:69-72</code>). Un troisième effet, posé au niveau du composant racine et donc valable pour ses six écrans, appelle <code>vw.dokumentAblaufMelden()</code> : chaque Schein qui vient de franchir un palier J-60/J-30/J-7 fait sonner une cloche « dispo:verwaltung » (<code>VerwaltungBereich.jsx:2038-2042</code>). 08&nbsp;h&nbsp;05 — elle lit le radar rouge <b>« WER IST NICHT PLANBAR »</b> : Bertan Bogazkaya y figure, BÜP-Schein expiré depuis 10&nbsp;jours ; elle clique la ligne, le tiroir <b>Unterlagenkasten</b> de Bertan s'ouvre. 08&nbsp;h&nbsp;20 — un nouvel homme arrive dans l'équipe : elle va sur <b>Stammdaten</b>, clique « + Mitarbeiter », saisit son nom, son point de départ, son téléphone, sa langue ; puis revient sur Dokumente &amp; Scheine lui ouvrir un dossier (types de Scheine, dates) et lui poser ses Funktionen (« 100 SiPO »). 09&nbsp;h&nbsp;00 — le téléphone sonne : l'épouse d'un salarié le déclare malade. Elle va sur <b>Anträge</b>, ouvre « ☎ Abwesenheit erfassen », saisit Krank + les dates — l'entrée part « eingereicht » (elle ne décide pas elle-même, voir plus bas), en attendant l'Einsatzleitung. 10&nbsp;h&nbsp;30 — une livraison de gants et de gilets haute-visibilité arrive : onglet <b>PSA &amp; Kleidung</b>, elle marque la Bestellung « geliefert » — le stock monte, une Kostenposition « PSA &amp; Kleidung » naît pour le Statistiker. 14&nbsp;h — un salarié demande le retrait de son ancien certificat médical périmé : elle passe par <b>Medizinische Unterlagen</b>, ouvre le document (accès journalisé DSGVO), puis le supprime — signé de son nom, avec une cloche vers lui. 16&nbsp;h — au <b>Datencenter</b>, elle voit un permis qui expire dans dix jours classé sous « Führerscheine » ; elle pose « in Bearbeitung » avec une note, puis clique « 📨 Dokument anfordern » : une cloche part chez l'homme, dans sa langue, lui demandant de recharger la pièce. 17&nbsp;h — elle boucle sa journée sur <b>Stammdaten</b>, où son propre journal filtré (<code>EIGENE_VERLAUF_DOMAENEN.verwaltung</code>) lui montre, rien qu'à elle, ce qu'elle a écrit ce jour dans les domaines <code>verwaltung</code>, <code>antraege</code>, <code>dateien</code> (<code>src/legacy/App.jsx:1979-1981, 2721-2722</code>).</p>
+
+<h3>Ses fonctions, une par une</h3>
+
+<article class="fn" id="verwaltung-stamm-nouveau-mitarbeiter">
+<h4>Stammdaten › « + Mitarbeiter » — entrée d'un nouvel homme</h4>
+<dl>
+<dt>Quand</dt><dd>un nouveau salarié rejoint la maison ; il faut lui ouvrir une fiche avant de pouvoir lui poser des Dokumente, des Funktionen, un Urlaubskonto.</dd>
+<dt>Avant</dt><dd>droit : accès à la vue <code>stamm</code>, que Verwaltung porte depuis P5 (<code>DISPO_ALLOW.verwaltung</code>, <code>src/lib/roles.js:244</code>). Aucune garde de rôle particulière n'entoure le bouton lui-même — <code>add</code> n'est protégé par rien d'autre que l'accès à l'écran (<code>src/legacy/App.jsx:11277</code>).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran Stammdaten → clic « + Mitarbeiter » (<code>add()</code>, <code>src/legacy/App.jsx:11277, 11582</code>).</li>
+<li>Une fiche vide naît (<code>id</code>, nom « Neuer Mitarbeiter », start/tel/email vides) — <code>neuerMitarbeiterMitSpur()</code>.</li>
+<li>Écriture immédiate au Verlauf, sans confirmation ni <code>frage()</code> : code <code>mitarbeiter_angelegt</code>, <code>vorher:null</code>, <code>nachher:"Neuer Mitarbeiter"</code> (<code>src/legacy/App.jsx:11282-11286</code>).</li>
+<li>Elle remplit ensuite chaque cellule (Name, Startpunkt, Telefon, Geburtstag, E-Mail, Sprache, Urlaub/J.) ; chaque changement de cellule écrit sa propre ligne <code>mitarbeiter_geaendert</code>, avant → après, si la valeur a vraiment bougé (<code>src/legacy/App.jsx:11273-11276</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>chez le Mitarbeiter : rien tant qu'aucun compte n'est créé — la fiche n'est qu'un enregistrement Stammdaten, la ligne « Konto »/« Einladen » de ce tableau est réservée à <code>isAdmin</code> (master/chefin), Verwaltung ne la voit même pas (<code>src/legacy/App.jsx:11573, 11580</code>). Chez la Disposition (Verlauf global, GF/Teamleiter) : une nouvelle ligne <code>mitarbeiter_angelegt</code> apparaît, lisible dans le journal de la maison.</dd>
+<dt>Et ensuite</dt><dd>c'est ce même id qui portera ses Dokumente (module verwaltung), ses Funktionen, son Urlaubskonto, sa place dans le Wochenplan (Einsatzleitung) et sa fiche de paie (Lohnbuchhaltung) — un homme qui n'existe pas encore dans Stammdaten n'existe nulle part ailleurs dans l'app.</dd>
+<dt>Bords</dt><dd>aucune garde de double-clic repérée sur <code>add</code> : deux clics rapides créent deux fiches vides, chacune tracée séparément. Session expirée / hors ligne : l'écriture Stammdaten passe par la file d'écriture différée de <code>storage.js</code> comme le reste de l'app (bannière « en attente » au retour de connexion).</dd>
+<dt>Sources</dt><dd><code>src/legacy/App.jsx:11277-11286, 11582</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="verwaltung-stamm-mitarbeiter-entfernen">
+<h4>Stammdaten › « × » — un départ (Austritt)</h4>
+<dl>
+<dt>Quand</dt><dd>un salarié quitte définitivement la maison.</dd>
+<dt>Avant</dt><dd>aucune garde de rôle spécifique au-delà de l'accès à <code>stamm</code> ; la porte demande une confirmation forte : <code>frage()</code> avec le mot exact <b>« LÖSCHEN »</b> à retaper, et le texte prévient : « Der Eintrag, sein Stundenlohn und seine Dokumente verschwinden … Geleistete Schichten, Nachweise und der Verlauf bleiben. […] Dieser Schritt ist unwiderruflich. » (<code>src/legacy/App.jsx:11292-11296</code>).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Stammdaten → colonne finale, bouton « × » de la ligne du salarié (<code>del(i)</code>, <code>src/legacy/App.jsx:11291, 11581</code>).</li>
+<li>Confirmation <code>frage()</code> — titre « Mitarbeiter entfernen? », mot « LÖSCHEN ».</li>
+<li>La fiche Stammdaten est retirée localement (<code>mitarbeiterEntfernen(sd,i)</code>) ; ligne de Verlauf <code>mitarbeiter_entfernt</code>, avec le taux horaire qui part et la date d'austritte (<code>src/legacy/App.jsx:11297-11316</code>).</li>
+<li>Porte <code>verwaltungRepository.mitarbeiterEntfernt(m.id, verlaufAkteur())</code> (<code>src/legacy/App.jsx:11328</code> → <code>src/modules/verwaltung/repository.js:766-905</code>) : archive (<code>deletedAt</code>, jamais de destruction) tous les Dokumente de l'homme et trace <code>dokument_archiviert</code> par pièce ; archive ses Nachweise (<code>state:qualis</code>) avec <code>nachweis_archiviert</code> ; fait tomber ses Einsatz-Freigaben « offen » en <code>entfallen</code> (<code>einsatz_freigabe_entfallen</code>) ; archive ses Anträge (<code>state:antraege</code>) en <code>antrag_archiviert</code>.</li>
+<li>La cascade continue vers les modules voisins, chacun best-effort : <code>fuhrparkRepository.mitarbeiterEntfernt</code> (il rend son véhicule), <code>sonstigeAntraegeRepository.mitarbeiterEntfernt</code> (Tausch/Vorschuss), <code>fahrgemeinschaftRepository</code>/<code>fahrgemeinschaftenRepository.mitarbeiterEntfernt</code> (le trajet survit sans conducteur), <code>unterkunftRepository.mitarbeiterEntfernt</code> (le lit se libère à la date), <code>materialRepository.mitarbeiterEntfernt</code> (le matériel sorti reste marqué à traiter — rien ne rentre tout seul) — <code>src/modules/verwaltung/repository.js:842-902</code>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>chez la GF/Master : le Verlauf global montre <code>mitarbeiter_entfernt</code> avec le taux horaire d'avant ; le Dokumenttyp qu'il portait redevient supprimable (n°70 : plus aucun document vivant ne le retient) ; l'Einsatzleitung voit sa file de Freigaben se vider des demandes de cet homme ; le Fuhrpark voit la Zuordnung du véhicule se refermer.</dd>
+<dt>Et ensuite</dt><dd>ses Schichten déjà travaillées, sa paie déjà produite et le Verlauf entier restent lisibles — doctrine explicite (n°168, n°430) : « le retrait EMPORTE les réglages propres à la personne … et LAISSE les faits ». Rien de tout cela ne peut se défaire d'un clic : il n'y a pas de porte « Mitarbeiter wiederherstellen ».</dd>
+<dt>Bords</dt><dd>c'est la seule fonction de la Verwaltung explicitement dite <b>irréversible</b> à l'écran (« unwiderruflich »). Le magasin voisin (<code>state:qualis</code>) est relu APRÈS l'archivage pour éviter qu'un ancien état en mémoire (dans l'écran ZertPflege) n'écrase l'archivage qui vient d'avoir lieu (<code>src/legacy/App.jsx:11319-11330</code>). Chaque cascade voisine est best-effort : un module injoignable ne fait pas échouer le retrait, il logue un avertissement console.</dd>
+<dt>Sources</dt><dd><code>src/legacy/App.jsx:11291-11331</code>; <code>src/modules/verwaltung/repository.js:766-905</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="verwaltung-sperrregel">
+<h4>Stammdaten › « Sperrregel für die Planung ändern? » — le régime documentaire</h4>
+<dl>
+<dt>Quand</dt><dd>elle décide si un document manquant (jamais déposé), pas seulement expiré, doit lui aussi bloquer un homme pour la planification.</dd>
+<dt>Avant</dt><dd>droit dédié <code>darfDokumentRegel(drole)</code> — <code>DOKUMENTREGEL_ROLLEN = ["master","chefin","teamleiter","verwaltung"]</code> (<code>src/modules/verwaltung/repository.js:2371-2374</code>) : c'est un droit à part, distinct de la grande matrice SCHREIBRECHTE (voir « ne peut pas »). Section rendue sous <code>darfDokRegel</code> à l'écran Stammdaten (<code>src/legacy/App.jsx:11100, 11484</code>).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Stammdaten → section « NACHWEISE — SPERRREGEL FÜR DIE PLANUNG » → choix radio entre « Nur abgelaufene Nachweise sperren » et « Fehlende UND abgelaufene Nachweise sperren ».</li>
+<li>Question <code>frage()</code>, titre « Sperrregel für die Planung ändern? » ; si régime strict, <code>gefahr:true</code> et détail « Sperrt sofort alle Mitarbeiter mit unvollständiger Akte » (<code>src/legacy/App.jsx:11104-11111</code>).</li>
+<li>Porte <code>dokumentRegelSetzen(r, {drole, stammdaten, schreiben})</code> (<code>src/modules/verwaltung/repository.js:2387-2436</code>) : vérifie le droit, refuse si le régime demandé est déjà en place (aucune écriture pour rien), écrit <code>sd.dokumentRegel</code> via <code>setStammdaten</code>.</li>
+<li>Calcule QUI devient nouvellement bloqué (différence avant/après via <code>nichtPlanbar(...)</code>), et pour chacun envoie une cloche « ma:&lt;id&gt; », <code>typ:"nicht_planbar"</code>, titre « Nicht planbar — Nachweis fehlt », <code>ziel:{tab:"profil"}</code>, id déterministe <code>nicht-planbar:&lt;regel&gt;:&lt;maId&gt;</code>.</li>
+<li>Trace <code>dokumentregel_geaendert</code>, avant/après en toutes lettres, avec le nombre de nouveaux bloqués.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>chaque Mitarbeiter nouvellement bloqué reçoit sa cloche « Nicht planbar » ; l'Einsatzleitung voit son Wochenplan refuser désormais la Zuweisung de ces hommes avec motif ; le radar « WER IST NICHT PLANBAR » de la Verwaltung s'allonge immédiatement.</dd>
+<dt>Et ensuite</dt><dd>le régime n'est PAS daté par un mois clos — « c'est une règle de lecture qui vaut pour l'avenir » (<code>src/modules/verwaltung/repository.js:2360-2364</code>) ; il pilote en continu <code>maPlanbar</code>/<code>nichtPlanbar</code> lus par la planification (Einsatzleitung) et par la libération de paie (Lohnbuchhaltung).</dd>
+<dt>Bords</dt><dd>le même régime redemandé deux fois ne réécrit rien, ne trace rien, ne sonne rien (garde <code>vorher === neu</code>). Un magasin de Stammdaten illisible à la lecture ne casse pas la porte (elle continue avec <code>sd = stammdaten || {}</code>) mais une écriture refusée par <code>schreiben()</code> arrête tout AVANT les cloches et la trace.</dd>
+<dt>Sources</dt><dd><code>src/legacy/App.jsx:11097-11118, 11476-11484</code>; <code>src/modules/verwaltung/repository.js:2335-2436</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="verwaltung-eigener-verlauf">
+<h4>Stammdaten › journal filtré — relire ses propres écritures</h4>
+<dl>
+<dt>Quand</dt><dd>elle veut vérifier ce qu'elle-même (ou un collègue Verwaltung) a écrit récemment, sans avoir accès au journal global de la maison.</dd>
+<dt>Avant</dt><dd>condition d'affichage : <code>view==="stamm" &amp;&amp; !allow.includes("verlauf") &amp;&amp; EIGENE_VERLAUF_DOMAENEN[drole]</code> — Verwaltung n'a jamais « verlauf » dans <code>DISPO_ALLOW</code>, donc la condition s'applique (<code>src/legacy/App.jsx:2721-2722</code>).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran Stammdaten, section basse → <code>&lt;VerlaufView nurDomaenen={EIGENE_VERLAUF_DOMAENEN.verwaltung}/&gt;</code>.</li>
+<li><code>EIGENE_VERLAUF_DOMAENEN.verwaltung = ["verwaltung","antraege","dateien"]</code> (<code>src/legacy/App.jsx:1979-1981</code>) : trois domaines seulement, ceux où elle écrit réellement.</li>
+<li>Lecture pure, sans geste de correction disponible (contrairement au Verlauf global du Master/GF/Teamleiter).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>rien — c'est une lecture, elle n'écrit ni ne notifie personne.</dd>
+<dt>Et ensuite</dt><dd>rien en aval ; c'est un miroir de ce que les portes ci-dessus ont déjà tracé.</dd>
+<dt>Bords</dt><dd>elle ne voit que trois domaines — pas <code>stammdaten</code> (les changements de Mitarbeiter, de Sperrregel), pas <code>abschluss</code>, pas <code>ln</code> : sa propre écriture sur « Mitarbeiter entfernt » ou « Sperrregel geändert » (domaine <code>stammdaten</code>) n'apparaît PAS dans ce journal filtré à trois domaines — seul le Verlauf global (qu'elle n'a pas) la montrerait.</dd>
+<dt>Sources</dt><dd><code>src/legacy/App.jsx:1979-1981, 2721-2722</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="verwaltung-dokumenttyp-anlegen">
+<h4>Dokumente &amp; Scheine › « + Typ » — créer un Dokumenttyp</h4>
+<dl>
+<dt>Quand</dt><dd>un nouveau genre de pièce doit exister au catalogue (un Schein spécifique à un chantier, une nouvelle formation obligatoire).</dd>
+<dt>Avant</dt><dd>accès à la vue <code>dokumente</code> — pas d'autre garde de rôle sur la création elle-même.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Section « DOKUMENTTYPEN — REGISTER » → « ＋ Typ » (<code>VerwaltungBereich.jsx:367-369</code>) : formulaire Name*, Kategorie (<code>schein/pruefung/medizinisch/vertrag/psa_quittung/sonstiges</code>), « Warnung (Tage vor Ablauf) » (texte libre « 60, 30, 7 »), case « Pflicht ».</li>
+<li>« Speichern » → <code>vw.dokumentTypSpeichern(form)</code> → porte <code>dokumentTypSpeichern</code> (<code>src/modules/verwaltung/repository.js:364-426</code>) : valide (<code>dokumentTypFehler</code> — nom Pflicht, catégorie connue, pas de doublon de nom), normalise les paliers d'alerte (<code>warnungTageParsen</code>, retombe sur <code>[30,7]</code> si vide).</li>
+<li>Écrit une nouvelle entrée dans <code>dokumentTypen</code>.</li>
+<li>Trace : <code>dokumenttyp_angelegt</code> (création), ou <code>dokumenttyp_pflicht_geaendert</code>/<code>dokumenttyp_warnstufen_geaendert</code>/<code>dokumenttyp_geaendert</code> selon ce qui a changé lors d'une réédition — AKTION_LABEL « Dokumentart angelegt » (<code>src/modules/verlauf/aktionen.js:138</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>immédiatement une nouvelle colonne dans la matrice « ÜBERSICHT » (Mitarbeiter × Dokumenttyp) ; si « Pflicht » est coché, chaque Mitarbeiter qui n'a pas cette pièce peut basculer « nicht planbar » selon le régime en vigueur.</dd>
+<dt>Et ensuite</dt><dd>ce type devient sélectionnable dans « ＋ Dokument hinzufügen » (Unterlagenkasten) et dans « ＋ Hochladen » (Medizinische Unterlagen, si la catégorie est « medizinisch »).</dd>
+<dt>Bords</dt><dd>une catégorie inconnue transmise (import, ancienne graphie) retombe silencieusement sur « sonstiges » AVANT validation, plutôt que de bloquer une fiche existante (<code>kategorieOderSonstiges</code>). Un nom déjà pris est refusé avec « Dokumenttyp bereits vorhanden ».</dd>
+<dt>Sources</dt><dd><code>VerwaltungBereich.jsx:310-360, 362-411</code>; <code>src/modules/verwaltung/repository.js:364-426</code>; <code>src/modules/verwaltung/logic.js:386-394</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="verwaltung-dokumenttyp-pflicht">
+<h4>Dokumenttypen-Register › « ⚠ Pflicht » — armer/désarmer le blocage</h4>
+<dl>
+<dt>Quand</dt><dd>elle décide qu'un type de document devient (ou cesse d'être) une condition qui bloque TOUTES les fonctions d'un homme s'il manque/expire.</dd>
+<dt>Avant</dt><dd>accès à <code>dokumente</code>. Un type « Pflicht » manquant ou expiré bloque toute la maison, sans lien aux fonctions précises (n°75 : « les document type ne doivent pas etre je funktion »).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Bouton bascule dans la colonne « Pflicht (sperrt alles) » de chaque ligne du registre — un clic (<code>pflichtUmschalten(t)</code>, <code>VerwaltungBereich.jsx:326-329</code>).</li>
+<li>Porte <code>dokumentTypPflichtUmschalten(id, akteur)</code> (<code>src/modules/verwaltung/repository.js:435-444</code>) : relit l'état ÉCRIT au moment de l'appel (pas l'état capturé par le clic précédent) — corrige un défaut n°402 où deux clics rapides ne basculaient qu'une fois.</li>
+<li>Réappelle <code>dokumentTypSpeichern</code> avec <code>pflicht</code> inversé ; trace <code>dokumenttyp_pflicht_geaendert</code>, avant « Pflicht »/« optional », après l'inverse.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>le bouton porte visuellement l'état enfoncé (<code>aria-pressed</code>) ; toute la maison (Einsatzleitung, Lohnbuchhaltung) voit immédiatement plus (ou moins) de monde basculer « nicht planbar » selon les documents déjà présents.</dd>
+<dt>Et ensuite</dt><dd>c'est le levier qui pilote <code>istVoraussetzung(typ)</code>/<code>maPlanbar</code> — la garde qui empêche d'envoyer sur chantier un homme dont le Schein a expiré.</dd>
+<dt>Bords</dt><dd>double clic rapide : la garde n°402 fait que chaque clic lit l'état frais, deux clics font bien deux bascules nettes (et non un aller-retour figé).</dd>
+<dt>Sources</dt><dd><code>src/modules/verwaltung/repository.js:428-444</code>; <code>VerwaltungBereich.jsx:437-449</code>; <code>src/modules/verwaltung/logic.js:150-161</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="verwaltung-dokumenttyp-warnung">
+<h4>Dokumenttypen-Register › « Warnung (Tage vor Ablauf) » — l'escalier d'alerte</h4>
+<dl>
+<dt>Quand</dt><dd>elle règle à quelle distance de l'échéance une pièce doit commencer à alerter — et combien de marches (60, puis 30, puis 7 jours, par exemple).</dd>
+<dt>Avant</dt><dd>accès à <code>dokumente</code>. Champ texte libre, aucune contrainte de rôle propre.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Formulaire du Dokumenttyp → champ « Warnung (Tage vor Ablauf) », saisie libre « 60, 30, 7 » avec aperçu live « Vorschau : J-60 · J-30 · J-7 » (<code>VerwaltungBereich.jsx:389-405</code>).</li>
+<li><code>warnungTageParsen</code> normalise : entiers 1 à 3650, sans doublon, triés du plus large au plus serré ; une saisie vide retombe sur <code>WARNUNG_STANDARD = [30,7]</code> (<code>src/modules/verwaltung/logic.js:56-67</code>).</li>
+<li>Sauvegarde → <code>dokumentTypSpeichern</code> ; si seuls les paliers ont changé, trace dédiée <code>dokumenttyp_warnstufen_geaendert</code>, avant « 30, 7 Tage » → après « 60, 30, 7 Tage ».</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>chaque marche devient un palier distinct que <code>warnStufe()</code> peut désormais franchir une fois chacun — une cloche à J-60, une à J-30, une à J-7, jamais une seule alerte figée à la plus large.</dd>
+<dt>Et ensuite</dt><dd>c'est ce réglage que lit <code>dokumentAblaufMelden</code> (déclenché au chargement des six écrans Verwaltung) pour envoyer les cloches d'échéance à « dispo:verwaltung ».</dd>
+<dt>Bords</dt><dd>avant le 05.09, tout type restait bloqué à [30,7] pour toujours — aucun écran n'écrivait <code>warnungTage</code> ; la marche des 60&nbsp;jours était injoignable en exploitation (S22, « L'ESCALIER AVAIT TROIS MARCHES, L'ÉCRAN N'EN LAISSAIT POSER AUCUNE »).</dd>
+<dt>Sources</dt><dd><code>src/modules/verwaltung/logic.js:34-67, 94-119</code>; <code>VerwaltungBereich.jsx:385-405, 428-436</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="verwaltung-dokumenttyp-loeschen-retour">
+<h4>Dokumenttypen-Register › 🗑 supprimer et ↩ rendre un Dokumenttyp</h4>
+<dl>
+<dt>Quand</dt><dd>un type de document n'a plus lieu d'exister — ou, à l'inverse, a été supprimé par erreur et doit revenir avec sa règle Pflicht intacte.</dd>
+<dt>Avant</dt><dd>suppression : accès à <code>dokumente</code>, et le type ne doit plus être porté par aucun document vivant (« Noch N Dokument(e) dieses Typs — erst entfernen »). Retour : rôle dans <code>VERWALTUNG_RUECKWEG_ROLLEN = ["master","chefin","verwaltung"]</code> (<code>src/modules/verwaltung/repository.js:211</code>), motif obligatoire.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>🗑 sur la ligne → si des documents portent encore ce type, boîte d'information « Dokumenttyp noch in Gebrauch », aucune saisie possible (<code>VerwaltungBereich.jsx:340-347</code>).</li>
+<li>Sinon, <code>frage()</code> « Dokumenttyp löschen — warum? (Pflicht) », <code>gefahr</code> si le type était Pflicht, champ Grund obligatoire, bouton « In den Papierkorb ».</li>
+<li>Porte <code>dokumentTypLoeschen(id, akteur, grund)</code> (<code>src/modules/verwaltung/repository.js:449-477</code>) : déménage le type de <code>dokumentTypen</code> vers <code>dokumentTypenPapierkorb</code>, même id conservé. Trace <code>dokumenttyp_geloescht</code>.</li>
+<li>Retour : bouton « ↩ Wiederherstellen » (<code>RueckwegKnopf</code>) dans le <code>&lt;details&gt;</code> « Papierkorb — entfernte Dokumenttypen » → <code>dokumentTypWiederherstellen({id, grund, akteur, drole})</code> (<code>src/modules/verwaltung/repository.js:486-514</code>) : rôle vérifié, motif obligatoire, le type revient avec son id (les documents déjà saisis le retrouvent), trace <code>dokumenttyp_wiederhergestellt</code>, cloche « dispo:verwaltung » « Dokumenttyp wiederhergestellt ».</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>tant que le type est en corbeille, plus aucune fiche ne s'y réfère (la règle Pflicht est levée pour toute la maison) ; dès son retour, la contrainte reprend son effet sur la planification de tous les porteurs.</dd>
+<dt>Et ensuite</dt><dd>un type retiré libère la place au n°70 (« registre frei programmierbar ») ; s'il était Pflicht, son retrait/retour fait ou défait un blocage de planification massif.</dd>
+<dt>Bords</dt><dd>aucune date de mois clos ne garde ce retour — « un catalogue de règles n'a pas de date d'argent ». Un second clic sur le même type déjà revenu échoue proprement (« Dokumenttyp ist bereits wiederhergestellt »).</dd>
+<dt>Sources</dt><dd><code>src/modules/verwaltung/repository.js:204-224, 446-514</code>; <code>VerwaltungBereich.jsx:335-360, 460-495</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="verwaltung-funktionen">
+<h4>Unterlagenkasten › « Funktionen bearbeiten »</h4>
+<dl>
+<dt>Quand</dt><dd>elle affecte à un Mitarbeiter ses qualifications de terrain (« 100 SiPO », « 325 BÜP »…), celles qui déterminent quels Dokumenttypen Pflicht le concernent — depuis le n°75, seul « Pflicht » compte pour bloquer, les Funktionen ne servent plus qu'à la description du profil.</dd>
+<dt>Avant</dt><dd>accès à <code>dokumente</code>, un Mitarbeiter choisi dans l'Unterlagenkasten.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>« 🧩 Funktionen: … · ✎ bearbeiten » → champ texte « Komma-getrennt » (<code>VerwaltungBereich.jsx:604-616</code>).</li>
+<li>« Speichern » → <code>vw.funktionenSetzen(maId, arr)</code> → porte <code>funktionenSetzen</code> (<code>src/modules/verwaltung/repository.js:1873-1893</code>) : remplace la liste dans <code>maFunktionen[maId]</code>.</li>
+<li>Trace <code>funktionen_gesetzt</code>, avant/après en liste jointe par « , ».</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>rien de notifié directement au Mitarbeiter ; l'Einsatzleitung, en planifiant, verra ses Funktionen à jour.</dd>
+<dt>Et ensuite</dt><dd>lu par <code>funktionenVon</code>/<code>maPlanbar</code>/<code>nichtPlanbar</code> — mais depuis le n°75, ce n'est plus ce champ qui bloque : c'est <code>istVoraussetzung(typ)</code> (Pflicht global). Le champ reste néanmoins la trace de terrain de « qui sait faire quoi ».</dd>
+<dt>Bords</dt><dd>aucune validation de format — n'importe quelle chaîne devient une « fonction » ; c'est un champ libre, pas un catalogue fermé.</dd>
+<dt>Sources</dt><dd><code>src/modules/verwaltung/repository.js:1872-1893</code>; <code>VerwaltungBereich.jsx:516-525, 604-616</code>; <code>src/modules/verwaltung/logic.js:238-241</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="verwaltung-dokument-hinzufuegen">
+<h4>Unterlagenkasten › « ＋ Dokument hinzufügen » — déposer une pièce</h4>
+<dl>
+<dt>Quand</dt><dd>un Bahnarzt, un BÜP-Schein, un permis, un contrat de travail arrive et doit être enregistré au dossier du salarié.</dd>
+<dt>Avant</dt><dd>un Mitarbeiter doit être explicitement choisi dans le sélecteur — depuis S21 (05.09), le tiroir ne présélectionne PLUS le premier de la liste : deux « Bahnarzt-Untersuchung » avaient été enregistrées sur le dossier d'un homme que personne n'avait désigné, parce que <code>mitarbeiter[0]</code> était pré-choisi (<code>VerwaltungBereich.jsx:86-102, 103</code>). Le type doit lui aussi être choisi : « Bitte das Pflichtfeld ausfüllen : Dokumenttyp » sinon (<code>VerwaltungBereich.jsx:545-548</code>).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>« ＋ Dokument hinzufügen » → formulaire Dokumenttyp*, Ausgestellt am, Ablaufdatum (vide = unbefristet), Notiz.</li>
+<li>« Speichern » (désactivé pendant l'envoi, garde double-clic par <code>ref</code> synchrone <code>dokLaeuft</code>) → <code>vw.dokumentSpeichern({...form, mitarbeiterId: maId})</code> → porte <code>dokumentSpeichern</code> (<code>src/modules/verwaltung/repository.js:517-586</code>).</li>
+<li>La porte sépare ce qui sert à planifier (mitarbeiterId, typId, dates — reste dans <code>state:verwaltung</code>) de ce qui est sensible (fichier, son nom, la note — part dans <code>state:personalakte</code>, fermé par RLS, n°403).</li>
+<li>Une case « geprüft » cochée en même temps horodate le contrôle ; sinon le document naît « ungeprueft » (bloquant, Bloc 9).</li>
+<li>Trace <code>dokument_erfasst</code> (ou <code>dokument_geaendert</code> en réédition) ; si le type est médical, le nom de fichier n'apparaît JAMAIS au Verlauf — seulement « vorhanden »/« keine » (S39, Art. 9 DSGVO).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>rien de notifié directement au Mitarbeiter pour un simple dépôt ; le radar « LÄUFT DEMNÄCHST AB » et la matrice « ÜBERSICHT » se mettent à jour immédiatement pour la Verwaltung.</dd>
+<dt>Et ensuite</dt><dd>le document nouvellement saisi entre dans <code>maPlanbar</code>/<code>dokumentAblaufMelden</code> ; s'il est « unklar »/« ungültig »/« ungeprueft », il bloque déjà la planification et la libération de paie (voir « Dokument prüfen »).</dd>
+<dt>Bords</dt><dd>double clic coup sur coup : garde par référence synchrone (<code>dokLaeuft.current</code>), corrige un ancien défaut n°401 où deux clics créaient deux documents. Session expirée pendant l'envoi : le storage retient l'écriture, l'écran le dit (« Nicht gesendet — die Sitzung war abgelaufen ») au lieu d'afficher un faux « gespeichert ».</dd>
+<dt>Sources</dt><dd><code>VerwaltungBereich.jsx:526-559, 619-658</code>; <code>src/modules/verwaltung/repository.js:516-586</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="verwaltung-dokument-pruefen">
+<h4>Unterlagenkasten › « ✓ geprüft / ? unklar / ✕ ungültig » — le contrôle</h4>
+<dl>
+<dt>Quand</dt><dd>Bloc&nbsp;9 exige que chaque document porte « personne ayant vérifié ; date de vérification ». Elle contrôle la pièce déposée (par elle ou trouvée déjà là).</dd>
+<dt>Avant</dt><dd>document existant, non archivé ; un statut « unklar » ou « ungueltig » exige un motif — le bouton « Markieren » reste fermé sans lui.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Ligne du document → trois boutons selon l'état courant (<code>VerwaltungBereich.jsx:680-691</code>).</li>
+<li>Si autre chose que « geprüft » : <code>frage()</code> « Dokument als unklar/ungültig markieren? », champ Motiv Pflicht.</li>
+<li>Porte <code>dokumentPruefen({id, status, akteur, notiz})</code> (<code>src/modules/verwaltung/repository.js:910-931</code>) : refuse un statut inconnu, refuse un motif manquant pour unklar/ungueltig.</li>
+<li>La note du contrôle est sensible — elle suit le fichier dans la Personalakte fermée ; seul <code>status/wer/am</code> reste dans <code>state:verwaltung</code>.</li>
+<li>Trace <code>dokument_geprueft</code>/<code>dokument_unklar</code>/<code>dokument_ungueltig</code> (code = <code>"dokument_" + status</code>), avant/après le statut.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>un document non « geprüft » bloque <code>maPlanbar</code> exactement comme un document expiré — l'Einsatzleitung ne peut plus planifier l'homme sur cette Voraussetzung, et le texte de l'écran le rappelle : « Ein nicht kontrolliertes Dokument blockiert Planung und Lohnfreigabe. »</dd>
+<dt>Et ensuite</dt><dd>ce contrôle est ce que lit <code>dokumentPruefung(d)</code>, consommé par <code>maPlanbar</code> ET par la libération de paie de la Lohnbuchhaltung.</dd>
+<dt>Bords</dt><dd>un document saisi avant le 04.08.2026 (Stichtag) vaut « geprüft » d'office — Bestandsschutz : la mise en service n'a pas bloqué toute l'entreprise d'un coup (<code>PRUEF_STICHTAG</code>, <code>src/modules/verwaltung/logic.js:139-147</code>).</dd>
+<dt>Sources</dt><dd><code>src/modules/verwaltung/repository.js:907-931</code>; <code>src/modules/verwaltung/logic.js:132-147</code>; <code>VerwaltungBereich.jsx:574-600, 677-692</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="verwaltung-dokument-entfernen-retour">
+<h4>Unterlagenkasten › 🗑 retirer et ↩ rendre un document</h4>
+<dl>
+<dt>Quand</dt><dd>une pièce a été saisie par erreur, sur le mauvais dossier ou le mauvais type ; ou elle doit revenir après un retrait accidentel.</dd>
+<dt>Avant</dt><dd>retrait : accès à <code>dokumente</code>, confirmation nommée (type, porteur, échéance). Retour : rôle <code>VERWALTUNG_RUECKWEG_ROLLEN</code>, motif obligatoire, mois de l'archivage (<code>deletedAt</code>) pas encore clos.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>🗑 sur la ligne → <code>frage()</code> « Dokument wirklich entfernen? », texte nommé « type · nom · échéance ».</li>
+<li>Porte <code>dokumentLoeschen(id, {akteur})</code> (<code>src/modules/verwaltung/repository.js:612-638</code>) : pose <code>deletedAt</code> (archive, ne détruit rien) ; trace <code>dokument_geloescht</code> avec <code>akteur</code> nommé (S39 : avant le 05.09 cette ligne partait anonyme).</li>
+<li>Cloche « ma:&lt;mitarbeiterId&gt; », <code>prioritaet:"wichtig"</code>, titre « Dokument aus deiner Personalakte entfernt », texte « &lt;type&gt; · durch &lt;wer&gt; · &lt;motif&gt; », <code>ziel:{tab:"profil"}</code>.</li>
+<li>Le document réapparaît dans « 🗃 Archivierte Dokumente » du dossier ; bouton « ↩ Wiederherstellen » → <code>dokumentWiederherstellen({id, grund, akteur, drole})</code> (<code>src/modules/verwaltung/repository.js:729-757</code>) : rôle vérifié, motif obligatoire, mois de <code>deletedAt</code> vérifié non clos, trace <code>dokument_wiederhergestellt</code>, cloche « dispo:verwaltung ».</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>le Mitarbeiter reçoit une cloche nommée à chaque retrait ; l'Einsatzleitung voit potentiellement l'homme basculer « nicht planbar » si la pièce était une Voraussetzung.</dd>
+<dt>Et ensuite</dt><dd>un homme ainsi bloqué redevient planifiable dès que la pièce revient — d'où l'existence même de ce retour (avant le 04.09, un Bahnarzt retiré par erreur laissait l'homme non planifiable « pour toujours »).</dd>
+<dt>Bords</dt><dd>mois clos : le retour REFUSE si le mois du retrait est déjà arrêté par la Lohnbuchhaltung (« erst den Monat wieder öffnen »). Un second retour sur une pièce déjà revenue échoue proprement.</dd>
+<dt>Sources</dt><dd><code>src/modules/verwaltung/repository.js:588-757</code>; <code>VerwaltungBereich.jsx:560-572, 699-727</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="verwaltung-dokument-endgueltig">
+<h4>Archivierte Dokumente › « 🗑 Endgültig löschen » — la purge Art. 17 DSGVO</h4>
+<dl>
+<dt>Quand</dt><dd>un salarié exerce son droit à l'effacement sur une pièce MÉDICALE archivée — l'archive garde le nom du fichier pour toujours, ce que le RGPD n'accepte pas pour une demande d'effacement réelle.</dd>
+<dt>Avant</dt><dd>la pièce doit déjà être dans la corbeille (un premier « 🗑 entfernen » a eu lieu — jamais accessible en un seul clic depuis la liste active). Rôle <code>VERWALTUNG_RUECKWEG_ROLLEN</code>, motif obligatoire, mois du retrait non clos.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Section « 🗃 Archivierte Dokumente » du dossier → bouton « 🗑 Endgültig löschen » (dangereux, style <code>linkbtn del</code>) — visible SEULEMENT ici, jamais sur un document actif (<code>VerwaltungBereich.jsx:737-746</code>).</li>
+<li><code>frage()</code>, détail explicite : « Die Datei und ihr Name verlassen die Personalakte für immer. Im Verlauf bleibt stehen, DASS ein Dokument dieser Art gelöscht wurde, durch wen und warum — der Inhalt nie. »</li>
+<li>Porte <code>dokumentEndgueltigLoeschen({id, grund, akteur, drole})</code> (<code>src/modules/verwaltung/repository.js:667-705</code>) : refuse si le document n'est pas déjà archivé (« Erst entfernen, dann endgültig löschen »), vérifie le mois clos sur <code>deletedAt</code>.</li>
+<li>Supprime le fichier et son nom de la Personalakte (<code>state:personalakte</code>) ET la fiche de <code>maDokumente</code> — définitivement, cette fois.</li>
+<li>Trace <code>dokument_endgueltig_geloescht</code> : le journal dit QU'une pièce de ce type a disparu, PAR QUI, POURQUOI — jamais le nom du fichier ni du type médical (Art. 9 DSGVO).</li>
+<li>Deux cloches : « ma:&lt;id&gt; » « Dokument endgültig gelöscht » ; « dispo:verwaltung » du même nom.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>le Mitarbeiter est notifié que sa pièce a été détruite ; la Verwaltung voit son propre écran d'archive perdre la ligne.</dd>
+<dt>Et ensuite</dt><dd>rien ne peut plus la ramener — contrairement à l'archivage simple, c'est la seule purge réelle de tout le module documentaire.</dd>
+<dt>Bords</dt><dd>un second clic sur la même pièce déjà purgée échoue (« Dokument nicht gefunden ») — ne peut pas « emporter la voisine ». Refus explicite tant que le document n'est pas passé par la corbeille d'abord.</dd>
+<dt>Sources</dt><dd><code>src/modules/verwaltung/repository.js:640-705</code>; <code>VerwaltungBereich.jsx:728-746</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="verwaltung-radare-dokumente">
+<h4>Dokumente &amp; Scheine › les deux radars — « Wer ist nicht planbar » / « Läuft demnächst ab »</h4>
+<dl>
+<dt>Quand</dt><dd>chaque ouverture de l'écran, en continu — c'est le tableau de bord quotidien du dossier documentaire de toute l'équipe.</dd>
+<dt>Avant</dt><dd>accès à <code>dokumente</code>. Lecture pure, aucune garde d'écriture.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Radar rouge « WER IST NICHT PLANBAR (n) » — <code>nichtPlanbar(mitarbeiter, maDokumente, dokumentTypen, maFunktionen, now, einstellungen)</code> (<code>src/modules/verwaltung/logic.js:243-253</code>) : chaque ligne montre le nom, le motif (type manquant/expiré/non contrôlé).</li>
+<li>Radar orange/rouge « LÄUFT DEMNÄCHST AB (n) » — <code>laeuftAbListe(...)</code> (<code>src/modules/verwaltung/logic.js:255-345</code>) : ne retient QUE l'exemplaire le plus favorable par type et par personne (un renouvellement valide fait taire l'alerte sur l'ancien exemplaire périmé).</li>
+<li>Clic sur une ligne (clavier compris, <code>klickbar()</code>) → ouvre directement l'Unterlagenkasten de la personne concernée (<code>setMaId(...)</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>rien n'est notifié par le simple affichage — c'est <code>dokumentAblaufMelden</code> (déclenché au chargement de l'écran, pas par ce rendu) qui sonne les cloches « dispo:verwaltung ».</dd>
+<dt>Et ensuite</dt><dd>le clic mène directement vers « ＋ Dokument hinzufügen » ou « ✓/? /✕ prüfen », les deux fonctions ci-dessus.</dd>
+<dt>Bords</dt><dd>un document dont le Mitarbeiter a été retiré (Austritt) garde son alerte marquée « nicht mehr vorhanden » plutôt que de disparaître silencieusement (n°218).</dd>
+<dt>Sources</dt><dd><code>VerwaltungBereich.jsx:107-171</code>; <code>src/modules/verwaltung/logic.js:191-345</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="verwaltung-schulung-anlegen">
+<h4>Schulungen › « ＋ Schulung »</h4>
+<dl>
+<dt>Quand</dt><dd>un Mitarbeiter (ou toute l'équipe) part en formation — une Schulung est une PÉRIODE (von–bis), pas une date unique, et pendant cette période l'homme n'est pas planifiable.</dd>
+<dt>Avant</dt><dd>accès à <code>schulungen</code>. Thème et « Von » obligatoires ; « Bis » ne peut précéder « Von ».</dd>
+<dt>Étapes</dt><dd><ol>
+<li>« ＋ Schulung » → Thema*, Mitarbeiter (vide = « alle / Gruppenschulung »), Von*, Bis, Kosten (€), Bezahlt?, Notiz.</li>
+<li>« Speichern » → <code>vw.schulungSpeichern({...form, kosten: zahl(form.kosten)})</code> → porte <code>schulungSpeichern</code> (<code>src/modules/verwaltung/repository.js:1007-1072</code>).</li>
+<li>Trace <code>schulung_angelegt</code> ; puis cloche <code>schulungAngekuendigtNotif(neu)</code> (<code>src/modules/notifications/ereignisse.js:1636-1662</code>) : « ma:&lt;id&gt; » nommé, ou « ma:* » (tout le monde) si aucun Mitarbeiter choisi — décision de Wilfrid, n°425 : « alle » veut dire tout le monde.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>le(s) Mitarbeiter reçoivent « Schulung angelegt », <code>prioritaet:"wichtig"</code>, dans leur propre langue ; l'Einsatzleitung ne peut plus les planifier sur la période (<code>schulungsSperren</code>/<code>inSchulung</code> refusent la Zuweisung avec motif) ; le Nachweis de paie compte ces jours « UP ».</dd>
+<dt>Et ensuite</dt><dd>son coût entre dans le récapitulatif « Kosten gesamt » de l'onglet et remonte au Statistiker (rentabilité, Gewinn je Baustelle).</dd>
+<dt>Bords</dt><dd>une Gruppenschulung sans Mitarbeiter nommé bloque TOUT LE MONDE sur la période — y compris pour le calcul « jour Urlaub déclassé par UP » (<code>belegteTageAusFakten</code>).</dd>
+<dt>Sources</dt><dd><code>src/modules/verwaltung/repository.js:1006-1072</code>; <code>src/modules/verwaltung/logic.js:417-462</code>; <code>src/modules/notifications/ereignisse.js:1636-1662</code>; <code>VerwaltungBereich.jsx:776-850</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="verwaltung-schulung-bezahlt">
+<h4>Schulungen › « ⏳ offen — bezahlt? » — marquer réglé</h4>
+<dl>
+<dt>Quand</dt><dd>la facture de la formation vient d'être payée.</dd>
+<dt>Avant</dt><dd>Schulung existante, statut « offen ».</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Colonne « Bezahlt » de la ligne → clic direct sur « ⏳ offen — bezahlt? », sans boîte de confirmation.</li>
+<li>Réutilise <code>vw.schulungSpeichern({...s, bezahlt:"bezahlt"})</code> — même porte que la création.</li>
+<li>Trace dédiée <code>schulung_bezahlt</code> (et non un générique « geändert ») : avant « offen », après « bezahlt » — S23, 05.09 : avant cette distinction, la ligne de Verlauf disait « Schulung geändert · thème → thème », muette sur les 1 240,00&nbsp;€ réglés.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>le chip passe au vert « ✓ bezahlt » ; aucune nouvelle cloche (réémettre un message identique ne resonne pas, garde de répétition de <code>sende</code>).</dd>
+<dt>Et ensuite</dt><dd>rien d'autre — c'est une correction comptable pure, elle ne rouvre pas le blocage de planification.</dd>
+<dt>Bords</dt><dd>aucun mot de passe ni motif requis — c'est une simple bascule d'état, contrairement aux suppressions.</dd>
+<dt>Sources</dt><dd><code>VerwaltungBereich.jsx:878-882</code>; <code>src/modules/verwaltung/repository.js:1043-1059</code>; <code>src/modules/verlauf/aktionen.js:302</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="verwaltung-schulung-loeschen-retour">
+<h4>Schulungen › 🗑 entfernen et ↩ wiederherstellen</h4>
+<dl>
+<dt>Quand</dt><dd>une Schulung saisie par erreur doit disparaître de la liste active — ou revenir si le retrait était une erreur.</dd>
+<dt>Avant</dt><dd>retrait : accès à <code>schulungen</code>, motif obligatoire (nouveauté du 04.09 — avant, aucun motif n'était demandé et le <code>filter</code> était sec). Retour : rôle <code>VERWALTUNG_RUECKWEG_ROLLEN</code>, motif, mois de <code>von</code> non clos.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>🗑 → <code>frage()</code> « Schulung wirklich entfernen? », texte « thème · Mitarbeiter (ou alle) », détail « wandert in den Papierkorb — Kosten und Zeitraum bleiben lesbar », Grund Pflicht.</li>
+<li>Porte <code>schulungLoeschen(id, {grund, akteur})</code> (<code>src/modules/verwaltung/repository.js:1093-1112</code>) : déménage vers <code>schulungenPapierkorb</code>, jamais un <code>filter</code> sec sur une pièce qui porte de l'argent.</li>
+<li>Corbeille visible en <code>&lt;details&gt;</code> « Papierkorb — entfernte Schulungen » ; « ↩ Wiederherstellen » → <code>schulungWiederherstellen({id, grund, akteur, drole})</code> (<code>src/modules/verwaltung/repository.js:1120-1150</code>) : mois vérifié sur la date de DÉBUT de la formation, trace <code>schulung_wiederhergestellt</code>, cloche « dispo:verwaltung ».</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>le coût disparaît (puis réapparaît) dans « Kosten gesamt » et dans ce que compte le Statistiker.</dd>
+<dt>Et ensuite</dt><dd>tant que la Schulung est en corbeille, l'homme redevient planifiable sur la période, et la Bibliothèque comptable perd cette ligne — jusqu'au retour.</dd>
+<dt>Bords</dt><dd>mois clos refusé au retour, comme pour les documents.</dd>
+<dt>Sources</dt><dd><code>src/modules/verwaltung/repository.js:1074-1150</code>; <code>VerwaltungBereich.jsx:783-799, 899-929</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="verwaltung-urlaub-vorlage">
+<h4>Urlaub-Verwaltung › « 📤 Vorlage hochladen » — le formulaire officiel</h4>
+<dl>
+<dt>Quand</dt><dd>une fois pour toute la maison (ou à chaque nouvelle version du formulaire papier) : le modèle officiel de demande de congé que chaque Mitarbeiter télécharge, remplit, re-téléverse.</dd>
+<dt>Avant</dt><dd>accès à <code>urlaubverw</code>.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>« 📤 Vorlage hochladen » → sélection d'un fichier PDF/image (<code>vorlageWaehlen</code>, <code>VerwaltungBereich.jsx:978-990</code>).</li>
+<li><code>prepFile</code>/<code>saveFile</code> côté client, puis porte <code>urlaubVorlageSetzen({fileId, fname, akteur})</code> (<code>src/modules/verwaltung/repository.js:1508-1519</code>) : écrase l'ancien modèle (un seul à la fois), trace <code>urlaubvorlage_hochgeladen</code> avec l'ancien/nouveau nom, référence le fichier joint (<code>dateien:[fileId]</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>chaque Mitarbeiter voit ce même modèle proposé au téléchargement quand il dépose sa propre demande de congé — pas de cloche, c'est un fichier de référence.</dd>
+<dt>Et ensuite</dt><dd>c'est ce fichier que « 📎 Formular » propose d'ouvrir sur chaque ligne d'Antrag Urlaub du dossier d'un homme.</dd>
+<dt>Bords</dt><dd>aucune trace de version antérieure côté fichier — seul le Verlauf garde le nom de l'ancien modèle remplacé.</dd>
+<dt>Sources</dt><dd><code>src/modules/verwaltung/repository.js:1505-1519</code>; <code>VerwaltungBereich.jsx:974-990, 1091-1099</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="verwaltung-urlaubskonto-bearbeiten">
+<h4>Urlaub-Verwaltung › « ✎ bearbeiten » — corriger le compte de congés</h4>
+<dl>
+<dt>Quand</dt><dd>ajuster à la main l'Anspruch, le Genommen ou l'Übertrag d'un salarié — le n°64.2 invite explicitement la Verwaltung à ce geste manuel.</dd>
+<dt>Avant</dt><dd>accès à <code>urlaubverw</code>. Aucun blocage de rôle particulier ; seule contrainte de saisie : des nombres positifs (« Bitte eine Zahl eingeben — Dezimalpunkt statt Komma » si texte non numérique).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Tableau du compte de congés → « ✎ bearbeiten » sur la ligne d'un salarié → quatre cellules deviennent éditables (Anspruch, Genommen, Übertrag, année).</li>
+<li>« ✓ Speichern » → <code>vw.urlaubSpeichern(maId, {..., basis: entwurf.basis}, akteur)</code> → porte <code>urlaubSpeichern</code> (<code>src/modules/verwaltung/repository.js:1153-1250</code>).</li>
+<li>La porte écrit la DIFFÉRENCE entre ce que l'écran a lu à l'ouverture (<code>basis</code>) et la valeur fraîche du magasin — un congé approuvé PENDANT l'édition n'est plus écrasé par la saisie (défaut du 03.09).</li>
+<li>Trace <code>urlaubkonto_korrigiert</code>, avant/après au format « anspruch/genommen/uebertrag » ; si un passage d'année a lieu en même temps, trace séparée <code>urlaub_jahreswechsel</code>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>le solde affiché au salarié dans son propre écran (Rest, Anspruch) reflète immédiatement la correction.</dd>
+<dt>Et ensuite</dt><dd>c'est ce compte que <code>urlaubRest</code>/<code>urlaubRestAnzeige</code> lisent pour tout écran de la maison qui affiche un solde de congés.</dd>
+<dt>Bords</dt><dd>collision : deux ouvertures simultanées de la même fiche, la seconde à sauvegarder n'écrase que ce qu'elle a vraiment changé (mécanisme <code>basis</code>) ; sans <code>basis</code> (appelant ancien), la saisie fait foi entièrement.</dd>
+<dt>Sources</dt><dd><code>src/modules/verwaltung/repository.js:1152-1250</code>; <code>VerwaltungBereich.jsx:1052-1084</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="verwaltung-verfall-aufheben">
+<h4>Urlaub-Verwaltung › « ↩ Verfall aufheben » — démentir une péremption</h4>
+<dl>
+<dt>Quand</dt><dd>le report de congé de l'année précédente a été déclaré perdu (automatiquement, le 30.03) sur la mauvaise année, et cela doit être corrigé — la marque touche TOUS les comptes d'Urlaub à la fois.</dd>
+<dt>Avant</dt><dd>un Verfall doit déjà avoir été bookė pour cette année (marque <code>uebertragVerfallGebucht[jahr]</code>). Rôle <code>VERWALTUNG_RUECKWEG_ROLLEN</code>, motif obligatoire, mois de mars de l'année suivante non clos.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Bandeau d'avertissement « Der Verfall des Vorjahres-Übertrags ist für dieses Jahr gebucht » → bouton « ↩ Verfall aufheben ».</li>
+<li><code>frage()</code>, détail « Sie betrifft ALLE Urlaubskonten: nimm sie nur zurück, wenn sie falsch gebucht wurde », Grund Pflicht.</li>
+<li>Porte <code>uebertragVerfallAufheben({jahr, grund, akteur, drole})</code> (<code>src/modules/verwaltung/repository.js:1551-1575</code>) : retire la marque, vérifie le mois du 30&nbsp;mars de l'année suivante non clos.</li>
+<li>Trace <code>urlaub_uebertrag_verfall_aufgehoben</code> ; cloche « dispo:verwaltung ».</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>le bandeau d'avertissement disparaît ; les soldes recommencent à considérer l'Übertrag de l'année concernée comme valable (sous réserve de la vraie date au 30.03).</dd>
+<dt>Et ensuite</dt><dd>elle peut, si nécessaire, refaire booker le Verfall proprement une fois la bonne année identifiée.</dd>
+<dt>Bords</dt><dd>impossible sans marque préexistante (« Für dieses Jahr ist kein Verfall gebucht »).</dd>
+<dt>Sources</dt><dd><code>src/modules/verwaltung/repository.js:1521-1575</code>; <code>VerwaltungBereich.jsx:1275-1290</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="verwaltung-abwesenheit-telefonisch">
+<h4>Anträge › « ☎ Abwesenheit erfassen » — un appel téléphonique reçu</h4>
+<dl>
+<dt>Quand</dt><dd>un salarié (ou son entourage) annonce par téléphone qu'il est malade ou souhaite un congé, sans passer par l'app.</dd>
+<dt>Avant</dt><dd>accès à <code>antr</code>. Aucune collision déjà existante sur la période (<code>abwesenheitUeberschneidung</code> refuse sinon en nommant la période en conflit).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran Anträge → « ☎ Abwesenheit erfassen » → Mitarbeiter, type (krank par défaut), Von, Bis, Notiz (<code>src/legacy/App.jsx:7174-7213</code>).</li>
+<li>« Erfassen » → <code>telErfassen()</code> : vérifie l'absence de collision ; calcule <code>sofort = darfEntscheiden(teTyp)</code>.</li>
+<li>Pour le profil <b>Verwaltung</b>, <code>darfEntscheiden</code> ne la nomme JAMAIS (ni pour « krank », ni pour les autres types — <code>src/legacy/App.jsx:7068-7070</code>) : <code>sofort</code> vaut donc <b>false</b>. L'entrée naît au statut <code>"eingereicht"</code>, jamais « genehmigt » directement par elle.</li>
+<li>Une ligne au Verlauf <code>antrag_telefonisch</code>, grund « telefonisch gemeldet — erfasst von Verwaltung ».</li>
+<li>Le salarié reçoit un message dans son fil, dans sa langue : « ⏳ &lt;label&gt; — erfasst, wartet auf Entscheidung ».</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>la demande apparaît « eingereicht » dans la liste des Anträge que la GF/le Teamleiter (et l'Einsatzleitung pour un Krank) peuvent trancher — avec les boutons « → genehmigen »/« → ablehnen » que la Verwaltung, elle, ne voit jamais sur sa propre session (<code>darfEntscheiden(a.typ)</code> gate le rendu du bloc de boutons, <code>src/legacy/App.jsx:7400-7419</code>).</dd>
+<dt>Et ensuite</dt><dd>c'est seulement APRÈS la décision de quelqu'un d'autre (GF/Teamleiter/Einsatzleitung) que le compte de congés bouge (<code>urlaubGenehmigtWirkung</code> → <code>verwaltungRepository.urlaubVerbuchen</code>) et qu'une éventuelle Einsatz-Freigabe est demandée à l'Einsatzleitung — la Verwaltung REÇOIT ces effets sur son écran Urlaub-Verwaltung, elle ne les déclenche pas elle-même.</dd>
+<dt>Bords</dt><dd>une saisie qui chevaucherait une absence déjà en vigueur est refusée avant même d'écrire, avec la période en conflit nommée à l'écran.</dd>
+<dt>Sources</dt><dd><code>src/legacy/App.jsx:7063-7070, 7174-7220, 7395-7420</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="verwaltung-kosten-erfassen">
+<h4>Kosten › « ＋ Kostenposition »</h4>
+<dl>
+<dt>Quand</dt><dd>une dépense « catégorie Verwaltung » survient (Steuern &amp; Versicherung Kfz, Verpflegung, Ausbildung, Leasing, Unterkunft, catégorie libre).</dd>
+<dt>Avant</dt><dd>accès à <code>kosten</code>. Catégorie connue ; si « frei », désignation obligatoire ; montant positif obligatoire.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>« ＋ Kostenposition » → Kategorie, Bezeichnung, Betrag*, Datum, Baustelle, Fahrzeug, Mitarbeiter, règle de répartition (<code>direkt / pro_kopf_tag / umsatzanteil</code>).</li>
+<li>« Speichern » → <code>vw.kostenSpeichern(...)</code> → porte <code>kostenSpeichern</code> (<code>src/modules/verwaltung/repository.js:1755-1784</code>).</li>
+<li>Trace <code>kosten_erfasst</code> (ou <code>kosten_geaendert</code>), avant/après le montant.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>le Statistiker (P7) lit <code>kostenPositionen</code> pour consolider tous les coûts de la maison, avec une Vorschlag de Zuordnung par chantier, et calcule la rentabilité.</dd>
+<dt>Et ensuite</dt><dd>la ligne alimente le récapitulatif « Gesamt » de l'écran et la Bilanz hebdomadaire, bloc 04 — bloc que la Verwaltung elle-même NE VOIT PAS dans sa propre Bilanz (voir « ne peut pas »).</dd>
+<dt>Bords</dt><dd>aucune garde de mois clos à l'écriture initiale — elle n'existe qu'au retour d'une suppression.</dd>
+<dt>Sources</dt><dd><code>src/modules/verwaltung/repository.js:1754-1784</code>; <code>src/modules/verwaltung/logic.js:919-967</code>; <code>VerwaltungBereich.jsx:1338-1346</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="verwaltung-verpflegung-baustelle">
+<h4>Kosten › « ＋ » — Verpflegung je Baustelle</h4>
+<dl>
+<dt>Quand</dt><dd>un montant de restauration doit être imputé directement à un chantier.</dd>
+<dt>Avant</dt><dd>un montant &gt;= 0 saisi dans la ligne du chantier concerné.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Bloc « 🍽 VERPFLEGUNG JE BAUSTELLE » → un champ montant par ligne de chantier → « ＋ » (<code>vpfSpeichern(b)</code>, <code>VerwaltungBereich.jsx:1323-1334</code>).</li>
+<li>Réutilise exactement <code>kostenSpeichern</code> avec <code>kategorie:"verpflegung"</code>, <code>baustelle:b</code>, <code>verteilungsregel:"direkt"</code>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>même circuit que toute Kostenposition — Statistiker, Bilanz.</dd>
+<dt>Et ensuite</dt><dd>le total déjà saisi pour ce chantier s'affiche en chip vert sur la même ligne, sans qu'elle ait à ouvrir le tableau détaillé.</dd>
+<dt>Bords</dt><dd>refuse un champ vide ou négatif (« Betrag angeben »).</dd>
+<dt>Sources</dt><dd><code>VerwaltungBereich.jsx:1317-1334</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="verwaltung-kosten-loeschen-retour">
+<h4>Kosten › 🗑 entfernen et ↩ wiederherstellen</h4>
+<dl>
+<dt>Quand</dt><dd>une ligne de coût erronée doit disparaître — ou revenir si le retrait était une erreur, avec sa Zuordnung du Statistiker.</dd>
+<dt>Avant</dt><dd>retrait : motif obligatoire (« wirklich entfernen? »). Retour : rôle <code>VERWALTUNG_RUECKWEG_ROLLEN</code>, motif, mois de <code>datum</code> non clos.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>🗑 → <code>frage()</code>, texte « désignation · montant · date », détail « Betrag und Zuordnung bleiben lesbar », Grund Pflicht.</li>
+<li>Porte <code>kostenLoeschen(id, {grund, akteur})</code> (<code>src/modules/verwaltung/repository.js:1799-1825</code>) : déménage vers <code>kostenPapierkorb</code> ; si le Statistiker avait déjà classé cette ligne (<code>state:statistik.zuordnungen[id]</code>), sa Zuordnung est retirée ET conservée sous le bras (<code>zuordnungVorher</code>).</li>
+<li>Retour : « ↩ Wiederherstellen » → <code>kostenWiederherstellen({id, grund, akteur, drole})</code> (<code>src/modules/verwaltung/repository.js:1833-1870</code>) : rend la ligne ET, si elle existait, la Zuordnung du Statistiker exactement telle qu'elle était classée — pas de montant « non attribué » fantôme.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>le Statistiker voit sa Zuordnung disparaître puis revenir avec la ligne, jamais un montant orphelin.</dd>
+<dt>Et ensuite</dt><dd>mois clos vérifié sur la date de la pièce, au retour.</dd>
+<dt>Bords</dt><dd>mois déjà clos → refus explicite « erst den Monat wieder öffnen ».</dd>
+<dt>Sources</dt><dd><code>src/modules/verwaltung/repository.js:1786-1870</code>; <code>VerwaltungBereich.jsx:1347-1360</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="verwaltung-medizinisch-hochladen">
+<h4>Medizinische Unterlagen › « ＋ Hochladen »</h4>
+<dl>
+<dt>Quand</dt><dd>un G25, une visite médicale du travail, un certificat d'aptitude arrive et doit être classé — catégorie « medizinisch », Art. 9 DSGVO.</dd>
+<dt>Avant</dt><dd>au moins un Dokumenttyp de catégorie « medizinisch » doit exister (sinon message « Kein medizinischer Dokumenttyp angelegt »). Depuis S21, le formulaire s'ouvre VIDE — Mitarbeiter et type doivent être explicitement choisis, la porte refuse sinon avant d'écrire.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>« ＋ Hochladen » → Mitarbeiter*, Dokumenttyp (medizinisch)*, dates, fichier joint optionnel.</li>
+<li>« Speichern » (désactivé tant que Mitarbeiter/Typ manquent) → réutilise <code>vw.dokumentSpeichern</code> — même porte que le dépôt ordinaire (<code>VerwaltungBereich.jsx:1607-1620</code>).</li>
+<li>Comme pour tout document médical, le fichier reste dans la Personalakte fermée ; le Verlauf ne montre jamais son nom.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>rien — le contenu n'apparaît nulle part ailleurs dans l'app.</dd>
+<dt>Et ensuite</dt><dd>le document rejoint l'Unterlagenkasten normal ET la liste « MEDIZINISCHE UNTERLAGEN », affiché cadenassé (🔒) dans les deux.</dd>
+<dt>Bords</dt><dd>l'incident du 05.09 qui a motivé cette garde : deux documents avaient été enregistrés sur le dossier du PREMIER salarié de la liste alphabétique parce que le formulaire s'ouvrait déjà prérempli.</dd>
+<dt>Sources</dt><dd><code>VerwaltungBereich.jsx:1552-1620</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="verwaltung-medizinisch-oeffnen">
+<h4>Medizinische Unterlagen › « 🔓 Öffnen (protokolliert) »</h4>
+<dl>
+<dt>Quand</dt><dd>elle a besoin de consulter le contenu réel d'une pièce médicale (relancer une visite, vérifier une date).</dd>
+<dt>Avant</dt><dd>document de catégorie « medizinisch » non archivé.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>« 🔓 Öffnen (protokolliert) » → porte <code>medizinischOeffnen({dokumentId, akteur})</code> (<code>src/modules/verwaltung/repository.js:972-1004</code>) — miroir de <code>dokument_medizinisch_oeffnen</code> côté serveur.</li>
+<li>Refuse si le document n'est pas de catégorie médicale (« Dokument ist nicht medizinisch — normaler Zugriff »).</li>
+<li>Écrit une entrée dans <code>medizinischZugriffe</code> (journal DSGVO, dans la Personalakte fermée) : qui, quand, sur qui.</li>
+<li>Trace <code>medizinisch_geoeffnet</code> au Verlauf central — QUI a ouvert, QUAND, SUR QUI, jamais QUOI (ni nom de fichier, ni nom du type).</li>
+<li>Le fichier, s'il existe, se télécharge côté client.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>le « ZUGRIFFSPROTOKOLL » (journal des accès DSGVO) de l'écran Medizinisch s'allonge d'une ligne, visible de la Verwaltung elle-même — c'est un registre auto-consultable.</dd>
+<dt>Et ensuite</dt><dd>rien d'autre — c'est un accès de lecture, sans effet sur la planification.</dd>
+<dt>Bords</dt><dd>aucun fichier attaché : l'ouverture est quand même journalisée, le toast dit « keine Datei hinterlegt ».</dd>
+<dt>Sources</dt><dd><code>src/modules/verwaltung/repository.js:969-1004</code>; <code>VerwaltungBereich.jsx:1567-1576, 1695-1718</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="verwaltung-medizinisch-loeschen">
+<h4>Medizinische Unterlagen › « 🗑 löschen »</h4>
+<dl>
+<dt>Quand</dt><dd>un document médical doit disparaître du dossier (n°74 : « meme dans medezinische unterlagen tout doit pouvoir etre löschbar »).</dd>
+<dt>Avant</dt><dd>confirmation forte, mot « LÖSCHEN » à retaper.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>« 🗑 » sur la ligne → <code>frage()</code>, mot « LÖSCHEN », texte « type · nom ».</li>
+<li>Réutilise <code>vw.dokumentLoeschen(d.id, {akteur})</code> — la MÊME porte que le retrait ordinaire, avec l'<code>akteur</code> nommé (S39, retrait signé même pour une pièce médicale).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>le salarié reçoit la cloche « Dokument aus deiner Personalakte entfernt », comme pour tout retrait.</dd>
+<dt>Et ensuite</dt><dd>la pièce rejoint la corbeille du dossier (« Archivierte Dokumente », voir plus haut) — récupérable, ou purgeable via « Endgültig löschen » (Art. 17).</dd>
+<dt>Bords</dt><dd>même porte, même corbeille que n'importe quel document — rien de spécifiquement « médical » dans le retrait lui-même, seule la SAISIE et la PURGE ont des règles renforcées.</dd>
+<dt>Sources</dt><dd><code>VerwaltungBereich.jsx:1676-1687</code>; <code>src/modules/verwaltung/repository.js:588-638</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="verwaltung-psa-artikel">
+<h4>PSA &amp; Kleidung › « ＋ PSA-Artikel » et sa corbeille</h4>
+<dl>
+<dt>Quand</dt><dd>un nouvel article de protection (gants, casque, gilet) doit exister au stock ; ou un article obsolète doit être retiré/rendu.</dd>
+<dt>Avant</dt><dd>accès à <code>psakleidung</code>. Retrait : motif obligatoire. Retour : rôle <code>VERWALTUNG_RUECKWEG_ROLLEN</code>, motif, aucune contrainte de mois (ce n'est pas une pièce datée).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>« ＋ PSA-Artikel » → Bezeichnung*, Größe, Einheit, Bestand, Mindest → <code>psaArtikelSpeichern</code> (<code>src/modules/verwaltung/repository.js:1896-1922</code>), trace <code>psa_artikel_angelegt</code>.</li>
+<li>🗑 → <code>frage()</code> Grund Pflicht → <code>psaArtikelLoeschen</code> (<code>src/modules/verwaltung/repository.js:1930-1946</code>) : déménage vers <code>psaArtikelPapierkorb</code> avec son stock et son seuil.</li>
+<li>↩ dans la corbeille → <code>psaArtikelWiederherstellen({id, grund, akteur, drole})</code> (<code>src/modules/verwaltung/repository.js:1950-1978</code>) : rend l'article avec SON id (les Bestellungen qui le citent le retrouvent) et son stock exact.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>le radar « ⚠ PSA UNTER MINDESTBESTAND » se met à jour immédiatement à chaque changement de stock ou de seuil.</dd>
+<dt>Et ensuite</dt><dd>c'est l'article que « ＋ Bestellung » propose de commander.</dd>
+<dt>Bords</dt><dd>un article supprimé alors qu'une Bestellung livrée le référence encore garde le lien par <code>artikelId</code> — au retour, le stock revient au chiffre qu'il avait.</dd>
+<dt>Sources</dt><dd><code>src/modules/verwaltung/repository.js:1895-1978</code>; <code>VerwaltungBereich.jsx:1738-1758</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="verwaltung-psa-bestellung-anlegen">
+<h4>PSA &amp; Kleidung › « ＋ » — commander</h4>
+<dl>
+<dt>Quand</dt><dd>elle passe commande d'un article auprès d'un fournisseur.</dd>
+<dt>Avant</dt><dd>un article choisi (ou un nom libre), une quantité &gt; 0.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Formulaire Bestellung → Artikel, Menge*, Lieferant, Betrag, Datum, Notiz.</li>
+<li>« Speichern » → <code>psaBestellungSpeichern(b)</code> (<code>src/modules/verwaltung/repository.js:1981-2012</code>) : statut initial « offen » ou « bestellt » (jamais « geliefert » à la création) ; une Bestellung déjà livrée refuse d'être ré-éditée (« Gelieferte Bestellung kann nicht geändert werden »).</li>
+<li>Trace <code>psa_bestellung_angelegt</code>.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>rien — c'est une écriture interne à la Verwaltung tant que rien n'est livré.</dd>
+<dt>Et ensuite</dt><dd>attend la livraison (fonction suivante) pour produire un vrai coût.</dd>
+<dt>Bords</dt><dd>aucune commande n'est jamais créée directement « geliefert » — la livraison est un geste séparé, tracé pour lui-même.</dd>
+<dt>Sources</dt><dd><code>src/modules/verwaltung/repository.js:1980-2012</code>; <code>VerwaltungBereich.jsx:1759-1763</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="verwaltung-psa-livraison">
+<h4>PSA &amp; Kleidung › « ✓ Buchen » et « ↩ zurücknehmen » — la livraison</h4>
+<dl>
+<dt>Quand</dt><dd>la commande arrive physiquement (livraison confirmée), ou une livraison a été bookée par erreur.</dd>
+<dt>Avant</dt><dd>livraison : Bestellung « offen »/« bestellt ». Storno : Bestellung « geliefert » ; rôle <code>VERWALTUNG_RUECKWEG_ROLLEN</code>, motif, mois de la Kostenposition non clos.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>« Bestellung als geliefert buchen? » → <code>frage()</code>, détail « Bestand wird erhöht und die Kosten fließen in die Statistik ».</li>
+<li>Porte <code>psaBestellungLiefern(id)</code> (<code>src/modules/verwaltung/repository.js:2017-2041</code>) : idempotente si déjà livrée ; incrémente le stock de l'article lié, crée une Kostenposition <code>kategorie:"psa_kleidung"</code>, <code>verteilungsregel:"pro_kopf_tag"</code> ; trace <code>psa_bestellung_geliefert</code>.</li>
+<li>Retour : « ↩ Lieferung zurücknehmen » → <code>psaLieferungStornieren({id, grund, akteur, drole})</code> (<code>src/modules/verwaltung/repository.js:2043-2090</code>) : défait EXACTEMENT les deux gestes (retire le stock crédité, supprime la Kostenposition créée), trace <code>psa_lieferung_storniert</code>, cloche « dispo:verwaltung ».</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>le Statistiker voit apparaître (puis disparaître au storno) une Kostenposition « PSA & Kleidung », répartie <code>pro_kopf_tag</code> — un coût par tête et par jour, pas rattaché à un chantier précis.</dd>
+<dt>Et ensuite</dt><dd>le stock de l'article augmente réellement — c'est ce que lit le radar « unter Mindestbestand ».</dd>
+<dt>Bords</dt><dd>avant le 04.09, le seul recours à une livraison cochée par erreur était de supprimer la commande entière (perdre fournisseur, montant, date). Le storno de livraison isolé corrige juste la case.</dd>
+<dt>Sources</dt><dd><code>src/modules/verwaltung/repository.js:2014-2090</code>; <code>VerwaltungBereich.jsx:1763-1769</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="verwaltung-psa-bestellung-loeschen-retour">
+<h4>PSA &amp; Kleidung › 🗑 entfernen et ↩ wiederherstellen la Bestellung</h4>
+<dl>
+<dt>Quand</dt><dd>une commande entière doit être annulée du registre — ou revenir, avec son statut, son stock et son coût exacts.</dd>
+<dt>Avant</dt><dd>retrait : motif obligatoire ; « gefahr » si la commande était déjà livrée. Retour : rôle <code>VERWALTUNG_RUECKWEG_ROLLEN</code>, motif, mois de la Kostenposition (ou de la commande) non clos.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>🗑 → <code>frage()</code>, texte « article · quantité · fournisseur · montant », détail « War sie geliefert, gehen Bestand und Kostenposition zurück ».</li>
+<li>Porte <code>psaBestellungLoeschen(id, {grund, akteur})</code> (<code>src/modules/verwaltung/repository.js:2092-2141</code>) : si elle était livrée, défait AUSSI le stock ET la Kostenposition (avant le 04.09, seul l'argent partait, le stock restait fantôme) ; déménage vers <code>psaBestellungenPapierkorb</code> avec le stock repris et la Kostenposition conservés sous le bras.</li>
+<li>Retour : « ↩ Wiederherstellen » → <code>psaBestellungWiederherstellen({id, grund, akteur, drole})</code> (<code>src/modules/verwaltung/repository.js:2143-2188</code>) : rend la commande, recrédite le stock, réinjecte la Kostenposition EXACTEMENT comme elle était classée.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>le stock et la ligne de coût du Statistiker suivent le même aller-retour que la commande.</dd>
+<dt>Et ensuite</dt><dd>rien de plus — la commande revient à l'identique, prête à être re-livrée ou re-modifiée si elle était encore « offen ».</dd>
+<dt>Bords</dt><dd>mois clos refusé au retour, sur la date de la Kostenposition en priorité, sinon sur la date de la commande.</dd>
+<dt>Sources</dt><dd><code>src/modules/verwaltung/repository.js:2092-2188</code>; <code>VerwaltungBereich.jsx:1770-1787</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="verwaltung-datencenter-pruefen">
+<h4>Datencenter › « Dokument prüfen » — Bearbeitungsstand &amp; Notiz</h4>
+<dl>
+<dt>Quand</dt><dd>elle croise, dans le Datencenter (toutes les pièces de la maison classées automatiquement), une pièce qui la concerne — une catégorie « Mitarbeiter-Dokumente » ou « Krank- & Urlaubsnachweise » lui est réservée (<code>rollen:["verwaltung"]</code>, <code>src/modules/datencenter/logic.js:42-43</code>) — et veut noter où en est son traitement.</dd>
+<dt>Avant</dt><dd>droit <code>darfSchreiben("dateien", drole)</code> — la Verwaltung fait partie de la liste standard du domaine <code>dateien</code> (<code>SCHREIB_BEREICHE.dateien.standard</code>, <code>src/lib/roles.js:811-812</code>).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Datencenter → clic sur une pièce → boîte « Dokument prüfen » (<code>DokumentPruefDialog.jsx</code>).</li>
+<li>Champ « Bearbeitungsstand » — cycle <code>BEARB_STATUS</code> : <code>neu → in_bearbeitung → bearbeitet → archiviert</code> ; champ « Notiz zur Prüfung » (texte libre, motive l'état pour le prochain collègue).</li>
+<li>« Speichern » → <code>onStand(dok.id, status, akteur, notiz)</code> → <code>dz.bearbStatusSetzen</code> → délègue à <code>dateienRepository.statusSetzen(dokId, status, akteur, drole, notiz)</code> (une seule autorité d'écriture, n°250) (<code>src/modules/datencenter/repository.js:182-211</code>).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>tout autre profil habilité (lnb, kraftstoff, fuhrpark, lohn, einsatzleiter, teamleiter) qui ouvre la même pièce voit le nouvel état ET la note — plus de case « in Bearbeitung » muette sur son pourquoi.</dd>
+<dt>Et ensuite</dt><dd>rien d'autre côté module verwaltung — c'est une note interne au cycle de vie de la pièce.</dd>
+<dt>Bords</dt><dd>un appelant qui ne se nomme pas (<code>drole</code> vide) passe quand même — « on ne ferme pas un écran qui marche », mais un profil qui SE NOMME et n'est pas dans la matrice est refusé.</dd>
+<dt>Sources</dt><dd><code>src/modules/datencenter/components/DokumentPruefDialog.jsx:1-60, 92-145</code>; <code>src/modules/datencenter/repository.js:182-211</code>; <code>src/lib/roles.js:786-812</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="verwaltung-datencenter-anfordern">
+<h4>Datencenter › « 📨 Dokument anfordern » — réclamer la pièce à celui qui l'a</h4>
+<dl>
+<dt>Quand</dt><dd>un Schein constaté « abgelaufen » (ou proche de l'être) au Datencenter doit être redemandé au salarié qui en est le porteur.</dd>
+<dt>Avant</dt><dd>la pièce doit avoir un porteur identifié (<code>traegerVon(dok)</code> — sinon le bouton n'existe pas, plutôt que d'exister et de ne rien faire). Droit <code>darfDatencenter(drole)</code>.</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Boîte « Dokument prüfen » → « 📨 Dokument anfordern » → <code>frage()</code> « Dokument beim Mitarbeiter anfordern? », champ « Grund / Hinweis (optional) ».</li>
+<li>Porte <code>unterlageAnfordern(dok, {akteur, drole, notiz})</code> (<code>src/modules/datencenter/repository.js:239-267</code>) : refuse en silence sans porteur, ou sans droit.</li>
+<li>Cloche « ma:&lt;maId&gt; », <code>prioritaet:"wichtig"</code>, id déterministe <code>unterlage-angefordert:&lt;dokId&gt;</code> (réclamer deux fois ne fait pas deux cloches), titre « Dokument läuft ab — bitte neues Dokument hochladen ».</li>
+<li>Trace <code>unterlage_angefordert</code> au Verlauf.</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>le Mitarbeiter reçoit une cloche importante, dans SA langue, l'invitant à recharger le document dans sa Personalakte — le fichier existant n'est PAS touché.</dd>
+<dt>Et ensuite</dt><dd>c'est à lui, ou à elle via « ＋ Dokument hinzufügen », de déposer la pièce renouvelée ensuite.</dd>
+<dt>Bords</dt><dd>l'écran ne dit jamais « envoyé » quand rien n'est parti — un refus silencieux de la porte (droit manquant, pas de porteur) fait échouer explicitement l'écran, pas taire l'erreur.</dd>
+<dt>Sources</dt><dd><code>src/modules/datencenter/repository.js:213-267</code>; <code>src/modules/datencenter/components/DokumentPruefDialog.jsx:62-90</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="verwaltung-bestaetigungen">
+<h4>Bestätigungen › « WER HAT FÜR WEN BESTÄTIGT » — Personalakte, lecture seule</h4>
+<dl>
+<dt>Quand</dt><dd>elle cherche, six mois plus tard, qui a signé pour un homme absent lors d'une confirmation de vacation contestée.</dd>
+<dt>Avant</dt><dd>accès à <code>bestaetigungen</code> — aucune porte d'écriture ici : « ce qui filtre l'accès, c'est le menu qui mène à la Personalakte » (<code>BestaetigungenTab.jsx:16-19</code>).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Choisir un Mitarbeiter dans le sélecteur.</li>
+<li>Lecture pure de <code>state:conf2</code> (réponses par vacation, avec <code>stellvertretend</code>/<code>erfasst_von</code>) via <code>bestaetigungenVon(conf2, ma.name)</code> (<code>src/modules/verwaltung/bestaetigungenAkte.js:12-35</code>).</li>
+<li>Lecture pure de <code>state:warueck</code> (retours WhatsApp/téléphone transcrits, même non validés) via <code>rueckmeldungenVon</code>.</li>
+<li>Tableau « Tag · Baustelle · Stand · Kanal · wer hat bestätigt · wann », plus le compteur « Stellvertretend bestätigt ».</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>rien — aucune écriture, aucune notification.</dd>
+<dt>Et ensuite</dt><dd>la décision de confirmer se prend ailleurs (module <code>bestaetigung</code>, écran de l'Einsatzsteuerung) ; ici, elle relit seulement.</dd>
+<dt>Bords</dt><dd>si les magasins sont hors de portée, l'écran le dit plutôt que de simuler une liste vide comme une absence de fait.</dd>
+<dt>Sources</dt><dd><code>src/modules/verwaltung/components/BestaetigungenTab.jsx</code>; <code>src/modules/verwaltung/bestaetigungenAkte.js</code></dd>
+</dl>
+</article>
+
+<article class="fn" id="verwaltung-unterkunft-vertrag">
+<h4>Unterkunft › contrats &amp; paiements — co-écriture</h4>
+<dl>
+<dt>Quand</dt><dd>un logement doit être créé, un contrat modifié, une belegation posée, un paiement de loyer enregistré — le module Unterkunft a son propre profil dédié, mais la Verwaltung en reste co-titulaire de l'écriture pour les contrats.</dd>
+<dt>Avant</dt><dd>droit <code>darfSchreiben("unterkunft", drole, schreibRechte)</code> — <code>SCHREIB_BEREICHE.unterkunft.standard = ["master","chefin","einsatzleiter","verwaltung","unterkunft"]</code> (<code>src/lib/roles.js:783</code>) : « les anciens détenteurs restent : … la Verwaltung tient les contrats, le Fuhrpark connaît les voitures » (<code>src/lib/roles.js:781-782</code>). Vérifié écran par écran (<code>UnterkunftHaeuser.jsx:180</code>, <code>UnterkunftVertraege.jsx:41</code>, <code>UnterkunftZuordnungen.jsx:32</code>).</dd>
+<dt>Étapes</dt><dd><ol>
+<li>Écran Unterkunft (vue <code>unterkunft</code>) → portes du module : <code>anlegen</code> (créer un logement), <code>belegen</code>/<code>belegungAendern</code> (affecter un lit), <code>zahlungErfassen</code> (enregistrer un paiement) — <code>src/modules/unterkunft/repository.js:69-462</code>.</li>
+<li>Chaque écriture est nommée et datée (« toute Zuordnung porte le NOM de qui l'a faite + la DATE »).</li>
+</ol></dd>
+<dt>Ce que voit l'autre côté</dt><dd>l'Einsatzleitung et le profil Unterkunft dédié voient les mêmes contrats, la même occupation ; le Mitarbeiter logé voit son affectation dans son propre écran.</dd>
+<dt>Et ensuite</dt><dd>en cas d'Austritt, <code>unterkuntRepository.mitarbeiterEntfernt</code> est appelée automatiquement par la cascade de retrait (voir « Stammdaten › un départ ») — le lit se libère à la date, le loyer s'arrête.</dd>
+<dt>Bords</dt><dd>le détail complet de ce module (Häuser, Verträge, Belegung, Zahlungen, Kaution, Leerstand) appartient à la fiche du profil dédié <b>Unterkunft</b> — ici, seule la part que la Verwaltung partage est décrite.</dd>
+<dt>Sources</dt><dd><code>src/lib/roles.js:781-783</code>; <code>src/modules/unterkunft/repository.js:64-462</code>; <code>src/modules/unterkunft/components/UnterkunftVertraege.jsx:41</code></dd>
+</dl>
+</article>
+
+<h3>Ce que ce profil ne peut pas faire, et pourquoi</h3>
+<ul>
+<li><b>Créer, inviter ou supprimer un compte Dispo/Mitarbeiter</b> — la colonne « Konto » de Stammdaten (Einladen/Reset/Löschen) et la section « 🔐 DISPOSITION-ZUGÄNGE — TEAM-ROLLEN » sont réservées à <code>isAdmin(drole)</code> = master/chefin ; Verwaltung ne les voit même pas dans le DOM (<code>src/legacy/App.jsx:11334, 11573-11584</code>).</li>
+<li><b>Régler la matrice générale des droits d'écriture</b> (SCHREIBRECHTE — qui écrit le plan, le matériel, la paie…) — <code>darfRegelnAendern = DARF_RECHTE_AENDERN.includes(drole)</code>, et cette liste ne contient que <code>["master","chefin","teamleiter"]</code> (<code>src/lib/roles.js:885</code>; <code>src/legacy/App.jsx:11096, 11502</code>). Elle garde en propre le seul régime documentaire (Sperrregel), nommé à part exprès pour elle (S35).</li>
+<li><b>Décider un Antrag Urlaub/Krank/Tausch</b> — <code>darfEntscheiden</code> (Anträge) ne la nomme jamais : seuls chefin/teamleiter/master (et l'Einsatzleitung pour un Krank) tranchent (<code>src/legacy/App.jsx:7068-7070, 7400</code>). Elle peut seulement LIRE la file et saisir un appel téléphonique, qui reste « eingereicht » jusqu'à la décision d'un autre profil.</li>
+<li><b>Écrire dans le Fuhrpark</b> — <code>fzversicherung</code>/<code>fzkosten</code> lui sont ouverts en LECTURE SEULE : <code>SCHREIB_BEREICHE.fuhrpark.standard = ["master","chefin","fuhrpark"]</code> (<code>src/lib/roles.js:678</code>), le composant l'enveloppe alors dans un <code>&lt;fieldset disabled&gt;</code> (<code>src/modules/fuhrpark/components/FuhrparkBereich.jsx:1815-1843</code>).</li>
+<li><b>Éditer l'Einsatztabelle (Wochenplan)</b> — <code>DISPO_PLAN_SCHREIBT = ["master","chefin","teamleiter","einsatzleiter"]</code> (<code>src/lib/roles.js:546</code>) : elle voit le plan (socle commun <code>STATS_BASE</code>) en lecture seule.</li>
+<li><b>Lire le bloc « argent carburant » de la Wochenbilanz</b> — <code>BILANZ_SECS.verwaltung = [...BILANZ_SOCKEL]</code> = seulement les blocs 01/02/03/05/09 ; le bloc 04 (le seul avec des euros de carburant) reste réservé à Kraftstoff/Fuhrpark, les blocs 06 (manques matériel) et 07/08 (Leistungsnachweise) à leurs profils dédiés (<code>src/lib/roles.js:591-620</code>).</li>
+<li><b>Voir le Verlauf global de la maison</b> — <code>verlauf</code> n'est pas dans <code>DISPO_ALLOW.verwaltung</code> ; elle n'a que son propre journal filtré à trois domaines (<code>verwaltung</code>, <code>antraege</code>, <code>dateien</code>) — pas <code>stammdaten</code>, donc ses propres gestes d'Austritt/Sperrregel n'y apparaissent PAS (<code>src/legacy/App.jsx:1979-1981, 2721-2722</code>).</li>
+<li><b>Ouvrir « diagnose » (Cockpit System-Health)</b> — exclusivement <code>drole==="master"</code>, le seul site du code qui refuse même à la Geschäftsführung (Wortlaut l.2433) (<code>src/legacy/App.jsx:2705</code>).</li>
+<li><b>Rendre visible ou trancher les demandes d'Einsatz-Freigabe</b> — <code>EINSATZ_FREIGABE_ROLLEN = ["einsatzleiter","master","chefin"]</code> ; elle voit l'écran <code>abwesenheiten</code> mais ne peut ni libérer ni retenir une Schicht (<code>src/modules/verwaltung/repository.js:186</code>).</li>
+</ul>
+
+<h3>Interactions avec les autres profils</h3>
+<table><tr><th>Avec</th><th>Il lui envoie</th><th>Il reçoit de lui</th><th>Par quel canal</th></tr>
+<tr><td>Mitarbeiter</td><td>ses demandes d'Urlaub/Krank (lues dans le Dossier Urlaub), l'existence d'une pièce en Personalakte</td><td>cloches nommées : « Dokument aus deiner Personalakte entfernt », « Dokument endgültig gelöscht », « Nicht planbar — Nachweis fehlt », « Schulung angelegt », « Dokument läuft ab — bitte neues Dokument hochladen »</td><td><code>notificationsRepository.sende</code>, <code>an:"ma:&lt;id&gt;"</code>/<code>"ma:*"</code>, <code>ziel:{tab:"profil"}</code></td></tr>
+<tr><td>Geschäftsführung / Administrator</td><td>décide les Anträge qu'elle a saisis par téléphone ; règle les Schreibrechte (unterkunft, dateien) qui la touchent ; seule habilitée aux Konten et à DISPOSITION-ZUGÄNGE</td><td>cloches « dispo:verwaltung » d'accusé de retour (Rückweg), pas d'adresse directe et nommée vers la GF</td><td><code>state:antraege</code> (lecture partagée), <code>notificationsRepository</code>, journal Verlauf</td></tr>
+<tr><td>Teamleiter</td><td>co-décide les Anträge ; co-décide la Sperrregel documentaire (<code>DOKUMENTREGEL_ROLLEN</code>) ; règle aussi les Schreibrechte</td><td>rien de spécifique — même canal que la GF</td><td>mêmes portes que la GF</td></tr>
+<tr><td>Einsatzleitung</td><td>rien en direct — c'est elle qui décide les Freigaben et les Krankmeldungen, la Verwaltung ne fait qu'attendre</td><td>le blocage <code>maPlanbar</code> qu'elle règle (Dokumenttyp Pflicht, Sperrregel) contraint directement ce que l'Einsatzleitung peut planifier</td><td><code>state:verwaltung.maDokumente</code>/<code>maFunktionen</code>, lus par <code>nichtPlanbar</code> côté planification</td></tr>
+<tr><td>Lohnbuchhaltung</td><td>rien en direct</td><td>un document non « geprüft » bloque aussi la libération de salaire (« blockiert Planung und Lohnfreigabe ») ; les jours « UP » d'une Schulung entrent dans le Nachweis de paie</td><td><code>dokumentPruefung</code>, <code>belegteTageAusFakten</code> (module lohn/nachweis.js)</td></tr>
+<tr><td>Statistiker</td><td>toutes ses Kostenpositionen (Kfz-Steuer, PSA, Verpflegung, Ausbildung, Leasing…), y compris celles nées d'une livraison PSA</td><td>rien en retour direct — le Statistiker classe (Zuordnung) sans écrire chez elle</td><td><code>state:verwaltung.kostenPositionen</code>, lu par le module <code>statistik</code></td></tr>
+<tr><td>Fuhrpark / Kraftstoff</td><td>récupère leur véhicule à l'Austritt d'un homme (cascade <code>fuhrparkRepository.mitarbeiterEntfernt</code>)</td><td>les écrans Kfz-Versicherung/Kfz-Kosten en lecture seule</td><td><code>verwaltungRepository.mitarbeiterEntfernt</code> → import dynamique de <code>fuhrpark/repository.js</code></td></tr>
+<tr><td>Unterkunft</td><td>co-écrit les contrats et les paiements (droit partagé) ; déclenche la libération du lit à l'Austritt</td><td>rien en retour direct</td><td><code>SCHREIB_BEREICHE.unterkunft</code>; cascade <code>unterkunftRepository.mitarbeiterEntfernt</code></td></tr>
+</table>
+</section>

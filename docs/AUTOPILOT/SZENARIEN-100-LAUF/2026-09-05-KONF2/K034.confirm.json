@@ -1,0 +1,21 @@
+{
+  "nr": "K034",
+  "titre": "S45 — LA FORME DE LA GARDE (modèle S71, « le doute ne refuse jamais »)",
+  "quelle": "KORREKTUREN-REGISTER.json — K034 (territoire kraftstoff & fuhrpark)",
+  "verdikt": "ROUGE",
+  "motif": "Le modèle repris (« le doute ne refuse jamais » — un appel SANS rôle passe comme avant ; seul un rôle NOMMÉ à qui le droit a été retiré est refusé) est lu verbatim en source, ligne pour ligne identique à `entscheidungsRechtFehler` (kraftstoff/repository.js:257-261, déjà en production) : `fuhrparkRechtFehler` retourne `null` si `rolle==null` (l.112), sinon teste `darfSchreiben` (l.113). La tentative de rejouer le cycle Periode (créer → éditer → supprimer, comme S45 l'avait fait) sur P-FZ-HAN-JS-88 n'a PAS abouti à l'écran ce passage (le formulaire « Neue Periode » n'a pas pu être rempli après la Zuordnung qui précédait dans le même passage) : aucune lecture d'écran propre à cette ligne (au-delà de la lecture source, qui ne suffit pas seule par la règle du lot) n'a donc été obtenue.",
+  "akte": [],
+  "rot": [
+    {
+      "was": "Cycle Periode (création/édition/suppression) sous Administrator, comme preuve vivante du modèle S71 appliqué à zuordnungPeriodeSpeichern",
+      "wo": "FUHRPARK > Auto ↔ Mitarbeiter, carte P-FZ-HAN-JS-88, bloc « Neue Periode »",
+      "erwartet": "Periode créée puis supprimée, toasts « Periode gespeichert »/« Periode gelöscht »",
+      "gelesen": "Formulaire non rempli avec succès ce passage (select/dates du bloc Periode non trouvés dans l'état de la carte après une Zuordnung immédiatement précédente) — aucun toast obtenu",
+      "ecran_manquant": false
+    }
+  ],
+  "sonde": "scripts/v10/schirm/proben/k025-040-konf2-voie2.schirm.mjs",
+  "joue_par": "voie2 (Sonnet, mesureur), 06.09.2026 ~02h45-05h00, port 4195, dist/ servi TEL QUEL (index-CN_pofE6.js, commit d1e284dd, build ~01h50) — AUCUNE recompilation",
+  "gesaet": [],
+  "notes": "Le modèle S71 lui-même est déjà confirmé VERT en production ailleurs (kraftstoff), et sa reprise verbatim pour fuhrpark est lue sans divergence en source. Seule la preuve VIVANTE du cycle Periode reste à obtenir à l'écran — non aboutie ce passage, probablement un enchaînement d'actions trop rapide sur la même carte (à rejouer avec une carte fraîche, sans Zuordnung immédiatement précédente)."
+}

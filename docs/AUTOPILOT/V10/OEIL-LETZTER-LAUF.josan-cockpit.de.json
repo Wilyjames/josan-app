@@ -1,0 +1,240 @@
+{
+  "joue_le": "2026-08-29T07:08:37.085Z",
+  "base": "https://josan-cockpit.de",
+  "cellules": [
+    {
+      "cle": "anmeldung.handy.hell",
+      "verdicts": {
+        "L1": true,
+        "L2": true,
+        "L2_herites": 0,
+        "L3": true,
+        "L3_herites": 0,
+        "L4": true,
+        "L5": true,
+        "L5_herites": 0,
+        "L6": true,
+        "L6_herites": 0
+      },
+      "pixels": "IDENTIQUES",
+      "empreinte": "77b74f1a2c4e1057",
+      "gel": [
+        {
+          "readyState": 4,
+          "currentTime": 0,
+          "paused": true,
+          "peint": "frame",
+          "gele": true
+        }
+      ],
+      "details": {
+        "L2_fautifs": [],
+        "L2_nombre": 0,
+        "L3_fautifs": [],
+        "L4_erreurs": [],
+        "L5_hors_palette": [],
+        "L5_nombre": 0,
+        "L6_fautifs": [],
+        "L6_nombre": 0,
+        "L6_sans_fond": 2,
+        "http": []
+      }
+    },
+    {
+      "cle": "anmeldung.handy.dunkel",
+      "verdicts": {
+        "L1": true,
+        "L2": true,
+        "L2_herites": 0,
+        "L3": true,
+        "L3_herites": 0,
+        "L4": true,
+        "L5": true,
+        "L5_herites": 0,
+        "L6": true,
+        "L6_herites": 0
+      },
+      "pixels": "IDENTIQUES",
+      "empreinte": "77b74f1a2c4e1057",
+      "gel": [
+        {
+          "readyState": 4,
+          "currentTime": 0,
+          "paused": true,
+          "peint": "frame",
+          "gele": true
+        }
+      ],
+      "details": {
+        "L2_fautifs": [],
+        "L2_nombre": 0,
+        "L3_fautifs": [],
+        "L4_erreurs": [],
+        "L5_hors_palette": [],
+        "L5_nombre": 0,
+        "L6_fautifs": [],
+        "L6_nombre": 0,
+        "L6_sans_fond": 2,
+        "http": []
+      },
+      "double_de": "anmeldung.handy.hell"
+    },
+    {
+      "cle": "anmeldung.tablette.hell",
+      "verdicts": {
+        "L1": true,
+        "L2": true,
+        "L2_herites": 0,
+        "L3": true,
+        "L3_herites": 0,
+        "L4": true,
+        "L5": true,
+        "L5_herites": 0,
+        "L6": true,
+        "L6_herites": 0
+      },
+      "pixels": "IDENTIQUES",
+      "empreinte": "9746d45cbc4c53c2",
+      "gel": [
+        {
+          "readyState": 4,
+          "currentTime": 0,
+          "paused": true,
+          "peint": "frame",
+          "gele": true
+        }
+      ],
+      "details": {
+        "L2_fautifs": [],
+        "L2_nombre": 0,
+        "L3_fautifs": [],
+        "L4_erreurs": [],
+        "L5_hors_palette": [],
+        "L5_nombre": 0,
+        "L6_fautifs": [],
+        "L6_nombre": 0,
+        "L6_sans_fond": 2,
+        "http": []
+      }
+    },
+    {
+      "cle": "anmeldung.tablette.dunkel",
+      "verdicts": {
+        "L1": true,
+        "L2": true,
+        "L2_herites": 0,
+        "L3": true,
+        "L3_herites": 0,
+        "L4": true,
+        "L5": true,
+        "L5_herites": 0,
+        "L6": true,
+        "L6_herites": 0
+      },
+      "pixels": "IDENTIQUES",
+      "empreinte": "9746d45cbc4c53c2",
+      "gel": [
+        {
+          "readyState": 4,
+          "currentTime": 0,
+          "paused": true,
+          "peint": "frame",
+          "gele": true
+        }
+      ],
+      "details": {
+        "L2_fautifs": [],
+        "L2_nombre": 0,
+        "L3_fautifs": [],
+        "L4_erreurs": [],
+        "L5_hors_palette": [],
+        "L5_nombre": 0,
+        "L6_fautifs": [],
+        "L6_nombre": 0,
+        "L6_sans_fond": 2,
+        "http": []
+      },
+      "double_de": "anmeldung.tablette.hell"
+    },
+    {
+      "cle": "anmeldung.arbeitsplatz.hell",
+      "verdicts": {
+        "L1": true,
+        "L2": true,
+        "L2_herites": 0,
+        "L3": true,
+        "L3_herites": 0,
+        "L4": true,
+        "L5": true,
+        "L5_herites": 0,
+        "L6": true,
+        "L6_herites": 0
+      },
+      "pixels": "IDENTIQUES",
+      "empreinte": "3687937198fa4522",
+      "gel": [
+        {
+          "readyState": 4,
+          "currentTime": 0,
+          "paused": true,
+          "peint": "frame",
+          "gele": true
+        }
+      ],
+      "details": {
+        "L2_fautifs": [],
+        "L2_nombre": 0,
+        "L3_fautifs": [],
+        "L4_erreurs": [],
+        "L5_hors_palette": [],
+        "L5_nombre": 0,
+        "L6_fautifs": [],
+        "L6_nombre": 0,
+        "L6_sans_fond": 2,
+        "http": []
+      }
+    },
+    {
+      "cle": "anmeldung.arbeitsplatz.dunkel",
+      "verdicts": {
+        "L1": true,
+        "L2": true,
+        "L2_herites": 0,
+        "L3": true,
+        "L3_herites": 0,
+        "L4": true,
+        "L5": true,
+        "L5_herites": 0,
+        "L6": true,
+        "L6_herites": 0
+      },
+      "pixels": "IDENTIQUES",
+      "empreinte": "3687937198fa4522",
+      "gel": [
+        {
+          "readyState": 4,
+          "currentTime": 0,
+          "paused": true,
+          "peint": "frame",
+          "gele": true
+        }
+      ],
+      "details": {
+        "L2_fautifs": [],
+        "L2_nombre": 0,
+        "L3_fautifs": [],
+        "L4_erreurs": [],
+        "L5_hors_palette": [],
+        "L5_nombre": 0,
+        "L6_fautifs": [],
+        "L6_nombre": 0,
+        "L6_sans_fond": 2,
+        "http": []
+      },
+      "double_de": "anmeldung.arbeitsplatz.hell"
+    }
+  ],
+  "verdict": "VERT",
+  "cellules_distinctes": 3,
+  "cellules_non_gelees": 0
+}

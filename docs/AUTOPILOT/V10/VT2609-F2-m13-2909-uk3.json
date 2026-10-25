@@ -1,0 +1,42 @@
+{
+  "joue_le": "2026-09-11T16:49:11.186Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-m13",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-29T09:40:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-29|mitarbeiter|18#unterkunft · Unterkunft Problem : PASS"
+        }
+      ],
+      "mesures": {
+        "geste:2026-09-29|mitarbeiter|18#unterkunft": {
+          "statut": "PASS",
+          "lu": {
+            "avant": {
+              "present": true,
+              "texte": "🏠 MOJE ZAKWATEROWANIE Gdzie jesteś zakwaterowany — okres i kontakt. Pytania o zakwaterowanie: do administracji. 🏠 VT2609-U03 Saarbrücken AKTUALNE 📍 Mainzer Str. 40, 66111 Saarbrücken 📆 2026-09-24 → 2026-10-07 🏗 VT2609-B04 Saarbrücken ☎ Hausverwaltung Saar",
+              "aBoutonProblem": true
+            },
+            "toasts": [
+              "✓ Zgłoszono — poinformowani: Zakwaterowanie, Administracja, Kierownictwo operacyjne"
+            ],
+            "dauer_toast_s": 44
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

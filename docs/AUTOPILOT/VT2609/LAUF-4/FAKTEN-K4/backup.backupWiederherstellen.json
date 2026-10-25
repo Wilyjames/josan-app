@@ -1,0 +1,120 @@
+{
+  "backup.backupWiederherstellen": {
+    "tag": "2026-11-27",
+    "tagBeleg": "DREHBUCH-14-TAGE.md:189 : « Couverture · Diagnose (2/2) : 7 fonction(s) de l'app jouées PAR LEUR ANCRE — … DATENSICHERUNG › Stand vor Monats-Wiedereröffnung wiederherstellen [master-backup-mois-reouvert] … » ; le jour est le 27.11 (vendredi), en-tête DREHBUCH-14-TAGE.md:183, dans la fenêtre (datensatz.json periode.von 2026-11-26)",
+    "akteur": "master",
+    "ansicht": "diagnose",
+    "objekt": "le retour de TOUTE l'application à l'instant d'une photo : chaque clé de la photo REMPLACE celle du magasin (une restauration ne fusionne pas), les semaines absentes de la photo sont retirées de plan:index, les blobs nés après elle partent avec leurs index, et les tranches du journal archivé que la photo ne nomme pas sont vidées (clause 480). Un instantané du présent est posé AVANT, pour que la restauration elle-même s'annule.",
+    "schirm": "Diagnose › DATENSICHERUNG › Stand vor Monats-Wiedereröffnung wiederherstellen",
+    "anker": "master-backup-mois-reouvert",
+    "funktion": [
+      "BE|master|master-backup-mois-reouvert"
+    ],
+    "eingabe": {
+      "obj": "la photo posée par la réouverture du mois : la clé VOR_MONAT_OEFFNEN_KEY « backup:vor_monat_oeffnen:latest », lue par vorMonatOeffnenBackup() et portant { app: \"josan-cockpit\", typ: \"backup\", version: 2, welt: \"echt\", anlass: \"monat_oeffnen\", monat: \"2026-10\", grund: <le motif de la réouverture>, wer: \"Wilfrid Nya\", keys: { … } }",
+      "optionen": {
+        "wer": "Wilfrid Nya",
+        "schnappschuss": true
+      }
+    },
+    "recht": {
+      "art": "ansicht",
+      "ansicht": "diagnose",
+      "quelle": "src/lib/roles.js:222",
+      "erklaerung": "aucune garde de droit dans la porte : elle ne vérifie que la FORME de la photo (backupPruefen, l.1532-1533). Le droit vient de la VUE, « diagnose » étant exclusive au master (roles.js:203 et l.222). C'est le geste le plus lourd des trois — il réécrit le magasin entier — et c'est celui dont la garde est la plus mince."
+    },
+    "monat": {
+      "essai": "M1, et il va plus loin que ses deux voisines : le 04.12, après la clôture de novembre du 03.12, on restaure une photo prise AVANT la clôture. state:monatsabschluss fait partie de la sauvegarde (ZUSATZ_BACKUP_KEYS, l.199), donc la restauration REMPLACE la clé de clôture elle-même : novembre redevient ouvert sans passer par abschlussRepository.oeffnen, donc sans son motif, sans sa trace et sans la photo que cette porte-là pose (repository.js:333 → monatOeffnenSicherung, backup.js:1181).",
+      "ergebnis": "ok",
+      "erwartet": "refus, ou une réouverture nommée comme telle, avec son motif et sa trace",
+      "quelle": "src/lib/backup.js:199",
+      "eingabe": {
+        "obj": "une photo du 2026-11-30 (novembre encore ouvert), clé backup:admin_reset:latest ou un fichier téléchargé le 30.11",
+        "optionen": {
+          "wer": "Wilfrid Nya",
+          "schnappschuss": true
+        }
+      },
+      "erklaerung": "la porte n'est PAS au Gate Sweep (voir zweifel) : le code M1 est lu ici dans le code. Le fait est plus net que « elle écrit une date sans demander le verrou » : elle écrit LE VERROU."
+    },
+    "doppel": {
+      "essai": "D4 : deux clics à la suite sur le même bouton, avec la même photo",
+      "ergebnis": "ok",
+      "zaehlt": "la porte REMPLACE des clés entières par la valeur de la photo : rejouer la même photo écrit le même état (rien ne s'accumule). Mais le second passage reprend la photo d'AVANT, qui est maintenant l'état restauré — l'instantané de retour (VOR_WIEDERHERSTELLUNG_KEY, posé l.1549 SANS passer par sicherungAblegen, volontairement, « l'annulation doit ramener l'instant d'AVANT, fût-il plus maigre ») perd donc le monde d'origine au second clic. Chaque passage ajoute sa ligne de Verlauf et sa cloche.",
+      "quelle": "src/lib/backup.js:1549"
+    },
+    "idempotenz": {
+      "verhalten": "I0 : chaque clé de la photo est écrite en entier, une répétition remplace et n'accumule pas. Les traces, elles, ne sont pas idempotentes : une seconde restauration écrit une seconde ligne backup_wiederhergestellt et sonne une seconde fois (la cloche de wiederherstellungGlocke n'a pas d'id déterministe, l.714).",
+      "quelle": "src/lib/backup.js:714"
+    },
+    "cas": {
+      "essai": "S, et la porte LÈVE la garde du n°428 pour ses propres clés : une collision est relue UNE fois et réécrite (l.1724-1727) ; une seconde collision coupe.",
+      "ergebnis": "ok",
+      "motif": "Wiederherstellung bei „{key}“ abgebrochen — {n} von {gesamt} Schlüssel geschrieben. {ursache}",
+      "quelle": "src/lib/backup.js:1732",
+      "reprise": "src/lib/storage.js:1505",
+      "endzustand": "la coupure se DÉPOSE au magasin (WIEDERHERSTELLUNG_ABBRUCH_KEY, l.1744) avec la clé qui a cassé, le nombre écrit et le reste, elle écrit sa ligne de Verlauf (l.1735) et elle sonne en « kritisch » (l.1752) : une restauration à moitié faite est un fait de maison, pas un incident d'écran. La coupure est effacée quand une restauration aboutit (l.1785)."
+    },
+    "audit": {
+      "aktion": "backup_wiederhergestellt",
+      "domaene": "system",
+      "quelle": "src/lib/backup.js:1761",
+      "zweiteSpur": {
+        "wo": "deux autres actions du même domaine, selon l'issue",
+        "quelle": "src/lib/backup.js:1735",
+        "erklaerung": "backup_wiederherstellung_abgebrochen (l.1735) quand une clé casse, et backup_rueckweg_verloren (l.1777) quand l'instantané de retour n'a pas pu être posé — cette dernière écrite APRÈS les clés, parce qu'une ligne née avant le plan serait écrasée par le journal de la photo (doctrine S94 : ce qui est né après la photo part). La ligne de succès porte en plus les effacements sur demande que la restauration vient de défaire (zuWiederholendeLoeschungen, décision n°24)."
+      }
+    },
+    "glocke": [
+      {
+        "an": "dispo:chefin",
+        "typ": "backup_wiederhergestellt",
+        "prioritaet": "wichtig",
+        "titel": "Wiederherstellung",
+        "text": "{n} Schlüssel · {wochen} Wochen — Stand vom {erstelltAm} [— {k} Löschung(en) auf Wunsch sind wieder da und müssen erneut ausgeführt werden] — Wilfrid Nya",
+        "ziel": {
+          "view": "verlauf"
+        },
+        "quelle": "src/lib/backup.js:1788",
+        "erklaerung": "envoyée par wiederherstellungGlocke (défini l.710, destinataire l.715). La chefin apprend au même instant qu'un droit à l'effacement vient d'être défait, et combien de fois (décision n°24)."
+      },
+      {
+        "an": "dispo:chefin",
+        "typ": "backup_wiederherstellung_abgebrochen",
+        "prioritaet": "kritisch",
+        "titel": "Wiederherstellung abgebrochen",
+        "text": "bei „{key}\" — {geschrieben} von {gesamt} Schlüsseln geschrieben — Wilfrid Nya",
+        "ziel": {
+          "view": "verlauf"
+        },
+        "quelle": "src/lib/backup.js:1752",
+        "erklaerung": "seulement si une clé casse : elle part au même titre que la ligne, S94."
+      }
+    ],
+    "hin": {
+      "tor": "backup.letzteWiederherstellungRueckgaengig",
+      "quelle": "src/lib/backup.js:1208",
+      "begruendung": "R0 au carré : cette porte EST le retour d'autres gestes (le reset, le Werksreset, la réouverture d'un mois), et elle a son propre retour depuis le 04.09 — l'instantané posé avant elle (VOR_WIEDERHERSTELLUNG_KEY, l.1549) se rejoue par letzteWiederherstellungRueckgaengig (l.1208). Avant cela, « si la photo était la mauvaise, il n'existait plus aucun chemin de retour »."
+    },
+    "ohne": {
+      "GOOD ACTOR": {
+        "essai": "A1 bis : la signature ne porte que `wer` (un nom, et il est optionnel : `wer = null`), aucun rôle. Le master joue, et la porte aurait accepté le même appel de n'importe qui — y compris sans nom, auquel cas la trace écrit `null` et la cloche ne nomme personne.",
+        "ergebnis": "ok"
+      },
+      "WRONG ACTOR": {
+        "essai": "W1 : aucune vérification de droit avant l'écriture. À l'écran le mauvais acteur ne peut pas être essayé (vue « diagnose » fermée à tous sauf au master) ; la porte, elle, ne refuserait pas.",
+        "ergebnis": "ok"
+      },
+      "LIVE RIGHT REMOVED": {
+        "essai": "V1 : il n'y a aucune vérification de droit, donc rien qui doive rester vivant.",
+        "ergebnis": "ok"
+      },
+      "MISSING REASON": {
+        "essai": "G2 : la porte réécrit toute l'application et ne demande AUCUN motif — `grund` n'est pas dans sa signature. L'écran exige le mot WIEDERHERSTELLEN (DiagnoseView.jsx:827) mais aucun motif, là où les deux autres cartes de la même vue en exigent un. Et son propre retour, letzteWiederherstellungRueckgaengig, prend un `grund` (l.1208) : le retour est mieux gardé que l'aller.",
+        "ergebnis": "ok"
+      }
+    },
+    "zweifel": "QUATRE doutes. ① LA PORTE N'EST PAS AU GATE SWEEP : src/diagnose/gate-sweep.json ne porte aucune porte de src/lib/backup.js, le balayage ne relevant que les repositories (gate-sweep.mjs:1480) ; les codes écrits ici sont les miens, lus dans le code, à confronter avec K12. ② LE MOIS CLOS, et c'est le plus lourd des trois : la restauration remplace state:monatsabschluss (ZUSATZ_BACKUP_KEYS, l.199), donc elle ROUVRE un mois clos sans passer par la porte de réouverture, sans motif et sans sa photo. ③ LE MOTIF : aucun, pour le geste le plus lourd de la maison (G2), alors que son retour en exige un. ④ LE JOUR : l'ancre master-backup-mois-reouvert n'apparaît à l'écran que si vorMonatOeffnenBackup() trouve une photo (DiagnoseView.jsx:818, `if (!vorMonat) return`), c'est-à-dire après une réouverture de mois ; au 27.11 l'histoire n'en a pas encore joué une — la clôture de novembre est au 03.12. Soit le geste se joue le 27.11 par l'AUTRE chemin de la même porte (restaurer un fichier téléchargé, DiagnoseView.jsx:710), soit l'essai se place après une réouverture — à trancher par K6, qui tient le Drehbuch.",
+    "wache": null
+  }
+}

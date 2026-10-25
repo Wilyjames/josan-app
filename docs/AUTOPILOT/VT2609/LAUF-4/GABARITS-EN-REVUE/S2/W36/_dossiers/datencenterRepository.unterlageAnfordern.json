@@ -1,0 +1,174 @@
+{
+ "tor": "datencenterRepository.unterlageAnfordern",
+ "herkunft": "src/diagnose/gate-sweep.json#datencenterRepository.unterlageAnfordern (src/modules/datencenter/repository.js:315)",
+ "gestenSansRecette": 8,
+ "eingabeKeysFrequence": {
+  "dok": 6,
+  "akteur": 6,
+  "drole": 7,
+  "notiz": 7,
+  "dokument": 1,
+  "basis": 1
+ },
+ "schirmHints": [
+  "verwaltung: datencenter",
+  "master: verlauf",
+  "mitarbeiter: glocke",
+  "statistiker: datencenter",
+  "teamleiter: verlauf",
+  "lnb: datencenter"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-29|verwaltung|passage|datencenterRepository.unterlageAnfordern#kontrolle",
+  "akteur": {
+   "profil": "verwaltung",
+   "konto": "p-rolle-verwaltung"
+  },
+  "eingabe": {
+   "dok": {
+    "id": "md:<id du Dokument Typ 0 de m06>",
+    "name": "Führerschein",
+    "gueltigBis": "2026-12-02",
+    "herkunft": {
+     "view": "stamm",
+     "id": "m06"
+    }
+   },
+   "akteur": "Petra Sommer",
+   "drole": "verwaltung",
+   "notiz": "LAUF 4, essai : bitte neues Dokument hochladen"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Petra Sommer : la cloche « Dokument läuft ab » chez le Mitarbeiter qui porte la pièce, et la ligne de Verlauf unterlage_angefordert (rien n'est écrit dans state:datencenter) (datencenterRepository.unterlageAnfordern), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-29|verwaltung|ohne-g0|datencenterRepository.unterlageAnfordern#kontrolle",
+   "profil": "verwaltung",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "dok",
+    "akteur",
+    "drole",
+    "notiz"
+   ]
+  },
+  {
+   "id": "2026-11-29|verwaltung|passage|datencenterRepository.unterlageAnfordern#kontrolle",
+   "profil": "verwaltung",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "dok",
+    "akteur",
+    "drole",
+    "notiz"
+   ]
+  },
+  {
+   "id": "2026-11-29|statistiker|falscher-akteur|datencenterRepository.unterlageAnfordern#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "dok",
+    "akteur",
+    "drole",
+    "notiz"
+   ]
+  },
+  {
+   "id": "2026-11-29|verwaltung|ohne-r2|datencenterRepository.unterlageAnfordern#kontrolle",
+   "profil": "verwaltung",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "dok",
+    "akteur",
+    "drole",
+    "notiz"
+   ]
+  },
+  {
+   "id": "2026-11-29|statistiker|falscher-akteur|datencenter-anfordern#v3",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "dokument",
+    "notiz",
+    "drole"
+   ],
+   "rezeptAnker": [
+    "dcz-r2"
+   ]
+  },
+  {
+   "id": "2026-12-04|lnb|recht-entzogen|datencenterRepository.unterlageAnfordern#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "dok",
+    "akteur",
+    "drole",
+    "notiz"
+   ]
+  },
+  {
+   "id": "2026-12-04|verwaltung|ohne-m2|datencenterRepository.unterlageAnfordern#kontrolle",
+   "profil": "verwaltung",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "dok",
+    "akteur",
+    "drole",
+    "notiz"
+   ]
+  },
+  {
+   "id": "2026-12-14|k10-material-refus-datencenter-datencenterrepository-unterlageanfordern#deckung",
+   "profil": "material",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "verwaltung-datencenter-anfordern"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-29|verwaltung|funktion|verwaltung-datencenter-anfordern#v3",
+   "rezept": {
+    "familie": "be/verwaltung-4.mjs",
+    "anker": [
+     "verwaltung-datencenter-anfordern"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-29",
+    "mitarbeiter": "M07",
+    "name": "Kamil Nowak",
+    "text": "VT2609 · Datencenter › « 📨 Dokument anfordern » — réclamer la pièce à celui qui l'a"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "verwaltung",
+   "funktion": "Datencenter › « 📨 Dokument anfordern » — réclamer la pièce à celui qui l'a",
+   "input": "Boîte « Dokument prüfen » → « 📨 Dokument anfordern » → frage() « Dokument beim Mitarbeiter anfordern? », champ « Grund / Hinweis (optional) ». Porte …",
+   "anker": "verwaltung-datencenter-anfordern",
+   "szenario": "BE|verwaltung|verwaltung-datencenter-anfordern"
+  }
+ ]
+}

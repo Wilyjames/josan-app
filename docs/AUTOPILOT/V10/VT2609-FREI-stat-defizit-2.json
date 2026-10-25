@@ -1,0 +1,49 @@
+{
+  "joue_le": "2026-09-11T01:59:50.804Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-statistiker-defizit",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-statistiker",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-05T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-statistiker-defizit",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-05|statistiker|1 · Defizit-Analyse B04 ; Simulation −1 000 € Fremdleistung et +2 500 € Me : BLOCKED — aucune ligne B04 sur l'écran Defizit-Analyse au 05.10 (0 ligne(s) trouvée(s) au total)"
+        }
+      ],
+      "mesures": {
+        "a9_diag_profil_bascule_absente": true,
+        "navi_wahl_statistik_defizit_analyse": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 16
+        },
+        "geste:2026-10-05|statistiker|1:diag_lignes": {
+          "toutesLignes": [],
+          "pageTexte": "JOSAN COCKPIT STEUERUNG Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter KOMMUNIKATION Mitteilungen MEINE AUFGABEN Meine Aufgaben PROJEKTMANAGEMENT Projekte & Nachträge TEAM Mein Konto Showroom 🌙 🔡 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS Abmelden Defizit-Analyse 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 🚨 DEFIZIT —"
+        },
+        "geste:2026-10-05|statistiker|1": {
+          "statut": "BLOCKED",
+          "lu": {
+            "toutesLignes": [],
+            "pageTexte": "JOSAN COCKPIT STEUERUNG Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter KOMMUNIKATION Mitteilungen MEINE AUFGABEN Meine Aufgaben PROJEKTMANAGEMENT Projekte & Nachträge TEAM Mein Konto Showroom 🌙 🔡 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS Abmelden Defizit-Analyse 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 🚨 DEFIZIT —"
+          },
+          "grund": "aucune ligne B04 sur l'écran Defizit-Analyse au 05.10 (0 ligne(s) trouvée(s) au total)"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

@@ -1,0 +1,82 @@
+{
+  "nr": "S43",
+  "titre": "Verlust, Schaden und der Abzug am 2. des Monats",
+  "role": "CORRECTEUR (Opus), 05.09.2026",
+  "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/43.json (mesureur voie 3, verdikt ROUGE)",
+  "repariert": [
+    {
+      "was": "LE ROUGE MESURE. `materialRepository.verlustBuchen` faisait tomber le `bestand` de l'article pour les DEUX types de mouvement — `verlust` ET `schaden`. Mesure de l'ecran sur P-ART-ROTLICHT : 2 unites sorties, 1 Schaden + 1 Verlust, Gesamtbestand 8 -> 6. La piece cassee, physiquement posee sur l'etagere du depot et qui attend qu'on la repare ou qu'on la jette, n'etait plus comptee NULLE PART : ni disponible, ni defekt, ni dehors. Elle cessait d'exister. DESORMAIS : seul le VERLUST ecrit le trou dans le `bestand` (la marchandise a disparu, personne ne l'a) ; le SCHADEN laisse le patrimoine intact et deplace la piece de `draussen` vers `defekt`. 8 -> 7, exactement ce que le tableau d'impact attend.",
+      "wo": "src/modules/material/repository.js — verlustBuchen (bestandVorher/bestandNachher/defektNachher, audit vorher/nachher enrichi de `defekt`)",
+      "beweis": "agenten-szenario-s43-schaden-bleibt-im-bestand.test.js ⓸ « LE TABLEAU D'IMPACT S43 : 1 Schaden + 1 Verlust => Bestand 8 -> 7, 1 defekt » : art.bestand=7, stand.defekt=1, stand.draussen=0, stand.imLager=6."
+    },
+    {
+      "was": "LA DOCTRINE QUI TRANCHE ETAIT DEJA ECRITE, ET LE COMPTEUR NE LA SERVAIT PAS. `artikelStand` (09.08) dit mot pour mot : « L'objet EXISTE encore : on ne le fait pas disparaitre de `bestand`, il est physiquement au depot et quelqu'un doit decider de le reparer ou de le jeter. Il sort du DISPONIBLE, c'est tout. » Mais son compteur `defekt` ne lisait QUE la remise `typ==='rueckgabe'` avec `zustand==='defekt'`. Le mouvement `schaden`, qui dit exactement la meme chose depuis le chantier et porte deja `zustand: 'defekt'`, n'y entrait pas — famille (ii), une valeur que personne ne lit. Le compteur lit maintenant le ZUSTAND, pas le type.",
+      "wo": "src/modules/material/logic.js — artikelStand, boucle `defekt` (l. ~878)",
+      "beweis": "banc ② « un SCHADEN ne touche PAS le Bestand : la piece rentre defekt » : bestand=8, defekt=1, draussen=1, imLager=6."
+    },
+    {
+      "was": "SIGNATURE D'ECHEC DU SCENARIO — « l'unite defekt repart en Ausgabe » — FERMEE. `bewegungBuchen` garde deja l'Ausgabe sur `stand.imLager` (repository.js l.257) ; comme `imLager = bestand - draussen - defekt`, la piece cassee est comptee au patrimoine et GELEE hors du disponible. Non re-attribuable, sans qu'aucune garde nouvelle soit ajoutee : c'est l'autorite existante qui devient enfin exacte.",
+      "wo": "src/modules/material/repository.js l.257 (garde inchangee) + logic.js artikelStand (imLager exact)",
+      "beweis": "banc ⑤ « signature d'echec : l'unite defekt NE REPART PAS en Ausgabe » : Ausgabe de 7 refusee (/nicht im Lager verfuegbar/), Ausgabe de 6 acceptee."
+    },
+    {
+      "was": "LES DEUX FEUILLES DISAIENT LA MEME PHRASE — le mesureur l'a cite comme preuve : le sheet « Material als beschaedigt melden » annoncait « Das Material verlaesst die Baustelle UND den Lagerbestand — es kommt nicht zurueck. Der Wert wird abgeschrieben. », mot pour mot celui du Verlust. Depuis la correction ci-dessus cette phrase serait devenue un mensonge a l'ecran. Chaque feuille dit maintenant ce qu'elle fait ; le toast de succes aussi (« Schaden gebucht — Stueck defekt im Lager, nicht mehr verfuegbar ✓ »).",
+      "wo": "src/modules/material/components/MaterialVerfolgung.jsx — verlustMelden (details du sheet, toast)",
+      "beweis": "lecture du fichier : `details` est desormais un ternaire sur `art` ; 2 nouvelles chaines allemandes rendues en i18n_manquant (non ecrites dans src/i18n*.js, interdit au correcteur)."
+    },
+    {
+      "was": "LA TABLE LAGER AFFICHAIT « schaden » EN MINUSCULE. `echtzeitUebersicht.bewegungLabel` ne nommait que `ausgabe` et `rueckgabe` ; les deux types du 04.09 tombaient dans le `clean(b.typ)` de secours. En plus, la ligne DEFEKT dedoublee (n°263, 19.08) ne reconnaissait comme casse que la `rueckgabe defekt` : un Schaden devenait le « dernier mouvement du DISPONIBLE » et la ligne de casse restait sans date. Les deux lecteurs reconnaissent maintenant le `schaden`.",
+      "wo": "src/modules/material/logic.js — echtzeitUebersicht : bewegungLabel (l. ~1212) et istDefektRueckgabe (l. ~1250)",
+      "beweis": "banc ⑥ « la table Lager DEDOUBLE la ligne » : ligne « im Lager » menge=6, ligne « defekt » menge=1 et letzteBewegung='Schaden'."
+    },
+    {
+      "was": "N°158 — LA TRACE DU SCHADEN AURAIT DIT « 8 -> 8 ». Le Verlauf ecrivait vorher/nachher sur le seul `bestand` ; comme le Schaden ne le bouge plus, la ligne aurait affirme qu'il ne s'est rien passe. Le Schaden trace desormais ce qui a VRAIMENT bouge : `8 · defekt 0` -> `8 · defekt 1`. Le Verlust garde sa trace chiffree sur le Bestand (8 -> 7), inchangee.",
+      "wo": "src/modules/material/repository.js — logEreignis de verlustBuchen",
+      "beweis": "bancs ⑦ et ⑧ : material_schaden vorher='8 · defekt 0' nachher='8 · defekt 1' ; material_verlust vorher='8' nachher='7', details.wert=148.5."
+    },
+    {
+      "was": "LE RADAR DE REAPPRO SERAIT DEVENU SOURD AU SCHADEN. `meldeNiedrigenBestand(artikelNeu)` comparait le patrimoine au seuil ; le Schaden ne touchant plus au patrimoine, le seuil n'aurait plus jamais sonne alors qu'une piece vient de quitter le stock utilisable. On alerte maintenant sur le DISPONIBLE (bestand - draussen - defekt), meme forme qu'a `bewegungBuchen` l.347 — la maison avait deja tranche ce point ailleurs.",
+      "wo": "src/modules/material/repository.js — fin de verlustBuchen (imLagerNachher)",
+      "beweis": "eslint propre ; 62 fichiers / 853 tests du module material verts, dont agenten-bauB (« un VERLUST solde ce qui est dehors ET ecrit le trou dans le Bestand ») inchange."
+    }
+  ],
+  "offen": [
+    {
+      "was": "LE VOLET LOHN DE S43 NE PEUT PAS SE JOUER : la retenue de 148,50 EUR pour un Verlust de MATERIEL n'a aucune porte. `kraftstoffRepository.lohnabzugVorschlagen` (src/modules/kraftstoff/repository.js l.1196) ne prend pas de montant : il le DERIVE de `schuldVon(S.bewegungen, maId)`, la dette CARBURANT de l'homme, et refuse « Keine offene Differenz — nichts abzuziehen » si elle est nulle. Le tableau d'impact attend Lohnart 2000 = -161,07 EUR = 148,50 (Verlust materiel) + 12,57 (Kraftstoff S52) ; aujourd'hui seuls les 12,57 EUR peuvent y arriver. Retenir la paie d'un homme pour du materiel perdu est une decision d'ARGENT et de droit du travail (accord ecrit, plafond de saisie, faute lourde) — je ne la tranche pas et je ne construis pas la porte. CE QU'IL FAUDRAIT TRANCHER : (a) une retenue materiel existe-t-elle, et sur quel fondement ? (b) si oui, montant libre ou plafonne a la valeur catalogue (148,50 EUR) ? (c) meme Lohnart 2000 partagee avec le carburant, ou une Lohnart propre ? La ligne DATEV 2000 existe et sort deja en negatif (src/modules/lohn/logic.js l.933) : c'est le CHEMIN vers elle qui manque, pas la ligne."
+    },
+    {
+      "was": "LE MATERIEL PERDU RESTE « BEI MIR » CHEZ L'HOMME. `meinMaterial` (src/modules/material/logic.js l.2188) ne solde une position que sur `typ==='ausgabe'` au nom de l'Empfaenger ou `typ==='rueckgabe'` au nom du `wer`. `verlustBuchen` ecrit `empfaenger: null` et `wer` = le gestionnaire (Nadja Ritter), jamais le porteur : les 2 Rotlichter restent comptees chez P-MA-KOWALSKI apres le Schaden ET le Verlust, alors que le stock, lui, l'a soldee. Non mesure a l'ecran par le mesureur (l'ecran du Mitarbeiter n'a pas ete ouvert), donc non repare ici. LE FOND A TRANCHER : la porte ne NOMME PAS de porteur (elle prend une Baustelle, pas un homme) — faut-il (a) ajouter un `empfaengerId` optionnel a `verlustBuchen` et solder ce porteur-la, (b) repartir la perte au prorata des porteurs de la Baustelle (`traegerAnteile` existe deja), ou (c) laisser la position ouverte tant qu'une Rueckgabe nominative ne l'a pas soldee ? Chiffres du cas : 2 unites sorties, 2 soldees au stock, 2 encore comptees chez l'homme."
+    },
+    {
+      "was": "CELLULES NON LUES A L'ECRAN, restees telles quelles (le mesureur les marque « non jouee », pas SANS_MESURE) : Lohn / Lohn-Monat 09-2026, DATEV, verrou du mois clos, notification PL a la cloche de Kowalski, Antraege (voie de contestation), Verlauf filtre Lohn (2 lignes), Nachweis/LN inchange, Statistik/Kosten +148,50, Postfach photo. VERIFICATION DE CORRECTEUR (lecture de code, PAS un verdict d'ecran — un verdict se rend sur ce que l'ecran a montre) : toutes les portes que le scenario nomme EXISTENT — lohnabzugVorschlagen/Bestaetigen/Ablehnen (kraftstoff/repository.js l.1196/1247/1302, avec `monatsTor` = le verrou de mois) et `datevZeilen` Lohnart 2000 en negatif (lohn/logic.js l.927-933). Aucun ecran_manquant a construire ; ces cellules sont a REJOUER a l'ecran, pas a batir."
+    }
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/src/modules/material/repository.js",
+    "C:/Users/wilfr/josan-app/src/modules/material/logic.js",
+    "C:/Users/wilfr/josan-app/src/modules/material/components/MaterialVerfolgung.jsx",
+    "C:/Users/wilfr/josan-app/src/modules/material/__tests__/agenten-szenario-s43-schaden-bleibt-im-bestand.test.js"
+  ],
+  "tests_verts": true,
+  "tests": "npx vitest run src/modules/material --no-file-parallelism -> 62 fichiers / 853 tests verts (dont le banc neuf, 8/8). npx vitest run src/__tests__/agenten-szenario-s41-die-stumme-sperre-der-ausgabe.test.js src/__tests__/szenario.08-material.test.js src/__tests__/szenario.15-grenzfaelle.test.js src/__tests__/werksreset.rien-ne-casse.test.js -> 4 fichiers / 69 tests verts. npx eslint sur les 4 fichiers -> aucune sortie.",
+  "i18n_manquant": [
+    {
+      "de": "Das Stück kommt als defekt ins Lager zurück: der Bestand bleibt, der verfügbare Bestand sinkt — es kann nicht wieder ausgegeben werden.",
+      "fr": "La pièce revient au dépôt marquée défectueuse : le stock reste, le stock disponible baisse — elle ne peut plus être ressortie.",
+      "en": "The item comes back to the warehouse marked defective: the stock stays, the available stock drops — it cannot be issued again.",
+      "tr": "Parça arızalı olarak depoya geri döner: stok kalır, kullanılabilir stok düşer — bir daha verilemez.",
+      "pl": "Sztuka wraca do magazynu oznaczona jako uszkodzona: stan pozostaje, stan dostępny spada — nie można jej ponownie wydać.",
+      "ro": "Piesa se întoarce în depozit marcată defectă: stocul rămâne, stocul disponibil scade — nu mai poate fi eliberată."
+    },
+    {
+      "de": "Schaden gebucht — Stück defekt im Lager, nicht mehr verfügbar ✓",
+      "fr": "Dégât enregistré — pièce défectueuse au dépôt, plus disponible ✓",
+      "en": "Damage booked — item defective in the warehouse, no longer available ✓",
+      "tr": "Hasar kaydedildi — parça depoda arızalı, artık kullanılamaz ✓",
+      "pl": "Szkoda zaksięgowana — sztuka uszkodzona w magazynie, już niedostępna ✓",
+      "ro": "Dauna înregistrată — piesă defectă în depozit, nu mai este disponibilă ✓"
+    }
+  ],
+  "css_manquant": [],
+  "notes": "LE ROUGE ETAIT UN VRAI ROUGE, et la maison portait deja la doctrine qui le tranche : le bloc du 09.08 dans `artikelStand` ecrit noir sur blanc qu'une piece cassee ne disparait pas du `bestand`, elle sort du DISPONIBLE. Le bloc du 04.09 (constructeur B), en donnant a Verlust et Schaden la meme sortie d'inventaire, a contredit ce texte sans le citer. J'ai suivi le texte le plus ancien et le plus argumente, qui est aussi celui que le scenario S43 attend. AUCUNE REGLE D'ARGENT N'A ETE TRANCHEE PAR MOI : la question de la retenue sur salaire pour materiel perdu part en offen avec ses chiffres. COUT CHANTIER, verifie et INCHANGE : `kostenAusMaterial` (src/modules/statistik/sammler.js) impute la valeur a l'AUSGABE (« sorti et jamais revenu ») et ne lit ni `verlust` ni `schaden` ; ma correction ne touche pas son calcul — les 2 x 148,50 EUR restent imputes a P-S41-BAHNHOF-NORD comme avant. LE ROUGE ETRANGER n158 ⑩ (verwaltung.psaLieferungStornieren) n'a pas ete touche. Le mesureur avait par ailleurs raison sur un point de forme : le sheet du Schaden se DENONCAIT lui-meme (« verlaesst ... UND den Lagerbestand ... es kommt nicht zurueck ») — c'etait la porte qui suivait la phrase, pas l'inverse ; les deux disent maintenant la meme verite. Rien n'a ete construit sur les cellules non lues : les portes du volet Lohn existent toutes, elles sont a REJOUER a l'ecran."
+}

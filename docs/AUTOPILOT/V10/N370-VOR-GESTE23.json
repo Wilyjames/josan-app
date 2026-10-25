@@ -1,0 +1,133 @@
+{
+ "marke": "VOR-GESTE23",
+ "am": "2026-08-28T07:51:57.723Z",
+ "bundle": "/assets/index-BY3LVR9k.js",
+ "rollen": {
+  "master": {
+   "konsole": [
+    "Failed to load resource: net::ERR_SOCKET_NOT_CONNECTED"
+   ],
+   "porte_app": {},
+   "porte_rest": {},
+   "ecran": null,
+   "fehler": "TimeoutError: Navigation timeout of 30000 ms exceeded"
+  },
+  "lohn": {
+   "konsole": [
+    "[realtime] app_state_rt : Kanal abgewiesen (TIMED_OUT) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz ",
+    "[realtime] app_state_rt : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz socket closed: 1000"
+   ],
+   "porte_app": {
+    "app:stammdaten": {
+     "da": true,
+     "zeichen": 13921,
+     "felder": {
+      "loehne": 12,
+      "zuschlaege": 2,
+      "funktionsZusaetze": 0,
+      "dispoPin": "vorhanden",
+      "chefTel": "vorhanden"
+     },
+     "mitarbeiter": 75,
+     "alleSchluessel": 22
+    },
+    "state:lohnsaetze": {
+     "da": true,
+     "zeichen": 1223,
+     "felder": {
+      "loehne": 12,
+      "zuschlaege": 2,
+      "funktionsZusaetze": 0,
+      "dispoPin": null,
+      "chefTel": null
+     },
+     "mitarbeiter": null,
+     "alleSchluessel": 3
+    }
+   },
+   "porte_rest": {
+    "_jeton": true,
+    "app:stammdaten": {
+     "status": 200,
+     "zeilen": 1,
+     "zeichen": 13921,
+     "felder": {
+      "loehne": 12,
+      "zuschlaege": 2,
+      "funktionsZusaetze": 0,
+      "dispoPin": "vorhanden",
+      "chefTel": "vorhanden"
+     }
+    },
+    "state:lohnsaetze": {
+     "status": 200,
+     "zeilen": 1,
+     "zeichen": 1223,
+     "felder": {
+      "loehne": 12,
+      "zuschlaege": 2,
+      "funktionsZusaetze": 0,
+      "dispoPin": null,
+      "chefTel": null
+     }
+    }
+   },
+   "ecran": {
+    "gefunden": true,
+    "titel": true,
+    "gefuellteFelder": 12,
+    "empreinte": "59c79a0c4e44"
+   }
+  },
+  "einsatzleiter": {
+   "konsole": [],
+   "porte_app": {},
+   "porte_rest": {},
+   "ecran": null,
+   "fehler": "TimeoutError: Navigation timeout of 30000 ms exceeded"
+  },
+  "verwaltung": {
+   "konsole": [
+    "[realtime] app_state_rt : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz socket closed: 1000"
+   ],
+   "porte_app": {
+    "app:stammdaten": {
+     "da": true,
+     "zeichen": 13921,
+     "felder": {
+      "loehne": 12,
+      "zuschlaege": 2,
+      "funktionsZusaetze": 0,
+      "dispoPin": "vorhanden",
+      "chefTel": "vorhanden"
+     },
+     "mitarbeiter": 75,
+     "alleSchluessel": 22
+    },
+    "state:lohnsaetze": {
+     "da": false
+    }
+   },
+   "porte_rest": {
+    "_jeton": true,
+    "app:stammdaten": {
+     "status": 200,
+     "zeilen": 1,
+     "zeichen": 13921,
+     "felder": {
+      "loehne": 12,
+      "zuschlaege": 2,
+      "funktionsZusaetze": 0,
+      "dispoPin": "vorhanden",
+      "chefTel": "vorhanden"
+     }
+    },
+    "state:lohnsaetze": {
+     "status": 200,
+     "zeilen": 0
+    }
+   },
+   "ecran": null
+  }
+ }
+}

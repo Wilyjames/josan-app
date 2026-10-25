@@ -1,0 +1,153 @@
+{
+  "joue_le": "2026-09-13T16:11:49.400Z",
+  "rapport": "VT2609-RZ-unterkunft-rz-uk-vertrag-zahlung-loeschen.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-unterkunft --filtre rz-uk-vertrag-zahlung-loeschen",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-uk-vertrag-zahlung-loeschen",
+      "origine": "VT2609 · famille unterkunft, 06.10 (4/6 : Zahlung löschen) — UnterkunftVertraege.jsx#zahlungLoeschen, repository.js#unterkunftZahlungRepository.loeschen",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Unterkunft atteint"
+        },
+        {
+          "ok": false,
+          "phrase": "écran Unterkunft atteint — entree « Unterkunft » absente du groupe « UNTERKUNFT »"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-06|unterkunft|0 · Zahlung, Teilzahlung, Restbetrag, Zahlung löschen/korrigieren ; Leerst : PASS"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "AmdIjOH3",
+          "seite": "AmdIjOH3",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "navi_wahl_unterkunft_unterkunft": {
+          "wo": "gruppe",
+          "imGruppe": 2,
+          "imMenu": 14
+        },
+        "uk_vertrag_deja_present": {
+          "partner": "VT2609-TEST Vertrag Campagne"
+        },
+        "uk_vertrag_sicherstellen": {
+          "cree": false,
+          "present": true
+        },
+        "uk_zahlungsplan_deja_la": [
+          "2026-07",
+          "2026-08",
+          "2026-09",
+          "2026-10"
+        ],
+        "geste:2026-10-06|unterkunft|0:frage": {
+          "da": true,
+          "ok": true,
+          "titel": "Fälligkeit löschen — warum? (Pflicht)",
+          "valeurFinale": "VT2609 · campagne : échéance d'essai retirée (rz-uk-vertrag-zahlung-loeschen)."
+        },
+        "geste:2026-10-06|unterkunft|0:toasts": [
+          {
+            "typ": "ok",
+            "texte": "Fälligkeit gelöscht — im Verlauf dokumentiert"
+          }
+        ],
+        "navi_gruppe_fehlt_unterkunft": [],
+        "geste:2026-10-06|unterkunft|0": {
+          "statut": "PASS",
+          "lu": {
+            "apres": {
+              "gefunden": false,
+              "mois_vus": []
+            },
+            "toasts": [
+              {
+                "typ": "ok",
+                "texte": "Fälligkeit gelöscht — im Verlauf dokumentiert"
+              }
+            ]
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 3
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-unterkunft",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 0,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-13T17:06:07.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-unterkunft\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 4,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 3,
+    "hochrechnung_je_tag": 32,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

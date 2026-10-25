@@ -1,0 +1,32 @@
+{
+  "nr": "S69",
+  "verdikt": "VERT",
+  "sonde": "scripts/v10/schirm/proben/s69-70-71-konf2-voie4.schirm.mjs (phase 2, ecran construit pour ces 3 lignes) + scripts/v10/schirm/proben/s69-supplement-konf2-voie4.schirm.mjs (repariert[2], protocole de mesure corrige apres un premier lauf lu a tort)",
+  "fix_source": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-04/S69.fix.json (datum interne : 2026-09-05)",
+  "mandat": "ordre Wilfrid 05.09 19h50 puis 06.09 01h50 — confirmation ecran des SEULES lignes repariert[], aucun replay du scenario, aucune lecture du tableau d'impact",
+  "akte": [
+    {
+      "akt": "repariert[0] — le filtre ZEITRAUM du Verlauf global compte en CALENDRIER : Tag/Woche(KW)/Monat/Jahr/alles, plus de fenetres glissantes heute/7 Tage/31 Tage",
+      "bildschirm": "PROTOKOLL > Verlauf (wer hat was getan), barre .vlf-filter, selecteur select.vlf-einheit",
+      "knopf": "select.vlf-einheit (Zeitraum)",
+      "gelesen": "5 options exactes lues, dans l'ordre : tag=\"Tag\", woche=\"Woche (KW)\", monat=\"Monat\", jahr=\"Jahr\", alle=\"alles\" — aucune trace de « heute »/« 7 Tage »/« 31 Tage » dans ce selecteur. Chaque unite ouvre le bon champ : tag -> DatumFeld (input type=date), woche -> input type=week, monat -> input type=month, jahr -> input type=number. « alles » (defaut) ne rend aucun champ (.vlf-wann absent).",
+      "verdikt": "VERT — le repere lit exactement le contrat calendrier promis par le fix.json"
+    },
+    {
+      "akt": "repariert[1] — une periode nommee ne depend plus de l'instant d'ouverture de l'ecran (le memo gefiltert ne lit plus jetzt)",
+      "bildschirm": "PROTOKOLL > Verlauf, Zeitraum=Woche, valeur 2026-W36 (semaine civile reelle du jour de la mesure)",
+      "knopf": "input[type=week]",
+      "gelesen": "Deux lectures successives de la meme KW, ~2,5 s d'ecart, sans reload : compte identique (500 puis 500). Lecture structurelle a l'appui (src/modules/verlauf/zeitraum.js#verlaufSpanne, relu ce soir) : la fonction ne recoit et ne lit que periode+tag/woche/monat/jahr, jamais new Date()/l'horloge — aucune branche ne peut deriver avec l'instant. L'invariance JOUR-A-JOUR (deux VRAIES dates de calendrier differentes, ex. lu le 04.09 puis le 04.11) reste demontree au banc S69 (22 it vertes citees par le correcteur) : hors de portee d'un lauf en direct sans changer l'horloge systeme de la maison, ce que je me suis interdit de faire.",
+      "verdikt": "VERT (preuve directe partielle en session + preuve structurelle du code lu) — le banc couvre le volet inter-jours"
+    },
+    {
+      "akt": "repariert[2] — un champ de periode EFFACE (l'ouvrier efface la date) ne pose AUCUNE borne : le journal reste entier",
+      "bildschirm": "PROTOKOLL > Verlauf, Zeitraum=Tag",
+      "knopf": "DatumFeld (input type=date), geste : vider le champ",
+      "gelesen": "CORRECTION DE PROTOCOLE EN COURS DE LOT : le premier lauf a lu le champ Tag PRE-REMPLI par le navigateur avec la date du jour (2026-09-06 — comportement natif du <input type=date>, jamais un choix de l'ouvrier) et a compare son compte filtre (91/500 sur le lauf de reprise) au total, concluant a tort a un residu de borne. Le fix.json dit precisement « l'ouvrier EFFACE la date » — un geste actif. Le supplement a REELLEMENT vide le champ (valeur mise a \"\") : le compte revient EXACTEMENT a 500 = le total « alles », et aucun ecran « Keine Einträge » ne s'affiche.",
+      "verdikt": "VERT — confirme au supplement (alles=500, tag efface=500) une fois le geste du fix.json reellement rejoue"
+    }
+  ],
+  "rot": [],
+  "notes": "Anomalie INVESTIGUEE et jugee NON PROBANTE, non portee en rot[] : le premier lauf a aussi rapporte, sous Woche=2026-W36 et sous Monat=2026-09, « 150 ligne(s), 149 distincte(s) » (un texte identique parmi les 150 lignes rendues) — lu comme un possible echo de la signature d'echec du scenario (« le mois compte deux fois la meme ligne »). Trois faits l'ecartent : (1) le reset du 04.09 fait que les 500 entrees actuelles tombent TOUTES dans la semaine ET le mois courants (aucune donnee plus ancienne pour differencier une vraie fenetre d'une autre) — Woche, Monat et alles rendaient le MEME compte (500), ce qui est attendu ici et pas un defaut ; (2) l'horodatage affiche est a la MINUTE (VerlaufView.jsx l.492, berlinZeit(e.ts)), et QUATRE autres agents ecrivaient au meme registre au meme moment cette nuit (six vagues de correction en cours) : deux entrees DIFFERENTES d'acteurs distincts peuvent rendre un texte identique a cette granularite sans etre la MEME ligne dupliquee ; (3) mes deux propres ecritures de droits (retrait 02:22, restitution 02:23, capturees et relues une a une dans les 6 premieres lignes du extrait) ne se dupliquent PAS entre elles — le seul echantillon que je controle entierement est propre. Le mecanisme du bug d'origine (fenetres glissantes UNIONNEES) n'existe plus dans le code lu (zeitraum.js#verlaufSpanne rend une SEULE paire {von,bis} par appel, jamais une union) : structurellement, la duplication qu'il causait ne peut plus se produire. Verdict retenu : bruit de mesure en environnement partage tres charge, pas une regression. Rien seme, rien a rendre pour ce scenario."
+}

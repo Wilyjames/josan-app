@@ -1,0 +1,335 @@
+{
+  "joue_le": "2026-09-05T07:58:36.839Z",
+  "rapport": "SCHIRM-VOIE5H.json",
+  "aufruf": "--serveur --url http://localhost:4198 --profil C:/Users/wilfr/JosanV10/couloirs/profil-s100-voie5 --filtre s63-confirm-voie5",
+  "base": "http://localhost:4198",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "s63-confirm-voie5",
+      "origine": "SZENARIEN-100-TERRAIN.md S63 (voie5, PASSAGE DE CONFIRMATION apres 63.fix.json)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "S63 : session connectee"
+        },
+        {
+          "ok": true,
+          "phrase": "S63 : role Administrator actif au depart"
+        },
+        {
+          "ok": true,
+          "phrase": "S63 : VERWALTUNG > Stammdaten atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "S63 : les deux hommes figurent dans Stammdaten ({\"ionut\":true,\"ayse\":true})"
+        },
+        {
+          "ok": true,
+          "phrase": "S63 : dossier Pflicht d'Ionuț seme/complete (0 poses, 6 deja couverts)"
+        },
+        {
+          "ok": true,
+          "phrase": "S63 : dossier Pflicht d'Ayşe seme/complete (0 poses, 6 deja couverts)"
+        },
+        {
+          "ok": true,
+          "phrase": "S63 : session encore vivante apres reload (true)"
+        },
+        {
+          "ok": true,
+          "phrase": "S63 : role Administrator actif apres reload (true)"
+        },
+        {
+          "ok": true,
+          "phrase": "S63 : PLANUNG > Wochenplan atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "S63 : bloc P-4103 existant rouvert (true)"
+        },
+        {
+          "ok": true,
+          "phrase": "S63 : le garde documentaire laisse passer les deux hommes une fois le dossier Pflicht seme ({\"Ionuț Marinescu\":\"aucun refus\",\"Ayşe Demir\":\"aucun refus\"})"
+        },
+        {
+          "ok": true,
+          "phrase": "S63 : Baustelle P-4103 presente sur la semaine active, Di (true)"
+        },
+        {
+          "ok": true,
+          "phrase": "S63 : role Einsatzleitung actif"
+        },
+        {
+          "ok": true,
+          "phrase": "S63 : KOMMUNIKATION > Durchführung atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "S63 : la Schicht P-4103 est visible dans Durchführung (true)"
+        },
+        {
+          "ok": true,
+          "phrase": "S63 : les deux lignes trouvees dans Durchführung ({\"ligneIonutTrouvee\":true,\"ligneAyseTrouvee\":true,\"abwesendClique\":true,\"anwesendClique\":true})"
+        },
+        {
+          "ok": false,
+          "phrase": "S63 : la Kontrolle a ete fermee (false)"
+        },
+        {
+          "ok": true,
+          "phrase": "S63 : KOMMUNIKATION > Bestätigungen atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "S63 : VERWALTUNG > Lohn-Monat atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "S63 : UNTERKUNFT & FAHRTEN > Fahrgemeinschaft atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "S63 : PROTOKOLL > Verlauf atteint"
+        }
+      ],
+      "mesures": {
+        "s63_troupe_avant": {
+          "ionut": true,
+          "ayse": true
+        },
+        "s63_troupe_apres_creation": {
+          "ionut": true,
+          "ayse": true
+        },
+        "s63_dossier_ionut": {
+          "ok": true,
+          "maId": "t340igs",
+          "poses": [],
+          "dejaCouverts": [
+            "Bahnarzt-Untersuchung",
+            "Ausbildungs- & FIT-Zertifikate",
+            "Aufenthaltstitel",
+            "Arbeitserlaubnis",
+            "Prüfungsschein",
+            "Psychologische Untersuchung"
+          ]
+        },
+        "s63_dossier_ayse": {
+          "ok": true,
+          "maId": "vtalh3e",
+          "poses": [],
+          "dejaCouverts": [
+            "Bahnarzt-Untersuchung",
+            "Ausbildungs- & FIT-Zertifikate",
+            "Aufenthaltstitel",
+            "Arbeitserlaubnis",
+            "Prüfungsschein",
+            "Psychologische Untersuchung"
+          ]
+        },
+        "s63_semaine_active": "KW 32 · 03.08-09.08.26",
+        "s63_deviation_semaine": "meme deviation que 63.json : la Schicht vit sur le Di de la semaine active, pas calendairement le 15.09.2026 (navigation multi-semaines hors budget)",
+        "s63_p4103_deja_present": true,
+        "s63_mise_en_equipe": {
+          "Ionuț Marinescu": {
+            "dejaDansEquipe": true,
+            "btnAddMa": null,
+            "rempli": null,
+            "optionCliquee": null,
+            "banniereRefus": null,
+            "saut": "deja dans l'equipe, ajout non rejoue"
+          },
+          "Ayşe Demir": {
+            "dejaDansEquipe": true,
+            "btnAddMa": null,
+            "rempli": null,
+            "optionCliquee": null,
+            "banniereRefus": null,
+            "saut": "deja dans l'equipe, ajout non rejoue"
+          }
+        },
+        "s63_durchfuehrung_p4103_visible": true,
+        "s63_marquage_kontrolle": {
+          "ligneIonutTrouvee": true,
+          "ligneAyseTrouvee": true,
+          "abwesendClique": true,
+          "anwesendClique": true
+        },
+        "s63_modale_abwesenheit": {
+          "presente": true,
+          "champTrouve": true
+        },
+        "s63_modale_abwesenheit_sauvee": true,
+        "s63_bouton_kontrolle_abschliessen_p4103": {
+          "trouve": true,
+          "boutonTrouve": true,
+          "desactive": false,
+          "texteBouton": "🔒 Kontrolle abschließen"
+        },
+        "s63_cloture_confirmation_modale": {
+          "presente": true,
+          "boutonTrouve": true
+        },
+        "s63_compteurs_apres_cloture": {
+          "offen": 4,
+          "durchgefuehrt": 0,
+          "nichtDurchgefuehrt": 0
+        },
+        "s63_cloture_corps_apres": "Durchführung ‹ KW 32 · 03.08-09.08.26 KW 33 · 10.08-16.08.26 KW 34 · 17.08-23.08.26 KW 35 · 24.08-30.08.26 KW 36 · 31.08-06.09.26 KW 37 · 07.09-13.09.26 KW 53 · 28.12-03.01.27 KW 07 · 15.02-21.02.27 › 41 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 ✓ DURCHFÜHRUNG DER SCHICHTEN Nur offeneAlle Nach der Schicht: hat der Mitarbeiter sie tatsächlich geleistet? Das ist NICHT die Bestätigung (Zusage vorher), sondern die Feststellung danach. Eine nicht durchgeführte Schicht wird nicht vergütet. 4 BEENDET 4 NOCH OFFEN 0 DURCHGEFÜHRT 0 NICHT DURCHGEFÜHRT ✓ Alle offenen als durchgeführt bestätigen (4) Nur die Ausnahmen danach einzeln erfassen. 📋 BEENDETE SCHICHTEN (4) 👤 P-R01-VOLLZEIT Mo 31",
+        "s63_cloches_administrator": {
+          "p4103": true,
+          "ionut": false,
+          "ayse": false
+        },
+        "s63_bestaetigungen_ionut_visible": true,
+        "s63_role_lohn": {
+          "ok": true,
+          "tuiles": [
+            "👑Administrator",
+            "Administrator",
+            "📊StatistikerRentabilität je Baustelle · Kosten-Zuordnung (Vorschläge) · Kostenmodell · Defizit-Analyse · Gewinn-Cockpit",
+            "Statistiker",
+            "📦Materialwirtschaftnur Material je Woche",
+            "Materialwirtschaft",
+            "✅LN-ManagementLeistungsnachweise prüfen & verwalten",
+            "LN-Management",
+            "🚐FuhrparkFahrzeugliste · Zuordnung Auto↔MA · TÜV & Wartung · Ereignisse · Fahrten je Fahrzeug · Kfz-Kosten · Wochenplan (Lesen)",
+            "Fuhrpark",
+            "⛽KraftstoffKraftstoff-Anfragen · Belege & Konten · Bericht · Wochenplan (nur Lesen, Spalte „mit Auto“)",
+            "Kraftstoff",
+            "💶LohnbuchhaltungLohnabrechnungen & Stundenlöhne",
+            "Lohnbuchhaltung",
+            "💼Geschäftsführungvoller Zugriff (wie Master)",
+            "Geschäftsführung",
+            "🎯TeamleiterKoordination · Aufgaben zuweisen & überwachen · Eskalationen · Sakra-Kanal · Verlauf global",
+            "Teamleiter",
+            "🧭EinsatzleitungCockpit · Planung · Bilanz · Unterkunft & Fahrgemeinschaft · WhatsApp · Mitteilungen · Anträge (nur Urlaub/Krank/Tausch)",
+            "Einsatzleitung",
+            "🏠UnterkunftUnterkünfte · Belegung & Kapazität · Verträge & Zahlungen · Leerstand · Wochenplan (Lesen) · Abwesenheiten",
+            "Unterkunft",
+            "🚗FahrgemeinschaftFahrgemeinschaften vorschlagen & bestätigen · Startpunkt Unterkunft · Fahrzeugliste (Lesen) · Wochenplan (Lesen)",
+            "Fahrgemeinschaft",
+            "📐ProjektmanagerProjekte je Kunde/Projekt-Nr · Budget & Soll einstellen · Soll/Ist je KW/Monat/Jahr · Nachträge erkennen, einreichen, exportieren",
+            "Projektmanager",
+            "🪪VerwaltungMitarbeiter-Dossiers (inkl. medizinisch) · Schulungen · Urlaub-Verwaltung · Kosten · PSA & Kleidung",
+            "Verwaltung"
+          ]
+        },
+        "s63_lohn_ionut_visible": false,
+        "s63_fg_corps": "Fahrgemeinschaft 12 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 🎯 Vorschläge 🚗 Fahrten 🧐 Nicht optimiert ⚠ Probleme 📊 Statistik TAG SA., 05.09.2026 📅 🎯 VORSCHLÄGE (0) BAUSTELLE — an diesem Tag niemand zu zweit — 🔄 Analyse aktualisieren Die Analyse gruppiert nach Startpunkt (aktive Unterkunft vor Wohnadresse), Abfahrtszeit und RICHTUNG (Umweg-Rechnung). Sie schlägt vor und erklärt warum — bestätigt oder abgelehnt wird von Hand, mit Grund. 🎯 Keine offenen Vorschläge — Analyse aktualisieren, oder alles ist schon entschieden.",
+        "s63_verlauf_ionut_visible": true,
+        "s63_verlauf_ligne": "Verlauf (wer hat was getan) 99+ 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 🧾 VERLAUF — WER HAT WAS GETAN ⬇ CSV Jede Entscheidung der App steht hier: wer, wann, was — vorher und nachher, mit Grund. Nur Lesen: ein Verlauf wird nie korrigiert. 500 EINTRÄGE (AKTUELL) 500 HEUTE 16 BEREICHE 1365 IM ARCHIV BEREICH alle Bereiche 📨 Anträge 📎 Dateien ✓ Durchführung 🚐 Fuhrpark 🎯 Koordination ✅ Leistungsnachweise 💶 Lohn 📦 Material ⭐ Bewertung • notifications • plan 🗓 Einsatzplanung • stammdaten ⚙ System 🏠 Unterkunft 🗂️ Verwaltung WER ZEITRAUM Tag Woche (KW) Monat Jahr alles SUCHE 🗄 Archiv einblenden (1365) 500 Einträge · angezeigt: 150 SAMSTAG · 05.09.2026 · 150 05.09.2026, 10:03 • notifications Mitteilung gesendet 👤 wilfried_r@yahoo.fr · Verwaltung — → Dokument läuft ab ✎ Diese Eintragung richtigstellen dok-ablauf:86117686-2153-471b-b25e-71c1d2588339:2026-10-05:30 05.09.2026, 10:03 🗂️ Verwaltung Dokument geändert 👤 wilfried_r@yahoo.fr · Verwaltung 2026-11-04 → 2026-10-05 ✎ Diese Eintragung richtigstellen mitarbeiterId: 076qn6w · typId: 33018c55-71ab-459c-a920-4ebc4a6547f3 · #86117686 05.09.2026, 10:02 • notifications Mitteilung gesendet 👤 wilfried_r@yahoo.fr · Administrator — → Belegung ohne Mitarbeiter-Konto ✎ Diese Eintragung richtigstellen uk-belegt-namenlos:einsatzleiter:a37eea5a-68cc-4c30-b592-5521cb786126 05.09.2026, 10:02 • notifications Mitteilung gesendet 👤 System — → Belegung ohne Mitarbeiter-Konto ✎ Diese Eintragung richtigstellen uk-belegt-namenlos:verwaltung:a37eea5a-68cc-4c30-b592-5521cb786126 05.09.2026, 10:02 • notifications Mitteilung gesendet 👤 wilfried_r@yahoo.fr · Fuhrpark — → Belegung ohne Mitarbeiter-Konto ✎ Diese Eintragung richtigstellen uk-belegt-namenlos:unterkunft:a37eea5a-68cc-4c30-b592-5521cb786126 05.09.2026, 10:02 🏠 Unterkunft Belegt 👤 wilfried_r@yahoo.fr · Fuhrpark ✎ Diese Eintragung richtigstellen wer: Ionuț Dumitru · von: 2026-09-07 · bis: 2026-09-18 · bettKonflikt: 0 · #9c48352f 05.09.2026, 10:02 • notifications Mitteilung gesendet 👤 wilfried_r@yahoo.fr · Fuhrpark — → Belegung ohne Mitarbeiter-Konto ✎ Diese Eintragung richtigstellen uk-belegt-namenlos:einsatzleiter:c83962ea-8a61-40b1-89de-eac20ae30c7d 05.09.2026, 10:02 • notifications Mitteilung gesendet 👤 wilfried_r@yahoo.fr · Fuhrpark — → Belegung ohne Mitarbeiter-Konto ✎ Diese Eintragung richtigstellen uk-belegt-namenlos:verwaltung:c83962ea-8a61-40b1-89de-eac20ae30c7d 05.09.2026, 10:02 • notifications Mitteilung gesendet 👤 wilfried_r@yahoo.fr · Fuhrpark — → Belegung ohne Mitarbeiter-Konto ✎ Diese Eintragung richtigstellen uk-belegt-namenlos:unterkunft:c83962ea-8a61-40b1-89de-eac20ae30c7d 05.09.2026, 10:02 🏠 Unterkunft Belegt 👤 System · Unterkunft ✎ Diese Eintragung richtigstellen wer: Emre Yılmaz · von: 2026-09-07 · bis: 2026-09-18 · bettKonflikt: 0 · #9c48352f 05.09.2026, 10:02 • notifications Mitteilung gesendet 👤 wilfried_r@yahoo.fr · Administrator — → Belegung ohne Mitarbeiter-Konto ✎ Diese Eintragung richtigstellen uk-belegt-namenlos:einsatzleiter:54bf53cb-e44b-4b69-9ddf-c41762438dd9 05.09.2026, 10:02 ✓ Durchführung Kontrolle: abgeschlossen 👤 wilfried_r@yahoo.fr · Einsatzleitung offen → abgeschlossen ✎ Diese Eintragung richtigstellen tag: 31.08-06.09.26 · bi: 6 · d: 1 · schichtDatum: 2026-09-01 · baustelle: P-4103 Frankfurt Ost Gleis 7 05.09.2026, 10:02 • notifications Mitteilung gesendet 👤 wilfried_r@yahoo.fr · Unterkunft — → Belegung ohne Mitarbeiter-Konto ✎ Diese Eintragung richtigstellen uk-belegt-namenlos:verwaltung:54bf53cb-e44b-4b69-9ddf-c41762438dd9 05.09.2026, 10:02 • notifications Mitteilung gesendet 👤 wilfried_r@yahoo.fr · Unterkunft — → Belegung ohne Mitarbeiter-Konto ✎ Diese Eintragung richtigstellen uk-belegt-namenlos:unterkunft:54bf53cb-e44b-4b69-9ddf-c41762438dd9 05.09.2026, 10:02 🏠 Unterkunft Belegt 👤 wilfried_r@yahoo.fr · Unterkunft ✎ Diese Eintragung richtigstellen wer: Tomasz Kowalski · von: 2026-09-07 · bis: 2026-09-18 · bettKonflikt: 0 · #9c48352f 05.09.2026, 10:02 ✓ Durchführung Präsenz: gesetzt 👤 wilfried_r@yahoo.fr · Einsatzleitung — → abwesend · unentschuldigt · Am rămas blocat, mașina nu a pornit (P-KETTE-S63, motif rejoue du recit) 💬 unentschuldigt · Am rămas blocat, mașina nu a pornit (P-KETTE-S63, motif rejoue du recit) ✎ Diese Eintragung richtigstellen tag: 31.08-06.09.26 · bi: 6 · d: 1 · schichtDatum: 2026-09-01 · baustelle: P-4103 Frankfurt Ost Gleis 7 · name: Ionuț Marinescu 05.09.2026, 10:00 • notifications Mitteilungen zurückgezogen 👤 wilfried_r@yahoo.fr · Lohnbuchhaltung 907 → 906 ✎ Diese Eintragung richtigstellen material-bestand:43f5b6f2-a8e5-4d79-b5d1-6a7f33ca805c 05.09.2026, 09:59 • notifications Mitteilung gesendet 👤 wilfried_r@yahoo.fr · Fuhrpark — → Belegung ohne Mitarbeiter-Konto ✎ Diese Eintragung richtigstellen uk-belegt-namenlos:einsatzleiter:767da3ad-09a7-4c13-9921-4f9dba46afbf 05.09.2026, 09:59 • notifications Mitteilung gesendet 👤 System — → Belegung ohne Mitarbeiter-Konto ✎ Diese Eintragung richtigstellen uk-belegt-namenlos:verwaltung:767da3ad-09a7-4c13-9921-4f9dba46afbf 05.09.2026, 09:59 • notifications Mitteilung gesendet 👤 wilfried_r@yahoo.fr · Administrator — → Belegung ohne Mitarbeiter-Konto ✎ Diese Eintragung richtigstellen uk-belegt-namenlos:unterkunft:767da3ad-09a7-4c13-9921-4f9dba46afbf 05.09.2026, 09:59 🏠 Unterkunft Belegt 👤 wilfried_r@yahoo.fr · Unterkunft ✎ Diese Eintragung richtigstellen wer: Emre Yılmaz · von: 2026-09-07 · bis: 2026-09-18 · bettKonflikt: 0 · #9c48352f 05.09.2026, 09:59 • notifications Mitteilung gesendet 👤 wilfried_r@yahoo.fr · Unterkunft — → Belegung ohne Mitarbeiter-Konto ✎ Diese Eintragung richtigstellen uk-belegt-namenlos:einsatzleiter:980ed40c-bfc9-40ab-802f-ad3bf4ec22b5 05.09.2026, 09:59 • notifications Mitteilung gesendet 👤 wilfried_r@yahoo.fr · Unterkunft — → Belegung ohne Mitarbeiter-Konto ✎ Diese Eintragung richtigstellen uk-belegt-namenlos:verwaltung:980ed40c-bfc9-40ab-802f-ad3bf4ec22b5 05.09.2026, 09:59 • notifications Mitteilung gesendet 👤 wilfried_r@yahoo.fr · Unterkunft — → Belegung ohne Mitarbeiter-Konto ✎ Diese Eintragung richtigstellen uk-belegt-namenlos:unterkunft:980ed40c-bfc9-40ab-802f-ad3bf4ec22b5 05.09.2026, 09:59 🏠 Unterkunft Belegt 👤 wilfried_r@yahoo.fr · Unterkunft ✎ Diese Eintragung richtigstellen wer: Tomasz Kowalski · von: 2026-09-07 · bis: 2026-09-18 · bettKonflikt: 0 · #9c48352f 05.09.2026, 09:58 • notifications Mitteilung gesendet 👤 wilfried_r@yahoo.fr · Administrator — → Vollbackup erstellt ✎ Diese Eintragung richtigstellen nx-1788595128580-h4drgi 05.09.2026, 09:58 ⚙ System Sicherung erstellt 👤 wilfried_r@yahoo.fr · Administrator — → 95 Schlüssel ✎ Diese Eintragung richtigstellen 05.09.2026, 09:57 • notifications Mitteilung gesendet 👤 wilfried_r@yahoo.fr · Administrator — → Neue Schicht zugewiesen ✎ Diese Eintragung richtigstellen nx-1788595037213-cwpawb 05.09.2026, 09:57 • plan Schicht zugewiesen 👤 wilfried_r@yahoo.fr · Administrator — → Tomasz Wójcik ✎ Diese Eintragung richtigstellen 31.08-06.09.26 05.09.2026, 09:57 🗂️ Verwaltung Personalakte getrennt 👤 wilfried_r@yahoo.fr · Verwaltung ✎ Diese Eintragung richtigstellen 05.09.2026, 09:56 🗂️ Verwaltung Dokument erfasst 👤 wilfried_r@yahoo.fr · Verwaltung — → 2026-11-04 ✎ Diese Eintragung richtigstellen mitarbeiterId: 076qn6w · typId: 33018c55-71ab-459c-a920-4ebc4a6547f3 · #86117686 05.09.2026, 09:56 🚐 Fuhrpark Zuordnung angelegt 👤 System · Fuhrpark — → P-MA-BRAUN (Kai Braun) ✎ Diese Eintragung richtigstellen kennzeichen: P-FZ-HAN-JS-412 · fahrzeugId: b748782d-d8e6-4857-bccf-0ab3d2969eb3 · mitarbeiterId: cc2g5t8 · mitarbeiterName: P-MA-BRAUN (Kai Braun) · sofort: true · #b748782d 05.09.2026, 09:56 • notifications Mitteilung gesendet 👤 System — → Fahrzeug zugeordnet ✎ Diese Eintragung richtigstellen fz-zuordnung:b748782d-d8e6-4857-bccf-0ab3d2969eb3:cc2g5t8 05.09.2026, 09:56 🗂️ Verwaltung Dokumentart angelegt 👤 wilfried_r@yahoo.fr · Verwaltung — → P-KETTE-S22-WARN60 ✎ Diese Eintragung richtigstellen name: P-KETTE-S22-WARN60 · kategorie: schein · pflicht: false · #33018c55 05.09.2026, 09:56 • notifications Mitteilung gesendet 👤 wilfried_r@yahoo.fr · Administrator — → Vollbackup erstellt ✎ Diese Eintragung richtigstellen nx-1788594965766-nxr8fz 05.09.2026, 09:56 ⚙ System Sicherung erstellt 👤 wilfried_r@yahoo.fr · Administrator — → 95 Schlüssel ✎ Diese Eintragung richtigstellen 05.09.2026, 09:55 ✓ Durchführung Präsenz: gesetzt 👤 wilfried_r@yahoo.fr · Einsatzleitung — → anwesend ✎ Diese Eintragung richtigstellen tag: 31.08-06.09.26 · bi: 6 · d: 1 · schichtDatum: 2026-09-01 · baustelle: P-4103 Frankfurt Ost Gleis 7 · name: Ayşe Demir 05.09.2026, 09:54 ✅ Leistungsnachweise Rechnung dem Zeitraum zugeordnet 👤 wilfried_r@yahoo.fr · Administrator ✎ Diese Eintragung richtigstellen zeitraum|RE-2026-0951 05.09.2026, 09:53 • notifications Mitteilung gesendet 👤 System — → Neue Aufgabe zugewiesen ✎ Diese Eintragung richtigstellen nx-1788594820541-mry7xk 05.09.2026, 09:53 🎯 Koordination Aufgabe angelegt 👤 wilfried_r@yahoo.fr · Geschäftsführung — → P-KETTE-S64-202609050753 — LN für P-4101 bis 22.09 beschaffen ✎ Diese Eintragung richtigstellen titel: P-KETTE-S64-202609050753 — LN für P-4101 bis 22.09 beschaffen · status: offen · quelle: zugewiesen · prioritaet: wichtig · besitzerRolle: lnb · zugewiesenVon: chefin · deadline: 2026-09-22T00:00:00.000Z · #94da0d7f 05.09.2026, 09:52 • plan Kasten angelegt 👤 wilfried_r@yahoo.fr · Einsatzleitung — → Kasten 24 ✎ Diese Eintragung richtigstellen 31.08-06.09.26 05.09.2026, 09:52 💶 Lohn Steuerklasse geändert 👤 wilfried_r@yahoo.fr · Einsatzleitung — → 1 ✎ Diese Eintragung richtigstellen mitarbeiter: Ionut Rusu 05.09.2026, 09:52 💶 Lohn Vertragsart geändert 👤 wilfried_r@yahoo.fr · Einsatzleitung — → teilzeit_80_oz ✎ Diese Eintragung richtigstellen mitarbeiter: Ionut Rusu 05.09.2026, 09:52 💶 Lohn Steuerklasse geändert 👤 wilfried_r@yahoo.fr · Lohnbuchhaltung — → 1 ✎ Diese Eintragung richtigstellen mitarbeiter: Elena Marin 05.09.2026, 09:52 💶 Lohn Vertragsart geändert 👤 wilfried_r@yahoo.fr · Lohnbuchhaltung — → werkstudent_80 ✎ Diese Eintragung richtigstellen mitarbeiter: Elena Marin 05.09.2026, 09:52 • stammdaten Mitarbeiter geändert 👤 wilfried_r@yahoo.fr · Verwaltung Neuer Mitarbeiter → Ionut Rusu ✎ Diese Eintragung richtigstellen feld: name · name: Ionut Rusu · #svk838l 05.09.2026, 09:52 • stammdaten Mitarbeiter geändert 👤 wilfried_r@yahoo.fr · Verwaltung Neuer Mitarbeiter → Elena Marin ✎ Diese Eintragung richtigstellen feld: name · name: Elena Marin · #19kxnqn 05.09.2026, 09:52 • stammdaten Mitarbeiter angelegt 👤 wilfried_r@yahoo.fr · Verwaltung — → Neuer Mitarbeiter ✎ Diese Eintragung richtigstellen id: vcwpm5t · #vcwpm5t 05.09.2026, 09:52 • stammdaten Mitarbeiter angelegt 👤 wilfried_r@yahoo.fr · Verwaltung — → Neuer Mitarbeiter ✎ Diese Eintragung richtigstellen id: mnt3nng · #mnt3nng 05.09.2026, 09:52 • notifications Mitteilungen gesendet 👤 wilfried_r@yahoo.fr · Administrator 891 → 895 ✎ Diese Eintragung richtigstellen fz-tuev:b748782d-d8e6-4857-bccf-0ab3d2969eb3:60:dispo:fuhrpark 05.09.2026, 09:52 • notifications Mitteilungen zurückgezogen 👤 wilfried_r@yahoo.fr · Administrator 895 → 891 ✎ Diese Eintragung richtigstellen fz-tuev:b748782d-d8e6-4857-bccf-0ab3d2969eb3:60:dispo:fuhrpark 05.09.2026, 09:52 • notifications Mitteilungen gesendet 👤 wilfried_r@yahoo.fr · Fuhrpark 891 → 895 ✎ Diese Eintragung richtigstellen fz-tuev:b748782d-d8e6-4857-bccf-0ab3d2969eb3:60:dispo:fuhrpark 05.09.2026, 09:52 🚐 Fuhrpark Fahrzeug angelegt 👤 wilfried_r@yahoo.fr · Fuhrpark — → P-FZ-HAN-JS-412 · verfuegbar ✎ Diese Eintragung richtigstellen kennzeichen: P-FZ-HAN-JS-412 · typ: auto · status: verfuegbar · tuevBis: 2026-09-30 · #b748782d 05.09.2026, 09:52 💶 Lohn Export: pdf 👤 wilfried_r@yahoo.fr · Lohnbuchhaltung ✎ Diese Eintragung richtigstellen modul: Lohn-Monat · monat: 2027-02 · datei: Josan_Lohn_2027-02_2026-09-05.pdf · mitarbeiter: 1 05.09.2026, 09:51 • plan Kasten angelegt 👤 wilfried_r@yahoo.fr · Einsatzleitung — → Kasten 23 ✎ Diese Eintragung richtigstellen 31.08-06.09.26 05.09.2026, 09:49 📨 Anträge Antrag telefonisch aufgenommen 👤 wilfried_r@yahoo.fr · Verwaltung — → eingereicht 💬 telefonisch gemeldet — erfasst von Verwaltung ✎ Diese Eintragung richtigstellen antragId: 7rpqabm · typ: urlaub · name: P-MA-DUMITRU (Ionuț Dumitru) · von: 2026-09-25 · bis: 2026-09-26 05.09.2026, 09:49 🗂️ Verwaltung Personalakte getrennt 👤 wilfried_r@yahoo.fr · Verwaltung ✎ Diese Eintragung richtigstellen 05.09.2026, 09:49 🗂️ Verwaltung Urlaub verbucht 👤 wilfried_r@yahoo.fr · Administrator 5 → 7 ✎ Diese Eintragung richtigstellen mitarbeiterId: 076qn6w · antragId: c2sftd7 · von: 2026-10-12 · bis: 2026-10-13 05.09.2026, 09:49 📨 Anträge Antrag telefonisch aufgenommen 👤 wilfried_r@yahoo.fr · Administrator — → genehmigt 💬 telefonisch gemeldet — erfasst von Administrator ✎ Diese Eintragung richtigstellen antragId: c2sftd7 · typ: urlaub · name: P-A2-MA1 (Adem Kılıç) · von: 2026-10-12 · bis: 2026-10-13 05.09.2026, 09:46 • notifications Mitteilung gesendet 👤 wilfried_r@yahoo.fr · Administrator — → Neue Schicht zugewiesen ✎ Diese Eintragung richtigstellen nx-1788594413356-8cvzc5 05.09.2026, 09:46 • plan Schicht zugewiesen 👤 wilfried_r@yahoo.fr · Administrator — → Ayşe Demir ✎ Diese Eintragung richtigstellen 31.08-06.09.26 05.09.2026, 09:46 • notifications Mitteilung gesendet 👤 wilfried_r@yahoo.fr · Administrator — → Neue Schicht zugewiesen ✎ Diese Eintragung richtigstellen nx-1788594409657-i2v215 05.09.2026, 09:46 • plan Schicht zugewiesen 👤 wilfried_r@yahoo.fr · Administrator — → Ionuț Marinescu ✎ Diese Eintragung richtigstellen 31.08-06.09.26 05.09.2026, 09:45 🗂️ Verwaltung Urlaub verbucht 👤 wilfried_r@yahoo.fr · Administrator 11 → 12 ✎ Diese Eintragung richtigstellen mitarbeiterId: t9hmh6l · antragId: nlvfk8u · von: 2026-09-25 · bis: 2026-09-26 05.09.2026, 09:45 📨 Anträge Antrag telefonisch aufgenommen 👤 wilfried_r@yahoo.fr · Administrator — → genehmigt 💬 telefonisch gemeldet — erfasst von Administrator ✎ Diese Eintragung richtigstellen antragId: nlvfk8u · typ: urlaub · name: Ionuț Barbu · von: 2026-09-25 · bis: 2026-09-26 05.09.2026, 09:43 • notifications Mitteilung gesendet 👤 wilfried_r@yahoo.fr · Geschäftsführung — → Neue Au",
+        "s63_bilan": {
+          "dossierIonut": {
+            "ok": true,
+            "maId": "t340igs",
+            "poses": [],
+            "dejaCouverts": [
+              "Bahnarzt-Untersuchung",
+              "Ausbildungs- & FIT-Zertifikate",
+              "Aufenthaltstitel",
+              "Arbeitserlaubnis",
+              "Prüfungsschein",
+              "Psychologische Untersuchung"
+            ]
+          },
+          "dossierAyse": {
+            "ok": true,
+            "maId": "vtalh3e",
+            "poses": [],
+            "dejaCouverts": [
+              "Bahnarzt-Untersuchung",
+              "Ausbildungs- & FIT-Zertifikate",
+              "Aufenthaltstitel",
+              "Arbeitserlaubnis",
+              "Prüfungsschein",
+              "Psychologische Untersuchung"
+            ]
+          },
+          "mise_en_equipe": {
+            "Ionuț Marinescu": {
+              "dejaDansEquipe": true,
+              "btnAddMa": null,
+              "rempli": null,
+              "optionCliquee": null,
+              "banniereRefus": null,
+              "saut": "deja dans l'equipe, ajout non rejoue"
+            },
+            "Ayşe Demir": {
+              "dejaDansEquipe": true,
+              "btnAddMa": null,
+              "rempli": null,
+              "optionCliquee": null,
+              "banniereRefus": null,
+              "saut": "deja dans l'equipe, ajout non rejoue"
+            }
+          },
+          "clotureReussie": false,
+          "motif": "Le sol qui manquait au 05.09 (six documents Pflicht par homme) a ete seme par la porte du depot ; le garde documentaire a laisse passer la mise en equipe, l'acte central (fermeture de la Kontrolle, Ionuț abwesend, Ayşe anwesend) a ete rejoue. L'equipage Fahrgemeinschaft FG-4103-0915 du recit n'a pas ete seme dans ce lot (hors budget) : sa cellule reste non jouee."
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "ROUGE",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-s100-voie5",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 6.6,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-05T08:39:42.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_formular",
+    "grund": "l'ecran ne montre pas le formulaire de connexion (etat « angemeldet ») : il n'y a rien a connecter",
+    "karte": "carte de couloir « s100-voie5 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-05T07:33:26.915Z (session copiee : non)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

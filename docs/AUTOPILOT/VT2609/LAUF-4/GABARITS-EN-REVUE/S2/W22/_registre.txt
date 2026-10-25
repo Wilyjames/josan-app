@@ -1,0 +1,60 @@
+{
+  "chatRepository.lesungZuruecknehmen": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "src/modules/chat/hooks.js:68 (alsUngelesen), bouton sans ancre dans MaChatSchichten.jsx (\"↩ gelesen\", classe linkbtn générique). Même obstacle que chatRepository.alsGelesen (lot W21) : eingabe (konvId, michId) ne donne aucun nom de Baustelle pour choisir LE fil à ouvrir avant de cliquer."
+  },
+  "chatRepository.abteilungPosteingang": {
+    "etat": "ecrit"
+  },
+  "lohnKlaerungRepository.fragen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "eingabe.id = « <id du cas ouvert par anlegen (K-2026-11-001)> » — valeur de remplacement (règle 4), pas un id réel. Écran lohnauto, carte du cas (KlaerungTab.jsx) a un bouton \"Frage\" par cas mais aucun champ de eingabe ne permet de viser LEQUEL sans deviner.",
+    "recette": "une fois la bonne carte trouvée : {\"fuelle\":\"<champ frage, sans ancre trouvée>\",\"wert\":\"$eingabe.frage\"},{\"klick\":\"<bouton envoyer>\"}."
+  },
+  "lohnKlaerungRepository.freigabeZuruecknehmen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "eingabe.id = « <id du cas au statut « für Lohn freigegeben »> » — valeur de remplacement. Même obstacle que fragen."
+  },
+  "lohnKlaerungRepository.anlegen": {
+    "etat": "ecrit",
+    "note": "REPRIS après renvoi de CET (monat ne se réglait pas) : ajouté waehle sur .klr-leiste .jw-knopf avec wert=$eingabe.monat avant d'ouvrir la carte .klr-neu, braucht += monat."
+  },
+  "lohnKlaerungRepository.geklaert": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "eingabe.id = « <id du cas au statut « Antwort erhalten »> » — valeur de remplacement."
+  },
+  "lohnKlaerungRepository.fallVerwerfen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "eingabe.id = « <id d'un cas ouvert au statut « Klärung erforderlich »> » — valeur de remplacement."
+  },
+  "lohnKlaerungRepository.verwerfenZuruecknehmen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "eingabe.id = « <id d'un cas écarté par fallVerwerfen> » — valeur de remplacement."
+  },
+  "lohnKlaerungRepository.antworten": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "eingabe.id = « <id du cas au statut « Frage gesendet »> » — valeur de remplacement."
+  },
+  "lohnKlaerungRepository.freigeben": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "eingabe.id = « <id du cas au statut « geklärt »> » — valeur de remplacement."
+  },
+  "fahrgemeinschaftRepository.aendern": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "eingabe.id = « {id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29 (m01)} » — même motif que les cas de lohnKlaerung (une description entre accolades, pas un id réel rendu à l'écran, règle 4)."
+  },
+  "fahrgemeinschaftRepository.fahrerAusgefallen": {
+    "etat": "non",
+    "cause": "iv",
+    "note": "src/modules/durchfuehrung/repository.js:99-103 (fahrerAusfall) : CASCADE d'une constatation « Schicht nicht durchgeführt » sur l'écran Durchführung (:380-413), jamais l'action primaire. eingabe.maId est un id interne (« m01 »), aucun nom de Mitarbeiter lisible dans eingabe (seulement maId/datum/grund/akteur) pour viser la bonne ligne du tableau Durchführung."
+  }
+}

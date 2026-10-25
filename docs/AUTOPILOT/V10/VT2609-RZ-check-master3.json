@@ -1,0 +1,26 @@
+{
+  "joue_le": "2026-09-11T03:01:27.719Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-master",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": null,
+  "sondes": [
+    {
+      "nom": "rz-frei-master",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session master connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif (groupe PROTOKOLL visible)"
+        }
+      ],
+      "mesures": {},
+      "console_erreurs": []
+    }
+  ]
+}

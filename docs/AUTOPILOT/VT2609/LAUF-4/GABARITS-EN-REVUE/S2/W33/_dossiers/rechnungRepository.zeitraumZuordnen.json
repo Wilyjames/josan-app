@@ -1,0 +1,258 @@
+{
+ "tor": "rechnungRepository.zeitraumZuordnen",
+ "herkunft": "src/diagnose/gate-sweep.json#rechnungRepository.zeitraumZuordnen (src/modules/ln/rechnungRepository.js:149)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "keys": 5,
+  "nr": 5,
+  "betrag": 5,
+  "von": 5,
+  "bis": 5,
+  "akteur": 5,
+  "baustellen": 5,
+  "anr": 5,
+  "basis": 3,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "lnb: ln",
+  "master: verlauf",
+  "gf: glocke",
+  "projektmanager: glocke",
+  "qm: ln",
+  "gf: ln"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|lnb|passage|rechnungRepository.zeitraumZuordnen#kontrolle",
+  "akteur": {
+   "profil": "lnb",
+   "konto": "p-rolle-lnb"
+  },
+  "eingabe": {
+   "keys": [
+    "23.11-29.11.26|0",
+    "30.11-06.12.26|0",
+    "07.12-13.12.26|0"
+   ],
+   "nr": "RE-VT2609-9001",
+   "betrag": 34400,
+   "von": "2026-11-26",
+   "bis": "2026-12-09",
+   "akteur": "Carla Ihde",
+   "baustellen": [
+    "VT2609-B01 Frankfurt"
+   ],
+   "anr": null,
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:rechnungzuordnung"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Carla Ihde : le lot de Zuordnungen d'une même Rechnung sur tous les Kasten d'un Leistungszeitraum (ou d'une A-Nummer) dans l'audit rechnungzuordnung ; le hook pose en plus rechnr et RE sur chaque semaine (rechnungRepository.zeitraumZuordnen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|lnb|passage|rechnungRepository.zeitraumZuordnen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "keys",
+    "nr",
+    "betrag",
+    "von",
+    "bis",
+    "akteur",
+    "baustellen",
+    "anr",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|qm|falscher-akteur|rechnungRepository.zeitraumZuordnen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "keys",
+    "nr",
+    "betrag",
+    "von",
+    "bis",
+    "akteur",
+    "baustellen",
+    "anr",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|veraltet|rechnungRepository.zeitraumZuordnen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "keys",
+    "nr",
+    "betrag",
+    "von",
+    "bis",
+    "akteur",
+    "baustellen",
+    "anr",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-03|lnb|monat-zu|rechnungRepository.zeitraumZuordnen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "keys",
+    "nr",
+    "betrag",
+    "von",
+    "bis",
+    "akteur",
+    "baustellen",
+    "anr"
+   ]
+  },
+  {
+   "id": "2026-12-04|lnb|recht-entzogen|rechnungRepository.zeitraumZuordnen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "keys",
+    "nr",
+    "betrag",
+    "von",
+    "bis",
+    "akteur",
+    "baustellen",
+    "anr",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-12-08|lnb|rechnung-doppelklick|RE-9003-N1#stoerung",
+   "rezept": {
+    "familie": "rechnung-doppelklick",
+    "schirm": "postfach",
+    "schritte": [
+     {
+      "klick": "lnb-rechnung-manuel-zeitraum-anr"
+     }
+    ],
+    "quelle": "fiche BE|lnb|lnb-rechnung-manuel-zeitraum-anr de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste",
+    "ankerVorschlag": [
+     "lnb-rechnung-manuel-zeitraum-anr"
+    ]
+   },
+   "eingabe": {
+    "nr": "RE-VT2609-9003-N1",
+    "betrag": "2 600,00 €",
+    "von": "2026-12-01",
+    "bis": "2026-12-09",
+    "baustellen": [
+     "VT2609-B03 Karlsruhe"
+    ],
+    "clics": 2,
+    "abstand": "250 ms"
+   }
+  },
+  {
+   "id": "2026-12-08|lnb|rechnung-november-reklick|RE-9003#stoerung",
+   "rezept": {
+    "familie": "rechnung-november-reklick",
+    "schirm": "ln",
+    "schritte": [
+     {
+      "klick": "lnb-rechnung-manuel-zeitraum-anr"
+     }
+    ],
+    "quelle": "fiche BE|lnb|lnb-rechnung-manuel-zeitraum-anr de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste",
+    "ankerVorschlag": [
+     "lnb-rechnung-manuel-zeitraum-anr"
+    ]
+   },
+   "eingabe": {
+    "nr": "RE-VT2609-9003",
+    "betrag": "28 000,00 €",
+    "von": "2026-11-26",
+    "bis": "2026-12-09",
+    "baustellen": [
+     "VT2609-B03 Karlsruhe"
+    ]
+   }
+  },
+  {
+   "id": "2026-12-14|lnb|zeitraum-refus|RE-9003#stoerung",
+   "rezept": {
+    "familie": "schlussrechnung-refus",
+    "anker": [
+     "lnb-rechnung-abgleich"
+    ]
+   },
+   "eingabe": {
+    "nr": "RE-VT2609-9003",
+    "betrag": "28 000,00 €",
+    "baustellen": [
+     "VT2609-B03 Karlsruhe"
+    ],
+    "von": "2026-11-26",
+    "bis": "2026-12-09"
+   }
+  },
+  {
+   "id": "2026-12-14|lnb|zeitraum-refus-wiederholt|RE-9003#stoerung",
+   "rezept": {
+    "familie": "schlussrechnung-refus-wiederholt",
+    "anker": [
+     "lnb-rechnung-abgleich"
+    ]
+   },
+   "eingabe": {
+    "nr": "RE-VT2609-9003",
+    "betrag": "28 000,00 €",
+    "baustellen": [
+     "VT2609-B03 Karlsruhe"
+    ],
+    "von": "2026-11-26",
+    "bis": "2026-12-09",
+    "clics": 2
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "lnb",
+   "funktion": "Rechnung › Zuordnen manuell / par Leistungszeitraum / par A-Nummer / aufheben",
+   "input": "Écran → « € Rechnung zuordnen … » ouvre le sélecteur (RechnungAbgleich.jsx:372, 394, 439), avec 3 modes (manuel / Zeitraum / A-Nummer). Zeitraum (§88…",
+   "anker": "lnb-rechnung-manuel-zeitraum-anr",
+   "szenario": "BE|lnb|lnb-rechnung-manuel-zeitraum-anr"
+  },
+  {
+   "profil": "projektmanager",
+   "funktion": "Baustellen-Postfach › Consulter (sans écrire)",
+   "input": "Écran Baustellen-Postfach → sélection du Kasten → volets LN ( postfachLn , dateien/logic.js:187-222), Kraftstoff ( postfachKraftstoff , lignes 224-26…",
+   "anker": "pm-postfach-lecture",
+   "szenario": "BE|projektmanager|pm-postfach-lecture"
+  }
+ ]
+}

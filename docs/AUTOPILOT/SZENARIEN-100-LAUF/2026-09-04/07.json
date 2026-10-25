@@ -1,0 +1,42 @@
+{
+  "nr": "S07",
+  "titre": "Stundenzettel und AZK: was der Monat mitnimmt",
+  "verdikt": "SANS_MESURE",
+  "motif": "S07 depend du meme sol que S06 (troupe P-KETTE-*, semaines de septembre entierement travaillees pour 7 hommes) et clot explicitement le lot S01-S07 en le rendant. Aucune Ist-Zeit de septembre n'existe : Lohn-Monat 2026-09 affiche « Summe 0 · 0:00 · 0,00 EUR · Keine Einsätze in diesem Monat ». Les soldes AZK attendus (Marek +33,17 h, Ali -6,00 h, Piotr 54,00 h/0,00 EUR, Sabine double appartenance) sont donc invérifiables a l'ecran. Ecrans verifies positivement, aucun manquant.",
+  "sonde": "scripts/v10/schirm/proben/s06-recon3-sol-frais.schirm.mjs, s06-recon7-mots-cles.schirm.mjs (lecture seule, aucune ecriture)",
+  "akte": [
+    {
+      "akt": "Administrator navigue VERWALTUNG > Lohn-Monat, mois September 2026",
+      "bildschirm": "Lohn-Monat",
+      "bildschirm_erreicht": true,
+      "knopf": "Alle Mitarbeiter / Mitarbeiter-Verlauf / Zuschläge & Feiertage / CSV exportieren / DATEV-Export / Drucken — tous presents",
+      "gelesen": "\"Summe 0 0:00 0,00 € – 0,00 € Keine Einsätze in diesem Monat.\" ; \"Alle Tage des Monats sind LO-freigegeben.\"",
+      "verdikt": "ecran atteint, ecran fonctionnel, aucune donnee de septembre"
+    },
+    {
+      "akt": "Administrator navigue VERWALTUNG > Lohnabrechnungen",
+      "bildschirm": "Lohnabrechnungen",
+      "bildschirm_erreicht": true,
+      "knopf": "n/a (lecture)",
+      "gelesen": "navigation reussie (aktiv=Lohnabrechnungen)",
+      "verdikt": "ecran atteint"
+    },
+    {
+      "akt": "Administrator navigue Datencenter/Stammdaten a la recherche de Marek Nowak / Ali Demir / Piotr Kowal / Sabine Klar",
+      "bildschirm": "Stammdaten",
+      "bildschirm_erreicht": true,
+      "knopf": "n/a (lecture)",
+      "gelesen": "aucun des 7 noms de la troupe present",
+      "verdikt": "sol absent"
+    }
+  ],
+  "rot": [
+    {
+      "was": "Ist-Zeiten de septembre 2026 pour les 7 hommes de la troupe (base des soldes AZK)",
+      "wo": "Lohn-Monat 2026-09",
+      "erwartet": "Marek 108,67 h (Soll 80), Ali 162,00 h (Soll 168), Piotr 54,00 h/0,00 EUR, Sabine Buero 158,50 h + Baustelle 7,50 h",
+      "gelesen": "0 Einsätze — « Keine Einsätze in diesem Monat »",
+      "ecran_manquant": false
+    }
+  ]
+}

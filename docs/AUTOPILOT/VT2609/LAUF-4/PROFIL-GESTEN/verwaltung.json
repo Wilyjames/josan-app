@@ -1,0 +1,863 @@
+{
+ "profil": "verwaltung",
+ "drole": "verwaltung",
+ "erzeugt": "2026-10-11T23:32:47.490Z",
+ "remarque": "Propositions hors drehbuch/ : reprise directe par les lots de jours. Renommer id/tag/quelle au moment de l'incorporation dans un fichier de jour, pour éviter tout doublon avec drehbuch/.",
+ "propositions": [
+  {
+   "id": "2026-12-10|k10-verwaltung-type-verwaltung-tag-couverture-antrage-1-fonction#deckung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T08:18",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/aufgaben/verwaltung:tag:couverture-antrage-1-fonction-s-de-l-app-jou",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "rezept": {
+    "familie": "verwaltung-verwaltung-tag-couverture-antrage-1-fonction",
+    "anker": [
+     "Seitenabdeckung:verwaltung-abwesenheit-telefonisch"
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "antr",
+     "anker": "antr"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-11-26/verwaltung/1",
+    "ansicht:antr",
+    "funktion:verwaltung-tag-couverture-antrage-1-fonction"
+   ],
+   "kontrollen": [],
+   "text": "Verwaltung, tâche type (tag) : Couverture · Anträge : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — « ☎ Abwesenheit erfassen » — un appel téléphonique reçu [verwaltung-abwesenheit-telefonisch]"
+  },
+  {
+   "id": "2026-12-11|k10-verwaltung-type-verwaltung-tag-couverture-dokumenttypen-regi#deckung",
+   "tag": "2026-12-11",
+   "uhr": "2026-12-11T08:24",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/aufgaben/verwaltung:tag:couverture-dokumenttypen-register-3-fonction",
+   "tor": "verwaltung.dokumentRegelSetzen",
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "rezept": {
+    "schirm": "dokumente",
+    "schritte": [
+     {
+      "klick": "verwaltung-dokumenttyp-pflicht"
+     }
+    ],
+    "anker": [
+     "verwaltung-dokumenttyp-pflicht"
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "dokumente",
+     "anker": "verwaltung-dokumenttyp-pflicht"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-11-26/verwaltung/2",
+    "ansicht:lage",
+    "funktion:verwaltung-tag-couverture-dokumenttypen-regi",
+    "tor:verwaltung.dokumentRegelSetzen"
+   ],
+   "kontrollen": [],
+   "text": "Verwaltung, tâche type (tag) : Couverture · Dokumenttypen-Register : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — « ⚠ Pflicht » — armer/désarmer le blocage [verwaltung-dokumenttyp-pflicht] ; « Warnung (Tage vo",
+   "herkunftNote": "tor nommé selon TORE-AUSSER-REGISTER.json#namen_signiert (coordination 12.10, K5) : acte persiste (App.setStammdaten) sans porte de domaine encore créée."
+  },
+  {
+   "id": "2026-12-12|k10-verwaltung-type-verwaltung-tag-couverture-psa-kleidung-4-fon#deckung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T08:30",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/aufgaben/verwaltung:tag:couverture-psa-kleidung-4-fonction-s-de-l-ap",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "rezept": {
+    "familie": "verwaltung-verwaltung-tag-couverture-psa-kleidung-4-fon",
+    "anker": [
+     "Seitenabdeckung:verwaltung-psa-artikel"
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-11-26/verwaltung/3",
+    "ansicht:lage",
+    "funktion:verwaltung-tag-couverture-psa-kleidung-4-fon"
+   ],
+   "kontrollen": [],
+   "text": "Verwaltung, tâche type (tag) : Couverture · PSA & Kleidung : 4 fonction(s) de l'app jouées PAR LEUR ANCRE — « ＋ PSA-Artikel » et sa corbeille [verwaltung-psa-artikel] ; « ＋ » — commander [verwaltung-psa-bestellu"
+  },
+  {
+   "id": "2026-12-13|k10-verwaltung-type-verwaltung-tag-couverture-unterlagenkasten-4#deckung",
+   "tag": "2026-12-13",
+   "uhr": "2026-12-13T08:36",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/aufgaben/verwaltung:tag:couverture-unterlagenkasten-4-fonction-s-de-",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "rezept": {
+    "familie": "verwaltung-verwaltung-tag-couverture-unterlagenkasten-4",
+    "anker": [
+     "Seitenabdeckung:verwaltung-funktionen"
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-11-26/verwaltung/4",
+    "ansicht:lage",
+    "funktion:verwaltung-tag-couverture-unterlagenkasten-4"
+   ],
+   "kontrollen": [],
+   "text": "Verwaltung, tâche type (tag) : Couverture · Unterlagenkasten : 4 fonction(s) de l'app jouées PAR LEUR ANCRE — « Funktionen bearbeiten » [verwaltung-funktionen] ; « ＋ Dokument hinzufügen » — déposer une pièce [ve"
+  },
+  {
+   "id": "2026-12-14|k10-verwaltung-type-verwaltung-tag-couverture-archivierte-dokume#deckung",
+   "tag": "2026-12-14",
+   "uhr": "2026-12-14T08:42",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/aufgaben/verwaltung:tag:couverture-archivierte-dokumente-1-fonction-",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "rezept": {
+    "familie": "verwaltung-verwaltung-tag-couverture-archivierte-dokume",
+    "anker": [
+     "Seitenabdeckung:verwaltung-dokument-endgueltig"
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-11-27/verwaltung/3",
+    "ansicht:lage",
+    "funktion:verwaltung-tag-couverture-archivierte-dokume"
+   ],
+   "kontrollen": [],
+   "text": "Verwaltung, tâche type (tag) : Couverture · Archivierte Dokumente : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — « 🗑 Endgültig löschen » — la purge Art. 17 DSGVO [verwaltung-dokument-endgueltig]"
+  },
+  {
+   "id": "2026-12-15|k10-verwaltung-type-verwaltung-tag-couverture-kosten-3-fonction-#deckung",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T08:48",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/aufgaben/verwaltung:tag:couverture-kosten-3-fonction-s-de-l-app-joue",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "rezept": {
+    "familie": "verwaltung-verwaltung-tag-couverture-kosten-3-fonction-",
+    "anker": [
+     "Seitenabdeckung:verwaltung-kosten-erfassen"
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "kosten",
+     "anker": "kosten"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-11-27/verwaltung/4",
+    "ansicht:kosten",
+    "funktion:verwaltung-tag-couverture-kosten-3-fonction-"
+   ],
+   "kontrollen": [],
+   "text": "Verwaltung, tâche type (tag) : Couverture · Kosten : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — « ＋ Kostenposition » [verwaltung-kosten-erfassen] ; « ＋ » — Verpflegung je Baustelle [verwaltung-verpflegung-ba"
+  },
+  {
+   "id": "2026-12-16|k10-verwaltung-type-verwaltung-tag-couverture-schulungen-3-fonct#deckung",
+   "tag": "2026-12-16",
+   "uhr": "2026-12-16T08:54",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/aufgaben/verwaltung:tag:couverture-schulungen-3-fonction-s-de-l-app-",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "rezept": {
+    "familie": "verwaltung-verwaltung-tag-couverture-schulungen-3-fonct",
+    "anker": [
+     "Seitenabdeckung:verwaltung-schulung-anlegen"
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-11-27/verwaltung/5",
+    "ansicht:lage",
+    "funktion:verwaltung-tag-couverture-schulungen-3-fonct"
+   ],
+   "kontrollen": [],
+   "text": "Verwaltung, tâche type (tag) : Couverture · Schulungen : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — « ＋ Schulung » [verwaltung-schulung-anlegen] ; « ⏳ offen — bezahlt? » — marquer réglé [verwaltung-schulung-"
+  },
+  {
+   "id": "2026-11-26|k10-verwaltung-type-verwaltung-tag-couverture-urlaub-verwaltung-#deckung",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T09:00",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/aufgaben/verwaltung:tag:couverture-urlaub-verwaltung-3-fonction-s-de",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "rezept": {
+    "familie": "verwaltung-verwaltung-tag-couverture-urlaub-verwaltung-",
+    "anker": [
+     "Seitenabdeckung:verwaltung-urlaub-vorlage"
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-11-27/verwaltung/6",
+    "ansicht:lage",
+    "funktion:verwaltung-tag-couverture-urlaub-verwaltung-"
+   ],
+   "kontrollen": [],
+   "text": "Verwaltung, tâche type (tag) : Couverture · Urlaub-Verwaltung : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — « 📤 Vorlage hochladen » — le formulaire officiel [verwaltung-urlaub-vorlage] ; « ✎ bearbeiten » — c"
+  },
+  {
+   "id": "2026-11-27|k10-verwaltung-type-verwaltung-tag-couverture-bestatigungen-1-fo#deckung",
+   "tag": "2026-11-27",
+   "uhr": "2026-11-27T09:06",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/aufgaben/verwaltung:tag:couverture-bestatigungen-1-fonction-s-de-l-a",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "rezept": {
+    "familie": "verwaltung-verwaltung-tag-couverture-bestatigungen-1-fo",
+    "anker": [
+     "Seitenabdeckung:verwaltung-bestaetigungen"
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-11-28/verwaltung/0",
+    "ansicht:lage",
+    "funktion:verwaltung-tag-couverture-bestatigungen-1-fo"
+   ],
+   "kontrollen": [],
+   "text": "Verwaltung, tâche type (tag) : Couverture · Bestätigungen : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — « WER HAT FÜR WEN BESTÄTIGT » — Personalakte, lecture seule [verwaltung-bestaetigungen]"
+  },
+  {
+   "id": "2026-11-28|k10-verwaltung-type-verwaltung-tag-couverture-kunden-7-fonction-#deckung",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T09:12",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/aufgaben/verwaltung:tag:couverture-kunden-7-fonction-s-de-l-app-joue",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "rezept": {
+    "familie": "verwaltung-verwaltung-tag-couverture-kunden-7-fonction-",
+    "anker": [
+     "src/modules/verwaltung/components/KundenStammdaten.jsx Seitenabdeckung:kunden-r1"
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-11-28/verwaltung/1",
+    "ansicht:lage",
+    "funktion:verwaltung-tag-couverture-kunden-7-fonction-"
+   ],
+   "kontrollen": [],
+   "text": "Verwaltung, tâche type (tag) : Couverture · kunden : 7 fonction(s) de l'app jouées PAR LEUR ANCRE — Ouvrir les Stammdaten, onglet Kunden [kunden-r1] ; Cliquer un kunden.waehlen [kunden-r2] ; Sans droit d'écritur"
+  },
+  {
+   "id": "2026-11-29|k10-verwaltung-type-verwaltung-tag-couverture-stammdaten-4-fonct#deckung",
+   "tag": "2026-11-29",
+   "uhr": "2026-11-29T09:18",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/aufgaben/verwaltung:tag:couverture-stammdaten-4-fonction-s-de-l-app-",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "rezept": {
+    "familie": "verwaltung-verwaltung-tag-couverture-stammdaten-4-fonct",
+    "anker": [
+     "Seitenabdeckung:verwaltung-stamm-nouveau-mitarbeiter"
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-11-28/verwaltung/2",
+    "ansicht:lage",
+    "funktion:verwaltung-tag-couverture-stammdaten-4-fonct"
+   ],
+   "kontrollen": [],
+   "text": "Verwaltung, tâche type (tag) : Couverture · Stammdaten : 4 fonction(s) de l'app jouées PAR LEUR ANCRE — « + Mitarbeiter » — entrée d'un nouvel homme [verwaltung-stamm-nouveau-mitarbeiter] ; « × » — un départ (Au"
+  },
+  {
+   "id": "2026-11-30|k10-verwaltung-type-verwaltung-tag-les-fonctions-d-une-personne-#deckung",
+   "tag": "2026-11-30",
+   "uhr": "2026-11-30T09:24",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/aufgaben/verwaltung:tag:les-fonctions-d-une-personne-plusieurs-a-la-",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "rezept": {
+    "familie": "verwaltung-verwaltung-tag-les-fonctions-d-une-personne-",
+    "anker": [
+     "Seitenabdeckung:verwaltung-funktionen"
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-11-29/verwaltung/0",
+    "ansicht:lage",
+    "funktion:verwaltung-tag-les-fonctions-d-une-personne-"
+   ],
+   "kontrollen": [],
+   "text": "Verwaltung, tâche type (tag) : LES FONCTIONS D'UNE PERSONNE, PLUSIEURS À LA FOIS · à l'Unterlagenkasten, « Funktionen bearbeiten » porte PLUSIEURS fonctions sur le même homme (519), elles s'assignent EN UN SEUL "
+  },
+  {
+   "id": "2026-12-01|k10-verwaltung-type-verwaltung-tag-couverture-datencenter-2-fonc#deckung",
+   "tag": "2026-12-01",
+   "uhr": "2026-12-01T09:30",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/aufgaben/verwaltung:tag:couverture-datencenter-2-fonction-s-de-l-app",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "rezept": {
+    "familie": "verwaltung-verwaltung-tag-couverture-datencenter-2-fonc",
+    "anker": [
+     "Seitenabdeckung:verwaltung-datencenter-pruefen"
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-11-29/verwaltung/1",
+    "ansicht:lage",
+    "funktion:verwaltung-tag-couverture-datencenter-2-fonc"
+   ],
+   "kontrollen": [],
+   "text": "Verwaltung, tâche type (tag) : Couverture · Datencenter : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — « Dokument prüfen » — Bearbeitungsstand & Notiz [verwaltung-datencenter-pruefen] ; « 📨 Dokument anfordern"
+  },
+  {
+   "id": "2026-12-02|k10-verwaltung-type-verwaltung-tag-couverture-medizinische-unter#deckung",
+   "tag": "2026-12-02",
+   "uhr": "2026-12-02T09:36",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/aufgaben/verwaltung:tag:couverture-medizinische-unterlagen-3-fonctio",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "rezept": {
+    "familie": "verwaltung-verwaltung-tag-couverture-medizinische-unter",
+    "anker": [
+     "Seitenabdeckung:verwaltung-medizinisch-hochladen"
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-11-29/verwaltung/2",
+    "ansicht:lage",
+    "funktion:verwaltung-tag-couverture-medizinische-unter"
+   ],
+   "kontrollen": [],
+   "text": "Verwaltung, tâche type (tag) : Couverture · Medizinische Unterlagen : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — « ＋ Hochladen » [verwaltung-medizinisch-hochladen] ; « 🔓 Öffnen (protokolliert) » [verwaltung"
+  },
+  {
+   "id": "2026-12-03|k10-verwaltung-type-verwaltung-tag-couverture-stammdaten-kombina#deckung",
+   "tag": "2026-12-03",
+   "uhr": "2026-12-03T09:42",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/aufgaben/verwaltung:tag:couverture-stammdaten-kombinationen-1-foncti",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "rezept": {
+    "familie": "verwaltung-verwaltung-tag-couverture-stammdaten-kombina",
+    "anker": [
+     "src/legacy/App.jsx Seitenabdeckung:ko-r1"
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-11-29/verwaltung/3",
+    "ansicht:lage",
+    "funktion:verwaltung-tag-couverture-stammdaten-kombina"
+   ],
+   "kontrollen": [],
+   "text": "Verwaltung, tâche type (tag) : Couverture · stammdaten-kombinationen : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Le code s'aligne à droite, et une collision se lit dans sa pastille [ko-r1]"
+  },
+  {
+   "id": "2026-12-04|k10-verwaltung-type-verwaltung-tag-couverture-dokumente-scheine-#deckung",
+   "tag": "2026-12-04",
+   "uhr": "2026-12-04T09:48",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/aufgaben/verwaltung:tag:couverture-dokumente-scheine-2-fonction-s-de",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "rezept": {
+    "familie": "verwaltung-verwaltung-tag-couverture-dokumente-scheine-",
+    "anker": [
+     "Seitenabdeckung:verwaltung-dokumenttyp-anlegen"
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "plan",
+     "anker": "plan"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-11-30/verwaltung/0",
+    "ansicht:plan",
+    "funktion:verwaltung-tag-couverture-dokumente-scheine-"
+   ],
+   "kontrollen": [],
+   "text": "Verwaltung, tâche type (tag) : Couverture · Dokumente & Scheine : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — « + Typ » — créer un Dokumenttyp [verwaltung-dokumenttyp-anlegen] ; les deux radars — « Wer ist ni"
+  },
+  {
+   "id": "2026-12-05|k10-verwaltung-type-verwaltung-tag-couverture-pflichten-deckung-#deckung",
+   "tag": "2026-12-05",
+   "uhr": "2026-12-05T09:54",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/aufgaben/verwaltung:tag:couverture-pflichten-deckung-3-fonction-s-de",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "rezept": {
+    "familie": "verwaltung-verwaltung-tag-couverture-pflichten-deckung-",
+    "anker": [
+     "src/modules/pflichten/components/PflichtenDeckung.jsx Seitenabdeckung:pfl-r1"
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-11-30/verwaltung/1",
+    "ansicht:lage",
+    "funktion:verwaltung-tag-couverture-pflichten-deckung-"
+   ],
+   "kontrollen": [],
+   "text": "Verwaltung, tâche type (tag) : Couverture · pflichten-deckung : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — Une pièce qui expire avant la vacation se lit « échue » pour cette vacation [pfl-r1] ; Le geste ouvr"
+  },
+  {
+   "id": "2026-12-06|k10-verwaltung-type-verwaltung-tag-couverture-unterkunft-1-fonct#deckung",
+   "tag": "2026-12-06",
+   "uhr": "2026-12-06T10:00",
+   "akteur": {
+    "profil": "verwaltung",
+    "konto": "p-rolle-verwaltung"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#verwaltung/aufgaben/verwaltung:tag:couverture-unterkunft-1-fonction-s-de-l-app-",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "rezept": {
+    "familie": "verwaltung-verwaltung-tag-couverture-unterkunft-1-fonct",
+    "anker": [
+     "Seitenabdeckung:verwaltung-unterkunft-vertrag"
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "verwaltung",
+     "schirm": "unterkunft",
+     "anker": "unterkunft"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-11-30/verwaltung/2",
+    "ansicht:unterkunft",
+    "funktion:verwaltung-tag-couverture-unterkunft-1-fonct"
+   ],
+   "kontrollen": [],
+   "text": "Verwaltung, tâche type (tag) : Couverture · Unterkunft : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — contrats & paiements — co-écriture [verwaltung-unterkunft-vertrag]"
+  }
+ ],
+ "essaisDeRefusDejaPosesDansDrehbuch": [
+  {
+   "id": "2026-11-26|k10-verwaltung-refus-tankbeleg-zuordnung#deckung",
+   "tor": "lnManagementRepository.tankbelegZuordnen",
+   "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Tankbeleg zuordnen“ nicht schreiben",
+   "fichier": "2026-11-26.deckung.json"
+  },
+  {
+   "id": "2026-11-27|k10-verwaltung-refus-abschluss#deckung",
+   "tor": "abschlussRepository.oeffnen",
+   "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Monatsabschluss“ nicht schreiben",
+   "fichier": "2026-11-27.deckung.json"
+  },
+  {
+   "id": "2026-11-27|k10-verwaltung-refus-buero#deckung",
+   "tor": "bueroRepository.bearbeiten",
+   "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Büro-Stunden“ nicht schreiben",
+   "fichier": "2026-11-27.deckung.json"
+  },
+  {
+   "id": "2026-11-28|k10-verwaltung-refus-bestaetigung#deckung",
+   "tor": "bestaetigungRepository.antwort",
+   "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
+   "fichier": "2026-11-28.deckung.json"
+  },
+  {
+   "id": "2026-11-28|k10-verwaltung-refus-lohn#deckung",
+   "tor": "lohnKlaerungRepository.anlegen",
+   "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
+   "fichier": "2026-11-28.deckung.json"
+  },
+  {
+   "id": "2026-11-29|k10-verwaltung-refus-audit-mappe#deckung",
+   "tor": "auditMappeRepository.anlegen",
+   "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben",
+   "fichier": "2026-11-29.deckung.json"
+  },
+  {
+   "id": "2026-11-29|k10-verwaltung-refus-material#deckung",
+   "tor": "materialRepository.ausgabeStornieren",
+   "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Material“ nicht schreiben",
+   "fichier": "2026-11-29.deckung.json"
+  },
+  {
+   "id": "2026-11-30|k10-verwaltung-refus-plan#deckung",
+   "tor": "planungRepository.planKonfliktWahlSetzen",
+   "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Einsatztabelle“ nicht schreiben",
+   "fichier": "2026-11-30.deckung.json"
+  },
+  {
+   "id": "2026-11-30|k10-verwaltung-refus-notation#deckung",
+   "tor": "notationRepository.bewertungHinzufuegen",
+   "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Bewertungen & Schuldfrage“ nicht schreiben",
+   "fichier": "2026-11-30.deckung.json"
+  },
+  {
+   "id": "2026-12-01|k10-verwaltung-refus-lohn-export#deckung",
+   "tor": "lohnExportRepository.hinterlegen",
+   "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Lohn-Export“ nicht schreiben",
+   "fichier": "2026-12-01.deckung.json"
+  },
+  {
+   "id": "2026-12-01|k10-verwaltung-refus-projekte#deckung",
+   "tor": "aktenRepository.setzen",
+   "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Projekte & Kataloge“ nicht schreiben (porte aktenRepository.setzen, darfSchreiben)",
+   "fichier": "2026-12-01.deckung.json"
+  },
+  {
+   "id": "2026-12-02|k10-verwaltung-refus-durchfuehrung#deckung",
+   "tor": "durchfuehrungRepository.alleDurchgefuehrt",
+   "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Durchführung“ nicht schreiben",
+   "fichier": "2026-12-02.deckung.json"
+  },
+  {
+   "id": "2026-12-02|k10-verwaltung-refus-qm-freigabe#deckung",
+   "tor": "qmFreigabeRepository.freigabeErteilen",
+   "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „QM-Freigabe der Vorlagen“ nicht schreiben",
+   "fichier": "2026-12-02.deckung.json"
+  },
+  {
+   "id": "2026-12-03|k10-verwaltung-refus-fahrgemeinschaft#deckung",
+   "tor": "fahrgemeinschaftenRepository.ablehnen",
+   "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
+   "fichier": "2026-12-03.deckung.json"
+  },
+  {
+   "id": "2026-12-03|k10-verwaltung-refus-kosten#deckung",
+   "tor": "befundRepository.aufgabeTrennen",
+   "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Kosten-Zuordnung“ nicht schreiben",
+   "fichier": "2026-12-03.deckung.json"
+  },
+  {
+   "id": "2026-12-04|k10-verwaltung-refus-fuhrpark#deckung",
+   "tor": "fuhrparkRepository.einstellungenSpeichern",
+   "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Fuhrpark“ nicht schreiben",
+   "fichier": "2026-12-04.deckung.json"
+  },
+  {
+   "id": "2026-12-04|k10-verwaltung-refus-entscheidung-vorschlag#deckung",
+   "tor": "entscheidungRepository.korrigieren",
+   "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Entscheidungen vorschlagen & berichtigen“ nicht schreiben",
+   "fichier": "2026-12-04.deckung.json"
+  },
+  {
+   "id": "2026-12-05|k10-verwaltung-refus-berichte-lesen#deckung",
+   "tor": "koordinationRepository.berichtAlsGelesen",
+   "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Berichte lesen“ nicht schreiben",
+   "fichier": "2026-12-05.deckung.json"
+  },
+  {
+   "id": "2026-12-05|k10-verwaltung-refus-entscheidung#deckung",
+   "tor": "entscheidungRepository.statusSetzen",
+   "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Entscheidungen umsetzen“ nicht schreiben",
+   "fichier": "2026-12-05.deckung.json"
+  },
+  {
+   "id": "2026-12-06|k10-verwaltung-refus-ziele#deckung",
+   "tor": "koordinationRepository.zielLoeschen",
+   "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben",
+   "fichier": "2026-12-06.deckung.json"
+  },
+  {
+   "id": "2026-12-06|k10-verwaltung-refus-verlauf#deckung",
+   "tor": "verlaufRepository.richtigstellen",
+   "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Verlauf richtigstellen“ nicht schreiben (porte verlaufRepository.richtigstellen, darfSchreiben)",
+   "fichier": "2026-12-06.deckung.json"
+  },
+  {
+   "id": "2026-12-07|k10-verwaltung-refus-kraftstoff#deckung",
+   "tor": "kraftstoffRepository.ablehnen",
+   "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Kraftstoff“ nicht schreiben",
+   "fichier": "2026-12-07.deckung.json"
+  },
+  {
+   "id": "2026-12-07|k10-verwaltung-refus-einsatz-freigabe#deckung",
+   "tor": "verwaltungRepository.einsatzFreigabeEntscheiden",
+   "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Einsatz-Freigabe zurücknehmen“ nicht schreiben",
+   "fichier": "2026-12-07.deckung.json"
+  },
+  {
+   "id": "2026-12-08|k10-verwaltung-refus-lohn-abzuege#deckung",
+   "tor": "kraftstoffRepository.lohnabzugAblehnen",
+   "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Lohnabzüge“ nicht schreiben",
+   "fichier": "2026-12-08.deckung.json"
+  },
+  {
+   "id": "2026-12-08|k10-verwaltung-refus-zeitbefund#deckung",
+   "tor": "zeitbefundRepository.abrechnungNachtragen",
+   "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Zeiterfassung“ nicht schreiben",
+   "fichier": "2026-12-08.deckung.json"
+  },
+  {
+   "id": "2026-12-09|k10-verwaltung-refus-dokument-archivieren#deckung",
+   "tor": "dokumentAblage.archivieren",
+   "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Leistungsnachweis archivieren“ nicht schreiben",
+   "fichier": "2026-12-09.deckung.json"
+  },
+  {
+   "id": "2026-12-10|k10-verwaltung-refus-kette#deckung",
+   "tor": "kettenRepository.abbrechen",
+   "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Handlungsketten“ nicht schreiben",
+   "fichier": "2026-12-10.deckung.json"
+  },
+  {
+   "id": "2026-12-11|k10-verwaltung-refus-erfahrung#deckung",
+   "tor": "lehrenRepository.lehreSchliessen",
+   "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
+   "fichier": "2026-12-11.deckung.json"
+  },
+  {
+   "id": "2026-12-12|k10-verwaltung-refus-nichtkonformitaet#deckung",
+   "tor": "nichtkonformitaetenRepository.bewerten",
+   "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben",
+   "fichier": "2026-12-12.deckung.json"
+  },
+  {
+   "id": "2026-12-13|k10-verwaltung-refus-nichtkonformitaet-abschluss#deckung",
+   "tor": "nichtkonformitaetenRepository.schliessen",
+   "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben",
+   "fichier": "2026-12-13.deckung.json"
+  },
+  {
+   "id": "2026-12-14|k10-verwaltung-refus-sakra#deckung",
+   "tor": "kanalRepository.alsGelesen",
+   "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Sakra-Kanal“ nicht schreiben",
+   "fichier": "2026-12-14.deckung.json"
+  },
+  {
+   "id": "2026-12-15|k10-verwaltung-refus-ln#deckung",
+   "tor": "klaerungRepository.abschliessen",
+   "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „Leistungsnachweise“ nicht schreiben",
+   "fichier": "2026-12-15.deckung.json"
+  },
+  {
+   "id": "2026-12-16|k10-verwaltung-refus-ln-anforderung#deckung",
+   "tor": "lnAnfrageRepository.anfordern",
+   "motif": "Keine Berechtigung: Rolle „Verwaltung“ darf im Bereich „LN anfordern“ nicht schreiben",
+   "fichier": "2026-12-16.deckung.json"
+  }
+ ]
+}

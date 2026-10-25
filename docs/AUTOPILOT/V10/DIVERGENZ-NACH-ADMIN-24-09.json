@@ -1,0 +1,98 @@
+{
+  "joue_le": "2026-09-24T11:33:59.526Z",
+  "rapport": "DIVERGENZ-NACH-ADMIN-24-09.json",
+  "aufruf": "--produktion --filtre divergenz-400 --profil C:\\Users\\wilfr\\JosanV10\\couloirs\\profil-s100k2-voie1",
+  "base": "https://josan-cockpit.de",
+  "mode": "PRODUKTION",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "divergenz-400-sagt-seinen-grund",
+      "origine": "17.09.2026 — un 400 sur rpc/divergenz_setzen au chargement du Datencenter, sans corps ni appelant connus",
+      "verdict": "UEBERSPRUNGEN",
+      "assertions": [],
+      "mesures": {},
+      "console_erreurs": [],
+      "motif": "SANS MESURE : le couloir part sans session (K-1715 §1) et la connexion dans la fenetre par le coffre n'a PAS abouti — l'ecran n'a pas fini de se poser en 20 s (dernier etat lu : unentschieden). Aucun vert ne se rend sur ce lauf.",
+      "ohne_messung": true
+    }
+  ],
+  "verdict": "OHNE MESSUNG",
+  "kamera": null,
+  "sitzung": "UNBEKANNT",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\couloirs\\profil-s100k2-voie1",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": false,
+    "grund": "le formulaire de connexion TIENT : l'app n'a aucune session, quoi que porte le jeton du disque",
+    "zustand": "anmeldeformular",
+    "sekunden": 309.4,
+    "gesehen": {
+      "seitenleiste": false,
+      "maApp": false,
+      "maOhneAkte": false,
+      "profilwahl": false,
+      "anmeldeformular": true,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "Deutsch · Français · English"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": "Execution context was destroyed, most likely because of a navigation.",
+    "jetonLebt": false,
+    "geplant_sekunden": 40,
+    "ohneMessung": true,
+    "sprungGrund": "SANS MESURE : le couloir part sans session (K-1715 §1) et la connexion dans la fenetre par le coffre n'a PAS abouti — l'ecran n'a pas fini de se poser en 20 s (dernier etat lu : unentschieden). Aucun vert ne se rend sur ce lauf."
+  },
+  "sitzung_befund": {
+    "lebt": false,
+    "cle": null,
+    "echeance": null,
+    "perime": false,
+    "relevable": false,
+    "motif": "aucune cle sb-<ref>-auth-token portant un access_token non vide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": true,
+    "code": "ja",
+    "grund": "couloir « s100k2-voie1 » sans session copiee, formulaire de connexion tenu, coffre pose : la session naitra DANS cette fenetre, avec sa propre famille de refresh token — le maitre de Wilfrid n'est pas touche (K-1715 §2)",
+    "karte": "carte de couloir « s100k2-voie1 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-06T03:02:06.600Z (session copiee : non)",
+    "versucht": true,
+    "geste": "nichts",
+    "ergebnis": {
+      "lebt": false,
+      "zustand": "unentschieden",
+      "grund": "l'ecran n'a pas fini de se poser en 20 s (dernier etat lu : unentschieden)",
+      "sekunden": 20.7
+    }
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false,
+    "ladewache": null
+  },
+  "ohne_messung": {
+    "warum": "SANS MESURE : le couloir part sans session (K-1715 §1) et la connexion dans la fenetre par le coffre n'a PAS abouti — l'ecran n'a pas fini de se poser en 20 s (dernier etat lu : unentschieden). Aucun vert ne se rend sur ce lauf.",
+    "uebersprungen": 1,
+    "ohne_objekt": 0,
+    "ohne_objekt_sondes": [],
+    "daumen_ohne_zaehlung": [],
+    "gespielt": 0,
+    "geplant": 1,
+    "fuer_den_leser": "SANS MESURE n'est ni un vert ni un rouge de l'app : c'est un ROUGE D'INSTRUMENT. La Porte (P5/P7) et la ronde du couloir A ne deploient rien sur ce lauf et ne concluent rien de la production."
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 2,
+    "fremd": 0,
+    "sondes_die_luden": 0,
+    "je_sonde": 0,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

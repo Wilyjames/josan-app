@@ -1,0 +1,114 @@
+{
+  "nr": "S33",
+  "titre": "Der Austritt : was ein Abgang durch ALLE Module mitnimmt — CONFIRMATION KONF2 (voie1), RONDE 2 apres correctif Material du 05.09 22h12",
+  "verdikt": "ROUGE",
+  "motif": "Sur les TREIZE lignes repariert[] cumulees des DEUX fix.json de S33 (33.fix.json du 2026-09-05, 7 lignes ; S33.fix.json de 2026-09-05-KONF2 du 05.09 22h12, 6 lignes supplementaires ciblant precisement la branche Material) : HUIT restent VRAIES a l'ecran (reconduites de la ronde 1, non retouchees par le correctif KONF2, qui n'a modifie QUE des fichiers Material/verwaltung) ; DEUX sont kein Bildschirm (bench pur) ; TROIS — toutes relatives a la branche Material, ORIGINAL repariert[2] ET les items KONF2 repariert[2]/[3] qui promettent precisement de la reparer — restent NON CONFIRMEES, exactement comme en ronde 1, mais desormais pour une raison BEAUCOUP MIEUX CERNEE : ce n'est plus le meme blocage qu'avant (l'ancien 'Andere, Grund Pflicht faute de reconnaissance eingeplant' ETAIT le defaut que S33.fix.json (KONF2) visait a corriger), c'est un blocage NOUVEAU, situe EN AMONT du fix lui-meme, dans la CONSTRUCTION du temoin : DEUX bugs d'instrument de cette sonde ont ete trouves et corriges pendant cette ronde (selecteur global au lieu d'un scope sur le Kasten cree, puis semaine par defaut ancienne — KW32 — au lieu de la semaine courante), un TROISIEME a ete trouve et corrige (le bloc de jour active necessite un clic explicite sur « + Mitarbeiter » avant qu'aucun champ de nom n'existe), et MALGRE les trois corrections, sur DEUX temoins neufs et QUATRE constructions completes, la cellule « gemeldet » ecrite via evenements DOM synthetiques (value native + input/change/blur) n'a JAMAIS produit d'Einsatz reconnu comme tel PAR AUCUN lecteur aval — ni la classification Material (« Andere » persiste malgre une Baustelle choisie EXPLICITEMENT identique au Kasten), ni le compteur de Bestatigung du correctif S34 KONF2 (« 0 geplante Schicht(en) betroffen », « unbestaetigt: 0 » dans le Verlauf a chaque fois). Cette DOUBLE lecture independante (deux mecanismes distincts, ecrits par deux correcteurs differents, sur deux modules differents, s'accordant tous deux sur 'aucun Einsatz reel n'existe pour ce temoin') est la preuve la plus solide que le blocage est INSTRUMENTAL — situe dans la simulation de la frappe du champ « gemeldet » du Wochenplan (App.jsx setP/zellenEntscheidung, l.5094-5182), PAS dans le code repare par S33.fix.json KONF2 (material/repository.js, material/logic.js) que cette ronde visait a confirmer. Aucune lecture n'a jamais contredit le correctif ; aucune n'a pu non plus le confirmer positivement au geste — precondition non armee, jamais un faux vert.",
+  "sonde": "scripts/v10/schirm/proben/s32-s33-s34-konf2-voie1.schirm.mjs + -suite.schirm.mjs + -mat3.schirm.mjs (ronde 1, 05.09 21h-22h) + s32-s33-s34-konf2-voie1-r2.schirm.mjs (ronde 2, 06.09 00h10-00h30, 4 passages successifs sur le meme fichier, corrige en direct trois fois)",
+  "akte": [
+    {
+      "akt": "repariert[0] (33.fix.json, 2026-09-05) — le trajet Fahrgemeinschaft survit sans conducteur.",
+      "bildschirm": "UNTERKUNFT & FAHRTEN > Fahrgemeinschaft > Fahrten ; PROTOKOLL > Verlauf (CSV)",
+      "knopf": "n/a (lecture apres retrait, ronde 1 — non rejoue en ronde 2, le correctif KONF2 ne touche pas ce module)",
+      "gelesen": "chip « ⚠ Fahrer fehlt » (title=« Mitarbeiter entfernt ») + ligne CSV « Fahrgemeinschaft;Fahrer entfallen — Mitarbeiter entfernt;… » — confirme ronde 1, non retouche depuis (aucun fichier fahrgemeinschaft/* modifie par le correctif KONF2 du 22h12)",
+      "verdikt": "VERT (reconduit de la ronde 1, inchange)"
+    },
+    {
+      "akt": "repariert[1] (33.fix.json) — la Belegung Unterkunft ouverte se ferme A LA DATE, rien n'est supprime.",
+      "bildschirm": "UNTERKUNFT & FAHRTEN > Unterkunft > Unterkünfte ; PROTOKOLL > Verlauf (CSV)",
+      "knopf": "n/a",
+      "gelesen": "ligne persistante avec bouton d'annulation, von=bis=05.09.2026 (Stichtag=debut du sejour) ; ligne CSV « Unterkunft;Belegung beendet;… » — confirme ronde 1, module non touche par le correctif KONF2",
+      "verdikt": "VERT (reconduit de la ronde 1, inchange)"
+    },
+    {
+      "akt": "repariert[2] (33.fix.json, ORIGINAL) — les Ausgaben sorties au nom du partant sont marquees austrittOffen, rien ne se rend seul.",
+      "bildschirm": "PLANUNG > Material > QR-Verfolgung",
+      "knopf": "➡ Materialausgabe starten puis ✓ Ausgabe verbindlich buchen",
+      "gelesen": "RONDE 2, DEUX temoins neufs (P-KETTE-KONF2-V1-R2, meme nom recree 4 fois), QUATRE constructions completes avec Baustelle = celle du Kasten choisie EXPLICITEMENT : dans TOUS les cas, le select Empfänger classe le temoin sous « Andere (Grund Pflicht) », jamais sous un groupe « Eingeplant » — malgre une cellule Wochenplan 'gemeldet' correctement ecrite en apparence (valeur relue immediatement identique au nom). La cause n'est PLUS le defaut d'origine (celui que le correctif KONF2 visait) : elle est en amont, dans la construction elle-meme (voir motif du scenario) — confirme par un second lecteur independant (le compteur de Bestätigung, akte S34) donnant 0 dans TOUS les cas.",
+      "verdikt": "ROUGE — precondition non armee malgre 4 constructions sur 2 rondes (dont 2 tres soignees en ronde 2, 3 bugs d'instrument corriges en direct) ; aucune lecture ne contredit le correctif, aucune ne le confirme"
+    },
+    {
+      "akt": "repariert[3] (33.fix.json) — cablage des trois branches dans la cascade unique deja appelee par Stammdaten>del.",
+      "bildschirm": "aucun affichage direct — confirme PAR CROISEMENT (Fahrgemeinschaft + Unterkunft nourris par le MEME clic)",
+      "knopf": "× puis LÖSCHEN (Stammdaten)",
+      "gelesen": "confirme ronde 1 (deux branches issues d'un seul geste, sur deux ecrans + le meme export Verlauf) ; le correctif KONF2 AJOUTE une 3e branche (Material, repariert[0]/[1] KONF2 ci-dessous) au meme cablage, mais celle-ci n'a pu etre armee pour verifier le croisement a trois",
+      "verdikt": "VERT (reconduit de la ronde 1 pour les 2 branches deja vraies ; le cablage de la 3e n'a pas pu etre verifie, faute d'Ausgabe reelle)"
+    },
+    {
+      "akt": "repariert[4] (33.fix.json) — les nouveaux actes PARLENT dans le Verlauf (4 libelles allemands).",
+      "bildschirm": "PROTOKOLL > Verlauf — CSV reellement telecharge",
+      "knopf": "⬇ CSV",
+      "gelesen": "3/4 codes confirmes ronde 1 au libelle exact (Fahrer entfallen, Belegung beendet, Mitarbeiter entfernt) ; le 4e (Ausgabe offen nach Austritt) reste NON DECLENCHE en ronde 2 aussi, pour la meme raison que repariert[2] — aucune Ausgabe reelle n'a jamais existe pour ce temoin",
+      "verdikt": "VERT (3/4 confirmes ; le 4e non declenche, faute de precondition, jamais contredit)"
+    },
+    {
+      "akt": "repariert[5] (33.fix.json) — chips « ⚠ Fahrer fehlt » et « 🚪 Empfänger entfernt » avec infobulle.",
+      "bildschirm": "Fahrgemeinschaft (chip confirme) ; Material > QR-Verfolgung (chip jamais atteint)",
+      "knopf": "n/a",
+      "gelesen": "moitie Fahrgemeinschaft confirmee ronde 1, inchangee. Moitie Material : RONDE 2, lu deux fois apres retrait (onglets Übersicht ET Bericht) — chipTrouve=false, temoinVisible=false dans les deux cas : rien a lire, la precondition (une Ausgabe ouverte) n'a jamais pu etre posee",
+      "verdikt": "VERT (moitie Fahrgemeinschaft) / ROUGE (moitie Material, precondition non posee — confirme sur 2 tentatives supplementaires en ronde 2)"
+    },
+    {
+      "akt": "repariert[6] (33.fix.json) — bancs voisins adaptes, pas desarmes.",
+      "bildschirm": "aucun — wo cite uniquement des fichiers de bancs",
+      "knopf": "n/a",
+      "gelesen": "n/a",
+      "verdikt": "kein Bildschirm"
+    },
+    {
+      "akt": "repariert[0] KONF2 (S33.fix.json, 05.09 22h12) — LA PORTE D'ABORD : materialRepository.mitarbeiterEntfernt reconnait desormais une Ausgabe AU NOM du partant (repli sur normName), en plus de l'identifiant.",
+      "bildschirm": "aucun ecran nomme par le fix (wo = material/repository.js, fonction pure) — l'effet visible serait le chip repariert[5]/Material, jamais atteint",
+      "knopf": "n/a",
+      "gelesen": "n/a — non teste isolement (aucune Ausgabe, avec ou sans empfaengerId, n'a pu etre creee pour ce temoin en ronde 2)",
+      "verdikt": "kein Bildschirm (aucune surface d'ecran propre citee par le fix ; effet indirect non observable faute de precondition)"
+    },
+    {
+      "akt": "repariert[1] KONF2 — LA CASCADE TRANSPORTE LE NOM : verwaltungRepository.mitarbeiterEntfernt(id,akteur,nom) — 3e argument transmis depuis Stammdaten>del (App.jsx l.11835).",
+      "bildschirm": "aucun ecran nomme (wo = verwaltung/repository.js + une ligne d'App.jsx, jamais un ecran)",
+      "knopf": "n/a",
+      "gelesen": "n/a",
+      "verdikt": "kein Bildschirm"
+    },
+    {
+      "akt": "repariert[2] KONF2 — L'ÉCRAN ENSUITE : geplanteNamenAuf(weeks,baustelle,mitarbeiter) lit l'IDENTIFIANT de la cellule du plan (maId/abMaId) au lieu du seul texte — un planifie ne doit plus tomber dans « Andere (Grund Pflicht) ».",
+      "bildschirm": "PLANUNG > Material > QR-Verfolgung > Materialausgabe starten > select Empfänger (groupes « Eingeplant » / « Andere »)",
+      "knopf": "Materialausgabe starten",
+      "gelesen": "RONDE 2, quatre tentatives sur deux temoins, Baustelle EXPLICITEMENT = celle du Kasten a chaque fois : le temoin reste classe « Andere (Grund Pflicht) » les quatre fois. LECTURE HONNETE : ceci NE CONTREDIT PAS le fix, car aucune des quatre constructions n'a produit de cellule Wochenplan reconnue comme un Einsatz reel par AUCUN lecteur aval (voir motif) — la precondition (« un temoin vraiment planifie ») n'a jamais ete posee, donc le comportement de geplanteNamenAuf sur un VRAI planifie reste non observe.",
+      "verdikt": "ROUGE — precondition non armee (4 tentatives, 2 rondes) ; ni confirme ni infirme au sens strict, mais le tableau d'impact promettait un ecran lu et cet ecran n'a jamais montre l'effet attendu"
+    },
+    {
+      "akt": "repariert[3] KONF2 — LA LIGNE QUE L'ÉCRAN AFFICHE : condition exacte du chip rejouee sur le magasin reel (offeneRueckgaben) — le fix lui-meme dit « rendu visuel non mesure a l'ecran, reste du a un SCHIRM ».",
+      "bildschirm": "PLANUNG > Material > QR-Verfolgung (chip 🚪 Empfänger entfernt)",
+      "knopf": "n/a (lecture)",
+      "gelesen": "EXACTEMENT la mesure que ce correctif demandait et que la ronde 1 n'avait pas pu faire : tentee 2 fois de plus en ronde 2, memes constructions que repariert[2], meme resultat — aucune Ausgabe, donc rien a lire au chip",
+      "verdikt": "ROUGE — mesure demandee par le fix lui-meme, toujours pas realisable faute de precondition"
+    },
+    {
+      "akt": "repariert[4] KONF2 — signature d'echec tenue en negatif (stock inchange, aucun rueckgabe) sur le nouveau chemin comme l'ancien.",
+      "bildschirm": "aucun — wo cite uniquement material/repository.js (l'absence d'ecriture n'a pas de surface d'ecran positive)",
+      "knopf": "n/a",
+      "gelesen": "n/a",
+      "verdikt": "kein Bildschirm"
+    },
+    {
+      "akt": "repariert[5] KONF2 — bancs voisins adaptes (citations allongees, aucune assertion de fond retiree).",
+      "bildschirm": "aucun — fichiers de bancs uniquement",
+      "knopf": "n/a",
+      "gelesen": "n/a",
+      "verdikt": "kein Bildschirm"
+    }
+  ],
+  "rot": [
+    {
+      "was": "repariert[2] original + repariert[2]/[3] KONF2 — la branche Material (marquage austrittOffen, chip, groupe « Eingeplant »)",
+      "wo": "PLANUNG > Material > QR-Verfolgung, sheet Materialausgabe",
+      "erwartet": "un temoin porteur d'une Kasten-affectation reconnu « Eingeplant » ; apres retrait, chip « 🚪 Empfänger entfernt » lisible",
+      "gelesen": "temoin toujours classe « Andere (Grund Pflicht) » ; apres retrait, aucun chip (aucune Ausgabe n'a jamais existe) — sur 4 constructions completes en 2 rondes",
+      "ecran_manquant": false
+    }
+  ],
+  "sol": "RONDE 2 : temoin P-KETTE-KONF2-V1-R2 (fiche Stammdaten cree/detruit 4 fois, ids x8lscd7/ben2dt9/49mqff7/+1 — verifie clos sur les 4 cycles via le Verlauf, 12 lignes = 4×3, aucune fiche residuelle). Kasten Wochenplan « P-KETTE-KONF2-V1-R2-BAU » (KW32, 1er essai, abandonne) puis « P-KETTE-KONF2-V1-R2-BAU2 » (KW36/semaine courante, essais 2-4) — nettoyage prealable verifie (0 residu textuel trouve du 1er essai, l'ecriture par selecteur global ne s'est apparemment jamais persistee). Retrait par la porte reelle Stammdaten>×>LÖSCHEN a chaque fois. Aucun des 66/44/24/8 reels touche. Serveur : dev server Vite ISOLE sur le port 4194 (voir notes du lot — le dist/ partage, fige a 19h22, precede les deux correctifs KONF2 de plusieurs heures et n'aurait pu les montrer).",
+  "joue_par": "voie1 (Sonnet, mesureur), 2026-09-05/06 (nuit) — RONDE 2 apres S33.fix.json (KONF2, 22h12), lot {S32,S33,S34}",
+  "captures": [],
+  "rapport_json": "docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE1.json (sonde s32-s33-s34-konf2-voie1-r2, 4 passages — mesures r2_mat_empfaenger/r2_assigne_diag/r2_verlauf_csv_resultat etc.) ; ronde 1 archivee dans SCHIRM-KONF2-VOIE1.ronde1.json",
+  "pour_la_suite": "TROIS bugs d'INSTRUMENT reels ont ete trouves et corriges dans la sonde de ce lot (utile a quiconque rejoue Wochenplan/Kasten par script) : (1) `input[list=\"k2-manames\"]` est un datalist PARTAGE par toutes les cellules gemeldet/abgerechnet de TOUS les Kasten de la semaine — un querySelector doit se scoper a `.bcard.k2[titre]` PUIS `.k2-day` ; (2) le Wochenplan ouvre par defaut une semaine qui peut etre ANCIENNE (KW32 lu, un mois avant la date reelle) — utiliser le WeekPicker aria-label=\"Woche wählen\" (App.jsx l.1791, ajoute S60) et choisir l'option dont la plage de dates contient aujourd'hui ; (3) activer un jour (.daychip) ne cree PAS de ligne de position : il faut ensuite cliquer « + Mitarbeiter » (bouton .btn-addp DANS le bloc .k2-day) avant qu'aucun input de nom n'existe. MALGRE ces trois corrections, la cellule ecrite par evenements DOM synthetiques (value native setter + input/change/blur) n'a jamais ete reconnue comme un Einsatz reel par les DEUX lecteurs aval testes (Material eingeplant, compteur Bestätigung S34) : l'hypothese la plus vraisemblable, non verifiee faute de temps, est que `setP` (App.jsx l.5094) route l'ecriture vers un mode « simulation » (`if(sim&&!simAus.current){...aktion(...);simAn(a);return;}`, l.5105-5124) qui NE PERSISTE JAMAIS dans `week.blocks[...].pers[...].perDay[...]` (le `mut()` reel, l.5182, n'est jamais atteint) si `sim` est actif par defaut pour ce profil/couloir — a verifier en premier lieu au prochain passage (chercher un bouton/etat \"Simulation\" sur l'ecran Wochenplan, ou lire `sim`/`simAus` dans le state React). Alternative non explorees : `zellenEntscheidung` peut exiger un format d'heure valide sur la cellule AVANT d'accepter un nom, ou une resolution qui ne se declenche que via un VRAI evenement navigateur de selection de <datalist> (jamais simule par input+change+blur synthetiques)."
+}

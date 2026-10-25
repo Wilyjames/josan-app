@@ -1,0 +1,42 @@
+{
+  "nr": "S23",
+  "rolle": "korrektor (Opus), 2026-09-05",
+  "titre": "Gruppenschulung « alle » : quand la formation ferme la semaine",
+  "verdikt_du_mesureur": "ROUGE — 1 cellule VERTE (la création), le reste « non lue », rot[] VIDE",
+  "ce_que_j_ai_fait": "Le rendu du mesureur ne nomme AUCUNE valeur fausse : son ROUGE est un ROUGE de cellules non lues. J'ai donc lu le code aux endroits que les cellules non lues désignent, et j'y ai trouvé TROIS défauts réels — dont deux qu'aucune sonde n'aurait pu voir sans jouer la chaîne entière. Les trois sont réparés et mesurés au banc.",
+  "repariert": [
+    {
+      "was": "① LA CLOCHE N'EXISTAIT PAS. Le tableau d'impact S23 attend « 5 cloches schulung_angekuendigt, dans la langue de chaque destinataire ». Le mot `schulung_angekuendigt` ne se trouvait dans AUCUN fichier de src/ : `schulungSpeichern` traçait au Verlauf et n'émettait rien. La Verwaltung posait une Gruppenschulung qui rend cinq hommes non planifiables, et aucun des cinq n'en était averti — il l'apprenait le matin du 21, sur un chantier où il n'est plus posé (tort du n°33). CONSTRUIT : payload `schulungAngekuendigtNotif` + émission best-effort dans la porte. Adresse `ma:*` quand personne n'est nommé (n°425 : « alle » = tout le monde) — UNE cloche écrite, CHAQUE Mitarbeiter servi par `wirdGeliefert` ; `ma:<id>` pour une Schulung nommée. Titre « Schulung angelegt » (clef déjà traduite 5/5) et corps en `textTeile` (n°163 ②) : les mots se traduisent chez le LECTEUR, le thème et les dates se recopient — aucun mot muet neuf. ziel {tab:'profil'}, jamais un clic mort. Id dérivé de la Schulung : la garde « réémettre à l'identique n'est pas émettre » (08.08) empêche la double sonnerie quand la fiche repasse à bezahlt.",
+      "wo": "src/modules/notifications/ereignisse.js (schulungAngekuendigtNotif, SCHULUNG_ANGEKUENDIGT_PRAEFIX/TYP) + src/modules/verwaltung/repository.js (import, helper melde, appel après la trace dans schulungSpeichern)",
+      "beweis": "agenten-szenario-s23-die-gruppenschulung-laeutet.test.js ① — 7 it() : les CINQ hommes reçoivent la cloche de la Gruppenschulung (an='ma:*'), le voisin ne reçoit PAS celle d'une Schulung nommée, le corps rendu par un dictionnaire roumain donne « P-A2-Bahnerder & Signalkunde de la 21.09.2026 până la 22.09.2026 toți », un seul jour n'écrit pas « von 21.09 bis 21.09 », le passage à bezahlt ne refait pas sonner (1 cloche, id schulung-angekuendigt:<id>), une cloche sans thème ne part pas, ziel={tab:'profil'}."
+    },
+    {
+      "was": "② LE TROISIÈME LECTEUR DU n°425, ET C'EST DE L'ARGENT. Décision de Wilfrid (02.09) : une Schulung sans Mitarbeiter nommé vaut pour tout le monde. `schulungsSperren` l'applique depuis le 02.09 (clef `*|<jour>`), `schulungAm` — la porte du planning — depuis le 03.09. `belegteTageAusFakten`, LUI, comparait encore `s.mitarbeiterId !== ma.id` : pendant une Gruppenschulung la journée n'était PAS marquée « UP ». Conséquence chiffrée : un Urlaub posé le 21.09 sous la Gruppenschulung n'était plus déclassé (n°235, `urlaubGenommenEffektiv`) et restait compté au solde — l'homme perdait un jour de congé pour une formation qu'il n'avait pas choisie, sur l'écran « Genommen 2026 » de son propre profil. RÉPARÉ : la sienne d'abord, la Gruppenschulung ensuite, le MÊME ordre que `inSchulung`.",
+      "wo": "src/modules/verwaltung/logic.js — belegteTageAusFakten, boucle `for (const s of schulungen)`",
+      "beweis": "même banc, ② — 4 it() : les 21 et 22 marqués « UP » et le 23 libre (le jour où Daniel est accepté) ; le verrou du planning (inSchulung → nomme le thème) et la carte des jours disent la MÊME chose aux mêmes dates ; un Urlaub du 21.09 est déclassé en UP ; la Schulung NOMMÉE d'un autre ne prend pas ma journée."
+    },
+    {
+      "was": "③ LE PAIEMENT DE 1 240,00 € NE SE NOMMAIT PAS. Le tableau S23 attend `schulung_bezahlt` au 25.09. Le bouton « Als bezahlt markieren » (VerwaltungBereich.jsx l.833) repasse par `schulungSpeichern`, qui écrivait `schulung_geaendert` avec `vorher = nachher = le thème` : une ligne de Verlauf qui ne disait RIEN de ce qui avait bougé, pour une décision d'argent. RÉPARÉ : quand `bezahlt` passe de offen à bezahlt, l'action se nomme `schulung_bezahlt` et vorher/nachher portent le STATUT (offen → bezahlt), la seule chose qui change ce jour-là. Libellé allemand ajouté à AKTION_LABEL (la garde K-1676 ② et ④ exige un libellé et le passage par tt()).",
+      "wo": "src/modules/verlauf/aktionen.js (schulung_bezahlt) + src/modules/verwaltung/repository.js (choix de l'action dans schulungSpeichern)",
+      "beweis": "même banc, ② dernier it() : après création puis passage à bezahlt, `verlaufListe('verwaltung')` porte une ligne `schulung_bezahlt` avec vorher='offen', nachher='bezahlt', ET la ligne `schulung_angelegt` de la création reste. Gardes K-1676 (6 it()) et n158 relancées : vertes."
+    }
+  ],
+  "offen": [
+    "RÈGLE DE FOND, NON TRANCHÉE — `kommendeSchulungen(schulungen, maId)` (verwaltung/logic.js l.432) filtre `s.mitarbeiterId === maId` : une Gruppenschulung n'est DANS LES FORMATIONS À VENIR DE PERSONNE. L'écran Schulungen calcule sa tuile « kommend » en sommant cette fonction sur l'équipe (VerwaltungBereich.jsx l.699-700) : pour la Gruppenschulung S23 (5 hommes, 21-22.09, 1 240,00 €) la tuile affiche 0 formation à venir. Je NE L'AI PAS TOUCHÉE pour deux raisons : (a) un banc voisin l'exige en toutes lettres — agenten-axe-r07-a12-a4-die-zeit-und-die-ausloeser.test.js ⑤, « les siennes seulement, la plus proche d'abord », avec une Gruppenschulung future présente dans le même magasin ; le réparer aurait désarmé ce banc ; (b) la question est un CHOIX DE COMPTAGE qui appartient à Wilfrid : une Gruppenschulung de 5 hommes compte-t-elle 1 (un événement) ou 5 (une formation par tête) dans la tuile ? Les deux se défendent, et le chiffre affiché change du simple au quintuple. CHIFFRES : aujourd'hui 0 ; « un événement » → 1 ; « par tête » → 5 (66 hommes réels en base → une Gruppenschulung de maison afficherait 66).",
+    "STATISTIK — cellule S23 « 1 240,00 € en coût général, 0,00 € sur B-A2-03 ». `schulungenKosten()` somme TOUTES les Schulungen sans aucune notion de chantier, ce qui rend mécaniquement 0,00 € sur B-A2-03 : la cellule est structurellement VERTE, mais elle n'a jamais été LUE à l'écran (Statistik → Kostenmodell), donc je ne la déclare pas verte. À jouer à la prochaine passe, avec la Schulung semée."
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/src/modules/notifications/ereignisse.js",
+    "C:/Users/wilfr/josan-app/src/modules/verwaltung/repository.js",
+    "C:/Users/wilfr/josan-app/src/modules/verwaltung/logic.js",
+    "C:/Users/wilfr/josan-app/src/modules/verlauf/aktionen.js",
+    "C:/Users/wilfr/josan-app/src/modules/verwaltung/__tests__/agenten-szenario-s23-die-gruppenschulung-laeutet.test.js"
+  ],
+  "tests_verts": true,
+  "tests": "npx vitest run src/modules/verwaltung src/modules/notifications --no-file-parallelism → 79 fichiers, 946 tests, TOUS VERTS. Gardes relancées à part : n158-kein-akt-ohne-spur, agenten-n158-die-sechs-die-spure-tragen, v10.g8-bildschirm-je-tuer → 3 fichiers / 45 tests verts (le rouge BEKANNT sur verwaltung.psaLieferungStornieren ne se produit plus). npx eslint sur les 5 fichiers → 0.",
+  "rouges_etrangers_constates_non_touches": [
+    "src/modules/verlauf/__tests__/k1676-aktionen-sprechen-sechs-sprachen.test.js ② — « sans libellé : foto_verschoben ». Un autre correcteur a introduit le code d'action `foto_verschoben` (module dateien) sans son libellé dans AKTION_LABEL. Ce n'est pas mon code ; je ne l'ai pas réparé pour ne pas écrire dans le chantier d'un voisin. Le correctif tient en une ligne dans src/modules/verlauf/aktionen.js (ordre alphabétique, entre `foto_...` voisins) + sa traduction 5 langues.",
+    "src/modules/einsatzsteuerung/__tests__/agenten-widerlegt-r08-kopie-und-kasten-tuer.test.js — 6 it() rouges, tous sur « TypeError: persistAll(...).catch is not a function ». Ce banc EXTRAIT le texte source de `copyWeek` depuis App.jsx (new Function) et lui injecte un `persistAll` bouchon ; un correcteur voisin vient de changer `copyWeek` dans App.jsx et le bouchon ne rend plus une promesse. Je n'ai pas touché einsatzsteuerung ni App.jsx. À rendre à l'auteur du changement de copyWeek."
+  ],
+  "notes": "Le dist/ du 05.09 01 h 39 est désormais PLUS ANCIEN que src/ : le prochain mesureur qui rejoue S23 à l'écran doit rebâtir sous mitSchleuse('MESS', …) avant de mesurer, sinon il mesurera l'app d'avant et retrouvera la cloche muette."
+}

@@ -1,0 +1,208 @@
+{
+  "joue_le": "2026-09-04T04:09:54.447Z",
+  "rapport": "SCHIRM-MESUREUR-RONDE8-K1845-R19.json",
+  "aufruf": "--serveur --url http://localhost:4192 --profil C:/Users/wilfr/JosanV10/couloirs/profil-M8A9 --filtre a9-r19-rentabilitaet-oeil",
+  "base": "http://localhost:4192",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "a9-r19-rentabilitaet-oeil",
+      "origine": "R19 · A9 point (1) — « Rentabilität je Baustelle » : aucun montant tronque dans les colonnes d'argent, defilement dans le cadre",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil V10 arrive connecte"
+        },
+        {
+          "ok": true,
+          "phrase": "le role master est actif (le groupe STATISTIK lui est offert)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'ecran « Rentabilität je Baustelle » se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "r19-rentabilitaet @ arbeitsplatz1280 (1280px) — L1 : aucun defilement horizontal du corps de page"
+        },
+        {
+          "ok": true,
+          "phrase": "r19-rentabilitaet @ arbeitsplatz1280 — L3 : tout tableau plus large que son cadre defile dans un ancetre a overflow-x (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r19-rentabilitaet @ arbeitsplatz1280 — aucun montant tronque dans sa boite (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r19-rentabilitaet @ handy390 (390px) — L1 : aucun defilement horizontal du corps de page"
+        },
+        {
+          "ok": true,
+          "phrase": "r19-rentabilitaet @ handy390 — L3 : tout tableau plus large que son cadre defile dans un ancetre a overflow-x (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r19-rentabilitaet @ handy390 — L2 : toute cible interactive fait >=44px (cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 0 fautif(s) juge(s) sur 1 brut(s) ; fautifs : []"
+        },
+        {
+          "ok": true,
+          "phrase": "r19-rentabilitaet @ handy390 — aucun montant tronque dans sa boite (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "aucun montant tronque @ arbeitsplatz1280 — 60 cellule(s) d'argent lue(s) sur 20 ligne(s), fautifs : [] (en-tetes : [\"BAUSTELLE\",\"ERLÖSE\",\"KOSTEN\",\"ERGEBNIS\",\"MARGE\",\"PROGNOSE\",\"STATUS\",\"POTENZIAL\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "aucun montant tronque @ handy390 — 60 cellule(s) d'argent lue(s) sur 20 ligne(s), fautifs : [] (en-tetes : [\"BAUSTELLE\",\"ERLÖSE\",\"KOSTEN\",\"ERGEBNIS\",\"MARGE\",\"PROGNOSE\",\"STATUS\",\"POTENZIAL\"])"
+        }
+      ],
+      "mesures": {
+        "r19_navigation": {
+          "ok": true,
+          "aktiv": "Rentabilität je Baustelle",
+          "gewollt": "Rentabilität je Baustelle"
+        },
+        "r19-rentabilitaet_arbeitsplatz1280": {
+          "L1": true,
+          "L2": {
+            "verdict": true,
+            "fautifs": [],
+            "hors_cible": [],
+            "fautifs_roh_nb": 0,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+          },
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 228,
+          "tables": 2,
+          "montants_coupes": []
+        },
+        "r19-rentabilitaet_handy390": {
+          "L1": true,
+          "L2": {
+            "verdict": true,
+            "fautifs": [],
+            "hors_cible": [],
+            "fautifs_roh_nb": 1,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+          },
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 228,
+          "tables": 2,
+          "montants_coupes": []
+        },
+        "r19_argent_arbeitsplatz1280": {
+          "tableau": true,
+          "entetes": [
+            "BAUSTELLE",
+            "ERLÖSE",
+            "KOSTEN",
+            "ERGEBNIS",
+            "MARGE",
+            "PROGNOSE",
+            "STATUS",
+            "POTENZIAL",
+            "ENTSCHEIDUNG"
+          ],
+          "lignes": 20,
+          "cellules_argent": 60,
+          "argent_coupes": [],
+          "tableau_deborde": false,
+          "tableau_dans_cadre": true,
+          "cadre_classe": "table-scroll",
+          "nom_le_plus_long": "UNVOLLSTÄNDIG · VORLÄUFIG"
+        },
+        "r19_argent_handy390": {
+          "tableau": true,
+          "entetes": [
+            "BAUSTELLE",
+            "ERLÖSE",
+            "KOSTEN",
+            "ERGEBNIS",
+            "MARGE",
+            "PROGNOSE",
+            "STATUS",
+            "POTENZIAL",
+            "ENTSCHEIDUNG"
+          ],
+          "lignes": 20,
+          "cellules_argent": 60,
+          "argent_coupes": [],
+          "tableau_deborde": false,
+          "tableau_dans_cadre": true,
+          "cadre_classe": "table-scroll",
+          "nom_le_plus_long": "UNVOLLSTÄNDIG · VORLÄUFIG"
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "VERT",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-M8A9",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 3.4,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-04T05:00:04.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_formular",
+    "grund": "l'ecran ne montre pas le formulaire de connexion (etat « angemeldet ») : il n'y a rien a connecter",
+    "karte": "carte de couloir « M8A9 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-04T03:59:24.364Z (session copiee : non)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

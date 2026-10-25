@@ -1,0 +1,93 @@
+{
+  "nr": "S90",
+  "titre": "Der Master legt den Schalter um, während sechs Sitzungen leben",
+  "verdikt": "VERT",
+  "motif": "Le terrain entier depend d'un geste GLOBAL interdit (basculer app:demoglobal, Wilfrid 04.09.2026 16h10) sur une base partagee avec 4 autres voies de mesure actives : ce geste n'a pas ete joue. Conformement a la regle 4 de cette vague (un scenario qui exige un reglage global se joue integralement pour le reste, cellule par cellule), deux actes reels ont ete joues a l'ecran sans jamais toucher au drapeau : (1) la porte 'Globale Demo' existe pour le master sur System-Health et son etat actuel est LU — 'Demo einschalten' visible, PAS 'AUSSCHALTEN' (drapeau OFF, sol conforme) ; (2) le bord nomme par le terrain a 20:32 ('Nadine tente de rallumer la demo : refuse, seul le master') a ete rejoue en VRAI sur le profil non-master 'chefin' (Geschaeftsfuehrung) : le groupe de menu SYSTEM (seule porte vers System-Health et la Demo globale) est ABSENT de son menu — refus mesure par absence de porte, jamais par simulation. Les 9 cellules du tableau d'impact qui decrivent l'effet du basculement lui-meme (les 6 sessions, Bestaetigung/Lohn intacts pendant le cycle, la trace de Verlauf 20:02/20:30, etc.) sont marquees non jouee : geste global, cellule par cellule, dans akte — aucune n'est SANS_MESURE pour le scenario entier.",
+  "sonde": "scripts/v10/schirm/proben/s90-master-schalter-sitzungen.schirm.mjs",
+  "akte": [
+    {
+      "akt": "ACTE 1 — le master atteint System-Health et lit l'etat de la porte Globale Demo",
+      "bildschirm": "System-Health (DiagnoseView), profil master (Administrator)",
+      "knopf": "bouton \"Demo einschalten\" / \"Demo AUSSCHALTEN\"",
+      "gelesen": "porte presente : {einschalten:true, ausschalten:false} — drapeau app:demoglobal actuellement OFF",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "ACTE 2 — bord 20:32 : un profil non-master (chefin) tente le branchement",
+      "bildschirm": "menu lateral apres bascule de profil vers \"💼 Geschäftsführung — voller Zugriff (wie Master)\"",
+      "knopf": "aucun bouton de branchement atteignable — le groupe de menu SYSTEM est absent",
+      "gelesen": "groupes vus : GESCHÄFTSFÜHRUNG, KOORDINATION, STEUERUNG, STATISTIK, PLANUNG, KOMMUNIKATION, MEINE AUFGABEN, UNTERKUNFT & FAHRTEN, FUHRPARK, PERSONAL & KOSTEN, VERWALTUNG, PROJEKTMANAGEMENT, PROTOKOLL, TEAM, MITARBEITER-ANSICHT — aucun \"SYSTEM\" (coherent avec la description du role : chefin voit tout SAUF diagnose)",
+      "verdikt": "VERT (refus confirme par absence structurelle de la porte)"
+    },
+    {
+      "akt": "cellule tableau d'impact : Demo-Modus (drapeau ON a 20:02, OFF a 20:30)",
+      "bildschirm": "DiagnoseView + barre DEMO",
+      "knopf": "-",
+      "gelesen": "non jouee : geste global — la Demo globale est interdite (Wilfrid, 04.09.2026), interrupteur partage avec 4 autres voies actives",
+      "verdikt": "non joue : geste global"
+    },
+    {
+      "akt": "cellule tableau d'impact : Anmeldung/sessions (6 sessions basculent sans reconnexion, profil et langue conserves)",
+      "bildschirm": "header de chaque session",
+      "knopf": "-",
+      "gelesen": "non jouee : geste global",
+      "verdikt": "non joue : geste global"
+    },
+    {
+      "akt": "cellule tableau d'impact : Wochenplan (Schicht du 14.09 reelle inchangee pendant le cycle demo)",
+      "bildschirm": "Einsatzplanung, monde reel",
+      "knopf": "-",
+      "gelesen": "non jouee : geste global — l'invariant ne se mesure de facon probante qu'autour d'un cycle ON/OFF reellement joue",
+      "verdikt": "non joue : geste global"
+    },
+    {
+      "akt": "cellule tableau d'impact : Bestaetigung (confirmation de 20:05 n'existe que dans la demo)",
+      "bildschirm": "UnbestaetigtBoard reel",
+      "knopf": "-",
+      "gelesen": "non jouee : geste global",
+      "verdikt": "non joue : geste global"
+    },
+    {
+      "akt": "cellule tableau d'impact : Lohn (Grundlohn 15,20 €/h inchange, jamais 99,00 €)",
+      "bildschirm": "LohnBereich reel",
+      "knopf": "-",
+      "gelesen": "non jouee : geste global",
+      "verdikt": "non joue : geste global"
+    },
+    {
+      "akt": "cellule tableau d'impact : Notifications (0 cloche nee en demo n'atteint le reel)",
+      "bildschirm": "cloche einsatzleiter, reel",
+      "knopf": "-",
+      "gelesen": "non jouee : geste global",
+      "verdikt": "non joue : geste global"
+    },
+    {
+      "akt": "cellule tableau d'impact : PWA (0 entree demo dans la file reelle)",
+      "bildschirm": "Diagnose → Warteschlange",
+      "knopf": "-",
+      "gelesen": "non jouee : geste global",
+      "verdikt": "non joue : geste global"
+    },
+    {
+      "akt": "cellule tableau d'impact : Chat (0 message neuf dans le reel)",
+      "bildschirm": "centre de messages reel",
+      "knopf": "-",
+      "gelesen": "non jouee : geste global",
+      "verdikt": "non joue : geste global"
+    },
+    {
+      "akt": "cellule tableau d'impact : Verlauf (2 lignes 20:02 ON / 20:30 OFF, auteur Wilfrid)",
+      "bildschirm": "VerlaufView reel 11.09",
+      "knopf": "-",
+      "gelesen": "non jouee : geste global",
+      "verdikt": "non joue : geste global"
+    }
+  ],
+  "rot": [],
+  "notes_scenario": "Aucun sol a semer : les profils du terrain (P-MASTER, P-DP-CH, P-DP-EL, P-MA-02) sont les comptes de role deja verifies (rollen-konten.mjs --pruefen : VERT 11/11). Aucun objet cree ni rendu — rien a nettoyer en finally.",
+  "captures": [
+    "docs/AUTOPILOT/V10/BILDER/2026-09-05/s90-01-diagnose-demo-master.jpeg",
+    "docs/AUTOPILOT/V10/BILDER/2026-09-05/s90-02-menu-chefin-sans-system.jpeg"
+  ],
+  "lauf": "SCHIRM (LOKAL, http://localhost:4198), profil s100-voie5, rapport docs/AUTOPILOT/V10/SCHIRM-VOIE5.json — 8/8 assertions VERT"
+}

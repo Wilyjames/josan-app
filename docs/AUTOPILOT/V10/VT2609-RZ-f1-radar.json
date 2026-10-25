@@ -1,0 +1,76 @@
+{
+  "joue_le": "2026-09-11T16:12:05.980Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-verwaltung",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-verwaltung",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-07T09:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-verwaltung",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Verwaltung connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-07|verwaltung|radar-erneuerung · Controle du pupitre : apres les deux echeances (30.09 pour M06, 04.10  : FAIL — le radar « WER IST NICHT PLANBAR » compte 1"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_personal_kosten_dokumente_scheine": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 24
+        },
+        "geste:2026-10-07|verwaltung|radar-erneuerung": {
+          "statut": "FAIL",
+          "lu": {
+            "uhr": "2026-10-07T07:00:09.436Z",
+            "radar": {
+              "nicht_planbar_n": 1,
+              "nicht_planbar": "🚫 WER IST NICHT PLANBAR (1) 👤 M02 Emre Kaya GESPERRT FÜR SI, HIB 🔒 Prüfungsschein 100 SI Sicherungsposten (fehlt) — nicht planbar als SI · Prüfungsschein 375 HIB Hilfsbediener (fehlt) — nicht planbar als HIB",
+              "laeuft_ab": "⏳ LÄUFT DEMNÄCHST AB (0) ⏳ Kein Dokument in der Warnfenster-Zone (J-30/J-7)."
+            },
+            "hommes": {
+              "M06 Andrei Popescu": {
+                "funktionen": [
+                  "🧩 200 ARB EINSATZBEREIT",
+                  "🧩 225 ARB W EINSATZBEREIT",
+                  "🧩 250 BE EINSATZBEREIT",
+                  "🧩 325 BÜP EINSATZBEREIT",
+                  "🧩 375 HIB EINSATZBEREIT"
+                ],
+                "gesperrt": 0,
+                "untersuchungen": [
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG ABGELAUFEN · 7 TAGE ÜBERFÄLLIG 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 30.09.26 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ung",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig 🔒 Medizinisch — Inhalt ",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausgestellt: 30.09.26 ⏳ bis: 30.09.27 ✓ GEPRÜFT · P-ROLLE-VERWALTUNG@JOSAN-TEST.INVALID · 30.09.2026, 17:00 ? unklar✕ ungültig 🔒 Medizinisc"
+                ]
+              },
+              "M12 Ioana Dumitru": {
+                "funktionen": [
+                  "🧩 100 SI EINSATZBEREIT",
+                  "🧩 200 ARB EINSATZBEREIT",
+                  "🧩 225 ARB W EINSATZBEREIT",
+                  "🧩 300 SAS EINSATZBEREIT",
+                  "🧩 375 HIB EINSATZBEREIT"
+                ],
+                "gesperrt": 0,
+                "untersuchungen": [
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG ABGELAUFEN · 3 TAGE ÜBERFÄLLIG 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 04.10.26 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig ",
+                  "🔒 Bahnarzt-Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausgestellt: 04.10.26 ⏳ bis: 04.10.27 ✓ GEPRÜFT · P-ROLLE-VERWALTUNG@JOSAN-TEST.INVALID · 04.10.2026, 17:00 ? unklar✕ ungültig 🔒 Medizinisch — In",
+                  "🔒 Psychologische Untersuchung ⚠ VORAUSSETZUNG GÜLTIG 🗑 📅 ausgestellt: 15.01.26 ⏳ bis: 31.12.27 ✓ GEPRÜFT · VT2609 VERWALTUNG · PETRA SOMMER · 23.09.2026, 00:00 ? unklar✕ ungültig 🔒 Medizinisch — I"
+                ]
+              }
+            }
+          },
+          "grund": "le radar « WER IST NICHT PLANBAR » compte 1"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

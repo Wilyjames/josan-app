@@ -1,0 +1,66 @@
+{
+  "joue_le": "2026-09-11T15:51:41.324Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-lnb",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-lnb",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-07T08:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-lnb",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session lnb connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-07|lnb|0 · Fin de l'Abschnitt 3 : 7 LN — Klärung, akzeptiert, Rechnung zugeordnet : PASS"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_planung_leistungsnachweise": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 13
+        },
+        "geste:2026-10-07|lnb|0": {
+          "statut": "PASS",
+          "lu": {
+            "klaerung": {
+              "statut": "PASS",
+              "lu": "Mi 07.10.26 🛠 VT2609-B01 Frankfurt 📄 ANGEFORDERT OHNE LN OHNE RE 08:00-17:16 · DB InfraGO · RB Mitte · A-VT2609-9001 · Erfolgreich ⭐ M03 Camille Perrin 📨 Sakra anschreiben 📱 per WhatsApp erhalten ✓ € RE setzen ✓ ❓ Einsatzleitung fragen ❓ LN-Management: Son",
+              "grund": ""
+            },
+            "akzeptiert": {
+              "statut": "PASS",
+              "lu": "Mi 07.10.26 🛠 VT2609-B02 Mannheim ✓ AKZEPTIERT QUELLE: 🦺 SAKRA OHNE RE 08:00-15:32 · DB InfraGO · RB Südwest · A-VT2609-9002 · Erfolgreich ⭐ M09 Mehmet Yıldız ↩ Entscheidung zurücknehmen ⛓ Baustelle entfallen — entkoppeln € RE setzen ✓ ❓ Einsatzleitung frage",
+              "grund": "",
+              "ecritures_en_vol_apres_le_clic": 1,
+              "attente_des_ecritures": {
+                "ok": true,
+                "sekunden": 1,
+                "inFlight": 0
+              },
+              "kasten_uhrzeit": "08:00-15:32",
+              "avant_le_geste": "Mi 07.10.26 🛠 VT2609-B02 Mannheim 📄 ANGEFORDERT OHNE LN OHNE RE 08:00-15:32 · DB InfraGO · RB Südwest · A-VT2609-9002 · Erfolgreich ⭐ M09 Mehmet Yıldız 📨 Sak",
+              "sans_rechargement": "Mi 07.10.26 🛠 VT2609-B02 Mannheim 📄 ANGEFORDERT OHNE LN OHNE RE 08:00-15:32 · DB InfraGO · RB Südwest · A-VT2609-9002 · Erfolgreich ⭐ M09 Mehmet Yıldız 📨 Sak",
+              "toasts": []
+            },
+            "rechnungen_zugeordnet_lues": {
+              "lignes": [
+                "VT2609-B07 Kaiserslautern NR. RE-VT2609-9007 18700,00 € · im Register RE ✓ ✕ aufheben",
+                "VT2609-B05 Darmstadt NR. RE-VT2609-9005 21000,00 € · im Register · manuell · LN-Management RE ✓ ✕ aufheben",
+                "VT2609-B03 Karlsruhe NR. RE-VT2609-9003-N1 2600,00 € · im Register · manuell · LN-Management RE ✓ ✕ aufheben"
+              ],
+              "nb": 3
+            }
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

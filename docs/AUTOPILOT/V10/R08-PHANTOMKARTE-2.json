@@ -1,0 +1,65 @@
+{
+  "am": "2026-08-28T18:59:58.005Z",
+  "nom": "P-R08-DOPPEL",
+  "jour_choisi": "Do",
+  "erreurs_console": [],
+  "etape1_kasten_neuf": "kasten-3-16",
+  "etape3_detail": {
+    "id": "kasten-3-16",
+    "chips_actifs": [
+      "Do"
+    ],
+    "panneaux_de_jour": 1
+  },
+  "etape4_cartes": [
+    {
+      "jour": "Mo",
+      "texte": "⇥ MO–DO · 2 TAGE P-R08-DOPPEL × LN RE LO 0/0"
+    },
+    {
+      "jour": "Do",
+      "texte": "⇥ MO–DO · 2 TAGE P-R08-DOPPEL × 07:00-15:00 LN RE LO 0/0"
+    }
+  ],
+  "etape4_identite": [
+    {
+      "jour": "Mo",
+      "detail": {
+        "id": "kasten-3-16",
+        "nom_affiche": "P-R08-DOPPEL",
+        "chips_actifs": [
+          "Do"
+        ],
+        "panneaux_de_jour": 1
+      }
+    },
+    {
+      "jour": "Do",
+      "detail": {
+        "id": "kasten-3-16",
+        "nom_affiche": "P-R08-DOPPEL",
+        "chips_actifs": [
+          "Do"
+        ],
+        "panneaux_de_jour": 1
+      }
+    }
+  ],
+  "etape5_boite": "🗑 Diese Schicht wirklich löschen? × Montag · P-R08-DOPPEL Niemand ist an diesem Tag eingeplant. · Die Baustelle selbst bleibt bestehen — nur dieser Tag wird geleert. Abbrechen OK, Schicht löschen",
+  "etape5_reste": [
+    {
+      "jour": "Do",
+      "texte": "P-R08-DOPPEL × 07:00-15:00 LN RE LO 0/0"
+    }
+  ],
+  "contre_epreuve_heritee": [
+    {
+      "jour": "Mo",
+      "texte": "P-R08-BAUSTELLE × LN RE LO 0/0"
+    },
+    {
+      "jour": "Sa",
+      "texte": "P-R08-BAUSTELLE × 07:00-15:00 P- P-R01-VOLLZEIT 100 SI LN RE LO 0/1"
+    }
+  ]
+}

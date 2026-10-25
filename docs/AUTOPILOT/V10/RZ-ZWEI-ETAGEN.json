@@ -1,0 +1,194 @@
+{
+  "joue_le": "2026-09-12T11:51:19.738Z",
+  "rapport": "RZ-ZWEI-ETAGEN.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lohn --profilname lohn --filtre rz-zwei-etagen-beweis",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-zwei-etagen-beweis",
+      "origine": "Wortlaut 213 bis (12.09.2026) · le semis se voit à l'écran, et les portes fermées le sont depuis la console du navigateur",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "la mesure se fait sur le monde de TEST et pas ailleurs (lu : « staging »)"
+        },
+        {
+          "ok": true,
+          "phrase": "la clef publique du navigateur est lisible, sinon la console ne peut rien demander"
+        },
+        {
+          "ok": true,
+          "phrase": "« la paie par kv_json » est refusé à un compte ordinaire pour défaut de droit (statut 401, code 42501, lu : {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"permission denied for function kv_js)"
+        },
+        {
+          "ok": true,
+          "phrase": "« le personnel par kv_json » est refusé à un compte ordinaire pour défaut de droit (statut 401, code 42501, lu : {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"permission denied for function kv_js)"
+        },
+        {
+          "ok": true,
+          "phrase": "« les propositions de note » est refusé à un compte ordinaire pour défaut de droit (statut 401, code 42501, lu : {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role w)"
+        },
+        {
+          "ok": true,
+          "phrase": "« les depositions » est refusé à un compte ordinaire pour défaut de droit (statut 401, code 42501, lu : {\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role w)"
+        },
+        {
+          "ok": true,
+          "phrase": "« le plan des lieux » est refusé à un compte ordinaire pour défaut de droit (statut 401, code 42501, lu : {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"permission denied for function ueber)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'écran de réception montre les conversations semées, donc le semis EST dans l'app et le n°442 tient (cherchés : [\"M01 Jonas Weber\",\"M02 Emre Kaya\"], vus : [\"M01 Jonas Weber\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "la marque du semis se lit à l'écran, ce qui la rend reconnaissable et effaçable à l'œil"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "BrHHtdne",
+          "seite": "BrHHtdne",
+          "nachgeladen": 0
+        },
+        "welt": {
+          "umgebung": "staging",
+          "cle_gefunden": true
+        },
+        "verbotene_tueren": [
+          {
+            "nom": "la paie par kv_json",
+            "statut": 401,
+            "code": "42501",
+            "anfang": "{\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"permission denied for function kv_js"
+          },
+          {
+            "nom": "le personnel par kv_json",
+            "statut": 401,
+            "code": "42501",
+            "anfang": "{\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"permission denied for function kv_js"
+          },
+          {
+            "nom": "les propositions de note",
+            "statut": 401,
+            "code": "42501",
+            "anfang": "{\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role w"
+          },
+          {
+            "nom": "les depositions",
+            "statut": 401,
+            "code": "42501",
+            "anfang": "{\"code\":\"42501\",\"details\":null,\"hint\":\"Grant the required privileges to the current role w"
+          },
+          {
+            "nom": "le plan des lieux",
+            "statut": 401,
+            "code": "42501",
+            "anfang": "{\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"permission denied for function ueber"
+          }
+        ],
+        "mitteilungen_geoeffnet": "Baustellen-Postfach",
+        "posteingang": {
+          "karten": [],
+          "anfang": "STEUERUNG Monat & Statistik PLANUNG 2 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 2 KOMMUNIKATION 1 Bestätigungen Durchführung Mitteilungen 1 Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Monat Stundenlöhne PROTOKOLL Dokumentation TEAM Mein Konto Showroom 🌙 100 % 🔑 Wie im Haus Standard System Gut le"
+        },
+        "geseehene_faeden": [
+          "M01 Jonas Weber"
+        ]
+      },
+      "console_erreurs": [],
+      "ladungen": 2,
+      "console_absorbiert": [
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/",
+          "warum": "les cinq portes fermées que CETTE sonde interroge exprès répondent 401 : c'est la preuve cherchée, pas un défaut produit. S'y ajoute la requête de reconnaissance de la clef publique, qui essaie les deux mondes et se fait refuser par celui qui n'est pas le sien."
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/",
+          "warum": "les cinq portes fermées que CETTE sonde interroge exprès répondent 401 : c'est la preuve cherchée, pas un défaut produit. S'y ajoute la requête de reconnaissance de la clef publique, qui essaie les deux mondes et se fait refuser par celui qui n'est pas le sien."
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/kv_json",
+          "warum": "les cinq portes fermées que CETTE sonde interroge exprès répondent 401 : c'est la preuve cherchée, pas un défaut produit. S'y ajoute la requête de reconnaissance de la clef publique, qui essaie les deux mondes et se fait refuser par celui qui n'est pas le sien."
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/kv_json",
+          "warum": "les cinq portes fermées que CETTE sonde interroge exprès répondent 401 : c'est la preuve cherchée, pas un défaut produit. S'y ajoute la requête de reconnaissance de la clef publique, qui essaie les deux mondes et se fait refuser par celui qui n'est pas le sien."
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/ma_noten_vorschlaege?select=*&limit=1",
+          "warum": "les cinq portes fermées que CETTE sonde interroge exprès répondent 401 : c'est la preuve cherchée, pas un défaut produit. S'y ajoute la requête de reconnaissance de la clef publique, qui essaie les deux mondes et se fait refuser par celui qui n'est pas le sien."
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/stellungnahme_antworten?select=*&limit=1",
+          "warum": "les cinq portes fermées que CETTE sonde interroge exprès répondent 401 : c'est la preuve cherchée, pas un défaut produit. S'y ajoute la requête de reconnaissance de la clef publique, qui essaie les deux mondes et se fait refuser par celui qui n'est pas le sien."
+        },
+        {
+          "zeile": "Failed to load resource: the server responded with a status of 401 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/uebernahme_kontrolle",
+          "warum": "les cinq portes fermées que CETTE sonde interroge exprès répondent 401 : c'est la preuve cherchée, pas un défaut produit. S'y ajoute la requête de reconnaissance de la clef publique, qui essaie les deux mondes et se fait refuser par celui qui n'est pas le sien."
+        }
+      ]
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lohn",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 2,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Hallo 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-12T12:45:00.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lohn\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "lohn",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

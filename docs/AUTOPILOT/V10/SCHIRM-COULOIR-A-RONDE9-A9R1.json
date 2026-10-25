@@ -1,0 +1,2350 @@
+{
+  "joue_le": "2026-09-04T05:29:37.042Z",
+  "rapport": "SCHIRM-COULOIR-A-RONDE9-A9R1.json",
+  "aufruf": "--serveur --url http://localhost:4194 --profil C:/Users/wilfr/JosanV10/couloirs/profil-SCHIRMA9 --filtre a9-r1",
+  "base": "http://localhost:4194",
+  "mode": "LOKAL",
+  "geplant": 9,
+  "sondes": [
+    {
+      "nom": "a9-r10-durchfuehrung-oeil",
+      "origine": "R10 · A9 points (a) et (b) — Durchführung : trois feux distincts sans la couleur, contraste >=4,5:1, boutons opposes >=44px et >=8px d'ecart",
+      "verdict": "OHNE MESSUNG",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil V10 arrive connecte"
+        },
+        {
+          "ok": true,
+          "phrase": "le role master est actif (l'ecran Durchführung lui est offert — App.jsx l.1513)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'ecran « Durchführung » se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "r10-durchfuehrung @ arbeitsplatz1280 (1280px) — L1 : aucun defilement horizontal du corps de page"
+        },
+        {
+          "ok": true,
+          "phrase": "r10-durchfuehrung @ arbeitsplatz1280 — L3 : tout tableau plus large que son cadre defile dans un ancetre a overflow-x (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r10-durchfuehrung @ arbeitsplatz1280 — aucun montant tronque dans sa boite (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r10-durchfuehrung @ handy390 (390px) — L1 : aucun defilement horizontal du corps de page"
+        },
+        {
+          "ok": true,
+          "phrase": "r10-durchfuehrung @ handy390 — L3 : tout tableau plus large que son cadre defile dans un ancetre a overflow-x (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r10-durchfuehrung @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 175 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+        },
+        {
+          "ok": true,
+          "phrase": "r10-durchfuehrung @ handy390 — aucun montant tronque dans sa boite (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "les feux ne sont pas portes par la SEULE couleur — 2 famille(s) de statut lue(s) [\"slate:○ NOCH NICHT BESTÄTIGT\",\"red:NOCH NICHT GEMELDET\"] ; 0 chip(s) sans rien a lire : [] ; 0 famille(s) confondue(s) sans la couleur : []"
+        },
+        {
+          "ok": true,
+          "phrase": "chaque chip de statut est lisible au soleil, contraste >= 4,5:1 — 0 fautif(s) : []"
+        },
+        {
+          "ok": null,
+          "ohne_messung": true,
+          "phrase": "a9-r10-durchfuehrung-oeil @ r10-durchfuehrung_arbeitsplatz1280 — L2 : SANS MESURE — L2 (loi du pouce) sur a9-r10-durchfuehrung-oeil @ r10-durchfuehrung_arbeitsplatz1280 — cibles interactives visibles : 0 objet(s) lu(s) a l'ecran, il en faut au moins 1 pour conclure ; l'instrument n'a pas dit combien cet ecran en attendait — c'est le premier defaut a reparer (K-1928 : un verdict rendu sur zero objet n'est pas une preuve, c'est une absence de mesure deguisee en preuve). [0 fautif(s) juge(s) sur 0 cible(s) lue(s), dont 0 sous 44 px a la boite brute, 0 hors cible (doigt traversant)]"
+        }
+      ],
+      "mesures": {
+        "r10_navigation": {
+          "ok": true,
+          "aktiv": "Durchführung",
+          "gewollt": "Durchführung"
+        },
+        "r10-durchfuehrung_arbeitsplatz1280": {
+          "L1": true,
+          "L2": {
+            "verdict": true,
+            "fautifs": [],
+            "hors_cible": [],
+            "fautifs_roh_nb": 0,
+            "ziele_nb": 0,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+          },
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 0,
+          "tables": 0,
+          "montants_coupes": []
+        },
+        "r10-durchfuehrung_handy390": {
+          "L1": true,
+          "L2": {
+            "verdict": true,
+            "fautifs": [],
+            "hors_cible": [],
+            "fautifs_roh_nb": 0,
+            "ziele_nb": 175,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+          },
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 0,
+          "tables": 0,
+          "montants_coupes": [],
+          "L2_urteil": {
+            "zustand": "OUI",
+            "ziele": 175,
+            "grund": null
+          }
+        },
+        "r10-durchfuehrung_handy390_L2_urteil": {
+          "zustand": "OUI",
+          "ziele": 175,
+          "grund": null
+        },
+        "r10_feux_arbeitsplatz": {
+          "chips": [
+            {
+              "texte": "",
+              "classe": "logo-chip",
+              "glyphes": [],
+              "kontrast": 1.85,
+              "couleur": "rgb(212, 188, 133)",
+              "fond": "rgb(255, 255, 255)"
+            },
+            {
+              "texte": "○ NOCH NICHT BESTÄTIGT",
+              "classe": "kf-chip slate",
+              "glyphes": [
+                "○"
+              ],
+              "kontrast": 15.09,
+              "couleur": "rgb(26, 39, 56)",
+              "fond": "rgba(0, 0, 0, 0)"
+            },
+            {
+              "texte": "NOCH NICHT GEMELDET",
+              "classe": "wchip red",
+              "glyphes": [],
+              "kontrast": 5.82,
+              "couleur": "rgb(162, 51, 47)",
+              "fond": "rgb(247, 233, 231)"
+            }
+          ],
+          "corps": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle"
+        },
+        "r10_feux_urteil": {
+          "zustand": "OUI",
+          "familien": {
+            "slate": {
+              "lectures": [
+                "○ NOCH NICHT BESTÄTIGT"
+              ],
+              "glyphes": [
+                "○"
+              ]
+            },
+            "red": {
+              "lectures": [
+                "NOCH NICHT GEMELDET"
+              ],
+              "glyphes": []
+            }
+          },
+          "kollisionen": [],
+          "stumme": []
+        },
+        "r10_chips_sous_le_seuil": [],
+        "r10_boutons_opposes_handy390": [],
+        "r10_aucun_bouton_a_trancher": true
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    },
+    {
+      "nom": "a9-r11-material-radar-oeil",
+      "origine": "R11 · A9 point (1) — Bestand & Radar : « Verfügbar » jamais negatif (renvoi (d) des 31 decisions) + loi du pouce au telephone",
+      "verdict": "OHNE MESSUNG",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil V10 arrive connecte"
+        },
+        {
+          "ok": true,
+          "phrase": "le role master est actif (le groupe PLANUNG lui est offert)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'ecran « Material-QR » (MaterialVerfolgung) se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "l'ecran porte un texte (ni blanc ni squelette) — 260 caracteres lus"
+        },
+        {
+          "ok": true,
+          "phrase": "r11-material-qr @ arbeitsplatz1280 (1280px) — L1 : aucun defilement horizontal du corps de page"
+        },
+        {
+          "ok": true,
+          "phrase": "r11-material-qr @ arbeitsplatz1280 — L3 : tout tableau plus large que son cadre defile dans un ancetre a overflow-x (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r11-material-qr @ arbeitsplatz1280 — aucun montant tronque dans sa boite (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r11-material-qr @ handy390 (390px) — L1 : aucun defilement horizontal du corps de page"
+        },
+        {
+          "ok": true,
+          "phrase": "r11-material-qr @ handy390 — L3 : tout tableau plus large que son cadre defile dans un ancetre a overflow-x (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r11-material-qr @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 175 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+        },
+        {
+          "ok": true,
+          "phrase": "r11-material-qr @ handy390 — aucun montant tronque dans sa boite (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r11-material-qr @ handy360 (360px) — L1 : aucun defilement horizontal du corps de page"
+        },
+        {
+          "ok": true,
+          "phrase": "r11-material-qr @ handy360 — L3 : tout tableau plus large que son cadre defile dans un ancetre a overflow-x (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r11-material-qr @ handy360 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 175 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+        },
+        {
+          "ok": true,
+          "phrase": "r11-material-qr @ handy360 — aucun montant tronque dans sa boite (fautifs : [])"
+        },
+        {
+          "ok": null,
+          "ohne_messung": true,
+          "phrase": "a9-r11-material-radar-oeil @ r11-material-qr_arbeitsplatz1280 — L2 : SANS MESURE — L2 (loi du pouce) sur a9-r11-material-radar-oeil @ r11-material-qr_arbeitsplatz1280 — cibles interactives visibles : 0 objet(s) lu(s) a l'ecran, il en faut au moins 1 pour conclure ; l'instrument n'a pas dit combien cet ecran en attendait — c'est le premier defaut a reparer (K-1928 : un verdict rendu sur zero objet n'est pas une preuve, c'est une absence de mesure deguisee en preuve). [0 fautif(s) juge(s) sur 0 cible(s) lue(s), dont 0 sous 44 px a la boite brute, 0 hors cible (doigt traversant)]"
+        }
+      ],
+      "mesures": {
+        "r11_navigation": {
+          "ok": true,
+          "aktiv": "Material-QR",
+          "gewollt": "Material-QR"
+        },
+        "r11_bestand": {
+          "tableaux": 1,
+          "colonne_verfuegbar": null,
+          "cellules": [],
+          "negatifs": [],
+          "defekt": [
+            "— alle Status — Ausgabe geplant Ausgabe in Prüfung Rückgabe in Prüfung"
+          ],
+          "corps": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 5 Woc"
+        },
+        "r11_colonne_absente": "aucune colonne « Verfügbar » a l'ecran de depart (en-tetes lus dans 1 tableau(x)) : l'onglet Bestand n'est pas celui qui s'ouvre en premier",
+        "r11-material-qr_arbeitsplatz1280": {
+          "L1": true,
+          "L2": {
+            "verdict": true,
+            "fautifs": [],
+            "hors_cible": [],
+            "fautifs_roh_nb": 0,
+            "ziele_nb": 0,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+          },
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 0,
+          "tables": 1,
+          "montants_coupes": []
+        },
+        "r11-material-qr_handy390": {
+          "L1": true,
+          "L2": {
+            "verdict": true,
+            "fautifs": [],
+            "hors_cible": [],
+            "fautifs_roh_nb": 0,
+            "ziele_nb": 175,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+          },
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 0,
+          "tables": 1,
+          "montants_coupes": [],
+          "L2_urteil": {
+            "zustand": "OUI",
+            "ziele": 175,
+            "grund": null
+          }
+        },
+        "r11-material-qr_handy390_L2_urteil": {
+          "zustand": "OUI",
+          "ziele": 175,
+          "grund": null
+        },
+        "r11-material-qr_handy360": {
+          "L1": true,
+          "L2": {
+            "verdict": true,
+            "fautifs": [],
+            "hors_cible": [],
+            "fautifs_roh_nb": 0,
+            "ziele_nb": 175,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+          },
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 0,
+          "tables": 1,
+          "montants_coupes": [],
+          "L2_urteil": {
+            "zustand": "OUI",
+            "ziele": 175,
+            "grund": null
+          }
+        },
+        "r11-material-qr_handy360_L2_urteil": {
+          "zustand": "OUI",
+          "ziele": 175,
+          "grund": null
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    },
+    {
+      "nom": "a9-r12-fuhrpark-oeil",
+      "origine": "R12 · A9 points (2)(3)(7) — fzzuord en LECTURE pour kraftstoff et einsatzleiter, marque « TÜV abgelaufen » sur l'option du vehicule expire",
+      "verdict": "OHNE MESSUNG",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil V10 arrive connecte"
+        },
+        {
+          "ok": true,
+          "phrase": "le role master est actif (le groupe FUHRPARK lui est offert)"
+        },
+        {
+          "ok": true,
+          "phrase": "« Kfz-Kosten » offre le choix d'un vehicule (options lues : 12)"
+        },
+        {
+          "ok": true,
+          "phrase": "« Versicherung » offre le choix d'un vehicule (options lues : 12)"
+        },
+        {
+          "ok": true,
+          "phrase": "« Ereignisse » offre le choix d'un vehicule (options lues : 61)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'ecran « Auto ↔ Mitarbeiter » (fzzuord) se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "r12-fzzuord @ arbeitsplatz1280 (1280px) — L1 : aucun defilement horizontal du corps de page"
+        },
+        {
+          "ok": true,
+          "phrase": "r12-fzzuord @ arbeitsplatz1280 — L3 : tout tableau plus large que son cadre defile dans un ancetre a overflow-x (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r12-fzzuord @ arbeitsplatz1280 — aucun montant tronque dans sa boite (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r12-fzzuord @ handy390 (390px) — L1 : aucun defilement horizontal du corps de page"
+        },
+        {
+          "ok": true,
+          "phrase": "r12-fzzuord @ handy390 — L3 : tout tableau plus large que son cadre defile dans un ancetre a overflow-x (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r12-fzzuord @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 548 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+        },
+        {
+          "ok": true,
+          "phrase": "r12-fzzuord @ handy390 — aucun montant tronque dans sa boite (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r12-fzzuord @ handy360 (360px) — L1 : aucun defilement horizontal du corps de page"
+        },
+        {
+          "ok": true,
+          "phrase": "r12-fzzuord @ handy360 — L3 : tout tableau plus large que son cadre defile dans un ancetre a overflow-x (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r12-fzzuord @ handy360 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 548 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+        },
+        {
+          "ok": true,
+          "phrase": "r12-fzzuord @ handy360 — aucun montant tronque dans sa boite (fautifs : [])"
+        },
+        {
+          "ok": null,
+          "ohne_messung": true,
+          "phrase": "a9-r12-fuhrpark-oeil @ r12-fzzuord_arbeitsplatz1280 — L2 : SANS MESURE — L2 (loi du pouce) sur a9-r12-fuhrpark-oeil @ r12-fzzuord_arbeitsplatz1280 — cibles interactives visibles : 0 objet(s) lu(s) a l'ecran, il en faut au moins 1 pour conclure ; l'instrument n'a pas dit combien cet ecran en attendait — c'est le premier defaut a reparer (K-1928 : un verdict rendu sur zero objet n'est pas une preuve, c'est une absence de mesure deguisee en preuve). [0 fautif(s) juge(s) sur 0 cible(s) lue(s), dont 0 sous 44 px a la boite brute, 0 hors cible (doigt traversant)]"
+        }
+      ],
+      "mesures": {
+        "r12_tuev_Kfz-Kosten": {
+          "options_nb": 12,
+          "options": [
+            "Deutsch",
+            "Français",
+            "English",
+            "Türkçe",
+            "Polski",
+            "Română",
+            "Deutsch",
+            "Français",
+            "English",
+            "Türkçe",
+            "Polski",
+            "Română"
+          ],
+          "options_marquees": [],
+          "mot_dans_la_page": false
+        },
+        "r12_tuev_Versicherung": {
+          "options_nb": 12,
+          "options": [
+            "Deutsch",
+            "Français",
+            "English",
+            "Türkçe",
+            "Polski",
+            "Română",
+            "Deutsch",
+            "Français",
+            "English",
+            "Türkçe",
+            "Polski",
+            "Română"
+          ],
+          "options_marquees": [],
+          "mot_dans_la_page": false
+        },
+        "r12_tuev_Ereignisse": {
+          "options_nb": 61,
+          "options": [
+            "Deutsch",
+            "Français",
+            "English",
+            "Türkçe",
+            "Polski",
+            "Română",
+            "Deutsch",
+            "Français",
+            "English",
+            "Türkçe",
+            "Polski",
+            "Română",
+            "— alle Fahrzeuge —",
+            "DA-AB 1070 · DA-AB 1070",
+            "DA-AB 1100 · Opel Astra",
+            "DA-AB 1130 · Ford Focus",
+            "DA-AB 1160 · Fiat/Suzuki",
+            "DA-AB 1170 · Citroen",
+            "DA-AB 1220 · Mercedes-Benz",
+            "DA-AB 1221 · Peugeot Cabrio",
+            "DA-AB 1230 · Fiat Grande Punto",
+            "DA-AB 1280 · Ford Mondeo",
+            "DA-AB 1350 · SEAT",
+            "DA-AB 1500 · Mercedes-Benz",
+            "DA-AB 1750 · SEAT",
+            "DA-AB 2070 · WV — ⚠ TÜV abgelaufen",
+            "DA-AB 3150 · SEAT",
+            "DA-AB 3200 · SEAT",
+            "DA-AB 3250 · DA-AB 3250",
+            "DA-AB 3350 · SEAT"
+          ],
+          "options_marquees": [
+            "DA-AB 2070 · WV — ⚠ TÜV abgelaufen",
+            "DA-AB 4100 · Mercedes-Benz — ⚠ TÜV abgelaufen",
+            "DA-ERB 550 · Honda — ⚠ TÜV abgelaufen",
+            "FINALTEST-FZ-02 · FINALTEST TÜV heute — ⚠ TÜV abgelaufen",
+            "P-N344-FZ · P-N344 TUEV 5 Tage — ⚠ TÜV abgelaufen",
+            "P-R12-FLOTTE — ⚠ TÜV abgelaufen"
+          ],
+          "mot_dans_la_page": true
+        },
+        "r12_tuev_marque_vue": true,
+        "r12_navigation_fzzuord": {
+          "ok": true,
+          "aktiv": "Auto ↔ Mitarbeiter",
+          "gewollt": "Auto ↔ Mitarbeiter"
+        },
+        "r12-fzzuord_arbeitsplatz1280": {
+          "L1": true,
+          "L2": {
+            "verdict": true,
+            "fautifs": [],
+            "hors_cible": [],
+            "fautifs_roh_nb": 0,
+            "ziele_nb": 0,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+          },
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 0,
+          "tables": 2,
+          "montants_coupes": []
+        },
+        "r12-fzzuord_handy390": {
+          "L1": true,
+          "L2": {
+            "verdict": true,
+            "fautifs": [],
+            "hors_cible": [],
+            "fautifs_roh_nb": 0,
+            "ziele_nb": 548,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+          },
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 0,
+          "tables": 2,
+          "montants_coupes": [],
+          "L2_urteil": {
+            "zustand": "OUI",
+            "ziele": 548,
+            "grund": null
+          }
+        },
+        "r12-fzzuord_handy390_L2_urteil": {
+          "zustand": "OUI",
+          "ziele": 548,
+          "grund": null
+        },
+        "r12-fzzuord_handy360": {
+          "L1": true,
+          "L2": {
+            "verdict": true,
+            "fautifs": [],
+            "hors_cible": [],
+            "fautifs_roh_nb": 0,
+            "ziele_nb": 548,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+          },
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 0,
+          "tables": 2,
+          "montants_coupes": [],
+          "L2_urteil": {
+            "zustand": "OUI",
+            "ziele": 548,
+            "grund": null
+          }
+        },
+        "r12-fzzuord_handy360_L2_urteil": {
+          "zustand": "OUI",
+          "ziele": 548,
+          "grund": null
+        },
+        "r12_profils_offerts": {
+          "ok": true,
+          "offerts": [
+            "👑 Administrator",
+            "Abmelden"
+          ]
+        },
+        "r12_roles_sans_mesure": "points (2) et (3) NON MESURES : aucun des roles [\"Kraftstoff\",\"Einsatzleiter\",\"Einsatzleitung\"] n'est offert a ce compte — la porte propose [\"👑 Administrator\",\"Abmelden\"]. Il y faut un compte porteur de ces droles."
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    },
+    {
+      "nom": "a9-r13-unterkunft-oeil",
+      "origine": "R13 · A9 point (b) — Unterkunft au telephone : aucun montant tronque, aucun debordement horizontal, chips lisibles",
+      "verdict": "OHNE MESSUNG",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil V10 arrive connecte"
+        },
+        {
+          "ok": true,
+          "phrase": "le role master est actif (l'ecran Unterkunft lui est offert)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'ecran « Unterkunft » se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "r13-unterkunft @ arbeitsplatz1280 (1280px) — L1 : aucun defilement horizontal du corps de page"
+        },
+        {
+          "ok": true,
+          "phrase": "r13-unterkunft @ arbeitsplatz1280 — L3 : tout tableau plus large que son cadre defile dans un ancetre a overflow-x (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r13-unterkunft @ arbeitsplatz1280 — aucun montant tronque dans sa boite (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r13-unterkunft @ handy390 (390px) — L1 : aucun defilement horizontal du corps de page"
+        },
+        {
+          "ok": true,
+          "phrase": "r13-unterkunft @ handy390 — L3 : tout tableau plus large que son cadre defile dans un ancetre a overflow-x (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r13-unterkunft @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 168 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+        },
+        {
+          "ok": true,
+          "phrase": "r13-unterkunft @ handy390 — aucun montant tronque dans sa boite (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r13-unterkunft @ handy360 (360px) — L1 : aucun defilement horizontal du corps de page"
+        },
+        {
+          "ok": true,
+          "phrase": "r13-unterkunft @ handy360 — L3 : tout tableau plus large que son cadre defile dans un ancetre a overflow-x (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r13-unterkunft @ handy360 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 168 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+        },
+        {
+          "ok": true,
+          "phrase": "r13-unterkunft @ handy360 — aucun montant tronque dans sa boite (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "la mosaique des KPI est rendue @ handy390 (chips lus : 29)"
+        },
+        {
+          "ok": true,
+          "phrase": "aucun chip de la mosaique n'est coupe @ handy390 (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "la mosaique des KPI est rendue @ handy360 (chips lus : 29)"
+        },
+        {
+          "ok": true,
+          "phrase": "aucun chip de la mosaique n'est coupe @ handy360 (fautifs : [])"
+        },
+        {
+          "ok": null,
+          "ohne_messung": true,
+          "phrase": "a9-r13-unterkunft-oeil @ r13-unterkunft_arbeitsplatz1280 — L2 : SANS MESURE — L2 (loi du pouce) sur a9-r13-unterkunft-oeil @ r13-unterkunft_arbeitsplatz1280 — cibles interactives visibles : 0 objet(s) lu(s) a l'ecran, il en faut au moins 1 pour conclure ; l'instrument n'a pas dit combien cet ecran en attendait — c'est le premier defaut a reparer (K-1928 : un verdict rendu sur zero objet n'est pas une preuve, c'est une absence de mesure deguisee en preuve). [0 fautif(s) juge(s) sur 0 cible(s) lue(s), dont 0 sous 44 px a la boite brute, 0 hors cible (doigt traversant)]"
+        }
+      ],
+      "mesures": {
+        "r13_navigation": {
+          "ok": true,
+          "aktiv": "Unterkunft",
+          "gewollt": "Unterkunft"
+        },
+        "r13-unterkunft_arbeitsplatz1280": {
+          "L1": true,
+          "L2": {
+            "verdict": true,
+            "fautifs": [],
+            "hors_cible": [],
+            "fautifs_roh_nb": 0,
+            "ziele_nb": 0,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+          },
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 0,
+          "tables": 0,
+          "montants_coupes": []
+        },
+        "r13-unterkunft_handy390": {
+          "L1": true,
+          "L2": {
+            "verdict": true,
+            "fautifs": [],
+            "hors_cible": [],
+            "fautifs_roh_nb": 0,
+            "ziele_nb": 168,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+          },
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 0,
+          "tables": 0,
+          "montants_coupes": [],
+          "L2_urteil": {
+            "zustand": "OUI",
+            "ziele": 168,
+            "grund": null
+          }
+        },
+        "r13-unterkunft_handy390_L2_urteil": {
+          "zustand": "OUI",
+          "ziele": 168,
+          "grund": null
+        },
+        "r13-unterkunft_handy360": {
+          "L1": true,
+          "L2": {
+            "verdict": true,
+            "fautifs": [],
+            "hors_cible": [],
+            "fautifs_roh_nb": 0,
+            "ziele_nb": 168,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+          },
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 0,
+          "tables": 0,
+          "montants_coupes": [],
+          "L2_urteil": {
+            "zustand": "OUI",
+            "ziele": 168,
+            "grund": null
+          }
+        },
+        "r13-unterkunft_handy360_L2_urteil": {
+          "zustand": "OUI",
+          "ziele": 168,
+          "grund": null
+        },
+        "r13_kpi_handy390": {
+          "chips_nb": 29,
+          "chips_coupes": [],
+          "chips_trop_bas": [
+            {
+              "texte": "BIS ZU 1000,00 €/MONAT",
+              "h": 20,
+              "w": 170,
+              "coupe": false,
+              "classe": "wchip green"
+            },
+            {
+              "texte": "ZUSAMMENLEGEN?",
+              "h": 20,
+              "w": 135,
+              "coupe": false,
+              "classe": "wchip green"
+            },
+            {
+              "texte": "ZUSAMMENLEGEN?",
+              "h": 20,
+              "w": 135,
+              "coupe": false,
+              "classe": "wchip green"
+            },
+            {
+              "texte": "ZUSAMMENLEGEN?",
+              "h": 20,
+              "w": 135,
+              "coupe": false,
+              "classe": "wchip green"
+            },
+            {
+              "texte": "KRITISCH LEER",
+              "h": 20,
+              "w": 106,
+              "coupe": false,
+              "classe": "wchip red"
+            },
+            {
+              "texte": "KRITISCH LEER",
+              "h": 20,
+              "w": 106,
+              "coupe": false,
+              "classe": "wchip red"
+            },
+            {
+              "texte": "KRITISCH LEER",
+              "h": 20,
+              "w": 106,
+              "coupe": false,
+              "classe": "wchip red"
+            },
+            {
+              "texte": "UNTERBELEGT",
+              "h": 20,
+              "w": 103,
+              "coupe": false,
+              "classe": "wchip amber"
+            }
+          ],
+          "page_scrollWidth": 390,
+          "page_clientWidth": 390,
+          "corps": "JOSAN COCKPIT ✕ GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustel"
+        },
+        "r13_kpi_handy360": {
+          "chips_nb": 29,
+          "chips_coupes": [],
+          "chips_trop_bas": [
+            {
+              "texte": "BIS ZU 1000,00 €/MONAT",
+              "h": 20,
+              "w": 170,
+              "coupe": false,
+              "classe": "wchip green"
+            },
+            {
+              "texte": "ZUSAMMENLEGEN?",
+              "h": 20,
+              "w": 135,
+              "coupe": false,
+              "classe": "wchip green"
+            },
+            {
+              "texte": "ZUSAMMENLEGEN?",
+              "h": 20,
+              "w": 135,
+              "coupe": false,
+              "classe": "wchip green"
+            },
+            {
+              "texte": "ZUSAMMENLEGEN?",
+              "h": 20,
+              "w": 135,
+              "coupe": false,
+              "classe": "wchip green"
+            },
+            {
+              "texte": "KRITISCH LEER",
+              "h": 20,
+              "w": 106,
+              "coupe": false,
+              "classe": "wchip red"
+            },
+            {
+              "texte": "KRITISCH LEER",
+              "h": 20,
+              "w": 106,
+              "coupe": false,
+              "classe": "wchip red"
+            },
+            {
+              "texte": "KRITISCH LEER",
+              "h": 20,
+              "w": 106,
+              "coupe": false,
+              "classe": "wchip red"
+            },
+            {
+              "texte": "UNTERBELEGT",
+              "h": 20,
+              "w": 103,
+              "coupe": false,
+              "classe": "wchip amber"
+            }
+          ],
+          "page_scrollWidth": 360,
+          "page_clientWidth": 360,
+          "corps": "JOSAN COCKPIT ✕ GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustel"
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    },
+    {
+      "nom": "a9-r15-kraftstoff-leitstand-oeil",
+      "origine": "R15 · A9 point (3) — Leitstand Kraftstoff : « bisher diesen Monat » nomme son euro (n246) + matrice de l'Oeil",
+      "verdict": "OHNE MESSUNG",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil V10 arrive connecte"
+        },
+        {
+          "ok": true,
+          "phrase": "le role master est actif (le groupe PLANUNG lui est offert)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'ecran « Kraftstoff » se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "l'ecran porte un texte (ni blanc ni squelette) — 260 caracteres lus"
+        },
+        {
+          "ok": true,
+          "phrase": "r15-kraftstoff @ arbeitsplatz1280 (1280px) — L1 : aucun defilement horizontal du corps de page"
+        },
+        {
+          "ok": true,
+          "phrase": "r15-kraftstoff @ arbeitsplatz1280 — L3 : tout tableau plus large que son cadre defile dans un ancetre a overflow-x (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r15-kraftstoff @ arbeitsplatz1280 — aucun montant tronque dans sa boite (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r15-kraftstoff @ handy390 (390px) — L1 : aucun defilement horizontal du corps de page"
+        },
+        {
+          "ok": true,
+          "phrase": "r15-kraftstoff @ handy390 — L3 : tout tableau plus large que son cadre defile dans un ancetre a overflow-x (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r15-kraftstoff @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 180 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+        },
+        {
+          "ok": true,
+          "phrase": "r15-kraftstoff @ handy390 — aucun montant tronque dans sa boite (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r15-kraftstoff @ handy360 (360px) — L1 : aucun defilement horizontal du corps de page"
+        },
+        {
+          "ok": true,
+          "phrase": "r15-kraftstoff @ handy360 — L3 : tout tableau plus large que son cadre defile dans un ancetre a overflow-x (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r15-kraftstoff @ handy360 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 180 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+        },
+        {
+          "ok": true,
+          "phrase": "r15-kraftstoff @ handy360 — aucun montant tronque dans sa boite (fautifs : [])"
+        },
+        {
+          "ok": null,
+          "ohne_messung": true,
+          "phrase": "a9-r15-kraftstoff-leitstand-oeil @ r15-kraftstoff_arbeitsplatz1280 — L2 : SANS MESURE — L2 (loi du pouce) sur a9-r15-kraftstoff-leitstand-oeil @ r15-kraftstoff_arbeitsplatz1280 — cibles interactives visibles : 0 objet(s) lu(s) a l'ecran, il en faut au moins 1 pour conclure ; l'instrument n'a pas dit combien cet ecran en attendait — c'est le premier defaut a reparer (K-1928 : un verdict rendu sur zero objet n'est pas une preuve, c'est une absence de mesure deguisee en preuve). [0 fautif(s) juge(s) sur 0 cible(s) lue(s), dont 0 sous 44 px a la boite brute, 0 hors cible (doigt traversant)]"
+        }
+      ],
+      "mesures": {
+        "r15_navigation": {
+          "ok": true,
+          "aktiv": "Kraftstoff 1",
+          "gewollt": "Kraftstoff"
+        },
+        "r15_euros": {
+          "euros": [
+            {
+              "texte": "5,76 €",
+              "contexte": "Vorschlag 5,76 €"
+            },
+            {
+              "texte": "8,62 €",
+              "contexte": "Vorschlag 8,62 €"
+            },
+            {
+              "texte": "7,00 €",
+              "contexte": "Freigegeben 7,00 €"
+            },
+            {
+              "texte": "6,98 €",
+              "contexte": "Vorschlag 6,98 €"
+            },
+            {
+              "texte": "6,98 €",
+              "contexte": "Freigegeben 6,98 €"
+            },
+            {
+              "texte": "6,98 €",
+              "contexte": "Vorschlag 6,98 €"
+            }
+          ],
+          "bisher_diesen_monat": null,
+          "mention_bisher": false,
+          "corps": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 5 Woc"
+        },
+        "r15_bisher_absent": "la mention « bisher diesen Monat » n'est pas a l'ecran de depart du Leitstand : elle vit sur l'onglet des Anfragen, qui n'est pas celui qui s'ouvre en premier",
+        "r15-kraftstoff_arbeitsplatz1280": {
+          "L1": true,
+          "L2": {
+            "verdict": true,
+            "fautifs": [],
+            "hors_cible": [],
+            "fautifs_roh_nb": 0,
+            "ziele_nb": 0,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+          },
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 0,
+          "tables": 0,
+          "montants_coupes": []
+        },
+        "r15-kraftstoff_handy390": {
+          "L1": true,
+          "L2": {
+            "verdict": true,
+            "fautifs": [],
+            "hors_cible": [],
+            "fautifs_roh_nb": 0,
+            "ziele_nb": 180,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+          },
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 0,
+          "tables": 0,
+          "montants_coupes": [],
+          "L2_urteil": {
+            "zustand": "OUI",
+            "ziele": 180,
+            "grund": null
+          }
+        },
+        "r15-kraftstoff_handy390_L2_urteil": {
+          "zustand": "OUI",
+          "ziele": 180,
+          "grund": null
+        },
+        "r15-kraftstoff_handy360": {
+          "L1": true,
+          "L2": {
+            "verdict": true,
+            "fautifs": [],
+            "hors_cible": [],
+            "fautifs_roh_nb": 0,
+            "ziele_nb": 180,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+          },
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 0,
+          "tables": 0,
+          "montants_coupes": [],
+          "L2_urteil": {
+            "zustand": "OUI",
+            "ziele": 180,
+            "grund": null
+          }
+        },
+        "r15-kraftstoff_handy360_L2_urteil": {
+          "zustand": "OUI",
+          "ziele": 180,
+          "grund": null
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    },
+    {
+      "nom": "a9-r16-mitteilungen-oeil",
+      "origine": "R16 · A9 points (2)(3) — la barre d'envoi des Mitteilungen : cible du pouce >= 44 px, et l'archive n'offre aucun champ",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil V10 arrive connecte"
+        },
+        {
+          "ok": true,
+          "phrase": "le role master est actif (le groupe KOMMUNIKATION lui est offert)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'ecran « Mitteilungen » se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "l'ecran porte un texte (ni blanc ni squelette) — 260 caracteres lus"
+        },
+        {
+          "ok": true,
+          "phrase": "r16-mitteilungen @ arbeitsplatz1280 (1280px) — L1 : aucun defilement horizontal du corps de page"
+        },
+        {
+          "ok": true,
+          "phrase": "r16-mitteilungen @ arbeitsplatz1280 — L3 : tout tableau plus large que son cadre defile dans un ancetre a overflow-x (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r16-mitteilungen @ arbeitsplatz1280 — aucun montant tronque dans sa boite (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r16-mitteilungen @ handy390 (390px) — L1 : aucun defilement horizontal du corps de page"
+        },
+        {
+          "ok": true,
+          "phrase": "r16-mitteilungen @ handy390 — L3 : tout tableau plus large que son cadre defile dans un ancetre a overflow-x (fautifs : [])"
+        },
+        {
+          "ok": false,
+          "phrase": "r16-mitteilungen @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 258 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 1 brut(s) sous 44 px, 1 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : [{\"t\":\"×\",\"px\":25,\"el\":\"25x44\",\"c\":\"edp-del\"}]"
+        },
+        {
+          "ok": true,
+          "phrase": "r16-mitteilungen @ handy390 — aucun montant tronque dans sa boite (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r16-mitteilungen @ handy360 (360px) — L1 : aucun defilement horizontal du corps de page"
+        },
+        {
+          "ok": true,
+          "phrase": "r16-mitteilungen @ handy360 — L3 : tout tableau plus large que son cadre defile dans un ancetre a overflow-x (fautifs : [])"
+        },
+        {
+          "ok": false,
+          "phrase": "r16-mitteilungen @ handy360 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 258 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 1 brut(s) sous 44 px, 1 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : [{\"t\":\"×\",\"px\":25,\"el\":\"25x44\",\"c\":\"edp-del\"}]"
+        },
+        {
+          "ok": true,
+          "phrase": "r16-mitteilungen @ handy360 — aucun montant tronque dans sa boite (fautifs : [])"
+        },
+        {
+          "ok": null,
+          "ohne_messung": true,
+          "phrase": "a9-r16-mitteilungen-oeil @ r16-mitteilungen_arbeitsplatz1280 — L2 : SANS MESURE — L2 (loi du pouce) sur a9-r16-mitteilungen-oeil @ r16-mitteilungen_arbeitsplatz1280 — cibles interactives visibles : 0 objet(s) lu(s) a l'ecran, il en faut au moins 1 pour conclure ; l'instrument n'a pas dit combien cet ecran en attendait — c'est le premier defaut a reparer (K-1928 : un verdict rendu sur zero objet n'est pas une preuve, c'est une absence de mesure deguisee en preuve). [0 fautif(s) juge(s) sur 0 cible(s) lue(s), dont 0 sous 44 px a la boite brute, 0 hors cible (doigt traversant)]"
+        }
+      ],
+      "mesures": {
+        "r16_navigation": {
+          "ok": true,
+          "aktiv": "Mitteilungen 1",
+          "gewollt": "Mitteilungen"
+        },
+        "r16_envoi_handy390": {
+          "boutons_envoi": [],
+          "boutons_nb": 252,
+          "champs_saisissables": [
+            {
+              "tag": "TEXTAREA",
+              "placeholder": "Text der Ankündigung …",
+              "disabled": false,
+              "readonly": false
+            }
+          ],
+          "dit_archiviert": false,
+          "corps": "JOSAN COCKPIT ✕ GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 5 W"
+        },
+        "r16_envoi_absent": "aucun bouton d'envoi a l'ecran de depart (252 boutons lus) : la barre d'envoi vit dans un fil OUVERT ; l'ouvrir exige un fil du sol du jour, la sonde n'en seme pas",
+        "r16-mitteilungen_arbeitsplatz1280": {
+          "L1": true,
+          "L2": {
+            "verdict": true,
+            "fautifs": [],
+            "hors_cible": [],
+            "fautifs_roh_nb": 0,
+            "ziele_nb": 0,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+          },
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 0,
+          "tables": 0,
+          "montants_coupes": []
+        },
+        "r16-mitteilungen_handy390": {
+          "L1": true,
+          "L2": {
+            "verdict": false,
+            "fautifs": [
+              {
+                "balise": "button",
+                "texte": "×",
+                "px": 25,
+                "w": 25,
+                "h": 44,
+                "element_wh": "25x44",
+                "classe": "edp-del",
+                "parent": "an-item-h"
+              }
+            ],
+            "hors_cible": [],
+            "fautifs_roh_nb": 1,
+            "ziele_nb": 258,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+          },
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 0,
+          "tables": 0,
+          "montants_coupes": [],
+          "L2_urteil": {
+            "zustand": "NON",
+            "ziele": 258,
+            "grund": "1 cible(s) sous 44 px"
+          }
+        },
+        "r16-mitteilungen_handy390_L2_urteil": {
+          "zustand": "NON",
+          "ziele": 258,
+          "grund": "1 cible(s) sous 44 px"
+        },
+        "r16-mitteilungen_handy360": {
+          "L1": true,
+          "L2": {
+            "verdict": false,
+            "fautifs": [
+              {
+                "balise": "button",
+                "texte": "×",
+                "px": 25,
+                "w": 25,
+                "h": 44,
+                "element_wh": "25x44",
+                "classe": "edp-del",
+                "parent": "an-item-h"
+              }
+            ],
+            "hors_cible": [],
+            "fautifs_roh_nb": 1,
+            "ziele_nb": 258,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+          },
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 0,
+          "tables": 0,
+          "montants_coupes": [],
+          "L2_urteil": {
+            "zustand": "NON",
+            "ziele": 258,
+            "grund": "1 cible(s) sous 44 px"
+          }
+        },
+        "r16-mitteilungen_handy360_L2_urteil": {
+          "zustand": "NON",
+          "ziele": 258,
+          "grund": "1 cible(s) sous 44 px"
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1,
+      "console_absorbiert": [
+        {
+          "zeile": "[realtime] anschlaege : Kanal abgewiesen (CHANNEL_ERROR) — Echtzeit tot, Daten laufen nur noch über das 15-s-Netz Unauthorized: You do not have permissions to read from this Channel topic: anschlaege @ http://localhost:4194/assets/kanalstatus-BKidPGae.js",
+          "warum": "n°342 (CLOSED) : le canal temps réel `app_state_rt` — souscrit une seule fois pour TOUTE l'app, par src/supabase.js — journalise son refus au niveau error PAR DÉCISION, pour qu'un canal mort cesse de ressembler à un canal vivant. Le filet des 15 s a été mesuré à l'écran en production (RETEST P2, 26.08) : les données passent, rien n'est perdu. La ligne n'accuse donc jamais le code de la sonde qu'elle traverse ; elle reste comptée au rapport, et un canal qui refuse sans arrêt franchit ce plafond et rougit."
+        }
+      ]
+    },
+    {
+      "nom": "a9-r17-glocke-oeil",
+      "origine": "R17 · A9 — le panneau de la cloche au telephone : cibles >= 44 px, aucun debordement, la bordure porte la priorite (n313)",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil V10 arrive connecte"
+        },
+        {
+          "ok": true,
+          "phrase": "le role master est actif (l'en-tete porte sa cloche)"
+        },
+        {
+          "ok": true,
+          "phrase": "la cloche (.nbell) est a l'en-tete au telephone"
+        },
+        {
+          "ok": true,
+          "phrase": "la cloche elle-meme fait >= 44 px au telephone (lu : 44x44)"
+        },
+        {
+          "ok": true,
+          "phrase": "le panneau de la cloche (.nbell-panel) s'ouvre au clic"
+        },
+        {
+          "ok": true,
+          "phrase": "le panneau ne deborde pas de la fenetre au telephone ({\"x\":10,\"w\":370,\"droite\":380,\"fenetre\":390})"
+        },
+        {
+          "ok": true,
+          "phrase": "toute cible du panneau fait >= 44 px (fautives : [])"
+        }
+      ],
+      "mesures": {
+        "r17_cloche_bouton": {
+          "la": true,
+          "w": 44,
+          "h": 44,
+          "badge": "99+"
+        },
+        "r17_panneau_handy390": {
+          "panneau": true,
+          "deborde_a_droite": false,
+          "panneau_boite": {
+            "x": 10,
+            "w": 370,
+            "droite": 380,
+            "fenetre": 390
+          },
+          "items": [
+            {
+              "texte": "LN 2× abgelehnt — Eskalation 18 Tage alt · kr",
+              "classe": "nc-gruppe p-kritisch",
+              "bord_gauche": "rgb(26, 39, 56)",
+              "largeur_bord": "0px",
+              "fond": "rgba(0, 0, 0, 0)",
+              "w": 353,
+              "h": 55
+            },
+            {
+              "texte": "4× TÜV ist ABGELAUFEN kritisch deklariert ▸",
+              "classe": "nc-gruppe p-kritisch",
+              "bord_gauche": "rgb(26, 39, 56)",
+              "largeur_bord": "0px",
+              "fond": "rgba(0, 0, 0, 0)",
+              "w": 353,
+              "h": 45
+            },
+            {
+              "texte": "33× Dokument ABGELAUFEN 21 Tage alt · wichtig",
+              "classe": "nc-gruppe p-wichtig",
+              "bord_gauche": "rgb(26, 39, 56)",
+              "largeur_bord": "0px",
+              "fond": "rgba(0, 0, 0, 0)",
+              "w": 353,
+              "h": 55
+            },
+            {
+              "texte": "5× Lohn-Klärung: P-R01-TEILZEIT80 · P-R01-A6-",
+              "classe": "nc-gruppe p-wichtig",
+              "bord_gauche": "rgb(26, 39, 56)",
+              "largeur_bord": "0px",
+              "fond": "rgba(0, 0, 0, 0)",
+              "w": 353,
+              "h": 71
+            },
+            {
+              "texte": "7× Material-Übergabe abgelehnt 21 Tage alt · ",
+              "classe": "nc-gruppe p-wichtig",
+              "bord_gauche": "rgb(26, 39, 56)",
+              "largeur_bord": "0px",
+              "fond": "rgba(0, 0, 0, 0)",
+              "w": 353,
+              "h": 55
+            },
+            {
+              "texte": "4× Neue Kraftstoff-Anfrage 21 Tage alt · wich",
+              "classe": "nc-gruppe p-wichtig",
+              "bord_gauche": "rgb(26, 39, 56)",
+              "largeur_bord": "0px",
+              "fond": "rgba(0, 0, 0, 0)",
+              "w": 353,
+              "h": 55
+            },
+            {
+              "texte": "Material-Übergabe nur teilweise angenommen 21",
+              "classe": "nc-gruppe p-wichtig",
+              "bord_gauche": "rgb(26, 39, 56)",
+              "largeur_bord": "0px",
+              "fond": "rgba(0, 0, 0, 0)",
+              "w": 353,
+              "h": 55
+            },
+            {
+              "texte": "7× Lohnabzug abgelehnt 18 Tage alt · wichtig ",
+              "classe": "nc-gruppe p-wichtig",
+              "bord_gauche": "rgb(26, 39, 56)",
+              "largeur_bord": "0px",
+              "fond": "rgba(0, 0, 0, 0)",
+              "w": 353,
+              "h": 55
+            },
+            {
+              "texte": "10× Neuer Vorschuss-Antrag 18 Tage alt · wich",
+              "classe": "nc-gruppe p-wichtig",
+              "bord_gauche": "rgb(26, 39, 56)",
+              "largeur_bord": "0px",
+              "fond": "rgba(0, 0, 0, 0)",
+              "w": 353,
+              "h": 55
+            },
+            {
+              "texte": "Abwesenheit kollidiert mit Zuweisung 18 Tage ",
+              "classe": "nc-gruppe p-wichtig",
+              "bord_gauche": "rgb(26, 39, 56)",
+              "largeur_bord": "0px",
+              "fond": "rgba(0, 0, 0, 0)",
+              "w": 353,
+              "h": 55
+            },
+            {
+              "texte": "2× Krank im genehmigten Urlaub — Urlaubskonto",
+              "classe": "nc-gruppe p-wichtig",
+              "bord_gauche": "rgb(26, 39, 56)",
+              "largeur_bord": "0px",
+              "fond": "rgba(0, 0, 0, 0)",
+              "w": 353,
+              "h": 71
+            },
+            {
+              "texte": "2× Leistungsnachweis eingereicht 18 Tage alt ",
+              "classe": "nc-gruppe p-wichtig",
+              "bord_gauche": "rgb(26, 39, 56)",
+              "largeur_bord": "0px",
+              "fond": "rgba(0, 0, 0, 0)",
+              "w": 353,
+              "h": 55
+            },
+            {
+              "texte": "4× Wirtschaftlichkeit: P-TEST17-STORNO 16 Tag",
+              "classe": "nc-gruppe p-wichtig",
+              "bord_gauche": "rgb(26, 39, 56)",
+              "largeur_bord": "0px",
+              "fond": "rgba(0, 0, 0, 0)",
+              "w": 353,
+              "h": 55
+            },
+            {
+              "texte": "2× Miete Überfällig: P-TEST69-VERTRAG 7 Tage ",
+              "classe": "nc-gruppe p-wichtig",
+              "bord_gauche": "rgb(26, 39, 56)",
+              "largeur_bord": "0px",
+              "fond": "rgba(0, 0, 0, 0)",
+              "w": 353,
+              "h": 55
+            },
+            {
+              "texte": "4× AU-Bescheinigung seit zwei Wochen offen wi",
+              "classe": "nc-gruppe p-wichtig",
+              "bord_gauche": "rgb(26, 39, 56)",
+              "largeur_bord": "0px",
+              "fond": "rgba(0, 0, 0, 0)",
+              "w": 353,
+              "h": 55
+            },
+            {
+              "texte": "Material-Rückgabe fällig wichtig deklariert ▸",
+              "classe": "nc-gruppe p-wichtig",
+              "bord_gauche": "rgb(26, 39, 56)",
+              "largeur_bord": "0px",
+              "fond": "rgba(0, 0, 0, 0)",
+              "w": 353,
+              "h": 45
+            },
+            {
+              "texte": "Wirtschaftlichkeit [2026] 10 Schichten geleis",
+              "classe": "nc-item p-info erledigt",
+              "bord_gauche": "rgb(234, 229, 219)",
+              "largeur_bord": "2.4px",
+              "fond": "rgba(0, 0, 0, 0)",
+              "w": 353,
+              "h": 148
+            },
+            {
+              "texte": "Wirtschaftlichkeit [2026] 10 Schichten geleis",
+              "classe": "nc-item p-info erledigt",
+              "bord_gauche": "rgb(234, 229, 219)",
+              "largeur_bord": "2.4px",
+              "fond": "rgba(0, 0, 0, 0)",
+              "w": 353,
+              "h": 148
+            },
+            {
+              "texte": "TÜV ist ABGELAUFEN DA-ERB 550 · Honda — TÜV i",
+              "classe": "nc-item p-kritisch erledigt",
+              "bord_gauche": "rgb(162, 51, 47)",
+              "largeur_bord": "2.4px",
+              "fond": "rgba(0, 0, 0, 0)",
+              "w": 353,
+              "h": 205
+            },
+            {
+              "texte": "TÜV ist ABGELAUFEN DA-ERB 550 · Honda — TÜV i",
+              "classe": "nc-item p-kritisch erledigt",
+              "bord_gauche": "rgb(162, 51, 47)",
+              "largeur_bord": "2.4px",
+              "fond": "rgba(0, 0, 0, 0)",
+              "w": 353,
+              "h": 205
+            }
+          ],
+          "cibles": [
+            {
+              "texte": "Alle als gelesen markieren",
+              "w": 156,
+              "h": 44
+            },
+            {
+              "texte": "↩ Alle-gelesen zurücknehmen",
+              "w": 182,
+              "h": 44
+            },
+            {
+              "texte": "🧹 Erledigte aufräumen",
+              "w": 140,
+              "h": 44
+            },
+            {
+              "texte": "✕",
+              "w": 44,
+              "h": 44
+            },
+            {
+              "texte": "Heute",
+              "w": 56,
+              "h": 44
+            },
+            {
+              "texte": "Woche",
+              "w": 61,
+              "h": 44
+            },
+            {
+              "texte": "Monat",
+              "w": 58,
+              "h": 44
+            },
+            {
+              "texte": "Alle",
+              "w": 44,
+              "h": 44
+            },
+            {
+              "texte": "➜ ALS NÄCHSTES LN 2× abgelehnt",
+              "w": 353,
+              "h": 72
+            },
+            {
+              "texte": "einzeln zeigen",
+              "w": 90,
+              "h": 44
+            },
+            {
+              "texte": "LN 2× abgelehnt — Eskalation 1",
+              "w": 353,
+              "h": 54
+            },
+            {
+              "texte": "4× TÜV ist ABGELAUFEN kritisch",
+              "w": 353,
+              "h": 44
+            },
+            {
+              "texte": "33× Dokument ABGELAUFEN 21 Tag",
+              "w": 353,
+              "h": 54
+            },
+            {
+              "texte": "5× Lohn-Klärung: P-R01-TEILZEI",
+              "w": 353,
+              "h": 70
+            },
+            {
+              "texte": "7× Material-Übergabe abgelehnt",
+              "w": 353,
+              "h": 54
+            },
+            {
+              "texte": "4× Neue Kraftstoff-Anfrage 21 ",
+              "w": 353,
+              "h": 54
+            },
+            {
+              "texte": "Material-Übergabe nur teilweis",
+              "w": 353,
+              "h": 54
+            },
+            {
+              "texte": "7× Lohnabzug abgelehnt 18 Tage",
+              "w": 353,
+              "h": 54
+            },
+            {
+              "texte": "10× Neuer Vorschuss-Antrag 18 ",
+              "w": 353,
+              "h": 54
+            },
+            {
+              "texte": "Abwesenheit kollidiert mit Zuw",
+              "w": 353,
+              "h": 54
+            }
+          ],
+          "cibles_trop_petites": [],
+          "classes_prio": [
+            "p-kritisch",
+            "p-wichtig",
+            "p-info"
+          ],
+          "texte": "Benachrichtigungen Alle als gelesen markieren ↩ Alle-gelesen zurücknehmen 🧹 Erledigte aufräumen ✕ Heute Woche Monat Alle ➜ ALS NÄCHSTES LN 2× abgelehnt — Eskalation 18 Tage alt · kritisch deklariert ZU ERLEDIGEN 88 einzeln zeigen LN 2× abgelehnt — Eskalation "
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    },
+    {
+      "nom": "a9-r18-antraege-oeil",
+      "origine": "R18 · A9 (d)(e) + R03 · A9 — Anträge cote Dispo : boutons de decision espaces >= 8 px, badge « N offen », aucun montant tronque",
+      "verdict": "OHNE MESSUNG",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil V10 arrive connecte"
+        },
+        {
+          "ok": true,
+          "phrase": "le role master est actif (le groupe KOMMUNIKATION lui est offert)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'ecran « Anträge » se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "l'ecran porte un texte (ni blanc ni squelette) — 260 caracteres lus"
+        },
+        {
+          "ok": true,
+          "phrase": "les boutons de decision voisins sont espaces de >= 8 px (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "aucun refus ne part sans motif — 3 refus eprouve(s) — formes {\"pflichtdialog\":3}"
+        },
+        {
+          "ok": true,
+          "phrase": "la sonde a REFERME chaque boite qu'elle a ouverte (aucun refus prononce, aucun modal laisse a l'ecran)"
+        },
+        {
+          "ok": true,
+          "phrase": "r18-antraege @ arbeitsplatz1280 (1280px) — L1 : aucun defilement horizontal du corps de page"
+        },
+        {
+          "ok": true,
+          "phrase": "r18-antraege @ arbeitsplatz1280 — L3 : tout tableau plus large que son cadre defile dans un ancetre a overflow-x (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r18-antraege @ arbeitsplatz1280 — aucun montant tronque dans sa boite (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r18-antraege @ handy390 (390px) — L1 : aucun defilement horizontal du corps de page"
+        },
+        {
+          "ok": true,
+          "phrase": "r18-antraege @ handy390 — L3 : tout tableau plus large que son cadre defile dans un ancetre a overflow-x (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r18-antraege @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 207 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+        },
+        {
+          "ok": true,
+          "phrase": "r18-antraege @ handy390 — aucun montant tronque dans sa boite (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r18-antraege @ handy360 (360px) — L1 : aucun defilement horizontal du corps de page"
+        },
+        {
+          "ok": true,
+          "phrase": "r18-antraege @ handy360 — L3 : tout tableau plus large que son cadre defile dans un ancetre a overflow-x (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r18-antraege @ handy360 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 207 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+        },
+        {
+          "ok": true,
+          "phrase": "r18-antraege @ handy360 — aucun montant tronque dans sa boite (fautifs : [])"
+        },
+        {
+          "ok": null,
+          "ohne_messung": true,
+          "phrase": "a9-r18-antraege-oeil @ r18-antraege_arbeitsplatz1280 — L2 : SANS MESURE — L2 (loi du pouce) sur a9-r18-antraege-oeil @ r18-antraege_arbeitsplatz1280 — cibles interactives visibles : 0 objet(s) lu(s) a l'ecran, il en faut au moins 1 pour conclure ; l'instrument n'a pas dit combien cet ecran en attendait — c'est le premier defaut a reparer (K-1928 : un verdict rendu sur zero objet n'est pas une preuve, c'est une absence de mesure deguisee en preuve). [0 fautif(s) juge(s) sur 0 cible(s) lue(s), dont 0 sous 44 px a la boite brute, 0 hors cible (doigt traversant)]"
+        }
+      ],
+      "mesures": {
+        "r18_navigation": {
+          "ok": true,
+          "aktiv": "Anträge 1",
+          "gewollt": "Anträge"
+        },
+        "r18_antraege": {
+          "boutons_decision": [
+            {
+              "texte": "Ablehnen",
+              "disabled": false,
+              "title": null,
+              "x": 1146,
+              "y": 348,
+              "w": 87,
+              "h": 36
+            },
+            {
+              "texte": "→ ablehnen",
+              "disabled": false,
+              "title": null,
+              "x": 1034,
+              "y": 715,
+              "w": 68,
+              "h": 16
+            },
+            {
+              "texte": "→ ablehnen",
+              "disabled": false,
+              "title": null,
+              "x": 1034,
+              "y": 796,
+              "w": 68,
+              "h": 16
+            },
+            {
+              "texte": "→ ablehnen",
+              "disabled": false,
+              "title": null,
+              "x": 1034,
+              "y": 899,
+              "w": 68,
+              "h": 16
+            },
+            {
+              "texte": "→ ablehnen",
+              "disabled": false,
+              "title": null,
+              "x": 1034,
+              "y": 980,
+              "w": 68,
+              "h": 16
+            },
+            {
+              "texte": "→ ablehnen",
+              "disabled": false,
+              "title": null,
+              "x": 1034,
+              "y": 1060,
+              "w": 68,
+              "h": 16
+            },
+            {
+              "texte": "→ ablehnen",
+              "disabled": false,
+              "title": null,
+              "x": 1034,
+              "y": 1141,
+              "w": 68,
+              "h": 16
+            },
+            {
+              "texte": "→ ablehnen",
+              "disabled": false,
+              "title": null,
+              "x": 1034,
+              "y": 1221,
+              "w": 68,
+              "h": 16
+            },
+            {
+              "texte": "→ ablehnen",
+              "disabled": false,
+              "title": null,
+              "x": 1034,
+              "y": 1302,
+              "w": 68,
+              "h": 16
+            },
+            {
+              "texte": "→ genehmigen",
+              "disabled": false,
+              "title": null,
+              "x": 1096,
+              "y": 1478,
+              "w": 87,
+              "h": 16
+            }
+          ],
+          "paires_voisines": [],
+          "paires_trop_serrees": [],
+          "ablehnen_zu_pruefen": [
+            {
+              "texte": "Ablehnen",
+              "disabled": false,
+              "title": null,
+              "x": 1146,
+              "y": 348,
+              "w": 87,
+              "h": 36
+            },
+            {
+              "texte": "→ ablehnen",
+              "disabled": false,
+              "title": null,
+              "x": 1034,
+              "y": 715,
+              "w": 68,
+              "h": 16
+            },
+            {
+              "texte": "→ ablehnen",
+              "disabled": false,
+              "title": null,
+              "x": 1034,
+              "y": 796,
+              "w": 68,
+              "h": 16
+            },
+            {
+              "texte": "→ ablehnen",
+              "disabled": false,
+              "title": null,
+              "x": 1034,
+              "y": 899,
+              "w": 68,
+              "h": 16
+            },
+            {
+              "texte": "→ ablehnen",
+              "disabled": false,
+              "title": null,
+              "x": 1034,
+              "y": 980,
+              "w": 68,
+              "h": 16
+            },
+            {
+              "texte": "→ ablehnen",
+              "disabled": false,
+              "title": null,
+              "x": 1034,
+              "y": 1060,
+              "w": 68,
+              "h": 16
+            },
+            {
+              "texte": "→ ablehnen",
+              "disabled": false,
+              "title": null,
+              "x": 1034,
+              "y": 1141,
+              "w": 68,
+              "h": 16
+            },
+            {
+              "texte": "→ ablehnen",
+              "disabled": false,
+              "title": null,
+              "x": 1034,
+              "y": 1221,
+              "w": 68,
+              "h": 16
+            },
+            {
+              "texte": "→ ablehnen",
+              "disabled": false,
+              "title": null,
+              "x": 1034,
+              "y": 1302,
+              "w": 68,
+              "h": 16
+            }
+          ],
+          "badge_offen": "0 offen",
+          "corps": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 5 Woc"
+        },
+        "r18_ablehnen_geprueft": [
+          {
+            "ok": true,
+            "form": "pflichtdialog",
+            "texte": "Ablehnen",
+            "grund": "la boite reclame le motif et refuse de valider a vide (bouton « Ablehnen » ferme, titre « Bitte das Pflichtfeld ausfüllen »)",
+            "dialog": {
+              "da": true,
+              "titel": "🗑 Antrag ablehnen? × FINALTEST-MA-02 · 2026-08-10 Grund der Ablehnung (geht an den Antragsteller) * Abbrechen Ablehnen",
+              "felder": 1,
+              "pflichtfeld": true,
+              "ok_gesperrt": true,
+              "ok_titel": "Bitte das Pflichtfeld ausfüllen",
+              "ok_text": "Ablehnen",
+              "abbrechen_da": true,
+              "boutons": [
+                {
+                  "texte": "×",
+                  "classe": "m-x",
+                  "disabled": false,
+                  "title": null
+                },
+                {
+                  "texte": "Abbrechen",
+                  "classe": "btn-ghost",
+                  "disabled": false,
+                  "title": null
+                },
+                {
+                  "texte": "Ablehnen",
+                  "classe": "btn-prim",
+                  "disabled": true,
+                  "title": "Bitte das Pflichtfeld ausfüllen"
+                }
+              ]
+            },
+            "boite_refermee": true
+          },
+          {
+            "ok": true,
+            "form": "pflichtdialog",
+            "texte": "→ ablehnen",
+            "grund": "la boite reclame le motif et refuse de valider a vide (bouton « Ablehnen » ferme, titre « Bitte das Pflichtfeld ausfüllen »)",
+            "dialog": {
+              "da": true,
+              "titel": "🗑 Antrag ablehnen? × FINALTEST-MA-01 · 2026-08-17 → 2026-08-19 Grund der Ablehnung (geht an den Antragsteller) * Abbrechen Ablehnen",
+              "felder": 1,
+              "pflichtfeld": true,
+              "ok_gesperrt": true,
+              "ok_titel": "Bitte das Pflichtfeld ausfüllen",
+              "ok_text": "Ablehnen",
+              "abbrechen_da": true,
+              "boutons": [
+                {
+                  "texte": "×",
+                  "classe": "m-x",
+                  "disabled": false,
+                  "title": null
+                },
+                {
+                  "texte": "Abbrechen",
+                  "classe": "btn-ghost",
+                  "disabled": false,
+                  "title": null
+                },
+                {
+                  "texte": "Ablehnen",
+                  "classe": "btn-prim",
+                  "disabled": true,
+                  "title": "Bitte das Pflichtfeld ausfüllen"
+                }
+              ]
+            },
+            "boite_refermee": true
+          },
+          {
+            "ok": true,
+            "form": "pflichtdialog",
+            "texte": "→ ablehnen",
+            "grund": "la boite reclame le motif et refuse de valider a vide (bouton « Ablehnen » ferme, titre « Bitte das Pflichtfeld ausfüllen »)",
+            "dialog": {
+              "da": true,
+              "titel": "🗑 Antrag ablehnen? × T14-MA-C · 2026-08-17 → 2026-08-21 Grund der Ablehnung (geht an den Antragsteller) * Abbrechen Ablehnen",
+              "felder": 1,
+              "pflichtfeld": true,
+              "ok_gesperrt": true,
+              "ok_titel": "Bitte das Pflichtfeld ausfüllen",
+              "ok_text": "Ablehnen",
+              "abbrechen_da": true,
+              "boutons": [
+                {
+                  "texte": "×",
+                  "classe": "m-x",
+                  "disabled": false,
+                  "title": null
+                },
+                {
+                  "texte": "Abbrechen",
+                  "classe": "btn-ghost",
+                  "disabled": false,
+                  "title": null
+                },
+                {
+                  "texte": "Ablehnen",
+                  "classe": "btn-prim",
+                  "disabled": true,
+                  "title": "Bitte das Pflichtfeld ausfüllen"
+                }
+              ]
+            },
+            "boite_refermee": true
+          }
+        ],
+        "r18-antraege_arbeitsplatz1280": {
+          "L1": true,
+          "L2": {
+            "verdict": true,
+            "fautifs": [],
+            "hors_cible": [],
+            "fautifs_roh_nb": 0,
+            "ziele_nb": 0,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+          },
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 0,
+          "tables": 0,
+          "montants_coupes": []
+        },
+        "r18-antraege_handy390": {
+          "L1": true,
+          "L2": {
+            "verdict": true,
+            "fautifs": [],
+            "hors_cible": [],
+            "fautifs_roh_nb": 0,
+            "ziele_nb": 207,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+          },
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 0,
+          "tables": 0,
+          "montants_coupes": [],
+          "L2_urteil": {
+            "zustand": "OUI",
+            "ziele": 207,
+            "grund": null
+          }
+        },
+        "r18-antraege_handy390_L2_urteil": {
+          "zustand": "OUI",
+          "ziele": 207,
+          "grund": null
+        },
+        "r18-antraege_handy360": {
+          "L1": true,
+          "L2": {
+            "verdict": true,
+            "fautifs": [],
+            "hors_cible": [],
+            "fautifs_roh_nb": 0,
+            "ziele_nb": 207,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+          },
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 0,
+          "tables": 0,
+          "montants_coupes": [],
+          "L2_urteil": {
+            "zustand": "OUI",
+            "ziele": 207,
+            "grund": null
+          }
+        },
+        "r18-antraege_handy360_L2_urteil": {
+          "zustand": "OUI",
+          "ziele": 207,
+          "grund": null
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    },
+    {
+      "nom": "a9-r19-rentabilitaet-oeil",
+      "origine": "R19 · A9 point (1) — « Rentabilität je Baustelle » : aucun montant tronque dans les colonnes d'argent, defilement dans le cadre",
+      "verdict": "OHNE MESSUNG",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil V10 arrive connecte"
+        },
+        {
+          "ok": true,
+          "phrase": "le role master est actif (le groupe STATISTIK lui est offert)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'ecran « Rentabilität je Baustelle » se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "r19-rentabilitaet @ arbeitsplatz1280 (1280px) — L1 : aucun defilement horizontal du corps de page"
+        },
+        {
+          "ok": true,
+          "phrase": "r19-rentabilitaet @ arbeitsplatz1280 — L3 : tout tableau plus large que son cadre defile dans un ancetre a overflow-x (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r19-rentabilitaet @ arbeitsplatz1280 — aucun montant tronque dans sa boite (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r19-rentabilitaet @ handy390 (390px) — L1 : aucun defilement horizontal du corps de page"
+        },
+        {
+          "ok": true,
+          "phrase": "r19-rentabilitaet @ handy390 — L3 : tout tableau plus large que son cadre defile dans un ancetre a overflow-x (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "r19-rentabilitaet @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 200 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 1 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+        },
+        {
+          "ok": true,
+          "phrase": "r19-rentabilitaet @ handy390 — aucun montant tronque dans sa boite (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "aucun montant tronque @ arbeitsplatz1280 — 60 cellule(s) d'argent lue(s) sur 20 ligne(s), fautifs : [] (en-tetes : [\"BAUSTELLE\",\"ERLÖSE\",\"KOSTEN\",\"ERGEBNIS\",\"MARGE\",\"PROGNOSE\",\"STATUS\",\"POTENZIAL\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "aucun montant tronque @ handy390 — 60 cellule(s) d'argent lue(s) sur 20 ligne(s), fautifs : [] (en-tetes : [\"BAUSTELLE\",\"ERLÖSE\",\"KOSTEN\",\"ERGEBNIS\",\"MARGE\",\"PROGNOSE\",\"STATUS\",\"POTENZIAL\"])"
+        },
+        {
+          "ok": null,
+          "ohne_messung": true,
+          "phrase": "a9-r19-rentabilitaet-oeil @ r19-rentabilitaet_arbeitsplatz1280 — L2 : SANS MESURE — L2 (loi du pouce) sur a9-r19-rentabilitaet-oeil @ r19-rentabilitaet_arbeitsplatz1280 — cibles interactives visibles : 0 objet(s) lu(s) a l'ecran, il en faut au moins 1 pour conclure ; l'instrument n'a pas dit combien cet ecran en attendait — c'est le premier defaut a reparer (K-1928 : un verdict rendu sur zero objet n'est pas une preuve, c'est une absence de mesure deguisee en preuve). [0 fautif(s) juge(s) sur 0 cible(s) lue(s), dont 0 sous 44 px a la boite brute, 0 hors cible (doigt traversant)]"
+        }
+      ],
+      "mesures": {
+        "r19_navigation": {
+          "ok": true,
+          "aktiv": "Rentabilität je Baustelle",
+          "gewollt": "Rentabilität je Baustelle"
+        },
+        "r19-rentabilitaet_arbeitsplatz1280": {
+          "L1": true,
+          "L2": {
+            "verdict": true,
+            "fautifs": [],
+            "hors_cible": [],
+            "fautifs_roh_nb": 0,
+            "ziele_nb": 0,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+          },
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 228,
+          "tables": 2,
+          "montants_coupes": []
+        },
+        "r19-rentabilitaet_handy390": {
+          "L1": true,
+          "L2": {
+            "verdict": true,
+            "fautifs": [],
+            "hors_cible": [],
+            "fautifs_roh_nb": 1,
+            "ziele_nb": 200,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+          },
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 228,
+          "tables": 2,
+          "montants_coupes": [],
+          "L2_urteil": {
+            "zustand": "OUI",
+            "ziele": 200,
+            "grund": null
+          }
+        },
+        "r19-rentabilitaet_handy390_L2_urteil": {
+          "zustand": "OUI",
+          "ziele": 200,
+          "grund": null
+        },
+        "r19_argent_arbeitsplatz1280": {
+          "tableau": true,
+          "entetes": [
+            "BAUSTELLE",
+            "ERLÖSE",
+            "KOSTEN",
+            "ERGEBNIS",
+            "MARGE",
+            "PROGNOSE",
+            "STATUS",
+            "POTENZIAL",
+            "ENTSCHEIDUNG"
+          ],
+          "lignes": 20,
+          "cellules_argent": 60,
+          "argent_coupes": [],
+          "tableau_deborde": false,
+          "tableau_dans_cadre": true,
+          "cadre_classe": "table-scroll",
+          "nom_le_plus_long": "UNVOLLSTÄNDIG · VORLÄUFIG"
+        },
+        "r19_argent_handy390": {
+          "tableau": true,
+          "entetes": [
+            "BAUSTELLE",
+            "ERLÖSE",
+            "KOSTEN",
+            "ERGEBNIS",
+            "MARGE",
+            "PROGNOSE",
+            "STATUS",
+            "POTENZIAL",
+            "ENTSCHEIDUNG"
+          ],
+          "lignes": 20,
+          "cellules_argent": 60,
+          "argent_coupes": [],
+          "tableau_deborde": false,
+          "tableau_dans_cadre": true,
+          "cadre_classe": "table-scroll",
+          "nom_le_plus_long": "UNVOLLSTÄNDIG · VORLÄUFIG"
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "ROUGE",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-SCHIRMA9",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 0,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": false,
+    "cle": null,
+    "echeance": null,
+    "perime": false,
+    "relevable": false,
+    "motif": "aucune cle sb-<ref>-auth-token portant un access_token non vide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": true,
+    "code": "ja",
+    "grund": "couloir « SCHIRMA9 » sans session copiee, formulaire de connexion tenu, coffre pose : la session naitra DANS cette fenetre, avec sa propre famille de refresh token — le maitre de Wilfrid n'est pas touche (K-1715 §2)",
+    "karte": "carte de couloir « SCHIRMA9 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-04T05:14:13.162Z (session copiee : non)",
+    "versucht": true,
+    "geste": "angemeldet",
+    "ergebnis": {
+      "lebt": true,
+      "zustand": "angemeldet",
+      "grund": "la barre laterale est rendue apres le collage",
+      "sekunden": 16.4
+    }
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": false
+  },
+  "ohne_messung": {
+    "warum": "SANS MESURE : 7 sonde(s) sur 9 ont joue SANS TROUVER D'OBJET a mesurer — la premiere : a9-r10-durchfuehrung-oeil (K-1928 : un vert obtenu sur zero objet n'est pas une preuve, c'est une absence de mesure deguisee en preuve)",
+    "uebersprungen": 0,
+    "ohne_objekt": 7,
+    "ohne_objekt_sondes": [
+      "a9-r10-durchfuehrung-oeil",
+      "a9-r11-material-radar-oeil",
+      "a9-r12-fuhrpark-oeil",
+      "a9-r13-unterkunft-oeil",
+      "a9-r15-kraftstoff-leitstand-oeil",
+      "a9-r18-antraege-oeil",
+      "a9-r19-rentabilitaet-oeil"
+    ],
+    "daumen_ohne_zaehlung": [],
+    "gespielt": 9,
+    "geplant": 9,
+    "fuer_den_leser": "SANS MESURE n'est ni un vert ni un rouge de l'app : c'est un ROUGE D'INSTRUMENT. La Porte (P5/P7) et la ronde du couloir A ne deploient rien sur ce lauf et ne concluent rien de la production."
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 10,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 9,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 80,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

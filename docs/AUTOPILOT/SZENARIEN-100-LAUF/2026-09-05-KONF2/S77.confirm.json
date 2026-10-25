@@ -1,0 +1,24 @@
+{
+  "nr": "S77",
+  "titre": "Wenn eine Baustelle verschwindet — die Kaskade der Akten",
+  "role": "MESUREUR (Sonnet), voie5 — PASSAGE DE CONFIRMATION KONF2 (ordre de Wilfrid 05.09 19h50 : confirmer les corrections a l'ecran, ne PAS rejouer le scenario ni lire son tableau d'impact entier)",
+  "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/S77.fix.json (correcteur Opus) — 1 ligne repariert[] (les 3 items d'« offen » ne sont pas des lignes repariert : questions de doctrine tranchees a personne, hors de mon lot)",
+  "verdikt": "VERT",
+  "motif": "L'unique ligne repariert de S77.fix.json (le verrou synchrone loeschLaeuft/loeschtBi sur delB, src/legacy/App.jsx PlanEdit) est vraie a l'ecran, confirmee sur trois passages consecutifs d'un Kasten temoin leger P-KETTE-KONF2-S77-LOCK. Des la confirmation du mot LÖSCHEN — AVANT que la cascade (~50 magasins KV) n'ait fini — le bouton .k2-mini.danger passe disabled=true, son texte devient « ⏳ » (au lieu de « × »), son title « wird gelöscht … », et un toast identique apparait : observe des le premier sondage, +200 ms apres la confirmation. La cascade finit ensuite par retirer le Kasten proprement, UNE SEULE FOIS (jamais deux, jamais a moitie fait) — en 2,6 s a 5,4 s selon la charge du moment (l'ecart de duree est de la charge partagee du couloir, pas du mecanisme : le verrou, lui, s'est monte identique sur les trois passages). Le sol est rendu, aucune Baustelle reelle touchee. NOTE D'INSTRUMENT (pas un defaut de l'app) : mon tout premier geste de mesure lisait l'etat par un yield de microtache unique (setTimeout 0) immediatement apres le clic de confirmation — trop tot, avant que React n'ait commis loeschtBi/le toast — et rendait un faux rouge d'instrument (« aucun verrou observe »). Corrige en sondant a 200 ms d'intervalle plutot qu'a un instant unique ; les trois passages suivants confirment le verrou sans exception.",
+  "akte": [
+    {
+      "akt": "Einsatzleitung seme un Kasten temoin P-KETTE-KONF2-S77-LOCK (PLANUNG > Wochenplan, toolbar « + Baustelle », un jour active), clique son bouton de suppression (.k2-mini.danger), saisit le mot LÖSCHEN, confirme, et lit IMMEDIATEMENT (sondage toutes les 200 ms, jusqu'a 15 s) l'etat du MEME bouton et le corps de page",
+      "bildschirm": "PLANUNG > Wochenplan, detail du Kasten (#k2-detail, .k2-hbtns)",
+      "knopf": ".k2-mini.danger — le meme bouton ouvre la boite de confirmation ET porte le verrou une fois confirme (disabled={loeschtBi===bi})",
+      "gelesen": "des +200 ms apres la confirmation du mot LÖSCHEN : disabled=true, title=\"wird gelöscht …\", texte=\"⏳\", toast \"wird gelöscht …\" present — ET le Kasten est ENCORE affiche a l'ecran (la cascade travaille, l'ecran ne ment pas en le faisant disparaitre avant l'heure). Puis disparition propre et definitive, une seule fois, apres 2,6 s (2 passages VERTS) a 5,4 s (1 passage, meme verrou observe, cascade plus lente) selon la charge",
+      "verdikt": "VERT"
+    }
+  ],
+  "rot": [],
+  "gesaet": [
+    "P-KETTE-KONF2-S77-LOCK — Kasten temoin (PLANUNG > Wochenplan) : cree, sa suppression verrouillee puis achevee par la cascade, disparition reverifiee a chaque passage (3 passages). Un leftover d'un passage anterieur de ce meme temoin (menant a « 2 Baustellenkasten » dans le texte de la boite d'un des passages) a ete balaye par la MEME cascade que le temoin frais — plus aucune trace, confirme au dernier passage."
+  ],
+  "sol": "Sol rendu integralement, confirme sur le dernier passage : le Kasten temoin a disparu du Wochenplan (aucune trace, y compris l'eventuel leftover d'un passage anterieur du meme nom). Aucun chantier reel n'a ete touche.",
+  "sonde": "scripts/v10/schirm/proben/s73-75-77-konf2-voie5.schirm.mjs (fonction s77L1 — ma sonde) — rapport docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE5.json, verrou et disparition confirmes sur 3 passages consecutifs (33/33, 38/41 puis 41/41 assertions selon la passe — les seuls echecs des passes intermediaires concernaient S73/S75, jamais cette ligne)",
+  "joue_par": "voie5 (Sonnet, mesureur), 2026-09-06 (nuit) — build servi dist/ du 06.09 01:50 (commit d1e284dd), port 4198, couloir s100k2-voie5 (coffre DPAPI, sans session copiee)"
+}

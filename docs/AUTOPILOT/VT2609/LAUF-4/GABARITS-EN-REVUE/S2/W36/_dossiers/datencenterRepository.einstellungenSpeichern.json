@@ -1,0 +1,121 @@
+{
+ "tor": "datencenterRepository.einstellungenSpeichern",
+ "herkunft": "src/diagnose/gate-sweep.json#datencenterRepository.einstellungenSpeichern (src/modules/datencenter/repository.js:102)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "patch": 6,
+  "akteur": 5,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "master: datencenter",
+  "master: verlauf",
+  "master: glocke",
+  "statistiker: datencenter",
+  "gf: datencenter",
+  "lnb: datencenter"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-28|master|passage|datencenterRepository.einstellungenSpeichern#kontrolle",
+  "akteur": {
+   "profil": "master",
+   "konto": "p-rolle-master"
+  },
+  "eingabe": {
+   "patch": {
+    "dokumente": {
+     "md:<id du premier Dokument de m06>": {
+      "name": "Führerschein M06 (Kopie geprüft)",
+      "kategorie": "ma_dokument"
+     }
+    }
+   },
+   "akteur": "Wilfrid Nya",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:datencenter"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Wilfrid Nya : les préférences du Datencenter dans state:datencenter : le tri, l'ordre des catégories et la couche document (nom, catégorie, corbeille d'une pièce, patch « dokumente », aussi appelée par dokumentSetzen) (datencenterRepository.einstellungenSpeichern), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-28|master|passage|datencenterRepository.einstellungenSpeichern#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "patch",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|statistiker|falscher-akteur|datencenterRepository.einstellungenSpeichern#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "patch",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-28|gf|veraltet|datencenterRepository.einstellungenSpeichern#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "patch",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-28|master|ohne-r2|datencenterRepository.einstellungenSpeichern#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "patch",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-12-04|lnb|recht-entzogen|datencenterRepository.einstellungenSpeichern#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "patch",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|master|ohne-m2|datencenterRepository.einstellungenSpeichern#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "patch",
+    "akteur",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

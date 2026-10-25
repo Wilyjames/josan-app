@@ -1,0 +1,770 @@
+{
+  "joue_le": "2026-09-11T08:42:16.205Z",
+  "rapport": "VT2609-RZ-essai-fg.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-fahrgemeinschaft --filtre rz-fg-team",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-fg-team",
+      "origine": "VT2609 · famille fg-team (Drehbuch, profil fahrgemeinschaft) — FgVorschlaege.jsx",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Fahrgemeinschaft atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Fahrgemeinschaft ré-atteint après rechargement"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|fahrgemeinschaft|0 · Fahrgemeinschaft VT2609-B01 Frankfurt · 06:00 · Fahrer M03 (F-VT 2601) : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|fahrgemeinschaft|1 · Fahrgemeinschaft VT2609-B02 Mannheim · 06:00 · Fahrer M09 (MA-VT 2602) : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|fahrgemeinschaft|2 · Fahrgemeinschaft VT2609-B03 Karlsruhe · 06:00 · Fahrer M11 (KA-VT 2603 : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|fahrgemeinschaft|3 · Fahrgemeinschaft VT2609-B04 Saarbrücken · 06:00 · Fahrer M13 (SB-VT 26 : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|fahrgemeinschaft|4 · Fahrgemeinschaft VT2609-B05 Darmstadt · 06:00 · Fahrer M01 (DA-VT 2605 : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|fahrgemeinschaft|5 · Fahrgemeinschaft VT2609-B06 Nürnberg · 06:00 · Fahrer M14 (N-VT 2606)  : PASS"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_unterkunft_fahrten_fahrgemeinschaft": {
+          "wo": "gruppe",
+          "imGruppe": 2,
+          "imMenu": 15
+        },
+        "geste:2026-09-24|fahrgemeinschaft|0": {
+          "statut": "PASS",
+          "lu": {
+            "baustelle": "VT2609-B01 Frankfurt",
+            "erwartet": [
+              "M03 Camille Perrin",
+              "M04 Oliver Grant"
+            ],
+            "treffpunkt": "Sammelplatz VT2609 Frankfurt",
+            "baustellen_angeboten": [
+              "VT2609-B01 Frankfurt (3 👷)",
+              "VT2609-B02 Mannheim (3 👷)",
+              "VT2609-B06 Nürnberg (3 👷)",
+              "VT2609-B03 Karlsruhe (2 👷)",
+              "VT2609-B04 Saarbrücken (2 👷)",
+              "VT2609-B05 Darmstadt (2 👷)"
+            ],
+            "analyse": {
+              "gewaehlt": true,
+              "lauf": true
+            },
+            "vorschlaege": [
+              "🚗 VT2609-B01 Frankfurt SEHR GUT GEEIGNET 🕓 06:00 🚪 05:44 2 👥 👤 Fahrer: M03 Camille Perrin 🚐 F-VT 2601 🪑 8 Plätze 👷 M04 Oliver Grant (+1 km) FAHRSTRECKE ab Fahrer-Startpunkt · Umweg +1 km 2 km "
+            ],
+            "gewaehlteKarte": "🚗 VT2609-B01 Frankfurt SEHR GUT GEEIGNET 🕓 06:00 🚪 05:44 2 👥 👤 Fahrer: M03 Camille Perrin 🚐 F-VT 2601 🪑 8 Plätze 👷 M04 Oliver Grant (+1 km) FAHRSTRECKE ab Fahrer-Startpunkt · Umweg +1 km 2 km ERSPARNIS GESCHÄTZT −0 km · 0 L 0,00 € ＋ gleiche Anfangszeit ＋ gleiche Wohngegend ＋ kleiner Umweg (1",
+            "mitglieder_gefunden": 2,
+            "bestaetigung": {
+              "ok": true,
+              "felder": {
+                "tp": true,
+                "uz": false,
+                "abfahrt_vorgeschlagen": "05:44"
+              },
+              "bestaetigt": true
+            },
+            "toasts": [],
+            "wo": "confirmée pendant ce lauf",
+            "nach_neuladen": {
+              "i": 0,
+              "name": "🚗 VT2609-B01 Frankfurt",
+              "chips": [
+                {
+                  "klasse": "wchip green",
+                  "text": "BESTÄTIGT"
+                },
+                {
+                  "klasse": "wchip slate",
+                  "text": "🕓 05:44"
+                },
+                {
+                  "klasse": "wchip slate",
+                  "text": "2 👥"
+                }
+              ],
+              "fakten": [
+                "👤 Fahrer: M03 Camille Perrin · 🚐 F-VT 2601",
+                "📍 Treffpunkt: Sammelplatz VT2609 Frankfurt",
+                "👷 M04 Oliver Grant"
+              ],
+              "knoepfe": [
+                {
+                  "klasse": "btn-ghost sm",
+                  "text": "↩ Bestätigung zurücknehmen",
+                  "aus": false
+                },
+                {
+                  "klasse": "btn-ghost sm",
+                  "text": "🔁 Fahrer wechseln",
+                  "aus": false
+                },
+                {
+                  "klasse": "btn-ghost sm",
+                  "text": "✓ durchgeführt",
+                  "aus": false
+                },
+                {
+                  "klasse": "btn-ghost sm",
+                  "text": "✏ ändern",
+                  "aus": false
+                },
+                {
+                  "klasse": "btn-ghost sm",
+                  "text": "⚠ Problem melden",
+                  "aus": false
+                },
+                {
+                  "klasse": "btn-ghost sm",
+                  "text": "⏹ beenden",
+                  "aus": false
+                }
+              ],
+              "texte": "🚗 VT2609-B01 Frankfurt BESTÄTIGT 🕓 05:44 2 👥 👤 Fahrer: M03 Camille Perrin · 🚐 F-VT 2601 📍 Treffpunkt: Sammelplatz VT2609 Frankfurt 👷 M04 Oliver Grant ERSPARNIS GESCHÄTZT −0 km · 0 L 0,00 € ↩ Bestätigung zurücknehmen 🔁 Fahrer wechseln ✓ durchgeführt ✏ ändern ⚠ Problem melden ⏹ beenden"
+            },
+            "entschieden_am_tag": [
+              "🚗 VT2609-B01 Frankfurt | BESTÄTIGT",
+              "🚗 VT2609-B02 Mannheim | BESTÄTIGT",
+              "🚗 VT2609-B03 Karlsruhe | BESTÄTIGT",
+              "🚗 VT2609-B04 Saarbrücken | BESTÄTIGT",
+              "🚗 VT2609-B05 Darmstadt | BESTÄTIGT",
+              "🚗 VT2609-B06 Nürnberg | BESTÄTIGT"
+            ],
+            "status_gruen": true,
+            "personen": 2,
+            "personen_erwartet": 2,
+            "treffpunkt_gelesen": true
+          },
+          "grund": ""
+        },
+        "geste:2026-09-24|fahrgemeinschaft|1": {
+          "statut": "PASS",
+          "lu": {
+            "baustelle": "VT2609-B02 Mannheim",
+            "erwartet": [
+              "M09 Mehmet Yıldız",
+              "M06 Andrei Popescu"
+            ],
+            "treffpunkt": "Sammelplatz VT2609 Mannheim",
+            "baustellen_angeboten": [
+              "VT2609-B01 Frankfurt (3 👷)",
+              "VT2609-B02 Mannheim (3 👷)",
+              "VT2609-B06 Nürnberg (3 👷)",
+              "VT2609-B03 Karlsruhe (2 👷)",
+              "VT2609-B04 Saarbrücken (2 👷)",
+              "VT2609-B05 Darmstadt (2 👷)"
+            ],
+            "analyse": {
+              "gewaehlt": true,
+              "lauf": true
+            },
+            "vorschlaege": [
+              "🚗 VT2609-B02 Mannheim SEHR GUT GEEIGNET 🕓 06:00 🚪 05:41 2 👥 👤 Fahrer: M09 Mehmet Yıldız 🚐 MA-VT 2602 🪑 4 Plätze 🏠 Start: VT2609-U01 Mannheim 👷 M06 Andrei Popescu (+0 km) 🏠 FAHRSTRECKE ab Fah"
+            ],
+            "gewaehlteKarte": "🚗 VT2609-B02 Mannheim SEHR GUT GEEIGNET 🕓 06:00 🚪 05:41 2 👥 👤 Fahrer: M09 Mehmet Yıldız 🚐 MA-VT 2602 🪑 4 Plätze 🏠 Start: VT2609-U01 Mannheim 👷 M06 Andrei Popescu (+0 km) 🏠 FAHRSTRECKE ab Fahrer-Startpunkt · Umweg +0 km 6,6 km ERSPARNIS GESCHÄTZT −6,6 km · 0,4 L 0,72 € ＋ gleiche Unterkunft ",
+            "mitglieder_gefunden": 2,
+            "bestaetigung": {
+              "ok": true,
+              "felder": {
+                "tp": true,
+                "uz": false,
+                "abfahrt_vorgeschlagen": "05:41"
+              },
+              "bestaetigt": true
+            },
+            "toasts": [],
+            "wo": "confirmée pendant ce lauf",
+            "nach_neuladen": {
+              "i": 1,
+              "name": "🚗 VT2609-B02 Mannheim",
+              "chips": [
+                {
+                  "klasse": "wchip green",
+                  "text": "BESTÄTIGT"
+                },
+                {
+                  "klasse": "wchip slate",
+                  "text": "🕓 05:41"
+                },
+                {
+                  "klasse": "wchip slate",
+                  "text": "2 👥"
+                }
+              ],
+              "fakten": [
+                "👤 Fahrer: M09 Mehmet Yıldız · 🚐 MA-VT 2602",
+                "📍 Treffpunkt: Sammelplatz VT2609 Mannheim",
+                "👷 M06 Andrei Popescu"
+              ],
+              "knoepfe": [
+                {
+                  "klasse": "btn-ghost sm",
+                  "text": "↩ Bestätigung zurücknehmen",
+                  "aus": false
+                },
+                {
+                  "klasse": "btn-ghost sm",
+                  "text": "🔁 Fahrer wechseln",
+                  "aus": false
+                },
+                {
+                  "klasse": "btn-ghost sm",
+                  "text": "✓ durchgeführt",
+                  "aus": false
+                },
+                {
+                  "klasse": "btn-ghost sm",
+                  "text": "✏ ändern",
+                  "aus": false
+                },
+                {
+                  "klasse": "btn-ghost sm",
+                  "text": "⚠ Problem melden",
+                  "aus": false
+                },
+                {
+                  "klasse": "btn-ghost sm",
+                  "text": "⏹ beenden",
+                  "aus": false
+                }
+              ],
+              "texte": "🚗 VT2609-B02 Mannheim BESTÄTIGT 🕓 05:41 2 👥 👤 Fahrer: M09 Mehmet Yıldız · 🚐 MA-VT 2602 📍 Treffpunkt: Sammelplatz VT2609 Mannheim 👷 M06 Andrei Popescu ERSPARNIS GESCHÄTZT −6,6 km · 0,4 L 0,72 € ↩ Bestätigung zurücknehmen 🔁 Fahrer wechseln ✓ durchgeführt ✏ ändern ⚠ Problem melden ⏹ beenden"
+            },
+            "entschieden_am_tag": [
+              "🚗 VT2609-B01 Frankfurt | BESTÄTIGT",
+              "🚗 VT2609-B02 Mannheim | BESTÄTIGT",
+              "🚗 VT2609-B03 Karlsruhe | BESTÄTIGT",
+              "🚗 VT2609-B04 Saarbrücken | BESTÄTIGT",
+              "🚗 VT2609-B05 Darmstadt | BESTÄTIGT",
+              "🚗 VT2609-B06 Nürnberg | BESTÄTIGT"
+            ],
+            "status_gruen": true,
+            "personen": 2,
+            "personen_erwartet": 2,
+            "treffpunkt_gelesen": true
+          },
+          "grund": ""
+        },
+        "geste:2026-09-24|fahrgemeinschaft|2": {
+          "statut": "PASS",
+          "lu": {
+            "baustelle": "VT2609-B03 Karlsruhe",
+            "erwartet": [
+              "M11 Sarah Collins",
+              "M08 Léa Martin"
+            ],
+            "treffpunkt": "Sammelplatz VT2609 Karlsruhe",
+            "baustellen_angeboten": [
+              "VT2609-B01 Frankfurt (3 👷)",
+              "VT2609-B02 Mannheim (3 👷)",
+              "VT2609-B06 Nürnberg (3 👷)",
+              "VT2609-B03 Karlsruhe (2 👷)",
+              "VT2609-B04 Saarbrücken (2 👷)",
+              "VT2609-B05 Darmstadt (2 👷)"
+            ],
+            "analyse": {
+              "gewaehlt": true,
+              "lauf": true
+            },
+            "vorschlaege": [
+              "🚗 VT2609-B03 Karlsruhe SEHR GUT GEEIGNET 🕓 06:00 🚪 05:42 2 👥 👤 Fahrer: M11 Sarah Collins 🚐 KA-VT 2603 🪑 4 Plätze 🏠 Start: VT2609-U02 Karlsruhe 👷 M08 Léa Martin (+0 km) 🏠 FAHRSTRECKE ab Fahre"
+            ],
+            "gewaehlteKarte": "🚗 VT2609-B03 Karlsruhe SEHR GUT GEEIGNET 🕓 06:00 🚪 05:42 2 👥 👤 Fahrer: M11 Sarah Collins 🚐 KA-VT 2603 🪑 4 Plätze 🏠 Start: VT2609-U02 Karlsruhe 👷 M08 Léa Martin (+0 km) 🏠 FAHRSTRECKE ab Fahrer-Startpunkt · Umweg +0 km 5,4 km ERSPARNIS GESCHÄTZT −5,4 km · 0,4 L 0,72 € ＋ gleiche Unterkunft ＋ ",
+            "mitglieder_gefunden": 2,
+            "bestaetigung": {
+              "ok": true,
+              "felder": {
+                "tp": true,
+                "uz": false,
+                "abfahrt_vorgeschlagen": "05:42"
+              },
+              "bestaetigt": true
+            },
+            "toasts": [],
+            "wo": "confirmée pendant ce lauf",
+            "nach_neuladen": {
+              "i": 2,
+              "name": "🚗 VT2609-B03 Karlsruhe",
+              "chips": [
+                {
+                  "klasse": "wchip green",
+                  "text": "BESTÄTIGT"
+                },
+                {
+                  "klasse": "wchip slate",
+                  "text": "🕓 05:42"
+                },
+                {
+                  "klasse": "wchip slate",
+                  "text": "2 👥"
+                }
+              ],
+              "fakten": [
+                "👤 Fahrer: M11 Sarah Collins · 🚐 KA-VT 2603",
+                "📍 Treffpunkt: Sammelplatz VT2609 Karlsruhe",
+                "👷 M08 Léa Martin"
+              ],
+              "knoepfe": [
+                {
+                  "klasse": "btn-ghost sm",
+                  "text": "↩ Bestätigung zurücknehmen",
+                  "aus": false
+                },
+                {
+                  "klasse": "btn-ghost sm",
+                  "text": "🔁 Fahrer wechseln",
+                  "aus": false
+                },
+                {
+                  "klasse": "btn-ghost sm",
+                  "text": "✓ durchgeführt",
+                  "aus": false
+                },
+                {
+                  "klasse": "btn-ghost sm",
+                  "text": "✏ ändern",
+                  "aus": false
+                },
+                {
+                  "klasse": "btn-ghost sm",
+                  "text": "⚠ Problem melden",
+                  "aus": false
+                },
+                {
+                  "klasse": "btn-ghost sm",
+                  "text": "⏹ beenden",
+                  "aus": false
+                }
+              ],
+              "texte": "🚗 VT2609-B03 Karlsruhe BESTÄTIGT 🕓 05:42 2 👥 👤 Fahrer: M11 Sarah Collins · 🚐 KA-VT 2603 📍 Treffpunkt: Sammelplatz VT2609 Karlsruhe 👷 M08 Léa Martin ERSPARNIS GESCHÄTZT −5,4 km · 0,4 L 0,72 € ↩ Bestätigung zurücknehmen 🔁 Fahrer wechseln ✓ durchgeführt ✏ ändern ⚠ Problem melden ⏹ beenden"
+            },
+            "entschieden_am_tag": [
+              "🚗 VT2609-B01 Frankfurt | BESTÄTIGT",
+              "🚗 VT2609-B02 Mannheim | BESTÄTIGT",
+              "🚗 VT2609-B03 Karlsruhe | BESTÄTIGT",
+              "🚗 VT2609-B04 Saarbrücken | BESTÄTIGT",
+              "🚗 VT2609-B05 Darmstadt | BESTÄTIGT",
+              "🚗 VT2609-B06 Nürnberg | BESTÄTIGT"
+            ],
+            "status_gruen": true,
+            "personen": 2,
+            "personen_erwartet": 2,
+            "treffpunkt_gelesen": true
+          },
+          "grund": ""
+        },
+        "geste:2026-09-24|fahrgemeinschaft|3": {
+          "statut": "PASS",
+          "lu": {
+            "baustelle": "VT2609-B04 Saarbrücken",
+            "erwartet": [
+              "M13 Piotr Zieliński",
+              "M12 Ioana Dumitru"
+            ],
+            "treffpunkt": "Sammelplatz VT2609 Saarbrücken",
+            "baustellen_angeboten": [
+              "VT2609-B01 Frankfurt (3 👷)",
+              "VT2609-B02 Mannheim (3 👷)",
+              "VT2609-B06 Nürnberg (3 👷)",
+              "VT2609-B03 Karlsruhe (2 👷)",
+              "VT2609-B04 Saarbrücken (2 👷)",
+              "VT2609-B05 Darmstadt (2 👷)"
+            ],
+            "analyse": {
+              "gewaehlt": true,
+              "lauf": true
+            },
+            "vorschlaege": [
+              "🚗 VT2609-B04 Saarbrücken SEHR GUT GEEIGNET 🕓 06:00 🚪 05:43 2 👥 👤 Fahrer: M13 Piotr Zieliński 🚐 SB-VT 2604 🪑 4 Plätze 🏠 Start: VT2609-U03 Saarbrücken 👷 M12 Ioana Dumitru (+0 km) 🏠 FAHRSTRECKE"
+            ],
+            "gewaehlteKarte": "🚗 VT2609-B04 Saarbrücken SEHR GUT GEEIGNET 🕓 06:00 🚪 05:43 2 👥 👤 Fahrer: M13 Piotr Zieliński 🚐 SB-VT 2604 🪑 4 Plätze 🏠 Start: VT2609-U03 Saarbrücken 👷 M12 Ioana Dumitru (+0 km) 🏠 FAHRSTRECKE ab Fahrer-Startpunkt · Umweg +0 km 3,8 km ERSPARNIS GESCHÄTZT −3,8 km · 0,2 L 0,36 € ＋ gleiche Unte",
+            "mitglieder_gefunden": 2,
+            "bestaetigung": {
+              "ok": true,
+              "felder": {
+                "tp": true,
+                "uz": false,
+                "abfahrt_vorgeschlagen": "05:43"
+              },
+              "bestaetigt": true
+            },
+            "toasts": [],
+            "wo": "confirmée pendant ce lauf",
+            "nach_neuladen": {
+              "i": 3,
+              "name": "🚗 VT2609-B04 Saarbrücken",
+              "chips": [
+                {
+                  "klasse": "wchip green",
+                  "text": "BESTÄTIGT"
+                },
+                {
+                  "klasse": "wchip slate",
+                  "text": "🕓 05:43"
+                },
+                {
+                  "klasse": "wchip slate",
+                  "text": "2 👥"
+                }
+              ],
+              "fakten": [
+                "👤 Fahrer: M13 Piotr Zieliński · 🚐 SB-VT 2604",
+                "📍 Treffpunkt: Sammelplatz VT2609 Saarbrücken",
+                "👷 M12 Ioana Dumitru"
+              ],
+              "knoepfe": [
+                {
+                  "klasse": "btn-ghost sm",
+                  "text": "↩ Bestätigung zurücknehmen",
+                  "aus": false
+                },
+                {
+                  "klasse": "btn-ghost sm",
+                  "text": "🔁 Fahrer wechseln",
+                  "aus": false
+                },
+                {
+                  "klasse": "btn-ghost sm",
+                  "text": "✓ durchgeführt",
+                  "aus": false
+                },
+                {
+                  "klasse": "btn-ghost sm",
+                  "text": "✏ ändern",
+                  "aus": false
+                },
+                {
+                  "klasse": "btn-ghost sm",
+                  "text": "⚠ Problem melden",
+                  "aus": false
+                },
+                {
+                  "klasse": "btn-ghost sm",
+                  "text": "⏹ beenden",
+                  "aus": false
+                }
+              ],
+              "texte": "🚗 VT2609-B04 Saarbrücken BESTÄTIGT 🕓 05:43 2 👥 👤 Fahrer: M13 Piotr Zieliński · 🚐 SB-VT 2604 📍 Treffpunkt: Sammelplatz VT2609 Saarbrücken 👷 M12 Ioana Dumitru ERSPARNIS GESCHÄTZT −3,8 km · 0,2 L 0,36 € ↩ Bestätigung zurücknehmen 🔁 Fahrer wechseln ✓ durchgeführt ✏ ändern ⚠ Problem melden ⏹ beenden"
+            },
+            "entschieden_am_tag": [
+              "🚗 VT2609-B01 Frankfurt | BESTÄTIGT",
+              "🚗 VT2609-B02 Mannheim | BESTÄTIGT",
+              "🚗 VT2609-B03 Karlsruhe | BESTÄTIGT",
+              "🚗 VT2609-B04 Saarbrücken | BESTÄTIGT",
+              "🚗 VT2609-B05 Darmstadt | BESTÄTIGT",
+              "🚗 VT2609-B06 Nürnberg | BESTÄTIGT"
+            ],
+            "status_gruen": true,
+            "personen": 2,
+            "personen_erwartet": 2,
+            "treffpunkt_gelesen": true
+          },
+          "grund": ""
+        },
+        "geste:2026-09-24|fahrgemeinschaft|4": {
+          "statut": "PASS",
+          "lu": {
+            "baustelle": "VT2609-B05 Darmstadt",
+            "erwartet": [
+              "M01 Jonas Weber",
+              "M02 Emre Kaya"
+            ],
+            "treffpunkt": "Sammelplatz VT2609 Darmstadt",
+            "baustellen_angeboten": [
+              "VT2609-B01 Frankfurt (3 👷)",
+              "VT2609-B02 Mannheim (3 👷)",
+              "VT2609-B06 Nürnberg (3 👷)",
+              "VT2609-B03 Karlsruhe (2 👷)",
+              "VT2609-B04 Saarbrücken (2 👷)",
+              "VT2609-B05 Darmstadt (2 👷)"
+            ],
+            "analyse": {
+              "gewaehlt": true,
+              "lauf": true
+            },
+            "vorschlaege": [
+              "🚗 VT2609-B05 Darmstadt GUT GEEIGNET 🕓 06:00 2 👥 👤 Fahrer: M01 Jonas Weber 🚐 DA-VT 2605 🪑 8 Plätze 👷 M02 Emre Kaya ERSPARNIS GESCHÄTZT Ersparnis unbekannt — Adressen prüfen ＋ gleiche Anfangszeit"
+            ],
+            "gewaehlteKarte": "🚗 VT2609-B05 Darmstadt GUT GEEIGNET 🕓 06:00 2 👥 👤 Fahrer: M01 Jonas Weber 🚐 DA-VT 2605 🪑 8 Plätze 👷 M02 Emre Kaya ERSPARNIS GESCHÄTZT Ersparnis unbekannt — Adressen prüfen ＋ gleiche Anfangszeit ＋ gleiche Wohngegend ＋ Dienstfahrzeug schon verfügbar − Kapazität kaum genutzt ✓ Bestätigen (2 👥) ",
+            "mitglieder_gefunden": 2,
+            "bestaetigung": {
+              "ok": true,
+              "felder": {
+                "tp": true,
+                "uz": false,
+                "abfahrt_vorgeschlagen": "06:00"
+              },
+              "bestaetigt": true
+            },
+            "toasts": [],
+            "wo": "confirmée pendant ce lauf",
+            "nach_neuladen": {
+              "i": 4,
+              "name": "🚗 VT2609-B05 Darmstadt",
+              "chips": [
+                {
+                  "klasse": "wchip green",
+                  "text": "BESTÄTIGT"
+                },
+                {
+                  "klasse": "wchip slate",
+                  "text": "🕓 06:00"
+                },
+                {
+                  "klasse": "wchip slate",
+                  "text": "2 👥"
+                }
+              ],
+              "fakten": [
+                "👤 Fahrer: M01 Jonas Weber · 🚐 DA-VT 2605",
+                "📍 Treffpunkt: Sammelplatz VT2609 Darmstadt",
+                "👷 M02 Emre Kaya"
+              ],
+              "knoepfe": [
+                {
+                  "klasse": "btn-ghost sm",
+                  "text": "↩ Bestätigung zurücknehmen",
+                  "aus": false
+                },
+                {
+                  "klasse": "btn-ghost sm",
+                  "text": "🔁 Fahrer wechseln",
+                  "aus": false
+                },
+                {
+                  "klasse": "btn-ghost sm",
+                  "text": "✓ durchgeführt",
+                  "aus": false
+                },
+                {
+                  "klasse": "btn-ghost sm",
+                  "text": "✏ ändern",
+                  "aus": false
+                },
+                {
+                  "klasse": "btn-ghost sm",
+                  "text": "⚠ Problem melden",
+                  "aus": false
+                },
+                {
+                  "klasse": "btn-ghost sm",
+                  "text": "⏹ beenden",
+                  "aus": false
+                }
+              ],
+              "texte": "🚗 VT2609-B05 Darmstadt BESTÄTIGT 🕓 06:00 2 👥 👤 Fahrer: M01 Jonas Weber · 🚐 DA-VT 2605 📍 Treffpunkt: Sammelplatz VT2609 Darmstadt 👷 M02 Emre Kaya ↩ Bestätigung zurücknehmen 🔁 Fahrer wechseln ✓ durchgeführt ✏ ändern ⚠ Problem melden ⏹ beenden"
+            },
+            "entschieden_am_tag": [
+              "🚗 VT2609-B01 Frankfurt | BESTÄTIGT",
+              "🚗 VT2609-B02 Mannheim | BESTÄTIGT",
+              "🚗 VT2609-B03 Karlsruhe | BESTÄTIGT",
+              "🚗 VT2609-B04 Saarbrücken | BESTÄTIGT",
+              "🚗 VT2609-B05 Darmstadt | BESTÄTIGT",
+              "🚗 VT2609-B06 Nürnberg | BESTÄTIGT"
+            ],
+            "status_gruen": true,
+            "personen": 2,
+            "personen_erwartet": 2,
+            "treffpunkt_gelesen": true
+          },
+          "grund": ""
+        },
+        "geste:2026-09-24|fahrgemeinschaft|5": {
+          "statut": "PASS",
+          "lu": {
+            "baustelle": "VT2609-B06 Nürnberg",
+            "erwartet": [
+              "M14 Stefan Huber",
+              "M07 Kamil Nowak",
+              "M15 Burak Şahin"
+            ],
+            "treffpunkt": "Sammelplatz VT2609 Nürnberg",
+            "baustellen_angeboten": [
+              "VT2609-B01 Frankfurt (3 👷)",
+              "VT2609-B02 Mannheim (3 👷)",
+              "VT2609-B06 Nürnberg (3 👷)",
+              "VT2609-B03 Karlsruhe (2 👷)",
+              "VT2609-B04 Saarbrücken (2 👷)",
+              "VT2609-B05 Darmstadt (2 👷)"
+            ],
+            "analyse": {
+              "gewaehlt": true,
+              "lauf": true
+            },
+            "vorschlaege": [
+              "🚗 VT2609-B06 Nürnberg SEHR GUT GEEIGNET 🕓 06:00 🚪 05:42 3 👥 👤 Fahrer: M14 Stefan Huber 🚐 N-VT 2606 🪑 8 Plätze 🏠 Start: VT2609-U04 Nürnberg 👷 M07 Kamil Nowak (+0 km) 🏠 👷 M15 Burak Şahin (+0 "
+            ],
+            "gewaehlteKarte": "🚗 VT2609-B06 Nürnberg SEHR GUT GEEIGNET 🕓 06:00 🚪 05:42 3 👥 👤 Fahrer: M14 Stefan Huber 🚐 N-VT 2606 🪑 8 Plätze 🏠 Start: VT2609-U04 Nürnberg 👷 M07 Kamil Nowak (+0 km) 🏠 👷 M15 Burak Şahin (+0 km) 🏠 FAHRSTRECKE ab Fahrer-Startpunkt · Umweg +0 km 4,4 km ERSPARNIS GESCHÄTZT −8,8 km · 0,9 L 1,6",
+            "mitglieder_gefunden": 3,
+            "bestaetigung": {
+              "ok": true,
+              "felder": {
+                "tp": true,
+                "uz": false,
+                "abfahrt_vorgeschlagen": "05:42"
+              },
+              "bestaetigt": true
+            },
+            "toasts": [],
+            "wo": "confirmée pendant ce lauf",
+            "nach_neuladen": {
+              "i": 5,
+              "name": "🚗 VT2609-B06 Nürnberg",
+              "chips": [
+                {
+                  "klasse": "wchip green",
+                  "text": "BESTÄTIGT"
+                },
+                {
+                  "klasse": "wchip slate",
+                  "text": "🕓 05:42"
+                },
+                {
+                  "klasse": "wchip slate",
+                  "text": "3 👥"
+                }
+              ],
+              "fakten": [
+                "👤 Fahrer: M14 Stefan Huber · 🚐 N-VT 2606",
+                "📍 Treffpunkt: Sammelplatz VT2609 Nürnberg",
+                "👷 M07 Kamil Nowak",
+                "👷 M15 Burak Şahin"
+              ],
+              "knoepfe": [
+                {
+                  "klasse": "btn-ghost sm",
+                  "text": "↩ Bestätigung zurücknehmen",
+                  "aus": false
+                },
+                {
+                  "klasse": "btn-ghost sm",
+                  "text": "🔁 Fahrer wechseln",
+                  "aus": false
+                },
+                {
+                  "klasse": "btn-ghost sm",
+                  "text": "✓ durchgeführt",
+                  "aus": false
+                },
+                {
+                  "klasse": "btn-ghost sm",
+                  "text": "✏ ändern",
+                  "aus": false
+                },
+                {
+                  "klasse": "btn-ghost sm",
+                  "text": "⚠ Problem melden",
+                  "aus": false
+                },
+                {
+                  "klasse": "btn-ghost sm",
+                  "text": "⏹ beenden",
+                  "aus": false
+                }
+              ],
+              "texte": "🚗 VT2609-B06 Nürnberg BESTÄTIGT 🕓 05:42 3 👥 👤 Fahrer: M14 Stefan Huber · 🚐 N-VT 2606 📍 Treffpunkt: Sammelplatz VT2609 Nürnberg 👷 M07 Kamil Nowak 👷 M15 Burak Şahin ERSPARNIS GESCHÄTZT −8,8 km · 0,9 L 1,62 € ↩ Bestätigung zurücknehmen 🔁 Fahrer wechseln ✓ durchgeführt ✏ ändern ⚠ Problem melden ⏹ beenden"
+            },
+            "entschieden_am_tag": [
+              "🚗 VT2609-B01 Frankfurt | BESTÄTIGT",
+              "🚗 VT2609-B02 Mannheim | BESTÄTIGT",
+              "🚗 VT2609-B03 Karlsruhe | BESTÄTIGT",
+              "🚗 VT2609-B04 Saarbrücken | BESTÄTIGT",
+              "🚗 VT2609-B05 Darmstadt | BESTÄTIGT",
+              "🚗 VT2609-B06 Nürnberg | BESTÄTIGT"
+            ],
+            "status_gruen": true,
+            "personen": 3,
+            "personen_erwartet": 3,
+            "treffpunkt_gelesen": true
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-fahrgemeinschaft",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 1.1,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · JOSAN"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-11T09:33:42.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-fahrgemeinschaft\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

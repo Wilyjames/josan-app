@@ -1,0 +1,35 @@
+{
+ "nr": "K008",
+ "lot": "K001-K016 (territoire phase1-3 · vert)",
+ "role": "MESUREUR (Sonnet), voie5 — CONFIRMATION KONF2 du registre KORREKTUREN-REGISTER.json",
+ "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/KORREKTUREN-REGISTER.json, ligne K008 (decision 20)",
+ "verdikt": "ROUGE",
+ "motif": "La ligne promet que 15 tests resserres mesurent desormais LES DEUX TEMPS de la decision 20 : « rien avant la decision, exactement le meme delta apres ». Le PREMIER temps est VRAI et lu a l'ecran, sans ambiguite : un VRAI check-in tardif de P-R01-VOLLZEIT n'a pose QU'UNE proposition (« Notenpunkt vorgeschlagen (1) », statut « vorgeschlagen ») — aucune ecriture automatique de note ne l'accompagne (le seul « PÜNKTLICHKEIT (CHECK-IN): +1 » lisible ailleurs sur l'ecran, chez ce meme temoin, est un residu HISTORIQUE anterieur — marque `✎ Bearbeiten (1)`, donc un evenement deja ancien et modifiable — jamais celui, encore « vorgeschlagen », de ce test-ci). Le SECOND temps (le meme delta pose, APRES une decision humaine reelle) n'a PAS pu etre lu : le geste de decision (K003, meme sonde) n'a produit aucun changement observable — ni toast, ni retrait de la ligne « vorgeschlagen ». La ligne promet les DEUX temps comme UNE seule mesure resserree ; seule la moitie a pu etre confirmee a l'ecran.",
+ "akte": [
+  {
+   "akt": "Lecture de l'etat AVANT toute decision : la proposition existe, seule, au statut « vorgeschlagen », sans point de note correspondant deja pose.",
+   "bildschirm": "PLANUNG > Notation & Stellungnahme",
+   "knopf": "n/a (lecture)",
+   "gelesen": "« Notenpunkt vorgeschlagen (1) » — 👤 P-R01-VOLLZEIT PÜNKTLICHKEIT (CHECK-IN) +1 0′ ... ✓ Annehmen ✕ Ablehnen. Rien d'automatique n'a bouge la note pour CE fait : le seul delta « +1 » deja visible ailleurs chez ce temoin porte la marque d'un evenement ANCIEN et modifiable (✎ Bearbeiten (1)), pas celui de ce test.",
+   "verdikt": "VERT pour ce premier temps — rien avant la decision, confirme."
+  },
+  {
+   "akt": "Tentative de decision reelle (K003, meme geste), puis relecture.",
+   "bildschirm": "PLANUNG > Notation & Stellungnahme",
+   "knopf": "✓ Annehmen",
+   "gelesen": "Aucun changement observe apres le geste de decision (voir K003) : ni toast, ni retrait de la proposition, donc aucun delta pose n'a pu etre lu et compare a la proposition.",
+   "verdikt": "ROUGE pour ce second temps — le meme delta « apres » n'a pas pu etre confirme, la decision elle-meme n'ayant pas visiblement abouti."
+  }
+ ],
+ "rot": [
+  {
+   "wo": "PLANUNG > Notation & Stellungnahme",
+   "was": "Le second temps de la mesure resserree (le meme delta pose apres decision humaine)",
+   "erwartet": "Apres acceptation, la note porte le meme delta que celui propose (+1), la proposition quitte « vorgeschlagen »",
+   "gelesen": "Aucun changement observable apres le geste d'acceptation (cf. K003)",
+   "ecran_manquant": false
+  }
+ ],
+ "sonde": "scripts/v10/schirm/proben/k001-k016-konf2-voie5.schirm.mjs (phase 3)",
+ "joue_par": "voie5 (Sonnet, mesureur), 2026-09-06, KONF2"
+}

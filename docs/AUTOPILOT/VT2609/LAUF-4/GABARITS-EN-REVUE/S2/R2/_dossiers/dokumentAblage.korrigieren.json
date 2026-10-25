@@ -1,0 +1,291 @@
+{
+ "tor": "dokumentAblage.korrigieren",
+ "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.korrigieren (src/lib/dokument/ablage.js:635)",
+ "gestenSansRecette": 10,
+ "eingabeKeysFrequence": {
+  "id": 8,
+  "gabarit": 8,
+  "aenderungen": 8,
+  "von": 8,
+  "grund": 7,
+  "lnw": 1,
+  "feld": 1,
+  "wert": 1,
+  "basis": 6,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "lnb: Aucun écran : l'enregistrement d'un brouillon passe par nachfuehren (Checkliste › Entwurf speichern)",
+  "lnb: lnw-bearbeiten",
+  "lnb: ln",
+  "master: verlauf",
+  "lnb: glocke",
+  "qm: ln",
+  "gf: ln"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-29|lnb|passage|dokumentAblage.korrigieren#kontrolle",
+  "akteur": {
+   "profil": "lnb",
+   "konto": "p-rolle-lnb"
+  },
+  "eingabe": {
+   "id": "dok-vt2609-ln-b01-kw48",
+   "gabarit": "<gabarit du modèle LNW-INFRAGO, tel que gabaritFuerDokument le rend pour ce document>",
+   "aenderungen": [
+    {
+     "art": "feld",
+     "feld": "baustelle",
+     "wert": "VT2609-B01 Frankfurt Hbf"
+    },
+    {
+     "art": "feld",
+     "feld": "auftraggeber",
+     "wert": "DB InfraGO RB Mitte"
+    }
+   ],
+   "von": "Carla Ihde",
+   "grund": "LAUF 4, essai : Baustellenname und Auftraggeber an die Wirklichkeit angepasst",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:dokumente"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Carla Ihde : la correction à la main d'un Leistungsnachweis (champs de tête et cellules, couche befund, origine ln-manager) ; après l'envoi, une version neuve chaînée (dokumentAblage.korrigieren), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-27|lnb|rueckweg|dokumentAblage.speichern#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "gabarit",
+    "aenderungen",
+    "von",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-11-27|lnb|lnw-bearbeiten|B01-M04#v3",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "lnw",
+    "feld",
+    "wert"
+   ],
+   "rezeptAnker": [
+    "lnw-bearbeiten"
+   ]
+  },
+  {
+   "id": "2026-11-29|lnb|ohne-g0|dokumentAblage.korrigieren#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "gabarit",
+    "aenderungen",
+    "von"
+   ],
+   "rezeptAnker": [
+    "lnw-bearbeiten.speichern"
+   ]
+  },
+  {
+   "id": "2026-11-29|lnb|passage|dokumentAblage.korrigieren#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "gabarit",
+    "aenderungen",
+    "von",
+    "grund",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lnw-bearbeiten.speichern"
+   ]
+  },
+  {
+   "id": "2026-11-29|qm|falscher-akteur|dokumentAblage.korrigieren#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "gabarit",
+    "aenderungen",
+    "von",
+    "grund",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lnw-bearbeiten.speichern"
+   ]
+  },
+  {
+   "id": "2026-11-29|gf|veraltet|dokumentAblage.korrigieren#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "gabarit",
+    "aenderungen",
+    "von",
+    "grund",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "lnw-bearbeiten.speichern"
+   ]
+  },
+  {
+   "id": "2026-11-29|lnb|ohne-r0|dokumentAblage.korrigieren#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "gabarit",
+    "aenderungen",
+    "von",
+    "grund",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lnw-bearbeiten.speichern"
+   ]
+  },
+  {
+   "id": "2026-12-04|lnb|recht-entzogen|dokumentAblage.korrigieren#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "gabarit",
+    "aenderungen",
+    "von",
+    "grund",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lnw-bearbeiten.speichern"
+   ]
+  },
+  {
+   "id": "2026-12-04|lnb|ohne-m2|dokumentAblage.korrigieren#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "gabarit",
+    "aenderungen",
+    "von",
+    "grund",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lnw-bearbeiten.speichern"
+   ]
+  },
+  {
+   "id": "2026-12-12|k10-mitarbeiter-refus-heute-dokumentablage-korrigieren#deckung",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "ln-postfach.korrektur"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r9#v3",
+   "rezept": {
+    "familie": "u-dokument-ansicht.schirm.mjs",
+    "anker": [
+     "dokument-ansicht-r9"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-29",
+    "mitarbeiter": "M07",
+    "name": "Kamil Nowak",
+    "text": "VT2609 · Dokument-Ansicht › Changer ensuite une cellule par le bouton de correction"
+   }
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|funktion|dokument-ansicht-r22#v3",
+   "rezept": {
+    "familie": "u-dokument-ansicht.schirm.mjs",
+    "anker": [
+     "dokument-ansicht-r22"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-29",
+    "mitarbeiter": "M07",
+    "name": "Kamil Nowak",
+    "text": "VT2609 · Dokument-Ansicht › Puis changer une cellule par le bouton de correction"
+   }
+  },
+  {
+   "id": "2026-11-30|lnb|funktion|lnwb-r1#v3",
+   "rezept": {
+    "familie": "u-lnw-bearbeiten.schirm.mjs",
+    "anker": [
+     "lnwb-r1"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-30",
+    "mitarbeiter": "M10",
+    "name": "Tobias Reim",
+    "text": "VT2609 · Leistungsnachweis bearbeiten — le Leistungsnachweis-Manager corrige à la main, avant l'envoi (Wortlaut 263 ②) › Toutes les informations se corrigent, et chaque correction porte son origine"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "einsatzleiter",
+   "funktion": "Dokument-Ansicht › Changer ensuite une cellule par le bouton de correction",
+   "input": "Changer ensuite une cellule par le bouton de correction : dans dokument.kopf la pastille « Bereit zur Unterschrift » disparaît, et le Verlauf porte «…",
+   "anker": "dokument-ansicht-r9",
+   "szenario": "U|dokument-ansicht|dokument-ansicht-r9"
+  },
+  {
+   "profil": "einsatzleiter",
+   "funktion": "Dokument-Ansicht › Puis changer une cellule par le bouton de correction",
+   "input": "Puis changer une cellule par le bouton de correction : dans dokument.kopf la pastille « Bereit zur Unterschrift » DISPARAÎT, et le Verlauf porte « Fr…",
+   "anker": "dokument-ansicht-r22",
+   "szenario": "U|dokument-ansicht|dokument-ansicht-r22"
+  },
+  {
+   "profil": "lnb",
+   "funktion": "Leistungsnachweis bearbeiten — le Leistungsnachweis-Manager corrige à la main, avant l'envoi (Wortlaut 263 ②) › Toutes les informations se corrigent, et chaque correction porte son origine",
+   "input": "Ouvrir un Leistungsnachweis vorbereitet (InfraGO) par dokument.bearbeiten ; changer une valeur dans lnw-bearbeiten.feld (tête) et deux dans lnw-bearb…",
+   "anker": "lnwb-r1",
+   "szenario": "U|lnw-bearbeiten|lnwb-r1"
+  }
+ ]
+}

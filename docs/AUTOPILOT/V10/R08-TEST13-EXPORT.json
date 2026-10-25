@@ -1,0 +1,19 @@
+{
+  "excel": {
+    "bouton_trouve": true,
+    "toast_ligne": "Excel (Baukasten-Format) erstellt",
+    "toast_succes": true,
+    "toast_echec": false,
+    "fichier_telecharge": "Josan_Einsatzplan_Baukasten_2026-08-29.xlsx",
+    "fichier_extension_xlsx": true,
+    "fichier_taille_octets": 23427
+  },
+  "pdf": {
+    "bouton_trouve": true,
+    "popup_ouverte": true,
+    "titre_popup": "Einsatzplan KW 35",
+    "contient_nom_baustelle": true,
+    "extrait": "JOSAN\nBAHNBETRIEB\nEinsatzplan · KW 35\n24.8.2026 – 30.8.2026\nT19-BAU-URLAUB\nDienstag 08:00-16:00\nFUNKTION\tGEMELDET ALS\tABGERECHNET ALS\t🚗\n100 SI\tP-R01-WERKSTUDENT\twie gemeldet\t\n—\nMontag 07:00-15:00\nP-R01-AUSFALLTEST\nMontag 07:00-15:00\nFUNKTION\tGEMELDET ALS\tABGERECHNET ALS\t🚗\n100 SI\tP-R01-BUERO\twie ge"
+  },
+  "erreurs_console": []
+}

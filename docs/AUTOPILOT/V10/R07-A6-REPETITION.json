@@ -1,0 +1,9 @@
+{
+ "am": "2026-09-02T23:45:06.643Z",
+ "etapes": [],
+ "erreur": "la connexion n'aboutit pas",
+ "erreurs_console": [
+  "Failed to load resource: the server responded with a status of 402 ()"
+ ],
+ "nettoyage_echec": "Object"
+}

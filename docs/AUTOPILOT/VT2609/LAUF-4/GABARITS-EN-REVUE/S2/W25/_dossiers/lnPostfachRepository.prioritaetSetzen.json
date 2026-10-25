@@ -1,0 +1,162 @@
+{
+ "tor": "lnPostfachRepository.prioritaetSetzen",
+ "herkunft": "src/diagnose/gate-sweep.json#lnPostfachRepository.prioritaetSetzen (src/modules/ln/postfachRepository.js:431)",
+ "gestenSansRecette": 8,
+ "eingabeKeysFrequence": {
+  "aufgabeId": 7,
+  "stufe": 7,
+  "von": 7,
+  "grund": 7,
+  "_zweitesOnglet": 1,
+  "basis": 1
+ },
+ "schirmHints": [
+  "lnb: Leistungsnachweise › Postfach › Zu tun › Priorität",
+  "master: verlauf",
+  "lnb: glocke",
+  "qm: Leistungsnachweise › Postfach › Zu tun › Priorität",
+  "gf: Leistungsnachweise › Postfach › Zu tun › Priorität"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-28|lnb|passage|lnPostfachRepository.prioritaetSetzen#kontrolle",
+  "akteur": {
+   "profil": "lnb",
+   "konto": "p-rolle-lnb"
+  },
+  "eingabe": {
+   "aufgabeId": "{id de la tâche de la file, forme <règle>:<clé>}",
+   "stufe": "niedrig",
+   "von": "Carla Ihde",
+   "grund": "Der Kunde hat den Nachweis für nächste Woche angekündigt"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Carla Ihde : la priorité posée à la main avec son motif sur une tâche de la file (carte prioritaeten, une par tâche) dans state:ln_postfach (lnPostfachRepository.prioritaetSetzen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-28|lnb|ohne-g0|lnPostfachRepository.prioritaetSetzen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "aufgabeId",
+    "stufe",
+    "von",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-11-28|lnb|passage|lnPostfachRepository.prioritaetSetzen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "aufgabeId",
+    "stufe",
+    "von",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-11-28|qm|falscher-akteur|lnPostfachRepository.prioritaetSetzen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "aufgabeId",
+    "stufe",
+    "von",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-11-28|gf|veraltet|lnPostfachRepository.prioritaetSetzen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "aufgabeId",
+    "stufe",
+    "von",
+    "grund",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-28|lnb|ohne-r2|lnPostfachRepository.prioritaetSetzen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "aufgabeId",
+    "stufe",
+    "von",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-12-04|lnb|recht-entzogen|lnPostfachRepository.prioritaetSetzen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "aufgabeId",
+    "stufe",
+    "von",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-12-04|lnb|ohne-m2|lnPostfachRepository.prioritaetSetzen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "aufgabeId",
+    "stufe",
+    "von",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-12-05|k10-material-refus-postfach-lnpostfachrepository-prioritaetsetzen#deckung",
+   "profil": "material",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "ln-postfach.prio-speichern"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-28|lnb|funktion|lnp-r8#v3",
+   "rezept": {
+    "familie": "u-ln-postfach.schirm.mjs",
+    "anker": [
+     "lnp-r8"
+    ]
+   },
+   "eingabe": {
+    "von": "06:00",
+    "grund": "VT2609 · Leistungsnachweis-Postfach — un seul endroit, quatre tris, une seule Zuordnung › La file du Postfach est la file générale : même tâche, priorité motivée, aucune échéance inventée"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "lnb",
+   "funktion": "Leistungsnachweis-Postfach — un seul endroit, quatre tris, une seule Zuordnung › La file du Postfach est la file générale : même tâche, priorité motivée, aucune échéance inventée",
+   "input": "Dans ln-postfach.zutun, sur une ligne qui porte ln-postfach.aufgabe, presser ln-postfach.prio, choisir « Priorität niedrig » dans ln-postfach.prio-st…",
+   "anker": "lnp-r8",
+   "szenario": "U|ln-postfach|lnp-r8"
+  }
+ ]
+}

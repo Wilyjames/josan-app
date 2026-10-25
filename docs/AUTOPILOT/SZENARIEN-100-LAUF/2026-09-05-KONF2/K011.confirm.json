@@ -1,0 +1,34 @@
+{
+ "nr": "K011",
+ "lot": "K001-K016 (territoire phase1-3 · vert)",
+ "role": "MESUREUR (Sonnet), voie5 — CONFIRMATION KONF2 du registre KORREKTUREN-REGISTER.json",
+ "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/KORREKTUREN-REGISTER.json, ligne K011",
+ "verdikt": "VERT",
+ "motif": "La ligne promet trois faits : (1) la matrice des droits d'ecriture passe de 21 a 22 domaines, (2) le droit neuf est « berichte_lesen », (3) les DEUX ecrans qui rendent les Berichte (`berichte` pour la GF, `koord` pour le Teamleiter) portent bien du contenu Bericht — « nul n'ecrit un domaine sans en voir l'ecran ». Les trois sont VRAIS a l'ecran. VERWALTUNG > Stammdaten, section « SCHREIBRECHTE — WER DARF IN WELCHEM BEREICH SCHREIBEN » : EXACTEMENT 22 lignes lues (Einsatztabelle, Material, Fuhrpark, Bestätigungen (stellvertretend), Durchführung, Nachträge einreichen, Nachträge entscheiden, Monatsabschluss, Leistungsnachweise, Einsatz-Freigabe zurücknehmen, Büro-Stunden, Kraftstoff, Unterkunft, Fahrgemeinschaften, Dateien & Postfach, Schwarzes Brett (Aushänge), Kosten-Zuordnung, Entscheidungen umsetzen, Lohn-Freigabe, Lohnabzüge, Lohn-Export, Berichte lesen) — la 22e ligne est « Berichte lesen » en toutes lettres. GESCHÄFTSFÜHRUNG > Berichte se rend reellement sous Administrator. KOORDINATION > Koordination, sous le role Teamleiter, rend AUSSI du contenu portant le mot « Bericht » (cockpit partage TeamleiterBereich.jsx) — les deux ecrans existent et portent la matiere.",
+ "akte": [
+  {
+   "akt": "Navigation VERWALTUNG > Stammdaten (role Administrator) ; lecture de la table sous l'en-tete « SCHREIBRECHTE — WER DARF IN WELCHEM BEREICH SCHREIBEN » (colonne « Bereich »).",
+   "bildschirm": "VERWALTUNG > Stammdaten",
+   "knopf": "n/a (lecture de tableau)",
+   "gelesen": "22 lignes exactement, dont « Berichte lesen » en 22e position — liste complete lue : Einsatztabelle, Material, Fuhrpark, Bestätigungen (stellvertretend), Durchführung, Nachträge einreichen, Nachträge entscheiden, Monatsabschluss, Leistungsnachweise, Einsatz-Freigabe zurücknehmen, Büro-Stunden, Kraftstoff, Unterkunft, Fahrgemeinschaften, Dateien & Postfach, Schwarzes Brett (Aushänge), Kosten-Zuordnung, Entscheidungen umsetzen, Lohn-Freigabe, Lohnabzüge, Lohn-Export, Berichte lesen.",
+   "verdikt": "VERT — 22 domaines (21+1), « Berichte lesen » present et nomme."
+  },
+  {
+   "akt": "Navigation GESCHÄFTSFÜHRUNG > Berichte (role Administrator, qui herite du droit GF).",
+   "bildschirm": "GESCHÄFTSFÜHRUNG > Berichte",
+   "knopf": "n/a (atteinte d'ecran)",
+   "gelesen": "L'ecran se rend reellement (navigation confirmee « ok », corps non vide capture).",
+   "verdikt": "VERT — le premier des deux ecrans rend bien les Berichte."
+  },
+  {
+   "akt": "Bascule sur le role Teamleiter (Profil wechseln), navigation KOORDINATION > Koordination.",
+   "bildschirm": "KOORDINATION > Koordination (TeamleiterBereich.jsx, cockpit)",
+   "knopf": "n/a (lecture de corps de page)",
+   "gelesen": "Le corps de l'ecran contient bien le mot « Bericht » — le cockpit du Teamleiter porte aussi la matiere des Berichte, comme la ligne le promet.",
+   "verdikt": "VERT — le second ecran rend aussi du contenu Bericht."
+  }
+ ],
+ "rot": [],
+ "sonde": "scripts/v10/schirm/proben/k001-k016-konf2-voie5.schirm.mjs (phase 7)",
+ "joue_par": "voie5 (Sonnet, mesureur), 2026-09-06, KONF2"
+}

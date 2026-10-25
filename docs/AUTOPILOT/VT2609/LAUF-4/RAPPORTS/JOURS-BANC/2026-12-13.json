@@ -1,0 +1,310 @@
+{
+  "tag": "2026-12-13",
+  "kopf": null,
+  "gemessenAm": "2026-12-13T22:59:00.000Z",
+  "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-12.json",
+  "banc": {
+    "gesamt": 74,
+    "spielbar": 74,
+    "ausgeschlossen": 0,
+    "ordnung": 0
+  },
+  "schirm": {
+    "spielbar": 73,
+    "ausgeschlossen": 1,
+    "fehlerhaft": 0,
+    "ursachen": {}
+  },
+  "gespielt": 74,
+  "summe": {
+    "MONDE": 24,
+    "FAIL": 11,
+    "PASS": 37,
+    "NICHT_SPIELBAR": 2
+  },
+  "dauer": {
+    "aufbau_ms": 364,
+    "gesten_ms": 10964,
+    "gesamt_ms": 11329
+  },
+  "klassen": {
+    "MONDE": 24,
+    "FAIL": 11,
+    "NICHT_SPIELBAR": 2
+  },
+  "ecarts": [
+    {
+      "id": "2026-12-13|master|diagnose-sonntag|KW01-2027#woche3",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "0 ligne(s) au journal de la diagnose, aucune ne porte « onze contrôles lus, aucun fehler » ; 0 ligne(s) au journal de la diagnose, aucune ne porte « 4 » ; 0 ligne(s) au journal de la diagnose, aucune ne porte « aucun lohn_cent »"
+    },
+    {
+      "id": "2026-12-13|master|backup-woche|KW50#woche3",
+      "tor": "backupHerunterladen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "relecture en échec : gfcockpit (5 ligne(s) au cockpit de la GF, aucune ne porte « Vollbackup erstellt » (états vus : neu, offen)) ; cloche Geschäftsführung (5 ligne(s) au cockpit de la GF, aucune ne porte « Vollbackup erstellt » (états vus : neu, offen))"
+    },
+    {
+      "id": "2026-12-13|gf|lage-kompass|KW01-2027#woche3",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "87 ligne(s) au cloche, aucune ne porte « Woche : B08 planifié du 04.01 au 08.01.2027 » (états vus : gelesen, ungelesen) ; 87 ligne(s) au cloche, aucune ne porte « sept dimensions nommées » (états vus : gelesen, ungelesen)"
+    },
+    {
+      "id": "2026-12-13|gf|bilanz-woche|KW50#woche3",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "87 ligne(s) au cloche, aucune ne porte « période KW50 » (états vus : gelesen, ungelesen) ; 87 ligne(s) au cloche, aucune ne porte « une photo pour KW50 » (états vus : gelesen, ungelesen) ; 87 ligne(s) au cloche, aucune ne porte « cinq listes » (états vus : gelesen, ungelesen)"
+    },
+    {
+      "id": "2026-12-13|gf|digest|KW01-2027#woche3",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "5 ligne(s) au cockpit de la GF, aucune ne porte « Schicht nicht bestätigt · 4 » (états vus : neu, offen) ; 5 ligne(s) au cockpit de la GF, aucune ne porte « identique à la Lage » (états vus : neu, offen) ; 5 ligne(s) au cockpit de la GF, aucune ne porte « Vollbackup erstellt » (états vus : neu, offen)"
+    },
+    {
+      "id": "2026-12-13|k10-mitarbeiter-refus-heute-nichtkonformitaetenrepository-erfassen#deckung",
+      "tor": "nichtkonformitaetenRepository.erfassen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Nur-Lese-Modus: nichts wird geschrieben. (src/modules/audit/components/MaAbweichungMelden.jsx:94-95 et :151 : bouton d'envoi inerte quand nurLesen est vrai) », obtenu « Unbekannte Herkunft: eine Nichtkonformität ohne nachvollziehbare Quelle wird nicht erfasst. · unbekannte_herkunft »"
+    },
+    {
+      "id": "2026-12-13|mitarbeiter|plan-lesen|KW01-2027-M04#woche3",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Oliver Grant le 2026-12-13 au plan ; aucune Schicht de Oliver Grant le 2026-12-13 au plan"
+    },
+    {
+      "id": "2026-12-13|mitarbeiter|woche-bestaetigen|KW01-2027-M04#woche3",
+      "tor": "bestaetigungRepository.wocheBestaetigen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Oliver Grant à confirmer dans la semaine 07.12-13.12.26 (1 au plan)"
+    },
+    {
+      "id": "2026-12-13|gf|assistent-tageslage|2026-12-14#woche3",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « aucun Kasten de chantier le Mo 14.12 ; le Kasten VT2609-B08 Ludwigshafen porte la semaine du 04.01 »"
+    },
+    {
+      "id": "2026-12-13|mitarbeiter|plan-lesen|KW01-2027-M09#woche3",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Mehmet Yıldız le 2026-12-13 au plan ; aucune Schicht de Mehmet Yıldız le 2026-12-13 au plan"
+    },
+    {
+      "id": "2026-12-13|mitarbeiter|woche-bestaetigen|KW01-2027-M09#woche3",
+      "tor": "bestaetigungRepository.wocheBestaetigen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Mehmet Yıldız à confirmer dans la semaine 07.12-13.12.26 (2 au plan)"
+    },
+    {
+      "id": "2026-12-13|mitarbeiter|plan-lesen|KW01-2027-M06#woche3",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Andrei Popescu le 2026-12-13 au plan ; aucune Schicht de Andrei Popescu le 2026-12-13 au plan"
+    },
+    {
+      "id": "2026-12-13|mitarbeiter|schicht-bestaetigen|B08-2027-01-04-M06#woche3",
+      "tor": "bestaetigungRepository.antwort",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Andrei Popescu le 2026-12-13 (06:00-18:00) au plan"
+    },
+    {
+      "id": "2026-12-13|mitarbeiter|woche-bestaetigen|KW01-2027-M06#woche3",
+      "tor": "bestaetigungRepository.wocheBestaetigen",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Andrei Popescu à confirmer dans la semaine 07.12-13.12.26 (2 au plan)"
+    },
+    {
+      "id": "2026-12-13|k10-mitarbeiter-refus-antr-kraftstoffrepository-einreichen#deckung",
+      "tor": "kraftstoffRepository.einreichen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "refus attendu pour « Kraftstoff-Anfrage ohne Mitarbeiter, es gibt niemanden, an den ausgezahlt wird (src/modules/kraftstoff/repository.js:535) ; la liste fermée des motifs hors planning et « Sonstiges » exigent un mot (motivFehler :550-551) », obtenu « Kraftstoff-Anfrage ohne Mitarbeiter — es gibt niemanden, an den ausgezahlt wird »"
+    },
+    {
+      "id": "2026-12-13|mitarbeiter|plan-lesen|KW01-2027-M10#woche3",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "aucune Schicht de Tobias Reim le 2026-12-13 au plan ; aucune Schicht de Tobias Reim le 2026-12-13 au plan"
+    },
+    {
+      "id": "2026-12-13|mitarbeiter|kraftstoff-vor-bestaetigung|B08-M10#woche3",
+      "tor": "kraftstoffRepository.einreichen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « refus », le banc obtient « ok »"
+    },
+    {
+      "id": "2026-12-13|mitarbeiter|chat-einsatzleitung|B08-anfahrt-M10#woche3",
+      "tor": "chatRepository.senden",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "Chat : le geste ne nomme pas la conversation"
+    },
+    {
+      "id": "2026-12-13|einsatzleiter|chat-antwort|B08-anfahrt-M10#woche3",
+      "tor": "chatRepository.dispoSenden",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : (empfaenger || []).map is not a function"
+    },
+    {
+      "id": "2026-12-13|einsatzleiter|plan-checkliste-lesen|KW01-2027-B08#woche3",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Kasten B08, trois lignes » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « cinq positions » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « information de la Fahrgemeinschaft » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « deux lignes offen, une geplant · nicht bestätigt » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « une ligne par article planifié avec son Eigentum »"
+    },
+    {
+      "id": "2026-12-13|einsatzleiter|fuhrpark-lesen|KA-VT2603#woche3",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "0 ligne(s) au journal des événements du parc, aucune ne porte « Panne KA-VT 2603 ouverte » ; 0 ligne(s) au tableau des Fahrgemeinschaften, aucune ne porte « Fahrt B08 du 04.01 inchangée »"
+    },
+    {
+      "id": "2026-12-13|einsatzleiter|unbest-erinnern|KW01-2027-M10#woche3",
+      "tor": "rueckRepository.erinnern",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "relecture en échec : ma:chat (15 ligne(s) au fils de chat, aucune ne porte « Mitteilung de la Disposition : Wochenplan bestätigen, 5 offen » (états vus : gesendet)) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; verlauf (472 ligne(s) au journal, aucune ne porte « bestaetigung_erinnert » (états vus : zugriff_verweigert, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen, fahrt_angelegt))"
+    },
+    {
+      "id": "2026-12-13|einsatzleiter|planen-vor-unterweisung|B08-0401-M16#stoerung",
+      "tor": "planungRepository.writeWeek",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "Schicht setzen : aucun Mitarbeiter « M16 Nadia Schäfer » dans le monde"
+    },
+    {
+      "id": "2026-12-13|verwaltung|pflichten-lesen|M16#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "0 ligne(s) au centre des documents, aucune ne porte « kein_katalog » ; 0 ligne(s) au centre des documents, aucune ne porte « Unterweisung »"
+    },
+    {
+      "id": "2026-12-13|verwaltung|akte-lesen|M16#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "0 ligne(s) au centre des documents, aucune ne porte « Nadia Schäfer · 3 Dokumente »"
+    },
+    {
+      "id": "2026-12-13|teamleiter|aufgabe-unterweisung|M16#stoerung",
+      "tor": "koordinationRepository.todoSpeichern",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Empfänger (Rolle) wählen"
+    },
+    {
+      "id": "2026-12-13|verwaltung|glocke-lesen|aufgabe-M16#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "5 ligne(s) au boîte « zu erledigen », aucune ne porte « Sicherheitsunterweisung M16 » (états vus : offen, erledigt)"
+    },
+    {
+      "id": "2026-12-13|einsatzleiter|zeile-zuruecknehmen|B08-0401-M16#stoerung",
+      "tor": "planungRepository.writeWeek",
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "Schicht setzen : aucun Mitarbeiter « M16 Nadia Schäfer » dans le monde"
+    },
+    {
+      "id": "2026-12-13|einsatzleiter|wochenplan-lesen|B08-0401#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « B08 · 3 Personen »"
+    },
+    {
+      "id": "2026-12-13|teamleiter|glocke-lesen|plan-B08#stoerung",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Nadia Schäfer · rien à confirmer »"
+    },
+    {
+      "id": "2026-12-13|mitarbeiter|chat-antwort-lesen|B08-anfahrt-M10#woche3",
+      "tor": "chatRepository.alsGelesen",
+      "verdict": "NICHT_SPIELBAR",
+      "klasse": null,
+      "zitat": "Chat : « Einsatzleitung » ne nomme ni un chantier ni deux hommes"
+    },
+    {
+      "id": "2026-12-13|mitarbeiter|woche-bestaetigen|KW01-2027-M10#woche3",
+      "tor": "bestaetigungRepository.wocheBestaetigen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "relecture en échec : unbest (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; plan (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; plan (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; plan › baustellen-checkliste (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; bestaetigungen (aucune Schicht de Tobias Reim le 2026-12-13 au plan) ; ma:antr (1 ligne(s) au écran des Anträge, aucune ne porte « la Schicht du Mo 04.01 se choisit sans refus (T3, demande prévue le 14.12 à 06:10) » (états vus : beantragt)) ; gfcockpit (5 ligne(s) au cockpit de la GF, aucune ne porte « le fait « Schicht nicht bestätigt » de la semaine 04.01-10.01.27 a disparu » (états vus : neu, offen))"
+    },
+    {
+      "id": "2026-12-13|einsatzleiter|unbest-lesen|KW01-2027-B08#woche3",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « 0 » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « 15 cellules bestätigt » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Tobias Reim: bestätigt » ; 0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Tobias Reim: bestätigt »"
+    },
+    {
+      "id": "2026-12-13|einsatzleiter|kontrolle-vorbereiten|B08#woche3",
+      "tor": "dokumentAblage.nachfuehren",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Ohne Feldnamen · kein_feldname"
+    },
+    {
+      "id": "2026-12-13|einsatzleiter|kontrolle-nochmal|B08#woche3",
+      "tor": "dokumentAblage.nachfuehren",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Ohne Feldnamen · kein_feldname"
+    },
+    {
+      "id": "2026-12-13|qm|kontrolle-refus|B08#woche3",
+      "tor": "dokumentAblage.nachfuehren",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "relecture en échec : plan › kontrolle-vorbereiten (0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « sans droit d'écriture ») ; plan › kontrolle-vorbereiten (0 ligne(s) au plan de la semaine 07.12-13.12.26, aucune ne porte « Version 1 »)"
+    },
+    {
+      "id": "2026-12-13|master|verlauf-sonntag|2026-12-13#woche3",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "474 ligne(s) au journal, aucune ne porte « dix lignes de ce fichier » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen) ; 474 ligne(s) au journal, aucune ne porte « bestaetigung : quatre lignes » (états vus : zugriff_verweigert, woche_bestaetigt, nachricht_gesendet, anfrage_eingereicht, backup_erstellt, eingestiegen)"
+    }
+  ],
+  "injouables": {
+    "ausgeschlossen": 0,
+    "beispiele": []
+  },
+  "vergleich": {
+    "PASS": 0,
+    "A": 11,
+    "B": 0,
+    "C": 0,
+    "K": 0,
+    "I": 0,
+    "M": 24,
+    "OFFEN": 39
+  }
+}

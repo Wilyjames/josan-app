@@ -1,0 +1,108 @@
+{
+  "erzeugt": "2026-10-01T15:09:10.240Z",
+  "basis": "http://localhost:4181",
+  "schirme": [
+    {
+      "id": "nachweis-team",
+      "titel": "Nachweis · Team des Tages",
+      "porte": "Schicht-Detail › Nachweis dieser Schicht › Team des Tages",
+      "bilder": [
+        {
+          "datei": "nachweis-team_375_hell.png",
+          "breite": 375,
+          "thema": "hell",
+          "octets": 182969
+        },
+        {
+          "datei": "nachweis-team_375_dunkel.png",
+          "breite": 375,
+          "thema": "dunkel",
+          "octets": 172541
+        },
+        {
+          "datei": "nachweis-team_1440_hell.png",
+          "breite": 1440,
+          "thema": "hell",
+          "octets": 163072
+        },
+        {
+          "datei": "nachweis-team_1440_dunkel.png",
+          "breite": 1440,
+          "thema": "dunkel",
+          "octets": 169944
+        }
+      ],
+      "hinweis": null,
+      "notiz": null,
+      "maskiert": 64
+    },
+    {
+      "id": "nachweis-vorschau",
+      "titel": "Nachweis · So steht es auf dem Nachweis",
+      "porte": "Schicht-Detail › Nachweis dieser Schicht › Vorschau",
+      "bilder": [
+        {
+          "datei": "nachweis-vorschau_375_hell.png",
+          "breite": 375,
+          "thema": "hell",
+          "octets": 177379
+        },
+        {
+          "datei": "nachweis-vorschau_375_dunkel.png",
+          "breite": 375,
+          "thema": "dunkel",
+          "octets": 166424
+        },
+        {
+          "datei": "nachweis-vorschau_1440_hell.png",
+          "breite": 1440,
+          "thema": "hell",
+          "octets": 155022
+        },
+        {
+          "datei": "nachweis-vorschau_1440_dunkel.png",
+          "breite": 1440,
+          "thema": "dunkel",
+          "octets": 163625
+        }
+      ],
+      "hinweis": null,
+      "notiz": null,
+      "maskiert": 64
+    },
+    {
+      "id": "nachweis-material",
+      "titel": "Nachweis · Material der Baustelle",
+      "porte": "Schicht-Detail › Nachweis dieser Schicht › Material",
+      "bilder": [
+        {
+          "datei": "nachweis-material_375_hell.png",
+          "breite": 375,
+          "thema": "hell",
+          "octets": 179333
+        },
+        {
+          "datei": "nachweis-material_375_dunkel.png",
+          "breite": 375,
+          "thema": "dunkel",
+          "octets": 171642
+        },
+        {
+          "datei": "nachweis-material_1440_hell.png",
+          "breite": 1440,
+          "thema": "hell",
+          "octets": 168281
+        },
+        {
+          "datei": "nachweis-material_1440_dunkel.png",
+          "breite": 1440,
+          "thema": "dunkel",
+          "octets": 175951
+        }
+      ],
+      "hinweis": null,
+      "notiz": null,
+      "maskiert": 64
+    }
+  ]
+}

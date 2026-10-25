@@ -1,0 +1,114 @@
+{
+  "joue_le": "2026-09-12T15:09:04.215Z",
+  "rapport": "VT2609-RZ-m09-rz-ma-tankbeleg.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m09 --filtre rz-ma-tankbeleg",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-ma-tankbeleg",
+      "origine": "VT2609 · famille ma-tankbeleg (Drehbuch, profil mNN) — MeineAnfragen.jsx#BelegUpload",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter connectée à l'écran"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-26|mitarbeiter|14 · M09 dépose le Tankbeleg de l'Anfrage nr 6 : 300 € : PASS"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "BrHHtdne",
+          "seite": "BrHHtdne",
+          "nachgeladen": 0
+        },
+        "geste:2026-09-26|mitarbeiter|14:carte": {
+          "idx": 0,
+          "total": 3,
+          "texte": "🛠 VT2609-B02 Mannheim KABUL EDİLDİ 🧾 YAKIT MAKBUZU EKSİK 25.09.2026 06:00 Cuma 25.09.26 · 13:00-19:00 ● Bahnhofstraße 1, 68161 Mannheim ◉ Bahnhofstraße 1, 68161 Mannheim ≈ 0 km ⇄ Öneri: 0,00 € ✓ Onaylandı: 400,00 € Gönderildi: 400,00 € 🧾 Yakıt makbuzu eksik — lütfen foto + tutar gönder 📷 Makbuz veya PDF ekle BU TANK HANGİ ŞANTİYE(LER) İÇİN DOLDURULDU? VT2609-B02 Mannheim GÜZERGÂH / NOT KİLOMET"
+        },
+        "geste:2026-09-26|mitarbeiter|14:carte_apres": {
+          "apres": "🛠 VT2609-B02 Mannheim FİŞ ALINDI 25.09.2026 06:00 Cuma 25.09.26 · 13:00-19:00 ● Bahnhofstraße 1, 68161 Mannheim ◉ Bahnhofstraße 1, 68161 Mannheim ≈ 0 km ⇄ Öneri: 0,00 € ✓ Onaylandı: 400,00 € Gönderildi: 400,00 € 💬 Yakıt alındı mesajları (0) ▾ 🧾 Fiş: 300,00 €📎 1 · Fark -100,00 €➕ Belgeyi sonradan ekle",
+          "formulaireParti": true
+        },
+        "geste:2026-09-26|mitarbeiter|14": {
+          "statut": "PASS",
+          "lu": {
+            "carte": "🛠 VT2609-B02 Mannheim FİŞ ALINDI 25.09.2026 06:00 Cuma 25.09.26 · 13:00-19:00 ● Bahnhofstraße 1, 68161 Mannheim ◉ Bahnhofstraße 1, 68161 Mannheim ≈ 0 km ⇄ Öneri: 0,00 € ✓ Onaylandı: 400,00 € Gönderildi: 400,00 € 💬 Yakıt alındı mesajları (0) ▾ 🧾 Fiş: 300,00 €📎 1 · Fark -100,00 €➕ Belgeyi sonradan ekle",
+            "beleg": "300,00 €",
+            "identifiant_ecran": "Mitarbeiter=M09 Mehmet Yıldız · Baustelle=VT2609-B02 Mannheim"
+          },
+          "grund": ""
+        },
+        "schreibungen_vor_schliessen": {
+          "sekunden": 2,
+          "noch_in_flug": 0
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m09",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
+    "zustand": "angemeldet_ma",
+    "sekunden": 1,
+    "gesehen": {
+      "seitenleiste": false,
+      "maApp": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "M · Günaydın, M09 👋 · M09 Mehmet Yıldız"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-12T15:43:26.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m09\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

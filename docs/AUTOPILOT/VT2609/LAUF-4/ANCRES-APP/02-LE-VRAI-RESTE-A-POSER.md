@@ -1,0 +1,291 @@
+# LAUF 4 · LE VRAI RESTE À POSER — recompte à la source
+
+Mesuré par ANC1 le 15.10.2026 sur `origin/v2-socle` **352cd8aa4** (train 78), à la
+demande de la coordination. **Ce n'est pas une relecture de l'extraction** : les chiffres
+sont recalculés depuis les trois tables du lecteur et depuis le Drehbuch lui-même.
+
+## Pourquoi ce recompte existe
+
+L'extraction annonce **« 378 noms, 4 724 citations »** à poser. Le nombre de NOMS est
+juste — je retombe sur 378 exactement, ce qui valide la méthode. Mais ces 378 ne sont pas
+378 poses : **102 d’entre eux ne sont pas du travail d’app**, et la coordination planifiait
+la phase des ancres sur le chiffre brut.
+
+## Les trois sources croisées, et aucune classe devinée
+
+1. **Les décisions** des trois tables (`ANKER-LECTEUR-{K7,KONTROLLE,V3}.json`) : la
+   `proposition` et surtout la colonne **`vocabulaire`** que K7 y tient déjà, et qui est
+   juste — vérifiée sur un cas que j'ai posé moi-même (voir plus bas).
+2. **Les citations**, recomptées dans `drehbuch/*.json` (`rezept.anker`,
+   `rezept.ankerVorschlag`, `lesen[].anker`), pas reprises d'un total.
+3. **Trois lectures du dépôt** : `codeAnker()` pour ce que le relevé voit, un balayage des
+   props `anker="…"` de `src/` hors bancs, et les ids de `src/diagnose/*.json`.
+
+## LE CHIFFRE
+
+| classe | noms | citations | qui la traite |
+|---|---:|---:|---|
+| **RESTENT VRAIMENT À POSER** | **276** | **5571** | les lots ANC |
+| déjà posés et VUS par le relevé — la table est périmée | 16 | 750 | **K7**, par la re-signature |
+| déjà posés en prop `anker`, INVISIBLES au relevé | 13 | 337 | **K7**, une ligne (l'angle mort) |
+| ids de **RECETTE d'écran P5** — pas des ancres | 69 | 276 | personne : à ranger à part |
+| **dérives de nommage** encore ouvertes | 4 | 387 | **K7 / K4**, §2 |
+| *total* | *378* | *7321* | |
+
+> ⚠ **CE TABLEAU NE COUVRE QUE L UNIVERS DE L EXTRACTION** — les noms que les trois
+> tables du lecteur portent. Le Drehbuch en cite **165 autres** que personne ne porte, dont
+> **53 vraies poses** : voir **§3**. Le chiffre de planification de la phase est **329**, pas
+> 276 ni 378.
+
+**Le reste à poser est de 276 noms, pas 378.** L'écart est de **102 noms (27 %)**,
+et il n'est pas du travail d'app : 29 sont déjà posés (dont 13 que le relevé ne voit
+pas encore), 69 ne sont pas des ancres, 4 sont des dérives à trancher.
+
+## Ce que j'ai corrigé dans mon propre classement, et comment je l'ai su
+
+J'ai d'abord rangé les **12 noms de vocabulaire `nom-de-vue`** (511 citations : `plan` 146,
+`dokumentation` 83, `notation` 61, …) avec les ids de recette, comme « pas des ancres ».
+**C'était faux**, et la preuve était dans mon propre travail : `postfach` est classé
+`nom-de-vue` par K7, et je l'ai posé hier — `data-anker="postfach"` sur la racine réelle de
+`BaustellenPostfach.jsx` (l.1045) — **vérifié RELEVÉ**. Un `nom-de-vue` est donc une vraie
+pose : le nom de la vue sur son élément racine, exactement comme `BilanzSchirm.jsx:39`.
+Les 12 sont dans le « vraiment à poser ». Sans cette vérification j'aurais rendu un reste
+de 264 au lieu de 276, et sous-estimé la phase de 511 citations.
+
+La distinction tient en un mot, et c'est K7 qui l'avait déjà écrite :
+`postfach` est `nom-de-vue` (**à poser**), `hoch474-postfach` est `recette-d-ecran-p5`
+(**pas une ancre**). Les deux désignent le même écran ; un seul est un attribut.
+
+## LE VRAI RESTE, PAR FICHIER DE POSE — 276 noms, 5571 citations, 47 fichiers
+
+Rangé par poids, parce qu'un fichier ouvert une fois coûte moins que dix ouverts une fois
+chacun. **La colonne « fichier » vient de `poser.datei` de K7 : elle se vérifie, elle ne se
+suit pas** — sur les 21 citations que j'ai ouvertes, 4 étaient périmées.
+
+| citations | noms | fichier |
+|---:|---:|---|
+| 1412 | 65 | `src/legacy/App.jsx` |
+| 522 | 18 | `src/modules/statistik/components/StatistikBereich.jsx` |
+| 479 | 28 | `src/modules/fuhrpark/components/FuhrparkBereich.jsx` |
+| 265 | 17 | `src/modules/ln/components/LnManagementView.jsx` |
+| 208 | 2 | `src/modules/chat/components/MaChatSchichten.jsx` |
+| 189 | 4 | `src/modules/lohn/components/BueroTab.jsx` |
+| 186 | 2 | `src/modules/antraege/components/MaSonstigeAntraege.jsx` |
+| 176 | 9 | `src/modules/verwaltung/components/VerwaltungBereich.jsx` |
+| 161 | 13 | `src/modules/koordination/components/TeamleiterBereich.jsx` |
+| 152 | 10 | `src/modules/lohn/components/LohnBereich.jsx` |
+| 147 | 4 | `src/modules/kraftstoff/components/LeitstandBelege.jsx` |
+| 123 | 15 | `src/modules/diagnose/components/DiagnoseView.jsx` |
+| 108 | 6 | `src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx` |
+| 103 | 4 | `src/modules/notation/components/StellungnahmeBereich.jsx` |
+| 96 | 1 | `src/modules/verwaltung/components/BestaetigungenTab.jsx` |
+| 87 | 6 | `src/modules/unterkunft/components/UnterkunftVertraege.jsx` |
+| 85 | 6 | `src/modules/material/components/MaterialMaBereich.jsx` |
+| 83 | 1 | `src/modules/dokumentation/components/DokumentationBereich.jsx` |
+| 78 | 6 | `src/modules/statistik/components/WirtschaftCockpit.jsx` |
+| 71 | 5 | `src/modules/projekte/components/ProjekteBereich.jsx` |
+| 59 | 4 | `src/modules/unterkunft/components/UnterkunftHaeuser.jsx` |
+| 53 | 1 | `src/modules/anschlaege/components/MaAnschlaege.jsx` |
+| 53 | 3 | `src/modules/bestaetigung/components/UnbestaetigtBoard.jsx` |
+| 51 | 2 | `src/modules/unterkunft/components/UnterkunftBereich.jsx` |
+| 51 | 4 | `src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx` |
+| 49 | 3 | `src/modules/abwesenheit/components/AbwesenheitenView.jsx` |
+| 48 | 2 | `src/modules/lohn/components/NachweisTab.jsx` |
+| 46 | 3 | `src/modules/unterkunft/components/UnterkunftZuordnungen.jsx` |
+| 46 | 3 | `src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx` |
+| 41 | 2 | `src/modules/lohn/components/KlaerungTab.jsx` |
+| 35 | 3 | `src/modules/kraftstoff/components/LeitstandAnfragen.jsx` |
+| 35 | 2 | `src/modules/fahrgemeinschaft/components/FgProbleme.jsx` |
+| 33 | 3 | `src/modules/koordination/components/GfCockpit.jsx` |
+| 33 | 1 | `src/modules/chat/components/DispoChatFaeden.jsx` |
+| 31 | 2 | `src/modules/lohn/components/LohnabzuegeTab.jsx` |
+| 28 | 1 | `src/modules/datencenter/components/DatencenterView.jsx` |
+| 25 | 1 | `src/modules/bestaetigung/components/GanzeWocheLeiste.jsx` |
+| 21 | 1 | `src/modules/material/components/MaterialVorschlaege.jsx` |
+| 18 | 2 | `src/modules/abschluss/components/MonatsAbschluss.jsx` |
+| 17 | 1 | `src/modules/datencenter/components/DokumentPruefDialog.jsx` |
+| 17 | 1 | `src/modules/anschlaege/components/SchwarzesBrett.jsx` |
+| 16 | 3 | `src/modules/kraftstoff/components/LeitstandZuordnung.jsx` |
+| 14 | 1 | `src/modules/fahrgemeinschaft/components/FgStatistik.jsx` |
+| 8 | 2 | `src/modules/material/components/MaterialLageVerbrauch.jsx` |
+| 6 | 1 | `src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx` |
+| 5 | 1 | `src/modules/kraftstoff/components/KraftstoffLeitstand.jsx` |
+| 1 | 1 | `docs/AUTOPILOT/VT2609/LAUF-4/APP-STRUKTUR-LAUF-4.json` |
+
+## CE QUI DÉCIDE LA PHASE, et ce n'est pas le total
+
+**`src/legacy/App.jsx` porte à lui seul 65 noms et 1412 citations** — 25 % du reste.
+Et c'est le fichier qui ne se prend que par JETON, un lot à la fois, **sans jamais insérer
+une ligne** (la règle qui a coûté un aller-retour à D1 : 7 lignes remplacées par 30, et
+toutes les citations du LAUF 4 décalées). Les 46 autres fichiers font
+4159 citations pour 211 noms, et ils se partagent entre lots sans jeton.
+
+**Recommandation de planification** : les 211 noms hors `App.jsx` se posent en parallèle
+sur des fichiers disjoints, par les trois lots ANC. `App.jsx` est une file d'attente d'un
+seul, et ses 65 noms sont le chemin critique de la phase D : c'est lui qu'il faut
+ordonnancer d'abord, pas le total.
+
+## Les 4 dérives encore ouvertes (ni posables, ni à compter)
+
+| citations | nom | lots | ce qui bloque |
+|---:|---|---|---|
+| 265 | `objekt` | KONTROLLE | « sans écran » pour 228 citations, mais 37 tombent sur un écran réel — le retrait se fait PAR CITATION (§1, décision ③), chez K4, et l'outil de K7 doit ranger `ohne-schirm` consommé comme porté (§2) |
+| 86 | `einsatzleiter-fg-fahrer-fehlt` | K7, KONTROLLE, V3 | le fichier de pose nommé (`FgProbleme.jsx`) n'est pas dans l'arbre de rendu de `durchfuehrung` — dérive écrite par `--pruefen` |
+| 21 | `master-mois-reouvrir` | K7, KONTROLLE | le fichier de pose nommé (`MonatsAbschluss.jsx`) n'est pas dans l'arbre de rendu de `lohnmonat` — et ce fichier est à ANC2 |
+| 15 | `master-personalakte-trennen` | V3 | l'un des **2 noms à deux verdicts** que l'extraction laisse « rien n'est tranché ici » : KONTROLLE le dit `ohne-schirm` (7 cit.), V3 `ancre-a-poser` (1 cit.) |
+
+Le second nom à deux verdicts, `material-mitarbeiter-entfernt`, **est tranché depuis
+hier** : je l'ai posé conditionnellement dans `MaterialVerfolgung.jsx:1210`
+(`data-anker={b.austrittOffen ? … : undefined}`), ce qui sert le verdict de V3 sans
+contredire celui de KONTROLLE — une rangée ne revendique le nom que quand elle EST l'effet
+d'un Austritt. Il est donc sorti de cette liste et compte parmi les 16 « déjà posés ».
+
+## Rejouer ce recompte
+
+Le script est `_outils/recompte-reste-a-poser.mjs` sur cette branche. Il ne dépend que du
+dépôt : les trois tables, le Drehbuch, et `code-anker.mjs`. Il n'écrit rien dans `src/`.
+
+---
+
+# §2 · LES « 4 724 CITATIONS » — REPRODUITES À L'UNITÉ, ET CE QU'ELLES NE COMPTENT PAS
+
+Le compte de NOMS de l'extraction est juste (378 = 378). Son compte de CITATIONS, je le
+reproduis **exactement**, et c'est ce qui permet de dire ce qu'il laisse dehors :
+
+| ce qui est compté | citations | compté par le tas du lecteur ? |
+|---|---:|---|
+| côté LECTEUR (`lesen[].anker`), dans un lot que la table portant le nom **couvre** | **4 724** | **oui — c'est le chiffre de l'extraction, au nombre près** |
+| côté LECTEUR, dans un lot qu'**aucune** table portant le nom ne couvre | 211 | non |
+| côté GESTE (`rezept.anker` + `rezept.ankerVorschlag`) | 2 386 | non, **par construction** |
+| *poids réel des 378 noms dans le Drehbuch* | *7 321* | |
+
+**Ce n'est pas une faute de l'extraction, c'est sa définition** : `leser-anker.mjs` bâtit le
+tas depuis `lesen[].anker` seulement (l.210-228), et chaque table ne compte que les lots
+qu'elle couvre (`n: e.citations.length`, l.337, citations filtrées par `g.quelle`). Le
+`poser` somme ensuite ces `n` (l.80). Le chiffre est donc **« ce que les lecteurs signés
+lisent »**, pas « ce que le Drehbuch demande ».
+
+**Pourquoi ça compte pour la planification** : les 2 386 citations de geste sont celles qui
+**CLIQUENT** l'ancre. Une ancre posée pour un lecteur sert une lecture ; la même ancre sert
+aussi le geste qui la vise, et c'est le geste qui échoue d'abord quand l'ancre manque. En
+pesant la phase sur 4 724 on sous-estime de **55 %** le travail que le Drehbuch appuie sur
+ces noms.
+
+# §3 · LE TROU QUE LE RECOMPTE A OUVERT : DEUX LOTS SANS AUCUNE TABLE
+
+Les trois tables du lecteur couvrent `woche3`, `stoerung`, `kontrolle`, `v3`. Le Drehbuch a
+**six** lots :
+
+| lot | journées de Drehbuch | table du lecteur |
+|---|---:|---|
+| `kontrolle` | 16 | `ANKER-LECTEUR-KONTROLLE` |
+| `v3` | 14 | `ANKER-LECTEUR-V3` |
+| `stoerung` | 21 | `ANKER-LECTEUR-K7` |
+| `woche3` | 7 | `ANKER-LECTEUR-K7` |
+| **`deckung`** | **21** | **AUCUNE** |
+| **`regression`** | **7** | **AUCUNE** |
+
+Hors des 378 noms de l'extraction, le Drehbuch cite **165 noms (443 citations) que ni les
+trois tables ni le code ne portent**. Mesurés avec les mêmes trois lectures, ils ne sont pas
+tous du travail d'app — et ils ne sont pas tous du bruit non plus :
+
+| classe | noms | cit. | ce que c'est | qui la traite |
+|---|---:|---:|---|---|
+| **le nom de la vue, sur l'écran du même nom, et la vue ne porte RIEN** | **48** | **239** | de vraies poses, du type que j'ai posé (`postfach`) | **les lots ANC — mais personne ne les a attribuées** |
+| le nom de la vue, mais l'app porte déjà `<nom>.tor` | 4 | 60 | **dérive de nommage**, pas une pose | **K4 / K7** : redater la citation |
+| écran ≠ nom — de vrais candidats d'ancre | 5 | 17 | `einsatzleiter-plan-semaine-copier` (8 cit.), `mitarbeiter-push` (3)… | à verser dans une table |
+| la citation ne déclare **aucun écran** | 103 | 119 | candidats `ohne-schirm`, 1 citation chacun pour l'essentiel | **K4**, par citation (§1 décision ③) |
+| **sélecteurs CSS bruts**, pas des ancres | 5 | 8 | `.kfs`, `.linkbtn`, `[data-anker="kraftstoff.beleg"]:has(…)` — `selektorVon` les passe tels quels | personne |
+
+Les 52 noms de vue (48 + 4) viennent **tous de `deckung`**, et c'est logique : le lot de
+couverture visite chaque écran et lit son nom sur sa racine. `abweichungen` 39 citations,
+`monat` 23, `todos` 23, `konto` 14, `showroom` 14, `quartal` 14, `abwesenheiten` 12…
+
+**Les 4 dérives se lisent à l'œil** : `App.jsx:6031` rend
+`{view==="abweichungen"&&<div data-anker="abweichungen.tor">`, et `deckung` cite
+`abweichungen` nu. L'ancre existe, le nom diffère d'un suffixe. Les 48 autres n'ont rien du
+tout : `{view==="monat"&&<MonatView …/>}` — pas de balise, donc la pose va sur la racine du
+composant enfant, comme pour `AufgabeSchirm` → `AufgabePanel`.
+
+## LE CHIFFRE DE PLANIFICATION, celui sur lequel la phase s'ouvre ou se ferme
+
+| | noms | citations |
+|---|---:|---:|
+| à poser, **décidés et signés** dans les trois tables | 276 | 5 571 |
+| à poser, **qu'aucune table ne porte** (48 noms de vue + 5 candidats) | **53** | **256** |
+| **total des poses que le Drehbuch demande** | **329** | **5 827** |
+| *annoncé par l'extraction* | *378* | *4 724* |
+
+**329, pas 378 — et 53 de ces 329 ne sont sur la table de personne.** C'est le point qui
+compte plus que l'écart : fermer la phase sur les 276 signés laisserait `deckung`, 21
+journées de Drehbuch, sans racine d'écran à lire. Ces 53 ne sont pas attribués à un lot ANC,
+parce qu'ils ne sont dans aucune table dont le `poser` dérive les paquets.
+
+## CE QUE JE RECOMMANDE, et ce que je ne fais pas
+
+1. **Une quatrième table du lecteur pour `deckung`** (et `regression`), signée comme les
+   trois autres, avant d'attribuer ses 53 noms. C'est `leser-anker.mjs --lots deckung` : le
+   chemin existe, personne ne l'a parcouru. **C'est chez K7**, pas chez moi.
+2. **Les 4 dérives `<nom>.tor`** se redatent dans le Drehbuch, elles ne se posent pas —
+   poser `abweichungen` à côté de `abweichungen.tor` donnerait deux noms pour une racine.
+3. **Les 103 sans écran** se tranchent par citation (§1 décision ③), chez K4. Aucun lot ANC
+   ne doit poser à l'aveugle un nom dont la citation ne nomme pas l'écran.
+4. **Les 2 sélecteurs cuits** (`[data-anker="kraftstoff.beleg"]:has(…)`) visent une identité
+   **cuite dans le nom** — exactement ce que le schéma K16 interdit. Ils marchent
+   aujourd'hui parce que `selektorVon` passe le CSS brut ; ils cassent le jour où
+   `kraftstoff.beleg` se repose en `data-anker="kraftstoff-beleg" data-id={…}`. **À signaler
+   à K4**, c'est son Drehbuch.
+
+**Je ne pose rien de ce §3** : aucun de ces 53 noms n'est dans mon paquet, et la règle tient
+— deux lots n'écrivent jamais le même fichier, et un nom sans table n'a pas de lot.
+
+---
+
+# §4 · CE QUE LA CHAÎNE ABSORBE, ET CE QU'ELLE NE PEUT PAS — mesuré des deux côtés
+
+Le recompte ci-dessus se vérifie sans me croire : **il suffit de rejouer la chaîne**.
+Mesuré sur la tête d'ANC1 (`accb89b34`), qui porte 25 poses, puis sur `origin/v2-socle`
+(`352cd8aa4`) dans un arbre séparé.
+
+| | `src/__tests__/lauf4/` |
+|---|---|
+| `origin/v2-socle` `352cd8aa4` — les 4 fichiers en cause | **63 / 63, vert** |
+| ANC1 `accb89b34`, avant la chaîne | **9 rouges / 5 fichiers** |
+| ANC1 `accb89b34`, **après** la chaîne §5.4 jouée en entier | **6 rouges / 2 fichiers** |
+
+Les rouges viennent donc des poses, pas du socle, et chaque message les nomme avec leur
+`fichier:ligne` — « décision « ancre à poser » que L'APP POSE DÉSORMAIS
+(`MaterialVerfolgung.jsx:1088`) : la passer à « resolu » ».
+
+**Absorbés par la chaîne (3)** : `kontrollen ①`, `leser-anker-poser ⑬`, `liens ⑨` — de la
+périmation d'artefact, exactement ce que le §5.4 refabrique.
+
+**NON absorbés (6)** : `leser-anker` ①③⑱ et `leser-anker-uebertragen` ⑤⑨⑫. La raison est
+structurelle et vaut d'être écrite une fois : **`leser-anker.mjs --tabelle` refabrique la
+table DÉRIVÉE, pas les décisions SIGNÉES.** Une décision qui dit « ancre-a-poser » pour une
+ancre que l'app porte désormais ne se corrige qu'en passant à « resolu », et c'est une
+signature, pas une génération.
+
+> **Conséquence pour le train** : le §5.6 fait passer `leser-anker` et
+> `leser-anker-uebertragen` au code de sortie nu, donc le §5.8 **bloque le push** tant que
+> K7 n'a pas re-signé. Fusionner un lot ANC et jouer la chaîne ne suffit pas : **la
+> re-signature doit être dans le MÊME train que la fusion.**
+
+## Et la chaîne confirme le recompte, nom par nom
+
+`leser-anker-poser.mjs` rejoué sur la tête d'ANC1 rend **362 noms / 4 084 citations** là où
+l'extraction signée annonce 378 / 4 724 :
+
+- **−16 noms exactement** : la classe « déjà posés et VUS » du §1, retrouvée par le
+  générateur lui-même ;
+- **362 − 86 = 276**, le reste réel au nom près (86 = 13 invisibles + 69 ids de recette + 4
+  dérives) ;
+- la ligne `MaterialVerfolgung.jsx` **disparaît** de l'extraction (les 12 poses),
+  `VerlaufView.jsx` passe de **537 citations à 4**, `BaustellenPostfach.jsx` de 311 à 269 —
+  il ne reste que `objekt` (la dérive du §2) et `hoch474-postfach` (un id de recette) ;
+- `material-mitarbeiter-entfernt` **sort** de la liste des noms à deux verdicts, ce que la
+  pose conditionnelle de `MaterialVerfolgung.jsx:1210` avait pour but ;
+- les ancres au schéma K16 passent de **33 à 34**.
+
+**Les 17 artefacts refabriqués pour cette mesure sont revertés** : ils renaissent côté train,
+à la pose, comme le veut le §5.2.

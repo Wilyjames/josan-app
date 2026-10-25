@@ -1,0 +1,133 @@
+{
+ "tor": "dateienRepository.statusEntfernen",
+ "herkunft": "src/diagnose/gate-sweep.json#dateienRepository.statusEntfernen (src/modules/dateien/repository.js:200)",
+ "gestenSansRecette": 7,
+ "eingabeKeysFrequence": {
+  "dateiIds": 6,
+  "wer": 6,
+  "grund": 6,
+  "drole": 6,
+  "_zweitesOnglet": 1,
+  "basis": 1
+ },
+ "schirmHints": [
+  "verwaltung: Datencenter › ✕ Stand entfernen",
+  "master: verlauf",
+  "verwaltung: glocke",
+  "statistiker: Datencenter › ✕ Stand entfernen",
+  "gf: Datencenter › ✕ Stand entfernen",
+  "lnb: Datencenter › ✕ Stand entfernen"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-29|verwaltung|passage|dateienRepository.statusEntfernen#kontrolle",
+  "akteur": {
+   "profil": "verwaltung",
+   "konto": "p-rolle-verwaltung"
+  },
+  "eingabe": {
+   "dateiIds": [
+    "foto:{fileId de la photo du 29.11}",
+    "{fileId de la photo du 29.11}"
+   ],
+   "wer": "Petra Sommer",
+   "grund": "LAUF 4, essai : statut posé par erreur sur la mauvaise ligne",
+   "drole": "verwaltung"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Petra Sommer : le suivi de traitement (state:dateien_status) d'un ou plusieurs fichiers : l'entrée est retirée (pas de corbeille) (dateienRepository.statusEntfernen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-29|verwaltung|ohne-grund|dateienRepository.statusEntfernen#kontrolle",
+   "profil": "verwaltung",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "dateiIds",
+    "wer",
+    "grund",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-11-29|verwaltung|passage|dateienRepository.statusEntfernen#kontrolle",
+   "profil": "verwaltung",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "dateiIds",
+    "wer",
+    "grund",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-11-29|statistiker|falscher-akteur|dateienRepository.statusEntfernen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "dateiIds",
+    "wer",
+    "grund",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-11-29|gf|veraltet|dateienRepository.statusEntfernen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "dateiIds",
+    "wer",
+    "grund",
+    "drole",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-04|lnb|recht-entzogen|dateienRepository.statusEntfernen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "dateiIds",
+    "wer",
+    "grund",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-12-04|verwaltung|ohne-m2|dateienRepository.statusEntfernen#kontrolle",
+   "profil": "verwaltung",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "dateiIds",
+    "wer",
+    "grund",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-12-13|k10-material-refus-datencenter-dateienrepository-statusentfernen#deckung",
+   "profil": "material",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lage"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

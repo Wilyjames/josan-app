@@ -1,0 +1,38 @@
+{
+ "am": "2026-08-29T11:41:15.451Z",
+ "etapes": [],
+ "poll": [
+  {
+   "t_ms": 585,
+   "bestand": 15,
+   "statut": "geliefert",
+   "kosten_liee": true
+  }
+ ],
+ "session_ok": true,
+ "psa_avant": {
+  "nb_artikel": 0,
+  "nb_kosten": 7
+ },
+ "psa_artikel_cree": {
+  "bestand": 5,
+  "mindest": 2
+ },
+ "psa_bestellung_creee": {
+  "menge": 10,
+  "betrag": 77.1,
+  "status": "offen"
+ },
+ "verdict_delai": {
+  "bascule": true,
+  "apres_ms": 585,
+  "lecture": "(b) delai de propagation — pas un defaut d'ecriture"
+ },
+ "contre_epreuve_finale": {
+  "artikel_absent": true,
+  "bestellung_absente": true,
+  "kosten_psa_absente": true
+ },
+ "nettoyage_ok": true,
+ "erreurs_console": []
+}

@@ -1,0 +1,68 @@
+{
+  "joue_le": "2026-09-11T01:29:10.829Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-m05",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-02T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-02|mitarbeiter|4 · M05 : Sicherheitsunterweisung (UP) du 02.10. : BLOCKED — l'écran Anträge du Mitarbeiter n'ouvre aucune porte de type Sicherheitsunterweisung (9 boutons fixes : Kraftstoff/LN/Urlaub/Krankmeldung/Gespräch/Sonstiger Antrag/Tausch/Vorschuss/Check-in) — la Schulung se pose côté Verwaltung (REZEPTE.md §7.9)"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-02|mitarbeiter|15#krank0530 · 05:30 M05 envoie sa Krankmeldung : PASS"
+        }
+      ],
+      "mesures": {
+        "geste:2026-10-02|mitarbeiter|4": {
+          "statut": "BLOCKED",
+          "lu": {
+            "boutons": [
+              "⛽ Kraftstoff",
+              "⭐ Leistungsnachweise",
+              "🏖 Urlaub",
+              "🤒 Krankmeldung",
+              "💬 Gespräch",
+              "📝 Sonstiger Antrag",
+              "🔄 Schicht-Tausch Eigener Bereich",
+              "💶 Vorschuss Eigener Bereich",
+              "📍 Check-in Ich bin vor Ort"
+            ]
+          },
+          "grund": "l'écran Anträge du Mitarbeiter n'ouvre aucune porte de type Sicherheitsunterweisung (9 boutons fixes : Kraftstoff/LN/Urlaub/Krankmeldung/Gespräch/Sonstiger Antrag/Tausch/Vorschuss/Check-in) — la Schulung se pose côté Verwaltung (REZEPTE.md §7.9)"
+        },
+        "geste:2026-10-02|mitarbeiter|15#krank0530": {
+          "statut": "PASS",
+          "lu": {
+            "avant": {
+              "lignes": [
+                "🏖 Urlaub / Abwesenheit Urlaub · 2026-10-06→2026-10-06 GENEHMIGT",
+                "🤒 Krankmeldung (AU) Krank 2026-09-29 · 2026-09-29→2026-09-29 GENEHMIGT"
+              ]
+            },
+            "apres": {
+              "lignes": [
+                "🏖 Urlaub / Abwesenheit Urlaub · 2026-10-06→2026-10-06 GENEHMIGT",
+                "🤒 Krankmeldung (AU) Krank 2026-10-02 · 2026-10-02→2026-10-02 EINGEREICHT",
+                "🤒 Krankmeldung (AU) Krank 2026-09-29 · 2026-09-29→2026-09-29 GENEHMIGT"
+              ]
+            },
+            "ligne": "🤒 Krankmeldung (AU) Krank 2026-10-02 · 2026-10-02→2026-10-02 EINGEREICHT"
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

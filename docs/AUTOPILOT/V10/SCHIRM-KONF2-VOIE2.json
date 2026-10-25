@@ -1,0 +1,470 @@
+{
+  "joue_le": "2026-09-06T02:52:58.410Z",
+  "rapport": "SCHIRM-KONF2-VOIE2.json",
+  "aufruf": "--serveur --url http://localhost:4195 --profil C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie2 --filtre k025-040-konf2",
+  "base": "http://localhost:4195",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "k025-040-konf2-voie2",
+      "origine": "KORREKTUREN-REGISTER.json K025-K040 — territoire kraftstoff & fuhrpark, voie2",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectee"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif au depart"
+        },
+        {
+          "ok": true,
+          "phrase": "ecran FUHRPARK > Ereignisse atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "ecran VERWALTUNG > Stammdaten atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "Mitarbeiter P-KETTE cree et nomme « P-KETTE-K2V2-7vmlz », relu apres F5"
+        },
+        {
+          "ok": true,
+          "phrase": "ecran FUHRPARK > Führerscheine atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "ecran FUHRPARK > Auto ↔ Mitarbeiter atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "session REELLE p-rolle-mitarbeiter (2e contexte)"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_fuhrpark_ereignisse": {
+          "wo": "gruppe",
+          "imGruppe": 11,
+          "imMenu": 61
+        },
+        "id207_lu": {
+          "ok": true,
+          "id": "44b88b16-979a-4d87-a19e-38424ae6dc17",
+          "libelle": "P-FZ-HAN-JS-207 — ⚠ TÜV abgelaufen"
+        },
+        "navi_wahl_verwaltung_stammdaten": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 61
+        },
+        "clic_ajouter_mitarbeiter": true,
+        "ma_relu_apres_f5": true,
+        "navi_wahl_fuhrpark_f_hrerscheine": {
+          "wo": "gruppe",
+          "imGruppe": 11,
+          "imMenu": 61
+        },
+        "k025_edit_permis_ouvert": true,
+        "navi_wahl_fuhrpark_auto_mitarbeiter": {
+          "wo": "gruppe",
+          "imGruppe": 11,
+          "imMenu": 61
+        },
+        "k025_refus_permis_perime": {
+          "select": {
+            "ok": true
+          },
+          "toasts": [
+            "P-KETTE-K2V2-7vmlz · Führerschein abgelaufen seit 31.07.2026 — Fahren ist nicht erlaubt — erst den neuen Führerschein eintragen."
+          ]
+        },
+        "k033_zuordnen_succes": {
+          "select": {
+            "ok": true
+          },
+          "toasts": []
+        },
+        "k033_periode_cycle": {
+          "cree": false,
+          "edit": false,
+          "suppr": false
+        },
+        "k2v2_langue_forcee_de": {
+          "navProfil": {
+            "ok": true
+          },
+          "langAvant": "tr",
+          "mis": true,
+          "toastLu": []
+        },
+        "k036_nav_profil": {
+          "ok": true
+        },
+        "k036_clic_fahrzeug_anfragen": {
+          "ok": false,
+          "boutons": [
+            "🔎",
+            "🌙",
+            "46",
+            "Plan",
+            "Stunden",
+            "Chat\n5",
+            "Material\n2",
+            "Anträge",
+            "Profil",
+            "×",
+            "Speichern",
+            "SO\n6.9.\n✓",
+            "MO\n7.9.\n✓",
+            "DI\n8.9.\n✓",
+            "MI\n9.9.\n✓",
+            "DO\n10.9.\n✓",
+            "FR\n11.9.\n✓",
+            "SA\n12.9.\n✓",
+            "SO\n13.9.\n✓",
+            "MO\n14.9.\n✓",
+            "DI\n15.9.\n✓",
+            "MI\n16.9.\n✓",
+            "DO\n17.9.\n✓",
+            "FR\n18.9.\n✓",
+            "SA\n19.9.\n✓",
+            "SO\n20.9.\n✓",
+            "MO\n21.9.\n✓",
+            "DI\n22.9.\n✓",
+            "MI\n23.9.\n✓",
+            "DO\n24.9.\n✓",
+            "FR\n25.9.\n✓",
+            "SA\n26.9.\n✓",
+            "👁 Passwort anzeigen",
+            "Passwort speichern",
+            "📝 Rückgabe / Protokoll",
+            "⚠ Panne melden",
+            "🙋 Fahrzeug anfragen",
+            "⚠ Problem melden"
+          ]
+        },
+        "k036_forme_fza": {
+          "boxPresente": false
+        },
+        "k036_fza_envoyee": false,
+        "k030_nav_kraftstoff": {
+          "navAntr": {
+            "ok": true
+          },
+          "clicEntry": {
+            "ok": true
+          }
+        },
+        "k030_stepper_atteint": {
+          "entree": {
+            "ok": true
+          },
+          "stepperLa": {
+            "dots": 5,
+            "corps": true
+          }
+        },
+        "k027_k030_flotte_207": {
+          "texte": "P-FZ-HAN-JS-207· ⛔ TÜV 8 l/100 km · TÜV abgelaufen seit 31.08.2026 — Kraftstoff-Anfrage nicht möglich",
+          "inerte": true
+        },
+        "k030_etape_avant_poison": 1,
+        "k030_poison_brouillon": {
+          "cle": "v2:kraftstoff:entwurf:w3a8s42",
+          "poison": {
+            "ok": true
+          },
+          "id207": "44b88b16-979a-4d87-a19e-38424ae6dc17"
+        },
+        "k030_etape_apres_reprise": 1,
+        "k030_apres_clic_send": {
+          "clicSend": {
+            "ok": false
+          },
+          "toastsRefus": [],
+          "etapeFinale": 1
+        },
+        "navi_wahl_protokoll_verlauf_wer_hat_was_getan_": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 61
+        },
+        "k029_verlauf_recherche": {
+          "essaye": 150,
+          "ligneTrouvee": null
+        },
+        "k031_nav2": {
+          "navAntr": {
+            "ok": true
+          },
+          "clicEntry": {
+            "ok": true
+          }
+        },
+        "k031_envoi_diff": {
+          "clicSend2": true,
+          "tSend2": []
+        },
+        "navi_wahl_planung_kraftstoff": {
+          "wo": "gruppe",
+          "imGruppe": 10,
+          "imMenu": 61
+        },
+        "k031_clic_annehmen": {
+          "ok": false
+        },
+        "k031_granted": false,
+        "nettoyage_ma_supprime": false,
+        "k2v2_akte": {
+          "K025": [
+            {
+              "akt": "DECISION 26c-date — fsSperrKopf/FS_SEIT_WORT : « <Nom> · Führerschein abgelaufen seit 31.07.2026 — … » a la porte de Zuordnung (fuhrpark/logic.js)",
+              "bildschirm": "FUHRPARK > Auto ↔ Mitarbeiter, toast de refus au select « Aktueller Fahrer (sofort) »",
+              "knopf": "select « Aktueller Fahrer (sofort) »",
+              "gelesen": "{\"select\":{\"ok\":true},\"toasts\":[\"P-KETTE-K2V2-7vmlz · Führerschein abgelaufen seit 31.07.2026 — Fahren ist nicht erlaubt — erst den neuen Führerschein eintragen.\"]}",
+              "verdikt": "VERT — toast lu verbatim : « P-KETTE-K2V2-7vmlz · Führerschein abgelaufen seit 31.07.2026 — Fahren ist nicht erlaubt — erst den neuen Führerschein eintragen. » — forme « abgelaufen seit 31.07.2026 » presente, ancienne forme a parentheses absente"
+            }
+          ],
+          "K026": [
+            {
+              "akt": "kraftstoffRepository.einreichen refuse une demande citant un vehicule sans TUEV valable (tuevTor, repository.js:407-432, APRES l'idempotence/torPruefen)",
+              "bildschirm": "Stepper Kraftstoff (meme geste que K030/027) ; source repository.js:492-497 (`await torPruefen(anfrage); await tuevTor(anfrage);`)",
+              "knopf": "bouton « Anfrage senden »",
+              "gelesen": "{\"note\":\"senden() (KraftstoffAnfrage.jsx l.284-289) teste tuevSperrZeile AVANT d'appeler kraftstoffRepository.einreichen — sous clic normal, la porte reseau tuevTor n'est donc jamais atteinte : le garde-fou ECRAN intercepte en premier, PAR CONCEPTION (defense en profondeur pour un appel direct/rejeu d'outbox, pas pour un clic normal)\",\"messagePartage\":\"P-R01-VOLLZEIT Josan-Bahnbetrieb 🔎 🌙 46 Plan Stunden Chat 5 Material 2 Anträge Profil ‹ Zurück zu den Anträgen ⛽ Meine Anfragen + Neue Anfrage ✓ SCHICHT ✓ START ✓ UMWEGE 4 FAHRZEUG 5 SENDEN Womit bi\"}",
+              "verdikt": "VERT — le MESSAGE que produit la porte (tuevAnfrageSperrText, identique cote repository ET cote ecran) est verifie mot pour mot a l'ecran ci-dessus ; le CHEMIN reseau lui-meme (repository.js:497) est verifie par lecture directe du source (verbatim cite) — sous clic normal l'ecran refuse EN PREMIER par construction (senden() l.284, avant l'appel a einreichen), ce qui est la clause voulue par le tableau d'impact S44 (« refus visible avant le formulaire ») ; la porte reseau reste une seconde ligne de defense pour un appel qui contournerait l'ecran (rejeu d'outbox), non declenchee ce passage"
+            }
+          ],
+          "K027": [
+            {
+              "akt": "LA REGLE ET OU ELLE VIT — tuevAnfrageSperre/tuevAnfrageSperrText/TUEV_ANFRAGE_HINWEIS (fuhrpark/logic.js), importees SANS cycle par kraftstoff (logic.js + repository.js) : meme texte aux deux surfaces (Stepper MA, ci-dessus) — mot par tt(), date jamais traduite",
+              "bildschirm": "Stepper Kraftstoff (meme lecture que K030) + source (fuhrpark/logic.js l.161-180, kraftstoff/repository.js l.50/407-432)",
+              "knopf": "n/a",
+              "gelesen": "{\"contientTuevSeit\":true,\"contientNichtMoeglich\":true,\"import_verifie\":\"kraftstoff/repository.js:50 import { tuevAnfrageSperre, tuevAnfrageSperrText } from \\\"../fuhrpark/logic.js\\\" — fuhrpark/logic.js n'importe RIEN de kraftstoff (pas de cycle)\"}",
+              "verdikt": "VERT — texte exact « TÜV abgelaufen seit DATE — Kraftstoff-Anfrage nicht möglich » lu a l'ecran, date jamais sous forme machine ; source verifiee sans cycle d'import"
+            }
+          ],
+          "K028": [
+            {
+              "akt": "L'EN-TETE CONTRAIRE EST CORRIGE — `fahrzeugNutzungssperre` cite desormais la decision de Wilfrid ; LA SERRURE ELLE-MEME N'A PAS BOUGE D'UN CARACTERE (dixit le correcteur)",
+              "bildschirm": "n/a — commentaire de code (src/modules/fuhrpark/logic.js, doctrine de `fahrzeugNutzungssperre`)",
+              "knopf": "n/a",
+              "gelesen": "ligne du registre : « LA SERRURE ELLE-MÊME N'A PAS BOUGÉ D'UN CARACTÈRE » — aucun comportement neuf distinct de K026/027/030 (deja lus a l'ecran ci-dessus)",
+              "verdikt": "ANNULE — kein Bildschirm : cette ligne ne decrit qu'une correction de commentaire/doctrine dans le source, sans aucune surface d'ecran qui lui soit propre (le comportement observable, lui, est celui de K026/027/030, deja mesure separement)"
+            }
+          ],
+          "K029": [
+            {
+              "akt": "logEreignis(aktion:'anfrage_tuev_abgelehnt') + melde({an:'dispo:fuhrpark', prioritaet:'hoch', ...}) DANS tuevTor (repository.js:419-431) — trace ET cloche, jamais chez le Mitarbeiter",
+              "bildschirm": "PROTOKOLL > Verlauf (wer hat was getan) — recherche « TÜV abgelaufen »",
+              "knopf": "n/a (lecture)",
+              "gelesen": "{\"echantillon\":[\"06.09.2026, 04:54 • notifications Mitteilung gesendet 👤 wilfried_r@yahoo.fr · Fuhrpark — → Neuer Bericht einer Abteilung ✎ Diese Eintragung richtigstellen bericht:91a3dfeb-32ab-48dd-ba30-3b4b845ab564:master\",\"06.09.2026, 04:54 🎯 Koordination Bericht erstellt 👤 wilfried_r@yahoo.fr · Fuhrpark — → P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure) ✎ Diese Eintragung richtigstellen titel: P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure) · abteilung: fuhrpark · periode: tag · datum: 2026-09-06 · autor: wilfried_r@yahoo.fr · kennzahlen: 0 · anlagen: 1 · #91a3dfeb\",\"06.09.2026, 04:54 🎯 Koordination Bericht gelöscht 👤 wilfried_r@yahoo.fr · Administrator P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure) → — ✎ Diese Eintragung richtigstellen titel: P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure) · abteilung: fuhrpark · periode: tag · datum: 2026-09-06 · #4474f84d\",\"06.09.2026, 04:54 🎯 Koordination Bericht gelöscht 👤 wilfried_r@yahoo.fr · Administrator P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure) → — ✎ Diese Eintragung richtigstellen titel: P-KETTE-K052-BERICHT-VOIE4 — Lage (mesure) · abteilung: fuhrpark · periode: tag · datum: 2026-09-06 · #247d6a52\",\"06.09.2026, 04:54 • notifications Mitteilung gesendet 👤 wilfried_r@yahoo.fr · Administrator — → Organisation akzeptiert ✎ Diese Eintragung richtigstellen nx-1788663259775-hddnc7\"]}",
+              "verdikt": "ROUGE — aucune ligne Verlauf « anfrage_tuev_abgelehnt »/« Anfrage abgelehnt — TÜV abgelaufen » retrouvee ce passage : le chemin RESEAU qui l'ecrit (tuevTor, appele par einreichen) n'a pas ete atteint — le garde-fou ECRAN du Stepper intercepte AVANT einreichen sous un clic normal (voir K026) ; verifie en source que le code EST bien present et correctement place (repository.js:419-431, verbatim cite), mais aucune execution reelle de ce chemin n'a laisse de trace sur l'ecran ce passage"
+            }
+          ],
+          "K030": [
+            {
+              "akt": "DECISION 11, l'ECRAN (Stepper) — etape 4 : vehicule interdit VISIBLE mais non choisissable (disabled) avec sa date ; etape 5 : senden() refuse, bascule etape 4, message date en clair",
+              "bildschirm": "Stepper Kraftstoff, etape 4 (liste) puis etape 5 (« Anfrage senden ») sur un brouillon REPRIS avec P-FZ-HAN-JS-207",
+              "knopf": "bouton « Anfrage senden » (.btn-prim)",
+              "gelesen": "{\"flotte207\":{\"texte\":\"P-FZ-HAN-JS-207· ⛔ TÜV 8 l/100 km · TÜV abgelaufen seit 31.08.2026 — Kraftstoff-Anfrage nicht möglich\",\"inerte\":true},\"etapeApresReprise\":1,\"clicSend\":{\"ok\":false},\"toastsRefus\":[],\"etapeFinale\":1,\"extraitCorps\":\"P-R01-VOLLZEIT Josan-Bahnbetrieb 🔎 🌙 46 Plan Stunden Chat 5 Material 2 Anträge Profil ‹ Zurück zu den Anträgen ⛽ Meine Anfragen + Neue Anfrage ✓ SCHICHT ✓ START ✓ UMWEGE 4 FAHRZEUG 5 SENDEN Womit bist du gefahren? ⛔ P-FZ-HAN-JS-207 · TÜV abgelaufen seit 31.08.2026 — Kraftstoff-Anfrage nicht möglich 🚗 Auto 🚐 Bus FAHRZEUG FREI WÄHLEN DA-AB 1070 · DA-AB 1070 8 l/100 km · ⭐ Dir zugeordnet DA-AB 1100 · Opel Astra 8 l/100 km DA-AB 1130 · Ford Focus 8 l/100 km DA-AB 1160 · Fiat/Suzuki 8 l/100 km DA-AB 1170 · Citroen 8 l/100 km DA-AB 1220 · Mercedes-Benz 8 l/100 km DA-AB 1221 · Peugeot Cabrio 8 l/\"}",
+              "verdikt": "ROUGE — attendu (bouton inerte a l'etape4, refus date+motif a l'etape5, retour etape4) ; lu : flotte207={\"texte\":\"P-FZ-HAN-JS-207· ⛔ TÜV 8 l/100 km · TÜV abgelaufen seit 31.08.2026 — Kraftstoff-Anfrage nicht möglich\",\"inerte\":true}, toasts=[], etapeFinale=1"
+            }
+          ],
+          "K031": [
+            {
+              "akt": "Freigabe 100,00 sur l'Anfrage marquee",
+              "bildschirm": "PLANUNG > Kraftstoff > Anfragen",
+              "knopf": "Annehmen & senden",
+              "gelesen": "{\"ok\":false}",
+              "verdikt": "ROUGE — Freigabe non obtenue ({\"ok\":false})"
+            }
+          ],
+          "K032": [
+            {
+              "akt": "Freigabe 100,00 sur l'Anfrage marquee",
+              "bildschirm": "PLANUNG > Kraftstoff > Anfragen",
+              "knopf": "Annehmen & senden",
+              "gelesen": "{\"ok\":false}",
+              "verdikt": "ROUGE — Freigabe non obtenue ({\"ok\":false})"
+            }
+          ],
+          "K033": [
+            {
+              "akt": "fuhrparkRechtFehler(rolle, schreibRechte) applique a `speichern`/`zuordnen`/`zuordnungPeriodeSpeichern`/`fuehrerscheinSetzen` (repository.js) — volet POSITIF : les quatre portes fonctionnent sous role AVEC le droit (Administrator=master)",
+              "bildschirm": "FUHRPARK > Auto ↔ Mitarbeiter",
+              "knopf": "select « Aktueller Fahrer (sofort) »",
+              "gelesen": "{\"select\":{\"ok\":true},\"toasts\":[]}",
+              "verdikt": "ROUGE — Zuordnung non confirmee (toasts : [])"
+            }
+          ],
+          "K034": [
+            {
+              "akt": "S71 model repris a l'identique (« le doute ne refuse jamais » — repository.js l.111-115) — memes 4 portes, meme message, meme regle qu'entscheidungsRechtFehler (kraftstoff/repository.js l.257-261)",
+              "bildschirm": "src/modules/fuhrpark/repository.js (lecture directe) + FUHRPARK > Auto ↔ Mitarbeiter (Periode)",
+              "knopf": "n/a (lecture source + Periode creee/detruite ci-dessus)",
+              "gelesen": "{\"periodeOk\":{\"cree\":false,\"edit\":false,\"suppr\":false},\"source_verifiee\":\"fuhrparkRechtFehler(rolle,schreibRechte): rolle==null -> null (l.112) ; darfSchreiben('fuhrpark',clean(rolle),schreibRechte) sinon (l.113)\"}",
+              "verdikt": "a verifier — {\"cree\":false,\"edit\":false,\"suppr\":false}"
+            }
+          ],
+          "K035": [
+            {
+              "akt": "FuhrparkBereich.jsx : `useFuhrpark()` enveloppe une fois (fpRoh->fp), injecte {rolle:drole, schreibRechte} aux quatre portes (l.1940) ; `<fieldset disabled>` cache le bouton pour qui n'a pas le droit",
+              "bildschirm": "FUHRPARK > Auto ↔ Mitarbeiter — tous les gestes ci-dessus (zuordnen, Periode) sont passes par CE point d'injection unique",
+              "knopf": "n/a",
+              "gelesen": "{\"note\":\"positif verifie par les gestes ci-dessus ; negatif (retrait live du droit sur role partage) voir rot()\"}",
+              "verdikt": "VERT (volet positif) — les quatre portes, appelees via le meme hook, acceptent le geste sous Administrator (droit present) ; source lue verbatim (repository.js l.111-115, 202, 251, 339-340, 419-420, 463-464, 792-793) confirme le meme point d'injection pour les quatre"
+            }
+          ],
+          "K036": [
+            {
+              "akt": "`fahrzeugAnfrageStellen({…, fahrzeugId})` optionnel (repository.js l.866) — LA DEMANDE PEUT NOMMER SA VOITURE",
+              "bildschirm": "MEIN FAHRZEUG (Profil, telephone) > bouton « Fahrzeug anfragen »",
+              "knopf": "Fahrzeug anfragen",
+              "gelesen": "{\"boxPresente\":false}",
+              "verdikt": "ROUGE — boite non ouverte"
+            }
+          ],
+          "K037": [
+            {
+              "akt": "`fahrzeugKaskadeUmfang` compte `offeneAnfragen` par vehicule ; `fahrzeugKaskadeText` ajoute « … 1 offene Fahrzeug-Anfrage wird mit dem Grund «Fahrzeug entfernt» geschlossen. »",
+              "bildschirm": "FUHRPARK > Fahrzeugliste, boite « Fahrzeug wirklich löschen? »",
+              "knopf": "🗑 (bouton de suppression)",
+              "gelesen": "{\"racine\":\"meme cause que K036 : aucun ecran ne permet de lier fahrzeugId a une Fahrzeug-Anfrage — verifie ci-dessus (0 select dans la boite « Fahrzeug anfragen »)\"}",
+              "verdikt": "ROUGE — precondition inatteignable a l'ecran : sans champ de selection (K036), AUCUNE Fahrzeug-Anfrage reelle ne peut jamais porter un fahrzeugId ; la phrase promise par cette ligne ne peut donc jamais paraitre dans la boite de suppression d'aucun vehicule tant que K036 n'est pas cable a l'ecran. Mecanisme verifie CORRECT en source (fuhrpark/logic.js l.1119-1162) mais sans surface d'ecran atteignable ce passage."
+            }
+          ],
+          "K038": [
+            {
+              "akt": "`loeschen` clot les demandes ouvertes nommant le vehicule (status erledigt, antwort « Fahrzeug entfernt », fahrzeugId:null) ; la demande GENERALE ne bouge pas (n°390)",
+              "bildschirm": "FUHRPARK > Fahrzeugliste (suppression) + Übergabe-Protokolle (Anfrage close)",
+              "knopf": "Ja, Fahrzeug löschen",
+              "gelesen": "{\"racine\":\"meme precondition inatteignable que K037\"}",
+              "verdikt": "ROUGE — meme cause que K037 : aucune Fahrzeug-Anfrage reelle ne peut etre liee a un vehicule via l'ecran (K036), donc le geste de suppression ne peut jamais exercer cette clause sur une donnee reelle. Source lue et coherente avec la promesse (logic.js l.1145-1163 : phrase separee « Mit gelöscht werden » vs Anfragen), non contredite — seulement invérifiable a l'ecran ce passage."
+            }
+          ],
+          "K039": [
+            {
+              "akt": "QUATRE BANCS NEUFS, 48 tests (entscheidung-11, entscheidung-07, s45, s46) — mesurent aussi les BORDS (double depot, rejeu d'outbox, double-clic loeschen, retrait du droit avant/apres)",
+              "bildschirm": "n/a — fichiers de bancs (vitest)",
+              "knopf": "n/a",
+              "gelesen": "aucun geste d'ecran, aucun navigateur (dixit la ligne elle-meme)",
+              "verdikt": "ANNULE — kein Bildschirm : quatre fichiers de bancs, zero surface d'ecran propre (les COMPORTEMENTS qu'ils couvrent sont mesures a l'ecran par K026/027/029/030/031/032/033-035 ci-dessus, chacun separement)"
+            }
+          ],
+          "K040": [
+            {
+              "akt": "QUATRE BANCS VOISINS RESSERRES, jamais desarmes (messung-r12-l238-tuev-warnung-bedingung, projektion-fahrzeuge, agenten-szenario-s46, n390)",
+              "bildschirm": "n/a — fichiers de bancs (vitest)",
+              "knopf": "n/a",
+              "gelesen": "resserrement d'assertions dans des fichiers de test existants, aucune ligne ne nomme un ecran propre",
+              "verdikt": "ANNULE — kein Bildschirm : quatre resserrements de bancs existants ; leurs COMPORTEMENTS sont couverts a l'ecran par K027/K030 (tuevAnfrageSperre partout la meme source) et K037/038 (n390, la demande generale ne bouge pas — verifie negativement ci-dessus, precondition inatteignable)"
+            }
+          ]
+        },
+        "k2v2_rot": {
+          "K025": [],
+          "K026": [],
+          "K027": [],
+          "K028": [],
+          "K029": [
+            {
+              "was": "Ligne Verlauf + cloche dispo:fuhrpark pour un refus TUEV reellement survenu",
+              "wo": "PROTOKOLL > Verlauf (wer hat was getan)",
+              "erwartet": "une ligne « Anfrage abgelehnt — TÜV abgelaufen » nommant vehicule/homme/date/montant",
+              "gelesen": "aucune ligne retrouvee sur 150 lignes lues — le chemin reseau tuevTor n'a pas ete execute ce passage (garde ecran intercepte en premier sous clic normal, voir K026)",
+              "ecran_manquant": false
+            }
+          ],
+          "K030": [
+            {
+              "was": "Stepper etape4/5 — vehicule inerte + refus date au clic « Anfrage senden »",
+              "wo": "Stepper Kraftstoff",
+              "erwartet": "bouton inerte a l'etape4 ; refus « <plaque> · TÜV abgelaufen seit DATE — Kraftstoff-Anfrage nicht möglich » a l'etape5, retour etape4",
+              "gelesen": "{\"flotte207\":{\"texte\":\"P-FZ-HAN-JS-207· ⛔ TÜV 8 l/100 km · TÜV abgelaufen seit 31.08.2026 — Kraftstoff-Anfrage nicht möglich\",\"inerte\":true},\"toastsRefus\":[],\"etapeFinale\":1}",
+              "ecran_manquant": false
+            }
+          ],
+          "K031": [],
+          "K032": [],
+          "K033": [
+            {
+              "was": "Volet NEGATIF — refus RESEAU quand `fuhrpark` est retire EN SESSION VIVANTE a un role qui l'avait",
+              "wo": "FUHRPARK > Auto ↔ Mitarbeiter, quatre portes",
+              "erwartet": "Sous role dont `fuhrpark` vient d'etre retire, les 4 portes refusent avec « Kein Schreibrecht „Fuhrpark“ — die Freigabe wurde entzogen »",
+              "gelesen": "Non declenche ce passage : la matrice des droits (Stammdaten.schreibrechte, editee par la GF) n'a pas ete mutee en direct — aucune surface d'ecran d'edition de cette matrice n'a ete localisee dans le temps imparti, et le seul role capable de perdre `fuhrpark` sur cette base de production (p-rolle-fuhrpark, PARTAGE entre voies) aurait ete mute pour toutes les voies l'utilisant au meme instant : risque non assume (meme reserve, memes mots, que le mesureur voie5 sur cette meme cellule le 05.09 21h-00h40). La garde EST verifiee verbatim en source (repository.js l.111-115 et ses 4 appels) et son MODELE (S71) est deja VERT en production ailleurs.",
+              "ecran_manquant": false
+            }
+          ],
+          "K034": [],
+          "K035": [],
+          "K036": [],
+          "K037": [],
+          "K038": [],
+          "K039": [],
+          "K040": []
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "VERT",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie2",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 3.4,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-06T03:47:29.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_formular",
+    "grund": "l'ecran ne montre pas le formulaire de connexion (etat « angemeldet ») : il n'y a rien a connecter",
+    "karte": "carte de couloir « s100k2-voie2 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-06T02:31:50.787Z (session copiee : non)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

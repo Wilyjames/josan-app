@@ -1,0 +1,72 @@
+{
+  "nr": "S20",
+  "titel": "Die Schicht auf der Monatsgrenze (30.09 -> 01.10) — correction des rouges de la remesure du 05.09",
+  "repariert": [
+    {
+      "was": "Le geste qui cree une Schicht dans le Wochenplan n'etait pas un bouton. La tuile « ＋ Baustelle » d'un jour creux — LE chemin qui pose un Kasten SUR un jour donne (addForDay : bloc neuf, 07:00-15:00, ouverture du Kasten) — etait un `div role=\"button\" tabIndex={0}` qui n'ecoutait QUE la touche Entree. Consequences reelles : (a) la barre d'espace, geste normal sur un bouton (WAI-ARIA button pattern), ne creait rien ; (b) aucune enumeration de boutons — lecteur d'ecran ou sonde SCHIRM — ne voyait le chemin de creation, et c'est exactement ce qui a fait rendre a la remesure « aucun bouton de creation de Kasten dans le Wochenplan » et laisse BS-KETTE-NACHT jamais creee ; (c) en lecture seule (onAddDay nul) la tuile restait cliquable-en-apparence et ne faisait rien. Devenue un vrai <button type=\"button\">, disabled quand la maison ne laisse pas ecrire.",
+      "wo": "src/legacy/App.jsx — WochenboardGrid, les tuiles vides du jour (classe .wm-slot)",
+      "beweis": "src/__tests__/agenten-szenario-s20-monatsgrenze-geste-und-monatsleiste.test.js ① (3 assertions : le <button type=\"button\">, la disparition du div role=button, la disparition du rattrapage manuel de la touche Entree, disabled={!onAddDay}) — 9/9 verts."
+    },
+    {
+      "was": "Les deux fleches de la barre des mois du Lohn-Monat n'avaient aucun nom accessible : leur seul contenu etait « ‹ » et « › ». Un lecteur d'ecran annoncait deux boutons anonymes, et la remesure — qui cherchait le mois parmi les commandes de l'ecran — a rendu ROUGE sur « 0 element nommant un mois ». Chaque fleche porte desormais le mois OU ELLE MENE (title + aria-label, via monthLabel du mois voisin : une VALEUR, rien a traduire), et le libelle courant porte sa CLE en title (« 2026-09 », celle des exports et des noms de fichiers) a cote de sa graphie traduite.",
+      "wo": "src/modules/lohn/components/LohnBereich.jsx — MonatTab, div.mp (barre du mois + exports)",
+      "beweis": "meme banc ② (title/aria-label des deux fleches, span.mp-l title={mk}) — et le banc VOISIN src/modules/lohn/__tests__/agenten-r01-monatstab-freier-bezeichner.test.js ② reste vert : un premier essai posait `data-monat={mk}`, que ce banc interdit (aucun `data` nu dans le corps de MonatTab) ; l'attribut a ete change plutot que le banc voisin desarme."
+    },
+    {
+      "was": "L'instrument lui-meme. La sonde s20 cherchait un bouton nomme « Neuer Kasten / Kasten anlegen / + Kasten / Schicht anlegen » — des mots que la maison n'emploie pas a cet endroit (elle dit « Baustelle » : un Kasten EST la baustelle de la semaine) — et cherchait le mois parmi `button/.tab/option` alors que la barre est un `div.mp` : ‹ | span.mp-l | ›. Elle cherche desormais par la FORME : les trois chemins de creation (button.wm-slot, button.wm-add, button.btn-dark « Baustelle »), le clic REEL sur le premier ouvert, et la barre lue par .mp/.mp-l + les aria-label des fleches.",
+      "wo": "scripts/v10/schirm/proben/s20-schicht-auf-der-monatsgrenze.schirm.mjs",
+      "beweis": "eslint propre ; la sonde n'a pas ete rejouee a l'ecran par le correcteur (le correcteur ne mesure pas) — elle est rendue au prochain mesureur avec ses selecteurs corriges et le clic de creation reellement joue."
+    }
+  ],
+  "offen": [
+    {
+      "frage": "S20 demande que la nuit du 30.09 21:00 -> 01.10 05:00 soit COUPEE entre les deux mois (septembre 3,00 h = 57,75 EUR ; octobre 4,50 h = 92,81 EUR). LA MAISON FAIT L'INVERSE, ET ELLE L'A ECRIT : « une Schicht a cheval sur minuit appartient au mois de sa DATE, entiere, jamais coupee » (dossier R01/A12), regle ARMEE par le banc voisin src/modules/lohn/__tests__/agenten-axe-r01-a2-a11-a12-kette-des-euros.test.js ⑨ (« septembre n'en recoit pas la moitie »). Un correcteur ne renverse pas une regle d'argent ecrite et gardee : la question revient a Wilfrid.",
+      "chiffres": {
+        "mesure_aujourdhui_par_les_portes_reelles": "2026-09 : 1 Schicht, 450 min nettes (7,50 h), Grundlohn 7,50 x 16,50 = 123,75 EUR ; 2026-10 : aucune ligne, 0,00 EUR. Somme des deux mois = une seule fois la nuit (aucune double comptabilisation).",
+        "attendu_par_S20": "2026-09 : 57,75 EUR (3,00 h + 2,00 h Nacht) · 2026-10 : 92,81 EUR (4,50 h + 4,50 h Nacht) · somme 150,56 EUR.",
+        "ecart": "meme somme totale ou presque, mais un mois de decalage sur 92,81 EUR pour UN homme et UNE nuit ; septembre etant clos (S13), la question porte aussi sur ce qui entre dans un mois deja ferme."
+      },
+      "wo": "src/modules/lohn/logic.js#berechneLohnMonat (l.266 : `if (monat && monthKey(e.date) !== monat) continue;`) et #monateVerfuegbar (l.125 : `s.add(monthKey(e.date))`)"
+    },
+    {
+      "frage": "Le Nachtzuschlag d'une nuit avec pause : la pause sort-elle de la FENETRE DE NUIT, ou se repartit-elle au prorata sur toute la Schicht ? S20 attend 6,50 h de majoration (22:00-05:00 = 7,00 h moins la demi-heure de pause, prise dans la nuit) ; la maison applique le ratio net/brut (450/480 = 0,9375) aux minutes de la fenetre.",
+      "chiffres": {
+        "mesure_aujourdhui": "420 min dans la fenetre 22:00-06:00 x 0,9375 = 6,5625 h -> 6,5625 x 16,50 x 25 % = 27,07 EUR ; Brutto de la nuit 123,75 + 27,07 = 150,82 EUR.",
+        "attendu_par_S20": "6,50 h -> 26,8125 EUR ; Brutto 150,5625 -> 150,56 EUR.",
+        "ecart": "0,26 EUR par nuit et par homme. Sur 2 hommes x 20 nuits/mois : environ 10,40 EUR/mois."
+      },
+      "wo": "src/lib/lohn.js#zuschlaegeFuer (l.185 : `const ratio=e.net/brut;`)"
+    },
+    {
+      "frage": "Consequence directe de la premiere question, et raison pour laquelle la remesure ne POUVAIT pas ouvrir « Lohn-Monat 2026-10 » le 05.09 : la barre des mois n'offre que les mois qui portent une date d'Einsatz, plus le mois courant. Tant qu'aucun Einsatz ne porte une date d'octobre, la fleche droite est gesperrt et octobre est inatteignable — meme pour LIRE. Faut-il que la barre offre toujours le mois suivant (lecture d'un mois vide), ou est-ce le sillage a garder tel quel ?",
+      "chiffres": {
+        "mesure_aujourdhui": "monateVerfuegbar([nuit du 30.09]) = [\"2026-09\"] — octobre absent de la barre."
+      },
+      "wo": "src/modules/lohn/components/LohnBereich.jsx l.189 (`monate`)"
+    }
+  ],
+  "faux_rouges": [
+    {
+      "rouge": "« Barre des mois de Lohn-Monat : 0 element trouve »",
+      "verdict": "FAUX ROUGE sur le fond — l'ecran affichait bien « September 2026 » dans span.mp-l ; le selecteur de la sonde (button/.mois/.tab/option) ne pouvait pas le voir. La sonde est corrigee. Le manque REEL a cote (les fleches sans nom accessible) est repare."
+    },
+    {
+      "rouge": "« Objets de troupe absents : TB-2026-0911-03, H-JS 412, FG-2026-0907-NORD »",
+      "verdict": "PAS UN DEFAUT DE L'APP — aucun ecran, bouton ni porte ne manque : ces objets n'avaient simplement jamais ete semes. La regle de la vague le dit : semer fait partie de la mesure. Rien a reparer dans src/ ; a semer au prochain passage (prefixes P-/KETTE)."
+    }
+  ],
+  "fichiers": [
+    "src/legacy/App.jsx",
+    "src/modules/lohn/components/LohnBereich.jsx",
+    "src/__tests__/agenten-szenario-s20-monatsgrenze-geste-und-monatsleiste.test.js",
+    "scripts/v10/schirm/proben/s20-schicht-auf-der-monatsgrenze.schirm.mjs",
+    "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/S20.fix.json"
+  ],
+  "tests_verts": true,
+  "tests": "npx vitest run src/modules/lohn src/__tests__/agenten-szenario-s20-monatsgrenze-geste-und-monatsleiste.test.js src/__tests__/agenten-szenario-s01-der-kasten-am-sonntagabend.test.js src/__tests__/interaktion.planbar-regel.test.js src/__tests__/kasten-rechnungsnr-refus.test.js src/__tests__/szenario200.02-plan.test.js src/__tests__/n422-der-name-im-plan-hinterlaesst-eine-spur.test.js --no-file-parallelism -> 109 fichiers, 1097 tests, 0 rouge (119 s). npx eslint sur les quatre fichiers touches : propre.",
+  "i18n_manquant": [],
+  "css_manquant": [
+    ".wm-slot — la tuile de creation est passee de <div> a <button> : la regle devrait porter `font:inherit;color:inherit;appearance:none` pour que la police du bouton ne soit plus celle du systeme. Pose en style inline dans App.jsx (le correcteur n'edite pas src/styles.js) ; a remonter dans la regle .wm-slot (styles.js l.479 et l.1771, les deux peaux) au prochain passage sur les styles. Le padding, lui, est deja donne par la peau raffinee (16px 10px)."
+  ],
+  "notes": "Trois rouges recus, deux reparations d'ecran + une reparation d'instrument, aucune regle d'argent tranchee. Le rouge central de S20 (la nuit coupee entre deux mois) n'est PAS un defaut : c'est une doctrine ecrite de la maison (R01/A12, « entiere, jamais coupee ») gardee par un banc voisin que je n'ai pas desarme — la question part a Wilfrid avec ses chiffres. Le banc neuf ③ MESURE ce que les portes rendent aujourd'hui (450 min entieres en septembre, 0 en octobre, Nachtzuschlag 6,5625 h / 27,07 EUR) : le jour ou Wilfrid tranchera, il basculera deliberement, jamais par accident. App.jsx est partage : Edit courts, relecture juste avant chaque Edit (deux collisions rencontrees et repassees), aucun nom redeclare."
+}

@@ -1,0 +1,381 @@
+{
+ "tor": "zeitbefundRepository.abrechnungNachtragen",
+ "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abrechnungNachtragen (src/modules/zeitbefund/repository.js:787)",
+ "gestenSansRecette": 12,
+ "eingabeKeysFrequence": {
+  "basis": 9,
+  "sid": 6,
+  "tag": 6,
+  "person": 6,
+  "ort": 6,
+  "minuten": 6,
+  "kategorie": 6,
+  "text": 6,
+  "grund": 6,
+  "akteur": 6,
+  "rolle": 6,
+  "beleg": 5,
+  "vorschlagMinuten": 5,
+  "satzCentProStunde": 5,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "fahrgemeinschaft: plan",
+  "projektmanager: plan",
+  "unterkunft: plan",
+  "gf: lohnmonat",
+  "gf: verlauf",
+  "gf: glocke",
+  "teamleiter: glocke",
+  "master: glocke",
+  "statistiker: lohnmonat",
+  "einsatzleiter: lohnmonat",
+  "verwaltung: plan",
+  "statistiker: plan"
+ ],
+ "exemplePassage": {
+  "id": "2026-12-04|gf|passage|zeitbefundRepository.abrechnungNachtragen#kontrolle",
+  "akteur": {
+   "profil": "gf",
+   "konto": "p-rolle-chefin"
+  },
+  "eingabe": {
+   "sid": null,
+   "tag": "2026-11-26",
+   "person": {
+    "name": "Jonas Weber",
+    "maId": "m01"
+   },
+   "ort": {
+    "weekTag": "23.11-29.11.26",
+    "bi": 0,
+    "d": "26.11",
+    "pi": 0
+   },
+   "minuten": 360,
+   "kategorie": "schicht_vor_ort_geaendert",
+   "text": "Schicht vor Ort um 30 Minuten verlängert, nicht im System erfasst",
+   "grund": "Fehler erst nach dem Monatsabschluss vom Fahrer gemeldet",
+   "beleg": null,
+   "vorschlagMinuten": 330,
+   "satzCentProStunde": 1800,
+   "akteur": "Bettina Rau",
+   "rolle": "chefin",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:zeitbefunde"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Bettina Rau : le Nachtrag de la Geschäftsführung après clôture : un nouveau décompte motivé (le fait du terrain + le pourquoi après coup) ; le mois reste clos (zeitbefundRepository.abrechnungNachtragen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-27|k10-fahrgemeinschaft-refus-zeitbefund#deckung",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "U-ZE-06"
+   ]
+  },
+  {
+   "id": "2026-11-29|k10-projektmanager-refus-zeitbefund#deckung",
+   "profil": "projektmanager",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "U-ZE-06"
+   ]
+  },
+  {
+   "id": "2026-12-02|k10-unterkunft-refus-zeitbefund#deckung",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "U-ZE-06"
+   ]
+  },
+  {
+   "id": "2026-12-04|gf|ohne-g0|zeitbefundRepository.abrechnungNachtragen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "sid",
+    "tag",
+    "person",
+    "ort",
+    "minuten",
+    "kategorie",
+    "text",
+    "grund",
+    "akteur",
+    "rolle"
+   ],
+   "rezeptAnker": [
+    "ze-abr-nachtrag"
+   ]
+  },
+  {
+   "id": "2026-12-04|gf|passage|zeitbefundRepository.abrechnungNachtragen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "sid",
+    "tag",
+    "person",
+    "ort",
+    "minuten",
+    "kategorie",
+    "text",
+    "grund",
+    "beleg",
+    "vorschlagMinuten",
+    "satzCentProStunde",
+    "akteur",
+    "rolle",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "ze-abr-nachtrag"
+   ]
+  },
+  {
+   "id": "2026-12-04|statistiker|falscher-akteur|zeitbefundRepository.abrechnungNachtragen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "sid",
+    "tag",
+    "person",
+    "ort",
+    "minuten",
+    "kategorie",
+    "text",
+    "grund",
+    "beleg",
+    "vorschlagMinuten",
+    "satzCentProStunde",
+    "akteur",
+    "rolle",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "ze-abr-nachtrag"
+   ]
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|veraltet|zeitbefundRepository.abrechnungNachtragen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "sid",
+    "tag",
+    "person",
+    "ort",
+    "minuten",
+    "kategorie",
+    "text",
+    "grund",
+    "beleg",
+    "vorschlagMinuten",
+    "satzCentProStunde",
+    "akteur",
+    "rolle",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "ze-abr-nachtrag"
+   ]
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|recht-entzogen|zeitbefundRepository.abrechnungNachtragen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "sid",
+    "tag",
+    "person",
+    "ort",
+    "minuten",
+    "kategorie",
+    "text",
+    "grund",
+    "beleg",
+    "vorschlagMinuten",
+    "satzCentProStunde",
+    "akteur",
+    "rolle",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "ze-abr-nachtrag"
+   ]
+  },
+  {
+   "id": "2026-12-04|gf|monat-zu|zeitbefundRepository.abrechnungNachtragen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "sid",
+    "tag",
+    "person",
+    "ort",
+    "minuten",
+    "kategorie",
+    "text",
+    "grund",
+    "beleg",
+    "vorschlagMinuten",
+    "satzCentProStunde",
+    "akteur",
+    "rolle"
+   ],
+   "rezeptAnker": [
+    "ze-abr-nachtrag"
+   ]
+  },
+  {
+   "id": "2026-12-08|k10-verwaltung-refus-zeitbefund#deckung",
+   "profil": "verwaltung",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "U-ZE-06"
+   ]
+  },
+  {
+   "id": "2026-12-12|k10-statistiker-refus-zeitbefund#deckung",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "U-ZE-06"
+   ]
+  },
+  {
+   "id": "2026-12-12|k10-qm-refus-zeitbefund#deckung",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "U-ZE-06"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-12-10|gf|nachtrag-nach-abschluss|M14-2026-11-30#woche3",
+   "rezept": {
+    "familie": "nachtrag-nach-abschluss",
+    "schirm": "durchfuehrung › zeiterfassung",
+    "schritte": [
+     {
+      "klick": "df-volet-zeit",
+      "nav": true
+     },
+     {
+      "klick": "ze-abr-nachtrag",
+      "nav": true
+     },
+     {
+      "waehle": "ze-abr-eingabe-kategorie",
+      "text": "$eingabe.kategorie"
+     },
+     {
+      "klick": "ze-abr-speichern"
+     }
+    ],
+    "quelle": "Zeiterfassung.jsx : « ze-abr-nachtrag » ouvre le formulaire (:1498), « ze-abr-eingabe-kategorie » (:1442), « ze-abr-speichern » valide (:1482)"
+   },
+   "eingabe": {
+    "mitarbeiter": "Stefan Huber (M14)",
+    "baustelle": "VT2609-B06 Nürnberg",
+    "tag": "2026-11-30",
+    "schicht": "06:00-19:00",
+    "funktion": "400 ATWS BED",
+    "kategorie": "schicht_vor_ort_geaendert",
+    "text": "Rückfahrt im Stau",
+    "grund": "Nachweis vom Auftraggeber am 09.12 erhalten",
+    "vorschlagMinuten": 720,
+    "minuten": 750,
+    "rolle": "chefin"
+   }
+  },
+  {
+   "id": "2026-12-10|lohn|nachtrag-versuch|M14-2026-11-30#woche3",
+   "rezept": {
+    "familie": "nachtrag-versuch",
+    "schirm": "durchfuehrung › zeiterfassung",
+    "anker": [
+     "ze-abr-nachtrag",
+     "ze-abr-speichern"
+    ],
+    "ankerQuelle": "Zeiterfassung.jsx:1498 et :1482"
+   },
+   "eingabe": {
+    "mitarbeiter": "Stefan Huber (M14)",
+    "tag": "2026-11-30",
+    "kategorie": "schicht_vor_ort_geaendert",
+    "text": "Rückfahrt im Stau",
+    "grund": "Nachweis vom Auftraggeber am 09.12 erhalten",
+    "minuten": 750,
+    "rolle": "lohn",
+    "basis": {
+     "art": "rest",
+     "tabelle": "app_state",
+     "methode": "PATCH",
+     "filter": {
+      "key": "state:zeitbefunde"
+     },
+     "hinweis": "la porte écrit la clef « state:zeitbefunde » du magasin : l'essai la vise, et la base doit refuser"
+    }
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "einsatzleiter",
+   "funktion": "Zeiterfassung — la saisie des heures, centralisee › La cloture refuse en NOMMANT",
+   "input": "Ouvrir ze-abschluss par la porte Lohn-Monat (lm-volet-zeit) sur un mois incomplet · Le lire ensuite par la porte Durchfuehrung (df-volet-zeit), qui n…",
+   "anker": "U-ZE-06",
+   "szenario": "U|zeiterfassung|U-ZE-06"
+  },
+  {
+   "profil": "einsatzleiter",
+   "funktion": "Zeiterfassung — la saisie des heures, centralisee › La case et son passe",
+   "input": "Cliquer ze-historie",
+   "anker": "U-ZE-10",
+   "szenario": "U|zeiterfassung|U-ZE-10"
+  }
+ ]
+}

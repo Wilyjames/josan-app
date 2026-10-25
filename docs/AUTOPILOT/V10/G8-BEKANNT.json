@@ -1,0 +1,76 @@
+{
+  "_lisez_moi": [
+    "V10 · G8 — LA LISTE DES PORTES TOLEREES SANS ECRAN (04.09.2026, garde-g8).",
+    "Une porte d'ECRITURE sans appelant d'ecran est ROUGE. Cette liste tolere",
+    "les portes INTERNES — et rien d'autre. Chaque entree porte son MOTIF",
+    "ECRIT ; une cascade nomme en plus le fichier qui l'appelle, et le scanner",
+    "VERIFIE que cet appel existe vraiment (une definition n'est pas un appel).",
+    "Une tolerance invérifiable est REFUSEE : la porte redevient rouge.",
+    "JAMAIS UNE DECISION TERMINALE : un verbe qui ferme, retire, refuse ou",
+    "remet a zero ne se tolere qu'en 'kaskade' verifiee ou en 'privat',",
+    "jamais au motif 'werkzeug' ou 'migration' (regle de Wilfrid, 04.09).",
+    "Arts admis : kaskade · passe_plat · migration · werkzeug · privat.",
+    "kaskade et passe_plat EXIGENT gerufen_von.",
+    "Ce fichier ne se remplit pas pour faire verdir la garde : une porte que",
+    "le metier doit pouvoir declencher n'a rien a faire ici, elle a besoin",
+    "d'un bouton."
+  ],
+  "eintraege": [
+    {
+      "porte": "dateien/dateienRepository.statusSetzen",
+      "art": "kaskade",
+      "gerufen_von": [
+        "src/modules/datencenter/repository.js"
+      ],
+      "grund": "n°250 — UNE SEULE AUTORITE sur state:dateien_status. Le Datencenter ne recopie plus le read-modify-write : `bearbStatusSetzen` (datencenter/repository.js:194) delegue ici, avec le drole (K-1725). L'ecran vit un cran plus haut, au Datencenter et au Baustellen-Postfach ; deux portes visibles pour un seul magasin seraient exactement la perte que la serialisation empeche."
+    },
+    {
+      "porte": "antraege/sonstigeAntraegeRepository.mitarbeiterEntfernt",
+      "art": "kaskade",
+      "gerufen_von": [
+        "src/modules/verwaltung/repository.js"
+      ],
+      "grund": "Cascade de l'Austritt : `verwaltung/repository.js:494` l'appelle quand la Verwaltung retire un homme (bouton de la Personalakte). Une seconde porte a l'ecran ferait deux Austritte pour un depart. Doctrine n°430 : on archive, on ne detruit pas — les Antraege passent « entfallen », une ligne de Verlauf par piece."
+    },
+    {
+      "porte": "antraege/sonstigeAntraegeRepository.schichtenAbgleichen",
+      "art": "kaskade",
+      "gerufen_von": [
+        "src/modules/antraege/repository.js"
+      ],
+      "grund": "Convergence PARESSEUSE assumee : `uebersicht` (antraege/repository.js:878) la declenche a chaque lecture de la liste. L'audit du 04.09 la classe lui-meme « voulu ». ATTENTION — c'est le CONTOURNEMENT de `schichtStorniert`, qui reste ROUGE : le jour ou le Wochenplan appellera la cascade directe, cette entree se relit."
+    },
+    {
+      "porte": "notation/notationRepository.bewertungZuruecknehmen",
+      "art": "kaskade",
+      "gerufen_von": [
+        "src/modules/durchfuehrung/repository.js"
+      ],
+      "grund": "Cascade du constat : `durchfuehrung/repository.js:66` reprend la note quand la Durchfuehrung change. La note ne se retire pas a la main derriere le dos du constat — c'est le constat qui commande, et c'est lui qui a un ecran."
+    },
+    {
+      "porte": "unterkunft/unterkunftZahlungRepository.planen",
+      "art": "kaskade",
+      "gerufen_von": [
+        "src/modules/unterkunft/repository.js"
+      ],
+      "grund": "Porte interne du plan de paiement : `planErzeugen` (unterkunft/repository.js:803) la joue par echeance, sous le bouton de UnterkunftVertraege.jsx:171. L'ecran existe un cran plus haut ; une echeance ne se plante pas seule hors du plan."
+    },
+    {
+      "porte": "lib/files.js.dateiIndexieren",
+      "art": "kaskade",
+      "gerufen_von": [
+        "src/lib/files.js"
+      ],
+      "grund": "L'index R21 (« aucune ligne sans fichier, aucun fichier sans ligne ») se tient TOUT SEUL : `saveFile` (src/lib/files.js:31) l'appelle a chaque depot. Un bouton « reindexer » serait une invitation a diverger — l'index n'est pas une decision, c'est une consequence."
+    },
+    {
+      "porte": "fuhrpark/fuhrparkRepository.mitarbeiterEntfernt",
+      "art": "kaskade",
+      "gerufen_von": [
+        "src/modules/verwaltung/repository.js"
+      ],
+      "grund": "04.09.2026 (session, apres la ronde 7) — CASCADE du retrait d un homme : verwaltungRepository.mitarbeiterEntfernt (repository.js:626-628) importe fuhrpark/repository.js et appelle fuhrparkRepository.mitarbeiterEntfernt(mitarbeiterId, akteur) pour rendre les vehicules et fermer les protocoles ouverts du sortant. L ecran est celui du retrait d un Mitarbeiter (Verwaltung > Personalakte, bouton Austritt) : la porte fuhrpark n a pas de bouton propre A DESSEIN — un homme ne se retire pas du Fuhrpark separement de la maison. Banc : src/modules/verwaltung/__tests__ (retrait en cascade)."
+    }
+  ]
+}

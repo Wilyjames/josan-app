@@ -1,0 +1,164 @@
+{
+ "am": "2026-08-28T12:45:31.475Z",
+ "etapes": [
+  {
+   "pas": "etat_avant",
+   "ok": true
+  },
+  {
+   "pas": "depot_historique",
+   "ok": true
+  },
+  {
+   "pas": "silence_historique_seul",
+   "ok": true
+  },
+  {
+   "pas": "deux_exemplaires_visibles",
+   "ok": true
+  },
+  {
+   "pas": "expiration_original",
+   "ok": true
+  },
+  {
+   "pas": "alarme_double_perime",
+   "ok": true
+  },
+  {
+   "pas": "contre_epreuve",
+   "ok": true
+  }
+ ],
+ "session_ok": true,
+ "avant_storage": {
+  "maId": "ybldv6a",
+  "typId": "09d251c3-8f64-4c5e-b417-65d4ba2e3428",
+  "typKategorie": "schein",
+  "exemplairesAnzahl": 1,
+  "exemplaires": [
+   {
+    "id": "fb68a1b9-155a-4ca6-91d1-b9fc2641f41e",
+    "ausgestelltAm": "2026-01-02",
+    "ablaufAm": "2031-12-31",
+    "pruefStatus": "geprueft"
+   }
+  ]
+ },
+ "panneaux_avant": {
+  "nicht_planbar": {
+   "section_trouvee": true,
+   "candidat_liste": false,
+   "candidat_detail": null
+  },
+  "laeuft_ab": {
+   "section_trouvee": true,
+   "candidat_liste": false,
+   "candidat_detail": null
+  }
+ },
+ "apres_depot_storage": {
+  "maId": "ybldv6a",
+  "typId": "09d251c3-8f64-4c5e-b417-65d4ba2e3428",
+  "typKategorie": "schein",
+  "exemplairesAnzahl": 2,
+  "exemplaires": [
+   {
+    "id": "fb68a1b9-155a-4ca6-91d1-b9fc2641f41e",
+    "ausgestelltAm": "2026-01-02",
+    "ablaufAm": "2031-12-31",
+    "pruefStatus": "geprueft"
+   },
+   {
+    "id": "f01754c9-c4f9-4907-a988-bb1f0b25993c",
+    "ausgestelltAm": "2018-01-01",
+    "ablaufAm": "2019-06-01",
+    "pruefStatus": null
+   }
+  ]
+ },
+ "panneaux_apres_depot_historique": {
+  "nicht_planbar": {
+   "section_trouvee": true,
+   "candidat_liste": false,
+   "candidat_detail": null
+  },
+  "laeuft_ab": {
+   "section_trouvee": true,
+   "candidat_liste": false,
+   "candidat_detail": null
+  }
+ },
+ "kf_liste_apres_depot": [
+  "📄 Arbeitserlaubnis · ⚠ VORAUSSETZUNG · ABGELAUFEN · 2645 TAGE ÜBERFÄLLIG · ✎ · 🗑 · 📅 ausgestellt: 01.01.18 · ⏳ bis: 01.06.19 · ⚠ NOCH NICHT KONTROLLIERT · ✓ geprüft? unklar✕ ungültig · 📝 R07 TEST A3 — historique perime",
+  "📄 Arbeitserlaubnis · ⚠ VORAUSSETZUNG · GÜLTIG · ✎ · 🗑 · 📅 ausgestellt: 02.01.26 · ⏳ bis: 31.12.31 · ✓ GEPRÜFT · WILFRIED_R@YAHOO.FR · 27.08.2026, 15:01 · ? unklar✕ ungültig · 📝 P-* Semis Kampagne V10 R01 — Testunterlage"
+ ],
+ "ablauf_original_expire_choisi": "2026-08-01",
+ "apres_expiration_storage": {
+  "maId": "ybldv6a",
+  "typId": "09d251c3-8f64-4c5e-b417-65d4ba2e3428",
+  "typKategorie": "schein",
+  "exemplairesAnzahl": 2,
+  "exemplaires": [
+   {
+    "id": "fb68a1b9-155a-4ca6-91d1-b9fc2641f41e",
+    "ausgestelltAm": "2026-01-02",
+    "ablaufAm": "2026-08-01",
+    "pruefStatus": "geprueft"
+   },
+   {
+    "id": "f01754c9-c4f9-4907-a988-bb1f0b25993c",
+    "ausgestelltAm": "2018-01-01",
+    "ablaufAm": "2019-06-01",
+    "pruefStatus": null
+   }
+  ]
+ },
+ "panneaux_apres_expiration_double": {
+  "nicht_planbar": {
+   "section_trouvee": true,
+   "candidat_liste": true,
+   "candidat_detail": "👤 P-R01-BUERO · GESPERRT · 🔒 Arbeitserlaubnis (abgelaufen)"
+  },
+  "laeuft_ab": {
+   "section_trouvee": true,
+   "candidat_liste": true,
+   "candidat_detail": "📄 Arbeitserlaubnis · ABGELAUFEN · 27 TAGE ÜBERFÄLLIG · 👤 P-R01-BUERO · 📅 bis 01.08.26"
+  }
+ },
+ "boite_confirmation_suppression": {
+  "titre": "Dokument wirklich entfernen?",
+  "texte": "Arbeitserlaubnis · P-R01-BUERO · bis 01.06.19",
+  "exige_un_mot": false,
+  "bouton_disponible": true,
+  "bouton_desactive": false
+ },
+ "final_storage": {
+  "maId": "ybldv6a",
+  "typId": "09d251c3-8f64-4c5e-b417-65d4ba2e3428",
+  "typKategorie": "schein",
+  "exemplairesAnzahl": 1,
+  "exemplaires": [
+   {
+    "id": "fb68a1b9-155a-4ca6-91d1-b9fc2641f41e",
+    "ausgestelltAm": "2026-01-02",
+    "ablaufAm": "2031-12-31",
+    "pruefStatus": "geprueft"
+   }
+  ]
+ },
+ "panneaux_final": {
+  "nicht_planbar": {
+   "section_trouvee": true,
+   "candidat_liste": false,
+   "candidat_detail": null
+  },
+  "laeuft_ab": {
+   "section_trouvee": true,
+   "candidat_liste": false,
+   "candidat_detail": null
+  }
+ },
+ "verdict": "VERT",
+ "erreurs_console": []
+}

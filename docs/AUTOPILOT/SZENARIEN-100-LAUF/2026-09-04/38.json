@@ -1,0 +1,45 @@
+{
+  "nr": "S38",
+  "titre": "Die Matrix wird geregelt : wer bestätigt STELLVERTRETEND",
+  "verdikt": "SANS_MESURE",
+  "motif": "UNE cellule du tableau d'impact a ete REELLEMENT REJOUEE AU GESTE et verifiee en VALEUR, sur le vrai reglage de la maison (VERWALTUNG > Stammdaten > Schreibrechte, domaine « Bestätigungen (stellvertretend) ») : etat de depart lu = standard (master/chefin/einsatzleiter, teamleiter absent, conforme au scenario) ; clic sur la case teamleiter -> COCHEE, master(Administrator)/chefin(Geschäftsführung)/einsatzleiter restent coches (unentziehbar tenu) ; clic sur « Standard » -> teamleiter redevient DECOCHE (sol rendu dans le meme passage, aucune trace laissee). Les dix autres cellules (confirmation par procuration nominative « stellvertretend · Murat Öztürk », refus AVANT/confirmation APRES sur une Schicht Unbestätigt reelle, Durchführung/Lohn 111,50 EUR, cloche turque) exigent une Schicht Unbestätigt reelle a confirmer : aucune n'existe apres le reset du 04.09 (Wochenplan/Bestätigung vides), et semer une troupe complete est hors du budget de ce passage. Rien de MANQUANT trouve. Un residu SANS RAPPORT avec ce scenario : la console a signale un 401 (edge function admin-accounts) au chargement de Stammdaten sous Administrator — appel de gestion des comptes Master/Chefin (App.jsx:10088/10652), etranger a la matrice Schreibrechte elle-meme, probablement une limite d'environnement local ; note dans les notes generales, pas retenu comme defaut de S38.",
+  "sonde": "scripts/v10/schirm/proben/s38-hommes-lot-voie3.schirm.mjs (via _s36-s40-hommes-gemeinsam.mjs), lauf VERT 15/15 assertions (2e passage, apres correction d'un faux-rouge d'instrument) — docs/AUTOPILOT/V10/SCHIRM-VOIE3.json",
+  "akte": [
+    {
+      "akt": "Administrator ouvre VERWALTUNG > Stammdaten, lit la ligne « Bestätigungen (stellvertretend) »",
+      "bildschirm": "Stammdaten > Schreibrechte",
+      "knopf": "case a cocher par role, bouton « Standard »",
+      "gelesen": "standard = Administrator(coche,disabled), Geschäftsführung(coche,disabled), Teamleiter(decoche), Einsatzleitung(coche) — conforme au « Le Teamleiter n'y est PAS »",
+      "verdikt": "ecran atteint, valeur conforme"
+    },
+    {
+      "akt": "Administrator/Chefin coche la case « Teamleiter » sur le domaine bestaetigung",
+      "bildschirm": "Stammdaten > Schreibrechte",
+      "knopf": "case Teamleiter",
+      "gelesen": "apres clic : Teamleiter=coche, Administrator=coche, Geschäftsführung=coche, Einsatzleitung=coche — le droit s'ouvre, unentziehbar tenu",
+      "verdikt": "geste rejoue, valeur conforme"
+    },
+    {
+      "akt": "Clic sur le bouton « Standard » de la ligne bestaetigung",
+      "bildschirm": "Stammdaten > Schreibrechte",
+      "knopf": "Standard",
+      "gelesen": "Teamleiter redevient decoche — sol rendu, aucune trace laissee dans les Stammdaten",
+      "verdikt": "geste rejoue, sol rendu"
+    },
+    {
+      "akt": "Teamleiter (Murat Öztürk) ouvre KOMMUNIKATION > Bestätigungen (board Unbestätigt)",
+      "bildschirm": "Bestätigungen",
+      "knopf": "n/a (0 Schicht Unbestätigt en base)",
+      "gelesen": "ecran atteint",
+      "verdikt": "ecran atteint, confirmation par procuration non rejouee (rien a confirmer)"
+    },
+    {
+      "akt": "Lohnbuchhaltung (Petra Klein) ouvre VERWALTUNG > Lohn-Monat",
+      "bildschirm": "Lohn-Monat",
+      "knopf": "n/a (lecture)",
+      "gelesen": "ecran atteint",
+      "verdikt": "ecran atteint"
+    }
+  ],
+  "rot": []
+}

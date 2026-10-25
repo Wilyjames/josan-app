@@ -1,0 +1,21 @@
+# DEUX SILENCES DE REFUS — VERT (les deux correctifs en place)
+# 2026-10-23T02:58:34Z
+
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ ✓ src/lib/__tests__/sim5-x05-zwei-stille-verweigerungen.test.js > ① un refus de la clef de paie ne se tait plus > l erreur ne pretend PLUS avoir ete montree quand on ne le sait pas 3ms
+ ✓ src/lib/__tests__/sim5-x05-zwei-stille-verweigerungen.test.js > ① un refus de la clef de paie ne se tait plus > et le code dit POURQUOI il ne l affirme plus 1ms
+ ✓ src/lib/__tests__/sim5-x05-zwei-stille-verweigerungen.test.js > ① un refus de la clef de paie ne se tait plus > la premisse etait bien fausse : spiegelSchreiben ne toaste QUE la collision 0ms
+ ✓ src/lib/__tests__/sim5-x05-zwei-stille-verweigerungen.test.js > ② un refus NOMME est un refus, meme sans status > reconnait : 42501 sans status (supabase-js, erreur de base) 1ms
+ ✓ src/lib/__tests__/sim5-x05-zwei-stille-verweigerungen.test.js > ② un refus NOMME est un refus, meme sans status > reconnait : la phrase de la maison 0ms
+ ✓ src/lib/__tests__/sim5-x05-zwei-stille-verweigerungen.test.js > ② un refus NOMME est un refus, meme sans status > reconnait : 42501 ET un status 403 0ms
+ ✓ src/lib/__tests__/sim5-x05-zwei-stille-verweigerungen.test.js > ② un refus NOMME est un refus, meme sans status > les deux predicats disent desormais la MEME chose sur le refus nomme 0ms
+ ✓ src/lib/__tests__/sim5-x05-zwei-stille-verweigerungen.test.js > ② un refus NOMME est un refus, meme sans status > et ce qui n est PAS un refus ne le devient pas 0ms
+ ✓ src/lib/__tests__/sim5-x05-zwei-stille-verweigerungen.test.js > ② un refus NOMME est un refus, meme sans status > BLANC-O4-X05-06 : une collision qui porte un 4xx est classee `verweigert` — MESURE, non corrige 1ms
+
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  04:58:36
+   Duration  7.72s (transform 6.60s, setup 5.22s, import 2.25s, tests 10ms, environment 0ms)
+

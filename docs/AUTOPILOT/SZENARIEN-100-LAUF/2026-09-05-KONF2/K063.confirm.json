@@ -1,0 +1,20 @@
+{
+  "nr": "K063",
+  "titre": "Validé à blanc, au banc seul — eslint + vitest (124/1629, 84/1021), aucune sonde SCHIRM",
+  "role": "MESUREUR (Sonnet), voie4 — CONFIRMATION A L'ECRAN",
+  "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/KORREKTUREN-REGISTER.json (K063)",
+  "verdikt": "ANNULE",
+  "motif": "kein Bildschirm. La ligne le dit elle-même, en toutes lettres, dans son propre texte : « npx eslint propre… npx vitest run… 124 fichiers, 1629 tests verts… 84 fichiers, 1021 tests verts. » — exactement la forme de K001 et K051 (validation À BLANC, au banc seul), qui précisent explicitement « Aucune sonde SCHIRM, aucun navigateur, aucun serveur, aucune capture. » Un compte de fichiers eslint propres et de tests vitest verts n'a, par nature, aucune surface d'écran : ce n'est ni une cellule, ni un bouton, ni une cloche, ni un fichier exporté, ni une ligne de Verlauf. Rejouer ces bancs sortirait en outre du mandat du mesureur SCHIRM (« ne pas rejouer les tests »). Les FONCTIONNALITÉS que ce balayage protège (verwaltung, datencenter, koordination, verlauf, todo, i18n, design, lauf500.familie17, et les voisins dateien/ln/notation/notifications/audit/demo/interaktion/szenario) recoupent, pour la part qui touche mon territoire, ce que K053-K058 ont déjà prouvé à l'écran.",
+  "akte": [],
+  "rot": [
+    {
+      "was": "npx eslint propre sur tous les fichiers touchés ; npx vitest run (verwaltung+datencenter+koordination+verlauf+todo+n158+design+lauf500.familie17+S35) → 124 fichiers/1629 tests verts ; voisins (dateien, ln, notation, notifications, audit.*, demo.integritaet, interaktion.repository-surface, szenario.01/04/05) → 84 fichiers/1021 tests verts.",
+      "wo": "sortie de `npx eslint` / `npx vitest run` (terminal, aucun écran de l'app)",
+      "erwartet": "un écran qui porterait ces comptes de fichiers/tests",
+      "gelesen": "aucun — la ligne se déclare elle-même « À BLANC… Aucune sonde SCHIRM, aucun navigateur, aucun serveur, aucune capture »",
+      "ecran_manquant": true
+    }
+  ],
+  "sonde": "aucune — lecture du registre uniquement (kein Bildschirm), conforme à ce que la ligne déclare elle-même",
+  "joue_par": "voie4 (Sonnet, mesureur), 06.09.2026 — jugement rendu à la lecture du registre, pas à l'écran."
+}

@@ -1,0 +1,295 @@
+{
+  "joue_le": "2026-09-04T21:30:24.679Z",
+  "rapport": "s100-voie1-recon.json",
+  "aufruf": "--serveur --url http://localhost:4194 --profil C:\\Users\\wilfr\\JosanV10\\couloirs\\profil-s100-voie1 --filtre s01-kasten-sonntagabend",
+  "base": "http://localhost:4194",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "s01-kasten-sonntagabend",
+      "origine": "SZENARIEN-100-TERRAIN.md S01 — reconnaissance d'instrument avant semis (compte utilisable par role ? ecrans nommes presents ?)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "la session (maitre, coffre schirm.mjs) arrive connectee"
+        },
+        {
+          "ok": true,
+          "phrase": "le role Administrator est actif sous le compte maitre"
+        },
+        {
+          "ok": true,
+          "phrase": "ecran « PLANUNG > Wochenplan » atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "ecran « KOMMUNIKATION > Bestätigungen » atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "ecran « FUHRPARK > Unterkunft » atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "ecran « FUHRPARK > Fahrgemeinschaft » atteint"
+        },
+        {
+          "ok": false,
+          "phrase": "ecran « MATERIAL > Material » atteint — groupe « MATERIAL » absent du menu"
+        },
+        {
+          "ok": false,
+          "phrase": "ecran « PROTOKOLL > Verlauf » atteint — entree « Verlauf » absente du groupe « PROTOKOLL »"
+        },
+        {
+          "ok": true,
+          "phrase": "s01-reconnaissance @ arbeitsplatz1280 (1280px) — L1 : aucun defilement horizontal du corps de page"
+        },
+        {
+          "ok": true,
+          "phrase": "s01-reconnaissance @ arbeitsplatz1280 — L3 : tout tableau plus large que son cadre defile dans un ancetre a overflow-x (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "s01-reconnaissance @ arbeitsplatz1280 — aucun montant tronque dans sa boite (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "s01-reconnaissance @ handy390 (390px) — L1 : aucun defilement horizontal du corps de page"
+        },
+        {
+          "ok": true,
+          "phrase": "s01-reconnaissance @ handy390 — L3 : tout tableau plus large que son cadre defile dans un ancetre a overflow-x (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "s01-reconnaissance @ handy390 — L2 : toute cible interactive fait >=44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 162 cible(s) interactive(s) MESUREE(S) (attendu : au moins 1), 0 brut(s) sous 44 px, 0 fautif(s) juge(s), 0 hors cible (doigt traversant) ; fautifs : []"
+        },
+        {
+          "ok": true,
+          "phrase": "s01-reconnaissance @ handy390 — aucun montant tronque dans sa boite (fautifs : [])"
+        }
+      ],
+      "mesures": {
+        "s01_droles_du_maitre": {
+          "tuiles": [
+            "Administrator",
+            "Statistiker",
+            "Materialwirtschaft",
+            "LN-Management",
+            "Fuhrpark",
+            "Kraftstoff",
+            "Lohnbuchhaltung",
+            "Geschäftsführung",
+            "Teamleiter",
+            "Einsatzleitung",
+            "Unterkunft",
+            "Fahrgemeinschaft",
+            "Projektmanager",
+            "Verwaltung"
+          ],
+          "plus_qu_administrator": [
+            "Statistiker",
+            "Materialwirtschaft",
+            "LN-Management",
+            "Fuhrpark",
+            "Kraftstoff",
+            "Lohnbuchhaltung",
+            "Geschäftsführung",
+            "Teamleiter",
+            "Einsatzleitung",
+            "Unterkunft",
+            "Fahrgemeinschaft",
+            "Projektmanager",
+            "Verwaltung"
+          ]
+        },
+        "s01_ecrans_nommes": [
+          {
+            "groupe": "PLANUNG",
+            "entree": "Wochenplan",
+            "ok": true,
+            "grund": "Wochenplan",
+            "texte": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & S"
+          },
+          {
+            "groupe": "KOMMUNIKATION",
+            "entree": "Bestätigungen",
+            "ok": true,
+            "grund": "Bestätigungen",
+            "texte": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & S"
+          },
+          {
+            "groupe": "FUHRPARK",
+            "entree": "Unterkunft",
+            "ok": true,
+            "grund": "Unterkunft",
+            "texte": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & S"
+          },
+          {
+            "groupe": "FUHRPARK",
+            "entree": "Fahrgemeinschaft",
+            "ok": true,
+            "grund": "Fahrgemeinschaft",
+            "texte": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & S"
+          },
+          {
+            "groupe": "MATERIAL",
+            "entree": "Material",
+            "ok": false,
+            "grund": "groupe « MATERIAL » absent du menu",
+            "texte": ""
+          },
+          {
+            "groupe": "PROTOKOLL",
+            "entree": "Verlauf",
+            "ok": false,
+            "grund": "entree « Verlauf » absente du groupe « PROTOKOLL »",
+            "texte": ""
+          }
+        ],
+        "s01_compte_role_disponible": {
+          "coffre_present": true,
+          "longueur": 29
+        },
+        "s01_menu_admin": {
+          "groupes": [
+            "GESCHÄFTSFÜHRUNG",
+            "KOORDINATION",
+            "STEUERUNG",
+            "STATISTIK",
+            "PLANUNG",
+            "KOMMUNIKATION",
+            "MEINE AUFGABEN",
+            "UNTERKUNFT & FAHRTEN",
+            "FUHRPARK",
+            "PERSONAL & KOSTEN",
+            "VERWALTUNG",
+            "PROJEKTMANAGEMENT",
+            "PROTOKOLL",
+            "SYSTEM",
+            "TEAM",
+            "MITARBEITER-ANSICHT ›"
+          ],
+          "corps": "JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle"
+        },
+        "s01-reconnaissance_arbeitsplatz1280": {
+          "L1": true,
+          "L2": null,
+          "L2_nicht_angewandt": {
+            "breite": 1280,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)",
+            "grund": "la loi du pouce (>=44 px) est une loi du DOIGT : elle ne se mesure qu'aux largeurs declarees mobiles par la sonde. A 1280 px cette mesure n'a pas ete faite — ce n'est ni un OUI, ni un NON, ni une cible manquante (K-1948)."
+          },
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 0,
+          "tables": 0,
+          "montants_coupes": []
+        },
+        "s01-reconnaissance_handy390": {
+          "L1": true,
+          "L2": {
+            "angewandt": true,
+            "verdict": true,
+            "fautifs": [],
+            "hors_cible": [],
+            "fautifs_roh_nb": 0,
+            "ziele_nb": 162,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+          },
+          "L2_nicht_angewandt": null,
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 0,
+          "tables": 0,
+          "montants_coupes": [],
+          "L2_urteil": {
+            "zustand": "OUI",
+            "ziele": 162,
+            "grund": null
+          }
+        },
+        "s01-reconnaissance_handy390_L2_urteil": {
+          "zustand": "OUI",
+          "ziele": 162,
+          "grund": null
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "ROUGE",
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\couloirs\\profil-s100-voie1",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 0,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": false,
+    "cle": null,
+    "echeance": null,
+    "perime": false,
+    "relevable": false,
+    "motif": "aucune cle sb-<ref>-auth-token portant un access_token non vide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": true,
+    "code": "ja",
+    "grund": "couloir « s100-voie1 » sans session copiee, formulaire de connexion tenu, coffre pose : la session naitra DANS cette fenetre, avec sa propre famille de refresh token — le maitre de Wilfrid n'est pas touche (K-1715 §2)",
+    "karte": "carte de couloir « s100-voie1 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-04T21:27:53.515Z (session copiee : non)",
+    "versucht": true,
+    "geste": "angemeldet",
+    "ergebnis": {
+      "lebt": true,
+      "zustand": "angemeldet",
+      "grund": "la barre laterale est rendue apres le collage",
+      "sekunden": 16.5
+    }
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

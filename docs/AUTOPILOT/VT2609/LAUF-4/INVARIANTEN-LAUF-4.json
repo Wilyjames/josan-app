@@ -1,0 +1,1293 @@
+{
+  "titel": "LAUF 4 · Die Invarianten des Abends",
+  "erzeugtAm": "2026-10-12",
+  "nachgefuehrtAm": "2026-10-14",
+  "stand": "35af54be4 (train 60 — die Zeilen sind GEGEN DIESEN Baum geprueft)",
+  "los": "M7",
+  "regel": "Jeder Satz ist aus dem HEUTIGEN Code gezogen (Klausel 546: alte Tests sind Spuren, nie Erwartungen). Ein Satz ohne nachgewiesenen Leser ist kein Invariant und steht unter `verworfen`.",
+  "urteile": [
+    "gruen — die Welt des Abends widerspricht sich nicht",
+    "rot — zwei Stellen sagen Verschiedenes; das Paar der Werte steht im Befund",
+    "ohne_gegenstand — die Welt traegt die Sache nicht (kein Fall, oder der Schluessel fehlt). Weder gruen noch rot."
+  ],
+  "familien": {
+    "MONEY": "Kein Euro verloren, erfunden oder doppelt gezaehlt",
+    "TIME": "Jede wirkliche Stunde hat genau ein Ziel und wird nicht verdoppelt",
+    "IDENTITY": "Derselbe Mensch, dieselbe Sache bleibt zwischen den Modulen dieselbe",
+    "STATUS": "Kein widerspruechlicher Zustand ohne verzeichneten Uebergang",
+    "SINGLE_SOURCE": "Ein gerechnetes Faktum hat einen zustaendigen Motor; die Leser lesen ihn"
+  },
+  "weltform": {
+    "beschreibung": "Was der Motor vom Spieler (Los K2) am Abend eines Tages erwartet. Er liest nur; er schreibt nichts und beruehrt keine Datenbank.",
+    "felder": {
+      "tag": "YYYY-MM-DD — der Tag, der zu Ende geht",
+      "uhr": "ISO — die gestellte Uhr des Abends (der Motor fragt nie die echte Zeit)",
+      "kv": "Objekt Schluessel -> Wert, die Schluessel OHNE Praefix `kv:`, genau wie `sGet` sie liest (z. B. `state:ist`, `plan:week:48-26`, `app:stammdaten`)",
+      "tabellen": "optional — die Zeilen des Loses 532 ({ schichten, schicht_zeilen, plan_wochen, plan_bloecke, ... }); fehlt sie, sagt der Tabellen-Invariant `ohne_gegenstand`",
+      "messungen": "optional — Liste [{ fakt, wert, quelle: { modul, leser, datei, zeile } }], die Werte, die der Spieler bei den Lesern abgelesen hat; zwei Messungen desselben `fakt` mit verschiedenem `wert` sind ein Widerspruch",
+      "meldungen": "optional — die Datei der Glocken, wenn sie neben dem KV lebt (`zustand.meldungen` des Bank-Schnappschusses); `glocken()` liest beide Traeger"
+    },
+    "kv_schluessel": [
+      "plan:index",
+      "plan:week:<tag>",
+      "app:stammdaten",
+      "state:ist",
+      "state:zeitbefunde",
+      "state:conf2",
+      "state:conf",
+      "state:monatsabschluss",
+      "state:kaskade_journal",
+      "state:fuhrpark",
+      "state:unterkunft",
+      "state:sonstige_antraege",
+      "state:rechnungzuordnung",
+      "state:rechnreg",
+      "state:eventlog",
+      "state:eventlog_archiv",
+      "state:eventlog_archiv_tag_<tag>",
+      "state:notifv2",
+      "state:durchfuehrung"
+    ],
+    "adapter": "`weltAusSchnappschuss(snap)` (scripts/v10/lauf4/invarianten/welt.mjs) macht aus einem SCHNAPPSCHUSS-BANC-<tag>.json des Spielers (Los K2) ein Welt-Objekt: `zustand.mem` -> `kv`, `zustand.meldungen` -> `meldungen`, `erzeugt` -> `uhr`. Gemessen am 12.10: `zustand.mem` IST schon die Tabelle, die dieser Motor erwartet.",
+    "anker": "Jede Zitatzeile darf ein `anker` tragen: ein Stueck Text, das in der genannten Zeile (oder drei Zeilen darum) stehen MUSS. Der Bank des Registers prueft es. Grund, am 12.10 gemessen: die Zitate von src/legacy/App.jsx waren um 22 Zeilen verrutscht, weil der Sockel sich darunter bewegt hatte — und ein Bank, der nur fragt, ob die ZEILE existiert, sieht das nie. Eine Fundstelle prueft sich an ihrem Inhalt, nicht an ihrer Nummer."
+  },
+  "invarianten": [
+    {
+      "id": "IST-SPANNE-GLEICH",
+      "familie": [
+        "TIME",
+        "SINGLE_SOURCE"
+      ],
+      "satz": "Eine erfasste Ist-Zeit steht in `state:ist` und im Verlauf mit derselben Spanne: was der Verlauf als `nachher` nennt, ist Minute fuer Minute das, was die Zelle traegt.",
+      "module": [
+        "zeitbefund",
+        "lohn",
+        "ln",
+        "verlauf"
+      ],
+      "schreiber": [
+        {
+          "tor": "zeitbefundRepository.istSetzen",
+          "datei": "src/modules/zeitbefund/repository.js",
+          "zeile": 368,
+          "schreibt": "state:ist[<eKey>] = { von, bis, st?, ts, plan?, pause? } (Spiegel, Z. 389) und den Verlaufseintrag `zeitbefund_ist_gesetzt` mit `nachher: \"von–bis\"` (Z. 395)",
+          "anker": "async istSetzen"
+        }
+      ],
+      "leser": [
+        {
+          "modul": "lohn",
+          "was": "istEinsatz — die bezahlte Dauer",
+          "datei": "src/lib/lohn.js",
+          "zeile": 621,
+          "anker": "export function istEinsatz"
+        },
+        {
+          "modul": "ln",
+          "was": "Stundenzettel / Leistungsnachweis",
+          "datei": "src/lib/lnw.js",
+          "zeile": 352,
+          "anker": "istTranche } = istEinsatz"
+        },
+        {
+          "modul": "verlauf",
+          "was": "Verlaufsliste des Mitarbeiters",
+          "datei": "src/lib/verlauf.js",
+          "zeile": 30,
+          "anker": "EVENTLOG_KEY"
+        }
+      ],
+      "pruefung": "Fuer jede Zelle von `state:ist`: den JUENGSTEN Verlaufseintrag `zeitbefund_ist_gesetzt` zu derselben Schicht suchen (ueber `ref.sid`/`ref.tag`/`ref.name`, sonst ueber `details`), seine `nachher`-Spanne gegen `von–bis` der Zelle stellen. Verschieden => rot mit dem Paar (Zelle gegen Verlauf). Kein Eintrag im lebenden Fenster UND in keiner Archiv-Scheibe => `ohne_gegenstand` fuer diese Zelle (das lebende Fenster haelt nur 500 Eintraege, verlauf.js Z. 89).",
+      "braucht": [
+        "state:ist",
+        "state:eventlog",
+        "state:eventlog_archiv_tag_<tag>"
+      ],
+      "schwere": "blockierend",
+      "quelle": "Code: zeitbefund/repository.js 368-406. Erbe: INVARIANTS.md Familie TIME/SINGLE_SOURCE (n°275, n°276)."
+    },
+    {
+      "id": "IST-HAT-QUELLE",
+      "familie": [
+        "TIME",
+        "IDENTITY"
+      ],
+      "satz": "Jede Ist-Zeit weiss, wer sie erfasst hat: zu jeder Zelle in `state:ist` traegt der Zeitbefund-Beiwagen `quellen.ist` mit Person, Zeitpunkt und Kanal.",
+      "module": [
+        "zeitbefund",
+        "lohn"
+      ],
+      "schreiber": [
+        {
+          "tor": "zeitbefundRepository.istSetzen",
+          "datei": "src/modules/zeitbefund/repository.js",
+          "zeile": 391,
+          "schreibt": "state:zeitbefunde[<id>].quellen.ist = { wer, wann, kanal }",
+          "anker": "quellen"
+        }
+      ],
+      "leser": [
+        {
+          "modul": "zeitbefund",
+          "was": "zeitbefundBauen — die Herkunft der Zelle am Schirm",
+          "datei": "src/modules/zeitbefund/adapter.js",
+          "zeile": 140,
+          "anker": "durchfuehrung = null, conf"
+        },
+        {
+          "modul": "zeitbefund",
+          "was": "list() — der Beiwagen, wie die Schirme ihn lesen",
+          "datei": "src/modules/zeitbefund/repository.js",
+          "zeile": 224
+        }
+      ],
+      "pruefung": "Fuer jede Zelle von `state:ist` den Beiwagen-Eintrag ueber `zeitbefundId({sid,tag,person})` suchen und `quellen.ist.wer` sowie `quellen.ist.wann` verlangen. Fehlt der Beiwagen ganz, ist es ein Befund, kein roter Wert: der Zahlenwert steht nicht in Frage. Kein `state:zeitbefunde` in der Welt => `ohne_gegenstand`.",
+      "braucht": [
+        "state:ist",
+        "state:zeitbefunde"
+      ],
+      "schwere": "befund",
+      "quelle": "Code: zeitbefund/repository.js 391-394; adapter.js 140."
+    },
+    {
+      "id": "BESTAETIGUNG-FINGERPRINT",
+      "familie": [
+        "TIME",
+        "STATUS",
+        "SINGLE_SOURCE"
+      ],
+      "satz": "Eine bestaetigte Schicht traegt die Unterschrift des Plans, den der Mitarbeiter gesehen hat: aendert der Plan sich danach, sagt die App `geaendert` — die Bestaetigung wandert nie stillschweigend auf die neue Fassung.",
+      "module": [
+        "bestaetigung",
+        "planung",
+        "einsatzsteuerung"
+      ],
+      "schreiber": [
+        {
+          "tor": "bestaetigungRepository.antwort",
+          "datei": "src/modules/bestaetigung/repository.js",
+          "zeile": 137,
+          "schreibt": "state:conf2[<tag>_<name>].schichten[<sKey>] = { st, ts, quelle, v: fingerprint(snap), snap } (Z. 157, 169, 176)",
+          "anker": "async antwort"
+        }
+      ],
+      "leser": [
+        {
+          "modul": "bestaetigung",
+          "was": "statusFuer — abgeleiteter Zustand `geaendert` samt Liste der Aenderungen",
+          "datei": "src/modules/bestaetigung/logic.js",
+          "zeile": 199,
+          "anker": "gleicherFingerprint"
+        },
+        {
+          "modul": "bestaetigung",
+          "was": "wochenStatus / FARBE — die Farbe der Woche",
+          "datei": "src/modules/bestaetigung/logic.js",
+          "zeile": 210,
+          "anker": "wochenStatus"
+        },
+        {
+          "modul": "zeitbefund",
+          "was": "zb.versprechen — die Zusage im Zeitbefund des Tages",
+          "datei": "src/modules/zeitbefund/adapter.js",
+          "zeile": 166,
+          "anker": "Elle voyage"
+        }
+      ],
+      "pruefung": "Fuer jeden bestaetigten Eintrag mit `v`: aus der Woche des Plans den heutigen `schnappschuss(e, monday)` bilden und `fingerprint` vergleichen (die Gesetze von src/lib/woche.js, nicht nachgerechnet). Gleich => gruen. Verschieden => nur dann rot, wenn `statusFuer` NICHT `geaendert` ergibt; ergibt es `geaendert`, ist der Unterschied benannt und der Invariant gruen. Rot traegt das Paar (Fingerprint der Bestaetigung gegen Fingerprint des Plans) und die Felder aus `vergleicheSchnappschuss`.",
+      "braucht": [
+        "state:conf2",
+        "plan:week:<tag>",
+        "plan:index"
+      ],
+      "schwere": "blockierend",
+      "quelle": "Code: bestaetigung/repository.js 137-187; logic.js 159-209; lib/woche.js 79-121."
+    },
+    {
+      "id": "BESTAETIGUNG-HAT-SUBJEKT",
+      "familie": [
+        "IDENTITY",
+        "STATUS"
+      ],
+      "satz": "Jede Bestaetigungszeile nennt ihre Woche und ihren Menschen: eine Zeile `undefined_` findet kein Leser je wieder, und sie liegt stumm im Magazin.",
+      "module": [
+        "bestaetigung",
+        "planung",
+        "zeitbefund"
+      ],
+      "schreiber": [
+        {
+          "tor": "bestaetigungRepository.wocheBestaetigen",
+          "datei": "src/modules/bestaetigung/repository.js",
+          "zeile": 205,
+          "schreibt": "state:conf2[wKey(tag, name)] — und OHNE Wache: `tag` und `name` werden nicht geprueft (die Wache steht nur im Befehl, befehle.js Z. 201), so dass `wKey(undefined, undefined)` die Zeile `undefined_` schreibt",
+          "anker": "async wocheBestaetigen"
+        },
+        {
+          "tor": "bestaetigungRepository.antwort",
+          "datei": "src/modules/bestaetigung/repository.js",
+          "zeile": 137,
+          "schreibt": "dieselbe Zeile, Schicht fuer Schicht; dieses Tor traegt seine Wachen im Magazin selbst (Z. 144)",
+          "anker": "async antwort"
+        }
+      ],
+      "leser": [
+        {
+          "modul": "bestaetigung",
+          "was": "wKey — die Zeile wird ueber Woche und Namen wiedergefunden",
+          "datei": "src/modules/bestaetigung/logic.js",
+          "zeile": 56,
+          "anker": "export const wKey"
+        },
+        {
+          "modul": "bestaetigung",
+          "was": "statusFuer / wochenStatus — sie suchen die Zeile ihrer Woche",
+          "datei": "src/modules/bestaetigung/logic.js",
+          "zeile": 210,
+          "anker": "wochenStatus"
+        },
+        {
+          "modul": "zeitbefund",
+          "was": "zb.versprechen — die Zusage im Zeitbefund des Tages",
+          "datei": "src/modules/zeitbefund/adapter.js",
+          "zeile": 166,
+          "anker": "Elle voyage"
+        }
+      ],
+      "pruefung": "Jede Zeile von `state:conf2` wird an ihrer Form gemessen: `<wochenTag>_<namensSchluessel>` (bestaetigung/logic.js Z. 56). Fehlt der Wochenteil oder heisst er `undefined`/`null`, oder fehlt der Namensteil, dann rot mit dem Paar (die Zeile, wie sie im Magazin steht, gegen die verlangte Form) samt `ts` und der Zahl ihrer Schichten. Eine Zeile, deren Woche die WELT nicht traegt, wird nur gezaehlt, nicht angeklagt: eine alte Woche darf aus dem Monde gefallen sein.",
+      "braucht": [
+        "state:conf2",
+        "plan:index",
+        "plan:week:<tag>"
+      ],
+      "schwere": "blockierend",
+      "quelle": "Code: bestaetigung/repository.js 205-230 (ohne Wache) gegen befehle.js 201 (die Wache, nur im Befehl) und repository.js 137-145 (das Nachbartor, das seine Wache IM Magazin traegt, wegen JOSAN-P1-023). Gemessen am 12.10 auf SCHNAPPSCHUSS-BANC-2026-11-26.json: `state:conf2` traegt genau EINE Zeile, und sie heisst `undefined_`."
+    },
+    {
+      "id": "DAUER-EINE-AUTORITAET",
+      "familie": [
+        "TIME",
+        "MONEY",
+        "SINGLE_SOURCE"
+      ],
+      "satz": "Die bezahlte Dauer eines Einsatzes ist ueberall dieselbe: die Abrechnung des Lohn-Managers geht vor der Ist-Zeit, die Ist-Zeit vor dem Plan — und Lohn, Stundenzettel und Leistungsnachweis lesen alle `istEinsatz`.",
+      "module": [
+        "lohn",
+        "ln",
+        "zeitbefund",
+        "statistik"
+      ],
+      "schreiber": [
+        {
+          "tor": "zeitbefundRepository.abrechnungSetzen / istSetzen",
+          "datei": "src/modules/zeitbefund/repository.js",
+          "zeile": 368,
+          "schreibt": "state:ist[<eKey>].abrechnung.minuten (Entscheidung) bzw. von/bis/st (Vorschlag)",
+          "anker": "async istSetzen"
+        },
+        {
+          "tor": "planungRepository.writeWeek",
+          "datei": "src/data/repositories/planung.js",
+          "zeile": 811,
+          "schreibt": "plan:week:<tag> — die geplante Spanne (uhrzeit)",
+          "anker": "async writeWeek"
+        }
+      ],
+      "leser": [
+        {
+          "modul": "lohn",
+          "was": "istEinsatz — die einzige Autoritaet",
+          "datei": "src/lib/lohn.js",
+          "zeile": 621,
+          "anker": "export function istEinsatz"
+        },
+        {
+          "modul": "lohn",
+          "was": "lohnZeilen / Zuschlaege",
+          "datei": "src/modules/lohn/logic.js",
+          "zeile": 222,
+          "anker": "zuschlaege = zuschlaegeFuer"
+        },
+        {
+          "modul": "ln",
+          "was": "lnw — Stundenzettel und Leistungsnachweis",
+          "datei": "src/lib/lnw.js",
+          "zeile": 352,
+          "anker": "istTranche } = istEinsatz"
+        },
+        {
+          "modul": "ln",
+          "was": "LnwTab — der Schirm",
+          "datei": "src/modules/ln/components/LnwTab.jsx",
+          "zeile": 92,
+          "anker": "istEinsatz"
+        }
+      ],
+      "pruefung": "Fuer jeden Einsatz des Tages `istEinsatz(e, istRec)` aufrufen (Gesetz von src/lib/lohn.js, importiert) und dessen Minuten als SOLL nehmen. Jede Messung `dauer:<einsatzId>` der Welt muss dieselbe Zahl nennen: eine abweichende Messung ist rot mit dem Paar (istEinsatz gegen den Leser, Modul und Zeile genannt), und zwei Leser, die EINANDER widersprechen, sind ein zweites Paar. OHNE Messungen sagt die Pruefung `ohne_gegenstand`: die Rangfolge aus dem Soll noch einmal nachzurechnen waere eine zweite Arithmetik, die nur sich selbst bestaetigt — dieser Invariant braucht ZWEI Leser, und die bringt der Spieler (Los K2) als `messungen` mit.",
+      "braucht": [
+        "plan:week:<tag>",
+        "state:ist",
+        "messungen"
+      ],
+      "schwere": "blockierend",
+      "quelle": "Code: lib/lohn.js 578-650 (Kopf und istEinsatz); lohn/logic.js 214-239; lib/lnw.js 82-105. Erbe: INVARIANTS.md n°277 (TIME/MONEY/SINGLE_SOURCE auf dem Papier des Mitarbeiters)."
+    },
+    {
+      "id": "GESCHLOSSENER-MONAT-KEINE-SCHRIFT",
+      "familie": [
+        "STATUS",
+        "MONEY"
+      ],
+      "satz": "Ein geschlossener Monat nimmt keine Schrift mehr an: kein Faktum, das in ihn datiert ist, wurde WAEHREND einer Schliessung geschrieben — in keinem Modul, nicht nur dort, wo das Tor daran denkt.",
+      "module": [
+        "abschluss",
+        "zeitbefund",
+        "lohn",
+        "antraege",
+        "ln",
+        "fuhrpark",
+        "kraftstoff",
+        "material",
+        "unterkunft",
+        "statistik",
+        "verwaltung",
+        "durchfuehrung",
+        "notation",
+        "fahrgemeinschaft"
+      ],
+      "schreiber": [
+        {
+          "tor": "abschlussRepository.schliessen",
+          "datei": "src/modules/abschluss/repository.js",
+          "zeile": 197,
+          "schreibt": "state:monatsabschluss[<monat>] = { status: \"geschlossen\", geschlossenAm, verlauf: [{ aktion: \"geschlossen\", ts }] } (Z. 234)",
+          "anker": "async schliessen"
+        },
+        {
+          "tor": "abschlussRepository.oeffnen",
+          "datei": "src/modules/abschluss/repository.js",
+          "zeile": 302,
+          "schreibt": "status: \"offen\", wiedergeoeffnetAm, verlauf: [{ aktion: \"geoeffnet\", ts }] (Z. 358)",
+          "anker": "async oeffnen"
+        }
+      ],
+      "leser": [
+        {
+          "modul": "abschluss",
+          "was": "istGeschlossen — die einzige Frage",
+          "datei": "src/modules/abschluss/repository.js",
+          "zeile": 395,
+          "anker": "istGeschlossen"
+        },
+        {
+          "modul": "zeitbefund",
+          "was": "abschlussKontext — die Wache aller sieben Tore",
+          "datei": "src/modules/zeitbefund/repository.js",
+          "zeile": 152,
+          "anker": "istGeschlossen"
+        },
+        {
+          "modul": "antraege",
+          "was": "Vorschuss-Abzug und Entscheid",
+          "datei": "src/modules/antraege/repository.js",
+          "zeile": 783,
+          "anker": "istGeschlossen(lohnMonat"
+        },
+        {
+          "modul": "lohn",
+          "was": "Lohnmonat",
+          "datei": "src/modules/lohn/repository.js",
+          "zeile": 439,
+          "anker": "istGeschlossen"
+        },
+        {
+          "modul": "ln",
+          "was": "Rechnung auf dem Leistungszeitraum",
+          "datei": "src/modules/ln/rechnungRepository.js",
+          "zeile": 83,
+          "anker": "await abschlussRepository"
+        },
+        {
+          "modul": "statistik",
+          "was": "Befunde und Entscheidungen",
+          "datei": "src/modules/statistik/repository.js",
+          "zeile": 130,
+          "anker": "istGeschlossen(monat"
+        },
+        {
+          "modul": "fuhrpark",
+          "was": "Kosten und Perioden",
+          "datei": "src/modules/fuhrpark/repository.js",
+          "zeile": 146,
+          "anker": "!!(await abschlussRepository"
+        },
+        {
+          "modul": "unterkunft",
+          "was": "Zahlungen",
+          "datei": "src/modules/unterkunft/repository.js",
+          "zeile": 60,
+          "anker": "istGeschlossen"
+        },
+        {
+          "modul": "material",
+          "was": "Bewegungen",
+          "datei": "src/modules/material/repository.js",
+          "zeile": 164,
+          "anker": "istGeschlossen"
+        },
+        {
+          "modul": "durchfuehrung",
+          "was": "Korrekturkontext",
+          "datei": "src/modules/durchfuehrung/repository.js",
+          "zeile": 157,
+          "anker": "istGeschlossen(monat"
+        },
+        {
+          "modul": "notation",
+          "was": "Schuldfrage",
+          "datei": "src/modules/notation/repository.js",
+          "zeile": 933,
+          "anker": "istGeschlossen(monat"
+        },
+        {
+          "modul": "legacy",
+          "was": "PlanEdit — der Plan selbst",
+          "datei": "src/legacy/App.jsx",
+          "zeile": 7586,
+          "anker": "istGeschlossen"
+        }
+      ],
+      "pruefung": "Aus `state:monatsabschluss[<monat>].verlauf` die SCHLIESS-INTERVALLE bauen (`geschlossen` oeffnet ein Intervall, `geoeffnet` schliesst es; ein noch offenes reicht bis `welt.uhr`). Dann drei Traeger gegen sie stellen: (a) `state:ist` — das Datum der Zelle kommt aus der Woche des Plans, der Schreibzeitpunkt aus `ts`; (b) die Vorschuss-Abzuege in `state:sonstige_antraege` — `abzuege[].monat` gegen `updatedAt` des Antrags; (c) die Rechnungs-Zuordnungen in `state:rechnungzuordnung` — `zr_von` UND `zr_bis` gegen `ts`. Liegt der Schreibzeitpunkt IN einem Schliess-Intervall des Monats, zu dem das Faktum datiert ist => rot mit dem Paar (Zeitpunkt der Schrift gegen Zeitpunkt der Schliessung). Ein Faktum ohne Zeitpunkt zaehlt nie als Verstoss (eine fehlende Angabe ist kein Beweis, zeitbefund/repository.js Z. 144).",
+      "braucht": [
+        "state:monatsabschluss",
+        "state:ist",
+        "plan:week:<tag>",
+        "state:rechnungzuordnung",
+        "state:sonstige_antraege"
+      ],
+      "schwere": "blockierend",
+      "quelle": "Code: abschluss/repository.js 197-262 und 302-370; 14 Module mit `istGeschlossen`. Erbe: INVARIANTS.md 18.08 16:44 (die Migration, die die Lohn schliesst).",
+      "bekannteBefunde": [
+        {
+          "woher": "docs/AUTOPILOT/VT2609/BEFUNDE.jsonl, 12.10.2026 — n°466 (Klasse A, der Riegel prueft nur den Anfang der Periode) und n°467 (Klasse C, der Tabellenweg hat gar keinen Riegel), vom Los K7 gemessen und vom Los M4 numeriert und eingetragen",
+          "klasse": "A und C",
+          "satz": "Das Tor der Rechnungs-Zuordnung prueft nur den ANFANG des Leistungszeitraums (`rechnungMonatVerriegelt(zrVon)`, ln/rechnungRepository.js Z. 122 und 163 (nach n°465 vom 12.10, das die Wiederholungsfrage vor den Riegel gestellt hat)), und die Serverfunktion `rechnung_zeitraum_zuordnen` prueft den Monat gar nicht.",
+          "folge": "Teil (c) dieser Pruefung wird am 07.12 rot werden, und das ist GEWOLLT: Wilfrid hat am 12.10 entschieden, den Befund nach dem LAUF 4 zu behandeln. Der Lauf soll ihn ZEIGEN. Kein Los flickt ihn unterwegs."
+        }
+      ]
+    },
+    {
+      "id": "KASKADE-NICHT-HALB",
+      "familie": [
+        "STATUS"
+      ],
+      "satz": "Am Abend ist keine Kaskade halb: zu jeder begonnenen Absicht sind alle angemeldeten Zweige da oder benannt gescheitert — und eine Absicht, deren Abklingzeit verstrichen ist, steht nicht still offen.",
+      "module": [
+        "koordination",
+        "dateien",
+        "chat",
+        "material",
+        "ln",
+        "planung"
+      ],
+      "schreiber": [
+        {
+          "tor": "kaskade-journal.absichtSchreiben",
+          "datei": "src/lib/kaskade-journal.js",
+          "zeile": 168,
+          "schreibt": "state:kaskade_journal[] = { id, art, zweige: [], erledigt: {}, fehler: {}, offen: true, begonnenAm, letzterVersuchAm, versuche }",
+          "anker": "absichtSchreiben"
+        },
+        {
+          "tor": "kaskade-journal.zweigErledigt / zweigGescheitert / absichtSchliessen",
+          "datei": "src/lib/kaskade-journal.js",
+          "zeile": 199,
+          "schreibt": "erledigt[<zweig>] / fehler[<zweig>] / offen: false",
+          "anker": "zweigErledigt"
+        }
+      ],
+      "leser": [
+        {
+          "modul": "lib",
+          "was": "offeneZweige / alleZweigeDa",
+          "datei": "src/lib/kaskade-journal.js",
+          "zeile": 249,
+          "anker": "function offeneZweige"
+        },
+        {
+          "modul": "lib",
+          "was": "wiederaufnahmeFaellig — die Abklingzeit (6 h)",
+          "datei": "src/lib/kaskade-journal.js",
+          "zeile": 109,
+          "anker": "function wiederaufnahmeFaellig"
+        },
+        {
+          "modul": "planung",
+          "was": "kaskadenWiederaufnahme — die Wiederaufnahme der Baustellen-Kaskade",
+          "datei": "src/lib/baustelleCascade.js",
+          "zeile": 29,
+          "anker": "kaskadenWiederaufnahme } from"
+        }
+      ],
+      "pruefung": "Jede Absicht mit `offen: true` pruefen: Zweige ohne Eintrag in `erledigt` UND ohne Eintrag in `fehler` sind unerledigt (dieselbe Rechnung wie `offeneZweige`, kaskade-journal.js Z. 249). Gibt es unerledigte Zweige und liegt `letzterVersuchAm` mehr als KASKADE_ABKLINGZEIT_MS (6 h, Z. 102) vor `welt.uhr`, dann rot mit dem Paar (angemeldete Zweige gegen erledigte Zweige). Juenger als die Abklingzeit => gruen (die Wiederaufnahme ist noch nicht faellig). Kein Journal in der Welt => `ohne_gegenstand`.",
+      "braucht": [
+        "state:kaskade_journal"
+      ],
+      "schwere": "blockierend",
+      "quelle": "Code: lib/kaskade-journal.js 43-284; lib/baustelleCascade.js 33-45 (S33 Rand 2, S77 Rand 3)."
+    },
+    {
+      "id": "AUSTRITT-IM-REGISTER",
+      "familie": [
+        "IDENTITY",
+        "MONEY"
+      ],
+      "satz": "Wer ausgetreten ist, steht in keiner lebenden Liste mehr und traegt seinen Austrittstag im Register — und der Satz, mit dem sein letzter gearbeiteter Monat zu zahlen ist, bleibt dort erhalten.",
+      "module": [
+        "verwaltung",
+        "lohn",
+        "stammdaten"
+      ],
+      "schreiber": [
+        {
+          "tor": "stammdaten.mitarbeiterEntfernen",
+          "datei": "src/lib/stammdaten.js",
+          "zeile": 225,
+          "schreibt": "app:stammdaten — `mitarbeiter` ohne ihn, `loehne` ohne seinen Satz, `austritte[<id>] = { name, datum, personalnr, steuerklasse, vertrag, satz }` (Z. 255)",
+          "anker": "mitarbeiterEntfernen"
+        },
+        {
+          "tor": "verwaltungRepository.mitarbeiterEntfernt",
+          "datei": "src/modules/verwaltung/repository.js",
+          "zeile": 1021,
+          "schreibt": "die Kaskade des Austritts (Dokumente und Nachweise archiviert, Freigaben entfallen, Antraege archiviert, Fuhrpark und Fahrgemeinschaft benachrichtigt)",
+          "anker": "async mitarbeiterEntfernt"
+        }
+      ],
+      "leser": [
+        {
+          "modul": "lohn",
+          "was": "ausgeschiedenerStamm — die Lohnkarte eines Menschen, der keine mehr hat",
+          "datei": "src/lib/stammdaten.js",
+          "zeile": 181,
+          "anker": "ausgeschiedenerStamm"
+        },
+        {
+          "modul": "lohn",
+          "was": "austrittsDatum — nach Id, dann nach Namen",
+          "datei": "src/lib/stammdaten.js",
+          "zeile": 208,
+          "anker": "export function austrittsDatum"
+        },
+        {
+          "modul": "verwaltung",
+          "was": "funktionsliste — die Ausgetretenen mit `austrittAm`",
+          "datei": "src/lib/funktionsliste.js",
+          "zeile": 356,
+          "anker": "entries(austritte"
+        },
+        {
+          "modul": "lohn",
+          "was": "lohnsaetze — verwaiste Saetze gegen das Register",
+          "datei": "src/lib/lohnsaetze.js",
+          "zeile": 466
+        }
+      ],
+      "pruefung": "Fuer jeden Eintrag in `app:stammdaten.austritte`: (1) `datum` muss da und ein Tag sein (YYYY-MM-DD); (2) kein lebender `mitarbeiter` darf dieselbe Id tragen — traegt einer denselben NAMEN, ist das kein Fehler, sondern eine Wiedereinstellung (die lebende Karte gilt, stammdaten.js Z. 199-207), und `austrittsDatum` muss dann `null` ergeben; (3) `loehne[<id>]` darf nicht mehr existieren, aber `austritte[<id>].satz` haelt den Satz, falls einer da war. Rot traegt das Paar (lebende Liste gegen Register). Kein Register => `ohne_gegenstand`.",
+      "braucht": [
+        "app:stammdaten"
+      ],
+      "schwere": "blockierend",
+      "quelle": "Code: lib/stammdaten.js 165-264; verwaltung/repository.js 984-1110."
+    },
+    {
+      "id": "AUSTRITT-KEINE-PLANUNG",
+      "familie": [
+        "IDENTITY",
+        "TIME"
+      ],
+      "satz": "Ein Ausgetretener wird nach seinem Austrittstag nirgends mehr eingeplant — und seine Einsaetze VOR diesem Tag bleiben im Plan stehen und zaehlen weiter.",
+      "module": [
+        "planung",
+        "verwaltung",
+        "lohn",
+        "ln"
+      ],
+      "schreiber": [
+        {
+          "tor": "planungRepository.writeWeek",
+          "datei": "src/data/repositories/planung.js",
+          "zeile": 811,
+          "schreibt": "plan:week:<tag>.blocks[].pers[].perDay[] = { funktion, gemeldet, abgerechnet, auto, maId, abMaId, ... }",
+          "anker": "async writeWeek"
+        },
+        {
+          "tor": "stammdaten.mitarbeiterEntfernen",
+          "datei": "src/lib/stammdaten.js",
+          "zeile": 225,
+          "schreibt": "app:stammdaten.austritte[<id>].datum",
+          "anker": "mitarbeiterEntfernen"
+        }
+      ],
+      "leser": [
+        {
+          "modul": "planung",
+          "was": "weekToRows — wer an einem Tag zugewiesen ist (`abgerechnet || gemeldet`)",
+          "datei": "src/data/repositories/planung.js",
+          "zeile": 286,
+          "anker": "_zuweisungen"
+        },
+        {
+          "modul": "lohn",
+          "was": "die Lohnzeilen des Monats aus den Einsaetzen",
+          "datei": "src/modules/lohn/logic.js",
+          "zeile": 221,
+          "anker": "Stundenzettel : `lib/lohn"
+        },
+        {
+          "modul": "lib",
+          "was": "weekEinsaetze — die Einsaetze einer Woche",
+          "datei": "src/lib/woche.js",
+          "zeile": 32,
+          "anker": "schichtSchluessel"
+        }
+      ],
+      "pruefung": "Fuer jede Woche der Welt jeden belegten Tag durchgehen und die Zuweisung so lesen, wie die App sie liest: Name = `abgerechnet || gemeldet`, Id = `abMaId || maId` (planung.js Z. 286-290). Datum = `monday + d`. Ist der Mensch im Register und ist das Datum SPAETER als sein `austritt.datum`, dann rot mit dem Paar (Austrittstag gegen Einsatztag, mit Kasten und Zeile). Einsaetze am Austrittstag selbst oder davor sind gruen und MUESSEN stehenbleiben: fehlt ein Einsatz, den der Lohn des Monats schon gezaehlt hat, ist das derselbe rote Satz (gegen `messungen`, falls der Spieler die Monatsstunden abgelesen hat).",
+      "braucht": [
+        "app:stammdaten",
+        "plan:index",
+        "plan:week:<tag>"
+      ],
+      "schwere": "blockierend",
+      "quelle": "Code: data/repositories/planung.js 157-300; lib/stammdaten.js 208-222."
+    },
+    {
+      "id": "AUSTRITT-KEIN-OFFENER-WAGEN",
+      "familie": [
+        "IDENTITY",
+        "STATUS"
+      ],
+      "satz": "Ein Ausgetretener haelt kein Fahrzeug mehr: keine offene Zuordnung auf seinen Namen, kein Wagen, der ihn noch als Fahrer traegt — und die geschlossene Periode sagt, warum sie endete.",
+      "module": [
+        "fuhrpark",
+        "verwaltung"
+      ],
+      "schreiber": [
+        {
+          "tor": "fuhrparkRepository.mitarbeiterEntfernt",
+          "datei": "src/modules/fuhrpark/repository.js",
+          "zeile": 940,
+          "schreibt": "state:fuhrpark — `fahrzeuge[].mitarbeiterId = null`, offene `zuordnungen` mit `bis`, `beendetVon`, `beendetAm`, `beendetGrund: \"Mitarbeiter entfernt\"`; Verlauf `fahrzeug_freigegeben` und `fahrzeug_zuordnungen_beendet`",
+          "anker": "async mitarbeiterEntfernt"
+        }
+      ],
+      "leser": [
+        {
+          "modul": "fuhrpark",
+          "was": "historieVon — wer wann fuhr",
+          "datei": "src/modules/fuhrpark/logic.js",
+          "zeile": 264,
+          "anker": "export function historieVon"
+        },
+        {
+          "modul": "fuhrpark",
+          "was": "der Nebenlaeufigkeitsschutz liest die offene Zuordnung, um den Fahrer zu nennen",
+          "datei": "src/modules/fuhrpark/repository.js",
+          "zeile": 306,
+          "anker": "offen = (S.zuordnungen"
+        },
+        {
+          "modul": "kraftstoff",
+          "was": "das Fahrzeug des Mitarbeiters bei Tankbelegen",
+          "datei": "src/modules/kraftstoff/repository.js",
+          "zeile": 329,
+          "anker": "await abschlussRepository"
+        }
+      ],
+      "pruefung": "Fuer jede Id in `app:stammdaten.austritte`: in `state:fuhrpark.zuordnungen` darf es keinen Eintrag mit dieser `mitarbeiterId` und ohne `bis` geben, und kein `fahrzeuge[].mitarbeiterId` darf sie tragen. Rot mit dem Paar (Austrittstag gegen offene Periode bzw. gegen das Kennzeichen). Geschlossene Perioden bleiben gruen — sie sind die Geschichte. Kein `state:fuhrpark` => `ohne_gegenstand`.",
+      "braucht": [
+        "app:stammdaten",
+        "state:fuhrpark"
+      ],
+      "schwere": "blockierend",
+      "quelle": "Code: fuhrpark/repository.js 866-910 (Wache G8 vom 04.09); verwaltung/repository.js 1052-1072."
+    },
+    {
+      "id": "AUSTRITT-KEIN-OFFENES-BETT",
+      "familie": [
+        "IDENTITY",
+        "MONEY",
+        "STATUS"
+      ],
+      "satz": "Wer ausgetreten ist, haelt kein Bett mehr offen: seine Belegung ist zum Austritt geschlossen und nennt ihren Grund, und das frei gewordene Bett ist der Unterkunft gemeldet.",
+      "module": [
+        "unterkunft",
+        "verwaltung",
+        "statistik",
+        "notifications"
+      ],
+      "schreiber": [
+        {
+          "tor": "unterkunftRepository.mitarbeiterEntfernt",
+          "datei": "src/modules/unterkunft/repository.js",
+          "zeile": 684,
+          "schreibt": "state:unterkunft — jede offene `belegungen[]` des Menschen bekommt `bis`, `beendetGrund: \"Mitarbeiter entfernt\"`, `beendetVon`, `beendetAm`; Verlauf `belegung_beendet` (Z. 703) und EINE Glocke `uk-austritt:<maId>` an `dispo:unterkunft` (Z. 710)",
+          "anker": "async mitarbeiterEntfernt"
+        },
+        {
+          "tor": "verwaltungRepository.mitarbeiterEntfernt (die Kaskade)",
+          "datei": "src/modules/verwaltung/repository.js",
+          "zeile": 1149,
+          "schreibt": "ruft den Zweig der Unterkunft; ein Zweig, der faellt, wird in der Spur genannt und haelt die Kaskade nicht auf",
+          "anker": "const { unterkunftRepository"
+        }
+      ],
+      "leser": [
+        {
+          "modul": "unterkunft",
+          "was": "kapazitaetsBilanz — die Betten gegen die laufenden Belegungen",
+          "datei": "src/modules/unterkunft/logic.js",
+          "zeile": 996,
+          "anker": "function kapazitaetsBilanz"
+        },
+        {
+          "modul": "unterkunft",
+          "was": "die laufenden Belegungen des Tages (`!z.beendet` und Zeitraum)",
+          "datei": "src/modules/unterkunft/logic.js",
+          "zeile": 369,
+          "anker": "zeitraumUeberlappt"
+        },
+        {
+          "modul": "statistik",
+          "was": "Unterkunftskosten je Baustelle",
+          "datei": "src/modules/statistik/logic.js",
+          "zeile": 692,
+          "anker": "partit AU CENTIME"
+        },
+        {
+          "modul": "notifications",
+          "was": "die Glocke beim Unterkunfts-Profil",
+          "datei": "src/modules/notifications/repository.js",
+          "zeile": 403
+        }
+      ],
+      "pruefung": "Fuer jede Id in `app:stammdaten.austritte`: in `state:unterkunft` (Liste ODER Umschlag `{unterkuenfte:[…]}`, beides kommt vor — n°125 b) darf keine `belegungen[]` mit dieser `maId` ohne `bis` stehen. Eine solche Belegung ist rot mit dem Paar (Austrittstag gegen die offene Belegung samt Haus und Bett). Eine GESCHLOSSENE Belegung des Ausgetretenen muss ihren Grund nennen (`beendetGrund`) und ihr Ende darf nicht VOR ihrem Anfang liegen (die Tuer setzt `bis = max(Austritt, von)`, Z. 692) ; fehlt der Grund, ist das ein zweites Paar. Zusaetzlich muss das Freiwerden benannt sein: Verlauf `belegung_beendet` mit `ref` des Hauses ODER Glocke `uk-austritt:<maId>` — sonst weiss die Unterkunft nicht, dass ein Bett frei ist, und bezahlt es weiter.",
+      "braucht": [
+        "app:stammdaten",
+        "state:unterkunft",
+        "state:eventlog",
+        "state:notifv2"
+      ],
+      "schwere": "blockierend",
+      "quelle": "Code: unterkunft/repository.js 684-716; verwaltung/repository.js 1110-1117; unterkunft/logic.js 330-355 und 961-975."
+    },
+    {
+      "id": "FAHRZEUG-EIN-OFFENER-FAHRER",
+      "familie": [
+        "IDENTITY",
+        "STATUS"
+      ],
+      "satz": "Ein Fahrzeug hat zu jeder Zeit hoechstens EINEN offenen Fahrer: nur eine Zuordnung ohne `bis`, und der Fahrer am Fahrzeug ist derselbe wie der in dieser Zuordnung.",
+      "module": [
+        "fuhrpark",
+        "kraftstoff",
+        "fahrgemeinschaft",
+        "statistik"
+      ],
+      "schreiber": [
+        {
+          "tor": "fuhrparkRepository.zuordnen",
+          "datei": "src/modules/fuhrpark/repository.js",
+          "zeile": 288,
+          "schreibt": "state:fuhrpark — `fahrzeuge[].mitarbeiterId` und `zuordnungen` ueber `zuordnungenAktualisiert` (Z. 327), das die offene Periode VORHER schliesst",
+          "anker": "async zuordnen"
+        },
+        {
+          "tor": "fuhrpark.logic.zuordnungenAktualisiert",
+          "datei": "src/modules/fuhrpark/logic.js",
+          "zeile": 244,
+          "schreibt": "setzt `bis`, `beendetVon`, `beendetAm` auf die offene Periode desselben Fahrzeugs, dann die neue",
+          "anker": "zuordnungenAktualisiert"
+        }
+      ],
+      "leser": [
+        {
+          "modul": "fuhrpark",
+          "was": "historieVon — offene Periode zuerst",
+          "datei": "src/modules/fuhrpark/logic.js",
+          "zeile": 264,
+          "anker": "export function historieVon"
+        },
+        {
+          "modul": "fuhrpark",
+          "was": "der Schutz gegen zwei Schirme nennt den Fahrer aus der offenen Periode",
+          "datei": "src/modules/fuhrpark/repository.js",
+          "zeile": 306,
+          "anker": "offen = (S.zuordnungen"
+        },
+        {
+          "modul": "kraftstoff",
+          "was": "Tankbeleg und Differenz am Fahrzeug",
+          "datei": "src/modules/kraftstoff/repository.js",
+          "zeile": 329,
+          "anker": "await abschlussRepository"
+        }
+      ],
+      "pruefung": "Fuer jedes Fahrzeug die Zuordnungen ohne `bis` zaehlen. Mehr als eine => rot mit dem Paar (die zwei offenen Perioden samt `von` und Fahrer): genau der Befund n°405, zwei Schirme, beide sagten `gespeichert`. Genau eine, aber `fahrzeuge[].mitarbeiterId` ist eine andere Person => rot mit dem Paar (Fahrer am Fahrzeug gegen Fahrer in der Periode). Keine offene Periode und ein Fahrer am Fahrzeug => ebenfalls rot (derselbe Widerspruch, andere Richtung).",
+      "braucht": [
+        "state:fuhrpark"
+      ],
+      "schwere": "blockierend",
+      "quelle": "Code: fuhrpark/repository.js 288-340 (n°405, in Produktion gemessen, zwei Sitzungen 2 ms auseinander); fuhrpark/logic.js 244-268."
+    },
+    {
+      "id": "VORSCHUSS-REST",
+      "familie": [
+        "MONEY",
+        "SINGLE_SOURCE"
+      ],
+      "satz": "Ein Vorschuss wird nie mehr abgezogen, als er gewaehrt wurde: die Summe der Teilabzuege uebersteigt den Betrag nicht, und `abgezogen` heisst Rest null — dieselbe Rechnung beim Mitarbeiter, in der Spalte Abzuege und im Pruefassistenten.",
+      "module": [
+        "antraege",
+        "lohn",
+        "statistik"
+      ],
+      "schreiber": [
+        {
+          "tor": "antraegeRepository.vorschussAbziehen",
+          "datei": "src/modules/antraege/repository.js",
+          "zeile": 767,
+          "schreibt": "state:sonstige_antraege.antraege[] — `abzuege[] = { monat, betrag, grund }` (Z. 824) und `status = vollstaendig ? \"abgezogen\" : \"genehmigt\"` (Z. 828)",
+          "anker": "async vorschussAbziehen"
+        },
+        {
+          "tor": "antraegeRepository.statusSetzen (genehmigt)",
+          "datei": "src/modules/antraege/repository.js",
+          "zeile": 536,
+          "schreibt": "`abzugFaellig` — der Tag der Schnittes, einmal gesetzt und nie neu gerechnet",
+          "anker": "abzugFaelligkeit(jetztIso"
+        }
+      ],
+      "leser": [
+        {
+          "modul": "antraege",
+          "was": "vorschussRest — die einzige Autoritaet von §7",
+          "datei": "src/modules/antraege/timeline.js",
+          "zeile": 240,
+          "anker": "export function vorschussRest"
+        },
+        {
+          "modul": "lohn",
+          "was": "abzuegeJeMitarbeiter — die wirklich geschnittenen Abzuege des Monats",
+          "datei": "src/modules/lohn/logic.js",
+          "zeile": 714,
+          "anker": "abzuegeJeMitarbeiter"
+        },
+        {
+          "modul": "lohn",
+          "was": "Pruefassistent — `vorschussOffen`",
+          "datei": "src/modules/lohn/pruefassistent.js",
+          "zeile": 167,
+          "anker": "vorschussOffen: R2(vor.reduce"
+        }
+      ],
+      "pruefung": "Fuer jeden Antrag mit `typ: \"vorschuss\"` die Abzuege sammeln (`abzuege[]`, sonst die alte Form: `status === \"abgezogen\"` gilt als EIN Abzug ueber `abzugBetrag ?? betrag`, lohn/logic.js Z. 788-795) und `vorschussRest` aufrufen (Gesetz importiert, timeline.js Z. 240). Rot, wenn (a) `bereits > soll` (mehr geschnitten als gewaehrt) oder (b) `status === \"abgezogen\"` und `rest > 0` oder (c) `status === \"genehmigt\"` und `rest === 0` bei vorhandenen Abzuegen. Das Paar nennt Betrag gegen Summe der Abzuege. Keine Vorschuesse => `ohne_gegenstand`.",
+      "braucht": [
+        "state:sonstige_antraege"
+      ],
+      "schwere": "blockierend",
+      "quelle": "Code: antraege/repository.js 767-860; antraege/timeline.js 240-248; lohn/logic.js 698-830. Erbe: INVARIANTS.md Familie MONEY (n°267: ein ausgegebener Euro wird nicht wieder unsichtbar)."
+    },
+    {
+      "id": "RECHNUNG-EIN-BETRAG-JE-NUMMER",
+      "familie": [
+        "MONEY",
+        "SINGLE_SOURCE",
+        "IDENTITY"
+      ],
+      "satz": "Eine Rechnungsnummer traegt ueberall denselben Betrag: der Beiwagen am Kasten und das Register sagen denselben Cent, und zwei Kaesten derselben Nummer sagen einander nicht etwas anderes.",
+      "module": [
+        "ln",
+        "statistik",
+        "lohn",
+        "projekte"
+      ],
+      "schreiber": [
+        {
+          "tor": "rechnungRepository.bestaetigen",
+          "datei": "src/modules/ln/rechnungRepository.js",
+          "zeile": 102,
+          "schreibt": "state:rechnungzuordnung[<wtag|bi>] = { nr, betrag, bestaetigt, ... } (Z. 113-119), Verlauf und Glocke an chefin/projektmanager",
+          "anker": "async bestaetigen"
+        },
+        {
+          "tor": "rechnungRepository.zeitraumZuordnen",
+          "datei": "src/modules/ln/rechnungRepository.js",
+          "zeile": 149,
+          "schreibt": "denselben `nr`/`betrag` auf JEDEN Kasten des Zeitraums (Z. 169-171), und OHNE `zr_von`/`zr_bis`",
+          "anker": "async zeitraumZuordnen"
+        }
+      ],
+      "leser": [
+        {
+          "modul": "statistik",
+          "was": "baustellenBasis — Erloes je Baustelle, am Cent verteilt",
+          "datei": "src/modules/statistik/logic.js",
+          "zeile": 692,
+          "anker": "partit AU CENTIME"
+        },
+        {
+          "modul": "lib",
+          "was": "buildGeld — die Verteilung auf die Einsaetze nach Minuten; eine Nummer zaehlt nur einmal",
+          "datei": "src/lib/geld.js",
+          "zeile": 210,
+          "anker": "const forderungen"
+        },
+        {
+          "modul": "ln",
+          "was": "der Kasten zeigt seine Rechnung",
+          "datei": "src/modules/ln/rechnungRepository.js",
+          "zeile": 94,
+          "anker": "async list() { return sGet(RECHNUNG_ZUORDNUNG_KEY"
+        }
+      ],
+      "pruefung": "Alle Eintraege von `state:rechnungzuordnung` nach `nr` gruppieren (leere Nummern bleiben aussen vor). Zwei Eintraege derselben Nummer mit verschiedenem `betrag` => rot mit dem Paar (Kasten A gegen Kasten B). Dann gegen `state:rechnreg.rows`: traegt das Register dieselbe Nummer mit `eingNetto`/`betrag`, muss der Cent derselbe sein => sonst rot mit dem Paar (Beiwagen gegen Register). Stornierte Zeilen des Registers bleiben aussen vor (dieselbe Regel wie geld.js Z. 215). Keine Zuordnung => `ohne_gegenstand`.",
+      "braucht": [
+        "state:rechnungzuordnung",
+        "state:rechnreg"
+      ],
+      "schwere": "blockierend",
+      "quelle": "Code: ln/rechnungRepository.js 94-175; lib/geld.js 205-250 (n°280: dieselbe Regel wie der DATEV-Export). Erbe: INVARIANTS.md n°273 und n°274 (dieselbe Rechnung auf zwei Baustellen)."
+    },
+    {
+      "id": "KEIN-AKT-OHNE-SPUR",
+      "familie": [
+        "STATUS",
+        "IDENTITY"
+      ],
+      "satz": "Kein Akt ohne Spur: zu jedem Faktum, das ein Tor heute geschrieben hat, steht sein Eintrag im Verlauf — mit Person, Rolle und Zeitpunkt.",
+      "module": [
+        "verlauf",
+        "zeitbefund",
+        "bestaetigung",
+        "fuhrpark",
+        "abschluss",
+        "ln",
+        "unterkunft",
+        "antraege"
+      ],
+      "schreiber": [
+        {
+          "tor": "verlauf.logEreignis",
+          "datei": "src/lib/verlauf.js",
+          "zeile": 30,
+          "schreibt": "state:eventlog (lebendes Fenster, 500 Eintraege) und state:eventlog_archiv_tag_<tag> fuer den Ueberlauf",
+          "anker": "EVENTLOG_KEY"
+        }
+      ],
+      "leser": [
+        {
+          "modul": "verlauf",
+          "was": "verlaufListe — `Jede Entscheidung der App steht hier`",
+          "datei": "src/lib/verlauf.js",
+          "zeile": 200
+        },
+        {
+          "modul": "components",
+          "was": "RichtigstellungMarke — logHolen",
+          "datei": "src/components/RichtigstellungMarke.jsx",
+          "zeile": 48,
+          "anker": "LOG_CACHE = verlaufListe"
+        },
+        {
+          "modul": "diagnose",
+          "was": "Kontrolle `aktionen_ohne_verlauf`",
+          "datei": "src/lib/diagnose.js",
+          "zeile": 170,
+          "anker": "aktionen_ohne_verlauf\", \"warnung"
+        }
+      ],
+      "pruefung": "Fuer die HEUTE geschriebenen Fakten der Welt den passenden Verlaufseintrag im lebenden Fenster ODER in der Tagesscheibe des Archivs verlangen, mit den Namen, die die Tore wirklich schreiben: Zellen von `state:ist` (`zeitbefund_ist_gesetzt`), Antworten in `state:conf2` (`schicht_bestaetigt` / `schicht_abgelehnt`), Zuordnungen in `state:fuhrpark` (`zuordnung_angelegt` / `zuordnung_beendet`), Zuordnungen in `state:rechnungzuordnung` (`rechnung_zugeordnet`, `rechnung_manuell_zugeordnet`, `rechnung_zeitraum_zugeordnet`, `rechnung_anr_zugeordnet`), Bettbelegungen in `state:unterkunft` (`belegt`) und die Schritte in `state:monatsabschluss[].verlauf` (`lohn_monat_geschlossen` / `lohn_monat_wieder_geoeffnet`). Fehlt er => rot mit dem Paar (Faktum samt Zeitpunkt gegen `kein Eintrag`). Fakten aelterer Tage bleiben aussen vor: ihr Eintrag kann aus dem lebenden Fenster gelaufen sein, und die Welt muss die Archivscheibe nicht tragen.",
+      "braucht": [
+        "state:eventlog",
+        "state:eventlog_archiv_tag_<tag>",
+        "state:ist",
+        "state:conf2",
+        "state:fuhrpark",
+        "state:monatsabschluss",
+        "state:rechnungzuordnung",
+        "state:unterkunft"
+      ],
+      "schwere": "blockierend",
+      "quelle": "Code: lib/verlauf.js 30-130; n°158 (`kein Akt ohne Spur`), gelebt in zeitbefund/repository.js 395, bestaetigung/repository.js 185, fuhrpark/repository.js 340, abschluss/repository.js 245."
+    },
+    {
+      "id": "ENTSCHEID-HAT-GLOCKE",
+      "familie": [
+        "STATUS",
+        "IDENTITY"
+      ],
+      "satz": "Ein entschiedener Antrag erreicht den Menschen, den er betrifft: zu jedem genehmigten oder abgelehnten Antrag mit Mitarbeiter gibt es die Glocke `antrag-entscheid:<id>` bei ihm — und eine Ablehnung traegt ihren Grund.",
+      "module": [
+        "antraege",
+        "notifications",
+        "lohn"
+      ],
+      "schreiber": [
+        {
+          "tor": "antraegeRepository.statusSetzen",
+          "datei": "src/modules/antraege/repository.js",
+          "zeile": 536,
+          "schreibt": "state:sonstige_antraege (Status und `bearbeitungNotiz`), Verlauf `antrag_<status>` (Z. 539) und Glocke `antrag-entscheid:<id>` an `ma:<mitarbeiterId>` (Z. 546-554)",
+          "anker": "abzugFaelligkeit(jetztIso"
+        }
+      ],
+      "leser": [
+        {
+          "modul": "notifications",
+          "was": "list(who) — die Glocken dieses Menschen, streng geroutet",
+          "datei": "src/modules/notifications/repository.js",
+          "zeile": 403
+        },
+        {
+          "modul": "antraege",
+          "was": "der Schirm `Antr` des Mitarbeiters (ziel: { tab: \"antr\" })",
+          "datei": "src/modules/antraege/repository.js",
+          "zeile": 554,
+          "anker": "CKFRAGE"
+        }
+      ],
+      "pruefung": "Fuer jeden Antrag mit `status` in {genehmigt, abgelehnt} und gesetztem `mitarbeiterId`: in `state:notifv2` eine Glocke mit `id === \"antrag-entscheid:\" + antrag.id` und `an === \"ma:\" + mitarbeiterId` verlangen. Fehlt sie, ist sie nur dann rot, wenn der Verlauf ihren RUECKZUG nicht nennt (`notificationsRepository.zurueckziehen` spurt, repository.js Z. 336) — ein Ruecknahme-Eintrag macht den Satz gruen. Zusaetzlich: `status === \"abgelehnt\"` ohne `bearbeitungNotiz` ist rot (n°221, das Tor verlangt den Grund, Z. 519). Keine entschiedenen Antraege => `ohne_gegenstand`.",
+      "braucht": [
+        "state:sonstige_antraege",
+        "state:notifv2",
+        "state:eventlog"
+      ],
+      "schwere": "blockierend",
+      "quelle": "Code: antraege/repository.js 498-560; notifications/repository.js 327-420."
+    },
+    {
+      "id": "GLOCKE-HAT-EMPFAENGER",
+      "familie": [
+        "IDENTITY"
+      ],
+      "satz": "Keine Glocke ohne Empfaenger: jede gestellte Benachrichtigung traegt ihre Adresse (`ma:<id>` oder `dispo:<rolle>`), sonst erreicht sie niemanden.",
+      "module": [
+        "notifications",
+        "diagnose"
+      ],
+      "schreiber": [
+        {
+          "tor": "notificationsRepository.sende",
+          "datei": "src/modules/notifications/repository.js",
+          "zeile": 330,
+          "schreibt": "state:notifv2[] = { id, an, typ, titel, text, ziel, ... }",
+          "anker": "KV_NOTIF_V2_KEY"
+        }
+      ],
+      "leser": [
+        {
+          "modul": "notifications",
+          "was": "wirdGeliefert / list(who) — strenges Routing",
+          "datei": "src/modules/notifications/repository.js",
+          "zeile": 403
+        },
+        {
+          "modul": "diagnose",
+          "was": "Kontrolle ⑤ `meldungen_ohne_empfaenger`",
+          "datei": "src/lib/diagnose.js",
+          "zeile": 140,
+          "anker": "meldungen_ohne_empfaenger"
+        }
+      ],
+      "pruefung": "`state:notifv2` als `meldungen: [{ id, an }]` an `diagnose()` geben (Gesetz von src/lib/diagnose.js, importiert) samt `gueltigeZiele` = die bekannten Adressen der Welt (`ma:<id>` aller Mitarbeiter, `dispo:<rolle>` aller Rollen). Befund `meldungen_ohne_empfaenger` mit `schwere !== \"hinweis\"` => rot mit der Liste der Glocken. Kein `gueltigeZiele` bildbar => `ohne_gegenstand` (NICHT gruen: diagnose.js Z. 126-135 nennt genau diese Falle, ein Gruen, das nichts gemessen hat).",
+      "braucht": [
+        "state:notifv2",
+        "app:stammdaten"
+      ],
+      "schwere": "befund",
+      "quelle": "Code: lib/diagnose.js 122-145 (die Korrektur vom 24.09, `ein Gruen, das nichts gemessen hat`)."
+    },
+    {
+      "id": "DOPPELBETT-NIE-STUMM",
+      "familie": [
+        "MONEY",
+        "STATUS"
+      ],
+      "satz": "Ein doppelt belegtes Bett ist nie stumm: die App verbietet es nicht (Regel 15: warnen, nie blockieren), aber jede Ueberschneidung traegt ihren Verlaufseintrag `bett_doppelt_belegt` und ihre Glocke bei der Unterkunft.",
+      "module": [
+        "unterkunft",
+        "notifications",
+        "verlauf"
+      ],
+      "schreiber": [
+        {
+          "tor": "unterkunftRepository.belegen",
+          "datei": "src/modules/unterkunft/repository.js",
+          "zeile": 253,
+          "schreibt": "state:unterkunft[].belegungen[] = { id, maId, name, von, bis, bett }; bei Konflikt Verlauf `bett_doppelt_belegt` (Z. 281) und Glocke `uk-bett-doppelt:<unterkunftId>:<belegungId>` an `dispo:unterkunft` (Z. 287)",
+          "anker": "async belegen"
+        }
+      ],
+      "leser": [
+        {
+          "modul": "unterkunft",
+          "was": "bettKonflikte — die Warnung am Schirm",
+          "datei": "src/modules/unterkunft/logic.js",
+          "zeile": 123,
+          "anker": "export function bettKonflikte"
+        },
+        {
+          "modul": "unterkunft",
+          "was": "kapazitaetsBilanz — die Betten gegen die Zuordnungen",
+          "datei": "src/modules/unterkunft/repository.js",
+          "zeile": 146,
+          "anker": "kapazitaetsBilanz(neu, await"
+        },
+        {
+          "modul": "statistik",
+          "was": "Unterkunftskosten je Baustelle",
+          "datei": "src/modules/statistik/logic.js",
+          "zeile": 692,
+          "anker": "partit AU CENTIME"
+        }
+      ],
+      "pruefung": "In jedem Haus die Belegungen paarweise pruefen: gleiches, nicht leeres `bett` und Zeitraeume, die sich beruehren — dieselbe Rechnung wie `zeitraumUeberlappt` (unterkunft/logic.js Z. 935: `(!aBis || aBis >= bVon) && (!bBis || bBis >= aVon)` auf Tagen). Fuer jedes gefundene Paar muss es im Verlauf (lebendes Fenster oder Tagesscheibe) einen Eintrag `bett_doppelt_belegt` mit `ref === <unterkunftId>` geben ODER eine Glocke `uk-bett-doppelt:<unterkunftId>:<belegungId>`. Fehlt beides => rot mit dem Paar (die zwei Belegungen samt Naechten). Eine Belegung ohne `bett` stoesst niemanden (Z. 86-90).",
+      "braucht": [
+        "state:unterkunft",
+        "state:eventlog",
+        "state:notifv2"
+      ],
+      "schwere": "blockierend",
+      "quelle": "Code: unterkunft/repository.js 253-300; unterkunft/logic.js 84-135 (S53, 05.09: zwei Mieten fuer einen Koerper, fuenf Naechte lang) und 935-939."
+    },
+    {
+      "id": "PERSON-NICHT-ZWEIMAL",
+      "familie": [
+        "TIME",
+        "IDENTITY"
+      ],
+      "satz": "Niemand ist zur gleichen Stunde an zwei Orten: zwei Schichten desselben Menschen am selben Tag auf verschiedenen Baustellen ueberschneiden sich nicht.",
+      "module": [
+        "planung",
+        "einsatzsteuerung",
+        "diagnose"
+      ],
+      "schreiber": [
+        {
+          "tor": "planungRepository.writeWeek / writeWeekZusammengefuehrt",
+          "datei": "src/data/repositories/planung.js",
+          "zeile": 811,
+          "schreibt": "plan:week:<tag> — Kaesten, Tage, Zuweisungen",
+          "anker": "async writeWeek"
+        }
+      ],
+      "leser": [
+        {
+          "modul": "diagnose",
+          "was": "Kontrolle ③ `widerspruechliche_schichten` (schwere `fehler`)",
+          "datei": "src/lib/diagnose.js",
+          "zeile": 100,
+          "anker": "widerspruechliche_schichten"
+        },
+        {
+          "modul": "lib",
+          "was": "kollisionsText — die Meldung, die die Daten nennt",
+          "datei": "src/lib/kollisionsText.js",
+          "zeile": 83,
+          "anker": "Zeiten"
+        },
+        {
+          "modul": "lohn",
+          "was": "die doppelt gezaehlte Stunde im Lohn des Monats",
+          "datei": "src/modules/lohn/logic.js",
+          "zeile": 221,
+          "anker": "Stundenzettel : `lib/lohn"
+        }
+      ],
+      "pruefung": "Aus den Wochen der Welt die Liste `schichten: [{ maName, datum, von, bis, baustelle }]` bilden (Name wie planung.js Z. 288: `abgerechnet || gemeldet`) und `diagnose()` geben (Gesetz importiert — die Ueberschneidung wird NICHT nachgerechnet). Befund `widerspruechliche_schichten` mit `schwere === \"fehler\"` => rot, das Paar sind die beiden Baustellen mit ihren Spannen. Zwei Schichten ohne Uhrzeit beweisen nichts (diagnose.js Z. 295-300). Keine Woche in der Welt => `ohne_gegenstand`.",
+      "braucht": [
+        "plan:index",
+        "plan:week:<tag>"
+      ],
+      "schwere": "blockierend",
+      "quelle": "Code: lib/diagnose.js 74-105 und 295-310 (Konzept Optimierung 08.08 §13.2, Kontrolle ③)."
+    },
+    {
+      "id": "PLAN-KV-UND-TABELLEN-GLEICH",
+      "familie": [
+        "SINGLE_SOURCE",
+        "TIME"
+      ],
+      "satz": "Der Plan sagt in beiden Welten dasselbe: was `plan:week:<tag>` traegt, tragen die Tabellen des Loses 532 Zeile fuer Zeile auch — Datum, Spanne, Kasten und Zuweisung.",
+      "module": [
+        "planung",
+        "data"
+      ],
+      "schreiber": [
+        {
+          "tor": "planungRepository.writeWeek (Backend `dual`/`tables`)",
+          "datei": "src/data/repositories/planung.js",
+          "zeile": 811,
+          "schreibt": "plan:week:<tag> UND plan_wochen/plan_bloecke/schichten/schicht_zeilen ueber `weekToRows` (Z. 157)",
+          "anker": "async writeWeek"
+        }
+      ],
+      "leser": [
+        {
+          "modul": "data",
+          "was": "rowsToWeek — der Rueckweg aus den Tabellen",
+          "datei": "src/data/repositories/planung.js",
+          "zeile": 303,
+          "anker": "export function rowsToWeek"
+        },
+        {
+          "modul": "data",
+          "was": "tabellenAbgleichen — die Regel der App fuer den Vergleich (`gleichwertig(ohneStand(.))`)",
+          "datei": "src/data/repositories/planung.js",
+          "zeile": 510,
+          "anker": "tabellenAbgleichen"
+        }
+      ],
+      "pruefung": "Nur wenn `welt.tabellen` da ist (am Bank in MEM ist sie es nicht): fuer jede Woche aus `welt.kv` die Zeilen mit `weekToRows` bilden und gegen `welt.tabellen.schichten` desselben `source_key` stellen — `datum`, `von`, `bis`, `typ`, `status` und die Zuweisungen. Verschieden => rot mit dem Paar (KV gegen Tabelle, Feld genannt). Die Datumsspalten der Tabellen werden dabei NICHT als Wahrheit gelesen: `plan_wochen.monday` und `schichten.datum` haben einen Tag Rueckstand (Migration 20261010100000, Los K14) — das Datum wird aus Wochentag und Wochentag-Index gerechnet, wie der Schnappschuss es tut. Keine `tabellen` => `ohne_gegenstand`.",
+      "braucht": [
+        "plan:week:<tag>",
+        "tabellen.schichten"
+      ],
+      "schwere": "blockierend",
+      "quelle": "Code: data/repositories/planung.js 157-300, 422-503; scripts/v10/lauf4/schnappschuss.mjs Kopf (Los K15, der Tag Rueckstand benannt)."
+    }
+  ],
+  "verworfen": [
+    {
+      "id": "BETT-NIE-ZWEIMAL",
+      "satz_vorschlag": "Ein Bett, einmal vergeben, wird am selben Tag nicht zweimal vergeben.",
+      "motiv": "Der heutige Code verbietet es NICHT, und das ist eine Entscheidung Wilfrids: `Regel 15 — ALERTE, JAMAIS BLOCAGE` (unterkunft/logic.js Z. 113-116: `on n'invente pas un refus — l'homme dort quelque part ce soir`). Als Verbot formuliert waere der Invariant eine erfundene Regel. Er lebt weiter als DOPPELBETT-NIE-STUMM: die Ueberschneidung ist erlaubt, das Schweigen nicht."
+    },
+    {
+      "id": "BAUSTELLE-FERTIG-KEINE-PLANUNG",
+      "satz_vorschlag": "Eine fertige Baustelle bekommt keine Planung mehr, und ihre schon gearbeiteten Stunden bleiben gezaehlt.",
+      "motiv": "Es gibt keinen Schreiber und keinen Leser: eine Baustelle ist im heutigen Code kein Gegenstand mit Zustand, sondern ein Kasten im Plan (`weekToRows` bildet sie erst beim Schreiben, planung.js Z. 160-168). Was existiert, ist das LOESCHEN (`lib/baustelleCascade.js`) und `baustellenStatus` in der Statistik — das aber beurteilt die MARGE (`unvollstaendig`, statistik/wirtschaft.js Z. 147), nicht die Fertigstellung. Ohne Leser kein Invariant. Der naechstliegende pruefbare Satz (die Kaskade des Loeschens bleibt nie halb) steht als KASKADE-NICHT-HALB."
+    },
+    {
+      "id": "FAHRZEUG-NIE-ZWEIMAL-AM-TAG",
+      "satz_vorschlag": "Ein Fahrzeug, einmal zugewiesen, wird am selben Tag nicht zweimal zugewiesen.",
+      "motiv": "Der Fuhrpark kennt keine TAGES-Zuweisung: er fuehrt PERIODEN (`zuordnungen` mit von/bis) und einen aktuellen Fahrer am Fahrzeug; der Plan traegt nur `auto: X` (`mit Auto`), ohne Kennzeichen (planung.js Z. 264, 290). Der pruefbare Satz derselben Sorge ist FAHRZEUG-EIN-OFFENER-FAHRER."
+    },
+    {
+      "id": "JEDER-AKT-HAT-SEINE-GLOCKE",
+      "satz_vorschlag": "Jeder Akt, der jemanden betrifft, hat seinen Hinweis bei ihm.",
+      "motiv": "In dieser Allgemeinheit hat der Satz keinen Leser: es gibt im Code keine Tafel `Akt -> Empfaenger`, sondern benannte Ketten, jede mit ihrer eigenen Glocken-Id: Antrag entschieden (antraege/repository.js Z. 546), Bett doppelt belegt (unterkunft/repository.js Z. 287), Rechnung zugeordnet (ln/rechnungRepository.js Z. 55), Monat geschlossen (abschluss/repository.js Z. 273). Ein allgemeiner Satz waere entweder leer oder erfunden. Er lebt als ENTSCHEID-HAT-GLOCKE, DOPPELBETT-NIE-STUMM und GLOCKE-HAT-EMPFAENGER."
+    },
+    {
+      "id": "MONATSKONTO-STIMMT-MIT-ERFASSUNG",
+      "satz_vorschlag": "Das Stundenkonto des Monats ist die Summe der erfassten Stunden.",
+      "motiv": "Es gibt kein gespeichertes Monatskonto, das man gegen die Erfassung stellen koennte: der Monat wird bei jeder Lesung GERECHNET (lohn/logic.js), es gibt also nur EINEN Traeger und damit keine Konkordanz zu pruefen — ohne Messungen des Spielers waere es eine zweite Arithmetik im Pruefer, genau das, was `une loi ecrite en arithmetique derive` verbietet. Der Satz lebt in DAUER-EINE-AUTORITAET, Fall (a): zwei Messungen desselben Faktums bei zwei Lesern muessen gleich sein."
+    },
+    {
+      "id": "REFERENZEN-UND-KOSTEN",
+      "satz_vorschlag": "Kein Verweis zeigt ins Leere; keine Kostenposition ohne Baustelle.",
+      "motiv": "Beide Kontrollen gibt es (diagnose.js ① Z. 63 und ④ Z. 107), aber ihr Stoff wird von einem Sammler gebildet, den dieses Los nicht besitzt (`referenzen`, `vorhandeneIds`, `kosten` — Los K12, src/diagnose/). Ohne diesen Sammler waere die Pruefung eine eigene, zweite Lesart der Welt. Zurueckgestellt, nicht bestritten: sobald K12 den Sammler liefert, sind es zwei Zeilen im Motor."
+    }
+  ]
+}

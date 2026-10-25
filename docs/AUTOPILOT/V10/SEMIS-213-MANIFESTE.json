@@ -1,0 +1,708 @@
+{
+ "sol_avant": {
+  "env": "staging",
+  "n": 86,
+  "hash": "ade2f14f4572f99b2d6d59fd7e56917a",
+  "familles": [
+   {
+    "f": "app",
+    "n": 2
+   },
+   {
+    "f": "geo",
+    "n": 43
+   },
+   {
+    "f": "plan",
+    "n": 3
+   },
+   {
+    "f": "route",
+    "n": 22
+   },
+   {
+    "f": "state",
+    "n": 16
+   }
+  ],
+  "quand": "2026-09-12T08:37:56.500Z"
+ },
+ "sol_dernier": {
+  "env": "staging",
+  "n": 86,
+  "hash": "ade2f14f4572f99b2d6d59fd7e56917a",
+  "familles": [
+   {
+    "f": "app",
+    "n": 2
+   },
+   {
+    "f": "geo",
+    "n": 43
+   },
+   {
+    "f": "plan",
+    "n": 3
+   },
+   {
+    "f": "route",
+    "n": 22
+   },
+   {
+    "f": "state",
+    "n": 16
+   }
+  ],
+  "quand": "2026-09-12T08:37:56.500Z"
+ },
+ "clefs": {
+  "state:rz_essai_semis": {
+   "etat": "efface",
+   "touchee": false
+  },
+  "chat:konv:a_lohn_m01-jonas-weber": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 717,
+   "ecran": "Profil lohn, Mitteilungen, Posteingang : carte « M01 Jonas Weber · Lohnbuchhaltung », mention « zuletzt geantwortet »",
+   "source": "src/modules/chat/logic.js:446,496-519 ; repository.js:42,88,719-745 ; roles.js:69 (d:<email>)"
+  },
+  "chat:konv:a_einsatzleitung_m02-emre-kaya": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 345,
+   "ecran": "Profil einsatzleiter, Posteingang : carte « M02 Emre Kaya », « wartet auf Antwort »",
+   "source": "src/modules/chat/logic.js:446,496-519 ; repository.js:42,88,719-745 ; roles.js:69 (d:<email>)"
+  },
+  "chat:konv:b_21-09-27-09-26_b0": {
+   "etat": "posee",
+   "touchee": true,
+   "note": "posee au premier semis du chat, reclassee a tort au second — reparee le 12.09"
+  },
+  "chat:konv:a_kraftstoff_m03-camille-perrin": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 838,
+   "ecran": "Profil kraftstoff, Posteingang, onglet « Archiv (1) » ; salarie m03 sous « Fruehere Unterhaltungen »",
+   "source": "src/modules/chat/logic.js:446,496-519 ; repository.js:42,88,719-745 ; roles.js:69 (d:<email>)"
+  },
+  "state:chatindex": {
+   "etat": "posee",
+   "touchee": true,
+   "note": "posee au premier semis du chat, reclassee a tort au second — reparee le 12.09"
+  },
+  "chat:konv:a_lohn_m02-emre-kaya": {
+   "etat": "posee",
+   "touchee": true,
+   "note": "posee au premier semis du chat, reclassee a tort au second — reparee le 12.09"
+  },
+  "chat:konv:a_einsatzleitung_m01-jonas-weber": {
+   "etat": "posee",
+   "touchee": true,
+   "note": "posee au premier semis du chat, reclassee a tort au second — reparee le 12.09"
+  },
+  "backup:vor_monat_oeffnen:latest": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 351,
+   "ecran": "Onglet « diagnose » — réservé au SEUL master (src/lib/roles.js:151, et App.jsx:3378 `view===\"diagnose\"&&drole===\"master\"`). Carte « 💾 DATENSICHERUNG & WIEDERHERSTELLUNG », bloc `data-testid=\"dg-sicherung\"` (DiagnoseView.jsx:1097). La ligne attendue, DiagnoseView.jsx:1105-1108 : « ↶ Stand vor Monats",
+   "source": "Nom de la clef : src/lib/backup.js:315 (`export const VOR_MONAT_OEFFNEN_KEY = \"backup:vor_monat_oeffnen:latest\"`). Forme de la photo : src/lib/backup.js:569-583 (`const bk = { app:\"josan-cockpit\", typ:\"backup\", version: BACKUP_VERSION, welt: aktuelleWelt(), erstelltAm, wochen: (keys[\"plan:index\"]||[]).length, schluessel: nichtLeer.length, keys }`) ; BACKUP_VERSION = 2 en backup.js:217 ; `welt` vaut « real » hors démo, backup.js:317. Les quatre champs ajoutés par la réouverture de mois : src/lib/backup.js:833-839 (`anlass:\"monat_oeffnen\", monat, grund, wer`). Le lecteur : src/lib/backup.js:845-848 (`vorMonatOeffnenBackup`, qui EXIGE un `keys` non nul). Validation à la restauration : src/lib/backup.js:1015-1030 (backupPruefen : app, typ, version exacte, welt ≠ demo)."
+  },
+  "backup:wiederherstellung_abbruch": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 274,
+   "ecran": "Onglet « diagnose », master seul, sous la carte Datensicherung : un bandeau rouge (`kf-item rot dg-liste`, DiagnoseView.jsx:1131-1148) titré « ⛔ Wiederherstellung abgebrochen — „state:verwaltung\" », daté 05.10.2026 22:41 à droite, puis « 18 von 27 Schlüsseln geschrieben », « 9 ausstehend », « Stand ",
+   "source": "Nom de la clef : src/lib/backup.js:237 (`export const WIEDERHERSTELLUNG_ABBRUCH_KEY = \"backup:wiederherstellung_abbruch\"`). Forme exacte de la valeur, écrite champ par champ : src/lib/backup.js:1283-1289 (`{ ts, schluessel, geschrieben, verbleibend, gesamt, erstelltAm, welt, wer, meldung }`). Le lecteur : src/lib/backup.js:1334-1337 (`abgebrocheneWiederherstellung`, qui accepte tout objet). Effacement : src/lib/backup.js:1315 (une restauration qui aboutit) et :1342 (`wiederherstellungAbbruchQuittieren`, l'accusé de lecture). Elle vit HORS de BACKUP_KEYS (backup.js:233-236) : jamais photographiée, jamais restaurée."
+  },
+  "chat:konv:a_verwaltung_m03-camille-perrin": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 797,
+   "ecran": "C'est la semence qui prouve le rangement demandé. (1) Profil verwaltung, onglet Mitteilungen, « Posteingang der Mitarbeiter » : rien dans l'onglet 📥 Posteingang, et le second bouton affiche « 🗃 Archiv (1) » ; en cliquant, la carte « M03 Camille Perrin » apparaît, grisée, avec le bouton « ↩ Wieder ",
+   "source": "Les trois champs d'archive, posés à côté de messages et JAMAIS à la place : src/modules/chat/repository.js:719-730 (archivieren pose archiviertAm, archiviertVon, archivGrund) et src/modules/chat/repository.js:733-745 (reaktivieren les SUPPRIME, il ne les met pas à null). Relecture : src/modules/chat/repository.js:781-783 pour la boîte du bureau et :809-810 pour la liste de l'homme. Abteilung « verwaltung » : src/modules/chat/logic.js:431."
+  },
+  "file:s213f01": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 946,
+   "ecran": "PLANUNG > Baustellen-Postfach, chantier VT2609-B05 Darmstadt 24.09.26, volet Leistungsnachweis et liste des pieces du dossier ; le clic ouvre l apercu PDF en iframe. Profils master, chefin, teamleiter, lnb (DARF_LN, BaustellenPostfach.jsx:73). Aussi VERWALTUNG > Datencenter, categorie Leistungsnachw",
+   "source": "src/lib/files.js:19-23 (prepFile rend {name,type,data}) ; src/lib/files.js:24-27 (saveFile ecrit file:<id> et exige f.data) ; src/lib/files.js:117 (getFile) ; src/components/DateiVorschau.jsx:6-12 et 58-80 (type et data lus, data-URL decodee sans reseau)"
+  },
+  "file:s213f02": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 309,
+   "ecran": "Meme ecran, chantier VT2609-B05 Darmstadt 25.09.26 (deuxieme Kasten de la semaine). Vignette visible car l image fait 32 x 32 pixels. Datencenter, categorie Leistungsnachweise.",
+   "source": "src/lib/files.js:19-27 (meme forme que ci-dessus) ; src/modules/dateien/components/BaustellenPostfach.jsx:260-266 (addLn : prepFile puis saveFile(fileId, pf))"
+  },
+  "file:s213p01": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 367,
+   "ecran": "PLANUNG > Baustellen-Postfach, chantier VT2609-B05 Darmstadt 24.09.26, bloc des photos du dossier : vignette 1 sur 2. Aussi Datencenter, categorie Baustellen-Fotos (datencenter/logic.js:45, rollen einsatzleiter + master, chefin, teamleiter).",
+   "source": "src/modules/dateien/components/BaustellenPostfach.jsx:347-358 (addFoto : prepFile, saveFile, puis fotoHinzufuegen) ; src/modules/dateien/components/BaustellenPostfach.jsx:157-171 (FotoThumb charge le binaire par getFile et affiche datei.data)"
+  },
+  "file:s213p02": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 258,
+   "ecran": "Meme bloc de photos, vignette 2 sur 2, sur le meme chantier et la meme date.",
+   "source": "src/modules/dateien/components/BaustellenPostfach.jsx:347-358 et 157-171 (meme chemin que la photo precedente)"
+  },
+  "foto:m01": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 204,
+   "ecran": "Avatar de M01 Jonas Weber partout ou le composant Avatar est rendu : liste des Mitarbeiter, en-tete de la Mitarbeiter-Ansicht, Mein Konto. Rien a voir avec le Baustellen-Postfach.",
+   "source": "src/legacy/App.jsx:14778 (sSet(\"foto:\"+me.id, d) ou d est le resultat de compressImage, c est-a-dire une data-URL NUE) ; src/legacy/App.jsx:508-513 (Avatar lit sGet(\"foto:\"+id) et passe la valeur telle quelle en src) ; src/lib/backup.js:549-552 (foto: + id du Mitarbeiter) et 554-566 (seconde famille : foto: + dpAvatarId(email), soit foto:d:<email>, pour les acces Disposition) ; src/lib/files.js:5-11 (compressImage rend un toDataURL)"
+  },
+  "plan:index": {
+   "etat": "deja_la",
+   "touchee": false
+  },
+  "plan:week:05.10-11.10.26": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 1969,
+   "ecran": "Onglet « plan », semaine « KW 41 · 05.10-11.10.26 », mêmes profils (master, chefin, teamleiter, einsatzleiter). Kasten « VT2609-B06 Nürnberg » lundi, mardi, mercredi (06:00-14:00, 06:00-14:00, puis 22:00-06:00 marqué kritisch le mercredi 07.10) et Kasten « VT2609-B01 Frankfurt » mardi et mercredi (0",
+   "source": "Mêmes autorités que la semaine précédente : src/lib/woche.js:206 (packWeek) et :244 (unpackWeek) pour la forme stockée, src/data/repositories/planung.js:100 pour le nom de clef, src/lib/dates.js:20 pour le tag et src/lib/dates.js:35-40 (montagVonWeekTag) pour la règle « l'année est celle du DIMANCHE » — ici 11.10.26, donc « 05.10-11.10.26 ». Le drapeau `kritisch` se lit « JA » en clair : src/lib/woche.js:394 (`clean(D.kritisch).toUpperCase()===\"JA\"`). Les codes 100/150/200/375 viennent de src/lib/funktionen.js:31-43."
+  },
+  "plan:week:28.09-04.10.26": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 2125,
+   "ecran": "Onglet « plan » (Wochenplan / Kasten), semaine « KW 40 · 28.09-04.10.26 » du sélecteur. Visible pour master, chefin, teamleiter et einsatzleiter (src/lib/roles.js:142, STATS_BASE porte « plan », et la liste master l.151). Deux Kasten : « VT2609-B05 Darmstadt » lundi, mardi, mercredi (07:00-15:00, 07",
+   "source": "src/lib/woche.js:206 (packWeek, la forme ÉCRITE : tag, monday ISO, blocks[{a,rn,t[7],d[7][13],p[][7][4 ou 6],m[]}]) et src/lib/woche.js:244 (unpackWeek, la forme RELUE : a→addr, rn→rechnr, t→titles, d→days{uhrzeit,kunde,anr,ln,lo,re,status,kritisch,tp,ap,pnr,shareId,sap}, p→pers[].perDay{funktion,gemeldet,abgerechnet,auto,maId,abMaId}) ; forme vide : src/lib/woche.js:282 (emptyBlock) et src/lib/woche.js:243 (leererTag) ; la clef elle-même : src/data/repositories/planung.js:97 et :100 (« plan:week: » + tag) ; une semaine bâtie à la main, ligne à ligne, dans src/lib/demoData.js:24-31 ; le tag « jj.mm-jj.mm.aa » : src/lib/dates.js:20 (weekTagFor) ; les codes de fonction : src/lib/funktionen.js:31-43 ; les statuts : src/lib/woche.js:159 ; un jour n'existe que s'il porte uhrzeit, kunde, anr ou un titre, et une affectation que si la cellule porte gemeldet ou abgerechnet : src/lib/woche.js:374-377 (weekEinsaetze) ; la clef de position « b<bloc>:t<jour>:p<position> » : src/lib/woche.js:21, src/modules/bestaetigung/logic.js:58 (sKey), src/modules/durchfuehrung/logic.js:37 (dsKey), src/modules/einsatzsteuerung/logic.js:1713"
+  },
+  "state:abschluss": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 230,
+   "ecran": "Cockpit (master / chefin / einsatzleiter), section « WOCHEN-ABSCHLUSS · <tag> » de la semaine affichee. Sur 21.09-27.09.26 le jeton « abgerechnet » passe VERT et le bouton devient « abgerechnet zurücksetzen ». Sur 07.09-13.09.26 (la semaine courante, celle qui s ouvre par defaut le 12.09) le jeton r",
+   "source": "C:/Users/wilfr/josan-app/src/legacy/App.jsx:3627 (lecture `abschluss[week.tag].abgerechnet`) et :3654-3656 (ecriture : `abgerechnet`, `ts`, `ruecksetzGrund`)"
+  },
+  "state:admin_reset_audit": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 741,
+   "ecran": "Diagnose (profil master) > carte « Zurücksetzen » : le dépliant « Protokoll der Zurücksetzungen (3) » s'ouvre et montre trois lignes, la plus récente en haut : « 05.10.26, 08:05 · M04 Oliver Grant · SEMIS-213 — Protokolle vor dem Testlauf geleert ·  Bereiche », « 30.09.26, 19:40 · M03 Camille Perrin",
+   "source": "src/lib/backup.js:729-731 (entrée « dashboards_zurueckgesetzt ») et src/lib/backup.js:926-928 (entrée « protokolle_geloescht ») ; lecture : src/lib/backup.js:795-798 (dashboardResetAudit, liste ou [])"
+  },
+  "state:anschlaege": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 1399,
+   "ecran": "Mitteilungen, bloc « Schwarzes Brett », vue gestion (master ou chefin). Trois lignes 📌. La première, « Betriebsversammlung VT2609-B01 Frankfurt », porte la puce « Alle », la mention « bis 07.10.2026 », le pied « Geschäftsführung · 24.09 » et, une fois la seconde clef semée, le compte « 2/15 gelesen",
+   "source": "src/modules/anschlaege/logic.js:276-290 (baueAnschlag, la fabrique qui fixe les dix champs) ; src/modules/anschlaege/repository.js:67 (list() rend { items: [] }) ; src/modules/anschlaege/repository.js:178-190 (aendern pose geaendertAm, geaendertVon, geaendertGrund, inhaltGeaendertAm) ; src/modules/anschlaege/components/SchwarzesBrett.jsx:285-296 (dénominateurs lus par l'écran)"
+  },
+  "state:anschlag_lesungen": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 215,
+   "ecran": "Sur la première annonce : « 2/15 gelesen · 1/14 Disposition », Jonas Weber (m01) et Emre Kaya (m02) disparus de la liste « ohne Lesebestätigung » qui retombe à 26 noms, et le Teamleiter absent de la colonne des bureaux à relancer. Sur la deuxième : « 1/15 gelesen » seulement, la pastille rouge « 1 ·",
+   "source": "src/modules/anschlaege/repository.js:3-4 (le contrat des deux magasins) ; src/modules/anschlaege/repository.js:316-325 (alsGelesen écrit { [anschlagId]: { [leserId]: iso } }) ; src/modules/anschlaege/logic.js:256-266 (lesungenBilanz) ; src/modules/anschlaege/logic.js:189 (istDispoLesung reconnaît d: et drole:) ; src/modules/anschlaege/logic.js:424-449 (leserAdresse, les clefs sous lesquelles un bureau signe) ; src/modules/anschlaege/logic.js:471 (leserId, l'id nu d'un ouvrier)"
+  },
+  "state:antraege": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 844,
+   "ecran": "Verwaltung → Anträge : trois lignes réparties dans les groupes de src/legacy/App.jsx:8375. « OFFEN (1) » porte M03 Camille Perrin · Urlaub / Abwesenheit, détail « Urlaub – SEMIS-213 Brückentage », méta « 25.09.2026 · 2026-10-05 → 2026-10-07 », avec le panneau « ⚠ Auswirkungen » si des Schichten de l",
+   "source": "src/modules/abwesenheit/repository.js:56 (ABWESENHEIT_KEY) et :73 (alsAbwesenheit → typ/name/von/bis) ; les DEUX écrivains réels : src/legacy/App.jsx:8182 (telErfassen, saisie bureau : id, typ, name, status, erstellt, von, bis, detail, quelle:\"buero\", entschieden) et src/legacy/App.jsx:13294 (dépôt Mitarbeiter : id, typ, name, status:\"eingereicht\", erstellt, ...payload — payload composé en src/legacy/App.jsx:15048-15058 : von, bis, art, betrag, fileId, fname, grund, detail) ; la décision ajoute status + grund + entschieden en src/modules/abwesenheit/repository.js:143 ; lecteurs : src/modules/abwesenheit/logic.js:60 (abwesenheitsListe), :448 (abwesenheitUeberschneidung), :274 (krankOhneAU), src/legacy/App.jsx:8375 (les six groupes de statut) et :14672 (liste du Mitarbeiter, qui trie sur a.erstellt.localeCompare — d'où erstellt obligatoire sur CHAQUE ligne)"
+  },
+  "state:anwesen": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 401,
+   "ecran": "Durchführung ▸ Präsenz-Kontrolle, semaine 21.09-27.09.26, journee Do 24.09 : VT2609-B01 Frankfurt montre M03 Camille Perrin « vor Ort » ; VT2609-B02 Mannheim montre M06 Andrei Popescu ABWESEND avec le motif « SEMIS-213 Krank (AU) gemeldet » en clair, et la bilanz du Kasten compte 1 abwesend ; VT2609",
+   "source": "C:/Users/wilfr/josan-app/src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:521-523 (ecriture Einsatzleitung : `{st,ts,name,grund}`) ; lecture du `grund` ligne 132-133 ; forme de la clef `${weekTag}_${bi}_${d}_${pi}` dans C:/Users/wilfr/josan-app/src/lib/woche.js:385 et C:/Users/wilfr/josan-app/src/lib/baustelleCascade.js:204-206 ; lecture par `praesenzVergleich` dans C:/Users/wilfr/josan-app/src/modules/ln/klaerung.js:173-174"
+  },
+  "state:bareme": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 1098,
+   "ecran": "Einsatztabelle (onglet Plan), bandeau « Barème » (src/legacy/App.jsx:6872) : le texte passe de « Kein Barème hinterlegt — Standardgewichte » à « Günstig · seit 2026-09-10 · chefin · SEMIS-213 ». La puce « zuletzt geändert » apparaît, son title (baremWechselText) dit « Günstig · 2026-09-10 · chefin ·",
+   "source": "src/modules/einsatzsteuerung/repository.js:67 (lesen rend s.historie, tableau) et :83 (sSet BAREM_KEY, { historie: [...] }) ; la forme d une entrée vient de src/modules/einsatzsteuerung/logic.js:3983 baremWechsel -> eintrag { abIso, wer, strategie, gewichte, baremId, geaendert, ohneWirkung } ; les poids autorisés de logic.js:3688 GEWICHT_SCHLUESSEL et logic.js:3723 strategieGewichte, valeurs de base dans src/lib/planungsAssistent.js:169 GEWICHT ; baremId recalculé selon logic.js:3793"
+  },
+  "state:baustelle_delete_audit": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 1122,
+   "ecran": "Datencenter (master, chefin, verwaltung) > section « 🗑 LÖSCH-PROTOKOLL (2) », tableau à sept colonnes, la plus récente en haut : « 02.10.26, 16:15 | VT2609-B09 Worms | M03 Camille Perrin | SEMIS-213 — Auftrag storniert… | 1 | 38 | 0 » et « 28.09.26, 11:30 | VT2609-B08 Offenbach | M01 Jonas Weber | ",
+   "source": "src/lib/baustelleCascade.js:1131-1157 (l'entrée telle qu'elle s'écrit) ; écriture : baustelleCascade.js:1162 ; lecture d'écran : src/modules/datencenter/components/DatencenterView.jsx:49 puis 408-432"
+  },
+  "state:baustellenfotos": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 400,
+   "ecran": "PLANUNG > Baustellen-Postfach, selecteur sur VT2609-B05 Darmstadt 24.09.26 (valeur 21.09-27.09.26|0) : deux vignettes avec leur nom et leur note portant SEMIS-213. Depot possible par master, chefin, teamleiter, einsatzleiter (DARF_FOTO, BaustellenPostfach.jsx:81) ; lecture par tout profil qui attein",
+   "source": "src/modules/dateien/repository.js:7 (le commentaire de tete donne la forme exacte : { [baustelleKey]: [{ id, fileId, name, note, ts, von }] }) ; repository.js:39 (BAUSTELLENFOTOS_KEY) ; repository.js:347-357 (id derive en foto- + fileId, champs ecrits) ; repository.js:330 (fotosList) ; src/modules/dateien/logic.js:171 (key = `${week.tag}|${bi}`)"
+  },
+  "state:baustellenfotos_papierkorb": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 759,
+   "ecran": "Baustellen-Postfach, sous la section FOTOS du Kasten 21.09-27.09.26|2 : un repli « 🗑 Papierkorb — entfernte Fotos (1) » qui s'ouvre sur une vignette « Fehlaufnahme Gleisbereich SEMIS-213.jpg » et la ligne « 🗑 M05 Lukas Brandt · SEMIS-213 · unscharf, durch neue Aufnahme ersetzt ». Même repli sur le",
+   "source": "src/modules/dateien/repository.js:474-477 (sSet FOTOS_PAPIERKORB_KEY : { ...weg, baustelleKey, geloescht, deletedAt, geloeschtVon, geloeschtGrund }) ; défaut tableau lu l.472 et l.485 (fotoPapierkorb, filtre par baustelleKey)"
+  },
+  "state:brett": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 379,
+   "ecran": "Au PREMIER chargement de l app apres le semis, la migration recopie les deux entrees dans state:anschlaege. Mitteilungen ▸ SCHWARZES BRETT montre alors deux Aushänge, titres « Wichtig » et « Aushang », textes portant SEMIS-213, Zielgruppe « alle », emetteurs Geschäftsführung et LN-Management. Cote M",
+   "source": "C:/Users/wilfr/josan-app/src/modules/anschlaege/logic.js:315-329 (`migriereBrett` lit `b.id`, `b.text`, `b.von`, `b.ts`, `b.wichtig`) ; appel au boot dans C:/Users/wilfr/josan-app/src/legacy/App.jsx:982 via `anschlaegeRepository.migriereVomLegacy()` (C:/Users/wilfr/josan-app/src/modules/anschlaege/repository.js:329-336)"
+  },
+  "state:brettack": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 144,
+   "ecran": "Apres la migration, l Aushang « Wichtig » affiche 2 Lesebestätigungen reprises (M01 Jonas Weber, M03 Camille Perrin) et l « Aushang » 1 (M13 Piotr Zieliński) ; le ratio de lecture du Brett n est donc plus 0 / 15, et le bouton « Erinnern » ne relance plus ces trois-la.",
+   "source": "C:/Users/wilfr/josan-app/src/modules/anschlaege/logic.js:326-328 (« brettAck[id] = { <leserId>: iso } → repris tel quel »)"
+  },
+  "state:buero": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 719,
+   "ecran": "Lohn > onglet Büro, mois 2026-09 (le mois par défaut, BueroTab.jsx:48) : deux lignes M01 Jonas Weber, 24.09 · 08:00–16:30 · 8,00 h avec la pastille verte « geprüft » et 25.09 · 08:00–12:30 · 4,50 h SANS pastille, donc son bouton ✓ est cliquable, ainsi que « korrigieren » et « × » (qui exige un motif",
+   "source": "src/modules/lohn/buero.js:68 (le commentaire qui énumère les champs), :186 (l objet écrit par eintragen), :325 (geprueft est un OBJET {von, ts}, jamais un booléen), :158 (liste() = tout ce qui ne porte pas geloescht) ; lecture d écran src/modules/lohn/components/BueroTab.jsx:256 et :299"
+  },
+  "state:bueroabschluss": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 1721,
+   "ecran": "Mois 2026-10 : le bandeau « 🔒 Monat geschlossen · Lohbüro · 10.10.2026 … », le bouton « Monat wieder öffnen » cliquable (il exige un motif dans une zone de texte), la ligne « 3 Einträge im Verlauf · zuletzt geöffnet: „SEMIS-213 · Korrektur der Büro-Stunden vom 01.10“ », et les euros de la ventilati",
+   "source": "src/modules/lohn/buero.js:75 (la forme { \"YYYY-MM\": {…} }), :506-521 (le rec de monatSchliessen : monat, status, von, ts, schnappschuss, verlauf), :586-596 (le rec de monatOeffnen : status « offen » + wiedergeoeffnetVon/Am/Grund, la clef SURVIT à la levée), :723-762 (bueroSchnappschuss : monat, erstelltAm, lohn{mitarbeiter, stunden, betrag, unlesbar, jeMitarbeiter[{maId,name,stunden,betrag,brutto,fix}]}), :126-129 (wennOffen : seul status ≠ « offen » ferme) ; lecture d écran src/modules/lohn/components/BueroTab.jsx:267-278 et :674-705"
+  },
+  "state:buerokonfig": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 559,
+   "ecran": "Onglet Büro, panneau « Büro-Konditionen » : en choisissant M01 dans le sélecteur, le formulaire se remplit tout seul (Modus = stunden, Soll 8 / 40 / 168, Notiz « SEMIS-213 · Büroanteil Disposition ») et la ligne « Zuletzt gesetzt: Lohnbüro · 24.09.2026 … » apparaît sous le formulaire. M13 Piotr Ziel",
+   "source": "src/modules/lohn/buero.js:70-73 (la forme annoncée : { maId: { modus, fixgehalt, stundenTag, stundenWoche, stundenMonat, notiz, von, ts } }), :430-437 (konditionSetzen, qui ajoute von et ts), :408-411 (konfigListe = objet ou {}), :664 (bueroSoll lit stundenTag/Woche/Monat) ; champs du formulaire src/modules/lohn/components/BueroTab.jsx:341-346 et :360-363"
+  },
+  "state:conf": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 196,
+   "ecran": "Semaine 21.09-27.09.26. Wochenboard et vue Mitarbeiter : les semaines de M04 Oliver Grant (4 Schichten), M05 Lukas Brandt (2 blocs, 4 Schichten) et M13 Piotr Zieliński (4 Schichten) passent TOUTES au vert « bestätigt » — vérifié en mémoire avec la vraie wochenStatus sur le vrai plan : les 12 Schicht",
+   "source": "src/modules/bestaetigung/repository.js:55 (CONF_KEY, « v1 — lecture seule ici ») ; forme de la valeur : src/modules/bestaetigung/logic.js:147 leseLegacyConf (\"iso\" ou \"iso|quelle\") ; forme de la clef : src/modules/bestaetigung/logic.js:56 wKey = `${tag}_${namensSchluessel(name)}` avec namensSchluessel = clean().toLowerCase() (src/lib/format.js:81) ; seul écrivain historique : src/legacy/App.jsx:13989 (new Date().toISOString()) et App.jsx:7887 (…+\"|whatsapp\")"
+  },
+  "state:conf2": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 1228,
+   "ecran": "Semaine 21.09-27.09.26, vérifié en mémoire avec la vraie wochenStatus sur le vrai plan du monde. Vue Mitarbeiter M01 Jonas Weber : jeudi 24.09 Darmstadt en ROUGE « abgelehnt » avec le motif entre guillemets sous la carte (SchichtBestaetigung.jsx:111-112), samedi 26.09 en ORANGE « pendeln », et ses d",
+   "source": "src/modules/bestaetigung/repository.js:56 (CONF2_KEY) ; schéma complet commenté en tête de src/modules/bestaetigung/logic.js:9-15 ; l'entrée telle qu'elle est écrite : repository.js:154-159 (st, ts, quelle, puis v=fingerprint(snap) et snap seulement si bestaetigt, grund seulement si abgelehnt) ; la procuration : repository.js:165-169 (stellvertretend, erfasst_von) et src/modules/bestaetigung/rueck.js:201-203 ; le pendeln avec motif : repository.js:630 ; clef de Schicht sKey = `b${block}:t${tag}:p${pi}` : logic.js:58 ; empreinte : src/lib/woche.js:43-45"
+  },
+  "state:dateien_archiv": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 1278,
+   "ecran": "Datencenter : deux pièces de plus, statut « 📦 Archiviert », colonne Zuordnung « SEMIS-213 · VT2609-B07 Kaiserslautern (entfallener Kasten) ». Le LN paraît dans la catégorie « 📄 Leistungsnachweise » (profils lnb, master, chefin, teamleiter), la photo dans « 📷 Baustellen-Fotos » (einsatzleiter et l",
+   "source": "src/modules/dateien/repository.js:284-303 (archiv[id] = { id, dokId, dateiId, name, kategorie, bezug, datum, wer, herkunft, quelleBleibt, entfalleneBaustelle, quellKey, entfallenAm, entfallenGrund, archiviertVon }) ; lecture en liste src/modules/datencenter/repository.js:211 (Object.values) ; rendu src/modules/datencenter/logic.js:692-701 (§14, id = dokId, startStatus « archiviert »)"
+  },
+  "state:dateien_status": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 565,
+   "ecran": "VERWALTUNG > Datencenter : pastille d etat sur chaque piece et ligne de note SEMIS-213 sous le document. Le badge de navigation compte les pieces neu et in_bearbeitung du domaine du profil (datencenter/logic.js:796-803).",
+   "source": "src/modules/dateien/repository.js:4-5 (forme { [dateiId]: { status, ts, bearbeiter } }) ; repository.js:119-121 (notiz ajoute au meme enregistrement, seulement s il n est pas vide) ; src/modules/datencenter/logic.js:129-141 (bearbStatusVon et bearbNotizVon lisent statusOverlay[dok.id]) ; src/modules/datencenter/components/DatencenterView.jsx:342 (la note s affiche prefixee d un crayon)"
+  },
+  "state:datencenter": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 588,
+   "ecran": "Datencenter : le sélecteur de tri affiche « Name » en ordre croissant et les puces de catégorie s'ouvrent sur Berichte. Dans la liste, la pièce du Wochenbericht porte le nom réécrit « SEMIS-213 Wochenbericht Einsatzleitung KW39.pdf » avec la mention « bearbeitet » et la provenance « VT2609 GF · Bett",
+   "source": "src/modules/datencenter/repository.js:48 (LEER = {sortFeld, sortRichtung, kategorien, dokumente}) ; repository.js:125-139 (dokumentSetzen : patch {name, kategorie, geloescht} + herkunftFelder) ; src/lib/herkunft.js:106-111 (zugeordnetVon / zugeordnetAm) ; src/modules/datencenter/logic.js:765-788 (wendeOverlayAn : l'overlay est indexé par l'id du document de SOURCE) ; logic.js:606 (id d'une pièce de Bericht = \"bericht:\"+b.id+\":\"+(a.id||a.dateiId)) ; logic.js:709-723 (SORT_FELDER, kategorieReihenfolge)"
+  },
+  "state:dispomsgs": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 665,
+   "ecran": "Showroom ▸ onglet « Privat » : connecte en chefin, la boite porte 2 messages dont 1 NON LU (pastille) — le premier de Master avec la Lohnbuchhaltung en copie ; connecte en lohn, 1 message non lu en copie ; connecte en master, les deux, tous lus. Les textes portent SEMIS-213.",
+   "source": "C:/Users/wilfr/josan-app/src/legacy/App.jsx:12381 (ecriture : `{id,from,fromName,to,cc,text,ts,readBy}`), :12368 (compteur non-lus), :12423 (filtre de la boite privee) ; adresses des comptes de staging dans C:/Users/wilfr/josan-app/scripts/v10/oeil/rollen-konten.mjs:96-140"
+  },
+  "state:distanzmatrix": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 516,
+   "ecran": "1) Einsatztabelle, bandeau « Entfernungs-Matrix » (GeoLauf.jsx) : le compteur ne dit plus 0, il affiche 3 trajets déjà calculés sur le total des paires possibles, et le temps restant estimé baisse d autant. 2) Le tiroir « ✎ Entfernung korrigieren » (DistanzKorrektur.jsx, visible pour un profil qui a",
+   "source": "src/modules/einsatzsteuerung/repository.js:168 (lesen rend s.eintraege) et :191 (sSet DISTANZ_KEY, { eintraege }) ; clef construite exactement comme logic.js:2402 distanzSchluessel (art de logic.js:2393 MATRIX_ART, segments normalisés par logic.js:1860 schluesselTeil : trim, minuscules, espaces réduits, « : » remplacé par « - » ; paire bau_bau TRIÉE) ; case construite comme logic.js:2424 distanzEintrag { km arrondi au dixième, lage, quelle, am, grund } ; lage/quelle de logic.js:2678 DISTANZ_QUELLE et :2687 DISTANZ_LAGE ; adresses réelles lues dans docs/AUTOPILOT/VT2609/WELT-D0-DUMP.json (app:stammdaten.mitarbeiter[].start et app:stammdaten.baustellenAdr)"
+  },
+  "state:dokumentation_regeln": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 180,
+   "ecran": "Dans Dokumentation, pour master ou chefin seulement, le volet « ⚙ Schwellen der Auffaelligkeiten » s ouvre avec six champs REMPLIS au lieu de leur placeholder : Leistungsnachweis fehlt nach = 3, Tankbeleg fehlt nach Auszahlung = 10, Artikel beim Mitarbeiter laenger als = 21, Ausgabe in Pruefung laen",
+   "source": "src/modules/dokumentation/repository.js:858 (regelnLesen, ne lit QUE roh.schwellen) et :875 (regelnSpeichern ecrit {...alt, schwellen, ts, akteur}) ; catalogue des ids et des standards dans src/modules/dokumentation/regeln.js:20 a 31 ; filtre de validite dans regeln.js:37 (schwellen()) ; ecran dans src/modules/dokumentation/components/DokumentationBereich.jsx:295 a 309"
+  },
+  "state:dokumentationen": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 2117,
+   "ecran": "Dokumentation, Abteilung « Einsatzleitung » : le volet « 🗂 Archiv der Dokumentationen » n affiche plus « Keine archivierte Dokumentation » mais le compte 2 a cote du titre, et une table de deux lignes, la plus recente d abord. Ligne 1 : DOK-2026-EL-0001, Version 2, « Monat 2026-09 », Fassung « — »,",
+   "source": "src/modules/dokumentation/archiv.js:16 (nom de la clef), :26 (normArchiv, la forme {eintraege, zaehler}), :32 (archivSchluessel, la chaine abteilung|art|schluessel|fokus|variante), :36 (naechsteNummer, DOK-<annee>-<ABK>-<nnnn> et la clef de compteur « 2026|EL »), :68 (gliederungUnterschied, la phrase « x → y Zeilen »), :100 a 113 (les dix-neuf champs d une entree) ; les deux champs ajoutes a l ecriture (dateiId, dateiFehler) dans src/modules/dokumentation/repository.js:1016 ; lecture d ecran par repository.js:1027 (archivListe) et archiv.js:123 (archivFuer, tri par erstelltAm decroissant) ; rendu dans src/modules/dokumentation/components/DokumentationBereich.jsx:384 a 400 ; reprise au Datencenter dans src/modules/datencenter/logic.js:587 a 596"
+  },
+  "state:durchfuehrung": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 1486,
+   "ecran": "Disposition, entrée « Durchführung », semaine KW 39 (21.09-27.09.26), volet « BEENDETE SCHICHTEN », filtre sur « alle » (le filtre par défaut ne montre que les lignes encore ouvertes). Cinq lignes cessent d'être grises. M01 Jonas Weber porte deux pastilles vertes « ✓ DURCHGEFÜHRT » (Do 24.09, VT2609",
+   "source": "src/modules/durchfuehrung/repository.js:250 (const k = dwKey(tag, name)), :265 et :271 (schichten[schichtKey] = { st, ts, akteur, grundId, notiz, maId, ...herkunftFelder }), :278 (const neuState = { ...S, [k]: { ...alt, ts, schichten } }) ; clefs : src/modules/durchfuehrung/logic.js:35 (dwKey = `${tag}_${namensSchluessel(name)}`) et :37 (dsKey = `b${block}:t${tag}:p${pi}`) ; namensSchluessel = clean(x).toLowerCase() dans src/lib/format.js:81 ; herkunftFelder dans src/lib/herkunft.js (zugeordnetVon, zugeordnetAm) ; statuts autorisés src/modules/durchfuehrung/logic.js:39, motifs src/modules/durchfuehrung/logic.js:48 ; lecture par l'écran : src/modules/durchfuehrung/logic.js:188 (eintragVon) et :250 (arbeitsliste), src/lib/woche.js:16 (durchfuehrungStatus) ; forme réelle vérifiée sur le dump du même monde, docs/AUTOPILOT/VT2609/WELT-VOLL-DUMP.json (clef state:durchfuehrung, entrée « 21.09-27.09.26_m01 jonas weber »)"
+  },
+  "state:elkontrolle": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 467,
+   "ecran": "Même entrée « Durchführung », onglet « Präsenz-Kontrolle », semaine KW 39. Trois cartes Kasten-jour changent de pastille. La carte « VT2609-B05 Darmstadt · Do 24.09.2026 » passe en vert « VOM EINSATZLEITER BESTÄTIGT » et porte en en tête la ligne fine « Einsatzleitung · 20:30 · „SEMIS-213 Prüfsaat ·",
+   "source": "src/modules/durchfuehrung/kontrolle.js:11 à 14 (le commentaire de magasin : state:elkontrolle = { `${tag}|${bi}|${d}`: { status, wer, ts, bemerkung } }), :25 (kontrollKey), :179 et :184 (neu[k] = { status, wer: clean(wer) || null, ts, bemerkung: clean(bemerkung) || null }), :172 (les trois seules valeurs de status acceptées : bestaetigt, abgeschlossen, offen ; offen efface la clef) ; lecture : kontrolle.js:46 (kontrollStatus, qui traduit bestaetigt en « vom Einsatzleiter bestätigt » et abgeschlossen en « abgeschlossen »), src/modules/durchfuehrung/components/PraesenzKontrolle.jsx:345 à 347 (l'entrée est cherchée sous kontrollKey(week.tag, g.bi, g.tag)), :384 (affichage « wer · heure · „bemerkung“ ») et :371 (const zu = st === \"abgeschlossen\", qui ferme la carte)"
+  },
+  "state:erinner": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 269,
+   "ecran": "Board « WER HAT NICHT BESTÄTIGT », semaine 21.09-27.09.26. Mesuré en mémoire avec la vraie unbestaetigteZeilen : la ligne de M01 Jonas Weber affiche « Stufe 2 · 1× erinnert », celle de M02 Emre Kaya « Stufe 3 · 2× erinnert », celle de M03 Camille Perrin « Stufe 3 · 3× erinnert » (UnbestaetigtBoard.j",
+   "source": "src/modules/bestaetigung/repository.js:85 (ERINNER_KEY, « relances par TAG_Name (stufe = 1 + länge) ») ; écriture : repository.js:484-496, neu[wKey(tag,nom)] = [...bisher, ts] (tableau d'horodatages ISO, dédoublonné sur l'instant exact) ; lecture : rueck.js:83 erinnerungen[k] puis rueck.js:34 stufeFuer = Math.min(3, 1 + longueur) ; filtrage par semaine : repository.js:422 nurWoche(erinner, tag)"
+  },
+  "state:eventlog_archiv": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 990,
+   "ecran": "Verlauf (master, chefin, teamleiter) : la tuile KPI « im Archiv » affiche 3, et le bouton « 🗄 Archiv einblenden (3) » apparaît. Déplié, trois lignes de plus se rangent sous leur jour : « 🗓 Einsatzplanung · Woche bestätigt · 👤 M01 Jonas Weber · Einsatzleitung · weekTag: 21.09-27.09.26 · baustelle:",
+   "source": "src/lib/verlauf.js:124-136 (la forme canonique d'une entrée, écrite par logEreignis) et verlauf.js:143-172 (le débordement écrit la MÊME forme dans EVENTLOG_ARCHIV_KEY) ; lecture d'écran : verlauf.js:331-335 (verlaufArchiv) puis src/modules/verlauf/components/VerlaufView.jsx:265, 423, 481-484"
+  },
+  "state:fahrgemeinschaft": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 1349,
+   "ecran": "Onglet « 🚗 Fahrten », champ « Tag » mis au 2026-09-24 (il s'ouvre sur la date du jour réel) : en-tête « FAHRGEMEINSCHAFTEN (2) » et deux cartes. Carte 1 : « 🚗 VT2609-B01 Frankfurt · 🕓 05:30 · 6 Platz/Plätze frei » (vert), faits « 👤 Fahrer: M03 Camille Perrin », « 🚙 F-VT 2601 », « 📍 Abfahrtsort",
+   "source": "src/modules/fahrgemeinschaft/repository.js:102 (liste : `sGet(FAHRG_KEY,{}).fahrten`), :125-133 (l'objet exact construit par `anlegen`), :486-505 (`seedeDemoFahrgemeinschaft`, même forme) ; affichage src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx:334-361"
+  },
+  "state:fahrgemeinschaft_papierkorb": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 1109,
+   "ecran": "Onglet « 🚗 Fahrten », quelle que soit la date choisie (cette liste n'est pas filtrée par jour) : un dépliant « 🗑 Papierkorb — gelöschte Fahrten (2) ». Ouvert, deux lignes, la plus récemment supprimée d'abord : « 🗑 2026-09-27 | VT2609-B06 Nürnberg · M05 Lukas Brandt · 1 👥 / gelöscht von Fuhrpark ",
+   "source": "src/modules/fahrgemeinschaft/repository.js:27 (clé), :231-238 (l'écriture : `sGet(FAHRG_PAPIERKORB_KEY, [])` → TABLEAU nu au premier niveau, chaque pièce = la Fahrt entière + `geloescht`/`deletedAt`/`geloeschtVon`/`geloeschtGrund`), :313-317 (`papierkorb()`, tri décroissant sur `deletedAt`) ; affichage FahrgemeinschaftBereich.jsx:490-507"
+  },
+  "state:fahrgemeinschaft_probleme": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 766,
+   "ecran": "L'onglet du bandeau porte « ⚠ Probleme (2) » (compteur des `status:\"offen\"`, FahrgemeinschaftBereich.jsx:251). Dans l'onglet : « ⚠ PROBLEME (2 offen) » avec deux lignes ouvertes — puce rouge « Fahrer ausgefallen » + le texte SEMIS-213 + la sous-ligne « 🚗 VT2609-B06 Nürnberg am 2026-09-30 » (le lien",
+   "source": "src/modules/fahrgemeinschaft/repository.js:1310-1313 (`liste()` : `sGet(FAHRG_PROBLEM_KEY,{}).probleme`), :1322-1323 (l'objet exact de `melden`), :1361-1363 (les champs ajoutés par `wiederOeffnen`) ; types autorisés et affichage src/modules/fahrgemeinschaft/components/FgProbleme.jsx:14-18 et :66-77"
+  },
+  "state:fahrgemeinschaft_regeln": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 184,
+   "ecran": "Onglet « 📊 Statistik », section « ⚙ REGELN » : « 🕓 Zeit-Toleranz: 45 min · ↩ Umweg-Grenze: 13 km · 📍 Start-Distanz max.: 25 km · ⛽ Verbrauch: 9,1 L/100 · 💶 Kraftstoffpreis: 2,13 €/L · 🚐 Dienstwagen zuerst: ja · 🚙 Privatautos erlaubt: ja » — donc trois valeurs qui NE sont pas le standard (60 / ",
+   "source": "src/modules/fahrgemeinschaft/logic.js:536-541 (`FG_REGELN_STANDARD` + `fgRegelnMitStandard` = l'objet LEER/par défaut du module, les neuf seuls champs) ; lecture src/modules/fahrgemeinschaft/repository.js:1258 (`sGet(FAHRG_REGELN_KEY, null)` puis fusion sur le standard), écriture :1260-1275 ; affichage src/modules/fahrgemeinschaft/components/FgStatistik.jsx:156-163"
+  },
+  "state:fahrgemeinschaft_vorschlaege": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 2570,
+   "ecran": "Onglet « 🎯 Vorschläge », champ « Tag » au 2026-09-25 : « 🎯 VORSCHLÄGE (2) ». Carte 1 : « 🚗 VT2609-B02 Mannheim » + puce VERTE « Sehr gut geeignet » (info-bulle : +20 gleiche Anfangszeit · +15 gleiche Wohngegend · +20 kleiner Umweg (4.2 km)… ) · « 🕓 07:00 » · « 🚪 05:34 » · « 3 👥 » ; faits « 👤 ",
+   "source": "src/modules/fahrgemeinschaft/repository.js:588-591 (`liste()` : `sGet(FAHRG_VORSCHLAG_KEY,{}).vorschlaege`), :598-609 (`speichern` : `status:\"Vorschlag\"`, id DÉTERMINISTE `fgv:<datum>:<slugig(baustelle)>:<maId>`, `ts`, plus `stand` au niveau du magasin) ; le contenu de chaque Vorschlag vient de src/modules/fahrgemeinschaft/logic.js:978-1016 (l'objet poussé par `fgAnalyse`, avec `score` de scoreRechnen:678-705 et `kmReferenz/kmFahrgemeinschaft/kmErsparnis/liter/betrag` d'ersparnisRechnen:654-672) ; affichage src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx:224-296"
+  },
+  "state:fahrgemeinschaften": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 2749,
+   "ecran": "① Onglet « 📊 Statistik » (aucun filtre de date, donc visible tout de suite) : KPI « Bestätigt 2 / 5 vorgeschlagen » ; « Fahrzeuge vermieden 3 / 25 % Auslastung der Plätze » ; « Ersparnis geschätzt 24,07 € / 127,4 km · 11,3 L » ; « davon BESTÄTIGT real (durchgeführt) 18,11 € / 86,4 km · 8,5 L ». Sec",
+   "source": "src/modules/fahrgemeinschaft/repository.js:645-648 (`liste()` : `sGet(FAHRGN_KEY,{}).fahrgemeinschaften`), :676-686 (`bestaetigen` : `status:\"Bestätigt\"`, `fahrer`/`mitfahrer` SANS le champ `start`, `quelleVorschlagId`, `bestaetigtVon`, `durchgefuehrt`, `ts`), :700-703 (`ablehnen` : `status:\"Abgelehnt\"` + `ablehnGrund` + `abgelehntVon`, les personnes gardent leur `start`), :1063-1070 (`empfangen` : horodatage par maId) ; gardes de forme logic.js:1314-1323 (`fgFehler`) ; modèle du même objet écrit en dur dans src/lib/demoWeltRest.js:104-112 ; affichage FgVorschlaege.jsx:374-410 et FgStatistik.jsx:93-145"
+  },
+  "state:fileindex": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 41,
+   "ecran": "Rien a l ecran du Postfach : cet index ne fait pas apparaitre les pieces, il les fait SURVIVRE. Il se lit dans EINSTELLUNGEN > Speicher (controle d integrite fileindexZeilenPruefen, fileindex.js:79-89) et il decide de ce que sammleBackup emporte. Sans ces quatre lignes, les quatre binaires sont perd",
+   "source": "src/lib/fileindex.js:29-31 (FILEINDEX_KEY = state:fileindex, DATEI_PRAEFIX = file:) ; src/lib/fileindex.js:36-39 (fileindexIds accepte des chaines ET des objets {id,name}) ; src/lib/files.js:59-73 (dateiIndexieren, seul ecrivain, ajoute une chaine nue) ; src/lib/backup.js:545-548 (seule porte vers les binaires a la restauration)"
+  },
+  "state:fuelreq": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 4419,
+   "ecran": "Kraftstoff-Leitstand (profils master, chefin, kraftstoff). Onglet « Anfragen » : une carte orange « M01 Jonas Weber · eingereicht », en-tête « ⭐ Besonderheit: „SEMIS-213 · Tankfahrt zur Baustelle VT2609-B03 Karlsruhe“ », itinéraire en trois points (Betriebshof Kaiserslautern, détour Autohof A5 Bruch",
+   "source": "src/modules/kraftstoff/repository.js:97-114 (LEER + LISTEN + norm, la normalisation qui décide de tout) ; shapes des enregistrements relues une à une : anfrage src/modules/kraftstoff/repository.js:516-522 (einreichen) et :2403-2411 / :2446-2476 (seedeDemoKraftstoff) ; transaktion et beleg 'fehlt' src/modules/kraftstoff/repository.js:936-939 (annehmen) ; beleg 'eingereicht' src/modules/kraftstoff/repository.js:595-634 (belegEinreichen) ; bewegung src/modules/kraftstoff/repository.js:636-637 ; konten src/modules/kraftstoff/repository.js:929-932 et :2551 ; chat src/modules/kraftstoff/repository.js:1920-1921 (chatSenden). Lecture d'écran : src/modules/kraftstoff/repository.js:858-881 (leitstand) et :459-488 (uebersicht) ; regroupement src/modules/kraftstoff/logic.js:493-518 (transaktionsPhase, nachPhasen) ; saldi src/modules/kraftstoff/logic.js:590-608 (saldenListe) ; badge src/modules/kraftstoff/logic.js:535-543 (belegFehltSeitTagen). Valeurs du monde relues dans docs/AUTOPILOT/VT2609/WELT-VOLL-DUMP.json (clef state:fuelreq : maId m01..m15, maName « M03 Camille Perrin », schichtInfo.baustelle « VT2609-B02 Mannheim », anr « A-VT2609-900N », bearbeiter « VT2609 Kraftstoff · Hakan Öz »)."
+  },
+  "state:fuelwk": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 439,
+   "ecran": "Kraftstoff ▸ Verlauf : la ligne « 21.09-27.09.26 » montre 540 km · 48,6 l · 82,62 €, le rapport de semaine se copie, et le total du mois 2026-09 agrege les quatre jours 24 au 27.09 (regle neuve). La ligne « 07.09-13.09.26 » affiche 0 km et declenche la note « 1 Woche(n) noch nach der alten Regel gez",
+   "source": "C:/Users/wilfr/josan-app/src/lib/geld.js:456-462 (`rec` rendu par `calcFuelWeek` : km, l, eur, n, fails, proTag, proTagVollstaendig, undatiert, ts) et :398-400 (contrat `proTag = {\"YYYY-MM-DD\":{km,l,eur,n}}`) ; lectures d ecran dans C:/Users/wilfr/josan-app/src/legacy/App.jsx:9739, :9767-9777, :9789-9793"
+  },
+  "state:hinweise": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 182,
+   "ecran": "Plan ▸ semaine 21.09-27.09.26 (2e de l index, donc wi=1) : en ouvrant le Kasten VT2609-B01 Frankfurt (bi=2), le bandeau « ⚑ Besondere Anforderungen » porte « SEMIS-213 — Sehtest Pflicht · Zufahrt Tor 3 ». Idem sur VT2609-B02 Mannheim (bi=5) et VT2609-B04 Saarbrücken (bi=11). Les memes phrases appara",
+   "source": "C:/Users/wilfr/josan-app/src/legacy/App.jsx:5765 (`const hk=`${wi}_${bi}``) et :5840 (champ « Besondere Anforderungen », valeur = chaine nue) ; meme forme cote Mitarbeiter :14153 ; forme de clef confirmee par C:/Users/wilfr/josan-app/src/lib/baustelleCascade.js:194 (`/^(\\d+)_(\\d+)$/`)"
+  },
+  "state:ist": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 412,
+   "ecran": "Cockpit (master/chefin/einsatzleiter) : la section « IST-ZEITEN BESTÄTIGEN (1) » apparait et montre « M03 Camille Perrin · VT2609-B01 Frankfurt · Do — Plan 11:00 → Ist 06:00–19:12 (12:12) » avec les boutons bestätigen / ablehnen. Durchführung ▸ Präsenz-Kontrolle, semaine 21.09-27.09.26 : M06 Andrei ",
+   "source": "C:/Users/wilfr/josan-app/src/legacy/App.jsx:13953 (ecriture `{von,bis,st,ts,plan}`), :3674 (`st:\"ok\"`), :3684 (`st:\"abgelehnt\", motiv`), :3562 (`istOffen` = st===\"offen\") ; clef `${weekTag}_${bi}_${d}_${pi}` dans C:/Users/wilfr/josan-app/src/lib/woche.js:385 ; net = brut moins pause, C:/Users/wilfr/josan-app/src/lib/lohn.js:614-675 (06:00-18:00 → 660 min, 13:00-19:00 → 330 min)"
+  },
+  "state:kaskade_journal": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 2117,
+   "ecran": "Aucun écran ne rend ce magasin — il n'a aucun lecteur JSX dans src (seul appelant : src/components/OfflineLeiste.jsx:126, au démarrage et au retour du réseau). Ce qui se voit : la photo de sauvegarde le porte (Diagnose > « Backup herunterladen » : `state:kaskade_journal` avec ses trois entrées dans ",
+   "source": "src/lib/kaskade-journal.js:113-116 (l'entrée neuve), 130-134 (erledigt), 153-155 (fehler), 186 (offen:false + beendetAm) ; identifiant déterministe : kaskade-journal.js:61-65 (kaskadeId = art + slug des cibles, triées, jointes par +) ; branches nommées : src/lib/baustelleCascade.js:51 ; ordre de la liste : kaskade-journal.js:87-91 (les ouvertes d'abord)"
+  },
+  "state:koordination": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 4934,
+   "ecran": "Koord-Cockpit / Alle Aufgaben : trois tâches « SEMIS-213 », deux ouvertes (une kritisch avec sa checklist 1/2 et sa Frist au 25.09, une zugewiesen au Fuhrpark) et une « in Bearbeitung » qui affiche « Organisation: akzeptiert · 30.09 ». Ziele : le Tagesziel du jour est « offen » et le Wochenziel Kraf",
+   "source": "src/modules/koordination/repository.js:101 (KOORD_KEY) ; repository.js:105-106 (LEER = {todos, ziele, berichte} et norm) ; repository.js:183-214 (champs exacts d'un todo, y compris unteraufgaben, gesetztVon, organisationStatus) ; repository.js:619-631 (champs d'un Ziel) ; repository.js:705-711 (gemeldetAm / gemeldetVon / gemeldetNotiz) ; repository.js:790-798 (entschiedenAm / erreichtAm) ; repository.js:881-918 (champs d'un Bericht + anlagen + status \"neu\") ; repository.js:1037-1039 (gelesenAm / gelesenVon / gelesenRolle) ; src/modules/koordination/logic.js:34-47 (KOORD_ROLLEN), :68-70 (TODO_STATUS/QUELLE/PRIO), :381 (ZIEL_STATUS), :505 (BERICHT_PERIODEN), :716 (BERICHT_STATUS), :781-800 (berichtAnlagen)"
+  },
+  "state:kundenkataloge": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 251,
+   "ecran": "Onglet Projekte, étage 1, encadré « Preiskatalog je Kunde (€/h Verkauf) ». En tapant « DB InfraGO · RB Mitte » dans le champ Kunde, la ligne des treize colonnes 100 à 425 se remplit de 46,5 / 51 / 53 / 42 / 44 / 47 / 55 / 58 / 45 / 43 / 41 / 49 / 46 au lieu de treize tirets. « HEAG mobilo » montre c",
+   "source": "src/modules/projekte/repository.js:119 (kataloge = sGet(KATALOG_KEY, {})) et :126 (sSet(KATALOG_KEY, { ...alle, [kunde]: { [code]: +preis } })) ; clef en src/modules/projekte/logic.js:29 ; les codes lus par l écran en src/modules/projekte/components/ProjekteBereich.jsx:36 (CODES = FUNKTIONEN.map(fnCode)) et :578 à :582, catalogue officiel en src/lib/funktionen.js:31 à :43 et :121"
+  },
+  "state:ln": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 487,
+   "ecran": "Les DEUX fichiers rattaches au chantier VT2609-B05 Darmstadt, aux dates du monde 24.09.2026 (bi 0, jour 3 de la semaine) et 25.09.2026 (bi 11, jour 4). Postfach > volet Leistungsnachweis de chaque Kasten (le nom SEMIS-213_... et le bouton d ouverture), liste des pieces du dossier, et VERWALTUNG > Da",
+   "source": "src/modules/ln/managementRepository.js:648-664 (lnHochladen : st, quelle, fileId, fname, wer, von, bis, tage, ts) ; src/modules/dateien/components/BaustellenPostfach.jsx:268-270 (clef = `${weekTag}|${bi}|${tage[0]}`) ; src/modules/dateien/logic.js:196 et 211 (lecture lnState[`${week.tag}|${bi}|${d}`], lnDatei = rec.fileId) ; src/modules/datencenter/logic.js:262-274 (dok id = ln: + clef)"
+  },
+  "state:lnanfragen": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 1307,
+   "ecran": "LN-Management, semaine 21.09-27.09.26 : sur la box bi=3 (VT2609-B01 Frankfurt) et la box bi=12 (VT2609-B04 Saarbrücken) le bouton « LN anfordern » devient « Erneut erinnern » (offeneAnfrage trouve la réclamation ouverte) ; la box bi=15 garde « LN anfordern » puisque sa réclamation est erledigt. Côté",
+   "source": "C:/Users/wilfr/josan-app/src/modules/ln/anfrageRepository.js:61 (l'objet `eintrag` de anfordern, champs id/key/tag/bi/titel/anr/von/bis/empfaenger/ganzesTeam/status/mahnungen/wer/createdAt) et :106 (erledigen ajoute erledigtAm/erledigtGrund) ; la clef de box `${tag}|${bi}|box` vient de src/modules/ln/management.js:369 (boxKey) réutilisée en box.key, management.js:461 ; la forme des empfaenger vient de verantwortlicheDerBox, management.js:988 ; von/bis sont des ISO isoDay, cf. hooks.js:585"
+  },
+  "state:lnklaerung": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 1537,
+   "ecran": "Trois fils rattachés à des Schichten de la semaine 21.09-27.09.26. Chez l'Einsatzleitung (vue Durchführung) : la Klärung de Frankfurt (jeudi 24.09) apparaît OFFEN avec la question SEMIS-213 et un champ de réponse. Chez le LN-Management (vue LN) : la Klärung de Kaiserslautern (vendredi 25.09) est BEA",
+   "source": "C:/Users/wilfr/josan-app/src/modules/ln/klaerung.js:55 (l'objet `k` de fragen : id/ref{weekTag,bi,tag}/baustelle/frage/dateien/von/status/antwort/antwortVon/antwortTs/entscheidung/entschiedenVon/abschlussTs/createdAt), :101 (antworten pose antwort/antwortVon/antwortTs + status beantwortet) et :117 (abschliessen pose entscheidung/entschiedenVon/abschlussTs + status abgeschlossen) ; la clef de rattachement refKey = `${weekTag}|${bi}|${tag}`, klaerung.js:35 ; le tableau par défaut est [] (klaerung.js:46)"
+  },
+  "state:lohn": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 385,
+   "ecran": "Lohnabrechnungen : l en-tete passe a « ABGELEGTE ABRECHNUNGEN (2) » et deux blocs nommes M03 Camille Perrin et M06 Andrei Popescu montrent chacun une ligne « September 2026 · SEMIS-213 Lohnabrechnung 09-2026.pdf » avec Herunterladen et ×. Cote Mitarbeiter, l onglet Profil de M03 et M06 annonce une f",
+   "source": "C:/Users/wilfr/josan-app/src/legacy/App.jsx:8731 (ecriture `{id,maId,name,monat,fileId,fname,ts}`), :8752 (regroupement par `name`), :8791-8798 (rendu : `monthLabel(l.monat)` puis `l.fname`)"
+  },
+  "state:lohnabschluss": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 79,
+   "ecran": "Lohn-Monat, mois September 2026 : dans la table des Mitarbeiter, la case « abgerechnet » de M03 Camille Perrin et de M06 Andrei Popescu est COCHEE (✓), les autres vides. L export CSV du mois porte « ja » sur ces deux lignes et « nein » ailleurs.",
+   "source": "C:/Users/wilfr/josan-app/src/legacy/App.jsx:10786 (`const abM=lohnAb[mk]||{}`), :10824 (ecriture `{...lohnAb,[mk]:{...abM,[id]: iso|null}}` avec `id = maByName(sd,name)?.id`), :11054 (case a cocher « ✓ »), :10847 (colonne CSV « ja »/« nein ») ; `mk` = monthKey « YYYY-MM », C:/Users/wilfr/josan-app/src/lib/dates.js:189"
+  },
+  "state:lohnexporte": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 1531,
+   "ecran": "Datencenter, catégorie « 💶 Lohnabrechnungen » (profils lohn, master, chefin, teamleiter — elle est vertraulich pour les autres) : trois lignes. « SEMIS-213 DATEV 2026-09 Baustelle.csv » en « 📦 Archiviert » (remplacée), « … (Korrektur).csv » en « ✓ Bearbeitet », « SEMIS-213 CSV 2026-09 Büro.csv » e",
+   "source": "src/modules/dateien/lohnexport.js:208-218 (lohnExportEintrag : monat, typ, art, modul, kanal, datei, mitarbeiter, personen, ohneFreigabe, umfang, herkunft, pruefsumme, summeQuelle, schluessel) + :356-358 (hinterlegen ajoute id, schluessel, status, akteur, rolle, ts, ersetzt, ersetztAm, ersetztDurch) ; enveloppe { items: [] } lue l.239 (lohnExportListe) et l.350 ; clef composée l.185-190 (exportSchluessel) ; canal l.47-53 de src/modules/abschluss/logic.js ; empreinte l.96-101"
+  },
+  "state:lohnfreigabe": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 889,
+   "ecran": "Lohn > Lohn-Monat, mois septembre 2026 : les lignes M02 Emre Kaya et M05 Lukas Brandt portent la marque « frei » (prop frei={istFreigegeben(...)}, LohnBereich.jsx:969) et leur bouton devient « Freigabe zurücknehmen » — cliquable, motif obligatoire. M03 Camille Perrin est de nouveau libre : son bouto",
+   "source": "src/modules/lohn/repository.js:145 (la clef), :147-148 (les deux statuts littéraux « freigegeben » et « zurückgenommen »), :152-153 (freigabeSchluessel = `${monat}|${mitarbeiterId}`), :156-159 (istFreigegeben : status === FREIGEGEBEN), :521-532 (le rec de freigeben), :556-560 (le rec de freigabeZuruecknehmen), :396-399 (freigaben() exige un OBJET, pas un tableau) ; l identifiant est ma.id (src/modules/lohn/logic.js:1320-1323 lohnFreigabeId, appelé sous le nom lohnMaId dans src/modules/lohn/components/LohnBereich.jsx:131 et :568)"
+  },
+  "state:lohnklaerung": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 1843,
+   "ecran": "Lohn > onglet Klärung : deux cartes par défaut. K-2026-10-001 · M05 Lukas Brandt, jeton rouge « Klärung erforderlich », Verantwortlich = Lohnbüro, motif et Frist 09.10.2026 lisibles, boutons « Frage senden », « geklärt » et « verwerfen » cliquables. K-2026-10-002 · M13 Piotr Zieliński, jeton bleu « ",
+   "source": "src/modules/lohn/klaerung.js:35 (la clef), :39-45 (les cinq statuts, mot à mot), :481-491 (l objet complet écrit par anlegen : id, name, monat, schicht, grund, nummer, frist, status, frage/frageTs, antwort/antwortVon/antwortTs, entscheidung/geklaertVon/geklaertTs, freigegebenVon/freigabeTs, von, createdAt), :120-121 et :139 (la forme du numéro K-AAAA-MM-NNN), :62 (offeneFaelle = status ≠ « für Lohn freigegeben » et pas verworfen), :91 (offeneFaelleImMonat, l autorité qui retient la paie du mois) ; lecture d écran src/modules/lohn/components/KlaerungTab.jsx:267-330"
+  },
+  "state:monatsabschluss": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 2485,
+   "ecran": "Monatsabschluss : en choisissant 08/2026 la carte est verrouillée « geschlossen », signée « VT2609 Lohn · Sabine Krug » le 03.09.2026, avec la photo — 12 Mitarbeiter, 864,00 h, 14 800,50 € brut, 14 500,50 € versé, 7 249,25 € de bénéfice — et l'avertissement « ⚠ Beim Schließen waren noch 3 Punkte off",
+   "source": "src/modules/abschluss/repository.js:78 (ABSCHLUSS_KEY) ; repository.js:186-190 (le magasin est une MAP mois → enregistrement) ; repository.js:205-233 (champs de schliessen : monat, status, schnappschuss, erzwungen, notiz, geschlossenVon/Am, verlauf[{id,aktion,akteur,ts,erzwungen}] + herkunftFelder) ; repository.js:336-358 (champs d'oeffnen : status \"offen\", geschlossenVon/Am remis à null, wiedergeoeffnetVon/Am/Grund, sicherungVorOeffnenVom, ligne \"geoeffnet\") ; src/modules/abschluss/logic.js:246-341 (forme exacte du schnappschuss : lohn{mitarbeiter, einsaetze, netMin, grund, zuschlaege, brutto, abzuege, auszahlung, jeMitarbeiter[]}, rentabilitaet{erloes,kosten,gewinn,baustellen}, offenBeimSchliessen) ; src/modules/abschluss/components/MonatsAbschluss.jsx:357-385 (ce que l'écran lit de la photo)"
+  },
+  "state:msgs": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 714,
+   "ecran": "Cockpit : le KPI « Neue Mitteilungen » passe a 2 et la section WARNUNGEN porte « ⚠ Problem gemeldet — M03 Camille Perrin: SEMIS-213 — Zufahrt Tor 3 gesperrt… ». Le menu Mitteilungen porte le badge 2. Dans Mitteilungen, le fil de M03 montre deux bulles (la sienne, puis la reponse « Einsatzleitung » c",
+   "source": "C:/Users/wilfr/josan-app/src/legacy/App.jsx:8574 (ecriture Dispo : `{id,maId,name,from,von,topic,text,ts,rd,rm}`), :8359 (meme forme), :8545-8554 (comptage non-lus, fil par `maId`), :3547 et :3510 (Cockpit) ; sujets valides dans C:/Users/wilfr/josan-app/src/lib/roles.js:629 et `msgTopic` ligne 676"
+  },
+  "state:nachtraege": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 2011,
+   "ecran": "Onglet Projekte, projet Frankfurt ouvert, section « NACHTRÄGE (2) » avec la phrase de synthèse « 634,40 € genehmigt, 480,00 € noch offen ». Ligne 1 : jeton gris « N-001 », jeton vert « genehmigt », objet « Funktion 150: 24.2 h geleistet, 12 h vereinbart », montant 634,40 € et dessous « 12.2 h », la ",
+   "source": "src/modules/projekte/repository.js:144 à :149 (l objet neu de nachtragErfassen : id, projektId, nr, ref, typ, typLabel, betreff, menge, einheit, betrag, begruendung, dateien, status, erfasstVon, ts, verlauf) et repository.js:178 à :180 (chaque pas ajoute le champ statut + Ts et une entrée de verlauf {von, nach, akteur, notiz, ts}) ; tableau nu confirmé en repository.js:92 et :133 ; chemin des statuts en src/modules/projekte/nachtrag.js:139 à :147 ; libellés de typ en logic.js:35 à :43 ; numérotation N-001 en logic.js:392 ; rendu à l écran en ProjekteBereich.jsx:975 à :1030."
+  },
+  "state:notation": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 3371,
+   "ecran": "Notation / Stellungnahmen : deux affaires « SEMIS-213 ». La première est ouverte sur VT2609-B01 Frankfurt, nomme M05 et M03, montre « Verschulden festgestellt » pour M05 avec son motif et son malus de −5, la réponse écrite de M03, et laisse UNE Schuldfrage à trancher — la Disposition affiche donc « ",
+   "source": "src/modules/notation/repository.js:36 (NOTATION_KEY) ; repository.js:56 (LEER = {bewertungEreignisse, stellungnahmen, regeln, notenVorschlaege}) et :154 (norm) ; repository.js:218-226 (champs d'un bewertungEreignis) ; repository.js:475-499 (champs d'une Stellungnahme : baustelle, schichtRef, betreff, text, status, verursacher, erstelltVon, schuldfrage, antworten) ; repository.js:616-621 (forme d'une antwort : text, sprache, beantwortetAm, erfasstAm, erfasstVon) ; repository.js:381-390 (forme d'un notenVorschlag) ; src/modules/notation/logic.js:27-29 (BEWERTUNG_QUELLE), :91-94 et :104-119 (barème standard : stellungnahme −5, bonus +1, starkDelta −5 au-delà de 15 min), :265-274 (puenktlichkeitDelta), :279 (STELLUNGNAHME_STATUS), :365 (SCHULD_STATUS), :409-424 (schuldStand)"
+  },
+  "state:notifstatus": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 89,
+   "ecran": "Rien de nouveau ne s'affiche : cette semence prouve que le statut est PAR DESTINATAIRE. Sous le profil master, « Tankbeleg fehlt » apparaît sans la pastille « Ungelesen » (NotificationCenter.jsx:204) et bascule dans la section « Infos » (istOffen, logic.js:216-222), pendant que sous le profil krafts",
+   "source": "C:/Users/wilfr/josan-app/src/modules/notifications/repository.js:302 (export const KV_STATUS_KEY = \"state:notifstatus\") ; la forme est écrite noir sur blanc en commentaire à repository.js:321 puis fabriquée par nsVon/istNsKey/statusFuer à repository.js:322-328 ; les écritures qui la posent : repository.js:576-588 (_setStatusErstmals, g et b), :646 (ag, motif de refus), :695-703 (erinnern remet g à null) ; la lecture qui la recolle sur la liste est C:/Users/wilfr/josan-app/src/modules/notifications/logic.js:484-497 (wendeStatusAn)."
+  },
+  "state:notifv2": {
+   "etat": "deja_la",
+   "touchee": false
+  },
+  "state:planungsfaelle": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 1246,
+   "ecran": "Board de l'Einsatzplanung, semaine 21.09-27.09.26, section « PLANUNGS-FÄLLE (2) ». Deux cartes ouvertes : « M01 Jonas Weber · 11.09. 08:05 » puis son texte SEMIS-213 sur l'absence du 26.09 à Darmstadt, et « M03 Camille Perrin · 11.09. 09:20 » sur l'absence du 25.09 à Frankfurt. Chacune porte le bout",
+   "source": "src/modules/bestaetigung/repository.js:58 (FAELLE_KEY, « miroir KV de planungs_faelle ») ; forme exacte d'un fall : repository.js:631-635 (id, tag, name, schichtKey, day, beschreibung, status:\"offen\", quelle:\"abwesenheit\", created_at) ; clôture : repository.js:583-589 (status:\"entschieden\", entschieden_von, entschieden_am) ; texte du champ beschreibung : src/modules/bestaetigung/absenz.js:40-43 abwesenheitFallText ; lecture : repository.js:423 (filtre f.tag === tag), src/modules/bestaetigung/hooks.js:131 (offeneFaelle = status \"offen\") ; rendu : src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:489-498"
+  },
+  "state:projekte": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 1153,
+   "ecran": "Onglet Projekte, étage 1 : deux cartes au lieu du message « Noch kein Projekt ». Carte 1, liseré rouge, titre « SEMIS-213 Frankfurt Hbf Sperrung Nord », jeton bleu « DB InfraGO · RB Mitte », jeton gris « 📋 P-SEMIS-213-01 », jeton rouge de dépassement, jeton orange « ⚖ 1 Nachtrag offen », jeton vert",
+   "source": "src/modules/projekte/repository.js:40 à :49 (l objet neu de anlegen : id, titel, kunde, pnr, shareId, sap, anrs, zeitraum {von,bis}, budget {gesamt}, preise, sollStunden, sollMaterial, sollPersonal, anforderungen, angelegt, von_wem) ; tableau nu en repository.js:33 (sGet(PROJEKTE_KEY, [])) ; clef en logic.js:27. Le champ baustellen vient de logic.js:66 (gehoertZuProjekt) et de l écriture d écran ProjekteBereich.jsx:733 ; istKorrektur (logic.js:198) est volontairement absent, champ vide égale automatique."
+  },
+  "state:psaq": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 258,
+   "ecran": "Vue Mitarbeiter de M03 (semaine 21.09-27.09.26, Do 24.09), volet « 🦺 PSA & Kleidung » deplie : la case « PSA vollständig — hiermit bestätigt » est COCHEE et le ✓ suit le libelle. Idem pour M06 le 24.09 et pour M13 le Fr 25.09.",
+   "source": "C:/Users/wilfr/josan-app/src/legacy/App.jsx:14332-14334 (lecture `!!psaq[e.id]` puis ecriture `{ts,name}`) ; clef `${weekTag}_${bi}_${d}_${pi}` confirmee par C:/Users/wilfr/josan-app/src/lib/baustelleCascade.js:204-206"
+  },
+  "state:qualis": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 335,
+   "ecran": "Stammdaten → Nachweise (ZertPflege, App.jsx:11916) : on choisit M01 Jonas Weber et une ligne apparaît — « SEMIS-213 Sehtest G25 » en gras, « 2026-06-30 » en chiffres fixes, une pastille ROUGE « abgelaufen », et « Disposition » en colonne d'auteur, avec la croix de suppression cliquable. M02 Emre Kay",
+   "source": "src/modules/verwaltung/repository.js:58 (QUALIS_KEY) et :66-79 (nachweiseArchivieren, qui lit id, maId, name, ablauf, fname, deletedAt) ; les DEUX écrivains d'écran : src/legacy/App.jsx:11924 (ZertPflege → {id, maId, name, ablauf, fileId, fname, von:\"Disposition\"}) et src/legacy/App.jsx:14771 (MaProfil → {id, maId, name, ablauf, fileId, fname}, SANS `von`) ; le semis de référence déjà présent au dépôt, même forme : src/modules/einsatzsteuerung/saat.js:426 (saatQualis → id, maId, name, ablauf, von) ; lecteurs : src/modules/einsatzsteuerung/logic.js:723 (expiredCerts, accroche par maId puis par slug du nom) et :1188 (les Scheine du Dossier), src/modules/datencenter/logic.js:470 (Dokumente & Scheine)"
+  },
+  "state:rechnungzuordnung": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 661,
+   "ecran": "LN-Management, onglet Rechnungs-Abgleich, semaine 21.09-27.09.26. Le KPI « Abgelehnt » passe de 0 à 2 et sa couleur vire au gris ardoise. Une section « ABGELEHNTE VORSCHLÄGE (2) » apparaît avec VT2609-B04 Saarbrücken et VT2609-B07 Kaiserslautern, chacun portant la pastille « abgelehnt » et la ligne ",
+   "source": "C:/Users/wilfr/josan-app/src/modules/ln/rechnungRepository.js:87 (rec de bestaetigen : nr/betrag/bestaetigt/manuell/von/ts, plus zeitraum/zr_von/zr_bis en option) et :144 (rec de ablehnen : bestaetigt false, abgelehnt/abgelehnt_von/abgelehnt_am) ; la clef `${week.tag}|${bi}` vient de baustellenDerWoche, src/modules/ln/rechnung.js:88 ; la lecture du sidecar se fait dans rechnungAbgleich, rechnung.js:159 et :189 ; l'affichage du refus dans components/RechnungAbgleich.jsx:391, l'audit « bestätigt · <von> » dans le même fichier ligne 440"
+  },
+  "state:sakrakanal": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 1071,
+   "ecran": "Onglet Sakra-Kanal du LN-Management, et le même fil chez chaque Sakra. En tête, un bandeau d'annonces épinglées avec le message 📌 SEMIS-213 signé « LN-Management ». Dans le fil, dans l'ordre chronologique : l'annonce, puis le rapport de M13 Piotr Zieliński marqué du chip 🚧 VT2609-B04 Saarbrücken (",
+   "source": "C:/Users/wilfr/josan-app/src/modules/ln/kanal.js:115 (le retour de baueNachricht : id/text/vonName/vonRolle/vonId/ts/gepinnt/an/anListe/dateien/schichtRef/baustelleRef/typ/gelesenVon) ; l'enveloppe { messages: [...] } vient de kanalRepository.js:27 (list) et :42 (senden) ; les rôles admis dans KANAL_ROLLEN, kanal.js:25 ; le tri et les épinglés dans kanalNachrichten/gepinnteNachrichten, kanal.js:67 et :77 ; le rendu dans components/SakraKanal.jsx:104 et :133"
+  },
+  "state:showroom": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 702,
+   "ecran": "Showroom ▸ onglet « Feed » (visible par tous les profils Dispo) : deux billets, le premier EPINGLE en tete avec « · 📌 », signe Master, portant une reponse de la Lohnbuchhaltung en retrait ; le second signe Kraftstoff. Les boutons Antworten / Lösen / Löschen sont actifs pour master et chefin. Le bou",
+   "source": "C:/Users/wilfr/josan-app/src/legacy/App.jsx:12379 (ecriture d un post : `{id,from,fromName,drole,text,ts,pinned,replies}`), :12388 (ecriture d une reponse : `{id,from,fromName,text,ts}`), :12397-12421 (rendu du fil, epingle, reponses)"
+  },
+  "state:sonstige_antraege": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 2093,
+   "ecran": "Écran Anträge de la Disposition : trois demandes « SEMIS-213 ». Un Vorschuss de 250,00 € de M13 Piotr Zieliński en attente de décision (boutons genehmigen / ablehnen actifs), un Vorschuss de 180,00 € de M05 déjà accordé qui annonce sa coupe au 15.10.2026 et retombe chez la Lohnbuchhaltung, et un Sch",
+   "source": "src/modules/antraege/repository.js:94 (SONSTIGE_KEY) ; repository.js:144-145 (LEER = {antraege, checkins} et norm) ; repository.js:333-348 (champs exacts d'un Antrag, dont la règle « un Tausch qui nomme un collègue naît kollege ») ; repository.js:508-521 (ce qu'ajoute une décision : bearbeitungNotiz, bearbeitetVon, entschiedenAm, abzugFaellig) ; repository.js:1336-1342 (champs d'un check-in) ; src/modules/antraege/logic.js:20 (ANTRAG_TYP), :49-50 (ANTRAG_STATUS), :385-390 (puenktlichkeit : ≤5 min pünktlich, ≤15 knapp, au-delà spaet) ; src/data/schichtTor.js:98-114 (schichtOrt : weekTag/block/tag) ; src/modules/antraege/components/MaSonstigeAntraege.jsx:35 (forme du zuweisungRef « <weekTag>:<block>:<tag>:<maId> ») et :144-152 (forme du schichtRef et de son label)"
+  },
+  "state:statistik_entscheidungen": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 2647,
+   "ecran": "Statistiker, onglet « Rentabilität je Baustelle » (view rentab), composant WirtschaftCockpit.jsx. 1) Tableau BAUSTELLEN-PILOTAGE : la ligne VT2609-B01 Frankfurt porte « Potenzial 480,00 € » et une pastille bleue « 1 offen » ; VT2609-B02 Mannheim porte « Potenzial 600,00 € » et « 1 offen » ; VT2609-B",
+   "source": "src/modules/statistik/entscheidungen.js:53 (enveloppe {entscheidungen:[]}) et :61-71 + :186-193 (champs de l enregistrement)"
+  },
+  "state:statistik_wirtschaftregeln": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 136,
+   "ecran": "Même écran (Statistiker ▸ Rentabilität je Baustelle), section WIRTSCHAFTS-REGELN en bas : la ligne de faits doit lire « 🟢 Grün ab Marge: 14 % · 🟠 Orange ab Marge: 6 % · 📊 Qualitäts-Schwelle: 75 % · 🗂 Verwaltungskosten: 2.13 % vom Erlös », plus les deux boutons « ✏ Regeln ändern » et « ↺ Auf Stan",
+   "source": "src/modules/statistik/entscheidungen.js:217 et :219-234 (gardes de setzen) ; objet par défaut WIRTSCHAFT_REGELN_STANDARD dans src/modules/statistik/wirtschaft.js:130-138"
+  },
+  "state:steuerfaelle": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 650,
+   "ecran": "Einsatztabelle, bandeau « Unterkunft-Fälle » (App.jsx:7215) : la puce du chantier VT2609-B06 Nürnberg du 24.09.2026 passe en AMBRE (beantwortetAberOffen : quelqu un a répondu ET le cas reste ouvert, c est exactement l état qu on veut voir) et porte le pictogramme 💬 suivi de 2 ; son infobulle liste ",
+   "source": "src/modules/einsatzsteuerung/repository.js:123 (lesen rend s.faeden) et :133 (sSet FAELLE_KEY, { faeden: { [schluessel]: { antwort } } } — on ne persiste QUE le fil, jamais le cas) ; forme d une réponse dans logic.js:2308 fallBeantworten -> eintrag { bereich, wer, text, am, vomZielbereich } ; clef construite comme logic.js:1895 fallSchluessel = « fall:<art>:<baustelle>:<datum> » avec logic.js:1835 FALL_ART.UNTERKUNFT et la normalisation logic.js:1860 schluesselTeil ; recollage au cas dans src/legacy/App.jsx:7200"
+  },
+  "state:tankbelegzuordnung": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 792,
+   "ecran": "LN-Management, onglet Tankbelege : deux Belege marqués SEMIS-213 rangés sur le même Baustellenkasten VT2609-B01 Frankfurt, chacun affichant sa note explicative et le bouton « aufheben ». Dans le regroupement par Kasten (tankbelegeProKasten), Frankfurt apparaît avec deux justificatifs. Le troisième, ",
+   "source": "C:/Users/wilfr/josan-app/src/modules/ln/managementRepository.js:845 (rec de tankbelegZuordnen : baustelleKey/baustelle/note/von/ts) et :857 (variante multi-cibles avec ziele/modus/anr/zr_von/zr_bis) ; la proposition automatique avec automatisch/status dans src/modules/kraftstoff/repository.js:182 ; la clef de Kasten `${week.tag}|${bi}` dans src/modules/kraftstoff/logic.js:1024 (baustellenkaesten) et management.js:657 (kaestenDerWoche) ; la normalisation à la lecture dans tankbelegZiele, management.js:724, consommée par tankbelegDateien, management.js:814"
+  },
+  "state:unterkunft_regeln": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 68,
+   "ecran": "Unterkunft, onglet « Verträge », section « ⚙ REGELN » (UnterkunftVertraege.jsx:331-345) : « 📏 Bedarf ab Entfernung: fern (andere Region) », « 📉 Warnung unterbelegt unter: 55 % » (au lieu de 50 %), « ⏰ Vertragswarnung Tage vorher: 213 » (au lieu de 60), plus le bouton « ✏ Regeln ändern » pour les p",
+   "source": "src/modules/unterkunft/logic.js:926-928 (REGELN_STANDARD + regelnMitStandard) ; gardes de saisie src/modules/unterkunft/repository.js:1404-1414 ; lecture repository.js:1402"
+  },
+  "state:unterkunft_vertraege": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 1142,
+   "ecran": "Unterkunft, onglet « Verträge » (UnterkunftVertraege.jsx:179-291) : en-tête « VERTRÄGE (3) » et trois cartes. ① « 📄 VT2609-U01 Mannheim · Pension Käfertal GmbH », pastille verte « Aktiv », pastille bleue « 920,00 €/Monat », faits « 📆 2026-09-01 → offen », « 💡 Nebenkosten: 120,00 € », « 🔒 Kaution",
+   "source": "src/modules/unterkunft/repository.js:1124-1127 (enveloppe {vertraege:[…]} rendue par liste) et repository.js:1134-1142 (les quatorze champs écrits par anlegen) ; le champ beendetVorherBis de la pièce close vient de repository.js:1230 ; gardes vertragFehler src/modules/unterkunft/logic.js:1469-1474"
+  },
+  "state:unterkunft_zahlungen": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 1004,
+   "ecran": "① Onglet « Verträge », sous la carte U01, l'échéancier (UnterkunftVertraege.jsx:214-271, table filtrée sur z.vertragId === v.id) montre deux lignes : « 2026-09 | 920,00 € | 920,00 € | — | pastille verte Bezahlt » (pas de bouton 💶, la ligne est soldée) et « 2026-10 | 920,00 € | 300,00 € | 620,00 € |",
+   "source": "src/modules/unterkunft/repository.js:1256-1259 (enveloppe {zahlungen:[…]}) et repository.js:1268-1271 (les onze champs écrits par planen) ; id déterministe uz:<vertragId>:<monat> repository.js:1252-1253 et :1264 ; statut dérivé src/modules/unterkunft/logic.js:1353-1364 ; gardes zahlungFehler logic.js:1476-1479"
+  },
+  "state:verf": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 125,
+   "ecran": "Abwesenheiten : la famille « ⛔ Nicht verfügbar » porte deux lignes — M03 Camille Perrin du 30.09.2026 au 01.10.2026 (2 Tage, periode contigue fusionnee) et M06 Andrei Popescu le 25.09.2026 (1 Tag). Dans Plan, en planifiant le 30.09 ou le 01.10, M03 apparait sous « 🔒 Nicht verfügbar » au lieu des ca",
+   "source": "C:/Users/wilfr/josan-app/src/legacy/App.jsx:14756-14760 (ecriture : cycle `plus` → `nein` → absent, sous `verf[maId][iso]`), lectures :3558, :4320-4321, :4509, :6071 ; regroupement en periodes dans C:/Users/wilfr/josan-app/src/modules/abwesenheit/logic.js:37-55 et :73-76 (seul `nein` fait une periode)"
+  },
+  "state:wa": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 191,
+   "ecran": "WhatsApp (vue `wa`), semaine 21.09-27.09.26 : le compteur d en-tete passe de « 0 gesendet » a « 3 gesendet » et les lignes M03 Camille Perrin, M06 Andrei Popescu, M13 Piotr Zieliński portent le jeton « gesendet ». Au Cockpit, le jeton « Plan gesendet » du WOCHEN-ABSCHLUSS reste AMBRE — 3 sur 15 seul",
+   "source": "C:/Users/wilfr/josan-app/src/legacy/App.jsx:8005 (ecriture : `setWaState({...waState,[curKey]: new Date().toISOString()})`), lectures :7976 et :7990 (`!!waState[wKey(week.tag,n)]`), :3625 (Cockpit) ; fabricant de clef `wKey = `${tag}_${namensSchluessel(name)}`` dans C:/Users/wilfr/josan-app/src/modules/bestaetigung/logic.js:56, minuscules imposees par C:/Users/wilfr/josan-app/src/lib/format.js:81"
+  },
+  "state:warueck": {
+   "etat": "posee",
+   "touchee": true,
+   "octets": 1214,
+   "ecran": "Board de l'Einsatzplanung, semaine 21.09-27.09.26, section « WHATSAPP-RÜCKMELDUNGEN — VALIDIERUNG EINSATZLEITUNG (2) ». Deux cartes à décider : « M03 Camille Perrin · Ganze Woche » avec la pastille verte « ✓ bestätigt », le motif entre guillemets et la ligne de méta « 📩 Telefon · empfangen vor 19 h",
+   "source": "src/modules/bestaetigung/repository.js:57 (RUECK_KEY, « retours WhatsApp erfasst (sidecar v2) ») ; forme exacte d'un enregistrement : src/modules/bestaetigung/rueck.js:112-129 neueRueckmeldung (id, tag, name, umfang \"woche\"|\"schicht\", schichtKey null si woche, antwort \"bestaetigt\"|\"abgelehnt\", grund, quelle parmi BESTAETIGUNG_QUELLEN, empfangen_am, erfasst_von, erfasst_am, st \"offen\") ; décision : repository.js:544-547 (st \"validiert\", entschieden_von, entschieden_am, angewendet, uebersprungen) et repository.js:565-568 (st \"verworfen\", entscheid_grund) ; quelles autorisées : src/modules/bestaetigung/versionierung.js:183-185 ; lecture : repository.js:422 (filtre r.tag === tag), hooks.js:130 ; rendu : UnbestaetigtBoard.jsx:456-483"
+  }
+ },
+ "efface": {
+  "quand": "2026-09-12T08:53:27.423Z",
+  "retirees": 8,
+  "n_apres": 86,
+  "hash_apres": "ade2f14f4572f99b2d6d59fd7e56917a",
+  "rendu": true
+ },
+ "fin_du_semis": {
+  "quand": "12.09.2026",
+  "comment": "PAS par le manifeste. L'autre fenetre a lance le rejeu des quatorze jours, dont le semis J0 remplace le sol entier.",
+  "consequence": "La promesse du n°213, « le sol se recompte et doit rendre exactement l'etat d'avant », NE PEUT PLUS etre tenue par moi : le sol n'est pas rendu, il est REMPLACE. L'empreinte d'avant, ade2f14f4572f99b2d6d59fd7e56917a, ne reviendra pas.",
+  "pourquoi_ce_n_est_pas_une_faute": "Wilfrid a autorise ce rejeu (n°210), et un semis J0 qui repart d'un dump connu est un sol MEILLEUR qu'un sol rendu a la main : il est reproductible. Mais il faut le DIRE, sinon quelqu'un lira le manifeste dans six mois et croira que l'effacement s'est fait par lui.",
+  "ce_qui_reste_vrai": "La liste des 90 clefs reste exacte et utile : elle dit ce qui a ete pose, donc ce qu'il ne faut pas prendre pour un residu tant que le rejeu n'a pas tourne."
+ }
+}

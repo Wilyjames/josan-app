@@ -1,0 +1,37 @@
+{
+ "_": "LAUF 4 · K7 · TABLE DE PROPOSITIONS A SIGNER, LOT regression. Meme forme et meme instrument que ANKER-LECTEUR-K7.json. ETAT : EN COURS -- quatrieme/cinquieme table du lecteur, ouverte le 15.10.2026 sur demande de la coordination (deckung et regression n'avaient jamais ete parcourues jusqu'ici). Ce qui est ecrit ici est decide et prouve par lecture directe du code ; ce qui manque est compte en clair ci-dessous, et `encours: true` le dit a l'instrument, qui ne rougit donc pas sur un nom pas encore decide.",
+ "encours": true,
+ "lots": [
+  "regression"
+ ],
+ "generateur": "scripts/v10/lauf4/leser-anker.mjs --lots regression",
+ "verdict": "node scripts/v10/lauf4/leser-anker.mjs --lots regression --pruefen (code de sortie nu)",
+ "transport": "scripts/v10/lauf4/leser-anker-uebertragen.mjs --lots regression --schreiben",
+ "propositions": {
+  "resolu": "l'app porte vraiment cette ancre ; le générateur rejoue sa preuve (relevé, notation « classe . » / « attribut [ ] », ou preuve signée pour une table gelée).",
+  "ancre-a-poser": "l'écran existe, rend la valeur lue, et aucune ancre ne la couvre. `poser` nomme le fichier et le composant. C'est la liste qu'une fenêtre d'ancres d'app prend.",
+  "ohne-schirm": "le Drehbuch declare lui-meme que le geste n'a pas d'ecran : il se joue AU BANC SEUL et ne doit porter aucun `lesen[].anker`. Ni a poser, ni resolu — compte a part. Decision de la coordination du 14.10.2026 ; le retrait des citations est une ecriture du generateur du Drehbuch, confiee a K4. La proposition se PROUVE : pour chaque ecran du lecteur, ou il ne resout aucune racine, ou son libelle dit lui-meme qu'il n'y en a pas."
+ },
+ "tete": "ddb4f1d77",
+ "tetePortee": "v2-socle, train 80, redate le 15.10.2026. Verdict mesure a cette tete.",
+ "decisions": {
+  "statistiker-periode": {
+   "proposition": "ancre-a-poser",
+   "motif": "ECRAN propre (rentab), mais PeriodSwitch (src/modules/statistik/components/StatistikBereich.jsx:203, le commutateur Tag/Woche/Monat/Jahr + navigation) est un composant PARTAGE : rendu depuis TROIS endroits (StatistikBereich.jsx:1108 et :1738, LohnBereich.jsx:1541), donc meme famille que RueckwegKnopf/RevisionKnopf du § des composants partages. ATTENTION A LA COLLISION DE NOM : son prop `anker` existant designe la DATE PIVOT (le jour de reference de la periode), rien a voir avec data-anker -- ne pas le reutiliser pour l'identite. Pas de data-anker aujourd'hui sur son conteneur.",
+   "poser": {
+    "datei": "src/modules/statistik/components/StatistikBereich.jsx",
+    "komponente": "PeriodSwitch",
+    "von": 203,
+    "quoi": "l'ELEMENT RACINE de PeriodSwitch (le <div className=\"st-period\">), avec un data-anker STABLE -- ex. \"statistiker-periode\" cote Statistik -- SANS reutiliser le nom du prop existant `anker` (qui designe la date, pas l'identite)"
+   },
+   "vocabulaire": "nom-du-code"
+  }
+ },
+ "ce_qui_reste": {
+  "compte": "14 noms au total (16 cit. resolues sans table + 3 cit. non resolues) ; 1 decide dans ce push (statistiker-periode), 2 restent ouverts.",
+  "ouverts": [
+   "chefin-lohn-export : l'ecran lohnmonat porte plusieurs groupes de boutons d'export (CSV+DATEV groupes, App.jsx:16572-16573 ; PDF par Mitarbeiter dans l'onglet verlauf, App.jsx:16754) -- la fiche ne nomme pas lequel, et poser au hasard risquerait une ancre sur le mauvais bouton.",
+   "teamleiter-antrag-urlaub : meme famille que `antr` de deckung -- Antraege + SonstigeAntraegeBereich rendus cote a cote (App.jsx:5845), aucun wrapper commun, decision de forme a prendre avec deckung puisque c'est le meme ecran."
+  ]
+ }
+}

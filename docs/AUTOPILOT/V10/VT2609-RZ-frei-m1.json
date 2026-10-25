@@ -1,0 +1,63 @@
+{
+  "joue_le": "2026-09-11T02:25:42.399Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-master",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-24T07:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-master",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session master connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif (groupe PROTOKOLL visible)"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-24|master|0 · Diagnose D0 (baseline) rejouée après le semis ; contrôle des 29 compte : FAIL — comptes/matrice : {\"ok\":false,\"mitarbeiter_lus\":15,\"dispo_zugaenge_lignes\":0,\"rechte_matrice_visible\":true}"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_system_system_health": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 61
+        },
+        "navi_wahl_verwaltung_stammdaten": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 61
+        },
+        "geste:2026-09-24|master|0": {
+          "statut": "FAIL",
+          "lu": {
+            "diagnose_d0": {
+              "ok": true,
+              "rejoue": true,
+              "gesamt": "System-Health / Diagnose ↻ neu prüfen Gesamtzustand der App — Fehler, Warnungen, Speicher und Synchronisation. Nur für den Administrator. 🟠 Einige Punkte beachten 0 Fehler · 66 Warnungen · Speicher 37% 🐛 FEHLER & BUGS window.onerror + unbehandelte Promise-Ab",
+              "onze_controles": "AUTOMATISCHE PRÜFUNGEN 🟢 NICHTS GEFUNDEN — ABER 6 PRÜFUNG(EN) KONNTEN NICHT LAUFEN Technische Befunde lassen sich gefahrlos reparieren. Fachliche NIE automatisch — dahinter steht immer eine Entscheidung, die jemand verantworten muss. 🟢 keine Doppelerfassung 🟢 keine Zeitkonflikte 🟢 keine Demo-Spuren in den Echtdaten 🟢 alle Schlüssel folgen dem Schema 🟢 kein Altformat mehr im Bestand ⓘ Nicht geprüft (keine Daten geladen): Referenzen, Kosten, Meldungen, Aktionen, Sync, Rollen 0 technisch reparierbar, 0 brauchen eine Entscheidung 🎛 MASTER-SCHALTER 🧪 Globale Demo Eingeschaltet arbeiten ALLE Benutzer in einer Online-Kopie (Momentaufnahme des echten Bestands) — nichts davon zählt. Ausgeschaltet ist der echte Betrieb unberührt zurück. Demo einschalten 🏭 Sortie d'usine Werksreset: Test-Eingaben weg, Referenz-Daten (Mitarbeiter, Funktionen, Fuhrpark, Lager, Unterkünfte, Konten, Einstellun",
+              "contient_fehler_bugs": true,
+              "contient_speicher": true,
+              "contient_synchro": true,
+              "contient_lohn_cent": false
+            },
+            "comptes_et_matrice": {
+              "ok": false,
+              "mitarbeiter_lus": 15,
+              "dispo_zugaenge_lignes": 0,
+              "rechte_matrice_visible": true
+            }
+          },
+          "grund": "comptes/matrice : {\"ok\":false,\"mitarbeiter_lus\":15,\"dispo_zugaenge_lignes\":0,\"rechte_matrice_visible\":true}"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

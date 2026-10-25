@@ -1,0 +1,40 @@
+{
+ "am": "2026-08-28T08:50:18.335Z",
+ "etapes": [
+  {
+   "nom": "profil-choisi",
+   "profil": "Administrator"
+  },
+  {
+   "nom": "avant-creation",
+   "lignesSchulungen": "AUSBILDUNG & SCHULUNGEN"
+  },
+  {
+   "nom": "formulaire-rempli",
+   "maChoisi": "P-R01-VOLLZEIT",
+   "thema": true,
+   "von": true,
+   "bis": true,
+   "kosten": true
+  },
+  {
+   "nom": "apres-creation",
+   "ligneCreee": true,
+   "phaseLauft": true
+  },
+  {
+   "nom": "marque-payee",
+   "clicPaye": true,
+   "marqueePayee": true
+  },
+  {
+   "nom": "confirmation-suppression-visible",
+   "confirmVisible": true
+  },
+  {
+   "nom": "apres-suppression",
+   "ligneEncorePresente": true
+  }
+ ],
+ "konsoleFehler": []
+}

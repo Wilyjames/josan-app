@@ -1,0 +1,9 @@
+# VERT — la MEME sentinelle, la serrure posee (vite.config.js setupFiles).
+# Noter le cas ③ : l'echec est desormais IMMEDIAT, aucune requete ne sort.
+
+① LA SERRURE EST POSEE, et elle se nomme 3ms
+② TOUS LES CHEMINS DE SORTIE SONT TENUS — pas seulement `fetch` 1ms
+③ UNE SORTIE VERS UN HOTE LOINTAIN ECHOUE IMMEDIATEMENT, et elle est COMPTEE 3ms
+④ LOCALHOST N'EST PAS TENU — un banc qui parle a un serveur local garde sa route 1ms
+⑤ LA SERRURE S'EFFACE DEVANT LE BOUCHON D'UN BANC — simuler le reseau reste permis 1ms
+      Tests  5 passed (5)

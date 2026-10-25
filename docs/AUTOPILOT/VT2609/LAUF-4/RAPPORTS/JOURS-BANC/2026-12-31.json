@@ -1,0 +1,53 @@
+{
+  "tag": "2026-12-31",
+  "kopf": null,
+  "gemessenAm": "2026-12-31T22:59:00.000Z",
+  "herkunft": "SCHNAPPSCHUSS-BANC-2026-12-26.json (veille nommée : le calendrier n'en a pas)",
+  "banc": {
+    "gesamt": 1,
+    "spielbar": 1,
+    "ausgeschlossen": 0,
+    "ordnung": 0
+  },
+  "schirm": {
+    "spielbar": 1,
+    "ausgeschlossen": 0,
+    "fehlerhaft": 0,
+    "ursachen": {}
+  },
+  "gespielt": 1,
+  "summe": {
+    "MONDE": 1
+  },
+  "dauer": {
+    "aufbau_ms": 100,
+    "gesten_ms": 24,
+    "gesamt_ms": 124
+  },
+  "klassen": {
+    "MONDE": 1
+  },
+  "ecarts": [
+    {
+      "id": "2026-12-31|einsatzleiter|kw53-jahreswechsel|plan#regression",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "la semaine 28.12-03.01.27 n'existe pas au plan ; la semaine 28.12-03.01.27 n'existe pas au plan"
+    }
+  ],
+  "injouables": {
+    "ausgeschlossen": 0,
+    "beispiele": []
+  },
+  "vergleich": {
+    "PASS": 0,
+    "A": 0,
+    "B": 0,
+    "C": 0,
+    "K": 0,
+    "I": 0,
+    "M": 1,
+    "OFFEN": 0
+  }
+}

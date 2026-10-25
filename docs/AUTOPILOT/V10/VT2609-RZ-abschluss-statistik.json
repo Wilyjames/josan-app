@@ -1,0 +1,322 @@
+{
+  "joue_le": "2026-09-11T19:53:30.578Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-abschluss-sperre",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-statistiker",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-04T12:10:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-abschluss-sperre",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-04|lohn|0#statistik · Monatsabschluss septembre : fermer ; corrections tentées sur Ist, Büro : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-04|lohn|0#rechnung · Monatsabschluss septembre : fermer ; corrections tentées sur Ist, Büro : PASS"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_statistik_kostenmodell": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 17
+        },
+        "statistik:kategorien": [
+          {
+            "value": "steuern",
+            "text": "Steuern & Versicherung (Kfz)"
+          },
+          {
+            "value": "psa_kleidung",
+            "text": "PSA & Kleidung"
+          },
+          {
+            "value": "verpflegung",
+            "text": "Verpflegung"
+          },
+          {
+            "value": "ausbildung",
+            "text": "Ausbildung"
+          },
+          {
+            "value": "leasing",
+            "text": "Leasing (Fahrzeuge)"
+          },
+          {
+            "value": "material",
+            "text": "Material"
+          },
+          {
+            "value": "fremdleistung",
+            "text": "Fremdleistung"
+          },
+          {
+            "value": "verwaltung",
+            "text": "Verwaltung"
+          },
+          {
+            "value": "frei",
+            "text": "Freie Kategorie"
+          }
+        ],
+        "statistik:pose": {
+          "okKat": {
+            "ok": true,
+            "value": "frei"
+          },
+          "okFrei": {
+            "ok": true,
+            "type": "text"
+          },
+          "okBez": {
+            "ok": true,
+            "type": "text"
+          },
+          "okBet": {
+            "ok": true,
+            "type": "text"
+          },
+          "okDat": {
+            "ok": true,
+            "type": "date"
+          },
+          "okVer": true,
+          "kategorie": {
+            "value": "frei",
+            "text": "Freie Kategorie",
+            "frei": "Lohn/Gehalt"
+          }
+        },
+        "statistik:datum_lu": "2026-09-30",
+        "statistik:toast": {
+          "alle": [
+            {
+              "texte": "Monat 2026-09 ist abgeschlossen — dieser Betrag ist bezahlt und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss).",
+              "typ": "ok"
+            }
+          ],
+          "treffer": {
+            "texte": "Monat 2026-09 ist abgeschlossen — dieser Betrag ist bezahlt und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss).",
+            "typ": "ok"
+          }
+        },
+        "statistik:toast_typ": "ok",
+        "geste:2026-10-04|lohn|0#statistik": {
+          "statut": "PASS",
+          "lu": {
+            "refus": "Monat 2026-09 ist abgeschlossen — dieser Betrag ist bezahlt und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss).",
+            "toast_typ": "ok",
+            "position_entstanden": false,
+            "kategorie": "Freie Kategorie · Lohn/Gehalt",
+            "datum": "2026-09-30"
+          },
+          "grund": ""
+        },
+        "navi_wahl_statistik_rentabilit_t_je_baustelle": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 17
+        },
+        "rechnung:zeilen_vorher": {
+          "da": true,
+          "zeilen": [
+            {
+              "tds": [
+                "RE-VT2609-9007",
+                "DB InfraGO · RB Südwest",
+                "A-VT2609-9007",
+                "18700,00 €",
+                "Do., 24.09.2026 📅 – Mi., 07.10.2026 📅",
+                "VORSCHLAG (AUTO)",
+                "✓ Übernehmen"
+              ],
+              "daten": [
+                "2026-09-24",
+                "2026-10-07"
+              ],
+              "knoepfe": [
+                "✓ Übernehmen"
+              ]
+            },
+            {
+              "tds": [
+                "RE-VT2609-9006",
+                "DB InfraGO · RB Süd",
+                "A-VT2609-9006",
+                "38600,00 €",
+                "Do., 24.09.2026 📅 – Mi., 07.10.2026 📅",
+                "✓ ÜBERNOMMEN",
+                "✎ Änderung übernehmen↩ zurücksetzen"
+              ],
+              "daten": [
+                "2026-09-24",
+                "2026-10-07"
+              ],
+              "knoepfe": [
+                "✎ Änderung übernehmen",
+                "↩ zurücksetzen"
+              ]
+            },
+            {
+              "tds": [
+                "RE-VT2609-9005",
+                "HEAG mobilo",
+                "A-VT2609-9005",
+                "21000,00 €",
+                "Do., 24.09.2026 📅 – Mi., 07.10.2026 📅",
+                "VORSCHLAG (AUTO)",
+                "✓ Übernehmen"
+              ],
+              "daten": [
+                "2026-09-24",
+                "2026-10-07"
+              ],
+              "knoepfe": [
+                "✓ Übernehmen"
+              ]
+            },
+            {
+              "tds": [
+                "RE-VT2609-9004",
+                "Saarbahn GmbH",
+                "A-VT2609-9004",
+                "18500,00 €",
+                "Do., 24.09.2026 📅 – Mi., 07.10.2026 📅",
+                "✓ ÜBERNOMMEN",
+                "✎ Änderung übernehmen↩ zurücksetzen"
+              ],
+              "daten": [
+                "2026-09-24",
+                "2026-10-07"
+              ],
+              "knoepfe": [
+                "✎ Änderung übernehmen",
+                "↩ zurücksetzen"
+              ]
+            },
+            {
+              "tds": [
+                "RE-VT2609-9003-N1",
+                "AVG Karlsruhe",
+                "A-VT2609-9003",
+                "2600,00 €",
+                "Di., 29.09.2026 📅 – Mi., 07.10.2026 📅",
+                "VORSCHLAG (AUTO)",
+                "✓ Übernehmen"
+              ],
+              "daten": [
+                "2026-09-29",
+                "2026-10-07"
+              ],
+              "knoepfe": [
+                "✓ Übernehmen"
+              ]
+            },
+            {
+              "tds": [
+                "RE-VT2609-9003",
+                "AVG Karlsruhe",
+                "A-VT2609-9003",
+                "28000,00 €",
+                "Do., 24.09.2026 📅 – Mi., 07.10.2026 📅",
+                "✓ ÜBERNOMMEN",
+                "✎ Änderung übernehmen↩ zurücksetzen"
+              ],
+              "daten": [
+                "2026-09-24",
+                "2026-10-07"
+              ],
+              "knoepfe": [
+                "✎ Änderung übernehmen",
+                "↩ zurücksetzen"
+              ]
+            },
+            {
+              "tds": [
+                "RE-VT2609-9002",
+                "DB InfraGO · RB Südwest",
+                "A-VT2609-9002",
+                "27500,00 €",
+                "Do., 24.09.2026 📅 – Mi., 07.10.2026 📅",
+                "✓ ÜBERNOMMEN",
+                "✎ Änderung übernehmen↩ zurücksetzen"
+              ],
+              "daten": [
+                "2026-09-24",
+                "2026-10-07"
+              ],
+              "knoepfe": [
+                "✎ Änderung übernehmen",
+                "↩ zurücksetzen"
+              ]
+            },
+            {
+              "tds": [
+                "RE-VT2609-9001",
+                "DB InfraGO · RB Mitte",
+                "A-VT2609-9001",
+                "34400,00 €",
+                "Do., 24.09.2026 📅 – Mi., 07.10.2026 📅",
+                "✓ ÜBERNOMMEN",
+                "✎ Änderung übernehmen↩ zurücksetzen"
+              ],
+              "daten": [
+                "2026-09-24",
+                "2026-10-07"
+              ],
+              "knoepfe": [
+                "✎ Änderung übernehmen",
+                "↩ zurücksetzen"
+              ]
+            }
+          ],
+          "boutons": [
+            "ausblenden ▴"
+          ]
+        },
+        "rechnung:frage": {
+          "da": false
+        },
+        "rechnung:toast": {
+          "alle": [
+            {
+              "texte": "Monat 2026-09 ist abgeschlossen — dieser Betrag ist bezahlt und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss).",
+              "typ": "err"
+            }
+          ],
+          "treffer": {
+            "texte": "Monat 2026-09 ist abgeschlossen — dieser Betrag ist bezahlt und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss).",
+            "typ": "err"
+          }
+        },
+        "geste:2026-10-04|lohn|0#rechnung": {
+          "statut": "PASS",
+          "lu": {
+            "rechnung": "RE-VT2609-9007",
+            "zeitraum": [
+              "2026-09-24",
+              "2026-10-07"
+            ],
+            "status_vorher": "VORSCHLAG (AUTO)",
+            "status_nachher": "VORSCHLAG (AUTO)",
+            "refus": "Monat 2026-09 ist abgeschlossen — dieser Betrag ist bezahlt und bleibt stehen. Zuerst den Monat wieder öffnen (Lohn · Monatsabschluss)."
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

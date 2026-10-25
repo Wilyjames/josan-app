@@ -1,0 +1,124 @@
+{
+  "joue_le": "2026-09-11T09:06:31.611Z",
+  "rapport": "VT2609-RZ-diag-uk.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-unterkunft --filtre rz-uk-bett-konflikt",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-uk-bett-konflikt",
+      "origine": "VT2609 · famille unterkunft, 30.09 (1/4 : Konflikt de Belegung) — UnterkunftHaeuser.jsx#belegen, logic.js#bettKonflikte",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Unterkunft atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Unterkunft atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "diag|unterkunft|0 · diagnostic bett-konflikt : PASS"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_unterkunft_unterkunft": {
+          "wo": "gruppe",
+          "imGruppe": 2,
+          "imMenu": 13
+        },
+        "geste:diag|unterkunft|0:toasts": {
+          "toastsA": [],
+          "toastsB": [
+            {
+              "typ": "warn",
+              "texte": "⚠ Bett B1 ×2 · 2026-09-30–2026-09-30 · VT2609-TEST Konflikt A"
+            }
+          ],
+          "betePoseA": true,
+          "betePoseB": true
+        },
+        "geste:diag|unterkunft|0": {
+          "statut": "PASS",
+          "lu": {
+            "ligne_B": "VT2609-TEST Konflikt B 🛏 B1 · ⚠ 2 DOPPELT Mi., 30.09.2026 📅 Datum wählen 📅 ↩ auszieht heute",
+            "toastsB": [
+              {
+                "typ": "warn",
+                "texte": "⚠ Bett B1 ×2 · 2026-09-30–2026-09-30 · VT2609-TEST Konflikt A"
+              }
+            ]
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-unterkunft",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 1,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · JOSAN"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-11T09:58:15.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-unterkunft\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

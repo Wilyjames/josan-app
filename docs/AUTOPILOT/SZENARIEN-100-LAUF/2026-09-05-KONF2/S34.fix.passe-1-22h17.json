@@ -1,0 +1,80 @@
+{
+  "nr": "S34",
+  "titre": "Der Abgang mitten im Monat : die Waisenzeile devant le Bestätigungs-Tor",
+  "rolle": "correcteur (banc seul — aucune sonde, aucun navigateur, aucun serveur)",
+  "rouge_traite": "S34.confirm.json (KONF2, voie1) — « la table ne porte QU'1 ligne au total … le nom du témoin n'apparaît NULLE PART sur la page entière ». Cause nommée par le mesureur : src/lib/woche.js, BESTAETIGUNG_PFLICHT_AB=2026-08-04 / torBestaetigt().",
+  "repariert": [
+    {
+      "was": "DIAGNOSTIC CONFIRMÉ AU BANC, PUIS DÉPASSÉ. La cause que la confirmation a nommée par lecture de code est VRAIE et se reproduit : porte armée, une Schicht de septembre jamais confirmée → `weekEinsaetze` pose `wirk = NICHT_BESTAETIGT`, et `LohnMonatView` filtre sur `wirk.zaehlt` — donc AUCUNE ligne, donc aucun support pour le marqueur « ausgeschieden ». Mais ce n'est pas seulement une précondition de mesure : c'est de l'ARGENT. Le retrait de la fiche ôte à l'homme le MOYEN de confirmer (plus de compte, plus de session) ; ses heures gardées mais non confirmées deviennent, à la seconde du clic, DÉFINITIVEMENT muettes — aucune ligne au Lohn-Monat, aucun euro au DATEV, et AUCUN MOT NULLE PART. C'est la famille que la maison nomme depuis le n°110 (« 7:30 h et 135,00 € jamais versés, en silence »).",
+      "wo": "mesuré au banc sur src/lib/woche.js (torBestaetigt, weekEinsaetze) et src/legacy/App.jsx (LohnMonatView, `all` filtre `e.wirk.zaehlt`, l.9832)",
+      "beweis": "banc ① — 6 Schichten au plan, 0 comptée, 6 `unbestaetigt` : la page vide mesurée à l'écran, reproduite sans navigateur. Puis ①b : le registre `sd.austritte` et `austrittsDatum` rendent bien « 2026-09-05 » et `verwaisteLohnsaetze()` rend [] — le correctif du 04.09 est intact, il n'avait simplement aucune ligne où se poser."
+    },
+    {
+      "was": "CONSTRUIT — LA PORTE COMPTE CE QUI PART SANS PROMESSE. `austrittOffeneZusagen(weeks, behalten)` rend le sous-ensemble des Schichten GARDÉES (le jour du départ et avant, la liste `behalten` de S33) qui n'ont jamais reçu de confirmation. Elle COMPTE, elle ne paie pas : ouvrir le tor pour un homme parti ferait compter des Schichten que personne n'a constatées — ce serait inventer de l'argent. Le geste qui reste possible existe déjà dans la maison : la Bestätigung STELLVERTRETEND de l'Einsatzleitung (motif, canal et nom exigés — modules/bestaetigung/befehle.js). Ce qui manquait n'était pas le geste, c'était de SAVOIR qu'il reste à faire, à la seconde où il devient le seul possible.",
+      "wo": "src/modules/einsatzsteuerung/logic.js — `austrittOffeneZusagen`, à côté d'`austrittSchichten`/`austrittZelleLeeren` (S33) ; import de `weekEinsaetze` (seul endroit qui pose `unbestaetigt` — on le LIT, on ne le recalcule pas, loi du n°97)",
+      "beweis": "banc ② — 5 Schichten (31.08→04.09) nommées avec jour, chantier et poste ; la 6e (07.09, après le départ) reste à `entfernen` comme S33 le veut ; les cases d'un AUTRE homme ne sont jamais comptées. banc ③ — « Bestand geschützt » (avant le Stichtag du 04.08) n'est PAS une promesse manquante (elle compte déjà) ; une promesse TENUE ne paraît pas et la ligne du Lohn-Monat existe alors (5 Einsätze comptés), le marqueur venant la chercher PAR LE NOM ; porte débranchée → [] et jamais d'erreur ; `entfernen`/`behalten` de S33 restent mot pour mot les mêmes (comparaison profonde avant/après)."
+    },
+    {
+      "was": "ÉCRAN — LA BOÎTE DU RETRAIT LE DIT AVANT LE CLIC. La question « Mitarbeiter entfernen? » porte désormais, sous le compte des Schichten futures libérées, le compte des Schichten non confirmées : « 5 Schichten nicht bestätigt — Lohn vorläufig ». L'Einsatzleitung apprend l'argent en jeu au seul moment où elle peut encore agir.",
+      "wo": "src/legacy/App.jsx l.11829 (`const offeneZusagen=austrittOffeneZusagen(...)`) et l.11849 (ligne de la boîte `frage()`)",
+      "beweis": "banc ④ — la fenêtre de 900 signes ouverte sur l'ancre `titel:tt(\"Mitarbeiter entfernen?\")` porte `${offeneZusagen.length}`, la phrase, ET toujours le mot « unwiderruflich » ; `agenten-bauD-app-zusage-kachel-feld-2026-09-04` reste vert (le garde du 04.09 n'est pas repoussé). Le compte vient de la porte pure : le banc vérifie que l'écran appelle `austrittOffeneZusagen((data&&data.weeks)||[],planFolgen.behalten)` et ne recopie aucune règle."
+    },
+    {
+      "was": "ÉCRAN + TRACE — LE COMPTE SURVIT À LA BOÎTE. Un toast le redit après le clic (la boîte disparaît, l'argent qu'elle annonce non), et la ligne de Verlauf `mitarbeiter_entfernt` porte `unbestaetigt: N` à côté d'`austritt: AAAA-MM-JJ` — le journal dit désormais QUEL JOUR l'homme est parti ET combien d'heures partent sans promesse. C'est la même exigence que le n°158 tenue d'un cran plus loin : la trace dit ce que l'écran a annoncé.",
+      "wo": "src/legacy/App.jsx l.11874-11875 (toast) et l.11899 (`details.unbestaetigt` du `logEreignis` `stammdaten/mitarbeiter_entfernt`)",
+      "beweis": "banc ④ — `if(offeneZusagen.length)` suivi de `toast(` ; et le bloc de 1400 signes ouvert sur `aktion:\"mitarbeiter_entfernt\"` porte à la fois `austritt:heuteIso()` et `unbestaetigt:offeneZusagen.length`."
+    },
+    {
+      "was": "AUCUNE CLÉ i18n NEUVE. La phrase employée est un motif DÉJÀ traduit dans les cinq langues (« Schichten nicht bestätigt — Lohn vorläufig », module Lohn) : c'est le précédent du constructeur B cité deux lignes plus haut dans la boîte elle-même — « on réutilise un motif traduit au lieu d'en inventer un ». Un premier jet portait une phrase neuve ; `i18n.coverage` l'a refusée pour les cinq langues, et la phrase a été remplacée, pas la règle du banc.",
+      "wo": "src/i18n.auto.js — NON MODIFIÉ (lecture seule) ; clé déjà présente aux 5 langues (l.6095, 12541, 18982, 25424, 31865)",
+      "beweis": "banc ④ dernière clause — le banc relit `src/i18n.auto.js` et exige 5 occurrences de la clé ; et `i18n.coverage` ne rougit plus d'aucun fait de ce correctif (ses 6 rouges restants sont ÉTRANGERS : « Zuletzt eingetragen » et `FahrzeugProtokollSheet.jsx: km ·`)."
+    }
+  ],
+  "offen": [
+    {
+      "was": "LE ROUGE DE repariert[0] DU 34.fix.json N'EST PAS LEVÉ PAR CE CORRECTIF — il devient MESURABLE, il n'est pas mesuré.",
+      "detail": "Le marqueur « ausgeschieden 05.09.2026 » ne se lira à l'écran que lorsqu'une ligne existera au Lohn-Monat, donc lorsque la ou les Schichten du témoin auront été confirmées. Ce correctif ne les confirme pas et ne doit pas les confirmer : ce serait inventer de l'argent.",
+      "reste": "CHEMIN DE MESURE, sans session Mitarbeiter : rôle Einsatzleitung → Bestätigungen → Unbestätigt-Board de la semaine du témoin → Bestätigung STELLVERTRETEND de sa Schicht (motif + canal + nom de l'Einsatzleitung exigés, modules/bestaetigung/befehle.js) ; puis VERWALTUNG > Lohn-Monat > Alle Mitarbeiter, septembre 2026 → la ligne du témoin et sa puce « ausgeschieden 05.09.2026 ». Le board se construit sur `weekEinsaetze` (bestaetigung/logic.js, `wochenStatus`), donc un homme SANS FICHE y figure encore : le chemin reste ouvert après le retrait."
+    },
+    {
+      "was": "FAUX ROUGE DE MÉTHODE À DIRE À L'INSTRUMENT — « il faut une session Mitarbeiter propre ».",
+      "detail": "Le rendu de confirmation range S34 avec S25/S28/S29/S30 sous la même précondition (admin-accounts cassée, décision D28) et conclut SANS MESURE possible. C'est vrai pour un compte Mitarbeiter ; ce n'est PAS vrai pour la mesure de S34, qui n'a besoin que d'une confirmation stellvertretend côté Einsatzleitung. La confirmation de S34 n'était donc pas hors de portée ce soir-là.",
+      "reste": "À reprendre au prochain passage écran (la sonde peut jouer le chemin ci-dessus de bout en bout avec les seuls profils Dispo)."
+    },
+    {
+      "was": "RÈGLE D'ARGENT À TRANCHER PAR WILFRID — faut-il une CLOCHE, et pas seulement une boîte, un toast et une trace ?",
+      "detail": "Le compte part avec l'écran : qui clique le lit, personne n'est réveillé le lendemain. Chiffré sur le témoin de S33/S34 : 5 Schichten × 7,5 h net × 18,20 €/h ≈ 682,50 € qui n'entrent nulle part tant que personne ne les inscrit — et plus rien, après le retrait, ne rappelle qu'elles existent. La maison a déjà le destinataire (`dispo:einsatzleiter`, celui de la Klärung) et le motif traduit.",
+      "reste": "Proposition : une cloche par départ dont le compte est > 0, texte « N Schichten nicht bestätigt — Lohn vorläufig », cible `dispo:einsatzleiter` + `dispo:lohn`. NON CONSTRUITE : une cloche neuve est une décision d'argent, pas un correctif d'agent (même raison que le n°236 opposé à un montant dans la Klärung)."
+    },
+    {
+      "was": "LE COMPTE NE DISTINGUE PAS UN MOIS CLOS D'UN MOIS OUVERT, ni le mois en cours du passé lointain.",
+      "detail": "`austrittOffeneZusagen` balaie tout ce que `behalten` contient — c'est-à-dire tout le passé du plan sous la porte (les Schichten d'avant le Stichtag du 04.08 s'excluent seules : `Bestand geschützt`). Dans un mois DÉJÀ CLOS et payé, une inscription rétroactive n'est plus possible sans réouverture (décision 16 : la matrice master/chefin/lohn). Le compte reste donc juste sur le fait (« jamais confirmées ») et large sur l'action possible.",
+      "reste": "Filtrer sur le mois non clos demanderait à cette porte de connaître `abschluss` — un deuxième juge de la clôture, exactement la faute que le n°97 traque. À poser plutôt côté écran, le jour où la cloche se construira."
+    },
+    {
+      "was": "TROIS BANCS ROUGES ÉTRANGERS À CE CORRECTIF, constatés en filet de sécurité sur `src/__tests__` (352 fichiers, 5709 verts, 8 rouges).",
+      "detail": "① `interaktion.repository-methodes` — « planungRepository.vormerkenWeek() — appelé dans legacy/App.jsx » (src/data/repositories/planung.js est en cours d'écriture par un autre correcteur de ce lot). ② `szenario.17-assistent-suche-offline` ⑧ — « expected 'KW32' to be 'KW33' » (src/lib/storage.js, même lot). ③ `i18n.coverage` — clé « Zuletzt eingetragen » absente des 5 langues, et `FahrzeugProtokollSheet.jsx: km ·` hors `tt()` (src/modules/fuhrpark/components/FahrzeugProtokollSheet.jsx, même lot).",
+      "reste": "Aucun ne touche un fichier de ce correctif ; les trois sont nommés ici pour que la session sache qu'ils étaient rouges AVANT et APRÈS ce rendu, et qu'ils appartiennent à leurs auteurs."
+    }
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/src/modules/einsatzsteuerung/logic.js",
+    "C:/Users/wilfr/josan-app/src/legacy/App.jsx",
+    "C:/Users/wilfr/josan-app/src/modules/einsatzsteuerung/__tests__/agenten-konf2-S34-die-waisenzeile-vor-dem-tor.test.js",
+    "C:/Users/wilfr/josan-app/docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/S34.fix.json"
+  ],
+  "tests_verts": true,
+  "tests": "npx vitest run src/modules/einsatzsteuerung src/modules/bestaetigung --no-file-parallelism → 86 fichiers, 880 tests VERTS. npx vitest run src/lib/__tests__ --no-file-parallelism → 127 fichiers, 1587 tests VERTS. Famille S33/S34 + gardes de la boîte : agenten-konf2-S34-die-waisenzeile-vor-dem-tor (13), agenten-phase2-wochenplan-s33-der-austritt-und-der-plan, agenten-szenario-s34-die-waisenzeile-behaelt-ihren-namen, agenten-bauD-app-zusage-kachel-feld-2026-09-04, n168-was-ein-abgang-mitnimmt, agenten-r22-stammdaten-spur-und-waisen → 6 fichiers, 94 tests VERTS. npx eslint src/legacy/App.jsx src/modules/einsatzsteuerung/logic.js → propre. Filet de sécurité src/__tests__ (352 fichiers) : 5709 verts, 8 rouges TOUS ÉTRANGERS (voir offen ⑤).",
+  "i18n_manquant": [
+    {
+      "de": "ohne Bestätigung kein Lohn — jetzt stellvertretend eintragen",
+      "fr": "sans confirmation, pas de salaire — inscrivez-la maintenant par procuration",
+      "en": "no confirmation, no wages — record it now on his behalf",
+      "tr": "onay yoksa ücret de yok — şimdi vekaleten kaydedin",
+      "pl": "bez potwierdzenia nie ma wynagrodzenia — wpisz je teraz w zastępstwie",
+      "ro": "fără confirmare nu există salariu — înregistreaz-o acum prin reprezentare"
+    }
+  ],
+  "css_manquant": [],
+  "notes": "LA PHRASE CI-DESSUS N'EST PAS EMPLOYÉE — elle est proposée. L'écran emploie un motif déjà traduit aux cinq langues (« Schichten nicht bestätigt — Lohn vorläufig »), pour ne pas laisser `i18n.coverage` rouge d'un fait de ce correctif ; `src/i18n.auto.js` n'a pas été touché. Le jour où la maison inscrira la phrase proposée, la ligne de la boîte et celle du toast changent de clé, rien d'autre. — CE QUE CE CORRECTIF NE FAIT PAS, ET POURQUOI : il n'ouvre pas le Bestätigungs-Tor pour un homme parti. La tentation était forte et elle a une jurisprudence apparente (woche.js, S-073 : « l'exemption vit maintenant ICI, à la porte … on ne lui retire rien, on cesse de la punir ») — mais l'Ausfall payé tire son poids d'une DÉCISION d'annuler, pas d'une promesse ; ici la promesse manque vraiment, et `statusWirkung(\"\")` rend `zaehlt:true` : exempter aurait fait payer toute Schicht simplement PLANIFIÉE d'un homme parti, sans qu'aucun constat de Durchführung n'existe. La porte compte, l'Einsatzleitung décide, l'app n'invente aucun euro. — SUR LE VERDICT DU MESUREUR : son ROUGE est juste sur le fait (aucune ligne à l'écran, aucune valeur fausse lue) et son classement en précondition d'infrastructure est le seul point à corriger — la mesure de S34 n'exige pas de session Mitarbeiter (voir offen ②). — AUCUN FICHIER DE src/ N'A ÉTÉ TOUCHÉ HORS `src/modules/einsatzsteuerung/logic.js` (une ligne d'import + une fonction pure, additive : `entfernen`/`behalten` de S33 sont inchangés, un banc le vérifie par comparaison profonde) ET `src/legacy/App.jsx` (quatre insertions courtes : import, un `const`, une ligne de boîte, un toast, un champ de trace). Ni git, ni package.json, ni i18n, ni styles, ni migrations."
+}

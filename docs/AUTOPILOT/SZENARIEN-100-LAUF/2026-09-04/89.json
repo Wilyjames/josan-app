@@ -1,0 +1,29 @@
+{
+  "nr": "S89",
+  "titre": "Die Warteschlange spielt zurück, und der Tunnel bricht mittendrin",
+  "verdikt": "SANS_MESURE",
+  "motif": "L'acte central (rejeu de file INTERROMPU au milieu par une coupure reseau reelle survenant PENDANT l'envoi, 0 doublon, marquage 'netz') exige un bridage reseau declenchable au milieu d'un envoi : absent du cadre SCHIRM (puppeteer-core sans CDP network throttling expose ici). SANS_MESURE sur cet acte precis. Reconnaissance d'ecran par ailleurs quasi complete : 12/13 assertions VERT (Kraftstoff, Baustellen-Postfach, Kosten-Zuordnung, Fuhrpark/Kfz-Kosten, pied de file sous Mitarbeiter, Verlauf tous atteints) ; seule la navigation LOHN>Lohn-Monat sous le role Lohnbuchhaltung a echoue, meme symptome que S90 — non tranche avec certitude entre defaut d'app et mauvais nom de groupe cote instrument.",
+  "akte": [
+    {"akt": "Profil wechseln -> Kraftstoff, atteindre PLANUNG > Kraftstoff", "bildschirm": "LeitstandBelege / MeineAnfragen", "knopf": "menu lateral + tuile Kraftstoff", "gelesen": "ecran atteint, texte rendu", "verdikt": "VERT"},
+    {"akt": "Atteindre PLANUNG > Baustellen-Postfach (Tankbeleg photo)", "bildschirm": "BaustellenPostfach", "knopf": "menu lateral", "gelesen": "ecran atteint, texte rendu", "verdikt": "VERT"},
+    {"akt": "Profil wechseln -> Lohnbuchhaltung, atteindre LOHN > Lohn-Monat", "bildschirm": "LohnabzuegeTab", "knopf": "menu lateral + tuile Lohnbuchhaltung", "gelesen": "role Lohnbuchhaltung actif, MAIS groupe « LOHN » absent du menu rendu sous ce role", "verdikt": "ROUGE"},
+    {"akt": "Atteindre STATISTIK > Kosten-Zuordnung", "bildschirm": "KostenInventar", "knopf": "menu lateral", "gelesen": "ecran atteint, texte rendu", "verdikt": "VERT"},
+    {"akt": "Profil wechseln -> Fuhrpark, atteindre FUHRPARK > Kfz-Kosten (km inchanges)", "bildschirm": "FuhrparkBereich", "knopf": "menu lateral + tuile Fuhrpark", "gelesen": "ecran atteint, texte rendu", "verdikt": "VERT"},
+    {"akt": "Profil wechseln -> Mitarbeiter, lire le pied de la barre laterale", "bildschirm": "barre laterale, pied", "knopf": "aucun bouton — lecture DOM", "gelesen": "side_nav_present=true, abmelden_bouton=true (prealable confirme)", "verdikt": "VERT"},
+    {"akt": "Atteindre PROTOKOLL > Verlauf", "bildschirm": "VerlaufView", "knopf": "menu lateral", "gelesen": "ecran atteint, texte rendu", "verdikt": "VERT"},
+    {"akt": "Faire le plein hors ligne, mettre en file photo+montant+Rückgabe, couper le reseau au milieu du rejeu", "bildschirm": "MeineAnfragen (mitarbeiter, mobile)", "knopf": "declencheur camera + validation du plein + Rückgabe Funkgerät", "gelesen": "NON REJOUE — aucun bridage reseau declenchable au milieu d'un envoi dans ce cadre", "verdikt": "SANS_MESURE"}
+  ],
+  "rot": [
+    {
+      "was": "Groupe de menu LOHN sous le role Lohnbuchhaltung",
+      "wo": "barre laterale, role Lohnbuchhaltung (substitue via Profil wechseln)",
+      "erwartet": "groupe « LOHN » contenant l'entree « Lohn-Monat »",
+      "gelesen": "groupe « LOHN » absent du menu — meme symptome que S90, non tranche (nom de groupe reel different sous ce role, ou defaut d'app)",
+      "ecran_manquant": false
+    }
+  ],
+  "sonde": "scripts/v10/schirm/proben/s86to90-warteschlange-tunnel-voie3.schirm.mjs",
+  "bords_non_rejoues": ["hors-ligne reel puis rejeu", "coupure reseau AU MILIEU du rejeu", "double clic Freigeben chez Marco", "5,57 € reclames en Lohnart 2000 (chaine complete non semee)"],
+  "sol": "aucun semis pose (reconnaissance d'ecran pure, aucune ecriture) — rien a rendre",
+  "joue_par": "voie3-mesureur, lauf 2026-09-05 00:52 (SCHIRM-VOIE3.json)"
+}

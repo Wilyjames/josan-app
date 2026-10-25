@@ -1,0 +1,47 @@
+{
+  "nr": "S17",
+  "titre": "Der Ausfall, der Storno und das Defizit",
+  "verdikt": "SANS_MESURE",
+  "motif": "Ecrans du recit atteints sous Administrator/master : PLANUNG > Wochenplan, STATISTIK > Defizit-Analyse, PLANUNG > Material, UNTERKUNFT & FAHRTEN > Unterkunft, UNTERKUNFT & FAHRTEN > Fahrgemeinschaft — cinq navigations, cinq ecrans actifs. La choregraphie complete (Kasten KW38-39 confirme, deux statuts d'annulation differents Ausfallschicht bezahlt/Storniert sur le meme jour, cascade materiel+lit+FG, deficit de 166,50 EUR) suppose un Kasten reel deja confirme (sol S01) qui n'existe pas dans la base au moment de ce lauf, et n'a pas ete recree dans le budget de cette voie. Les statuts « Ausfallschicht bezahlt » et « storniert » n'ont pas ete trouves comme options visibles au moment du releve (Wochenplan sans Kasten actif a editer) — a rejouer avec un Kasten reel ouvert avant de conclure sur leur presence. Aucune ecriture reelle.",
+  "akte": [
+    {
+      "akt": "Navigation PLANUNG > Wochenplan",
+      "bildschirm": "Wochenplan",
+      "knopf": "options de statut « Ausfallschicht bezahlt » / « storniert » non trouvees dans les select/option/button releves",
+      "gelesen": "ecran atteint mais vide de Kasten a editer (base sans donnee de planning) — options de statut probablement disponibles seulement une fois un Kasten ouvert en edition, non verifie",
+      "verdikt": "SANS_MESURE (ecran present, mecanisme non exerce)"
+    },
+    {
+      "akt": "Navigation STATISTIK > Defizit-Analyse",
+      "bildschirm": "Defizit-Analyse",
+      "knopf": "ecran atteint",
+      "gelesen": "ecran repond ; aucun deficit du 22.09 a mesurer (rien seme)",
+      "verdikt": "VERT pour la presence de l'ecran ; SANS_MESURE pour le chiffre"
+    },
+    {
+      "akt": "Navigation PLANUNG > Material",
+      "bildschirm": "Material",
+      "knopf": "ecran atteint",
+      "gelesen": "ecran repond",
+      "verdikt": "VERT pour la presence de l'ecran"
+    },
+    {
+      "akt": "Navigation UNTERKUNFT & FAHRTEN > Unterkunft",
+      "bildschirm": "Unterkunft",
+      "knopf": "ecran atteint",
+      "gelesen": "ecran repond",
+      "verdikt": "VERT pour la presence de l'ecran"
+    },
+    {
+      "akt": "Navigation UNTERKUNFT & FAHRTEN > Fahrgemeinschaft",
+      "bildschirm": "Fahrgemeinschaft",
+      "knopf": "ecran atteint",
+      "gelesen": "ecran repond",
+      "verdikt": "VERT pour la presence de l'ecran"
+    }
+  ],
+  "rot": [],
+  "sol": "Rien seme, rien a rendre.",
+  "sonde": "scripts/v10/schirm/proben/s17-ausfall-storno-defizit.schirm.mjs (8/8 assertions VERT — existence d'ecran uniquement)",
+  "joue_par": "voie4 (Sonnet, mesureur), 2026-09-04 soir"
+}

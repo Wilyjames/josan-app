@@ -1,0 +1,44 @@
+{
+  "nr": "S42",
+  "titre": "Die Übergabe im Regen: A → B und ein Fehlschlag",
+  "role": "mesureur — PASSAGE DE CONFIRMATION (voie5, apres S42.fix.json)",
+  "verdikt": "ROUGE",
+  "motif": "REJOUE A L'ECRAN, apres reparation de material/repository.js (uebergabeBestaetigen/transferBuchen/annahmeKorrigieren — le reliquat d'un transfert va desormais en litige sur la Baustelle SOURCE, plus au Lager). Le SOL A ETE COMPLETE ce passage (aucune position 'draussen' de P-ART-WESTE n'existait encore a P-S41-BAHNHOF-NORD, le transfert n'avait donc rien a deplacer) : une Ausgabe de 6x P-ART-WESTE vers P-S41-BAHNHOF-NORD/P-MA-KOWALSKI a ete seme et lue (Lager 24 -> 18, 6 draussen, Journal exact). LE TRANSFER A -> B LUI-MEME A ETE JOUE JUSQU'AU BOUT ET CONFIRME PAR LE JOURNAL : formulaire de transfert (Ziel-Baustelle=P-S41-BRUECKE-SUED, Menge=6, Empfänger=P-MA-YILMAZ, Grund=«Verlegung Regen KW37», motif du non-planifie saisi), bouton « Transferieren » clique, DEUX lignes de Journal apparues au meme horodatage : « ↩ Rückgabe P-ART-WESTE 6 P-S41-BAHNHOF-NORD → Lager ... Transfer P-S41-BAHNHOF-NORD → P-S41-BRUECKE-SUED — Verlegung Regen KW37 » et « ➡ Ausgabe P-ART-WESTE 6 P-S41-BRUECKE-SUED P-MA-YILMAZ (Emre Yılmaz) einsatzbereit ... Transfer ... ». Le mecanisme de transfert marche et se trace correctement. EN REVANCHE, LA CELLULE CENTRALE DE LA REPARATION (le reliquat de la remise PARTIELLE qui va en litige sur A, jamais au Lager) N'A PAS PU ETRE CONFIRMEE A L'ECRAN CE PASSAGE : la remise partielle (voll/teilweise/abgelehnt) se decide dans le MaterialAktionSheet du DESTINATAIRE (Yılmaz), un ecran de telephone personnel a un employe nomme — et, meme constat que S41, aucune tuile « Mitarbeiter » ni tuile nominative n'existe sous « Profil wechseln » du compte master pour l'atteindre. L'onglet « ✅ Prüfung » accessible sous le role Material/Teamleiter s'est revele etre un ecran DIFFERENT (« RÜCKGABEN PRÜFEN » — le controle physique des retours au Lager, 0 en attente), pas l'ecran d'acceptation d'un transfert entrant : la remise partielle reste donc hors de portee de ce cadre de mesure depuis le compte master. La reparation elle-meme est prouvee par les 15 mesures du banc du correcteur (agenten-szenario-s42-die-uebergabe-im-regen.test.js, deja lu dans S42.fix.json) mais PAS reconfirmee a l'ecran ici — le verdict se rend sur ce qui a ete vu, jamais sur le code. DECOUVERTE INSTRUMENT commune a S41/S42/S03 : le cote TELEPHONE d'un Mitarbeiter nomme est structurellement hors de portee de ce cadre depuis le compte master (deja 'NON CONCLUANT' le 04.09).",
+  "akte": [
+    { "akt": "Lecture du Bestand P-ART-WESTE avant tout acte", "bildschirm": "PLANUNG > Material-QR > 📦 Artikel", "knopf": "n/a (lecture)", "gelesen": "24 im Lager, aucune position draussen", "verdikt": "lu — baseline" },
+    { "akt": "SEME : Ausgabe de 6x P-ART-WESTE vers P-S41-BAHNHOF-NORD, Empfänger P-MA-KOWALSKI, motif du non-planifie saisi", "bildschirm": "Formulaire « Materialausgabe starten », carte P-ART-WESTE", "knopf": "✓ Ausgabe verbindlich buchen", "gelesen": "clique — Bestand relu \"18 im Lager · 6 draußen\"", "verdikt": "seme avec succes, VERT (meme porte que S41, confirmee reparee la aussi)" },
+    { "akt": "Role Material, Material-QR > Übersicht : localisation et clic du bouton « ⇄ Transferieren » pres de la ligne P-ART-WESTE draussen sur P-S41-BAHNHOF-NORD", "bildschirm": "PLANUNG > Material-QR > 📊 Übersicht", "knopf": "⇄ Transferieren", "gelesen": "formulaire de transfert ouvert (Ziel-Baustelle, Menge, Empfänger, Zustand, Grund (Pflicht))", "verdikt": "VERT — l'ecran et le bouton existent, sous le role attendu" },
+    { "akt": "Remplissage Ziel-Baustelle=P-S41-BRUECKE-SUED, Menge=6, Empfänger=P-MA-YILMAZ, Grund=«Verlegung Regen KW37», motif du non-planifie ; clic « Transferieren »", "bildschirm": "Formulaire de transfert", "knopf": "Transferieren", "gelesen": "clique — aucune erreur affichee", "verdikt": "VERT" },
+    { "akt": "Lecture du Journal de Material-QR apres le transfert", "bildschirm": "PLANUNG > Material-QR > 🕓 Journal", "knopf": "n/a (lecture)", "gelesen": "« ↩ Rückgabe P-ART-WESTE 6 P-S41-BAHNHOF-NORD → Lager … Transfer P-S41-BAHNHOF-NORD → P-S41-BRUECKE-SUED — Verlegung Regen KW37 » ET « ➡ Ausgabe P-ART-WESTE 6 P-S41-BRUECKE-SUED P-MA-YILMAZ (Emre Yılmaz) einsatzbereit … Transfer … »", "verdikt": "VERT — le transfert A->B se trace exactement, deux ecritures nommees" },
+    { "akt": "Tentative d'atteindre l'ecran de remise partielle (voll/teilweise/abgelehnt) du destinataire Yılmaz : onglet « ✅ Prüfung » sous le role Material", "bildschirm": "PLANUNG > Material-QR > ✅ Prüfung", "knopf": "n/a (exploration)", "gelesen": "« RÜCKGABEN PRÜFEN (0) … Keine Rückgabe wartet auf Prüfung » — CET ONGLET EST LE CONTROLE DES RETOURS AU LAGER, PAS L'ACCEPTATION D'UN TRANSFERT ENTRANT", "verdikt": "ecran different de celui attendu — la remise partielle vit ailleurs (MaterialAktionSheet du destinataire, telephone personnel)" },
+    { "akt": "Recherche d'une tuile « Mitarbeiter » ou nominative (Yılmaz) sous « Profil wechseln »", "bildschirm": "Profil wechseln", "knopf": "n/a (lecture)", "gelesen": "tuiles disponibles : Administrator, Statistiker, Materialwirtschaft, LN-Management, Fuhrpark, Kraftstoff, Lohnbuchhaltung, Geschäftsführung, Teamleiter, Einsatzleitung, Unterkunft, Fahrgemeinschaft, Projektmanager, Verwaltung — AUCUNE tuile individuelle ni « Mitarbeiter » generique", "verdikt": "ecran_manquant — la porte vers le cote employe nomme n'existe pas depuis ce compte" }
+  ],
+  "rot": [
+    {
+      "was": "La remise PARTIELLE de Yılmaz (voll/teilweise/abgelehnt, mengeErhalten=4) et son effet — le reliquat va-t-il en litige sur A (fix) ou revient-il au Lager (ancien defaut) ?",
+      "wo": "MaterialAktionSheet, profil de l'employe P-MA-YILMAZ (telephone)",
+      "erwartet": "B: 4 im Bestand du chantier, A: 2 « in Prüfung » (litige), Lager INCHANGE a 18",
+      "gelesen": "non jouee — aucune tuile « Mitarbeiter » ni tuile nominative n'existe sous « Profil wechseln » du compte master ; l'onglet « ✅ Prüfung » atteint sous le role Material est un ecran DIFFERENT (controle des retours au Lager, pas acceptation d'un transfert). La reparation est prouvee par 15 mesures du banc du correcteur (deja lues dans S42.fix.json) mais pas reconfirmee a l'ecran ce passage",
+      "ecran_manquant": true
+    },
+    {
+      "was": "Le Fehlschlag de Kowalski (motif exige avant le geste) et sa notification (Team + Dispo)",
+      "wo": "ligne en litige sur P-S41-BAHNHOF-NORD, cote employe puis cote Team",
+      "erwartet": "bouton ferme sans motif, notification au fait/Baustelle sans nommer de coupable",
+      "gelesen": "non joue — depend de la remise partielle ci-dessus, jamais atteinte ce passage",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Chat (TransaktionsChat), Dateien/Postfach (photo du carton), Fahrgemeinschaft/Durchführung inchanges",
+      "wo": "KOMMUNIKATION > Mitteilungen ; PLANUNG > Baustellen-Postfach ; UNTERKUNFT & FAHRTEN > Fahrgemeinschaft ; KOMMUNIKATION > Durchführung",
+      "erwartet": "1 message lu, 1 photo horodatee, les deux ecrans identiques avant/apres",
+      "gelesen": "non relus ce passage — budget de la voie epuise par la confirmation du transfert",
+      "ecran_manquant": false
+    }
+  ],
+  "gesaet": [
+    "Material-QR > Artikel : 6 unites de P-ART-WESTE sorties vers P-MA-KOWALSKI sur P-S41-BAHNHOF-NORD, puis transferees en integralite vers P-MA-YILMAZ sur P-S41-BRUECKE-SUED (Lager reste a 18, B=6 avant toute remise partielle) — sol partage, LAISSE (utile a la campagne et au prochain passage, qui n'aura plus qu'a jouer la remise partielle si un chemin d'ecran cote employe est trouve)"
+  ],
+  "sonde": "scripts/v10/schirm/proben/s42-confirmation-voie5.schirm.mjs",
+  "joue_par": "voie5, port 4198, couloir de profil s100-voie5, lot {S03, S41, S42}"
+}

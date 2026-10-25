@@ -1,0 +1,91 @@
+{
+  "joue_le": "2026-09-11T16:31:23.589Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-teamleiter",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-teamleiter",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-29T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-teamleiter",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session teamleiter connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-29|teamleiter|0 · Aufgabe blockiert ; Organisation zurücknehmen ; Prüfung aufheben : FAIL — Aufgabe bloquée ou cycle Prüfung/aufheben non relus"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-06|teamleiter|0 · Frist dépassée sur une Aufgabe ; Prüfung : Geprüft / Unzureichend → co : BLOCKED — « supprimés » n'a aucune porte côté Teamleiter (BerichteBlock : le 🗑 reste réservé à la Geschäftsführung et à l'Administrator, vérifié à l'écran — aucun bouton Löschen sur les rapports) ; le reste (Frist dépassée, cycle Prüfung complet, archivage/restauration) a été posé et relu"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_koordination_alle_aufgaben": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 32
+        },
+        "navi_wahl_koordination_berwachung": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 32
+        },
+        "geste:2026-09-29|teamleiter|0": {
+          "statut": "FAIL",
+          "lu": {
+            "aufgabe_bloquee": {
+              "ok": true,
+              "ouvert": true,
+              "role_choisi": true,
+              "titel_pose": true,
+              "zuweisen_clique": true,
+              "pose_relue": true,
+              "formulaire_referme": false,
+              "blockiert_clique": true
+            },
+            "cycle_pruefung_aufheben": {
+              "ok": false,
+              "motif": "bouton « Aufgabe zuweisen » introuvable (2e essai)"
+            },
+            "organisation_zuruecknehmen": {
+              "ok": false,
+              "a_des_taches_acceptees": false,
+              "motif": "aucune Organisation « akzeptiert » trouvée à reprendre — aucune Abteilung n'a encore proposé de délai à ce stade de la campagne"
+            }
+          },
+          "grund": "Aufgabe bloquée ou cycle Prüfung/aufheben non relus"
+        },
+        "navi_wahl_koordination_koordination": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 32
+        },
+        "geste:2026-10-06|teamleiter|0": {
+          "statut": "BLOCKED",
+          "lu": {
+            "cycle_pruefung": {
+              "ok": true,
+              "frist_lue": true,
+              "unzureichend_pose": true,
+              "unzureichend_lu": true,
+              "geprueft_final_lu": true
+            },
+            "berichte": {
+              "ok": true,
+              "archive_pose": true,
+              "restaure_tente": false,
+              "bouton_supprimer_offert": false,
+              "titre": "Wochenbericht KW 40 — Koordination (sonde VT2609)"
+            }
+          },
+          "grund": "« supprimés » n'a aucune porte côté Teamleiter (BerichteBlock : le 🗑 reste réservé à la Geschäftsführung et à l'Administrator, vérifié à l'écran — aucun bouton Löschen sur les rapports) ; le reste (Frist dépassée, cycle Prüfung complet, archivage/restauration) a été posé et relu"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

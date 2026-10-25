@@ -1,0 +1,70 @@
+{
+  "joue_le": "2026-09-05T00:26:59.768Z",
+  "mode": "DEPLOY",
+  "etapes": [
+    {
+      "nom": "P1 eslint (331 fichier(s) — liste trop longue pour le shell, repli INTEGRAL)",
+      "ok": true,
+      "exit": 0,
+      "duree_s": 151,
+      "queue": "[BABEL] Note: The code generator has deoptimised the styling of C:\\Users\\wilfr\\josan-app\\src\\legacy\\App.jsx as it exceeds the max of 500KB."
+    },
+    {
+      "nom": "P2 vitest (suite complète)",
+      "ok": true,
+      "exit": 0,
+      "duree_s": 221,
+      "queue": " RUN  v4.1.10 C:/Users/wilfr/josan-app\n Test Files  1225 passed (1225)\n      Tests  16387 passed (16387)\n   Start at  02:29:33\n   Duration  218.73s (transform 40.23s, setup 0ms, import 429.10s, tests 129.87s, environment 196ms)",
+      "bilanz": "Tests 16387 passed (16387)"
+    },
+    {
+      "nom": "P3 build",
+      "ok": true,
+      "exit": 0,
+      "duree_s": 5,
+      "queue": "> josan-app@0.0.0 build\n> vite build && node scripts/sw-version.mjs\nvite v8.1.4 building client environment for production...\n\u001b[2K\rtransforming...✓ 821 modules transformed.\nrendering chunks...\ncomputing gzip size...\ndist/index.html                                    10.17 kB │ gzip:   3.54 kB\ndist/assets/pdf.worker.min-CHFwMXne.mjs         1,262.39 kB\ndist/assets/pdf.worker.min-C8Ts8bNu.js              0.06 kB │ gzip:   0.08 kB\ndist/assets/typeof-B5XbjTb1.js                      0.27 kB │ gzip:   0.16 kB\ndist/assets/kontakt-Dh5185O1.js                     0.29 kB │ gzip:   0.19 kB\ndist/assets/baustellen-adresse-CMGpjStV.js          0.34 kB │ gzip:   0.23 kB\n  … 109 ligne(s) omise(s) au milieu (la Porte garde la TETE, qui nomme la cause, et la QUEUE — n436) …\n\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/antraege/components/MaSonstigeAntraege.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/antraege/index.js, dynamic import will not move module into another chunk.\n\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/anschlaege/components/SchwarzesBrett.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/anschlaege/index.js, dynamic import will not move module into another chunk.\n\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/anschlaege/components/MaAnschlaege.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/anschlaege/index.js, dynamic import will not move module into another chunk.\n\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/material/components/MaterialVerfolgung.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/material/index.js, dynamic import will not move module into another chunk.\n\u001b[33m[INEFFECTIVE_DYNAMIC_IMPORT] \u001b[0msrc/modules/material/components/MaterialMaBereich.jsx is dynamically imported by src/legacy/App.jsx but also statically imported by src/modules/material/index.js, dynamic import will not move module into another chunk.\n\u001b[33m[PLUGIN_TIMINGS] \u001b[0mYour build spent significant time in plugins. Here is a breakdown:\n  - vite:terser (32%)\n  - vite:asset (17%)\n  - vite:css-post (16%)\n  - vite:build-import-analysis (15%)\n  - vite:worker (13%)\nSee https://rolldown.rs/reference/InputOptions.checks#plugintimings for more details."
+    },
+    {
+      "nom": "P4 l'Œil (matrice vs référentiel)",
+      "ok": true,
+      "exit": 0,
+      "duree_s": 13,
+      "queue": "OEIL: sol PROPRE — vite preview 5956 sur http://localhost:4248 (le port habituel 4173 etait pris : 4173 — le port 4173 est PRIS (bind refuse) alors que rien n'y repond en HTTP — un serveur d'autrui y monte ou s'y tait (n436 ①)).\n  vert  anmeldung.handy.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.tablette.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\n  vert  anmeldung.arbeitsplatz.hell  L1:ok L2:ok L3:ok L4:ok L5:ok L6:ok pixels:IDENTIQUES\nOEIL: VERT. Rapport: docs/AUTOPILOT/V10/OEIL-LETZTER-LAUF.json"
+    },
+    {
+      "nom": "P5 SCHIRM (ticket local)",
+      "ok": false,
+      "exit": null,
+      "duree_s": 3003,
+      "queue": "  fenetre : REELLE (non headless) — le coffre colle au clavier depuis le presse-papiers de Windows, que Chrome headless ne lit pas (collage mesure a 0 signe, 03.09)\n  profil : connexion DANS LA FENETRE (coffre) — couloir « PORTE-P5 » sans session copiee, formulaire de connexion tenu, coffre pose : la session naitra DANS cette fenetre, avec sa propre famille de refresh token — le maitre de Wilfrid n'est pas touche (K-1715 §2)\n  profil : porte « Profil wählen » rencontree — clic sur « Administrator » RENDU\n  profil : apres connexion, l'ecran dit « angemeldet » — la barre laterale est rendue : l'app ne se rend pas sans session\n  profil : C:\\Users\\wilfr\\JosanV10\\couloirs\\profil-PORTE-P5\n  profil : session VIVANTE a l'ECRAN (etat « angemeldet » apres 0 s sur 150 s accordees) — la barre laterale est rendue : l'app ne se rend pas sans session\n  profil : le jeton du disque dit « absent » — aucune cle sb-<ref>-auth-token portant un access_token non vide [n°379 : il ne decide rien]\n  ROUGE a9-r01-lohn-monat-themen  28/35 assertions\n        NON: P-R01-VOLLZEIT est introuvable dans la barre des mois — visités : September 2026 (dernier mois ouvert : September 2026, 0 ligne(s))\n        NON: [depart(light) @ handy360] aucun texte sous le contraste 4.5:1 — 2 fautif(s) sur fond PLEIN : [{\"texte\":\"✓ abschlussbereit\",\"ratio\":4.5,\"encre\":[62,122,76],\"fond\":[234,242,235]},{\"texte\":\"BEREIT\",\"ratio\":4.36,\"encre\":[62,122,76],\"fond\":[241,236,226]}] ; 155 texte(s) ecarte(s) faute de fond lisible (degrade ou image)\n        NON: [depart(light) @ tablette768] aucun texte sous le contraste 4.5:1 — 2 fautif(s) sur fond PLEIN : [{\"texte\":\"✓ abschlussbereit\",\"ratio\":4.5,\"encre\":[62,122,76],\"fond\":[234,242,235]},{\"texte\":\"BEREIT\",\"ratio\":4.36,\"encre\":[62,122,76],\"fond\":[241,236,226]}] ; 155 texte(s) ecarte(s) faute de fond lisible (degrade ou image)\n        NON: [depart(light) @ arbeitsplatz1440] aucun texte sous le contraste 4.5:1 — 2 fautif(s) sur fond PLEIN : [{\"texte\":\"✓ abschlussbereit\",\"ratio\":4.5,\"encre\":[62,122,76],\"fond\":[234,242,235]},{\"texte\":\"BEREIT\",\"ratio\":4.36,\"encre\":[62,122,76],\"fond\":[241,236,226]}] ; 155 texte(s) ecarte(s) faute de fond lisible (degrade ou image)\n  … 256 ligne(s) omise(s) au milieu (la Porte garde la TETE, qui nomme la cause, et la QUEUE — n436) …\n        NON: S62 : la session arrive connectee — aucune barre de travail en 25s — dernier ecran lu : « Kein Mitarbeiter-Datensatz Dieses Konto ist mit keinem Mitarbeiter verknüpft. Bitte wende dich an die Disposition. p-rolle-mitarbeiter@josan-test.invalid Abmeld »\n  ROUGE s63-glocke-negativer-befund-sprache  0/1 assertions\n        NON: S63 : la session arrive connectee — aucune barre de travail en 25s — dernier ecran lu : « Kein Mitarbeiter-Datensatz Dieses Konto ist mit keinem Mitarbeiter verknüpft. Bitte wende dich an die Disposition. p-rolle-mitarbeiter@josan-test.invalid Abmeld »\n  ROUGE s64-aufgabe-abteilung-annimmt  0/1 assertions\n        NON: S64 : la session arrive connectee — aucune barre de travail en 25s — dernier ecran lu : « Kein Mitarbeiter-Datensatz Dieses Konto ist mit keinem Mitarbeiter verknüpft. Bitte wende dich an die Disposition. p-rolle-mitarbeiter@josan-test.invalid Abmeld »\n  ROUGE s65-note-folgt-entscheidung  0/1 assertions\n        NON: S65 : la session arrive connectee — aucune barre de travail en 25s — dernier ecran lu : « Kein Mitarbeiter-Datensatz Dieses Konto ist mit keinem Mitarbeiter verknüpft. Bitte wende dich an die Disposition. p-rolle-mitarbeiter@josan-test.invalid Abmeld »\n  ROUGE s66-s70-terrain-voie4  0/1 assertions\n        NON: la session arrive connectee — aucune barre de travail en 25s — dernier ecran lu : « Kein Mitarbeiter-Datensatz Dieses Konto ist mit keinem Mitarbeiter verknüpft. Bitte wende dich an die Disposition. p-rolle-mitarbeiter@josan-test.invalid Abmeld »\n  ROUGE s71-75-mitarbeiter-seite  2/4 assertions\n        NON: s71/s72 : onglet « Chat » atteint cote Mitarbeiter\n        NON: s71 : l'ecran KraftstoffAnfrage (Stepper) est atteint cote Mitarbeiter — bouton « Kraftstoff » introuvable sous Material/Anträge",
+      "zeit_ueberzogen": true,
+      "budget_min": 50,
+      "coupure": "ETIMEDOUT",
+      "waisen": "enfant(s) du shell 26972 abattu(s) : 14988"
+    }
+  ],
+  "verdict": "ROUGE",
+  "p4_boden": {
+    "eigen": false,
+    "grund": "P4 ne prend plus de sol (K-1803) : l'Œil monte le sien sur un port libre et l'abat dans son finally — le serveur que la Porte montait sur 4173 n'etait plus repris par personne depuis K-1741"
+  },
+  "perimeter": {
+    "anker": "035690e5122bd9835b66ff18d1bed28c60783966",
+    "dateien": 489
+  },
+  "p5_profil": {
+    "couloir": "PORTE-P5",
+    "chemin": "C:\\Users\\wilfr\\JosanV10\\couloirs\\profil-PORTE-P5",
+    "ohne_sitzung": true
+  },
+  "schirm_befund": [
+    {
+      "marche": "P5",
+      "attribution": "VERALTET",
+      "motif": "le rapport SCHIRM-PORTE-P5.json a ete joue le 2026-09-04T17:24:08.919Z, AVANT le debut de ce lauf (2026-09-05T00:26:59.768Z) : la marche P5 n a pas ecrit le sien (coupee ou abattue) — ce rapport est celui d un lauf precedent, il ne dit RIEN de celui-ci.",
+      "rapport": "SCHIRM-PORTE-P5.json",
+      "joue_le": "2026-09-04T17:24:08.919Z"
+    }
+  ],
+  "commit_gruen": "035690e5122bd9835b66ff18d1bed28c60783966"
+}

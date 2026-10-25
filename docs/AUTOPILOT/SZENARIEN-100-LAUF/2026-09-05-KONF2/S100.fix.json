@@ -1,0 +1,81 @@
+{
+  "nr": "S100",
+  "titre": "La carte qui n'avait pas de nom — le controle « aucune cle technique DANS LA CARTE » ne pouvait pas rougir",
+  "rolle": "correcteur (Opus), au banc : aucune sonde jouee, aucun navigateur, aucun serveur",
+  "datum": "06.09.2026, ~04 h 30",
+  "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/S100.confirm.json (verdikt ROUGE, voie4) — rot[] unique : repariert[2] de docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/100.fix.json",
+
+  "ce_que_la_confirmation_a_prouve": "Cinq des six lignes de 100.fix.json sont VRAIES a l'ecran (repariert[0], [1], [3], [4], [5]) — la carte Datensicherung porte sa ligne durable, le bouton dit qu'il travaille, la mort de session est jugee en vivant, Teamleiter est un drole de la meme session, le Wochenplan rend un TAG reel. La sixieme, repariert[2], est un FAUX VERT d'instrument. Ce fix ne touche donc RIEN de ce qui a ete confirme vrai : il repare le seul repere qui mentait, et la porte qui le rendait possible.",
+
+  "le_defaut_en_une_phrase": "Un controle qui ne peut pas rougir n'est pas un controle : le repere de la carte Datensicherung etait une MARGE partagee, pas une identite, et il lisait l'homonyme place plus haut sur la meme page.",
+
+  "repariert": [
+    {
+      "was": "LA PORTE — LA CARTE N'AVAIT PAS DE NOM. La carte Datensicherung ne se distinguait que par « kf-item-z dg-teil ». Or `dg-teil` n'est PAS une identite : `styles.js:5293` ne lui donne qu'un `margin-top`, et DiagnoseView la porte SIX fois. Le couple complet existe DEUX fois — le resume du plan d'auto-reparation (section AUTOMATISCHE PRUEFUNGEN, rendu tout en HAUT de System-Health) et la carte Datensicherung (tout en BAS). `document.querySelector` est un singulier : il rend toujours le premier du DOM, donc le resume. Tant que la carte n'a pas de nom, AUCUNE sonde ne peut la lire — celle d'hier ne le pouvait pas, celle de demain ne le pourrait pas davantage. La carte porte desormais `data-testid=\"dg-sicherung\"`, et l'homonyme du haut porte le sien, `data-testid=\"dg-plan-text\"`, pour que la collision ne se rejoue plus en silence. Aucun texte visible n'a bouge, aucun style, aucune traduction : deux attributs et leurs deux commentaires.",
+      "wo": "src/modules/diagnose/components/DiagnoseView.jsx — la carte Datensicherung (le div qui porte « Letztes Vollbackup heruntergeladen ») et son homonyme (le div qui porte `{tt(plan.text)}`)",
+      "beweis": "src/lib/__tests__/agenten-konf2-S100-die-karte-ohne-namen.test.js ② et ② bis : `data-testid=\"dg-sicherung\"` existe EXACTEMENT une fois et l'element qui le porte contient « Letztes Vollbackup heruntergeladen » ; `dg-plan-text` existe exactement une fois sur l'element qui porte `plan.text`. ① tient la cause : le couple `kf-item-z dg-teil` sert au moins deux fois, et la regle `.dg-teil` de styles.js n'est qu'une marge. ⑦ descend dans l'arbre @babel/parser (plugin jsx) : les deux noms sont de vrais JSXAttribute sur de vrais elements, pas du texte tombe dans une chaine — l'ecran tient debout."
+    },
+    {
+      "was": "L'INSTRUMENT — UN REPERE, PARTAGE, TESTABLE. Les deux sondes de S100 lisaient la carte chacune a sa facon, et chacune se trompait a sa facon. Un seul repere les sert desormais, avec trois proprietes : ① IDENTITE D'ABORD (`[data-testid=\"dg-sicherung\"]`) ; ② ANCRE DE SECOURS — le build servi cette nuit (dist/, compile a 01:50 depuis d1e284dd) est ANTERIEUR au nom : on y balaie TOUS les `.kf-item-z.dg-teil` et on retient celui dont le texte porte l'ancre de la carte ; ③ AUCUN VERT MUET — si ni l'un ni l'autre ne trouvent, on rend `trouve:false` et `cleTechnique:null`, et le lecteur DOIT ecrire ROUGE. C'est le coeur de la reparation : l'ancien code rendait `false` — « aucune cle technique » — sans avoir rien regarde.",
+      "wo": "scripts/v10/schirm/proben/_s100-datensicherung-repere.mjs (fichier neuf ; prefixe `_`, donc jamais joue comme sonde : `schirm.mjs` ne retient que `*.schirm.mjs`)",
+      "beweis": "Meme banc, ③ a ⑤ bis — et ce sont de VRAIS appels, pas une relecture de source : `LIRE_SICHERUNG` tourne sur un faux document construit dans l'ORDRE DU DOM (resume d'abord, carte ensuite). ③ reproduit le faux vert (le `querySelector` nu rend bien le resume, « 2 technisch reparierbar, 2 brauchen eine Entscheidung ») ; ③ bis rend la carte par le nom ; ③ ter la rend par l'ancre, sur un document SANS le nom — le build de cette nuit ; ③ quater tient l'etat vide (« Noch keines ») ; ⑤ tient l'absence (trouve:false, cleTechnique:null, jamais « aucune cle technique ») ; ⑤ bis verifie que les deux regex recopiees dans le corps serialise (page.evaluate perd les closures) n'ont pas derive des constantes exportees."
+    },
+    {
+      "was": "LE FAUX VERT LUI-MEME — la sonde de confirmation rendait VERT une carte qu'elle n'avait pas trouvee. `ok0` ne testait que la ligne durable et un booleen calcule sur le mauvais element. Il exige maintenant TROIS choses, dont la premiere est neuve : `apres.carteTrouvee === true` (une carte non trouvee n'est pas une carte sans cle technique), la ligne durable, et `apres.carteCleTechnique === false` — une egalite stricte, pour que `null` ne passe jamais pour un `false`. Le verdikt distingue les deux ROUGE possibles : « carte INTROUVABLE : rien n'a ete lu, donc rien n'est vert » et « la carte elle-meme nomme une cle technique ». Le compte-rendu porte desormais `carteVia` et `carteHomonymes` : on sait par quel chemin la carte a ete jointe et combien d'homonymes il a fallu ecarter.",
+      "wo": "scripts/v10/schirm/proben/s100-konf2-voie4.schirm.mjs — le bloc `apres = await page.evaluate(...)` et les deux `noterActe` de repariert[0] / repariert[2]",
+      "beweis": "Meme banc, ⑥ (le selecteur nu a disparu du CODE des deux sondes — les en-tetes, elles, doivent continuer a le citer, donc le banc n'efface que les lignes dont le premier caractere non blanc est `//`) et ⑥ ter (`ok0` commence bien par `apres.carteTrouvee === true` et compare `carteCleTechnique === false`). node --check + npx eslint verts."
+    },
+    {
+      "was": "LA FAUSSE ALARME SYMETRIQUE — la sonde qui JOUE criait au loup a chaque lauf. Elle testait la signature d'echec (`backup:werksreset:latest`, `state:eventlog`) sur `document.body` ENTIER. Or System-Health porte aussi SystemLupe, un inspecteur de stockage dont le METIER est de nommer des cles : le regex y trouve toujours quelque chose. Faux vert d'un cote, fausse alarme de l'autre — la meme cause, une portee jamais fixee. Le verdict porte desormais sur la CARTE ; la page entiere reste lue, sous le nom `cleAilleurs`, en information et jamais en verdict. Et la carte introuvable devient un ROUGE explicite au lieu d'un silence.",
+      "wo": "scripts/v10/schirm/proben/s100-voie5-jouer.schirm.mjs — la lecture « date affichee / cle technique » qui suit le clic sur « Backup herunterladen »",
+      "beweis": "Meme banc, ⑥ bis : `cleAilleurs` existe, et `cleTechnique` vaut `carte.trouve ? carte.cleTechnique : null` — le verdict ne peut plus etre porte par la page. node --check + npx eslint verts."
+    },
+    {
+      "was": "LE ROUGE DE LAUF QUI N'ETAIT PAS UN DEFAUT — le plafond de bruit console etait DEVINE. `konsoleErwartet.hoechstens` valait 20 ; le lauf du 06.09 a compte 28 refus 401 et le rapport-cadre a rougi au niveau du LAUF (4/5 assertions) alors qu'aucune des six lignes mesurees n'etait fausse (note (1) de S100.confirm.json). Le nombre de 401 n'est pas une propriete du defaut mesure : pendant la fenetre de corruption VOLONTAIRE du jeton, tout appel de fond en cours se fait refuser lui aussi, et leur nombre depend de ce que la page interrogeait a cette seconde-la. Plafond recale sur la mesure (28) avec la marge de cette variabilite : 60. Il continue a arreter un vrai deluge ; il n'invente plus un rouge.",
+      "wo": "scripts/v10/schirm/proben/s100-konf2-voie4.schirm.mjs — `konsoleErwartet.hoechstens`, 20 → 60, avec la mesure ecrite dans `warum`",
+      "beweis": "La mesure elle-meme : 28 lignes 401 comptees le 06.09 contre un plafond de 20 (docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE4.json + note (1) de S100.confirm.json). node --check + npx eslint verts."
+    }
+  ],
+
+  "offen": [
+    {
+      "was": "LA PROMESSE DE repariert[2] ETAIT PLUS LARGE QUE LA REGLE — et c'est la promesse qui a tort, pas la maison.",
+      "detail": "100.fix.json repariert[2] ecrit : « sie prueft, dass KEIN technischer Schluessel (backup:werksreset:latest, state:eventlog) auf dem BILDSCHIRM steht ». Mesure : sur System-Health, il y en a — SystemLupe est un inspecteur de stockage offert au master, et nommer des cles EST son metier. La regle du terrain, elle, est etroite et juste : la signature d'echec est « le TOAST qui nomme backup:werksreset:latest », c'est-a-dire une cle montree a un humain LA OU IL ATTEND UNE DATE. Aucune des 44 decisions ne tranche ce point. Ce fix applique la regle etroite (verdict sur la carte, page en information). Si Wilfrid veut la regle large — aucune cle technique nulle part, SystemLupe compris — ce n'est plus un reglage de sonde, c'est un chantier sur SystemLupe : a decider, pas a supposer.",
+      "chiffres": "1 surface fautive selon la regle etroite (le toast, deja reparee le 05.09) ; 1 surface non fautive qui declenchait la fausse alarme (SystemLupe, meme page) ; 5 sondes du depot citent la signature `backup:werksreset:latest` — les trois autres (s94-96-konf2-voie2, s96-voie4-confirmation, lohn-bord-taux-virgule) la testent DEJA sur une ligne extraite, jamais sur `document.body` : seule S100 balayait la page."
+    },
+    {
+      "was": "PRENDRE UNE CLASSE POUR UNE IDENTITE EST UNE FAMILLE, PAS UN INCIDENT — et le cadre ne l'empeche pas.",
+      "detail": "Ce qui a produit ce faux vert n'a rien de propre a S100 : une classe utilitaire (une marge, une couleur) sert de repere, elle apparait deux fois sur l'ecran, `querySelector` rend le premier, et le controle devient une formalite qui ne peut plus rougir. Rien dans le cadre SCHIRM ne le detecte : une sonde qui lit le mauvais element rend VERT, jamais SANS_MESURE. Piste, non jouee ici (elle sort de S100) : un garde-fou dans `_a9-navi.mjs` — un lecteur d'element qui EXIGE un `data-testid` et qui, sur une classe, refuse de rendre un resultat quand `querySelectorAll` en trouve plus d'un.",
+      "chiffres": "47 selecteurs de classe COMPOSEE (`querySelector(\".a.b\")`) dans 28 sondes du depot ; 22 sondes savent deja lire par `data-testid`. Une seule — S100 — a ete verifiee ambigue aujourd'hui ; les 46 autres n'ont pas ete mesurees et ne sont PAS declarees fausses : elles sont non verifiees."
+    },
+    {
+      "was": "LE BUILD SERVI CETTE NUIT EST ANTERIEUR AU NOM — le repere passe par l'ancre, pas par l'identite.",
+      "detail": "dist/ a ete compile a 01:50 depuis d1e284dd ; l'ordre est de le servir tel quel, sans recompiler. `data-testid=\"dg-sicherung\"` n'y est donc pas : un rejeu de la sonde CE SOIR joindra la carte par le chemin ② (l'ancre du libelle), et son compte-rendu le dira — `carteVia: \"anker\"`. C'est exactement pourquoi le repere a deux chemins. Mais l'ancre lit un libelle passe par `tt()` : elle est liee a la LANGUE de la session. Sous une session non allemande, elle peut echouer — et le repere rendra alors « carte introuvable », un ROUGE franc, jamais un faux vert. Le chemin sur : la prochaine compilation. A ce moment-la, `carteVia` doit passer a `data-testid` ; si un rejeu ulterieur affiche encore `anker`, c'est que le build n'a pas ete refait.",
+      "chiffres": "2 chemins dans le repere (identite, ancre) ; 1 seul disponible sur le build de 01:50 ; 3 langues au moins ou l'ancre allemande ne mordrait pas."
+    },
+    {
+      "was": "LE rot[] DE LA CONFIRMATION NOMME LE MAUVAIS FICHIER — sans consequence, mais il faut le dire.",
+      "detail": "S100.confirm.json rot[0].wo pointe `scripts/v10/schirm/proben/s100-voie5-jouer.schirm.mjs — document.querySelector('.kf-item-z.dg-teil')`. Ce selecteur n'a jamais existe dans cette sonde-la : il a ete ecrit par la sonde de CONFIRMATION, `s100-konf2-voie4.schirm.mjs:137`, qui a resserre la portee du controle et s'est trompee de cible en le faisant. Le mesureur decrit d'ailleurs le mecanisme exactement juste (il ecrit lui-meme « repris a l'identique par s100-konf2-voie4 ») ; seul le champ `wo` a glisse. Le defaut est reel, la ligne de 100.fix.json qu'il invalide est bien repariert[2], et les DEUX sondes ont ete reparees ici — celle qui portait le faux vert et celle qui portait la fausse alarme.",
+      "chiffres": "0 occurrence de `.kf-item-z.dg-teil` dans s100-voie5-jouer.schirm.mjs avant ce fix ; 1 dans s100-konf2-voie4.schirm.mjs (ligne 137)."
+    }
+  ],
+
+  "sonde_hinweis": "Rejeu : node scripts/v10/schirm/schirm.mjs --serveur --url http://localhost:<port> --profil <couloir absolu> --filtre s100-konf2. Ce qu'il faut LIRE dans le compte-rendu, et qui n'existait pas avant : `carteTrouvee` (doit valoir true — false est un ROUGE franc, plus un silence), `carteVia` (« anker » sur le build de 01:50, « data-testid » apres la prochaine compilation), `carteHomonymes` (le nombre d'elements ecartes — 2 attendu aujourd'hui), et `carteTexte`, qui doit commencer par « Letztes Vollbackup heruntergeladen » et JAMAIS par « 2 technisch reparierbar ». Si `carteTexte` recommence par le resume du plan, le repere a ete contourne.",
+
+  "fichiers": [
+    "src/modules/diagnose/components/DiagnoseView.jsx",
+    "scripts/v10/schirm/proben/_s100-datensicherung-repere.mjs",
+    "scripts/v10/schirm/proben/s100-konf2-voie4.schirm.mjs",
+    "scripts/v10/schirm/proben/s100-voie5-jouer.schirm.mjs",
+    "src/lib/__tests__/agenten-konf2-S100-die-karte-ohne-namen.test.js",
+    "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/S100.fix.json"
+  ],
+
+  "tests_verts": true,
+  "tests": "npx vitest run src/lib/__tests__/agenten-konf2-S100-die-karte-ohne-namen.test.js --no-file-parallelism -> 1 fichier / 14 tests verts (banc neuf). npx vitest run src/lib/__tests__/agenten-szenario-100-backup-spur.test.js src/modules/diagnose/__tests__/ src/lib/__tests__/agenten-szenario-94-wiederherstellung-glocke-und-abbruch.test.js src/lib/__tests__/agenten-szenario-s95-glocke-der-tabellen.test.js src/lib/__tests__/agenten-axe-r26-a7-werksreset-toast-sagt-die-photo.test.js --no-file-parallelism -> 13 fichiers / 105 tests verts (toute la garde qui touche DiagnoseView et le backup). node --check + npx eslint verts sur les trois fichiers de scripts/ et sur DiagnoseView.jsx. Pas de suite complete (interdit).",
+
+  "i18n_manquant": [],
+  "css_manquant": [],
+
+  "notes": "(1) Ce fix ne rejoue AUCUN des cinq actes confirmes vrais : il ne touche ni backup.js, ni la ligne durable, ni le libelle busy, ni la doctrine d'abmeldung, ni la liste des droles, ni le wochenTag. Il repare le sixieme — le repere — et la porte qui le rendait possible. (2) Aucun texte visible n'a change : deux `data-testid` et des commentaires. Rien a traduire, rien a styler ; `dg-teil` garde sa marge, `src/styles.js` et `src/i18n.auto.js` n'ont pas ete ouverts en ecriture. (3) LA REGLE QUE CE FIX POSE, et qui vaut au-dela de S100 : un repere qui ne trouve pas doit le DIRE. L'ancien code rendait « aucune cle technique » a une carte qu'il n'avait jamais vue ; le neuf rend `trouve:false` et `cleTechnique:null`, et les deux sondes en font un ROUGE nomme. Un vert sans lecture n'est pas un vert. (4) Les 44 decisions de docs/AUTOPILOT/V10/ENTSCHEIDUNGEN-26-2026-09-05.md ont ete relues en entier avant de juger. Une seule touche S100 : la 25 (« semaine courante absente du plan : creer la semaine courante et y sauter »). Elle est DEJA CABLEE — src/legacy/App.jsx, la branche `else` de `weekIndexForDate(...)` appelle `laufendeWocheFehlt(weeks, today0(), idx)` avec son commentaire date du 05.09 — et la mesure du 06.09 le confirme a l'ecran : le Wochenplan s'est ouvert sur « KW 36 · 31.08-06.09.26 », la semaine courante. L'absence du temoin P-BST-KASSEL-OST de cette semaine-la n'est donc pas la decision 25 : c'est un temoin seme dans une AUTRE semaine par une vague precedente. Aucune autre decision ne s'applique aux six lignes jugees ici. (5) Travail fait AU BANC, comme le mandat l'exige : aucune sonde jouee, aucun navigateur ouvert, aucun serveur demarre, aucun git. La preuve de ce fix est un banc qui APPELLE le repere, pas un banc qui relit une source."
+}

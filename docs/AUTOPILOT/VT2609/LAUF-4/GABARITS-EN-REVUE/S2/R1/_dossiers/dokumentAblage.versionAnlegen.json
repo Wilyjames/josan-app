@@ -1,0 +1,167 @@
+{
+ "tor": "dokumentAblage.versionAnlegen",
+ "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.versionAnlegen (src/lib/dokument/ablage.js:1417)",
+ "gestenSansRecette": 8,
+ "eingabeKeysFrequence": {
+  "id": 8,
+  "grund": 7,
+  "von": 8,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "mitarbeiter: ma:heute",
+  "einsatzleiter: plan",
+  "master: verlauf",
+  "einsatzleiter: glocke",
+  "statistiker: plan",
+  "gf: plan",
+  "lnb: plan"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-29|einsatzleiter|passage|dokumentAblage.versionAnlegen#kontrolle",
+  "akteur": {
+   "profil": "einsatzleiter",
+   "konto": "p-rolle-einsatzleiter"
+  },
+  "eingabe": {
+   "id": "dok-vt2609-ln-b01-kw48",
+   "grund": "LAUF 4, essai : Korrektur nach Rückmeldung",
+   "von": "Marek Wolf",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:dokumente"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marek Wolf : une version neuve chaînée du document (version suivante, état Entwurf, sans signatures ni libération ni distribution) ; la version de départ n'est pas touchée (dokumentAblage.versionAnlegen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-27|mitarbeiter|rueckweg|dokumentAblage.unterschreiben#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "von"
+   ],
+   "rezeptAnker": [
+    "dokument.unterschrift-speichern"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|ohne-g0|dokumentAblage.versionAnlegen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "von"
+   ],
+   "rezeptAnker": [
+    "dokument.neue-version"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|passage|dokumentAblage.versionAnlegen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "von",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "dokument.neue-version"
+   ]
+  },
+  {
+   "id": "2026-11-29|statistiker|falscher-akteur|dokumentAblage.versionAnlegen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "von",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "dokument.neue-version"
+   ]
+  },
+  {
+   "id": "2026-11-29|gf|veraltet|dokumentAblage.versionAnlegen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "von",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "dokument.neue-version"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|rueckweg|dokumentAblage.zustand#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "von"
+   ],
+   "rezeptAnker": [
+    "dokument.versenden"
+   ]
+  },
+  {
+   "id": "2026-12-04|lnb|recht-entzogen|dokumentAblage.versionAnlegen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "von",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "dokument.neue-version"
+   ]
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|ohne-m2|dokumentAblage.versionAnlegen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "von",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "dokument.neue-version"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

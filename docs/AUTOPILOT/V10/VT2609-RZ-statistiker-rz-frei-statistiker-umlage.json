@@ -1,0 +1,258 @@
+{
+  "joue_le": "2026-09-13T20:11:45.788Z",
+  "rapport": "VT2609-RZ-statistiker-rz-frei-statistiker-umlage.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-statistiker --filtre rz-frei-statistiker-umlage",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-frei-statistiker-umlage",
+      "origine": "VT2609 · geste libre du profil statistiker (FREIE-GESTEN.md) — StatistikBereich.jsx (EIGENE KOSTEN) et KostenInventar.jsx",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Statistiker connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-01|statistiker|11 · Umlage du Statistiker saisie en « aufteilen » à quatre décimales ; les : PASS — les huit Umlage du 01.10 viennent du semis J0 (le sol fait foi, REZEPTE §7.10) : elles sont RELUES ici avec leurs parts à quatre décimales, aucune neuvième n'est posée ; les sept modes sont relus dans le sélecteur « Verteilung » ET dans l'inventaire par catégorie ; le formulaire a été basculé en « aufteilen » avec deux parts à quatre décimales pour lire sa pastille de somme, puis remis au défaut SANS enregistrement"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "D7oI3j0T",
+          "seite": "D7oI3j0T",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "navi_wahl_statistik_kostenmodell": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 17
+        },
+        "kontext_zerstoert": 1,
+        "navi_wahl_statistik_kosten_zuordnung": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 17
+        },
+        "geste:2026-10-01|statistiker|11": {
+          "statut": "PASS",
+          "lu": {
+            "sektionen": [
+              "EIGENE KOSTEN ERFASSEN",
+              "EIGENE KOSTEN (12)",
+              "KOSTEN AUS DEN ABTEILUNGEN (42)"
+            ],
+            "eigene_kosten_n": 12,
+            "umlagen": [
+              "💶 Steuern (Umlage) 200,00 € Steuern & Versicherung (Kfz) 📅 01.10.26 ✂ VT2609-B01 Frankfurt 14.025% · VT2609-B02 Mannheim 18.885% · VT2609-B03 Karlsruhe 12.935% · VT2609-B04 Saarbrücken 10.76% · VT2609-B05 Darmstadt 18.62% · VT2609-B06 Nürnberg 14.795% · VT2609-B07 Kaiserslautern 9.98% ✏ Bearbeiten",
+              "💶 PSA & Kleidung (Umlage) 250,00 € PSA & Kleidung 📅 01.10.26 ✂ VT2609-B01 Frankfurt 14.024% · VT2609-B02 Mannheim 18.884% · VT2609-B03 Karlsruhe 12.936% · VT2609-B04 Saarbrücken 10.764% · VT2609-B05 Darmstadt 18.62% · VT2609-B06 Nürnberg 14.792% · VT2609-B07 Kaiserslautern 9.98% ✏ Bearbeiten Lösch",
+              "💶 Verpflegung (Umlage) 150,00 € Verpflegung 📅 01.10.26 ✂ VT2609-B01 Frankfurt 14.02% · VT2609-B02 Mannheim 18.8867% · VT2609-B03 Karlsruhe 12.9333% · VT2609-B04 Saarbrücken 10.76% · VT2609-B05 Darmstadt 18.62% · VT2609-B06 Nürnberg 14.7933% · VT2609-B07 Kaiserslautern 9.9867% ✏ Bearbeiten Löschen",
+              "💶 Ausbildung (Umlage) 200,00 € Ausbildung 📅 01.10.26 ✂ VT2609-B01 Frankfurt 14.025% · VT2609-B02 Mannheim 18.885% · VT2609-B03 Karlsruhe 12.935% · VT2609-B04 Saarbrücken 10.76% · VT2609-B05 Darmstadt 18.62% · VT2609-B06 Nürnberg 14.795% · VT2609-B07 Kaiserslautern 9.98% ✏ Bearbeiten Löschen",
+              "💶 Leasing (Umlage) 300,00 € Leasing (Fahrzeuge) 📅 01.10.26 ✂ VT2609-B01 Frankfurt 14.0233% · VT2609-B02 Mannheim 18.8833% · VT2609-B03 Karlsruhe 12.9367% · VT2609-B04 Saarbrücken 10.7633% · VT2609-B05 Darmstadt 18.62% · VT2609-B06 Nürnberg 14.7933% · VT2609-B07 Kaiserslautern 9.9801% ✏ Bearbeiten ",
+              "💶 Material (Umlage) 150,00 € Material 📅 01.10.26 ✂ VT2609-B01 Frankfurt 14.02% · VT2609-B02 Mannheim 18.8867% · VT2609-B03 Karlsruhe 12.9333% · VT2609-B04 Saarbrücken 10.76% · VT2609-B05 Darmstadt 18.62% · VT2609-B06 Nürnberg 14.7933% · VT2609-B07 Kaiserslautern 9.9867% ✏ Bearbeiten Löschen",
+              "💶 Verwaltung (Umlage) 250,00 € Verwaltung 📅 01.10.26 ✂ VT2609-B01 Frankfurt 14.024% · VT2609-B02 Mannheim 18.884% · VT2609-B03 Karlsruhe 12.936% · VT2609-B04 Saarbrücken 10.764% · VT2609-B05 Darmstadt 18.62% · VT2609-B06 Nürnberg 14.792% · VT2609-B07 Kaiserslautern 9.98% ✏ Bearbeiten Löschen",
+              "💶 Sonstiges (Umlage) 300,00 € Sonstiges 📅 01.10.26 ✂ VT2609-B01 Frankfurt 14.02% · VT2609-B02 Mannheim 18.8767% · VT2609-B03 Karlsruhe 12.9367% · VT2609-B04 Saarbrücken 10.7633% · VT2609-B05 Darmstadt 18.61% · VT2609-B06 Nürnberg 14.79% · VT2609-B07 Kaiserslautern 10.0033% ✏ Bearbeiten Löschen"
+            ],
+            "teile_gesamt": 56,
+            "teile_vier_dezimalen": 18,
+            "beispiel_vier_dezimalen": [
+              "18.8867",
+              "12.9333",
+              "14.7933",
+              "9.9867",
+              "14.0233",
+              "18.8833"
+            ],
+            "verteilung_optionen": [
+              "⚖ Pauschal auf alle Baustellen (nach Einsatztagen)",
+              "📊 Pauschal auf alle Baustellen (nach Umsatz)",
+              "🔢 Pauschal auf alle Baustellen (nach Schichten)",
+              "🟰 Pauschal auf alle Baustellen (gleichmäßig)",
+              "🎯 Direkt auf EINE Baustelle (A-Nr. oder Name)",
+              "✂ Auf mehrere Baustellen verteilen (%)",
+              "∅ Nicht umlegen (Gemeinkosten, keine Baustelle)"
+            ],
+            "verteilung_index": 5,
+            "modi_fehlend_im_formular": [],
+            "form_aufteilen": {
+              "ok": true,
+              "gewaehlt": "✂ Auf mehrere Baustellen verteilen (%)"
+            },
+            "aufteilung_zeilen": 0,
+            "aufteilung_pose": [],
+            "summe_chip": null,
+            "form_zurueckgesetzt": true,
+            "knoepfe": [
+              "STEUERUNG",
+              "Monat & Statistik",
+              "Kosten & Erlöse",
+              "STATISTIK",
+              "Rentabilität je Baustelle",
+              "Kosten-Zuordnung",
+              "Kostenmodell",
+              "Defizit-Analyse",
+              "PLANUNG",
+              "Wochenplan",
+              "Wochen-Übersicht",
+              "Wochenbilanz",
+              "Baustellen-Postfach",
+              "Datencenter",
+              "KOMMUNIKATION",
+              "Mitteilungen",
+              "MEINE AUFGABEN",
+              "Meine Aufgaben",
+              "PROJEKTMANAGEMENT",
+              "Projekte & Nachträge",
+              "PROTOKOLL",
+              "Dokumentation",
+              "TEAM",
+              "Mein Konto"
+            ],
+            "eigene_kosten_sektion": null,
+            "navi_inventar": "Kosten-Zuordnung",
+            "inventar": [
+              {
+                "kategorie": "Unterkunft & Miete",
+                "gewaehlt": "⚖ Pauschal auf alle Baustellen (nach Einsatztagen)",
+                "optionen_n": 7,
+                "ergebnis": "Direkt auf EINE Baustelle (A-Nr. oder Name)"
+              },
+              {
+                "kategorie": "Kraftstoff (tatsächlich ausgezahlt)",
+                "gewaehlt": "⚖ Pauschal auf alle Baustellen (nach Einsatztagen)",
+                "optionen_n": 7,
+                "ergebnis": "Direkt auf EINE Baustelle (A-Nr. oder Name)"
+              },
+              {
+                "kategorie": "Steuern & Versicherungen (Kfz)",
+                "gewaehlt": "⚖ Pauschal auf alle Baustellen (nach Einsatztagen)",
+                "optionen_n": 7,
+                "ergebnis": "Pauschal auf alle Baustellen (nach Einsatztagen)"
+              },
+              {
+                "kategorie": "Material",
+                "gewaehlt": "🎯 Direkt auf EINE Baustelle (A-Nr. oder Name)",
+                "optionen_n": 7,
+                "ergebnis": "Direkt auf EINE Baustelle (A-Nr. oder Name)"
+              },
+              {
+                "kategorie": "Fremdleistung",
+                "gewaehlt": "⚖ Pauschal auf alle Baustellen (nach Einsatztagen)",
+                "optionen_n": 7,
+                "ergebnis": "Direkt auf EINE Baustelle (A-Nr. oder Name)"
+              },
+              {
+                "kategorie": "Verpflegung",
+                "gewaehlt": "⚖ Pauschal auf alle Baustellen (nach Einsatztagen)",
+                "optionen_n": 7,
+                "ergebnis": "Pauschal auf alle Baustellen (nach Einsatztagen)"
+              },
+              {
+                "kategorie": "Freie Kategorien",
+                "gewaehlt": "⚖ Pauschal auf alle Baustellen (nach Einsatztagen)",
+                "optionen_n": 7,
+                "ergebnis": "Pauschal auf alle Baustellen (nach Einsatztagen)"
+              },
+              {
+                "kategorie": "Leasing & Miete",
+                "gewaehlt": "⚖ Pauschal auf alle Baustellen (nach Einsatztagen)",
+                "optionen_n": 7,
+                "ergebnis": "Pauschal auf alle Baustellen (nach Einsatztagen)"
+              },
+              {
+                "kategorie": "Ausbildung & Schulungen",
+                "gewaehlt": "⚖ Pauschal auf alle Baustellen (nach Einsatztagen)",
+                "optionen_n": 7,
+                "ergebnis": "Pauschal auf alle Baustellen (nach Einsatztagen)"
+              },
+              {
+                "kategorie": "PSA & Kleidung",
+                "gewaehlt": "⚖ Pauschal auf alle Baustellen (nach Einsatztagen)",
+                "optionen_n": 7,
+                "ergebnis": "Pauschal auf alle Baustellen (nach Einsatztagen)"
+              },
+              {
+                "kategorie": "Verwaltung",
+                "gewaehlt": "⚖ Pauschal auf alle Baustellen (nach Einsatztagen)",
+                "optionen_n": 7,
+                "ergebnis": "Auf mehrere Baustellen verteilen (%)"
+              }
+            ],
+            "inventar_zeilen": 11,
+            "inventar_alle_sieben": true
+          },
+          "grund": "les huit Umlage du 01.10 viennent du semis J0 (le sol fait foi, REZEPTE §7.10) : elles sont RELUES ici avec leurs parts à quatre décimales, aucune neuvième n'est posée ; les sept modes sont relus dans le sélecteur « Verteilung » ET dans l'inventaire par catégorie ; le formulaire a été basculé en « aufteilen » avec deux parts à quatre décimales pour lire sa pastille de somme, puis remis au défaut SANS enregistrement"
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 4
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-statistiker",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 0.1,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-13T21:11:48.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-statistiker\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 5,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 4,
+    "hochrechnung_je_tag": 40,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

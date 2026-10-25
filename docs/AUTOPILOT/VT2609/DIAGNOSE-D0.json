@@ -1,0 +1,38 @@
+{
+ "_": "VT2609 LAUF 3 · Diagnose D0 — lecture seule du staging avant le J0 (25.11.2026 à l'horloge de test). Aucune écriture.",
+ "erzeugt": "2026-10-08T20:46:17.314Z",
+ "cible": "staging",
+ "semaines": [
+  {
+   "semaine": "KW42",
+   "date": "2026-10-12",
+   "porteUnPlan": false,
+   "lignes": 0
+  },
+  {
+   "semaine": "KW43",
+   "date": "2026-10-19",
+   "porteUnPlan": false,
+   "lignes": 0
+  }
+ ],
+ "poidsClefs": [
+  {
+   "key": "state:eventlog",
+   "octets": 51772
+  },
+  {
+   "key": "state:eventlog_archiv",
+   "octets": 844647
+  },
+  {
+   "key": "state:notifv2",
+   "octets": 141025
+  }
+ ],
+ "tailleBase": [
+  {
+   "taille_base": "85 MB"
+  }
+ ]
+}

@@ -1,0 +1,98 @@
+{
+  "nr": "S75",
+  "titre": "Das Barème, das sich ändert und die Vergangenheit nicht anfasst — correction du ROUGE de confirmation KONF2 (06.09, correcteur Opus, au banc)",
+  "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/S75.confirm.json (verdikt ROUGE, 2 lignes vraies, 2 vraies pour moitie) + les mesures brutes de docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE5.json",
+  "resume": "Les deux moities manquantes avaient DEUX causes distinctes, et une seule est un defaut de l'application. L3 (« × Stammdaten ») est un FAUX ROUGE d'instrument, et le piege etait DEJA ecrit dans la maison depuis la veille (S21). Le constat dit « PRIORITAIRE » par le mesureur — le barème reste a 98 apres une remise au standard confirmee — est un VRAI defaut d'ecran, et la mesure qui l'a rendu porte la preuve de sa cause. L2 (« stufe ») n'etait ni faux ni casse : la couleur lue CONFIRMAIT le mecanisme au lieu de l'infirmer.",
+  "repariert": [
+    {
+      "was": "LE GESTE DESTRUCTIF QUI ECHOUAIT EN SILENCE — « ↺ Standard » du panneau Bewertungsregeln. C'est le constat que le mesureur a mis en tete de gesaet (« PRIORITAIRE, HORS DE CE LOT … CECI TOUCHE LES 66 MITARBEITER REELS »), et c'est le seul VRAI defaut d'application de ce lot. LA PREUVE EST DANS LA MESURE, ET CE N'EST PAS « 98 » : c'est que « 98 » ait pu etre LU APRES. Le seuil se lit dans l'<input> du panneau OUVERT ; or `setOffen(false)` est la ligne qui SUIT `await onReset()`. Un panneau encore ouvert une seconde apres la boite confirmee prouve que cette ligne n'a jamais ete atteinte : la promesse a rompu DANS `onReset` (`sSet` jette — collision n°428, refus serveur, tunnel) et RIEN ne l'a rattrapee. Ce bouton etait le seul geste destructif du panneau sans try/catch, quand son voisin « Speichern » — le MOINS grave des deux — en porte un depuis toujours ; l'asymetrie etait le defaut. L'operateur ne voyait rien : pas de toast, pas de rouge, pas de panneau qui se ferme, et un barème inchange qui a l'air d'avoir ignore le clic. Pose : try/catch avec toast d'echec (« Nicht gespeichert » + le motif — clefs deja traduites dans les six langues, AUCUNE clef neuve), et resynchronisation du formulaire sur ce que la porte a REELLEMENT rendu au lieu de laisser l'ancien chiffre a l'ecran comme s'il etait encore vrai.",
+      "wo": "src/modules/notation/components/StellungnahmeBereich.jsx — `RegelnPanel`, bouton « ↺ Standard » (try/catch + `setR(neu)`) et l'emballage `onReset` du parent, qui JETAIT la reponse de la porte (`regelnZuruecksetzen` rend deja `notationRegelnMitStandard(null)`) et la rend desormais",
+      "beweis": "src/modules/notation/__tests__/agenten-konf2-S75-das-barem-kam-nicht-zurueck.test.js, describes ① et ② — 7 tests. ① prouve que LA PORTE N'A JAMAIS ETE EN CAUSE : barème durci a 98 → `regelnZuruecksetzen()` rend `stufen.gut = 80`, `uebersicht()` relit 80, `regelnEigen` retombe a false, et le Verlauf porte `bewertungsregeln_zurueckgesetzt` avec vorher 98 → nachher 80. ② prouve le tort (la fermeture suit l'appel, donc inatteignable des qu'il rompt) puis l'encadrement pose. 18 tests verts au fichier ; 341 verts sur src/modules/notation."
+    },
+    {
+      "was": "S75 L3, MOITIE « × Stammdaten » — FAUX ROUGE D'INSTRUMENT, corrige DANS LA SONDE et dit ici. Le bouton n'a jamais manque : il est sur CHAQUE ligne, sans condition (`<td><button className=\"edp-del\" onClick={()=>del(i)}>`). Ce qui manquait etait LA LIGNE. Les deux tentatives la cherchaient par `rows.find(tr => (tr.innerText || \"\").includes(nom))`, et le nom d'un Mitarbeiter vit dans un `<input value={m.name}>` : la valeur d'un champ de saisie n'appartient NI a `innerText` NI a `textContent`. Cette recherche ne pouvait JAMAIS tomber sur la table MITARBEITER. LE PIEGE ETAIT DEJA ECRIT DANS LA MAISON — S21 l'a mesure, nomme et range dans un instrument le 05.09 (`_s21-stammdaten-lesen.mjs`, champ `ligneParInput`, garde `darfEntfernen`) ; personne ne l'a relu, et il a mordu vingt-quatre heures plus tard. Le detail qui a masque le defaut : la garde de PRESENCE, elle, voyait le temoin — parce que la table STUNDENLÖHNE du MEME ecran ecrit le nom en TEXTE (`<td className=\"b\">{m.name}`). L'ecran disait « il est la » pendant que la recherche de ligne disait « introuvable ». Pose : une porte partagee `supprimerMitarbeiterTemoin` (recherche par la VALEUR DU CHAMP + garde P-KETTE de l'incident S21 : une sonde ne retire que ce qu'elle a seme, car une suppression qui se trompe de ligne efface un homme de la maison), qui releve AUSSI la lecture fautive a cote de la juste — c'est ce qui ferme un faux rouge.",
+      "wo": "scripts/v10/schirm/proben/_s75-77-89-voie5-terrain-gemeinsam.mjs (`supprimerMitarbeiterTemoin`, nouvelle) ; scripts/v10/schirm/proben/s75-voie5-terrain.schirm.mjs et scripts/v10/schirm/proben/s73-75-77-konf2-voie5.schirm.mjs (les deux blocs inline fautifs remplaces par l'appel). AUCUNE ligne d'application corrigee pour ce point : l'app etait conforme.",
+      "beweis": "meme banc, describe ④ — 6 tests : le nom vit dans un <input> et STUNDENLÖHNE est le leurre (lus dans App.jsx) ; le bouton est inconditionnel sur chaque ligne ; la porte partagee cherche par la valeur du champ AVANT de prendre `button.edp-del` sur CETTE ligne, et saisit « LÖSCHEN » ; `darfEntfernen` accepte P-KETTE-S75-ZEUGE et REFUSE « Elena Popa » (un des 66 reels) ; les deux sondes ne portent plus AUCUNE recherche de ligne a elles (`edp-del` a disparu de leur code). `node --check` + `npx eslint` propres sur les trois sondes."
+    },
+    {
+      "was": "LA LIGNE MITARBEITER EST DESORMAIS DESIGNABLE — `data-ma` sur le <tr> de la table MITARBEITER. Le piege ci-dessus a mordu deux fois en deux nuits parce qu'aucun repere ne permettait de nommer une ligne de cette table depuis l'exterieur : le seul texte qu'elle porte est « × ». Un attribut, aucun style, AUCUNE clef i18n — exactement le geste de `.ma-ohne-note` pose pour S75 la veille (« point d'accroche pour la sonde, tout l'habillage vient de la maison »). Il ne change rien pour l'oeil ; il ferme le piege pour de bon. IMPORTANT : la correction de sonde ci-dessus NE DEPEND PAS de cet attribut — elle cherche par la valeur du champ, donc elle marche sur le build dist/ deja servi, sans recompiler.",
+      "wo": "src/legacy/App.jsx — table MITARBEITER des Stammdaten, `<tr key={m.id||i} data-ma={m.name||\"\"}>` (un Edit court, plus le commentaire qui nomme les deux morsures S21/S75)",
+      "beweis": "meme banc, describe ④ test 3 ; et les lecteurs d'App.jsx restent verts — src/modules/verwaltung (64 fichiers / 797 tests, dont `agenten-konf2-S21-die-spalte-die-die-sonde-nie-las`), src/__tests__/agenten-responsive-legacy-dispo, agenten-reset-september-werkzeug, demo.integritaet."
+    },
+    {
+      "was": "S75 L2, MOITIE « Notation (stufe) » — LA MESURE CONFIRMAIT LE MECANISME, ELLE NE L'INFIRMAIT PAS. Le mesureur a lu « kf-item orange » avant ET apres et l'a rendu « non confirme » faute de bascule (le seuil etait deja a 98 : durcir 98 → 98 est un no-op). Mais ORANGE A 97 AVEC UN SEUIL A 98 EST LA BONNE REPONSE D'UNE LECTURE VIVANTE : au seuil standard 80, la MEME note rendrait `gruen`. La couleur lue prouve donc que le seuil est relu a chaque rendu. Ce qui manquait au lauf etait un point de depart standard, pas le mecanisme — et ce point de depart manquait a cause du defaut n°1 ci-dessus. AUCUNE LIGNE POSEE : `noteStufe100` et le calcul de classe etaient justes, et le banc le demontre au lieu de le supposer.",
+      "wo": "src/modules/notation/logic.js (`noteStufe100`, `NOTE_FARBE`) et components/StellungnahmeBereich.jsx (l. 771, `NOTE_FARBE[noteStufe100(n.gesamt, regeln)]`, avec `regeln` = memo sur `no.regeln`) — LUS, non modifies",
+      "beweis": "meme banc, describe ③ — 3 tests : meme note 97, deux barèmes, deux couleurs (gruen a 80, orange a 98 — EXACTEMENT la classe lue a l'ecran le 06.09) ; l'ecran calcule la classe a chaque rendu depuis le barème vivant ; et « Notation (passé) » tient en meme temps — le delta ecrit reste -3 et gesamt reste 97 pendant que la couleur bouge."
+    },
+    {
+      "was": "DEUX DEFAUTS D'INSTRUMENT DE PLUS SUR LA MESURE DU BARÈME, qui ont rendu le constat n°1 illisible. (a) `lireSeuil()` interrogeait le FORMULAIRE, jamais le magasin : l'etat local du panneau (`useState(regeln)`) n'est resynchronise QU'A L'OUVERTURE, donc un reset REUSSI fermait le panneau et rendait `null` (illisible comme un echec), et un reset ECHOUE laissait l'ANCIEN chiffre en memoire locale — c'est ce qui a ete rendu « valeur relue toujours 98 » sans que le magasin ait jamais ete interroge. La sonde ferme et ROUVRE desormais avant de relire (l'ouverture reprend le barème vivant). (b) le `.ok` de la boite de confirmation etait mesure puis jete — seul `.texte` etait consigne, on ne pouvait donc pas dire si le bouton « Ja, auf Standard zurücksetzen » avait ete atteint ou s'il etait reste `disabled`. Il est consigne.",
+      "wo": "scripts/v10/schirm/proben/s73-75-77-konf2-voie5.schirm.mjs (`menageBaremeStandard`)",
+      "beweis": "meme banc, describe ⑤ — 2 tests : la cause est lue dans l'ecran (`onClick={() => { setR(regeln); setOffen(true); … }}`), la sonde ferme puis rouvre et mesure `s75menage_bareme_rouvert`, et `s75menage_reset_boite_ok` est consigne."
+    }
+  ],
+  "offen": [
+    {
+      "quoi": "LE BARÈME DE LA MAISON EST ENCORE A 98 CE MATIN — et le remede ne demande PAS d'attendre un rebuild.",
+      "les_chiffres": "`NOTATION_REGELN_STANDARD.stufen.gut` = 80. Valeur en base au lauf du 06.09 : 98 (`s75menage_seuil_gut_lu_avant`). Effet, mesure au banc : tout Mitarbeiter dont la note vit dans [80, 97] est lu `mittel` (orange) au lieu de `gut` (vert), SANS le moindre evenement — 66 Mitarbeiter reels concernes des maintenant. Le temoin a 97 est exactement dans cette bande.",
+      "le_remede_ce_matin": "Le chemin « ↺ Standard » a besoin de ma correction (donc d'un rebuild) pour DIRE pourquoi il echoue. Le chemin « Speichern », lui, a toujours porte son try/catch et marche sur le build dist/ deja servi : ouvrir PLANUNG > Notation & Stellungnahme > ⚙ Bewertungsregeln, remettre « Stufe „gut“ ab » a 80 (et « mittel » a 60), Speichern. Prouve au banc (describe ①, 3e test) : apres ce geste, `noteStufe100(97)` rend « gut » pour les 66 reels. Un echec, lui, sera dit par le toast rouge de ce bouton-la.",
+      "ce_qui_reste_a_savoir": "POURQUOI `onReset` a rompu. Le banc etablit que la porte est juste et que l'ecran ne disait rien ; il ne peut pas etablir CE QUE `sSet` a jete (collision n°428 sur `state:notation`, refus serveur, tunnel) — cela se lira au prochain lauf, dans le toast que la correction fait apparaitre, ou dans la console de la sonde. C'est la premiere chose a relire au prochain passage sur cet ecran."
+    },
+    {
+      "quoi": "P-KETTE-S75-ZEUGE est toujours dans Stammdaten — le sol du lauf precedent n'a pas ete rendu.",
+      "les_chiffres": "Le temoin porte 0 evenement de notation (le point pose a bien ete retire, confirme a l'ecran par ↺ Zurücknehmen). Seule sa fiche reste. Aucun des 66 Mitarbeiter reels n'est touche.",
+      "quoi_faire": "Rien a la main n'est necessaire : les deux sondes corrigees le retirent d'elles-memes au prochain passage (`supprimerMitarbeiterTemoin`, garde P-KETTE), sur le build dist/ deja servi — la correction de sonde ne depend d'aucune recompilation. Si l'on veut le retirer tout de suite : VERWALTUNG > Stammdaten, ligne P-KETTE-S75-ZEUGE, « × », mot LÖSCHEN."
+    },
+    {
+      "quoi": "HORS S75 — deux gardes de la maison etaient ROUGES pendant ce lot, dans des fichiers que je n'ai pas le droit de toucher et que je n'ai pas touches. Signale par gravite, pas impute a S75.",
+      "les_chiffres": "① `src/__tests__/i18n.coverage.test.js` : 5 rouges (fr/en/tr/pl/ro) sur UNE clef, « Abwesend, aber nichts festgestellt — die Schicht würde bezahlt », posee par `src/modules/durchfuehrung/components/PraesenzKontrolle.jsx` (vague S63, en cours d'ecriture : le fichier et `src/i18n.auto.js` sont modifies dans l'arbre de travail au moment ou j'ecris — +60 lignes d'i18n, +180 lignes de PraesenzKontrolle). Mes deux clefs a moi (« Nicht gespeichert », « Fehler ») existent bien dans les cinq langues : 0 clef neuve posee. ② `src/__tests__/design.kein-backtick-in-styles.test.js` : ROUGE a 04 h 27 (backtick dans un commentaire CSS + « le fichier reste importable » en echec), VERT a 04 h 28 — `src/styles.js` a grossi de 353 lignes pendant le lot : c'etait un etat transitoire de la vague voisine, il s'est referme tout seul.",
+      "la_question": "Aucune, pour S75. Mais la clef de S63 doit entrer dans i18n.auto.js avant le prochain bilan, sinon le garde i18n restera rouge pour toute la maison."
+    },
+    {
+      "quoi": "REPRIS DU .fix.json du 05.09, NON TRANCHE, ET TOUJOURS OUVERT : la cloche « Stufe changee ».",
+      "le_scenario": "S75, ligne « Notifications » : « 1 cloche `info` aux notes dont la Stufe a change, pas a tous ».",
+      "la_doctrine_contraire": "logic.js l.6-9 (« jamais visible du Mitarbeiter, §3.4, gate serveur »), le hint de StellungnahmeBereich (« Nur für Disposition & Leitung sichtbar »), et l'en-tete de `agenten-bau-notenpunkt-zurueckgenommen` (« PAS DE CLOCHE ICI, ET C'EST VOULU … prevenir l'homme du retrait d'un malus lui apprendrait qu'il en portait un »).",
+      "les_chiffres_de_ce_lauf": "Avec le seuil trouve a 98 au lieu de 80, la bande qui bascule `gut → mittel` en LECTURE est [80, 97] — soit, sur une base de 66 hommes, presque toute la population notee. La cloche promise aurait donc annonce une degradation de note a presque tout le monde, sans qu'aucun fait nouveau ne soit survenu. Le lauf du 06.09 rend l'argument de la doctrine plus fort qu'hier, pas plus faible.",
+      "la_question_a_wilfrid": "Inchangee : la cloche part-elle (a) au Mitarbeiter — et §3.4 / Wortlaut 32 tombent pour ce cas, a ecrire noir sur blanc ; (b) a la Disposition seulement (« la liste de ceux dont la Stufe a change, portee au dispatcher ») ; (c) nulle part, et la ligne du scenario est corrigee ? Aucune ligne posee tant que ce n'est pas tranche."
+    },
+    {
+      "quoi": "REPRIS DU .fix.json du 05.09, NON TRANCHE : le recit S75 nomme des chiffres et une source de notation qui n'existent pas.",
+      "les_chiffres": "Le recit : « il durcit l'absence non annoncee −15 → −25 et abaisse le seuil `gut` de 90 a 93 ». Le code : `stufen = { gut: 80, mittel: 60 }` — le depart vaut 80, pas 90, et le porter a 93 est un DURCISSEMENT, pas un abaissement. Et il n'existe aucune source `absenz` : les sources reglables sont stellungnahme (−5), ln_ablehnung (−3), ln_verspaetung (−3), tankbeleg_fehlt (−2), dokument_verspaetung (−2), plus bestaetigungs_quote, puenktlichkeit, manuell.",
+      "la_question_a_wilfrid": "(a) ajouter une source `absenz_unangekuendigt` reglable au barème, ou (b) corriger le recit pour qu'il parle des sources qui existent ? Le mecanisme central — « le passe garde son delta, le seuil est une lecture » — est mesure VERT dans les deux cas."
+    }
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/src/modules/notation/components/StellungnahmeBereich.jsx",
+    "C:/Users/wilfr/josan-app/src/legacy/App.jsx",
+    "C:/Users/wilfr/josan-app/src/modules/notation/__tests__/agenten-konf2-S75-das-barem-kam-nicht-zurueck.test.js",
+    "C:/Users/wilfr/josan-app/scripts/v10/schirm/proben/_s75-77-89-voie5-terrain-gemeinsam.mjs",
+    "C:/Users/wilfr/josan-app/scripts/v10/schirm/proben/s75-voie5-terrain.schirm.mjs",
+    "C:/Users/wilfr/josan-app/scripts/v10/schirm/proben/s73-75-77-konf2-voie5.schirm.mjs"
+  ],
+  "tests_verts": true,
+  "commandes": [
+    "npx vitest run src/modules/notation/__tests__/agenten-konf2-S75-das-barem-kam-nicht-zurueck.test.js --no-file-parallelism  →  18 tests verts (le banc neuf)",
+    "npx vitest run src/modules/notation src/modules/verwaltung/__tests__/agenten-konf2-S21-die-spalte-die-die-sonde-nie-las.test.js src/__tests__/agenten-responsive-legacy-dispo.test.jsx --no-file-parallelism  →  27 fichiers / 352 tests verts",
+    "npx vitest run src/__tests__/agenten-responsive-legacy-dispo.test.jsx src/__tests__/agenten-reset-september-werkzeug.test.js src/__tests__/demo.integritaet.test.js src/modules/verwaltung --no-file-parallelism  →  64 fichiers / 797 tests verts (les lecteurs d'App.jsx)",
+    "npx eslint (les 3 fichiers src + les 3 sondes) et node --check (les 3 sondes)  →  aucune remarque"
+  ],
+  "i18n_manquant": [
+    {
+      "de": "Mitarbeiter entfernen",
+      "fr": "Retirer ce salarié",
+      "en": "Remove employee",
+      "tr": "Çalışanı kaldır",
+      "pl": "Usuń pracownika",
+      "ro": "Elimină angajatul"
+    },
+    {
+      "de": "Bewertungsregeln nicht zurückgesetzt — das Barème bleibt unverändert",
+      "fr": "Règles de notation non réinitialisées — le barème reste inchangé",
+      "en": "Rating rules not reset — the scale is unchanged",
+      "tr": "Değerlendirme kuralları sıfırlanmadı — barem değişmedi",
+      "pl": "Zasady oceniania nieprzywrócone — taryfikator bez zmian",
+      "ro": "Regulile de notare nu au fost resetate — baremul rămâne neschimbat"
+    }
+  ],
+  "css_manquant": [],
+  "notes": "AUCUNE clef i18n neuve n'a ete posee, et c'est delibere : `src/i18n.auto.js` ne s'edite pas depuis ce poste et `i18n.coverage` refuse — a raison — toute clef sans ses six langues. Le toast d'echec reemploie donc « Nicht gespeichert » et « Fehler », toutes deux deja traduites dans les cinq langues (verifie : 5 occurrences chacune). Les deux clefs souhaitees partent traduites dans `i18n_manquant` : ① le « × » de la table MITARBEITER n'a pour nom accessible que le caractere « × » — un bouton qui supprime un homme, sur une table de 66 lignes, merite `title={tt(\"Mitarbeiter entfernen\")}` ; c'est un vrai manque d'accessibilite, mais ce n'est pas le defaut de S75 et il exige une clef, donc il attend ici. ② un motif d'echec en clair vaut mieux que le message technique de `sSet` que le toast rend aujourd'hui. — RIEN N'A ETE TOUCHE dans src/styles.js, src/i18n.auto.js, les migrations, package.json, .env, ni git. — LE PARTAGE DES DEUX ROUGES EST LE COEUR DE CE LOT : sur les deux moities manquantes, UNE SEULE etait un defaut d'application (le ↺ Standard muet), et ce n'etait meme pas une ligne repariert[] — c'est le constat que le mesureur avait mis en tete de gesaet en le disant « PRIORITAIRE, HORS DE CE LOT ». Il avait raison sur la gravite et raison de le sortir de son verdict de ligne ; sa mesure portait la preuve de la cause sans qu'il puisse la lire, parce que son instrument relisait le formulaire au lieu du magasin. L'autre moitie (le « × ») etait un faux rouge, et le plus couteux des deux : le meme piege avait ete mesure, nomme ET RANGE DANS UN INSTRUMENT PARTAGE la veille par S21, et il a mordu quand meme. La lecon tient en une phrase, et elle vaut au-dela de S75 : quand une sonde rend « bouton introuvable » sur une table de saisie, ce n'est presque jamais le bouton — c'est la ligne, et le nom qu'on croit lire n'est pas du texte. — CE QUI EST CONFIRMABLE SANS RECOMPILER : les trois corrections de sonde jouent sur le build dist/ deja servi (elles cherchent par la valeur du champ, pas par `data-ma`). Les trois corrections de src/ (le try/catch, la resynchronisation, `data-ma`) demandent un rebuild pour etre lues a l'ecran — d'ici la, le barème se remet au standard par « Speichern » a 80, geste prouve au banc et disponible ce matin."
+}

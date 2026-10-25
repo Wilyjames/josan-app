@@ -1,0 +1,48 @@
+{
+  "joue_le": "2026-09-13T16:40:42.294Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-chat-saisie-messen",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m01",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-24T09:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-chat-saisie-messen",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session du Mitarbeiter ouverte"
+        },
+        {
+          "ok": false,
+          "phrase": "un fil de chat est ouvert — aucun bouton 💬 a l'ecran"
+        }
+      ],
+      "mesures": {
+        "ouverture_fil": {
+          "ok": false,
+          "boutons": [
+            "Prüfen & senden",
+            "🔎",
+            "🌙",
+            "",
+            "",
+            "32",
+            "",
+            "Plan",
+            "Stunden",
+            "Chat 2",
+            "Material 1",
+            "Anträge",
+            "Profil",
+            "📷 QR-Code scannen Mitnehmen oder zurückbringen",
+            "📦M-SIGNAL Material-QR-Code Antippen zum Öffnen oder Zurückbringen",
+            "↩ Ins Lager zurückbringen"
+          ]
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

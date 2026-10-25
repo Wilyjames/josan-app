@@ -1,0 +1,112 @@
+{
+  "joue_le": "2026-09-04T22:42:13.194Z",
+  "rapport": "SCHIRM-VOIE5-MA.json",
+  "aufruf": "--serveur --url http://localhost:4198 --profil C:/Users/wilfr/JosanV10/couloirs/profil-s100-voie5 --filtre mitarbeiter-terrain5",
+  "base": "http://localhost:4198",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "s71-75-mitarbeiter-seite",
+      "origine": "SZENARIEN-100-TERRAIN.md S71-S75 — cote Mitarbeiter (p-rolle-mitarbeiter, temoin unique), reconnaissance seule",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le formulaire de connexion revient apres « Abmelden »"
+        },
+        {
+          "ok": true,
+          "phrase": "la session Mitarbeiter est nee (plus de formulaire)"
+        },
+        {
+          "ok": false,
+          "phrase": "s71/s72 : onglet « Chat » atteint cote Mitarbeiter"
+        },
+        {
+          "ok": false,
+          "phrase": "s71 : l'ecran KraftstoffAnfrage (Stepper) est atteint cote Mitarbeiter — bouton « Kraftstoff » introuvable sous Material/Anträge"
+        }
+      ],
+      "mesures": {
+        "s7175ma_abmelden_clic": true,
+        "s7175ma_secret_role_lisible": {
+          "da": true,
+          "longueur": 29
+        },
+        "s7175ma_soumission": true,
+        "s7175ma_etat_apres_login": {
+          "form": false,
+          "corps": "Kein Mitarbeiter-Datensatz Dieses Konto ist mit keinem Mitarbeiter verknüpft. Bitte wende dich an die Disposition. p-rolle-mitarbeiter@josan-test.invalid Abmelden"
+        },
+        "s7175ma_nav_chat": false,
+        "s7175ma_nav_material": false,
+        "s7175ma_nav_antraege_pour_kraftstoff": false,
+        "s7175ma_nav_plan": false,
+        "s7175ma_nav_profil": false,
+        "s73_cloche_dom_presente": false,
+        "s7175ma_bilan": {
+          "motif": "reconnaissance cote Mitarbeiter (compte p-rolle-mitarbeiter, temoin unique w3a8s42) pour S71/S72/S73/S75 : onglets Chat (MaAnschlaege + MaChatSchichten), Kraftstoff (Stepper), Plan, Profil (PushOptIn) atteints. AUCUNE ECRITURE : sonde de lecture seule, les actes reels des cinq scenarios sont dans la sonde soeur cote Dispo."
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "ROUGE",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-s100-voie5",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 4.4,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-04T23:28:49.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_formular",
+    "grund": "l'ecran ne montre pas le formulaire de connexion (etat « angemeldet ») : il n'y a rien a connecter",
+    "karte": "carte de couloir « s100-voie5 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-04T22:13:11.131Z (session copiee : non)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

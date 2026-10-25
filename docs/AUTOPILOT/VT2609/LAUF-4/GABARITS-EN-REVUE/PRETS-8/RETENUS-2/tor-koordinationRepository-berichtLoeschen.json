@@ -1,0 +1,12 @@
+{
+  "familie": "tor-koordinationRepository-berichtLoeschen",
+  "schirm": "berichte",
+  "braucht": ["id", "grund"],
+  "toren": ["koordinationRepository.berichtLoeschen"],
+  "schritte": [
+    { "klick": "[data-anker=\"koordination.koordination.bericht-loeschen\"][data-koordination-key=\"${eingabe.id}\"]", "nav": true },
+    { "fuelle": ".frage-box .frage-voll", "wert": "$eingabe.grund" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "Écran berichte (gf/qm), src/modules/koordination/components/GfCockpit.jsx:934 sur le socle 4f70dd84c : le 🗑 porte SES DEUX attributs SUR LE MÊME ÉLÉMENT — `data-anker=\"koordination.koordination.bericht-loeschen\"` et `data-koordination-key={b.id}` — d'où un sélecteur composé et non descendant. `id` et `grund` sont réels dans chacun des 6 gestes en faute. La boîte : loeschenFragen (:782-795) appelle frage({titel:\"Bericht wirklich löschen?\", gefahr:true, okLabel:\"Ja, löschen\", eingabe:{label:\"Grund der Löschung (Pflicht)\", pflicht:true}}) puis `await ko.berichtLoeschen(b.id, a.text)` : le motif va bien dans .frage-voll et l'écriture est le bestaetige, d'où nav:true sur le clic d'ouverture. Le 🗑 appelle e.stopPropagation() avant loeschenFragen (:934) parce que la carte entière est cliquable : viser le bouton et non la carte est donc obligatoire ici, pas une préférence."
+}

@@ -1,0 +1,92 @@
+{
+  "was": "Clause 377, pas 2 — le vécu nommé avant la suppression",
+  "wann": "2026-10-07T14:53:14.407Z",
+  "quelle": "C:\\Users\\wilfr\\AppData\\Local\\Temp\\josan-inv\\docs\\AUTOPILOT\\CLAUSE-377-SAUVEGARDE-prod-2026-10-07T14-53-03-253Z.json",
+  "wochen": 2,
+  "kaesten": 64,
+  "mitVerlebtem": 2,
+  "betroffen": [
+    {
+      "woche": "05.10-11.10.26",
+      "kasten": "FSG(NW)",
+      "traces": [
+        {
+          "wo": "jour lundi",
+          "feld": "status",
+          "sinn": "le statut de la Schicht",
+          "wert": "Storniert"
+        },
+        {
+          "wo": "jour mardi",
+          "feld": "status",
+          "sinn": "le statut de la Schicht",
+          "wert": "Storniert"
+        },
+        {
+          "wo": "jour mercredi",
+          "feld": "status",
+          "sinn": "le statut de la Schicht",
+          "wert": "Storniert"
+        },
+        {
+          "wo": "jour jeudi",
+          "feld": "status",
+          "sinn": "le statut de la Schicht",
+          "wert": "Storniert"
+        },
+        {
+          "wo": "jour vendredi",
+          "feld": "status",
+          "sinn": "le statut de la Schicht",
+          "wert": "Storniert"
+        },
+        {
+          "wo": "jour samedi",
+          "feld": "status",
+          "sinn": "le statut de la Schicht",
+          "wert": "Storniert"
+        },
+        {
+          "wo": "jour dimanche",
+          "feld": "status",
+          "sinn": "le statut de la Schicht",
+          "wert": "Storniert"
+        }
+      ]
+    },
+    {
+      "woche": "05.10-11.10.26",
+      "kasten": "Bf Offenbach Main",
+      "traces": [
+        {
+          "wo": "jour lundi",
+          "feld": "status",
+          "sinn": "le statut de la Schicht",
+          "wert": "Ausfallschicht bezahlt"
+        }
+      ]
+    }
+  ],
+  "signaturen": [
+    {
+      "woche": "05.10-11.10.26",
+      "kaesten": 60,
+      "kaestenMitIdentifikator": 14,
+      "beruehrt": true,
+      "sinn": "quelqu'un a travaillé dans l'écran sur cette semaine : une coche a PU y être posée à la main"
+    },
+    {
+      "woche": "12.10-18.10.26",
+      "kaesten": 4,
+      "kaestenMitIdentifikator": 1,
+      "beruehrt": true,
+      "sinn": "quelqu'un a travaillé dans l'écran sur cette semaine : une coche a PU y être posée à la main"
+    }
+  ],
+  "nichtGelesen": [
+    "les confirmations (Zusagen) : elles ne vivent pas dans la cellule",
+    "les Ist-Zeiten de la saisie des temps : elles ne vivent pas dans la cellule",
+    "les scans de matériel enregistrés hors de la ligne de matériel"
+  ],
+  "verdikt": "vécu trouvé, la suppression s'arrête"
+}

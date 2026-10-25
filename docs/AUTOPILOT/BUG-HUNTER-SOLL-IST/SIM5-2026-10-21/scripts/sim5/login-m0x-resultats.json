@@ -1,0 +1,7 @@
+{
+  "M01": {"ok": true, "konto": "p-sim5-m01", "texte_debut": "GUTEN ABEND Alice Muster Josan-Bahnbetrieb", "evidence": ["evidence/S004-M01/heute.png"]},
+  "M02": {"ok": false, "erreur": "connexion refusee pour p-sim5-m02 : l'ecran est reste sur « unentschieden » 45 s apres la soumission (aucun bandeau de refus a l'ecran), sur deux tentatives distinctes"},
+  "M03": {"ok": false, "erreur": "connexion refusee pour p-sim5-m03 : l'ecran est reste sur « unentschieden » 45 s apres la soumission (aucun bandeau de refus a l'ecran), sur deux tentatives distinctes"},
+  "M04": {"ok": false, "erreur": "connexion refusee pour p-sim5-m04 : l'ecran est reste sur « unentschieden » 45 s apres la soumission (aucun bandeau de refus a l'ecran), sur deux tentatives distinctes"},
+  "M05": {"ok": true, "konto": "p-sim5-m05", "texte_debut": "GUTEN ABEND Elena Beispiel Josan-Bahnbetrieb", "evidence": ["evidence/S002-M05/heute-connexion-reelle.png"]}
+}

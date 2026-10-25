@@ -1,0 +1,25 @@
+{
+  "familie": "tor-notationRepository-stellungnahmeLoeschen",
+  "schirm": "notation",
+  "braucht": [
+    "id",
+    "grund"
+  ],
+  "toren": [
+    "notationRepository.stellungnahmeLoeschen"
+  ],
+  "schritte": [
+    {
+      "klick": "[data-notation-key=\"${eingabe.id}\"] [data-anker=\"notation.notation.stellungnahme-loeschen\"]",
+      "nav": true
+    },
+    {
+      "fuelle": ".frage-box .frage-voll",
+      "wert": "$eingabe.grund"
+    },
+    {
+      "bestaetige": true
+    }
+  ],
+  "anmerkung": "Écran notation (src/legacy/App.jsx:6150 monte StellungnahmeBereich), src/modules/notation/components/StellungnahmeBereich.jsx sur le socle 4f70dd84c : la carte de la Stellungnahme est `:750` <div key={s.id} className=\"kf-item rot\" data-notation-key={s.id}>, et le 🗑 est à l'intérieur, `:767`, ancre FIXE `notation.notation.stellungnahme-loeschen`. `id` et `grund` réels dans chacun des 6 gestes en faute. SON PIÈGE EST UNE BOÎTE À DEUX CHAMPS, ET IL NE COÛTE RIEN : stellungnahmeLoeschenMitFrage (:504-514) appelle frage({…, wort: \"LÖSCHEN\", eingabe:{label:\"Grund (Pflicht)\", pflicht:true}}) — avec `wort`, Bestaetigen.jsx rend un SECOND input.inp.frage-voll (:121-132) pour le mot de confirmation, après celui du motif (:104-120). Le pas `bestaetige` TAPE LUI-MÊME le mot demandé (scripts/v10/lauf4/ecran/schritte.mjs:16), il n'y a donc rien à écrire pour lui, et `.frage-box .frage-voll` atteint le champ du motif parce qu'il est rendu AVANT le champ du mot et que le pas prend le premier. Le gabarit déjà posé tor-projekteRepository-loeschen a exactement cette forme. ATTENTION POUR QUI COPIERA CECI : un pas `fuelle` qui viserait le second champ taperait le motif dans le mot et la boîte refuserait de se valider. LEVÉE LE 15.10 PAR LA DÉCISION DE LA COORDINATION, et je l'écris parce que ma recommandation était l'inverse : je retenais ce gabarit parce que son geste `statistiker|falscher-akteur` nomme l'écran « notation », qui n'est monté que pour einsatzleiter, gf, master et teamleiter (APP-STRUKTUR-LAUF-4.json) — mesuré par `_outils/role-voit-ecran.mjs`. La coordination a tranché OUI : « le rôle qui ne voit pas l'écran refuse ». Les deux fenêtres CET avaient recommandé NON ; la décision est prise, elle est l'inverse, et le gabarit se pose. Les cinq autres gestes en faute de cette porte ont un rôle qui voit bien l'écran."
+}

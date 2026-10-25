@@ -1,0 +1,90 @@
+{
+  "nr": "S05",
+  "titre": "Praesenz-Kontrolle : der Mann, der nicht kam — PASSAGE DE CONFIRMATION (voie2, apres S05.fix.json)",
+  "verdikt": "ROUGE",
+  "motif": "S05 partage le socle materiel de S04 (meme Kasten BS-KETTE-NORD, meme ecran Durchführung/Praesenz-Kontrolle). Le blocage structurel identifie par le mesureur du 04.09 (selecteur de semaine absent) est REJOUE ET CONFIRME LEVE : le WeekPicker atteint desormais KW37 sur Durchführung (voir S04, meme ecran, meme mesure — capture partagee). Mais le rejeu complet bute sur un SECOND blocage, decouvert pendant ce passage et commun aux trois scenarios de mon lot : la porte d'affectation du plan (`zellenEntscheidung`) refuse Piotr Kowal (et les 3 autres) sur tout poste du Kasten, faute de documents/Scheine valides en Verwaltung (Bahnarzt-Untersuchung, Zertifikate, Aufenthaltstitel, Arbeitserlaubnis, Prüfungsschein, Psychologische Untersuchung — toast lu au mot pres, voir S04.json). Sans poste nomme, aucune carte Praesenz-Kontrolle n'existe pour BS-KETTE-NORD Freitag : l'appel du matin (anwesend/abwesend), le motif obligatoire ajoute par S05.fix.json, et la correction en Krank(AU) n'ont pas pu etre joues a l'ecran. Cote Abwesenheiten (ecran INDEPENDANT de la semaine du plan), la navigation a ete reverifiee cette passe : atteinte et fonctionnelle (7/7 assertions vertes, sonde s05-s06-lecture rejouee). Le code du correcteur (motif Pflicht sur abwesend, ligne de Verlauf praesenz_gesetzt/praesenz_korrigiert, cloche au_eingegangen a dispo:verwaltung) est lu et coherent avec le scenario, mais NE PEUT PAS etre confirme a l'ecran ce passage faute de personnel affectable — verdict ROUGE par cellules non lues, cause commune avec S04.",
+  "akte": [
+    {
+      "akt": "Confirmation heritee de S04 : WeekPicker atteint KW37 sur KOMMUNIKATION > Durchführung (meme ecran, meme composant que Praesenz-Kontrolle)",
+      "bildschirm": "Durchführung (Praesenz-Kontrolle)",
+      "knopf": "select[aria-label='Woche wählen']",
+      "gelesen": "Selecteur present et fonctionnel (fix S04.fix.json confirme) — capture partagee s04c-durchfuehrung-kw37.png",
+      "verdikt": "VERT — fix confirme (heritage S04)"
+    },
+    {
+      "akt": "Administrator ouvre KOMMUNIKATION > Abwesenheiten (ecran independant de la semaine du plan)",
+      "bildschirm": "Abwesenheiten",
+      "knopf": "n/a (navigation + lecture)",
+      "gelesen": "Navigation confirmee (assertion verte, sonde s05-s06-lecture rejouee ce passage) ; contenu non recapture en detail cette passe (le dump de l'ecran a ete masque par la liste des Mitarbeiter, desormais plus longue qu'au 04.09 — voir notes). Au 04.09, l'ecran lisait « Heute abwesend (0): niemand », URLAUB/KRANK BESTAETIGT/NICHT VERFUEGBAR tous a 0",
+      "verdikt": "VERT (navigation) — contenu suppose inchange (aucune AU n'a pu etre saisie, cf. blocage ci-dessous)"
+    },
+    {
+      "akt": "Verification de la colonne Freitag 11.09 du Kasten BS-KETTE-NORD apres semis (horaire non modifie ce jour, noms refuses)",
+      "bildschirm": "Wochenplan, colonne Freitag",
+      "knopf": "n/a (lecture)",
+      "gelesen": "BS-KETTE-NORD present Mo-Fr (badge MO-FR DURCHGEHEND), 4 postes sans nom apres rechargement — memes causes que S04 (porte documents/Scheine)",
+      "verdikt": "ROUGE — meme cause que S04"
+    },
+    {
+      "akt": "Lecture de la Praesenz-Kontrolle KW37 pour BS-KETTE-NORD Freitag",
+      "bildschirm": "Durchführung > Praesenz-Kontrolle",
+      "knopf": "n/a (lecture)",
+      "gelesen": "0 carte .pkx-card pour BS-KETTE-NORD (aucun jour) — praesenzVergleich() ne fabrique de groupe que si au moins un poste est nomme",
+      "verdikt": "ROUGE (cellule non lue) — ecran fonctionnel, rien a y lire faute de personnel affectable"
+    }
+  ],
+  "rot": [
+    {
+      "was": "Durchfuehrung (Praesenz) : Piotr Kowal « abwesend » puis corrige « Krank (AU) », motif obligatoire",
+      "wo": "Praesenz-Kontrolle 11.09 (KOMMUNIKATION > Durchführung)",
+      "erwartet": "etat abwesend -> Krank(AU), motif jamais vide (S05.fix.json : praesenzGrundFehler)",
+      "gelesen": "non lue — aucune carte n'existe pour BS-KETTE-NORD Freitag faute de poste nomme",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Abwesenheit > Krank : 1 jour AU 11.09.2026 avec piece jointe, compteur +1",
+      "wo": "Abwesenheiten > Krank",
+      "erwartet": "1 entree, piece jointe presente",
+      "gelesen": "non lue en detail cette passe (ecran verifie fonctionnel, navigation VERTE) — aucune saisie n'a pu naitre faute de Praesenz-Kontrolle jouable",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Lohn-Monat 2026-09 ligne Piotr Kowal : 0,00 EUR ce jour (Krank non paye en Teilzeit)",
+      "wo": "Lohn-Monat 2026-09",
+      "erwartet": "0,00 EUR, aucune Lohnart 1002",
+      "gelesen": "non lue — aucune donnee de Praesenz/Krank a alimenter ce calcul (la regle elle-meme est lue juste dans le code par S05.fix.json : lohn/nachweis.js l.302, Krank non paye en Teilzeit — non verifiee a l'ecran)",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Fuhrpark > Fahrten je Fahrzeug H-JS 412 : 3 occupants au lieu de 4",
+      "wo": "Fahrten je Fahrzeug",
+      "erwartet": "3 occupants",
+      "gelesen": "non lue — module non revisite ce passage (budget consacre au diagnostic du blocage documents/Scheine, commun aux 3 scenarios)",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Notation & Stellungnahme : evenement ouvert 06:02 puis referme 09:34 avec motif medical",
+      "wo": "Notation & Stellungnahme",
+      "erwartet": "1 evenement ouvert puis clos",
+      "gelesen": "non lue — depend de l'appel de Praesenz-Kontrolle, non jouable",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Notifications : cloche verwaltung « AU eingegangen · Piotr Kowal · 11.09 » (S05.fix.json : notification neuve au_eingegangen)",
+      "wo": "cloche profil verwaltung",
+      "erwartet": "1 cloche ciblee",
+      "gelesen": "non lue — aucune AU saisie, le code de la cloche neuve n'a donc pas pu etre declenche a l'ecran ce passage",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Verlauf : 3 lignes (praesenz.gesetzt, abwesenheit.krank.erfasst, praesenz.korrigiert), aucune ecrasee",
+      "wo": "Verlauf global",
+      "erwartet": "3 lignes distinctes avec avant/apres",
+      "gelesen": "non lue — memes causes",
+      "ecran_manquant": false
+    }
+  ],
+  "sonde": "scripts/v10/schirm/proben/s05-s06-lecture.schirm.mjs (rejouee, 7/7 vert), s04-confirmation2.schirm.mjs (Kasten/Praesenz-Kontrolle partages), s04-diag-refus.schirm.mjs (diagnostic partage de la porte documents/Scheine)",
+  "gesaet": [],
+  "notes": "Aucun semis propre a S05 ce passage (le Kasten et l'horaire sont ceux semes pour S04, sol partage). Le blocage documents/Scheine (detaille dans S04.json) est IDENTIQUE pour S05 : Piotr Kowal n'a, comme les 3 autres, aucun document valide en Verwaltung. La lecture d'Abwesenheiten n'a pas ete redump-ee en detail cette passe car la liste des Mitarbeiter dans le corps de page (grossie par les semis paralleles des autres voies) a decale le slice de texte utilise par la sonde partagee s05-s06-lecture — seule la NAVIGATION (assertion .on) a ete revalidee, pas le contenu chiffre. Le code du correcteur S05 (motif Pflicht, Verlauf praesenz_gesetzt/korrigiert, cloche au_eingegangen) est bien present dans le depot (verifie par lecture de fichier, pas par ecran) et coherent avec le scenario ; sa confirmation A L'ECRAN reste a faire une fois le sol documents/Scheine seme."
+}

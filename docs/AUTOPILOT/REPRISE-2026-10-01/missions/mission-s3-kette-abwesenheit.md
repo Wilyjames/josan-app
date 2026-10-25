@@ -1,0 +1,29 @@
+# Mission S3 — La Handlungskette « Ersatz vorbereiten » : remplacer une personne sans oublier les cinq conséquences autour (concept concret v1, §6 ; concept « entreprise vivante » v1, §10)
+
+## Ce qui fait foi
+Wilfrid (30.09.2026, 23h35) : « c est uniquement l version 1 de chaque md document que u vas executer..je refuse tes version 2 » (Wortlaut 274). Les textes qui font foi : docs/KONZEPT-SMART-MITDENKEN-CONCRET-FR-2026-09-30.md (version 1), §6 « Handlungsketten » avec son tableau des six étapes, et la première ligne des « trois premiers parcours » : « Absence → remplacement → confirmation → logement et trajet → documents : l'Einsatzleiter voit tout ce qui reste à terminer autour du remplacement » ; et docs/KONZEPT-JOSAN-ENTREPRISE-VIVANTE-2026-09-30.md (version 1), §10 « Les Handlungsketten : un accord, des étapes contrôlées ». Lis les deux en entier d'abord. Ne lis aucune « version 2 ».
+
+## Le contexte de l'app (mesuré) : les six portes existent, une par une
+| Étape du §6 | Porte existante |
+|---|---|
+| 1 Remplacer dans la vacation | l'écriture du plan (`planung.writeWeek`, gardée, versions et collisions n°428, `src/data/repositories/`) |
+| 2 Présenter la nouvelle vacation | la Bestätigung (`bestaetigung.antwort`, cloche, `src/modules/bestaetigung/`) |
+| 3 Informations aux personnes | notifications (`src/modules/notifications/repository.js`, `melde`), WhatsApp (`teilen`, `src/lib/dokument/teilen.js`) |
+| 4 Einweisung et brouillons | `nachfuehren` de la Checkliste (`src/lib/dokument/ablage.js`), le LN vorbereitet (`lnwVorbereiten`) qui fait une version neuve ; « les signatures existantes ne sont pas récupérées sur un document modifié » = `inhaltGesperrt` d'objekt.js |
+| 5 Logement et Fahrgemeinschaft | les Zuordnungen d'Unterkunft (`src/modules/unterkunft/repository.js`), le module Fahrgemeinschaft |
+| 6 Information client | `versenden` de l'Ablage, profil habilité (domaine « dokument-senden », Wortlaut 251/252) |
+L'absence arrive par un Antrag (`src/modules/abwesenheit/`, `state:antraege`) ; les candidats par `kandidatenBefund` (`src/lib/planungsAssistent.js`) ; le Verlauf (`logEreignis`, `src/modules/verlauf/aktionen.js`) trace chaque geste ; la file unique de décision (`src/lib/entscheidungen.js`) porte le dossier.
+
+## Ce que tu livres
+1. `src/lib/ketten/` (pur pour la définition, portes pour l'exécution) : l'objet chaîne du §10 : étapes ordonnées, chacune avec sa porte, ses préconditions RELUES à l'exécution (révision du magasin, état du document, droits), son résultat conservé (terminée / échouée / bloquée / à approuver), sa réversibilité seulement si la porte l'est (« Un message déjà envoyé ou une signature donnée ne sont pas effacés ») ; idempotence par identifiant de chaîne et d'étape (« peut être reprise sans produire deux fois le même effet »). « Une écriture locale ne constitue pas une transaction atomique » : la chaîne est partiellement réussie et le dit.
+2. La chaîne « absence » telle que le §6 la décrit, six étapes, et l'écran « Ersatz vorbereiten » : depuis un Antrag d'absence (ou une Schicht de l'Einsatzleiter), le choix du remplaçant (les candidats et leur « Warum »), la PRÉVISUALISATION des étapes AVANT le « oui » (§10 : « le profil voit les étapes, les effets, les autorisations nécessaires et les actions irréversibles »), le bouton « Valider le remplacement et lancer la chaîne » (mot pour mot), les étapes de l'Einsatzleiter exécutées, les autres « assignées avec leur contexte » (entrées de la file de décision chez le bon rôle). Après exécution, l'écran reste précis, comme au §6 : « Planning modifié. Confirmation d'Adel attendue. Nachricht non envoyée. Unterkunft à examiner. » (les noms sont calculés). La reprise d'une étape échouée « sans recréer le remplacement ».
+3. Les garde-fous du §6, chacun prouvé par un banc : « La confirmation de Karim ne passe pas à Adel » ; « Les signatures existantes ne sont pas récupérées sur un document modifié » ; « L'absence ne provoque pas une suppression automatique de droits de paie » ; « Un remplaçant inscrit au plan mais encore non confirmé reste visible comme tel ».
+4. Le dossier de la file : « Le dossier se termine lorsque les conditions annoncées sont réellement satisfaites » (confirmation reçue, message envoyé, Unterkunft réexaminée) ; jamais fermé par le « oui » seul.
+5. Écran : classes existantes, six langues, ancres `kette.*` au registre des écrans derrière une mesure de l'hôte ; l'hôte est l'écran de planification (Wochenplan) ou l'Antrag : si App.jsx doit recevoir une ligne, elle va au rapport (avant / après, mesurée). Aucun écran neuf en dehors de la prévisualisation de la chaîne.
+6. Bancs à deux étages, sur un monde inventé (« Karim Muster » absent le 02.10 à « Musterstadt », remplaçant « Adel Muster ») : la chaîne rejouée deux fois produit UN remplacement, UNE confirmation demandée, UN message ; une étape échouée laisse les autres à leur état et se reprend seule ; l'écran distingue terminées / échouées / bloquées / à approuver.
+
+## Règles
+Arbre séparé, jamais `git push`, commits fréquents en français, WIP nommé. Tu ne touches PAS `src/legacy/App.jsx`. Aucune donnée personnelle : noms inventés (« … Muster », « … Beispiel »), chantier « Musterstadt » ; le concept v1 cite un lieu et des prénoms, tu ne les reprends pas dans le code ni dans les bancs. Gardes jamais affaiblies ; aucune chaîne ne touche à l'argent ni à une personne sans le « oui » explicite du profil qui a le droit ; `x || {}` interdit ; `null` ≠ `[]` ; S38 ; Gate Sweep zéro rouge sur tes portes ; i18n verts ; bancs ciblés seulement (RAM courte). Cite « Wortlaut 268 » et « Wortlaut 274 ».
+
+## Rapport (structuré, en français)
+branche, sha, fichiers, bancs, api (objet chaîne, portes, lignes d'App.jsx à poser), offen (décisions pour Wilfrid : §16 « Chaînes : définir lesquelles peuvent être approuvées en une fois et les gestes nécessitant un autre accord » ; la règle client de l'étape 6), resume.

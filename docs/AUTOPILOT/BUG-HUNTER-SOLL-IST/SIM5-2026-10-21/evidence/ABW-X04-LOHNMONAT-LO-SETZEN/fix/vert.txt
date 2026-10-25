@@ -1,0 +1,9 @@
+
+ RUN  v4.1.11 /home/user/josan-app
+
+
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+   Start at  13:50:42
+   Duration  4.25s (transform 2.61s, setup 3.90s, import 148ms, tests 39ms, environment 0ms)
+

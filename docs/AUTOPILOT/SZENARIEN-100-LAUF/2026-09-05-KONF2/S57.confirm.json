@@ -1,0 +1,45 @@
+{
+  "nr": "S57",
+  "titre": "Offline im Tunnel Ost",
+  "role": "MESUREUR (Sonnet), voie4 — CONFIRMATION A L'ECRAN des lignes repariert[] (ordre de Wilfrid 05.09 19h50 : ne pas rejouer le scenario, ne pas lire le tableau d'impact entier ; ordre du 05.09 19h30 : retester meme les correctifs deja verts)",
+  "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-04/57.fix.json (repariert[0..3], correcteur Opus, 2026-09-05 nuit) — deja confirme une premiere fois par voie3 (docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-04/S57.confirm.json) ; ce passage est une reconfirmation INDEPENDANTE demandee par l'ordre du 05.09 19h30",
+  "verdikt": "VERT",
+  "motif": "Les 4 lignes repariert[] sont VRAIES a l'ecran. MECANISME GENERIQUE, PAS UNE IDENTITE : profilWartefrist/profilNotausgang et merkbaresProfil/gemerktesProfil s'appliquent a TOUT profil qui se lit avec succes (repariert[1] le dit lui-meme : « sous le user.id qui l'a obtenue »). Le compte-temoin unique p-rolle-mitarbeiter resout aujourd'hui en « Kein Mitarbeiter-Datensatz » en ~2ms (deja mesure par voie3), trop tot pour declencher merkbaresProfil — un premier passage sur ce meme compte l'a confirme (memoire=null, en dehors du perimetre de CE correctif, corrige par le correcteur voisin S26/S28). J'ai donc declenche la MEME porte generique avec le role deja actif en tete de sonde (Administrator, connecte par le coffre DPAPI) — la situation minimale qui declenche la ligne reparee : un profil qui vient de se lire avec succes. Sur ce compte, les 4 lignes se lisent proprement : delai TOUJOURS fini (jamais de sablier sans fin), memoire ecrite avec EXACTEMENT les six champs promis et aucun secret, uid falsifie renvoye a l'ecran reseau (jamais une autre identite), ecran stable apres un rejet tardif simule. Nuance d'instrument deja connue et deja notee par la reconfirmation voie3 du 04-05.09 sur ce meme correctif : sous page.setOfflineMode(true), navigator.onLine ne bascule pas toujours assez vite pour que le veilleur choisisse la branche COURTE (offline_weiter, entree par la memoire) — il choisit alors la branche LONGUE (reseau), l'un des DEUX ecrans nommes, jamais un troisieme ; le bord② (uid falsifie), lui, DOIT choisir la branche reseau et le fait sans ambiguite.",
+  "akte": [
+    {
+      "akt": "REPARIERT[0] — role Administrator deja actif (profil lu avec succes en tete de sonde via le coffre DPAPI), coupure reseau REELLE (page.setOfflineMode(true)) puis rechargement.",
+      "bildschirm": "coquille de l'app (avant tout rendu de barre laterale)",
+      "knopf": "n/a (Erneut versuchen / Abmelden, non actionnes)",
+      "gelesen": "Tranche en 7337 ms (fini, jamais indefini) vers l'ecran « 📡 Keine Verbindung zum Server — Dein Konto ist in Ordnung — nur die Verbindung fehlt. Bitte Internet prüfen und erneut versuchen. Erneut versuchen / Abmelden » — l'un des DEUX ecrans nommes par le correctif, jamais un troisieme, jamais un sablier sans fin.",
+      "verdikt": "VERT — delai fini, ecran nomme (branche RESEAU ; meme nuance d'instrument setOfflineMode/navigator.onLine deja notee par la reconfirmation voie3)"
+    },
+    {
+      "akt": "REPARIERT[1] — lecture de localStorage['josan_profil_offline'] juste apres une lecture reussie du profil Administrator.",
+      "bildschirm": "n/a (stockage du navigateur)",
+      "knopf": "n/a",
+      "gelesen": "Objet lu : { uid: '31a7c115-5c98-4306-90f3-af3ca1e9ebfb', profil: { role:'disposition', drole:'master', mitarbeiter_id:'1', email:'wilfried_r@yahoo.fr', aktiv:true, droles:[14 roles] } } — EXACTEMENT les six champs promis (role/drole/mitarbeiter_id/email/aktiv/droles), aucun de plus. Aucune sous-chaine token/password/jwt/secret/bearer/refresh trouvee dans le JSON entier.",
+      "verdikt": "VERT — six champs, jamais un jeton ni un mot de passe"
+    },
+    {
+      "akt": "REPARIERT[2] (durchDenNotausgang) — toujours hors ligne apres le test precedent, attente de 4 secondes supplementaires (le temps qu'une requete restee pendante se rejette tardivement), relecture de l'ecran.",
+      "bildschirm": "« Keine Verbindung zum Server »",
+      "knopf": "n/a",
+      "gelesen": "Ecran STRICTEMENT stable : nav=false, reseau=true, form=false avant ET apres le delai supplementaire — jamais renvoye au formulaire de connexion par le rejet tardif de la requete restee pendante.",
+      "verdikt": "VERT — l'ecran ne bouge pas sous un rejet tardif"
+    },
+    {
+      "akt": "REPARIERT[3] (bord② du scenario) — memoire hors-ligne falsifiee a la main (uid remplace par « P-KETTE-FAUX-UID-AUTRE-COMPTE », profil garde intact), coupure reseau puis rechargement.",
+      "bildschirm": "coquille de l'app",
+      "knopf": "n/a",
+      "gelesen": "Tranche en 7297 ms (fini) vers l'ecran RESEAU (« Keine Verbindung zum Server »), reseau=true / nav=false — jamais une entree dans la barre de travail sous une identite qui n'est pas la mienne.",
+      "verdikt": "VERT — uid falsifie renvoie a l'ecran reseau, jamais a une autre identite"
+    }
+  ],
+  "rot": [],
+  "sonde": "scripts/v10/schirm/proben/s56-58-konf2-voie4.schirm.mjs",
+  "gesaet": [
+    "Aucun objet P-KETTE seme pour ce scenario : uniquement une lecture/ecriture de localStorage['josan_profil_offline'] sur mon propre couloir de mesure, restauree en ligne avant la fin de la sonde (memoire correcte reecrite par un rechargement en ligne)."
+  ],
+  "notes": "Choix assume : ne pas rejouer la connexion p-rolle-mitarbeiter (deja etablie non concluante pour repariert[1]/[3] par le 1er passage de cette meme sonde ce soir, memoire=null car ce compte-temoin resout en « Kein Mitarbeiter-Datensatz » en ~2ms) — la ligne reparee elle-meme (profil-laden.js/AuthGate.jsx) ne distingue aucun role, seulement « un profil qui s'est lu avec succes ». Administrator, deja actif au fil du lot, est la situation minimale qui declenche la meme porte sans detour de connexion inutile.",
+  "joue_par": "voie4 (Sonnet, mesureur), 2026-09-06 00h-01h20 — 5 passages reels via coffre DPAPI (couloir s100k2-voie4, sans session copiee), port 4197, dist/ servi tel quel (aucune recompilation) ; verdict stable sur les 3 derniers passages consecutifs"
+}

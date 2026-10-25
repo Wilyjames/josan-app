@@ -1,0 +1,38 @@
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ ❯ src/modules/koordination/__tests__/n337-das-woerterbuch-nahm-den-woertern-ihre-zeichen.test.js (25 tests | 1 failed) 2193ms
+     × ⑧ digue de famille : les valeurs sans signes ne se multiplient pas 427ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/koordination/__tests__/n337-das-woerterbuch-nahm-den-woertern-ihre-zeichen.test.js > n°337 · KETTE — koordination → i18n → ecran, et retour > ⑧ digue de famille : les valeurs sans signes ne se multiplient pas
+AssertionError: {"fr":9,"tr":13,"pl":9,"ro":7}: expected { fr: 9, tr: 13, pl: 9, ro: 7 } to deeply equal { fr: 9, tr: 13, pl: 9, ro: 6 }
+
+- Expected
++ Received
+
+  {
+    "fr": 9,
+    "pl": 9,
+-   "ro": 6,
++   "ro": 7,
+    "tr": 13,
+  }
+
+ ❯ src/modules/koordination/__tests__/n337-das-woerterbuch-nahm-den-woertern-ihre-zeichen.test.js:1212:44
+    1210|     // Message volontairement bavard : le jour ou il rougit, il doit d…
+    1211|     // laquelle des quatre langues a grossi, et de combien.
+    1212|     expect(compte, JSON.stringify(compte)).toEqual(PLAFOND);
+       |                                            ^
+    1213|   });
+    1214| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 206 passed (207)
+      Tests  1 failed | 2303 passed (2304)
+   Start at  04:44:43
+   Duration  173.24s (transform 14.40s, setup 66.99s, import 40.72s, tests 37.59s, environment 19ms)
+

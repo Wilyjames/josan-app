@@ -1,0 +1,21 @@
+{
+  "familie": "tor-entscheidungRepository-vorschlagen",
+  "schirm": "rentab",
+  "braucht": ["daten"],
+  "toren": ["entscheidungRepository.vorschlagen"],
+  "schritte": [
+    { "klick": "tr[data-baustelle=\"${eingabe.daten.baustelle}\"]", "nav": true },
+    { "klick": "button:has-text(\"Entscheidung vorschlagen\")" },
+    { "fuelle": "label:has-text(\"Problem\") input", "wert": "$eingabe.daten.problem" },
+    { "fuelle": "label:has-text(\"Entscheidung / Maßnahme\") input", "wert": "$eingabe.daten.massnahme" },
+    { "fuelle": "label:has-text(\"Verantwortlich\") input", "wert": "$eingabe.daten.verantwortlich" },
+    { "waehle": "label:has-text(\"Bereich\") .jw-knopf", "wert": "$eingabe.daten.bereich" },
+    { "fuelle": "label:has-text(\"Ersparnis-Potenzial\") input", "wert": "$eingabe.daten.potenzialKosten" },
+    { "fuelle": "label:has-text(\"Mehrerlös-Potenzial\") input", "wert": "$eingabe.daten.potenzialErloes" },
+    { "fuelle": "label:has-text(\"Aktuelle Kosten\") input", "wert": "$eingabe.daten.kostenAktuell" },
+    { "waehle": "label:has-text(\"Vertrauen\") .jw-knopf", "wert": "$eingabe.daten.vertrauen" },
+    { "fuelle": "label:has-text(\"Frist\") input", "wert": "$eingabe.daten.frist" },
+    { "klick": "button:has-text(\"Vorschlagen\")" }
+  ],
+  "anmerkung": "WirtschaftCockpit.jsx:380-383 : ligne réelle du Pilotage, ancre stable data-baustelle (déjà exploitée par le mécanisme d'ouverture d'alerte du même fichier, alarmOeffnen/springe) → clic ouvre le détail (setOffenRow, navigation pure). Bouton « + Entscheidung vorschlagen » (:711, domaine entscheidung_vorschlag) → formulaire plat (labels réels, :802-834) → vorschlagen() fusionne {...neuForm, baustelle:row.baustelle} : baustelle vient de la ligne déjà ouverte, jamais ressaisi. Bereich (JosanWahl, valeurs réelles minuscules lohn/kraftstoff/fuhrpark/unterkunft/material/erloes/sonstiges) et Vertrauen (hoch/mittel/niedrig) correspondent exactement aux eingabe.daten.bereich/vertrauen mesurés. Catalogue vérifié sans doublon."
+}

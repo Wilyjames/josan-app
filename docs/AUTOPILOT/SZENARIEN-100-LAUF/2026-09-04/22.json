@@ -1,0 +1,18 @@
+{
+  "nr": "S22",
+  "titre": "Die Ablauf-Treppe : 60, 30, 7 Tage und die Tür, die zufällt",
+  "verdikt": "SANS_MESURE",
+  "motif": "Les trois ecrans du tableau d'impact existent et repondent (verifie a l'ecran) : PERSONAL & KOSTEN>Dokumente & Scheine (radar « läuft (demnächst) ab » confirme present), PLANUNG>Wochenplan (Einsatzleitung), VERWALTUNG>Lohn-Monat (Lohnbuchhaltung). Aucun ecran manquant. Adem Kılıç (p-a2-ma1) n'est pas seme, donc les trois franchissements dates (J-60/J-30/J-7, machine a annees pilotee) et le refus/acceptation autour du bord de mois 30.09->01.10 n'ont pas ete rejoues au geste — cela suppose de simuler `now` a trois dates differentes et de poser des Schichten KW40, non fait dans le temps du lot.",
+  "akte": [
+    { "akt": "Verwaltung navigue PERSONAL & KOSTEN > Dokumente & Scheine", "bildschirm": "Dokumente & Scheine", "knopf": "n/a", "gelesen": "le radar « läuft (demnächst) ab » est present a l'ecran ; « Adem Kılıç » absent (base d'exploitation reset)", "verdikt": "ecran atteint, mecanisme visible" },
+    { "akt": "Einsatzleitung navigue PLANUNG > Wochenplan", "bildschirm": "Wochenplan", "knopf": "n/a", "gelesen": "navigation reussie", "verdikt": "ecran atteint ; verrou date-de-Schicht NON rejoue" },
+    { "akt": "Lohnbuchhaltung navigue VERWALTUNG > Lohn-Monat", "bildschirm": "Lohn-Monat — September 2026", "knopf": "n/a", "gelesen": "navigation reussie, bandeau « 1 Änderung wartet — nichts geht verloren » (file PWA residuelle d'un autre lauf, sans lien avec ce scenario)", "verdikt": "ecran atteint ; aucune ligne Kılıç a lire (rien seme)" }
+  ],
+  "rot": [
+    { "was": "Trois cloches datees (J-60/J-30/J-7), jamais une quatrieme sur un rejeu du meme jour", "wo": "cloche du compte MA1, en turc", "erwartet": "wichtig le 31.08, kritisch le 23.09", "gelesen": "non mesure", "ecran_manquant": false },
+    { "was": "Schicht du 30.09 acceptee, celle du 01.10 refusee « T1 abgelaufen »", "wo": "Kasten B-A2-02, Wochenplan KW40", "erwartet": "30.09 accepte / 01.10 refuse", "gelesen": "non rejoue", "ecran_manquant": false }
+  ],
+  "sol": "Aucune ecriture effectuee. Rien a rendre.",
+  "sonde": "scripts/v10/schirm/proben/s22-hommes-lot-voie5.schirm.mjs (+ _s21-25-hommes-gemeinsam.mjs)",
+  "joue_par": "voie5 (Sonnet, mesureur), 2026-09-04 nuit"
+}

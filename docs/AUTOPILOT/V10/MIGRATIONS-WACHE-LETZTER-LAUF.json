@@ -1,0 +1,20 @@
+{
+  "joue_le": "2026-09-13T16:44:31.374Z",
+  "verdikt": "ROT",
+  "gruende": [
+    "2 migration(s) absente(s) du registre dont l'effet ne se lit pas (ni fonction, ni table, ni RLS) : 20260912310000, 20260912340000",
+    "DETTE DE REGISTRE (pas un manque) : 28 migration(s) POSEE(S) HORS REGISTRE, leurs objets repondent en base : 20260911100000, 20260912120000, 20260912135000, 20260912140000, 20260912150000, 20260912160000, 20260912170000, 20260912180000, 20260912190000, 20260912200000, 20260912210000, 20260912220000, 20260912230000, 20260912240000, 20260912250000, 20260912270000, 20260912280000, 20260912290000, 20260912300000, 20260912320000, 20260912330000, 20260912350000, 20260912360000, 20260912370000, 20260912380000, 20260912390000, 20260912400000, 20260913100000",
+    "l'empreinte des droits a change SANS migration nouvelle du depot : DERIVE (reglage console, droit rouvert a la main ?)"
+  ],
+  "migrationen_depot": 98,
+  "migrationen_basis": 68,
+  "dateien_missgestaltet": [],
+  "abdruck": "cdc573151a8aa557870b9d372de960db0d1495609b0b567ed263372ca7971805",
+  "grants": 1042,
+  "rls": 228,
+  "policies": 490,
+  "indexe": 836,
+  "spalten": 3154,
+  "trigger": 350,
+  "typen": 676
+}

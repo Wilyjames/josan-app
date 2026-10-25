@@ -1,0 +1,18 @@
+{
+  "nr": "S63",
+  "titre": "Die Glocke des negativen Befunds, in der Sprache des Lesers",
+  "verdikt": "SANS_MESURE",
+  "motif": "KOMMUNIKATION > Durchführung et KOMMUNIKATION > Bestätigungen ont ete atteints sous Einsatzleitung (compte reel, Nina) ; la cloche (NotificationBell) est confirmee PRESENTE cote Dispo (verifie directement dans le DOM). Aucune Schicht P-4103 n'a ete semee : le bouton 'abwesend/anwesend' n'a pas ete trouve sur une Durchführung sans Kontrolle en attente — etat vide legitime, pas un defaut. La suite (cloche cote Mitarbeiter en langue du lecteur, Fahrgemeinschaft, Lohn-Monat) a ete interrompue par le meme artefact d'instrument que S61/S62 (tuile 'Mitarbeiter-Ansicht' inexistante) : la lecture 's63_glocke_mitarbeiter_presente=false' a ete prise sur l'ecran de choix de profil, PAS sur une vraie session Mitarbeiter — elle est donc EXCLUE du verdict, pas retenue comme une preuve d'absence. Rien des chiffres scriptes (3 cloches en 3 langues/3 priorites, Ist-Zeiten 22:05-06:00, equipage FG sans conducteur, Lohn 0,00 EUR inchange) n'a ete produit faute de semis dans le temps imparti.",
+  "akte": [
+    { "akt": "Nina (Einsatzleitung) navigue KOMMUNIKATION > Durchführung", "bildschirm": "Durchführung", "knopf": "'abwesend/anwesend' non trouve (aucune Kontrolle en attente, base vide)", "gelesen": "ecran atteint, aucune Schicht seme", "verdikt": "ecran atteint ; constat reel non rejoue" },
+    { "akt": "Lecture directe de la cloche cote Dispo", "bildschirm": "NotificationBell (header)", "knopf": "n/a (presence verifiee au DOM)", "gelesen": "presente", "verdikt": "confirme" },
+    { "akt": "Nina navigue KOMMUNIKATION > Bestätigungen", "bildschirm": "Bestätigungen (UnbestaetigtBoard)", "knopf": "n/a (lecture)", "gelesen": "ecran atteint, liste vide (base sans saisie)", "verdikt": "ecran atteint" },
+    { "akt": "Bascule Mitarbeiter — lecture de la cloche cote salarie", "bildschirm": "Profil wählen (tuile inexistante — artefact)", "knopf": "n/a", "gelesen": "lecture prise sur l'ecran de choix de profil, pas sur une vraie session Mitarbeiter — EXCLUE", "verdikt": "SANS MESURE (instrument)" },
+    { "akt": "Fahrgemeinschaft (Tobias, compte reel) > UNTERKUNFT & FAHRTEN > Fahrgemeinschaft", "bildschirm": "Fahrgemeinschaft", "knopf": "n/a", "gelesen": "groupe absent du menu (meme artefact)", "verdikt": "SANS MESURE (instrument)" },
+    { "akt": "Lohnbuchhaltung (Petra, compte reel) > VERWALTUNG > Lohn-Monat", "bildschirm": "Lohn-Monat", "knopf": "n/a", "gelesen": "groupe absent du menu (meme artefact)", "verdikt": "SANS MESURE (instrument)" }
+  ],
+  "rot": [],
+  "sol": "Aucune ecriture serveur effectuee (aucune Schicht P-4103 ni objet P-KETTE-S63 seme a ce passage). Rien a rendre.",
+  "sonde": "scripts/v10/schirm/proben/s63-glocke-befund-voie3.schirm.mjs (+ _s61-65-kommunikation-voie3-gemeinsam.mjs)",
+  "joue_par": "voie3 (Sonnet, mesureur), 2026-09-04 nuit / 2026-09-05 tot le matin"
+}

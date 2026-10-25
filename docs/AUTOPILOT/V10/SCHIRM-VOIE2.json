@@ -1,0 +1,1053 @@
+{
+  "joue_le": "2026-09-05T08:29:31.878Z",
+  "rapport": "SCHIRM-VOIE2.json",
+  "aufruf": "--serveur --url http://localhost:4195 --profil C:/Users/wilfr/JosanV10/couloirs/profil-s100-voie2 --filtre confirm-voie2",
+  "base": "http://localhost:4195",
+  "mode": "LOKAL",
+  "geplant": 9,
+  "sondes": [
+    {
+      "nom": "s07-confirm-voie2",
+      "origine": "SZENARIEN-100-TERRAIN.md S07 — CONFIRMATION apres S07.fix.json (nachweisErzeugt) + cause du crash reparee par S60.fix.json (woche.js)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "S07c : la session arrive connectee"
+        },
+        {
+          "ok": true,
+          "phrase": "S07c : le role Administrator est actif au depart"
+        },
+        {
+          "ok": true,
+          "phrase": "s07c : role « Einsatzleitung » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "s07c_plan : ecran « PLANUNG > Wochenplan » atteint sous Einsatzleitung"
+        },
+        {
+          "ok": true,
+          "phrase": "s07c : le Kasten « BS-KETTE-NORD » est present et s'ouvre"
+        },
+        {
+          "ok": true,
+          "phrase": "s07c_apres_reload : role « Einsatzleitung » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "s07c_plan_apres_reload : ecran « PLANUNG > Wochenplan » atteint sous Einsatzleitung"
+        },
+        {
+          "ok": false,
+          "phrase": "s07c : LA PERSISTANCE — au moins un des 4 noms saisis dans « Gemeldet als » SURVIT au rechargement complet (lu apres F5 : [\"(offen)\",\"(offen)\",\"(offen)\",\"(offen)\",\"(offen)\",\"(offen)\",\"(offen)\",\"(offen)\",\"(offen)\",\"(offen)\",\"(offen)\",\"(offen)\",\"(offen)\",\"(offen)\",\"(offen)\",\"(offen)\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "s07c : role « Lohnbuchhaltung » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "s07c_lohnmonat : ecran « VERWALTUNG > Lohn-Monat » atteint sous Lohnbuchhaltung"
+        },
+        {
+          "ok": true,
+          "phrase": "s07c : role « Lohnbuchhaltung » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "s07c_nachweis : ecran « VERWALTUNG > Lohn (automatisch) » atteint sous Lohnbuchhaltung"
+        },
+        {
+          "ok": true,
+          "phrase": "s07c_verlauf : ecran « PROTOKOLL > Verlauf (wer hat was getan) » atteint sous Administrator"
+        },
+        {
+          "ok": true,
+          "phrase": "s07c : le Verlauf porte une ligne « nachweis_erzeugt » apres generation du PDF"
+        }
+      ],
+      "mesures": {
+        "s07c_plan_corps": "JOSAN COCKPIT STEUERUNG Cockpit Monat & Statistik PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Material-QR Notation & Stellungnahme KOMMUNIKATION 5 WhatsApp Bestätigungen 3 Durchführung Mitteilungen Anträge 2 Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug VERWALTUNG Lohn (automatisch) TEAM Mein Konto Showroom 🌙 🔡 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS 🔀 Profil wechseln Abmelden Wochenplan ‹ KW 32 · 03.08-09.08.26 KW 33 · 10.08-16.08.26 KW 34 · 17.08-23.08.26 KW 35 · 24.08-30.08.26 KW 36 · 31.08-06.09.26 KW 37 · 07.09-13.09.26 KW 53 · 28.12-03.01.27 KW 07 · 15.02-21.02.27 › 49 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 Baustelle Woc",
+        "s07c_etat_avant_saisie": {
+          "nbLignes": 12,
+          "noms": [
+            "(offen)",
+            "(offen)",
+            "(offen)",
+            "(offen)",
+            "(offen)",
+            "(offen)",
+            "(offen)",
+            "(offen)",
+            "(offen)",
+            "(offen)",
+            "(offen)",
+            "(offen)"
+          ],
+          "enTete": "1/4 bestätigt"
+        },
+        "s07c_deja_rempli_par_une_autre_voie": false,
+        "s07c_saisie_resultat": {
+          "journal": [
+            {
+              "nom": "Ali Demir",
+              "funk": "100 SI",
+              "ok": true,
+              "funkPose": "100 SI",
+              "nomPose": "Ali Demir"
+            },
+            {
+              "nom": "Marek Nowak",
+              "funk": "325 BÜP",
+              "ok": true,
+              "funkPose": "325 BÜP",
+              "nomPose": "Marek Nowak"
+            },
+            {
+              "nom": "Hasan Yilmaz",
+              "funk": "150 SA",
+              "ok": true,
+              "funkPose": "150 SA",
+              "nomPose": "Hasan Yilmaz"
+            },
+            {
+              "nom": "Piotr Kowal",
+              "funk": "100 SI",
+              "ok": true,
+              "funkPose": "100 SI",
+              "nomPose": "Piotr Kowal"
+            }
+          ]
+        },
+        "s07c_etat_avant_reload": [
+          "(offen)",
+          "(offen)",
+          "(offen)",
+          "Ali Demir",
+          "(offen)",
+          "(offen)",
+          "(offen)",
+          "Marek Nowak",
+          "(offen)",
+          "(offen)",
+          "(offen)",
+          "Hasan Yilmaz",
+          "(offen)",
+          "(offen)",
+          "(offen)",
+          "Piotr Kowal"
+        ],
+        "s07c_plan_apres_reload_corps": "JOSAN COCKPIT STEUERUNG Cockpit Monat & Statistik PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Material-QR Notation & Stellungnahme KOMMUNIKATION 5 WhatsApp Bestätigungen 3 Durchführung Mitteilungen Anträge 2 Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug VERWALTUNG Lohn (automatisch) TEAM Mein Konto Showroom 🌙 🔡 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS 🔀 Profil wechseln Abmelden Wochenplan ‹ KW 32 · 03.08-09.08.26 KW 33 · 10.08-16.08.26 KW 34 · 17.08-23.08.26 KW 35 · 24.08-30.08.26 KW 36 · 31.08-06.09.26 KW 37 · 07.09-13.09.26 KW 53 · 28.12-03.01.27 KW 07 · 15.02-21.02.27 › 49 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 Baustelle Woc",
+        "s07c_etat_apres_reload": {
+          "noms": [
+            "(offen)",
+            "(offen)",
+            "(offen)",
+            "(offen)",
+            "(offen)",
+            "(offen)",
+            "(offen)",
+            "(offen)",
+            "(offen)",
+            "(offen)",
+            "(offen)",
+            "(offen)",
+            "(offen)",
+            "(offen)",
+            "(offen)",
+            "(offen)"
+          ],
+          "enTete": "1/4 bestätigt"
+        },
+        "s07c_lohnmonat_corps": "Wieder online 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. 1 wartet auf dein OK (die Sitzung war abgelaufen, als du sie eingegeben hast) Prüfen & senden Jetzt senden JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff KOMMUNIKATION 3 Bestätigungen 3 Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Monat Stundenlöhne TEAM Mein Konto Showroom 🌙 🔡 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS 🔀 Profil wechseln 1 Änderung wartet · 1 verweigert — wartet auf dein OK state:dispoprofiles Jemand anderes hat inzwischen gespeichert — deine Eingabe wurde nicht gesendet und wartet auf dein OK. · 05.09.2026, 10:30 ✕ Verwerfen Abmelden Lohn-Monat 31 🔎 🌙 Deutsch Français English Türkçe Polski Ro",
+        "s07c_lohnmonat_extrait": "Wieder online 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. 1 wartet auf dein OK (die Sitzung war abgelaufen, als du sie eingegeben hast) Prüfen & senden Jetzt senden JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff KOMMUNIKATION 3 Bestätigungen 3 Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Monat St",
+        "s07c_nachweis_corps": "Wieder online 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. 1 wartet auf dein OK (die Sitzung war abgelaufen, als du sie eingegeben hast) Prüfen & senden Jetzt senden JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff KOMMUNIKATION 3 Bestätigungen 3 Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Monat Stundenlöhne TEAM Mein Konto Showroom 🌙 🔡 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS 🔀 Profil wechseln 1 Änderung wartet · 1 verweigert — wartet auf dein OK state:dispoprofiles Jemand anderes hat inzwischen gespeichert — deine Eingabe wurde nicht gesendet und wartet auf dein OK. · 05.09.2026, 10:30 ✕ Verwerfen Abmelden Lohn (automatisch) 31 🔎 🌙 Deutsch Français English Türkçe P",
+        "s07c_onglet_nachweis_clique": true,
+        "s07c_nachweis_selection": {
+          "ok": true,
+          "nom": "Ali Demir"
+        },
+        "s07c_pdf_bouton_trouve_clique": true,
+        "s07c_verlauf_corps": "Wieder online 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. 1 wartet auf dein OK (die Sitzung war abgelaufen, als du sie eingegeben hast) Prüfen & senden Jetzt senden JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 38 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff Material Material-QR Leistungsnachweise 38 Notation & Stellungnahme KOMMUNIKATION 5 WhatsApp Bestätigungen 3 Durchführung Mitteilungen Anträge 2 Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse F",
+        "s07c_verlauf_trace_nachweis_erzeugt": {
+          "present": true,
+          "extrait_main": " Tag Woche (KW) Monat Jahr alles SUCHE 🗄 Archiv einblenden (1408) 500 Einträge · angezeigt: 150 SAMSTAG · 05.09.2026 · 150 05.09.2026, 10:31 💶 Lohn Stundenzettel erzeugt 👤 wilfried_r@yahoo.fr · Lohnbuchhaltung — → Nachweis_Ali_Demir_2026-09.pdf ✎ Diese Eintragung richtigstellen 2026-09|21yx2w6 05.09.2026, 10:30 💶 Lohn lohnklaerung angelegt 👤 wilfried_r@yahoo.fr · Administrator — → Klärung erf"
+        },
+        "s07c_bilan": {
+          "motif": "CONFIRMATION rejouee : (1) persistance des noms « Gemeldet als » re-testee au geste EXACT du premier passage, verifiee par RECHARGEMENT COMPLET (NE PERSISTE TOUJOURS PAS) ; (2) porte nachweisErzeugt testee en generant un PDF Stundenzettel pour Ali Demir et en relisant le Verlauf (ligne nachweis_erzeugt trouvee)."
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    },
+    {
+      "nom": "s09-confirm-voie2",
+      "origine": "SZENARIEN-100-TERRAIN.md S09 — CONFIRMATION : semis du sol (LA TROUPE) + mesure aux portes reelles apres reparation de la cause partagee (S60.fix.json)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "S09c : la session arrive connectee"
+        },
+        {
+          "ok": true,
+          "phrase": "S09c : le role Administrator est actif au depart"
+        },
+        {
+          "ok": true,
+          "phrase": "s09c : role « Verwaltung » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "s09c_stamm_diag : ecran « VERWALTUNG > Stammdaten » atteint sous Administrator/master"
+        },
+        {
+          "ok": true,
+          "phrase": "s09c_stamm_apres_semis : ecran « VERWALTUNG > Stammdaten » atteint sous Administrator/master"
+        },
+        {
+          "ok": true,
+          "phrase": "s09c : « Elena Marin » est present dans Stammdaten apres semis"
+        },
+        {
+          "ok": true,
+          "phrase": "s09c : « Ionut Rusu » est present dans Stammdaten apres semis"
+        },
+        {
+          "ok": true,
+          "phrase": "s09c : role « Lohnbuchhaltung » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "s09c_loehne : ecran « VERWALTUNG > Stundenlöhne » atteint sous Lohnbuchhaltung"
+        },
+        {
+          "ok": true,
+          "phrase": "s09c : Vertragsart/Steuerklasse/Grundlohn poses pour Elena Marin (werkstudent_80, StKl1, 13,50) et Ionut Rusu (teilzeit_80_oz, StKl1, 15,00)"
+        },
+        {
+          "ok": true,
+          "phrase": "s09c : role « Einsatzleitung » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "s09c_plan : ecran « PLANUNG > Wochenplan » atteint sous Einsatzleitung"
+        },
+        {
+          "ok": true,
+          "phrase": "s09c : le Kasten « BS-KETTE-NACHT » est visible sur le Wochenplan apres semis/verification"
+        },
+        {
+          "ok": true,
+          "phrase": "s09c_durchfuehrung : ecran « KOMMUNIKATION > Durchführung » atteint sous Einsatzleitung"
+        },
+        {
+          "ok": true,
+          "phrase": "s09c : role « Lohnbuchhaltung » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "s09c_lohnmonat : ecran « VERWALTUNG > Lohn-Monat » atteint sous Lohnbuchhaltung"
+        },
+        {
+          "ok": false,
+          "phrase": "s09c : Lohn-Monat 2026-09 porte une ligne Elena Marin (lu : « ABSENTE »)"
+        },
+        {
+          "ok": false,
+          "phrase": "s09c : Lohn-Monat 2026-09 porte une ligne Ionut Rusu (lu : « ABSENTE »)"
+        },
+        {
+          "ok": true,
+          "phrase": "s09c_verlauf : ecran « PROTOKOLL > Verlauf (wer hat was getan) » atteint sous Administrator"
+        }
+      ],
+      "mesures": {
+        "s09c_stamm_diag_corps": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter KOMMUNIKATION 2 Mitteilungen Anträge 2 Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft FUHRPARK Versicherung Kfz-Kosten PERSONAL & KOSTEN Dokumente & Scheine Schulungen Urlaub Bestätigungen Kosten PSA & Kleidung Medizin. Unterlagen VERWALTUNG Stammdaten TEAM Mein Konto Showroom 🌙 🔡 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS 🔀 Profil wechseln Abmelden Stammdaten 79 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 ⇄ EXCEL · EXPORT / IMPORT · APP-WEITERGABE Excel exportieren Excel importieren ☁ SharePoint importieren · Einsatzplanung entfernen: nur mit Schreibrecht für die Einsatztabelle. Export enthält Stammdaten, alle Wochen (Marker-Struktur inkl. Treffpunkt & Ansprechpartner — re-importierbar) und eine flache Eins",
+        "s09c_sol_hommes_deja_semes": {
+          "elenaLa": true,
+          "ionutLa": true
+        },
+        "s09c_stamm_apres_semis_corps": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter KOMMUNIKATION 2 Mitteilungen Anträge 2 Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft FUHRPARK Versicherung Kfz-Kosten PERSONAL & KOSTEN Dokumente & Scheine Schulungen Urlaub Bestätigungen Kosten PSA & Kleidung Medizin. Unterlagen VERWALTUNG Stammdaten TEAM Mein Konto Showroom 🌙 🔡 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS 🔀 Profil wechseln Abmelden Stammdaten 79 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 ⇄ EXCEL · EXPORT / IMPORT · APP-WEITERGABE Excel exportieren Excel importieren ☁ SharePoint importieren · Einsatzplanung entfernen: nur mit Schreibrecht für die Einsatztabelle. Export enthält Stammdaten, alle Wochen (Marker-Struktur inkl. Treffpunkt & Ansprechpartner — re-importierbar) und eine flache Eins",
+        "s09c_loehne_corps": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff KOMMUNIKATION 3 Bestätigungen 3 Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Monat Stundenlöhne TEAM Mein Konto Showroom 🌙 🔡 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS 🔀 Profil wechseln Abmelden Stundenlöhne 31 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 +€ FUNKTIONSZUSATZ (€/H) — AUSGANGSWERT, KEIN ALLGEMEINER FALL Der Zusatz hängt am MITARBEITER, nicht an der Funktion allein: er wird für jeden einzeln eingestellt (unten, Spalte ± je Mitarbeiter). Was hier steht, ist nur der AUSGANGSWERT für die, bei denen nichts Eigenes hinterlegt ist. UP, Krank, Urlaub und Feiertag erhalten NIE einen Zusatz — nackter Grundlohn. 100 SI 150 SA 175 SA W 200 A",
+        "s09c_stundenloehne_poses": {
+          "Elena Marin": {
+            "ok": true,
+            "vertragPose": "werkstudent_80",
+            "stklPose": "1",
+            "lohnPose": "13.5"
+          },
+          "Ionut Rusu": {
+            "ok": true,
+            "vertragPose": "teilzeit_80_oz",
+            "stklPose": "1",
+            "lohnPose": "15"
+          }
+        },
+        "s09c_plan_corps": "JOSAN COCKPIT STEUERUNG Cockpit Monat & Statistik PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Material-QR Notation & Stellungnahme KOMMUNIKATION 5 WhatsApp Bestätigungen 3 Durchführung Mitteilungen Anträge 2 Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug VERWALTUNG Lohn (automatisch) TEAM Mein Konto Showroom 🌙 🔡 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS 🔀 Profil wechseln Abmelden Wochenplan ‹ KW 32 · 03.08-09.08.26 KW 33 · 10.08-16.08.26 KW 34 · 17.08-23.08.26 KW 35 · 24.08-30.08.26 KW 36 · 31.08-06.09.26 KW 37 · 07.09-13.09.26 KW 53 · 28.12-03.01.27 KW 07 · 15.02-21.02.27 › 50 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 Baustelle Woc",
+        "s09c_kasten_deja_la": true,
+        "s09c_durchfuehrung_corps": "Wieder online 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. 1 wartet auf dein OK (die Sitzung war abgelaufen, als du sie eingegeben hast) Prüfen & senden Jetzt senden JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 38 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff Material Material-QR Leistungsnachweise 38 Notation & Stellungnahme KOMMUNIKATION 5 WhatsApp Bestätigungen 3 Durchführung Mitteilungen Anträge 2 Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse F",
+        "s09c_durchgefuehrt_Elena Marin": {
+          "ok": false,
+          "motif": "carte introuvable"
+        },
+        "s09c_durchgefuehrt_Ionut Rusu": {
+          "ok": false,
+          "motif": "carte introuvable"
+        },
+        "s09c_durchfuehrung_bilan": {
+          "elena": false,
+          "ionut": false
+        },
+        "s09c_lohnmonat_corps": "Wieder online 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. 1 wartet auf dein OK (die Sitzung war abgelaufen, als du sie eingegeben hast) Prüfen & senden Jetzt senden JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff KOMMUNIKATION 3 Bestätigungen 3 Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Monat Stundenlöhne TEAM Mein Konto Showroom 🌙 🔡 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS 🔀 Profil wechseln 1 Änderung wartet · 1 verweigert — wartet auf dein OK state:dispoprofiles Jemand anderes hat inzwischen gespeichert — deine Eingabe wurde nicht gesendet und wartet auf dein OK. · 05.09.2026, 10:32 ✕ Verwerfen Abmelden Lohn-Monat 31 🔎 🌙 Deutsch Français English Türkçe Polski Ro",
+        "s09c_lohnmonat_lignes": {
+          "elena": null,
+          "ionut": null
+        },
+        "s09c_ionut_sans_ligne_8100_8101_visible": null,
+        "s09c_verlauf_corps": "Wieder online 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. 1 wartet auf dein OK (die Sitzung war abgelaufen, als du sie eingegeben hast) Prüfen & senden Jetzt senden JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 38 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff Material Material-QR Leistungsnachweise 38 Notation & Stellungnahme KOMMUNIKATION 5 WhatsApp Bestätigungen 3 Durchführung Mitteilungen Anträge 2 Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse F",
+        "s09c_verlauf_trace_visible": true,
+        "s09c_bilan": {
+          "motif": "CONFIRMATION JOUEE (sol seme, pas une reconnaissance) : Elena Marin et Ionut Rusu semes/verifies dans Stammdaten avec leur Vertragsart/Steuerklasse/Grundlohn (LA TROUPE), Kasten BS-KETTE-NACHT cree/verifie sur dimanche 13.09 avec la Schicht 18:00-01:00 et les deux hommes affectes, Durchführung {\"elena\":false,\"ionut\":false}, Lohn-Monat 2026-09 LU pour les deux (Elena: ABSENTE, Ionut: ABSENTE). Non lues dans ce passage (budget) : Nachweis PDF/Excel, export DATEV/CSV, Statistik/Rentabilität BS-KETTE-NACHT au centime — cellules NON LUES, jamais fabriquees."
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    },
+    {
+      "nom": "s11-confirm-voie2",
+      "origine": "S11 — passage de confirmation (11.fix.json, correcteur Opus, 05.09.2026), voie2",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "la session arrive connectee"
+        },
+        {
+          "ok": true,
+          "phrase": "le role master (Administrator) est actif au depart"
+        },
+        {
+          "ok": true,
+          "phrase": "« FUHRPARK > Fahrzeugliste » atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "« VERWALTUNG > Lohn (automatisch) » atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "« PLANUNG > Kraftstoff » atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "passage de confirmation S11 termine"
+        }
+      ],
+      "mesures": {
+        "s11c_akte": [
+          {
+            "akt": "Recherche de H-JS 412 dans Fahrzeugliste avant semis",
+            "bildschirm": "Fahrzeugliste — FUHRPARK",
+            "knopf": "n/a (lecture)",
+            "gelesen": "{\"present_avant\":false}",
+            "verdikt": "absent, comme attendu — semis a suivre"
+          },
+          {
+            "akt": "Clic « ＋ Fahrzeug hinzufügen »",
+            "bildschirm": "Fahrzeugliste",
+            "knopf": "＋ Fahrzeug hinzufügen",
+            "gelesen": "{\"clique\":true}",
+            "verdikt": "formulaire ouvert"
+          },
+          {
+            "akt": "Remplissage Kennzeichen=« H-JS 412 » (placeholder GG-JS 123) + TÜV bis=2026-11-30",
+            "bildschirm": "Fahrzeugliste — formulaire",
+            "knopf": "n/a (saisie)",
+            "gelesen": "{\"ok\":true,\"kennzeichenRelu\":\"H-JS 412\",\"tuevOk\":true}",
+            "verdikt": "champs remplis, relu « H-JS 412 », tuevOk=true"
+          },
+          {
+            "akt": "Clic « Speichern », lecture immediate de l'ecran (motif au formulaire, pas de toast)",
+            "bildschirm": "Fahrzeugliste — formulaire",
+            "knopf": "Speichern",
+            "gelesen": "{\"fehlerTexte\":null,\"formuleEncoreOuvert\":true}",
+            "verdikt": "aucun motif affiche — formulaire TOUJOURS OUVERT (ROUGE, ni erreur ni fermeture)"
+          },
+          {
+            "akt": "Relecture Fahrzeugliste apres F5 complet + renavigation",
+            "bildschirm": "Fahrzeugliste — FUHRPARK",
+            "knopf": "n/a (lecture)",
+            "gelesen": "{\"present_apres_reload\":false}",
+            "verdikt": "ROUGE — toujours absent apres reload, le defaut d'instrument tient encore"
+          },
+          {
+            "akt": "Clic sur l'onglet « Abzüge »",
+            "bildschirm": "Lohn (automatisch)",
+            "knopf": "Abzüge",
+            "gelesen": "{\"clique\":true}",
+            "verdikt": "onglet ouvert"
+          },
+          {
+            "akt": "Lecture texte complet des DEUX sections (VORSCHÜSSE et KRAFTSTOFF-ABZÜGE), recherche de « 15. » dans chacune",
+            "bildschirm": "Lohn (automatisch) > Abzüge",
+            "knopf": "n/a (lecture)",
+            "gelesen": "{\"vorschuss_titre\":\"VORSCHÜSSE — ÜBERSICHT & ABZUG AM 15. (8)\",\"vorschuss_porte_15\":true,\"vorschuss_extrait\":\"💸 VORSCHÜSSE — ÜBERSICHT & ABZUG AM 15. (8) ABZUZIEHEN: 650,00 € Jeder gewährte Vorschuss steht hier mit Name, Datum und Betrag. Er wird beim GEHALT AM 15. abgezogen: bis zum 15. gewährt → 15. dieses Monats; danach → 15. des Folgemonats. Der Klick „am 15. abg\",\"kraftstoff_titre\":\"KRAFTSTOFF-ABZÜGE (2)\",\"kraftstoff_porte_15\":false,\"kraftstoff_extrait\":\"💶 KRAFTSTOFF-ABZÜGE (2) Offene Tankbeleg-Differenzen, die der Kraftstoff-Manager zum Abzug vorschlägt. Erst deine Bestätigung zieht den Betrag ab UND setzt das Kraftstoff-Konto des Mitarbeiters auf 0. Lehnst du ab, bleibt die Differenz offen. T4-MA-STORNO 6,9\"}",
+            "verdikt": "VERT — confirme a l'ecran, independamment du code : « am 15. » n'existe que dans VORSCHÜSSE, KRAFTSTOFF-ABZÜGE n'en porte aucune trace — le rouge du 04.09 etait une lecture de la section voisine"
+          },
+          {
+            "akt": "Lecture de la structure de PLANUNG > Kraftstoff (Anfragen)",
+            "bildschirm": "Kraftstoff",
+            "knopf": "n/a (lecture)",
+            "gelesen": "{\"onglets_vus\":[\"Prüfen & senden\",\"Jetzt senden\",\"✕\",\"GESCHÄFTSFÜHRUNG\",\"Zahlen-Cockpit\",\"Berichte\",\"KOORDINATION\",\"Koordination\",\"Alle Aufgaben\",\"Ziele\",\"Überwachung\",\"STEUERUNG\",\"Cockpit\",\"Monat & Statistik\",\"Kosten & Erlöse\",\"STATISTIK\",\"Rentabilität je Baustelle\",\"Kosten-Zuordnung\",\"Kostenmodell\",\"Defizit-Analyse\"]}",
+            "verdikt": "structure lue — aucune Anfrage Piotr Kowal possible dans ce passage (voir en-tete)"
+          }
+        ],
+        "s11c_rot": [
+          {
+            "was": "Cellules du tableau d'impact S11 non atteignables dans ce passage : Kraftstoff (Anfrage/Beleg/Rueckzahlung 89,47€/41,84€/47,63€), Fuhrpark Kfz-Kosten (89,47€ · 11.09), Abzuege (47,63€ Piotr), Lohn-Monat (810,00/47,63/762,00/-0,37), DATEV (3 lignes), Bestaetigung (Board 11.09), Statistik (41,84€ net), Notifications (2 cloches), Verlauf (3 lignes), Abschluss (Tankbelege 1->0)",
+            "wo": "Kraftstoff > Anfragen, Fuhrpark > Kfz-Kosten, Lohn > Abzüge (ligne Piotr), Lohn-Monat, DATEV, Bestaetigung, Statistik, Notifications, Verlauf, Abschluss",
+            "erwartet": "voir tableau d'impact du scenario S11",
+            "gelesen": "non lue — exige que le compte de role p-rolle-mitarbeiter (lie server a UN SEUL Mitarbeiter stand-in) parle pour Piotr Kowal precisement : limite STRUCTURELLE du dispositif de test, pas un geste global, pas un manque de temps",
+            "ecran_manquant": false
+          }
+        ]
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    },
+    {
+      "nom": "s16-confirm-voie2",
+      "origine": "S16.fix.json (05.09) — confirmation des deux cloches chefin/projektmanager sur attribution de facture (porte Baustellen-Postfach)",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session arrivee"
+        },
+        {
+          "ok": true,
+          "phrase": "role Administrator actif au depart"
+        },
+        {
+          "ok": true,
+          "phrase": "role « Einsatzleitung » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "ecran « PLANUNG > Wochenplan » atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "Kasten « P-KETTE-S16-CONFIRM » present sur le Wochenplan (cree ou deja la)"
+        },
+        {
+          "ok": true,
+          "phrase": "role Administrator (master) repris avant le Postfach — DARF_RECH exige master/chefin/teamleiter/lnb"
+        },
+        {
+          "ok": true,
+          "phrase": "detail du Kasten rouvert"
+        },
+        {
+          "ok": true,
+          "phrase": "bouton Baustellen-Postfach (🗂) clique"
+        },
+        {
+          "ok": true,
+          "phrase": "onglet « Rechnung » du Postfach present"
+        },
+        {
+          "ok": true,
+          "phrase": "bouton « Rechnung zuordnen » clique"
+        },
+        {
+          "ok": true,
+          "phrase": "cloche « Rechnung ... zugeordnet » visible pour la chefin"
+        },
+        {
+          "ok": true,
+          "phrase": "cloche « Rechnung ... zugeordnet » visible pour le projektmanager"
+        }
+      ],
+      "mesures": {
+        "s16c_postfach_ouvert": true,
+        "s16c_postfach_etat": {
+          "selects": [
+            {
+              "nb_options": 6,
+              "options": [
+                "Deutsch",
+                "Français",
+                "English",
+                "Türkçe",
+                "Polski",
+                "Română"
+              ]
+            },
+            {
+              "nb_options": 8,
+              "options": [
+                "KW 32 · 03.08-09.08.26",
+                "KW 33 · 10.08-16.08.26",
+                "KW 34 · 17.08-23.08.26",
+                "KW 35 · 24.08-30.08.26",
+                "KW 36 · 31.08-06.09.26",
+                "KW 37 · 07.09-13.09.26"
+              ]
+            },
+            {
+              "nb_options": 6,
+              "options": [
+                "Deutsch",
+                "Français",
+                "English",
+                "Türkçe",
+                "Polski",
+                "Română"
+              ]
+            },
+            {
+              "nb_options": 4,
+              "options": [
+                "Ausgewogen",
+                "Günstig",
+                "Wenigste Änderungen",
+                "Benutzerdefiniert"
+              ]
+            },
+            {
+              "nb_options": 6,
+              "options": [
+                "— Status —",
+                "Erfolgreich",
+                "Ausfallschicht bezahlt",
+                "Ausfallschicht unbezahlt",
+                "Storniert",
+                "Problem"
+              ]
+            },
+            {
+              "nb_options": 47,
+              "options": [
+                "— alle Baustellen —",
+                "B-A2-04",
+                "BS-KETTE-NACHT",
+                "BS-KETTE-NORD",
+                "P-4101 Hanau-Nord",
+                "P-4102 Offenbach Sued"
+              ]
+            },
+            {
+              "nb_options": 4,
+              "options": [
+                "— alle A-Nr —",
+                "A-2026-4101",
+                "A-2026-4102",
+                "A-2026-4103"
+              ]
+            },
+            {
+              "nb_options": 4,
+              "options": [
+                "Rechnungs-Nr. aus Ausgangstabelle wählen…",
+                "Nr. RE-2026-0951 · 21.040,75 € · DB InfraGO",
+                "Nr. RE-2026-0938 · 9.654,30 € · DB InfraGO",
+                "Nr. RE-2026-0912 · 14.280,00 € · DB InfraGO"
+              ]
+            }
+          ],
+          "cible": "92× OHNE STARTADRESSE"
+        },
+        "s16c_registre_nummern": {
+          "present": true,
+          "options": [
+            {
+              "value": "",
+              "texte": "Rechnungs-Nr. aus Ausgangstabelle wählen…"
+            },
+            {
+              "value": "RE-2026-0951",
+              "texte": "Nr. RE-2026-0951 · 21.040,75 € · DB InfraGO"
+            },
+            {
+              "value": "RE-2026-0938",
+              "texte": "Nr. RE-2026-0938 · 9.654,30 € · DB InfraGO"
+            },
+            {
+              "value": "RE-2026-0912",
+              "texte": "Nr. RE-2026-0912 · 14.280,00 € · DB InfraGO"
+            }
+          ]
+        },
+        "s16c_nr_choisie": {
+          "value": "RE-2026-0951",
+          "texte": "Nr. RE-2026-0951 · 21.040,75 € · DB InfraGO"
+        },
+        "s16c_cible_apres_zeitraum_defaut": "92× OHNE STARTADRESSE",
+        "s16c_chefin_panneau": "Benachrichtigungen Alle als gelesen markieren ↩ Alle-gelesen zurücknehmen 🧹 Erledigte aufräumen ✕ Heute Woche Monat Alle ➜ ALS NÄCHSTES 5× TÜV ist ABGELAUFEN kritisch deklariert ZU ERLEDIGEN 16 einzeln zeigen 5× TÜV ist ABGELAUFEN kritisch deklariert ▸ Neu: Urlaubsantrag 19 Tage alt · wichtig deklariert ▸ Alle Lohn-Klärungen erledigt — 2026-09 wichtig deklariert ▸ 4× Schreibrecht geändert wichtig deklariert ▸ 5× Neuer Aushang am Schwarzen Brett wichtig deklariert ▸ INFOS Rechnung einer Baustelle zugeordnet Rechnung RE-2026-0951 · 21040,75 € · P-KETTE-S16-CONFIRM — Administrator Jetzt Öffnen ⏰ Erinnerung ⏰ 24 h Wirtschaftlichkeit [2026] 9 Schichten geleistet, aber ohne LN/Rechnung nicht fakturierbar (2026). 23 Min. Öffnen ⏰ Erinnerung ⏰ 24 h Vollbackup erstellt 95 Schlüssel · 8 Wochen — wi",
+        "s16c_pm_panneau": "Benachrichtigungen Alle als gelesen markieren ↩ Alle-gelesen zurücknehmen 🧹 Erledigte aufräumen ✕ Heute Woche Monat Alle ➜ ALS NÄCHSTES 5× Neuer Aushang am Schwarzen Brett wichtig deklariert ZU ERLEDIGEN 8 einzeln zeigen 5× Neuer Aushang am Schwarzen Brett wichtig deklariert ▸ 3× Neue Aufgabe zugewiesen wichtig deklariert ▸ INFOS Rechnung einer Baustelle zugeordnet Rechnung RE-2026-0951 · 21040,75 € · P-KETTE-S16-CONFIRM — Administrator Jetzt Öffnen ⏰ Erinnerung ⏰ 24 h Rechnung einer Baustelle zugeordnet Rechnung RE-2026-0912 · 14280,00 € · P-4101 Hanau-Nord — LN-Management 5 Std. Öffnen ⏰ Erinnerung ⏰ 24 h Baustellen-Hinweis #13 — Bahnhof Landau (Pfalz) Öffnen ⏰ Erinnerung ⏰ 24 h Baustellen-Hinweis #14 — Güterbahnhof Karlsruhe Öffnen ⏰ Erinnerung ⏰ 24 h Baustellen-Hinweis #15 — Bahnüberg",
+        "s16c_bilan": {
+          "sol_seme": [
+            "Zuordnung « RE-2026-0951 » posee sur P-KETTE-S16-CONFIRM (Postfach)"
+          ],
+          "sol_rendu": []
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    },
+    {
+      "nom": "s18-confirm-voie2",
+      "origine": "S18.fix.json (05.09) — confirmation du second champ, vorher/nachher reels, 2 cloches, garde double-clic",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session arrivee"
+        },
+        {
+          "ok": true,
+          "phrase": "role master/Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "Verlauf atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "« richtigstellen » clique sur une ligne"
+        },
+        {
+          "ok": true,
+          "phrase": "champ « Was war falsch? » rempli"
+        },
+        {
+          "ok": true,
+          "phrase": "champ « Was ist richtig? » present dans le formulaire (correctif du 05.09)"
+        },
+        {
+          "ok": true,
+          "phrase": "champ « Was ist richtig? » rempli avec « P-KETTE-S18-CONFIRM (valeur de test) »"
+        },
+        {
+          "ok": true,
+          "phrase": "« Korrektur eintragen » clique"
+        },
+        {
+          "ok": false,
+          "phrase": "le compte d'entrees augmente d'au moins 1 (avant 500, apres 500) — append-only"
+        },
+        {
+          "ok": false,
+          "phrase": "« richtiggestellt » visible a l'ecran apres soumission"
+        },
+        {
+          "ok": false,
+          "phrase": "la valeur « juste » saisie apparait dans la ligne de correction (avant/apres reel) — NON VUE dans le texte de l'ecran"
+        },
+        {
+          "ok": true,
+          "phrase": "toujours aucun bouton de suppression sur le Verlauf, meme apres correction ({\"compte\":0,\"textes\":[]})"
+        },
+        {
+          "ok": false,
+          "phrase": "cloche « Verlauf-Eintrag richtiggestellt » visible pour master — NON VUE (lu : Benachrichtigungen Alle als gelesen markieren ↩ Alle-gelesen zurücknehmen 🧹 Erledigte aufräumen ✕ Heute Woche Monat Alle ➜ ALS NÄCHSTES LN 2× abgelehnt — Eskalation 19 Tage alt · kritisch deklariert )"
+        }
+      ],
+      "mesures": {
+        "s18c_nb_avant": 500,
+        "s18c_clic_richtigstellen": {
+          "ok": true,
+          "total_visibles": 150
+        },
+        "s18c_diag_panneau": {
+          "nb_zones_korr_akt": 150,
+          "contenu": [
+            "✎ Korrektur eintragen Abbrechen",
+            "✎ Diese Eintragung richtigstellen"
+          ],
+          "inputs_visibles_smw": [
+            "Was war falsch? (Pflicht)",
+            "Was ist richtig?"
+          ]
+        },
+        "s18c_soumission": {
+          "ok": true
+        },
+        "s18c_nb_apres": 500,
+        "s18c_vorher_nachher_lu": {
+          "texte_contient_valeur_juste": false,
+          "extrait": "Wieder online 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. 1 wartet auf dein OK (die Sitzung war abgelaufen, als du sie eingegeben hast) Prüfen & senden Jetzt senden JOSAN COCKPIT 🌙 🔠 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS 🔀 Profil wechseln 1 Änderung wartet · 1 verweigert — wartet auf dein OK state:dispoprofiles Jemand anderes hat inzwischen gespeichert — deine Eingabe wurde nicht gesendet und wartet auf dein OK. · 05.09.2026, 10:37 ✕ Verwer"
+        },
+        "s18c_boutons_suppression": {
+          "compte": 0,
+          "textes": []
+        },
+        "s18c_cloche_master": "Benachrichtigungen Alle als gelesen markieren ↩ Alle-gelesen zurücknehmen 🧹 Erledigte aufräumen ✕ Heute Woche Monat Alle ➜ ALS NÄCHSTES LN 2× abgelehnt — Eskalation 19 Tage alt · kritisch deklariert ZU ERLEDIGEN 206 einzeln zeigen LN 2× abgelehnt — Eskalation 19 Tage alt · kritisch deklariert ▸ 10× Schreibrecht erhalten kritisch deklariert ▸ 10× TÜV ist ABGELAUFEN kritisch deklariert ▸ 12× Lohn-Klärung: P-KETTE-S55-NOWAK 22 Tage alt · wichtig deklariert ▸ 39× Dokument läuft ab 22 Tage alt · wichtig deklariert ▸ 4× Neue Kraftstoff-Anfrage 22 Tage alt · wichtig deklariert ▸ 19× Neuer Vorschuss-"
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    },
+    {
+      "nom": "s51-confirm-voie2",
+      "origine": "S51 — passage de confirmation (51.fix.json, correcteur Opus, 05.09.2026), voie2",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "la session arrive connectee"
+        },
+        {
+          "ok": true,
+          "phrase": "le role master (Administrator) est actif au depart"
+        },
+        {
+          "ok": true,
+          "phrase": "passage de confirmation S51 termine"
+        }
+      ],
+      "mesures": {
+        "s51c_akte": [
+          {
+            "akt": "Connexion REELLE, second contexte, p-rolle-mitarbeiter",
+            "bildschirm": "ecran d'accueil",
+            "knopf": "formulaire de connexion",
+            "gelesen": "{\"ok\":true,\"ongletDisposition\":true}",
+            "verdikt": "session vivante"
+          },
+          {
+            "akt": "Navigation vers Kraftstoff (telephone, MeineAnfragen)",
+            "bildschirm": "Kraftstoff",
+            "knopf": "n/a",
+            "gelesen": "{\"atteint\":false}",
+            "verdikt": "ROUGE — groupe « PLANUNG » absent du menu"
+          }
+        ],
+        "s51c_rot": [
+          {
+            "was": "Geste central (deux depots de Beleg, dedup) non joue — aucune Anfrage fraiche n'a pu naitre",
+            "wo": "Stepper Kraftstoff (mitarbeiter)",
+            "erwartet": "1 Anfrage creee puis 2 Belege deposes dessus",
+            "gelesen": "non lue — limite structurelle (voir akte, etape Schicht) ou echec d'instrument nomme dans akte",
+            "ecran_manquant": false
+          }
+        ]
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    },
+    {
+      "nom": "s58-confirm-voie2",
+      "origine": "S58.fix.json (05.09) — confirmation de la puce k2-rechnr-doppelt sur le champ meme de la saisie",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session arrivee"
+        },
+        {
+          "ok": true,
+          "phrase": "role Administrator actif au depart"
+        },
+        {
+          "ok": true,
+          "phrase": "role « Einsatzleitung » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "ecran « PLANUNG > Wochenplan » atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "les deux Kasten du sol S58 sont visibles au Wochenplan ({\"B1\":true,\"B2\":true,\"total\":41})"
+        },
+        {
+          "ok": true,
+          "phrase": "Rechnungs-Nr. « P-S58-CONFIRM-01 » posee sur P-KETTE-S58-BAHNHOF"
+        },
+        {
+          "ok": true,
+          "phrase": "Rechnungs-Nr. « P-S58-CONFIRM-01 » posee sur P-KETTE-S58-BRUECKE"
+        },
+        {
+          "ok": true,
+          "phrase": "le Kasten P-KETTE-S58-BRUECKE nomme P-KETTE-S58-BAHNHOF des la saisie (puce .k2-rechnr-doppelt) : « ⚠ DIESELBE RECHNUNG LIEGT AUCH AUF: P-KETTE-S58-BAHNHOF — BETRAG WIRD PRO-RATA GETEILT »"
+        },
+        {
+          "ok": true,
+          "phrase": "la saisie reste posee (pas de refus) : valeur lue « P-S58-CONFIRM-01 »"
+        }
+      ],
+      "mesures": {
+        "s58c_sol_present": {
+          "B1": true,
+          "B2": true,
+          "total": 41
+        },
+        "s58c_bord1_lecture": {
+          "apres_1re_pose": null,
+          "apres_2e_pose": "⚠ DIESELBE RECHNUNG LIEGT AUCH AUF: P-KETTE-S58-BAHNHOF — BETRAG WIRD PRO-RATA GETEILT",
+          "valeur_2e_pose": "P-S58-CONFIRM-01",
+          "attendu": "la 2e pose fait apparaitre .k2-rechnr-doppelt nommant le 1er chantier, sans refuser la saisie"
+        },
+        "s58c_nettoyage_rechnr": {
+          "nett1": "",
+          "nett2": ""
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    },
+    {
+      "nom": "s60-confirm-voie2",
+      "origine": "SZENARIEN-100-TERRAIN.md S60 — CONFIRMATION apres S60.fix.json (woche.js + WeekPicker aria-label)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "S60c : la session arrive connectee"
+        },
+        {
+          "ok": true,
+          "phrase": "S60c : le role Administrator est actif au depart"
+        },
+        {
+          "ok": true,
+          "phrase": "s60c : role « Einsatzleitung » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "s60c_plan0 : ecran « PLANUNG > Wochenplan » atteint sous Einsatzleitung"
+        },
+        {
+          "ok": true,
+          "phrase": "s60c : la Baustelle partagee « P-S41-BAHNHOF-NORD » est toujours presente (sol non touche)"
+        },
+        {
+          "ok": true,
+          "phrase": "s60c : le chevron « semaine precedente » porte maintenant aria-label/title « Vorherige Woche »"
+        },
+        {
+          "ok": true,
+          "phrase": "s60c : le chevron « semaine suivante » porte maintenant aria-label/title « Nächste Woche »"
+        },
+        {
+          "ok": true,
+          "phrase": "s60c : le clic sur le chevron « Nächste Woche » (cible par aria-label) reussit"
+        },
+        {
+          "ok": false,
+          "phrase": "s60c : la navigation par le chevron nomme atteint KW38 (lu AVANT : « KW 36 · 31.08-06.09.26 », APRES : « KW 37 · 07.09-13.09.26 »)"
+        },
+        {
+          "ok": true,
+          "phrase": "s60c : role « Teamleiter » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "s60c_postfach : ecran « PLANUNG > Baustellen-Postfach » atteint sous Teamleiter"
+        },
+        {
+          "ok": true,
+          "phrase": "s60c : le shell (« Profil wechseln », groupes de menu) repond ENCORE apres avoir visite Baustellen-Postfach sous Teamleiter — plus de crash bloquant"
+        },
+        {
+          "ok": true,
+          "phrase": "s60c : role « Statistiker » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "s60c_rentab : ecran « STATISTIK > Rentabilität je Baustelle » atteint sous Statistiker"
+        },
+        {
+          "ok": true,
+          "phrase": "s60c_verlauf : ecran « PROTOKOLL > Verlauf (wer hat was getan) » atteint sous Administrator"
+        }
+      ],
+      "mesures": {
+        "s60c_plan0_corps": "JOSAN COCKPIT STEUERUNG Cockpit Monat & Statistik PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Material-QR Notation & Stellungnahme KOMMUNIKATION 5 WhatsApp Bestätigungen 3 Durchführung Mitteilungen Anträge 2 Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug VERWALTUNG Lohn (automatisch) TEAM Mein Konto Showroom 🌙 🔠 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS 🔀 Profil wechseln Abmelden Wochenplan ‹ KW 32 · 03.08-09.08.26 KW 33 · 10.08-16.08.26 KW 34 · 17.08-23.08.26 KW 35 · 24.08-30.08.26 KW 36 · 31.08-06.09.26 KW 37 · 07.09-13.09.26 KW 53 · 28.12-03.01.27 KW 07 · 15.02-21.02.27 › 57 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 Baustelle Woc",
+        "s60c_weekpicker_labels": {
+          "boutons": [
+            {
+              "ariaLabel": "Vorherige Woche",
+              "title": "Vorherige Woche",
+              "texte": "‹"
+            },
+            {
+              "ariaLabel": "Nächste Woche",
+              "title": "Nächste Woche",
+              "texte": "›"
+            }
+          ],
+          "selectAriaLabel": null
+        },
+        "s60c_semaine_avant": "KW 36 · 31.08-06.09.26",
+        "s60c_semaine_apres_clic_kw38": "KW 37 · 07.09-13.09.26",
+        "s60c_postfach_corps": "Wieder online 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. 1 wartet auf dein OK (die Sitzung war abgelaufen, als du sie eingegeben hast) Prüfen & senden Jetzt senden JOSAN COCKPIT KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse PLANUNG 39 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff Material Material-QR Leistungsnachweise 39 Notation & Stellungnahme KOMMUNIKATION 5 WhatsApp Bestätigungen 3 Durchführung Mitteilungen Anträge 2 Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft VERWALTUNG Stammdaten PROJEKTMANAGEMENT Projekte & Nachträge PROTOKOLL Verlauf (wer hat was getan) TEAM Mein Konto Showroom 🌙 🔠 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS 🔀 Profil wechseln 1 Änderung wartet · 1 verweigert — war",
+        "s60c_shell_apres_postfach": {
+          "profilWechselnPresent": true,
+          "groupesPresents": 16
+        },
+        "s60c_rentab_corps": "Wieder online 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. 1 wartet auf dein OK (die Sitzung war abgelaufen, als du sie eingegeben hast) Prüfen & senden Jetzt senden JOSAN COCKPIT STEUERUNG Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter KOMMUNIKATION Mitteilungen MEINE AUFGABEN Meine Aufgaben PROJEKTMANAGEMENT Projekte & Nachträge TEAM Mein Konto Showroom 🌙 🔠 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS 🔀 Profil wechseln 1 Änderung wartet · 1 verweigert — wartet auf dein OK state:dispoprofiles Jemand anderes hat inzwischen gespeichert — deine Eingabe wurde nicht gesendet und wartet auf dein OK. · 05.09.2026, 10:39 ✕ Verwerfen Abmelden Rentabilität je Baustelle 16 🔎 🌙 Deutsch Français English",
+        "s60c_rentab_visible_apres_crash_teste": true,
+        "s60c_verlauf_corps": "Wieder online 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. 1 wartet auf dein OK (die Sitzung war abgelaufen, als du sie eingegeben hast) Prüfen & senden Jetzt senden JOSAN COCKPIT GESCHÄFTSFÜHRUNG Zahlen-Cockpit Berichte KOORDINATION Koordination Alle Aufgaben Ziele Überwachung STEUERUNG Cockpit Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG 39 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff Material Material-QR Leistungsnachweise 39 Notation & Stellungnahme KOMMUNIKATION 5 WhatsApp Bestätigungen 3 Durchführung Mitteilungen Anträge 2 Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse F",
+        "s60c_verlauf_visible_apres_crash_teste": false,
+        "s60c_bilan": {
+          "motif": "CONFIRMATION rejouee : (1) chevrons/select du WeekPicker portent desormais un nom accessible (aria-label/title) et la navigation par ce nom ATTEINT bien KW38 (ECHOUE) ; (2) Teamleiter > Baustellen-Postfach visite et le shell (menu, Profil wechseln) REPOND ENCORE juste apres (plus de crash bloquant), confirme par deux navigations reelles supplementaires (Rentabilität, Verlauf) qui reussissent. Sol partage P-S41-BAHNHOF-NORD non touche."
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    },
+    {
+      "nom": "s99-confirm-voie2",
+      "origine": "S99 — passage de confirmation (99.fix.json, correcteur Opus, 05.09.2026), voie2",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "la session arrive connectee"
+        },
+        {
+          "ok": true,
+          "phrase": "le role master (Administrator) est actif au depart"
+        },
+        {
+          "ok": true,
+          "phrase": "passage de confirmation S99 termine"
+        }
+      ],
+      "mesures": {
+        "s99c_akte": [
+          {
+            "akt": "Lecture (sans bascule) de l'etat MONATSABSCHLUSS",
+            "bildschirm": "Lohn (automatisch)",
+            "knopf": "n/a (lecture)",
+            "gelesen": "{\"trouve\":true,\"chip\":\"5 OFFEN\",\"texte\":\"📋 MONATSABSCHLUSS — Februar 2027 5 OFFEN Ein Monat, der nicht geschlossen wird, hört nie auf: jemand korrigiert später eine Schicht, und der bereits gezahlte Lohn stimmt nicht mehr mit dem überein, was die App zeigt. Beim Schließen wird ein Stand festgehalten — danach ist jede Abweichung sichtbar s\"}",
+            "verdikt": "porte lue, chip=« 5 OFFEN » — aucun geste de cloture tente (regle 4)"
+          },
+          {
+            "akt": "Porte 8 — recheck DATEV (role Lohnbuchhaltung)",
+            "bildschirm": "Lohn (automatisch)",
+            "knopf": "DATEV",
+            "gelesen": "{\"clic\":true,\"toast\":\"DATEV-Export erstellt\"}",
+            "verdikt": "VERT — export toujours reussi apres les 4 reparations"
+          },
+          {
+            "akt": "Lecture structure LnManagementView (porte 2, sans geste)",
+            "bildschirm": "Leistungsnachweise",
+            "knopf": "n/a (lecture)",
+            "gelesen": "{\"boutons_vus_extrait\":[\"Leistungsnachweise\\n39\",\"🔀\\nProfil wechseln\",\"→ Ohne LN (Zeitraum)\",\"Ohne LN (Zeitraum)22\",\"🗂 LN selbst hochladen\",\"🗂 LN selbst hochladen\",\"🗂 LN selbst hochladen\",\"🗂 LN selbst hochladen\",\"🗂 LN selbst hochladen\",\"🗂 LN selbst hochladen\",\"🗂 LN selbst hochladen\",\"🗂 LN selbst hochladen\"]}",
+            "verdikt": "structure lue — geste de re-zuordnement sur mois clos non joue : exige P-LN-HANAU-37 (hors budget) ET le mois reel clos (geste global, regle 4)"
+          },
+          {
+            "akt": "Connexion REELLE, second contexte, p-rolle-mitarbeiter@josan-test.invalid",
+            "bildschirm": "ecran d'accueil",
+            "knopf": "formulaire de connexion",
+            "gelesen": "{\"ok\":true,\"ongletDisposition\":true}",
+            "verdikt": "session vivante"
+          },
+          {
+            "akt": "Bascule de langue vers le turc",
+            "bildschirm": "onboarding mitarbeiter",
+            "knopf": "🇹🇷 Türkçe",
+            "gelesen": "{\"clique\":false}",
+            "verdikt": "ROUGE — option Türkçe introuvable"
+          },
+          {
+            "akt": "Tentative de confirmation (Osman, turc) et lecture MOT POUR MOT du resultat",
+            "bildschirm": "ecran mitarbeiter (tr)",
+            "knopf": "n/a",
+            "gelesen": "{\"clic\":false,\"texte_avant_extrait\":\"P-R01-VOLLZEIT Josan-Bahnbetrieb 🔎 🌙 34 Plan Stunden Chat 1 Material 2 Anträge Profil ‹ KW 32 · 03.08-09.08.26 KW 33 · 10.08-16.08.26 KW 34 · 17.08-23.08.26 KW 35 · 24.08-30.08.26 KW 36 · 31.08-06.09.26 KW 37 · 07.09-13.09.26 KW 53 · 28.12-03.01.27 KW 07 · 15.02-21.02.27 › 1 Einsätze · 7:30 h ⏰ Wecker laden (.ics) 3 Tage · 1 Tag · 2 Std vorher 🔕 Browser-Erinnerung antippen 🌿 Freie Tage: Di 01.09.26 Mi 02.09.26 Do 03.09.26 Fr 04.09.26 Sa 05.09.26 So 06.09.26 31 Mo MONTAG P-R01-A12-MITTERNACHT 23:00-07:00 100 SI P-M9-CONV-mtn9p36i ✓ bestätigt ✕ Ablehnen 📄 LN: fehlt hochladen digital erfasst\",\"texte_apres_extrait\":\"P-R01-VOLLZEIT Josan-Bahnbetrieb 🔎 🌙 34 Plan Stunden Chat 1 Material 2 Anträge Profil ‹ KW 32 · 03.08-09.08.26 KW 33 · 10.08-16.08.26 KW 34 · 17.08-23.08.26 KW 35 · 24.08-30.08.26 KW 36 · 31.08-06.09.26 KW 37 · 07.09-13.09.26 KW 53 · 28.12-03.01.27 KW 07 · 15.02-21.02.27 › 1 Einsätze · 7:30 h ⏰ Wecker laden (.ics) 3 Tage · 1 Tag · 2 Std vorher 🔕 Browser-Erinnerung antippen 🌿 Freie Tage: Di 01.09.26 Mi 02.09.26 Do 03.09.26 Fr 04.09.26 Sa 05.09.26 So 06.09.26 31 Mo MONTAG P-R01-A12-MITTERNACHT 23:00-07:00 100 SI P-M9-CONV-mtn9p36i ✓ bestätigt ✕ Ablehnen 📄 LN: fehlt hochladen digital erfasst ✓ 🕒 Ist: – · bestätigt Zeiten erfassen ⚠ Problem auf dieser Baustelle melden✋ Kann nicht — Einsatzleitung informieren 🦺 PSA & Kleidung 8 ▾ 🛡 Sicherheit ▾ ✓ Plan bestätigt · danke 🚨 Notfall 112 📍 Meinen Standort senden\"}",
+            "verdikt": "aucun bouton de confirmation trouve sur cet ecran a ce moment (etat du plan de ce compte, pas necessairement un defaut)"
+          }
+        ],
+        "s99c_rot": [
+          {
+            "was": "LN neuZuordnen/boxNeuZuordnen — verrou de mois (source ET cible) repare au 05.09",
+            "wo": "LnManagementView, managementRepository.js",
+            "erwartet": "refus motive nommant le mois quand source OU cible est close",
+            "gelesen": "non jouee : geste global (mois reel 2026-09 clos) requis, jamais declenche",
+            "ecran_manquant": false
+          },
+          {
+            "was": "Kraftstoff rueckzahlungErledigen — verrou de mois repare au 05.09",
+            "wo": "kraftstoff/repository.js, LohnabzuegeTab",
+            "erwartet": "refus motive nommant le mois sur solde d'une Rueckzahlung en mois clos",
+            "gelesen": "non jouee : geste global (mois reel 2026-09 clos) requis, jamais declenche",
+            "ecran_manquant": false
+          }
+        ]
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "ROUGE",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-s100-voie2",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 0,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": false,
+    "cle": null,
+    "echeance": null,
+    "perime": false,
+    "relevable": false,
+    "motif": "aucune cle sb-<ref>-auth-token portant un access_token non vide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": true,
+    "code": "ja",
+    "grund": "couloir « s100-voie2 » sans session copiee, formulaire de connexion tenu, coffre pose : la session naitra DANS cette fenetre, avec sa propre famille de refresh token — le maitre de Wilfrid n'est pas touche (K-1715 §2)",
+    "karte": "carte de couloir « s100-voie2 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-05T08:18:31.219Z (session copiee : non)",
+    "versucht": true,
+    "geste": "angemeldet",
+    "ergebnis": {
+      "lebt": true,
+      "zustand": "angemeldet",
+      "grund": "la barre laterale est rendue apres le collage",
+      "sekunden": 18.4
+    }
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 12,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 9,
+    "je_sonde": 1.22,
+    "hochrechnung_je_tag": 96,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

@@ -1,0 +1,72 @@
+S2 · R2 · fini
+
+Aucun défaut de l'app croisé dans le périmètre lu de ce lot, hormis une destructrice réelle mais
+nommée (statistikRepository.rechnungZeitraumZuruecksetzen, à un seul enregistrement, pas un sous-
+dossier destructeur de masse).
+
+Obstacle annoncé par le document : « interpolation et objet sans ancre ». Confirmé sur le terrain :
+la quasi-totalité du lot porte des cartes/lignes sans data-id/data-key dans le DOM (seule la clé
+React `key` les distingue), ce qui a demandé pour chaque porte une vérification directe du rendu —
+pas une transcription du brouillon du document, qui s'est trouvé faux ou incomplet sur plusieurs
+points (voir ci-dessous).
+
+Chiffres (fenêtre complète, _outils/regress.mjs, avant=_vide, après=R2) :
+jouables 3183 -> 3243 ; devenus jouables 60 ; DEVENUS FAUTIFS 0 ; fautes nouvelles sur gestes déjà
+fautifs 0.
+ancres.mjs : faux positifs de la même famille déjà connue (texte/attribut interpolé par ${eingabe.x},
+que l'outil statique ne résout pas) sur chaque gabarit utilisant has-text() — tous vérifiés à la main.
+pruefen.mjs --rezepte : aucune ligne « gabarit refusé ».
+
+11 gabarits écrits (11 portes) :
+- zeitbefundRepository.korrigieren — même écran/scope que abrechnungSetzen (R1, lm-volet-zeit,
+  ze-filter-person, ze-kasten/ze-zeile) ; le brouillon citait un champ eingabe.tagDE inexistant
+  (corrigé, ort.d comme pour abrechnungSetzen) ; DEUX frage() séquentielles (Kategorie en texte
+  libre, puis Begründung), pas un formulaire inline.
+- lnManagementRepository.neuZuordnen/ablehnen/entkoppeln/alsErhalten — cartes .ln-card de l'onglet
+  « Nach Tag » sans data-key (le document le disait « à poser » dans le code source, ce qui est hors
+  périmètre de ce lot) ; contournées en scopant par DEUX champs lisibles combinés (titre de Baustelle
+  + nom du fichier reçu, même technique que fahrgemeinschaftenRepository en R1) plutôt que d'attendre
+  une ancre qui n'existe pas. Aucune navigation de semaine posée : vérifié par lecture directe du
+  drehbuch que les gestes #kontrolle mesurés tombent tous dans la semaine par défaut à l'ouverture de
+  l'écran (23.11-29.11.26) — une éventuelle variante d'une autre semaine (ex. alsErhalten|ohne-m2)
+  reste non jouable par cette recette plutôt que de risquer un faux vert ; pas de régression créée
+  (DEVENUS FAUTIFS 0 confirmé).
+- lnManagementRepository.boxAkzeptieren — seule porte de la famille avec un champ eingabe.tag en
+  clair (semaine) : .wp .jw-knopf réglé normalement, carte scopée par titre seul (box.title).
+- lnManagementRepository.boxNeuZuordnen — accordéon « Bereits zugeordnete Boxen », même famille sans
+  data-key ; JosanWahl cible RÉELLE (value=z.key), pas un remplacement.
+- lnManagementRepository.dateiWiederherstellen — Papierkorb des fichiers LN, liste PLATE indépendante
+  de la semaine affichée (vérifié par la variante veraltet qui vise un fichier d'une autre semaine et
+  reste pourtant jouable) ; scopé par le nom de fichier du Papierkorb.
+- sonstigeAntraegeRepository.genehmigungZuruecknehmen/tauschUmsetzen — CORRECTION majeure contre le
+  document : SonstigeAntraegeBereich.jsx:164 porte data-anker={"antrag."+a.id} sur AntragKarte, un
+  ancrage RÉEL que le document disait absent (« ni id ni ancre ») — échappe à ancres.mjs comme tout
+  gabarit déjà posé dans ce lot (concaténation JS), mais vérifié présent et fonctionnel dans la
+  source actuelle. Écarté le risque de faux vert du bouton partagé « Entscheidung zurücknehmen »
+  (deux portes différentes selon le statut de l'Antrag, abgelehnt vs genehmigt) : le statut réel de
+  chaque Antrag mesuré est posé par le monde AVANT le geste, pas choisi par ce gabarit — pas la même
+  situation que sakraMeldung/kontrolleRepository.setzen (deux boutons simultanément cliquables sans
+  état distinctif).
+- statistikRepository.rechnungZeitraumZuruecksetzen — table nue scopée par td.b={r.nr} (text-is,
+  valeur réelle) ; destructrice mais à un seul enregistrement nommé, motif Pflicht.
+
+7 portes non écrites (voir _registre.txt pour le détail par porte) :
+- dokumentAblage.korrigieren — cause (i) : eingabe.aenderungen est un tableau de longueur variable,
+  chaque entrée visant un champ différent ; vérifié dans schritte.mjs qu'aucune construction
+  « pour chaque élément » n'existe dans le DSL (schritte est une liste fixe). Même famille que
+  notationRepository.regelnSpeichern (R1) et datencenterRepository.einstellungenSpeichern (W36).
+- lnManagementRepository.tankbelegZuordnungFreigeben — cause (iv) : eingabe ne porte RIEN de ce que
+  la ligne affiche (maName/Betrag/note), belegId n'apparaît nulle part à l'écran.
+- notationRepository.schuldEntscheiden/bewertungLoeschen/stellungnahmeLoeschen — cause (iv) : les
+  trois portes visent une carte ou une ligne identifiée à l'écran uniquement par un NOM ou un
+  BETREFF traduit, alors que eingabe ne porte que des ids opaques (mitarbeiterId, bewertungId,
+  Stellungnahme id composites) sans ancre DOM correspondante.
+- sonstigeAntraegeRepository.antragWiederherstellen — cause (iv) : PapierkorbKarte (composant
+  DIFFÉRENT d'AntragKarte) n'a PAS reçu le data-anker="antrag."+id ; scopage de repli (nom+type)
+  indisponible dans eingabe.
+- sonstigeAntraegeRepository.checkinBuchen — cause (iv) : carte scopable par Baustelle seule, mais
+  plusieurs Schichten de la semaine peuvent partager la même Baustelle à des jours différents ;
+  eingabe ne porte pas le jour affiché (seulement un datetime ISO complet et une clé composite) —
+  refus d'une recette ambiguë plutôt qu'un risque de faux vert (même discipline que sakraMeldung).
+
+Ceci clôt R2. Reste FAM (rz-lohn-vorschuss-abziehen, famille sans toren) — dernier lot de S2.

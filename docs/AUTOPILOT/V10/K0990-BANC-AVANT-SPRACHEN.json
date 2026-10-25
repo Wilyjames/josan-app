@@ -1,0 +1,64 @@
+{
+  "sonde": "C:/Users/wilfr/josan-app/scripts/v10/schirm/proben/anmeldung-sprachen.schirm.mjs",
+  "nom": "anmeldung-sprachen",
+  "cpu": 20,
+  "reseau": "lent",
+  "base": "https://josan-cockpit.de",
+  "tours": [
+    {
+      "tour": 1,
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": false,
+          "phrase": "exception: TimeoutError: Navigation timeout of 30000 ms exceeded"
+        }
+      ],
+      "mesures": {},
+      "console_erreurs": [],
+      "duree_ms": 30031,
+      "sur": 1,
+      "ok": 0,
+      "fehl": [
+        "exception: TimeoutError: Navigation timeout of 30000 ms exceeded"
+      ]
+    },
+    {
+      "tour": 2,
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": false,
+          "phrase": "exception: TimeoutError: Navigation timeout of 30000 ms exceeded"
+        }
+      ],
+      "mesures": {},
+      "console_erreurs": [],
+      "duree_ms": 30014,
+      "sur": 1,
+      "ok": 0,
+      "fehl": [
+        "exception: TimeoutError: Navigation timeout of 30000 ms exceeded"
+      ]
+    },
+    {
+      "tour": 3,
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": false,
+          "phrase": "exception: TimeoutError: Navigation timeout of 30000 ms exceeded"
+        }
+      ],
+      "mesures": {},
+      "console_erreurs": [],
+      "duree_ms": 30013,
+      "sur": 1,
+      "ok": 0,
+      "fehl": [
+        "exception: TimeoutError: Navigation timeout of 30000 ms exceeded"
+      ]
+    }
+  ],
+  "tours_rouges": 3
+}

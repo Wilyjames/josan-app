@@ -1,0 +1,66 @@
+{
+  "nr": "S30",
+  "titre": "Vorschuss : der 15., der schneidet, und die Lohnart 2000 — CONFIRMATION KONF2 (voie5), RELANCE PARTIELLE",
+  "verdikt": "ROUGE",
+  "motif": "Le passage precedent (20h28) rendait les TROIS lignes repariert[] de 30.fix.json ROUGES pour la MEME cause que S29 : admin-accounts refusant l'invitation du temoin dedie. S29.fix.json (KONF2, point offen n°4) nomme explicitement que « S30 tombe avec la meme cause, et la meme route le debloque » — un Vorschuss ne portant pas de schichtRef, la route corrigee (fiche P-KETTE liee par e-mail au compte de role, zero appel admin-accounts) devait suffire, sans meme le geste du Kasten. CE SOIR, J'AI REJOUE CETTE ROUTE (ma sonde s30-vorschuss-kaskade-konf2-voie5.schirm.mjs) et la PRECONDITION EST DESORMAIS LEVEE : un Vorschuss reel de 300 EUR a ete depose et LU A L'ECRAN — « 💶 Vorschuss 300 € BEANTRAGT » — pour le temoin (fiche P-KETTE-MA2-V5 liee par e-mail au compte de role p-rolle-mitarbeiter, resolu cette nuit vers le temoin de mesure P-R01-VOLLZEIT), confirmant que le blocage d'admin-accounts n'est PLUS une barriere pour S30 non plus. En revanche, LES TROIS LIGNES REPARIERT[] ELLES-MEMES N'ONT PAS PU ETRE LUES CE SOIR : la reconnexion Administrator apres l'Abmelden du temoin a de nouveau echoue (meme flottement d'infrastructure que sur S29), et la sonde compagnon batie pour finir la cascade (s30-cascade-finir-konf2-voie5.schirm.mjs, repartant d'un login Administrator frais) n'a pas retrouve la carte du temoin parmi les 12 Anträge affichees a la Geschäftsführung au moment de « Genehmigen » — la genehmigation n'a donc pas pu etre declenchee, et rien en aval (garde de role, verrou du mois, chaine de chiffres) n'a pu etre mis en situation. Ce ROUGE ne porte sur AUCUNE valeur fausse lue : il nomme un instrument qui n'a pas atteint sa cible ce soir (defaut de correspondance dans MA sonde de lecture, et flottement de reconnexion deja documente sur S29), jamais un defaut des trois reparations de 30.fix.json. Le sol est rendu (e-mail retire des deux fiches temoins, confirme 4/4 par zz-voie5-konf2-sol-final.schirm.mjs) ; le Vorschuss temoin de 300 EUR reste en base, a l'etat « beantragt », pret pour une prochaine passe.",
+  "sonde": "scripts/v10/schirm/proben/s30-vorschuss-kaskade-konf2-voie5.schirm.mjs (la mienne — rapport SCHIRM-KONF2-S30N.json, 7/7 : depot du Vorschuss confirme) + scripts/v10/schirm/proben/s30-cascade-finir-konf2-voie5.schirm.mjs (la mienne — rapports SCHIRM-KONF2-S30N2.json SANS MESURE infra, -B ROUGE 3/5 : genehmigen non declenche)",
+  "akte": [
+    {
+      "akt": "Depot reel d'un Vorschuss (Betrag=300, Grund renseigne) depuis la session du temoin, puis tentative de Genehmigen par la Geschäftsführung (KOMMUNIKATION > Anträge) pour rendre la ligne testable sous Einsatzleitung puis Lohnbuchhaltung.",
+      "bildschirm": "MA > Anträge > Vorschuss (depot) ; KOMMUNIKATION > Anträge (Geschäftsführung, decision) ; LOHN > Lohn-Monat > Abzüge (Einsatzleitung, Lohnbuchhaltung)",
+      "knopf": "Antrag senden (depot, reussi) ; Genehmigen (carte du temoin — introuvable au clic)",
+      "gelesen": "depot : « 💶 Vorschuss 300 € BEANTRAGT » lu dans « MEINE VORSCHÜSSE » du temoin, aux cotes d'autres Vorschuss P-KETTE de vagues precedentes (P-KETTE-S10, P-KETTE-S19-SOL-…) — la precondition d'admin-accounts est levee pour S30 comme pour S29. Genehmigen : 12 cartes .kf-item presentes sur l'ecran Anträge de la Geschäftsführung, aucune ne matchant a la fois le nom du temoin, « vorschuss »/« 300 » et « beantragt » dans ce lauf — indice d'un filtre/onglet de type sur cet ecran que ma sonde n'a pas identifie a temps ce soir. La genehmigation n'a donc pas ete declenchee ; la garde de role sous Einsatzleitung/Lohnbuchhaltung n'a pas ete mise en situation.",
+      "verdikt": "ROUGE — non confirmee ; precondition levee, mais la genehmigation elle-meme n'a pas ete atteinte au geste ce soir (voir motif)"
+    },
+    {
+      "akt": "Verification qu'une coupe visant un mois de paie deja abgeschlossen serait refusee (second tiers de l'exemple du scenario).",
+      "bildschirm": "LOHN > Lohn-Monat",
+      "knopf": "n/a",
+      "gelesen": "non declenchee ce soir, pour deux raisons distinctes : (a) la coupe elle-meme n'a pas eu lieu (ligne (1) non demontree) ; (b) meme avec une coupe reussie, l'echeance d'un Vorschuss decide AUJOURD'HUI tombe necessairement sur un mois FUTUR proche (jamais un mois deja clos) — reconstruire cette precondition exigerait de fermer un mois de paie reel (geste global sur la production, hors mandat d'un mesureur ce soir) ou d'attendre qu'un mois se ferme entre l'octroi et la coupe. Le verrou est deja prouve au banc (tests_verts=true, 30.fix.json) ; il n'est pas reconfirme a l'ecran cette nuit.",
+      "verdikt": "ROUGE — non confirmee ; precondition non construite, geste de fermeture de mois hors mandat d'un mesureur"
+    },
+    {
+      "akt": "Lecture de la chaine de chiffres (Fälligkeit au jour de Berlin, brut du temoin inchange, deux lignes Lohnart 2000 distinctes, arrondi porte par l'Auszahlung seule, trace n158, cloche) pour le Vorschuss temoin.",
+      "bildschirm": "LOHN > Lohn-Monat ; KOMMUNIKATION > Anträge (champ Fälligkeit) ; PROTOKOLL > Verlauf ; cloche",
+      "knopf": "n/a",
+      "gelesen": "non atteinte — la genehmigation puis la coupe (lignes (1)) n'ont pas abouti ce soir, rien en aval a lire",
+      "verdikt": "ROUGE — non confirmee ; meme precondition manquante en amont"
+    }
+  ],
+  "rot": [
+    {
+      "was": "Ligne repariert (1) — garde de role sur vorschussAbziehen : refus ecran ET reseau sous einsatzleiter, passage sous chefin/lohn",
+      "wo": "LOHN > Lohn-Monat > Abzüge, bouton « am 15. abgezogen » / « abziehen » (LohnabzuegeTab.jsx)",
+      "erwartet": "sous Einsatzleitung, aucun bouton de coupe offert ; sous Lohnbuchhaltung/Geschäftsführung, la coupe aboutit",
+      "gelesen": "le Vorschuss temoin existe desormais (« beantragt », 300 EUR) mais n'a pas ete amene a « genehmigt » ce soir — la carte n'a pas ete retrouvee au clic « Genehmigen » parmi 12 Anträge affichees a la Geschäftsführung (indice d'un filtre/onglet non identifie par ma sonde). Le mecanisme de la garde n'a donc pas ete mis en situation.",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Ligne repariert (2) — verrou du mois de paie clos sur la coupe du second tiers",
+      "wo": "LOHN > Lohn-Monat (mois clos)",
+      "erwartet": "une tentative de coupe sur un mois deja abgeschlossen est refusee avec motif",
+      "gelesen": "non construite — la construire exigerait une fermeture reelle de mois de paie (geste global sur la production, hors mandat d'un mesureur) ou un delai entre octroi et coupe impossible en un lauf ; verrou deja tenu au banc, non reconfirme a l'ecran",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Ligne repariert (3) — chaine de chiffres epinglee (Berlin, brut inchange, Vorschuss/Kraftstoff distincts, arrondi sur l'Auszahlung seule, trace n158, cloche)",
+      "wo": "LOHN > Lohn-Monat ; Anträge (Fälligkeit) ; Verlauf ; cloche",
+      "erwartet": "Fälligkeit calculee au jour de Berlin, brut du temoin inchange par la coupe, ligne Lohnart 2000 exacte, trace n158, cloche",
+      "gelesen": "non atteinte — depend de la genehmigation et de la coupe (ligne (1)), non abouties ce soir",
+      "ecran_manquant": false
+    }
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/scripts/v10/schirm/proben/s30-vorschuss-kaskade-konf2-voie5.schirm.mjs",
+    "C:/Users/wilfr/josan-app/scripts/v10/schirm/proben/s30-cascade-finir-konf2-voie5.schirm.mjs",
+    "C:/Users/wilfr/josan-app/scripts/v10/schirm/proben/zz-voie5-konf2-sol-final.schirm.mjs",
+    "C:/Users/wilfr/josan-app/docs/AUTOPILOT/V10/SCHIRM-KONF2-S30N.json",
+    "C:/Users/wilfr/josan-app/docs/AUTOPILOT/V10/SCHIRM-KONF2-S30N2-B.json"
+  ],
+  "gesaet": [
+    "Un Vorschuss reel (300 EUR, Grund « P-KETTE-MA2-V5 — Miete (Nachmessung S30, konf2 voie5) ») reste en base a l'etat « beantragt », depose par le temoin de mesure (P-R01-VOLLZEIT, resolu via l'e-mail partage du compte de role) — pret a etre repris (Genehmigen) par une prochaine passe, sans nouveau depot. Le sol des fiches (e-mail p-rolle-mitarbeiter retire de P-KETTE-S29-K2 et P-KETTE-MA2-V5) est rendu et confirme (zz-voie5-konf2-sol-final.schirm.mjs, 4/4) — commun avec S29, voir S29.confirm.json#gesaet."
+  ],
+  "tests_verts": null,
+  "joue_par": "voie5 (Sonnet, mesureur — confirmation), 2026-09-05 soir — passage KONF2, relance apres correction d'instrument (route S29 transposee)",
+  "notes": "Ordre de Wilfrid (19h50) tenu : aucun rejeu du scenario complet, chaque ligne repariert[] visee au geste minimal. Progres reel de cette relance : la precondition qui bloquait TOUT (admin-accounts) est confirmee levee pour S30 — le Vorschuss temoin existe, reel, lu a l'ecran. Ce qui manque encore : la genehmigation (ma sonde n'a pas retrouve la bonne carte parmi 12 sur l'ecran Anträge de la Geschäftsführure — probablement un filtre/onglet de type sur cet ecran, a verifier au prochain passage) et, en aval, la garde de role, le verrou du mois clos (qui exigera de toute facon un geste de fermeture de mois hors mandat d'un mesureur, ou un delai) et la chaine de chiffres. Doctrine tenue : aucun des 66 reels touche, aucune ecriture d'argent sur un acteur reel — le seul Vorschuss cree est P-KETTE/temoin de mesure, encore sans effet de paie (statut beantragt). J'ai epuise le temps imparti a cette relance sur le flottement de reconnexion (partage avec S29, voir sa note) avant d'avoir pu diagnostiquer le filtre de l'ecran Genehmigen ; les deux sondes sont pretes pour une reprise directe (le Vorschuss n'a pas besoin d'etre redepose)."
+}

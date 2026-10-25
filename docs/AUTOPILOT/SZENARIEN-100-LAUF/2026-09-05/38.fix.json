@@ -1,0 +1,82 @@
+{
+  "nr": "S38",
+  "rolle": "korrektor",
+  "datum": "2026-09-05",
+  "szenario": "docs/AUTOPILOT/SZENARIEN-100-TERRAIN.md l.1478 — Die Matrix wird geregelt : wer bestätigt STELLVERTRETEND",
+  "repariert": [
+    {
+      "was": "Le réglage du domaine `bestaetigung` (Stammdaten → Schreibrechte) était DÉCORATIF : l'écran du board Unbestätigt jugeait le droit sur la liste STANDARD seule (`rechteDienst.darf(\"bestaetigung\", drole)`, sans le 3e argument). La Geschäftsführung accordait `teamleiter`, le réglage s'écrivait, le Verlauf le notait — et le bouton de procuration restait absent, avant comme après F5. C'est le cœur même de S38 (07 h 55 → 07 h 57).",
+      "wo": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:103 (+ prop `schreibRechte`) ; src/legacy/App.jsx:2560 (le fil qui l'apporte)",
+      "beweis": "banc agenten-szenario-s38-die-matrix-der-stellvertretung.test.js ⑤ « l'écran REÇOIT le réglage » ; darfSchreiben(\"bestaetigung\",\"teamleiter\",{bestaetigung:[…,\"teamleiter\"]}) === true"
+    },
+    {
+      "was": "Les TROIS portes réseau du module (`schichtBestaetigen` en stellvertretend, `rueckmeldungErfassen`, `rueckmeldungValidieren`) appelaient `rechte.fehler(\"bestaetigung\", drole)` sans la surcharge : un droit accordé n'ouvrait rien, un droit retiré ne fermait rien de plus. `schreibRechte` voyage désormais dans le contexte de la commande, comme `drole` ; absent, `schreibRollen` retombe sur le standard (comportement d'avant, mot pour mot).",
+      "wo": "src/modules/bestaetigung/befehle.js:90-108, 226, 281",
+      "beweis": "banc ② — pour chacune des trois portes : refus AVANT l'octroi (le motif nomme « Teamleiter » et « bestaetigung »), null APRÈS l'octroi, refus de nouveau après le retrait ; l'Einsatzleitung reste ouverte sous les trois états"
+    },
+    {
+      "was": "QUATRIÈME COPIE DE LA MÊME LISTE, et la plus sournoise : `schreiben` de `rueckmeldungErfassen` passait `istEinsatzleiter: [\"master\",\"chefin\",\"einsatzleiter\"].includes(drole)` — la liste standard recopiée en dur. Le Teamleiter tout juste autorisé franchissait la porte des droits et se faisait refuser deux lignes plus bas par `rueckwirkendFehler` (« nach Schichtende kann nur der Einsatzleiter nachtragen »), avec un motif qui ne parlait plus du droit qu'il venait de recevoir. La matrice est lue, plus recopiée.",
+      "wo": "src/modules/bestaetigung/befehle.js:249 (schreiben) + import darfSchreiben",
+      "beweis": "banc ③ — spy sur rueckRepository.erfassen : istEinsatzleiter=true pour teamleiter AVEC la surcharge, false sans, true pour einsatzleiter dans les deux cas"
+    },
+    {
+      "was": "LE REFUS ÉTAIT MUET À DEUX DES TROIS ENDROITS que S38 exige. `{darf && <button …>}` : pour qui n'a pas le domaine, le bouton « 💬 Rückmeldung erfassen » n'existait pas — un vide se lit comme une panne, pas comme un refus. Le bouton reste maintenant à sa place, `disabled`, et il PORTE la phrase en `title` ; la section la redit en clair (`.hint`) et NOMME les profils qui détiennent le domaine aujourd'hui, surcharge comprise. La phrase est celle que la maison emploie déjà pour ce refus exact (App.jsx `tauschAntwortFehler`), traduite dans les cinq langues : aucun libellé neuf.",
+      "wo": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx — bouton l.~365 et message l.~305",
+      "beweis": "banc ⑤ « le bouton ne disparaît plus », « le message d'écran nomme le domaine et ceux qui le détiennent », « la phrase du refus est celle de la maison » (présente dans App.jsx ET dans i18n.auto.js)"
+    },
+    {
+      "was": "La porte du Schichttausch (`tauschAntwortFehler`) jugeait elle aussi le domaine `bestaetigung` sur le standard seul. Argument `schreibRechte` optionnel ajouté et câblé chez son unique appelant.",
+      "wo": "src/legacy/App.jsx:1864-1877 (signature + garde) et :2436-2439 (l'appel)",
+      "beweis": "banc ⑤ « la porte du Schichttausch lit elle aussi la surcharge » ; agenten-finition-tausch-tor-34.test.js reste vert (l'argument est optionnel)"
+    }
+  ],
+  "faux_rouge": [
+    {
+      "was": "« Semis d'une Schicht non confirmée pour Yusuf Demir — la saisie disparaît après fermeture du panneau et après F5 », rendu ecran_manquant=false, cause non tranchée.",
+      "verdikt": "FAUX ROUGE — défaut d'instrument, pas de l'app.",
+      "warum": "Après le RESET du 04.09 la base ne porte que les 66 Mitarbeiter réels ; « Yusuf Demir » n'existe dans aucune fiche. `setP` (App.jsx:4668) appelle `zellenEntscheidung` → `darfEingeplantWerden`, qui REFUSE tout nom que les Stammdaten ne connaissent pas (défaut n°343, tranché par Wilfrid en Q17 branche (c) : « la porte SAVAIT, la porte le DISAIT — elle devient un REFUS »). Le refus n'est pas muet : `zellenRefusText` produit « ⛔ Yusuf Demir kann nicht eingeplant werden — … » et `setP` le passe à `toast(…, \"err\")`. Le champ (StabilesFeld) garde le texte tapé le temps de la frappe puis rend la cellule à sa valeur réelle : c'est exactement ce que la sonde a lu comme « la ligne disparaît ». Ni `nurLesen` (teamleiter et chefin ont le domaine `plan`, DISPO_PLAN_SCHREIBT) ni `monatSperrt` (qui toaste en nommant le mois) n'entrent ici.",
+      "was_der_messer_tun_muss": "Semer d'abord la FICHE dans Stammdaten sous préfixe P-KETTE (ou reprendre la troupe de la tête du document), puis poser le nom au plan. Un nom qui ne désigne personne ne peut pas entrer dans la paie — c'est la doctrine, pas un défaut."
+    },
+    {
+      "was": "« Le Board Unbestätigt de toute la maison était à 0 ligne pour quiconque. »",
+      "verdikt": "FAUX ROUGE de lecture.",
+      "warum": "`UnbestaetigtBoard` reçoit UNE semaine (`week`) et lit `weekEinsaetze(week)` : il ne montre jamais « toute la maison », seulement la semaine affichée. Une semaine sans Schicht non confirmée rend légitimement « Alle … haben ihre Woche bestätigt ». Le board n'a pas de défaut ici ; il fallait naviguer vers la semaine du 21.09 (KW39, jeudi 24.09) après y avoir semé."
+    }
+  ],
+  "offen": [
+    {
+      "was": "CSS — un bouton `.btn-ghost` désactivé ne se distingue PAS d'un bouton actif.",
+      "wo": "src/styles.js — `.btn-ghost` (l.71-72, 932-933) n'a aucune règle `:disabled` ; son `:hover` continue même de le soulever. Comparer `.btn-prim:disabled{opacity:.45}` (l.74), `.bst-ok:disabled{opacity:.5}` (l.2023), `.btn:disabled{opacity:.45;cursor:default}` (l.3453).",
+      "folge": "Le refus de S38 se lit au `title`, au message de section et au réseau — mais l'ŒIL ne voit pas que le bouton est fermé. Sur téléphone, où il n'y a pas de survol, il ne reste que le message de section.",
+      "vorschlag": "`.btn-ghost:disabled{opacity:.45;transform:none;cursor:not-allowed}` et neutraliser `:hover` par `:not(:disabled)`. Le correcteur n'édite pas src/styles.js (interdit) — rendu ici pour Wilfrid.",
+      "art": "css_manquant"
+    },
+    {
+      "was": "Cellules du tableau d'impact de S38 qu'aucun code ne peut trancher — elles demandent une remesure à l'écran, avec la troupe semée.",
+      "welche": "Bestätigung (refus 07:53 / bestätigt 07:57 sur une VRAIE ligne) · Durchführung 24.09 (anwesend 08:02, Ist 08:00–16:05) · Lohn 09/2026 (8,08 h · 111,50 €) · Notification `bestaetigt_stellvertretend` en turc à la cloche MA5 · Chat (0 message créé) · Wochenplan (Schicht identique).",
+      "warum": "La réparation ouvre la porte ; elle ne fabrique pas la donnée. Ces cellules se lisent une fois la troupe P-KETTE semée (fiche Mitarbeiter D'ABORD, puis Kasten, puis Schicht non confirmée)."
+    },
+    {
+      "was": "ARGENT — la ligne Lohn du scénario n'a pas pu être vérifiée, et le chiffre écrit dans le document mérite l'œil de Wilfrid.",
+      "zahlen": "S38 annonce « 8,08 h ≈ 8,08 × 13,80 = 111,50 € ». 8,08 × 13,80 = 111,504 → 111,50 € à l'arrondi commercial : le chiffre du document est cohérent. Mais l'Ist du scénario est 08:00–16:05, soit 8 h 05 = 8,0833 h — arrondi à 8,08 h. Le taux 13,80 €/h n'est celui d'aucun des 66 Mitarbeiter réels (personnage P-A2 de la première vague).",
+      "warum_offen": "Le correcteur ne tranche pas une règle d'argent : si la maison paie sur l'Ist arrondi au centième d'heure (8,08) ou sur les minutes exactes (8,0833 → 111,55 €), l'écart est de 5 centimes par Schicht. À décider par Wilfrid avant que S38 soit rejoué en vert."
+    }
+  ],
+  "fichiers": [
+    "src/modules/bestaetigung/befehle.js",
+    "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
+    "src/legacy/App.jsx",
+    "src/__tests__/agenten-szenario-s38-die-matrix-der-stellvertretung.test.js"
+  ],
+  "tests": {
+    "kommando": "npx vitest run src/__tests__/agenten-szenario-s38-die-matrix-der-stellvertretung.test.js src/modules/bestaetigung/__tests__ --no-file-parallelism",
+    "ergebnis": "23 Dateien · 307 Tests · alle grün (dont les 29 du banc S38)",
+    "nachbarn": "agenten-finition-tausch-tor-34 · architektur.befehle · agenten-rollen-schreibrechte-ohne-schirm · agenten-szenario-s31 · n158-kein-akt-ohne-spur · n191-ein-toter-knopf-sagt-nichts · agenten-spur-stille-schreibungen · audit.workflows · audit.grenzen → 9 Dateien / 116 Tests grün ; puis szenario.02 · szenario.14 · szenario.15 · szenario.16 · lauf500.familie01/02/20 · optimierung.bestaetigung-abschluss → 8 Dateien / 144 Tests grün",
+    "eslint": "npx eslint sur les quatre fichiers — aucun avertissement",
+    "grün": true
+  },
+  "i18n_manquant": [],
+  "css_manquant": [
+    ".btn-ghost:disabled — aucune règle dans src/styles.js : un bouton ghost refusé est visuellement identique à un bouton actif (et son :hover le soulève encore). Voir `offen`."
+  ]
+}

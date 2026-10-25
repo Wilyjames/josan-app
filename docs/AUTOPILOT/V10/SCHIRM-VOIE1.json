@@ -1,0 +1,186 @@
+{
+  "joue_le": "2026-09-05T08:20:15.903Z",
+  "rapport": "SCHIRM-VOIE1.json",
+  "aufruf": "--serveur --url http://localhost:4194 --profil C:/Users/wilfr/JosanV10/couloirs/profil-s100-voie1 --filtre s70-trois-langues-voie4",
+  "base": "http://localhost:4194",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "s70-trois-langues-voie4",
+      "origine": "SZENARIEN-100-TERRAIN.md S70 — Ein Türke, ein Pole, ein Rumäne (JOUE, temoin unique, 3 langues successives)",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "AuthGate atteint apres Abmelden"
+        },
+        {
+          "ok": true,
+          "phrase": "les 6 langues sont offertes a l'AuthGate"
+        },
+        {
+          "ok": true,
+          "phrase": "la langue se choisit a l'AuthGate AVANT connexion"
+        },
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter nee"
+        },
+        {
+          "ok": true,
+          "phrase": "onglet « Profil » atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "langue de la Personalakte basculee sur « tr » (Kadir, substitution temoin unique)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'onglet Plan repond en tr (lecture qualitative, extrait consigne — jugement humain a la relecture)"
+        },
+        {
+          "ok": true,
+          "phrase": "langue de la Personalakte basculee sur « pl » (Tomasz, substitution temoin unique)"
+        },
+        {
+          "ok": true,
+          "phrase": "langue de la Personalakte basculee sur « ro » (Ionuț, substitution temoin unique)"
+        }
+      ],
+      "mesures": {
+        "s70_abmelden_clic": true,
+        "s70_authgate_6_langues": {
+          "Deutsch": true,
+          "Français": true,
+          "English": true,
+          "Türkçe": true,
+          "Polski": true,
+          "Română": true
+        },
+        "s70_choix_turkce_avant_login": {
+          "ok": true,
+          "gewaehlt": "tr",
+          "angebote": [
+            "de",
+            "fr",
+            "en",
+            "tr",
+            "pl",
+            "ro"
+          ]
+        },
+        "s70_secret_role_lisible": {
+          "da": true,
+          "longueur": 29
+        },
+        "s70_soumission": true,
+        "s70_etat_apres_login": {
+          "form": false,
+          "knopfText": null,
+          "knopfGesperrt": null,
+          "satz": "",
+          "corps": "P Günaydın, P-R01-VOLLZEIT 👋 P-R01-VOLLZEIT Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 34 P Planı Saatler Sohbet 1 Malzeme 2 Talepler Profil ‹ Hafta 32 · 03/08-09.08.26 Hafta 33 · 10/08-16.08.26 Hafta 34 · 17/08-23.08.26 Hafta 35 · 24/08-30.08.26 Hafta 36 · 31/08-06.09."
+        },
+        "s70_corps_apres_login_avant_reglage_perso": "P Günaydın, P-R01-VOLLZEIT 👋 P-R01-VOLLZEIT Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 34 P Planı Saatler Sohbet 1 Malzeme 2 Talepler Profil ‹ Hafta 32 · 03/08-09.08.26 Hafta 33 · 10/08-16.08.26 Hafta 34 · 17/08-23.08.26 Hafta 35 · 24/08-30.08.26 Hafta 36 · 31/08-06.09.26 Hafta 37 · 07/09-13.09.26 Hafta 53 · 28/12-03.01.27 Hafta 07 · 15/02-21.02.27 › 1 Vardiya · 7:30 h ⏰ Alarm saatini (.ics) yükleyin 3 gün · 1 gün · 2 saat önce 🔕 Tarayıcı hatırlatıcısı dokunun 🌿 B",
+        "s70_langue_suit_personalakte_pas_le_reglage_global": {
+          "corpsInitial": "P Günaydın, P-R01-VOLLZEIT 👋 P-R01-VOLLZEIT Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 34 P Planı Saatler Sohbet 1 Malzeme 2 Talepler Profil ‹ Hafta 32 · 03/08-09.08.26 Hafta 33 · 10/08-16.08.26 Hafta 34 · 17/08-23.08.26 Hafta 35 · 24/08-30.08.26 Hafta 36 · 31/08-06.09."
+        },
+        "s70_bascule_langue_tr": {
+          "ok": true
+        },
+        "s70_tr_corps_apres": "P-R01-VOLLZEIT Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 34 P Planı Saatler Sohbet 1 Malzeme 2 Talepler Profil ☺ PROFİL FOTOĞRAFI P Fotoğrafı değiştir Meslektaşlarınız fotoğrafınızı hem ekip sohbetinde hem de planlama ekibinde görecek. ≡ BORDROLARIM Henüz maaş bordrosu verilmedi; planlama departmanı bunları burada sağlıyor. ☰ VERİLERİM Başlangıç noktası/adres ve telefonu kendin güncelleyebilirsin — değişiklik anında sevkiyatın ana verilerine geçer (yakıt hesabının da temeli). Ad P-R01-VOLLZEIT Bilgilerim — 1 eksik KAYITLI BAŞLANGIÇ ADRESİ YOK→ Adresi ana verilere ",
+        "s70_tr_plan_corps": "P-R01-VOLLZEIT Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 34 P Planı Saatler Sohbet 1 Malzeme 2 Talepler Profil ‹ Hafta 32 · 03/08-09.08.26 Hafta 33 · 10/08-16.08.26 Hafta 34 · 17/08-23.08.26 Hafta 35 · 24/08-30.08.26 Hafta 36 · 31/08-06.09.26 Hafta 37 · 07/09-13.09.26 Hafta 53 · 28/12-03.01.27 Hafta 07 · 15/02-21.02.27 › 1 Vardiya · 7:30 h ⏰ Alarm saatini (.ics) yükleyin 3 gün · 1 gün · 2 saat önce 🔕 Tarayıcı hatırlatıcısı dokunun 🌿 Boş günler: Sa 01.09.26 Ça 02.0",
+        "s70_bascule_langue_pl": {
+          "ok": true
+        },
+        "s70_pl_corps_apres": "P-R01-VOLLZEIT Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 34 P Planuj Godziny Czat 1 Sprzęt 2 Wnioski Profil ☺ ZDJĘCIE PROFILOWE P Zmień zdjęcie Twoi współpracownicy będą widzieć Twoje zdjęcie na czacie zespołu, a także w zespole planującym. ≡ MOJE PASKI PŁACOWE Nie złożono jeszcze żadnych odcinków wypłat – dział planowania udostępnia je tutaj. ☰ MOJE DANE Punkt startowy/adres i telefon możesz aktualizować samodzielnie — zmiana trafia od razu do danych podstawowych dyspozycji (także podstawa obliczania paliwa). Imię i nazwisko P-R01-VOLLZEIT Moje dane — 1 niekomple",
+        "s70_bascule_langue_ro": {
+          "ok": true
+        },
+        "s70_ro_corps_apres": "P-R01-VOLLZEIT Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 34 P Planifică Ore Chat 1 Materiale 2 Cereri Profil ☺ FOTOGRAFIE DE PROFIL P Schimbă fotografia Colegii tăi vor vedea fotografia ta în chat-ul echipei, precum și în echipa de programare. ≡ FLUTURAȘII MEI Încă nu au fost depuse fișe de plată - departamentul de programare le furnizează aici. ☰ DATELE MELE Punctul de plecare/adresa și telefonul le poți întreține tu însuți — modificarea ajunge imediat în datele de bază ale dispeceratului (și baza calculului combustibilului). Nume P-R01-VOLLZEIT Datele mele — 1 i",
+        "s70_nav_anschlaege_tentee": false,
+        "s70_plan_ro_corps": "P-R01-VOLLZEIT Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 34 P Planifică Ore Chat 1 Materiale 2 Cereri Profil ‹ Săpt. 32 · 03.08-09.08.26 Săpt. 33 · 10.08-16.08.26 Săpt. 34 · 17.08-23.08.26 Săpt. 35 · 24.08-30.08.26 Săpt. 36 · 31.08-06.09.26 Săpt. 37 · 07.09-13.09.26 Săpt. 53 · 28.12-03.01.27 Săpt. 07 · 15.02-21.02.27 › 1 Ture · 7:30 h ⏰ Încărcați ceasul cu alarmă (.ics) 3 zile · 1 zi · 2 ore înainte 🔕 Memento de browser atingeți 🌿 Zile libere: Ma 01.09.26 Mi 02.09.26 Jo 03.09.26 Vi 04.09.26 Sâ 05.09.26 Du 06.09.26 31 Lu LUNI P-R01-A12-MITTERNACHT 23:00-07:00 100 SI P-M9-CONV-mtn9p36i ✓ confirmat ✕ Respinge 📄 LN: lipsă încarcă înregistrat digital ✓ 🕒 Timp real: – · confirmat Introdu orele ⚠ Raportează o problemă pe acest șantier✋ Nu pot veni — anunță conducerea 🦺 EIP și echipament 8 ▾ 🛡 Siguranță ▾ ✓ Plan confirmat · mulțumesc 🚨 Urgență 112 📍 Trimite ",
+        "s70_tentative_confirmation_plan": {
+          "ok": false
+        },
+        "s70_restaure_langue_de": {
+          "ok": true
+        },
+        "s70_bilan": {
+          "actes": [],
+          "sol_seme": [],
+          "sol_rendu": [
+            "langue de la Personalakte du temoin remise a « de »"
+          ],
+          "non_joue": [
+            "onglet Anschläge non localise dans la coquille MA — accuse de lecture en roumain (S62) non rejoue",
+            "aucune Schicht en attente de confirmation trouvee sur ce temoin pour cette semaine — bord Bestaetigung non joue faute de sol",
+            "Nur-Ansicht (Einsatzleitung consultant le profil du temoin en lecture seule) : exige une RECONNEXION MASTER apres l'Abmelden de cette sonde — hors de portee d'un seul lauf (le coffre master n'est colle qu'au demarrage de schirm.mjs)",
+            "session morte apres 3h d'inactivite, dans la langue du lecteur : declenchement temporel non simule",
+            "3 personnes distinctes simultanees (Kadir/Tomasz/Ionuț) : un seul temoin Mitarbeiter de test existe, jouees successivement sur le MEME compte",
+            "assignation Unterkunft Haus Mainblick lits 3/4 : aucun contrat d'Unterkunft nomme n'a ete seme pour ce temoin dans le budget de cette voie"
+          ]
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "VERT",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-s100-voie1",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 5,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-05T09:06:42.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_formular",
+    "grund": "l'ecran ne montre pas le formulaire de connexion (etat « angemeldet ») : il n'y a rien a connecter",
+    "karte": "carte de couloir « s100-voie1 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-05T08:05:14.961Z (session copiee : non)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

@@ -1,0 +1,147 @@
+{
+  "joue_le": "2026-09-12T18:37:16.183Z",
+  "rapport": "VT2609-RZ-m12-rz-ma-kraftstoff-anfrage.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m12 --filtre rz-ma-kraftstoff-anfrage",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-ma-kraftstoff-anfrage",
+      "origine": "VT2609 · famille ks-anfrage (Drehbuch, profil mNN) — KraftstoffAnfrage.jsx, stepper 5 étapes",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter connectée à l'écran"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-02|einsatzleiter|7 · Kraftstoff-Anfrage nr 16 pour M12, VT2609-B04 Saarbrücken, 300 € · Sta : PASS"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "CWr087Vg",
+          "seite": "CWr087Vg",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "geste:2026-10-02|einsatzleiter|7:etape1_liste": {
+          "kfs_schicht_da": true
+        },
+        "geste:2026-10-02|einsatzleiter|7:schicht_etat": {
+          "trouve": true,
+          "duJour": true,
+          "bestaetigt": true,
+          "texte": "02.10.26 VINERI VT2609-B04 Saarbrücken 06:00-18:00 · 200 ARB"
+        },
+        "geste:2026-10-02|einsatzleiter|7:adresses": {
+          "avant": [
+            "Bahnhofstr. 9, 66111 Saarbrücken",
+            "Am Hauptbahnhof 6-12, 66111 Saarbrücken"
+          ],
+          "start_pose": "Bahnhofstraße 1, 66111 Saarbrücken",
+          "ziel_pose": "Bahnhofstraße 1, 66111 Saarbrücken"
+        },
+        "geste:2026-10-02|einsatzleiter|7:fahrzeug_etat": {
+          "sperre": null,
+          "choisi": "AB-VT 2608 · Pritsche Aschaffenburg 8 l/100 km ✓"
+        },
+        "geste:2026-10-02|einsatzleiter|7:fahrzeug_repli": "AB-VT 2608 · Pritsche Aschaffenburg 8 l/100 km",
+        "geste:2026-10-02|einsatzleiter|7:recap": "M12 Ioana Dumitru Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 24 MI Planifică Ore Chat 1 Materiale 1 Cereri Profil ‹ Înapoi la cereri ⛽ Cererile mele + Cerere nouă ✓ TURĂ ✓ ÎNCEPEȚI ✓ OCOLIȘURI ✓ VEHICUL 5 TRIMITE Verifică tot & trimite 🛠 TURĂ VT2609-B04 Saarbrücken · Vineri 02.10.26 · 06:00-18:00 ● Bahnhofstraße 1, 66111 Saarbrücken ◉ Bahnhofstraße 1, 66111 Saarbrücken ↩ … și înapoi 🚗 VEHICUL Mașină · AB-VT 2608 · 8 l/100 km 📏 KM ≈ 0 km SUMĂ ESTIMATĂ 0,00 € 💡 Propunere — va fi verificată de dispecerat 📎 Atașează document (opțional) ⛽ Trimite cererea ‹ Înapoi ⚠",
+        "geste:2026-10-02|einsatzleiter|7:meine_anfragen_da": {
+          "carte_du_chantier": true
+        },
+        "geste:2026-10-02|einsatzleiter|7:meine_anfragen": {
+          "trouve": true,
+          "texte": "🛠 VT2609-B04 Saarbrücken TRIMIS 06:00 Vineri 02.10.26 · 06:00-18:00 ● Bahnhofstraße 1, 66111 Saarbrücken ◉ Bahnhofstraße 1, 66111 Saarbrücken ≈ 0 km ⇄ Propunere: 0,00 €",
+          "eingereicht": true,
+          "montants_vus": [
+            " 0,00 €"
+          ]
+        },
+        "geste:2026-10-02|einsatzleiter|7": {
+          "statut": "PASS",
+          "lu": {
+            "identifiant_ecran": "Mitarbeiter=M12 Ioana Dumitru · Baustelle=VT2609-B04 Saarbrücken · jour=2026-10-02 — pas de nr à l'écran, la correspondance se fait par ce triplet",
+            "statut_eingereicht": true,
+            "montants_vus": [
+              " 0,00 €"
+            ],
+            "betrag_monde": 300,
+            "nr_monde": 16,
+            "fall": "Startpunkt changé",
+            "carte": "🛠 VT2609-B04 Saarbrücken TRIMIS 06:00 Vineri 02.10.26 · 06:00-18:00 ● Bahnhofstraße 1, 66111 Saarbrücken ◉ Bahnhofstraße 1, 66111 Saarbrücken ≈ 0 km ⇄ Propunere: 0,00 €"
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m12",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
+    "zustand": "angemeldet_ma",
+    "sekunden": 2,
+    "gesehen": {
+      "seitenleiste": false,
+      "maApp": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "M · Bună dimineața, M12 👋 · M12 Ioana Dumitru"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-12T18:52:50.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m12\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

@@ -1,0 +1,227 @@
+{
+ "tor": "durchfuehrungRepository.alleDurchgefuehrt",
+ "herkunft": "src/diagnose/gate-sweep.json#durchfuehrungRepository.alleDurchgefuehrt (src/modules/durchfuehrung/repository.js:484)",
+ "gestenSansRecette": 12,
+ "eingabeKeysFrequence": {
+  "basis": 9,
+  "tag": 5,
+  "eintraege": 5,
+  "akteur": 5,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "lnb: plan",
+  "einsatzleiter: durchfuehrung",
+  "master: verlauf",
+  "mitarbeiter: glocke",
+  "qm: durchfuehrung",
+  "gf: durchfuehrung",
+  "verwaltung: plan",
+  "statistiker: plan",
+  "qm: plan",
+  "fahrgemeinschaft: plan",
+  "projektmanager: plan",
+  "unterkunft: plan"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-29|einsatzleiter|passage|durchfuehrungRepository.alleDurchgefuehrt#kontrolle",
+  "akteur": {
+   "profil": "einsatzleiter",
+   "konto": "p-rolle-einsatzleiter"
+  },
+  "eingabe": {
+   "tag": "23.11-29.11.26",
+   "eintraege": [
+    {
+     "name": "Camille Perrin",
+     "schichtKey": "b0:t3:p0",
+     "maId": "p-vt2609-m03",
+     "datum": "2026-11-26",
+     "baustelle": "VT2609-B01 Frankfurt"
+    },
+    {
+     "name": "Lukas Brandt",
+     "schichtKey": "b0:t3:p1",
+     "maId": "p-vt2609-m05",
+     "datum": "2026-11-26",
+     "baustelle": "VT2609-B01 Frankfurt"
+    }
+   ],
+   "akteur": "Marek Wolf"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marek Wolf : le constat « durchgeführt » posé d'un coup sur toutes les Schichten encore ouvertes d'une semaine (state:durchfuehrung) (durchfuehrungRepository.alleDurchgefuehrt), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-29|k10-lnb-refus-durchfuehrung#deckung",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "einsatzleiter-durch-alle-bestaetigen"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|passage|durchfuehrungRepository.alleDurchgefuehrt#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "eintraege",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-11-29|qm|falscher-akteur|durchfuehrungRepository.alleDurchgefuehrt#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "tag",
+    "eintraege",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|gf|veraltet|durchfuehrungRepository.alleDurchgefuehrt#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "tag",
+    "eintraege",
+    "akteur",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|recht-entzogen|durchfuehrungRepository.alleDurchgefuehrt#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "tag",
+    "eintraege",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-02|k10-verwaltung-refus-durchfuehrung#deckung",
+   "profil": "verwaltung",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "einsatzleiter-durch-alle-bestaetigen"
+   ]
+  },
+  {
+   "id": "2026-12-03|einsatzleiter|monat-zu|durchfuehrungRepository.alleDurchgefuehrt#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "tag",
+    "eintraege",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-12-06|k10-statistiker-refus-durchfuehrung#deckung",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "einsatzleiter-durch-alle-bestaetigen"
+   ]
+  },
+  {
+   "id": "2026-12-07|k10-qm-refus-durchfuehrung#deckung",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "einsatzleiter-durch-alle-bestaetigen"
+   ]
+  },
+  {
+   "id": "2026-12-11|k10-fahrgemeinschaft-refus-durchfuehrung#deckung",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "einsatzleiter-durch-alle-bestaetigen"
+   ]
+  },
+  {
+   "id": "2026-12-12|k10-projektmanager-refus-durchfuehrung#deckung",
+   "profil": "projektmanager",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "einsatzleiter-durch-alle-bestaetigen"
+   ]
+  },
+  {
+   "id": "2026-12-16|k10-unterkunft-refus-durchfuehrung#deckung",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "einsatzleiter-durch-alle-bestaetigen"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-29|einsatzleiter|funktion|einsatzleiter-durch-alle-bestaetigen#v3",
+   "rezept": {
+    "familie": "be/einsatzleiter-3.mjs",
+    "anker": [
+     "einsatzleiter-durch-alle-bestaetigen"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-29",
+    "mitarbeiter": "M07",
+    "baustelle": "VT2609-B06 Nürnberg",
+    "anr": "A9001006",
+    "schicht": "06:00-18:00",
+    "text": "VT2609 · Durchführung — « Alle offenen als durchgeführt bestätigen »"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "einsatzleiter",
+   "funktion": "Durchführung — « Alle offenen als durchgeführt bestätigen »",
+   "input": "« ✓ Alle offenen als durchgeführt bestätigen (N) » → frage() NOMME les personnes concernées ( DurchfuehrungBoard.jsx:255-270 ). df.alleDurchgefuehrt(…",
+   "anker": "einsatzleiter-durch-alle-bestaetigen",
+   "szenario": "BE|einsatzleiter|einsatzleiter-durch-alle-bestaetigen"
+  }
+ ]
+}

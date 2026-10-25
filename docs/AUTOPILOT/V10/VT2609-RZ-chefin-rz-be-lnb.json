@@ -1,0 +1,339 @@
+{
+  "joue_le": "2026-09-26T03:50:09.620Z",
+  "rapport": "VT2609-RZ-chefin-rz-be-lnb.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-chefin --filtre rz-be-lnb",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-be-lnb",
+      "origine": "VT2609 · bloc BE (BE-PLAN.json, profil lnb)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": false,
+          "phrase": "BE|lnb|lnb-tankbeleg · Tankbelege › Zuordnen (manuell / Zeitraum / A-Nr), freigeben / verwerf : BLOCKED — quatre gestes poses et relus, mais dans la fenetre : aucune proposition machine a « freigeben » : ⓒ « ↩ Prüfung wieder öffnen » : la carte ne revient pas dans « 🔍 BELEG ERHALTEN — PRÜFUNG » en 242 s (phase lue : « abgeschlossen », Prüfung ouverte : false)"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "FfATYDj5",
+          "seite": "FfATYDj5",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "sw_ruhe": {
+          "ok": true,
+          "navigiert": false,
+          "s": 0,
+          "stand": {
+            "seite": "FfATYDj5",
+            "marke": "muxthvedlf3xo",
+            "servi": "FfATYDj5",
+            "sw": "da",
+            "aktiv": true,
+            "installing": false,
+            "waiting": false,
+            "build": "FfATYDj5",
+            "kontrolliert": true
+          },
+          "servi": "FfATYDj5",
+          "wie": "service worker au build de la page (FfATYDj5)"
+        },
+        "ladewache_geschlossen": {
+          "geschlossen": true,
+          "wo": "anfang",
+          "seit_navigation_ms": 2937,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "bloc-be": {
+          "profil": "lnb",
+          "gefragt": 1,
+          "bekannt": 25
+        },
+        "navi_wahl_planung_baustellen_postfach": {
+          "wo": "gruppe",
+          "imGruppe": 10,
+          "imMenu": 61
+        },
+        "navi_wahl_planung_leistungsnachweise": {
+          "wo": "gruppe",
+          "imGruppe": 10,
+          "imMenu": 61
+        },
+        "navi_wahl_planung_kraftstoff": {
+          "wo": "gruppe",
+          "imGruppe": 10,
+          "imMenu": 61
+        },
+        "geste:BE|lnb|lnb-tankbeleg": {
+          "statut": "BLOCKED",
+          "lu": {
+            "vorbedingung": "Tankbeleg d essai cree au Baustellen-Postfach de « VT2609-B01 Frankfurt » (0,07 €, note « BE-LNB3 TB 2026-10-07 », 3 cible(s)) : ⛽ — 0,07 € 📝 „BE-LNB3 TB 2026-10-07 · Einsatzzeitraum 07.10.26 – 07.10.26“ · Geschäftsführung · 07.10.26 📎 öffnen 🗑",
+            "aus_tour_vorher": false,
+            "woche": "KW 41 · 05.10-11.10.26",
+            "kpi_vorher": {
+              "OHNE LN": "39",
+              "OHNE RE": "41",
+              "ZU PRÜFEN": "2",
+              "KOMPLETT (LN & RE)": "1/46",
+              "TANKBELEGE GESAMT": "29",
+              "OHNE KASTEN": "1",
+              "BAUSTELLENKÄSTEN BELEGT": "28"
+            },
+            "aufheben": {
+              "knopf": "✕ aufheben",
+              "frage": "Zuordnung des Tankbelegs aufheben?",
+              "frage_details": "Der Tankbeleg zählt danach nicht mehr zu dieser Baustelle. Die Kosten verschwinden aus ihrer Auswertung. Der Beleg selbst bleibt erhalten und kann neu zugeordnet werden.",
+              "bestaetigt_mit": "Zuordnung aufheben",
+              "karte": "⛽ — BELEG 0,07 € OHNE KASTEN 🛠 Baustellenkasten zuordnen ⬇ öffnen 🗑 Datei löschen",
+              "notiz_weg": true,
+              "dauer_s": 0.5
+            },
+            "knopfe_der_karte": [
+              "🛠 Baustellenkasten zuordnen",
+              "⬇ öffnen",
+              "🗑 Datei löschen"
+            ],
+            "freigabe_knopf_indiz": null,
+            "karte_knopfe": [
+              "🛠 Baustellenkasten zuordnen",
+              "⬇ öffnen",
+              "🗑 Datei löschen"
+            ],
+            "manuell": {
+              "knopf": "Zuordnen",
+              "kasten": "VT2609-B01 Frankfurt",
+              "kasten_cle": "05.10-11.10.26|14",
+              "notiz": "BE-LNB3 TB 2026-10-07 manuell",
+              "zeile": "⛽ — 0,07 € 📝 „BE-LNB3 TB 2026-10-07 manuell“ ✎ ändern ⬇ öffnen ✕ aufheben",
+              "dauer_s": 0.5
+            },
+            "zeitraum": {
+              "knopf": "Zuordnen",
+              "angekuendigt": [
+                "🛠 VT2609-B01 FRANKFURT · 1 TAGE",
+                "🛠 VT2609-B07 KAISERSLAUTERN · 1 TAGE",
+                "🛠 VT2609-B01 FRANKFURT · 1 TAGE",
+                "🛠 VT2609-B05 DARMSTADT · 1 TAGE",
+                "🛠 VT2609-B02 MANNHEIM · 1 TAGE",
+                "🛠 VT2609-B07 KAISERSLAUTERN · 1 TAGE",
+                "🛠 VT2609-B03 KARLSRUHE · 1 TAGE",
+                "🛠 VT2609-B04 SAARBRÜCKEN · 1 TAGE",
+                "🛠 VT2609-B03 KARLSRUHE · 1 TAGE",
+                "🛠 VT2609-B07 KAISERSLAUTERN · 1 TAGE",
+                "🛠 VT2609-B04 SAARBRÜCKEN · 1 TAGE",
+                "🛠 VT2609-B06 NÜRNBERG · 1 TAGE",
+                "🛠 VT2609-B05 DARMSTADT · 1 TAGE",
+                "🛠 VT2609-B05 DARMSTADT · 1 TAGE",
+                "🛠 VT2609-B01 FRANKFURT · 1 TAGE",
+                "🛠 VT2609-B01 FRANKFURT · 1 TAGE",
+                "🛠 VT2609-B01 FRANKFURT · 1 TAGE",
+                "🛠 VT2609-B02 MANNHEIM · 1 TAGE",
+                "🛠 VT2609-B06 NÜRNBERG · 1 TAGE",
+                "🛠 VT2609-B03 KARLSRUHE · 1 TAGE",
+                "🛠 VT2609-B02 MANNHEIM · 1 TAGE",
+                "🛠 VT2609-B02 MANNHEIM · 1 TAGE",
+                "🛠 VT2609-B03 KARLSRUHE · 1 TAGE",
+                "🛠 VT2609-B04 SAARBRÜCKEN · 1 TAGE",
+                "🛠 VT2609-B04 SAARBRÜCKEN · 1 TAGE",
+                "🛠 VT2609-B06 NÜRNBERG · 1 TAGE",
+                "🛠 BE-S63-TL PROBE-KASTEN · 1 TAGE",
+                "🛠 BE-EL2 PROBEKASTEN 2026-10-07 · 3 TAGE",
+                "🛠 BE-EL2 ZIELKASTEN 2026-10-07 · 1 TAGE",
+                "🛠 BE-EL2 ANFORDERUNGSKASTEN 2026-10-07 · 1 TAGE",
+                "🛠 BE-EL2 LNB-POSTFACH 2026-10-07 · 1 TAGE",
+                "🛠 BE-EL2 LNB-RECHNUNG 2026-10-07 · 1 TAGE",
+                "🛠 BAUSTELLE 33 · 1 TAGE",
+                "🛠 BE-EL2 LNB-ERHALTEN 2026-10-07 · 1 TAGE",
+                "🛠 BE-EL2 LNB-AKZEPTIEREN 2026-10-07 · 1 TAGE",
+                "🛠 BE-EL2 LNB-ZURUECKNEHMEN 2026-10-07 · 1 TAGE",
+                "🛠 BE-EL2 LNB-ENTKOPPELN 2026-10-07 · 1 TAGE",
+                "🛠 BE-EL2 LNB-TAG-QUELLE 2026-10-07 · 1 TAGE",
+                "🛠 BE-EL2 LNB-TAG-ZIEL 2026-10-07 · 1 TAGE",
+                "🛠 BE-EL2 LNB-HOCHLADEN 2026-10-07 · 1 TAGE",
+                "🛠 BE-EL2 LNB-AUFHEBEN 2026-10-07 · 1 TAGE",
+                "🛠 BE-EL2 LNB-BOX-QUELLE 2026-10-07 · 1 TAGE",
+                "🛠 BE-EL2 LNB-BOX-ZIEL 2026-10-07 · 1 TAGE",
+                "🛠 BE-EL3 MASSENPROBE 2026-10-07 · 1 TAGE"
+              ],
+              "kaesten": [
+                "🛠 Baustelle 33",
+                "🛠 BE-EL2 Anforderungskasten 2026-10-07",
+                "🛠 BE-EL2 LNB-Akzeptieren 2026-10-07",
+                "🛠 BE-EL2 LNB-Aufheben 2026-10-07",
+                "🛠 BE-EL2 LNB-Box-Quelle 2026-10-07",
+                "🛠 BE-EL2 LNB-Box-Ziel 2026-10-07",
+                "🛠 BE-EL2 LNB-Entkoppeln 2026-10-07",
+                "🛠 BE-EL2 LNB-Erhalten 2026-10-07",
+                "🛠 BE-EL2 LNB-Hochladen 2026-10-07",
+                "🛠 BE-EL2 LNB-Postfach 2026-10-07",
+                "🛠 BE-EL2 LNB-Rechnung 2026-10-07",
+                "🛠 BE-EL2 LNB-Tag-Quelle 2026-10-07",
+                "🛠 BE-EL2 LNB-Tag-Ziel 2026-10-07",
+                "🛠 BE-EL2 LNB-Zuruecknehmen 2026-10-07",
+                "🛠 BE-EL2 Probekasten 2026-10-07",
+                "🛠 BE-EL2 Zielkasten 2026-10-07",
+                "🛠 BE-EL3 Massenprobe 2026-10-07",
+                "🛠 BE-S63-TL Probe-Kasten",
+                "🛠 VT2609-B01 Frankfurt",
+                "🛠 VT2609-B01 Frankfurt",
+                "🛠 VT2609-B01 Frankfurt",
+                "🛠 VT2609-B01 Frankfurt",
+                "🛠 VT2609-B01 Frankfurt",
+                "🛠 VT2609-B02 Mannheim",
+                "🛠 VT2609-B02 Mannheim",
+                "🛠 VT2609-B02 Mannheim",
+                "🛠 VT2609-B02 Mannheim",
+                "🛠 VT2609-B03 Karlsruhe",
+                "🛠 VT2609-B03 Karlsruhe",
+                "🛠 VT2609-B03 Karlsruhe",
+                "🛠 VT2609-B03 Karlsruhe",
+                "🛠 VT2609-B04 Saarbrücken",
+                "🛠 VT2609-B04 Saarbrücken",
+                "🛠 VT2609-B04 Saarbrücken",
+                "🛠 VT2609-B04 Saarbrücken",
+                "🛠 VT2609-B05 Darmstadt",
+                "🛠 VT2609-B05 Darmstadt",
+                "🛠 VT2609-B05 Darmstadt",
+                "🛠 VT2609-B06 Nürnberg",
+                "🛠 VT2609-B06 Nürnberg",
+                "🛠 VT2609-B06 Nürnberg",
+                "🛠 VT2609-B07 Kaiserslautern",
+                "🛠 VT2609-B07 Kaiserslautern",
+                "🛠 VT2609-B07 Kaiserslautern"
+              ],
+              "notiz": "BE-LNB3 TB 2026-10-07 zeitraum",
+              "zeile": "⛽ — 0,07 € 📝 „BE-LNB3 TB 2026-10-07 zeitraum“ ✎ ändern ⬇ öffnen ✕ aufheben",
+              "dauer_s": 0
+            },
+            "anr": {
+              "knopf": "Zuordnen",
+              "a_nummer": "🔑 A-VT2609-9001 · 5 Baustellen",
+              "angekuendigt": [
+                "🛠 VT2609-B01 FRANKFURT · 1 TAGE",
+                "🛠 VT2609-B01 FRANKFURT · 1 TAGE",
+                "🛠 VT2609-B01 FRANKFURT · 1 TAGE",
+                "🛠 VT2609-B01 FRANKFURT · 1 TAGE",
+                "🛠 VT2609-B01 FRANKFURT · 1 TAGE"
+              ],
+              "kaesten": [
+                "🛠 VT2609-B01 Frankfurt",
+                "🛠 VT2609-B01 Frankfurt",
+                "🛠 VT2609-B01 Frankfurt",
+                "🛠 VT2609-B01 Frankfurt",
+                "🛠 VT2609-B01 Frankfurt"
+              ],
+              "zeile": "⛽ — 0,07 € 📝 „BE-LNB3 TB 2026-10-07 anr“ ✎ ändern ⬇ öffnen ✕ aufheben",
+              "dauer_s": 2
+            },
+            "retrait_final": {
+              "knopf": "✕ aufheben",
+              "frage": "Zuordnung des Tankbelegs aufheben?",
+              "dauer_s": 1
+            },
+            "fenster": {
+              "host": "josan-app-staging.josan-cockpit.workers.dev",
+              "photo": "0a73aa92865d964e"
+            },
+            "freigeben_verwerfen": {
+              "erzeugt": [],
+              "ok": false,
+              "grund": "aucune proposition machine a « freigeben » : ⓒ « ↩ Prüfung wieder öffnen » : la carte ne revient pas dans « 🔍 BELEG ERHALTEN — PRÜFUNG » en 242 s (phase lue : « abgeschlossen », Prüfung ouverte : false)"
+            },
+            "aufgeraeumt": "rerattachee au Kasten d essai, puis 🗑 du dossier confirme"
+          },
+          "grund": "quatre gestes poses et relus, mais dans la fenetre : aucune proposition machine a « freigeben » : ⓒ « ↩ Prüfung wieder öffnen » : la carte ne revient pas dans « 🔍 BELEG ERHALTEN — PRÜFUNG » en 242 s (phase lue : « abgeschlossen », Prüfung ouverte : false)",
+          "be": [
+            "lnb-tankbeleg"
+          ]
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-chefin",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 1,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "maOhneAkte": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-26T04:47:49.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-chefin\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false,
+    "ladewache": null
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

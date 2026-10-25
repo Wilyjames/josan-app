@@ -1,0 +1,142 @@
+{
+ "tor": "zeitbefundRepository.korrekturAlsGelesen",
+ "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.korrekturAlsGelesen (src/modules/zeitbefund/repository.js:569)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "id": 5,
+  "korrekturId": 5,
+  "rolle": 5,
+  "akteur": 5,
+  "kommentar": 5,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "teamleiter: lohnmonat",
+  "teamleiter: verlauf",
+  "teamleiter: glocke",
+  "statistiker: lohnmonat",
+  "gf: lohnmonat",
+  "einsatzleiter: lohnmonat"
+ ],
+ "exemplePassage": {
+  "id": "2026-12-04|teamleiter|passage|zeitbefundRepository.korrekturAlsGelesen#kontrolle",
+  "akteur": {
+   "profil": "teamleiter",
+   "konto": "p-rolle-teamleiter"
+  },
+  "eingabe": {
+   "id": "t:2026-11-26|p:jonas-weber",
+   "korrekturId": "<id du décompte abrechnungSetzen>",
+   "rolle": "teamleiter",
+   "akteur": "Marco Lenz",
+   "kommentar": "Gesehen, passt zum Baustellenbericht",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:zeitbefunde"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marco Lenz : la marque de lecture (« gesehen » et gesehenVon[rolle]) d'une correction ou d'un décompte, par chefin, teamleiter ou master (zeitbefundRepository.korrekturAlsGelesen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-12-04|teamleiter|passage|zeitbefundRepository.korrekturAlsGelesen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "korrekturId",
+    "rolle",
+    "akteur",
+    "kommentar",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "ze-abr-gesehen"
+   ]
+  },
+  {
+   "id": "2026-12-04|statistiker|falscher-akteur|zeitbefundRepository.korrekturAlsGelesen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "korrekturId",
+    "rolle",
+    "akteur",
+    "kommentar",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "ze-abr-gesehen"
+   ]
+  },
+  {
+   "id": "2026-12-04|gf|veraltet|zeitbefundRepository.korrekturAlsGelesen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "korrekturId",
+    "rolle",
+    "akteur",
+    "kommentar",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "ze-abr-gesehen"
+   ]
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|recht-entzogen|zeitbefundRepository.korrekturAlsGelesen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "korrekturId",
+    "rolle",
+    "akteur",
+    "kommentar",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "ze-abr-gesehen"
+   ]
+  },
+  {
+   "id": "2026-12-04|teamleiter|ohne-m2|zeitbefundRepository.korrekturAlsGelesen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "korrekturId",
+    "rolle",
+    "akteur",
+    "kommentar",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "ze-abr-gesehen"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

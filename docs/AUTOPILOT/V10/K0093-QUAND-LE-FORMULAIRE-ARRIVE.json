@@ -1,0 +1,229 @@
+{
+  "mesure_le": "2026-08-29T10:32:10.610Z",
+  "base": "https://josan-cockpit.de",
+  "mode": "PRODUKTION",
+  "geste": "goto(domcontentloaded) PUIS attendre(1500) PUIS lire — le geste exact de anmeldung-formular.schirm.mjs",
+  "manches": [
+    {
+      "manche": "nominal-1",
+      "cpu": 1,
+      "domcontentloaded_ms": 7289,
+      "la_sonde_lit_a_ms": 8792,
+      "ce_qu_elle_lit": {
+        "instant_ms": 8792,
+        "formulaires": 1,
+        "mails": 1,
+        "pws": 1,
+        "bouton": "Anmelden",
+        "onglets": 2,
+        "texte": "Deutsch Français English Türkçe Polski Română Josan Cockpit "
+      },
+      "formulaire_pret_ms": 9120,
+      "verdict_de_la_sonde": "VERT",
+      "retard_du_formulaire_ms": null,
+      "note": "le formulaire etait deja rendu a l instant de la lecture (formulaire_pret_ms est ici l instant du premier sondage POSTERIEUR, pas une marge)"
+    },
+    {
+      "manche": "nominal-2",
+      "cpu": 1,
+      "domcontentloaded_ms": 1212,
+      "la_sonde_lit_a_ms": 2725,
+      "ce_qu_elle_lit": {
+        "instant_ms": 2725,
+        "formulaires": 1,
+        "mails": 1,
+        "pws": 1,
+        "bouton": "Anmelden",
+        "onglets": 2,
+        "texte": "Deutsch Français English Türkçe Polski Română Josan Cockpit "
+      },
+      "formulaire_pret_ms": 2734,
+      "verdict_de_la_sonde": "VERT",
+      "retard_du_formulaire_ms": null,
+      "note": "le formulaire etait deja rendu a l instant de la lecture (formulaire_pret_ms est ici l instant du premier sondage POSTERIEUR, pas une marge)"
+    },
+    {
+      "manche": "nominal-3",
+      "cpu": 1,
+      "domcontentloaded_ms": 1831,
+      "la_sonde_lit_a_ms": 3332,
+      "ce_qu_elle_lit": {
+        "instant_ms": 3332,
+        "formulaires": 1,
+        "mails": 1,
+        "pws": 1,
+        "bouton": "Anmelden",
+        "onglets": 2,
+        "texte": "Deutsch Français English Türkçe Polski Română Josan Cockpit "
+      },
+      "formulaire_pret_ms": 3842,
+      "verdict_de_la_sonde": "VERT",
+      "retard_du_formulaire_ms": null,
+      "note": "le formulaire etait deja rendu a l instant de la lecture (formulaire_pret_ms est ici l instant du premier sondage POSTERIEUR, pas une marge)"
+    },
+    {
+      "manche": "nominal-4",
+      "cpu": 1,
+      "domcontentloaded_ms": 1384,
+      "la_sonde_lit_a_ms": 2896,
+      "ce_qu_elle_lit": {
+        "instant_ms": 2896,
+        "formulaires": 1,
+        "mails": 1,
+        "pws": 1,
+        "bouton": "Anmelden",
+        "onglets": 2,
+        "texte": "Deutsch Français English Türkçe Polski Română Josan Cockpit "
+      },
+      "formulaire_pret_ms": 2917,
+      "verdict_de_la_sonde": "VERT",
+      "retard_du_formulaire_ms": null,
+      "note": "le formulaire etait deja rendu a l instant de la lecture (formulaire_pret_ms est ici l instant du premier sondage POSTERIEUR, pas une marge)"
+    },
+    {
+      "manche": "nominal-5",
+      "cpu": 1,
+      "domcontentloaded_ms": 8117,
+      "la_sonde_lit_a_ms": 9630,
+      "ce_qu_elle_lit": {
+        "instant_ms": 9630,
+        "formulaires": 0,
+        "mails": 0,
+        "pws": 0,
+        "bouton": null,
+        "onglets": 0,
+        "texte": "Lädt …"
+      },
+      "formulaire_pret_ms": 15070,
+      "verdict_de_la_sonde": "ROUGE",
+      "retard_du_formulaire_ms": 5440,
+      "note": "la sonde a lu AVANT que le formulaire existe : elle a photographie le splash « Lädt … »"
+    },
+    {
+      "manche": "nominal-6",
+      "cpu": 1,
+      "domcontentloaded_ms": 2480,
+      "la_sonde_lit_a_ms": 3997,
+      "ce_qu_elle_lit": {
+        "instant_ms": 3997,
+        "formulaires": 1,
+        "mails": 1,
+        "pws": 1,
+        "bouton": "Anmelden",
+        "onglets": 2,
+        "texte": "Deutsch Français English Türkçe Polski Română Josan Cockpit "
+      },
+      "formulaire_pret_ms": 4150,
+      "verdict_de_la_sonde": "VERT",
+      "retard_du_formulaire_ms": null,
+      "note": "le formulaire etait deja rendu a l instant de la lecture (formulaire_pret_ms est ici l instant du premier sondage POSTERIEUR, pas une marge)"
+    },
+    {
+      "manche": "cpu4",
+      "cpu": 4,
+      "domcontentloaded_ms": 2399,
+      "la_sonde_lit_a_ms": 3899,
+      "ce_qu_elle_lit": {
+        "instant_ms": 3899,
+        "formulaires": 1,
+        "mails": 1,
+        "pws": 1,
+        "bouton": "Anmelden",
+        "onglets": 2,
+        "texte": "Deutsch Français English Türkçe Polski Română Josan Cockpit "
+      },
+      "formulaire_pret_ms": 5305,
+      "verdict_de_la_sonde": "VERT",
+      "retard_du_formulaire_ms": null,
+      "note": "le formulaire etait deja rendu a l instant de la lecture (formulaire_pret_ms est ici l instant du premier sondage POSTERIEUR, pas une marge)"
+    },
+    {
+      "manche": "cpu6",
+      "cpu": 6,
+      "domcontentloaded_ms": 10560,
+      "la_sonde_lit_a_ms": 12075,
+      "ce_qu_elle_lit": {
+        "instant_ms": 12075,
+        "formulaires": 1,
+        "mails": 1,
+        "pws": 1,
+        "bouton": "Anmelden",
+        "onglets": 2,
+        "texte": "Deutsch Français English Türkçe Polski Română Josan Cockpit "
+      },
+      "formulaire_pret_ms": 22490,
+      "verdict_de_la_sonde": "VERT",
+      "retard_du_formulaire_ms": null,
+      "note": "le formulaire etait deja rendu a l instant de la lecture (formulaire_pret_ms est ici l instant du premier sondage POSTERIEUR, pas une marge)"
+    },
+    {
+      "manche": "cpu8",
+      "cpu": 8,
+      "domcontentloaded_ms": 13120,
+      "la_sonde_lit_a_ms": 14625,
+      "ce_qu_elle_lit": {
+        "instant_ms": 14625,
+        "formulaires": 0,
+        "mails": 0,
+        "pws": 0,
+        "bouton": null,
+        "onglets": 0,
+        "texte": "Lädt …"
+      },
+      "formulaire_pret_ms": 24563,
+      "verdict_de_la_sonde": "ROUGE",
+      "retard_du_formulaire_ms": 9938,
+      "note": "la sonde a lu AVANT que le formulaire existe : elle a photographie le splash « Lädt … »"
+    },
+    {
+      "manche": "cpu10",
+      "cpu": 10,
+      "domcontentloaded_ms": 9914,
+      "la_sonde_lit_a_ms": 11427,
+      "ce_qu_elle_lit": {
+        "instant_ms": 11427,
+        "formulaires": 0,
+        "mails": 0,
+        "pws": 0,
+        "bouton": null,
+        "onglets": 0,
+        "texte": "Lädt …"
+      },
+      "formulaire_pret_ms": 15237,
+      "verdict_de_la_sonde": "ROUGE",
+      "retard_du_formulaire_ms": 3810,
+      "note": "la sonde a lu AVANT que le formulaire existe : elle a photographie le splash « Lädt … »"
+    },
+    {
+      "manche": "cpu12",
+      "cpu": 12,
+      "domcontentloaded_ms": 6011,
+      "la_sonde_lit_a_ms": 7518,
+      "ce_qu_elle_lit": {
+        "instant_ms": 7518,
+        "formulaires": 1,
+        "mails": 1,
+        "pws": 1,
+        "bouton": "Anmelden",
+        "onglets": 2,
+        "texte": "Deutsch Français English Türkçe Polski Română Josan Cockpit "
+      },
+      "formulaire_pret_ms": 11903,
+      "verdict_de_la_sonde": "VERT",
+      "retard_du_formulaire_ms": null,
+      "note": "le formulaire etait deja rendu a l instant de la lecture (formulaire_pret_ms est ici l instant du premier sondage POSTERIEUR, pas une marge)"
+    }
+  ],
+  "rouges": [
+    "nominal-5",
+    "cpu8",
+    "cpu10"
+  ],
+  "ce_que_la_mesure_etablit": [
+    "11 manches en PRODUCTION sur josan-cockpit.de, page publique, aucune soumission.",
+    "11/11 : le formulaire de connexion FINIT toujours par se rendre, complet (1 form, 1 email, 1 password, bouton « Anmelden », 2 onglets).",
+    "3/11 : a l instant EXACT ou la sonde lit (goto domcontentloaded + 1500 ms fixes), le DOM porte encore le splash « Lädt … » — soit 0 formulaire, 0 email, 0 password, bouton null, 0 onglet : les CINQ fehl de K-0093, mot pour mot.",
+    "La manche nominal-5 n avait AUCUN bridage (ni CPU ni reseau) : le faux rouge ne demande pas une machine handicapee, seulement un chargement lent.",
+    "Le bridage CPU rend le fait reproductible a volonte (cpu8, cpu10) sans jamais le creer."
+  ]
+}

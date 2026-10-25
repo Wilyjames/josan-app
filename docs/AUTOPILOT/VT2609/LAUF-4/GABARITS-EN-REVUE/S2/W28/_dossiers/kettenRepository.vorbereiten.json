@@ -1,0 +1,128 @@
+{
+ "tor": "kettenRepository.vorbereiten",
+ "herkunft": "src/diagnose/gate-sweep.json#kettenRepository.vorbereiten (src/lib/ketten/repository.js:619)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "kette": 5,
+  "kontext": 5,
+  "von": 5,
+  "drole": 5,
+  "basis": 3,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "einsatzleiter: plan",
+  "master: verlauf",
+  "einsatzleiter: glocke",
+  "statistiker: plan",
+  "gf: plan"
+ ],
+ "exemplePassage": {
+  "id": "2026-12-02|einsatzleiter|passage|kettenRepository.vorbereiten#kontrolle",
+  "akteur": {
+   "profil": "einsatzleiter",
+   "konto": "p-rolle-einsatzleiter"
+  },
+  "eingabe": {
+   "kette": "abwesenheit",
+   "kontext": {
+    "weekTag": "2026-W49",
+    "block": 0,
+    "tag": 2,
+    "pi": 0,
+    "abwesender": "Jonas Weber",
+    "baustelle": "VT2609-B01",
+    "datum": "2026-12-02",
+    "funktion": "100 SI",
+    "ersatz": "Emre Kaya"
+   },
+   "von": null,
+   "drole": "einsatzleiter",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:ketten"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marek Wolf : le dossier d'une Handlungskette Abwesenheit : son contexte (Schicht, absent, remplaçant) et ses six étapes à l'état initial (kettenRepository.vorbereiten), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-12-02|einsatzleiter|passage|kettenRepository.vorbereiten#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "kette",
+    "kontext",
+    "von",
+    "drole",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-02|statistiker|falscher-akteur|kettenRepository.vorbereiten#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "kette",
+    "kontext",
+    "von",
+    "drole",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-02|gf|veraltet|kettenRepository.vorbereiten#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "kette",
+    "kontext",
+    "von",
+    "drole",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-02|einsatzleiter|recht-entzogen|kettenRepository.vorbereiten#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "kette",
+    "kontext",
+    "von",
+    "drole",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|ohne-m2|kettenRepository.vorbereiten#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "kette",
+    "kontext",
+    "von",
+    "drole"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

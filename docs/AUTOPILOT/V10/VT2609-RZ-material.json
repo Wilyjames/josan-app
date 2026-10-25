@@ -1,0 +1,170 @@
+{
+  "joue_le": "2026-09-11T09:06:08.370Z",
+  "rapport": "VT2609-RZ-material.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-material --filtre rz-mat-ausgabe-qr",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-mat-ausgabe-qr",
+      "origine": "VT2609 · mission caméra — Ausgabe du Material par scan RÉEL du QR (caméra factice Chrome + BarcodeDetector polyfillé par jsQR, JOSAN_V10_KAMERA)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Material-QR atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|material|0 · Ausgabe par QR : 3 × VT2609 Absperrmaterial → VT2609-B01 Frankfurt, de : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|material|1 · Ausgabe par QR : 3 × VT2609 Signalmittel → VT2609-B01 Frankfurt, desti : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|material|2 · Ausgabe par QR : 1 × VT2609 BE-Set → VT2609-B02 Mannheim, destinataire : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|material|3 · Ausgabe par QR : 1 × VT2609 ATWS-Set → VT2609-B03 Karlsruhe, destinata : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|material|4 · Ausgabe par QR : 4 × VT2609 Funkgerät → VT2609-B04 Saarbrücken, destin : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|material|5 · Ausgabe par QR : 4 × VT2609 Warnmittel → VT2609-B05 Darmstadt, destina : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|material|6 · Ausgabe par QR : 1 × VT2609 Werkzeugkoffer → VT2609-B06 Nürnberg, dest : PASS"
+        }
+      ],
+      "mesures": {
+        "a9_diag_profil_bascule_absente": true,
+        "navi_wahl_planung_material_qr": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 12
+        },
+        "camera:2026-09-24|material|0:mouvements": 1,
+        "geste:2026-09-24|material|0": {
+          "statut": "PASS",
+          "lu": "24.09.2026, 06:00 · ➡ Ausgabe · VT2609 Absperrmaterial · 3 · VT2609-B01 Frankfurt · M03 Camille Perrin · einsatzbereit erfasst von p-rolle-material@josan-test.invalid · ↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑",
+          "grund": ""
+        },
+        "camera:2026-09-24|material|1:mouvements": 1,
+        "geste:2026-09-24|material|1": {
+          "statut": "PASS",
+          "lu": "24.09.2026, 06:00 · ➡ Ausgabe · VT2609 Signalmittel · 3 · VT2609-B01 Frankfurt · M03 Camille Perrin · einsatzbereit erfasst von p-rolle-material@josan-test.invalid · ↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑",
+          "grund": ""
+        },
+        "camera:2026-09-24|material|2:mouvements": 1,
+        "geste:2026-09-24|material|2": {
+          "statut": "PASS",
+          "lu": "24.09.2026, 06:00 · ➡ Ausgabe · VT2609 BE-Set · 1 · VT2609-B02 Mannheim · M06 Andrei Popescu · einsatzbereit erfasst von p-rolle-material@josan-test.invalid · ↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑",
+          "grund": ""
+        },
+        "camera:2026-09-24|material|3:mouvements": 1,
+        "geste:2026-09-24|material|3": {
+          "statut": "PASS",
+          "lu": "24.09.2026, 06:00 · ➡ Ausgabe · VT2609 ATWS-Set · 1 · VT2609-B03 Karlsruhe · M11 Sarah Collins · einsatzbereit erfasst von p-rolle-material@josan-test.invalid · ↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑",
+          "grund": ""
+        },
+        "camera:2026-09-24|material|4:mouvements": 1,
+        "geste:2026-09-24|material|4": {
+          "statut": "PASS",
+          "lu": "24.09.2026, 06:00 · ➡ Ausgabe · VT2609 Funkgerät · 4 · VT2609-B04 Saarbrücken · M13 Piotr Zieliński · einsatzbereit erfasst von p-rolle-material@josan-test.invalid · ↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑",
+          "grund": ""
+        },
+        "camera:2026-09-24|material|5:mouvements": 1,
+        "geste:2026-09-24|material|5": {
+          "statut": "PASS",
+          "lu": "24.09.2026, 06:00 · ➡ Ausgabe · VT2609 Warnmittel · 4 · VT2609-B05 Darmstadt · M02 Emre Kaya · einsatzbereit erfasst von p-rolle-material@josan-test.invalid · ↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑",
+          "grund": ""
+        },
+        "camera:2026-09-24|material|6:mouvements": 1,
+        "geste:2026-09-24|material|6": {
+          "statut": "PASS",
+          "lu": "24.09.2026, 06:00 · ➡ Ausgabe · VT2609 Werkzeugkoffer · 1 · VT2609-B06 Nürnberg · M14 Stefan Huber · einsatzbereit erfasst von p-rolle-material@josan-test.invalid · ↩ Storno ✎ Menge ✖ Verlust 💥 Schaden 🗑",
+          "grund": ""
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": {
+    "datei": "C:\\Users\\wilfr\\josan-app\\scripts\\v10\\tmp\\kamera-material-1789117567801.y4m",
+    "effektiv": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-material\\josan-v10-kamera.y4m"
+  },
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-material",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 1,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · JOSAN"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-11T09:31:48.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-material\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

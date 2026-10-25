@@ -1,0 +1,12 @@
+{
+  "familie": "tor-kanalRepository-senden",
+  "schirm": "ln",
+  "braucht": ["text"],
+  "toren": ["kanalRepository.senden"],
+  "schritte": [
+    { "klick": "button:has-text(\"Sakra-Kanal\")", "nav": true },
+    { "fuelle": ".kanal textarea", "wert": "$eingabe.text" },
+    { "klick": ".kanal button:has-text(\"Senden\")" }
+  ],
+  "anmerkung": "src/modules/ln/components/SakraKanal.jsx:177-179 : onglet Sakra-Kanal (LnManagementView.jsx:1142), textarea unique (.kanal textarea, placeholder « Nachricht an alle Sakras… ») + bouton « Senden ». Couvre le cas simple de l'exemple mesuré : an=null, dateien=[], schichtRef=null, baustelleRef=null (ziele/anBaustelle restent à leur défaut vide, aucune chip de destinataire ni Baustelle sélectionnée) → hooks.js:1198-1206 senden(t,{}) → kanalRepository.senden({text, vonName, vonRolle, vonId, ...extra vide}) — vonName/vonRolle/vonId viennent de l'acteur courant de la session, jamais saisis (non cités, non dans braucht). Catalogue vérifié sans doublon."
+}

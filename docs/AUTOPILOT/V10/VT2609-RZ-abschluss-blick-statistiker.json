@@ -1,0 +1,161 @@
+{
+  "joue_le": "2026-09-11T18:36:57.566Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-abschluss-blick",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-statistiker",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-04T09:30:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-abschluss-blick",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "blick|statistiker|0 · coup d oeil : PASS"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_statistik_kostenmodell": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 17
+        },
+        "blick:kostenmodell_nav": {
+          "ok": true,
+          "aktiv": "Kostenmodell",
+          "gewollt": "Kostenmodell"
+        },
+        "blick:kostenmodell_form": {
+          "labels": [
+            {
+              "label": "Kategorie",
+              "tag": "SELECT",
+              "type": null,
+              "optionen": [
+                "steuern=Steuern & Versicherung (Kfz)",
+                "psa_kleidung=PSA & Kleidung",
+                "verpflegung=Verpflegung",
+                "ausbildung=Ausbildung",
+                "leasing=Leasing (Fahrzeuge)",
+                "material=Material",
+                "fremdleistung=Fremdleistung",
+                "verwaltung=Verwaltung",
+                "frei=Freie Kategorie"
+              ]
+            },
+            {
+              "label": "Freie Kategorie",
+              "tag": "INPUT",
+              "type": "text",
+              "optionen": null
+            },
+            {
+              "label": "Bezeichnung",
+              "tag": "INPUT",
+              "type": "text",
+              "optionen": null
+            },
+            {
+              "label": "Kostenart",
+              "tag": "SELECT",
+              "type": null,
+              "optionen": [
+                "betrag=Fester Betrag",
+                "satz=Satz (auto berechnet)"
+              ]
+            },
+            {
+              "label": "Betrag (€)",
+              "tag": "INPUT",
+              "type": "text",
+              "optionen": null
+            },
+            {
+              "label": "Datum",
+              "tag": "INPUT",
+              "type": "date",
+              "optionen": null
+            },
+            {
+              "label": "Baustelle",
+              "tag": "SELECT",
+              "type": null,
+              "optionen": [
+                "=— Pauschal / global —",
+                "VT2609-B01 Frankfurt=VT2609-B01 Frankfurt",
+                "VT2609-B02 Mannheim=VT2609-B02 Mannheim",
+                "VT2609-B03 Karlsruhe=VT2609-B03 Karlsruhe",
+                "VT2609-B04 Saarbrücken=VT2609-B04 Saarbrücken",
+                "VT2609-B05 Darmstadt=VT2609-B05 Darmstadt",
+                "VT2609-B06 Nürnberg=VT2609-B06 Nürnberg",
+                "VT2609-B07 Kaiserslautern=VT2609-B07 Kaiserslautern"
+              ]
+            },
+            {
+              "label": "Verteilung",
+              "tag": "SELECT",
+              "type": null,
+              "optionen": [
+                "pro_kopf_tag=⚖ Pauschal auf alle Baustellen (nach Einsatztagen)",
+                "umsatzanteil=📊 Pauschal auf alle Baustellen (nach Umsatz)",
+                "schichtenanteil=🔢 Pauschal auf alle Baustellen (nach Schichten)",
+                "gleichverteilung=🟰 Pauschal auf alle Baustellen (gleichmäßig)",
+                "direkt=🎯 Direkt auf EINE Baustelle (A-Nr. oder Name)",
+                "aufteilen=✂ Auf mehrere Baustellen verteilen (%)",
+                "nicht_umlegen=∅ Nicht umlegen (Gemeinkosten, keine Baustelle)"
+              ]
+            },
+            {
+              "label": "Rhythmus",
+              "tag": "SELECT",
+              "type": null,
+              "optionen": [
+                "einmalig=einmalig",
+                "monatlich=monatlich",
+                "quartalsweise=quartalsweise",
+                "jaehrlich=jährlich"
+              ]
+            }
+          ],
+          "speichern": [
+            "Speichern"
+          ]
+        },
+        "navi_wahl_statistik_rentabilit_t_je_baustelle": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 17
+        },
+        "blick:rentab_nav": {
+          "ok": true,
+          "aktiv": "Rentabilität je Baustelle",
+          "gewollt": "Rentabilität je Baustelle"
+        },
+        "blick:rechnungen": {
+          "da": true,
+          "kopfKnoepfe": [
+            "anzeigen ▾"
+          ],
+          "zeilen": []
+        },
+        "geste:blick|statistiker|0": {
+          "statut": "PASS",
+          "lu": {
+            "gelesen": true
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

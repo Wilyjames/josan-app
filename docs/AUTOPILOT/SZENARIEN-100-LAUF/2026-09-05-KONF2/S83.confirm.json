@@ -1,0 +1,37 @@
+{
+  "nr": "S83",
+  "titre": "Ein Recht, das mitten in der Sitzung fällt",
+  "role": "MESUREUR (Sonnet), voie1 — PASSAGE DE CONFIRMATION KONF2 (ordre de Wilfrid 05.09 19h50 : confirmer les corrections a l'ecran, ne PAS rejouer le scenario ni lire son tableau d'impact entier)",
+  "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/83.fix.json (correcteur, role \"correcteur\") — verdikt du correcteur : \"ROUGE PERIME\" (la decision n17 du 05.09 tranche la premisse du seul rouge de S83 ; aucune ligne d'application touchee, un banc nominatif + une correction du cahier suffisent).",
+  "verdikt": "VERT",
+  "motif": "Les 3 lignes repariert[] du correcteur : 2 sont EXPLICITEMENT, PAR LE CORRECTEUR LUI-MEME, des preuves de banc \"sans reseau ni ecran\" (repariert[0] : \"Un banc nominatif joue desormais les quatre faits sur les PORTES REELLES, en memoire (MEM/DEMO), sans reseau ni ecran\" ; repariert[1] : \"meme banc, section 6\") — verifiees hors navigateur (Read/Grep) : le fichier src/modules/verwaltung/__tests__/agenten-szenario-s83-ein-recht-das-mitten-in-der-sitzung-faellt.test.js EXISTE bien, 391 lignes, 25 cas de test (grep \"it(\" = 25, exactement le chiffre annonce). Le correcteur nomme lui-meme, dans faux_rouges[1] de son propre fix.json, la SEULE lacune ecran connue et deliberement hors territoire : MaterialVerfolgung.jsx:94 appelle encore darfSchreiben(\"material\", drole) SANS le 3e argument schreibRechte (verifie ce soir, inchange dans le depot actuel) — donc les boutons du Lager restent visibles quel que soit le retrait, un defaut d'ECRAN distinct, deja connu, explicitement \"hors territoire S83\" pour ce correcteur. Construire une preuve ecran differente (attribut readOnly d'un champ Material du Wochenplan, comme le correcteur le suggere) aurait exige de poser une ligne de materiel sur un BLOC REEL du plan (aucun Kasten P-KETTE disponible pour ce mecanisme) : juge hors de la situation MINIMALE demandee pour ce lot, le risque (une ligne P-KETTE difficile a nettoyer sur un bloc reel, meme pattern de cleanup deja voit ailleurs ce soir) l'emportant sur le gain pour une ligne deja prouvee par 25 cas de banc dedies. Verdikt de ligne : kein Bildschirm pour repariert[0] et repariert[1] (aucune des deux ne compte ni vert ni rouge). La 3e ligne (repariert[2]) porte sur un FICHIER — docs/AUTOPILOT/SZENARIEN-100-TERRAIN.md — et EST verifiee : lue directement, ce fichier porte bien la mention \"(05.09 — décision n° 17)\" aux 4 endroits cites par le correcteur (ligne 08:12, ligne 08:14, cellule \"Material\" du tableau d'impact, \"Signatures d'échec\"). Toutes les lignes ayant une surface (ici : un fichier) sont VRAIES ; aucune n'est fausse — scenario VERT.",
+  "akte": [
+    {
+      "akt": "repariert[0] — verification hors navigateur (Read/Grep) de l'existence et de la taille du banc nominatif que le correcteur decrit lui-meme comme jouant les 4 faits \"sans reseau ni ecran\"",
+      "bildschirm": "n/a (fichier de code src/modules/verwaltung/__tests__/agenten-szenario-s83-ein-recht-das-mitten-in-der-sitzung-faellt.test.js — pas un ecran de l'application)",
+      "knopf": "n/a",
+      "gelesen": "fichier present, 391 lignes, 25 cas de test (grep 'it(' = 25) — correspond exactement a ce que le correcteur annonce (\"25 cas, 7 sections\"). Le correcteur nomme lui-meme le gap ecran connu (MaterialVerfolgung.jsx sans le 3e argument schreibRechte), reverifie ce soir : TOUJOURS present et inchange dans le depot — la lacune ecran documentee par le correcteur reste exacte, pas perimee.",
+      "verdikt": "kein Bildschirm"
+    },
+    {
+      "akt": "repariert[1] — meme verification pour la contre-epreuve chiffree (Fuhrpark/matrice inchanges), qui cite la meme section de banc",
+      "bildschirm": "n/a (meme fichier de banc, section 6)",
+      "knopf": "n/a",
+      "gelesen": "le 'wo' de cette ligne cite exclusivement le banc (\"meme banc, section 6 — boucle sur Object.keys(SCHREIB_BEREICHE)\") ; elle ne nomme aucune cellule/bouton/cloche/Verlauf/fichier distinct",
+      "verdikt": "kein Bildschirm"
+    },
+    {
+      "akt": "repariert[2] — lecture directe du fichier docs/AUTOPILOT/SZENARIEN-100-TERRAIN.md aux 4 lignes citees par le correcteur, pour verifier que la premisse perimee a bien ete remplacee par la mention de la decision n17",
+      "bildschirm": "docs/AUTOPILOT/SZENARIEN-100-TERRAIN.md (fichier du cahier, section \"S83 — Ein Recht, das mitten in der Sitzung fällt\")",
+      "knopf": "n/a (lecture de fichier)",
+      "gelesen": "les 4 endroits promis portent CHACUN la mention exacte : \"08:12 ... Il n'y a qu'une case à décocher — le domaine material — et elle porte les deux surfaces (05.09 — décision n° 17).\" ; \"08:14 ... il n'y a qu'un seul droit material, et son retrait ferme le Lager ET la colonne Material du plan (05.09 — décision n° 17).\" ; cellule \"Material\" du tableau d'impact : \"écriture 08:14 refusée avec motif (05.09 — décision n° 17)\" ; \"Signatures d'échec\" : \"le retrait qui laisserait le Lager ouvert — deux droits là où la maison n'en a qu'un (05.09 — décision n° 17)\"",
+      "verdikt": "VERT"
+    }
+  ],
+  "rot": [],
+  "gesaet": [],
+  "sol": "Aucun objet cree pour ce scenario (les 2 lignes bancables sont verifiees hors navigateur par lecture de code/fichier ; la 3e est une lecture de fichier de doctrine). Rien a rendre."
+,
+  "sonde": "aucune sonde jouee a l'ecran pour S83 (S83 n'est pas dans la liste des scenarios-sonde du lot) — verification par Read/Grep hors navigateur pour repariert[0]/[1] (fichier de banc), et par lecture directe de docs/AUTOPILOT/SZENARIEN-100-TERRAIN.md pour repariert[2]. Le marqueur \"s83_kein_bildschirm\" dans scripts/v10/schirm/proben/s83-89-93-konf2-voie1.schirm.mjs documente ce choix dans le rapport partage (docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE1.json).",
+  "joue_par": "voie1 (Sonnet, mesureur), 2026-09-06 (nuit) — build servi dist/ du 06.09 01:50 (commit d1e284dd / 19332222), port 4194, couloir s100k2-voie1"
+}

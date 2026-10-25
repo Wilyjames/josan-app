@@ -1,0 +1,46 @@
+{
+  "nr": "S30",
+  "titre": "Vorschuss : der 15., der schneidet, und die Lohnart 2000",
+  "repariert": [
+    {
+      "was": "La porte d'ALLER de l'argent — `vorschussAbziehen` — n'avait AUCUNE garde de rôle. Le tableau d'impact de S30 exige « seuls chefin/master (et lohn pour l'Abzug) décident — tentative sous einsatzleiter : refus écran ET RÉSEAU ». La porte de RETOUR (`abzugStornieren`, écrite le 04.09) exigeait déjà `darfSchreiben(\"abschluss\", rolle)` ; la porte qui RETIRE l'argent n'exigeait rien, et l'écran ne lui nommait même pas son rôle. Le retour était mieux gardé que la coupe. Garde posée selon le précédent de la maison (`koordination#zielStatus`) : `rolle` facultative — quand l'écran la nomme, elle tranche ; l'écran (LohnabzuegeTab) nomme désormais `drole`. Une garde inconditionnelle aurait désarmé une trentaine de bancs voisins qui appellent cette porte sans rôle.",
+      "wo": "src/modules/antraege/repository.js#vorschussAbziehen (⑤) ; src/modules/lohn/components/LohnabzuegeTab.jsx#abziehen (l'écran nomme `rolle: drole`)",
+      "beweis": "src/modules/antraege/__tests__/agenten-szenario-s30-vorschuss-tor-und-monat.test.js — « l'Einsatzleiter est refusé PAR LE DÉPÔT, pas seulement par l'écran » (refus + aucune coupe écrite), « la Lohnbuchhaltung passe — c'est son domaine (abschluss) », « un appel qui NE NOMME PAS de rôle garde le chemin des bancs voisins », « un refus de rôle ne trace ni ne sonne ». 12/12 verts."
+    },
+    {
+      "was": "Le MOIS DE PAIE CLOS n'était pas une barrière à la coupe. Bord (2) du scénario : « l'agent tente de couper le second tiers sur 09/2026 APRÈS la clôture : refus ». Les quatre interdits de §7 (`vorschussAbzugFehler`) comparent des mois entre eux — jamais deux fois le même, jamais avant l'échéance — mais aucun ne demandait si le mois était ARRÊTÉ. Une coupe entrait donc dans un mois dont la fiche est déjà partie chez le Steuerberater, et l'écart se corrigeait dans le dos de la clôture. Verrou posé mot pour mot comme celui de `abzugStornieren` : le doute (magasin illisible, mois non daté) ne fabrique jamais un refus.",
+      "wo": "src/modules/antraege/repository.js#vorschussAbziehen (⑥), sur `lohnMonat` avant les quatre interdits",
+      "beweis": "même banc — « couper le second tiers sur 09/2026 APRÈS la clôture est refusé » (/abgeschlossen/), « le second tiers tombe sur 10/2026 — 150,00 € exacts, jamais deux fois en 09 » (abzuege = [[2026-09,150],[2026-10,150]], statut abgezogen), « un mois de paie OUVERT reste ouvert à la coupe » (août clos, septembre passe)."
+    },
+    {
+      "was": "La chaîne de chiffres de S30, jamais mesurée par le mesureur, est désormais épinglée bout à bout : échéance au jour de BERLIN (accord du 14.09 23 h 40 Berlin = 2026-09-14T21:40Z → 15.09, jamais 15.08), brut 855,60 € qui NE BOUGE PAS, Abzüge 198,70 € au centime (Vorschuss 150,00 + Kraftstoff 48,70, deux sources distinctes qui ne fusionnent pas à la lecture du mois), arrondi qui tombe sur l'Auszahlung SEULE (657,00 € versés, net exact 656,90 €, l'écart porte son champ `rundung`), trace n°158 `vorschuss_abgezogen` avec mois et montant, cloche au Mitarbeiter.",
+      "wo": "src/modules/antraege/logic.js#abzugFaelligkeit, src/modules/lohn/logic.js#mitAbzuegen et #abzuegeJeMitarbeiter (tous DÉJÀ justes — le banc les épingle avec les chiffres du scénario, il ne les change pas)",
+      "beweis": "même banc, sections ① et ④ : « un accord du 14.09 à 23 h 40 (Berlin) est dû le 15.09, jamais le 15.08 », « l'avance et le Tankbeleg se lisent en deux lignes distinctes du mois » (198,70 pour un seul homme, le Vorschuss garde ses 150 à la source), « le BRUT ne bouge pas, l'arrondi tombe sur l'Auszahlung seule »."
+    }
+  ],
+  "offen": [
+    "ROUGE ① du mesureur (ecran_manquant=true, l'écran Mitarbeiter bloqué sur « Lädt … ») : DÉJÀ CONSTRUIT par le correcteur de S26/S28 pendant cette même session — src/legacy/App.jsx l.1363-1391, repli « Kein Mitarbeiter-Datensatz » avec l'adresse du compte et le bouton Abmelden. J'avais commencé la même réparation ; je l'ai INTÉGRALEMENT RETIRÉE en constatant le doublon (une seconde déclaration de `maOhneAkte` aurait cassé le build). App.jsx est rendu inchangé par moi. Le scénario S30 reste toutefois non rejoué À L'ÉCRAN : le compte p-rolle-mitarbeiter n'a toujours pas de fiche Mitarbeiter en base (c'est le fait, pas le défaut) — il faut soit lui rattacher un Mitarbeiter semé P-KETTE, soit rejouer S30 sous un compte MA rattaché.",
+    "npx vitest src/__tests__/n158-kein-akt-ohne-spur.test.js est ROUGE, mais PAS DE MON FAIT : clause ⑩, « verwaltung.psaLieferungStornieren » — une méthode a été ajoutée après elle dans la façade de src/modules/verwaltung/repository.js par un correcteur voisin de cette session, et le nom doit donc sortir de BEKANNT_VERWALTUNG. Le banc l'avait lui-même prédit (commentaire l.214-215). Aucun de mes fichiers n'est en cause ; je ne touche pas au territoire d'un autre correcteur.",
+    "DATEV : `datevZeilen` (src/modules/lohn/logic.js l.930) écrit UNE seule ligne Lohnart 2000 « Abzuege (Vorschuss/Kraftstoff) » portant la SOMME (ici −198,70 €). Le tableau d'impact de S30 lit les deux lignes « où on le lit : Lohn 09/2026 → Abzüge » — l'ONGLET, qui les montre bien en deux tableaux distincts (Vorschüsse / Kraftstoff-Abzüge) — mais la signature d'échec dit « un Abzug de 198,70 € en une seule ligne ». La fusion au DATEV est une DOCTRINE ÉCRITE (n°113, l.926-929 : « une Lohnart à elle, 2000, stable »), tenue par le banc voisin agenten-lohnkern-datev-summe.test.js. Je ne la casse pas sur une cellule que le mesureur n'a pas mesurée : la scinder est une décision de Wilfrid, pas d'un correcteur.",
+    "L'écran de S30 n'a pas été rejoué (je suis correcteur, pas mesureur) : les trois réparations sont prouvées au banc, aux portes réelles, sur le magasin en mémoire."
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/src/modules/antraege/repository.js",
+    "C:/Users/wilfr/josan-app/src/modules/lohn/components/LohnabzuegeTab.jsx",
+    "C:/Users/wilfr/josan-app/src/modules/antraege/__tests__/agenten-szenario-s30-vorschuss-tor-und-monat.test.js",
+    "C:/Users/wilfr/josan-app/src/modules/antraege/__tests__/agenten-axe-r18-a8-langues-et-a15-wortlaut.test.js"
+  ],
+  "tests_verts": true,
+  "i18n_manquant": [
+    {
+      "de": "Nur die Lohnbuchhaltung zieht einen Vorschuss vom Lohn ab",
+      "fr": "Seule la comptabilité de paie retient une avance sur le salaire",
+      "en": "Only payroll may deduct an advance from wages",
+      "tr": "Bir avansı maaştan yalnızca bordro muhasebesi kesebilir",
+      "pl": "Tylko dział płac może potrącić zaliczkę z wynagrodzenia",
+      "ro": "Doar contabilitatea de salarizare poate reține un avans din salariu"
+    }
+  ],
+  "css_manquant": [],
+  "notes": "Verts : npx vitest run src/modules/antraege src/modules/lohn src/__tests__/n158-kein-akt-ohne-spur.test.js --no-file-parallelism → 1493 passés, 2 rouges dont AUCUN de mon fait au moment du lancement (n158 clause ⑩ sur verwaltung, expliqué en offen ; et le banc des six langues, réparé depuis par la déclaration de dette que ce banc prescrit lui-même). Après réparation : agenten-axe-r18-a8 + le banc S30 → 22/22 verts. npx eslint sur mes quatre fichiers : aucune sortie. Aucun semis en base : tout est joué sur le magasin en mémoire (setDemo(true), MEM vidé à chaque test) — rien à rendre comme sol. Le seul objet nommé est le semis de banc P-KETTE-S30 Yusuf (id p-kette-s30-ma), qui ne vit que dans la mémoire du test. Le banc des six langues a été touché UNIQUEMENT pour y DÉCLARER la dette de traduction du motif neuf — c'est le mécanisme que ce banc a lui-même établi le 03.09 et appliqué à chaque ronde depuis (la liste ne peut que rétrécir) ; aucune assertion n'a été affaiblie."
+}

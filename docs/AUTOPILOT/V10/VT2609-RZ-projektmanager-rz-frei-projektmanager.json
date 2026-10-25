@@ -1,0 +1,88 @@
+{
+  "joue_le": "2026-09-13T23:42:28.444Z",
+  "rapport": "VT2609-RZ-projektmanager-rz-frei-projektmanager.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-projektmanager --filtre rz-frei-projektmanager",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-frei-projektmanager",
+      "origine": "VT2609 · gestes frei du profil projektmanager (FREIE-GESTEN.md, 2026-09-25 et 2026-10-04)",
+      "verdict": "UEBERSPRUNGEN",
+      "assertions": [],
+      "mesures": {},
+      "console_erreurs": [],
+      "motif": "sonde d'ecran authentifie SAUTEE : le formulaire de connexion TIENT : l'app n'a aucune session, quoi que porte le jeton du disque (etat « anmeldeformular » apres 8.1 s ; le jeton du disque dit « absent », il ne decide rien — n°379)",
+      "ohne_messung": true
+    }
+  ],
+  "verdict": "OHNE MESSUNG",
+  "kamera": null,
+  "sitzung": "ABSENTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-projektmanager",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": false,
+    "grund": "le formulaire de connexion TIENT : l'app n'a aucune session, quoi que porte le jeton du disque",
+    "zustand": "anmeldeformular",
+    "sekunden": 8.1,
+    "gesehen": {
+      "seitenleiste": false,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": true,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "Deutsch · Français · English"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": false,
+    "geplant_sekunden": 40,
+    "ohneMessung": false,
+    "sprungGrund": "sonde d'ecran authentifie SAUTEE : le formulaire de connexion TIENT : l'app n'a aucune session, quoi que porte le jeton du disque (etat « anmeldeformular » apres 8.1 s ; le jeton du disque dit « absent », il ne decide rien — n°379)"
+  },
+  "sitzung_befund": {
+    "lebt": false,
+    "cle": null,
+    "echeance": null,
+    "perime": false,
+    "relevable": false,
+    "motif": "aucune cle sb-<ref>-auth-token portant un access_token non vide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-projektmanager\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "ohne_messung": {
+    "warum": "sonde d'ecran authentifie SAUTEE : le formulaire de connexion TIENT : l'app n'a aucune session, quoi que porte le jeton du disque (etat « anmeldeformular » apres 8.1 s ; le jeton du disque dit « absent », il ne decide rien — n°379)",
+    "uebersprungen": 1,
+    "ohne_objekt": 0,
+    "ohne_objekt_sondes": [],
+    "daumen_ohne_zaehlung": [],
+    "gespielt": 0,
+    "geplant": 1,
+    "fuer_den_leser": "SANS MESURE n'est ni un vert ni un rouge de l'app : c'est un ROUGE D'INSTRUMENT. La Porte (P5/P7) et la ronde du couloir A ne deploient rien sur ce lauf et ne concluent rien de la production."
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 1,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 0,
+    "je_sonde": 0,
+    "hochrechnung_je_tag": 8,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

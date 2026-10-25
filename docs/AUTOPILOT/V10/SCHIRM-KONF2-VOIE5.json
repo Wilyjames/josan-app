@@ -1,0 +1,851 @@
+{
+  "joue_le": "2026-09-06T03:05:33.954Z",
+  "rapport": "SCHIRM-KONF2-VOIE5.json",
+  "aufruf": "--serveur --url http://localhost:4198 --profil C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie5 --filtre k001-k016-konf2",
+  "base": "http://localhost:4198",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "k001-k016-konf2-voie5",
+      "origine": "KONF2 voie5 — confirmation a l'ecran de KORREKTUREN-REGISTER.json K001-K016 (territoire phase1-3 · vert)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectee"
+        },
+        {
+          "ok": true,
+          "phrase": "role Administrator actif ET coquille en allemand au depart (langue d'origine du compte : de)"
+        },
+        {
+          "ok": true,
+          "phrase": "Wochenplan atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "Stammdaten atteint (langue du temoin)"
+        },
+        {
+          "ok": true,
+          "phrase": "session propre p-rolle-mitarbeiter (P-R01-VOLLZEIT) nee — plus de formulaire (true)"
+        },
+        {
+          "ok": true,
+          "phrase": "Anträge atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "Notation & Stellungnahme atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "K015 : le texte exact « Notenpunkt vorgeschlagen » est rendu en en-tete de section (Notenpunkt vorgeschlagen (1))"
+        },
+        {
+          "ok": true,
+          "phrase": "K002/K003 : une ligne de Vorschlag existe pour P-R01-VOLLZEIT DANS la section « Notenpunkt vorgeschlagen » (nait du VRAI check-in tardif de la phase 1) — check-in NON confirme fait en phase 1"
+        },
+        {
+          "ok": false,
+          "phrase": "K003 : ereignisEntscheiden(\"angenommen\") aboutit reellement (toast « null »)"
+        },
+        {
+          "ok": true,
+          "phrase": "Verlauf atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "K005 : le Verlauf affiche les libelles « Notenpunkt vorgeschlagen »/« Notenpunkt entschieden », jamais le jeton brut (propres=7, bruts=0)"
+        },
+        {
+          "ok": true,
+          "phrase": "Anträge (check-ins) atteint"
+        },
+        {
+          "ok": false,
+          "phrase": "K004 : checkinKorrigieren aboutit (toast « null ») — declenche puenktlichkeitStornieren puis re-Buchen"
+        },
+        {
+          "ok": true,
+          "phrase": "role Geschäftsführung actif"
+        },
+        {
+          "ok": true,
+          "phrase": "p6_alle_aufgaben : ecran « KOORDINATION > Alle Aufgaben » atteint sous Geschäftsführung"
+        },
+        {
+          "ok": true,
+          "phrase": "role LN-Management actif"
+        },
+        {
+          "ok": true,
+          "phrase": "Meine Aufgaben atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "Organisation proposee (01.09.2026, passee) sur la carte du porteur (true) — 📌 P-KETTE-K5-FRIST-202609060307 — Frist opposable, decision 22 WICHTIG IN BEARBEITUNG › 📌 Zugewiesen · von Geschäftsführung 📅 bis 16.09.26 🗂 Organisation: vorgeschlagen (01.09.26) Organisation aktualisieren: Di., 01.09.2026 📅 📤 An Auftraggeber:in melden ✓ Erledigt 💬 Nachrichten"
+        },
+        {
+          "ok": true,
+          "phrase": "Koordination > Überwachung atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "K009 : la tache N'ETAIT PAS überfällig avant (Frist demandeur 16.09 future) et LE DEVIENT apres acceptation d'une Organisation au 01.09 (passee) — massgeblicheFrist lit la date ACCEPTEE (avant=false, apres=true)"
+        },
+        {
+          "ok": true,
+          "phrase": "p7_stammdaten : ecran « VERWALTUNG > Stammdaten » atteint sous Administrator"
+        },
+        {
+          "ok": true,
+          "phrase": "K011 : un domaine « berichte_lesen » (libelle contenant « Bericht ») figure dans la matrice SCHREIBRECHTE (n=22)"
+        },
+        {
+          "ok": true,
+          "phrase": "p7_berichte_gf : ecran « GESCHÄFTSFÜHRUNG > Berichte » atteint sous Administrator"
+        },
+        {
+          "ok": true,
+          "phrase": "K011 : l'ecran GESCHÄFTSFÜHRUNG > Berichte se rend (true)"
+        },
+        {
+          "ok": true,
+          "phrase": "p7_koord_teamleiter : ecran « KOORDINATION > Koordination » atteint sous Teamleiter"
+        },
+        {
+          "ok": true,
+          "phrase": "K011 : le cockpit Koordination du Teamleiter rend aussi du contenu « Bericht » (true)"
+        },
+        {
+          "ok": true,
+          "phrase": "p8_rentab : ecran « STATISTIK > Rentabilität je Baustelle » atteint sous Administrator"
+        },
+        {
+          "ok": true,
+          "phrase": "K012 : les postes lus sur l'ecran appartiennent tous aux six noms de la maison (Lohn/Unterkunft/Kraftstoff/Material/Kfz/Sonstige), lus=[\"Kfz\",\"Lohn\"]"
+        },
+        {
+          "ok": true,
+          "phrase": "p9_unterkunft : ecran « UNTERKUNFT & FAHRTEN > Unterkunft » atteint sous Administrator"
+        },
+        {
+          "ok": true,
+          "phrase": "Speicher atteint (repere avant coupure)"
+        },
+        {
+          "ok": true,
+          "phrase": "K013 : un rechargement A FROID sans reseau rend un ecran non-vide (mecanisme de miroir local, spiegelStandLesen) — true"
+        },
+        {
+          "ok": false,
+          "phrase": "2 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: net::ERR_INTERNET_DISCONNECTED @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/profiles?select=role%2Cdrole%2Cmitarbeiter_id%2Cemail%2Caktiv&id=eq.31a7c115-5c98-4306-90f3-a"
+        }
+      ],
+      "mesures": {
+        "k5_langue_au_depart_avant_tuile": null,
+        "k5_sur_profil_wahl": true,
+        "k5_clic_tuile_administrator": {
+          "ok": true,
+          "texte": "👑Administrator",
+          "n": 14
+        },
+        "k5_langue_avant_correction": "de",
+        "navi_wahl_planung_wochenplan": {
+          "wo": "gruppe",
+          "imGruppe": 10,
+          "imMenu": 61
+        },
+        "p0_kasten_deja_seme": true,
+        "p0_reouverture_carte": {
+          "ok": true
+        },
+        "p0_nom_pose": {
+          "ok": true,
+          "valeur": "P-KETTE-K5-NOTE"
+        },
+        "p0_diag_champs_heure": [],
+        "p0_heure_von_posee": {
+          "ok": false,
+          "motif": "champ heure « von » introuvable"
+        },
+        "p0_poste_deja_present": true,
+        "p0_statut_pose": {
+          "ok": true,
+          "valeur": "Erfolgreich"
+        },
+        "navi_wahl_verwaltung_stammdaten": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 61
+        },
+        "p05_ma_langue_origine": null,
+        "p1_secret_role_lisible": {
+          "da": true,
+          "longueur": 29
+        },
+        "p1_formulaire_connexion_present": {
+          "mail": true,
+          "pw": true
+        },
+        "p1_soumission": true,
+        "p1_etat_apres_login": {
+          "form": false,
+          "erreurTxt": [],
+          "corps": "P Guten Morgen, P-R01-VOLLZEIT 👋 P-R01-VOLLZEIT Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 47 P Plan Stunden Chat 5 Material 2 Anträge Profil ‹ KW 32 · 03.08-09.08.26 KW 33 · 10.08-16.08.26 KW 34 · 17.08-23.08.26 KW 35 · 24.08-30.08.26 KW 36 · 31.08-06.09.26 KW 37 · 07.09-13.09.26 KW 38 · 14.09-20.09.26 KW 53 · 28.12-03.01.27 KW 07 · 15.02-21.02.27 › 5 Einsätze · 0:00 h HEUTE · NÄCHSTE SCHICHT in 1 Std 53 Min P-KETTE-K5-NOTE 07:00-15:00 · ⚑ Bereitlegen: Warnkleidung"
+        },
+        "p1_onglet_antraege": true,
+        "p1_ma_antraege_dump": "P Guten Morgen, P-R01-VOLLZEIT 👋 P-R01-VOLLZEIT Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 47 P Plan Stunden Chat 5 Material 2 Anträge Profil ⛽ Kraftstoff ⭐ Leistungsnachweise 🏖 Urlaub 🤒 Krankmeldung 💬 Gespräch 📝 Sonstiger Antrag 🔄 Schicht-Tausch Eigener Bereich 💶 Vorschuss Eigener Bereich 📍 Check-in Ich bin vor Ort 🏖 Urlaub / Abwesenheit Urlaub · 2026-09-21→2026-09-23 EINGEREICHT 🏖 Urlaub / Abwesenheit Urlaub – P-KETTE-S25 confirm voie4 (C) · 2027-03-08→2027-03-09 GENEHMIGT 🏖 Urlaub / Abwesenheit Urlaub – P-KETTE-S23-KONF2-REDO — Urlaub sous Gruppenschulung, mesure confirmation voie3 (reprise, date posee par setter natif) · 2026-10-05→2026-10-05 GENEHMIGT 🏖 Urlaub / Abwesenheit Urlaub – P-KETTE-S23-KONF2 — Urlaub sous Gruppenschulung, mesure confirmation voie3 · 61005-02-20→61005-02-20 STORNIERT 🤒 Krankmeldung (AU) telefonisch gemeldet — erfasst von Geschäftsführung · R01 TEST45 semis krank vollzeit · 2026-08-10→2026-08-11 GENEHMIGT",
+        "p1_urlaub1_bouton_ouvre": true,
+        "p1_urlaub1_champs_modal": [
+          {
+            "type": "date",
+            "cls": "",
+            "label": ""
+          },
+          {
+            "type": "date",
+            "cls": "",
+            "label": ""
+          },
+          {
+            "type": "file",
+            "cls": "",
+            "label": "Foto / PDF auswählen"
+          }
+        ],
+        "p1_urlaub1_saisie": {
+          "ok": true,
+          "ndates": 2,
+          "boutonEnvoi": "Senden"
+        },
+        "p1_urlaub1_envoi": {
+          "ok": true
+        },
+        "p1_urlaub1_toast": "21.09.26–23.09.26 — bereits beantragt — ein Tag zählt nie zweimal",
+        "p1_urlaub1_dump_apres": "P-R01-VOLLZEIT Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 47 P Plan Stunden Chat 5 Material 2 Anträge Profil ⛽ Kraftstoff ⭐ Leistungsnachweise 🏖 Urlaub 🤒 Krankmeldung 💬 Gespräch 📝 Sonstiger Antrag 🔄 Schicht-Tausch Eigener Bereich 💶 Vorschuss Eigener Bereich 📍 Check-in Ich bin vor Ort 🏖 Urlaub / Abwesenheit Urlaub · 2026-09-21→2026-09-23 EINGEREICHT 🏖 Urlaub / Abwesenheit Urlaub – P-KETTE-S25 confirm voie4 (C) · 2027-03-08→2027-03-09 GENEHMIGT 🏖 Urlaub / Abwesenheit Urlaub – P-KETTE-S23-KONF2-REDO — Urlaub sous Gruppenschulung, mesure confirmation voie3 (reprise, date posee par setter natif) · 2026-10-05→2026-10-05 GENEHMIGT 🏖 Urlaub / Abwesenheit Urlaub – P-KETTE-S23-KONF2 — Urlaub sous Gruppenschulung, mesure confirmation voie3 · 61005-02-20→61005-02-20 STORNIERT 🤒 Krankmeldung (AU) telefonisch gemeldet — erfasst von Geschäftsführung · R01 TEST45 semis krank vollzeit · 2026-08-10→2026-08-11 GENEHMIGT 🏖 Urlaub / Abwesenheit × 📄 Urlaubsantrag-Formular herunterladen / drucken ART Urlaub Unbezahlt frei Fortbildung Sonstiges VON Mo., 21.09.2026 📅 BIS Mi., 23.09.2026 📅 ANMERKUNG (OPTIONAL) DOKUMENT (OPTIONAL — Z. B. NACHWEIS / BUCHUNG) Foto / PDF auswählen Abbrechen Senden 21.09.26–23.09.26 — bereits beantragt — ein Tag zählt nie zweimal",
+        "p1_retour_apres_urlaub": true,
+        "p1_checkin_bouton_ouvre": true,
+        "p1_checkin_dump": "P-R01-VOLLZEIT Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 47 P Plan Stunden Chat 5 Material 2 Anträge Profil 📍 CHECK-IN — ICH BIN VOR ORT ← Zurück Montag · P-KETTE-KONF2-S01 13:00 📍 Ich bin vor Ort Dienstag · P-4101 Hanau-Nord 07:00 📍 Ich bin vor Ort Sonntag · P-KETTE-K5-NOTE 07:00 🟢 Vor Ort gemeldet · 06.09.26",
+        "p1_clic_checkin": {
+          "ok": false,
+          "motif": "deja coche ou bouton absent",
+          "texte": "Sonntag · P-KETTE-K5-NOTE\n07:00\n🟢 Vor Ort gemeldet · 06.09.26"
+        },
+        "p1_checkin_toast": null,
+        "p1_checkin_dump_apres": "P-R01-VOLLZEIT Josan-Bahnbetrieb 🇩🇪 DE 🇫🇷 FR 🇬🇧 EN 🇹🇷 TR 🇵🇱 PL 🇷🇴 RO 🔎 🌙 47 P Plan Stunden Chat 5 Material 2 Anträge Profil 📍 CHECK-IN — ICH BIN VOR ORT ← Zurück Montag · P-KETTE-KONF2-S01 13:00 📍 Ich bin vor Ort Dienstag · P-4101 Hanau-Nord 07:00 📍 Ich bin vor Ort Sonntag · P-KETTE-K5-NOTE 07:00 🟢 Vor Ort gemeldet · 06.09.26",
+        "navi_wahl_kommunikation_antr_ge": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 61
+        },
+        "p2_antraege_dump_avant": "Anträge 99+ 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 ☎ TELEFONISCH GEMELDET — ABSENZ ERFASSEN Jemand ruft an (krank, verhindert)? Hier erfasst das Büro die Abwesenheit von–bis. Krankmeldungen gelten sofort (auch Einsatzleitung); Urlaub gilt sofort bei GF/Teamleiter — sonst wartet er als offener Antrag. Der Mitarbeiter wird in seinen Mitteilungen informiert. ☎ Abwesenheit erfassen ! OFFEN (3) 🤒 T14-MA-B · Krankmeldung (AU) telefonisch gemeldet — erfasst von Administrator 17.8.2026 · 2026-08-25 → 2026-08-27 → in Prüfung Bestätigen Ablehnen 🤒 P-A2-MA1 (Adem Kılıç) · Krankmeldung (AU) telefonisch gemeldet — erfasst von Verwaltung · S36 konf2 voie2 — Krank dans Urlaub (doit passer) 5.9.2026 · 2026-10-06 → 2026-10-07 → in Prüfung Bestätigen Ablehnen 🏖 P-R01-VOLLZEIT · Urlaub / Abwesenheit Urlaub 6.9.2026 · 2026-09-21 → 2026-09-23 → in Prüfung Genehmigen Ablehnen · IN PRÜFUNG (0) Keine Einträge. · RÜCKFRAGE (0) Keine Einträge. · GENEHMIGT (18) 🤒 T14-MA-C · Krankmeldung (AU) telefonisch gemeldet — erfasst von Administrator · TEST 18 — Krankmeldung, telefonisch 14.8.2026 · 2026-08-17 → 2026-08-21 📎 AU-Bescheinigung herunterladen (P-TEST36-AU.png) GENEHMIGT → ablehnen → stornieren → offen 🏖 T14-MA-B · Urlaub / Abwesenheit telefonisch gemeldet — erfasst von Administrator · TEST 19 — Urlaub genehmigt 14.8.2026 · 2026-08-24 → 2026-08-28 GENEHMIGT → ablehnen → stornieren → offen 🤒 P-R01-VOLLZEIT · Krankmeldung (AU) telefonisch gemeldet — erfasst von Geschäftsführung · R01 TEST45 semis krank vollzeit 27.8.2026 · 2026-08-10 → 2026-08-11 GENEHMIGT → ablehnen → stornieren → offen 🤒 P-R01-TEILZEIT80 · Krankmeldung (AU) telefonisch gemeldet — erfasst von Geschäftsführung · R01 TEST45 semis krank teilzeit80 27.8.2026 · 2026-08-12 → 2026-08-12 GENEHMIGT → ablehnen → stornieren → offen 🏖 P-R01-TEILZEIT80 · Urlaub / Abwesenheit telefonisch gemeldet — erfasst von Geschäftsführung · R01 TEST45 semis urlaub teilzeit80 27.8.2026 · 2026-08-17 → 2026-08-18 GENEHMIGT → able",
+        "p2_ligne_urlaub1_trouvee": {
+          "trouve": false
+        },
+        "p2b_retour_antraege_ma": true,
+        "p2b_urlaub2_bouton_ouvre": false,
+        "navi_wahl_planung_notation_stellungnahme": {
+          "wo": "gruppe",
+          "imGruppe": 10,
+          "imMenu": 61
+        },
+        "p3_entete_notenpunkt_vorgeschlagen": "Notenpunkt vorgeschlagen (1)",
+        "p3_ligne_vorschlag_ma": {
+          "trouve": true,
+          "texte": "👤 P-R01-VOLLZEIT PÜNKTLICHKEIT (CHECK-IN) +1 0′ P-KETTE-K5-NOTE 06.09.26 ✓ Annehmen ✕ Ablehnen"
+        },
+        "p3_clic_annehmen_sans_motif": {
+          "ok": true
+        },
+        "p3_toast_sans_motif": null,
+        "p3_erreur_js_sans_motif": null,
+        "p3_motif_saisi": {
+          "ok": true
+        },
+        "p3_clic_annehmen_avec_motif": {
+          "ok": true
+        },
+        "p3_toast_apres_annehmen": null,
+        "p3_dump_apres_decision": "Notation & Stellungnahme 99+ 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 📝 STELLUNGNAHMEN (2 offen) ⚖ 2 SCHULDFRAGE(N) ZU ENTSCHEIDEN ＋ Erfassen Einen Vorfall festhalten und die betroffenen Mitarbeiter nennen. Genannt zu sein senkt KEINE Note: die Schuldfrage wird für jeden einzeln von Hand entschieden — und eine Entscheidung lässt sich zurücknehmen. ⚙ Bewertungsregeln 📝 P-TEST31 Schuldfrage-Probe P-TEST31-BAUSTELLE OFFEN Sonde automatisierte Kampagne — kein realer Vorfall. 👤 T4-MA-STORNO SCHULDFRAGE OFFEN 💬 ANTWORT STEHT AUS 💬 Antwort erfassen ⚖ Schuldfrage entscheiden 📅 17.08.26 ✓ Erledigt 🗑 📝 P-TEST31 Vorfall (Test): genannt, nicht verurteilt P-TEST31-NOMMER OFFEN 👤 T4-MA-STORNO SCHULDFRAGE OFFEN 💬 ANTWORT STEHT AUS 💬 Antwort erfassen ⚖ Schuldfrage entscheiden 📅 17.08.26 ✓ Erledigt 🗑 ⚖ Notenpunkt vorgeschlagen (1) VORGESCHLAGEN 👤 P-R01-VOLLZEIT PÜNKTLICHKEIT (CHECK-IN) +1 0′ P-KETTE-K5-NOTE 06.09.26 ✓ Annehmen ✕ Ablehnen ★ NOTEN-ÜBERSICHT (4) Nur für Disposition & Leitung sichtbar — nie für den Mitarbeiter (§3.4 DSGVO). Objektive Note = Bestätigungs-Quote + Pünktlichkeit + LN-Termintreue + Tankbelege + Dokumente. T14-MA-B OBJEKTIV: — GESAMT: 95 MANUELL: -5 ✎ Bearbeiten (1) 📄 LN verspätet -3 ⛽ Tankbeleg fehlt -2 🗂 Dokument spät -2 T14-MA-C OBJEKTIV: — GESAMT: 95 MANUELL: -5 ✎ Bearbeiten (1) 📄 LN verspätet -3 ⛽ Tankbeleg fehlt -2 🗂 Dokument spät -2 T4-MA-STORNO OBJEKTIV: — GESAMT: 96 MANUELL: -5 PÜNKTLICHKEIT (CHECK-IN): +1 ✎ Bearbeiten (2) 📄 LN verspätet -3 ⛽ Tankbeleg fehlt -2 🗂 Dokument spät -2 P-R01-VOLLZEIT OBJEKTIV: 0 BESTÄTIGUNGS-QUOTE: 0% (0/3) GESAMT: 100 PÜNKTLICHKEIT (CHECK-IN): +1 ✎ Bearbeiten (1) 📄 LN verspätet -3 ⛽ Tankbeleg fehlt -2 🗂 Dokument spät -2 ☆ Noch keine Bewertungen. (134) Mitarbeiter auswählen … Alain Pierre Nguemnang Alex Nguefack Annie Begue Antoine Kamdem Artem Zuentin Azem Alija Bertan Bogazkaya Besjan Berisha Cemal Hüroglu Chris Tekoh Daniel Hebinger Diffo Eya´ane Lili Nidelle Dino Islamovic Edem Sleim",
+        "p3_encore_dans_vorgeschlagen_apres_decision": true,
+        "navi_wahl_protokoll_verlauf_wer_hat_was_getan_": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 61
+        },
+        "p4_recherche_posee": {
+          "ok": true
+        },
+        "p4_lignes_notenvorschlag": [
+          "🧾 VERLAUF — WER HAT WAS GETAN ⬇ CSV Jede Entscheidung der App steht hier: wer, wann, was — vorher und nachher, mit Grund. Nur Lesen: ein Verlauf wird nie korrigiert. 500 EINTRÄGE (AKTUELL) 500 HEUTE 16 BEREICHE 2423 IM ARCHIV BEREICH alle Bereiche 📌 Schwarze",
+          "06.09.2026, 04:59 • notifications Mitteilung gesendet 👤 P-R01-VOLLZEIT · mitarbeiter — → Notenpunkt vorgeschlagen ✎ Diese Eintragung richtigstellen notenvorschlag:e97e11f8-fd09-4280-a2b2-97f11e57832c 06.09.2026, 04:59 • notifications Mitteilung gesendet 👤 P-",
+          "06.09.2026, 04:59 • notifications Mitteilung gesendet 👤 P-R01-VOLLZEIT · mitarbeiter — → Notenpunkt vorgeschlagen ✎ Diese Eintragung richtigstellen notenvorschlag:e97e11f8-fd09-4280-a2b2-97f11e57832c",
+          "👤 P-R01-VOLLZEIT · mitarbeiter — → Notenpunkt vorgeschlagen",
+          "— → Notenpunkt vorgeschlagen",
+          "notenvorschlag:e97e11f8-fd09-4280-a2b2-97f11e57832c",
+          "06.09.2026, 04:58 ⭐ Bewertung Notenpunkt vorgeschlagen 👤 P-R01-VOLLZEIT · mitarbeiter 0 → 1 ✎ Diese Eintragung richtigstellen mitarbeiterId: w3a8s42 · quelle: puenktlichkeit · delta: 1 · minutenVerspaetung: -121 · refId: 8920fe54-ae4b-4de2-90b7-87995b64115e ·",
+          "06.09.2026, 04:58 ⭐ Bewertung Notenpunkt vorgeschlagen",
+          "Notenpunkt vorgeschlagen"
+        ],
+        "p4_labels_propres": [
+          "06.09.2026, 04:59 • notifications Mitteilung gesendet 👤 P-R01-VOLLZEIT · mitarbeiter — → Notenpunkt vorgeschlagen ✎ Diese Eintragung richtigstellen notenvorschlag:e97e11f8-fd09-4280-a2b2-97f11e57832c 06.09.2026, 04:59 • notifications Mitteilung gesendet 👤 P-",
+          "06.09.2026, 04:59 • notifications Mitteilung gesendet 👤 P-R01-VOLLZEIT · mitarbeiter — → Notenpunkt vorgeschlagen ✎ Diese Eintragung richtigstellen notenvorschlag:e97e11f8-fd09-4280-a2b2-97f11e57832c",
+          "👤 P-R01-VOLLZEIT · mitarbeiter — → Notenpunkt vorgeschlagen",
+          "— → Notenpunkt vorgeschlagen",
+          "06.09.2026, 04:58 ⭐ Bewertung Notenpunkt vorgeschlagen 👤 P-R01-VOLLZEIT · mitarbeiter 0 → 1 ✎ Diese Eintragung richtigstellen mitarbeiterId: w3a8s42 · quelle: puenktlichkeit · delta: 1 · minutenVerspaetung: -121 · refId: 8920fe54-ae4b-4de2-90b7-87995b64115e ·",
+          "06.09.2026, 04:58 ⭐ Bewertung Notenpunkt vorgeschlagen",
+          "Notenpunkt vorgeschlagen"
+        ],
+        "p4_jetons_bruts_restants": [],
+        "p5_dump_avant": "Anträge 99+ 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 ☎ TELEFONISCH GEMELDET — ABSENZ ERFASSEN Jemand ruft an (krank, verhindert)? Hier erfasst das Büro die Abwesenheit von–bis. Krankmeldungen gelten sofort (auch Einsatzleitung); Urlaub gilt sofort bei GF/Teamleiter — sonst wartet er als offener Antrag. Der Mitarbeiter wird in seinen Mitteilungen informiert. ☎ Abwesenheit erfassen ! OFFEN (3) 🤒 T14-MA-B · Krankmeldung (AU) telefonisch gemeldet — erfasst von Administrator 17.8.2026 · 2026-08-25 → 2026-08-27 → in Prüfung Bestätigen Ablehnen 🤒 P-A2-MA1 (Adem Kılıç) · Krankmeldung (AU) telefonisch gemeldet — erfasst von Verwaltung · S36 konf2 voie2 — Krank dans Urlaub (doit passer) 5.9.2026 · 2026-10-06 → 2026-10-07 → in Prüfung Bestätigen Ablehnen 🏖 P-R01-VOLLZEIT · Urlaub / Abwesenheit Urlaub 6.9.2026 · 2026-09-21 → 2026-09-23 → in Prüfung Genehmigen Ablehnen · IN PRÜFUNG (0) Keine Einträge. · RÜCKFRAGE (0) Keine Einträge. · GENEHMIGT (18) 🤒 T14-MA-C · Krankmeldung (AU) telefonisch gemeldet — erfasst von Administrator · TEST 18 — Krankmeldung, telefonisch 14.8.2026 · 2026-08-17 → 2026-08-21 📎 AU-Bescheinigung herunterladen (P-TEST36-AU.png) GENEHMIGT → ablehnen → stornieren → offen 🏖 T14-MA-B · Urlaub / Abwesenheit telefonisch gemeldet — erfasst von Administrator · TEST 19 — Urlaub genehmigt 14.8.2026 · 2026-08-24 → 2026-08-28 GENEHMIGT → ablehnen → stornieren → offen 🤒 P-R01-VOLLZEIT · Krankmeldung (AU) telefonisch gemeldet — erfasst von Geschäftsführung · R01 TEST45 semis krank vollzeit 27.8.2026 · 2026-08-10 → 2026-08-11 GENEHMIGT → ablehnen → stornieren → offen 🤒 P-R01-TEILZEIT80 · Krankmeldung (AU) telefonisch gemeldet — erfasst von Geschäftsführung · R01 TEST45 semis krank teilzeit80 27.8.2026 · 2026-08-12 → 2026-08-12 GENEHMIGT → ablehnen → stornieren → offen 🏖 P-R01-TEILZEIT80 · Urlaub / Abwesenheit telefonisch gemeldet — erfasst von Geschäftsführung · R01 TEST45 semis urlaub teilzeit80 27.8.2026 · 2026-08-17 → 2026-08-18 GENEHMIGT → able",
+        "p5_ouvre_korrektur": {
+          "ok": true
+        },
+        "p5_saisie_korrektur": {
+          "ok": false
+        },
+        "p5_valide_korrektur": {
+          "ok": false
+        },
+        "p5_toast_korrektur": null,
+        "p5_bilan": {
+          "ouvreKorrektur": {
+            "ok": true
+          },
+          "stornoOk": false
+        },
+        "p5_verlauf_ligne_storno": [],
+        "navi_wahl_koordination_alle_aufgaben": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 60
+        },
+        "p6_alle_aufgaben_corps": "Alle Aufgaben 63 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 📋 ALLE AUFGABEN — ALLE ABTEILUNGEN 6 OFFEN · 3 ÜBERFÄLLIG 📅 Kalender ≣ Liste ＋ Aufgabe zuweisen OFFEN 6 100 % von 6 ÜBERFÄLLIG 3 50 % von 6 KRITISCH 0 0 % von 6 ERLEDIGT 0 0 % von 6 ABTEILUNG alle Abteilungen Einsatzleitung Statistiker Lohnbuchhaltung Kraftstoff Fuhrpark Verwaltung Materialwirtschaft LN-Management Teamleiter Geschäftsführung Administrator Unterkunft Fahrgemeinschaft Projektmanager STATUS alle Status offen zugewiesen in Bearbeitung blockiert erledigt unzureichend geprüft storniert verworfen QUELLE alle Quellen System-Vorschlag Zugewiesen Selbst erstellt PRIORITÄT alle Prioritäten Info Wichtig Kritisch MITARBEITER SUCHE FRIST VON Datum wählen 📅 FRIST BIS Datum wählen 📅 ERSTELLT AB Datum wählen 📅 ✅ LN-Management 6 AUFGABEN 6 OFFEN 3 ÜBERFÄLLIG IN BEARBEITUNG 📌 P-KETTE-K5-FRIST-202609060259 — Frist opposable, decision 22 Zugewiesen · von Geschäftsführung · 📅 16.09.26 · Wichtig ⏰ ÜBERFÄLLIG 🕓 offen → in Bearbeitung · lnb · 2026-09-06 03:00 ⛔ Blockiert ✓ Erledigt ✕ Stornieren 💬 Kommentare 📎 Anhang 🗑 IN BEARBEITUNG 📌 P-KETTE-K5-FRIST-202609060253 — Frist opposable, decision 22 Zugewiesen · von Geschäftsführung · 📅 16.09.26 · Wichtig ⏰ ÜBERFÄLLIG 🕓 offen → in Bearbeitung · lnb · 2026-09-06 02:53 ⛔ Blockiert ✓ Erledigt ✕ Stornieren 💬 Kommentare 📎 Anhang 🗑 OFFEN 🤖 LN zuordnen: P-4103 Frankfurt Ost Gleis 7 System-Vorschlag · 📅 03.09.26 · Wichtig ⏰ ÜBERFÄLLIG System-Radar: Baustelle dieser Woche ohne Leistungsnachweis. ▶ In Bearbeitung ⛔ Blockiert ✓ Erledigt ✕ Stornieren 💬 Komme",
+        "p6_alle_aufgaben_boutons": [
+          "63",
+          "🔎",
+          "🌙",
+          "🔑",
+          "📅 Kalender",
+          "≣ Liste",
+          "＋ Aufgabe zuweisen",
+          "⛔ Blockiert",
+          "✓ Erledigt",
+          "✕ Stornieren",
+          "💬 Kommentare",
+          "🗑",
+          "⛔ Blockiert",
+          "✓ Erledigt",
+          "✕ Stornieren",
+          "💬 Kommentare",
+          "🗑",
+          "▶ In Bearbeitung",
+          "⛔ Blockiert",
+          "✓ Erledigt",
+          "✕ Stornieren",
+          "💬 Kommentare",
+          "🗑",
+          "▶ In Bearbeitung",
+          "⛔ Blockiert",
+          "✓ Erledigt",
+          "✕ Stornieren",
+          "💬 Kommentare",
+          "🗑",
+          "▶ In Bearbeitung",
+          "⛔ Blockiert",
+          "✓ Erledigt",
+          "✕ Stornieren",
+          "💬 Kommentare",
+          "🗑",
+          "▶ In Bearbeitung",
+          "⛔ Blockiert",
+          "✓ Erledigt",
+          "✕ Stornieren",
+          "💬 Kommentare",
+          "🗑"
+        ],
+        "p6_bouton_nouvelle_aufgabe": "＋ Aufgabe zuweisen",
+        "p6_saisie_aufgabe": {
+          "ok": true,
+          "abteilung": "LN-Management",
+          "frist": "2026-09-16"
+        },
+        "p6_aufgabe_creee": true,
+        "navi_wahl_meine_aufgaben_meine_aufgaben": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 12
+        },
+        "p6_todoecke_visible": true,
+        "p6_carte_todoecke": {
+          "ok": true,
+          "texte": "📌 P-KETTE-K5-FRIST-202609060307 — Frist opposable, decision 22 WICHTIG OFFEN › 📌 Zugewiesen · von Geschäftsführung 📅 bis 16.09.26 📌 Dir wurde diese Aufgabe zugewiesen. Bitte schlage eine Organisation vor (wie & bis wann) und halte die Frist ein. Organisation vorschlagen: Mi., 16.09.2026 📅 📤 An Auftraggeber:in melden ▶ In Arbeit ✓ Erledigt 💬 Nachrichten",
+          "aTdOrg": true,
+          "boutons": [
+            "📤 An Auftraggeber:in melden",
+            "▶ In Arbeit",
+            "✓ Erledigt",
+            "💬 Nachrichten"
+          ]
+        },
+        "p6_date_organisation_posee": {
+          "ok": true,
+          "valeur": "2026-09-01"
+        },
+        "p6_valide_organisation": {
+          "ok": true,
+          "texte": "📤 An Auftraggeber:in melden"
+        },
+        "p6_dump_apres_organisation": "📌 P-KETTE-K5-FRIST-202609060307 — Frist opposable, decision 22 WICHTIG IN BEARBEITUNG › 📌 Zugewiesen · von Geschäftsführung 📅 bis 16.09.26 🗂 Organisation: vorgeschlagen (01.09.26) Organisation aktualisieren: Di., 01.09.2026 📅 📤 An Auftraggeber:in melden ✓ Erledigt 💬 Nachrichten",
+        "navi_wahl_koordination_berwachung": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 60
+        },
+        "p6_ligne_avant_acceptation": "📌 P-KETTE-K5-FRIST-202609060307 — Frist opposable, decision 22 LN-MANAGEMENT IN BEARBEITUNG 📅 Deadline: 16.09.26 🗂 Organisation: vorgeschlagen (01.09.26) ✓ Organisation akzeptieren",
+        "p6_ueberfaellig_avant_acceptation": false,
+        "p6_clic_organisation_akzeptieren": {
+          "ok": true
+        },
+        "p6_ligne_apres_acceptation": "📌 P-KETTE-K5-FRIST-202609060307 — Frist opposable, decision 22 LN-MANAGEMENT IN BEARBEITUNG ⏰ ÜBERFÄLLIG 📅 Deadline: 16.09.26 🗂 Organisation: akzeptiert (01.09.26) ↺ Organisation",
+        "p6_ueberfaellig_apres_acceptation": true,
+        "p6_bilan": {
+          "aufgabeId": "P-KETTE-K5-FRIST-202609060307",
+          "aufgabeCreee": true
+        },
+        "p7_stammdaten_corps": "Stammdaten 99+ 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 🎭 DEMO-MODUS Zeigt Beispiel-Daten zum Vorführen & Testen. Änderungen im Demo-Modus werden NICHT gespeichert und berühren die echten Daten nicht — nur Administrator & Geschäftsführung. 🎭 Demo-Modus starten ⇄ EXCEL · EXPORT / IMPORT · APP-WEITERGABE Excel exportieren Excel importieren ☁ SharePoint importieren 🗑 Einsatzplanung entfernen 📲 App-Datei mit Daten (für Mitarbeiter) Export enthält Stammdaten, alle Wochen (Marker-Struktur inkl. Treffpunkt & Ansprechpartner — re-importierbar) und eine flache Einsatzliste. „App-Datei mit Daten“: erzeugt eine HTML-Datei mit eingebettetem Plan — Mitarbeiter öffnen sie direkt und brauchen kein Excel; Rollen- und Master-PIN werden dabei entfernt. € PARAMETER VERBRAUCH L/100 KM VERBRAUCH BUS L/100 KM KRAFTSTOFFPREIS €/L TELEFON CHEFIN (WHATSAPP-BERICHTE) ZIEL-STUNDEN/WOCHE (AUSLASTUNG) 📱 JOSAN — SOZIALE MEDIEN Links zu Facebook, Instagram & TikTok. Erscheinen im Profil jedes Mitarbeiters unter „Josan folgen“ — leer lassen = ausgeblendet. FACEBOOK INSTAGRAM TIKTOK ⏸ PAUSENREGEL — FREI WÄHLBAR Eigene Stufen: „ab X Std Arbeit → Y Min Pause\". Wirkt direkt auf die NETTO-Stunden (Brutto − Pause) in allen Bilanzen und der Lohnberechnung. Standard: ab 5h→30, ab 9h→45, ab 10h→60. ab Std → Min Pause × ab Std → Min Pause × ab Std → Min Pause × ＋ Stufe hinzufügen Standard Beispiel: Schicht 07:00–19:00 = 12h brutto → bei „ab 10h→60\" = 11:00 Netto. Änderungen wirken sofort. 📋 NACHWEISE — SPERRREGEL FÜR DIE PLANUNG Wann darf jemand NICHT eingeplant werden? Nur bei abgelaufenem Nach",
+        "p7_stammdaten_boutons": [
+          "99+",
+          "🔎",
+          "🌙",
+          "🔑",
+          "🎭 Demo-Modus starten",
+          "Excel exportieren",
+          "Excel importieren",
+          "☁ SharePoint importieren",
+          "🗑 Einsatzplanung entfernen",
+          "📲 App-Datei mit Daten (für Mitarbeiter)",
+          "×",
+          "×",
+          "×",
+          "＋ Stufe hinzufügen",
+          "Standard",
+          "Standard",
+          "Standard",
+          "Standard",
+          "Standard",
+          "Reset",
+          "Löschen",
+          "×",
+          "Einladen",
+          "×",
+          "Einladen",
+          "×",
+          "Einladen",
+          "×",
+          "Einladen",
+          "×",
+          "Einladen",
+          "×",
+          "Einladen",
+          "×",
+          "Einladen",
+          "×",
+          "Einladen",
+          "×",
+          "Einladen",
+          "×",
+          "Reset",
+          "Löschen",
+          "×",
+          "Einladen",
+          "×",
+          "Einladen",
+          "×",
+          "Einladen",
+          "×",
+          "Einladen",
+          "×",
+          "Einladen",
+          "×",
+          "Einladen",
+          "×",
+          "Einladen",
+          "×",
+          "Einladen",
+          "×",
+          "Einladen"
+        ],
+        "p7_matrice_droits": {
+          "present": true,
+          "n": 22,
+          "lignes": [
+            "Einsatztabelle",
+            "Material",
+            "Fuhrpark",
+            "Bestätigungen (stellvertretend)",
+            "Durchführung",
+            "Nachträge einreichen",
+            "Nachträge entscheiden",
+            "Monatsabschluss",
+            "Leistungsnachweise",
+            "Einsatz-Freigabe zurücknehmen",
+            "Büro-Stunden",
+            "Kraftstoff",
+            "Unterkunft",
+            "Fahrgemeinschaften",
+            "Dateien & Postfach",
+            "Schwarzes Brett (Aushänge)",
+            "Kosten-Zuordnung",
+            "Entscheidungen umsetzen",
+            "Lohn-Freigabe",
+            "Lohnabzüge",
+            "Lohn-Export",
+            "Berichte lesen"
+          ]
+        },
+        "p7_domaines_compte": 22,
+        "navi_wahl_gesch_ftsf_hrung_berichte": {
+          "wo": "gruppe",
+          "imGruppe": 2,
+          "imMenu": 61
+        },
+        "p7_berichte_gf_corps": "Berichte 99+ 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 📥 BERICHTE DER ABTEILUNGEN (0) Jede Abteilung meldet ihre Lage hoch — hier laufen alle Berichte zusammen. 🗂 ALLE BERICHTE Keine Berichte. STATUS alle Status Neu Gelesen In Bearbeitung Erledigt ABTEILUNG alle Abteilungen Einsatzleitung Statistiker Lohnbuchhaltung Kraftstoff Fuhrpark Verwaltung Materialwirtschaft LN-Management Teamleiter Geschäftsführung Administrator Unterkunft Fahrgemeinschaft Projektmanager SORTIERUNG Datum Autor Abteilung Art Status SUCHE 📥 Keine Berichte. 🗂 ARCHIV (0) ▸ Aufklappen",
+        "p7_berichte_gf_boutons": [
+          "99+",
+          "🔎",
+          "🌙",
+          "🔑",
+          "▸ Aufklappen"
+        ],
+        "navi_wahl_koordination_koordination": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 31
+        },
+        "p7_koord_teamleiter_corps": "Koordination 40 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 🎯 KOORDINATION — LAGE HEUTE ＋ Aufgabe zuweisen Läuft alles reibungslos? Ziele erreicht, alle Anfragen beantwortet, keine Eskalation offen. ZIELE HEUTE 0/0 ZIELE WOCHE 0/0 AUFGABEN OFFEN 7 ÜBERFÄLLIG 4 Nicht alle Anfragen beantwortet: 9 Kraftstoff · 47 LN offen 🚨 ESKALATIONEN & RADAR (6) 📄 LN fehlt (31) Öffnen P-4103 Frankfurt Ost Gleis 7 · P-A2-B01 (B-A2-01 Bahnhof Landau) · P-A2-B02 (B-A2-02 Güterbahnhof Karlsruhe) · P-BST-S97-Confirm-FULDA-SUED · +27 ✅ 1 LN abgelehnt — Eskalation (Sakra nachfassen) Öffnen ⛔ Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder nicht kontrolliert (114) ⏰ 4 Aufgabe(n) überfällig Öffnen ⛽ 9 Kraftstoff-Anfrage(n) offen Öffnen 🧾 2 Tankbeleg(e) fehlen Öffnen 📥 BERICHTE DER ABTEILUNGEN (0) Alle Berichte Jede Abteilung meldet ihre Lage hoch — hier laufen alle Berichte zusammen. 📥 Keine Berichte. 🗂 ARCHIV (0) ▸ Aufklappen",
+        "p7_koord_teamleiter_boutons": [
+          "40",
+          "🔎",
+          "🌙",
+          "🔑",
+          "＋ Aufgabe zuweisen",
+          "Öffnen",
+          "Öffnen",
+          "Öffnen",
+          "Öffnen",
+          "Öffnen",
+          "Alle Berichte",
+          "▸ Aufklappen"
+        ],
+        "p7_berichte_dans_koord_teamleiter": true,
+        "navi_wahl_statistik_rentabilit_t_je_baustelle": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 61
+        },
+        "p8_rentab_corps": "Rentabilität je Baustelle 99+ 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 🚨 WIRTSCHAFTS-ALARME (2) P-R01-AUSFALLTEST P-R01-AUSFALLTEST: Datenqualität 65 % — keine Erlöse erfasst — LN/Rechnung fehlt, 1 Schichten nicht bestätigt — Lohn vorläufig. ▸ Öffnen GESAMT 9 Schichten geleistet, aber ohne LN/Rechnung nicht fakturierbar (2026). 🎛 BAUSTELLEN-PILOTAGE — 🔴 0 · 🟠 0 · ⚪ 26 · 🟢 0 Rot zuerst, dann Orange, dann unvollständige Daten, dann Grün. Jede Zeile öffnet Ursachen, Entscheidungen und Simulation. Die Prognose kann eine heute noch rentable Baustelle rot färben — besser jetzt als bei Projektende. BAUSTELLE ERLÖSE KOSTEN ERGEBNIS MARGE PROGNOSE STATUS POTENZIAL ENTSCHEIDUNG ▸ P-R01-AUSFALLTEST 0,00 € 7721,34 € -7721,34 € — — UNVOLLSTÄNDIG · VORLÄUFIG — — ▸ P-TEST17-STORNO 0,00 € 2626,79 € -2626,79 € — — UNVOLLSTÄNDIG — — ▸ P-TEST48-ZUSCHLAG 0,00 € 2602,08 € -2602,08 € — — UNVOLLSTÄNDIG — — ▸ P-TEST22-JAHRESWECHSEL 0,00 € 2568,79 € -2568,79 € — — UNVOLLSTÄNDIG — — ▸ T19-BAU-URLAUB 0,00 € 2403,79 € -2403,79 € — — UNVOLLSTÄNDIG — — ▸ T12-D-APRES 0,00 € 2000,00 € -2000,00 € — — UNVOLLSTÄNDIG — — ▸ P-S41-BAHNHOF-NORD 0,00 € 1152,90 € -1152,90 € — — UNVOLLSTÄNDIG — — ▸ T10-BAU-CONFIRM 0,00 € 720,00 € -720,00 € — — UNVOLLSTÄNDIG — — ▸ T11-BAU-NACHTRAG 0,00 € 0,00 € 0,00 € — — UNVOLLSTÄNDIG — — ▸ T14-BAU-PRAESENZ 0,00 € 0,00 € 0,00 € — — UNVOLLSTÄNDIG — — ▸ T4-BAU-STORNO 0,00 € 0,00 € 0,00 € — — UNVOLLSTÄNDIG — — ▸ T6-BAU-AUSFALL 0,00 € 0,00 € 0,00 € — — UNVOLLSTÄNDIG — — ▸ T8-BAU-KASKADE 0,00 € 0,00 € 0,00 € — — UNVOLLSTÄNDIG — — ▸ T18-BAU-NACH-KRANK 0,00 € 0,00 € 0,0",
+        "p8_rentab_boutons": [
+          "99+",
+          "🔎",
+          "🌙",
+          "🔑",
+          "✏ Regeln ändern",
+          "↺ Auf Standard zurücksetzen",
+          "anzeigen ▾",
+          "PDF",
+          "Excel",
+          "CSV",
+          "DATEV Buchungen",
+          "DATEV Lohn",
+          "Tag",
+          "Woche",
+          "Monat",
+          "Jahr",
+          "‹",
+          "›",
+          "Heute",
+          "Details",
+          "Details",
+          "Details",
+          "Details",
+          "Details",
+          "Details",
+          "Details",
+          "Details",
+          "Details",
+          "Details",
+          "Details",
+          "Details",
+          "Details",
+          "Details",
+          "Details",
+          "Details",
+          "Details",
+          "Details",
+          "Details",
+          "Details",
+          "Details",
+          "Details",
+          "Details",
+          "Details",
+          "Details",
+          "Details"
+        ],
+        "p8_lignes_rentab": [
+          {
+            "texte": "▸ P-R01-AUSFALLTEST 0,00 € 7721,34 € -7721,34 € — — UNVOLLSTÄNDIG · VORLÄUFIG — —"
+          },
+          {
+            "texte": "▸ P-TEST17-STORNO 0,00 € 2626,79 € -2626,79 € — — UNVOLLSTÄNDIG — —"
+          },
+          {
+            "texte": "▸ P-TEST48-ZUSCHLAG 0,00 € 2602,08 € -2602,08 € — — UNVOLLSTÄNDIG — —"
+          },
+          {
+            "texte": "▸ P-TEST22-JAHRESWECHSEL 0,00 € 2568,79 € -2568,79 € — — UNVOLLSTÄNDIG — —"
+          },
+          {
+            "texte": "▸ T19-BAU-URLAUB 0,00 € 2403,79 € -2403,79 € — — UNVOLLSTÄNDIG — —"
+          },
+          {
+            "texte": "▸ T12-D-APRES 0,00 € 2000,00 € -2000,00 € — — UNVOLLSTÄNDIG — —"
+          },
+          {
+            "texte": "▸ P-S41-BAHNHOF-NORD 0,00 € 1152,90 € -1152,90 € — — UNVOLLSTÄNDIG — —"
+          },
+          {
+            "texte": "▸ T10-BAU-CONFIRM 0,00 € 720,00 € -720,00 € — — UNVOLLSTÄNDIG — —"
+          },
+          {
+            "texte": "▸ T11-BAU-NACHTRAG 0,00 € 0,00 € 0,00 € — — UNVOLLSTÄNDIG — —"
+          },
+          {
+            "texte": "▸ T14-BAU-PRAESENZ 0,00 € 0,00 € 0,00 € — — UNVOLLSTÄNDIG — —"
+          },
+          {
+            "texte": "▸ T4-BAU-STORNO 0,00 € 0,00 € 0,00 € — — UNVOLLSTÄNDIG — —"
+          },
+          {
+            "texte": "▸ T6-BAU-AUSFALL 0,00 € 0,00 € 0,00 € — — UNVOLLSTÄNDIG — —"
+          },
+          {
+            "texte": "▸ T8-BAU-KASKADE 0,00 € 0,00 € 0,00 € — — UNVOLLSTÄNDIG — —"
+          },
+          {
+            "texte": "▸ T18-BAU-NACH-KRANK 0,00 € 0,00 € 0,00 € — — UNVOLLSTÄNDIG — —"
+          },
+          {
+            "texte": "▸ P-RETEST192-SAKRA 0,00 € 0,00 € 0,00 € — — UNVOLLSTÄNDIG — —"
+          },
+          {
+            "texte": "▸ P-R01-AUSFALLTEST-UB 0,00 € 0,00 € 0,00 € — — UNVOLLSTÄNDIG — —"
+          },
+          {
+            "texte": "▸ P-R08-A6 0,00 € 0,00 € 0,00 € — — UNVOLLSTÄNDIG — —"
+          },
+          {
+            "texte": "▸ P-R08-BAUSTELLE 0,00 € 0,00 € 0,00 € — — UNVOLLSTÄNDIG — —"
+          },
+          {
+            "texte": "▸ P-R01-A12-MITTERNACHT 0,00 € 0,00 € 0,00 € — — UNVOLLSTÄNDIG — —"
+          },
+          {
+            "texte": "▸ P-4103 Frankfurt Ost Gleis 7 0,00 € 0,00 € 0,00 € — — UNVOLLSTÄNDIG — —"
+          },
+          {
+            "texte": "▸ P-4101 Hanau-Nord 0,00 € 0,00 € 0,00 € — — UNVOLLSTÄNDIG — —"
+          },
+          {
+            "texte": "▸ B-A2-04 0,00 € 0,00 € 0,00 € — — UNVOLLSTÄNDIG — —"
+          },
+          {
+            "texte": "▸ P-KETTE-KONF2-S01 0,00 € 0,00 € 0,00 € — — UNVOLLSTÄNDIG — —"
+          },
+          {
+            "texte": "▸ P-KETTE-KONF2-V1-S17 0,00 € 0,00 € 0,00 € — — UNVOLLSTÄNDIG — —"
+          },
+          {
+            "texte": "▸ P-KETTE-K5-NOTE 0,00 € 0,00 € 0,00 € — — UNVOLLSTÄNDIG — —"
+          },
+          {
+            "texte": "▸ P-4102 Offenbach Sued 0,00 € 0,00 € 0,00 € — — UNVOLLSTÄNDIG — —"
+          },
+          {
+            "texte": "P-R01-AUSFALLTEST — 0,00 € 510,00 € 0,00 € 0,00 € 0,00 € 7211,34 € 7721,34 € ▼ -7721,34 € — Details"
+          },
+          {
+            "texte": "P-TEST17-STORNO — 0,00 € 223,00 € 0,00 € 0,00 € 0,00 € 2403,79 € 2626,79 € ▼ -2626,79 € — Details"
+          },
+          {
+            "texte": "P-TEST48-ZUSCHLAG — 0,00 € 198,29 € 0,00 € 0,00 € 0,00 € 2403,79 € 2602,08 € ▼ -2602,08 € — Details"
+          },
+          {
+            "texte": "P-TEST22-JAHRESWECHSEL — 0,00 € 165,00 € 0,00 € 0,00 € 0,00 € 2403,79 € 2568,79 € ▼ -2568,79 € — Details"
+          }
+        ],
+        "p8_ligne_ouverte": {
+          "ok": true,
+          "texte": "▸ P-R01-AUSFALLTEST 0,00 € 7721,34 € -7721,34 € — — UNVOLLSTÄNDIG · VORLÄUFIG — —"
+        },
+        "p8_postes_lus": [
+          "Kfz 7211,34 € — —",
+          "Lohn · vorläufig 510,00 € — —"
+        ],
+        "p8_labels_uniques": [
+          "Kfz",
+          "Lohn"
+        ],
+        "p8_kraftstoff_isole_du_kfz": null,
+        "navi_wahl_unterkunft_fahrten_unterkunft": {
+          "wo": "gruppe",
+          "imGruppe": 2,
+          "imMenu": 61
+        },
+        "p9_unterkunft_corps": "Unterkunft 99+ 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 📊 Übersicht 🏠 Unterkünfte 🏗 Baustellen 📄 Verträge & Zahlungen KAPAZITÄT GESAMT 6/42 36 FREI 14,3 % genutzt · 85,7 % leer (heute) MIETE GESAMT / MONAT 7100,00 € 21,71 € pro Mitarbeiter und Nacht LEERSTAND (BEZAHLT, UNBEWOHNT) 5270,00 € VERTRÄGE: FRIST IM BLICK 0 💡 OPTIMIERUNG (11) BIS ZU 1200,00 €/MONAT Vorschläge, keine Entscheidungen: zusammenlegen, kündigen oder so lassen — die Verwaltung entscheidet. ZUSAMMENLEGEN? P-UK-HAUS-ROSEN-S55 1/6 · P-UK-HAUS-LINDEN-S55: 0/4 — 1 Mitarbeiter passen in P-UK-HAUS-LINDEN-S55 1200,00 €/Monat ZUSAMMENLEGEN? P-TEST51-TEILBELEGT 1/4 · P-TEST49-Unterkunft: 0/4 — 1 Mitarbeiter passen in P-TEST49-Unterkunft 1000,00 €/Monat ZUSAMMENLEGEN? P-TEST51-TEILBELEGT 1/4 · P-TEST51-LEER-OHNE-BAUSTELLE: 0/4 — 1 Mitarbeiter passen in P-TEST51-LEER-OHNE-BAUSTELLE 1000,00 €/Monat KRITISCH LEER P-TEST49-Unterkunft 4 Plätze, niemand untergebracht KRITISCH LEER P-TEST51-LEER-OHNE-BAUSTELLE 4 Plätze, niemand untergebracht UNTERBELEGT P-TEST51-TEILBELEGT 1/4 belegt (25 %) KRITISCH LEER P-UK-HAUS-LINDEN 8 Plätze, niemand untergebracht KRITISCH LEER P-UK-HAUS-ROSEN 6 Plätze, niemand untergebracht KRITISCH LEER P-KETTE-V3K2-HAUS 2 Plätze, niemand untergebracht UNTERBELEGT P-UK-HAUS-ROSEN-S55 1/6 belegt (17 %) KRITISCH LEER P-UK-HAUS-LINDEN-S55 4 Plätze, niemand untergebracht ⚠ KOSTET FÜR NICHTS · OFFENE MIETEN · FRISTEN (26) ÜBERFÄLLIG P-UK-HAUS-LINDEN 2026-07 1600,00 € offen ÜBERFÄLLIG P-UK-HAUS-LINDEN 2026-08 1600,00 € offen ÜBERFÄLLIG P-KETTE-V3K2-HAUS 2026-06 500,00 € offen ÜBERFÄLLIG",
+        "p9_unterkunft_boutons": [
+          "99+",
+          "🔎",
+          "🌙",
+          "🔑",
+          "📊 Übersicht",
+          "🏠 Unterkünfte",
+          "🏗 Baustellen",
+          "📄 Verträge & Zahlungen",
+          "⏰ Noch aktuell",
+          "⏰ Noch aktuell",
+          "⏰ Noch aktuell",
+          "⏰ Noch aktuell",
+          "⏰ Noch aktuell",
+          "⏰ Noch aktuell"
+        ],
+        "p9_lignes_nachfass": [
+          {
+            "classe": "drow nachfass",
+            "texte": "SCHARF P-UK-HAUS-ROSSDORF ohne Bett · P-KETTE-S98-CONFIRM-A · 2026-09-01 → 2026-09-10 in 2 Tagen ⏰ Noch aktuell"
+          },
+          {
+            "classe": "drow nachfass",
+            "texte": "SCHARF P-UK-HAUS-ROSSDORF B2 · P-KETTE-S98-CONFIRM-A · 2026-09-01 → 2026-09-10 in 2 Tagen ⏰ Noch aktuell"
+          },
+          {
+            "classe": "drow nachfass",
+            "texte": "SCHARF P-UK-HAUS-ROSSDORF B2 · P-KETTE-S98-CONFIRM-A · 2026-09-01 → 2026-09-10 in 2 Tagen ⏰ Noch aktuell"
+          },
+          {
+            "classe": "drow nachfass",
+            "texte": "SCHARF P-UK-HAUS-ROSSDORF B2 · P-KETTE-S98-CONFIRM-A · 2026-09-01 → 2026-09-10 in 2 Tagen ⏰ Noch aktuell"
+          },
+          {
+            "classe": "drow nachfass",
+            "texte": "STUMM P-UK-HAUS-ROSSDORF B1 · B3 · B4 — frei, keine Nachfrage 3"
+          },
+          {
+            "classe": "drow nachfass",
+            "texte": "STUMM P-TEST49-Unterkunft B1 · B2 · B3 · B4 — frei, keine Nachfrage 4"
+          },
+          {
+            "classe": "drow nachfass",
+            "texte": "STUMM P-TEST51-LEER-OHNE-BAUSTELLE B1 · B2 · B3 · B4 — frei, keine Nachfrage 4"
+          },
+          {
+            "classe": "drow nachfass",
+            "texte": "FÄLLIG P-TEST51-TEILBELEGT ohne Bett · T14-MA-B · 2026-08-01 → 2026-12-31 seit 2026-08-08 ⏰ Noch aktuell"
+          },
+          {
+            "classe": "drow nachfass",
+            "texte": "STUMM P-TEST51-TEILBELEGT B1 · B2 · B3 · B4 — frei, keine Nachfrage 4"
+          },
+          {
+            "classe": "drow nachfass",
+            "texte": "STUMM P-UK-HAUS-LINDEN B1 · B2 · B3 · B4 · B5 · B6 · B7 · B8 — frei, keine Nachfrage 8"
+          }
+        ],
+        "p9_nachfass_present": true,
+        "navi_wahl_verwaltung_speicher": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 61
+        },
+        "p10_avant_offline": "Speicher 99+ 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 💾 SPEICHER-ÜBERSICHT Größen messen Der Browser-Speicher ist begrenzt. „Freigeben“ löscht nur die Dateien — Status, Namen und Nachweise (wer/wann/geprüft) bleiben dauerhaft erhalten. Dieser Bereich gibt nur Dateien frei. Vollbackup, Wiederherstellungspunkte und Rückwege stehen unter System-Health · Datensicherung (Administrator). LEISTUNGSNACHWEISE JE WOCHE 17.08-23.08.26 1 Datei(en) Dateien freigeben 28.12-03.01.27 1 Datei(en) Dateien freigeben 31.08-06.09.26 2 Datei(en) Dateien freigeben WEITERE DATEIEN AU-Bescheinigungen 2 ",
+        "p10_apres_offline_reload": "Profil wird geladen …",
+        "p10_ecran_coherent_hors_ligne": true,
+        "p05_ma_langue_restauree": {
+          "ok": true,
+          "motif": "deja allemand au depart — rien a restaurer"
+        },
+        "k5_langue_restauree": {
+          "ok": true,
+          "motif": "langue d'origine deja allemand — rien a restaurer"
+        },
+        "bilan_general": {
+          "motif": "K001-K016 (territoire vert) : K001/K006/K007/K016 sont des lignes 'kein Bildschirm' (banc pur, import mort, fichiers de test retires, mock de test) — ANNULE attendu, jamais rejouees a l'ecran. K002/K003/K004/K005/K008/K015 partagent UN seul semis reel (Kasten P-KETTE-K5-NOTE, check-in tardif de P-R01-VOLLZEIT, decision + correction). K009 = Aufgabe P-KETTE-K5-FRIST (Frist demandeur future, Organisation acceptee passee). K010 = deux Urlaub P-R01-VOLLZEIT chevauchants (21-23.09 puis 22-24.09). K011 = matrice SCHREIBRECHTE + 2 ecrans Berichte. K012 = Struktur de la Defizit-Analyse d'une Baustelle existante (lecture seule). K013 = rechargement a froid hors ligne (lecture seule, restaure). K014 = lecture seule des lignes .drow.nachfass existantes."
+        }
+      },
+      "console_erreurs": [
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/profiles?select=role%2Cdrole%2Cmitarbeiter_id%2Cemail%2Caktiv&id=eq.31a7c115-5c98-4306-90f3-af3ca1e9ebfb",
+        "Failed to load resource: net::ERR_INTERNET_DISCONNECTED @ https://uvtruhrykxkvjutbzkup.supabase.co/rest/v1/profiles?select=role%2Cdrole%2Cmitarbeiter_id%2Cemail%2Caktiv&id=eq.31a7c115-5c98-4306-90f3-af3ca1e9ebfb"
+      ],
+      "ladungen": 3
+    }
+  ],
+  "verdict": "ROUGE",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie5",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 5.4,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-06T03:36:28.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_formular",
+    "grund": "l'ecran ne montre pas le formulaire de connexion (etat « angemeldet ») : il n'y a rien a connecter",
+    "karte": "carte de couloir « s100k2-voie5 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-06T02:18:00.174Z (session copiee : non)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 4,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 3,
+    "hochrechnung_je_tag": 32,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

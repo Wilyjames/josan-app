@@ -1,0 +1,240 @@
+{
+ "am": "2026-08-29T08:51:18.213Z",
+ "defekt": "n427",
+ "titre": "La sonde A10 designait sa victime par une date que l'ecran n'ecrit pas, et a detruit deux documents Pflicht du fixture en production.",
+ "famille": "instrument de campagne — le sol mesure faux et le prouve faux",
+ "le_fait": {
+  "filtre_fautif": "items.filter(t => t.includes(nom) && !t.includes(\"2031\"))",
+  "ce_que_lecran_ecrit": "la puce d'echeance rend tag(ablaufAm) en annee A DEUX CHIFFRES : \"⏳ 31.12.31\", jamais \"2031\"",
+  "consequence": "le filtre n'excluait rien (rapport : \"3 candidats\"), items[0] prenait le PREMIER document de la liste — un document REEL du fixture",
+  "pourquoi_invisible": "la contre-epreuve comparait des NOMBRES (medDocsAnzahl avant == apres) : un depot +1 et une suppression -1 se compensent toujours, quelle que soit l'identite du supprime"
+ },
+ "degats_mesures": [
+  {
+   "quand": "2026-08-28T10:20:06.817Z",
+   "par": "le passage qui a produit K-0090",
+   "document": "Bahnarzt-Untersuchung 2026-01-02 -> 2031-12-31, geprueft",
+   "statut": "deja restaure par une main anterieure le 29.08 a 07:30 (createdAt 2026-08-29T07:30:09, geprueft 07:30)"
+  },
+  {
+   "quand": "2026-08-29T08:38:26.610Z",
+   "par": "le rejeu de ce tick, avant correction",
+   "document": "Psychologische Untersuchung 2026-01-02 -> 2031-12-31, geprueft",
+   "statut": "RESTAURE PAR CE TICK a l'ecran (redepose 02.01.2026 -> 31.12.2031, remis geprueft)"
+  }
+ ],
+ "ce_que_k0090_affirmait_a_tort": "« le document Pflicht d'origine (2031-12-31, geprueft) restant intact » — le KV montre l'inverse : ce document precis porte deletedAt 2026-08-28T10:20:06.817Z, pose par ce passage meme.",
+ "inventaire_avant_restauration": [
+  {
+   "id": "21fb79ba-d22c-4e35-b38f-e7a9164ed9d3",
+   "typ": "Bahnarzt-Untersuchung",
+   "ablaufAm": "2031-12-31",
+   "ausgestelltAm": "2026-01-02",
+   "fname": null,
+   "pruefung": {
+    "status": "geprueft",
+    "wer": "wilfried_r@yahoo.fr",
+    "am": "2026-08-27T13:00:24.488Z",
+    "notiz": null
+   },
+   "deletedAt": "2026-08-28T10:20:06.817Z",
+   "createdAt": "2026-08-27T13:00:21"
+  },
+  {
+   "id": "277eb72f-c205-4428-89bc-77bd12fabc65",
+   "typ": "Ausbildungs- & FIT-Zertifikate",
+   "ablaufAm": "2031-12-31",
+   "ausgestelltAm": "2026-01-02",
+   "fname": null,
+   "pruefung": {
+    "status": "geprueft",
+    "wer": "wilfried_r@yahoo.fr",
+    "am": "2026-08-27T13:00:29.908Z",
+    "notiz": null
+   },
+   "deletedAt": null,
+   "createdAt": "2026-08-27T13:00:26"
+  },
+  {
+   "id": "19708e71-b2fd-47e0-8732-587dc90cea47",
+   "typ": "Aufenthaltstitel",
+   "ablaufAm": "2031-12-31",
+   "ausgestelltAm": "2026-01-02",
+   "fname": null,
+   "pruefung": {
+    "status": "geprueft",
+    "wer": "wilfried_r@yahoo.fr",
+    "am": "2026-08-27T13:00:35.172Z",
+    "notiz": null
+   },
+   "deletedAt": null,
+   "createdAt": "2026-08-27T13:00:32"
+  },
+  {
+   "id": "7fba5322-be35-4c20-ab68-559f8268f141",
+   "typ": "Arbeitserlaubnis",
+   "ablaufAm": "2031-12-31",
+   "ausgestelltAm": "2026-01-02",
+   "fname": null,
+   "pruefung": {
+    "status": "geprueft",
+    "wer": "wilfried_r@yahoo.fr",
+    "am": "2026-08-27T13:00:40.584Z",
+    "notiz": null
+   },
+   "deletedAt": null,
+   "createdAt": "2026-08-27T13:00:37"
+  },
+  {
+   "id": "1343d06a-fec8-46b2-af10-597801068a94",
+   "typ": "Psychologische Untersuchung",
+   "ablaufAm": "2031-12-31",
+   "ausgestelltAm": "2026-01-02",
+   "fname": null,
+   "pruefung": {
+    "status": "geprueft",
+    "wer": "wilfried_r@yahoo.fr",
+    "am": "2026-08-27T13:01:49.273Z",
+    "notiz": null
+   },
+   "deletedAt": "2026-08-29T08:38:26.610Z",
+   "createdAt": "2026-08-27T13:00:43"
+  },
+  {
+   "id": "cc080b00-c691-4980-8956-d468e704d563",
+   "typ": "Bahnarzt-Untersuchung",
+   "ablaufAm": "2099-01-01",
+   "ausgestelltAm": "2020-01-01",
+   "fname": null,
+   "pruefung": {
+    "status": "geprueft",
+    "wer": "wilfried_r@yahoo.fr",
+    "am": "2026-08-28T15:05:02.980Z",
+    "notiz": null
+   },
+   "deletedAt": "2026-08-29T00:07:47.122Z",
+   "createdAt": "2026-08-28T10:19:53"
+  },
+  {
+   "id": "d088833c-e748-443a-bcf5-143285c712fc",
+   "typ": "Bahnarzt-Untersuchung",
+   "ablaufAm": "2097-03-17",
+   "ausgestelltAm": "2020-06-01",
+   "fname": null,
+   "pruefung": null,
+   "deletedAt": "2026-08-29T00:07:41.745Z",
+   "createdAt": "2026-08-29T00:04:51"
+  },
+  {
+   "id": "a5fe7533-1a54-4604-a358-e3be4530e84c",
+   "typ": "Bahnarzt-Untersuchung",
+   "ablaufAm": "2096-11-05",
+   "ausgestelltAm": "2020-06-01",
+   "fname": null,
+   "pruefung": null,
+   "deletedAt": "2026-08-29T00:08:04.740Z",
+   "createdAt": "2026-08-29T00:07:54"
+  },
+  {
+   "id": "14573d4c-8262-4363-af3e-a80365354c4d",
+   "typ": "Bahnarzt-Untersuchung",
+   "ablaufAm": "2095-08-22",
+   "ausgestelltAm": "2020-06-01",
+   "fname": null,
+   "pruefung": null,
+   "deletedAt": "2026-08-29T00:09:41.526Z",
+   "createdAt": "2026-08-29T00:09:34"
+  },
+  {
+   "id": "2079111a-160a-435f-a985-568fa21a6807",
+   "ablaufAm": "2099-01-01",
+   "ausgestelltAm": "2020-01-01",
+   "fname": null,
+   "pruefung": null,
+   "deletedAt": "2026-08-29T04:46:57.698Z",
+   "createdAt": "2026-08-29T04:46:17"
+  },
+  {
+   "id": "6cd2fdde-90ca-4174-81a9-2391c987db6b",
+   "ablaufAm": "2099-01-01",
+   "ausgestelltAm": "2020-01-01",
+   "fname": null,
+   "pruefung": null,
+   "deletedAt": "2026-08-29T04:53:06.083Z",
+   "createdAt": "2026-08-29T04:52:39"
+  },
+  {
+   "id": "fb4e45d4-6000-4d31-85c4-3f7be3a14b1e",
+   "typ": "Bahnarzt-Untersuchung",
+   "ablaufAm": "2031-12-31",
+   "ausgestelltAm": "2026-01-02",
+   "fname": null,
+   "pruefung": {
+    "status": "geprueft",
+    "wer": "wilfried_r@yahoo.fr",
+    "am": "2026-08-29T07:30:10.720Z",
+    "notiz": null
+   },
+   "deletedAt": null,
+   "createdAt": "2026-08-29T07:30:09"
+  },
+  {
+   "id": "92929589-7baf-4f1d-ba17-2054d2386774",
+   "typ": "Bahnarzt-Untersuchung",
+   "ablaufAm": "2099-01-01",
+   "ausgestelltAm": "2020-01-01",
+   "fname": null,
+   "pruefung": null,
+   "deletedAt": null,
+   "createdAt": "2026-08-29T08:38:15"
+  }
+ ],
+ "correctif": [
+  "la cible se designe par ce que l'ecran ECRIT (meme format dd.mm.yy que l'app) ET par le type reellement depose, lu au KV",
+  "l'ambiguite ARRETE la sonde : anzahl !== 1 leve une erreur, plus jamais items[0]",
+  "la contre-epreuve compare la LISTE des identifiants survivants, avant et apres",
+  "deux fausses alarmes du meme rapport corrigees : la fenetre vive de 500 (EVENTLOG_MAX) se lit avec son archive, et le toast se GUETTE (warteAufText) au lieu de s'attendre",
+  "le pilote fahrer.mjs recharge quand le premier chargement reste mort sur WIRD GELADEN"
+ ],
+ "banc_vert": {
+  "verdict": "VERT",
+  "cible": {
+   "anzahl": 1,
+   "text": "🔒 Bahnarzt-Untersuchung\n👤 P-R01-WERKSTUDENT\n⏳ 01.01.99\n🔓 Öffnen (protokolliert)\n🗑"
+  },
+  "boite": {
+   "titre": "Medizinisches Dokument löschen?",
+   "texte": "Bahnarzt-Untersuchung · P-R01-WERKSTUDENT",
+   "exige_un_mot": true,
+   "bouton_ok_desactive_avant_saisie": true
+  },
+  "contre_epreuve": {
+   "sol_rendu_a_lidentique": true,
+   "survivants_avant": [
+    "197c7827-a300-4e55-8093-bd43f7591c25",
+    "fb4e45d4-6000-4d31-85c4-3f7be3a14b1e"
+   ],
+   "survivants_apres": [
+    "197c7827-a300-4e55-8093-bd43f7591c25",
+    "fb4e45d4-6000-4d31-85c4-3f7be3a14b1e"
+   ],
+   "medDocsAnzahl_identique": true,
+   "zugriffe_a_augmente_de_1": true,
+   "depot_au_journal": true,
+   "suppression_au_journal": true,
+   "lignes_neuves_fenetre_plus_archive": 2,
+   "rien_jete_en_douce": true
+  },
+  "erreurs_console": []
+ },
+ "sol_rendu_a_lecran": {
+  "compteur": "WER IST NICHT PLANBAR (70)",
+  "p_r01_werkstudent": "absent de la liste des bloques",
+  "cinq_pflicht": "Arbeitserlaubnis, Aufenthaltstitel, Ausbildungs- & FIT-Zertifikate, Bahnarzt-Untersuchung, Psychologische Untersuchung — tous GUELTIG et GEPRUEFT",
+  "captures": [
+   "v10-r07-sol-rendu-01-medizinisch.jpeg",
+   "v10-r07-sol-rendu-02-geprueft.jpeg",
+   "v10-r07-sol-rendu-03-dossier.jpeg"
+  ]
+ }
+}

@@ -1,0 +1,182 @@
+{
+ "tor": "kanalRepository.alsGelesen",
+ "herkunft": "src/diagnose/gate-sweep.json#kanalRepository.alsGelesen (src/modules/ln/kanalRepository.js:92)",
+ "gestenSansRecette": 12,
+ "eingabeKeysFrequence": {
+  "basis": 11,
+  "michId": 5,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "qm: lage",
+  "teamleiter: ln",
+  "teamleiter: verlauf",
+  "teamleiter: glocke",
+  "qm: ln",
+  "gf: ln",
+  "einsatzleiter: ln",
+  "statistiker: lage",
+  "fahrgemeinschaft: lage",
+  "projektmanager: lage",
+  "unterkunft: lage",
+  "lnb: lage"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|teamleiter|passage|kanalRepository.alsGelesen#kontrolle",
+  "akteur": {
+   "profil": "teamleiter",
+   "konto": "p-rolle-teamleiter"
+  },
+  "eingabe": {
+   "michId": "drole:teamleiter",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:sakrakanal"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marco Lenz : la marque de lecture gelesenVon de chaque message du fil Sakra-Kanal pour un lecteur (michId) (kanalRepository.alsGelesen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|k10-qm-refus-sakra#deckung",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lage"
+   ]
+  },
+  {
+   "id": "2026-11-26|teamleiter|passage|kanalRepository.alsGelesen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "michId",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|qm|falscher-akteur|kanalRepository.alsGelesen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "michId",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|gf|veraltet|kanalRepository.alsGelesen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "michId",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-26|einsatzleiter|recht-entzogen|kanalRepository.alsGelesen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "michId",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-27|k10-statistiker-refus-sakra#deckung",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lage"
+   ]
+  },
+  {
+   "id": "2026-12-01|k10-fahrgemeinschaft-refus-sakra#deckung",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lage"
+   ]
+  },
+  {
+   "id": "2026-12-03|k10-projektmanager-refus-sakra#deckung",
+   "profil": "projektmanager",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lage"
+   ]
+  },
+  {
+   "id": "2026-12-04|teamleiter|ohne-m2|kanalRepository.alsGelesen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "michId",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-07|k10-unterkunft-refus-sakra#deckung",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lage"
+   ]
+  },
+  {
+   "id": "2026-12-11|k10-lnb-refus-sakra#deckung",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lage"
+   ]
+  },
+  {
+   "id": "2026-12-14|k10-verwaltung-refus-sakra#deckung",
+   "profil": "verwaltung",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lage"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

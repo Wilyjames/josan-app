@@ -1,0 +1,24 @@
+{
+  "base": "https://josan-cockpit.de",
+  "preuve": {
+    "A": {
+      "chemin": "/",
+      "pws": 1,
+      "mails": 1,
+      "montants": 0,
+      "motDeLaPaie": null,
+      "bundle": "https://josan-cockpit.de/assets/index-3zs23bUO.js",
+      "texte": "Deutsch Français English Türkçe Polski Română Josan Cockpit Willkommen zurück. Planung · Sicherheit · Team — alles im Blick. Mitarbeiter Disposition 👁 Anmelden Passwort vergessen? Anmeldung mit E-Mai"
+    },
+    "B": {
+      "chemin": "/",
+      "pws": 0,
+      "mails": 0,
+      "montants": 0,
+      "motDeLaPaie": null,
+      "bundle": "https://josan-cockpit.de/assets/index-3zs23bUO.js",
+      "texte": "JOSAN COCKPIT WIRD GELADEN",
+      "ms": 30388
+    }
+  }
+}

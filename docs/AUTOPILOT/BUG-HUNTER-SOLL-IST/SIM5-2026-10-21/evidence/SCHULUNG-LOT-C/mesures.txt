@@ -1,0 +1,46 @@
+==============================================================
+ SIM5 lot A — Schulung ①②④⑤ (suites du lot C) — mesures
+ 23.10.2026 · base = 90292ae48
+==============================================================
+
+--- LE 1:1, CONTRE LA BASE ---
+  repository.js                                             3900 ->  3900
+  logic.js                                                  1472 ->  1472
+  VerwaltungBereich.jsx                                     3113 ->  3113
+  RueckwegKnopf.jsx                                           76 ->    76
+  ereignisse.js                                             2081 ->  2081
+  schulungAvis.js                                            119 ->   136
+
+--- numstat (autant d'ajoutees que de retirees = remplacement) ---
+  13	2	src/modules/verwaltung/__tests__/sim5-schulung-avis-ort-und-datum.test.js
+  177	0	src/modules/verwaltung/__tests__/sim5-schulung-trois-portes-lieu-et-date.test.js
+  7	7	src/modules/verwaltung/components/VerwaltungBereich.jsx
+  2	2	src/modules/verwaltung/logic.js
+  1	1	src/modules/verwaltung/repository.js
+  18	1	src/modules/verwaltung/schulungAvis.js
+
+--- i18n : AUCUN libelle neuf ---
+  AVIS_WEG_TEXT (pose au 1er tour) : 5/5
+
+--- RueckwegKnopf.jsx : PAS TOUCHE, et pourquoi c'est un choix ---
+  citations par numero de ligne dans docs : 19
+  utilise par : src/modules/verwaltung/components/RueckwegKnopf.jsx src/modules/verwaltung/components/VerwaltungBereich.jsx 
+  les toasts s empilent : 1 occurrence(s) de setToasts(t=>[...t, …]) dans App.jsx
+
+--- ② le plat, sur les trois formes (essai de fumee) ---
+  avec lieu         : "Muster · 03.11.2026 · Mainz — Raum weg"
+  sans lieu         : "Muster · 03.11.2026 — x"
+  sans lieu ni motif: "Muster · 03.11.2026"
+  avisWeg null/ok/ko: false false true
+
+--- ROUGE D'ABORD, puis vert ---
+  banc neuf seul      : 6 echecs / 5 reussites  (11 cas)
+  les 5 verts etaient : ① l'annonce portait DEJA le lieu (acquis)
+                        ④ et ⑦ VERTS A VIDE — dits comme tels dans le banc
+                        ⑤ le refus du neuf sans date (acquis du 1er tour)
+                        ⑪ le 1:1
+  apres le batiment   : 11/11, et 25/25 avec le banc du 1er tour
+
+--- LES VOISINS ---
+  src/modules/verwaltung                      : 81 fichiers, 1029 tests, VERT
+  src/modules/notifications + lohn + ln       : 272 fichiers, 3331 tests, VERT

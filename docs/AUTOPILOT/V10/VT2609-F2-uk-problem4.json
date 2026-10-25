@@ -1,0 +1,76 @@
+{
+  "joue_le": "2026-09-11T17:00:35.960Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-unterkunft",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-unterkunft",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-30T09:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-unterkunft",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Unterkunft atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-30|unterkunft|0#problem-gelesen · Problem Mitarbeiter (lecture chez le gestionnaire) : PASS"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_unterkunft_fahrten_unterkunft": {
+          "wo": "gruppe",
+          "imGruppe": 2,
+          "imMenu": 14
+        },
+        "geste:2026-09-30|unterkunft|0#problem-gelesen": {
+          "statut": "PASS",
+          "lu": {
+            "cloche": {
+              "presente": true,
+              "badge": "28",
+              "entete": "Unterkunft 28 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑"
+            },
+            "panneau": true,
+            "lignes_du_panneau": [
+              "Belegung ohne Mitarbeiter-Konto VT2609-TEST Auszug Heute 1789124050044: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → offen. Diese Person wurde NICHT benachrichtigt. 2 Std. Öffnen ⏰ Erinnerung ",
+              "Belegung ohne Mitarbeiter-Konto VT2609-TEST Auszug Heute 1789124352350: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → offen. Diese Person wurde NICHT benachrichtigt. 2 Std. Öffnen ⏰ Erinnerung ",
+              "Belegung ohne Mitarbeiter-Konto VT2609-TEST Auszug Ruecknahme 1789124091700: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → offen. Diese Person wurde NICHT benachrichtigt. 2 Std. Öffnen ⏰ Erinne",
+              "Belegung ohne Mitarbeiter-Konto VT2609-TEST Konflikt A: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → 2026-09-30. Diese Person wurde NICHT benachrichtigt. 2 Std. Öffnen ⏰ Erinnerung ⏰ 24 h",
+              "Belegung ohne Mitarbeiter-Konto VT2609-TEST Auszug Ruecknahme: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → offen. Diese Person wurde NICHT benachrichtigt. 2 Std. Öffnen ⏰ Erinnerung ⏰ 24 h",
+              "Belegung ohne Mitarbeiter-Konto VT2609-TEST Auszug Ruecknahme 1789119751139: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → offen. Diese Person wurde NICHT benachrichtigt. 2 Std. Öffnen ⏰ Erinne",
+              "Belegung ohne Mitarbeiter-Konto VT2609-TEST Konflikt A: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → 2026-09-30. Diese Person wurde NICHT benachrichtigt. 2 Std. Öffnen ⏰ Erinnerung ⏰ 24 h",
+              "Belegung ohne Mitarbeiter-Konto VT2609-TEST Konflikt A: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → 2026-09-30. Diese Person wurde NICHT benachrichtigt. 2 Std. Öffnen ⏰ Erinnerung ⏰ 24 h",
+              "Belegung ohne Mitarbeiter-Konto VT2609-TEST Konflikt A: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → 2026-09-30. Diese Person wurde NICHT benachrichtigt. 2 Std. Öffnen ⏰ Erinnerung ⏰ 24 h",
+              "Belegung ohne Mitarbeiter-Konto VT2609-TEST Auszug Ruecknahme: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → offen. Diese Person wurde NICHT benachrichtigt. 2 Std. Öffnen ⏰ Erinnerung ⏰ 24 h",
+              "Belegung ohne Mitarbeiter-Konto VT2609-TEST Konflikt A: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → 2026-09-30. Diese Person wurde NICHT benachrichtigt. 2 Std. Öffnen ⏰ Erinnerung ⏰ 24 h",
+              "Belegung ohne Mitarbeiter-Konto VT2609-TEST Auszug Heute: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → offen. Diese Person wurde NICHT benachrichtigt. 2 Std. Öffnen ⏰ Erinnerung ⏰ 24 h",
+              "Belegung ohne Mitarbeiter-Konto VT2609-TEST Konflikt A: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → 2026-09-30. Diese Person wurde NICHT benachrichtigt. 2 Std. Öffnen ⏰ Erinnerung ⏰ 24 h",
+              "Belegung ohne Mitarbeiter-Konto VT2609-TEST Konflikt A: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → 2026-09-30. Diese Person wurde NICHT benachrichtigt. 2 Std. Öffnen ⏰ Erinnerung ⏰ 24 h",
+              "Belegung ohne Mitarbeiter-Konto VT2609-TEST Auszug Heute: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → offen. Diese Person wurde NICHT benachrichtigt. 2 Std. Öffnen ⏰ Erinnerung ⏰ 24 h",
+              "Belegung ohne Mitarbeiter-Konto VT2609-TEST Auszug Heute 1789119704803: VT2609-U01 Mannheim · Käfertaler Str. 190, 68167 Mannheim — 2026-09-30 → offen. Diese Person wurde NICHT benachrichtigt. 2 Std. Öffnen ⏰ Erinnerung ",
+              "Unterkunft-Problem: VT2609-U04 Nürnberg M07 Kamil Nowak: Heizung fällt seit heute Nacht aus, bitte prüfen. (VT2609-UK-PROBLEM-TEST) 14 Std. Öffnen ⏰ Erinnerung ⏰ 24 h",
+              "Unterkunft-Problem: VT2609-U03 Saarbrücken M13 Piotr Zieliński: Heizung in der Unterkunft seit gestern kalt (VT2609) 23 Std. Öffnen ⏰ Erinnerung ⏰ 24 h",
+              "Unterkunft-Problem: VT2609-U03 Saarbrücken M13 Piotr Zieliński: Heizung in der Unterkunft seit gestern kalt (VT2609) 23 Std. Öffnen ⏰ Erinnerung ⏰ 24 h",
+              "Unterkunft-Problem: VT2609-U03 Saarbrücken M13 Piotr Zieliński: Heizung in der Unterkunft seit gestern kalt (VT2609) 23 Std. Öffnen ⏰ Erinnerung ⏰ 24 h",
+              "[recherche] M13 présent=true texte du 29.09 présent=true"
+            ],
+            "ligne_trouvee": "Unterkunft-Problem: VT2609-U04 Nürnberg M07 Kamil Nowak: Heizung fällt seit heute Nacht aus, bitte prüfen. (VT2609-UK-PROBLEM-TEST) 14 Std. Öffnen ⏰ Erinnerung ⏰ 24 h"
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

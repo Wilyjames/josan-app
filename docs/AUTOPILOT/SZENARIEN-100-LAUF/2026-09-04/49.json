@@ -1,0 +1,22 @@
+{
+  "nr": "S49",
+  "titre": "Ausfall bezahlt: die Fahrt fällt, das Bett bleibt",
+  "verdikt": "SANS_MESURE",
+  "motif": "Les sept ecrans du tableau d'impact existent et repondent (verifie a l'ecran, roles Einsatzleitung, Geschäftsführung/chefin, Fahrgemeinschaft, Unterkunft, Administrator, Materialwirtschaft, Lohnbuchhaltung) : PLANUNG > Wochenplan, GESCHÄFTSFÜHRUNG > Zahlen-Cockpit, UNTERKUNFT & FAHRTEN > Fahrgemeinschaft, UNTERKUNFT & FAHRTEN > Unterkunft, KOMMUNIKATION > Durchführung, PLANUNG > Material-QR, VERWALTUNG > Lohn-Monat. Aucun ecran/bouton manquant. Aucun Kasten P-* n'a ete seme a ce passage : la pose reelle du statut « Ausfall bezahlt » sur les quatre Schichten (texte non trouve sur le Wochenplan vide, coherent avec l'absence de sol), la validation de la Chefin, la cascade stornoKaskade cote covoiturage (trajet annule, AUCUN nouveau Vorschlag pour ce jour, partage des couts 4→3 trajets), la preuve d'immobilite de l'occupation (le lit reste) et des quatre unites de materiel (le radar ne tire pas), et la ligne de paie du jour paye sans travail n'ont pas ete rejoues au geste. Verdict rendu SANS_MESURE plutot que fabrique.",
+  "akte": [
+    { "akt": "Einsatzleitung navigue PLANUNG > Wochenplan", "bildschirm": "Wochenplan KW38", "knopf": "n/a (lecture)", "gelesen": "navigation reussie ; texte « Ausfall bezahlt » absent (aucune Schicht semee)", "verdikt": "ecran atteint ; pose du statut non rejouee" },
+    { "akt": "Geschäftsführung (chefin) navigue GESCHÄFTSFÜHRUNG > Zahlen-Cockpit", "bildschirm": "Zahlen-Cockpit (gfcockpit)", "knopf": "n/a (lecture)", "gelesen": "navigation reussie", "verdikt": "ecran atteint ; validation de la Chefin non rejouee" },
+    { "akt": "Fahrgemeinschaft navigue UNTERKUNFT & FAHRTEN > Fahrgemeinschaft", "bildschirm": "Fahrgemeinschaft", "knopf": "n/a (lecture)", "gelesen": "navigation reussie", "verdikt": "ecran atteint ; cascade stornoKaskade non rejouee" },
+    { "akt": "Unterkunft navigue UNTERKUNFT & FAHRTEN > Unterkunft", "bildschirm": "Unterkunft", "knopf": "n/a (lecture)", "gelesen": "navigation reussie", "verdikt": "ecran atteint ; preuve d'immobilite du lit non mesuree" },
+    { "akt": "Administrator navigue KOMMUNIKATION > Durchführung", "bildschirm": "Durchführung", "knopf": "n/a (lecture)", "gelesen": "navigation reussie", "verdikt": "ecran atteint ; constat « nicht durchgeführt · Ausfall bezahlt » non rejoue" },
+    { "akt": "Materialwirtschaft navigue PLANUNG > Material-QR", "bildschirm": "Material-QR (matverfolgung)", "knopf": "n/a (lecture)", "gelesen": "navigation reussie", "verdikt": "ecran atteint ; inchangement des 4 unites non demontre" },
+    { "akt": "Lohnbuchhaltung navigue VERWALTUNG > Lohn-Monat", "bildschirm": "Lohn-Monat 09/2026", "knopf": "n/a (lecture)", "gelesen": "navigation reussie", "verdikt": "ecran atteint ; ligne de paie du jour non mesuree" }
+  ],
+  "rot": [
+    { "was": "4 Schichten portent le statut « Ausfall bezahlt », le trajet du jour storniert, 0 Vorschlag reproposé", "wo": "PLANUNG > Wochenplan, colonne Status ; Fahrgemeinschaft > Vorschläge", "erwartet": "4× Ausfall bezahlt ; 0 Vorschlag pour le jour", "gelesen": "non mesure (aucune Schicht semee)", "ecran_manquant": false },
+    { "was": "L'occupation du logement ne bouge pas pendant que le trajet du meme jour est annule (deux regles opposees, meme evenement)", "wo": "UNTERKUNFT & FAHRTEN > Unterkunft, Belegungen", "erwartet": "3 occupations, avant = apres, sans trou le jour de l'Ausfall", "gelesen": "non rejoue", "ecran_manquant": false }
+  ],
+  "sol": "Aucune ecriture serveur effectuee (reconnaissance d'ecran seule, aucun objet P-KETTE-S49 seme). Rien a rendre.",
+  "sonde": "scripts/v10/schirm/proben/s49-ausfall-bezahlt-voie5.schirm.mjs (+ _s46-50-logistik-gemeinsam.mjs)",
+  "joue_par": "voie5 (Sonnet, mesureur), 2026-09-04/05 nuit"
+}

@@ -1,0 +1,298 @@
+{
+  "was": "K-1948 — EXTRAIT FIGE des neuf blocs L2 du poste de travail qui ont bascule le couloir A de la ronde 9.",
+  "warum": "les rapports vivants (SCHIRM-COULOIR-A-RONDE9-*.json, SCHIRM-LETZTER-LAUF.json) sont REECRITS par le lauf suivant : une preuve posee dessus se perime en silence. C'est exactement ce qui a mis en defaut le §③ du banc de K-1928. L'extrait ci-dessous est fige le 04.09.2026 et ne bouge plus.",
+  "gemessen_am": "2026-09-04 (build local port 4194, couloir profil-SCHIRMA9 --ohne-sitzung, build MESS 07:14)",
+  "quellen": [
+    "SCHIRM-COULOIR-A-RONDE9-A9R1.json",
+    "SCHIRM-COULOIR-A-RONDE9-R07.json"
+  ],
+  "bloecke": [
+    {
+      "rapport": "SCHIRM-COULOIR-A-RONDE9-A9R1.json",
+      "sonde": "a9-r10-durchfuehrung-oeil",
+      "sonde_verdict": "OHNE MESSUNG",
+      "mesure": "r10-durchfuehrung_arbeitsplatz1280",
+      "L2": {
+        "verdict": true,
+        "fautifs": [],
+        "hors_cible": [],
+        "fautifs_roh_nb": 0,
+        "ziele_nb": 0,
+        "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+      },
+      "L2_urteil_im_block": null,
+      "L2_urteil_daneben": null,
+      "L1": true,
+      "L3_verdict": true,
+      "tables": 0,
+      "dieselbe_sonde_am_telefon": [
+        {
+          "mesure": "r10-durchfuehrung_handy390",
+          "ziele_nb": 175
+        }
+      ],
+      "ohne_messung_saetze": [
+        "a9-r10-durchfuehrung-oeil @ r10-durchfuehrung_arbeitsplatz1280 — L2 : SANS MESURE — L2 (loi du pouce) sur a9-r10-durchfuehrung-oeil @ r10-durchfuehrung_arbeitsplatz1280 — cibles interactives visibles : 0 objet(s) lu(s) a l'ecran, il en faut au moins 1 pour conclure ; l'instrument n'a pas dit combien cet ecran en attendait — c'est le premier defaut a reparer (K-1928 : un verdict rendu sur zero objet n'est pas une preuve, c'est une absence de mesure deguisee en preuve). [0 fautif(s) juge(s) sur 0 cible(s) lue(s), dont 0 sous 44 px a la boite brute, 0 hors cible (doigt traversant)]"
+      ],
+      "fehlgeschlagene_assertionen": 0
+    },
+    {
+      "rapport": "SCHIRM-COULOIR-A-RONDE9-A9R1.json",
+      "sonde": "a9-r11-material-radar-oeil",
+      "sonde_verdict": "OHNE MESSUNG",
+      "mesure": "r11-material-qr_arbeitsplatz1280",
+      "L2": {
+        "verdict": true,
+        "fautifs": [],
+        "hors_cible": [],
+        "fautifs_roh_nb": 0,
+        "ziele_nb": 0,
+        "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+      },
+      "L2_urteil_im_block": null,
+      "L2_urteil_daneben": null,
+      "L1": true,
+      "L3_verdict": true,
+      "tables": 1,
+      "dieselbe_sonde_am_telefon": [
+        {
+          "mesure": "r11-material-qr_handy390",
+          "ziele_nb": 175
+        },
+        {
+          "mesure": "r11-material-qr_handy360",
+          "ziele_nb": 175
+        }
+      ],
+      "ohne_messung_saetze": [
+        "a9-r11-material-radar-oeil @ r11-material-qr_arbeitsplatz1280 — L2 : SANS MESURE — L2 (loi du pouce) sur a9-r11-material-radar-oeil @ r11-material-qr_arbeitsplatz1280 — cibles interactives visibles : 0 objet(s) lu(s) a l'ecran, il en faut au moins 1 pour conclure ; l'instrument n'a pas dit combien cet ecran en attendait — c'est le premier defaut a reparer (K-1928 : un verdict rendu sur zero objet n'est pas une preuve, c'est une absence de mesure deguisee en preuve). [0 fautif(s) juge(s) sur 0 cible(s) lue(s), dont 0 sous 44 px a la boite brute, 0 hors cible (doigt traversant)]"
+      ],
+      "fehlgeschlagene_assertionen": 0
+    },
+    {
+      "rapport": "SCHIRM-COULOIR-A-RONDE9-A9R1.json",
+      "sonde": "a9-r12-fuhrpark-oeil",
+      "sonde_verdict": "OHNE MESSUNG",
+      "mesure": "r12-fzzuord_arbeitsplatz1280",
+      "L2": {
+        "verdict": true,
+        "fautifs": [],
+        "hors_cible": [],
+        "fautifs_roh_nb": 0,
+        "ziele_nb": 0,
+        "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+      },
+      "L2_urteil_im_block": null,
+      "L2_urteil_daneben": null,
+      "L1": true,
+      "L3_verdict": true,
+      "tables": 2,
+      "dieselbe_sonde_am_telefon": [
+        {
+          "mesure": "r12-fzzuord_handy390",
+          "ziele_nb": 548
+        },
+        {
+          "mesure": "r12-fzzuord_handy360",
+          "ziele_nb": 548
+        }
+      ],
+      "ohne_messung_saetze": [
+        "a9-r12-fuhrpark-oeil @ r12-fzzuord_arbeitsplatz1280 — L2 : SANS MESURE — L2 (loi du pouce) sur a9-r12-fuhrpark-oeil @ r12-fzzuord_arbeitsplatz1280 — cibles interactives visibles : 0 objet(s) lu(s) a l'ecran, il en faut au moins 1 pour conclure ; l'instrument n'a pas dit combien cet ecran en attendait — c'est le premier defaut a reparer (K-1928 : un verdict rendu sur zero objet n'est pas une preuve, c'est une absence de mesure deguisee en preuve). [0 fautif(s) juge(s) sur 0 cible(s) lue(s), dont 0 sous 44 px a la boite brute, 0 hors cible (doigt traversant)]"
+      ],
+      "fehlgeschlagene_assertionen": 0
+    },
+    {
+      "rapport": "SCHIRM-COULOIR-A-RONDE9-A9R1.json",
+      "sonde": "a9-r13-unterkunft-oeil",
+      "sonde_verdict": "OHNE MESSUNG",
+      "mesure": "r13-unterkunft_arbeitsplatz1280",
+      "L2": {
+        "verdict": true,
+        "fautifs": [],
+        "hors_cible": [],
+        "fautifs_roh_nb": 0,
+        "ziele_nb": 0,
+        "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+      },
+      "L2_urteil_im_block": null,
+      "L2_urteil_daneben": null,
+      "L1": true,
+      "L3_verdict": true,
+      "tables": 0,
+      "dieselbe_sonde_am_telefon": [
+        {
+          "mesure": "r13-unterkunft_handy390",
+          "ziele_nb": 168
+        },
+        {
+          "mesure": "r13-unterkunft_handy360",
+          "ziele_nb": 168
+        }
+      ],
+      "ohne_messung_saetze": [
+        "a9-r13-unterkunft-oeil @ r13-unterkunft_arbeitsplatz1280 — L2 : SANS MESURE — L2 (loi du pouce) sur a9-r13-unterkunft-oeil @ r13-unterkunft_arbeitsplatz1280 — cibles interactives visibles : 0 objet(s) lu(s) a l'ecran, il en faut au moins 1 pour conclure ; l'instrument n'a pas dit combien cet ecran en attendait — c'est le premier defaut a reparer (K-1928 : un verdict rendu sur zero objet n'est pas une preuve, c'est une absence de mesure deguisee en preuve). [0 fautif(s) juge(s) sur 0 cible(s) lue(s), dont 0 sous 44 px a la boite brute, 0 hors cible (doigt traversant)]"
+      ],
+      "fehlgeschlagene_assertionen": 0
+    },
+    {
+      "rapport": "SCHIRM-COULOIR-A-RONDE9-A9R1.json",
+      "sonde": "a9-r15-kraftstoff-leitstand-oeil",
+      "sonde_verdict": "OHNE MESSUNG",
+      "mesure": "r15-kraftstoff_arbeitsplatz1280",
+      "L2": {
+        "verdict": true,
+        "fautifs": [],
+        "hors_cible": [],
+        "fautifs_roh_nb": 0,
+        "ziele_nb": 0,
+        "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+      },
+      "L2_urteil_im_block": null,
+      "L2_urteil_daneben": null,
+      "L1": true,
+      "L3_verdict": true,
+      "tables": 0,
+      "dieselbe_sonde_am_telefon": [
+        {
+          "mesure": "r15-kraftstoff_handy390",
+          "ziele_nb": 180
+        },
+        {
+          "mesure": "r15-kraftstoff_handy360",
+          "ziele_nb": 180
+        }
+      ],
+      "ohne_messung_saetze": [
+        "a9-r15-kraftstoff-leitstand-oeil @ r15-kraftstoff_arbeitsplatz1280 — L2 : SANS MESURE — L2 (loi du pouce) sur a9-r15-kraftstoff-leitstand-oeil @ r15-kraftstoff_arbeitsplatz1280 — cibles interactives visibles : 0 objet(s) lu(s) a l'ecran, il en faut au moins 1 pour conclure ; l'instrument n'a pas dit combien cet ecran en attendait — c'est le premier defaut a reparer (K-1928 : un verdict rendu sur zero objet n'est pas une preuve, c'est une absence de mesure deguisee en preuve). [0 fautif(s) juge(s) sur 0 cible(s) lue(s), dont 0 sous 44 px a la boite brute, 0 hors cible (doigt traversant)]"
+      ],
+      "fehlgeschlagene_assertionen": 0
+    },
+    {
+      "rapport": "SCHIRM-COULOIR-A-RONDE9-A9R1.json",
+      "sonde": "a9-r16-mitteilungen-oeil",
+      "sonde_verdict": "ROUGE",
+      "mesure": "r16-mitteilungen_arbeitsplatz1280",
+      "L2": {
+        "verdict": true,
+        "fautifs": [],
+        "hors_cible": [],
+        "fautifs_roh_nb": 0,
+        "ziele_nb": 0,
+        "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+      },
+      "L2_urteil_im_block": null,
+      "L2_urteil_daneben": null,
+      "L1": true,
+      "L3_verdict": true,
+      "tables": 0,
+      "dieselbe_sonde_am_telefon": [
+        {
+          "mesure": "r16-mitteilungen_handy390",
+          "ziele_nb": 258
+        },
+        {
+          "mesure": "r16-mitteilungen_handy360",
+          "ziele_nb": 258
+        }
+      ],
+      "ohne_messung_saetze": [
+        "a9-r16-mitteilungen-oeil @ r16-mitteilungen_arbeitsplatz1280 — L2 : SANS MESURE — L2 (loi du pouce) sur a9-r16-mitteilungen-oeil @ r16-mitteilungen_arbeitsplatz1280 — cibles interactives visibles : 0 objet(s) lu(s) a l'ecran, il en faut au moins 1 pour conclure ; l'instrument n'a pas dit combien cet ecran en attendait — c'est le premier defaut a reparer (K-1928 : un verdict rendu sur zero objet n'est pas une preuve, c'est une absence de mesure deguisee en preuve). [0 fautif(s) juge(s) sur 0 cible(s) lue(s), dont 0 sous 44 px a la boite brute, 0 hors cible (doigt traversant)]"
+      ],
+      "fehlgeschlagene_assertionen": 2
+    },
+    {
+      "rapport": "SCHIRM-COULOIR-A-RONDE9-A9R1.json",
+      "sonde": "a9-r18-antraege-oeil",
+      "sonde_verdict": "OHNE MESSUNG",
+      "mesure": "r18-antraege_arbeitsplatz1280",
+      "L2": {
+        "verdict": true,
+        "fautifs": [],
+        "hors_cible": [],
+        "fautifs_roh_nb": 0,
+        "ziele_nb": 0,
+        "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+      },
+      "L2_urteil_im_block": null,
+      "L2_urteil_daneben": null,
+      "L1": true,
+      "L3_verdict": true,
+      "tables": 0,
+      "dieselbe_sonde_am_telefon": [
+        {
+          "mesure": "r18-antraege_handy390",
+          "ziele_nb": 207
+        },
+        {
+          "mesure": "r18-antraege_handy360",
+          "ziele_nb": 207
+        }
+      ],
+      "ohne_messung_saetze": [
+        "a9-r18-antraege-oeil @ r18-antraege_arbeitsplatz1280 — L2 : SANS MESURE — L2 (loi du pouce) sur a9-r18-antraege-oeil @ r18-antraege_arbeitsplatz1280 — cibles interactives visibles : 0 objet(s) lu(s) a l'ecran, il en faut au moins 1 pour conclure ; l'instrument n'a pas dit combien cet ecran en attendait — c'est le premier defaut a reparer (K-1928 : un verdict rendu sur zero objet n'est pas une preuve, c'est une absence de mesure deguisee en preuve). [0 fautif(s) juge(s) sur 0 cible(s) lue(s), dont 0 sous 44 px a la boite brute, 0 hors cible (doigt traversant)]"
+      ],
+      "fehlgeschlagene_assertionen": 0
+    },
+    {
+      "rapport": "SCHIRM-COULOIR-A-RONDE9-A9R1.json",
+      "sonde": "a9-r19-rentabilitaet-oeil",
+      "sonde_verdict": "OHNE MESSUNG",
+      "mesure": "r19-rentabilitaet_arbeitsplatz1280",
+      "L2": {
+        "verdict": true,
+        "fautifs": [],
+        "hors_cible": [],
+        "fautifs_roh_nb": 0,
+        "ziele_nb": 0,
+        "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+      },
+      "L2_urteil_im_block": null,
+      "L2_urteil_daneben": null,
+      "L1": true,
+      "L3_verdict": true,
+      "tables": 2,
+      "dieselbe_sonde_am_telefon": [
+        {
+          "mesure": "r19-rentabilitaet_handy390",
+          "ziele_nb": 200
+        }
+      ],
+      "ohne_messung_saetze": [
+        "a9-r19-rentabilitaet-oeil @ r19-rentabilitaet_arbeitsplatz1280 — L2 : SANS MESURE — L2 (loi du pouce) sur a9-r19-rentabilitaet-oeil @ r19-rentabilitaet_arbeitsplatz1280 — cibles interactives visibles : 0 objet(s) lu(s) a l'ecran, il en faut au moins 1 pour conclure ; l'instrument n'a pas dit combien cet ecran en attendait — c'est le premier defaut a reparer (K-1928 : un verdict rendu sur zero objet n'est pas une preuve, c'est une absence de mesure deguisee en preuve). [0 fautif(s) juge(s) sur 0 cible(s) lue(s), dont 0 sous 44 px a la boite brute, 0 hors cible (doigt traversant)]"
+      ],
+      "fehlgeschlagene_assertionen": 0
+    },
+    {
+      "rapport": "SCHIRM-COULOIR-A-RONDE9-R07.json",
+      "sonde": "a9-r07-dokumente-matrix",
+      "sonde_verdict": "OHNE MESSUNG",
+      "mesure": "r07-dokumente_arbeitsplatz1280",
+      "L2": {
+        "verdict": true,
+        "fautifs": [],
+        "hors_cible": [],
+        "fautifs_roh_nb": 0,
+        "ziele_nb": 0,
+        "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+      },
+      "L2_urteil_im_block": null,
+      "L2_urteil_daneben": null,
+      "L1": true,
+      "L3_verdict": true,
+      "tables": 2,
+      "dieselbe_sonde_am_telefon": [
+        {
+          "mesure": "r07-dokumente_handy390",
+          "ziele_nb": 195
+        }
+      ],
+      "ohne_messung_saetze": [
+        "a9-r07-dokumente-matrix @ r07-dokumente_arbeitsplatz1280 — L2 : SANS MESURE — L2 (loi du pouce) sur a9-r07-dokumente-matrix @ r07-dokumente_arbeitsplatz1280 — cibles interactives visibles : 0 objet(s) lu(s) a l'ecran, il en faut au moins 1 pour conclure ; l'instrument n'a pas dit combien cet ecran en attendait — c'est le premier defaut a reparer (K-1928 : un verdict rendu sur zero objet n'est pas une preuve, c'est une absence de mesure deguisee en preuve). [0 fautif(s) juge(s) sur 0 cible(s) lue(s), dont 0 sous 44 px a la boite brute, 0 hors cible (doigt traversant)]"
+      ],
+      "fehlgeschlagene_assertionen": 0
+    }
+  ],
+  "verdict_SCHIRM-COULOIR-A-RONDE9-A9R1.json": "ROUGE",
+  "verdict_SCHIRM-COULOIR-A-RONDE9-R07.json": "OHNE MESSUNG"
+}

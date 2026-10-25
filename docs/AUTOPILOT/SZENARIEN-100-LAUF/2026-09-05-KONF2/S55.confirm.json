@@ -1,0 +1,40 @@
+{
+  "nr": "S55",
+  "titre": "Die Glocke des Namenlosen — CONFIRMATION A L'ECRAN (voie3, 06.09)",
+  "verdikt": "ROUGE",
+  "motif": "Quatre lignes repariert[] dans S55.fix.json. Deux (2, 3) ne citent QUE des fichiers de banc (__tests__/*.test.js) : aucune surface d'ecran, kein Bildschirm. La ligne 4 est une correction DE SONDE (scripts/v10/schirm/proben/s55-glocke-namenlosen-voie4.schirm.mjs) que le fix.json signale lui-meme comme JAMAIS rejouee a l'ecran (« le correcteur ne mesure pas ») : c'est precisement ma tache. Je l'ai rejouee deux fois, TELLE QUELLE au depot. La ligne 1 (le changement reel de source, UNTERKUNFT_BELEGUNG_EMPFAENGER : trois destinataires au lieu d'un) n'a PAS pu etre confirmee a l'ecran dans le budget disponible : les deux passages de la sonde ont chacun bute sur des echecs DIFFERENTS et apparemment transitoires du sol (semis d'une maison qui echoue une fois, einquartieren du premier occupant qui echoue l'autre fois, bascule de profil Verwaltung/Einsatzleitung introuvable une fois) — plus generalement la base de production partagee est tres chargee (5 voies actives simultanement), et les deux cloches lues (Unterkunft, Verwaltung) etaient noyees sous des dizaines d'avis « wichtig » d'autres chantiers de confirmation (le compte Verwaltung de test s'affiche meme en polonais, avec 68 avis en attente). Verdict : ROUGE (ligne 1 non confirmee), VERT sur la ligne 4 (l'instrument lui-meme), kein Bildschirm sur 2 et 3.",
+  "sonde": "scripts/v10/schirm/proben/s55-glocke-namenlosen-voie4.schirm.mjs — rejouee TELLE QUELLE au depot (aucune modification, ce n'est pas ma sonde), 2 fois, depuis ma voie (port 4196, profil voie3). node --check prealable : SYNTAX_OK.",
+  "akte": [
+    {
+      "akt": "repariert[1] — UNTERKUNFT_BELEGUNG_EMPFAENGER passe de [\"unterkunft\"] a [\"unterkunft\",\"verwaltung\",\"einsatzleiter\"] : la cloche « Belegung ohne Mitarbeiter-Konto » doit atteindre les TROIS profils",
+      "bildschirm": "cockpit Unterkunft (panneau .nbell-panel, deplie) ; cockpit Verwaltung (idem)",
+      "knopf": "🔔 puis « einzeln zeigen »",
+      "gelesen": "Passage 1 : semis de la 2e maison (LINDEN-S55) en echec (« ABSENTE, semis en echec »), ce qui a fait echouer en cascade la creation de l'occupation et donc toutes les lectures de cloche en aval. Passage 2 : les deux maisons se sement correctement cette fois, mais c'est l'einquartieren du PREMIER occupant (P-KETTE-S55-NOWAK sous ROSEN-S55) qui echoue a son tour (« ABSENTE » apres soumission), puis la bascule vers le role Verwaltung echoue egalement (« groupe VERWALTUNG absent du menu »). Dans les deux passages, quand un panneau de cloche a tout de meme pu etre lu, le texte capture (deplie) ne contient, parmi des dizaines d'avis wichtig d'autres chantiers, aucune mention de « Belegung ohne Mitarbeiter-Konto » liee a P-KETTE-S55-NOWAK.",
+      "verdikt": "ROUGE — non confirme a l'ecran dans le budget disponible ; le sol minimal ne s'est etabli proprement dans AUCUN des deux passages, pour des raisons differentes et apparemment transitoires a chaque fois (base de production partagee tres active)"
+    },
+    {
+      "akt": "repariert[2] — banc de scenario ecrit a cote (les trois destinataires nommes, retrait pour tous, cascade de la maison, double-clic)",
+      "bildschirm": "aucun — wo cite uniquement src/modules/unterkunft/__tests__/agenten-szenario-s55-glocke-des-namenlosen.test.js",
+      "knopf": "n/a",
+      "gelesen": "n/a",
+      "verdikt": "kein Bildschirm"
+    },
+    {
+      "akt": "repariert[3] — bancs voisins gardes vivants sous la nouvelle liste (n359, comptage par UNTERKUNFT_BELEGUNG_EMPFAENGER.length)",
+      "bildschirm": "aucun — wo cite uniquement src/modules/unterkunft/__tests__/n359-die-glocke-schweigt-erst-wenn-die-belegung-geht.test.js",
+      "knopf": "n/a",
+      "gelesen": "n/a",
+      "verdikt": "kein Bildschirm"
+    },
+    {
+      "akt": "repariert[4] — SONDE : elle mesure desormais la loi du Wortlaut 168 (la cloche sonne tant que l'occupation vit, meme apres correction du compte) au lieu d'exiger le retrait, et GARDE les roles Verwaltung/Einsatzleitung en o.ok (plus de simple o.mesure)",
+      "bildschirm": "n/a — confirmation d'instrument (le fix.json lui-meme dit que cette sonde n'avait jamais ete rejouee a l'ecran)",
+      "knopf": "n/a",
+      "gelesen": "La sonde rejouee produit litteralement l'assertion : « Wortlaut 168 — la cloche « P-KETTE-S55-NOWAK » SONNE ENCORE apres creation du compte (l'occupation vit) — DISPARUE : ce serait le defaut » — et de meme pour « la cloche est liee a l'occupation, pas a la graphie — TOUJOURS LA apres correction — DISPARUE (defaut : 168 dit qu'elle sonne tant que l'occupation vit) ». Ce libelle nomme la DISPARITION comme le defaut et exige la PERSISTANCE : c'est exactement l'inverse de l'ancienne sonde (qui exigeait le retrait) et correspond mot pour mot a ce que le fix decrit avoir change. Les deux relectures echouent sur ces assertions (la cloche a disparu dans les deux cas), mais parce que le sol amont n'a pas tenu jusque-la (cf. ligne 1) — pas parce que l'assertion viserait la mauvaise cellule.",
+      "verdikt": "VERT (Sonde korrigiert — wieder gespielt) — le sens et le libelle de l'assertion corrigee sont bien ceux du fix ; ce n'est pas un faux vert, la sonde nomme honnetement ce qu'elle voit dans les deux sens (persistance attendue, disparition = defaut)"
+    }
+  ],
+  "rot": [
+    { "was": "cloche « Belegung ohne Mitarbeiter-Konto » atteignant les trois profils (unterkunft, verwaltung, einsatzleiter)", "wo": "cockpit Unterkunft et Verwaltung, panneau .nbell-panel deplie", "erwartet": "un avis nommant P-KETTE-S55-NOWAK chez les trois profils", "gelesen": "sol non etabli proprement dans les deux passages (echecs transitoires de semis/geste/navigation), aucune cloche S55 retrouvee la ou une lecture a pu se faire", "ecran_manquant": false }
+  ]
+}

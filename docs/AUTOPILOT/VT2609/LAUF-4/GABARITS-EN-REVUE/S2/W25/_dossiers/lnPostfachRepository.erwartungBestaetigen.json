@@ -1,0 +1,152 @@
+{
+ "tor": "lnPostfachRepository.erwartungBestaetigen",
+ "herkunft": "src/diagnose/gate-sweep.json#lnPostfachRepository.erwartungBestaetigen (src/modules/ln/postfachRepository.js:284)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "sid": 6,
+  "datum": 6,
+  "baustelleKey": 6,
+  "von": 6,
+  "grund": 6,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "lnb: Leistungsnachweise › Postfach › Deckung › Erwartung bestätigen",
+  "master: verlauf",
+  "master: glocke",
+  "gf: glocke",
+  "teamleiter: glocke",
+  "lnb: glocke",
+  "qm: glocke",
+  "qm: Leistungsnachweise › Postfach › Deckung › Erwartung bestätigen",
+  "gf: Leistungsnachweise › Postfach › Deckung › Erwartung bestätigen"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-28|lnb|passage|lnPostfachRepository.erwartungBestaetigen#kontrolle",
+  "akteur": {
+   "profil": "lnb",
+   "konto": "p-rolle-lnb"
+  },
+  "eingabe": {
+   "sid": "{sid de la Schicht du 26.11. à VT2609-B01 Frankfurt}",
+   "datum": "2026-11-26",
+   "baustelleKey": "VT2609-B01 Frankfurt",
+   "von": "Carla Ihde",
+   "grund": "Leistung vom Manager bestätigt : für die Frankfurter Schicht wird ein Leistungsnachweis erwartet"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Carla Ihde : la confirmation motivée par le manager d'une attente de Leistungsnachweis (journal erwartungen, art bestaetigt) dans state:ln_postfach (lnPostfachRepository.erwartungBestaetigen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-28|lnb|ohne-g0|lnPostfachRepository.erwartungBestaetigen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "sid",
+    "datum",
+    "baustelleKey",
+    "von",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-11-28|lnb|passage|lnPostfachRepository.erwartungBestaetigen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "sid",
+    "datum",
+    "baustelleKey",
+    "von",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-11-28|qm|falscher-akteur|lnPostfachRepository.erwartungBestaetigen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "sid",
+    "datum",
+    "baustelleKey",
+    "von",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-11-28|gf|veraltet|lnPostfachRepository.erwartungBestaetigen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "sid",
+    "datum",
+    "baustelleKey",
+    "von",
+    "grund",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-04|lnb|recht-entzogen|lnPostfachRepository.erwartungBestaetigen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "sid",
+    "datum",
+    "baustelleKey",
+    "von",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-12-04|lnb|ohne-m2|lnPostfachRepository.erwartungBestaetigen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "sid",
+    "datum",
+    "baustelleKey",
+    "von",
+    "grund"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-28|lnb|funktion|lnp-r7#v3",
+   "rezept": {
+    "familie": "u-ln-postfach.schirm.mjs",
+    "anker": [
+     "lnp-r7"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-28",
+    "von": "06:00",
+    "grund": "VT2609 · Leistungsnachweis-Postfach — un seul endroit, quatre tris, une seule Zuordnung › Le radar : le plan ne fait aucune obligation ; le constat ou la confirmation motivée du manager en fait une"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "lnb",
+   "funktion": "Leistungsnachweis-Postfach — un seul endroit, quatre tris, une seule Zuordnung › Le radar : le plan ne fait aucune obligation ; le constat ou la confirmation motivée du manager en fait une",
+   "input": "Ouvrir ln-postfach.sicht-deckung sur une semaine planifiée sans constat de Durchführung ; presser ln-postfach.erw-bestaetigen sans motif, puis écrire…",
+   "anker": "lnp-r7",
+   "szenario": "U|ln-postfach|lnp-r7"
+  }
+ ]
+}

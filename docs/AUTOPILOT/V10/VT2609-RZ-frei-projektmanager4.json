@@ -1,0 +1,42 @@
+{
+  "joue_le": "2026-09-11T01:10:49.041Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-projektmanager",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-projektmanager",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-04T09:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-projektmanager",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session projektmanager connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-04|projektmanager|0 · Nachträge eingereicht (Stunden über Soll, zusätzliches Fahrzeug, Mater : FAIL — bouton « einreichen » introuvable ou désactivé après la pose du Nachtrag"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_projektmanagement_projekte_nachtr_ge": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 12
+        },
+        "geste:2026-10-04|projektmanager|0": {
+          "statut": "FAIL",
+          "lu": {
+            "pose_via": "Als Nachtrag erfassen",
+            "soumis": false,
+            "vu_nachtrag_liste": true,
+            "extrait": "📁 VT2609-B04 Saarbrücken 📄 PDF 🗑 Löschen ← Alle Projekte 💼 Saarbahn GmbH A-Nr: A-VT2609-9004 BUDGET — SOLL 5,0 h IST 225,1 h ABWEICHUNG +220,1 h VERBRAUCHT 0,00 € REST — Kein Budget gesetzt Marge gesichert: 0,00 € 🛠 BAUSTELLEN DES PROJEKTS A-Nr A-VT2609-9004× BAUSTELLE VON HAND ZUORDNEN (NAME) ➕ zuordnen 🎯 SOLL — WAS DER KUNDE BESTELLT HAT BUDGET (€, VOM KUNDEN) PERSONAL (SOLL, FREI) ANFORDERUNGEN DER MASSNAHME (FREI) ZEITRAUM VON Datum wählen 📅 BIS Datum wählen 📅 Je Funktion: Soll-Stunden und Verkaufspreis. Leerer Preis = Katalog des Kunden. 100 150 175 200 225 250 275 300 325 350 375 400 425 Soll (h) Preis €/h Ist (h) ✎ MATERIAL (SOLL) — NAME: MENGE, KOMMA-GETRENNT (Z. B. ATWS: 4, FUNKGERÄT: 8) 📈 VERLAUF — 23 Schichten · 225,1 h · 0,00 € KW Monat Jahr ZEITRAUM SCHICHTEN STUNDEN VERBRAUCHT KW 21.09-27.09.26 8 77,0 h 0,00 € ▸ 8 Baustellen KW 28.09-04.10.26 10 99,1 h 0,00 € ▸ 10 "
+          },
+          "grund": "bouton « einreichen » introuvable ou désactivé après la pose du Nachtrag"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

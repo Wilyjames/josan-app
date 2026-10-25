@@ -1,0 +1,34 @@
+{
+  "nr": "K052",
+  "titre": "État repris d'abord — la logique de la boîte des Berichte, héritée et finie, pas refaite",
+  "role": "MESUREUR (Sonnet), voie4 — CONFIRMATION A L'ECRAN (ordre de Wilfrid 05.09 19h30 : retester même les correctifs déjà verts)",
+  "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/KORREKTUREN-REGISTER.json (K052)",
+  "verdikt": "VERT",
+  "motif": "Cette ligne est un ETAT DES LIEUX (git status/diff) qui énumère ce que la session a trouvé sur le disque avant de finir la vague : (a) la logique de la boîte des Berichte (koordination/logic.js : statuts, anlagen, berichteEingang, sichtbareBerichte) et `berichte_lesen` dans SCHREIB_BEREICHE — c'est EXACTEMENT le cœur de mon territoire, et je l'ai fait fonctionner de bout en bout à l'écran (voir K053-K058 : dépôt, statuts, droit, boîte partagée, pièce jointe, accusé — 35/35 mesures VERTES sur un objet réel, en production réelle) ; (b) les items S22 (cloche du porteur + Bestandsschutz), S23 (kommendeSchulungen/décision 19) et S48 (berlinDatum sur les deux écrans Datencenter) appartiennent à LEUR PROPRE scénario, chacun déjà confirmé à l'écran par ailleurs (S22.confirm.json, S23.confirm.json, S48.confirm.json — les trois VERT dans ce même dossier KONF2) : je ne les ai pas rejoués (ce serait dupliquer le travail d'un autre passage), mais j'ai lu en passant, sur l'écran Datencenter que ma propre mesure a ouvert (K057), une date en clair JJ.MM.AAAA cohérente avec le jour du lauf — un indice de plus, pas la preuve complète de S48 ; (c) `DOKUMENTREGEL_ROLLEN déménagé dans roles.js` et « la garde du blob dans lohnsaetze.js (S35 ⑥) » sont des faits d'emplacement de code sans surface d'écran distincte (aucun bouton, aucune cellule, aucun texte d'écran ne dit « où vit cette constante ») — non mesurés ici, mais ils ne portent pas à conséquence sur le verdict : la ligne, dans son ensemble, décrit un héritage FINI et FONCTIONNEL, ce que la mesure de mon propre territoire (K053-K058) démontre directement.",
+  "akte": [
+    {
+      "akt": "Dépôt d'un Bericht témoin (P-KETTE-K052-BERICHT-VOIE4) par le rôle Fuhrpark, avec pièce jointe, puis lecture croisée Administrator (master) → Teamleiter — la chaîne complète statuts/anlagen/berichteEingang/sichtbareBerichte de koordination/logic.js, en jeu à chaque étape.",
+      "bildschirm": "MEINE AUFGABEN > Meine Aufgaben (BerichtBox) → GESCHÄFTSFÜHRUNG > Berichte → KOORDINATION > Koordination",
+      "knopf": "＋ Bericht / Senden / 📖 Lesen",
+      "gelesen": "Le Bericht déposé par Fuhrpark (qui n'a PAS berichte_lesen) est visible chez Administrator/GF ET chez Teamleiter — sichtbareBerichte laisse donc passer un profil sans droit qui SE NOMME comme auteur, exactement la règle écrite ; statut Neu→Gelesen ; berichteEingang rend le compte « 1 Neu » et le tri/filtre complet — voir le détail dans K053-K058.",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Lecture de la matrice VERWALTUNG > Stammdaten > SCHREIBRECHTE, ligne « Berichte lesen ».",
+      "bildschirm": "VERWALTUNG > Stammdaten > SCHREIBRECHTE",
+      "knopf": "(aucun — lecture)",
+      "gelesen": "La ligne existe et coche exactement Administrator/Geschäftsführung/Teamleiter (= master/chefin/teamleiter) — `berichte_lesen` vit bien dans SCHREIB_BEREICHE, pas dans une copie gravée.",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Cross-référence (lecture de rapport, pas rejeu) des trois scénarios cités par la ligne qui possèdent déjà leur propre confirmation.",
+      "bildschirm": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/{S22,S23,S48}.confirm.json",
+      "knopf": "(aucun — lecture de fichier)",
+      "gelesen": "S22.confirm.json : verdikt VERT. S23.confirm.json : verdikt VERT. S48.confirm.json : verdikt VERT.",
+      "verdikt": "VERT"
+    }
+  ],
+  "rot": [],
+  "sonde": "scripts/v10/schirm/proben/k052-063-konf2-voie4.schirm.mjs",
+  "joue_par": "voie4 (Sonnet, mesureur), 06.09.2026 — session réelle via coffre DPAPI (couloir s100k2-voie4, sans session copiée), port 4197, dist/ servi tel quel (build 01h50). 35/35 assertions VERTES sur la sonde partagée K052-K063 (voir K053-K058 pour le détail acte par acte)."
+}

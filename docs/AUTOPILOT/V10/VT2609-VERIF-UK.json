@@ -1,0 +1,105 @@
+{
+  "joue_le": "2026-09-11T01:48:25.186Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-verif-uk",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-unterkunft",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-30T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-verif-uk",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "session ok"
+        },
+        {
+          "ok": true,
+          "phrase": "unterkunft atteint"
+        }
+      ],
+      "mesures": {
+        "a9_diag_profil_bascule_absente": true,
+        "navi_wahl_unterkunft_fahrten_unterkunft": {
+          "wo": "gruppe",
+          "imGruppe": 2,
+          "imMenu": 13
+        },
+        "tabs": [
+          "📊 Übersicht",
+          "🏠 Unterkünfte",
+          "🏗 Baustellen",
+          "📄 Verträge & Zahlungen"
+        ],
+        "texte": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter KOMMUNIKATION 2 Mitteilungen 2 Abwesenheiten MEINE AUFGABEN Meine Aufgaben UNTERKUNFT & FAHRTEN Unterkunft Fahrgemeinschaft TEAM Mein Konto Showroom 🌙 🔡 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS Abmelden Unterkunft 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 📊 Übersicht 🏠 Unterkünfte 🏗 Baustellen 📄 Verträge & Zahlungen 🏠 UNTERKÜNFTE (4) Adresse, Baustelle, Entfernung, Plätze, Kosten, Vertragszeitraum — wer wann dort schläft (Perioden frei einstellbar, Namen frei schreibbar), und der Miet-Zahlungsstand Monat für Monat. Die 🏠-Spalte der Einsatztabelle zeigt und setzt die Belegung je Tag; die Mieten steigen automatisch zu den Kosten des Statistikers auf. 🏠 VT2609-U01 Mannheim · Pension VOLL 0/8 BELEGT · 16 GEPLANT 800,00 €/MONAT · 50,00 € JE KOPF 800,00 € MIETE OFFEN 📍 Käfertaler Str. 190, 68167 Mannheim 🏗 VT2609-B02 Mannheim 📄 Vertrag 2026-09-01 → offen 🛏 0 Plätze frei ☎ Pension Käfertal MONAT SOLL BEZAHLT STAND 2026-09 800,00 € — OFFEN ✏️ Ändern + einquartieren 💶 Zahlung erfassen 🌍 km berechnen STATUS Aktiv Voll Nicht verfügbar Beendet 🗑 Löschen 🏠 VT2609-U02 Karlsruhe · Pension VOLL 0/8 BELEGT · 10 GEPLANT 750,00 €/MONAT · 75,00 € JE KOPF 750,00 € MIETE OFFEN 📍 Durlacher Allee 8, 76131 Karlsruhe 🏗 VT2609-B03 Karlsruhe 📄 Vertrag 2026-09-01 → offen 🛏 0 Plätze frei ☎ Pension Durlach MONAT SOLL BEZAHLT STAND 20",
+        "boutons": [
+          "✕",
+          "STEUERUNG",
+          "Monat & Statistik",
+          "PLANUNG",
+          "Wochenplan",
+          "Wochen-Übersicht",
+          "Wochenbilanz",
+          "Baustellen-Postfach",
+          "Datencenter",
+          "KOMMUNIKATION\n2",
+          "Mitteilungen\n2",
+          "Abwesenheiten",
+          "MEINE AUFGABEN",
+          "Meine Aufgaben",
+          "UNTERKUNFT & FAHRTEN",
+          "Unterkunft",
+          "Fahrgemeinschaft",
+          "TEAM",
+          "Mein Konto",
+          "Showroom",
+          "🌙",
+          "🔡",
+          "🔑",
+          "Abmelden",
+          "☰",
+          "🔎",
+          "🌙",
+          "🔑",
+          "📊 Übersicht",
+          "🏠 Unterkünfte",
+          "🏗 Baustellen",
+          "📄 Verträge & Zahlungen",
+          "✏️ Ändern",
+          "+ einquartieren",
+          "💶 Zahlung erfassen",
+          "🌍 km berechnen",
+          "🗑 Löschen",
+          "✏️ Ändern",
+          "+ einquartieren",
+          "💶 Zahlung erfassen",
+          "🌍 km berechnen",
+          "🗑 Löschen",
+          "✏️ Ändern",
+          "+ einquartieren",
+          "💶 Zahlung erfassen",
+          "🌍 km berechnen",
+          "🗑 Löschen",
+          "✏️ Ändern",
+          "+ einquartieren",
+          "💶 Zahlung erfassen",
+          "🌍 km berechnen",
+          "🗑 Löschen",
+          "🌍 km berechnen",
+          "Anlegen"
+        ],
+        "tables_count": 4
+      },
+      "console_erreurs": []
+    }
+  ]
+}

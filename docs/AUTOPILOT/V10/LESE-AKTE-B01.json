@@ -1,0 +1,224 @@
+{
+  "joue_le": "2026-10-01T10:27:52.939Z",
+  "rapport": "LESE-AKTE-B01.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre p-lese-akte-b01",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "p-lese-akte-b01",
+      "origine": "lecture seule : le Leistungszeitraum de B01 Frankfurt dans son AKTE, derniere condition pour que la Mappe porte la preparation semee",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil arrive connecte"
+        },
+        {
+          "ok": true,
+          "phrase": "le role Administrator est actif"
+        },
+        {
+          "ok": true,
+          "phrase": "le Baustellen-Postfach se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "l AKTE de B01 s ouvre depuis sa carte"
+        },
+        {
+          "ok": true,
+          "phrase": "l AKTE rend 19 ancre(s) ; dates vues : 24.09.26, 21.10.26, 27.09.26, 04.10.26, 11.10.26, 18.10.26, 25.10.26, 25.09.26, 26.09.26, 28.09.26, 30.09.26, 01.10.26, 03.10.26, 05.10.26, 06.10.26, 07.10.26, 12.10.26, 13.10.26, 14.10.26, 19.10.26 ; Zeitraum lu : Zeitraum 24.09.26 21.10.26"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "CH87GOqt",
+          "seite": "CH87GOqt",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "akte_carte": {
+          "ok": true,
+          "carte": "🛠 VT2609-B01 FrankfurtoffenDB InfraGO · RB Mitte · A-VT2609-9001 · 24.09.26⬇ Postfach herunterladen (3)AkteChecklisteKontrolle vorbereiten👷 M03 Camille Perrin"
+        },
+        "akte_b01": {
+          "ancres": [
+            {
+              "a": "akte.schirm",
+              "t": "Akte zu ergänzenVT2609-B01 Frankfurt · DB InfraGO · RB Mitte×Nummer, Zeitraum und WochenAktennummerzu ergänzenAuftraggeberDB InfraGO · RB MitteZeitraum24.09.26 – 21.10.26Kalenderwochen21.09-27.09.26 · 28.09-04.10.26 · 05"
+            },
+            {
+              "a": "akte.kopf",
+              "t": "Akte zu ergänzenVT2609-B01 Frankfurt · DB InfraGO · RB Mitte×"
+            },
+            {
+              "a": "akte.schliessen",
+              "t": "×"
+            },
+            {
+              "a": "akte.identitaet",
+              "t": "Nummer, Zeitraum und WochenAktennummerzu ergänzenAuftraggeberDB InfraGO · RB MitteZeitraum24.09.26 – 21.10.26Kalenderwochen21.09-27.09.26 · 28.09-04.10.26 · 05.10-11.10.26 · 12.10-18.10.26 · 19.10-25.10.26A-Nr.A-VT2609-9"
+            },
+            {
+              "a": "akte.schichten",
+              "t": "Schichten (39)DatumWocheUhrzeitStatus24.09.2621.09-27.09.2606:00-18:00Erfolgreich24.09.2621.09-27.09.2606:00-18:00Erfolgreich24.09.2621.09-27.09.2613:00-19:00Erfolgreich25.09.2621.09-27.09.2606:00-18:12Erfolgreich25.09.2"
+            },
+            {
+              "a": "akte.dokumente",
+              "t": "Dokumente und VersionenLNW-INFRAGOzu ergänzenVersion 101.10.26"
+            },
+            {
+              "a": "akte.dokument-oeffnen",
+              "t": "LNW-INFRAGOzu ergänzenVersion 101.10.26"
+            },
+            {
+              "a": "akte.kontrollen",
+              "t": "KontrollenNoch keine Baustellenkontrolle vorbereitet."
+            },
+            {
+              "a": "akte.ln",
+              "t": "LeistungsnachweiseoffenTage ohne LN: 31 · Tage ohne Rechnung: 31"
+            },
+            {
+              "a": "akte.material",
+              "t": "MaterialKeine Materialzeile in dieser Akte."
+            },
+            {
+              "a": "akte.entscheidungen",
+              "t": "Offene EntscheidungenDiese Baustelle hat noch keine Akte.LNW-INFRAGO · Funktionscode 175 → InfraGOKeine Weichen-Variante in der InfraGO-Legende (vierzehn Buchstaben)LNW-INFRAGO · Funktionscode 225 → InfraGOKeine Weichen-"
+            },
+            {
+              "a": "akte.audit-schirm",
+              "t": "Audit-ProbeAudit-ProbeNachweis-Paket vorbereitenNoch nicht geprüft — die Audit-Probe liest nichts von selbst."
+            },
+            {
+              "a": "akte.audit-aktionen",
+              "t": "Audit-ProbeNachweis-Paket vorbereiten"
+            },
+            {
+              "a": "akte.audit-probe-starten",
+              "t": "Audit-Probe"
+            },
+            {
+              "a": "akte.audit-paket-vorbereiten",
+              "t": "Nachweis-Paket vorbereiten"
+            },
+            {
+              "a": "akte.audit-noch-nicht",
+              "t": "Noch nicht geprüft — die Audit-Probe liest nichts von selbst."
+            },
+            {
+              "a": "akte.aktionen",
+              "t": "ChecklisteKontrolle vorbereiten"
+            },
+            {
+              "a": "akte.checkliste-oeffnen",
+              "t": "Checkliste"
+            },
+            {
+              "a": "akte.kontrolle-vorbereiten",
+              "t": "Kontrolle vorbereiten"
+            }
+          ],
+          "dates": [
+            "24.09.26",
+            "21.10.26",
+            "27.09.26",
+            "04.10.26",
+            "11.10.26",
+            "18.10.26",
+            "25.10.26",
+            "25.09.26",
+            "26.09.26",
+            "28.09.26",
+            "30.09.26",
+            "01.10.26",
+            "03.10.26",
+            "05.10.26",
+            "06.10.26",
+            "07.10.26",
+            "12.10.26",
+            "13.10.26",
+            "14.10.26",
+            "19.10.26"
+          ],
+          "zeitraum": [
+            "Zeitraum",
+            "24.09.26",
+            "21.10.26"
+          ],
+          "extrait": "Akte zu ergänzenVT2609-B01 Frankfurt · DB InfraGO · RB Mitte×Nummer, Zeitraum und WochenAktennummerzu ergänzenAuftraggeberDB InfraGO · RB MitteZeitraum24.09.26 – 21.10.26Kalenderwochen21.09-27.09.26 · 28.09-04.10.26 · 05.10-11.10.26 · 12.10-18.10.26 · 19.10-25.10.26A-Nr.A-VT2609-9001Projekt-Nr.zu ergänzenSchichten (39)DatumWocheUhrzeitStatus24.09.2621.09-27.09.2606:00-18:00Erfolgreich24.09.2621.09-27.09.2606:00-18:00Erfolgreich24.09.2621.09-27.09.2613:00-19:00Erfolgreich25.09.2621.09-27.09.2606:"
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 2.2,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "maOhneAkte": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "Wieder online · 1 Änderung wartet — nichts geht verloren, sie werden automatisch gesendet. · 1 wartet auf dein OK (die Sitzung war abgelaufen, als du sie eingeg"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-10-01T10:37:03.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false,
+    "ladewache": null
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

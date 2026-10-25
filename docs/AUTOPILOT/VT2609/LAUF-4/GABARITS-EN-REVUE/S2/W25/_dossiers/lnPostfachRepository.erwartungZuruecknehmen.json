@@ -1,0 +1,113 @@
+{
+ "tor": "lnPostfachRepository.erwartungZuruecknehmen",
+ "herkunft": "src/diagnose/gate-sweep.json#lnPostfachRepository.erwartungZuruecknehmen (src/modules/ln/postfachRepository.js:330)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "sid": 6,
+  "von": 6,
+  "grund": 6,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "lnb: Leistungsnachweise › Postfach › Deckung › Bestätigung zurücknehmen",
+  "master: verlauf",
+  "master: glocke",
+  "gf: glocke",
+  "teamleiter: glocke",
+  "lnb: glocke",
+  "qm: glocke",
+  "qm: Leistungsnachweise › Postfach › Deckung › Bestätigung zurücknehmen",
+  "gf: Leistungsnachweise › Postfach › Deckung › Bestätigung zurücknehmen"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-28|lnb|passage|lnPostfachRepository.erwartungZuruecknehmen#kontrolle",
+  "akteur": {
+   "profil": "lnb",
+   "konto": "p-rolle-lnb"
+  },
+  "eingabe": {
+   "sid": "{sid de la Schicht du 26.11. à VT2609-B01 Frankfurt}",
+   "von": "Carla Ihde",
+   "grund": "Die Leistung hat nicht stattgefunden : Bestätigung zurückgenommen"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Carla Ihde : le retrait motivé d'une confirmation d'attente (journal erwartungen, art zurueckgenommen ; la confirmation reste lisible) dans state:ln_postfach (lnPostfachRepository.erwartungZuruecknehmen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-28|lnb|ohne-grund|lnPostfachRepository.erwartungZuruecknehmen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "sid",
+    "von",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-11-28|lnb|passage|lnPostfachRepository.erwartungZuruecknehmen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "sid",
+    "von",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-11-28|qm|falscher-akteur|lnPostfachRepository.erwartungZuruecknehmen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "sid",
+    "von",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-11-28|gf|veraltet|lnPostfachRepository.erwartungZuruecknehmen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "sid",
+    "von",
+    "grund",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-04|lnb|recht-entzogen|lnPostfachRepository.erwartungZuruecknehmen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "sid",
+    "von",
+    "grund"
+   ]
+  },
+  {
+   "id": "2026-12-04|lnb|ohne-m2|lnPostfachRepository.erwartungZuruecknehmen#kontrolle",
+   "profil": "lnb",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "sid",
+    "von",
+    "grund"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

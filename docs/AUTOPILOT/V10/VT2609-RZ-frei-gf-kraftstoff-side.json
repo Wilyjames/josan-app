@@ -1,0 +1,62 @@
+{
+  "joue_le": "2026-09-13T19:28:06.377Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-gf-kraftstoff-side",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-kraftstoff",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-29T09:05:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-gf-kraftstoff-side",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session kraftstoff connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Kraftstoff atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "témoin kraftstoff terminé"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_planung_kraftstoff": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 23
+        },
+        "avant": {
+          "trouve": true,
+          "verrou": false,
+          "annehmen_offert": true,
+          "boutonsAnnehmen": 5,
+          "verrousLus": 0,
+          "offenLus": 5
+        },
+        "vu_go1": true,
+        "apres_retrait_sans_reload": {
+          "trouve": true,
+          "verrou": false,
+          "annehmen_offert": false,
+          "boutonsAnnehmen": 0,
+          "verrousLus": 0,
+          "offenLus": 5
+        },
+        "vu_go2": true,
+        "apres_restauration_sans_reload": {
+          "trouve": true,
+          "verrou": false,
+          "annehmen_offert": false,
+          "boutonsAnnehmen": 0,
+          "verrousLus": 0,
+          "offenLus": 5
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

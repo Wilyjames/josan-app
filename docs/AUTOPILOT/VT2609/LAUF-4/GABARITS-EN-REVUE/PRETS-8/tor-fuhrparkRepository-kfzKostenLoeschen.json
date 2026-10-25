@@ -1,0 +1,12 @@
+{
+  "familie": "tor-fuhrparkRepository-kfzKostenLoeschen",
+  "schirm": "fzkosten",
+  "braucht": ["id", "grund"],
+  "toren": ["fuhrparkRepository.kfzKostenLoeschen"],
+  "schritte": [
+    { "klick": "[data-fuhrpark-key=\"${eingabe.id}\"] [data-anker=\"fuhrpark.fuhrpark.kfz-kosten-loeschen\"]", "nav": true },
+    { "fuelle": ".frage-box .frage-voll", "wert": "$eingabe.grund" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "Écran fzkosten (Fahrzeug › Kosten), FuhrparkBereich.jsx sur le socle 4f70dd84c : la rangée est `:1996` <tr key={p.id} data-fuhrpark-key={p.id}>, et le 🗑 de sa cellule d'actions `:2002` porte `data-anker=\"fuhrpark.fuhrpark.kfz-kosten-loeschen\"` — à côté d'un ✎ sans ancre, dans la même cellule. La boîte : loeschen(p) (`:1921-1935`) appelle frage({titel:\"Kostenposition wirklich entfernen?\", …, eingabe:{label:\"Grund (Pflicht)\", pflicht:true}}) puis `fp.kfzKostenLoeschen({id: p.id, grund: String(a.text||\"\").trim()})`. `id` et `grund` réels dans chacun des 6 gestes en faute. CETTE PORTE EST LA DÉMONSTRATION QUE LE SIGNAL DE L'INSTRUMENT N'EST PAS UN VERDICT : prise-par-nom.mjs la signalait par la prise `:1139` (la table des protokolle), à 850 lignes de sa vraie rangée. Trois portes de ce même module signalées de la même manière fausse — loeschen, versicherungLoeschen, versicherungSpeichern — n'ont au contraire AUCUNE ancre (recherche faite sur tout src/modules/fuhrpark/), et restent à demander à l'app, alors que celle-ci était écrivable. L'outil montre le module ; le fichier ouvert montre l'endroit."
+}

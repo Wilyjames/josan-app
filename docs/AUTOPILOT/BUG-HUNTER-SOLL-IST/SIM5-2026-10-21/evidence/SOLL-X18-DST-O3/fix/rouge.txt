@@ -1,0 +1,236 @@
+
+ RUN  v4.1.11 C:/Users/wilfr/AppData/Local/Temp/josan-sim5-o3
+
+ ✓ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ⓪ le fuseau du banc, sans quoi rien de ce qui suit ne veut dire quelque chose > Europe/Berlin est bien en vigueur : 25.10.2026 dure 1500 min, 29.03.2026 en dure 1380 4ms
+ ✓ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ① spanneMinuten compte le temps réellement écoulé quand la date est lisible > TÉMOIN — sans date, une plage de nuit rend exactement le nombre d'avant 2ms
+ ✓ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ① spanneMinuten compte le temps réellement écoulé quand la date est lisible > TÉMOIN — une date illisible ne fait rien inventer : on retombe sur l'horloge 1ms
+ ✓ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ① spanneMinuten compte le temps réellement écoulé quand la date est lisible > TÉMOIN — une semaine ordinaire datée rend le même nombre que sans date 1ms
+ ✓ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ① spanneMinuten compte le temps réellement écoulé quand la date est lisible > TÉMOIN — deux bornes égales valent zéro, datées ou non (jamais un tour d'horloge) 1ms
+ ✓ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ① spanneMinuten compte le temps réellement écoulé quand la date est lisible > TÉMOIN — une borne manquante reste null, datée ou non 0ms
+ × src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ① spanneMinuten compte le temps réellement écoulé quand la date est lisible > ROUGE — nuit du 24 au 25.10.2026 : 22:00 → 06:00 vaut 540 minutes, pas 480 16ms
+   → expected 480 to be 540 // Object.is equality
+ × src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ① spanneMinuten compte le temps réellement écoulé quand la date est lisible > ROUGE — nuit du 28 au 29.03.2026 : la même plage vaut 420 minutes, pas 480 3ms
+   → expected 480 to be 420 // Object.is equality
+ × src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ① spanneMinuten compte le temps réellement écoulé quand la date est lisible > ROUGE — une plage qui n'enjambe PAS minuit le 25.10 suit aussi le jour réel 3ms
+   → expected 240 to be 300 // Object.is equality
+ ✓ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ② l'écart Plan/Ist ne se trompe plus quand un seul des deux côtés enjambe la nuit > TÉMOIN — sans date, l'écart est celui d'avant 2ms
+ ✓ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ② l'écart Plan/Ist ne se trompe plus quand un seul des deux côtés enjambe la nuit > TÉMOIN — quand les DEUX côtés enjambent la nuit, l'heure s'annule : rien ne bouge 1ms
+ × src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ② l'écart Plan/Ist ne se trompe plus quand un seul des deux côtés enjambe la nuit > ROUGE — plan 18:00-23:00, Ist 18:00-06:00 la nuit du 24.10 : +8:00, pas +7:00 1ms
+   → expected 420 to be 480 // Object.is equality
+ ✓ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ③ le plafond du décompte suit la longueur RÉELLE du jour > TÉMOIN — sans date, le plafond de la maison ne bouge pas d'un cran 1ms
+ ✓ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ③ le plafond du décompte suit la longueur RÉELLE du jour > TÉMOIN — ce que le plafond protège reste refusé, daté ou non 1ms
+ ✓ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ③ le plafond du décompte suit la longueur RÉELLE du jour > TÉMOIN — un jour ordinaire daté plafonne toujours à 1440 0ms
+ ✓ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ③ le plafond du décompte suit la longueur RÉELLE du jour > TÉMOIN — une date illisible retombe sur le plafond de la maison 0ms
+ × src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ③ le plafond du décompte suit la longueur RÉELLE du jour > ROUGE — le dimanche 25.10.2026 dure 25 h : 1500 minutes se décomptent 2ms
+   → expected null to be 1500 // Object.is equality
+ × src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ③ le plafond du décompte suit la longueur RÉELLE du jour > ROUGE — et le plafond DESCEND le 29.03.2026, qui ne dure que 23 h 1ms
+   → expected 1381 to be null // Object.is equality
+ ✓ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ③ le plafond du décompte suit la longueur RÉELLE du jour > TÉMOIN — le plafond existe encore le 25.10 : 1501 minutes restent refusées 0ms
+ × src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ③ le plafond du décompte suit la longueur RÉELLE du jour > ROUGE — la porte du décompte laisse passer les 25 h du 25.10, et elle seule 1ms
+   → expected 'Abgerechnete Minuten müssen eine ganz…' to be '' // Object.is equality
+ ✓ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ④ la proposition du système passe le jour à netMinutes > TÉMOIN — un Zeitbefund sans jour lisible propose le nombre d'avant 1ms
+ ✓ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ④ la proposition du système passe le jour à netMinutes > TÉMOIN — une semaine ordinaire ne bouge pas 0ms
+ × src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ④ la proposition du système passe le jour à netMinutes > ROUGE — la nuit du 24 au 25.10.2026 propose 495 minutes nettes, pas 450 1ms
+   → expected 450 to be 495 // Object.is equality
+ × src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ④ la proposition du système passe le jour à netMinutes > ROUGE — la nuit du 28 au 29.03.2026 propose 390 minutes nettes 1ms
+   → expected 450 to be 390 // Object.is equality
+ × src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ④ la proposition du système passe le jour à netMinutes > ROUGE — le décompte du plan, lui aussi, passe par le plafond du jour 1ms
+   → expected null to be 1500 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ① spanneMinuten compte le temps réellement écoulé quand la date est lisible > ROUGE — nuit du 24 au 25.10.2026 : 22:00 → 06:00 vaut 540 minutes, pas 480
+AssertionError: expected 480 to be 540 // Object.is equality
+
+- Expected
++ Received
+
+- 540
++ 480
+
+ ❯ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js:80:79
+     78|
+     79|   it("ROUGE — nuit du 24 au 25.10.2026 : 22:00 → 06:00 vaut 540 minute…
+     80|     expect(spanneMinuten({ von: "22:00", bis: "06:00", datum: NUIT_LON…
+       |                                                                               ^
+     81|   });
+     82|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ① spanneMinuten compte le temps réellement écoulé quand la date est lisible > ROUGE — nuit du 28 au 29.03.2026 : la même plage vaut 420 minutes, pas 480
+AssertionError: expected 480 to be 420 // Object.is equality
+
+- Expected
++ Received
+
+- 420
++ 480
+
+ ❯ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js:84:79
+     82|
+     83|   it("ROUGE — nuit du 28 au 29.03.2026 : la même plage vaut 420 minute…
+     84|     expect(spanneMinuten({ von: "22:00", bis: "06:00", datum: NUIT_COU…
+       |                                                                               ^
+     85|   });
+     86|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ① spanneMinuten compte le temps réellement écoulé quand la date est lisible > ROUGE — une plage qui n'enjambe PAS minuit le 25.10 suit aussi le jour réel
+AssertionError: expected 240 to be 300 // Object.is equality
+
+- Expected
++ Received
+
+- 300
++ 240
+
+ ❯ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js:90:77
+     88|     // 02:00 → 06:00 ce jour-là : l'horloge recule à 02:00, donc cinq …
+     89|     // se sont écoulées pour quatre heures d'horloge.
+     90|     expect(spanneMinuten({ von: "02:00", bis: "06:00", datum: JOUR_LON…
+       |                                                                             ^
+     91|   });
+     92| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ② l'écart Plan/Ist ne se trompe plus quand un seul des deux côtés enjambe la nuit > ROUGE — plan 18:00-23:00, Ist 18:00-06:00 la nuit du 24.10 : +8:00, pas +7:00
+AssertionError: expected 420 to be 480 // Object.is equality
+
+- Expected
++ Received
+
+- 480
++ 420
+
+ ❯ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js:112:23
+    110|     const a = istAbweichung({ plan: { von: "18:00", bis: "23:00" },
+    111|       ist: { von: "18:00", bis: "06:00" }, datum: NUIT_LONGUE });
+    112|     expect(a.minuten).toBe(480);
+       |                       ^
+    113|     expect(a.text).toBe("+8:00");
+    114|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ③ le plafond du décompte suit la longueur RÉELLE du jour > ROUGE — le dimanche 25.10.2026 dure 25 h : 1500 minutes se décomptent
+AssertionError: expected null to be 1500 // Object.is equality
+
+- Expected:
+1500
+
++ Received:
+null
+
+ ❯ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js:146:42
+    144|
+    145|   it("ROUGE — le dimanche 25.10.2026 dure 25 h : 1500 minutes se décom…
+    146|     expect(minutenZahl(1500, JOUR_LONG)).toBe(1500);
+       |                                          ^
+    147|     expect(minutenZahl(1441, JOUR_LONG)).toBe(1441);
+    148|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ③ le plafond du décompte suit la longueur RÉELLE du jour > ROUGE — et le plafond DESCEND le 29.03.2026, qui ne dure que 23 h
+AssertionError: expected 1381 to be null // Object.is equality
+
+- Expected:
+null
+
++ Received:
+1381
+
+ ❯ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js:154:43
+    152|     // sens, parce qu'il n'est plus une constante mais la longueur du …
+    153|     expect(minutenZahl(1380, JOUR_COURT)).toBe(1380);
+    154|     expect(minutenZahl(1381, JOUR_COURT)).toBe(null);
+       |                                           ^
+    155|     expect(minutenZahl(1440, JOUR_COURT)).toBe(null);
+    156|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ③ le plafond du décompte suit la longueur RÉELLE du jour > ROUGE — la porte du décompte laisse passer les 25 h du 25.10, et elle seule
+AssertionError: expected 'Abgerechnete Minuten müssen eine ganz…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ Abgerechnete Minuten müssen eine ganze Zahl zwischen 0 und 1440 sein
+
+ ❯ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js:164:76
+    162|   it("ROUGE — la porte du décompte laisse passer les 25 h du 25.10, et…
+    163|     const base = { kategorie: "schicht_vor_ort_geaendert", text: "Nach…
+    164|     expect(abrechnungFehler({ ...base, minuten: 1500, datum: JOUR_LONG…
+       |                                                                            ^
+    165|     expect(abrechnungFehler({ ...base, minuten: 1500 })).toBe(ABRECHNU…
+    166|     expect(abrechnungFehler({ ...base, minuten: 1500, datum: JOUR_ORDI…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ④ la proposition du système passe le jour à netMinutes > ROUGE — la nuit du 24 au 25.10.2026 propose 495 minutes nettes, pas 450
+AssertionError: expected 450 to be 495 // Object.is equality
+
+- Expected
++ Received
+
+- 495
++ 450
+
+ ❯ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js:189:23
+    187|     // 540 brutes - 45 de pause (règle de la maison au-delà de 9 h) = …
+    188|     const v = vorschlagVon({ tag: NUIT_LONGUE, ist });
+    189|     expect(v.minuten).toBe(495);
+       |                       ^
+    190|     expect(v.herkunft).toBe("ist");
+    191|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ④ la proposition du système passe le jour à netMinutes > ROUGE — la nuit du 28 au 29.03.2026 propose 390 minutes nettes
+AssertionError: expected 450 to be 390 // Object.is equality
+
+- Expected
++ Received
+
+- 390
++ 450
+
+ ❯ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js:195:61
+    193|   it("ROUGE — la nuit du 28 au 29.03.2026 propose 390 minutes nettes",…
+    194|     // 420 brutes - 30 de pause (au-delà de 5 h) = 390.
+    195|     expect(vorschlagVon({ tag: NUIT_COURTE, ist }).minuten).toBe(390);
+       |                                                             ^
+    196|   });
+    197|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js > SOLL-X18 ④ la proposition du système passe le jour à netMinutes > ROUGE — le décompte du plan, lui aussi, passe par le plafond du jour
+AssertionError: expected null to be 1500 // Object.is equality
+
+- Expected:
+1500
+
++ Received:
+null
+
+ ❯ src/modules/durchfuehrung/__tests__/sim5-x18-zeitumstellung-verstrichene-minuten.test.js:200:23
+    198|   it("ROUGE — le décompte du plan, lui aussi, passe par le plafond du …
+    199|     const v = vorschlagVon({ tag: JOUR_LONG, plan: { netto: 1500, von:…
+    200|     expect(v.minuten).toBe(1500);
+       |                       ^
+    201|     expect(v.herkunft).toBe("plan");
+    202|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  10 failed | 15 passed (25)
+   Start at  21:53:09
+   Duration  6.08s (transform 4.40s, setup 4.77s, import 872ms, tests 50ms, environment 0ms)
+

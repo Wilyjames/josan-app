@@ -1,0 +1,21 @@
+{
+  "nr": "K038",
+  "titre": "S46 — la cascade ferme, elle n'efface pas (Fahrzeug-Anfrage liée)",
+  "quelle": "KORREKTUREN-REGISTER.json — K038 (territoire kraftstoff & fuhrpark)",
+  "verdikt": "ROUGE",
+  "motif": "`loeschen` (fuhrpark/repository.js) qui clôt les demandes ouvertes nommant le véhicule supprimé (`status:'erledigt'`, `antwort:'Fahrzeug entfernt'`, `fahrzeugId:null`) est lu et cohérent en source, avec la trace `fahrzeug_anfrage_erledigt` et la distinction voulue avec la demande GÉNÉRALE (n°390, qui ne bouge pas). Comme pour K037, la PRÉCONDITION (une Fahrzeug-Anfrage réellement liée au véhicule qu'on supprime) est inatteignable depuis l'écran pour la cause déjà nommée par K036 : sans champ de sélection dans la boîte « Fahrzeug anfragen », aucune Anfrage réelle ne porte jamais de fahrzeugId, donc le geste de suppression ne peut exercer cette clause sur aucune donnée réelle de ce build.",
+  "akte": [],
+  "rot": [
+    {
+      "was": "Une Fahrzeug-Anfrage liée au véhicule supprimé passe à erledigt/« Fahrzeug entfernt » (fahrzeugId:null), tracée au Verlauf, sans effacer la demande générale",
+      "wo": "FUHRPARK > Fahrzeugliste (suppression) + Übergabe-Protokolle (liste des Anfragen)",
+      "erwartet": "La demande liée se ferme avec le motif « Fahrzeug entfernt », visible côté Fuhrpark et tracée au Verlauf",
+      "gelesen": "Précondition inatteignable à l'écran (même cause que K037/K036) — aucune Fahrzeug-Anfrage réelle liée à un véhicule n'existe ni ne peut être créée sur ce build",
+      "ecran_manquant": true
+    }
+  ],
+  "sonde": "scripts/v10/schirm/proben/k025-040-konf2-voie2.schirm.mjs + scripts/v10/schirm/proben/k025-040-konf2-voie2b.schirm.mjs",
+  "joue_par": "voie2 (Sonnet, mesureur), 06.09.2026 ~02h45-05h00, port 4195, dist/ servi TEL QUEL (index-CN_pofE6.js, commit d1e284dd, build ~01h50) — AUCUNE recompilation",
+  "gesaet": [],
+  "notes": "Racine commune avec K037, directement héritée du constat K036. Mécanisme lu correct et cohérent en source ; seule sa mise à l'épreuve réelle à l'écran reste hors d'atteinte tant que K036 n'est pas câblé côté formulaire."
+}

@@ -1,0 +1,64 @@
+{
+  "joue_le": "2026-09-11T01:43:41.682Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-teamleiter",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-teamleiter",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-24T09:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-teamleiter",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session teamleiter connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-24|teamleiter|0 · Les Ziele deviennent des Aufgaben : 14/14 comptes reçoivent une Aufgab : PASS"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_koordination_alle_aufgaben": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 31
+        },
+        "geste:2026-09-24|teamleiter|0": {
+          "statut": "PASS",
+          "lu": {
+            "aufgaben_zugewiesen": [
+              {
+                "role": "einsatzleiter",
+                "ok": true,
+                "sauve": true,
+                "relu": true,
+                "refermee": true
+              },
+              {
+                "role": "verwaltung",
+                "ok": true,
+                "sauve": true,
+                "relu": true,
+                "refermee": true
+              },
+              {
+                "role": "material",
+                "ok": true,
+                "sauve": true,
+                "relu": true,
+                "refermee": false
+              }
+            ],
+            "nb_ok": 3,
+            "nb_nomme_sur_14": 14,
+            "remarque": "System-Aufgabe (quelle auto_vorschlag) et Selbst-Aufgabe (quelle selbst) ne se posent pas par le Teamleiter — elles naissent d'un déclencheur du système ou de l'Abteilung elle-même ; « Organisation vorgeschlagen → akzeptiert » suppose qu'une Abteilung ait déjà répondu à une assignation, ce qu'aucune n'a encore fait ce premier jour de campagne."
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

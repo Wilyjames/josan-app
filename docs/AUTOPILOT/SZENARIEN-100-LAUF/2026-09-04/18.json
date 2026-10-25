@@ -1,0 +1,19 @@
+{
+  "nr": "S18",
+  "titre": "Die Richtigstellung, die nichts loescht (Garde n158)",
+  "verdikt": "SANS_MESURE",
+  "motif": "Le coeur de doctrine (Verlauf append-only) est confirme structurellement a l'ecran : PROTOKOLL > Verlauf (wer hat was getan) repond, porte un export CSV, et le mot « richtigstell » (Richtigstellung) est present sur l'ecran. AUCUN bouton de suppression de ligne (poubelle/löschen/entfernen) n'a ete trouve sur l'ecran du Verlauf — coherent avec la regle « personne, pas meme le master, ne supprime une ligne ». Ce que je n'ai PAS fait, deliberement : je n'ai touche AUCUNE ligne reelle du Verlauf (aucune correction, aucune tentative de suppression) — les entrees du Verlauf de production appartiennent a de vrais actes ; je n'ai pas seme de fausse ligne « Kevin Braun/Nadine Roth » a corriger, faute de sol S04 disponible et de temps pour le reconstituer proprement dans ce lot. Le mecanisme de Richtigstellung (double ligne avant/apres, refus de suppression teamleiter ET master) n'a donc pas ete EXERCE, seulement constate present sur l'ecran.",
+  "akte": [
+    {
+      "akt": "Navigation PROTOKOLL > Verlauf (wer hat was getan)",
+      "bildschirm": "Verlauf (wer hat was getan)",
+      "knopf": "aucun bouton de suppression de ligne trouve (recherche 🗑/löschen/entfernen/supprimer) ; mot « Richtigstellung » present sur l'ecran ; export CSV present",
+      "gelesen": "ecran repond, en lecture seule ; aucune ligne reelle ouverte ni modifiee",
+      "verdikt": "VERT pour la presence de l'ecran, l'absence de suppression et la presence du mecanisme de Richtigstellung ; SANS_MESURE pour l'exercice reel du geste (avant/apres, deux refus)"
+    }
+  ],
+  "rot": [],
+  "sol": "Rien seme, rien a rendre. Aucune ligne de Verlauf reelle touchee.",
+  "sonde": "scripts/v10/schirm/proben/s18-richtigstellung-n158.schirm.mjs (4/4 assertions VERT — lecture seule)",
+  "joue_par": "voie4 (Sonnet, mesureur), 2026-09-04 soir"
+}

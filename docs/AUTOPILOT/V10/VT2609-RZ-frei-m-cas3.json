@@ -1,0 +1,53 @@
+{
+  "joue_le": "2026-09-11T03:02:09.847Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-master",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-30T07:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-master",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session master connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif (groupe PROTOKOLL visible)"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-30|master|0 · CAS : deux navigateurs, session A écrit, session B reste sur une versi : PASS"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_projektmanagement_projekte_nachtr_ge": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 61
+        },
+        "geste:2026-09-30|master|0": {
+          "statut": "PASS",
+          "lu": {
+            "pose_A": {
+              "valeur": "111",
+              "toast": null
+            },
+            "pose_B": {
+              "valeur": "222",
+              "toast": null,
+              "collision_lue": false
+            },
+            "soll_150_relu_cote_A_sans_reload": "111",
+            "valeur_A_tient": true
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

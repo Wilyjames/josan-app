@@ -1,0 +1,400 @@
+{
+  "joue_le": "2026-10-01T09:37:01.728Z",
+  "rapport": "SAAT-LNW.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre p-saat-lnw",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "p-saat-lnw",
+      "origine": "SEMIS autorise par Wilfrid le 01.10 (« ok appuie toi meme ») — fabriquer UNE preparation de Leistungsnachweis sur le staging, par la porte de l app, pour que les six gestes de M1 et L2 cessent d etre sans mesure",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil arrive connecte (barre laterale)"
+        },
+        {
+          "ok": true,
+          "phrase": "le role Administrator est actif"
+        },
+        {
+          "ok": true,
+          "phrase": "l ecran « Leistungsnachweise » se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "le volet « LNW-Vorbereitung » s ouvre"
+        },
+        {
+          "ok": true,
+          "phrase": "le volet est rendu, et il propose 53 Baustelle(s)"
+        },
+        {
+          "ok": true,
+          "phrase": "la preparation EXISTE sur « VT2609-B01 Frankfurt · DB InfraGO · RB Mitte · 28.09.26 » : le volet offre maintenant 1 document(s) a ouvrir la ou il n y en avait aucun (boutons : [{\"id\":\"lnwv-oeffnen-2026-09-24\",\"texte\":\"Öffnen\",\"off\":false}])"
+        },
+        {
+          "ok": true,
+          "phrase": "et au moins un de ces documents est OUVRABLE : les sondes de M1 et L2 ont desormais un objet sur ce sol"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "CH87GOqt",
+          "seite": "CH87GOqt",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "saat_navi": {
+          "ok": true,
+          "libelle": "Leistungsnachweise1"
+        },
+        "saat_volet": {
+          "ok": true,
+          "texte": "LNW-Vorbereitung"
+        },
+        "saat_depart": {
+          "schirm_la": true,
+          "wahl_la": true,
+          "options": [
+            {
+              "v": "",
+              "t": "— Baustelle wählen —"
+            },
+            {
+              "v": "28.09-04.10.26|0",
+              "t": "VT2609-B01 Frankfurt · DB InfraGO · RB Mitte · 28.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|6",
+              "t": "VT2609-B02 Mannheim · DB InfraGO · RB Südwest · 28.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|4",
+              "t": "VT2609-B03 Karlsruhe · AVG Karlsruhe · 28.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|7",
+              "t": "VT2609-B03 Karlsruhe · AVG Karlsruhe · 28.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|5",
+              "t": "VT2609-B04 Saarbrücken · Saarbahn GmbH · 28.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|9",
+              "t": "VT2609-B04 Saarbrücken · Saarbahn GmbH · 28.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|10",
+              "t": "VT2609-B04 Saarbrücken · Saarbahn GmbH · 28.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|1",
+              "t": "VT2609-B05 Darmstadt · HEAG mobilo · 28.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|11",
+              "t": "VT2609-B06 Nürnberg · DB InfraGO · RB Süd · 28.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|2",
+              "t": "VT2609-B07 Kaiserslautern · DB InfraGO · RB Südwest · 28.09."
+            },
+            {
+              "v": "28.09-04.10.26|3",
+              "t": "VT2609-B07 Kaiserslautern · DB InfraGO · RB Südwest · 28.09."
+            },
+            {
+              "v": "28.09-04.10.26|8",
+              "t": "VT2609-B07 Kaiserslautern · DB InfraGO · RB Südwest · 28.09."
+            },
+            {
+              "v": "28.09-04.10.26|14",
+              "t": "VT2609-B02 Mannheim · DB InfraGO · RB Südwest · 29.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|16",
+              "t": "VT2609-B02 Mannheim · DB InfraGO · RB Südwest · 29.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|17",
+              "t": "VT2609-B02 Mannheim · DB InfraGO · RB Südwest · 29.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|15",
+              "t": "VT2609-B03 Karlsruhe · AVG Karlsruhe · 29.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|18",
+              "t": "VT2609-B03 Karlsruhe · AVG Karlsruhe · 29.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|19",
+              "t": "VT2609-B04 Saarbrücken · Saarbahn GmbH · 29.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|12",
+              "t": "VT2609-B05 Darmstadt · HEAG mobilo · 29.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|13",
+              "t": "VT2609-B07 Kaiserslautern · DB InfraGO · RB Südwest · 29.09."
+            },
+            {
+              "v": "28.09-04.10.26|20",
+              "t": "VT2609-B01 Frankfurt · DB InfraGO · RB Mitte · 30.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|22",
+              "t": "VT2609-B03 Karlsruhe · AVG Karlsruhe · 30.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|21",
+              "t": "VT2609-B07 Kaiserslautern · DB InfraGO · RB Südwest · 30.09."
+            },
+            {
+              "v": "28.09-04.10.26|24",
+              "t": "VT2609-B01 Frankfurt · DB InfraGO · RB Mitte · 01.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|25",
+              "t": "VT2609-B01 Frankfurt · DB InfraGO · RB Mitte · 01.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|26",
+              "t": "VT2609-B02 Mannheim · DB InfraGO · RB Südwest · 01.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|28",
+              "t": "VT2609-B03 Karlsruhe · AVG Karlsruhe · 01.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|29",
+              "t": "VT2609-B04 Saarbrücken · Saarbahn GmbH · 01.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|23",
+              "t": "VT2609-B05 Darmstadt · HEAG mobilo · 01.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|27",
+              "t": "VT2609-B06 Nürnberg · DB InfraGO · RB Süd · 01.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|30",
+              "t": "VT2609-B06 Nürnberg · DB InfraGO · RB Süd · 01.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|32",
+              "t": "VT2609-B02 Mannheim · DB InfraGO · RB Südwest · 02.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|33",
+              "t": "VT2609-B02 Mannheim · DB InfraGO · RB Südwest · 02.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|35",
+              "t": "VT2609-B04 Saarbrücken · Saarbahn GmbH · 02.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|31",
+              "t": "VT2609-B05 Darmstadt · HEAG mobilo · 02.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|36",
+              "t": "VT2609-B06 Nürnberg · DB InfraGO · RB Süd · 02.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|34",
+              "t": "VT2609-B07 Kaiserslautern · DB InfraGO · RB Südwest · 02.10."
+            },
+            {
+              "v": "28.09-04.10.26|38",
+              "t": "VT2609-B01 Frankfurt · DB InfraGO · RB Mitte · 03.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|40",
+              "t": "VT2609-B02 Mannheim · DB InfraGO · RB Südwest · 03.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|42",
+              "t": "VT2609-B03 Karlsruhe · AVG Karlsruhe · 03.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|43",
+              "t": "VT2609-B04 Saarbrücken · Saarbahn GmbH · 03.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|37",
+              "t": "VT2609-B05 Darmstadt · HEAG mobilo · 03.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|41",
+              "t": "VT2609-B06 Nürnberg · DB InfraGO · RB Süd · 03.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|39",
+              "t": "VT2609-B07 Kaiserslautern · DB InfraGO · RB Südwest · 03.10."
+            },
+            {
+              "v": "28.09-04.10.26|45",
+              "t": "VT2609-B01 Frankfurt · DB InfraGO · RB Mitte · 04.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|48",
+              "t": "VT2609-B02 Mannheim · DB InfraGO · RB Südwest · 04.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|50",
+              "t": "VT2609-B03 Karlsruhe · AVG Karlsruhe · 04.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|51",
+              "t": "VT2609-B04 Saarbrücken · Saarbahn GmbH · 04.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|44",
+              "t": "VT2609-B05 Darmstadt · HEAG mobilo · 04.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|49",
+              "t": "VT2609-B06 Nürnberg · DB InfraGO · RB Süd · 04.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|46",
+              "t": "VT2609-B07 Kaiserslautern · DB InfraGO · RB Südwest · 04.10."
+            },
+            {
+              "v": "28.09-04.10.26|47",
+              "t": "VT2609-B07 Kaiserslautern · DB InfraGO · RB Südwest · 04.10."
+            }
+          ],
+          "choisie": "",
+          "vorlagen": 0,
+          "leer": [
+            "Wählen Sie die Baustelle, für die der Leistungsnachweis vorbereitet werden soll.Die Vorbereitung deckt danach die ganze Akte ab, nicht nur diese Woche."
+          ],
+          "anlegen": [],
+          "oeffnen": []
+        },
+        "saat_clic": {
+          "baustelle": "VT2609-B01 Frankfurt · DB InfraGO · RB Mitte · 28.09.26",
+          "bouton": {
+            "id": "lnwv-anlegen-2026-09-24",
+            "texte": "Vorbereitung anlegen",
+            "off": false
+          },
+          "clic": {
+            "ok": true,
+            "id": "lnwv-anlegen-2026-09-24"
+          }
+        },
+        "saat_essais": {
+          "nb_options": 52,
+          "essais": [
+            {
+              "baustelle": "VT2609-B01 Frankfurt · DB InfraGO · RB Mitte · 28.09.26",
+              "vorlagen": 1,
+              "leer": [],
+              "anlegen": [
+                {
+                  "id": "lnwv-anlegen-2026-09-24",
+                  "texte": "Vorbereitung anlegen",
+                  "off": false
+                }
+              ],
+              "oeffnen": []
+            }
+          ]
+        },
+        "saat_apres": {
+          "baustelle": "VT2609-B01 Frankfurt · DB InfraGO · RB Mitte · 28.09.26",
+          "vorlagen": 1,
+          "anlegen": [],
+          "oeffnen": [
+            {
+              "id": "lnwv-oeffnen-2026-09-24",
+              "texte": "Öffnen",
+              "off": false
+            }
+          ],
+          "leer": []
+        },
+        "schreibungen_vor_schliessen": {
+          "sekunden": 1.5,
+          "noch_in_flug": 0
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 2.1,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "maOhneAkte": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Hallo 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-10-01T10:37:03.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false,
+    "ladewache": null
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

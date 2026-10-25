@@ -1,0 +1,11 @@
+{
+  "familie": "tor-global-globalDemoAktivieren",
+  "schirm": "diagnose",
+  "braucht": [],
+  "toren": ["global.globalDemoAktivieren"],
+  "schritte": [
+    { "klick": "button:has-text(\"Demo einschalten\")" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "src/modules/diagnose/components/DiagnoseView.jsx:1013-1014 : bouton unique à deux libellés selon l'état courant (demoAn) — « Demo einschalten » quand la démo est éteinte. demoSchalten() → frage({titel:\"Globale Demo EINSCHALTEN?\", gefahr:false}) sans champ de saisie (bestaetige:true seul) → globalDemoAktivieren(wer,\"master\"), wer=adminName() (acteur de la session), jamais saisi. Pas de RÜCKWEG avec globalDemoDeaktivieren : même bouton, mais texte et porte opposés selon l'état réel au moment du jeu — chaque porte a son propre gabarit, le bon se résout par le texte affiché à cet instant. Catalogue vérifié sans doublon."
+}

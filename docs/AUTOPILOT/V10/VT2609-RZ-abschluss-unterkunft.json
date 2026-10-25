@@ -1,0 +1,67 @@
+{
+  "joue_le": "2026-09-11T19:38:28.188Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-uk-monatssperre",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-unterkunft",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-04T10:50:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-uk-monatssperre",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Unterkunft atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Unterkunft atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-04|lohn|0#unterkunft · Monatsabschluss septembre : fermer ; corrections tentées sur Ist, Büro : PASS"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_unterkunft_unterkunft": {
+          "wo": "gruppe",
+          "imGruppe": 2,
+          "imMenu": 14
+        },
+        "uk_vertrag_deja_present": {
+          "partner": "VT2609-TEST Vertrag Campagne"
+        },
+        "uk_vertrag_sicherstellen": {
+          "cree": false,
+          "present": true
+        },
+        "uk_zahlungsplan_toast": [
+          {
+            "typ": "ok",
+            "texte": "Zahlungsplan erzeugt ✓ (4 Monate)"
+          }
+        ],
+        "geste:2026-10-04|lohn|0#unterkunft:frage": {
+          "da": true,
+          "ok": true,
+          "titel": "Fälligkeit löschen — warum? (Pflicht)",
+          "valeurFinale": "VT2609 · campagne : sonde du verrou de clôture (rz-uk-monatssperre)."
+        },
+        "geste:2026-10-04|lohn|0#unterkunft": {
+          "statut": "PASS",
+          "lu": {
+            "motif_refus": "Monat 2026-09 ist geschlossen — Zahlung löschen nicht mehr möglich. Erst den Monatsabschluss öffnen.",
+            "echeance_toujours_la": true
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

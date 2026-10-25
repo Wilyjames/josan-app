@@ -1,0 +1,149 @@
+{
+  "joue_le": "2026-09-11T02:05:09.976Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-statistiker-defizit",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-statistiker",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-05T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-statistiker-defizit",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-05|statistiker|1 · Defizit-Analyse B04 ; Simulation −1 000 € Fremdleistung et +2 500 € Me : BLOCKED — Wirtschafts-Regel 2% vom Erlös non posée/relue, ou retour au standard non confirmé. Kostenmodell ändern/Standard herstellen, Sortierung, PeriodSwitch, export PDF/Excel/CSV et écritures DATEV non rejoués (hors budget de cette sonde)"
+        }
+      ],
+      "mesures": {
+        "a9_diag_profil_bascule_absente": true,
+        "navi_wahl_statistik_rentabilit_t_je_baustelle": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 16
+        },
+        "geste:2026-10-05|statistiker|1:diag_lignes": {
+          "toutesLignes": [
+            {
+              "attr": "VT2609-B04 Saarbrücken",
+              "texte": "▸ VT2609-B04 Saarbrücken 18500,00 € 8032,76 € 10467,24 € 56,6 % — GRÜN — —"
+            },
+            {
+              "attr": "VT2609-B07 Kaiserslautern",
+              "texte": "▸ VT2609-B07 Kaiserslautern 18700,00 € 3117,13 € 15582,87 € 83,3 % — GRÜN — —"
+            },
+            {
+              "attr": "VT2609-B05 Darmstadt",
+              "texte": "▸ VT2609-B05 Darmstadt 21000,00 € 2324,17 € 18675,83 € 88,9 % — GRÜN — —"
+            },
+            {
+              "attr": "VT2609-B02 Mannheim",
+              "texte": "▸ VT2609-B02 Mannheim 27500,00 € 5453,94 € 22046,06 € 80,2 % — GRÜN — —"
+            },
+            {
+              "attr": "VT2609-B03 Karlsruhe",
+              "texte": "▸ VT2609-B03 Karlsruhe 30600,00 € 7271,88 € 23328,12 € 76,2 % — GRÜN — —"
+            },
+            {
+              "attr": "VT2609-B06 Nürnberg",
+              "texte": "▸ VT2609-B06 Nürnberg 38600,00 € 10064,49 € 28535,51 € 73,9 % — GRÜN — —"
+            },
+            {
+              "attr": "VT2609-B01 Frankfurt",
+              "texte": "▸ VT2609-B01 Frankfurt 34400,00 € 4465,63 € 29934,37 € 87 % — GRÜN — —"
+            }
+          ],
+          "pageTexte": "JOSAN COCKPIT STEUERUNG Monat & Statistik Kosten & Erlöse STATISTIK Rentabilität je Baustelle Kosten-Zuordnung Kostenmodell Defizit-Analyse PLANUNG Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter KOMMUNIKATION Mitteilungen MEINE AUFGABEN Meine Aufgaben PROJEKTMANAGEMENT Projekte & Nachträge TEAM Mein Konto Showroom 🌙 🔡 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS Abmelden Rentabilität je Baustelle 🔎 🌙 Deutsch Français English Türkçe Polski Română 🔑 🚨"
+        },
+        "geste:2026-10-05|statistiker|1:ouverte": {
+          "ouverte": true,
+          "avantVals": "🚨 WIRTSCHAFTS-ALARME (11) DOPPELT? frei/kraftstoff · 250,00 € zweimal im selben Monat auf VT2609-B06 Nürnberg ( + kraftstoff_anfrage) — doppelt? DOPPELT? verpflegung/material · 600,00 € zweimal im selben Monat auf VT2609-B04 Saarbrücken ( + material_ausgabe) — doppelt? DOPPELT? verpflegung/unterkun"
+        },
+        "geste:2026-10-05|statistiker|1:massnahmen": {
+          "m1": {
+            "ok": true
+          },
+          "m2": {
+            "ok": true
+          }
+        },
+        "geste:2026-10-05|statistiker|1:sim_lu": "🧪 SIMULATION — ändert NIE die echten Daten MASSNAHME BETRAG (€) Ersparnis (Kosten −) Mehrerlös (+) lohn kraftstoff fuhrpark unterkunft material erloes sonstiges + hinzufügen zurücksetzen vorher: 10467,24 € (56,6 %) → nachher: 13967,24 € (66,5 %) GRÜN 1 VT2609 Fremdleistung reduzieren → 11467,24 € · 62 % · Grün 2 VT2609 Mehrerlös → 13967,24 € · 66,5 % · Grün 🧩 betroffene Module: sonstiges, erloes ⚠ operative Risiken vor der Umsetzung mit den Verantwortlichen prüfen",
+        "geste:2026-10-05|statistiker|1:apres_reload": {
+          "navApres": {
+            "ok": true,
+            "aktiv": "Rentabilität je Baustelle",
+            "gewollt": "Rentabilität je Baustelle"
+          },
+          "apresReloadTexte": "▸ VT2609-B04 Saarbrücken 18500,00 € 8032,76 € 10467,24 € 56,6 % — GRÜN — —",
+          "identique": true
+        },
+        "geste:2026-10-05|statistiker|1:decision": {
+          "ouvre": true,
+          "decValide": true,
+          "decApres": "✅ ENTSCHEIDUNGSCENTER (1) + Entscheidung vorschlagen VT2609 — Renégocier le contrat de Fremdleistung VORGESCHLAGEN ❗ VT2609 — Défizit B04, coûts de Fremdleistung trop hauts 👤 VT2609 Statistiker 🧩 lohn 🎯 Vertrauen: mittel Nur Geschäftsführung, Administrator und Teamleiter bewegen eine Entscheidung. PROBLEM ENTSCHEIDUNG / MASSNAHME VERANTWORTLICH (PFLICHT) BEREICH lohn kraftstoff fuhrpark unterku",
+          "posee": true
+        },
+        "geste:2026-10-05|statistiker|1:regel": {
+          "ouvre": true,
+          "pose": {
+            "ok": true,
+            "inpTrouve": true
+          },
+          "sauve": true,
+          "apresRegel": "VERWALTUNGS-METHODE keine % vom Erlös Betrag je Schicht Betrag im Monat VERWALTUNGS-WERT Ab",
+          "resetOuvre": false,
+          "motifPose": false,
+          "confirme": false
+        },
+        "geste:2026-10-05|statistiker|1": {
+          "statut": "BLOCKED",
+          "lu": {
+            "ligneB04": {
+              "baustelle": "VT2609-B04 Saarbrücken",
+              "texte": "▸ VT2609-B04 Saarbrücken 18500,00 € 8032,76 € 10467,24 € 56,6 % — GRÜN — —"
+            },
+            "simulation": {
+              "m1": {
+                "ok": true
+              },
+              "m2": {
+                "ok": true
+              },
+              "simLu": "🧪 SIMULATION — ändert NIE die echten Daten MASSNAHME BETRAG (€) Ersparnis (Kosten −) Mehrerlös (+) lohn kraftstoff fuhrpark unterkunft material erloes sonstiges + hinzufügen zurücksetzen vorher: 10467,24 € (56,6 %) → nachher: 13967,24 € (66,5 %) GRÜN 1 VT2609 Fremdleistung reduzieren → 11467,24 € · 62 % · Grün 2 VT2609 Mehrerlös → 13967,24 € · 66,5 % · Grün 🧩 betroffene Module: sonstiges, erloes ⚠ operative Risiken vor der Umsetzung mit den Verantwortlichen prüfen",
+              "simOk": true
+            },
+            "non_persistant": true,
+            "decision": {
+              "ouvre": true,
+              "decValide": true,
+              "decApres": "✅ ENTSCHEIDUNGSCENTER (1) + Entscheidung vorschlagen VT2609 — Renégocier le contrat de Fremdleistung VORGESCHLAGEN ❗ VT2609 — Défizit B04, coûts de Fremdleistung trop hauts 👤 VT2609 Statistiker 🧩 lohn 🎯 Vertrauen: mittel Nur Geschäftsführung, Administrator und Teamleiter bewegen eine Entscheidung. PROBLEM ENTSCHEIDUNG / MASSNAHME VERANTWORTLICH (PFLICHT) BEREICH lohn kraftstoff fuhrpark unterku",
+              "posee": true
+            },
+            "regel": {
+              "ouvre": true,
+              "pose": {
+                "ok": true,
+                "inpTrouve": true
+              },
+              "sauve": true,
+              "apresRegel": "VERWALTUNGS-METHODE keine % vom Erlös Betrag je Schicht Betrag im Monat VERWALTUNGS-WERT Ab",
+              "resetOuvre": false,
+              "motifPose": false,
+              "confirme": false
+            }
+          },
+          "grund": "Wirtschafts-Regel 2% vom Erlös non posée/relue, ou retour au standard non confirmé. Kostenmodell ändern/Standard herstellen, Sortierung, PeriodSwitch, export PDF/Excel/CSV et écritures DATEV non rejoués (hors budget de cette sonde)"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

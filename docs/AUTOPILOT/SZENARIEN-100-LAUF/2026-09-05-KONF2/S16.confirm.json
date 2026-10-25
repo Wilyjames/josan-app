@@ -1,0 +1,21 @@
+{
+  "nr": "S16",
+  "titre": "Eine Rechnung, eine Baustelle — CONFIRMATION KONF2 (voie1, 2e passage du soir)",
+  "verdikt": "VERT",
+  "motif": "L'UNIQUE ligne repariert[] de S16.fix.json (2026-09-05, matin) reste VRAIE a l'ecran : RECONFIRMEE ce passage, DEUX fois de plus (2e et 3e lecture de la meme journee, sur les memes deux profils), au caractere pres du format promis, dans un journal/registre de facturation entre-temps plus charge par les autres voies. Aucun fix.json KONF2 n'a ete ecrit pour S16 — aucun correcteur n'a eu besoin d'y revenir apres mon premier VERT de ce soir, ce qui est deja une preuve que la correction tient face au bruit des autres voies. Construction (inchangee) : Kasten P-KETTE-KONF2-V1-S16 (Wochenplan, role Einsatzleitung, 1 jour actif, aucun Mitarbeiter). Sous role Administrator, Kasten > 🗂 Baustellen-Postfach > onglet « Rechnung » : le select « Rechnungs-Nr. aus Ausgangstabelle » porte des numeros REELS du registre de production (jamais fabriques) ; choix du premier numero offert (RE-2026-0951 · 21 040,75 € · DB InfraGO, systematiquement le meme aux trois lectures du soir — deja attribue mais reofferl par la porte, geste idempotent), clic « 🧾 Rechnung zuordnen » (porte zeitraumZuordnen -> meldeZuordnung). Lecture des deux cloches sous leur propre profil (Geschäftsführung, puis Projektmanager) : LES DEUX portent le titre exact « Rechnung einer Baustelle zugeordnet » et le texte exact « Rechnung RE-2026-0951 · 21040,75 € · P-KETTE-KONF2-V1-S16 — Administrator », mot pour mot identique aux deux profils et identique aux trois lectures de la soiree.",
+  "sonde": "scripts/v10/schirm/proben/s16-s17-s18-konf2-voie1.schirm.mjs (phase S16, inchangee dans ce passage) — chemin Baustellen-Postfach repris de scripts/v10/schirm/proben/s16-confirm-voie2.schirm.mjs (voie2, vague precedente)",
+  "akte": [
+    {
+      "akt": "S16.fix.json repariert[0] (ligne unique) — RECHNUNG_GLOCKE_EMPFAENGER=[chefin,projektmanager], titre « Rechnung einer Baustelle zugeordnet », texte « Rechnung <Nr> · <Betrag> · <Baustelle> », cible ouvrable ziel.view=postfach, via la porte Baustellen-Postfach (une des trois portes nommees par le fix).",
+      "bildschirm": "PLANUNG > Wochenplan > Kasten P-KETTE-KONF2-V1-S16 > 🗂 Baustellen-Postfach > onglet Rechnung ; puis cloche (.nbell/.nbell-panel) sous Geschäftsführung et sous Projektmanager",
+      "knopf": "🧾 Rechnung zuordnen",
+      "gelesen": "chefin — titre « Rechnung einer Baustelle zugeordnet », texte « Rechnung RE-2026-0951 · 21040,75 € · P-KETTE-KONF2-V1-S16 — Administrator » ; projektmanager — meme titre, meme texte, MOT POUR MOT identique. Identique aux deux lectures precedentes de ce meme passage (memes assertions 21-22 aux trois runs du soir).",
+      "verdikt": "VERT — les deux cloches promises sonnent, au bon titre, au bon format, chez les deux bons destinataires, reconfirme trois fois de suite sans regression malgre un journal partage plus charge a chaque relecture"
+    }
+  ],
+  "rot": [],
+  "sol": "P-KETTE-KONF2-V1-S16 (Kasten Wochenplan, 1 jour actif, aucun Mitarbeiter, RE-2026-0951 attribue via Postfach — geste rejoue 3 fois ce soir, idempotent par construction : id de cloche deterministe, un montant corrige remplace l'avis plutot que de le doubler). Sol PARTAGE conserve : sert aussi de cible au test du double-clic de S18 (voir S18.confirm.json). Jamais un des 66/44/24 reels ; aucune suppression, aucun Werksreset.",
+  "joue_par": "voie1 (Sonnet, mesureur), 2026-09-05 (soir), 2e passage KONF2 — S16 rejoue par ricochet a chacune des 3 relances de la sonde commune motivees par S17/S18 ; aucune regression sur les 3",
+  "captures": [],
+  "rapport_json": "docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE1.json — fichier PARTAGE entre voies et lots successifs sur le couloir voie1 (ecrase a chaque nouveau lauf, y compris par d'autres lots comme S48 vus dans son historique) ; au moment de la lecture, il porte le DERNIER lauf de CE lot (joue_le 2026-09-05T21:33:09Z, assertions 16-22 pour S16)"
+}

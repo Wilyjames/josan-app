@@ -1,0 +1,32 @@
+{
+ "am": "2026-08-28T13:01:45.601Z",
+ "lignes": [
+  {
+   "drole": "master",
+   "verdict": "vert",
+   "detail": "SOLL material=true matverfolgung=true · LU material=true matverfolgung=true (methode=libelle exact)"
+  },
+  {
+   "drole": "chefin",
+   "verdict": "vert",
+   "detail": "SOLL material=true matverfolgung=true · LU material=true matverfolgung=true (methode=libelle exact)"
+  },
+  {
+   "drole": "lohn",
+   "verdict": "vert",
+   "detail": "SOLL material=false matverfolgung=false · LU material=false matverfolgung=false (methode=libelle exact)"
+  },
+  {
+   "drole": "einsatzleiter",
+   "verdict": "vert",
+   "detail": "SOLL material=false matverfolgung=true · LU material=false matverfolgung=true (methode=libelle exact)"
+  },
+  {
+   "drole": "verwaltung",
+   "verdict": "vert",
+   "detail": "SOLL material=false matverfolgung=false · LU material=false matverfolgung=false (methode=libelle exact)"
+  }
+ ],
+ "rouges": 0,
+ "verdictGlobal": "VERT"
+}

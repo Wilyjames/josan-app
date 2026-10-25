@@ -1,0 +1,62 @@
+{
+  "unterkunftZahlungRepository.klaerung": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "eingabe.id = « uz:<id du contrat de vt2609-uk-03>:2026-12 » — un composite dont la partie « <id du contrat de vt2609-uk-03> » est une valeur de remplacement (règle 4) ET dont le suffixe mois (« 2026-12 ») n'existe par ailleurs dans AUCUN champ séparé de l'eingabe. src/modules/unterkunft/components/UnterkunftVertraege.jsx:116-125 (klaerung(z,an)) agit sur z.id, résolu par l'écran via la carte du Vertrag (vertragBezeichnung(v,haus), :221) puis la ligne du tableau scopée par z.monat affiché en clair (:252) — les deux informations existent à l'écran mais aucune des deux n'est dans l'eingabe de cette porte sous une forme exploitable (le code \"vt2609-uk-03\" est noyé dans le texte de remplacement, le mois est fusionné dans le même id sans primitive de split)."
+  },
+  "unterkunftZahlungRepository.korrigieren": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "eingabe.id = « uz:<id du contrat de vt2609-uk-03>:2026-11 » — même obstacle que klaerung. UnterkunftVertraege.jsx:148-166 (korrigieren(z)) agit sur z.id."
+  },
+  "unterkunftZahlungRepository.loeschen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "eingabe.id = « uz:<id du contrat de vt2609-uk-03>:2026-12 » — même obstacle que klaerung. UnterkunftVertraege.jsx:167-176 (zahlungLoeschen(z)) agit sur z.id."
+  },
+  "unterkunftZahlungRepository.erfassen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "eingabe.id = « uz:<id du contrat de vt2609-uk-03>:2026-11 » — même obstacle que klaerung/korrigieren/loeschen. UnterkunftVertraege.jsx:88-111 (erfassen(z)) agit sur z.id. SIGNALEMENT (même famille de danger que unterkuftEntscheidungRepository.entscheidungFesthalten, W29, retiré le 13.10) : la variante « monat-zu » de cette porte (eingabe.zahlung.bezahltAm=\"2026-12-04\" mais id suffixé « :2026-11 ») teste EXPRÈS un paiement fait en décembre pour une échéance de novembre déjà close — si un gabarit scopait la ligne par le mois de bezahltAm plutôt que par celui (inatteignable) de l'id, il viserait la MAUVAISE ligne (décembre, ouvert) et obtiendrait « ok » au lieu du refus « mois clos » attendu. N'ayant trouvé AUCUN champ fiable pour viser la bonne ligne, aucun gabarit n'est écrit — précisément pour ne pas risquer ce faux vert."
+  },
+  "unterkunftZahlungRepository.planen": {
+    "etat": "non",
+    "cause": "v",
+    "note": "Recherche exhaustive dans src/ (grep .planen( et ZahlungRepository.planen) : aucun appelant UI, seulement la définition src/modules/unterkunft/repository.js:1342. Seul unterkunftZahlungRepository.planErzeugen (génération automatique de tout un échéancier) est appelé depuis l'écran (UnterkunftVertraege.jsx:69-77) ; planen (une saisie manuelle d'UNE échéance) n'a pas de bouton."
+  },
+  "unterkunftZahlungRepository.planErzeugen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "eingabe.vertragId = « <id du contrat de vt2609-uk-03> » — valeur de remplacement. UnterkunftVertraege.jsx:69-77 (planErzeugen(v)) appelle avec v.id (résolu par la carte du Vertrag, trouvée par Unterkunft). Second obstacle, indépendant et suffisant à lui seul : bisMonat est LITTÉRALEMENT monthKey(new Date()) côté écran (:70) — jamais lu d'un champ — donc même si vertragId était résolu, eingabe.bisMonat (\"2026-12\") ne peut être forcé que si le mois réel du jeu coïncide par hasard avec \"aujourd'hui\"."
+  },
+  "befundRepository.befundAnlegen": {
+    "etat": "non",
+    "cause": "i",
+    "note": "Formulaire de création trouvé et praticable pour titel/besitzerRolle/frist/nachweis/belege/betrag (src/modules/statistik/components/Wirtschaft.jsx:248-274, aucun id requis). BLOCAGE : vorherWert et monat ne sont PAS des champs du formulaire — vorherWert:zeile?zeile.gewinn:null et monat:String(res.ankerKey||\"\").slice(0,7) (:266-268) viennent de la période COURANTE de l'écran StatistikBereich (PeriodSwitch, src/modules/statistik/components/StatistikBereich.jsx:204-219) dont la navigation n'offre que des flèches ‹/› PAS-À-PAS (verschiebe(), :194-200) et un bouton « Heute », AUCUN saut direct. Atteindre eingabe.daten.monat=\"2026-11\" depuis la période par défaut exigerait un compte de clics dérivé d'une différence de dates — arithmétique que le DSL ne sait pas faire. Même famille de blocage que lohnRepository.freigeben (W27)."
+  },
+  "befundRepository.aufgabeTrennen": {
+    "etat": "non",
+    "cause": "v",
+    "note": "Recherche exhaustive dans src/ (grep befundRepository.aufgabeTrennen) : aucun appelant hors de la définition (src/modules/statistik/repository.js). Confirmé par le dossier (schirmHints : « la porte n'a pas d'appelant dans l'app (Wirtschaft.jsx ne propose pas ce bouton) ») et par la recherche indépendante dans src/modules/statistik/components/Wirtschaft.jsx (seuls befundAnlegen, aufgabeVerknuepfen et befundAbschliessen y sont appelés)."
+  },
+  "befundRepository.aufgabeVerknuepfen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "eingabe.id = « {id du Befund posé par befundAnlegen} » — valeur de remplacement (règle 4, accolades). src/modules/statistik/components/Wirtschaft.jsx:603 (bouton, onClick={()=>ruf(()=>befundRepository.aufgabeVerknuepfen({id:b.id,akteur}),...)}) agit sur b.id, un Befund déjà existant — eingabe ne porte aucun autre champ (titel, etc.) pour viser la bonne carte."
+  },
+  "befundRepository.befundAbschliessen": {
+    "etat": "non",
+    "cause": "ii",
+    "note": "eingabe.id = « {id du Befund posé par befundAnlegen} » — valeur de remplacement. Wirtschaft.jsx:621 (bouton, onClick={()=>ruf(()=>befundRepository.befundAbschliessen({id:b.id,...}),...)}) même obstacle qu'aufgabeVerknuepfen ; nachherWert/grund sont bien lus d'un champ de la boîte mais inutiles sans pouvoir viser le Befund."
+  },
+  "befundRepository.befundWiedereroeffnen": {
+    "etat": "non",
+    "cause": "v",
+    "note": "Recherche exhaustive dans src/ (grep befundRepository.befundWiedereroeffnen) : aucun appelant hors de la définition. Confirmé par le dossier et par Wirtschaft.jsx (bouton absent)."
+  },
+  "befundRepository.befundZuruecknehmen": {
+    "etat": "non",
+    "cause": "v",
+    "note": "Recherche exhaustive dans src/ (grep befundRepository.befundZuruecknehmen) : aucun appelant hors de la définition. Confirmé par le dossier et par Wirtschaft.jsx (bouton absent)."
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "tag": "2027-01-06",
+  "kopf": null,
+  "gemessenAm": "2027-01-06T22:59:00.000Z",
+  "herkunft": "SCHNAPPSCHUSS-BANC-2027-01-04.json (veille nommée : le calendrier n'en a pas)",
+  "banc": {
+    "gesamt": 3,
+    "spielbar": 3,
+    "ausgeschlossen": 0,
+    "ordnung": 0
+  },
+  "schirm": {
+    "spielbar": 3,
+    "ausgeschlossen": 0,
+    "fehlerhaft": 0,
+    "ursachen": {}
+  },
+  "gespielt": 3,
+  "summe": {
+    "FAIL": 2,
+    "MONDE": 1
+  },
+  "dauer": {
+    "aufbau_ms": 105,
+    "gesten_ms": 6118,
+    "gesamt_ms": 6222
+  },
+  "klassen": {
+    "FAIL": 2,
+    "MONDE": 1
+  },
+  "ecarts": [
+    {
+      "id": "2027-01-06|lohn|freigabe-dezember|M01#regression",
+      "tor": "lohnRepository.freigeben",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "l'oracle attend « ok », le banc obtient « refus » : Lohn-Freigabe gesperrt: Jonas Weber — Psychologische Untersuchung (fehlt), Bahnarzt-Untersuchung (fehlt), Aufenthaltstitel und Arbeitserlaubnis (fehlt), Prüfungsschein (fehlt), Prüfungsschein 100 SI Sicherungsposten (fehlt), Prüfungsschein 150 SA Sakra (fehlt), Prüfungsschein 200 ARB Arbeiter (fehlt), Prüfungsschein 250 BAE Bahnerder (fehlt), Prüfungsschein 275 MO LF Monteur / Lokführer (fehlt), Prüfungsschein 300 SAS Schaltantragsteller (fehlt), Prüfungsschein 325 BÜP Bahnübergangsposten (fehlt), Prüfungsschein 350 HBÜP Hilfs-Bahnübergangsposten (fehlt), Prüfungsschein 375 HIB Hilfsbediener (fehlt), Prüfungsschein 400 ATWS BED ATWS-Bediener (fehlt), Prüfungsschein 425 WS HFE Weichenschließer / HFE (fehlt)"
+    },
+    {
+      "id": "2027-01-06|lohn|dezember-abschluss|2026-12#regression",
+      "tor": "abschlussRepository.schliessen",
+      "verdict": "FAIL",
+      "klasse": null,
+      "zitat": "contrôle(s) en échec : DOUBLE CLICK (deux appels en vol n'égalent pas un appel : file:doku-2iafq7k : {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK → absent ; file:doku-37yhixs : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK ; file:doku-40u2qrz : absent → {\"data\":\"data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAK)"
+    },
+    {
+      "id": "2027-01-06|lohn|datev-dezember|export#regression",
+      "tor": null,
+      "verdict": "MONDE",
+      "klasse": null,
+      "zitat": "0 ligne(s) au registre des Abzüge, aucune ne porte « DATEV de décembre égal au Lohn-Monat » ; 0 ligne(s) au Lohn-Monat 2027-01, aucune ne porte « le même fichier, les mêmes sommes »"
+    }
+  ],
+  "injouables": {
+    "ausgeschlossen": 0,
+    "beispiele": []
+  },
+  "vergleich": {
+    "PASS": 0,
+    "A": 1,
+    "B": 0,
+    "C": 0,
+    "K": 1,
+    "I": 0,
+    "M": 1,
+    "OFFEN": 0
+  }
+}

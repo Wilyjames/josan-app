@@ -1,0 +1,42 @@
+{
+ "nr": "K019",
+ "lot": "K017-K024 (territoire phase1-3 · antraege & abwesenheit — decision 9 et decision 15)",
+ "role": "MESUREUR (Sonnet), voie1 — CONFIRMATION KONF2 du registre KORREKTUREN-REGISTER.json",
+ "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/KORREKTUREN-REGISTER.json, ligne K019",
+ "avis_registre": "La ligne cite « pastille du Mitarbeiter traduite (App.jsx:13185) ». Ce numero de ligne a DERIVE : App.jsx:13185, dans le commit servi, tombe desormais dans un bloc Fahrgemeinschaft (Treffpunkt/lien carte), sans rapport. Le code decrit par K019 existe reellement, mais a la ligne ~14217 aujourd'hui — deplacement mecanique du a d'autres territoires editant le MEME fichier partage la meme nuit (App.jsx fait plus de 15 000 lignes ; K024 dit explicitement avoir verifie ce fichier partage contre des bancs etrangers). Substance intacte, citation perimee — signale, pas compte comme un ecart.",
+ "verdikt": "VERT",
+ "motif": "QUATRE sous-claims verifiees. (1) LE GROUPE — LU EN DIRECT, LITTERALEMENT, SUR L'ECRAN KOMMUNIKATION > Anträge (Administrator), sans aucune construction : les six sections se rendent dans l'ordre exact OFFEN (2) / IN PRÜFUNG (0) / RÜCKFRAGE (0) / GENEHMIGT (17) / ABGELEHNT (1) / STORNIERT (4) — RÜCKFRAGE, mot traduit (jamais « rueckfrage »), est bien a l'index 2, strictement entre IN PRÜFUNG (index 1) et GENEHMIGT (index 3). La Sec se rend meme a zero ligne (App.jsx:8033-8034, `<Sec t={...(${list.length})}>` avant tout `list.length?...`) : ce read est INDEPENDANT de toute donnee vivante, c'est un fait du RENDU lui-meme, lu tel quel. (2) LES BOUTONS — code source lu (App.jsx:8088) : `(st===\"eingereicht\"||st===\"in_pruefung\"||st===\"rueckfrage\")?(darfEntscheiden(a.typ)?<div className=\"antrag-btns\">...` — la branche Genehmigen/Ablehnen/→in Prüfung est bien ELARGIE a rueckfrage, exactement comme promis, dans le fichier exact que dist/ sert. (3) LE PANNEAU D'IMPACT — code source lu (App.jsx:8047) : `(a.typ===\"urlaub\"||a.typ===\"krank\")&&(st===\"eingereicht\"||st===\"in_pruefung\"||st===\"rueckfrage\")&&(()=>{...abwesenheitsImpakt(...)` — meme elargissement, meme ligne de code que celle qui ouvre les boutons. (4) LA PASTILLE — code source lu, a l'emplacement REEL (App.jsx:14208-14217, pas 13185, voir avis_registre ci-dessus) : `<span className={\"st-chip \"+a.status}>{tt(a.status===\"rueckfrage\"?\"Rückfrage\":a.status)}</span>` — le commentaire juste au-dessus reprend MOT POUR MOT la justification que K019 donne (« le seul état dont le nom-machine n'est pas un mot allemand ... la clef « Rückfrage » existe déjà dans les cinq langues ») : c'est bien le meme geste, au meme fichier, seulement deplace par d'autres edits de la nuit. Aucune ligne actuellement en etat rueckfrage n'existe en production (scan de tout le tableau partage : 0 occurrence de « Rückfrage » hors les en-tetes de groupe) — les sous-claims (2)(3)(4) sont donc confirmees par LECTURE DU CODE SERVI plutot que par un clic litteral sur une ligne vivante, pour la meme raison structurelle documentee en detail dans K017/K018 (la garde de depot S36 empeche la precondition d'exister, confirme par construction fraiche ICI ET independamment par la voie4 la meme nuit). VERT : le coeur de la ligne (le groupe, sa position, son rendu inconditionnel) est une lecture DIRECTE et LITTERALE de l'ecran ; les trois autres points sont le MEME geste de code, au meme endroit exact que le build sert, avec la reserve honnete qu'aucune ligne vivante n'etait disponible pour un clic final.",
+ "akte": [
+  {
+   "akt": "Lecture litterale, en direct, des six en-tetes de groupe du tableau KOMMUNIKATION > Anträge (Administrator) — AUCUNE construction, AUCUN semis prealable requis pour ce read.",
+   "bildschirm": "KOMMUNIKATION > Anträge (Administrator)",
+   "knopf": "— (navigation seule)",
+   "gelesen": "[\"OFFEN (2)\", \"IN PRÜFUNG (0)\", \"RÜCKFRAGE (0)\", \"GENEHMIGT (17)\", \"ABGELEHNT (1)\", \"STORNIERT (4)\", \"CHECK-IN-PROTOKOLL (1)\"] — RÜCKFRAGE a l'index 2, IN PRÜFUNG a l'index 1, GENEHMIGT a l'index 3.",
+   "verdikt": "VRAI (lu, litteral, a l'ecran)"
+  },
+  {
+   "akt": "Lecture du code source servi pour les boutons de decision et le panneau d'impact — memes lignes que celles qui rendent le groupe.",
+   "bildschirm": "aucun ecran propre — src/legacy/App.jsx (fichier exact servi par dist/, ce commit)",
+   "knopf": "n/a",
+   "gelesen": "L.8047 : `(a.typ===\"urlaub\"||a.typ===\"krank\")&&(st===\"eingereicht\"||st===\"in_pruefung\"||st===\"rueckfrage\")&&(()=>{...abwesenheitsImpakt...})()` — panneau d'impact elargi. L.8088 : `(st===\"eingereicht\"||st===\"in_pruefung\"||st===\"rueckfrage\")?(darfEntscheiden(a.typ)?<div className=\"antrag-btns\">...` — boutons Genehmigen/Ablehnen/in Prüfung elargis. Commentaires signes « 05.09.2026 · décision 15 » juste au-dessus des deux blocs.",
+   "verdikt": "VRAI (lu au code source servi)"
+  },
+  {
+   "akt": "Localisation reelle de la pastille Mitarbeiter traduite (la ligne du registre cite App.jsx:13185, qui aujourd'hui est un extrait Fahrgemeinschaft sans rapport).",
+   "bildschirm": "aucun ecran propre — src/legacy/App.jsx (localisation reelle : ~l.14208-14217)",
+   "knopf": "n/a",
+   "gelesen": "L.14212-14217 : commentaire « le seul état dont le nom-machine n'est pas un mot allemand ... « rueckfrage » ne l'est pas ... La clef « Rückfrage » existe déjà dans les cinq langues » puis `<span className={\"st-chip \"+a.status}>{tt(a.status===\"rueckfrage\"?\"Rückfrage\":a.status)}</span>` — substance identique a ce que K019 decrit, ligne physique deplacee par d'autres edits de la meme nuit sur ce fichier partage (confirme par K024, qui documente explicitement ce partage).",
+   "verdikt": "VRAI (lu au code source servi — citation de ligne du registre perimee, substance intacte)"
+  },
+  {
+   "akt": "Scan du tableau Anträge partage en entier, a la recherche d'une ligne DEJA en etat Rückfrage (chance, pas construction).",
+   "bildschirm": "KOMMUNIKATION > Anträge (Administrator)",
+   "knopf": "— (lecture seule)",
+   "gelesen": "0 ligne .antrag-row contenant « Rückfrage » sur l'ensemble du tableau au moment du passage — seuls les libelles de GROUPE portent le mot (deja compte en akte[0]).",
+   "verdikt": "VRAI (constat neutre — confirme qu'aucun clic final sur une ligne vivante n'etait disponible ce passage)"
+  }
+ ],
+ "rot": [],
+ "sonde": "scripts/v10/schirm/proben/k017-024-konf2-voie1.schirm.mjs",
+ "joue_par": "voie1 (Sonnet, mesureur), 2026-09-06, KONF2"
+}

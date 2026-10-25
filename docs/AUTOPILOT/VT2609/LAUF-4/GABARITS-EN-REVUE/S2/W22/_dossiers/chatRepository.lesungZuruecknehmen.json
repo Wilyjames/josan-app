@@ -1,0 +1,103 @@
+{
+ "tor": "chatRepository.lesungZuruecknehmen",
+ "herkunft": "src/diagnose/gate-sweep.json#chatRepository.lesungZuruecknehmen (src/modules/chat/repository.js:903)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "konvId": 5,
+  "michId": 5,
+  "basis": 3,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "mitarbeiter: ma:chat",
+  "master: verlauf",
+  "mitarbeiter: glocke",
+  "lohn: ma:chat"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|mitarbeiter|passage|chatRepository.lesungZuruecknehmen#kontrolle",
+  "akteur": {
+   "profil": "mitarbeiter",
+   "konto": "p-vt2609-m07"
+  },
+  "eingabe": {
+   "konvId": "b_23-11-29-11-26_b7",
+   "michId": "m07",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.chat:konv:*"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "mitarbeiter : la marque de lecture du lecteur (michId) sur tous les messages du fil : ils redeviennent non lus pour lui seul (chatRepository.lesungZuruecknehmen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|mitarbeiter|passage|chatRepository.lesungZuruecknehmen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "konvId",
+    "michId",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|mitarbeiter|falscher-akteur|chatRepository.lesungZuruecknehmen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "konvId",
+    "michId",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|mitarbeiter|veraltet|chatRepository.lesungZuruecknehmen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "konvId",
+    "michId",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-04|mitarbeiter|ohne-m2|chatRepository.lesungZuruecknehmen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "konvId",
+    "michId"
+   ]
+  },
+  {
+   "id": "2026-12-05|lohn|recht-entzogen|chatRepository.lesungZuruecknehmen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "konvId",
+    "michId",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

@@ -1,0 +1,13 @@
+{
+  "familie": "tor-auditMappeRepository-zurueckziehen",
+  "schirm": "auditmappe",
+  "braucht": ["id", "grund"],
+  "toren": ["auditMappeRepository.zurueckziehen"],
+  "schritte": [
+    { "waehle": "auditmappe.wahl", "wert": "$eingabe.id" },
+    { "klick": "[data-anker=\"auditmappe.zurueckziehen\"] summary", "nav": true },
+    { "fuelle": "[data-anker=\"auditmappe.zurueckziehen\"] input", "wert": "$eingabe.grund" },
+    { "klick": "[data-anker=\"auditmappe.zurueckziehen\"] button" }
+  ],
+  "anmerkung": "src/modules/audit/components/AuditMappe.jsx:290-293 (JosanWahl data-anker=\"auditmappe.wahl\", option value={m.id} — un VRAI id, pas une valeur de remplacement, ex. \"AM-20261209-0001\" — wert=$eingabe.id résout donc la bonne Mappe directement, sans passer par titel) → <details data-anker=\"auditmappe.zurueckziehen\"> fermé par défaut (:327-340, clic sur summary pour l'ouvrir) → input Grund (seul input du bloc) puis bouton \"Zurückziehen\" (seul bouton du bloc) → MAGASIN.zurueckziehen({id:mappe.id, basis:mappe.version, grund}) (:334). basis (la version) vient de la Mappe sélectionnée, pas d'un champ — déjà cohérente avec eingabe.basis puisque c'est la MÊME Mappe."
+}

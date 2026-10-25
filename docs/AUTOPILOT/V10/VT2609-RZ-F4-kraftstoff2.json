@@ -1,0 +1,215 @@
+{
+  "joue_le": "2026-09-11T15:39:40.184Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-kraftstoff",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-kraftstoff",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-26T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-kraftstoff",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-26|kraftstoff|9 · Beleg inférieur → dette au Kraftstoff-Konto (nr 1, nr 6) ; la retenue  : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-28|kraftstoff|8 · Tankbelege > 3 Tage : rappel : PASS — note : la carte ne portait pas le badge « Beleg fehlt seit N Tagen » (le badge ne se rend que si la Freigabe a une date de transaction) ; le rappel a bien été posé et RELU sur le compteur du bouton"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-02|kraftstoff|4 · OCR faux (nr 7), Beleg illisible puis nachgereicht (nr 19), Beleg mult : BLOCKED — 4/4 Belege (OCR nr 7, illisible nr 19, multiples nr 4 et 23) relus geprüft ; dépôt direct au Postfach : false ; détachement : null ; retrouvé au Papierkorb : false ; restauré : null ; les deux libellés comparés : false"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_planung_kraftstoff": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 23
+        },
+        "geste:2026-09-26|kraftstoff|9:belege": {
+          "nr1": "M03 Camille Perrin 🛠 VT2609-B01 Frankfurt 24.09.2026 06:00 Vorschlag: 0,00 € Freigegeben: 300,00 € Gesendet: 300,00 € 🧾 Beleg: 250,00 € ✓ geprüft · 06:00 ↩ Prüfung wieder öffnen 💬 Chat zur Transaktion (0) ▾",
+          "nr6": "M09 Mehmet Yıldız 🛠 VT2609-B02 Mannheim 25.09.2026 06:00 Vorschlag: 0,00 € Freigegeben: 400,00 € Gesendet: 400,00 € 🧾 Beleg: 300,00 € ✓ geprüft · 27.09.2026 06:00 ↩ Prüfung wieder öffnen 💬 Chat zur Transaktion (0) ▾"
+        },
+        "geste:2026-09-26|kraftstoff|9:konten": {
+          "lignes": [
+            "M09 Mehmet Yıldız -100,00 € Verlauf (1) ▾ Aufrechnung 💶 Vom Lohn abziehen",
+            "M03 Camille Perrin 0,00 € Verlauf (2) ▾ Aufrechnung"
+          ],
+          "toutes": 14,
+          "differenzen": []
+        },
+        "geste:2026-09-26|kraftstoff|9:abweichungen": {
+          "cartes": [
+            "🧾 M09 Mehmet Yıldız 100,00 € BELEGDIFFERENZ OFFEN ausgezahlt 400,00 € laut Beleg 300,00 € ✓ geprüft",
+            "🧾 M03 Camille Perrin 50,00 € BELEGDIFFERENZ AUSGEGLICHEN ⚖ LOHNABZUG · BESTAETIGT ausgezahlt 300,00 € laut Beleg 250,00 € ✓ geprüft"
+          ],
+          "differenzen": [
+            "🧾 M09 Mehmet Yıldız 100,00 € BELEGDIFFERENZ OFFEN ausgezahlt 400,00 € laut Beleg 300,00 € ✓ geprüft",
+            "🧾 M03 Camille Perrin 50,00 € BELEGDIFFERENZ AUSGEGLICHEN ⚖ LOHNABZUG · BESTAETIGT ausgezahlt 300,00 € laut Beleg 250,00 € ✓ geprüft"
+          ],
+          "rueckzahlungen": []
+        },
+        "geste:2026-09-26|kraftstoff|9:lohnabzug": {
+          "noetig": true,
+          "clic": true,
+          "zeile": "M09 Mehmet Yıldız -100,00 € Verlauf (1) ▾ Aufrechnung 💶 Vom Lohn abziehen"
+        },
+        "geste:2026-09-26|kraftstoff|9": {
+          "statut": "PASS",
+          "lu": {
+            "nr1": "M03 Camille Perrin 🛠 VT2609-B01 Frankfurt 24.09.2026 06:00 Vorschlag: 0,00 € Freigegeben: 300,00 € Gesendet: 300,00 € 🧾 Beleg: 250,00 € ✓ geprüft · 06:00 ↩ Prüfung wieder öffnen 💬 Chat zur Transaktion (0) ▾",
+            "nr6": "M09 Mehmet Yıldız 🛠 VT2609-B02 Mannheim 25.09.2026 06:00 Vorschlag: 0,00 € Freigegeben: 400,00 € Gesendet: 400,00 € 🧾 Beleg: 300,00 € ✓ geprüft · 27.09.2026 06:00 ↩ Prüfung wieder öffnen 💬 Chat zur Transaktion (0) ▾",
+            "ecart1": true,
+            "ecart6": true,
+            "konten_avant": [
+              "M09 Mehmet Yıldız -100,00 € Verlauf (1) ▾ Aufrechnung 💶 Vom Lohn abziehen",
+              "M03 Camille Perrin 0,00 € Verlauf (2) ▾ Aufrechnung"
+            ],
+            "konten_apres": [
+              "M09 Mehmet Yıldız -100,00 € Verlauf (1) ▾ Aufrechnung 💶 Vom Lohn abziehen",
+              "M03 Camille Perrin 0,00 € Verlauf (2) ▾ Aufrechnung"
+            ],
+            "belegdifferenzen": [
+              "🧾 M09 Mehmet Yıldız 100,00 € BELEGDIFFERENZ OFFEN ausgezahlt 400,00 € laut Beleg 300,00 € ✓ geprüft",
+              "🧾 M03 Camille Perrin 50,00 € BELEGDIFFERENZ AUSGEGLICHEN ⚖ LOHNABZUG · BESTAETIGT ausgezahlt 300,00 € laut Beleg 250,00 € ✓ geprüft"
+            ],
+            "rueckzahlungen_des_deux": [],
+            "lohnabzug": {
+              "noetig": true,
+              "clic": true,
+              "zeile": "M09 Mehmet Yıldız -100,00 € Verlauf (1) ▾ Aufrechnung 💶 Vom Lohn abziehen"
+            }
+          },
+          "grund": ""
+        },
+        "geste:2026-09-28|kraftstoff|8:avant": {
+          "banniere": "🚨 1 Tankbeleg(e) FEHLEN — Geld ist ausgezahlt: M09 Mehmet Yıldız → Belege & Konten",
+          "kandidaten": [
+            {
+              "i": 0,
+              "tage": null,
+              "knopf": "🔔 Erinnern (1× erinnert)",
+              "texte": "M09 Mehmet Yıldız 🛠 VT2609-B02 Mannheim 🧾 BELEG FEHLT SEIT 4 TAGEN 24.09.2026 06:02 Vorschlag: — Freigegeben: 350,00 € Gesendet: 350,00 € 🔔 Erinnern (1× erinnert) 🚫 Beleg verloren Erinnerung ohne "
+            }
+          ]
+        },
+        "geste:2026-09-28|kraftstoff|8:apres": {
+          "knopf": "🔔 Erinnern (1× erinnert)",
+          "toast": [],
+          "carte": "M09 Mehmet Yıldız 🛠 VT2609-B02 Mannheim 🧾 BELEG FEHLT SEIT 4 TAGEN 24.09.2026 06:02 Vorschlag: — Freigegeben: 350,00 € Gesendet: 350,00 € 🔔 Erinnern (1× erinnert) 🚫 Beleg verloren Erinnerung ohne Blockade — neue Anfr",
+          "toasts_vus": []
+        },
+        "geste:2026-09-28|kraftstoff|8": {
+          "statut": "PASS",
+          "lu": {
+            "banniere": "🚨 1 Tankbeleg(e) FEHLEN — Geld ist ausgezahlt: M09 Mehmet Yıldız → Belege & Konten",
+            "cible_avant": {
+              "i": 0,
+              "tage": null,
+              "knopf": "🔔 Erinnern (1× erinnert)",
+              "texte": "M09 Mehmet Yıldız 🛠 VT2609-B02 Mannheim 🧾 BELEG FEHLT SEIT 4 TAGEN 24.09.2026 06:02 Vorschlag: — Freigegeben: 350,00 € Gesendet: 350,00 € 🔔 Erinnern (1× erinnert) 🚫 Beleg verloren Erinnerung ohne "
+            },
+            "apres": {
+              "knopf": "🔔 Erinnern (1× erinnert)",
+              "toast": [],
+              "carte": "M09 Mehmet Yıldız 🛠 VT2609-B02 Mannheim 🧾 BELEG FEHLT SEIT 4 TAGEN 24.09.2026 06:02 Vorschlag: — Freigegeben: 350,00 € Gesendet: 350,00 € 🔔 Erinnern (1× erinnert) 🚫 Beleg verloren Erinnerung ohne Blockade — neue Anfr",
+              "toasts_vus": []
+            },
+            "compteur_lu": true
+          },
+          "grund": "note : la carte ne portait pas le badge « Beleg fehlt seit N Tagen » (le badge ne se rend que si la Freigabe a une date de transaction) ; le rappel a bien été posé et RELU sur le compteur du bouton"
+        },
+        "geste:2026-10-02|kraftstoff|4:cartes": {
+          "c7": "M06 Andrei Popescu 🛠 VT2609-B02 Mannheim 29.09.2026 06:00 Vorschlag: 0,00 € Freigegeben: 350,00 € Gesendet: 350,00 € 🧾 Beleg: 350,00 € ✓ geprüft · 01.10.2026 06:00 ↩ Prüfung wieder öffnen 💬 Chat zur Transaktion (0) ▾",
+          "c19": "M01 Jonas Weber 🛠 VT2609-B05 Darmstadt 24.09.2026 06:05 Vorschlag: 0,00 € Freigegeben: 200,00 € Gesendet: 200,00 € 🧾 Beleg: 200,00 € ✓ geprüft · 26.09.2026 06:00 ↩ Prüfung wieder öffnen 💬 Chat zur Transaktion (0) ▾",
+          "c4": "M01 Jonas Weber 🛠 VT2609-B01 Frankfurt 01.10.2026 06:00 Vorschlag: 13,37 € Freigegeben: 300,00 € Gesendet: 300,00 € 🧾 Beleg: 300,00 € ✓ geprüft · 03.10.2026 06:00 ↩ Prüfung wieder öffnen 💬 Chat zur Transaktion (0) ▾",
+          "c23": "M07 Kamil Nowak 🛠 VT2609-B06 Nürnberg 01.10.2026 06:00 Vorschlag: 0,00 € Freigegeben: 250,00 € Gesendet: 250,00 € 🧾 Beleg: 250,00 € ✓ geprüft · 03.10.2026 06:00 ↩ Prüfung wieder öffnen 💬 Chat zur Transaktion (0) ▾",
+          "casVus": {
+            "nr7_ocr_geprueft": true,
+            "nr19_geprueft": true,
+            "nr4_geprueft": true,
+            "nr23_geprueft": true
+          }
+        },
+        "navi_wahl_planung_baustellen_postfach": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 23
+        },
+        "geste:2026-10-02|kraftstoff|4:depot": {
+          "navPost": true,
+          "ouvert": false,
+          "modeOk": true,
+          "note": "VT2609-F4 Tankbeleg direkt (geste libre 02.10)",
+          "datei_eingaben": 2,
+          "datei_gewaehlt": true,
+          "toast": [],
+          "zeile": null
+        },
+        "geste:2026-10-02|kraftstoff|4:wording": {
+          "direkt": null,
+          "anfrage": {
+            "texte": "🗑 Diesen Tankbeleg wirklich entfernen? × M03 Camille Perrin · 300,00 € · VT2609-B01 Frankfurt Der Beleg gehört zu einer Kraftstoff-Anfrage des Mitarbeiters: nur die Zuordnung zu dieser Baustelle wird aufgehoben, der Beleg und seine Datei bleiben bestehen. Der Betrag zählt danach nicht mehr auf diese Baustelle. Abbrechen Ja, Zuordnung aufheben",
+            "boutons": [
+              "×",
+              "Abbrechen",
+              "Ja, Zuordnung aufheben"
+            ]
+          }
+        },
+        "geste:2026-10-02|kraftstoff|4:detache": null,
+        "geste:2026-10-02|kraftstoff|4:papierkorb": {
+          "present": false
+        },
+        "geste:2026-10-02|kraftstoff|4:recover": null,
+        "geste:2026-10-02|kraftstoff|4": {
+          "statut": "BLOCKED",
+          "lu": {
+            "casVus": {
+              "nr7_ocr_geprueft": true,
+              "nr19_geprueft": true,
+              "nr4_geprueft": true,
+              "nr23_geprueft": true
+            },
+            "depot": {
+              "zeile": null,
+              "toast": []
+            },
+            "wording": {
+              "direkt": null,
+              "anfrage": {
+                "texte": "🗑 Diesen Tankbeleg wirklich entfernen? × M03 Camille Perrin · 300,00 € · VT2609-B01 Frankfurt Der Beleg gehört zu einer Kraftstoff-Anfrage des Mitarbeiters: nur die Zuordnung zu dieser Baustelle wird aufgehoben, der Beleg und seine Datei bleiben bestehen. Der Betrag zählt danach nicht mehr auf diese Baustelle. Abbrechen Ja, Zuordnung aufheben",
+                "boutons": [
+                  "×",
+                  "Abbrechen",
+                  "Ja, Zuordnung aufheben"
+                ]
+              }
+            },
+            "detache": null,
+            "papierkorb": {
+              "present": false
+            },
+            "recover": null,
+            "mot_compare": false
+          },
+          "grund": "4/4 Belege (OCR nr 7, illisible nr 19, multiples nr 4 et 23) relus geprüft ; dépôt direct au Postfach : false ; détachement : null ; retrouvé au Papierkorb : false ; restauré : null ; les deux libellés comparés : false"
+        },
+        "schreibungen_am_ende": {
+          "ok": true,
+          "sekunden": 0,
+          "inFlight": 0
+        },
+        "karten_am_ende": 22
+      },
+      "console_erreurs": []
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+{
+ "tor": "zeitbefundRepository.abrechnungZuruecknehmen",
+ "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.abrechnungZuruecknehmen (src/modules/zeitbefund/repository.js:719)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "id": 6,
+  "abrechnungId": 6,
+  "akteur": 6,
+  "rolle": 6,
+  "grund": 6,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "einsatzleiter: lohnmonat",
+  "lohn: lohnmonat",
+  "master: verlauf",
+  "lohn: glocke",
+  "statistiker: lohnmonat",
+  "gf: lohnmonat"
+ ],
+ "exemplePassage": {
+  "id": "2026-12-04|lohn|passage|zeitbefundRepository.abrechnungZuruecknehmen#kontrolle",
+  "akteur": {
+   "profil": "lohn",
+   "konto": "p-rolle-lohn"
+  },
+  "eingabe": {
+   "id": "t:2026-11-26|p:jonas-weber",
+   "abrechnungId": "<id du décompte posé par abrechnungSetzen>",
+   "akteur": "Sabine Krug",
+   "rolle": "lohn",
+   "grund": "Beleg nachträglich widersprüchlich, Minuten werden neu geprüft",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:zeitbefunde"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Sabine Krug : la reprise d'un décompte (posé par abrechnungSetzen ou abrechnungNachtragen) : l'entrée reste (append-only), marquée zurueckgenommen avec son motif (zeitbefundRepository.abrechnungZuruecknehmen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-12-04|einsatzleiter|recht-entzogen|zeitbefundRepository.abrechnungZuruecknehmen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "abrechnungId",
+    "akteur",
+    "rolle",
+    "grund",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "ze-abr-zurueck"
+   ]
+  },
+  {
+   "id": "2026-12-04|lohn|monat-zu|zeitbefundRepository.abrechnungZuruecknehmen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "abrechnungId",
+    "akteur",
+    "rolle",
+    "grund"
+   ],
+   "rezeptAnker": [
+    "ze-abr-zurueck"
+   ]
+  },
+  {
+   "id": "2026-12-04|lohn|ohne-grund|zeitbefundRepository.abrechnungZuruecknehmen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "abrechnungId",
+    "akteur",
+    "rolle",
+    "grund",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "ze-abr-zurueck"
+   ]
+  },
+  {
+   "id": "2026-12-04|lohn|passage|zeitbefundRepository.abrechnungZuruecknehmen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "abrechnungId",
+    "akteur",
+    "rolle",
+    "grund",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "ze-abr-zurueck"
+   ]
+  },
+  {
+   "id": "2026-12-04|statistiker|falscher-akteur|zeitbefundRepository.abrechnungZuruecknehmen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "abrechnungId",
+    "akteur",
+    "rolle",
+    "grund",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "ze-abr-zurueck"
+   ]
+  },
+  {
+   "id": "2026-12-04|gf|veraltet|zeitbefundRepository.abrechnungZuruecknehmen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "abrechnungId",
+    "akteur",
+    "rolle",
+    "grund",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "ze-abr-zurueck"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

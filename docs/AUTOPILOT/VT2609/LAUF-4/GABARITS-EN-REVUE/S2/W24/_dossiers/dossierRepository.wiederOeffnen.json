@@ -1,0 +1,173 @@
+{
+ "tor": "dossierRepository.wiederOeffnen",
+ "herkunft": "src/diagnose/gate-sweep.json#dossierRepository.wiederOeffnen (src/modules/smart/dossierRepository.js:211)",
+ "gestenSansRecette": 9,
+ "eingabeKeysFrequence": {
+  "id": 9,
+  "wer": 9,
+  "rolle": 9,
+  "jetzt": 9,
+  "grund": 9,
+  "version": 9,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "master: Lage › Dossier › Wieder öffnen",
+  "master: verlauf",
+  "mitarbeiter: Lage › Dossier › Wieder öffnen",
+  "master: Lage › Dossier › Aufschieben",
+  "master: Lage › Dossier › Entscheiden",
+  "master: Lage › Dossier › Lösung bestätigen"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-28|master|passage|dossierRepository.wiederOeffnen#kontrolle",
+  "akteur": {
+   "profil": "master",
+   "konto": "p-rolle-master"
+  },
+  "eingabe": {
+   "id": "<id du dossier du fait beleg_fehlt:VT2609-B04>",
+   "wer": "Wilfrid Nya",
+   "rolle": "master",
+   "jetzt": "2026-11-28T10:00:00.000Z",
+   "grund": "LAUF 4, essai : Beleg war doch nicht der richtige",
+   "version": 2
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Wilfrid Nya : rouvre un dossier erledigt ou aufgeschoben, avec son motif, par les chemins de retour de la Koordination ; la décision reste dans la chronique (dossierRepository.wiederOeffnen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-28|master|recht-entzogen|dossierRepository.wiederOeffnen#kontrolle",
+   "profil": "master",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "rolle",
+    "jetzt",
+    "grund",
+    "version"
+   ]
+  },
+  {
+   "id": "2026-11-28|master|ohne-g0|dossierRepository.wiederOeffnen#kontrolle",
+   "profil": "master",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "rolle",
+    "jetzt",
+    "grund",
+    "version"
+   ]
+  },
+  {
+   "id": "2026-11-28|master|passage|dossierRepository.wiederOeffnen#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "rolle",
+    "jetzt",
+    "grund",
+    "version"
+   ]
+  },
+  {
+   "id": "2026-11-28|mitarbeiter|falscher-akteur|dossierRepository.wiederOeffnen#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "rolle",
+    "jetzt",
+    "grund",
+    "version"
+   ]
+  },
+  {
+   "id": "2026-11-28|master|veraltet|dossierRepository.wiederOeffnen#kontrolle",
+   "profil": "master",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "rolle",
+    "jetzt",
+    "grund",
+    "version",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-28|master|ohne-r2|dossierRepository.aufschieben#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "rolle",
+    "jetzt",
+    "grund",
+    "version"
+   ]
+  },
+  {
+   "id": "2026-11-28|master|ohne-r2|dossierRepository.entscheiden#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "rolle",
+    "jetzt",
+    "grund",
+    "version"
+   ]
+  },
+  {
+   "id": "2026-11-28|master|ohne-r2|dossierRepository.loesungBestaetigen#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "rolle",
+    "jetzt",
+    "grund",
+    "version"
+   ]
+  },
+  {
+   "id": "2026-12-04|master|ohne-m2|dossierRepository.wiederOeffnen#kontrolle",
+   "profil": "master",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "wer",
+    "rolle",
+    "jetzt",
+    "grund",
+    "version"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

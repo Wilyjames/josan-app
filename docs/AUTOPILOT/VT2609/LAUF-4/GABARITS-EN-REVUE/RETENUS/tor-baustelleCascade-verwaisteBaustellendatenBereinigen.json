@@ -1,0 +1,20 @@
+{
+  "familie": "tor-baustelleCascade-verwaisteBaustellendatenBereinigen",
+  "schirm": "diagnose",
+  "braucht": [],
+  "toren": [
+    "baustelleCascade.verwaisteBaustellendatenBereinigen"
+  ],
+  "schritte": [
+    {
+      "warte": "dg.master-schalter"
+    },
+    {
+      "klick": ".mat-admin-danger .dg-tools button.btn-mini.red:has-text(\"Verwaiste Baustellendaten löschen\")"
+    },
+    {
+      "bestaetige": true
+    }
+  ],
+  "anmerkung": "Chemin : vue diagnose (master seul, src/lib/roles.js:222 ; aucun onglet, les sections sont rendues à plat, src/modules/diagnose/components/DiagnoseView.jsx:1001-1006) › section 🔐 « ADMINISTRATOR — DASHBOARDS ZURÜCKSETZEN » (DiagnoseView.jsx:1397) › bouton « Verwaiste Baustellendaten löschen » (DiagnoseView.jsx:1402) → baustellenWaisenLeeren (DiagnoseView.jsx:873-910) : verwaisteBaustellenFinden(props.data?.weeks) (l.880), boîte frage avec le mot LÖSCHEN (l.889-896, wort l.896), puis la porte verwaisteBaustellendatenBereinigen(props.data?.weeks, { wer: adminName() }) (l.902). Ancres : « dg.master-schalter » = data-anker de la section MASTER-SCHALTER (DiagnoseView.jsx:1006), attendu comme témoin que la vue est montée ; le bouton n'a ni data-anker ni id : sélecteur CSS sur sa structure .mat-admin-danger > .kf-lt-akt.dg-tools > button.btn-mini.red (DiagnoseView.jsx:1399-1402) et son libellé exact tt(\"Verwaiste Baustellendaten löschen\") (rendu tel quel en de : src/i18n.js:2833-2835 tt renvoie la clef quand LANG vaut de) — trois boutons rouges partagent la classe (l.1401-1403), le libellé départage. « bestaetige » : la boîte de la maison (src/components/Bestaetigen.jsx:76-78 .modal-bg.frage-box ; mot dans .frage-lbl b l.121-124, champ input.frage-voll[placeholder=mot] l.126-130, validation .m-actions button.btn-prim l.134-157, okLabel « Baustellendaten bereinigen »). Recette de la maison : scripts/v10/schirm/proben/be/master-2.mjs:213 (ADMIN_KNOPF.waisen = rang 1 de .mat-admin-danger .dg-tools) et :2719-2900 (S185 master-baustellen-waisen : clic, boîte LÖSCHEN, frageBestaetigen, rechargement). Aucune valeur du geste n'est lue : la porte prend les semaines CHARGÉES par l'écran (props.data?.weeks) et le nom de session, pas eingabe.weeks / eingabe.wer. Si le balayage ne trouve rien, aucune boîte ne s'ouvre (l.881, toast seul) et le pas bestaetige échoue sans rien écrire."
+}

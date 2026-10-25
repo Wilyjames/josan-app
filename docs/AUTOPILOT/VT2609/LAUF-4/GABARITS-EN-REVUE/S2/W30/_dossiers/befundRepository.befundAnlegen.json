@@ -1,0 +1,167 @@
+{
+ "tor": "befundRepository.befundAnlegen",
+ "herkunft": "src/diagnose/gate-sweep.json#befundRepository.befundAnlegen (src/modules/statistik/befunde.js:105)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "daten": 5,
+  "akteur": 5,
+  "basis": 2,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "statistiker: defizit",
+  "master: verlauf",
+  "verwaltung: glocke",
+  "qm: defizit",
+  "gf: defizit"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle",
+  "akteur": {
+   "profil": "statistiker",
+   "konto": "p-rolle-statistiker"
+  },
+  "eingabe": {
+   "daten": {
+    "titel": "Fremdleistung Technik B04 prüfen",
+    "baustelle": "VT2609-B04 Saarbrücken",
+    "besitzerRolle": "verwaltung",
+    "frist": "2026-12-07",
+    "nachweis": "Rechnung RE-VT2609-9004 gegen die Fremdleistung abgeglichen",
+    "ausVergleich": false,
+    "belege": [
+     {
+      "art": "rechnung",
+      "id": "RE-VT2609-9004"
+     }
+    ],
+    "betrag": 2400,
+    "vorherWert": -3200,
+    "monat": "2026-11"
+   },
+   "akteur": "Jonas Reuter"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Jonas Reuter : un Befund (suggestion suivie avec titre, Baustelle, propriétaire, délai, preuve de correction) dans state:statistik_befunde (befundRepository.befundAnlegen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-30|statistiker|passage|befundRepository.befundAnlegen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "daten",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-11-30|qm|falscher-akteur|befundRepository.befundAnlegen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "daten",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-30|gf|veraltet|befundRepository.befundAnlegen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "daten",
+    "akteur",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-30|statistiker|recht-entzogen|befundRepository.befundAnlegen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "daten",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-03|statistiker|monat-zu|befundRepository.befundAnlegen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "daten",
+    "akteur"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-30|statistiker|funktion|wi-r2#v3",
+   "rezept": {
+    "familie": "u-wirtschaft.schirm.mjs",
+    "anker": [
+     "wi-r2"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-30",
+    "mitarbeiter": "M10",
+    "baustelle": "VT2609-B02 Mannheim",
+    "anr": "A9001002",
+    "schicht": "06:00-18:00",
+    "text": "VT2609 · Wirtschaft — trois niveaux d'Erlös, la complétude avant le mot déficit, la descente par identifiants, le simulateur (update 9) › « Befund anlegen » refuse en le disant tant qu'une des cinq obligations manque"
+   }
+  },
+  {
+   "id": "2026-12-16|statistiker|befund|B08#woche3",
+   "rezept": {
+    "familie": "befund",
+    "schirm": "defizit › wirtschaft",
+    "schritte": [
+     {
+      "klick": "wirtschaft.befund.anlegen"
+     }
+    ],
+    "quelle": "Wirtschaft.jsx:569 : bouton « wirtschaft.befund.anlegen » ; la vue defizit porte l ecran Wirtschaft"
+   },
+   "eingabe": {
+    "baustelle": "VT2609-B08 Ludwigshafen",
+    "titel": "Zwei Einzelfahrten in der Woche von B08: M04 aus Frankfurt und M10 aus Mannheim fahren allein, gegen das Budget prüfen",
+    "besitzerRolle": "einsatzleiter",
+    "frist": "2026-12-18",
+    "nachweis": "Am 18.12 liegt eine Fahrgemeinschaft Mannheim–Ludwigshafen vor oder die Einsatzleitung begründet, warum nicht",
+    "betrag": null,
+    "belege": [],
+    "monat": "2026-12"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "statistiker",
+   "funktion": "Wirtschaft — trois niveaux d'Erlös, la complétude avant le mot déficit, la descente par identifiants, le simulateur (update 9) › « Befund anlegen » refuse en le disant tant qu'une des cinq obligations manque",
+   "input": "Sur la même Baustelle, ouvrir wirtschaft.befund.form sans remplir titre, cause, effet, propriétaire ou délai ; puis poser une cause « bestätigt » sur…",
+   "anker": "wi-r2",
+   "szenario": "U|wirtschaft|wi-r2"
+  },
+  {
+   "profil": "statistiker",
+   "funktion": "Wirtschaft — trois niveaux d'Erlös, la complétude avant le mot déficit, la descente par identifiants, le simulateur (update 9) › Le simulateur calcule au bouton et n'écrit rien",
+   "input": "Renseigner wirtschaft.simulator.naechte, preis-nacht, fahrten et kosten-fahrt, puis wirtschaft.simulator.rechnen ; recommencer avec une entrée vide.",
+   "anker": "wi-r3",
+   "szenario": "U|wirtschaft|wi-r3"
+  }
+ ]
+}

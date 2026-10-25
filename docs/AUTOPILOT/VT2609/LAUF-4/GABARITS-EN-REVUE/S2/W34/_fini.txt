@@ -1,0 +1,41 @@
+S2 · W34 · fini
+
+Aucun défaut de l'app croisé dans le périmètre lu de ce lot. Aucune porte destructrice/irréversible
+de masse rencontrée — pas de sous-dossier destructeur/.
+
+Chiffres (fenêtre complète, _outils/regress.mjs, avant=_vide, après=W34) :
+jouables 3183 -> 3193 ; devenus jouables 10 ; DEVENUS FAUTIFS 0 ; fautes nouvelles sur gestes déjà
+fautifs 0.
+trockensplit.mjs : nurTrocken 288 -> 288, 0 quitte.
+semaine.mjs (durchfuehrungRepository.alleDurchgefuehrt) : 4/5 OK, 1 ÉCART (monat-zu, test de refus de
+mois clos — la semaine visée est délibérément décalée pour déclencher le refus attendu, pas un défaut
+du gabarit).
+ancres.mjs : faux positifs documentés sur ${eingabe.x} (non résolu par l'outil).
+pruefen.mjs --rezepte : aucune ligne « gabarit refusé ».
+
+2 gabarits écrits (2 portes) :
+- klaerungRepository.fragen — écran ln, onglet Präsenz (Zeiterfassung embarquée), carte .ln-card
+  ciblée par Baustelle en clair, bouton « Fragen » ciblé par position (sibling du textarea) pour éviter
+  la collision de texte avec le bouton déclencheur « Einsatzleitung fragen ». Doute assumé et
+  documenté : pas de date affichée dans eingabe pour distinguer plusieurs cartes de la même Baustelle
+  dans la semaine (DAYS_S traduit, pas une ancre stable).
+- durchfuehrungRepository.alleDurchgefuehrt — même famille que bestaetigungRepository.wocheBestaetigen
+  (W32) : bouton de masse à ancre réelle, confirmation sans champ de saisie, eintraege calculé par
+  l'écran (pas une sélection manuelle).
+
+10 portes non écrites — détail ligne à ligne dans _registre.txt :
+- durchfuehrungRepository.sakraMeldung (i, AVEC RISQUE DE FAUX VERT EXPLICITE, refusé par prudence) :
+  même limite structurelle que durchfuehrungRepository.setzen (porte à deux branches selon status,
+  un seul gabarit possible par porte) MAIS sans le filet de sécurité du bouton désactivé — les deux
+  boutons (🟢 anwesend / 🔴 abwesend) écrivent TOUJOURS, donc jouer la mauvaise branche écrirait
+  réellement la mauvaise valeur. Décliné pour ne pas risquer un faux vert sur la minorité (1/6 gestes).
+- fgProblemRepository.melden/geklaert/wiederOeffnen (ii) : appelants réels trouvés et vérifiés pour
+  les trois (ma:profil et fahrgemeinschaft), mais chaque eingabe ne porte qu'un id de remplacement
+  (ou, pour melden, un texte qui enfouit le Baustelle/datum sans que le DSL puisse les en extraire).
+- dokumentregisterRepository.ablegen/ablegenViele/ficheZuruecknehmen (v) : alias vérifié
+  (registerRepository.js, même piège qu'en W31) — aucun appelant UI nulle part dans src/ pour les
+  trois ; ablegenViele n'est appelée que par le pipeline de semis automatique (registerSaat.js).
+- klaerungRepository.abschliessen/antworten (ii) : appelants réels trouvés (fil de clarification, écrans
+  ln et durchfuehrung) mais eingabe ne porte ni le texte de la question ni weekTag/bi/tag pour
+  retrouver le bon fil — id de remplacement.
+- kanalRepository.pinnen (ii) : id de remplacement, aucun champ ne porte le texte du message.

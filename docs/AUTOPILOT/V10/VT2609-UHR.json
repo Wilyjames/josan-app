@@ -1,0 +1,127 @@
+{
+  "joue_le": "2026-09-10T19:19:36.955Z",
+  "rapport": "VT2609-UHR.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre vt2609-uhr",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "vt2609-uhr",
+      "origine": "VT2609 · horloge de test (KAMPAGNE.md, temps compressé décidé par Wilfrid le 10.09 au soir)",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "JOSAN_V10_UHR est posée (2026-09-24T06:00:00+02:00)"
+        },
+        {
+          "ok": true,
+          "phrase": "window.__josanUhr est installée dans la page"
+        },
+        {
+          "ok": true,
+          "phrase": "la page croit être le 2026-09-24 (lu 2026-09-24T04:00:02.111Z)"
+        },
+        {
+          "ok": true,
+          "phrase": "instanceof Date et Date.parse restent intacts"
+        },
+        {
+          "ok": true,
+          "phrase": "au plus 2 rafraîchissements du jeton en 40 s sous l'horloge feinte (lu 0)"
+        },
+        {
+          "ok": true,
+          "phrase": "la session n'est pas déclarée périmée par la page"
+        },
+        {
+          "ok": true,
+          "phrase": "l'heure s'avance à 18:12 en cours de page (lu 2026-09-24T16:12:00.000Z)"
+        }
+      ],
+      "mesures": {
+        "horloge": {
+          "da": true,
+          "heute": "Thu Sep 24 2026 06:00:02",
+          "iso": "2026-09-24T04:00:02.111Z",
+          "echt": "2026-09-10T19:19:44.236Z",
+          "instanz": true,
+          "parse": 1767225600000
+        },
+        "netz_40s": {
+          "token": 0,
+          "rest": 95,
+          "abgelaufen": false
+        },
+        "nach_sprung": "2026-09-24T16:12:00.000Z"
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "VERT",
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 2,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · JOSAN"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-10T20:01:58.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "joue_le": "2026-09-11T01:00:14.009Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-m09",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-25T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-25|mitarbeiter|23#sonstige · Sonstiger Antrag demande : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-09-25|mitarbeiter|23#tausch · Tausch demande, premier anneau ouvert : PASS"
+        }
+      ],
+      "mesures": {
+        "geste:2026-09-25|mitarbeiter|23#sonstige": {
+          "statut": "PASS",
+          "lu": {
+            "avant": {
+              "lignes": [
+                "🏖 İzin / devamsızlık Urlaub · 2026-10-05→2026-10-05 ONAYLANDI",
+                "🤒 Hastalık raporu (AU) Krank 2026-09-30 · 2026-09-30→2026-09-30 ONAYLANDI"
+              ]
+            },
+            "apres": {
+              "lignes": [
+                "🏖 İzin / devamsızlık Urlaub · 2026-10-05→2026-10-05 ONAYLANDI",
+                "🤒 Hastalık raporu (AU) Krank 2026-09-30 · 2026-09-30→2026-09-30 ONAYLANDI",
+                "📝 Diğer talep Arbeitshose Groesse 50 fehlt seit einer Woche (VT2609 geste libre) GÖNDERİLDİ"
+              ]
+            }
+          },
+          "grund": ""
+        },
+        "geste:2026-09-25|mitarbeiter|23#tausch": {
+          "statut": "PASS",
+          "lu": {
+            "schicht": {
+              "ok": true,
+              "texte": "24.09.26 · VT2609-B02 Mannheim · 06:00"
+            },
+            "kollege": {
+              "ok": true,
+              "texte": "M10 Tobias Reim"
+            },
+            "apres": [
+              "🔄 Vardiya değişimi MESLEKTAŞIN ONAYINI BEKLİYOR VT2609 geste libre - tausch avec Tobias, raison familiale"
+            ],
+            "ligne": "🔄 Vardiya değişimi MESLEKTAŞIN ONAYINI BEKLİYOR VT2609 geste libre - tausch avec Tobias, raison familiale"
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "nr": "K056",
+  "titre": "La boîte se classe à l'écran, une seule fois pour deux écrans — BerichtEingang.jsx partagé",
+  "role": "MESUREUR (Sonnet), voie4 — CONFIRMATION A L'ECRAN",
+  "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/KORREKTUREN-REGISTER.json (K056)",
+  "verdikt": "VERT",
+  "motif": "Le MÊME rapport (même id, même titre, même statut, même ligne « gelesen von ») est visible dans GfCockpit ▸ Berichte ET TeamleiterBereich ▸ Koordination — c'est la preuve à l'écran d'un composant partagé, pas deux boîtes qui pourraient diverger. Côté GF, la barre de classement complète est présente : filtre Status, filtre Abteilung, tri, recherche, ET le compte par état (« 1 Neu » lu en direct après le dépôt). Le chip d'état (BerichtChips, cinq listes) est identique aux deux écrans. Ouvrir le rapport (📖 Lesen) le marque lu (K054) — vérifié « best-effort » au sens où le lecteur qui n'a PAS le droit de lire (l'auteur, Fuhrpark) voit quand même SES propres rapports dans sa Todo-Ecke sans jamais être bloqué par l'absence du droit `berichte_lesen`.",
+  "akte": [
+    {
+      "akt": "Lecture de la barre de classement (data-testid bericht-f-status/abteilung/sort/suche) et du compteur, juste après le dépôt du témoin.",
+      "bildschirm": "GESCHÄFTSFÜHRUNG > Berichte",
+      "knopf": "(aucun — lecture)",
+      "gelesen": "Les quatre filtres sont présents ; le compteur affiche « 1 Neu ».",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Lecture du même rapport (par son titre) dans le cockpit Teamleiter, après bascule de profil.",
+      "bildschirm": "KOORDINATION > Koordination",
+      "knopf": "(aucun — lecture)",
+      "gelesen": "Le rapport est visible avec le MÊME statut et la MÊME ligne « gelesen von » que côté GF — un seul composant, pas une seconde boîte qui pourrait diverger.",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "L'auteur (Fuhrpark, sans berichte_lesen) consulte sa propre Todo-Ecke.",
+      "bildschirm": "MEINE AUFGABEN > Meine Aufgaben",
+      "knopf": "(aucun — lecture)",
+      "gelesen": "Le rapport de Fuhrpark apparaît dans « Meine Berichte » sans qu'aucun refus de droit ne bloque l'affichage — best-effort confirmé : l'absence du droit de lire la boîte GÉNÉRALE n'empêche jamais de voir SES PROPRES rapports.",
+      "verdikt": "VERT"
+    }
+  ],
+  "rot": [],
+  "sonde": "scripts/v10/schirm/proben/k052-063-konf2-voie4.schirm.mjs",
+  "joue_par": "voie4 (Sonnet, mesureur), 06.09.2026 — session réelle via coffre DPAPI, port 4197. 35/35 assertions VERTES."
+}

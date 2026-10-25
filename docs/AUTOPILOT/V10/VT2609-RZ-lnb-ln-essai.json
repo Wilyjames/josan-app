@@ -1,0 +1,92 @@
+{
+  "joue_le": "2026-09-10T20:00:59.480Z",
+  "rapport": "VT2609-RZ-lnb-ln-essai.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lnb --filtre rz-lnb-ln",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-lnb-ln",
+      "origine": "VT2609 · gestes de base d'un LN (profil lnb) — Leistungsnachweise → Nach Tag, outil pour la couche vivante du Drehbuch",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session lnb connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "essai|lnb|0 · essai digital 3 : PASS"
+        }
+      ],
+      "mesures": {
+        "geste:essai|lnb|0:carte_avant": "Do 24.09.26 🛠 VT2609-B03 Karlsruhe 📄 ANGEFORDERT OHNE LN OHNE RE 06:00-18:00 · AVG Karlsruhe · A-VT2609-9003 ⭐ M11 Sarah Collins 📨 Sakra anschreiben 📱 per WhatsApp erhalten ✓ € RE setzen ✓ ❓ Einsatzleitung fragen",
+        "geste:essai|lnb|0:page_texte": "🚨 11 Schicht(en) OHNE Leistungsnachweis — solange nicht bearbeitet, warnt es auch beim Mitarbeiter (Sakra/BÜP). → Ohne LN (Zeitraum) 🎯 WOMIT ANFANGEN Nicht alles gleich dringend: was am meisten Geld blockiert, am längsten liegt oder schon abgelehnt wurde, steht oben. Die Reihenfolge nennt ihre Gründe. GEARBEITET, ABER VON KEINEM LN GEDECKT Eine Schätzung aus den geleisteten Stunden — nie ein gesicherter Erlös. Sie sagt, wo nachzuhaken sich lohnt. 🚧 VT2609-B01 Frankfurt 0 H VT2609-B01 Frankfurt: 3 erfolgreiche Schicht(en), 0 h ohne LN 🚧 VT2609-B04 Saarbrücken 0 H VT2609-B04 Saarbrücken: 2 erfolgreiche Schicht(en), 0 h ohne LN 🚧 VT2609-B06 Nürnberg 0 H VT2609-B06 Nürnberg: 3 erfolgreiche ",
+        "geste:essai|lnb|0": {
+          "statut": "PASS",
+          "lu": "Do 24.09.26 🛠 VT2609-B03 Karlsruhe ✓ AKZEPTIERT QUELLE: 🦺 SAKRA OHNE RE 06:00-18:00 · AVG Karlsruhe · A-VT2609-9003 ⭐ M08 Léa Martin ↩ Entscheidung zurücknehmen ⛓ Baustelle entfallen — entkoppeln € RE setzen ✓ ❓ Einsat",
+          "grund": ""
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "VERT",
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lnb",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 2,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · JOSAN"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-10T20:08:36.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lnb\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

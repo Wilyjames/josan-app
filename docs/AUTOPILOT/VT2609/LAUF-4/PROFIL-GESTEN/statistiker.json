@@ -1,0 +1,694 @@
+{
+ "profil": "statistiker",
+ "drole": "statistiker",
+ "erzeugt": "2026-10-11T23:32:47.498Z",
+ "remarque": "Propositions hors drehbuch/ : reprise directe par les lots de jours. Renommer id/tag/quelle au moment de l'incorporation dans un fichier de jour, pour éviter tout doublon avec drehbuch/.",
+ "propositions": [
+  {
+   "id": "2026-12-07|k10-statistiker-type-statistiker-tag-couverture-kostenmodell-5-fo#deckung",
+   "tag": "2026-12-07",
+   "uhr": "2026-12-07T10:06",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/aufgaben/statistiker:tag:couverture-kostenmodell-5-fonction-s-de-l-ap",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "rezept": {
+    "familie": "statistiker-statistiker-tag-couverture-kostenmodell-5-fo",
+    "anker": [
+     "Seitenabdeckung:statistiker-eigene-kosten-erfassen"
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-11-26/statistiker/0",
+    "ansicht:lage",
+    "funktion:statistiker-tag-couverture-kostenmodell-5-fo"
+   ],
+   "kontrollen": [],
+   "text": "Statistiker, tâche type (tag) : Couverture · Kostenmodell : 5 fonction(s) de l'app jouées PAR LEUR ANCRE — Eigene Kosten erfassen [statistiker-eigene-kosten-erfassen] ; Eigene Kosten korrigieren [statistiker-eige"
+  },
+  {
+   "id": "2026-12-08|k10-statistiker-type-statistiker-tag-couverture-wirtschafts-cockp#deckung",
+   "tag": "2026-12-08",
+   "uhr": "2026-12-08T10:12",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/aufgaben/statistiker:tag:couverture-wirtschafts-cockpit-7-fonction-s-",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "rezept": {
+    "familie": "statistiker-statistiker-tag-couverture-wirtschafts-cockp",
+    "anker": [
+     "Seitenabdeckung:statistiker-alarme"
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-11-26/statistiker/1",
+    "ansicht:lage",
+    "funktion:statistiker-tag-couverture-wirtschafts-cockp"
+   ],
+   "kontrollen": [],
+   "text": "Statistiker, tâche type (tag) : Couverture · Wirtschafts-Cockpit : 7 fonction(s) de l'app jouées PAR LEUR ANCRE — lire et ouvrir une alarme [statistiker-alarme] ; ouvrir une ligne du Baustellen-Pilotage [statisti"
+  },
+  {
+   "id": "2026-12-09|k10-statistiker-type-statistiker-tag-couverture-defizit-analyse-1#deckung",
+   "tag": "2026-12-09",
+   "uhr": "2026-12-09T10:18",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/aufgaben/statistiker:tag:couverture-defizit-analyse-1-fonction-s-de-l",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "rezept": {
+    "familie": "statistiker-statistiker-tag-couverture-defizit-analyse-1",
+    "anker": [
+     "Seitenabdeckung:statistiker-defizit"
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-11-27/statistiker/0",
+    "ansicht:lage",
+    "funktion:statistiker-tag-couverture-defizit-analyse-1"
+   ],
+   "kontrollen": [],
+   "text": "Statistiker, tâche type (tag) : Couverture · Defizit-Analyse : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — choisir une Baustelle et lire les Maßnahmen chiffrées [statistiker-defizit]"
+  },
+  {
+   "id": "2026-12-10|k10-statistiker-type-statistiker-tag-couverture-mitteilungen-1-fo#deckung",
+   "tag": "2026-12-10",
+   "uhr": "2026-12-10T10:24",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/aufgaben/statistiker:tag:couverture-mitteilungen-1-fonction-s-de-l-ap",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "rezept": {
+    "familie": "statistiker-statistiker-tag-couverture-mitteilungen-1-fo",
+    "anker": [
+     "Seitenabdeckung:statistiker-mitteilungen"
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-11-27/statistiker/1",
+    "ansicht:lage",
+    "funktion:statistiker-tag-couverture-mitteilungen-1-fo"
+   ],
+   "kontrollen": [],
+   "text": "Statistiker, tâche type (tag) : Couverture · Mitteilungen : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — un onglet sans sujet assigné [statistiker-mitteilungen]"
+  },
+  {
+   "id": "2026-12-11|k10-statistiker-type-statistiker-woche-couverture-wochenbilanz-1-#deckung",
+   "tag": "2026-12-11",
+   "uhr": "2026-12-11T10:30",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/aufgaben/statistiker:woche:couverture-wochenbilanz-1-fonction-s-de-l-ap",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "rezept": {
+    "familie": "statistiker-statistiker-woche-couverture-wochenbilanz-1-",
+    "anker": [
+     "Seitenabdeckung:statistiker-bilanz"
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-11-27/statistiker/2",
+    "ansicht:lage",
+    "funktion:statistiker-woche-couverture-wochenbilanz-1-"
+   ],
+   "kontrollen": [],
+   "text": "Statistiker, tâche type (woche) : Couverture · Wochenbilanz : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — lire les neuf blocs (dont le bloc 04, Kraftstoff en euros) [statistiker-bilanz]"
+  },
+  {
+   "id": "2026-12-12|k10-statistiker-type-statistiker-tag-couverture-kosten-erlose-1-f#deckung",
+   "tag": "2026-12-12",
+   "uhr": "2026-12-12T10:36",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/aufgaben/statistiker:tag:couverture-kosten-erlose-1-fonction-s-de-l-a",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "rezept": {
+    "familie": "statistiker-statistiker-tag-couverture-kosten-erlose-1-f",
+    "anker": [
+     "Seitenabdeckung:statistiker-finanzen-rechnung"
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "finanzen",
+     "anker": "finanzen"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-11-28/statistiker/0",
+    "ansicht:finanzen",
+    "funktion:statistiker-tag-couverture-kosten-erlose-1-f"
+   ],
+   "kontrollen": [],
+   "text": "Statistiker, tâche type (tag) : Couverture · Kosten & Erlöse : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Rechnungs-Nr. am Kasten setzen / manuelle Rechnung erfassen [statistiker-finanzen-rechnung]"
+  },
+  {
+   "id": "2026-12-13|k10-statistiker-type-statistiker-tag-couverture-projekte-nachtrag#deckung",
+   "tag": "2026-12-13",
+   "uhr": "2026-12-13T10:42",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/aufgaben/statistiker:tag:couverture-projekte-nachtrage-1-fonction-s-d",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "rezept": {
+    "familie": "statistiker-statistiker-tag-couverture-projekte-nachtrag",
+    "anker": [
+     "Seitenabdeckung:statistiker-projekte-lecture"
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "projekte",
+     "anker": "projekte"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-11-28/statistiker/1",
+    "ansicht:projekte",
+    "funktion:statistiker-tag-couverture-projekte-nachtrag"
+   ],
+   "kontrollen": [],
+   "text": "Statistiker, tâche type (tag) : Couverture · Projekte & Nachträge : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — lecture seule [statistiker-projekte-lecture]"
+  },
+  {
+   "id": "2026-12-14|k10-statistiker-type-statistiker-woche-couverture-wochenplan-baus#deckung",
+   "tag": "2026-12-14",
+   "uhr": "2026-12-14T10:48",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/aufgaben/statistiker:woche:couverture-wochenplan-baustellen-postfach-da",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "rezept": {
+    "familie": "statistiker-statistiker-woche-couverture-wochenplan-baus",
+    "anker": [
+     "Seitenabdeckung:statistiker-socle-lecture"
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "plan",
+     "anker": "plan"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-11-28/statistiker/2",
+    "ansicht:plan",
+    "funktion:statistiker-woche-couverture-wochenplan-baus"
+   ],
+   "kontrollen": [],
+   "text": "Statistiker, tâche type (woche) : Couverture · Wochenplan, Baustellen-Postfach, Datencenter : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — lecture seule (le socle STATS_BASE) [statistiker-socle-lecture]"
+  },
+  {
+   "id": "2026-12-15|k10-statistiker-type-statistiker-tag-couverture-kosten-inventar-2#deckung",
+   "tag": "2026-12-15",
+   "uhr": "2026-12-15T10:54",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/aufgaben/statistiker:tag:couverture-kosten-inventar-2-fonction-s-de-l",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "rezept": {
+    "familie": "statistiker-statistiker-tag-couverture-kosten-inventar-2",
+    "anker": [
+     "Seitenabdeckung:statistiker-kostenmodell-aendern"
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-11-29/statistiker/0",
+    "ansicht:lage",
+    "funktion:statistiker-tag-couverture-kosten-inventar-2"
+   ],
+   "kontrollen": [],
+   "text": "Statistiker, tâche type (tag) : Couverture · Kosten-Inventar : 2 fonction(s) de l'app jouées PAR LEUR ANCRE — Wirkung einer Kategorie ändern (Kosten-Zuordnung › panneau du haut) [statistiker-kostenmodell-aendern]"
+  },
+  {
+   "id": "2026-12-16|k10-statistiker-type-statistiker-tag-couverture-rentabilitat-4-fo#deckung",
+   "tag": "2026-12-16",
+   "uhr": "2026-12-16T11:00",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/aufgaben/statistiker:tag:couverture-rentabilitat-4-fonction-s-de-l-ap",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "rezept": {
+    "familie": "statistiker-statistiker-tag-couverture-rentabilitat-4-fo",
+    "anker": [
+     "Seitenabdeckung:statistiker-leistungszeitraum"
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-11-29/statistiker/1",
+    "ansicht:lage",
+    "funktion:statistiker-tag-couverture-rentabilitat-4-fo"
+   ],
+   "kontrollen": [],
+   "text": "Statistiker, tâche type (tag) : Couverture · Rentabilität : 4 fonction(s) de l'app jouées PAR LEUR ANCRE — Rechnungen — Leistungszeitraum übernehmen / ändern [statistiker-leistungszeitraum] ; Rechnungen — Leistun"
+  },
+  {
+   "id": "2026-11-26|k10-statistiker-type-statistiker-tag-couverture-kosten-zuordnung-#deckung",
+   "tag": "2026-11-26",
+   "uhr": "2026-11-26T11:06",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/aufgaben/statistiker:tag:couverture-kosten-zuordnung-4-fonction-s-de-",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "rezept": {
+    "familie": "statistiker-statistiker-tag-couverture-kosten-zuordnung-",
+    "anker": [
+     "Seitenabdeckung:statistiker-vorschlag-entscheiden"
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-11-30/statistiker/9",
+    "ansicht:lage",
+    "funktion:statistiker-tag-couverture-kosten-zuordnung-"
+   ],
+   "kontrollen": [],
+   "text": "Statistiker, tâche type (tag) : Couverture · Kosten-Zuordnung : 4 fonction(s) de l'app jouées PAR LEUR ANCRE — un Vorschlag : annehmen / manuell zuordnen / ablehnen [statistiker-vorschlag-entscheiden] ; Alle offe"
+  },
+  {
+   "id": "2026-11-27|k10-statistiker-type-statistiker-monat-couverture-rentabilitat-de#deckung",
+   "tag": "2026-11-27",
+   "uhr": "2026-11-27T11:12",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/aufgaben/statistiker:monat:couverture-rentabilitat-defizit-analyse-1-fo",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "rezept": {
+    "familie": "statistiker-statistiker-monat-couverture-rentabilitat-de",
+    "anker": [
+     "Seitenabdeckung:statistiker-periode"
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "monat",
+     "anker": "monat"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-11-30/statistiker/10",
+    "ansicht:monat",
+    "funktion:statistiker-monat-couverture-rentabilitat-de"
+   ],
+   "kontrollen": [],
+   "text": "Statistiker, tâche type (monat) : Couverture · Rentabilität / Defizit-Analyse : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Zeitraum wählen (Tag/Woche/Monat/Jahr) et trier [statistiker-periode]"
+  },
+  {
+   "id": "2026-11-28|k10-statistiker-type-statistiker-tag-couverture-wirtschaft-3-fonc#deckung",
+   "tag": "2026-11-28",
+   "uhr": "2026-11-28T11:18",
+   "akteur": {
+    "profil": "statistiker",
+    "konto": "p-rolle-statistiker"
+   },
+   "quelle": "deckung",
+   "herkunft": "PROFILE-LAUF-4.json#statistiker/aufgaben/statistiker:tag:couverture-wirtschaft-3-fonction-s-de-l-app-",
+   "tor": null,
+   "eingabe": {},
+   "erwartet": {
+    "ergebnis": "ok"
+   },
+   "rezept": {
+    "familie": "statistiker-statistiker-tag-couverture-wirtschaft-3-fonc",
+    "anker": [
+     "src/modules/statistik/components/Wirtschaft.jsx Seitenabdeckung:wi-r1"
+    ]
+   },
+   "lesen": [
+    {
+     "profil": "statistiker",
+     "schirm": "lage",
+     "anker": "lage"
+    }
+   ],
+   "deckt": [
+    "lien:DREHBUCH-14-TAGE.json#2026-11-30/statistiker/11",
+    "ansicht:lage",
+    "funktion:statistiker-tag-couverture-wirtschaft-3-fonc"
+   ],
+   "kontrollen": [],
+   "text": "Statistiker, tâche type (tag) : Couverture · wirtschaft : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — La complétude se lit AVANT le verdict, et une base trouée ne dit jamais « bestätigt » [wi-r1] ; « Befund an"
+  }
+ ],
+ "essaisDeRefusDejaPosesDansDrehbuch": [
+  {
+   "id": "2026-11-26|k10-statistiker-refus-nichtkonformitaet-abschluss#deckung",
+   "tor": "nichtkonformitaetenRepository.schliessen",
+   "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformität abschließen“ nicht schreiben",
+   "fichier": "2026-11-26.deckung.json"
+  },
+  {
+   "id": "2026-11-27|k10-statistiker-refus-sakra#deckung",
+   "tor": "kanalRepository.alsGelesen",
+   "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Sakra-Kanal“ nicht schreiben",
+   "fichier": "2026-11-27.deckung.json"
+  },
+  {
+   "id": "2026-11-28|k10-statistiker-refus-abschluss#deckung",
+   "tor": "abschlussRepository.oeffnen",
+   "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Monatsabschluss“ nicht schreiben",
+   "fichier": "2026-11-28.deckung.json"
+  },
+  {
+   "id": "2026-11-28|k10-statistiker-refus-ln#deckung",
+   "tor": "klaerungRepository.abschliessen",
+   "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Leistungsnachweise“ nicht schreiben",
+   "fichier": "2026-11-28.deckung.json"
+  },
+  {
+   "id": "2026-11-29|k10-statistiker-refus-anschlaege#deckung",
+   "tor": "anschlaegeRepository.aendern",
+   "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Schwarzes Brett (Aushänge)“ nicht schreiben",
+   "fichier": "2026-11-29.deckung.json"
+  },
+  {
+   "id": "2026-11-29|k10-statistiker-refus-ln-anforderung#deckung",
+   "tor": "lnAnfrageRepository.anfordern",
+   "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „LN anfordern“ nicht schreiben",
+   "fichier": "2026-11-29.deckung.json"
+  },
+  {
+   "id": "2026-11-30|k10-statistiker-refus-antraege#deckung",
+   "tor": "sonstigeAntraegeRepository.abzugStornieren",
+   "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Anträge (Urlaub, Tausch, Vorschuss)“ nicht schreiben",
+   "fichier": "2026-11-30.deckung.json"
+  },
+  {
+   "id": "2026-11-30|k10-statistiker-refus-tankbeleg-zuordnung#deckung",
+   "tor": "lnManagementRepository.tankbelegZuordnen",
+   "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Tankbeleg zuordnen“ nicht schreiben",
+   "fichier": "2026-11-30.deckung.json"
+  },
+  {
+   "id": "2026-12-01|k10-statistiker-refus-bestaetigung#deckung",
+   "tor": "bestaetigungRepository.antwort",
+   "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben",
+   "fichier": "2026-12-01.deckung.json"
+  },
+  {
+   "id": "2026-12-01|k10-statistiker-refus-buero#deckung",
+   "tor": "bueroRepository.bearbeiten",
+   "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Büro-Stunden“ nicht schreiben",
+   "fichier": "2026-12-01.deckung.json"
+  },
+  {
+   "id": "2026-12-02|k10-statistiker-refus-audit-mappe#deckung",
+   "tor": "auditMappeRepository.anlegen",
+   "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Audit-Mappe vorbereiten“ nicht schreiben",
+   "fichier": "2026-12-02.deckung.json"
+  },
+  {
+   "id": "2026-12-02|k10-statistiker-refus-lohn#deckung",
+   "tor": "lohnKlaerungRepository.anlegen",
+   "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
+   "fichier": "2026-12-02.deckung.json"
+  },
+  {
+   "id": "2026-12-03|k10-statistiker-refus-plan#deckung",
+   "tor": "planungRepository.planKonfliktWahlSetzen",
+   "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Einsatztabelle“ nicht schreiben",
+   "fichier": "2026-12-03.deckung.json"
+  },
+  {
+   "id": "2026-12-03|k10-statistiker-refus-material#deckung",
+   "tor": "materialRepository.ausgabeStornieren",
+   "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Material“ nicht schreiben",
+   "fichier": "2026-12-03.deckung.json"
+  },
+  {
+   "id": "2026-12-04|k10-statistiker-refus-dateien#deckung",
+   "tor": "dateienRepository.baustelleArchivieren",
+   "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Dateien & Postfach“ nicht schreiben (porte dateienRepository.baustelleArchivieren, darfDateien)",
+   "fichier": "2026-12-04.deckung.json"
+  },
+  {
+   "id": "2026-12-04|k10-statistiker-refus-notation#deckung",
+   "tor": "notationRepository.bewertungHinzufuegen",
+   "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Bewertungen & Schuldfrage“ nicht schreiben",
+   "fichier": "2026-12-04.deckung.json"
+  },
+  {
+   "id": "2026-12-05|k10-statistiker-refus-lohn-export#deckung",
+   "tor": "lohnExportRepository.hinterlegen",
+   "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Lohn-Export“ nicht schreiben",
+   "fichier": "2026-12-05.deckung.json"
+  },
+  {
+   "id": "2026-12-05|k10-statistiker-refus-qm-freigabe#deckung",
+   "tor": "qmFreigabeRepository.freigabeErteilen",
+   "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „QM-Freigabe der Vorlagen“ nicht schreiben",
+   "fichier": "2026-12-05.deckung.json"
+  },
+  {
+   "id": "2026-12-06|k10-statistiker-refus-durchfuehrung#deckung",
+   "tor": "durchfuehrungRepository.alleDurchgefuehrt",
+   "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Durchführung“ nicht schreiben",
+   "fichier": "2026-12-06.deckung.json"
+  },
+  {
+   "id": "2026-12-06|k10-statistiker-refus-entscheidung#deckung",
+   "tor": "entscheidungRepository.statusSetzen",
+   "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Entscheidungen umsetzen“ nicht schreiben",
+   "fichier": "2026-12-06.deckung.json"
+  },
+  {
+   "id": "2026-12-07|k10-statistiker-refus-fahrgemeinschaft#deckung",
+   "tor": "fahrgemeinschaftenRepository.ablehnen",
+   "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Fahrgemeinschaften“ nicht schreiben",
+   "fichier": "2026-12-07.deckung.json"
+  },
+  {
+   "id": "2026-12-07|k10-statistiker-refus-unterkunft#deckung",
+   "tor": "unterkunftEntscheidungRegelnRepository.parameterSetzen",
+   "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Unterkunft“ nicht schreiben",
+   "fichier": "2026-12-07.deckung.json"
+  },
+  {
+   "id": "2026-12-08|k10-statistiker-refus-fuhrpark#deckung",
+   "tor": "fuhrparkRepository.einstellungenSpeichern",
+   "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Fuhrpark“ nicht schreiben",
+   "fichier": "2026-12-08.deckung.json"
+  },
+  {
+   "id": "2026-12-08|k10-statistiker-refus-verlauf#deckung",
+   "tor": "verlaufRepository.richtigstellen",
+   "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Verlauf richtigstellen“ nicht schreiben (porte verlaufRepository.richtigstellen, darfSchreiben)",
+   "fichier": "2026-12-08.deckung.json"
+  },
+  {
+   "id": "2026-12-09|k10-statistiker-refus-berichte-lesen#deckung",
+   "tor": "koordinationRepository.berichtAlsGelesen",
+   "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Berichte lesen“ nicht schreiben",
+   "fichier": "2026-12-09.deckung.json"
+  },
+  {
+   "id": "2026-12-09|k10-statistiker-refus-verwaltung#deckung",
+   "tor": "funktionenRepository.funktionenBestaetigen",
+   "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Personalakte & Verwaltung“ nicht schreiben",
+   "fichier": "2026-12-09.deckung.json"
+  },
+  {
+   "id": "2026-12-10|k10-statistiker-refus-ziele#deckung",
+   "tor": "koordinationRepository.zielLoeschen",
+   "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Tages- & Wochenziele“ nicht schreiben",
+   "fichier": "2026-12-10.deckung.json"
+  },
+  {
+   "id": "2026-12-10|k10-statistiker-refus-abwesenheit#deckung",
+   "tor": "verwaltungRepository.einsatzFreigabeAnfordern",
+   "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Abwesenheiten“ nicht schreiben",
+   "fichier": "2026-12-10.deckung.json"
+  },
+  {
+   "id": "2026-12-11|k10-statistiker-refus-kraftstoff#deckung",
+   "tor": "kraftstoffRepository.ablehnen",
+   "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Kraftstoff“ nicht schreiben",
+   "fichier": "2026-12-11.deckung.json"
+  },
+  {
+   "id": "2026-12-11|k10-statistiker-refus-einsatz-freigabe#deckung",
+   "tor": "verwaltungRepository.einsatzFreigabeEntscheiden",
+   "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Einsatz-Freigabe zurücknehmen“ nicht schreiben",
+   "fichier": "2026-12-11.deckung.json"
+  },
+  {
+   "id": "2026-12-12|k10-statistiker-refus-lohn-abzuege#deckung",
+   "tor": "kraftstoffRepository.lohnabzugAblehnen",
+   "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Lohnabzüge“ nicht schreiben",
+   "fichier": "2026-12-12.deckung.json"
+  },
+  {
+   "id": "2026-12-12|k10-statistiker-refus-zeitbefund#deckung",
+   "tor": "zeitbefundRepository.abrechnungNachtragen",
+   "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Zeiterfassung“ nicht schreiben",
+   "fichier": "2026-12-12.deckung.json"
+  },
+  {
+   "id": "2026-12-13|k10-statistiker-refus-dokument-archivieren#deckung",
+   "tor": "dokumentAblage.archivieren",
+   "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Leistungsnachweis archivieren“ nicht schreiben",
+   "fichier": "2026-12-13.deckung.json"
+  },
+  {
+   "id": "2026-12-14|k10-statistiker-refus-kette#deckung",
+   "tor": "kettenRepository.abbrechen",
+   "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Handlungsketten“ nicht schreiben",
+   "fichier": "2026-12-14.deckung.json"
+  },
+  {
+   "id": "2026-12-15|k10-statistiker-refus-erfahrung#deckung",
+   "tor": "lehrenRepository.lehreSchliessen",
+   "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Erfahrungsgedächtnis (Lehren)“ nicht schreiben",
+   "fichier": "2026-12-15.deckung.json"
+  },
+  {
+   "id": "2026-12-16|k10-statistiker-refus-nichtkonformitaet#deckung",
+   "tor": "nichtkonformitaetenRepository.bewerten",
+   "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Nichtkonformitäten bewerten & Maßnahmen (QM-Register)“ nicht schreiben",
+   "fichier": "2026-12-16.deckung.json"
+  }
+ ]
+}

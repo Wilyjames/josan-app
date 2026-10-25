@@ -1,0 +1,20 @@
+{
+ "nr": "K013",
+ "lot": "K001-K016 (territoire phase1-3 · vert)",
+ "role": "MESUREUR (Sonnet), voie5 — CONFIRMATION KONF2 du registre KORREKTUREN-REGISTER.json",
+ "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/KORREKTUREN-REGISTER.json, ligne K013 (S50)",
+ "verdikt": "ANNULE",
+ "motif": "kein Bildschirm isolable — la ligne decrit un mecanisme INTERNE et PRECIS de src/lib/storage.js : un marqueur d'ecriture posE AU MOMENT DE LA MISE EN FILE (jamais relu apres), plus un second souvenir `spiegelStandLesen` qui sert de repli pour un DEMARRAGE A FROID SANS RESEAU (l'application ouverte pour la premiere fois dans cette session, carte des versions encore vide, ET une ecriture deja en file d'attente locale de ce moment-la). Reproduire fidelement cette situation exige d'ENCHAINER : une ecriture reelle pendant que le reseau est deja coupe (pour peupler la file), PUIS un rechargement a froid qui vide la carte en memoire, PUIS la reconnexion — sans quoi on ne mesure pas `spiegelStandLesen`, on mesure seulement le comportement (bien plus generique) du DEMARRAGE de l'authentification sans reseau. C'est ce dernier qui a ete tente, en lecture seule et sans risque (VERWALTUNG > Speicher repere, coupure reseau via CDP, rechargement, restauration) : l'ecran ne reste pas blanc (« Profil wird geladen … » s'affiche, la page ne plante pas), mais cela mesure le boot de l'AUTHENTIFICATION (qui a structurellement besoin du reseau pour verifier la session, sans rapport avec `spiegelStandLesen`), pas le repli du magasin local sur une ecriture DEJA en file. Aucune surface d'ecran fiable n'a pu etre isolee pour la clause precise de la ligne dans le budget de ce lot : ANNULE, plutot qu'un VERT par approximation ou un ROUGE sur un mecanisme different de celui promis.",
+ "akte": [
+  {
+   "akt": "Repere (VERWALTUNG > Speicher, contenu lu), coupure reseau reelle (CDP Network.emulateNetworkConditions offline), rechargement A FROID, lecture de l'ecran resultant, restauration du reseau (finally).",
+   "bildschirm": "VERWALTUNG > Speicher, puis l'ecran de demarrage general",
+   "knopf": "n/a (rechargement de page)",
+   "gelesen": "Apres coupure + rechargement : « Profil wird geladen … » — un ecran non-vide, pas un plantage, mais un ecran d'ATTENTE DE RESEAU (l'authentification), pas une preuve du repli `spiegelStandLesen` sur une ecriture deja en file. Reseau restaure ensuite, page rechargee normalement.",
+   "verdikt": "kein Bildschirm isolable pour la clause precise (marqueur pose a la mise en file + repli au demarrage a froid AVEC ecriture en attente) — ce qui a pu etre observe touche un mecanisme voisin (le boot de l'authentification), pas celui-la."
+  }
+ ],
+ "rot": [],
+ "sonde": "scripts/v10/schirm/proben/k001-k016-konf2-voie5.schirm.mjs (phase 10, isolee, reseau restaure en finally)",
+ "joue_par": "voie5 (Sonnet, mesureur), 2026-09-06, KONF2"
+}

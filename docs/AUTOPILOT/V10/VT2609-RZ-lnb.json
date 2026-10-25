@@ -1,0 +1,167 @@
+{
+  "joue_le": "2026-09-11T07:55:00.217Z",
+  "rapport": "VT2609-RZ-lnb.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lnb --filtre rz-lnb-rechnung",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-lnb-rechnung",
+      "origine": "VT2609 · famille lnb-rechnung (Drehbuch, profil lnb) — Leistungsnachweise → Rechnungen → Manuell (eine Baustelle)",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session lnb connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-05|lnb|0 · Rechnung RE-VT2609-9005 (21000 €) rattachée à VT2609-B05 Darmstadt — R : PASS"
+        }
+      ],
+      "mesures": {
+        "geste:2026-10-05|lnb|0:choix": {
+          "nrChoisi": "Nr. RE-VT2609-9005 · 21000,00 € · HEAG mobilo · 🗓 24.09.26–07.10.26",
+          "bstChoisi": "🏗 VT2609-B05 Darmstadt · 1 Tage",
+          "semaine": "KW 41 · 05.10-11.10.26"
+        },
+        "geste:2026-10-05|lnb|0:avant_clic": {
+          "bouton": {
+            "da": true,
+            "disabled": false,
+            "reactDisabled": false,
+            "onClick": true
+          },
+          "selects": [
+            {
+              "aria": "",
+              "valeur": "de",
+              "react": "de",
+              "texte": "Deutsch"
+            },
+            {
+              "aria": "Woche wählen",
+              "valeur": "3",
+              "react": 3,
+              "texte": "KW 41 · 05.10-11.10.26"
+            },
+            {
+              "aria": "",
+              "valeur": "de",
+              "react": "de",
+              "texte": "Deutsch"
+            },
+            {
+              "aria": "",
+              "valeur": "RE-VT2609-9005",
+              "react": "RE-VT2609-9005",
+              "texte": "Nr. RE-VT2609-9005 · 21000,00 € · HEAG mobilo · 🗓 24.09.26–07.10.26"
+            },
+            {
+              "aria": "",
+              "valeur": "3",
+              "react": 3,
+              "texte": "🏗 VT2609-B05 Darmstadt · 1 Tage"
+            }
+          ]
+        },
+        "geste:2026-10-05|lnb|0:juste_apres_clic": {
+          "toasts": [
+            "Keine Berechtigung: Rolle „lnb“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung"
+          ],
+          "zugeordnet": [
+            "VT2609-B05 Darmstadt NR. RE-VT2609-9005 21000,00 € · im Register RE ✓ ✕ aufheben"
+          ],
+          "klick": [
+            "dom:BUTTON:✓ Rechnung dieser Baustelle zuordnen",
+            "react:onClick"
+          ]
+        },
+        "geste:2026-10-05|lnb|0:diag": {
+          "fehler": [],
+          "toasts": [
+            "Keine Berechtigung: Rolle „lnb“ hat kein Schreibrecht „Einsatztabelle“ — den Plan schreibt die Einsatzplanung"
+          ],
+          "http": [
+            "POST 201 state:rechnungzuordnung",
+            "PATCH 200 state:sentinelle"
+          ],
+          "klick": [
+            "dom:BUTTON:✓ Rechnung dieser Baustelle zuordnen",
+            "react:onClick"
+          ]
+        },
+        "geste:2026-10-05|lnb|0": {
+          "statut": "PASS",
+          "lu": "VT2609-B05 Darmstadt NR. RE-VT2609-9005 21000,00 € · im Register RE ✓ ✕ aufheben",
+          "grund": ""
+        },
+        "geste:2026-10-05|lnb|0:nettoyage": {
+          "tente": true,
+          "reussi": true,
+          "motif": ""
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "VERT",
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lnb",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 5.2,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · JOSAN"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-11T08:43:16.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lnb\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

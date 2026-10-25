@@ -1,0 +1,715 @@
+{
+ "art": "D0-LAUF4",
+ "bestaetigungen": {
+  "anwesenheit_kv": [
+   {
+    "cle": "23.11-29.11.26_3_3_0",
+    "jour": "2026-11-26",
+    "statut": "vorort"
+   },
+   {
+    "cle": "23.11-29.11.26_4_3_0",
+    "jour": "2026-11-26",
+    "statut": "unterwegs"
+   },
+   {
+    "cle": "23.11-29.11.26_1_3_2",
+    "jour": "2026-11-26",
+    "statut": "feierabend"
+   },
+   {
+    "cle": "23.11-29.11.26_0_3_1",
+    "jour": "2026-11-26",
+    "statut": "vorort"
+   }
+  ],
+  "schicht_kv": [
+   {
+    "jour": "2026-11-26",
+    "schicht": "b3:t3:p0",
+    "statut": "bestaetigt",
+    "tag": "23.11-29.11.26"
+   },
+   {
+    "jour": "2026-11-26",
+    "schicht": "b0:t3:p1",
+    "statut": "bestaetigt",
+    "tag": "23.11-29.11.26"
+   },
+   {
+    "jour": "2026-11-26",
+    "schicht": "b4:t3:p0",
+    "statut": "bestaetigt",
+    "tag": "23.11-29.11.26"
+   },
+   {
+    "jour": "2026-11-26",
+    "schicht": "b1:t3:p2",
+    "statut": "bestaetigt",
+    "tag": "23.11-29.11.26"
+   },
+   {
+    "jour": "2026-11-26",
+    "schicht": "b4:t3:p1",
+    "statut": "bestaetigt",
+    "tag": "23.11-29.11.26"
+   }
+  ],
+  "tables": {
+   "schicht": 5,
+   "woche": 6
+  },
+  "woche_kv": [
+   {
+    "jour": "2026-11-26",
+    "tag": "23.11-29.11.26"
+   }
+  ]
+ },
+ "cloche": {
+  "kv": {
+   "avis": 42,
+   "par_type": {
+    "aufgabe_eskaliert": 9,
+    "material_rueckgabe_faellig": 16,
+    "schicht_zuweisung": 9,
+    "unterkunft_bedarf_offen": 2,
+    "zuweisung_status": 6
+   }
+  },
+  "kv_sans_ligne": 9,
+  "tables": {
+   "avis": 33,
+   "par_type": {
+    "aufgabe_eskaliert": 9,
+    "material_rueckgabe_faellig": 15,
+    "schicht_zuweisung": 1,
+    "unterkunft_bedarf_offen": 2,
+    "zuweisung_status": 6
+   },
+   "zeilen": 164
+  },
+  "tables_sans_kv": 0
+ },
+ "documents_derives": {
+  "liste": [
+   {
+    "id": "dok-dxttmh3",
+    "jour": "2026-11-30",
+    "version": 2,
+    "vorlage": "baustellen-checkliste"
+   },
+   {
+    "id": "dok-eojk1a5",
+    "jour": "2026-11-30",
+    "version": 2,
+    "vorlage": "baustellen-checkliste"
+   },
+   {
+    "id": "dok-l0010dk",
+    "jour": "2026-11-30",
+    "version": 2,
+    "vorlage": "baustellen-checkliste"
+   },
+   {
+    "id": "dok-z0phj10",
+    "jour": "2026-11-30",
+    "version": 2,
+    "vorlage": "baustellen-checkliste"
+   },
+   {
+    "id": "dok-8liq9th",
+    "jour": "2026-11-30",
+    "version": 3,
+    "vorlage": "baustellen-checkliste"
+   },
+   {
+    "id": "dok-8wadxoe",
+    "jour": "2026-11-30",
+    "version": 3,
+    "vorlage": "baustellen-checkliste"
+   },
+   {
+    "id": "dok-plwu3rd",
+    "jour": "2026-11-30",
+    "version": 3,
+    "vorlage": "baustellen-checkliste"
+   },
+   {
+    "id": "dok-u5whkda",
+    "jour": "2026-11-30",
+    "version": 3,
+    "vorlage": "baustellen-checkliste"
+   },
+   {
+    "id": "dok-po7ndj9",
+    "jour": "2026-11-26",
+    "version": 2,
+    "vorlage": "LNW-FWD"
+   },
+   {
+    "id": "dok-25xne0o",
+    "jour": "2026-11-26",
+    "version": 3,
+    "vorlage": "baustellen-checkliste"
+   },
+   {
+    "id": "dok-6gld0es",
+    "jour": "2026-11-26",
+    "version": 4,
+    "vorlage": "LNW-INFRAGO"
+   },
+   {
+    "id": "dok-69d6khk",
+    "jour": "2026-11-26",
+    "version": 5,
+    "vorlage": "baustellen-checkliste"
+   },
+   {
+    "id": "dok-emhd4vk",
+    "jour": "2026-11-26",
+    "version": 3,
+    "vorlage": "LNW-FWD"
+   },
+   {
+    "id": "dok-5e62rb9",
+    "jour": "2026-11-26",
+    "version": 4,
+    "vorlage": "baustellen-checkliste"
+   },
+   {
+    "id": "dok-egxqg21",
+    "jour": "2026-11-26",
+    "version": 5,
+    "vorlage": "LNW-INFRAGO"
+   },
+   {
+    "id": "dok-vd79gnn",
+    "jour": "2026-11-26",
+    "version": 6,
+    "vorlage": "baustellen-checkliste"
+   },
+   {
+    "id": "dok-bngwevo",
+    "jour": "2026-11-26",
+    "version": 3,
+    "vorlage": "LNW-INFRAGO"
+   },
+   {
+    "id": "dok-ttzx2mk",
+    "jour": "2026-11-26",
+    "version": 3,
+    "vorlage": "baustellen-checkliste"
+   },
+   {
+    "id": "dok-1wpw6jh",
+    "jour": "2026-11-26",
+    "version": 4,
+    "vorlage": "LNW-FWD"
+   },
+   {
+    "id": "dok-v3h0s4m",
+    "jour": "2026-11-26",
+    "version": 5,
+    "vorlage": "baustellen-checkliste"
+   },
+   {
+    "id": "dok-h3abopi",
+    "jour": "2026-11-26",
+    "version": 6,
+    "vorlage": "LNW-INFRAGO"
+   },
+   {
+    "id": "dok-far5ky7",
+    "jour": "2026-11-26",
+    "version": 7,
+    "vorlage": "baustellen-checkliste"
+   },
+   {
+    "id": "dok-innj4ry",
+    "jour": "2026-11-26",
+    "version": 3,
+    "vorlage": "LNW-INFRAGO"
+   },
+   {
+    "id": "dok-x2vja2p",
+    "jour": "2026-11-26",
+    "version": 5,
+    "vorlage": "baustellen-checkliste"
+   },
+   {
+    "id": "dok-m8hk4of",
+    "jour": "2026-11-26",
+    "version": 3,
+    "vorlage": "LNW-INFRAGO"
+   },
+   {
+    "id": "dok-96lx527",
+    "jour": "2026-11-26",
+    "version": 5,
+    "vorlage": "baustellen-checkliste"
+   },
+   {
+    "id": "dok-b15q0e7",
+    "jour": "2026-11-26",
+    "version": 2,
+    "vorlage": "LNW-INFRAGO"
+   },
+   {
+    "id": "dok-t4edq4x",
+    "jour": "2026-11-26",
+    "version": 5,
+    "vorlage": "baustellen-checkliste"
+   },
+   {
+    "id": "dok-vr1v8cn",
+    "jour": "2026-11-26",
+    "version": 4,
+    "vorlage": "LNW-INFRAGO"
+   },
+   {
+    "id": "dok-an4r0dm",
+    "jour": "2026-11-26",
+    "version": 6,
+    "vorlage": "baustellen-checkliste"
+   },
+   {
+    "id": "dok-x9b8ykp",
+    "jour": "2026-11-26",
+    "version": 4,
+    "vorlage": "LNW-INFRAGO"
+   },
+   {
+    "id": "dok-6xm5pa6",
+    "jour": "2026-11-26",
+    "version": 6,
+    "vorlage": "baustellen-checkliste"
+   },
+   {
+    "id": "dok-2t6601e",
+    "jour": "2026-11-26",
+    "version": 6,
+    "vorlage": "baustellen-checkliste"
+   },
+   {
+    "id": "dok-g7xj991",
+    "jour": "2026-11-26",
+    "version": 7,
+    "vorlage": "baustellen-checkliste"
+   },
+   {
+    "id": "dok-pu18f1t",
+    "jour": "2026-11-26",
+    "version": 5,
+    "vorlage": "LNW-INFRAGO"
+   },
+   {
+    "id": "dok-nwzkwyb",
+    "jour": "2026-11-26",
+    "version": 7,
+    "vorlage": "baustellen-checkliste"
+   },
+   {
+    "id": "dok-do27ebl",
+    "jour": "2026-11-26",
+    "version": 2,
+    "vorlage": "LNW-FWD"
+   },
+   {
+    "id": "dok-9zuoy8q",
+    "jour": "2026-11-26",
+    "version": 3,
+    "vorlage": "baustellen-checkliste"
+   },
+   {
+    "id": "dok-6w2aaxb",
+    "jour": "2026-11-26",
+    "version": 5,
+    "vorlage": "LNW-FWD"
+   },
+   {
+    "id": "dok-hint6bq",
+    "jour": "2026-11-26",
+    "version": 7,
+    "vorlage": "baustellen-checkliste"
+   },
+   {
+    "id": "dok-ecj825u",
+    "jour": "2026-11-26",
+    "version": 3,
+    "vorlage": "LNW-INFRAGO"
+   },
+   {
+    "id": "dok-fr4588x",
+    "jour": "2026-11-26",
+    "version": 6,
+    "vorlage": "baustellen-checkliste"
+   },
+   {
+    "id": "dok-o8laym4",
+    "jour": "2026-11-26",
+    "version": 6,
+    "vorlage": "LNW-FWD"
+   },
+   {
+    "id": "dok-6a4smum",
+    "jour": "2026-11-26",
+    "version": 8,
+    "vorlage": "baustellen-checkliste"
+   },
+   {
+    "id": "dok-vxkfcj4",
+    "jour": "2026-11-26",
+    "version": 9,
+    "vorlage": "baustellen-checkliste"
+   }
+  ],
+  "versions": 45
+ },
+ "ecarts": [
+  {
+   "art": "tables_et_kv_toutes_deux_peuplees",
+   "domaene": "bestaetigung",
+   "hinweis": "les deux sources portent des lignes : à comparer (pas encore outillé, les tables étaient vides au 11.10)",
+   "ref": "fenetre"
+  },
+  {
+   "art": "date_un_jour_de_retard",
+   "domaene": "planung",
+   "ref": "23.11-29.11.26",
+   "spalte": "plan_wochen.monday/schichten.datum",
+   "versatz": {
+    "erwartet": "2026-11-23",
+    "montag_tabelle": "2026-11-22",
+    "schichten": {
+     "-1": 91
+    },
+    "urteil": "un_jour_de_retard",
+    "versatz_montag": -1
+   }
+  },
+  {
+   "art": "kv_ohne_tabellen",
+   "domaene": "planung",
+   "hinweis": "semaine vide : sans Schicht, pas de ligne, l'app lit le KV",
+   "kaesten": 0,
+   "ref": "30.11-06.12.26"
+  }
+ ],
+ "ecarts_anzahl": {
+  "bestaetigung tables_et_kv_toutes_deux_peuplees": 1,
+  "planung date_un_jour_de_retard": 1,
+  "planung kv_ohne_tabellen": 1
+ },
+ "erzeugt": "2026-10-11T22:22:25.961Z",
+ "fenetre": {
+  "bis": "2026-12-16",
+  "j0": "2026-11-25",
+  "von": "2026-11-26"
+ },
+ "ln": {
+  "lignes": [],
+  "par_statut": {}
+ },
+ "read_from": {
+  "anschlaege": "kv",
+  "antraege": "kv",
+  "buero": "kv",
+  "chat": "kv",
+  "fahrgemeinschaft": "kv",
+  "finanzen": "kv",
+  "kaskade": "kv",
+  "kraftstoff": "kv",
+  "ln": "kv",
+  "lohn": "tables",
+  "material": "kv",
+  "notation": "kv",
+  "notifications": "tables",
+  "personal": "kv",
+  "planung": "tables",
+  "sicherung": "kv",
+  "unterkunft": "kv",
+  "verlauf": "kv",
+  "verwaltung": "tables"
+ },
+ "semaines": {
+  "07.12-13.12.26": {
+   "datum": null,
+   "gilt": "kv",
+   "gleich_regel_der_app": false,
+   "kv": {
+    "kaesten": 0,
+    "schichten_fenetre": 0
+   },
+   "read_from": "tables",
+   "schichten_fenetre": {
+    "kv": [],
+    "tabellen": []
+   },
+   "tabellen": {
+    "kaesten": 0,
+    "schichten_fenetre": 0
+   }
+  },
+  "14.12-20.12.26": {
+   "datum": null,
+   "gilt": "kv",
+   "gleich_regel_der_app": false,
+   "kv": {
+    "kaesten": 0,
+    "schichten_fenetre": 0
+   },
+   "read_from": "tables",
+   "schichten_fenetre": {
+    "kv": [],
+    "tabellen": []
+   },
+   "tabellen": {
+    "kaesten": 0,
+    "schichten_fenetre": 0
+   }
+  },
+  "23.11-29.11.26": {
+   "datum": {
+    "erwartet": "2026-11-23",
+    "montag_tabelle": "2026-11-22",
+    "schichten": {
+     "-1": 91
+    },
+    "urteil": "un_jour_de_retard",
+    "versatz_montag": -1
+   },
+   "gilt": "tables",
+   "gleich_regel_der_app": true,
+   "kv": {
+    "kaesten": 13,
+    "schichten_fenetre": 13
+   },
+   "read_from": "tables",
+   "schichten_fenetre": {
+    "kv": [
+     {
+      "datum": "2026-11-26",
+      "kasten": 0,
+      "personen": 2,
+      "status": "Erfolgreich",
+      "wochentag": 3
+     },
+     {
+      "datum": "2026-11-26",
+      "kasten": 1,
+      "personen": 3,
+      "status": "Erfolgreich",
+      "wochentag": 3
+     },
+     {
+      "datum": "2026-11-26",
+      "kasten": 2,
+      "personen": 1,
+      "status": "Erfolgreich",
+      "wochentag": 3
+     },
+     {
+      "datum": "2026-11-26",
+      "kasten": 3,
+      "personen": 1,
+      "status": "Erfolgreich",
+      "wochentag": 3
+     },
+     {
+      "datum": "2026-11-26",
+      "kasten": 4,
+      "personen": 2,
+      "status": "Erfolgreich",
+      "wochentag": 3
+     },
+     {
+      "datum": "2026-11-26",
+      "kasten": 5,
+      "personen": 1,
+      "status": "Erfolgreich",
+      "wochentag": 3
+     },
+     {
+      "datum": "2026-11-26",
+      "kasten": 6,
+      "personen": 2,
+      "status": "Erfolgreich",
+      "wochentag": 3
+     },
+     {
+      "datum": "2026-11-26",
+      "kasten": 7,
+      "personen": 1,
+      "status": "Erfolgreich",
+      "wochentag": 3
+     },
+     {
+      "datum": "2026-11-26",
+      "kasten": 8,
+      "personen": 2,
+      "status": "Erfolgreich",
+      "wochentag": 3
+     },
+     {
+      "datum": "2026-11-26",
+      "kasten": 9,
+      "personen": 1,
+      "status": "Erfolgreich",
+      "wochentag": 3
+     },
+     {
+      "datum": "2026-11-26",
+      "kasten": 10,
+      "personen": 1,
+      "status": "Erfolgreich",
+      "wochentag": 3
+     },
+     {
+      "datum": "2026-11-26",
+      "kasten": 11,
+      "personen": 2,
+      "status": "Erfolgreich",
+      "wochentag": 3
+     },
+     {
+      "datum": "2026-11-26",
+      "kasten": 12,
+      "personen": 1,
+      "status": "Erfolgreich",
+      "wochentag": 3
+     }
+    ],
+    "tabellen": [
+     {
+      "datum": "2026-11-26",
+      "kasten": 0,
+      "personen": 2,
+      "status": "Erfolgreich",
+      "wochentag": 3
+     },
+     {
+      "datum": "2026-11-26",
+      "kasten": 1,
+      "personen": 3,
+      "status": "Erfolgreich",
+      "wochentag": 3
+     },
+     {
+      "datum": "2026-11-26",
+      "kasten": 2,
+      "personen": 1,
+      "status": "Erfolgreich",
+      "wochentag": 3
+     },
+     {
+      "datum": "2026-11-26",
+      "kasten": 3,
+      "personen": 1,
+      "status": "Erfolgreich",
+      "wochentag": 3
+     },
+     {
+      "datum": "2026-11-26",
+      "kasten": 4,
+      "personen": 2,
+      "status": "Erfolgreich",
+      "wochentag": 3
+     },
+     {
+      "datum": "2026-11-26",
+      "kasten": 5,
+      "personen": 1,
+      "status": "Erfolgreich",
+      "wochentag": 3
+     },
+     {
+      "datum": "2026-11-26",
+      "kasten": 6,
+      "personen": 2,
+      "status": "Erfolgreich",
+      "wochentag": 3
+     },
+     {
+      "datum": "2026-11-26",
+      "kasten": 7,
+      "personen": 1,
+      "status": "Erfolgreich",
+      "wochentag": 3
+     },
+     {
+      "datum": "2026-11-26",
+      "kasten": 8,
+      "personen": 2,
+      "status": "Erfolgreich",
+      "wochentag": 3
+     },
+     {
+      "datum": "2026-11-26",
+      "kasten": 9,
+      "personen": 1,
+      "status": "Erfolgreich",
+      "wochentag": 3
+     },
+     {
+      "datum": "2026-11-26",
+      "kasten": 10,
+      "personen": 1,
+      "status": "Erfolgreich",
+      "wochentag": 3
+     },
+     {
+      "datum": "2026-11-26",
+      "kasten": 11,
+      "personen": 2,
+      "status": "Erfolgreich",
+      "wochentag": 3
+     },
+     {
+      "datum": "2026-11-26",
+      "kasten": 12,
+      "personen": 1,
+      "status": "Erfolgreich",
+      "wochentag": 3
+     }
+    ]
+   },
+   "tabellen": {
+    "kaesten": 13,
+    "schichten_fenetre": 13
+   }
+  },
+  "30.11-06.12.26": {
+   "datum": null,
+   "gilt": "kv",
+   "gleich_regel_der_app": false,
+   "kv": {
+    "kaesten": 0,
+    "schichten_fenetre": 0
+   },
+   "read_from": "tables",
+   "schichten_fenetre": {
+    "kv": [],
+    "tabellen": []
+   },
+   "tabellen": {
+    "kaesten": 0,
+    "schichten_fenetre": 0
+   }
+  }
+ },
+ "taille": {
+  "app_state_octets": 35487744,
+  "base_octets": 99290259
+ },
+ "vorschuesse": [
+  {
+   "betrag": 300,
+   "id": "i50wzu2",
+   "jour": "2026-11-26",
+   "ma": "M01",
+   "statut": "beantragt"
+  }
+ ],
+ "welt": "staging"
+}

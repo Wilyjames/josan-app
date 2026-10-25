@@ -1,0 +1,154 @@
+{
+ "tor": "auditMappeRepository.gleisSetzen",
+ "herkunft": "src/diagnose/gate-sweep.json#auditMappeRepository.gleisSetzen (src/data/repositories/auditMappe.js:257)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "id": 6,
+  "basis": 6,
+  "aNummer": 6,
+  "sicherungsplan": 6,
+  "posten": 6,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "qm: auditmappe",
+  "qm: verlauf",
+  "qm: glocke",
+  "statistiker: auditmappe",
+  "gf: auditmappe"
+ ],
+ "exemplePassage": {
+  "id": "2026-12-09|qm|passage|auditMappeRepository.gleisSetzen#kontrolle",
+  "akteur": {
+   "profil": "qm",
+   "konto": "p-rolle-qm"
+  },
+  "eingabe": {
+   "id": "AM-20261209-0001",
+   "basis": 3,
+   "aNummer": "A9001001",
+   "sicherungsplan": {
+    "erwartet": "V12",
+    "vorhanden": "V11"
+   },
+   "posten": [
+    {
+     "id": "p1",
+     "name": "Jonas Weber",
+     "funktion": "SAS",
+     "fortbildung": "2026-03-01",
+     "nachweisArt": "ELBA"
+    }
+   ]
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Qualitätsmanagement : la Gleissicherung d'un chantier de la Mappe : forme du Sicherungsplan requise et au dossier, hommes en fonction de sécurité avec Fortbildung et preuve (gleis[aNummer]) (auditMappeRepository.gleisSetzen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-12-09|qm|passage|auditMappeRepository.gleisSetzen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "basis",
+    "aNummer",
+    "sicherungsplan",
+    "posten"
+   ],
+   "rezeptAnker": [
+    "auditmappe.gleis.speichern"
+   ]
+  },
+  {
+   "id": "2026-12-09|statistiker|falscher-akteur|auditMappeRepository.gleisSetzen#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "basis",
+    "aNummer",
+    "sicherungsplan",
+    "posten"
+   ],
+   "rezeptAnker": [
+    "auditmappe.gleis.speichern"
+   ]
+  },
+  {
+   "id": "2026-12-09|gf|veraltet|auditMappeRepository.gleisSetzen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "basis",
+    "aNummer",
+    "sicherungsplan",
+    "posten",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "auditmappe.gleis.speichern"
+   ]
+  },
+  {
+   "id": "2026-12-09|qm|recht-entzogen|auditMappeRepository.gleisSetzen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "basis",
+    "aNummer",
+    "sicherungsplan",
+    "posten"
+   ],
+   "rezeptAnker": [
+    "auditmappe.gleis.speichern"
+   ]
+  },
+  {
+   "id": "2026-12-09|qm|ohne-m2|auditMappeRepository.gleisSetzen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "basis",
+    "aNummer",
+    "sicherungsplan",
+    "posten"
+   ],
+   "rezeptAnker": [
+    "auditmappe.gleis.speichern"
+   ]
+  },
+  {
+   "id": "2026-12-09|qm|ohne-r2|auditMappeRepository.gleisSetzen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "basis",
+    "aNummer",
+    "sicherungsplan",
+    "posten"
+   ],
+   "rezeptAnker": [
+    "auditmappe.gleis.speichern"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

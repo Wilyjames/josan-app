@@ -1,0 +1,13 @@
+{
+  "familie": "tor-statistikRepository-rechnungZeitraumZuruecksetzen",
+  "schirm": "rentab",
+  "braucht": ["nr", "grund"],
+  "toren": ["statistikRepository.rechnungZeitraumZuruecksetzen"],
+  "schritte": [
+    { "klick": ".sec:has(.sec-n:has-text(\"🗓\")) .sec-h button.btn.ghost", "nav": true },
+    { "klick": "tr:has(td.b:text-is(\"${eingabe.nr}\")) button.btn.ghost.sm:has-text(\"zurücksetzen\")" },
+    { "fuelle": ".frage-box input.frage-voll", "wert": "$eingabe.grund" },
+    { "bestaetige": true }
+  ],
+  "anmerkung": "StatistikBereich.jsx:684-849 (RechnungZeitraumVorschlag, écran rentab) : panneau replié par défaut (offen=false, :690) → bouton « anzeigen ▾ » (:791, .sec-h) l'ouvre, à blanc. Table nue, ligne <tr> sans ancre ni data-nr, mais td.b={r.nr} (:813) rend le numéro de facture en clair et exact (text-is, pas un remplacement). Bouton ↩ zurücksetzen (:841, visible seulement si ov=regZeit[nr] existe déjà) → reset(nr) (:763-782) : frage() titre « Leistungszeitraum zurücksetzen? », nomme la Rechnung, input Grund (Pflicht) → statistikRepository.rechnungZeitraumZuruecksetzen({nr,akteur,drole,grund,vorher}). DESTRUCTRICE (efface une période posée à la main, reste dans le Verlauf) : aucun geste de masse rencontré, porte à un seul enregistrement nommé. Catalogue vérifié sans doublon."
+}

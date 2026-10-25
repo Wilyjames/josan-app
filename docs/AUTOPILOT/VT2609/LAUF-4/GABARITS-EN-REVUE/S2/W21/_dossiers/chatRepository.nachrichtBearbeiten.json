@@ -1,0 +1,203 @@
+{
+ "tor": "chatRepository.nachrichtBearbeiten",
+ "herkunft": "src/diagnose/gate-sweep.json#chatRepository.nachrichtBearbeiten (src/modules/chat/repository.js:895)",
+ "gestenSansRecette": 7,
+ "eingabeKeysFrequence": {
+  "konvId": 6,
+  "nachrichtId": 6,
+  "text": 6,
+  "michId": 6,
+  "basis": 4,
+  "_zweitesOnglet": 1,
+  "jetzt": 1
+ },
+ "schirmHints": [
+  "mitarbeiter: ma:chat",
+  "master: verlauf",
+  "mitarbeiter: glocke",
+  "einsatzleiter: ma:chat",
+  "lohn: ma:chat"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|mitarbeiter|passage|chatRepository.nachrichtBearbeiten#kontrolle",
+  "akteur": {
+   "profil": "mitarbeiter",
+   "konto": "p-vt2609-m07"
+  },
+  "eingabe": {
+   "konvId": "b_23-11-29-11-26_b7",
+   "nachrichtId": "c-lauf4-k4-m07-01",
+   "text": "Treffpunkt Nürnberg 05:30 am Haupteingang",
+   "michId": "m07",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.chat:konv:*"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "mitarbeiter : le texte d'un message du fil (auteur seul, 30 minutes) : text remplacé, bearbeitetAm posé (chatRepository.nachrichtBearbeiten), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|mitarbeiter|passage|chatRepository.nachrichtBearbeiten#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "konvId",
+    "nachrichtId",
+    "text",
+    "michId",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|einsatzleiter|falscher-akteur|chatRepository.nachrichtBearbeiten#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "konvId",
+    "nachrichtId",
+    "text",
+    "michId",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-26|mitarbeiter|veraltet|chatRepository.nachrichtBearbeiten#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "konvId",
+    "nachrichtId",
+    "text",
+    "michId",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-26|mitarbeiter|ohne-r2|chatRepository.nachrichtBearbeiten#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "konvId",
+    "nachrichtId",
+    "text",
+    "michId"
+   ]
+  },
+  {
+   "id": "2026-11-29|k10-mitarbeiter-refus-chat-chatrepository-nachrichtbearbeiten#deckung",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "mitarbeiter-chat-schicht"
+   ]
+  },
+  {
+   "id": "2026-12-04|mitarbeiter|ohne-m2|chatRepository.nachrichtBearbeiten#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "konvId",
+    "nachrichtId",
+    "text",
+    "michId",
+    "jetzt"
+   ]
+  },
+  {
+   "id": "2026-12-05|lohn|recht-entzogen|chatRepository.nachrichtBearbeiten#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "konvId",
+    "nachrichtId",
+    "text",
+    "michId",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-26|mitarbeiter|chat-bearbeiten|M07-B06#v3",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-chat-schicht"
+    ]
+   },
+   "eingabe": {
+    "nachricht": "privat",
+    "text": "VT2609 · privat M07 → M14 (bearbeitet)"
+   }
+  },
+  {
+   "id": "2026-11-26|mitarbeiter|chat-bearbeiten-spaet|M07-B06#v3",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-chat-schicht"
+    ]
+   },
+   "eingabe": {
+    "nachricht": "privat",
+    "text": "VT2609 · zu spät"
+   }
+  },
+  {
+   "id": "2026-11-27|mitarbeiter|chat-bearbeiten|M07-B06#v3",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-chat-schicht"
+    ]
+   },
+   "eingabe": {
+    "nachricht": "privat",
+    "text": "VT2609 · privat M07 → M14 (bearbeitet)"
+   }
+  },
+  {
+   "id": "2026-11-27|mitarbeiter|chat-bearbeiten-spaet|M07-B06#v3",
+   "rezept": {
+    "familie": "be/mitarbeiter-2.mjs",
+    "anker": [
+     "mitarbeiter-chat-schicht"
+    ]
+   },
+   "eingabe": {
+    "nachricht": "privat",
+    "text": "VT2609 · zu spät"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "mitarbeiter",
+   "funktion": "Chat › Team-Chat par Schicht (groupe et privé)",
+   "input": "Carte de la Baustelle → oeffneGruppe() résout la conversation par chatRepository.schichtKonvId(s) (l.102-108). Écriture d'un message : textarea → ➤ →…",
+   "anker": "mitarbeiter-chat-schicht",
+   "szenario": "BE|mitarbeiter|mitarbeiter-chat-schicht"
+  }
+ ]
+}

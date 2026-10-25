@@ -1,0 +1,125 @@
+{
+ "tor": "chatRepository.archivieren",
+ "herkunft": "src/diagnose/gate-sweep.json#chatRepository.archivieren (src/modules/chat/repository.js:929)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "konvId": 6,
+  "akteur": 6,
+  "drole": 6,
+  "grund": 5,
+  "basis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "lohn: msgs",
+  "master: verlauf",
+  "lohn: glocke",
+  "mitarbeiter: msgs",
+  "gf: msgs"
+ ],
+ "exemplePassage": {
+  "id": "2026-12-05|lohn|passage|chatRepository.archivieren#kontrolle",
+  "akteur": {
+   "profil": "lohn",
+   "konto": "p-rolle-lohn"
+  },
+  "eingabe": {
+   "konvId": "a_lohn_jonas-weber",
+   "akteur": "Sabine Krug",
+   "drole": "lohn",
+   "grund": "LAUF 4, essai : question de paie répondue, affaire classée",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.chat:konv:*"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Sabine Krug : le fil d'Abteilung d'un homme : archiviertAm, archiviertVon et archivGrund posés sur chat:konv:a_lohn_jonas-weber ; le fil sort du Posteingang et reste lisible dans l'Archiv (chatRepository.archivieren), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-12-05|lohn|ohne-g0|chatRepository.archivieren#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "konvId",
+    "akteur",
+    "drole"
+   ]
+  },
+  {
+   "id": "2026-12-05|lohn|passage|chatRepository.archivieren#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "konvId",
+    "akteur",
+    "drole",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-05|mitarbeiter|falscher-akteur|chatRepository.archivieren#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "konvId",
+    "akteur",
+    "drole",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-05|gf|veraltet|chatRepository.archivieren#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "konvId",
+    "akteur",
+    "drole",
+    "grund",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-05|lohn|recht-entzogen|chatRepository.archivieren#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "konvId",
+    "akteur",
+    "drole",
+    "grund",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-05|lohn|ohne-m2|chatRepository.archivieren#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "konvId",
+    "akteur",
+    "drole",
+    "grund",
+    "basis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

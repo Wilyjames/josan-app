@@ -1,0 +1,35 @@
+{
+  "joue_le": "2026-09-11T01:31:29.006Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-m06",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-02T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-02|mitarbeiter|16#nachweise · Sakra change (Stammdaten) ; renouvellement du document de M06 : l aler : BLOCKED — le renouvellement d'un document appartient à l'écran Verwaltung (Dokumente & Scheine), hors de portée du profil mitarbeiter ; seule la LECTURE de l'état actuel des Nachweise est possible depuis ce profil"
+        }
+      ],
+      "mesures": {
+        "geste:2026-10-02|mitarbeiter|16#nachweise": {
+          "statut": "BLOCKED",
+          "lu": {
+            "present": true,
+            "texte": "🎓 CERTIFICATELE MELE (TEST OCULAR, APTITUDINE …) Înregistrează cu dată de expirare — dispeceratul este avertizat automat cu 30 de zile înainte de expirare. Nicio dovadă depusă încă. Alege data 📅 Fișier (opțional) Salvează"
+          },
+          "grund": "le renouvellement d'un document appartient à l'écran Verwaltung (Dokumente & Scheine), hors de portée du profil mitarbeiter ; seule la LECTURE de l'état actuel des Nachweise est possible depuis ce profil"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

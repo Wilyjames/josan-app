@@ -1,0 +1,108 @@
+{
+ "tor": "rueckRepository.zuruecknehmen",
+ "herkunft": "src/diagnose/gate-sweep.json#rueckRepository.zuruecknehmen (src/modules/bestaetigung/repository.js:575)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "id": 5,
+  "week": 5,
+  "entschiedenVon": 5,
+  "hinweis": 4,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "einsatzleiter: unbest",
+  "master: verlauf",
+  "einsatzleiter: glocke",
+  "lohn: unbest",
+  "gf: unbest"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-29|einsatzleiter|passage|rueckRepository.zuruecknehmen#kontrolle",
+  "akteur": {
+   "profil": "einsatzleiter",
+   "konto": "p-rolle-einsatzleiter"
+  },
+  "eingabe": {
+   "id": "wr-vt2609-k4-erfassen-1",
+   "week": {
+    "tag": "30.11-06.12.26",
+    "monday": "2026-11-30"
+   },
+   "entschiedenVon": "Marek Wolf",
+   "hinweis": "le retour doit être validé AVANT par rueckRepository.validieren (la même entrée que ses faits, l'essai valider puis reprendre) : la porte ne trouve que les retours à l'état validiert qui portent vorher"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marek Wolf : le retour arrière d'une décision de l'Einsatzleitung : chaque Schicht qu'un retour validé avait écrite (state:conf2) retrouve l'entrée gardée à la validation (vorher), ou redevient offen ; le retour passe à zurueckgenommen (state:warueck) et le Verlauf porte whatsapp_rueckmeldung_zurueckgenommen (rueckRepository.zuruecknehmen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-29|einsatzleiter|recht-entzogen|rueckRepository.zuruecknehmen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "week",
+    "entschiedenVon",
+    "hinweis"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|passage|rueckRepository.zuruecknehmen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "week",
+    "entschiedenVon",
+    "hinweis"
+   ]
+  },
+  {
+   "id": "2026-11-29|lohn|falscher-akteur|rueckRepository.zuruecknehmen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "week",
+    "entschiedenVon",
+    "hinweis"
+   ]
+  },
+  {
+   "id": "2026-11-29|gf|veraltet|rueckRepository.zuruecknehmen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "week",
+    "entschiedenVon",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|ohne-m2|rueckRepository.zuruecknehmen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "week",
+    "entschiedenVon",
+    "hinweis"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

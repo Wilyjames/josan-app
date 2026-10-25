@@ -1,0 +1,118 @@
+{
+  "joue_le": "2026-09-13T20:20:45.872Z",
+  "rapport": "VT2609-RZ-m05-rz-ma-unterweisung.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m05 --filtre rz-ma-unterweisung",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-ma-unterweisung",
+      "origine": "VT2609 · famille ma-unterweisung (Drehbuch, profil mNN) — Sicherheitsunterweisung (UP)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-10-02|mitarbeiter|4 · M05 : Sicherheitsunterweisung (UP) du 02.10. : BLOCKED — « Sicherheitsunterweisung (UP) » n'a AUCUNE porte côté Mitarbeiter, confirmé à l'écran : Anträge n'ouvre que 9 porte(s) (⛽ Kraftstoff · ⭐ Leistungsnachweise · 🏖 Urlaub · 🤒 Krankmeldung · 💬 Gespräch · 📝 Sonstiger Antrag · 🔄 Schicht-Tausch Eigener Bereich · 💶 Vorschuss Eigener Bereich · 📍 Check-in Ich bin vor Ort), aucune UP (ANTRAG_META, App.jsx l.8028-8042, ne porte pas la clé « up ») ; le Profil ne porte aucune trace de « Sicherheitsunterweisung » (sa section Nachweise lit `qualis`, jamais `vw.schulungen` — modules/einsatzsteuerung/logic.js l.1188-1200). Le même fait est déjà posé et relu côté Verwaltung par rz-vw-schulung.schirm.mjs (famille vw-schulung, Drehbuch l.169) : ce texte-ci et celui-là racontent le MÊME jour depuis deux profils, un seul porte une porte à l'écran."
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "D7oI3j0T",
+          "seite": "D7oI3j0T",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "geste:2026-10-02|mitarbeiter|4": {
+          "statut": "BLOCKED",
+          "lu": {
+            "boutons_antraege": [
+              "⛽ Kraftstoff",
+              "⭐ Leistungsnachweise",
+              "🏖 Urlaub",
+              "🤒 Krankmeldung",
+              "💬 Gespräch",
+              "📝 Sonstiger Antrag",
+              "🔄 Schicht-Tausch Eigener Bereich",
+              "💶 Vorschuss Eigener Bereich",
+              "📍 Check-in Ich bin vor Ort"
+            ],
+            "trace_dans_profil": false,
+            "maId": "m05",
+            "datum": "2026-10-02"
+          },
+          "grund": "« Sicherheitsunterweisung (UP) » n'a AUCUNE porte côté Mitarbeiter, confirmé à l'écran : Anträge n'ouvre que 9 porte(s) (⛽ Kraftstoff · ⭐ Leistungsnachweise · 🏖 Urlaub · 🤒 Krankmeldung · 💬 Gespräch · 📝 Sonstiger Antrag · 🔄 Schicht-Tausch Eigener Bereich · 💶 Vorschuss Eigener Bereich · 📍 Check-in Ich bin vor Ort), aucune UP (ANTRAG_META, App.jsx l.8028-8042, ne porte pas la clé « up ») ; le Profil ne porte aucune trace de « Sicherheitsunterweisung » (sa section Nachweise lit `qualis`, jamais `vw.schulungen` — modules/einsatzsteuerung/logic.js l.1188-1200). Le même fait est déjà posé et relu côté Verwaltung par rz-vw-schulung.schirm.mjs (famille vw-schulung, Drehbuch l.169) : ce texte-ci et celui-là racontent le MÊME jour depuis deux profils, un seul porte une porte à l'écran."
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m05",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
+    "zustand": "angemeldet_ma",
+    "sekunden": 0.3,
+    "gesehen": {
+      "seitenleiste": false,
+      "maApp": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "M · Guten Morgen, M05 👋 · M05 Lukas Brandt"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-13T21:20:47.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m05\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

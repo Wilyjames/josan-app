@@ -1,0 +1,41 @@
+{
+ "nr": "K009",
+ "lot": "K001-K016 (territoire phase1-3 · vert)",
+ "role": "MESUREUR (Sonnet), voie5 — CONFIRMATION KONF2 du registre KORREKTUREN-REGISTER.json",
+ "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/KORREKTUREN-REGISTER.json, ligne K009 (decision 22 de Wilfrid, S64 « Zwei Fristen »)",
+ "verdikt": "VERT",
+ "motif": "La ligne promet que la Frist OPPOSABLE d'une Aufgabe est celle ACCEPTEE par les deux parties (`massgeblicheFrist` : la date du porteur si `organisationStatus==='akzeptiert'`, sinon celle du demandeur), et que c'est ELLE qui commande le retard (`istUeberfaellig`) et le tri — pas la date d'origine du demandeur. Construit et lu EN DIRECT, sur une Aufgabe P-KETTE creee pour l'occasion : Frist du demandeur 16.09.2026 (future), Organisation proposee par le porteur (LN-Management) au 01.09.2026 (deja passee). AVANT acceptation par le demandeur (Geschäftsführung) : la carte, sur KOORDINATION > Überwachung, ne porte AUCUN chip « überfällig » — la Frist du demandeur (future) tient seule, comme la doctrine le veut tant que l'organisation n'est que « vorgeschlagen ». Le VRAI clic sur « Organisation akzeptieren » pose ensuite `organisationStatus='akzeptiert'` : la MEME carte, relue immediatement apres, porte DESORMAIS le chip « ⏰ überfällig », alors que la Frist du demandeur (16.09) n'a evidemment pas bouge et reste future — la seule chose qui a change est l'acceptation d'une date PASSEE. C'est exactement ce que `massgeblicheFrist` doit produire : avant=false, apres=true, lu a l'ecran aux deux instants.",
+ "akte": [
+  {
+   "akt": "Creation reelle de l'Aufgabe « P-KETTE-K5-FRIST-... » (KOORDINATION > Alle Aufgaben, formulaire .taa-form, role Geschäftsführung) : Abteilung=LN-Management, Frist(demandeur)=2026-09-16.",
+   "bildschirm": "KOORDINATION > Alle Aufgaben",
+   "knopf": "＋ Aufgabe zuweisen puis Zuweisen",
+   "gelesen": "L'Aufgabe figure reellement sur l'ecran apres saisie (aufgabeCreee=true).",
+   "verdikt": "VERT (semis reussi)"
+  },
+  {
+   "akt": "Cote porteur (role LN-Management, MEINE AUFGABEN > Meine Aufgaben, vue Liste) : pose de la date d'Organisation au 2026-09-01 dans le bloc .td-org de la carte, clic « 📤 An Auftraggeber:in melden ».",
+   "bildschirm": "MEINE AUFGABEN > Meine Aufgaben",
+   "knopf": "📤 An Auftraggeber:in melden",
+   "gelesen": "La carte relue affiche : « 🗂 Organisation: vorgeschlagen (01.09.26) » — organisationDeadline reellement pose et propose au demandeur.",
+   "verdikt": "VERT (todoOrganisation reellement appelee)"
+  },
+  {
+   "akt": "Cote demandeur (role Geschäftsführung, KOORDINATION > Überwachung, section « ÜBERWACHUNG — ZUGEWIESENE AUFGABEN ») : lecture du chip « überfällig » AVANT le clic « Organisation akzeptieren ».",
+   "bildschirm": "KOORDINATION > Überwachung",
+   "knopf": "n/a (lecture)",
+   "gelesen": "Aucun chip « überfällig » sur la carte — uebFaelligAvant=false. La Frist du demandeur (16.09, future) tient seule tant que l'organisation n'est que proposee.",
+   "verdikt": "VERT — pas encore überfällig, comme attendu"
+  },
+  {
+   "akt": "Clic reel sur « Organisation akzeptieren », puis relecture IMMEDIATE de la MEME carte.",
+   "bildschirm": "KOORDINATION > Überwachung",
+   "knopf": "✓ Organisation akzeptieren",
+   "gelesen": "La carte porte desormais le chip « ⏰ überfällig » — uebFaelligApres=true — alors que la Frist du demandeur (16.09) est toujours future : c'est la date ACCEPTEE (01.09, passee) qui a fait basculer le verdict.",
+   "verdikt": "VERT — massgeblicheFrist lit bien la date acceptee, pas la date d'origine"
+  }
+ ],
+ "rot": [],
+ "sonde": "scripts/v10/schirm/proben/k001-k016-konf2-voie5.schirm.mjs (phase 6)",
+ "joue_par": "voie5 (Sonnet, mesureur), 2026-09-06, KONF2"
+}

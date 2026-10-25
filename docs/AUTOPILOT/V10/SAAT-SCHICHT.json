@@ -1,0 +1,175 @@
+{
+  "joue_le": "2026-10-01T09:59:40.443Z",
+  "rapport": "SAAT-SCHICHT.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre p-saat-schicht-heute",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "p-saat-schicht-heute",
+      "origine": "SEMIS (Wortlaut 292) — une Schicht le jour meme sur B01 Frankfurt par la puce du jour et « Team vom Vortag », pour que la Mappe porte la preparation et que M1 mesure",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil arrive connecte"
+        },
+        {
+          "ok": true,
+          "phrase": "le role Administrator est actif"
+        },
+        {
+          "ok": true,
+          "phrase": "le Wochenplan se rend"
+        },
+        {
+          "ok": true,
+          "phrase": "le Kasten B01 s ouvre (KW 40Montag 28.09 – Sonntag 04.10.2026)"
+        },
+        {
+          "ok": true,
+          "phrase": "le Kasten porte sept puces de jour (Mo* Di Mi Do Fr Sa So) ; cartes : Montag"
+        },
+        {
+          "ok": true,
+          "phrase": "la carte du mercredi est rendue"
+        },
+        {
+          "ok": true,
+          "phrase": "elle offre « Team vom Vortag »"
+        },
+        {
+          "ok": true,
+          "phrase": "le mercredi porte maintenant 2 personne(s) : M03 Camille Perrin, M05 Lukas Brandt (toast : Nichts zu übernehmen — Zeilen schon besetzt.)"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "CH87GOqt",
+          "seite": "CH87GOqt",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "saat2_kasten": {
+          "ok": true,
+          "semaine": "KW 40Montag 28.09 – Sonntag 04.10.2026"
+        },
+        "saat2_avant": {
+          "chips": [
+            {
+              "t": "Mo",
+              "on": true
+            },
+            {
+              "t": "Di",
+              "on": false
+            },
+            {
+              "t": "Mi",
+              "on": false
+            },
+            {
+              "t": "Do",
+              "on": false
+            },
+            {
+              "t": "Fr",
+              "on": false
+            },
+            {
+              "t": "Sa",
+              "on": false
+            },
+            {
+              "t": "So",
+              "on": false
+            }
+          ],
+          "jours": [
+            "Montag"
+          ]
+        },
+        "saat2_carte_mi": {
+          "ok": true,
+          "vortag_la": true,
+          "texte": "Mittwoch👥 Team vom Vortag🧠 Assistent: 0 · ⛔ 11🧾🗒Keine Zusatz-Angaben — Kontakte, Hinweise, Einweisung und Eigentum stehen noch offen.Schicht-DetailsFunktionGemeldet alsAbgerechnet als🏠🚗+ Mitarbe"
+        },
+        "saat2_apres": {
+          "noms": [
+            "M03 Camille Perrin",
+            "M05 Lukas Brandt"
+          ],
+          "toast": "Nichts zu übernehmen — Zeilen schon besetzt."
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 3.8,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "maOhneAkte": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Hallo 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-10-01T10:37:03.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false,
+    "ladewache": null
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

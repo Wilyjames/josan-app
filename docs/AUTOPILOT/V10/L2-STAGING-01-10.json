@@ -1,0 +1,441 @@
+{
+  "joue_le": "2026-10-01T04:06:40.853Z",
+  "rapport": "L2-STAGING-01-10.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre l2-ln-korrektur",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "l2-ln-korrektur",
+      "origine": "L2 (Wortlaut 263 ② et ⑥) — le LN-Manager corrige le Leistungsnachweis cellule par cellule, et le renvoi au manager est offert",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil arrive connecte (barre laterale)"
+        },
+        {
+          "ok": true,
+          "phrase": "le role Administrator est actif (l ecran des Leistungsnachweise lui est offert)"
+        },
+        {
+          "ok": true,
+          "phrase": "l ecran « Leistungsnachweise » se rend (entree « Leistungsnachweise1 »)"
+        },
+        {
+          "ok": true,
+          "phrase": "le volet « LNW-Vorbereitung » s ouvre"
+        },
+        {
+          "ok": true,
+          "phrase": "le volet LNW-Vorbereitung est rendu (ecran : true, choix de Baustelle : true)"
+        },
+        {
+          "ok": false,
+          "phrase": "SANS MESURE — aucune des Baustellen proposees n offre un document a ouvrir depuis le volet LNW-Vorbereitung : l ecran de correction cellule par cellule (263 ②) et le renvoi au manager (263 ⑥) n ont pas d objet a l ecran. Ce n est pas un vert. (essais : [{\"baustelle\":\"VT2609-B01 Frankfurt · DB InfraGO · RB Mitte · 28.09.26\",\"vorlagen\":1,\"leer\":[],\"ouvre\":\"aucun bouton actif qui porte ^Öffnen$|^Ouvrir$|^Open$\",\"boutons_vus\":[\"Noch zu ergänzen (23)\",\"Vorbereitung anlegen\"]},{\"baustelle\":\"VT2609-B02 Mannheim · DB InfraGO · RB Südwest · 28.09.26\",\"vorlagen\":1,\"leer\":[],\"ouvre\":\"aucun bouton actif qui porte ^Öffnen$|^Ouvrir$|^Open$\",\"boutons_vus\":[\"Noch zu ergänzen (24)\",\"Vorbereitung anlegen\"]},{\"baustelle\":\"VT2609-B03 Karlsruhe · AVG Karlsruhe · 28.09.26\",\"vorlagen\":0,\"leer\":[],\"ouvre\":\"aucun bouton actif qui porte ^Öffnen$|^Ouvrir$|^Open$\",\"boutons_vus\":[]},{\"baustelle\":\"VT2609-B03 Karlsruhe · AVG Karlsruhe · 28.09.26\",\"vorlagen\":0,\"leer\":[],\"ouvre\":\"aucun bouton actif qui porte ^Öffnen$|^Ouvrir$|^Open$\",\"boutons_vus\":[]},{\"baustelle\":\"VT2609-B04 Saarbrücken · Saarbahn GmbH · 28.09.26\",\"vorlagen\":0,\"leer\":[],\"ouvre\":\"aucun bouton actif qui porte ^Öffnen$|^Ouvrir$|^Open$\",\"boutons_vus\":[]},{\"baustelle\":\"VT2609-B04 Saarbrücken · Saarbahn GmbH · 28.09.26\",\"vorlagen\":0,\"leer\":[],\"ouvre\":\"aucun bouton actif qui porte ^Öffnen$|^Ouvrir$|^Open$\",\"boutons_vus\":[]},{\"baustelle\":\"VT2609-B04 Saarbrücken · Saarbahn GmbH · 28.09.26\",\"vorlagen\":0,\"leer\":[],\"ouvre\":\"aucun bouton actif qui porte ^Öffnen$|^Ouvrir$|^Open$\",\"boutons_vus\":[]},{\"baustelle\":\"VT2609-B05 Darmstadt · HEAG mobilo · 28.09.26\",\"vorlagen\":0,\"leer\":[],\"ouvre\":\"aucun bouton actif qui porte ^Öffnen$|^Ouvrir$|^Open$\",\"boutons_vus\":[]},{\"baustelle\":\"VT2609-B06 Nürnberg · DB InfraGO · RB Süd · 28.09.26\",\"vorlagen\":1,\"leer\":[],\"ouvre\":\"aucun bouton actif qui porte ^Öffnen$|^Ouvrir$|^Open$\",\"boutons_vus\":[\"Noch zu ergänzen (22)\",\"Vorbereitung anlegen\"]},{\"baustelle\":\"VT2609-B07 Kaiserslautern · DB InfraGO · RB Südwest · 28.09.\",\"vorlagen\":1,\"leer\":[],\"ouvre\":\"aucun bouton actif qui porte ^Öffnen$|^Ouvrir$|^Open$\",\"boutons_vus\":[\"Noch zu ergänzen (19)\",\"Vorbereitung anlegen\"]}])"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "BNljQriY",
+          "seite": "BNljQriY",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "l2_navi": {
+          "ok": true,
+          "libelle": "Leistungsnachweise1"
+        },
+        "l2_volet": {
+          "ok": true,
+          "texte": "LNW-Vorbereitung",
+          "boite": {
+            "x": 882,
+            "y": 432,
+            "w": 144,
+            "h": 35
+          }
+        },
+        "l2_lnw": {
+          "schirm_la": true,
+          "wahl_la": true,
+          "options": [
+            {
+              "v": "",
+              "t": "— Baustelle wählen —"
+            },
+            {
+              "v": "28.09-04.10.26|0",
+              "t": "VT2609-B01 Frankfurt · DB InfraGO · RB Mitte · 28.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|6",
+              "t": "VT2609-B02 Mannheim · DB InfraGO · RB Südwest · 28.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|4",
+              "t": "VT2609-B03 Karlsruhe · AVG Karlsruhe · 28.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|7",
+              "t": "VT2609-B03 Karlsruhe · AVG Karlsruhe · 28.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|5",
+              "t": "VT2609-B04 Saarbrücken · Saarbahn GmbH · 28.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|9",
+              "t": "VT2609-B04 Saarbrücken · Saarbahn GmbH · 28.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|10",
+              "t": "VT2609-B04 Saarbrücken · Saarbahn GmbH · 28.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|1",
+              "t": "VT2609-B05 Darmstadt · HEAG mobilo · 28.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|11",
+              "t": "VT2609-B06 Nürnberg · DB InfraGO · RB Süd · 28.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|2",
+              "t": "VT2609-B07 Kaiserslautern · DB InfraGO · RB Südwest · 28.09."
+            },
+            {
+              "v": "28.09-04.10.26|3",
+              "t": "VT2609-B07 Kaiserslautern · DB InfraGO · RB Südwest · 28.09."
+            },
+            {
+              "v": "28.09-04.10.26|8",
+              "t": "VT2609-B07 Kaiserslautern · DB InfraGO · RB Südwest · 28.09."
+            },
+            {
+              "v": "28.09-04.10.26|14",
+              "t": "VT2609-B02 Mannheim · DB InfraGO · RB Südwest · 29.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|16",
+              "t": "VT2609-B02 Mannheim · DB InfraGO · RB Südwest · 29.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|17",
+              "t": "VT2609-B02 Mannheim · DB InfraGO · RB Südwest · 29.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|15",
+              "t": "VT2609-B03 Karlsruhe · AVG Karlsruhe · 29.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|18",
+              "t": "VT2609-B03 Karlsruhe · AVG Karlsruhe · 29.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|19",
+              "t": "VT2609-B04 Saarbrücken · Saarbahn GmbH · 29.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|12",
+              "t": "VT2609-B05 Darmstadt · HEAG mobilo · 29.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|13",
+              "t": "VT2609-B07 Kaiserslautern · DB InfraGO · RB Südwest · 29.09."
+            },
+            {
+              "v": "28.09-04.10.26|20",
+              "t": "VT2609-B01 Frankfurt · DB InfraGO · RB Mitte · 30.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|22",
+              "t": "VT2609-B03 Karlsruhe · AVG Karlsruhe · 30.09.26"
+            },
+            {
+              "v": "28.09-04.10.26|21",
+              "t": "VT2609-B07 Kaiserslautern · DB InfraGO · RB Südwest · 30.09."
+            },
+            {
+              "v": "28.09-04.10.26|24",
+              "t": "VT2609-B01 Frankfurt · DB InfraGO · RB Mitte · 01.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|25",
+              "t": "VT2609-B01 Frankfurt · DB InfraGO · RB Mitte · 01.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|26",
+              "t": "VT2609-B02 Mannheim · DB InfraGO · RB Südwest · 01.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|28",
+              "t": "VT2609-B03 Karlsruhe · AVG Karlsruhe · 01.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|29",
+              "t": "VT2609-B04 Saarbrücken · Saarbahn GmbH · 01.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|23",
+              "t": "VT2609-B05 Darmstadt · HEAG mobilo · 01.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|27",
+              "t": "VT2609-B06 Nürnberg · DB InfraGO · RB Süd · 01.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|30",
+              "t": "VT2609-B06 Nürnberg · DB InfraGO · RB Süd · 01.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|32",
+              "t": "VT2609-B02 Mannheim · DB InfraGO · RB Südwest · 02.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|33",
+              "t": "VT2609-B02 Mannheim · DB InfraGO · RB Südwest · 02.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|35",
+              "t": "VT2609-B04 Saarbrücken · Saarbahn GmbH · 02.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|31",
+              "t": "VT2609-B05 Darmstadt · HEAG mobilo · 02.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|36",
+              "t": "VT2609-B06 Nürnberg · DB InfraGO · RB Süd · 02.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|34",
+              "t": "VT2609-B07 Kaiserslautern · DB InfraGO · RB Südwest · 02.10."
+            },
+            {
+              "v": "28.09-04.10.26|38",
+              "t": "VT2609-B01 Frankfurt · DB InfraGO · RB Mitte · 03.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|40",
+              "t": "VT2609-B02 Mannheim · DB InfraGO · RB Südwest · 03.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|42",
+              "t": "VT2609-B03 Karlsruhe · AVG Karlsruhe · 03.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|43",
+              "t": "VT2609-B04 Saarbrücken · Saarbahn GmbH · 03.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|37",
+              "t": "VT2609-B05 Darmstadt · HEAG mobilo · 03.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|41",
+              "t": "VT2609-B06 Nürnberg · DB InfraGO · RB Süd · 03.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|39",
+              "t": "VT2609-B07 Kaiserslautern · DB InfraGO · RB Südwest · 03.10."
+            },
+            {
+              "v": "28.09-04.10.26|45",
+              "t": "VT2609-B01 Frankfurt · DB InfraGO · RB Mitte · 04.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|48",
+              "t": "VT2609-B02 Mannheim · DB InfraGO · RB Südwest · 04.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|50",
+              "t": "VT2609-B03 Karlsruhe · AVG Karlsruhe · 04.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|51",
+              "t": "VT2609-B04 Saarbrücken · Saarbahn GmbH · 04.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|44",
+              "t": "VT2609-B05 Darmstadt · HEAG mobilo · 04.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|49",
+              "t": "VT2609-B06 Nürnberg · DB InfraGO · RB Süd · 04.10.26"
+            },
+            {
+              "v": "28.09-04.10.26|46",
+              "t": "VT2609-B07 Kaiserslautern · DB InfraGO · RB Südwest · 04.10."
+            },
+            {
+              "v": "28.09-04.10.26|47",
+              "t": "VT2609-B07 Kaiserslautern · DB InfraGO · RB Südwest · 04.10."
+            }
+          ],
+          "choisie": "",
+          "leer": [
+            "Wählen Sie die Baustelle, für die der Leistungsnachweis vorbereitet werden soll.Die Vorbereitung deckt danach die ganze Akte ab, nicht nur diese Woche."
+          ],
+          "vorlagen": 0,
+          "boutons": []
+        },
+        "l2_essais_baustellen": {
+          "nb_options": 52,
+          "essais": [
+            {
+              "baustelle": "VT2609-B01 Frankfurt · DB InfraGO · RB Mitte · 28.09.26",
+              "vorlagen": 1,
+              "leer": [],
+              "ouvre": "aucun bouton actif qui porte ^Öffnen$|^Ouvrir$|^Open$",
+              "boutons_vus": [
+                "Noch zu ergänzen (23)",
+                "Vorbereitung anlegen"
+              ]
+            },
+            {
+              "baustelle": "VT2609-B02 Mannheim · DB InfraGO · RB Südwest · 28.09.26",
+              "vorlagen": 1,
+              "leer": [],
+              "ouvre": "aucun bouton actif qui porte ^Öffnen$|^Ouvrir$|^Open$",
+              "boutons_vus": [
+                "Noch zu ergänzen (24)",
+                "Vorbereitung anlegen"
+              ]
+            },
+            {
+              "baustelle": "VT2609-B03 Karlsruhe · AVG Karlsruhe · 28.09.26",
+              "vorlagen": 0,
+              "leer": [],
+              "ouvre": "aucun bouton actif qui porte ^Öffnen$|^Ouvrir$|^Open$",
+              "boutons_vus": []
+            },
+            {
+              "baustelle": "VT2609-B03 Karlsruhe · AVG Karlsruhe · 28.09.26",
+              "vorlagen": 0,
+              "leer": [],
+              "ouvre": "aucun bouton actif qui porte ^Öffnen$|^Ouvrir$|^Open$",
+              "boutons_vus": []
+            },
+            {
+              "baustelle": "VT2609-B04 Saarbrücken · Saarbahn GmbH · 28.09.26",
+              "vorlagen": 0,
+              "leer": [],
+              "ouvre": "aucun bouton actif qui porte ^Öffnen$|^Ouvrir$|^Open$",
+              "boutons_vus": []
+            },
+            {
+              "baustelle": "VT2609-B04 Saarbrücken · Saarbahn GmbH · 28.09.26",
+              "vorlagen": 0,
+              "leer": [],
+              "ouvre": "aucun bouton actif qui porte ^Öffnen$|^Ouvrir$|^Open$",
+              "boutons_vus": []
+            },
+            {
+              "baustelle": "VT2609-B04 Saarbrücken · Saarbahn GmbH · 28.09.26",
+              "vorlagen": 0,
+              "leer": [],
+              "ouvre": "aucun bouton actif qui porte ^Öffnen$|^Ouvrir$|^Open$",
+              "boutons_vus": []
+            },
+            {
+              "baustelle": "VT2609-B05 Darmstadt · HEAG mobilo · 28.09.26",
+              "vorlagen": 0,
+              "leer": [],
+              "ouvre": "aucun bouton actif qui porte ^Öffnen$|^Ouvrir$|^Open$",
+              "boutons_vus": []
+            },
+            {
+              "baustelle": "VT2609-B06 Nürnberg · DB InfraGO · RB Süd · 28.09.26",
+              "vorlagen": 1,
+              "leer": [],
+              "ouvre": "aucun bouton actif qui porte ^Öffnen$|^Ouvrir$|^Open$",
+              "boutons_vus": [
+                "Noch zu ergänzen (22)",
+                "Vorbereitung anlegen"
+              ]
+            },
+            {
+              "baustelle": "VT2609-B07 Kaiserslautern · DB InfraGO · RB Südwest · 28.09.",
+              "vorlagen": 1,
+              "leer": [],
+              "ouvre": "aucun bouton actif qui porte ^Öffnen$|^Ouvrir$|^Open$",
+              "boutons_vus": [
+                "Noch zu ergänzen (19)",
+                "Vorbereitung anlegen"
+              ]
+            }
+          ]
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 2.1,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "maOhneAkte": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-10-01T04:36:18.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false,
+    "ladewache": null
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

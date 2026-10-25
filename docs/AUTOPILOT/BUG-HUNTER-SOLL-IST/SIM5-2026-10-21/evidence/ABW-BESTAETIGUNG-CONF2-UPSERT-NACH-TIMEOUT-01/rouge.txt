@@ -1,0 +1,54 @@
+
+ RUN  v4.1.11 /home/user/josan-app
+
+ ❯ src/lib/__tests__/sim5-conf2-eine-gefallene-lesung-schreibt-nicht-blind.test.js (3 tests | 2 failed) 119ms
+     × ① la confirmation de l'Einsatzleitung survit à l'écriture d'un onglet dont la lecture a expiré 111ms
+     × ② la file de la clé (sSeriell) relit et rejoue : les DEUX confirmations tiennent 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/__tests__/sim5-conf2-eine-gefallene-lesung-schreibt-nicht-blind.test.js > SIM5 conf2 — une lecture tombée ne fait pas une écriture aveugle > ① la confirmation de l'Einsatzleitung survit à l'écriture d'un onglet dont la lecture a expiré
+AssertionError: la confirmation de l'Einsatzleitung n'est pas effacée: expected undefined to be truthy
+
+- Expected:
+true
+
++ Received:
+undefined
+
+ ❯ src/lib/__tests__/sim5-conf2-eine-gefallene-lesung-schreibt-nicht-blind.test.js:128:92
+    126|       .then(() => "geschrieben", (e) => (MITARBEITER.istKollision(e) ?…
+    127|
+    128|     expect(w.lies(CONF2_KEY)[EL], "la confirmation de l'Einsatzleitung…
+       |                                                                                            ^
+    129|     expect(ergebnis, "l'écriture périmée est refusée comme une collisi…
+    130|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/lib/__tests__/sim5-conf2-eine-gefallene-lesung-schreibt-nicht-blind.test.js > SIM5 conf2 — une lecture tombée ne fait pas une écriture aveugle > ② la file de la clé (sSeriell) relit et rejoue : les DEUX confirmations tiennent
+AssertionError: la confirmation de l'Einsatzleitung tient: expected undefined to be truthy
+
+- Expected:
+true
+
++ Received:
+undefined
+
+ ❯ src/lib/__tests__/sim5-conf2-eine-gefallene-lesung-schreibt-nicht-blind.test.js:148:66
+    146|
+    147|     const fin = w.lies(CONF2_KEY);
+    148|     expect(fin[EL], "la confirmation de l'Einsatzleitung tient").toBeT…
+       |                                                                  ^
+    149|     expect(fin[MA], "celle du Mitarbeiter aussi").toBeTruthy();
+    150|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  17:10:57
+   Duration  4.14s (transform 3.44s, setup 3.79s, import 32ms, tests 119ms, environment 0ms)
+
+EXIT=1

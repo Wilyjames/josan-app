@@ -1,0 +1,164 @@
+{
+ "tor": "lehrenRepository.lehreWiederoeffnen",
+ "herkunft": "src/diagnose/gate-sweep.json#lehrenRepository.lehreWiederoeffnen (src/lib/erfahrung/repository.js:193)",
+ "gestenSansRecette": 7,
+ "eingabeKeysFrequence": {
+  "id": 7,
+  "grund": 7,
+  "von": 7,
+  "drole": 7,
+  "basis": 4,
+  "jetzt": 1,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "gf: ln",
+  "teamleiter: ln",
+  "teamleiter: verlauf",
+  "teamleiter: glocke",
+  "qm: ln"
+ ],
+ "exemplePassage": {
+  "id": "2026-12-08|teamleiter|passage|lehrenRepository.lehreWiederoeffnen#kontrolle",
+  "akteur": {
+   "profil": "teamleiter",
+   "konto": "p-rolle-teamleiter"
+  },
+  "eingabe": {
+   "id": "<id lehre:ln:… rendu par lehreSchreiben (lehreId, déterministe pour l'écran, la portée et le texte)>",
+   "grund": "LAUF 4, essai : die Lehre gilt wieder",
+   "von": "Marco Lenz",
+   "drole": "teamleiter",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:lehren"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marco Lenz : la réouverture motivée d'une leçon close : un événement wiedergeoeffnet avec son rang, la leçon réapparaît à la préparation (lehrenRepository.lehreWiederoeffnen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-12-08|gf|recht-entzogen|lehrenRepository.lehreWiederoeffnen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "von",
+    "drole",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "erfahrung.lehre-wiederoeffnen"
+   ]
+  },
+  {
+   "id": "2026-12-08|teamleiter|ohne-m2|lehrenRepository.lehreWiederoeffnen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "von",
+    "drole",
+    "jetzt"
+   ],
+   "rezeptAnker": [
+    "erfahrung.lehre-wiederoeffnen"
+   ]
+  },
+  {
+   "id": "2026-12-08|teamleiter|ohne-g0|lehrenRepository.lehreWiederoeffnen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "von",
+    "drole"
+   ],
+   "rezeptAnker": [
+    "erfahrung.lehre-wiederoeffnen"
+   ]
+  },
+  {
+   "id": "2026-12-08|teamleiter|passage|lehrenRepository.lehreWiederoeffnen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "von",
+    "drole",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "erfahrung.lehre-wiederoeffnen"
+   ]
+  },
+  {
+   "id": "2026-12-08|qm|falscher-akteur|lehrenRepository.lehreWiederoeffnen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "von",
+    "drole",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "erfahrung.lehre-wiederoeffnen"
+   ]
+  },
+  {
+   "id": "2026-12-08|gf|veraltet|lehrenRepository.lehreWiederoeffnen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "von",
+    "drole",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "erfahrung.lehre-wiederoeffnen"
+   ]
+  },
+  {
+   "id": "2026-12-08|teamleiter|ohne-r0|lehrenRepository.lehreWiederoeffnen#kontrolle",
+   "profil": "teamleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "grund",
+    "von",
+    "drole",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "erfahrung.lehre-wiederoeffnen"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

@@ -1,0 +1,71 @@
+{
+  "base": "https://josan-cockpit.de",
+  "etiquette": "bride",
+  "manches": [
+    {
+      "manche": "bride-1",
+      "cpu": 10,
+      "domcontentloaded_ms": 2528,
+      "formulaire_apres_dcl_ms": 1687,
+      "exception": null,
+      "lu": {
+        "chemin": "/lohn",
+        "pws": 1,
+        "mails": 1,
+        "debut": "Deutsch Français English Türkçe Polski Română Josan Cockpit "
+      }
+    },
+    {
+      "manche": "bride-2",
+      "cpu": 10,
+      "domcontentloaded_ms": 2342,
+      "formulaire_apres_dcl_ms": 1414,
+      "exception": null,
+      "lu": {
+        "chemin": "/lohn",
+        "pws": 1,
+        "mails": 1,
+        "debut": "Deutsch Français English Türkçe Polski Română Josan Cockpit "
+      }
+    },
+    {
+      "manche": "bride-3",
+      "cpu": 20,
+      "domcontentloaded_ms": 8288,
+      "formulaire_apres_dcl_ms": 8022,
+      "exception": null,
+      "lu": {
+        "chemin": "/lohn",
+        "pws": 1,
+        "mails": 1,
+        "debut": "Deutsch Français English Türkçe Polski Română Josan Cockpit "
+      }
+    },
+    {
+      "manche": "bride-4",
+      "cpu": 20,
+      "domcontentloaded_ms": 15730,
+      "formulaire_apres_dcl_ms": 8513,
+      "exception": null,
+      "lu": {
+        "chemin": "/lohn",
+        "pws": 1,
+        "mails": 1,
+        "debut": "Deutsch Français English Türkçe Polski Română Josan Cockpit "
+      }
+    },
+    {
+      "manche": "bride-5",
+      "cpu": 20,
+      "domcontentloaded_ms": 9966,
+      "formulaire_apres_dcl_ms": 4748,
+      "exception": null,
+      "lu": {
+        "chemin": "/lohn",
+        "pws": 1,
+        "mails": 1,
+        "debut": "Deutsch Français English Türkçe Polski Română Josan Cockpit "
+      }
+    }
+  ]
+}

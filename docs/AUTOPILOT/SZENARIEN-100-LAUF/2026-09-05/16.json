@@ -1,0 +1,99 @@
+{
+  "nr": "S16",
+  "titre": "Eine Rechnung, eine Baustelle",
+  "passage": "CONFIRMATION (voie2, 2 sur 5 voies), apres le correctif du correcteur (S16.fix.json) — rejoue le geste, pas une reconnaissance",
+  "verdikt": "VERT",
+  "motif": "Le rouge du premier lauf (0 cloche a l'attribution d'une facture) est REJOUE et CONFIRME REPARE a l'ecran. Sol propre au scenario (P-KETTE-S16-CONFIRM, un Kasten avec un jour actif, cree par la porte + Baustelle) — la troupe partagee BS-KETTE-NORD n'a pas ete touchee. La porte Baustellen-Postfach (l'une des trois portes nommees par le correcteur : LN-Management, Baustellen-Postfach, Finanzen/Rechnungs-Nr. Kasten) a ete jouee reellement : onglet 🧾 Rechnung, choix d'une Rechnungs-Nr. reelle du registre (RE-2026-0951 · 21 040,75 € · DB InfraGO), clic sur « Rechnung zuordnen ». Les DEUX cloches attendues par le tableau d'impact sont apparues, mot pour mot, chez les DEUX destinataires : chefin ET projektmanager, chacun avec « Rechnung einer Baustelle zugeordnet — Rechnung RE-2026-0951 · 21040,75 € · P-KETTE-S16-CONFIRM — Administrator ». Nettoyage effectue : l'attribution posee sur le registre partage (RE-2026-0951) a ete retiree via « 🗑 Rechnungs-Zuordnung entfernen » (confirmee VERT) — seul le Kasten P-KETTE-S16-CONFIRM (prefixe, sol jetable) reste, balaye par reset-september. Les autres cellules du tableau d'impact (Statistik/Rentabilitaet chiffree, Kraftstoff net, Unterkunft, Kosten-Zuordnung refusee, Lohn-Monat inchange, Verlauf 3 lignes) restent NON REJOUEES a ce passage : elles exigent la chaine financiere complete de 15 scenarios (Nachtrag S06, Kraftstoff S11, Unterkunft S03, Lohn clos) hors du budget d'un lot de 3 scenarios, et n'etaient pas le point corrige par ce correctif — elles etaient deja marquees NON LUES (pas ROUGE) au premier lauf pour la meme raison de sol, et le restent, honnetement, ici.",
+  "akte": [
+    {
+      "akt": "Connexion reelle par le coffre DPAPI, role Administrator/master actif",
+      "bildschirm": "Profil wählen puis JOSAN COCKPIT",
+      "knopf": "tuile « Administrator »",
+      "gelesen": "session VIVANTE, barre laterale rendue",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Role Einsatzleitung, PLANUNG > Wochenplan : creation du Kasten « P-KETTE-S16-CONFIRM » (bouton + Baustelle, champ .k2-name, un jour actif via daychip)",
+      "bildschirm": "Wochenplan",
+      "knopf": "+ Baustelle, .k2-name, .daychip",
+      "gelesen": "Kasten cree et visible en carte .wm-card",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Retour role Administrator (master) — l'onglet Rechnung du Postfach exige DARF_RECH = master/chefin/teamleiter/lnb, qu'Einsatzleitung n'a pas",
+      "bildschirm": "Wochenplan",
+      "knopf": "Profil wechseln > Administrator",
+      "gelesen": "role repris avant l'ouverture du Postfach",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Ouverture du detail du Kasten (clic sur .wm-top, la carte de mosaique) puis du Baustellen-Postfach (icone 🗂)",
+      "bildschirm": "Kasten (detail) puis Baustellen-Postfach",
+      "knopf": "🗂 Baustellen-Postfach",
+      "gelesen": "panneau « DOKUMENT HINZUFÜGEN » ouvert, onglet 🧾 Rechnung present",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Choix d'une Rechnungs-Nr. reelle du registre (Ausgangstabelle deja chargee, 3 numeros disponibles), cible forcee sur le Kasten du scenario, clic sur « Rechnung zuordnen »",
+      "bildschirm": "Baustellen-Postfach, onglet Rechnung",
+      "knopf": "select Rechnungs-Nr. + bouton « 🧾 Rechnung zuordnen »",
+      "gelesen": "attribution posee (zeitraumZuordnen), aucune erreur",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Lecture de la cloche (.nbell / .nbell-panel) sous le profil Geschäftsführung (chefin)",
+      "bildschirm": "en-tete, panneau des notifications",
+      "knopf": ".nbell",
+      "gelesen": "« Rechnung einer Baustelle zugeordnet — Rechnung RE-2026-0951 · 21040,75 € · P-KETTE-S16-CONFIRM — Administrator » — cloche presente et nommee",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Lecture de la cloche sous le profil Projektmanager",
+      "bildschirm": "en-tete, panneau des notifications",
+      "knopf": ".nbell",
+      "gelesen": "meme texte exact : « Rechnung einer Baustelle zugeordnet — Rechnung RE-2026-0951 · 21040,75 € · P-KETTE-S16-CONFIRM — Administrator »",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Nettoyage : reouverture du Postfach, bouton « 🗑 Rechnungs-Zuordnung entfernen », confirmation (frage) « Ja, Zuordnung entfernen »",
+      "bildschirm": "Baustellen-Postfach",
+      "knopf": "🗑 Rechnungs-Zuordnung entfernen",
+      "gelesen": "confirmation cliquee, l'attribution retiree du registre partage RE-2026-0951",
+      "verdikt": "VERT"
+    }
+  ],
+  "rot": [
+    {
+      "was": "Statistik — marge chiffree de BS-KETTE-NORD (Erloes 11305,08 / Kosten 6392,84 / Marge 4912,24 / 43,45 %)",
+      "wo": "Rentabilität je Baustelle",
+      "erwartet": "43,45 %",
+      "gelesen": "non rejouee a ce passage — hors du perimetre du correctif confirme (bells), exige la chaine financiere S01-S15 (Lohn clos, Kraftstoff, Unterkunft, Nachtrag) hors budget d'un lot de 3 scenarios",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Kosten-Zuordnung — 1 proposition refusee, decideur Frau Josan",
+      "wo": "Statistik > Kosten-Zuordnung",
+      "erwartet": "vorgeschlagen -> abgelehnt",
+      "gelesen": "non rejouee a ce passage — mecanisme deja confirme present au code par le correcteur (« Rien a construire »), non exerce a l'ecran ici faute de budget",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Verlauf — 3 lignes (creation, refus de rattachement multiple, refus Zuordnung)",
+      "wo": "Verlauf, domaines rechnung/statistik",
+      "erwartet": "3 lignes horodatees",
+      "gelesen": "non rejouee a ce passage",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Lohn-Monat / Abschluss — inchanges",
+      "wo": "Lohn-Monat 2026-09, Monatsabschluss",
+      "erwartet": "aucune ecriture",
+      "gelesen": "non verifie a ce passage — geste global (etat du mois) non rejoue",
+      "ecran_manquant": false
+    }
+  ],
+  "sonde": "scripts/v10/schirm/proben/s16-confirm-voie2.schirm.mjs (12/12 assertions VERT — geste joue, cloches lues mot pour mot), s16-cleanup-voie2.schirm.mjs (4/4 VERT — nettoyage du registre partage confirme), s16-recon-rowsb.schirm.mjs et s16-58-recon-wm-cards.schirm.mjs (recon jetables ayant guide le choix de la porte Postfach plutot que Kosten & Erloese, qui exige un Einsatz reel)",
+  "gesaet_scenario": ["Kasten Wochenplan « P-KETTE-S16-CONFIRM » (1 jour actif, sans personnel) — laisse en place, prefixe, sol jetable balaye par reset-september"],
+  "rendu": ["Attribution « RE-2026-0951 -> P-KETTE-S16-CONFIRM » retiree du registre partage (l'entree RE-2026-0951 elle-meme reste au registre, seule sa zuordnung a mon Kasten a ete levee)"],
+  "joue_par": "voie2 (Sonnet, mesureur), passage de confirmation, 2026-09-05"
+}

@@ -1,0 +1,20 @@
+{
+  "nr": "K062",
+  "titre": "Trois bancs KETTE resserrés (jede-abteilung-meldet / gf-berichte-lesen / bericht-tag-oder-woche)",
+  "role": "MESUREUR (Sonnet), voie4 — CONFIRMATION A L'ECRAN",
+  "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/KORREKTUREN-REGISTER.json (K062)",
+  "verdikt": "ANNULE",
+  "motif": "kein Bildschirm. La ligne décrit lesquels des bancs KETTE EXISTANTS ont été RESSERRÉS (jamais désarmés) pour coller à la matrice/à l'async « lesen »/à l'archivage — c'est une affirmation sur des FICHIERS DE TEST modifiés, avec leur nom précis, jamais une affirmation d'écran. On ne peut pas lire, sur un écran, « ce banc a été resserré et pas désarmé » : cela se lit dans un diff de fichier de test ou dans un résultat vitest, pas dans une cellule, un bouton, une cloche ou une ligne de Verlauf. Les COMPORTEMENTS que la ligne cite (la liste des lecteurs se lit à la matrice, `lesen` async marque la lecture, l'archive passe par berichteEingang, exactement trois adresses de cloche) recoupent très directement ce que K053-K056 ont déjà prouvé À L'ÉCRAN sur un objet réel (droit consulté via la matrice, lecture qui marque effectivement l'état, boîte partagée) — mais la ligne, dans sa lettre, parle de bancs, pas d'écran.",
+  "akte": [],
+  "rot": [
+    {
+      "was": "Trois bancs KETTE existants (agenten-jede-abteilung-meldet, agenten-gf-berichte-lesen, agenten-bericht-tag-oder-woche) ont été resserrés, jamais désarmés, pour coller à la matrice/à l'async « lesen »/à l'archivage passant par berichteEingang.",
+      "wo": "src/modules/koordination/__tests__/agenten-jede-abteilung-meldet.test.js, agenten-gf-berichte-lesen.test.js, agenten-bericht-tag-oder-woche.test.js (fichiers de banc, aucun écran)",
+      "erwartet": "un écran qui porterait « ce banc a été resserré, pas désarmé »",
+      "gelesen": "aucun — c'est un fait de diff de fichier de test / résultat vitest ; les comportements qu'ils vérifient sont indépendamment prouvés à l'écran sous K053-K056",
+      "ecran_manquant": true
+    }
+  ],
+  "sonde": "aucune — lecture du registre uniquement (kein Bildschirm) ; les comportements sous-jacents sont couverts par la sonde k052-063-konf2-voie4.schirm.mjs (voir K053-K056)",
+  "joue_par": "voie4 (Sonnet, mesureur), 06.09.2026 — jugement rendu à la lecture du registre, pas à l'écran."
+}

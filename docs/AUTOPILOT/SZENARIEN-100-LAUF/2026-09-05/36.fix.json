@@ -1,0 +1,78 @@
+{
+  "nr": "S36",
+  "titre": "Nebenläufigkeit : die Freigabe und die Erfassung in derselben Minute",
+  "rolle": "correcteur (Opus), 2026-09-05",
+  "repariert": [
+    {
+      "was": "La saisie bureau écrivait une SECONDE absence sur des jours déjà pris — sans un mot. Une porte pure lit désormais le chevauchement AVANT l'écriture et le refus NOMME la période en conflit (« 05.10.26–09.10.26 — bereits erfasst — ein Tag zählt nie zweimal »). Chevauchement intégral, partiel, par la fin ou par englobement : même refus ; 12–13.10 passe.",
+      "wo": "src/modules/abwesenheit/logic.js (abwesenheitUeberschneidung / ueberschneidungWort / ueberschneidungZeitraum / UEBERSCHNEIDUNG_TEXT / ABWESENHEIT_TYPEN) + src/legacy/App.jsx (telErfassen, n°103, garde posée avant darfEntscheiden)",
+      "beweis": "banc src/modules/abwesenheit/__tests__/agenten-szenario-s36-ein-tag-zaehlt-nie-zweimal.test.js ① à ⑧ ; npx vitest run src/modules/abwesenheit src/modules/antraege src/__tests__/n158-kein-akt-ohne-spur.test.js src/__tests__/agenten-spur-stille-schreibungen.test.js --no-file-parallelism → 58 fichiers / 676 tests verts"
+    },
+    {
+      "was": "La règle ne désarme pas le n°111 : elle ne compare QUE deux absences DU MÊME TYPE — un Krank qui tombe dans un Urlaub approuvé reste légitime (la maison PRÉVIENT la Verwaltung, elle ne refuse pas). Une absence tranchée négativement (abgelehnt / storniert / hinfaellig / entfallen) n'occupe plus aucun jour. Une demande encore OUVERTE (eingereicht / in_pruefung / beantragt / pruefung / rueckfrage / kollege) se refuse aussi, avec son propre mot (« bereits beantragt »), et le congé EN VIGUEUR l'emporte sur elle quel que soit l'ordre de la liste.",
+      "wo": "src/modules/abwesenheit/logic.js (ABW_IN_KRAFT / ABW_OFFEN, commentaire de tête de la porte)",
+      "beweis": "banc ④ (urlaubstageImKrank rend toujours ['2026-10-06','2026-10-07'] pour le Krank dans l'Urlaub), ⑤, ⑥, ⑦"
+    }
+  ],
+  "offen": [
+    {
+      "was": "PRÉMISSE DU SCÉNARIO CONTRE UNE DOCTRINE ÉCRITE — qui décide un Antrag Urlaub. Le scénario fait cliquer P-A2-EL (Einsatzleiterin) et attend au Verlauf « antrag_genehmigt · Katrin Böhm ». Le code porte la doctrine n°96 (src/legacy/App.jsx l.6943-6949) : « la DÉCISION appartient à la GF (chefin) ou au Teamleiter (master en secours). Exception : la KRANKMELDUNG reste décidable par l'Einsatzleitung ». Deux lectures possibles, toutes deux cohérentes avec le tableau d'impact : (a) le scénario parle du board « EINSATZ FREIGEBEN » (Abwesenheiten), où l'Einsatzleitung EST la décideuse (EINSATZ_FREIGABE_ROLLEN = einsatzleiter, master, chefin) — c'est ce que dit la colonne « où on le lit » : *Freigaben*, ligne 05–09.10 ; (b) le scénario veut vraiment que l'EL genehmige l'Antrag, et alors n°96 est à rouvrir. Je ne tranche pas : n°96 est une décision de maison, elle vaut pour les 66 Mitarbeiter réels.",
+      "chiffres": "darfEntscheiden(urlaub) = [chefin, teamleiter, master] ; darfEntscheiden(krank) = + einsatzleiter ; darfEinsatzFreigabe = [einsatzleiter, master, chefin]",
+      "fuer": "Wilfrid"
+    },
+    {
+      "was": "LA SECONDE PORTE DU MÊME JOUR — « Genehmigen » sur un Antrag qui chevauche un congé DÉJÀ approuvé. Mesuré en S25 (05.09) : un second Antrag chevauchant 17–19.09 passe à GENEHMIGT sans un mot, l'invariant de fond tenant seul (genommen reste à 11, jamais 16). J'ai posé la garde sur la porte que le tableau d'impact de S36 nomme (« message de la saisie bureau ») et PAS sur la décision : refuser sèchement l'approbation d'une demande qu'un Mitarbeiter a lui-même déposée l'abandonnerait sans issue à l'écran, et le geste juste (refuser avec motif ? avertir et laisser passer ? renvoyer en Rückfrage ?) est une décision de maison, pas une correction. La porte pure `abwesenheitUeberschneidung(antraege, a, { ignoriereId: a.id })` est prête à être branchée là en une ligne le jour où c'est tranché.",
+      "chiffres": "S25 : Antrag 14–18.09 genehmigt puis Antrag 17–19.09 genehmigt ; 2 lignes à l'écran, genommen 11 (correct) ; 0 message de conflit",
+      "fuer": "Wilfrid"
+    },
+    {
+      "was": "CONCURRENCE LITTÉRALE À TROIS SECONDES D'ÉCART (Promise.all, deux sessions) — non rejouée par le mesureur (un seul Chrome sur la voie), et la garde que je pose est une garde D'ÉCRAN : elle lit l'état React `antraege` du poste qui saisit. Deux postes qui écrivent à 3 s d'écart peuvent donc encore franchir la garde tous les deux si le second n'a pas encore reçu l'écriture du premier. La garde définitive d'une écriture concurrente vit dans une porte de repository (`state:antraege`) avec relecture-avant-écriture, comme `verwaltungRepository` le fait ailleurs — c'est un chantier de porte, pas une retouche d'écran, et il touche l'argent (décompte de congés).",
+      "chiffres": "S36 terrain : 11:03:00 saisie ouverte · 11:03:04 Freigabe · 11:03:07 Speichern",
+      "fuer": "Wilfrid"
+    }
+  ],
+  "faux_rouges": [
+    {
+      "rouge_du_mesureur": "« Qui clique Freigeben sur l'Antrag — sous Einsatzleitung aucun bouton »",
+      "verdikt": "FAUX ROUGE de lecture (écran) + question de fond renvoyée à Wilfrid",
+      "warum": "La sonde a cherché « Freigeben » dans KOMMUNIKATION > Anträge. Le bouton que le scénario nomme s'appelle « ✓ Freigeben — er geht aus der Schicht » et vit dans PERSONAL/Abwesenheiten, section « EINSATZ FREIGEBEN — GENEHMIGTER URLAUB TRIFFT GEPLANTE SCHICHT » (src/modules/abwesenheit/components/AbwesenheitenView.jsx l.183-240) — exactement l'endroit que la colonne « où on le lit » du tableau d'impact désigne (*Freigaben*, ligne 05–09.10). L'Einsatzleitung y a le droit (darfEinsatzFreigabe, src/modules/verwaltung/repository.js l.194-199). Aucune app à corriger de ce côté ; la part « et si le scénario voulait vraiment la décision de l'Antrag ? » part en offen."
+    },
+    {
+      "rouge_du_mesureur": "« Anspruch/Rest du Konto Kılıç = — comme un Minijob »",
+      "verdikt": "FAUX ROUGE — sol incomplet, comportement documenté",
+      "warum": "urlaubsAnspruchStandard (src/lib/vertrag.js l.40-41) ne dérive un droit QUE de Vollzeit (24) et Teilzeit (12) ; pour tout autre contrat — et pour un contrat NON RÉGLÉ — il rend null, et l'écran affiche « — » plutôt qu'un zéro qui ferait tomber le reste en négatif (doctrine n°64.2 puis n°215, commentées dans src/modules/verwaltung/components/VerwaltungBereich.jsx l.1156-1172). L'écran DIT même pourquoi : la cellule du reste porte le titre « Kein Urlaubsanspruch hinterlegt — Vertragsart prüfen » (l.1214). Le défaut est dans le semis (la voie qui a créé Adem Kılıç ne lui a jamais réglé de Vertragsart), pas dans l'app. Correction pour le mesureur : régler Vertragsart=vollzeit_168 dans VERWALTUNG > Stundenlöhne avant de lire le Konto, et le 24 apparaît."
+    },
+    {
+      "rouge_du_mesureur": "« Cellules Wochenplan / Bestätigung / Durchführung / Lohn 10-2026 / Notifications / Verlauf détaillé non lues »",
+      "verdikt": "trou de MESURE, pas défaut d'app",
+      "warum": "Aucune de ces cellules ne nomme d'écran ni de bouton manquant. Rien à réparer ici : elles se relisent à la vague suivante, sol Wochenplan KW41 et Lohn 10/2026 semés d'abord."
+    }
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/src/modules/abwesenheit/logic.js",
+    "C:/Users/wilfr/josan-app/src/legacy/App.jsx",
+    "C:/Users/wilfr/josan-app/src/modules/abwesenheit/__tests__/agenten-szenario-s36-ein-tag-zaehlt-nie-zweimal.test.js"
+  ],
+  "tests_verts": true,
+  "tests": "npx vitest run src/modules/abwesenheit src/modules/antraege src/__tests__/n158-kein-akt-ohne-spur.test.js src/__tests__/agenten-spur-stille-schreibungen.test.js --no-file-parallelism → 58 fichiers / 676 tests verts ; npx eslint sur les trois fichiers → 0 avertissement",
+  "i18n_manquant": [
+    {
+      "de": "bereits erfasst — ein Tag zählt nie zweimal",
+      "fr": "déjà enregistré — un jour ne compte jamais deux fois",
+      "en": "already recorded — a day never counts twice",
+      "tr": "zaten kayıtlı — bir gün asla iki kez sayılmaz",
+      "pl": "już zapisane — dzień nigdy nie liczy się dwa razy",
+      "ro": "deja înregistrat — o zi nu se numără niciodată de două ori"
+    },
+    {
+      "de": "bereits beantragt — ein Tag zählt nie zweimal",
+      "fr": "déjà demandé — un jour ne compte jamais deux fois",
+      "en": "already requested — a day never counts twice",
+      "tr": "zaten talep edildi — bir gün asla iki kez sayılmaz",
+      "pl": "już wnioskowane — dzień nigdy nie liczy się dwa razy",
+      "ro": "deja solicitat — o zi nu se numără niciodată de două ori"
+    }
+  ],
+  "css_manquant": [],
+  "notes": "Le refus passe par le toast d'erreur existant (« err ») : aucune forme nouvelle, aucune classe nouvelle, pas de frage() — un refus n'est pas une décision qu'on demande à l'utilisateur, c'est une porte qui se ferme. La période est posée HORS du tt() (« 05.10.26 — » + tt(phrase)), selon l'usage de la maison pour les messages à valeur (cf. le toast krank-im-urlaub, App.jsx l.7046) : un gabarit ne se traduit pas. Les deux phrases sont nouvelles et attendent les dictionnaires — je ne touche pas à src/i18n*.js."
+}

@@ -1,0 +1,259 @@
+{
+  "joue_le": "2026-09-11T20:21:10.606Z",
+  "rapport": "VT2609-RZ-master-gate-sweep-probe.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre rz-master-gate-sweep",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-master-gate-sweep",
+      "origine": "VT2609 · cahier §16 blocs BF et BE — les deux registres lus à l'écran du Master (Diagnose)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "écran System-Health / Diagnose atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "la section « GATE SWEEP » est rendue dans la Diagnose du Master"
+        },
+        {
+          "ok": true,
+          "phrase": "les cinq compteurs de l'écran sont ceux du registre (portes 464, vert 1686, rouge 1137, sans objet 2281, contrôles 11) — lu [\"Tore: 464\",\"grün: 1686\",\"rot: 1137\",\"ohne Objekt: 2281\",\"Kontrollen: 11\"]"
+        },
+        {
+          "ok": true,
+          "phrase": "la table porte les onze contrôles en colonnes (15 en tout) — lu 15"
+        },
+        {
+          "ok": true,
+          "phrase": "la table rend ses 120 premières portes — lu 120"
+        },
+        {
+          "ok": true,
+          "phrase": "la date de production est affichée en tête de section — lu \"Erzeugt am 15:30\""
+        },
+        {
+          "ok": true,
+          "phrase": "le filtre de module « kraftstoff » rend les 32 portes que le registre lui donne — lu 32"
+        },
+        {
+          "ok": true,
+          "phrase": "la section « SEITEN-ABDECKUNG » est rendue dans la Diagnose du Master"
+        },
+        {
+          "ok": false,
+          "phrase": "les cinq compteurs de l'écran sont ceux du registre (pages 191, fonctions 469, PASS 94, taux 20 %, non joué 308) — lu [\"Seiten: 191\",\"Funktionen: 469\",\"PASS: 56\",\"Abdeckung: 11,9 %\",\"nicht gespielt: 310\"]"
+        },
+        {
+          "ok": true,
+          "phrase": "la table rend ses 120 premières fonctions — lu 120"
+        },
+        {
+          "ok": true,
+          "phrase": "la date de production est affichée en tête de section — lu \"Erzeugt am 15:35\""
+        },
+        {
+          "ok": true,
+          "phrase": "le filtre de profil « kraftstoff » rend les 28 fonctions que le registre lui donne — lu 28"
+        },
+        {
+          "ok": false,
+          "phrase": "le filtre « PASS » sur « kraftstoff » rend les 9 fonctions vertes du registre — lu 5"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "C8sNuizA",
+          "seite": "C8sNuizA",
+          "nachgeladen": 0
+        },
+        "navi_wahl_system_system_health": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 62
+        },
+        "gate_sektion": {
+          "da": true,
+          "titel": "GATE SWEEP · REPOSITORY-TORE",
+          "kopf": "Erzeugt am 15:30",
+          "zaehler": [
+            "Tore: 464",
+            "grün: 1686",
+            "rot: 1137",
+            "ohne Objekt: 2281",
+            "Kontrollen: 11"
+          ],
+          "zeilen": 120,
+          "spalten": 15,
+          "selects": [
+            28,
+            12
+          ],
+          "weitere": "Der Kontroll-Filter zeigt nur die Tore, die bei dieser Kontrolle rot sind."
+        },
+        "gate_zaehler": [
+          {
+            "soll": 464,
+            "ist": 464,
+            "roh": "Tore: 464"
+          },
+          {
+            "soll": 1686,
+            "ist": 1686,
+            "roh": "grün: 1686"
+          },
+          {
+            "soll": 1137,
+            "ist": 1137,
+            "roh": "rot: 1137"
+          },
+          {
+            "soll": 2281,
+            "ist": 2281,
+            "roh": "ohne Objekt: 2281"
+          },
+          {
+            "soll": 11,
+            "ist": 11,
+            "roh": "Kontrollen: 11"
+          }
+        ],
+        "gate_filter": {
+          "probe": "kraftstoff",
+          "sollZeilen": 32,
+          "gesetzt": true,
+          "gelesen": 32
+        },
+        "seiten_sektion": {
+          "da": true,
+          "titel": "SEITEN-ABDECKUNG · 191 SEITEN",
+          "kopf": "Erzeugt am 15:35",
+          "zaehler": [
+            "Seiten: 191",
+            "Funktionen: 469",
+            "PASS: 56",
+            "Abdeckung: 11,9 %",
+            "nicht gespielt: 310"
+          ],
+          "zeilen": 120,
+          "spalten": 8,
+          "selects": [
+            16,
+            4
+          ],
+          "weitere": "Schlüsselwort in höchstens 6 der 469 Titel und in höchstens 25 % der Gesten des Profils."
+        },
+        "seiten_zaehler": [
+          {
+            "soll": 191,
+            "ist": 191,
+            "roh": "Seiten: 191"
+          },
+          {
+            "soll": 469,
+            "ist": 469,
+            "roh": "Funktionen: 469"
+          },
+          {
+            "soll": 94,
+            "ist": 56,
+            "roh": "PASS: 56"
+          },
+          {
+            "soll": 20,
+            "ist": 11.9,
+            "roh": "Abdeckung: 11,9 %"
+          },
+          {
+            "soll": 308,
+            "ist": 310,
+            "roh": "nicht gespielt: 310"
+          }
+        ],
+        "seiten_filter_profil": {
+          "pProbe": "kraftstoff",
+          "sollProfil": 28,
+          "gesetztP": true,
+          "gelesen": 28
+        },
+        "seiten_filter_result": {
+          "pProbe": "kraftstoff",
+          "sollPass": 9,
+          "gesetztR": true,
+          "gelesen": 5
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 1.1,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Abend 👋 · JOSAN"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-11T20:26:40.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

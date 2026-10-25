@@ -1,0 +1,17 @@
+{
+  "nr": "S44",
+  "titre": "Der abgelaufene TÜV sagt nein bis an die Tanksäule",
+  "verdikt": "SANS_MESURE",
+  "motif": "La sonde scripts/v10/schirm/proben/s44-tuev-tanksaeule.schirm.mjs a ete ECRITE (recon complet du groupe FUHRPARK sous le role Fuhrpark — Fahrzeugliste/TÜV & Wartung/Kfz-Kosten/Versicherung/Ereignisse/Übergabe-Protokolle/Fahrzeugpostfach —, le scan QR vehicule cote Mitarbeiter au telephone, Kraftstoff-Leitstand, Fahrgemeinschaft, Wochenplan, Verlauf) mais le lauf SCHIRM qui devait la jouer n'a PAS pu se terminer dans le budget de temps de l'agent (meme cause que S42/S43). Point utile : la date du TÜV de reference du scenario (P-FZ-HAN-JS-207, 31.08.2026) est deja DANS LE PASSE par rapport a la date reelle du lauf (04-05.09.2026) — un vehicule reellement seme avec cette date serait donc testable en temps reel, sans horloge injectee, au prochain passage.",
+  "sonde": "scripts/v10/schirm/proben/s44-tuev-tanksaeule.schirm.mjs (ecrite, non executee a terme)",
+  "akte": [],
+  "rot": [
+    {
+      "was": "Mesure complete du scenario (marquage TÜV expire sur fzliste/fzkosten/fzversicherung/fzereignis, refus au scan QR avec sa date, Kraftstoff refuse puis accepte, Fahrgemeinschaft nicht aktuell)",
+      "wo": "FUHRPARK (role Fuhrpark), scan QR (role Mitarbeiter, telephone), PLANUNG > Kraftstoff (role Kraftstoff), Fahrgemeinschaft",
+      "erwartet": "un lauf SCHIRM complet avec verdicts par ecran",
+      "gelesen": "lauf interrompu par le budget de temps de l'agent avant la fin — aucune donnee d'ecran recueillie",
+      "ecran_manquant": false
+    }
+  ]
+}

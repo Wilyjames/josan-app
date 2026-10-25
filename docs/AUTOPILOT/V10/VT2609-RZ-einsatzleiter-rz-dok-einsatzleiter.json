@@ -1,0 +1,762 @@
+{
+  "joue_le": "2026-09-11T17:28:11.425Z",
+  "rapport": "VT2609-RZ-einsatzleiter-rz-dok-einsatzleiter.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:/Users/wilfr/JosanV10/profil-vt2609-einsatzleiter --filtre rz-dok-einsatzleiter",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-dok-einsatzleiter",
+      "origine": "Wortlaut n°189 (11.09.2026) · preuves 3 et 4, reprise du soir : la colonne « Abgerechnet als » posée à l'écran par l'Einsatzleitung, puis relue dans le PDF — décision de Wilfrid du 11.09 à 17 h 40, aucun repli sur « gemeldet »",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Einsatzleitung"
+        },
+        {
+          "ok": true,
+          "phrase": "écran « PROTOKOLL › Dokumentation » atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "« 🧭 Einsatzleitung » est offerte au profil (lu : [\"🧭 Einsatzleitung\",\"✅ Bestätigungen\",\"🏗 Durchführung\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "l'Einsatzleitung est choisie d'emblée (lu : « 🧭 Einsatzleitung »)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'écran porte la règle « In dieser Abteilung zählt ausschließlich der Mitarbeiter, der in der Spalte „Abgerechnet als\" steht. » (lu : [\"Erfasster Zeitraum: 08.10.2026 – 08.10.2026 · Datei: Josan_Dokumentation_Einsatzleitung_Tag_2026-10-08.pdf\",\"In dieser Abteilung zählt ausschließlich der Mitarbeiter, der in der Spalte „Abgerechnet als\\\" steht.\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "la règle ne paraît QUE pour l'Einsatzleitung — sous « ✅ Bestätigungen » elle n'est plus là"
+        },
+        {
+          "ok": true,
+          "phrase": "le registre de la campagne nomme la Schicht du geste (2026-09-24|einsatzleiter|2 · « VT2609-B01 Frankfurt » · 06:00-18:00 · M03 Camille Perrin)"
+        },
+        {
+          "ok": true,
+          "phrase": "le Wochenplan de la semaine du 2026-09-24 est ouvert (sélecteur, option 1)"
+        },
+        {
+          "ok": true,
+          "phrase": "la carte « VT2609-B01 Frankfurt » (06:00-18:00) est au plan du 2026-09-24"
+        },
+        {
+          "ok": true,
+          "phrase": "le Kasten « VT2609-B01 Frankfurt » s'ouvre"
+        },
+        {
+          "ok": true,
+          "phrase": "la section du 2026-09-24 est celle qu'on écrit (index 0 sur 1)"
+        },
+        {
+          "ok": true,
+          "phrase": "la ligne de « M03 Camille Perrin » est dans l'équipe du Kasten (rang 0)"
+        },
+        {
+          "ok": true,
+          "phrase": "la ligne porte exactement DEUX cellules de nom, toutes deux branchées sur la liste « k2-manames » (lu : [{\"liste\":\"k2-manames\",\"wert\":\"M03 Camille Perrin\",\"platzhalter\":\"Name …\"},{\"liste\":\"k2-manames\",\"wert\":\"\",\"platzhalter\":\"wie gemeldet\"}]) — la seconde est « Abgerechnet als »"
+        },
+        {
+          "ok": true,
+          "phrase": "« Abgerechnet als » reçoit « M03 Camille Perrin » — le MÊME homme que « Gemeldet als »"
+        },
+        {
+          "ok": true,
+          "phrase": "aucune porte n'a refusé le geste (toasts lus : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "les écritures du plan sont parties avant le rechargement (en vol : 0, 1.5s)"
+        },
+        {
+          "ok": true,
+          "phrase": "après rechargement, la cellule « Abgerechnet als » revient DU SERVEUR avec « M03 Camille Perrin » (lu : {\"funktion\":\"150 SA\",\"gemeldet\":\"M03 Camille Perrin\",\"abgerechnet\":\"M03 Camille Perrin\",\"marken\":[\"Σ 43:52 H/W\",\"⚠ >10H\",\"🚗F\"]})"
+        },
+        {
+          "ok": true,
+          "phrase": "l'écran annonce « Josan_Dokumentation_Einsatzleitung_Tag_2026-09-24.pdf » (lu : « Josan_Dokumentation_Einsatzleitung_Tag_2026-09-24.pdf »)"
+        },
+        {
+          "ok": true,
+          "phrase": "« 📄 Als PDF herunterladen » dépose un fichier dans C:\\Users\\wilfr\\josan-app\\scripts\\v10\\tmp\\dok\\einsatzleiter-kampagne-20260911-192906 en 6.4s"
+        },
+        {
+          "ok": true,
+          "phrase": "un seul fichier est tombé (lu : [\"Josan_Dokumentation_Einsatzleitung_Tag_2026-09-24.pdf\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "le fichier déposé porte le nom promis : « Josan_Dokumentation_Einsatzleitung_Tag_2026-09-24.pdf » (lu : « Josan_Dokumentation_Einsatzleitung_Tag_2026-09-24.pdf »)"
+        },
+        {
+          "ok": true,
+          "phrase": "le fichier est un vrai PDF (en-tête lu : « %PDF- », 266095 octets)"
+        },
+        {
+          "ok": true,
+          "phrase": "l'aperçu du 2026-09-24 porte au moins une ligne dans « Schichten je Tag — Mitarbeiter laut „Abgerechnet als“ » (lu : 1) — c'est la conséquence directe du geste : sans « Abgerechnet als », ce tableau reste vide (einsatzZeilen)"
+        },
+        {
+          "ok": true,
+          "phrase": "la pièce porte la section « Schichten je Tag — Mitarbeiter laut „Abgerechnet als“ »"
+        },
+        {
+          "ok": true,
+          "phrase": "la colonne « Abgerechnet als » est dans la pièce"
+        },
+        {
+          "ok": true,
+          "phrase": "la pièce porte le KPI « Vorgänge im Verlauf »"
+        },
+        {
+          "ok": true,
+          "phrase": "le PDF du 2026-09-24 NOMME « M03 Camille Perrin » dans la colonne « Abgerechnet als » du tableau (noms lus dans le tableau : [\"M03 Camille Perrin\"])"
+        },
+        {
+          "ok": true,
+          "phrase": "aucun nom qui n'est pas « abgerechnet als » ne paraît dans le Verlauf de la pièce (intrus : [] — la règle ne masque JAMAIS la colonne « Wer » de l'acteur : un intrus ici est soit un remplacé mal masqué, soit un Mitarbeiter qui a agi lui-même dans ce domaine)"
+        },
+        {
+          "ok": true,
+          "phrase": "le marqueur « [nur gemeldet — nicht abgerechnet] » est dans la pièce (occurrences : 14 ; une seule = la règle est énoncée, deux et plus = un nom a vraiment été remplacé dans le Verlauf)"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "C8sNuizA",
+          "seite": "C8sNuizA",
+          "nachgeladen": 0
+        },
+        "anfang": {
+          "ok": true,
+          "gruppen": [
+            "STEUERUNG",
+            "PLANUNG",
+            "KOMMUNIKATION 20",
+            "MEINE AUFGABEN",
+            "UNTERKUNFT & FAHRTEN",
+            "FUHRPARK",
+            "VERWALTUNG",
+            "PROTOKOLL",
+            "TEAM"
+          ],
+          "eintraege": [
+            "Cockpit",
+            "Monat & Statistik",
+            "Wochenplan",
+            "Wochen-Übersicht",
+            "Wochenbilanz",
+            "Baustellen-Postfach",
+            "Datencenter",
+            "Material-QR",
+            "Notation & Stellungnahme",
+            "WhatsApp",
+            "Bestätigungen 12",
+            "Durchführung",
+            "Mitteilungen 2",
+            "Anträge 6",
+            "Abwesenheiten",
+            "Meine Aufgaben",
+            "Unterkunft",
+            "Fahrgemeinschaft",
+            "Fahrzeugliste",
+            "Auto ↔ Mitarbeiter",
+            "Übergabe-Protokolle",
+            "Fahrzeugpostfach",
+            "Führerscheine",
+            "ADAC",
+            "TÜV & Wartung",
+            "Ereignisse",
+            "Fahrten je Fahrzeug",
+            "Lohn (automatisch)",
+            "Dokumentation",
+            "Mein Konto",
+            "Showroom"
+          ]
+        },
+        "horloge": {
+          "seite": "2026-10-08",
+          "umgebung": "2026-10-08T09:00:00+02:00",
+          "probe_tag": "2026-10-12",
+          "teil": "kampagne",
+          "vorgabe": null
+        },
+        "navi_wahl_protokoll_dokumentation": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 31
+        },
+        "schirm": {
+          "titel": "DOKUMENTATION DER ABTEILUNG",
+          "untertitel": "Alles, was in diesem Zeitraum getan wurde: die Fachdaten der Abteilung und jeder Vorgang des Verlaufs mit Person, Uhrzeit, Grund und Belegen.",
+          "rollenChip": "EINSATZLEITUNG",
+          "abteilungen": [
+            {
+              "value": "einsatzleitung",
+              "text": "🧭 Einsatzleitung"
+            },
+            {
+              "value": "bestaetigung",
+              "text": "✅ Bestätigungen"
+            },
+            {
+              "value": "durchfuehrung",
+              "text": "🏗 Durchführung"
+            }
+          ],
+          "abteilungGewaehlt": "🧭 Einsatzleitung",
+          "abteilungWert": "einsatzleitung",
+          "zeitraeume": [
+            {
+              "value": "tag",
+              "text": "Tag"
+            },
+            {
+              "value": "monat",
+              "text": "Monat"
+            },
+            {
+              "value": "jahr",
+              "text": "Jahr"
+            }
+          ],
+          "zeitraumGewaehlt": "Tag",
+          "empfaenger": [
+            {
+              "value": "chefin",
+              "text": "Geschäftsführung"
+            },
+            {
+              "value": "teamleiter",
+              "text": "Teamleiter"
+            },
+            {
+              "value": "master",
+              "text": "Administrator"
+            }
+          ],
+          "empfaengerGewaehlt": "Geschäftsführung",
+          "datumWert": "2026-10-08",
+          "hinweise": [
+            "Erfasster Zeitraum: 08.10.2026 – 08.10.2026 · Datei: Josan_Dokumentation_Einsatzleitung_Tag_2026-10-08.pdf",
+            "In dieser Abteilung zählt ausschließlich der Mitarbeiter, der in der Spalte „Abgerechnet als\" steht."
+          ],
+          "dateiname": "Josan_Dokumentation_Einsatzleitung_Tag_2026-10-08.pdf",
+          "knoepfe": {
+            "anzeigen": {
+              "text": "👁 Inhalt anzeigen",
+              "aus": false
+            },
+            "pdf": {
+              "text": "📄 Als PDF herunterladen",
+              "aus": false
+            },
+            "senden": {
+              "text": "📨 Senden",
+              "aus": false
+            }
+          },
+          "volltext": "📘 DOKUMENTATION DER ABTEILUNG EINSATZLEITUNG Alles, was in diesem Zeitraum getan wurde: die Fachdaten der Abteilung und jeder Vorgang des Verlaufs mit Person, Uhrzeit, Grund und Belegen. ABTEILUNG 🧭 Einsatzleitung ✅ Bestätigungen 🏗 Durchführung ZEITRAUM Tag Monat Jahr DATUM Do., 08.10.2026 📅 Erfasster Zeitraum: 08.10.2026 – 08.10.2026 · Datei: Josan_Dokumentation_Einsatzleitung_Tag_2026-10-08.pdf In dieser Abteilung zählt ausschließlich der Mitarbeiter, der in der Spalte „Abgerechnet als\" steht. 👁 Inhalt anzeigen 📄 Als PDF herunterladen SENDEN AN Geschäftsführung Teamleiter Administrator 📨 Senden"
+        },
+        "abteilungen_angeboten": [
+          "🧭 Einsatzleitung",
+          "✅ Bestätigungen",
+          "🏗 Durchführung"
+        ],
+        "hinweise_einsatzleitung": [
+          "Erfasster Zeitraum: 08.10.2026 – 08.10.2026 · Datei: Josan_Dokumentation_Einsatzleitung_Tag_2026-10-08.pdf",
+          "In dieser Abteilung zählt ausschließlich der Mitarbeiter, der in der Spalte „Abgerechnet als\" steht."
+        ],
+        "hinweise_bestaetigungen": [
+          "Erfasster Zeitraum: 08.10.2026 – 08.10.2026 · Datei: Josan_Dokumentation_Best-tigungen_Tag_2026-10-08.pdf"
+        ],
+        "welt_schicht": {
+          "ok": true,
+          "geste": "2026-09-24|einsatzleiter|2",
+          "statut": "PASS",
+          "tag": "2026-09-24",
+          "titel": "VT2609-B01 Frankfurt",
+          "uhrzeit": "06:00-18:00",
+          "gemeldet": "M03 Camille Perrin",
+          "funktion": "150 SA",
+          "kastenId": "kasten-0-1"
+        },
+        "navi_wahl_planung_wochenplan": {
+          "wo": "gruppe",
+          "imGruppe": 7,
+          "imMenu": 31
+        },
+        "kampagne_plan": {
+          "ok": true,
+          "woche": {
+            "ok": true,
+            "wie": "sélecteur, option 1",
+            "kopf": {
+              "da": true,
+              "kw": "KW 39",
+              "spanne": "Montag 21.09 – Sonntag 27.09.2026",
+              "tage": [
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27
+              ],
+              "wochen": [
+                "KW 37 · 07.09-13.09.26",
+                "KW 39 · 21.09-27.09.26",
+                "KW 40 · 28.09-04.10.26",
+                "KW 41 · 05.10-11.10.26",
+                "KW 42 · 12.10-18.10.26"
+              ],
+              "gewaehlt": 1,
+              "leer": false
+            }
+          }
+        },
+        "kampagne_karten": {
+          "spalten": 7,
+          "kopf": "24 DO",
+          "karten": [
+            {
+              "i": 0,
+              "titel": "VT2609-B05 Darmstadt",
+              "zustand": "ERFOLG",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "HEAG mobilo",
+              "anr": "A-VT2609-9005",
+              "team": [
+                {
+                  "nm": "M01 Jonas Weber",
+                  "fn": "100 SI"
+                },
+                {
+                  "nm": "M02 Emre Kaya",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            {
+              "i": 1,
+              "titel": "VT2609-B01 Frankfurt",
+              "zustand": "ERFOLG",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "DB InfraGO · RB Mitte",
+              "anr": "A-VT2609-9001",
+              "team": [
+                {
+                  "nm": "M03 Camille Perrin",
+                  "fn": "150 SA"
+                },
+                {
+                  "nm": "M04 Oliver Grant",
+                  "fn": "175 SA W"
+                }
+              ]
+            },
+            {
+              "i": 2,
+              "titel": "VT2609-B01 Frankfurt",
+              "zustand": "ERFOLG",
+              "uhrzeit": "13:00-19:00",
+              "kunde": "DB InfraGO · RB Mitte",
+              "anr": "A-VT2609-9001",
+              "team": [
+                {
+                  "nm": "M05 Lukas Brandt",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            {
+              "i": 3,
+              "titel": "VT2609-B02 Mannheim",
+              "zustand": "ERFOLG",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "DB InfraGO · RB Südwest",
+              "anr": "A-VT2609-9002",
+              "team": [
+                {
+                  "nm": "M06 Andrei Popescu",
+                  "fn": "200 ARB"
+                }
+              ]
+            },
+            {
+              "i": 4,
+              "titel": "VT2609-B06 Nürnberg",
+              "zustand": "ERFOLG",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "DB InfraGO · RB Süd",
+              "anr": "A-VT2609-9006",
+              "team": [
+                {
+                  "nm": "M07 Kamil Nowak",
+                  "fn": "100 SI"
+                },
+                {
+                  "nm": "M14 Stefan Huber",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            {
+              "i": 5,
+              "titel": "VT2609-B03 Karlsruhe",
+              "zustand": "ERFOLG",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "AVG Karlsruhe",
+              "anr": "A-VT2609-9003",
+              "team": [
+                {
+                  "nm": "M08 Léa Martin",
+                  "fn": "150 SA"
+                },
+                {
+                  "nm": "M11 Sarah Collins",
+                  "fn": "175 SA W"
+                }
+              ]
+            },
+            {
+              "i": 6,
+              "titel": "VT2609-B02 Mannheim",
+              "zustand": "ERFOLG",
+              "uhrzeit": "06:00-18:16",
+              "kunde": "DB InfraGO · RB Südwest",
+              "anr": "A-VT2609-9002",
+              "team": [
+                {
+                  "nm": "M09 Mehmet Yıldız",
+                  "fn": "425 WS HFE"
+                }
+              ]
+            },
+            {
+              "i": 7,
+              "titel": "VT2609-B02 Mannheim",
+              "zustand": "ERFOLG",
+              "uhrzeit": "13:00-19:00",
+              "kunde": "DB InfraGO · RB Südwest",
+              "anr": "A-VT2609-9002",
+              "team": [
+                {
+                  "nm": "M10 Tobias Reim",
+                  "fn": "100 SI"
+                }
+              ]
+            },
+            {
+              "i": 8,
+              "titel": "VT2609-B04 Saarbrücken",
+              "zustand": "ERFOLG",
+              "uhrzeit": "06:00-18:00",
+              "kunde": "Saarbahn GmbH",
+              "anr": "A-VT2609-9004",
+              "team": [
+                {
+                  "nm": "M12 Ioana Dumitru",
+                  "fn": "100 SI"
+                },
+                {
+                  "nm": "M13 Piotr Zieliński",
+                  "fn": "150 SA"
+                }
+              ]
+            },
+            {
+              "i": 9,
+              "titel": "VT2609-B06 Nürnberg",
+              "zustand": "ERFOLG",
+              "uhrzeit": "06:00-17:48",
+              "kunde": "DB InfraGO · RB Süd",
+              "anr": "A-VT2609-9006",
+              "team": [
+                {
+                  "nm": "M15 Burak Şahin",
+                  "fn": "200 ARB"
+                }
+              ]
+            }
+          ]
+        },
+        "kampagne_abschnitt": {
+          "ok": true,
+          "index": 0,
+          "abschnitte": 1,
+          "tageAn": [
+            3
+          ]
+        },
+        "kampagne_kasten_vorher": {
+          "offen": true,
+          "id": "kasten-1-1",
+          "abschnitt": 0,
+          "titel": "VT2609-B01 Frankfurt",
+          "uhrzeit": "06:00-18:00",
+          "kunde": "DB InfraGO · RB Mitte",
+          "anr": "A-VT2609-9001",
+          "status": "Erfolgreich",
+          "tageAn": [
+            "Do"
+          ],
+          "zeilen": [
+            {
+              "funktion": "150 SA",
+              "gemeldet": "M03 Camille Perrin",
+              "abgerechnet": "",
+              "marken": [
+                "Σ 43:52 H/W",
+                "⚠ >10H",
+                "🚗F"
+              ]
+            },
+            {
+              "funktion": "175 SA W",
+              "gemeldet": "M04 Oliver Grant",
+              "abgerechnet": "",
+              "marken": [
+                "Σ 38:34 H/W",
+                "⚠ >10H",
+                "🚗M"
+              ]
+            }
+          ]
+        },
+        "kampagne_namensfelder": {
+          "ok": true,
+          "anzahl": 2,
+          "felder": [
+            {
+              "liste": "k2-manames",
+              "wert": "M03 Camille Perrin",
+              "platzhalter": "Name …"
+            },
+            {
+              "liste": "k2-manames",
+              "wert": "",
+              "platzhalter": "wie gemeldet"
+            }
+          ]
+        },
+        "kampagne_abgerechnet_gesetzt": {
+          "ok": true,
+          "platzhalter": "wie gemeldet"
+        },
+        "kampagne_toasts_nach_pose": [],
+        "kampagne_schreibungen": {
+          "ok": true,
+          "sekunden": 1.5,
+          "inFlight": 0
+        },
+        "kampagne_plan_nach_reload": {
+          "ok": true,
+          "woche": {
+            "ok": true,
+            "wie": "sélecteur, option 1",
+            "kopf": {
+              "da": true,
+              "kw": "KW 39",
+              "spanne": "Montag 21.09 – Sonntag 27.09.2026",
+              "tage": [
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27
+              ],
+              "wochen": [
+                "KW 37 · 07.09-13.09.26",
+                "KW 39 · 21.09-27.09.26",
+                "KW 40 · 28.09-04.10.26",
+                "KW 41 · 05.10-11.10.26",
+                "KW 42 · 12.10-18.10.26"
+              ],
+              "gewaehlt": 1,
+              "leer": false
+            }
+          }
+        },
+        "kampagne_kasten_nachher": {
+          "offen": true,
+          "id": "kasten-1-1",
+          "abschnitt": 0,
+          "titel": "VT2609-B01 Frankfurt",
+          "uhrzeit": "06:00-18:00",
+          "kunde": "DB InfraGO · RB Mitte",
+          "anr": "A-VT2609-9001",
+          "status": "Erfolgreich",
+          "tageAn": [
+            "Do"
+          ],
+          "zeilen": [
+            {
+              "funktion": "150 SA",
+              "gemeldet": "M03 Camille Perrin",
+              "abgerechnet": "M03 Camille Perrin",
+              "marken": [
+                "Σ 43:52 H/W",
+                "⚠ >10H",
+                "🚗F"
+              ]
+            },
+            {
+              "funktion": "175 SA W",
+              "gemeldet": "M04 Oliver Grant",
+              "abgerechnet": "",
+              "marken": [
+                "Σ 38:34 H/W",
+                "⚠ >10H",
+                "🚗M"
+              ]
+            }
+          ]
+        },
+        "kampagne_vorschau": {
+          "ok": true,
+          "vorschau": {
+            "kopfTitel": "📘 Einsatzleitung · 24.09.2026",
+            "kopfChips": [
+              {
+                "text": "55 VORGÄNGE IM VERLAUF",
+                "klasse": "kf-chip blau"
+              },
+              {
+                "text": "55 AUS DEM ARCHIV",
+                "klasse": "kf-chip grau"
+              }
+            ],
+            "abschnitte": [
+              {
+                "titel": "Schichten je Tag — Mitarbeiter laut „Abgerechnet als“",
+                "chip": "1",
+                "klasse": "kf-chip gruen"
+              }
+            ],
+            "leerHinweis": ""
+          },
+          "dauer_s": 1.4
+        },
+        "kampagne_dateiname_am_schirm": "Josan_Dokumentation_Einsatzleitung_Tag_2026-09-24.pdf",
+        "kampagne_download": {
+          "ok": true,
+          "dateien": [
+            {
+              "name": "Josan_Dokumentation_Einsatzleitung_Tag_2026-09-24.pdf",
+              "groesse": 266095
+            }
+          ],
+          "ordner": "C:\\Users\\wilfr\\josan-app\\scripts\\v10\\tmp\\dok\\einsatzleiter-kampagne-20260911-192906",
+          "toasts": [
+            {
+              "typ": "ok",
+              "text": "✓ Dokumentation heruntergeladen"
+            }
+          ],
+          "dauer_s": 6.4,
+          "grund": ""
+        },
+        "kampagne_pdf": {
+          "groesse": 266095,
+          "kopf": "%PDF-",
+          "seiten": 6,
+          "fehler": "",
+          "textAnfang": "VORGÄNGE IM VERLAUF 55 ERFASSTE DATENSÄTZE 1 BETEILIGTE PERSONEN 1 ZEITRAUM 24.09.2026 DAVON AUS DEM ARCHIV 55 55 der aufgeführten Vorgänge stammen aus dem Verlaufs-Archiv: das laufende Verlaufsbuch hält nur die letzten 500 Einträge, ältere werden archiviert. Beide Quellen sind hier zusammengeführt und doppelte Einträge nur einmal gezählt. Anordnung vom 11.09.2026: In dieser Abteilung zählt aussch"
+        },
+        "kampagne_tag": {
+          "tag": "2026-09-24",
+          "zeilen": 1,
+          "vorgaenge": 55
+        },
+        "kampagne_maske": {
+          "anzahl": 14,
+          "anordnung_paragraph": true
+        },
+        "kampagne_namen": {
+          "im_tableau": [
+            "M03 Camille Perrin"
+          ],
+          "im_verlauf": [
+            "M03 Camille Perrin"
+          ],
+          "im_ganzen_dokument": [
+            "M03 Camille Perrin"
+          ],
+          "index_schichten": 27,
+          "index_verlauf": 73
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 3
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-einsatzleiter",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 1.2,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · JOSAN"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-11T18:11:24.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-einsatzleiter\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 4,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 3,
+    "hochrechnung_je_tag": 32,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

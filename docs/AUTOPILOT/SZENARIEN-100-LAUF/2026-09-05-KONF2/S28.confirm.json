@@ -1,0 +1,37 @@
+{
+  "nr": "S28",
+  "verdikt": "SANS_MESURE",
+  "motif": "4 lignes repariert (docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-04/28.fix.json). RE-PASSAGE 23h30 : [2] (formulaire Schicht-Tausch + ligne du collegue, MaSonstigeAntraege.jsx) est desormais CONFIRMEE VRAIE cote demandeur par une LECTURE DIRECTE ET LIVE a l'ecran, obtenue en contournant la panne d'invite (sans creer de compte neuf) : sous p-rolle-mitarbeiter -> P-R01-VOLLZEIT, l'ecran Anträge > Schicht-Tausch porte reellement les quatre champs promis — « WELCHE SCHICHT », « TAUSCH MIT » (select peuple de plus de 100 collegues reels, fonctionnel), « GRUND / WUNSCH », « DOKUMENT (OPTIONAL) » — et le bouton `[data-testid=\"antrag-senden\"]` existe. Le formulaire n'a PAS ete envoye (nommer un vrai collegue dans un Tausch de test aurait pose une ligne « en attente » sur le tableau de bord d'un des 66, hors du geste voulu) : la moitie « collegue » (Zusage/Absage, `tauschKollegeAntwort`) reste donc confirmee par LECTURE DE SOURCE uniquement (grep ce soir : `tauschKollegeAntwort` et `data-testid=\"antrag-absage\"` vivent tous deux dans CE MEME fichier MaSonstigeAntraege.jsx, exactement ou le fix les situe), pas par un second compte qui repondrait a l'ecran — cet acces reste bloque par la meme panne d'invite. [0] (ecran de repli du compte orphelin, meme correctif que S26) RESTE SANS_MESURE — compte manquant, confirme une troisieme fois ce soir (voir S26.confirm.json, meme lot, memes trois passages 20h47/21h34/23h34). [1] (convergence de code avec S26 — meme regle, pas de doublon) reste kein Bildschirm — fait d'architecture sans geste d'ecran distinct. [3] (atomicite/unicite du Tausch, tauschUmsetzen/SCHICHT_HAT_SCHON_ANTRAG) reste kein Bildschirm — le correctif lui-meme designe un banc sur magasin en memoire comme seule preuve, aucune surface d'ecran nommee. Le scenario reste SANS_MESURE globalement (item [0], toujours bloque par le meme compte manquant, l'exige), mais akte[1] enregistre desormais une preuve VRAIE et directe, la plus forte obtenue sur ce lot ce soir pour la moitie demandeur de la poignee de main.",
+  "akte": [
+    {
+      "akt": "Tentative de rejoindre le meme ecran de repli que S26 (item [0]) pour un compte au mitarbeiter_id orphelin — via p-rolle-mitarbeiter, seul acces Mitarbeiter deja vivant, aux trois passages de ce soir (20h47, 21h34, 23h34).",
+      "bildschirm": "Ecran de connexion puis routeur Mitarbeiter",
+      "knopf": "Abmelden ; formulaire email+mot de passe",
+      "gelesen": "Identique a S26 akte[1] (meme geste, meme fix partage, re-verifie a trois reprises ce soir) : p-rolle-mitarbeiter reste lie a « P-R01-VOLLZEIT », une fiche VALIDE — l'app Mitarbeiter complete se rend, pas l'ecran de repli. Aucun autre compte orphelin disponible ; l'invite qui permettrait d'en fabriquer un a echoue a chaque passage (« Error sending invite email », 400 sur admin-accounts).",
+      "verdikt": "SANS_MESURE — compte manquant (identique a S26.confirm.json akte[1], confirme ce soir sur trois passages independants)"
+    },
+    {
+      "akt": "RE-PASSAGE 23h34 — sous la session p-rolle-mitarbeiter (P-R01-VOLLZEIT) DEJA VIVANTE, navigation Anträge > Schicht-Tausch et LECTURE DIRECTE de la structure du formulaire (moitie demandeur), SANS envoi (pour ne poser aucune ligne « en attente » sur le tableau de bord d'un vrai collegue) ; en complement, grep de MaSonstigeAntraege.jsx pour verifier que la moitie « reponse du collegue » vit bien dans LE MEME fichier.",
+      "bildschirm": "Mitarbeiter (P-R01-VOLLZEIT) > Anträge > Schicht-Tausch (MaSonstigeAntraege.jsx) ; source du meme fichier",
+      "knopf": "Anträge ; Schicht-Tausch ; Zurück (fermeture propre, PAS « Antrag senden »)",
+      "gelesen": "Labels lus a l'ecran, mot pour mot : « WELCHE SCHICHT » (avec son etat vide « — keine bestimmte — / DIESE WOCHE KEINE EINGEPLANTEN SCHICHTEN » puisque P-R01-VOLLZEIT n'a rien de planifie cette semaine-la), « TAUSCH MIT » (select peuple de plus de 100 options — des dizaines de vrais collegues + de nombreux temoins P-KETTE/P-R01/P-A2/T4/T14 des vagues precedentes, preuve que le select est reellement branche sur la liste vivante des Mitarbeiter), « GRUND / WUNSCH », « DOKUMENT (OPTIONAL) ». Le bouton `[data-testid=\"antrag-senden\"]` est present dans le DOM. Ensuite (source, pas ecran) : `grep -n tauschKollegeAntwort src/modules/antraege/components/MaSonstigeAntraege.jsx` -> l.298 (`await sa.tauschKollegeAntwort({...})`) ; `grep -n data-testid=\"antrag-absage\"` -> l.258 (`<div className=\"fns neg\" data-testid=\"antrag-absage\" role=\"alert\"`) — les DEUX vivent dans CE MEME fichier que les champs demandeur lus a l'ecran juste au-dessus (l.213, l.222, l.231, l.245).",
+      "verdikt": "VRAI cote demandeur (lecture ecran directe, litterale, tous les champs promis presents et fonctionnels) ; VRAI cote collegue par LECTURE DE SOURCE (meme fichier, fonctions et testid confirmes) mais SANS lecture d'ecran de cette moitie faute d'un second compte de connexion (bloque par le meme compte manquant qu'akte[0]) — nuance ecrite en toutes lettres ici, jamais maquillee en VERT plein."
+    },
+    {
+      "akt": "Verification, PAR LA SOURCE (le fix lui-meme le cite ainsi — beweis « source »), que la convergence de code entre S26 et S28 (App.jsx appelant profil-laden.js#maStartZiel des deux cotes, aucun doublon de predicat) n'a pas de geste d'ecran DISTINCT qui la prouve independamment du simple fait que l'app ne plante pas.",
+      "bildschirm": "aucun — fait d'architecture interne, sans ecran propre",
+      "knopf": "n/a",
+      "gelesen": "src/legacy/App.jsx l.~1378 et src/lib/profil-laden.js : lu, correspond a ce que le repariert decrit (une seule fonction partagee). Mais rien a l'ecran ne distingue « code partage » de « code duplique qui donne par coincidence le meme resultat » — seul le banc (deja vert selon le fix) tranche cette question. Corrobore ce soir par akte[0] de S26.confirm.json (le module parse, trois fois de suite).",
+      "verdikt": "kein Bildschirm"
+    },
+    {
+      "akt": "Recherche d'une surface d'ecran pour la ligne repariert sur l'atomicite/l'unicite du Tausch (antragStellen, tauschUmsetzen, SCHICHT_HAT_SCHON_ANTRAG).",
+      "bildschirm": "aucun nomme par le fix lui-meme",
+      "knopf": "n/a",
+      "gelesen": "Le fix cite explicitement « src/modules/antraege/repository.js — LU et mesure, PAS modifie » et « semis: AUCUN semis en base d'exploitation. Le banc joue sur le magasin EN MEMOIRE… Rien a rendre. » — aucune cellule, bouton ou fichier n'est designe comme preuve ecran ; la preuve promise par le correctif lui-meme est un banc, pas une lecture d'ecran.",
+      "verdikt": "kein Bildschirm"
+    }
+  ],
+  "rot": [],
+  "sonde": "scripts/v10/schirm/proben/s25-s26-s28-konf2-voie4.schirm.mjs"
+}

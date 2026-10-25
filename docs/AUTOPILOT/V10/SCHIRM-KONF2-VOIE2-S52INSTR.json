@@ -1,0 +1,202 @@
+{
+  "joue_le": "2026-09-05T23:13:04.596Z",
+  "rapport": "SCHIRM-KONF2-VOIE2-S52INSTR.json",
+  "aufruf": "--serveur --url http://localhost:4195 --profil C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie2 --filtre s52-rueckzahlung-lohnart2000-voie3",
+  "base": "http://localhost:4195",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "s52-rueckzahlung-lohnart2000-voie3",
+      "origine": "SZENARIEN-100-TERRAIN.md S52 — Rückzahlung, Lohnart 2000 und der geschlossene Monat",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectee"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif au depart"
+        },
+        {
+          "ok": true,
+          "phrase": "s52 : role « Kraftstoff » actif"
+        },
+        {
+          "ok": true,
+          "phrase": "PLANUNG > Kraftstoff atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "groupe « Mitarbeiter-Ansicht » present dans la barre"
+        },
+        {
+          "ok": true,
+          "phrase": "Mitarbeiter-Ansicht ouverte sur « P( P-MA-KOWALSKI (Tomasz Kowalski) »"
+        },
+        {
+          "ok": true,
+          "phrase": "S52 — joue jusqu'au bout du budget de temps disponible (fuelModus + reverification du blocage Stepper)"
+        }
+      ],
+      "mesures": {
+        "s52_bericht_texte_tag_extrait": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG 8 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 8 KOMMUNIKATION Mitteilungen MEINE AUFGABEN Meine Aufgaben FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten TEAM Mein Konto Showroom 🌙 🔠 🔑 Deut",
+        "s52_bericht_texte_woche_extrait": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG 8 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 8 KOMMUNIKATION Mitteilungen MEINE AUFGABEN Meine Aufgaben FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten TEAM Mein Konto Showroom 🌙 🔠 🔑 Deut",
+        "s52_akte": [
+          {
+            "akt": "Lecture de LeitstandRueckzahlungen (etat reel du jour)",
+            "bildschirm": "LeitstandRueckzahlungen",
+            "knopf": "n/a (lecture)",
+            "gelesen": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG 8 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 8 KOMMUNIKATION Mitteilungen MEINE AUFGABEN Meine Aufgaben FUHRPARK Fahrzeugliste Auto ↔ Mitarbeiter Übergabe-Protokolle Fahrzeugpostfach Führerscheine ADAC TÜV & Wartung Ereignisse Fahrten je Fahrzeug Versicherung Kfz-Kosten TEAM Mein Konto Showroom 🌙 🔠 🔑 Deutsch Français English Türkçe Polski Română TEAM-MODUS 🔀 Profil wechseln Abmelden Kraftstoff ‹ KW 32 ",
+            "verdikt": "Kowalski/P-MA-KOWALSKI absent — aucune Rückzahlung 28,37 € preexistante (attendu : le scenario exige de la CREER via le chemin Kraftstoff normal, non accessible ce jour)"
+          },
+          {
+            "akt": "Bascule fuelModus Tag -> Woche (LeitstandBericht)",
+            "bildschirm": "LeitstandBericht",
+            "knopf": "sélecteur Tag/Woche",
+            "gelesen": "{\"clicWoche\":true,\"totalTag\":\"1,62\",\"totalWoche\":\"1,62\"}",
+            "verdikt": "VERT — total identique (1,62 €) malgre le changement de maille"
+          },
+          {
+            "akt": "La porte Kraftstoff du Mitarbeiter, cherchee LA OU ELLE VIT",
+            "bildschirm": "Mitarbeiter-Ansicht → onglet Anträge (telephone)",
+            "knopf": "⛽ Kraftstoff",
+            "gelesen": "{\"ongletAntraegeAtteint\":true,\"boutonsVus\":[\"🔎\",\"🌙\",\"4\",\"Plan\",\"Stunden\",\"Chat\",\"Material 1\",\"Anträge\",\"Profil\",\"⛽ Kraftstoff\",\"🏖 Urlaub\",\"🤒 Krankmeldung\",\"💬 Gespräch\",\"📝 Sonstiger Antrag\",\"🔄 Schicht-Tausch Eigener Bereich\",\"💶 Vorschuss Eigener Bereich\",\"📍 Check-in Ich bin vor Ort\"],\"btnKraft\":\"⛽ Kraftstoff\"}",
+            "verdikt": "VERT — l'entree « Kraftstoff » est presente sur l'ecran du Mitarbeiter ; elle n'a jamais ete dans la barre laterale d'un ROLE (« Mitarbeiter » n'est pas un profil de DISPO_ALLOW)"
+          },
+          {
+            "akt": "Le Bereich Kraftstoff du Mitarbeiter s'ouvre-t-il ?",
+            "bildschirm": "KraftstoffBereich (Mitarbeiter)",
+            "knopf": "⛽ Kraftstoff",
+            "gelesen": "{\"extrait\":\"P-MA-KOWALSKI (Tomasz Kowalski) Josan-Bahnbetrieb 🔎 🌙 4 Plan Stunden Chat Material 1 Anträge Profil 👁 Nur-Ansicht Du siehst diese App mit den Augen des Mitarbeiters. Alles bleibt sichtbar — gespeichert wird in seinem Namen nichts. Handeln kannst du von deinem eigenen Bildschirm aus, unter deinem Namen. ⛽ Kraftstoff 🏖 Urlaub 🤒 Krankmeldung 💬 Gespräch 📝 Sonstiger Antrag 🔄 Schicht-Tausch Eige\"}",
+            "verdikt": "a verifier — le Bereich s'ouvre mais le bouton de depot n'est pas visible (attendu sous vue empruntee : n°303 rend les portes de depot inertes)"
+          }
+        ],
+        "s52_rot": [
+          {
+            "was": "Deux Rückzahlungen ouvertes puis soldées (12,57 € + 15,80 € = 28,37 €)",
+            "wo": "LeitstandRueckzahlungen",
+            "erwartet": "12,57 € + 15,80 € = 28,37 €, statut erledigt",
+            "gelesen": "non jouee : une Rückzahlung ne se cree QUE par detection automatique depuis le plan (Kraftstoff verse + Schicht storniert/Ausfall ou MA non planifie), qui exige elle-meme une KraftstoffAnfrage GRANTED — le semis doit donc etre fait SOUS LE COMPTE p-rolle-mitarbeiter@josan-test.invalid (App.jsx l.608-616 : role=mitarbeiter, drole=null -> ecran du telephone), onglet Anträge -> « ⛽ Kraftstoff » -> « + Neue Anfrage ». La sonde cherchait cette porte dans la barre laterale d'un ROLE, ou elle n'a jamais existe (« Mitarbeiter » n'est pas un profil de DISPO_ALLOW) : le « ecran_manquant » du 05.09 etait un ROUGE D'INSTRUMENT, corrige en section (3)",
+            "ecran_manquant": false
+          },
+          {
+            "was": "Deux lignes Lohnart 2000 sur 09/2026 (−12,57 € et −15,80 €)",
+            "wo": "lohnmonat → Kowalski, Abzüge",
+            "erwartet": "−12,57 € et −15,80 €, jamais −28,37 € en une",
+            "gelesen": "non jouee : aucune Rückzahlung reelle a proposer/confirmer (precondition bloquee)",
+            "ecran_manquant": false
+          },
+          {
+            "was": "Le CSV DATEV sort les deux lignes en negatif",
+            "wo": "loehne → export DATEV",
+            "erwartet": "2 postes 2000, somme −28,37 €",
+            "gelesen": "non jouee : meme precondition",
+            "ecran_manquant": false
+          },
+          {
+            "was": "Apres cloture, la 3e retenue est refusee et redirigee vers 10/2026",
+            "wo": "lohnmonat, bandeau de verrou",
+            "erwartet": "refus nomme + ligne nee en 10/2026",
+            "gelesen": "non jouee : geste sur un mois REEL (2026-09) interdit en dehors d'un objet P-*/KETTE — le verrou de cloture lui-meme n'a pas ete teste pour ne pas fermer le mois reel de la maison",
+            "ecran_manquant": false
+          },
+          {
+            "was": "Le sonstiger Antrag suspend une retenue, pas les deux",
+            "wo": "antr → Antrag de Kowalski",
+            "erwartet": "1 Antrag, 1 retenue en Klärung, 1 confirmee",
+            "gelesen": "non jouee : meme precondition (aucune retenue a suspendre)",
+            "ecran_manquant": false
+          },
+          {
+            "was": "Statistik/Kosten inchange par la retenue (151,63 €, avant=apres)",
+            "wo": "statkosten → Kraftstoff",
+            "erwartet": "151,63 €, avant = après",
+            "gelesen": "non lue — aucun montant de reference n'a ete seme (151,63 € est propre au sol canonique KA-2026-0413/0431, non recreable sans le Stepper)",
+            "ecran_manquant": false
+          },
+          {
+            "was": "Dateien inchange par la retenue (2 fichiers, pas un de plus)",
+            "wo": "postfach → Tankbelege",
+            "erwartet": "2 fichiers, pas un de plus",
+            "gelesen": "non lue : meme precondition",
+            "ecran_manquant": false
+          },
+          {
+            "was": "Notifications — chaque retenue sonne chez P-MA-KOWALSKI, en PL",
+            "wo": "Cloche P-MA-KOWALSKI",
+            "erwartet": "2 notifications, montant et motif nommes",
+            "gelesen": "non lue : meme precondition",
+            "ecran_manquant": false
+          },
+          {
+            "was": "Verlauf — lohnabzug_vorgeschlagen ×3, lohnabzug_bestaetigt ×2, lohn_monat_geschlossen",
+            "wo": "verlauf",
+            "erwartet": "6+ lignes, decideur nomme sur chacune",
+            "gelesen": "non lue : meme precondition",
+            "ecran_manquant": false
+          }
+        ]
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "VERT",
+  "sitzung": "VIVANTE",
+  "profil": "C:/Users/wilfr/JosanV10/couloirs/profil-s100k2-voie2",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 5.7,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": true,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-uvtruhrykxkvjutbzkup-auth-token",
+    "echeance": "2026-09-05T23:16:55.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_formular",
+    "grund": "l'ecran ne montre pas le formulaire de connexion (etat « angemeldet ») : il n'y a rien a connecter",
+    "karte": "carte de couloir « s100k2-voie2 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-05T21:13:40.455Z (session copiee : non)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": true
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

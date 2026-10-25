@@ -1,0 +1,243 @@
+{
+  "joue_le": "2026-09-24T11:28:06.264Z",
+  "rapport": "VT2609-RZ-projektmanager-rz-be-projektmanager.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-projektmanager --filtre rz-be-projektmanager",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-be-projektmanager",
+      "origine": "VT2609 · bloc BE (BE-PLAN.json, profil projektmanager)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "BE|projektmanager|pm-baustellen-uebernehmen · Projekte › Baustellen übernehmen (rattacher les numéros du plan) : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "12 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "CHFQuPkj",
+          "seite": "CHFQuPkj",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "kontext_zerstoert": 1,
+        "sw_ruhe": {
+          "ok": true,
+          "navigiert": true,
+          "s": 321.9,
+          "stand": {
+            "seite": "CHFQuPkj",
+            "marke": "muxtozcexjkpl",
+            "servi": "CHFQuPkj",
+            "sw": "da",
+            "aktiv": true,
+            "installing": false,
+            "waiting": false,
+            "build": "CHFQuPkj",
+            "kontrolliert": true
+          },
+          "servi": "CHFQuPkj",
+          "wie": "service worker au build de la page (CHFQuPkj)"
+        },
+        "ladewache_geschlossen": {
+          "geschlossen": true,
+          "wo": "anfang",
+          "seit_navigation_ms": 320601,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "bloc-be": {
+          "profil": "projektmanager",
+          "gefragt": 1,
+          "bekannt": 14
+        },
+        "navi_wahl_projektmanagement_projekte_nachtr_ge": {
+          "wo": "data-view",
+          "imGruppe": 1,
+          "imMenu": 13
+        },
+        "ladewache_geschlossen_2": {
+          "geschlossen": true,
+          "wo": "navi",
+          "seit_navigation_ms": 10554,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "ladewache_geschlossen_3": {
+          "geschlossen": true,
+          "wo": "navi",
+          "seit_navigation_ms": 5910,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "geste:BE|projektmanager|pm-baustellen-uebernehmen": {
+          "statut": "PASS",
+          "lu": {
+            "projekt": "BE-PM Kundenprojekt",
+            "kunde": "Fwd",
+            "gruppe": "▸ Fwd · 1 Baustelle(n) · 7 Schichten",
+            "uebernommen": "➕ BE-EL2 Probekasten 2026-10-07 · A-Nr BE-EL2-A1 · 7 Schichten",
+            "angehaengt": {
+              "name": "BE-EL2 Probekasten 2026-10-07",
+              "anrs": [
+                "BE-EL2-A1"
+              ],
+              "anzeige_s": 8.6,
+              "nach_dem_laden": [
+                "📋 BE-PM-KUNDE",
+                "A-Nr BE-EL2-A1×",
+                "🛠 BE-EL2 Probekasten 2026-10-07×"
+              ]
+            },
+            "rueckweg": {
+              "vignette": true,
+              "handFeld": true,
+              "beleg": "« × » (button.edp-del) rendu sous le meme darfSchreiben que la vignette (ProjekteBereich.jsx, section 🛠)"
+            },
+            "retrait": {
+              "weg": [
+                {
+                  "text": "A-Nr BE-EL2-A1×",
+                  "sekunden": 5.5
+                },
+                {
+                  "text": "🛠 BE-EL2 Probekasten 2026-10-07×",
+                  "sekunden": 3.8
+                }
+              ],
+              "nach_dem_laden": [
+                "📋 BE-PM-KUNDE"
+              ],
+              "vignette_zurueck": true
+            },
+            "vorbedingung": "projet « BE-PM Kundenprojekt » cree (Kunde « Fwd », BE-PM-KUNDE) : il se reprend par son titre aux tours suivants, il ne se recree pas",
+            "rueckstand": "aucun rattachement : « BE-PM Kundenprojekt » (Kunde « Fwd », BE-PM-KUNDE) ne porte pas « BE-EL2 Probekasten 2026-10-07 » ; le projet reste, sans Zuordnung, et se reprend au tour suivant"
+          },
+          "grund": "",
+          "be": [
+            "pm-baustellen-uebernehmen"
+          ]
+        }
+      },
+      "console_erreurs": [
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
+      ],
+      "ladungen": 5
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-projektmanager",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 4.1,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "maOhneAkte": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Morgen 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-24T12:28:10.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-projektmanager\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false,
+    "ladewache": null
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 6,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 5,
+    "hochrechnung_je_tag": 48,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

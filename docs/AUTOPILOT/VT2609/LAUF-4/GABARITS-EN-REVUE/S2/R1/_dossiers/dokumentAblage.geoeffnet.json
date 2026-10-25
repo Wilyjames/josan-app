@@ -1,0 +1,115 @@
+{
+ "tor": "dokumentAblage.geoeffnet",
+ "herkunft": "src/diagnose/gate-sweep.json#dokumentAblage.geoeffnet (src/lib/dokument/ablage.js:1020)",
+ "gestenSansRecette": 5,
+ "eingabeKeysFrequence": {
+  "id": 5,
+  "von": 5,
+  "maId": 3,
+  "_zweitesOnglet": 1,
+  "basis": 2
+ },
+ "schirmHints": [
+  "mitarbeiter: ma:heute",
+  "master: verlauf",
+  "mitarbeiter: glocke",
+  "statistiker: ma:heute",
+  "einsatzleiter: ma:heute"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-27|mitarbeiter|passage|dokumentAblage.geoeffnet#kontrolle",
+  "akteur": {
+   "profil": "mitarbeiter",
+   "konto": "p-vt2609-m01"
+  },
+  "eingabe": {
+   "id": "dok-vt2609-ln-b01-kw48",
+   "von": "Jonas Weber",
+   "maId": "m01"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "mitarbeiter : le constat « ouvert dans l'app » : une entrée geoeffnet dans le journal de circulation (umlauf) de la version, pour une personne (dokumentAblage.geoeffnet), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-27|mitarbeiter|passage|dokumentAblage.geoeffnet#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "von",
+    "maId"
+   ],
+   "rezeptAnker": [
+    "sakra-mappe-dokument-oeffnen"
+   ]
+  },
+  {
+   "id": "2026-11-27|mitarbeiter|veraltet|dokumentAblage.geoeffnet#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "von",
+    "maId",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "sakra-mappe-dokument-oeffnen"
+   ]
+  },
+  {
+   "id": "2026-11-27|statistiker|ohne-w3|dokumentAblage.geoeffnet#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "von",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "sakra-mappe-dokument-oeffnen"
+   ]
+  },
+  {
+   "id": "2026-11-27|einsatzleiter|ohne-v1|dokumentAblage.geoeffnet#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "von",
+    "basis"
+   ],
+   "rezeptAnker": [
+    "sakra-mappe-dokument-oeffnen"
+   ]
+  },
+  {
+   "id": "2026-12-04|mitarbeiter|ohne-m2|dokumentAblage.geoeffnet#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "von",
+    "maId"
+   ],
+   "rezeptAnker": [
+    "sakra-mappe-dokument-oeffnen"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

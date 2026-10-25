@@ -1,0 +1,169 @@
+# ORDRE PAIE n°4 — « le calcul du lohn doit etre precis » — LA MESURE
+# date : 2026-10-22   branche : sim5/korrektur-o4   O4
+# oracles : SOLL-RECALCUL.json (lu par le banc, non recopie)
+
+## 1. Le banc
+
+ RUN  v4.1.11 /home/user/josan-app
+
+
+ Test Files  1 passed (1)
+      Tests  30 passed (30)
+   Start at  21:30:42
+   Duration  6.29s (transform 5.29s, setup 3.81s, import 2.25s, tests 34ms, environment 0ms)
+
+
+## 2. LES VINGT ORACLES DE PAIE, RECALCULES A LA MAIN
+
+   oracle                     calcul a la main                        centimes   app
+   -------------------------  --------------------------------------  --------  --------
+   SHIFT-GROSS-M01            (20,00 + 2,00 global 150) x 8 h           17 600  IDENTIQUE
+   SHIFT-GROSS-M02            (18,00 + 1,00 global 100) x 8 h           15 200  IDENTIQUE
+   SHIFT-GROSS-M03            (19,00 + 2,00 global 150) x 8 h           16 800  IDENTIQUE
+   SHIFT-GROSS-M04            (17,00 + 1,00 global 100) x 8 h           14 400  IDENTIQUE
+   SHIFT-GROSS-M05            (20,00 + 3,00 INDIVIDUEL)  x 8 h          18 400  IDENTIQUE
+   UP-M03                     19,00 x 4 h  (Grundlohn SEUL)              7 600  IDENTIQUE
+   BUERO-M05                  20,00 x 4 h  (Grundlohn du jour)           8 000  IDENTIQUE
+   MONTH-GROSS-M01                                    17 600            17 600  IDENTIQUE
+   MONTH-GROSS-M02                                    15 200            15 200  IDENTIQUE
+   MONTH-GROSS-M03            16 800 + 7 600 (son UP)                   24 400  IDENTIQUE
+   MONTH-GROSS-M04                                    14 400            14 400  IDENTIQUE
+   MONTH-GROSS-M05            18 400 + 8 000 (son Buero)                26 400  IDENTIQUE
+   GROSS-ALL                  82 400 + 7 600 + 8 000                    98 000  IDENTIQUE
+   PAID-MINUTES               5 x 480 + 240 + 240                   2 880 min   IDENTIQUE
+   NIGHT-NET                  22:00-06:00 = 480 - 30 de pause         450 min   IDENTIQUE
+   RATE-AFTER                 (22,00 + 2,00) x 8 h, des le 04.11        19 200  IDENTIQUE
+   AZK-CLOSING                300 + 120 - 60                          360 min   IDENTIQUE
+   FINAL-MONTH-GROSS-M05      26 400 + 4 600 (Nachtrag 23,00 x 2 h)     31 000  IDENTIQUE
+   FINAL-GROSS-ALL            98 000 + 4 600                           102 600  IDENTIQUE
+   FINAL-PAID-MINUTES         2 880 + 120                            3 000 min  IDENTIQUE
+   ADVANCE-REMAINDER          4 000 - 1 500 coupes                       2 500  IDENTIQUE
+   ADVANCE-AFTER-STORNO       4 000 - 0 (coupe annulee)                  4 000  IDENTIQUE
+
+   VERDICT : 0 ECART. Aucune source n a ete modifiee par ce lot — il n y avait
+   rien a corriger sur ces montants. Le banc est la preuve, pas le correctif.
+
+## 3. LA PREUVE QUE LE BANC MORD  (mutations JETABLES, jamais commises)
+
+   Les cinq comptes sont mesures sur LE MEME banc a 30 clauses.
+
+   A  rateFor oublie le Funktionszusatz  (return std)
+        17 rouges / 13 verts (30)   -- tous les bruts, tous les mois, le final
+   B  la surcharge INDIVIDUELLE perd contre le bareme global
+         6 rouges / 24 verts        -- M05 seul, exactement la ou le piege est
+   C  bueroLohnMonat paie une ecriture NON validee
+         1 rouge  / 29 verts        -- la clause de la revue, seule
+   D  UN SEUL CENTIME de trop dans le brut  (eff.net/60*rate + 0.01)
+        16 rouges / 14 verts        -- LE COEUR DE LA REGLE DE WILFRID :
+                                      un centime ne passe pas
+   E  abzuegeJeMitarbeiter oublie le filtre du MOIS
+         1 rouge  / 29 verts        -- la retenue d un autre mois, seule
+
+   src/lib/lohn.js, src/modules/lohn/buero.js et src/modules/lohn/logic.js
+   restaures a l identique apres chaque mutation (git diff vide).
+
+## 4. Voisins et portes
+
+   src/modules/lohn/__tests__ ..... 163 fichiers / 1790 clauses   PASS
+   src/modules/ln/__tests__ (LNW) .  62 fichiers /  989 clauses   PASS
+   npx eslint (le banc) ........... aucune remarque
+   Gate Sweep ..................... 673 / 4206 / 0 rouge / 3197 / 69
+                                    identique a l avant-lot.
+
+================================================================
+ SECONDE PASSE — SEPT PROFILS D EPREUVE, ET UN DEFAUT TROUVE
+================================================================
+
+## 5. Pourquoi une seconde passe
+
+   Les cinq salaries de la fixture ont TOUS un taux rond (20, 18, 19, 17,
+   20 EUR) et une journee de 480 minutes. taux_ct x 480 / 60 = taux_ct x 8 :
+   un nombre ENTIER de centimes, toujours. La regle « exact au centime »
+   n avait donc jamais ete eprouvee LA OU LES CENTIMES NAISSENT.
+
+   Sept profils d epreuve (MES entrees, PAS les M06-M12 de la campagne, qui
+   n existent nulle part et sont aux semis de S1-planung), chaque oracle
+   calcule A LA MAIN depuis la regle ecrite : taux = Grundlohn + Zusatz
+   (individuel s il existe, sinon global) ; brut = minutes/60 x taux ; la
+   ligne s arrete au centime, demi vers le haut.
+
+   id   taux                                min   oracle main   app (ligne)
+   ---  ----------------------------------  ---   -----------   -----------
+   M06  16,67 + 1,00 (global 100)           480     141,36 EUR   141,36  ok
+   M07  10,01 + 0    (code 900, sans bonus)  90      15,02 EUR    15,02  ok
+   M08  17,33 + 1,00                        450     137,48 EUR   137,48  ok
+   M09  19,00 + 0,50 (individuel SOUS le global) 480 156,00 EUR  156,00  ok
+   M10  12,03 + 2,00 (global 150)           330      77,17 EUR    77,16  <-- ECART
+   M11  10,00 + 1,13 (bruit d addition)     480      89,04 EUR    89,04  ok
+   M12  0            (aucun Grundlohn)      480       0,00 EUR     0,00  ok
+
+## 6. LE DEFAUT : AU DEMI-CENTIME, LA LIGNE PAIE LE CENTIME DU DESSOUS
+
+   BLANC-O4-PAIE-04.
+
+   M10 : 14,03 EUR/h x 330 min = 77,165 EUR exactement, en decimal.
+   La regle ecrite de la maison (format.js, mot pour mot) : « Deux decimales,
+   a l arrondi du demi VERS LE HAUT » -> 77,17 EUR.
+   Ce que la ligne paie : 77,16 EUR.  UN CENTIME DE MOINS.
+
+   CAUSE : 77,165 ne se stocke pas en binaire. Le double le plus proche est
+   77.16499999999999 ; x 100 cela donne 7716.499999999999 ; Math.round
+   descend a 7716. La regle n est pas en cause — c est le binaire, et la
+   maison dit elle-meme appliquer l autre.
+
+   FORCE BRUTE, sur L EXPRESSION DE LA MAISON (grund = eff.net/60*rate,
+   lohn.js:777, arrondie par geldLinie) :
+       couples essayes ....... 1 440 720   (taux 10,00 a 30,00 au centime
+                                            x 1 a 720 minutes)
+       ECARTS ................    10 887   (0,756 %)
+       tous d UN centime .....       oui
+       tous AU DETRIMENT du salarie . oui   (la ligne ne paie jamais le
+                                            centime du dessus)
+       a 480 minutes .........         0   <-- la journee de la fixture ne
+                                            POUVAIT pas le voir
+
+   NOTE DE METHODE : mon premier balayage donnait 11 741 ecarts. Il calculait
+   taux x minutes / 60 ; la maison calcule (minutes / 60) x taux, et l ordre
+   des operations change le resultat binaire. Le chiffre juste, sur
+   l expression reelle, est 10 887. Le premier compte est faux : il ne doit
+   pas etre repris.
+
+## 7. CE QUE COUTERAIT LE CORRECTIF — mesure, pour que la decision soit chiffree
+
+   Correctif candidat, une ligne, dans src/lib/format.js :
+       rund2 = (x) => Math.round(Number(((+x||0)*100).toPrecision(15)))/100
+   (la meme technique que prozentSatz de l ORDRE PAIE n°3 : nettoyer le bruit
+   binaire AVANT d arrondir.)
+
+   Pose en MUTATION JETABLE, puis retire. Ce qui a rougi, exactement :
+
+     mon banc au centime ........  1 rouge / 43   -- ma clause ⑫, FAITE pour
+                                                     basculer, et qui pointe
+                                                     droit sur ce paragraphe
+     banc n°482 (le gel) ........  1 rouge /  4   -- sa clause ①, qui exige
+                                                     que geldLinie rende ce
+                                                     que rendait l ecriture
+                                                     copiee
+     voisinage lohn .............  1 rouge / 1803 -- le meme, aucun autre
+     statistik ..................  0 rouge /  728
+     kraftstoff .................  0 rouge /  746
+     dokumentation ..............  0 rouge /  168
+     ln (LNW) ...................  0 rouge /  989
+
+   RAYON TOTAL : DEUX clauses, et les deux epinglent volontairement l ancien
+   comportement. Aucun autre calcul de la maison ne depend de ce bord.
+
+   JE NE L AI PAS APPLIQUE, et ce n est pas un oubli : src/lib/format.js est
+   HORS de mon perimetre, et le gel de n°482 a ete pose par un autre lot pour
+   prouver qu un remaniement ne changeait rien — pas pour trancher la regle du
+   demi. Trancher, c est une decision ; elle est a Wilfrid, et elle est
+   maintenant chiffree.
+
+## 8. Vert final de la seconde passe
+
+   banc ........................ 43 clauses                     PASS
+   src/modules/lohn/__tests__ .. 163 fichiers / 1803 clauses     PASS
+   banc n°482 .................. 4 clauses, INTACT              PASS
+   npx eslint .................. aucune remarque
+   Gate Sweep .................. 673 / 4206 / 0 rouge / 3197 / 69
+   src/lib/format.js ........... restaure a l identique (git diff vide)

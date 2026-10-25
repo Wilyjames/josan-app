@@ -1,0 +1,77 @@
+{
+  "nr": "S19",
+  "titel": "Das entzogene Recht mitten in der Lohnwoche — correction du 05.09.2026",
+  "korrektor": "Opus (correcteur S19), maison, depot C:/Users/wilfr/josan-app, branche v2-socle (arbre non commite, git non touche)",
+  "repariert": [
+    {
+      "was": "DEFAUT ⑦ — la porte qui retire l'argent jugeait un AUTRE droit que celui que S19 retire. `sonstigeAntraegeRepository.vorschussAbziehen` gardait `darfSchreiben(\"abschluss\", rolle)` — la serrure du MOIS. Le scenario retire `lohn.abzuege` (`SCHREIB_BEREICHE.lohn_abzuege`) : decocher cette case ne fermait donc RIEN a la porte du depot, et le bord (2) du scenario (« le refus doit exister AUSSI cote porte, pas seulement en cachant le bouton ») etait tenu contre le mauvais interrupteur. La porte lit desormais `darfLohn(\"lohn_abzuege\", rolle, schreibRechte)`. Les deux listes standard sont IDENTIQUES ([master, chefin, lohn]) : personne ne gagne ni ne perd un droit, ce qui change est QUELLE case de la matrice agit sur cette porte.",
+      "wo": "src/modules/antraege/repository.js — `vorschussAbziehen` (garde ⑤ de S30, reecrite en ⑤⑦⑧)",
+      "beweis": "src/modules/antraege/__tests__/agenten-szenario-s19-recht-entzogen-lohnwoche.test.js — bloc ⑦ (« la porte NOMME `lohn_abzuege`, plus `abschluss` ») + « la liste standard de `lohn_abzuege` est celle d'`abschluss` ». 15/15 VERT. Le banc voisin S30 (agenten-szenario-s30-vorschuss-tor-und-monat.test.js, 12 tests) reste VERT : il refuse `einsatzleiter`, absent des DEUX listes."
+    },
+    {
+      "was": "DEFAUT ⑧ — la surcharge de la maison n'arrivait PAS a la porte. `darfSchreiben(bereich, rolle)` appele sans troisieme argument juge contre la liste GRAVEE : la matrice reglee dans Stammdaten — tout l'objet de S19 — n'atteignait jamais le depot. Un droit decoche a l'ecran restait entier au reseau, quel que soit le domaine. `schreibRechte` est desormais un parametre de la porte, et l'ecran le lui passe.",
+      "wo": "src/modules/antraege/repository.js — signature `vorschussAbziehen({… rolle, schreibRechte})` ; src/modules/lohn/components/LohnabzuegeTab.jsx — `rolle: drole || null, schreibRechte,` dans `abziehen`",
+      "beweis": "Banc S19, bloc ⑧ — quatre actes joues sur le magasin en memoire avec le SOL que le mesureur n'avait pas (un Vorschuss P-KETTE de 300,00 € accorde) : (a) AVANT le retrait, `rolle:\"lohn\"` coupe 150,00 € et `abzuege.length === 1` ; (b) APRES le retrait (`schreibRechte:{lohn_abzuege:[\"master\",\"chefin\"]}`) la MEME tentative est refusee par le depot ; (c) rien n'a ete ecrit — `abzuege.length === 0`, statut toujours `genehmigt` ; (d) le droit rendu (`schreibRechte:null`), la MEME session coupe de nouveau, sans reconnexion. Plus : le retrait de `lohn_abzuege` ne touche pas `abschluss` (la serrure du mois reste ouverte pour `lohn`), et Anja/verwaltung est refusee identiquement avant et apres — la comparaison que le scenario appelle « la preuve »."
+    },
+    {
+      "was": "DEFAUT ⑨ — LES TROIS BOUTONS QUI COUPENT REELLEMENT UN SALAIRE N'AVAIENT AUCUN DROIT DEVANT EUX. `darfAbzug` (domaine `lohn_abzuege`, decision C5 du 04.09) ne gardait QUE les lignes de KRAFTSTOFF-ABZUEGE (composant `AbzugZeile`). La section VORSCHUESSE — « ✂ am 15. abgezogen », « Teilbetrag », « ✂ abziehen », celle par ou l'argent part du salaire du 15 — etait armee pour quiconque atteignait l'onglet. C'est mot pour mot la signature d'echec du scenario : « le bouton encore actif apres 08:00:20 ». C'est aussi ce que le mesureur N'A PAS PU voir : avec « VORSCHUESSE (0) » a l'ecran, il n'y avait aucun bouton a observer disparaitre.",
+      "wo": "src/modules/lohn/components/LohnabzuegeTab.jsx — cellule `<td className=\"no-print\">` de la table des Vorschuesse : les deux branches `a.status === \"genehmigt\" && …` sont desormais `&& darfAbzug &&`",
+      "beweis": "Banc S19, bloc ⑨ — « les trois boutons de VORSCHUSS sont gardes par `darfAbzug`, comme les Kraftstoff-Abzuege » (quatre assertions sur la source de l'ecran, dont la presence de la branche de refus et du marqueur `data-recht=\"lohn_abzuege\"`)."
+    },
+    {
+      "was": "DEFAUT — LE REFUS ETAIT GENERIQUE. L'ecran disait « Nur die Lohnbuchhaltung entscheidet ueber einen Abzug » et la porte « Nur die Lohnbuchhaltung zieht einen Vorschuss vom Lohn ab » : vrai, et illisible pour celui a qui on VIENT de retirer `lohn_abzuege` — il EST la Lohnbuchhaltung, et la phrase lui dit qu'il devrait l'etre. Signature d'echec S19 : « un message generique qui ne nomme pas le droit ». Une seule phrase, partagee par l'ecran et par la porte du depot, nomme desormais le libelle traduit ET la cle technique du domaine (celle qu'on lit au tableau des SCHREIBRECHTE), et dit qui le porte encore.",
+      "wo": "src/modules/lohn/rechte.js — nouvelle fonction exportee `rechtEntzogenText(bereich, schreibRechte)` ; consommee par src/modules/antraege/repository.js (le throw) et par src/modules/lohn/components/LohnabzuegeTab.jsx (les deux emplacements de refus, marques `data-recht=\"lohn_abzuege\"` pour que la sonde lise le domaine sans lire le code)",
+      "beweis": "Banc S19, bloc ⑨ — « le texte nomme le libelle traduit ET la cle du domaine » et « la porte du depot et l'ecran disent LA MEME phrase » (`expect(err).toBe(rechtEntzogenText(\"lohn_abzuege\", OHNE_LOHN))` : le message leve par le depot est litteralement celui que l'ecran affiche)."
+    },
+    {
+      "was": "ROUGE ② du mesureur — LA LIGNE DE VERLAUF NE PORTAIT QUE LA CLE TECHNIQUE. `rechteSpur` ecrivait `ref:\"lohn_abzuege\"` ; `bezugText` ne deplie `details` que lorsque `ref` porte un IDENTIFIANT NU (correctif n°136), donc le libelle « Lohnabzuege » range juste a cote dans `details.label` n'atteignait JAMAIS l'ecran. Qui relit PROTOKOLL > Verlauf en cherchant « Lohnabzuege » ne trouvait rien — exactement ce que le mesureur a lu (0 ligne sur 12000 caracteres). `ref` devient l'objet que `refText` sait ecrire en toutes lettres : `{bereich, feld}` — la cle ET le libelle traduit, sur la meme ligne.",
+      "wo": "src/legacy/App.jsx — `rechteSpur`, appel a `logEreignis` (Edit court et cible ; le domaine `stammdaten` et le code `schreibrechte_geaendert` ne bougent pas : le journal est append-only)",
+      "beweis": "Banc S19, bloc ② — trois assertions sur la source d'App.jsx (`ref:{bereich,feld:tt(…)}`, `domaene:\"stammdaten\"` inchange, et `SCHREIB_BEREICHE.lohn_abzuege.label === \"Lohnabzuege\"`). Les DEUX bancs voisins qui epinglent `rechteSpur` textuellement restent VERT : agenten-bau7-app-monatsschloss-und-rueckwege.test.js ⑧ (le commentaire neuf a ete place AU-DESSUS de `const rechteSpur=`, pour que la fenetre de 260 caracteres du banc contienne toujours `if(vorher===nachher)return;` PUIS `logEreignis(`) et agenten-szenario-s31-recht-entzogen-bei-lebender-sitzung.test.js ⑥ (l'arite de `rechteSpur` est inchangee)."
+    },
+    {
+      "was": "DETTE DE TRADUCTION DE S30 SORTIE DE LA LISTE — non pas payee, DISPARUE : le littéral allemand « Nur die Lohnbuchhaltung zieht einen Vorschuss vom Lohn ab » n'existe plus dans le depot (le refus vient maintenant de `rechtEntzogenText`, assemble de morceaux qui passent chacun par `tt()`). Le banc de langues du voisin comptait 35 motifs traduits contre 34 attendus.",
+      "wo": "src/modules/antraege/__tests__/agenten-axe-r18-a8-langues-et-a15-wortlaut.test.js — `OHNE_UEBERSETZUNG` passe a `[]`, avec le motif ecrit au-dessus",
+      "beweis": "npx vitest run src/modules/antraege/__tests__/agenten-axe-r18-a8-langues-et-a15-wortlaut.test.js — 10/10 VERT. Le banc lui-meme prescrit ce geste : « la liste ne peut que RETRECIR, et cette phrase-ci DOIT en sortir le jour ou elle est payee ». Aucun garde n'a ete desarme : la liste vide fait rougir sur-le-champ tout motif NEUF non traduit."
+    }
+  ],
+  "offen": [
+    {
+      "was": "MOTIF OBLIGATOIRE AU RETRAIT D'UN DROIT — non implemente, decision pour Wilfrid.",
+      "chiffres": "Le tableau d'impact de S19 l'exige deux fois : ligne « Roles & droits » (« 2 transitions horodatees, motif obligatoire au retrait ») et ligne « Verlauf » (« recht.entzogen / recht.erteilt · avant/apres · akteur Wilfrid · MOTIF »). Aujourd'hui la case a cocher de VERWALTUNG > Stammdaten > SCHREIBRECHTE bascule au premier clic, sans `frage()` et sans `grund` : `logEreignis` part sans motif.",
+      "pourquoi_je_ne_tranche_pas": "Trois couts mesures. (1) Le banc voisin agenten-szenario-s31-recht-entzogen-bei-lebender-sitzung.test.js:149 epingle TEXTUELLEMENT la forme de l'appel — `rechteSpur(bereich,vorher,schreibRollen(bereich,{[bereich]:liste}).join(\", \"))` — ; ajouter un 4e argument `grund` le fait rougir, et l'ordre est de ne jamais desarmer un banc voisin. (2) La matrice compte 17 domaines x 14 profils = 238 cases : poser une boite de dialogue sur chacune change le geste le plus courant de l'ecran des droits. (3) Cinq voies de mesure jouent en ce moment meme des scenarios qui cliquent ces cases (S31, S19, S83) : une modale neuve casse leurs sondes en vol. C'est une decision de fond sur la maison, pas une reparation de defaut."
+    },
+    {
+      "was": "LE DOMAINE ET LES CODES DU JOURNAL — le scenario dit `rechte` / `recht.entzogen` / `recht.erteilt` ; le code dit `stammdaten` / `schreibrechte_geaendert`.",
+      "chiffres": "La doctrine ecrite dans App.jsx (04.09.2026, S83 puis S31) dit deux fois, mot pour mot : « Aucun code d'action neuf : la trace reste `schreibrechte_geaendert` ». Le journal est APPEND-ONLY : toutes les lignes deja ecrites portent `domaene:\"stammdaten\"`. Renommer le domaine couperait l'historique des droits en deux, et le filtre « Bereiche » de PROTOKOLL > Verlauf montrerait deux entrees pour un seul sujet.",
+      "pourquoi_je_ne_tranche_pas": "Je n'ai donc PAS renomme. J'ai rendu la ligne LISIBLE (elle nomme maintenant « Lohnabzuege » en toutes lettres), ce qui repare le rouge mesure. Si Wilfrid veut le domaine `rechte`, il faut aussi decider du sort des lignes deja ecrites — c'est sa main."
+    },
+    {
+      "was": "L'ENDROIT NOMME PAR LE SCENARIO N'EST PAS CELUI DE L'APP.",
+      "chiffres": "S19 place le retrait du droit dans `Datencenter > Zugaenge` (deux fois : le terrain a 08:00, et la ligne « Roles & droits » du tableau). A l'ecran, la matrice SCHREIB_BEREICHE vit dans VERWALTUNG > Stammdaten, section « SCHREIBRECHTE — WER DARF IN WELCHEM BEREICH SCHREIBEN » (c'est la que le mesureur l'a trouvee et jouee, et il a eu raison). Datencenter > Zugaenge tient les COMPTES et leur profil, pas les domaines d'ecriture.",
+      "pourquoi_je_ne_tranche_pas": "Ce n'est pas un defaut de ce qui existe : c'est le document qui nomme un autre ecran. Deplacer ou dupliquer la matrice est un choix d'architecture d'ecran. A trancher : soit le document se corrige, soit `Datencenter > Zugaenge` gagne un renvoi vers la section."
+    },
+    {
+      "was": "LIGNE « Antraege » DU TABLEAU D'IMPACT — non jouee, non reparee.",
+      "chiffres": "« 09:00 — Kevin Braun (teamleiter) demande un Vorschuss pour Hasan Yilmaz : la maison doit router la demande vers la direction, pas vers Irina » ; valeur attendue : destinataire `chefin`, jamais `lohn`. Le mesureur ne l'a pas jouee (elle n'apparait dans aucune de ses sept akte), donc aucun rouge ne la nomme et je n'ai aucune valeur LUE a reparer.",
+      "pourquoi_je_ne_tranche_pas": "Un correcteur repare sur ce que l'ecran a MONTRE. A remesurer par la sonde completee (voir notes)."
+    }
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/src/modules/antraege/repository.js",
+    "C:/Users/wilfr/josan-app/src/modules/lohn/rechte.js",
+    "C:/Users/wilfr/josan-app/src/modules/lohn/components/LohnabzuegeTab.jsx",
+    "C:/Users/wilfr/josan-app/src/legacy/App.jsx",
+    "C:/Users/wilfr/josan-app/src/modules/antraege/__tests__/agenten-szenario-s19-recht-entzogen-lohnwoche.test.js",
+    "C:/Users/wilfr/josan-app/src/modules/antraege/__tests__/agenten-axe-r18-a8-langues-et-a15-wortlaut.test.js"
+  ],
+  "tests_verts": true,
+  "tests_kommando": "npx vitest run src/modules/antraege src/modules/lohn src/modules/verlauf src/__tests__/agenten-szenario-s31-recht-entzogen-bei-lebender-sitzung.test.js src/__tests__/agenten-bau7-app-monatsschloss-und-rueckwege.test.js src/__tests__/agenten-rollen-schreibrechte-ohne-schirm.test.js src/lib/__tests__/agenten-axe-r06-a2-a11-a13-ein-recht-von-ende-zu-ende.test.js src/lib/__tests__/schreibrechte.test.js --no-file-parallelism",
+  "tests_resultat": "155 fichiers, 1691 tests — 1690 VERT. Le seul rouge est ETRANGER a S19 : src/modules/verlauf/__tests__/k1676-aktionen-sprechen-sechs-sprachen.test.js ② « sans libelle : foto_verschoben ». Le code `foto_verschoben` vient de src/modules/dateien/repository.js:478, ecrit ce matin par un autre correcteur (module Dateien/Postfach) ; S19 ne touche ni ce fichier ni ce module. Non repare, ne compte pas contre cette correction.",
+  "eslint": "npx eslint sur les six fichiers — 0 probleme (seule sortie : la note Babel « code generator deoptimised » sur App.jsx, qui depasse 500 Ko).",
+  "i18n_manquant": [
+    { "de": "Recht", "fr": "Droit", "en": "Right", "tr": "Yetki", "pl": "Uprawnienie", "ro": "Drept" },
+    { "de": "du darfst hier nicht schreiben.", "fr": "tu n'as pas le droit d'ecrire ici.", "en": "you may not write here.", "tr": "burada yazma yetkin yok.", "pl": "nie masz tu prawa zapisu.", "ro": "nu ai dreptul sa scrii aici." }
+  ],
+  "css_manquant": [],
+  "notes": "AUCUN FAUX ROUGE, mais le mesureur a eu raison de rendre son rouge ① « non concluant » plutot que vert : il n'y avait rien a observer, et derriere ce vide il y avait TROIS defauts reels (⑦ le mauvais domaine a la porte, ⑧ la surcharge jamais lue, ⑨ les trois boutons de Vorschuss sans aucun droit devant eux). Le rouge ② etait un vrai defaut d'affichage du journal, et pas seulement une recherche mal orthographiee : le mesureur cherchait « Lohnabzuege », l'ecran n'ecrivait ni « Lohnabzuege » ni « Lohnabzuege » — il ecrivait la cle nue « lohn_abzuege ». Les deux orthographes se trouvent maintenant sur la meme ligne. POUR LA SONDE (a completer par le prochain mesureur, s19-recht-entzogen-lohnwoche.schirm.mjs) : (1) SEMER LE SOL AVANT le retrait — un Vorschuss P-KETTE accorde (statut `genehmigt`) est ce qui manquait ; sans lui l'ecran Abzuege affiche « VORSCHUESSE (0) » et il n'y a aucun bouton dont on puisse observer la disparition. Le banc neuf montre exactement le semis (antragStellen typ:vorschuss puis antragBearbeiten status:genehmigt, rolle chefin). (2) Chercher dans PROTOKOLL > Verlauf « lohn_abzuege » ET « Lohnabzuege » (avec le u trema) — la ligne porte les deux ; ne pas s'arreter aux 12000 premiers caracteres, la vue pagine. (3) Le refus se lit maintenant sur l'element portant `data-recht=\"lohn_abzuege\"` : c'est le point de mesure, il donne le domaine sans lire le code. (4) Le bord (2) « refus AUSSI cote porte » se joue en tentant la coupe apres le retrait : le toast porte la phrase qui NOMME le droit, et rien n'entre dans `abzuege`. RIEN N'A ETE TOUCHE dans git, package.json, src/styles.js, src/i18n*.js, .env, ni dans les migrations. App.jsx a ete edite par un SEUL Edit court et cible (relu juste avant), aucune declaration neuve, aucun nom redeclare."
+}

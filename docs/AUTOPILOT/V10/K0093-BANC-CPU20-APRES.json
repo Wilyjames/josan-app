@@ -1,0 +1,480 @@
+{
+  "joue_le": "2026-08-29T10:41:16.309Z",
+  "base": "https://josan-cockpit.de",
+  "mode": "PRODUKTION",
+  "cpu_bride": 20,
+  "tours": [
+    {
+      "version": "APRES",
+      "tour": 1,
+      "cpu": 20,
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "un seul formulaire de connexion, non ambigu (lu: 1)"
+        },
+        {
+          "ok": true,
+          "phrase": "un champ E-Mail et un champ Passwort"
+        },
+        {
+          "ok": true,
+          "phrase": "le formulaire porte son bouton de soumission (lu: Anmelden)"
+        },
+        {
+          "ok": true,
+          "phrase": "le bouton de soumission n'est pas désactivé à l'arrivée"
+        },
+        {
+          "ok": true,
+          "phrase": "les onglets Mitarbeiter/Disposition sont là (lu: 2)"
+        },
+        {
+          "ok": true,
+          "phrase": "le collage remplit les deux champs (lu: 24 et 14 signes)"
+        },
+        {
+          "ok": true,
+          "phrase": "le clic a bien changé d'onglet, donc React a re-rendu"
+        },
+        {
+          "ok": true,
+          "phrase": "la valeur collée SURVIT au re-rendu : l'état React la porte (lu: 24 et 14 signes)"
+        },
+        {
+          "ok": true,
+          "phrase": "le formulaire est valide au sens HTML : rien ne retiendra la soumission"
+        },
+        {
+          "ok": true,
+          "phrase": "la sonde n'a soumis AUCUNE authentification (lu: 0)"
+        }
+      ],
+      "mesures": {
+        "rendu_du_formulaire_ms": 7404,
+        "formulaires": 1,
+        "colle_mail_signes": 24,
+        "colle_pw_signes": 14,
+        "apres_rerendu_mail_signes": 24,
+        "apres_rerendu_pw_signes": 14,
+        "onglet_apres_clic": "Disposition",
+        "appels_auth": 0
+      },
+      "verdict": "VERT",
+      "ratees": []
+    },
+    {
+      "version": "APRES",
+      "tour": 2,
+      "cpu": 20,
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "un seul formulaire de connexion, non ambigu (lu: 1)"
+        },
+        {
+          "ok": true,
+          "phrase": "un champ E-Mail et un champ Passwort"
+        },
+        {
+          "ok": true,
+          "phrase": "le formulaire porte son bouton de soumission (lu: Anmelden)"
+        },
+        {
+          "ok": true,
+          "phrase": "le bouton de soumission n'est pas désactivé à l'arrivée"
+        },
+        {
+          "ok": true,
+          "phrase": "les onglets Mitarbeiter/Disposition sont là (lu: 2)"
+        },
+        {
+          "ok": true,
+          "phrase": "le collage remplit les deux champs (lu: 24 et 14 signes)"
+        },
+        {
+          "ok": true,
+          "phrase": "le clic a bien changé d'onglet, donc React a re-rendu"
+        },
+        {
+          "ok": true,
+          "phrase": "la valeur collée SURVIT au re-rendu : l'état React la porte (lu: 24 et 14 signes)"
+        },
+        {
+          "ok": true,
+          "phrase": "le formulaire est valide au sens HTML : rien ne retiendra la soumission"
+        },
+        {
+          "ok": true,
+          "phrase": "la sonde n'a soumis AUCUNE authentification (lu: 0)"
+        }
+      ],
+      "mesures": {
+        "rendu_du_formulaire_ms": 5248,
+        "formulaires": 1,
+        "colle_mail_signes": 24,
+        "colle_pw_signes": 14,
+        "apres_rerendu_mail_signes": 24,
+        "apres_rerendu_pw_signes": 14,
+        "onglet_apres_clic": "Disposition",
+        "appels_auth": 0
+      },
+      "verdict": "VERT",
+      "ratees": []
+    },
+    {
+      "version": "APRES",
+      "tour": 3,
+      "cpu": 20,
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "un seul formulaire de connexion, non ambigu (lu: 1)"
+        },
+        {
+          "ok": true,
+          "phrase": "un champ E-Mail et un champ Passwort"
+        },
+        {
+          "ok": true,
+          "phrase": "le formulaire porte son bouton de soumission (lu: Anmelden)"
+        },
+        {
+          "ok": true,
+          "phrase": "le bouton de soumission n'est pas désactivé à l'arrivée"
+        },
+        {
+          "ok": true,
+          "phrase": "les onglets Mitarbeiter/Disposition sont là (lu: 2)"
+        },
+        {
+          "ok": true,
+          "phrase": "le collage remplit les deux champs (lu: 24 et 14 signes)"
+        },
+        {
+          "ok": true,
+          "phrase": "le clic a bien changé d'onglet, donc React a re-rendu"
+        },
+        {
+          "ok": true,
+          "phrase": "la valeur collée SURVIT au re-rendu : l'état React la porte (lu: 24 et 14 signes)"
+        },
+        {
+          "ok": true,
+          "phrase": "le formulaire est valide au sens HTML : rien ne retiendra la soumission"
+        },
+        {
+          "ok": true,
+          "phrase": "la sonde n'a soumis AUCUNE authentification (lu: 0)"
+        }
+      ],
+      "mesures": {
+        "rendu_du_formulaire_ms": 5609,
+        "formulaires": 1,
+        "colle_mail_signes": 24,
+        "colle_pw_signes": 14,
+        "apres_rerendu_mail_signes": 24,
+        "apres_rerendu_pw_signes": 14,
+        "onglet_apres_clic": "Disposition",
+        "appels_auth": 0
+      },
+      "verdict": "VERT",
+      "ratees": []
+    },
+    {
+      "version": "APRES",
+      "tour": 4,
+      "cpu": 20,
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "un seul formulaire de connexion, non ambigu (lu: 1)"
+        },
+        {
+          "ok": true,
+          "phrase": "un champ E-Mail et un champ Passwort"
+        },
+        {
+          "ok": true,
+          "phrase": "le formulaire porte son bouton de soumission (lu: Anmelden)"
+        },
+        {
+          "ok": true,
+          "phrase": "le bouton de soumission n'est pas désactivé à l'arrivée"
+        },
+        {
+          "ok": true,
+          "phrase": "les onglets Mitarbeiter/Disposition sont là (lu: 2)"
+        },
+        {
+          "ok": true,
+          "phrase": "le collage remplit les deux champs (lu: 24 et 14 signes)"
+        },
+        {
+          "ok": true,
+          "phrase": "le clic a bien changé d'onglet, donc React a re-rendu"
+        },
+        {
+          "ok": true,
+          "phrase": "la valeur collée SURVIT au re-rendu : l'état React la porte (lu: 24 et 14 signes)"
+        },
+        {
+          "ok": true,
+          "phrase": "le formulaire est valide au sens HTML : rien ne retiendra la soumission"
+        },
+        {
+          "ok": true,
+          "phrase": "la sonde n'a soumis AUCUNE authentification (lu: 0)"
+        }
+      ],
+      "mesures": {
+        "rendu_du_formulaire_ms": 5362,
+        "formulaires": 1,
+        "colle_mail_signes": 24,
+        "colle_pw_signes": 14,
+        "apres_rerendu_mail_signes": 24,
+        "apres_rerendu_pw_signes": 14,
+        "onglet_apres_clic": "Disposition",
+        "appels_auth": 0
+      },
+      "verdict": "VERT",
+      "ratees": []
+    },
+    {
+      "version": "APRES",
+      "tour": 5,
+      "cpu": 20,
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "un seul formulaire de connexion, non ambigu (lu: 1)"
+        },
+        {
+          "ok": true,
+          "phrase": "un champ E-Mail et un champ Passwort"
+        },
+        {
+          "ok": true,
+          "phrase": "le formulaire porte son bouton de soumission (lu: Anmelden)"
+        },
+        {
+          "ok": true,
+          "phrase": "le bouton de soumission n'est pas désactivé à l'arrivée"
+        },
+        {
+          "ok": true,
+          "phrase": "les onglets Mitarbeiter/Disposition sont là (lu: 2)"
+        },
+        {
+          "ok": true,
+          "phrase": "le collage remplit les deux champs (lu: 24 et 14 signes)"
+        },
+        {
+          "ok": true,
+          "phrase": "le clic a bien changé d'onglet, donc React a re-rendu"
+        },
+        {
+          "ok": true,
+          "phrase": "la valeur collée SURVIT au re-rendu : l'état React la porte (lu: 24 et 14 signes)"
+        },
+        {
+          "ok": true,
+          "phrase": "le formulaire est valide au sens HTML : rien ne retiendra la soumission"
+        },
+        {
+          "ok": true,
+          "phrase": "la sonde n'a soumis AUCUNE authentification (lu: 0)"
+        }
+      ],
+      "mesures": {
+        "rendu_du_formulaire_ms": 5300,
+        "formulaires": 1,
+        "colle_mail_signes": 24,
+        "colle_pw_signes": 14,
+        "apres_rerendu_mail_signes": 24,
+        "apres_rerendu_pw_signes": 14,
+        "onglet_apres_clic": "Disposition",
+        "appels_auth": 0
+      },
+      "verdict": "VERT",
+      "ratees": []
+    },
+    {
+      "version": "APRES",
+      "tour": 6,
+      "cpu": 20,
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "un seul formulaire de connexion, non ambigu (lu: 1)"
+        },
+        {
+          "ok": true,
+          "phrase": "un champ E-Mail et un champ Passwort"
+        },
+        {
+          "ok": true,
+          "phrase": "le formulaire porte son bouton de soumission (lu: Anmelden)"
+        },
+        {
+          "ok": true,
+          "phrase": "le bouton de soumission n'est pas désactivé à l'arrivée"
+        },
+        {
+          "ok": true,
+          "phrase": "les onglets Mitarbeiter/Disposition sont là (lu: 2)"
+        },
+        {
+          "ok": true,
+          "phrase": "le collage remplit les deux champs (lu: 24 et 14 signes)"
+        },
+        {
+          "ok": true,
+          "phrase": "le clic a bien changé d'onglet, donc React a re-rendu"
+        },
+        {
+          "ok": true,
+          "phrase": "la valeur collée SURVIT au re-rendu : l'état React la porte (lu: 24 et 14 signes)"
+        },
+        {
+          "ok": true,
+          "phrase": "le formulaire est valide au sens HTML : rien ne retiendra la soumission"
+        },
+        {
+          "ok": true,
+          "phrase": "la sonde n'a soumis AUCUNE authentification (lu: 0)"
+        }
+      ],
+      "mesures": {
+        "rendu_du_formulaire_ms": 5530,
+        "formulaires": 1,
+        "colle_mail_signes": 24,
+        "colle_pw_signes": 14,
+        "apres_rerendu_mail_signes": 24,
+        "apres_rerendu_pw_signes": 14,
+        "onglet_apres_clic": "Disposition",
+        "appels_auth": 0
+      },
+      "verdict": "VERT",
+      "ratees": []
+    },
+    {
+      "version": "APRES",
+      "tour": 7,
+      "cpu": 20,
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "un seul formulaire de connexion, non ambigu (lu: 1)"
+        },
+        {
+          "ok": true,
+          "phrase": "un champ E-Mail et un champ Passwort"
+        },
+        {
+          "ok": true,
+          "phrase": "le formulaire porte son bouton de soumission (lu: Anmelden)"
+        },
+        {
+          "ok": true,
+          "phrase": "le bouton de soumission n'est pas désactivé à l'arrivée"
+        },
+        {
+          "ok": true,
+          "phrase": "les onglets Mitarbeiter/Disposition sont là (lu: 2)"
+        },
+        {
+          "ok": true,
+          "phrase": "le collage remplit les deux champs (lu: 24 et 14 signes)"
+        },
+        {
+          "ok": true,
+          "phrase": "le clic a bien changé d'onglet, donc React a re-rendu"
+        },
+        {
+          "ok": true,
+          "phrase": "la valeur collée SURVIT au re-rendu : l'état React la porte (lu: 24 et 14 signes)"
+        },
+        {
+          "ok": true,
+          "phrase": "le formulaire est valide au sens HTML : rien ne retiendra la soumission"
+        },
+        {
+          "ok": true,
+          "phrase": "la sonde n'a soumis AUCUNE authentification (lu: 0)"
+        }
+      ],
+      "mesures": {
+        "rendu_du_formulaire_ms": 4997,
+        "formulaires": 1,
+        "colle_mail_signes": 24,
+        "colle_pw_signes": 14,
+        "apres_rerendu_mail_signes": 24,
+        "apres_rerendu_pw_signes": 14,
+        "onglet_apres_clic": "Disposition",
+        "appels_auth": 0
+      },
+      "verdict": "VERT",
+      "ratees": []
+    },
+    {
+      "version": "APRES",
+      "tour": 8,
+      "cpu": 20,
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "un seul formulaire de connexion, non ambigu (lu: 1)"
+        },
+        {
+          "ok": true,
+          "phrase": "un champ E-Mail et un champ Passwort"
+        },
+        {
+          "ok": true,
+          "phrase": "le formulaire porte son bouton de soumission (lu: Anmelden)"
+        },
+        {
+          "ok": true,
+          "phrase": "le bouton de soumission n'est pas désactivé à l'arrivée"
+        },
+        {
+          "ok": true,
+          "phrase": "les onglets Mitarbeiter/Disposition sont là (lu: 2)"
+        },
+        {
+          "ok": true,
+          "phrase": "le collage remplit les deux champs (lu: 24 et 14 signes)"
+        },
+        {
+          "ok": true,
+          "phrase": "le clic a bien changé d'onglet, donc React a re-rendu"
+        },
+        {
+          "ok": true,
+          "phrase": "la valeur collée SURVIT au re-rendu : l'état React la porte (lu: 24 et 14 signes)"
+        },
+        {
+          "ok": true,
+          "phrase": "le formulaire est valide au sens HTML : rien ne retiendra la soumission"
+        },
+        {
+          "ok": true,
+          "phrase": "la sonde n'a soumis AUCUNE authentification (lu: 0)"
+        }
+      ],
+      "mesures": {
+        "rendu_du_formulaire_ms": 5409,
+        "formulaires": 1,
+        "colle_mail_signes": 24,
+        "colle_pw_signes": 14,
+        "apres_rerendu_mail_signes": 24,
+        "apres_rerendu_pw_signes": 14,
+        "onglet_apres_clic": "Disposition",
+        "appels_auth": 0
+      },
+      "verdict": "VERT",
+      "ratees": []
+    }
+  ]
+}

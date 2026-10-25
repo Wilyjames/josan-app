@@ -1,0 +1,199 @@
+{
+ "am": "2026-08-29T06:26:19.150Z",
+ "ref_approuvee": "3687937198fa4522",
+ "empreinte_du_rouge": "3b7c3d9d7f4ce136",
+ "lectures": [
+  {
+   "base": "http://localhost:4173",
+   "mode": "oeil",
+   "sortie": "k0085-A1-controle",
+   "empreinte": "25d08d2b2dc5cfdb",
+   "video": {
+    "present": true,
+    "readyState": 4,
+    "currentTime": 0,
+    "paused": true,
+    "videoWidth": 960,
+    "peint": "frame"
+   },
+   "build": "index-m8ShU8Ld.js",
+   "vaut": "inconnue"
+  },
+  {
+   "base": "http://localhost:4173",
+   "mode": "oeil",
+   "sortie": "k0085-A2-controle",
+   "empreinte": "25d08d2b2dc5cfdb",
+   "video": {
+    "present": true,
+    "readyState": 4,
+    "currentTime": 0,
+    "paused": true,
+    "videoWidth": 960,
+    "peint": "frame"
+   },
+   "build": "index-m8ShU8Ld.js",
+   "vaut": "inconnue"
+  },
+  {
+   "base": "http://localhost:4173",
+   "mode": "poster",
+   "sortie": "k0085-B1-poster",
+   "empreinte": "25d08d2b2dc5cfdb",
+   "video": {
+    "present": true,
+    "readyState": 4,
+    "currentTime": 0,
+    "paused": true,
+    "videoWidth": 960,
+    "peint": "frame"
+   },
+   "build": "index-m8ShU8Ld.js",
+   "vaut": "inconnue"
+  },
+  {
+   "base": "http://localhost:4173",
+   "mode": "poster",
+   "sortie": "k0085-B2-poster",
+   "empreinte": "25d08d2b2dc5cfdb",
+   "video": {
+    "present": true,
+    "readyState": 4,
+    "currentTime": 0,
+    "paused": true,
+    "videoWidth": 960,
+    "peint": "frame"
+   },
+   "build": "index-m8ShU8Ld.js",
+   "vaut": "inconnue"
+  },
+  {
+   "base": "http://localhost:4173",
+   "mode": "frame",
+   "sortie": "k0085-C1-frame",
+   "empreinte": "25d08d2b2dc5cfdb",
+   "video": {
+    "present": true,
+    "readyState": 4,
+    "currentTime": 0,
+    "paused": true,
+    "videoWidth": 960,
+    "peint": "frame"
+   },
+   "build": "index-m8ShU8Ld.js",
+   "vaut": "inconnue"
+  },
+  {
+   "base": "http://localhost:4173",
+   "mode": "frame",
+   "sortie": "k0085-C2-frame",
+   "empreinte": "25d08d2b2dc5cfdb",
+   "video": {
+    "present": true,
+    "readyState": 4,
+    "currentTime": 0,
+    "paused": true,
+    "videoWidth": 960,
+    "peint": "frame"
+   },
+   "build": "index-m8ShU8Ld.js",
+   "vaut": "inconnue"
+  },
+  {
+   "base": "http://localhost:4173",
+   "mode": "sansgel",
+   "sortie": "k0085-D1-sansgel",
+   "empreinte": "12d39a93a0a264d5",
+   "video": {
+    "present": true,
+    "readyState": 4,
+    "currentTime": 1.866258,
+    "paused": false,
+    "videoWidth": 960,
+    "peint": "frame"
+   },
+   "build": "index-m8ShU8Ld.js",
+   "vaut": "inconnue"
+  },
+  {
+   "base": "http://localhost:4173",
+   "mode": "sansgel",
+   "sortie": "k0085-D2-sansgel",
+   "empreinte": "2bc3962419389930",
+   "video": {
+    "present": true,
+    "readyState": 4,
+    "currentTime": 1.927119,
+    "paused": false,
+    "videoWidth": 960,
+    "peint": "frame"
+   },
+   "build": "index-m8ShU8Ld.js",
+   "vaut": "inconnue"
+  },
+  {
+   "base": "http://localhost:4173",
+   "mode": "sansgel",
+   "sortie": "k0085-D3-sansgel",
+   "empreinte": "317b1bc776f6bb79",
+   "video": {
+    "present": true,
+    "readyState": 4,
+    "currentTime": 2.382099,
+    "paused": false,
+    "videoWidth": 960,
+    "peint": "frame"
+   },
+   "build": "index-m8ShU8Ld.js",
+   "vaut": "inconnue"
+  },
+  {
+   "base": "https://josan-cockpit.de",
+   "mode": "oeil",
+   "sortie": "k0085-E1-production",
+   "empreinte": "25d08d2b2dc5cfdb",
+   "video": {
+    "present": true,
+    "readyState": 4,
+    "currentTime": 0,
+    "paused": true,
+    "videoWidth": 960,
+    "peint": "frame"
+   },
+   "build": "index-m8ShU8Ld.js",
+   "vaut": "inconnue"
+  },
+  {
+   "base": "https://josan-cockpit.de",
+   "mode": "poster",
+   "sortie": "k0085-E2-production-poster",
+   "empreinte": "25d08d2b2dc5cfdb",
+   "video": {
+    "present": true,
+    "readyState": 4,
+    "currentTime": 0,
+    "paused": true,
+    "videoWidth": 960,
+    "peint": "frame"
+   },
+   "build": "index-m8ShU8Ld.js",
+   "vaut": "inconnue"
+  },
+  {
+   "base": "https://josan-cockpit.de",
+   "mode": "frame",
+   "sortie": "k0085-E3-production-frame",
+   "empreinte": "25d08d2b2dc5cfdb",
+   "video": {
+    "present": true,
+    "readyState": 4,
+    "currentTime": 0,
+    "paused": true,
+    "videoWidth": 960,
+    "peint": "frame"
+   },
+   "build": "index-m8ShU8Ld.js",
+   "vaut": "inconnue"
+  }
+ ]
+}

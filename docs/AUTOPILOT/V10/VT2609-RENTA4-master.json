@@ -1,0 +1,36 @@
+{
+  "joue_le": "2026-09-13T13:36:03.753Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-rentabilitaet-lesen",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-07T09:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-rentabilitaet-lesen",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": false,
+          "phrase": "exception : Error: Execution context was destroyed, most likely because of a navigation."
+        }
+      ],
+      "mesures": {
+        "navi_wahl_steuerung_monat_statistik": {
+          "wo": "gruppe",
+          "imGruppe": 3,
+          "imMenu": 62
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

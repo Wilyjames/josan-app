@@ -1,0 +1,31 @@
+{
+  "nr": "S98",
+  "titre": "Dasselbe Bett, derselbe Antrag",
+  "verdikt": "SANS_MESURE",
+  "motif": "Le coeur du scenario (double attribution du lit B3, refus motive, les deux Antraege Schichttausch miroirs relies/refuses, le covoiturage a 4,65 €/personne, le compteur de conges 26→23) exige une maison Unterkunft, 4 lits, des Mitarbeiter et une Fahrt P-KETTE-S98 — rien n'a ete seme dans ce lauf (base d'exploitation vide de saisies transactionnelles ce soir ; Unterkunft confirmee a 0/0 lors de la mesure S96). CE QUI A ETE PROUVE EN VRAI, en lecture : les trois ecrans nommes par le terrain (UNTERKUNFT & FAHRTEN > Fahrgemeinschaft, KOMMUNIKATION > Anträge, KOMMUNIKATION > Abwesenheiten) se rendent tous pour le master, sans erreur console. Non mesures : le refus \"B3 belegt 14.–18.09\", la relance 168h armee pour B3/B4 seulement, la liaison/refus des deux Antraege miroirs, le motif de refus affiche en francais sur un profil francais, le conducteur avec permis verifie.",
+  "sonde": "scripts/v10/schirm/proben/s96-100-terrain-voie5.schirm.mjs",
+  "akte": [
+    {
+      "akt": "Administrator navigue UNTERKUNFT & FAHRTEN > Fahrgemeinschaft",
+      "bildschirm": "Fahrgemeinschaft",
+      "knopf": "n/a (lecture)",
+      "gelesen": "ecran rendu",
+      "verdikt": "la porte existe"
+    },
+    {
+      "akt": "Administrator navigue KOMMUNIKATION > Anträge",
+      "bildschirm": "SonstigeAntraegeBereich",
+      "knopf": "n/a (lecture)",
+      "gelesen": "ecran rendu",
+      "verdikt": "la porte existe"
+    },
+    {
+      "akt": "Administrator navigue KOMMUNIKATION > Abwesenheiten",
+      "bildschirm": "Abwesenheiten",
+      "knopf": "n/a (lecture)",
+      "gelesen": "ecran rendu",
+      "verdikt": "la porte existe"
+    }
+  ],
+  "rot": []
+}

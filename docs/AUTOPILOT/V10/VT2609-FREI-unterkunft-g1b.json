@@ -1,0 +1,107 @@
+{
+  "joue_le": "2026-09-11T01:51:56.467Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-unterkunft",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-unterkunft",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-30T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-unterkunft",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "Administrator actif"
+        },
+        {
+          "ok": true,
+          "phrase": "écran Unterkunft atteint"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-30|unterkunft|0 · Konflikt de Belegung, Auszug, Auszug zurücknehmen ; Problem Mitarbeite : BLOCKED — le séjour créé (bis vide) ne relit pas correctement le cycle Auszug → Auszug zurücknehmen"
+        }
+      ],
+      "mesures": {
+        "a9_diag_profil_bascule_absente": true,
+        "navi_wahl_unterkunft_fahrten_unterkunft": {
+          "wo": "gruppe",
+          "imGruppe": 2,
+          "imMenu": 13
+        },
+        "geste:2026-09-30|unterkunft|0:premiere_unterkunft": "🏠 VT2609-U01 Mannheim · Pension",
+        "geste:2026-09-30|unterkunft|0:pose_A": {
+          "ouvre": true,
+          "nomPose": true,
+          "dateVon": true,
+          "dateBis": "laisse_ouvert",
+          "bettChoisi": "B1",
+          "valide": true,
+          "toastApres": ""
+        },
+        "geste:2026-09-30|unterkunft|0:pose_B": {
+          "ouvre": true,
+          "nomPose": true,
+          "dateVon": true,
+          "dateBis": true,
+          "bettChoisi": "B1",
+          "valide": true,
+          "toastApres": ""
+        },
+        "geste:2026-09-30|unterkunft|0:rows_apres_pose": [
+          "VT2609 Test Auszug 🛏 B1 Di., 15.09.2026 📅 Datum wählen 📅 ↩ auszieht heute"
+        ],
+        "geste:2026-09-30|unterkunft|0:auszug": {
+          "clicSortie": true,
+          "apresAuszug": "VT2609 Test Auszug 🛏 B1 Di., 15.09.2026 📅 Datum wählen 📅 ↩ auszieht heute",
+          "zuruecknehmen": null
+        },
+        "geste:2026-09-30|unterkunft|0:cloche": {
+          "clocheClic": true,
+          "panel": null
+        },
+        "geste:2026-09-30|unterkunft|0": {
+          "statut": "BLOCKED",
+          "lu": {
+            "pose_A": {
+              "ouvre": true,
+              "nomPose": true,
+              "dateVon": true,
+              "dateBis": "laisse_ouvert",
+              "bettChoisi": "B1",
+              "valide": true,
+              "toastApres": ""
+            },
+            "pose_B": {
+              "ouvre": true,
+              "nomPose": true,
+              "dateVon": true,
+              "dateBis": true,
+              "bettChoisi": "B1",
+              "valide": true,
+              "toastApres": ""
+            },
+            "rows_apres_pose": [
+              "VT2609 Test Auszug 🛏 B1 Di., 15.09.2026 📅 Datum wählen 📅 ↩ auszieht heute"
+            ],
+            "konflikt_vu": false,
+            "auszug": {
+              "clicSortie": true,
+              "apresAuszug": "VT2609 Test Auszug 🛏 B1 Di., 15.09.2026 📅 Datum wählen 📅 ↩ auszieht heute",
+              "zuruecknehmen": null
+            },
+            "cloche_panel": null,
+            "problem_vu": false
+          },
+          "grund": "le séjour créé (bis vide) ne relit pas correctement le cycle Auszug → Auszug zurücknehmen"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

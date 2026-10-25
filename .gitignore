@@ -16,6 +16,10 @@ dist-ssr
 .env
 .env.*
 
+# Supabase CLI (local temp/état)
+supabase/.temp/
+supabase/.branches/
+
 # Editor directories and files
 .vscode/*
 !.vscode/extensions.json
@@ -26,3 +30,105 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+.wrangler/
+
+# Local working files (imports, generated inspection data, screenshots)
+tmp/
+# JOSAN MARATHON v6 — journal/flags locaux uniquement (jamais dans git)
+docs/AUTOPILOT/local/
+
+# 02.09 : les dossiers instruits sont REGENERES a chaque mesureur (greffier --dossier) ;
+# suivis par git, ils salissaient l arbre en permanence (225 commits « redispatch »).
+docs/AUTOPILOT/V10/INSTRUIT/
+
+# 02.09 : un couloir de profil Chrome n'a RIEN a faire dans le depot. Le
+# pool le pose hors de l'arbre (profil-couloir.mjs : ~/JosanV10/couloirs/),
+# mais une sonde qui passe un chemin RELATIF a Chrome en fabrique un ici :
+# 209 fichiers sous scripts/, salissant l'ADOPTER de tout worker suivant et
+# offerts au lint integral de P1. Ignore, il ne peut plus ni l'un ni l'autre.
+scripts/v10/couloirs/
+
+# 02.09 (soir) : deux couloirs Chrome fabriques par des sondes a chemin RELATIF, tombes a la racine
+# (meme accident que scripts/v10/couloirs/, K-0997). Jamais dans le depot.
+/R08/
+/UserswilfrJosanV10profil/
+
+# 04.09 (K-1883) : LES PREUVES D'ECRAN NE VONT PAS AU DEPOT.
+# 750 .jpeg (83 Mo) vivaient a la racine parce que `bild()` (scripts/v10/fahrer.mjs)
+# prenait un nom NU et le resolvait sur le cwd ; des dizaines etaient reecrits a
+# chaque ronde et noyaient `git status` sous des « M » binaires. Le pilote range
+# desormais les noms nus sous docs/AUTOPILOT/V10/BILDER/<AAAA-MM-JJ>/.
+# Ce que le depot garde d'une preuve d'ecran, c'est le SCRIPT rejouable qui la
+# refabrique (KONZEPT-V10 §4.1) et le rapport JSON qui la cite — pas l'image.
+# Aucune doctrine ne demande le contraire (cherche « jpeg » dans REVIERE.md et
+# KONZEPT-V10.md : rien n'exige de commiter les captures).
+# La racine d'abord (les 750 fichiers deja la ; leur DEPLACEMENT appartient a la session) :
+/*.jpeg
+/*.png
+# puis le dossier ou elles naissent maintenant :
+docs/AUTOPILOT/V10/BILDER/
+
+# 10.09.2026 : les COPIES de depot posees a la racine et les sorties d'outils
+# locaux ne vont jamais au depot. Le miroir staging/prod du 07.09 (5 000
+# fichiers, 192 Mo de zip), les dossiers de synchronisation Codex (dont un
+# compare-secrets.mjs), les Scheine extraits par Mitarbeiter (donnees
+# personnelles) et les modeles OCR de Tesseract. vitest et eslint les
+# excluent deja (vite.config.js, eslint.config.js) ; git aussi, desormais.
+_staging-prod-mirror-*/
+_staging-prod-mirror-*.zip
+.codex_*/
+output/
+*.traineddata
+# 12.09.2026, audit de securite : EXCEPTION pour le dictionnaire allemand.
+# Depuis que le moteur OCR est servi par notre domaine (scripts/ocr-assets.mjs),
+# le build a BESOIN de ce fichier : sans lui il s interrompt, et c est voulu, un
+# OCR muet etant pire que pas d OCR. Or il etait ignore, donc absent de tout
+# arbre neuf : le premier build dans l arbre de deploiement a echoue pour cette
+# raison exacte. Deux mega-octets verses une fois valent mieux qu un build qui
+# depend de ce qui traine sur une machine. `eng.traineddata` (5 Mo) reste ignore,
+# l application ne lit que l allemand.
+!deu.traineddata
+
+# 10.09.2026 : les documents personnels poses a la racine (courriers, prises de position) ne vont pas au depot.
+/*.docx
+
+# 12.09.2026 : l archive des Unterweisungen se reconstruit en une commande
+# (`Compress-Archive` sur docs/handbuch/pdf/unterweisung*.pdf). Elle pesait
+# 14 Mo et repartait entiere a chaque regeneration : l historique portait
+# deja deux versions completes pour un fichier que personne ne relit.
+# Les PDF eux-memes restent suivis, ce sont eux qu on envoie.
+docs/handbuch/pdf/*.zip
+
+# 17.09.2026 — deux profils Chrome complets (cookies, Login Data, Local Storage
+# avec le jeton de session) sont partis sur origin par un git add -A. Une sonde
+# qui pose son profil a la racine ne doit plus jamais entrer dans un commit.
+*-WORTBRUCH/
+outputs/
+**/Default/Network/Cookies
+**/Default/Local Storage/
+**/Default/Login Data*
+**/Default/Session Storage/
+
+# 23.09.2026 : sortie du Vorspiel de be-treiben (ligne entiere du verdict chefin-monat-oeffnen), regeneree a chaque tour
+docs/AUTOPILOT/VT2609/PROBE/.vorspiel-monat.json
+
+# 24.09.2026 : la porte qui empeche les deux mondes de diverger.
+#   .deploy-zeuge.json  ecrit par la bascule staging APRES un wrangler sain,
+#                       il prouve que ce build y est parti pendant que le bord
+#                       de Cloudflare converge encore ;
+#   .deploy-journal.log une publication de production SEULE, avec son motif.
+# Les deux sont locaux a la machine qui bascule : ils n ont rien a faire
+# dans un commit, et un temoin partage mentirait pour les autres.
+.deploy-zeuge.json
+.deploy-journal.log
+# 29.09 : les captures du sweep visuel (2 229 PNG, 373 Mo) restent hors depot ; les index JSON et le releve entrent.
+docs/AUTOPILOT/V10/BILD-SWEEP/**/*.png
+# 29.09 : les index du sweep (13 Mo de JSON qui ne pointent que vers les PNG hors depot) restent hors depot ; bilan, contraste et releve entrent.
+docs/AUTOPILOT/V10/BILD-SWEEP/**/index*.json
+
+# LAUF 4 · K2 : le verrou de concurrence du joueur de jour porte un PID vivant.
+# C est un etat de course, jamais un artefact : il ne se commite pas.
+docs/AUTOPILOT/VT2609/LAUF-4/RAPPORTS/JOURS-BANC/_coureur.json
+
+# Bytecode Python — jamais dans le depot
+__pycache__/

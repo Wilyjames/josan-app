@@ -1,0 +1,60 @@
+{
+  "nr": "S07",
+  "titre": "Stundenzettel und AZK: was der Monat mitnimmt",
+  "verdikt": "ROUGE",
+  "motif": "Sol REELLEMENT tente (pas une reconnaissance) : les 4 hommes (Ali Demir, Marek Nowak, Hasan Yilmaz, Piotr Kowal) sont deja dans Stammdaten (probablement semes par une autre voie) et le Kasten BS-KETTE-NORD existe deja sur KW37 (07.09-13.09.26) avec ses 4 lignes de personne et leurs Funktion deja choisies (100 SI/325 BUP/150 SA/100 SI) — mais chaque ligne portait '(offen)' : aucun nom n'avait ete saisi (0/0 bestaetigt, Lohn-Monat 2026-09 'Keine Einsaetze'). J'ai ouvert le Kasten et saisi les 4 noms dans les 19 champs 'Gemeldet als' deja presents (1 case surnumeraire du lundi laissee vide, faute de 5e nom attendu). La saisie a declenche une exception console (TypeError: Cannot read properties of undefined (reading 'uhrzeit')) et NE PERSISTE PAS : apres rechargement, Wochenplan et Lohn-Monat sont revenus a l'etat d'avant (tout '(offen)', 0 Einsatz). Stundenloehne (Vertragsart/Steuerklasse/Grundlohn) est egalement vide pour les 4 hommes. Faute de temps (60 min/3 scenarios), la reparation de cette porte n'a pas pu etre retentee ; les cellules d'AZK/Nachweis en dependent toutes.",
+  "sonde": "scripts/v10/schirm/proben/s07-recon3-etat-partage.schirm.mjs, s07-semis-noms-nord.schirm.mjs, s07-verif-apres-semis.schirm.mjs, s08-recon-stundenloehne.schirm.mjs",
+  "akte": [
+    {
+      "akt": "Administrator navigue VERWALTUNG > Stundenlöhne et lit les lignes Ali Demir/Marek Nowak/Hasan Yilmaz/Piotr Kowal",
+      "bildschirm": "Stundenlöhne",
+      "knopf": "n/a (lecture)",
+      "gelesen": "vertrag='' stkl='' std='' pour les 4 hommes — les 4 lignes existent (les 4 sont dans Stammdaten) mais aucun contrat/classe/taux n'est saisi",
+      "verdikt": "ecran atteint, sol Stammdaten incomplet (aucun taux)"
+    },
+    {
+      "akt": "Administrator navigue PLANUNG > Wochenplan, semaine KW37 (07.09-13.09.26, seule semaine existante), lit le Kasten BS-KETTE-NORD Mo-Fr",
+      "bildschirm": "Wochenplan",
+      "knopf": "n/a (lecture)",
+      "gelesen": "Kasten present avec 4 lignes/jour (funktion 100 SI/325 BÜP/150 SA/100 SI, sauf lundi qui porte 100/100/150 SA/100 sans 325 BÜP — residu d'une autre voie) ; chaque case 'Gemeldet als' affiche '(offen)' ; en-tete '✓ 0/0 bestätigt · 0:00 h'",
+      "verdikt": "ecran atteint, squelette pose par une autre voie, aucun nom affecte"
+    },
+    {
+      "akt": "Administrator ouvre le Kasten BS-KETTE-NORD (clic sur son nom) et saisit dans les champs 'Gemeldet als' deja presents : Ali Demir (100 SI, 1re occurrence), Piotr Kowal (100 SI, 2e occurrence), Hasan Yilmaz (150 SA), Marek Nowak (325 BÜP) — sur chacun des 5 jours ou la ligne correspondante existe",
+      "bildschirm": "Wochenplan / panneau Kasten BS-KETTE-NORD",
+      "knopf": "champ 'Gemeldet als' (StabilesFeld, colonne k2-team)",
+      "gelesen": "19 ecritures DOM emises (evenement input+change+blur) avec succes cote script ; une exception console est survenue juste apres : TypeError: Cannot read properties of undefined (reading 'uhrzeit')",
+      "verdikt": "ecran atteint, ecriture tentee par la vraie porte d'ecran, exception JS levee pendant/juste apres"
+    },
+    {
+      "akt": "Rechargement complet et re-navigation Wochenplan KW37 + VERWALTUNG > Lohn-Monat 2026-09",
+      "bildschirm": "Wochenplan puis Lohn-Monat",
+      "knopf": "n/a (lecture)",
+      "gelesen": "Wochenplan : toutes les cases redevenues '(offen)', '✓ 0/0 bestätigt · 0:00 h' inchange. Lohn-Monat : 'Summe 0 · 0:00 · 0,00 € · Keine Einsätze in diesem Monat.' inchange",
+      "verdikt": "la saisie de S07 ne survit pas au rechargement — porte defaillante, sol toujours absent apres tentative de semis"
+    }
+  ],
+  "rot": [
+    {
+      "was": "Persistance des noms saisis sur les emplacements deja crees du Kasten BS-KETTE-NORD (KW37, Mo-Fr)",
+      "wo": "Wochenplan KW37, Kasten BS-KETTE-NORD, colonne 'Gemeldet als'",
+      "erwartet": "apres rechargement : Ali Demir/Marek Nowak/Hasan Yilmaz/Piotr Kowal visibles sur leurs lignes, le compteur d'en-tete progresse au-dela de '0/0 bestätigt'",
+      "gelesen": "'(offen)' sur toutes les lignes apres rechargement ; une exception console 'TypeError: Cannot read properties of undefined (reading 'uhrzeit')' survient au moment de la saisie/ouverture du Kasten",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Soldes AZK (Marek +33,17 h, Ali -6,00 h, Piotr 54,00 h/0,00 €), Nachweis Sabine (double appartenance), 7 PDF Stundenzettel, cloches, ligne de Verlauf lohn.nachweis.erzeugt",
+      "wo": "Lohn > Nachweis, Lohn-Monat 2026-09, Personalakte > Dokumente, cloches",
+      "erwartet": "voir table d'impact du scenario S07",
+      "gelesen": "non lue — aucune Ist-Zeit de septembre n'a pu entrer dans le systeme (cause directe : la ligne rot ci-dessus), donc aucune de ces cellules n'est verifiable a ce jour",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Sabine Klar et sa double appartenance Büro/Baustelle (22.09, 7,50 h ne comptant qu'une fois)",
+      "wo": "Stammdaten, Lohn > Nachweis (onglet Büro)",
+      "erwartet": "Sabine Klar presente, Vertragsart 'Büro' avec Fixgehalt 2400 €/mois, Soll 160 h",
+      "gelesen": "non jouee : Sabine Klar n'existe pas encore dans Stammdaten, et le catalogue VERTRAGSARTEN de l'app (src/lib/vertrag.js) ne porte aucune entree 'Büro' — le mecanisme Fixgehalt/Büro vit dans un module separe (BueroTab.jsx) que le temps imparti n'a pas permis d'atteindre",
+      "ecran_manquant": false
+    }
+  ]
+}

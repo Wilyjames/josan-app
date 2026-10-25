@@ -1,0 +1,106 @@
+{
+ "art": "josan-messung",
+ "korpus": {
+  "name": "K3-Muster-2000",
+  "stuecke": 2000,
+  "personen": 150,
+  "kaesten": 40,
+  "zusammensetzung": {
+   "ma_dokument": 600,
+   "tankbeleg": 600,
+   "ln": 500,
+   "ohne_zeiger": 300
+  }
+ },
+ "umgebung": {
+  "ort": "vitest-node",
+  "node": "v24.18.0",
+  "plattform": "win32",
+  "hinweis": "Ein Banc ist kein Browser : kein Telefon, kein Netz, kein Worker."
+ },
+ "gemessen": {
+  "erste_seite": {
+   "kaltMs": 0.64,
+   "warmMs": 0.22
+  },
+  "dossier_oeffnen": {
+   "kaltMs": 0.87,
+   "warmMs": 0.32
+  },
+  "suche_exakt": {
+   "vorher": {
+    "kaltMs": 3.8,
+    "warmMs": 2.42
+   },
+   "nachher": {
+    "kaltMs": 15.05,
+    "warmMs": 8.46
+   },
+   "verhaeltnisWarm": 3.5,
+   "trefferVorher": 21,
+   "trefferNachher": 21
+  },
+  "index_aufbau": {
+   "ms": 2.46
+  },
+  "index_speicher": {
+   "heapDeltaKB": 1178,
+   "dateien": 2000
+  },
+  "suche_text": {
+   "nachher": {
+    "kaltMs": 10.98,
+    "warmMs": 9.7
+   },
+   "vorher": {
+    "kaltMs": 1.81,
+    "warmMs": 1.63
+   }
+  },
+  "deckung_neu_berechnen": {
+   "kaltMs": 61.02,
+   "warmMs": 48.57
+  },
+  "veille": {
+   "kaltMs": 8.03,
+   "warmMs": 4.93
+  },
+  "vorschlaege": {
+   "kaltMs": 101.4,
+   "warmMs": 76.78
+  }
+ },
+ "nichtGemessen": {
+  "telefon": "kein Gerät im Banc",
+  "netzvolumen": "kein Netz im Banc (Daten liegen im Prozess)",
+  "erste_seite_gezeichnet": "kein Browser : nur die Berechnung der Liste ist gemessen",
+  "vorschau": "pdf.js braucht seinen Worker",
+  "indexierungsverzug_pdf_ocr": "pdf.js und tesseract laufen in Workern, die Node nicht hat"
+ },
+ "nutzen": {
+  "registerOhneZeiger": {
+   "wert": null,
+   "grund": "register_nicht_gelesen"
+  },
+  "lesungOhneZeiger": {
+   "wert": 300,
+   "von": 2000,
+   "unbekannt": 0
+  },
+  "vorschlaege": {
+   "wert": null,
+   "grund": "zeiger_nicht_gelesen"
+  },
+  "bisZurPruefung": {
+   "wert": null,
+   "grund": "pruefzeitpunkt_nicht_gespeichert"
+  },
+  "vorErsterSchichtGeloest": {
+   "wert": null,
+   "grund": "verlauf_der_deckung_nicht_gespeichert"
+  }
+ },
+ "vorschlaegeAnzahl": 300,
+ "aussage": "Gemessen, nicht beurteilt : dieser Banc behauptet keinen Gewinn.",
+ "erzeugtVon": "src/modules/datencenter/__tests__/k3-die-messung-auf-einem-benannten-korpus.test.js"
+}

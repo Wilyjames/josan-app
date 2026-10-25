@@ -1,0 +1,140 @@
+{
+ "tor": "fahrgemeinschaftRepository.wiederherstellen",
+ "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftRepository.wiederherstellen (src/modules/fahrgemeinschaft/repository.js:346)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "id": 6,
+  "akteur": 6,
+  "grund": 6,
+  "rolle": 6,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "fahrgemeinschaft: fahrgemeinschaft",
+  "master: verlauf",
+  "fahrgemeinschaft: glocke",
+  "qm: fahrgemeinschaft",
+  "gf: fahrgemeinschaft"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.wiederherstellen#kontrolle",
+  "akteur": {
+   "profil": "fahrgemeinschaft",
+   "konto": "p-rolle-fahrgemeinschaft"
+  },
+  "eingabe": {
+   "id": "{id de la Fahrt manuelle VT2609-B05 Darmstadt du 2026-11-29, au Papierkorb}",
+   "akteur": "Nils Broder",
+   "grund": "LAUF 4, essai : suppression à tort",
+   "rolle": "fahrgemeinschaft"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Nils Broder : une Fahrt supprimée revient du Papierkorb telle qu'elle était (conducteur, passagers, véhicule), avec auteur et motif du retour (fahrgemeinschaftRepository.wiederherstellen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-29|fahrgemeinschaft|ohne-g0|fahrgemeinschaftRepository.wiederherstellen#kontrolle",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "akteur",
+    "grund",
+    "rolle"
+   ]
+  },
+  {
+   "id": "2026-11-29|fahrgemeinschaft|passage|fahrgemeinschaftRepository.wiederherstellen#kontrolle",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "id",
+    "akteur",
+    "grund",
+    "rolle"
+   ]
+  },
+  {
+   "id": "2026-11-29|qm|falscher-akteur|fahrgemeinschaftRepository.wiederherstellen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "akteur",
+    "grund",
+    "rolle"
+   ]
+  },
+  {
+   "id": "2026-11-29|gf|veraltet|fahrgemeinschaftRepository.wiederherstellen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "akteur",
+    "grund",
+    "rolle",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftRepository.wiederherstellen#kontrolle",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "akteur",
+    "grund",
+    "rolle"
+   ]
+  },
+  {
+   "id": "2026-12-03|fahrgemeinschaft|monat-zu|fahrgemeinschaftRepository.wiederherstellen#kontrolle",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "id",
+    "akteur",
+    "grund",
+    "rolle"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-29|fahrgemeinschaft|funktion|fg-fahrt-wiederherstellen#v3",
+   "rezept": {
+    "familie": "be/fahrgemeinschaft-2.mjs",
+    "anker": [
+     "fg-fahrt-wiederherstellen"
+    ]
+   },
+   "eingabe": {
+    "akteur": "p-rolle-fahrgemeinschaft",
+    "grund": "VT2609 · Fahrten › Papierkorb › ↩ Wiederherstellen",
+    "rolle": "fahrgemeinschaft"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "fahrgemeinschaft",
+   "funktion": "Fahrten › Papierkorb › ↩ Wiederherstellen",
+   "input": "Écran Fahrten › Papierkorb, boîte frage() — titre « Fahrt wiederherstellen — warum? » ( FahrgemeinschaftBereich.jsx:77 ), détail : « Die Fahrt kehrt …",
+   "anker": "fg-fahrt-wiederherstellen",
+   "szenario": "BE|fahrgemeinschaft|fg-fahrt-wiederherstellen"
+  }
+ ]
+}

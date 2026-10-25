@@ -1,0 +1,66 @@
+{
+  "joue_le": "2026-09-11T16:38:25.615Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei",
+  "profil": "C:/Users/wilfr/JosanV10/profil-vt2609-m14",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-06T09:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session Mitarbeiter connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-06|mitarbeiter|15 · M14 : Kraftstoff-Anfrage nr 32 en BROUILLON, fermer/rouvrir l'app, jam : PASS"
+        }
+      ],
+      "mesures": {
+        "geste:2026-10-06|mitarbeiter|15": {
+          "statut": "PASS",
+          "lu": {
+            "entwurfAvant": {
+              "besonderheit": true,
+              "besonderheitGrund": "Material abholen",
+              "schichtId": null,
+              "schichtInfo": null,
+              "startAdresse": "Bahnhofsplatz 9, 90443 Nürnberg",
+              "zielAdresse": "Lager Nürnberg, Teststr. 5038 (VT2609 brouillon)",
+              "umwege": [],
+              "fahrzeugTyp": "bus",
+              "fahrzeugId": "vt2609-fz-06",
+              "hinRueck": true,
+              "privatFahrzeug": "",
+              "baustellen": [],
+              "clientRequestId": "ftr9zow"
+            },
+            "entwurfApres": {
+              "besonderheit": true,
+              "besonderheitGrund": "Material abholen",
+              "schichtId": null,
+              "schichtInfo": null,
+              "startAdresse": "Bahnhofsplatz 9, 90443 Nürnberg",
+              "zielAdresse": "Lager Nürnberg, Teststr. 5038 (VT2609 brouillon)",
+              "umwege": [],
+              "fahrzeugTyp": "bus",
+              "fahrzeugId": "vt2609-fz-06",
+              "hinRueck": true,
+              "privatFahrzeug": "",
+              "baustellen": [],
+              "clientRequestId": "ftr9zow"
+            },
+            "zielApres": null,
+            "zielTexte": "Lager Nürnberg, Teststr. 5038 (VT2609 brouillon)",
+            "jamaisEnvoyee": true
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "titre": "K-1907 · la sonde a9-r18-antraege-oeil accusait huit refus conformes — le refus s'eprouve maintenant PAR LE CLIC",
+  "am": "2026-09-04T02:25:00+02:00",
+  "couloir": "constructeur « instruments », ronde 7",
+  "revier": "SCHIRM",
+  "moteur": "STOP",
+  "ce_que_ce_fichier_n_est_pas": "une cloture. K-1907 se clot par la session. Ce fichier est la piece.",
+
+  "1_le_defaut": {
+    "ou": "scripts/v10/schirm/proben/a9-r18-antraege-oeil.schirm.mjs, assertion « ablehnen_actifs_sans_notiz.length === 0 »",
+    "quoi": "la sonde lisait la SEULE propriete `disabled` AU REPOS, et declarait fautif tout bouton « ablehnen » actif. Elle accusait ainsi les huit « → ablehnen » de l'ecran Antraege.",
+    "pourquoi_c_est_l_instrument_qui_a_tort": "src/legacy/App.jsx `antragAblehnen` (la carte l.6468 l'appelle) ouvre `frage({titel:'Antrag ablehnen?', eingabe:{label:'Grund der Ablehnung (geht an den Antragsteller)', pflicht:true, mehrzeilig:true}, okLabel:'Ablehnen'})`. src/components/Bestaetigen.jsx ferme alors son bouton de validation : `const textOk = !eingabe || !eingabe.pflicht || !!freitext.trim()` puis `disabled={!frei}`, avec le titre « Bitte das Pflichtfeld ausfüllen ». Reclamer le motif APRES le clic tient la loi n°214 (« un refus exige son motif ») exactement comme la fermeture au repos, et c'est la forme que le n°214 a POSEE dans l'app le 09.08.",
+    "ce_que_ce_rouge_coutait": "un ROUGE D'INSTRUMENT contre une reparation — le pire des rouges : il fait defaire ce qui est juste."
+  },
+
+  "2_la_reparation": {
+    "fichier_neuf": "scripts/v10/schirm/proben/_a9-ablehnen.mjs (outil partage — la loi vit a UN endroit, comme _a9-navi.mjs)",
+    "la_loi_ecrite_en_deux_formes": {
+      "gesperrt_am_ruhepunkt": "le bouton est `disabled` au repos : le motif se saisit dans l'ecran (forme de MaSonstigeAntraege / Abwesenheiten)",
+      "pflichtdialog": "le bouton est actif, mais son clic ouvre une boite qui reclame un motif et REFUSE de valider a vide (forme de frage({eingabe:{pflicht:true}}))"
+    },
+    "les_quatre_formes_refusees": ["ein_klick (le clic ne demande rien)", "dialog_ohne_feld (une boite sans champ)", "feld_ohne_pflicht (un champ que l'on peut sauter — n°19)", "pflicht_ohne_sperre (la boite reclame et valide pourtant a vide)"],
+    "le_geste": "la sonde CLIQUE le refus (au plus trois par ecran), lit la boite, la REFERME par « Abbrechen » puis par Echap si elle tient encore, et juge sur ce qui est arrive. Aucun refus n'est prononce : on ne mesure pas un ecran en refusant le conge de quelqu'un (regle du cadre SCHIRM : une sonde ne seme rien et ne detruit rien).",
+    "on_ne_juge_pas_sur_un_nom_de_classe": "les quatre lectures (une boite modale est la / elle porte un champ / ce champ est marque obligatoire / le bouton qui valide est disabled) ne supposent jamais Bestaetigen.jsx : une autre boite tenant la meme promesse passerait, et c'est voulu.",
+    "assertion_neuve_ajoutee": "la sonde verifie AUSSI qu'elle a referme chaque boite ouverte — un modal laisse a l'ecran fausserait toute la matrice de l'Oeil qui suit."
+  },
+
+  "3_la_preuve": {
+    "banc": "src/__tests__/agenten-fix-instrument-k1907-k1867-2026-09-04.test.js — 19 verts",
+    "ce_que_le_banc_epingle": [
+      "les DEUX formes conformes sont acceptees, les QUATRE fautives restent rouges et se NOMMENT",
+      "la phrase du rapport nomme les fautifs, jamais un compte seul",
+      "LE MIROIR : la vraie boite de la maison est RENDUE par react-dom/server avec eingabe.pflicht, et son balisage porte bien role=dialog, un <textarea>, l'etoile du champ obligatoire et un btn-prim ferme (disabled + aria-disabled=true) ; le jugement nourri de CE balisage rend « pflichtdialog »",
+      "sans pflicht, la MEME boite rend un btn-prim ouvert et le jugement refuse",
+      "piege epingle au passage : React rend AUSSI `aria-disabled=\"false\"` — un /disabled/ naif dit « ferme » sur un bouton OUVERT, la meme famille d'erreur que K-1907 lui-meme (lire un mot au lieu d'un etat). Le banc lit l'ATTRIBUT BOOLEEN."
+    ],
+    "pas_de_lauf_de_sonde": "la sonde n'a PAS ete rejouee au navigateur dans cette ronde : SCHIRM en `braucht:sitzung` demande le profil V10 et un Antrag OUVERT dans le sol du jour, et l'ecluse CHROME etait mobilisee par les cinq laufs de l'Oeil (K-1867). Le jugement, lui, est PUR et joue au banc — c'est la partie qui mentait."
+  },
+
+  "4_voisin_verifie_et_laisse_intact": {
+    "a9-r04-abwesenheiten-oeil.schirm.mjs": "porte une assertion voisine sur « Ablehnen » mais NON fautive : elle exige que chaque bouton DESACTIVE nomme pourquoi (title « Grund angeben »), elle n'accuse pas les boutons actifs. Rien a reparer — cite ici pour que le prochain ne la corrige pas par ressemblance."
+  }
+}

@@ -1,0 +1,247 @@
+{
+  "joue_le": "2026-09-03T16:30:13.866Z",
+  "rapport": "SCHIRM-COULOIR-A-R23-A9.json",
+  "aufruf": "--serveur --url http://localhost:4188 --filtre anmeldeschirm-oeil-matrix",
+  "base": "http://localhost:4188",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "anmeldeschirm-oeil-matrix",
+      "origine": "R23 · A9 point (1) — matrice de l'Œil sur l'écran d'entrée déconnecté (390x844 et 1280x800)",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "l'écran mesuré est bien celui du visiteur anonyme (aucune barre latérale de travail)"
+        },
+        {
+          "ok": true,
+          "phrase": "écran d'entrée @ handy (390px) — L1 : aucun défilement horizontal du corps de page (scrollWidth/clientWidth lus)"
+        },
+        {
+          "ok": true,
+          "phrase": "écran d'entrée @ handy — L3 : tout tableau plus large que son cadre défile dans un ancêtre à overflow-x (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "écran d'entrée @ handy — L2 : toute cible interactive fait ≥44px (loi du pouce, cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)) — 0 fautif(s) jugé(s) sur 0 brut(s), 0 hors cible (doigt traversant) ; fautifs : []"
+        },
+        {
+          "ok": true,
+          "phrase": "écran d'entrée @ handy — l'onglet « Mitarbeiter » est rendu (button, 156x44)"
+        },
+        {
+          "ok": true,
+          "phrase": "écran d'entrée @ handy — l'onglet « Mitarbeiter » : cible effective ≥44px (lu : 44px, 156x44 ; boîte de l'élément 156x44)"
+        },
+        {
+          "ok": true,
+          "phrase": "écran d'entrée @ handy — l'onglet « Disposition » est rendu (button, 156x44)"
+        },
+        {
+          "ok": true,
+          "phrase": "écran d'entrée @ handy — l'onglet « Disposition » : cible effective ≥44px (lu : 44px, 156x44 ; boîte de l'élément 156x44)"
+        },
+        {
+          "ok": true,
+          "phrase": "écran d'entrée @ handy — le lien « Passwort vergessen? » est rendu (button, 328x44)"
+        },
+        {
+          "ok": true,
+          "phrase": "écran d'entrée @ handy — le lien « Passwort vergessen? » : cible effective ≥44px (lu : 44px, 328x44 ; boîte de l'élément 328x44)"
+        },
+        {
+          "ok": true,
+          "phrase": "écran d'entrée @ handy — le sélecteur de langue est rendu (select, 93x44)"
+        },
+        {
+          "ok": true,
+          "phrase": "écran d'entrée @ handy — le sélecteur de langue : cible effective ≥44px (lu : 44px, 93x44 ; boîte de l'élément 93x44)"
+        },
+        {
+          "ok": true,
+          "phrase": "écran d'entrée @ handy — le bouton « Anmelden » est rendu (button, 328x50)"
+        },
+        {
+          "ok": true,
+          "phrase": "écran d'entrée @ handy — le bouton « Anmelden » : cible effective ≥44px (lu : 50px, 328x50 ; boîte de l'élément 328x50)"
+        },
+        {
+          "ok": true,
+          "phrase": "écran d'entrée @ arbeitsplatz (1280px) — L1 : aucun défilement horizontal du corps de page (scrollWidth/clientWidth lus)"
+        },
+        {
+          "ok": true,
+          "phrase": "écran d'entrée @ arbeitsplatz — L3 : tout tableau plus large que son cadre défile dans un ancêtre à overflow-x (fautifs : [])"
+        },
+        {
+          "ok": true,
+          "phrase": "écran d'entrée @ arbeitsplatz — l'onglet « Mitarbeiter » est rendu (button, 157x44)"
+        },
+        {
+          "ok": true,
+          "phrase": "écran d'entrée @ arbeitsplatz — l'onglet « Disposition » est rendu (button, 157x44)"
+        },
+        {
+          "ok": true,
+          "phrase": "écran d'entrée @ arbeitsplatz — le lien « Passwort vergessen? » est rendu (button, 330x44)"
+        },
+        {
+          "ok": true,
+          "phrase": "écran d'entrée @ arbeitsplatz — le sélecteur de langue est rendu (select, 93x44)"
+        },
+        {
+          "ok": true,
+          "phrase": "écran d'entrée @ arbeitsplatz — le bouton « Anmelden » est rendu (button, 330x50)"
+        }
+      ],
+      "mesures": {
+        "navigation_ms": 2024,
+        "rendu_du_formulaire_ms": 594,
+        "anmeldeschirm_handy": {
+          "L1": true,
+          "L2": {
+            "verdict": true,
+            "fautifs": [],
+            "hors_cible": [],
+            "fautifs_roh_nb": 0,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+          },
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 0,
+          "tables": 0
+        },
+        "cibles_handy": {
+          "onglet_mitarbeiter": {
+            "da": true,
+            "px": 44,
+            "w": 156,
+            "h": 44,
+            "element_wh": "156x44",
+            "balise": "button",
+            "classe": "jg-tab on"
+          },
+          "onglet_disposition": {
+            "da": true,
+            "px": 44,
+            "w": 156,
+            "h": 44,
+            "element_wh": "156x44",
+            "balise": "button",
+            "classe": "jg-tab"
+          },
+          "lien_passwort_vergessen": {
+            "da": true,
+            "px": 44,
+            "w": 328,
+            "h": 44,
+            "element_wh": "328x44",
+            "balise": "button",
+            "classe": "jg-link"
+          },
+          "wahl_der_sprache": {
+            "da": true,
+            "px": 44,
+            "w": 93,
+            "h": 44,
+            "element_wh": "93x44",
+            "balise": "select",
+            "classe": "jg-lang"
+          },
+          "knopf_anmelden": {
+            "da": true,
+            "px": 50,
+            "w": 328,
+            "h": 50,
+            "element_wh": "328x50",
+            "balise": "button",
+            "classe": "jg-btn"
+          }
+        },
+        "anmeldeschirm_arbeitsplatz": {
+          "L1": true,
+          "L2": {
+            "verdict": true,
+            "fautifs": [],
+            "hors_cible": [],
+            "fautifs_roh_nb": 0,
+            "regel": "cible effective : le <label> qui active, sinon l'element (Q22, 02.09.2026)"
+          },
+          "L3": {
+            "verdict": true,
+            "fautifs": []
+          },
+          "tronques": [],
+          "cellulesMontant": 0,
+          "tables": 0
+        },
+        "cibles_arbeitsplatz": {
+          "onglet_mitarbeiter": {
+            "da": true,
+            "px": 44,
+            "w": 157,
+            "h": 44,
+            "element_wh": "157x44",
+            "balise": "button",
+            "classe": "jg-tab on"
+          },
+          "onglet_disposition": {
+            "da": true,
+            "px": 44,
+            "w": 157,
+            "h": 44,
+            "element_wh": "157x44",
+            "balise": "button",
+            "classe": "jg-tab"
+          },
+          "lien_passwort_vergessen": {
+            "da": true,
+            "px": 44,
+            "w": 330,
+            "h": 44,
+            "element_wh": "330x44",
+            "balise": "button",
+            "classe": "jg-link"
+          },
+          "wahl_der_sprache": {
+            "da": true,
+            "px": 44,
+            "w": 93,
+            "h": 44,
+            "element_wh": "93x44",
+            "balise": "select",
+            "classe": "jg-lang"
+          },
+          "knopf_anmelden": {
+            "da": true,
+            "px": 50,
+            "w": 330,
+            "h": 50,
+            "element_wh": "330x50",
+            "balise": "button",
+            "classe": "jg-btn"
+          }
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "VERT",
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 1,
+    "garde": 0,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 8,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

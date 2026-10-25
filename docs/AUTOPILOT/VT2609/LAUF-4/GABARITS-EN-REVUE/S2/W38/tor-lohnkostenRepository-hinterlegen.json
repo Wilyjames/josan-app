@@ -1,0 +1,10 @@
+{
+  "familie": "tor-lohnkostenRepository-hinterlegen",
+  "schirm": "rentab",
+  "braucht": [],
+  "toren": ["lohnkostenRepository.hinterlegen"],
+  "schritte": [
+    { "geh": "rentab" }
+  ],
+  "anmerkung": "src/modules/statistik/components/StatistikBereich.jsx:316-323 : useEffect automatique, se déclenche dès que l'écran rentab calcule des lignes de coûts réelles (roh.res.zeilen non vide) — aucun bouton. ankerKey/agregat sont CALCULÉS par agregatVon(roh.res.zeilen), jamais saisis. hinterlegen() ne réécrit rien si le contenu n'a pas changé (idempotent) — la simple arrivée sur l'écran rentab avec les données réelles de la période suffit, même famille que kanalRepository.alsGelesen/bilanzRepository.wochenbildVormerken. Catalogue vérifié sans doublon."
+}

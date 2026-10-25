@@ -1,0 +1,117 @@
+{
+  "titre": "COULOIR B · ronde 8 — l'Oeil et le volet mobile rejoues sur un build NEUF (ronde 7 dedans) : VERT, et les trois empreintes du referentiel du 04.09 retrouvees a l'identique",
+  "am": "2026-09-04T06:01:00+02:00",
+  "couloir": "B (l'Oeil et le mobile sur le build local)",
+  "revier": "OEIL",
+  "maison": true,
+  "moteur": "STOP (aucun lancement du moteur V10 ; la serie et la ronde dorment)",
+  "ce_que_ce_fichier_est": "la piece du couloir B de la ronde 8 : deux laufs de l'Oeil et un lauf du volet mobile, joues a la commande sur un dist reconstruit ce matin, avec les chiffres bruts. Ce n'est pas une cloture : le couloir mesure, la session clot.",
+
+  "0_le_sol": {
+    "pourquoi_un_build_neuf_etait_obligatoire": "dist/ datait du 04.09 02:54 (build a1mm9dyf) ; src/styles.js (05:25:55) et src/i18n.auto.js (05:23:34) ont bouge APRES — donc apres l'approbation du referentiel (2026-09-04T01:03:39.491Z) et apres le dernier lauf de l'Oeil (2026-09-04T02:20:44.475Z). Mesurer l'ancien dist aurait rendu un vert qui ne prouvait rien du sol d'aujourd'hui.",
+    "geste": "node <scratchpad>/couloir-b-build.mjs — mitSchleuse(\"MESS\", `couloir-b-ronde8-${process.pid}`, () => npm run build), le build est le FILS du script qui tient l'ecluse et meurt avec lui.",
+    "resultat": "vite build OK en 4,46 s ; Service Worker etampe build kQ_w45np (l'ancien etait a1mm9dyf).",
+    "ecluse_mess": "prise et rendue dans le meme processus, porteur = son pid, sous try/finally de mitSchleuse."
+  },
+
+  "1_l_oeil_deux_laufs": {
+    "commande": "node scripts/v10/oeil/oeil.mjs --serveur   (l'Oeil fabrique et tue son propre vite preview sur 4173)",
+    "attente_de_l_ecluse": "le lauf 1 a attendu l'ecluse CHROME de 05:37:08 a 05:56 — elle etait tenue par schirm-11240 (couloir A, depuis 2026-09-04T03:36:50.384Z). L'attente s'est faite SANS sondage rapproche et sans sleep en avant-plan : le script attendait son fils, le couloir preparait ses bancs.",
+    "laufs": [
+      {
+        "n": 1,
+        "joue_le": "2026-09-04T03:56:21.438Z",
+        "base": "http://localhost:4173",
+        "vite_preview_pid": 7872,
+        "verdict": "VERT",
+        "exit": 0,
+        "cellules": {
+          "anmeldung.handy.hell": { "pixels": "IDENTIQUES", "empreinte": "1b0c8ff1d77abbef", "gel_derive": false, "L1": true, "L2": true, "L3": true, "L4": true, "L5": true, "L6": true, "herites": 0 },
+          "anmeldung.tablette.hell": { "pixels": "IDENTIQUES", "empreinte": "88c92bc75e6e1efa", "gel_derive": false, "L1": true, "L2": true, "L3": true, "L4": true, "L5": true, "L6": true, "herites": 0 },
+          "anmeldung.arbeitsplatz.hell": { "pixels": "IDENTIQUES", "empreinte": "f461ccc631556c4c", "gel_derive": false, "L1": true, "L2": true, "L3": true, "L4": true, "L5": true, "L6": true, "herites": 0 }
+        }
+      },
+      {
+        "n": 2,
+        "joue_le": "2026-09-04T03:59:30.170Z",
+        "quand": "APRES le volet mobile (l'ordre reel du couloir est : Oeil lauf 1, mobil, Oeil lauf 2)",
+        "base": "http://localhost:4173",
+        "vite_preview_pid": 12172,
+        "verdict": "VERT",
+        "exit": 0,
+        "cellules": {
+          "anmeldung.handy.hell": { "pixels": "IDENTIQUES", "empreinte": "1b0c8ff1d77abbef" },
+          "anmeldung.tablette.hell": { "pixels": "IDENTIQUES", "empreinte": "88c92bc75e6e1efa" },
+          "anmeldung.arbeitsplatz.hell": { "pixels": "IDENTIQUES", "empreinte": "f461ccc631556c4c" }
+        },
+        "pourquoi_un_second_lauf_alors_qu_il_n_y_avait_pas_d_ECART": "K-1867 (cellule handy bistable) a ete CLOSE par la session sur cinq laufs stables joues sur le dist du 04.09 00:54. Ce couloir mesure un AUTRE dist. Un seul lauf vert sur un sol neuf ne dit rien de la stabilite ; deux laufs identiques a l'octet la disent un peu. Ce n'est pas une re-mesure de ce qu'un banc prouve deja : c'est la mesure du sol du jour."
+      }
+    ],
+    "confrontation_au_referentiel": {
+      "manifeste": "docs/AUTOPILOT/V10/OEIL-MANIFEST.json, approuve le 2026-09-04T01:03:39.491Z (K-1857 close par K-1910)",
+      "handy": { "reference": "1b0c8ff1d77abbef", "lauf1": "1b0c8ff1d77abbef", "lauf2": "1b0c8ff1d77abbef", "verdict": "IDENTIQUE" },
+      "tablette": { "reference": "88c92bc75e6e1efa", "lauf1": "88c92bc75e6e1efa", "lauf2": "88c92bc75e6e1efa", "verdict": "IDENTIQUE" },
+      "arbeitsplatz": { "reference": "f461ccc631556c4c", "lauf1": "f461ccc631556c4c", "lauf2": "f461ccc631556c4c", "verdict": "IDENTIQUE" },
+      "consequence": "K-1867 N'EST PAS ROUVERTE. Aucun flottement n'a ete observe, sur aucune des trois cellules, sur deux laufs d'un dist neuf. Le changement de src/styles.js (amber #B06A22 -> #8A5119 K-1902, muted releve) n'a PAS bouge l'ecran public : ecrans.json le disait deja (\"fond ecrit en dur dans AuthGate.jsx\") et la mesure le confirme — AuthGate.jsx n'utilise aucun jeton C.* de la palette (grep: zero occurrence)."
+    }
+  },
+
+  "2_le_volet_mobile": {
+    "commande": "node scripts/v10/oeil/mobil.mjs",
+    "joue_le": "2026-09-04T03:59:03.852Z",
+    "base": "http://localhost:4173",
+    "verdict": "VERT",
+    "exit": 0,
+    "lois": {
+      "M1": { "verdict": true, "supporte": true, "actif": true, "sw": "kQ_w45np", "cache": "josan-cockpit-v2", "lecture": "le Service Worker du build de CE MATIN s'enregistre et devient actif — la preuve que le volet a mesure mon dist, pas celui d'hier soir (a1mm9dyf)." },
+      "M2": { "verdict": true, "wurzel": true, "boot_weg": true, "kinder": 1, "titre": "JOSAN Cockpit — Einsatzplanung", "lecture": "hors ligne, la coquille demarre depuis le cache ET l'app est MONTEE (#boot0 disparu, 1 enfant sous #root) — la regle durcie du 03.09 tient." },
+      "M3": { "verdict": true, "wurzel": true, "boot_weg": true, "kinder": 1, "titre": "JOSAN Cockpit — Einsatzplanung" },
+      "M4": { "verdict": true, "total_mo": 11.6, "code_mo": 9.5, "medien_mo": 2.1 }
+    },
+    "le_seul_chiffre_qui_bouge": {
+      "quoi": "M4, la taille du paquet",
+      "avant": { "lauf": "2026-09-03T23:19:47.623Z", "total_mo": 11.2, "code_mo": 9.2, "medien_mo": 2.1 },
+      "apres": { "lauf": "2026-09-04T03:59:03.852Z", "total_mo": 11.6, "code_mo": 9.5, "medien_mo": 2.1 },
+      "delta": { "total_mo": 0.4, "code_mo": 0.3, "medien_mo": 0.0 },
+      "ce_n_est_pas_un_defaut_et_voici_pourquoi": "M4 est declare BUDGET INFORMATIF en v1 par mobil.mjs lui-meme (« le premier chiffre devient l'etalon ») : son verdict est `true` par construction, aucun seuil n'est franchi parce qu'aucun seuil n'est pose. Et la cause est connue et voulue : la ronde 6 a CONSTRUIT 57 ecrans/portes de retour et la ronde 7 en a ajoute 9 + la matrice des droits — +0,3 Mo de code pour ~66 ecrans neufs. Les medias ne bougent pas d'un octet (2,1 Mo). Je le CONSIGNE ici pour que l'etalon ne derive pas en silence, je ne le rapporte pas en rouge : rapporter un budget qui n'existe pas serait rapporter mon propre zele.",
+      "ce_qui_le_rendrait_rouge_un_jour": "un seuil pose par Wilfrid (decision de doctrine). Tant qu'il ne l'est pas, la seule chose honnete est la serie des chiffres."
+    },
+    "ce_que_le_volet_ne_prouve_toujours_pas_et_le_dit": {
+      "gestes_vitaux": "EN ATTENTE de la session du profil v10 (pointer, scanner, confirmer, chat) — hors du volet, hors de ce couloir.",
+      "clavier_virtuel_et_camera": "APPAREIL REEL seulement (jalon). Jamais de faux vert."
+    }
+  },
+
+  "3_les_bancs_prepares_pendant_l_attente_de_l_ecluse": {
+    "pourquoi": "le couloir attendait CHROME ; la doctrine dit qu'il prepare ses bancs plutot que de sonder l'ecluse. Ce qui suit a ete joue a la commande pendant cette attente, et rien de ce qu'un banc vert prouve deja n'a ete remesure a l'ecran.",
+    "instruments_de_l_oeil": {
+      "commande": "npx vitest run src/__tests__/v10.oeil-gel-video.test.js src/__tests__/v10.oeil-theme-axe.test.js src/__tests__/v10.oeil-sol-propre-port-libre.test.js src/__tests__/v10.oeil-approbation-ne-se-compare-pas.test.js src/__tests__/agenten-fix-instrument-k1907-k1867-2026-09-04.test.js --no-file-parallelism",
+      "resultat": "5 fichiers / 38 tests VERTS (7,78 s)"
+    },
+    "instruments_de_l_oeil_suite": {
+      "commande": "npx vitest run src/__tests__/v10.oeil-kontrast-verlauf.test.js src/__tests__/v10.oeil-sol-etranger.test.js src/__tests__/messung-v10-k1857-oeil-referentiel-perime.test.js src/__tests__/agenten-fix-instrument-k1755-k1758-2026-09-03.test.js --no-file-parallelism",
+      "resultat": "4 fichiers / 33 tests VERTS (7,16 s)"
+    },
+    "magasin_en_memoire": {
+      "commande": "npx vitest run src/lib/__tests__ --no-file-parallelism",
+      "resultat": "103 fichiers / 1303 tests VERTS (66,58 s)"
+    },
+    "bancs_de_racine": {
+      "commande": "npx vitest run src/__tests__ --no-file-parallelism",
+      "resultat": "307 fichiers / 5023 tests VERTS (301,98 s)"
+    },
+    "note": "la suite COMPLETE (npx vitest run sans cible) reste au verificateur : ces quatre cibles ne la remplacent pas et ne pretendent pas le faire."
+  },
+
+  "4_la_maison_a_ete_rendue_propre": {
+    "ecluses": "~/JosanV10/schleuse/ est VIDE apres le couloir (MESS rendue par mitSchleuse, CHROME rendue par l'Oeil et par mobil dans leurs finally).",
+    "ports": "4173 libre (aucun ABHOEREN) ; le vite preview de chaque lauf etait FILS du script et est mort avec lui — jamais de nohup, jamais de &.",
+    "processus": "aucun chrome.exe du couloir ne survit (seul le ChromeNativeHost de Wilfrid, qui n'est pas a nous, reste)."
+  },
+
+  "5_ce_que_ce_couloir_N_A_PAS_mesure_et_le_dit": [
+    "les ecrans AUTHENTIFIES : l'Oeil garde l'ecran public (anmeldung), et ecrans.json interdit d'ajouter un pfad sans session (ce serait le doublon de K-0084 refabrique a la main). Ils appartiennent au SCHIRM.",
+    "le theme sombre de l'anmeldung : ecran d'IMAGE UNIQUE (einzelbild), tranche par Wilfrid le 02.09 (Q28) — l'axe des themes n'y change rien.",
+    "la production : sol du reset de septembre, lecture seule ; ce couloir n'a touche que le build local."
+  ]
+}

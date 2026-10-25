@@ -1,0 +1,290 @@
+{
+  "joue_le": "2026-09-04T13:23:10.621Z",
+  "rapport": "MESUREUR-LN-LOHN-2026-09-04-B.json",
+  "aufruf": "--serveur --profil C:\\Users\\wilfr\\JosanV10\\couloirs\\profil-MESLNLOHN2 --filtre e-ln-lohn",
+  "base": "http://localhost:4173",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "e-ln-lohn-ecrans",
+      "origine": "Mesureur ln+lohn, 04.09.2026 (16h10, MODE NORMAL) — vérification à l'écran des 6 éléments de gebaut-abc.json (t=ln+lohn)",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "le profil V10 arrive connecté"
+        },
+        {
+          "ok": true,
+          "phrase": "le rôle master (Administrator) est actif au départ"
+        },
+        {
+          "ok": true,
+          "phrase": "« Lohn (automatisch) » se rend pour master (groupe VERWALTUNG)"
+        },
+        {
+          "ok": true,
+          "phrase": "le tableau du mois porte au moins une ligne (lues : 1)"
+        },
+        {
+          "ok": true,
+          "phrase": "au moins une ligne porte « 💶 Lohn freigeben » (rôle master, domaine « lohn ») — lu : [[\"💶 Lohn freigeben\"]]"
+        },
+        {
+          "ok": true,
+          "phrase": "Einsatzleitung (rôle sans le domaine « lohn », LECTURE SEULE Q23) N'A AUCUN bouton de Freigabe sur l'écran — segments lus : [\"Büro\"]"
+        },
+        {
+          "ok": true,
+          "phrase": "les 4 boutons d'export (PDF/Excel/CSV/DATEV) sont PRÉSENTS pour master (domaine « lohn_export ») (lu: {\"pdf\":true,\"excel\":true,\"csv\":true,\"datev\":true,\"hint\":false})"
+        },
+        {
+          "ok": true,
+          "phrase": "l'onglet « Abzüge » (LohnabzuegeTab, domaine « lohn_abzuege ») est accessible pour master"
+        },
+        {
+          "ok": true,
+          "phrase": "Einsatzleitung (sans « lohn_export »/« lohn_abzuege ») NE VOIT NI l'export NI l'onglet Abzüge (lu: {\"exportE\":{\"pdf\":false,\"hint\":false},\"segsE\":[\"Büro\"]})"
+        },
+        {
+          "ok": true,
+          "phrase": "« Leistungsnachweise » se rend pour master (groupe PLANUNG)"
+        },
+        {
+          "ok": true,
+          "phrase": "Lohnbuchhaltung (sans le domaine « ln ») N'ATTEINT PAS « Leistungsnachweise » — entree « Leistungsnachweise » absente du groupe « PLANUNG »"
+        }
+      ],
+      "mesures": {
+        "lohn_navigation_master": {
+          "ok": true,
+          "aktiv": "Lohn (automatisch)",
+          "gewollt": "Lohn (automatisch)"
+        },
+        "lohn_mois_ouvert": "Februar 2027",
+        "lohn_lignes_master": [
+          {
+            "nom": "T4-MA-STORNO",
+            "boutons": [
+              "💶 Lohn freigeben"
+            ],
+            "freigegeben_chip": false,
+            "action_cell_absente": false
+          }
+        ],
+        "lohn_role_sans_droit_offre": {
+          "ok": true,
+          "offerts": [
+            "Administrator",
+            "Statistiker",
+            "Materialwirtschaft",
+            "LN-Management",
+            "Fuhrpark",
+            "Kraftstoff",
+            "Lohnbuchhaltung",
+            "Geschäftsführung",
+            "Teamleiter",
+            "Einsatzleitung",
+            "Unterkunft",
+            "Fahrgemeinschaft",
+            "Projektmanager",
+            "Verwaltung"
+          ]
+        },
+        "lohn_navigation_einsatzleiter": {
+          "ok": true,
+          "aktiv": "Lohn (automatisch)",
+          "gewollt": "Lohn (automatisch)"
+        },
+        "lohn_segments_einsatzleiter": [
+          "Büro"
+        ],
+        "lohn_ligne_p_trouvee": "aucune ligne « P- » disponible parmi 1 lignes du mois ouvert (Februar 2027) — noms lus : [\"T4-MA-STORNO\"]",
+        "lohn_geste_sans_mesure": "aucune ligne « P- » disponible dans le mois ouvert pour jouer le geste d'écriture réelle (①②③) — MODE NORMAL interdit d'écrire sur un salarié réel ; fabriquer un salarié de paie complet (Grundlohn + Schicht du mois) est un SCÉNARIO, hors du périmètre fixé par Wilfrid le 04.09 (10h20). L'écran, le bouton (présence pour master, absence pour Einsatzleitung) restent MESURÉS ci-dessus.",
+        "mois_clos_trouve": {
+          "reculs": 4,
+          "moisClosLabel": "August 2026",
+          "abschluss": {
+            "section_trouvee": true,
+            "boutons": [
+              "13 offen →",
+              "17 offen →",
+              "🔒 Trotzdem schließen"
+            ],
+            "ferme": false
+          }
+        },
+        "mois_clos_sans_mesure": "aucun mois déjà clos trouvé en reculant 4 mois depuis Februar 2027 — vérification du verrou « mois clos » SANS_MESURE",
+        "c5_export_boutons_master": {
+          "pdf": true,
+          "excel": true,
+          "csv": true,
+          "datev": true,
+          "hint": false
+        },
+        "c5_segments_master": [
+          "Lohn-Monat",
+          "Mitarbeiter-Verlauf",
+          "Nachweis",
+          "Büro",
+          "Abzüge",
+          "Klärung",
+          "Konditionen"
+        ],
+        "c5_export_et_segments_einsatzleiter": {
+          "exportE": {
+            "pdf": false,
+            "hint": false
+          },
+          "segsE": [
+            "Büro"
+          ]
+        },
+        "ln_navigation_master": {
+          "ok": true,
+          "aktiv": "Leistungsnachweise 4",
+          "gewollt": "Leistungsnachweise"
+        },
+        "ln_cartes_master": [
+          {
+            "texte": "🗓 31.08.26 🛠 P-R01-A12-MITTERNACHT 📄 ANGEFORDERT OHNE LN OHNE RE 23:00-07:00 Kein Sakra — ganzes Team: P-R01-VOLLZEIT MO LN? ⏳ Wartet auf",
+            "a_entkoppeln": false,
+            "a_zurueck": false,
+            "a_akzeptieren": false
+          },
+          {
+            "texte": "🗓 31.08.26 🛠 P-R07-A12-KASTEN 📄 ANGEFORDERT OHNE LN OHNE RE 07:00-15:00 Kein Sakra — ganzes Team: — MO LN? ⏳ Wartet auf den Leistungsnach",
+            "a_entkoppeln": false,
+            "a_zurueck": false,
+            "a_akzeptieren": false
+          },
+          {
+            "texte": "🗓 31.08.26 🛠 P-R08-A6 📄 ANGEFORDERT OHNE LN OHNE RE 07:00-15:00 Kein Sakra — ganzes Team: — MO LN? ⏳ Wartet auf den Leistungsnachweis des",
+            "a_entkoppeln": false,
+            "a_zurueck": false,
+            "a_akzeptieren": false
+          },
+          {
+            "texte": "🗓 31.08.26 🛠 P-R08-A6 📄 ANGEFORDERT OHNE LN OHNE RE 07:00-15:00 Kein Sakra — ganzes Team: — MO LN? ⏳ Wartet auf den Leistungsnachweis des",
+            "a_entkoppeln": false,
+            "a_zurueck": false,
+            "a_akzeptieren": false
+          }
+        ],
+        "ln_cartes_resume": "4 carte(s) LN lue(s) dans la semaine ouverte ; 0 porte(nt) « ⛓ Baustelle entfallen — entkoppeln »",
+        "ln_role_sans_droit_offre": {
+          "ok": true,
+          "offerts": [
+            "Administrator",
+            "Statistiker",
+            "Materialwirtschaft",
+            "LN-Management",
+            "Fuhrpark",
+            "Kraftstoff",
+            "Lohnbuchhaltung",
+            "Geschäftsführung",
+            "Teamleiter",
+            "Einsatzleitung",
+            "Unterkunft",
+            "Fahrgemeinschaft",
+            "Projektmanager",
+            "Verwaltung"
+          ]
+        },
+        "ln_navigation_lohnbuchhaltung": {
+          "ok": false,
+          "grund": "entree « Leistungsnachweise » absente du groupe « PLANUNG »",
+          "eintraege": [
+            "Monat & Statistik",
+            "Wochenplan",
+            "Wochen-Übersicht",
+            "Wochenbilanz",
+            "Baustellen-Postfach",
+            "Datencenter",
+            "Kraftstoff 1",
+            "Bestätigungen",
+            "Durchführung",
+            "Mitteilungen",
+            "Anträge",
+            "Abwesenheiten",
+            "Meine Aufgaben",
+            "Lohn (automatisch)",
+            "Lohnabrechnungen",
+            "Lohn-Monat",
+            "Stundenlöhne",
+            "Mein Konto",
+            "Showroom"
+          ]
+        },
+        "ln_geste_sans_mesure": "aucune carte LN « akzeptiert » dont le chantier a disparu n'existe dans la semaine ouverte du couloir de mesure — le geste ⑤ (entkoppeln) et la ligne de Verlauf qui en dépend sont SANS_MESURE (construire ce cas — dépôt + acceptation d'un LN puis suppression de son chantier — est un scénario à plusieurs rôles, explicitement hors du périmètre « écrans et boutons » de cette ronde) ; l'écran, le menu et le rôle gardé (⑥, via l'absence de l'entrée pour Lohnbuchhaltung ci-dessus) restent mesurés."
+      },
+      "console_erreurs": [],
+      "ladungen": 1
+    }
+  ],
+  "verdict": "VERT",
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\couloirs\\profil-MESLNLOHN2",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 0,
+    "gesehen": {
+      "seitenleiste": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "JOSAN · COCKPIT · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": false,
+    "cle": null,
+    "echeance": null,
+    "perime": false,
+    "relevable": false,
+    "motif": "aucune cle sb-<ref>-auth-token portant un access_token non vide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": true,
+    "code": "ja",
+    "grund": "couloir « MESLNLOHN2 » sans session copiee, formulaire de connexion tenu, coffre pose : la session naitra DANS cette fenetre, avec sa propre famille de refresh token — le maitre de Wilfrid n'est pas touche (K-1715 §2)",
+    "karte": "carte de couloir « MESLNLOHN2 » derivee de C:\\Users\\wilfr\\JosanV10\\profil le 2026-09-04T13:15:24.778Z (session copiee : non)",
+    "versucht": true,
+    "geste": "angemeldet",
+    "ergebnis": {
+      "lebt": true,
+      "zustand": "angemeldet",
+      "grund": "la barre laterale est rendue apres le collage",
+      "sekunden": 17.7
+    }
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": true,
+    "durchschritten": true,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 2,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 1,
+    "hochrechnung_je_tag": 16,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

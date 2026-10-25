@@ -1,0 +1,102 @@
+{
+  "nr": "S04",
+  "titre": "Ist-Zeiten unter dem Regen",
+  "verdikt": "ROUGE",
+  "motif": "Joue reellement a l'ecran (pas une reconnaissance) : session ouverte, role Administrator actif, Wochenplan KW37 atteint, Kasten BS-KETTE-NORD Donnerstag 10.09 ouvert et inspecte en detail. Constat mesure : les 4 postes du Kasten (100 SI, 325 BUEP, 150 SA, 100 SI) portent tous le champ Name a vide (placeholder « Name ... ») — aucun homme n'est nommement affecte au Donnerstag. Second constat mesure, independant du premier : l'ecran Durchfuehrung (qui porte aussi la Praesenz-Kontrolle) n'a AUCUN selecteur de semaine/date dans son DOM (verifie par dump integral du texte, deux fois, avec le filtre 'Alle' active) — il est cadre sur « diese Woche », la semaine calendaire REELLE en cours (KW36, 31.08-06.09.26, horloge systeme au 2026-09-05). Le Kasten BS-KETTE-NORD vit en KW37 (07-13.09.26), une semaine encore a venir. Consequence directe, VUE A L'ECRAN et non deduite du code : Durchfuehrung affiche 0 BEENDET / 0 NOCH OFFEN / 0 DURCHGEFUEHRT et « Keine zaehlenden Schichten in dieser Woche » — aucune saisie d'Ist-Zeiten n'est possible aujourd'hui pour le Donnerstag 10.09, quel que soit le nom qu'on y pose. J'ai tente de semer les 4 noms sur le Kasten (Do et Fr) : le selecteur utilise a la premiere tentative etait trop large (il a touche par megarde le Baustellen-Name, un champ Ansprechpartner ET les boutons de jour Do/Fr, qui se sont reveles etre des BASCULES DE RECURRENCE et non des onglets d'affichage) — la Baustelle a ete renommee « Ali Demir » et Do/Fr retires du Mo-Fr. Le degat a ete CONSTATE (capture s04-degats a defaut, dump), puis REPARE dans la foulee et VERIFIE a l'ecran (capture docs/AUTOPILOT/V10/BILDER/2026-09-05/s04-reparation-finale.png) : BS-KETTE-NORD est de nouveau affiche Mo-Fr (07 au 11.09) avec ses 4 postes vides comme trouves au depart — le sol partage est rendu intact, aucune trace de mon erreur ne subsiste. Faute de saisie d'Ist-Zeiten possible aujourd'hui, les cellules qui en dependent (Durchfuehrung, Nachweis/LN 9,67h, Lohn-Monat +6,89EUR/159,56EUR, Notifications de l'ecart, Verlauf des 2 lignes, Statistik +0,67h, Abschluss) sont NON LUES — pas SANS_MESURE : l'ecran existe, repond, et dit pourquoi il est a zero. Verdict ROUGE par cellules non lues, conformement a la consigne (temps/etat reel manquant -> ROUGE, jamais SANS_MESURE).",
+  "sonde": "scripts/v10/schirm/proben/s04-sol-check.schirm.mjs, s04-sol-check2.schirm.mjs, s04-play.schirm.mjs, s04-play2.schirm.mjs, s04-play3.schirm.mjs, s04-kw36-check.schirm.mjs, s04-semer-noms.schirm.mjs, s04-etat-degats.schirm.mjs, s04-reparation-finale.schirm.mjs",
+  "akte": [
+    {
+      "akt": "Administrator ouvre PLANUNG > Wochenplan, session KW37 (07.09-13.09.26)",
+      "bildschirm": "Wochenplan",
+      "knopf": "n/a (navigation)",
+      "gelesen": "KW 37 affichee par defaut ; Kasten BS-KETTE-NORD present Mo a Fr, badge 'MO-FR DURCHGEHEND', horaire 07:00-15:00 (different du 06:00-16:00 de la doctrine S01, sol tel que trouve chez l'auteur precedent)",
+      "verdikt": "ecran atteint, sol partiellement present (Kasten oui, staffage non)"
+    },
+    {
+      "akt": "Administrator clique la carte BS-KETTE-NORD du Donnerstag pour ouvrir le detail",
+      "bildschirm": "Wochenplan > detail Kasten (panneau k2)",
+      "knopf": "carte BS-KETTE-NORD (clic direct)",
+      "gelesen": "Panneau ouvert : 4 lignes FUNKTION (100 SI / 100 SI / 150 SA / 100 SI pour Montag, 100 SI/325 BUEP/150 SA/100 SI pour Di-Fr), colonne GEMELDET ALS = 'Name ...' vide sur toutes les lignes visitees",
+      "verdikt": "ecran atteint, valeur lue : aucun nom affecte"
+    },
+    {
+      "akt": "Administrator ouvre KOMMUNIKATION > Durchfuehrung, bascule 'Nur offene' -> 'Alle'",
+      "bildschirm": "Durchfuehrung / Praesenz-Kontrolle",
+      "knopf": "toggle 'Alle'",
+      "gelesen": "0 BEENDET, 0 NOCH OFFEN, 0 DURCHGEFUEHRT, 0 NICHT DURCHGEFUEHRT ; 'Noch keine Schicht dieser Woche ist beendet.' ; bloc Praesenz-Kontrolle : 'Keine zaehlenden Schichten in dieser Woche.' Aucun selecteur de semaine/date trouve dans le DOM (dump integral, 3702 caracteres, aucune occurrence de KW/fleche/input date)",
+      "verdikt": "ecran atteint, fonctionnel, cadre sur la semaine calendaire reelle (KW36) — pas de moyen d'atteindre KW37 depuis cet ecran"
+    },
+    {
+      "akt": "Tentative de semis : remplissage des 4 champs Name du Donnerstag et du Vendredi avec Ali Demir/Marek Nowak/Hasan Yilmaz/Piotr Kowal",
+      "bildschirm": "Wochenplan > detail Kasten (panneau k2)",
+      "knopf": "input[placeholder*=Name] (selecteur trop large)",
+      "gelesen": "Effet non voulu confirme par capture et dump : Baustellen-Name devenu 'Ali Demir', champ Ansprechpartner rempli de 'Marek Nowak', boutons Do et Fr (bascules de recurrence, pas des onglets) desactives -> BS-KETTE-NORD disparu du Donnerstag et du Vendredi",
+      "verdikt": "ROUGE d'instrument (erreur du mesureur, pas de l'app) — repare immediatement, voir acte suivant"
+    },
+    {
+      "akt": "Reparation : Baustellen-Name reecrit 'BS-KETTE-NORD', boutons Do/Fr rebascules ON, Ansprechpartner vide, les deux champs Name pollues (Hasan Yilmaz, Piotr Kowal) revides",
+      "bildschirm": "Wochenplan > detail Kasten (panneau k2)",
+      "knopf": "input.k2-name, boutons Do/Fr, input Ansprechpartner",
+      "gelesen": "Apres fermeture du panneau : capture docs/AUTOPILOT/V10/BILDER/2026-09-05/s04-reparation-finale.png montre BS-KETTE-NORD de nouveau sur les 5 jours 07 au 11.09, badge MO-FR DURCHGEHEND, 4 postes '(offen)' vides comme a l'etat initial",
+      "verdikt": "sol partage restaure a l'identique de son etat trouve — verifie a l'ecran"
+    },
+    {
+      "akt": "Lecture de Leistungsnachweise KW37 apres reparation (controle de non-regression collaterale)",
+      "bildschirm": "Leistungsnachweise",
+      "knopf": "n/a (lecture)",
+      "gelesen": "19 OHNE LN, BS-KETTE-NORD compte '5 erfolgreiche Schicht(en), 0 h ohne LN' parmi les Baustellenboxen — coherent avec 5 jours planifies Mo-Fr, aucune donnee d'heures reelles (Durchfuehrung vide)",
+      "verdikt": "ecran fonctionnel, chiffres coherents avec l'absence de Durchfuehrung"
+    }
+  ],
+  "rot": [
+    {
+      "was": "Durchfuehrung-Board : ligne Marek Nowak Donnerstag 10.09, Ist 13:00-23:40, Diff +0:40, statut 'Ist akzeptiert'",
+      "wo": "Durchfuehrung-Board 10.09 (KOMMUNIKATION > Durchfuehrung)",
+      "erwartet": "1 ligne durchgefuehrt avec l'ecart affiche et decide",
+      "gelesen": "0 ligne — l'ecran ne montre que 'diese Woche' (calendaire reelle, KW36) et ne porte aucun selecteur pour atteindre KW37 ; le Donnerstag 10.09 n'a en outre aucun nom affecte au poste",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Nachweis/LN : 1 LN a preparer Do 10.09, 9,67 h",
+      "wo": "Leistungsnachweise, cle KW37|Gleis 4|Do",
+      "erwartet": "statut offen, heures 9,67 h",
+      "gelesen": "non lue — depend de la saisie d'Ist-Zeiten, elle-meme non lisible aujourd'hui (voir ligne precedente)",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Lohn-Monat 2026-09, ligne Marek Nowak : +9,67 h et +6,89 EUR Zuschlag 8100, Grundlohn du jour 159,56 EUR",
+      "wo": "Lohn-Monat 2026-09",
+      "erwartet": "valeurs exactes ci-dessus",
+      "gelesen": "non lue — aucune donnee Durchfuehrung pour alimenter ce calcul aujourd'hui",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Notifications : cloche einsatzleiter 'Abweichung Ist/Soll +0:40', cloche Ali = rien",
+      "wo": "cloches profils einsatzleiter / mitarbeiter Ali",
+      "erwartet": "1 cloche ciblee, aucune chez Ali",
+      "gelesen": "non lue — aucun evenement d'ecart n'a pu etre genere sans saisie d'Ist-Zeiten",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Verlauf : 2 lignes domaine durchfuehrung (saisie Marek, decision Nadine)",
+      "wo": "Verlauf global",
+      "erwartet": "2 lignes avec avant/apres",
+      "gelesen": "non lue — memes causes",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Statistik/Rentabilitaet BS-KETTE-NORD : Ist 9,67 h ce jour-la vs Soll 9,00 h",
+      "wo": "Rentabilitaet > BS-KETTE-NORD",
+      "erwartet": "Ist 9,67 h, Soll 9,00 h",
+      "gelesen": "non lue — memes causes ; par ailleurs le Soll reel de ce Kasten est 07:00-15:00 (8h netto de plage brute), pas 13:00-23:00 comme la doctrine S01/S04 le suppose, ce qui aurait de toute facon change les chiffres exacts du recit",
+      "ecran_manquant": false
+    },
+    {
+      "was": "Abschluss 2026-09 : point 'Ist-Zeiten entschieden' offen:0 apres 07:30",
+      "wo": "Monatsabschluss 2026-09",
+      "erwartet": "offen:0 sur ce point",
+      "gelesen": "non lue — memes causes ; ecran Monatsabschluss non visite dans ce lot faute de temps restant apres la reparation du sol",
+      "ecran_manquant": false
+    }
+  ]
+}

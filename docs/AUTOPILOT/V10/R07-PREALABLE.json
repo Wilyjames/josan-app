@@ -1,0 +1,245 @@
+{
+ "am": "2026-08-29T04:36:17.939Z",
+ "fehler": null,
+ "lecture": {
+  "dokumentTypenAnzahl": 6,
+  "dokumentTypen": [
+   {
+    "id": "4053b387-34d7-4f17-868d-1bb8a5a094f3",
+    "name": "Bahnarzt-Untersuchung",
+    "pflicht": true,
+    "funktionen": null
+   },
+   {
+    "id": "98a4dac8-5d44-40b8-9e1f-997f6a6e22c3",
+    "name": "Ausbildungs- & FIT-Zertifikate",
+    "pflicht": true,
+    "funktionen": null
+   },
+   {
+    "id": "77b65e4a-98e8-4ff6-b9ce-07e15ae13e19",
+    "name": "Aufenthaltstitel",
+    "pflicht": true,
+    "funktionen": null
+   },
+   {
+    "id": "09d251c3-8f64-4c5e-b417-65d4ba2e3428",
+    "name": "Arbeitserlaubnis",
+    "pflicht": true,
+    "funktionen": null
+   },
+   {
+    "id": "d59c5b45-1cf3-4a93-a100-c93ebdf8fa5c",
+    "name": "Prüfungsschein",
+    "pflicht": false,
+    "funktionen": null
+   },
+   {
+    "id": "342cfcfd-fd6a-45c4-90bc-9fd55b3daae1",
+    "name": "Psychologische Untersuchung",
+    "pflicht": true,
+    "funktionen": null
+   }
+  ],
+  "mitarbeiterGesamt": 75,
+  "mitarbeiterP": [
+   {
+    "id": "w3a8s42",
+    "name": "P-R01-VOLLZEIT",
+    "dokumenteAnzahl": 5,
+    "dokumente": [
+     {
+      "typ": "Bahnarzt-Untersuchung",
+      "ablaufAm": "2031-12-31",
+      "pruefungStatus": "geprueft"
+     },
+     {
+      "typ": "Ausbildungs- & FIT-Zertifikate",
+      "ablaufAm": "2031-12-31",
+      "pruefungStatus": "geprueft"
+     },
+     {
+      "typ": "Aufenthaltstitel",
+      "ablaufAm": "2031-12-31",
+      "pruefungStatus": "geprueft"
+     },
+     {
+      "typ": "Arbeitserlaubnis",
+      "ablaufAm": "2031-12-31",
+      "pruefungStatus": "geprueft"
+     },
+     {
+      "typ": "Psychologische Untersuchung",
+      "ablaufAm": "2031-12-31",
+      "pruefungStatus": "geprueft"
+     }
+    ],
+    "schulungenAnzahl": 0
+   },
+   {
+    "id": "8zwftl1",
+    "name": "P-R01-TEILZEIT80",
+    "dokumenteAnzahl": 5,
+    "dokumente": [
+     {
+      "typ": "Bahnarzt-Untersuchung",
+      "ablaufAm": "2031-12-31",
+      "pruefungStatus": "geprueft"
+     },
+     {
+      "typ": "Ausbildungs- & FIT-Zertifikate",
+      "ablaufAm": "2031-12-31",
+      "pruefungStatus": "geprueft"
+     },
+     {
+      "typ": "Aufenthaltstitel",
+      "ablaufAm": "2031-12-31",
+      "pruefungStatus": "geprueft"
+     },
+     {
+      "typ": "Arbeitserlaubnis",
+      "ablaufAm": "2031-12-31",
+      "pruefungStatus": "geprueft"
+     },
+     {
+      "typ": "Psychologische Untersuchung",
+      "ablaufAm": "2031-12-31",
+      "pruefungStatus": "geprueft"
+     }
+    ],
+    "schulungenAnzahl": 0
+   },
+   {
+    "id": "855x5ng",
+    "name": "P-R01-TZ80-OHNE-Z",
+    "dokumenteAnzahl": 5,
+    "dokumente": [
+     {
+      "typ": "Bahnarzt-Untersuchung",
+      "ablaufAm": "2031-12-31",
+      "pruefungStatus": "geprueft"
+     },
+     {
+      "typ": "Ausbildungs- & FIT-Zertifikate",
+      "ablaufAm": "2031-12-31",
+      "pruefungStatus": "geprueft"
+     },
+     {
+      "typ": "Aufenthaltstitel",
+      "ablaufAm": "2031-12-31",
+      "pruefungStatus": "geprueft"
+     },
+     {
+      "typ": "Arbeitserlaubnis",
+      "ablaufAm": "2031-12-31",
+      "pruefungStatus": "geprueft"
+     },
+     {
+      "typ": "Psychologische Untersuchung",
+      "ablaufAm": "2031-12-31",
+      "pruefungStatus": "geprueft"
+     }
+    ],
+    "schulungenAnzahl": 0
+   },
+   {
+    "id": "76h2tzk",
+    "name": "P-R01-GERING36",
+    "dokumenteAnzahl": 5,
+    "dokumente": [
+     {
+      "typ": "Bahnarzt-Untersuchung",
+      "ablaufAm": "2031-12-31",
+      "pruefungStatus": "geprueft"
+     },
+     {
+      "typ": "Ausbildungs- & FIT-Zertifikate",
+      "ablaufAm": "2031-12-31",
+      "pruefungStatus": "geprueft"
+     },
+     {
+      "typ": "Aufenthaltstitel",
+      "ablaufAm": "2031-12-31",
+      "pruefungStatus": "geprueft"
+     },
+     {
+      "typ": "Arbeitserlaubnis",
+      "ablaufAm": "2031-12-31",
+      "pruefungStatus": "geprueft"
+     },
+     {
+      "typ": "Psychologische Untersuchung",
+      "ablaufAm": "2031-12-31",
+      "pruefungStatus": "geprueft"
+     }
+    ],
+    "schulungenAnzahl": 1
+   },
+   {
+    "id": "35th0hq",
+    "name": "P-R01-WERKSTUDENT",
+    "dokumenteAnzahl": 4,
+    "dokumente": [
+     {
+      "typ": "Ausbildungs- & FIT-Zertifikate",
+      "ablaufAm": "2031-12-31",
+      "pruefungStatus": "geprueft"
+     },
+     {
+      "typ": "Aufenthaltstitel",
+      "ablaufAm": "2031-12-31",
+      "pruefungStatus": "geprueft"
+     },
+     {
+      "typ": "Arbeitserlaubnis",
+      "ablaufAm": "2031-12-31",
+      "pruefungStatus": "geprueft"
+     },
+     {
+      "typ": "Psychologische Untersuchung",
+      "ablaufAm": "2031-12-31",
+      "pruefungStatus": "geprueft"
+     }
+    ],
+    "schulungenAnzahl": 0
+   },
+   {
+    "id": "ybldv6a",
+    "name": "P-R01-BUERO",
+    "dokumenteAnzahl": 5,
+    "dokumente": [
+     {
+      "typ": "Bahnarzt-Untersuchung",
+      "ablaufAm": "2031-12-31",
+      "pruefungStatus": "geprueft"
+     },
+     {
+      "typ": "Ausbildungs- & FIT-Zertifikate",
+      "ablaufAm": "2031-12-31",
+      "pruefungStatus": "geprueft"
+     },
+     {
+      "typ": "Aufenthaltstitel",
+      "ablaufAm": "2031-12-31",
+      "pruefungStatus": "geprueft"
+     },
+     {
+      "typ": "Arbeitserlaubnis",
+      "ablaufAm": "2031-12-31",
+      "pruefungStatus": "geprueft"
+     },
+     {
+      "typ": "Psychologische Untersuchung",
+      "ablaufAm": "2031-12-31",
+      "pruefungStatus": "geprueft"
+     }
+    ],
+    "schulungenAnzahl": 0
+   }
+  ],
+  "dokumentRegel": "auch_fehlend",
+  "maDokumenteGesamt": 71,
+  "schulungenGesamt": 2,
+  "kostenPositionenGesamt": 7
+ }
+}

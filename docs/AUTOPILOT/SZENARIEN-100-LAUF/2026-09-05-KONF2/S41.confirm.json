@@ -1,0 +1,56 @@
+{
+  "nr": "S41",
+  "titre": "Acht Rotlichter am Sonntagabend",
+  "role": "MESUREUR (Sonnet), voie4 — CONFIRMATION A L'ECRAN des lignes repariert[] (ordre de Wilfrid 05.09 19h50 : ne pas rejouer le scenario, ne pas lire le tableau d'impact entier ; ordre du 05.09 19h30 : retester meme les correctifs deja verts)",
+  "quelle": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/S41.fix.json (repariert[1..4] d'origine) + docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05-KONF2/S41.fix.json (correcteur Opus, ~21h45, reponse au ROUGE de ce meme confirm — repariert[3] REECRIT dans src/lib/storage.js + src/components/OfflineLeiste.jsx, abbruchGrund/sitzungTotBeimGeste)",
+  "verdikt": "ROUGE",
+  "motif": "REVISION du confirm de 21h25 : DEUXIEME PASSAGE ce soir (22h12, meme sonde, MaterialAktionSheet.jsx INCHANGE depuis le 1er passage — git status le confirme). repariert[1] et repariert[2] sont RECONFIRMES VRAIS A L'ECRAN, cette fois sous une condition REELLE differente (stock desormais a 0 im Lager ET 0 draußen sur le temoin partage, contre encore un peu de stock au 1er passage) : la serrure continue de NOMMER sa cause exacte a chaque etape, jamais muette, ce qui est precisement ce que repariert[1]/[2] promettent — deux lectures independantes, deux causes reelles differentes (Menge manquante, puis stock epuise), toujours nommees. repariert[3] et repariert[4] restent NON CONFIRMES, mais pour deux raisons DISTINCTES et maintenant ETABLIES avec preuve directe plutot que suspectees : (a) repariert[3] — le correcteur a REECRIT le mecanisme (storage.js/OfflineLeiste.jsx, 21h37) APRES ce meme confirm ROUGE ; ces deux fichiers sont modifies sur le disque a 21h37-21h38, le build servi (dist/, vite preview :4197) date de 19h22:48 (mtime verifiee, aucun fichier de dist/ n'est plus recent que 21h00) — LE CORRECTIF EST DANS src/, PAS ENCORE DANS L'ECRAN SERVI. Aucune lecture possible tant que dist/ n'est pas recompile (hors mandat de ce mesureur : « NE RECOMPILE PAS »). (b) repariert[4] — le stock partage de P-ART-ROTLICHT, deja tendu au 1er passage (5→4 chez voie5), est maintenant a ABSOLUE ZERO sur les DEUX compteurs (0 im Lager, 0 draußen, Gesamt=3 = Defekt=3 en totalite, verifie deux fois ce soir) : aucun clic d'Ausgabe ne peut plus aboutir sur ce temoin, quel que soit l'etat du formulaire — la porte refuse a bon droit (title nomme le manque de stock) et ce n'est PAS une reproduction du rouge original (bouton muet). Un SOL de test epuise, pas un defaut de porte — remede nomme par le correcteur (semer un article P-KETTE dedie), non fait ce passage faute de budget apres la priorite donnee a la reouverture du chemin S42.",
+  "akte": [
+    {
+      "akt": "REJOUE (2e fois ce soir, 22h12) : Role Material, PLANUNG > Material-QR > 📦 Artikel > P-ART-ROTLICHT > Ausgeben/Zurücknehmen > « Materialausgabe starten » — lecture du bouton verrou (disabled/title/.warnrow) a Menge vide, puis Menge=1 seul, puis + Baustelle + Empfänger tous valides.",
+      "bildschirm": "PLANUNG > Material-QR > Artikel P-ART-ROTLICHT > formulaire « Materialausgabe starten »",
+      "knopf": "✓ Ausgabe verbindlich buchen",
+      "gelesen": "21h25 (1er passage, stock encore dispo) : Menge vide -> disabled, title=« Fehlt: Menge », warnrow identique ; formulaire complet -> disabled=false, title vide, aucun warnrow (repariert[1] alors confirme sur le CHEMIN POSITIF). 22h12 (2e passage, stock a 0) : Menge vide -> disabled=true, title=« Fehlt: Menge », warnrow=« ⚠️ Fehlt: Menge » (identique) ; Menge=1 seul -> disabled=true, title=« Keine Ausgabe möglich: Dieser Artikel ist nicht im Lager. », warnrow IDENTIQUE au title ; formulaire complet (Baustelle=P-S41-BAHNHOF-NORD, Empfänger=P-MA-KOWALSKI) -> MEME lecture exacte, disabled=true, title et warnrow toujours pleins et coherents avec la cause reelle (stock). Jamais un title vide pendant que le bouton reste disabled, sur AUCUNE des deux soirees.",
+      "verdikt": "VERT — REPARIERT[1] RECONFIRME : la serrure ne redevient jamais muette, meme sous une cause de blocage totalement differente (stock a 0 au lieu de champs manquants)"
+    },
+    {
+      "akt": "Meme sequence, verifier que le motif affiche SUIT l'etat reel du formulaire et ne reste jamais fige sur une cause perimee (n'importe quel champ rempli entre-temps).",
+      "bildschirm": "PLANUNG > Material-QR > Artikel P-ART-ROTLICHT > formulaire « Materialausgabe starten »",
+      "knopf": "✓ Ausgabe verbindlich buchen",
+      "gelesen": "22h12 : Menge vide -> « Fehlt: Menge ». Menge=1 rempli (Baustelle deja valide par pre-remplissage) -> le motif CHANGE immediatement vers « Keine Ausgabe möglich: Dieser Artikel ist nicht im Lager. » (la cause reelle a cet instant, ausgabeWarnung place avant Empfänger dans la cascade). Remplir ensuite Empfänger (P-MA-KOWALSKI) ne change RIEN au motif affiche — coherent, ausgabeWarnung bloque avant les causes suivantes dans l'ordre du code, exactement comme au 1er passage.",
+      "verdikt": "VERT — REPARIERT[2] RECONFIRME : le motif suit toujours l'etat reel, jamais une cause qui ne correspond pas au champ courant, sur deux passages et deux causes de blocage differentes"
+    },
+    {
+      "akt": "REPARIERT[3] — Reproduire une session authentifiee morte EN PLEIN remplissage d'un geste, puis lire le mot d'echec (« zurueckgehalten »/abbruchGrund) sur le bandeau OfflineLeiste apres reconfirmation.",
+      "bildschirm": "bandeau global (.off-leiste)",
+      "knopf": "Prüfen & senden / bestätigen",
+      "gelesen": "NON REJOUE — et desormais DOUBLEMENT hors de portee de ce passage. (a) Toujours la meme raison qu'au 1er confirm : forcer une session vivante a mourir EXACTEMENT pendant une saisie, sans compromettre le couloir de mesure lui-meme, deborde le budget d'une confirmation LEGERE (deja non rejoue par voie5 sur ce meme scenario). (b) NOUVEAU ce passage : le correcteur a REECRIT le mecanisme sous-jacent (src/lib/storage.js l.~, src/components/OfflineLeiste.jsz — abbruchGrund/sitzungTotBeimGeste) le 05.09 a 21h37-21h38, APRES le build actuellement servi (dist/index.html et dist/assets, mtime verifiee = 19h22:48 ; aucun fichier de dist/ n'a ete touche depuis). Verifie explicitement : `git status --short` place ces deux fichiers en modifie-non-commite, et aucun fichier de dist/assets/*.js n'est plus recent que 21h00. Le serveur (vite preview --port 4197) sert donc STRICTEMENT le code d'AVANT ce correctif. Meme en construisant la situation, l'ecran ne pourrait montrer QUE l'ANCIEN comportement — une lecture ce soir prouverait un decalage de build, pas le correctif.",
+      "verdikt": "ROUGE — NON CONFIRMABLE CE SOIR SUR CET ECRAN : le correctif vit dans src/ (verifie par mtime et par relecture du fix.json du correcteur), le serveur (dist/, vite preview) est ANTERIEUR de plus de 2 h a ce correctif et n'a pas ete recompile — pas un defaut d'application, un decalage de build hors du mandat de ce mesureur (« NE RECOMPILE PAS »)"
+    },
+    {
+      "akt": "REPARIERT[4] — Formulaire complet jusqu'au clic sur « Ausgabe verbindlich buchen », relecture INDEPENDANTE du Bestand (sortie/retour d'ecran) pour verifier que le Bestand bouge EN CONSEQUENCE d'un clic reussi.",
+      "bildschirm": "PLANUNG > Material-QR > Artikel P-ART-ROTLICHT",
+      "knopf": "✓ Ausgabe verbindlich buchen",
+      "gelesen": "22h12 : en-tete du sheet lu AVANT tentative = « Sonstiges · 0 im Lager · 0 draußen (auf Baustellen) ». Table Bestand & Radar (lecture croisee, meme minute) : Gesamt=3 Stück, Draußen=« – » (0), Defekt=3, Verfügbar=0, Mindest=2 — c'est-a-dire que les 3 unites restantes sont TOUTES deja marquees defekt, il n'existe plus une seule unite ni « im Lager » ni « draußen » a faire bouger. Le bouton reste CORRECTEMENT disabled (title plein, jamais vide) : clicOk=false, aucun clic n'a abouti, aucune contradiction avec repariert[1]/[2]. Ce n'est pas une reproduction du rouge original (bouton muet) : c'est un plancher de stock reel, mesure deux fois ce soir a plus de 50 minutes d'intervalle (21h25 puis 22h12), donc en AGGRAVATION (le 1er passage avait encore un peu de marge cote voie5 le meme soir, 5→4).",
+      "verdikt": "ROUGE — NON CONFIRME INDEPENDAMMENT CE PASSAGE : SOL partage epuise a l'absolu (0 im Lager, 0 draußen, Gesamt=Defekt=3), aucun clic d'Ausgabe fraiche possible sur ce temoin quel que soit l'etat du formulaire ; le mecanisme lui-meme (le compteur qui bouge sur une ecriture reussie) est corrobore INDIRECTEMENT ce soir par S43 repariert[1] (meme machinerie de Bestand, Verlust confirme -1 exact au Verlauf, 4→3, akte S43[0]) — mais pas reproduit ICI, sur CE geste precis, faute de stock. Remede nomme par le correcteur (semer un article P-KETTE dedie a la place du temoin partage) : NON FAIT ce passage, priorite donnee au chemin S42 nouvellement ouvert."
+    }
+  ],
+  "rot": [
+    {
+      "was": "repariert[3] — le bandeau OfflineLeiste nomme l'echec (abbruchGrund/« zurueckgehalten ») au lieu de rester muet, sur une session morte en plein remplissage",
+      "wo": "src/lib/storage.js + src/components/OfflineLeiste.jsx (bandeau global .off-leiste)",
+      "erwartet": "apres reconfirmation d'un geste retenu par une session morte, le bandeau affiche le mot d'echec au lieu de rester muet",
+      "gelesen": "correctif ecrit en src/ le 05.09 21h37-21h38 (posterieur a ce meme confirm ROUGE de 21h25) ; le build servi (dist/, vite preview :4197) date de 19h22:48 et n'a pas ete recompile depuis (verifie par mtime) — l'ecran ne peut physiquement pas montrer ce correctif ce soir",
+      "ecran_manquant": false
+    },
+    {
+      "was": "repariert[4] — le Bestand bouge en consequence d'un clic reussi sur « Ausgabe verbindlich buchen » (pas un defaut de porte)",
+      "wo": "PLANUNG > Material-QR > Artikel P-ART-ROTLICHT, bouton « ✓ Ausgabe verbindlich buchen »",
+      "erwartet": "un clic sur un formulaire complet aboutit, le sheet se ferme, et une relecture independante montre « draußen » +1 / Bestand -1",
+      "gelesen": "stock partage a 0 im Lager ET 0 draußen ce soir (mesure deux fois, 21h25 puis 22h12, en aggravation) — aucun clic n'a pu aboutir ce passage ; mecanisme corrobore indirectement par S43 repariert[1] (meme machinerie, Verlust -1 confirme au Verlauf) mais non reproduit sur ce geste precis",
+      "ecran_manquant": false
+    }
+  ],
+  "sonde": "scripts/v10/schirm/proben/s41-s42-s43-konf2-voie4.schirm.mjs",
+  "joue_par": "voie4 (Sonnet, mesureur), 2026-09-05/06 — DEUX passages reels via coffre DPAPI (couloir s100k2-voie4, sans session copiee), port 4197 : 21h25 (1er confirm, ROUGE initial) et 22h12 (ce confirm, sonde enrichie du bloc S42, reconfirmation de repariert[1]/[2] sous une cause de blocage differente, repariert[3]/[4] etablis ROUGE avec preuve directe de leur cause — build stale pour l'un, SOL epuise pour l'autre — plutot que suspectee)"
+}

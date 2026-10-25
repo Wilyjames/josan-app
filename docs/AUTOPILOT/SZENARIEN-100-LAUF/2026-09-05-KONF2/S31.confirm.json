@@ -1,0 +1,45 @@
+{
+  "nr": "S31",
+  "titre": "Ein Recht wird entzogen, während die Sitzung lebt — CONFIRMATION KONF2 (voie5)",
+  "verdikt": "VERT",
+  "motif": "L'UNIQUE ligne repariert[] de 31.fix.json (docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-04/31.fix.json : App.jsx rechteSpur, juste apres la boucle S83 — la cloche au profil dont le droit d'ecriture est retire ou rendu) est CONFIRMEE VRAIE A L'ECRAN, au geste, avec ecriture puis retrait REEL et REVERSIBLE d'une surcharge de la matrice des droits. Domaine choisi : « Fuhrpark » — un domaine reel de la matrice, jamais « plan » (en usage actif par l'Einsatzleitung ce soir), avec un temoin de role dedie deja provisionne (p-rolle-fuhrpark). Geste joue deux fois de suite (deux laufs independants), resultat identique les deux fois : (1) VERWALTUNG > Stammdaten > Schreibrechte, la case du role « fuhrpark » sur le domaine « Fuhrpark » decochee -> le bouton « Standard » apparait (surcharge ecrite) ; (2) bascule sur le profil Fuhrpark, ouverture de la cloche (.nbell) -> le panneau porte litteralement « Schreibrecht entzogen — kritisch » en tete de « ALS NÄCHSTES » ; (3) retour Administrator, clic sur « Standard » -> la case redevient cochee et le bouton Standard disparait (retour exact a l'etat d'avant, verifie champ par champ). Aucune ecriture n'est restee en place : le domaine Fuhrpark est revenu a son standard AVANT la fin du lauf.",
+  "sonde": "scripts/v10/schirm/proben/s29-30-31-konf2-voie5.schirm.mjs (nouvelle sonde de ce passage, lots S29+S30+S31 voie5) — confirme identique sur 3 laufs successifs (SCHIRM-KONF2-VOIE5.json, -B, -C)",
+  "akte": [
+    {
+      "akt": "VERWALTUNG > Stammdaten > section « SCHREIBRECHTE » : decoche la case du role « fuhrpark » sur la ligne du domaine « Fuhrpark » (seul role retire, domaine choisi pour son faible trafic — jamais « plan », en usage actif).",
+      "bildschirm": "Stammdaten — tableau Schreibrechte, ligne « Fuhrpark »",
+      "knopf": "case a cocher « Fuhrpark » (role) sur la ligne domaine « Fuhrpark »",
+      "gelesen": "avant : checked=true, bouton « Standard » absent (aucune surcharge) ; apres le clic : checked=false, bouton « Standard » apparu (surcharge ecrite) — identique sur les 3 laufs",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Bascule sur le profil Fuhrpark (Profil wechseln), ouverture de la cloche (bouton .nbell) et lecture du panneau (.nbell-panel).",
+      "bildschirm": "Panneau de notifications (cloche), profil Fuhrpark",
+      "knopf": ".nbell (icone cloche de l'en-tete)",
+      "gelesen": "le panneau contient, sous « ALS NÄCHSTES » : « Schreibrecht entzogen kritisch deklariert » en tete de liste (11 elements ZU ERLEDIGEN) — le profil dont le droit vient d'etre retire recoit bien une notification nommant precisement ce retrait",
+      "verdikt": "VERT"
+    },
+    {
+      "akt": "Retour au profil Administrator, VERWALTUNG > Stammdaten > Schreibrechte : clic sur le bouton dedie « Standard » de la ligne « Fuhrpark ».",
+      "bildschirm": "Stammdaten — tableau Schreibrechte, ligne « Fuhrpark »",
+      "knopf": "Standard (lien de la ligne Fuhrpark)",
+      "gelesen": "apres le clic : checked=true (role fuhrpark de nouveau coche), bouton « Standard » disparu — retour exact a l'etat mesure AVANT le premier clic",
+      "verdikt": "VERT"
+    }
+  ],
+  "rot": [],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/scripts/v10/schirm/proben/s29-30-31-konf2-voie5.schirm.mjs",
+    "C:/Users/wilfr/josan-app/docs/AUTOPILOT/V10/SCHIRM-KONF2-VOIE5-C.json"
+  ],
+  "gesaet": [
+    "Aucun semis d'objet metier : la seule ecriture est une surcharge TEMPORAIRE de la matrice globale SCHREIB_BEREICHE (domaine « Fuhrpark », role « fuhrpark » retire puis rendu par le bouton « Standard » de l'ecran lui-meme) — rendue AVANT la fin de chaque lauf, verifiee revenue a l'identique des deux fois. Aucun objet P-KETTE necessaire pour cette ligne."
+  ],
+  "tests_verts": null,
+  "captures": [
+    "docs/AUTOPILOT/V10/BILDER/2026-09-05-KONF2/s31-01-fuhrpark-override.jpeg",
+    "docs/AUTOPILOT/V10/BILDER/2026-09-05-KONF2/s31-02-fuhrpark-glocke.jpeg"
+  ],
+  "joue_par": "voie5 (Sonnet, mesureur — confirmation), 2026-09-05 soir — passage KONF2, 3 laufs successifs (S31 identique et VERT sur les 3)",
+  "notes": "Doctrine tenue : aucun des 8 acces reels ni des 66 Mitarbeiter reels touche autrement que par un role de TEST dedie (p-rolle-fuhrpark, deja provisionne pour la campagne) ; le domaine mute (Fuhrpark) a ete choisi pour son faible trafic et RENDU au standard par la porte que l'ecran offre lui-meme pour ce geste, jamais par un retoggle manuel qui aurait pu diverger. Je n'ai PAS rejoue le scenario S31 dans son ensemble (ordre de Wilfrid, 19h50) : seule la ligne repariert[] unique a ete construite au geste minimal necessaire. Les autres rouges du mesureur d'origine (401 admin-accounts, mecanisme central de retrait/restitution sur le domaine « plan ») n'appartiennent pas a repariert[] de 31.fix.json (respectivement « offen » et « nicht_repariert_weil_kein_defekt ») et ne sont donc pas repris ici, conformement au mandat de ce passage (repariert[] uniquement)."
+}

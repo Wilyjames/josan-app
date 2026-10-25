@@ -1,0 +1,147 @@
+{
+  "joue_le": "2026-09-11T00:38:13.537Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-vw-recon",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-fuhrpark",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-29T06:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-vw-recon",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "Fahrzeugliste lu (2469 signes)"
+        },
+        {
+          "ok": true,
+          "phrase": "TÜV & Wartung lu (927 signes)"
+        },
+        {
+          "ok": true,
+          "phrase": "Ereignisse lu (530 signes)"
+        },
+        {
+          "ok": true,
+          "phrase": "Übergabe-Protokolle lu (1286 signes)"
+        },
+        {
+          "ok": true,
+          "phrase": "Fahrzeugpostfach lu (726 signes)"
+        },
+        {
+          "ok": true,
+          "phrase": "Fahrten je Fahrzeug lu (3017 signes)"
+        }
+      ],
+      "mesures": {
+        "uhr_page": "2026-09-29T04:00:02.688Z",
+        "groupes": [
+          "STEUERUNG",
+          "PLANUNG",
+          "KOMMUNIKATION",
+          "MEINE AUFGABEN",
+          "UNTERKUNFT & FAHRTEN",
+          "FUHRPARK",
+          "TEAM"
+        ],
+        "entrees": [
+          "Monat & Statistik",
+          "Wochenplan",
+          "Wochen-Übersicht",
+          "Wochenbilanz",
+          "Baustellen-Postfach",
+          "Datencenter",
+          "Mitteilungen",
+          "Meine Aufgaben",
+          "Fahrgemeinschaft",
+          "Fahrzeugliste",
+          "Auto ↔ Mitarbeiter",
+          "Übergabe-Protokolle",
+          "Fahrzeugpostfach",
+          "Führerscheine",
+          "ADAC",
+          "TÜV & Wartung",
+          "Ereignisse",
+          "Fahrten je Fahrzeug",
+          "Versicherung",
+          "Kfz-Kosten",
+          "Mein Konto",
+          "Showroom"
+        ],
+        "navi_wahl_fuhrpark_fahrzeugliste": {
+          "wo": "gruppe",
+          "imGruppe": 11,
+          "imMenu": 22
+        },
+        "ecran:Fahrzeugliste": {
+          "nav_ok": true,
+          "aktiv": "Fahrzeugliste",
+          "grund": null,
+          "texte": "💡 WAS DER FUHRPARK UNNÖTIG KOSTET (8) Vorschläge aus den eigenen Zahlen des Fuhrparks — entschieden wird hier, nicht automatisch. N-VT 2606 N-VT 2606: 2250,00 €/Monat ohne gefahrene Kilometer → stilllegen, abgeben oder umsetzen 2250,00 €/MONAT DA-VT 2605 DA-VT 2605: 200,00 €/Monat ohne gefahrene Kilometer → stilllegen, abgeben oder umsetzen 200,00 €/MONAT KA-VT 2603 KA-VT 2603: 80,00 €/Monat ohne gefahrene Kilometer → stilllegen, abgeben oder umsetzen 80,00 €/MONAT AB-VT 2608 AB-VT 2608: 50,00 €/Monat ohne gefahrene Kilometer → stilllegen, abgeben oder umsetzen 50,00 €/MONAT F-VT 2601 F-VT 2601: 50,00 €/Monat ohne gefahrene Kilometer → stilllegen, abgeben oder umsetzen 50,00 €/MONAT MA-VT 2602 MA-VT 2602: 50,00 €/Monat ohne gefahrene Kilometer → stilllegen, abgeben oder umsetzen 50,00 €/MONAT SB-VT 2604 SB-VT 2604: 50,00 €/Monat ohne gefahrene Kilometer → stilllegen, abgeben oder umsetzen 50,00 €/MONAT KL-VT 2607 KL-VT 2607: 40,00 €/Monat ohne gefahrene Kilometer → stilllegen, abgeben oder umsetzen 40,00 €/MONAT ⚙️ EINSTELLUNGEN — VERBRAUCH (AUTO & BUS) 🚗 AUTO L/100 KM 🚐 BUS L/100 KM Verbrauch speichern Leer = Standard (Auto 8 · Bus 12). Ein eigener Wert am Fahrzeug hat immer Vorrang. 🚙 FUHRPARK — FAHRZEUGE (8) ＋ Fahrzeug hinzufügen 🚗 AB-VT 2608 · Pritsche Aschaffenburg VERFÜGBAR TÜV 30.06.27 ⛽ 8 l/100 km 👤 M07 Kamil Nowak · seit 23.09.26 ✎ Bearbeiten 🗑 Löschen 🚐 DA-VT 2605 · Transporter Darmstadt VERFÜGBAR TÜV 31.08.27 ⛽ 9,8 l/100 km 👤 M01 Jonas Weber · seit 23.09.26 ✎ Bearbeiten 🗑 Löschen 🚐 F-VT 2601 · Transporter Frankfurt VERFÜGBAR TÜV 31.05.27 ⛽ 9,5 l/100 km 👤 M03 Camille Perrin · seit 23.09.26 ✎ Bearbeiten 🗑 Löschen 🚗 KA-VT 2603 · Pritsche Karlsruhe VERFÜGBAR TÜV 31.12.26 ⛽ 8,2 l/100 km 👤 M11 Sarah Collins · seit 23.09.26 ✎ Bearbeiten 🗑 Löschen 🚗 KL-VT 2607 · Kombi Kaiserslautern VERFÜGBAR TÜV 05.10.26 · 6 TAGE ⛽ 6,9 l/100 km 👤 M05 Lukas Brandt · seit 23.09.26 ✎ Bearbeiten 🗑 Löschen 🚗 MA-VT 2602 · Kombi Mannheim VERFÜGBAR TÜV 31.03.27 ⛽ 6,8 l/100 km 👤 M09 Mehmet Yıldız · seit 23.09.26 ✎ Bearbeiten 🗑 Löschen 🚐 N-VT 2606 · Sprinter Nürnberg VERFÜGBAR TÜV 28.02.27 ⛽ 10,5 l/100 km 👤 M14 Stefan Huber · seit 23.09.26 ✎ Bearbeiten 🗑 Löschen 🚗 SB-VT 2604 · Kombi Saarbrücken VERFÜGBAR TÜV 01.10.26 · 2 TAGE ⛽ 6,5 l/100 km 👤 M13 Piotr Zieliński · seit 23.09.26 ✎ Bearbeiten 🗑 Löschen TÜV-Ampel: grün > 30 Tage · orange ≤ 30 · rot ≤ 7 oder abgelaufen. Frühere Erinnerung (J-60/J-30) im Menü „TÜV & Wartung“."
+        },
+        "navi_wahl_fuhrpark_t_v_wartung": {
+          "wo": "gruppe",
+          "imGruppe": 11,
+          "imMenu": 22
+        },
+        "ecran:TÜV & Wartung": {
+          "nav_ok": true,
+          "aktiv": "TÜV & Wartung",
+          "grund": null,
+          "texte": "⏰ TÜV FÄLLIG / DEMNÄCHST (2) Erinnerung J-60 / J-30: orange ≤ 60 Tage · rot ≤ 30 Tage oder abgelaufen. 🚗 SB-VT 2604 · Kombi Saarbrücken TÜV IN 2 TAGEN 📅 01.10.26 🚗 KL-VT 2607 · Kombi Kaiserslautern TÜV IN 6 TAGEN 📅 05.10.26 📋 ALLE TÜV-TERMINE (8) FAHRZEUG STATUS TÜV BIS ERINNERUNG 🚗 SB-VT 2604 · Kombi Saarbrücken VERFÜGBAR 01.10.26 2 TAGE 🚗 KL-VT 2607 · Kombi Kaiserslautern VERFÜGBAR 05.10.26 6 TAGE 🚗 KA-VT 2603 · Pritsche Karlsruhe VERFÜGBAR 31.12.26 ✓ IN ORDNUNG 🚐 N-VT 2606 · Sprinter Nürnberg VERFÜGBAR 28.02.27 ✓ IN ORDNUNG 🚗 MA-VT 2602 · Kombi Mannheim VERFÜGBAR 31.03.27 ✓ IN ORDNUNG 🚐 F-VT 2601 · Transporter Frankfurt VERFÜGBAR 31.05.27 ✓ IN ORDNUNG 🚗 AB-VT 2608 · Pritsche Aschaffenburg VERFÜGBAR 30.06.27 ✓ IN ORDNUNG 🚐 DA-VT 2605 · Transporter Darmstadt VERFÜGBAR 31.08.27 ✓ IN ORDNUNG 🔧 WARTUNGEN & TÜV-EREIGNISSE (0) Noch keine Wartungs-/TÜV-Ereignisse erfasst — im Menü „Ereignisse“ hinzufügen."
+        },
+        "navi_wahl_fuhrpark_ereignisse": {
+          "wo": "gruppe",
+          "imGruppe": 11,
+          "imMenu": 22
+        },
+        "ecran:Ereignisse": {
+          "nav_ok": true,
+          "aktiv": "Ereignisse",
+          "grund": null,
+          "texte": "⚠️ EREIGNISSE (1) ＋ Ereignis Kosten gesamt: 2200,00 € · Reparaturen fließen zusätzlich als Kfz-Kosten in die Statistik FILTER FAHRZEUG — alle Fahrzeuge — AB-VT 2608 · Pritsche Aschaffenburg DA-VT 2605 · Transporter Darmstadt F-VT 2601 · Transporter Frankfurt KA-VT 2603 · Pritsche Karlsruhe KL-VT 2607 · Kombi Kaiserslautern MA-VT 2602 · Kombi Mannheim N-VT 2606 · Sprinter Nürnberg SB-VT 2604 · Kombi Saarbrücken 🛠 Panne · N-VT 2606 · Sprinter Nürnberg 📅 29.09.26 2200,00 € ✎ 🗑 Panne auf der Fahrt zur Baustelle B06 — Getriebe"
+        },
+        "navi_wahl_fuhrpark_bergabe_protokolle": {
+          "wo": "gruppe",
+          "imGruppe": 11,
+          "imMenu": 22
+        },
+        "ecran:Übergabe-Protokolle": {
+          "nav_ok": true,
+          "aktiv": "Übergabe-Protokolle",
+          "grund": null,
+          "texte": "📝 ÜBERGABE / RÜCKGABE JE FAHRZEUG (8) Übergabe und Rückgabe finden im Betrieb statt: Protokoll in der App, Unterschrift auf dem Telefon — oder das PAPIER-Protokoll hier hochladen. Der QR am Fahrzeug erlaubt die Übernahme, wenn der Manager nicht da ist. 🚗 AB-VT 2608 · Pritsche Aschaffenburg 👤 M07 KAMIL NOWAK 📝 Protokoll unterschreiben 📥 Papier-Protokoll hochladen 🖨 Fahrzeug-QR 🚗 DA-VT 2605 · Transporter Darmstadt 👤 M01 JONAS WEBER 📝 Protokoll unterschreiben 📥 Papier-Protokoll hochladen 🖨 Fahrzeug-QR 🚗 F-VT 2601 · Transporter Frankfurt 👤 M03 CAMILLE PERRIN 📝 Protokoll unterschreiben 📥 Papier-Protokoll hochladen 🖨 Fahrzeug-QR 🚗 KA-VT 2603 · Pritsche Karlsruhe 👤 M11 SARAH COLLINS 📝 Protokoll unterschreiben 📥 Papier-Protokoll hochladen 🖨 Fahrzeug-QR 🚗 KL-VT 2607 · Kombi Kaiserslautern 👤 M05 LUKAS BRANDT 📝 Protokoll unterschreiben 📥 Papier-Protokoll hochladen 🖨 Fahrzeug-QR 🚗 MA-VT 2602 · Kombi Mannheim 👤 M09 MEHMET YILDIZ 📝 Protokoll unterschreiben 📥 Papier-Protokoll hochladen 🖨 Fahrzeug-QR 🚗 N-VT 2606 · Sprinter Nürnberg 👤 M14 STEFAN HUBER 📝 Protokoll unterschreiben 📥 Papier-Protokoll hochladen 🖨 Fahrzeug-QR 🚗 SB-VT 2604 · Kombi Saarbrücken 👤 M13 PIOTR ZIELIŃSKI 📝 Protokoll unterschreiben 📥 Papier-Protokoll hochladen 🖨 Fahrzeug-QR"
+        },
+        "navi_wahl_fuhrpark_fahrzeugpostfach": {
+          "wo": "gruppe",
+          "imGruppe": 11,
+          "imMenu": 22
+        },
+        "ecran:Fahrzeugpostfach": {
+          "nav_ok": true,
+          "aktiv": "Fahrzeugpostfach",
+          "grund": null,
+          "texte": "📮 FAHRZEUGPOSTFACH — JE FAHRZEUG (8) Jedes Fahrzeug hat sein Postfach: ALLE Dokumente des Autos an einem Ort — Übergabeprotokolle, Fahrzeugschein, Versicherung, TÜV, Rechnungen. 🚗 AB-VT 2608 · Pritsche Aschaffenburg 0 DOKUMENT(E) 📮 Postfach öffnen 🚗 DA-VT 2605 · Transporter Darmstadt 0 DOKUMENT(E) 📮 Postfach öffnen 🚗 F-VT 2601 · Transporter Frankfurt 0 DOKUMENT(E) 📮 Postfach öffnen 🚗 KA-VT 2603 · Pritsche Karlsruhe 0 DOKUMENT(E) 📮 Postfach öffnen 🚗 KL-VT 2607 · Kombi Kaiserslautern 0 DOKUMENT(E) 📮 Postfach öffnen 🚗 MA-VT 2602 · Kombi Mannheim 0 DOKUMENT(E) 📮 Postfach öffnen 🚗 N-VT 2606 · Sprinter Nürnberg 0 DOKUMENT(E) 📮 Postfach öffnen 🚗 SB-VT 2604 · Kombi Saarbrücken 0 DOKUMENT(E) 📮 Postfach öffnen"
+        },
+        "navi_wahl_fuhrpark_fahrten_je_fahrzeug": {
+          "wo": "gruppe",
+          "imGruppe": 11,
+          "imMenu": 22
+        },
+        "ecran:Fahrten je Fahrzeug": {
+          "nav_ok": true,
+          "aktiv": "Fahrten je Fahrzeug",
+          "grund": null,
+          "texte": "🧭 FAHRTEN JE FAHRZEUG SEPTEMBER 2026 Rekonstruiert aus dem Einsatzplan (Einsätze „mit Auto“ → zugeordnetes Fahrzeug) und den genehmigten Kraftstoff-Anfragen (frei gewähltes Fahrzeug, km & Betrag). Tag Woche Monat Alle ZEITRAUM-ANKER (DATUM) Di., 29.09.2026 📅 FAHRTEN 16 KILOMETER 939,4 km KRAFTSTOFF 5015,00 € 🚗 AB-VT 2608 · Pritsche Aschaffenburg (5) 840,4 KM 1530,00 € DATUM MITARBEITER STRECKE / ZWECK KM BETRAG QUELLE 28.09.26 M02 Emre Kaya Bahnhofstraße 1, 64293 Darmstadt → Bahnhofstraße 1, 64293 Darmstadt 0 230,00 € ⛽ ANFRAGE 29.09.26 M07 Kamil Nowak Bahnhofstraße 1, 63739 Aschaffenburg → Bahnhofstraße 1, 90443 Nürnberg 375,8 250,00 € ⛽ ANFRAGE 29.09.26 M06 Andrei Popescu Bahnhofstraße 1, 63450 Hanau → Bahnhofstraße 1, 68161 Mannheim 209,8 350,00 € ⛽ ANFRAGE 29.09.26 M08 Léa Martin Bahnhofstraße 1, 69115 Heidelberg → Bahnhofstraße 1, 76137 Karlsruhe 113,4 400,00 € ⛽ ANFRAGE 30.09.26 M12 Ioana Dumitru Bahnhofstraße 1, 67655 Kaiserslautern → Bahnhofstraße 1, 66111 Saarbrücken 141,4 300,00 € ⛽ ANFRAGE 🚐 DA-VT 2605 · Transporter Darmstadt (1) 23,8 KM 200,00 € DATUM MITARBEITER STRECKE / ZWECK KM BETRAG QUELLE 24.09.26 M01 Jonas Weber Bahnhofstraße 1, 64372 Ober-Ramstadt → Bahnhofstraße 1, 64293 Darmstadt 23,8 200,00 € ⛽ ANFRAGE 🚐 F-VT 2601 · Transporter Frankfurt (2) 600,00 € DATUM MITARBEITER STRECKE / ZWECK KM BETRAG QUELLE 24.09.26 M03 Camille Perrin Bahnhofstraße 1, 60329 Frankfurt → Bahnhofstraße 1, 60329 Frankfurt 0 300,00 € ⛽ ANFRAGE 26.09.26 M03 Camille Perrin Bahnhofstraße 1, 60329 Frankfurt → Bahnhofstraße 1, 60329 Frankfurt 0 300,00 € ⛽ ANFRAGE 🚗 KA-VT 2603 · Pritsche Karlsruhe (2) 635,00 € DATUM MITARBEITER STRECKE / ZWECK KM BETRAG QUELLE 24.09.26 M11 Sarah Collins Bahnhofstraße 1, 76137 Karlsruhe → Bahnhofstraße 1, 76137 Karlsruhe 0 300,00 € ⛽ ANFRAGE 26.09.26 M11 Sarah Collins Bahnhofstraße 1, 76137 Karlsruhe → Bahnhofstraße 1, 76137 Karlsruhe 0 335,00 € ⛽ ANFRAGE 🚗 KL-VT 2607 · Kombi Kaiserslautern (1) 75,2 KM 250,00 € DATUM MITARBEITER STRECKE / ZWECK KM BETRAG QUELLE 28.09.26 M05 Lukas Brandt Bahnhofstraße 1, 65189 Wiesbaden → Bahnhofstraße 1, 60329 Frankfurt 75,2 250,00 € ⛽ ANFRAGE 🚗 MA-VT 2602 · Kombi Mannheim (2) 750,00 € DATUM MITARBEITER STRECKE / ZWECK KM BETRAG QUELLE 24.09.26 M09 Mehmet Yıldız Bahnhofstraße 1, 68161 Mannheim → Bahnhofstraße 1, 68161 Mannheim 0 350,00 € ⛽ ANFRAGE 25.09.26 M09 Mehmet Yıldız Bahnhofstraße 1, 68161 Mannheim → Bahnhofstraße 1, 68161 Mannheim 0 400,00 € ⛽ ANFRAGE 🚐 N-VT 2606 · Sprinter Nürnberg (1) 400,00 € DATUM MITARBEITER STRECKE / ZWECK KM BETRAG QUELLE 24.09.26 M14 Stefan Huber Bahnhofstraße 1, 90443 Nürnberg → Bahnhofstraße 1, 90443 Nürnberg 0 400,00 € ⛽ ANFRAGE 🚗 SB-VT 2604 · Kombi Saarbrücken (2) 650,00 € DATUM MITARBEITER STRECKE / ZWECK KM BETRAG QUELLE 24.09.26 M13 Piotr Zieliński Bahnhofstraße 1, 66111 Saarbrücken → Bahnhofstraße 1, 66111 Saarbrücken 0 300,00 € ⛽ ANFRAGE 25.09.26 M13 Piotr Zieliński Bahnhofstraße 1, 66111 Saarbrücken → Bahnhofstraße 1, 66111 Saarbrücken 0 350,00 € ⛽ ANFRAGE"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

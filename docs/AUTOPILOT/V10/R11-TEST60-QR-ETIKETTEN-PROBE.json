@@ -1,0 +1,42 @@
+{
+ "am": "2026-08-28T10:17:23.359Z",
+ "fehler": null,
+ "carteAvant": "📦\nP-TEST40-Kegel\nM-DAFD86 · Sonstiges\nGruppe: Sonstiges\n6 im Lager · 4 draußen\nAusgeben / Zurücknehmen🖨 Einzeletikett",
+ "einzelQrActif": false,
+ "imprimeClique": true,
+ "popupOuvert": true,
+ "etiquettes": [
+  {
+   "nom": "📦 P-TEST40-Kegel",
+   "code": "M-DAFD86"
+  }
+ ],
+ "n293_noms_distincts": true,
+ "n293_codes_distincts": true,
+ "n300_loupe_code": "M-DAFD86",
+ "n300_loupe_resultat": [
+  "P-TEST40-Kegel"
+ ],
+ "n300_trouve_bon_article": true,
+ "lagerBaustelle_einzelQr": null,
+ "lagerBuero_einzelQr": null,
+ "carteEinzelQrTrouvee": null,
+ "qrPerime_toast": "Kein Artikel zu diesem Code gefunden",
+ "qrPerime_modalEncoreOuverte": true,
+ "unitChoisiPourRoundTrip": {
+  "nom": "📦 P-TEST40-Kegel",
+  "code": "M-DAFD86",
+  "titre": "📦 P-TEST40-Kegel\n×"
+ },
+ "photo_direkt_champPresent": false,
+ "photo_depot_champPresent": true,
+ "photo_depot_boutonVerrouille": true,
+ "ausgabe_avant": "📦 P-TEST40-Kegel | × | 📦M-DAFD86 | Sonstiges · Einheit: Stück | 6 im Lager | 4 draußen (auf Baustellen) | Bestand gesamt: 10 | 🖨 Etikett drucken | Aktuell auf Baustellen: | 🚧 T12-A | 1 | 🚧 T12-C",
+ "ausgabe_toast": "✓ Ausgegeben an P-R11-BAU · 1",
+ "reScan_ausgabeDesormaisBloquee": false,
+ "reScan_surBaustelle": true,
+ "retour_toast": "✓ Zurück ins Lager · 1",
+ "solRendu_apres": "📦 P-TEST40-Kegel | × | 📦M-DAFD86 | Sonstiges · Einheit: Stück | 6 im Lager | 4 draußen (auf Baustellen) | Bestand gesamt: 10 | 🖨 Etikett drucken",
+ "carteApres": null,
+ "erreursConsole": []
+}

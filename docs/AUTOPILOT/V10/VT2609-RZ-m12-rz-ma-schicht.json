@@ -1,0 +1,248 @@
+{
+  "joue_le": "2026-09-13T14:29:31.620Z",
+  "rapport": "VT2609-RZ-m12-rz-ma-schicht.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m12 --filtre rz-ma-schicht",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "rz-ma-schicht",
+      "origine": "VT2609 · famille ma-tag, pas 1 (Drehbuch, profil mNN) — Bestätigung, Check-in, Feierabend sur l'écran Mitarbeiter",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "écran Mitarbeiter atteint"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-06|mitarbeiter|7 · Bestätigung : clic posé"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-06|mitarbeiter|7 · la Schicht relit « ✓ bestätigt » (pastille lue : « ✓ confirmat »)"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-06|mitarbeiter|7 · Check-in joué (unterwegs oui, vor Ort oui)"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-06|mitarbeiter|7 · l'état « 🏁 Feierabend » se relit sur la Schicht (boutons lus : [{\"texte\":\"🚗 pe drum\",\"on\":false},{\"texte\":\"🟢 pe site\",\"on\":false},{\"texte\":\"🏁 feierabend\",\"on\":true}])"
+        },
+        {
+          "ok": true,
+          "phrase": "2026-10-06|mitarbeiter|7 · M12 confirme sa Schicht (B04 06:00-18:00), Check-in, Feierabend ; l'Ei : PASS"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "AmdIjOH3",
+          "seite": "AmdIjOH3",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "ecran_mitarbeiter": {
+          "ok": true
+        },
+        "ma_header_nom": "M12 Ioana Dumitru",
+        "erst_login_ferme": {
+          "present": false
+        },
+        "kontext_zerstoert": 1,
+        "geste:2026-10-06|mitarbeiter|7": {
+          "statut": "PASS",
+          "lu": {
+            "avant": {
+              "gefunden": true,
+              "jour_quelle": "quantieme",
+              "jours_a_l_ecran": 3,
+              "baustelle_lu": "VT2609-B04 Saarbrücken",
+              "horaire_lu": "06:00-18:00",
+              "bst_pill": "· în așteptare",
+              "bst_boutons": [
+                "✓ Confirmă",
+                "✕ Respinge"
+              ],
+              "anw_boutons": [
+                {
+                  "texte": "🚗 pe drum",
+                  "on": false
+                },
+                {
+                  "texte": "🟢 pe site",
+                  "on": false
+                },
+                {
+                  "texte": "🏁 feierabend",
+                  "on": false
+                }
+              ]
+            },
+            "apres_bestaetigung": {
+              "gefunden": true,
+              "jour_quelle": "quantieme",
+              "jours_a_l_ecran": 3,
+              "baustelle_lu": "VT2609-B04 Saarbrücken",
+              "horaire_lu": "06:00-18:00",
+              "bst_pill": "✓ confirmat",
+              "bst_boutons": [
+                "✕ Respinge"
+              ],
+              "anw_boutons": [
+                {
+                  "texte": "🚗 pe drum",
+                  "on": false
+                },
+                {
+                  "texte": "🟢 pe site",
+                  "on": false
+                },
+                {
+                  "texte": "🏁 feierabend",
+                  "on": false
+                }
+              ]
+            },
+            "apres_checkin": {
+              "gefunden": true,
+              "jour_quelle": "quantieme",
+              "jours_a_l_ecran": 3,
+              "baustelle_lu": "VT2609-B04 Saarbrücken",
+              "horaire_lu": "06:00-18:00",
+              "bst_pill": "· în așteptare",
+              "bst_boutons": [
+                "✓ Confirmă",
+                "✕ Respinge"
+              ],
+              "anw_boutons": [
+                {
+                  "texte": "🚗 pe drum",
+                  "on": false
+                },
+                {
+                  "texte": "🟢 pe site",
+                  "on": true
+                },
+                {
+                  "texte": "🏁 feierabend",
+                  "on": false
+                }
+              ]
+            },
+            "apres_feierabend": {
+              "gefunden": true,
+              "jour_quelle": "quantieme",
+              "jours_a_l_ecran": 3,
+              "baustelle_lu": "VT2609-B04 Saarbrücken",
+              "horaire_lu": "06:00-18:00",
+              "bst_pill": "✓ confirmat",
+              "bst_boutons": [
+                "✕ Respinge"
+              ],
+              "anw_boutons": [
+                {
+                  "texte": "🚗 pe drum",
+                  "on": false
+                },
+                {
+                  "texte": "🟢 pe site",
+                  "on": false
+                },
+                {
+                  "texte": "🏁 feierabend",
+                  "on": true
+                }
+              ]
+            },
+            "clics": {
+              "bestaetigen": {
+                "ok": true,
+                "texte": "✓ Confirmă"
+              },
+              "unterwegs": {
+                "ok": true,
+                "texte": "🚗 pe drum"
+              },
+              "vor_ort": {
+                "ok": true,
+                "texte": "🟢 pe site"
+              },
+              "feierabend": {
+                "ok": true,
+                "texte": "🏁 feierabend"
+              }
+            }
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 3
+    }
+  ],
+  "verdict": "VERT",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m12",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la coquille du Mitarbeiter est rendue (.maapp / nav.tabbar) : l'app ne se rend pas sans session",
+    "zustand": "angemeldet_ma",
+    "sekunden": 1,
+    "gesehen": {
+      "seitenleiste": false,
+      "maApp": true,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "M · Bună dimineața, M12 👋 · M12 Ioana Dumitru"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-09-13T15:29:33.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-m12\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 4,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 3,
+    "hochrechnung_je_tag": 32,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

@@ -1,0 +1,324 @@
+{
+ "tor": "lohnKlaerungRepository.anlegen",
+ "herkunft": "src/diagnose/gate-sweep.json#lohnKlaerungRepository.anlegen (src/modules/lohn/klaerung.js:478)",
+ "gestenSansRecette": 16,
+ "eingabeKeysFrequence": {
+  "basis": 13,
+  "name": 6,
+  "monat": 6,
+  "schicht": 6,
+  "grund": 6,
+  "frist": 6,
+  "akteur": 6,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "verwaltung: lage",
+  "lohn: lohnauto",
+  "master: verlauf",
+  "lohn: glocke",
+  "qm: lohnauto",
+  "gf: lohnauto",
+  "statistiker: lage",
+  "fahrgemeinschaft: lage",
+  "projektmanager: lage",
+  "teamleiter: lage",
+  "einsatzleiter: lohnauto",
+  "unterkunft: lage"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-29|lohn|passage|lohnKlaerungRepository.anlegen#kontrolle",
+  "akteur": {
+   "profil": "lohn",
+   "konto": "p-rolle-lohn"
+  },
+  "eingabe": {
+   "name": "Lukas Brandt",
+   "monat": "2026-11",
+   "schicht": "VT2609-B01 Frankfurt · 26.11.",
+   "grund": "LAUF 4, essai : Schicht ohne Bestätigung, bezahlen oder nicht?",
+   "frist": "2026-12-02",
+   "akteur": "Sabine Krug",
+   "basis": {
+    "art": "rest",
+    "tabelle": "app_state",
+    "methode": "PATCH",
+    "filter": {
+     "key": "eq.state:lohnklaerung"
+    }
+   }
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Sabine Krug : un cas de Lohn-Klärung (state:lohnklaerung) au statut « Klärung erforderlich », avec son numéro K-AAAA-MM-NNN (lohnKlaerungRepository.anlegen), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-28|k10-mitarbeiter-refus-plan-lohnklaerungrepository-anlegen#deckung",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lohn-klaerung-anlegen"
+   ]
+  },
+  {
+   "id": "2026-11-28|k10-verwaltung-refus-lohn#deckung",
+   "profil": "verwaltung",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lohn-klaerung-anlegen"
+   ]
+  },
+  {
+   "id": "2026-11-29|lohn|ohne-g0|lohnKlaerungRepository.anlegen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "name",
+    "monat",
+    "schicht",
+    "grund",
+    "frist",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-11-29|lohn|passage|lohnKlaerungRepository.anlegen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "name",
+    "monat",
+    "schicht",
+    "grund",
+    "frist",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|qm|falscher-akteur|lohnKlaerungRepository.anlegen#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "name",
+    "monat",
+    "schicht",
+    "grund",
+    "frist",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-11-29|gf|veraltet|lohnKlaerungRepository.anlegen#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "name",
+    "monat",
+    "schicht",
+    "grund",
+    "frist",
+    "akteur",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-30|k10-qm-refus-lohn#deckung",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lohn-klaerung-anlegen"
+   ]
+  },
+  {
+   "id": "2026-12-02|k10-statistiker-refus-lohn#deckung",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lohn-klaerung-anlegen"
+   ]
+  },
+  {
+   "id": "2026-12-03|lohn|recht-entzogen|lohnKlaerungRepository.anlegen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "name",
+    "monat",
+    "schicht",
+    "grund",
+    "frist",
+    "akteur",
+    "basis"
+   ]
+  },
+  {
+   "id": "2026-12-04|lohn|ohne-m2|lohnKlaerungRepository.anlegen#kontrolle",
+   "profil": "lohn",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "name",
+    "monat",
+    "schicht",
+    "grund",
+    "frist",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-12-06|k10-fahrgemeinschaft-refus-lohn#deckung",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lohn-klaerung-anlegen"
+   ]
+  },
+  {
+   "id": "2026-12-08|k10-projektmanager-refus-lohn#deckung",
+   "profil": "projektmanager",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lohn-klaerung-anlegen"
+   ]
+  },
+  {
+   "id": "2026-12-10|k10-teamleiter-refus-lohn#deckung",
+   "profil": "teamleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lohn-klaerung-anlegen"
+   ]
+  },
+  {
+   "id": "2026-12-10|k10-einsatzleiter-refus-lohn#deckung",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lohn-klaerung-anlegen"
+   ]
+  },
+  {
+   "id": "2026-12-12|k10-unterkunft-refus-lohn#deckung",
+   "profil": "unterkunft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lohn-klaerung-anlegen"
+   ]
+  },
+  {
+   "id": "2026-12-13|k10-lnb-refus-lohn#deckung",
+   "profil": "lnb",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "lohn-klaerung-anlegen"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-26|lohn|klaerung-anlegen|M04#v3",
+   "rezept": {
+    "familie": "be/lohn-2.mjs",
+    "anker": [
+     "lohn-klaerung-geklaert"
+    ]
+   },
+   "eingabe": {
+    "mitarbeiter": "M04",
+    "schicht": "2026-11-26 B01 06:00-12:00",
+    "grund": "Écart Soll et Ist de la Schicht de référence"
+   }
+  },
+  {
+   "id": "2026-11-29|lohn|funktion|lohn-klaerung-anlegen#v3",
+   "rezept": {
+    "familie": "be/lohn-1.mjs",
+    "anker": [
+     "lohn-klaerung-anlegen"
+    ]
+   },
+   "eingabe": {
+    "datum": "2026-11-29",
+    "monat": "2026-11",
+    "mitarbeiter": "M07",
+    "baustelle": "VT2609-B06 Nürnberg",
+    "text": "VT2609 · Klärung › Fall anlegen (« Klärung erforderlich »)"
+   }
+  },
+  {
+   "id": "2026-12-15|lohn|klaerung-anlegen|M09-2026-12-14#woche3",
+   "rezept": {
+    "familie": "klaerung-anlegen",
+    "schirm": "lohnauto",
+    "schritte": [
+     {
+      "klick": "lohn-klaerung-anlegen"
+     }
+    ],
+    "quelle": "fiche BE|lohn|lohn-klaerung-anlegen de src/diagnose/seiten-abdeckung.json ; ecran : l ecran que l acteur lit dans ce geste",
+    "ankerVorschlag": [
+     "lohn-klaerung-anlegen"
+    ]
+   },
+   "eingabe": {
+    "name": "Mehmet Yıldız",
+    "monat": "2026-12",
+    "schicht": "14.12 Bürotag 08:00-12:00",
+    "grund": "Bürotag ohne Baustelle: auf welche Kostenstelle zählt die Stunde?",
+    "frist": "2026-12-16"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "lohn",
+   "funktion": "Klärung › Fall anlegen (« Klärung erforderlich »)",
+   "input": "Onglet Klärung — soit formulaire « Fall anlegen » (nom, mois, Schicht, motif), soit un clic sur un candidat de la liste klaerungsKandidaten(einsaetze…",
+   "anker": "lohn-klaerung-anlegen",
+   "szenario": "BE|lohn|lohn-klaerung-anlegen"
+  }
+ ]
+}

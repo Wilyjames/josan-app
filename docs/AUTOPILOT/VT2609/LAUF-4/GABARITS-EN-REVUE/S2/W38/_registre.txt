@@ -1,0 +1,19 @@
+{
+  "unterkunftRegelnRepository.setzen": { "etat": "ecrit" },
+  "fgRegelnRepository.setzen": { "etat": "ecrit" },
+  "unterkunftEntscheidungRegelnRepository.parameterSetzen": { "etat": "ecrit" },
+  "lohnkostenRepository.hinterlegen": { "etat": "ecrit" },
+  "verlaufRepository.richtigstellen": { "etat": "ecrit" },
+  "distanzRepository.adresseGeaendert": {
+    "etat": "non", "cause": "iv",
+    "note": "Appelants réels trouvés (App.jsx:8622-8631/18210-18225, champ d'adresse d'un Kasten, GeduldigesFeld ankerName=\"kasten-adresse\") : alt/neu sont bien les adresses avant/après, lisibles. MAIS eingabe={alt,neu,akteur,basis} ne porte AUCUN champ identifiant QUEL Kasten/Baustelle/semaine ouvrir pour atteindre ce champ précis (pas de tag, bi, ni titel) — rien pour savoir où cliquer avant de taper la nouvelle adresse."
+  },
+  "dokumentkatalogRepository.katalogBeobachten": {
+    "etat": "non", "cause": "iv",
+    "note": "Alias vérifié (katalogRepository.js) : appelant réel trouvé (nachweisPaketVorbereiten.js:120, utilisé par DatencenterNachweisPaket.jsx et AkteAnsicht.jsx — bouton « Nachweis-Paket vorbereiten »). Mais ce chemin exige d'abord de choisir un Kasten (JosanWahl réelle) ET un Zeitraum (von/bis) avant que le katalog ne se calcule — eingabe={katalog,von,jetzt,basis} ne porte ni Kasten ni zeitraum pour savoir lesquels sélectionner."
+  },
+  "logEreignis (src/lib/verlauf.js)": {
+    "etat": "hors_mesure",
+    "note": "Aucun geste de la fenêtre mesurée (DREHBUCH-14-TAGE) ne cite ce nom comme porte (tor) — recherche directe dans le drehbuch : 0 résultat. Rien à couvrir dans ce lot ; logEreignis() est une fonction de journalisation interne appelée par de nombreux gestes déjà couverts par leurs PROPRES portes (ex. titelSitzt, App.jsx:8621), pas une porte mesurable séparément."
+  }
+}

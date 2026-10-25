@@ -1,0 +1,53 @@
+{
+  "nr": "S50",
+  "verdikt": "VERT",
+  "sonde": "scripts/v10/schirm/proben/s50-51-52-konf2-voie2.schirm.mjs",
+  "fix_source": "docs/AUTOPILOT/SZENARIEN-100-LAUF/2026-09-05/50.fix.json",
+  "mandat": "ordre Wilfrid 05.09 19h50 — confirmation ecran des SEULES lignes repariert[], aucune replay du scenario, aucune lecture du tableau d'impact",
+  "akte": [
+    {
+      "akt": "repariert[0] — SONDE CORRIGEE (instrument), REJOUEE : entree du Stepper Kraftstoff par le geste reel du telephone Mitarbeiter. Ma PROPRE sonde portait encore le meme rouge d'instrument que le correcteur a nomme ce soir (naviZu/barre laterale — inexistante pour role=mitarbeiter, screen=ma) : corrige en cours de lot vers `nav.tabbar` > bouton « Anträge » > `button.kf-entry` texte « Kraftstoff » > `.kf-bereich .seg2 button[1]` (« + Neue Anfrage »).",
+      "bildschirm": "Mitarbeiter (telephone, p-rolle-mitarbeiter / temoin P-R01-VOLLZEIT) > onglet Anträge > ⛽ Kraftstoff > + Neue Anfrage",
+      "knopf": ".seg2 button[1]",
+      "gelesen": "navAntr.ok=true, clicEntry.ok=true, clic sur « + Neue Anfrage » -> stepperLa={dots:5, actif:1, corps:true}",
+      "verdikt": "VERT — le Stepper reel s'ouvre (5 pastilles, etape 1 active) ; le repere ne lit plus l'apercu « Meine Anfragen »"
+    },
+    {
+      "akt": "repariert[0] (suite) — etape 4 (Fahrzeug) lue sur des boutons `.kfs-body .kfs-list button.kfs-schicht`, jamais un `<select>` (le select de langue de l'entete n'est plus confondu avec le vehicule).",
+      "bildschirm": "Stepper Kraftstoff, etape 4",
+      "knopf": ".kfs-body .kfs-list button.kfs-schicht",
+      "gelesen": "38 vehicules lus comme boutons (ex. « DA-AB 1070 · ⭐ Dir zugeordnet ✓ »), selectsDansEtape4=0",
+      "verdikt": "VERT — vehicules lus sur des boutons, ZERO <select> dans l'etape"
+    },
+    {
+      "akt": "repariert[1] (partie 1) — la clef d'idempotence `clientRequestId` nait AVEC le brouillon, avant tout envoi.",
+      "bildschirm": "localStorage — v2:kraftstoff:entwurf:<maId>, lu juste apres l'ouverture du Stepper",
+      "knopf": "n/a (lecture)",
+      "gelesen": "clientRequestId=\"l63vbeg\" deja present avant toute saisie",
+      "verdikt": "VERT — la clef existe des l'ouverture, avant tout envoi"
+    },
+    {
+      "akt": "repariert[1] (bord 4) — la clef survit a un F5 en plein Stepper (etape 5, juste avant l'envoi).",
+      "bildschirm": "localStorage, avant/apres reload de la page",
+      "knopf": "n/a (lecture — F5)",
+      "gelesen": "idAvantF5=\"l63vbeg\", idApresF5=\"l63vbeg\" (identiques)",
+      "verdikt": "VERT — meme clef avant et apres F5 : le brouillon (et sa clef) survit au rechargement"
+    },
+    {
+      "akt": "repariert[1]+[2] — ENVOI DOUBLE SYNCHRONE (2 clics avant tout re-rendu React, donc avant que `disabled={busy}` n'existe dans le DOM) : compte des Anfragen resultantes lu en DELTA (avant/apres CE geste) sur le Leitstand Kraftstoff, PAS en absolu — cette meme sonde ayant deja ete relancee plusieurs fois ce soir pour sa propre mise au point, le temoin P-R01-VOLLZEIT porte plusieurs cartes anciennes « Lindenweg 7 » ; un compte absolu aurait accuse une fausse regression.",
+      "bildschirm": "PLANUNG > Kraftstoff > Anfragen (Administrator/role Kraftstoff)",
+      "knopf": "n/a (lecture — occurrences de « Lindenweg 7 », avant vs apres le double-clic)",
+      "gelesen": "doubleClic={trouve:true, disabled_avant_1er_clic:false, disabled_entre_les_deux_clics:false, disabled_apres_2e_clic:false} (le 2e clic a bien echappe au garde-fou d'ecran) ; avantLindenweg=9 -> cartesLindenweg=10 (delta=1). Reproduit a l'identique (delta=1) sur le run precedent (9->9 non, corrige : 8->9) — DEUX lauf consecutifs, meme resultat.",
+      "verdikt": "VERT — exactement UNE carte NOUVELLE cree malgre le 2e clic ayant echappe au verrou d'ecran cote bouton (disabled resteest false aux deux clics) : la porte d'idempotence cote magasin (clientRequestId) tient seule, comme le decrit repariert[1]"
+    },
+    {
+      "akt": "repariert[2] — facade `einreichen`, ordre du spread (la clef de l'appelant prime, jamais ecrasee par un uid() neuf). Aucune surface d'ecran DISTINCTE de repariert[1] (le Stepper corrige presente toujours une clef reelle, jamais `undefined`) : meme geste, meme lecture.",
+      "bildschirm": "PLANUNG > Kraftstoff > Anfragen — meme ecran que repariert[1]",
+      "knopf": "n/a (meme geste que repariert[1])",
+      "gelesen": "deltaLindenweg=1 (identique a repariert[1])",
+      "verdikt": "VERT (evidence partagee avec repariert[1]) — un ecrasement de la clef par un uid() neuf aurait, lui aussi, produit une seconde carte ; l'ecran ne peut pas distinguer les deux lignes de la reparation l'une de l'autre, il peut seulement confirmer qu'aucune n'a regresse"
+    }
+  ],
+  "rot": [],
+  "notes": "AUCUN des 66 Mitarbeiter reels acteur d'une ecriture : toutes les actions ci-dessus sont faites sous p-rolle-mitarbeiter@josan-test.invalid, lie au temoin partage P-R01-VOLLZEIT (deja utilise par d'autres voies ce soir pour S10 notamment). Point NON tranche, note pour memoire : `lireDraftId` releve la MEME clef juste avant et juste apres un envoi reussi (idApresSucces === idApresF5) au lieu d'une clef neuve — le texte de repariert[1] promet « une nouvelle clef posee pour le prochain brouillon » ; je n'ai relu cet etat qu'apres etre retourne sur l'apercu « Meine Anfragen » (pas immediatement dans le Stepper), donc je ne peux pas exclure que la clef ne se renouvelle qu'a la PROCHAINE ouverture du Stepper plutot qu'a l'instant du succes — reste a verifier par la prochaine sonde qui rouvre IMMEDIATEMENT un nouveau Stepper apres un envoi reussi. Cela ne change pas le verdikt de la ligne (le coeur du bord — un double-clic ne cree jamais deux demandes — est solidement confirme, deux fois de suite, en delta). Sol cree et NON nettoye (budget de temps du lot epuise par la mise au point de l'instrument, voir S51/S52) : environ 10 Kraftstoff-Anfragen « Lindenweg 7, 31135 Hildesheim -> Bahnhofstraße 12, 30159 Hannover » accumulees sous P-R01-VOLLZEIT au fil des relances successives de cette meme sonde — aucune n'affecte un Mitarbeiter reel, mais un prochain passage sur ce temoin devrait les considerer dans ses propres comptes absolus (utiliser un delta, comme fait ici, pas un absolu)."
+}

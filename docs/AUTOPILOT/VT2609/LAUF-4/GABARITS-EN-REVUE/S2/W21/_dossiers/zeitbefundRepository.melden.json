@@ -1,0 +1,211 @@
+{
+ "tor": "zeitbefundRepository.melden",
+ "herkunft": "src/diagnose/gate-sweep.json#zeitbefundRepository.melden (src/modules/zeitbefund/repository.js:249)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "basis": 1,
+  "sid": 5,
+  "tag": 5,
+  "person": 5,
+  "ort": 5,
+  "status": 5,
+  "grund": 5,
+  "melderTeam": 5,
+  "schichtTeam": 5,
+  "heute": 5,
+  "melder": 5,
+  "rolle": 5,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "mitarbeiter: Zeiterfassung",
+  "master: verlauf",
+  "einsatzleiter: glocke",
+  "statistiker: Zeiterfassung",
+  "einsatzleiter: Zeiterfassung"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-26|mitarbeiter|passage|zeitbefundRepository.melden#kontrolle",
+  "akteur": {
+   "profil": "mitarbeiter",
+   "konto": "p-vt2609-m01"
+  },
+  "eingabe": {
+   "sid": null,
+   "tag": "2026-11-26",
+   "person": {
+    "name": "Jonas Weber",
+    "maId": "m01"
+   },
+   "ort": {
+    "weekTag": "23.11-29.11.26",
+    "bi": 0,
+    "d": "26.11",
+    "pi": 0
+   },
+   "status": "abwesend",
+   "grund": "",
+   "melderTeam": "VT2609-B05 Darmstadt",
+   "schichtTeam": "VT2609-B05 Darmstadt",
+   "heute": "2026-11-26",
+   "melder": "Jonas Weber",
+   "rolle": "mitarbeiter"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    },
+    {
+     "was": "écritures après la répétition du geste",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "mitarbeiter : une Meldung de présence (anwesend/abwesend) par le Sakra de l'équipe, pour sa propre équipe et le jour même, sans qualifier (zeitbefundRepository.melden), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-26|k10-mitarbeiter-refus-plan-zeitbefundrepository-melden#deckung",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "basis"
+   ],
+   "rezeptAnker": [
+    "mitarbeiter-sakra-team"
+   ]
+  },
+  {
+   "id": "2026-11-26|mitarbeiter|passage|zeitbefundRepository.melden#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "sid",
+    "tag",
+    "person",
+    "ort",
+    "status",
+    "grund",
+    "melderTeam",
+    "schichtTeam",
+    "heute",
+    "melder",
+    "rolle"
+   ],
+   "rezeptAnker": [
+    "ze-praesenz-wahl"
+   ]
+  },
+  {
+   "id": "2026-11-26|statistiker|falscher-akteur|zeitbefundRepository.melden#kontrolle",
+   "profil": "statistiker",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "sid",
+    "tag",
+    "person",
+    "ort",
+    "status",
+    "grund",
+    "melderTeam",
+    "schichtTeam",
+    "heute",
+    "melder",
+    "rolle"
+   ],
+   "rezeptAnker": [
+    "ze-praesenz-wahl"
+   ]
+  },
+  {
+   "id": "2026-11-26|mitarbeiter|veraltet|zeitbefundRepository.melden#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "sid",
+    "tag",
+    "person",
+    "ort",
+    "status",
+    "grund",
+    "melderTeam",
+    "schichtTeam",
+    "heute",
+    "melder",
+    "rolle",
+    "_zweitesOnglet"
+   ],
+   "rezeptAnker": [
+    "ze-praesenz-wahl"
+   ]
+  },
+  {
+   "id": "2026-12-03|mitarbeiter|monat-zu|zeitbefundRepository.melden#kontrolle",
+   "profil": "mitarbeiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "sid",
+    "tag",
+    "person",
+    "ort",
+    "status",
+    "grund",
+    "melderTeam",
+    "schichtTeam",
+    "heute",
+    "melder",
+    "rolle"
+   ],
+   "rezeptAnker": [
+    "ze-praesenz-wahl"
+   ]
+  },
+  {
+   "id": "2026-12-04|einsatzleiter|recht-entzogen|zeitbefundRepository.melden#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "sid",
+    "tag",
+    "person",
+    "ort",
+    "status",
+    "grund",
+    "melderTeam",
+    "schichtTeam",
+    "heute",
+    "melder",
+    "rolle"
+   ],
+   "rezeptAnker": [
+    "ze-praesenz-wahl"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [
+  {
+   "id": "2026-11-29|mitarbeiter|funktion|mitarbeiter-sakra-team#v3",
+   "rezept": {
+    "familie": "be/mitarbeiter-1.mjs",
+    "anker": [
+     "mitarbeiter-sakra-team"
+    ]
+   },
+   "eingabe": {
+    "grund": "VT2609 · Plan › Team melden (Sakra)"
+   }
+  }
+ ],
+ "registre": [
+  {
+   "profil": "mitarbeiter",
+   "funktion": "Plan › Team melden (Sakra)",
+   "input": "Section « ⭐ Team melden (Sakra) » liste chaque coéquipier → 🟢 anwesend / 🔴 abwesend → écrit anwesen[k2.id]={st,ts,name,von:\"sakra\"} (même clé que l'a…",
+   "anker": "mitarbeiter-sakra-team",
+   "szenario": "BE|mitarbeiter|mitarbeiter-sakra-team"
+  }
+ ]
+}

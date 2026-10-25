@@ -1,0 +1,153 @@
+{
+  "nr": "S05",
+  "titre": "Praesenz-Kontrolle : der Mann, der nicht kam",
+  "role": "correcteur",
+  "date": "2026-09-05",
+  "lecture_du_rendu": "Le mesureur rend ROUGE avec 7 cellules dont SIX « non lue » — mais son premier acte nomme une cause STRUCTURELLE que le code confirme mot pour mot : « Freitag 11.09 (KW37) inaccessible aujourd'hui · aucun selecteur de semaine » sur la Praesenz-Kontrolle. C'est le vrai blocage de S04 comme de S05. En lisant le code aux endroits que les rouges nomment, DEUX defauts francs sont sortis, tous deux nommes par les « signatures d'echec » du scenario (« un motif accepte vide », « aucune cloche chez la Verwaltung »), plus une trace absente que l'impact attendu reclame ligne par ligne (« Verlauf : praesenz.gesetzt · praesenz.korrigiert avant/apres »). Le blocage du selecteur de semaine, lui, a ete ferme pendant la nuit par un correcteur voisin — verifie, non refait.",
+  "repariert": [
+    {
+      "was": "L'APPEL DU MATIN S'ECRIVAIT SANS UN MOT ET SANS UNE TRACE. `anwesenSetzen` (PraesenzKontrolle) tenait en trois lignes : `if (p.anwesend !== s && !await korrekturFreigabe(...)) return; setAnwesen({...anwesen,[pk]:{st,ts,name}})`. Aucun motif — ni demande, ni stocke, ni affiche. Et AUCUNE ligne de Verlauf : `korrekturFreigabe` rend `true` SANS RIEN ECRIRE des que le mois est ouvert (`if (!imAbschluss(g)) return true;`) — or le mois en cours est precisement celui ou l'appel du matin se fait. La trace n'existait donc que sur un mois CLOS, c'est-a-dire jamais au moment ou le fait arrive. Famille (iii), la meme que le n°239 dix lignes plus haut dans le meme ecran : une regle ecrite (le motif obligatoire d'`ausfallGrundFehler`, le verrou §5.2) qu'aucun declencheur n'appelle quand le fait arrive par CETTE porte. Repare : `praesenzGrundFehler` (le motif est Pflicht pour `abwesend`, jamais pour `anwesend` qui n'accuse personne), `praesenzAktion` (premier constat = `praesenz_gesetzt` ; statut OU MOTIF change = `praesenz_korrigiert` ; rien change = aucune ligne), `praesenzWortlaut` (« abwesend · unentschuldigt · nicht erschienen » -> « abwesend · Krank (AU) »). L'ecran demande le motif par `frage()` avec `pflicht:true`, le STOCKE dans `state:anwesen[pk].grund` (bord (3) du scenario : le F5 de Kevin entre 06:02 et 09:34 lui remontre `unentschuldigt`, pas un ecran vide), l'AFFICHE sur la ligne, et ecrit la ligne de Verlauf avec vorher/nachher — append-only, les deux etats coexistent. Le geste de 09:34 est le coeur du scenario : le statut ne bouge PAS (l'homme est absent dans les deux cas), c'est la QUALIFICATION qui change, et c'est elle qui separe l'homme qu'on sanctionne de l'homme qu'on plaint.",
+      "wo": "src/modules/durchfuehrung/logic.js (praesenzGrundFehler, praesenzAktion, praesenzWortlaut — logique pure, a cote d'ausfallGrundFehler et pour la meme raison : cet ecran n'est pas la seule porte de state:anwesen, le SAKRA ecrit aussi par App.jsx l.12096/12116) ; src/modules/durchfuehrung/components/PraesenzKontrolle.jsx (anwesenSetzen entierement reecrit l.280-337 ; l'affichage du motif l.339 et l.373)",
+      "beweis": "src/modules/durchfuehrung/__tests__/agenten-szenario-s05-praesenz-grund-und-spur.test.js — 21 cas, VERT. ① 🔴 abwesend sans motif est refuse et la phrase dit pourquoi ; ② le vide sous SIX formes (undefined, null, \"\", espaces, tabulation, sauts de ligne) est refuse ; ③ 🟢 anwesend n'exige rien, et un statut inconnu ne se met pas a reclamer un motif de son cru ; ④ le motif de Kevin passe ; ⑤ MEME EXIGENCE que le constat voisin `ausfallGrundFehler` — la maison ne demande pas deux poids ; ⑥ le premier constat s'appelle `praesenz_gesetzt` ; ⑦ 09:34 le MOTIF change et le statut non : `praesenz_korrigiert` (le coeur du scenario) ; ⑧ le statut qui change est aussi une correction ; ⑨ un clic sans effet n'ecrit RIEN, et un espace surnumeraire n'invente pas une correction (n°319/n°320) ; ⑩ sans statut la fonction ne devine rien ; ⑪ l'avant et l'apres se relisent EN CLAIR, statut ET motif, et ils different ; ⑫ le vide se dit « — » ; ⑬-⑳ la chaine a l'ecran : la regle appelee AVANT l'ecriture du magasin, frage() en pflicht avec tt() sur titel et okLabel, le motif stocke, le motif lu sur la ligne (et lu sur un OBJET — state:anwesen porte encore d'anciennes entrees en chaine nue, App.jsx l.12110), la ligne de Verlauf avec vorher/nachher/grund/akteur, PAS de seconde ligne sur un mois clos (korrekturFreigabe ecrit deja la sienne), la garde n°239 non desarmee, et le nouveau contrat de `korrekturFreigabe` compatible avec ses deux appelants."
+    },
+    {
+      "was": "`korrekturFreigabe` REND MAINTENANT LE MOTIF QU'ELLE VIENT D'EXIGER. Sans ce fil, une absence saisie dans un mois CLOS aurait pose DEUX fois la meme question (celle du §5.2 pour le Verlauf, puis celle de l'absence pour le dossier). Elle rend `grund || true` : ses deux appelants la lisent en booleen (`!await korrekturFreigabe(...)`) et une chaine non vide est vraie — le contrat d'avant tient au mot pres, y compris pour `istSetzen` que je n'ai pas touche.",
+      "wo": "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx l.189 (`return grund || true;`)",
+      "beweis": "Meme banc, cas ⑳ : `return grund || true;` present ET l'appel d'`istSetzen` (`&& !await korrekturFreigabe(g, { feld: \"ist_\" + feld`) intact. Les 4 bancs voisins de src/modules/durchfuehrung restent VERTS."
+    },
+    {
+      "was": "LA MAISON RECLAMAIT L'AU, ELLE N'EN ACCUSAIT PAS RECEPTION. `AbwesenheitWaechter` sonne a 3, 7 et 14 jours (« AU-Bescheinigung seit zwei Wochen offen »), et `raeumeAuf({praefix:\"au-fehlt:\"})` retire la relance des que la piece est la. Mais l'ARRIVEE elle-meme ne se disait a personne : `nachreichen` ecrivait le fichier, l'Antrag et la ligne de Verlauf `au_nachgereicht` — et pas une cloche. La cloche du bureau passait donc d'un rappel a RIEN, et qui n'avait pas ce dossier en main ne savait pas que le papier etait entre. Signature d'echec du scenario, mot pour mot : « aucune cloche chez la Verwaltung ». Ajout de la cloche `au_eingegangen` a `dispo:verwaltung`, texte qui dit LE FAIT (nom + periode : « Piotr Kowal · 11.09.2026 »), id DETERMINISTE `au-eingegangen:<antragId>` (on remplace, on n'empile pas), priorite `info` — c'est un accuse de reception, pas une alarme, et user le mot « wichtig » ici l'affaiblirait la ou il compte. Elle part APRES le verdict d'ecriture (n°119) et son echec est rattrape : une cloche qui casse ne doit pas defaire un fichier deja enregistre.",
+      "wo": "src/modules/abwesenheit/components/AbwesenheitenView.jsx (import de notificationsRepository ; l'emission dans `nachreichen`, juste apres logEreignis)",
+      "beweis": "src/modules/abwesenheit/__tests__/agenten-szenario-s05-au-eingegangen-glocke.test.js — 11 cas, VERT. ① sende() appele dans le depot, `an: \"dispo:verwaltung\"` ; ② le module est bien importe (une cloche non importee ne sonne pas) ; ③ typ et titre ; ④ le texte porte QUI et QUAND ; ⑤ id deterministe ; ⑥ `ziel:{view:\"abwesenheiten\"}` — jamais de clic mort (A5) ; ⑦ priorite `info` ; ⑧ l'echec est rattrape ; ⑨ elle sonne APRES `if (!ok) return` ; ⑩ la ligne `au_nachgereicht` et ses `dateien:[fileId]` n'ont pas bouge ; ⑪ le second depot reste refuse (n°119 / A6 la repetition) — verifie sur donnees reelles, pas sur le texte de la source."
+    }
+  ],
+  "deja_repare_par_un_voisin": [
+    "LE BLOCAGE DE S04 ET DE S05 — LA PRAESENZ-KONTROLLE N'AVAIT PAS DE SELECTEUR DE SEMAINE. Le mesureur l'ecrit deux fois (« Freitag 11.09 (KW37) inaccessible aujourd'hui », « Aucun selecteur de semaine »). C'etait exact et c'etait le seul vrai `ecran_manquant` du rendu : App.jsx montait le WeekPicker sur `[\"plan\",\"bilanz\",\"wa\",\"unbest\",\"fuel\",\"material\",\"ln\"]` — `durchfuehrung` etait la SEULE vue dependante de `week` absente de cette liste, si bien que l'ecran affichait « Keine zaehlenden Schichten in dieser Woche » sans offrir aucun moyen d'en changer. Trouve DEJA CORRIGE a l'ouverture du fichier (App.jsx l.2384 porte maintenant `\"durchfuehrung\"`), par le correcteur de S04 selon toute vraisemblance. Non refait, non touche — signale ici pour que la chaine soit lisible : sans lui, aucune des cellules de S05 n'est jouable a l'ecran."
+  ],
+  "faux_rouges": [
+    {
+      "was": "Lohn-Monat Piotr : 0,00 EUR ce jour (Krank non paye Teilzeit)",
+      "verdict": "LA REGLE EXISTE ET ELLE EST JUSTE — non lue par le mesureur, pas defaillante. src/modules/lohn/nachweis.js l.302 : « n°64 (standard) + n°104 (reglable) : le Krank n'est PAYE qu'en Vollzeit », et l.334-335 en tire meme la consequence sur l'Ist (« Lili en Teilzeit 80 h travaille 72 h et est malade 8 h ; le Krank n'etant pas paye en Teilzeit (n°64), l'Ist tombait a 72 »). La Lohnart 1002 (KATEGORIE_LOHNART, logic.js l.869) ne s'emet donc pas pour un Teilzeit. Rien a reparer ici."
+    },
+    {
+      "was": "Wochenplan : la Schicht reste planifiee, l'homme reste dans le Kasten marque absent",
+      "verdict": "vrai par construction, et RENFORCE par ma correction : la presence vit dans `state:anwesen`, une table a part, cle `Einsatz.id` ; rien dans `anwesenSetzen` ne touche au plan. Marquer absent n'a jamais pu retirer l'homme du Kasten. Non lue."
+    },
+    {
+      "was": "Fuhrpark H-JS 412 : 3 occupants au lieu de 4 · Fahrgemeinschaft : 1 siege libere",
+      "verdict": "module non visite par le mesureur (temps). Je ne rends pas un verdict sur du code non joue a l'ecran — voir `offen` : la question de fond (une absence doit-elle DEDUIRE un siege d'une FG deja partie ?) n'est pas tranchee dans la maison et ne se tranche pas depuis ce siege."
+    },
+    {
+      "was": "Bestaetigung : la confirmation §3.4 de S02 reste verte avec la mention d'absence a cote",
+      "verdict": "non lue. Le mecanisme est per-cellule par construction (`gleicherFingerprint` sur {d,u,b,t,f}, lib/woche.js) : une presence ecrite dans `state:anwesen` n'entre dans aucune empreinte de Schicht et ne peut donc pas defaire une confirmation. Les deux faits coexistent, c'est bien ce que le scenario attend."
+    }
+  ],
+  "offen": [
+    "DOCTRINE, PAS ARGENT — LE MOTIF D'ABSENCE EST-IL UN TEXTE LIBRE OU UNE LISTE ? J'ai pose un TEXTE LIBRE (`frage` + `eingabe.pflicht`), parce que c'est ce que le terrain de S05 ecrit (« Kevin met `unentschuldigt · nicht erschienen` », puis « Krank (AU) ») et parce que la liste fermee du voisin (`AUSFALL_GRUENDE`, six motifs) ne contient NI « unentschuldigt » NI « Krank (AU) ». Mais la maison a deja paye une fois le prix du texte libre : un motif tape a la main ne se compte pas, ne se filtre pas, et ne se traduit pas. Question a Wilfrid : faut-il une liste `ABWESENHEIT_GRUENDE` (unentschuldigt / krank gemeldet / Krank mit AU / entschuldigt / verspaetet / unbekannt) avec un champ libre EN PLUS, sur le modele exact d'`ausfallGrundFehler` (grundId + notiz) ? Chiffres : 1 champ libre pose aujourd'hui, 6 motifs disponibles chez le voisin, 0 motif d'absence au catalogue.",
+    "DOCTRINE — L'ABSENCE ET LE CONSTAT DE SCHICHT SONT DEUX PORTES QUI NE SE PARLENT PAS. La Praesenz-Kontrolle ecrit `state:anwesen` (qui etait la) ; le Durchfuehrungs-Board ecrit `state:durchfuehrung` (la Schicht a-t-elle eu lieu, et est-elle payee). Marquer Piotr `abwesend` ne met PAS sa Schicht en `nicht_durchgefuehrt` et ne retire donc PAS sa paie — c'est deux gestes, deux ecrans, deux motifs. Dans S05 c'est le bon resultat (la Schicht du chantier a bien eu lieu, avec trois hommes), mais la question reste posee pour le cas ou l'absent est SEUL sur la Schicht. Je n'ai rien tranche et rien lie : lier ces deux portes ferait bouger de l'argent.",
+    "ARGENT, NON TRANCHE — LA FAHRGEMEINSCHAFT PARTIE A 04:45 AVEC UN SIEGE VIDE. L'impact attendu demande « 3 occupants · aucun km fantome » et « 1 siege libere, conducteur inchange » a 06:05, soit APRES le depart du vehicule. Aucune porte de la maison ne recalcule aujourd'hui l'equipage d'une FG a partir d'une absence constatee le matin meme, et en construire une toucherait au partage des couts de trajet. Chiffres pour Wilfrid : H-JS 412, 4 places reservees, 1 absent constate a 05:55 — le km parcouru est le meme, seule la repartition change. A trancher avant qu'un correcteur ne l'invente.",
+    "ROUGE ETRANGER, PAS LE MIEN — src/modules/verlauf/__tests__/k1676-aktionen-sprechen-sechs-sprachen.test.js ② est ROUGE sur le code `foto_verschoben`, emis par src/modules/dateien/repository.js et absent d'AKTION_LABEL. Deja signale par le correcteur de S03 ; il lui faut son libelle allemand PLUS ses cinq traductions, et i18n ne s'edite pas depuis ce siege. Non touche. (Le rouge connu n158 ⑩ sur verwaltung.psaLieferungStornieren n'est pas apparu dans mon perimetre.)",
+    "NON JOUE FAUTE D'ECRAN, PAS FAUTE DE CODE — la cellule « Notation : 1 evenement de Schuldfrage ouvert a 06:02 puis referme a 09:34 avec le motif medical ». Rien dans la Praesenz-Kontrolle n'ouvre aujourd'hui un evenement de Notation quand une absence est constatee sans motif valable. C'est un CHAINAGE, pas une porte manquante : la Notation existe (module notation), l'absence existe maintenant avec son motif. Faut-il que « unentschuldigt » declenche automatiquement une Schuldfrage ? C'est une decision qui donne une note a un homme — la maison ne l'automatise nulle part ailleurs. Rendu a Wilfrid plutot qu'invente."
+  ],
+  "fichiers": [
+    "C:/Users/wilfr/josan-app/src/modules/durchfuehrung/logic.js",
+    "C:/Users/wilfr/josan-app/src/modules/durchfuehrung/components/PraesenzKontrolle.jsx",
+    "C:/Users/wilfr/josan-app/src/modules/abwesenheit/components/AbwesenheitenView.jsx",
+    "C:/Users/wilfr/josan-app/src/modules/durchfuehrung/__tests__/agenten-szenario-s05-praesenz-grund-und-spur.test.js",
+    "C:/Users/wilfr/josan-app/src/modules/abwesenheit/__tests__/agenten-szenario-s05-au-eingegangen-glocke.test.js"
+  ],
+  "tests_verts": true,
+  "tests": "npx vitest run src/modules/durchfuehrung src/modules/abwesenheit src/modules/notifications src/modules/verlauf --no-file-parallelism -> 71 fichiers, 867 tests, 866 VERTS. Le seul rouge est l'ETRANGER deja connu (k1676 ② / foto_verschoben, travail d'un autre correcteur). Mes deux bancs neufs : 21 + 11 cas, VERTS. npx eslint sur les 5 fichiers -> VERT, aucune sortie.",
+  "i18n_manquant": [
+    {
+      "de": "Abwesenheit festhalten — Grund ist Pflicht",
+      "fr": "Consigner l'absence — le motif est obligatoire",
+      "en": "Record absence — reason is mandatory",
+      "tr": "Devamsızlığı kaydet — gerekçe zorunludur",
+      "pl": "Zapisz nieobecność — powód jest obowiązkowy",
+      "ro": "Înregistrează absența — motivul este obligatoriu"
+    },
+    {
+      "de": "Grund der Abwesenheit korrigieren",
+      "fr": "Corriger le motif de l'absence",
+      "en": "Correct the reason for the absence",
+      "tr": "Devamsızlık gerekçesini düzelt",
+      "pl": "Popraw powód nieobecności",
+      "ro": "Corectează motivul absenței"
+    },
+    {
+      "de": "Ohne Grund ist eine Abwesenheit kein Befund: der Grund steht im Verlauf, im Lohn und in der Personalakte.",
+      "fr": "Sans motif, une absence n'est pas un constat : le motif figure au Verlauf, dans la paie et dans le dossier personnel.",
+      "en": "Without a reason an absence is not a finding: the reason appears in the history, in payroll and in the personnel file.",
+      "tr": "Gerekçesiz bir devamsızlık tespit sayılmaz: gerekçe geçmişte, bordroda ve özlük dosyasında yer alır.",
+      "pl": "Bez powodu nieobecność nie jest ustaleniem: powód trafia do historii, do płac i do akt osobowych.",
+      "ro": "Fără motiv, o absență nu este o constatare: motivul apare în istoric, în salarizare și în dosarul de personal."
+    },
+    {
+      "de": "Der bisherige Grund bleibt im Verlauf stehen — er wird nicht überschrieben, sondern ergänzt.",
+      "fr": "Le motif précédent reste au Verlauf — il n'est pas écrasé, il est complété.",
+      "en": "The previous reason stays in the history — it is not overwritten, it is added to.",
+      "tr": "Önceki gerekçe geçmişte kalır — üzerine yazılmaz, tamamlanır.",
+      "pl": "Dotychczasowy powód pozostaje w historii — nie jest nadpisywany, lecz uzupełniany.",
+      "ro": "Motivul anterior rămâne în istoric — nu este suprascris, ci completat."
+    },
+    {
+      "de": "Warum fehlt die Person?",
+      "fr": "Pourquoi la personne est-elle absente ?",
+      "en": "Why is the person absent?",
+      "tr": "Kişi neden yok?",
+      "pl": "Dlaczego tej osoby nie ma?",
+      "ro": "De ce lipsește persoana?"
+    },
+    {
+      "de": "Abwesenheit speichern",
+      "fr": "Enregistrer l'absence",
+      "en": "Save absence",
+      "tr": "Devamsızlığı kaydet",
+      "pl": "Zapisz nieobecność",
+      "ro": "Salvează absența"
+    },
+    {
+      "de": "Grund korrigieren",
+      "fr": "Corriger le motif",
+      "en": "Correct the reason",
+      "tr": "Gerekçeyi düzelt",
+      "pl": "Popraw powód",
+      "ro": "Corectează motivul"
+    },
+    {
+      "de": "Grund der Abwesenheit",
+      "fr": "Motif de l'absence",
+      "en": "Reason for the absence",
+      "tr": "Devamsızlık gerekçesi",
+      "pl": "Powód nieobecności",
+      "ro": "Motivul absenței"
+    },
+    {
+      "de": "Grund ist Pflicht — eine Abwesenheit ohne Grund ist kein Befund",
+      "fr": "Le motif est obligatoire — une absence sans motif n'est pas un constat",
+      "en": "Reason is mandatory — an absence without a reason is not a finding",
+      "tr": "Gerekçe zorunludur — gerekçesiz devamsızlık tespit değildir",
+      "pl": "Powód jest obowiązkowy — nieobecność bez powodu nie jest ustaleniem",
+      "ro": "Motivul este obligatoriu — o absență fără motiv nu este o constatare"
+    },
+    {
+      "de": "gesetzt",
+      "fr": "consigné",
+      "en": "recorded",
+      "tr": "kaydedildi",
+      "pl": "zapisane",
+      "ro": "înregistrat"
+    },
+    {
+      "de": "AU eingegangen",
+      "fr": "AU reçue",
+      "en": "Sick note received",
+      "tr": "Rapor alındı",
+      "pl": "Zwolnienie wpłynęło",
+      "ro": "Certificat medical primit"
+    }
+  ],
+  "css_manquant": [],
+  "notes": "TROIS PRECISIONS SUR LE i18n. (1) Le prefixe `praesenz_` existe DEJA dans AKTION_PRAEFIX (verlauf/aktionen.js l.674) : `praesenz_korrigiert` s'affichera « Präsenz: korrigiert » et « korrigiert » est deja au dictionnaire dans les cinq langues. Seul « gesetzt » manque — c'est pourquoi il figure dans i18n_manquant, isole. (2) Le titre de cloche « AU eingegangen » suit la convention de la maison : les titres de notification partent en allemand brut (verwaltung/repository.js en compte une douzaine), je ne l'ai pas changee unilateralement — la traduction est fournie pour le jour ou la maison tranchera. (3) Les neuf phrases d'ecran passent toutes par tt() dans le code ; elles sont donc VISIBLES par la garde i18n.coverage et attendent seulement leurs entrees. CE QUE JE N'AI PAS FAIT, VOLONTAIREMENT : je n'ai pas touche a `App.jsx` — la seule ligne qui l'aurait exigee (le WeekPicker sur `durchfuehrung`) etait deja corrigee par un voisin quand j'ai ouvert le fichier, et les deux autres portes d'ecriture de `state:anwesen` (App.jsx l.12096 et l.12116, le SAKRA qui pointe pour lui-meme et pour son equipe) n'entrent pas dans S05 — c'est Kevin qui fait l'appel, depuis la Praesenz-Kontrolle. Elles restent SANS motif et SANS trace : c'est la meme famille, et c'est le prochain pas evident si Wilfrid veut la fermer entierement. Je l'ai laisse ouvert plutot que d'editer un fichier partage pour une porte que le scenario ne joue pas."
+}

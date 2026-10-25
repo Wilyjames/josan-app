@@ -1,0 +1,106 @@
+{
+ "tor": "fahrgemeinschaftRepository.fahrerZurueck",
+ "herkunft": "src/diagnose/gate-sweep.json#fahrgemeinschaftRepository.fahrerZurueck (src/modules/fahrgemeinschaft/repository.js:478)",
+ "gestenSansRecette": 6,
+ "eingabeKeysFrequence": {
+  "maId": 6,
+  "datum": 6,
+  "akteur": 6,
+  "_zweitesOnglet": 1
+ },
+ "schirmHints": [
+  "einsatzleiter: durchfuehrung",
+  "master: verlauf",
+  "einsatzleiter: glocke",
+  "qm: durchfuehrung",
+  "gf: durchfuehrung",
+  "fahrgemeinschaft: durchfuehrung"
+ ],
+ "exemplePassage": {
+  "id": "2026-11-29|einsatzleiter|passage|fahrgemeinschaftRepository.fahrerZurueck#kontrolle",
+  "akteur": {
+   "profil": "einsatzleiter",
+   "konto": "p-rolle-einsatzleiter"
+  },
+  "eingabe": {
+   "maId": "m01",
+   "datum": "2026-11-29",
+   "akteur": "Marek Wolf"
+  },
+  "erwartet": {
+   "ergebnis": "ok",
+   "werte": [
+    {
+     "was": "écritures après deux appels en vol",
+     "wert": 1
+    }
+   ]
+  },
+  "text": "Marek Wolf : le conducteur constaté absent reprend sa place sur les Fahrten manuelles (fahrerFehlt levé, fahrerId rendu) (fahrgemeinschaftRepository.fahrerZurueck), passage du geste"
+ },
+ "varianten": [
+  {
+   "id": "2026-11-29|einsatzleiter|passage|fahrgemeinschaftRepository.fahrerZurueck#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "maId",
+    "datum",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-11-29|qm|falscher-akteur|fahrgemeinschaftRepository.fahrerZurueck#kontrolle",
+   "profil": "qm",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "maId",
+    "datum",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-11-29|gf|veraltet|fahrgemeinschaftRepository.fahrerZurueck#kontrolle",
+   "profil": "gf",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "maId",
+    "datum",
+    "akteur",
+    "_zweitesOnglet"
+   ]
+  },
+  {
+   "id": "2026-11-29|einsatzleiter|ohne-r2|fahrgemeinschaftRepository.fahrerAusgefallen#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "ok",
+   "eingabeKeys": [
+    "maId",
+    "datum",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-11-30|fahrgemeinschaft|recht-entzogen|fahrgemeinschaftRepository.fahrerZurueck#kontrolle",
+   "profil": "fahrgemeinschaft",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "maId",
+    "datum",
+    "akteur"
+   ]
+  },
+  {
+   "id": "2026-12-03|einsatzleiter|monat-zu|fahrgemeinschaftRepository.fahrerZurueck#kontrolle",
+   "profil": "einsatzleiter",
+   "ergebnis": "refus",
+   "eingabeKeys": [
+    "maId",
+    "datum",
+    "akteur"
+   ]
+  }
+ ],
+ "gestesDeScenarioAvecRecette": [],
+ "registre": []
+}

@@ -1,0 +1,286 @@
+{
+  "was": "Clause 377 — recette du lecteur sur le classeur de la Dispo",
+  "wann": "2026-10-07T14:01:21.166Z",
+  "klassor": "C:\\Users\\wilfr\\Downloads\\Einsatzplanung Dispo 2026 (3).xlsx",
+  "fenster": {
+    "von": "2026-10-05",
+    "bis": "2026-10-18"
+  },
+  "statistik": {
+    "gelesen": 1414,
+    "zugeordnet": 987,
+    "vorgeschlagen": 165,
+    "unbekannt": 40,
+    "struktur": 417,
+    "ohneZiel": 10,
+    "duplikate": 82
+  },
+  "absenzen": 4,
+  "wochen": [
+    {
+      "montag": "2026-10-05",
+      "kaesten": 20,
+      "zeilenDistinkt": 1,
+      "kaestenOhneZeile": 18,
+      "zeilen": 19,
+      "personen": 144,
+      "offenePosten": 2,
+      "material": 18
+    },
+    {
+      "montag": "2026-10-12",
+      "kaesten": 7,
+      "zeilenDistinkt": 0,
+      "kaestenOhneZeile": 7,
+      "zeilen": 7,
+      "personen": 33,
+      "offenePosten": 33,
+      "material": 13
+    }
+  ],
+  "kontrollen": {
+    "offene-posten": {
+      "mot": "tous les postes ouverts (fonction sans nom). Ludwigshafen, Kaiserslautern, Neustadt et Göppingen arrivent sans un seul poste",
+      "stand": "behoben",
+      "treffer": [
+        {
+          "baustelle": "Ludwigshafen",
+          "kaesten": 1,
+          "offenePosten": 14
+        },
+        {
+          "baustelle": "Kaiserslautern",
+          "kaesten": 1,
+          "offenePosten": 4
+        },
+        {
+          "baustelle": "Neustadt",
+          "kaesten": 1,
+          "offenePosten": 3
+        },
+        {
+          "baustelle": "Göppingen",
+          "kaesten": 1,
+          "offenePosten": 8
+        }
+      ]
+    },
+    "sa-koordinator": {
+      "mot": "« SA ( KOORDINATOR ) » : Antoine Kamdem disparaît de Lohr am Main (A639419)",
+      "stand": "behoben",
+      "person": "Kamdem",
+      "gefunden": [
+        {
+          "baustelle": "Lohr Am Main",
+          "funktion": "SA",
+          "anr": [
+            "A639419",
+            "A639419",
+            "A639419",
+            "A639419"
+          ]
+        },
+        {
+          "baustelle": "Lohr Am Main",
+          "funktion": "SA",
+          "anr": [
+            "A639419",
+            "A639419",
+            "A639419",
+            "A639419"
+          ]
+        },
+        {
+          "baustelle": "Lohr Am Main",
+          "funktion": "SA",
+          "anr": [
+            "A639419",
+            "A639419",
+            "A639419",
+            "A639419"
+          ]
+        },
+        {
+          "baustelle": "Lohr Am Main",
+          "funktion": "SA",
+          "anr": [
+            "A639419",
+            "A639419",
+            "A639419",
+            "A639419"
+          ]
+        },
+        {
+          "baustelle": "Lohr Am Main",
+          "funktion": "SA",
+          "anr": [
+            "A639419",
+            "A639419"
+          ]
+        },
+        {
+          "baustelle": "Lohr Am Main",
+          "funktion": "SA",
+          "anr": [
+            "A639419",
+            "A639419"
+          ]
+        }
+      ]
+    },
+    "drei-personen": {
+      "mot": "« Fahrer » Foko Yannick (Niederbrechen), « Scheibensteller ? » Blend Lushaku, « BED Zöllner » Honore Kaptuemen Nzoupet : trois personnes perdues",
+      "stand": "behoben",
+      "einzeln": [
+        {
+          "stand": "behoben",
+          "person": "Foko",
+          "gefunden": [
+            {
+              "baustelle": "Niederbrechen/Bad Camberg",
+              "funktion": "",
+              "anr": [
+                "A837457"
+              ]
+            },
+            {
+              "baustelle": "( FSG ) Bf Lambrecht (Pfalz)",
+              "funktion": "HELFER",
+              "anr": [
+                "A830746"
+              ]
+            }
+          ]
+        },
+        {
+          "stand": "behoben",
+          "person": "Lushaku",
+          "gefunden": [
+            {
+              "baustelle": "FSG (NW)",
+              "funktion": "",
+              "anr": [
+                "A831495",
+                "A831495"
+              ]
+            },
+            {
+              "baustelle": "FSG (NW)",
+              "funktion": "",
+              "anr": [
+                "A831495",
+                "A831495"
+              ]
+            },
+            {
+              "baustelle": "(FSG) ESTW Landstuhl",
+              "funktion": "SIPO",
+              "anr": []
+            },
+            {
+              "baustelle": "(FSG) ESTW Landstuhl",
+              "funktion": "SIPO",
+              "anr": []
+            },
+            {
+              "baustelle": "(FSG) ESTW Landstuhl",
+              "funktion": "SIPO",
+              "anr": []
+            },
+            {
+              "baustelle": "(FSG) ESTW Landstuhl",
+              "funktion": "SIPO",
+              "anr": []
+            }
+          ]
+        },
+        {
+          "stand": "behoben",
+          "person": "Kaptuemen",
+          "gefunden": [
+            {
+              "baustelle": "(FSG) Gelnhausen 5.17",
+              "funktion": "400 ATWS BED",
+              "anr": []
+            },
+            {
+              "baustelle": "(FSG) Gelnhausen 5.17",
+              "funktion": "400 ATWS BED",
+              "anr": []
+            },
+            {
+              "baustelle": "(FSG) Gelnhausen 5.17",
+              "funktion": "400 ATWS BED",
+              "anr": []
+            },
+            {
+              "baustelle": "(FSG) Gelnhausen 5.17",
+              "funktion": "400 ATWS BED",
+              "anr": []
+            }
+          ]
+        }
+      ]
+    },
+    "excel-uhrzeit": {
+      "mot": "une heure saisie en heure Excel (Offenbach, E30) arrive en « 0.875 »",
+      "stand": "behoben",
+      "geprueft": "aucune Uhrzeit en fraction de jour, et Offenbach porte une heure",
+      "offenbach": [
+        {
+          "baustelle": "Bf Offenbach (Main) Hbf",
+          "uhrzeit": "21:00"
+        }
+      ]
+    },
+    "material": {
+      "mot": "« FA 55 M », « FA 60 M », « FA 300 M » et « ATWS 60 M » ne deviennent pas du matériel",
+      "stand": "behoben",
+      "gefunden": [
+        {
+          "mot": "FA 55 M",
+          "drilling": "fa|55|m",
+          "baustellen": [
+            "( FSG ) Bf Lambrecht (Pfalz)"
+          ]
+        },
+        {
+          "mot": "FA 60 M",
+          "drilling": "fa|60|m",
+          "baustellen": [
+            "( FSG ) NAH"
+          ]
+        },
+        {
+          "mot": "FA 300 M",
+          "drilling": "fa|300|m",
+          "baustellen": [
+            "( FSG ) Karlsruhe"
+          ]
+        },
+        {
+          "mot": "ATWS 60 M",
+          "drilling": "atws|60|m",
+          "baustellen": [
+            "Bf Offenbach (Main) Hbf",
+            "(FSG) Hanau Gelnhausen",
+            "( FSG ) Ludwigshafen"
+          ]
+        }
+      ],
+      "gelesenCount": 31
+    },
+    "nummernfelder": {
+      "mot": "SAP, Share-ID et Projekt Nr finissent en remarques au lieu de leurs champs",
+      "stand": "behoben",
+      "gefuellt": {
+        "sap": 10,
+        "shareId": 11,
+        "pnr": 2
+      },
+      "geduldet": []
+    }
+  },
+  "verdikt": "bereit",
+  "grund": ""
+}

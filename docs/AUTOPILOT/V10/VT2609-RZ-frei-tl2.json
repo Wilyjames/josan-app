@@ -1,0 +1,70 @@
+{
+  "joue_le": "2026-09-11T01:44:47.098Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-frei-teamleiter",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-teamleiter",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-09-27T09:00:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-frei-teamleiter",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session teamleiter connectée"
+        },
+        {
+          "ok": false,
+          "phrase": "2026-09-27|teamleiter|0 · Wochenbericht KW 39 ; Ziele ajustés ; Aufgabe bloquée → Eskalation : FAIL — un des trois volets (Wochenbericht, Ziel ajusté, Aufgabe bloquée → Eskalation) ne se relit pas"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_meine_aufgaben_meine_aufgaben": {
+          "wo": "gruppe",
+          "imGruppe": 1,
+          "imMenu": 31
+        },
+        "navi_wahl_koordination_ziele": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 31
+        },
+        "navi_wahl_koordination_alle_aufgaben": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 31
+        },
+        "navi_wahl_koordination_koordination": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 31
+        },
+        "geste:2026-09-27|teamleiter|0": {
+          "statut": "FAIL",
+          "lu": {
+            "bericht": {
+              "ok": false,
+              "envoye": true,
+              "relu": false,
+              "titel": "Wochenbericht KW 39 — Koordination (sonde VT2609)"
+            },
+            "ziel_ajuste": {
+              "ok": false,
+              "motif": "aucun Ziel connu du 24.09 trouvé à ajuster"
+            },
+            "aufgabe_bloquee_eskalation": {
+              "ok": false,
+              "pose": true,
+              "bloque": true,
+              "eskalation_lue": true,
+              "extrait": "Eskalation offen. ZIELE HEUTE 0/0 ZIELE WOCHE 0/0 AUFGABEN OFFEN 6 ÜBERFÄLLIG 1 Nicht alle Anfragen beantwortet: 5 Kraftstoff · 58 LN offen 🚨 ESKALATIONEN & RADAR (3) 📄 LN fehlt (7) Öffnen VT2609-B0"
+            }
+          },
+          "grund": "un des trois volets (Wochenbericht, Ziel ajusté, Aufgabe bloquée → Eskalation) ne se relit pas"
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}

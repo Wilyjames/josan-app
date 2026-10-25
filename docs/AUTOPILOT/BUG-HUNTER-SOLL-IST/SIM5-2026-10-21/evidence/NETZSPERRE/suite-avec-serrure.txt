@@ -1,0 +1,19 @@
+=== src/__tests__ ===
+     × ⑧ la table de jeu ne nomme que des liens du registre et des gestes qui existent 189ms
+     × ⑨ la table écrite est celle du registre, et celle du Drehbuch quand c'est le même Drehbuch 52ms
+ FAIL  src/__tests__/lauf4/liens.test.js > LAUF 4 · liens entre modules (Wortlaut 543) > ⑧ la table de jeu ne nomme que des liens du registre et des gestes qui existent
+ FAIL  src/__tests__/lauf4/liens.test.js > LAUF 4 · liens entre modules (Wortlaut 543) > ⑨ la table écrite est celle du registre, et celle du Drehbuch quand c'est le même Drehbuch
+ Test Files  1 failed | 1093 passed | 1 skipped (1095)
+      Tests  2 failed | 14056 passed | 10 skipped (14068)
+=== src/lib/__tests__ ===
+ Test Files  265 passed (265)
+      Tests  3837 passed (3837)
+=== src/data/__tests__ ===
+ Test Files  10 passed (10)
+      Tests  96 passed (96)
+=== src/modules ===
+     × chaque clé que l'app écrit elle-même tombe sous un préfixe admis 741ms
+ FAIL  src/modules/diagnose/__tests__/praefixliste-faellt-nicht-hinter-dem-code-zurueck.test.js > Le contrôle des clés suit le code, pas une photo > chaque clé que l'app écrit elle-même tombe sous un préfixe admis
+ Test Files  1 failed | 1243 passed (1244)
+      Tests  1 failed | 16000 passed (16001)
+SUITE TERMINEE

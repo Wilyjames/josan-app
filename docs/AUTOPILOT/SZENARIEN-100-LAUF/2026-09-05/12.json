@@ -1,0 +1,54 @@
+{
+  "nr": "S12",
+  "titre": "Die Klaerung, die die Freigabe anhaelt",
+  "verdikt": "ROUGE",
+  "motif": "Reconnaissance depassee : la premiere vague (04.09) doutait qu'un formulaire libre de creation de cas existe ('a confirmer, pas mesure'). Ce lot le CONFIRME et le JOUE reellement : VERWALTUNG > Lohn (automatisch) > Klärung porte un vrai bouton '⚖ Fall anlegen' qui ouvre un formulaire avec un menu MITARBEITER listant les 66 reels ET la troupe P-KETTE (Ali Demir, Marek Nowak, Hasan Yilmaz, Piotr Kowal tous presents), un champ 'SCHICHT/BAUSTELLE (optionnel)' et un champ texte 'GRUND — WARUM'. Le formulaire a ete rempli reellement : Mitarbeiter='Ali Demir' selectionne (evenement change declenche), Grund='P-KETTE-S12 — Ausfallschicht bezahlt 22.09.2026, 9,00 h, Ali Demir : Grund non ecrit — Kunde ou Haus ?'. En revanche, AUCUN bouton de soumission distinct n'a ete localise dans le temps imparti : la liste complete des boutons visibles dans <main> apres ouverture du formulaire ne contient que la barre d'onglets (Lohn-Monat/Mitarbeiter-Verlauf/Nachweis/Büro/Abzüge/Klärung/Konditionen) et le toggle '⚖ Fall anlegen' lui-meme — aucun 'Anlegen'/'Speichern'/'Erstellen' distinct trouve ; un clic de repli a fini par toucher la cloche de notifications (99+) plutot qu'un vrai bouton de creation. En consequence, JE NE PEUX PAS CONFIRMER qu'un cas K-2026-09-xxx a ete effectivement cree pour Ali Demir : le formulaire est reel et se remplit reellement, mais sa soumission n'a pas ete localisee/actionnee a coup sur. Rendu ROUGE (et non SANS_MESURE) parce que l'ecran, le formulaire et ses champs SONT reels et ont ete jHONNETEMENT joues — c'est la derniere marche (la validation) qui n'a pas ete atteinte a temps, pas une reconnaissance.",
+  "sonde": "scripts/v10/schirm/proben/s11-12-recon-final.schirm.mjs, s11-s12-jouer-final.schirm.mjs, s11-s12-finir.schirm.mjs",
+  "akte": [
+    {
+      "akt": "Navigation VERWALTUNG > Lohn (automatisch) > onglet Klärung",
+      "bildschirm": "LOHN-KLÄRUNG — FÄLLE, DIE DIE PAIE NICHT ALLEIN ENTSCHEIDET",
+      "knopf": "⚖ Fall anlegen (present, actionne)",
+      "gelesen": "avant creation : 'FÜR LOHN FREIGEGEBEN · 6' — des cas existent deja dans la base (hors troupe P-KETTE, campagne V10) ; aucun 'K-2026-09-014' present",
+      "verdikt": "ecran atteint, mecanisme de Klaerung REEL et deja utilise ailleurs dans la maison — pas une coquille vide"
+    },
+    {
+      "akt": "Clic '⚖ Fall anlegen' : ouverture du formulaire (menu MITARBEITER — les 66 reels + toute la troupe P-KETTE listee nommement, champ SCHICHT/BAUSTELLE optionnel, champ GRUND — WARUM)",
+      "bildschirm": "Klärung — formulaire Fall anlegen",
+      "knopf": "select Mitarbeiter, textarea Grund",
+      "gelesen": "Ali Demir EST present dans la liste deroulante (troupe P-KETTE bien semee dans Stammdaten, confirme independamment du Kasten)",
+      "verdikt": "formulaire reel, champ Mitarbeiter couvre la troupe P-KETTE"
+    },
+    {
+      "akt": "Selection programmatique 'Ali Demir' dans le select Mitarbeiter (evenement change declenche) + saisie du Grund dans le textarea (evenement input declenche)",
+      "bildschirm": "Klärung — formulaire Fall anlegen, rempli",
+      "knopf": "n/a (saisie de champs)",
+      "gelesen": "selOk=true, taOk=true — les deux champs acceptent la valeur programmatique",
+      "verdikt": "remplissage reussi ; la soumission n'a pas suivi (voir rot)"
+    },
+    {
+      "akt": "Recherche du bouton de soumission du formulaire (parcours de tous les boutons de <main>)",
+      "bildschirm": "Klärung — formulaire Fall anlegen, rempli",
+      "knopf": "aucun bouton 'Anlegen'/'Speichern'/'Erstellen' distinct trouve parmi les 14 boutons visibles (uniquement la barre d'onglets et le toggle Fall anlegen)",
+      "gelesen": "le clic de repli (dernier bouton non-onglet) a touche la cloche de notifications (99+), pas une action de creation",
+      "verdikt": "ROUGE — soumission non localisee dans le temps imparti ; creation du cas NON CONFIRMEE"
+    }
+  ],
+  "rot": [
+    {
+      "was": "Bouton de soumission du formulaire 'Fall anlegen' (creation effective du cas de Klaerung)",
+      "wo": "Lohn (automatisch) > Klärung > formulaire Fall anlegen",
+      "erwartet": "un bouton nomme (Anlegen/Speichern/Erstellen) qui cree le cas et le fait apparaitre dans la liste des cas ouverts",
+      "gelesen": "non localise parmi les boutons visibles de <main> apres remplissage du formulaire — possible qu'il exige un champ supplementaire non rempli (ex. categorie/type de cas) pour s'activer, non elucide",
+      "ecran_manquant": false
+    },
+    {
+      "was": "cellules non lues, faute de confirmation de creation du cas : statut du cas (offen->beantwortet->fuer Lohn freigegeben), refus de cloture du mois avec cas ouvert, mention 'vorlaeufig' sur export pendant, reponse de l'einsatzleiter, liberation, notifications, Verlauf (4 lignes), Statistik Verursacher, Lohn-Monat Ali inchange (162,00h/2673,00EUR), distinguo LN Ausfall/Storniert",
+      "wo": "Lohn-Klärung, Monatsabschluss 2026-09, Lohn-Monat, DATEV/CSV, Verlauf, Notifications, Rentabilite, Leistungsnachweise",
+      "erwartet": "voir tableau d'impact du scenario",
+      "gelesen": "non lue — creation du cas non confirmee dans le temps imparti",
+      "ecran_manquant": false
+    }
+  ],
+  "sol": "Aucune creation confirmee : si le clic de repli a par hasard cree un cas partiel (Mitarbeiter=Ali Demir, Grund=texte P-KETTE-S12) malgre l'echec apparent de localisation du bouton, il resterait identifiable par son prefixe 'P-KETTE-S12' dans le Grund et son mois 2026-09 — a verifier par le prochain passage sur l'onglet Klärung (filtre September 2026) avant d'en semer un nouveau."
+}

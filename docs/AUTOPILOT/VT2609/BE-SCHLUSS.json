@@ -1,0 +1,186 @@
+{
+ "_lire": "Plan de la SEQUENCE FINALE du bloc BE, joue par scripts/v10/kampagne/be-schluss.mjs (voir BE-SCHLUSS.md). Staging seulement, jamais la production. Ordre : photo A, gestes armes de la fenetre (ceux qui n ecrivent que dans le magasin d abord, puis ceux qui ecrivent au dehors), destructeurs du master, restauration de A (deux passages puis le retour), relectures d apres restauration, controle final. Chaque etape : profil et anker (ceux de BE-PLAN.json), env (les variables de CETTE etape seulement), warum, schreibt (chaque element commence par « magasin », « hors-magasin », « rien » ou une cle state:/file:/plan:/app:), vor (« restauration » : joue avant la restauration, dans la fenetre ; « nachlesen » : joue apres elle). Facultatifs : rolle (reserve au squelette pour photo, zerstoerer, restauration, kontrolle ; un fragment l omet), pupitre et pupitre_optional (variables que le pupitre pose dans SON environnement, jamais ecrites ici), spieler, tag, uhr, cap_min (0 = sans cap), rang (dans la fenetre, un rang plus grand passe plus tard), nur_offen (sautee si deja PASS au registre). Les AUTRES agents n ecrivent PAS ce fichier : ils deposent un fragment docs/AUTOPILOT/VT2609/BE-SCHLUSS.d/<profil>.json (meme forme, cle « schritte »), que le conducteur fusionne par regle et que le banc src/__tests__/v10.be-schluss.test.js valide. Ce fichier est deja dans l ordre de jeu : le banc exige que la fusion ne le deplace pas.",
+ "stand": "24.09.2026, sur la tete 11d74544 (lots master-1..-4 et verwaltung-1/-2) ; 24.09.2026 apres 08eca24f : la sortie d usine entre en dernier destructeur, staging seulement (decision de Wilfrid), avec son second temps en tete des relectures ; corrigee apres c79ac501 : aucun point de retour clique ; 24.09.2026 sur 4ac86e3f : la PHOTO A DES TABLES (be_schluss_photo, staging seulement) est prise par le conducteur juste apres la photo A et rendue apres la restauration de A, empreintes comparees ; le backfill entre en premier destructeur.",
+ "schritte": [
+  {
+   "profil": "master",
+   "anker": "master-backup-herunterladen",
+   "rolle": "photo",
+   "env": {},
+   "vor": "restauration",
+   "cap_min": 60,
+   "warum": "Photo A. La sauvegarde complete de la maison est telechargee pour de bon (la seule des portes lourdes qui ne fait que LIRE le magasin), relue hors ligne dans le fichier (enveloppe, poids, binaires, septembre clos avec sa photo de cloture, comptes du Verlauf) et inscrite dans SEQUENZ-STAND.json avec son empreinte. Le conducteur exige lu.photo_a.sequenz_bereit === true, un fichier d etat qui nomme la meme empreinte et photoAusStand({ fuerZerstoerung: true }) ; sinon il s arrete, et rien n a ete touche.",
+   "schreibt": ["magasin: une ligne backup_erstellt au Verlauf (backupSpur)"]
+  },
+  {
+   "profil": "master",
+   "anker": "master-sperrregel",
+   "env": { "JOSAN_BE_SPERRREGEL": "1" },
+   "vor": "restauration",
+   "warum": "Bascule de la Sperrregel pour toute la maison, aller puis retour dans la meme fonction (master-3), le regime d origine relu a l ecran avant le verdict. Hors sequence le geste reste BLOCKED : un regime strict pendant que d autres lots mesurent peindrait leurs gestes en rouge. Ici aucun autre jeu d ecran ne tourne, et la restauration de A efface les cloches nicht_planbar et les deux lignes dokumentregel_geaendert.",
+   "schreibt": ["magasin: regime de la Sperrregel (aller et retour)", "magasin: state:notifv2 (cloches nicht_planbar)", "magasin: state:eventlog (deux lignes dokumentregel_geaendert)"]
+  },
+  {
+   "profil": "verwaltung",
+   "anker": "verwaltung-sperrregel",
+   "env": { "JOSAN_V10_SCHLUSSSEQUENZ": "spielen" },
+   "vor": "restauration",
+   "warum": "La meme bascule sous le compte verwaltung (verwaltung-1). Sous JOSAN_V10_SCHLUSSSEQUENZ=spielen le geste joue l aller-retour entier, relit le radar « WER IST NICHT PLANBAR » et le regime revenu, et rend son verdict en un seul temps. Les cloches et les lignes du Verlauf qu il laisse partent avec la restauration de A.",
+   "schreibt": ["magasin: regime de la Sperrregel (aller et retour)", "magasin: state:notifv2 (cloches nicht_planbar)", "magasin: state:eventlog (deux lignes dokumentregel_geaendert)"]
+  },
+  {
+   "profil": "verwaltung",
+   "anker": "verwaltung-urlaub-vorlage",
+   "env": { "JOSAN_V10_SCHLUSSSEQUENZ": "spielen" },
+   "vor": "restauration",
+   "warum": "Premier temps (verwaltung-2) : le temoin PNG au nom marque devient le modele officiel de demande de conge, relu avant et apres rechargement, et l etat d avant est note dans le carnet scripts/v10/tmp/schluss-verwaltung-urlaub-vorlage.json. Le verdict attendu ici est BLOCKED « en attente de la restauration » : le PASS ne tombe qu a la relecture d apres restauration (etape jumelle plus bas). Si la porte d app urlaubVorlageEntfernen est en ligne (11d74544), le geste joue son aller-retour entier et rend PASS des ce temps.",
+   "schreibt": ["magasin: state:verwaltung (urlaubVorlage)", "magasin: file:urlaubvorlage-* et state:fileindex"]
+  },
+  {
+   "profil": "master",
+   "anker": "master-einladen",
+   "env": { "JOSAN_BE_EINLADEN": "1" },
+   "pupitre": ["JOSAN_BE_EINLADEN_EMAIL"],
+   "pupitre_optional": ["JOSAN_BE_EINLADEN_ROLLE"],
+   "vor": "restauration",
+   "warum": "Invitation d un acces Disposition au role le plus leger offert (jamais master ni chefin), relue : la ligne de l adresse apparue avec « ⏳ » et la ligne zugang_eingeladen au Verlauf (master-2). C est un geste qui SORT de la maison : un e-mail part, un compte nait dans l Auth du staging, et aucune restauration ne le reprend. D ou sa place apres tous les gestes qui n ecrivent que dans le magasin. L adresse a bruler est une decision de Wilfrid : sans JOSAN_BE_EINLADEN_EMAIL dans l environnement du conducteur, l etape est sautee et le journal le dit.",
+   "schreibt": ["hors-magasin: un compte « ⏳ Eingeladen » dans l Auth du staging et un e-mail d invitation vers l adresse du pupitre", "magasin: une ligne zugang_eingeladen au Verlauf"]
+  },
+  {
+   "profil": "master",
+   "anker": "master-journal-leeren",
+   "env": { "JOSAN_BE_JOURNAL_LEEREN": "1" },
+   "vor": "restauration",
+   "rang": 10,
+   "nur_offen": true,
+   "warum": "« Journal leeren » vide le journal technique du navigateur du profil master (tampon memoire et miroir localStorage, diagnose/errorLog.js), vrais bugs compris. Arme, la recette (master-1) recopie d abord TOUT le journal trouve dans lu (message, meta, horodatage), puis efface, et juge sur SA propre entree. Rien du serveur n est touche et aucune restauration n y peut rien : il passe en dernier des gestes. Saute s il est deja PASS (journal sans entree etrangere, joue dans un tour ordinaire).",
+   "schreibt": ["hors-magasin: le journal technique du navigateur du profil master (localStorage)"]
+  },
+  {
+   "profil": "master",
+   "anker": "master-backfill-tables",
+   "rolle": "zerstoerer",
+   "env": { "JOSAN_BE_BACKFILL": "1", "JOSAN_V10_SCHLUSSSEQUENZ": "spielen" },
+   "vor": "restauration",
+   "warum": "Backfill (« Tables aus KV befüllen »), decision de Wilfrid du 24.09 (« Oui, staging seul », photo A avant, restauration apres, jamais en production). PREMIER destructeur : il recopie le magasin dans les tables et le lit ENTIER, avant que les autres destructeurs ne le vident. Il n ecrit que des TABLES (reference : mitarbeiter, fahrzeuge, fuehrerscheine, fahrzeug_dokumente ; le lien profiles.mitarbeiter_uuid ; saisie : schichten, zuweisungen, kraftstoff, chats, notifications, leistungsnachweise) et en SUPPRIME (schichten, zuweisungen) : la photo A de l app ne les porte pas, la PHOTO A DES TABLES les rend apres la restauration de A. Le conducteur rejoue devant lui sa porte (schlussTor : hote staging et build servi, photo A intacte, restauration planifiee apres, photo A des tables en base, prise et pas rendue) et releve le compte des tables avant et apres. La recette (master-1) refuse hors du staging avant tout clic, hors d une fenetre ouverte et sans photo A des tables, refuse encore si un domaine du Lese-Umschalter lit les tables, et juge sur la ligne de compteurs que l ecran rend apres l appel.",
+   "schreibt": ["hors-magasin: les tables de reference et de saisie que l Edge Function backfill ecrit ou supprime, et leurs declencheurs (event_log, verbuchung, cloches) ; rendues a l identique par la photo A des tables (be_schluss_photo.photo_zurueck) apres la restauration de A, empreintes comparees"]
+  },
+  {
+   "profil": "master",
+   "anker": "master-mois-reouvrir",
+   "rolle": "zerstoerer",
+   "env": { "JOSAN_BE_MONAT_OEFFNEN_SEPT": "1" },
+   "vor": "restauration",
+   "warum": "Rouvre SEPTEMBRE 2026, le seul mois clos de la campagne (ferme le 04.10), et lui seul (master-4) : la recette refuse tout autre mois, exige la photo A intacte, recente et couvrant la sequence, verifie que le panneau rend les chiffres que A porte, releve les comptes EXACTS du Verlauf, puis rouvre avec son motif. La reouverture pose d elle-meme le point de retour du mois (monatOeffnenSicherung). Le lot ne referme jamais : refermer recalculerait la photo de cloture et graverait des livres « endgueltig ».",
+   "schreibt": ["magasin: state:monatsabschluss (2026-09 rouvert) et le point de retour du mois", "magasin: une ligne lohn_monat_wieder_geoeffnet au Verlauf"]
+  },
+  {
+   "profil": "master",
+   "anker": "master-backup-mois-reouvert",
+   "rolle": "zerstoerer",
+   "env": { "JOSAN_BE_MONAT_RUECKGAENGIG": "1" },
+   "vor": "restauration",
+   "warum": "Rend septembre clos EN RESTAURANT le point de retour que la reouverture vient de poser (master-2) : la ligne ↶ doit nommer 2026-09, porter le motif de master-mois-reouvrir et dater d apres son clic, sinon rien n est clique. C est un backupWiederherstellen complet (toute la maison revient a l instant d avant la reouverture), juge par les comptes exacts du Verlauf et par les chiffres de septembre relus a l ecran contre ceux de la photo A. Sans cap de duree : une restauration ne se coupe pas.",
+   "schreibt": ["magasin: toute la maison, reecrite a l instant d avant la reouverture ; septembre redevient clos"]
+  },
+  {
+   "profil": "master",
+   "anker": "master-speicher-freigeben",
+   "rolle": "zerstoerer",
+   "env": { "JOSAN_BE_SPEICHER_FREIGEBEN": "1" },
+   "vor": "restauration",
+   "warum": "Libere le binaire des LN d une semaine, et des AU et fiches de paie quand leur ligne a un bouton (master-3), seulement si la photo A porte TOUS ces binaires et le meme nombre de fichiers qu a l ecran : la restauration de A les reecrit. Preuve relue apres rechargement : la ligne de la semaine a disparu, les tuiles ont baisse d exactement ce qui a ete libere.",
+   "schreibt": ["magasin: file:<id> des pieces liberees mis a null", "magasin: state:ln, state:antraege, state:lohn (marque freigegeben)"]
+  },
+  {
+   "profil": "master",
+   "anker": "master-baustellen-waisen",
+   "rolle": "zerstoerer",
+   "env": { "JOSAN_BE_BAUSTELLEN_WAISEN": "1" },
+   "vor": "restauration",
+   "nur_offen": true,
+   "warum": "Balaye les donnees de chantiers qui ne sont plus dans les semaines du plan (master-2). Rien trouve : la porte dit sa phrase et c est un PASS. Trouve : arme, la recette efface Fuhrpark, Material, Kosten, Kraftstoff, Dateien et cloches de ces chantiers apres avoir exige la photo A, puis rebalaye. Place avant la remise a zero des tableaux, qui viderait ce qu il balaie et rendrait son verdict creux. Saute s il est deja PASS.",
+   "schreibt": ["magasin: les magasins par chantier (Fuhrpark, Material, Kosten, Kraftstoff, Dateien, notifications) des chantiers orphelins"]
+  },
+  {
+   "profil": "master",
+   "anker": "master-dashboards-zuruecksetzen",
+   "rolle": "zerstoerer",
+   "env": { "JOSAN_BE_DASHBOARDS_RESET": "1" },
+   "vor": "restauration",
+   "warum": "Vide les magasins operationnels (Schichten, Bestaetigungen, LN, Belege, Kraftstoff, Rechnungen, Chats, protocoles) en gardant Einsatzplanung, Stammdaten, Einstellungen, vehicules et inventaire (master-2) ; exige la photo A. Relu : la ligne dashboards_zurueckgesetzt au Verlauf et l entree d audit separee. Vient apres tous les gestes qui ont besoin du monde.",
+   "schreibt": ["magasin: les STATE_KEYS operationnels, sauf dispoprofiles, lohnkonfig, personalakte et qualis"]
+  },
+  {
+   "profil": "master",
+   "anker": "master-protokolle-leeren",
+   "rolle": "zerstoerer",
+   "env": { "JOSAN_BE_PROTOKOLLE_LEEREN": "1" },
+   "vor": "restauration",
+   "warum": "Vide state:eventlog et son archive, c est-a-dire le Verlauf, preuve durable de presque tous les autres lots (master-2) : il passe apres les autres destructeurs du magasin, juste avant la sortie d usine. Exige la photo A ; relu apres rechargement.",
+   "schreibt": ["magasin: state:eventlog et state:eventlog_archiv"]
+  },
+  {
+   "profil": "master",
+   "anker": "master-werksreset",
+   "rolle": "zerstoerer",
+   "env": { "JOSAN_BE_WERKSRESET": "1", "JOSAN_V10_SCHLUSSSEQUENZ": "spielen" },
+   "vor": "restauration",
+   "warum": "Sortie d usine, decision de Wilfrid du 24.09 (« Oui, staging seul », photo A avant, restauration apres, jamais en production). DERNIER destructeur : apres elle la maison est vide et la restauration de A suit immediatement. Le conducteur rejoue devant elle sa porte (schlussTor : hote staging et build servi, photo A intacte, restauration planifiee apres, photo A des tables en base, prise et pas rendue) et releve le compte des tables avant et apres elle (betriebsdaten_zaehlen, lecture seule) ; la photo A des tables les rend apres la restauration de A, et un ecart d empreinte est une ALARME TABLES, code 5. La recette (master-1) refuse hors du staging avant tout clic, hors d une fenetre ouverte (schluss.beruehrt vrai, schluss.restauriert faux) et sans photo A des tables, confirme avec son motif, attend le bouton rouvert, puis relit le toast (erreur citee ; photo de ce geste), la ligne de Verlauf werksreset seule du journal neuf et le Dateiindex vide. Elle ne clique pas le point de retour : wiederherstellung_tabellen ne rend pas les tables fidelement (BE-SCHLUSS.md) ; la photo A des tables le fait.",
+   "schreibt": ["magasin: les magasins de KOMPLETT_LEEREN (septembre rouvert compris), les magasins mixtes, le plan, les binaires file: et chat:konv:, tous portes par la photo A", "hors-magasin: les tables de saisie, que werksreset_tabellen veut vider (sur le staging du 24.09 l appel s arretait en entier, declencheur d immuabilite de ma_konto_bewegungen, 42501 ; le compte d avant et d apres le dit au journal) ; rendues a l identique par la photo A des tables apres la restauration de A ; restent une photo serveur des tables (sicherungen, sicherung_tabellen), la photo backup:werksreset:latest et l espace demo: vide (rephotographie a chaque allumage de la demo)"]
+  },
+  {
+   "profil": "master",
+   "anker": "master-backup-restaurer",
+   "rolle": "restauration",
+   "env": { "JOSAN_BE_BACKUP_WIEDERHERSTELLEN": "1" },
+   "vor": "restauration",
+   "warum": "Restauration de A, premier passage : c est le RETOUR de la sequence, et il se joue meme apres un FAIL de la fenetre. La photo presentee est celle du fichier d etat, empreinte recalculee (master-2). Preuve : le compte exact des lignes backup_wiederhergestellt vaut celui de A plus un, la ligne ↩ de la carte date d apres le clic, aucun bandeau d interruption. Sans cap de duree.",
+   "schreibt": ["magasin: toute la maison rendue a la photo A, plus la ligne de ce geste"]
+  },
+  {
+   "profil": "master",
+   "anker": "master-backup-restaurer",
+   "rolle": "restauration",
+   "env": { "JOSAN_BE_BACKUP_WIEDERHERSTELLEN": "1" },
+   "vor": "restauration",
+   "warum": "Restauration de A, second passage : il fait naitre le point de retour ↩ qui ramene a une maison DEJA rendue a A, de sorte que master-backup-rueckgaengig se prouve sans ramener la maison detruite. Si le premier passage n a pas rendu PASS, celui-ci en est la reprise, et le retour n est alors pas joue.",
+   "schreibt": ["magasin: toute la maison rendue a la photo A, plus la ligne de ce geste"]
+  },
+  {
+   "profil": "master",
+   "anker": "master-backup-rueckgaengig",
+   "rolle": "restauration",
+   "env": { "JOSAN_BE_WIEDERHERSTELLUNG_RUECKGAENGIG": "1" },
+   "vor": "restauration",
+   "warum": "« Letzte Wiederherstellung rückgängig » : ramene a l instant d avant le second passage, c est-a-dire a A rendue par le premier (master-2 juge par les comptes exacts notes au clic du second passage). Joue seulement si les deux passages sont PASS ; s il ne rend pas PASS, le conducteur rejoue une restauration de A (reparation) avant toute relecture.",
+   "schreibt": ["magasin: toute la maison ramenee a l instant d avant le second passage"]
+  },
+  {
+   "profil": "master",
+   "anker": "master-werksreset",
+   "rolle": "nachlesen",
+   "env": { "JOSAN_V10_SCHLUSSSEQUENZ": "nachlesen" },
+   "vor": "nachlesen",
+   "warum": "Second temps de la sortie d usine, PREMIERE des relectures (avant qu un autre second temps ne pose ou ne retire quoi que ce soit) : le Verlauf porte exactement le compte de lignes werksreset de la photo A, septembre 2026-09 est clos avec les chiffres de sa photo de cloture, et le Dateiindex du serveur a la longueur de celui de la photo A. Ne se joue que si le premier temps a ete joue dans le meme lauf (carnet scripts/v10/tmp/schluss-master-werksreset.json).",
+   "schreibt": ["rien"]
+  },
+  {
+   "profil": "verwaltung",
+   "anker": "verwaltung-urlaub-vorlage",
+   "env": { "JOSAN_V10_SCHLUSSSEQUENZ": "nachlesen" },
+   "vor": "nachlesen",
+   "warum": "Second temps, apres la restauration (verwaltung-2) : la ligne « 📄 Urlaubsantrag-Vorlage » doit redire exactement l etat note au premier temps, et le temoin ne doit plus y etre. PASS seulement la. Ne se joue que si le premier temps a ete joue dans le meme lauf.",
+   "schreibt": ["rien en second temps (relecture) ; si la porte urlaubVorlageEntfernen est en ligne, la recette rejoue son aller-retour complet, qui pose et retire son temoin"]
+  },
+  {
+   "profil": "master",
+   "anker": "master-lupe-datei",
+   "rolle": "kontrolle",
+   "env": {},
+   "vor": "nachlesen",
+   "warum": "Controle final, lecture seule (master-2) : la Datei-Integritaet apres la restauration, ses trois compteurs recolles a ses propres listes (lignes mortes, doublons). C est le constat, a l ecran, que les binaires rendus par la photo A et l index des fichiers s accordent.",
+   "schreibt": ["rien"]
+  }
+ ]
+}

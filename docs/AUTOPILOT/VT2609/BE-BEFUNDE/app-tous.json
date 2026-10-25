@@ -1,0 +1,752 @@
+[
+ {
+  "profil": "mitarbeiter",
+  "datei": "src/legacy/App.jsx",
+  "befund": "LN « entfernen » detruit le fichier de TOUS les jours du Leistungszeitraum et n en oublie qu un. `upLn` ecrit la meme meta (meme fileId) sous lnKey(...) pour CHAQUE jour ou l homme a travaille sur cette Baustelle dans la periode. Le bouton « entfernen », lui, fait `sSet(\"file:\"+rec.fileId,null)` puis `delete nn[key]` pour le SEUL jour de la carte. Sur un LN couvrant plusieurs jours, les autres jours gardent st:\"hochgeladen\" et un fileId dont le binaire vient d etre efface : le LN-Management verra des pieces qui ne s ouvrent plus, sans un mot. Classe B (le fait passe, l ecran le rend faux). Non rencontre par ce lot, dont la Schicht du 07.10 est d un seul jour ; releve a la lecture de upLn et du bouton entfernen dans MaPlan."
+ },
+ {
+  "profil": "mitarbeiter",
+  "datei": "src/legacy/App.jsx",
+  "befund": "Deux blocs differents de la carte de Schicht portent la MEME classe `mc-ln` : le Leistungsnachweis et l Ist-Zeit. Rien ne les distingue qu un pictogramme place dans une chaine traduite. Un selecteur `.mc-ln button` de rang 0 tombe donc sur le LN quand on croit viser « Zeiten erfassen » (piege rencontre en ecrivant ce lot, contourne en s enfermant d abord dans la ligne qui porte « 🕒 »). Classe C, forme : deux choses de sens different sous un seul nom."
+ },
+ {
+  "profil": "mitarbeiter",
+  "datei": "scripts/v10/schirm/proben/_vt2609-gemeinsam.mjs",
+  "befund": "DEFAUT D INSTRUMENT, pas de l application, mais il peindra chaque lauf BE du profil mitarbeiter en rouge. `anfang()` ne reconnait un compte a profil unique que si `.side-nav` est rendue ; la coquille du Mitarbeiter rend `.maapp` et `nav.tabbar`, donc la garde ne prend pas, `assurerAdministrator` est appele, echoue, et pose l assertion fausse « Administrator actif ». `aufDerMaison`, dans le meme fichier, a deja recu cette lecture (« la coquille du Mitarbeiter ») ; `anfang` ne l a pas recue. Je n ai pas corrige : le fichier est partage et hors de mon lot."
+ },
+ {
+  "profil": "mitarbeiter",
+  "datei": "src/legacy/App.jsx (MaChat#sendDispo)",
+  "befund": "Le toast de confirmation du Disposition-Chat est une phrase allemande construite en dur, hors de tt() : toast(`Gesendet (${TOPICS[dtopic]}) — die zustaendige Stelle sieht es sofort`). Tout le reste de l ecran du Mitarbeiter passe par tt(), et sept des quinze hommes du monde portent une autre langue (tr, pl, ro, fr, en) : ils lisent la seule phrase allemande de leur ecran a l instant precis ou l app leur confirme un envoi. Classe C (le fait est juste, la forme ment sur la langue). Non corrige : ce lot n ecrit que son fichier de recettes."
+ },
+ {
+  "profil": "mitarbeiter",
+  "datei": "src/modules/anschlaege/components/MaAnschlaege.jsx:140",
+  "befund": "Le bouton « gelesen & verstanden ✓ » appelle an.alsGelesen(a.id) SANS try/catch et sans lire de verdict, alors que son voisin zurueckziehen (l.45-48) enveloppe son appel et dit le refus par un toast. Une signature qui echoue (hors ligne, 401, refus de la porte) ne dit donc RIEN a l homme : il croit avoir signe. C est exactement la famille du n°124 (« un refus muet vaut une panne »). Classe B."
+ },
+ {
+  "profil": "mitarbeiter",
+  "datei": "src/modules/chat/components/MaChatSchichten.jsx:115-139",
+  "befund": "oeffneGruppe et oeffneDirekt ne disent rien a l ecran quand la conversation ne se resout pas : sur une levee OU sur un null, ils font console.warn et return. La carte du fil est donc un bouton MORT et silencieux pour l homme, qui reappuie. Le commentaire du code assume le choix pour le null (« ecrire dans un fil fantome est pire que ne pas l ouvrir ») mais rien ne le lui DIT. Classe B. Ma recette rend FAIL avec ce motif exact si .chat-fil-head ne parait pas apres le clic."
+ },
+ {
+  "profil": "mitarbeiter",
+  "datei": "src/legacy/App.jsx (MaAntraege)",
+  "befund": "Deux listes distinctes portent la MEME classe .antr-list sur le meme ecran : d abord les reclamations de Leistungsnachweis (l.14845 environ), puis les demandes de l homme. Rien ne les distingue dans le DOM. Consequence mesurable cote instruments : le helper partage ligneAntragMitarbeiter (scripts/v10/schirm/proben/_vt2609-antraege-gemeinsam.mjs) fait document.querySelector(\".antr-list\") et lit donc la MAUVAISE liste des qu une reclamation de LN est ouverte. Classe D cote application, mais c est un faux rouge qui attend son heure cote recettes : mon lot lit toutes les .antr-list a la fois pour s en preserver."
+ },
+ {
+  "profil": "mitarbeiter",
+  "datei": "src/modules/material/components/MaterialMaBereich.jsx",
+  "befund": "Classe C, meme famille que le defaut n°291 deja repare a cote. Le motif est Pflicht pour la Teilannahme COMME pour le refus complet (repository.js l.515-516 : « Teilannahme: der Grund ist Pflicht »). L'ecran garde ce motif AVANT la fenetre pour le refus (l.292 : toast puis return, sans traverser la boite), mais la branche « ◐ Teilannahme bestätigen » (l.265-281) n'a AUCUN garde equivalent : elle appelle uebergabeBestaetigen, le magasin refuse, et l'homme ne l'apprend que par un toast qui s'efface. C'est mot pour mot ce que le commentaire du n°291 reproche a l'autre branche (« sur un chantier, il croit avoir refuse ») ; ici il croit avoir accepte une partie. La phrase qui nomme l'obligation est bien la (l.243) mais elle ne retient rien."
+ },
+ {
+  "profil": "mitarbeiter",
+  "datei": "src/modules/material/components/MaterialMaBereich.jsx",
+  "befund": "Classe C, cas de la decision §7.21 (7) « les 73 boutons desactives sans motif ». Le bouton « ✓ Alles annehmen » (l.255) est ferme pour DEUX raisons — la vue empruntee, et la photo du lieu de depose pas encore ouverte (fotoGeprueft) — mais son title ne porte que la premiere. Le commentaire l.245-254 affirme que la seconde « garde son mot d'origine, la phrase visible de la carte trois lignes plus haut » ; cette phrase (l.208, « Prüfe Foto, Material und Nachricht. Bestätige den Empfang erst danach. ») est une consigne, elle ne dit pas que le bouton est ferme NI pourquoi. Sur un banc comme a l'ecran, ce bouton gris se lit comme une porte absente."
+ },
+ {
+  "profil": "mitarbeiter",
+  "datei": "src/legacy/App.jsx",
+  "befund": "Classe D, asymetrie de classes dans la grille des Anträge (l.14831-14838). Quatre des huit entrees portent className=\"kf-entry\" (Kraftstoff, Leistungsnachweise, Schicht-Tausch, Vorschuss, Check-in) et quatre portent {...gesperrt}, qui vaut {} hors vue empruntee : Urlaub, Krankmeldung, Gespräch et Sonstiger Antrag n'ont donc AUCUNE classe. La mise en forme survit par le selecteur de descendance .antr-btns button (styles.js l.734), mais toute mesure, tout banc et toute recette ecrits sur .kf-entry manquent exactement ces quatre-la, sans rien dire. Le seul point d'accroche stable de ces quatre entrees est le data-testid, qui n'existe que sur une seule d'entre elles (antrag-sonstige)."
+ },
+ {
+  "profil": "mitarbeiter",
+  "datei": "scripts/v10/schirm/proben/_vt2609-gemeinsam.mjs (fonction anfang, l.54 a l.78)",
+  "befund": "CECI VA PEINDRE LE LAUF EN ROUGE MEME SI LES DIX GESTES PASSENT, et ce n est pas un defaut de l application. La branche « compte a profil unique » exige profil.nav, c est a dire une barre laterale .side-nav. Or un compte Mitarbeiter n en a JAMAIS : sa coquille est .maapp avec nav.tabbar, ce que aufDerMaison sait deja lire (commentaire explicite l.238 a l.244) mais que anfang n a pas recu. La condition est donc toujours fausse pour m01 a m15, assurerAdministrator est appele, ne trouve ni .side-nav ni bouton Administrator et rend false, et la recette montee rz-be-mitarbeiter.schirm.mjs ecrit o.ok(false, « Administrator actif ») a chaque lauf. C est un rouge de CADRE qui masque les vrais, exactement celui que le commentaire du 11.09 decrit pour les recettes Material. Le correctif tient en un mot dans la condition (ajouter la lecture maApp), mais ce fichier est partage et je n y touche pas."
+ },
+ {
+  "profil": "mitarbeiter",
+  "datei": "src/legacy/App.jsx, MaUnterkunftPanel l.13664 a l.13681 et MaFahrgemeinschaftPanel l.13734 a l.13751",
+  "befund": "Un signalement pose par le salarie ne laisse AUCUNE trace sur son ecran. Les deux portes ecrivent bien (unterkunftProblemMelden, fgProblemRepository.melden) et le toast nomme correctement les destinataires, mais ce toast vit 2 600 ms (TOAST_MS.ok) et rien ne le remplace : ni ligne dans la fiche, ni pastille, ni compteur. Cote Fahrgemeinschaft c est encore plus net, puisque « ⚠ Problem melden » ne change pas le statut et que la carte est donc rigoureusement identique avant et apres. Trente secondes plus tard, l homme ne peut plus savoir si son signalement est parti, ni s il a ete traite. Consequence directe pour la campagne : ces deux fonctions n ont aucune relecture d ecran durable, et une recette ne peut prouver son geste qu en guettant un toast. Classe C."
+ },
+ {
+  "profil": "mitarbeiter",
+  "datei": "src/legacy/App.jsx, MaProfil section 🎓 MEINE NACHWEISE, l.15038",
+  "befund": "Le bouton « × » d une ligne de Nachweis appelle directement setQualis(filter) : aucune question, aucun motif, aucune ligne au Verlauf. Une piece de la Personalakte (Sehtest, Tauglichkeit, attestation medicale) se supprime donc d un seul doigt, sur un telephone de chantier. Trente lignes plus haut, dans la MEME page, le retrait de la simple photo de profil passe par frage({gefahr:true, okLabel:« Ja, entfernen »}) (l.14939 a l.14943). Deux poids, deux mesures, et le plus lourd des deux gestes est le moins protege. Le document d Abbildung le releve deja dans son terme « Bords » ; je le confirme au code."
+ },
+ {
+  "profil": "mitarbeiter",
+  "datei": "docs/AUTOPILOT/V10/ABBILDUNG-JOSAN-COCKPIT-2026-09-05.html",
+  "befund": "la fiche mitarbeiter-neue-version décrit un écran d'avant le 06.09.2026 et cite en Sources un fichier qui n'existe pas, src/modules/pwa/components/NeueVersionBanner.jsx, dont l'absence est justement gardée par un banc (vt10f-client-update-und-kein-jetzt-senden.test.js l.49). L'APPLICATION a raison, c'est le document qui a un jour de retard : la fonction « bandeau de mise à jour » n'a pas d'écran et ne peut pas devenir verte tant que le registre des 191 pages la réclame. Le pupitre a le choix entre retirer la ligne du registre ou la marquer comme fonction retirée par décision"
+ },
+ {
+  "profil": "mitarbeiter",
+  "datei": "docs/AUTOPILOT/V10/ABBILDUNG-JOSAN-COCKPIT-2026-09-05.html",
+  "befund": "la fiche mitarbeiter-connexion renvoie à App.jsx:608-617 et App.jsx:1490-1500 pour mitarbeiter-sans-fiche ; dans le dépôt d'aujourd'hui ces deux passages vivent dans src/legacy/App.jsx aux lignes 733 et 1797-1806. Les numéros de ligne du document ne se suivent plus, seuls les noms (maStartZiel, FirstLogin, keine_akte) permettent de retrouver le code"
+ },
+ {
+  "profil": "einsatzleiter",
+  "datei": "src/legacy/App.jsx",
+  "befund": "L adresse saisie dans le Kasten (bande 📍, setAddr l.5067) n ecrit que block.addr ; elle n alimente jamais stammdaten.baustellenAdr, le carnet cle par NOM que setTitle (l.5021-5049) deplace au renommage. La clause de la fiche einsatzleiter-plan-kasten-nommer (deplacement de l adresse, ligne de Verlauf baustellen_adresse_verschoben) est donc INJOUABLE depuis le Wochenplan : elle ne se declenche que si le carnet a ete rempli ailleurs, et le seul ecran qui le remplit est Stammdaten (l.9970), absent de DISPO_ALLOW.einsatzleiter. Non corrige ; le geste est ecrit et rend PASS sur ce que l ecran offre vraiment (nom + adresse poses et relus apres rechargement), la clause hors de portee etant nommee dans lu.hinweis."
+ },
+ {
+  "profil": "einsatzleiter",
+  "datei": "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx",
+  "befund": "istSetzen (l.421-434) ecrit toujours st:\"ok\" sur state:ist, sans jamais consulter istToleranz. Une heure reelle saisie par le Bureau, meme tres eloignee du plan, n entre donc JAMAIS dans le bloc Cockpit IST-ZEITEN BESTAETIGEN (App.jsx l.3600 : istOffen ne retient que st===\"offen\") : le controle de tolerance n existe que pour la saisie du Mitarbeiter (MaPlan#saveIst, l.14042-14073). Consequence pour ce lot : l ancre einsatzleiter-cockpit-ist-zeiten n a aucune precondition fabricable sous le compte einsatzleiter. Non corrige ; la recette rend BLOCKED en nommant le geste manquant."
+ },
+ {
+  "profil": "einsatzleiter",
+  "datei": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:376-377",
+  "befund": "Le lien WhatsApp de LIGNE est offert meme quand la maison n a aucun numero pour l homme, et il fait quand meme monter son cran d escalade. La relance GROUPEE se garde (`zuErinnern.forEach(... if (tel) window.open ...)`, l.192-193) ; la ligne, elle, rend inconditionnellement `<a className=\"btn-wa sm\" href={waLink(tel, ...)} onClick={() => rueckRepository.erinnern(week.tag, [z.name]).then(ub.refresh)}>` des que `z.wartend > 0`. Or `waLink` (src/lib/format.js:230) rend `https://wa.me/?text=…`, SANS destinataire, quand le telephone est vide. Effet mesurable : le clic ouvre un WhatsApp sans personne au bout, et pourtant `erinnern` s ecrit, la stufe monte d un cran et la ligne peut atteindre « Eskalation Teamleitung » pour des rappels que personne n a jamais recus. Le monde VT2609 rend le cas systematique : aucun de ses quinze Mitarbeiter ne porte de champ `tel`. Classe C (le fait passe, l ecran propose une action qui ne peut pas aboutir et fausse le compteur d escalade). Correctif suggere, non applique : n afficher le lien de ligne que si `telOf(z.name)` est non vide, comme le fait deja la relance groupee, et laisser dans le cas contraire un refus qui NOMME l absence de numero."
+ },
+ {
+  "profil": "einsatzleiter",
+  "datei": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx:184-194",
+  "befund": "Le toast de la relance groupee compte les MITTEILUNGEN envoyees, pendant que l escalade s applique a TOUT LE MONDE. `add` n est rempli que pour les hommes que `maByName(sd, z.name)` retrouve dans les Stammdaten (`if (!m) return;`), mais `rueckRepository.erinnern(week.tag, zuErinnern.map(z => z.name))` monte le cran pour tous les `zuErinnern`. Le toast dit alors « Erinnerung gesendet — 12 MA · Stufe +1 » quand quinze lignes ont pris un cran : trois hommes escaladent sans avoir recu la moindre cloche, et l ecran affirme le contraire. Le cas se produit des qu une cellule du plan porte un nom qui n est pas (ou plus) dans les Stammdaten, ce qui est precisement la population que ce board existe pour rattraper. Classe D dans le monde VT2609 (les quinze noms sont tous aux Stammdaten), classe B des qu un nom orphelin traine au plan. Correctif suggere, non applique : n envoyer `erinnern` que pour les noms effectivement notifies, ou nommer dans le toast ceux qui n ont pas pu l etre."
+ },
+ {
+  "profil": "einsatzleiter",
+  "datei": "src/legacy/App.jsx",
+  "befund": "Écran WhatsApp, bouton « ✓ bestätigt » / « ↩ zurücknehmen » de l'en-tête (toggleConf, l.7920-7925) : les deux sens ne font pas le même travail. Le sens POSER n'écrit qu'un drapeau de semaine dans state:conf. Le sens RETIRER appelle en plus bestaetigungRepository.zuruecknehmen(week.tag,name), qui supprime l'entrée conf2 ENTIÈRE de cet homme pour cette semaine (repository.js:336-346) : tous les statuts jour par jour et tous les motifs d'Ablehnung qu'il avait posés lui-même disparaissent. Le geste n'a ni boîte de confirmation ni motif, et son libellé (« ↩ zurücknehmen ») annonce l'annulation du clic précédent, pas l'effacement de la semaine. Classe B : le fait passe, mais l'écran promet moins que ce qu'il détruit. Aucune correction faite ici ; la recette de ce lot s'interdit d'emprunter ce bouton et le dit dans son en-tête."
+ },
+ {
+  "profil": "einsatzleiter",
+  "datei": "docs/AUTOPILOT/V10/ABBILDUNG-JOSAN-COCKPIT-2026-09-05.html",
+  "befund": "La fiche einsatzleiter-durch-klaerung-lohn décrit comme « lacune tracée » l'absence des cinq codes lohnklaerung_* dans AKTION_LABEL. C'est faux aujourd'hui : src/modules/verlauf/aktionen.js porte huit entrées lohnklaerung_* (l.364 « Fall beantwortet », l.367 « Klärung angefragt », etc.). Le document est périmé sur ce point, pas l'application. Rien à corriger dans le code ; la recette ne se sert donc pas de cette phrase comme d'un attendu."
+ },
+ {
+  "profil": "einsatzleiter",
+  "datei": "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx",
+  "befund": "Le second constat de la même fiche tient toujours : un Planungs-Fall n'a aucune porte de CRÉATION à l'écran (il naît de rueckRepository.abwesenheitAbgleichen, appelé à la lecture du Wochenplan). Conséquence pour la couverture du bloc BE : la ligne einsatzleiter-unbest-fall-erledigt ne peut devenir verte qu'après une précondition posée hors de ce profil. Ce n'est pas un défaut de l'écran, c'est un fait de conception qui appartient au pupitre, et la recette le nomme dans son motif de BLOCKED."
+ },
+ {
+  "profil": "einsatzleiter",
+  "datei": "src/legacy/App.jsx:3451 et src/modules/unterkunft/components/UnterkunftBereich.jsx:133-151, UnterkunftHaeuser.jsx:180",
+  "befund": "Le domaine reglable SCHREIB_BEREICHE.unterkunft (roles.js:790) ne mord nulle part dans le module Unterkunft. App.jsx monte UnterkunftBereich sans lui passer data.stammdaten.schreibrechte, UnterkunftBereich ne le transmet ni a UnterkunftHaeuser ni a UnterkunftVertraege, et UnterkunftHaeuser appelle darfSchreiben(\"unterkunft\", drole) sans troisieme argument (UnterkunftVertraege accepte bien la prop schreibRechte, mais elle vaut toujours null). Le reglage que la Geschaeftsfuehrung pose dans les Stammdaten est donc lu par l ecran Fahrgemeinschaft (App.jsx:3457 passe schreibRechte) et ignore par l ecran Unterkunft : retirer ou accorder le droit unterkunft a un profil n a aucun effet sur les maisons, les Belegungen ni les Vertraege. Non corrige ici ; classe B (le fait passe, l ecran le rend faux). La recette du lot n en depend pas : l einsatzleiter est dans la liste standard du domaine, donc les boutons se rendent de toute facon."
+ },
+ {
+  "profil": "einsatzleiter",
+  "datei": "src/modules/lohn/components/BueroTab.jsx:376-409",
+  "befund": "Le bouton « ⬇ DATEV (Büro) » de l en-tete « 🏢 BÜRO-STUNDEN » n a AUCUNE garde de role, alors que les deux cartes de saisie juste en dessous (« ⚙ Büro-Konditionen », « 🕐 Büro-Tag erfassen ») et le bloc « prüfen & schließen » sont tous sous darfBuchen = darfSchreiben(\"buero\", drole) (domaine reserve a master/chefin/lohn, roles.js:779). L Einsatzleitung, qui n a le module Lohn qu en LECTURE (nurSuivi, Q23), voit donc ce bouton et peut produire le CSV DATEV des salaires de bureau (noms, heures, montants) — et l export ecrit en plus une ligne logEreignis({domaene:\"lohn\", aktion:\"export_datev\"}) a son nom. Classe proposee : B (le fait passe et fait sortir de la maison une matiere que la matrice ferme a ce profil). NON CORRIGE, comme l exige la consigne. La recette de l ancre einsatzleiter-lohn-suivi-lecture ne peint PAS rouge pour autant : la fiche du document ne nomme que les quatre exports du Lohn-Monat, pas celui-ci. Le fait est donc MESURE et rendu dans lu.kopf_knoepfe, pour que le pupitre tranche sur une preuve d ecran."
+ },
+ {
+  "profil": "einsatzleiter",
+  "datei": "src/modules/dateien/components/BaustellenPostfach.jsx:1182 et 1196",
+  "befund": "Deux sections voisines du Baustellen-Postfach portent le MEME pictogramme « 📷 » dans leur .sec-n : « MATERIAL AKTUELL VOR ORT (QR) » et « FOTOS ». Ce n est pas un defaut fonctionnel mais un piege de mesure et de lecture : l oeil comme la sonde peuvent prendre l une pour l autre. La recette s en protege en preferant la section qui contient .pf-fotos, a defaut la derniere. Classe proposee : D. Un pictogramme propre a la section Material (par exemple « 🧰 ») leverait l ambiguite."
+ },
+ {
+  "profil": "gf",
+  "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+  "befund": "AufgabeZeile : la barre .kf-lt-akt porte DEUX champs de meme classe (input.inp.sm.w-text), le motif « Begründung » de la levee de Prüfung (l.663) et le « ＋ Unteraufgabe » (l.672), et rien ne les distingue qu un aria-label qui passe par tt() et change donc de langue. Aucune consequence pour l utilisateur, mais tout code qui cible ce champ par sa classe vise le mauvais, et la confusion ne se voit pas : le geste part sans erreur. Classe D. Non corrige : le lot compte les champs au lieu de les chercher."
+ },
+ {
+  "profil": "gf",
+  "datei": "src/modules/koordination/components/GfCockpit.jsx",
+  "befund": "Mitarbeiter-Dashboard, l.429-432 : la ligne d un salarie ouvre les Stammdaten par oeffne(\"stamm\") sans s y positionner sur CETTE personne, parce que l ecran hote n accepte qu un nom de vue (go(v), legacy/App.jsx : le second argument est jete). Le code le documente lui meme et le document d Abbildung le nomme comme limite. La GF qui veut le dossier d un homme precis doit le retrouver a la main dans une liste de quinze. Classe C. Non corrige."
+ },
+ {
+  "profil": "gf",
+  "datei": "src/modules/koordination/components/GfCockpit.jsx",
+  "befund": "BerichteTab : archivieren() et wiederherstellen() passent rolle: akteur, alors que les portes voisines de la meme boite (berichtGelesen, berichtStatusSetzen) passent { akteur, rolle: drole }. Aujourd hui drole retombe sur akteur, donc l ecart est sans effet ; mais le composant accepte les deux props separement, et un appelant qui les distinguerait ferait juger le droit d archivage sur le mauvais argument. Incoherence latente, classe D. Non corrigee."
+ },
+ {
+  "profil": "gf",
+  "datei": "src/modules/kraftstoff/components/DateiLink.jsx",
+  "befund": "`oeffnen()` porte un `try { … } finally { setLaedt(false); }` SANS `catch`. Si `getFile(dateiId)` REJETTE (magasin de fichiers illisible, tunnel coupe), `onOpened` n est jamais appele : `geoeffnet` ne recoit pas l id, `dateiGeprueft` reste faux, et les deux boutons d argent de LeitstandAnfragen (« ✓ Annehmen », « ✕ Ablehnen ») restent desactives pour toujours avec le titre « Bitte zuerst den hochgeladenen Beleg öffnen ». L Anfrage devient indecidable, et l ecran n en dit pas la raison. Le cas du fichier ABSENT est deja traite a dessein (`if (!f) { onOpened(null); … }`, audit 23.07) — c est exactement le meme besoin, et la branche qui jette a ete oubliee. Classe C (le geste est bloque, mais un rechargement le rejoue). Ma recette ne le corrige pas : elle ouvre chaque piece jointe, puis, si « ✓ Annehmen » reste ferme, rend BLOCKED en nommant le nombre de pieces de la carte."
+ },
+ {
+  "profil": "gf",
+  "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
+  "befund": "La pastille d etat d un Nachtrag rend `{tt(n.status)}` — la CLEF MACHINE (« pruefung », « erfasst »), pas le mot du concept. `NACHTRAG_STATUS_WORT` (projekte/nachtrag.js : erfasst → « Erfasst », pruefung → « In Prüfung », …) existe justement pour cela et n est importe nulle part dans cet ecran ; seul `NACHTRAG_UEBERGANG` l est. Consequence mesurable au dictionnaire : « eingereicht » a bien ses six traductions dans src/i18n.js, « pruefung » en a ZERO — un Nachtrag en Prüfung affiche donc « pruefung » a tout le monde, dans toutes les langues, y compris en allemand ou le mot juste est « In Prüfung ». Classe C (le fait est juste, la forme ment)."
+ },
+ {
+  "profil": "gf",
+  "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
+  "befund": "La fiche `chefin-ueberwachung` du document d Abbildung nomme l ecran « Überwachung » et cite `eskalationen()` (logic.js:952-1013) comme sa source. Or `UeberwachungTab` n appelle JAMAIS `eskalationen` : il rend `KraftstoffAbweichungen`, « ÜBERWACHUNG — ALLE ABTEILUNGEN » et « ÜBERWACHUNG — ZUGEWIESENE AUFGABEN ». La section « ESKALATIONEN & RADAR » vit dans `KoordCockpit` (l.287-385), c est-a-dire sous l entree de menu « Koordination ». Le radar est donc parfaitement cable, mais il n est pas la ou le document l annonce. Ma recette relit les deux ecrans et le dit dans son `lu` ; le pupitre tranche s il corrige la fiche ou s il ajoute la section a l Überwachung."
+ },
+ {
+  "profil": "gf",
+  "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+  "befund": "La fiche `chefin-einsatzfreigabe-zurueck` propose deux chemins : « Écran Urlaub-Verwaltung (urlaubverw) ou Abwesenheiten ». Le premier est mort : ni `VerwaltungBereich.jsx` ni aucun fichier de src/modules/verwaltung/components ne nomme `einsatzFreigabeZurueckziehen` ni ne rend la file des Freigaben. Le SEUL appelant de la porte dans toute l application est `src/modules/abwesenheit/components/AbwesenheitenView.jsx:169`. La Verwaltung, qui recoit pourtant la cloche `dispo:verwaltung` a chaque reprise, n a aucun ecran ou la voir."
+ },
+ {
+  "profil": "gf",
+  "datei": "src/modules/abwesenheit/components/AbwesenheitenView.jsx",
+  "befund": "`EinsatzFreigaben` rend `null` des qu il n y a NI Freigabe ouverte NI Freigabe tranchee (`if (!offen.length && !entschieden.length) return null;`). La consequence n est pas un defaut en soi, mais elle doit etre connue du pupitre : dans cet etat la fonction « Einsatz-Freigabe zurücknehmen » n a AUCUN ecran, et aucune ligne du registre des 191 pages ne peut virer au vert sans qu un Urlaub approuve rencontre d abord une Schicht planifiee. Ma recette rend alors BLOCKED en nommant cette precondition."
+ },
+ {
+  "profil": "gf",
+  "datei": "src/legacy/App.jsx:10665,11039-11040",
+  "befund": "La vue lohnmonat (entrée de menu « Lohn-Monat », LohnMonatView) exporte CSV et DATEV SANS aucun contrôle de droit : la fonction ne reçoit même pas drole en prop, et ses deux boutons sont armés pour quiconque atteint l'écran. La fiche chefin-lohn-export promet pourtant « Chaque export vérifie darfLohn(\"lohn_export\", drole, schreibRechte) avant de générer le fichier » et « Droit retiré → les quatre boutons refusent, avec le mot du domaine affiché ». Seule la barre de src/modules/lohn/components/LohnBereich.jsx:860-865 tient cette promesse (darfExport, sinon un span.hint). Un export de paie nomme chaque homme, son Brutto, sa Steuerklasse : le domaine lohn_export, entré dans la matrice le 04.09 (décision C5), est contournable par l'autre entrée du même menu VERWALTUNG. Classe A/B pour le pupitre. La recette joue donc l'export sur la barre GARDÉE (lohnauto), qui est celle que les Sources de la fiche nomment."
+ },
+ {
+  "profil": "gf",
+  "datei": "src/modules/lohn/components/LohnBereich.jsx:615,628",
+  "befund": "freigeben() et freigabeZurueck() passent toujours akteur: tt(\"Lohnbuchhaltung\"), quel que soit le profil qui pose réellement le geste. Une Freigabe posée par la Geschäftsführung s'inscrit donc au Verlauf, et part au Mitarbeiter, sous le nom de la Lohnbuchhaltung — alors que drole, lui, voyage correctement jusqu'à la porte pour le contrôle de droit. La trace « qui a fait quoi » ment sur le QUI pour les deux seules portes de la Freigabe. Classe B. La recette ne lit jamais l'akteur pour conclure : elle juge sur le jeton de la ligne."
+ },
+ {
+  "profil": "gf",
+  "datei": "src/modules/statistik/components/StatistikBereich.jsx:1850",
+  "befund": "La fiche du document place les deux boites « Kostenmodell ändern? » et « Auf Standard zurücksetzen? » sur l ecran « Kostenmodell (statkosten) ». Au code, elles vivent dans KostenInventar.jsx (Zeile.aendern et Zeile.aufStandard) et KostenInventar n est monte QUE sur statzuord (l.1838) ; statkosten rend KostenTab, qui n offre ni le selecteur de Wirkung ni le bouton ↺ Standard. Qui suit la fiche sur l ecran nomme « Kostenmodell » n y trouve aucun reglage de modele de couts. Je n ai rien corrige : la recette va la ou le geste existe, et le dit en commentaire."
+ },
+ {
+  "profil": "gf",
+  "datei": "src/modules/statistik/components/StatistikBereich.jsx:472",
+  "befund": "zuordnungenZuruecksetzen n a pas de RPC serveur : l ecran le dit apres coup (« Server noch nicht zurückgesetzt — bitte melden », drapeau ergebnis.serverOffen) et l app et le serveur peuvent alors diverger sur la decision d une position. Deja nomme dans le code ; signale ici parce que le repli de ma recette (defaire une decision verte puis la reposer) passe par cette porte et pourrait laisser la trace cote serveur."
+ },
+ {
+  "profil": "teamleiter",
+  "datei": "src/modules/koordination/components/TeamleiterBereich.jsx:1265",
+  "befund": "Le tableau UEBERWACHUNG — ALLE ABTEILUNGEN compte ses colonnes a la main (if (t.status === \"erledigt\") z.erledigt++; else z.offen++), sans passer par istOffen/istFertig/istAbgebrochen que logic.js porte precisement pour cela. Consequence mesurable : une Aufgabe geprueft (la validation FINALE), une Aufgabe storniert et une Aufgabe verworfen sont toutes comptees OFFEN, et tombent en plus dans ueberfaellig et kritisch des que leur Frist est passee. Le meme profil lit donc deux comptes contradictoires des memes faits sur deux ecrans : les tuiles de Alle Aufgaben (todoZusammenfassung, qui juge par istOffen) et cette ligne-ci. Classe B : le fait est juste, l ecran le rend faux."
+ },
+ {
+  "profil": "teamleiter",
+  "datei": "src/modules/koordination/components/TeamleiterBereich.jsx:533",
+  "befund": "setStatus de AufgabeZeile appelle ko.todoStatus({id, status, wer: akteur}) SANS le champ rolle. Or repository.js:269 n applique darfAufgabeMelden et darfAufgabePruefen que lorsque rolle est renseigne. Les deux gardes que la fiche de teamleiter-aufgabe-pruefung annonce en toutes lettres (« Le porteur ne signe pas sa propre Endabnahme », refus « Nur wer die Aufgabe gegeben hat, kann sie pruefen ») sont donc DORMANTES sur l ecran Alle Aufgaben : depuis cet ecran, tout profil qui y accede (master, chefin, teamleiter) clot ou renvoie n importe quelle Aufgabe de n importe quelle Abteilung, y compris une qu il n a pas donnee. La garde vit bien, elle, sur l ecran du porteur (TodoEcke.jsx:575 passe rolle: wer.rolle pour erledigt). C est la forme du declencheur manquant : la regle est ecrite, juste et lue, et l appelant ne la nomme pas. Classe B. La recette de ce lot ne depend pas de ce trou (ses taches sont posees par le teamleiter lui-meme, qui a le droit de toute facon) : le combler ne la rendra pas rouge."
+ },
+ {
+  "profil": "teamleiter",
+  "datei": "src/modules/koordination/components/TeamleiterBereich.jsx:612",
+  "befund": "Au statut blockiert, la ligne rend DEUX boutons qui commencent tous deux par ▶ et appellent tous deux setStatus(\"in_arbeit\") : « In Bearbeitung » (garde l.612, qui n exclut pas blockiert) et « Weiter » (garde l.616). Deux mots pour un seul effet, cote a cote. Classe C : le fait et la porte sont justes, la forme fait hesiter."
+ },
+ {
+  "profil": "teamleiter",
+  "datei": "src/modules/koordination/components/TeamleiterBereich.jsx:633",
+  "befund": "Au statut unzureichend, la ligne rend DEUX boutons qui commencent par ✓ : « Erledigt » (garde l.618, qui n exclut pas unzureichend) et « Abschliessen (geprueft) » (garde l.633). Le second clot definitivement une tache que le poseur vient de renvoyer a completer, a un clic du premier et sans que le porteur ait jamais re-rendu compte. Classe C, avec un bord de classe B : deux gestes de sens opposes partagent le meme pictogramme sur la meme ligne."
+ },
+ {
+  "profil": "teamleiter",
+  "datei": "src/modules/koordination/logic.js:74",
+  "befund": "La pastille d etat d une Aufgabe ne distingue pas quatre etats mais deux paires : erledigt et geprueft rendent tous deux gruen (donc .wchip.green), offen et unzureichend rendent tous deux orange (donc .wchip.amber). Un statut se lit dans sa pastille, et celle-ci dit la meme chose pour « rendu, en attente de jugement » et « juge et clos », puis pour « jamais commence » et « renvoye a completer ». L ecran ne les separe que par un jeton secondaire (U+1F50E) ou un bandeau (.hint.orange) qui vivent ailleurs sur la ligne. Classe C, et c est le piege exact que ce lot a du contourner pour ne pas fabriquer de faux vert."
+ },
+ {
+  "profil": "teamleiter",
+  "datei": "src/modules/koordination/components/TeamleiterBereich.jsx:1009-1037",
+  "befund": "L ecran propose des gestes que la porte refusera. ZielBlock rend « ✓ erreicht », « ✗ verfehlt », « ↺ offen », « ✓ Abschließen », « ↩ Unzureichend » et « 🗑 » sur TOUTE carte de la periode, sans jamais consulter darfZielPruefen, alors que repository.js zielStatus leve « Nur wer das Ziel gesetzt hat, kann es prüfen » des que le rolle n est pas le poseur. Un Teamleiter qui regarde un Ziel pose par la Geschaeftsfuehrung voit donc cinq boutons qui ne feront qu un toast d erreur. Le bloc voisin MeineZiele, lui, respecte la regle A1 : il consulte darfZielMelden avant de rendre son bouton. Classe C. Non corrige ; la recette joue sur des Ziele qu elle pose elle-meme, ou le droit est acquis."
+ },
+ {
+  "profil": "teamleiter",
+  "datei": "src/modules/koordination/logic.js:1454 (eskalationsFaelligeAufgaben) et logic.js:1350 (eskalationen)",
+  "befund": "La fiche S59 annonce que la tache escaladee « est nommee dans le radar Aufgabe(n) überfällig du Cockpit ». Ce n est pas ce que fait le code : la ligne « ⏰ » du radar compte istUeberfaellig, qui EXIGE une Frist depassee, tandis que l escalade des 24 h compte les taches assignees sans Organisation depuis createdAt, sans aucune condition d echeance. Les deux populations ne se recouvrent pas : une tache donnee hier avec une echeance la semaine prochaine escalade par la regle et n apparait dans AUCUNE ligne du radar. Le seul canal qui la nomme est la cloche aufgabe_eskaliert, adressee au seul poseur et a la chefin (AUFGABE_ESKALATION_UEBER) ; un Teamleiter qui n a pas pose la tache n a donc aucun ecran ou la lire. Troisieme forme de defaut, le declencheur qui n atteint pas son lecteur. Classe D. La recette lit les deux populations separement et ne fabrique aucun vert sur cette absence."
+ },
+ {
+  "profil": "teamleiter",
+  "datei": "src/modules/koordination/repository.js:814-843 (zielLoeschen)",
+  "befund": "La porte de suppression d un Ziel ne porte AUCUNE garde de role, contrairement a zielStatus (darfZielPruefen), zielRueckmelden (darfZielMelden) et berichtArchivieren (darfBerichtArchivieren). Le document le note lui-meme : la protection est l ECRAN, pas la porte, et c est exactement la forme que la maison a corrigee ailleurs sous le titre « un verrou par motif se contourne ». Classe C, signale sans correction."
+ },
+ {
+  "profil": "teamleiter",
+  "datei": "src/legacy/App.jsx (fonction Antraege, garde `sees`)",
+  "befund": "La fiche « Anträge › décider un Urlaub / Vorschuss / Tausch / Sonstiges » nomme quatre familles sur l ecran antr. La liste legacy les ECARTE deux : `sees(a)` commence par « if (a.typ===\"tausch\" || a.typ===\"vorschuss\") return false ». Ces deux familles vivent dans la section voisine SonstigeAntraegeBereich, rendue juste en dessous sur le meme ecran. Ce n est donc pas une perte de fonction, mais le titre du document et la structure de l ecran ne se recouvrent pas : une seule des deux moities porte la decision d un Urlaub. Non corrige (interdit ici) ; la recette joue la decision la ou elle existe et son `lu` dit laquelle des deux moities a porte le geste."
+ },
+ {
+  "profil": "teamleiter",
+  "datei": "src/lib/roles.js l.175 et l.848 ; src/modules/statistik/components/WirtschaftCockpit.jsx ; src/legacy/App.jsx l.2683",
+  "befund": "Le domaine d ecriture « entscheidung » est accorde au teamleiter et DROLE_DESC.teamleiter le lui promet, mais aucune vue de son menu ne mene a l ecran qui appelle entscheidungUmsetzen. Meme famille de defaut que « stamm » avant sa correction du 04.09.2026 (ronde 7), sans correction equivalente a ce jour. Non corrige ; la recette le PROUVE au menu et rend BLOCKED."
+ },
+ {
+  "profil": "teamleiter",
+  "datei": "src/modules/ln/components/LnManagementView.jsx l.732-745",
+  "befund": "Le bouton « LN anfordern » ne vit que dans la branche `box.needsLn && boxHatUpload(box)`. Une Baustellenbox qui attend son Nachweis SANS aucun depot n offre donc aucune reclamation formelle, seulement « Sakra/Team anschreiben » : la fonction que la fiche decrit comme « chasser » est indisponible exactement dans le cas ou elle servirait le plus, celui du Sakra qui n a encore rien depose. Remarque de conception, non corrigee ; la recette rend BLOCKED en nommant la precondition."
+ },
+ {
+  "profil": "teamleiter",
+  "datei": "src/modules/projekte/components/ProjekteBereich.jsx (fiche d un projet)",
+  "befund": "La fiche d un projet porte quatre conteneurs .fgrid et trois boutons commencant par « + », dont « + zuordnen » qui ECRIT dans le projet des le clic, sans question. Rien ne distingue ces zones autrement que par le pictogramme de leur section : une recette, ou une main pressee, qui vise « le premier + » modifie les Baustellen du projet en croyant ouvrir une saisie. Remarque de forme (classe C), non corrigee ; la recette borne tous ses gestes a la section du pictogramme « balance »."
+ },
+ {
+  "profil": "teamleiter",
+  "datei": "src/modules/anschlaege/components/SchwarzesBrett.jsx",
+  "befund": "Un refus de la porte de publication ne dit rien et gele le bouton. `erstellen` fait `setBusy(true)` puis `await an.erstellen({…})` SANS try/catch (l.104-116). Or la porte peut refuser : `rollenSperre` jette « Diese Rolle darf keine Aushaenge verwalten » (repository.js l.60-65) des que le profil est connu de la matrice mais absent de SCHREIB_BEREICHE.anschlaege, et la Geschaeftsfuehrung peut retirer ce droit d'un clic. La promesse rejette alors : `setBusy(false)` n'est jamais atteint, le bouton « Veroeffentlichen » reste desactive jusqu'au rechargement, le formulaire garde sa saisie, aucun toast ne parait et rien n'explique l'echec. Les trois gestes voisins du meme fichier sont, eux, gardes (`bearbeitenSpeichern`, `zurueckziehen`, `erinnern` ont chacun leur try/catch avec toast). Classe C au bareme du §7.6 (le fait ne passe pas, l'ecran se tait) ; la reparation est le meme try/catch que ses voisins, plus `setBusy(false)` dans un finally. NON CORRIGE ici : la recette se contente de lire `button.btn-prim.disabled` et de nommer ce silence dans le motif du FAIL."
+ },
+ {
+  "profil": "lohn",
+  "datei": "src/modules/lohn/components/KlaerungTab.jsx",
+  "befund": "Le bouton « ⚖ Fall anlegen » de la carte manuelle n est JAMAIS desactive : formulaire vide, le clic part, la porte jette « Mitarbeiter ist Pflicht » puis « Der Grund ist Pflicht » et l ecran ne rend qu un toast rouge. Aucun des deux champs obligatoires n est marque comme tel a l ecran. C est un bouton qui ne peut qu echouer, exactement ce que le commentaire de la liste des candidats, dans le MEME fichier, dit qu on ne fait pas (« la liste ne propose pas un bouton qui ne peut qu echouer »). Classe C : le fait et l ecran restent justes, la forme gene. Non corrige ici ; la recette remplit toujours les deux champs avant de pousser."
+ },
+ {
+  "profil": "lohn",
+  "datei": "src/modules/lohn/klaerung.js",
+  "befund": "Cinq portes du circuit de Klaerung n ont AUCUNE garde de role : anlegen, fragen, antworten, geklaert et freigeben. Les trois portes de RETOUR, elles, en ont une (rolleFehler sur lohnklaerung.freigabeZuruecknehmen, fallVerwerfen, verwerfenZuruecknehmen). L asymetrie porte sur de l argent : lohnKlaerungRepository.freigeben (« fuer Lohn freigegeben ») est le dernier verrou avant que la paie du mois puisse partir et que le Monatsabschluss puisse se fermer — repository.js#klaerungSperre le lit — et il s ecrit sans qu aucune porte demande qui appelle, alors que le geste qui le DEFAIT est garde. Le document lui-meme note l absence de garde (« Aucune garde de role explicite dans la porte elle-meme ; l ecran KlaerungTab n est monte que sous lohn/master/chefin »), mais un ecran n est pas une porte. A confronter a la politique RLS de la cle state:lohnklaerung avant de conclure a une ouverture reelle ; non corrige ici."
+ },
+ {
+  "profil": "lohn",
+  "datei": "src/modules/lohn/components/KlaerungTab.jsx:43-49",
+  "befund": "La table STATUS_FARBE donne la MEME teinte « green » aux deux derniers statuts du circuit, « geklärt » et « für Lohn freigegeben ». Or ce sont precisement les deux que tout separe : le premier retient la cloture du mois, le second la libere. La pastille ne les distingue donc pas, et leur seul discriminant a l ecran est un TEXTE qui passe par tt(), donc traduit. Un lecteur en turc ou en polonais, et toute sonde qui lirait la pastille, ne peuvent pas dire lequel des deux etats la carte porte. C est la raison pour laquelle cette recette ne juge JAMAIS ces deux statuts par leur pastille : elle les prouve par la sortie de la liste libre et par la presence du bouton de reprise. Aucune correction n est faite ici."
+ },
+ {
+  "profil": "lohn",
+  "datei": "src/modules/lohn/klaerung.js:541-557 contre 376-406 et 434-464",
+  "befund": "Asymetrie des gardes entre les portes du meme circuit. `freigabeZuruecknehmen` et `fallVerwerfen` exigent toutes deux le domaine « abschluss », un motif, et refusent si le mois est CLOS (monatVerriegelt). `geklaert`, elle, n a ni garde de role ni verrou de mois : elle n examine que le statut FREI. Un cas rattache a un mois DEJA photographie peut donc etre re-tranche et voir sa decision reecrite, alors que defaire ce meme geste serait refuse au nom de ce mois clos. Consequence pratique pour la campagne : un cas de septembre pourra recevoir une nouvelle decision apres la cloture, sans que rien ne la nomme. Non corrige ; la recette n en depend pas, elle travaille sur octobre."
+ },
+ {
+  "profil": "lohn",
+  "datei": "src/modules/lohn/components/LohnBereich.jsx:1636 contre src/modules/lohn/nachweis.js:36",
+  "befund": "Deux valeurs differentes portent le meme nom de « standard » pour le taux FZ. L ecran des Nachweis-Sätze ecrit `const standard = { nz: 25, sz: 50, fz: 125 }` et affiche 125 comme texte de remplacement du champ FZ ; le moteur, lui, declare `NACHWEIS_SAETZE_STANDARD = { uez: 25, nz: 25, sz: 50, fz: 100 }` et retombe sur 100 quand aucune regle de Feiertag active n existe. Vider le champ FZ remet donc la regle a 125 cote ecran, pendant que le repli du Nachweis, lui, promet 100 : deux nombres pour un seul « standard de la maison », dans deux fichiers. La fiche du document nomme d ailleurs « FZ 100 % au gabarit ». Non corrige ; la recette se contente de relire les deux cotes et de les confronter."
+ },
+ {
+  "profil": "lohn",
+  "datei": "public/_headers:50 (consequence pour toute recette du bloc BE)",
+  "befund": "Ce n est pas un defaut de l application mais un piege pour les recettes, et il merite d etre nomme au pupitre : la maison sert `script-src 'self' 'wasm-unsafe-eval'` sans `'unsafe-eval'`. Toute recette qui ferait compiler du code PAR LA PAGE (new Function, eval, un chemin de champ passe sous forme de source) echouera sur une EvalError qui ne dira rien de l application et se lira comme un ecran casse. Ce que le lanceur evalue par le protocole, lui, passe. Ce lot designe donc chaque champ par une fiche de donnees lue par du code embarque avec la sonde."
+ },
+ {
+  "profil": "lohn",
+  "datei": "src/modules/lohn/buero.js",
+  "befund": "QUATRE PORTES D ARGENT DU BUREAU N ONT AUCUN GARDE DE ROLE, ET LE SEUL VERROU EST L ECRAN. `eintragen` (l.169), `pruefen` (l.308), `monatPruefen` (l.322) et `konditionSetzen` (l.395) ne prennent meme pas de parametre `rolle`/`schreibRechte` : elles ne verifient que le mois (wennOffen) et, pour eintragen, la Freigabe. Leurs quatre voisines du meme depot, elles, appellent bien darfSchreiben(\"buero\", rolle, schreibRechte) : `bearbeiten` (l.260), `pruefungAufheben` (l.376), `loeschen` (l.194) et `wiederherstellen` (l.208). Or ce sont precisement ces quatre portes non gardees qui CREENT des heures payables, les font FAIRE FOI (« seules les heures validees comptent », bueroLohnMonat) et posent le Fixgehalt. Le seul garde est `darfBuchen` dans BueroTab.jsx l.85, c est a dire le rendu de l ecran : exactement la forme de defaut que la maison a deja nommee deux fois (roles.js l.868 « le seul garde etait le MENU », et la lecon « un verrou par motif se contourne »). Non corrige ici : mes gestes passent tous par l ecran, sous le profil lohn, qui a le droit. A instruire par le pupitre, classe B a A selon ce que la RLS couvre cote serveur."
+ },
+ {
+  "profil": "lohn",
+  "datei": "src/modules/lohn/components/LohnBereich.jsx",
+  "befund": "UN REFUS QUI NOMME LA MAUVAISE CAUSE, SUR LA PORTE DU DOCUMENT OFFICIEL. Dans `pdf()` (Mitarbeiter-Verlauf, PDF Vorlage), la MEME phrase « Keine Einsätze für diesen Mitarbeiter. » sort dans deux situations sans rapport : l.1309 quand l homme est introuvable dans les Stammdaten, et l.1341 quand AUCUN de ses mois n est freigegeben (`monate` filtre par istFreiMonat). Dans le second cas l homme peut avoir un mois entier d Einsaetze : le message est faux, il envoie chercher des donnees manquantes la ou il manque une Freigabe, et il ne nomme ni le nombre de mois tenus ni celui des mois restes dehors, que la fonction a pourtant sous la main (`alleMonate`, `ohneFreigabe`). C est la regle de la maison depuis le 09.08 (« un refus exige son motif ») et le meme correctif que NachweisTab.jsx a recu le 03.09 (R02/A13, « une alerte doit dire quoi reparer »). Classe C : le fait est juste, l ecran le dit faux. Ma recette contourne en essayant plusieurs hommes et en rendant BLOCKED avec le motif reel ; elle ne corrige rien."
+ },
+ {
+  "profil": "lohn",
+  "datei": "src/modules/lohn/repository.js",
+  "befund": "REMARQUE, PAS DEFAUT (classe D), mais elle a coute une decision de recette : un Stundenzettel remis ne laisse A CELUI QUI LE REMET aucune trace relisible. `nachweisErzeugt` (l.720) ecrit bien la ligne de Verlauf et la cloche, mais la cloche part vers `ma:<id>` et le fichier n est deposes nulle part (l.399-404, rendu « offen » : la maison n a pas tranche l etagere documentaire). Le profil `lohn` ne porte ni la vue `verlauf` ni le Datencenter (roles.js l.266) : pour le Lohnmanager, la seule preuve qu un document est sorti est un toast qui vit 2,6 s (App.jsx, TOAST_MS). C est aussi pourquoi le verdict de l ancre lohn-nachweis-pdf repose sur le document RENDU a l ecran plus le toast, et pas sur une relecture durable."
+ },
+ {
+  "profil": "lohn",
+  "datei": "src/modules/antraege/repository.js",
+  "befund": "UNE COUPE DE VORSCHUSS REPRISE NE PEUT PLUS REVENIR DANS SON MOIS. abzugStornieren (l.1015) pose abzugFaellig = naechsteFaelligkeit(mois de la coupe), c est-a-dire le 15 du mois SUIVANT, et vorschussAbzugFehler ③ (timeline.js l.216-219) refuse ensuite toute coupe sur un mois anterieur a cette echeance. L ecran, lui, appelle vorschussAbziehen SANS monat (LohnabzuegeTab.jsx l.356) : le mois retenu est donc toujours celui de la nouvelle echeance. Consequence : la fiche annonce que la reprise sert a corriger « le mauvais mois ou le mauvais montant », mais corriger le MONTANT sur le BON mois est impossible — l argent se deplace forcement a la paie suivante. Classe B (le fait passe, l ecran le rend juste, mais le geste ne fait pas ce que la fiche promet)."
+ },
+ {
+  "profil": "lohn",
+  "datei": "src/modules/kraftstoff/repository.js",
+  "befund": "lohnabzugVorschlagen (l.1416) est la SEULE des quatre portes de la retenue sur salaire a ne prendre ni rolle ni schreibRechte, et a ne juger personne — bestaetigen, ablehnen et stornieren ont toutes leur garde (lohnRevisionRechtFehler pour la derniere). Le bouton de l ecran (LeitstandBelege.jsx l.496) n a pas de garde non plus. Ce qui ferme la porte aujourd hui n est qu une VUE : KraftstoffFuelView ne monte le Leitstand que pour master/chefin/kraftstoff (App.jsx l.9645), alors que « fuel » est dans DISPO_ALLOW.lohn (roles.js l.266). Un seul etage de serrure, et c est l affichage. Classe D tant que la vue tient, a relire si le Leitstand s ouvre a d autres profils."
+ },
+ {
+  "profil": "lohn",
+  "datei": "src/modules/lohn/components/BueroTab.jsx",
+  "befund": "DEUX REOUVERTURES DE MOIS DE PAIE, DEUX COMPORTEMENTS. Rouvrir le mois du CHANTIER passe par une boite frage() depuis le 05.09 (MonatsAbschluss.jsx l.218-225, « la reouverture partait au premier clic »), et fermer le mois du BUREAU exige le mot SCHLIESSEN (l.722-735). Mais rouvrir le mois du BUREAU (l.693-697) appelle bueroRepository.monatOeffnen directement, sans aucune question : seul le motif non vide garde le bouton. C est la meme matiere — la paie d un mois qu on deverrouille — et le commentaire du fichier revendique pourtant « meme geste qu au Monatsabschluss, memes mots ». Classe C."
+ },
+ {
+  "profil": "lohn",
+  "datei": "src/modules/lohn/components/LohnabzuegeTab.jsx",
+  "befund": "DEUX ETATS OPPOSES PORTENT LA MEME PASTILLE ROUGE dans la colonne Status des VORSCHÜSSE (l.470-474) : « ✕ abgelehnt » (la demande est morte) et « ⚠ überfällig » (la coupe est due et en retard) sont tous deux .kf-chip.rot. Seul le pictogramme les distingue. Un lecteur qui juge a la couleur — et c est ce que la maison enseigne de faire, « un statut se lit dans sa pastille » — ne peut pas separer une demande refusee d une coupe a faire d urgence. Classe C."
+ },
+ {
+  "profil": "verwaltung",
+  "datei": "src/legacy/App.jsx:12722 (add) et 12729 (neuerMitarbeiterMitSpur)",
+  "befund": "« + Mitarbeiter » n a AUCUNE garde de double clic, contrairement au depot d un document (dokLaeuft, ref synchrone, n°401/n°420) : deux clics rapides creent deux fiches vides, chacune tracee separement, et rien a l ecran ne les distingue (elles portent le meme nom « Neuer Mitarbeiter »). La fiche du document le reconnait deja dans ses « Bords ». Consequence pour la recette : elle attend un compte de lignes EXACTEMENT +1 et nommerait alors la derniere ; une double creation laisserait une fiche vide orpheline dans Stammdaten."
+ },
+ {
+  "profil": "verwaltung",
+  "datei": "src/legacy/App.jsx:1979-1981 et 3442-3443 (EIGENE_VERLAUF_DOMAENEN)",
+  "befund": "Le journal filtre de la Verwaltung ne porte que verwaltung, antraege et dateien. Ses deux ecritures les plus lourdes de consequence — « Mitarbeiter entfernt » (irreversible, cascade sur six modules) et « Sperrregel geaendert » (peut bloquer tout un effectif d un clic) — vivent dans le domaine stammdaten et ne lui sont donc JAMAIS relisibles : seul le Verlauf global, qu elle n a pas, les montrerait. Un profil ne peut pas relire ce qu il vient de faire de plus grave. Le document le range en « Bords » ; c est un manque de conception, pas un defaut de code, et il appartient a Wilfrid."
+ },
+ {
+  "profil": "verwaltung",
+  "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx:833 et 889",
+  "befund": "Dans l Unterlagenkasten, le bloc « etat par fonction » ([data-testid=funktions-lage]) et la liste des PIECES partagent la meme classe .kf-liste, et leurs cartes la meme paire .kf-item / .kf-item-t. Un instrument qui compte « les .kf-item d une .kf-liste » melange donc les fonctions de terrain et les documents deposes (la corbeille .vw-archiv s y ajoute). La recette contourne en excluant le data-testid et les <details>, mais un data-testid sur la liste des pieces rendrait le dossier designable sans ruse. Classe D."
+ },
+ {
+  "profil": "verwaltung",
+  "datei": "src/components/Bestaetigen.jsx:109-125",
+  "befund": "Le champ de TEXTE LIBRE et le champ du MOT a retaper portent la meme classe .inp.frage-voll ; rien ne les distingue qu un placeholder non vide (le mot) et leur ordre. Une boite qui demanderait a la fois un motif d une ligne et un mot serait ambigue pour tout instrument, et pour un lecteur d ecran le seul discriminant est un aria-label traduit. Un data-testid (« frage-wort » / « frage-text ») fermerait le doute. Classe D."
+ },
+ {
+  "profil": "verwaltung",
+  "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+  "befund": "Le retour « ↩ Verfall aufheben » est defait par l ecran qui l offre. Le useEffect des lignes 1275-1287 rebooke la marque uebertragVerfallGebucht[jahr] des que vw.urlaubKonto change, avec pour seule garde isoDay(now) >= <jahr>-03-30 ; or la porte uebertragVerfallAufheben (repository.js l.2031-2057) termine par queryClient.invalidateQueries({queryKey:[\"verwaltung\"]}), ce qui fait revenir une nouvelle instance de urlaubKonto et donc relance l effet. Pour l annee COURANTE apres le 30.03, la marque retiree revient donc en une seconde, avec un horodatage neuf, et le bandeau reparait. Le geste que la ronde du 04.09 a cree pour « dementir une peremption bookee sur la mauvaise annee » ne tient que le temps d un aller-retour reseau. La recette ne corrige rien : elle mesure la disparition (qui prouve que la porte a bien agi) et rapporte separement le rebook dans lu.erneut_gebucht."
+ },
+ {
+  "profil": "verwaltung",
+  "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+  "befund": "Ouvrir « ✎ bearbeiten » sur un compte de conges et enregistrer SANS rien changer transforme un Anspruch DERIVE en Anspruch SAISI. start(m) prerempli entwurf.anspruch avec urlaubsAnspruchStandard(m) quand konto.anspruch est vide, mais met basis.anspruch a la valeur vide : dans urlaubSpeichern (repository.js l.1694-1701), zahlOderNull(basis.anspruch) rend null et la porte retombe alors sur « la saisie fait foi ». Le nombre du contrat (Vollzeit 24 / Teilzeit 12) est donc ecrit en dur dans le compte, et il ne suivra plus un changement de contrat. Aucun ecran ne le dit. Ce n est peut-etre pas un defaut au sens strict (n°64 : « la main garde le dernier mot »), mais la main n a rien tape : la recette rend les deux lectures d Anspruch dans lu pour que le pupitre tranche."
+ },
+ {
+  "profil": "verwaltung",
+  "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+  "befund": "La corbeille « 🗃 Archivierte Dokumente » ne montre PAS la Notiz ni l acteur du retrait, alors que la corbeille des Dokumenttypen (meme fichier, l.598-604) affiche « entfernt · qui » et « Grund », et celle des Schulungen affiche le motif. Une piece archivee se relit donc sans savoir par qui ni pourquoi, alors que dokumentLoeschen (repository.js l.745-762) enregistre les deux depuis le 05.09. Consequence pratique pour la recette : l identite d une piece archivee n est lisible que par son attribut data-archiv, jamais par son texte."
+ },
+ {
+  "profil": "verwaltung",
+  "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx (KostenTab, formulaire « ＋ Kostenposition »)",
+  "befund": "La fiche d'Abbildung de verwaltung-kosten-erfassen annonce un champ « Mitarbeiter » dans le formulaire ; le formulaire n'en offre aucun. Il rend Kategorie, Freie Kategorie, Bezeichnung, Betrag, Datum, Verteilung, Baustelle, Fahrzeug. Or le repository porte bien mitarbeiterId, et la colonne « Zuordnung » du tableau sait l'afficher (« 👤 <nom> ») : une Kostenposition rattachée à un homme est LISIBLE mais n'est SAISISSABLE par aucun écran de la Verwaltung. Non corrigé ici ; la recette n'essaie pas ce champ et ne rend pas rouge pour lui."
+ },
+ {
+  "profil": "verwaltung",
+  "datei": "src/modules/verwaltung/repository.js (kostenSpeichern, l. 2302 et suivantes)",
+  "befund": "Aucune garde de mois clos à l'écriture INITIALE d'une Kostenposition, alors que kostenWiederherstellen appelle monatsWache(alt.datum) et refuse. Une dépense peut donc entrer dans un mois déjà arrêté par la paie, mais la même dépense, une fois retirée, ne peut plus y revenir. L'asymétrie est nommée dans la fiche (« Bords ») donc elle est connue, mais elle reste un trou : ce qui est interdit au retour devrait l'être à l'aller. Le lot travaille exclusivement en octobre, mois ouvert, et ne touche pas ce point."
+ },
+ {
+  "profil": "verwaltung",
+  "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx (PsaKleidungTab, bestLiefern)",
+  "befund": "bestLiefern affiche « ✓ Geliefert — Bestand & Kosten gebucht » dès que psaBestellungLiefern rend sans jeter. Or cette porte est IDEMPOTENTE : sur une Bestellung déjà « geliefert » elle rend la commande inchangée, sans monter le stock ni créer de Kostenposition. L'écran annonce alors une réservation qui n'a pas eu lieu. C'est un faux vert dans l'application elle-même, de la même famille que ceux que la campagne traque. La recette ne s'y laisse pas prendre : elle mesure le stock et la ligne de coût, jamais le toast."
+ },
+ {
+  "profil": "verwaltung",
+  "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx (MedizinischTab, liste des cartes)",
+  "befund": "Une carte de « MEDIZINISCHE UNTERLAGEN » ne porte aucun attribut qui l'identifie (ni data-dokument, ni data-testid), contrairement aux corbeilles voisines qui portent data-papierkorb, data-archiv et des data-testid de retour. Deux pièces du même type, sur le même homme, avec la même échéance sont donc indiscernables à l'écran : ni un humain ni une recette ne peut viser l'une plutôt que l'autre. Ce lot contourne en datant ses deux pièces d'essai d'échéances distinctes (2027 et 2028)."
+ },
+ {
+  "profil": "verwaltung",
+  "datei": "src/modules/datencenter/components/DokumentPruefDialog.jsx",
+  "befund": "Le bouton Speichern annonce le succes sans jamais regarder ce que la porte a rendu. `speichern()` fait `await onStand(...)` puis toaste « Bearbeitungsstand gespeichert. » et ferme la boite. Or la chaine sous-jacente refuse EN SILENCE : `dateienRepository.statusSetzen` sort par `if (!darfDateien(drole)) return;` (undefined) et `datencenterRepository.bearbStatusSetzen` rend `null`. Un profil hors de SCHREIB_BEREICHE.dateien voit donc « enregistre », la boite se referme, et la colonne Stand n a pas bouge. Le MEME fichier fait le geste honnete douze lignes plus bas pour la reclamation (`if (!r) { toast(« Anforderung nicht gesendet … », \"warn\"); return; }`) : la moitie du fichier verifie, l autre non. Non corrige (interdit ici) ; la recette du lot rend FAIL avec ce motif exact si la colonne ne redit pas l etat pose, et ne se laisse donc pas prendre par le toast. Classe B (le fait passe ou ne passe pas, l ecran affirme le contraire)."
+ },
+ {
+  "profil": "verwaltung",
+  "datei": "src/modules/datencenter/components/DatencenterView.jsx",
+  "befund": "Meme silence, sans meme un toast : le `<select>` de la colonne « Stand » appelle `dz.bearbStatusSetzen(d.id, e.target.value, akteur)` sans attendre ni examiner le retour. Un refus de la matrice `dateien` laisse le `<select>` peint sur la valeur choisie par React le temps du rendu, puis la liste se rafraichit et l etat revient : rien ne dit a l utilisateur pourquoi. C est la meme porte que ci-dessus, prise par son second appelant. Classe B."
+ },
+ {
+  "profil": "verwaltung",
+  "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+  "befund": "Remarque de portee, pas un defaut a corriger sans decision : le formulaire « ＋ Bestellung » s ouvre PRE-REGLE sur le PREMIER article du stock (`setBestForm({ artikelId: (artikel[0] || {}).id || \"\", … })`). Un enregistrement distrait rattache donc la commande a un article que personne n a choisi, et la livraison creditera CE stock. La recette remet explicitement le select sur « — frei (ohne Bestandsbuchung) — » pour ne toucher aucun stock du monde. Classe D."
+ },
+ {
+  "profil": "material",
+  "datei": "src/modules/material/hooks.js:45 (et src/legacy/App.jsx:10344-10352)",
+  "befund": "La porte `materialRepository.inventarFeld(id, feld, wert)` — l « edition rapide » d une seule cellule Bestand/Mindest/Preis que la page 95 du document decrit, celle du n°158 « la porte discrete de la table ecrivait NaN » — est exposee par le hook `useMaterial` mais AUCUN ecran ne l appelle. Dans la table de l INVENTAR, Gesamt, Mindest et Wert sont rendus en texte (`<td className=\"r mono\">`), sans champ de saisie. La porte est donc vivante, gardee, tracee, testee au banc, et injoignable : la moitie de la fiche S95 n a pas d ecran. Le geste est ecrit tel qu il devrait etre et le constat est porte dans `lu.schnellbearbeitung`, sans correction."
+ },
+ {
+  "profil": "material",
+  "datei": "src/legacy/App.jsx:10024-10032 (MatTeamMsg#send)",
+  "befund": "Le message au jour a l equipe ecrit dans `msgs` et NE SONNE PAS. La meme ecriture faite depuis l ecran Mitteilungen (MsgsView#send, l.8608) appelle `laeute([mitteilungNotif(...)])` depuis la correction du 04.09 (« une Mitteilung ecrite au Mitarbeiter n allumait AUCUNE cloche chez lui — il ne l apprenait qu en ouvrant l onglet »). MatTeamMsg fait exactement la meme chose, au meme sujet, vers les memes gens, et n a pas recu la meme correction : une consigne materielle urgente (« apportez les gants renforces demain ») n atteint activement personne. Le document le note d ailleurs comme un fait (« Chez la Disposition : rien de plus, c est une ecriture, pas une cloche ») sans voir que le cote Mitarbeiter est muet lui aussi. Classe C."
+ },
+ {
+  "profil": "material",
+  "datei": "src/legacy/App.jsx:10049-10115 (MaterialView) contre src/legacy/App.jsx:4301,6659-6671",
+  "befund": "La garde `kannMaterial = darfSchreiben(\"material\", drole, schreibRechte)` n existe QUE dans le Kasten du Wochenplan. Elle n est ni calculee ni passee a `MaterialView` : dans l onglet « Woche (bearbeiten) » de l ecran Material, les champs Material, Menge, Status et Standort, le bouton « + Material » et le « × » de la ligne sont offerts a tout profil qui peut ouvrir la vue. Le document affirme le contraire (« le champ est readOnly / disabled sans ce droit, dans les DEUX ecrans ou il vit »). En pratique les quatre roles qui ouvrent la vue `material` sont aujourd hui tous dans MATERIAL_SCHREIBT, donc le trou ne s ouvre que si la Geschaeftsfuehrung RETIRE le domaine `material` a l un d eux dans les Schreibrechte : le reglage serait alors decoratif sur cet ecran, exactement le tort repare ailleurs le 05.09 (S38, « le board LIT le reglage du domaine »). Classe B si le reglage est utilise, D sinon."
+ },
+ {
+  "profil": "material",
+  "datei": "src/legacy/App.jsx:10061,10087,10178-10183",
+  "befund": "La cascade de l onglet « Woche » compte sur TOUTES les semaines. `planVerlauf = materialVerlauf(data.weeks, …)` puis `stornoMat = stornoMaterial(planVerlauf)` : le bandeau rouge « MATERIAL-AUSGANG ANNULLIERT (n) » s affiche au-dessus de la semaine affichee alors que son compte, et parfois toutes ses positions, appartiennent a d autres semaines. Les lignes de detail portent bien leur Baustelle et leur jour cote Bestand, donc rien n est faux ; mais l endroit ou le bandeau est pose laisse croire qu il parle de la semaine qu on est en train de planifier. Classe D."
+ },
+ {
+  "profil": "material",
+  "datei": "src/legacy/App.jsx:10117 (invSpeichern)",
+  "befund": "Le refus de la porte d article s affiche par `toast(tt(e.message), \"err\")`. Les messages de `inventarArtikelFehler` / `inventarZahlFehler` sont FABRIQUES a l execution en collant le nom du champ (« Mindestbestand ist keine gültige Zahl ») : aucune entree de catalogue ne peut leur correspondre, et `tt` rend alors sa clef. Le motif du refus reste donc en allemand pour un compte tenu dans une autre langue, alors meme que l ecran qui le porte est traduit. Classe D."
+ },
+ {
+  "profil": "material",
+  "datei": "src/legacy/App.jsx:10313 (prop `bestand` de MaterialLage) + src/modules/material/bestandslage.js:346-354",
+  "befund": "Le volet « Überbestand — Geld, das im Regal liegt » de l analyse §6.6 ne peut JAMAIS paraitre. `materialAnalyse` ne remplit `ueberbestand` que si `a.verbrauch30` est un nombre (>0) ou au moins present (`a.verbrauch30 != null`). L ecran le lui passe depuis `lagerInventar`, qui ne produit AUCUN champ `verbrauch30` (aucun autre fichier du module ne l ecrit : grep `verbrauch30` ne rend que bestandslage.js et cette ligne de App.jsx). `v30` vaut donc toujours 0 ET `a.verbrauch30` vaut toujours `undefined` : les deux branches sont fausses, la liste reste vide, et le bloc n est jamais rendu. Troisieme des quatre volets que la fiche S98 annonce, mort en silence depuis son ecriture. Famille du « garde-fou qui cache le manque ». Classe B (le fait existe, l ecran ne le rend pas). NON CORRIGE ICI : la recette lit les groupes rendus et inscrit « jamais rendu » dans son `lu`."
+ },
+ {
+  "profil": "material",
+  "datei": "src/legacy/App.jsx:10308-10312 (prop `positionen` de MaterialLage) + src/modules/material/bestandslage.js:145-170",
+  "befund": "« Vor dem Neu-Ausgeben » classe ses candidats par cinq RANGS (0 deja chez l equipe, 1 libere par annulation, 2 en retour, 3 sorti mais constate inutilise, 4 sur un autre chantier). Quatre de ces cinq rangs sont INATTEIGNABLES depuis cet ecran : `wiederverwendung` les decide sur les champs `team`, `storniert`, `benutzt` et sur l etat `zurueck`, et la prop que l ecran construit ne porte que { artikelId, name, menge, status, baustelle, preisCt, seitTagen }, filtree en plus sur `DRAUSSEN_STATUS` ou « defekt » — donc `lageVon` ne peut rendre que `geliefert` ou `defekt`. Toute source proposee retombe donc sur le rang 4 et le motif « auf <Baustelle> ». Classe C (la fonction marche, mais une seule de ses cinq lectures est joignable). NON CORRIGE ICI : la recette prouve le rang joignable et le dit."
+ },
+ {
+  "profil": "material",
+  "datei": "src/legacy/App.jsx:10312 (`seitTagen`)",
+  "befund": "L anciennete d une position immobile se compte depuis le LUNDI de la semaine du plan (`v.monday`), pas depuis le jour de la position ni depuis sa sortie reelle. Une position posee le vendredi est donc comptee quatre jours plus vieille qu elle ne l est, et le seuil « immobil a partir de 30 jours » se declenche d autant plus tot. Classe D (ecart borne a six jours, jamais un faux montant). NON CORRIGE ICI."
+ },
+ {
+  "profil": "material",
+  "datei": "src/modules/material/components/MaterialScan.jsx:28-47",
+  "befund": "L anti-double-scan des 5 secondes (« Doppelter Scan ignoriert ») garde sa memoire dans un `useRef` de MaterialScan. Or des qu un code est RECONNU, le composant appelle `onErkannt`, l appelant ferme la feuille (`setScan(false)`) et le composant est demonte : le ref repart a zero. La protection ne vaut donc que pour le flux camera, qui reste monte pendant qu il scanne ; par la saisie manuelle, deux fois le meme code a une seconde d intervalle passent tous les deux. Classe D (le second scan rouvre simplement la meme fiche, il n ecrit rien). NON CORRIGE ICI : la recette ne pretend pas jouer ce bord et le nomme dans son `lu`."
+ },
+ {
+  "profil": "material",
+  "datei": "src/modules/material/components/MaterialVerfolgung.jsx:156-166",
+  "befund": "Le simple MONTAGE de l ecran Material-QR ECRIT : l effet `fehlgeschlageneKandidaten(bewegungen, new Date(), 14)` appelle `fehlschlagVerbuchen` pour toute remise non repondue depuis 14 jours, signee « System (automatisch) ». Ouvrir l ecran pour LIRE peut donc modifier le magasin. Ce n est pas un defaut de regle (la veille est voulue, fiche S99) mais c est un effet de bord qu aucun ecran n annonce, et il compte pour le pupitre : avec l horloge au 07.10.2026 les remises du monde datent de 13 jours au plus, donc rien ne doit se declencher pendant ce lauf ; un lauf rejoue plus tard le declencherait. Classe D, signale pour la conduite de la campagne."
+ },
+ {
+  "profil": "material",
+  "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+  "befund": "Lignes 157-165, la veille automatique des 14 jours : `mat.fehlschlagVerbuchen(...).catch(() => {})` avale TOUT refus, et l id a deja ete inscrit dans `fehlschlagGebucht.current` AVANT l appel. Si la porte refuse (collision d ecriture, mois clos, « nichts zurueckzubuchen », session expiree), rien n est ecrit, rien n est dit, aucun toast, aucune trace au Verlauf, et l id ne sera plus jamais represente tant que l ecran reste monte. Une decision que la maison presente comme automatique et fiable peut donc ne jamais avoir lieu, en silence. Classe C. Correctif suggere (non applique) : n inscrire l id qu au succes, et remonter l echec par un toast ou une mesure, comme la doctrine B le fait partout ailleurs."
+ },
+ {
+  "profil": "material",
+  "datei": "src/modules/material/repository.js",
+  "befund": "`bewegungMengeKorrigieren` (l.1243) corrige UNE ecriture et ignore `transferId`. Or un transfert est une seule operation ecrite en DEUX mouvements lies (l.888-905). Corriger la Menge de la seule Ausgabe de la cible laisse la Rückgabe de la source a l ancienne quantite : la difference apparait comme du stock au Lager, ou disparait du Lager, sans qu aucun ecran ne le signale. La porte verifie bien ses plafonds ligne par ligne, mais jamais la coherence de la paire. Classe B (le fait passe, l ecran rend un stock faux). C est pour cela que l ancre material-menge-korrigieren de ce lot corrige TOUJOURS les deux lignes du meme delta. Correctif suggere (non applique) : quand `alt.transferId` existe, corriger la ligne jumelle dans la meme ecriture, ou refuser en nommant la paire."
+ },
+ {
+  "profil": "material",
+  "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
+  "befund": "Le refus de MOIS CLOS arrive APRES la question, sur les deux portes neuves de cet ecran. `mengeKorrigieren` (l.634) ouvre DEUX boites (le nombre puis le motif) et `annahmeKorrigieren` (l.646) en ouvre une ou deux avant d appeler la porte ; or `monatSperrePruefen` ne s execute qu a la porte (repository.js l.1249 et l.1320), et pour l annahme elle juge sur la date de la REPONSE, que l ecran n affiche nulle part. L operateur tape donc un nombre et une phrase pour un geste qui ne se produira pas, et il ne peut meme pas prevoir le refus en lisant la ligne. C est exactement le defaut que le n°317 a repare sur le meme ecran pour le Storno et le Fehlschlag (« le refus vient avant la question »), et qui n a pas ete porte a ces deux portes. Classe C."
+ },
+ {
+  "profil": "fuhrpark",
+  "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx (composant FahrzeugVorschlag, appel a fahrzeugEmpfehlung)",
+  "befund": "Le panneau WELCHES FAHRZEUG appelle fahrzeugEmpfehlung(fahrzeuge, { personen, distanzKm }, { sitzeFn: sitzplaetze }) SANS sperreFn. La fiche du document et le contrat de la fonction (effizienz.js : « sperre → ne peut pas rouler : hors course ») promettent que les vehicules impossibles, TÜV expire compris, sont ABSENTS de la liste. Sans sperreFn, aucun TÜV n est regarde : au 07.10.2026 le monde porte deux plaques expirees (SB-VT 2604, TÜV au 01.10 ; KL-VT 2607, TÜV au 05.10) et l outil peut recommander une voiture qui n a pas le droit de rouler, alors que la Zuordnung, elle, refusera cette meme voiture. Classe B (le fait passe, l ecran le rend faux). Non corrige : la recette MESURE la liste des plaques expirees proposees (tuev_abgelaufen_vorgeschlagen) et la nomme dans son lu."
+ },
+ {
+  "profil": "fuhrpark",
+  "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx (FahrzeuglisteTab, calcul `unnoetig`)",
+  "befund": "Le radar WAS DER FUHRPARK UNNÖTIG KOSTET recoit des donnees appauvries : km est toujours 0, et einsatzTage vaut 30 ou 0 selon qu il existe ou non une Zuordnung couvrant le mois (un booleen deguise en nombre de jours). Trois des cinq motifs de unnoetigeFahrzeuge ne peuvent donc jamais se declencher (km/jour, ecart de consommation, sieges occupes), et le motif ⑤ « kostenMonat > 0 et km === 0 » se declenche pour TOUT vehicule qui porte un cout du mois, sans exception. La phrase affichee (« X €/Monat ohne gefahrene Kilometer ») affirme une absence de kilometres que l application ne mesure pas. Classe C : la lecture est rendue et honnete dans sa forme, mais son critere n est pas celui que la fiche decrit. Non corrige, non bloquant pour l ancre."
+ },
+ {
+  "profil": "fuhrpark",
+  "datei": "src/modules/fuhrpark/repository.js:859-862",
+  "befund": "versicherungLoeschen trace la suppression avec `alt.gesellschaft`, `alt.nummer` et `alt.gueltigBis` — trois champs que versicherungSpeichern (l.690-693) n ecrit JAMAIS : elle ecrit `versicherungsnummer`, `von` et `bis`. La ligne `versicherung_geloescht` du Verlauf sort donc avec vorher:null et des details entierement nuls, alors que sa voisine versicherung_angelegt, elle, nomme tout. On lit qu une police a disparu sans jamais pouvoir lire laquelle. Classe B (le fait passe, l ecran de relecture le rend faux). Non corrige : la recette juge la suppression sur la disparition de la ligne et sur le total de l ecran, jamais sur le Verlauf."
+ },
+ {
+  "profil": "fuhrpark",
+  "datei": "src/modules/fuhrpark/repository.js:582 (a verifier au build servi)",
+  "befund": "Le cycle Panne du Fuhrpark depend du correctif du 13.09 (`oeffnetZyklus`), qui pose panneStatus:'gemeldet' sur toute panne NEUVE creee par l ecran Ereignisse ; avant lui, seul panneMelden (App.jsx#MaFahrzeugPanel, reserve au Mitarbeiter proprietaire du vehicule) ouvrait le cycle, et rz-fp-panne.schirm.mjs avait ete ecrite pour bloquer sur ce motif. Ce n est pas un defaut si le build servi porte le correctif ; ce l est si le staging sert encore un build anterieur (« un correctif non deploye n existe pas »). Les trois gestes du cycle rendent alors BLOCKED en nommant la porte manquante, jamais un faux vert."
+ },
+ {
+  "profil": "kraftstoff",
+  "datei": "src/modules/kraftstoff/repository.js:271-275 avec src/modules/kraftstoff/components/KraftstoffAnfrage.jsx:288",
+  "befund": "LA SERRURE DU MOIS CLOS EST INERTE POUR TOUTE ANFRAGE RATTACHEE A UNE SCHICHT (classe A a mes yeux, a trancher par le pupitre). `monatDerAnfrage` fait `String(a.schichtInfo.datum).slice(0,7)` et n accepte le resultat que s il vaut /^\\d{4}-\\d{2}$/. Or `schichtInfo.datum` n est pas une date ISO : il est ecrit par `dateLabel(s.datum)` au moment du depot, qui rend « 07.10.26 ». La coupe donne « 07.10.2 », le test echoue, la fonction rend la chaine vide, et `monatsTor` sort a sa premiere ligne (« date inconnue : pas un interdit ») sans jamais interroger `abschlussRepository.istGeschlossen`. Consequence : annehmen, ablehnen, anfrageWiederOeffnen, freigabeKorrigieren, belegPruefen et pruefungWiederOeffnen n ont AUCUN verrou de mois pour une demande liee a une Schicht. Le verrou ne mord que sur une Besonderheit (schichtInfo null, repli sur createdAt qui est bien de l ISO). Aucun banc ne le voit, parce que les fixtures du repository ecrivent schichtInfo sans datum ou avec une date ISO. Je n ai rien corrige ; mon lot ne s appuie pas dessus, il prefere octobre et cite le refus du magasin s il vient"
+ },
+ {
+  "profil": "kraftstoff",
+  "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:302-318",
+  "befund": "LE MOTIF D UNE PRÜFUNG ROUVERTE N EST LISIBLE NULLE PART TANT QU ELLE EST OUVERTE (classe C). `beleg.revisionen` n est rendu que dans le bloc « ✓ geprüft », lui-meme conditionne a `phase === \"abgeschlossen\"`. Or rouvrir le controle fait justement quitter cette phase. Entre la reouverture et le controle suivant, l ecran ne dit ni qui a rouvert, ni pourquoi, ni quel montant avait ete retenu, alors que c est precisement le moment ou celui qui doit trancher a besoin de le savoir. Le Mitarbeiter, lui, recoit sa cloche. Ma recette prouve donc la reouverture par le deplacement de la carte, et le note dans son `lu.bemerkung`"
+ },
+ {
+  "profil": "kraftstoff",
+  "datei": "src/legacy/App.jsx:9691-9713 avec src/modules/kraftstoff/components/KraftstoffLeitstand.jsx:70-82",
+  "befund": "DEUX BARRES `.seg2.wide` SUPERPOSEES SUR LE MEME ECRAN (classe D, mais piege d instrument coûteux). La vue Kraftstoff porte sa propre barre a deux boutons (« ⛽ Leitstand (Anfragen & Belege) », « 📊 Auswertung ») et le Leitstand en rend une seconde, celle des cinq volets, dont le premier commence AUSSI par « ⛽ ». `document.querySelector(\".seg2.wide button.on\")` rend donc toujours le bouton de la barre exterieure, jamais le volet courant. La recette existante `rz-ks-beleg-pruefen.schirm.mjs` (fonction `ongletSicher`, l.95-109) lit l onglet actif exactement ainsi : son verdict « l onglet 🧾 n est pas devenu actif » est faux par construction, et ses mesures `onglet_belege` sont rouges meme quand tout va bien. Seule la barre interieure porte `role=\"tablist\"` et `aria-selected` : mon lot ne vise que celle-la. Correctif d app possible et peu couteux : donner a la barre exterieure une classe propre, ou marquer son bouton actif autrement que par `on`"
+ },
+ {
+  "profil": "kraftstoff",
+  "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:349",
+  "befund": "LE JOURNAL DES PERTES EST INDEXE PAR TRANSACTION, ET UNE SEULE SURVIT (classe D). `verlustVon` est un `new Map(belegverluste.map(v => [v.transaktionId, v]))` : quand une meme transaction porte plusieurs entrees (une perte reprise, puis une nouvelle perte posee sur la meme ligne), seule la DERNIERE du tableau est retenue. Selon l ordre d ecriture, la carte peut afficher le motif et l auteur d une perte deja reprise, ou masquer la porte « ↩ Belegverlust zurücknehmen » de la perte vivante. Le magasin, lui, est propre (il marque zurueckgenommenAm et n efface rien) : c est un defaut d affichage"
+ },
+ {
+  "profil": "kraftstoff",
+  "datei": "src/modules/verlauf/aktionen.js:754",
+  "befund": "LE VERLAUF NOMME MAL LA CONTRE-ECRITURE DU CARBURANT (classe C, deja nomme dans le document d Abbildung mais toujours la). `bewegung_storniert` est libelle « Materialbewegung storniert ». C est le code emis par `kraftstoffRepository.bewegungStornieren`, c est-a-dire par « ↩ Buchung zurücknehmen » du Leitstand Kraftstoff : le journal annonce donc un mouvement de MATERIEL pour une reprise de dette sur un compte carburant. Un libelle propre au domaine manque"
+ },
+ {
+  "profil": "kraftstoff",
+  "datei": "src/modules/kraftstoff/repository.js (tankbelegWiederherstellen) et src/modules/dateien/components/BaustellenPostfach.jsx (delTankbeleg)",
+  "befund": "Une piece rendue par le Papierkorb ne retrouve PAS son chantier. Le retrait depuis le Baustellen-Postfach appelle en dernier lnManagementRepository.tankbelegAufheben, qui EFFACE l enregistrement du sidecar state:tankbelegzuordnung. tankbelegWiederherstellen, elle, ne raccroche que le FICHIER (dateiPapierkorb). Le Beleg revient donc lisible et hors corbeille, mais sans Zuordnung : il ne compte plus dans les Kosten du Baustellenkasten, ni dans kraftstoffProBaustelle que le Statistiker lit pour la rentabilite. La fiche du document annonce pourtant, en « Et ensuite », que la piece redevient visible ET COMPTEE dans les Kosten du chantier auquel elle etait liee. Classe B (le fait passe, l ecran le rend faux). La recette le MESURE dans lu.zuordnung_nach_wiederherstellung sans en faire un verdict."
+ },
+ {
+  "profil": "kraftstoff",
+  "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx:22-32 (BEWEGUNG_LABEL)",
+  "befund": "La bewegung de l argent manquant s affiche en clef machine sur le compte du Mitarbeiter. BEWEGUNG_LABEL ne connait pas le motif « storno_vorschuss » que vorschussFehlend ecrit (repository.js:1168) : la ligne du Kraftstoff-Konto rend donc « storno_vorschuss » tel quel, dans les six langues a la fois. C est exactement le defaut repare le 04.09 pour « lohnabzug_storno », au meme endroit. Classe C. La recette s en sert comme repere de lecture et rend lu.label_der_bewegung."
+ },
+ {
+  "profil": "kraftstoff",
+  "datei": "src/modules/kraftstoff/repository.js:2214 (rueckzahlungAnfordern) et :2238 (rueckzahlungErledigen), avec src/modules/kraftstoff/hooks.js:170-171 et src/modules/kraftstoff/components/LeitstandRueckzahlungen.jsx:193-194",
+  "befund": "Deux portes du cycle des creances n exigent AUCUN droit d ecriture, ni a l ecran ni au magasin. rueckzahlungWiederOeffnen appelle revisionRechtFehler et son bouton passe par darfSchreiben (le RevisionKnopf recoit darfRevidieren) ; ses voisines « ↩ Rückzahlung anfordern », « ✓ Zurückgezahlt » et « ⚖ Mit Lohn aufgerechnet » sont exposees par aktion() et non par revision(), et leurs boutons sont rendus sans condition. Un compte a qui la maison vient de retirer le droit du domaine « kraftstoff » au tableau SCHREIBRECHTE peut donc encore reclamer de l argent a un salarie et solder sa creance, alors qu il ne peut plus rouvrir la quittance qu il vient d ecrire. Asymetrie de la meme famille que S99 (ou le mois clos etait demande d un cote et pas de l autre). Classe B."
+ },
+ {
+  "profil": "kraftstoff",
+  "datei": "src/modules/kraftstoff/repository.js:1155-1157 (vorschussFehlend)",
+  "befund": "Le droit d ecrire une dette est une liste litterale, pas la matrice. Le garde est rolle !== \"kraftstoff\" && rolle !== \"master\", et le bouton de l ecran repete la meme liste en dur (LeitstandRueckzahlungen.jsx:195). Aucune des deux ne lit SCHREIBRECHTE : la maison ne peut ni retirer ce pouvoir au Kraftstoff-Manager, ni le confier a un autre profil depuis les Stammdaten. Le document le signale lui-meme dans ses « Bords » ; on le confirme au code. Classe C."
+ },
+ {
+  "profil": "kraftstoff",
+  "datei": "docs/AUTOPILOT/V10/ABBILDUNG-JOSAN-COCKPIT-2026-09-05.html, article kraftstoff-tankbeleg-papierkorb, terme « Bords »",
+  "befund": "La fiche accuse l ecran d un mot qu il ne dit plus. Elle affirme que le Baustellen-Postfach annonce « Dieser Schritt ist unwiderruflich » au moment de la suppression d un Tankbeleg. Le composant dit desormais l inverse, et correctement : « er wandert mit seiner Datei in den Papierkorb der Tankbelege und lässt sich dort mit Grund wiederherstellen » (BaustellenPostfach.jsx:955), avec meme deux libelles de confirmation distincts selon la piece. C est le DOCUMENT qui a derive, pas l application. Classe D, sans consequence mesuree : la recette lit la boite pour trancher, et ne se fie a aucune de ces deux phrases."
+ },
+ {
+  "profil": "kraftstoff",
+  "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
+  "befund": "Le depot direct d un Tankbeleg (addTankbeleg, l.318-340) peut laisser un ORPHELIN, exactement le defaut que le meme fichier documente et corrige un peu plus bas pour le RETRAIT (l.920-945). Les deux portes jouent a la suite dans un seul try : kraftstoffRepository.tankbelegDirektAnlegen cree le Beleg, puis lnManagementRepository.tankbelegMehrfachZuordnen le rattache. Si la SECONDE echoue, le Beleg existe avec direkt:true et AUCUNE Zuordnung ; or le dossier du chantier ne liste un Beleg que par sa Zuordnung (src/modules/dateien/logic.js l.243 : `const z = (tbZuordnung||{})[b.id]; if (!z) continue;`). La piece n apparait donc dans aucun dossier, et le seul mot rendu a l ecran est un « Upload fehlgeschlagen » qui ne dit pas lequel des deux maillons a cede — le second grief que le correctif du retrait nomme et repare. Non corrige ici : le geste kraftstoff-postfach-hochladen rendra FAIL avec le toast releve si le cas se produit. Classe B."
+ },
+ {
+  "profil": "kraftstoff",
+  "datei": "src/modules/kraftstoff/logic.js",
+  "befund": "berichtAggregat (l.671-703) range chaque Anfrage dans sa periode par a.createdAt, c est-a-dire le jour ou la DEMANDE a ete posee, jamais le jour du trajet (a.schichtInfo). La fiche de l ecran promet « la photo du carburant sur une periode » : une demande deposee la veille d une Schicht tombe dans la periode precedente, et sur le PeriodSwitch « Tag » le decalage se voit ligne par ligne. Le montant total ne bouge pas, seule sa repartition dans le temps ; ce n est peut-etre pas un defaut mais un choix, et il n est ecrit nulle part. A trancher par le pupitre. Classe D."
+ },
+ {
+  "profil": "kraftstoff",
+  "datei": "src/modules/kraftstoff/components/KraftstoffAbweichungen.jsx",
+  "befund": "Le composant se declare autonome et monte son propre useLeitstand({ enabled: true }) (l.18), alors qu il n est rendu que par LeitstandBericht.jsx (l.156), lequel recoit deja `lt` de son parent KraftstoffLeitstand. L ecran du Bericht ouvre donc DEUX fois la meme lecture du Leitstand, avec son propre squelette de chargement. Sans consequence sur un chiffre ; cela double le travail au montage de l onglet et fait paraitre deux etats de chargement pour une seule matiere. Classe D."
+ },
+ {
+  "profil": "unterkunft",
+  "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+  "befund": "Les champs von et bis d un sejour sont rendus en defaultValue (l.506 et l.510), donc NON CONTROLES. Quand le magasin change la valeur sans que la ligne change d identite, React ne repeint pas le champ : apres « auszieht heute », apres « Auszug zurücknehmen », et aussi apres un changement pose depuis la colonne du logement de l Einsatztabelle (tagSetzen), la cellule continue d afficher la date d avant jusqu au prochain rechargement de la page. Le calque .datum-anzeige de DatumFeld ment de la meme facon, puisqu il suit l etat interne `gesehen` initialise une seule fois. Seul le bouton de la ligne, lui, bascule correctement. L homme voit donc un sejour clos dont le terme reste vide. Je n y ai pas touche : mes trois ancres de date rechargent la page pour prouver l ecriture, et le fait est ecrit ici pour que le pupitre tranche."
+ },
+ {
+  "profil": "unterkunft",
+  "datei": "src/modules/unterkunft/repository.js",
+  "befund": "Le verrou du mois clos est pose sur belegungWiederOeffnen (l.523) et sur zahlungLoeschen (l.463), mais PAS sur freigeben (l.485 a 512) ni sur belegungAendern (l.321 a 383). Or clore un sejour ou deplacer ses dates change le nombre de nuits, donc le loyer proratise, donc les couts que le Statistiker lit pour ce mois la. On peut ainsi modifier l argent d un mois paye par deux portes, pendant qu une troisieme porte refuse de rouvrir le meme sejour pour exactement cette raison. C est une asymetrie, pas une opinion : les quatre portes appartiennent au meme geste metier."
+ },
+ {
+  "profil": "unterkunft",
+  "datei": "src/modules/unterkunft/repository.js",
+  "befund": "anlegen (l.69 a 95) n a aucune garde anti doublon : deux enregistrements identiques creent deux maisons distinctes, chacune avec son loyer, donc deux fois le meme cout pour le Statistiker. La fiche du document le nomme elle meme comme un bord connu. Consequence pour la recette : aucune ancre ne peut retrouver « sa » maison par le nom seul, et ce lot doit compter un rang a l ecran pour chaque marque. Classe D, sans correctif ici."
+ },
+ {
+  "profil": "unterkunft",
+  "datei": "src/modules/unterkunft/components/UnterkunftZuordnungen.jsx:225",
+  "befund": "Le ⏹ « beenden » d une Zuordnung vivante est rendu SANS la garde darfIchSchreiben, alors que son retour ↺ (ligne 258) la porte. Le formulaire « + Neue Zuordnung » (ligne 272) et les deux champs de nombre de chaque ligne (219 a 224) sont eux aussi offerts a tout le monde. La porte du repository ne rattrape rien : unterkunftZuordnungRepository.beenden n a aucun controle de role. Un profil qui n a pas le droit d ecrire dans le domaine unterkunft peut donc retirer a un chantier sa part de loyer, mais pas la lui rendre. C est exactement la dette que la ronde ABC du 04.09 a fermee sur l ecran voisin des contrats (UnterkunftVertraege.jsx:244 a 252, ou les gestes anciens ont recu la meme matrice que les neufs) : elle n a pas ete portee jusqu a cet ecran ci."
+ },
+ {
+  "profil": "unterkunft",
+  "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:56",
+  "befund": "beenden(v) lit la boite avec « if (!a || !a.ok) return; » puis prend a.text tel quel, sans verifier qu il reste quelque chose apres trim, alors que ses trois voisins (wiederOeffnen ligne 161, zahlungLoeschen ligne 150, la correction ligne 137) le verifient. La porte unterkunftVertragRepository.beenden n exige pas non plus de motif, contrairement a wiederOeffnen qui refuse un motif vide. Le bouton de la boite reste ferme tant que le champ obligatoire est vide, donc le cas ne se produit pas aujourd hui ; le jour ou la boite changera, la cloture d un bail passera sans motif et le Verlauf portera grund: null."
+ },
+ {
+  "profil": "unterkunft",
+  "datei": "src/modules/unterkunft/components/UnterkunftVertraege.jsx:30",
+  "befund": "La table Z_FARBE donne la MEME couleur amber a « Teilbezahlt » et a « In Klärung ». Un acompte et une decision se lisent donc dans la meme pastille, et la doctrine de la maison veut qu un statut se lise dans sa pastille et non dans un libelle, lequel est ici traduit par tt(). La recette a du contourner en lisant les montants des colonnes Soll, Ist et Differenz plutot que la couleur."
+ },
+ {
+  "profil": "statistiker",
+  "datei": "src/modules/statistik/components/StatistikBereich.jsx",
+  "befund": "CLASSE A ou B — le Leistungszeitraum se pose SANS la porte, et l argent bouge des la frappe. Les deux champs de date d une facture (l.775-777) appellent setZ, qui appelle setFin directement (l.687) : state:finanzen est ecrit a chaque frappe, sans rollenWacheGeregelt, sans la garde du mois clos, sans motif et sans ligne de Verlauf. Et cette ecriture SUFFIT a deplacer l Erlös : buildGeld (src/lib/geld.js l.216) ne lit que F.regZeit[r.nr].von et .bis, jamais akzeptiert. Le bouton « ✓ Übernehmen » ne fait donc que poser l etiquette « übernommen » sur un fait deja accompli, et la garde monatsWache sur les deux bornes (statistik/repository.js l.424) est contournable en tapant simplement dans le champ. L en-tete du composant promet pourtant l inverse en toutes lettres, l.696 : « L'écran n'écrit setFin QUE si la porte a dit oui ». Non corrige ici (REZEPTE §4.4) : la recette en prend acte, mesure l effet et ne contourne rien."
+ },
+ {
+  "profil": "statistiker",
+  "datei": "src/modules/statistik/components/StatistikBereich.jsx",
+  "befund": "CLASSE C — asymetrie de « ↩ Alle Zuordnungen zurücksetzen » (l.451-484) : c est un geste du TOUT, sans variante sur une SELECTION, alors que son voisin « ablehnen → pauschal » en a recu une le 04.09 (massenEntscheid, l.492-522) et que les cases a cocher sont deja rendues sur chaque carte. Defaire N imputations d argent sans pouvoir en choisir aucune est exactement l asymetrie que le commentaire de la l.442 reproche a l etat d avant, dans l autre sens. Consequence mesurable pour la recette : l ancre statistiker-alle-zuruecksetzen ne peut pas se limiter a ses propres positions et doit photographier puis reposer, une par une, toutes les decisions « manuell » et « abgelehnt » du monde."
+ },
+ {
+  "profil": "lnb",
+  "datei": "src/modules/ln/components/LnManagementView.jsx:365-370",
+  "befund": "Classe B, un refus muet. `boxZuordnenSenden` fait `await mgmt.boxNeuZuordnen(box, ziel)` SANS try/catch, alors que les six panneaux voisins du meme fichier (akzeptanzZurueck l.511-517, entkoppeln l.530-536, boxZuordnungAufheben l.882-888, dateiLoeschenFragen l.148-149, dateiWiederherstellen l.1084-1087) enveloppent tous le leur et rendent `toast(err.message, \"err\")`. Or `boxNeuZuordnen` (managementRepository.js:621-627) jette sur mois clos, pour le mois de depart ET pour celui d arrivee. Un LN-Manager qui deplace une box de fin septembre voit donc le panneau se fermer, rien bouger, et l app ne dit pas un mot : le refus part en rejet de promesse non capte. Memes trous a `onFilePicked` l.373-380 (lnSelbstHochladen), `alleSenden` l.340-345 et `anrSenden` l.353-359. Correctif : le meme try/catch que les voisins. La recette du lot rend FAIL en nommant ce silence au lieu de l attribuer au magasin."
+ },
+ {
+  "profil": "lnb",
+  "datei": "src/modules/ln/management.js:474 (avec src/modules/ln/components/LnManagementView.jsx:870 et src/modules/ln/managementRepository.js:596-597)",
+  "befund": "Classe B, l ecran promet ce que la porte refuse. `box.bestaetigt` est un OU : `!!(boxRec && boxRec.bestaetigt) || lnStatus === \"akzeptiert\"`. Une Baustellenbox dont l acceptation vient des seuls haken du plan (import v1, alsErhalten jour par jour, Excel) n a donc AUCUN box rec, mais `bestaetigt` vaut vrai et l ecran offre « ↩ Zeitraum-Zuordnung aufheben ». La porte, elle, relit `ln0[boxKey]` et refuse net : « Für diese Baustelle ist kein Leistungszeitraum bestätigt ». Le bouton existe pour un geste impossible. Correctif : garder le bouton sur `boxRec && boxRec.bestaetigt`, la meme lecture que la porte, jamais une copie. Le lot contourne en fabriquant lui-meme un Zeitraum confirme par la porte, et rend BLOCKED avec la phrase exacte si le refus tombe quand meme."
+ },
+ {
+  "profil": "lnb",
+  "datei": "src/modules/ln/components/LnManagementView.jsx:578-629",
+  "befund": "Classe B, un fil de decision devient introuvable. Le fil de Klärung n est rendu que dans `EintragCard`, donc uniquement pour les Baustellen-Tage encore dans `arbeitsliste` (management.js:293 : LN manquant et/ou RE manquant). Des qu une Schicht est complete, son fil disparait de l ecran — y compris un fil « beantwortet » que le LN-Management doit encore CLORE par une decision documentee, et y compris l historique des fils clos que le cahier §3/§4 veut « rattaché à la Schicht ». La cloche `dispo:lnb` de `klaerung.js:108-111` mene alors vers `view:\"ln\"` sur un ecran qui ne montre plus rien. Correctif possible : une section « offene Klärungen » sur l ecran LN, alimentee par `offeneKlaerungen(liste)` (klaerung.js:41), qui existe deja et n est appelee nulle part dans cette vue."
+ },
+ {
+  "profil": "lnb",
+  "datei": "src/modules/ln/management.js:877-901",
+  "befund": "Classe C, le journal parle technique. `VERLAUF_LABEL` ne connait ni `ln_zeitraum_aufgehoben`, ni `ln_angefordert`, ni `ln_anfrage_erinnert`, ni `ln_anfrage_erledigt`, ni `ln_akzeptanz_zurueckgenommen`, ni `ln_entkoppelt`, ni `datei_wiederhergestellt`, ni les trois actions de Klärung (`klaerung_gefragt`, `klaerung_beantwortet`, `klaerung_abgeschlossen`), qui sont toutes ecrites avec `domaene: \"ln\"` et remontent donc bien dans cet onglet. `verlaufMeta` (l.902) retombe sur le nom technique : l onglet Verlauf affiche « ln_zeitraum_aufgehoben » en gras a un auditeur, avec la pastille grise de secours. Dix actions du module sur une trentaine. Correctif : dix lignes dans la table."
+ },
+ {
+  "profil": "lnb",
+  "datei": "src/modules/ln/components/LnManagementView.jsx:1115-1140",
+  "befund": "Classe C (mais elle touche une exigence du cahier §1). La ligne du Verlauf compose son `extra` a partir de `v.details` seulement, et n affiche JAMAIS `v.grund`. Or le motif est OBLIGATOIRE sur quatre portes de cet ecran (`boxZuordnungAufheben`, `akzeptanzZurueck`, `entkoppeln`, `dateiLoeschen` par la `frage`) et il est bien ecrit au journal (logEreignis, champ `grund`). Le cahier §1 exige « motif, lorsqu il est obligatoire » dans le Verlauf. Aujourd hui, le seul endroit de l app ou le motif d une suppression de fichier se relit est la ligne du Papierkorb, qui disparait des que le fichier est restaure. Correctif : ajouter `v.grund && \"Grund: \" + v.grund` a la liste `extra`."
+ },
+ {
+  "profil": "lnb",
+  "datei": "src/modules/ln/components/LnManagementView.jsx:600 et 621",
+  "befund": "Classe C, le defaut n°159 refait surface sur deux appels. `klaerungRepository.abschliessen(k.id, entschTxt, tt(\"LN-Management\"))` et `klaerungRepository.fragen({...}, tt(\"LN-Management\"))` passent un LIBELLE DE ROLE en guise d acteur, la ou tout le reste du module passe `ref.current.akteur` (la personne de la session, hooks.js). Consequence : `von`, `entschiedenVon` et l acteur des trois traces `klaerung_*` nomment « LN-Management » et jamais l homme qui a decide — exactement ce que le n°159 avait mesure sur 310 entrees, et ce que le prop `akteur` de cette vue existe pour eviter. Pire, `tt()` traduit : sur un poste en turc, le fil serait signe d un mot turc. Correctif : passer `akteur` (deja dans les props, l.82)."
+ },
+ {
+  "profil": "lnb",
+  "datei": "src/modules/ln/managementRepository.js:812-841",
+  "befund": "Les portes `tankbelegZuordnungFreigeben` et `tankbelegZuordnungVerwerfen` sont inatteignables. Aucun composant ne les appelle (elles n apparaissent que dans le magasin et dans src/modules/kraftstoff/__tests__/lohnabzug.test.js), et toutes deux sortent sans rien faire si la Zuordnung ne porte pas `automatisch: true` — or aucune porte de l application n ecrit jamais ce drapeau : `tankbelegZuordnen` (l.845-860) et `tankbelegMehrfachZuordnen` (l.862-880) posent un geste HUMAIN qui vaut immediatement. La regle du Wortlaut 25.07 (« tout ce qui se fait automatiquement doit toujours etre freigegeben par l homme ») n a donc, pour les Zuordnungen de Tankbeleg, ni producteur de proposition ni bouton de liberation. Classe C : la fonction decrite par la fiche n existe pas a l ecran, mais rien de faux ne s affiche."
+ },
+ {
+  "profil": "lnb",
+  "datei": "src/modules/ln/components/LnManagementView.jsx:1078-1092",
+  "befund": "La corbeille des pieces n a qu une porte de retour sur deux. `tankbelegDateiLoeschen` (managementRepository.js l.774-798) range soigneusement la piece detachee dans `dateiPapierkorb` avec son nom, son auteur et son motif, en disant explicitement « rien n est efface, on le RACCROCHE » — mais la liste « 🗑 PAPIERKORB » de l onglet Dateien ne rend QUE les Leistungsnachweise (`mgmt.liste.filter(e => e.rec && e.rec.dateiPapierkorb)`), et `dateiWiederherstellen` n a pas de jumelle pour les Tankbelege. Un Tankbeleg dont la piece est retiree par le 🗑 du LN-Management quitte du meme coup la liste des Tankbelege (`tankbelegDateien` ne garde que ce qui porte un fichier) : plus aucun ecran ne le montre, et la retention posee par le magasin est invisible. C est exactement le defaut que le commentaire de la corbeille des Nachweise nomme lui-meme : « un fichier garde que personne ne voit est un fichier detruit, en plus lent ». Classe B."
+ },
+ {
+  "profil": "lnb",
+  "datei": "src/modules/ln/managementRepository.js:648-663",
+  "befund": "`lnHochladen` remplace l enregistrement du jour au lieu de le completer : `setRec(key, rec)` recoit un objet neuf (`st: \"hochgeladen\"`, `quelle: \"ln_manager\"`, nouveau fileId) sans reprendre l existant. Depose depuis le Baustellen-Postfach (BaustellenPostfach.jsx l.262-275), un Leistungsnachweis pose sur un jour qui en porte deja un efface donc le statut « akzeptiert », le nom du Sakra qui l avait fourni, la trace de la verification et la reference du fichier precedent — sans question, sans avertissement, et sans que l ancienne piece parte au `dateiPapierkorb` (contrairement a `dateiLoeschen`, deux portes plus haut, qui lui le fait). La Sakra-Qualität du meme module s en trouve faussee au passage, puisqu elle compte les statuts. Classe A : la saisie precedente est perdue sans que rien ne le dise. C est pour cela que l ancre lnb-postfach-dokument ne depose un LN que sur un jour qui n en porte aucun, et rend BLOCKED sinon."
+ },
+ {
+  "profil": "lnb",
+  "datei": "src/modules/dateien/logic.js:259-262",
+  "befund": "Dans `postfachKraftstoff`, le `maName` d une ligne de Tankbeleg est toujours pris sur l Anfrage du Mitarbeiter (`(anf && anf.name) || \"\"`). Un Beleg cree directement au Baustellen-Postfach n a ni transaction ni Anfrage (`tankbelegDirektAnlegen` pose `transaktionId: null`), donc `anf` est nul et la ligne du dossier s affiche « ⛽ — » alors que le Beleg porte son auteur dans `erfasstVon`. Le dossier du chantier nomme donc tout le monde sauf celui qui a depose la piece a la main, et le champ existe. Meme famille que le n°436 sur la date (« l ecran lisait un champ qui n existe pas ») : la valeur est la, une autre autorite la connait, cet ecran-ci ne la lit pas. Classe C."
+ },
+ {
+  "profil": "projektmanager",
+  "datei": "src/modules/projekte/components/ProjekteBereich.jsx:517-519",
+  "befund": "Les vignettes « Nummern im Plan OHNE Projekt » de l etage 1 sont rendues pour TOUT LE MONDE, et seul leur gestionnaire porte le droit : onClick={() => darfSchreiben && anlegen(v)}. Un profil sans le domaine nachtrag voit donc un bouton normal, le clique, et il ne se passe rien : ni projet, ni toast, ni motif. C est la famille « bouton ferme sans motif » (decision du 11.09, §7.21 point 7), en pire, puisque le bouton n a meme pas l air ferme. Non corrige ici ; le geste du lot ne passe pas par cette porte (il cree par le formulaire), donc aucun verdict n en depend."
+ },
+ {
+  "profil": "projektmanager",
+  "datei": "src/modules/projekte/components/ProjekteBereich.jsx:580-583",
+  "befund": "Les cases du Preiskatalog appellent projekteRepository.katalogSetzen a CHAQUE onChange, c est-a-dire a chaque frappe : taper « 48.5 » ecrit quatre fois le catalogue et pose quatre lignes katalog_preis au Verlauf, dont trois sur des valeurs intermediaires fausses (« 4 », « 48 », « 48. »). Les voisins de cet ecran (Soll, Preis, Ist) ecrivent au blur, ce qui est la forme juste. La recette pose la valeur entiere en un seul evenement et ne voit donc pas le defaut ; un humain, si."
+ },
+ {
+  "profil": "projektmanager",
+  "datei": "src/modules/projekte/components/ProjekteBereich.jsx:366-371",
+  "befund": "La boite du pas « abgerechnet » relit le champ « Grund der Entscheidung » — mais ce champ n est rendu que si genehmigt ou abgelehnt est offert (l.999), donc jamais pour le Projektmanager. Sa boite affiche par consequent toujours « Kein Grund eingetragen — bei einer Ablehnung verlangt ihn die Tür », phrase qui parle d une Ablehnung au moment ou l on facture. Sans consequence sur les donnees (classe D), mais la phrase est fausse a cet endroit."
+ },
+ {
+  "profil": "projektmanager",
+  "datei": "src/modules/anschlaege/components/SchwarzesBrett.jsx",
+  "befund": "`erstellen()` (l.108-120) est la SEULE des cinq actions du Brett sans try/catch ni finally : `aendern`, `loeschen`, `zurueckziehen` et `erinnern` en ont un, elle non. Si la porte refuse (rollenSperre : « Diese Rolle darf keine Aushänge verwalten », repository.js l.59-64) ou si l ecriture echoue (collision KV), `setBusy(false)` n est jamais atteint : le bouton « Veröffentlichen » reste DESACTIVE jusqu au rechargement de la page, la saisie reste dans les champs, et AUCUN toast ne dit pourquoi. Un refus sans motif et une main liee en silence. Correctif attendu : try/catch/finally comme les quatre soeurs, avec toast(tt(e.message), \"err\"). Classe B. Non corrige (interdit a ce lot). La recette le voit venir : elle rend FAIL avec le texte du toast err quand il existe, et BLOCKED nomme quand le formulaire manque."
+ },
+ {
+  "profil": "projektmanager",
+  "datei": "src/modules/anschlaege/repository.js",
+  "befund": "`loeschen` (l.251-307) retire l annonce, garde ses signatures (decision du 02.09, juste) et archive sa piece jointe, mais ne touche PAS aux cloches deja envoyees : ni celle de la publication (`anschlagNotif`, id `anschlag:<id>`) ni celles de la relance (`erinnerungNotifs`, id `anschlag_erinnerung:<id>:<adresse>`, hooks.js l.40-50). Elles restent dans les notifications de chaque destinataire et pointent vers un Aushang qui n existe plus : le lecteur clique et n arrive nulle part. Aucun ecran n offre de les retirer. Classe C (le fait est juste, l ecran d apres ment). A trancher par le pupitre : soit `loeschen` retire les cloches de cet id, soit l ecran des Mitteilungen ecarte une cloche dont la reference a disparu. Consequence directe pour ce lot : voir `notizen`."
+ },
+ {
+  "profil": "fuhrpark",
+  "datei": "src/legacy/App.jsx (MaFahrzeugPanel, l.13872 a 13990)",
+  "befund": "Classe C. La coquille du Mitarbeiter n offre AUCUN ecran ou relire une Panne declaree ou une Fahrzeug-Anfrage envoyee : ni liste, ni statut, ni pastille, ni cloche. panneMelden et fahrzeugAnfrageStellen notifient uniquement dispo:fuhrpark (repository.js l.921 et l.955 ; seule la REPONSE, fahrzeugAnfrageErledigen, redescend vers ma:<id>). L homme qui signale une panne depuis le chantier n a donc, pour toute confirmation, qu un toast qui s efface, et rien le lendemain ne lui dit si sa demande vit encore. Consequence de mesure : les deux ancres correspondantes ne peuvent PAS etre prouvees par une relecture d ecran sous le compte du salarie. Le lot le dit mot pour mot dans lu.relecture_grenze au lieu de le masquer, et la carte de l autre cote est instruite par les lots 2 et 3. Proposition : une petite section « Meine Meldungen » sous MEIN FAHRZEUG (panne en cours et Anfrage ouverte, avec leur statut), ou une cloche de reception a ma:<id> au moment du depot."
+ },
+ {
+  "profil": "fuhrpark",
+  "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx l.1883 (KfzKostenTab)",
+  "befund": "Classe D. Le bouton « ＋ Kfz-Kosten » ouvre le formulaire avec fahrzeugId deja pose sur (fp.fahrzeuge[0] || {}).id, c est a dire la PREMIERE voiture du parc. Le select offre pourtant « kein Fahrzeug (Flotte) » comme option explicite, et la fiche d Abbildung presente les deux cas a egalite (« soit sur un vehicule precis, soit Flotte generale »). Une depense de flotte saisie sans toucher ce select est donc imputee en silence a une voiture qui n a rien demande, et elle remonte telle quelle au Statistiker et a la Verwaltung. Proposition : ouvrir le formulaire sur la valeur vide, comme la boite Fahrzeug anfragen le fait deja depuis S46 (« le vide EN PREMIER et par defaut »)."
+ },
+ {
+  "profil": "fuhrpark",
+  "datei": "src/modules/fuhrpark/repository.js l.666 a 681 (kfzKostenLoeschen)",
+  "befund": "Classe D. La ligne de journal d une position de cout effacee ne nomme jamais sa Bezeichnung, le seul libelle lisible par un humain : vorher vaut alt.art || alt.titel (et titel est un champ que kfzKostenSpeichern n ecrit jamais, l.639 a 645), et details ne porte que fahrzeugId, art, betrag et datum. Au Verlauf, la disparition de « VT2609-BE-FP4 Loeschprobe, 96,30 € » se lit donc « sonstiges », deux fois. C est la meme famille de defaut que celle deja relevee par le lot 3 sur versicherungLoeschen. Ce lot ne juge par consequent PAS la suppression sur le Verlauf : il la juge sur la disparition de la ligne et sur la baisse du total."
+ },
+ {
+  "profil": "fahrgemeinschaft",
+  "datei": "src/modules/fahrgemeinschaft/repository.js + src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx",
+  "befund": "LE DROIT D ECRIRE S ARRETE AU BOUTON SUR LE SECOND REGISTRE DU MODULE (classe B, aucun correctif applique, la recette n en depend pas). La garde de frontiere fahrgemeinschaftRechtFehler (repository.js l.94) est appelee neuf fois, TOUTES dans _roh, c est a dire le registre des Fahrten (state:fahrgemeinschaft) : l.108 anlegen, 143 aendern, 211 loeschen, 255 einsteigen, 277 aussteigen, 323 wiederherstellen, 421, 451. Le registre §23b (state:fahrgemeinschaften : bestaetigen l.577, ablehnen, aendern l.651, bestaetigungAufheben l.692, ablehnungAufheben l.722, fahrerWechseln l.756, statusSetzen l.1010, durchgefuehrtSetzen l.959) ne l appelle NULLE PART, et ces portes ne recoivent meme pas de rolle. Cote ecran, cinq boutons sont gardes par darfIchSchreiben (FgVorschlaege.jsx l.416, 427, 436, 444, 453) et QUATRE ne le sont pas : ✓ durchgeführt (l.470), ✏ ändern (l.481), ⚠ Problem melden (l.498) et ⏹ beenden (l.527). Or roles.js l.201 donne l ecran « fahrgemeinschaft » au profil unterkunft, qui n est PAS dans les ecrivains standard du domaine (l.791 : master, chefin, einsatzleiter, fuhrpark, fahrgemeinschaft). Un profil en lecture seule peut donc declarer une economie reelle, changer un Treffpunkt, poser un Problem ou dissoudre un equipage, sans que ni le bouton ni le magasin ne s y opposent. C est exactement la frontiere que le commentaire VT10F-G4-001 (l.78-92) dit avoir posee, sur l autre registre seulement."
+ },
+ {
+  "profil": "fahrgemeinschaft",
+  "datei": "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx",
+  "befund": "NEUF BOUTONS QUI NE SE DISTINGUENT QUE PAR UN PICTOGRAMME ET UN MOT TRADUIT (classe D, remarque de mesure). La rangee .uk-akt d une carte decidee porte jusqu a neuf button.btn-ghost.sm sans aucune classe, aucun data-*, aucun aria-label propre : ↩ Durchführung zurücknehmen, ↩ Bestätigung zurücknehmen, ↩ Ablehnung aufheben, ↺ wieder aktivieren, 🔁 Fahrer wechseln, ✓ durchgeführt, ✏ ändern, ⚠ Problem melden, ⏹ beenden. Sur une carte marquee durchgeführt, DEUX d entre eux commencent par « ↩ » et rien d autre que l ordre du document ne les separe. Les comptes de la campagne rendent parfois le turc, le roumain ou le polonais : une sonde qui viserait le libelle tomberait sur le mauvais retour, et defaire une confirmation au lieu d un constat n est pas la meme chose. La recette compte donc les « ↩ », verifie que leur nombre est celui que l etat de la carte annonce, et rend BLOCKED plutot que de deviner. Un data-view ou une classe par geste fermerait la question pour de bon."
+ },
+ {
+  "profil": "fahrgemeinschaft",
+  "datei": "src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx",
+  "befund": "Classe C, divergence entre le document d Abbildung et l ecran. La fiche fg-nicht-optimiert annonce, dans ses Etapes : « Si un conflit carburant est detecte, un bouton envoie une cloche Kraftstoff-Anfragen pruefen (warnung) ». Il n existe AUCUN bouton dans ce composant. La cloche part toute seule dans un useEffect (l.17 a 26), en lot, des que l ecran se rend avec au moins un conflit, par un appel direct a notificationsRepository.sendeAlle, id deterministe fg-kstoff:<jour>:<chantier>, destinataire dispo:kraftstoff, cible view fuel. La relance est donc un EFFET AUTOMATIQUE du rendu, non un geste. Consequence pratique pour la campagne : ouvrir cet onglet SUFFIT a envoyer la cloche, et personne ne peut la declencher ni la retenir. Le lot joue la fonction comme une lecture plus un effet automatique et rapporte ce que l ecran porte."
+ },
+ {
+  "profil": "fahrgemeinschaft",
+  "datei": "src/modules/fahrgemeinschaft/components/FgProbleme.jsx",
+  "befund": "Classe C, porte de retour qui peut devenir inatteignable. La liste des cas clarifies ne rend que les huit derniers (l.92, geklaert.slice(-8).reverse()), et le bouton « ↺ wieder öffnen » ne vit que sur une ligne rendue. Un cas clarifie qui sort de ces huit n a donc plus AUCUN chemin de retour a l ecran, alors que la porte fgProblemRepository.wiederOeffnen existe et que l ecran promet douze lignes plus haut que chaque cas reste ouvert jusqu a ce qu un homme decide. Ce lot en tire sa regle de prudence : il refuse de clarifier un cas du monde quand la liste en porte deja huit, et rend BLOCKED en le nommant. Proposition pour le pupitre : rendre la liste des clarifies depliante ou filtrable, ou porter le retour sur une recherche par texte."
+ },
+ {
+  "profil": "fahrgemeinschaft",
+  "datei": "src/modules/fahrgemeinschaft/repository.js",
+  "befund": "Classe D, remarque sans consequence mesuree ici. La descente refuse et ne trace rien quand la personne n est pas a bord (l.220 a 244, « pas de fait, pas d ecriture »), mais ce refus n est PAS atteignable depuis l ecran : le bouton « ↩ <nom> » n est rendu que pour les passagers effectivement presents et disparait avec eux (FahrgemeinschaftBereich.jsx l.383 a 395). Le bord ne se joue donc que par une vue perimee ou un double clic, ce que le lot ne mime pas. Le contrat de la fonction reste couvert par le banc du module, pas par l ecran."
+ },
+ {
+  "profil": "fahrgemeinschaft",
+  "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
+  "befund": "Classe D, asymetrie relevee en passant. La carte de creation « + Neue Fahrt » n offre PAS l option Privatauto dans son selecteur de vehicule (l.522 a 536), alors que le formulaire de correction « ✎ Fahrt bearbeiten » l offre (l.458). Une Fahrt en voiture privee ne peut donc etre saisie qu en deux temps, creation puis correction. Sans consequence pour ce lot, qui pose ses Fahrten sans vehicule (le champ est facultatif et fahrzeugPruefen ne juge alors rien)."
+ },
+ {
+  "profil": "statistiker",
+  "datei": "src/modules/statistik/components/WirtschaftCockpit.jsx",
+  "befund": "Le bouton « ✏ Vorschlag korrigieren » est rendu a l interieur du bloc `{darfEntscheiden && <div className=\"uk-akt no-print\">…}` ouvert vers la ligne 735, et `darfEntscheiden = darfSchreiben(\"entscheidung\", drole)` (ligne 507). Or le domaine « entscheidung » est standard pour master, chefin et teamleiter seulement (src/lib/roles.js ligne 855) : le statistiker ne l a pas. La fiche d Abbildung `statistiker-entscheidung-korrigieren` decrit pourtant une fonction DU statistiker, « une faute de frappe dans une proposition qu il vient de faire », et dit que le bouton n apparait QUE si `e.status === \"Vorgeschlagen\"`, sans mentionner de condition de droit. La porte `entscheidungRepository.korrigieren` (src/modules/statistik/entscheidungen.js lignes 132 a 173) n exige elle aucun droit : elle ne teste que le statut et le motif. Consequence : celui qui propose ne peut pas corriger sa propre proposition, alors que proposer lui est ouvert (le bouton « + Entscheidung vorschlagen » est bien hors du bloc, ligne 710). Classe B. Correctif possible sans toucher a la doctrine : sortir ce seul bouton et son formulaire du bloc `darfEntscheiden`, la porte gardant deja la borne du statut Vorgeschlagen. Non applique ici."
+ },
+ {
+  "profil": "statistiker",
+  "datei": "docs/AUTOPILOT/V10/ABBILDUNG-JOSAN-COCKPIT-2026-09-05.html",
+  "befund": "Les numeros de ligne des fiches S154 a S157 ne correspondent plus au code servi. La fiche `statistiker-rentab-analysieren` cite StatistikBereich.jsx:1022-1024 pour le bouton de bout de ligne, qui vit aujourd hui lignes 1173 a 1177, et StatistikBereich.jsx:904-907 pour `analyse(r)`, qui vit lignes 1023 a 1026. Les fiches des Eigene Kosten citent un fichier « KostenTab.jsx » qui n existe pas : `KostenTab` est une fonction interne de StatistikBereich.jsx (ligne 1230). Aucune de ces fiches ne se trompe sur le COMPORTEMENT ; seules les references sont perimees. Classe D. Le lot lit donc toujours le composant servi, jamais le numero de la fiche."
+ },
+ {
+  "profil": "statistiker",
+  "datei": "src/legacy/App.jsx",
+  "befund": "Constat, pas defaut (le code l assume explicitement) : reSync (l.11676-11681) RECALCULE le drapeau RE de TOUS les jours d un Kasten a chaque geste de rattachement de Rechnung, dans les deux voies (setKasten l.11697, saisie manuelle l.11336). Consequence : une croix RE posee a la main sans facture derriere disparait au premier geste sur ce bloc, et aucune porte de l ecran Finanzen ne la rend. C est ce qui rend la fonction statistiker-finanzen-rechnung non reversible pour une recette, donc injouable sans toucher au monde de la campagne. Classe D (aucune consequence mesuree pendant ce lot, puisque rien n a ete ecrit)."
+ },
+ {
+  "profil": "statistiker",
+  "datei": "src/modules/datencenter/components/DatencenterView.jsx",
+  "befund": "Asymetrie relevee, non jouee : le <select> d etat de traitement (l.334-338, dz.bearbStatusSetzen) est RENDU pour tout profil, alors que la porte dateienRepository.statusSetzen refuse en silence un role hors du domaine `dateien` (repository.js l.115 et suivantes, « R21 ④ — la matrice, pas un mode d affichage »). Le Statistiker voit donc un controle qui ne fera rien, sans message. La fiche de statistiker-socle-lecture ne promet que le refus de la porte, pas l absence du controle : la recette compte les selecteurs et le rapporte dans lu, sans en faire un verdict et sans en toucher aucun. Classe C."
+ },
+ {
+  "profil": "master",
+  "datei": "src/modules/diagnose/components/DiagnoseView.jsx",
+  "befund": "Classe D, observation d instrumentation, non bloquante. Les DEUX points de restauration automatiques de la carte 💾 portent le MEME pictogramme « ↶ » : « ↶ Stand vor letztem Reset wiederherstellen » (l.1073) et « ↶ Stand vor Monats-Wiedereroeffnung wiederherstellen » (l.1075), et leurs deux lignes sur [data-testid=dg-sicherung] aussi (l.1104 et l.1106). Leurs libelles etant traduits par tt(), le SEUL moyen de les distinguer est l ordre du DOM. Pour un humain qui lit vite dans sa langue, deux entrees quasi identiques proposent deux retours dans le temps tres differents : l un annule une remise a zero, l autre reverrouille un mois de paie. Rien n est faux a l ecran (la ligne du mois porte en plus le mois et le motif) et aucun geste n est corrompu : la recette les separe par le rang et corrobore par la ligne de la carte, et elle rend FAIL si bouton et ligne ne s accordent pas. Aucune correction n a ete faite : c est au pupitre de decider si deux pictogrammes distincts vaudraient mieux."
+ },
+ {
+  "profil": "master",
+  "datei": "src/legacy/App.jsx",
+  "befund": "Classe C. `resetPw` (l.12200 environ, KontoView) n appelle PAS `loadKonten()` apres la porte `resetPassword`, alors que ses trois voisins le font (`toggleActive`, `deleteAcc`, `inviteRole`). Or la porte pose `email_confirm: true` (supabase/functions/admin-accounts/index.ts, branche userId+newPassword) : le compte devient confirme cote serveur, mais la cellule de statut de sa ligne continue d afficher « ⏳ Eingeladen » jusqu au prochain montage de l ecran. Celui qui vient de remettre un mot de passe a zero lit donc un etat perime sur la ligne qu il vient de toucher. Proposition : un `await loadKonten()` apres la boite du secret, comme dans `toggleActive`. La recette contourne en quittant puis revenant sur l ecran (ce qui remonte KontoView) et ne fait du passage ⏳ vers ✓ qu une MESURE, jamais un verdict."
+ },
+ {
+  "profil": "master",
+  "datei": "src/legacy/App.jsx",
+  "befund": "Classe D. Le refus nomme par la fiche S187 (« Noch kein Konto — zuerst einladen. », premiere ligne de `resetPw`) est INATTEIGNABLE depuis les deux ecrans qui appellent cette fonction : dans « TEAM & ROLLEN » le bouton « Reset » n est rendu que sur une ligne de compte existante, et dans la colonne « Konto » des Stammdaten il n est rendu que dans la branche ou `accOf(m)` a trouve un compte. Le garde est juste, il n a simplement plus de porte qui y mene. Aucune consequence mesuree ; a relire si un ecran futur appelle `resetPw` sur un objet sans compte."
+ },
+ {
+  "profil": "master",
+  "datei": "docs/AUTOPILOT/V10/ABBILDUNG-JOSAN-COCKPIT-2026-09-05.html (fiche master-personalakte-trennen) contre src/modules/verwaltung/components/VerwaltungBereich.jsx",
+  "befund": "La fiche annonce le declencheur « a CHAQUE ouverture de l ecran Verwaltung » et cite VerwaltungBereich.jsx:72. Dans le fichier d aujourd hui, l appel vw.personalakteTrennen() vit dans le useEffect de DokumenteTab, c est-a-dire du SEUL onglet « Dokumente & Scheine ». Les cinq autres ecrans de la Verwaltung (Schulungen, Urlaub, Bestätigungen, Kosten, PSA, Medizin. Unterlagen) ne declenchent rien. Consequence pratique : un role qui a personal.select mais n ouvre jamais cet onglet-la ne fait jamais partir la migration. La recette vise donc l onglet, pas l ecran, et le dit dans son en-tete. Classe D (la migration SQL soeur fait le meme geste cote serveur), mais la phrase de la fiche est plus large que le code."
+ },
+ {
+  "profil": "master",
+  "datei": "src/modules/verwaltung/repository.js",
+  "befund": "La migration personalakteTrennen ne peut plus JAMAIS avoir de travail a faire par une porte d ecran : depuis le n°403, dokumentSpeichern separe deja a l ecriture (la part sensible part directement dans state:personalakte, l.697-703) et medizinischOeffnen ecrit son journal d acces directement dans la Personalakte (l.1457-1459). Aucun chemin d ecran n alimente donc encore state:verwaltung en matiere sensible. Un {verschoben:0} est le seul resultat atteignable sur un staging deja migre, et aucune recette d ecran ne peut prouver le cas verschoben>0 sans ecrire dans la base. Ce n est pas un defaut, c est une limite de mesure : elle est nommee dans lu.warum_kein_verschoben_groesser_null_fabriziert pour que le pupitre ne la lise pas comme une paresse."
+ },
+ {
+  "profil": "master",
+  "datei": "src/modules/abschluss/repository.js (l.166-238) et src/modules/abschluss/components/MonatsAbschluss.jsx (l.213-217)",
+  "befund": "Promesse d ecran non tenue, deja relevee par la fiche et confirmee par la lecture du code : la boite de reouverture affiche « Der Vorgang steht mit deinem Namen und diesem Grund im Verlauf, und der Mitarbeiter wird benachrichtigt », alors que abschlussRepository.oeffnen n appelle ni melde ni notificationsRepository.sende. La moitie « Verlauf » est tenue (lohn_monat_wieder_geoeffnet), la moitie « benachrichtigt » ne l est pas. La recette lit la promesse a l ecran, la porte dans lu.frage.verspricht_benachrichtigung et dans lu.keine_glocke, et n en fait jamais un vert : une cloche absente ne se mesure pas sous un seul profil. Classe B."
+ },
+ {
+  "profil": "master",
+  "datei": "src/modules/abschluss/components/MonatsAbschluss.jsx (l.176)",
+  "befund": "Le texte de la question de CLOTURE dit « Dieser Schritt ist endgültig — nur die Geschäftsführung kann den Monat wieder öffnen », plus etroit que la porte, qui accepte aussi lohn et master (roles.js:718, standard [\"master\",\"chefin\",\"lohn\"]) et, depuis que la matrice est reglable, tout profil que la Geschäftsführung y ajoute. La recette releve la phrase dans lu.bord_der_fiche quand le panneau la porte. Classe C."
+ }
+]

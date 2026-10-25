@@ -1,0 +1,435 @@
+{
+  "joue_le": "2026-09-11T18:41:18.089Z",
+  "outil": "rz-direkt (garde .side-nav contournée, voir en-tête)",
+  "rezept": "rz-abschluss-blick",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lohn",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "uhr": "2026-10-04T09:35:00+02:00",
+  "sondes": [
+    {
+      "nom": "rz-abschluss-blick",
+      "verdict": "VERT",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "session connectée"
+        },
+        {
+          "ok": true,
+          "phrase": "blick|lohn|1 · coup d oeil 2 : PASS"
+        }
+      ],
+      "mesures": {
+        "navi_wahl_verwaltung_lohn_automatisch_": {
+          "wo": "gruppe",
+          "imGruppe": 4,
+          "imMenu": 20
+        },
+        "blick:weg": {
+          "ok": true,
+          "mois": "September 2026"
+        },
+        "blick:abschluss": {
+          "da": true,
+          "titre": "MONATSABSCHLUSS — September 2026",
+          "chip": "59 OFFEN",
+          "geschlossen": false,
+          "boutons": [
+            "58 offen →",
+            "🔒 Trotzdem schließen"
+          ],
+          "photo": null,
+          "wiederOeffnenAngeboten": false,
+          "verlaufZeile": null,
+          "texte": "📋 MONATSABSCHLUSS — September 2026 59 OFFEN Ein Monat, der nicht geschlossen wird, hört nie auf: jemand korrigiert später eine Schicht, und der bereits gezahlte Lohn stimmt nicht mehr mit dem überein, was die App zeigt. Beim Schließen wird ein Stand festgehalten — danach ist jede Abweichung sichtbar statt unbemerkt. ✓ Alle Stunden bestätigt in Ordnung ✓ Ist-Zeiten entschieden in Ordnung ✓ Tankbelege eingereicht in Ordnung • Leistungsnachweise vollständig 58 offen → Ohne LN kann die Baustelle ni"
+        },
+        "blick:sektionen": [
+          "PRÜFASSISTENT · 2026-09",
+          "LOHN-MONAT — AUTOMATISCH",
+          "MONATSABSCHLUSS — September 2026"
+        ],
+        "blick:segmente": [
+          "Lohn-Monat",
+          "Mitarbeiter-Verlauf",
+          "Nachweis",
+          "Büro",
+          "Abzüge",
+          "Klärung",
+          "Konditionen"
+        ],
+        "blick:buero_weg": {
+          "ok": false,
+          "grund": "la section BÜRO-STUNDEN n'est pas sur septembre 2026 (titre lu : \"BÜRO-STUNDEN · Oktober 2026\" ; barre : null, visités [null])"
+        },
+        "blick:buero": {
+          "da": true,
+          "chipGeschlossen": false,
+          "karteGeschlossen": false,
+          "karteErfassen": true,
+          "boutons": [
+            "⬇ DATEV (Büro)",
+            "Speichern",
+            "Erfassen",
+            "↩ Entscheidung zurücknehmen",
+            "✎ Korrigieren",
+            "×",
+            "✓ Alle Einträge des Monats validieren",
+            "🔒 Monat schließen"
+          ],
+          "zeilen": [
+            {
+              "tds": [
+                "2026-10-01",
+                "M01 Jonas Weber",
+                "4",
+                "VT2609",
+                "Lohnbüro",
+                "✓ LOHNBÜRO↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren×"
+              ],
+              "knoepfe": [
+                "↩ Entscheidung zurücknehmen",
+                "✎ Korrigieren",
+                "×"
+              ],
+              "valide": true
+            }
+          ],
+          "summe": null,
+          "texte": "🏢 BÜRO-STUNDEN · Oktober 2026 ⬇ DATEV (Büro) Cahier §6 + Bloc 15: Baustelle und Büro werden GETRENNT gerechnet. Büro folgt dem, was der Lohnmanager erfasst und VALIDIERT — nur validierte Stunden zählen. Grundlohn oder Fixgehalt, kein Funktionszusatz, keine Zuschläge. ⚙ Büro-Konditionen — Fixgehalt & Soll-Stunden MITARBEITER — Mitarbeiter — M01 Jonas Weber M02 Emre Kaya M03 Camille Perrin M04 Oliv",
+          "zeilen_nb": 15
+        },
+        "blick:abzuege": [
+          {
+            "nom": "M11 Sarah Collins",
+            "betrag": "35,00 €",
+            "chip": "✓ ABGEZOGEN",
+            "knoepfe": [
+              "↩ Entscheidung zurücknehmen"
+            ],
+            "text": "M11 Sarah Collins 35,00 € 2026-09 Tankbeleg-Differenz ✓ ABGEZOGEN vorgeschlagen von Kraftstoff · 29.09.2026 06:00 ✓ Lohn"
+          },
+          {
+            "nom": "M13 Piotr Zieliński",
+            "betrag": "50,00 €",
+            "chip": "✓ ABGEZOGEN",
+            "knoepfe": [
+              "↩ Entscheidung zurücknehmen"
+            ],
+            "text": "M13 Piotr Zieliński 50,00 € 2026-09 Tankbeleg-Differenz ✓ ABGEZOGEN vorgeschlagen von Kraftstoff · 28.09.2026 06:00 ✓ Lo"
+          },
+          {
+            "nom": "M05 Lukas Brandt",
+            "betrag": "25,00 €",
+            "chip": "✓ ABGEZOGEN",
+            "knoepfe": [
+              "↩ Entscheidung zurücknehmen"
+            ],
+            "text": "M05 Lukas Brandt 25,00 € 2026-09 Tankbeleg-Differenz ✓ ABGEZOGEN vorgeschlagen von Kraftstoff · 28.09.2026 06:00 ✓ Lohnb"
+          },
+          {
+            "nom": "M13 Piotr Zieliński",
+            "betrag": "50,00 €",
+            "chip": "⏳ WARTET AUF ENTSCHEIDUNG",
+            "knoepfe": [
+              "💶 Abzug bestätigen",
+              "Ablehnen"
+            ],
+            "text": "M13 Piotr Zieliński 50,00 € 2026-09 Tankbeleg-Differenz ⏳ WARTET AUF ENTSCHEIDUNG 💶 Abzug bestätigen Ablehnen vorgeschl"
+          },
+          {
+            "nom": "M03 Camille Perrin",
+            "betrag": "50,00 €",
+            "chip": "✓ ABGEZOGEN",
+            "knoepfe": [
+              "↩ Entscheidung zurücknehmen"
+            ],
+            "text": "M03 Camille Perrin 50,00 € 2026-09 Tankbeleg-Differenz ✓ ABGEZOGEN vorgeschlagen von Kraftstoff · 27.09.2026 06:00 ✓ Loh"
+          },
+          {
+            "nom": "M09 Mehmet Yıldız",
+            "betrag": "100,00 €",
+            "chip": "✓ ABGEZOGEN",
+            "knoepfe": [
+              "↩ Entscheidung zurücknehmen"
+            ],
+            "text": "M09 Mehmet Yıldız 100,00 € 2026-09 Tankbeleg-Differenz ✓ ABGEZOGEN vorgeschlagen von Kraftstoff · 26.09.2026 18:00 ✓ Loh"
+          }
+        ],
+        "blick:nachweis": {
+          "selects": [
+            {
+              "klasse": "inp w-text",
+              "optionen": [
+                "=— Mitarbeiter wählen —",
+                "M01 Jonas Weber=M01 Jonas Weber",
+                "M02 Emre Kaya=M02 Emre Kaya",
+                "M03 Camille Perrin=M03 Camille Perrin",
+                "M04 Oliver Grant=M04 Oliver Grant",
+                "M05 Lukas Brandt=M05 Lukas Brandt"
+              ]
+            },
+            {
+              "klasse": "inp",
+              "optionen": [
+                "2026-10=Oktober 2026",
+                "2026-09=September 2026"
+              ]
+            }
+          ],
+          "anw": [],
+          "pdf": []
+        },
+        "navi_wahl_kommunikation_durchf_hrung": {
+          "wo": "gruppe",
+          "imGruppe": 5,
+          "imMenu": 20
+        },
+        "blick:durchfuehrung_nav": {
+          "ok": true,
+          "aktiv": "Durchführung",
+          "gewollt": "Durchführung"
+        },
+        "blick:praesenz": [
+          {
+            "tag": "Mo 28.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": [
+              {
+                "on": "",
+                "knoepfe": [
+                  "🟢 anwesend",
+                  "🔴 abwesend"
+                ]
+              },
+              {
+                "on": "",
+                "knoepfe": [
+                  "🟢 anwesend",
+                  "🔴 abwesend"
+                ]
+              },
+              {
+                "on": "",
+                "knoepfe": [
+                  "🟢 anwesend",
+                  "🔴 abwesend"
+                ]
+              }
+            ],
+            "aktionen": [
+              "✓ Situation bestätigen",
+              "🔒 Kontrolle abschließen"
+            ]
+          },
+          {
+            "tag": "Mo 28.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": [
+              {
+                "on": "",
+                "knoepfe": [
+                  "🟢 anwesend",
+                  "🔴 abwesend"
+                ]
+              }
+            ],
+            "aktionen": [
+              "✓ Situation bestätigen",
+              "🔒 Kontrolle abschließen"
+            ]
+          },
+          {
+            "tag": "Mo 28.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": [
+              {
+                "on": "",
+                "knoepfe": [
+                  "🟢 anwesend",
+                  "🔴 abwesend"
+                ]
+              }
+            ],
+            "aktionen": [
+              "✓ Situation bestätigen",
+              "🔒 Kontrolle abschließen"
+            ]
+          },
+          {
+            "tag": "Mo 28.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": [
+              {
+                "on": "",
+                "knoepfe": [
+                  "🟢 anwesend",
+                  "🔴 abwesend"
+                ]
+              }
+            ],
+            "aktionen": [
+              "✓ Situation bestätigen",
+              "🔒 Kontrolle abschließen"
+            ]
+          },
+          {
+            "tag": "Mo 28.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": [
+              {
+                "on": "",
+                "knoepfe": [
+                  "🟢 anwesend",
+                  "🔴 abwesend"
+                ]
+              }
+            ],
+            "aktionen": [
+              "✓ Situation bestätigen",
+              "🔒 Kontrolle abschließen"
+            ]
+          },
+          {
+            "tag": "Mo 28.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": [
+              {
+                "on": "",
+                "knoepfe": [
+                  "🟢 anwesend",
+                  "🔴 abwesend"
+                ]
+              }
+            ],
+            "aktionen": [
+              "✓ Situation bestätigen",
+              "🔒 Kontrolle abschließen"
+            ]
+          },
+          {
+            "tag": "Mo 28.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": [
+              {
+                "on": "",
+                "knoepfe": [
+                  "🟢 anwesend",
+                  "🔴 abwesend"
+                ]
+              }
+            ],
+            "aktionen": [
+              "✓ Situation bestätigen",
+              "🔒 Kontrolle abschließen"
+            ]
+          },
+          {
+            "tag": "Mo 28.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": [
+              {
+                "on": "",
+                "knoepfe": [
+                  "🟢 anwesend",
+                  "🔴 abwesend"
+                ]
+              }
+            ],
+            "aktionen": [
+              "✓ Situation bestätigen",
+              "🔒 Kontrolle abschließen"
+            ]
+          },
+          {
+            "tag": "Mo 28.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": [
+              {
+                "on": "",
+                "knoepfe": [
+                  "🟢 anwesend",
+                  "🔴 abwesend"
+                ]
+              }
+            ],
+            "aktionen": [
+              "✓ Situation bestätigen",
+              "🔒 Kontrolle abschließen"
+            ]
+          },
+          {
+            "tag": "Mo 28.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": [
+              {
+                "on": "",
+                "knoepfe": [
+                  "🟢 anwesend",
+                  "🔴 abwesend"
+                ]
+              }
+            ],
+            "aktionen": [
+              "✓ Situation bestätigen",
+              "🔒 Kontrolle abschließen"
+            ]
+          },
+          {
+            "tag": "Mo 28.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": [
+              {
+                "on": "",
+                "knoepfe": [
+                  "🟢 anwesend",
+                  "🔴 abwesend"
+                ]
+              }
+            ],
+            "aktionen": [
+              "✓ Situation bestätigen",
+              "🔒 Kontrolle abschließen"
+            ]
+          },
+          {
+            "tag": "Mo 28.09.26",
+            "status": "VOM SAKRA GEMELDET",
+            "personen": [
+              {
+                "on": "",
+                "knoepfe": [
+                  "🟢 anwesend",
+                  "🔴 abwesend"
+                ]
+              }
+            ],
+            "aktionen": [
+              "✓ Situation bestätigen",
+              "🔒 Kontrolle abschließen"
+            ]
+          }
+        ],
+        "navi_wahl_planung_wochenbilanz": {
+          "wo": "gruppe",
+          "imGruppe": 6,
+          "imMenu": 20
+        },
+        "blick:wochenbilanz_nav": {
+          "ok": true,
+          "aktiv": "Wochenbilanz",
+          "gewollt": "Wochenbilanz"
+        },
+        "blick:wochenbilanz": "JOSAN COCKPIT STEUERUNG Monat & Statistik PLANUNG 4 Wochenplan Wochen-Übersicht Wochenbilanz Baustellen-Postfach Datencenter Kraftstoff 4 KOMMUNIKATION Bestätigungen Durchführung Mitteilungen Anträge Abwesenheiten MEINE AUFGABEN Meine Aufgaben VERWALTUNG Lohn (automatisch) Lohnabrechnungen Lohn-Mona",
+        "geste:blick|lohn|1": {
+          "statut": "PASS",
+          "lu": {
+            "gelesen": true
+          },
+          "grund": ""
+        }
+      },
+      "console_erreurs": []
+    }
+  ]
+}
