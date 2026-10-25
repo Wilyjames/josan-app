@@ -1,0 +1,92 @@
+{
+  "schema": "sim5-etat-ligne-v1",
+  "ligne": "COORDINATEUR CLOUD (Opus 5.5)",
+  "session": "session_01CDZeM7WKAVjr3981bFWJjz",
+  "branches": {
+    "corrections": "sim5-koordinateur (porte du code : jamais poussee sur sim5/kampagne)",
+    "journal": "sim5/kampagne (COORDINATION.md, CONSIGNES §0 bis, files, cet etat)",
+    "integration": "sim5/integration (seul ecrivain depuis 15 h 00, mandat confirme)"
+  },
+  "maj": "2026-10-22T16:05:00+02:00",
+  "canal": "send_message ouvert depuis ~15 h (Wilfrid l'a autorise) ; coordination principale = session_01MRiNX3kDKvo3NrPv6XSnRc",
+  "build_servi": "index-BOLsSWdi.js sur les deux mondes (sha 15945679a, code cb164e08d), pose 15 h 40 staging / 15 h 50 production",
+  "integration": {
+    "branche": "sim5/integration",
+    "sha": "d7367e253",
+    "derniere_fusion": "O1 X04 geste H 014e7302b, 22 bancs monat/x04/i2 verts 344/344"
+  },
+  "verrou_campagne": "S028 : Wilfrid approuve lui-meme dokumentregel-standard.mjs chez S1-planung ; guetteur sur evidence/DOKUMENTREGEL-STANDARD et kapitel-06.json S028 PASS",
+  "decisions": "CONSIGNES §0 bis 14 h 45 (sept), validees par la coordination principale",
+  "corrections_faites": [
+    "ABW-X04 volet assistant — fix/ABW-X04-ASSISTENT.md (sim5-koordinateur) ; LagerAbgleich : pas un ecart"
+  ],
+  "repartition": "COORDINATION.md entree 16 h 00 : 18 sessions, chacune un travail nomme",
+  "prochaine_action_exacte": "lire voisins élargis 9fc703d83, voisins conf2 v3, bancs Istzeiten a1bd0df5d ; composer train 2 ; écrire STAGING PRÊT au mot de la principale",
+  "mis_a_jour": "2026-10-22T20:40+02:00 (horloge du journal)",
+  "passe_22_10_soir": {
+    "incident_production": "Bestaetigung Einsatzleiter (17h15) : diagnostic partage (chemin f7c4044bd, candidats, separation code / queue de charge) ; declencheur trg_90_app_state_signal retire par Wilfrid (prod ~17h30, staging 18h).",
+    "train_de_nuit": {
+      "branche": "sim5/repose-nuit",
+      "tete": "877d188a0",
+      "contenu": [
+        "cb164e08d",
+        "fanout d4c7c2444->9fc703d83",
+        "O2 4d7821649/5b0bbe54a (cherry-pick)",
+        "complement lot A f11bcce75 sur storage.js:735"
+      ],
+      "dehors": [
+        "banc S010 9bcfe7d7f (rouge ouvert O2)",
+        "conf2-version (train 2, decision coordination principale)"
+      ],
+      "bancs_cibles": "22 fichiers, 291 verts",
+      "suite_complete": "coordination principale"
+    },
+    "train_2_en_preparation": {
+      "branche_locale": "sim5-train-2",
+      "contenu": [
+        "sim5/conf2-version e6bbffcc5 rouge -> dea0b4458 vert",
+        "migration 20261022130000 plan_woche (65738bc88) + 2 bancs (df66b2d08), 22 verts",
+        "BESTAETIGUNG-RES-MUET 6e07d3347 rouge -> vert en voisins"
+      ],
+      "a_trancher": [
+        "banc S010 ouvert (coordination principale apres la pose)",
+        "fusion d'integration si la campagne a rendu"
+      ]
+    },
+    "integration": {
+      "tete": "5f45ba445",
+      "ajouts": [
+        "O1 X04 + cablage assistant",
+        "O4 X05",
+        "O6 FUHRPARK-01/02/03",
+        "f11bcce75 deplace sur la ligne 735 (speicher-kollision 6 vert)"
+      ],
+      "rouge_restant": "banc S010 (rouge ouvert O2)"
+    },
+    "lignes": {
+      "O1": "Doppelbelegung mesuree, ARRET sur question a Wilfrid (relayee) ; en attendant puce gemeldet vs abgerechnet||gemeldet",
+      "O4": "famille X05 res muet dans son perimetre",
+      "O3": "inactive ; ses ecarts pris par le coordinateur (BESTAETIGUNG-RES-MUET)",
+      "mesure": "10 lignes prevenues de recharger et reprendre (staging retabli 18h)"
+    }
+  },
+  "passe_22_10_2040": {
+    "r26": "innocenté : instable dans l'environnement de la principale sur les deux têtes ; ici 13/13 x6, pas de chemin d'import ; 9fc703d83 posé par la principale",
+    "decisions_0bis": [
+      "20 h 30 S10 ① inversé (lot A)",
+      "20 h 30 rappel de 36 clauses fantômes du Wortlaut (24 trous réels)"
+    ],
+    "train_2_istzeiten": "a1bd0df5d poussé (fusion faite par le coordinateur, permissions de la session Istzeiten refusées) ; bancs en cours ; départ au mot de Wilfrid",
+    "conf2_v3": "88c226350 ; O6 seconde lecture 8c2e4364c : aucun défaut neuf, fragilité parken acceptée ; voisins v3 en cours",
+    "attendent_wilfrid": [
+      "lot B session_01G8xn4uhM4UeqkseLCcECkk (prends A et B)",
+      "lot C session_01HS5Kob3ZPgnbP8GGmPYFTT (LAUF 4)"
+    ],
+    "travail_nomme": {
+      "O1": "balayage ROUTAGE vers O1",
+      "O4": "revue adverse RES-MUET 92681184a",
+      "O6": "revue adverse fusion Istzeiten",
+      "lot_A": "S10 ① inversé"
+    }
+  }
+}

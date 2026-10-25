@@ -1,0 +1,320 @@
+{
+  "tous_onglets": [
+    {
+      "anker": "mat-volet-woche",
+      "texte": "Woche (bearbeiten)"
+    },
+    {
+      "anker": "mat-volet-bestand",
+      "texte": "Bestand & Radar"
+    },
+    {
+      "anker": "mat-volet-verbrauch",
+      "texte": "Material-Lage mit Verbrauch"
+    },
+    {
+      "anker": "mat-volet-abgleich",
+      "texte": "⚖️ Lager-Abgleich"
+    },
+    {
+      "anker": "material-engpass-avant-einsatz",
+      "texte": "!\nMaterialprüfung vor Einsatz erforderlich\nDer aktuelle Lagerbestand reicht für die folgenden Planungen nicht vollständig aus.\nFA\nNICHT IM LAGERBESTAND ANGELEGT\nVT2609 BE · Probe 20260917T060623\nNICHT IM LAGERBESTAND ANGELEGT\nFA\nNICHT IM LAGERBESTAND ANGELEGT\nErdungsgarniture + 2 Seilen\nNICHT IM LAGERBESTAND ANGELEGT\nATWS Zollner Tandem\nNICHT IM LAGERBESTAND ANGELEGT\nSH2 Scheibe\nFEHLT 36 STÜCK\nEL6 Signal\nFEHLT 20 STÜCK\nSH2 Scheibe\nFEHLT 8 STÜCK\nFA Normal\nFEHLT 6 STÜCK\nGMSR\nFEHLT 5 STÜCK\nErdungsgarnitur\nFEHLT 4 STÜCK\nSH2 Scheibe\nFEHLT 4 STÜCK\nSH2 Scheibe\nFEHLT 4 STÜCK\nErdungsgarnitur\nFEHLT 3 STÜCK\nFA Normal\nFEHLT 2 STÜCK\nErdungsgarnitur\nFEHLT 1 STÜCK\nErdungsgarnitur\nFEHLT 1 STÜCK\nErdungsgarnitur\nFEHLT 1 STÜCK\nErdungsgarnitur\nFEHLT 1 STÜCK"
+    },
+    {
+      "anker": "mat.engpass.liste",
+      "texte": "FA\nNICHT IM LAGERBESTAND ANGELEGT\nVT2609 BE · Probe 20260917T060623\nNICHT IM LAGERBESTAND ANGELEGT\nFA\nNICHT IM LAGERBESTAND ANGELEGT\nErdungsgarniture + 2 Seilen\nNICHT IM LAGERBESTAND ANGELEGT\nATWS Zollner Tandem\nNICHT IM LAGERBESTAND ANGELEGT\nSH2 Scheibe\nFEHLT 36 STÜCK\nEL6 Signal\nFEHLT 20 STÜCK\nSH2 Scheibe\nFEHLT 8 STÜCK\nFA Normal\nFEHLT 6 STÜCK\nGMSR\nFEHLT 5 STÜCK\nErdungsgarnitur\nFEHLT 4 STÜCK\nSH2 Scheibe\nFEHLT 4 STÜCK\nSH2 Scheibe\nFEHLT 4 STÜCK\nErdungsgarnitur\nFEHLT 3 STÜCK\nFA Normal\nFEHLT 2 STÜCK\nErdungsgarnitur\nFEHLT 1 STÜCK\nErdungsgarnitur\nFEHLT 1 STÜCK\nErdungsgarnitur\nFEHLT 1 STÜCK\nErdungsgarnitur\nFEHLT 1 STÜCK"
+    },
+    {
+      "anker": "mat.engpass.position",
+      "texte": "FA\nNICHT IM LAGERBESTAND ANGELEGT"
+    },
+    {
+      "anker": "mat.engpass.position",
+      "texte": "VT2609 BE · Probe 20260917T060623\nNICHT IM LAGERBESTAND ANGELEGT"
+    },
+    {
+      "anker": "mat.engpass.position",
+      "texte": "FA\nNICHT IM LAGERBESTAND ANGELEGT"
+    },
+    {
+      "anker": "mat.engpass.position",
+      "texte": "Erdungsgarniture + 2 Seilen\nNICHT IM LAGERBESTAND ANGELEGT"
+    },
+    {
+      "anker": "mat.engpass.position",
+      "texte": "ATWS Zollner Tandem\nNICHT IM LAGERBESTAND ANGELEGT"
+    },
+    {
+      "anker": "mat.engpass.position",
+      "texte": "SH2 Scheibe\nFEHLT 36 STÜCK"
+    },
+    {
+      "anker": "mat.engpass.position",
+      "texte": "EL6 Signal\nFEHLT 20 STÜCK"
+    },
+    {
+      "anker": "mat.engpass.position",
+      "texte": "SH2 Scheibe\nFEHLT 8 STÜCK"
+    },
+    {
+      "anker": "mat.engpass.position",
+      "texte": "FA Normal\nFEHLT 6 STÜCK"
+    },
+    {
+      "anker": "mat.engpass.position",
+      "texte": "GMSR\nFEHLT 5 STÜCK"
+    },
+    {
+      "anker": "mat.engpass.position",
+      "texte": "Erdungsgarnitur\nFEHLT 4 STÜCK"
+    },
+    {
+      "anker": "mat.engpass.position",
+      "texte": "SH2 Scheibe\nFEHLT 4 STÜCK"
+    },
+    {
+      "anker": "mat.engpass.position",
+      "texte": "SH2 Scheibe\nFEHLT 4 STÜCK"
+    },
+    {
+      "anker": "mat.engpass.position",
+      "texte": "Erdungsgarnitur\nFEHLT 3 STÜCK"
+    },
+    {
+      "anker": "mat.engpass.position",
+      "texte": "FA Normal\nFEHLT 2 STÜCK"
+    },
+    {
+      "anker": "mat.engpass.position",
+      "texte": "Erdungsgarnitur\nFEHLT 1 STÜCK"
+    },
+    {
+      "anker": "mat.engpass.position",
+      "texte": "Erdungsgarnitur\nFEHLT 1 STÜCK"
+    },
+    {
+      "anker": "mat.engpass.position",
+      "texte": "Erdungsgarnitur\nFEHLT 1 STÜCK"
+    },
+    {
+      "anker": "mat.engpass.position",
+      "texte": "Erdungsgarnitur\nFEHLT 1 STÜCK"
+    },
+    {
+      "anker": "mat.baustelle",
+      "texte": "01\nVT2609-B01 FRANKFURT\nBaustellen-Tage: Mo 19.10.26\nKein Material erfasst.\n+ Material\n📋 Bedarf aus der Historie"
+    },
+    {
+      "anker": "mat.position-neu",
+      "texte": "+ Material"
+    },
+    {
+      "anker": "mat.baustelle",
+      "texte": "02\nVT2609-B07 KAISERSLAUTERN\nBaustellen-Tage: Mo 19.10.26\nKein Material erfasst.\n+ Material\n📋 Bedarf aus der Historie"
+    },
+    {
+      "anker": "mat.position-neu",
+      "texte": "+ Material"
+    },
+    {
+      "anker": "mat.baustelle",
+      "texte": "03\nVT2609-B01 FRANKFURT\nBaustellen-Tage: Di 20.10.26\nKein Material erfasst.\n+ Material\n📋 Bedarf aus der Historie"
+    },
+    {
+      "anker": "mat.position-neu",
+      "texte": "+ Material"
+    },
+    {
+      "anker": "mat.baustelle",
+      "texte": "04\nVT2609-B05 DARMSTADT\nBaustellen-Tage: Di 20.10.26\nKein Material erfasst.\n+ Material\n📋 Bedarf aus der Historie"
+    },
+    {
+      "anker": "mat.position-neu",
+      "texte": "+ Material"
+    },
+    {
+      "anker": "mat.baustelle",
+      "texte": "05\nVT2609-B02 MANNHEIM\nBaustellen-Tage: Di 20.10.26\nKein Material erfasst.\n+ Material\n📋 Bedarf aus der Historie"
+    },
+    {
+      "anker": "mat.position-neu",
+      "texte": "+ Material"
+    },
+    {
+      "anker": "mat.baustelle",
+      "texte": "06\nVT2609-B07 KAISERSLAUTERN\nBaustellen-Tage: Di 20.10.26\nKein Material erfasst.\n+ Material\n📋 Bedarf aus der Historie"
+    },
+    {
+      "anker": "mat.position-neu",
+      "texte": "+ Material"
+    },
+    {
+      "anker": "mat.baustelle",
+      "texte": "07\nVT2609-B03 KARLSRUHE\nBaustellen-Tage: Di 20.10.26\nKein Material erfasst.\n+ Material\n📋 Bedarf aus der Historie"
+    },
+    {
+      "anker": "mat.position-neu",
+      "texte": "+ Material"
+    },
+    {
+      "anker": "mat.baustelle",
+      "texte": "08\nVT2609-B04 SAARBRÜCKEN\nBaustellen-Tage: Di 20.10.26\nKein Material erfasst.\n+ Material\n📋 Bedarf aus der Historie"
+    },
+    {
+      "anker": "mat.position-neu",
+      "texte": "+ Material"
+    },
+    {
+      "anker": "mat.baustelle",
+      "texte": "09\nVT2609-B03 KARLSRUHE\nBaustellen-Tage: Di 20.10.26\nKein Material erfasst.\n+ Material\n📋 Bedarf aus der Historie"
+    },
+    {
+      "anker": "mat.position-neu",
+      "texte": "+ Material"
+    },
+    {
+      "anker": "mat.baustelle",
+      "texte": "10\nVT2609-B07 KAISERSLAUTERN\nBaustellen-Tage: Di 20.10.26\nKein Material erfasst.\n+ Material\n📋 Bedarf aus der Historie"
+    },
+    {
+      "anker": "mat.position-neu",
+      "texte": "+ Material"
+    },
+    {
+      "anker": "mat.baustelle",
+      "texte": "11\nVT2609-B04 SAARBRÜCKEN\nBaustellen-Tage: Di 20.10.26\nTAG · DATUM\tMATERIAL\tMENGE\tBOX\tSTATUS\tSTANDORT\t\n\nDi\n▾\n20.10.26\n\t\t\t\t\nAutomatisch: nicht im Bestand\n▾\nQR · nicht im Bestand\n\t\t×\n+ Material\n📋 Bedarf aus der Historie"
+    },
+    {
+      "anker": "mat.position",
+      "texte": "Di\n▾\n20.10.26\n\t\t\t\t\nAutomatisch: nicht im Bestand\n▾\nQR · nicht im Bestand\n\t\t×"
+    },
+    {
+      "anker": "mat.position-status",
+      "texte": "Automatisch: nicht im Bestand\n▾"
+    },
+    {
+      "anker": "mat.position-neu",
+      "texte": "+ Material"
+    },
+    {
+      "anker": "mat.baustelle",
+      "texte": "12\nVT2609-B06 NÜRNBERG\nBaustellen-Tage: Di 20.10.26\nKein Material erfasst.\n+ Material\n📋 Bedarf aus der Historie"
+    },
+    {
+      "anker": "mat.position-neu",
+      "texte": "+ Material"
+    },
+    {
+      "anker": "mat.baustelle",
+      "texte": "13\nVT2609-B05 DARMSTADT\nBaustellen-Tage: Mi 21.10.26\nKein Material erfasst.\n+ Material\n📋 Bedarf aus der Historie"
+    },
+    {
+      "anker": "mat.position-neu",
+      "texte": "+ Material"
+    },
+    {
+      "anker": "mat.baustelle",
+      "texte": "14\nVT2609-B05 DARMSTADT\nBaustellen-Tage: Mi 21.10.26\nKein Material erfasst.\n+ Material\n📋 Bedarf aus der Historie"
+    },
+    {
+      "anker": "mat.position-neu",
+      "texte": "+ Material"
+    },
+    {
+      "anker": "mat.baustelle",
+      "texte": "15\nVT2609-B01 FRANKFURT\nBaustellen-Tage: Mi 21.10.26\nKein Material erfasst.\n+ Material\n📋 Bedarf aus der Historie"
+    },
+    {
+      "anker": "mat.position-neu",
+      "texte": "+ Material"
+    },
+    {
+      "anker": "mat.baustelle",
+      "texte": "16\nVT2609-B01 FRANKFURT\nBaustellen-Tage: Mi 21.10.26\nKein Material erfasst.\n+ Material\n📋 Bedarf aus der Historie"
+    },
+    {
+      "anker": "mat.position-neu",
+      "texte": "+ Material"
+    },
+    {
+      "anker": "mat.baustelle",
+      "texte": "17\nVT2609-B01 FRANKFURT\nBaustellen-Tage: Mi 21.10.26\nKein Material erfasst.\n+ Material\n📋 Bedarf aus der Historie"
+    },
+    {
+      "anker": "mat.position-neu",
+      "texte": "+ Material"
+    },
+    {
+      "anker": "mat.baustelle",
+      "texte": "18\nVT2609-B02 MANNHEIM\nBaustellen-Tage: Mi 21.10.26\nKein Material erfasst.\n+ Material\n📋 Bedarf aus der Historie"
+    },
+    {
+      "anker": "mat.position-neu",
+      "texte": "+ Material"
+    },
+    {
+      "anker": "mat.baustelle",
+      "texte": "19\nVT2609-B06 NÜRNBERG\nBaustellen-Tage: Mi 21.10.26\nKein Material erfasst.\n+ Material\n📋 Bedarf aus der Historie"
+    },
+    {
+      "anker": "mat.position-neu",
+      "texte": "+ Material"
+    },
+    {
+      "anker": "mat.baustelle",
+      "texte": "20\nVT2609-B03 KARLSRUHE\nBaustellen-Tage: Mi 21.10.26\nKein Material erfasst.\n+ Material\n📋 Bedarf aus der Historie"
+    },
+    {
+      "anker": "mat.position-neu",
+      "texte": "+ Material"
+    },
+    {
+      "anker": "mat.baustelle",
+      "texte": "21\nVT2609-B02 MANNHEIM\nBaustellen-Tage: Mi 21.10.26\nKein Material erfasst.\n+ Material\n📋 Bedarf aus der Historie"
+    },
+    {
+      "anker": "mat.position-neu",
+      "texte": "+ Material"
+    },
+    {
+      "anker": "mat.baustelle",
+      "texte": "22\nVT2609-B02 MANNHEIM\nBaustellen-Tage: Mi 21.10.26\nKein Material erfasst.\n+ Material\n📋 Bedarf aus der Historie"
+    },
+    {
+      "anker": "mat.position-neu",
+      "texte": "+ Material"
+    },
+    {
+      "anker": "mat.baustelle",
+      "texte": "23\nVT2609-B03 KARLSRUHE\nBaustellen-Tage: Mi 21.10.26\nKein Material erfasst.\n+ Material\n📋 Bedarf aus der Historie"
+    },
+    {
+      "anker": "mat.position-neu",
+      "texte": "+ Material"
+    },
+    {
+      "anker": "mat.baustelle",
+      "texte": "24\nVT2609-B04 SAARBRÜCKEN\nBaustellen-Tage: Mi 21.10.26\nKein Material erfasst.\n+ Material\n📋 Bedarf aus der Historie"
+    },
+    {
+      "anker": "mat.position-neu",
+      "texte": "+ Material"
+    },
+    {
+      "anker": "mat.baustelle",
+      "texte": "25\nVT2609-B04 SAARBRÜCKEN\nBaustellen-Tage: Mi 21.10.26\nKein Material erfasst.\n+ Material\n📋 Bedarf aus der Historie"
+    },
+    {
+      "anker": "mat.position-neu",
+      "texte": "+ Material"
+    },
+    {
+      "anker": "mat.baustelle",
+      "texte": "26\nVT2609-B06 NÜRNBERG\nBaustellen-Tage: Mi 21.10.26\nKein Material erfasst.\n+ Material\n📋 Bedarf aus der Historie"
+    },
+    {
+      "anker": "mat.position-neu",
+      "texte": "+ Material"
+    }
+  ]
+}

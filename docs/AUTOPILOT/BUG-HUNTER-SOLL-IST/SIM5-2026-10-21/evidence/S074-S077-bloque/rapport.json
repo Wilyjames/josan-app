@@ -1,0 +1,24 @@
+{
+  "quand": "2026-10-22T05:05:26.986Z",
+  "compte": "p-rolle-kraftstoff",
+  "ecran": "/fuel (Leitstand, ancre kraftstoff.leitstand)",
+  "build_servi": "index-DDW1eYaE.js",
+  "navigation": {
+    "ok": true,
+    "grund": "écran /fuel"
+  },
+  "ligne_compteur_anfragen": "ANFRAGEN — FREIGABE (0 offen)",
+  "recherche_noms_jeu": [
+    "Muster",
+    "Alice",
+    "Benoît",
+    "Benoit",
+    "Cem",
+    "Daria",
+    "Elena",
+    "Beispiel"
+  ],
+  "occurrences_noms_jeu_trouvees": 0,
+  "conclusion": "Aucune des 5 identites du jeu (Muster/Beispiel) n'apparait dans les Anfragen Kraftstoff actuellement affichees : S073 (creation de la demande par le salarie) n'a pas encore ete joue.",
+  "capture": "C:\\Users\\wilfr\\AppData\\Local\\Temp\\josan-sim5-k15\\docs\\AUTOPILOT\\BUG-HUNTER-SOLL-IST\\SIM5-2026-10-21\\evidence\\S074-S077-bloque\\ks-ansicht-onglets.png"
+}

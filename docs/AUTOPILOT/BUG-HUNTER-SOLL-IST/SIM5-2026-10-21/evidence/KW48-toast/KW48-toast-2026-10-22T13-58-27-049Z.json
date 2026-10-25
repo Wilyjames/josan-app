@@ -1,0 +1,12 @@
+{
+  "quand": "2026-10-22T13:56:41.174Z",
+  "resultats": [
+    {
+      "konto": "p-rolle-einsatzleiter",
+      "build_servi": "index-BOLsSWdi.js",
+      "lignes_avant": [],
+      "index_cible": -1,
+      "refus": "aucune ligne orpheline '(ohne Namen)' trouvee — rien a supprimer"
+    }
+  ]
+}
