@@ -1,0 +1,25 @@
+{
+  "chapitre": 22,
+  "sujet": "qui peut creer une Audit-Mappe ?",
+  "quand": "2026-10-25T08:38:17.562Z",
+  "profils": {
+    "p-rolle-master": {
+      "url": "https://josan-app-staging.josan-cockpit.workers.dev/auditmappe",
+      "ecran_atteint": true,
+      "refus": [],
+      "bouton": {
+        "t": "Neue Audit-Mappe",
+        "off": true,
+        "titre": null
+      },
+      "leer": true
+    },
+    "p-rolle-einsatzleiter": {
+      "url": "https://josan-app-staging.josan-cockpit.workers.dev/lage",
+      "ecran_atteint": true,
+      "refus": [],
+      "bouton": null,
+      "leer": false
+    }
+  }
+}

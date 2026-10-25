@@ -556,3 +556,613 @@ Preuves du chapitre : `evidence/CH21/chap21.json`,
 `S106-apres-choix-du-jour.png`.
 
 **Chapitre 21 — 2 PASS_PARTIEL (S103, S106), 3 BLOCKED_AMONT (S104, S105, S107), 0 FAILED.**
+
+---
+
+## Chapitre 22 — Le QM traite un écart et sa mesure (11 instances)
+
+Mesuré des deux côtés : quatre comptes salariés (`p-sim5-m02`…`m05`) et le
+Qualitätsmanagement (`p-rolle-qm`), plus `p-rolle-master` et
+`p-rolle-einsatzleiter` en contre-mesure de droits. Build `index-C6paDQ0l.js`.
+
+### S108-M02, S108-M03, S108-M04, S108-M05 — « Le salarié signale ce qu'il constate » · mode ALLOW · **BLOCKED_AMONT** (4 instances)
+
+Entrée du contrat : « Mitarbeiter → **mission** → Abweichung melden ». Cinq
+assertions chacune (`P01`→`P03`, `N01`, `N02`).
+
+Ce qui est là, **identique pour les quatre sujets** (Benoit Muster, Cem
+Muster, Daria Muster, Elena Beispiel — M02 à M05) :
+
+- la porte existe : bouton **« Abweichung melden »** sur l'onglet Heute,
+  ancres `heute.abweichung.tor`, `ma.abweichung`, `ma.abweichung.zahl`,
+  `ma.abweichung.oeffnen` ;
+- **l'endroit où retrouver ses propres signalements existe** :
+  `ma.abweichung.meine`, aujourd'hui à l'état vide (`ma.abweichung.keine`).
+  C'est la moitié salarié de `S108.P02`, en place et honnête sur son vide.
+
+Ce qui bloque, et une remarque sur le chemin :
+
+- **Aucun des quatre n'a de mission.** L'onglet Plan ne porte aucune vacation
+  et aucune ancre d'écart. Le chemin du contrat passe « par la mission » :
+  il n'est pas reproductible tel quel. **La porte n'est pas pour autant
+  absente** — elle est offerte depuis Heute, hors mission. Je le signale
+  comme un écart entre le `entry_exact` du contrat et l'Ist, pas comme un
+  défaut : le geste reste atteignable.
+- `S108.P01` (« le signalement conserve fait, objet, auteur et preuve du
+  formulaire ») et `S108.P03` (« un signalement bureau conserve l'auteur du
+  bureau ») exigent de **créer** un signalement : écriture non jouée par ce
+  lot.
+- `S108.N01` (« pouvoir signaler ne donne pas accès au registre des autres
+  personnes ») : la vue salarié est bien nommée « meine » et ne montre rien
+  d'autrui — mais le registre est **vide pour eux**, donc la garde est
+  vraie **trivialement** et ne prouve rien. Je ne la compte pas.
+- `S108.N02` (« les actions supplémentaires du QM restent liées à son
+  habilitation ») : voir S109 ci-dessous, où les cinq gestes du QM sont
+  relevés. L'asymétrie salarié/QM est visible, mais elle se conclura
+  proprement une fois un dossier créé par un salarié.
+
+**Fait utile pour la coordination** : un **signalement réel existe déjà** dans
+le registre, créé par un autre lot — dossier « **SIM5 S108 (S1B remesure
+25.10) — signalement reel autorise par d2** », état `Erfasst`, catégorie
+« Meldung einer Mitarbeiterin oder eines Mitarbeiters », objet
+« **Musterstadt A - déroulement nominal** », daté 2026-10-25, auteur
+**Alice Muster**. Il porte donc sur **M01**, qui n'est pas dans mon périmètre
+(mes instances S108 sont M02 à M05). Je ne m'en sers pas pour fermer une de
+mes instances : la règle de la campagne veut la preuve **par instance**.
+
+Verdict pour les quatre : `BLOCKED_AMONT`. Préalables : une mission pour le
+salarié (ou l'acceptation que le chemin passe par Heute) → le signalement
+joué par chacun des quatre.
+
+### S109-M01 … S109-M05 — « Le QM évalue et demande l'explication » · mode ALLOW · **BLOCKED_AMONT** (5 instances)
+
+Entrée : « Qualitätsmanagement → Abweichungen & Maßnahmen → dossier ». Cinq
+assertions chacune.
+
+**Les quatre gestes du contrat sont tous à l'écran**, sur chacun des deux
+dossiers ouverts du registre `/abweichungen` : **« Bewerten »**,
+**« Sofortmaßnahme »**, **« Ursachen festhalten »**, **« Erklärung
+anfordern »**, plus « Maßnahme hinzufügen » et « Dossier schließen ».
+Ancres correspondantes : `nk.geste.bewerten`, `nk.geste.ursache`,
+`nk.geste.erklaerung`, `nk.geste.massnahme`.
+
+L'écran tient aussi, dossier par dossier, la liste de ce qui manque — avec
+les ancres `nk.fehlt.bewertung`, `nk.fehlt.sofortmassnahme`,
+`nk.fehlt.ursache`, `nk.fehlt.massnahmen` — et l'affiche en clair :
+« Bewertung fehlt · Sofortmaßnahme fehlt · Ursachenanalyse fehlt · Maßnahme
+fehlt · Wirksamkeit nicht geprüft · Noch nicht geschlossen ». Le compteur de
+tête dit « Offen 2 · Wirksamkeit offen 0 · Nicht wirksam 0 · Geschlossen 0 ·
+Alle 2 ».
+
+Ce qui bloque : les cinq assertions portent sur le **résultat** des gestes —
+`P01` veut l'évaluation, l'action immédiate et les causes **retrouvées dans
+le bon dossier** ; `P02` veut que « la demande atteigne la personne choisie »
+et que « sa réponse personnelle revienne dans ce même dossier » ; `P03` veut
+que le QM relise « le texte et l'origine réellement remis ». Chacune exige
+**deux écritures** (la demande du QM, puis la réponse du salarié depuis son
+espace qualité), qu'un lot de mesure ne joue pas. `N01` (dossier qualité ≠
+Notation & Stellungnahme) et `N02` (l'explication ne prononce ni faute ni
+retenue) ne peuvent être éprouvées qu'une fois l'explication demandée.
+
+Verdict pour les cinq : `BLOCKED_AMONT`, **mécanisme intégralement observé**,
+aucune assertion en échec. Le dossier « SIM5 S108 … Alice Muster » offre, le
+jour où ces écritures seront autorisées, un point de départ déjà en place
+pour `S109-M01`.
+
+### S110 — « La mesure est réalisée puis vérifiée » · mode ALLOW · **BLOCKED_AMONT**
+
+Le mécanisme de suivi d'une mesure est visible sur le second dossier du
+registre (« SONDE A5 24.10 … », Baustellenkontrolle sur `VT2609-B05
+Darmstadt`, auteur `p-rolle-einsatzleiter`) : il porte une `KORREKTUR`
+nommée, échéance `2026-11-30`, état `Offen`, avec les gestes
+**« Erledigt melden »** et **« Zurückziehen »** (ancres `nk.massnahmen`,
+`nk.massnahme`, `nk.massnahme.stand`), et la ligne `WIRKSAMKEIT : Nicht
+geprüft` doublée du compteur « Wirksamkeit offen 0 · Nicht wirksam 0 ».
+
+Réalisation **puis** vérification sont donc deux états distincts et tracés
+dans l'app — ce que l'esprit du step demande. Mais aucune mesure n'a été
+réalisée ni vérifiée : annoncer « Erledigt » puis juger la `Wirksamkeit` sont
+des écritures. Et le dossier porteur appartient au cahier VT2609, pas au
+monde SIM5.
+
+Verdict : `BLOCKED_AMONT`.
+
+### S111 — « Nous rouvrons le cas et préparons l'Audit Mappe » · mode ALLOW · **BLOCKED_AMONT**
+
+Deux faces, mesurées toutes les deux.
+
+**Rouvrir : rien à rouvrir.** Le registre compte `Geschlossen 0` ; les deux
+dossiers portent « Noch nicht geschlossen ». Le mot `wiedereröffnen`
+n'apparaît nulle part (0 occurrence) — ce qui est cohérent : un geste de
+réouverture n'a pas lieu de s'afficher sur un dossier ouvert. Non observable
+sans fermer d'abord un dossier (écriture).
+
+**L'Audit-Mappe existe, et sa création est bloquée pour tout le monde.**
+L'écran `/auditmappe` est bien là (ancres `auditmappe.tor`, `.schirm`,
+`.kopf`, `.anlegen`, `.leer`), il dit « Noch keine Audit-Mappe angelegt. » et
+il offre un bouton **« Neue Audit-Mappe » désactivé**. Contre-mesure faite
+exprès :
+
+| Profil | Accès à `/auditmappe` | Bouton « Neue Audit-Mappe » |
+|---|---|---|
+| `p-rolle-qm` | oui | **désactivé** |
+| `p-rolle-master` (Administrator) | oui | **désactivé** |
+| `p-rolle-einsatzleiter` | non — renvoyé sur `/lage` | absent |
+
+**Observation que je remonte sans la transformer en verdict.** Partout
+ailleurs dans ce chapitre et le précédent, Josan **nomme** ce qui manque
+quand il désactive un geste : « Ohne Tag wird keine Kontrolle vorbereitet »,
+« fehlt die Berechtigung für Dateien und Postfach », « Bewertung fehlt »,
+« EIGENTUM DER MASSNAHME UNBEKANNT ». Ici, le bouton est désactivé **sans
+motif affiché** : ni message, ni `title`, ni refus `🔒` — et il l'est aussi
+pour l'Administrator, donc ce n'est pas une affaire de rôle. L'hypothèse la
+plus simple est qu'une Audit-Mappe exige au moins un dossier **clos** et
+qu'il n'y en a aucun (`Geschlossen 0`) ; **ce n'est qu'une hypothèse**, je ne
+l'ai pas éprouvée. Ce qui la trancherait : fermer un dossier et regarder si
+le bouton s'active. À faire par un lot autorisé à écrire. Si l'hypothèse est
+juste, il reste une petite dette d'honnêteté d'écran (le motif n'est pas
+dit) ; si elle est fausse, c'est un vrai blocage de parcours à instruire.
+
+Verdict : `BLOCKED_AMONT`, avec l'observation ci-dessus consignée.
+
+Preuves du chapitre : `evidence/CH22-MA/chap22-ma.json`,
+`evidence/CH22-MA/p-sim5-m0*-plan.png`, `evidence/CH22-QM/chap22-qm.json`,
+`evidence/CH22-QM/abweichungen.png`, `qm-uebersicht.png`,
+`evidence/CH22-QM/chap22-s111.json`, `S111-audit-mappe.png`,
+`evidence/CH22-QM/chap22-s111-droits.json`,
+`S111-auditmappe-p-rolle-master.png`.
+
+**Chapitre 22 — 0 PASS, 11 BLOCKED_AMONT, 0 FAILED. Mécanismes du QM
+intégralement observés (les quatre gestes, les manques nommés, les deux états
+de la mesure) ; une observation ouverte sur « Neue Audit-Mappe ».**
+
+---
+
+## Chapitre 23 — Les collègues communiquent et se passent le travail (5 instances)
+
+Mesuré avec les profils du chemin source : `p-rolle-teamleiter` (Koordination,
+Aufgaben, Ziele, Überwachung, WhatsApp), `p-rolle-einsatzleiter` (Showroom),
+`p-rolle-chefin` (Berichte, Bestätigungen). Build `index-C6paDQ0l.js`.
+Toutes les instances de ce chapitre demandent de **publier, assigner,
+vérifier, renvoyer ou envoyer** : des écritures que ce lot ne joue pas. Je
+rends donc, pour chacune, le mécanisme observé et ce qui reste à jouer.
+
+**Note de méthode** : mes trois premiers essais ont visé des ancres
+inexistantes (`menue-eintrag-koordination`, `-whatsapp`, `-bestaetigungen`).
+Les vraies sont `menue-eintrag-koord`, `menue-eintrag-wa`,
+`menue-eintrag-unbest` / `-bestaetigungen` selon le profil. L'« entrée
+absente » de mon premier relevé était **mon erreur d'adressage**, pas un
+manque de l'app ; le second passage les a toutes trouvées.
+
+### S113 — « Une consigne collective est publiée » · **BLOCKED_AMONT**
+
+Mécanisme observé : le **Schwarzes Brett** existe et fonctionne — le Postfach
+du chantier A porte une section `KOMMUNIKATION` avec des Anschläge réels, dont
+« 📌 VT2609-BE-EL4 Anschlag — *Der Unterkunftsplan hat sich geändert, bitte am
+Schwarzen Brett bestätigen.* », signé `p-rolle-einsatzleiter@josan-test.invalid`
+le 07.10.26 : une consigne, sa portée (le chantier), et une demande d'accusé.
+Le Showroom (`/showroom`) porte la notion de portée (`öffentlich` 2,
+`privat` 3) et le bouton « 📢 An das Team senden ». L'écran des accusés
+existe aussi (`/unbest/kw43-2026`, `MITARBEITER-ANSICHT`, états `bestätigt`).
+
+Ce qui bloque : les quatre assertions portent sur **une consigne publiée par
+le scénario** — sa visibilité aux destinataires de la portée choisie
+(`P01`), l'attribution de l'accusé à son véritable salarié et la distinction
+lecteurs/non-lecteurs (`P02`), la correction motivée, le rappel et la reprise
+d'accusé (`P03`). Publier, accuser et rappeler sont des écritures.
+`S113.N01` (« un Administrator consultant la vue salarié ne doit pas accuser
+réception en son nom ») exige en plus de poser un accusé **depuis** une vue
+salarié ouverte par un Administrator : non joué, et je ne l'approche pas par
+une devinette.
+
+### S114 — « Le Teamleiter assigne la résolution du manque » · **BLOCKED_AMONT**
+
+Mécanisme observé, et il est complet. `/koord` offre **« ＋ Aufgabe
+zuweisen »** (la porte du contrat) ; `/todos` tient un panneau de tâches avec
+ses filtres (`aufgabe-panel-filter-meine`, `-ueberfaellig`, `-blockiert`,
+`-zu_pruefen`, `-baustelle`, `-verantwortlich`), son statut par ligne
+(`aufgabe-panel-status`) et un compteur « Zu prüfen 7 ».
+
+**`S114.N01` est observable dans l'état du monde, et il tient** : les tâches
+existantes portent des états **distincts** — `OFFEN`, `ERLEDIGT`, `GEPRÜFT`,
+`UNZUREICHEND` (p. ex. « BE-TL zuweisen 2026-10-07 #001 · OFFEN », « BE-TL
+geprueft 2026-10-07 #002 · GEPRÜFT », « BE-TL unzureich 2026-10-07 #001 ·
+UNZUREICHEND »). `Erledigt` ne vaut donc pas `geprüft` : ce sont deux états
+que l'app sépare, et un bac « Zu prüfen » les sépare aussi dans le flux. Je
+le consigne comme **acquis partiel** et non comme fermeture de l'instance :
+ces tâches appartiennent aux sondes `BE-*`/VT2609, pas à la tâche **B** du
+scénario, et `S114.P01` exige « la tâche **B** et le lien/contexte attendu ».
+
+Ce qui bloque : pas de chantier B, donc pas de tâche B ; et assigner, démarrer,
+bloquer, annoncer la réalisation sont des écritures.
+
+### S115 — « Le responsable vérifie puis renvoie le travail » · **BLOCKED_AMONT**
+
+Mécanisme observé : l'état `UNZUREICHEND` existe et est **porté par une tâche
+réelle** du registre, et `/todos` compte `Prüfen` 8 / `geprüft` 5 ; les gestes
+« ✓ Erledigt » sont offerts sur les lignes. Le cycle complet a d'ailleurs déjà
+été exercé par une sonde : « Sonde VT2609 — cycle complet Prüfung (06.10) ».
+
+Ce qui bloque : `P01` (le refus explique ce qui manque et rend le travail),
+`P02` (après correction, le responsable vérifie la nouvelle preuve) et `P03`
+(commentaires, pièces et lien conservent le contexte) demandent de **jouer**
+refus puis correction puis vérification. `S115.N01` (« toutes les origines de
+tâches n'exposent pas les mêmes commandes ») serait mesurable en comparant
+plusieurs origines de tâches — je ne l'ai pas fait proprement et je ne le
+compte donc pas. `S115.N02` est une garde de conduite (ne pas créer une tâche
+parallèle) : sans objet pour un lot qui n'écrit pas.
+
+### S116 — « Nous suivons objectif, échéance et rapport » · **BLOCKED_AMONT**
+
+Mécanisme observé sur les trois écrans du chemin :
+
+- `/ziele` : bouton **« ＋ Ziel anlegen »** — la porte des objectifs
+  (`P01`) existe ; aucun objectif du scénario n'y est posé.
+- `/ueberwachung` : ancres `teamleiter-ueberwachung-abteilungen`,
+  `-abteilungen-filter`, `-zugewiesen`, avec `Aufgabe` 17, `Erledigt` 9,
+  `geprüft` 3 — la surveillance reflète bien des assignations réelles
+  (`P02`), mais pas celles du scénario.
+- `/berichte` (direction, `p-rolle-chefin`) : `Bericht` 26, ancres
+  `gf.berichte`, `chefin-bericht-lesen`, `gf.bericht-lesen`, et des rapports
+  réels par émetteur avec **leur état** — « Einsatzleitung 👁 GELESEN ☀
+  TAGESBERICHT 07.10 », « Teamleiter ● NEU ☀ TAGESBERICHT 07.10.2026 »,
+  « Wochenbericht KW 40 — Koordination ». La direction retrouve donc bien
+  texte et états distincts (`P03`, moitié « états distincts »).
+
+**`S116.N02` est observé VRAI** : « Lu » et « traité » sont deux informations
+que l'app tient séparément — `/koord` expose **deux gestes distincts** sur un
+rapport, `koordination.koordination.bericht-als-gelesen` (marquer lu) et
+`koordination.koordination.bericht-status-setzen` (poser le statut), et
+`/berichte` affiche `👁 GELESEN` vs `● NEU` par rapport. Acquis partiel
+consigné.
+
+`S116.N01` (« une échéance future ne devient pas dépassée par simulation de
+l'horloge ») **n'a pas été éprouvée et ne le sera pas par ce lot** : elle
+demanderait de manipuler le temps, ce que ni le brief ni la prudence
+n'autorisent ici. Non observée, dite comme telle.
+
+Ce qui bloque : objectif, échéance et rapport **du scénario** n'existent pas,
+et les poser est une écriture.
+
+### S117 — « Nous utilisons Showroom et WhatsApp selon leur portée » · **BLOCKED_AMONT**
+
+Mécanisme observé :
+
+- `/showroom` : `öffentlich` 2, `privat` 3 et « 📢 An das Team senden » — la
+  portée publique/privée est nommée par l'écran (`P01`, en présence).
+- `/wa/kw43-2026` (WhatsApp, Teamleiter) : les gestes offerts sont
+  **« Alle Texte kopieren »**, **« Kopieren »** et **« 🖼 Als Bild senden »**.
+
+**Ce relevé éclaire `S117.N01`** (« ouverture WhatsApp ou téléchargement PDF
+ne prouve pas envoi ») : ce que Josan offre ici est de **préparer et copier**
+un contenu — l'app ne prétend pas envoyer elle-même le message. C'est
+cohérent avec la garde, mais je ne la déclare pas fermée : la prouver demande
+de suivre un partage réel jusqu'au bout et de constater qu'aucun statut
+applicatif n'affirme la lecture (`N02`). `P02` (le partage prépare la bonne
+semaine ou le bon document — l'URL `/wa/kw43-2026` est d'ailleurs datée par
+semaine) et `P03` (annulation distincte de l'envoi, repli explicite) exigent
+de jouer le partage.
+
+Verdict : `BLOCKED_AMONT`.
+
+Preuves du chapitre : `evidence/CH23/chap23.json`, `tl-aufgaben.png`,
+`tl-ziele.png`, `tl-ueberwachung.png`, `el-showroom.png`,
+`evidence/CH23-CH24/chap23-24.json`, `tl-koord.png`, `tl-whatsapp.png`,
+`gf-berichte.png`, `evidence/S113-bestaetigungen/`, `evidence/S098/` (les
+Anschläge du Postfach de A).
+
+**Chapitre 23 — 0 PASS, 5 BLOCKED_AMONT, 0 FAILED. Trois acquis partiels
+consignés : S114.N01 (ERLEDIGT ≠ GEPRÜFT, états réellement distincts),
+S116.N02 (lu ≠ traité, deux gestes distincts), et l'éclairage de S117.N01.**
+
+---
+
+## Chapitre 24 — Nous demandons une Stellungnahme et examinons les faits (7 instances)
+
+Écran du chemin source : `Notation & Stellungnahme` (`/notation`), ouvert avec
+`p-rolle-teamleiter` et `p-rolle-chefin`, plus `p-rolle-qm` en contre-mesure.
+
+### S118-M01 … S118-M05 — « Le bureau décrit le fait et demande une réponse » · mode ALLOW · **BLOCKED_AMONT** (5 instances)
+
+Entrée : « Profil habilité → Notation & Stellungnahme → Erfassen ».
+
+Mécanisme observé, complet : l'écran porte « 📝 STELLUNGNAHMEN (3 offen) »,
+« ⚖ 3 SCHULDFRAGE(N) ZU ENTSCHEIDEN », le bouton **« ＋ Erfassen »** (la porte
+du contrat), **« 💬 Antwort erfassen »** sur chaque dossier (la réponse
+recueillie par le bureau, `P03`/`N01`), **« ⚖ Schuldfrage entscheiden »**,
+`✓ Erledigt`, et les ancres `notation.notation.stellungnahme-status`,
+`stellungnahme-loeschen`, `ereignis-entscheiden`.
+
+**`S118.N02` est observé VRAI, et c'est une vraie garde mesurée.** « Le QM ne
+décide pas à la place du métier chargé de notation » : le compte
+`p-rolle-qm` **n'a pas du tout l'entrée** `menue-eintrag-notation` dans son
+menu — l'écran de notation lui est inaccessible, tandis que Teamleiter et
+Geschäftsführung l'ont. Ce n'est pas un bouton grisé, c'est une absence
+d'accès. Acquis fermé pour les cinq instances.
+
+Ce qui bloque le reste : les trois Stellungnahmen ouvertes concernent
+`Jonas Weber` et `BE-Probe Verwaltung` sur des chantiers `VT2609-B04`,
+`VT2609-B01`, `BE-EL2 Probekasten` — **aucune ne concerne M01…M05**, et les
+cinq salariés du jeu existent bien au registre (Alice Muster, Benoit Muster,
+Cem Muster, Daria Muster, Elena Beispiel, vus dans
+`MITARBEITER-ANSICHT`) mais sans aucune demande les visant. `P01` (la demande
+concerne la personne, le fait et le délai fixés), `P02` (la réponse
+personnelle revient avec son texte et son origine) et `P03`/`N01` exigent de
+**saisir** une demande puis de recueillir deux réponses d'origines
+différentes : écritures non jouées.
+
+Verdict pour les cinq : `BLOCKED_AMONT`, avec `S118.N02` fermée.
+
+### S119 — « Le responsable traite la Schuldfrage » · **BLOCKED_AMONT**
+
+Mécanisme observé, et l'écran énonce lui-même la règle du step :
+
+> « Einen Vorfall festhalten und die betroffenen Mitarbeiter nennen. **Genannt
+> zu sein senkt KEINE Note: die Schuldfrage wird für jeden einzeln von Hand
+> entschieden — und eine Entscheidung lässt sich zurücknehmen.** »
+
+Chaque dossier porte `SCHULDFRAGE OFFEN`, `💬 ANTWORT STEHT AUS` et le geste
+`⚖ Schuldfrage entscheiden` **par personne nommée** ; un « ⚖ Notenpunkt
+vorgeschlagen (1) · VORGESCHLAGEN · PÜNKTLICHKEIT (CHECK-IN) · -5 » attend
+`✓ Annehmen` / `✕ Ablehnen`, et la `NOTEN-ÜBERSICHT (0)` est annotée « Nur
+für Disposition & Leitung sichtbar ».
+
+Ce qui bloque : trancher une Schuldfrage est une écriture, et les trois cas
+ouverts appartiennent aux sondes BE/VT2609, pas au fait du scénario.
+
+### S120 — « Nous corrigeons une attribution erronée » · **BLOCKED_AMONT**
+
+Mécanisme observé, **avec une trace historique qui le confirme**. L'écran
+annonce qu'« une décision peut être reprise » (citation ci-dessus), et l'un
+des dossiers porte la trace d'une correction réellement jouée par la
+direction : « — *BE-Lauf 07.10 — Korrektur-Tür geschlossen, die Feststellung
+wird zurückgenommen.* · BE-GF2 · `chefin-note-korrektur` · Tür · schließen ·
+07.10.2026 (chefin, 07.10.26) ». Le geste de reprise existe donc et a déjà
+servi, par un profil de direction.
+
+Ce qui bloque : mesurer S120 demande de **poser** une attribution erronée puis
+de la corriger — deux écritures, et la fabrication délibérée d'une donnée
+fausse. Interdit par le brief, et de toute façon hors d'un lot de mesure.
+
+Verdict : `BLOCKED_AMONT`.
+
+Preuves du chapitre : `evidence/CH23-CH24/chap23-24.json` (relevés
+`tl-notation`, `gf-notation`, et l'absence d'entrée chez le QM),
+`tl-notation.png`, `gf-notation.png`, `evidence/S113-bestaetigungen/sonde.json`
+(le registre des cinq salariés).
+
+**Chapitre 24 — 0 PASS, 7 BLOCKED_AMONT, 0 FAILED. Un acquis fermé et
+discriminant : S118.N02 — le QM n'a aucun accès à Notation & Stellungnahme.**
+
+---
+
+## Chapitre 25 — Nous saisissons tous les coûts nécessaires (5 instances)
+
+Écrans du chemin source ouverts avec `p-rolle-verwaltung` (`/kosten`) et
+`p-rolle-statistiker` (`/statkosten`, `/statzuord`, `/rentab`).
+Build `index-C6paDQ0l.js`. Les cinq instances demandent de **saisir,
+corriger, décider ou exporter** : écritures non jouées. Mécanismes relevés.
+
+### S121 — « La Verwaltung saisit une dépense manuelle » · **BLOCKED_AMONT**
+
+`/kosten` existe chez la Verwaltung et porte la matière du step :
+`Kostenposition` 5, `Kosten` 15, **`Verpflegung` 17**, `Quelle` 2, et
+`Muster A` 1 (le chantier A y est donc connu). Les ancres
+`verwaltung.verwaltung.kosten-loeschen` et
+`verwaltung-kosten-loeschen-retour` sont exactement la paire **retrait /
+restauration** que cite `S121.P03`.
+
+**Ce que je n'ai pas établi, et que je ne masque pas** : la porte « nouvelle
+Kostenposition » du `entry_exact` n'a **pas été localisée** par mon filtre
+d'affordances sur cet écran (aucun bouton de création n'a été capté). Je
+n'en conclus **pas** qu'elle est absente — mon filtre peut l'avoir manquée,
+comme il a manqué trois ancres de menu au chapitre 23. C'est un point à
+reprendre, pas un constat.
+
+`P01` (la ligne conserve les entrées DESIGN et son origine Verwaltung),
+`P02` (la correction change la ligne avec les effets de répartition) et
+`N01` (une dépense sans source enregistrée n'apparaît pas par automatisation)
+exigent de saisir puis corriger une dépense.
+
+### S122 — « Le Statistiker ajoute ses propres dépenses » · **BLOCKED_AMONT**
+
+`/statkosten` (Kostenmodell) porte **« Eigene Kosten »** (5 occurrences),
+`Pauschal` 66, le sélecteur « — Pauschal / global — ▾ » et le geste
+**« ↩ Wiederherstellen »** — la restauration que demande `S122.P03`.
+La distinction « direct / réparti » de `S122.P02` et « origine métier vs
+répartition » de `S122.N02` ont donc leur commande à l'écran.
+
+Ce qui bloque : saisir une dépense propre, la corriger avec motif, et
+surtout éprouver `S122.N01` (« la même facture ne doit pas devenir trois
+dépenses indépendantes dans Verwaltung, Kfz-Kosten et Eigene Kosten ») — qui
+demande de saisir **la même** facture dans les trois endroits pour voir si
+l'app s'y oppose. C'est une écriture, et triple.
+
+### S123 — « Nous décidons les affectations » · **BLOCKED_AMONT**
+
+L'écran le plus parlant du chapitre. `/statzuord` (Kosten-Zuordnung) porte
+`Vorschlag` **510 occurrences**, `Pauschal` 269, `Zurücksetzen` 29, et les
+gestes : **« Manuell zuordnen »**, **« Ablehnen → pauschal »** (par ligne),
+**« ⚖ Pauschal auf alle Baustellen (nach Einsatz…) »** et
+**« 🚫 Alle ablehnen → pauschal (153) »**.
+
+**`S123.N01` — « Proposition ne vaut pas décision » — est lisible dans la
+structure même de l'écran** : les propositions existent en masse et
+**attendent** un geste humain (`Manuell zuordnen` ou `Ablehnen → pauschal`),
+le compteur « (153) » disant combien restent **non décidées**. Je le consigne
+comme acquis partiel, et non comme fermeture : la garde se prouvera
+complètement en montrant qu'une proposition non reprise ne produit aucun
+effet comptable — ce qui demande de décider sur une ligne et de comparer.
+
+`P01` (la proposition correcte devient la décision ; l'affectation manuelle
+pointe le chantier fixé), `P02` (Pauschal conserve la dépense totale en
+changeant sa distribution), `P03` (Zurücksetzen et action groupée n'affectent
+que la sélection) et `N02` (Pauschal ne supprime pas la dépense) exigent de
+décider : écritures non jouées.
+
+### S124 — « Nous relisons les autres origines de coûts » · **BLOCKED_AMONT**
+
+Le mot `Inventar` apparaît (1 occurrence sur `/statzuord`), mais **je n'ai pas
+ouvert d'écran « Kosten-Inventar » dédié** — l'entrée `menue-eintrag-defizit`
+du menu Statistiker est un candidat que je n'ai pas exploré. `S124.P02`
+(« les origines chargées et absentes sont distinguées dans l'inventaire »)
+est donc **non mesurée**, et je ne la devine pas. `P01`, `P03`, `N01` et
+`N02` supposent en outre des coûts de service réellement joués sur A/B/C,
+qui n'existent pas.
+
+Verdict : `BLOCKED_AMONT`, avec une part explicitement **non mesurée** à
+reprendre (le Kosten-Inventar lui-même).
+
+### S125 — « Nous expliquons le résultat de A B et C » · **BLOCKED_AMONT**
+
+`/rentab` porte la lecture et les exports : `Rentabilität` 4, `Wirtschaft` 3,
+`Erlös` 6, `Kosten` 11, `Ergebnis` 1, les règles économiques modifiables
+(`statistiker-wirtschaftsregeln-aendern`, `-reset`, « ↺ Auf Standard
+zurücksetzen ») et deux boutons d'export **« DATEV Buchungen »** et
+**« DATEV Lohn »**.
+
+Ce qui bloque, et c'est le cœur du step : il demande de reconstituer le
+résultat **de A, B et C**. L'écran ne montre que `Muster A` (2 occurrences) ;
+`Muster B` et `Muster C` : **0**. Aucun des trois ne porte de recette ni de
+coût joué (les projets `SIM-A/B/C` sont à `0 Schichten`). `P02` veut en plus
+« l'imprévu B et le complément C expliqués par leurs sources uniques, sans
+double compte » — ni l'un ni l'autre n'existe. `N01` (DATEV exporté ne prouve
+ni importation acceptée ni rapprochement bancaire) demanderait de produire
+un export.
+
+Verdict : `BLOCKED_AMONT`.
+
+Preuves du chapitre : `evidence/CH25/chap25.json`, `vw-kosten.png`,
+`st-kostenmodell.png`, `st-zuordnung.png`, `st-rentab.png`.
+
+**Chapitre 25 — 0 PASS, 5 BLOCKED_AMONT, 0 FAILED. Un acquis partiel
+(S123.N01, proposition ≠ décision, lisible dans la structure de l'écran) ;
+deux parts explicitement non établies et rendues comme telles (la porte de
+création sur `/kosten`, le Kosten-Inventar de S124).**
+
+---
+
+## Chapitre 27 — Nous utilisons Lage Josan et les décisions (4 instances)
+
+Mesuré avec trois profils aux droits très différents : `p-rolle-chefin`
+(direction), `p-rolle-qm`, `p-rolle-statistiker`. Build `index-C6paDQ0l.js`.
+
+### S132 — « Chaque métier retrouve son prochain travail » · mode ALLOW · **PASS_PARTIEL**
+
+Entrée : « Chaque profil de bureau → Lage ». Cinq assertions.
+
+`/lage` s'ouvre pour les trois profils (`lage.tor`, `.schirm`, `.kopf`,
+`.kompass`, `.horizonte`, `.dossiers`, `.dimensionen`, `.auftraege`).
+
+**`S132.P02` — « chaque dimension expose son origine » : observé VRAI.** La
+Lage porte **sept dimensions**, chacune avec son nom, son compteur, son geste
+**« Warum? »** et une phrase qui dit d'où elle tire ce qu'elle montre :
+
+| Dimension | Ce que l'écran en dit |
+|---|---|
+| 🪞 Zwilling | « Das lebende Modell des Betriebs: was wäre, wenn — bevor etwas geschrieben wird. » |
+| 🔭 Vorschau | « Was in den nächsten Tagen fehlen wird, bevor es fehlt. » |
+| 💬 Assistent | « Josan versteht deine Frage, antwortet aus den Fakten und führt Aufträge aus — nach deinem Ja. » |
+| 📚 Erfahrung | « Was beim letzten Mal schiefging, kommt bei der Planung wieder hoch. » |
+| 🧭 Kompass | « Der Teil der Arbeit, **den dein Profil lösen kann** — mit Verantwortlichem, Frist und Abschlussbedingung. » |
+| ⛓️ Kette | « Ein Ja löst die ganze Folge aus: Ersatz, Information, Dokumente, Unterkunft, Fahrt. » |
+| 🛡️ Radar | « Was ein Prüfer morgen finden würde — und ob eine Maßnahme wirklich gewirkt hat. » |
+
+**`S132.N01` — « carte visible n'élargit pas les droits » : observé VRAI dans
+ce qu'on peut en voir sans écrire.** Le Kompass se définit lui-même comme
+« la part du travail **que ton profil peut résoudre** », et le contenu est
+effectivement borné par le profil : Kompass `52` et Vorschau `19` chez la
+direction, Kompass `33` et Vorschau `0` chez le QM, et une Lage beaucoup plus
+pauvre chez le Statistiker (`lage.horizont.leer`, pas de `lage.bilanz`). La
+carte montre donc à chacun sa part, pas celle des autres.
+
+**`S132.P01` — structure observée, mais pas sur B.** Les cartes
+(`josan-satz`) portent bien vue + objet + période : « 🧭 KOMPASS · 📦
+Material nicht bereit · **VT2609-B04 Saarbrücken · 2026-10-13** · Warum? ·
+Erledigen · Später ». La forme attendue est donc là, mais l'objet est un
+chantier du cahier VT2609 : la carte « de B » que l'assertion nomme n'existe
+pas.
+
+**`S132.N02` — NON ÉTABLI, et je corrige ici une lecture hâtive.** Un premier
+comptage brut trouvait « nicht gemessen » 14 fois chez la direction, ce qui
+donnait à croire que les dimensions affichaient cet état. **Vérification
+faite élément par élément : les sept dimensions ne contiennent le mot
+`0` fois.** L'expression vient du **pied du menu**, à côté de « ☑ Nach
+Nutzung ordnen » — c'est l'ordre d'affichage du menu qui n'est « pas
+mesuré », pas l'état de connaissance d'une dimension. L'assertion reste donc
+**non observée** : il faudrait une dimension réellement non mesurée pour voir
+comment la Lage le dit. Le comptage de mots ne vaut pas preuve ; c'est
+exactement le piège que la campagne demande d'éviter.
+
+`S132.P03` (le salarié retrouve les informations qui lui reviennent) n'a pas
+été mesuré depuis un compte salarié : non observé.
+
+Verdict : `PASS_PARTIEL` — `P02` et `N01` fermées sur preuve ; `P01` observée
+en structure mais pas sur son objet ; `N02` non établie (correction ci-dessus) ;
+`P03` non mesurée.
+
+### S133 — « Nous reprenons un dossier ouvert puis différé » · **BLOCKED_AMONT**
+
+Mécanisme observé : `lage.dossiers` et `lage.dossiers.oeffnen` existent, les
+deux états du contrat sont nommés (`Offen`, `Aufgeschoben`), et les gestes
+par carte sont **« Erledigen »** et **« Später »** (`josan-erledigen`,
+`josan-spaeter`). Chez le Statistiker, les compteurs sont lisibles et à zéro :
+« Später 0 · 0 OFFEN · 0 ERLEDIGT ».
+
+Ce qui bloque : différer puis reprendre un dossier, et vérifier que la
+résolution annoncée correspond à l'objet métier **réellement modifié**
+(`P03`), sont des écritures. `S133.N01` (« classer/différer ne résout pas
+l'objet métier ») ne peut être éprouvée qu'en différant un dossier puis en
+regardant l'objet. Non joué.
+
+### S134 — « Nous interrogeons le Josan Assistent » · **BLOCKED_AMONT**
+
+`/assistent` est l'écran le plus outillé que j'aie rencontré, et il porte
+visiblement les éléments que les assertions réclament : `assistent.feld`,
+`.buehne`, les onglets `.reiter-heute` / `.reiter-gespraech` /
+`.reiter-auftraege` / `.reiter-favoriten` / `.reiter-verlauf`, `.faden`,
+`.briefing`, `.antwort`, **`.quelle`** et **`.kennzahl.quelle`** (la citation
+de source qu'exige `S134.P01`), `.hinweise`, **`.grenze`** (la limite
+annoncée, qui est la matière de `S134.N02`), `.gesten` avec un geste nommé
+`geste-wochenplan_oeffnen` (l'action préparée de `P02`), `.rueckmeldung`,
+`.eingabe`, `.mikro`, `.fragen`.
+
+**Pourquoi je m'arrête à l'inventaire** : mesurer `P01` demanderait de
+**poser une question** à l'Assistent. Une question laisse un fil de
+conversation (`assistent.faden`, `assistent.verlauf`) : c'est une écriture
+dans l'app, et `P03` irait jusqu'à accepter ou rejeter un `Auftrag`, donc
+jusqu'à une modification de source. Ce lot ne joue pas d'écriture ; je ne
+déguise pas l'inventaire des ancres en preuve de comportement.
+
+Verdict : `BLOCKED_AMONT`, mécanisme inventorié.
+
+### S135 — « La direction et le Teamleiter traitent les décisions » · mode ALLOW · **PASS_PARTIEL**
+
+**`S135.N01` — « Entscheidungen n'est pas identique pour tous les profils » :
+observé VRAI, et de façon nette à trois niveaux.**
+
+| Profil | Entrée `Entscheidungen` | Ce qu'il obtient |
+|---|---|---|
+| `p-rolle-chefin` (direction) | présente | `/entscheidungen` **avec des dossiers** (ancre `entscheidungen.dossier`) |
+| `p-rolle-qm` | présente | `/entscheidungen` **sans aucun dossier** (seul `mobbar-entscheidungen`) |
+| `p-rolle-statistiker` | **absente** | aucun accès à l'écran |
+
+Trois profils, trois situations différentes sur le même écran : l'écran n'est
+donc pas le même pour tous. Assertion fermée sur preuve.
+
+Ce qui bloque le reste : `P01` (proposition et décision ont leurs auteurs et
+habilitations distincts), `P02` (l'application de la mesure se prouve dans
+l'objet métier modifié) et `P03` (la reprise autorisée conserve le motif)
+demandent de **proposer, décider, appliquer puis reprendre** : écritures non
+jouées.
+
+Verdict : `PASS_PARTIEL` — `N01` fermée, le reste `BLOCKED_AMONT`.
+
+Preuves du chapitre : `evidence/CH27/chap27.json`,
+`evidence/CH27/chap27-nicht-gemessen.json` (la vérification élément par
+élément), `lage-p-rolle-*.png`, `entscheidungen-p-rolle-chefin.png`,
+`entscheidungen-p-rolle-qm.png`, `assistent-p-rolle-*.png`.
+
+**Chapitre 27 — 2 PASS_PARTIEL (S132, S135), 2 BLOCKED_AMONT (S133, S134),
+0 FAILED. Une lecture hâtive corrigée en cours de route : « nicht gemessen »
+n'est pas l'état des dimensions de la Lage.**
