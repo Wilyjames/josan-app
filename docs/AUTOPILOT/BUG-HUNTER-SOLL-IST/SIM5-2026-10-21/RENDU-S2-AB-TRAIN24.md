@@ -121,6 +121,11 @@ Bezug à la fois).
 | `azk_korrektur_gesetzt` | 1 | **1** |
 | `azk_korrektur_zurueckgenommen` | 1 | **1** |
 
+*(Lecture archive REPLIÉE. Archive dépliée, les mêmes gestes donnent 2 lignes
+chacun, toutes avec `💬` — c'est le doublon de ⑦, et il ne change pas le
+verdict : ce qui est mesuré ici, c'est que la colonne est REMPLIE, pas
+combien de fois la ligne paraît.)*
+
 ### Ce que le CSV rend — colonne 7, « Grund »
 
 En-tête servi, mot pour mot :
@@ -132,12 +137,15 @@ En-tête servi, mot pour mot :
 « Grund » est bien en **colonne 7** (`VERLAUF_CSV_KOPF`, `csv.js:37-38`), et
 les deux lignes la remplissent :
 
-| libellé CSV | lignes | avec Grund |
-|---|---|---|
-| `AZK-Korrektur gebucht` | 1 | **1** |
-| `AZK-Korrektur zurückgenommen` | 1 | **1** |
+| libellé CSV | lignes | avec Grund | *(archive dépliée)* |
+|---|---|---|---|
+| `AZK-Korrektur gebucht` | 1 | **1** | 2 lignes, **2** avec Grund |
+| `AZK-Korrektur zurückgenommen` | 1 | **1** | 2 lignes, **2** avec Grund |
+| `Arbeitszeitkonto korrigiert` *(témoin)* | — *(hors fenêtre)* | — | 2 lignes, **2** avec Grund |
 
-Le fichier porte sa mention d'extrait : `teilweise — 2 von 644 Einträgen`.
+Le fichier porte sa mention d'extrait : `teilweise — 2 von 644 Einträgen`
+(archive repliée), `teilweise — 2 von 662` puis 173 lignes une fois l'archive
+chargée.
 
 **Preuves** : `evidence/S2-AB-TRAIN24/VERLAUF-LOHN.csv` (deux lignes, les
 miennes — aucune personne réelle), les captures d'ÉLÉMENT
