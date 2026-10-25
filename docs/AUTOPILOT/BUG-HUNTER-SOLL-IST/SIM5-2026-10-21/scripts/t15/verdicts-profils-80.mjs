@@ -67,6 +67,42 @@ export const VERDICTS = {
     },
   },
 
+  lohn: Object.fromEntries(["M01", "M02", "M03", "M04", "M05"].map((m) => [m, {
+    status: "PASS",
+    ist: { resume: "menu+interdits PASS niveau porte (evidence/S2-profils/lohn.json) ; ligne de paie (Löhne) montre les cinq salariés par leur nom exact, écran « loehne » sous p-rolle-lohn, build CYSAOpSH, 25.10 — re-mesuré avec la dimension objet (arbitrage 25.10 : la preuve porte de S2 ne fermait pas la cellule à elle seule)" },
+    evidence: ["evidence/S2-profils/lohn.json", "evidence/T15-objet/lohn.json"],
+  }])),
+
+  lnb: Object.fromEntries(["M01", "M02", "M03", "M04", "M05"].map((m) => [m, {
+    status: "BLOCKED_ENV",
+    ist: { resume: "menu+interdits PASS niveau porte (evidence/S2-profils/lnb.json), mais l'écran « ln » (Leistungsnachweis, le domaine propre de ce profil) ne montre aucun des cinq salariés de la fixture — aucun LN déposé pour M01-M05 sur ce monde au 25.10, build CYSAOpSH ; absence d'objet nommée, pas un refus" },
+    evidence: ["evidence/S2-profils/lnb.json", "evidence/T15-objet/lnb.json"],
+  }])),
+
+  kraftstoff: Object.fromEntries(["M01", "M02", "M03", "M04", "M05"].map((m) => [m, {
+    status: "BLOCKED_ENV",
+    ist: { resume: "menu+interdits PASS niveau porte (evidence/S3-profils/kraftstoff-25-10.json) ; l'écran « fuel » (Kraftstoff-Anfragen, domaine propre) porte de nombreuses demandes réelles mais aucune des cinq salariés de la fixture SIM5 — ce sont des objets d'une autre campagne (VT2609) qui partage ce staging ; aucune Kraftstoff-Anfrage pour M01-M05 au 25.10, build CYSAOpSH. Reconduit depuis le 21.10 (sim5-remesure-s3, même cause), re-vérifié aujourd'hui" },
+    evidence: ["evidence/S3-profils/kraftstoff-25-10.json", "evidence/T15-objet/kraftstoff.json"],
+  }])),
+
+  projektmanager: Object.fromEntries(["M01", "M02", "M03", "M04", "M05"].map((m) => [m, {
+    status: "BLOCKED_ENV",
+    ist: { resume: "menu+interdits PASS niveau porte (evidence/S3-profils/projektmanager-25-10.json) ; l'écran « projekte » (Projekte & Nachträge, domaine propre) liste 16 projets/Baustellen (VT2609-B0x, BE-PM-*) mais aucun objet lié nommément à M01-M05 — le domaine est structuré par Baustelle, pas par salarié, et aucun Nachtrag-candidat n'est encore rattaché à l'un des cinq. Reconduit depuis le 21.10, re-vérifié aujourd'hui build CYSAOpSH" },
+    evidence: ["evidence/S3-profils/projektmanager-25-10.json", "evidence/T15-objet/projektmanager.json"],
+  }])),
+
+  statistiker: Object.fromEntries(["M01", "M02", "M03", "M04", "M05"].map((m) => [m, {
+    status: "BLOCKED_ENV",
+    ist: { resume: "menu+interdits PASS niveau porte (evidence/S3-profils/statistiker-25-10.json) ; les écrans « statzuord » et « statkosten » (Kosten-Zuordnung, domaine propre) ne montrent aucun des cinq salariés de la fixture — aucune Kosten-Zuordnung posée pour M01-M05 au 25.10, build CYSAOpSH" },
+    evidence: ["evidence/S3-profils/statistiker-25-10.json", "evidence/T15-objet/statistiker.json"],
+  }])),
+
+  unterkunft: Object.fromEntries(["M01", "M02", "M03", "M04", "M05"].map((m) => [m, {
+    status: "BLOCKED_ENV",
+    ist: { resume: "menu+interdits PASS niveau porte (evidence/S5-profils/unterkunft-25-10.json) ; l'écran « unterkunft » (Entscheidung/Übersicht, domaine propre, 90 cas) ne montre aucun des cinq salariés de la fixture dans son texte intégral (21838 caractères) — aucune décision Unterkunft encore posée pour M01-M05 au 25.10, build CYSAOpSH ; re-mesuré avec la dimension objet (arbitrage 25.10 : la preuve porte de S5 ne fermait pas la cellule à elle seule)" },
+    evidence: ["evidence/S5-profils/unterkunft-25-10.json", "evidence/T15-objet/unterkunft.json"],
+  }])),
+
   fahrgemeinschaft: {
     M01: {
       status: "FAILED",

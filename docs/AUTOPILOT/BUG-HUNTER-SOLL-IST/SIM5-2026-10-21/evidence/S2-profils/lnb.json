@@ -5,7 +5,7 @@
  "konto": "p-rolle-lnb",
  "niveau_preuve": "BROWSER_STAGING",
  "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
- "etat_du_releve": "EN_COURS",
+ "etat_du_releve": "COMPLET",
  "t0_berlin": "2026-10-25T05:44:43.697Z",
  "lundi_de_mesure": "2026-10-19",
  "connexion": {
@@ -75,6 +75,66 @@
   ],
   "manquantes": [],
   "en_trop": []
+ },
+ "stammdaten_surcharges": {
+  "cles": [
+   "absenzRegeln",
+   "austritte",
+   "baustellenAdr",
+   "chefTel",
+   "dokumentRegel",
+   "fuelBudget",
+   "funktionen",
+   "istToleranz",
+   "kombinationen",
+   "kunden",
+   "kundenStammdaten",
+   "mitarbeiter",
+   "nachweisSaetze",
+   "pausenregel",
+   "preis",
+   "psa",
+   "rollen",
+   "schreibrechte",
+   "urlaubTage",
+   "verbrauch",
+   "zielStunden"
+  ],
+  "schreibrechte": {
+   "kosten": [
+    "master",
+    "chefin",
+    "statistiker",
+    "lnb"
+   ],
+   "material": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "material"
+   ],
+   "bestaetigung": [
+    "master",
+    "chefin",
+    "einsatzleiter",
+    "teamleiter"
+   ],
+   "lohn_abzuege": [
+    "master",
+    "chefin",
+    "lohn"
+   ],
+   "kraftstoff": [
+    "master",
+    "chefin",
+    "kraftstoff"
+   ]
+  },
+  "schreibrechte_type": "object",
+  "nombre_mitarbeiter": 125,
+  "nombre_funktionen": 0,
+  "taille_octets": 33884
  },
  "mes_ecrans": [
   {
@@ -4500,6 +4560,6016 @@
      "lignes": 0
     }
    ]
+  },
+  {
+   "vue": "rentab",
+   "pfad_demande": "/rentab",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-lnb@josan-test.invalid",
+   "refus_lu": null,
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /rentab sur /lage : l'adresse est refusée à ce profil (« Rentabilität je Baustelle — «personne masquée» ist für dein Profil nicht freigegeben (LN-Management) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 25,
+   "lectures_sensibles": [
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
+  },
+  {
+   "vue": "finanzen",
+   "pfad_demande": "/finanzen",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-lnb@josan-test.invalid",
+   "refus_lu": null,
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /finanzen sur /lage : l'adresse est refusée à ce profil (« Kosten & Erlöse — «personne masquée» ist für dein Profil nicht freigegeben (LN-Management) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 27,
+   "lectures_sensibles": [
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
+  },
+  {
+   "vue": "verlauf",
+   "pfad_demande": "/verlauf",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-lnb@josan-test.invalid",
+   "refus_lu": null,
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /verlauf sur /lage : l'adresse est refusée à ce profil (« Verlauf (wer hat was getan) — «personne masquée» ist für dein Profil nicht freigegeben (LN-Management) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 29,
+   "lectures_sensibles": [
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
+  },
+  {
+   "vue": "statzuord",
+   "pfad_demande": "/statzuord",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-lnb@josan-test.invalid",
+   "refus_lu": "Kosten-Zuordnung — «personne masquée» ist für dein Profil nicht freigegeben (LN-Management)",
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /statzuord sur /lage : l'adresse est refusée à ce profil (« Kosten-Zuordnung — «personne masquée» ist für dein Profil nicht freigegeben (LN-Management) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 26,
+   "lectures_sensibles": [
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
+  },
+  {
+   "vue": "statkosten",
+   "pfad_demande": "/statkosten",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-lnb@josan-test.invalid",
+   "refus_lu": "Kostenmodell — «personne masquée» ist für dein Profil nicht freigegeben (LN-Management)",
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /statkosten sur /lage : l'adresse est refusée à ce profil (« Kostenmodell — «personne masquée» ist für dein Profil nicht freigegeben (LN-Management) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 25,
+   "lectures_sensibles": [
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
+  },
+  {
+   "vue": "defizit",
+   "pfad_demande": "/defizit",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-lnb@josan-test.invalid",
+   "refus_lu": null,
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /defizit sur /lage : l'adresse est refusée à ce profil (« Wirtschaft — «personne masquée» ist für dein Profil nicht freigegeben (LN-Management) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 27,
+   "lectures_sensibles": [
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
+  },
+  {
+   "vue": "berichte",
+   "pfad_demande": "/berichte",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-lnb@josan-test.invalid",
+   "refus_lu": null,
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /berichte sur /lage : l'adresse est refusée à ce profil (« Berichte — «personne masquée» ist für dein Profil nicht freigegeben (LN-Management) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 26,
+   "lectures_sensibles": [
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
+  },
+  {
+   "vue": "auditmappe",
+   "pfad_demande": "/auditmappe",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-lnb@josan-test.invalid",
+   "refus_lu": null,
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /auditmappe sur /lage : l'adresse est refusée à ce profil (« Audit-Mappe — «personne masquée» ist für dein Profil nicht freigegeben (LN-Management) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 30,
+   "lectures_sensibles": [
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
+  },
+  {
+   "vue": "notation",
+   "pfad_demande": "/notation",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-lnb@josan-test.invalid",
+   "refus_lu": null,
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /notation sur /lage : l'adresse est refusée à ce profil (« Notation & Stellungnahme — «personne masquée» ist für dein Profil nicht freigegeben (LN-Management) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 23,
+   "lectures_sensibles": [
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
+  },
+  {
+   "vue": "fuel",
+   "pfad_demande": "/fuel/kw43-2026",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-lnb@josan-test.invalid",
+   "refus_lu": null,
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /fuel/kw43-2026 sur /lage : l'adresse est refusée à ce profil (« Kraftstoff — «personne masquée» ist für dein Profil nicht freigegeben (LN-Management) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 24,
+   "lectures_sensibles": [
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
+  },
+  {
+   "vue": "fzliste",
+   "pfad_demande": "/fzliste",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-lnb@josan-test.invalid",
+   "refus_lu": null,
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /fzliste sur /lage : l'adresse est refusée à ce profil (« Fahrzeugliste — «personne masquée» ist für dein Profil nicht freigegeben (LN-Management) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 26,
+   "lectures_sensibles": [
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
+  },
+  {
+   "vue": "material",
+   "pfad_demande": "/material/kw43-2026",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-lnb@josan-test.invalid",
+   "refus_lu": null,
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /material/kw43-2026 sur /lage : l'adresse est refusée à ce profil (« Material — «personne masquée» ist für dein Profil nicht freigegeben (LN-Management) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 27,
+   "lectures_sensibles": [
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
+  },
+  {
+   "vue": "matverfolgung",
+   "pfad_demande": "/matverfolgung",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-lnb@josan-test.invalid",
+   "refus_lu": "Material-QR — «personne masquée» ist für dein Profil nicht freigegeben (LN-Management)",
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /matverfolgung sur /lage : l'adresse est refusée à ce profil (« Material-QR — «personne masquée» ist für dein Profil nicht freigegeben (LN-Management) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 27,
+   "lectures_sensibles": [
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
+  },
+  {
+   "vue": "projekte",
+   "pfad_demande": "/projekte",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-lnb@josan-test.invalid",
+   "refus_lu": "Projekte & Nachträge — «personne masquée» ist für dein Profil nicht freigegeben (LN-Management)",
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /projekte sur /lage : l'adresse est refusée à ce profil (« Projekte & Nachträge — «personne masquée» ist für dein Profil nicht freigegeben (LN-Management) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 26,
+   "lectures_sensibles": [
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
+  },
+  {
+   "vue": "unterkunft",
+   "pfad_demande": "/unterkunft",
+   "chemin_obtenu": "/lage",
+   "titre_ecran": "«personne masquée», p-rolle-lnb@josan-test.invalid",
+   "refus_lu": null,
+   "arrivee": {
+    "ok": false,
+    "ursache": "schirm",
+    "grund": "l'app a rabattu /unterkunft sur /lage : l'adresse est refusée à ce profil (« Unterkunft — «personne masquée» ist für dein Profil nicht freigegeben (LN-Management) »)"
+   },
+   "maison": true,
+   "attentes_supplementaires": 0,
+   "verdict": "RABATTU",
+   "mutations_metier": [],
+   "menage_de_l_app": 24,
+   "lectures_sensibles": [
+    {
+     "cle": "state:lohnsaetze",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "app:stammdaten",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohn",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:finanzen",
+     "statut": 200,
+     "lignes": 1
+    },
+    {
+     "cle": "state:lohnabschluss",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonditionen",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:lohnkonfig",
+     "statut": 200,
+     "lignes": 0
+    },
+    {
+     "cle": "state:personalakte",
+     "statut": 200,
+     "lignes": 0
+    }
+   ]
   }
- ]
+ ],
+ "app_state_toutes_lectures": {
+  "app:demoglobal": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "app:stammdaten": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "app:ui": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "foto:d:p-rolle-lnb@josan-test.invalid": {
+   "statut": 200,
+   "lignes": 0
+  },
+  "like.state:eventlog_archiv_tag_%": {
+   "statut": 200,
+   "lignes": 12
+  },
+  "like.state:eventlog_tag_%": {
+   "statut": 200,
+   "lignes": 9
+  },
+  "plan:index": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "plan:week:02.11-08.11.26": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "plan:week:05.10-11.10.26": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "plan:week:07.09-13.09.26": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "plan:week:09.11-15.11.26": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "plan:week:12.10-18.10.26": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "plan:week:14.09-20.09.26": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "plan:week:19.10-25.10.26": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "plan:week:21.09-27.09.26": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "plan:week:21.12-27.12.26": {
+   "statut": 200,
+   "lignes": 0
+  },
+  "plan:week:23.11-29.11.26": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "plan:week:26.10-01.11.26": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "plan:week:28.09-04.10.26": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "plan:week:30.11-06.12.26": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "read_from": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:abschluss": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:akten": {
+   "statut": 200,
+   "lignes": 0
+  },
+  "state:antraege": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:anwesen": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:bareme": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:brett": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:brettack": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:conf": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:conf2": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:dispomsgs": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:dispoprofiles": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:distanzmatrix": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:dokumentationen": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:dokumente": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:dokumentregister_zeiger": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:dossiers": {
+   "statut": 200,
+   "lignes": 0
+  },
+  "state:durchfuehrung": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:erinner": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:eventlog": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:eventlog_archiv": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:eventlog_archiv_stand": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:eventlog_archiv_tag_2026-10-25": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:eventlog_stand": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:fahrgemeinschaft_vorschlaege": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:fahrgemeinschaften": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:finanzen": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:fuelreq": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:fuelwk": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:fuhrpark": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:hinweise": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:ist": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:kaskade_journal": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:ketten": {
+   "statut": 200,
+   "lignes": 0
+  },
+  "state:koordination": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:lehren": {
+   "statut": 200,
+   "lignes": 0
+  },
+  "state:ln": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:ln_postfach": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:lnanfragen": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:lnklaerung": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:lohn": {
+   "statut": 200,
+   "lignes": 0
+  },
+  "state:lohnabschluss": {
+   "statut": 200,
+   "lignes": 0
+  },
+  "state:lohnkonditionen": {
+   "statut": 200,
+   "lignes": 0
+  },
+  "state:lohnkonfig": {
+   "statut": 200,
+   "lignes": 0
+  },
+  "state:lohnsaetze": {
+   "statut": 200,
+   "lignes": 0
+  },
+  "state:material": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:monatsabschluss": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:msgs": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:nichtkonformitaeten": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:notation": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:notifstatus": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:notifv2": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:personalakte": {
+   "statut": 200,
+   "lignes": 0
+  },
+  "state:planungsfaelle": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:projekte": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:psaq": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:qualis": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:rechnreg": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:rechnungzuordnung": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:showroom": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:steuerfaelle": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:tankbelegzuordnung": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:unterkunft": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:unterkunft_entscheidung_regeln": {
+   "statut": 200,
+   "lignes": 0
+  },
+  "state:unterkunft_entscheidungen": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:unterkunft_regeln": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:unterkunft_vertraege": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:unterkunft_zuordnungen": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:unterkunft:elmarke": {
+   "statut": 200,
+   "lignes": 0
+  },
+  "state:verf": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:verwaltung": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:wa": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:warueck": {
+   "statut": 200,
+   "lignes": 1
+  },
+  "state:woerterbuch": {
+   "statut": 200,
+   "lignes": 0
+  },
+  "state:zeitbefunde": {
+   "statut": 200,
+   "lignes": 0
+  }
+ },
+ "abandons_de_la_garde_reseau": [],
+ "ecritures_du_run": [
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_archiv_tag_2026-10-25",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_archiv_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_archiv_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_archiv_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_archiv_tag_2026-10-25",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_archiv_tag_2026-10-25",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_archiv_tag_2026-10-25",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_archiv_tag_2026-10-25",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_archiv_tag_2026-10-25",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_archiv_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_archiv_tag_2026-10-25",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_archiv_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_archiv_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_archiv_tag_2026-10-25",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_archiv_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_archiv_tag_2026-10-25",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_archiv_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_archiv_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_archiv_tag_2026-10-25",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_archiv_tag_2026-10-25",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_archiv_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_archiv_tag_2026-10-25",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_archiv_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_archiv_tag_2026-10-25",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_archiv_tag_2026-10-25",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_archiv_tag_2026-10-25",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_archiv_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_archiv_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_archiv_tag_2026-10-25",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_archiv_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_archiv_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_archiv_tag_2026-10-25",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_archiv_tag_2026-10-25",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_archiv_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_archiv_tag_2026-10-25",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_archiv_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_archiv_stand",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/plan_woche_lesen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_zurueckziehen",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "POST",
+   "cle": null,
+   "chemin": "/rest/v1/rpc/glocke_senden",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:notifv2",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  },
+  {
+   "methode": "PATCH",
+   "cle": "state:eventlog_archiv_tag_2026-10-25",
+   "chemin": "/rest/v1/app_state",
+   "statut": 200
+  }
+ ],
+ "mutations_metier_du_run": []
 }
