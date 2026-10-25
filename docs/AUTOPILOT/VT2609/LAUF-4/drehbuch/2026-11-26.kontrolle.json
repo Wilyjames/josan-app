@@ -19016,7 +19016,7 @@
      "porte": "azkKorrekturRepository.korrigieren",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/azk.js:166",
+     "zeile": "src/modules/lohn/azk.js:177",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -19054,7 +19054,7 @@
      "porte": "azkKorrekturRepository.korrigieren",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/azk.js:123",
+     "zeile": "src/modules/lohn/azk.js:133",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -19158,7 +19158,7 @@
      "porte": "azkKorrekturRepository.korrigieren",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/azk.js:166",
+     "zeile": "src/modules/lohn/azk.js:177",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -21924,7 +21924,7 @@
      "porte": "sonderfallRepository.setzen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/sonderfall.js:137",
+     "zeile": "src/modules/lohn/sonderfall.js:144",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -21962,7 +21962,7 @@
      "porte": "sonderfallRepository.setzen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/sonderfall.js:95",
+     "zeile": "src/modules/lohn/sonderfall.js:101",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -22065,7 +22065,7 @@
      "porte": "sonderfallRepository.setzen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/sonderfall.js:137",
+     "zeile": "src/modules/lohn/sonderfall.js:144",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -46893,9 +46893,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#azkKorrekturRepository.zuruecknehmen (src/modules/lohn/azk.js:134)",
+   "herkunft": "src/diagnose/gate-sweep.json#azkKorrekturRepository.zuruecknehmen (src/modules/lohn/azk.js:144)",
    "tor": "azkKorrekturRepository.zuruecknehmen",
-   "torOrt": "src/modules/lohn/azk.js:134",
+   "torOrt": "src/modules/lohn/azk.js:144",
    "eingabe": {
     "id": "{id de la ligne posée par korrigieren}",
     "grund": "",
@@ -46930,7 +46930,7 @@
      "porte": "azkKorrekturRepository.zuruecknehmen",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/azk.js:135",
+     "zeile": "src/modules/lohn/azk.js:145",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Eine AZK-Korrektur braucht einen Grund",
@@ -46968,9 +46968,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#azkKorrekturRepository.zuruecknehmen (src/modules/lohn/azk.js:134)",
+   "herkunft": "src/diagnose/gate-sweep.json#azkKorrekturRepository.zuruecknehmen (src/modules/lohn/azk.js:144)",
    "tor": "azkKorrekturRepository.zuruecknehmen",
-   "torOrt": "src/modules/lohn/azk.js:134",
+   "torOrt": "src/modules/lohn/azk.js:144",
    "eingabe": {
     "id": "{id de la ligne posée par korrigieren}",
     "grund": "LAUF 4, essai : Doppelt erfasst",
@@ -47031,7 +47031,7 @@
      "porte": "azkKorrekturRepository.zuruecknehmen",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/azk.js:166",
+     "zeile": "src/modules/lohn/azk.js:177",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -47039,7 +47039,7 @@
      "porte": "azkKorrekturRepository.zuruecknehmen",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/azk.js:139",
+     "zeile": "src/modules/lohn/azk.js:149",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -47054,27 +47054,27 @@
      "porte": "azkKorrekturRepository.zuruecknehmen",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/azk.js:137",
+     "zeile": "src/modules/lohn/azk.js:147",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur la ligne déjà reprise, la porte REFUSE (bereits zurückgenommen) avant toute écriture : aucune seconde marque, aucun second Verlauf",
-     "quelle": "src/modules/lohn/azk.js:139"
+     "quelle": "src/modules/lohn/azk.js:149"
     },
     {
      "porte": "azkKorrekturRepository.zuruecknehmen",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/azk.js:146",
+     "zeile": "src/modules/lohn/azk.js:156",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "azk_korrektur_zurueckgenommen",
-     "quelle": "src/modules/lohn/azk.js:146"
+     "quelle": "src/modules/lohn/azk.js:156"
     },
     {
      "porte": "azkKorrekturRepository.zuruecknehmen",
      "kontrolle": "NOTIFICATION",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/azk.js:152",
+     "zeile": "src/modules/lohn/azk.js:163",
      "erwartung": "l'avis existe pour le bon destinataire, et pour lui seul ; la cloche du destinataire le montre",
      "ergebnis": "ok",
      "an": [
@@ -47128,9 +47128,9 @@
     "konto": "p-rolle-qm"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#azkKorrekturRepository.zuruecknehmen (src/modules/lohn/azk.js:134)",
+   "herkunft": "src/diagnose/gate-sweep.json#azkKorrekturRepository.zuruecknehmen (src/modules/lohn/azk.js:144)",
    "tor": "azkKorrekturRepository.zuruecknehmen",
-   "torOrt": "src/modules/lohn/azk.js:134",
+   "torOrt": "src/modules/lohn/azk.js:144",
    "eingabe": {
     "id": "{id de la ligne posée par korrigieren}",
     "grund": "LAUF 4, essai : Doppelt erfasst",
@@ -47165,7 +47165,7 @@
      "porte": "azkKorrekturRepository.zuruecknehmen",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/azk.js:166",
+     "zeile": "src/modules/lohn/azk.js:177",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Qualitätsmanagement“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -47213,9 +47213,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#azkKorrekturRepository.zuruecknehmen (src/modules/lohn/azk.js:134)",
+   "herkunft": "src/diagnose/gate-sweep.json#azkKorrekturRepository.zuruecknehmen (src/modules/lohn/azk.js:144)",
    "tor": "azkKorrekturRepository.zuruecknehmen",
-   "torOrt": "src/modules/lohn/azk.js:134",
+   "torOrt": "src/modules/lohn/azk.js:144",
    "eingabe": {
     "id": "{la même ligne, second onglet}",
     "grund": "LAUF 4, essai : second onglet, même reprise",
@@ -47233,7 +47233,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:azkkorrektur",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/lohn/azk.js:144"
+      "clefQuelle": "src/modules/lohn/azk.js:154"
      },
      {
       "was": "état final",
@@ -47263,7 +47263,7 @@
      "porte": "azkKorrekturRepository.zuruecknehmen",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/azk.js:144",
+     "zeile": "src/modules/lohn/azk.js:154",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "refus",
      "motif": "refus introuvable dans la source (voir le compte rendu K4)",
@@ -47272,7 +47272,7 @@
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:azkkorrektur",
-      "clefQuelle": "src/modules/lohn/azk.js:144"
+      "clefQuelle": "src/modules/lohn/azk.js:154"
      },
      "endzustand": "la ligne porte UNE marque (grund, akteur, ts du premier onglet) ; le second onglet, rejoué sur la liste fraîche après la collision, la trouve marquée et est refusé"
     }
@@ -49504,9 +49504,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonderfallRepository.aufheben (src/modules/lohn/sonderfall.js:109)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonderfallRepository.aufheben (src/modules/lohn/sonderfall.js:115)",
    "tor": "sonderfallRepository.aufheben",
-   "torOrt": "src/modules/lohn/sonderfall.js:109",
+   "torOrt": "src/modules/lohn/sonderfall.js:115",
    "eingabe": {
     "name": "Jonas Weber",
     "datum": "2026-11-26",
@@ -49542,7 +49542,7 @@
      "porte": "sonderfallRepository.aufheben",
      "kontrolle": "MISSING REASON",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/sonderfall.js:112",
+     "zeile": "src/modules/lohn/sonderfall.js:118",
      "erwartung": "sans motif : refus avec sa phrase",
      "ergebnis": "refus",
      "motif": "Ein Sonderfall braucht einen Grund",
@@ -49577,9 +49577,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonderfallRepository.aufheben (src/modules/lohn/sonderfall.js:109)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonderfallRepository.aufheben (src/modules/lohn/sonderfall.js:115)",
    "tor": "sonderfallRepository.aufheben",
-   "torOrt": "src/modules/lohn/sonderfall.js:109",
+   "torOrt": "src/modules/lohn/sonderfall.js:115",
    "eingabe": {
     "name": "Jonas Weber",
     "datum": "2026-11-26",
@@ -49640,7 +49640,7 @@
      "porte": "sonderfallRepository.aufheben",
      "kontrolle": "GOOD ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/sonderfall.js:137",
+     "zeile": "src/modules/lohn/sonderfall.js:144",
      "erwartung": "la porte écrit pour le bon rôle",
      "ergebnis": "ok"
     },
@@ -49648,7 +49648,7 @@
      "porte": "sonderfallRepository.aufheben",
      "kontrolle": "DOUBLE CLICK",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/sonderfall.js:114",
+     "zeile": "src/modules/lohn/sonderfall.js:120",
      "erwartung": "deux appels en vol : une seule écriture",
      "ergebnis": "ok",
      "zaehlt": "une seule écriture",
@@ -49658,21 +49658,21 @@
      "porte": "sonderfallRepository.aufheben",
      "kontrolle": "IDEMPOTENCE",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/sonderfall.js:116",
+     "zeile": "src/modules/lohn/sonderfall.js:122",
      "erwartung": "le geste rejoué ne double rien",
      "ergebnis": "ok",
      "gelesen": "rejouée sur la journée déjà levée, la porte rend null avant toute écriture : aucune seconde ligne de Verlauf",
-     "quelle": "src/modules/lohn/sonderfall.js:118"
+     "quelle": "src/modules/lohn/sonderfall.js:124"
     },
     {
      "porte": "sonderfallRepository.aufheben",
      "kontrolle": "AUDIT",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/sonderfall.js:124",
+     "zeile": "src/modules/lohn/sonderfall.js:130",
      "erwartung": "l'acte est au journal, avec l'acteur et le motif ; lu dans le Verlauf de l'objet",
      "ergebnis": "ok",
      "aktion": "lohn_sonderfall_aufgehoben",
-     "quelle": "src/modules/lohn/sonderfall.js:124"
+     "quelle": "src/modules/lohn/sonderfall.js:130"
     },
     {
      "porte": "sonderfallRepository.aufheben",
@@ -49734,9 +49734,9 @@
     "konto": "p-rolle-statistiker"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonderfallRepository.aufheben (src/modules/lohn/sonderfall.js:109)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonderfallRepository.aufheben (src/modules/lohn/sonderfall.js:115)",
    "tor": "sonderfallRepository.aufheben",
-   "torOrt": "src/modules/lohn/sonderfall.js:109",
+   "torOrt": "src/modules/lohn/sonderfall.js:115",
    "eingabe": {
     "name": "Jonas Weber",
     "datum": "2026-11-26",
@@ -49772,7 +49772,7 @@
      "porte": "sonderfallRepository.aufheben",
      "kontrolle": "WRONG ACTOR",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/sonderfall.js:137",
+     "zeile": "src/modules/lohn/sonderfall.js:144",
      "erwartung": "appelée sous un rôle sans droit : refus et motif ; à l'écran l'action est absente ou refusée, puis la base refuse la même écriture faite avec la session du profil",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Statistiker“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -49819,9 +49819,9 @@
     "konto": "p-rolle-chefin"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonderfallRepository.aufheben (src/modules/lohn/sonderfall.js:109)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonderfallRepository.aufheben (src/modules/lohn/sonderfall.js:115)",
    "tor": "sonderfallRepository.aufheben",
-   "torOrt": "src/modules/lohn/sonderfall.js:109",
+   "torOrt": "src/modules/lohn/sonderfall.js:115",
    "eingabe": {
     "name": "Jonas Weber",
     "datum": "2026-11-26",
@@ -49838,7 +49838,7 @@
       "was": "collision du magasin",
       "wert": "Kollision: state:lohnsonderfall",
       "quelle": "src/supabase.js:314",
-      "clefQuelle": "src/modules/lohn/sonderfall.js:121"
+      "clefQuelle": "src/modules/lohn/sonderfall.js:127"
      },
      {
       "was": "état final",
@@ -49868,14 +49868,14 @@
      "porte": "sonderfallRepository.aufheben",
      "kontrolle": "STALE VERSION/CAS",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/sonderfall.js:121",
+     "zeile": "src/modules/lohn/sonderfall.js:127",
      "erwartung": "deux lectures puis deux écritures : la seconde heurte la version (collision nommée) et n'écrase rien",
      "ergebnis": "ok",
      "kollision": {
       "quelle": "src/supabase.js:314",
       "reprise": "src/lib/storage.js:1538",
       "motif": "Kollision: state:lohnsonderfall",
-      "clefQuelle": "src/modules/lohn/sonderfall.js:121"
+      "clefQuelle": "src/modules/lohn/sonderfall.js:127"
      },
      "endzustand": "la clé est retirée une seule fois, avec le motif du premier onglet au Verlauf ; la seconde écriture, rejouée sur la carte fraîche après la collision, ne trouve plus la clé et rend null"
     }

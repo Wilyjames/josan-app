@@ -4440,7 +4440,7 @@
      "porte": "azkKorrekturRepository.korrigieren",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/azk.js:166",
+     "zeile": "src/modules/lohn/azk.js:177",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -4485,9 +4485,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#azkKorrekturRepository.zuruecknehmen (src/modules/lohn/azk.js:134)",
+   "herkunft": "src/diagnose/gate-sweep.json#azkKorrekturRepository.zuruecknehmen (src/modules/lohn/azk.js:144)",
    "tor": "azkKorrekturRepository.zuruecknehmen",
-   "torOrt": "src/modules/lohn/azk.js:134",
+   "torOrt": "src/modules/lohn/azk.js:144",
    "eingabe": {
     "id": "{id de la ligne posée par korrigieren}",
     "grund": "LAUF 4, essai : Doppelt erfasst",
@@ -4522,7 +4522,7 @@
      "porte": "azkKorrekturRepository.zuruecknehmen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/azk.js:166",
+     "zeile": "src/modules/lohn/azk.js:177",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -5768,9 +5768,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonderfallRepository.aufheben (src/modules/lohn/sonderfall.js:109)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonderfallRepository.aufheben (src/modules/lohn/sonderfall.js:115)",
    "tor": "sonderfallRepository.aufheben",
-   "torOrt": "src/modules/lohn/sonderfall.js:109",
+   "torOrt": "src/modules/lohn/sonderfall.js:115",
    "eingabe": {
     "name": "Jonas Weber",
     "datum": "2026-11-26",
@@ -5806,7 +5806,7 @@
      "porte": "sonderfallRepository.aufheben",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/sonderfall.js:137",
+     "zeile": "src/modules/lohn/sonderfall.js:144",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -5890,7 +5890,7 @@
      "porte": "sonderfallRepository.setzen",
      "kontrolle": "LIVE RIGHT REMOVED",
      "stand": "gruen",
-     "zeile": "src/modules/lohn/sonderfall.js:137",
+     "zeile": "src/modules/lohn/sonderfall.js:144",
      "erwartung": "le droit retiré dans la Rechte-Matrix pendant la session : refus",
      "ergebnis": "refus",
      "motif": "Keine Berechtigung: Rolle „Lohnbuchhaltung“ darf im Bereich „Lohn-Freigabe“ nicht schreiben",
@@ -15353,9 +15353,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#azkKorrekturRepository.zuruecknehmen (src/modules/lohn/azk.js:134)",
+   "herkunft": "src/diagnose/gate-sweep.json#azkKorrekturRepository.zuruecknehmen (src/modules/lohn/azk.js:144)",
    "tor": "azkKorrekturRepository.zuruecknehmen",
-   "torOrt": "src/modules/lohn/azk.js:134",
+   "torOrt": "src/modules/lohn/azk.js:144",
    "eingabe": {
     "id": "{id d'une ligne d'un mois clos}",
     "grund": "LAUF 4, essai : Reprise tentée après la clôture de novembre",
@@ -15969,9 +15969,9 @@
     "konto": "p-rolle-lohn"
    },
    "quelle": "kontrolle",
-   "herkunft": "src/diagnose/gate-sweep.json#sonderfallRepository.aufheben (src/modules/lohn/sonderfall.js:109)",
+   "herkunft": "src/diagnose/gate-sweep.json#sonderfallRepository.aufheben (src/modules/lohn/sonderfall.js:115)",
    "tor": "sonderfallRepository.aufheben",
-   "torOrt": "src/modules/lohn/sonderfall.js:109",
+   "torOrt": "src/modules/lohn/sonderfall.js:115",
    "eingabe": {
     "name": "Jonas Weber",
     "datum": "2026-11-27",

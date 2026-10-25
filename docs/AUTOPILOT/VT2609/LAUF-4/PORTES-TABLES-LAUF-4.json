@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-25T10:02:25.938Z",
+ "erzeugtAm": "2026-10-25T10:25:05.554Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "relevé": "scripts/v10/lauf4/liens.mjs (option --tabellen)",
@@ -1140,14 +1140,14 @@
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:372",
      "par": [
-      "notificationsRepository.sende@src/modules/lohn/azk.js:123",
+      "notificationsRepository.sende@src/modules/lohn/azk.js:133",
       "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:870"
      ]
     },
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:849",
      "par": [
-      "notificationsRepository.sende@src/modules/lohn/azk.js:123"
+      "notificationsRepository.sende@src/modules/lohn/azk.js:133"
      ]
     },
     "lokal:verlauf:offen": {
@@ -1161,7 +1161,7 @@
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1347",
      "par": [
-      "notificationsRepository.sende@src/modules/lohn/azk.js:123"
+      "notificationsRepository.sende@src/modules/lohn/azk.js:133"
      ],
      "fonctionServeur": "glocke_senden",
      "definieEn": "supabase/migrations/20261023002000_sim5_eine_erfundene_quelle_passt_zu_nichts.sql:62"
@@ -1171,7 +1171,7 @@
   "azkKorrekturRepository.zuruecknehmen": {
    "modul": "lohn",
    "datei": "src/modules/lohn/azk.js",
-   "zeile": 134,
+   "zeile": 144,
    "art": "kv",
    "tablesDeService": [
     "notifications"
@@ -1199,48 +1199,48 @@
     "kv:?": {
      "ecrit": "src/lib/verlauf.js:367",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/azk.js:146"
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/azk.js:156"
      ]
     },
     "kv:state:azkkorrektur": {
-     "ecrit": "src/modules/lohn/azk.js:144"
+     "ecrit": "src/modules/lohn/azk.js:154"
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:494",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/azk.js:146"
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/azk.js:156"
      ]
     },
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:556",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/azk.js:146"
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/azk.js:156"
      ]
     },
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:304",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/azk.js:146",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/azk.js:156",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:495"
      ]
     },
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:372",
      "par": [
-      "notificationsRepository.sende@src/modules/lohn/azk.js:152",
+      "notificationsRepository.sende@src/modules/lohn/azk.js:163",
       "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:870"
      ]
     },
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:849",
      "par": [
-      "notificationsRepository.sende@src/modules/lohn/azk.js:152"
+      "notificationsRepository.sende@src/modules/lohn/azk.js:163"
      ]
     },
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:976",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/azk.js:146",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/azk.js:156",
       "src/lib/verlauf.js#verlaufGemerkt@src/lib/verlauf.js:312",
       "src/lib/verlauf.js#verlaufVormerken@src/lib/verlauf.js:1014"
      ]
@@ -1248,7 +1248,7 @@
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1347",
      "par": [
-      "notificationsRepository.sende@src/modules/lohn/azk.js:152"
+      "notificationsRepository.sende@src/modules/lohn/azk.js:163"
      ],
      "fonctionServeur": "glocke_senden",
      "definieEn": "supabase/migrations/20261023002000_sim5_eine_erfundene_quelle_passt_zu_nichts.sql:62"
@@ -29888,7 +29888,7 @@
   "sonderfallRepository.aufheben": {
    "modul": "lohn",
    "datei": "src/modules/lohn/sonderfall.js",
-   "zeile": 109,
+   "zeile": 115,
    "art": "kv",
    "kv": [
     "state:lohnsonderfall"
@@ -29908,35 +29908,35 @@
     "kv:?": {
      "ecrit": "src/lib/verlauf.js:367",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/sonderfall.js:124"
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/sonderfall.js:130"
      ]
     },
     "kv:state:eventlog": {
      "ecrit": "src/lib/verlauf.js:494",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/sonderfall.js:124"
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/sonderfall.js:130"
      ]
     },
     "kv:state:eventlog_archiv_stand": {
      "ecrit": "src/lib/verlauf.js:556",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/sonderfall.js:124"
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/sonderfall.js:130"
      ]
     },
     "kv:state:eventlog_stand": {
      "ecrit": "src/lib/verlauf.js:304",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/sonderfall.js:124",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/sonderfall.js:130",
       "src/lib/verlauf.js#liveStandSchreiben@src/lib/verlauf.js:495"
      ]
     },
     "kv:state:lohnsonderfall": {
-     "ecrit": "src/modules/lohn/sonderfall.js:121"
+     "ecrit": "src/modules/lohn/sonderfall.js:127"
     },
     "lokal:verlauf:offen": {
      "ecrit": "src/lib/verlauf.js:976",
      "par": [
-      "src/lib/verlauf.js#logEreignis@src/modules/lohn/sonderfall.js:124",
+      "src/lib/verlauf.js#logEreignis@src/modules/lohn/sonderfall.js:130",
       "src/lib/verlauf.js#verlaufGemerkt@src/lib/verlauf.js:312",
       "src/lib/verlauf.js#verlaufVormerken@src/lib/verlauf.js:1014"
      ]
@@ -30002,14 +30002,14 @@
     "kv:state:notifstatus": {
      "ecrit": "src/modules/notifications/repository.js:372",
      "par": [
-      "notificationsRepository.sende@src/modules/lohn/sonderfall.js:95",
+      "notificationsRepository.sende@src/modules/lohn/sonderfall.js:101",
       "src/modules/notifications/repository.js#statusVergessen@src/modules/notifications/repository.js:870"
      ]
     },
     "kv:state:notifv2": {
      "ecrit": "src/modules/notifications/repository.js:849",
      "par": [
-      "notificationsRepository.sende@src/modules/lohn/sonderfall.js:95"
+      "notificationsRepository.sende@src/modules/lohn/sonderfall.js:101"
      ]
     },
     "lokal:verlauf:offen": {
@@ -30023,7 +30023,7 @@
     "tabelle:notifications": {
      "ecrit": "src/modules/notifications/repository.js:1347",
      "par": [
-      "notificationsRepository.sende@src/modules/lohn/sonderfall.js:95"
+      "notificationsRepository.sende@src/modules/lohn/sonderfall.js:101"
      ],
      "fonctionServeur": "glocke_senden",
      "definieEn": "supabase/migrations/20261023002000_sim5_eine_erfundene_quelle_passt_zu_nichts.sql:62"
