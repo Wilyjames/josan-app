@@ -2,7 +2,7 @@
   "lot": "sim5-ab-train24-s2",
   "bloc": "la relecture du journal, par QM",
   "mit_archiv": true,
-  "erzeugtAm": "2026-10-25T12:59:34.398Z",
+  "erzeugtAm": "2026-10-25T13:09:17.737Z",
   "basis": "https://josan-app-staging.josan-cockpit.workers.dev",
   "konto": "p-rolle-qm",
   "plafond_anzeige": 150,
@@ -15,7 +15,7 @@
   "zeuge_code": "azk_korrektur",
   "warum_dieses_konto": "p-rolle-lohn n'a pas la vue « verlauf » (roles.js:354) ; p-rolle-qm l'a (roles.js:546) et appartient au même périmètre S2",
   "chaine_anfang": {
-    "gelesenAm": "2026-10-25T12:59:35.448Z",
+    "gelesenAm": "2026-10-25T13:09:18.792Z",
     "basis": "https://josan-app-staging.josan-cockpit.workers.dev",
     "kopf": "index-D4ndsxHK.js",
     "kette": [
@@ -27,8 +27,8 @@
         "status": 200,
         "oktette": 6032,
         "md5": "4acdb73929a852cd23a3924c1237378e",
-        "ms": 313,
-        "gelesenAm": "2026-10-25T12:59:34.711Z"
+        "ms": 354,
+        "gelesenAm": "2026-10-25T13:09:18.092Z"
       },
       {
         "rolle": "kopf",
@@ -38,8 +38,8 @@
         "status": 200,
         "oktette": 2069576,
         "md5": "015df96e1a12de2d1a4a1969c27aa8fb",
-        "ms": 203,
-        "gelesenAm": "2026-10-25T12:59:34.914Z",
+        "ms": 200,
+        "gelesenAm": "2026-10-25T13:09:18.293Z",
         "codes": {
           "azk_korrektur_gesetzt": {
             "mal": 0,
@@ -76,8 +76,8 @@
         "status": 200,
         "oktette": 2408831,
         "md5": "ae159873825f09de49b78d4639a4a702",
-        "ms": 208,
-        "gelesenAm": "2026-10-25T12:59:35.135Z",
+        "ms": 204,
+        "gelesenAm": "2026-10-25T13:09:18.514Z",
         "codes": {
           "azk_korrektur_gesetzt": {
             "mal": 1,
@@ -114,8 +114,8 @@
         "status": 200,
         "oktette": 4184691,
         "md5": "f67d20f8d799d4466de1a6e47c7f23c3",
-        "ms": 210,
-        "gelesenAm": "2026-10-25T12:59:35.367Z",
+        "ms": 189,
+        "gelesenAm": "2026-10-25T13:09:18.718Z",
         "codes": {
           "azk_korrektur_gesetzt": {
             "mal": 1,
@@ -152,8 +152,8 @@
         "status": 200,
         "oktette": 2163,
         "md5": "b4d36e5cc59eb703bcf24efb0750ceb0",
-        "ms": 54,
-        "gelesenAm": "2026-10-25T12:59:35.448Z",
+        "ms": 51,
+        "gelesenAm": "2026-10-25T13:09:18.792Z",
         "codes": {
           "azk_korrektur_gesetzt": {
             "mal": 0,
@@ -187,7 +187,7 @@
     "namen_im_kopf": 186
   },
   "chaine_ende": {
-    "gelesenAm": "2026-10-25T13:00:33.358Z",
+    "gelesenAm": "2026-10-25T13:10:16.975Z",
     "basis": "https://josan-app-staging.josan-cockpit.workers.dev",
     "kopf": "index-D4ndsxHK.js",
     "kette": [
@@ -199,8 +199,8 @@
         "status": 200,
         "oktette": 6032,
         "md5": "4acdb73929a852cd23a3924c1237378e",
-        "ms": 227,
-        "gelesenAm": "2026-10-25T13:00:32.642Z"
+        "ms": 279,
+        "gelesenAm": "2026-10-25T13:10:16.164Z"
       },
       {
         "rolle": "kopf",
@@ -210,8 +210,8 @@
         "status": 200,
         "oktette": 2069576,
         "md5": "015df96e1a12de2d1a4a1969c27aa8fb",
-        "ms": 196,
-        "gelesenAm": "2026-10-25T13:00:32.840Z",
+        "ms": 214,
+        "gelesenAm": "2026-10-25T13:10:16.378Z",
         "codes": {
           "azk_korrektur_gesetzt": {
             "mal": 0,
@@ -248,8 +248,8 @@
         "status": 200,
         "oktette": 2408831,
         "md5": "ae159873825f09de49b78d4639a4a702",
-        "ms": 213,
-        "gelesenAm": "2026-10-25T13:00:33.064Z",
+        "ms": 198,
+        "gelesenAm": "2026-10-25T13:10:16.596Z",
         "codes": {
           "azk_korrektur_gesetzt": {
             "mal": 1,
@@ -286,8 +286,8 @@
         "status": 200,
         "oktette": 4184691,
         "md5": "f67d20f8d799d4466de1a6e47c7f23c3",
-        "ms": 199,
-        "gelesenAm": "2026-10-25T13:00:33.277Z",
+        "ms": 265,
+        "gelesenAm": "2026-10-25T13:10:16.878Z",
         "codes": {
           "azk_korrektur_gesetzt": {
             "mal": 1,
@@ -324,8 +324,8 @@
         "status": 200,
         "oktette": 2163,
         "md5": "b4d36e5cc59eb703bcf24efb0750ceb0",
-        "ms": 58,
-        "gelesenAm": "2026-10-25T13:00:33.358Z",
+        "ms": 69,
+        "gelesenAm": "2026-10-25T13:10:16.974Z",
         "codes": {
           "azk_korrektur_gesetzt": {
             "mal": 0,
@@ -364,13 +364,13 @@
     "lebt": true,
     "zustand": "seitenleiste",
     "grund": "session ouverte pour p-rolle-qm (barre laterale a l'ecran apres 22 s)",
-    "sekunden": 22.1
+    "sekunden": 21.7
   },
   "gesten": [
     {
       "was": "connexion p-rolle-qm",
       "ok": true,
-      "grund": "22.1 s"
+      "grund": "21.7 s"
     },
     {
       "was": "ouvrir /verlauf",
@@ -385,7 +385,7 @@
     {
       "was": "déplier l'archive",
       "ok": true,
-      "grund": "« 🗄 Archiv einblenden (22672) » → « 🗄 Archiv ausblenden » · entrées tenues 620 → 640 en 24.1 s · « 640+Einträge (aktuell)46heute28Bereiche22672im Archiv »"
+      "grund": "« 🗄 Archiv einblenden (22922) » → « 🗄 Archiv ausblenden » · Bereiche 12 → 28 en 24 s · « 625+Einträge (aktuell)31heute28Bereiche22922im Archiv »"
     },
     {
       "was": "filtrer sur le domaine lohn",
@@ -397,6 +397,34 @@
       "ok": true,
       "grund": "en-tête ligne 1 · « Grund » colonne 7 (attendu 7) · 173 ligne(s)"
     }
+  ],
+  "konsole": [
+    "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog",
+    "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog",
+    "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog",
+    "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog",
+    "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog",
+    "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog",
+    "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog",
+    "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog",
+    "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog",
+    "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog",
+    "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog",
+    "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog",
+    "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog",
+    "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog",
+    "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog",
+    "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog",
+    "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog",
+    "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog",
+    "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog",
+    "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog",
+    "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog",
+    "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog",
+    "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog",
+    "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog",
+    "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog",
+    "[storage] Abbruch-Spur bleibt lokal — sie geht NICHT in die Warteschlange: state:eventlog"
   ],
   "verlauf": {
     "gelesen": true,
@@ -581,8 +609,8 @@
         "mit_grund": 2,
         "etikett": "Arbeitszeitkonto korrigiert",
         "beispiel_grund": [
-          "AZK Vormonat M01 Jonas Weber · 2026-10 wieder automatisch (Kette)",
-          "AZK Vormonat M01 Jonas Weber · 2026-10 von Hand gesetzt"
+          "AZK Vormonat M01 <nom retiré — salarié hors des cinq du jeu, CONSIGNES §7> · 2026-10 wieder automatisch (Kette)",
+          "AZK Vormonat M01 <nom retiré — salarié hors des cinq du jeu, CONSIGNES §7> · 2026-10 von Hand gesetzt"
         ]
       },
       "nachweis_erzeugt": {
@@ -728,7 +756,7 @@
           "zeit": "07.10.2026, 10:12",
           "etikett": "Arbeitszeitkonto korrigiert",
           "hat_grund": true,
-          "grund": "AZK Vormonat M01 Jonas Weber · 2026-10 wieder automatisch (Kette)",
+          "grund": "AZK Vormonat M01 <nom retiré — salarié hors des cinq du jeu, CONSIGNES §7> · 2026-10 wieder automatisch (Kette)",
           "wandel": "-94 → automatisch (Kette)"
         },
         {
@@ -737,7 +765,7 @@
           "zeit": "07.10.2026, 10:12",
           "etikett": "Arbeitszeitkonto korrigiert",
           "hat_grund": true,
-          "grund": "AZK Vormonat M01 Jonas Weber · 2026-10 von Hand gesetzt",
+          "grund": "AZK Vormonat M01 <nom retiré — salarié hors des cinq du jeu, CONSIGNES §7> · 2026-10 von Hand gesetzt",
           "wandel": "-95.03 (automatisch) → -94"
         }
       ]
@@ -769,10 +797,10 @@
   },
   "csv": {
     "datei": "VERLAUF-LOHN-MIT-ARCHIV.csv",
-    "name_vom_browser": "Verlauf_2026-10-25_teilweise-173-von-24461.csv",
+    "name_vom_browser": "Verlauf_2026-10-25_teilweise-173-von-24696.csv",
     "oktette": 31350,
     "vermerk_zeile": [
-      "teilweise — 173 von 24461 Einträgen"
+      "teilweise — 173 von 24696 Einträgen"
     ],
     "kopf_index": 1,
     "kopf": [
@@ -828,8 +856,8 @@
         "zeilen": 2,
         "mit_grund": 2,
         "beispiel": [
-          "AZK Vormonat M01 Jonas Weber · 2026-10 von Hand gesetzt",
-          "AZK Vormonat M01 Jonas Weber · 2026-10 wieder automatisch (Kette)"
+          "AZK Vormonat M01 <nom retiré — salarié hors des cinq du jeu, CONSIGNES §7> · 2026-10 von Hand gesetzt",
+          "AZK Vormonat M01 <nom retiré — salarié hors des cinq du jeu, CONSIGNES §7> · 2026-10 wieder automatisch (Kette)"
         ]
       }
     },
@@ -995,24 +1023,24 @@
   "fehler": [],
   "archiv": {
     "vorher": {
-      "knopf": "🗄 Archiv einblenden (22672)",
-      "zeile": "620+Einträge (aktuell)26heute12Bereiche22672im Archiv",
+      "knopf": "🗄 Archiv einblenden (22922)",
+      "zeile": "656+Einträge (aktuell)62heute12Bereiche22922im Archiv",
       "zeilen": 150,
       "zaehler": {
-        "text": "620+Einträge (aktuell)",
-        "zahl": 620
+        "text": "656+Einträge (aktuell)",
+        "zahl": 656
       }
     },
     "nachher": {
       "zeilen": 150,
-      "zeile": "640+Einträge (aktuell)46heute28Bereiche22672im Archiv"
+      "zeile": "625+Einträge (aktuell)31heute28Bereiche22922im Archiv"
     },
     "gelungen": true,
-    "sekunden": 24.1,
+    "sekunden": 24,
     "lage": {
       "fertig": true,
-      "zahl": 640,
-      "vorher": 620,
+      "bereiche": 28,
+      "vorher": 12,
       "knopf": "🗄 Archiv ausblenden",
       "zeilen": 150
     }
@@ -1020,7 +1048,7 @@
   "refus": null,
   "garde": {
     "anfang": {
-      "gelesenAm": "2026-10-25T12:59:35.448Z",
+      "gelesenAm": "2026-10-25T13:09:18.792Z",
       "basis": "https://josan-app-staging.josan-cockpit.workers.dev",
       "kopf": "index-D4ndsxHK.js",
       "kette": [
@@ -1032,8 +1060,8 @@
           "status": 200,
           "oktette": 6032,
           "md5": "4acdb73929a852cd23a3924c1237378e",
-          "ms": 313,
-          "gelesenAm": "2026-10-25T12:59:34.711Z"
+          "ms": 354,
+          "gelesenAm": "2026-10-25T13:09:18.092Z"
         },
         {
           "rolle": "kopf",
@@ -1043,8 +1071,8 @@
           "status": 200,
           "oktette": 2069576,
           "md5": "015df96e1a12de2d1a4a1969c27aa8fb",
-          "ms": 203,
-          "gelesenAm": "2026-10-25T12:59:34.914Z",
+          "ms": 200,
+          "gelesenAm": "2026-10-25T13:09:18.293Z",
           "codes": {
             "azk_korrektur_gesetzt": {
               "mal": 0,
@@ -1081,8 +1109,8 @@
           "status": 200,
           "oktette": 2408831,
           "md5": "ae159873825f09de49b78d4639a4a702",
-          "ms": 208,
-          "gelesenAm": "2026-10-25T12:59:35.135Z",
+          "ms": 204,
+          "gelesenAm": "2026-10-25T13:09:18.514Z",
           "codes": {
             "azk_korrektur_gesetzt": {
               "mal": 1,
@@ -1119,8 +1147,8 @@
           "status": 200,
           "oktette": 4184691,
           "md5": "f67d20f8d799d4466de1a6e47c7f23c3",
-          "ms": 210,
-          "gelesenAm": "2026-10-25T12:59:35.367Z",
+          "ms": 189,
+          "gelesenAm": "2026-10-25T13:09:18.718Z",
           "codes": {
             "azk_korrektur_gesetzt": {
               "mal": 1,
@@ -1157,8 +1185,8 @@
           "status": 200,
           "oktette": 2163,
           "md5": "b4d36e5cc59eb703bcf24efb0750ceb0",
-          "ms": 54,
-          "gelesenAm": "2026-10-25T12:59:35.448Z",
+          "ms": 51,
+          "gelesenAm": "2026-10-25T13:09:18.792Z",
           "codes": {
             "azk_korrektur_gesetzt": {
               "mal": 0,
@@ -1192,7 +1220,7 @@
       "namen_im_kopf": 186
     },
     "ende": {
-      "gelesenAm": "2026-10-25T13:00:33.358Z",
+      "gelesenAm": "2026-10-25T13:10:16.975Z",
       "basis": "https://josan-app-staging.josan-cockpit.workers.dev",
       "kopf": "index-D4ndsxHK.js",
       "kette": [
@@ -1204,8 +1232,8 @@
           "status": 200,
           "oktette": 6032,
           "md5": "4acdb73929a852cd23a3924c1237378e",
-          "ms": 227,
-          "gelesenAm": "2026-10-25T13:00:32.642Z"
+          "ms": 279,
+          "gelesenAm": "2026-10-25T13:10:16.164Z"
         },
         {
           "rolle": "kopf",
@@ -1215,8 +1243,8 @@
           "status": 200,
           "oktette": 2069576,
           "md5": "015df96e1a12de2d1a4a1969c27aa8fb",
-          "ms": 196,
-          "gelesenAm": "2026-10-25T13:00:32.840Z",
+          "ms": 214,
+          "gelesenAm": "2026-10-25T13:10:16.378Z",
           "codes": {
             "azk_korrektur_gesetzt": {
               "mal": 0,
@@ -1253,8 +1281,8 @@
           "status": 200,
           "oktette": 2408831,
           "md5": "ae159873825f09de49b78d4639a4a702",
-          "ms": 213,
-          "gelesenAm": "2026-10-25T13:00:33.064Z",
+          "ms": 198,
+          "gelesenAm": "2026-10-25T13:10:16.596Z",
           "codes": {
             "azk_korrektur_gesetzt": {
               "mal": 1,
@@ -1291,8 +1319,8 @@
           "status": 200,
           "oktette": 4184691,
           "md5": "f67d20f8d799d4466de1a6e47c7f23c3",
-          "ms": 199,
-          "gelesenAm": "2026-10-25T13:00:33.277Z",
+          "ms": 265,
+          "gelesenAm": "2026-10-25T13:10:16.878Z",
           "codes": {
             "azk_korrektur_gesetzt": {
               "mal": 1,
@@ -1329,8 +1357,8 @@
           "status": 200,
           "oktette": 2163,
           "md5": "b4d36e5cc59eb703bcf24efb0750ceb0",
-          "ms": 58,
-          "gelesenAm": "2026-10-25T13:00:33.358Z",
+          "ms": 69,
+          "gelesenAm": "2026-10-25T13:10:16.974Z",
           "codes": {
             "azk_korrektur_gesetzt": {
               "mal": 0,

@@ -17,7 +17,8 @@ Comptes : `p-rolle-lohn` et `p-rolle-qm` — les deux du périmètre S2
 | **`azk_korrektur_zurueckgenommen` remplit « Grund »** | **PASS** | colonne 7, motif entier |
 | `lohn_sonderfall_gesetzt` | **BLOCKED_ENV** | la porte n'existe pas : aucune journée d'Einsatz ≥ 22.10.2026 |
 | `lohn_sonderfall_aufgehoben` | **BLOCKED_ENV** | idem — et le geste de pose est son prérequis |
-| témoin `azk_korrektur` inchangé | **NON RÉPONDU** | absent de la fenêtre lisible ; voir ⑥ |
+| témoin `azk_korrektur` inchangé | **PASS** | 2 lignes, 2 avec `💬` — les mêmes qu'avant la pose |
+| *(trouvé en chemin)* le Verlauf double une entrée pendant la rotation | **ÉCART CANDIDAT** | voir ⑦ |
 
 **Le correctif du train 24 tient sur la moitié des portes qu'il touche, et
 cette moitié est prouvée par le comportement, pas par le paquet.** Les deux
@@ -207,25 +208,102 @@ comparent sans conversion.
 
 ---
 
-## ⑥ LE TÉMOIN NÉGATIF — ET POURQUOI JE NE LE DÉCLARE PAS VERT
+## ⑥ LE TÉMOIN NÉGATIF — IL RÉPOND, ET IL N'A PAS BOUGÉ
 
 `azk_korrektur` (sans suffixe), émis par `NachweisTab.jsx:168-174`, passait
 **déjà** son `grund` avant la pose. Je ne l'ai pas provoqué : c'est la règle.
 
-**Il ne paraît pas dans la fenêtre que j'ai pu lire** — 0 ligne. Et zéro, ici,
-ne veut PAS dire « le témoin a disparu » : la fenêtre vive du Verlauf portait
-**644 entrées tous domaines**, dont **2** pour `lohn` — les miennes. Le lot QM,
-lui, en voyait 150 pour `lohn` à 11 h 38. Les deux lectures sont justes et ne
-disent pas la même chose : la fenêtre vive se vide dans l'archive, et l'archive
-ne se CHARGE qu'au clic (`VerlaufView.jsx:288`).
+**Il a fallu déplier l'archive pour le voir.** Sans elle, la fenêtre `lohn` ne
+portait que **mes deux lignes toutes fraîches** — et zéro, là, n'aurait PAS
+voulu dire « le témoin a disparu », seulement « il n'est pas dans cette
+fenêtre-là ». La fenêtre vive se vide dans l'archive, et l'archive ne se
+CHARGE qu'au clic (`VerlaufView.jsx:288`).
 
-**Verdict honnête : NON RÉPONDU.** Le relevé de 11 h 38 (`azk_korrektur` 2/2
-avec `💬`) n'est pas contredit, et je n'ai rien fait qui puisse l'avoir touché.
-Mais je n'ai pas relu le témoin après la pose, et je ne l'écris donc pas vert.
+L'archive dépliée (22 672 entrées), la fenêtre `lohn` repasse à **150 lignes,
+40 codes distincts**, et le témoin est là :
+
+| ligne | motif | `💬` |
+|---|---|---|
+| 07.10.2026, 10:12 | `AZK Vormonat … · 2026-10 von Hand gesetzt` | **oui** |
+| 07.10.2026, 10:12 | `AZK Vormonat … · 2026-10 wieder automatisch (Kette)` | **oui** |
+
+Ce sont **exactement** les deux lignes que le lot QM avait relevées avant la
+pose, avec les mêmes horodatages et les mêmes motifs. Au CSV, sous le libellé
+`Arbeitszeitkonto korrigiert`, 2 lignes, 2 avec « Grund ». **Le témoin est
+inchangé des deux côtés de la pose : PASS.**
+
+*(Les motifs nomment un salarié qui n'est pas l'un des cinq du jeu ; c'est
+pourquoi ni la capture de cette ligne ni l'export avec archive ne sont versés
+au dépôt — CONSIGNES §7. Seuls leurs comptes le sont.)*
 
 ---
 
-## ⑦ CE QUE LE BRIEF DIT DU « AVANT », ET CE QUE LE RELEVÉ DIT
+## ⑦ TROUVÉ EN CHEMIN — LE VERLAUF DOUBLE UNE ENTRÉE PENDANT LA ROTATION
+
+Ce n'est pas le correctif du train 24, et ce n'est pas ce que je venais
+mesurer. Mais mes deux gestes sont le témoin le plus propre qu'on puisse
+avoir — **un geste, une seule ligne au panneau AZK** — et voici ce que le
+journal en a fait, en quarante minutes, sur le même paquet :
+
+| heure | archive | `azk_korrektur_gesetzt` | `azk_korrektur_zurueckgenommen` |
+|---|---|---|---|
+| 13:54 | repliée | **1** ligne | **1** ligne |
+| 13:57 | dépliée *(mais ses entrées pas encore arrivées)* | 1 | 1 |
+| ~14:02 | dépliée, **entrées chargées** | **2** | **2** |
+| ~14:08 | repliée | *domaine `lohn` ABSENT de la feuille du filtre* | — |
+| ~14:12 | dépliée, entrées chargées | **2** | **2** |
+| ~14:20 | dépliée, entrées chargées | **2** | **2** |
+
+Les deux lignes de chaque paire portent **le même horodatage à la minute et
+le même motif entier**. Au CSV aussi : 2 lignes `AZK-Korrektur gebucht`, 2
+lignes `AZK-Korrektur zurückgenommen`.
+
+**Ce que j'établis** : l'écran et l'export rendent **deux fois** une entrée
+que j'ai écrite **une seule fois**, dès que l'archive est dépliée — et cela
+**se reproduit sur trois lectures** espacées de vingt minutes.
+
+**Ce n'est pas un chevauchement transitoire entre les deux magasins.** C'était
+mon hypothèse de départ, et la mesure l'a défaite : à 14 h 08, la fenêtre vive
+ne portait plus AUCUNE entrée `lohn` — l'option avait disparu de la feuille du
+filtre. Mes deux entrées n'étaient donc plus que dans l'archive, et elles y
+paraissent quand même deux fois.
+
+**Ce que je n'établis pas** : si ce sont deux copies de la MÊME entrée (même
+`id`), ou deux entrées distinctes de contenu identique. Le DOM ne porte pas
+l'`id`. J'ai cherché l'avertissement de React sur deux enfants de même clef
+(`VerlaufView.jsx:531` rend `key={e.id}`) : **il n'y en a pas — et cela ne
+prouve rien**, parce que cet avertissement est un outil de développement et
+qu'un paquet de production ne l'émet pas. Je ne tire donc aucune conclusion de
+son absence. Trancher demande de lire les magasins, ce que je n'ai pas (pas
+d'accès base).
+
+Les deux pistes du code, pour qui reprendra :
+`quelle = mitKorrekturen([...alle, ...archiv])` (`VerlaufView.jsx:292`) ne
+dédoublonne rien — `mitKorrekturen` (`konsequenzen.js:102-118`) remappe, il ne
+filtre pas ; et `verlaufArchiv` (`verlauf.js:812-829`) rend lui-même
+`[...alt, ...scheiben]`, l'ancienne clef plate ET les tranches de jour,
+concaténées sans dédoublonnage.
+
+**Pourquoi cela compte au-delà de moi.** Le lot QM (bloc 5, puis bloc 6) avait
+vu « im Archiv » passer de 20 097 à 20 113 et avait écrit, honnêtement, qu'il
+ne pouvait ni retenir ni exclure un double comptage, faute d'un test qui le
+vise. Mes deux entrées SONT ce test : leur unicité est connue par ailleurs
+(une ligne au panneau AZK, un `✓` à l'écran, une seule porte appelée une seule
+fois). **Le double comptage existe, et il est reproductible.**
+
+Et une précaution, parce qu'elle s'applique aussi au témoin : les DEUX lignes
+du témoin `azk_korrektur` ne sont PAS un doublon — elles portent des motifs
+DIFFÉRENTS (« von Hand gesetzt » et « wieder automatisch (Kette) »), donc ce
+sont deux faits distincts. « Deux lignes » n'est pas en soi le signe du
+défaut ; « deux lignes identiques pour un geste unique » l'est.
+
+Routage : la vue et son assemblage sont à **O7** (`src/modules/verlauf`) ;
+la rotation vive↔archive vit dans `src/lib/verlauf.js`, qui est à **O2**.
+La coordination tranche ; je ne corrige rien, ce n'est pas ma ligne.
+
+---
+
+## ⑧ CE QUE LE BRIEF DIT DU « AVANT », ET CE QUE LE RELEVÉ DIT
 
 Le brief pose : « le lot QM l'a mesuré (bloc 6) — les quatre codes **sans**
 `💬`, et `azk_korrektur` **avec** ». **Le relevé du lot QM dit autre chose**, et
@@ -259,7 +337,7 @@ pas sur un relevé d'écran des quatre codes.
 
 ---
 
-## ⑧ CE QUE J'AI RATÉ EN CHEMIN, ET CE QUE ÇA A COÛTÉ
+## ⑨ CE QUE J'AI RATÉ EN CHEMIN, ET CE QUE ÇA A COÛTÉ
 
 Quatre fautes d'instrument, toutes trouvées par la mesure et corrigées — elles
 sont dans les scripts, en commentaire, à l'endroit où elles ont eu lieu.
@@ -292,7 +370,7 @@ manquait à ce compte.
 
 ---
 
-## ⑨ CE QUE J'AI TOUCHÉ, ET CE QUE JE N'AI PAS TOUCHÉ
+## ⑩ CE QUE J'AI TOUCHÉ, ET CE QUE JE N'AI PAS TOUCHÉ
 
 - **Staging seul.** `basisPruefen` (`anmelden.mjs:60`) refuse par construction
   toute adresse que l'app brancherait ailleurs que sur staging. La production
@@ -317,7 +395,7 @@ manquait à ce compte.
 
 ---
 
-## ⑩ INSTRUMENTS ET PREUVES
+## ⑪ INSTRUMENTS ET PREUVES
 
 | fichier | ce qu'il fait |
 |---|---|
@@ -328,19 +406,39 @@ manquait à ce compte.
 | `scripts/sim5/s2-ab-train24-gesten.mjs` | les gestes, les toasts, les mois essayés, les écritures observées |
 | `scripts/sim5/s2-ab-train24-lesen.mjs` | la relecture du Verlauf et du CSV, par QM |
 
-Relevés sous `evidence/S2-AB-TRAIN24/` : `CHAINE-STAGING.json`,
-`RELEVE-00-RECONNAISSANCE.json`, `RELEVE-01-DIAGNOSTIC.json`,
-`RELEVE-01b-SONDERFALL-SUCHE.json`, `RELEVE-02a-GESTEN-PASSE1-ROUGE.json`,
-`RELEVE-02b-GESTEN-MONAT-GESCHLOSSEN.json`,
-`RELEVE-02c-GESTEN-NOVEMBER-OK.json`, `RELEVE-03-RELECTURE.json`,
-`RELEVE-04-RELECTURE-MIT-ARCHIV.json`, `VERLAUF-LOHN.csv`, et les trois PNG.
+Relevés sous `evidence/S2-AB-TRAIN24/` :
 
-Les trois relevés `02a/02b/02c` sont gardés **tels quels**, le rouge compris :
-une passe qui a échoué doit se lire comme une passe qui a échoué.
+| relevé | ce qu'il porte |
+|---|---|
+| `CHAINE-STAGING.json` | la chaîne remontée, les cinq maillons et leurs md5 |
+| `RELEVE-00-RECONNAISSANCE.json` | les deux portes ouvertes, sans aucun geste |
+| `RELEVE-01-DIAGNOSTIC.json` | le bon panneau AZK, le détail du mois, le vide cité |
+| `RELEVE-01b-SONDERFALL-SUCHE.json` | tous les mois × les cinq : zéro bouton partout |
+| `RELEVE-02a-GESTEN-PASSE1-ROUGE.json` | **la passe rouge**, gardée telle quelle |
+| `RELEVE-02b-GESTEN-MONAT-GESCHLOSSEN.json` | le refus du mois clos, avec ses mots |
+| `RELEVE-02c-GESTEN-NOVEMBER-OK.json` | les deux gestes posés sur 2026-11 |
+| `RELEVE-03a-RELECTURE-OHNE-ARCHIV-1.json` | la relecture QM, archive repliée : **1 + 1** |
+| `RELEVE-03b-…-LOHN-ABSENT.json` | la même, vingt minutes plus tard : `lohn` a quitté la fenêtre vive |
+| `RELEVE-04-RELECTURE-MIT-ARCHIV.json` | la relecture QM, archive chargée (2 + 2, témoin 2/2) |
+| `VERLAUF-LOHN.csv` | l'export, **mes deux lignes seules** |
+| 3 PNG | le panneau AZK et mes deux lignes du Verlauf, **l'élément seul** |
+
+Les relevés `02a/02b/02c` sont gardés **tels quels**, le rouge compris : une
+passe qui a échoué doit se lire comme une passe qui a échoué.
+
+**Une coupe assumée dans les preuves.** Les relevés portaient la liste des
+**125 Mitarbeiter** offerts par les deux écrans, et le motif du témoin nommait
+un salarié hors des cinq du jeu. Rien de cela ne sert la preuve, et un dépôt
+n'est pas l'endroit de ces noms : les listes sont réduites au **compte** plus
+les cinq du jeu, le nom du témoin est remplacé par sa mention. De même,
+l'export CSV avec archive (173 lignes) et la capture de la ligne témoin ne
+sont **pas** versés — seuls leurs comptes le sont. C'est CONSIGNES §7 appliqué
+au-delà de sa lettre (qui ne vise que les captures), parce que sa raison vaut
+pour un relevé autant que pour une image.
 
 ---
 
-## ⑪ CE QUI RESTE À FAIRE, ET PAR QUI
+## ⑫ CE QUI RESTE À FAIRE, ET PAR QUI
 
 1. **S1 (semeur du monde)** — semer les Einsätze de la KW45 (02-06.11.2026)
    pour au moins un des cinq salariés du jeu. Demande déposée dans
@@ -348,7 +446,8 @@ une passe qui a échoué doit se lire comme une passe qui a échoué.
    `lohn_sonderfall_aufgehoben` restent `BLOCKED_ENV`.
 2. **S2 (moi), dès que (1) est posé** — rejouer les gestes 3 et 4 sur
    **novembre**, relire par QM, fermer les deux dernières cases.
-3. **Le témoin `azk_korrektur`** — à relire une fois l'archive effectivement
-   dépliée, pour passer de NON RÉPONDU à un verdict.
+3. **O7 (ou O2, la coordination tranche)** — l'entrée du Verlauf comptée deux
+   fois quand l'archive est dépliée (⑦). Je ne corrige rien : ce n'est pas ma
+   ligne, et l'écart est routé, pas réparé sur place.
 4. **Wilfrid** — la moitié « après » **en production**. Elle ne m'appartient
-   pas et je ne l'ai pas jouée.
+   pas, elle est interdite à tout lot, et je ne l'ai pas jouée.

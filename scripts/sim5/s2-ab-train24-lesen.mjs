@@ -66,7 +66,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
     ziel_codes: ZIEL, zeuge_code: ZEUGE,
     warum_dieses_konto: "p-rolle-lohn n'a pas la vue « verlauf » (roles.js:354) ; p-rolle-qm l'a (roles.js:546) et appartient au même périmètre S2",
     chaine_anfang: null, chaine_ende: null, morceau_fenster_anfang: null, morceau_fenster_ende: null,
-    anmeldung: null, gesten: [], verlauf: null, csv: null, fehler: [] };
+    anmeldung: null, gesten: [], konsole: [], verlauf: null, csv: null, fehler: [] };
   const geste = (was, ok, grund = null) => { b.gesten.push({ was, ok, grund }); console.log(`  ${ok ? "✓" : "✗"} ${was}${grund ? ` : ${grund}` : ""}`); };
 
   console.log(`S2 · RELECTURE · ${basis} · ${KURZ}`);
@@ -79,6 +79,12 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   const context = await browser.newContext({ locale: "de-DE", timezoneId: "Europe/Berlin", viewport: { width: 1600, height: 1100 }, acceptDownloads: true });
   try {
     const page = await context.newPage();
+    // DEUX LIGNES DE MEME CLEF, REACT LE DIT. `VerlaufView.jsx:531` rend
+    // `key={e.id}` : si la MEME entree arrive deux fois dans `quelle`, React
+    // avertit « Encountered two children with the same key » et NOMME la
+    // clef. C'est la preuve d'identite que le DOM ne porte pas.
+    page.on("console", (m) => { if (m.type() === "error" || m.type() === "warning") b.konsole.push(String(m.text()).slice(0, 300)); });
+    page.on("pageerror", (e) => { b.konsole.push(`pageerror: ${String((e && e.message) || e).slice(0, 300)}`); });
     await page.goto(basis, { waitUntil: "domcontentloaded", timeout: 120000 });
     const r = await anmeldenVt2609ImFenster(page, { karte: { konto: KONTO, kurz: KURZ }, sekunden: 90 });
     b.anmeldung = { lebt: r.lebt, zustand: r.zustand, grund: r.grund, sekunden: r.sekunden };
@@ -142,17 +148,28 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
           const m = /(\d[\d .]*)/.exec(t);
           return { text: t.slice(0, 80), zahl: m ? Number(String(m[1]).replace(/[ .]/g, "")) : null };
         };
+        // ET LE BON FAIT, A LA TROISIEME TENTATIVE : le nombre de BEREICHE.
+        // « Einträge (aktuell) » compte la fenetre VIVE — il monte et descend
+        // tout seul pendant que le journal tourne (mesure : 657 -> 625 en
+        // 300 s, l'inverse de ce que j'attendais). Le compteur « Bereiche »,
+        // lui, passe de 13 a 28 quand l'archive entre : il ne bouge QUE pour
+        // cette raison.
+        const bereiche = () => {
+          const el = Array.from(document.querySelectorAll(".kpi")).find((k) => /Bereiche/i.test(String(k.textContent || "")));
+          const m = /(\d+)/.exec(el ? String(el.textContent || "") : "");
+          return m ? Number(m[1]) : null;
+        };
+        const vorBereiche = await page.evaluate(bereiche);
         const vorZahl = await page.evaluate(zaehler);
         const auf = await bisFakt(page, (v) => {
-          const el = Array.from(document.querySelectorAll(".kpi")).find((k) => /Einträge/i.test(String(k.textContent || "")));
-          const t = el ? String(el.textContent || "").replace(/\s+/g, " ").trim() : "";
-          const m = /(\d[\d .]*)/.exec(t);
-          const zahl = m ? Number(String(m[1]).replace(/[ .]/g, "")) : null;
+          const el = Array.from(document.querySelectorAll(".kpi")).find((k) => /Bereiche/i.test(String(k.textContent || "")));
+          const m = /(\d+)/.exec(el ? String(el.textContent || "") : "");
+          const n = m ? Number(m[1]) : null;
           const b2 = Array.from(document.querySelectorAll("button")).find((x) => /Archiv/i.test(String(x.textContent || "")));
-          return { fertig: Number.isFinite(zahl) && Number.isFinite(v) && zahl > v, zahl, vorher: v,
+          return { fertig: Number.isFinite(n) && Number.isFinite(v) && n > v, bereiche: n, vorher: v,
             knopf: b2 ? String(b2.textContent || "").replace(/\s+/g, " ").trim() : null,
             zeilen: document.querySelectorAll("[data-anker='verlauf-zeile']").length };
-        }, { sekunden: 300, taktMs: 4000, arg: vorZahl.zahl });
+        }, { sekunden: 300, taktMs: 4000, arg: vorBereiche });
         vorher.zaehler = vorZahl;
         const nachher = await page.evaluate(() => ({
           zeilen: document.querySelectorAll("[data-anker='verlauf-zeile']").length,
@@ -161,7 +178,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
         }));
         b.archiv = { vorher, nachher, gelungen: auf.ok, sekunden: auf.s, lage: auf.lage };
         geste("déplier l'archive", auf.ok,
-          `« ${vorher.knopf} » → « ${(auf.lage || {}).knopf} » · entrées tenues ${vorZahl.zahl} → ${(auf.lage || {}).zahl} en ${auf.s} s · « ${nachher.zeile} »`);
+          `« ${vorher.knopf} » → « ${(auf.lage || {}).knopf} » · Bereiche ${vorBereiche} → ${(auf.lage || {}).bereiche} en ${auf.s} s · « ${nachher.zeile} »`);
       }
     }
 
