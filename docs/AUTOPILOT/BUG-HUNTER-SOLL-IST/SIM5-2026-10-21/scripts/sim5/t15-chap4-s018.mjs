@@ -42,6 +42,10 @@ async function uneSession(browser, ma) {
     const sec = c.page.locator('section.sec:has(span.sec-n:text("🛡"))').first();
     o.section_trouvee = await sec.count().then((n) => n > 0).catch(() => false);
     if (o.section_trouvee) {
+      await wiederholtPruefen(async () => {
+        const t = await sec.innerText().catch(() => "");
+        return { ok: !/wird geladen/i.test(t) };
+      }, { timeoutMs: 20000, taktMs: 800 });
       o.texte = (await sec.innerText().catch(() => "")).replace(/\s+/g, " ").trim();
       await sec.screenshot({ path: join(dossierPreuve("S018-" + ma.id), "unterweisungen.png") }).catch(() => {});
     }
