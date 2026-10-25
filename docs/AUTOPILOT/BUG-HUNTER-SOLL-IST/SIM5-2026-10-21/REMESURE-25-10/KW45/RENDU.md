@@ -8,20 +8,36 @@ en semant sur staging les qualifications Verwaltung **prescrites par la source**
 
 ## Résultat en une phrase
 
-**Le semis n'a pas eu lieu, et c'est le rendu : la source ne prescrit aucune
-qualification à semer, et la KW45 blanche n'est pas un trou de fixture mais le
-symptôme terminal d'un défaut de persistance réel, déjà mesuré. Zéro écriture,
-ni sur staging ni ailleurs.**
+**Le semis n'a pas eu lieu, et c'est le rendu ; puis la chaîne prescrite a été
+jouée POUR DE VRAI sur M01 (dépôt, contrôle, fonctions) — et M01 reste
+`GESPERRT`. La cause est maintenant MESURÉE, et ce n'est ni la persistance ni
+l'absence de fonctions : ce sont 15 Dokumenttypen cochés `Pflicht`, dont les
+13 Prüfungsscheine du catalogue, qui exigent de CHACUN les pièces de TOUTES
+les fonctions. KW45 est tenue fermée par un RÉGLAGE, pas par du code.**
 
 ---
 
-## Les trois temps
+## Les temps
 
 | Temps | État | Document |
 |---|---|---|
 | ① Lire le diagnostic S1 + la source | **fait** | [`01-SOURCE-ANALYSE.md`](01-SOURCE-ANALYSE.md) |
-| ② Semer ce que la source prescrit | **ARRÊTÉ — condition d'arrêt de la mission remplie, zéro écriture** | [`02-SEMIS-ARRET.md`](02-SEMIS-ARRET.md) |
-| ③ Re-mesurer KW45/Lohn et consigner les verdicts | **verdicts rendus**, puis **re-mesure réellement faite sur staging** | [`03-REMESURE.md`](03-REMESURE.md), [`04-REMESURE-STAGING.md`](04-REMESURE-STAGING.md) |
+| ② Semer ce que la source prescrit | **ARRÊTÉ — condition d'arrêt remplie, zéro écriture** | [`02-SEMIS-ARRET.md`](02-SEMIS-ARRET.md) |
+| ③ Re-mesurer KW45/Lohn | **verdicts rendus**, puis re-mesure faite sur staging | [`03-REMESURE.md`](03-REMESURE.md), [`04-REMESURE-STAGING.md`](04-REMESURE-STAGING.md) |
+| ④ Re-mesure PAR LE GESTE | **ROUGE puis CORRIGÉ VERT par moi-même** — le geste persiste, en 20 à 111 s | [`05`](05-TEMPS4-GESTE.md), [`06`](06-TEMPS4-CORRECTION.md) |
+| ⑤ Mesure PAR CLEF | ni (a) ni (b) : l'écriture part, réussit, la pièce RESTE — le défaut est la **latence** | [`07`](07-TEMPS5-VERDICT-CLEF.md), [`08`](08-TEMPS5-OU-PASSE-LE-TEMPS.md) |
+| ⑤ bis | le fil est **libre** ; il attend **133 Mo** de journal pour un geste (97 % archive du jour) | [`09`](09-TEMPS5B-BLOQUE-OU-ATTEND.md) |
+| ⑥ Étape 14 + fonctions | **joués, VERTS** — et **M01 reste `GESPERRT`** | [`10`](10-TEMPS6-ETAPE14-ET-FONCTIONS.md) |
+| ⑦ « Wiederherstellen sans effet » | **FAUX** — refus correct (mois clos), dit en ~125 s | [`11`](11-TEMPS7-WIEDERHERSTELLEN-FAUX.md) |
+| ⑧ La largeur de l'exigence | **mesurée** — **15 Dokumenttypen `Pflicht`**, qui ferment toutes les fonctions | [`12`](12-TEMPS8-LARGEUR-PFLICHT.md) |
+
+### Les deux verdicts à moi que j'ai dû corriger
+
+1. **Temps ④** : j'avais rendu ROUGE sur une durée **devinée**. Le geste
+   persiste ; il met 20 à 135 s. Corrigé par moi, au temps ④ bis.
+2. **Temps ③** : j'avais expliqué l'alerte « trop large » par
+   `Funktionen: keine`. **Faux** — M01 porte maintenant trois fonctions et
+   l'exigence ne s'est pas restreinte. Corrigé au temps ⑥, §4.
 
 ---
 
@@ -152,9 +168,48 @@ réglages de l'environnement de session rendrait
 - `paket/03-FIXTURE-5-MA.json` (`origin`, `qualification_state_after_step_15`)
 - `ist/kapitel-03.json`, `ist/kapitel-03-04.json`, `ist/kapitel-06.json`
 
-## Suite du lot
+## État réel de M01 sur le staging (à relire avant tout geste)
 
-Le défaut de persistance qui bloque tout ceci a reçu un correctif sur une
-branche séparée : `lot-verwaltung-persistenz` (banc rouge d'abord, correctif
-minimal, témoin avant/après) — dossier
-`fix/ABW-S013-S017-S019-S020-PERSISTANCE-CORRECTIF.md`.
+| | |
+|---|---|
+| Pièces **actives** | **1** × « Prüfungsschein 150 SA Sakra », **✓ GEPRÜFT** (étape 14 jouée le 25.10 à 12:31) |
+| **Fonctions** | **3** — `100 SI · 150 SA · 250 BAE`, celles de la fixture |
+| Pièces au **Papierkorb** | **2**, chacune avec son motif |
+| Planifiable ? | **NON** — jeton `GESPERRT`, 3 fonctions sur 3 bloquées |
+
+⚠ Les 2 pièces archivées **ne peuvent pas revenir** tant que le **mois 2026-10
+est clos** (`monatsWache` refuse le retour, pas le retrait). Elles ne sont pas
+perdues. Rouvrir le mois est une décision de la coordination, pas la mienne.
+
+## Ce qui reste, et qui n'est pas à moi
+
+1. **La LARGEUR de l'exigence — MESURÉE au temps ⑧, et la décision n'est pas
+   à moi.** 15 types sur 24 sont `Pflicht` ; les 13 Prüfungsscheine le sont
+   tous. Question de **Soll** à trancher par la coordination : les
+   Prüfungsscheine doivent-ils être `Pflicht` (exigés de tous) ou
+   `Voraussetzung für Funktionen` (exigés de qui exerce la fonction) ? Si
+   c'est la seconde, KW45 se ferme avec **treize cases à décocher**, pas avec
+   du code. Je n'ai rien décoché : c'est une configuration du monde.
+2. **M02 à M05** : la chaîne n'a été jouée que sur **M01**. Même geste,
+   ~2 min par écriture, fonctions prescrites par la fixture.
+3. **Le correctif du journal** : porté par `lot-file-cliente-latenz`, pas par
+   moi. Mon temps ⑦ lui ajoute un fait : **même un refus qui n'écrit rien met
+   ~125 s** — le coût ne frappe donc pas que les écritures.
+4. **S024** (course d'écritures `app_state` en rafale) : pas à moi. Non
+   recroisé depuis.
+
+## Le train 24 et mes mesures
+
+Toutes les passes des temps ⑥ et ⑦ relèvent le morceau servi **au début et à
+la fin**. Toutes valent `index-BpVJWF4F.js` des deux côtés : **aucune passe
+mixte, rien à rejouer de ce chef.**
+
+**La bascule a eu lieu — et de justesse.** Relevé direct du staging :
+`index-BpVJWF4F.js` à 12:05:30 UTC (fin de mon dernier banc), puis
+**`index-D4ndsxHK.js` à 12:08:03 UTC**, confirmé stable. La fenêtre de
+bascule est ]12:05:30 ; 12:08:03] — **~2,5 min après ma dernière lecture.**
+
+Conséquence pour la suite : **mes six points de latence (20 · 111 · 118 ·
+127 · 135 · 127,9 s) appartiennent tous à `index-BpVJWF4F.js`.** Toute mesure
+prise à partir de 12:08 porte sur `index-D4ndsxHK.js` et ne se compare pas
+directement aux miennes sans le dire.
