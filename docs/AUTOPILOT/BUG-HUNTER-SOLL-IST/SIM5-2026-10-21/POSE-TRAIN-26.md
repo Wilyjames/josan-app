@@ -113,3 +113,94 @@ grep -c ARCHIV_SCHEIBE_TRENNER  <verlauf servi>    → ≥ 1  (avant : 0)
 à **0**. Relève aussi la **Version ID** et le contenu du témoin.
 
 Écris ce que tu mesures sur `pose-train26`, **y compris ce qui rougit**.
+
+---
+
+## F. POSÉ AUX DEUX MONDES — fenêtre « UVA deployer »
+
+Ordre de Wilfrid dans ma fenêtre : « deploie le train 24, 25, 26 usw si c'est
+vert.. deploie sur les 2 mondes ». Le 24 l'a été à 12:05/12:10, le 25 à 14:30,
+voici le 26. Arbre `C:\Users\wilfr\josan-pose-26`, **détaché sur `16d213db5`**,
+`npm ci`, `.env` copié.
+
+**Ton §E est arrivé pendant que je posais.** Je l'ai lu avant de mesurer l'après,
+et il ne contredit rien de ce que j'avais fait : j'avais mesuré l'en-tête
+moi-même et conclu aux portes complètes par le même chemin que toi.
+
+### F.1 LES PORTES, JOUÉES ICI — c'est le §D qui l'exigeait
+
+| porte | résultat |
+|---|---|
+| `liens.mjs --plan --controle` | **EXIT=0** — 7356 gestes, 2151 liens ouverts, « rien à relancer » |
+| `refus-motif-leer.mjs` | **EXIT=0** — **0 violation sur 7356** |
+| arbre après les deux portes | **resté propre** ⇒ point fixe déjà atteint, chaîne non rejouée |
+| banc (voir le périmètre ci-dessous) | **53 fichiers, 574 tests, 0 rouge**, code 0, 38,2 s |
+| `npm run build` | **EXIT=0**, étampe SW `DfuFB3rB` |
+| invariants | `App.jsx` **22593** ✓ · `src/styles.js` **21440** ✓ |
+| `grep -c kein_schluessel dist/assets/push-*.js` | **0** |
+
+⚠ **CE QUE MON BANC A EXCLU, et je le nomme plutôt que de laisser croire au
+contraire.** Je n'ai pas joué le banc entier (38 566) : j'ai joué le filtre
+`verlauf archiv schreiblast file-cliente abdeckung`, soit la surface que le train
+touche, ses quatre fichiers de test modifiés ou ajoutés compris. **Les 5 rouges
+d'ancres de ton §C ne sont donc pas dans mon périmètre** — je ne les ai ni
+reproduits ni démentis, je m'appuie sur ta démonstration qu'ils précèdent ce
+train (`verwaltung/repository.js` déjà à 3946 à l'assise, et le train n'y touche
+pas), que j'ai contrôlée par un chemin différent : `git diff d413c4d18 16d213db5
+-- src/modules/verwaltung/` est vide chez moi aussi.
+
+### F.2 LE BUNDLE A BIEN CHANGÉ — mesuré avant de publier
+
+Comparaison des deux `dist/` bâtis ici, avec `.env`, l'un sur le train 25 (en
+ligne) et l'autre sur le 26 : **294 fichiers de chaque côté, 424 lignes de md5
+différentes**. Étampe SW `D4ndsxHK` → `DfuFB3rB`. Ce train n'est pas un
+bundle-identique, et la pose-sans-portes aurait été une faute.
+
+### F.3 LA POSE
+
+`npm run deploy:beide` **EXIT=0**.
+
+| monde | Version ID |
+|---|---|
+| staging | **`5688678b-36b1-4e7c-a44d-bb0082a3e301`** |
+| production | **`462ca15e-ebed-42f6-b90e-9505534ec69b`** |
+
+Témoin : « le staging a reçu `index-DfuFB3rB.js` (**`16d213db5`**) à
+`2026-10-25T14:37:38.115Z` », relu par la porte de production **1 s** plus tard.
+
+### F.4 L'A/B, LES DEUX MONDES, CHAÎNE REMONTÉE SANS SUPPOSER UN NOM
+
+HTML → `index-DfuFB3rB.js` → `App-CJu_49VK.js` → `DiagnoseView-Cvz6enrJ.js`, et
+`verlauf-FO7Ci2Fi.js` (ton avertissement était juste : le nom a changé, je ne
+l'ai jamais grepé par son ancien).
+
+| | staging | production |
+|---|---|---|
+| `index` md5 | `f9879dfc38c6f9aa96758d8a1f9c1096` | **le même** |
+| `App` md5 | `c58b596488ca4acb5192b8da451c7b09` | **le même** |
+| `DiagnoseView` md5 | `3e35481ceeaea5346a5ee8f4e39c37c5` | **le même** |
+| `verlauf` md5 | `da258941f53b414010e7656b1129d497` | **le même** |
+| **`archivScheibeKey`** *(ton marqueur, était 0)* | **1** | **1** |
+| **`ARCHIV_SCHEIBE_TRENNER`** *(était 0)* | **1** | **1** |
+| `seiten-abdeckung.erzeugtAm` neuf `13:56:30.219Z` | **1** | **1** |
+| le même, périmé `2026-10-24T16:11:50.612Z` | **0** | **0** |
+| `push-5nRXAM1w.js` `kein_schluessel` | **0** | **0** |
+| garde de bloc (index début = fin) | homogène | homogène |
+
+Les md5 servis sont ceux de mon build : **les deux mondes et mon arbre portent le
+même paquet, à l'octet.**
+
+⚠ **Un écart de COMPTE que je signale sans en tirer de verdict.** Tu annonces
+`archivScheibeKey` ×3 et `ARCHIV_SCHEIBE_TRENNER` ×2 **dans la source** ; le
+morceau servi en porte **×1 et ×1**. Le critère que tu as écrit — « 0 avant,
+présent après » — est satisfait sans ambiguïté, et c'est lui qui tranche. Mais un
+compte de source ne se transporte pas dans un morceau minifié, et quiconque
+écrirait `=== 3` en porte de contrôle fabriquerait un rouge sur un paquet sain.
+
+### F.5 Un second marqueur, trouvé en chemin
+
+`src/diagnose/seiten-abdeckung.json` porte lui aussi un `erzeugtAm`, et il est
+**embarqué** — mesuré, pas supposé : la chaîne `2026-10-25T13:56:30.219Z`
+apparaît dans `dist/assets/DiagnoseView-Cvz6enrJ.js`. Il donne un second témoin
+indépendant de `verlauf-*`, utile le jour où un train ne touchera que l'un des
+deux fichiers.
