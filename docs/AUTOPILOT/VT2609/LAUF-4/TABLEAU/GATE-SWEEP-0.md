@@ -396,3 +396,32 @@ le premier banc du lot : le nom est écarté dans les DEUX gardes de `ablage.js`
 droit reste une **décision de produit**, non prise). Restent 3 — `lohnExportRepository.hinterlegen`
 IDEMPOTENCE, `dokumentAblage.nachfuehren` IDEMPOTENCE,
 `nichtkonformitaetenRepository.erklaerungZurueckziehen` NOTIFICATION.
+
+## 25.10, D1 ⑤ — `lohnExportRepository.hinterlegen` IDEMPOTENCE : une porte qui versionne, sans code pour le dire
+
+`src/__tests__/lauf4/gs0-d1-une-porte-qui-versionne-na-pas-de-code-pour-l-idempotence.test.js`
+(4/4). **Aucune ligne de produit modifiée.**
+
+Le registre décrit la MÊME porte de deux façons dans deux colonnes voisines : DOUBLE CLICK porte
+le code **D5** (« un second clic est une seconde sortie réelle, qui doit sa ligne » — et le contrôle
+rend alors NICHT_SPIELBAR), tandis qu'IDEMPOTENCE est **`gruen` sans code**. La fiche, elle, décrit
+le versionnement en entier. Joué : deux dépôts du même export laissent **une** pièce `aktuell` et
+**une** `archiviert`, chaînées par `ersetzt`/`ersetztDurch`. Ce n'est pas un doublon : c'est la
+pièce du second export, avec sa somme de contrôle, qui remplace la première **et garde la trace de
+ce qu'elle remplace**.
+
+Ce qui manque : le vocabulaire du balayage a `D5` pour DOUBLE CLICK et **rien** pour IDEMPOTENCE —
+son seul code, `I0`, dit « une répétition remplace, elle n'empile rien », ce qui est faux ici. Et
+le contrôle IDEMPOTENCE **n'a aucune branche de code** (clause ④ : son corps, borné à la méthode
+suivante, ne porte pas un `if (s.code)` là où AUDIT et DOUBLE CLICK en ont un). Une porte qui
+versionne par dessein ne peut donc pas être jugée honnêtement, quoi que la fiche déclare.
+Propriétaires : le **balayage** (vocabulaire de la colonne IDEMPOTENCE) et **M4/K12** (la branche
+manquante). **Fausse réparation nommée :** rendre `hinterlegen` idempotente effacerait la pièce
+qu'un second export remplace, et avec elle la preuve de ce qui est parti au comptable.
+
+Même anomalie de structure sur `dokumentAblage.nachfuehren` : code **D2** en DOUBLE CLICK, `gruen`
+sans code en IDEMPOTENCE (lu au registre, clause ④). Son écart propre n'est pas reproduit : sa
+cellule **reste à instruire**.
+
+**État D1 : 7 des 10 cellules ont un verdict.** Restent 2 — `dokumentAblage.nachfuehren`
+IDEMPOTENCE et `nichtkonformitaetenRepository.erklaerungZurueckziehen` NOTIFICATION.
