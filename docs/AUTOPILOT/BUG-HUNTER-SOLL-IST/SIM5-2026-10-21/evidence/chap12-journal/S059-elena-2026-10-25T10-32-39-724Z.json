@@ -1,0 +1,11 @@
+{
+  "quand": "2026-10-25T10:31:25.976Z",
+  "von": "2026-11-01",
+  "bis": "2026-11-15",
+  "deja_present_avant": false,
+  "formulaire_ouvert": true,
+  "nb_champs_date": 2,
+  "bouton_present_dans_dom": 1,
+  "toast": "Belegt ✓ · Die Übernachtungskosten laufen ab dem Startdatum",
+  "ligne_presente_apres": true
+}

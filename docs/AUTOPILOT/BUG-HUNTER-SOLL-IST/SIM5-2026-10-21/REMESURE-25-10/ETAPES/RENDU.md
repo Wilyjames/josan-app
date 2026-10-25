@@ -363,6 +363,50 @@ posé pour Benoit et Cem (FÜHRERSCHEIN-DATENBANK) avant de mesurer.
 
 Détail (par instance, par assertion) dans `ist/chapitre-11.json`.
 
+## Chapitre 12 — bilan (S058, S059) — premier passage sur le module Unterkunft
+
+Module jamais joué par ce lot avant aujourd'hui. Un logement de test dédié
+(« T15 SIM5 25.10 — Logement d'exercice », 4 Plätze) a été créé une fois et
+réutilisé pour les deux étapes.
+
+- **S058 (COMMUN)** : **PASS**. Les quatre assertions requises sont
+  prouvées : champs du formulaire relus sur la carte (P01) ; « km
+  berechnen » refuse net faute d'adresse chantier connue (comportement
+  correct, défaut n°175 déjà corrigé) puis correction manuelle acceptée —
+  le chemin que l'action source prévoit explicitement (P02) ; Ändern
+  (Kontakt) persisté, confirmé par une relecture ultérieure après un
+  rendu React en retard (même défaut de latence que chapitre 11) (P03) ;
+  0/4 belegt et aucune ligne d'occupation juste après la création (N01).
+- **S059-M01…M05 (les cinq sujets)** : **PASS_PARTIEL** chacun. Premier
+  essai avec une période touchant octobre (23.10→04.11) refusé net par le
+  verrou de fin de mois, pour le lien chantier-logement ET pour
+  l'Einquartieren séparément — voir `candidat_defaut_non_arbitre_s059`.
+  Reprise avec une période 01.11→15.11 (hors du mois fermé, suggérée par
+  le message de refus lui-même) : lien créé (P01), puis Einquartieren
+  confirmé pour les cinq identités une à une (P02 — les deux derniers
+  sujets ont exigé des reprises ciblées supplémentaires, un ralentissement
+  de rendu à mesure que la liste d'occupations s'allonge, pas un refus
+  applicatif). 7 occupations finales sur 4 places acceptées sans aucun
+  refus (P03, Règle 15 tenue — mais la puce « N/4 belegt » elle-même ne
+  reflète que le jour courant, donc ne montre pas ce dépassement en
+  l'absence d'un séjour couvrant aujourd'hui). N01/N02 confirmés (les deux
+  refus d'octobre nommaient chacun leur propre porte — objets distincts ;
+  le lien seul n'a posé aucune occupation). **P04 reste bloqué** pour les
+  cinq : le panel salarié ne retrouve un séjour que s'il couvre
+  AUJOURD'HUI, et aucune période ne peut à la fois éviter le mois fermé et
+  couvrir le 25.10.2026.
+- **Candidat de défaut non arbitré, confirmé EN DIRECT** (voir
+  `candidat_defaut_non_arbitre_s059` dans `ist/chapitre-12.json`) : le mois
+  d'octobre 2026, déjà fermé, bloque à la fois « Zuordnung anlegen » (le
+  lien chantier-logement) et « Belegung anlegen » (l'occupation nominative)
+  — même famille de blocage que le chapitre 11 (Fuhrpark), confirmée ici
+  pour un second module. Pas un défaut applicatif à corriger depuis ce lot
+  de mesure.
+- S060 (Verträge & Zahlungen), S061 (absence change le besoin) et S062
+  (Entscheidung) restent **NOT_RUN**.
+
+Détail (par instance, par assertion) dans `ist/chapitre-12.json`.
+
 ## Avant la reprise : le mur rencontré, et la préparation documentaire (archive, pour mémoire)
 
 Suivant le message de d2 (« MUR CONNU, essaie TA connexion UNE fois ; si le
@@ -425,13 +469,20 @@ conformément à §0 de `CONSIGNES-SIM5.md` (« la preuve d'écran vient avant �
 
 ## Prochaine action exacte
 
-1. Chapitre 12 (`LISTE-ORDONNEE-PAR-CHAPITRE.md`), en continuant l'ordre
-   (pas de chapitre 6 dans mon périmètre : il saute de 5 à 7, classé à part).
-   Lire d'abord son périmètre exact dans la liste ordonnée, et les
+1. Chapitre 13 (`LISTE-ORDONNEE-PAR-CHAPITRE.md`, « Fahrgemeinschaft
+   organise puis adapte les trajets », 7 instances, 2 étapes : S065,
+   S066). Lire d'abord son périmètre exact dans la liste ordonnée, et les
    assertions SOLL correspondantes dans `paket/02-SOLL-144-ETAPES.json`,
    avant d'écrire le moindre script.
 2. Dettes laissées en chemin, à reprendre quand utile (aucune ne bloque la
    suite du fil principal) :
+   - Chapitre 12 : S059.P04 (les cinq sujets) et la confirmation visuelle
+     de S059.P03 (puce « N/4 belegt ») — dès que le Monatsabschluss
+     d'octobre 2026 est rouvert, ou dès que le calendrier dépasse le
+     31.10.2026, rejouer une période couvrant le jour courant. S060
+     (Verträge & Zahlungen), S061 (absence change le besoin) et S062
+     (Entscheidung) entièrement NOT_RUN — à faire sur le même logement de
+     test.
    - Chapitre 11 : S053.P03 (écran de comparaison de disponibilité A/B/C à
      identifier) et S053-M04 ; S054, refaire le Papier-Protokoll hochladen
      proprement (scoper le sélecteur de fichier à SA modale, jamais
