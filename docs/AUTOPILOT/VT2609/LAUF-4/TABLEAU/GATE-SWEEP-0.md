@@ -66,3 +66,28 @@ renommer une des deux portes sœurs pour arranger l'instrument serait la même f
 **Propriétaire du remède : K2** (`banc/aufrufer.mjs`), classe C du §2, aux deux endroits nommés
 dans l'en-tête du banc ; pour le premier, le monde a sa part (**K3** : la Belegung du 27.11 n'a
 ni `maId` ni lit). La décision reste à la coordination.
+
+## 25.10, D3 ④ — `verwaltungRepository.urlaubSpeichern` DOUBLE CLICK + IDEMPOTENCE : **vrai défaut d'app, corrigé**
+
+`src/__tests__/lauf4/gs0-d3-un-champ-intouche-desarme-la-garde-du-double-clic.test.js` (6/6).
+Témoin sur la base : **3 rouges (①③⑥), 3 verts** ; avec le correctif, 6/6. Les 13 bancs de la
+maison qui jouent cette porte : **405 tests verts**, aucun recul.
+
+La garde contre le double départ existait (train 4, D1, 17.10, BUGS-947, `repository.js:2079`)
+et visait ce chiffre exact (« 30 -> 32 »). Elle ne fermait jamais, parce que les deux fonctions
+lisent la même saisie autrement : `feld` la lit comme une **différence** (avec `basis`, un champ
+intouché laisse passer la valeur fraîche — dessin du 03.09, juste), `zielErreicht` la lisait
+comme un **absolu**. Geste du 27.11 : `genommen: 6`, `basis.genommen: 6`, compte frais à 0 →
+`feld` écrit 0 (correct) et `zielErreicht` comparait 6 à 0 : jamais atteint. **Un seul champ
+intouché désarmait la garde pour les trois**, et la différence des autres se ré-appliquait à
+chaque départ du même formulaire : 28 → 30 → **32**, deux jours de congé par clic.
+
+Correctif : trois lignes dans `zielErreicht` — un champ auquel personne n'a touché
+(`saisie === basis`) n'a aucune cible à atteindre, il est arrivé par construction. Le dessin de
+`basis` n'est pas effleuré : un champ vraiment modifié reste jugé sur la valeur fraîche
+(clause ④, deux onglets). Pas de clef `clientRequestId` ici : la maison avait déjà écrit sa
+réponse à ce cas (« Une repetition DELIBEREE du meme chiffre ne change rien non plus : il y est
+deja ») — elle était fausse, elle devient vraie.
+**Les deux cellules devraient verdir au prochain rejeu** (le joueur rejoue avec le même `basis`) ;
+si elles ne verdissent pas, le joueur rafraîchit `basis` entre les deux appels et la cellule
+passe à K2 — la mesure tranchera, pas moi.
