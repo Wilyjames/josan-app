@@ -1418,10 +1418,10 @@ async function ausstandSendenIntern(){
         // ligne raconte l'arrêt, elle ne compte pas les clés une à une.
         if(!abbruch)abbruch={grund:"kollision",key};
         console.warn("[storage] Kollision beim Nachsenden — wartet auf Bestaetigung:",key);continue;}
-      if(istVerweigert(e)){ausstandGrundSetzen(key,"verweigert");zurueckgehalten++;if(!abbruch)abbruch={grund:"verweigert",key};console.warn("[storage] vom Server abgelehnt beim Nachsenden — wartet auf Bestaetigung:",key);continue;}   /* toujours hors ligne : on garde, on réessaiera */ // ABW-REFUS-MUET-NACHSENDEN-01 : voir en fin de fichier
+      if(istVerweigert(e)){let sort="offen";try{sort=await ausstandSelbstErledigen(key,{...o[key],grund:"verweigert"},{schonAbgelehnt:true});}catch{/* la corbeille n'a pas pris : le filet prend la suite */}if(sort!=="beiseitegelegt"){ausstandGrundSetzen(key,"verweigert");zurueckgehalten++;if(!abbruch)abbruch={grund:"verweigert",key};console.warn("[storage] vom Server abgelehnt beim Nachsenden — wartet auf Bestaetigung:",key);}continue;}   /* ABW-REFUS-MUET-NACHSENDEN-01 : le filet, borné au cas où la corbeille n'a pas pris — voir en fin de fichier */
       // S89 — la clef reste en file avec son motif « netz » (rien n'est perdu,
       // rien n'est envoyé deux fois) ; on retient seulement LAQUELLE a lâché.
-      if(istVerweigert(e)){try{await ausstandSelbstErledigen(key,{...o[key],grund:"verweigert"},{schonAbgelehnt:true});}catch{/* reste en file */}continue;}if(!netzFehler)netzFehler=key;
+      if(!netzFehler)netzFehler=key;
     }
   }
   // S89 — LA COUPURE DU TUNNEL SE DIT, une fois la file dans son etat final.
@@ -2259,3 +2259,50 @@ async function zusammenfuehrenUndSenden(key,eintrag,serverStand){
   if(!imVerlauf)spurOhneWarten(zeile);   // le Verlauf ne retient plus la file (essai réel du 22.10)
   return"gesendet";
 }
+// ============================================================
+//  24.10.2026 · LOT CORBEILLE 1424 — DEUX CORRECTIFS JUSTES, POSÉS SUR DEUX
+//  BASES QUI NE SE VOYAIENT PAS : LE SECOND N'A JAMAIS TOURNÉ.
+//
+//  LE FAIT. Le 22.10 à 10:18, Wilfrid écrit `99af3856b` (« le refus de droit
+//  va a la corbeille ») : au rejeu de la file, un refus de droit n'attend plus
+//  un geste — il part à la corbeille (`verweigertBeiseitelegen`, spure
+//  `ausstand_automatisch_beiseitegelegt`), récupérable, et le serveur qui
+//  vient de dire NON n'est pas redemandé dans la même seconde
+//  (`schonAbgelehnt`). Le 23.10 à 12:54, la fenêtre SIM5 `f0624b714`
+//  (ABW-REFUS-MUET-NACHSENDEN-01, bloc ci-dessus) corrige LE MÊME TROU sur
+//  une base qui ne portait PAS `99af3856b` — et son correctif est juste pour
+//  cette base-là : un refus au rejeu tombait dans « toujours hors ligne : on
+//  garde, on réessaiera », gardait `netz`, et repartait toutes les dix
+//  secondes, refusé, sans un mot. Les deux lignes se sont retrouvées à la
+//  fusion, trois lignes l'une au-dessus de l'autre. La PREMIÈRE `continue` :
+//  depuis le 23.10 12:54, la ligne de Wilfrid était DU CODE MORT.
+//
+//  LA MESURE. Un `throw` planté dans la ligne de Wilfrid laissait 44 bancs et
+//  530 essais ENTIÈREMENT VERTS — y compris son propre banc canonique
+//  (urgence-2210-nichts-wartet-auf-ok) : sa clause ④ entre par `sSet`, donc
+//  la file est déjà garée et c'est le chemin des `HALTEGRUENDE` (plus haut
+//  dans la boucle) qui la règle, jamais le corps de la boucle. Le
+//  comportement VISIBLE tenait par ce détour, à un tour près :
+//    tour 1 — retenue 1, abbruchGrund "verweigert", la saisie reste en file ;
+//    tour 2 — un SECOND envoi au serveur qui vient de refuser, puis corbeille.
+//  Contre le geste écrit : corbeille au tour 1, retenue 0, abbruchGrund null,
+//  un seul envoi. Ce n'était donc pas le même résultat observable, sur quatre
+//  points mesurés — et le détour annonçait une coupure (`ausstand_abbruch` au
+//  Verlauf) pour une saisie que la file réglait elle-même, ce que la ronde S41
+//  interdit nommément (« l'alarme criait sur un fait qui n'avait pas eu lieu »).
+//
+//  LE RÉTABLISSEMENT, 1:1. La ligne porte maintenant le geste de Wilfrid
+//  D'ABORD, et ne retombe sur celui de SIM5 que si la mise de côté n'aboutit
+//  PAS (`korbSchreiben` rend `false` sur un disque plein, ou le pas est figé
+//  et `mitFrist` rend « offen », ou ça jette) : alors, et alors seulement,
+//  motif `verweigert`, comptée retenue, arrêt nommé, une ligne au journal —
+//  la raison d'être du `continue` de SIM5, bornée au seul cas qui lui reste.
+//  Une seule entrée à la corbeille dans tous les cas : le geste n'est pas
+//  doublé. Rien d'autre ne bouge : la ligne de S89 (`netzFehler`) retrouve sa
+//  place sous son propre commentaire, et le compte de lignes du fichier est
+//  inchangé.
+//
+//  Bancs : urgence-2210-nichts-wartet-auf-ok ④bis (la clause neuve, rouge
+//  d'abord), sim5-t5-refus-muet-beim-nachsenden (dont la clause du disque
+//  plein, qui mesure le filet), sim5-t6s-refus-ist-kein-konflikt ⑤.
+// ============================================================
