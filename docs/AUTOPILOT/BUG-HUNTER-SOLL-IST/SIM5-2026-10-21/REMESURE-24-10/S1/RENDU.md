@@ -1,5 +1,21 @@
 # REMESURE-24-10 · S1 (bureau) — RENDU
 
+## ⚠ Réponse à d2 : déblocage KW45 (demandé 24.10 ~23h50 UTC)
+
+Voir **[DEBLOCAGE-KW45.md](DEBLOCAGE-KW45.md)** pour le détail complet.
+Résumé : la précondition T3 citée par `kap-06-planung` est déjà levée
+depuis le 23.10 (branche périmée, pas la cause). Geste réel tenté sous
+Einsatzleitung pour M01 et M02 (fixture A, 150 SA / 100 SI) : les deux
+sont correctement refusés, l'alerte listant la quasi-totalité du
+catalogue de qualifications comme manquante — cohérent avec une table de
+documents Verwaltung restée vide pour tous les salariés, conséquence
+directe de l'écart de persistance déjà documenté
+(ABW-S013-S017-S019-S020-PERSISTANCE-RECONFIRME-24-10). **Aucun geste
+bureau ne peut lever ce blocage** : il faut d'abord une correction Opus
+sur `storage.js:711`, puis un rejeu Verwaltung de S013/S015/S017/S019/S020
+pour que les documents existent réellement. M03 non concluant (bug de
+script, pas une nouvelle donnée).
+
 Ligne S1, branche `sim5-remesure-s1`. Re-mesure à l'écran (BROWSER_STAGING,
 Playwright/Chromium) sur le build servi `index-Cj1OXjO1.js`, après les
 correctifs posés depuis la campagne d'origine (SIM5-2026-10-21).
