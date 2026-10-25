@@ -501,6 +501,89 @@ supposition :
 
 Détail (par instance, par assertion) dans `ist/chapitre-13.json`.
 
+## Chapitre 14 — en cours (S068 et S069 clos, 6 instances sur 14)
+
+Premier passage de ce lot sur le module Materialwirtschaft. Module très
+chargé en données réelles — 34 articles, 125 mouvements, 23 retours ouverts,
+1 965 € dehors au Rückgabe-Radar : §7 appliqué strictement, aucune capture de
+liste, seulement notre propre article et nos propres lignes.
+
+### ⚠ LE TRAIN 24 A ÉTÉ POSÉ PENDANT CE CHAPITRE
+
+Relevé par la mesure elle-même : `index-BpVJWF4F.js` au début de S068,
+**`index-D4ndsxHK.js`** à la fin, confirmé ensuite par deux lectures
+indépendantes de la page. **La passe était donc mixte et a été jetée en
+entier, verdicts compris** — y compris des P01/P04 qui semblaient acquis : la
+règle ne fait pas d'exception pour les assertions qui « ne devraient pas
+bouger ». S068 a été rejoué intégralement sur le nouveau morceau.
+
+Le chapitre 13, lui, est clos sur un bundle unique relevé aux **quatre**
+bornes : il reste valide et n'est pas à rejouer.
+
+### S068 « Nous préparons le catalogue et le suivi » — PASS
+
+Les six assertions prouvées, sur `index-D4ndsxHK.js` aux deux bornes. Un
+article d'exercice dédié (« T15 SIM5 — Artikel d'exercice », 20 Stück,
+12,50 €, qrAnzahl 3) sert de support à tout le chapitre.
+
+- **P01** : unité, stock, coût, Mindest et Standort tous relus après
+  rechargement. **P04** : Bestandslage lisible avant toute sortie.
+- **P02** : l'article est suivi par unité (« 3 Etiketten auf einmal drucken
+  (Nr. 1–3) ») et l'unité n°2 est retrouvée par son code `M-3EEDFE-002`.
+- **P03** : le code sous le QR ouvre le bon objet chez la salariée.
+  **Réserve écrite dans l'assertion** : la caméra n'est PAS exercée. `QrCode`
+  n'écrit sa valeur nulle part en texte — elle n'existe que dans la matrice
+  SVG. La porte utilisée est la saisie manuelle que l'app offre elle-même
+  quand la caméra manque (`MaterialScan.jsx:130`).
+- **N01/N02** : après cette ouverture, la ligne est relue **identique mot pour
+  mot** et le stock reste à 20. Identifier n'est ni remettre, ni sortir.
+
+### S069 « Nous sortons le matériel pour A » — les cinq instances PASS
+
+- **Ce qui passe, pour M01…M05** : P01, P02, P03, P04.
+- **Ce qui ne passe pas** : N01 et N02, `null` pour les cinq — un **blanc
+  nommé**, pas un écart (voir plus bas).
+
+**La garde nomme ce qui manque, l'un après l'autre** — c'est le meilleur
+résultat du chapitre. Sur le cas « dépôt » (M01) : bouton désactivé
+« Fehlt: Warum NICHT ein Eingeplanter? (Pflicht) » → motif fourni →
+désactivé « Fehlt: Foto des Ablageorts » → photo fournie → **actif**. Sur les
+quatre remises directes, seule la garde du motif se lève : la photo n'est
+exigée que pour le dépôt, ce qui est correct.
+
+**P04 tombe à l'unité** : 20 au départ → `Draußen 10 / Verfügbar 10` après
+5 × 2. Et la ligne d'Alice porte « 📎 Foto öffnen » et « ⚠ Nicht angekommen » :
+le mode « dépôt, confirmation ultérieure » est enregistré comme distinct.
+
+**Le blanc, nommé plutôt que comblé** : N01/N02 exigent un **besoin planifié**
+sur l'article, pour montrer qu'il ne vaut pas sortie réelle. L'article
+d'exercice n'en porte aucun, et en créer un écrirait dans le **Wochenplan
+partagé**, que ce lot ne possède pas. Renvoyé à la coordination.
+
+### Deux erreurs de mesure que j'ai failli commettre, et comment elles ont été prises
+
+Je les écris parce qu'un relevé qui ne montre que ses succès n'apprend rien.
+
+1. **Le toast jugé par changement de texte.** Le toast de Benoit était
+   identique au mot près à celui d'Alice — « rien n'a changé », donc mon
+   instrument a conclu qu'aucun toast n'était venu. Je m'apprêtais à traiter
+   ça comme un signal. Le contrôle en **lecture seule du journal** a montré
+   que Benoit avait parfaitement booké. **Le fait qui compte est le mouvement,
+   pas le toast** — sans ce contrôle, j'aurais livré un faux écart.
+2. **P02 presque classé bloqué à tort.** Mon premier relevé notait l'absence
+   de la pastille « Einzel-QR aktiv » et j'allais invoquer un réglage de
+   catégorie que je n'ai pas le droit de toucher. `qrEinheiten`
+   (`logic.js:888`) dit l'inverse : `qrAnzahl` **prime** sur ce commutateur.
+   C'était ma lecture qui était courte, pas la fonction qui manquait.
+
+Et une discipline tenue : le compte de « 8 dehors » ne disait pas laquelle de
+M02/M03 avait abouti. J'ai laissé **S069-M03 sans verdict** plutôt que de
+l'attribuer par déduction, puis je l'ai rejouée seule — elle passe.
+
+Détail (par instance, par assertion) dans `ist/chapitre-14-s068.json` et
+`ist/chapitre-14-s069.json`.
+
+
 ## Avant la reprise : le mur rencontré, et la préparation documentaire (archive, pour mémoire)
 
 Suivant le message de d2 (« MUR CONNU, essaie TA connexion UNE fois ; si le
@@ -563,12 +646,18 @@ conformément à §0 de `CONSIGNES-SIM5.md` (« la preuve d'écran vient avant �
 
 ## Prochaine action exacte
 
-1. **Chapitre 13 : FAIT** (voir son bilan plus haut). Chapitre 14
-   (`LISTE-ORDONNEE-PAR-CHAPITRE.md`, « Materialwirtschaft équipe les
-   chantiers et récupère le matériel », 14 instances, 5 étapes : S068,
-   S069, S070, S071, S072). Lire d'abord son périmètre exact dans la liste
-   ordonnée, et les assertions SOLL correspondantes dans
-   `paket/02-SOLL-144-ETAPES.json`, avant d'écrire le moindre script.
+1. **Chapitres 13 et 14 (S068, S069) : FAITS** (bilans plus haut).
+   Reste du chapitre 14 : **S070** (le salarié confirme ou conteste la
+   réception), **S071** (il prend puis demande le retour), **S072** (le
+   complément de C et les propositions du radar) — 9 instances, sur le même
+   article d'exercice déjà en place, dont la sortie en mode dépôt pour Alice
+   avec sa photo et son « ⚠ Nicht angekommen » est le point d'entrée de S070.
+   **EN ATTENTE D'UN FEU VERT DE LA COORDINATION** : elle annonce que les 15
+   Dokumenttypen `Pflicht` vont être décochés, ce qui lèverait le `GESPERRT`
+   de 110 personnes. S070/S071 touchent les écrans salarié et le choix d'une
+   Baustelle ; mieux vaut que ce changement tombe avant mon départ que
+   pendant. Répondu NON à leur question bloquante (rien en vol) et demandé
+   un mot quand c'est posé.
 2. Dettes laissées en chemin, à reprendre quand utile (aucune ne bloque la
    suite du fil principal) :
    - Chapitre 13 : S066-M05 (placer Elena Beispiel comme passagère et relire
