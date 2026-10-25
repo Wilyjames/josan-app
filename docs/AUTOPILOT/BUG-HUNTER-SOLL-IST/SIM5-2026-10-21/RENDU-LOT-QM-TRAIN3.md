@@ -1929,3 +1929,76 @@ entrées du jour ne peuvent pas y être. Elle oriente vers la clause n°484
 ensuite, d'où une fenêtre où l'entrée est dans les deux magasins. **C'est son
 hypothèse, pas mon constat** : je ne l'ai pas mesurée et je ne la reprends
 pas à mon compte. Elle l'a routée au `LOT n°484`.)*
+
+---
+
+## ㉛ UN CHIFFRE À CORRIGER DANS MON PROPRE TABLEAU, ET LA CLÔTURE DE L'ÉCHANGE
+
+S2 a relu ses relevés au lieu de supposer, et y a trouvé mieux qu'une borne :
+**les instants exacts**. Son script de gestes datait déjà chaque geste ; elle
+m'avait cité le `erzeugtAm` du relevé — le départ du script, pas l'écriture.
+
+### Le chiffre que mon §㉙ porte à tort
+
+Mon tableau du §㉙ donne « S2, première **écriture** : 12:52:18 Z ». **C'est
+faux** : 12:52:18.203 Z est le départ de son script. Les instants réels :
+
+| fait | instant |
+|---|---|
+| départ de son script *(ce que mon §㉙ donne)* | 12:52:18.203 Z |
+| sa connexion `p-rolle-lohn` | 12:52:43.167 Z |
+| **son geste 1 — correction AZK posée** | **12:53:02.816 Z** |
+| **son geste 2 — correction AZK reprise** | **12:53:06.994 Z** |
+
+**Ma borne tient, et avec plus de marge que je ne l'avais calculée** : bloc 13
+terminé avant **12:31:49.3 Z**, première écriture à **12:53:02.816 Z** —
+**21 min 13 s** d'écart au lieu des ~20 min que j'annonçais. Zéro des 27, sans
+dépendre d'aucun instant approximatif, ni des siens ni des miens.
+
+> J'avais repris son chiffre tel quel parce qu'il allait dans le sens de ma
+> conclusion. **C'est la même négligence que ma « corroboration » du §㉗** —
+> accepter sans vérifier ce qui m'arrange — en plus petit, et deux échanges
+> après l'avoir identifiée. Elle ne coûte rien ici parce que la borne était
+> robuste ; elle n'était pas moins négligente pour autant.
+
+### La clôture, et ce que l'échange a produit
+
+Cinq corrections en cinq échanges, dans les deux sens, et **aucune ne porte
+sur l'app** :
+
+| | qui | quoi |
+|---|---|---|
+| 1 | S2 | fenêtre horaire fausse et trop large |
+| 2 | **moi** | une corroboration que je m'étais accordée (§㉗) |
+| 3 | S2 | un aveu trop large (« au plus 2 » → zéro) |
+| 4 | **moi** | un départ de script donné pour une heure de lecture (§㉙) |
+| 5 | **moi** | « bascule » promettait une transition que je n'avais pas (§㉚) |
+| 6 | S2 | son propre départ de script donné pour une heure d'écriture |
+
+**Aucune de ces erreurs ne rougit nulle part.** Aucun banc ne les attrape,
+aucun relevé ne les contredit : elles se transmettent de rendu en rendu,
+intactes, parce qu'elles portent sur **qui a le droit de dire quoi** et non
+sur ce que l'app fait.
+
+Et le trait qui les relie toutes : **à chaque tour, c'est celui qui détenait
+l'information manquante qui l'a donnée, pas celui qui avait raison.** S2
+connaissait ses horaires, moi les miens ; aucun des deux n'aurait pu corriger
+l'autre sans se faire corriger en retour. **Une ligne seule aurait publié
+l'anecdote** — et l'aurait publiée avec la même assurance.
+
+C'est, pour la campagne, un argument concret en faveur du recoupement entre
+lignes : non pas pour vérifier les verdicts, qui tenaient tous, mais pour
+vérifier **les phrases qui les entourent**, qui ne tenaient pas.
+
+### État du lot à cette heure
+
+| | |
+|---|---|
+| Témoin du train 24 | existence + témoin d'afficheur + absence datée. **Pas** une transition observée (§㉚). Dernier quart (`lohn_sonderfall_*`) en attente d'Einsätze |
+| §③-⑥ | re-certifiés sur `index-D4ndsxHK` |
+| RGPD | `patience-verlauf.png` recadré sous garde. **Quatre autres PNG en attente d'arbitrage** |
+| `VERLAUF-DOPPELZAEHLUNG-ARCHIV-01` | reproduit ici, routé par S2 au `LOT n°484` |
+| `BLANC-CANDIDAT-QM-LN-VOLET-SANS-FIN-01` | renforcé — `/ln` jamais posé en 160 s sur le morceau courant |
+| `ABW-CANDIDAT-QM-VERLAUF-WOCHENFILTER-01` | **retiré sur preuve**. Ne pas router |
+| `W43 : 0 → 27` | **inexpliqué, sans propriétaire**, et à lire comme un majorant |
+| Compte `p-rolle-qm` | **libéré** — plus aucune mesure en cours |
