@@ -28,4 +28,11 @@ export {
   KFZ_KOSTEN_ART, kfzKostenArtLabel, kfzKostenFehler, kfzKostenSumme,
   kfzKostenNachArt, kfzKostenNachFahrzeug, kfzKostenAngereichert,
   fahrtenJeFahrzeug, periodenKey, periodenLabel,
+  // SIM5 · ABW-FUHRPARK-03 (25.10.2026) — « BEI MIR » SE LIT SUR L'ACTE.
+  // Les deux règles existaient depuis le train 4, avec leur banc, mais
+  // n'étaient pas sur la surface : l'écran du salarié (App.jsx,
+  // MaFahrzeugPanel) ne pouvait donc PAS les appeler, et continuait à lire
+  // le seul miroir `fahrzeug.mitarbeiterId`. Un remède que rien ne peut
+  // appeler ne soigne personne.
+  meinFahrzeug, meineFahrzeugProtokolle,
 } from "./logic.js";

@@ -435,7 +435,7 @@ import { useMaterialMenueQuellen, useMaterialVorschauQuellen } from "../modules/
 // que le bureau signe le fil de chantier de son NOM et pas de son rôle.
 import { seedeDemoChat, chatRepository, dispoIch, wocheZuKonvId } from "../modules/chat/index.js";
 import { seedeDemoDateien } from "../modules/dateien/index.js";
-import { FuhrparkWaechter, FahrzeugProtokollSheet, useFuhrpark, fuehrerscheinStatus, useFuhrparkVorschauQuellen, fuhrparkRepository } from "../modules/fuhrpark/index.js";
+import { FuhrparkWaechter, FahrzeugProtokollSheet, useFuhrpark, fuehrerscheinStatus, useFuhrparkVorschauQuellen, fuhrparkRepository, meinFahrzeug, meineFahrzeugProtokolle } from "../modules/fuhrpark/index.js";
 // U0.2 : maPlanbar / funktionenVon / PRUEF_LABEL ne sont plus importes ici —
 // la regle des documents a quitte le monolithe avec la porte unique.
 // 01.10.2026 · W7 (Wortlaut 259) — `funktionenRepository` : la SEULE écriture
@@ -20412,7 +20412,7 @@ function MaFahrzeugPanel({me,toast,sichtbar,fzDeepId,onFzConsumed,nurLesen=false
     else if(fp.fahrzeuge&&fp.fahrzeuge.length)toast&&toast(tt("Fahrzeug nicht gefunden"),"err");
     if(fp.fahrzeuge&&fp.fahrzeuge.length)onFzConsumed&&onFzConsumed();
   },[fzDeepId,fp.laedt,fp.fahrzeuge]);
-  const meins=(fp.fahrzeuge||[]).find(f=>f.mitarbeiterId===me?.id)||null;
+  const meins=(meinFahrzeug(fp,me&&{id:me.id,name:me.name})||{}).fahrzeug||null; // ABW-FUHRPARK-03 : le miroir d abord, puis l Ubernahme signee
   // 15.10.2026 (LAUF 4, D-IDEM — forme (a)) — LA CLEF DU SIGNALEMENT DE PANNE.
   // UN geste = UNE clef : elle se frappe quand la boite a dit oui, elle sert a
   // tous les essais de CE signalement, et elle retombe a son succes comme a
@@ -20504,7 +20504,7 @@ function MaFahrzeugPanel({me,toast,sichtbar,fzDeepId,onFzConsumed,nurLesen=false
           <button className="btn-ghost sm" {...gesperrt} onClick={fahrzeugAnfragen}>🙋 {tt("Fahrzeug anfragen")}</button>
         </div>
       </div>:<div>
-        <div className="hint">{tt("Aktuell ist dir kein Fahrzeug zugeordnet — zum Übernehmen den QR-Code am Fahrzeug scannen.")}</div>
+        <div className="hint">{meineFahrzeugProtokolle(fp,me&&{id:me.id,name:me.name}).length?tt("Für dich liegt ein Übergabeprotokoll im Fahrzeugpostfach — im System ist dir aber noch kein Fahrzeug zugeordnet. Melde dich beim Fuhrpark."):tt("Aktuell ist dir kein Fahrzeug zugeordnet — zum Übernehmen den QR-Code am Fahrzeug scannen.")}</div>
         <div className="kf-lt-akt" style={{marginTop:8}}>
           <button className="btn-prim" style={{width:"auto"}} {...gesperrt} onClick={fahrzeugAnfragen}>🙋 {tt("Fahrzeug anfragen")}</button>
         </div>

@@ -1,6 +1,8 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 25.10.2026 - SIM5 lot abw-fuhrpark-03 : la phrase de repli de MEIN FAHRZEUG quand le protocole est PAPIER (App.jsx, MaFahrzeugPanel)
+    "Für dich liegt ein Übergabeprotokoll im Fahrzeugpostfach — im System ist dir aber noch kein Fahrzeug zugeordnet. Melde dich beim Fuhrpark.": "Un procès-verbal de remise vous concernant se trouve dans la boîte aux lettres du véhicule - mais dans le système, aucun véhicule ne vous est encore attribué. Adressez-vous au Fuhrpark.",
     // 24.10.2026 - SIM5 lot postfach-profile : le selecteur de sous-Postfach de la cloche (PostfachWahl.jsx)
     "Allgemeines Postfach": "Boîte générale",
     "mein Postfach": "ma boîte",
@@ -13956,6 +13958,8 @@ export default {
     "Prüfungsschein für Hausfunktion angelegt": "Prüfungsschein créé pour une fonction maison",
   },
   "en": {
+    // 25.10.2026 - SIM5 lot abw-fuhrpark-03 : la phrase de repli de MEIN FAHRZEUG quand le protocole est PAPIER (App.jsx, MaFahrzeugPanel)
+    "Für dich liegt ein Übergabeprotokoll im Fahrzeugpostfach — im System ist dir aber noch kein Fahrzeug zugeordnet. Melde dich beim Fuhrpark.": "A handover protocol for you is in the vehicle mailbox - but no vehicle is assigned to you in the system yet. Please contact the Fuhrpark.",
     // 24.10.2026 - SIM5 lot postfach-profile : le selecteur de sous-Postfach de la cloche (PostfachWahl.jsx)
     "Allgemeines Postfach": "General inbox",
     "mein Postfach": "my inbox",
@@ -27890,6 +27894,8 @@ export default {
     "Prüfungsschein für Hausfunktion angelegt": "Prüfungsschein created for a custom function",
   },
   "tr": {
+    // 25.10.2026 - SIM5 lot abw-fuhrpark-03 : la phrase de repli de MEIN FAHRZEUG quand le protocole est PAPIER (App.jsx, MaFahrzeugPanel)
+    "Für dich liegt ein Übergabeprotokoll im Fahrzeugpostfach — im System ist dir aber noch kein Fahrzeug zugeordnet. Melde dich beim Fuhrpark.": "Sizin için bir teslim tutanağı araç posta kutusunda bulunuyor - ancak sistemde size henüz bir araç atanmadı. Lütfen Fuhrpark ile iletişime geçin.",
     // 24.10.2026 - SIM5 lot postfach-profile : le selecteur de sous-Postfach de la cloche (PostfachWahl.jsx)
     "Allgemeines Postfach": "Genel posta kutusu",
     "mein Postfach": "benim posta kutum",
@@ -41824,6 +41830,8 @@ export default {
     "Prüfungsschein für Hausfunktion angelegt": "Ev fonksiyonu için Prüfungsschein oluşturuldu",
   },
   "pl": {
+    // 25.10.2026 - SIM5 lot abw-fuhrpark-03 : la phrase de repli de MEIN FAHRZEUG quand le protocole est PAPIER (App.jsx, MaFahrzeugPanel)
+    "Für dich liegt ein Übergabeprotokoll im Fahrzeugpostfach — im System ist dir aber noch kein Fahrzeug zugeordnet. Melde dich beim Fuhrpark.": "W skrzynce pocztowej pojazdu znajduje się protokół przekazania dla Ciebie - ale w systemie nie przypisano Ci jeszcze żadnego pojazdu. Zgłoś się do Fuhrpark.",
     // 24.10.2026 - SIM5 lot postfach-profile : le selecteur de sous-Postfach de la cloche (PostfachWahl.jsx)
     "Allgemeines Postfach": "Skrzynka ogólna",
     "mein Postfach": "moja skrzynka",
@@ -55764,6 +55772,8 @@ export default {
     "Prüfungsschein für Hausfunktion angelegt": "Utworzono Prüfungsschein dla funkcji własnej",
   },
   "ro": {
+    // 25.10.2026 - SIM5 lot abw-fuhrpark-03 : la phrase de repli de MEIN FAHRZEUG quand le protocole est PAPIER (App.jsx, MaFahrzeugPanel)
+    "Für dich liegt ein Übergabeprotokoll im Fahrzeugpostfach — im System ist dir aber noch kein Fahrzeug zugeordnet. Melde dich beim Fuhrpark.": "Pentru tine există un proces-verbal de predare în cutia poștală a vehiculului - dar în sistem nu ți-a fost atribuit încă niciun vehicul. Adresează-te la Fuhrpark.",
     // 24.10.2026 - SIM5 lot postfach-profile : le selecteur de sous-Postfach de la cloche (PostfachWahl.jsx)
     "Allgemeines Postfach": "Cutie generală",
     "mein Postfach": "cutia mea",
