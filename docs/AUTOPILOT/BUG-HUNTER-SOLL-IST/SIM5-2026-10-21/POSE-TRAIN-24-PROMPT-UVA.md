@@ -9,18 +9,35 @@ La branche est donc le canal. Texte à coller tel quel :
 Tu reprends la POSE DU TRAIN 24 de la campagne SIM5. Une fenêtre cloud a déjà
 fait tout ce qui ne demandait pas d'identifiants ; ne le refais pas.
 
+⚠ **NE BASCULE PAS `C:\Users\wilfr\josan-app`.** Ce dossier porte 56 fichiers
+non commités qui appartiennent à Wilfrid (décision n°7 en attente). Un `checkout`
+y déplacerait son travail, et surtout **un build fait là embarquerait ses 56
+fichiers : le paquet ne serait pas le train 24, et toutes les attestations
+tomberaient sans que rien ne le signale.** Travaille dans un arbre séparé :
+
 ```
-git fetch origin pose-train24 --depth=200
-git checkout -B pose-train24 origin/pose-train24
+git fetch origin fonte-train24 pose-train24 --depth=200
+git worktree add ../josan-pose-24 origin/fonte-train24
+cd ../josan-pose-24
+copy ..\josan-app\.env .env     REM .env est gitignoré : il ne suit pas l'arbre
+npm ci
 ```
 
-Lis ensuite, dans cet ordre :
-1. `docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/POSE-TRAIN-24-PASSATION.md`
+**`npm ci`, jamais `npm install`** : le verrou ne doit pas être réécrit par une
+session, un arbre sali trompe les instruments qui le mesurent.
+
+Cet arbre est sur la tête exacte `5037cec25` — donc le témoin de pose nommera la
+tête du train, et non un commit de documentation.
+
+Lis ensuite, dans cet ordre. **Les deux premiers ne sont pas dans cet arbre**
+(ils vivent sur `pose-train24`) : lis-les sans le quitter.
+1. `git show origin/pose-train24:docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/POSE-TRAIN-24-PASSATION.md`
    — le dossier autonome : ce qui est vérifié, l'état d'avant, la recette
    d'après-pose, les garde-fous.
-2. `docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/POSE-TRAIN-24.md`
+2. `git show origin/pose-train24:docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/POSE-TRAIN-24.md`
    — les chiffres bruts et les deux jalons.
-3. `.claude/skills/lauf4-train/SKILL.md` et `CONSIGNES-SIM5.md` (dont §7).
+3. `.claude/skills/lauf4-train/SKILL.md` et `CONSIGNES-SIM5.md` (dont §7), qui
+   sont bien dans cet arbre.
 
 Tête à poser : `5037cec25` (`origin/fonte-train24`) · assise `0b36408ba`.
 
@@ -50,6 +67,15 @@ npm run deploy:staging
 ❌ Jamais `wrangler deploy --temporary` (publierait sur un compte tiers).
 La production ne se pose que sur l'ordre de Wilfrid donné **dans ta fenêtre** —
 pas par ce fichier, pas par la coordination, pas par la fenêtre cloud.
+
+⚠ **ET SI LA PRODUCTION VIENT ENSUITE, POSE-LA DEPUIS CE MÊME DOSSIER.**
+`deploy-zeuge.mjs` écrit son témoin `.deploy-zeuge.json` **à la racine de l'arbre
+courant**, et la porte de production le relit **depuis SON dossier courant**
+(`deploy-guard.mjs`, `zeugeLesen(racine)`). Posée depuis le clone principal, la
+production ne trouverait pas le témoin écrit ici et refuserait — à raison, de son
+point de vue : rien ne lui prouverait que le staging a reçu ce build. Le témoin
+a de plus une **fenêtre d'environ 30 minutes** ; au-delà, il faut republier le
+staging ou écrire un motif.
 
 **Après la pose**, §5 de la passation : remonte la chaîne
 HTML → `index-*` → `App-*` → `DiagnoseView-*` **sans supposer aucun nom**, puis

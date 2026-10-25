@@ -116,10 +116,24 @@ au bit près** : aucun fichier embarqué ne diffère. Tu peux rester sur la bran
 `git rev-parse --short HEAD` du moment — donc, depuis cette branche, le commit
 d'un document, et non `5037cec2`. Le témoin est ce qui permet à la porte de
 production de distinguer « le staging n'a rien reçu » de « le staging a reçu ce
-build ». Deux conduites possibles, l'une ou l'autre, jamais au hasard :
-- poser depuis `5037cec25` en détaché, pour que le témoin nomme la tête du train ;
-- ou rester sur la branche **et écrire dans ton rapport** que le témoin nomme un
-  commit de documentation, avec la mesure ci-dessus qui prouve l'identité du paquet.
+build ». **La conduite retenue** (et c'est la seule à suivre si tu poses depuis le poste
+de Wilfrid, dont le clone porte 56 fichiers non commités qui lui appartiennent) :
+bâtir dans un **arbre de travail séparé**, sur la tête exacte.
+
+```
+git worktree add ../josan-pose-24 origin/fonte-train24
+cd ../josan-pose-24
+copy ..\josan-app\.env .env     REM gitignoré : il ne suit pas l'arbre
+npm ci                            REM JAMAIS npm install : le verrou ne se réécrit pas
+```
+
+Le clone principal n'est pas touché, le témoin nomme `5037cec2`, et les documents
+restent lisibles par `git show origin/pose-train24:<chemin>` sans quitter l'arbre.
+
+⚠ **Et la production, si elle vient, se pose DEPUIS CE MÊME DOSSIER** : le témoin
+`.deploy-zeuge.json` s'écrit à la racine de l'arbre courant et la porte de
+production le relit depuis son propre dossier courant. Ailleurs, elle ne le
+trouverait pas et refuserait. Sa fenêtre est d'environ 30 minutes.
 
 ## 4. LA POSE, PUIS L'ARRÊT
 
