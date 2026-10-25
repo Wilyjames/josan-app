@@ -248,3 +248,45 @@ c'est lui qui empêche la boîte de s'empiler.
 **État D3 : 26 des 28 cellules ont un verdict.** Restent 2 —
 `fahrgemeinschaftenRepository.durchgefuehrtSetzen` RÜCKWEG (11-28:682) et
 `todoRepository.aufgabeErinnerungenSenden` RÜCKWEG (12-08:203).
+
+## 25.10, D3 ⑪ — les deux derniers RÜCKWEG : deux phrases que le résolveur ne sait pas lire
+
+`src/__tests__/lauf4/gs0-d3-deux-phrases-que-le-resolveur-ne-sait-pas-lire.test.js` (4/4).
+**Aucune ligne de produit modifiée.**
+
+Dans les deux cas l'aller a réussi et c'est l'appel de l'INVERSE qui se fait refuser, parce que
+la recette décrit sa donnée au lieu de la porter :
+- **`todoRepository.aufgabeErinnerungenSenden`** — `aufgabeId: "{id de l'Aufgabe du Lohn échue le
+  07.12.}"`. `listeDerTor` essaie `uebersicht` EN PREMIER, et `todo/repository.js:64` dit
+  `async uebersicht() { return koordinationRepository.uebersicht(); }` : le champ `aufgabeId`
+  reçoit l'identifiant d'un enregistrement de **koordination**, et la porte sœur répond à juste
+  titre « keine Erinnerung offen ». C'est mot pour mot la cause que l'auteur du résolveur avait
+  déjà nommée pour `unterkunftRepository.nachfassBestaetigen`.
+- **`fahrgemeinschaftenRepository.durchgefuehrtSetzen`** — `id: "{id de la Fahrgemeinschaft
+  Bestätigt VT2609-B01 Frankfurt du 2026-11-28 (m03 + m04 + m05)}"`. Des quatre indices du
+  résolveur (homme, chantier, montant, nom cité), l'indice d'homme est **inerte** sur une
+  Fahrgemeinschaft (GS③ a essayé de l'armer et a retiré l'essai après mesure), et la date comme
+  le statut n'ont aucun lecteur. Joué : sur un parc à deux Fahrgemeinschaften du même chantier,
+  le résolveur prend **l'autre**. Témoin : la porte accepte parfaitement l'identifiant décrit, et
+  refuse à juste titre ce qui n'est pas une Fahrgemeinschaft.
+
+Les deux remèdes sont chez **K2** (`banc/aufrufer.mjs`) et aucun n'est d'une ligne : choisir la
+méthode de lecture d'après le CHAMP résolu (ou la déclarer en fiche) ; savoir lire une date et un
+statut. Un **injouable nommé** vaudrait mieux que ces deux rouges.
+
+---
+
+# D3 TERMINÉ — **28 des 28 cellules ont un verdict**
+
+**Corrections de produit (2 défauts d'app réels, bancs rouges d'abord, témoins sur la base) :**
+la clef `clientRequestId` portée par l'écran sur trois composants `unterkunft` + le journal qui
+nommait un rôle au lieu d'une personne (`FuhrparkBereich.jsx`, `App.jsx` 1:1) — et
+`urlaubSpeichern`, où un champ intouché désarmait la garde du double clic (deux jours de congé par
+clic, 405 tests de la maison verts après).
+**Tout le reste est instruit et nommé, sans toucher au produit** : 26 cellules dont les causes se
+répartissent entre **K2** (résolution des phrases, ordre des méthodes de lecture, gestes qui
+portent un rôle comme auteur), **M4/K12** (le contrôle ⑩ aveugle au retrait et au repost ; les
+arguments rejoués avant le retrait du droit ; les fiches sans `lesen` ni condition déclarée),
+**K3** (le monde : une Belegung sans `maId`, pas de personne pour le QM), le **balayage lui-même**
+(une cellule NOTIFICATION attribuée à la mauvaise porte) et **une décision de produit** que la
+maison n'a jamais écrite (que signe un compte de rôle ?).
