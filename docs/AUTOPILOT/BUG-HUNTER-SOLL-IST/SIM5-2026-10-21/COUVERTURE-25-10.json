@@ -3141,6 +3141,14 @@
   "S141-M0x/S142-M0x (10 instances du referentiel) jamais mesures par salarie ; S5 rend un verdict sur deux verifications bureau uniques du meme nom, sans mapping",
   "S141-S144 : S2B dit qu'elles appartiennent toutes a p-rolle-chefin (S1) ; S5 les mesure sous ses propres comptes — contradiction de perimetre non resolue",
   "X04-CLOSED-MONTH : 1 ID, verdicts par domaine disperses (Fuhrpark PASS, Kraftstoff refus correct, Material ambigu, Lohn bloque en amont) — non ferme globalement",
-  "X02-WRONG-ACTOR : mixte (b PASS, c non rejoue, a BLOCKED_ENV inchange)"
- ]
+  "X02-WRONG-ACTOR : mixte (b PASS, c non rejoue, a BLOCKED_ENV inchange)",
+  "RUN/ist/profils-80.json n'existe sur AUCUNE des 12 branches : la consolidation finale des 80 controles (confiee a S3 par PERIMETRES-SIM5.md) n'a jamais ete ecrite, par S3 ni par aucune des 4 autres lignes qui en tiennent une part"
+ ],
+ "grand_scenario_15_korrektur_lohn_hors_denominateurs": {
+  "desc": "Grand scenario n15 - Lohn complet (ANFORDERUNGEN-WORTLAUT.md:3178), hors du contrat des 436 etapes : aucune de ses 8 lignes n'a d'ID dans paket/02-SOLL-144-ETAPES.json",
+  "source": "sim5-korrektur-lohn@7771d0a42 (25.10, build index-BmqQyz9R.js)",
+  "constat": "0 des 8 lignes du scenario n'a d'instance jouable",
+  "cause": "BLANC-KORREKTUR-LOHN-S15-AUCUNE-SCHICHT-01 : S028 (affectation du personnel) non posee, aucune Schicht KW43/44/45 pour M01-M05 ; meme chaine S028 qui bloque deja 14 etapes + 5 oracles ailleurs dans ce document",
+  "blanc_decision_annexe": "BLANC-KORREKTUR-LOHN-S15-LIGNE-3-SANS-REGLE-01 : ligne 3 du scenario sans regle de calcul dans statusWirkung, decision Wilfrid attendue avant toute instance"
+ }
 }

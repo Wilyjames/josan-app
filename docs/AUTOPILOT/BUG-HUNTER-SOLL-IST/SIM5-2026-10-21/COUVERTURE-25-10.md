@@ -151,6 +151,14 @@ que de trancher à leur place :
    0 fuite) qu'elle ne redémontre pas le 24.10. Sous-cas (a) refus avant
    écriture réelle : **BLOCKED_ENV inchangé**. Un seul ID pour trois
    sous-preuves d'âge différent — laissé NOT_RUN/mixte plutôt que fermé.
+6. **`RUN/ist/profils-80.json` n'existe sur AUCUNE des douze branches
+   dépouillées.** `PERIMETRES-SIM5.md` confie à S3 la consolidation finale
+   des 80 contrôles profil × salarié dans ce fichier ; S3
+   (`sim5-remesure-s3@538c74091`) ne l'a pas écrit, et aucune des quatre
+   autres lignes qui tiennent une part des 80 (S2, S2B, S4, S5, S5B) ne l'a
+   fait à sa place. Ce n'est pas seulement un NOT_RUN d'instance : c'est le
+   geste de consolidation lui-même qui manque, indépendamment de ce que ce
+   document rassemble ici à la main.
 
 ## ① Ce qui reste NOT_RUN, nommé, groupé par cause
 
@@ -301,6 +309,24 @@ unterkunft, bestätigungen, bouton Plan senden), **hors du contrat des 436
 | La semaine Plan senden s'ouvre le dimanche, pas le lundi de Berlin | **Fermé** sur `origin/kw44-releve@bee692b87` | idem |
 | Le bouton Plan senden affirme à tort « Alle Eingeplanten haben den Plan erhalten » | **Fermé** sur `origin/kw44-releve@bee692b87` | idem |
 | Le miroir serveur de la Weg-Toleranz (migration RPC) est écrit mais **non joué** | **Ouvert** | idem — `supabase/migrations/20261024150000_kraftstoff_weg_toleranz_rpc.sql`, non appliqué sur le staging |
+
+### Hors des 4 dénominateurs, mais réel — `sim5-korrektur-lohn`, Grand scénario n°15
+
+Ordre de d2/Wilfrid du 25.10 : mesurer le « Grand scénario n°15 — Lohn
+complet », une exigence nommée dans `ANFORDERUNGEN-WORTLAUT.md:3178`, **hors
+du contrat des 436 étapes** (aucune de ses huit lignes n'a d'ID dans
+`paket/02-SOLL-144-ETAPES.json`) — à ne pas confondre avec une fermeture
+d'instance SIM5.
+
+| Constat | État | Source |
+|---|---|---|
+| 0 des 8 lignes du scénario n'a d'instance jouable | **Bloqué en amont** | `sim5-korrektur-lohn@7771d0a42` (25.10, build `index-BmqQyz9R.js`) — cause tracée à l'écran : aucune Schicht sur KW43/44/45 pour M01-M05 (recherche nominative 0/16, `/monat` vide, KW45 « Keine Schichten ») |
+| Cause amont nommée | `BLANC-KORREKTUR-LOHN-S15-AUCUNE-SCHICHT-01` | même source — S028 (affectation du personnel) non posée ; propriétaires `p-rolle-einsatzleiter`/`p-rolle-master`, et `p-rolle-verwaltung` pour la ligne ⑧ du scénario |
+| Ligne ③ du scénario sans règle de calcul dans le code | `BLANC-KORREKTUR-LOHN-S15-LIGNE-3-SANS-REGLE-01` | idem — pas un défaut mesuré, un trou de règle métier lu au code ; décision à prendre par Wilfrid avant toute instance (déjà listé en écart candidat ci-dessus) |
+
+Ce scénario dépend de la même chaîne S028 qui bloque déjà 14 étapes et 5
+oracles ailleurs dans ce document (voir ① « Bloqué en amont ») : sa
+réouverture n'est pas un geste séparé, c'est la même cause.
 
 ## ③ Détail des verdicts posés, instance par instance, avec leur source
 
