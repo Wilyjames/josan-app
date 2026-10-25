@@ -1,5 +1,39 @@
 # ABW-S013-S017-S019-S020-PERSISTANCE — correctif
 
+> ## ⚠ AMENDEMENT DU 25.10 — mesuré par le geste sur staging, correctif en ligne
+>
+> **Ce correctif n'est pas le correctif de cet écart-ci, et il ne faut pas
+> le présenter comme tel.**
+>
+> Mesure du 25.10 sur staging, ce correctif servi (`storage-Dd9GkW6m.js`,
+> littéral « Lesen hat nicht geantwortet » vérifié) : le geste S013
+> **réussit et persiste** — `PATCH /rest/v1/app_state` clef
+> `state:verwaltung` → **200**, toast « ✓ Dokument gespeichert », document
+> retrouvé après rechargement complet. Mais il met **~20 s à 111 s**, et
+> toutes les mesures antérieures abandonnaient après **1,5 s** (relevé du
+> 24.10) ou **4 s** (ma première passe). Le défaut tel qu'enregistré —
+> « l'écriture ne part jamais, zéro requête réseau » — **n'est donc pas
+> reproductible**.
+>
+> Je ne peux pas davantage prétendre que ce correctif a débloqué quoi que ce
+> soit : **aucune mesure d'avant n'a jamais attendu assez longtemps** pour
+> savoir si le geste aboutissait déjà sans lui.
+>
+> Ce que ce correctif vaut, et il le vaut toujours : il ferme un trou
+> **réel et prouvé au banc** — une lecture qui ne répond jamais garait la
+> file d'écriture d'une clef pour toujours, en silence (4 rouges / 6 verts
+> sans lui, 10 verts avec ; suite entière au socle). Ce trou existe
+> indépendamment de cet écart, et rien dans la mesure du 25.10 ne le dément.
+> Mais il n'est pas démontré qu'il ait jamais été déclenché en vrai.
+>
+> **Le vrai sujet pour l'écart est désormais la LATENCE de l'écriture
+> Verwaltung, pas son absence.** Piste mesurée, non conclue : rafale de
+> collisions et de renvois sur `state:eventlog`,
+> `state:eventlog_archiv_tag_*`, `state:notifv2` pendant le geste.
+>
+> Preuves et détail : `REMESURE-25-10/KW45/06-TEMPS4-CORRECTION.md`
+> (branche `sim5-kw45-deblocage`).
+
 **Lot** : `lot-verwaltung-persistenz` (depuis `pose-train18` @ `2cdf65ee0`)
 **Date** : 25.10.2026
 **Méthode imposée** : banc rouge d'abord, correctif minimal, banc vert, témoin avant/après.
