@@ -1,4 +1,17 @@
-# Temps ④ — re-mesure PAR LE GESTE, correctif en ligne : **ROUGE**
+# Temps ④ — re-mesure PAR LE GESTE, correctif en ligne : ~~**ROUGE**~~
+
+> ## ⚠ CE VERDICT EST FAUX — voir [`06-TEMPS4-CORRECTION.md`](06-TEMPS4-CORRECTION.md)
+>
+> Le ROUGE ci-dessous est **un artefact de ma mesure**. J'ai attendu 4 s
+> après Speichern puis rechargé la page, ce qui abandonne l'écriture en vol.
+> Le geste **réussit et persiste** : toast « ✓ Dokument gespeichert », PATCH
+> `app_state` clef `state:verwaltung` → 200, document retrouvé après
+> rechargement complet. Il met simplement **~20 s à 111 s**.
+>
+> Le document reste ici tel qu'il a été poussé, parce qu'il a été poussé —
+> mais il ne faut pas s'y fier. La partie §2 (« le relevé réseau déplace la
+> question ») reste utile : elle a mené à la mesure par clef qui a tout
+> tranché.
 
 **Mesuré le** : 25.10.2026 09:35 UTC · **Build servi** : `index-BpVJWF4F.js`
 (bundle `storage-Dd9GkW6m.js`) · **Staging uniquement**
