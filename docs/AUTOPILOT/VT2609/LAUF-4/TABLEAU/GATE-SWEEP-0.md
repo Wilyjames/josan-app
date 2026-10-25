@@ -91,3 +91,25 @@ deja ») — elle était fausse, elle devient vraie.
 **Les deux cellules devraient verdir au prochain rejeu** (le joueur rejoue avec le même `basis`) ;
 si elles ne verdissent pas, le joueur rafraîchit `basis` entre les deux appels et la cellule
 passe à K2 — la mesure tranchera, pas moi.
+
+## 25.10, D3 ⑤ — `aktenRepository.konsolidieren` LIVE RIGHT REMOVED : la porte a raison
+
+`src/__tests__/lauf4/gs0-d3-un-droit-retire-apres-la-construction-ne-retire-rien.test.js` (5/5).
+**Aucune ligne de produit modifiée.**
+
+La garde existe (`projekte/repository.js:255`) et c'est l'idiome posé le 18.10 pour cette porte
+même : *absent = l'ambiant, nommé = ce qui est nommé*. Mesuré dans les trois sens : surcharge
+**nommée** → refus ; champ **absent** → la porte lit l'ambiant → refus ; `schreibRechte: null`
+**nommé** → la porte juge la matrice d'usine (`akte` ouvert aux quinze, `roles.js:1586`) et écrit.
+Et c'est le troisième chemin que le banc emprunte : le contrôle rejoue `k.built`, construit AVANT
+`setSchreibRechteAktuell` (clause ④ : l'ordre des deux lignes de `pruefer.mjs`, et le champ de
+session qui lit l'ambiant à la construction, `aufrufer.mjs`). **Le retrait n'atteint jamais la
+porte.** Le retrait lui-même est bien formé (clause ⑤ : le reste n'est pas vide, donc pas de
+repli « surcharge inexploitable »).
+
+Remède chez **M4/K12** (`banc/pruefer.mjs` : reconstruire les arguments après le retrait, comme
+WRONG ACTOR reconstruit déjà sous une autre session) ou chez **K2** (`banc/aufrufer.mjs` : lire le
+champ de session paresseusement, à l'appel). **Fausse réparation nommée :** passer la porte de
+`=== undefined` à `== null` rendrait inatteignable le cas « aucune surcharge posée » et effacerait
+le correctif du 18.10 en croyant le prolonger. Toute porte qui reçoit `schreibRechte` comme champ
+de session est exposée au même décalage — la famille se mesure au rejeu, pas par déduction.
