@@ -563,3 +563,60 @@ lit `e.grund` du journal du geste rejoué, et le geste porte bien son `grund` da
 le joue pas moi-même — le train le dira.
 
 **État D2 : 4 des 10 cellules ont un verdict.**
+
+## D2 ② — les deux portes du verrou, jugées comme si elles écrivaient dedans (CLOSED MONTH)
+
+**Banc** : `src/__tests__/lauf4/gs0-d2-les-deux-portes-du-verrou-jugees-comme-si-elles-ecrivaient-dedans.test.js` — 4/4.
+**Preuves** : `BEWEIS-BANC-2026-12-03.jsonl:413` (`bueroRepository.monatOeffnen`) et
+`BEWEIS-BANC-2026-12-04.jsonl:450` (`zeitbefundRepository.abrechnungNachtragen`) — le même motif au mot
+près : `erwartet: refus / erhalten: ok`, « 2026-12 clos, l'écriture datée de 2026-12 passe »,
+`mesure: { monat: "2026-12", … }`.
+
+**CLOSED MONTH pose la bonne question — pour une autre sorte de porte.** Sa doctrine, dans ses propres
+mots (`kontrollen.mjs:423`) : « après la clôture de novembre, une écriture datée de novembre est
+refusée ». Ces deux portes ne sont pas de celles qui écrivent DANS le mois. **Joué, dans les deux
+sens** :
+
+| porte | mois OUVERT | mois CLOS |
+|---|---|---|
+| `bueroRepository.monatOeffnen` | refus « Büro-Monat 2026-11 ist nicht geschlossen. » | elle écrit (`status: "offen"`) |
+| `zeitbefundRepository.abrechnungNachtragen` | refus `NACHTRAG_MONAT_OFFEN` | elle écrit (`art: "abrechnung"`, 360 min) |
+
+L'une est la **clef** du verrou, l'autre **n'existe que derrière lui** (décision 40). Écrire après la
+clôture n'est pas leur défaut : c'est leur raison d'être. Le verdict juste est NICHT_SPIELBAR avec le
+code que le contrôle sait déjà lire — `if (["M0", "M3"].includes(s.code))`, « la porte est le verrou,
+ou le verrou appartient à la porte qui l'appelle » (`pruefer.mjs:404`).
+
+**Et le mois jugé n'est même pas celui du geste.** `monatDes` (`pruefer.mjs:300`) ne lit qu'un champ :
+
+```js
+const monatDes = (k) => String((k.geste.eingabe && k.geste.eingabe.datum) || k.tag).slice(0, 7);
+```
+
+Les deux gestes nomment leur mois autrement — `eingabe.monat: "2026-11"` pour le Büro,
+`eingabe.tag: "2026-11-26"` pour le Nachtrag — et aucun ne s'appelle `datum`. Le repli prend donc
+`k.tag`, **le jour du jeu** : d'où `2026-12` dans les deux mesures. Rien ne le rattrape en amont :
+`kontrollParameter` n'a que **deux** branches, RÜCKWEG (`:1256`) et LIVE RIGHT REMOVED (`:1269`) —
+aucune pour CLOSED MONTH, donc `k.param("CLOSED MONTH").monat` est toujours vide.
+
+**Les fiches l'avaient écrit, et le contrôle ne les lit pas.** Chacune porte un essai CLOSED MONTH
+nommé (`f.monat`) :
+- `monatOeffnen` — essai sur novembre, `motif: "Büro-Monat {monat} ist nicht geschlossen."`, et le
+  `hinweis` « l'essai se joue **entre le 26.11 et le 02.12**, novembre n'étant pas encore clos ». Le
+  geste a été joué le **03.12**, le lendemain de la clôture : la fenêtre est dépassée d'un jour, et
+  `kontrollen.mjs:1155` l'explique — le jour de l'essai est forcé à `TAGE.monatZu`, pas pris de la fiche.
+- `abrechnungNachtragen` — `motif: null`, et le `zweifel` dit pourquoi : « cette porte n'existe QUE
+  pour un mois déjà clos … c'est son usage normal, donc **aucun refus « motif » à montrer ici** ». La
+  fiche déclare qu'il n'y a rien à refuser ; le contrôle exige quand même un refus.
+
+**Propriétaire du remède** : **M4/K12** pour le mois (que `monatDes` lise aussi `eingabe.monat` et
+`eingabe.tag`, ou qu'une branche `kontrollParameter` nomme le mois comme pour les deux autres
+contrôles) et **K2/K4** pour le code (ces deux portes appartiennent au verrou : M0/M3).
+**Aucune ligne de produit ne change**, et surtout pas ces deux gardes.
+
+**Ce que ce banc ne dit pas** : combien d'autres cellules CLOSED MONTH sont jugées sur le mois du jour
+de jeu. Je n'en joue que deux. Mais la cause se compte sans rejouer — toute fiche dont l'entrée nomme
+son mois autrement que `datum` est exposée, et `abschlussRepository.oeffnen` (fiche l.1624,
+`eingabe.monat: "2026-10"`, `tag: "2026-11-26"`) en est une.
+
+**État D2 : 6 des 10 cellules ont un verdict.**
