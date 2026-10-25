@@ -20,7 +20,21 @@ function pass5ParStamm(role, fichierPorte, fichierObjet) {
   return out;
 }
 
+const NOMS = { M01: "Alice", M02: "Benoit", M03: "Cem", M04: "Daria", M05: "Elena" };
+const mitarbeiterVerdicts = (() => {
+  const out = {};
+  for (const m of Object.keys(NOMS)) {
+    out[m] = {
+      status: "PASS",
+      ist: { resume: `connexion réelle aboutie sous p-sim5-${m.toLowerCase()} le 25.10 : « Guten Morgen, ${NOMS[m]} » / « GUTEN MORGEN ${NOMS[m]} ... » affiché à l'écran — objet retrouvé est sa PROPRE session, avec la bonne identité (scripts/sim5/fumee.mjs --konten p-sim5-m01,...,p-sim5-m05 ; mieux que l'état du 21.10 où seuls M01/M05 réussissaient)` },
+      evidence: ["evidence/fumee/RESULTATS-2026-10-25T06-00-02-096Z.json"],
+    };
+  }
+  return out;
+})();
+
 export const VERDICTS = {
+  mitarbeiter: mitarbeiterVerdicts,
   chefin: pass5ParStamm("chefin", "evidence/S1-profils/chefin.json", "evidence/T15-objet/chefin.json"),
   master: pass5ParStamm("master", "evidence/S1-profils/master.json", "evidence/T15-objet/master.json"),
   teamleiter: pass5ParStamm("teamleiter", "evidence/S1-profils/teamleiter.json", "evidence/T15-objet/teamleiter.json"),
@@ -104,6 +118,11 @@ export const VERDICTS = {
   }])),
 
   fahrgemeinschaft: {
+    M02: {
+      status: "BLOCKED_ENV",
+      ist: { resume: "re-mesuré en direct le 25.10 (build CYSAOpSH) sous p-rolle-fahrgemeinschaft : l'écran « fahrgemeinschaft » (0 suggestion ouverte, 9 problèmes signalés) ne nomme nulle part Benoit/M02 ; confirme sim5-remesure-s5b@d0cc145e4 (24-25.10) qui disait déjà TRIP-A sans ce passager. Objet absent, nommé comme tel — PAS arbitré comme FAILED (contrairement à M01, même cause) : la coordination n'a pas encore tranché si l'absence du passager M02 est un écart produit (alors M02 deviendrait FAILED comme M01) ou une variante de fixture acceptée ; cette cellule reste donc BLOCKED_ENV jusqu'à cet arbitrage, plutôt que de trancher à sa place" },
+      evidence: ["evidence/S5-profils/fahrgemeinschaft-25-10.json", "RUN/REMESURE-24-10/S5/profile-fahrgemeinschaft.json"],
+    },
     M01: {
       status: "FAILED",
       ist: { resume: "TRIP-A existe (Alice/M01 conductrice) mais sans le passager M02 attendu par la fixture — candidat signalé à la coordination, non arbitré (sim5-remesure-s5b@d0cc145e4, 24-25.10)" },

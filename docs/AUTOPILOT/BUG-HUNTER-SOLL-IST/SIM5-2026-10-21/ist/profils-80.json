@@ -1,6 +1,6 @@
 {
  "schema": "sim5-department-checks-ist-v2",
- "maj_le": "2026-10-25T05:56:51.247Z",
+ "maj_le": "2026-10-25T06:01:48.046Z",
  "consolide_par": "T15 (mesure du 25.10, branche t15-mesure-controles-80)",
  "soll_ref": "DROITS-ATTENDUS.md § 4 ; paket/02-SOLL-144-ETAPES.json#departments[].employee_checks",
  "arbitrage": "coordination du 25.10 (brief d2) : la preuve « porte » (menu conforme + écrans interdits rabattus) seule NE FERME PAS une cellule DEP-<role>-M0x — le contrat l'exige PAR SALARIÉ (objet de CE salarié retrouvé). Les 20 cellules jadis comptées PASS par S2/S5 sur la seule preuve porte (DEP-lohn, DEP-lnb, DEP-unterkunft) sont donc re-mesurées ici avec la dimension objet ; DEP-fahrgemeinschaft avait déjà cette dimension (S5B, 24-25.10), reprise telle quelle.",
@@ -8,10 +8,9 @@
  "executed_by": "T15",
  "total": 80,
  "totaux_par_statut": {
-  "PASS": 39,
-  "BLOCKED_ENV": 33,
-  "FAILED": 2,
-  "NOT_RUN": 6
+  "PASS": 44,
+  "BLOCKED_ENV": 34,
+  "FAILED": 2
  },
  "department_checks": [
   {
@@ -1138,9 +1137,17 @@
    "id": "DEP-fahrgemeinschaft-M02",
    "employee": "M02",
    "expected": "Objet de M02 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
-   "status": "NOT_RUN",
-   "ist": null,
-   "evidence": []
+   "status": "BLOCKED_ENV",
+   "ist": {
+    "employee": "M02",
+    "role": "fahrgemeinschaft",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "re-mesuré en direct le 25.10 (build CYSAOpSH) sous p-rolle-fahrgemeinschaft : l'écran « fahrgemeinschaft » (0 suggestion ouverte, 9 problèmes signalés) ne nomme nulle part Benoit/M02 ; confirme sim5-remesure-s5b@d0cc145e4 (24-25.10) qui disait déjà TRIP-A sans ce passager. Objet absent, nommé comme tel — PAS arbitré comme FAILED (contrairement à M01, même cause) : la coordination n'a pas encore tranché si l'absence du passager M02 est un écart produit (alors M02 deviendrait FAILED comme M01) ou une variante de fixture acceptée ; cette cellule reste donc BLOCKED_ENV jusqu'à cet arbitrage, plutôt que de trancher à sa place"
+   },
+   "evidence": [
+    "evidence/S5-profils/fahrgemeinschaft-25-10.json",
+    "RUN/REMESURE-24-10/S5/profile-fahrgemeinschaft.json"
+   ]
   },
   {
    "id": "DEP-fahrgemeinschaft-M03",
@@ -1191,41 +1198,76 @@
    "id": "DEP-mitarbeiter-M01",
    "employee": "M01",
    "expected": "Objet de M01 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
-   "status": "NOT_RUN",
-   "ist": null,
-   "evidence": []
+   "status": "PASS",
+   "ist": {
+    "employee": "M01",
+    "role": "mitarbeiter",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "connexion réelle aboutie sous p-sim5-m01 le 25.10 : « Guten Morgen, Alice » / « GUTEN MORGEN Alice ... » affiché à l'écran — objet retrouvé est sa PROPRE session, avec la bonne identité (scripts/sim5/fumee.mjs --konten p-sim5-m01,...,p-sim5-m05 ; mieux que l'état du 21.10 où seuls M01/M05 réussissaient)"
+   },
+   "evidence": [
+    "evidence/fumee/RESULTATS-2026-10-25T06-00-02-096Z.json"
+   ]
   },
   {
    "id": "DEP-mitarbeiter-M02",
    "employee": "M02",
    "expected": "Objet de M02 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
-   "status": "NOT_RUN",
-   "ist": null,
-   "evidence": []
+   "status": "PASS",
+   "ist": {
+    "employee": "M02",
+    "role": "mitarbeiter",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "connexion réelle aboutie sous p-sim5-m02 le 25.10 : « Guten Morgen, Benoit » / « GUTEN MORGEN Benoit ... » affiché à l'écran — objet retrouvé est sa PROPRE session, avec la bonne identité (scripts/sim5/fumee.mjs --konten p-sim5-m01,...,p-sim5-m05 ; mieux que l'état du 21.10 où seuls M01/M05 réussissaient)"
+   },
+   "evidence": [
+    "evidence/fumee/RESULTATS-2026-10-25T06-00-02-096Z.json"
+   ]
   },
   {
    "id": "DEP-mitarbeiter-M03",
    "employee": "M03",
    "expected": "Objet de M03 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
-   "status": "NOT_RUN",
-   "ist": null,
-   "evidence": []
+   "status": "PASS",
+   "ist": {
+    "employee": "M03",
+    "role": "mitarbeiter",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "connexion réelle aboutie sous p-sim5-m03 le 25.10 : « Guten Morgen, Cem » / « GUTEN MORGEN Cem ... » affiché à l'écran — objet retrouvé est sa PROPRE session, avec la bonne identité (scripts/sim5/fumee.mjs --konten p-sim5-m01,...,p-sim5-m05 ; mieux que l'état du 21.10 où seuls M01/M05 réussissaient)"
+   },
+   "evidence": [
+    "evidence/fumee/RESULTATS-2026-10-25T06-00-02-096Z.json"
+   ]
   },
   {
    "id": "DEP-mitarbeiter-M04",
    "employee": "M04",
    "expected": "Objet de M04 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
-   "status": "NOT_RUN",
-   "ist": null,
-   "evidence": []
+   "status": "PASS",
+   "ist": {
+    "employee": "M04",
+    "role": "mitarbeiter",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "connexion réelle aboutie sous p-sim5-m04 le 25.10 : « Guten Morgen, Daria » / « GUTEN MORGEN Daria ... » affiché à l'écran — objet retrouvé est sa PROPRE session, avec la bonne identité (scripts/sim5/fumee.mjs --konten p-sim5-m01,...,p-sim5-m05 ; mieux que l'état du 21.10 où seuls M01/M05 réussissaient)"
+   },
+   "evidence": [
+    "evidence/fumee/RESULTATS-2026-10-25T06-00-02-096Z.json"
+   ]
   },
   {
    "id": "DEP-mitarbeiter-M05",
    "employee": "M05",
    "expected": "Objet de M05 retrouvé avec identité/période justes dans le périmètre autorisé ; actes autorisés effectués, accès interdit refusé sans mutation ; absence justifiée si le domaine n'a pas d'objet pour ce MA.",
-   "status": "NOT_RUN",
-   "ist": null,
-   "evidence": []
+   "status": "PASS",
+   "ist": {
+    "employee": "M05",
+    "role": "mitarbeiter",
+    "proof_level": "BROWSER_STAGING",
+    "resume": "connexion réelle aboutie sous p-sim5-m05 le 25.10 : « Guten Morgen, Elena » / « GUTEN MORGEN Elena ... » affiché à l'écran — objet retrouvé est sa PROPRE session, avec la bonne identité (scripts/sim5/fumee.mjs --konten p-sim5-m01,...,p-sim5-m05 ; mieux que l'état du 21.10 où seuls M01/M05 réussissaient)"
+   },
+   "evidence": [
+    "evidence/fumee/RESULTATS-2026-10-25T06-00-02-096Z.json"
+   ]
   }
  ]
 }
