@@ -32,6 +32,29 @@ async function attendre(page, selecteur, timeoutMs = 30000) {
   return wiederholtPruefen(async () => ({ ok: (await page.locator(selecteur).count()) > 0 }), { timeoutMs, taktMs: 800 });
 }
 
+/** La campagne joue la KW45 (02-06.11.2026, CONSIGNES-SIM5.md §281) — les
+ *  écrans « plan », « unbest » (entre autres) ouvrent par défaut sur la
+ *  semaine RÉELLE courante (KW43 le 25.10), qui ne porte aucun Einsatz des
+ *  cinq comptes de jeu. Sans ce réglage, S034/S036 ne trouvent rien à
+ *  mesurer — pas parce que l'app refuse, mais parce qu'on regarde la
+ *  mauvaise semaine (même motif que l'hypothèse notée pour S015/chapitre 3,
+ *  jamais vérifiée à l'époque — vérifiée et confirmée ici). */
+async function allerVersKW45(page) {
+  const picker = page.locator('[aria-label="Woche wählen"]').first();
+  const presente = await picker.count().then((n) => n > 0).catch(() => false);
+  if (!presente) return { ok: false, grund: "sélecteur de semaine absent sur cet écran" };
+  const estKnopf = await picker.evaluate((e) => e.classList.contains("jw-knopf"));
+  const knopf = estKnopf ? picker : picker.locator(".jw-knopf").first();
+  await knopf.click();
+  const option = page.locator('[role="option"]', { hasText: /KW\s*45\b/ }).first();
+  const dispo = await option.count().then((n) => n > 0).catch(() => false);
+  if (!dispo) { await page.keyboard.press("Escape").catch(() => {}); return { ok: false, grund: "KW45 absente des semaines proposées" }; }
+  const texte = await option.innerText().catch(() => null);
+  await option.click();
+  await page.waitForTimeout(600);
+  return { ok: true, semaine: texte };
+}
+
 // ------------------------------------------------------------
 //  S034 — p-rolle-einsatzleiter, /unbest.
 // ------------------------------------------------------------
@@ -162,6 +185,8 @@ async function s036(c) {
   await attendre(c.page, ".maapp, nav.tabbar");
   await c.page.goto(new URL("/ma/plan", c.page.url()).toString(), { waitUntil: "domcontentloaded" }).catch(() => {});
   await attendre(c.page, "button.btn-ics");
+  o.semaine_kw45 = await allerVersKW45(c.page);
+  await attendre(c.page, "button.btn-ics");
   // Avant de télécharger : le plan affiché cette semaine contient-il des
   // Einsätze du tout, pour ne pas confondre « .ics vide car rien à
   // transcrire » avec « .ics vide alors que le plan en montre ».
@@ -200,6 +225,8 @@ async function main() {
       const off = journalEcrituresPoser(c.context, ecritures, { hoteStagingSupabase: hotes.staging });
       try {
         resultat.build_servi = await lireBuild(c.page);
+        await attendre(c.page, '[data-anker="einsatzleiter-unbest-board-lecture"]');
+        resultat.semaine_kw45 = await allerVersKW45(c.page);
         await attendre(c.page, '[data-anker="einsatzleiter-unbest-board-lecture"]');
         resultat.S034 = {};
         for (const ma of MA) resultat.S034[ma.id] = await s034UneInstance(c.page, ma);
