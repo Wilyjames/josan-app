@@ -1,0 +1,97 @@
+{
+ "konto": "p-rolle-master",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "horodatage": "2026-10-25T08:14:55.320Z",
+ "build": "index-C6paDQ0l.js",
+ "cherche": [
+  "Alice Muster",
+  "Benoit Muster",
+  "Cem Muster",
+  "Daria Muster",
+  "Elena Beispiel",
+  "Musterstadt"
+ ],
+ "ecrans": [
+  {
+   "voie": "menu",
+   "cible": "Verlauf~",
+   "etat": {
+    "pfad": "/verlauf",
+    "titre": "",
+    "texte": "Verlauf (wer hat was getan) 99+ 🔎 🌙 Deutsch ▾ 🔑 PROTOKOLL › Verlauf ☆ 🔗 Link kopieren JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 52 Lage öffnen 🧾 VERLAUF — WER HAT WAS GETAN ⬇ CSV Jede Entscheidung der App steht hier: wer, wann, was — vorher und nachher, mit Grund. Nur Lesen: ein Verlauf wird nie korrigiert. 601+ EINTRÄGE (AKTUELL) 7 HEUTE 12 BEREICHE 18096 IM ARCHIV BEREICH alle Bereiche ▾ WER ZEITRAUM alles ▾ SUCHE 🗄 Archiv einblenden (18096) 601+ Einträge · angezeigt: 150 SONNTAG · 25.10.2026 · 7 25.10.2026, 09:14 • notifications Mitteilung gesendet 👤 P Rolle Lohnp-rolle-lohn@josan-test.invalid · Lohnbuchhaltung dok-ablauf:0q3roc5:2025-11-01:abgelaufen — → Dokument ABGELAUFEN ✎ Diese Eintragung richtigstellen 25.10.2026, 09:14 • notifications Mitteilung gesendet 👤 P Rolle Lohnp-rolle-lohn@josan-test.invalid · Lohnbuchhaltung dok-ablauf:lbrbg9o:2025-08-15:abgelaufen — → Dokument ABGELAUFEN ✎ Diese Eintragung richtigstellen 25.10.2026, 09:14 • notifications Mitteilung gesendet 👤 P Rolle Lohnp-rolle-lohn@josan-test.invalid · Lohnbuchhaltung dok-ablauf:w9l4mdc:2025-06-28:abgelaufen — → Dokument ABGELAUFEN ✎ Diese Eintragung richtigstellen 25.10.2026, 09:14 • notifications Mitteilung gesendet 👤 P Rolle Lohnp-rolle-lohn@josan-test.invalid · Lohnbuchhaltung dok-ablauf:cmxzawx:2025-06-28:abgelaufen — → Dokument ABGELAUFEN ✎ Diese Eintragung richtigstellen 25.10.2026, 09:14 • notifications Mitteilung gesendet 👤 P Rolle Lohnp-rolle-lohn@josan-test.invalid · Lohnbuchhaltung dok-ablauf:s3eliqm:2022-10-22:abgelaufen — → Dokument ABGELAUFEN ✎ Diese Eintragung richtigstellen 25.10.2026, 09:14 • notifications Mitteilung gesendet 👤 P Rolle Lohnp-rolle-lohn@josan-test.invalid · Lohnbuchhaltung dok-ablauf:draewv5:2021-02-01:abgelaufen — → Dokument ABGELAUFEN ✎ Diese Eintragung richtigstellen 25.10.2026, 09:14 • notifications Mitteilungen gesendet 👤 P Rolle Lohnp-rolle-lohn@josan-test.invalid · Lohnbuchhaltung uk-leerstand:verwaltung:28aa440a-5e3d-4d30-99a4-aab5f7e3e641 2236 → 2238 ✎ Diese Eintragung richtigstellen DONNERSTAG · 26.11.2026 · 143 26.11.2026, 05:40 • notifications Mitteilungen zurückgezogen 👤 P Rolle Masterp-rolle-master@josan-test.invalid · Administrator uk-bedarf:unterkunft:vt2609-b01-frankfurt 2126 → 2124 ✎ Diese Eintragung richtigstellen 26.11.2026, 05:40 • notifications Mitteilungen zurückgezogen 👤 P Rolle Masterp-rolle-master@josan-test.invalid · Administrator ks-beleg-mahnung:78c9c331-abbd-41c2-9f1e-2060ad756471:3 2128 → 2126 ✎ Diese Eintragung richtigstellen 26.11.2026, 05:40 • notifications Mitteilungen zurückgezogen 👤 P Rolle Masterp-rolle-master@josan-test.invalid · Administrator uk-leerstand:unterkunft:28aa440a-5e3d-4d30-99a4-aab5f7e3e641 2130 → 2128 ✎ Diese Eintragung richtigstellen 26.11.2026, 05:40 • notifications Mitteilungen zurückgezogen 👤 P Rolle Masterp-rolle-master@josan-test.invalid · Administrator au-fehlt:a1790222406897-ndj6mt:14 2150 → 2130 ✎ Diese Eintragung richtigstellen 26.11.2026, 05:40 • notifications Mitteilungen gesendet 👤 P Rolle Masterp-rolle-master@josan-test.invalid · Administrator fz-tuev:vt2609-fz-03:60:dispo:fuhrpark 2142 → 2150 ✎ Diese Eintragung richtigstellen 26.11.2026, 05:40 • notifications Mitteilungen gesendet 👤 P Rolle Masterp-rolle-master@josan-test.invalid · Administrator ks-beleg-mahnung:78c9c331-abbd-41c2-9f1e-2060ad756471:14 2138 → 2142 ✎ Diese Eintragung richtigstellen 26.11.2026, 05:40 • notifications Mitteilungen gesendet 👤 P Rolle Masterp-rolle-master@josan-test.invalid · Administrator material-rg-faellig:vt2609-art-koffer:be-el2-probekasten-2026-10-07:2026-10-07:ma:m01 2311 → 2320 ✎ Diese Eintragung richtigstellen 26.11.2026, 05:40 ⚙ System Zugriff verweigert 👤 P Rolle Masterp-rolle-master@josan-test.invalid · Administrator ansicht: vorschuss · profil: master · art: navigation · #vorschus lage → lage 💬 vorschuss — nicht in DISPO_ALLOW[master] ✎ Diese Eintragung richtigstellen 26.11.2026, 06:00 🟢 Bestätigung Schicht: ",
+    "trouve": {
+     "Alice Muster": false,
+     "Benoit Muster": false,
+     "Cem Muster": false,
+     "Daria Muster": false,
+     "Elena Beispiel": false,
+     "Musterstadt": false
+    },
+    "refus": [],
+    "tableaux": [],
+    "onglets": [
+     "‹PROTOKOLL",
+     "PROTOKOLL",
+     "☆",
+     "🔗\nLink kopieren"
+    ]
+   }
+  },
+  {
+   "voie": "menu",
+   "cible": "Mitteilungen~",
+   "etat": {
+    "pfad": "/msgs/kw43-2026",
+    "titre": "",
+    "texte": "Mitteilungen ‹ KW 43 · 19.10-25.10.26 ▾ › 99+ NEUE BENACHRICHTIGUNG Fahrgemeinschaft-Problem ✕ 🔎 🌙 Deutsch ▾ 🔑 KOMMUNIKATION › Mitteilungen › KW 43 ☆ 🔗 Link kopieren JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 52 Lage öffnen 💬 BAUSTELLEN-CHAT Ein Faden pro Baustelle dieser Woche — derselbe Faden, den das Team auf dem Handy liest. 🏗 VT2609-B01 Frankfurt ARCHIVIERT 📅 19.10. – 21.10. ⏰ 08:00-15:10 / 08:00-16:30 / 08:00-17:16 / 08:00-19:46 / 13:00-19:00 3 Tage Mo · Di · Mi 👥 4 Mitarbeiter CAMILLE JONAS LUKAS OLIVER 🏗 VT2609-B07 Kaiserslautern ARCHIVIERT 📅 19.10. – 20.10. ⏰ 06:00-17:40 / 08:00-10:40 / 08:00-17:25 2 Tage Mo · Di 👥 3 Mitarbeiter KAMIL LUKAS SARAH 🏗 VT2609-B05 Darmstadt ARCHIVIERT 📅 20.10. – 21.10. ⏰ 06:00-18:00 / 08:00-12:58 / 08:00-15:40 2 Tage Di · Mi 👥 2 Mitarbeiter EMRE JONAS 🏗 VT2609-B02 Mannheim ARCHIVIERT 📅 20.10. – 21.10. ⏰ 06:00-18:00 / 08:00-14:54 / 08:00-15:32 / 08:00-19:11 2 Tage Di · Mi 👥 3 Mitarbeiter ANDREI MEHMET TOBIAS 🏗 VT2609-B03 Karlsruhe ARCHIVIERT 📅 20.10. – 21.10. ⏰ 06:00-18:00 / 08:00-12:41 / 08:00-14:08 / 08:00-16:10 2 Tage Di · Mi 👥 3 Mitarbeiter LÉA SARAH TOBIAS 🏗 VT2609-B04 Saarbrücken ARCHIVIERT 📅 20.10. – 21.10. ⏰ 06:00-18:00 / 08:00-17:18 / 08:00-17:32 / 08:00-18:41 2 Tage Di · Mi 👥 3 Mitarbeiter IOANA MEHMET PIOTR 🏗 VT2609-B06 Nürnberg ARCHIVIERT 📅 20.10. – 21.10. ⏰ 08:00-14:52 / 08:00-15:20 / 13:00-19:00 2 Tage Di · Mi 👥 2 Mitarbeiter KAMIL STEFAN Posteingang der Mitarbeiter Alles gelesen. 📥 Posteingang 🗃 Archiv Alle 🏗 Einsatzleitung 💶 Lohnbuchhaltung ⛽ Kraftstoff 📦 Materialwirtschaft 🚐 Fuhrpark 🗂 Verwaltung 📑 LN-Management 🏠 Unterkunft 🚗 Fahrgemeinschaft 👔 Geschäftsführung Noch keine Nachricht von einem Mitarbeiter an deine Abteilung. Alle Allgemein 1 Problem Lohn Kraftstoff Material 1 LN 📢 An ALLE 📌 SCHWARZES BRETT 6 NEU Aushänge & Ankündigungen für alle oder gezielte Gruppen — mit Lesebestätigung. Zielgruppe Alle ▾ Gültig bis Datum wählen 📅 📎 Datei anhängen Veröffentlichen 📌 BE S63 · Aushang der Teamleitung DISPOSITION (ALLE PROFILE) bis 07.10.2026 ✎ × Nachweis der Funktion Schwarzes Brett (Abbildung, Seite 63): ein Aushang der Teamleitung. Zielgruppe: Disposition. Dieser Aushang gehört zum Prüflauf BE und ändert keine Zahl der Kampagne. p-rolle-teamleiter@josan-test.invalid · 07.10. 0/15 Disposition ▸ 15 ohne Lesebestätigung 🔔 Erinnern 📌 VT2609-BE-EL4 Anschlag ALLE ✎ × VT2609-BE-EL4 Der Unterkunftsplan hat sich geändert, bitte am Schwarzen Brett bestätigen. p-rolle-einsatzleiter@josan-test.invalid · 07.10. 1/125 gelesen · 0/15 Disposition gelesen & verstanden ✓ ▸ 139 ohne Lesebestätigung 🔔 Erinnern 📌 BE S63 · Aushang der Teamleitung DISPOSITION (ALLE PROFILE) bis 07.10.2026 ✎ × Nachweis der Funktion Schwarzes Brett (Abbildung, Seite 63): ein Aushang der Teamleitung. Zielgruppe: Disposition. Dieser Aushang gehört zum Prüflauf BE und ändert keine Zahl der Kampagne. p-rolle-teamleiter@josan-test.invalid · 07.10. 0/15 Disposition ▸ 15 ohne Lesebestätigung 🔔 Erinnern 📌 BE-PM Aushang BE-PM-0923181721 DISPOSITION (ALLE PROFILE) bis 31.10.2026 ✎ × Prueflauf BE BE-PM-0923181721 : dieser Aushang gehoert zur Bildschirmpruefung und wird vom selben Lauf wieder entfernt. p-rolle-projektmanager@josan-test.invalid · 07.10. 0/15 Disposition gelesen & verstanden ✓ ▸ 15 ohne Lesebestätigung 🔔 Erinnern 📌 BE-PM Aushang BE-PM-0917115059 DISPOSITION (ALLE PROFILE) bis 31.10.2026 ✎ × Prueflauf BE BE-PM-0917115059 : dieser Aushang gehoert zur Bildschirmpruefung und wird vom selben Lauf wieder entfernt. p-rolle-projektmanager@josan-test.invalid · 07.10. 0/15 Disposition gelesen & verstanden ✓ ▸ 15 ohne Lesebestätigung 🔔 Erinnern 📌 BE-PM Aushang BE-PM-0917070430 (korrigiert) DISPOSITION (ALLE PROFILE) bis 31.10.2026 ✎ × ✎ Geändert am 07.10.2026 · p-rolle-projektmanager@josan-test.invalid · Datum korrigiert (Prueflauf BE-PM-0917070430) Prueflauf BE BE-PM-0917070430 : dieser Aushang gehoert zur Bildschirmpruefung und wird vom",
+    "trouve": {
+     "Alice Muster": true,
+     "Benoit Muster": true,
+     "Cem Muster": true,
+     "Daria Muster": true,
+     "Elena Beispiel": true,
+     "Musterstadt": false
+    },
+    "refus": [],
+    "tableaux": [],
+    "onglets": [
+     "‹KOMMUNIKATION›",
+     "Mitteilungen",
+     "KOMMUNIKATION",
+     "Mitteilungen",
+     "☆",
+     "🔗\nLink kopieren"
+    ]
+   }
+  },
+  {
+   "voie": "menu",
+   "cible": "Audit-Mappe~",
+   "etat": {
+    "pfad": "/auditmappe",
+    "titre": "Audit-Mappeⓘ",
+    "texte": "Audit-Mappe 99+ NEUE BENACHRICHTIGUNG Fahrgemeinschaft-Problem ✕ 🔎 🌙 Deutsch ▾ 🔑 QUALITÄT › Audit-Mappe ☆ 🔗 Link kopieren JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 52 Lage öffnen Audit-Mappeⓘ Neue Audit-Mappe Noch keine Audit-Mappe angelegt.",
+    "trouve": {
+     "Alice Muster": false,
+     "Benoit Muster": false,
+     "Cem Muster": false,
+     "Daria Muster": false,
+     "Elena Beispiel": false,
+     "Musterstadt": false
+    },
+    "refus": [],
+    "tableaux": [],
+    "onglets": [
+     "‹QUALITÄT",
+     "QUALITÄT",
+     "☆",
+     "🔗\nLink kopieren"
+    ]
+   }
+  }
+ ],
+ "arrivee": {
+  "ok": true,
+  "grund": "maison posée"
+ }
+}
