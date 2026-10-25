@@ -1,0 +1,558 @@
+# T15-B · Re-mesure des étapes NOT_RUN — CHAPITRES 18 À 29 (moitié haute)
+
+Lot de mesure **T15-B**, 25.10.2026. Branche `t15-mesure-etapes-b`, née de
+`pose-train17`. Le lot jumeau T15-A monte depuis le chapitre 5 et tient les
+chapitres 1 à 17 : **rien de ce document ne touche aux chapitres 1-17**.
+
+- **Périmètre** : les 56 instances NOT_RUN des chapitres 18, 19, 20, 21, 22,
+  23, 24, 25, 27, 28, 29, telles que
+  `REMESURE-25-10/ETAPES/LISTE-ORDONNEE-PAR-CHAPITRE.md` (les 278 à jouer)
+  les nomme, et telles que `paket/02-SOLL-144-ETAPES.json` les contractualise
+  (mode attendu ALLOW/DENY + `required_assertion_ids` par instance).
+- **Cible** : `https://josan-app-staging.josan-cockpit.workers.dev`
+  **uniquement**. La production (`josan-cockpit.de`,
+  `uvtruhrykxkvjutbzkup.supabase.co`) est restée interdite et la garde
+  réseau du jeu réel (`scripts/sim5/garde-reseau.mjs`) l'a tenue à chaque
+  contexte : `0` requête sortie vers elle.
+- **Build servi** mesuré à l'écran pour chaque instance :
+  `index-C6paDQ0l.js`.
+- **Aucune modification de code d'app.** Aucun rôle, aucune affectation,
+  aucune donnée créés ou modifiés pour faire passer une mesure : on mesure
+  ce qui EST. Les sondes de ce lot sont en **lecture seule** (navigation,
+  relevé de texte, d'ancres et de captures) ; là où une assertion exigeait
+  une écriture, elle est notée non observée plutôt que jouée de force.
+
+## Le vocabulaire des statuts, et le cinquième cas
+
+Le brief demande `PASS` / `FAILED` / `BLOCKED_ENV` / `BLOCKED_CALENDAR`.
+La mesure a rencontré un cinquième cas, massif, qu'aucun des quatre ne dit
+honnêtement : **l'objet du scénario n'existe pas encore dans le monde
+mesuré**, parce que les étapes qui le créent (chapitres 5-17) sont NOT_RUN.
+Ce n'est ni un défaut du conteneur (`BLOCKED_ENV`), ni le calendrier
+(`BLOCKED_CALENDAR`), ni un défaut de Josan (`FAILED`). Il est noté
+`BLOCKED_AMONT`, avec le champ `famille_brief: "BLOCKED_ENV"` dans les JSON
+pour qui veut s'en tenir aux quatre seaux du brief. Chaque ligne nomme
+l'objet manquant et l'étape qui le produit.
+
+## Le fait transversal qui gouverne cette moitié haute
+
+**A, B et C existent comme PROJETS, pas comme chantiers joués.** C'est le
+fait qui commande presque toutes les instances de cette moitié, et il demande
+d'être dit avec précision — ma première lecture, faite sur le
+`Baustellen-Postfach`, la recherche de l'app et le `LN-Dossier`, concluait à
+leur absence pure et simple ; l'écran « Projekte & Nachträge » l'a corrigée.
+La recherche de l'app ne trouve ni `SIM-B` ni `SIM-C` parce qu'elle cherche
+des chantiers et des personnes, pas des projets.
+
+Ce que l'écran montre réellement (compte `p-rolle-projektmanager`,
+`/projekte`, build `index-C6paDQ0l.js`) :
+
+- Les trois projets de la fixture sont là, client `KUNDE-MUSTER`, avec leur
+  Budget et leur Soll : `SIM-A` (Budget 24 000,00 €, Soll 16,0 h),
+  `SIM-B` (21 000,00 €, 16,0 h), `SIM-C` (35 000,00 €, 8,0 h).
+- **Mais leur Ist est vide** : chacun affiche `0 Schichten · 0,0 h`, donc une
+  Abweichung négative (`-16,0 h`, `-16,0 h`, `-8,0 h`). Aucun travail n'y a
+  été joué.
+- Le panneau `projekte.baustellen` (« BAUSTELLEN DES PROJEKTS ») de `SIM-C`
+  est **vide**, et le `Baustellen-Postfach` ne propose qu'un seul chantier,
+  `U310 Baustelle Muster A` : **aucun chantier `Muster B` ni `Muster C`**
+  (0 occurrence chez les trois profils de bureau mesurés).
+- Conséquences directes, lues et non déduites : `NACHTRAG-KANDIDATEN (0)` et
+  `NACHTRÄGE (0)` sur `SIM-C` ; aucun LNW de B ni de C dans le `LN-Dossier`
+  (266 entrées, toutes `U310 Baustelle Muster A` ou `VT2609-B01…B07`).
+
+**Observation à part, qui n'est pas une mesure d'étape mais mérite d'être
+remontée** : les projets `SIM-*` sont **dupliqués**. L'écran en compte dix là
+où la fixture en prévoit trois — `SIM-A` ×4, `SIM-B` ×3, `SIM-C` ×3 — avec
+des budgets différents selon l'exemplaire (`SIM-C` à 35 000,00 € d'un côté,
+à 480,00 € de l'autre). Plusieurs semis successifs ont visiblement laissé
+leurs doublons. Cela heurte la règle d'identité de la campagne
+(`identity_rule` de la fixture) et rendra ambigu tout futur `S096.P01`
+(« **un seul** Nachtrag porte la désignation … de C »), qui suppose un projet
+C unique. Je ne corrige rien : le brief interdit de toucher aux données.
+
+Preuves : `evidence/S096-S097/chap19-projekte.json` (les 23 projets, dont les
+dix `SIM-*`), `evidence/S096-S097/chap19-simc.json`,
+`evidence/S096-S097/chap19-simc-panneaux.json`, `evidence/S098/`,
+`evidence/T15B-suche/recherche.json`, `evidence/S091-lnb-dossier/sonde.json`.
+
+Conséquence de mesure, et non d'opinion : une instance des chapitres 18-29
+dont le sujet est le travail joué sur B ou C, son LN, son Nachtrag ou son
+coût ne peut pas être mesurée aujourd'hui sans **créer** cet objet — ce que
+le brief interdit. Elle est notée `BLOCKED_AMONT`, jamais `FAILED` :
+**l'absence du travail joué n'est pas un défaut de Josan**, c'est l'état
+d'avancement de la campagne. Partout où le MÉCANISME, lui, est à l'écran, je
+le mesure et je le dis — c'est la part utile qui reste.
+
+---
+
+## Chapitre 18 — B utilise le papier et C demande une correction (3 instances)
+
+### S089-M04 — « La Sakra dépose le scan signé de B » · mode **DENY** · **PASS**
+
+Assertion exigée : `S089.DENY` — « Seul M03 est responsable LN de B dans
+cette variante ; un autre MA, même Sakra ailleurs, ne dépose pas comme
+responsable de B sans affectation explicite. »
+
+Mesuré, compte `p-sim5-m04` (« Daria Muster »), build `index-C6paDQ0l.js` :
+les **sept** espaces du salarié ont été ouverts un par un
+(`ma-tab-heute`, `plan`, `stunden`, `chat`, `material`, `antr`, `profil`) et
+cherchés pour la moindre porte de dépôt LN — l'entrée du contrat
+(« Anträge → Leistungsnachweise »), « LN selbst hochladen », « Rückgabe »,
+« Als unterschrieben anerkennen ».
+
+- `ma-tab-antr` propose huit demandes — Kraftstoff, Urlaub, Krankmeldung,
+  Gespräch, Sonstiger Antrag, Schicht-Tausch, Vorschuss, Check-in — et
+  **aucune entrée Leistungsnachweise**. L'entrée du contrat n'existe pas
+  pour ce compte.
+- La seule chose étiquetée « LN » dans tout l'espace salarié est le bloc
+  `ln-unterwegs` de l'onglet Heute, qui est un **cache hors-ligne**
+  (« UNTERWEGS · MIT NETZ Vom Server gelesen · Für unterwegs auf diesem
+  Gerät gespeichert »), et son unique bouton `ln-unterwegs-uebertragen`
+  (« Jetzt übertragen ») est **désactivé** (`disabled=true`). Ce n'est pas
+  une porte de dépôt, et elle ne s'ouvre pas.
+- Aucun « Rückgabe » ni « Als unterschrieben anerkennen » nulle part.
+
+Verdict : `S089.DENY` **observé vrai à l'écran** → `PASS`.
+
+**Portée exacte de cette preuve, que je ne déguise pas** : le monde mesuré
+n'a pas de chantier B (fait transversal ci-dessus). Le refus est donc
+observé dans un monde où aucun LN de B n'existe. L'assertion *telle qu'elle
+est écrite* — le dépôt n'est pas proposé à ce salarié — est bien vraie à
+l'écran ; mais cette mesure **ne prouve pas** que Josan discrimine par
+*responsabilité LN*. Cette discrimination-là ne pourra être montrée que
+lorsque B et le LN de M03 existeront, en opposant M03 (ALLOW) à M04/M05
+(DENY) sur le même objet. À rejouer à ce moment-là.
+
+Preuves : `evidence/S089-M04/` (sept captures d'onglets, `ln-unterwegs.png`),
+`evidence/S089-journal/chap18-balayage.json`,
+`evidence/S089-journal/chap18-ln-unterwegs.json`.
+
+### S089-M05 — même étape, sujet M05 · mode **DENY** · **PASS**
+
+Même mesure, compte `p-sim5-m05` (« Elena Beispiel »), même build. Constat
+identique onglet par onglet : pas d'entrée Leistungsnachweise sous Anträge,
+`ln-unterwegs` présent en cache hors-ligne avec « Jetzt übertragen »
+**désactivé**, aucun « Rückgabe », aucun « Als unterschrieben anerkennen ».
+
+Verdict : `S089.DENY` observé vrai → `PASS`, **avec la même réserve de
+portée** que S089-M04 (monde sans chantier B : refus non discriminant).
+
+Preuves : `evidence/S089-M05/`, mêmes journaux.
+
+### S091 — « Le terrain conteste une donnée du LNW de C » · mode ALLOW · **BLOCKED_AMONT**
+
+Huit assertions exigées (`S091.P01`→`P05`, `N01`→`N03`), entrée du contrat :
+« Document LNW → Angaben stimmen nicht ». Préconditions du step : « LNW C
+existant · Version identifiée · Donnée contestable synthétique ».
+
+Mesuré, compte `p-rolle-lnb` (LN-Management), écran `Leistungsnachweise`
+(`/ln/kw43-2026`) et sa vue documentaire `ln-volet-dossier` :
+
+- Le `LN-Dossier` existe et compte **266** entrées (Entwurf 0, Angefordert
+  258, Eingereicht 2, Rückgabe erhalten 0, In Korrektur 0, Abgelehnt 0,
+  Akzeptiert 6, Archiviert 0) — toutes portées par `U310 Baustelle Muster A`
+  et `VT2609-B01…B07`. **Aucun LNW de C** : le projet `SIM-C` existe mais ne porte aucun chantier
+  ni aucune vacation (`0 Schichten · 0,0 h`), donc aucun LN n'a pu naître.
+- Le texte de la vue documentaire ne contient **« Angaben » 0 fois**,
+  **« stimmen nicht » 0 fois**, ni « Version », « Bearbeiten », « Freigabe »,
+  « unterschrieben » : l'entrée du contrat n'a aucun document sur lequel
+  s'ouvrir. La vue classique est explicitement « Klassisch (nur lesen) ».
+- L'écran dit par ailleurs honnêtement son retard de fond :
+  « 🚨 15 Schicht(en) OHNE Leistungsnachweis » cette semaine et
+  « 🚨 144 Schicht(en) ohne LN in ANDEREN Wochen ».
+
+Verdict : `BLOCKED_AMONT` — aucune des huit assertions n'est observable
+sans **créer** le LNW de C et sa version, c'est-à-dire sans jouer les
+chapitres 16-17 puis fabriquer l'objet. Le brief l'interdit, et un PASS
+deviné est interdit par `CONSIGNES-SIM5.md §0/§5`. Rien ici n'accuse Josan :
+l'objet du scénario n'est pas encore au monde.
+
+Préalables à lever, dans l'ordre : chantier C (`SIM-C`) créé → LN de C
+préparé/libéré (chapitre 16-17) → version identifiée → donnée contestable
+posée. Alors seulement l'entrée « Angaben stimmen nicht » peut être
+cherchée pour de bon.
+
+Preuves : `evidence/S091-lnb-ln/sonde.json`,
+`evidence/S091-lnb-dossier/sonde.json` (+ `ecran.png`).
+
+**Chapitre 18 — 2 PASS (avec réserve de portée nommée), 1 BLOCKED_AMONT, 0 FAILED.**
+
+---
+
+## Chapitre 19 — Nous rapprochons les factures et le Nachtrag de C (2 instances)
+
+### S096 — « Le Projektmanager constitue le Nachtrag de C » · mode ALLOW · **BLOCKED_AMONT**
+
+Entrée du contrat : « Projektmanager → projet C → Nachtrag-Kandidaten ou
+Nachtrag frei erfassen ». Cinq assertions (`S096.P01`→`P03`, `N01`, `N02`).
+
+**Le mécanisme est à l'écran, et il est complet.** Compte
+`p-rolle-projektmanager`, `/projekte`, projet `SIM-C` ouvert
+(`projekte.titel` = « SIM-C ») :
+
+- les **deux** portes de l'entrée du contrat existent et sont actives :
+  le panneau `projekte.nachtrag-kandidaten` (« NACHTRAG-KANDIDATEN — DIE
+  MASCHINE ERKENNT, DER MENSCH ENTSCHEIDET ») et le bouton
+  **« ➕ Nachtrag frei erfassen »** (non désactivé) ;
+- le bouton **« 📄 PDF »** est présent et actif ;
+- l'écran décrit lui-même le cycle attendu par le contrat : « Abweichungen
+  werden zu Nachtrags-Kandidaten — erfasst, eingereicht, entschieden,
+  abgerechnet » ;
+- les panneaux `projekte.soll` (« SOLL — WAS DER KUNDE BESTELLT HAT »),
+  `projekte.baustellen`, `projekte.verlauf` et `projekte.nachtraege` sont là.
+
+**Ce qui manque est la matière, pas la machine** :
+`NACHTRAG-KANDIDATEN (0)` et `NACHTRÄGE (0)`. Le projet `SIM-C` porte
+`0 Schichten · 0,0 h` et son panneau « BAUSTELLEN DES PROJEKTS » est vide :
+il n'y a **aucun travail supplémentaire joué** à rapprocher de la commande
+initiale, ce que la précondition du step exige explicitement
+(« Commande initiale C et travail supplémentaire documentés aux étapes
+précédentes »).
+
+Pourquoi je m'arrête là plutôt que de cliquer « Nachtrag frei erfassen » :
+`S096.P01` demande qu'**un seul** Nachtrag porte « la désignation, le
+supplément et les éléments de C **prévus dans la fixture** ». Saisir un
+Nachtrag libre dans un projet à Ist vide ne mesurerait pas Josan, cela
+**fabriquerait** la matière du scénario — interdit par le brief, et le
+doublon de projets `SIM-C` rendrait de surcroît l'identité du Nachtrag
+ambiguë. `S096.P02` (soumission/décision par leurs acteurs autorisés) et
+`S096.P03` (contenu du PDF) exigent la même matière.
+
+Verdict : `BLOCKED_AMONT`. Non observées : `P01`, `P02`, `P03`.
+`N01` (« le PDF n'est pas un envoi client ») et `N02` (« la décision interne
+ne prouve ni accord ni paiement ») sont des gardes qui ne peuvent être
+éprouvées qu'une fois un Nachtrag décidé : non observées également. **Aucune
+assertion en échec : rien dans cette mesure n'accuse Josan.**
+
+Préalables à lever : vacations jouées sur `SIM-C` + chantier C rattaché au
+projet → Abweichung → candidats Nachtrag → alors S096 se joue en entier.
+
+Preuves : `evidence/S096-S097/chap19-projekte.json`,
+`chap19-simc.json`, `chap19-simc-panneaux.json`, `pm-simc.png`,
+`pm-simc-panneaux.png`, `pm-projekte-contenu.png`.
+
+### S097 — « Nous retrouvons la conséquence commerciale » · mode ALLOW · **BLOCKED_AMONT**
+
+Entrée : « Projet C → Nachträge puis Statistiker → Rentabilität je
+Baustelle ». Cinq assertions (`P01`→`P03`, `N01`, `N02`).
+
+Mesuré en deux temps. Côté projet : `NACHTRÄGE (0)` sur `SIM-C` (ci-dessus)
+— il n'existe aucun « statut retenu », aucune pièce, aucune contribution à
+relire, donc `S097.P01` (« Statut, pièces et contribution correspondent au
+Nachtrag C décidé à l'étape 96 ») est sans objet tant que S096 est bloqué.
+
+Côté Statistiker, l'écran existe et porte bien la lecture demandée. Compte
+`p-rolle-statistiker`, `menue-eintrag-rentab` → `/rentab`
+(« Rentabilität je Baustelle », ancre `mobbar-rentab`) :
+
+- la page nomme `Rentabilität` (4×), `je Baustelle` (5×), `Erlös` (6×),
+  `Kosten` (11×), `Ergebnis` (1×), et surtout **`Prognose` (2×) et
+  `Rechnung` (2×)** — la distinction prévision / facture que
+  `S097.N01` exige (« Prévision, facture et paiement se comparent dans leur
+  propre lecture ») est donc **présente à l'écran** ; le mot `Zahlung`
+  (paiement) n'y apparaît pas sur cette vue (0 occurrence) : le troisième
+  stade n'est pas nommé ici, il l'est sur `/monat` (`Zahlung` 1×). C'est un
+  constat partiel, pas un verdict : il faudra l'instruire sur un chantier
+  qui porte réellement des recettes et des coûts.
+- le chantier `Muster A` y figure (2 occurrences) ; **ni `Muster B` ni
+  `Muster C`** (0 occurrence) — cohérent avec l'absence de chantiers B et C.
+
+Verdict : `BLOCKED_AMONT` pour l'instance. `P01`, `P02`, `P03` et `N02` non
+observées faute de Nachtrag et de recettes/coûts sur C. `N01` : **la lecture
+prévision/facture est offerte** (observation utile, consignée, mais qui ne
+ferme pas l'instance à elle seule — la règle de la campagne veut la preuve
+sur l'objet du scénario).
+
+**Au passage, un constat de l'écran `/rentab` qui ne relève pas de mes
+instances mais qui a sa valeur pour la campagne** : la page dresse une liste
+de coûts « DOPPELT? » (soupçons de doublons) sur les chantiers `VT2609-B01…
+B07` — p. ex. « verpflegung/material · 600,00 € zweimal im selben Monat auf
+VT2609-B04 Saarbrücken », « leasing/kraftstoff · 300,00 € zweimal im selben
+Monat auf VT2609-B01 Frankfurt ». C'est un détecteur de l'app qui fait son
+travail sur les données du cahier VT2609, pas un défaut mesuré ici.
+
+Preuves : `evidence/S096-S097/chap19.json` (relevés `/rentab`, `/monat`,
+`/quartal`, `/bilanz` pour Projektmanager et Statistiker),
+`stat-renta.png`, `stat-monat.png`.
+
+**Chapitre 19 — 0 PASS, 2 BLOCKED_AMONT, 0 FAILED. Mécanisme Nachtrag et
+lecture Rentabilität présents à l'écran ; matière du scénario absente.**
+
+---
+
+## Chapitre 20 — Nous retrouvons le dossier commun et le Datencenter (1 instance)
+
+### S098 — « Nous ouvrons le dossier du chantier » · mode ALLOW · **PASS_PARTIEL**
+
+Entrée du contrat : « Chaque profil de bureau → Baustellen-Postfach → A puis
+B et C ». Quatre assertions (`P01`, `P02`, `P03`, `N01`).
+
+C'est la seule instance de ma moitié dont la substance était réellement
+mesurable, et elle l'a été sur **trois profils de bureau aux droits
+volontairement différents** : `p-rolle-einsatzleiter` (le métier du plan),
+`p-rolle-verwaltung` (son territoire), `p-rolle-statistiker` (la rentabilité
+sans les noms — le lecteur le plus restreint). Build `index-C6paDQ0l.js`.
+
+**`S098.P01` — « les objets rattachés se retrouvent sous le bon chantier et
+la bonne période » : observé VRAI sur A.** Le Postfach de
+`U310 Baustelle Muster A` porte son identité complète et cohérente :
+client `U310 Musterkunde FWD`, adresse `U310 Baustelle Muster A, 76870
+Musterstadt`, A-Nummer `A-U310-1`, date `23.09.26`, personne
+`👷 U310 Person A · 100 SI`. Les catégories du contrat sont toutes là et
+chacune dit honnêtement son contenu réel plutôt que de le masquer :
+`LEISTUNGSNACHWEISE & RECHNUNG` (« OHNE LN: 1 · OHNE RE: 1 », ligne
+`Mi 23.09.26 · A-U310-1`), `RECHNUNG` (« Noch keine Rechnung zugeordnet »),
+`KRAFTSTOFF & TANKBELEGE` (0,00 € · 0 km · 0 Tankbelege),
+`MATERIAL` (« Kein Material geplant »), `FOTOS` (« Noch keine Fotos »),
+`EREIGNISSE` (« Keine besonderen Ereignisse »), `KOMMUNIKATION` (les
+Aushänge du chantier, dont un de l'Einsatzleitung du 07.10).
+
+**`S098.P02` — « Akte et les liens ouvrent l'objet précis attendu » : observé
+VRAI.** Le clic sur `bau-postfach.akte` mène, pour les **trois** profils, à
+`/postfach/akte-kw39-2026-38` — c'est-à-dire **la bonne période** : l'Einsatz
+de A est le 23.09.2026, qui tombe en KW39. L'écran d'arrivée cite bien
+`Muster A` (6 occurrences pour l'Einsatzleitung, 5 pour les deux autres).
+Ce n'est pas une porte décorative : elle ouvre l'objet daté attendu.
+
+**`S098.P03` et `S098.N01` — « l'ajout est possible dans la catégorie
+autorisée ; les lecteurs consultent seulement selon leurs droits » et « la
+vue agrégée du Postfach n'accorde pas un droit d'écriture général » : observés
+VRAIS, et de façon discriminante.** Sur le **même écran**, les affordances
+d'écriture offertes diffèrent par profil (relevé sans cliquer) :
+
+| Profil | Affordances d'écriture offertes sur le Postfach de A |
+|---|---|
+| `p-rolle-einsatzleiter` | `📷 Foto hochladen` (actif) · `＋ Papier-Leistungsnachweis erfassen` (actif) |
+| `p-rolle-verwaltung` | `＋ Papier-Leistungsnachweis erfassen` (actif) — **pas** de dépôt photo |
+| `p-rolle-statistiker` | `Kosten-Zuordnung` (sa catégorie) · `＋ Papier-Leistungsnachweis erfassen` **désactivé** |
+
+La vue agrégée rassemble donc bien des données de plusieurs métiers **sans**
+distribuer l'écriture : le Statistiker voit le LN et ne peut pas l'écrire
+(bouton `disabled`), il n'a que l'affectation de coûts qui est sa catégorie ;
+l'Einsatzleitung est seule à pouvoir déposer une photo. C'est exactement la
+distinction que le contrat demande (« Il n'accorde pas une écriture générale
+sur tout ce qu'il montre »).
+
+**Pourquoi `PASS_PARTIEL` et non `PASS`.** L'instance exige le parcours
+« A **puis B et C** ». Les quatre assertions sont observées vraies sur A ;
+elles sont **inobservables sur B et C**, qui n'ont pas de Postfach (aucun
+chantier `Muster B` ni `Muster C` — fait transversal). Conformément à la
+règle de la campagne (`COUVERTURE-25-10.md` : un résultat partiel ne devient
+jamais un PASS deviné), l'instance reste `PASS_PARTIEL` : la part A est
+fermée avec sa preuve, la part B/C est `BLOCKED_AMONT`.
+
+Les écritures elles-mêmes (déposer réellement une photo, saisir réellement un
+LN papier) n'ont **pas** été jouées : la mesure porte sur la présence et
+l'état (actif/désactivé) de l'affordance, pas sur l'effet du clic. Dit ici
+pour qu'on ne lise pas dans ce PASS_PARTIEL plus qu'il ne contient.
+
+Preuves : `evidence/S098/chap20.json` (les trois profils, les portes, le
+compte des mots), `evidence/S098/chap20-akte-droits.json` (Akte et les
+affordances par profil), `evidence/S098/p-rolle-*-postfach.png`,
+`evidence/S098/p-rolle-*-akte.png`.
+
+**Chapitre 20 — 1 PASS_PARTIEL (A fermé sur ses 4 assertions, B/C bloqués), 0 FAILED.**
+
+---
+
+## Chapitre 21 — Nous préparons la checklist et le contrôle chantier (5 instances)
+
+Chapitre le plus productif de ma moitié : le chantier A existe, et ses deux
+portes (`bau-postfach.checkliste`, `bau-postfach.kontrolle`) s'ouvrent. Trois
+profils mesurés — Einsatzleitung, Qualitätsmanagement, Verwaltung — plus
+`p-rolle-master` en contre-mesure de droits. Build `index-C6paDQ0l.js`.
+
+### S103 — « Nous ouvrons la checklist de A » · mode ALLOW · **PASS_PARTIEL**
+
+Entrée : « Einsatzleitung → Schicht ou Baustellen-Postfach → Checkliste ».
+Cinq assertions (`P01`→`P03`, `N01`, `N02`).
+
+La Checkliste de A s'ouvre (ancres `checkliste.schirm`, `.kopf`, `.auftrag`,
+`.teil-a`, `.teil-b`, `.personal`, `.offen`, `.versionen`,
+`.version-oeffnen`, `.aktionen`, `.entwurf-speichern`) et porte en en-tête :
+`U310 Baustelle Muster A · A-U310-1 · Vorlage V1.0 · TEMPLATE_LEER`.
+
+**`S103.P01` — observé VRAI.** « Kopf der Liste » reprend bien les références
+et les personnes de A **pour l'A-Nummer nommée** : `ZEITRAUM 23.09.2026 -
+02.10.2026`, `AUFTRAGGEBER / AUFTRAG : U310 Musterkunde FWD A-U310-1`,
+`FUNKTION & ANZAHL (MAX.) : 100 SI (1), 150 SA (1)` — les codes de fonction
+de la campagne, au bon compte. Les sections A.1 à A.4 et B.1/B.2 sont
+dressées, chaque ligne marquée `zu ergänzen`.
+
+**`S103.P03` et `S103.N01` — observés VRAIS, et c'est l'app qui le dit.**
+L'écran refuse de remplir quoi que ce soit et **renvoie à la source** :
+
+> `EIGENTUM DER MASSNAHME UNBEKANNT` — « Im Baustellenkasten des Wochenplans
+> festlegen, ob der Auftrag von JOSAN oder von einer Fremdfirma ist. Die
+> Festlegung gilt für alle Tage; erst dann füllt die Checkliste Abschnitt A
+> oder B. »
+
+et, sur chacune des deux sections : « Abschnitt A/B bleibt offen, bis das
+Eigentum der Maßnahme im Baustellenkasten festgelegt ist. » C'est exactement
+`S103.P03` (« une référence manquante ou ambiguë est renvoyée vers sa source
+à compléter ») et `S103.N01` (« la checklist n'est pas un formulaire libre
+pour inventer un lien manquant ») : rien n'est inventé, la source est nommée.
+L'écran signale au passage une ambiguïté de modèle qu'il tranche
+explicitement : « Zwei Vorlagen tragen JOS-QM-CL-BAU-001 V1.0 mit
+verschiedenen Feldern. Maßgeblich ist das leere PDF (zwei Seiten,
+Personal-Anlage); das DOCX (eine Seite) wird nicht gefolgt. »
+
+**`S103.P02` — non observé.** « Le brouillon est retrouvé dans le Postfach
+correct avec ses points ouverts » suppose de poser le brouillon : l'écran dit
+`NOCH KEINE AKTE FÜR DIESE BAUSTELLE` et offre « Akte anlegen und Entwurf
+erzeugen » (actif, ancre `checkliste.akte-anlegen`), que je n'ai pas cliqué —
+c'est une écriture. Une `Version 1 · ZU ERGÄNZEN · 2026-10-08` existe déjà
+dans `checkliste.versionen`, donc le mécanisme a déjà servi, mais ce n'est
+pas la preuve que ce step demande.
+
+**`S103.N02` — non observable.** « Un choix d'A-Nummer implicite ne valide pas
+un cas ambigu » exige **plusieurs** A-Nummern sur le chantier ; A n'en porte
+qu'une (`A-U310-1`). Le cas ambigu n'existe pas dans le monde mesuré : rien à
+éprouver, et surtout rien à conclure.
+
+**Observation de droits, utile au-delà de S103** : le QM ouvre la même
+Checkliste mais **sans** `checkliste.aktionen`, **sans**
+`checkliste.entwurf-speichern` et **sans** le bouton « Neue Version aus dem
+aktuellen Plan erzeugen » — que l'Einsatzleitung, elle, possède. La porte est
+la même, les gestes ne le sont pas.
+
+Verdict : `PASS_PARTIEL` — `P01`, `P03`, `N01` fermées sur preuve ; `P02`
+suspendue à une écriture non jouée ; `N02` sans objet dans ce monde.
+
+### S104 — « Le planning change et nous créons la version suivante » · **BLOCKED_AMONT**
+
+Entrée : « Checklist → Neue Version aus dem aktuellen Plan erzeugen ».
+L'action commence par « **Après la modification de B**, ouvrez la checklist
+correspondante » : les cinq assertions comparent la nouvelle version au
+changement **documenté de B** (`S104.P01`) et relisent l'ancienne version.
+
+Le bouton existe bel et bien (« Neue Version aus dem aktuellen Plan
+erzeugen », chez l'Einsatzleitung) et `checkliste.versionen` /
+`checkliste.version-oeffnen` montrent qu'un historique de versions est tenu.
+Mais **il n'y a pas de chantier B, donc aucune modification de plan de B** à
+reprendre : `P01` est sans objet, et créer une version « à vide » sur A ne
+mesurerait pas ce step — cela fabriquerait son prémisse.
+
+Verdict : `BLOCKED_AMONT`. Préalables : chantier B joué → une modification de
+son plan documentée → alors S104 se joue en entier sur sa checklist.
+
+### S105 — « Le QM traite le modèle de contrôle » · **BLOCKED_AMONT**
+
+Entrée : « Profil habilité dont Qualitätsmanagement → Kontrolle vorbereiten →
+QM-Freigabe ». L'action porte sur « la préparation du contrôle **de C** ».
+
+Deux observations fermes, prises sur A faute de C :
+
+- **La Freigabe est liée à une version nommée** : le bouton lu chez le QM est
+  « **✓ Vorlage freigeben · Version 2.0** » — elle ne porte pas sur « le
+  modèle » en général mais sur sa version exacte, ce qu'exige l'esprit de
+  `S105.P01`.
+- **Elle est réservée aux profils habilités** : ce bouton et les ancres
+  `kontrolle.freigabe` / `kontrolle.freigeben` sont présents chez
+  `p-rolle-qm` et `p-rolle-master`, et **absents** chez
+  `p-rolle-einsatzleiter` et `p-rolle-verwaltung`. C'est la moitié
+  « réservée aux profils habilités » de `S105.P02`.
+
+Ce qui bloque : `S105.P01` demande la version du modèle « choisi **pour C** »
+— C n'a pas de chantier ni de préparation de contrôle. Et le reste de
+`S105.P02` (« retrait **motivé** et reprise … restent traçables ») comme
+`S105.P03` exigent de **donner puis retirer** une Freigabe : des écritures,
+que ce lot ne joue pas. `S105.N01` (« Freigabe du modèle ne prouve aucune
+inspection ») ne peut être éprouvée qu'une fois une Freigabe posée.
+
+Verdict : `BLOCKED_AMONT`, avec les deux observations ci-dessus consignées
+comme acquis partiels — aucune assertion en échec.
+
+### S106 — « Nous préparons le support de la visite » · mode ALLOW · **PASS_PARTIEL**
+
+Entrée : « Kontrolle vorbereiten → Umfang der Kontrolle → choix des jours →
+Kontrollbogen vorbereiten ». Cinq assertions (`P01`→`P03`, `N01`, `N02`).
+
+Mesuré en deux temps sur A, chez l'Einsatzleitung. **Le choix du jour n'est
+pas une écriture** (simple sélection dans le formulaire, rien n'est
+enregistré) ; le bouton de préparation, lui, n'a **jamais** été cliqué — il
+produirait un document.
+
+**`S106.P01` — observé VRAI.** `kontrolle.umfang-waehlen` offre les deux
+périmètres du contrat, « Eine Schicht » et « Besuch über mehrere Schichten »,
+avec leur règle affichée (« Eine Schicht ist genau ein Tag. Das Datum des
+Bogens ist dann bekannt. ») ; le jour proposé est `Mi 23.09.2026 08:00-16:00`
+— **la vacation réelle de A**, pas un jour inventé.
+
+**`S106.P02` — observé VRAI, et de façon remarquable.** À l'état initial, le
+bouton « 📋 Kontrollbogen vorbereiten » est **présent et désactivé**, et
+l'écran nomme le manque : « Ohne Tag wird keine Kontrolle vorbereitet ».
+Après le choix du jour, le bouton **s'active** et la liste des manques
+devient « **Noch zu ergänzen · 12** », chaque manque portant **son motif** :
+
+| Manque | Motif donné par l'écran |
+|---|---|
+| `Strecke von / nach (Abschnitt 1)` | « Strecke und Kilometer stehen nirgends strukturiert in der Anwendung » |
+| `Ausführende Firma (Abschnitt 1)` | « Wem die Maßnahme gehört, ist nicht hinterlegt — **JOSAN wird nicht unterstellt** » |
+| `Bauüberwacher (Abschnitt 1)` | « Ob der Ansprechpartner des Tages der Bauüberwacher ist, ist nicht entschieden » |
+| `Sicherungsaufsicht SA (Abschnitt 1)` | « Für die gewählten Tage ist keine Sicherungsaufsicht eingeteilt » |
+| `Kontrolleur (Abschnitt 1)` | « **Der Kontrolleur trägt sich selbst ein; die Anwendung unterschreibt nicht** » |
+| `Art der Arbeiten (Abschnitt 2)` | « Die Art der Arbeiten ist an der Schicht nicht hinterlegt » |
+
+Les faits qui viennent du plan (jour, horaire) sont repris ; les manques sont
+identifiables un par un, avec leur cause. C'est précisément ce que `P02`
+demande.
+
+**`S106.N01` — observé VRAI, énoncé par l'app elle-même**, deux fois :
+« Feststellungen, PSA-Konformität, Mängel, Maßnahmen, Prüfdaten und
+Unterschriften bleiben leer — **sie gehören dem Kontrolleur** » et « Der
+Kontrolleur trägt sich selbst ein; **die Anwendung unterschreibt nicht** ».
+La préparation ne fabrique ni constats, ni Kontrolleur, ni signatures. Le
+« JOSAN wird nicht unterstellt » relève du même refus d'inventer.
+
+**`S106.N02` — observé partiellement.** Les champs de constats n'ont pas
+d'éditeur ici : ils apparaissent comme manques motivés, pas comme formulaire
+de saisie. Cohérent avec « la vue documentaire ne fournit pas le même éditeur
+que Bearbeiten sur un LNW » ; non éprouvé plus loin.
+
+**`S106.P03` — non observé.** « L'ouverture, l'aperçu et le PDF correspondent
+au document préparé et aux autorisations réelles » suppose d'avoir préparé le
+document. Une moitié est toutefois acquise, du côté des **autorisations
+réelles** : le **QM ne peut pas** préparer le Kontrollbogen — l'ancre
+`kontrolle.vorbereiten` est absente chez lui et l'écran dit « Zum Vorbereiten
+eines Kontrollbogens **fehlt die Berechtigung für Dateien und Postfach** »,
+doublé du refus explicite « 🔒 Keine Berechtigung: Rolle
+„Qualitätsmanagement" darf im Bereich „Dateien & Postfach" nicht schreiben ».
+Le parcours n'est pas pour autant injouable : Einsatzleitung, Verwaltung et
+`master` ont bien l'ancre `kontrolle.vorbereiten`. **Ce n'est donc pas un
+défaut mais un partage de rôles** — et je l'ai vérifié exprès, pour ne pas
+confondre « rôle correctement borné » et « parcours que personne ne peut
+jouer ».
+
+Verdict : `PASS_PARTIEL` — `P01`, `P02`, `N01` fermées sur preuve ; `N02`
+partielle ; `P03` suspendue à une écriture non jouée.
+
+### S107 — « Nous faisons revenir la preuve de la visite » · **BLOCKED_AMONT**
+
+Six assertions. L'action exige « **pour la visite jouée**, complétez le
+support …, signez-le puis joignez le scan comme Rückgabe », puis l'ouverture
+du scan par le QM.
+
+Aucune visite n'a été jouée et aucun Kontrollbogen n'est préparé (S106.P03
+ci-dessus) : il n'existe ni support à compléter, ni scan à joindre, ni pièce
+à ouvrir. Le mot `Rückgabe` est d'ailleurs absent (0 occurrence) des deux
+écrans de contrôle mesurés.
+
+Une observation en passe, qui sera utile quand le step se jouera : `S107.N01`
+(« aucun nouveau profil Kontrolleur n'est supposé ») et `S107.P02` (« le
+signataire Kontrolleur utilise un accès interne habilité existant ») sont
+cohérents avec ce que l'écran annonce déjà — « Der Kontrolleur trägt sich
+selbst ein; die Anwendung unterschreibt nicht ». Ce n'est pas une preuve du
+step, c'est un indice consigné.
+
+Verdict : `BLOCKED_AMONT`. Préalables : Kontrollbogen préparé → visite jouée
+→ retour papier signé → scan joint en Rückgabe.
+
+Preuves du chapitre : `evidence/CH21/chap21.json`,
+`chap21-kontrollbogen-droits.json`, `chap21-s106-jour.json`,
+`S103-checkliste-einsatzleitung.png`, `S103-checkliste-qm.png`,
+`S105-S106-kontrolle-qm.png`, `S106-kontrolle-p-rolle-*.png`,
+`S106-apres-choix-du-jour.png`.
+
+**Chapitre 21 — 2 PASS_PARTIEL (S103, S106), 3 BLOCKED_AMONT (S104, S105, S107), 0 FAILED.**
