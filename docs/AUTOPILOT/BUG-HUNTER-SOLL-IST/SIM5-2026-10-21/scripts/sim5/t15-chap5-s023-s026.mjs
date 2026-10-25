@@ -80,8 +80,10 @@ async function creerProjet(page, p, log) {
     path: join(dossierPreuve("S023-" + p.ref), "titre.png"),
   }).catch(() => {});
 
-  // Zeitraum + Soll(h) par code.
-  const sollSection = page.locator('[data-anker="projekte.soll"]');
+  // Zeitraum + Soll(h) par code. L'ancre « projekte.soll » est posée sur le
+  // petit span du TITRE (sec-t), pas sur la section entière — il faut donc
+  // remonter à la `section.sec` qui la porte pour atteindre les champs.
+  const sollSection = page.locator('section.sec:has([data-anker="projekte.soll"])');
   await champ(sollSection, "Zeitraum von").fill(ZEITRAUM.von);
   await champ(sollSection, "bis").fill(ZEITRAUM.bis);
   for (const [code, heures] of Object.entries(p.soll)) {
