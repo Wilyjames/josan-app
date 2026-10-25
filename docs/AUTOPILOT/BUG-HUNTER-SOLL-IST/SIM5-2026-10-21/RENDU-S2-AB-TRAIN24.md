@@ -228,7 +228,16 @@ son état vide (`App.jsx:16945`) **avant toute ligne**. C'est pourquoi j'écris
 conditions n'a été éprouvée en situation.
 
 Le plancher ① est l'ordre de Wilfrid du 22.10 lui-même, daté comme toute règle
-d'argent de la maison (`lohn.js:1275-1281`). Les cinq ne portent, sur ces mois, que
+d'argent de la maison (`lohn.js:1275-1281`).
+
+> **UN PIÈGE POUR QUI REJOUERA CES DEUX GESTES.** Des quatre valeurs ajoutées
+> par le train 24, `lohn_sonderfall_aufgehoben` est la **seule qui peut valoir
+> `null`** : `grund: clean(grund) || null`. Un motif vide y donnerait
+> légitimement **aucun `💬`**, et ce ne serait **pas** un échec du correctif.
+> Le dialogue impose le motif (`frage({ eingabe: { pflicht: true } })`), donc
+> le cas ne devrait pas sortir par l'écran — mais il faut le savoir avant de
+> lire un blanc comme un rouge. Les trois autres passent une valeur qui existe
+> dès que le geste a eu lieu. Les cinq ne portent, sur ces mois, que
 des semaines d'**absence payée** au Wochen-Verlauf. **BLANC NOMMÉ** : objet du
 monde pas encore créé. Je ne sème pas — ce n'est ni mon périmètre ni mon droit,
 et fabriquer un Einsatz pour faire passer une mesure est interdit.
@@ -828,7 +837,33 @@ session vivante qui joue cette semaine, `LOT KW45 — étape 14 et affectations`
 La ligne JSONL reste au dépôt, suivie d'une seconde qui note le report : on
 n'efface pas une demande, on dit où elle est allée.
 
-> **Dernière heure (25.10) — le semis est ordonné.** La coordination m'annonce
+> **LES TROIS DÉCISIONS SONT TOMBÉES (Wilfrid, 25.10).**
+>
+> 1. **Les 15 `Pflicht` : à DÉCOCHER sur staging.** Ce qui rend la mesure
+>    nécessaire et que j'avais sous-vendu : **les deux codes prouvés et les
+>    deux bloqués ne sont pas dans le même fichier.** `azk_korrektur_gesetzt`
+>    et `_zurueckgenommen` sont dans `azk.js` — prouvés. `lohn_sonderfall_*`
+>    sont dans **`sonderfall.js`**, et ces lignes-là **n'ont jamais été
+>    exécutées**. La preuve ne se transfère pas d'un fichier à l'autre ; mon
+>    « ça ne sauve pas le train 24 » était vrai pour `azk.js` et trompeur pour
+>    l'ensemble. ⚠ **Précaution de séquence portée à la coordination** :
+>    décocher change l'état du monde pour TOUS les lots — un lot qui mesure
+>    sur l'état `GESPERRT` actuel perdra la comparabilité de ses relevés **sans
+>    le savoir**. Les interroger AVANT, pas après.
+> 2. **Le double comptage : levier (2) SEUL — rendre l'archivage idempotent.**
+>    Le dédoublonnage à la lecture et le nettoyage des doublons déjà écrits ne
+>    sont **pas** autorisés ; les comptes passés restent gonflés, et c'est
+>    assumé.
+> 3. **La production : PERSONNE.** La moitié « après » ne s'y joue pas.
+>    Staging suffit — même paquet, même code — et y jouer ajouterait une
+>    écriture réelle sur des données réelles sans rien ajouter à la preuve.
+>    **Question close** jusqu'à un ordre contraire qui nommerait quelqu'un.
+>
+> **Je n'exécute aucune des trois** : la première est de la Verwaltung, la
+> deuxième est du code hors de mon périmètre (et `LOT n°484` est sur ce
+> fichier en ce moment), la troisième ne se joue pas.
+
+> **Avant cela, le même jour — le semis est ordonné.** La coordination m'annonce
 > que **Wilfrid a ordonné le semis** et que **S1 est lancé** sur la branche
 > `sim5-s1-semis-kw45` pour poser les Einsätze de la KW45. Consigne reçue : je
 > ne sème rien, je n'anticipe rien, je n'ouvre aucun compte de plus, et
