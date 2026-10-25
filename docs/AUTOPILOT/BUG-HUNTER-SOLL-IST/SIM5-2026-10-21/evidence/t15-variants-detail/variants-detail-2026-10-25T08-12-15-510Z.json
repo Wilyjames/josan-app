@@ -1,0 +1,179 @@
+{
+ "konto": "p-rolle-master",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "horodatage": "2026-10-25T08:11:39.371Z",
+ "mesures": {
+  "advance": {
+   "ecran": "/antr",
+   "occurrences_vorschuss": [
+    "et auf die Zusage von TIERS-036 GRUND (PFLICHT) ✕ Zurückziehen (Dispo) ✓ Bearbeitet (1) 💶 VORSCHÜSSE (2 offen) Eigener Vorschuss-Bereich — die Entscheidung treffen Geschäftsführung oder Teamleiter. 💶 Vorschuss — TIERS-060 300,00 € BEANTRAGT ➜ zuständig: Geschäftsführung / Teamleiter 📅 26.11.26 EINGEREICHT IN PRÜFUNG GENEHMIGT UMGESET",
+    "t (1) 💶 VORSCHÜSSE (2 offen) Eigener Vorschuss-Bereich — die Entscheidung treffen Geschäftsführung oder Teamleiter. 💶 Vorschuss — TIERS-060 300,00 € BEANTRAGT ➜ zuständig: Geschäftsführung / Teamleiter 📅 26.11.26 EINGEREICHT IN PRÜFUNG GENEHMIGT UMGESETZT NOTIZ (DOKUMENTATION) 👁 In Prüfung nehmen ✓ Genehmigen ✕ Ablehnen 💶 Vorschuss",
+    ".11.26 EINGEREICHT IN PRÜFUNG GENEHMIGT UMGESETZT NOTIZ (DOKUMENTATION) 👁 In Prüfung nehmen ✓ Genehmigen ✕ Ablehnen 💶 Vorschuss — Alice Muster 150,00 € BEANTRAGT ➜ zuständig: Geschäftsführung / Teamleiter 📅 25.10.26 SIM5 S049 (S1B remesure 25.10) — demande de Vorschuss, test auto-service EINGEREICHT IN PRÜFUNG GENEHMIGT UMGESETZT NOTIZ",
+    "r 150,00 € BEANTRAGT ➜ zuständig: Geschäftsführung / Teamleiter 📅 25.10.26 SIM5 S049 (S1B remesure 25.10) — demande de Vorschuss, test auto-service EINGEREICHT IN PRÜFUNG GENEHMIGT UMGESETZT NOTIZ (DOKUMENTATION) 👁 In Prüfung nehmen ✓ Genehmigen ✕ Ablehnen ✓ Bearbeitet (6) 🟢 CHECK-IN-PROTOKOLL (2) „Ich bin vor Ort“ der Mitarbeiter — di"
+   ],
+   "les_5_presents": {
+    "Alice Muster": true,
+    "Benoit Muster": true,
+    "Cem Muster": true,
+    "Daria Muster": true,
+    "Elena Beispiel": true
+   }
+  },
+  "rate": {
+   "ecran": "/loehne",
+   "lignes": [
+    {
+     "qui": "Alice Muster",
+     "ligne": "Alice Muster± Zusätze — kein Vertrag — ▾ — ▾",
+     "cellules": [
+      "Alice Muster± Zusätze",
+      "— kein Vertrag —\n▾",
+      "—\n▾",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    },
+    {
+     "qui": "Benoit Muster",
+     "ligne": "Benoit Muster± Zusätze — kein Vertrag — ▾ — ▾",
+     "cellules": [
+      "Benoit Muster± Zusätze",
+      "— kein Vertrag —\n▾",
+      "—\n▾",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    },
+    {
+     "qui": "Cem Muster",
+     "ligne": "Cem Muster± Zusätze — kein Vertrag — ▾ — ▾",
+     "cellules": [
+      "Cem Muster± Zusätze",
+      "— kein Vertrag —\n▾",
+      "—\n▾",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    },
+    {
+     "qui": "Daria Muster",
+     "ligne": "Daria Muster± Zusätze — kein Vertrag — ▾ — ▾",
+     "cellules": [
+      "Daria Muster± Zusätze",
+      "— kein Vertrag —\n▾",
+      "—\n▾",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    },
+    {
+     "qui": "Elena Beispiel",
+     "ligne": "Elena Beispiel± Zusätze±1 — kein Vertrag — ▾ — ▾",
+     "cellules": [
+      "Elena Beispiel± Zusätze±1",
+      "— kein Vertrag —\n▾",
+      "—\n▾",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+     ]
+    }
+   ],
+   "gueltig_ab": [
+    " nichts zu entscheiden; in deiner Lage wartet etwas. 52 Lage öffnen Stundenlöhne — Zuständig hier: Sätze und Regeln mit Gültig-ab +€ FUNKTIONSZUSATZ (€/H) — AUSGANGSWERT, KEIN ALLGEMEINER FALL Der Zusatz hängt am MITARBEITER, nicht an der Funktion allein: er wird für jeden einzeln eingestellt (unten, Spalte ± je Mitarbeiter). Was hier ste",
+    "chätzungen (Monat & Statistik). Der Mitarbeiter sieht nur seine Netto-Arbeitsstunden — nie Geldbeträge. Konditionen mit Gültig-ab ⓘ STAND AM So., 25.10.2026 📅 MITARBEITER bitte wählen ▾ ART Grundlohn ▾ FUNKTION BETRAG JE STUNDE GÜLTIG AB Datum wählen 📅 NOTIZ Speichern TIERS-025 · Grundlohn 2 TIERS-069 · Grundlohn 2 Alice Muster · "
+   ]
+  },
+  "azk": {
+   "ecran": "/lohnmonat » Zeiterfassung",
+   "onglet_trouve": true,
+   "pfad": "/lohnmonat",
+   "azk_occurrences": [],
+   "lignes_des_5": [],
+   "texte": "Lohn-Monat 99+ 🔎 🌙 Deutsch ▾ 🔑 VERWALTUNG › Lohn-Monat ☆ 🔗 Link kopieren JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 52 Lage öffnen Lohn-Monat — Zuständig hier: Unteransicht derselben Berechnung Alle Mitarbeiter Mitarbeiter-Verlauf Zuschläge & Feiertage 🕐 Zeiterfassung ‹ Oktober 2026 › Zeiterfassung — Lohn Was vor dem Abschluss noch offen ist An die LNW-Vorbereitung Monat abschließen Die LNW-Vorbereitung liegt im LN-Management. ALLE ABRECHNUNGEN SIND ANGESEHEN Vor dem Abschluss zu erfassen 306 Abwesend ohne Befund 0 Abweichung Ist zum Plan 0 In Klärung 0 BAUSTELLE Alle ▾ PERSON Alle ▾ ERFASST VON Alle ▾ ( FSG ) Mannheim Bf 25 offen 26.10.2026 Alle anwesend Planzeiten übernehmen Kasten durchgeführt PERSON PLAN IST ABWEICHUNG ABRECHNUNG (LOHN-MANAGER) PRÄSENZ DURCHFÜHRUNG MEHR BEHZAD KHAIRI 21:00–05:00 150 SA Speichern Freigeben nicht erfasst nicht gemessen VORSCHLAG 7 h 30 aus dem Plan ABRECHNUNG noch nicht abgerechnet Stunden abrechnen NOCH OFFEN noch offen ▾ NOCH NICHT BESTÄTIGT Noch nicht bestätigt ▾ Verlauf Korrektur Klärung YVAN TEDDY NOUMSI KAMGNE 21:00–05:00 150 SA Speichern Freigeben nicht erfasst nicht gemessen VORSCHLAG 7 h 30 aus dem Plan ABRECHNUNG noch nicht abgerechnet Stunden abrechnen NOCH OFFEN noch offen ▾ NOCH NICHT BESTÄTIGT Noch nicht bestätigt ▾ Verlauf Korrektur Klärung YVES MENDOZA NGANWOUA NANWA 21:00–05:00 300 SAS Speichern Freigeben nicht erfasst nicht gemessen VORSCHLAG 7 h 30 aus dem Plan ABRECHNUNG noch nicht abgerechnet Stunden abrechnen NOCH OFFEN noch offen ▾ NOCH NICHT BESTÄTIGT Noch nicht bestätigt ▾ Verlauf Korrektur Klärung HAYREDDIN ÖZTÜRK DIYARBAKIS 21:00–05:00 200 HELFER Speichern Freigeben nicht erfasst nicht gemessen VORSCHLAG 7 h 30 aus dem Plan ABRECHNUNG noch nicht abgerechnet Stunden abrechnen NOCH OFFEN noch offen ▾ NOCH NICHT BESTÄTIGT Noch nicht bestätigt ▾ Verlauf Korrektur Klärung BRICE TCHOUAMI YAHO 21:00–05:00 200 HELFER Speichern Freigeben nicht erfasst nicht gemessen VORSCHLAG 7 h 30 aus dem Plan ABRECHNUNG noch nicht abgerechnet Stunden abrechnen NOCH OFFEN noch offen ▾ NOCH NICHT BESTÄTIGT Noch nicht bestätigt ▾ Verlauf Korrektur Klärung 27.10.2026 Alle anwesend Planzeiten übernehmen Kasten durchgeführt PERSON PLAN IST ABWEICHUNG ABRECHNUNG (LOHN-MANAGER) PRÄSENZ DURCHFÜHRUNG MEHR BEHZAD KHAIRI 21:00–05:00 150 SA Speichern Freigeben nicht erfasst nicht gemessen VORSCHLAG 7 h 30 aus dem Plan ABRECHNUNG noch nicht abgerechnet Stunden abrechnen NOCH OFFEN noch offen "
+  },
+  "night": {
+   "ecran": "/plan/kw45-2026",
+   "creneaux": [
+    "08:00-16:30",
+    "07:00-15:30",
+    "09:00-17:30",
+    "06:30-15:00",
+    "10:00-18:30"
+   ],
+   "nacht_22": false,
+   "mots_nacht": [
+    "Nacht Rund um die Uhr ↑ ↓ Soll ⟳ Zwilling 🗑 ",
+    "Nacht Rund um die Uhr ↑ ↓ Soll ⟳ Zwilling 🗑 ",
+    "Nacht Rund um die Uhr ↑ ↓ Soll ⟳ Zwilling 🗑 ",
+    "Nacht Rund um die Uhr ↑ ↓ Soll ⟳ Zwilling 🗑 ",
+    "Nacht Rund um die Uhr ↑ ↓ Soll ⟳ Zwilling 🗑 ",
+    "Nacht Rund um die Uhr ↑ ↓ Soll ⟳ Zwilling 🗑 "
+   ]
+  }
+ },
+ "arrivee": {
+  "ok": true,
+  "grund": "maison posée"
+ },
+ "build": "index-C6paDQ0l.js"
+}

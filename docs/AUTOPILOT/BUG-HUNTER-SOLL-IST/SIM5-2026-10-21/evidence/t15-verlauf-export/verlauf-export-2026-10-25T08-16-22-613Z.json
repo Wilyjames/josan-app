@@ -1,0 +1,54 @@
+{
+ "konto": "p-rolle-master",
+ "staging": "https://josan-app-staging.josan-cockpit.workers.dev",
+ "horodatage": "2026-10-25T08:16:04.264Z",
+ "mesures": {
+  "ouverture": {
+   "total_visibles": 150,
+   "retenues": 150,
+   "echantillon": [
+    "25.10.2026, 09:16 • notifications Mitteilung gesendet 👤 P Rolle Projektmanagerp-rolle-projektmanager@josan-test.invalid · Projektmanager dok-ablauf:s3eliqm:2022-10-22:abgelaufen — → Dokument ABGELAUFEN ✎ Diese Eintragung richtigstellen",
+    "25.10.2026, 09:16 • notifications Mitteilung gesendet 👤 P Rolle Projektmanagerp-rolle-projektmanager@josan-test.invalid · Projektmanager dok-ablauf:draewv5:2021-02-01:abgelaufen — → Dokument ABGELAUFEN ✎ Diese Eintragung richtigstellen",
+    "25.10.2026, 09:16 ⚙ System ausstand automatisch zusammengefuehrt 👤 P Rolle Projektmanagerp-rolle-projektmanager@josan-test.invalid · Projektmanager state:eventlog kollision → gesendet 💬 kollision ✎ Diese Eintragung richtigstellen",
+    "25.10.2026, 09:16 • notifications Mitteilungen gesendet 👤 P Rolle Projektmanagerp-rolle-projektmanager@josan-test.invalid · Projektmanager fz-tuev:vt2609-fz-07:2026-12-07:60:dispo:fuhrpark 2232 → 2236 ✎ Diese Eintragung richtigstellen",
+    "25.10.2026, 09:16 • notifications Mitteilungen gesendet 👤 P Rolle Projektmanagerp-rolle-projektmanager@josan-test.invalid · Projektmanager au-fehlt:a1790308805359-uqy627:14:verwaltung 2232 → 2234 ✎ Diese Eintragung richtigstellen",
+    "25.10.2026, 09:16 • notifications Mitteilungen gesendet 👤 P Rolle Projektmanagerp-rolle-projektmanager@josan-test.invalid · Projektmanager uk-leerstand:verwaltung:28aa440a-5e3d-4d30-99a4-aab5f7e3e641 2232 → 2234 ✎ Diese Eintragung richtigstellen",
+    "25.10.2026, 09:16 📎 Dateien Zugriff verweigert 👤 P Rolle Projektmanagerp-rolle-projektmanager@josan-test.invalid · Projektmanager domaene: dateien · porte: nachfuehren · rolle: projektmanager · schluessel: zugriff|dateien|nachfuehren|projektmanager|2026-10-25T08:15 · #nachfueh 💬 Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Dateien & Postfach“ nicht schreiben ✎ Diese Eintragung richtigstellen",
+    "25.10.2026, 09:16 📎 Dateien Zugriff verweigert 👤 P Rolle Projektmanagerp-rolle-projektmanager@josan-test.invalid · Projektmanager domaene: dateien · porte: nachfuehren · rolle: projektmanager · schluessel: zugriff|dateien|nachfuehren|projektmanager|2026-10-25T08:15 · #nachfueh 💬 Keine Berechtigung: Rolle „Projektmanager“ darf im Bereich „Dateien & Postfach“ nicht schreiben ✎ Diese Eintragung richtigstellen"
+   ],
+   "entete": "Verlauf (wer hat was getan) 99+ NEUE BENACHRICHTIGUNG Fahrgemeinschaft-Problem ✕ 🔎 🌙 Deutsch ▾ 🔑 PROTOKOLL › Verlauf ☆ 🔗 Link kopieren JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 52 Lage öffnen 🧾 VERLAUF — WER HAT WAS GETAN ⬇ CSV Jede Entscheidung der App steht hier: wer, wann, was — vorher und nachher, mit Grund. Nur Lesen: ein Verlauf wird nie korrigiert. 613+ EINTRÄGE (AKTUELL) 19 HEUTE 12 BEREICHE 18144 IM ARCHIV BEREICH alle Bereiche ▾ WER ZEITRAUM alles ▾ SUCHE 🗄 Archiv einblenden (18144) 613+ Einträge · angezeigt: 150 SONNTAG · 25.10.2026 · 19 25.10.2026, 09:16 • notifications Mitteilung gesendet 👤 P Rolle Projektmanagerp-rolle-projektmanager@jo"
+  },
+  "filtre_muster": {
+   "total_visibles": 5,
+   "retenues": 5,
+   "echantillon": [
+    "22.10.2026, 23:51 📦 Material Material ausgegeben 👤 P Rolle Materialp-rolle-material@josan-test.invalid · Materialwirtschaft typ: ausgabe · artikel: MAT-DUR-01 · artikelId: 2326aa26-9fb1-467f-a63c-b09d27eb63bb · menge: 1 · baustelle: Musterstadt B - imprévus · empfaenger: Daria Muster · empfaengerId: 1qht95a · uebergabeArt: direkt · zustand: einsatzbereit · #93611e8f — → MAT-DUR-01 · 1 Stück 💬 SIM5 ch.14 créneau #6",
+    "22.10.2026, 23:50 • notifications Mitteilung gesendet 👤 P Rolle Materialp-rolle-material@josan-test.invalid · Materialwirtschaft material-uebernommen:2326aa26-9fb1-467f-a63c-b09d27eb63bb:musterstadt-b---imprévus:ma:8k3zlj4 — → Material übernommen ✎ Diese Eintragung richtigstellen",
+    "22.10.2026, 23:50 📦 Material Material ausgegeben 👤 P Rolle Materialp-rolle-material@josan-test.invalid · Materialwirtschaft typ: ausgabe · artikel: MAT-DUR-01 · artikelId: 2326aa26-9fb1-467f-a63c-b09d27eb63bb · menge: 1 · baustelle: Musterstadt B - imprévus · empfaenger: Cem Muster · empfaengerId: 8k3zlj4 · uebergabeArt: direkt · zustand: einsatzbereit · #fef5f46a — → MAT-DUR-01 · 1 Stück 💬 SIM5 ch.14 créneau #6 —",
+    "21.10.2026, 23:59 🚐 Fuhrpark Zuordnungszeitraum bearbeitet 👤 P Rolle Fuhrparkp-rolle-fuhrpark@josan-test.invalid · Fuhrpark fahrzeugId: ba42ce33-5b44-40b3-abdf-8e215265c0ac · mitarbeiterId: 8k3zlj4 · mitarbeiterName: Cem Muster · beendet: false · #b71ada08 2026-10-01T00:00:00.000Z → 2026-10-01T00:00:00.000Z → 2026-10-01T00:00:00.000Z → 2026-10-02T00:00:00.000Z ✎ Diese Eintragung richtigstellen SAMSTAG · 10.10.2026 ",
+    "10.10.2026, 14:50 • notifications Alle Mitteilungen gelesen 👤 TIERS-902tiers-902@masque.invalid · Verwaltung dispo:verwaltung 1570 → 0 ✎ Diese Eintragung richtigstellen"
+   ],
+   "entete": "Verlauf (wer hat was getan) 99+ NEUE BENACHRICHTIGUNG Fahrgemeinschaft-Problem ✕ 🔎 🌙 Deutsch ▾ 🔑 PROTOKOLL › Verlauf ☆ 🔗 Link kopieren JOSAN DENKT MIT Hier ist nichts zu entscheiden; in deiner Lage wartet etwas. 52 Lage öffnen 🧾 VERLAUF — WER HAT WAS GETAN ⬇ CSV Jede Entscheidung der App steht hier: wer, wann, was — vorher und nachher, mit Grund. Nur Lesen: ein Verlauf wird nie korrigiert. 613+ EINTRÄGE (AKTUELL) 19 HEUTE 12 BEREICHE 18144 IM ARCHIV BEREICH alle Bereiche ▾ WER ZEITRAUM alles ▾ SUCHE 🗄 Archiv einblenden (18144) 5+ Einträge DONNERSTAG · 22.10.2026 · 3 22.10.2026, 23:51 📦 Material Material ausgegeben 👤 P Rolle Materialp-rolle-material@josan-test.invalid · Materialwirtsc"
+  },
+  "export": {
+   "fichier": "/home/user/josan-app/docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/t15-verlauf-export/Verlauf_2026-10-25_teilweise-5-von-613.csv",
+   "nom_propose": "Verlauf_2026-10-25_teilweise-5-von-613.csv",
+   "octets": 1777,
+   "lignes": 7,
+   "entete": "\"teilweise — 5 von 613 Einträgen\"",
+   "premieres": [
+    "\"Zeitpunkt\";\"Bereich\";\"Aktion\";\"Person\";\"Rolle\";\"Vorher\";\"Nachher\";\"Grund\";\"Bezug\";\"Richtigstellung\"",
+    "\"10.10.2026, 14:50\";\"notifications\";\"Alle Mitteilungen gelesen\";\"tiers-902@masque.invalid\";\"Verwaltung\";\"1570\";\"0\";\"\";\"dispo:verwaltung\";\"\"",
+    "\"21.10.2026, 23:59\";\"Fuhrpark\";\"Zuordnungszeitraum bearbeitet\";\"p-rolle-fuhrpark@josan-test.invalid\";\"Fuhrpark\";\"2026-10-01T00:00:00.000Z → 2026-10-01T00:00:00.000Z\";\"2026-10-01T00:00:00.000Z → 2026-10-02T00:00:00.000Z\";\"\";\"fahrzeugId: ba42ce33-5b44-40b3-abdf-8e215265c0ac · mitarbeiterId: 8k3zlj4 · mitarbeiterName: Cem Muster · beendet: false · #b71ada08\";\"\"",
+    "\"22.10.2026, 23:50\";\"Material\";\"Material ausgegeben\";\"p-rolle-material@josan-test.invalid\";\"Materialwirtschaft\";\"\";\"MAT-DUR-01 · 1 Stück\";\"SIM5 ch.14 créneau #6 — rejeu isolé M03\";\"typ: ausgabe · artikel: MAT-DUR-01 · artikelId: 2326aa26-9fb1-467f-a63c-b09d27eb63bb · menge: 1 · baustelle: Musterstadt B - imprévus · empfaenger: Cem Muster · empfaengerId: 8k3zlj4 · uebergabeArt: direkt · zustand: einsatzbereit · #fef5f46a\";\"\"",
+    "\"22.10.2026, 23:50\";\"notifications\";\"Mitteilung gesendet\";\"p-rolle-material@josan-test.invalid\";\"Materialwirtschaft\";\"\";\"Material übernommen\";\"\";\"material-uebernommen:2326aa26-9fb1-467f-a63c-b09d27eb63bb:musterstadt-b---imprévus:ma:8k3zlj4\";\"\""
+   ],
+   "nomme_une_des_5": true
+  }
+ },
+ "arrivee": {
+  "ok": true,
+  "grund": "maison posée"
+ },
+ "build": "index-C6paDQ0l.js"
+}
