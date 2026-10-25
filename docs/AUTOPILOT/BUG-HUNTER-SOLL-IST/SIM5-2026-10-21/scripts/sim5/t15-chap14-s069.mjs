@@ -68,6 +68,18 @@ async function wahlParTexte(page, knopf, texteExact) {
 }
 const ligneArticle = (page) => page.locator("tr").filter({ hasText: NOM }).first();
 
+/** La boîte se ferme par SON « × » (MaterialAktionSheet.jsx:203) : Échap ne
+ *  la ferme pas, et une boîte restée ouverte fait échouer toutes les
+ *  instances suivantes — c'est ce qui est arrivé à M02-M05 au premier jet. */
+async function fermerLaBoite(page) {
+  const x = page.locator('.modal-bg button.m-x[aria-label="Schließen"]').first();
+  if (await x.count()) await x.click().catch(() => {});
+  await page.waitForTimeout(900);
+  const reste = await page.locator('.modal-bg').count();
+  if (reste) { await page.keyboard.press("Escape").catch(() => {}); await page.waitForTimeout(600); }
+  return (await page.locator('.modal-bg').count()) === 0;
+}
+
 async function ouvrirBestand(page) {
   await page.locator('[data-anker="mat-volet-bestand"]').click();
   await page.locator('[data-anker="mat.inventar"]').first().waitFor({ state: "visible", timeout: 20000 });
@@ -146,30 +158,34 @@ try {
       };
       dire(`${m.code}_garde_avant`, o.garde_avant);
 
-      // ⑤ le motif, exigé parce que nos cinq ne sont planifiés nulle part
-      const champMotif = boite.locator('input.inp').filter({ hasNot: page.locator('[type="number"]') });
-      const tousTxt = boite.locator('input.inp:not([type="number"]):not([type="file"])');
-      const nbTxt = await tousTxt.count();
-      o.nb_champs_texte = nbTxt;
-      if (nbTxt) { await tousTxt.last().fill(MOTIF); await page.waitForTimeout(400); }
+      // ⑤ le motif, exigé parce que nos cinq ne sont planifiés nulle part.
+      //    Visé PAR SON LIBELLÉ : un `.last()` sur les champs texte tombait
+      //    sur un autre champ, et la garde continuait — à juste titre — de
+      //    réclamer le motif.
+      const motifLabel = boite.locator('label').filter({ hasText: "Warum NICHT ein Eingeplanter" }).first();
+      o.champ_motif_present = await motifLabel.count() > 0;
+      if (o.champ_motif_present) { await motifLabel.locator("input").first().fill(MOTIF); await page.waitForTimeout(600); }
       o.garde_apres_motif = {
         bouton_desactive: await bouton.isDisabled().catch(() => null),
         motif_affiche: await bouton.getAttribute("title").catch(() => null),
       };
+      dire(`${m.code}_garde_apres_motif`, o.garde_apres_motif);
 
       // ⑥ la photo, exigée seulement pour « depot »
       if (m.art === "depot") {
         const fichier = boite.locator('input[type="file"]').first();
-        if (await fichier.count()) {
+        o.champ_photo_present = await fichier.count() > 0;
+        if (o.champ_photo_present) {
           await fichier.setInputFiles({ name: "ablageort-exercice.png", mimeType: "image/png", buffer: PNG_1x1 });
-          await page.waitForTimeout(1200);
+          await page.waitForTimeout(1500);
         }
         o.garde_apres_photo = {
           bouton_desactive: await bouton.isDisabled().catch(() => null),
           motif_affiche: await bouton.getAttribute("title").catch(() => null),
         };
         dire(`${m.code}_garde_apres_photo`, o.garde_apres_photo);
-        await boite.screenshot({ path: join(preuves, `S069-${m.code}-boite-depot.png`) }).catch(() => {});
+        const boiteInt = boite.locator(".modal-b").first();
+        if (await boiteInt.count()) await boiteInt.screenshot({ path: join(preuves, `S069-${m.code}-boite-depot.png`) }).catch(() => {});
       }
 
       // ---------- P01 : la sortie est bookée ----------
@@ -184,12 +200,11 @@ try {
         R.refus.push({ instance: `S069-${m.code}`, raison: o.garde_apres_photo || o.garde_apres_motif });
       }
       dire(`${m.code}_toast`, o.toast);
-      await page.keyboard.press("Escape").catch(() => {});
-      await page.waitForTimeout(1200);
+      await fermerLaBoite(page);
     } catch (e) {
       o.erreur = String(e && e.message || e);
       console.log(`  ERREUR ${m.code} :`, o.erreur);
-      await page.keyboard.press("Escape").catch(() => {});
+      await fermerLaBoite(page);
     }
     R.instances[`S069-${m.code}`] = o;
   }
