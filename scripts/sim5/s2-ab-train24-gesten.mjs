@@ -71,6 +71,35 @@ const MOTIV = {
   sf_aufheben: "SIM5 A/B Zug 24 — Aufhebung der Messmarkierung; der Tag zahlt wieder nach der Regel",
 };
 
+/** Choisir une option dans la N-ième JosanWahl d'une barre. `:nth-of-type`
+ *  ne sert à rien ici (les boutons ne sont pas frères du même type) : on
+ *  prend la liste et son index, ce qui est ce qu'on voulait dire. */
+async function wahlNr(page, sel, nr, wert) {
+  const knoepfe = await page.$$(sel);
+  const k = knoepfe[nr];
+  if (!k) return { ok: false, grund: `la liste n°${nr} est absente (${knoepfe.length} liste(s) sous « ${sel} »)` };
+  await k.click(); await warten(900);
+  const ziel = await page.$(`[role='listbox'] button[role='option'][data-wert="${String(wert).replace(/"/g, '\\"')}"]`);
+  if (!ziel) { await k.click().catch(() => {}); return { ok: false, grund: `option « ${wert} » absente de la feuille` }; }
+  await ziel.click(); await warten(2000);
+  return { ok: true };
+}
+
+/** Les options de la N-ième JosanWahl d'une barre. */
+async function wahlNrOptionen(page, sel, nr) {
+  const knoepfe = await page.$$(sel);
+  const k = knoepfe[nr];
+  if (!k) return { ok: false, grund: `la liste n°${nr} est absente (${knoepfe.length} liste(s))`, optionen: [] };
+  await k.click(); await warten(900);
+  const optionen = await page.evaluate(() => {
+    const blatt = document.querySelector("[role='listbox']");
+    return blatt ? Array.from(blatt.querySelectorAll("button[role='option']")).map((o) => ({
+      wert: o.getAttribute("data-wert"), text: String(o.textContent || "").replace(/\s+/g, " ").trim().slice(0, 40) })) : null;
+  });
+  await k.click().catch(() => {}); await warten(400);
+  return optionen ? { ok: true, optionen } : { ok: false, grund: "la feuille [role=listbox] ne s'est pas ouverte", optionen: [] };
+}
+
 /** La boîte de la maison (`frage()`), jamais un prompt : on remplit son
  *  champ et on clique SON bouton — `.frage-box`, `.inp.frage-voll`,
  *  `.m-actions .btn-prim` (components/Bestaetigen.jsx). */
@@ -128,7 +157,16 @@ export function zeilenEinesCodes(code) {
       wandel: t(z.querySelector(".vlf-wandel")).slice(0, 160) }));
 }
 
-/** Le CSV du Verlauf, découpé selon la forme que `csv.js` écrit. */
+/** Le CSV du Verlauf, découpé selon la forme que `csv.js` écrit.
+ *
+ *  LE SÉPARATEUR EST LE POINT-VIRGULE, ET LUI SEUL (`csv.js:174`,
+ *  `.join(";")`). Une première écriture de ce découpeur acceptait AUSSI la
+ *  virgule « au cas où » : c'était un piège silencieux. `esc` (csv.js:84)
+ *  met TOUTES les cellules entre guillemets, donc aucune virgule ne traîne
+ *  hors guillemets aujourd'hui — mais le jour où une seule cellule sortirait
+ *  nue, une virgule de motif (« 0,5 h ») aurait décalé toute la ligne d'une
+ *  colonne, et la colonne « Grund » lue en 7 n'aurait plus été la sienne.
+ *  Un découpeur qui devine est un découpeur qui ment un jour. */
 export function csvZerlegen(text) {
   const zeilen = []; let feld = "", rec = [], inQ = false;
   for (let i = 0; i < text.length; i++) {
@@ -137,7 +175,7 @@ export function csvZerlegen(text) {
       if (c === '"') { if (text[i + 1] === '"') { feld += '"'; i++; } else inQ = false; }
       else feld += c;
     } else if (c === '"') inQ = true;
-    else if (c === ";" || c === ",") { rec.push(feld); feld = ""; }
+    else if (c === ";") { rec.push(feld); feld = ""; }
     else if (c === "\n") { rec.push(feld); zeilen.push(rec); rec = []; feld = ""; }
     else if (c !== "\r") feld += c;
   }
@@ -157,6 +195,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
   const SF_MENSCH = arg("--sonderfall-mensch", MENSCH);
   const SF_PAS = Number(arg("--sonderfall-monat-pas", "0"));
   const OHNE_SF = hat("--ohne-sonderfall");
+  const OHNE_VERLAUF = hat("--ohne-verlauf");
   const sortie = arg("--sortie", join(process.cwd(), "docs/AUTOPILOT/BUG-HUNTER-SOLL-IST/SIM5-2026-10-21/evidence/S2-AB-TRAIN24"));
   mkdirSync(sortie, { recursive: true });
 
@@ -164,7 +203,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
     erzeugtAm: new Date().toISOString(), basis, konto: KURZ, mensch: MENSCH, sonderfall_mensch: SF_MENSCH,
     plafond_anzeige: PLAFOND, ziel_codes: ZIEL, zeuge_code: ZEUGE, motive: MOTIV,
     chaine_anfang: null, chaine_ende: null, morceau_fenster_anfang: null, morceau_fenster_ende: null,
-    anmeldung: null, gesten: [], schreibungen: [], azk: {}, sonderfall: {}, verlauf: null, csv: null, fehler: [] };
+    anmeldung: null, gesten: [], schreibungen: [], konsole_fehler: [], toasts: [],
+    azk: {}, sonderfall: {}, verlauf: null, csv: null, fehler: [] };
   const geste = (was, ok, grund = null) => { b.gesten.push({ was, ok, grund, um: new Date().toISOString() }); console.log(`  ${ok ? "✓" : "✗"} ${was}${grund ? ` : ${grund}` : ""}`); };
 
   console.log(`S2 · GESTES « APRÈS » · ${basis} · ${KURZ} · ${MENSCH}`);
@@ -179,6 +219,28 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
     const page = await context.newPage();
     // On OBSERVE les écritures, on ne les arrête pas : méthode, chemin,
     // statut. Jamais un en-tête, jamais un corps, jamais un jeton.
+    // LES TOASTS, CAPTURÉS AU VOL. La maison dit ses refus dans un toast
+    // (`[data-testid=toast]`, data-typ ok|warn|err) qui s'efface. Une
+    // première passe n'a lu le refus qu'APRÈS 181 s d'attente : le toast
+    // était parti depuis longtemps, et le relevé disait « refus : null » là
+    // où l'écran avait peut-être parlé. On l'observe donc en continu, par
+    // un MutationObserver posé avant le geste.
+    await page.addInitScript(() => {
+      window.__s2Toasts = [];
+      const lire = () => {
+        for (const el of document.querySelectorAll("[data-testid=toast]")) {
+          const t = String(el.textContent || "").replace(/\s+/g, " ").trim();
+          if (!t) continue;
+          const typ = el.getAttribute("data-typ") || null;
+          const last = window.__s2Toasts[window.__s2Toasts.length - 1];
+          if (!last || last.text !== t || last.typ !== typ) window.__s2Toasts.push({ text: t.slice(0, 300), typ, um: new Date().toISOString() });
+        }
+      };
+      const start = () => { try { new MutationObserver(lire).observe(document.body, { childList: true, subtree: true, characterData: true }); lire(); } catch { /* rien */ } };
+      if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
+    });
+    page.on("console", (m) => { if (m.type() === "error") b.konsole_fehler.push(String(m.text()).slice(0, 220)); });
+    page.on("pageerror", (e) => { b.konsole_fehler.push(`pageerror: ${String((e && e.message) || e).slice(0, 220)}`); });
     page.on("response", (res) => {
       try {
         const q = res.request(); const m = q.method().toUpperCase();
@@ -211,31 +273,88 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
     b.azk.vorher = vorher.lage;
     geste("panneau AZK lu AVANT", vorher.ok, `${(vorher.lage || {}).zeilen_anzahl} ligne(s) de correction au mois`);
 
-    // POSER. Le bouton refuse tant que Stunden ET Grund ne sont pas remplis.
-    await page.fill(".ln-panel input[type='number']", "0.5");
-    const grundFeld = ".ln-panel input.inp:not([type='number'])";
-    await page.fill(grundFeld, MOTIV.azk_setzen);
-    const bereit = await page.evaluate((sel) => {
-      const k = document.querySelector("[data-anker='lohn-nachweis-azk-korrektur']");
-      return { stunden: (document.querySelector(".ln-panel input[type='number']") || {}).value || "",
-        grund_laenge: ((document.querySelector(sel) || {}).value || "").length,
-        knopf_gesperrt: k ? !!k.disabled : null };
-    }, grundFeld);
-    geste("champs de la correction remplis", bereit.knopf_gesperrt === false, JSON.stringify(bereit));
-    if (bereit.knopf_gesperrt !== false) throw new Error(`le bouton « Korrektur buchen » est resté désactivé : ${JSON.stringify(bereit)}`);
+    // ------------------------------------------------------------
+    //  LE MOIS CLOS, MESURÉ ET CONTOURNÉ PAR LE HAUT — PAS FORCÉ.
+    //
+    //  Première passe : la porte a refusé, et elle a dit pourquoi, en toutes
+    //  lettres — « Der Monat 2026-10 ist geschlossen. Monat wieder öffnen »
+    //  (`azk.js#monatZu`). C'est un refus JUSTE : un mois clos ne se corrige
+    //  pas. On ne rouvre donc RIEN (rouvrir un mois pour faire passer une
+    //  mesure serait exactement le geste que les consignes interdisent) :
+    //  on essaie les mois que la liste offre, du plus récent au plus ancien,
+    //  et CHAQUE refus s'inscrit au relevé avec ses mots. Le premier mois
+    //  qui accepte porte la mesure ; si aucun n'accepte, le relevé porte
+    //  autant de refus nommés qu'il y a de mois, et c'est un blanc daté,
+    //  pas un silence.
+    // ------------------------------------------------------------
+    const monatsListe = await wahlNrOptionen(page, ".kf-lt-akt button.jw-knopf", 1);
+    b.azk.monate_angeboten = monatsListe;
+    geste("mois offerts au Nachweis", monatsListe.ok,
+      monatsListe.ok ? monatsListe.optionen.map((o) => o.wert).join(" · ") : monatsListe.grund);
 
-    await page.click("[data-anker='lohn-nachweis-azk-korrektur']");
-    const posiert = await bisFakt(page, (m) => {
-      const t = (e) => String((e && e.textContent) || "").replace(/\s+/g, " ").trim();
-      const k = document.querySelector("[data-anker='lohn-nachweis-azk-korrektur']");
-      const p = k ? k.closest(".ln-panel") : null;
-      const zs = p ? Array.from(p.querySelectorAll("table.tbl tbody tr")).map((r) => t(r.children[2])) : [];
-      return { fertig: zs.some((x) => x === m), zeilen: zs.length };
-    }, { sekunden: 180, taktMs: 2000, arg: MOTIV.azk_setzen });
+    const kandidaten = monatsListe.ok && monatsListe.optionen.length
+      ? monatsListe.optionen.map((o) => o.wert).filter(Boolean)
+      : [null]; // null = le mois déjà affiché, sans y toucher
+    b.azk.versuche = [];
+    let posiert = { ok: false, s: 0, lage: null };
+    let gewaehlterMonat = null;
+
+    for (const m of kandidaten) {
+      if (m) {
+        const wm = await wahlNr(page, ".kf-lt-akt button.jw-knopf", 1, m);
+        if (!wm.ok) { b.azk.versuche.push({ monat: m, gespielt: false, grund: wm.grund }); geste(`choisir le mois ${m}`, false, wm.grund); continue; }
+        await bisFakt(page, azkPanelInDerSeite, { sekunden: 60, taktMs: 1500 });
+      }
+      await page.evaluate(() => { try { window.__s2Toasts = []; } catch { /* rien */ } });
+      await page.fill(".ln-panel input[type='number']", "0.5");
+      const grundFeld = ".ln-panel input.inp:not([type='number'])";
+      await page.fill(grundFeld, MOTIV.azk_setzen);
+      const bereit = await page.evaluate((sel) => {
+        const k = document.querySelector("[data-anker='lohn-nachweis-azk-korrektur']");
+        return { stunden: (document.querySelector(".ln-panel input[type='number']") || {}).value || "",
+          grund_laenge: ((document.querySelector(sel) || {}).value || "").length,
+          knopf_gesperrt: k ? !!k.disabled : null };
+      }, grundFeld);
+      if (bereit.knopf_gesperrt !== false) {
+        b.azk.versuche.push({ monat: m, gespielt: false, grund: `le bouton est resté désactivé : ${JSON.stringify(bereit)}` });
+        geste(`mois ${m} · champs remplis`, false, JSON.stringify(bereit));
+        continue;
+      }
+      await page.click("[data-anker='lohn-nachweis-azk-korrektur']");
+      // LA SECONDE QUI SUIT LE CLIC EST CELLE QUI PARLE : `buchen` vide ses
+      // deux champs et toaste « gebucht ✓ » quand la porte a rendu la main,
+      // et toaste le message de la PORTE quand elle refuse.
+      const sofort = await bisFakt(page, () => {
+        const k = document.querySelector("[data-anker='lohn-nachweis-azk-korrektur']");
+        const p = k ? k.closest(".ln-panel") : null;
+        const st = p ? (p.querySelector("input[type='number']") || {}).value : null;
+        const ts = window.__s2Toasts || [];
+        return { fertig: ts.length > 0 || st === "", stunden_feld: st, toasts: ts.slice(-4) };
+      }, { sekunden: 30, taktMs: 500 });
+      const toasts = (sofort.lage || {}).toasts || [];
+      const refus = toasts.find((t) => t.typ === "err");
+      b.azk.versuche.push({ monat: m, gespielt: true, sekunden: sofort.s,
+        felder_geleert: (sofort.lage || {}).stunden_feld === "", toasts,
+        verweigert: !!refus, verweigerung: refus ? refus.text : null });
+      geste(`GESTE 1 · correction AZK tentée sur ${m || "le mois affiché"}`, !refus,
+        refus ? `la porte refuse : « ${refus.text} »` : `l'écran répond : ${JSON.stringify(toasts.map((t) => t.text))}`);
+      if (refus) continue;
+      posiert = await bisFakt(page, (mo) => {
+        const t = (e) => String((e && e.textContent) || "").replace(/\s+/g, " ").trim();
+        const k = document.querySelector("[data-anker='lohn-nachweis-azk-korrektur']");
+        const p = k ? k.closest(".ln-panel") : null;
+        const zs = p ? Array.from(p.querySelectorAll("table.tbl tbody tr")).map((r) => t(r.children[2])) : [];
+        return { fertig: zs.some((x) => x === mo), zeilen: zs.length };
+      }, { sekunden: 180, taktMs: 2000, arg: MOTIV.azk_setzen });
+      if (posiert.ok) { gewaehlterMonat = m; break; }
+    }
+    b.azk.monat_gespielt = gewaehlterMonat;
+    const sofortLeer = { ok: posiert.ok };
     const ab1 = await schreibungenAbgesetzt(page);
-    b.azk.gesetzt = { gelungen: posiert.ok, sekunden: posiert.s, lage: posiert.lage, in_flight_abgesetzt: ab1.ok };
+    b.azk.gesetzt = { gelungen: posiert.ok, monat: gewaehlterMonat, sekunden: posiert.s, lage: posiert.lage, in_flight_abgesetzt: ab1.ok, sofortLeer };
     geste("GESTE 1 · correction AZK posée (+0,5 h)", posiert.ok,
-      posiert.ok ? `la ligne porte son motif au panneau après ${posiert.s} s` : `aucune ligne au motif après ${posiert.s} s — ${JSON.stringify(posiert.lage)} · refus : ${await refusGelesen(page)}`);
+      posiert.ok ? `la ligne porte son motif au panneau (mois ${gewaehlterMonat}) après ${posiert.s} s`
+        : `aucun des ${kandidaten.length} mois offerts n'a accepté la correction — refus relevés : ${JSON.stringify(b.azk.versuche.map((v) => v.verweigerung).filter(Boolean))}`);
     b.azk.nach_setzen = await page.evaluate(azkPanelInDerSeite);
 
     // REPRENDRE. La boîte `frage()` exige son motif.
@@ -334,7 +453,8 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
         }
         b.sonderfall.nachher = await page.evaluate(detailInDerSeite, MINDEST_PFLICHT_AB);
       } else {
-        b.sonderfall.blanc = "aucun bouton Sonderfall sur le mois affiché : la porte n'est pas jouable ici (journée d'Einsatz au ou après le 22.10.2026 requise)";
+        b.sonderfall.blanc = "aucun bouton Sonderfall sur le mois affiché : la porte n'est pas jouable ici (une journée d'Einsatz au ou après le 22.10.2026 est requise)";
+        b.sonderfall.blanc_worte = (dLage.lage || {}).leer_text || [];
         geste("GESTES 3 et 4", false, b.sonderfall.blanc);
       }
     } else {
@@ -343,14 +463,29 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
 
     // ============ LA RELECTURE : le Verlauf, par ÉGALITÉ EXACTE ============
     await fensterSchliessen(page).catch(() => {});
-    const nav3 = await navigieren(page, "/verlauf", { haltenMs: 3000 });
+    const nav3 = OHNE_VERLAUF ? { ok: false, grund: "passe demandée sans relecture (--ohne-verlauf) : elle appartient au compte QM" } : await navigieren(page, "/verlauf", { haltenMs: 3000 });
     geste("ouvrir /verlauf", nav3.ok, nav3.grund);
-    const pose3 = await bisFakt(page, () => ({ fertig: document.querySelectorAll("[data-anker='verlauf-zeile']").length > 0 || !!document.querySelector("[data-anker='verlauf.koerper']") }), { sekunden: 240, taktMs: 3000 });
+    const pose3 = nav3.ok
+      ? await bisFakt(page, () => ({ fertig: document.querySelectorAll("[data-anker='verlauf-zeile']").length > 0 || !!document.querySelector("[data-anker='verlauf.koerper']") }), { sekunden: 240, taktMs: 3000 })
+      : { ok: false, s: 0 };
     geste("/verlauf posé", pose3.ok, `${pose3.s} s`);
 
     const ANKER = "verlauf.filter-bereich";
     const knopf = await page.$(`button[data-anker='${ANKER}']`);
-    if (!knopf) throw new Error(`le bouton du filtre (button[data-anker='${ANKER}']) est introuvable — la porte a changé`);
+    if (!knopf) {
+      // MESURE DU 25.10 : sous `p-rolle-lohn`, /verlauf ne s'ouvre PAS.
+      // L'app le dit elle-même — « Diese Ansicht ist für dein Profil nicht
+      // freigegeben (Lohnbuchhaltung) » — et `roles.js:354` le confirme : la
+      // paie n'a pas la vue `verlauf`. L'ÉCRIVAIN NE RELIT PAS LE JOURNAL
+      // QU'IL ÉCRIT. Ce n'est pas « la porte a changé » (ce que disait ma
+      // première écriture, et c'était faux) : c'est un droit qui manque à
+      // CE compte. La relecture se fait donc par `p-rolle-qm`, l'autre
+      // compte du périmètre S2, dans `s2-ab-train24-lesen.mjs`.
+      b.verlauf = { gelesen: false, blanc: "ce compte n'a pas la vue « verlauf » (roles.js:354) ; la relecture appartient à la passe QM",
+        refus_am_schirm: await refusGelesen(page) };
+      b.csv = { blanc: "pas de Verlauf à l'écran sous ce compte : aucun export CSV à demander" };
+      geste("relecture du Verlauf sous ce compte", false, b.verlauf.blanc);
+    } else {
     await knopf.click(); await warten(1200);
     const ziel = await page.$(`[data-anker='${ANKER}.blatt'] button[role='option'][data-wert='lohn']`);
     if (!ziel) { geste("filtrer sur le domaine lohn", false, "option « lohn » absente de la feuille"); }
@@ -424,7 +559,9 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === resolve(process.argv[1
       geste("export CSV du Verlauf", false, b.csv.fehler);
     }
 
+    }
     b.refus = await refusGelesen(page);
+    b.toasts = await page.evaluate(() => window.__s2Toasts || []).catch(() => []);
     b.morceau_fenster_ende = await page.evaluate(morceauImFenster);
   } catch (e) {
     b.fehler.push(String((e && e.message) || e).slice(0, 300));

@@ -1,0 +1,548 @@
+{
+  "lot": "sim5-ab-train24-s2",
+  "bloc": "où le Sonderfall est-il jouable",
+  "erzeugtAm": "2026-10-25T12:36:36.362Z",
+  "basis": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "konto": "p-rolle-lohn",
+  "chaine_anfang": {
+    "gelesenAm": "2026-10-25T12:36:37.090Z",
+    "basis": "https://josan-app-staging.josan-cockpit.workers.dev",
+    "kopf": "index-D4ndsxHK.js",
+    "kette": [
+      {
+        "rolle": "html",
+        "name": null,
+        "pfad": "/",
+        "ok": true,
+        "status": 200,
+        "oktette": 6032,
+        "md5": "4acdb73929a852cd23a3924c1237378e",
+        "ms": 361,
+        "gelesenAm": "2026-10-25T12:36:36.723Z"
+      },
+      {
+        "rolle": "kopf",
+        "name": "index-D4ndsxHK.js",
+        "pfad": "/assets/index-D4ndsxHK.js",
+        "ok": true,
+        "status": 200,
+        "oktette": 2069576,
+        "md5": "015df96e1a12de2d1a4a1969c27aa8fb",
+        "ms": 181,
+        "gelesenAm": "2026-10-25T12:36:36.904Z",
+        "codes": {}
+      },
+      {
+        "rolle": "App",
+        "name": "App-DD-hLah1.js",
+        "pfad": "/assets/App-DD-hLah1.js",
+        "ok": true,
+        "status": 200,
+        "oktette": 2408831,
+        "md5": "ae159873825f09de49b78d4639a4a702",
+        "ms": 182,
+        "gelesenAm": "2026-10-25T12:36:37.088Z",
+        "codes": {}
+      }
+    ],
+    "vollstaendig": true,
+    "namen_im_kopf": 185
+  },
+  "chaine_ende": {
+    "gelesenAm": "2026-10-25T12:38:17.805Z",
+    "basis": "https://josan-app-staging.josan-cockpit.workers.dev",
+    "kopf": "index-D4ndsxHK.js",
+    "kette": [
+      {
+        "rolle": "html",
+        "name": null,
+        "pfad": "/",
+        "ok": true,
+        "status": 200,
+        "oktette": 6032,
+        "md5": "4acdb73929a852cd23a3924c1237378e",
+        "ms": 220,
+        "gelesenAm": "2026-10-25T12:38:17.424Z"
+      },
+      {
+        "rolle": "kopf",
+        "name": "index-D4ndsxHK.js",
+        "pfad": "/assets/index-D4ndsxHK.js",
+        "ok": true,
+        "status": 200,
+        "oktette": 2069576,
+        "md5": "015df96e1a12de2d1a4a1969c27aa8fb",
+        "ms": 182,
+        "gelesenAm": "2026-10-25T12:38:17.606Z",
+        "codes": {}
+      },
+      {
+        "rolle": "App",
+        "name": "App-DD-hLah1.js",
+        "pfad": "/assets/App-DD-hLah1.js",
+        "ok": true,
+        "status": 200,
+        "oktette": 2408831,
+        "md5": "ae159873825f09de49b78d4639a4a702",
+        "ms": 196,
+        "gelesenAm": "2026-10-25T12:38:17.803Z",
+        "codes": {}
+      }
+    ],
+    "vollstaendig": true,
+    "namen_im_kopf": 185
+  },
+  "pro_mensch": [
+    {
+      "name": "Alice Muster",
+      "ok": true,
+      "monate_anzahl": 3,
+      "monate": [
+        {
+          "fertig": true,
+          "monat": "September 2026",
+          "tabellen": [
+            {
+              "kopf": "WocheEinsätzeNetto hZuschlägeBrutto €",
+              "zeilen": 1
+            }
+          ],
+          "leer_text": [
+            "In diesem Monat keine Einsätze für Alice Muster."
+          ],
+          "wochen": [
+            "30.11-06.12.26"
+          ],
+          "sonderfall_knoepfe": 0,
+          "mp_zurueck_gesperrt": true,
+          "mp_vor_gesperrt": false,
+          "gelesen": true
+        },
+        {
+          "fertig": true,
+          "monat": "Oktober 2026",
+          "tabellen": [
+            {
+              "kopf": "WocheEinsätzeNetto hZuschlägeBrutto €",
+              "zeilen": 1
+            }
+          ],
+          "leer_text": [
+            "In diesem Monat keine Einsätze für Alice Muster."
+          ],
+          "wochen": [
+            "30.11-06.12.26"
+          ],
+          "sonderfall_knoepfe": 0,
+          "mp_zurueck_gesperrt": false,
+          "mp_vor_gesperrt": false,
+          "gelesen": true
+        },
+        {
+          "fertig": true,
+          "monat": "November 2026",
+          "tabellen": [
+            {
+              "kopf": "WocheEinsätzeNetto hZuschlägeBrutto €",
+              "zeilen": 1
+            }
+          ],
+          "leer_text": [
+            "In diesem Monat keine Einsätze für Alice Muster."
+          ],
+          "wochen": [
+            "30.11-06.12.26"
+          ],
+          "sonderfall_knoepfe": 0,
+          "mp_zurueck_gesperrt": false,
+          "mp_vor_gesperrt": true,
+          "gelesen": true
+        }
+      ],
+      "wochen": [
+        "30.11-06.12.26"
+      ],
+      "mit_sonderfall_knopf": []
+    },
+    {
+      "name": "Benoit Muster",
+      "ok": true,
+      "monate_anzahl": 3,
+      "monate": [
+        {
+          "fertig": true,
+          "monat": "September 2026",
+          "tabellen": [
+            {
+              "kopf": "WocheEinsätzeNetto hZuschlägeBrutto €",
+              "zeilen": 2
+            }
+          ],
+          "leer_text": [
+            "In diesem Monat keine Einsätze für Benoit Muster."
+          ],
+          "wochen": [
+            "09.11-15.11.26Abw. bez. 144,00 €",
+            "23.11-29.11.26Abw. bez. 144,00 €"
+          ],
+          "sonderfall_knoepfe": 0,
+          "mp_zurueck_gesperrt": true,
+          "mp_vor_gesperrt": false,
+          "gelesen": true
+        },
+        {
+          "fertig": true,
+          "monat": "Oktober 2026",
+          "tabellen": [
+            {
+              "kopf": "WocheEinsätzeNetto hZuschlägeBrutto €",
+              "zeilen": 2
+            }
+          ],
+          "leer_text": [
+            "In diesem Monat keine Einsätze für Benoit Muster."
+          ],
+          "wochen": [
+            "09.11-15.11.26Abw. bez. 144,00 €",
+            "23.11-29.11.26Abw. bez. 144,00 €"
+          ],
+          "sonderfall_knoepfe": 0,
+          "mp_zurueck_gesperrt": false,
+          "mp_vor_gesperrt": false,
+          "gelesen": true
+        },
+        {
+          "fertig": true,
+          "monat": "November 2026",
+          "tabellen": [
+            {
+              "kopf": "WocheEinsätzeNetto hZuschlägeBrutto €",
+              "zeilen": 2
+            }
+          ],
+          "leer_text": [
+            "In diesem Monat keine Einsätze für Benoit Muster."
+          ],
+          "wochen": [
+            "09.11-15.11.26Abw. bez. 144,00 €",
+            "23.11-29.11.26Abw. bez. 144,00 €"
+          ],
+          "sonderfall_knoepfe": 0,
+          "mp_zurueck_gesperrt": false,
+          "mp_vor_gesperrt": true,
+          "gelesen": true
+        }
+      ],
+      "wochen": [
+        "09.11-15.11.26Abw. bez. 144,00 €",
+        "23.11-29.11.26Abw. bez. 144,00 €"
+      ],
+      "mit_sonderfall_knopf": []
+    },
+    {
+      "name": "Cem Muster",
+      "ok": true,
+      "monate_anzahl": 3,
+      "monate": [
+        {
+          "fertig": true,
+          "monat": "September 2026",
+          "tabellen": [
+            {
+              "kopf": "WocheEinsätzeNetto hZuschlägeBrutto €",
+              "zeilen": 2
+            }
+          ],
+          "leer_text": [
+            "In diesem Monat keine Einsätze für Cem Muster."
+          ],
+          "wochen": [
+            "09.11-15.11.26Abw. bez. 152,00 €",
+            "16.11-22.11.26Abw. bez. 152,00 €"
+          ],
+          "sonderfall_knoepfe": 0,
+          "mp_zurueck_gesperrt": true,
+          "mp_vor_gesperrt": false,
+          "gelesen": true
+        },
+        {
+          "fertig": true,
+          "monat": "Oktober 2026",
+          "tabellen": [
+            {
+              "kopf": "WocheEinsätzeNetto hZuschlägeBrutto €",
+              "zeilen": 2
+            }
+          ],
+          "leer_text": [
+            "In diesem Monat keine Einsätze für Cem Muster."
+          ],
+          "wochen": [
+            "09.11-15.11.26Abw. bez. 152,00 €",
+            "16.11-22.11.26Abw. bez. 152,00 €"
+          ],
+          "sonderfall_knoepfe": 0,
+          "mp_zurueck_gesperrt": false,
+          "mp_vor_gesperrt": false,
+          "gelesen": true
+        },
+        {
+          "fertig": true,
+          "monat": "November 2026",
+          "tabellen": [
+            {
+              "kopf": "WocheEinsätzeNetto hZuschlägeBrutto €",
+              "zeilen": 2
+            }
+          ],
+          "leer_text": [
+            "In diesem Monat keine Einsätze für Cem Muster."
+          ],
+          "wochen": [
+            "09.11-15.11.26Abw. bez. 152,00 €",
+            "16.11-22.11.26Abw. bez. 152,00 €"
+          ],
+          "sonderfall_knoepfe": 0,
+          "mp_zurueck_gesperrt": false,
+          "mp_vor_gesperrt": true,
+          "gelesen": true
+        }
+      ],
+      "wochen": [
+        "09.11-15.11.26Abw. bez. 152,00 €",
+        "16.11-22.11.26Abw. bez. 152,00 €"
+      ],
+      "mit_sonderfall_knopf": []
+    },
+    {
+      "name": "Daria Muster",
+      "ok": true,
+      "monate_anzahl": 3,
+      "monate": [
+        {
+          "fertig": true,
+          "monat": "September 2026",
+          "tabellen": [
+            {
+              "kopf": "WocheEinsätzeNetto hZuschlägeBrutto €",
+              "zeilen": 3
+            }
+          ],
+          "leer_text": [
+            "In diesem Monat keine Einsätze für Daria Muster."
+          ],
+          "wochen": [
+            "09.11-15.11.26",
+            "07.12-13.12.26",
+            "14.12-20.12.26Abw. bez. 136,00 €"
+          ],
+          "sonderfall_knoepfe": 0,
+          "mp_zurueck_gesperrt": true,
+          "mp_vor_gesperrt": false,
+          "gelesen": true
+        },
+        {
+          "fertig": true,
+          "monat": "Oktober 2026",
+          "tabellen": [
+            {
+              "kopf": "WocheEinsätzeNetto hZuschlägeBrutto €",
+              "zeilen": 3
+            }
+          ],
+          "leer_text": [
+            "In diesem Monat keine Einsätze für Daria Muster."
+          ],
+          "wochen": [
+            "09.11-15.11.26",
+            "07.12-13.12.26",
+            "14.12-20.12.26Abw. bez. 136,00 €"
+          ],
+          "sonderfall_knoepfe": 0,
+          "mp_zurueck_gesperrt": false,
+          "mp_vor_gesperrt": false,
+          "gelesen": true
+        },
+        {
+          "fertig": true,
+          "monat": "November 2026",
+          "tabellen": [
+            {
+              "kopf": "WocheEinsätzeNetto hZuschlägeBrutto €",
+              "zeilen": 3
+            }
+          ],
+          "leer_text": [
+            "In diesem Monat keine Einsätze für Daria Muster."
+          ],
+          "wochen": [
+            "09.11-15.11.26",
+            "07.12-13.12.26",
+            "14.12-20.12.26Abw. bez. 136,00 €"
+          ],
+          "sonderfall_knoepfe": 0,
+          "mp_zurueck_gesperrt": false,
+          "mp_vor_gesperrt": true,
+          "gelesen": true
+        }
+      ],
+      "wochen": [
+        "09.11-15.11.26",
+        "07.12-13.12.26",
+        "14.12-20.12.26Abw. bez. 136,00 €"
+      ],
+      "mit_sonderfall_knopf": []
+    },
+    {
+      "name": "Elena Beispiel",
+      "ok": true,
+      "monate_anzahl": 3,
+      "monate": [
+        {
+          "fertig": true,
+          "monat": "September 2026",
+          "tabellen": [],
+          "leer_text": [
+            "Keine Einsätze.",
+            "In diesem Monat keine Einsätze für Elena Beispiel."
+          ],
+          "wochen": [],
+          "sonderfall_knoepfe": 0,
+          "mp_zurueck_gesperrt": true,
+          "mp_vor_gesperrt": false,
+          "gelesen": true
+        },
+        {
+          "fertig": true,
+          "monat": "Oktober 2026",
+          "tabellen": [],
+          "leer_text": [
+            "Keine Einsätze.",
+            "In diesem Monat keine Einsätze für Elena Beispiel."
+          ],
+          "wochen": [],
+          "sonderfall_knoepfe": 0,
+          "mp_zurueck_gesperrt": false,
+          "mp_vor_gesperrt": false,
+          "gelesen": true
+        },
+        {
+          "fertig": true,
+          "monat": "November 2026",
+          "tabellen": [],
+          "leer_text": [
+            "Keine Einsätze.",
+            "In diesem Monat keine Einsätze für Elena Beispiel."
+          ],
+          "wochen": [],
+          "sonderfall_knoepfe": 0,
+          "mp_zurueck_gesperrt": false,
+          "mp_vor_gesperrt": true,
+          "gelesen": true
+        }
+      ],
+      "wochen": [],
+      "mit_sonderfall_knopf": []
+    }
+  ],
+  "fehler": [],
+  "anmeldung": {
+    "lebt": true,
+    "sekunden": 22.6
+  },
+  "morceau_fenster": "index-D4ndsxHK",
+  "garde": {
+    "anfang": {
+      "gelesenAm": "2026-10-25T12:36:37.090Z",
+      "basis": "https://josan-app-staging.josan-cockpit.workers.dev",
+      "kopf": "index-D4ndsxHK.js",
+      "kette": [
+        {
+          "rolle": "html",
+          "name": null,
+          "pfad": "/",
+          "ok": true,
+          "status": 200,
+          "oktette": 6032,
+          "md5": "4acdb73929a852cd23a3924c1237378e",
+          "ms": 361,
+          "gelesenAm": "2026-10-25T12:36:36.723Z"
+        },
+        {
+          "rolle": "kopf",
+          "name": "index-D4ndsxHK.js",
+          "pfad": "/assets/index-D4ndsxHK.js",
+          "ok": true,
+          "status": 200,
+          "oktette": 2069576,
+          "md5": "015df96e1a12de2d1a4a1969c27aa8fb",
+          "ms": 181,
+          "gelesenAm": "2026-10-25T12:36:36.904Z",
+          "codes": {}
+        },
+        {
+          "rolle": "App",
+          "name": "App-DD-hLah1.js",
+          "pfad": "/assets/App-DD-hLah1.js",
+          "ok": true,
+          "status": 200,
+          "oktette": 2408831,
+          "md5": "ae159873825f09de49b78d4639a4a702",
+          "ms": 182,
+          "gelesenAm": "2026-10-25T12:36:37.088Z",
+          "codes": {}
+        }
+      ],
+      "vollstaendig": true,
+      "namen_im_kopf": 185
+    },
+    "ende": {
+      "gelesenAm": "2026-10-25T12:38:17.805Z",
+      "basis": "https://josan-app-staging.josan-cockpit.workers.dev",
+      "kopf": "index-D4ndsxHK.js",
+      "kette": [
+        {
+          "rolle": "html",
+          "name": null,
+          "pfad": "/",
+          "ok": true,
+          "status": 200,
+          "oktette": 6032,
+          "md5": "4acdb73929a852cd23a3924c1237378e",
+          "ms": 220,
+          "gelesenAm": "2026-10-25T12:38:17.424Z"
+        },
+        {
+          "rolle": "kopf",
+          "name": "index-D4ndsxHK.js",
+          "pfad": "/assets/index-D4ndsxHK.js",
+          "ok": true,
+          "status": 200,
+          "oktette": 2069576,
+          "md5": "015df96e1a12de2d1a4a1969c27aa8fb",
+          "ms": 182,
+          "gelesenAm": "2026-10-25T12:38:17.606Z",
+          "codes": {}
+        },
+        {
+          "rolle": "App",
+          "name": "App-DD-hLah1.js",
+          "pfad": "/assets/App-DD-hLah1.js",
+          "ok": true,
+          "status": 200,
+          "oktette": 2408831,
+          "md5": "ae159873825f09de49b78d4639a4a702",
+          "ms": 196,
+          "gelesenAm": "2026-10-25T12:38:17.803Z",
+          "codes": {}
+        }
+      ],
+      "vollstaendig": true,
+      "namen_im_kopf": 185
+    },
+    "gemischt": false,
+    "unvollstaendig": false,
+    "morceau_kopf": "index-D4ndsxHK.js",
+    "verdict": "bloc homogène sur index-D4ndsxHK.js (2 maillons identiques au début et à la fin)"
+  }
+}

@@ -72,8 +72,13 @@ export function detailInDerSeite(ab) {
     return { zelle: t(erste).slice(0, 110), knopf: !!r.querySelector("[data-anker='lohn-monat-sonderfall']"),
       chip: Array.from(r.querySelectorAll(".wchip")).map(t).slice(0, 4) };
   }) : null;
+  // Le VIDE de l'ecran, dans les mots de l'app : « In diesem Monat keine
+  // Einsaetze fuer <Nom>. » Une absence de table ne se raconte pas, elle se
+  // CITE — sinon rien ne distingue « aucune donnee » d'un lecteur qui rate.
+  const leer = Array.from(document.querySelectorAll(".empty, .leer, .hint, .hinweis"))
+    .map(t).filter((x) => /keine Einsätze/i.test(x)).slice(0, 3);
   return {
-    fertig: !!monat, monat, monat_schluessel: monatTitel, ab,
+    fertig: !!monat, monat, monat_schluessel: monatTitel, ab, leer_text: leer,
     detail_da: !!detail, zeilen: zeilen || [], zeilen_anzahl: zeilen ? zeilen.length : 0,
     sonderfall_knoepfe: document.querySelectorAll("[data-anker='lohn-monat-sonderfall']").length,
     // Le voisinage immédiat : si CE profil ne peut rien écrire ici, aucun
