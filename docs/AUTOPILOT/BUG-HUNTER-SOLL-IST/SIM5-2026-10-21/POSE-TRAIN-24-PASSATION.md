@@ -118,15 +118,50 @@ verdict se prend sur **le morceau**.
 `grund: <variable>` : aucun littéral neuf, et les commentaires ne survivent pas à
 la minification. Il faut un **A/B de comportement**, aux deux mondes :
 
-- **avant** : une correction AZK (ou un Sonderfall) journalisée laissait la colonne
-  `grund` de l'entrée **vide**, alors que le geste **refuse d'agir sans motif**
+⚠ **NE MESURE PAS « un `💬` dans le domaine `lohn` » — ce critère rend un FAUX
+POSITIF.** Corrigé après mesure du lot QM (bloc 6, `3aebef806`), vérifié par moi
+dans la source : il y a **deux écrivains AZK**, et un seul est corrigé par ce train.
+
+| chemin | code d'action | `grund` AVANT la pose |
+|---|---|---|
+| `NachweisTab.jsx:168-174` | `azk_korrektur` | **DÉJÀ rempli** — porte `💬` avant comme après |
+| `azk.js:115` / `:156` | `azk_korrektur_gesetzt` / `_zurueckgenommen` | vide — **corrigé par ce train** |
+| `sonderfall.js:86` / `:130` | `lohn_sonderfall_gesetzt` / `_aufgehoben` | vide — **corrigé par ce train** |
+
+Le critère porte donc sur **les codes**, jamais sur le domaine. Ces quatre, et
+seulement eux :
+```
+azk_korrektur_gesetzt   azk_korrektur_zurueckgenommen
+lohn_sonderfall_gesetzt lohn_sonderfall_aufgehoben
+```
+- **avant** : ces quatre codes présents au Verlauf **sans** ligne `💬`, colonne
+  « Grund » vide au CSV — alors même que le geste **refuse d'agir sans motif**
   (`AZK_GRUND_FEHLT`, `SONDERFALL_GRUND_FEHLT`)
-- **après** : elle la remplit ⇒ ligne `💬` au Verlauf (`VerlaufView.jsx:574`,
-  rendue sous `{e.grund && …}`) et colonne « Grund » à l'export CSV
-  (`csv.js:37-38`, index 7)
+- **après** : les mêmes quatre **avec** `💬` (`VerlaufView.jsx:574`, rendue sous
+  `{e.grund && …}`) et la colonne remplie (`csv.js:37-38`, index 7)
+- **témoin négatif** : `azk_korrektur` (sans suffixe) porte `💬` des deux côtés.
+  S'il change, tu mesures autre chose que le train 24.
+
+⚠⚠ **ET LE TÉMOIN NÉGATIF SE MESURE EN ÉGALITÉ EXACTE, JAMAIS PAR SOUS-CHAÎNE.**
+`azk_korrektur` est un **préfixe** des deux codes corrigés : un `grep azk_korrektur`
+rend les trois et fond le témoin dans ce qu'il devait contrôler. Compare le code
+entier (`=== "azk_korrektur"`), ou ancre le motif.
 
 Les 4 portes à viser : `azkKorrekturRepository.korrigieren`, `.zuruecknehmen`,
-`sonderfallRepository.setzen`, `.aufheben`.
+`sonderfallRepository.setzen`, `.aufheben`. Le train y ajoute exactement 4 lignes
+`grund:` (`eintrag.grund`, `marke.grund`, `eintrag.grund`, `clean(grund) || null`),
+vérifiées au `git diff`.
+
+⚠ **L'échantillon prouve une existence, jamais une absence** (mesuré par QM) :
+17 des 27 domaines touchent encore le plafond de 150 lignes du Verlauf, `lohn`
+compris, et ses 150 lignes portent déjà 38 codes distincts. Ne pas voir un de ces
+quatre codes ne prouve donc rien. **Provoque le geste toi-même** au lieu de
+chercher dans l'existant ; si tu dois conclure sur une absence, écris que la
+fenêtre plafonne.
+
+⚠ **Garde de bloc** : relève le nom du morceau servi au début ET à la fin de ton
+relevé, et **jette tout relevé mixte** — une pose au milieu d'une passe fabrique
+un verdict qui ne vaut pour aucun des deux paquets.
 
 ⚠ **Cet A/B n'est peut-être pas à toi.** `PERIMETRES-SIM5.md` n'attribue de comptes
 qu'à S1–S5 ; il n'y a pas de ligne « pose ». CONSIGNES §4 interdit d'ouvrir un
