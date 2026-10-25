@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-25T12:01:47.097Z",
+ "erzeugtAm": "2026-10-25T14:09:19.617Z",
  "quellen": {
   "registre": "docs/AUTOPILOT/VT2609/LAUF-4/LIENS-LAUF-4.json",
   "releve": {
@@ -75985,15 +75985,15 @@
    ],
    "parCeQuElleAppelle": [
     "akteurPerson",
-    "archivScheibeKey",
     "frischGelesen",
     "key.endsWith",
     "key.localeCompare",
     "liveScheiben",
     "liveStandLesen",
-    "liveStandSchreiben",
     "liveTag",
-    "liveTagKey"
+    "liveTagKey",
+    "logEreignis",
+    "rid"
    ],
    "motif": "le nom cité est résolu dans le code, mais ce qu'il touche n'ouvre aucun lien entre modules"
   },

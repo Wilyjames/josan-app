@@ -280,7 +280,58 @@ correctif ne le change pas. Deux chantiers, pas un.
 
 ---
 
-## 10. Trois artefacts générés que je n'emporte PAS
+## 10. Le rejeu — ce qui est vert, et les quatre rouges qui ne sont pas les miens
+
+| banc | verdict |
+|---|---|
+| `sim5-n484-paquet-01-…` (le mien, 8 cas) | **8 verts** |
+| `sim5-file-cliente-01-…` (clause ⑦ comprise) | **7 verts** |
+| `clause-480-schreiblast` · `archiv-nur-auf-dem-server` · `n484-die-schreiblast-des-lebenden-fensters` | **29 verts** avec les précédents |
+| `src/lib/__tests__/` entier | **283 fichiers, 4 018 tests, 0 rouge** |
+| `src/__tests__/lauf4/liens.test.js` | **11 verts** (voir ci-dessous) |
+| `npm run build` | **passe** (build `B7g1N_Pq`) |
+| **suite entière** (`npx vitest run`) | **2 992 fichiers · 38 548 tests · 5 fichiers rouges** |
+
+### Le rouge qui ÉTAIT le mien, et qui est réparé
+
+`src/__tests__/lauf4/liens.test.js` ⑨ : *« table en retard : relancer
+`node scripts/v10/lauf4/liens.mjs --plan` »*. J'avais régénéré
+`LIENS-LAUF-4.json` **sans** la table dérivée `LIENS-PLAN.json`. Les deux se
+régénèrent par le même script avec `--plan` ; fait, et la garde est **verte**
+(11/11).
+
+### Les quatre rouges qui ne sont PAS les miens — vérifiés, pas supposés
+
+```
+src/modules/verwaltung/__tests__/sim5-schulung-avis-ort-und-datum.test.js      ⑫
+src/modules/verwaltung/__tests__/sim5-schulung-trois-portes-lieu-et-date.test.js ⑪
+src/modules/verwaltung/__tests__/t5-schulung-sprache-und-konflikt.test.js      ⑬
+src/modules/verwaltung/__tests__/sim5-t6u-cascade-16-le-refus-se-propage.test.js ⑨
+```
+
+Ce sont quatre sentinelles « 1:1 » qui épinglent
+`src/modules/verwaltung/repository.js` et `VerwaltungBereich.jsx` **par nombre
+de lignes** (`…split("\n").length).toBe(3928)` — relevé : 3 947).
+
+Deux preuves qu'ils ne sont pas à moi :
+
+1. `git diff 94ce9d1db..HEAD --name-only` ne nomme **aucun** fichier de
+   `verwaltung` — mes commits touchent `verlauf.js`, mon banc, ce RENDU,
+   `LIENS-LAUF-4.json`, `LIENS-PLAN.json` et `COUVERTURE-25-10.json`.
+2. **Rejoués sur un arbre témoin en *worktree* à `94ce9d1db`** (le code d'avant
+   mon lot) : **les mêmes quatre rouges, à la même clause.** Ils arrivent donc
+   avec la branche, pas avec moi.
+
+Je ne les corrige pas : ce n'est pas mon lot, et une sentinelle de nombre de
+lignes se répare en arbitrant le code qu'elle épingle, pas en relevant son
+nombre. **Je les signale.**
+
+> Ce compte de rouges est un **minorant** : il vient d'une passe de la suite
+> entière, pas d'un balayage exhaustif des régimes.
+
+---
+
+## 11. Trois artefacts générés que je n'emporte PAS
 
 `npm run build` et la suite ont régénéré trois fichiers que je n'ai pas
 touchés — `docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md`,
@@ -295,5 +346,15 @@ donc en grande partie la sienne, pas la mienne (`erwartungWidersprochen`
 attribué à ce lot la dérive d'un autre — exactement la collision d'édition que
 ce fichier a déjà coûtée une fois.
 
-`LIENS-LAUF-4.json` est le seul artefact généré que j'emporte, parce qu'il
-épingle `verlauf.js` **par numéro de ligne** et que mon correctif les décale.
+`LIENS-LAUF-4.json` **et sa table dérivée `LIENS-PLAN.json`** sont les seuls
+artefacts générés que j'emporte, parce qu'ils épinglent `verlauf.js` **par
+numéro de ligne** et que mon correctif les décale. Les deux se régénèrent par
+`node scripts/v10/lauf4/liens.mjs` puis `… --plan` — jamais à la main.
+
+---
+
+## 12. Limites, dites plutôt que tues *(suite du §9)*
+
+* La suite entière a été jouée **une fois**. Les quatre rouges de `verwaltung`
+  sont établis comme antérieurs par le rejeu sur l'arbre témoin ; je n'affirme
+  rien de plus sur eux.
