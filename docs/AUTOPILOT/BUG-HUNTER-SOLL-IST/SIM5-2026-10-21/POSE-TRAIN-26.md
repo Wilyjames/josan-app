@@ -40,7 +40,7 @@ ce marqueur mord, contrairement à celui du train 24 (`grund: <variable>`).
 ⚠ Après la pose, le nom du morceau `verlauf-*` **aura changé** : remonte la
 chaîne à chaque fois, ne grep jamais `verlauf-CLXPDfSz.js` par son nom.
 
-## C. LES 5 ROUGES DU BANC ENTIER — leur cause tient, leur chiffre est faux d'une unité
+## C. LES 5 ROUGES DU BANC ENTIER — leur cause tient, et leur chiffre aussi (j'ai eu tort)
 
 La coordination annonce 5 rouges sur 38 566 et les dit étrangers au train 26.
 **Sa conclusion est juste, et je l'ai vérifiée autrement qu'en la croyant :**
@@ -50,11 +50,37 @@ La coordination annonce 5 rouges sur 38 566 et les dit étrangers au train 26.
   donc le rouge précède ce train ;
 - le train 26 ne touche aucun fichier de `src/modules/verwaltung/`.
 
-⚠ **Mais le compte annoncé, 3947, est faux d'une ligne : c'est 3946.** Mesuré
-deux fois (`wc -l` et `awk END{NR}`), fichier terminé par un saut de ligne, donc
-pas d'effet de bord de comptage. Sur un banc d'ancres **1:1**, un écart d'une
-ligne est exactement ce qui fait rougir ou verdir : le chiffre doit être juste
-même quand la conclusion ne change pas.
+⚠ **ET IL Y A DEUX UNITÉS. Lis celle du banc, pas celle de ton terminal.**
+
+> **CORRECTION — j'avais écrit ici que « 3947 est faux, c'est 3946 ». C'est MOI
+> qui avais tort**, et la coordination m'a repris avec sa mesure. Je laisse la
+> trace plutôt que de l'effacer : une poseuse qui lance `wc -l`, lit 3 946 et
+> croit l'écart de 18 chercherait une ligne fantôme toute la soirée.
+
+Le banc ne compte pas des lignes au sens de `wc`.
+`src/modules/verwaltung/__tests__/sim5-schulung-avis-ort-und-datum.test.js:197` :
+
+```js
+const n = (p) => readFileSync(new URL(p, import.meta.url), "utf8").split("\n").length;
+expect(n("../repository.js"), "verwaltung/repository.js").toBe(3928);   // :200
+```
+
+Sur un fichier **terminé par un saut de ligne** — c'est le cas — cette expression
+rend **un de plus** que `wc -l`. Mesuré ici, aux deux unités :
+
+| tête | `wc -l` | `split("\n").length` ← **l'unité du banc** |
+|---|---|---|
+| `ef7948fa18^` | 3 927 | **3 928** ← exactement l'attendu |
+| `ef7948fa18` | 3 946 | **3 947** |
+| assise `d413c4d18` | 3 946 | **3 947** |
+| tête `16d213db53` | 3 946 | **3 947** |
+
+`git show --numstat ef7948fa18` rend **19 / 0** sur ce fichier : l'arithmétique se
+referme et le coupable est nommé — `ef7948fa18` a posé +19 sans recaler les quatre
+ancres. **L'écart est bien de 19, pas de 18.**
+
+Ce qui reste de ma correction : **un nombre sans son unité est un piège sur un
+banc d'ancres 1:1.** Le document dit maintenant la sienne.
 
 ## D. CE QUE JE N'AI PAS MESURÉ
 
