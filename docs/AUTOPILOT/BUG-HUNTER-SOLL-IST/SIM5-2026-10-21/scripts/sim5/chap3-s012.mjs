@@ -36,6 +36,16 @@ function lireBuild(page) {
 }
 
 async function attendreProfilPose(page) {
+  // T15, 25.10.2026 — correction d'instrument (pas un défaut Josan) : sur ce
+  // conteneur, la maison met parfois plus de 45 s à poser, et guetter
+  // directement la section "🎓" sans d'abord attendre la coque générale
+  // (.maapp/nav.tabbar) donnait 0/5 comptes à chaque passe (versuche=46,
+  // n=0) alors qu'une attente en deux temps la retrouve en quelques
+  // secondes (mesuré : .maapp présent en 4 tentatives, 🎓 juste après).
+  await wiederholtPruefen(async () => {
+    const n = await page.locator(".maapp, nav.tabbar").count().catch(() => 0);
+    return { ok: n > 0 };
+  }, { timeoutMs: 90000, taktMs: 1500 });
   return wiederholtPruefen(async () => {
     const n = await page.locator('section.sec:has(span.sec-n:text("🎓"))').count().catch(() => 0);
     return { ok: n > 0, n };
